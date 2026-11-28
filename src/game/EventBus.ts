@@ -272,10 +272,11 @@ export interface BossInfo {
   /** Brain (T-039): si esta oculto (las plantas no le apuntan) o descubierto. Null si el jefe no se oculta. */
   hidden: boolean | null;
   /**
-   * Morris (T-042): cada cuanto suelta ahora un gusano (MR-07) y si esta mordiendo algo, a media marcha (MR-06). Null si el
-   * jefe no suelta gusanos.
+   * Morris (T-042): cada cuanto suelta ahora un gusano (MR-07) y si esta mordiendo algo, a media marcha (MR-06). Su retirada
+   * (T-051): `retreat` mientras se da la vuelta y retrocede (`back`) o esta bajo tierra (`buried`), y desde que sale, `rush`, lo
+   * que multiplica su paso (null antes). Null si el jefe no suelta gusanos.
    */
-  brood: { everyMs: number; chewing: boolean } | null;
+  brood: { everyMs: number; chewing: boolean; retreat: 'back' | 'buried' | null; rush: number | null } | null;
 }
 
 /**

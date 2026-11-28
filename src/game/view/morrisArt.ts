@@ -77,6 +77,8 @@ export const MORRIS_SIZE = {
   head: { width: 230, height: 230, cx: 115, cy: 134, r: 74 },
   segment: { size: 156, r: 62 },
   wormlet: { width: 84, height: 60, cx: 42, cy: 34 },
+  /** Montículo de tierra que deja al ir bajo tierra en su retirada (T-051): se coloca por la base (`footY`). */
+  mound: { width: 230, height: 110, footY: 96 },
 } as const;
 
 export interface Point {
@@ -646,6 +648,62 @@ export function paintMorrisWormlet(ctx: Ctx): void {
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   curlWorm(ctx, cx + 4, cy - 2, 18, -Math.PI * 0.1, Math.PI * 1.15, 15);
+}
+
+/** Tierra del montículo (T-051): de la del agujero de los carriles, con terrones claros y alguna piedra. */
+const MOUND = {
+  earth: ['#e2b67e', '#a7713d', '#5e3a18'] as const,
+  outline: '#3a220e',
+  crumb: '#f0cf9c',
+  crumbEdge: '#7a4f24',
+  pebble: '#b8ae9f',
+  pebbleEdge: '#5d564c',
+} as const;
+
+/**
+ * Montículo de tierra que va de un carril a otro mientras Morris está bajo tierra (T-051, RT-01): una loma de tierra
+ * removida con terrones y una piedra, y por arriba le asoman dos gusanitos del enjambre, uno con cara de apuro. En su lienzo
+ * (`MORRIS_SIZE.mound`), con la base en `footY`.
+ */
+export function paintMorrisMound(ctx: Ctx): void {
+  const { width, footY } = MORRIS_SIZE.mound;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  // Asoman por detrás de la loma: van primero para que la tierra les tape la base.
+  curlWorm(ctx, width * 0.38, 46, 16, Math.PI * 0.95, Math.PI * 1.7, 11, false);
+  curlWorm(ctx, width * 0.6, 40, 18, Math.PI * 1.05, Math.PI * 1.85, 12);
+  ctx.beginPath();
+  ctx.moveTo(14, footY);
+  ctx.bezierCurveTo(30, footY - 40, 66, 42, width * 0.5, 40);
+  ctx.bezierCurveTo(width - 66, 42, width - 30, footY - 40, width - 14, footY);
+  ctx.quadraticCurveTo(width * 0.5, footY + 10, 14, footY);
+  ctx.closePath();
+  ctx.fillStyle = radial(ctx, width * 0.5, 62, width * 0.42, MOUND.earth);
+  ctx.fill();
+  stroke(ctx, MOUND.outline, 4);
+  shine(ctx, width * 0.36, 54, 30, 9, 0.28);
+  // Grietas de la tierra que se levanta.
+  ctx.beginPath();
+  ctx.moveTo(width * 0.44, 50);
+  ctx.lineTo(width * 0.48, 64);
+  ctx.lineTo(width * 0.43, 76);
+  ctx.moveTo(width * 0.62, 56);
+  ctx.lineTo(width * 0.58, 70);
+  stroke(ctx, 'rgba(58, 34, 14, 0.55)', 2.4);
+  // Terrones claros por encima y una piedra.
+  const crumbs: ReadonlyArray<readonly [number, number, number]> = [
+    [0.28, 66, 7],
+    [0.52, 46, 6],
+    [0.7, 62, 8],
+    [0.4, 80, 5],
+    [0.82, 80, 6],
+  ];
+  for (const [fx, y, r] of crumbs) {
+    circle(ctx, width * fx, y, r + 2, MOUND.crumbEdge);
+    circle(ctx, width * fx, y, r, MOUND.crumb);
+  }
+  ellipse(ctx, width * 0.2, footY - 8, 10, 7, MOUND.pebbleEdge);
+  ellipse(ctx, width * 0.2, footY - 9, 8, 5, MOUND.pebble);
 }
 
 // ---------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import { panAt } from '../audio/voices';
-import { BOARD, ENEMIES } from '../config/balance';
+import { BOARD, ENEMIES, MORRIS } from '../config/balance';
 import type { BoardPoint } from '../core/board';
 import type { Enemy } from '../core/combat';
 import { BossBubble, type BubbleStyle } from './bossBubble';
@@ -11,7 +11,7 @@ import { DEPTH, SCENERY, entityDepth, perspective } from './layout';
 import { MORRIS_DESIGN, MORRIS_RIGS, MORRIS_SIZE, MORRIS_TALLY, tallyCell, tallyOrder, type MorrisDesign, type MorrisMood, type MorrisRig, type Point } from './morrisArt';
 import { FLAME_SIZE, FROST_SIZE, MORRIS_TEX, TEX, artInv } from './textures';
 import type { EnemyView } from './wormView';
-import { text } from '../../i18n';
+import { formatPercent, text } from '../../i18n';
 
 /**
  * Morris, el Imparable (T-042), jefe del brote 4. Un gusano enorme (en la propuesta del juego, hecho de gusanos pequenos) que
@@ -70,7 +70,60 @@ export const MORRIS_LOOK = {
   frozenTint: 0xd8f3ff,
   /** Gusanitos que salen al deshacerse. */
   dieWorms: 12,
+  /**
+   * La retirada (T-051): lo que bota al darse la vuelta (pixeles de diseno), cuanto se aplasta al hundirse (ademas encoge y se
+   * desvanece, como al salir por el agujero al empezar el combate, pero hacia la tierra), en que parte del
+   * tiempo bajo tierra acaba de hundirse y empieza a salir (entre medias cruza al carril nuevo), lo ancho del monticulo (en
+   * casillas), cada cuanto levanta tierra el monticulo al avanzar y, despues, cada cuanto deja polvo con la prisa.
+   */
+  retreat: { turnHop: 26, sinkSplat: 0.12, sinkEnd: 0.3, riseFrom: 0.72, moundCells: 1.8, dirtEveryMs: 130, dustEveryMs: 240 },
+  /**
+   * Lo que recupera al salir (RT-06, RT-07): "+30 % de vida" en el verde de curar de recolocar, sobre el cuerpo (encima va su
+   * bocadillo y, en el carril de arriba, la barra de la sobrecarga), poco despues de salir, con destellos y un brillo verde.
+   */
+  heal: { delayMs: 240, text: { color: '#b8ff8a', stroke: '#1d4a14', fontSize: 36 }, heightCells: 0.5, sparkles: 14, glow: 0x7dff6a, glowMs: 620 },
 } as const;
+
+/** Postura de la retirada de Morris (T-051): ver `retreatPose`. */
+export interface RetreatPose {
+  /** Carril en el que se pinta: bajo tierra, entre el de salida y el nuevo. */
+  readonly lane: number;
+  /** Hacia donde mira: 1, a la izquierda (como siempre); -1, a la derecha; entre medias, dandose la vuelta. */
+  readonly facing: number;
+  /** Cuanto esta hundido en la tierra, de 0 a 1. */
+  readonly sink: number;
+  /** El bote de darse la vuelta y el de salir, de 0 a 1. */
+  readonly hop: number;
+  /** Lo que se ve el monticulo de tierra, de 0 a 1. */
+  readonly mound: number;
+}
+
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+/**
+ * Postura de la retirada de Morris (T-051), sacada del estado (`Enemy.retreat`), como `jumpPose` la del salto de Creeper. Se
+ * da la vuelta botando; retrocede mirando a la derecha; bajo tierra se hunde aplastandose, el monticulo cruza al carril nuevo
+ * y, mirando otra vez a la izquierda, sale de la tierra.
+ */
+export function retreatPose(enemy: Pick<Enemy, 'lane' | 'retreat'>): RetreatPose {
+  const retreat = enemy.retreat;
+  if (!retreat || retreat.stage === 'done') return { lane: enemy.lane, facing: 1, sink: 0, hop: 0, mound: 0 };
+  if (retreat.stage === 'turn') {
+    const t = Phaser.Math.Clamp(1 - retreat.ms / MORRIS.retreat.turnMs, 0, 1);
+    return { lane: retreat.fromLane, facing: Math.cos(smooth(t) * Math.PI), sink: 0, hop: Math.sin(t * Math.PI), mound: 0 };
+  }
+  if (retreat.stage === 'back') return { lane: retreat.fromLane, facing: -1, sink: 0, hop: 0, mound: 0 };
+  const { sinkEnd, riseFrom } = MORRIS_LOOK.retreat;
+  const t = Phaser.Math.Clamp(1 - retreat.ms / MORRIS.retreat.burrowMs, 0, 1);
+  const lane = retreat.fromLane + (retreat.toLane - retreat.fromLane) * smooth(Phaser.Math.Clamp((t - sinkEnd) / (riseFrom - sinkEnd), 0, 1));
+  if (t < sinkEnd) {
+    const down = t / sinkEnd;
+    return { lane, facing: -1, sink: down * down, hop: 0, mound: down };
+  }
+  if (t < riseFrom) return { lane, facing: 1, sink: 1, hop: 0, mound: 1 };
+  const up = (t - riseFrom) / (1 - riseFrom);
+  return { lane, facing: 1, sink: 1 - smooth(up), hop: Math.sin(up * Math.PI) * 0.6, mound: 1 - up };
+}
 
 interface Pulse {
   v: number;
@@ -202,6 +255,13 @@ export class MorrisView implements EnemyView {
   private readonly flames: Phaser.GameObjects.Image[];
   private readonly frost: Phaser.GameObjects.Image[];
   private readonly alarmGlow: Phaser.GameObjects.Image | null = null;
+  /** Monticulo de tierra de la retirada (T-051): se ve mientras esta bajo tierra. */
+  private readonly mound: Phaser.GameObjects.Image;
+  private pose: RetreatPose = retreatPose({ lane: 0, retreat: null });
+  /** Su tamano en el ultimo `sync`, sin aplastar: al caer bajo tierra sale entero para deshacerse. */
+  private grown = 1;
+  private lastDirtAt = 0;
+  private lastDustAt = 0;
   private readonly phaseOffset = Math.random() * Math.PI * 2;
   private phase = 0;
   private walk = 1;
@@ -268,6 +328,10 @@ export class MorrisView implements EnemyView {
     );
     this.figure = new MorrisFigure(scene, design, ground.x, ground.y, (front) => front.push(...this.frost, ...this.flames));
     this.figure.holder.setDepth(depth);
+    this.mound = scene.add
+      .image(ground.x, ground.y, MORRIS_TEX.mound)
+      .setOrigin(0.5, MORRIS_SIZE.mound.footY / MORRIS_SIZE.mound.height)
+      .setVisible(false);
 
     if (emerge && emergeDelayMs > 0) {
       this.rise.v = 0;
@@ -292,6 +356,10 @@ export class MorrisView implements EnemyView {
     const now = this.scene.time.now;
     const holder = this.figure.holder;
     this.boardX = enemy.x;
+    // La retirada (T-051): en que carril se pinta, hacia donde mira y cuanto esta hundido.
+    const pose = retreatPose(enemy);
+    this.pose = pose;
+    this.footY = pose.lane + MORRIS_LOOK.footY;
     const foot = { x: enemy.x + this.shoveDx * this.shove.v, y: this.footY };
     const ground = perspective.toScreen(foot);
     this.cellWidth = perspective.cellWidthAt(foot);
@@ -303,23 +371,43 @@ export class MorrisView implements EnemyView {
     const biting = enemy.attackMs !== null;
     const windup = biting ? Phaser.Math.Clamp(1 - (enemy.attackMs ?? 0) / ENEMIES.morris.firstBiteMs, 0, 1) : 0;
     const lean = windup * windup;
-    const rise = this.rise.v;
+    // Hundido en su retirada (T-051), encoge hacia la tierra como al salir por el agujero, pero al reves.
+    const rise = this.rise.v * (1 - pose.sink);
     const hurt = this.hurt.v;
     const grow = this.scale * (0.3 + 0.7 * rise);
-    const hop = Math.sin(this.bump.v * Math.PI) * 22 * this.scale;
+    const hop = Math.sin(this.bump.v * Math.PI) * 22 * this.scale + pose.hop * MORRIS_LOOK.retreat.turnHop * this.scale;
     const shiver = Math.sin(this.shiver.v * Math.PI * 9) * 3.5 * this.shiver.v;
     const nerves = this.alarm ? Math.sin(now / 37) * MORRIS_LOOK.alarmTremble : 0;
+    const facing = pose.facing;
+    const splat = pose.sink * MORRIS_LOOK.retreat.sinkSplat;
+    this.grown = this.scale * (0.3 + 0.7 * this.rise.v);
     holder
       .setPosition(ground.x + (this.kick.v * 10 + shiver + nerves) * this.scale, ground.y + (1 - rise) * 24 * this.scale - hop)
-      .setScale(grow * (1 + hurt * 0.08), grow * (1 - hurt * 0.08));
+      .setScale(grow * (1 + hurt * 0.08 + splat) * facing, grow * (1 - hurt * 0.08 - splat))
+      .setAlpha(Phaser.Math.Clamp((1 - pose.sink) * 3, 0, 1));
     this.shadow
-      .setPosition(ground.x + 20 * this.scale, ground.y)
+      .setPosition(ground.x + 20 * this.scale * facing, ground.y)
       .setDisplaySize(this.cellWidth * 2.1, this.cellWidth * 0.38)
-      .setAlpha(Math.min(1, rise));
+      .setAlpha(Math.min(1, rise) * (1 - pose.sink));
     this.figure.pose(this.phase, this.walk, lean, this.lunge.v);
+    this.syncMound(ground, now);
+    this.syncRush(enemy, now);
 
+    const retreat = enemy.retreat?.stage;
     const mood: MorrisMood =
-      hurt > 0.25 ? 'hurt' : this.lunge.v > 0.35 || windup > 0.4 ? 'bite' : this.oops.v > 0.2 ? 'oops' : this.bubble?.alive ? 'sorry' : 'idle';
+      hurt > 0.25
+        ? 'hurt'
+        : retreat === 'burrow'
+          ? 'oops'
+          : retreat === 'turn' || retreat === 'back'
+            ? 'sorry'
+            : this.lunge.v > 0.35 || windup > 0.4
+              ? 'bite'
+              : this.oops.v > 0.2
+                ? 'oops'
+                : this.bubble?.alive
+                  ? 'sorry'
+                  : 'idle';
     this.figure.setFace(mood);
 
     this.setBurning(enemy.burn !== null);
@@ -334,14 +422,96 @@ export class MorrisView implements EnemyView {
       const beat = 0.5 + 0.5 * Math.sin(now / 120);
       const size = this.cellWidth * (2.6 + 0.3 * beat);
       this.alarmGlow
-        .setVisible(this.alarm && !this.gone)
-        .setPosition(holder.x + 20 * this.scale, holder.y - this.cellWidth * 0.55)
+        .setVisible(this.alarm && !this.gone && pose.sink < 0.5)
+        .setPosition(holder.x + 20 * this.scale * facing, holder.y - this.cellWidth * 0.55)
         .setDisplaySize(size, size * 0.8)
         .setAlpha(0.2 + 0.18 * beat)
         .setDepth(holder.depth - 0.4);
     }
+    if (this.bubble?.alive) {
+      const top = this.bubbleAnchor();
+      this.bubble.follow(top.x, top.y);
+    }
+  }
+
+  /**
+   * El monticulo de tierra (T-051): crece donde se hunde, cruza al carril nuevo levantando tierra y se deshace donde sale.
+   * Con el reloj de la escena: la pausa lo congela.
+   */
+  private syncMound(ground: { x: number; y: number }, now: number): void {
+    const { mound } = this.pose;
+    if (mound <= 0 || this.gone) {
+      this.mound.setVisible(false);
+      return;
+    }
+    const width = this.cellWidth * MORRIS_LOOK.retreat.moundCells;
+    const height = (width * MORRIS_SIZE.mound.height) / MORRIS_SIZE.mound.width;
+    this.mound
+      .setVisible(true)
+      .setPosition(ground.x, ground.y)
+      .setDisplaySize(width, height * (0.3 + 0.7 * mound))
+      .setAlpha(Math.min(1, mound * 1.6))
+      .setDepth(entityDepth(ground.y));
+    if (this.pose.sink > 0.97 && now - this.lastDirtAt >= MORRIS_LOOK.retreat.dirtEveryMs) {
+      this.lastDirtAt = now;
+      this.fx.dirt(ground.x + (Math.random() - 0.5) * width * 0.6, ground.y - height * 0.2, 3);
+    }
+  }
+
+  /** Con prisa tras la retirada (T-051): deja polvo detras de la cola mientras avanza, si hay extras. */
+  private syncRush(enemy: Enemy, now: number): void {
+    if (enemy.retreat?.stage !== 'done' || this.gone || !this.fx.quality.extras) return;
+    if (now - this.lastDustAt < MORRIS_LOOK.retreat.dustEveryMs) return;
+    this.lastDustAt = now;
+    const tail = this.figure.point({ x: 170, y: -8 });
+    this.fx.dirt(tail.x, tail.y, 2);
+  }
+
+  /** Pico del bocadillo: encima de la cabeza; hundido, a media altura, para que no se pierda en la tierra. */
+  private bubbleAnchor(): { x: number; y: number } {
     const top = this.figure.point(this.figure.rig.bubble);
-    if (this.bubble?.alive) this.bubble.follow(top.x, top.y);
+    if (this.pose.sink <= 0) return top;
+    const holder = this.figure.holder;
+    return { x: top.x, y: holder.y + this.figure.rig.bubble.y * this.grown * (1 - 0.5 * this.pose.sink) };
+  }
+
+  /** Llega al 30 % de su vida (T-051): pide perdon y se da la vuelta para irse (lo pinta `sync`, con el estado). */
+  retreat(): void {
+    if (this.gone) return;
+    this.pulse(this.oops, 600);
+    this.say(text().morris.retreat, 2200);
+  }
+
+  /** Acaba de retroceder y se mete bajo tierra (T-051): dice una de sus frases de siempre y levanta tierra. */
+  burrow(): void {
+    if (this.gone) return;
+    const lines = [...text().morris.brood, ...text().morris.chew];
+    this.sayFrom(lines, Math.floor(Math.random() * lines.length), 1900);
+    const { x, y } = this.shadow;
+    this.fx.dirt(x, y, 14);
+    this.fx.clods(x, y, 6);
+  }
+
+  /**
+   * Sale de la tierra en su carril nuevo, ya con prisa (T-051): tierra, terrones y un anillo en el suelo. Si sale curado
+   * (`healed`, en parte de su vida entera, RT-06), poco despues lo dice en verde, con destellos y un brillo.
+   */
+  surface(healed = 0): void {
+    if (this.gone) return;
+    const { x, y } = this.shadow;
+    this.fx.dirt(x, y, 16);
+    this.fx.clods(x, y, 8);
+    this.fx.groundRing(x, y, this.cellWidth * 2.2, this.cellWidth * 0.6, MORRIS_LOOK.alarm, this.figure.holder.depth - 0.4, 420);
+    if (healed <= 0) return;
+    const look = MORRIS_LOOK.heal;
+    this.scene.time.delayedCall(look.delayMs, () => {
+      if (this.gone) return;
+      const { x: at, y: foot } = this.shadow;
+      const mid = foot - this.cellWidth * look.heightCells;
+      this.fx.floatText(text().morris.healed(formatPercent(healed)), at, mid, look.text);
+      this.fx.sparkles(at, mid, look.sparkles);
+      this.fx.glow(at, mid, this.cellWidth * 2.4, look.glow, this.figure.holder.depth + 0.2, look.glowMs);
+    });
   }
 
   /** Muerde lo que toca sin pararse (MR-06): la cabeza se lanza y, de vez en cuando, se disculpa en su bocadillo. */
@@ -420,6 +590,9 @@ export class MorrisView implements EnemyView {
   die(): void {
     this.stop();
     const holder = this.figure.holder;
+    // Bajo tierra (T-051): sale entero para deshacerse.
+    if (this.pose.sink > 0) holder.setAlpha(1).setScale(this.grown * Math.sign(holder.scaleX || 1), this.grown);
+    this.hideMound();
     const parts = this.figure.parts();
     parts.forEach((part) => part.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL));
     this.figure.setFace('hurt');
@@ -454,6 +627,7 @@ export class MorrisView implements EnemyView {
   escape(): void {
     this.say(text().morris.escape, 2600);
     this.stop(false);
+    this.hideMound();
     const holder = this.figure.holder;
     const dx = -this.cellWidth * 1.6;
     this.scene.tweens.add({ targets: holder, x: holder.x + dx, alpha: 0, duration: 900, ease: 'Quad.In', onComplete: () => holder.destroy() });
@@ -479,7 +653,8 @@ export class MorrisView implements EnemyView {
 
   contains(x: number, y: number): boolean {
     const { holder } = this.figure;
-    if (this.gone || !holder.active || !holder.visible || holder.scaleX === 0 || holder.scaleY === 0) return false;
+    if (this.gone || !holder.active || !holder.visible || holder.alpha === 0 || holder.scaleX === 0 || holder.scaleY === 0) return false;
+    // Dado la vuelta (T-051), la escala es negativa: la caja mira hacia donde mira el.
     const lx = (x - holder.x) / holder.scaleX;
     const ly = (y - holder.y) / holder.scaleY;
     const box = this.figure.rig.hitBox;
@@ -502,8 +677,18 @@ export class MorrisView implements EnemyView {
     if (this.voiced) sfx.play('morrisTalk', panAt(this.boardX, BOARD.columns));
     this.bubble?.close();
     this.bubble = new BossBubble(this.scene, this.fx, line, MORRIS_LOOK.bubble, lifeMs);
-    const top = this.figure.point(this.figure.rig.bubble);
+    const top = this.bubbleAnchor();
     this.bubble.follow(top.x, top.y);
+  }
+
+  private hideMound(): void {
+    const mound = this.mound;
+    if (!mound.visible) {
+      mound.destroy();
+      return;
+    }
+    this.fx.dirt(mound.x, mound.y, 8);
+    this.scene.tweens.add({ targets: mound, alpha: 0, scaleY: 0, duration: 260, onComplete: () => mound.destroy() });
   }
 
   private setBurning(burning: boolean): void {

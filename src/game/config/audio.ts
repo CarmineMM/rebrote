@@ -71,6 +71,11 @@ export type SfxId =
   | 'morrisDefeated'
   | 'overloadOn'
   | 'overloadOff'
+  // Su retirada (T-051): se da la vuelta para irse, se mete bajo tierra y sale en otro carril
+  | 'morrisFlee'
+  | 'morrisBurrow'
+  | 'morrisSurface'
+  | 'morrisHeal'
   // Poderes (T-021): recolocar; la granada que se lanza, cae y explota; el muro de hielo que brota, lo que le da, el bloque
   // que se rompe y el que se derrite
   | 'relocate'
@@ -213,6 +218,11 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   // La sobrecarga avisa al encenderse (una alarma que sube) y al apagarse (un respiro que baja). Una sola voz cada una.
   overloadOn: world(0.7, 1, 1500, 0, 1, 0),
   overloadOff: world(0.55, 1, 1500, 0, 1, 0),
+  // Su retirada (T-051): una vez por combate, cada uno una sola voz y sin apenas variacion, para que suene a el.
+  morrisFlee: world(0.6, 1, 0, 0.4),
+  morrisBurrow: world(0.7, 1, 0, 0.4),
+  morrisSurface: world(0.75, 1, 0, 0.4),
+  morrisHeal: world(0.6, 1, 0, 0.4),
   relocate: world(0.75, 1, 0, 0.5),
   grenadeThrow: world(0.6, 1, 0, 0.8),
   grenadeLand: world(0.6, 1, 0, 0.5),

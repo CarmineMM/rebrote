@@ -73,6 +73,24 @@ export interface Hop {
 }
 
 /**
+ * Retirada de Morris (T-051, `MORRIS.retreat`), una sola vez, al quedarle poca vida. Primero se da la vuelta (`turn`, quieto),
+ * luego retrocede de `from` a `to` (`back`), se mete bajo tierra y sale en `toLane` (`burrow`: ya esta en ese carril, como
+ * Creeper en el aire, y no le dan las balas, las minas ni la granada), y al salir queda hecha (`done`): desde entonces va con
+ * prisa (`Enemy.haste`). Mientras no esta hecha no muerde.
+ */
+export interface Retreat {
+  readonly stage: 'turn' | 'back' | 'burrow' | 'done';
+  /** Lo que le queda a la etapa: al darse la vuelta y bajo tierra. Al retroceder (acaba al llegar a `to`) y hecha, 0. */
+  readonly ms: number;
+  /** Donde empezo a retroceder y hasta donde llega, en casillas. */
+  readonly from: number;
+  readonly to: number;
+  /** Carril en el que se retiro y al que sale bajo tierra. */
+  readonly fromLane: number;
+  readonly toLane: number;
+}
+
+/**
  * Recital de Elk Cloner (T-026): su reloj de versos, cuantos lleva desde el ultimo poema entero y, si esta anunciando el
  * poema entero (L-03), lo que le queda al aviso.
  */
@@ -102,7 +120,10 @@ export interface Enemy {
   readonly burn: Burn | null;
   /** Ralentizacion activa, o null si va a su velocidad. Convive con la quemadura. */
   readonly slow: Slow | null;
-  /** Velocidad respecto a la de su tipo: mas de 1 si lo acelero Creeper (T-008, rondas 8 y 9 y sus copias). */
+  /**
+   * Velocidad respecto a la de su tipo: mas de 1 si lo acelero Creeper (T-008, rondas 8 y 9 y sus copias), o Morris tras su
+   * retirada (T-051, `MORRIS.retreat.rush`).
+   */
   readonly haste: number;
   /**
    * Nivel (T-009): su vida y su dano crecen en compuesto con cada nivel, y mas en los que tienen premio (T-035,
@@ -133,6 +154,8 @@ export interface Enemy {
    * copia de un Copycat la hereda.
    */
   readonly variant: OutbreakId | null;
+  /** Retirada de Morris (T-051): null hasta que empieza, y en los demas. */
+  readonly retreat: Retreat | null;
 }
 
 /** Lo que deja una bala infundida al impactar, ademas de su dano: la de fuego quema y la de hielo frena. */
@@ -269,7 +292,16 @@ export type CombatEvent =
    * La sobrecarga (T-042) se enciende (`active`: la barra se lleno y todos, menos el jefe, aceleran) o se apaga (bajo de
    * `OVERLOAD.offBelow`). Ya en `MatchState.overload`.
    */
-  | { readonly type: 'overloaded'; readonly active: boolean };
+  | { readonly type: 'overloaded'; readonly active: boolean }
+  /**
+   * Morris (T-051) llego a `MORRIS.retreat.below` de su vida: pide perdon, se da la vuelta y retrocedera de `from` a `to`.
+   * Ya en `Enemy.retreat`.
+   */
+  | { readonly type: 'retreatStarted'; readonly enemyId: number; readonly from: number; readonly to: number }
+  /** Morris acabo de retroceder y se mete bajo tierra: sale en `toLane` (ya en el estado). */
+  | { readonly type: 'burrowed'; readonly enemyId: number; readonly fromLane: number; readonly toLane: number }
+  /** Morris sale de la tierra en `lane`, con prisa y con `healed` de vida mas (RT-06): la retirada esta hecha. */
+  | { readonly type: 'surfaced'; readonly enemyId: number; readonly lane: number; readonly healed: number };
 
 /** Lo que descubre a Brain (T-039): chocar con un escudo o la explosion de una mina o de la granada (`blast`). */
 export type RevealCause = 'shield' | 'blast';
@@ -497,7 +529,7 @@ function newEnemy(
   const recital = kind === 'elkCloner' ? { ms: ENEMIES.elkCloner.firstVerseMs, sung: 0, poemMs: null } : null;
   const hop: Hop | null = hops(kind) ? { stage: 'rest', ms: hopGait({ kind, hp, level, clone }).restMs, from: x, to: x } : null;
   const revealMs = sneaks(kind) ? 0 : null;
-  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant };
+  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null };
 }
 
 /** ¿Avanza a saltos (T-038, `HOP.kinds`)? El Skipper y Brain (T-039). */
@@ -577,12 +609,25 @@ export function isAirborne(enemy: Pick<Enemy, 'jump' | 'hop'>): boolean {
   return enemy.jump?.stage === 'air' || enemy.hop?.stage === 'air';
 }
 
+/** Bajo tierra, a mitad de su retirada (Morris, T-051): pasa de un carril a otro. */
+export function isBuried(enemy: Pick<Enemy, 'retreat'>): boolean {
+  return enemy.retreat?.stage === 'burrow';
+}
+
 /**
- * ¿Le alcanza la explosion de la granada (T-021)? Si esta vivo, en el suelo (a Creeper en el aire no, como a las minas) y a
- * su alcance (`radius`, el de su nivel) o menos del centro de su casilla, en cualquier carril.
+ * Fuera de alcance: en el aire (`isAirborne`) o bajo tierra (`isBuried`). No le dan las balas, no lo detectan ni le alcanzan
+ * las minas ni la granada, las plantas no le apuntan y el muro de hielo no lo mueve.
+ */
+export function isOutOfReach(enemy: Pick<Enemy, 'jump' | 'hop' | 'retreat'>): boolean {
+  return isAirborne(enemy) || isBuried(enemy);
+}
+
+/**
+ * ¿Le alcanza la explosion de la granada (T-021)? Si esta vivo, en el suelo (a Creeper en el aire no, como a las minas, ni a
+ * Morris bajo tierra) y a su alcance (`radius`, el de su nivel) o menos del centro de su casilla, en cualquier carril.
  */
 export function grenadeReaches(grenade: Pick<Grenade, 'cell' | 'radius'>, enemy: Enemy): boolean {
-  return enemy.hp > 0 && !isAirborne(enemy) && distanceToCell(enemy, grenade.cell) <= grenade.radius;
+  return enemy.hp > 0 && !isOutOfReach(enemy) && distanceToCell(enemy, grenade.cell) <= grenade.radius;
 }
 
 /** Fraccion de su vida llena (la de su tipo y nivel, y si es una copia) que le queda. */
@@ -608,11 +653,12 @@ export function jumpsCrossed(enemy: Enemy): number {
 
 /**
  * ¿Tiene la planta de la casilla a quien disparar? Un enemigo vivo de su carril, por delante de ella
- * y que ya pisa el tablero. A los que ya la pasaron no les dispara, ni a los que estan en el aire ni a los ocultos (T-038).
+ * y que ya pisa el tablero. A los que ya la pasaron no les dispara, ni a los que estan en el aire o bajo tierra (T-051) ni a
+ * los ocultos (T-038).
  */
 export function hasTarget(enemies: readonly Enemy[], cell: Cell): boolean {
   const plantX = cell.col + 0.5;
-  return enemies.some((e) => e.lane === cell.lane && e.hp > 0 && e.x > plantX && onLawn(e) && !isAirborne(e) && !isHidden(e));
+  return enemies.some((e) => e.lane === cell.lane && e.hp > 0 && e.x > plantX && onLawn(e) && !isOutOfReach(e) && !isHidden(e));
 }
 
 /** Ya pisa el cesped: las plantas le pueden disparar (y el escupidor y el juglar pueden pararse a atacar). */
@@ -727,6 +773,20 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       }
       if (e.jumpsUsed < CREEPER.jumpAt.length && hpFraction(e) <= CREEPER.jumpAt[e.jumpsUsed]) {
         startJump(e, random, events);
+        enemies.push(e);
+        continue;
+      }
+    }
+    // Morris (T-051): con poca vida se retira, una sola vez. Mientras se da la vuelta, retrocede y cambia de carril bajo tierra
+    // no muerde, y va a tiempo fijo, aunque este frenado. Al salir, ya con prisa, sigue como siempre.
+    if (e.kind === 'morris') {
+      if (e.retreat === null && hpFraction(e) <= MORRIS.retreat.below) {
+        startRetreat(e, random, events);
+        enemies.push(e);
+        continue;
+      }
+      if (e.retreat !== null && e.retreat.stage !== 'done') {
+        stepRetreat(e, dtMs, events);
         enemies.push(e);
         continue;
       }
@@ -857,7 +917,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       if (sown?.kind !== 'mine') return;
       const cell = { lane: laneIndex, col };
       if (sown.fuseMs === null) {
-        if (enemies.some((e) => e.hp > 0 && !isAirborne(e) && distanceToCell(e, cell) <= MINE.detectRadius)) {
+        if (enemies.some((e) => e.hp > 0 && !isOutOfReach(e) && distanceToCell(e, cell) <= MINE.detectRadius)) {
           lane[col] = { ...sown, fuseMs: MINE.countdownMs };
           events.push({ type: 'mineArmed', cell });
         }
@@ -1050,7 +1110,7 @@ function explode(
   fall: (e: Enemy, mayClone: boolean) => void,
   blasted: Map<number, number>,
 ): void {
-  const hit = enemies.filter((e) => e.hp > 0 && !isAirborne(e) && distanceToCell(e, cell) <= MINE.blastRadius);
+  const hit = enemies.filter((e) => e.hp > 0 && !isOutOfReach(e) && distanceToCell(e, cell) <= MINE.blastRadius);
   const { damage, slow } = mineBlast(mine.element);
   events.push({ type: 'mineExploded', cell, element: mine.element, enemyIds: hit.map((e) => e.id) });
   let clones = 0;
@@ -1127,6 +1187,71 @@ function startJump(e: Mutable<Enemy>, random: () => number, events: CombatEvent[
   e.attackMs = null;
   e.jump = { stage: 'crouch', from: e.lane, to, ms: warnMs, stageMs: warnMs };
   events.push({ type: 'jumpWarned', enemyId: e.id, from: e.lane, to, warnMs });
+}
+
+/**
+ * Morris (T-051) llego a `MORRIS.retreat.below` de su vida: deja de morder, pide perdon y se da la vuelta. Retrocedera
+ * `MORRIS.retreat.cells` casillas o hasta el borde derecho del cesped (RT-04), y saldra en un carril al azar distinto del suyo
+ * (RT-01): se elige ya, para que el estado lo diga todo.
+ */
+function startRetreat(e: Mutable<Enemy>, random: () => number, events: CombatEvent[]): void {
+  const others = Array.from({ length: BOARD.lanes }, (_, lane) => lane).filter((lane) => lane !== e.lane);
+  const toLane = others[Math.min(others.length - 1, Math.floor(random() * others.length))];
+  const to = Math.max(e.x, Math.min(e.x + MORRIS.retreat.cells, BOARD.columns));
+  e.attackMs = null;
+  e.retreat = { stage: 'turn', ms: MORRIS.retreat.turnMs, from: e.x, to, fromLane: e.lane, toLane };
+  events.push({ type: 'retreatStarted', enemyId: e.id, from: e.x, to });
+}
+
+/**
+ * Un paso de la retirada de Morris (T-051), a tiempo fijo. Al acabar de darse la vuelta, retrocede a `MORRIS.retreat.backSpeed`
+ * hasta `to`, por encima de lo sembrado (si un muro de hielo lo echo mas alla, no vuelve). Al llegar se mete bajo tierra y pasa
+ * a su carril nuevo; al acabar `MORRIS.retreat.burrowMs` sale con prisa (su paso por `MORRIS.retreat.rush`) y recupera
+ * `MORRIS.retreat.heal` de su vida entera, sin pasarse de ella (RT-06).
+ */
+function stepRetreat(e: Mutable<Enemy>, dtMs: number, events: CombatEvent[]): void {
+  const retreat = e.retreat as Retreat;
+  if (retreat.stage === 'turn') {
+    const ms = retreat.ms - dtMs;
+    e.retreat = ms > 0 ? { ...retreat, ms } : { ...retreat, stage: 'back', ms: 0 };
+    return;
+  }
+  if (retreat.stage === 'back') {
+    if (e.x < retreat.to) e.x = Math.min(retreat.to, e.x + (MORRIS.retreat.backSpeed * dtMs) / 1000);
+    if (e.x < retreat.to) return;
+    e.lane = retreat.toLane;
+    e.retreat = { ...retreat, stage: 'burrow', ms: MORRIS.retreat.burrowMs };
+    events.push({ type: 'burrowed', enemyId: e.id, fromLane: retreat.fromLane, toLane: retreat.toLane });
+    return;
+  }
+  const ms = retreat.ms - dtMs;
+  if (ms > 0) {
+    e.retreat = { ...retreat, ms };
+    return;
+  }
+  const full = enemyMaxHp(e.kind, e.level, e.clone);
+  const healed = Math.min(full, e.hp + full * MORRIS.retreat.heal) - e.hp;
+  e.hp += healed;
+  e.retreat = { ...retreat, stage: 'done', ms: 0 };
+  e.haste *= MORRIS.retreat.rush;
+  events.push({ type: 'surfaced', enemyId: e.id, lane: e.lane, healed });
+}
+
+/**
+ * La retirada de Morris (T-051) fuera de una partida, para el catalogo: la empieza (`random` elige el carril, como en
+ * `stepCombat`) o la avanza `dtMs`, con las mismas reglas que en el combate. Devuelve como queda y lo que paso.
+ */
+export function advanceRetreat(enemy: Enemy, dtMs: number, random: () => number = Math.random): { readonly enemy: Enemy; readonly events: CombatEvent[] } {
+  const e: Mutable<Enemy> = { ...enemy };
+  const events: CombatEvent[] = [];
+  if (e.retreat === null) startRetreat(e, random, events);
+  else if (e.retreat.stage !== 'done') stepRetreat(e, dtMs, events);
+  return { enemy: e, events };
+}
+
+/** ¿Esta Morris (T-051) a mitad de su retirada? Dandose la vuelta, retrocediendo o bajo tierra. */
+export function isRetreating(enemy: Pick<Enemy, 'retreat'>): boolean {
+  return enemy.retreat !== null && enemy.retreat.stage !== 'done';
 }
 
 /**
@@ -1419,7 +1544,7 @@ function bittenColumn(lane: ReadonlyArray<Sown | null>, x: number, reach: number
 function firstInPath(enemies: Array<Mutable<Enemy>>, lane: number, from: number, to: number): Mutable<Enemy> | null {
   let first: Mutable<Enemy> | null = null;
   for (const e of enemies) {
-    if (e.lane !== lane || e.hp <= 0 || isAirborne(e) || e.x < from || enemyFront(e) > to) continue;
+    if (e.lane !== lane || e.hp <= 0 || isOutOfReach(e) || e.x < from || enemyFront(e) > to) continue;
     if (!first || enemyFront(e) < enemyFront(first)) first = e;
   }
   return first;

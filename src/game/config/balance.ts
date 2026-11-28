@@ -427,8 +427,8 @@ export const ENEMIES = {
    */
   morris: {
     reward: 0,
-    /** PROVISIONAL (docs/specs/07-brote-4-morris.md). */
-    hp: 15000,
+    /** T-051 (Carmine, 28 nov 2026): un 20 % mas que en T-042 (15 000); 19 800 con la fuerza de todos. PROVISIONAL (docs/specs/07-brote-4-morris.md). */
+    hp: 18000,
     /** Casillas por segundo: algo menos que Elk Cloner (0,15). Con lo que muerde, a la mitad (MR-06). PROVISIONAL. */
     speed: 0.13,
     attack: 'bite',
@@ -466,6 +466,33 @@ export const MORRIS = {
     /** ...y como mucho, tras `rampMs` fuera: entre medias baja en linea recta. PROVISIONAL. */
     minEveryMs: 400,
     rampMs: 50_000,
+  },
+  /**
+   * La retirada (T-051; RT-01 a RT-05, Carmine, 28 nov 2026). Con `below` de su vida o menos, una sola vez: pide perdon y se da
+   * la vuelta (`turnMs`), retrocede `cells` casillas hacia la derecha (o hasta el borde derecho del cesped) a `backSpeed`, por
+   * encima de lo sembrado y sin morder, y se mete bajo tierra para salir en otro carril al azar (`burrowMs`). Bajo tierra no le
+   * dan las balas, las minas ni la granada. Al salir recupera `heal` de su vida entera (RT-06) y desde entonces avanza `rush`
+   * veces mas deprisa (`Enemy.haste`), tambien mientras muerde. Va a tiempo fijo, como el aviso de Creeper: el hielo no la
+   * alarga. Sigue soltando gusanos (RT-02). PROVISIONAL.
+   */
+  retreat: {
+    /** Parte de su vida con la que empieza. */
+    below: 0.3,
+    /** Lo que tarda en darse la vuelta, quieto, mientras pide perdon. PROVISIONAL. */
+    turnMs: 700,
+    /** RT-04: casillas que retrocede como mucho. */
+    cells: 2,
+    /** Casillas por segundo al retroceder: deprisa, se va. PROVISIONAL. */
+    backSpeed: 1.6,
+    /** Lo que esta bajo tierra, de que se hunde a que sale en el carril nuevo. PROVISIONAL. */
+    burrowMs: 1600,
+    /** Lo que multiplica su paso desde que sale: un 40 % mas. */
+    rush: 1.4,
+    /**
+     * RT-06 y RT-07 (Carmine, 28 nov 2026): lo que recupera al salir, en fraccion de su vida entera, sin pasarse de ella. Con
+     * un 40 %, sin mejoras no se ganaba ninguna; con un 30 %, tampoco, pero con nivel base 3 el bot de area gana 9 de 10.
+     */
+    heal: 0.3,
   },
 } as const;
 

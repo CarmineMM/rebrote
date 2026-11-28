@@ -64,6 +64,7 @@ El brote empieza con **600 monedas**, el doble que el brote 3 (300). Así el jug
 - **No deja de copiarse:** mientras vive, saca gusanos por los cinco carriles, cada vez más deprisa. El combate es una carrera: tumbarlo antes de que la marea pase por encima.
 - **Llena la sobrecarga:** sus gusanos cuentan para la barra.
 - **Imparable:** un escudo lo frena pero no lo detiene. Así no hay un tercer jefe seguido que se resuelva con muros.
+- **Se retira al 30 % (T-051):** pide perdón ("¡Perdón, perdón! ¡Ya me voy!"), se da la vuelta, retrocede 2 casillas, se mete bajo tierra y sale en otro carril al azar, curado con el 30 % de su vida y un 40 % más rápido. Abajo, "Hecho en T-051".
 - **Si cruza el jardín, se pierde la partida,** como con Elk Cloner y Brain.
 - **Se prepara** en las rondas 7 y 8, a la derecha, como los otros jefes.
 - **Cómo es:** el Morris real no quería hacer daño. El del juego va pidiendo perdón mientras lo inunda todo ("¡Perdón, perdón! ¡No paran de salir!").
@@ -87,7 +88,7 @@ Hecho en T-043 (0.16.1): las viñetas salen en la preparación de las rondas 1 y
 
 - **Nivel de las tropas (MR-01, decidido):** la misma banda que los brotes 2 y 3, hasta el 9; el 10, solo cuando sale el jefe, en su escolta. El tope de las disparadoras sigue en 5.
 - **De dónde sale la dificultad:** de la cantidad y de la sobrecarga, no del nivel.
-- **Objetivo (MR-11, decidido):** sin mejoras del Vivero, un bot que juega bien gana unas 5 de 10. La simulación lo mide con nivel base 1, 3 y 5, como en los brotes 2 y 3.
+- **Objetivo (MR-11, decidido):** sin mejoras del Vivero, un bot que juega bien gana unas 5 de 10. La simulación lo mide con nivel base 1, 3 y 5, como en los brotes 2 y 3. Desde T-051 (RT-07), con la curación de Morris, sin mejoras no se gana y con nivel base 3 sí ("Hecho en T-051").
 
 ## Riesgos de diseño
 
@@ -156,6 +157,48 @@ Con `npm run sim`, 10 partidas por bot, con el azar fijo. El bot aprendió el da
 - **El brote dura unos 17 minutos** con las preparaciones (rondas de 85 a 104 s de ataque y el combate final, ganado, de 83 a 120 s).
 - **Hasta el jefe, ningún bot que juega bien pierde una vida:** todo se decide contra Morris. Con 30 partidas por bot, el de área gana 16 de 30 y el de muros, 2.
 - **Con el vivero, los muros vuelven a bastar:** con el nivel base 3, las disparadoras que se reponen en el combate final nacen más fuertes y las balas abren paso entre los gusanos; el de muros gana entonces 10 de 10, y más deprisa que el de área, que gasta en minas lo que ya no le hace falta.
+
+## Hecho en T-051 (28 nov 2026)
+
+Lo pidió Carmine: un 20 % más de vida y, al 30 %, la retirada. Decisiones RT-01 a RT-04 cerradas por él con la recomendación; RT-05, por defecto al hacerla; RT-06, por él al ver la primera simulación: al salir de la tierra se cura; RT-07, por él al ver la segunda: un 30 % de su vida. Reglas en `01-mecanicas.md` ("Jefe: Morris"); valores, como PROVISIONAL en `ENEMIES.morris` (vida 18.000; 19.800 con la fuerza de todos) y `MORRIS.retreat` de `balance.ts`.
+
+- **La retirada:** al 30 % de su vida, una vez. Se da la vuelta (0,7 s), retrocede 2 casillas (a 1,6 casillas por segundo, o hasta el borde derecho del césped), se mete bajo tierra 1,6 s y sale en otro carril al azar, a la misma altura. Al salir recupera el 30 % de su vida entera (del 30 % vuelve al 60 %) y va un 40 % más rápido (también al morder). Bajo tierra no le dan las balas, las minas ni la granada. Sigue soltando gusanos (RT-02).
+- **Cómo se ve:** se da la vuelta botando y retrocede mirando a la derecha; se hunde encogiendo hacia la tierra y un montículo con dos gusanitos asomando cruza al carril nuevo; sale creciendo de él y, poco después, "+30 % de vida" sube en verde sobre su cuerpo, con destellos; con prisa, deja polvo detrás. Su barra marca el 30 % y dice "¡Perdón! · se retira", "Bajo tierra" y "¡Con prisa! · +40 %"; al curarse sube al 60 % con un destello verde y la marca queda gastada.
+- **Sonido:** `morrisFlee` al darse la vuelta, `morrisBurrow` al meterse en la tierra, `morrisSurface` al salir y `morrisHeal` al curarse. Con dos alternativas cada uno en `scripts/audio/manifest.ts`; los elige Carmine de oído en `/tests/sonidos.html`.
+
+### Simulación (RT-03)
+
+Con `npm run sim`, 10 partidas por bot, con el azar fijo. Hasta el jefe no cambia nada (mismas rondas, mismos segundos): todo se decide contra Morris.
+
+| Bot | Antes (T-042) | Retirada sin curar | Curación del 40 % (RT-06) | Curación del 30 % (RT-07, la que queda) |
+|---|---|---|---|---|
+| Solo muros, 2 cañones | 0 de 10 | 0 de 10 | 0 de 10 | 0 de 10 |
+| Solo muros, 3 cañones | 0 de 10 | 9 de 10 | 0 de 10 | 0 de 10 |
+| Área, 3 cañones (MR-11) | 5 de 10 | 9 de 10 | 0 de 10 | **0 de 10** |
+| Solo muros, 3 cañones, nivel base 3 y 5 | 10 de 10 | 10 de 10 | 10 de 10 | 10 de 10 |
+| Área, 3 cañones, nivel base 3 | 10 de 10 | 10 de 10 | 6 de 10 | **9 de 10** |
+| Área, 3 cañones, nivel base 5 | 10 de 10 | 10 de 10 | 10 de 10 | 10 de 10 |
+| Área, 2 cañones, nivel base 3 | 0 de 10 | 0 de 10 | 0 de 10 | 0 de 10 |
+| Área, 2 cañones, nivel base 5 | 10 de 10 | 10 de 10 | 1 de 10 | **4 de 10** |
+
+- **Sin curar, la retirada lo hacía más fácil.** Solo con el 20 % más de vida (sin retirada), el bot de área gana 2 de 10 y el de muros, ninguna. Lo que lo cambia es el carril nuevo: en el suyo, Morris ya se ha comido los muros y sus gusanos le tapan las balas; en el nuevo se encuentra un muro entero, que lo vuelve a frenar a media marcha, y todo el fuego de un carril intacto. El +40 % de velocidad casi no cuenta: con el doble, igual. Retirarse al 15 % en vez de al 30 % lo devolvía a MR-11 (área 4 de 10, muros 0).
+- **Con la curación, se pasa al otro lado:** sin mejoras del Vivero no se gana. El combate final dura unos 140 s y lo pierden los dos bots de 3 cañones. Con un 30 % (RT-07), con nivel base 3 el bot de área ya gana 9 de 10.
+- **Cuánto curar (medido, sin aplicar), sin mejoras:**
+
+| Curación | Área, 3 cañones (MR-11: 3 a 7) | Muros, 3 cañones (MR-11: 2 o menos) | Área, 2 cañones, nivel base 5 |
+|---|---|---|---|
+| 0 % | 9 de 10 | 9 de 10 | 10 de 10 |
+| 5 % | 9 de 10 | 8 de 10 | 10 de 10 |
+| 10 % | 5 de 10 | 4 de 10 | 10 de 10 |
+| 12 % | 2 de 10 | 4 de 10 | 9 de 10 |
+| 15 % | 1 de 10 | 2 de 10 | 9 de 10 |
+| 20 % | 1 de 10 | 1 de 10 | 8 de 10 |
+| 25 % | 0 de 10 | 0 de 10 | 6 de 10 |
+| 30 % | 0 de 10 | 0 de 10 | 4 de 10 |
+| 40 % | 0 de 10 | 0 de 10 | 1 de 10 |
+
+  Es un filo: entre el 10 % y el 15 % se pasa de ganar la mitad a casi nunca, y con la retirada el bot de área y el de muros quedan a la par (lo decide el carril al que salta). Ninguna curación cumple las dos mitades de MR-11 a la vez; la que más se acerca es el 10 %.
+- **RT-07 (Carmine, 28 nov 2026): curar un 30 %.** MR-11 cambia con ella: sin mejoras, Morris ya no se gana (ni el de área ni el de muros); con nivel base 3, el de área gana 9 de 10. El test de `outbreaks.sim.ts` lo mide así ("uno que usa área no le gana sin mejoras"). Los números de la columna del 30 % son los del barrido de arriba; la simulación no se ha vuelto a pasar al cerrar la task.
 
 ## Después del brote 4
 

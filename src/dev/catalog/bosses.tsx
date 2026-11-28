@@ -33,8 +33,8 @@ const BOSS_NUMBERS: Record<BossKind, { readonly name: string; readonly values: o
   morris: { name: 'MORRIS', values: MORRIS },
 };
 
-/** Los que tienen fase 2 (cara roja, mas rapidos): se ensena su ficha en las dos. */
-const ENRAGES: Record<BossKind, boolean> = { creeper: true, elkCloner: false, brain: true, morris: false };
+/** Los que tienen fase 2 (cara roja, mas rapidos; Morris, ya retirado y con prisa, T-051): se ensena su ficha en las dos. */
+const ENRAGES: Record<BossKind, boolean> = { creeper: true, elkCloner: false, brain: true, morris: true };
 
 /** Un valor de `balance.ts` en una linea: numeros con su separador, listas separadas por comas y objetos por partes. */
 function flatten(values: object, prefix = ''): Array<[string, string]> {

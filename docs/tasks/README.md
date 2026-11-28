@@ -54,6 +54,7 @@ Una task por archivo. El tamaño es orientativo.
 | T-048 | [Interfaz] Velocidad del juego: ×1,5 y ×2 | Completada (24 nov 2026, 0.17.4) | S | Ninguna | Ninguna (VJ-01 a VJ-07 cerradas) |
 | T-049 | [Historia] Motion comic: la rebelión de la IA, los refugios y las plantas | Completada (25 nov 2026, 0.17.5) | L | T-031, T-015 | Ninguna (MC-01 a MC-12 cerradas) |
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
+| T-051 | [Jefe] Morris: más vida y la retirada al 30 % | Completada (28 nov 2026, 0.17.7) | M | T-042 | Ninguna (RT-01 a RT-07 cerradas) |
 
 ## Estados
 

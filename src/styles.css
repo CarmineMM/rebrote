@@ -495,6 +495,24 @@ body {
 /* Mordiendo sin pararse (MR-06): el rotulo late en ambar. */
 .boss-bar.is-morris.is-chewing .boss-phase { color: #ffb347; animation: boss-chew 0.5s ease-in-out infinite alternate; }
 @keyframes boss-chew { to { transform: scale(1.06); text-shadow: 0 0 8px rgba(255, 179, 71, 0.8); } }
+/* La retirada (T-051): la barra late en ambar mientras se da la vuelta y retrocede; bajo tierra, el borde de tierra y la cara se apagan. */
+.boss-bar.is-morris.is-retreating { animation: boss-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both, boss-retreat 0.6s ease-in-out infinite; }
+.boss-bar.is-morris.is-retreating .boss-phase { color: #ffb347; }
+.boss-bar.is-morris.is-buried { --boss-edge: #a7713d; border-style: dashed; }
+.boss-bar.is-morris.is-buried .boss-face { filter: brightness(0.55) saturate(0.6); }
+/* Sale curado (T-051, RT-06): un destello verde que barre la barra una vez, y la marca de su retirada ya gastada. */
+.boss-heal {
+  position: absolute; inset: 0 auto 0 0; width: var(--boss-hp); border-radius: inherit; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(184, 255, 138, 0.95) 45%, rgba(125, 255, 106, 0.9) 55%, transparent);
+  background-size: 40% 100%; background-repeat: no-repeat;
+  animation: boss-heal 1.1s ease-out 0.24s both;
+}
+@keyframes boss-heal {
+  0% { background-position: -60% 0; opacity: 1; box-shadow: 0 0 0 rgba(125, 255, 106, 0); }
+  60% { background-position: 160% 0; opacity: 1; box-shadow: 0 0 16px rgba(125, 255, 106, 0.9); }
+  100% { background-position: 160% 0; opacity: 0; box-shadow: 0 0 0 rgba(125, 255, 106, 0); }
+}
+@keyframes boss-retreat { 0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 8px rgba(255, 179, 71, 0.3); } 50% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 22px rgba(255, 179, 71, 0.85); } }
 /* Cara en miniatura: una bola ciruela con dos ojos que parpadean, una gota de sudor y un gusanito de pelo. */
 .boss-bar.is-morris .boss-face {
   width: 32px; height: 30px; border-radius: 50%; border-color: #2b1746;

@@ -2,9 +2,9 @@ import * as Phaser from 'phaser';
 import { actionCue, combatCues, grenadeTicks, mineTicks, roundCues } from '../audio/cues';
 import { sfx } from '../audio/sfx';
 import { panAt } from '../audio/voices';
-import { BOARD, BRAIN, CREEPER, ECONOMY, ELK_CLONER, ENEMIES, ICE_WALL, LIMITS, MINE, OVERLOAD, SHIELD } from '../config/balance';
+import { BOARD, BRAIN, CREEPER, ECONOMY, ELK_CLONER, ENEMIES, ICE_WALL, LIMITS, MINE, MORRIS, OVERLOAD, SHIELD } from '../config/balance';
 import { cellAt, cellCenter, type BoardPoint, type Cell } from '../core/board';
-import { enemyMaxHp, enemyReward, isBoss, isDefeated, isEnraged, isHidden, overloadFill, poemWarning, spawnEnemy, stepCombat, type BossKind, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
+import { enemyMaxHp, enemyReward, isBoss, isBuried, isDefeated, isEnraged, isHidden, isRetreating, overloadFill, poemWarning, spawnEnemy, stepCombat, type BossKind, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
 import { rollKillReward, stepIncome } from '../core/economy';
 import {
   cardCost,
@@ -1289,6 +1289,17 @@ export class BoardScene extends Phaser.Scene {
         if (view instanceof BrainView) view.revealed(event.cause);
         break;
       }
+      // Morris se retira (T-051): pide perdon y se da la vuelta, se mete bajo tierra y sale en otro carril con prisa.
+      case 'retreatStarted':
+        this.morrisView()?.retreat();
+        break;
+      case 'burrowed':
+        this.morrisView()?.burrow();
+        break;
+      case 'surfaced':
+        this.morrisView()?.surface(event.healed / enemyMaxHp('morris'));
+        this.cameras.main.shake(220, 0.004);
+        break;
       case 'overloaded':
         // La sobrecarga (T-042): al encenderse, su rotulo en el centro del cesped y un temblor; a Morris, si esta, le entra el
         // apuro. Las rayas de las tropas salen del estado (`rush`).
@@ -2917,13 +2928,21 @@ export class BoardScene extends Phaser.Scene {
         hp: Math.max(0, Math.ceil(boss.hp)),
         maxHp: enemyMaxHp(kind),
         enraged: isEnraged(boss),
-        // Creeper marca donde salta; Brain (T-039), donde entra en su fase 2.
-        jumpAt: kind === 'creeper' ? [...CREEPER.jumpAt] : kind === 'brain' ? [BRAIN.enragedBelow] : [],
+        // Creeper marca donde salta; Brain (T-039), donde entra en su fase 2; Morris (T-051), donde se retira.
+        jumpAt: kind === 'creeper' ? [...CREEPER.jumpAt] : kind === 'brain' ? [BRAIN.enragedBelow] : kind === 'morris' ? [MORRIS.retreat.below] : [],
         poem: boss.recital ? { sung: Math.min(boss.recital.sung, ELK_CLONER.poemEvery), every: ELK_CLONER.poemEvery, warning: poemWarning(boss) !== null } : null,
         hidden: boss.revealMs === null ? null : isHidden(boss),
         // Morris (T-042): cada cuanto suelta ahora un gusano (MR-07), en decimas de segundo para no avisar al HUD en cada
-        // fotograma, y si muerde algo sin pararse (MR-06).
-        brood: kind === 'morris' ? { everyMs: Math.round(broodEveryMs(this.match.round.brood?.sinceMs ?? 0) / 100) * 100, chewing: boss.attackMs !== null } : null,
+        // fotograma, si muerde algo sin pararse (MR-06) y su retirada (T-051).
+        brood:
+          kind === 'morris'
+            ? {
+                everyMs: Math.round(broodEveryMs(this.match.round.brood?.sinceMs ?? 0) / 100) * 100,
+                chewing: boss.attackMs !== null,
+                retreat: isBuried(boss) ? 'buried' : isRetreating(boss) ? 'back' : null,
+                rush: boss.retreat?.stage === 'done' ? boss.haste : null,
+              }
+            : null,
       };
     } else if (this.lastBoss && !this.lostToBoss) {
       info = { ...this.lastBoss, hp: 0 };

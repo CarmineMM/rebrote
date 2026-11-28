@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { BossInfo } from '../game/EventBus';
-import { formatSeconds } from '../i18n';
+import { formatPercent, formatSeconds } from '../i18n';
 import { useText } from './useText';
 
 interface BossBarProps {
@@ -13,7 +13,9 @@ interface BossBarProps {
  * un disquete, con una nota por verso hasta el poema entero (L-03), que se encienden segun recita; mientras anuncia el
  * poema se pone dorada y late. La de Brain (T-039), un cerebro bajo su cupula, dice si esta oculto o descubierto (oculta, se
  * apaga en el morado de la silueta, con los ojos en verde) y marca donde entra en su fase 2. La de Morris (T-042), un ovillo de
- * gusanos, dice cada cuanto suelta uno (MR-07) o, mientras muerde algo sin pararse (MR-06), que va a media marcha. Lo que pierde se ve primero
+ * gusanos, dice cada cuanto suelta uno (MR-07) o, mientras muerde algo sin pararse (MR-06), que va a media marcha; marca donde se
+ * retira (T-051) y, mientras lo hace, late y lo dice (bajo tierra, se apaga); al salir curado (RT-06), la barra destella en verde, y
+ * despues dice que va con prisa y cuanto. Lo que pierde se ve primero
  * en claro y luego se va; derrotado, lo dice cada uno a su manera. React solo pinta: la vida vive en core y llega por
  * EventBus.
  */
@@ -24,7 +26,15 @@ export function BossBar({ boss }: BossBarProps) {
   const reciting = poem?.warning ?? false;
   const veiled = !down && hidden === true;
   const chewing = !down && brood?.chewing === true;
-  const state = (down ? ' is-down' : enraged ? ' is-enraged' : reciting ? ' is-reciting' : chewing ? ' is-chewing' : '') + (veiled ? ' is-hidden' : '');
+  // Morris (T-051): a mitad de su retirada late en ambar; bajo tierra, ademas, se apaga.
+  const retreating = !down && brood?.retreat != null;
+  const buried = !down && brood?.retreat === 'buried';
+  // Hecha la retirada, sale curado (RT-06) por encima de su marca: la marca sigue gastada y la barra destella en verde.
+  const retreated = brood != null && brood.rush !== null;
+  const retreatUsed = retreating || retreated;
+  const state =
+    (down ? ' is-down' : enraged ? ' is-enraged' : reciting ? ' is-reciting' : retreating ? ' is-retreating' : chewing ? ' is-chewing' : '') +
+    (veiled ? ' is-hidden' : buried ? ' is-buried' : '');
   const t = useText();
   const status = down
     ? t.boss.caught[kind]
@@ -37,9 +47,15 @@ export function BossBar({ boss }: BossBarProps) {
           ? t.boss.hidden(enraged)
           : t.boss.revealed(enraged)
         : brood
-          ? brood.chewing
-            ? t.boss.chewing
-            : t.boss.brood(formatSeconds(brood.everyMs))
+          ? brood.retreat === 'buried'
+            ? t.boss.burrowed
+            : brood.retreat === 'back'
+              ? t.boss.retreating
+              : brood.chewing
+                ? t.boss.chewing
+                : brood.rush !== null
+                  ? t.boss.rushing(formatPercent(brood.rush - 1))
+                  : t.boss.brood(formatSeconds(brood.everyMs))
           : enraged
           ? t.boss.phase2
           : t.boss.phase1;
@@ -67,10 +83,11 @@ export function BossBar({ boss }: BossBarProps) {
         >
           <span className="boss-trail" />
           <span className="boss-fill" />
+          {retreated && !down && <span className="boss-heal" />}
           {jumpAt.map((threshold) => (
             <span
               key={threshold}
-              className={`boss-tick${fraction <= threshold ? ' is-spent' : ''}`}
+              className={`boss-tick${fraction <= threshold || retreatUsed ? ' is-spent' : ''}`}
               style={{ left: `${threshold * 100}%` }}
             />
           ))}

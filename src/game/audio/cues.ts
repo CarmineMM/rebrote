@@ -152,6 +152,20 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         break;
       // La sobrecarga (T-042): una alarma al encenderse y un respiro al apagarse, sin paneo (es de todo el tablero). Si cae el
       // jefe, se apaga con el y ya suena su derrota.
+      // La retirada de Morris (T-051): suena al darse la vuelta, al meterse en la tierra y al salir, desde donde esta; al salir,
+      // si recupera vida (RT-06), tambien su curacion.
+      case 'retreatStarted':
+        cues.push(at('morrisFlee', event.from));
+        break;
+      case 'burrowed':
+        cues.push(at('morrisBurrow', enemies.get(event.enemyId)?.x ?? BOARD.columns / 2));
+        break;
+      case 'surfaced': {
+        const x = enemies.get(event.enemyId)?.x ?? BOARD.columns / 2;
+        cues.push(at('morrisSurface', x));
+        if (event.healed > 0) cues.push(at('morrisHeal', x));
+        break;
+      }
       case 'overloaded':
         if (event.active) cues.push(centered('overloadOn'));
         else if (!bossDown) cues.push(centered('overloadOff'));

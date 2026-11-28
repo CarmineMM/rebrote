@@ -9,7 +9,9 @@ import {
   fireIntervalMs,
   hopGait,
   isBoss,
+  isBuried,
   isEnraged,
+  isRetreating,
   isHidden,
   leavesClone,
   mineBlast,
@@ -233,6 +235,10 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
   if (enemy.kind === 'morris') {
     rows.push({ label: t.stats.chew, value: t.stats.chewValue, note: t.stats.chewNote });
     rows.push({ label: t.stats.brood, value: t.stats.broodValue(formatSeconds(MORRIS.brood.startEveryMs)), note: t.stats.broodNote(formatSeconds(MORRIS.brood.minEveryMs)) });
+    // T-051: su retirada, una vez, con poca vida, y lo que recupera al salir (RT-06). Hecha, su velocidad ya la lleva (`haste`).
+    const { below, cells, rush, heal } = MORRIS.retreat;
+    const note = t.stats.retreatNote(formatNumber(cells), formatPercent(heal), formatPercent(rush - 1));
+    rows.push({ label: t.stats.retreat, value: t.stats.retreatValue(formatPercent(below)), note });
   }
   // Skipper (T-038) y Brain (T-039): cuanto salta y cuanto descansa (Brain, el de su fase); su velocidad es la media de los dos.
   const gait = hopGait(enemy);
@@ -265,6 +271,9 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
   if (enemy.hop?.stage === 'air') tags.push({ text: t.tags.airborne, tone: 'alert' });
   else if (enemy.hop && enemy.attackMs === null && enemy.hop.ms <= gait.crouchMs) tags.push({ text: t.tags.crouching, tone: 'alert' });
   if (boss && isEnraged(enemy)) tags.push({ text: t.tags.enraged, tone: 'alert' });
+  // Morris (T-051): a mitad de su retirada, y bajo tierra.
+  if (isBuried(enemy)) tags.push({ text: t.tags.buried, tone: 'alert' });
+  else if (isRetreating(enemy)) tags.push({ text: t.tags.retreating, tone: 'alert' });
   if (enemy.jump) tags.push({ text: t.tags.jumping, tone: 'alert' });
   else if (poemWarning(enemy) !== null) tags.push({ text: t.tags.poem, tone: 'alert' });
   else if (enemy.attackMs !== null && stats.attack === 'verse') {

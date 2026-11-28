@@ -481,6 +481,24 @@ describe('Morris y la sobrecarga (T-042)', () => {
     expect(roundCues([{ type: 'brooded', lane: 3 }], 9)).toEqual([{ id: 'morrisBrood', pan: panAt(BOARD.columns, BOARD.columns) }]);
   });
 
+  it('su retirada (T-051) suena al darse la vuelta, al meterse en la tierra y al salir curado, desde su columna', () => {
+    const state = spawnEnemy(createMatch(0, 0, 'morris'), 'morris', 2, 6);
+    const [morris] = state.enemies;
+    const events: CombatEvent[] = [
+      { type: 'retreatStarted', enemyId: morris.id, from: 5, to: 7 },
+      { type: 'burrowed', enemyId: morris.id, fromLane: 2, toLane: 0 },
+      { type: 'surfaced', enemyId: morris.id, lane: 0, healed: 5940 },
+    ];
+    expect(combatCues(events, state)).toEqual([
+      { id: 'morrisFlee', pan: panAt(5, BOARD.columns) },
+      { id: 'morrisBurrow', pan: panAt(6, BOARD.columns) },
+      { id: 'morrisSurface', pan: panAt(6, BOARD.columns) },
+      { id: 'morrisHeal', pan: panAt(6, BOARD.columns) },
+    ]);
+    // Ya con la vida entera, sale sin curarse: no suena la curacion.
+    expect(combatCues([{ type: 'surfaced', enemyId: morris.id, lane: 0, healed: 0 }], state)).toEqual([{ id: 'morrisSurface', pan: panAt(6, BOARD.columns) }]);
+  });
+
   it('si cae, suena su derrota: no la de los suyos ni el respiro de la sobrecarga, que se apaga con el', () => {
     let state = spawnEnemy(createMatch(0, 0, 'morris'), 'morris', 2, 6);
     state = spawnEnemy(state, 'worm', 0, 6);

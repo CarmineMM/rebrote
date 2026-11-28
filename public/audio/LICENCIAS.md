@@ -70,6 +70,10 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `morrisDefeated` | Kenney Digital Audio: `phaserDown3.ogg` + Kenney Digital Audio: `powerUp4.ogg` (-4 dB, +260 ms) + Kenney Impact Sounds: `footstep_grass_001.ogg` (-6 dB, +380 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `overloadOn` | jsfxr: receta `alarmLow` | propio, generado con jsfxr (dominio público) |
 | `overloadOff` | jsfxr: receta `powerDown` (velocidad 1.3, -6 dB) | propio, generado con jsfxr (dominio público) |
+| `morrisFlee` | Kenney RPG Audio: `cloth3.ogg` (velocidad 1.25) + Kenney Impact Sounds: `footstep_grass_003.ogg` (-6 dB, +140 ms) + Kenney Impact Sounds: `footstep_grass_000.ogg` (-9 dB, +260 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `morrisBurrow` | Kenney Impact Sounds: `impactMining_001.ogg` (sin agudos por encima de 3000 Hz, -8 dB) + Kenney Impact Sounds: `footstep_grass_004.ogg` (+80 ms) + Kenney Impact Sounds: `footstep_grass_002.ogg` (-3 dB, +190 ms) + jsfxr: receta `womp` (velocidad 0.8, -8 dB, +260 ms) | CC0 1.0 (Kenney, www.kenney.nl) + propio, generado con jsfxr (dominio público) |
+| `morrisSurface` | Kenney Impact Sounds: `impactSoft_medium_002.ogg` (-2 dB) + Kenney Impact Sounds: `footstep_grass_001.ogg` (-4 dB, +40 ms) + jsfxr: receta `pixelPop` (velocidad 0.75, -7 dB, +70 ms) | CC0 1.0 (Kenney, www.kenney.nl) + propio, generado con jsfxr (dominio público) |
+| `morrisHeal` | Kenney Digital Audio: `phaserUp3.ogg` (-6 dB, +120 ms) + Kenney Digital Audio: `powerUp4.ogg` (-5 dB, +220 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `relocate` | Kenney Impact Sounds: `footstep_grass_002.ogg` (recortado 0-240 ms, -3 dB) + Kenney Interface Sounds: `drop_002.ogg` (+140 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `grenadeThrow` | Kenney RPG Audio: `cloth3.ogg` (velocidad 1.15) + jsfxr: receta `jumpUp` (-10 dB, +60 ms) | CC0 1.0 (Kenney, www.kenney.nl) + propio, generado con jsfxr (dominio público) |
 | `grenadeLand` | Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (-2 dB) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 120-540 ms, -7 dB) | CC0 1.0 (Kenney, www.kenney.nl) |

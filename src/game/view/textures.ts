@@ -96,6 +96,7 @@ import {
   paintMorrisSegment,
   paintMorrisTally,
   paintMorrisTallyMark,
+  paintMorrisMound,
   paintMorrisWormlet,
   type MorrisDesign,
   type MorrisMood,
@@ -357,6 +358,8 @@ export const MORRIS_TEX = {
   head: (design: MorrisDesign, mood: MorrisMood) => `morris-${design}-head-${mood}`,
   segment: (design: MorrisDesign, variant: 0 | 1) => `morris-${design}-segment-${variant}`,
   wormlet: 'morris-wormlet',
+  /** El montículo de tierra de su retirada (T-051). */
+  mound: 'morris-mound',
   tally: 'morris-tally',
   tallyMark: 'morris-tally-mark',
 } as const;
@@ -367,12 +370,13 @@ export const MORRIS_TEX = {
  */
 export function registerMorrisTextures(scene: Phaser.Scene, designs: readonly MorrisDesign[] = [MORRIS_DESIGN]): void {
   const paint = (key: string, width: number, height: number, painter: Painter) => paintTexture(scene, artScale, key, width, height, painter);
-  const { head, segment, wormlet } = MORRIS_SIZE;
+  const { head, segment, wormlet, mound } = MORRIS_SIZE;
   for (const design of designs) {
     for (const mood of MORRIS_MOODS) paint(MORRIS_TEX.head(design, mood), head.width, head.height, (ctx) => paintMorrisHead(ctx, design, mood));
     for (const variant of [0, 1] as const) paint(MORRIS_TEX.segment(design, variant), segment.size, segment.size, (ctx) => paintMorrisSegment(ctx, design, variant));
   }
   paint(MORRIS_TEX.wormlet, wormlet.width, wormlet.height, paintMorrisWormlet);
+  paint(MORRIS_TEX.mound, mound.width, mound.height, paintMorrisMound);
   paint(MORRIS_TEX.tally, MORRIS_TALLY.width, MORRIS_TALLY.height, paintMorrisTally);
   paint(MORRIS_TEX.tallyMark, MORRIS_TALLY.cell, MORRIS_TALLY.cell, paintMorrisTallyMark);
 }
