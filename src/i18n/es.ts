@@ -409,6 +409,10 @@ export const es = {
     /** Morris (T-042): cada cuanto suelta un gusano (MR-07), y mientras muerde algo, que va a la mitad (MR-06). */
     brood: (time: string) => `Un gusano cada ${time}`,
     chewing: '¡Mordiendo! · a media marcha',
+    /** Morris (T-051): su retirada al quedarle poca vida, bajo tierra, y despues, con prisa (lo que acelera, de `MORRIS.retreat.rush`). */
+    retreating: '¡Perdón! · se retira',
+    burrowed: 'Bajo tierra',
+    rushing: (percent: string) => `¡Con prisa! · +${percent}`,
   },
 
   level: {
@@ -949,6 +953,10 @@ export const es = {
     chew: ['¡Disculpa, voy con prisa!', '¡Perdón por el mordisco!', '¡No puedo frenar!'],
     /** Al encenderse la sobrecarga (T-042). */
     overload: '¡Ay, que esto se llena!',
+    /** T-051: al quedarle poca vida, antes de darse la vuelta y retroceder. */
+    retreat: '¡Perdón, perdón! ¡Ya me voy!',
+    /** T-051 (RT-06): sube sobre el al salir de la tierra, en verde: lo que recupera, en parte de su vida entera. */
+    healed: (percent: string) => `+${percent} de vida`,
     escape: '¡Lo siento muchísimo! ¿Me perdonas?',
     cheer: '¡Perdón! ¡Perdón! ¡Pero qué de copias!',
     preparing: 'Contando máquinas… uno, dos, ¿dos? ¡Me he vuelto a copiar!',
@@ -1019,6 +1027,11 @@ export const es = {
       chew: 'Al morder',
       chewValue: 'Sigue a media marcha',
       chewNote: 'nada lo para',
+      /** Morris (T-051): su retirada, una vez, con poca vida. */
+      retreat: 'Con poca vida',
+      retreatValue: (percent: string) => `Al ${percent}, se retira`,
+      retreatNote: (cells: string, heal: string, percent: string) =>
+        `retrocede hasta ${cells} casillas, cambia de carril bajo tierra y vuelve con un ${heal} más de vida y un ${percent} más rápido`,
       speed: 'Velocidad',
       speedValue: (cells: string) => `${cells} casillas/s`,
       crosses: (seconds: number) => `cruza el jardín en ${seconds} s`,
@@ -1068,6 +1081,9 @@ export const es = {
       /** Skipper (T-038) en mitad de un salto, o agachado para el siguiente. */
       airborne: 'En el aire: no le dan las balas',
       crouching: '¡Va a saltar!',
+      /** Morris (T-051) en su retirada, y bajo tierra. */
+      retreating: '¡Se retira!',
+      buried: 'Bajo tierra: no le dan las balas',
       /** Una tropa de un brote anterior que vuelve con el color del brote que la recluta (T-041, MT-02). */
       recruited: (boss: string) => `Reclutado por ${boss}`,
     },
@@ -1181,7 +1197,7 @@ export const es = {
         brain: (cells: string) =>
           `Avanza oculto, a saltos de ${cells} casillas por encima de plantas y minas, y las plantas no le apuntan. Solo lo para un escudo: cae delante, se descubre y lo muerde. Una mina o la granada que estalla a su lado también lo descubre un rato. Si cruza el jardín, se pierde la partida.`,
         morris:
-          'Nada lo para: muerde lo que toca y, mientras, sigue a media marcha. Suelta gusanos por los cinco carriles, cada vez más seguido, y los suyos se comen las balas que van hacia él. Si cruza el jardín, se pierde la partida.',
+          'Nada lo para: muerde lo que toca y, mientras, sigue a media marcha. Suelta gusanos por los cinco carriles, cada vez más seguido, y los suyos se comen las balas que van hacia él. Con poca vida pide perdón, retrocede, cambia de carril bajo tierra y vuelve curado y con prisa. Si cruza el jardín, se pierde la partida.',
       },
     },
   },

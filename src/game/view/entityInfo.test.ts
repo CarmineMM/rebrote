@@ -287,6 +287,21 @@ describe('ficha de Morris y de lo que acelera la sobrecarga (T-042)', () => {
     expect(enemyInfo(enemy('morris'))).toMatchObject({ subtitle: 'The Unstoppable · outbreak 4 boss' });
   });
 
+  it('su retirada (T-051): la cuenta, y dice cuando se retira, cuando esta bajo tierra y, despues, lo que acelera', () => {
+    const morris = enemy('morris');
+    expect(stat(enemyInfo(morris), 'Con poca vida')).toMatchObject({
+      value: 'Al 30 %, se retira',
+      note: 'retrocede hasta 2 casillas, cambia de carril bajo tierra y vuelve con un 30 % más de vida y un 40 % más rápido',
+    });
+    const retreat = { stage: 'back' as const, ms: 0, from: 6, to: 8, fromLane: 1, toLane: 3 };
+    expect(enemyInfo({ ...morris, retreat }).tags).toContainEqual({ text: '¡Se retira!', tone: 'alert' });
+    expect(enemyInfo({ ...morris, retreat: { ...retreat, stage: 'burrow', ms: 800 } }).tags).toContainEqual({ text: 'Bajo tierra: no le dan las balas', tone: 'alert' });
+    const done = enemyInfo({ ...morris, haste: 1.4, retreat: { ...retreat, stage: 'done' } });
+    expect(done.tags).toContainEqual({ text: 'Acelerado +40 %', tone: 'haste' });
+    expect(done.tags.some((tag) => tag.text === '¡Se retira!')).toBe(false);
+    expect(stat(done, 'Velocidad')?.value).toBe(`${formatNumber(ENEMIES.morris.speed * 1.4, 2)} casillas/s`);
+  });
+
   it('con la sobrecarga encendida, la ficha de una tropa dice lo que la acelera; la de Morris no', () => {
     expect(enemyInfo(enemy('worm'), true).tags).toContainEqual({ text: 'Sobrecarga: +25 %', tone: 'haste' });
     expect(enemyInfo(enemy('worm'), false).tags.some((tag) => tag.text.startsWith('Sobrecarga'))).toBe(false);

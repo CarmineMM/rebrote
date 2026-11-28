@@ -382,6 +382,26 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [digital('phaserDown3'), digital('powerUp4', { delayMs: 260, gainDb: -4 }), impact('footstep_grass_001', { delayMs: 380, gainDb: -6 })],
     alternatives: [[digital('lowDown'), digital('pepSound2', { delayMs: 200 })], sfxr('powerDown')],
   },
+  morrisFlee: {
+    about: 'Morris se da la vuelta para irse (T-051): un arrastre blando que se aleja deprisa, como quien se escabulle',
+    pick: [rpg('cloth3', { rate: 1.25 }), impact('footstep_grass_003', { delayMs: 140, gainDb: -6 }), impact('footstep_grass_000', { delayMs: 260, gainDb: -9 })],
+    alternatives: [[rpg('cloth1', { rate: 1.4 }), sfxr('jumpUp', { rate: 0.7, gainDb: -12 })], digital('phaserDown2', { lengthMs: 380, fadeOutMs: 180, gainDb: -6 })],
+  },
+  morrisBurrow: {
+    about: 'Morris se mete bajo tierra (T-051): tierra que se abre, removida, y un plop hondo que se hunde',
+    pick: [impact('impactMining_001', { gainDb: -8, lowpassHz: 3000 }), impact('footstep_grass_004', { delayMs: 80 }), impact('footstep_grass_002', { delayMs: 190, gainDb: -3 }), sfxr('womp', { rate: 0.8, delayMs: 260, gainDb: -8 })],
+    alternatives: [[impact('impactSoft_heavy_001'), impact('footstep_grass_001', { delayMs: 120 })], [impact('impactMining_003', { gainDb: -6 }), sfxr('womp', { rate: 0.7, delayMs: 140, gainDb: -6 })]],
+  },
+  morrisSurface: {
+    about: 'Morris sale de la tierra en otro carril, con prisa (T-051): la tierra revienta hacia arriba con un pop',
+    pick: [impact('impactSoft_medium_002', { gainDb: -2 }), impact('footstep_grass_001', { delayMs: 40, gainDb: -4 }), sfxr('pixelPop', { rate: 0.75, delayMs: 70, gainDb: -7 })],
+    alternatives: [[impact('impactPunch_medium_001', { gainDb: -4 }), impact('footstep_grass_003', { delayMs: 60 })], [impact('impactSoft_heavy_002'), sfxr('jumpUp', { rate: 1.1, delayMs: 50, gainDb: -10 })]],
+  },
+  morrisHeal: {
+    about: 'Morris sale de la tierra curado (T-051, RT-06): un barrido digital que sube y se llena, como una barra que se recarga',
+    pick: [digital('phaserUp3', { delayMs: 120, gainDb: -6 }), digital('powerUp4', { delayMs: 220, gainDb: -5 })],
+    alternatives: [[sfxr('swell', { delayMs: 100, gainDb: -6 }), digital('powerUp2', { delayMs: 300, gainDb: -6 })], digital('powerUp8', { delayMs: 150, gainDb: -4 })],
+  },
   overloadOn: {
     about: 'Se enciende la sobrecarga (T-042): la alarma de una maquina sin recursos, que sube',
     // Elegido de oido por Carmine (23 nov 2026).

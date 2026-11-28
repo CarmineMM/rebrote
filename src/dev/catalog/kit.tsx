@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { BOARD, BRAIN, CREEPER } from '../../game/config/balance';
+import { BOARD, BRAIN, CREEPER, MORRIS } from '../../game/config/balance';
 import { enemyMaxHp, isEnraged, jumpsCrossed, spawnEnemy, type Enemy, type EnemyKind } from '../../game/core/combat';
 import { createMatch } from '../../game/core/match';
 import type { OutbreakId } from '../../game/core/outbreaks';
@@ -77,7 +77,10 @@ export function usePhotoScene(): Phaser.Scene | null {
   return scene;
 }
 
-/** Fase del enemigo de muestra: la de un jefe en su fase 2 (Creeper y Brain), con la vida justo por debajo del umbral. */
+/**
+ * Fase del enemigo de muestra: la de un jefe en su fase 2 (Creeper y Brain), con la vida justo por debajo del umbral; la de
+ * Morris (T-051), ya retirado y con prisa.
+ */
 export interface SampleOptions {
   readonly clone?: boolean;
   readonly enraged?: boolean;
@@ -94,6 +97,13 @@ export function sampleEnemy(kind: EnemyKind, level: number, { clone = false, enr
     const below = kind === 'creeper' ? CREEPER.enragedBelow : BRAIN.enragedBelow;
     enemy = { ...enemy, hp: enemyMaxHp(kind, level) * below * 0.98 };
     enemy = { ...enemy, jumpsUsed: jumpsCrossed(enemy) };
+  }
+  if (enraged && kind === 'morris') {
+    // Despues de su retirada (T-051): la empezo justo bajo `below` y salio curado (RT-06) y con prisa.
+    const lane = enemy.lane;
+    const { below, heal, rush } = MORRIS.retreat;
+    enemy = { ...enemy, hp: enemyMaxHp(kind) * Math.min(1, below * 0.98 + heal), haste: rush };
+    enemy = { ...enemy, retreat: { stage: 'done', ms: 0, from: enemy.x, to: enemy.x, fromLane: lane, toLane: lane } };
   }
   return enemy;
 }

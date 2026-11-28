@@ -1922,6 +1922,162 @@
       ]
     },
     {
+      "id": "morrisFlee",
+      "about": "Morris se da la vuelta para irse (T-051): un arrastre blando que se aleja deprisa, como quien se escabulle",
+      "spec": {
+        "bus": "world",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/morrisFlee",
+          "source": "Kenney RPG Audio: `cloth3.ogg` (velocidad 1.25) + Kenney Impact Sounds: `footstep_grass_003.ogg` (-6 dB, +140 ms) + Kenney Impact Sounds: `footstep_grass_000.ogg` (-9 dB, +260 ms)",
+          "seconds": 0.804
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/morrisFlee/1",
+          "source": "Kenney RPG Audio: `cloth1.ogg` (velocidad 1.4) + jsfxr: receta `jumpUp` (velocidad 0.7, -12 dB)",
+          "seconds": 0.466,
+          "recipes": [
+            {
+              "name": "jumpUp",
+              "code": "1111111UE2QmoXVboXukT1QL2fZNrqfaKQawBFiCtQ3W3sZG2R8nLcHTJ9vEKX7i9L4gjfxDLno2dqetn3vxpwk71NZmtcZQxwpNkpVv1KxP5YbPmoP6MB5"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/morrisFlee/2",
+          "source": "Kenney Digital Audio: `phaserDown2.ogg` (recortado 0-380 ms, -6 dB)",
+          "seconds": 0.25,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "morrisBurrow",
+      "about": "Morris se mete bajo tierra (T-051): tierra que se abre, removida, y un plop hondo que se hunde",
+      "spec": {
+        "bus": "world",
+        "volume": 0.7,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/morrisBurrow",
+          "source": "Kenney Impact Sounds: `impactMining_001.ogg` (sin agudos por encima de 3000 Hz, -8 dB) + Kenney Impact Sounds: `footstep_grass_004.ogg` (+80 ms) + Kenney Impact Sounds: `footstep_grass_002.ogg` (-3 dB, +190 ms) + jsfxr: receta `womp` (velocidad 0.8, -8 dB, +260 ms)",
+          "seconds": 0.88
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/morrisBurrow/1",
+          "source": "Kenney Impact Sounds: `impactSoft_heavy_001.ogg` + Kenney Impact Sounds: `footstep_grass_001.ogg` (+120 ms)",
+          "seconds": 0.791,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/morrisBurrow/2",
+          "source": "Kenney Impact Sounds: `impactMining_003.ogg` (-6 dB) + jsfxr: receta `womp` (velocidad 0.7, -6 dB, +140 ms)",
+          "seconds": 0.719,
+          "recipes": [
+            {
+              "name": "womp",
+              "code": "34T6PkuZgh5KamNXFEVS5cckD5Ekg5QmMKVxSdNQVXi7VZ4uCe94gUt3rgm83zLtwGTNr2eQ4LejsorTv8qdQhLJD9RVaHVaCy9Z71KFJe7DPyVazjrrCyPMH"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morrisSurface",
+      "about": "Morris sale de la tierra en otro carril, con prisa (T-051): la tierra revienta hacia arriba con un pop",
+      "spec": {
+        "bus": "world",
+        "volume": 0.75,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/morrisSurface",
+          "source": "Kenney Impact Sounds: `impactSoft_medium_002.ogg` (-2 dB) + Kenney Impact Sounds: `footstep_grass_001.ogg` (-4 dB, +40 ms) + jsfxr: receta `pixelPop` (velocidad 0.75, -7 dB, +70 ms)",
+          "seconds": 0.711
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/morrisSurface/1",
+          "source": "Kenney Impact Sounds: `impactPunch_medium_001.ogg` (-4 dB) + Kenney Impact Sounds: `footstep_grass_003.ogg` (+60 ms)",
+          "seconds": 0.726,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/morrisSurface/2",
+          "source": "Kenney Impact Sounds: `impactSoft_heavy_002.ogg` + jsfxr: receta `jumpUp` (velocidad 1.1, -10 dB, +50 ms)",
+          "seconds": 0.569,
+          "recipes": [
+            {
+              "name": "jumpUp",
+              "code": "1111111UE2QmoXVboXukT1QL2fZNrqfaKQawBFiCtQ3W3sZG2R8nLcHTJ9vEKX7i9L4gjfxDLno2dqetn3vxpwk71NZmtcZQxwpNkpVv1KxP5YbPmoP6MB5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morrisHeal",
+      "about": "Morris sale de la tierra curado (T-051, RT-06): un barrido digital que sube y se llena, como una barra que se recarga",
+      "spec": {
+        "bus": "world",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/morrisHeal",
+          "source": "Kenney Digital Audio: `phaserUp3.ogg` (-6 dB, +120 ms) + Kenney Digital Audio: `powerUp4.ogg` (-5 dB, +220 ms)",
+          "seconds": 0.4
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/morrisHeal/1",
+          "source": "jsfxr: receta `swell` (-6 dB, +100 ms) + Kenney Digital Audio: `powerUp2.ogg` (-6 dB, +300 ms)",
+          "seconds": 1.285,
+          "recipes": [
+            {
+              "name": "swell",
+              "code": "6mTagprjRb3PkcgV9qv7x6WXMEQ1EhNjkmfKE7Pud4RcnJMPcHWZxYvqLsbhCAPWCdh4srQFCsVjzFtFtYonqqgmjxPao6jsEe6qPjgNZhdrpSMnP6EzckBdh"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/morrisHeal/2",
+          "source": "Kenney Digital Audio: `powerUp8.ogg` (-4 dB, +150 ms)",
+          "seconds": 0.258,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "relocate",
       "about": "Recolocar una disparadora (T-021): sale de la tierra con un tirón y se vuelve a plantar con un bloop",
       "spec": {

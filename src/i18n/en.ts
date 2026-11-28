@@ -330,6 +330,9 @@ export const en: Dictionary = {
     revealed: (enraged) => (enraged ? 'Spotted! · phase 2' : 'Spotted!'),
     brood: (time) => `A worm every ${time}`,
     chewing: 'Chewing! · at half speed',
+    retreating: 'Sorry! · backing off',
+    burrowed: 'Underground',
+    rushing: (percent) => `In a hurry! · +${percent}`,
   },
 
   level: {
@@ -736,6 +739,8 @@ export const en: Dictionary = {
     brood: ['Oops, another one!', 'Sorry, I copy myself!', 'Sorry! I only wanted to count you all!', 'Somebody stop me!', "Oh no, they're getting away!"],
     chew: ["Excuse me, I'm in a hurry!", 'Sorry about the bite!', "I can't brake!"],
     overload: "Oh dear, it's filling up!",
+    retreat: "Sorry, sorry! I'm leaving!",
+    healed: (percent) => `+${percent} health`,
     escape: "I'm so, so sorry! Will you forgive me?",
     cheer: 'Sorry! Sorry! But look at all those copies!',
     preparing: 'Counting machines… one, two, two? I copied myself again!',
@@ -798,6 +803,9 @@ export const en: Dictionary = {
       chew: 'When it bites',
       chewValue: 'Keeps going at half speed',
       chewNote: 'nothing stops it',
+      retreat: 'When hurt',
+      retreatValue: (percent) => `At ${percent}, it retreats`,
+      retreatNote: (cells, heal, percent) => `backs off up to ${cells} tiles, switches lanes underground and comes back with ${heal} more health and ${percent} faster`,
       speed: 'Speed',
       speedValue: (cells) => `${cells} tiles/s`,
       crosses: (seconds) => `crosses the garden in ${seconds} s`,
@@ -838,6 +846,8 @@ export const en: Dictionary = {
       revealed: 'Spotted',
       airborne: 'In the air: shots miss it',
       crouching: 'About to hop!',
+      retreating: 'Retreating!',
+      buried: 'Underground: shots miss it',
       recruited: (boss: string) => `Recruited by ${boss}`,
     },
     shooter: {
@@ -936,7 +946,7 @@ export const en: Dictionary = {
         brain: (cells) =>
           `Moves hidden, hopping ${cells} tiles at a time over plants and mines, and plants don't aim at it. Only a shield stops it: it lands in front, shows itself and bites it. A mine or the grenade going off next to it also gives it away for a while. If it crosses the garden, you lose the game.`,
         morris:
-          'Nothing stops it: it bites whatever it touches and keeps going at half speed. It sheds worms down all five lanes, faster and faster, and its worms soak up the shots meant for it. If it crosses the garden, you lose the game.',
+          'Nothing stops it: it bites whatever it touches and keeps going at half speed. It sheds worms down all five lanes, faster and faster, and its worms soak up the shots meant for it. When badly hurt it apologizes, backs off, switches lanes underground and comes back healed and in a hurry. If it crosses the garden, you lose the game.',
       },
     },
   },

@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { BRAIN, CREEPER, ELK_CLONER, ENEMIES, VERSE } from '../game/config/balance';
-import { enemyMaxHp, hopGait, spawnEnemy, type BossKind, type Enemy, type Verse } from '../game/core/combat';
+import { advanceRetreat, enemyMaxHp, hopGait, isRetreating, spawnEnemy, type BossKind, type Enemy, type Verse } from '../game/core/combat';
 import { createMatch, createWall } from '../game/core/match';
 import { createShooter } from '../game/core/plants';
 import { applyPostFx, fitCamera } from '../game/scenes/sceneKit';
@@ -52,6 +52,7 @@ export type BossAction =
   | 'talk'
   | 'brood'
   | 'overload'
+  | 'retreat'
   | 'omen'
   | 'die'
   | 'escape'
@@ -79,7 +80,8 @@ export const BOSS_ACTIONS: Record<BossKind, ReadonlyArray<readonly [BossAction, 
   // Brain (T-039): "Andar" es botar sin parar en su sitio; "Saltar", un salto; "Ocultarse", alternar oculto y descubierto.
   brain: [...COMMON, ['hop', 'Saltar'], ['hide', 'Ocultarse / descubrirse'], ['rage', 'Fase 2'], ['talk', 'Hablar'], ...ENDINGS],
   // Morris (T-042): "Morder" es el mordisco al paso, sin pararse (MR-06); "Soltar gusano" (MR-07) y la sobrecarga, encender y apagar.
-  morris: [...COMMON, ['brood', 'Soltar gusano'], ['overload', 'Sobrecarga'], ['talk', 'Hablar'], ...ENDINGS],
+  // La retirada (T-051): pide perdon, se da la vuelta, retrocede y sale de la tierra en otro carril, con prisa.
+  morris: [...COMMON, ['brood', 'Soltar gusano'], ['overload', 'Sobrecarga'], ['retreat', 'Retirada'], ['talk', 'Hablar'], ...ENDINGS],
 };
 
 /** Lo que hace "Ver todo seguido": cada accion y cuanto se espera despues. */
@@ -87,7 +89,7 @@ const DEMO: Record<BossKind, ReadonlyArray<readonly [BossAction, number]>> = {
   creeper: [['bite', 1200], ['hit', 700], ['jump', 2600], ['rage', 2200], ['jump', 2200], ['freeze', 2400], ['burn', 2400], ['rage', 1500], ['talk', 2400], ['die', 2400], ['omen', 11000], ['cheer', 3000]],
   elkCloner: [['verse', 3000], ['bite', 1200], ['hit', 700], ['verse', 3200], ['poem', 7800], ['freeze', 2400], ['burn', 2400], ['blast', 1500], ['die', 2400], ['omen', 11000], ['escape', 2600]],
   brain: [['hop', 4200], ['hide', 1800], ['hop', 4200], ['hide', 1600], ['bite', 1400], ['hit', 700], ['talk', 2600], ['rage', 2600], ['hop', 3600], ['freeze', 2400], ['burn', 2400], ['die', 2400], ['omen', 11000], ['cheer', 3000]],
-  morris: [['walk', 1600], ['brood', 1400], ['bite', 1400], ['brood', 1200], ['hit', 700], ['overload', 2600], ['brood', 900], ['brood', 1400], ['overload', 1200], ['freeze', 2400], ['burn', 2400], ['talk', 2600], ['walk', 400], ['die', 2400], ['omen', 11000], ['escape', 2600]],
+  morris: [['walk', 1600], ['brood', 1400], ['bite', 1400], ['brood', 1200], ['hit', 700], ['overload', 2600], ['brood', 900], ['brood', 1400], ['overload', 1200], ['freeze', 2400], ['burn', 2400], ['talk', 2600], ['retreat', 5600], ['walk', 400], ['die', 2400], ['omen', 11000], ['escape', 2600]],
 };
 
 const LABEL_STYLE = { fontFamily: 'ui-rounded, "Nunito", system-ui, sans-serif', fontStyle: '900', color: '#ffffff', stroke: '#1d2b1f', strokeThickness: 7 };
@@ -497,6 +499,16 @@ export class BossMovesScene extends Phaser.Scene {
         // Suelta un gusano (MR-07): se le desprende uno; en la partida, el de verdad sale por el agujero de otro carril.
         if (view instanceof MorrisView) view.brooded(Math.floor(Math.random() * 5));
         break;
+      case 'retreat':
+        // La retirada (T-051), con las reglas de `combat.ts`. Si ya se retiro, vuelve a su sitio para repetirla.
+        if (view instanceof MorrisView && !isRetreating(enemy)) {
+          const ready: Enemy = enemy.retreat ? { ...enemy, lane: STAGE.lane, x: STAGE.x, haste: 1, retreat: null } : enemy;
+          this.stride = 0;
+          this.walking = false;
+          this.enemy = advanceRetreat(ready, 0).enemy;
+          view.retreat();
+        }
+        break;
       case 'overload':
         if (view instanceof MorrisView) {
           this.overload = !this.overload;
@@ -542,7 +554,7 @@ export class BossMovesScene extends Phaser.Scene {
     const enemy = this.enemy;
     if (!enemy || !this.view) return;
     let next: Enemy = enemy;
-    if (this.walking && !enemy.jump && next.recital?.poemMs == null) this.stride += (ENEMIES[enemy.kind].speed * delta) / 1000;
+    if (this.walking && !enemy.jump && !isRetreating(enemy) && next.recital?.poemMs == null) this.stride += (ENEMIES[enemy.kind].speed * enemy.haste * delta) / 1000;
     // Mordisco: se echa atras mientras carga (`attackMs`) y se lanza al acabar.
     if (this.biteMs !== null) {
       this.biteMs -= delta;
@@ -557,6 +569,7 @@ export class BossMovesScene extends Phaser.Scene {
     if (next.burn) next = { ...next, burn: next.burn.ms > delta ? { ...next.burn, ms: next.burn.ms - delta } : null };
     next = this.stepRecital(next, delta);
     next = this.stepJump(next, delta);
+    next = this.stepRetreat(next, delta);
     let stride = this.stride;
     if (next.kind === 'brain') {
       const view = this.view;
@@ -602,6 +615,21 @@ export class BossMovesScene extends Phaser.Scene {
     view.land();
     this.cameras.main.shake(200, 0.005);
     return { ...enemy, jump: null };
+  }
+
+  /** Retirada de Morris (T-051): la avanza `advanceRetreat` y la vista anima lo que pasa. */
+  private stepRetreat(enemy: Enemy, delta: number): Enemy {
+    const view = this.view;
+    if (!isRetreating(enemy) || !(view instanceof MorrisView)) return enemy;
+    const step = advanceRetreat(enemy, delta);
+    for (const event of step.events) {
+      if (event.type === 'burrowed') view.burrow();
+      if (event.type === 'surfaced') {
+        view.surface(event.healed / enemyMaxHp('morris'));
+        this.cameras.main.shake(220, 0.004);
+      }
+    }
+    return step.enemy;
   }
 
   private launch(verse: Verse): void {

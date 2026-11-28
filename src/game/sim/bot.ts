@@ -1,6 +1,6 @@
 import { BOARD, COSTS, LIMITS } from '../config/balance';
 import type { Cell } from '../core/board';
-import { enemyReach, enemyReward, hops, isAirborne, isDefeated, isHidden, isShield, onLawn, poemWarning, stepCombat, type Enemy } from '../core/combat';
+import { enemyReach, enemyReward, hops, isAirborne, isDefeated, isHidden, isOutOfReach, isShield, onLawn, poemWarning, stepCombat, type Enemy } from '../core/combat';
 import { MINE } from '../config/balance';
 import { stepIncome } from '../core/economy';
 import { cardPlay, earn, fusionBlocker, fusePlants, levelUpOffer, levelUpPlant, playCard, plantAt, sownAt, type CardId, type MatchState } from '../core/match';
@@ -167,7 +167,7 @@ function brainMines(style: BotStyle): Move {
 function areaMines(style: BotStyle): Move {
   return (state) => {
     if (!style.area || !isUnlocked(state, 'fireMine')) return null;
-    const targets = state.enemies.filter((e) => e.hp > 0 && onLawn(e) && !isAirborne(e) && !isHidden(e));
+    const targets = state.enemies.filter((e) => e.hp > 0 && onLawn(e) && !isOutOfReach(e) && !isHidden(e));
     if (targets.length < style.area) return null;
     /** Donde estara dentro de la cuenta de la mina: quieto si muerde o ataca; si no, lo que anda. */
     const ahead = (e: Enemy) => (e.attackMs !== null ? e.x : e.x - (0.25 * e.haste * MINE.countdownMs) / 1000);

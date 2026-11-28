@@ -4,8 +4,12 @@ import { decodeSave, encodeSave } from '../save';
 import type { Cell } from './board';
 import {
   enemyMaxHp,
+  grenadeReaches,
+  hasTarget,
   isBoss,
   isDefeated,
+  isOutOfReach,
+  isRetreating,
   nextOverload,
   overloadCount,
   overloadFill,
@@ -15,8 +19,9 @@ import {
   type CombatEvent,
   type Enemy,
   type EnemyKind,
+  type Retreat,
 } from './combat';
-import { createMatch, createPlant, createWall, type MatchState, type Sown } from './match';
+import { createMatch, createMine, createPlant, createWall, type MatchState, type Sown } from './match';
 import { hasOverload, isOutbreakOpen, isOutbreakReady, outbreakOfBoss, roundCount } from './outbreaks';
 import { throwGrenade } from './powers';
 import { broodEveryMs, isBossPreparing, newBrood, roundScript, roundThreat, stepBrood, stepRound, type RoundEvent } from './rounds';
@@ -378,7 +383,9 @@ describe('Morris, el Imparable (T-042)', () => {
     let state = attacking(boss);
     for (let t = 0; t < 20_000; t += 50) state = stepRound(state, 50, HOLE_X, () => 0.5).state;
     expect(state.round.brood).not.toBeNull();
-    state = { ...state, enemies: state.enemies.map((e) => (e.kind === 'morris' ? { ...e, hp: 1 } : e)) };
+    // Ya retirado (T-051): si no, a 1 de vida se iria bajo tierra antes de que le llegue la bala.
+    const done: Retreat = { stage: 'done', ms: 0, from: 6, to: 8, fromLane: 2, toLane: 2 };
+    state = { ...state, enemies: state.enemies.map((e) => (e.kind === 'morris' ? { ...e, hp: 1, retreat: done } : e)) };
     state = put(state, { lane: 2, col: 0 }, createPlant());
     // Sin nadie delante de el en su carril: la bala le da a el.
     state = { ...state, enemies: state.enemies.filter((e) => e.kind === 'morris' || e.lane !== 2) };
@@ -392,6 +399,184 @@ describe('Morris, el Imparable (T-042)', () => {
     expect(won).toBe(true);
     expect(state.enemies).toEqual([]);
     expect(state.round.brood).toBeNull();
+  });
+});
+
+describe('Morris se retira al 30 % (T-051)', () => {
+  const { below, turnMs, cells, backSpeed, burrowMs, rush, heal } = MORRIS.retreat;
+  const full = enemyMaxHp('morris');
+  /** Lo que tarda la retirada entera retrocediendo `back` casillas. */
+  const totalMs = (back = cells) => turnMs + (back / backSpeed) * 1000 + burrowMs;
+  /** Morris en el carril 2 con `below` de su vida (le toca retirarse). */
+  const weak = (x = 5, hp = full * below, state = attacking()) => spawnEnemy(state, 'morris', 2, x, hp);
+  /** Avanza el combate `ms` en pasos de 50 con el azar fijo en `roll`. */
+  function play(state: MatchState, ms: number, roll = 0) {
+    const events: CombatEvent[] = [];
+    let current = state;
+    for (let t = 0; t < ms && !isDefeated(current); t += 50) {
+      const step = stepCombat(current, Math.min(50, ms - t), () => roll);
+      current = step.state;
+      events.push(...step.events);
+    }
+    return { state: current, events };
+  }
+  const morrisOf = (state: MatchState) => state.enemies.find((e) => e.kind === 'morris') as Enemy;
+  const buriedAt = (x: number) => ({ ...last(weak(x)), retreat: { stage: 'burrow' as const, ms: burrowMs, from: x - 2, to: x, fromLane: 2, toLane: 2 } });
+
+  it('tiene un 20 % mas de vida que en T-042: 18 000 de base, 19 800 con la fuerza de todos', () => {
+    expect(ENEMIES.morris.hp).toBe(15_000 * 1.2);
+    expect(full).toBeCloseTo(19_800);
+  });
+
+  it('por encima del 30 % no se retira; al llegar empieza, una sola vez, con su evento', () => {
+    const healthy = play(weak(5, full * (below + 0.01)), 2000);
+    expect(ofType(healthy.events, 'retreatStarted')).toEqual([]);
+    expect(morrisOf(healthy.state).retreat).toBeNull();
+    const { state, events } = play(weak(5), totalMs() + 5000);
+    const started = ofType(events, 'retreatStarted');
+    expect(started).toHaveLength(1);
+    expect(started[0].from).toBeCloseTo(5);
+    expect(started[0].to).toBeCloseTo(5 + cells);
+    expect(morrisOf(state).retreat?.stage).toBe('done');
+  });
+
+  it('se da la vuelta quieto, retrocede 2 casillas sin morder y se mete bajo tierra en otro carril', () => {
+    // Un muro justo delante: si mordiera, se veria.
+    const touching = 4.5 + ENEMIES.morris.reach;
+    const start = weak(touching, full * below, put(attacking(), { lane: 2, col: 4 }, createWall()));
+    const turning = play(start, turnMs - 100);
+    expect(morrisOf(turning.state).x).toBeCloseTo(touching);
+    expect(morrisOf(turning.state).retreat?.stage).toBe('turn');
+    const back = play(start, turnMs + 500);
+    expect(morrisOf(back.state).x).toBeGreaterThan(touching);
+    expect(morrisOf(back.state).lane).toBe(2);
+    const { state, events } = play(start, turnMs + (cells / backSpeed) * 1000 + 200);
+    expect(ofType(events, 'bite')).toEqual([]);
+    expect(morrisOf(state).x).toBeCloseTo(touching + cells);
+    expect(ofType(events, 'burrowed')).toEqual([{ type: 'burrowed', enemyId: morrisOf(state).id, fromLane: 2, toLane: 0 }]);
+    expect(morrisOf(state).lane).toBe(0);
+    expect(state.plants[2][4]?.hp).toBe(createWall().hp);
+  });
+
+  it('el carril nuevo es uno al azar distinto del suyo', () => {
+    const lanes = [0, 0.3, 0.6, 0.99].map((roll) => morrisOf(play(weak(5), totalMs(), roll).state).lane);
+    expect(lanes).toEqual([0, 1, 3, 4]);
+  });
+
+  it('retrocede como mucho hasta el borde derecho del cesped', () => {
+    expect(ofType(play(weak(8.4), 100).events, 'retreatStarted')[0].to).toBe(BOARD.columns);
+    // Ya en el borde: no retrocede, pero se mete bajo tierra igual.
+    const edge = play(weak(BOARD.columns + 0.3), turnMs + 200);
+    expect(ofType(edge.events, 'retreatStarted')[0].to).toBeCloseTo(BOARD.columns + 0.3);
+    expect(ofType(edge.events, 'burrowed')).toHaveLength(1);
+  });
+
+  it('mientras se da la vuelta y retrocede le dan las balas; bajo tierra no le dan, ni las minas ni la granada', () => {
+    const plant: Cell = { lane: 2, col: 0 };
+    const turning = morrisOf(play(weak(5), 100).state);
+    expect(hasTarget([turning], plant)).toBe(true);
+    expect(hasTarget([{ ...turning, retreat: { ...(turning.retreat as Retreat), stage: 'back' } }], plant)).toBe(true);
+    const buried = buriedAt(7);
+    expect(isOutOfReach(buried)).toBe(true);
+    expect(hasTarget([buried], plant)).toBe(false);
+    expect(grenadeReaches({ cell: { lane: 2, col: 6 }, radius: 3 }, buried)).toBe(false);
+    expect(grenadeReaches({ cell: { lane: 2, col: 6 }, radius: 3 }, { ...buried, retreat: null })).toBe(true);
+    // Una bala que ya iba por su carril sigue de largo, y una mina a su lado no se arma.
+    let state = put(attacking(), { lane: 2, col: 6 }, createMine('fire'));
+    state = { ...state, enemies: [buried], bullets: [{ id: 500, lane: 2, x: 6.2, damage: 100, effect: null }], nextId: 600 };
+    const { events } = play(state, 400);
+    expect(ofType(events, 'hit')).toEqual([]);
+    expect(ofType(events, 'mineArmed')).toEqual([]);
+  });
+
+  it('al salir va un 40 % mas deprisa, tambien mientras muerde', () => {
+    const { state, events } = play(weak(5), totalMs() + 50);
+    expect(ofType(events, 'surfaced')).toHaveLength(1);
+    const after = morrisOf(state);
+    expect(after.haste).toBeCloseTo(rush);
+    const walked = play(state, 2000).state;
+    expect(after.x - morrisOf(walked).x).toBeCloseTo(ENEMIES.morris.speed * rush * 2, 3);
+    // En su carril nuevo, un muro justo delante: lo muerde y avanza a la mitad de su paso con prisa.
+    const touching = 4.5 + ENEMIES.morris.reach;
+    const chewing = put({ ...state, enemies: [{ ...after, x: touching }] }, { lane: after.lane, col: 4 }, createWall());
+    const chewed = play(chewing, 2000);
+    expect(ofType(chewed.events, 'bite').length).toBeGreaterThan(0);
+    expect(touching - morrisOf(chewed.state).x).toBeCloseTo(ENEMIES.morris.speed * rush * MORRIS.chewPace * 2, 3);
+  });
+
+  it('al salir recupera el 30 % de su vida entera, sin pasarse de ella (RT-06, RT-07)', () => {
+    const { state, events } = play(weak(5), totalMs() + 50);
+    expect(morrisOf(state).hp).toBeCloseTo(full * (below + heal));
+    expect(ofType(events, 'surfaced')[0].healed).toBeCloseTo(full * heal);
+    // Bajo tierra todavia: no se ha curado.
+    expect(morrisOf(play(weak(5), totalMs() - 200).state).hp).toBeCloseTo(full * below);
+    // Con mas vida de la que cabe, solo hasta la entera.
+    const almost = { ...attacking(), enemies: [{ ...buriedAt(7), hp: full * 0.9 }] };
+    const healed = play(almost, burrowMs + 50);
+    expect(morrisOf(healed.state).hp).toBeCloseTo(full);
+    expect(ofType(healed.events, 'surfaced')[0].healed).toBeCloseTo(full * 0.1);
+  });
+
+  it('curado, al volver a bajar del 30 % ya no se retira', () => {
+    const { state } = play(weak(5), totalMs() + 50);
+    const again = { ...state, enemies: [{ ...morrisOf(state), hp: full * 0.1 }] };
+    const { events } = play(again, 3000);
+    expect(ofType(events, 'retreatStarted')).toEqual([]);
+    expect(morrisOf(again).retreat?.stage).toBe('done');
+  });
+
+  it('el hielo no la alarga y la quemadura le sigue quitando vida', () => {
+    const when = (state: MatchState) => {
+      let t = 0;
+      const at: Record<string, number> = {};
+      let current = state;
+      while (t < totalMs() + 1000) {
+        const step = stepCombat(current, 50, () => 0);
+        current = step.state;
+        t += 50;
+        for (const e of step.events) at[e.type] ??= t;
+      }
+      return at;
+    };
+    const plain = when(weak(5));
+    const frozen = when({ ...weak(5), enemies: [{ ...last(weak(5)), slow: { amount: 0.9, ms: 1e9 } }] });
+    expect(frozen.burrowed).toBe(plain.burrowed);
+    expect(frozen.surfaced).toBe(plain.surfaced);
+    const burning = { ...weak(5), enemies: [{ ...last(weak(5)), burn: { dps: 100, ms: 1e9 } }] };
+    expect(morrisOf(play(burning, 2000).state).hp).toBeCloseTo(full * below - 200, 0);
+  });
+
+  it('un golpe que lo tumba desde mas del 30 % no lo retira', () => {
+    const state = { ...weak(5), enemies: [{ ...last(weak(5, full * 0.31)), burn: { dps: 1e9, ms: 1000 } }] };
+    const { events } = play(state, 100);
+    expect(ofType(events, 'enemyKilled').map((e) => e.kind)).toEqual(['morris']);
+    expect(ofType(events, 'retreatStarted')).toEqual([]);
+  });
+
+  it('sigue soltando gusanos mientras se retira (RT-02)', () => {
+    let state = attacking(roundCount(MORRIS_ID) - 1);
+    while (!state.enemies.some((e) => e.kind === 'morris')) state = stepRound(state, 50, HOLE_X, () => 0.5).state;
+    // Lo que tarda en soltar el primero: luego, bajarle la vida.
+    for (let t = 0; t < MORRIS.brood.firstMs; t += 50) state = stepRound(state, 50, HOLE_X, () => 0.5).state;
+    state = { ...state, enemies: state.enemies.map((e) => (e.kind === 'morris' ? { ...e, x: 6, hp: full * below } : e)) };
+    let brooded = 0;
+    let retreating = false;
+    for (let t = 0; t < 20_000; t += 50) {
+      const combat = stepCombat(state, 50, () => 0);
+      const round = stepRound(combat.state, 50, HOLE_X, () => 0.5);
+      state = round.state;
+      const morris = state.enemies.find((e) => e.kind === 'morris');
+      retreating = morris !== undefined && isRetreating(morris);
+      if (retreating) brooded += round.events.filter((e) => e.type === 'brooded').length;
+      if (morris?.retreat?.stage === 'done') break;
+    }
+    expect(brooded).toBeGreaterThan(0);
+  });
+
+  it('la partida guardada la conserva', () => {
+    const state = play(weak(5), turnMs + 400).state;
+    expect(morrisOf(state).retreat?.stage).toBe('back');
+    expect(decodeSave(encodeSave(state, null, 1))?.match).toEqual(state);
   });
 });
 

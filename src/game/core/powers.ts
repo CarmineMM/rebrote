@@ -1,7 +1,7 @@
 import { BOARD, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } from '../config/balance';
 import { isMilestone, milestonesReached } from './levels';
 import { isOnBoard, type Cell } from './board';
-import { enemyHalfLength, isAirborne, type Enemy, type Grenade } from './combat';
+import { enemyHalfLength, isOutOfReach, type Enemy, type Grenade } from './combat';
 import type { IceBlock, MatchState, Plant, Sown } from './match';
 import { plantMaxHp } from './plants';
 
@@ -314,10 +314,11 @@ export interface IcePush {
  * cercano, con el cuerpo entero fuera. Si aun no llego a la mitad, hacia atras (el hocico en el borde derecho, y se para a
  * morder el hielo); si ya la paso, hacia delante (la cola en el borde izquierdo, y sigue), salvo que justo detras del muro,
  * en su carril, haya una disparadora: entonces tambien hacia atras, para no soltarlo encima de lo que el muro protege. Los
- * jefes igual (O-06). Uno en el aire (Creeper saltando) no esta en el suelo: no se mueve. Null si no esta dentro.
+ * jefes igual (O-06). Uno en el aire (Creeper saltando) o bajo tierra (Morris, T-051) no esta en el suelo: no se mueve. Null si
+ * no esta dentro.
  */
 export function icePushOf(state: MatchState, enemy: Enemy, cell: Cell): number | null {
-  if (enemy.lane !== cell.lane || enemy.hp <= 0 || isAirborne(enemy)) return null;
+  if (enemy.lane !== cell.lane || enemy.hp <= 0 || isOutOfReach(enemy)) return null;
   if (enemy.x < cell.col || enemy.x >= cell.col + 1) return null;
   const half = enemyHalfLength(enemy);
   const back = cell.col + 1 + half;
