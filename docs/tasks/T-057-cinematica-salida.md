@@ -51,7 +51,7 @@ En la preparación de la ronda 2 del brote 5: **"No te confíes. Aquí fuera ya 
 |---|---|---|---|---|
 | SA-01 | ¿Valen los planos y los textos? | Libre | Los de arriba como punto de partida | Carmine |
 | SA-02 | ¿Se ve la IA? | a) No. b) De lejos, en la torre, solo los ojos | b) "Más cerca cuando empiece el viaje", como dice la historia | Carmine |
-| SA-03 | ¿Qué música? | La del viaje (T-055) o la heroica | La del viaje: la cinemática la estrena | Carmine |
+| SA-03 | ¿Qué música? | La del viaje (T-055) o la heroica | **Cerrada (10 dic 2026, MV-03 de T-055): la del viaje** (`journey`): la cinemática la estrena | Carmine |
 | SA-04 | Quien ya empezó el brote 5 antes de esta task, ¿la ve? | Sí o no | Sí, la primera vez que entre al brote o al Invernadero, como hizo T-049 | Carmine |
 
 ## 5. Criterios de aceptación

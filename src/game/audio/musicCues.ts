@@ -1,6 +1,6 @@
 import { MUSIC, MUSIC_STAGES, type MusicStage, type MusicTrackId } from '../config/music';
 import { OUTBREAKS } from '../config/balance';
-import { actOf } from '../core/acts';
+import { actOf, type ActId } from '../core/acts';
 import type { OutbreakId } from '../core/outbreaks';
 
 /**
@@ -33,6 +33,11 @@ export interface MusicSituation {
   readonly story?: { readonly track: MusicTrackId; readonly covered: boolean } | null;
   /** La musica de una secuencia que puede salir pronto (la cinematica al vencer al jefe): se prepara. Sin decir, ninguna. */
   readonly storyAhead?: MusicTrackId | null;
+  /**
+   * Acto al que ha llegado el jugador (`reachedAct`, T-055): en la portada se prepara su musica de ronda, la del brote que
+   * seguramente juegue. Sin decir, el primero.
+   */
+  readonly act?: ActId;
 }
 
 export interface MusicCue {
@@ -44,7 +49,10 @@ export interface MusicCue {
   readonly level: number;
 }
 
-/** Musica del acto de un brote (`actOf`, T-054): los cuatro primeros defienden el refugio y comparten pistas. */
+/**
+ * Musica del acto de un brote (`actOf`, T-054): los cuatro primeros defienden el refugio y comparten pistas; desde el
+ * quinto, el viaje tiene su musica de ronda (T-055). Va por el brote que se juega: rejugar uno del refugio suena como antes.
+ */
 export function musicStage(outbreak: OutbreakId): MusicStage {
   return MUSIC_STAGES[actOf(outbreak)];
 }
@@ -54,10 +62,10 @@ const isBossRound = (round: MusicRound) => round.bossRound !== null && round.num
 /**
  * La musica de un momento. `current` es la que suena ahora: mientras el tablero carga y aun no hay ronda, sigue la que
  * habia (la del menu no se corta para volver enseguida).
- * - Portada, Invernadero, ruta y tienda: la del menu. La siguiente, la de ronda del primer tramo (el jugador puede
+ * - Portada, Invernadero, ruta y tienda: la del menu. La siguiente, la de ronda del acto al que ha llegado el jugador (puede
  *   empezar en cualquier momento).
- * - Tablero: la de ronda de su tramo y, desde la ronda del jefe (tambien su preparacion), la del jefe. La del jefe se
- *   prepara una ronda antes.
+ * - Tablero: la de ronda del acto de su brote y, desde la ronda del jefe (tambien su preparacion), la del jefe. La del jefe
+ *   se prepara una ronda antes.
  * - Pausa, aviso, ficha o viñeta: baja a `MUSIC.haltedLevel`. Partida acabada: a `MUSIC.overLevel`.
  * - Una secuencia de la historia con musica propia (T-049): la suya, a volumen normal (baja solo tapada), y en la victoria
  *   sigue hasta salir del tablero. La de la que puede salir al vencer al jefe se prepara en su ronda, y en la portada en vez
@@ -67,7 +75,10 @@ export function musicFor(situation: MusicSituation, current: MusicTrackId | null
   const { story, storyAhead = null } = situation;
   if (story) return { track: story.track, next: null, level: story.covered ? MUSIC.haltedLevel : 1 };
   const level = Math.min(situation.halted ? MUSIC.haltedLevel : 1, situation.over ? MUSIC.overLevel : 1);
-  if (situation.screen === 'title') return { track: 'menu', next: storyAhead ?? musicStage(OUTBREAKS[0].id).round, level };
+  if (situation.screen === 'title') {
+    const act = situation.act ?? actOf(OUTBREAKS[0].id);
+    return { track: 'menu', next: storyAhead ?? MUSIC_STAGES[act].round, level };
+  }
   const { round } = situation;
   if (!round) return { track: current, next: null, level };
   const stage = musicStage(round.outbreak);

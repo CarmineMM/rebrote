@@ -58,9 +58,9 @@ Una task por archivo. El tamaño es orientativo.
 | T-052 | [Semillas] Morris, el jefe que da más semillas | Completada (9 dic 2026, 0.17.8) | S | T-020, T-042 | Ninguna (PM-01 y PM-02 cerradas) |
 | T-053 | [Brotes] Brote 5 en preparación y tropas de Michelangelo | Completada (9 dic 2026, 0.17.9) | S | Ninguna | Ninguna (B5-01 a B5-03 cerradas con la recomendación) |
 | T-054 | [Arte] Escenario de afuera: la placa reconquistada para el segundo acto | Completada (9 dic 2026, 0.17.10) | L | T-053 | Ninguna (ES5-01 a ES5-05 cerradas con la recomendación) |
-| T-055 | [Audio] Música del viaje: la ronda del segundo acto | Pendiente | S | Ninguna | MV-01 a MV-03 |
+| T-055 | [Audio] Música del viaje: la ronda del segundo acto | Completada (10 dic 2026, 0.17.11) | S | Ninguna | Ninguna (MV-01 a MV-03 cerradas) |
 | T-056 | [Jefe] Michelangelo, la estatua, y las rondas del brote 5 | Pendiente | L | T-053 | MI-01 a MI-14 |
-| T-057 | [Historia] Cinemática: saliendo del refugio | Pendiente | M | T-053, T-054, T-055, T-056 | SA-01 a SA-04 |
+| T-057 | [Historia] Cinemática: saliendo del refugio | Pendiente | M | T-053, T-054, T-055, T-056 | SA-01, SA-02 y SA-04 (SA-03 cerrada: la música del viaje) |
 | T-058 | [Interfaz] Ruta: el refugio, la salida y el viaje | Pendiente | M | T-053 | RS-01 a RS-03 |
 
 ## Estados

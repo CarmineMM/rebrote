@@ -6,6 +6,7 @@ import { powersFromParam, type PowerId } from './game/core/powers';
 import { carriedLoadout } from './game/core/shop';
 import { isGreenhouseOpen } from './game/core/route';
 import { NORMAL_SPEED, nextSpeed, type GameSpeed } from './game/core/speed';
+import { reachedAct } from './game/core/acts';
 import type { GameScreen } from './game/createGame';
 import {
   EventBus,
@@ -262,7 +263,8 @@ export function App() {
     : screen === 'title' && inGreenhouse
       ? storyMusicOf(storiesAt({ kind: 'greenhouse', defeated: progress.defeated }, progress.story))
       : null;
-  // Musica de fondo (T-015): la del menu, la de ronda o la del jefe; baja en pausa, con una viñeta y al acabar.
+  // Musica de fondo (T-015): la del menu, la de ronda o la del jefe; baja en pausa, con una viñeta y al acabar. En la
+  // portada se prepara la de ronda del acto al que ha llegado el jugador (T-055).
   useMusic({
     screen,
     round,
@@ -271,6 +273,7 @@ export function App() {
     volume: settings.musicVolume,
     story: themeTrack ? { track: themeTrack, covered: storyCovered } : null,
     storyAhead,
+    act: reachedAct(progress.defeated),
   });
   // Tours de ayuda (T-013): esperan debajo de cualquier cosa que tape el juego.
   const tours = useTours({ player: playerList.active, onBoard, round, help: settings.help, covered: halted || needsLandscape, over });

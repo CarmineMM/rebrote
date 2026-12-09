@@ -1232,7 +1232,7 @@ export const es = {
     music: 'Música',
     musicTitle: (title: string) => `«${title}»`,
     musicBy: (author: string) => `de ${author}`,
-    musicFor: { menu: 'menús', round: 'rondas', boss: 'jefes', heroic: 'historia' },
+    musicFor: { menu: 'menús', round: 'rondas', boss: 'jefes', heroic: 'historia', journey: 'rondas del viaje' },
     tech: 'Hecho con',
     thanks: '¡Gracias por jugar!',
     legal:

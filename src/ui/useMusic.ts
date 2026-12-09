@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { music } from '../game/audio/music';
 import { musicFor } from '../game/audio/musicCues';
 import type { MusicTrackId } from '../game/config/music';
+import type { ActId } from '../game/core/acts';
 import type { GameScreen } from '../game/createGame';
 import type { RoundInfo } from '../game/EventBus';
 
@@ -18,13 +19,15 @@ interface MusicOptions {
   story?: { track: MusicTrackId; covered: boolean } | null;
   /** Musica de una secuencia que puede salir pronto: se prepara. */
   storyAhead?: MusicTrackId | null;
+  /** Acto al que ha llegado el jugador (T-055): en la portada se prepara su musica de ronda. */
+  act?: ActId;
 }
 
 /**
  * Musica de fondo (T-015): le cuenta al motor donde esta el jugador. Que suena lo decide `musicFor`; el motor la
  * descarga, la funde con la anterior y la deja en bucle.
  */
-export function useMusic({ screen, round, halted, over, volume, story = null, storyAhead = null }: MusicOptions): void {
+export function useMusic({ screen, round, halted, over, volume, story = null, storyAhead = null, act }: MusicOptions): void {
   const current = useRef<MusicTrackId | null>(null);
   useEffect(() => music.setVolume(volume), [volume]);
   const outbreak = round?.outbreak ?? null;
@@ -34,8 +37,8 @@ export function useMusic({ screen, round, halted, over, volume, story = null, st
   const storyCovered = story?.covered ?? false;
   useEffect(() => {
     const now = outbreak !== null && number !== null ? { outbreak, number, bossRound } : null;
-    const cue = musicFor({ screen, round: now, halted, over, story: storyTrack ? { track: storyTrack, covered: storyCovered } : null, storyAhead }, current.current);
+    const cue = musicFor({ screen, round: now, halted, over, story: storyTrack ? { track: storyTrack, covered: storyCovered } : null, storyAhead, act }, current.current);
     current.current = cue.track;
     music.request(cue);
-  }, [screen, outbreak, number, bossRound, halted, over, storyTrack, storyCovered, storyAhead]);
+  }, [screen, outbreak, number, bossRound, halted, over, storyTrack, storyCovered, storyAhead, act]);
 }
