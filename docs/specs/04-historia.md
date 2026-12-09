@@ -196,6 +196,17 @@ Notas:
 - Títulos para volver a verlas en el Invernadero: "Más que nunca" (apertura), "¿Y si salimos?" (mitad) y "Un largo viaje" (final). Entre la de mitad y la del final, "El Morris de verdad".
 - Frases de Boxer que quedaron sin usar, por si sirven: "¡Se acabó esconderse! Desde hoy, los que atacan somos nosotros." y "Ahora le toca a ella tener miedo."
 
+## El viaje: el segundo acto (brote 5)
+
+Decidido por Carmine el 9 dic 2026:
+- El segundo acto empieza con una cinemática de Boxer y Patty saliendo del refugio (T-057), al empezar el brote 5.
+- Afuera hay esperanza: la música de ronda del acto es más heroica (T-055).
+- El primer comentario del acto es de Patty y pide no confiarse porque ya están fuera del refugio. Borrador: "No te confíes. Aquí fuera ya no hay muros que nos protejan." (ronda 2 del brote 5).
+- El escenario de afuera es la placa de circuito reconquistada por las plantas (T-054).
+- Los jefes desde el quinto son "los de afuera", y la ruta lo marca con la puerta del refugio (T-058).
+
+El guion de la cinemática está en T-057.
+
 ## Final (anotado, muy a futuro)
 
 - Vencer al jefe final acaba con la persecución de la humanidad.
@@ -214,3 +225,4 @@ Notas:
 | H-14 | ¿Existe la botánica del Invernadero? | Cerrada: sí, Patty | Carmine |
 | H-15 | ¿Quién creó a la IA? ¿Tuvo algo que ver Boxer? | Abierta. Recomendación: dejarlo como secreto para más adelante | Carmine |
 | H-16 | ¿Por qué se llama Boxer? | Abierta. Un apodo pide una explicación corta en algún momento | Carmine |
+| H-17 | Si salen del refugio, ¿qué es el Invernadero en el segundo acto? | Abierta. Recomendación: por ahora sigue igual (vuelven a él entre brotes); más adelante, un campamento que cambia con el viaje | Carmine |

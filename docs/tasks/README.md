@@ -56,6 +56,12 @@ Una task por archivo. El tamaño es orientativo.
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
 | T-051 | [Jefe] Morris: más vida y la retirada al 30 % | Completada (28 nov 2026, 0.17.7) | M | T-042 | Ninguna (RT-01 a RT-07 cerradas) |
 | T-052 | [Semillas] Morris, el jefe que da más semillas | Completada (9 dic 2026, 0.17.8) | S | T-020, T-042 | Ninguna (PM-01 y PM-02 cerradas) |
+| T-053 | [Brotes] Brote 5 en preparación y tropas de Michelangelo | Pendiente | S | Ninguna | B5-01 a B5-03 |
+| T-054 | [Arte] Escenario de afuera: la placa reconquistada para el segundo acto | Pendiente | L | T-053 | ES5-01 a ES5-05 (ES5-01, entre la fase 1 y la 2) |
+| T-055 | [Audio] Música del viaje: la ronda del segundo acto | Pendiente | S | Ninguna | MV-01 a MV-03 |
+| T-056 | [Jefe] Michelangelo, la estatua, y las rondas del brote 5 | Pendiente | L | T-053 | MI-01 a MI-14 |
+| T-057 | [Historia] Cinemática: saliendo del refugio | Pendiente | M | T-053, T-054, T-055, T-056 | SA-01 a SA-04 |
+| T-058 | [Interfaz] Ruta: el refugio, la salida y el viaje | Pendiente | M | T-053 | RS-01 a RS-03 |
 
 ## Estados
 
@@ -77,6 +83,8 @@ Las ideas que aún no se han confirmado contra el código van en `tentative/`, c
 T-001, T-002, T-006, T-004, T-005, T-003, T-007, T-008, T-009, T-010, T-011, T-012, T-013. Después, T-014 a T-034; luego T-015 (música), T-035 (curva de niveles), T-036 (Invernadero refugio), T-037 (escudo en dos pasos), T-038 (tropas del brote 3) T-039 (Brain y las 8 rondas del brote 3), T-040 (catálogo de unidades), T-041 (tropas reutilizadas), T-042 (Morris y la sobrecarga), T-043 (el giro, la historia del brote 4), T-044 (el aviso de beta), T-045 (soltar la carta en el móvil), T-046 (arrancar plantas, 23 nov 2026) T-047 (el brote 1 en 9 rondas, 24 nov 2026) T-048 (la velocidad del juego, 24 nov 2026) T-049 (la cinemática de la rebelión, 25 nov 2026), T-051 (la retirada de Morris, 28 nov 2026) y T-052 (Morris da más semillas, 9 dic 2026), la última.
 
 En espera (26 nov 2026): T-050, el suelo del tablero. Las raíces al sol estuvieron en el juego un día; el 27 nov 2026 Carmine volvió al césped a cuadros de siempre. Falta la prueba de la captura y el QA en GPU y móvil para cerrarla. Es la primera de la diferenciación visual; después vendrán la bandeja de cartas, la mina y el muro, aún sin task. El aviso de beta (T-044) sale tras el final del último brote, hoy el 4, que ya está entero (T-041 a T-043): su diseño está en `../specs/07-brote-4-morris.md` y su historia en `../specs/04-historia.md`.
+
+Pendiente (9 dic 2026): el brote 5, Michelangelo, el primero del segundo acto. Orden sugerido: T-053 (el brote en preparación), T-055 (la música, no depende de nada), T-054 (el escenario de afuera, con galería primero), T-056 (el jefe), T-058 (la ruta) y T-057 (la cinemática, al final porque usa el escenario, la música y la estatua). Su diseño está en `../specs/08-brote-5-michelangelo.md`.
 
 Al cerrar una task se sube la versión del juego (ADR-0017). Mientras el juego esté en desarrollo, ninguna task migra datos guardados (ADR-0014).
 

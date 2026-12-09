@@ -60,6 +60,14 @@ Los cuatro comparten la música de ronda y la del jefe (T-015, `MUSIC_STAGES`). 
 
 Las ideas de los brotes 3 y 4 no están decididas: son un punto de partida para cuando les toque.
 
+## Segundo tramo: el viaje
+
+Desde el brote 5 el jugador está fuera del refugio (decidido el 9 dic 2026). El segundo acto tiene su propio escenario (la placa de circuito reconquistada por las plantas, T-054), su música de ronda más heroica (T-055) y su tramo en la ruta, al otro lado de la puerta del refugio (T-058).
+
+| Brote | Jefe | Estado | Qué aporta |
+|---|---|---|---|
+| 5 | Michelangelo, el Paciente | Planificado (T-053 a T-058; `08-brote-5-michelangelo.md`) | Las plantas llegan al nivel 10. Una estatua que aparece en la ronda 1, duerme, lo resiste todo y, en cada cambio de ronda, avanza una casilla y cambia de carril aplastando lo que encuentra. Despierta al final de la última ronda |
+
 ## Lo desbloqueado vale hacia atrás (norma, decidida el 22 nov 2026)
 
 Lo que el jugador desbloqueó en un brote vencido lo puede usar al rejugar los brotes anteriores, desde su ronda 1 (ES-03, T-037). Así, al rejugar el brote 1 con el brote 2 vencido hay escudo, y al rejugar el brote 2 con el brote 3 vencido se puede infundir el escudo. Cada brote nuevo se diseña sabiendo que sus piezas llegarán también a los de antes: sus jefes y sus tropas tienen que portarse bien con ellas. Detalle en "Brotes (T-018)" de `01-mecanicas.md`.
