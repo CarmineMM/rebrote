@@ -58,6 +58,12 @@ export interface OutbreakScript {
    * con su azar (`creditRound`). Cuenta como lo de las rondas. Solo el brote 1, que perdio su ronda de repaso: 100, el doble.
    */
   readonly openingBonus?: number;
+  /**
+   * Premio especial del jefe (T-052, PM-01): al ganar, puntos que se suman al % del tope de cada recompensa (las rondas
+   * superadas y el jefe), aparte de su azar. `first` vale la primera vez y `replay` en un brote ya vencido. Al perder no da
+   * nada. Solo Morris, el jefe para farmear: la primera vez, del 120 al 145 %; al repetir, del 65 al 75 %.
+   */
+  readonly victoryBonus?: { readonly first: number; readonly replay: number };
 }
 
 /** Brote con el que empieza el juego: el primero de la lista. */

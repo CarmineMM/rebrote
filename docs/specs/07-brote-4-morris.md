@@ -66,6 +66,7 @@ El brote empieza con **600 monedas**, el doble que el brote 3 (300). Así el jug
 - **Imparable:** un escudo lo frena pero no lo detiene. Así no hay un tercer jefe seguido que se resuelva con muros.
 - **Se retira al 30 % (T-051):** pide perdón ("¡Perdón, perdón! ¡Ya me voy!"), se da la vuelta, retrocede 2 casillas, se mete bajo tierra y sale en otro carril al azar, curado con el 30 % de su vida y un 40 % más rápido. Abajo, "Hecho en T-051".
 - **Si cruza el jardín, se pierde la partida,** como con Elk Cloner y Brain.
+- **El jefe para farmear (T-052, PM-01):** vencerlo suma puntos al azar de cada recompensa (las 8 rondas y el jefe): 45 la primera vez (del 120 al 145 % de cada tope) y 50 al repetir (del 65 al 75 %). Con 3 vidas da de 1592 a 1935 semillas la primera vez (sin el premio, de 997 a 1340) y de 859 a 995 al repetir (sin él, de 195 a 331). Al perder no da nada más. Sale en la victoria como "Premio especial del jefe (+45 %)". El valor, en `victoryBonus` de `OUTBREAKS`.
 - **Se prepara** en las rondas 7 y 8, a la derecha, como los otros jefes.
 - **Cómo es:** el Morris real no quería hacer daño. El del juego va pidiendo perdón mientras lo inunda todo ("¡Perdón, perdón! ¡No paran de salir!").
 

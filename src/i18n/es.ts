@@ -831,6 +831,8 @@ export const es = {
     unit: (count: number): string => (count === 1 ? 'semilla' : 'semillas'),
     rounds: (count: number) => (count === 1 ? '1 ronda superada' : `${count} rondas superadas`),
     boss: 'Jefe vencido',
+    /** Premio especial del jefe (T-052): Morris da mas semillas al vencerlo, tambien al repetir. */
+    bossBonus: (percent: string) => `Premio especial del jefe (+${percent})`,
     hearts: (hearts: number, percent: string) => `${hearts === 1 ? 'Te queda 1 vida' : `Te quedan ${hearts} vidas`} (+${percent})`,
     /** Al perder solo se cobra una parte de lo de las rondas (C-04). */
     kept: (percent: string) => `Al perder te llevas el ${percent}`,

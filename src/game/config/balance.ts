@@ -1627,6 +1627,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     recruits: true,
     // Su rasgo (T-042): la sobrecarga, desde la ronda 1 (MR-02).
     overload: true,
+    // T-052 (PM-01): el jefe para farmear. Vencerlo suma 45 puntos al % de cada recompensa la primera vez y 50 al repetir.
+    victoryBonus: { first: 45, replay: 50 },
   },
 ];
 

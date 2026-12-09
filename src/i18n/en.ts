@@ -657,6 +657,7 @@ export const en: Dictionary = {
     unit: (count) => (count === 1 ? 'seed' : 'seeds'),
     rounds: (count) => (count === 1 ? '1 round cleared' : `${count} rounds cleared`),
     boss: 'Boss defeated',
+    bossBonus: (percent) => `Special boss bonus (+${percent})`,
     hearts: (hearts, percent) => `${hearts === 1 ? '1 life left' : `${hearts} lives left`} (+${percent})`,
     kept: (percent) => `You lost: you keep ${percent}`,
     none: 'Clear a round to take seeds home.',
