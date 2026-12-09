@@ -394,7 +394,7 @@ export const es = {
       ],
       // T-053: el guion PROVISIONAL del brote 5, con las tropas que recluta Michelangelo, hasta T-056.
       michelangelo: [
-        'Vuelven los Copycat, reclutados por Michelangelo. Tus disparadoras ya suben hasta el nivel 10',
+        'Vuelven los Copycat, reclutados por Michelangelo, y de mármol: dejan su copia al caer',
         'Vuelven el Minstrel y los Lurker ocultos: escudos para unos, minas y hielo para otros',
         'Vuelve el Skipper, con todos los demás: una puerta en cada carril',
       ],
@@ -473,13 +473,6 @@ export const es = {
       // T-046 (AR-09): arrancar no es algo que Patty cree, asi que no dice "¡He creado algo nuevo!".
       uproot: 'Ya puedes arrancar una planta: te devuelvo la mitad de lo que costó.',
     },
-    /**
-     * Frase propia de quien presenta un tope de nivel mas alto sin nada nuevo (T-053), en vez de la que toca de `presenters`:
-     * Patty no ha creado nada, sus plantas crecen. La del brote 5, fuera del refugio y al sol.
-     */
-    levelCapLines: {
-      patty: (level: number) => `Aquí fuera, con sol de verdad, crecen más fuertes: tus plantas ya pueden llegar al nivel ${level}.`,
-    } as Partial<Record<'boxer' | 'patty', (level: number) => string>>,
     shooter: { title: 'Disparadora', text: 'Siémbrala en una casilla: dispara a los gusanos de su carril.' },
     levelUp: {
       title: 'Subir de nivel',

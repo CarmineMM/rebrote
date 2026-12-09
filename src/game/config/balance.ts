@@ -1579,16 +1579,15 @@ const MORRIS_ROUNDS: readonly RoundScript[] = [
  * Las rondas del brote 5, el de Michelangelo (T-053), en preparacion: un guion PROVISIONAL de 3 rondas para probar sus tropas
  * y el tope de nivel 10, hasta que T-056 escriba las de verdad con la estatua (`docs/specs/08-brote-5-michelangelo.md`). No
  * trae tropas nuevas (B5-01): vuelven las de los virus de arranque, la familia de Michelangelo (Elk Cloner y Brain), con su
- * nombre y el color de Michelangelo (`recruits`). Los gusanos no: Michelangelo no es un gusano. No desbloquea nada; la
- * ronda 1 sube el tope de nivel de las disparadoras a 10 y lo cuenta Patty (T-035). Los niveles de las tropas son las
- * tablas de siempre, hasta el 9: el de verdad lo decide Carmine en T-056 (MI-11).
+ * nombre y el color de Michelangelo (`recruits`). Los gusanos no: Michelangelo no es un gusano. No desbloquea nada, y el
+ * tope de nivel de las disparadoras sigue en 5 (Carmine, 9 dic 2026: hasta que diga el nuevo maximo). Los niveles de las
+ * tropas son las tablas de siempre, hasta el 9: el de verdad lo decide Carmine en T-056 (MI-11).
  */
 const MICHELANGELO_ROUNDS: readonly RoundScript[] = [
   {
     // Los tres Copycat, que dejan su copia.
     unlocks: [],
-    levelCap: 10,
-    presenter: 'patty',
+    quiet: true,
     levels: ENEMY_LEVELS.tables.mid,
     groups: [
       { atMs: 3_000, kind: 'copycat', lanes: [1, 2, 3] },
@@ -1699,7 +1698,7 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     // B5-03 (9 dic 2026): como el brote 4. Con el tope en 10, gastar en niveles ya compite con sembrar. PROVISIONAL.
     startingBalance: 600,
     rounds: MICHELANGELO_ROUNDS,
-    // El tope de nivel 10 de su ronda 1 lo cuenta Patty (T-035), y si algo nuevo llegara, lo crearia ella.
+    // No trae nada nuevo: si algo lo presentara, seria Patty, como en los brotes 2 a 4.
     presenter: 'patty',
     // Sus tropas son las de los virus de arranque (brotes 2 y 3), con el color de Michelangelo (B5-01).
     recruits: true,

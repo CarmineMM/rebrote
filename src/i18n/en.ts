@@ -316,7 +316,7 @@ export const en: Dictionary = {
         'Morris is here! Nothing stops it and it keeps shedding worms: knock its worms down so your shots reach it',
       ],
       michelangelo: [
-        'The Copycats are back, recruited by Michelangelo. Your shooters can now level up to 10',
+        'The Copycats are back, recruited by Michelangelo, and made of marble: they leave a copy when they fall',
         'The Minstrel and the hidden Lurkers are back: shields for some, mines and ice for others',
         'The Skipper is back, with all the rest: a gate in every lane',
       ],
@@ -373,9 +373,6 @@ export const en: Dictionary = {
     featureLines: {
       shieldInfuse: 'I reinforced the shield: now it holds on a shooter.',
       uproot: 'Now you can uproot a plant: I’ll give you back half of what it cost.',
-    },
-    levelCapLines: {
-      patty: (level) => `Out here, in real sunlight, they grow stronger: your plants can now reach level ${level}.`,
     },
     shooter: { title: 'Shooter', text: 'Plant it on a tile: it shoots the worms in its lane.' },
     levelUp: {

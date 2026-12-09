@@ -16,7 +16,7 @@ Michelangelo era un virus de sector de arranque. Viajaba en disquetes y pasaba t
 
 ## Lo nuevo para el jugador
 
-- **Las plantas llegan al nivel 10** (decidido en T-035): la ronda 1 sube el tope y lo anuncia Patty.
+- **El tope de nivel de las plantas sigue en 5** hasta que Carmine diga el nuevo máximo (9 dic 2026). En T-035 se había decidido subirlo a 10 en este brote.
 - **Un escenario nuevo** para todo el segundo acto: la placa de circuito reconquistada por las plantas (decidido, T-054).
 - **Una música de ronda nueva**, más heroica (decidido, T-055).
 - Ninguna planta ni invento nuevo (pendiente de confirmar: MI-12).
@@ -29,7 +29,7 @@ Su color es Mármol blanco, con vetas grises (B5-02, elegido por Carmine el 9 di
 
 ## En preparación (T-053)
 
-El brote existe desde la 0.17.9 sin jefe (`boss: null`): se juega con `?brote=5` en desarrollo y el jugador no lo ve. Empieza con 600 monedas (B5-03, como el brote 4) y trae todo lo de los brotes 1 a 4. Su guion es provisional, de 3 rondas, hasta T-056: los Copycat en la 1, el Minstrel y los Lurker en la 2 y el Skipper con todos en la 3, con las tablas de nivel de siempre (hasta el 9; el de verdad es MI-11). La ronda 1 sube el tope de nivel a 10 y lo cuenta Patty con su frase propia: "Aquí fuera, con sol de verdad, crecen más fuertes: tus plantas ya pueden llegar al nivel 10." Su música es la de la defensa hasta T-055. El tope de nivel no viaja hacia atrás (confirmado por Carmine el 9 dic 2026): los brotes 1 a 4 se rejuegan con su tope de 5 (`01-mecanicas.md`), así que su equilibrio no cambia (`npm run sim` da lo mismo).
+El brote existe desde la 0.17.9 sin jefe (`boss: null`): se juega con `?brote=5` en desarrollo y el jugador no lo ve. Empieza con 600 monedas (B5-03, como el brote 4) y trae todo lo de los brotes 1 a 4. Su guion es provisional, de 3 rondas, hasta T-056: los Copycat en la 1, el Minstrel y los Lurker en la 2 y el Skipper con todos en la 3, con las tablas de nivel de siempre (hasta el 9; el de verdad es MI-11). El tope de nivel de las plantas sigue en 5, como en los brotes 1 a 4, hasta que Carmine diga el nuevo máximo. Su música es la de la defensa hasta T-055. Los brotes 1 a 4 no cambian (`npm run sim` da lo mismo).
 
 ## El jefe: Michelangelo, el Paciente (decidido por Carmine)
 
@@ -67,13 +67,13 @@ Cada cambio de ronda la acerca una columna. Recomendado: 5 rondas y aparecer en 
 ## Historia
 
 - **Al empezar el brote, la cinemática de la salida del refugio** (T-057). Cinco planos: Patty carga la carretilla de macetas, Boxer abre la puerta del refugio, salen y ven el cielo, el camino por delante con una estatua dormida a lo lejos, y el rótulo "Segunda parte: el viaje".
-- **Ronda 2, comentario de Patty, sin parar el juego:** "No te confíes. Aquí fuera ya no hay muros que nos protejan." Va en la ronda 2 porque en la 1 ya están la cinemática y el aviso del nivel 10, y un comentario nunca coincide con una viñeta (regla de `REMARKS`).
+- **Ronda 2, comentario de Patty, sin parar el juego:** "No te confíes. Aquí fuera ya no hay muros que nos protejan." Va en la ronda 2 porque en la 1 ya está la cinemática, y un comentario nunca coincide con una viñeta (regla de `REMARKS`).
 - **Lo que cuenta Boxer del Michelangelo real,** cuando el jefe se prepara (`story.lore.michelangelo`, T-032).
 - **La ruta** marca la salida del refugio entre el brote 4 y el 5 (T-058).
 
 ## Dificultad
 
-- **Nivel de las tropas:** por confirmar (regla 14, MI-11). Recomendación: hasta el 10, porque las plantas ya llegan al 10; la escolta, 12.
+- **Nivel de las tropas:** por confirmar (regla 14, MI-11). Recomendación: depende del tope de las plantas, que sigue en 5 hasta que Carmine diga el nuevo; con 5, como el brote 4 (hasta el 9; la escolta, 10).
 - **Objetivo:** que un jugador sin mejoras del Vivero pueda ganar si siembra con cabeza. La simulación lo mide con nivel base 1, 3 y 5.
 
 ## Riesgos de diseño

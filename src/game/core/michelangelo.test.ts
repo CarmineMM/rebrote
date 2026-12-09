@@ -3,13 +3,13 @@ import { OUTBREAKS } from '../config/balance';
 import { createMatch } from './match';
 import { isOutbreakOpen, isOutbreakReady, outbreakNumber, outbreakScript, roundCount } from './outbreaks';
 import { lastOutbreak, ownedSoFar, readyOutbreaks, routeStops } from './route';
-import { carriedFeatures, levelCapAt, newFeaturesAt, roundUnlocks, unlockedAt, unlockPresenter } from './rounds';
+import { carriedFeatures, levelCapAt, newFeaturesAt, roundUnlocks, unlockedAt } from './rounds';
 import { troopHome, troopVariant } from './variants';
 
 /**
  * El brote 5, el de Michelangelo, en preparacion (T-053; B5-01 a B5-03 cerradas el 9 dic 2026 con la recomendacion): existe
  * y se juega en desarrollo, pero el jugador no lo ve. Sus tropas son las de los virus de arranque con el color de
- * Michelangelo, y su ronda 1 sube el tope de nivel a 10, que cuenta Patty.
+ * Michelangelo. El tope de nivel de las plantas sigue en 5 hasta que Carmine diga el nuevo maximo.
  */
 
 const MICHELANGELO = 'michelangelo' as const;
@@ -70,31 +70,23 @@ describe('sus tropas (B5-01)', () => {
   });
 });
 
-describe('el tope de nivel 10 (T-035)', () => {
-  it('la ronda 1 lo sube de 5 a 10 y lo avisa', () => {
-    expect(levelCapAt('morris', roundCount('morris') - 1)).toBe(5);
-    expect(levelCapAt(MICHELANGELO, 0)).toBe(10);
-    expect(roundUnlocks(MICHELANGELO, 0)).toEqual([{ kind: 'levelCap', level: 10 }]);
-    // Las rondas siguientes no lo vuelven a avisar.
-    for (let i = 1; i < roundCount(MICHELANGELO); i++) {
-      expect(levelCapAt(MICHELANGELO, i)).toBe(10);
+describe('el tope de nivel (Carmine, 9 dic 2026)', () => {
+  it('sigue en 5 en todo el brote 5, sin aviso, hasta que se diga el nuevo maximo', () => {
+    for (let i = 0; i < roundCount(MICHELANGELO); i++) {
+      expect(levelCapAt(MICHELANGELO, i), `ronda ${i + 1}`).toBe(5);
       expect(roundUnlocks(MICHELANGELO, i)).toEqual([]);
     }
   });
 
-  it('lo cuenta Patty, no Boxer', () => {
-    expect(unlockPresenter(MICHELANGELO, 0)).toBe('patty');
-  });
-
-  it('no viaja hacia atras: los brotes 1 a 4 se rejuegan con su tope de 5 aunque el 5 este vencido', () => {
+  it('los brotes 1 a 4 siguen con su tope de 5 aunque el 5 este vencido', () => {
     for (const id of BEFORE) {
       // Lo que se trae de los brotes vencidos son mecanicas, nunca el tope (`carriedFeatures`): el brote 5 no trae ninguna.
       expect(carriedFeatures(id, EVERY_OUTBREAK)).toEqual(carriedFeatures(id, BEFORE));
-      for (let i = 1; i < roundCount(id); i++) expect(levelCapAt(id, i), `${id} ${i + 1}`).toBeLessThanOrEqual(5);
+      for (let i = 1; i < roundCount(id); i++) expect(levelCapAt(id, i), `${id} ${i + 1}`).toBe(5);
     }
   });
 
-  it('el Invernadero no lo da por tenido mientras el brote 5 no se haya vencido', () => {
+  it('el Invernadero tampoco cambia: hasta el 5', () => {
     expect(ownedSoFar(BEFORE).levelCap).toBe(5);
   });
 });

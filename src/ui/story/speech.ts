@@ -19,8 +19,7 @@ export interface Speech {
  * Quien presenta lo nuevo de la ronda `index` (desde 0) del brote en "¡YA LO TIENES!" y que dice (VT-02, VT-03): Boxer
  * en el brote 1 ("Toma, esto te va a hacer falta") y Patty en los siguientes ("¡He creado algo nuevo!"), segun el guion
  * (`unlockPresenter`). Sus frases rotan por el orden de los avisos que presenta en el brote: el primero, la primera. Lo que
- * tiene frase propia (`unlock.featureLines`, T-037: Patty refuerza el escudo, ES-01) la dice en vez de esas, y un tope de
- * nivel sin nada nuevo, la de su presentador si la tiene (`unlock.levelCapLines`, T-053: Patty en el brote 5).
+ * tiene frase propia (`unlock.featureLines`, T-037: Patty refuerza el escudo, ES-01) la dice en vez de esas.
  */
 export function unlockSpeech(t: Dictionary, outbreak: OutbreakId, index: number): Speech {
   const speaker = unlockPresenter(outbreak, index);
@@ -29,10 +28,6 @@ export function unlockSpeech(t: Dictionary, outbreak: OutbreakId, index: number)
     .map((feature) => featureLines[feature])
     .find((line) => line !== undefined);
   if (own) return { speaker, expression: 'happy', text: own };
-  // Un tope de nivel mas alto sin nada nuevo (T-053): Patty no ha creado nada, asi que dice su frase del tope.
-  const cap = roundUnlocks(outbreak, index).find((unlock) => unlock.kind === 'levelCap');
-  const capLine = cap && cap.kind === 'levelCap' && newFeaturesAt(outbreak, index).length === 0 ? t.unlock.levelCapLines[speaker] : undefined;
-  if (cap && cap.kind === 'levelCap' && capLine) return { speaker, expression: 'happy', text: capLine(cap.level) };
   const lines = t.unlock.presenters[speaker];
   let before = 0;
   for (let i = 0; i < index; i++) {

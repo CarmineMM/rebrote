@@ -58,7 +58,7 @@ En la preparación de la ronda 2 del brote 5: **"No te confíes. Aquí fuera ya 
 
 ### Regla
 
-- [ ] Al empezar el brote 5 por primera vez sale la cinemática, antes del aviso del nivel 10.
+- [ ] Al empezar el brote 5 por primera vez sale la cinemática, antes de cualquier aviso de la ronda 1.
 - [ ] Dura menos de 40 s si no se toca nada, y "Saltar" siempre está a la vista.
 - [ ] Usa el escenario de afuera (T-054) y la estatua (T-056).
 - [ ] Vista una vez, no vuelve a salir sola, y se puede volver a ver desde el Invernadero.
@@ -79,7 +79,7 @@ En la preparación de la ronda 2 del brote 5: **"No te confíes. Aquí fuera ya 
 
 ## 7. Objetivo final con ejemplos
 
-- **Primera vez en el brote 5:** cinemática, aviso de Patty del nivel 10 y, en la ronda 2, su comentario.
+- **Primera vez en el brote 5:** cinemática y, en la ronda 2, el comentario de Patty.
 - **Segunda vez:** directo a jugar.
 
 ## 8. Cómo probarlo (QA)
