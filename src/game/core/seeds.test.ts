@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BOARD, LIVES, OUTBREAKS, SEEDS } from '../config/balance';
 import { createMatch, type MatchState } from './match';
-import { FIRST_OUTBREAK, roundCount } from './outbreaks';
+import { FIRST_OUTBREAK, roundCount, type OutbreakId } from './outbreaks';
 import { roundScript, stepRound } from './rounds';
 import {
   addSeeds,
@@ -14,6 +14,8 @@ import {
   seedCaps,
   seedPayout,
   settleSeeds,
+  victoryBonusPercent,
+  victoryBonusSeeds,
 } from './seeds';
 
 const HOLE_X = BOARD.columns + 0.75;
@@ -27,9 +29,15 @@ function cleared(state: MatchState): MatchState {
   return { ...state, enemies: [], round: { ...state.round, phase: 'attack', elapsedMs: 999_999, released: groups.length } };
 }
 
-/** Juega el brote 1 entero, ronda a ronda, con el azar `random` y las vidas `lives`; perdiendo en `loseAt` (desde 0) si se dice. */
-function play(random: () => number, { replay = false, lives = LIVES.start, loseAt }: { replay?: boolean; lives?: number; loseAt?: number } = {}): MatchState {
-  let state: MatchState = { ...createMatch(undefined, 0, FIRST_OUTBREAK, replay), lives };
+/**
+ * Juega un brote entero (el 1 si no se dice), ronda a ronda, con el azar `random` y las vidas `lives`; perdiendo en
+ * `loseAt` (desde 0) si se dice.
+ */
+function play(
+  random: () => number,
+  { replay = false, lives = LIVES.start, loseAt, outbreak = FIRST_OUTBREAK }: { replay?: boolean; lives?: number; loseAt?: number; outbreak?: OutbreakId } = {},
+): MatchState {
+  let state: MatchState = { ...createMatch(undefined, 0, outbreak, replay), lives };
   while (state.round.phase !== 'won') {
     if (state.round.index === loseAt) return settleSeeds({ ...state, lives: 0 }, random);
     state = stepRound(cleared(state), 16, HOLE_X, random).state;
@@ -117,6 +125,8 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       rounds,
       roundSeeds,
       bossSeeds: SEEDS.boss,
+      bonusPercent: 0,
+      bonusSeeds: 0,
       hearts: LIVES.start,
       heartSeeds: Math.floor((subtotal * LIVES.start * SEEDS.heartPercent) / 100),
       keptPercent: 100,
@@ -140,6 +150,8 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       rounds: 6,
       roundSeeds: 7 * SEEDS.round,
       bossSeeds: 0,
+      bonusPercent: 0,
+      bonusSeeds: 0,
       hearts: 0,
       heartSeeds: 0,
       keptPercent: SEEDS.defeatPercent,
@@ -262,5 +274,52 @@ describe('semillas: el premio de estreno (T-047, R9-05)', () => {
     const lostIn2 = play(HIGH, { loseAt: 1 }).seeds.payout;
     expect(lostIn2).toMatchObject({ rounds: 1, roundSeeds: 2 * SEEDS.round, total: Math.floor((2 * SEEDS.round * SEEDS.defeatPercent) / 100) });
     expect(play(HIGH, { loseAt: 0 }).seeds.payout?.total).toBe(0);
+  });
+});
+
+describe('semillas: el premio especial de Morris, el jefe para farmear (T-052, PM-01)', () => {
+  const MORRIS: OutbreakId = 'morris';
+  const range = (options: Parameters<typeof play>[1]) =>
+    [play(LOW, { outbreak: MORRIS, ...options }), play(HIGH, { outbreak: MORRIS, ...options })].map((state) => state.seeds.payout?.total);
+
+  it('solo lo tiene Morris: 45 puntos la primera vez y 50 al repetir', () => {
+    expect(OUTBREAKS.filter((outbreak) => outbreak.victoryBonus).map((outbreak) => outbreak.id)).toEqual([MORRIS]);
+    expect(victoryBonusPercent(MORRIS, false)).toBe(45);
+    expect(victoryBonusPercent(MORRIS, true)).toBe(50);
+    expect(victoryBonusPercent(FIRST_OUTBREAK, false)).toBe(0);
+    expect(victoryBonusSeeds(FIRST_OUTBREAK, true, 8)).toBe(0);
+  });
+
+  it('suma sus puntos sobre el tope de cada ronda superada y del jefe, sin azar', () => {
+    const caps = seedCaps(MORRIS);
+    expect(victoryBonusSeeds(MORRIS, false, 8)).toBe(8 * Math.floor((caps.round * 45) / 100) + Math.floor((caps.boss * 45) / 100));
+    expect(victoryBonusSeeds(MORRIS, true, 8)).toBe(8 * Math.floor((caps.round * 50) / 100) + Math.floor((caps.boss * 50) / 100));
+  });
+
+  it('al ganar sale aparte y lo suben las vidas', () => {
+    const payout = play(HIGH, { outbreak: MORRIS }).seeds.payout;
+    const rounds = roundCount(MORRIS) - 1;
+    expect(payout?.rounds).toBe(rounds);
+    expect(payout?.bonusPercent).toBe(45);
+    expect(payout?.bonusSeeds).toBe(victoryBonusSeeds(MORRIS, false, rounds));
+    const subtotal = (payout?.roundSeeds ?? 0) + (payout?.bossSeeds ?? 0) + (payout?.bonusSeeds ?? 0);
+    expect(payout?.heartSeeds).toBe(Math.floor((subtotal * LIVES.start * SEEDS.heartPercent) / 100));
+    expect(payout?.total).toBe(subtotal + (payout?.heartSeeds ?? 0));
+  });
+
+  it('al perder no da nada del premio: solo el 25 % de las rondas, como siempre', () => {
+    const payout = play(HIGH, { outbreak: MORRIS, loseAt: roundCount(MORRIS) - 1 }).seeds.payout;
+    expect(payout?.bonusSeeds).toBe(0);
+    expect(payout?.total).toBe(Math.floor(((payout?.roundSeeds ?? 0) * SEEDS.defeatPercent) / 100));
+  });
+
+  it('vencerlo por primera vez sin perder vidas: del 120 al 145 % de cada tope (de 1592 a 1935; sin el premio, de 997 a 1340)', () => {
+    expect(range({})).toEqual([1592, 1935]);
+  });
+
+  it('volver a vencerlo: del 65 al 75 % de cada tope (de 859 a 995; sin el premio, de 195 a 331), mucho mas que repetir otro brote', () => {
+    expect(range({ replay: true })).toEqual([859, 995]);
+    const otherReplay = play(HIGH, { outbreak: 'brain', replay: true }).seeds.payout?.total ?? 0;
+    expect(play(LOW, { outbreak: MORRIS, replay: true }).seeds.payout?.total ?? 0).toBeGreaterThan(2 * otherReplay);
   });
 });

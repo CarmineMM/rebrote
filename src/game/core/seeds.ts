@@ -27,6 +27,10 @@ export interface SeedPayout {
   readonly roundSeeds: number;
   /** Lo que dio el jefe; 0 si se perdio. */
   readonly bossSeeds: number;
+  /** Puntos del premio especial del jefe (T-052) que se sumaron al % de cada recompensa; 0 si no lo tiene o se perdio. */
+  readonly bonusPercent: number;
+  /** Lo que dio ese premio, entre las rondas y el jefe; 0 si no lo tiene o se perdio. */
+  readonly bonusSeeds: number;
   /** Corazones que quedaban al ganar; 0 si se perdio. */
   readonly hearts: number;
   /** Lo que sumaron esos corazones (C-05). */
@@ -105,6 +109,24 @@ export function openingBonusCap(outbreak: OutbreakId): number {
   return Math.floor((seedCaps(outbreak).round * (outbreakScript(outbreak).openingBonus ?? 0)) / 100);
 }
 
+/** Puntos del premio especial del jefe del brote (T-052): los de la primera vez o los de repetir; 0 si no lo tiene. */
+export function victoryBonusPercent(outbreak: OutbreakId, replay: boolean): number {
+  const bonus = outbreakScript(outbreak).victoryBonus;
+  if (!bonus) return 0;
+  return replay ? bonus.replay : bonus.first;
+}
+
+/**
+ * Lo que da el premio especial del jefe al ganar (T-052, PM-01): sus puntos sobre el tope de cada ronda superada que pago
+ * (`rounds`) y sobre el del jefe, sin azar y redondeado hacia abajo en cada una. El premio de estreno no lo lleva.
+ */
+export function victoryBonusSeeds(outbreak: OutbreakId, replay: boolean, rounds: number): number {
+  const percent = victoryBonusPercent(outbreak, replay);
+  if (percent <= 0) return 0;
+  const caps = seedCaps(outbreak);
+  return Math.max(0, rounds) * Math.floor((caps.round * percent) / 100) + Math.floor((caps.boss * percent) / 100);
+}
+
 /**
  * Suma a la partida lo que da la ronda recien superada, la ronda en curso de `state` (la llama `stepRound` al superar una
  * que no es la ultima). Si es la ronda 1 de un brote con premio de estreno (T-047), suma tambien el premio, con su propio
@@ -121,20 +143,24 @@ export function creditRound(state: MatchState, random: () => number = Math.rando
 }
 
 /**
- * Lo que se cobra al acabar la partida. Ganada: las rondas, el jefe y lo de los corazones. Perdida: solo
- * `SEEDS.defeatPercent` de las rondas (C-04). Siempre en enteros, hacia abajo.
+ * Lo que se cobra al acabar la partida. Ganada: las rondas, el jefe, el premio especial del jefe si lo tiene (T-052) y lo
+ * de los corazones, que suben todo lo anterior. Perdida: solo `SEEDS.defeatPercent` de las rondas (C-04). Siempre en
+ * enteros, hacia abajo.
  */
 export function seedPayout(state: MatchState, random: () => number = Math.random): SeedPayout {
   const { replay, rounds, earned } = state.seeds;
   if (state.round.phase !== 'won') {
     const keptPercent = SEEDS.defeatPercent;
     const total = Math.floor((earned * keptPercent) / 100);
-    return { won: false, replay, rounds, roundSeeds: earned, bossSeeds: 0, hearts: 0, heartSeeds: 0, keptPercent, total };
+    return { won: false, replay, rounds, roundSeeds: earned, bossSeeds: 0, bonusPercent: 0, bonusSeeds: 0, hearts: 0, heartSeeds: 0, keptPercent, total };
   }
   const bossSeeds = rollSeeds(seedCaps(state.outbreak).boss, replay, random);
+  const bonusPercent = victoryBonusPercent(state.outbreak, replay);
+  const bonusSeeds = victoryBonusSeeds(state.outbreak, replay, rounds);
   const hearts = Math.max(0, state.lives);
-  const heartSeeds = Math.floor(((earned + bossSeeds) * heartBonusPercent(hearts)) / 100);
-  return { won: true, replay, rounds, roundSeeds: earned, bossSeeds, hearts, heartSeeds, keptPercent: 100, total: earned + bossSeeds + heartSeeds };
+  const subtotal = earned + bossSeeds + bonusSeeds;
+  const heartSeeds = Math.floor((subtotal * heartBonusPercent(hearts)) / 100);
+  return { won: true, replay, rounds, roundSeeds: earned, bossSeeds, bonusPercent, bonusSeeds, hearts, heartSeeds, keptPercent: 100, total: subtotal + heartSeeds };
 }
 
 /**

@@ -11,7 +11,7 @@ interface Line {
 
 /**
  * Lo que el jugador se lleva de la partida en semillas (T-020), en la victoria y en la derrota: lo cobrado en grande, de
- * donde sale (las rondas, el jefe y las vidas que quedan; al perder, la parte de las rondas que se cobra) y el saldo nuevo.
+ * donde sale (las rondas, el jefe, su premio especial si lo tiene (T-052) y las vidas que quedan; al perder, la parte de las rondas que se cobra) y el saldo nuevo.
  */
 export function SeedsEarned({ seeds }: { seeds: SeedSummary }) {
   const t = useText();
@@ -24,6 +24,7 @@ export function SeedsEarned({ seeds }: { seeds: SeedSummary }) {
   if (payout.rounds > 0) lines.push({ label: t.seeds.rounds(payout.rounds), value: payout.roundSeeds });
   if (payout.won) {
     lines.push({ label: t.seeds.boss, value: payout.bossSeeds });
+    if (payout.bonusSeeds > 0) lines.push({ label: t.seeds.bossBonus(percent(payout.bonusPercent)), value: payout.bonusSeeds });
     if (payout.heartSeeds > 0) lines.push({ label: t.seeds.hearts(payout.hearts, percent(heartBonusPercent(payout.hearts))), value: payout.heartSeeds });
   } else if (payout.rounds > 0) {
     lines.push({ label: t.seeds.kept(percent(payout.keptPercent)), value: payout.total });
