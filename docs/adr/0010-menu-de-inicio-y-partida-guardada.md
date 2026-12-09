@@ -1,6 +1,6 @@
 # ADR-0010: Menú de inicio con portada y partida guardada en el navegador
 
-- **Estado:** Aceptada. Modificada el 2026-11-21 por ADR-0018 (ver "Historial").
+- **Estado:** Aceptada. Modificada el 2026-11-21 por ADR-0018 y el 2026-12-09 por ADR-0028 (ver "Historial").
 - **Fecha:** 2026-11-20
 
 ## Contexto
@@ -60,3 +60,4 @@ Condiciones previas:
 
 - **2026-11-20, versión original (T-011).**
 - **2026-11-21, modificación (T-034, ADR-0018):** la partida guardada es de cada jugador. Va en el hueco `partida` de su perfil (`rebrote.perfil.<id>.partida`) y `save.ts` escribe, por defecto, en el del jugador activo. El hueco `rebrote.partida` se borra al arrancar, sin convertirlo.
+- **2026-12-09, escenario por acto (T-054, ADR-0028):** la portada ya no es siempre el jardín: enseña el escenario del acto al que ha llegado el jugador activo (`coverScenery` con `Progress.defeated`), afuera desde que vence al jefe del brote 4. La batalla es la misma. Al cambiar de jugador o borrarlo (`playerChanged`), si el escenario es otro, la portada se funde y vuelve a empezar con el suyo.

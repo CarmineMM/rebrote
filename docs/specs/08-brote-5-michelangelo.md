@@ -17,7 +17,7 @@ Michelangelo era un virus de sector de arranque. Viajaba en disquetes y pasaba t
 ## Lo nuevo para el jugador
 
 - **El tope de nivel de las plantas sigue en 5** hasta que Carmine diga el nuevo máximo (9 dic 2026). En T-035 se había decidido subirlo a 10 en este brote.
-- **Un escenario nuevo** para todo el segundo acto: la placa de circuito reconquistada por las plantas (decidido, T-054).
+- **Un escenario nuevo** para todo el segundo acto: la placa de circuito reconquistada por las plantas, en el campo abierto (hecho, T-054, 0.17.10).
 - **Una música de ronda nueva**, más heroica (decidido, T-055).
 - Ninguna planta ni invento nuevo (pendiente de confirmar: MI-12).
 
@@ -82,4 +82,4 @@ Cada cambio de ronda la acerca una columna. Recomendado: 5 rondas y aparecer en 
 - **Disparar a una estatua que no se puede vencer es tirar balas.** Si las balas chocan con ella, su carril queda tapado para lo que viene detrás (MI-04). Es parte del reto, pero hay que medirlo.
 - **¿Para qué crece su vida?** Dormido no se le puede vencer, así que el aumento solo se ve en la barra. Recomendado: que vaciarla suelte monedas, para que disparar a la estatua no sea tirar balas (MI-03).
 - **Pocas rondas, pocas semillas.** Un brote de 5 rondas paga menos que uno de 9. Revisar los topes de semillas del brote.
-- **El escenario nuevo puede apagar efectos** pensados para el césped. T-050 ya comprobó la placa reconquistada en la galería; hay que confirmarlo jugando.
+- **El escenario nuevo puede apagar efectos** pensados para el césped. T-050 ya comprobó la placa reconquistada en la galería, y T-054 con las tropas del brote 5 y su tinte en `/proposals/escenario.html`; hay que confirmarlo jugando.

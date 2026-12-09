@@ -80,7 +80,7 @@ Esto da una regla útil para todo el juego: lo que el jugador recibe en el brote
 | Arranque | Boxer rescata al jugador en pleno ataque | El jardín del refugio (el actual) |
 | Defensa | Los cuatro primeros jefes atacan el refugio: Creeper, Elk Cloner, Brain y Morris | El mismo |
 | El giro | Tras el cuarto, Boxer decide que ya tienen lo necesario y propone ir a atacar | |
-| El viaje | Los jefes siguientes se combaten yendo hacia la IA | Primer cambio de escenario, y los siguientes |
+| El viaje | Los jefes siguientes se combaten yendo hacia la IA | Afuera: el campo abierto con la placa reconquistada (T-054), y los siguientes |
 | Final | Cae la IA y termina la persecución. La gente sale de los refugios | Por diseñar |
 
 El viaje encaja con la ruta de brotes que ya existe (T-019): un camino con lugares hasta una torre al fondo.
@@ -202,7 +202,7 @@ Decidido por Carmine el 9 dic 2026:
 - El segundo acto empieza con una cinemática de Boxer y Patty saliendo del refugio (T-057), al empezar el brote 5.
 - Afuera hay esperanza: la música de ronda del acto es más heroica (T-055).
 - El primer comentario del acto es de Patty y pide no confiarse porque ya están fuera del refugio. Borrador: "No te confíes. Aquí fuera ya no hay muros que nos protejan." (ronda 2 del brote 5).
-- El escenario de afuera es la placa de circuito reconquistada por las plantas (T-054).
+- El escenario de afuera es la placa de circuito reconquistada por las plantas, en un campo abierto de hierba alta con la carretera que lleva a la torre del ojo (T-054, ES5-01). Va por actos (`ACTS`, ADR-0028), igual que la música, y la portada lo enseña en cuanto el jugador vence a Morris.
 - Los jefes desde el quinto son "los de afuera", y la ruta lo marca con la puerta del refugio (T-058).
 
 El guion de la cinemática está en T-057.

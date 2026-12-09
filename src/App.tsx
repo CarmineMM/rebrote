@@ -381,6 +381,8 @@ export function App() {
     (change: () => void) => {
       if (screen !== 'title') return;
       change();
+      // La portada ensena el escenario hasta el que llego el jugador activo (T-054): que lo mire otra vez.
+      EventBus.emit(GameEvents.playerChanged);
       setPlace('cover');
       refreshPlayer();
     },

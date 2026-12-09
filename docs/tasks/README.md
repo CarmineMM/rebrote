@@ -57,7 +57,7 @@ Una task por archivo. El tamaño es orientativo.
 | T-051 | [Jefe] Morris: más vida y la retirada al 30 % | Completada (28 nov 2026, 0.17.7) | M | T-042 | Ninguna (RT-01 a RT-07 cerradas) |
 | T-052 | [Semillas] Morris, el jefe que da más semillas | Completada (9 dic 2026, 0.17.8) | S | T-020, T-042 | Ninguna (PM-01 y PM-02 cerradas) |
 | T-053 | [Brotes] Brote 5 en preparación y tropas de Michelangelo | Completada (9 dic 2026, 0.17.9) | S | Ninguna | Ninguna (B5-01 a B5-03 cerradas con la recomendación) |
-| T-054 | [Arte] Escenario de afuera: la placa reconquistada para el segundo acto | Pendiente | L | T-053 | ES5-01 a ES5-05 (ES5-01, entre la fase 1 y la 2) |
+| T-054 | [Arte] Escenario de afuera: la placa reconquistada para el segundo acto | Completada (9 dic 2026, 0.17.10) | L | T-053 | Ninguna (ES5-01 a ES5-05 cerradas con la recomendación) |
 | T-055 | [Audio] Música del viaje: la ronda del segundo acto | Pendiente | S | Ninguna | MV-01 a MV-03 |
 | T-056 | [Jefe] Michelangelo, la estatua, y las rondas del brote 5 | Pendiente | L | T-053 | MI-01 a MI-14 |
 | T-057 | [Historia] Cinemática: saliendo del refugio | Pendiente | M | T-053, T-054, T-055, T-056 | SA-01 a SA-04 |

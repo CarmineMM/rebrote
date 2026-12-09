@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { OUTBREAKS } from '../config/balance';
 import { MUSIC, MUSIC_STAGES, MUSIC_TRACKS, MUSIC_TRACK_IDS, STORY_MUSIC } from '../config/music';
-import { hasMusicStage, musicFor, musicStage, type MusicRound, type MusicSituation } from './musicCues';
+import { musicFor, musicStage, type MusicRound, type MusicSituation } from './musicCues';
 
 const board = (round: MusicRound | null, extra: Partial<MusicSituation> = {}): MusicSituation => ({
   screen: 'board',
@@ -54,29 +53,18 @@ describe('musica de fondo (T-015)', () => {
   });
 
   it('los cuatro primeros brotes (la defensa del refugio) comparten la de ronda y la del jefe', () => {
-    expect(MUSIC_STAGES[0]).toMatchObject({ outbreaks: 4, round: 'round', boss: 'boss' });
-    expect(musicStage('creeper')).toBe(MUSIC_STAGES[0]);
-    expect(musicStage('elkCloner')).toBe(MUSIC_STAGES[0]);
+    expect(MUSIC_STAGES.defense).toEqual({ round: 'round', boss: 'boss' });
+    expect(musicStage('creeper')).toBe(MUSIC_STAGES.defense);
+    expect(musicStage('elkCloner')).toBe(MUSIC_STAGES.defense);
     expect(musicFor(board({ outbreak: 'elkCloner', number: 10, bossRound: 10 })).track).toBe('boss');
   });
 
-  it('el quinto brote ya no es de la defensa: un tramo sin pistas propias usa las del ultimo', () => {
-    const stages = [
-      { name: 'a', outbreaks: 1, round: 'menu', boss: 'menu' },
-      { name: 'b', outbreaks: 1, round: 'round', boss: 'boss' },
-    ] as const;
-    expect(musicStage('creeper', stages).name).toBe('a');
-    expect(musicStage('elkCloner', stages).name).toBe('b');
-    expect(musicStage('elkCloner', stages.slice(0, 1)).name).toBe('a');
-    expect(hasMusicStage('elkCloner', stages.slice(0, 1))).toBe(false);
-  });
-
-  it('cada brote del juego tiene tramo de musica: al anadir el quinto hay que decidir la suya', () => {
-    for (const outbreak of OUTBREAKS) expect(hasMusicStage(outbreak.id), outbreak.id).toBe(true);
+  it('el quinto brote ya no es de la defensa: suena la musica del viaje (T-054, ES5-02)', () => {
+    expect(musicStage('michelangelo')).toBe(MUSIC_STAGES.journey);
   });
 
   it('cada tramo usa pistas que existen, y cada pista tiene su credito', () => {
-    for (const stage of MUSIC_STAGES) {
+    for (const stage of Object.values(MUSIC_STAGES)) {
       expect(MUSIC_TRACK_IDS).toContain(stage.round);
       expect(MUSIC_TRACK_IDS).toContain(stage.boss);
     }

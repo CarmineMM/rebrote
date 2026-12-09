@@ -82,7 +82,16 @@ const MINES: Array<{ cell: Cell; element: MineElement }> = [
 ];
 const WALL: Cell = { lane: 3, col: 3 };
 /** Los enemigos, cada uno en su sitio. El escupidor, a su distancia de la mina de hielo, para escupirle. */
-const FOES: Array<{ kind: EnemyKind; lane: number; x: number; level: number; variant?: OutbreakId; role?: 'spit' | 'verse' }> = [
+export interface FoeSpot {
+  kind: EnemyKind;
+  lane: number;
+  x: number;
+  level: number;
+  variant?: OutbreakId;
+  role?: 'spit' | 'verse';
+}
+
+const FOES: FoeSpot[] = [
   { kind: 'worm', lane: 0, x: 6.2, level: 2 },
   { kind: 'minstrel', lane: 0, x: 8.15, level: 1, role: 'verse' },
   { kind: 'armored', lane: 1, x: 6.6, level: 5 },
@@ -122,9 +131,9 @@ interface Flight {
 }
 
 export class FloorLabScene extends Phaser.Scene {
-  private quality: QualityProfile = QUALITY_PROFILES.high;
-  private data$: FloorLabData = { quality: 'high', floor: 'legacy', grid: 'hinted', marks: 'off', shooting: true };
-  private ambience?: Ambience;
+  protected quality: QualityProfile = QUALITY_PROFILES.high;
+  protected data$: FloorLabData = { quality: 'high', floor: 'legacy', grid: 'hinted', marks: 'off', shooting: true };
+  protected ambience?: Ambience;
   private fx!: Effects;
   private foes: Foe[] = [];
   private plants = new Map<string, PlantView>();
@@ -136,8 +145,21 @@ export class FloorLabScene extends Phaser.Scene {
   private marks?: Phaser.GameObjects.Graphics;
   private ghost?: Phaser.GameObjects.Image;
 
-  constructor() {
-    super(FLOOR_LAB);
+  constructor(key = FLOOR_LAB) {
+    super(key);
+  }
+
+  /** El terreno que se ensena, ya pintado (su clave), y el decorado encima. La galeria de escenarios cambia esto. */
+  protected createScenery(): void {
+    const floor = FLOOR_DESIGNS.find((f) => f.id === this.data$.floor) ?? FLOOR_DESIGNS[0];
+    // El de siempre no cambia con las columnas; el del juego, con las suyas, es la textura del juego (`TEX.land`).
+    const land = registerFloorLand(this, floor, floor.id === 'legacy' ? 'hinted' : this.data$.grid);
+    this.ambience = createAmbience(this, this.quality, { land });
+  }
+
+  /** Los enemigos y donde se quedan. */
+  protected foeSpots(): readonly FoeSpot[] {
+    return FOES;
   }
 
   init(data: Partial<FloorLabData>): void {
@@ -153,16 +175,12 @@ export class FloorLabScene extends Phaser.Scene {
 
   create(): void {
     registerTextures(this, this.quality.renderScale);
-    const floor = FLOOR_DESIGNS.find((f) => f.id === this.data$.floor) ?? FLOOR_DESIGNS[0];
-    // El de siempre no cambia con las columnas; el del juego, con las suyas, es la textura del juego (`TEX.land`).
-    const land = registerFloorLand(this, floor, floor.id === 'legacy' ? 'hinted' : this.data$.grid);
-    // Los terrenos de otros suelos ya no hacen falta: fuera, que pesan.
-    for (const key of this.textures.getTextureKeys()) if (key.startsWith(`${TEX.land}~`) && key !== land) this.textures.remove(key);
     const fit = () => fitCamera(this, this.quality.renderScale);
     fit();
     this.scale.on(Phaser.Scale.Events.RESIZE, fit);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off(Phaser.Scale.Events.RESIZE, fit));
-    this.ambience = createAmbience(this, this.quality, { land });
+    // El terreno de antes se suelta solo al pintar el nuevo (`registerLand`): nunca hay dos.
+    this.createScenery();
     applyPostFx(this, this.quality);
     this.fx = new Effects(this, this.quality);
 
@@ -171,7 +189,7 @@ export class FloorLabScene extends Phaser.Scene {
     });
     MINES.forEach(({ cell, element }) => this.mines.set(cellKey(cell), new MineView(this, this.fx, element, cell, createMine(element), true)));
     new WallView(this, this.fx, WALL, createWall(), true);
-    FOES.forEach((spot, i) => {
+    this.foeSpots().forEach((spot, i) => {
       const state = spawnEnemy(createMatch(), spot.kind, spot.lane, spot.x, undefined, 1, spot.level, spot.variant ?? null);
       const enemy = state.enemies[state.enemies.length - 1];
       const view = createEnemyView(this, this.fx, enemy, true, 200 + i * 140);

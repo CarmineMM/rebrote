@@ -77,6 +77,8 @@ export const SCENERY = {
 export const DEPTH = {
   sky: 0,
   sun: 1,
+  /** La torre de la IA a lo lejos (T-054): delante del sol y detras de las nubes y las colinas. */
+  tower: 1.5,
   clouds: 2,
   birds: 3,
   land: 10,
