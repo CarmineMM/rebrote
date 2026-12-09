@@ -11,13 +11,16 @@ import type { OutbreakId } from '../core/outbreaks';
  * Cómo tiñe (`tintRgb`): cada píxel conserva su luz (así se conservan el volumen, los brillos y la silueta) y cambia su color
  * por el de la rampa del tinte a esa luz, más cuanto más color tenía. Lo que casi no tiene color (los blancos de los ojos,
  * las pupilas, el brillo, el acero) se queda casi igual: la cara sigue siendo simpática. Las luces verde neón de los virus
- * (`keepNeon`) no se tocan: son la marca de la corrupción.
+ * (`keepNeon`) no se tocan: son la marca de la corrupción. Un tinte puede llevar vetas (`veins`, T-053: el mármol de
+ * Michelangelo): líneas finas que dependen de dónde cae el píxel en la textura (`marbleVein`), solo sobre lo que tiene color.
  */
 
 export type Rgb = readonly [number, number, number];
 
 export interface TroopTint {
   readonly id: string;
+  /** El brote que recluta para el que se propone (cada brote tiene sus propuestas en la galería). */
+  readonly recruiter: OutbreakId;
   /** Letra y nombre en la galería de propuestas (`/proposals/variantes.html`). */
   readonly letter: string;
   readonly name: string;
@@ -31,18 +34,30 @@ export interface TroopTint {
   readonly strength: number;
   /** Luz que se le quita (negativo) o se le da (positivo) a lo que tiene color, de -1 a 1: oscurece o aclara la tropa entera. */
   readonly light: number;
+  /** Vetas de mármol (T-053), si las lleva: su color y cuánto se ven (0 a 1) en un píxel con todo el color. */
+  readonly veins?: TintVeins;
+}
+
+export interface TintVeins {
+  readonly color: string;
+  readonly strength: number;
 }
 
 /**
- * Propuestas de tinte para Morris (MT-01), en `/proposals/variantes.html`. Tienen que distinguir de su original a las once
- * tropas que vuelven, que entre todas ya usan casi todos los colores (morado, rosa, aguamarina, amarillo, rojo, naranja y
- * turquesa); el azul se confunde con el frenado y el verde, con las plantas y el césped. Por eso no basta con cambiar el
- * tono: un tinte de un solo color (se probó un ámbar de terminal) deja igual a la tropa que ya era de ese color, el Lurker.
- * Las tres cambian la luz o el color entero.
+ * Propuestas de tinte de cada brote que recluta, en `/proposals/variantes.html`, tres por brote (letras A, B y C).
+ *
+ * Las de Morris (T-041, MT-01). Tienen que distinguir de su original a las once tropas que vuelven, que entre todas ya usan
+ * casi todos los colores (morado, rosa, aguamarina, amarillo, rojo, naranja y turquesa); el azul se confunde con el frenado
+ * y el verde, con las plantas y el césped. Por eso no basta con cambiar el tono: un tinte de un solo color (se probó un ámbar
+ * de terminal) deja igual a la tropa que ya era de ese color, el Lurker. Las tres cambian la luz o el color entero.
+ *
+ * Las de Michelangelo (T-053, B5-02): que se lean como mármol, el de la estatua, y que no se confundan con Sombra, el tinte
+ * de Morris (oscuro). Las tres cambian el color entero por el de una piedra, con sus vetas.
  */
 export const TROOP_TINTS = [
   {
     id: 'shadow',
+    recruiter: 'morris',
     letter: 'A',
     name: 'Sombra',
     idea: 'Cada tropa conserva sus colores, pero más hondos y oscuros, como un equipo que se queda sin recursos. Se reconoce cada una y el aura de nivel brilla más que nunca detrás.',
@@ -52,6 +67,7 @@ export const TROOP_TINTS = [
   },
   {
     id: 'slate',
+    recruiter: 'morris',
     letter: 'B',
     name: 'Pizarra',
     idea: 'Gris de máquina con un recuerdo de su color y las luces de virus en verde: chatarra de ordenador. Ninguna original es gris, así que todas cambian igual de bien.',
@@ -61,12 +77,46 @@ export const TROOP_TINTS = [
   },
   {
     id: 'photocopy',
+    recruiter: 'morris',
     letter: 'C',
     name: 'Fotocopia',
     idea: 'Morris se copiaba sin parar: sus tropas son copias de copias, pálidas como una fotocopia gastada. Ojo: se pueden confundir con las copias de los Copycat.',
     ramp: ['#3b3530', '#b3a690', '#fffaf0'],
     strength: 0.62,
     light: 0.12,
+  },
+  {
+    id: 'marble',
+    recruiter: 'michelangelo',
+    letter: 'A',
+    name: 'Mármol blanco',
+    idea: 'El mármol de Carrara de la estatua: blanco roto con vetas grises. Las tropas parecen esculpidas por ella. Es lo contrario de Sombra, así que no hay forma de confundirlas con las de Morris.',
+    ramp: ['#3b3631', '#cbc5ba', '#fdfbf7'],
+    strength: 0.9,
+    light: 0.04,
+    veins: { color: '#6f6a64', strength: 0.75 },
+  },
+  {
+    id: 'stone',
+    recruiter: 'michelangelo',
+    letter: 'B',
+    name: 'Piedra gris',
+    idea: 'Piedra sin pulir, como un bloque antes de tallarlo. Sobria y con poco brillo; se parece algo a Pizarra, la propuesta de Morris que no se eligió.',
+    ramp: ['#2c2a27', '#8a847a', '#e0dbd0'],
+    strength: 0.78,
+    light: -0.02,
+    veins: { color: '#3d3a36', strength: 0.5 },
+  },
+  {
+    id: 'roseMarble',
+    recruiter: 'michelangelo',
+    letter: 'C',
+    name: 'Mármol rosado',
+    idea: 'Mármol rosa con vetas granate: más cálido y más alegre, y se distingue mejor del suelo gris de la placa. Pero el Skipper y el escupidor ya son rosas, y cambian menos.',
+    ramp: ['#4f2e2e', '#d8a39a', '#fff0ea'],
+    strength: 0.86,
+    light: 0.03,
+    veins: { color: '#8c4f4c', strength: 0.7 },
   },
 ] as const satisfies readonly TroopTint[];
 
@@ -76,7 +126,14 @@ export type TroopTintId = (typeof TROOP_TINTS)[number]['id'];
 export const VARIANT_TINTS: Partial<Record<OutbreakId, TroopTintId>> = {
   // MT-01: propuesta recomendada hasta que Carmine elija en `/proposals/variantes.html`.
   morris: 'shadow',
+  // B5-02: elegido por Carmine el 9 dic 2026 en `/proposals/variantes.html`.
+  michelangelo: 'marble',
 };
+
+/** Las propuestas de tinte para el brote `recruiter`, en orden (A, B, C). */
+export function tintsFor(recruiter: OutbreakId): readonly TroopTint[] {
+  return (TROOP_TINTS as readonly TroopTint[]).filter((tint) => tint.recruiter === recruiter);
+}
 
 export function tintById(id: TroopTintId): TroopTint {
   return TROOP_TINTS.find((tint) => tint.id === id) as TroopTint;
@@ -135,23 +192,84 @@ export interface PreparedTint {
   readonly ramp: readonly [Rgb, Rgb, Rgb];
   readonly strength: number;
   readonly light: number;
+  readonly veins: { readonly color: Rgb; readonly strength: number } | null;
 }
 
 export function prepareTint(tint: TroopTint): PreparedTint {
-  return { ramp: tint.ramp.map(hexToRgb) as unknown as [Rgb, Rgb, Rgb], strength: tint.strength, light: tint.light };
+  return {
+    ramp: tint.ramp.map(hexToRgb) as unknown as [Rgb, Rgb, Rgb],
+    strength: tint.strength,
+    light: tint.light,
+    veins: tint.veins ? { color: hexToRgb(tint.veins.color), strength: tint.veins.strength } : null,
+  };
+}
+
+/** Ruido de valor en [0, 1) de un punto de la rejilla: un número fijo para cada (x, y). */
+function lattice(x: number, y: number): number {
+  let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263)) | 0;
+  n = Math.imul(n ^ (n >>> 13), 1274126177);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+}
+
+/** Ruido suave en [0, 1): el de la rejilla, interpolado entre sus cuatro esquinas. */
+function smoothNoise(x: number, y: number): number {
+  const x0 = Math.floor(x);
+  const y0 = Math.floor(y);
+  const fx = x - x0;
+  const fy = y - y0;
+  const u = fx * fx * (3 - 2 * fx);
+  const v = fy * fy * (3 - 2 * fy);
+  const top = mix(lattice(x0, y0), lattice(x0 + 1, y0), u);
+  const bottom = mix(lattice(x0, y0 + 1), lattice(x0 + 1, y0 + 1), u);
+  return mix(top, bottom, v);
+}
+
+/** Medidas de las vetas, en unidades de arte (las de `artInv()`): su inclinacion, su separacion y lo que serpentean. */
+const VEIN = { slopeX: 0.045, slopeY: 0.075, wobble: 2.6, noiseScale: 0.05, width: 0.15 } as const;
+
+/**
+ * Cuánta veta de mármol hay en el punto (x, y) de una textura, en unidades de arte, de 0 a 1 (T-053). Líneas finas,
+ * inclinadas y que serpentean, como las del mármol: siempre las mismas en el mismo punto, así que una tropa tiene sus vetas
+ * fijas y no bailan al andar.
+ */
+export function marbleVein(x: number, y: number): number {
+  const turbulence = smoothNoise(x * VEIN.noiseScale, y * VEIN.noiseScale) + 0.5 * smoothNoise(x * VEIN.noiseScale * 2.3, y * VEIN.noiseScale * 2.3);
+  const phase = x * VEIN.slopeX + y * VEIN.slopeY + turbulence * VEIN.wobble;
+  // Distancia a la línea más cercana (en 0 la veta, en 0,5 lo más lejos), y de ahí una línea fina de bordes suaves.
+  const d = Math.abs(phase - Math.round(phase));
+  return clamp01(1 - d / VEIN.width) ** 2;
+}
+
+/** Un píxel teñido con sus vetas (T-053): el tinte (`tintRgb`) y, encima, la veta del punto, solo sobre lo que tenía color. */
+export function tintRgbAt(rgb: Rgb, tint: PreparedTint, x: number, y: number): Rgb {
+  const tinted = tintRgb(rgb, tint);
+  if (!tint.veins) return tinted;
+  const k = tint.veins.strength * colourAmount(rgb) * marbleVein(x, y);
+  if (k <= 0) return tinted;
+  const [vr, vg, vb] = tint.veins.color;
+  return [Math.round(mix(tinted[0], vr, k)), Math.round(mix(tinted[1], vg, k)), Math.round(mix(tinted[2], vb, k))];
 }
 
 /**
  * Un píxel teñido. Conserva la luz (movida por `light`, más cuanto más color tiene) y pone el color de la rampa a esa luz,
  * en la parte que dice `strength` por lo que tenía de color: lo gris se queda casi igual.
  */
+/**
+ * Cuánto se tiñe un píxel, de 0 a 1: lo que tiene de color (su croma: del canal más alto al más bajo), suavizado. El acero y
+ * los blancos casi puros (poco color) apenas cambian, y lo gris y las luces de virus, nada. La saturación no sirve para
+ * esto: un blanco roto la tiene alta.
+ */
+export function colourAmount(rgb: Rgb): number {
+  const [h, s, l] = rgbToHsl(rgb);
+  if (s === 0 || keepNeon(h, s, l)) return 0;
+  const chroma = (Math.max(...rgb) - Math.min(...rgb)) / 255;
+  return clamp01((chroma - 0.06) / 0.3);
+}
+
 export function tintRgb(rgb: Rgb, tint: PreparedTint): Rgb {
   const [h, s, l] = rgbToHsl(rgb);
   if (s === 0 || keepNeon(h, s, l)) return rgb;
-  // Cuánto color tiene (su croma: del canal más alto al más bajo), suavizado: el acero y los blancos casi puros (poco
-  // color) apenas cambian. La saturación no sirve para esto: un blanco roto la tiene alta.
-  const chroma = (Math.max(...rgb) - Math.min(...rgb)) / 255;
-  const colour = clamp01((chroma - 0.06) / 0.3);
+  const colour = colourAmount(rgb);
   const lit = clamp01(l + tint.light * colour * (tint.light < 0 ? l : 1 - l) * 2);
   const ramp = rampAt(tint.ramp, lit);
   // Sin rampa entera, la luz nueva sobre el color de siempre: el original algo mas oscuro o mas claro.
@@ -167,12 +285,17 @@ export function tintRgb(rgb: Rgb, tint: PreparedTint): Rgb {
 
 const clamp255 = (v: number) => Math.min(255, Math.max(0, v));
 
-/** Tiñe en su sitio los píxeles RGBA de un lienzo (`ImageData.data`). La transparencia no cambia. */
-export function tintPixels(data: Uint8ClampedArray, tint: TroopTint): void {
+/**
+ * Tiñe en su sitio los píxeles RGBA de un lienzo (`ImageData.data`) de `width` píxeles de ancho, pintado a `scale` píxeles
+ * por unidad de arte (así las vetas miden lo mismo en todos los niveles gráficos). La transparencia no cambia.
+ */
+export function tintPixels(data: Uint8ClampedArray, tint: TroopTint, width = 1, scale = 1): void {
   const prepared = prepareTint(tint);
+  const w = Math.max(1, Math.round(width));
   for (let i = 0; i < data.length; i += 4) {
     if (data[i + 3] === 0) continue;
-    const [r, g, b] = tintRgb([data[i], data[i + 1], data[i + 2]], prepared);
+    const p = i / 4;
+    const [r, g, b] = tintRgbAt([data[i], data[i + 1], data[i + 2]], prepared, (p % w) / scale, Math.floor(p / w) / scale);
     data[i] = r;
     data[i + 1] = g;
     data[i + 2] = b;

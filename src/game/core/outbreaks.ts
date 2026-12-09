@@ -17,9 +17,10 @@ import type { Presenter, RoundScript } from './rounds';
 /**
  * Nombre de cada brote: el de su jefe. Al anadir un brote, su nombre va aqui. El brote 2, de Elk Cloner, existio desde
  * T-024 en preparacion (sin jefe) hasta que T-026 trajo a su jefe y su guion de verdad. El 3, de Brain, lo estuvo desde
- * T-037 hasta T-039. El 4, de Morris, lo estuvo desde T-041 hasta T-042, que trajo a su jefe y sus 9 rondas.
+ * T-037 hasta T-039. El 4, de Morris, lo estuvo desde T-041 hasta T-042, que trajo a su jefe y sus 9 rondas. El 5, de
+ * Michelangelo, lo esta desde T-053, hasta que T-056 traiga a su jefe.
  */
-export type OutbreakId = 'creeper' | 'elkCloner' | 'brain' | 'morris';
+export type OutbreakId = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo';
 
 export interface OutbreakScript {
   /**

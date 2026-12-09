@@ -510,10 +510,11 @@ export function variantTexture(scene: Phaser.Scene, key: string, variant: Outbre
   const ctx = texture.getContext();
   ctx.drawImage(source, 0, 0);
   const pixels = ctx.getImageData(0, 0, source.width, source.height);
-  tintPixels(pixels.data, chosen);
+  const scale = textureScales.get(key) ?? artScale;
+  tintPixels(pixels.data, chosen, source.width, scale);
   ctx.putImageData(pixels, 0, 0);
   texture.refresh();
-  textureScales.set(tinted, textureScales.get(key) ?? artScale);
+  textureScales.set(tinted, scale);
   return tinted;
 }
 

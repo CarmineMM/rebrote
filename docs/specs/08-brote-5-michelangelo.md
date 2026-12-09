@@ -23,7 +23,13 @@ Michelangelo era un virus de sector de arranque. Viajaba en disquetes y pasaba t
 
 ## Tropas
 
-Sin tropas nuevas. Como Michelangelo es de la familia de los virus de arranque, vuelven las de Elk Cloner y Brain con el color de Michelangelo (recomendado, MI-10): Copycat, Copycat acorazado, Copycat escupidor, Minstrel, Lurker, Lurker escupidor, Lurker acorazado y Skipper. Conservan su nombre y sus reglas (ADR-0024).
+Sin tropas nuevas. Como Michelangelo es de la familia de los virus de arranque, vuelven las de Elk Cloner y Brain con el color de Michelangelo (cerrada con la recomendación el 9 dic 2026, B5-01 de T-053): Copycat, Copycat acorazado, Copycat escupidor, Minstrel, Lurker, Lurker escupidor, Lurker acorazado y Skipper. Los gusanos no vuelven. Conservan su nombre y sus reglas (ADR-0024).
+
+Su color es Mármol blanco, con vetas grises (B5-02, elegido por Carmine el 9 dic 2026 en `/proposals/variantes.html`): la piedra de la estatua, y lo contrario de Sombra, el de Morris.
+
+## En preparación (T-053)
+
+El brote existe desde la 0.17.9 sin jefe (`boss: null`): se juega con `?brote=5` en desarrollo y el jugador no lo ve. Empieza con 600 monedas (B5-03, como el brote 4) y trae todo lo de los brotes 1 a 4. Su guion es provisional, de 3 rondas, hasta T-056: los Copycat en la 1, el Minstrel y los Lurker en la 2 y el Skipper con todos en la 3, con las tablas de nivel de siempre (hasta el 9; el de verdad es MI-11). La ronda 1 sube el tope de nivel a 10 y lo cuenta Patty con su frase propia: "Aquí fuera, con sol de verdad, crecen más fuertes: tus plantas ya pueden llegar al nivel 10." Su música es la de la defensa hasta T-055. El tope de nivel no viaja hacia atrás (confirmado por Carmine el 9 dic 2026): los brotes 1 a 4 se rejuegan con su tope de 5 (`01-mecanicas.md`), así que su equilibrio no cambia (`npm run sim` da lo mismo).
 
 ## El jefe: Michelangelo, el Paciente (decidido por Carmine)
 

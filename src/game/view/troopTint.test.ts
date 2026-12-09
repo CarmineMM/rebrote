@@ -1,6 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { recruitingOutbreaks } from '../core/variants';
-import { TROOP_TINTS, VARIANT_TINTS, hexToRgb, keepNeon, prepareTint, rgbToHsl, tintPixels, tintRgb, variantKey, variantTint, type Rgb, type TroopTint } from './troopTint';
+import {
+  TROOP_TINTS,
+  VARIANT_TINTS,
+  colourAmount,
+  hexToRgb,
+  keepNeon,
+  marbleVein,
+  prepareTint,
+  rgbToHsl,
+  tintPixels,
+  tintRgb,
+  tintRgbAt,
+  tintsFor,
+  variantKey,
+  variantTint,
+  type Rgb,
+  type TroopTint,
+} from './troopTint';
 
 /**
  * Variante de color de las tropas reutilizadas (T-041): cada brote que recluta tiene su tinte, que cambia el color de las
@@ -28,9 +45,26 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
     expect(Object.keys(VARIANT_TINTS).sort()).toEqual([...recruitingOutbreaks()].sort());
   });
 
-  it('las propuestas tienen nombres y letras distintos', () => {
+  it('las propuestas tienen nombres distintos, y cada brote que recluta, las suyas: A, B y C', () => {
     expect(new Set(TROOP_TINTS.map((t) => t.id)).size).toBe(TROOP_TINTS.length);
-    expect(TROOP_TINTS.map((t) => t.letter)).toEqual(['A', 'B', 'C']);
+    for (const outbreak of recruitingOutbreaks()) expect(tintsFor(outbreak).map((t) => t.letter), outbreak).toEqual(['A', 'B', 'C']);
+    expect(tintsFor('morris').map((t) => t.id)).toEqual(['shadow', 'slate', 'photocopy']);
+    expect(tintsFor('michelangelo').map((t) => t.id)).toEqual(['marble', 'stone', 'roseMarble']);
+  });
+
+  it('el tinte de cada brote es una de sus propuestas', () => {
+    for (const outbreak of recruitingOutbreaks()) expect(tintsFor(outbreak).map((t) => t.id), outbreak).toContain(VARIANT_TINTS[outbreak]);
+  });
+
+  it('las tropas de Michelangelo no se confunden con las de Morris (B5-02): cada cuerpo queda lejos del de Sombra', () => {
+    const morris = prepareTint(variantTint('morris') as TroopTint);
+    for (const tint of tintsFor('michelangelo')) {
+      const prepared = prepareTint(tint);
+      for (const [kind, hex] of Object.entries(BODIES)) {
+        const body = hexToRgb(hex);
+        expect(distance(tintRgb(body, prepared), tintRgb(body, morris)), `${tint.id} ${kind}`).toBeGreaterThan(70);
+      }
+    }
   });
 
   it('la textura teñida lleva la variante en su clave', () => {
@@ -63,6 +97,44 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
       });
     });
   }
+
+  describe('vetas de marmol (T-053)', () => {
+    const marble = prepareTint(tintsFor('michelangelo')[0]);
+    const points = Array.from({ length: 4000 }, (_, i) => [i % 80, Math.floor(i / 80)] as const);
+
+    it('las de Michelangelo llevan vetas; las de Morris, no', () => {
+      for (const tint of tintsFor('michelangelo')) expect(tint.veins, tint.id).toBeDefined();
+      for (const tint of tintsFor('morris')) expect(tint.veins, tint.id).toBeUndefined();
+    });
+
+    it('son lineas finas: hay veta en una parte pequena de la textura, y en el mismo punto, siempre la misma', () => {
+      const veined = points.filter(([x, y]) => marbleVein(x, y) > 0.5).length / points.length;
+      expect(veined).toBeGreaterThan(0.02);
+      expect(veined).toBeLessThan(0.25);
+      for (const [x, y] of points.slice(0, 50)) expect(marbleVein(x, y)).toBe(marbleVein(x, y));
+      for (const [x, y] of points) expect(marbleVein(x, y)).toBeGreaterThanOrEqual(0);
+    });
+
+    it('solo van sobre lo que tiene color: ni los ojos, ni el acero, ni las luces de virus', () => {
+      const [x, y] = points.reduce((best, p) => (marbleVein(p[0], p[1]) > marbleVein(best[0], best[1]) ? p : best));
+      for (const hex of ['#ffffff', '#000000', '#808080', '#39ff88']) expect(tintRgbAt(hexToRgb(hex), marble, x, y)).toEqual(hexToRgb(hex));
+      expect(colourAmount(hexToRgb('#fbf8f0'))).toBeLessThan(0.05);
+      // En una veta, el cuerpo del gusano se oscurece hacia el color de la veta.
+      const body = hexToRgb('#b48cff');
+      expect(lightness(tintRgbAt(body, marble, x, y))).toBeLessThan(lightness(tintRgb(body, marble)));
+    });
+
+    it('miden lo mismo en todos los niveles graficos: el lienzo se lee en unidades de arte', () => {
+      const lane = (scale: number) => {
+        const width = 40 * scale;
+        const data = new Uint8ClampedArray(width * 4).fill(255);
+        for (let i = 0; i < width; i++) data.set([180, 140, 255, 255], i * 4);
+        tintPixels(data, tintsFor('michelangelo')[0], width, scale);
+        return Array.from({ length: 40 }, (_, i) => data[i * scale * 4]);
+      };
+      expect(lane(2)).toEqual(lane(1));
+    });
+  });
 
   it('reconoce las luces de virus y no otros verdes', () => {
     expect(keepNeon(...rgbToHsl(hexToRgb('#39ff88')))).toBe(true);

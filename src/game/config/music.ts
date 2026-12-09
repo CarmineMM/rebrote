@@ -89,10 +89,15 @@ export interface MusicStage {
 
 /**
  * Tramos, en orden. El primero es la defensa del refugio: los cuatro primeros brotes (Creeper, Elk Cloner, Brain y
- * Morris) comparten la musica de ronda y la del jefe. Tras el cuarto, la historia pasa al ataque y cambia el escenario:
- * ese tramo traera sus pistas (un test avisa cuando haya un brote sin tramo).
+ * Morris) comparten la musica de ronda y la del jefe. Tras el cuarto, la historia pasa al ataque y cambia el escenario: el
+ * viaje, desde el brote 5 (Michelangelo). Hasta que T-055 traiga su musica de ronda, el viaje suena como la defensa (un test
+ * avisa cuando haya un brote sin tramo).
  */
-export const MUSIC_STAGES: readonly MusicStage[] = [{ name: 'defense', outbreaks: 4, round: 'round', boss: 'boss' }];
+export const MUSIC_STAGES: readonly MusicStage[] = [
+  { name: 'defense', outbreaks: 4, round: 'round', boss: 'boss' },
+  // T-053: PROVISIONAL, las pistas de la defensa hasta T-055.
+  { name: 'journey', outbreaks: 1, round: 'round', boss: 'boss' },
+];
 
 /**
  * Secuencias de la historia con musica propia (T-049, MC-09): mientras se ven suena su pista a volumen normal, y en la

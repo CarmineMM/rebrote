@@ -66,7 +66,7 @@ Desde el brote 5 el jugador está fuera del refugio (decidido el 9 dic 2026). El
 
 | Brote | Jefe | Estado | Qué aporta |
 |---|---|---|---|
-| 5 | Michelangelo, el Paciente | Planificado (T-053 a T-058; `08-brote-5-michelangelo.md`) | Las plantas llegan al nivel 10. Una estatua que aparece en la ronda 1, duerme, lo resiste todo y, en cada cambio de ronda, avanza una casilla y cambia de carril aplastando lo que encuentra. Despierta al final de la última ronda |
+| 5 | Michelangelo, el Paciente | En preparación desde T-053 (0.17.9): 600 monedas, guion provisional de 3 rondas con las tropas de los virus de arranque y el tope de nivel 10. Faltan T-054 a T-058 (`08-brote-5-michelangelo.md`) | Las plantas llegan al nivel 10. Una estatua que aparece en la ronda 1, duerme, lo resiste todo y, en cada cambio de ronda, avanza una casilla y cambia de carril aplastando lo que encuentra. Despierta al final de la última ronda |
 
 ## Lo desbloqueado vale hacia atrás (norma, decidida el 22 nov 2026)
 

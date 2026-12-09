@@ -40,9 +40,10 @@ export const es = {
     /**
      * Jefe de un brote en preparacion (T-024): el brote ya tiene rondas, pero su jefe aun no es un enemigo del juego (no
      * esta en `info.enemy.names`). Cuando lo sea, sale de alli y se quita de aqui. Elk Cloner, el del brote 2, llego con
-     * T-026; Brain, el del brote 3, con T-039, y Morris, el del brote 4, con T-042. Hoy no hay ninguno.
+     * T-026; Brain, el del brote 3, con T-039, y Morris, el del brote 4, con T-042. Michelangelo, el del brote 5, esta
+     * aqui desde T-053 hasta que llegue con T-056.
      */
-    comingBoss: {} as Partial<Record<string, string>>,
+    comingBoss: { michelangelo: 'Michelangelo' } as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -391,6 +392,12 @@ export const es = {
         'Morris casi está listo: aún más tropas y más rápidas. Llega con el césped limpio',
         '¡Llega Morris! Nada lo para y no deja de soltar gusanos: tumba a los suyos para que tus balas le lleguen',
       ],
+      // T-053: el guion PROVISIONAL del brote 5, con las tropas que recluta Michelangelo, hasta T-056.
+      michelangelo: [
+        'Vuelven los Copycat, reclutados por Michelangelo. Tus disparadoras ya suben hasta el nivel 10',
+        'Vuelven el Minstrel y los Lurker ocultos: escudos para unos, minas y hielo para otros',
+        'Vuelve el Skipper, con todos los demás: una puerta en cada carril',
+      ],
     },
   },
 
@@ -466,6 +473,13 @@ export const es = {
       // T-046 (AR-09): arrancar no es algo que Patty cree, asi que no dice "¡He creado algo nuevo!".
       uproot: 'Ya puedes arrancar una planta: te devuelvo la mitad de lo que costó.',
     },
+    /**
+     * Frase propia de quien presenta un tope de nivel mas alto sin nada nuevo (T-053), en vez de la que toca de `presenters`:
+     * Patty no ha creado nada, sus plantas crecen. La del brote 5, fuera del refugio y al sol.
+     */
+    levelCapLines: {
+      patty: (level: number) => `Aquí fuera, con sol de verdad, crecen más fuertes: tus plantas ya pueden llegar al nivel ${level}.`,
+    } as Partial<Record<'boxer' | 'patty', (level: number) => string>>,
     shooter: { title: 'Disparadora', text: 'Siémbrala en una casilla: dispara a los gusanos de su carril.' },
     levelUp: {
       title: 'Subir de nivel',
@@ -655,6 +669,11 @@ export const es = {
       morris: {
         line: '¡Que viene Morris! En 1988 fue el primer gran gusano de internet. No quería romper nada… pero no paraba de copiarse.',
         card: 'Morris (1988) fue el primer gran gusano de internet. Lo escribió un estudiante que solo quería medir lo grande que era la red. Pero tenía un fallo: se volvía a copiar en equipos que ya estaban infectados, una y otra vez, hasta dejarlos sin recursos. Dejó fuera de servicio miles de equipos.',
+      },
+      // T-053: el brote 5. Sale cuando Michelangelo empiece a prepararse (T-056).
+      michelangelo: {
+        line: '¡Que viene Michelangelo! En 1992 dormía todo el año en los disquetes… y despertaba cada 6 de marzo.',
+        card: 'Michelangelo (1992) fue un virus del sector de arranque, de la familia de Brain: viajaba en los disquetes y pasaba el año entero dormido, sin hacer nada. Cada 6 de marzo, el cumpleaños del pintor y escultor, despertaba al arrancar el equipo y borraba el principio del disco duro. Antes de la fecha salió en todas las noticias: se habló de millones de equipos infectados, que luego no fueron tantos.',
       },
     },
     lines: {
