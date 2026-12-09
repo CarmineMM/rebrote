@@ -144,10 +144,12 @@ body,
   gap: 4px;
 }
 
-.variant-row span {
-  width: 56px;
+.variant-label {
+  width: 96px;
   flex: none;
   font-weight: 900;
+  font-size: 0.85em;
+  line-height: 1.15;
 }
 
 .variant-row img,

@@ -128,9 +128,10 @@ describe('brote 2 abierto (T-026: ya tiene a su jefe)', () => {
     expect(outbreakFromParam('elkCloner')).toBe(BROTE2);
     expect(outbreakFromParam('1')).toBe('creeper');
     expect(outbreakFromParam('3')).toBe(BROTE3);
-    // T-041: el brote 4 (Morris), en preparacion, tambien se pide asi; el 5 aun no existe.
+    // T-041: el brote 4 (Morris) tambien se pide asi; T-053: el 5 (Michelangelo), en preparacion, tambien. El 6 aun no existe.
     expect(outbreakFromParam('4')).toBe('morris');
-    expect(outbreakFromParam('5')).toBeNull();
+    expect(outbreakFromParam('5')).toBe('michelangelo');
+    expect(outbreakFromParam('6')).toBeNull();
     expect(outbreakFromParam('0')).toBeNull();
     expect(outbreakFromParam('')).toBeNull();
     expect(outbreakFromParam(null)).toBeNull();

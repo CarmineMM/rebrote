@@ -55,6 +55,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Lurker, Skipper (T-038); oculto, descubierto | Lurker, Skipper; hidden, spotted |
   | Brain, el Cerebro (T-039); formateado | Brain, the Mastermind; formatted |
   | Reclutado por Morris (T-041: una tropa que vuelve en otro brote) | Recruited by Morris |
+  | Reclutado por Michelangelo (T-053; su nombre, de `outbreak.comingBoss` mientras el brote 5 esté en preparación) | Recruited by Michelangelo |
   | Moneda | Coin |
   | Semillas (T-020) | Seeds |
   | Vidas | Lives |

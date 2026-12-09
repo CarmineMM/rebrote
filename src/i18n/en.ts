@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: {},
+    comingBoss: { michelangelo: 'Michelangelo' },
   },
 
   title: {
@@ -315,6 +315,11 @@ export const en: Dictionary = {
         'Morris is almost ready: even more troops, and even faster. Have the lawn clear when it comes',
         'Morris is here! Nothing stops it and it keeps shedding worms: knock its worms down so your shots reach it',
       ],
+      michelangelo: [
+        'The Copycats are back, recruited by Michelangelo. Your shooters can now level up to 10',
+        'The Minstrel and the hidden Lurkers are back: shields for some, mines and ice for others',
+        'The Skipper is back, with all the rest: a gate in every lane',
+      ],
     },
   },
 
@@ -368,6 +373,9 @@ export const en: Dictionary = {
     featureLines: {
       shieldInfuse: 'I reinforced the shield: now it holds on a shooter.',
       uproot: 'Now you can uproot a plant: I’ll give you back half of what it cost.',
+    },
+    levelCapLines: {
+      patty: (level) => `Out here, in real sunlight, they grow stronger: your plants can now reach level ${level}.`,
     },
     shooter: { title: 'Shooter', text: 'Plant it on a tile: it shoots the worms in its lane.' },
     levelUp: {
@@ -516,6 +524,10 @@ export const en: Dictionary = {
       morris: {
         line: "Morris is coming! In 1988 it was the internet's first big worm. It didn't mean to break anything… but it just kept copying itself.",
         card: "Morris (1988) was the internet's first big worm. A student wrote it just to measure how big the network was. But it had a bug: it kept copying itself onto machines that were already infected, over and over, until they ran out of resources. It knocked thousands of computers offline.",
+      },
+      michelangelo: {
+        line: "Michelangelo's coming! In 1992 it slept all year long on floppy disks… and woke up every March 6.",
+        card: 'Michelangelo (1992) was a boot sector virus, from the same family as Brain: it traveled on floppy disks and spent the whole year asleep, doing nothing. Every March 6, the birthday of the painter and sculptor, it woke up when the computer booted and wiped the start of the hard drive. Before the date it was all over the news: people talked about millions of infected computers, which turned out to be far fewer.',
       },
     },
     lines: {

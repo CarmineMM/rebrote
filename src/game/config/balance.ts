@@ -1576,6 +1576,68 @@ const MORRIS_ROUNDS: readonly RoundScript[] = [
 ];
 
 /**
+ * Las rondas del brote 5, el de Michelangelo (T-053), en preparacion: un guion PROVISIONAL de 3 rondas para probar sus tropas
+ * y el tope de nivel 10, hasta que T-056 escriba las de verdad con la estatua (`docs/specs/08-brote-5-michelangelo.md`). No
+ * trae tropas nuevas (B5-01): vuelven las de los virus de arranque, la familia de Michelangelo (Elk Cloner y Brain), con su
+ * nombre y el color de Michelangelo (`recruits`). Los gusanos no: Michelangelo no es un gusano. No desbloquea nada; la
+ * ronda 1 sube el tope de nivel de las disparadoras a 10 y lo cuenta Patty (T-035). Los niveles de las tropas son las
+ * tablas de siempre, hasta el 9: el de verdad lo decide Carmine en T-056 (MI-11).
+ */
+const MICHELANGELO_ROUNDS: readonly RoundScript[] = [
+  {
+    // Los tres Copycat, que dejan su copia.
+    unlocks: [],
+    levelCap: 10,
+    presenter: 'patty',
+    levels: ENEMY_LEVELS.tables.mid,
+    groups: [
+      { atMs: 3_000, kind: 'copycat', lanes: [1, 2, 3] },
+      { atMs: 8_000, kind: 'copycat', lanes: ALL },
+      { atMs: 13_000, kind: 'copycatSpitter', lanes: [1, 3] },
+      { atMs: 18_000, kind: 'copycatArmored', lanes: [0, 4] },
+      { atMs: 24_000, kind: 'copycat', lanes: ALL },
+      { atMs: 30_000, kind: 'copycatSpitter', lanes: [0, 2, 4] },
+      { atMs: 36_000, kind: 'copycatArmored', lanes: [1, 2, 3] },
+      { atMs: 42_000, kind: 'copycat', lanes: ALL },
+      { atMs: 44_000, kind: 'copycat', lanes: ALL },
+    ],
+  },
+  {
+    // El Minstrel y los tres Lurker, ocultos.
+    unlocks: [],
+    levels: ENEMY_LEVELS.tables.late,
+    groups: [
+      { atMs: 3_000, kind: 'lurker', lanes: ALL },
+      { atMs: 8_000, kind: 'minstrel', lanes: [2] },
+      { atMs: 13_000, kind: 'lurkerSpitter', lanes: [0, 4] },
+      { atMs: 18_000, kind: 'lurkerArmored', lanes: [1, 3] },
+      { atMs: 24_000, kind: 'copycat', lanes: ALL },
+      { atMs: 28_000, kind: 'minstrel', lanes: [0, 4] },
+      { atMs: 34_000, kind: 'lurker', lanes: ALL },
+      { atMs: 40_000, kind: 'lurkerSpitter', lanes: [1, 2, 3] },
+      { atMs: 46_000, kind: 'lurkerArmored', lanes: [0, 2, 4] },
+    ],
+  },
+  {
+    // El Skipper y todos juntos.
+    unlocks: [],
+    levels: ENEMY_LEVELS.tables.high,
+    groups: [
+      { atMs: 3_000, kind: 'skipper', lanes: [1, 3] },
+      { atMs: 8_000, kind: 'copycat', lanes: ALL },
+      { atMs: 13_000, kind: 'lurker', lanes: [0, 2, 4] },
+      { atMs: 18_000, kind: 'skipper', lanes: [0, 4] },
+      { atMs: 22_000, kind: 'minstrel', lanes: [1, 3] },
+      { atMs: 28_000, kind: 'copycatArmored', lanes: ALL },
+      { atMs: 34_000, kind: 'lurkerSpitter', lanes: [1, 3] },
+      { atMs: 40_000, kind: 'copycatSpitter', lanes: [0, 2, 4] },
+      { atMs: 46_000, kind: 'lurkerArmored', lanes: ALL },
+      { atMs: 52_000, kind: 'skipper', lanes: ALL },
+    ],
+  },
+];
+
+/**
  * Brotes (T-018, ADR-0015), en orden: cada uno es una campana que acaba en su jefe ("Brote 1: Creeper"), con su guion de
  * rondas (`rounds`, como el de arriba) y el saldo con el que se empieza (`startingBalance`). Lo que desbloquearon los
  * brotes anteriores llega desbloqueado desde la ronda 1 (B-01), asi que las rondas de un brote nuevo solo desbloquean lo
@@ -1629,6 +1691,18 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     overload: true,
     // T-052 (PM-01): el jefe para farmear. Vencerlo suma 45 puntos al % de cada recompensa la primera vez y 50 al repetir.
     victoryBonus: { first: 45, replay: 50 },
+  },
+  {
+    id: 'michelangelo',
+    // T-053: en preparacion (`boss: null`) hasta que T-056 traiga a Michelangelo, el Paciente.
+    boss: null,
+    // B5-03 (9 dic 2026): como el brote 4. Con el tope en 10, gastar en niveles ya compite con sembrar. PROVISIONAL.
+    startingBalance: 600,
+    rounds: MICHELANGELO_ROUNDS,
+    // El tope de nivel 10 de su ronda 1 lo cuenta Patty (T-035), y si algo nuevo llegara, lo crearia ella.
+    presenter: 'patty',
+    // Sus tropas son las de los virus de arranque (brotes 2 y 3), con el color de Michelangelo (B5-01).
+    recruits: true,
   },
 ];
 

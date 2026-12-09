@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.17.9 | 9 dic 2026 | T-053 | El brote 5, Michelangelo, en preparación (solo en desarrollo, `?brote=5`): 600 monedas, guion provisional de 3 rondas con los Copycat, el Minstrel, los Lurker y el Skipper en mármol blanco con vetas, y en la ronda 1 Patty cuenta que las plantas ya llegan al nivel 10. Galería de variantes con las tres propuestas de mármol |
 | 0.17.8 | 9 dic 2026 | T-052 | Morris es el jefe para farmear: vencerlo suma 45 puntos al % de cada recompensa de semillas la primera vez y 50 al repetir. Con 3 vidas, de 1592 a 1935 semillas la primera vez y de 859 a 995 al repetir (antes, de 195 a 331). Sale en la victoria como "Premio especial del jefe" |
 | 0.17.7 | 28 nov 2026 | T-051 | Morris tiene un 20 % más de vida y, al quedarle el 30 %, se retira una vez: pide perdón, se da la vuelta, retrocede 2 casillas, se mete bajo tierra y sale en otro carril curado con un 30 % de su vida y un 40 % más rápido. Sin mejoras ya no se le gana; con nivel base 3, sí |
 | 0.17.6 | 25 nov 2026 | — | Logo nuevo en la portada y en el Invernadero: letras de tallo que brotan del suelo y se mecen, la "O" es una semilla de la que sale el brote, con hojas y flores en las puntas y una mariposa que ronda el nombre. Ya no depende de la fuente del aparato. Además, el juego ya no arranca a pantalla completa: se enciende en Opciones |

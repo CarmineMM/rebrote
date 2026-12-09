@@ -40,6 +40,21 @@ describe('quien presenta lo nuevo y que dice (T-032)', () => {
   });
 });
 
+describe('el tope de nivel 10 del brote 5 (T-053)', () => {
+  it('lo cuenta Patty con su frase del tope, no con la de haber creado algo', () => {
+    expect(unlockSpeech(text('es'), 'michelangelo', 0)).toEqual({
+      speaker: 'patty',
+      expression: 'happy',
+      text: 'Aquí fuera, con sol de verdad, crecen más fuertes: tus plantas ya pueden llegar al nivel 10.',
+    });
+    expect(unlockSpeech(text('en'), 'michelangelo', 0).text).toBe('Out here, in real sunlight, they grow stronger: your plants can now reach level 10.');
+  });
+
+  it('en los dos idiomas', () => {
+    for (const language of LANGUAGES) expect(text(language).unlock.levelCapLines.patty?.(10), language).toContain('10');
+  });
+});
+
 describe('Patty en el Invernadero (T-032, VT-05)', () => {
   it('a veces dice algo al entrar', () => {
     expect(pattyGreets(fixed(0))).toBe(true);

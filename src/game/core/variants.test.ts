@@ -48,8 +48,8 @@ describe('variante de una tropa (T-041, MT-01)', () => {
     for (const boss of BOSS_KINDS) expect(troopVariant(boss, MORRIS)).toBeNull();
   });
 
-  it('solo el brote 4 recluta, por ahora', () => {
-    expect(recruitingOutbreaks()).toEqual([MORRIS]);
+  it('reclutan el brote 4 y el 5 (T-053), en el orden de la ruta', () => {
+    expect(recruitingOutbreaks()).toEqual([MORRIS, 'michelangelo']);
   });
 
   it('la partida pone la variante al sacar una tropa: rejugar el brote 1 tras vencer el 4 saca los gusanos de su color', () => {
