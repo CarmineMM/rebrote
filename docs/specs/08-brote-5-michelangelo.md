@@ -29,7 +29,7 @@ Su color es Mármol blanco, con vetas grises (B5-02, elegido por Carmine el 9 di
 
 ## En preparación (T-053)
 
-El brote existe desde la 0.17.9 sin jefe (`boss: null`): se juega con `?brote=5` en desarrollo y el jugador no lo ve. Empieza con 600 monedas (B5-03, como el brote 4) y trae todo lo de los brotes 1 a 4. Su guion es provisional, de 3 rondas, hasta T-056: los Copycat en la 1, el Minstrel y los Lurker en la 2 y el Skipper con todos en la 3, con las tablas de nivel de siempre (hasta el 9; el de verdad es MI-11). El tope de nivel de las plantas sigue en 5, como en los brotes 1 a 4, hasta que Carmine diga el nuevo máximo. Su música es la de la defensa hasta T-055. Los brotes 1 a 4 no cambian (`npm run sim` da lo mismo).
+El brote existe desde la 0.17.9 sin jefe (`boss: null`): se juega con `?brote=5` en desarrollo y el jugador no lo ve. Empieza con 600 monedas (B5-03, como el brote 4) y trae todo lo de los brotes 1 a 4. Su guion es provisional, de 3 rondas, hasta T-056: los Copycat en la 1, el Minstrel y los Lurker en la 2 y el Skipper con todos en la 3, con las tablas de nivel de siempre (hasta el 9; el de verdad es MI-11). El tope de nivel de las plantas sigue en 5, como en los brotes 1 a 4, hasta que Carmine diga el nuevo máximo. Desde T-055 (0.17.11), sus rondas suenan con la música del viaje, más heroica, y su jefe con la de siempre. Los brotes 1 a 4 no cambian (`npm run sim` da lo mismo).
 
 ## El jefe: Michelangelo, el Paciente (decidido por Carmine)
 

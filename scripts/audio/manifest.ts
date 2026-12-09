@@ -597,7 +597,7 @@ export const MUSIC_MANIFEST: Readonly<Record<MusicTrackId, MusicEntry>> = {
     ],
   },
   round: {
-    about: 'Rondas: la misma paleta con más empuje y algo de tensión, sin cansar en 15 minutos',
+    about: 'Rondas de la defensa del refugio (brotes 1 a 4): la misma paleta con más empuje y algo de tensión, sin cansar en 15 minutos',
     // Carmine eligio de oido Krakatoa (22 nov 2026), en vez de Cozy Puzzle In-Game 1.
     pick: {
       file: 'krakatoa.ogg',
@@ -669,7 +669,7 @@ export const MUSIC_MANIFEST: Readonly<Record<MusicTrackId, MusicEntry>> = {
     ],
   },
   boss: {
-    about: 'Jefes de la defensa del refugio (brotes 1 a 4): más tensa y digital, sin dejar de ser de dibujos',
+    about: 'Jefes de la defensa del refugio (brotes 1 a 4) y, de momento, también los del viaje (MV-02): más tensa y digital, sin dejar de ser de dibujos',
     // Carmine eligio de oido la chiptune (22 nov 2026), en vez de Nano Hoedown.
     pick: {
       file: 'chipped-urgency-loop.ogg',
@@ -763,6 +763,52 @@ export const MUSIC_MANIFEST: Readonly<Record<MusicTrackId, MusicEntry>> = {
         loopStart: 10.11236,
         loopEnd: 175.955056,
         seamMs: 300,
+      },
+    ],
+  },
+  journey: {
+    about:
+      'Rondas del viaje (T-055, desde el brote 5): más heroica, con esperanza y empuje. De la familia de la de la historia, pero distinta, y con partes que bajan para no cansar en 15 minutos',
+    // Candidatas bajadas el 10 dic 2026 (MV-01), elegidas por lo que dicen sus fichas, sin oirlas: Incompetech por su
+    // animo, tempo e instrumentos (`pieces.json`) y OpenGameArt por sus etiquetas. Los bucles se buscaron por parecido entre
+    // compases (cromas cada 23 ms) con el tempo de su ficha; la ultima palabra es de Carmine, de oido (U-02): se quedo con
+    // la recomendada (10 dic 2026). La elegida es tambien una alternativa de la heroica, con otro recorte.
+    pick: {
+      file: 'adventures-in-adventureland.mp3',
+      title: 'Adventures in Adventureland',
+      author: KEVIN,
+      license: 'CC BY 4.0',
+      url: incompetech('USUAN2100029'),
+      about:
+        'Orquesta de aventura con marimba, glockenspiel, arpa y metales, a 135 BPM: luminosa y con empuje. Del autor de la heroica, en 4/4 y con la marimba de la ronda. No es un bucle: se recortan 72 compases (2:08) de la segunda mitad, que empiezan con un tramo tranquilo de unos 25 s antes de crecer',
+      loopStart: 114.027778,
+      loopEnd: 242.027778,
+      seamMs: 300,
+    },
+    alternatives: [
+      {
+        file: 'grassy-world-overture.mp3',
+        title: 'Grassy World Overture (8bit/Orchestral)',
+        author: 'Matthew Pablo',
+        license: 'CC BY 3.0',
+        url: oga('grassy-world-overture-8bitorchestral'),
+        about:
+          'Orquesta con chiptune de 8 bits, triunfal, a 107 BPM: lo heroico y lo digital juntos, como las plantas contra la máquina. No es un bucle: se recortan 48 compases (1:48) de la segunda mitad, con dos respiros',
+        loopStart: 61.897,
+        loopEnd: 169.560551,
+        seamMs: 300,
+      },
+      {
+        file: 'the-world-at-your-door.mp3',
+        title: 'The World At Your Door',
+        author: 'Jonathan Shaw (www.jshaw.co.uk)',
+        license: 'CC BY 3.0',
+        url: oga('the-world-at-your-door-rpg-orchestral-essentials-overworld-music'),
+        about:
+          'Orquesta de RPG para viajar por el mapa, ligera y con paso alegre, a unos 180 BPM. Más tranquila que las otras dos. El original toca dos veces lo mismo: el bucle es una vuelta (1:15), que empalma justo en la muestra. Venía en un zip con la licencia de su autor, que pide citar el título y «Composed by Jonathan Shaw (www.jshaw.co.uk)»',
+        loopStart: 5.368322,
+        loopEnd: 80.048413,
+        seamMs: 100,
       },
     ],
   },

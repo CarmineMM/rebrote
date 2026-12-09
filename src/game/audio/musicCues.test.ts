@@ -62,7 +62,6 @@ describe('musica de fondo (T-015)', () => {
   it('el quinto brote ya no es de la defensa: suena la musica del viaje (T-054, ES5-02)', () => {
     expect(musicStage('michelangelo')).toBe(MUSIC_STAGES.journey);
   });
-
   it('cada tramo usa pistas que existen, y cada pista tiene su credito', () => {
     for (const stage of Object.values(MUSIC_STAGES)) {
       expect(MUSIC_TRACK_IDS).toContain(stage.round);
@@ -77,6 +76,43 @@ describe('musica de fondo (T-015)', () => {
       expect(track.volume, id).toBeGreaterThan(0);
       expect(track.volume, id).toBeLessThanOrEqual(1);
     }
+  });
+});
+
+describe('la musica del viaje (T-055)', () => {
+  const michelangelo = (number: number): MusicRound => ({ outbreak: 'michelangelo', number, bossRound: 10 });
+
+  it('desde el brote 5 las rondas suenan con la del viaje; los brotes 1 a 4, con la de siempre', () => {
+    expect(MUSIC_STAGES.journey.round).toBe('journey');
+    expect(musicFor(board(michelangelo(3))).track).toBe('journey');
+    expect(musicFor(board({ outbreak: 'elkCloner', number: 3, bossRound: 10 })).track).toBe('round');
+    for (const outbreak of ['creeper', 'elkCloner', 'brain', 'morris'] as const) {
+      expect(musicFor(board({ outbreak, number: 1, bossRound: 10 })).track, outbreak).toBe('round');
+    }
+  });
+
+  it('el jefe del viaje suena con la de siempre (MV-02), y se prepara una ronda antes', () => {
+    expect(MUSIC_STAGES.journey.boss).toBe('boss');
+    expect(musicFor(board(michelangelo(10))).track).toBe('boss');
+    expect(musicFor(board(michelangelo(10 - MUSIC.prepareBossRounds)))).toMatchObject({ track: 'journey', next: 'boss' });
+  });
+
+  it('rejugar un brote del refugio suena como antes, aunque el jugador ya este en el viaje', () => {
+    expect(musicFor(board(creeper(3), { act: 'journey' })).track).toBe('round');
+  });
+
+  it('en la portada se prepara la de ronda del acto al que ha llegado el jugador', () => {
+    const title = (act?: 'defense' | 'journey'): MusicSituation => ({ screen: 'title', round: null, halted: false, over: false, act });
+    expect(musicFor(title()).next).toBe('round');
+    expect(musicFor(title('defense')).next).toBe('round');
+    expect(musicFor(title('journey'))).toEqual({ track: 'menu', next: 'journey', level: 1 });
+    expect(musicFor({ ...title('journey'), storyAhead: 'heroic' }).next).toBe('heroic');
+  });
+
+  it('no es la heroica de la historia, aunque sea de la misma familia, y tiene su credito', () => {
+    expect(MUSIC_TRACKS.journey.title).not.toBe(MUSIC_TRACKS.heroic.title);
+    expect(MUSIC_TRACKS.journey.license).toMatch(/^CC/);
+    expect(Object.values(STORY_MUSIC)).not.toContain('journey');
   });
 });
 

@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.17.11 | 10 dic 2026 | T-055 | Música nueva para las rondas del viaje: desde el brote 5 suena «Adventures in Adventureland», de Kevin MacLeod, orquesta de aventura más heroica, con un tramo tranquilo que baja. Los brotes 1 a 4 y los jefes suenan como siempre. Tres propuestas para elegir de oído en `/tests/musica.html` |
 | 0.17.10 | 9 dic 2026 | T-054 | El escenario va por actos: desde el brote 5 se juega afuera, en un campo abierto de hierba alta con la carretera que lleva a la torre del ojo, sobre la placa de circuito reconquistada por las plantas. La portada enseña afuera en cuanto el jugador vence a Morris. Galería con los tres paisajes propuestos |
 | 0.17.9 | 9 dic 2026 | T-053 | El brote 5, Michelangelo, en preparación (solo en desarrollo, `?brote=5`): 600 monedas, guion provisional de 3 rondas con los Copycat, el Minstrel, los Lurker y el Skipper en mármol blanco con vetas. El tope de nivel de las plantas sigue en 5. Galería de variantes con las tres propuestas de mármol |
 | 0.17.8 | 9 dic 2026 | T-052 | Morris es el jefe para farmear: vencerlo suma 45 puntos al % de cada recompensa de semillas la primera vez y 50 al repetir. Con 3 vidas, de 1592 a 1935 semillas la primera vez y de 859 a 995 al repetir (antes, de 195 a 331). Sale en la victoria como "Premio especial del jefe" |

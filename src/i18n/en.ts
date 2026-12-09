@@ -975,7 +975,7 @@ export const en: Dictionary = {
     music: 'Music',
     musicTitle: (title) => `“${title}”`,
     musicBy: (author) => `by ${author}`,
-    musicFor: { menu: 'menus', round: 'rounds', boss: 'bosses', heroic: 'story' },
+    musicFor: { menu: 'menus', round: 'rounds', boss: 'bosses', heroic: 'story', journey: 'journey rounds' },
     tech: 'Built with',
     thanks: 'Thanks for playing!',
     legal: 'Plants vs. Zombies is a trademark of Electronic Arts Inc. Rebrote is a personal project not affiliated with PopCap Games or Electronic Arts.',

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { music } from '../game/audio/music';
-import { musicFor } from '../game/audio/musicCues';
+import { musicFor, type MusicSituation } from '../game/audio/musicCues';
 import { sfx } from '../game/audio/sfx';
 import { volumeGain } from '../game/audio/voices';
 import { MUSIC, MUSIC_TRACK_IDS, type MusicTrackId } from '../game/config/music';
@@ -35,7 +35,22 @@ interface CatalogTrack {
   options: CatalogOption[];
 }
 
-const NAMES: Record<MusicTrackId, string> = { menu: 'Menú', round: 'Ronda', boss: 'Jefe', heroic: 'Historia (heroica)' };
+const NAMES: Record<MusicTrackId, string> = {
+  menu: 'Menú',
+  round: 'Ronda (refugio)',
+  boss: 'Jefe',
+  heroic: 'Historia (heroica)',
+  journey: 'Ronda del viaje',
+};
+
+/** Donde suena cada pista en el juego, para pedirsela al motor con la regla de verdad (`musicFor`). */
+const SITUATIONS: Record<MusicTrackId, Pick<MusicSituation, 'screen' | 'round' | 'story'>> = {
+  menu: { screen: 'title', round: null },
+  round: { screen: 'board', round: { outbreak: 'creeper', number: 3, bossRound: 10 } },
+  boss: { screen: 'board', round: { outbreak: 'creeper', number: 10, bossRound: 10 } },
+  heroic: { screen: 'board', round: { outbreak: 'creeper', number: 10, bossRound: 10 }, story: { track: 'heroic', covered: false } },
+  journey: { screen: 'board', round: { outbreak: 'michelangelo', number: 3, bossRound: 10 } },
+};
 const CHOICES_KEY = 'rebrote.musica.elecciones';
 /** Cuanto antes del final empieza "Empalme": se oyen esos segundos, la vuelta y lo que sigue. */
 const SEAM_LEAD_S = 5;
@@ -167,9 +182,10 @@ function MusicLab() {
       audition.stop();
       setPlaying(null);
     }
-    const screen = track === 'menu' ? 'title' : 'board';
-    const round = track === 'boss' ? { outbreak: 'creeper' as const, number: 10, bossRound: 10 } : { outbreak: 'creeper' as const, number: 3, bossRound: 10 };
-    const cue = track ? musicFor({ screen, round, halted: next.halted, over: next.over }) : { track: null, next: null, level: 1 };
+    const at = track ? SITUATIONS[track] : null;
+    // La de la historia solo baja tapada (la pausa), no con la partida acabada.
+    const story = at?.story ? { ...at.story, covered: next.halted } : null;
+    const cue = at ? musicFor({ ...at, story, halted: next.halted, over: next.over }) : { track: null, next: null, level: 1 };
     music.request(cue);
   };
 
@@ -180,7 +196,7 @@ function MusicLab() {
       const option = track.options[index];
       return [`${track.id}: alternativa ${index} («${option?.title}», de ${option?.author})`];
     });
-    return lines.join('\n') || 'Me quedo con las tres elegidas.';
+    return lines.join('\n') || 'Me quedo con las elegidas.';
   };
 
   const copy = async () => {
