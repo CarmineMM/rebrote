@@ -1,6 +1,7 @@
 import { MUSIC, MUSIC_STAGES, type MusicStage, type MusicTrackId } from '../config/music';
 import { OUTBREAKS } from '../config/balance';
-import { outbreakIndex, type OutbreakId } from '../core/outbreaks';
+import { actOf } from '../core/acts';
+import type { OutbreakId } from '../core/outbreaks';
 
 /**
  * Que musica suena en cada momento (T-015), sin Web Audio: asi se prueba con Vitest. React le cuenta donde esta el
@@ -43,23 +44,9 @@ export interface MusicCue {
   readonly level: number;
 }
 
-/**
- * Tramo de la historia de un brote (`04-historia.md`): los cuatro primeros defienden el refugio y comparten pistas. Un
- * brote que aun no tiene tramo usa el ultimo (un test avisa: al anadir el quinto brote hay que decidir su musica).
- */
-export function musicStage(outbreak: OutbreakId, stages: readonly MusicStage[] = MUSIC_STAGES): MusicStage {
-  let first = 0;
-  const index = outbreakIndex(outbreak);
-  for (const stage of stages) {
-    if (index < first + stage.outbreaks) return stage;
-    first += stage.outbreaks;
-  }
-  return stages[stages.length - 1];
-}
-
-/** Si el brote tiene tramo propio en `MUSIC_STAGES` (los que no, usan el ultimo). */
-export function hasMusicStage(outbreak: OutbreakId, stages: readonly MusicStage[] = MUSIC_STAGES): boolean {
-  return outbreakIndex(outbreak) < stages.reduce((sum, stage) => sum + stage.outbreaks, 0);
+/** Musica del acto de un brote (`actOf`, T-054): los cuatro primeros defienden el refugio y comparten pistas. */
+export function musicStage(outbreak: OutbreakId): MusicStage {
+  return MUSIC_STAGES[actOf(outbreak)];
 }
 
 const isBossRound = (round: MusicRound) => round.bossRound !== null && round.number >= round.bossRound;

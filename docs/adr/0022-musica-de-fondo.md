@@ -1,6 +1,6 @@
 # ADR-0022: Música de fondo en bucle con Web Audio
 
-- **Estado:** Aceptada. Ampliada el 2026-11-25 por el ADR-0027 (música de la historia, T-049)
+- **Estado:** Aceptada. Ampliada el 2026-11-25 por el ADR-0027 (música de la historia, T-049) y modificada el 2026-12-09 por el ADR-0028 (música por acto, T-054)
 - **Fecha:** 2026-11-22
 
 ## Contexto
@@ -21,7 +21,7 @@ Decisiones de la task, tomadas con su recomendación el 22 nov 2026: Incompetech
 Cómo está hecho:
 - **Un motor aparte en el mismo contexto** (`src/game/audio/music.ts`). Pide el contexto a `sfx.whenReady`: nace con el primer gesto, se suspende con la pestaña oculta y el aviso de girar, y pasa por el mismo compresor final. Tiene su propio volumen (`musicVolume`, de 0 a 100, en Opciones y en Ajustes) y una ganancia más para la pausa y el final de la partida.
 - **Qué suena lo decide una regla pura con test** (`musicCues.ts`, `musicFor`), a partir de la pantalla, la ronda, si el juego espera y si la partida acabó. React se la pasa al motor (`useMusic`); Phaser no interviene.
-- **Tramos de la historia.** La música de ronda y la de jefe van por tramos (`MUSIC_STAGES`): el primero son los cuatro brotes de la defensa del refugio (Creeper, Elk Cloner, Brain y Morris; `04-historia.md`). Un test avisa cuando hay un brote sin tramo, así el quinto obliga a decidir su música.
+- **Tramos de la historia.** La música de ronda y la de jefe van por tramos (`MUSIC_STAGES`): el primero son los cuatro brotes de la defensa del refugio (Creeper, Elk Cloner, Brain y Morris; `04-historia.md`). Un test avisa cuando hay un brote sin tramo, así el quinto obliga a decidir su música. (Desde T-054, por actos: ver "Historial".)
 - **Bucles decodificados en memoria.** Cada pista se descarga y se decodifica entera y suena con `AudioBufferSourceNode` en bucle, que empalma justo en la muestra. Cada archivo lleva medio segundo de relleno por cada lado (el final del bucle delante y su principio detrás), y el motor suena entre `loopStart` y `loopEnd`, que distan justo lo que dura el bucle. Así empalma aunque el decodificador meta retraso.
 - **Se preparan pocas.** Solo se guardan decodificadas la que suena y la siguiente (la de ronda en la portada; la del jefe una ronda antes de la suya). Lo descargado se queda; lo decodificado que ya no hace falta se suelta.
 - **Fundidos.** Al cambiar, la que se va baja mientras la nueva sube (1,8 s); cualquier otra que siguiera sonando baja también. Nunca suenan dos a todo volumen.
@@ -42,3 +42,4 @@ Cómo está hecho:
 ## Historial
 
 - **2026-11-25, música de la historia (T-049, ADR-0027):** una cuarta pista, la heroica (`heroic`), que no va por tramos sino con la historia: suena con las secuencias de `STORY_MUSIC` (la cinemática de la rebelión y las viñetas que la siguen) a volumen normal y, en la victoria, hasta salir del tablero. `musicFor` recibe la de la historia en pantalla (`story`) y la que puede salir pronto (`storyAhead`), que se prepara en la ronda del jefe. La elegida, «Our Story Begins» de Kevin MacLeod (CC BY 4.0), es la recomendada mientras Carmine no elija otra de oído; sus alternativas están en `MUSIC_MANIFEST`.
+- **2026-12-09, música por acto (T-054, ADR-0028):** los tramos son los actos de la historia (`ACTS`, `core/acts.ts`) y `MUSIC_STAGES` es un `Record` por acto: un acto nuevo no compila sin su música, y el test del brote sin tramo desaparece (un brote nuevo es del acto en que cae). El viaje, desde el brote 5, usa las pistas de ronda y jefe de siempre hasta que T-055 traiga las suyas.

@@ -7,6 +7,7 @@ import { GARDEN, gardenSpots, gardenTier } from './gardenArt';
 import { MEDAL, MEDAL_SPROUT, showsMedal, showsSprout } from './levelMedal';
 import { SHOOTER } from './shooterShape';
 import { FLOOR } from './boardFloor';
+import type { FloorDesign } from './floors/design';
 import {
   FLOPPY_SIZE,
   GRENADE_SIZE,
@@ -136,10 +137,15 @@ const cache = new Map<string, string>();
 
 /**
  * Foto de `subject` como data URL (PNG). Se guarda: la misma foto no se compone dos veces. Sin fondo (`backdrop: false`)
- * sale recortada sobre transparente, con su sombra: es el dibujo de los bocadillos de los tours de ayuda (T-013).
+ * sale recortada sobre transparente, con su sombra: es el dibujo de los bocadillos de los tours de ayuda (T-013). Con fondo,
+ * la loma es del suelo `floor` (T-054: el del escenario del brote; sin el, el del jardin, `FLOOR`).
  */
-export function portraitUrl(scene: Phaser.Scene, subject: PortraitSubject, { backdrop = true }: { backdrop?: boolean } = {}): string {
-  const key = `${backdrop ? 'photo' : 'cutout'}:${JSON.stringify(subject)}`;
+export function portraitUrl(
+  scene: Phaser.Scene,
+  subject: PortraitSubject,
+  { backdrop = true, floor = FLOOR }: { backdrop?: boolean; floor?: FloorDesign } = {},
+): string {
+  const key = `${backdrop ? `photo~${floor.id}` : 'cutout'}:${JSON.stringify(subject)}`;
   const cached = cache.get(key);
   if (cached) return cached;
   const canvas = document.createElement('canvas');
@@ -148,13 +154,58 @@ export function portraitUrl(scene: Phaser.Scene, subject: PortraitSubject, { bac
   const ctx = canvas.getContext('2d');
   if (!ctx) return '';
   ctx.scale(DENSITY, DENSITY);
-  if (backdrop) paintBackdrop(ctx, subject);
+  if (backdrop) paintBackdrop(ctx, subject, floor);
   const pieces = piecesFor(subject);
   placeInFrame(pieces);
   paintGroundShadow(ctx, pieces);
   const variant = subject.kind === 'enemy' ? (subject.variant ?? null) : null;
   const tint = subject.kind === 'enemy' && subject.tint ? tintById(subject.tint) : null;
   for (const piece of pieces) drawPiece(ctx, scene, piece.own && variant ? { ...piece, key: variantTexture(scene, piece.key, variant, tint) } : piece);
+  const url = canvas.toDataURL('image/png');
+  cache.set(key, url);
+  return url;
+}
+
+/** Medidas del dibujo de los tours (`.tour-pic` en `styles.css`): su alto y donde empieza el suelo (el 56 %). */
+const TOUR_PIC = { width: 128, height: 92, groundFrom: 0.56 } as const;
+
+/**
+ * El suelo de los dibujos de los tours con el suelo `floor` (T-054): la franja de abajo de `.tour-pic`, sobre transparente,
+ * claro arriba y oscuro abajo y, si lo lleva, su linea (el bus de cobre de la placa). El CSS pinta el del jardin; esta va
+ * encima, para un escenario con otro suelo. Data URL (PNG), guardada.
+ */
+export function tourGroundUrl(floor: FloorDesign): string {
+  const key = `tour-ground:${floor.id}`;
+  const cached = cache.get(key);
+  if (cached) return cached;
+  const { width, height, groundFrom } = TOUR_PIC;
+  const canvas = document.createElement('canvas');
+  canvas.width = width * DENSITY;
+  canvas.height = height * DENSITY;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return '';
+  ctx.scale(DENSITY, DENSITY);
+  const top = height * groundFrom;
+  const { swatch } = floor;
+  const ground = ctx.createLinearGradient(0, top, 0, height);
+  ground.addColorStop(0, swatch.light);
+  ground.addColorStop(1, swatch.dark);
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, top, width, height - top);
+  if (swatch.line) {
+    // La linea del suelo, por detras de lo que se apoya (los pies van a 9 px del borde de abajo).
+    for (const [color, lineWidth] of [
+      [swatch.line.outline, 5],
+      [swatch.line.body, 3],
+    ] as const) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineWidth;
+      ctx.beginPath();
+      ctx.moveTo(0, top + 10);
+      ctx.lineTo(width, top + 10);
+      ctx.stroke();
+    }
+  }
   const url = canvas.toDataURL('image/png');
   cache.set(key, url);
   return url;
@@ -205,7 +256,7 @@ export interface CinematicCutouts {
   readonly shooter: string;
 }
 
-function paintBackdrop(ctx: CanvasRenderingContext2D, subject: PortraitSubject): void {
+function paintBackdrop(ctx: CanvasRenderingContext2D, subject: PortraitSubject, floor: FloorDesign): void {
   const size = PORTRAIT_SIZE;
   const sky = ctx.createLinearGradient(0, 0, 0, size);
   sky.addColorStop(0, BACKDROP.skyTop);
@@ -223,7 +274,7 @@ function paintBackdrop(ctx: CanvasRenderingContext2D, subject: PortraitSubject):
 
   // Loma del suelo del tablero (o de suelo corrupto, para los enemigos, que vienen de ahi).
   const enemy = subject.kind === 'enemy';
-  const { swatch } = FLOOR;
+  const { swatch } = floor;
   const ground = ctx.createLinearGradient(0, FRAME.groundY - 30, 0, size);
   ground.addColorStop(0, enemy ? BACKDROP.corruptLight : swatch.light);
   ground.addColorStop(1, enemy ? BACKDROP.corruptDark : swatch.dark);

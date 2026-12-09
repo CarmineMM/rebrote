@@ -1,0 +1,49 @@
+import { OUTBREAKS } from '../config/balance';
+import { outbreakIndex, type OutbreakId } from './outbreaks';
+
+/**
+ * Actos de la historia (T-054, ES5-02; `04-historia.md`): tramos seguidos de brotes que comparten escenario y musica. Es el
+ * unico sitio que dice que brotes son de cada acto: lo usan la musica (`MUSIC_STAGES`), el escenario (`SCENERY_OF_ACT` en
+ * `src/game/view/scenery.ts`) y la portada.
+ *
+ * - La defensa: los cuatro primeros brotes (Creeper, Elk Cloner, Brain y Morris) defienden el jardin del refugio.
+ * - El viaje: desde el brote 5 (Michelangelo), afuera, camino de la IA.
+ *
+ * Cada acto empieza en un brote (`from`) y llega hasta el siguiente acto. El ultimo no tiene fin: un brote nuevo que se
+ * anada al final de `OUTBREAKS` es del ultimo acto sin tocar nada mas. Un acto nuevo es una entrada mas aqui (con su
+ * nombre en `ActId`); entonces no compila hasta que tenga su musica y su escenario.
+ */
+export type ActId = 'defense' | 'journey';
+
+export interface Act {
+  readonly id: ActId;
+  /** Primer brote del acto. */
+  readonly from: OutbreakId;
+}
+
+export const ACTS: readonly Act[] = [
+  { id: 'defense', from: 'creeper' },
+  { id: 'journey', from: 'michelangelo' },
+];
+
+/** Acto de un brote: el ultimo que empieza en el o antes. */
+export function actOf(outbreak: OutbreakId, acts: readonly Act[] = ACTS): ActId {
+  const index = outbreakIndex(outbreak);
+  let found = acts[0].id;
+  for (const act of acts) if (outbreakIndex(act.from) <= index) found = act.id;
+  return found;
+}
+
+/**
+ * Hasta que acto ha llegado un jugador con estos jefes vencidos (ES5-03, a): el del brote que viene despues del ultimo
+ * vencido, en el orden de `OUTBREAKS` (o el del ultimo brote, si los vencio todos). Sin nada vencido, el primero. Asi, con
+ * Morris vencido ya esta en el viaje, aunque el brote 5 aun no se pueda jugar: en la historia salen al vencerlo.
+ */
+export function reachedAct(defeated: readonly string[], acts: readonly Act[] = ACTS): ActId {
+  let furthest = -1;
+  OUTBREAKS.forEach((outbreak, index) => {
+    if (defeated.includes(outbreak.id)) furthest = index;
+  });
+  const next = OUTBREAKS[Math.min(furthest + 1, OUTBREAKS.length - 1)];
+  return actOf(next.id, acts);
+}

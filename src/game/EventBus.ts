@@ -117,6 +117,11 @@ export const GameEvents = {
    */
   menuPlaceChanged: 'menu-place-changed',
   /**
+   * React -> Phaser. Sin payload: en la portada se cambio, creo o borro un jugador (T-034). La portada ensena el escenario
+   * del acto al que llego el jugador activo (T-054, ES5-03): si cambia, se funde y vuelve a empezar con el suyo.
+   */
+  playerChanged: 'player-changed',
+  /**
    * React -> Phaser. Payload: boolean. Hay un tour de ayuda en pantalla (T-013, ADR-0012): la preparacion no descuenta,
    * pero el juego sigue vivo para que el jugador pueda hacer el gesto que se le ensena.
    */
@@ -483,7 +488,11 @@ export type TourArtKey =
   // Poderes (T-021): la granada encendida y un bloque del muro de hielo.
   | 'grenade'
   | 'iceBlock';
-export type TourArt = Record<TourArtKey, string>;
+/**
+ * Los dibujos y, con un escenario de otro suelo (T-054), la franja del suelo de esos dibujos (`tourGroundUrl`): sin ella,
+ * la del jardin, que pinta el CSS.
+ */
+export type TourArt = Record<TourArtKey, string> & { ground?: string };
 
 /** Jefe de cada brote recortado (data URL), por el nombre del brote (ver `routeArt`). Uno sin jefe aun (T-024) no viene. */
 export type RouteArt = Readonly<Partial<Record<OutbreakId, string>>>;

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { COSTS, ENEMIES } from '../../game/config/balance';
 import { refundOf, type CardId } from '../../game/core/match';
 import type { TourArt, TourArtKey } from '../../game/EventBus';
@@ -265,7 +265,7 @@ export function TourPicture({ id, art }: TourPictureProps) {
   }
 
   return (
-    <span className={`tour-pic is-${id}`} aria-hidden="true">
+    <span className={`tour-pic is-${id}`} aria-hidden="true" style={art?.ground ? ({ '--pic-ground': `url(${art.ground})` } as CSSProperties) : undefined}>
       {scene}
     </span>
   );

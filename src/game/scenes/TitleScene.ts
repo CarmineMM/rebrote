@@ -1,10 +1,12 @@
 import * as Phaser from 'phaser';
 import { EventBus, GameEvents, type MatchRequest, type MenuPlace } from '../EventBus';
+import { playerProgress } from '../progress';
 import { createAmbience, type Ambience } from '../view/ambience';
 import { Effects } from '../view/effects';
 import { bossCutouts, cinematicCutouts, nurseryPortraits } from '../view/portrait';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../view/quality';
 import { createRefuge } from '../view/refuge';
+import { coverScenery, type Scenery } from '../view/scenery';
 import { registerRefugeTextures, registerTextures } from '../view/textures';
 import { TitleCover } from '../view/titleCover';
 import type { BoardSceneData } from './BoardScene';
@@ -51,6 +53,8 @@ export class TitleScene extends Phaser.Scene {
   /** La portada; en el Invernadero no hay ni jardin ni batalla. */
   private ambience: Ambience | null = null;
   private cover: TitleCover | null = null;
+  /** El escenario de la portada (T-054): el del acto al que llego el jugador activo. */
+  private scenery: Scenery | null = null;
   private readonly fps = new FpsMeter();
 
   constructor() {
@@ -76,9 +80,13 @@ export class TitleScene extends Phaser.Scene {
     if (greenhouse) {
       this.ambience = null;
       this.cover = null;
+      this.scenery = null;
       createRefuge(this, this.quality);
     } else {
-      this.ambience = createAmbience(this, this.quality);
+      // El escenario hasta el que llego el jugador activo (ES5-03): el perfil se lee aqui, antes de pintar nada, asi que
+      // la portada nunca ensena uno y luego otro. El jardin con Morris sin vencer; afuera, despues.
+      this.scenery = coverScenery(playerProgress.read().defeated);
+      this.ambience = createAmbience(this, this.quality, { scenery: this.scenery });
       this.cover = new TitleCover(this, new Effects(this, this.quality));
     }
     applyPostFx(this, this.quality);
@@ -115,8 +123,7 @@ export class TitleScene extends Phaser.Scene {
     };
     EventBus.on(GameEvents.stateRequested, onStateRequested);
     // Portada <-> Invernadero (T-019): fundido, y la escena vuelve a empezar en el otro sitio.
-    const onPlace = (place: MenuPlace) => {
-      if (place === this.place || this.leaving) return;
+    const moveTo = (place: MenuPlace) => {
       this.leaving = true;
       const camera = this.cameras.main;
       camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () =>
@@ -124,11 +131,23 @@ export class TitleScene extends Phaser.Scene {
       );
       camera.fadeOut(LOOK.fadeOutMs, LOOK.fade.r, LOOK.fade.g, LOOK.fade.b);
     };
+    const onPlace = (place: MenuPlace) => {
+      if (place === this.place || this.leaving) return;
+      moveTo(place);
+    };
     EventBus.on(GameEvents.menuPlaceChanged, onPlace);
+    // Otro jugador (T-034): si llego a otro acto, la portada se funde y vuelve con su escenario (T-054). En el Invernadero
+    // no hace falta: cambiar de jugador vuelve a la portada, y esa vuelta ya lee el perfil nuevo.
+    const onPlayer = () => {
+      if (this.place !== 'cover' || this.leaving || !this.scenery) return;
+      if (coverScenery(playerProgress.read().defeated).id !== this.scenery.id) moveTo('cover');
+    };
+    EventBus.on(GameEvents.playerChanged, onPlayer);
     const unbind = () => {
       EventBus.off(GameEvents.matchRequested, onMatch);
       EventBus.off(GameEvents.stateRequested, onStateRequested);
       EventBus.off(GameEvents.menuPlaceChanged, onPlace);
+      EventBus.off(GameEvents.playerChanged, onPlayer);
     };
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, unbind);
     this.events.once(Phaser.Scenes.Events.DESTROY, unbind);

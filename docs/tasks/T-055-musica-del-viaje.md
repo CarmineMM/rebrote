@@ -15,12 +15,13 @@ Hoy (comprobado el 9 dic 2026, en 0.17.7):
 
 - Hay cuatro pistas: `menu`, `round`, `boss` y `heroic` (`MUSIC_TRACKS`, `src/game/config/music.ts:44`). Las fabrica `npm run audio` desde `MUSIC_MANIFEST` (`scripts/audio/manifest.ts`) y se oyen en `/tests/musica.html`.
 - La música va por tramos: `MUSIC_STAGES` (`music.ts:95`) tiene uno solo, `defense`, para los cuatro primeros brotes, con su pista de ronda y la del jefe.
+- Desde T-054 (0.17.10, ADR-0028), la música va por actos: `MUSIC_STAGES` es un `Record` por acto de `ACTS` (`src/game/core/acts.ts`) y el viaje (`journey`, desde el brote 5) ya tiene su entrada, con las pistas de la defensa. Esta task solo cambia su pista de ronda.
 - La heroica suena en la cinemática de la rebelión y en las viñetas que le siguen (`STORY_MUSIC`, `music.ts:102`).
 
 ## 2. Objetivos
 
 - Una pista de ronda nueva para el segundo acto, con esperanza y empuje.
-- Un tramo nuevo en `MUSIC_STAGES` desde el brote 5.
+- La pista nueva en el tramo del viaje (`MUSIC_STAGES.journey`, que existe desde T-054).
 - Que se distinga de la heroica de la rebelión, aunque sean de la misma familia.
 
 ## 3. Alcance

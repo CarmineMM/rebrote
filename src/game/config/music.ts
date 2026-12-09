@@ -1,3 +1,5 @@
+import type { ActId } from '../core/acts';
+
 /**
  * Musica de fondo (T-015): las pistas, sus creditos y como se mezclan. El motor (`src/game/audio/music.ts`) las
  * reproduce en bucle y la regla de `musicCues.ts` decide cual toca. De donde sale cada archivo y como se recorta esta en
@@ -79,25 +81,23 @@ export const MUSIC_TRACKS: Readonly<Record<MusicTrackId, MusicTrack>> = {
 
 export const MUSIC_TRACK_IDS = Object.keys(MUSIC_TRACKS) as MusicTrackId[];
 
-/** Un tramo de la historia (`04-historia.md`) y su musica: cuantos brotes seguidos abarca y sus pistas de ronda y jefe. */
+/** La musica de un acto de la historia (`ACTS` en `src/game/core/acts.ts`, T-054): sus pistas de ronda y de jefe. */
 export interface MusicStage {
-  readonly name: string;
-  readonly outbreaks: number;
   readonly round: MusicTrackId;
   readonly boss: MusicTrackId;
 }
 
 /**
- * Tramos, en orden. El primero es la defensa del refugio: los cuatro primeros brotes (Creeper, Elk Cloner, Brain y
- * Morris) comparten la musica de ronda y la del jefe. Tras el cuarto, la historia pasa al ataque y cambia el escenario: el
- * viaje, desde el brote 5 (Michelangelo). Hasta que T-055 traiga su musica de ronda, el viaje suena como la defensa (un test
- * avisa cuando haya un brote sin tramo).
+ * Musica de cada acto (T-054, ES5-02: que brotes son de cada acto lo dice `ACTS`). La defensa del refugio: los cuatro
+ * primeros brotes (Creeper, Elk Cloner, Brain y Morris) comparten la musica de ronda y la del jefe. Tras el cuarto, la
+ * historia pasa al ataque y cambia el escenario: el viaje, desde el brote 5 (Michelangelo). Hasta que T-055 traiga su
+ * musica de ronda, el viaje suena como la defensa. Un acto nuevo no compila sin su entrada aqui.
  */
-export const MUSIC_STAGES: readonly MusicStage[] = [
-  { name: 'defense', outbreaks: 4, round: 'round', boss: 'boss' },
+export const MUSIC_STAGES: Readonly<Record<ActId, MusicStage>> = {
+  defense: { round: 'round', boss: 'boss' },
   // T-053: PROVISIONAL, las pistas de la defensa hasta T-055.
-  { name: 'journey', outbreaks: 1, round: 'round', boss: 'boss' },
-];
+  journey: { round: 'round', boss: 'boss' },
+};
 
 /**
  * Secuencias de la historia con musica propia (T-049, MC-09): mientras se ven suena su pista a volumen normal, y en la

@@ -1,8 +1,10 @@
 import * as Phaser from 'phaser';
 import { BOARD } from '../config/balance';
 import { DEPTH, SCENERY, VIEW, WORLD, entityDepth, perspective } from './layout';
+import type { LandscapeGrass, LandscapeLight, LandscapeTower } from './landscapes/design';
 import type { QualityProfile } from './quality';
-import { CANOPY, CORRUPTION_GLOW_AREA, LAND_TOP, SKYLINE_LIGHTS, TEX, artInv, artInvOf, seededRandom } from './textures';
+import { GARDEN_SCENERY, type Scenery } from './scenery';
+import { CANOPY, CORRUPTION_GLOW_AREA, LAND_TOP, TEX, TOWER_LOOK, artInv, artInvOf, registerLand, registerTowerTextures, seededRandom } from './textures';
 
 /**
  * Todo lo que se mueve en el escenario (ADR-0004): sol, nubes, pajaros, arbol, viento sobre el cesped,
@@ -47,22 +49,31 @@ const amount = (base: number, factor: number, min = 1) => Math.max(min, Math.rou
 /** Lo que cambia el escenario de siempre. */
 export interface AmbienceOptions {
   /**
-   * Textura del terreno: sin ella, la del juego (`TEX.land`). La galeria de los suelos (T-050, `/proposals/suelo.html`)
+   * Escenario (T-054): su paisaje (el terreno y lo que se mueve en el) y su suelo del tablero. Sin el, el jardin del
+   * refugio, el del primer acto. El tablero pone el de su brote (`sceneryOf`) y la portada, el del jugador (`coverScenery`).
+   */
+  scenery?: Scenery;
+  /**
+   * Textura del terreno ya pintada, en vez de la del escenario. La galeria de los suelos (T-050, `/proposals/suelo.html`)
    * pone la del suelo que ensena (`registerFloorLand`).
    */
   land?: string;
 }
 
 export function createAmbience(scene: Phaser.Scene, quality: QualityProfile, options: AmbienceOptions = {}): Ambience {
+  const scenery = options.scenery ?? GARDEN_SCENERY;
+  const { life } = scenery.landscape;
+  // El terreno del escenario: se pinta aqui la primera vez y suelta el de otro escenario (T-054).
+  const land = options.land ?? registerLand(scene, scenery.landscape, scenery.floor, scenery.grid);
   scene.add.image(WORLD.left, WORLD.top, TEX.sky).setOrigin(0).setScale(artInvOf(TEX.sky)).setDepth(DEPTH.sky);
   addSun(scene, quality);
   const drifters = addClouds(scene, quality);
   scheduleBirds(scene, quality);
+  if (life.tower) addTower(scene, quality, life.tower);
 
-  const land = options.land ?? TEX.land;
   scene.add.image(WORLD.left, LAND_TOP, land).setOrigin(0).setScale(artInvOf(land)).setDepth(DEPTH.land);
-  addCanopy(scene);
-  addSkylineLights(scene, quality);
+  if (life.tree) addCanopy(scene);
+  addLights(scene, quality, life.lights);
   addCorruption(scene, quality);
   if (quality.cloudShadows) drifters.push(addCloudShadow(scene));
   if (quality.wind) addWind(scene);
@@ -70,10 +81,11 @@ export function createAmbience(scene: Phaser.Scene, quality: QualityProfile, opt
     addLightShafts(scene);
     addDew(scene, quality);
   }
-  addFlowers(scene, quality);
+  if (life.flowers) addFlowers(scene, quality);
+  addGrass(scene, quality, life.grass);
   addButterflies(scene, quality);
   addPollen(scene, quality);
-  addFallingLeaves(scene, quality);
+  if (life.tree) addFallingLeaves(scene, quality);
   addForeground(scene, quality);
 
   return {
@@ -178,20 +190,77 @@ function addCanopy(scene: Phaser.Scene): void {
   breathe(scene, canopy, { angle: 1.2, duration: 3400 });
 }
 
-function addSkylineLights(scene: Phaser.Scene, quality: QualityProfile): void {
-  SKYLINE_LIGHTS.forEach((p, i) => {
-    const targets: Phaser.GameObjects.GameObject[] = [scene.add.circle(p.x, p.y, 2.2, 0xff6b6b).setDepth(DEPTH.land + 0.5)];
+/** Luces del paisaje que parpadean por turnos: las antenas de la ciudad lejana del jardin, las ventanas, las farolas... */
+function addLights(scene: Phaser.Scene, quality: QualityProfile, lights: readonly LandscapeLight[]): void {
+  lights.forEach((p, i) => {
+    const targets: Phaser.GameObjects.GameObject[] = [scene.add.circle(p.x, p.y, p.radius, p.color).setDepth(DEPTH.land + 0.5)];
     if (quality.glows) {
       targets.push(
         scene.add
           .image(p.x, p.y, TEX.glow)
-          .setDisplaySize(22, 22)
-          .setTint(0xff5a5a)
+          .setDisplaySize(p.radius * 10, p.radius * 10)
+          .setTint(p.glow)
           .setBlendMode(Phaser.BlendModes.ADD)
           .setDepth(DEPTH.land + 0.5),
       );
     }
     scene.tweens.add({ targets, alpha: 0.12, duration: 700, delay: i * 330, yoyo: true, repeat: -1, hold: 400 });
+  });
+}
+
+/**
+ * La torre de la IA a lo lejos (T-054, los paisajes de afuera): detras de las colinas y delante del cielo, con el ojo que
+ * late y, con `glows`, su brillo aditivo; cada tanto parpadea. Sin brillos (Bajo) el ojo sigue latiendo.
+ */
+function addTower(scene: Phaser.Scene, quality: QualityProfile, tower: LandscapeTower): void {
+  registerTowerTextures(scene);
+  const scale = tower.scale * artInv();
+  scene.add
+    .image(tower.x, tower.y, TEX.tower)
+    .setOrigin(0.5, 1)
+    .setScale(scale)
+    .setDepth(DEPTH.tower);
+  const eyeX = tower.x;
+  const eyeY = tower.y - TOWER_LOOK.eyeY * tower.scale;
+  if (quality.glows) {
+    const halo = scene.add
+      .image(eyeX, eyeY, TEX.glow)
+      .setDisplaySize(TOWER_LOOK.halo * tower.scale, TOWER_LOOK.halo * tower.scale * 0.8)
+      .setTint(0x39ff88)
+      .setBlendMode(Phaser.BlendModes.ADD)
+      .setAlpha(0.35)
+      .setDepth(DEPTH.tower + 0.01);
+    breathe(scene, halo, { alpha: 0.75, duration: 1700 });
+  }
+  const eye = scene.add
+    .image(eyeX, eyeY, TEX.towerEye)
+    .setScale(scale)
+    .setDepth(DEPTH.tower + 0.02);
+  breathe(scene, eye, { alpha: 0.55, duration: 1700 });
+  // Parpadeo: el ojo se cierra un momento cada tanto.
+  const blink = () => {
+    scene.tweens.add({ targets: eye, scaleY: scale * 0.1, duration: 90, yoyo: true, ease: 'Quad.In' });
+    scene.time.delayedCall(Phaser.Math.Between(3500, 7500), blink);
+  };
+  scene.time.delayedCall(2500, blink);
+}
+
+/** Hierba alta que se mece delante de algo del paisaje (las matas de siempre, tenidas). Cuantas, segun `life`. */
+function addGrass(scene: Phaser.Scene, quality: QualityProfile, grass: readonly LandscapeGrass[]): void {
+  const keep = Math.min(1, quality.life);
+  const rand = seededRandom(23);
+  grass.forEach((g, i) => {
+    // En Bajo se queda una de cada dos, alternas: la linea sigue llena.
+    if (keep < 1 && i % 2 === 1) return;
+    const tuft = scene.add
+      .image(g.x, g.y, TEX.tufts[i % TEX.tufts.length])
+      .setOrigin(0.5, 1)
+      .setScale(g.scale * artInv())
+      .setFlipX(g.flip)
+      .setTint(g.tint)
+      .setAngle(-2.5)
+      .setDepth(DEPTH.land + 0.8);
+    breathe(scene, tuft, { angle: 2.5, duration: 1600 + rand() * 1400, delay: rand() * 1600 });
   });
 }
 

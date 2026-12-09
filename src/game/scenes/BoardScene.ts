@@ -120,7 +120,8 @@ import { medalTier, showsMedal } from '../view/levelMedal';
 import { MineView, mineAreaColor, mineScale } from '../view/mineView';
 import { WallView, wallScale } from '../view/wallView';
 import { PlantView, plantPlacement } from '../view/plantView';
-import { cinematicCutouts, portraitUrl, type PortraitSubject } from '../view/portrait';
+import { cinematicCutouts, portraitUrl, tourGroundUrl, type PortraitSubject } from '../view/portrait';
+import { GARDEN_SCENERY, sceneryOf } from '../view/scenery';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../view/quality';
 import { SpitView } from '../view/spitView';
 import { VerseView } from '../view/verseView';
@@ -508,7 +509,8 @@ export class BoardScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off(Phaser.Scale.Events.RESIZE, this.fitView, this));
     // Salir al menu o empezar otra partida: lo que sonaba en el jardin se calla (T-014).
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.stopWorld());
-    this.ambience = createAmbience(this, this.quality);
+    // El escenario de su brote (T-054): el jardin del refugio en la defensa y afuera en el viaje. Su terreno se pinta aqui.
+    this.ambience = createAmbience(this, this.quality, { scenery: sceneryOf(this.match.outbreak) });
     applyPostFx(this, this.quality);
     this.createCursorFeedback();
     this.fx = new Effects(this, this.quality);
@@ -2423,7 +2425,7 @@ export class BoardScene extends Phaser.Scene {
     }
     // Un arrastre a medias no sobrevive a la pausa de la ficha.
     this.cancelDrag();
-    EventBus.emit(GameEvents.entityInfo, { ...data, portrait: portraitUrl(this, subject) });
+    EventBus.emit(GameEvents.entityInfo, { ...data, portrait: portraitUrl(this, subject, { floor: sceneryOf(this.match.outbreak).floor }) });
   }
 
   // -------------------------------------------------------------------------
@@ -2568,6 +2570,9 @@ export class BoardScene extends Phaser.Scene {
       spitter: cutout({ kind: 'enemy', enemy: 'spitter', level: 1, enraged: false, hasted: false }),
       worm: cutout({ kind: 'enemy', enemy: 'worm', level: 1, enraged: false, hasted: false }),
     };
+    // El suelo de los dibujos: el CSS pinta el del jardin; otro escenario manda el suyo (T-054).
+    const scenery = sceneryOf(this.match.outbreak);
+    if (scenery.floor.id !== GARDEN_SCENERY.floor.id) art.ground = tourGroundUrl(scenery.floor);
     EventBus.emit(GameEvents.tourArt, art);
   }
 
