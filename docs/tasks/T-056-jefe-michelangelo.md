@@ -41,14 +41,14 @@ Hoy (comprobado el 9 dic 2026, en 0.17.7):
 | MI-02 | ¿4 o 5 rondas? | 4 o 5 | 5: deja tres casillas de recorrido para la pelea final | Carmine |
 | MI-03 | ¿Cuánto crece su vida cada vez que la recupera? | Libre | Vida base de estatua 4000; al vaciarse vuelve llena con un 8 % más por cada planta sembrada en ese momento. Y que vaciarla sirva de algo: cada vez que se vacía suelta monedas, como un enemigo al caer. Si no, disparar a la estatua es tirar balas y el aumento solo se ve en la barra | Carmine |
 | MI-04 | ¿Las balas chocan con la estatua? | a) Sí: tapa su carril para lo que viene detrás. b) No: la atraviesan | a) Es lo que la hace pesar en cada ronda, y lo que obliga a defender otras zonas | Carmine |
-| MI-05 | ¿60 % de qué vida de Morris? | a) De su vida entera: 10 800 (11 880 con la fuerza). b) De la que le queda tras la retirada: 3240 | a) Con plantas de nivel 10, 3240 dura segundos | Carmine |
+| MI-05 | ¿60 % de qué vida de Morris? | a) De su vida entera: 10 800 (11 880 con la fuerza). b) De la que le queda tras la retirada: 3240 | a) Con 3240 dura segundos (se pensó con plantas de nivel 10; el tope sigue en 5, así que se mide con `npm run sim`) | Carmine |
 | MI-06 | ¿Cuándo se ve a dónde va a saltar? | a) Toda la preparación. b) Solo unos segundos antes | a) La casilla se agrieta al empezar la preparación: da tiempo a arrancar o recolocar | Carmine |
 | MI-07 | ¿Cómo cambia de carril al saltar? | a) Al vecino de arriba o de abajo, al azar. b) A cualquiera | a) Se lee y se puede preparar | Carmine |
 | MI-08 | ¿Qué destruye? | Plantas, minas y muros | Todo lo sembrado en la casilla donde cae. No devuelve nada | Carmine |
 | MI-09 | Despierto, ¿también cambia de carril? | Sí o no | No: camina recto. Los saltos de carril son lo suyo dormido, y Creeper ya cambia de carril en pelea | Carmine |
 | MI-10 | ¿Cómo daña al caminar despierto? | a) Muerde al paso cada planta, sin pararse. b) Daño en un radio | a) Como Morris al paso | Carmine |
 | MI-11 | ¿Nivel de las tropas? (regla 14) | Libre | Hasta el 10; la escolta del final, el 12 | Carmine |
-| MI-12 | ¿Trae algo nuevo para el jugador, además del nivel 10? | Sí o no | No: lo nuevo del acto ya es el escenario y la música | Carmine |
+| MI-12 | ¿Trae algo nuevo para el jugador? (el tope de nivel sigue en 5 hasta que Carmine diga el nuevo, 9 dic 2026) | Sí o no | No: lo nuevo del acto ya es el escenario y la música | Carmine |
 | MI-13 | ¿Las minas estallan con la estatua? | Sí o no | No mientras duerme: si no, se come las minas sin que sirvan de nada | Carmine |
 | MI-14 | ¿Qué aspecto tiene? | Propuestas | Una estatua de mármol blanco con forma de bicho, con grietas que brillan al despertar. Sin copiar ninguna escultura conocida | Carmine |
 
