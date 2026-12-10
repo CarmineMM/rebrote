@@ -3,10 +3,11 @@ import type { Cell } from '../core/board';
 import { enemyReach, enemyReward, hops, isAirborne, isDefeated, isHidden, isOutOfReach, isShield, onLawn, poemWarning, stepCombat, type Enemy } from '../core/combat';
 import { MINE } from '../config/balance';
 import { stepIncome } from '../core/economy';
-import { cardPlay, earn, fusionBlocker, fusePlants, levelUpOffer, levelUpPlant, playCard, plantAt, sownAt, type CardId, type MatchState } from '../core/match';
+import { cardPlay, earn, fusionBlocker, fusePlants, levelUpOffer, levelUpPlant, playCard, plantAt, sownAt, uprootRefund, uprootSown, type CardId, type MatchState } from '../core/match';
 import { outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
 import { createMatch } from '../core/match';
 import { isBossRound, isUnlocked, isWon, roundScript, stepRound } from '../core/rounds';
+import { statueBlocks, statueCell } from '../core/statue';
 
 /**
  * Bots para simular un brote entero (T-026) sin pantalla: juegan con las reglas de `core` como lo haria un jugador que
@@ -28,6 +29,10 @@ import { isBossRound, isUnlocked, isWon, roundScript, stepRound } from '../core/
  * antes y se paran a morderlo, a tiro. Con `mines` llega al combate final sin ningun escudo en el carril de Brain (los que
  * habia se quitan al empezar la ronda) y no pone ninguno ahi: le siembra una mina de hielo donde va a caer (o, si aun le
  * queda descanso, debajo) para descubrirlo (BR-05).
+ *
+ * Brote 5 (T-056): ninguno siembra en la casilla de la estatua dormida (no se puede). Con `statue: 'dodge'`, ademas, mira la
+ * casilla a la que va a saltar (MI-06): no siembra en ella y, si tiene algo que se puede arrancar, lo arranca (T-046) y recupera la
+ * mitad. Sin el, siembra como si no estuviera y la estatua le aplasta lo que pille.
  */
 export interface BotStyle {
   readonly name: string;
@@ -57,6 +62,69 @@ export interface BotStyle {
   readonly area?: number;
   /** Las minas de `area` antes que montar sus columnas (si no, con lo que sobra tras montarlas). */
   readonly areaEarly?: boolean;
+  /** Brote 5 (T-056): mira la casilla a la que saltara la estatua (`dodge`): ni siembra en ella y arranca lo que haya. */
+  readonly statue?: 'dodge';
+}
+
+/**
+ * ¿Deja libre la casilla? La de la estatua dormida, siempre (ahi no se siembra); con `statue: 'dodge'`, tambien la marcada,
+ * a la que saltara (T-056).
+ */
+function keepsFree(state: MatchState, style: BotStyle, at: Cell): boolean {
+  if (statueBlocks(state, at)) return true;
+  const landing = state.round.landing;
+  return style.statue === 'dodge' && landing !== null && landing.lane === at.lane && landing.col === at.col;
+}
+
+/**
+ * Columna de los muros del carril: la de detras de sus columnas o, en el carril de la estatua dormida si esta ahi o mas cerca
+ * de la salida (T-056), la de justo delante de ella: detras de la estatua las balas no llegan (MI-04) y lo que muerde el muro
+ * se lo come tranquilo. -1 si la estatua esta en la columna 0.
+ */
+function wallColumn(state: MatchState, style: BotStyle, lane: number): number {
+  const own = style.columns + 1;
+  const statue = statueAhead(state, style);
+  return statue && statue.lane === lane && statue.col <= own ? statue.col - 1 : own;
+}
+
+/**
+ * Donde hay que contar con la estatua dormida (T-056): donde esta o, con `statue: 'dodge'`, durante la preparacion, donde va a
+ * caer (MI-06), que es lo que importa para la ronda que viene.
+ */
+function statueAhead(state: MatchState, style: BotStyle): Cell | null {
+  if (style.statue === 'dodge' && state.round.landing) return state.round.landing;
+  return statueCell(state);
+}
+
+/** ¿Queda la columna detras de la estatua dormida, en su carril (T-056)? Ahi un muro no sirve: las balas no llegan. */
+function behindStatue(state: MatchState, lane: number, col: number, style?: BotStyle): boolean {
+  const statue = style ? statueAhead(state, style) : statueCell(state);
+  return statue !== null && statue.lane === lane && col >= statue.col;
+}
+
+/**
+ * La puerta del carril de la estatua (T-056), con `statue: 'dodge'`: en la preparacion, justo delante de donde va a caer. Si ahi
+ * hay una disparadora que ya tiene elemento (y no puede llevar el escudo), la arranca para poner el muro; salvo en el combate
+ * final, donde la necesita para tumbarla.
+ */
+function statueDoor(style: BotStyle): Move {
+  return (state) => {
+    const landing = state.round.landing;
+    if (style.statue !== 'dodge' || !landing || landing.col < 1 || isBossRound(state.outbreak, state.round.index)) return null;
+    const at = cell(landing.lane, landing.col - 1);
+    const plant = plantAt(state, at);
+    if (!plant || !plant.shooter.element || plant.shooter.element === 'shield') return null;
+    return uprootSown(state, at);
+  };
+}
+
+/** Con `statue: 'dodge'` (T-056): en la preparacion, arranca lo que haya en la casilla a la que saltara la estatua. */
+function dodgeStatue(style: BotStyle): Move {
+  return (state) => {
+    const landing = state.round.landing;
+    if (style.statue !== 'dodge' || !landing || uprootRefund(state, landing) === null) return null;
+    return uprootSown(state, landing);
+  };
 }
 
 /** Carril por el que sale el jefe del brote en su ronda (Brain, por el centro). Null si la ronda no es la del jefe. */
@@ -92,8 +160,9 @@ function shooterDoors(state: MatchState, style: BotStyle): boolean {
 
 /** ¿Le falta la puerta al carril? Con muros, el de la columna de los muros; con disparadoras con escudo, cualquier escudo. */
 function doorMissing(state: MatchState, style: BotStyle, lane: number): boolean {
-  if (shooterDoors(state, style)) return !state.plants[lane].some(isShield);
-  return !isShield(sownAt(state, cell(lane, style.columns + 1)));
+  if (shooterDoors(state, style)) return !state.plants[lane].some((sown, col) => isShield(sown) && !behindStatue(state, lane, col, style));
+  const col = wallColumn(state, style, lane);
+  return col >= 0 && !isShield(sownAt(state, cell(lane, col)));
 }
 
 /**
@@ -107,15 +176,15 @@ function placeDoor(state: MatchState, style: BotStyle, lane: number, x: number, 
   if (shooterDoors(state, style)) {
     for (let col = BOARD.columns - 1; col >= 0; col--) {
       const plant = plantAt(state, cell(lane, col));
-      if (!plant || plant.shooter.element || plant.shooter.cannons < style.cannons || !ahead(col)) continue;
+      if (!plant || plant.shooter.element || plant.shooter.cannons < style.cannons || !ahead(col) || behindStatue(state, lane, col, style)) continue;
       if (canPlay(state, 'shield', cell(lane, col))) return playCard(state, 'shield', cell(lane, col));
       if (!urgent) return 'wait';
       break;
     }
   }
-  const wallCol = style.columns + 1;
+  const wallCol = wallColumn(state, style, lane);
   const cols = urgent ? [wallCol, ...Array.from({ length: BOARD.columns }, (_, i) => BOARD.columns - 1 - i)] : [wallCol];
-  const col = cols.find((c) => ahead(c) && !sownAt(state, cell(lane, c)));
+  const col = cols.find((c) => c >= 0 && ahead(c) && !sownAt(state, cell(lane, c)) && !keepsFree(state, style, cell(lane, c)) && !behindStatue(state, lane, c, style));
   if (col === undefined) return null;
   return canPlay(state, 'shield', cell(lane, col)) ? playCard(state, 'shield', cell(lane, col)) : 'wait';
 }
@@ -176,7 +245,7 @@ function areaMines(style: BotStyle): Move {
     for (let lane = 0; lane < BOARD.lanes; lane++) {
       for (let col = style.columns + 2; col < BOARD.columns; col++) {
         const at = cell(lane, col);
-        if (sownAt(state, at)) continue;
+        if (sownAt(state, at) || keepsFree(state, style, at)) continue;
         const near = (e: Enemy, x: number) => Math.hypot(x - (col + 0.5), e.lane - lane);
         const hits = targets.filter((e) => near(e, ahead(e)) <= MINE.blastRadius - 0.2).length;
         if (hits < style.area || (best && hits <= best.hits)) continue;
@@ -277,14 +346,16 @@ function hiddenDoor(style: BotStyle): Move {
 }
 
 /** Una disparadora en la columna 0 de cada carril, los mas peligrosos primero. */
-const cover: Move = (state) => {
-  for (const lane of lanesByThreat(state)) {
-    const at = cell(lane, 0);
-    if (sownAt(state, at)) continue;
-    return canPlay(state, 'shooter', at) ? playCard(state, 'shooter', at) : 'wait';
-  }
-  return null;
-};
+function cover(style: BotStyle): Move {
+  return (state) => {
+    for (const lane of lanesByThreat(state)) {
+      const at = cell(lane, 0);
+      if (sownAt(state, at) || keepsFree(state, style, at)) continue;
+      return canPlay(state, 'shooter', at) ? playCard(state, 'shooter', at) : 'wait';
+    }
+    return null;
+  };
+}
 
 /**
  * Monta las columnas: la primera planta a la que le faltan canones (columna a columna) recibe la de la columna de
@@ -299,7 +370,7 @@ function build(style: BotStyle): Move {
         const at = cell(lane, col);
         const plant = plantAt(state, at);
         if (!plant) {
-          if (sownAt(state, at)) continue;
+          if (sownAt(state, at) || keepsFree(state, style, at)) continue;
           return canPlay(state, 'shooter', at) ? playCard(state, 'shooter', at) : 'wait';
         }
         if (!fuse || plant.shooter.cannons >= Math.min(style.cannons, LIMITS.maxCannons)) continue;
@@ -308,7 +379,7 @@ function build(style: BotStyle): Move {
           if (fusionBlocker(state, from, at) === null) return fusePlants(state, from, at);
           continue;
         }
-        if (sownAt(state, from)) continue;
+        if (sownAt(state, from) || keepsFree(state, style, from)) continue;
         return canPlay(state, 'shooter', from) ? playCard(state, 'shooter', from) : 'wait';
       }
     }
@@ -365,9 +436,11 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
   const mining = style.mines && isBossRound(state.outbreak, state.round.index) ? 4 * 75 : 0;
   const reserve = style.shields === 'always' && shieldsReady ? 150 : saving + mining;
   const moves: Move[] = [
+    dodgeStatue(style),
+    statueDoor(style),
     ...(shieldsReady ? [doorMove(style), ...wallMoves(style)] : []),
     brainMines(style),
-    cover,
+    cover(style),
     ...(style.areaEarly ? [areaMines(style)] : []),
     ...(shieldsReady ? [hiddenDoor(style)] : []),
     build(style),
@@ -407,6 +480,10 @@ export interface SimResult {
   readonly bossFightMs: number | null;
   /** Lo que duro el ataque de cada ronda jugada, en orden. */
   readonly attackMs: readonly number[];
+  /** Brote 5 (T-056): lo que aplasto la estatua al saltar (MI-08). */
+  readonly crushed: number;
+  /** Si se perdio porque el jefe cruzo el jardin (y no por quedarse sin vidas). */
+  readonly bossEscaped: boolean;
 }
 
 /** Aleatorio con semilla (mulberry32): cada partida se puede repetir. */
@@ -439,6 +516,8 @@ export function simulate(outbreak: OutbreakId, style: BotStyle, seed: number, ba
   let bossFightMs: number | null = null;
   let attackStart = 0;
   const attackMs: number[] = [];
+  let crushed = 0;
+  let bossEscaped = false;
   const bossRound = roundCount(outbreak) - 1;
   while (!isDefeated(state) && !isWon(state) && time < LIMIT_MS) {
     if (time - thought >= THINK_MS) {
@@ -454,14 +533,20 @@ export function simulate(outbreak: OutbreakId, style: BotStyle, seed: number, ba
       if (event.type === 'roundCleared') attackMs.push(time - attackStart);
       if (event.type === 'attackStarted' && event.index === bossRound) bossStart = time;
       if (event.type === 'won' && bossStart !== null) bossFightMs = time - bossStart;
+      if (event.type === 'statueLanded' && event.crushed) crushed++;
     }
     state = stepIncome(state, STEP_MS).state;
     const combat = stepCombat(state, STEP_MS, random);
     state = combat.state;
-    for (const event of combat.events) if (event.type === 'enemyKilled') state = earn(state, enemyReward(event));
+    for (const event of combat.events) {
+      if (event.type === 'enemyKilled') state = earn(state, enemyReward(event));
+      // La estatua dormida que se vacia suelta su moneda (T-056, MI-03).
+      if (event.type === 'statueRefilled') state = earn(state, event.reward);
+      if (event.type === 'enemyEscaped' && event.kind === outbreakScript(outbreak).boss) bossEscaped = true;
+    }
     time += STEP_MS;
   }
   if (bossStart !== null && bossFightMs === null && isDefeated(state)) bossFightMs = time - bossStart;
   const outcome = isWon(state) ? 'won' : isDefeated(state) ? 'lost' : 'timeout';
-  return { outcome, round: state.round.index + 1, lives: state.lives, timeMs: time, bossFightMs, attackMs };
+  return { outcome, round: state.round.index + 1, lives: state.lives, timeMs: time, bossFightMs, attackMs, crushed, bossEscaped };
 }

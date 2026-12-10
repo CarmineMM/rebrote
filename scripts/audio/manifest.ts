@@ -402,6 +402,44 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [digital('phaserUp3', { delayMs: 120, gainDb: -6 }), digital('powerUp4', { delayMs: 220, gainDb: -5 })],
     alternatives: [[sfxr('swell', { delayMs: 100, gainDb: -6 }), digital('powerUp2', { delayMs: 300, gainDb: -6 })], digital('powerUp8', { delayMs: 150, gainDb: -4 })],
   },
+  michelangeloTalk: {
+    about: 'Michelangelo habla en su bocadillo de piedra (T-056): dos silabas graves y lentas, de alguien que acaba de despertar, con un roce de piedra',
+    pick: [sfxr('voiceLow', { rate: 0.75, gainDb: -2 }), sfxr('voiceLow', { rate: 0.6, delayMs: 130, gainDb: -4 }), impact('footstep_concrete_001', { gainDb: -14, lowpassHz: 2500 })],
+    alternatives: [scifi('computerNoise_002', { lengthMs: 380, fadeOutMs: 160, gainDb: -4 }), digital('lowThreeTone', { lengthMs: 400, fadeOutMs: 160, gainDb: -4 })],
+  },
+  statueMark: {
+    about: 'Se agrieta la casilla a la que saltara la estatua (T-056, MI-06): un crujido suave de piedra que se raja',
+    pick: [impact('impactMining_002', { rate: 1.25, gainDb: -6, lowpassHz: 4000 }), rpg('creak2', { delayMs: 60, lengthMs: 350, fadeOutMs: 200, gainDb: -10 })],
+    alternatives: [impact('impactPlate_light_002', { rate: 0.8, gainDb: -4 }), [ui('scratch_002', { rate: 0.8 }), impact('footstep_concrete_002', { gainDb: -6 })]],
+  },
+  statueLand: {
+    about: 'La estatua cae en su casilla al empezar el ataque (T-056): un golpe pesado de marmol que retumba',
+    pick: [impact('impactPlate_heavy_001', { rate: 0.75 }), scifi('lowFrequency_explosion_000', { lengthMs: 700, fadeOutMs: 400, gainDb: -6 }), impact('impactMining_003', { delayMs: 60, gainDb: -6 })],
+    alternatives: [[impact('impactPunch_heavy_002', { rate: 0.8 }), impact('footstep_concrete_004', { delayMs: 50, gainDb: -4 })], [impact('impactMining_000', { rate: 0.8 }), scifi('lowFrequency_explosion_001', { lengthMs: 600, fadeOutMs: 300, gainDb: -8 })]],
+  },
+  statueRefill: {
+    about: 'La estatua dormida se vacia y vuelve llena (T-056, MI-03): un destello de piedra pulida, como una campanilla',
+    pick: [impact('impactBell_heavy_002', { rate: 1.6, lengthMs: 700, fadeOutMs: 400, gainDb: -10 }), ui('glass_004', { delayMs: 40, gainDb: -4 })],
+    alternatives: [[ui('glass_003', { rate: 0.85 }), digital('powerUp2', { lengthMs: 300, fadeOutMs: 150, gainDb: -10 })], impact('impactGlass_light_003', { rate: 0.7, gainDb: -2 })],
+  },
+  statueWake: {
+    about: 'La estatua despierta (T-056, MI-05): un retumbo grave mientras el marmol se raja por todas partes',
+    pick: [
+      scifi('lowFrequency_explosion_001', { rate: 0.8, lengthMs: 1200, fadeInMs: 200, fadeOutMs: 500 }),
+      impact('impactMining_001', { delayMs: 250, gainDb: -4 }),
+      impact('impactMining_004', { delayMs: 600, gainDb: -6 }),
+      impact('impactPlate_heavy_003', { delayMs: 900, rate: 0.8, gainDb: -4 }),
+    ],
+    alternatives: [
+      [scifi('spaceEngineLow_001', { lengthMs: 1200, fadeInMs: 300, fadeOutMs: 500, gainDb: -2 }), impact('impactMining_002', { delayMs: 400 }), impact('impactMining_003', { delayMs: 800, gainDb: -3 })],
+      [sfxr('rage', { rate: 0.6 }), impact('impactPunch_heavy_003', { delayMs: 500, rate: 0.8 })],
+    ],
+  },
+  michelangeloDefeated: {
+    about: 'Cae Michelangelo (T-056): un apagon que baja y el marmol que se desmorona en trozos',
+    pick: [digital('phaserDown3'), impact('impactMining_000', { delayMs: 200 }), impact('impactMining_002', { delayMs: 380, gainDb: -3 }), impact('footstep_concrete_003', { delayMs: 520, gainDb: -4 })],
+    alternatives: [[scifi('explosionCrunch_001', { gainDb: -2 }), impact('impactMining_004', { delayMs: 250 })], [sfxr('powerDown'), impact('impactPlate_heavy_004', { delayMs: 300 })]],
+  },
   overloadOn: {
     about: 'Se enciende la sobrecarga (T-042): la alarma de una maquina sin recursos, que sube',
     // Elegido de oido por Carmine (23 nov 2026).

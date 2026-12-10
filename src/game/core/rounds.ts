@@ -1,9 +1,11 @@
 import { CLONE, CROWD, ENEMIES, LIMITS, MORRIS, OUTBREAKS, ROUND_PREP, STEALTH } from '../config/balance';
-import { enemyPower, isBoss, isDefeated, rollEnemyLevel, sneaks, spawnEnemy, type Enemy, type EnemyKind } from './combat';
+import type { Cell } from './board';
+import { enemyPower, isAsleep, isBoss, isDefeated, rollEnemyLevel, sneaks, spawnEnemy, type Enemy, type EnemyKind } from './combat';
 import type { CardId, MatchState } from './match';
 import { outbreakIndex, outbreakScript, outbreaksBefore, roundCount, type OutbreakId } from './outbreaks';
 import type { ElementType } from './plants';
 import { creditRound } from './seeds';
+import { chooseLanding, findStatue, hasStatue, landStatue, sleepsOnBoard, statueColumnAt, wakeStatue } from './statue';
 
 /**
  * Rondas con guion (T-007). Cada ronda empieza con una preparacion (se puede sembrar, infundir, fusionar y subir
@@ -153,6 +155,11 @@ export interface RoundState {
   readonly waiting: readonly Waiting[];
   /** Los gusanos de Morris (T-042), desde que sale en el combate final; null antes y en las demas rondas. */
   readonly brood: Brood | null;
+  /**
+   * La casilla en la que caera la estatua de Michelangelo al empezar el ataque (T-056, MI-06): se elige al empezar la
+   * preparacion y se ve marcada mientras dura (`chooseLanding`). Null en los demas brotes, en el ataque y si ya esta despierta.
+   */
+  readonly landing: Cell | null;
 }
 
 /** Lo que paso con las rondas durante un paso. La vista lo anima; el estado ya esta cambiado. */
@@ -175,7 +182,16 @@ export type RoundEvent =
    * Morris (T-042) suelta un gusano por el carril `lane` (MR-07). Si cabe, ya esta en `spawned`; si no, espera fuera
    * (`RoundState.waiting`). La vista anima que se le suelta.
    */
-  | { readonly type: 'brooded'; readonly lane: number };
+  | { readonly type: 'brooded'; readonly lane: number }
+  /**
+   * La estatua de Michelangelo (T-056) cae en `to` al empezar el ataque: salta desde `from` (MI-07) o, si `from` es null,
+   * aparece (MI-01; ya esta en `spawned`). Si aplasto algo (MI-08), `crushed` es su casilla, que ya esta libre.
+   */
+  | { readonly type: 'statueLanded'; readonly enemyId: number; readonly from: Cell | null; readonly to: Cell; readonly crushed: Cell | null }
+  /** La estatua despierta (T-056, MI-05): ya tiene su vida de despierto y camina hacia la salida. */
+  | { readonly type: 'statueWoke'; readonly enemyId: number }
+  /** Empieza la preparacion y se agrieta la casilla `cell`, a la que saltara la estatua al empezar el ataque (T-056, MI-06). */
+  | { readonly type: 'landingMarked'; readonly cell: Cell };
 
 export interface RoundStep {
   readonly state: MatchState;
@@ -189,7 +205,7 @@ export function createRound(outbreak: OutbreakId, index = 0): RoundState {
   if (!Number.isInteger(index) || index < 0 || index >= roundCount(outbreak)) {
     throw new Error(`Ronda invalida: ${index} del brote ${outbreak}`);
   }
-  return { index, phase: 'prep', prepMs: ROUND_PREP.durationMs, elapsedMs: 0, released: 0, waiting: [], brood: null };
+  return { index, phase: 'prep', prepMs: ROUND_PREP.durationMs, elapsedMs: 0, released: 0, waiting: [], brood: null, landing: null };
 }
 
 export function roundScript(outbreak: OutbreakId, index: number): RoundScript {
@@ -390,7 +406,8 @@ export function bossFirstSeenRound(outbreak: OutbreakId): number | null {
  */
 export function isBossPreparing(state: MatchState): boolean {
   const { round, outbreak } = state;
-  if (round.phase === 'won') return false;
+  // La estatua de Michelangelo (T-056) ya esta en el tablero: no hay nadie preparandose a la derecha.
+  if (round.phase === 'won' || hasStatue(outbreak)) return false;
   const script = roundScript(outbreak, round.index);
   if (script.bossPreparing) return true;
   const bossGroup = bossGroupIndex(outbreak, script);
@@ -490,14 +507,28 @@ export function startAttack(state: MatchState): MatchState {
 export function stepRound(state: MatchState, dtMs: number, spawnX: number, random: () => number = Math.random): RoundStep {
   if (isDefeated(state) || isWon(state)) return { state, spawned: [], events: [] };
   const events: RoundEvent[] = [];
+  const spawned: Enemy[] = [];
   let round = state.round;
+  let current = state;
   let dt = dtMs;
   if (round.phase === 'prep') {
+    // T-056 (MI-06): la casilla a la que saltara la estatua se marca en cuanto empieza la preparacion.
+    if (round.landing === null && hasStatue(state.outbreak)) {
+      round = { ...round, landing: chooseLanding(state, round.index, random) };
+      if (round.landing) events.push({ type: 'landingMarked', cell: round.landing });
+    }
     const prepMs = round.prepMs - dt;
-    if (prepMs > 0) return { state: { ...state, round: { ...round, prepMs } }, spawned: [], events };
-    round = { ...round, phase: 'attack', prepMs: 0, elapsedMs: 0 };
+    if (prepMs > 0) return { state: { ...state, round: { ...round, prepMs } }, spawned, events };
     dt = -prepMs;
     events.push({ type: 'attackStarted', index: round.index });
+    // Al empezar el ataque, la estatua cae en su casilla: aparece o salta, y aplasta lo que haya (MI-01, MI-07 y MI-08).
+    if (round.landing) {
+      const landed = landStatue(current, round.landing);
+      current = landed.state;
+      if (!landed.from) spawned.push(landed.statue);
+      events.push({ type: 'statueLanded', enemyId: landed.statue.id, from: landed.from, to: round.landing, crushed: landed.crushed ? round.landing : null });
+    }
+    round = { ...round, phase: 'attack', prepMs: 0, elapsedMs: 0, landing: null };
   }
 
   const { outbreak } = state;
@@ -510,10 +541,23 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   /** Lo que corre este paso el reloj de los gusanos de Morris: todo el paso o, si acaba de salir, desde su hora. */
   let broodMs = dt;
   const waiting = [...round.waiting];
-  let current = state;
-  const spawned: Enemy[] = [];
-  /** Sale por el agujero de su carril si cabe (T-042, `CROWD`); si no, espera fuera. El jefe sale siempre. */
+  const index = round.index;
+  /**
+   * Sale por el agujero de su carril si cabe (T-042, `CROWD`); si no, espera fuera. El jefe sale siempre. Michelangelo (T-056)
+   * no sale: la estatua despierta donde esta (MI-05); solo si no estuviera, aparece ya despierta donde le tocaria.
+   */
   const release = (next: Waiting) => {
+    if (sleepsOnBoard(next.kind)) {
+      const woken = wakeStatue(current);
+      if (woken.statue) {
+        current = woken.state;
+        events.push({ type: 'statueWoke', enemyId: woken.statue.id });
+      } else if (!findStatue(current)) {
+        current = spawnEnemy(current, next.kind, next.lane, statueColumnAt(index) + 0.5);
+        spawned.push(current.enemies[current.enemies.length - 1]);
+      }
+      return;
+    }
     if (!isBoss(next.kind) && current.enemies.length >= CROWD.max) {
       waiting.push(next);
       return;
@@ -558,7 +602,8 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   }
   round = { ...round, elapsedMs, released, waiting, brood };
 
-  if (released === groups.length && current.enemies.length === 0 && waiting.length === 0) {
+  // La estatua dormida (T-056) no cuenta: se queda en el tablero de una ronda a la siguiente.
+  if (released === groups.length && current.enemies.every(isAsleep) && waiting.length === 0) {
     if (round.index + 1 < roundCount(outbreak)) {
       // T-020: la ronda superada suma sus semillas a la partida; la ultima no, que da las del jefe al cobrar.
       const credit = creditRound(current, random);

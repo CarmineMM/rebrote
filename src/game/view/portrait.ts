@@ -18,6 +18,7 @@ import {
   SHOOTER_SIZE,
   BRAIN_TEX,
   MORRIS_TEX,
+  STATUE_TEX,
   BUG_TEX,
   TEX,
   WALL_SIZE,
@@ -40,6 +41,7 @@ import { BUG_SIZE, LURKER_RIGS, SKIPPER_RIGS, hopLegAngles, type LegMount, type 
 import { BUG_LOOK, GAME_BUGS, LURKER_VARIANT, isBugKind, type BugKind } from './bugView';
 import { BRAIN_DESIGN, BRAIN_RIGS, BRAIN_SIZE, brainLimbSize } from './brainArt';
 import { MORRIS_DESIGN, MORRIS_RIGS, MORRIS_SIZE } from './morrisArt';
+import { STATUE_DESIGN, STATUE_SIZE } from './michelangeloArt';
 
 /**
  * Foto de la ficha de informacion (T-010): la planta, la mina o el enemigo en reposo sobre un fondo de jardin, como
@@ -75,6 +77,8 @@ export type PortraitSubject =
       readonly variant?: OutbreakId | null;
       /** Otro tinte que el del brote: la galeria de propuestas (`/proposals/variantes.html`). */
       readonly tint?: TroopTintId;
+      /** La estatua de Michelangelo (T-056) despierta: con las grietas y los ojos encendidos. Sin decir, dormida. */
+      readonly awake?: boolean;
     };
 
 /** Lado de la foto en pixeles CSS; el lienzo va al doble para que se vea nitida en pantallas densas. */
@@ -382,6 +386,7 @@ function piecesFor(subject: PortraitSubject): Piece[] {
   }
   if (subject.enemy === 'brain') return brainPieces();
   if (subject.enemy === 'morris') return morrisPieces();
+  if (subject.enemy === 'michelangelo') return statuePieces(subject.awake === true);
   return isBugKind(subject.enemy) ? bugPieces(subject, subject.enemy) : wormPieces(subject, subject.enemy);
 }
 
@@ -428,6 +433,18 @@ function morrisPieces(): Piece[] {
     ),
     { key: MORRIS_TEX.head(MORRIS_DESIGN, 'sorry'), x: rig.head.x, y: rig.head.y, scale: 1, ox: head.cx / head.width, oy: head.cy / head.height, width: head.width, height: head.height },
   ];
+}
+
+/**
+ * Michelangelo (T-056) con la propuesta del juego (`STATUE_DESIGN`): la estatua dormida o, despierta, con las grietas y los ojos
+ * encendidos, como en el tablero. No tiene nivel ni aura.
+ */
+function statuePieces(awake: boolean): Piece[] {
+  const { width, height, footX, footY } = STATUE_SIZE.figure;
+  const at = { x: 0, y: 0, scale: 1, ox: footX / width, oy: footY / height, width, height };
+  const pieces: Piece[] = [{ key: STATUE_TEX.figure(STATUE_DESIGN, awake ? 'awake' : 'sleep'), ...at }];
+  if (awake) pieces.push({ key: STATUE_TEX.cracks(STATUE_DESIGN), ...at });
+  return pieces;
 }
 
 /** Aura de los tramos de nivel (T-030, Z-03) y rayas de velocidad: un velo quieto detras del cuerpo, como en el tablero. */

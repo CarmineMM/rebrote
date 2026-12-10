@@ -1,5 +1,5 @@
 import { BOARD, ENEMIES, LIMITS, LIVES } from './config/balance';
-import type { Burn, Enemy, Hop, Jump, Recital, Retreat, Slow } from './core/combat';
+import type { Burn, Enemy, Hop, Jump, Recital, Retreat, Slow, Statue } from './core/combat';
 import type { MatchState, Sown } from './core/match';
 import { isOutbreakId, roundCount, type OutbreakId } from './core/outbreaks';
 import { isBaseLevel } from './core/baseLevel';
@@ -35,9 +35,11 @@ export const SAVE_KEY = 'partida';
  * por el tope de enemigos (`RoundState.waiting`) y los gusanos de Morris (`RoundState.brood`). La 14 (T-046), lo gastado en cada
  * disparadora (`Plant.spent`), lo que se recupera en parte al arrancarla. La 15 (T-047) no cambia la forma: el brote 1 pasa
  * de 10 rondas a 9, y una guardada de antes cargaria en otra ronda (la 7 o la 8) con otros grupos. La 16 (T-051), la retirada de
- * Morris (`Enemy.retreat`).
+ * Morris (`Enemy.retreat`). La 17 (T-056), la estatua de Michelangelo (`Enemy.statue`: dormida o despierta, su vida entera y
+ * las veces que se vacio) y la casilla a la que saltara (`RoundState.landing`); con ella se descartan tambien las del brote 5
+ * con el guion provisional de 3 rondas de T-053.
  */
-export const SAVE_VERSION = 16;
+export const SAVE_VERSION = 17;
 
 export interface SavedGame {
   readonly version: number;
@@ -180,6 +182,13 @@ const isRetreat = (value: unknown): value is Retreat =>
   isLane(value.fromLane) &&
   isLane(value.toLane);
 
+/** La estatua de Michelangelo (T-056): dormida o despierta, su vida entera (que crece al vaciarse) y las veces que se vacio. */
+const isStatue = (value: unknown): value is Statue =>
+  isRecord(value) && typeof value.awake === 'boolean' && isNumber(value.maxHp) && value.maxHp > 0 && isInt(value.refills, 0);
+
+/** Casilla del tablero (T-056: a la que saltara la estatua). */
+const isCell = (value: unknown): boolean => isRecord(value) && isLane(value.lane) && isInt(value.col, 0, BOARD.columns - 1);
+
 /** Recital de Elk Cloner (T-026): su reloj de versos, los que lleva y el aviso del poema entero, si lo anuncia. */
 const isRecital = (value: unknown): value is Recital =>
   isRecord(value) && isNumber(value.ms) && isInt(value.sung, 0) && isNullOr(value.poemMs, isNumber);
@@ -216,7 +225,9 @@ function isEnemy(value: unknown): value is Enemy {
     isNullOr(value.hop, isHop) &&
     isNullOr(value.revealMs, (ms) => isNumber(ms) && ms >= 0) &&
     isNullOr(value.variant, isOutbreakId) &&
-    isNullOr(value.retreat, isRetreat)
+    isNullOr(value.retreat, isRetreat) &&
+    isNullOr(value.statue, isStatue) &&
+    (value.statue === null) === (value.kind !== 'michelangelo')
   );
 }
 
@@ -274,7 +285,8 @@ function isRound(value: unknown, outbreak: OutbreakId): boolean {
     isInt(value.released, 0) &&
     Array.isArray(value.waiting) &&
     value.waiting.every(isWaiting) &&
-    isNullOr(value.brood, isBrood)
+    isNullOr(value.brood, isBrood) &&
+    isNullOr(value.landing, isCell)
   );
 }
 

@@ -7,6 +7,7 @@ import { ElkClonerOmen, ElkClonerView } from './elkClonerView';
 import { BugView, isBugKind } from './bugView';
 import { BrainOmen, BrainView } from './brainView';
 import { MorrisOmen, MorrisView } from './morrisView';
+import { MichelangeloView } from './michelangeloView';
 import { WormView, type EnemyView } from './wormView';
 import type { TroopTint } from './troopTint';
 import { text } from '../../i18n';
@@ -31,7 +32,10 @@ export interface BossOmen {
   vanish(): void;
 }
 
-/** El jefe que se prepara de cada brote. */
+/**
+ * El jefe que se prepara de cada brote. Michelangelo (T-056) no se prepara a la derecha: ya esta en el tablero, dormido
+ * (`isBossPreparing` nunca lo pide); si se pidiera, saldria el de Creeper.
+ */
 export function createBossOmen(boss: BossKind, scene: Phaser.Scene, fx: Effects, progress: number, appear: boolean): BossOmen {
   if (boss === 'brain') return new BrainOmen(scene, fx, progress, appear);
   if (boss === 'morris') return new MorrisOmen(scene, fx, progress, appear);
@@ -47,13 +51,16 @@ export function createEnemyView(scene: Phaser.Scene, fx: Effects, enemy: Enemy, 
   if (enemy.kind === 'elkCloner') return new ElkClonerView(scene, fx, enemy, emerge, emergeDelayMs);
   if (enemy.kind === 'brain') return new BrainView(scene, fx, enemy, emerge, emergeDelayMs);
   if (enemy.kind === 'morris') return new MorrisView(scene, fx, enemy, emerge, emergeDelayMs);
+  // Michelangelo (T-056): la estatua; aparece y salta con los eventos de la ronda (`appear`, `leap`).
+  if (enemy.kind === 'michelangelo') return new MichelangeloView(scene, fx, enemy, emerge, emergeDelayMs);
   // `tint`: otro tinte que el de la variante de la tropa (T-041), solo para la galeria `/proposals/variantes.html`.
   if (isBugKind(enemy.kind)) return new BugView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
   return new WormView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
 }
 
-/** Lo que grita cada jefe al mandar a su escolta (`shouts` de `creeper`, `elkCloner`, `brain` y `morris` en `src/i18n/`). */
+/** Lo que grita cada jefe al mandar a su escolta (`shouts` de `creeper`, `elkCloner`, `brain`, `morris` y `michelangelo` en `src/i18n/`). */
 export function bossShouts(boss: BossKind) {
   if (boss === 'morris') return text().morris.shouts;
+  if (boss === 'michelangelo') return text().michelangelo.shouts;
   return boss === 'brain' ? text().brain.shouts : boss === 'elkCloner' ? text().elkCloner.shouts : text().creeper.shouts;
 }

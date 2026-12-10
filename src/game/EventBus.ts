@@ -282,6 +282,11 @@ export interface BossInfo {
    * que multiplica su paso (null antes). Null si el jefe no suelta gusanos.
    */
   brood: { everyMs: number; chewing: boolean; retreat: 'back' | 'buried' | null; rush: number | null } | null;
+  /**
+   * Michelangelo (T-056): si la estatua duerme (no se le puede vencer: al vaciarse vuelve llena, MI-03) o esta despierta, y
+   * despierta, si muerde algo sin pararse (MI-10). Null si el jefe no es una estatua.
+   */
+  statue: { awake: boolean; chewing: boolean } | null;
 }
 
 /**
@@ -370,6 +375,8 @@ export type InfoTone =
   | 'brain'
   // Morris, jefe del brote 4 (T-042).
   | 'morris'
+  // Michelangelo, jefe del brote 5 (T-056): el marmol y el oro verdoso de sus grietas.
+  | 'michelangelo'
   // Muro de hielo del poder (T-021).
   | 'iceWall';
 

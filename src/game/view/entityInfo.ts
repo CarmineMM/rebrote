@@ -1,14 +1,15 @@
-import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, HOP, ICE_WALL, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
+import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, HOP, ICE_WALL, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
   bulletEffect,
   enemyDamage,
-  enemyMaxHp,
+  enemyFullHp,
   enemyReward,
   fireIntervalMs,
   hopGait,
   isBoss,
+  isAsleep,
   isBuried,
   isEnraged,
   isRetreating,
@@ -188,6 +189,7 @@ function enemyAbout(enemy: Enemy): string {
   if (kind === 'lurkerSpitter') return about.lurkerSpitter(seen, formatNumber(ENEMIES.lurkerSpitter.range));
   if (kind === 'skipper') return about.skipper(formatNumber(HOP.length));
   if (kind === 'brain') return about.brain(formatNumber(BRAIN.hopLength));
+  if (kind === 'michelangelo') return about.michelangelo(isAsleep(enemy));
   return about[kind];
 }
 
@@ -205,6 +207,7 @@ function bossSubtitle(enemy: Enemy): string {
   if (enemy.kind === 'elkCloner') return subtitle.poet(number);
   if (enemy.kind === 'brain') return isEnraged(enemy) ? subtitle.mastermindEnraged(number) : subtitle.mastermind(number);
   if (enemy.kind === 'morris') return subtitle.unstoppable(number);
+  if (enemy.kind === 'michelangelo') return subtitle.patient(number);
   return isEnraged(enemy) ? subtitle.bossEnraged(number) : subtitle.boss(number);
 }
 
@@ -231,6 +234,17 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
     rows.push({ label: t.stats.poem, value: formatNumber(poemDamage()), note: t.stats.poemNote(ELK_CLONER.poemEvery, formatSeconds(ELK_CLONER.poemWarnMs)) });
   }
   if (enemy.kind === 'creeper') rows.push({ label: t.stats.slam, value: formatNumber(slamDamage()), note: t.stats.slamNote });
+  // Michelangelo (T-056): dormido lo resiste todo (MI-03) y salta en cada cambio de ronda (MI-07); despierto, nada lo para
+  // (MI-10), como a Morris.
+  if (enemy.kind === 'michelangelo') {
+    if (isAsleep(enemy)) {
+      rows.length = 0;
+      rows.push({ label: t.stats.statue, value: t.stats.statueValue, note: t.stats.statueNote(formatPercent(MICHELANGELO.sleep.growthPerPlant), MICHELANGELO.sleep.reward) });
+      rows.push({ label: t.stats.statueJump, value: t.stats.statueJumpValue, note: t.stats.statueJumpNote });
+    } else {
+      rows.push({ label: t.stats.chew, value: t.stats.chewValue, note: t.stats.chewNote });
+    }
+  }
   // Morris (T-042): nada lo para (MR-06) y suelta gusanos cada vez mas seguido (MR-07).
   if (enemy.kind === 'morris') {
     rows.push({ label: t.stats.chew, value: t.stats.chewValue, note: t.stats.chewNote });
@@ -244,7 +258,8 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
   const gait = hopGait(enemy);
   if (enemy.hop) rows.push({ label: t.stats.hop, value: t.stats.hopValue(formatNumber(gait.length)), note: t.stats.hopNote(formatSeconds(gait.restMs)) });
   const speed = stats.speed * enemy.haste;
-  rows.push({ label: t.stats.speed, value: t.stats.speedValue(formatNumber(speed, 2)), note: t.stats.crosses(Math.round(BOARD.columns / speed)) });
+  // La estatua dormida (T-056) no anda: salta una casilla en cada ronda (ya lo dice arriba).
+  if (!isAsleep(enemy)) rows.push({ label: t.stats.speed, value: t.stats.speedValue(formatNumber(speed, 2)), note: t.stats.crosses(Math.round(BOARD.columns / speed)) });
   // Lurker (T-038): a que distancia lo ven las plantas. A Brain (T-039), solo lo descubren el escudo, las minas y la granada.
   if (enemy.kind === 'brain') rows.push({ label: t.stats.revealedBy, value: t.stats.revealedByValue, note: t.stats.revealedByNote });
   else if (enemy.revealMs !== null) rows.push({ label: t.stats.seen, value: t.stats.seenValue(formatNumber(STEALTH.revealRadius)), note: t.stats.seenNote });
@@ -257,7 +272,8 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
     rows.push({ label: t.stats.nextPoem, value: poemWarning(enemy) !== null ? t.stats.poemNow : t.stats.poemIn(left) });
   }
   if (boss) {
-    rows.push({ label: t.stats.onDefeat, value: t.stats.youWin });
+    // La estatua dormida (T-056) no cae: vuelve llena (ya lo dice arriba).
+    if (!isAsleep(enemy)) rows.push({ label: t.stats.onDefeat, value: t.stats.youWin });
   } else {
     if (leavesClone(enemy)) rows.push({ label: t.stats.onDefeat, value: t.stats.leavesClone });
     rows.push({ label: t.stats.reward, value: t.stats.rewardValue(enemyReward(enemy)) });
@@ -271,6 +287,8 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
   if (enemy.hop?.stage === 'air') tags.push({ text: t.tags.airborne, tone: 'alert' });
   else if (enemy.hop && enemy.attackMs === null && enemy.hop.ms <= gait.crouchMs) tags.push({ text: t.tags.crouching, tone: 'alert' });
   if (boss && isEnraged(enemy)) tags.push({ text: t.tags.enraged, tone: 'alert' });
+  // Michelangelo (T-056): dormido no se le puede vencer; despierto, si.
+  if (enemy.statue) tags.push(enemy.statue.awake ? { text: t.tags.awake, tone: 'alert' } : { text: t.tags.asleep, tone: 'calm' });
   // Morris (T-051): a mitad de su retirada, y bajo tierra.
   if (isBuried(enemy)) tags.push({ text: t.tags.buried, tone: 'alert' });
   else if (isRetreating(enemy)) tags.push({ text: t.tags.retreating, tone: 'alert' });
@@ -297,7 +315,8 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
           medalTier: showsMedal(enemy.level) ? medalTier(enemy.level) : null,
           note: null,
         },
-    hp: hpOf(enemy.hp, enemyMaxHp(enemy.kind, enemy.level, enemy.clone)),
+    // La estatua de Michelangelo (T-056): su vida entera de ahora, que crece cada vez que se vacia dormida.
+    hp: hpOf(enemy.hp, enemyFullHp(enemy)),
     stats: rows,
     tags,
     about: enemyAbout(enemy),

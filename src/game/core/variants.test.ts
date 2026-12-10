@@ -127,11 +127,12 @@ describe('brote 4 (T-041; abierto con su jefe en T-042)', () => {
     expect(isOutbreakReady(MORRIS)).toBe(true);
     expect(isOutbreakOpen(MORRIS, ['creeper', 'elkCloner'])).toBe(false);
     expect(isOutbreakOpen(MORRIS, ['creeper', 'elkCloner', 'brain'])).toBe(true);
-    // La ruta lo da por el que toca y, vencido, por superado; despues, "Proximamente" el brote 5.
+    // La ruta lo da por el que toca y, vencido, por superado; despues, el brote 5 (abierto desde T-056).
     expect(routeStops(['creeper', 'elkCloner', 'brain']).at(-3)).toEqual({ kind: 'outbreak', id: MORRIS, standing: 'open', current: true });
-    expect(routeStops(['creeper', 'elkCloner', 'brain', MORRIS]).slice(-3)).toEqual([
+    expect(routeStops(['creeper', 'elkCloner', 'brain', MORRIS]).slice(-4)).toEqual([
       { kind: 'outbreak', id: MORRIS, standing: 'defeated', current: false },
-      { kind: 'soon', number: 5 },
+      { kind: 'outbreak', id: 'michelangelo', standing: 'open', current: true },
+      { kind: 'soon', number: 6 },
       { kind: 'final' },
     ]);
   });

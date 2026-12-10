@@ -4,14 +4,17 @@ import { createRoot } from 'react-dom/client';
 import { ELK_HUB, ELK_HUBS } from '../game/view/elkClonerArt';
 import { BRAIN_DESIGN, BRAIN_DESIGNS } from '../game/view/brainArt';
 import { MORRIS_DESIGN, MORRIS_DESIGNS } from '../game/view/morrisArt';
+import { STATUE_DESIGN, STATUE_DESIGNS } from '../game/view/michelangeloArt';
 import { viewFor } from '../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
 import { BOSS_LAB_SCENES, BossLooksScene, type BossLookShow } from './bossLabScenes';
 import './shooterLab.css';
 
 /**
- * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Morris
- * (T-042, MR-08, `MORRIS_DESIGNS`), una por carril y soltando gusanos, con Creeper al lado para comparar. "Jefes de antes"
+ * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Michelangelo
+ * (T-056, MI-14, `STATUE_DESIGNS`), una estatua por carril que despierta y se vuelve a dormir cada poco, con Creeper al lado para
+ * comparar el tamano. "Morris (brote 4)" pone las tres de Morris (T-042, MR-08, `MORRIS_DESIGNS`), una por carril y soltando
+ * gusanos, con Creeper al lado para comparar. "Jefes de antes"
  * pone a Creeper y a Elk Cloner lado a lado, Elk Cloner con cada propuesta del aro del disquete (`ELK_HUBS`), y detras las
  * tres propuestas de Brain (T-039, BR-01, `BRAIN_DESIGNS`). Usa las vistas del juego, asi que se ve como en una partida. Lo que hace cada jefe en su combate
  * ("Movimientos") esta en el catalogo, `/catalog/jefes.html` (T-040). No la ve el jugador (`npm run build` no la
@@ -25,7 +28,7 @@ function BossLab() {
   const game = useRef<Phaser.Game | null>(null);
   const [quality, setQuality] = useState<QualityLevel>('high');
   const [zoom, setZoom] = useState(false);
-  const [show, setShow] = useState<BossLookShow>('morris');
+  const [show, setShow] = useState<BossLookShow>('michelangelo');
   const restart = (next: Partial<{ zoom: boolean; show: BossLookShow }>) =>
     game.current?.scene.getScene(BOSS_LAB_SCENES.looks)?.scene.restart({ quality, zoom, show, ...next });
 
@@ -72,6 +75,7 @@ function BossLab() {
             }}
             title="Qué jefes"
           >
+            <option value="michelangelo">Michelangelo (brote 5)</option>
             <option value="morris">Morris (brote 4)</option>
             <option value="earlier">Jefes de antes</option>
           </select>
@@ -97,6 +101,20 @@ function BossLab() {
       </header>
       <div className="lab-stage" ref={host} />
       <footer className="lab-notes">
+        {STATUE_DESIGNS.map((option) => (
+          <p key={option.id}>
+            <b>
+              Michelangelo {option.letter} · {option.name}
+              {option.id === STATUE_DESIGN ? ' (en el juego)' : ''}.
+            </b>{' '}
+            {option.about}
+          </p>
+        ))}
+        <p className="lab-ask">
+          MI-14 (T-056): ¿qué aspecto tiene Michelangelo? Las tres son una estatua de mármol blanco con forma de bicho (no una persona ni una postura
+          famosa), dormida y con cara tierna; cada poco despiertan a la vez: se les encienden las grietas y los ojos. Carmine eligió la A, el pedestal (10 dic 2026); el juego usa la que diga `STATUE_DESIGN` (`src/game/view/michelangeloArt.ts`) y las otras se quedan como referencia. Lo que hace en su combate (saltar de
+          casilla, vaciarse y volver llena, despertar y morder al paso) está en el catálogo.
+        </p>
         {MORRIS_DESIGNS.map((option) => (
           <p key={option.id}>
             <b>

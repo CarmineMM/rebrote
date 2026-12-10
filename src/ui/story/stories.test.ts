@@ -126,7 +126,8 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
 
   it('se vuelven a ver en el orden de la historia, despues de las del brote 3', () => {
     const order = [...STORY_ORDER];
-    expect(order.slice(-4)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown']);
+    // Despues, lo del brote 5: lo que cuenta Boxer de Michelangelo (T-056), en la ronda 4.
+    expect(order.slice(-5)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'lore:michelangelo']);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
   });

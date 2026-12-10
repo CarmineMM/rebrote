@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { BRAIN, CREEPER, ELK_CLONER, ENEMIES, VERSE } from '../game/config/balance';
-import { advanceRetreat, enemyMaxHp, hopGait, isRetreating, spawnEnemy, type BossKind, type Enemy, type Verse } from '../game/core/combat';
+import { advanceRetreat, enemyMaxHp, hopGait, isRetreating, spawnEnemy, statueSleepHp, type BossKind, type Enemy, type Verse } from '../game/core/combat';
 import { createMatch, createWall } from '../game/core/match';
 import { createShooter } from '../game/core/plants';
 import { applyPostFx, fitCamera } from '../game/scenes/sceneKit';
@@ -11,6 +11,8 @@ import { BRAIN_DESIGN, BRAIN_DESIGNS, type BrainDesign } from '../game/view/brai
 import { BrainOmen, BrainView } from '../game/view/brainView';
 import { MORRIS_DESIGN, MORRIS_DESIGNS, type MorrisDesign } from '../game/view/morrisArt';
 import { MorrisOmen, MorrisView } from '../game/view/morrisView';
+import { STATUE_DESIGN, STATUE_DESIGNS, type StatueDesign } from '../game/view/michelangeloArt';
+import { MichelangeloView, STATUE_LOOK } from '../game/view/michelangeloView';
 import { CreeperView, OMEN_LEAP_MS } from '../game/view/creeperView';
 import { ELK_HUB, ELK_HUBS, type ElkHub } from '../game/view/elkClonerArt';
 import { ElkClonerView } from '../game/view/elkClonerView';
@@ -18,7 +20,7 @@ import { Effects } from '../game/view/effects';
 import { DEPTH, SCENERY, perspective } from '../game/view/layout';
 import { PlantView } from '../game/view/plantView';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../game/view/quality';
-import { elkHeadTexture, registerBrainTextures, registerElkHubTextures, registerMorrisTextures, registerTextures } from '../game/view/textures';
+import { elkHeadTexture, registerBrainTextures, registerElkHubTextures, registerMorrisTextures, registerStatueTextures, registerTextures } from '../game/view/textures';
 import { VerseView } from '../game/view/verseView';
 import { WallView } from '../game/view/wallView';
 import { KIND_LOOK, WORM_LOOK, type KindLook } from '../game/view/wormView';
@@ -53,6 +55,9 @@ export type BossAction =
   | 'brood'
   | 'overload'
   | 'retreat'
+  | 'leap'
+  | 'refill'
+  | 'wake'
   | 'omen'
   | 'die'
   | 'escape'
@@ -82,6 +87,23 @@ export const BOSS_ACTIONS: Record<BossKind, ReadonlyArray<readonly [BossAction, 
   // Morris (T-042): "Morder" es el mordisco al paso, sin pararse (MR-06); "Soltar gusano" (MR-07) y la sobrecarga, encender y apagar.
   // La retirada (T-051): pide perdon, se da la vuelta, retrocede y sale de la tierra en otro carril, con prisa.
   morris: [...COMMON, ['brood', 'Soltar gusano'], ['overload', 'Sobrecarga'], ['retreat', 'Retirada'], ['talk', 'Hablar'], ...ENDINGS],
+  // Michelangelo (T-056): dormido salta de casilla, se vacia y vuelve llena y lo resiste todo; al despertar anda y muerde al paso.
+  // No se prepara a la derecha: esta en el tablero desde la ronda 1.
+  michelangelo: [
+    ['leap', 'Saltar de casilla'],
+    ['refill', 'Vaciarse y volver llena'],
+    ['hit', 'Golpe'],
+    ['blast', 'Explosión'],
+    ['freeze', 'Hielo'],
+    ['burn', 'Fuego'],
+    ['wake', 'Despertar / dormir'],
+    ['walk', 'Andar (despierto)'],
+    ['bite', 'Morder (despierto)'],
+    ['talk', 'Hablar'],
+    ['die', 'Caer'],
+    ['escape', 'Escaparse'],
+    ['cheer', 'Celebrar'],
+  ],
 };
 
 /** Lo que hace "Ver todo seguido": cada accion y cuanto se espera despues. */
@@ -90,6 +112,7 @@ const DEMO: Record<BossKind, ReadonlyArray<readonly [BossAction, number]>> = {
   elkCloner: [['verse', 3000], ['bite', 1200], ['hit', 700], ['verse', 3200], ['poem', 7800], ['freeze', 2400], ['burn', 2400], ['blast', 1500], ['die', 2400], ['omen', 11000], ['escape', 2600]],
   brain: [['hop', 4200], ['hide', 1800], ['hop', 4200], ['hide', 1600], ['bite', 1400], ['hit', 700], ['talk', 2600], ['rage', 2600], ['hop', 3600], ['freeze', 2400], ['burn', 2400], ['die', 2400], ['omen', 11000], ['cheer', 3000]],
   morris: [['walk', 1600], ['brood', 1400], ['bite', 1400], ['brood', 1200], ['hit', 700], ['overload', 2600], ['brood', 900], ['brood', 1400], ['overload', 1200], ['freeze', 2400], ['burn', 2400], ['talk', 2600], ['retreat', 5600], ['walk', 400], ['die', 2400], ['omen', 11000], ['escape', 2600]],
+  michelangelo: [['hit', 700], ['hit', 700], ['refill', 1600], ['leap', 2600], ['leap', 2600], ['burn', 2200], ['wake', 2600], ['walk', 1800], ['bite', 1400], ['freeze', 2400], ['talk', 2600], ['walk', 600], ['die', 2600], ['cheer', 3000]],
 };
 
 const LABEL_STYLE = { fontFamily: 'ui-rounded, "Nunito", system-ui, sans-serif', fontStyle: '900', color: '#ffffff', stroke: '#1d2b1f', strokeThickness: 7 };
@@ -100,8 +123,8 @@ interface BossLabData {
   zoom: boolean;
 }
 
-/** Lo que ensena "Aspecto": las propuestas de Morris (T-042, MR-08) o las de los jefes de antes. */
-export type BossLookShow = 'morris' | 'earlier';
+/** Lo que ensena "Aspecto": las propuestas de Michelangelo (T-056, MI-14), las de Morris (T-042, MR-08) o las de los jefes de antes. */
+export type BossLookShow = 'michelangelo' | 'morris' | 'earlier';
 
 /** Camara acercada: cuanto y a donde mira (en pantalla). */
 interface Zoom {
@@ -115,6 +138,7 @@ function prepare(scene: Phaser.Scene, quality: QualityProfile, zoomAt: Zoom | nu
   registerElkHubTextures(scene);
   registerBrainTextures(scene, BRAIN_DESIGNS.map((d) => d.id));
   registerMorrisTextures(scene, MORRIS_DESIGNS.map((d) => d.id));
+  registerStatueTextures(scene, STATUE_DESIGNS.map((d) => d.id));
   const fit = () => {
     fitCamera(scene, quality.renderScale);
     if (zoomAt) {
@@ -134,6 +158,8 @@ function prepare(scene: Phaser.Scene, quality: QualityProfile, zoomAt: Zoom | nu
 function makeBoss(kind: BossKind, lane: number, x: number): Enemy {
   const state = spawnEnemy(createMatch(), kind, lane, x);
   const boss = state.enemies[state.enemies.length - 1];
+  // Michelangelo (T-056) empieza dormido, como en su brote: una estatua.
+  if (boss.kind === 'michelangelo') return { ...boss, hp: statueSleepHp(), statue: { awake: false, maxHp: statueSleepHp(), refills: 0 } };
   // Elk Cloner sin reloj de versos: aqui recita cuando se le pide.
   return boss.recital ? { ...boss, recital: { ms: Infinity, sung: 0, poemMs: null } } : boss;
 }
@@ -147,7 +173,7 @@ export function elkLook(hub: ElkHub): KindLook {
   };
 }
 
-type LabBossView = CreeperView | ElkClonerView | BrainView | MorrisView;
+type LabBossView = CreeperView | ElkClonerView | BrainView | MorrisView | MichelangeloView;
 
 function bossView(
   scene: Phaser.Scene,
@@ -158,7 +184,9 @@ function bossView(
   emerge: boolean,
   delayMs = 0,
   morris: MorrisDesign = MORRIS_DESIGN,
+  statue: StatueDesign = STATUE_DESIGN,
 ): LabBossView {
+  if (enemy.kind === 'michelangelo') return new MichelangeloView(scene, fx, enemy, emerge, delayMs, statue);
   if (enemy.kind === 'brain') return new BrainView(scene, fx, enemy, emerge, delayMs, design);
   if (enemy.kind === 'morris') return new MorrisView(scene, fx, enemy, emerge, delayMs, morris);
   return enemy.kind === 'creeper' ? new CreeperView(scene, fx, enemy, emerge, delayMs) : new ElkClonerView(scene, fx, enemy, emerge, delayMs, elkLook(hub));
@@ -201,13 +229,20 @@ const LOOKS = { lane: 1, creeperX: 1.35, elkX: [3.45, 5.15, 6.85, 8.55], brainLa
 const MORRIS_LOOKS = { lanes: [0, 2, 4], x: 6.1, labelX: 4.55, creeperLane: 3, creeperX: 1.6, broodEveryMs: 2600 } as const;
 
 /**
+ * Donde va cada una con las propuestas de Michelangelo (T-056, MI-14): una por carril (0, 2 y 4), dormidas, con su rotulo a la
+ * izquierda; cada poco despiertan todas a la vez y vuelven a dormirse, para comparar las grietas. Creeper en el carril 3, para
+ * ver el tamano.
+ */
+const STATUE_LOOKS = { lanes: [0, 2, 4], x: 6.5, labelX: 5.6, creeperLane: 3, creeperX: 1.6, toggleEveryMs: 4200 } as const;
+
+/**
  * Los dos jefes en reposo, andando sin moverse de su sitio, en el carril de delante: Creeper y Elk Cloner con cada uno de
  * los aros del disquete (`ELK_HUBS`), el que usa el juego marcado.
  */
 export class BossLooksScene extends Phaser.Scene {
   private quality: QualityProfile = QUALITY_PROFILES.high;
   private zoom = false;
-  private show: BossLookShow = 'morris';
+  private show: BossLookShow = 'michelangelo';
   private ambience?: Ambience;
   private walkers: Array<{ enemy: Enemy; view: LabBossView; stride: number; anchor: number }> = [];
   private veilMs = 0;
@@ -220,13 +255,20 @@ export class BossLooksScene extends Phaser.Scene {
   init(data: Partial<BossLabData & { show: BossLookShow }>): void {
     this.quality = QUALITY_PROFILES[data.quality ?? 'high'];
     this.zoom = data.zoom ?? false;
-    this.show = data.show ?? 'morris';
+    this.show = data.show ?? 'michelangelo';
     this.walkers = [];
     this.veilMs = 0;
     this.broodMs = 0;
+    this.statueMs = 0;
   }
 
+  private statueMs = 0;
+
   create(): void {
+    if (this.show === 'michelangelo') {
+      this.createStatues();
+      return;
+    }
     if (this.show === 'morris') {
       this.createMorris();
       return;
@@ -265,6 +307,41 @@ export class BossLooksScene extends Phaser.Scene {
       add({ ...brain, revealMs: Infinity, hop: brain.hop && { ...brain.hop, ms: 700 + i * 900 } }, ELK_HUB, proposal.id);
       label(LOOKS.brainX[i], `Brain ${proposal.letter} · ${proposal.short}`, proposal.id === BRAIN_DESIGN, true);
     });
+  }
+
+  /** Las tres propuestas de Michelangelo (MI-14), una por carril, dormidas, y Creeper al lado para comparar el tamano. */
+  private createStatues(): void {
+    const focus = perspective.toScreen({ x: STATUE_LOOKS.x, y: 2.2 });
+    const { ambience, fx } = prepare(this, this.quality, this.zoom ? { ...focus, factor: 1.3 } : null);
+    this.ambience = ambience;
+    STATUE_DESIGNS.forEach((proposal, i) => {
+      const lane = STATUE_LOOKS.lanes[i];
+      const enemy = makeBoss('michelangelo', lane, STATUE_LOOKS.x);
+      const view = bossView(this, fx, enemy, ELK_HUB, BRAIN_DESIGN, false, 0, MORRIS_DESIGN, proposal.id);
+      view.voiced = false;
+      this.walkers.push({ enemy, view, stride: 0, anchor: enemy.x });
+      const at = perspective.toScreen({ x: STATUE_LOOKS.labelX, y: lane + 0.25 });
+      const chosen = proposal.id === STATUE_DESIGN;
+      this.add
+        .text(at.x, at.y, chosen ? `★ Michelangelo ${proposal.letter} · ${proposal.short}\nen el juego` : `Michelangelo ${proposal.letter} · ${proposal.short}`, {
+          ...LABEL_STYLE,
+          color: chosen ? '#ffe27a' : '#ffffff',
+          fontSize: '20px',
+          align: 'right',
+          resolution: this.quality.renderScale,
+        })
+        .setOrigin(1, 0.5)
+        .setDepth(DEPTH.floatText);
+    });
+    const creeper = makeBoss('creeper', STATUE_LOOKS.creeperLane, STATUE_LOOKS.creeperX);
+    const view = bossView(this, fx, creeper, ELK_HUB, BRAIN_DESIGN, false);
+    view.voiced = false;
+    this.walkers.push({ enemy: creeper, view, stride: 0, anchor: creeper.x });
+    const at = perspective.toScreen({ x: STATUE_LOOKS.creeperX, y: STATUE_LOOKS.creeperLane + 0.95 });
+    this.add
+      .text(at.x, at.y, 'Creeper, para comparar', { ...LABEL_STYLE, fontSize: '18px', resolution: this.quality.renderScale })
+      .setOrigin(0.5, 0)
+      .setDepth(DEPTH.floatText);
   }
 
   /** Las tres propuestas de Morris (MR-08), una por carril, y Creeper al lado para comparar. */
@@ -306,6 +383,18 @@ export class BossLooksScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     this.ambience?.update(delta);
+    // Las de Michelangelo despiertan y se vuelven a dormir a la vez cada poco, para comparar las grietas.
+    this.statueMs += delta;
+    if (this.statueMs >= STATUE_LOOKS.toggleEveryMs) {
+      this.statueMs -= STATUE_LOOKS.toggleEveryMs;
+      for (const walker of this.walkers) {
+        const statue = walker.enemy.statue;
+        if (!statue || !(walker.view instanceof MichelangeloView)) continue;
+        walker.enemy = { ...walker.enemy, statue: { ...statue, awake: !statue.awake } };
+        if (statue.awake) walker.view.sleep();
+        else walker.view.woke();
+      }
+    }
     // Las de Morris sueltan un gusano cada poco, por turnos.
     this.broodMs += delta;
     if (this.broodMs >= MORRIS_LOOKS.broodEveryMs) {
@@ -509,6 +598,31 @@ export class BossMovesScene extends Phaser.Scene {
           view.retreat();
         }
         break;
+      case 'leap':
+        // Salta al carril de al lado sin cambiar de columna (en la partida, una columna mas cerca de la salida, MI-07).
+        if (view instanceof MichelangeloView && enemy.statue && !enemy.statue.awake) {
+          const to = enemy.lane === STAGE.lane ? STAGE.lane - 1 : STAGE.lane;
+          this.enemy = { ...enemy, lane: to };
+          view.leap({ lane: enemy.lane, col: Math.floor(enemy.x) });
+          this.time.delayedCall(STATUE_LOOK.leap.ms, () => this.cameras.main.shake(260, 0.006));
+        }
+        break;
+      case 'refill':
+        if (view instanceof MichelangeloView && enemy.statue && !enemy.statue.awake) view.refilled();
+        break;
+      case 'wake':
+        if (view instanceof MichelangeloView && enemy.statue) {
+          const awake = !enemy.statue.awake;
+          this.enemy = { ...enemy, statue: { ...enemy.statue, awake }, hp: awake ? enemyMaxHp('michelangelo') : statueSleepHp() };
+          if (awake) {
+            view.woke();
+            this.cameras.main.shake(420, 0.007);
+          } else {
+            this.walking = false;
+            view.sleep();
+          }
+        }
+        break;
       case 'overload':
         if (view instanceof MorrisView) {
           this.overload = !this.overload;
@@ -523,6 +637,10 @@ export class BossMovesScene extends Phaser.Scene {
         if (view instanceof CreeperView) view.taunt(text().cover.creeperLines[Math.floor(Math.random() * text().cover.creeperLines.length)]);
         if (view instanceof BrainView) {
           const lines = [text().brain.entrance, ...text().brain.concealed, ...text().brain.bite, text().brain.escape];
+          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
+        }
+        if (view instanceof MichelangeloView) {
+          const lines = [text().michelangelo.crush, text().michelangelo.wake, text().michelangelo.escape, text().michelangelo.cheer];
           view.taunt(lines[Math.floor(Math.random() * lines.length)]);
         }
         break;
@@ -554,7 +672,9 @@ export class BossMovesScene extends Phaser.Scene {
     const enemy = this.enemy;
     if (!enemy || !this.view) return;
     let next: Enemy = enemy;
-    if (this.walking && !enemy.jump && !isRetreating(enemy) && next.recital?.poemMs == null) this.stride += (ENEMIES[enemy.kind].speed * enemy.haste * delta) / 1000;
+    // La estatua dormida (T-056) no anda.
+    const still = enemy.statue !== null && !enemy.statue.awake;
+    if (this.walking && !still && !enemy.jump && !isRetreating(enemy) && next.recital?.poemMs == null) this.stride += (ENEMIES[enemy.kind].speed * enemy.haste * delta) / 1000;
     // Mordisco: se echa atras mientras carga (`attackMs`) y se lanza al acabar.
     if (this.biteMs !== null) {
       this.biteMs -= delta;
@@ -673,6 +793,8 @@ export class BossMovesScene extends Phaser.Scene {
     this.stride = 0;
     this.overload = false;
     this.view = bossView(this, this.fx, this.enemy, this.hub, this.design, emerge, delayMs, this.morrisDesign);
+    // La estatua (T-056) no sale por el agujero: cae del cielo en su casilla, como en la ronda 1.
+    if (emerge && this.view instanceof MichelangeloView) this.view.appear();
   }
 
   /** El jefe de la galeria en `x`: Brain, descubierto y quieto hasta que se le pida saltar. */

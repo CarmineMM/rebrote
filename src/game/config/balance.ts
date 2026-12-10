@@ -210,6 +210,12 @@ export const HOP = {
 const LURKER_HP = 0.75;
 
 /**
+ * Vida de base de Morris (T-051, Carmine, 28 nov 2026: un 20 % mas que en T-042, 15 000). Aparte porque Michelangelo despierto
+ * lleva una parte de ella (T-056, MI-05).
+ */
+const MORRIS_HP = 18000;
+
+/**
  * Sigilo de las tropas del brote 3 (T-038; LK-02 a LK-04 cerradas por Carmine el 22 nov 2026 con la recomendacion). Llegan
  * ocultas: las disparadoras no les apuntan, pero una bala que ya va por el carril les da (LK-04) y las minas estallan igual.
  * Se descubren a `revealRadius` casillas (de centro a centro) de lo primero sembrado que tienen delante en su carril y,
@@ -428,7 +434,7 @@ export const ENEMIES = {
   morris: {
     reward: 0,
     /** T-051 (Carmine, 28 nov 2026): un 20 % mas que en T-042 (15 000); 19 800 con la fuerza de todos. PROVISIONAL (docs/specs/07-brote-4-morris.md). */
-    hp: 18000,
+    hp: MORRIS_HP,
     /** Casillas por segundo: algo menos que Elk Cloner (0,15). Con lo que muerde, a la mitad (MR-06). PROVISIONAL. */
     speed: 0.13,
     attack: 'bite',
@@ -439,6 +445,62 @@ export const ENEMIES = {
     reach: 0.85,
     halfLength: 0.7,
   },
+  /**
+   * Michelangelo, el Paciente (T-056), jefe del brote 5. Duerme en el tablero desde la ronda 1, convertido en estatua
+   * (`MICHELANGELO`): lo resiste todo y, en cada cambio de ronda, salta una casilla hacia la salida aplastando lo que hay. Estos
+   * numeros son los de despierto, al final de la ultima ronda: camina recto hacia la salida y muerde al paso lo que toca, sin
+   * pararse, como Morris (MI-09 y MI-10). No tiene nivel: de `ENEMY_POWER` solo le toca la fuerza de todos. Si cruza el
+   * jardin, se pierde la partida; al caer se gana: no da moneda.
+   */
+  michelangelo: {
+    reward: 0,
+    /** MI-05 (a): el 60 % de la vida entera de Morris (18 000): 10 800; 11 880 con la fuerza de todos. */
+    hp: MORRIS_HP * 0.6,
+    /**
+     * Casillas por segundo, despierto: despacio, menos de la mitad que Morris (0,13). Solo le alcanzan las disparadoras de las
+     * dos casillas de delante de su carril: con 0,1 cruzaba en 38 s y ni dos de 3 canones, de nivel 5, de fuego y de hielo, le
+     * ganaban; con 0,06 (y su mordisco), esas dos lo tumban en un minuto, y unas normales no. PROVISIONAL
+     * (docs/specs/08-brote-5-michelangelo.md).
+     */
+    speed: 0.06,
+    attack: 'bite',
+    /** Al paso (MI-10): 88 con la fuerza de todos. PROVISIONAL. */
+    biteDamage: 80,
+    biteIntervalMs: 1200, // PROVISIONAL
+    firstBiteMs: 600,
+    reach: 0.8,
+    /** Cabe en su casilla: dormido, su hocico queda dentro de ella. */
+    halfLength: 0.45,
+  },
+} as const;
+
+/**
+ * Lo propio de Michelangelo, el Paciente (T-056; MI-01 a MI-14 cerradas por Carmine el 10 dic 2026 con la recomendacion, y
+ * MI-11 con sus niveles), jefe del brote 5. El de verdad dormia todo el ano en los disquetes y despertaba cada 6 de marzo.
+ * - Aparece al empezar el ataque de la ronda 1 en `startColumn` (contando desde 0 en la salida: la 7 contando desde 1) y en un
+ *   carril al azar, y se duerme: una estatua (MI-01).
+ * - Dormido lo resiste todo: las balas le quitan vida, pero al vaciarse la recupera entera y crece `sleep.growthPerPlant` por
+ *   cada disparadora sembrada en ese momento, y suelta `sleep.reward` monedas, como un enemigo al caer (MI-03). Las balas chocan
+ *   con el (MI-04) y las minas no lo detectan (MI-13).
+ * - Al empezar el ataque de cada ronda salta: una columna hacia la salida y al carril de arriba o de abajo, al azar (MI-07),
+ *   y aplasta lo que haya en la casilla, sin devolver nada (MI-08). La casilla se marca al empezar la preparacion (MI-06).
+ * - En la ronda del combate despierta, cuando su guion lo dice, con la vida de `ENEMIES.michelangelo`, y camina recto hacia la
+ *   salida mordiendo al paso (MI-09 y MI-10): mientras muerde avanza a `chewPace` de su paso.
+ * PROVISIONAL: se ajusta con `npm run sim` (docs/specs/08-brote-5-michelangelo.md).
+ */
+export const MICHELANGELO = {
+  /** MI-01: columna en la que aparece en la ronda 1, desde 0 en la salida. Con 5 rondas, la ultima empieza en la 2 (MI-02). */
+  startColumn: 6,
+  sleep: {
+    /** MI-03: vida de la estatua al aparecer, sin la fuerza de todos (4400 con ella). */
+    hp: 4000,
+    /** MI-03: al vaciarse vuelve llena con esto mas por cada disparadora sembrada en ese momento (sobre la que tenia). */
+    growthPerPlant: 0.08,
+    /** MI-03: moneda que suelta cada vez que se vacia, como un acorazado al caer. PROVISIONAL. */
+    reward: 25,
+  },
+  /** MI-10: despierto, lo que avanza respecto a su paso mientras muerde algo (como Morris, `MORRIS.chewPace`). */
+  chewPace: 0.5,
 } as const;
 
 /**
@@ -600,6 +662,14 @@ export const ENEMY_LEVELS = {
      * hace que el final del brote 2 sea mas duro que el del brote 1.
      */
     high: { 5: 12, 6: 18, 7: 25, 8: 25, 9: 20 },
+    /**
+     * Brote 5 (T-056, MI-11, Carmine, 10 dic 2026): ninguna tropa baja del nivel 4 y, de ahi, sube ronda a ronda. Ronda 1, del 4
+     * al 6, mas probable cuanto mas bajo; ronda 2, del 4 al 7; ronda 3, del 4 al 8. Las rondas 4 y 5 usan `high` (del 5 al 9),
+     * y la escolta, el 10.
+     */
+    from4to6: { 4: 45, 5: 33, 6: 22 },
+    from4to7: { 4: 24, 5: 30, 6: 28, 7: 18 },
+    from4to8: { 4: 12, 5: 20, 6: 26, 7: 24, 8: 18 },
   },
 } as const;
 
@@ -1576,62 +1646,121 @@ const MORRIS_ROUNDS: readonly RoundScript[] = [
 ];
 
 /**
- * Las rondas del brote 5, el de Michelangelo (T-053), en preparacion: un guion PROVISIONAL de 3 rondas para probar sus tropas
- * y el tope de nivel 10, hasta que T-056 escriba las de verdad con la estatua (`docs/specs/08-brote-5-michelangelo.md`). No
- * trae tropas nuevas (B5-01): vuelven las de los virus de arranque, la familia de Michelangelo (Elk Cloner y Brain), con su
- * nombre y el color de Michelangelo (`recruits`). Los gusanos no: Michelangelo no es un gusano. No desbloquea nada, y el
- * tope de nivel de las disparadoras sigue en 5 (Carmine, 9 dic 2026: hasta que diga el nuevo maximo). Los niveles de las
- * tropas son las tablas de siempre, hasta el 9: el de verdad lo decide Carmine en T-056 (MI-11).
+ * Las rondas del brote 5, el de Michelangelo (T-056; hasta entonces, un guion provisional de 3 rondas de T-053): 5, pocas y
+ * largas (MI-02), las justas para que la estatua, que aparece en la columna 6 al empezar el ataque de la ronda 1 y salta una
+ * columna en cada cambio de ronda, empiece la ultima en la 2, con tres casillas por delante hasta la salida. No trae tropas
+ * nuevas (B5-01): vuelven las de los virus de arranque, la familia de Michelangelo (Elk Cloner y Brain), con su nombre y el
+ * color de Michelangelo (`recruits`). Los gusanos no: Michelangelo no es un gusano. No desbloquea nada, y el tope de nivel de
+ * las disparadoras sigue en 5 (Carmine, 9 dic 2026: hasta que diga el nuevo maximo). Sus tropas no bajan del nivel 4 y suben
+ * ronda a ronda (MI-11: `from4to6`, `from4to7`, `from4to8` y `high`); la escolta, el 10. En la 4 se prepara (Boxer cuenta quien
+ * fue el de verdad) y en la 5, al final, despierta con su escolta. PROVISIONAL: ajustado con `npm run sim`.
  */
 const MICHELANGELO_ROUNDS: readonly RoundScript[] = [
   {
-    // Los tres Copycat, que dejan su copia.
+    // Los tres Copycat, que dejan su copia. La estatua aparece al empezar el ataque. Pocos a la vez: ya llegan del nivel 4.
     unlocks: [],
     quiet: true,
-    levels: ENEMY_LEVELS.tables.mid,
+    levels: ENEMY_LEVELS.tables.from4to6,
     groups: [
-      { atMs: 3_000, kind: 'copycat', lanes: [1, 2, 3] },
-      { atMs: 8_000, kind: 'copycat', lanes: ALL },
-      { atMs: 13_000, kind: 'copycatSpitter', lanes: [1, 3] },
-      { atMs: 18_000, kind: 'copycatArmored', lanes: [0, 4] },
-      { atMs: 24_000, kind: 'copycat', lanes: ALL },
-      { atMs: 30_000, kind: 'copycatSpitter', lanes: [0, 2, 4] },
-      { atMs: 36_000, kind: 'copycatArmored', lanes: [1, 2, 3] },
-      { atMs: 42_000, kind: 'copycat', lanes: ALL },
-      { atMs: 44_000, kind: 'copycat', lanes: ALL },
+      { atMs: 4_000, kind: 'copycat', lanes: [2] },
+      { atMs: 11_000, kind: 'copycat', lanes: [1] },
+      { atMs: 16_000, kind: 'copycat', lanes: [3] },
+      { atMs: 22_000, kind: 'copycat', lanes: [0, 4] },
+      { atMs: 29_000, kind: 'copycatSpitter', lanes: [2] },
+      { atMs: 35_000, kind: 'copycat', lanes: [1, 3] },
+      { atMs: 42_000, kind: 'copycatArmored', lanes: [2] },
+      { atMs: 48_000, kind: 'copycat', lanes: [0, 4] },
+      { atMs: 54_000, kind: 'copycatSpitter', lanes: [1, 3] },
+      { atMs: 61_000, kind: 'copycat', lanes: [0, 2, 4] },
+      { atMs: 68_000, kind: 'copycatArmored', lanes: [1, 3] },
+      { atMs: 75_000, kind: 'copycat', lanes: ALL },
     ],
   },
   {
     // El Minstrel y los tres Lurker, ocultos.
     unlocks: [],
-    levels: ENEMY_LEVELS.tables.late,
+    levels: ENEMY_LEVELS.tables.from4to7,
     groups: [
-      { atMs: 3_000, kind: 'lurker', lanes: ALL },
-      { atMs: 8_000, kind: 'minstrel', lanes: [2] },
-      { atMs: 13_000, kind: 'lurkerSpitter', lanes: [0, 4] },
-      { atMs: 18_000, kind: 'lurkerArmored', lanes: [1, 3] },
-      { atMs: 24_000, kind: 'copycat', lanes: ALL },
-      { atMs: 28_000, kind: 'minstrel', lanes: [0, 4] },
-      { atMs: 34_000, kind: 'lurker', lanes: ALL },
-      { atMs: 40_000, kind: 'lurkerSpitter', lanes: [1, 2, 3] },
-      { atMs: 46_000, kind: 'lurkerArmored', lanes: [0, 2, 4] },
+      { atMs: 4_000, kind: 'lurker', lanes: [2] },
+      { atMs: 10_000, kind: 'copycat', lanes: [1, 3] },
+      { atMs: 16_000, kind: 'minstrel', lanes: [2] },
+      { atMs: 22_000, kind: 'lurker', lanes: [0, 4] },
+      { atMs: 28_000, kind: 'lurkerSpitter', lanes: [1] },
+      { atMs: 34_000, kind: 'copycat', lanes: [0, 2, 4] },
+      { atMs: 40_000, kind: 'lurkerArmored', lanes: [3] },
+      { atMs: 46_000, kind: 'lurker', lanes: [1, 3] },
+      { atMs: 52_000, kind: 'minstrel', lanes: [0, 4] },
+      { atMs: 58_000, kind: 'lurkerSpitter', lanes: [2] },
+      { atMs: 64_000, kind: 'copycat', lanes: ALL },
+      { atMs: 71_000, kind: 'lurkerArmored', lanes: [1, 3] },
+      { atMs: 78_000, kind: 'lurker', lanes: [0, 2, 4] },
     ],
   },
   {
-    // El Skipper y todos juntos.
+    // El Skipper, con todo lo demas.
+    unlocks: [],
+    levels: ENEMY_LEVELS.tables.from4to8,
+    groups: [
+      { atMs: 4_000, kind: 'copycat', lanes: [1, 2, 3] },
+      { atMs: 10_000, kind: 'skipper', lanes: [2] },
+      { atMs: 16_000, kind: 'lurker', lanes: [0, 4] },
+      { atMs: 22_000, kind: 'copycatSpitter', lanes: [1, 3] },
+      { atMs: 28_000, kind: 'skipper', lanes: [0] },
+      { atMs: 33_000, kind: 'lurkerArmored', lanes: [2] },
+      { atMs: 39_000, kind: 'copycat', lanes: ALL },
+      { atMs: 45_000, kind: 'skipper', lanes: [4] },
+      { atMs: 50_000, kind: 'minstrel', lanes: [1, 3] },
+      { atMs: 56_000, kind: 'lurker', lanes: [0, 2, 4] },
+      { atMs: 62_000, kind: 'copycatArmored', lanes: [1, 3] },
+      { atMs: 68_000, kind: 'skipper', lanes: [1, 3] },
+      { atMs: 74_000, kind: 'lurkerSpitter', lanes: [0, 4] },
+      { atMs: 80_000, kind: 'copycat', lanes: ALL },
+    ],
+  },
+  {
+    // Michelangelo se prepara: todo mezclado. Boxer cuenta quien fue el de verdad (`bossPreparing`; la estatua ya esta en el
+    // tablero, asi que no hay nadie preparandose a la derecha).
+    unlocks: [],
+    bossPreparing: true,
+    levels: ENEMY_LEVELS.tables.high,
+    groups: [
+      { atMs: 4_000, kind: 'copycat', lanes: [1, 2, 3] },
+      { atMs: 10_000, kind: 'lurker', lanes: [0, 4] },
+      { atMs: 16_000, kind: 'skipper', lanes: [2] },
+      { atMs: 22_000, kind: 'copycatArmored', lanes: [1, 3] },
+      { atMs: 28_000, kind: 'minstrel', lanes: [0, 4] },
+      { atMs: 34_000, kind: 'lurkerSpitter', lanes: [2] },
+      { atMs: 40_000, kind: 'copycat', lanes: ALL },
+      { atMs: 46_000, kind: 'skipper', lanes: [0, 4] },
+      { atMs: 52_000, kind: 'lurkerArmored', lanes: [1, 3] },
+      { atMs: 58_000, kind: 'copycatSpitter', lanes: [0, 2, 4] },
+      { atMs: 64_000, kind: 'lurker', lanes: [1, 2, 3] },
+      { atMs: 70_000, kind: 'skipper', lanes: [1, 3] },
+      { atMs: 76_000, kind: 'copycatArmored', lanes: [0, 4] },
+      { atMs: 82_000, kind: 'copycat', lanes: ALL },
+    ],
+  },
+  {
+    // El combate: tropas y, al final, despierta con su escolta (MI-11: de nivel 10). Su carril en el guion no cuenta: despierta
+    // donde esta.
     unlocks: [],
     levels: ENEMY_LEVELS.tables.high,
     groups: [
-      { atMs: 3_000, kind: 'skipper', lanes: [1, 3] },
-      { atMs: 8_000, kind: 'copycat', lanes: ALL },
-      { atMs: 13_000, kind: 'lurker', lanes: [0, 2, 4] },
-      { atMs: 18_000, kind: 'skipper', lanes: [0, 4] },
-      { atMs: 22_000, kind: 'minstrel', lanes: [1, 3] },
-      { atMs: 28_000, kind: 'copycatArmored', lanes: ALL },
-      { atMs: 34_000, kind: 'lurkerSpitter', lanes: [1, 3] },
-      { atMs: 40_000, kind: 'copycatSpitter', lanes: [0, 2, 4] },
-      { atMs: 46_000, kind: 'lurkerArmored', lanes: ALL },
-      { atMs: 52_000, kind: 'skipper', lanes: ALL },
+      { atMs: 4_000, kind: 'copycat', lanes: [1, 2, 3] },
+      { atMs: 10_000, kind: 'lurker', lanes: [0, 4] },
+      { atMs: 16_000, kind: 'skipper', lanes: [2] },
+      { atMs: 22_000, kind: 'copycatArmored', lanes: [1, 3] },
+      { atMs: 28_000, kind: 'minstrel', lanes: [0, 4] },
+      { atMs: 34_000, kind: 'lurkerSpitter', lanes: [1, 2, 3] },
+      { atMs: 40_000, kind: 'copycat', lanes: ALL },
+      // Su escolta, con su grito: un Lurker acorazado de nivel 10 en los carriles 0, 2 y 4, y dos Minstrel de nivel 10.
+      { atMs: 50_000, kind: 'lurkerArmored', lanes: [0, 2, 4], level: 10, shout: 'escort' },
+      { atMs: 52_000, kind: 'minstrel', lanes: [1, 3], level: 10 },
+      { atMs: 54_000, kind: 'michelangelo', lanes: [2] },
+      // Refuerzos, por si tarda: dejan de salir en cuanto cae.
+      { atMs: 75_000, kind: 'copycat', lanes: ALL },
+      { atMs: 95_000, kind: 'lurker', lanes: ALL },
+      { atMs: 115_000, kind: 'skipper', lanes: ALL },
     ],
   },
 ];
@@ -1693,9 +1822,9 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
   },
   {
     id: 'michelangelo',
-    // T-053: en preparacion (`boss: null`) hasta que T-056 traiga a Michelangelo, el Paciente.
-    boss: null,
-    // B5-03 (9 dic 2026): como el brote 4. Con el tope en 10, gastar en niveles ya compite con sembrar. PROVISIONAL.
+    // T-056: Michelangelo, el Paciente. Desde T-053 el brote estaba en preparacion (`boss: null`).
+    boss: 'michelangelo',
+    // B5-03 (9 dic 2026): como el brote 4. PROVISIONAL.
     startingBalance: 600,
     rounds: MICHELANGELO_ROUNDS,
     // No trae nada nuevo: si algo lo presentara, seria Patty, como en los brotes 2 a 4.

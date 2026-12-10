@@ -76,6 +76,14 @@ export type SfxId =
   | 'morrisBurrow'
   | 'morrisSurface'
   | 'morrisHeal'
+  // Michelangelo (T-056): su voz en el bocadillo; la estatua que agrieta la casilla a la que saltara, la que cae en ella, la
+  // que se vacia y vuelve llena, la que despierta, y su derrota
+  | 'michelangeloTalk'
+  | 'statueMark'
+  | 'statueLand'
+  | 'statueRefill'
+  | 'statueWake'
+  | 'michelangeloDefeated'
   // Poderes (T-021): recolocar; la granada que se lanza, cae y explota; el muro de hielo que brota, lo que le da, el bloque
   // que se rompe y el que se derrite
   | 'relocate'
@@ -223,6 +231,15 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   morrisBurrow: world(0.7, 1, 0, 0.4),
   morrisSurface: world(0.75, 1, 0, 0.4),
   morrisHeal: world(0.6, 1, 0, 0.4),
+  // Michelangelo (T-056): la estatua salta una vez por ronda (la marca al empezar la preparacion y el golpe al empezar el
+  // ataque) y despierta una vez por brote: una sola voz cada uno, con poca variacion para que suene a ella. Se vacia mas a
+  // menudo al principio: su destello va algo mas bajo y no se repite seguido.
+  michelangeloTalk: world(0.45, 1, 300, 0.5, 1, 0),
+  statueMark: world(0.55, 1, 0, 0.4),
+  statueLand: world(0.9, 1, 0, 0.3),
+  statueRefill: world(0.55, 1, 400, 0.5, 1, 0),
+  statueWake: world(0.9, 1, 0, 0),
+  michelangeloDefeated: world(0.9, 1, 0, 0),
   relocate: world(0.75, 1, 0, 0.5),
   grenadeThrow: world(0.6, 1, 0, 0.8),
   grenadeLand: world(0.6, 1, 0, 0.5),

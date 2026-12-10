@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: { michelangelo: 'Michelangelo' },
+    comingBoss: {},
   },
 
   title: {
@@ -316,15 +316,17 @@ export const en: Dictionary = {
         'Morris is here! Nothing stops it and it keeps shedding worms: knock its worms down so your shots reach it',
       ],
       michelangelo: [
-        'The Copycats are back, recruited by Michelangelo, and made of marble: they leave a copy when they fall',
-        'The Minstrel and the hidden Lurkers are back: shields for some, mines and ice for others',
-        'The Skipper is back, with all the rest: a gate in every lane',
+        "A sleeping statue in the middle of the field: every round it jumps one tile and crushes whatever's there. Watch where the ground cracks!",
+        'The Minstrel and the hidden Lurkers are back. The statue blocks its lane: whatever comes behind it is safe from your shots',
+        'The Skipper is back: a gate in every lane, in front of the statue too',
+        'Michelangelo is getting ready! It wakes up at the end of next round: prepare the lane where it lands',
+        'Michelangelo wakes up! It walks to the exit biting as it goes: fire and ice in front of it',
       ],
     },
   },
 
   boss: {
-    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!' },
+    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!' },
     phase1: 'Phase 1',
     phase2: 'Phase 2: angry!',
     health: (name) => `${name}'s health`,
@@ -338,6 +340,8 @@ export const en: Dictionary = {
     retreating: 'Sorry! · backing off',
     burrowed: 'Underground',
     rushing: (percent) => `In a hurry! · +${percent}`,
+    asleep: 'Asleep · recovers',
+    awake: 'Awake!',
   },
 
   level: {
@@ -523,7 +527,7 @@ export const en: Dictionary = {
         card: "Morris (1988) was the internet's first big worm. A student wrote it just to measure how big the network was. But it had a bug: it kept copying itself onto machines that were already infected, over and over, until they ran out of resources. It knocked thousands of computers offline.",
       },
       michelangelo: {
-        line: "Michelangelo's coming! In 1992 it slept all year long on floppy disks… and woke up every March 6.",
+        line: 'Michelangelo is about to wake up! In 1992 it slept all year long on floppy disks… and woke up every March 6.',
         card: 'Michelangelo (1992) was a boot sector virus, from the same family as Brain: it traveled on floppy disks and spent the whole year asleep, doing nothing. Every March 6, the birthday of the painter and sculptor, it woke up when the computer booted and wiped the start of the hard drive. Before the date it was all over the news: people talked about millions of infected computers, which turned out to be far fewer.',
       },
     },
@@ -578,14 +582,23 @@ export const en: Dictionary = {
 
   defeat: {
     title: 'They got through!',
-    bossTitle: { creeper: 'Creeper got away!', elkCloner: 'Elk Cloner crossed the garden!', brain: 'Brain crossed the garden!', morris: 'Morris crossed the garden!' },
-    text: (crossed, round, total, outbreak) =>
-      `${crossed === 1 ? `1 ${outbreak === 'brain' ? 'bug' : 'worm'}` : `${crossed} ${outbreak === 'brain' ? 'bugs' : 'worms'}`} crossed the garden${round === null ? '' : ` in round ${round} of ${total}`}.`,
+    bossTitle: {
+      creeper: 'Creeper got away!',
+      elkCloner: 'Elk Cloner crossed the garden!',
+      brain: 'Brain crossed the garden!',
+      morris: 'Morris crossed the garden!',
+      michelangelo: 'Michelangelo crossed the garden!',
+    },
+    text: (crossed, round, total, outbreak) => {
+      const [one, many] = outbreak === 'brain' ? ['bug', 'bugs'] : outbreak === 'michelangelo' ? ['troop', 'troops'] : ['worm', 'worms'];
+      return `${crossed === 1 ? `1 ${one}` : `${crossed} ${many}`} crossed the garden${round === null ? '' : ` in round ${round} of ${total}`}.`;
+    },
     bossText: {
       creeper: 'It jumped lanes and crossed the garden in the final battle.',
       elkCloner: 'It recited to the very end and crossed the garden in the final battle.',
       brain: 'It hopped over everything, hidden, and crossed the garden in the final battle.',
       morris: 'It buried you in worms and crossed the garden in the final battle.',
+      michelangelo: 'It woke up and crossed the garden, biting as it went.',
     },
     hint: 'Each shooter only guards its own lane: cover all five.',
     bossHint: {
@@ -593,19 +606,27 @@ export const en: Dictionary = {
       elkCloner: 'Only a shield stops its verses and its poem: put one in front of your shooters in every lane.',
       brain: 'Only a shield stops it: put one in its lane and replace it when it falls. A mine next to it gives it away too.',
       morris: 'Its worms soak up your shots: blow up the crowds with fire mines or the grenade and your shots will reach it.',
+      michelangelo: 'Once awake, only the plants in front of it in its lane can hit it: watch where it lands in the last round and put fire and ice there.',
     },
     again: 'Play again',
     menu: 'Main menu',
   },
 
   victory: {
-    title: { creeper: 'You caught Creeper!', elkCloner: 'You silenced Elk Cloner!', brain: 'You formatted Brain!', morris: 'You patched Morris!' },
+    title: {
+      creeper: 'You caught Creeper!',
+      elkCloner: 'You silenced Elk Cloner!',
+      brain: 'You formatted Brain!',
+      morris: 'You patched Morris!',
+      michelangelo: 'You crumbled Michelangelo!',
+    },
     text: (rounds) => `You beat all ${rounds} rounds and the garden is safe.`,
     hint: {
       creeper: 'Creeper (1971) was the first computer worm: it hopped from machine to machine.',
       elkCloner: 'Elk Cloner (1982) traveled on Apple II floppy disks and showed a poem every 50th boot.',
       brain: 'Brain (1986) was the first PC virus: it hid in the boot sector of floppy disks.',
       morris: 'Morris (1988) was the first big internet worm: it copied itself again and again until the machines ran out of resources.',
+      michelangelo: 'Michelangelo (1992) slept all year long on floppy disks and woke up every March 6 to wipe the hard drive.',
     },
     again: 'Play again',
     greenhouse: 'To the greenhouse',
@@ -681,7 +702,8 @@ export const en: Dictionary = {
     roundCleared: (round) => `Round ${round} cleared!`,
     seedsEarned: (amount, count) => `+${count === 1 ? '1 seed' : `${amount} seeds`}`,
     openingBonus: (amount) => `Opening bonus! +${amount}`,
-    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!' },
+    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!' },
+    statueWoke: 'Michelangelo wakes up!',
     overload: 'Overload!',
     poem: 'The whole poem!',
     gardenSafe: 'Garden saved!',
@@ -757,6 +779,14 @@ export const en: Dictionary = {
     shouts: { escort: 'Sorry about the escort! Armored worms, forward!' },
   },
 
+  michelangelo: {
+    crush: 'If it never boots, it never existed.',
+    wake: "It's March 6! Time to wake up.",
+    escape: 'Happy birthday, Michelangelo.',
+    cheer: 'Disk wiped. Back to sleep.',
+    shouts: { escort: 'Armored ones, rise! Minstrels, sing!' },
+  },
+
   info: {
     close: 'Close the info card',
     closeTitle: 'Close (Esc)',
@@ -813,6 +843,12 @@ export const en: Dictionary = {
       chew: 'When it bites',
       chewValue: 'Keeps going at half speed',
       chewNote: 'nothing stops it',
+      statue: 'Asleep',
+      statueValue: 'Shrugs everything off',
+      statueNote: (growth, coins) => `when emptied it comes back full, ${growth} more for each shooter, and drops ${coins} coins`,
+      statueJump: 'Every round',
+      statueJumpValue: 'Jumps one tile',
+      statueJumpNote: 'to the lane above or below, crushing whatever is there',
       retreat: 'When hurt',
       retreatValue: (percent) => `At ${percent}, it retreats`,
       retreatNote: (cells, heal, percent) => `backs off up to ${cells} tiles, switches lanes underground and comes back with ${heal} more health and ${percent} faster`,
@@ -856,6 +892,8 @@ export const en: Dictionary = {
       revealed: 'Spotted',
       airborne: 'In the air: shots miss it',
       crouching: 'About to hop!',
+      asleep: "Asleep: it can't be beaten",
+      awake: 'Awake!',
       retreating: 'Retreating!',
       buried: 'Underground: shots miss it',
       recruited: (boss: string) => `Recruited by ${boss}`,
@@ -910,6 +948,7 @@ export const en: Dictionary = {
         skipper: 'Skipper',
         brain: 'Brain',
         morris: 'Morris',
+        michelangelo: 'Michelangelo',
       },
       cloneNames: { copycat: 'Copycat copy', copycatArmored: 'Armored copy', copycatSpitter: 'Spitter copy' },
       subtitle: {
@@ -931,6 +970,7 @@ export const en: Dictionary = {
         mastermind: (outbreak) => `The Mastermind · outbreak ${outbreak} boss`,
         mastermindEnraged: (outbreak) => `The Mastermind · outbreak ${outbreak} boss · phase 2`,
         unstoppable: (outbreak) => `The Unstoppable · outbreak ${outbreak} boss`,
+        patient: (outbreak) => `The Patient · outbreak ${outbreak} boss`,
       },
       about: {
         worm: 'Crawls along its lane and bites the first thing it finds until it is destroyed.',
@@ -957,6 +997,10 @@ export const en: Dictionary = {
           `Moves hidden, hopping ${cells} tiles at a time over plants and mines, and plants don't aim at it. Only a shield stops it: it lands in front, shows itself and bites it. A mine or the grenade going off next to it also gives it away for a while. If it crosses the garden, you lose the game.`,
         morris:
           'Nothing stops it: it bites whatever it touches and keeps going at half speed. It sheds worms down all five lanes, faster and faster, and its worms soak up the shots meant for it. When badly hurt it apologizes, backs off, switches lanes underground and comes back healed and in a hurry. If it crosses the garden, you lose the game.',
+        michelangelo: (asleep) =>
+          asleep
+            ? "A sleeping statue: it doesn't move or attack, but it blocks its lane to your shots and mines can't see it. At the start of every round it jumps one tile toward the exit, to the lane above or below, and crushes whatever is there: the ground cracks where it will land. It wakes up at the end of the last round."
+            : "Awake: it walks straight to the exit and bites whatever it touches without stopping. It no longer recovers. Only the plants in front of it in its lane can hit it. If it crosses the garden, you lose the game.",
       },
     },
   },
