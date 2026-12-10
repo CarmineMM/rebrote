@@ -1,4 +1,4 @@
-import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, ENEMY_LEVELS, ENEMY_POWER, FIRE, HOP, ICE, MINE, MORRIS, OVERLOAD, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
+import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, ENEMY_LEVELS, ENEMY_POWER, FIRE, HOP, ICE, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
 import type { BoardPoint, Cell } from './board';
 import type { MatchState, Mine, Sown } from './match';
 import { damageMultiplier, fireRateMultiplier, plantMaxHp, type MineElement, type Shooter } from './plants';
@@ -14,12 +14,12 @@ import { troopVariant } from './variants';
 export type EnemyKind = keyof typeof ENEMIES;
 
 /**
- * Jefes (T-008, T-026, T-039 y T-042): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el jardin se pierde
- * la partida y, al caer, caen con ellos todos los demas, sin copias, y sus versos en vuelo se deshacen.
+ * Jefes (T-008, T-026, T-039, T-042 y T-056): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el jardin se
+ * pierde la partida y, al caer, caen con ellos todos los demas, sin copias, y sus versos en vuelo se deshacen.
  */
-export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris';
+export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo';
 
-export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris'];
+export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo'];
 
 /** ¿Es el jefe de un brote? */
 export function isBoss(kind: EnemyKind): kind is BossKind {
@@ -103,6 +103,19 @@ export interface Recital {
   readonly poemMs: number | null;
 }
 
+/**
+ * La estatua de Michelangelo (T-056, `MICHELANGELO`): dormida desde que aparece en la ronda 1 hasta que su guion la despierta en
+ * la ronda del combate. Dormida no anda ni ataca, las minas no la detectan y, al vaciarse, recupera la vida entera y crece
+ * (`maxHp`, MI-03). Despierta, es un jefe mas: su vida entera es la de `ENEMIES.michelangelo` y ya no se recupera.
+ */
+export interface Statue {
+  readonly awake: boolean;
+  /** Su vida entera ahora: dormida, la que tenia al aparecer, mas lo que crecio cada vez que se vacio; despierta, la suya. */
+  readonly maxHp: number;
+  /** Las veces que se vacio dormida. */
+  readonly refills: number;
+}
+
 export interface Enemy {
   readonly id: number;
   readonly kind: EnemyKind;
@@ -156,6 +169,8 @@ export interface Enemy {
   readonly variant: OutbreakId | null;
   /** Retirada de Morris (T-051): null hasta que empieza, y en los demas. */
   readonly retreat: Retreat | null;
+  /** La estatua de Michelangelo (T-056): dormida o despierta. Null en los demas. */
+  readonly statue: Statue | null;
 }
 
 /** Lo que deja una bala infundida al impactar, ademas de su dano: la de fuego quema y la de hielo frena. */
@@ -301,7 +316,12 @@ export type CombatEvent =
   /** Morris acabo de retroceder y se mete bajo tierra: sale en `toLane` (ya en el estado). */
   | { readonly type: 'burrowed'; readonly enemyId: number; readonly fromLane: number; readonly toLane: number }
   /** Morris sale de la tierra en `lane`, con prisa y con `healed` de vida mas (RT-06): la retirada esta hecha. */
-  | { readonly type: 'surfaced'; readonly enemyId: number; readonly lane: number; readonly healed: number };
+  | { readonly type: 'surfaced'; readonly enemyId: number; readonly lane: number; readonly healed: number }
+  /**
+   * La estatua dormida de Michelangelo (T-056, MI-03) se vacio: ya tiene la vida entera otra vez, `maxHp`, mas que antes, y
+   * suelta `reward` monedas en `at`, como un enemigo al caer.
+   */
+  | { readonly type: 'statueRefilled'; readonly enemyId: number; readonly maxHp: number; readonly reward: number; readonly at: BoardPoint };
 
 /** Lo que descubre a Brain (T-039): chocar con un escudo o la explosion de una mina o de la granada (`blast`). */
 export type RevealCause = 'shield' | 'blast';
@@ -529,7 +549,9 @@ function newEnemy(
   const recital = kind === 'elkCloner' ? { ms: ENEMIES.elkCloner.firstVerseMs, sung: 0, poemMs: null } : null;
   const hop: Hop | null = hops(kind) ? { stage: 'rest', ms: hopGait({ kind, hp, level, clone }).restMs, from: x, to: x } : null;
   const revealMs = sneaks(kind) ? 0 : null;
-  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null };
+  // Michelangelo que sale sin pasar por la estatua (en pruebas, o si su ronda llega sin ella) sale ya despierto.
+  const statue: Statue | null = kind === 'michelangelo' ? { awake: true, maxHp: enemyMaxHp(kind), refills: 0 } : null;
+  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue };
 }
 
 /** ¿Avanza a saltos (T-038, `HOP.kinds`)? El Skipper y Brain (T-039). */
@@ -630,9 +652,38 @@ export function grenadeReaches(grenade: Pick<Grenade, 'cell' | 'radius'>, enemy:
   return enemy.hp > 0 && !isOutOfReach(enemy) && distanceToCell(enemy, grenade.cell) <= grenade.radius;
 }
 
-/** Fraccion de su vida llena (la de su tipo y nivel, y si es una copia) que le queda. */
-export function hpFraction(enemy: Pick<Enemy, 'kind' | 'hp' | 'level' | 'clone'>): number {
-  return enemy.hp / enemyMaxHp(enemy.kind, enemy.level, enemy.clone);
+/**
+ * Su vida llena: la de su tipo y nivel, y si es una copia; la estatua de Michelangelo (T-056), la suya de ahora, que crece cada
+ * vez que se vacia dormida.
+ */
+export function enemyFullHp(enemy: Pick<Enemy, 'kind' | 'level' | 'clone'> & { readonly statue?: Statue | null }): number {
+  return enemy.statue?.maxHp ?? enemyMaxHp(enemy.kind, enemy.level, enemy.clone);
+}
+
+/** Fraccion de su vida llena (`enemyFullHp`) que le queda. */
+export function hpFraction(enemy: Pick<Enemy, 'kind' | 'hp' | 'level' | 'clone'> & { readonly statue?: Statue | null }): number {
+  return enemy.hp / enemyFullHp(enemy);
+}
+
+/**
+ * ¿Es la estatua dormida de Michelangelo (T-056)? No anda ni ataca, las minas no la detectan (MI-13), al vaciarse recupera la
+ * vida (MI-03), no cuenta para acabar la ronda y solo es blanco de las plantas durante el ataque.
+ */
+export function isAsleep(enemy: Pick<Enemy, 'statue'>): boolean {
+  return enemy.statue != null && !enemy.statue.awake;
+}
+
+/**
+ * Vida entera de la estatua dormida al vaciarse con `shooters` disparadoras sembradas (MI-03): la que tenia, `maxHp`, con un
+ * `MICHELANGELO.sleep.growthPerPlant` mas por cada una.
+ */
+export function refilledMaxHp(maxHp: number, shooters: number): number {
+  return maxHp * (1 + MICHELANGELO.sleep.growthPerPlant * shooters);
+}
+
+/** Vida de la estatua de Michelangelo al aparecer, con la fuerza de todos (T-010). */
+export function statueSleepHp(): number {
+  return MICHELANGELO.sleep.hp * enemyPower(1);
 }
 
 /**
@@ -654,11 +705,14 @@ export function jumpsCrossed(enemy: Enemy): number {
 /**
  * ¿Tiene la planta de la casilla a quien disparar? Un enemigo vivo de su carril, por delante de ella
  * y que ya pisa el tablero. A los que ya la pasaron no les dispara, ni a los que estan en el aire o bajo tierra (T-051) ni a
- * los ocultos (T-038).
+ * los ocultos (T-038). La estatua dormida de Michelangelo (T-056), solo durante el ataque (`attacking`): en la preparacion no
+ * hay a quien disparar.
  */
-export function hasTarget(enemies: readonly Enemy[], cell: Cell): boolean {
+export function hasTarget(enemies: readonly Enemy[], cell: Cell, attacking = true): boolean {
   const plantX = cell.col + 0.5;
-  return enemies.some((e) => e.lane === cell.lane && e.hp > 0 && e.x > plantX && onLawn(e) && !isOutOfReach(e) && !isHidden(e));
+  return enemies.some(
+    (e) => e.lane === cell.lane && e.hp > 0 && e.x > plantX && onLawn(e) && !isOutOfReach(e) && !isHidden(e) && (attacking || !isAsleep(e)),
+  );
 }
 
 /** Ya pisa el cesped: las plantas le pueden disparar (y el escupidor y el juglar pueden pararse a atacar). */
@@ -732,8 +786,27 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   const fallen: Enemy[] = [];
   /** A quien alcanzo la explosion de una mina o de la granada, y lo que lo descubre (Brain, T-039, BR-04). */
   const blasted = new Map<number, number>();
-  /** Un enemigo se queda sin vida. `mayClone`: si es un copion, deja su copia (en una explosion, solo los primeros). */
-  const fall = (e: Enemy, mayClone = true) => {
+  /**
+   * La estatua dormida de Michelangelo (T-056) se vacio: vuelve llena, con un poco mas por cada disparadora sembrada ahora
+   * mismo, y suelta su moneda (MI-03).
+   */
+  const refill = (e: Mutable<Enemy>) => {
+    const statue = e.statue as Statue;
+    const shooters = plants.reduce((sum, lane) => sum + lane.filter((sown) => sown?.kind === 'shooter').length, 0);
+    const maxHp = refilledMaxHp(statue.maxHp, shooters);
+    e.hp = maxHp;
+    e.statue = { ...statue, maxHp, refills: statue.refills + 1 };
+    events.push({ type: 'statueRefilled', enemyId: e.id, maxHp, reward: MICHELANGELO.sleep.reward, at: { x: e.x, y: e.lane + 0.5 } });
+  };
+  /**
+   * Un enemigo se queda sin vida. `mayClone`: si es un copion, deja su copia (en una explosion, solo los primeros). La estatua
+   * dormida no cae: vuelve llena (`refill`).
+   */
+  const fall = (e: Mutable<Enemy>, mayClone = true) => {
+    if (isAsleep(e)) {
+      refill(e);
+      return;
+    }
     events.push(killed(e));
     if (isBoss(e.kind)) bossDown = true;
     if (mayClone && leavesClone(e)) fallen.push(e);
@@ -754,13 +827,20 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       e.burn = e.burn.ms > dtMs ? { ...e.burn, ms: e.burn.ms - dtMs } : null;
       if (e.hp <= 0) {
         fall(e);
-        continue;
+        // La estatua dormida (T-056) vuelve llena y sigue ahi.
+        if (e.hp <= 0) continue;
       }
     }
     // Ralentizado, su reloj de avanzar (y de atacar) va mas despacio, solo el tiempo que le queda al hielo.
     const walkMs = e.slow ? dtMs - e.slow.amount * Math.min(dtMs, e.slow.ms) : dtMs;
     if (e.slow) e.slow = e.slow.ms > dtMs ? { ...e.slow, ms: e.slow.ms - dtMs } : null;
     const attackClockMs = ICE.slowsAttacks ? walkMs : dtMs;
+    // La estatua dormida de Michelangelo (T-056): ni anda ni ataca. Solo salta, al empezar el ataque de cada ronda (`stepRound`).
+    if (isAsleep(e)) {
+      e.attackMs = null;
+      enemies.push(e);
+      continue;
+    }
     // Lo que avanza respecto a su tipo: su acelerado y, encendida, la sobrecarga (T-042). Muerde y escupe igual.
     const pace = e.haste * overloadHaste(state.overload, e.kind);
     // Creeper (T-008): al cruzar un umbral de vida se agacha para saltar y luego vuela a otro carril. Mientras tanto
@@ -847,9 +927,10 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
           events.push({ type: 'bite', enemyId: e.id, cell });
           damageSown(plants, cell, enemyDamage(e), events);
         }
-        // Morris (T-042, MR-06): nada lo para. Mientras muerde, avanza a `MORRIS.chewPace` de su paso.
-        if (e.kind === 'morris') {
-          e.x -= (stats.speed * pace * MORRIS.chewPace * walkMs) / 1000;
+        // Morris (T-042, MR-06) y Michelangelo despierto (T-056, MI-10): nada los para. Mientras muerden, avanzan a lo suyo.
+        const chew = chewPace(e.kind);
+        if (chew !== null) {
+          e.x -= (stats.speed * pace * chew * walkMs) / 1000;
           if (e.x < 0) {
             lives = 0;
             events.push({ type: 'enemyEscaped', enemyId: e.id, lane: e.lane, kind: e.kind });
@@ -917,7 +998,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       if (sown?.kind !== 'mine') return;
       const cell = { lane: laneIndex, col };
       if (sown.fuseMs === null) {
-        if (enemies.some((e) => e.hp > 0 && !isOutOfReach(e) && distanceToCell(e, cell) <= MINE.detectRadius)) {
+        // La estatua dormida de Michelangelo no la arma (T-056, MI-13): se comeria las minas sin que sirvieran de nada.
+        if (enemies.some((e) => e.hp > 0 && !isOutOfReach(e) && !isAsleep(e) && distanceToCell(e, cell) <= MINE.detectRadius)) {
           lane[col] = { ...sown, fuseMs: MINE.countdownMs };
           events.push({ type: 'mineArmed', cell });
         }
@@ -1018,7 +1100,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       const cell = { lane: laneIndex, col };
       let reloadMs = plant.reloadMs - dtMs;
       if (reloadMs <= 0) {
-        if (hasTarget(alive, cell)) {
+        if (hasTarget(alive, cell, state.round.phase === 'attack')) {
           const damage = bulletDamage(plant.shooter);
           const effect = bulletEffect(plant.shooter);
           for (let cannon = 0; cannon < plant.shooter.cannons; cannon++) {
@@ -1036,6 +1118,15 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   );
 
   return { ...state, lives, plants, enemies: alive, bullets, spits: [...spits, ...launched], verses: flying, grenades, overload, nextId };
+}
+
+/**
+ * Lo que avanza, respecto a su paso, mientras muerde algo sin pararse: Morris (T-042, MR-06) y Michelangelo despierto (T-056,
+ * MI-10). Null en los que se paran a morder.
+ */
+export function chewPace(kind: EnemyKind): number | null {
+  if (kind === 'morris') return MORRIS.chewPace;
+  return kind === 'michelangelo' ? MICHELANGELO.chewPace : null;
 }
 
 /** Los bloques del muro de hielo (T-021) pierden `dtMs` de su tiempo; el que lo acaba se derrite y deja su casilla. */

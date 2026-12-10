@@ -2,9 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { BOARD, ELK_CLONER, ENEMIES, MINE } from '../config/balance';
 import type { Cell } from '../core/board';
 import { spawnEnemy, stepCombat, type Bullet, type CombatEvent, type Enemy } from '../core/combat';
-import { createMatch, createMine, createPlant, createWall, type MatchState, type Mine } from '../core/match';
+import { createMatch, createMine, createPlant, createWall, type MatchState, type Mine, type Sown } from '../core/match';
 import { createShooter, type ElementType, type MineElement } from '../core/plants';
 import { FIRST_OUTBREAK, roundCount } from '../core/outbreaks';
+import { createIceBlock } from '../core/powers';
+import { stepRound, type RoundEvent } from '../core/rounds';
+import { landStatue, wakeStatue } from '../core/statue';
 import { KEY_EVERY, VOICE_EVERY, actionCue, combatCues, keystrokeCue, mineTicks, roundCues, shopCue, voiceCue } from './cues';
 import { panAt } from './voices';
 
@@ -509,5 +512,58 @@ describe('Morris y la sobrecarga (T-042)', () => {
       { type: 'overloaded', active: false },
     ];
     expect(ids(combatCues(events, state))).toEqual(['morrisDefeated']);
+  });
+});
+
+describe('Michelangelo (T-056)', () => {
+  const HOLE_X = BOARD.columns + 0.75;
+  const pan = (x: number) => panAt(x, BOARD.columns);
+
+  it('la casilla que se agrieta suena desde su columna al empezar la preparacion', () => {
+    const marked = stepRound(createMatch(0, 0, 'michelangelo'), 100, HOLE_X, () => 0);
+    expect(roundCues(marked.events, 5)).toEqual([{ id: 'statueMark', pan: pan(6.5) }]);
+  });
+
+  it('la estatua suena al caer en su casilla y, si aplasta algo, lo que se rompe: la planta, el muro o el hielo', () => {
+    const cell = { lane: 0, col: 6 };
+    expect(roundCues([{ type: 'statueLanded', enemyId: 1, from: null, to: cell, crushed: null }], 5)).toEqual([{ id: 'statueLand', pan: pan(6.5) }]);
+    const crushed: RoundEvent = { type: 'statueLanded', enemyId: 1, from: { lane: 1, col: 7 }, to: cell, crushed: cell };
+    const sown = (sown: Sown) => ({ ...createMatch(0, 1, 'michelangelo'), plants: createMatch().plants.map((lane, l) => lane.map((s, c) => (l === 0 && c === 6 ? sown : s))) });
+    expect(ids(roundCues([crushed], 5, sown(createPlant())))).toEqual(['statueLand', 'plantDestroyed']);
+    expect(ids(roundCues([crushed], 5, sown(createWall())))).toEqual(['statueLand', 'wallBreak']);
+    expect(ids(roundCues([crushed], 5, sown(createIceBlock())))).toEqual(['statueLand', 'iceBreak']);
+    // Sin el estado de antes, lo aplastado suena a planta.
+    expect(ids(roundCues([crushed], 5))).toEqual(['statueLand', 'plantDestroyed']);
+  });
+
+  it('al despertar retumba desde donde esta (sin el estado de antes, sin paneo)', () => {
+    const state = landStatue(createMatch(0, 4, 'michelangelo'), { lane: 2, col: 2 }).state;
+    const [statue] = state.enemies;
+    expect(roundCues([{ type: 'statueWoke', enemyId: statue.id }], 5, state)).toEqual([{ id: 'statueWake', pan: pan(2.5) }]);
+    expect(roundCues([{ type: 'statueWoke', enemyId: statue.id }], 5)).toEqual([{ id: 'statueWake', pan: 0 }]);
+  });
+
+  it('dormida, la semilla que le da suena a piedra y, al vaciarse, un destello desde donde esta', () => {
+    const state = landStatue(createMatch(0, 1, 'michelangelo'), { lane: 1, col: 5 }).state;
+    const [statue] = state.enemies;
+    const events: CombatEvent[] = [
+      { type: 'hit', bulletId: 7, enemyId: statue.id, at: { x: 5.05, y: 1.5 } },
+      { type: 'statueRefilled', enemyId: statue.id, maxHp: 5000, reward: 25, at: { x: 5.5, y: 1.5 } },
+    ];
+    expect(combatCues(events, state)).toEqual([
+      { id: 'hitArmor', pan: pan(5.05) },
+      { id: 'statueRefill', pan: pan(5.5) },
+    ]);
+  });
+
+  it('despierta, si cae suena su derrota y no la de los que caen con ella', () => {
+    let state = wakeStatue(landStatue(createMatch(0, 4, 'michelangelo'), { lane: 2, col: 2 }).state).state;
+    state = spawnEnemy(state, 'lurker', 0, 6);
+    const [statue, lurker] = state.enemies;
+    const events: CombatEvent[] = [
+      { type: 'enemyKilled', enemyId: statue.id, kind: 'michelangelo', clone: false, at: { x: statue.x, y: 2.5 } },
+      { type: 'enemyKilled', enemyId: lurker.id, kind: 'lurker', clone: false, at: { x: 6, y: 0.5 } },
+    ];
+    expect(ids(combatCues(events, state))).toEqual(['michelangeloDefeated']);
   });
 });

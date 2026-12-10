@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { BOARD, BRAIN, CREEPER, MORRIS } from '../../game/config/balance';
-import { enemyMaxHp, isEnraged, jumpsCrossed, spawnEnemy, type Enemy, type EnemyKind } from '../../game/core/combat';
+import { enemyMaxHp, isEnraged, jumpsCrossed, spawnEnemy, statueSleepHp, type Enemy, type EnemyKind } from '../../game/core/combat';
 import { createMatch } from '../../game/core/match';
 import type { OutbreakId } from '../../game/core/outbreaks';
 import type { EntityInfo } from '../../game/EventBus';
@@ -98,6 +98,8 @@ export function sampleEnemy(kind: EnemyKind, level: number, { clone = false, enr
     enemy = { ...enemy, hp: enemyMaxHp(kind, level) * below * 0.98 };
     enemy = { ...enemy, jumpsUsed: jumpsCrossed(enemy) };
   }
+  // Michelangelo (T-056): dormido, como aparece en la ronda 1; "su fase 2" es despierto.
+  if (kind === 'michelangelo' && !enraged) enemy = { ...enemy, hp: statueSleepHp(), statue: { awake: false, maxHp: statueSleepHp(), refills: 0 } };
   if (enraged && kind === 'morris') {
     // Despues de su retirada (T-051): la empezo justo bajo `below` y salio curado (RT-06) y con prisa.
     const lane = enemy.lane;
@@ -111,7 +113,7 @@ export function sampleEnemy(kind: EnemyKind, level: number, { clone = false, enr
 /** La ficha del juego (T-010) de un enemigo de muestra, con su foto. */
 export function enemyCard(scene: Phaser.Scene | null, enemy: Enemy): EntityInfo {
   const photo = scene
-    ? portraitUrl(scene, { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: enemy.haste > 1, clone: enemy.clone, variant: enemy.variant })
+    ? portraitUrl(scene, { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: enemy.haste > 1, clone: enemy.clone, variant: enemy.variant, awake: enemy.statue?.awake })
     : '';
   return { ...enemyInfo(enemy), portrait: photo };
 }

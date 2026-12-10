@@ -525,6 +525,41 @@ body {
   top: 11px; left: 7px; width: 4px; height: 5px; background: #1d1030; box-shadow: 8px -1px 0 #1d1030, 15px -4px 0 -1px #c8ecff;
   animation: boss-blink 3.2s steps(1) infinite;
 }
+/* ---------- Michelangelo (T-056): una placa de marmol blanco con vetas; despierto, sus grietas de oro verdoso laten ---------- */
+.round-info.is-boss-michelangelo .round-seed.is-boss {
+  border-radius: 4px; background: linear-gradient(135deg, #fbfaf6, #e7e4dc 55%, #b9b6b0); border-color: #5e5b63;
+  box-shadow: inset 2px -2px 0 -1px #d0ccc4;
+}
+.round-info.is-boss-michelangelo .round-seed.is-boss.is-current { background: radial-gradient(circle at 50% 50%, #fffbe0, #d8ff7a 40%, #8f8c88); border-color: #5e5b63; }
+.round-info.is-boss-michelangelo .round-seed.is-boss.is-done { background: radial-gradient(circle at 35% 30%, #fff6c0, #ffd23f 55%, #d1920f); border-color: #6b4505; box-shadow: none; }
+.boss-bar.is-michelangelo {
+  --boss-edge: #d8ff7a; --boss-light: #fbfaf6; --boss-mid: #e7e4dc; --boss-dark: #8f8c88;
+  background: linear-gradient(180deg, rgba(62, 60, 68, 0.95), rgba(36, 34, 40, 0.95));
+  transition: border-color 0.3s, box-shadow 0.3s, filter 0.3s;
+}
+.boss-bar.is-michelangelo .boss-label strong { color: #fbfaf6; text-shadow: 0 2px 0 #2c2a33; font-family: Georgia, 'Times New Roman', serif; }
+.boss-bar.is-michelangelo .boss-phase { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; color: #e7e4dc; }
+/* Dormido: no se le puede vencer. La barra se queda gris y quieta, con el borde de piedra. */
+.boss-bar.is-michelangelo.is-asleep { --boss-edge: #b9b6b0; }
+.boss-bar.is-michelangelo.is-asleep .boss-fill { filter: saturate(0.2) brightness(1.05); }
+/* Despierto: las grietas laten en oro verdoso; mordiendo al paso, como Morris. */
+.boss-bar.is-michelangelo.is-awake { animation: boss-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both, boss-crack 0.9s ease-in-out infinite; }
+.boss-bar.is-michelangelo.is-awake .boss-phase { color: #d8ff7a; }
+.boss-bar.is-michelangelo.is-chewing .boss-phase { color: #d8ff7a; animation: boss-chew 0.5s ease-in-out infinite alternate; }
+@keyframes boss-crack { 0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 8px rgba(216, 255, 122, 0.3); } 50% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 22px rgba(216, 255, 122, 0.85); } }
+/* Cara en miniatura: una cabeza de marmol con los ojos cerrados (dormido) o encendidos (despierto) y una grieta. */
+.boss-bar.is-michelangelo .boss-face {
+  width: 30px; height: 30px; border-radius: 50%; border-color: #5e5b63;
+  background: radial-gradient(circle at 35% 30%, #fbfaf6, #e7e4dc 55%, #b9b6b0);
+}
+.boss-bar.is-michelangelo .boss-face::before {
+  inset: auto; top: 3px; left: 16px; width: 2px; height: 12px; background: #5e5b63; transform: rotate(18deg); border-radius: 1px;
+}
+.boss-bar.is-michelangelo .boss-face::after {
+  top: 12px; left: 6px; width: 6px; height: 2px; border-radius: 0 0 3px 3px; background: #5e5b63; box-shadow: 10px 0 0 #5e5b63;
+}
+.boss-bar.is-michelangelo.is-awake .boss-face::before { background: #d8ff7a; box-shadow: 0 0 6px #d8ff7a; }
+.boss-bar.is-michelangelo.is-awake .boss-face::after { height: 5px; top: 10px; border-radius: 50%; background: #d8ff7a; box-shadow: 10px 0 0 #d8ff7a, 0 0 6px #d8ff7a; }
 /* En un movil en horizontal la barra ya tapa parte del tablero: sin la fila de notas (el rotulo dice cuantos versos faltan). */
 @media (max-height: 560px) { .boss-verses { display: none; } }
 
@@ -1165,6 +1200,7 @@ body {
 .info-card.tone-skipper { --tone: #ff8cc8; --tone-light: #ffe6f3; --tone-bg: #5c2244; --tone-bg-dark: #351126; --tone-glow: rgba(255, 140, 200, 0.32); }
 /* Brain (T-039): el rosa de su cerebro sobre el morado de la corrupcion. */
 .info-card.tone-brain { --tone: #ff97c4; --tone-light: #ffe0ec; --tone-bg: #3a1838; --tone-bg-dark: #1e0b1e; --tone-glow: rgba(255, 151, 196, 0.34); }
+.info-card.tone-michelangelo { --tone: #d8ff7a; --tone-light: #fbfaf6; --tone-bg: #3e3c44; --tone-bg-dark: #242228; --tone-glow: rgba(216, 255, 122, 0.3); }
 
 /* La foto: una polaroid algo torcida con un trozo de cinta, que cae en su sitio. */
 .info-photo {

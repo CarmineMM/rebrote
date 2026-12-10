@@ -40,10 +40,10 @@ export const es = {
     /**
      * Jefe de un brote en preparacion (T-024): el brote ya tiene rondas, pero su jefe aun no es un enemigo del juego (no
      * esta en `info.enemy.names`). Cuando lo sea, sale de alli y se quita de aqui. Elk Cloner, el del brote 2, llego con
-     * T-026; Brain, el del brote 3, con T-039, y Morris, el del brote 4, con T-042. Michelangelo, el del brote 5, esta
-     * aqui desde T-053 hasta que llegue con T-056.
+     * T-026; Brain, el del brote 3, con T-039; Morris, el del brote 4, con T-042, y Michelangelo, el del brote 5, con T-056
+     * (estuvo aqui desde T-053). Hoy no hay ninguno.
      */
-    comingBoss: { michelangelo: 'Michelangelo' } as Partial<Record<string, string>>,
+    comingBoss: {} as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -392,18 +392,20 @@ export const es = {
         'Morris casi está listo: aún más tropas y más rápidas. Llega con el césped limpio',
         '¡Llega Morris! Nada lo para y no deja de soltar gusanos: tumba a los suyos para que tus balas le lleguen',
       ],
-      // T-053: el guion PROVISIONAL del brote 5, con las tropas que recluta Michelangelo, hasta T-056.
+      // T-056: el guion del brote 5 (T-053 trajo uno provisional de 3 rondas). La 1 presenta la estatua en una linea.
       michelangelo: [
-        'Vuelven los Copycat, reclutados por Michelangelo, y de mármol: dejan su copia al caer',
-        'Vuelven el Minstrel y los Lurker ocultos: escudos para unos, minas y hielo para otros',
-        'Vuelve el Skipper, con todos los demás: una puerta en cada carril',
+        'Una estatua dormida en medio del campo: en cada ronda salta una casilla y aplasta lo que pille. ¡Mira dónde se agrieta el suelo!',
+        'Vuelven el Minstrel y los Lurker ocultos. La estatua tapa su carril: lo que viene detrás no recibe tus balas',
+        'Vuelve el Skipper: una puerta en cada carril, también delante de la estatua',
+        '¡Michelangelo se prepara! Despertará al final de la ronda que viene: prepara el carril donde caiga',
+        '¡Michelangelo despierta! Caminará hacia la salida mordiendo al paso: fuego y hielo delante de él',
       ],
     },
   },
 
   boss: {
     /** Derrotado, en su barra: cada jefe a su manera. */
-    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!' },
+    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!' },
     phase1: 'Fase 1',
     phase2: 'Fase 2: ¡enfadado!',
     health: (name: string) => `Vida de ${name}`,
@@ -420,6 +422,9 @@ export const es = {
     retreating: '¡Perdón! · se retira',
     burrowed: 'Bajo tierra',
     rushing: (percent: string) => `¡Con prisa! · +${percent}`,
+    /** Michelangelo (T-056): dormido no se le puede vencer (se recupera, MI-03); despierto camina mordiendo al paso (MI-10). */
+    asleep: 'Dormido · se recupera',
+    awake: '¡Despierto!',
   },
 
   level: {
@@ -663,9 +668,9 @@ export const es = {
         line: '¡Que viene Morris! En 1988 fue el primer gran gusano de internet. No quería romper nada… pero no paraba de copiarse.',
         card: 'Morris (1988) fue el primer gran gusano de internet. Lo escribió un estudiante que solo quería medir lo grande que era la red. Pero tenía un fallo: se volvía a copiar en equipos que ya estaban infectados, una y otra vez, hasta dejarlos sin recursos. Dejó fuera de servicio miles de equipos.',
       },
-      // T-053: el brote 5. Sale cuando Michelangelo empiece a prepararse (T-056).
+      // T-053: el brote 5. Sale en la ronda 4, cuando Michelangelo se prepara para despertar (T-056).
       michelangelo: {
-        line: '¡Que viene Michelangelo! En 1992 dormía todo el año en los disquetes… y despertaba cada 6 de marzo.',
+        line: '¡Michelangelo va a despertar! En 1992 dormía todo el año en los disquetes… y despertaba cada 6 de marzo.',
         card: 'Michelangelo (1992) fue un virus del sector de arranque, de la familia de Brain: viajaba en los disquetes y pasaba el año entero dormido, sin hacer nada. Cada 6 de marzo, el cumpleaños del pintor y escultor, despertaba al arrancar el equipo y borraba el principio del disco duro. Antes de la fecha salió en todas las noticias: se habló de millones de equipos infectados, que luego no fueron tantos.',
       },
     },
@@ -733,15 +738,24 @@ export const es = {
   defeat: {
     title: '¡Se colaron!',
     /** Cuando el jefe cruza el jardin (T-008): cada uno con lo suyo. */
-    bossTitle: { creeper: '¡Creeper se escapó!', elkCloner: '¡Elk Cloner cruzó el jardín!', brain: '¡Brain cruzó el jardín!', morris: '¡Morris cruzó el jardín!' },
-    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos. */
-    text: (crossed: number, round: number | null, total: number, outbreak: string) =>
-      `${crossed === 1 ? `1 ${outbreak === 'brain' ? 'bicho' : 'gusano'} cruzó` : `${crossed} ${outbreak === 'brain' ? 'bichos' : 'gusanos'} cruzaron`} el jardín${round === null ? '' : ` en la ronda ${round} de ${total}`}.`,
+    bossTitle: {
+      creeper: '¡Creeper se escapó!',
+      elkCloner: '¡Elk Cloner cruzó el jardín!',
+      brain: '¡Brain cruzó el jardín!',
+      morris: '¡Morris cruzó el jardín!',
+      michelangelo: '¡Michelangelo cruzó el jardín!',
+    },
+    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), Copycat y Lurker: tropas. */
+    text: (crossed: number, round: number | null, total: number, outbreak: string) => {
+      const [one, many] = outbreak === 'brain' ? ['bicho', 'bichos'] : outbreak === 'michelangelo' ? ['tropa', 'tropas'] : ['gusano', 'gusanos'];
+      return `${crossed === 1 ? `1 ${one} cruzó` : `${crossed} ${many} cruzaron`} el jardín${round === null ? '' : ` en la ronda ${round} de ${total}`}.`;
+    },
     bossText: {
       creeper: 'Saltó de carril y cruzó el jardín en el combate final.',
       elkCloner: 'Recitó hasta el final y cruzó el jardín en el combate final.',
       brain: 'Saltó oculto por encima de todo y cruzó el jardín en el combate final.',
       morris: 'Te enterró en gusanos y cruzó el jardín en el combate final.',
+      michelangelo: 'Despertó y cruzó el jardín mordiendo al paso.',
     },
     hint: 'Cada disparadora solo defiende su carril: cubre los cinco.',
     bossHint: {
@@ -749,6 +763,7 @@ export const es = {
       elkCloner: 'Sus versos y su poema solo los para un escudo: pon uno delante de tus disparadoras en cada carril.',
       brain: 'Solo lo para un escudo: pon uno en su carril y repónlo cuando caiga. Una mina a su lado también lo descubre.',
       morris: 'Sus gusanos se comen tus balas: tumba los grupos con minas de fuego o la granada y tus disparos le llegarán a él.',
+      michelangelo: 'Despierto, solo le dan las plantas que tiene delante en su carril: mira dónde cae en la última ronda y ponle allí fuego y hielo.',
     },
     again: 'Jugar otra vez',
     menu: 'Menú principal',
@@ -756,13 +771,20 @@ export const es = {
 
   victory: {
     /** Cada jefe con lo suyo (T-026). */
-    title: { creeper: '¡Atrapaste a Creeper!', elkCloner: '¡Silenciaste a Elk Cloner!', brain: '¡Formateaste a Brain!', morris: '¡Parcheaste a Morris!' },
+    title: {
+      creeper: '¡Atrapaste a Creeper!',
+      elkCloner: '¡Silenciaste a Elk Cloner!',
+      brain: '¡Formateaste a Brain!',
+      morris: '¡Parcheaste a Morris!',
+      michelangelo: '¡Desmoronaste a Michelangelo!',
+    },
     text: (rounds: number) => `Superaste las ${rounds} rondas y el jardín está a salvo.`,
     hint: {
       creeper: 'Creeper (1971) fue el primer gusano informático: saltaba de máquina en máquina.',
       elkCloner: 'Elk Cloner (1982) viajaba en los disquetes de los Apple II y enseñaba un poema cada 50 arranques.',
       brain: 'Brain (1986) fue el primer virus para PC: se escondía en el sector de arranque de los disquetes.',
       morris: 'Morris (1988) fue el primer gran gusano de internet: se copiaba una y otra vez hasta dejar las máquinas sin recursos.',
+      michelangelo: 'Michelangelo (1992) dormía todo el año en los disquetes y despertaba cada 6 de marzo para borrar el disco duro.',
     },
     again: 'Jugar otra vez',
     /** Tras vencer a un jefe se va al Invernadero (T-019). */
@@ -866,7 +888,15 @@ export const es = {
     seedsEarned: (amount: string, count: number) => `+${count === 1 ? '1 semilla' : `${amount} semillas`}`,
     /** Debajo, el premio de estreno de la ronda 1 del brote 1 (T-047): sus semillas, aparte de las de la ronda. */
     openingBonus: (amount: string) => `¡Premio de estreno! +${amount}`,
-    bossDown: { creeper: '¡Creeper atrapado!', elkCloner: '¡Elk Cloner, silenciado!', brain: '¡Brain, formateado!', morris: '¡Morris, parcheado!' },
+    bossDown: {
+      creeper: '¡Creeper atrapado!',
+      elkCloner: '¡Elk Cloner, silenciado!',
+      brain: '¡Brain, formateado!',
+      morris: '¡Morris, parcheado!',
+      michelangelo: '¡Michelangelo, desmoronado!',
+    },
+    /** Michelangelo despierta (T-056, MI-05): sale en el centro del cesped. */
+    statueWoke: '¡Michelangelo despierta!',
     /** La sobrecarga (T-042) se enciende sobre el tablero. */
     overload: '¡Sobrecarga!',
     /** Elk Cloner anuncia el poema entero (T-026, L-03). */
@@ -977,6 +1007,21 @@ export const es = {
     shouts: { escort: '¡Perdón por la escolta! ¡Acorazados, adelante!' },
   },
 
+  /**
+   * Lo que dice Michelangelo, el Paciente (T-056), en su bocadillo de placa de piedra. El de verdad dormia en el sector de
+   * arranque de los disquetes: su frase juega con los dos sentidos de "arrancar", el del equipo y el de la planta.
+   */
+  michelangelo: {
+    /** Al caer en su casilla en cada cambio de ronda, aplastando lo que haya (MI-08). */
+    crush: 'Si nunca arranca, nunca existió.',
+    /** Al despertar al final de la ultima ronda (MI-05). */
+    wake: '¡Ya es 6 de marzo! Hora de despertar.',
+    escape: 'Feliz cumpleaños, Michelangelo.',
+    cheer: 'Disco borrado. Vuelvo a dormir.',
+    /** Su grito al mandar a la escolta, al final del combate. */
+    shouts: { escort: '¡Acorazados, en pie! ¡Minstrels, cantad!' },
+  },
+
   /** Ficha de informacion (T-010). */
   info: {
     close: 'Cerrar la ficha',
@@ -1041,6 +1086,13 @@ export const es = {
       chew: 'Al morder',
       chewValue: 'Sigue a media marcha',
       chewNote: 'nada lo para',
+      /** Michelangelo dormido (T-056): lo resiste todo (MI-03) y salta en cada cambio de ronda (MI-07). */
+      statue: 'Dormido',
+      statueValue: 'Lo resiste todo',
+      statueNote: (growth: string, coins: number) => `al vaciarse vuelve llena, un ${growth} más por cada disparadora, y suelta ${coins} monedas`,
+      statueJump: 'Cada ronda',
+      statueJumpValue: 'Salta una casilla',
+      statueJumpNote: 'al carril de arriba o de abajo, y aplasta lo que haya',
       /** Morris (T-051): su retirada, una vez, con poca vida. */
       retreat: 'Con poca vida',
       retreatValue: (percent: string) => `Al ${percent}, se retira`,
@@ -1095,6 +1147,9 @@ export const es = {
       /** Skipper (T-038) en mitad de un salto, o agachado para el siguiente. */
       airborne: 'En el aire: no le dan las balas',
       crouching: '¡Va a saltar!',
+      /** Michelangelo (T-056): dormido no se le puede vencer; despierto, si. */
+      asleep: 'Dormido: no se le puede vencer',
+      awake: '¡Despierto!',
       /** Morris (T-051) en su retirada, y bajo tierra. */
       retreating: '¡Se retira!',
       buried: 'Bajo tierra: no le dan las balas',
@@ -1161,6 +1216,8 @@ export const es = {
         brain: 'Brain',
         /** Jefe del brote 4 (T-042). */
         morris: 'Morris',
+        /** Jefe del brote 5 (T-056). */
+        michelangelo: 'Michelangelo',
       },
       /** La copia que deja cada Copycat al caer (T-025, F-01). */
       cloneNames: { copycat: 'Copia de Copycat', copycatArmored: 'Copia acorazada', copycatSpitter: 'Copia escupidora' },
@@ -1186,6 +1243,8 @@ export const es = {
         mastermindEnraged: (outbreak: number) => `El Cerebro · jefe del brote ${outbreak} · fase 2`,
         /** Morris, el Imparable (T-042). */
         unstoppable: (outbreak: number) => `El Imparable · jefe del brote ${outbreak}`,
+        /** Michelangelo, el Paciente (T-056). */
+        patient: (outbreak: number) => `El Paciente · jefe del brote ${outbreak}`,
       },
       about: {
         worm: 'Avanza por su carril y muerde lo primero que encuentra hasta destruirlo.',
@@ -1212,6 +1271,11 @@ export const es = {
           `Avanza oculto, a saltos de ${cells} casillas por encima de plantas y minas, y las plantas no le apuntan. Solo lo para un escudo: cae delante, se descubre y lo muerde. Una mina o la granada que estalla a su lado también lo descubre un rato. Si cruza el jardín, se pierde la partida.`,
         morris:
           'Nada lo para: muerde lo que toca y, mientras, sigue a media marcha. Suelta gusanos por los cinco carriles, cada vez más seguido, y los suyos se comen las balas que van hacia él. Con poca vida pide perdón, retrocede, cambia de carril bajo tierra y vuelve curado y con prisa. Si cruza el jardín, se pierde la partida.',
+        /** Michelangelo (T-056), dormido o despierto. */
+        michelangelo: (asleep: boolean): string =>
+          asleep
+            ? 'Una estatua dormida: no anda ni ataca, pero tapa su carril a tus balas y las minas no la ven. Al empezar cada ronda salta una casilla hacia la salida, al carril de arriba o de abajo, y aplasta lo que haya: el suelo se agrieta donde va a caer. Despierta al final de la última ronda.'
+            : 'Despierto: camina recto hacia la salida y muerde al paso lo que toca, sin pararse. Ya no se recupera. Solo le alcanzan las plantas que tiene delante en su carril. Si cruza el jardín, se pierde la partida.',
       },
     },
   },

@@ -22,6 +22,7 @@ import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
 import { loadoutSlots, type CarriedPower, type PowerSlot } from './powers';
 import { createRound, infuseFeature, isUnlocked, levelCap, levelCapRaisedAfter, sowFeature, type Feature, type RoundState } from './rounds';
 import { newMatchSeeds, type MatchSeeds } from './seeds';
+import { statueBlocks } from './statue';
 
 /** Cartas que se pueden jugar desde el HUD: la disparadora y los elementos (fuego, hielo y, desde T-024, escudo). */
 export type CardId = 'shooter' | ElementType;
@@ -310,6 +311,8 @@ export interface CardPlay {
 export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay {
   const sow = (blocker: PlayBlocker | null): CardPlay => ({ action: 'sow', cost: cardCost(card), multiplier: 1, blocker });
   if (!isOnBoard(cell)) return sow('off-board');
+  // La estatua dormida de Michelangelo (T-056) ocupa su casilla: ahi no se siembra.
+  if (statueBlocks(state, cell)) return sow('occupied');
   const sown = sownAt(state, cell);
   if (!sown) {
     if (!isUnlocked(state, sowFeature(card))) return sow('locked');

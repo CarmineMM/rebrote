@@ -48,6 +48,9 @@ const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grena
  * - La granada del poder (T-021) suena al caer y al explotar; los que caen en su explosion no suenan aparte. Lo que da al
  *   muro de hielo suena a cristal (no a madera, como el escudo), el bloque que se rompe estalla y el que se derrite chapotea.
  * - La sobrecarga (T-042) suena al encenderse (una alarma) y al apagarse (un respiro); cae Morris, su derrota.
+ * - La estatua dormida de Michelangelo (T-056): la semilla que le da suena a piedra (como en un acorazado) y, cuando se vacia y
+ *   vuelve llena, un destello desde donde esta (la moneda que suelta suena al cobrarla, como la de un enemigo). Despierta, cae
+ *   como un jefe: su derrota.
  */
 export function combatCues(events: readonly CombatEvent[], before: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
@@ -70,7 +73,8 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
       case 'hit': {
         const element = bulletElement.get(event.bulletId) ?? null;
         const kind = enemies.get(event.enemyId)?.kind;
-        const armored = kind === 'armored' || kind === 'copycatArmored' || kind === 'lurkerArmored';
+        // La estatua de Michelangelo (T-056) es marmol: suena duro, como un acorazado.
+        const armored = kind === 'armored' || kind === 'copycatArmored' || kind === 'lurkerArmored' || kind === 'michelangelo';
         cues.push(at(element === null && armored ? 'hitArmor' : HIT_OF[element ?? 'none'], event.at.x));
         break;
       }
@@ -102,6 +106,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         else if (event.kind === 'elkCloner') cues.push(at('elkClonerDefeated', event.at.x));
         else if (event.kind === 'brain') cues.push(at('brainDefeated', event.at.x));
         else if (event.kind === 'morris') cues.push(at('morrisDefeated', event.at.x));
+        else if (event.kind === 'michelangelo') cues.push(at('michelangeloDefeated', event.at.x));
         else if (!bossDown && !blasted.has(event.enemyId)) cues.push(at('enemyKilled', event.at.x));
         break;
       case 'enemyEscaped':
@@ -166,6 +171,9 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         if (event.healed > 0) cues.push(at('morrisHeal', x));
         break;
       }
+      case 'statueRefilled':
+        cues.push(at('statueRefill', event.at.x));
+        break;
       case 'overloaded':
         if (event.active) cues.push(centered('overloadOn'));
         else if (!bossDown) cues.push(centered('overloadOff'));
@@ -185,14 +193,31 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
  * Lo que suena con las rondas: el inicio del ataque, la ronda superada y cada gusano que suelta Morris (T-042). Tras la
  * ultima ronda del brote (`rounds` son las suyas, T-018) suena la victoria, que la pone la escena con su celebracion. El grito
  * de Creeper suena con su bocadillo.
+ *
+ * La estatua de Michelangelo (T-056), desde su casilla: el crujido de la casilla que se agrieta al empezar la preparacion
+ * (MI-06), el golpe al caer en ella al empezar el ataque (y, si aplasto algo, lo que suena al romperse: la planta, el muro o
+ * el hielo, MI-08) y el retumbo al despertar (MI-05). `before`, el estado de antes del paso de la ronda: con el se sabe que
+ * aplasto y donde despierta; sin el, lo aplastado suena a planta y el despertar sale sin paneo.
  */
-export function roundCues(events: readonly RoundEvent[], rounds: number): SfxCue[] {
+export function roundCues(events: readonly RoundEvent[], rounds: number, before?: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
   for (const event of events) {
     if (event.type === 'attackStarted') cues.push(centered('attackStarted'));
     else if (event.type === 'roundCleared' && event.index + 1 < rounds) cues.push(centered('roundCleared'));
     // Morris suelta un gusano (T-042, MR-07): un plop por el lado de los agujeros, de donde sale.
     else if (event.type === 'brooded') cues.push(at('morrisBrood', BOARD.columns));
+    else if (event.type === 'landingMarked') cues.push(at('statueMark', event.cell.col + 0.5));
+    else if (event.type === 'statueLanded') {
+      const x = event.to.col + 0.5;
+      cues.push(at('statueLand', x));
+      if (event.crushed) {
+        const kind = before?.plants[event.crushed.lane]?.[event.crushed.col]?.kind;
+        cues.push(at(kind === 'wall' ? 'wallBreak' : kind === 'ice' ? 'iceBreak' : 'plantDestroyed', event.crushed.col + 0.5));
+      }
+    } else if (event.type === 'statueWoke') {
+      const statue = before?.enemies.find((enemy) => enemy.id === event.enemyId);
+      cues.push(statue ? at('statueWake', statue.x) : centered('statueWake'));
+    }
   }
   return cues;
 }

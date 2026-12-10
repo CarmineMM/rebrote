@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { stepCombat } from '../core/combat';
+import { createMatch, createPlant, type Plant } from '../core/match';
 import { FIRST_OUTBREAK, type OutbreakId } from '../core/outbreaks';
+import { createShooter } from '../core/plants';
+import { findStatue, landStatue, wakeStatue } from '../core/statue';
 import { simulate, type BotStyle, type SimResult } from './bot';
 
 /**
@@ -38,7 +42,17 @@ function report(outbreak: OutbreakId, style: BotStyle, results: readonly SimResu
       `${minutes(average(results.map((r) => r.timeMs)))} min de media · combate final ${Math.round(average(fights) / 1000)} s de media · ` +
       `ataque de cada ronda superada (s): ${perRound.join(', ')}`,
   );
-  console.table(results.map((r) => ({ resultado: r.outcome, ronda: r.round, vidas: r.lives, minutos: minutes(r.timeMs), jefe_s: r.bossFightMs === null ? '-' : Math.round(r.bossFightMs / 1000) })));
+  console.table(
+    results.map((r) => ({
+      resultado: r.outcome,
+      ronda: r.round,
+      vidas: r.lives,
+      minutos: minutes(r.timeMs),
+      jefe_s: r.bossFightMs === null ? '-' : Math.round(r.bossFightMs / 1000),
+      // T-056: si cruzo el jefe y lo que aplasto la estatua de Michelangelo.
+      ...(outbreak === 'michelangelo' ? { cruzo_el_jefe: r.bossEscaped, aplastadas: r.crushed } : {}),
+    })),
+  );
 }
 
 describe('brote 2: Elk Cloner (T-026)', () => {
@@ -185,5 +199,56 @@ describe('brote 4: Morris (T-042)', () => {
         report('morris', style, results, baseLevel);
       }
     }
+  });
+});
+
+/**
+ * Brote 5: Michelangelo (T-056). Lo que pide la task: un bot que no mira donde salta la estatua pierde mas plantas; uno que
+ * arranca lo que hay en la casilla marcada, menos. Se mide con nivel base 1, 3 y 5 y se anota (no se exige ganar: con las
+ * tropas desde el nivel 4, MI-11, los bots no ganan ninguna; lo que da esta en `docs/specs/08-brote-5-michelangelo.md`). Y el
+ * combate final por separado: con la estatua despierta en la columna 2, dos disparadoras de 3 canones y nivel 5 delante, de fuego
+ * y de hielo, la tumban; dos normales, no.
+ */
+const STATUE_BLIND: BotStyle = { ...AREA_STRONG, name: 'con area y 3 canones, sin mirar la estatua' };
+const STATUE_DODGE: BotStyle = { ...AREA_STRONG, name: 'con area y 3 canones, arrancando lo de la casilla marcada', statue: 'dodge' };
+const STATUE_DOORS: BotStyle = { ...DOORS_STRONG, name: 'con disparadoras con escudo, arrancando lo de la casilla marcada', statue: 'dodge' };
+
+describe('brote 5: Michelangelo (T-056)', () => {
+  it('el que mira donde salta la estatua pierde menos plantas aplastadas que el que no', () => {
+    let blind = 0;
+    let dodge = 0;
+    for (const baseLevel of [1, 3, 5]) {
+      const blindRuns = play('michelangelo', STATUE_BLIND, baseLevel);
+      const dodgeRuns = play('michelangelo', STATUE_DODGE, baseLevel);
+      report('michelangelo', STATUE_BLIND, blindRuns, baseLevel);
+      report('michelangelo', STATUE_DODGE, dodgeRuns, baseLevel);
+      blind += blindRuns.reduce((sum, r) => sum + r.crushed, 0);
+      dodge += dodgeRuns.reduce((sum, r) => sum + r.crushed, 0);
+    }
+    console.log(`\nmichelangelo · plantas aplastadas por la estatua: ${blind} sin mirar, ${dodge} mirando`);
+    expect(dodge).toBeLessThan(blind);
+  });
+
+  it('con disparadoras con escudo como puerta (se anota)', () => {
+    for (const baseLevel of [3, 5]) report('michelangelo', STATUE_DOORS, play('michelangelo', STATUE_DOORS, baseLevel), baseLevel);
+  });
+
+  it('el combate final se gana preparando su carril: fuego y hielo delante de la estatua', () => {
+    const level5 = (element: 'fire' | 'ice' | null) => createPlant({ ...createShooter(5), cannons: 3, element });
+    const duel = (front: Plant, back: Plant) => {
+      let state = wakeStatue(landStatue(createMatch(0, 4, 'michelangelo'), { lane: 2, col: 2 }).state).state;
+      state = { ...state, round: { ...state.round, phase: 'attack' }, plants: state.plants.map((row, lane) => (lane === 2 ? row.map((sown, col) => (col === 0 ? front : col === 1 ? back : sown)) : row)) };
+      let ms = 0;
+      while (ms < 300_000 && findStatue(state) && state.lives > 0) {
+        state = stepCombat(state, 50).state;
+        ms += 50;
+      }
+      return { fell: state.lives > 0 && !findStatue(state), seconds: Math.round(ms / 1000) };
+    };
+    const plain = duel(level5(null), level5(null));
+    const prepared = duel(level5('ice'), level5('fire'));
+    console.log(`\nmichelangelo · combate final: dos normales, ${plain.fell ? 'cae' : 'cruza'} en ${plain.seconds} s; hielo y fuego, ${prepared.fell ? 'cae' : 'cruza'} en ${prepared.seconds} s`);
+    expect(plain.fell).toBe(false);
+    expect(prepared.fell).toBe(true);
   });
 });

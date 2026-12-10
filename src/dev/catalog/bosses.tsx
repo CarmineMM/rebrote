@@ -1,8 +1,8 @@
 import * as Phaser from 'phaser';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BRAIN, CREEPER, ELK_CLONER, ENEMIES, MORRIS, OUTBREAKS } from '../../game/config/balance';
-import { enemyMaxHp, isBoss, type BossKind } from '../../game/core/combat';
+import { BRAIN, CREEPER, ELK_CLONER, ENEMIES, MICHELANGELO, MORRIS, OUTBREAKS } from '../../game/config/balance';
+import { enemyMaxHp, isBoss, statueSleepHp, type BossKind } from '../../game/core/combat';
 import { BRAIN_DESIGN } from '../../game/view/brainArt';
 import { MORRIS_DESIGN } from '../../game/view/morrisArt';
 import { ELK_HUB } from '../../game/view/elkClonerArt';
@@ -31,10 +31,17 @@ const BOSS_NUMBERS: Record<BossKind, { readonly name: string; readonly values: o
   elkCloner: { name: 'ELK_CLONER', values: ELK_CLONER },
   brain: { name: 'BRAIN', values: BRAIN },
   morris: { name: 'MORRIS', values: MORRIS },
+  michelangelo: { name: 'MICHELANGELO', values: MICHELANGELO },
 };
 
-/** Los que tienen fase 2 (cara roja, mas rapidos; Morris, ya retirado y con prisa, T-051): se ensena su ficha en las dos. */
-const ENRAGES: Record<BossKind, boolean> = { creeper: true, elkCloner: false, brain: true, morris: true };
+/**
+ * Los que tienen fase 2 (cara roja, mas rapidos; Morris, ya retirado y con prisa, T-051; Michelangelo, despierto, T-056): se
+ * ensena su ficha en las dos.
+ */
+const ENRAGES: Record<BossKind, boolean> = { creeper: true, elkCloner: false, brain: true, morris: true, michelangelo: true };
+
+/** Lo que dice la casilla de su fase 2: Michelangelo (T-056) no se enfada, despierta. */
+const ENRAGE_LABEL: Partial<Record<BossKind, string>> = { michelangelo: 'Verlo despierto' };
 
 /** Un valor de `balance.ts` en una linea: numeros con su separador, listas separadas por comas y objetos por partes. */
 function flatten(values: object, prefix = ''): Array<[string, string]> {
@@ -71,7 +78,7 @@ function BossEntry({ boss, scene }: { boss: BossKind; scene: Phaser.Scene | null
         <EntityCard info={card} />
         {ENRAGES[boss] && (
           <label className="cat-check">
-            <input type="checkbox" checked={enraged} onChange={(event) => setEnraged(event.target.checked)} /> Ver su fase 2
+            <input type="checkbox" checked={enraged} onChange={(event) => setEnraged(event.target.checked)} /> {ENRAGE_LABEL[boss] ?? 'Ver su fase 2'}
           </label>
         )}
       </div>
@@ -81,6 +88,7 @@ function BossEntry({ boss, scene }: { boss: BossKind; scene: Phaser.Scene | null
           <small>
             {outbreak && round ? `brote ${index + 1}, ronda ${roundIndex + 1} de ${outbreak.rounds.length}` : 'aún sin brote'} · vida en la partida{' '}
             {num(enemyMaxHp(boss))}
+            {boss === 'michelangelo' ? ` despierto; dormido, ${num(statueSleepHp())} al aparecer en la ronda 1` : ''}
           </small>
         </h3>
         {round && (

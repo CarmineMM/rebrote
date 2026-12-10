@@ -15,17 +15,22 @@ interface BossBarProps {
  * apaga en el morado de la silueta, con los ojos en verde) y marca donde entra en su fase 2. La de Morris (T-042), un ovillo de
  * gusanos, dice cada cuanto suelta uno (MR-07) o, mientras muerde algo sin pararse (MR-06), que va a media marcha; marca donde se
  * retira (T-051) y, mientras lo hace, late y lo dice (bajo tierra, se apaga); al salir curado (RT-06), la barra destella en verde, y
- * despues dice que va con prisa y cuanto. Lo que pierde se ve primero
+ * despues dice que va con prisa y cuanto. La de Michelangelo (T-056), una placa de marmol: dormido dice que se recupera (no se le
+ * puede vencer: al vaciarse vuelve llena) y se ve gris y quieta; despierto se le encienden las grietas y late, y mientras muerde
+ * sin pararse lo dice como Morris. Lo que pierde se ve primero
  * en claro y luego se va; derrotado, lo dice cada uno a su manera. React solo pinta: la vida vive en core y llega por
  * EventBus.
  */
 export function BossBar({ boss }: BossBarProps) {
-  const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood } = boss;
+  const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue } = boss;
   const fraction = Math.max(0, Math.min(1, hp / maxHp));
   const down = hp <= 0;
   const reciting = poem?.warning ?? false;
   const veiled = !down && hidden === true;
-  const chewing = !down && brood?.chewing === true;
+  const chewing = !down && (brood?.chewing === true || statue?.chewing === true);
+  // Michelangelo (T-056): dormido, la barra se apaga en gris; despierto, sus grietas laten.
+  const asleep = !down && statue?.awake === false;
+  const awake = !down && statue?.awake === true;
   // Morris (T-051): a mitad de su retirada late en ambar; bajo tierra, ademas, se apaga.
   const retreating = !down && brood?.retreat != null;
   const buried = !down && brood?.retreat === 'buried';
@@ -34,31 +39,36 @@ export function BossBar({ boss }: BossBarProps) {
   const retreatUsed = retreating || retreated;
   const state =
     (down ? ' is-down' : enraged ? ' is-enraged' : reciting ? ' is-reciting' : retreating ? ' is-retreating' : chewing ? ' is-chewing' : '') +
-    (veiled ? ' is-hidden' : buried ? ' is-buried' : '');
+    (veiled ? ' is-hidden' : buried ? ' is-buried' : '') +
+    (asleep ? ' is-asleep' : awake ? ' is-awake' : '');
   const t = useText();
+  // Michelangelo (T-056): dormido se recupera; despierto, si muerde sin pararse, lo dice como Morris.
+  const statueStatus = statue ? (!statue.awake ? t.boss.asleep : statue.chewing ? t.boss.chewing : t.boss.awake) : null;
   const status = down
     ? t.boss.caught[kind]
     : poem
       ? poem.warning
         ? t.boss.poemNow
         : t.boss.poemIn(poem.every - poem.sung)
-      : hidden !== null
-        ? hidden
-          ? t.boss.hidden(enraged)
-          : t.boss.revealed(enraged)
-        : brood
-          ? brood.retreat === 'buried'
-            ? t.boss.burrowed
-            : brood.retreat === 'back'
-              ? t.boss.retreating
-              : brood.chewing
-                ? t.boss.chewing
-                : brood.rush !== null
-                  ? t.boss.rushing(formatPercent(brood.rush - 1))
-                  : t.boss.brood(formatSeconds(brood.everyMs))
-          : enraged
-          ? t.boss.phase2
-          : t.boss.phase1;
+      : statueStatus !== null
+        ? statueStatus
+        : hidden !== null
+          ? hidden
+            ? t.boss.hidden(enraged)
+            : t.boss.revealed(enraged)
+          : brood
+            ? brood.retreat === 'buried'
+              ? t.boss.burrowed
+              : brood.retreat === 'back'
+                ? t.boss.retreating
+                : brood.chewing
+                  ? t.boss.chewing
+                  : brood.rush !== null
+                    ? t.boss.rushing(formatPercent(brood.rush - 1))
+                    : t.boss.brood(formatSeconds(brood.everyMs))
+            : enraged
+              ? t.boss.phase2
+              : t.boss.phase1;
   const width = { '--boss-hp': `${fraction * 100}%` } as CSSProperties;
 
   return (

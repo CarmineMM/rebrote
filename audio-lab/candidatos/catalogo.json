@@ -2078,6 +2078,220 @@
       ]
     },
     {
+      "id": "michelangeloTalk",
+      "about": "Michelangelo habla en su bocadillo de piedra (T-056): dos silabas graves y lentas, de alguien que acaba de despertar, con un roce de piedra",
+      "spec": {
+        "bus": "world",
+        "volume": 0.45,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 0,
+        "pitchJitter": 0.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/michelangeloTalk",
+          "source": "jsfxr: receta `voiceLow` (velocidad 0.75, -2 dB) + jsfxr: receta `voiceLow` (velocidad 0.6, -4 dB, +130 ms) + Kenney Impact Sounds: `footstep_concrete_001.ogg` (sin agudos por encima de 2500 Hz, -14 dB)",
+          "seconds": 0.17
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/michelangeloTalk/1",
+          "source": "Kenney Sci-Fi Sounds: `computerNoise_002.ogg` (recortado 0-380 ms, -4 dB)",
+          "seconds": 0.378,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/michelangeloTalk/2",
+          "source": "Kenney Digital Audio: `lowThreeTone.ogg` (recortado 0-400 ms, -4 dB)",
+          "seconds": 0.3,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "statueMark",
+      "about": "Se agrieta la casilla a la que saltara la estatua (T-056, MI-06): un crujido suave de piedra que se raja",
+      "spec": {
+        "bus": "world",
+        "volume": 0.55,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/statueMark",
+          "source": "Kenney Impact Sounds: `impactMining_002.ogg` (velocidad 1.25, sin agudos por encima de 4000 Hz, -6 dB) + Kenney RPG Audio: `creak2.ogg` (recortado 0-350 ms, -10 dB, +60 ms)",
+          "seconds": 0.442
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/statueMark/1",
+          "source": "Kenney Impact Sounds: `impactPlate_light_002.ogg` (velocidad 0.8, -4 dB)",
+          "seconds": 0.533,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/statueMark/2",
+          "source": "Kenney Interface Sounds: `scratch_002.ogg` (velocidad 0.8) + Kenney Impact Sounds: `footstep_concrete_002.ogg` (-6 dB)",
+          "seconds": 0.152,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "statueLand",
+      "about": "La estatua cae en su casilla al empezar el ataque (T-056): un golpe pesado de marmol que retumba",
+      "spec": {
+        "bus": "world",
+        "volume": 0.9,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.3,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/statueLand",
+          "source": "Kenney Impact Sounds: `impactPlate_heavy_001.ogg` (velocidad 0.75) + Kenney Sci-Fi Sounds: `lowFrequency_explosion_000.ogg` (recortado 0-700 ms, -6 dB) + Kenney Impact Sounds: `impactMining_003.ogg` (-6 dB, +60 ms)",
+          "seconds": 0.694
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/statueLand/1",
+          "source": "Kenney Impact Sounds: `impactPunch_heavy_002.ogg` (velocidad 0.8) + Kenney Impact Sounds: `footstep_concrete_004.ogg` (-4 dB, +50 ms)",
+          "seconds": 0.53,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/statueLand/2",
+          "source": "Kenney Impact Sounds: `impactMining_000.ogg` (velocidad 0.8) + Kenney Sci-Fi Sounds: `lowFrequency_explosion_001.ogg` (recortado 0-600 ms, -8 dB)",
+          "seconds": 0.993,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "statueRefill",
+      "about": "La estatua dormida se vacia y vuelve llena (T-056, MI-03): un destello de piedra pulida, como una campanilla",
+      "spec": {
+        "bus": "world",
+        "volume": 0.55,
+        "maxVoices": 1,
+        "minGapMs": 400,
+        "burst": 0,
+        "pitchJitter": 0.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/statueRefill",
+          "source": "Kenney Impact Sounds: `impactBell_heavy_002.ogg` (recortado 0-700 ms, velocidad 1.6, -10 dB) + Kenney Interface Sounds: `glass_004.ogg` (-4 dB, +40 ms)",
+          "seconds": 0.689
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/statueRefill/1",
+          "source": "Kenney Interface Sounds: `glass_003.ogg` (velocidad 0.85) + Kenney Digital Audio: `powerUp2.ogg` (recortado 0-300 ms, -10 dB)",
+          "seconds": 0.285,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/statueRefill/2",
+          "source": "Kenney Impact Sounds: `impactGlass_light_003.ogg` (velocidad 0.7, -2 dB)",
+          "seconds": 0.295,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "statueWake",
+      "about": "La estatua despierta (T-056, MI-05): un retumbo grave mientras el marmol se raja por todas partes",
+      "spec": {
+        "bus": "world",
+        "volume": 0.9,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/statueWake",
+          "source": "Kenney Sci-Fi Sounds: `lowFrequency_explosion_001.ogg` (recortado 0-1200 ms, velocidad 0.8) + Kenney Impact Sounds: `impactMining_001.ogg` (-4 dB, +250 ms) + Kenney Impact Sounds: `impactMining_004.ogg` (-6 dB, +600 ms) + Kenney Impact Sounds: `impactPlate_heavy_003.ogg` (velocidad 0.8, -4 dB, +900 ms)",
+          "seconds": 1.309
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/statueWake/1",
+          "source": "Kenney Sci-Fi Sounds: `spaceEngineLow_001.ogg` (recortado 0-1200 ms, -2 dB) + Kenney Impact Sounds: `impactMining_002.ogg` (+400 ms) + Kenney Impact Sounds: `impactMining_003.ogg` (-3 dB, +800 ms)",
+          "seconds": 1.498,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/statueWake/2",
+          "source": "jsfxr: receta `rage` (velocidad 0.6) + Kenney Impact Sounds: `impactPunch_heavy_003.ogg` (velocidad 0.8, +500 ms)",
+          "seconds": 1.065,
+          "recipes": [
+            {
+              "name": "rage",
+              "code": "34T6PkyDSCg1eVgkvBbVnuohFy3iRjan2cJBmXd47eXVewSbR7xegyiEGf9wE7jSztYzi8jxRft7ZNasTaDSse5PVFW87sbHQjGX9Zw6hNgLYqNDrRHCmYakf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "michelangeloDefeated",
+      "about": "Cae Michelangelo (T-056): un apagon que baja y el marmol que se desmorona en trozos",
+      "spec": {
+        "bus": "world",
+        "volume": 0.9,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/michelangeloDefeated",
+          "source": "Kenney Digital Audio: `phaserDown3.ogg` + Kenney Impact Sounds: `impactMining_000.ogg` (+200 ms) + Kenney Impact Sounds: `impactMining_002.ogg` (-3 dB, +380 ms) + Kenney Impact Sounds: `footstep_concrete_003.ogg` (-4 dB, +520 ms)",
+          "seconds": 1.083
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/michelangeloDefeated/1",
+          "source": "Kenney Sci-Fi Sounds: `explosionCrunch_001.ogg` (-2 dB) + Kenney Impact Sounds: `impactMining_004.ogg` (+250 ms)",
+          "seconds": 1.357,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/michelangeloDefeated/2",
+          "source": "jsfxr: receta `powerDown` + Kenney Impact Sounds: `impactPlate_heavy_004.ogg` (+300 ms)",
+          "seconds": 0.927,
+          "recipes": [
+            {
+              "name": "powerDown",
+              "code": "11111Fc13SdX6aXTZbZ5RD9BTDuZmocvi5NhcTFyZM5MxbBzYnRhp6aGcP5RsBLnbktMNBTmEnyB3Wat5ruouqjqh31ZfVJ67VUxRkiE5qfYrgo78nWiK56F"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "relocate",
       "about": "Recolocar una disparadora (T-021): sale de la tierra con un tirón y se vuelve a plantar con un bloop",
       "spec": {

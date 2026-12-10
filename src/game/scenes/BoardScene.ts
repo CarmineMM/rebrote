@@ -4,7 +4,8 @@ import { sfx } from '../audio/sfx';
 import { panAt } from '../audio/voices';
 import { BOARD, BRAIN, CREEPER, ECONOMY, ELK_CLONER, ENEMIES, ICE_WALL, LIMITS, MINE, MORRIS, OVERLOAD, SHIELD } from '../config/balance';
 import { cellAt, cellCenter, type BoardPoint, type Cell } from '../core/board';
-import { enemyMaxHp, enemyReward, isBoss, isBuried, isDefeated, isEnraged, isHidden, isRetreating, overloadFill, poemWarning, spawnEnemy, stepCombat, type BossKind, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
+import { enemyFullHp, enemyMaxHp, enemyReward, isBoss, isBuried, isDefeated, isEnraged, isHidden, isRetreating, overloadFill, poemWarning, spawnEnemy, stepCombat, type BossKind, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
+import { hasStatue } from '../core/statue';
 import { rollKillReward, stepIncome } from '../core/economy';
 import {
   cardCost,
@@ -106,6 +107,7 @@ import { BulletView } from '../view/bulletView';
 import { bossShouts, createBossOmen, createEnemyView, type BossOmen } from '../view/bossView';
 import { BrainView } from '../view/brainView';
 import { MorrisView } from '../view/morrisView';
+import { MichelangeloView, STATUE_LOOK, StatueMark } from '../view/michelangeloView';
 import { BugView } from '../view/bugView';
 import { CreeperView, OMEN_LEAP_MS, bossLoadProgress } from '../view/creeperView';
 import { ElkClonerView } from '../view/elkClonerView';
@@ -148,6 +150,9 @@ import { SCENES } from './keys';
 import { FpsMeter, applyPostFx, fitCamera } from './sceneKit';
 
 /** Solo aspecto y ritmo de las animaciones. Los numeros de juego viven en balance.ts. */
+/** Lo que tarda la estatua de Michelangelo en caer en su casilla (T-056): lo aplastado se va y el suelo tiembla entonces. */
+const MICHELANGELO_LANDING_MS = { leap: STATUE_LOOK.leap.ms, drop: STATUE_LOOK.drop.ms } as const;
+
 const LOOK = {
   highlightOk: 0xfff7d6,
   highlightBlocked: 0xff5a5f,
@@ -362,6 +367,8 @@ export class BoardScene extends Phaser.Scene {
   private wormViews = new Map<number, EnemyView>();
   /** Creeper preparandose a la derecha (T-008), mientras toca verlo. */
   private omen: BossOmen | null = null;
+  /** La casilla agrietada a la que saltara la estatua de Michelangelo (T-056, MI-06): solo en su brote. */
+  private statueMark: StatueMark | null = null;
   /** La partida se perdio porque el Creeper cruzo el jardin (T-008). */
   private lostToBoss = false;
   /** Ultima barra del jefe enviada al HUD, para avisar solo cuando cambia. */
@@ -517,6 +524,9 @@ export class BoardScene extends Phaser.Scene {
     this.cardLabel = new BoardLabel(this, this.fx);
     this.restoreEntities();
     this.syncOmen(false);
+    // T-056: en el brote de Michelangelo, la marca de la casilla a la que saltara (si se carga en la preparacion, ya esta).
+    this.statueMark = hasStatue(this.match.outbreak) ? new StatueMark(this, this.fx) : null;
+    this.statueMark?.sync(this.match.round.landing, false);
 
     this.bindPointer();
     this.bindHud();
@@ -604,7 +614,14 @@ export class BoardScene extends Phaser.Scene {
    * da nada (Creeper), nada.
    */
   rewardKill(at: BoardPoint, enemy: Pick<Enemy, 'kind' | 'clone'>, random?: () => number): void {
-    const base = enemyReward(enemy);
+    this.rewardCoins(at, enemyReward(enemy), random);
+  }
+
+  /**
+   * Suelta `base` monedas en `at`, como un enemigo al caer: casi siempre se cobran solas y a veces quedan en el suelo para
+   * recogerlas (T-010). La estatua de Michelangelo, al vaciarse (T-056, MI-03), tambien.
+   */
+  rewardCoins(at: BoardPoint, base: number, random?: () => number): void {
     if (base <= 0) return;
     const reward = rollKillReward(base, random);
     if (reward.kind === 'auto') {
@@ -934,11 +951,22 @@ export class BoardScene extends Phaser.Scene {
     // Con un tour de ayuda en pantalla (T-013) la preparacion no descuenta: en ella no hay enemigos, asi que no hay nada
     // mas que parar. "¡Que vengan!" sigue adelantando el ataque.
     const holding = this.tourHold && this.match.round.phase === 'prep';
+    const beforeRound = this.match;
     const round = stepRound(this.match, holding ? 0 : delta, SCENERY.holeX);
     this.match = round.state;
     this.showSpawned(round.spawned);
     round.events.forEach((event) => this.showRoundEvent(event));
-    sfx.playCues(roundCues(round.events, roundCount(this.match.outbreak)));
+    // T-056: la casilla agrietada sigue al estado (se marca al empezar la preparacion y se va al saltar la estatua).
+    this.statueMark?.sync(this.match.round.landing);
+    // T-056: con el estado de antes, lo que aplasta la estatua suena segun lo que era, y su despertar, desde su columna. Su golpe
+    // suena cuando cae en pantalla, al acabar el salto (o la caida del cielo), no cuando despega.
+    const rounds = roundCount(this.match.outbreak);
+    sfx.playCues(roundCues(round.events.filter((event) => event.type !== 'statueLanded'), rounds, beforeRound));
+    for (const event of round.events) {
+      if (event.type !== 'statueLanded') continue;
+      const landMs = event.from ? MICHELANGELO_LANDING_MS.leap : MICHELANGELO_LANDING_MS.drop;
+      this.time.delayedCall(landMs, () => sfx.playCues(roundCues([event], rounds, beforeRound)));
+    }
 
     const income = stepIncome(this.match, delta);
     this.match = income.state;
@@ -1052,7 +1080,33 @@ export class BoardScene extends Phaser.Scene {
         // Morris suelta un gusano (T-042, MR-07): se le desprende uno; el de verdad sale por el agujero (`showSpawned`).
         this.morrisView()?.brooded(event.lane);
         break;
+      // La estatua de Michelangelo (T-056). La marca de la casilla la pinta `statueMark` siguiendo al estado.
+      case 'landingMarked':
+        break;
+      case 'statueLanded': {
+        const view = this.statueView(event.enemyId);
+        if (event.from) view?.leap(event.from);
+        else view?.appear();
+        // Lo que aplasta (MI-08) se va como lo destruido a mordiscos, cuando cae, no antes.
+        const crushed = event.crushed;
+        if (crushed) this.time.delayedCall(event.from ? MICHELANGELO_LANDING_MS.leap : MICHELANGELO_LANDING_MS.drop, () => this.showEvent({ type: 'plantDestroyed', cell: crushed }));
+        this.time.delayedCall(event.from ? MICHELANGELO_LANDING_MS.leap : MICHELANGELO_LANDING_MS.drop, () => this.cameras.main.shake(260, 0.006));
+        break;
+      }
+      case 'statueWoke': {
+        this.statueView(event.enemyId)?.woke();
+        const at = perspective.toScreen({ x: BOARD.columns / 2, y: BOARD.lanes / 2 - 0.4 });
+        this.fx.floatText(text().board.statueWoke, at.x, at.y, LOOK.poemText);
+        this.cameras.main.shake(420, 0.007);
+        break;
+      }
     }
+  }
+
+  /** La vista de la estatua de Michelangelo (T-056), si es la de `id`. */
+  private statueView(id: number): MichelangeloView | null {
+    const view = this.wormViews.get(id);
+    return view instanceof MichelangeloView ? view : null;
   }
 
   /**
@@ -1224,7 +1278,9 @@ export class BoardScene extends Phaser.Scene {
         const view = this.wormViews.get(event.enemyId);
         view?.die();
         this.wormViews.delete(event.enemyId);
-        if (view instanceof CreeperView || view instanceof ElkClonerView || view instanceof BrainView || view instanceof MorrisView) this.cameras.main.shake(380, 0.008);
+        if (view instanceof CreeperView || view instanceof ElkClonerView || view instanceof BrainView || view instanceof MorrisView || view instanceof MichelangeloView) {
+          this.cameras.main.shake(380, 0.008);
+        }
         this.rewardKill(event.at, event);
         break;
       }
@@ -1301,6 +1357,11 @@ export class BoardScene extends Phaser.Scene {
       case 'surfaced':
         this.morrisView()?.surface(event.healed / enemyMaxHp('morris'));
         this.cameras.main.shake(220, 0.004);
+        break;
+      case 'statueRefilled':
+        // La estatua dormida se vacio (T-056, MI-03): destella, vuelve llena y suelta su moneda, como un enemigo al caer.
+        this.statueView(event.enemyId)?.refilled();
+        this.rewardCoins(event.at, event.reward);
         break;
       case 'overloaded':
         // La sobrecarga (T-042): al encenderse, su rotulo en el centro del cesped y un temblor; a Morris, si esta, le entra el
@@ -2400,7 +2461,7 @@ export class BoardScene extends Phaser.Scene {
       const enemy = this.match.enemies.find((e) => e.id === target.id);
       if (!enemy) return;
       data = enemyInfo(enemy, this.match.overload);
-      subject = { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: enemy.haste > 1, clone: enemy.clone, variant: enemy.variant };
+      subject = { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: enemy.haste > 1, clone: enemy.clone, variant: enemy.variant, awake: enemy.statue?.awake };
     } else if (target.kind === 'plant') {
       const plant = plantAt(this.match, target.cell);
       if (!plant) return;
@@ -2931,11 +2992,14 @@ export class BoardScene extends Phaser.Scene {
         kind,
         name: text().info.enemy.names[kind],
         hp: Math.max(0, Math.ceil(boss.hp)),
-        maxHp: enemyMaxHp(kind),
+        // La estatua de Michelangelo (T-056): su vida entera crece cada vez que se vacia dormida.
+        maxHp: enemyFullHp(boss),
         enraged: isEnraged(boss),
         // Creeper marca donde salta; Brain (T-039), donde entra en su fase 2; Morris (T-051), donde se retira.
         jumpAt: kind === 'creeper' ? [...CREEPER.jumpAt] : kind === 'brain' ? [BRAIN.enragedBelow] : kind === 'morris' ? [MORRIS.retreat.below] : [],
         poem: boss.recital ? { sung: Math.min(boss.recital.sung, ELK_CLONER.poemEvery), every: ELK_CLONER.poemEvery, warning: poemWarning(boss) !== null } : null,
+        // Michelangelo (T-056): dormido (se recupera) o despierto, y si muerde sin pararse.
+        statue: boss.statue ? { awake: boss.statue.awake, chewing: boss.statue.awake && boss.attackMs !== null } : null,
         hidden: boss.revealMs === null ? null : isHidden(boss),
         // Morris (T-042): cada cuanto suelta ahora un gusano (MR-07), en decimas de segundo para no avisar al HUD en cada
         // fotograma, si muerde algo sin pararse (MR-06) y su retirada (T-051).

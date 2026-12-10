@@ -1,7 +1,8 @@
 import { BOARD, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } from '../config/balance';
 import { isMilestone, milestonesReached } from './levels';
 import { isOnBoard, type Cell } from './board';
-import { enemyHalfLength, isOutOfReach, type Enemy, type Grenade } from './combat';
+import { enemyHalfLength, isAsleep, isOutOfReach, type Enemy, type Grenade } from './combat';
+import { statueBlocks } from './statue';
 import type { IceBlock, MatchState, Plant, Sown } from './match';
 import { plantMaxHp } from './plants';
 
@@ -197,7 +198,8 @@ export function relocateBlocker(state: MatchState, from: Cell, to: Cell): Reloca
   if (source) return source;
   if (!isOnBoard(to)) return 'off-board';
   if (from.lane === to.lane && from.col === to.col) return 'same-cell';
-  return sownIn(state, to) ? 'occupied' : null;
+  // La estatua dormida de Michelangelo (T-056) ocupa su casilla.
+  return sownIn(state, to) || statueBlocks(state, to) ? 'occupied' : null;
 }
 
 /** Casillas vacias a las que se puede llevar la planta de `from`. */
@@ -299,7 +301,7 @@ export function iceWallBlocker(state: MatchState, cell: Cell): IceWallBlocker | 
   if (power) return power;
   const cells = iceWallCellsIn(state, cell);
   if (cells.length === 0) return 'off-board';
-  return cells.some((c) => sownIn(state, c)) ? 'occupied' : null;
+  return cells.some((c) => sownIn(state, c) || statueBlocks(state, c)) ? 'occupied' : null;
 }
 
 /** Un enemigo que estaba dentro de una casilla del muro y sale de ella: de donde a donde (centro, en casillas). */
@@ -318,7 +320,8 @@ export interface IcePush {
  * no esta dentro.
  */
 export function icePushOf(state: MatchState, enemy: Enemy, cell: Cell): number | null {
-  if (enemy.lane !== cell.lane || enemy.hp <= 0 || isOutOfReach(enemy)) return null;
+  // La estatua dormida (T-056) es marmol: no se mueve (y su casilla no admite el muro, `iceWallBlocker`).
+  if (enemy.lane !== cell.lane || enemy.hp <= 0 || isOutOfReach(enemy) || isAsleep(enemy)) return null;
   if (enemy.x < cell.col || enemy.x >= cell.col + 1) return null;
   const half = enemyHalfLength(enemy);
   const back = cell.col + 1 + half;
