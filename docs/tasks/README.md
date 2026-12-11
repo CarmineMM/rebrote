@@ -62,6 +62,8 @@ Una task por archivo. El tamaño es orientativo.
 | T-056 | [Jefe] Michelangelo, la estatua, y las rondas del brote 5 | Completada (10 dic 2026, 0.18.0) | L | T-053 | Ninguna (MI-01 a MI-14 cerradas: la recomendación, y MI-11 por Carmine) |
 | T-057 | [Historia] Cinemática: saliendo del refugio | Completada (11 dic 2026, 0.18.1) | M | T-053, T-054, T-055, T-056 | Ninguna (SA-01 a SA-04 cerradas: la recomendación) |
 | T-058 | [Interfaz] Ruta: el refugio, la salida y el viaje | Completada (11 dic 2026, 0.18.2) | M | T-053 | Ninguna (RS-01 a RS-03 cerradas: la recomendación) |
+| T-059 | [Desarrollo] Código y documentación más fáciles de trabajar para la IA | Pendiente | L | Ninguna (antes de T-060, no en paralelo) | OC-01 a OC-10 |
+| T-060 | [Rendimiento] Más FPS y menos bajones, sin bajar la calidad | Pendiente | L | Ninguna (mejor después de T-059) | RD-01 a RD-08 |
 
 ## Estados
 
@@ -85,6 +87,8 @@ T-001, T-002, T-006, T-004, T-005, T-003, T-007, T-008, T-009, T-010, T-011, T-0
 En espera (26 nov 2026): T-050, el suelo del tablero. Las raíces al sol estuvieron en el juego un día; el 27 nov 2026 Carmine volvió al césped a cuadros de siempre. Falta la prueba de la captura y el QA en GPU y móvil para cerrarla. Es la primera de la diferenciación visual; después vendrán la bandeja de cartas, la mina y el muro, aún sin task. El aviso de beta (T-044) sale tras el final del último brote, hoy el 4, que ya está entero (T-041 a T-043): su diseño está en `../specs/07-brote-4-morris.md` y su historia en `../specs/04-historia.md`.
 
 Pendiente (9 dic 2026): el brote 5, Michelangelo, el primero del segundo acto. Orden sugerido: T-053 (el brote en preparación), T-055 (la música, no depende de nada), T-054 (el escenario de afuera, con galería primero), T-056 (el jefe), T-058 (la ruta; hecha el 11 dic 2026, 0.18.2) y T-057 (la cinemática, al final porque usa el escenario, la música y la estatua; hecha el 11 dic 2026, 0.18.1). Su diseño está en `../specs/08-brote-5-michelangelo.md`.
+
+Pendiente (11 dic 2026): las dos de optimización, pedidas por Carmine. T-059 (código y documentación para la IA) y T-060 (rendimiento del juego, sin bajar la calidad). Las dos miden antes y después, y descartan lo que no mejora o baja la calidad. Tocan los mismos archivos: van una detrás de otra, T-059 primero. Los fps de T-060 se miden en equipos con GPU, no en la VM de desarrollo.
 
 Al cerrar una task se sube la versión del juego (ADR-0017). Mientras el juego esté en desarrollo, ninguna task migra datos guardados (ADR-0014).
 
