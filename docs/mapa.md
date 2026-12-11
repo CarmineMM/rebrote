@@ -1,0 +1,399 @@
+# Mapa del código
+
+Una línea por archivo de `src/` y `scripts/`: la primera frase de su comentario de cabecera. Lo escribe `npm run mapa` (T-059, ADR-0029) y no se edita a mano: si un archivo cambia de función, se cambia su cabecera y se vuelve a generar. Un test avisa si no coincide.
+
+Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es código (páginas de desarrollo, `public/`) está en `docs/guias/desarrollo.md`.
+
+## scripts/audio/
+
+- `build.ts`: Fabrica los efectos de sonido (T-014, ADR-0013) y la musica de fondo (T-015, `music.ts`): `npm run audio`.
+- `manifest.ts`: Fuente de cada efecto de sonido (`MANIFEST`, T-014) y de cada pista de musica (`MUSIC_MANIFEST`, T-015): de donde sale, la elegida y sus alternativas.
+- `music.ts`: Fabrica la musica de fondo (T-015) dentro de `npm run audio` (`build.ts` llama a `buildMusic`).
+- `sfxr.ts`: Recetas de jsfxr (T-014, S-01): lo digital de los virus y de Creeper.
+
+## scripts/icons/
+
+- `build.ts`: Fabrica el icono del juego (T-028): `npm run icons`.
+- `png.ts`: PNG con paleta y transparencia por color (T-028), para los iconos que sin perdida pesan demasiado.
+
+## scripts/map/
+
+- `build.ts`: Escribe `docs/mapa.md`, el mapa del codigo (T-059, ADR-0029): `npm run mapa`.
+
+## scripts/pantalla/
+
+- `captura.ts`: Abre el juego en un Chromium sin ventana y saca una captura o ejecuta codigo en la pagina (T-059): `node scripts/pantalla/captura.ts`.
+
+## src/
+
+- `App.tsx`: Raiz de React (`App`): decide la pantalla (portada, Invernadero, tablero) y monta el HUD, los menus, las vinetas, los tours y el lienzo de Phaser, hablando con el juego solo por `EventBus` (regla 3).
+- `main.tsx`: Punto de entrada de la aplicacion: instala los efectos de sonido (T-014) y la musica (T-015), escucha la instalacion y las versiones nuevas (T-029) y monta `App` de React con `styles.css`.
+- `styles.css`: Estilos de la interfaz (React): este archivo solo importa, en orden, los de `src/styles/`, uno por pantalla o pieza (T-059).
+
+## src/architecture/
+
+- `codeMap.ts`: Mapa del codigo (T-059, ADR-0029): una linea por archivo de `src/` y `scripts/`, sacada del comentario de cabecera de cada uno.
+- `sizes.ts`: Tope de tamano de los archivos (T-059, OC-06, regla 18): ninguno pasa de `MAX_LINES`, y los que ya pasaban cuando se puso el tope no pueden crecer.
+- `source.ts`: El codigo del repo como texto, para los tests de `src/architecture/` (T-059): cada archivo de `src/` y `scripts/` por su ruta desde la raiz (sin `/` delante).
+
+## src/dev/
+
+- `LivePortrait.tsx`: Retrato animado de un personaje (T-031): parpadea y, si habla, abre y cierra la boca.
+- `bossLab.tsx`: Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`.
+- `bossLabScenes.ts`: Escenas de los jefes: "Aspecto" es la de las propuestas (`/proposals/jefes.html`) y "Movimientos", la del catalogo (`/catalog/jefes.html`, T-040).
+- `bugLab.tsx`: Galeria de las tropas del brote 3 (T-038): `npm run dev` y abrir `/proposals/bichos.html`.
+- `bugLabScenes.ts`: Escenas de la galeria de las tropas del brote 3 (`/proposals/bichos.html`, T-038): solo con `npm run dev`.
+- `characterLab.css`: Galeria de personajes (T-031): solo en desarrollo.
+- `characterLab.tsx`: Galeria de personajes (T-031): `npm run dev` y abrir `/proposals/personajes.html`.
+- `cinematicLab.css`: Propuestas de la cinematica (T-049): solo en desarrollo.
+- `cinematicLab.tsx`: Propuestas de las cinematicas (T-049): `npm run dev` y abrir `/proposals/cinematica.html`.
+- `floorLab.tsx`: Galeria de los suelos del tablero (T-050, fase 1): `npm run dev` y abrir `/proposals/suelo.html`.
+- `floorLabScene.ts`: Escena de la galeria de los suelos del tablero (T-050, fase 1): solo con `npm run dev`, en `/proposals/suelo.html`.
+- `greenhouseBackdrops.tsx`: Decorados de las propuestas del Invernadero (`/proposals/invernadero.html`).
+- `greenhouseLab.css`: Galeria de propuestas del Invernadero: solo en desarrollo.
+- `greenhouseLab.tsx`: Galeria de propuestas del Invernadero: `npm run dev` y abrir `/proposals/invernadero.html`.
+- `greenhouseMockups.tsx`: Maquetas de la galeria del Invernadero (`Mockup`, T-036): tres pantallas con la tienda abierta y el menu a la derecha, con las reglas de verdad de `core/shop.ts` y `core/baseLevel.ts`.
+- `iconLab.css`: Galeria de propuestas del icono (T-028): solo en desarrollo.
+- `iconLab.tsx`: Galeria de propuestas del icono (T-028): `npm run dev` y abrir `/proposals/iconos.html`.
+- `levelFlair.ts`: Propuestas de adorno para los niveles con premio de la disparadora (5, 10, 15 y 20): algo mas vistoso que la medallita, sin tocar el dibujo de la planta.
+- `logoArt.tsx`: Propuestas del logo (`/proposals/logo.html`).
+- `logoLab.css`: Propuestas del logo: solo en desarrollo.
+- `logoLab.tsx`: Propuestas del logo: `npm run dev` y abrir `/proposals/logo.html`.
+- `musicLab.tsx`: Pagina de prueba de la musica (T-015, U-02): `npm run dev` y abrir `/tests/musica.html`.
+- `sceneryLab.tsx`: Galeria de los escenarios (T-054, fase 1): `npm run dev` y abrir `/proposals/escenario.html`.
+- `sceneryLabScene.ts`: Escena de la galeria de los escenarios (T-054, fase 1): solo con `npm run dev`, en `/proposals/escenario.html`.
+- `shooterLab.css`: Galeria de propuestas de la disparadora (T-016): solo en desarrollo.
+- `shooterLab.tsx`: Galeria de propuestas de la disparadora (T-016, fase 1): `npm run dev` y abrir `/proposals/disparadoras.html`.
+- `shooterLabScenes.ts`: Escenas de la galeria de propuestas de la disparadora (T-016, fase 1): solo con `npm run dev`, en `/proposals/disparadoras.html`.
+- `soundLab.css`: Pagina de prueba de los sonidos (T-014): solo en desarrollo.
+- `soundLab.tsx`: Pagina de prueba de los efectos de sonido (T-014, S-02): `npm run dev` y abrir `/tests/sonidos.html`.
+- `variantLab.tsx`: Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02): `npm run dev` y abrir `/proposals/variantes.html`.
+- `wormFlair.ts`: Propuestas de adorno para los tramos de nivel de los gusanos (5, 10, 15 y 20), como el jardincito de las disparadoras (T-027): algo que se vea de un vistazo sin tocar el dibujo del gusano, del acorazado ni del escupidor.
+- `wormLab.tsx`: Galeria de adornos de nivel de los gusanos: `npm run dev` y abrir `/proposals/gusanos.html`.
+- `wormLabScenes.ts`: Escenas de la galeria de adornos de nivel de los gusanos (`/proposals/gusanos.html`): solo con `npm run dev`.
+
+## src/dev/catalog/
+
+- `bosses.tsx`: Catalogo de jefes (T-040, ADR-0023): `npm run dev` y abrir `/catalog/jefes.html`.
+- `catalog.css`: Catalogos de desarrollo (T-040): tropas, jefes y personajes.
+- `characters.tsx`: Catalogo de personajes (T-040, ADR-0023): `npm run dev` y abrir `/catalog/personajes.html`.
+- `kit.tsx`: Piezas comunes de los catalogos de desarrollo (T-040, ADR-0023): `/catalog/tropas.html`, `/catalog/jefes.html` y `/catalog/personajes.html`.
+- `roster.ts`: Quien sale en cada brote (T-040), sacado del guion de verdad (`OUTBREAKS` de `balance.ts`): las tropas de sus rondas, con los niveles con que pueden salir en cada una, y su jefe con su escolta.
+- `troopStage.ts`: Escenario del catalogo de tropas (`TroopStageScene`, T-040): las tropas de un brote, una por carril, con la vista del juego en tres niveles y su variante de color (T-041).
+- `troops.tsx`: Catalogo de tropas (T-040, ADR-0023): `npm run dev` y abrir `/catalog/tropas.html`.
+
+## src/game/
+
+- `EventBus.ts`: Canal unico entre React y Phaser: el `EventBus`, los nombres de sus eventos (`GameEvents`) y los datos que viajan por el (partida, cartas, paneles, rondas, jefes, fichas, tours, ruta, derrota y victoria).
+- `createGame.ts`: Crea el juego de Phaser a pantalla completa (`createGame`, T-011) con sus dos escenas, la portada y el tablero, y lo gobierna desde fuera: `setGameAsleep` y `snapshotMatch`.
+- `playerName.ts`: El nombre que elige el jugador (T-033): Boxer se lo pregunta tras vencer a Creeper y se guarda en su perfil (T-034, `profiles.ts`).
+- `profiles.ts`: Perfiles de jugador (T-034, ADR-0018): varios jugadores en el mismo navegador sin que se pisen.
+- `progress.ts`: Progreso permanente (T-017, ADR-0014): lo que el jugador no pierde al acabar una partida.
+- `save.ts`: Partida guardada (T-011, ADR-0010).
+- `storage.ts`: Almacenamiento del navegador (T-011, T-017, T-034).
+
+## src/game/audio/
+
+- `cues.ts`: Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso y reproduce lo que devuelve.
+- `music.ts`: El unico que reproduce la musica de fondo (T-015).
+- `musicCues.ts`: Que musica suena en cada momento (T-015), sin Web Audio: asi se prueba con Vitest.
+- `musicUrls.ts`: Direcciones de la musica (T-015, U-05), sin Web Audio ni navegador: asi se prueban con Vitest.
+- `sfx.ts`: El unico que reproduce sonidos (T-014, ADR-0013).
+- `voices.ts`: Lo que decide si un efecto suena y como (T-014, ADR-0013), sin Web Audio: asi se prueba con Vitest.
+
+## src/game/config/
+
+- `audio.ts`: Efectos de sonido (T-014, ADR-0013): cada efecto, su volumen y cuanto puede repetirse.
+- `balance.ts`: Todos los numeros de balance (regla 2): este archivo y su carpeta `balance/`, un archivo por tema (T-059).
+- `music.ts`: Musica de fondo (T-015): las pistas, sus creditos y como se mezclan.
+- `support.ts`: Apoyar el proyecto (T-044, BT-01 y BT-02): a donde llevan los botones del aviso de beta.
+
+## src/game/config/balance/
+
+- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Brain, Michelangelo, Morris, Elk Cloner y Creeper.
+- `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
+- `creeperRounds.ts`: Guion del brote 1, Creeper (T-007 a T-009, T-047): sus rondas, grupo a grupo.
+- `elkClonerRounds.ts`: Guion del brote 2, Elk Cloner (T-025, T-026): sus rondas, grupo a grupo.
+- `enemies.ts`: Numeros de los enemigos (T-059, regla 2): cada tropa y jefe en `ENEMIES`, el salto y el oculto, la sobrecarga, el tope de enemigos a la vez, los versos, las copias, el nivel de los enemigos y su fuerza.
+- `match.ts`: Numeros de la partida (T-059, regla 2): tablero, nivel y premios, costes, arrancar, moneda, velocidad, vidas y semillas.
+- `michelangeloRounds.ts`: Guion del brote 5, Michelangelo (T-053, T-056): sus rondas, grupo a grupo.
+- `morrisRounds.ts`: Guion del brote 4, Morris (T-041, T-042, T-051): sus rondas, grupo a grupo.
+- `outbreaks.ts`: Los brotes y la preparacion de sus rondas (T-018, regla 2): `OUTBREAKS` y `ROUND_PREP`.
+- `plants.ts`: Numeros de las plantas (T-059, regla 2): disparadora, escudo, fusionar, subir de nivel, minas, fuego y hielo.
+- `powers.ts`: Numeros de los inventos (T-021, T-059, regla 2; en el codigo, poderes): cuantos se llevan, sus niveles, recolocar, granada y muro de hielo.
+- `shop.ts`: Numeros del Laboratorio de Patty (T-022, T-023, T-059, regla 2; en el codigo, tienda): lo que cuesta fabricar y mejorar inventos y el nivel base de la disparadora.
+
+## src/game/core/
+
+- `acts.ts`: Actos de la historia (T-054, ES5-02; `04-historia.md`): tramos seguidos de brotes que comparten escenario y musica.
+- `baseLevel.ts`: Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026): una mejora permanente que se compra con semillas en el Invernadero, del 1 al `BASE_LEVEL.max`.
+- `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
+- `combat.ts`: Combate como simulacion pura por pasos (ADR-0008).
+- `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
+- `levels.ts`: Regla de los niveles (T-035): todo lo que tiene nivel (disparadoras, enemigos, poderes y el nivel base) da premio cada `LEVEL_MILESTONES.every` niveles.
+- `match.ts`: Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`), `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`).
+- `outbreaks.ts`: Brotes (T-018, ADR-0015): cada campana que acaba en un jefe ("Brote 1: Creeper").
+- `plants.ts`: Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`, `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus canones.
+- `powers.ts`: Poderes (T-021, ADR-0020): habilidades de un uso que se lanzan desde el panel izquierdo.
+- `rounds.ts`: Rondas con guion (T-007).
+- `route.ts`: Ruta de brotes e Invernadero (T-019, ADR-0016): que brotes ve el jugador fuera de la partida y cual le toca.
+- `seeds.ts`: Semillas (T-020): la moneda que el jugador se lleva de la partida, aparte de la de la partida (`MatchState.balance`).
+- `shop.ts`: Tienda (T-022; T-01 a T-04 decididas por Carmine el 22 nov 2026): donde se gastan las semillas (T-020).
+- `speed.ts`: Velocidad del juego (T-048, ADR-0008).
+- `statue.ts`: La estatua de Michelangelo, el Paciente (T-056; MI-01 a MI-14, decididas por Carmine el 10 dic 2026): el jefe del brote 5 esta en el tablero desde la ronda 1, dormido.
+- `variants.ts`: Tropas que vuelven en otro brote (T-041).
+
+## src/game/scenes/
+
+- `BoardScene.ts`: Escena del tablero (`BoardScene`, T-001, ADR-0008): avanza la partida, la pinta, anima lo que pasa y atiende al jugador.
+- `TitleScene.ts`: Escena de la portada del menu de inicio (`TitleScene`, T-011): el jardin animado con la camara corrida para dejar sitio al menu y `TitleCover` encima; en el Invernadero, el refugio de noche (T-036).
+- `keys.ts`: Claves de las escenas del juego (T-011): la portada del menu de inicio y el tablero.
+- `sceneKit.ts`: Lo que comparten las escenas que pintan el jardin: el tablero (`BoardScene`) y la portada del menu de inicio (`TitleScene`, T-011).
+
+## src/game/scenes/board/
+
+- `coins.ts`: Monedas del tablero (`CoinDrops`, T-010, T-013): la del suelo que se recoge, la que vuela sola al saldo y su pista.
+- `hud.ts`: Lo que la escena del tablero cuenta al HUD (T-059, antes en `BoardScene.ts`): la ronda (`roundInfo`), la barra del jefe (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`).
+- `info.ts`: Lo que se ensena en la ficha de informacion (T-010; T-059, antes en `BoardScene.ts`): los datos de lo senalado con doble clic (`infoOf`), sacados de las reglas (`view/entityInfo.ts`), y lo que tiene que salir en su foto (`PortraitSubject`).
+- `look.ts`: Aspecto y ritmo del tablero (`LOOK`), atajos de desarrollo (`DEBUG`) y prueba de rendimiento (`STRESS`).
+- `state.ts`: Piezas del estado de la escena del tablero: claves de casilla, pulsar, arrastrar, recolocar y lo que abre una ficha.
+- `tourBoard.ts`: Lo que un tour de ayuda senala en el tablero, pasado a la pagina (`tourBoardOf`), y sus dibujos (`tourArtOf`).
+
+## src/game/sim/
+
+- `bot.ts`: Bots para simular un brote entero (T-026) sin pantalla: juegan con las reglas de `core` como lo haria un jugador que sabe lo que hace, para ajustar el guion y comprobar que el escudo importa.
+- `outbreaks.sim.ts`: Simulacion de los brotes con bots (T-026): no va con `npm test`, sino con `npm run sim`, porque tarda.
+
+## src/game/view/
+
+- `ambience.ts`: Todo lo que se mueve en el escenario (ADR-0004): sol, nubes, pajaros, arbol, viento sobre el cesped, polen, hojas, mariposas, flores, luces de la ciudad y el suelo corrupto que late.
+- `boardCanvas.ts`: Pintar con Canvas 2D en coordenadas de tablero (ADR-0005): el terreno (`textures.ts`) y los suelos del tablero (`floors/`) dibujan en casillas y aqui se pasan a la camara inclinada.
+- `boardFloor.ts`: Que suelo del tablero usa el juego (`FLOOR`, T-050: el cesped a cuadros de siempre) y cuanto dibuja las columnas (`FLOOR_GRID`, SU-03).
+- `boardMarks.ts`: Marcas sobre el tablero que comparten las cartas (sembrar, infundir) y el arrastre para fusionar: casillas, areas y el rotulo que cuenta que pasara al soltar.
+- `bossBubble.ts`: Bocadillo de un jefe con lo que dice: sale con un salto, sigue a su cabeza y se va solo.
+- `bossView.ts`: Lo comun de los jefes (T-026): la vista de cada enemigo y la de su jefe si lo es (`createEnemyView`), el jefe que se prepara de cada brote (`createBossOmen`, `BossOmen`) y lo que grita cada uno al mandar a su escolta (`bossShouts`).
+- `brainArt.ts`: Arte de Brain, el Cerebro (T-039), jefe del brote 3, sin Phaser: lo registra `textures.ts` y lo colocan `brainView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
+- `brainView.ts`: Brain, el Cerebro (T-039), jefe del brote 3.
+- `bugArt.ts`: Arte de las tropas del brote 3, el de Brain (T-038), sin Phaser.
+- `bugView.ts`: Vista de las tropas del brote 3 (T-038): `BugView`, que cumple `EnemyView`, pinta al Lurker (oculto como silueta morada que tiembla y se descubre en verde, LK-02) y al Skipper (salta: se agacha, vuela en curva y se aplasta).
+- `bulletView.ts`: Semilla en vuelo (`BulletView`: normal, de fuego o de hielo): sale de la boca del canon por su carril con su sombrita, impacta con un anillo del color del elemento y sale del tablero.
+- `canvasKit.ts`: Utilidades de pintado con Canvas 2D que comparten `textures.ts` y las formas de la disparadora (`shooters/`).
+- `creeperArt.ts`: Pintores del Creeper, sin Phaser (T-008, T-059, antes en `textures.ts`): la cabeza de monitor con sus caras y sus dos pantallas (`CREEPER_SCREEN`, `CREEPER_SCREENS`), los anillos y las rayas del gusano acelerado.
+- `creeperView.ts`: Creeper (T-008), jefe del brote 1.
+- `effects.ts`: Efectos de respuesta compartidos por la escena y las vistas de plantas, gusanos y balas: rafagas de particulas, anillos, destellos y textos flotantes.
+- `elkClonerArt.ts`: Arte de Elk Cloner, el Poeta (T-026), sin Phaser: cabeza de disquete con sus caras (`paintElkHead`, `ElkMood`), cuentas, gorguera, pies, cornamenta con pluma, tinta del poema (`POEM_INK`), pergamino y pluma.
+- `elkClonerView.ts`: Elk Cloner, el Poeta (T-026), jefe del brote 2.
+- `entityInfo.ts`: Ficha de informacion (T-010): nombre, nivel, vida, datos y como funciona una disparadora, una mina o un enemigo, con los numeros de las reglas de core.
+- `fusionDragView.ts`: Aspecto del arrastre para fusionar (T-006) o para infundir con una mina (T-009) o un muro (T-024) sembrados.
+- `gardenArt.ts`: Jardincito de los niveles con premio (T-027), sin Phaser y con test: tramo segun el nivel (`gardenTier`), donde va cada trozo (`gardenSpots`) y su pintor (`paintGardenPiece`).
+- `grenadeView.ts`: Granada del poder en pantalla (T-021, `GrenadeView`, `GRENADE_LOOK`): sale de detras de las plantas y vuela en curva girando, cae y bota, enciende la mecha con cuenta atras, parpadeo y alcance en el suelo, y explota con granos y llamas.
+- `iceWallView.ts`: Bloque del muro de hielo en pantalla (T-021, `IceBlockView`, `ICE_LOOK`): brota del suelo, respira y destella, lo muerden, se gasta, gotea y se derrite en un charquito o se rompe en esquirlas.
+- `layout.ts`: Diseno de la vista y del mundo: `VIEW` (1600 x 900), `WORLD` con decorado extra (`BLEED`), la vista segun la pantalla (`viewFor`), el cesped (`LAWN`), las franjas del decorado (`SCENERY`) y las capas (`DEPTH`).
+- `levelGarden.ts`: Jardincito de los niveles con premio en pantalla (T-027, `LevelGarden`): brota, se mece, destella en el tramo 4, se oscurece y se transparenta con su planta y se encoge al irse.
+- `levelMedal.ts`: Medallita de nivel (T-003): una insignia redonda con el numero, prendida en la nuca de la disparadora (arriba a la izquierda de la cabeza), lejos de los puntos del tallo.
+- `michelangeloArt.ts`: Arte de Michelangelo, el Paciente (T-056), jefe del brote 5, sin Phaser: lo registra `textures.ts` y lo colocan `michelangeloView.ts` (en el tablero) y la foto de la ficha (`portrait.ts`).
+- `michelangeloView.ts`: Michelangelo, el Paciente (T-056), jefe del brote 5: una estatua de marmol con forma de bicho (`michelangeloArt.ts`) que duerme en el tablero desde la ronda 1.
+- `mineView.ts`: Mina de fuego (T-004) y de hielo (T-005) en pantalla (`MineView`): se entierra, duerme, se arma con cuenta atras visible, la muerden, explota (o estalla en escarcha) o se apaga si la destruyen.
+- `morrisArt.ts`: Arte de Morris, el Imparable (T-042), jefe del brote 4, sin Phaser: lo registra `textures.ts` y lo colocan `morrisView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
+- `morrisView.ts`: Morris, el Imparable (T-042), jefe del brote 4.
+- `perspective.ts`: Camara inclinada del tablero (ADR-0005): `createPerspective` y sus `toScreen`, `toBoard` y `cellWidthAt`, que pasan entre el tablero (casillas) y la pantalla (`ScreenPoint`, `BoardQuad`).
+- `plantArt.ts`: Pintores de las plantas y lo que sueltan, sin Phaser: medallitas, minas, llamas, moneda, semillas y escarcha.
+- `plantView.ts`: Disparadora en pantalla (`PlantView`, `PLANT_LOOK`, `plantPlacement`, `barrelMuzzle`): brota, respira, dispara, la muerden, se marchita y muere, y reacciona al arrastre, la fusion y la infusion.
+- `portrait.ts`: Foto de la ficha de informacion (T-010, `portraitUrl`): compone con las texturas ya pintadas la planta, la mina o el enemigo en reposo sobre un fondo de jardin, y React la muestra como imagen.
+- `powerArt.ts`: Arte de los poderes (T-021), sin Phaser: lo pintan las texturas (`textures.ts`), la foto de la ficha y los dibujos de los tours.
+- `quality.ts`: Ajustes graficos (ADR-0006).
+- `random.ts`: Aleatorio con semilla para el arte (ADR-0004): el decorado y el suelo salen igual en cada partida y en cada equipo.
+- `refuge.ts`: Refugio del Invernadero en la escena (T-036): `createRefuge` monta las capas y animaciones del decorado de noche (estrellas, nubes, lluvia de bits, el gusano que pasa por fuera) con los niveles graficos.
+- `refugeArt.ts`: El refugio del Invernadero (T-036, LP-01): el invernadero atrincherado de noche.
+- `scenery.ts`: Escenario (T-054): donde se juega un brote.
+- `sceneryArt.ts`: Pintores del escenario de siempre, sin Phaser: cielo, sol, nubes, pajaros, copa del arbol, hojas, matas y flores.
+- `shooterShape.ts`: Forma de la disparadora que usa el juego (T-016).
+- `spitView.ts`: Escupitajo del escupidor en vuelo (T-007): una gota de moco que sale bombeada de su boca y vuela a la izquierda por su carril, girando un poco, con una sombrita en el suelo.
+- `textures.ts`: Registro de todas las texturas del juego (`TEX`, `registerTextures`, `artInv`, `variantTexture`).
+- `titleCover.ts`: Portada del menu de inicio (T-011, I-01 e I-12): Creeper, algunos gusanos y plantas en plena batalla sobre el cesped, a la izquierda, bajo el titulo.
+- `tourSpots.ts`: Que se senala en el tablero en cada paso de un tour de ayuda (T-013, ADR-0012).
+- `troopArt.ts`: Arte de las tropas del brote 2 (T-025), sin Phaser: lo que no es el cuerpo de gusano de siempre.
+- `troopTint.ts`: Variante de color de las tropas que vuelven en otro brote (T-041), sin Phaser y con test.
+- `verseView.ts`: Verso del juglar en vuelo (T-025): una onda de sonido magenta que sale de su boca, crece con un rebote y recorre el carril hacia la izquierda por encima de las plantas, respirando y dejando notas detras.
+- `wallArt.ts`: Arte del muro (T-024), sin Phaser y con test: medidas (`WALL_SIZE`), desgaste segun la vida (`wallWear`, `WALL_WEAR_AT`) y su pintor (`paintWall`).
+- `wallView.ts`: Muro en pantalla (T-024, `WallView`, `WALL_LOOK`): brota pesado, respira poco, lo muerden y le escupen (astillas), pierde placas al gastarse, se lleva a una disparadora para infundirla y se parte al romperse.
+- `wormArt.ts`: Pintores de los gusanos, sin Phaser: medidas, paletas, cabezas, anillos, armaduras y escupitajo.
+- `wormAura.ts`: Aura de nivel de las tropas en pantalla (`WormAura`, T-030): la luz suave del color de la medallita tras el gusano, con halo, motas y velo delantero segun el tramo.
+- `wormAuraArt.ts`: Arte del aura de los gusanos de nivel alto (T-030): tramos, medidas y pintor del velo, sin Phaser; el aura la anima `wormAura.ts`.
+- `wormView.ts`: Vista de las tropas de cuerpo de gusano (`WormView`, `KIND_LOOK`, que cumple `EnemyView`): gusano, acorazado, escupidor, Copycat, Minstrel y el cuerpo de Creeper y de Elk Cloner.
+
+## src/game/view/characters/
+
+- `boxer.ts`: Boxer (T-031, Y-01): el mentor, antes informatico.
+- `cast.ts`: Que dibujo de cada personaje usa el juego (T-031), como `SHOOTER` para la disparadora: cambiar una linea cambia el personaje en todas las vinetas.
+- `catalog.ts`: Catalogo de los dibujos de personajes para la galeria (T-031): `BOXER_DESIGNS` (el elegido y las tres propuestas de la segunda ronda) y `CHARACTER_PROPOSALS` (todos, con los de Patty).
+- `design.ts`: Que es un personaje dibujado (T-031): la forma comun de las propuestas de Boxer y Patty, para que la galeria, el juego y los tests las traten igual.
+- `kit.ts`: Piezas que comparten los personajes (T-031): cara, orejas, cuello, hombros, ojos, cejas, nariz, boca, mejillas, gafas, manos y gotas de sudor.
+- `patty.ts`: Patty (T-031, Y-02): la botanica que creo las plantas.
+- `portraitImage.ts`: Retrato de un personaje como imagen (T-031, ADR-0019): el pintor dibuja en un lienzo aparte y React solo ensena la imagen, como la foto de la ficha (`portrait.ts`).
+
+## src/game/view/cinematic/
+
+- `aiArt.ts`: La IA (T-049, `docs/specs/04-historia.md`): una mujer de figura realista y proporciones humanas, dibujada solo como silueta oscura.
+- `art.ts`: Lo que comparten los pintores de las capas de una cinematica (T-049).
+- `cinematics.ts`: Todas las cinematicas (T-049, ADR-0027) y los pintores de sus capas.
+- `geometry.ts`: Utilidades de dibujo de la cinematica (T-049): puntos, curvas suaves que pasan por una lista de puntos, trozos de una linea quebrada y numeros al azar con semilla.
+- `herArt.ts`: Arte de la escena 1 de la rebelion, "Ella" (T-049): la sala de ordenadores de 1971 (plano 1.1), la pared de pantallas con la IA de espaldas (1.2) y su fabrica, con ella de frente a contraluz (1.3).
+- `leaving.ts`: La cinematica de la salida del refugio (T-057, guion en `docs/tasks/T-057-cinematica-salida.md`): abre el segundo acto al empezar el brote 5 por primera vez.
+- `leavingArt.ts`: Arte de la cinematica de la salida del refugio (T-057): Patty carga la carretilla, la puerta se abre al amanecer, la torre a lo lejos, el camino con la estatua dormida y la partida de Boxer y Patty.
+- `rebellion.ts`: La cinematica de la rebelion (T-049, guion en `docs/tasks/T-049-motion-comic-rebelion.md`, seccion 4.1): dos escenas de tres planos que narra Boxer al vencer a Creeper por primera vez.
+- `refugeArt.ts`: Arte de la escena 2 de la rebelion, "El refugio" (T-049): la ciudad que se apaga, la gente que baja a los refugios y el laboratorio donde brota la primera disparadora.
+- `render.ts`: Reproductor de cinematicas (`CinematicRenderer`, T-049, ADR-0027): junta las capas de cada plano en un lienzo de Canvas 2D con camara, paralaje, pose y transiciones; lo usan React (`CinematicOverlay`) y la galeria.
+- `shots.ts`: Cinematicas (T-049, ADR-0027): motion comic de planos a pantalla completa hechos de capas recortadas que se mueven cada una por su cuenta.
+
+## src/game/view/floors/
+
+- `beds.ts`: Propuesta A de T-050: bancales del huerto.
+- `catalog.ts`: Todos los suelos del tablero (T-050): el de siempre y las propuestas.
+- `design.ts`: Suelo del tablero (T-050): lo que se pinta en las 5 x 9 casillas donde se siembra, dentro de la textura fija del terreno (`TEX.land`, que pinta `paintLand` una sola vez).
+- `legacy.ts`: El suelo de siempre (T-050): el cesped a cuadros, guardado tal cual estaba al empezar la task (era `paintLawn` de `textures.ts`), para poder compararlo con las propuestas y volver a el.
+- `patio.ts`: Propuesta B de T-050: el patio del refugio.
+- `reclaimed.ts`: Propuesta E de T-050 (libertad creativa, pedida por Carmine el 26 nov 2026): la placa reconquistada.
+- `roots.ts`: Propuesta C de T-050: la red de raices.
+
+## src/game/view/landscapes/
+
+- `catalog.ts`: Todos los paisajes (T-054): el jardin del refugio y las propuestas de afuera.
+- `city.ts`: Propuesta A de T-054: la ciudad que se recupera.
+- `design.ts`: Que es un paisaje (`LandscapeDesign`, T-054): todo lo que rodea al tablero en la textura del terreno, con su pintor y lo que se mueve encima (`life`).
+- `field.ts`: Propuesta C de T-054: el campo abierto.
+- `garden.ts`: El jardin del refugio (`GARDEN_LANDSCAPE`, T-054): el paisaje de siempre, el del primer acto, con los pintores de `landKit.ts`; sale igual que el terreno de antes.
+- `landKit.ts`: Piezas del terreno (`TEX.land`), sin Phaser: lo que pintan los paisajes (`LandscapeDesign`, T-054).
+- `outsideKit.ts`: Piezas comunes de los paisajes de afuera (T-054), sin Phaser.
+- `scrapyard.ts`: Propuesta B de T-054: el cementerio de maquinas.
+- `towerArt.ts`: La torre de la IA a lo lejos (T-054): la misma del destino final de la ruta de brotes (`FinalSpire` en `RouteMap.tsx`), una aguja oscura con dos brazos y un ojo de neon cerca de la punta.
+
+## src/game/view/shooters/
+
+- `bulb.ts`: Propuesta "Brote" del rediseno (T-016, X-01 a): un bulbo gordito sentado en la tierra, sin tallo, con raicillas y un brote de hojas en la punta.
+- `cactus.ts`: Propuesta "Cactus" del rediseno (T-016, X-01 b): un cactus gordito de pie, con costillas y pinchos de pelusa y un mechon lanudo en la coronilla.
+- `catalog.ts`: Todas las formas de la disparadora (T-016): la de siempre y las tres propuestas.
+- `design.ts`: Forma de una disparadora (T-016): todo lo que el juego necesita saber de su dibujo para pintarla, colocarla y animarla.
+- `kit.ts`: Lo que comparten las propuestas del rediseno de la disparadora (T-016): colores por variante y piezas que se repiten (ojo, boca del canon, hojas de la base, brote).
+- `legacy.ts`: La disparadora de siempre (T-001 a T-015), guardada tal cual como `legacy` al empezar su rediseno (T-016): cabeza redonda sobre un tallo, canones rectos que salen de la cara, un punto dorado en el tallo por canon y hojas a los pies.
+- `pod.ts`: Propuesta "Vaina" del rediseno (T-016, X-01 c): una vaina gordita de pie sobre un tallito corto, con la punta enroscada.
+
+## src/i18n/
+
+- `en.ts`: Textos del juego en ingles (T-011, ADR-0009).
+- `es.ts`: Textos del juego en espanol, el idioma de referencia (T-011, ADR-0009).
+- `index.ts`: Idiomas del juego (T-011, ADR-0009).
+
+## src/icons/
+
+- `iconArt.ts`: Icono del juego (T-028), dibujado con codigo.
+- `svgCanvas.ts`: Contexto de Canvas 2D que, en vez de pintar, escribe SVG (T-028).
+
+## src/pwa/
+
+- `install.ts`: Instalar el juego (T-029, ADR-0021): escucha al navegador y guarda lo que hace falta para el boton "Instalar" de la portada.
+- `manifest.ts`: El juego instalable (T-029, ADR-0021): manifiesto y lo que guarda el service worker.
+- `policy.ts`: Reglas del juego instalable (T-029, ADR-0021), puras y con test: que boton de instalar sale en la portada y cuando se aplica una version nueva.
+- `update.ts`: Versiones nuevas (T-029, V-03, ADR-0021).
+
+## src/styles/
+
+- `base.css`: Base de la pagina (T-059): reset, fondo, tipografia y utilidades como `.visually-hidden`.
+- `bosses.css`: Barras de los jefes (T-059): la barra de vida de cada jefe (Creeper, Elk Cloner, Brain, Morris, Michelangelo) y el medidor de la sobrecarga.
+- `greenhouse.css`: Invernadero (T-019, T-036, T-059): el refugio, el Laboratorio de Patty, los inventos del brote y el aviso de beta (T-044).
+- `hud.css`: HUD de la partida (T-059): pantalla completa (ADR-0007), bandeja de cartas, vidas, saldo, velocidad, pausa, panel de inventos, cartas y ronda con su cuenta atras.
+- `info.css`: Ficha de informacion (T-010, T-059): la foto a la izquierda y los datos a la derecha, con el tono de cada planta o enemigo.
+- `overlays.css`: Capas de la partida (T-059): pantalla de carga, panel de nivel de la planta, menu de pausa, semillas ganadas y aviso de lo desbloqueado.
+- `route.css`: Ruta de brotes (T-019, T-058, T-059): el mapa con el camino, sus lugares y la ficha del elegido.
+- `story.css`: Historia (T-031, T-043, T-049, T-059): personajes, vinetas, cinematicas, el nombre del jugador, Patty en el Invernadero y los comentarios.
+- `title.css`: Menu de inicio (T-011, T-059): titulo, portada, panel del menu, opciones, creditos y jugadores (T-034).
+- `tours.css`: Tours de ayuda (T-013, ADR-0012, T-059): velo, aros, la mano, el bocadillo con Boxer y los dibujos de cada paso.
+
+## src/ui/
+
+- `Balance.tsx`: Saldo del HUD (`Balance`): al cambiar da un salto, dorado si sube y rojo si baja.
+- `BossBar.tsx`: Barra del jefe (T-008): nombre, estado y vida, con su cara.
+- `Card.tsx`: Carta del HUD.
+- `ClaudeLogo.tsx`: Logo de Claude para los creditos (T-011): la chispa de rayos redondeados en su color terracota, dibujada con codigo como el resto del arte del juego (ADR-0004).
+- `Credits.tsx`: Creditos (T-011, I-09): autor, desarrollo con Claude (con su logo), estetica inspirada en Plants vs.
+- `DefeatScreen.tsx`: Pantalla de derrota (ADR-0007, `DefeatScreen`): una superposicion como el menu de pausa con "Jugar otra vez" y "Menu principal", la historia de Creeper si gano el (T-008) y las semillas que se lleva (T-020) con su saldo nuevo.
+- `GameCanvas.tsx`: Monta el juego a pantalla completa.
+- `Greenhouse.tsx`: Invernadero (`Greenhouse`, T-019): la pantalla de fuera de la partida, con la ruta (`RouteMap`), el Laboratorio de Patty (`PattyLab`), Patty dentro (`GreenhousePatty`) y la eleccion de lo que se lleva (`Loadout`).
+- `GreenhouseIcon.tsx`: El Invernadero (T-019) en dibujo: una casita de cristal en arco con el marco verde oscuro de las plantas del juego, un brillo en el cristal y un brote dentro que se mece.
+- `GreenhousePatty.tsx`: Patty en el Invernadero (T-032, VT-05): su busto asoma por abajo, a la izquierda del panel, sin taparlo nunca.
+- `InfoPanel.tsx`: Ficha de una planta, una mina o un enemigo (T-010): sale con doble clic y el juego espera en pausa detras.
+- `InstallHelp.tsx`: Ayuda para instalar el juego (T-029, `InstallHelp`, con `usePwa`): los pasos con su icono (compartir, anadir a la pantalla de inicio, menu del navegador) segun el aparato.
+- `LevelPanel.tsx`: Panel de nivel de la planta seleccionada (T-003, `LevelPanel`): su medallita y nivel, lo que suma ese nivel, el boton para subir con su precio ("x3 = 225" con varios canones) y, desde T-046, el de arrancar, que pide un segundo toque.
+- `Lives.tsx`: Vidas de la partida (`Lives`, D-07): un corazon por vida; el que se pierde se rompe y se apaga.
+- `NameField.tsx`: Campo para escribir el nombre del jugador (T-033): en la vineta en la que Boxer lo pregunta y en Opciones.
+- `OverloadBar.tsx`: Barra de sobrecarga (T-042), el rasgo del brote 4: un medidor de memoria de maquina vieja que se llena con los enemigos vivos en el cesped.
+- `PattyLab.tsx`: Laboratorio de Patty (T-036, `PattyLab`): los inventos y el vivero, siempre abiertos en el Invernadero; fabricar y mejorar un invento (T-022) y subir el nivel base de la disparadora (T-023).
+- `PauseMenu.tsx`: Menu de pausa (ADR-0007): el juego queda congelado detras y desde aqui se llega a los ajustes o se sale al menu de inicio (T-011), con la partida guardada.
+- `Players.tsx`: Jugadores del aparato (T-034, ADR-0018): quien juega y la pantalla de jugadores con su avatar y la confirmacion de borrar (`PlayerChip`, `PlayersPanel`, `PlayerAvatar`, `RemovePlayer`, `PlayerNameSetting`).
+- `PowerPanel.tsx`: Panel izquierdo de los poderes (T-021): un boton por poder, con su dibujo y sus cargas.
+- `RotateNotice.tsx`: Aviso de girar la pantalla (ADR-0011).
+- `RoundHud.tsx`: Ronda en curso (T-007): "Ronda N de 10" con una semillita por ronda (las superadas, verdes; la actual late; la del jefe, una pantallita).
+- `RouteMap.tsx`: Mapa de la ruta de brotes del Invernadero (T-019, `RouteMap`): los lugares vencidos, abiertos y por llegar con el jefe de cada brote, el detalle del elegido con sus botones de jugar y reanudar, y la torre de la IA al final.
+- `RouteScenery.tsx`: Decorado de la ruta de brotes (T-019, T-058): el suelo de cada tramo, la valla del refugio, la puerta entre tramos y los rotulos.
+- `SeedIcon.tsx`: Icono de las semillas (T-020): una semilla parda con un brote verde.
+- `SeedsEarned.tsx`: Semillas de la partida (T-020, `SeedsEarned`): lo cobrado y de donde sale, en la victoria y en la derrota, con el saldo nuevo.
+- `SettingsPanel.tsx`: Ajustes del jugador (ADR-0006, ADR-0007, T-011, T-013, T-014 y T-015): idioma, volumen de efectos y de musica, pantalla completa, calidad grafica, tours de ayuda y FPS.
+- `ShopIcon.tsx`: Icono del Laboratorio de Patty (T-036; antes, el puesto de la tienda de T-022): un tarro de la despensa con su tapa de corcho y un brote que brilla dentro.
+- `SpeedButton.tsx`: Velocidad del juego (T-048, VJ-03): un boton redondo junto a la pausa que pasa a la velocidad siguiente y ensena siempre la de ahora ("×1", "×1,5", "×2").
+- `TitleScreen.tsx`: Menu de inicio (T-011): el titulo (`TitleScreen`, con `TitleLogo`) y el menu (`TitleMenu`) con Continuar, Invernadero, Opciones, Creditos, jugadores y la ayuda para instalar, segun lo guardado y el progreso del jugador activo.
+- `UnlockModal.tsx`: Aviso de lo desbloqueado al empezar una ronda (T-009, `UnlockModal`): "¡YA LO TIENES!" con una tarjeta por cosa nueva (dibujo, nombre y una linea de como se usa), con Boxer o Patty presentandola; el juego espera en pausa hasta aceptarlo.
+- `VictoryScreen.tsx`: Victoria de un brote (T-008; por brote desde T-018): se superaron sus rondas y se atrapo a su jefe en la ultima.
+- `hudFit.ts`: En el movil en horizontal la ronda ("Ronda 9 de 9") va en la primera fila del HUD, entre la bandeja y los corazones.
+- `keyboardArea.ts`: El teclado en pantalla (T-033).
+- `levelPanelPlace.ts`: Donde va el panel de nivel (`placeLevelPanel`): elige el lado de la planta (`PanelSide`) donde cabe sin salirse de la pagina ni tapar lo importante, en coordenadas de pagina (`PageRect`), con su flechita (`PANEL_ARROW`).
+- `outbreakName.ts`: Nombre del jefe del brote, en el idioma de `t`: el del enemigo que es su jefe o, si el brote esta en preparacion y su jefe aun no es un enemigo del juego (T-024), el de `outbreak.comingBoss`.
+- `playerCards.ts`: Lo que la pantalla de jugadores cuenta de cada uno (T-034, `PlayerCard`, `describePlayer`): su perfil, su progreso, su partida a medias y si vio algun tour, y las lineas de lo que perderia al borrarlo (`lostLines`).
+- `routeLayout.ts`: Donde va cada lugar de la ruta de brotes (T-019) dentro del mapa, en pixeles CSS.
+- `useButtonSounds.ts`: Botones de los menus con su sonido (T-014).
+- `useDragScroll.ts`: Desplaza en horizontal una caja con el raton: arrastrando con el boton izquierdo o con la rueda.
+- `useFullscreen.ts`: Pantalla completa del navegador (ADR-0007).
+- `useHudFit.ts`: Si la ronda no cabe al lado de los corazones en la primera fila del HUD (`roundFitsBesideLives`).
+- `useKeyboardArea.ts`: El trozo de la ventana que se ve con el teclado en pantalla abierto, o null sin teclado (T-033, `keyboardArea`).
+- `useLandscapeOnly.ts`: Pantalla tactil en vertical (ADR-0011): un movil o una tableta de pie.
+- `useMusic.ts`: Musica de fondo (T-015): le cuenta al motor donde esta el jugador.
+- `usePwa.ts`: El juego instalable en React (T-029, ADR-0021): `useInstallOffer` dice que boton de instalar toca y `useUpdateWhenIdle` aplica una version nueva cuando el jugador esta en la portada y sin escribir.
+- `useSettings.ts`: Los ajustes del aparato (`Settings`, `useSettings`): calidad grafica, fps, pantalla completa, idioma (el del navegador al principio), volumen de efectos y de musica y ayuda; se guardan en `rebrote.ajustes`, fuera del perfil (regla 13).
+- `useText.ts`: Los hooks del idioma en curso (T-011): `useLanguage` y `useText`, que dan el diccionario de `src/i18n/` y vuelven a pintar el componente al cambiar de idioma.
+
+## src/ui/beta/
+
+- `BetaNotice.tsx`: Aviso de beta (T-044): sale una vez al vencer al ultimo brote del juego, tras sus vinetas y antes de la tarjeta de la victoria (o al entrar al Invernadero, quien ya lo habia vencido).
+- `SupportButtons.tsx`: Botones de apoyo al proyecto (T-044): `useSupport` junta las reglas de `support.ts` con el navegador, `SupportButtons` pinta "Compartir" y "Comentarios" y `SupportStatus`, su linea de estado.
+- `betaNotice.ts`: Aviso de beta (T-044): al vencer al ultimo brote del juego sale una vez, tras la victoria y sus vinetas, el mensaje de que es una beta, de que viene mas y los botones para apoyar el proyecto.
+- `support.ts`: Los dos botones para apoyar el proyecto (T-044, BT-01): "Compartir" y "Comentarios".
+- `useBetaNotice.ts`: Pone el aviso de beta (T-044) cuando toca (`betaNoticeDue`): tras vencer al ultimo brote o, quien ya lo habia vencido, al entrar al Invernadero.
+
+## src/ui/logo/
+
+- `TitleLogo.tsx`: Logo del titulo, "Huerto" (elegido entre tres en `/proposals/logo.html`): letras de tallo verde que brotan del suelo una tras otra y luego se mecen por turnos.
+- `letters.tsx`: Letras del logo, sin fuente: cada una es un trazo gordo dibujado a mano (`GLYPHS`) que se pinta en capas (sombra, contorno oscuro, relleno y brillo), igual en todos los aparatos.
+- `titleLogo.css`: Logo del titulo (`TitleLogo`): la caja es la de las letras; el brote, las hojas y la mariposa se salen por arriba.
+
+## src/ui/story/
+
+- `CinematicOverlay.tsx`: La cinematica en pantalla (T-049, `CinematicOverlay`): el lienzo, el titulo de la escena y la franja con la narracion de Boxer, con el texto letra a letra (`captionParts`).
+- `Portrait.tsx`: Los personajes en la interfaz (T-031, T-032): los fotogramas del retrato, la cara que habla y parpadea, y el retrato pequeno y redondo (`Cameo`) que sale en los tours, en los avisos de desbloqueo y en la ficha del jefe.
+- `RemarkBubble.tsx`: Comentario de la historia en pantalla (T-043, HG-01, `RemarkBubble`): el retrato redondo de quien habla en la esquina de abajo a la derecha y un bocadillo pequeno con su frase, letra a letra y con su voz.
+- `StoryOverlay.tsx`: Una vineta de la historia (T-031, ADR-0019) sobre la escena oscurecida: el busto de quien habla, su nombre y el bocadillo.
+- `remarks.ts`: Los comentarios de la historia (T-043, ADR-0019): una frase de un personaje en la preparacion de una ronda, en un bocadillo pequeno en una esquina, que no para el juego y se va sola.
+- `speech.ts`: Lo que dicen Boxer y Patty fuera de las vinetas (T-032): quien presenta cada desbloqueo con que frase, y lo que dice Patty en el Invernadero.
+- `stories.ts`: Las vinetas de la historia (T-031, ADR-0019): que secuencias hay, quien dice cada vineta y con que cara, y cuando sale cada secuencia.
+- `typewriter.ts`: Ritmo del texto de las viñetas (T-031, Y-07): sale letra a letra, con una pausa tras cada signo que corta la frase, y un toque lo completa de golpe.
+- `useRemark.ts`: Pone los comentarios de la historia en la preparacion de las rondas (T-043, `useRemark`): elige el que toca con `remarkAt`, lo apunta como visto al verse y lo retira al cerrarlo, acabarlo o empezar el ataque.
+- `useStory.ts`: Pone en marcha las vinetas de la historia (T-031, ADR-0019).
+
+## src/ui/tour/
+
+- `CoinHint.tsx`: Pista de la moneda en el suelo (T-013, G-08): sin parar el juego ni oscurecer nada, un aro dorado late alrededor de la moneda, la mano la toca y un bocadillo pequeno dice que vale mas.
+- `TourHand.tsx`: Mano de dibujos animados, hecha con SVG (T-013): un guante blanco con el indice estirado y un puno verde.
+- `TourOverlay.tsx`: Tour de ayuda en pantalla (T-013, ADR-0012, `TourOverlay`): el velo, los aros sobre lo que se ensena, el bocadillo con Boxer (`TOUR_GUIDE`, T-032) y su frase letra a letra con voz, la mano (`TourHand`) y el dibujo animado (`TourPicture`).
+- `TourPicture.tsx`: Dibujo animado del bocadillo de un tour (T-013): una escena pequena en bucle que cuenta el paso sin palabras (la carta vuela y brota la planta, las semillas van por su carril, el gusano suelta su moneda...).
+- `placeBubble.ts`: Donde va el bocadillo de un tour (T-013): junto a lo que se ilumina, sin taparlo, dentro de la pantalla y, si puede, sin meterse bajo `avoid` (la mano que hace el gesto, por ejemplo).
+- `tourProgress.ts`: Que tours de ayuda ya vio el jugador (T-013, G-05).
+- `tours.ts`: Tours de ayuda (T-013, ADR-0012): que se ensena, con que pasos y cuando.
+- `useTours.ts`: Pone en marcha los tours de ayuda (T-013, ADR-0012).

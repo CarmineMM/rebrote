@@ -1,5 +1,3 @@
-import { type Ctx, type Pt, glow, mirror, polylinePart, seeded, smoothPath } from './geometry';
-
 /**
  * La IA (T-049, `docs/specs/04-historia.md`): una mujer de figura realista y proporciones humanas, dibujada solo como
  * silueta oscura. Su pelo largo son cables que caen hasta el suelo, se hunden en el y se ramifican como raices; sus ojos
@@ -8,7 +6,11 @@ import { type Ctx, type Pt, glow, mirror, polylinePart, seeded, smoothPath } fro
  *
  * Tres propuestas de la misma idea (MC-05): cambian la postura y cuanto pelo de cable llega al suelo. `AI_DESIGN` elige
  * la del juego; la galeria (`/proposals/cinematica.html`) las ensena todas.
+ *
+ * La silueta de la IA tiene tres propuestas (erguida, mano alzada y manto de cables); el juego usa la de `AI_DESIGN`, la
+ * erguida, la recomendada mientras Carmine no elija otra.
  */
+import { type Ctx, type Pt, glow, mirror, polylinePart, seeded, smoothPath } from './geometry';
 
 export type AiView = 'back' | 'front';
 

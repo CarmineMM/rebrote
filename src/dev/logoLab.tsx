@@ -1,16 +1,15 @@
-import { useState, type CSSProperties } from 'react';
-import { createRoot } from 'react-dom/client';
-import { es } from '../i18n/es';
-import { en } from '../i18n/en';
-import { LOGOS, LOGO_IDS, type LogoId } from './logoArt';
-import './logoLab.css';
-
 /**
  * Propuestas del logo: `npm run dev` y abrir `/proposals/logo.html`. Cada propuesta, en la portada a 1600 x 900,
  * 812 x 375 y 568 x 320, en el sitio del titulo de ahora y con el menu a la derecha para ver que no se pisan. El
  * decorado es un apano: en el juego lo pinta Phaser (`TitleScene`). No la ve el jugador (`npm run build` no la incluye),
  * asi que sus textos van en espanol sin `src/i18n/`; el lema y las palabras del logo si salen de los diccionarios.
  */
+import { useState, type CSSProperties } from 'react';
+import { createRoot } from 'react-dom/client';
+import { es } from '../i18n/es';
+import { en } from '../i18n/en';
+import { LOGOS, LOGO_IDS, type LogoId } from './logoArt';
+import './logoLab.css';
 
 interface Words {
   label: string;

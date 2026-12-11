@@ -1,3 +1,13 @@
+/**
+ * Comentario de la historia en pantalla (T-043, HG-01, `RemarkBubble`): el retrato redondo de quien habla en la esquina
+ * de abajo a la derecha y un bocadillo pequeno con su frase, letra a letra y con su voz.
+ *
+ * Un comentario de la historia (T-043, HG-01): el retrato redondo de quien habla en la esquina de abajo a la derecha, por
+ * donde entran los enemigos (en la preparacion no hay ninguno), y a su lado un bocadillo pequeno con su nombre y la frase,
+ * letra a letra y con su voz. No para el juego ni tapa la bandeja, los inventos o la barra de sobrecarga, y solo el
+ * bocadillo recoge toques: el resto del tablero se sigue usando. Espera un poco a salir, se queda lo justo para leerlo
+ * (`REMARK`, HG-03) y se va solo; un toque lo cierra antes.
+ */
 import { useEffect, useRef, useState } from 'react';
 import { CAST } from '../../game/view/characters/cast';
 import type { OutbreakId } from '../../game/core/outbreaks';
@@ -22,13 +32,6 @@ interface RemarkBubbleProps {
   onGone: () => void;
 }
 
-/**
- * Un comentario de la historia (T-043, HG-01): el retrato redondo de quien habla en la esquina de abajo a la derecha, por
- * donde entran los enemigos (en la preparacion no hay ninguno), y a su lado un bocadillo pequeno con su nombre y la frase,
- * letra a letra y con su voz. No para el juego ni tapa la bandeja, los inventos o la barra de sobrecarga, y solo el
- * bocadillo recoge toques: el resto del tablero se sigue usando. Espera un poco a salir, se queda lo justo para leerlo
- * (`REMARK`, HG-03) y se va solo; un toque lo cierra antes.
- */
 export function RemarkBubble({ outbreak, remark, name, hidden, leaving, onShown, onDismiss, onGone }: RemarkBubbleProps) {
   const t = useText();
   const [visible, setVisible] = useState(false);

@@ -1,3 +1,9 @@
+/**
+ * Donde va el bocadillo de un tour (T-013): junto a lo que se ilumina, sin taparlo, dentro de la pantalla y, si puede,
+ * sin meterse bajo `avoid` (la mano que hace el gesto, por ejemplo). Prueba alrededor de cada objetivo (debajo, encima,
+ * a la derecha y a la izquierda) y de todos juntos, y en las esquinas de abajo; se queda con el que menos tapa y, entre
+ * los que no tapan nada, con el mas cercano. Sin objetivos, en el centro, algo bajo.
+ */
 import type { Box } from './tours';
 
 export interface Size {
@@ -14,12 +20,6 @@ export interface BubblePlace {
 export const BUBBLE_MARGIN = 10;
 export const BUBBLE_GAP = 14;
 
-/**
- * Donde va el bocadillo de un tour (T-013): junto a lo que se ilumina, sin taparlo, dentro de la pantalla y, si puede,
- * sin meterse bajo `avoid` (la mano que hace el gesto, por ejemplo). Prueba alrededor de cada objetivo (debajo, encima,
- * a la derecha y a la izquierda) y de todos juntos, y en las esquinas de abajo; se queda con el que menos tapa y, entre
- * los que no tapan nada, con el mas cercano. Sin objetivos, en el centro, algo bajo.
- */
 export function placeBubble(size: Size, targets: readonly Box[], viewport: Size, avoid: readonly Box[] = []): BubblePlace {
   const clamp = (left: number, top: number): BubblePlace => ({
     left: Math.round(Math.max(BUBBLE_MARGIN, Math.min(left, viewport.width - size.width - BUBBLE_MARGIN))),

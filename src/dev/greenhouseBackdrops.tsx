@@ -1,10 +1,9 @@
-import type { CSSProperties } from 'react';
-
 /**
  * Decorados de las propuestas del Invernadero (`/proposals/invernadero.html`). Un SVG de 1600 x 900 que cubre la pantalla entera
  * (recortado, apoyado abajo): en el juego lo pintaria Phaser con el resto del decorado. Todo se mueve con CSS
  * (`greenhouseLab.css`), cada cosa a su ritmo.
  */
+import type { CSSProperties } from 'react';
 
 /** Numeros al azar pero siempre los mismos, para que el decorado no cambie al volver a pintar. */
 function seeded(seed: number): () => number {

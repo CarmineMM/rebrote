@@ -1,12 +1,14 @@
+/**
+ * Lo que comparten las escenas que pintan el jardin: el tablero (`BoardScene`) y la portada del menu de inicio
+ * (`TitleScene`, T-011).
+ *
+ * Camara a pantalla completa (`fitCamera`, con desplazamiento opcional), filtros de la calidad Ultra (`applyPostFx`) y
+ * medidor de fps (`FpsMeter`).
+ */
 import * as Phaser from 'phaser';
 import { EventBus, GameEvents } from '../EventBus';
 import { WORLD, viewFor, type ViewRect } from '../view/layout';
 import type { QualityProfile } from '../view/quality';
-
-/**
- * Lo que comparten las escenas que pintan el jardin: el tablero (`BoardScene`) y la portada del menu de inicio
- * (`TitleScene`, T-011).
- */
 
 /**
  * Pantalla completa sin bandas (ADR-0007): el lienzo toma la proporcion de la pantalla y la camara muestra el diseno

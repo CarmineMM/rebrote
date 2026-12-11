@@ -1,3 +1,8 @@
+/**
+ * Raiz de React (`App`): decide la pantalla (portada, Invernadero, tablero) y monta el HUD, los menus, las vinetas, los
+ * tours y el lienzo de Phaser, hablando con el juego solo por `EventBus` (regla 3). Lleva tambien los atajos de
+ * desarrollo de `?brote=`, `?poderes=` y `?nivelbase=`.
+ */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { CardId } from './game/core/match';
 import { FIRST_OUTBREAK, outbreakFromParam, type OutbreakId } from './game/core/outbreaks';

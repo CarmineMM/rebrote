@@ -1,11 +1,3 @@
-import { describe, expect, it } from 'vitest';
-import { stepCombat } from '../core/combat';
-import { createMatch, createPlant, type Plant } from '../core/match';
-import { FIRST_OUTBREAK, type OutbreakId } from '../core/outbreaks';
-import { createShooter } from '../core/plants';
-import { findStatue, landStatue, wakeStatue } from '../core/statue';
-import { simulate, type BotStyle, type SimResult } from './bot';
-
 /**
  * Simulacion de los brotes con bots (T-026): no va con `npm test`, sino con `npm run sim`, porque tarda. Juega cada brote
  * varias veces con cada bot (con azar fijo, asi que repetirla da lo mismo) y saca una tabla. Lo que dio esta en
@@ -13,6 +5,13 @@ import { simulate, type BotStyle, type SimResult } from './bot';
  * siempre; usandolos bien, se gana la mayoria. Desde T-035 (curva compuesta y tope 5), usarlos bien es con disparadoras de
  * 3 canones, o con 2 y algo de nivel base comprado.
  */
+import { describe, expect, it } from 'vitest';
+import { stepCombat } from '../core/combat';
+import { createMatch, createPlant, type Plant } from '../core/match';
+import { FIRST_OUTBREAK, type OutbreakId } from '../core/outbreaks';
+import { createShooter } from '../core/plants';
+import { findStatue, landStatue, wakeStatue } from '../core/statue';
+import { simulate, type BotStyle, type SimResult } from './bot';
 
 const RUNS = 10;
 

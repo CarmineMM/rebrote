@@ -1,3 +1,7 @@
+/**
+ * Combate como simulacion pura por pasos (ADR-0008). `stepCombat` avanza la partida un trozo de tiempo
+ * y cuenta lo que paso; la escena solo pinta el estado y anima los eventos. Todo en casillas y milisegundos.
+ */
 import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, ENEMY_LEVELS, ENEMY_POWER, FIRE, HOP, ICE, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
 import type { BoardPoint, Cell } from './board';
 import type { MatchState, Mine, Sown } from './match';
@@ -5,11 +9,6 @@ import { damageMultiplier, fireRateMultiplier, plantMaxHp, type MineElement, typ
 import { compoundGrowth } from './levels';
 import { hasOverload, type OutbreakId } from './outbreaks';
 import { troopVariant } from './variants';
-
-/**
- * Combate como simulacion pura por pasos (ADR-0008). `stepCombat` avanza la partida un trozo de tiempo
- * y cuenta lo que paso; la escena solo pinta el estado y anima los eventos. Todo en casillas y milisegundos.
- */
 
 export type EnemyKind = keyof typeof ENEMIES;
 

@@ -1,3 +1,8 @@
+/**
+ * Escenas de la galeria de propuestas de la disparadora (T-016, fase 1): solo con `npm run dev`, en `/proposals/disparadoras.html`.
+ * Usan las vistas del juego (`PlantView`, la batalla de la portada), asi que respiran, brotan, disparan, se fusionan y
+ * suben de nivel como en el tablero. No las ve el jugador: sus textos van en espanol sin `src/i18n/`.
+ */
 import * as Phaser from 'phaser';
 import { BOARD } from '../game/config/balance';
 import type { CannonCount, ElementType, Shooter } from '../game/core/plants';
@@ -13,12 +18,6 @@ import { LEGACY_SHOOTER } from '../game/view/shooters/legacy';
 import { SEED_SIZE, artInv, registerShooterTextures, registerTextures, seedTexture, shooterTexture } from '../game/view/textures';
 import { engagedX, TitleCover, type CoverCast, type PlantSpot } from '../game/view/titleCover';
 import { FLAIRS, LevelFlair, flairTier, registerFlairTextures, type FlairId } from './levelFlair';
-
-/**
- * Escenas de la galeria de propuestas de la disparadora (T-016, fase 1): solo con `npm run dev`, en `/proposals/disparadoras.html`.
- * Usan las vistas del juego (`PlantView`, la batalla de la portada), asi que respiran, brotan, disparan, se fusionan y
- * suben de nivel como en el tablero. No las ve el jugador: sus textos van en espanol sin `src/i18n/`.
- */
 
 export const LAB_SCENES = { showcase: 'lab-showcase', board: 'lab-board', silhouette: 'lab-silhouette', levels: 'lab-levels' } as const;
 export type LabView = keyof typeof LAB_SCENES;

@@ -1,3 +1,20 @@
+/**
+ * Vista de las tropas de cuerpo de gusano (`WormView`, `KIND_LOOK`, que cumple `EnemyView`): gusano, acorazado,
+ * escupidor, Copycat, Minstrel y el cuerpo de Creeper y de Elk Cloner. Sale del agujero, ondula, muerde o escupe, recibe
+ * golpes y explosiones, arde, tirita frenado, muere, se cuela y celebra.
+ *
+ * Al acorazado se le caen las placas con la vida. Acelerado (T-008), lleva rayas de velocidad. Pinta tambien el cuerpo
+ * del Creeper y su salto de carril (`jumpPose`), y el de Elk Cloner (T-026), de pie.
+ *
+ * Cada tipo puede tener su postura (`KindLook.pose`, `WormPose`; la del gusano es `WORM_POSE` y la de Elk Cloner,
+ * `ELK_POSE`), adornos pegados a un anillo (`KindLook.trims`: su gorguera y sus pies) y caras de tomar aire y de
+ * anunciar el poema (`HeadSet.inhale`, `HeadSet.poem`) que salen del estado (`recitePose`).
+ *
+ * Desde T-025, las tropas del brote 2: los Copycat con su disquete a la espalda (`pack`), el Copycat acorazado con
+ * armadura de disquete, el Minstrel con su gorro (`hat`), que se hincha al tomar aire (`inhale`) y recita (`sang`), y la
+ * copia de un Copycat, pequena, algo transparente y con su parpadeo, que nace encogiendose (`popOut`). Interfaz comun de
+ * las vistas de enemigos: `EnemyView`.
+ */
 import * as Phaser from 'phaser';
 import { CLONE, ELK_CLONER, ENEMIES } from '../config/balance';
 import { hpFraction, isBoss, isEnraged, poemWarning, type Enemy, type EnemyKind } from '../core/combat';

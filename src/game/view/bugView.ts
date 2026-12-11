@@ -1,3 +1,11 @@
+/**
+ * Vista de las tropas del brote 3 (T-038): `BugView`, que cumple `EnemyView`, pinta al Lurker (oculto como silueta
+ * morada que tiembla y se descubre en verde, LK-02) y al Skipper (salta: se agacha, vuela en curva y se aplasta).
+ * `BUG_LOOK` guarda sus medidas.
+ *
+ * Comparte con el gusano el aura (`WormAura`), la medallita, las llamas, la escarcha, las placas que se caen y las
+ * reacciones. El salto sale de `Enemy.hop`.
+ */
 import * as Phaser from 'phaser';
 import { ENEMIES, HOP } from '../config/balance';
 import { hpFraction, isHidden, type Enemy, type EnemyKind } from '../core/combat';

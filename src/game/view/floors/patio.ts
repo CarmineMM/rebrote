@@ -1,15 +1,16 @@
-import { BOARD } from '../../config/balance';
-import { P, boardEllipse, boardPolygon, boardRect, cwAt } from '../boardCanvas';
-import { type Ctx, ellipse, smallFlower } from '../canvasKit';
-import { between, pick, seededRandom } from '../random';
-import type { FloorDesign, FloorGrid } from './design';
-
 /**
  * Propuesta B de T-050: el patio del refugio. Losas de piedra clara, gastadas y de tamanos distintos, con musgo y hierba en
  * las juntas; entre carril y carril, una fila de bordillos largos. Cada casilla tiene su alcorque, un hoyo de tierra entre
  * las losas donde crece lo que se siembra. Las losas no siguen la cuadricula: con las columnas insinuadas (SU-03) caen
  * donde caen; a la vista, ninguna cruza la linea de una columna, asi que las juntas la dibujan.
+ *
+ * Geometria pura: `slabBand` y `patioSlabs`; el suelo es `PATIO_FLOOR`.
  */
+import { BOARD } from '../../config/balance';
+import { P, boardEllipse, boardPolygon, boardRect, cwAt } from '../boardCanvas';
+import { type Ctx, ellipse, smallFlower } from '../canvasKit';
+import { between, pick, seededRandom } from '../random';
+import type { FloorDesign, FloorGrid } from './design';
 
 export const PATIO = {
   /** Bordillo de los lados (izquierda y derecha), en casillas. */

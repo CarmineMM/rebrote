@@ -1,3 +1,8 @@
+/**
+ * Galeria de personajes (T-031): `npm run dev` y abrir `/proposals/personajes.html`. Tres propuestas de Boxer y tres de Patty (Y-01,
+ * Y-02) con sus expresiones (Y-04; la cuarta, dudoso, de T-043), y la vineta de verdad con las elegidas a 1600 x 900, 812 x 375 y 568 x 320. No la
+ * ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
+ */
 import { useEffect, useState } from 'react';
 import { LivePortrait } from './LivePortrait';
 import { createRoot } from 'react-dom/client';
@@ -11,12 +16,6 @@ import { StoryOverlay } from '../ui/story/StoryOverlay';
 import { useLanguage } from '../ui/useText';
 import '../styles.css';
 import './characterLab.css';
-
-/**
- * Galeria de personajes (T-031): `npm run dev` y abrir `/proposals/personajes.html`. Tres propuestas de Boxer y tres de Patty (Y-01,
- * Y-02) con sus expresiones (Y-04; la cuarta, dudoso, de T-043), y la viñeta de verdad con las elegidas a 1600 x 900, 812 x 375 y 568 x 320. No la
- * ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
- */
 
 type Tab = 'proposals' | 'vignette';
 

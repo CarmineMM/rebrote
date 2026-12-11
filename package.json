@@ -1,7 +1,7 @@
 {
   "name": "rebrote",
   "private": true,
-  "version": "0.18.2",
+  "version": "0.18.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "sim": "vitest run --config vitest.sim.config.ts",
     "audio": "node scripts/audio/build.ts",
-    "icons": "node scripts/icons/build.ts"
+    "icons": "node scripts/icons/build.ts",
+    "mapa": "node scripts/map/build.ts"
   },
   "dependencies": {
     "phaser": "^4.2.1",

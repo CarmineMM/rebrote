@@ -1,5 +1,3 @@
-import { type Ctx, circle, ellipse } from './canvasKit';
-
 /**
  * Arte de Morris, el Imparable (T-042), jefe del brote 4, sin Phaser: lo registra `textures.ts` y lo colocan `morrisView.ts`
  * (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`). El Morris real fue el primer gran gusano de
@@ -16,6 +14,7 @@ import { type Ctx, circle, ellipse } from './canvasKit';
  * Mismo estilo que el resto (guia de graficos, seccion 10): degradado con la luz arriba a la izquierda, contorno oscuro del
  * mismo tono, un reflejo suave y cara tierna (ojos con brillo, mejillas). Mira a la izquierda, como todos los enemigos.
  */
+import { type Ctx, circle, ellipse } from './canvasKit';
 
 export type MorrisDesign = 'swarm' | 'copies' | 'cable';
 

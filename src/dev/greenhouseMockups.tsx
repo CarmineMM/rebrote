@@ -1,3 +1,14 @@
+/**
+ * Maquetas de la galeria del Invernadero (`Mockup`, T-036): tres pantallas con la tienda abierta y el menu a la derecha,
+ * con las reglas de verdad de `core/shop.ts` y `core/baseLevel.ts`.
+ *
+ * Propuestas del Invernadero (galeria `/proposals/invernadero.html`, `greenhouseLab.tsx`): tres pantallas de maqueta con la tienda
+ * ya abierta (los poderes y el nivel base de la disparadora juntos), el menu a la derecha y "Volver a la portada" abajo a
+ * la izquierda. Usan las reglas de verdad (precios y compras de `core/shop.ts` y `core/baseLevel.ts`, sobre un progreso
+ * de prueba), los textos de `src/i18n/` que ya existen, la disparadora de su pintor y el retrato de Patty. El decorado
+ * va en SVG (`greenhouseBackdrops.tsx`): en el juego lo pintaria Phaser. Solo para desarrollo: los textos nuevos de la
+ * maqueta van en espanol sin `src/i18n/`.
+ */
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { BASE_LEVEL, POWER_LEVELS, POWERS } from '../game/config/balance';
 import { baseLevelBlocker, buyBaseLevel, nextBaseStep } from '../game/core/baseLevel';
@@ -18,15 +29,6 @@ import { SeedBalance } from '../ui/SeedsEarned';
 import { LevelLeaves, powerStats } from '../ui/PattyLab';
 import { useLanguage, useText } from '../ui/useText';
 import { LabBackdrop, RefugeBackdrop, StallBackdrop } from './greenhouseBackdrops';
-
-/**
- * Propuestas del Invernadero (galeria `/proposals/invernadero.html`, `greenhouseLab.tsx`): tres pantallas de maqueta con la tienda
- * ya abierta (los poderes y el nivel base de la disparadora juntos), el menu a la derecha y "Volver a la portada" abajo a
- * la izquierda. Usan las reglas de verdad (precios y compras de `core/shop.ts` y `core/baseLevel.ts`, sobre un progreso
- * de prueba), los textos de `src/i18n/` que ya existen, la disparadora de su pintor y el retrato de Patty. El decorado
- * va en SVG (`greenhouseBackdrops.tsx`): en el juego lo pintaria Phaser. Solo para desarrollo: los textos nuevos de la
- * maqueta van en espanol sin `src/i18n/`.
- */
 
 export type MockupId = 'lab' | 'refuge' | 'stall';
 export const MOCKUP_IDS: readonly MockupId[] = ['lab', 'refuge', 'stall'];

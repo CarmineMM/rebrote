@@ -1,10 +1,3 @@
-import { MUSIC, MUSIC_TRACKS, MUSIC_TRACK_IDS, type MusicTrackId } from '../config/music';
-import { MUSIC_CACHE } from '../../pwa/manifest';
-import type { MusicCue } from './musicCues';
-import { allMusicPaths, musicPath, staleMusic } from './musicUrls';
-import { sfx } from './sfx';
-import { volumeGain, type AudioFormat } from './voices';
-
 /**
  * El unico que reproduce la musica de fondo (T-015). React le pasa lo que dice `musicFor` (que pista, cual viene despues
  * y a que volumen) y el volumen del jugador; aqui se descarga, se prepara y suena en bucle con Web Audio.
@@ -23,6 +16,12 @@ import { volumeGain, type AudioFormat } from './voices';
  *   misma que usa el service worker: se juega con musica sin red aunque no se haya oido. Cada archivo lleva su huella
  *   (`musicUrls.ts`); lo guardado de otra huella se borra.
  */
+import { MUSIC, MUSIC_TRACKS, MUSIC_TRACK_IDS, type MusicTrackId } from '../config/music';
+import { MUSIC_CACHE } from '../../pwa/manifest';
+import type { MusicCue } from './musicCues';
+import { allMusicPaths, musicPath, staleMusic } from './musicUrls';
+import { sfx } from './sfx';
+import { volumeGain, type AudioFormat } from './voices';
 
 interface Voice {
   readonly track: MusicTrackId;

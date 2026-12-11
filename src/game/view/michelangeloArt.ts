@@ -1,5 +1,3 @@
-import { type Ctx, circle, ellipse } from './canvasKit';
-
 /**
  * Arte de Michelangelo, el Paciente (T-056), jefe del brote 5, sin Phaser: lo registra `textures.ts` y lo colocan
  * `michelangeloView.ts` (en el tablero) y la foto de la ficha (`portrait.ts`). El Michelangelo real dormia todo el ano en los
@@ -13,7 +11,11 @@ import { type Ctx, circle, ellipse } from './canvasKit';
  * Mismo estilo que el resto (guia de graficos, seccion 10): degradado con la luz arriba a la izquierda, contorno del mismo tono
  * mas oscuro, un reflejo suave y cara tierna. Aqui el marmol: blanco roto con vetas grises (el de sus tropas, Marmol blanco,
  * B5-02) y sombras frias. Mira a la izquierda, como todos los enemigos.
+ *
+ * El juego usa `STATUE_DESIGN`, el pedestal (elegido por Carmine). Ademas de la figura con cada cara (`StatueMood`), el
+ * brillo de las grietas, la esquirla y la marca de la casilla.
  */
+import { type Ctx, circle, ellipse } from './canvasKit';
 
 export type StatueDesign = 'pedestal' | 'scarab' | 'moth';
 

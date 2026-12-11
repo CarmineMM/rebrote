@@ -1,7 +1,7 @@
-import type { Ctx } from '../canvasKit';
-import type { FloorDesign, FloorGrid } from '../floors/design';
-
 /**
+ * Que es un paisaje (`LandscapeDesign`, T-054): todo lo que rodea al tablero en la textura del terreno, con su pintor y
+ * lo que se mueve encima (`life`). Sin Phaser.
+ *
  * Paisaje (T-054): todo lo que rodea al tablero en la textura del terreno (`TEX.land`), de `LAND_TOP` hasta abajo y de lado
  * a lado del mundo: el fondo, lo de detras del tablero, los lados, el suelo corrupto de la derecha y el corte de tierra de
  * delante, con el suelo del tablero (`FloorDesign`) en medio. Sin Phaser: lo usan las texturas, la galeria de propuestas
@@ -9,6 +9,9 @@ import type { FloorDesign, FloorGrid } from '../floors/design';
  *
  * El cielo es el mismo para todos (`TEX.sky`, hasta `SKY_HEIGHT`): el paisaje tiene que cubrir lo que queda por debajo.
  */
+import type { Ctx } from '../canvasKit';
+import type { FloorDesign, FloorGrid } from '../floors/design';
+
 export interface LandscapeDesign {
   /** Clave corta: va en el nombre de la textura del terreno que lo lleva (`landTexture`). */
   readonly id: string;

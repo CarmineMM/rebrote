@@ -1,9 +1,5 @@
-import { lastOutbreak } from '../../game/core/route';
-import { profiles } from '../../game/profiles';
-import type { SaveStore } from '../../game/storage';
-
 /**
- * Aviso de beta (T-044): al vencer al ultimo brote del juego sale una vez, tras la victoria y sus viñetas, el mensaje de
+ * Aviso de beta (T-044): al vencer al ultimo brote del juego sale una vez, tras la victoria y sus vinetas, el mensaje de
  * que es una beta, de que viene mas y los botones para apoyar el proyecto. En la ruta se puede leer siempre (el lugar
  * "por llegar"), y en la portada, desde la marca "Beta" junto a la version.
  *
@@ -12,9 +8,12 @@ import type { SaveStore } from '../../game/storage';
  *   `Progress` (que al cambiar de forma se descartaria entero, ADR-0014), igual que los tours vistos.
  * - Lo visto se apunta con el brote que era el ultimo: al llegar un brote nuevo, el final pasa a el y quien lo venza vuelve
  *   a ver el aviso una vez (`lastOutbreak` sale de la lista de brotes; nada mas cambia).
- * - Quien ya vencio al ultimo brote antes de esta task lo ve una vez al entrar al Invernadero (tras las viñetas que
+ * - Quien ya vencio al ultimo brote antes de esta task lo ve una vez al entrar al Invernadero (tras las vinetas que
  *   tenga pendientes). Rejugar el ultimo brote no lo vuelve a sacar.
  */
+import { lastOutbreak } from '../../game/core/route';
+import { profiles } from '../../game/profiles';
+import type { SaveStore } from '../../game/storage';
 
 export const BETA_SLOT = 'beta';
 

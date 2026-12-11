@@ -1,3 +1,10 @@
+/**
+ * Escenas de los jefes: "Aspecto" es la de las propuestas (`/proposals/jefes.html`) y "Movimientos", la del catalogo
+ * (`/catalog/jefes.html`, T-040). Solo con `npm run dev`. Usan las vistas del juego (`CreeperView`,
+ * `ElkClonerView`, `BrainView`, `MorrisView`, sus versos y el jefe que se prepara) sobre el tablero de verdad, sin partida alrededor: lo que
+ * dura (el aviso del poema, el salto de Creeper, los saltos de Brain, la quemadura) se lleva aqui a mano, como lo llevaria el
+ * estado. No las ve el jugador: sus textos van en espanol sin `src/i18n/` (salvo lo que dicen los jefes, que es lo del juego).
+ */
 import * as Phaser from 'phaser';
 import { BRAIN, CREEPER, ELK_CLONER, ENEMIES, VERSE } from '../game/config/balance';
 import { advanceRetreat, enemyMaxHp, hopGait, isRetreating, spawnEnemy, statueSleepHp, type BossKind, type Enemy, type Verse } from '../game/core/combat';
@@ -25,14 +32,6 @@ import { VerseView } from '../game/view/verseView';
 import { WallView } from '../game/view/wallView';
 import { KIND_LOOK, WORM_LOOK, type KindLook } from '../game/view/wormView';
 import { text } from '../i18n';
-
-/**
- * Escenas de los jefes: "Aspecto" es la de las propuestas (`/proposals/jefes.html`) y "Movimientos", la del catalogo
- * (`/catalog/jefes.html`, T-040). Solo con `npm run dev`. Usan las vistas del juego (`CreeperView`,
- * `ElkClonerView`, `BrainView`, `MorrisView`, sus versos y el jefe que se prepara) sobre el tablero de verdad, sin partida alrededor: lo que
- * dura (el aviso del poema, el salto de Creeper, los saltos de Brain, la quemadura) se lleva aqui a mano, como lo llevaria el
- * estado. No las ve el jugador: sus textos van en espanol sin `src/i18n/` (salvo lo que dicen los jefes, que es lo del juego).
- */
 
 export const BOSS_LAB_SCENES = { looks: 'blab-looks', moves: 'blab-moves' } as const;
 export type BossLabView = keyof typeof BOSS_LAB_SCENES;

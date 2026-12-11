@@ -1,3 +1,10 @@
+/**
+ * Galeria de las tropas del brote 3 (T-038): `npm run dev` y abrir `/proposals/bichos.html`. Tres propuestas para los Lurker y tres
+ * para el Skipper (LK-01), con la vista del juego (`BugView`). "Aspecto" las pone lado a lado; "Tablero" las suelta con las
+ * reglas de verdad. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
+ *
+ * Botones para morder, golpe, hielo, fuego, ocultar y caer. `BugView` acepta otras propuestas (`BugDesigns`).
+ */
 import * as Phaser from 'phaser';
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -6,12 +13,6 @@ import { viewFor } from '../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
 import { BUG_ACTIONS, BUG_LAB_SCENES, BugBoardScene, BugLooksScene, type BugAction, type BugLabView } from './bugLabScenes';
 import './shooterLab.css';
-
-/**
- * Galeria de las tropas del brote 3 (T-038): `npm run dev` y abrir `/proposals/bichos.html`. Tres propuestas para los Lurker y tres
- * para el Skipper (LK-01), con la vista del juego (`BugView`). "Aspecto" las pone lado a lado; "Tablero" las suelta con las
- * reglas de verdad. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
- */
 
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 

@@ -1,3 +1,11 @@
+/**
+ * Escenario (T-054): donde se juega un brote. Un paisaje alrededor (`landscapes/`) y un suelo del tablero (`floors/`), con
+ * sus columnas (SU-03). Va en la textura del terreno (`registerLand`), que se pinta al montar el decorado (`createAmbience`).
+ *
+ * `SCENERY_OF_ACT` (un acto nuevo no compila sin el suyo), `sceneryOf` (el de un brote) y `coverScenery` (el de la
+ * portada). El jardin (`GARDEN_SCENERY`) es el de los brotes 1 a 4, el catalogo y las galerias; afuera
+ * (`OUTSIDE_SCENERY`), el campo abierto con la placa reconquistada.
+ */
 import { actOf, reachedAct, type ActId } from '../core/acts';
 import type { OutbreakId } from '../core/outbreaks';
 import { FLOOR, FLOOR_GRID } from './boardFloor';
@@ -7,10 +15,6 @@ import type { LandscapeDesign } from './landscapes/design';
 import { FIELD_LANDSCAPE } from './landscapes/field';
 import { GARDEN_LANDSCAPE } from './landscapes/garden';
 
-/**
- * Escenario (T-054): donde se juega un brote. Un paisaje alrededor (`landscapes/`) y un suelo del tablero (`floors/`), con
- * sus columnas (SU-03). Va en la textura del terreno (`registerLand`), que se pinta al montar el decorado (`createAmbience`).
- */
 export interface Scenery {
   readonly id: string;
   readonly landscape: LandscapeDesign;

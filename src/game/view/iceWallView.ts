@@ -1,3 +1,9 @@
+/**
+ * Bloque del muro de hielo en pantalla (T-021, `IceBlockView`, `ICE_LOOK`): brota del suelo, respira y destella, lo
+ * muerden, se gasta, gotea y se derrite en un charquito o se rompe en esquirlas.
+ *
+ * Al morderlo suelta esquirlas, pierde trozos al gastarse y, al final de su vida, encoge y parpadea.
+ */
 import * as Phaser from 'phaser';
 import type { Cell } from '../core/board';
 import type { IceBlock } from '../core/match';

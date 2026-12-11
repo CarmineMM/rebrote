@@ -43,7 +43,7 @@ Niveles **Bajo, Medio, Alto y Ultra**, más **Automático** (por defecto). Cada 
 
 ## Consecuencias
 
-- Todo efecto visual nuevo declara a qué ajuste pertenece y se prueba en Bajo y en Ultra. Las reglas están en `docs/guias/graficos.md`.
+- Todo efecto visual nuevo declara a qué ajuste pertenece y se prueba en Bajo y en Ultra. Las reglas están en `docs/guias/graficos/base.md` (secciones 12 y 13).
 - Las partículas que responden a una acción del jugador (sembrar, recoger una moneda) se reducen en Bajo pero nunca desaparecen: son parte de la respuesta del juego.
 - En Bajo el juego tiene que seguir siendo bonito: menos cantidad, no peor diseño.
 - Las mediciones de fps usan tiempo real (`performance.now()`): el reloj de Phaser se frena cuando el juego va lento y daría números falsos.

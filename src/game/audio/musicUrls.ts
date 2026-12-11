@@ -1,12 +1,11 @@
-import { MUSIC, MUSIC_TRACKS, MUSIC_TRACK_IDS, type MusicTrack, type MusicTrackId } from '../config/music';
-import type { AudioFormat } from './voices';
-
 /**
  * Direcciones de la musica (T-015, U-05), sin Web Audio ni navegador: asi se prueban con Vitest. Cada archivo lleva una
  * huella (`?v=`) que cambia si cambia la pista (otra obra, otro bucle) o como se fabrica (`MUSIC.fileVersion`). La musica
  * se guarda para jugar sin conexion: con la huella, una pista nueva se descarga aunque se llame igual (`round.ogg`) y la
  * vieja se borra.
  */
+import { MUSIC, MUSIC_TRACKS, MUSIC_TRACK_IDS, type MusicTrack, type MusicTrackId } from '../config/music';
+import type { AudioFormat } from './voices';
 
 /** Huella corta de una pista: FNV-1a de lo que define su archivo, en base 36. */
 export function musicFileKey(track: MusicTrackId, tracks: Readonly<Record<MusicTrackId, MusicTrack>> = MUSIC_TRACKS): string {

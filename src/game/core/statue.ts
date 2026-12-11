@@ -1,15 +1,14 @@
-import { BOARD, MICHELANGELO } from '../config/balance';
-import { isOnBoard, type Cell } from './board';
-import { enemyMaxHp, isAsleep, spawnEnemy, statueSleepHp, type BossKind, type Enemy, type EnemyKind } from './combat';
-import type { MatchState, Sown } from './match';
-import { outbreakScript, type OutbreakId } from './outbreaks';
-
 /**
  * La estatua de Michelangelo, el Paciente (T-056; MI-01 a MI-14, decididas por Carmine el 10 dic 2026): el jefe del brote 5 esta
  * en el tablero desde la ronda 1, dormido. Aqui viven sus reglas de ronda, puras: donde aparece, a donde salta en cada cambio
  * de ronda (y la casilla que se marca durante la preparacion), lo que aplasta y cuando despierta. Lo que le pasa en el combate
  * (no anda, recupera la vida, las minas no lo detectan) esta en `stepCombat`; su enganche con las rondas, en `stepRound`.
  */
+import { BOARD, MICHELANGELO } from '../config/balance';
+import { isOnBoard, type Cell } from './board';
+import { enemyMaxHp, isAsleep, spawnEnemy, statueSleepHp, type BossKind, type Enemy, type EnemyKind } from './combat';
+import type { MatchState, Sown } from './match';
+import { outbreakScript, type OutbreakId } from './outbreaks';
 
 /** Los jefes que duermen en el tablero desde la ronda 1 de su brote, como estatua. */
 const STATUE_KINDS: readonly EnemyKind[] = ['michelangelo'];

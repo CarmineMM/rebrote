@@ -1,6 +1,3 @@
-import { OUTBREAKS } from '../config/balance';
-import { outbreakIndex, type OutbreakId } from './outbreaks';
-
 /**
  * Actos de la historia (T-054, ES5-02; `04-historia.md`): tramos seguidos de brotes que comparten escenario y musica. Es el
  * unico sitio que dice que brotes son de cada acto: lo usan la musica (`MUSIC_STAGES`), el escenario (`SCENERY_OF_ACT` en
@@ -13,7 +10,12 @@ import { outbreakIndex, type OutbreakId } from './outbreaks';
  * anada al final de `OUTBREAKS` es del ultimo acto sin tocar nada mas. Un acto nuevo es una entrada mas aqui (con su
  * nombre en `ActId`); entonces no compila hasta que tenga su musica, su escenario y su tramo de la ruta (`ACT_LOOK`, su
  * rotulo y el cartel de su puerta).
+ *
+ * `actOf` da el acto de un brote y `reachedAct`, el ultimo al que ha llegado un jugador. Sin Phaser y con test.
  */
+import { OUTBREAKS } from '../config/balance';
+import { outbreakIndex, type OutbreakId } from './outbreaks';
+
 export type ActId = 'defense' | 'journey';
 
 export interface Act {

@@ -1,17 +1,16 @@
+/**
+ * Escena de la galeria de los escenarios (T-054, fase 1): solo con `npm run dev`, en `/proposals/escenario.html`. La de los
+ * suelos (`FloorLabScene`, T-050), con el tablero del brote 5 encima: la placa reconquistada con cada paisaje alrededor, las
+ * mismas plantas, minas y muro, y las tropas de Michelangelo con su tinte (Marmol blanco, T-053): Copycat, acorazado,
+ * escupidor (que escupe), Minstrel (que recita), Skipper saltando y Lurker oculto. El jardin de siempre sale con su cesped
+ * y las tropas sin tinte, para comparar. No la ve el jugador: sus textos van en espanol sin `src/i18n/`.
+ */
 import { ENEMIES } from '../game/config/balance';
 import { createAmbience } from '../game/view/ambience';
 import { RECLAIMED_FLOOR } from '../game/view/floors/reclaimed';
 import { LANDSCAPE_DESIGNS } from '../game/view/landscapes/catalog';
 import { GARDEN_SCENERY, type Scenery } from '../game/view/scenery';
 import { FloorLabScene, type FloorLabData, type FoeSpot } from './floorLabScene';
-
-/**
- * Escena de la galeria de los escenarios (T-054, fase 1): solo con `npm run dev`, en `/proposals/escenario.html`. La de los
- * suelos (`FloorLabScene`, T-050), con el tablero del brote 5 encima: la placa reconquistada con cada paisaje alrededor, las
- * mismas plantas, minas y muro, y las tropas de Michelangelo con su tinte (Mármol blanco, T-053): Copycat, acorazado,
- * escupidor (que escupe), Minstrel (que recita), Skipper saltando y Lurker oculto. El jardin de siempre sale con su cesped
- * y las tropas sin tinte, para comparar. No la ve el jugador: sus textos van en espanol sin `src/i18n/`.
- */
 
 export const SCENERY_LAB = 'scenery-lab';
 

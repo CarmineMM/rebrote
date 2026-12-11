@@ -1,3 +1,7 @@
+/**
+ * Menu de inicio (T-011): el titulo (`TitleScreen`, con `TitleLogo`) y el menu (`TitleMenu`) con Continuar, Invernadero,
+ * Opciones, Creditos, jugadores y la ayuda para instalar, segun lo guardado y el progreso del jugador activo.
+ */
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { FIRST_OUTBREAK } from '../game/core/outbreaks';
 import { isGreenhouseOpen, reachedEnd } from '../game/core/route';

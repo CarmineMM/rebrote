@@ -1,6 +1,3 @@
-import { cleanName, isValidName } from './playerName';
-import { SessionStore, browserStore, type SaveStore } from './storage';
-
 /**
  * Perfiles de jugador (T-034, ADR-0018): varios jugadores en el mismo navegador sin que se pisen. Cada perfil tiene su
  * progreso permanente (`progress.ts`), su partida a medias (`save.ts`) y sus tours vistos (`tourProgress.ts`). Los ajustes
@@ -13,6 +10,9 @@ import { SessionStore, browserStore, type SaveStore } from './storage';
  * Perfiles locales no son cuentas: no se sincronizan ni se protegen. Lo que si dejan listo, pensando en enlazarlos algun
  * dia con una cuenta, es un identificador que no cambia y la fecha de su ultimo guardado.
  */
+import { cleanName, isValidName } from './playerName';
+import { SessionStore, browserStore, type SaveStore } from './storage';
+
 export const PROFILES_KEY = 'rebrote.perfiles';
 
 /** Sube cuando cambia la forma de la lista: la de otra version se descarta, con lo de sus perfiles (ADR-0014). */

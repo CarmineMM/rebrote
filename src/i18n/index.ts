@@ -1,11 +1,11 @@
-import { en } from './en';
-import { es, type Dictionary } from './es';
-
 /**
  * Idiomas del juego (T-011, ADR-0009). El espanol es el de referencia (`es.ts`) y el ingles tiene que decir lo mismo con
  * las mismas claves (`en.ts`, comprobado por el tipo `Dictionary`). Las escenas y los modulos de la vista leen el texto
  * en el momento de usarlo con `text()`; React, con `useText()` (`src/ui/useText.ts`).
  */
+import { en } from './en';
+import { es, type Dictionary } from './es';
+
 export type Language = 'es' | 'en';
 export type { Dictionary };
 

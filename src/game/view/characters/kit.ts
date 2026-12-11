@@ -1,13 +1,12 @@
-import { type Ctx, circle, ellipse, leafShape } from '../canvasKit';
-import { curveTube, fillStroke, shine } from '../shooters/kit';
-import type { Expression, Pose } from './design';
-
 /**
  * Piezas que comparten los personajes (T-031): cara, orejas, cuello, hombros, ojos, cejas, nariz, boca, mejillas, gafas,
  * manos y gotas de sudor. Mismo estilo que el resto del juego (guia de graficos, seccion 10): degradado con la luz arriba a
  * la izquierda, contorno oscuro del mismo tono, un reflejo suave, ojos grandes con brillo y mejillas sonrosadas. Cada
  * propuesta (`boxer.ts`, `patty.ts`) elige medidas y colores y pinta lo suyo (pelo, ropa, lo que lleva en la mano).
  */
+import { type Ctx, circle, ellipse, leafShape } from '../canvasKit';
+import { curveTube, fillStroke, shine } from '../shooters/kit';
+import type { Expression, Pose } from './design';
 
 export { circle, ellipse, fillStroke, leafShape, shine, curveTube };
 export type { Ctx };

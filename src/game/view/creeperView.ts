@@ -1,3 +1,12 @@
+/**
+ * Creeper (T-008), jefe del brote 1. Su cuerpo es un `WormView` grande con cabeza de monitor; aqui va lo suyo: el
+ * aviso del salto (diana en el carril de destino y la curva que hara), sus frases en un bocadillo de terminal, la luz
+ * de la antena, el enfado de la fase 2, el aterrizaje y la derrota. Tambien `CreeperOmen`: Creeper preparandose a la
+ * derecha en las rondas 7 y 8 (y en la preparacion de la 9), que acelera a los gusanos. No decide nada (ADR-0008).
+ *
+ * `CreeperView` envuelve un `WormView` grande. `CreeperOmen` se prepara en `OMEN_SPOT` con su barra de "CARGANDO"
+ * (`bossLoadProgress`), chispazos a los agujeros y el salto al combate.
+ */
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import { panAt } from '../audio/voices';
@@ -15,12 +24,6 @@ import { BossBubble, type BubbleStyle } from './bossBubble';
 import { CREEPER_SIZE, WORM_LOOK, WormView, type EnemyView } from './wormView';
 import { text } from '../../i18n';
 
-/**
- * Creeper (T-008), jefe del brote 1. Su cuerpo es un `WormView` grande con cabeza de monitor; aqui va lo suyo: el
- * aviso del salto (diana en el carril de destino y la curva que hara), sus frases en un bocadillo de terminal, la luz
- * de la antena, el enfado de la fase 2, el aterrizaje y la derrota. Tambien `CreeperOmen`: Creeper preparandose a la
- * derecha en las rondas 7 y 8 (y en la preparacion de la 9), que acelera a los gusanos. No decide nada (ADR-0008).
- */
 const CREEPER_LOOK = {
   /** Diana del carril de destino: roja como la luz de su antena; en la fase 2, mas encendida. */
   warnColor: 0xff5a5f,

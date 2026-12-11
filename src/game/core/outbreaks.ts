@@ -1,7 +1,3 @@
-import { OUTBREAKS } from '../config/balance';
-import type { BossKind, EnemyKind } from './combat';
-import type { Presenter, RoundScript } from './rounds';
-
 /**
  * Brotes (T-018, ADR-0015): cada campana que acaba en un jefe ("Brote 1: Creeper"). Cada brote trae su guion de rondas,
  * su jefe y su saldo inicial; la lista, en orden, es `OUTBREAKS` de `balance.ts`. Anadir un brote es anadir sus datos
@@ -13,6 +9,9 @@ import type { Presenter, RoundScript } from './rounds';
  * - El nombre del jefe se ve siempre, tambien antes de llegar a el (B-03).
  * - Para entrar en un brote hay que haber vencido al jefe del anterior (B-04).
  */
+import { OUTBREAKS } from '../config/balance';
+import type { BossKind, EnemyKind } from './combat';
+import type { Presenter, RoundScript } from './rounds';
 
 /**
  * Nombre de cada brote: el de su jefe. Al anadir un brote, su nombre va aqui. El brote 2, de Elk Cloner, existio desde

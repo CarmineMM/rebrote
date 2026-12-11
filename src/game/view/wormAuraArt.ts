@@ -1,8 +1,7 @@
-import { isBoss, type EnemyKind } from '../core/combat';
-import type { Ctx } from './canvasKit';
-import { MEDAL_TIERS, medalTier } from './levelMedal';
-
 /**
+ * Arte del aura de los gusanos de nivel alto (T-030): tramos, medidas y pintor del velo, sin Phaser; el aura la anima
+ * `wormAura.ts`.
+ *
  * Aura de los gusanos de nivel alto (T-030): una luz muy suave del color de su medallita que sube del suelo por detras
  * del gusano en velos que se elevan y se apagan un poco por encima de su cabeza, con un halo tenue a los pies, alguna
  * mota que sube y un velo casi invisible por delante. La eligio Carmine en la galeria `/proposals/gusanos.html` (21 nov 2026).
@@ -13,6 +12,9 @@ import { MEDAL_TIERS, medalTier } from './levelMedal';
  *
  * Aqui va lo que no necesita Phaser (el tramo, las medidas y el pintor del velo); lo anima `wormAura.ts`.
  */
+import { isBoss, type EnemyKind } from '../core/combat';
+import type { Ctx } from './canvasKit';
+import { MEDAL_TIERS, medalTier } from './levelMedal';
 
 /** Tramos con aura, como la medallita: 1 plata (5 a 9), 2 oro (10 a 14), 3 rubi (15 a 19) y 4 cristal (20). */
 export const AURA_TIERS = 4;

@@ -1,3 +1,8 @@
+/**
+ * Refugio del Invernadero en la escena (T-036): `createRefuge` monta las capas y animaciones del decorado de noche
+ * (estrellas, nubes, lluvia de bits, el gusano que pasa por fuera) con los niveles graficos. Lo pinta la portada en vez
+ * de la batalla.
+ */
 import * as Phaser from 'phaser';
 import { WORLD } from './layout';
 import type { QualityProfile } from './quality';

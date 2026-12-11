@@ -1,10 +1,9 @@
-import { type CharacterDesign, PORTRAIT_SIZE, type Pose } from './design';
-
 /**
- * Retrato de un personaje como imagen (T-031, ADR-0019): el pintor dibuja en un lienzo aparte y React solo enseña la
+ * Retrato de un personaje como imagen (T-031, ADR-0019): el pintor dibuja en un lienzo aparte y React solo ensena la
  * imagen, como la foto de la ficha (`portrait.ts`). Cada fotograma (expresion, parpadeo y boca) se pinta una vez y se
- * guarda: la viñeta cambia de imagen para hablar y parpadear sin volver a pintar.
+ * guarda: la vineta cambia de imagen para hablar y parpadear sin volver a pintar.
  */
+import { type CharacterDesign, PORTRAIT_SIZE, type Pose } from './design';
 
 /** Resolucion del retrato: el doble del tamano de diseno, para que se vea nitido en pantallas de alta densidad. */
 export const PORTRAIT_SCALE = 2;

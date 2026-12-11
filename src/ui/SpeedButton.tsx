@@ -1,3 +1,7 @@
+/**
+ * Velocidad del juego (T-048, VJ-03): un boton redondo junto a la pausa que pasa a la velocidad siguiente y ensena
+ * siempre la de ahora ("×1", "×1,5", "×2"). Acelerado, se enciende para que se vea que no va a la de siempre.
+ */
 import type { GameSpeed } from '../game/core/speed';
 import { formatNumber } from '../i18n';
 import { NO_AUTO_FULLSCREEN } from './useFullscreen';
@@ -8,10 +12,6 @@ interface SpeedButtonProps {
   onNext: () => void;
 }
 
-/**
- * Velocidad del juego (T-048, VJ-03): un boton redondo junto a la pausa que pasa a la velocidad siguiente y ensena
- * siempre la de ahora ("×1", "×1,5", "×2"). Acelerado, se enciende para que se vea que no va a la de siempre.
- */
 export function SpeedButton({ speed, onNext }: SpeedButtonProps) {
   const t = useText();
   const value = formatNumber(speed);

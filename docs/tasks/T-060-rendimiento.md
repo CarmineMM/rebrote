@@ -25,12 +25,12 @@ Hoy (comprobado el 11 dic 2026, en 0.18.2):
 - **Aviso al HUD.** En cada fotograma, `advance` (`src/game/scenes/BoardScene.ts:947`) monta los datos de la ronda, el jefe, la sobrecarga y los inventos y los pasa por `JSON.stringify` para saber si cambiaron (`BoardScene.ts:2374`, `:2974`, `:3034`). Con una planta seleccionada, además, manda el panel en cada fotograma (`BoardScene.ts:605`).
 - **HUD (React) encima del lienzo.** `src/styles.css` tiene 234 `@keyframes`, 190 `box-shadow`, 66 `filter` y ningún `will-change`. Los dos `backdrop-filter` son de la pausa y de la ruta (`styles.css:862`, `:2124`), no de la partida. Lo que cuesta componer el HUD sobre el lienzo no está medido.
 - **Cómo se mide hoy.** `FpsMeter` (`sceneKit.ts:53`) da la media de fps de cada segundo: una media no enseña los bajones. La prueba de rendimiento es la tecla H (`BoardScene.ts:880`, `stressTest` en `:919`): 20 disparadoras y 60 gusanos. No hay contador de llamadas de dibujo ni de tiempo por fotograma.
-- **Lo ya medido.** `graficos.md`, sección 13 (`docs/guias/graficos.md:456`): en un equipo sin GPU, el JavaScript ocupa un 5 % y lo caro es rellenar píxeles. En T-048, la prueba H dio 60 FPS en Bajo y en Ultra en una RTX 4060. Con una GPU de verdad no se sabe qué pesa más, ni en qué equipo ni en qué momento salen los bajones.
+- **Lo ya medido.** `graficos.md`, sección 13 (hoy en `docs/guias/graficos/base.md`, T-059): en un equipo sin GPU, el JavaScript ocupa un 5 % y lo caro es rellenar píxeles. En T-048, la prueba H dio 60 FPS en Bajo y en Ultra en una RTX 4060. Con una GPU de verdad no se sabe qué pesa más, ni en qué equipo ni en qué momento salen los bajones.
 - **El equipo de desarrollo no tiene GPU.** Es una VM con render por software: sus fps no valen para criterios de rendimiento. Lo que pide GPU lo mide Carmine.
 - **Peso.** `dist/` ocupa 16 MB, 13 de ellos audio. El código son 920 792 bytes (`index`), 1 367 256 (`phaser`) y 218 773 (`react`). La caché de instalación admite archivos de hasta 4 MB (`PRECACHE_MAX_BYTES`, `src/pwa/manifest.ts:52`). La pantalla de carga existe (`.loading`, `src/App.tsx:754`).
 - **Sonido.** Los efectos se bajan y decodifican en un rato libre tras arrancar (`src/game/audio/sfx.ts:81`, `:307`).
 
-Docs relacionados: ADR-0004, ADR-0006 (niveles gráficos), ADR-0007, ADR-0008, ADR-0021 (instalable), ADR-0025 (tope de enemigos), `docs/guias/graficos.md` secciones 12 y 13, T-048.
+Docs relacionados: ADR-0004, ADR-0006 (niveles gráficos), ADR-0007, ADR-0008, ADR-0021 (instalable), ADR-0025 (tope de enemigos), `docs/guias/graficos/base.md` secciones 12 y 13, T-048.
 
 ## 2. Objetivos
 
@@ -49,7 +49,7 @@ Docs relacionados: ADR-0004, ADR-0006 (niveles gráficos), ADR-0007, ADR-0008, A
 - Los candidatos de la sección 7, cada uno con un interruptor mientras dura la task para compararlo en el mismo equipo y en la misma sesión.
 - Cargar más al principio si quita trabajo de la partida, con la pantalla de carga enseñando que avanza.
 - La comprobación de calidad de cada candidato (sección 5, "Calidad del juego").
-- Las docs: `graficos.md` (secciones 12 y 13 y la lista "Efecto nuevo"), un ADR si una técnica cambia cómo se pinta, y la consecuencia en ADR-0006.
+- Las docs: `graficos/base.md` (secciones 12 y 13 y la lista "Efecto nuevo"), un ADR si una técnica cambia cómo se pinta, y la consecuencia en ADR-0006.
 
 **No incluye:**
 
@@ -117,7 +117,7 @@ Docs relacionados: ADR-0004, ADR-0006 (niveles gráficos), ADR-0007, ADR-0008, A
 
 - [ ] `npm run sim` da la misma tabla que antes de la task.
 - [ ] Probado en horizontal a 812 × 375 y 568 × 320, en Bajo: el juego va igual o mejor que antes.
-- [ ] Docs: `graficos.md` (secciones 12 y 13: la prueba nueva, el presupuesto y las técnicas que se quedan), la lista "Efecto nuevo" si alguna técnica obliga a algo, ADR nuevo si cambia cómo se pinta, y `CLAUDE.md` si aparece un comando o una regla.
+- [ ] Docs: `graficos/base.md` (secciones 12 y 13: la prueba nueva, el presupuesto y las técnicas que se quedan), la lista "Efecto nuevo" si alguna técnica obliga a algo, ADR nuevo si cambia cómo se pinta, y `CLAUDE.md` si aparece un comando o una regla.
 - [ ] `npm test` y `npm run build` pasan.
 - [ ] Versión subida (regla 12, parche) y línea nueva en `CHANGELOG.md`.
 
@@ -146,7 +146,7 @@ Escenas fijas de la prueba:
 
 | # | Escena | Por qué |
 |---|---|---|
-| E1 | La prueba H: 20 disparadoras y 60 gusanos con mucha vida | El presupuesto de siempre (`graficos.md`, sección 13) |
+| E1 | La prueba H: 20 disparadoras y 60 gusanos con mucha vida | El presupuesto de siempre (`graficos/base.md`, sección 13) |
 | E2 | Brote 4, ronda de Morris con la sobrecarga encendida y 60 enemigos | El momento con más tropas y rayas del acelerado |
 | E3 | Brote 5, tropas con el tinte de Michelangelo saliendo por primera vez | El tinte que hoy se calcula a mitad del ataque |
 | E4 | Seis minas y una granada que explotan seguidas sobre un grupo | Picos de efectos, aros y textos |

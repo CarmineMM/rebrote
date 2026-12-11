@@ -1,3 +1,10 @@
+/**
+ * Catalogo de tropas (T-040, ADR-0023): `npm run dev` y abrir `/catalog/tropas.html`. Cada brote con las tropas que saca
+ * su guion (`roster.ts`): arriba, andando sobre el tablero con la vista del juego en tres de sus niveles; debajo, en lista,
+ * su ficha del juego y una tabla con lo que tiene en cada nivel con que sale. Una tropa nueva sale sola en cuanto esta en
+ * el guion de un brote. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin
+ * `src/i18n/` (salvo la ficha, que es la del juego).
+ */
 import * as Phaser from 'phaser';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -13,14 +20,6 @@ import { allRosters, spanText, type RosterOutbreak, type RosterTroop } from './r
 import { TROOP_ACTIONS, TROOP_STAGE, TroopStageScene, stageLevels, type TroopAction, type TroopStageRow } from './troopStage';
 import '../../styles.css';
 import './catalog.css';
-
-/**
- * Catalogo de tropas (T-040, ADR-0023): `npm run dev` y abrir `/catalog/tropas.html`. Cada brote con las tropas que saca
- * su guion (`roster.ts`): arriba, andando sobre el tablero con la vista del juego en tres de sus niveles; debajo, en lista,
- * su ficha del juego y una tabla con lo que tiene en cada nivel con que sale. Una tropa nueva sale sola en cuanto esta en
- * el guion de un brote. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin
- * `src/i18n/` (salvo la ficha, que es la del juego).
- */
 
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 

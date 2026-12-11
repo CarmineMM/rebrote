@@ -1,3 +1,12 @@
+/**
+ * Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02): `npm run dev` y abrir `/proposals/variantes.html`.
+ * Arriba se elige el brote que recluta: el 5 (Michelangelo, el que esta por decidir, al abrirla) o el 4 (Morris). Sus tropas que
+ * vuelven, cada una al lado de su original y de cada propuesta de tinte del brote (`tintsFor`), con la vista del juego y sus
+ * botones: andar, atacar, golpe, hielo, fuego, ocultar y caer. Despues se elige de que brote vienen y su nivel (el 5 y el 10
+ * llevan aura de plata y de oro, MT-05). Debajo, las fotos de la ficha de todas, por propuesta, y una fila con el tinte de
+ * los otros brotes que reclutan, para comparar. Con `?brote=morris` se abre en ese brote. No la ve el jugador
+ * (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
+ */
 import * as Phaser from 'phaser';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -13,16 +22,6 @@ import { usePhotoScene } from './catalog/kit';
 import { allRosters } from './catalog/roster';
 import { TROOP_ACTIONS, TROOP_STAGE, TroopStageScene, type TroopAction, type TroopStageRow } from './catalog/troopStage';
 import './shooterLab.css';
-
-/**
- * Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02): `npm run dev` y abrir `/proposals/variantes.html`.
- * Arriba se elige el brote que recluta: el 5 (Michelangelo, el que esta por decidir, al abrirla) o el 4 (Morris). Sus tropas que
- * vuelven, cada una al lado de su original y de cada propuesta de tinte del brote (`tintsFor`), con la vista del juego y sus
- * botones: andar, atacar, golpe, hielo, fuego, ocultar y caer. Despues se elige de que brote vienen y su nivel (el 5 y el 10
- * llevan aura de plata y de oro, MT-05). Debajo, las fotos de la ficha de todas, por propuesta, y una fila con el tinte de
- * los otros brotes que reclutan, para comparar. Con `?brote=morris` se abre en ese brote. No la ve el jugador
- * (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
- */
 
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 /** Los brotes que reclutan, del ultimo al primero: el que se esta decidiendo va delante. */

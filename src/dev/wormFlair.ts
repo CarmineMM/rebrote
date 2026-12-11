@@ -1,10 +1,3 @@
-import * as Phaser from 'phaser';
-import { type Ctx, circle, ellipse } from '../game/view/canvasKit';
-import type { Effects } from '../game/view/effects';
-import { MEDAL_TIERS, medalTier } from '../game/view/levelMedal';
-import { TEX, artInv } from '../game/view/textures';
-import type { WormView } from '../game/view/wormView';
-
 /**
  * Propuestas de adorno para los tramos de nivel de los gusanos (5, 10, 15 y 20), como el jardincito de las disparadoras
  * (T-027): algo que se vea de un vistazo sin tocar el dibujo del gusano, del acorazado ni del escupidor. Solo en la
@@ -24,6 +17,12 @@ import type { WormView } from '../game/view/wormView';
  * graficos: brillos aditivos solo con `glows`, destellos y estelas solo con `extras`, particulas espaciadas con
  * `ambientDelay`.
  */
+import * as Phaser from 'phaser';
+import { type Ctx, circle, ellipse } from '../game/view/canvasKit';
+import type { Effects } from '../game/view/effects';
+import { MEDAL_TIERS, medalTier } from '../game/view/levelMedal';
+import { TEX, artInv } from '../game/view/textures';
+import type { WormView } from '../game/view/wormView';
 
 export type WormFlairId = 'trail' | 'orbit' | 'banner' | 'aura';
 

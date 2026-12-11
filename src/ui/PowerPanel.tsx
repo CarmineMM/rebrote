@@ -1,3 +1,11 @@
+/**
+ * Panel izquierdo de los poderes (T-021): un boton por poder, con su dibujo y sus cargas. Se usa como una carta: se pulsa
+ * y se arrastra al tablero, o se pulsa y se toca despues una casilla. Pulsar el elegido lo suelta sin gastarlo. Sin
+ * cargas se ve apagado; la granada y el muro, en la preparacion, en espera (solo van en el ataque, O-07). React solo avisa
+ * a Phaser por EventBus: las reglas son de la escena.
+ *
+ * Cada boton lleva su dibujo en SVG (`PowerIcon`, T-021).
+ */
 import { useId, type PointerEvent as ReactPointerEvent } from 'react';
 import { GRENADE, ICE_WALL } from '../game/config/balance';
 import { iceWallAt, type PowerId } from '../game/core/powers';
@@ -13,12 +21,6 @@ interface PowerPanelProps {
 
 const toPagePoint = (event: PointerEvent): PagePoint => ({ pageX: event.pageX, pageY: event.pageY });
 
-/**
- * Panel izquierdo de los poderes (T-021): un boton por poder, con su dibujo y sus cargas. Se usa como una carta: se pulsa
- * y se arrastra al tablero, o se pulsa y se toca despues una casilla. Pulsar el elegido lo suelta sin gastarlo. Sin
- * cargas se ve apagado; la granada y el muro, en la preparacion, en espera (solo van en el ataque, O-07). React solo avisa
- * a Phaser por EventBus: las reglas son de la escena.
- */
 export function PowerPanel({ powers, selected }: PowerPanelProps) {
   const t = useText();
   if (powers.length === 0) return null;

@@ -1,10 +1,12 @@
-import { type Ctx, circle, ellipse, leafShape } from './canvasKit';
-import { wallWear, type WallWear } from './wallArt';
-
 /**
  * Arte de los poderes (T-021), sin Phaser: lo pintan las texturas (`textures.ts`), la foto de la ficha y los dibujos de
  * los tours. Medidas en pixeles de su textura (diseno, 160 px por casilla), con los pies en el suelo.
+ *
+ * Contiene la granada de fruta en vuelo y encendida (`paintGrenade`, `GRENADE_SIZE`), el grano que salta al explotar
+ * (`paintAril`) y el bloque del muro de hielo con su desgaste (`paintIceBlock`, `ICE_BLOCK_SIZE`, `iceWear`).
  */
+import { type Ctx, circle, ellipse, leafShape } from './canvasKit';
+import { wallWear, type WallWear } from './wallArt';
 
 // ---------------------------------------------------------------------------
 // Granada (O-04)

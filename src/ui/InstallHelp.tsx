@@ -1,3 +1,7 @@
+/**
+ * Ayuda para instalar el juego (T-029, `InstallHelp`, con `usePwa`): los pasos con su icono (compartir, anadir a la
+ * pantalla de inicio, menu del navegador) segun el aparato.
+ */
 import type { ReactNode, RefObject } from 'react';
 import { useText } from './useText';
 

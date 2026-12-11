@@ -1,3 +1,10 @@
+/**
+ * Aspecto del arrastre para fusionar (T-006) o para infundir con una mina (T-009) o un muro (T-024) sembrados. Medidas en anchos de
+ * casilla salvo que se diga otra cosa. Las reglas (que se puede soltar sobre que) las decide core; aqui solo se pinta.
+ *
+ * Planta en la mano con su sombra, casillas de destino y rotulo (`DRAG_LOOK`, `dragGround`). Tambien la planta que se
+ * recoloca con el poder (T-021).
+ */
 import * as Phaser from 'phaser';
 import { BOARD } from '../config/balance';
 import type { BoardPoint, Cell } from '../core/board';
@@ -10,10 +17,6 @@ import { mineScale } from './mineView';
 import { MINE_SIZE, SHOOTER_SIZE, TEX, WALL_SIZE, artInv, mineTexture, shooterTexture, wallTexture, type WallWear } from './textures';
 import { wallScale } from './wallView';
 
-/**
- * Aspecto del arrastre para fusionar (T-006) o para infundir con una mina (T-009) o un muro (T-024) sembrados. Medidas en anchos de
- * casilla salvo que se diga otra cosa. Las reglas (que se puede soltar sobre que) las decide core; aqui solo se pinta.
- */
 export const DRAG_LOOK = {
   /** Cuanto flota la planta arrastrada sobre el suelo: lo bastante para no tapar a la planta de destino. */
   lift: 0.42,

@@ -1,9 +1,7 @@
-import { LIMITS } from '../config/balance';
-import { isMilestoneLevel, milestonesReached } from '../core/plants';
-import { type Ctx, circle, ellipse, leafShape, smallFlower } from './canvasKit';
-import { MEDAL_TIERS } from './levelMedal';
-
 /**
+ * Jardincito de los niveles con premio (T-027), sin Phaser y con test: tramo segun el nivel (`gardenTier`), donde va
+ * cada trozo (`gardenSpots`) y su pintor (`paintGardenPiece`).
+ *
  * Jardincito de los niveles con premio (elegido por Carmine el 21 nov 2026): matas y flores que brotan a los pies de la
  * disparadora al llegar a los niveles 5, 10, 15 y 20, sin tocar su dibujo. Cada premio anade algo: margaritas (5),
  * botones de oro (10), un arbusto con bayas rojas (15) y flores de cristal que destellan (20), en los colores de la
@@ -11,6 +9,10 @@ import { MEDAL_TIERS } from './levelMedal';
  *
  * Medidas en pixeles de su textura (diseno, 160 por casilla, como la disparadora).
  */
+import { LIMITS } from '../config/balance';
+import { isMilestoneLevel, milestonesReached } from '../core/plants';
+import { type Ctx, circle, ellipse, leafShape, smallFlower } from './canvasKit';
+import { MEDAL_TIERS } from './levelMedal';
 
 /** Textura de un trozo: `footY` es donde toca el suelo. */
 export const GARDEN = { width: 72, height: 60, footY: 57 } as const;

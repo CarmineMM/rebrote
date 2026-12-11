@@ -1,12 +1,3 @@
-import type { CSSProperties } from 'react';
-import type { BossInfo } from '../game/EventBus';
-import { formatPercent, formatSeconds } from '../i18n';
-import { useText } from './useText';
-
-interface BossBarProps {
-  boss: BossInfo;
-}
-
 /**
  * Barra del jefe (T-008): nombre, estado y vida, con su cara. La de Creeper, un monitor, con su fase y una marca en cada
  * umbral en el que salta de carril (las que ya gasto, apagadas); en la fase 2 se pone roja y late. La de Elk Cloner (T-026),
@@ -21,6 +12,15 @@ interface BossBarProps {
  * en claro y luego se va; derrotado, lo dice cada uno a su manera. React solo pinta: la vida vive en core y llega por
  * EventBus.
  */
+import type { CSSProperties } from 'react';
+import type { BossInfo } from '../game/EventBus';
+import { formatPercent, formatSeconds } from '../i18n';
+import { useText } from './useText';
+
+interface BossBarProps {
+  boss: BossInfo;
+}
+
 export function BossBar({ boss }: BossBarProps) {
   const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue } = boss;
   const fraction = Math.max(0, Math.min(1, hp / maxHp));

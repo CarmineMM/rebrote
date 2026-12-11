@@ -1,3 +1,10 @@
+/**
+ * Granada del poder en pantalla (T-021, `GrenadeView`, `GRENADE_LOOK`): sale de detras de las plantas y vuela en curva
+ * girando, cae y bota, enciende la mecha con cuenta atras, parpadeo y alcance en el suelo, y explota con granos y
+ * llamas.
+ *
+ * El vuelo sale del estado: lo que le queda de vuelo.
+ */
 import * as Phaser from 'phaser';
 import { GRENADE } from '../config/balance';
 import type { BoardPoint } from '../core/board';

@@ -1,0 +1,90 @@
+/**
+ * Los brotes y la preparacion de sus rondas (T-018, regla 2): `OUTBREAKS` y `ROUND_PREP`.
+ *
+ * Los brotes y sus rondas (T-018, regla 2): la preparacion de cada ronda (`ROUND_PREP`) y el guion de cada brote (`OUTBREAKS`),
+ * que junta las rondas de cada uno (`creeperRounds.ts`, `elkClonerRounds.ts`, `brainRounds.ts`, `morrisRounds.ts`,
+ * `michelangeloRounds.ts`).
+ */
+import type { OutbreakScript } from '../../core/outbreaks';
+import { BRAIN_ROUNDS } from './brainRounds';
+import { CREEPER_ROUNDS } from './creeperRounds';
+import { ELK_CLONER_ROUNDS } from './elkClonerRounds';
+import { MICHELANGELO_ROUNDS } from './michelangeloRounds';
+import { MORRIS_ROUNDS } from './morrisRounds';
+
+/**
+ * Preparacion antes de cada ronda (T-007), tambien antes de la 1: se puede sembrar, infundir, fusionar y subir
+ * de nivel, y el goteo sigue. El jugador puede adelantar el ataque con un boton. PROVISIONAL.
+ */
+export const ROUND_PREP = {
+  durationMs: 20_000,
+} as const;
+
+/**
+ * Brotes (T-018, ADR-0015), en orden: cada uno es una campana que acaba en su jefe ("Brote 1: Creeper"), con su guion de
+ * rondas (`rounds`, como el de arriba) y el saldo con el que se empieza (`startingBalance`). Lo que desbloquearon los
+ * brotes anteriores llega desbloqueado desde la ronda 1 (B-01), asi que las rondas de un brote nuevo solo desbloquean lo
+ * suyo. Entre brotes no pasa nada de la partida: tablero vacio y su saldo inicial (B-02). Anadir un brote es anadirlo
+ * aqui, con su nombre en `OutbreakId` (`src/game/core/outbreaks.ts`), los avisos de sus rondas en `round.notices` de
+ * `src/i18n/` y lo que cuenta Boxer de su jefe en `story.lore` (T-032); si trae algo que desbloquear, con su tour (regla 9
+ * de `CLAUDE.md`) y con quien lo presenta (`presenter`: Patty desde el brote 2, VT-03).
+ */
+export const OUTBREAKS: readonly OutbreakScript[] = [
+  {
+    id: 'creeper',
+    boss: 'creeper',
+    startingBalance: 250,
+    rounds: CREEPER_ROUNDS,
+    // Lo del brote 1 lo da Boxer (T-032, VT-02).
+    presenter: 'boxer',
+    // T-047 (R9-05): la ronda 1 da el doble de semillas, para compensar la ronda de repaso que se quito.
+    openingBonus: 100,
+  },
+  {
+    id: 'elkCloner',
+    // T-026: Elk Cloner, el Poeta. Hasta entonces el brote estaba en preparacion (T-024, `boss: null`).
+    boss: 'elkCloner',
+    startingBalance: 300, // PROVISIONAL
+    rounds: ELK_CLONER_ROUNDS,
+    // Lo nuevo desde el brote 2 lo crea Patty (T-032, VT-03).
+    presenter: 'patty',
+  },
+  {
+    id: 'brain',
+    // T-039: Brain, el Cerebro. Desde T-037 el brote estaba en preparacion (`boss: null`).
+    boss: 'brain',
+    // ES-04: como el brote 2.
+    startingBalance: 300, // PROVISIONAL
+    rounds: BRAIN_ROUNDS,
+    // Patty no crea nada nuevo: avisa de que el escudo ya se puede infundir (ES-01, `unlock.featureLines` de src/i18n/).
+    presenter: 'patty',
+  },
+  {
+    id: 'morris',
+    // T-042: Morris, el Imparable. Desde T-041 el brote estaba en preparacion (`boss: null`).
+    boss: 'morris',
+    // Decidido el 23 nov 2026: el doble que el brote 3. En la historia, lo deja preparado Patty.
+    startingBalance: 600,
+    rounds: MORRIS_ROUNDS,
+    // No trae nada nuevo (decidido): si algo lo presentara, seria Patty, como en los brotes 2 y 3.
+    presenter: 'patty',
+    // Sus tropas son las de los brotes 1 a 3, con el color de Morris (T-041).
+    recruits: true,
+    // Su rasgo (T-042): la sobrecarga, desde la ronda 1 (MR-02).
+    overload: true,
+    // T-052 (PM-01): el jefe para farmear. Vencerlo suma 45 puntos al % de cada recompensa la primera vez y 50 al repetir.
+    victoryBonus: { first: 45, replay: 50 },
+  },
+  {
+    id: 'michelangelo',
+    // T-056: Michelangelo, el Paciente. Desde T-053 el brote estaba en preparacion (`boss: null`).
+    boss: 'michelangelo',
+    // B5-03 (9 dic 2026): como el brote 4. PROVISIONAL.
+    startingBalance: 600,
+    rounds: MICHELANGELO_ROUNDS,
+    // No trae nada nuevo: si algo lo presentara, seria Patty, como en los brotes 2 a 4.
+    presenter: 'patty',
+    // Sus tropas son las de los virus de arranque (brotes 2 y 3), con el color de Michelangelo (B5-01).
+    recruits: true,
+  },
+];

@@ -1,3 +1,10 @@
+/**
+ * Victoria de un brote (T-008; por brote desde T-018): se superaron sus rondas y se atrapo a su jefe en la ultima. Misma tarjeta que la
+ * pausa y la derrota, con una copa que salta y destellos. Lleva al Invernadero (T-019), donde la ruta ya ensena el jefe
+ * superado y lo que viene; "Jugar otra vez" empieza el mismo brote desde la ronda 1. Ensena las semillas que se lleva
+ * (T-020): de las rondas, del jefe y de las vidas que le quedan, y su saldo nuevo. La primera vez que cae Creeper avisa
+ * de que la tienda esta abierta (T-022).
+ */
 import { useEffect, useId, useRef } from 'react';
 import type { OutbreakId } from '../game/core/outbreaks';
 import { opensShop } from '../game/core/shop';
@@ -21,13 +28,6 @@ interface VictoryScreenProps {
   onGreenhouse: () => void;
 }
 
-/**
- * Victoria de un brote (T-008; por brote desde T-018): se superaron sus rondas y se atrapo a su jefe en la ultima. Misma tarjeta que la
- * pausa y la derrota, con una copa que salta y destellos. Lleva al Invernadero (T-019), donde la ruta ya ensena el jefe
- * superado y lo que viene; "Jugar otra vez" empieza el mismo brote desde la ronda 1. Ensena las semillas que se lleva
- * (T-020): de las rondas, del jefe y de las vidas que le quedan, y su saldo nuevo. La primera vez que cae Creeper avisa
- * de que la tienda esta abierta (T-022).
- */
 export function VictoryScreen({ outbreak, rounds, seeds, onRestart, onGreenhouse }: VictoryScreenProps) {
   const titleId = useId();
   const button = useRef<HTMLButtonElement>(null);

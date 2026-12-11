@@ -1,3 +1,11 @@
+/**
+ * Los personajes en la interfaz (T-031, T-032): los fotogramas del retrato, la cara que habla y parpadea, y el retrato
+ * pequeno y redondo (`Cameo`) que sale en los tours, en los avisos de desbloqueo y en la ficha del jefe. El retrato lo
+ * pinta el pintor de Canvas 2D del personaje (ADR-0019); aqui solo se ensena como imagen.
+ *
+ * Tambien la frase dicha letra a letra con boca y voz (`useSpeech`, `SpokenText`; los textos de quien dice que en cada
+ * aviso estan en `speech.ts`).
+ */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { keystrokeCue, voiceCue } from '../../game/audio/cues';
 import { sfx } from '../../game/audio/sfx';
@@ -5,12 +13,6 @@ import { CAST } from '../../game/view/characters/cast';
 import type { CharacterDesign, CharacterId, Expression } from '../../game/view/characters/design';
 import { portraitUrl } from '../../game/view/characters/portraitImage';
 import { glyphs, typedLength } from './typewriter';
-
-/**
- * Los personajes en la interfaz (T-031, T-032): los fotogramas del retrato, la cara que habla y parpadea, y el retrato
- * pequeno y redondo (`Cameo`) que sale en los tours, en los avisos de desbloqueo y en la ficha del jefe. El retrato lo
- * pinta el pintor de Canvas 2D del personaje (ADR-0019); aqui solo se ensena como imagen.
- */
 
 /** Ritmo de la boca al hablar y del parpadeo, en ms: el mismo en las viñetas y fuera de ellas. */
 export const FACE = {

@@ -1,12 +1,14 @@
+/**
+ * Que musica suena en cada momento (T-015), sin Web Audio: asi se prueba con Vitest. React le cuenta donde esta el
+ * jugador y le pasa al motor (`music.ts`) lo que devuelve.
+ *
+ * `musicFor` devuelve la del menu, la de ronda o la del jefe del tramo (`musicStage`), y cuanto baja el volumen en pausa
+ * o al acabar.
+ */
 import { MUSIC, MUSIC_STAGES, type MusicStage, type MusicTrackId } from '../config/music';
 import { OUTBREAKS } from '../config/balance';
 import { actOf, type ActId } from '../core/acts';
 import type { OutbreakId } from '../core/outbreaks';
-
-/**
- * Que musica suena en cada momento (T-015), sin Web Audio: asi se prueba con Vitest. React le cuenta donde esta el
- * jugador y le pasa al motor (`music.ts`) lo que devuelve.
- */
 
 /** Lo que hace falta saber de la ronda en curso. */
 export interface MusicRound {

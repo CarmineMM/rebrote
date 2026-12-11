@@ -1,3 +1,9 @@
+/**
+ * Catalogo de personajes (T-040, ADR-0023): `npm run dev` y abrir `/catalog/personajes.html`. Cada personaje con el dibujo
+ * que usa el juego (`CAST`), sus expresiones, quien es, cuando sale y que presenta en cada brote, sacado del guion. Un
+ * personaje nuevo tiene que estar en `PEOPLE` (si falta, no compila). No la ve el jugador: sus textos van en espanol sin
+ * `src/i18n/`.
+ */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createRoot } from 'react-dom/client';
 import { OUTBREAKS } from '../../game/config/balance';
@@ -14,13 +20,6 @@ import { LivePortrait } from '../LivePortrait';
 import { CatalogBar } from './kit';
 import '../../styles.css';
 import './catalog.css';
-
-/**
- * Catalogo de personajes (T-040, ADR-0023): `npm run dev` y abrir `/catalog/personajes.html`. Cada personaje con el dibujo
- * que usa el juego (`CAST`), sus expresiones, quien es, cuando sale y que presenta en cada brote, sacado del guion. Un
- * personaje nuevo tiene que estar en `PEOPLE` (si falta, no compila). No la ve el jugador: sus textos van en espanol sin
- * `src/i18n/`.
- */
 
 const EXPRESSION_NAMES: Record<Expression, string> = { normal: 'Normal', hurried: 'Apurado', happy: 'Contento', doubtful: 'Dudoso' };
 

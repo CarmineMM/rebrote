@@ -1,3 +1,12 @@
+/**
+ * Morris, el Imparable (T-042), jefe del brote 4. Un gusano enorme (en la propuesta del juego, hecho de gusanos pequenos) que
+ * avanza ondulando sin parar: muerde lo que toca sin dejar de avanzar (MR-06), suelta gusanos (MR-07) y pide perdon todo el
+ * rato en su bocadillo de consola ambar, la de los equipos de 1988. Aqui va lo suyo: su propuesta de aspecto
+ * (`morrisArt.ts`), el mordisco al paso, el gusanito que se le desprende y se mete en la tierra al soltar uno (el de verdad
+ * sale por el agujero de su carril: lo pinta la escena), el apuro de la sobrecarga, y al caer, que se deshace en gusanitos.
+ * Tambien `MorrisOmen`, Morris preparandose a la derecha en las rondas 7 y 8. No decide nada (ADR-0008): todo sale del
+ * estado y de los eventos que le cuenta la escena.
+ */
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import { panAt } from '../audio/voices';
@@ -13,15 +22,6 @@ import { FLAME_SIZE, FROST_SIZE, MORRIS_TEX, TEX, artInv } from './textures';
 import type { EnemyView } from './wormView';
 import { formatPercent, text } from '../../i18n';
 
-/**
- * Morris, el Imparable (T-042), jefe del brote 4. Un gusano enorme (en la propuesta del juego, hecho de gusanos pequenos) que
- * avanza ondulando sin parar: muerde lo que toca sin dejar de avanzar (MR-06), suelta gusanos (MR-07) y pide perdon todo el
- * rato en su bocadillo de consola ambar, la de los equipos de 1988. Aqui va lo suyo: su propuesta de aspecto
- * (`morrisArt.ts`), el mordisco al paso, el gusanito que se le desprende y se mete en la tierra al soltar uno (el de verdad
- * sale por el agujero de su carril: lo pinta la escena), el apuro de la sobrecarga, y al caer, que se deshace en gusanitos.
- * Tambien `MorrisOmen`, Morris preparandose a la derecha en las rondas 7 y 8. No decide nada (ADR-0008): todo sale del
- * estado y de los eventos que le cuenta la escena.
- */
 export const MORRIS_LOOK = {
   unitsPerCell: 160,
   /** Donde apoya dentro de su carril, como los gusanos. */

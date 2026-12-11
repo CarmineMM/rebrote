@@ -1,0 +1,261 @@
+/* Menu de inicio (T-011, T-059): titulo, portada, panel del menu, opciones, creditos y jugadores (T-034). */
+/* ---------- Menu de inicio (T-011): titulo arriba a la izquierda, portada (Phaser) debajo y menu a la derecha ---------- */
+.title-screen {
+  /* Donde esta el panel de la derecha: lo usan el panel y Patty, que se pone a su izquierda sin taparlo (T-032). */
+  --panel-right: max(24px, 4vw, env(safe-area-inset-right)); --panel-w: min(380px, 42vw);
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+}
+
+.title-brand {
+  position: absolute; left: max(28px, 4vw, env(safe-area-inset-left)); top: max(34px, 6vh, env(safe-area-inset-top));
+  display: grid; justify-items: start; gap: 4px;
+}
+/* El logo (`TitleLogo`, con su CSS en `src/ui/logo/titleLogo.css`) mide 1.1em de alto: aqui solo se le da el tamano. */
+/* `--logo-fit` encoge una palabra larga ("INVERNADERO", T-019) para que no se meta bajo el panel. */
+.title-logo { margin: 0; font-size: calc(clamp(3rem, 8.2vw, 8rem) * var(--logo-fit, 1)); line-height: 1; }
+.title-tagline {
+  margin: 0 0 0 0.6em; padding: 5px 16px; border-radius: 12px; overflow-wrap: anywhere;
+  font-size: clamp(0.85rem, 1.45vw, 1.2rem); font-weight: 900; color: #fff6dc; letter-spacing: 0.02em;
+  background: linear-gradient(180deg, rgba(110, 72, 40, 0.94), rgba(72, 45, 24, 0.94)); border: 2px solid rgba(255, 220, 160, 0.4);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.15);
+  transform: rotate(-2deg); animation: tagline-in 0.6s 0.75s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+@keyframes tagline-in { from { opacity: 0; transform: translateY(-10px) rotate(-8deg) scale(0.7); } to { opacity: 1; transform: rotate(-2deg); } }
+
+/* El menu flota a la derecha, sobre el suelo corrupto; las opciones y los creditos salen en el mismo panel. */
+.title-panel {
+  position: absolute; right: var(--panel-right); top: 50%; translate: 0 -50%;
+  width: var(--panel-w); max-height: calc(100% - 32px); padding: 20px; pointer-events: auto;
+  animation: title-panel-in 0.55s 0.3s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+@keyframes title-panel-in { from { opacity: 0; transform: translateX(48px) scale(0.94); } to { opacity: 1; transform: none; } }
+.title-panel .pause-kicker { margin-bottom: 12px; }
+/* La columna mide lo que el panel: un nombre muy ancho en "Continuar" (T-033) se corta en vez de ensanchar el menu. */
+.title-actions { gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.btn.has-detail { flex-direction: column; gap: 1px; padding-top: 9px; padding-bottom: 9px; }
+.btn-line { display: inline-flex; align-items: center; gap: 10px; }
+.btn-detail { font-size: 0.74rem; font-weight: 700; opacity: 0.85; }
+.btn-detail.is-soft { opacity: 0.6; }
+.btn:disabled, .btn.is-locked { opacity: 0.55; filter: grayscale(0.45); cursor: not-allowed; }
+.btn:disabled:hover, .btn:disabled:active, .btn.is-locked:hover, .btn.is-locked:active { transform: none; filter: grayscale(0.45); box-shadow: 0 4px 0 #142a17; }
+.btn-badge {
+  padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 224, 102, 0.4);
+  font-size: 0.66rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #ffe066;
+}
+.lock-icon { position: relative; width: 13px; height: 10px; margin-top: 6px; border-radius: 2px; background: currentColor; }
+.lock-icon::before {
+  content: ''; position: absolute; left: 2px; top: -7px; width: 5px; height: 6px;
+  border: 2px solid currentColor; border-bottom: 0; border-radius: 5px 5px 0 0;
+}
+.btn-danger { background: linear-gradient(180deg, #ff9a8a, #d9473f); border-color: #8a1f1a; color: #fff; box-shadow: 0 4px 0 #6a1410; }
+.btn-danger:active { box-shadow: 0 2px 0 #6a1410; }
+.title-confirm-text { margin: 10px 0 16px; font-weight: 700; color: #ffdfe4; }
+/* Lo que se conserva (T-017): debajo de lo que se pierde, en el verde de los avisos. */
+.title-confirm-text:has(+ .title-confirm-note), .title-confirm-text:has(+ .title-confirm-list) { margin-bottom: 6px; }
+.title-confirm-note { margin: 0 0 16px; font-size: 0.85rem; font-weight: 700; color: #9fd88a; }
+.title-confirm-list { margin: 0 0 12px; padding-left: 1.2em; font-weight: 800; color: #ffdfe4; }
+.title-confirm-list li + li { margin-top: 2px; }
+/* Borrar progreso (T-017): rojizo pero apagado; el rojo de verdad lo lleva el boton de la confirmacion. */
+.btn-erase { border-color: #b8564d; background: linear-gradient(180deg, #6a3a33, #4c2622); box-shadow: 0 4px 0 #2a1210; }
+.btn-erase:active { box-shadow: 0 2px 0 #2a1210; }
+.btn-erase:disabled:hover, .btn-erase:disabled:active { box-shadow: 0 4px 0 #2a1210; }
+.trash-icon { position: relative; width: 11px; height: 12px; margin-top: 3px; border-radius: 0 0 3px 3px; background: currentColor; }
+.trash-icon::before { content: ''; position: absolute; left: -2px; right: -2px; top: -4px; height: 2px; border-radius: 1px; background: currentColor; }
+.trash-icon::after { content: ''; position: absolute; left: 3px; top: -6px; width: 5px; height: 2px; border-radius: 1px 1px 0 0; background: currentColor; }
+.settings-note.is-done { opacity: 1; font-weight: 800; color: #9fd88a; }
+.title-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.title-version { font-size: 0.72rem; font-weight: 700; opacity: 0.55; }
+.pause-note { margin: 12px 0 0; text-align: center; font-size: 0.8rem; font-weight: 700; color: #9fd88a; }
+
+/* Selector de idioma: cada idioma en su propio idioma; en el pie del menu, en corto (ES | EN). */
+.language-picker { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.08); }
+.language-picker.is-compact { display: inline-flex; }
+.language-option {
+  flex: 1; padding: 8px 12px; border: 0; border-radius: 999px; background: transparent;
+  color: #cfe8c2; font: inherit; font-weight: 800; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.language-option:hover { background: rgba(255, 255, 255, 0.08); }
+.language-option.is-active { background: linear-gradient(180deg, #ffe48a, #f2b632); color: #4a3000; box-shadow: 0 2px 0 #8a5d08; animation: cost-pop 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.language-option:focus-visible { outline: 3px solid #ffe066; outline-offset: 2px; }
+.language-picker.is-compact .language-option { flex: none; padding: 4px 11px; font-size: 0.78rem; letter-spacing: 0.04em; }
+
+/* Creditos: una fila por credito, que entran una tras otra; la de Claude, en su terracota. */
+.credits-list { display: grid; gap: 8px; margin: 0; }
+.credits-row {
+  display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); column-gap: 10px; align-items: center;
+  padding: 8px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.05);
+  animation: unlock-item-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.credits-row dt { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9fd88a; }
+.credits-row dd { margin: 0; display: grid; gap: 1px; font-size: 0.86rem; font-weight: 700; line-height: 1.3; color: #f1f7ea; }
+.credits-row dd strong { font-size: 1rem; font-weight: 900; color: #fff6c0; }
+.credits-row dd small { font-size: 0.74rem; opacity: 0.7; }
+/* Musica (T-015): una linea por pista; el titulo lleva a su pagina y la licencia, a su texto. */
+.credits-music { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.credits-music li { display: grid; gap: 0; }
+.credits-music a { color: inherit; text-decoration: none; }
+.credits-music a:hover, .credits-music a:focus-visible { text-decoration: underline; }
+.credits-row.is-claude { background: rgba(217, 119, 87, 0.14); border-color: rgba(217, 119, 87, 0.55); }
+.credits-claude { display: inline-flex; align-items: center; gap: 8px; }
+.claude-logo { flex: none; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.3)); animation: claude-breathe 3.2s ease-in-out infinite; }
+@keyframes claude-breathe { 0%, 100% { transform: rotate(0) scale(1); } 50% { transform: rotate(12deg) scale(1.08); } }
+.credits-thanks { margin: 14px 0 0; text-align: center; font-size: 1.1rem; font-weight: 900; color: #ffe066; }
+.credits-legal { margin: 6px 0 0; text-align: center; font-size: 0.68rem; line-height: 1.35; opacity: 0.55; }
+
+/* Instalar (T-029): el boton, con el azul del cielo del icono, y la ayuda con los pasos (iPhone o el menu del navegador). */
+.title-tail { display: contents; }
+.btn-install { border-color: #6fb6ef; background: linear-gradient(180deg, #3d8fd8, #2a6fb2); box-shadow: 0 4px 0 #173d63; animation: unlock-item-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.btn-install:active { box-shadow: 0 2px 0 #173d63; }
+.install-intro { margin: 0 0 12px; font-size: 0.86rem; font-weight: 700; line-height: 1.35; color: #d6ecc8; }
+.install-steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.install-step {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 10px;
+  padding: 8px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.05);
+  animation: unlock-item-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.install-step-n {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: linear-gradient(180deg, #ffe48a, #f2b632); color: #4a3000; font-size: 0.78rem; font-weight: 900; box-shadow: 0 2px 0 #8a5d08;
+}
+.install-step-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(61, 143, 216, 0.22); border: 1px solid rgba(111, 182, 239, 0.5); color: #cfe8ff; }
+.install-step-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.install-step-icon svg.is-filled { fill: currentColor; stroke: none; }
+.install-step-text { font-size: 0.86rem; font-weight: 700; line-height: 1.3; color: #f1f7ea; }
+.install-note { margin: 12px 0 0; padding: 8px 12px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; line-height: 1.35; color: #ffe9a8; background: rgba(242, 182, 50, 0.12); border: 1px solid rgba(242, 182, 50, 0.35); }
+
+/* Pantallas pequenas o bajas (movil en horizontal): titulo y panel mas pequenos, cada uno en su lado. */
+@media (max-width: 860px), (max-height: 560px) {
+  .title-screen { --panel-right: max(12px, env(safe-area-inset-right)); --panel-w: min(310px, 48vw); }
+  .title-brand { left: max(16px, env(safe-area-inset-left)); top: max(22px, env(safe-area-inset-top)); }
+  .title-logo { font-size: calc(clamp(2.2rem, 7.4vw, 4.6rem) * var(--logo-fit, 1)); }
+  .title-panel { padding: 14px; border-radius: 18px; }
+  .title-panel .pause-kicker { margin-bottom: 8px; font-size: 0.7rem; }
+  .title-panel .btn { padding: 8px 12px; font-size: 0.92rem; border-radius: 12px; }
+  .title-panel .btn.has-detail { padding-top: 6px; padding-bottom: 6px; }
+  .title-panel .pause-title.is-small { font-size: 1.3rem; }
+  .title-actions { gap: 7px; }
+  .title-footer { margin-top: 10px; }
+  /* Creditos en una columna: la etiqueta encima del nombre. */
+  .credits-row { grid-template-columns: minmax(0, 1fr); row-gap: 1px; padding: 6px 10px; }
+  .credits-row dd strong { font-size: 0.92rem; }
+  .btn-detail { font-size: 0.68rem; }
+  .install-intro { margin-bottom: 8px; font-size: 0.78rem; }
+  .install-step { gap: 8px; padding: 6px 10px; }
+  .install-step-icon { width: 28px; height: 28px; }
+  .install-step-icon svg { width: 18px; height: 18px; }
+  .install-step-text { font-size: 0.8rem; }
+  .install-note { margin-top: 8px; padding: 6px 10px; font-size: 0.7rem; }
+}
+/* Movil en horizontal: el lema no se mete bajo el menu. */
+@media (max-width: 700px) {
+  .title-tagline { max-width: calc(50vw - 40px); margin-left: 0.3em; font-size: 0.72rem; line-height: 1.25; }
+}
+@media (max-height: 420px) {
+  .title-panel .pause-kicker, .btn-detail.is-soft { display: none; }
+  .title-panel .btn { padding: 6px 10px; font-size: 0.86rem; }
+  .title-panel .btn.has-detail { padding-top: 4px; padding-bottom: 4px; }
+  .title-actions { gap: 6px; }
+  .title-footer { margin-top: 8px; }
+  /* Opciones y creditos en fila, e "Instalar" (T-029) debajo a lo ancho: el menu cabe sin desplazarse a 568 x 320. */
+  .title-tail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  .title-tail .btn { gap: 6px; padding-left: 6px; padding-right: 6px; }
+  .title-tail .btn-install { grid-column: 1 / -1; }
+  .install-intro { margin-bottom: 6px; line-height: 1.25; }
+  .install-steps { gap: 6px; }
+  .install-step { padding: 4px 8px; }
+  .install-step-icon { width: 26px; height: 26px; }
+  .install-note { margin-top: 6px; padding: 4px 8px; }
+}
+/* Pantalla en vertical: el menu baja y ocupa el ancho. */
+@media (max-aspect-ratio: 4/5) {
+  .title-panel { left: 16px; right: 16px; top: auto; bottom: max(16px, env(safe-area-inset-bottom)); translate: none; width: auto; max-height: 62%; }
+}
+
+/* ---------- Jugadores (T-034): quien juega arriba del menu, y la pantalla para elegir, crear y borrar ---------- */
+/* Avatar: un brote en un circulo del color del jugador; el 2 lleva un capullo y el 3 una tercera hoja. */
+.player-avatar { --avatar-light: #fff6c0; --avatar-dark: #e0a92a; flex: none; width: 34px; height: 34px; overflow: visible; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.28)); animation: medal-pop 0.45s cubic-bezier(0.2, 1.8, 0.4, 1) both; }
+.player-avatar.tone-2 { --avatar-light: #ffd9cf; --avatar-dark: #f07a5c; }
+.player-avatar.tone-3 { --avatar-light: #d6f3ff; --avatar-dark: #5bb4e6; }
+.player-avatar-disc { fill: var(--avatar-dark); stroke: #1d3a1f; stroke-width: 1.6; }
+.player-avatar-shine { fill: var(--avatar-light); opacity: 0.6; }
+.player-avatar-soil { fill: #7a4e2c; stroke: #3e2512; stroke-width: 1.2; stroke-linejoin: round; }
+.player-avatar-stem { fill: none; stroke: #2f8a28; stroke-width: 2.2; stroke-linecap: round; }
+.player-avatar-leaf { stroke: #1d4a17; stroke-width: 1.3; stroke-linejoin: round; }
+.player-avatar-leaf.is-left { fill: #9be564; }
+.player-avatar-leaf.is-right { fill: #74cc48; }
+.player-avatar-leaf.is-small { fill: #b6f07e; }
+.player-avatar-bud { fill: #ff8fb1; stroke: #8a2a4a; stroke-width: 1.2; }
+.player-avatar-sprout { transform-box: fill-box; transform-origin: 50% 100%; }
+.player-avatar.is-swaying .player-avatar-sprout { animation: sprout-sway 2.6s ease-in-out infinite; }
+
+/* En la portada: el avatar, "Juega" y el nombre, y la pastilla de cambiar. Toda la fila es el boton. */
+.player-chip {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 12px; padding: 6px 8px 6px 6px;
+  border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 0, 0, 0.22);
+  color: #f1f7ea; font: inherit; text-align: left; cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.player-chip:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(159, 216, 138, 0.45); }
+.player-chip:hover .player-chip-change { filter: brightness(1.12); }
+.player-chip:active { transform: translateY(1px); }
+.player-chip:focus-visible { outline: 3px solid #ffe066; outline-offset: 2px; }
+.player-chip-text { flex: 1; min-width: 0; display: grid; line-height: 1.15; }
+.player-chip-text small { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #9fd88a; }
+.player-chip-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.02rem; font-weight: 900; color: #fff6c0; }
+.player-chip-change {
+  flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid #5fa54f; background: linear-gradient(180deg, #3f6f43, #2c5030); box-shadow: 0 2px 0 #142a17;
+  font-size: 0.76rem; font-weight: 800; white-space: nowrap; transition: filter 0.15s ease;
+}
+
+/* La lista: un boton por jugador (el activo, con borde dorado) y su papelera al lado. Entran uno tras otro. */
+.player-list { display: grid; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.player-row { display: flex; gap: 8px; animation: unlock-item-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.btn.player-pick { flex: 1; min-width: 0; justify-content: flex-start; gap: 10px; padding: 7px 12px 7px 8px; text-align: left; }
+.btn.player-pick.is-current { border-color: #ffd23f; box-shadow: 0 4px 0 #142a17, 0 0 0 2px rgba(255, 210, 63, 0.28); }
+.player-info { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.player-name-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.player-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; font-weight: 900; color: #fff6c0; }
+.player-name-line .btn-badge { flex: none; }
+.player-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player-detail.is-when { opacity: 0.65; }
+.btn.player-remove { flex: none; width: 44px; padding: 0; }
+.player-removed { margin: 0 0 10px; }
+.player-create .btn-line > span:first-child { font-size: 1.15em; line-height: 1; }
+
+@media (max-width: 860px), (max-height: 560px) {
+  .player-avatar { width: 28px; height: 28px; }
+  .player-chip { gap: 8px; margin-bottom: 8px; padding: 4px 6px 4px 4px; border-radius: 12px; }
+  .player-chip-text strong { font-size: 0.92rem; }
+  .player-chip-change { padding: 3px 8px; font-size: 0.7rem; }
+  .player-list { gap: 6px; margin-bottom: 8px; }
+  .player-row { gap: 6px; }
+  .title-panel .btn.player-pick { gap: 8px; padding: 5px 10px 5px 6px; }
+  .player-name { font-size: 0.92rem; }
+  .title-panel .btn.player-remove { width: 38px; padding: 0; }
+}
+@media (max-width: 860px) {
+  /* Estrecho: "Jugando" se queda en un punto dorado para que quepa el nombre (el lector de pantalla lo sigue leyendo). */
+  .player-name-line .btn-badge { width: 9px; height: 9px; padding: 0; border: 0; overflow: hidden; font-size: 0; background: #ffd23f; box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.3); }
+}
+@media (max-height: 420px) {
+  /* Un movil pequeno en horizontal: el menu y los tres jugadores caben sin desplazarse. "Juega" sobra: el avatar lo dice. */
+  .player-chip { margin-bottom: 6px; padding: 2px 6px 2px 2px; }
+  .player-chip .player-avatar { width: 24px; height: 24px; }
+  .player-chip-text small { display: none; }
+  .title-panel.is-players { padding: 10px 12px; }
+  .title-panel.is-players .settings-header { margin-bottom: 8px; }
+  .title-panel.is-players .btn-ghost { width: 34px; height: 34px; }
+  .player-list { gap: 5px; margin-bottom: 6px; }
+  .player-row .player-avatar { width: 24px; height: 24px; }
+  .title-panel .btn.player-pick { padding-top: 2px; padding-bottom: 2px; }
+  .player-name { font-size: 0.86rem; }
+  .player-detail { font-size: 0.62rem; line-height: 1.2; }
+  /* El titulo ya dice si se puede crear o por que no: la linea de debajo sobra. */
+  .player-create .btn-detail { display: none; }
+  /* Borrar un jugador: menos aire y los dos botones en fila, para que "Si, borrar" se vea sin desplazarse. */
+  .title-confirm.is-player .title-confirm-text { margin-top: 6px; }
+  .title-confirm.is-player .title-confirm-list { margin-bottom: 6px; font-size: 0.86rem; }
+  .title-confirm.is-player .title-confirm-note { margin-bottom: 10px; font-size: 0.78rem; }
+  .title-confirm.is-player .pause-actions { grid-template-columns: 1fr 1fr; gap: 8px; }
+}

@@ -1,3 +1,7 @@
+/**
+ * Punto de entrada de la aplicacion: instala los efectos de sonido (T-014) y la musica (T-015), escucha la instalacion y
+ * las versiones nuevas (T-029) y monta `App` de React con `styles.css`.
+ */
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { music } from './game/audio/music';

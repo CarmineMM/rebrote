@@ -1,3 +1,7 @@
+/**
+ * Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y
+ * `cellCenter`. No sabe como se pinta: la vista lo proyecta con `src/game/view/perspective.ts`.
+ */
 import { BOARD } from '../config/balance';
 
 /** Casilla del tablero: carril (fila, 0 es el del fondo) y columna (0 es la de la izquierda). */

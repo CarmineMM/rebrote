@@ -1,3 +1,16 @@
+/**
+ * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Michelangelo
+ * (T-056, MI-14, `STATUE_DESIGNS`), una estatua por carril que despierta y se vuelve a dormir cada poco, con Creeper al lado para
+ * comparar el tamano. "Morris (brote 4)" pone las tres de Morris (T-042, MR-08, `MORRIS_DESIGNS`), una por carril y soltando
+ * gusanos, con Creeper al lado para comparar. "Jefes de antes"
+ * pone a Creeper y a Elk Cloner lado a lado, Elk Cloner con cada propuesta del aro del disquete (`ELK_HUBS`), y detras las
+ * tres propuestas de Brain (T-039, BR-01, `BRAIN_DESIGNS`). Usa las vistas del juego, asi que se ve como en una partida. Lo que hace cada jefe en su combate
+ * ("Movimientos") esta en el catalogo, `/catalog/jefes.html` (T-040). No la ve el jugador (`npm run build` no la
+ * incluye), asi que sus textos van en espanol sin `src/i18n/`.
+ *
+ * `WormView` y `ElkClonerView` aceptan otro aspecto (`KindLook`) para pintar las propuestas; las cabezas de Elk Cloner
+ * salen de `registerElkHubTextures`. Su escena "Movimientos" (`BossMovesScene`) la usa el catalogo de jefes.
+ */
 import * as Phaser from 'phaser';
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -9,17 +22,6 @@ import { viewFor } from '../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
 import { BOSS_LAB_SCENES, BossLooksScene, type BossLookShow } from './bossLabScenes';
 import './shooterLab.css';
-
-/**
- * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Michelangelo
- * (T-056, MI-14, `STATUE_DESIGNS`), una estatua por carril que despierta y se vuelve a dormir cada poco, con Creeper al lado para
- * comparar el tamano. "Morris (brote 4)" pone las tres de Morris (T-042, MR-08, `MORRIS_DESIGNS`), una por carril y soltando
- * gusanos, con Creeper al lado para comparar. "Jefes de antes"
- * pone a Creeper y a Elk Cloner lado a lado, Elk Cloner con cada propuesta del aro del disquete (`ELK_HUBS`), y detras las
- * tres propuestas de Brain (T-039, BR-01, `BRAIN_DESIGNS`). Usa las vistas del juego, asi que se ve como en una partida. Lo que hace cada jefe en su combate
- * ("Movimientos") esta en el catalogo, `/catalog/jefes.html` (T-040). No la ve el jugador (`npm run build` no la
- * incluye), asi que sus textos van en espanol sin `src/i18n/`.
- */
 
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 

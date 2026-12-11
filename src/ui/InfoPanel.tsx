@@ -1,3 +1,9 @@
+/**
+ * Ficha de una planta, una mina o un enemigo (T-010): sale con doble clic y el juego espera en pausa detras. Foto a la
+ * izquierda (sacada de las texturas del juego) y a la derecha nombre, nivel, vida, estados del momento, datos y como
+ * funciona. Se cierra con el boton, con Esc o haciendo clic fuera. React solo pinta lo que le manda la escena. La de un
+ * jefe acaba con lo que cuenta Boxer del virus de verdad (T-032), con su retrato y su nombre.
+ */
 import { useEffect, useId, useRef, type CSSProperties } from 'react';
 import type { EntityInfo } from '../game/EventBus';
 import { CAST } from '../game/view/characters/cast';
@@ -10,12 +16,6 @@ interface InfoPanelProps {
   onClose: () => void;
 }
 
-/**
- * Ficha de una planta, una mina o un enemigo (T-010): sale con doble clic y el juego espera en pausa detras. Foto a la
- * izquierda (sacada de las texturas del juego) y a la derecha nombre, nivel, vida, estados del momento, datos y como
- * funciona. Se cierra con el boton, con Esc o haciendo clic fuera. React solo pinta lo que le manda la escena. La de un
- * jefe acaba con lo que cuenta Boxer del virus de verdad (T-032), con su retrato y su nombre.
- */
 export function InfoPanel({ info, onClose }: InfoPanelProps) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);

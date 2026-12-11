@@ -1,13 +1,13 @@
-import type { OutbreakId } from '../../game/core/outbreaks';
-import { profiles } from '../../game/profiles';
-import type { SaveStore } from '../../game/storage';
-import { TOURS, toursOfRound, type HintId, type TourId } from './tours';
-
 /**
  * Que tours de ayuda ya vio el jugador (T-013, G-05). Es de cada jugador (T-034, PF-02): va en el hueco `tours` de su
  * perfil, asi un jugador nuevo en el mismo aparato ve la ayuda. Va aparte de la partida guardada: no se borra al perder ni
  * con una partida nueva, asi un tour visto no vuelve a salir.
  */
+import type { OutbreakId } from '../../game/core/outbreaks';
+import { profiles } from '../../game/profiles';
+import type { SaveStore } from '../../game/storage';
+import { TOURS, toursOfRound, type HintId, type TourId } from './tours';
+
 export interface TourProgress {
   /** Tours vistos: acabados, saltados o cortados al empezar el ataque. */
   done: TourId[];

@@ -1,5 +1,3 @@
-import { type Ctx, ellipse } from '../canvasKit';
-
 /**
  * La torre de la IA a lo lejos (T-054): la misma del destino final de la ruta de brotes (`FinalSpire` en `RouteMap.tsx`),
  * una aguja oscura con dos brazos y un ojo de neon cerca de la punta. Sale en los paisajes de afuera, detras de las colinas,
@@ -8,6 +6,8 @@ import { type Ctx, ellipse } from '../canvasKit';
  * Medidas de diseno: la textura de la torre mide `width` x `height` con el pie en el centro de abajo; el ojo esta a `eyeY`
  * por encima del pie. `halo` es el lado del brillo del ojo.
  */
+import { type Ctx, ellipse } from '../canvasKit';
+
 export const TOWER_LOOK = {
   width: 150,
   height: 430,

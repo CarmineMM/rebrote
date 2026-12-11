@@ -1,0 +1,10 @@
+/* Base de la pagina (T-059): reset, fondo, tipografia y utilidades como `.visually-hidden`. */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; overflow: hidden; }
+body {
+  background: #10200f;
+  color: #f1f7ea;
+  font-family: ui-rounded, 'Nunito', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

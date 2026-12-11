@@ -34,7 +34,7 @@ Defensa por carriles: plantas contra virus informáticos históricos que una IA 
 - `src/game/config/balance.ts` todos los números de balance.
 - `src/game/scenes/` escenas de Phaser (solo pintan y leen input): la portada del menú de inicio y el tablero.
 - `src/game/save.ts` partida guardada en el navegador.
-- `src/game/audio/` efectos de sonido (`src/game/config/audio.ts` sus volúmenes y límites, `public/audio/` los archivos, `scripts/audio/` de dónde sale cada uno). Reglas en `docs/guias/graficos.md` y el ADR-0013.
+- `src/game/audio/` efectos de sonido (`src/game/config/audio.ts` sus volúmenes y límites, `public/audio/` los archivos, `scripts/audio/` de dónde sale cada uno). Reglas en `docs/guias/graficos/sonido.md` y el ADR-0013.
 - `src/i18n/` textos del juego en español e inglés. Reglas en `docs/guias/idiomas.md`.
-- `src/game/view/` cómo se ve: cámara inclinada, arte pintado por código, escenario animado y niveles gráficos. Reglas en `docs/guias/graficos.md`.
+- `src/game/view/` cómo se ve: cámara inclinada, arte pintado por código, escenario animado y niveles gráficos. Reglas en `docs/guias/graficos.md` (índice de la guía, partida por temas).
 - `src/ui/` interfaz en React (menú de inicio, HUD, menús).

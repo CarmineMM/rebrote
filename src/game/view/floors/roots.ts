@@ -1,16 +1,18 @@
+/**
+ * Propuesta C de T-050: la red de raices. Tierra fertil y lisa y, encima, las raices vivas de las plantas de Patty, de un
+ * verde lima suave: una raiz gruesa por cada linea entre carriles (los dibuja), que entra desde el jardin de la izquierda y
+ * adelgaza hasta pararse antes del suelo corrupto, el reflejo vivo de sus circuitos. En cada columna, un nudo. Con las
+ * columnas insinuadas (SU-03), del nudo solo salen raicillas cortas; a la vista, una raiz fina cruza el carril entero.
+ *
+ * Geometria pura: `rootNetwork` y `rootKnots`. Con otra paleta (`RootsPalette`) da tambien la propuesta D, raices al sol
+ * (`SUNNY_ROOTS_FLOOR`): C con otros colores.
+ */
 import type { BoardPoint } from "../../core/board";
 import { BOARD } from "../../config/balance";
 import { P, boardRect, cwAt } from "../boardCanvas";
 import { type Ctx, ellipse, leafShape } from "../canvasKit";
 import { between, pick, seededRandom } from "../random";
 import type { FloorDesign, FloorGrid } from "./design";
-
-/**
- * Propuesta C de T-050: la red de raices. Tierra fertil y lisa y, encima, las raices vivas de las plantas de Patty, de un
- * verde lima suave: una raiz gruesa por cada linea entre carriles (los dibuja), que entra desde el jardin de la izquierda y
- * adelgaza hasta pararse antes del suelo corrupto, el reflejo vivo de sus circuitos. En cada columna, un nudo. Con las
- * columnas insinuadas (SU-03), del nudo solo salen raicillas cortas; a la vista, una raiz fina cruza el carril entero.
- */
 
 export const ROOTS = {
   /** Donde entran las raices por la izquierda y donde se paran, antes del suelo corrupto (en casillas). */

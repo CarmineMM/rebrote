@@ -1,3 +1,7 @@
+/**
+ * Vidas de la partida (`Lives`, D-07): un corazon por vida; el que se pierde se rompe y se apaga. `HEART_PATH` es el
+ * contorno de corazon que comparte con la pantalla de derrota.
+ */
 import { useEffect, useRef, useState } from 'react';
 import { LIVES } from '../game/config/balance';
 import { useText } from './useText';

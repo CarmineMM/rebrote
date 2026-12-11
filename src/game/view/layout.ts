@@ -1,10 +1,13 @@
-import { BOARD } from '../config/balance';
-import { createPerspective, type BoardQuad } from './perspective';
-
 /**
+ * Diseno de la vista y del mundo: `VIEW` (1600 x 900), `WORLD` con decorado extra (`BLEED`), la vista segun la pantalla
+ * (`viewFor`), el cesped (`LAWN`), las franjas del decorado (`SCENERY`) y las capas (`DEPTH`).
+ *
  * Composicion de la escena: tamano del lienzo y donde cae el cesped. Son numeros de aspecto,
  * no de balance; por eso viven aqui y no en balance.ts.
  */
+import { BOARD } from '../config/balance';
+import { createPerspective, type BoardQuad } from './perspective';
+
 export const VIEW = { width: 1600, height: 900 } as const;
 
 /**

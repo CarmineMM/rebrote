@@ -1,3 +1,7 @@
+/**
+ * Crea el juego de Phaser a pantalla completa (`createGame`, T-011) con sus dos escenas, la portada y el tablero, y lo
+ * gobierna desde fuera: `setGameAsleep` y `snapshotMatch`. `GameScreen` y `GameData` son los datos con que arranca.
+ */
 import * as Phaser from 'phaser';
 import type { MatchState } from './core/match';
 import type { MenuPlace } from './EventBus';

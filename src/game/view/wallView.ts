@@ -1,3 +1,7 @@
+/**
+ * Muro en pantalla (T-024, `WallView`, `WALL_LOOK`): brota pesado, respira poco, lo muerden y le escupen (astillas),
+ * pierde placas al gastarse, se lleva a una disparadora para infundirla y se parte al romperse.
+ */
 import * as Phaser from 'phaser';
 import { SHIELD } from '../config/balance';
 import type { Cell } from '../core/board';

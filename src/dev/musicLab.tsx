@@ -1,12 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
-import { createRoot } from 'react-dom/client';
-import { music } from '../game/audio/music';
-import { musicFor, type MusicSituation } from '../game/audio/musicCues';
-import { sfx } from '../game/audio/sfx';
-import { volumeGain } from '../game/audio/voices';
-import { MUSIC, MUSIC_TRACK_IDS, type MusicTrackId } from '../game/config/music';
-import './soundLab.css';
-
 /**
  * Pagina de prueba de la musica (T-015, U-02): `npm run dev` y abrir `/tests/musica.html`. No la ve el jugador (`npm run build`
  * no la incluye), asi que sus textos van en espanol sin pasar por `src/i18n/`.
@@ -15,6 +6,14 @@ import './soundLab.css';
  * en el empalme (unos segundos antes de que vuelva a empezar), se marca con cual quedarse (se guarda en este navegador) y
  * se copian las elecciones para pasarselas a Claude Code. Abajo, el motor de verdad con sus fundidos, la pausa y el final.
  */
+import { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { music } from '../game/audio/music';
+import { musicFor, type MusicSituation } from '../game/audio/musicCues';
+import { sfx } from '../game/audio/sfx';
+import { volumeGain } from '../game/audio/voices';
+import { MUSIC, MUSIC_TRACK_IDS, type MusicTrackId } from '../game/config/music';
+import './soundLab.css';
 
 interface CatalogOption {
   url: string;

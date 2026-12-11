@@ -1,13 +1,12 @@
-import { type Ctx, circle, ellipse } from '../canvasKit';
-import type { Barrel, ShooterCannons, ShooterDesign, ShooterVariant } from './design';
-import { SHOOTER_COLORS, type ShooterColors, bodyFill, curveTube, fillStroke, paintBaseLeaves, paintEye, paintMouth, shine } from './kit';
-
 /**
  * Propuesta "Cactus" del rediseno (T-016, X-01 b): un cactus gordito de pie, con costillas y pinchos de pelusa y un
  * mechon lanudo en la coronilla. Cada canon es un brazo que apunta hacia los gusanos. Al fusionarse crece, le sale otro
  * brazo y el mechon se hace mas grande; el de 3 canones luce un higo chumbo en el mechon.
  * Sin flor en la cabeza ni brazos levantados: asi no recuerda al cactus de otro juego.
  */
+import { type Ctx, circle, ellipse } from '../canvasKit';
+import type { Barrel, ShooterCannons, ShooterDesign, ShooterVariant } from './design';
+import { SHOOTER_COLORS, type ShooterColors, bodyFill, curveTube, fillStroke, paintBaseLeaves, paintEye, paintMouth, shine } from './kit';
 
 const SIZE = { width: 160, height: 180, footX: 80, footY: 174 } as const;
 

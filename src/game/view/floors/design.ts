@@ -1,5 +1,3 @@
-import type { Ctx } from '../canvasKit';
-
 /**
  * Suelo del tablero (T-050): lo que se pinta en las 5 x 9 casillas donde se siembra, dentro de la textura fija del terreno
  * (`TEX.land`, que pinta `paintLand` una sola vez). Sin Phaser: lo usan las texturas, la galeria de propuestas
@@ -10,6 +8,7 @@ import type { Ctx } from '../canvasKit';
  * corte de tierra: no los toca. El juego usa uno solo, `FLOOR` en `boardFloor.ts`; los demas quedan guardados aqui para
  * compararlos y volver a ellos.
  */
+import type { Ctx } from '../canvasKit';
 
 /**
  * Cuanto dibuja el suelo las columnas (SU-03). Los carriles siempre se leen de un vistazo; las columnas, segun esto:

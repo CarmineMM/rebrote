@@ -1,3 +1,9 @@
+/**
+ * Aviso de girar la pantalla (ADR-0011). Tapa todo el juego mientras un movil o una tableta esta en vertical: un movil
+ * de pie gira y se pone de lado, y en su pantalla aparece el jardin bien puesto. El juego duerme detras.
+ *
+ * Va con `useLandscapeOnly`, que dice si el aviso debe salir.
+ */
 import { useId } from 'react';
 import { useText } from './useText';
 
@@ -6,10 +12,6 @@ interface RotateNoticeProps {
   paused: boolean;
 }
 
-/**
- * Aviso de girar la pantalla (ADR-0011). Tapa todo el juego mientras un movil o una tableta esta en vertical: un movil
- * de pie gira y se pone de lado, y en su pantalla aparece el jardin bien puesto. El juego duerme detras.
- */
 export function RotateNotice({ paused }: RotateNoticeProps) {
   const t = useText();
   const titleId = useId();

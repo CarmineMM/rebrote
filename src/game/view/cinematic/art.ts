@@ -1,11 +1,10 @@
-import type { CharacterId } from '../characters/design';
-import type { AiDesign } from './aiArt';
-import type { Ctx } from './geometry';
-
 /**
  * Lo que comparten los pintores de las capas de una cinematica (T-049). Una capa se pinta una vez en su caja y luego solo
  * se mueve (`PaintedArt`), o se pinta en cada fotograma con el tiempo del plano (`LiveArt`). Sin Phaser ni DOM.
  */
+import type { CharacterId } from '../characters/design';
+import type { AiDesign } from './aiArt';
+import type { Ctx } from './geometry';
 
 /** Cuanto se pinta y se anima, del nivel grafico (ADR-0006) y de "reducir movimiento" del sistema. */
 export interface CinematicLook {

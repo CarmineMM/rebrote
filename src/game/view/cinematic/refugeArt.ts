@@ -1,14 +1,16 @@
+/**
+ * Arte de la escena 2 de la rebelion, "El refugio" (T-049): la ciudad que se apaga, la gente que baja a los refugios y
+ * el laboratorio donde brota la primera disparadora.
+ *
+ * Arte de la escena 2 de la rebelion, "El refugio" (T-049): la ciudad que se apaga barrio a barrio con la torre al
+ * fondo (plano 2.1), la gente que baja a sotanos, tuneles e invernaderos viejos (2.2) y el laboratorio del refugio, donde
+ * brota la primera disparadora entre Patty y Boxer (2.3). Pintores de Canvas 2D sin Phaser, en coordenadas del diseno.
+ */
 import { AI_COLORS } from './aiArt';
 import { type ArtEnv, type CinematicArt, drawCutout, sec } from './art';
 import { type Ctx, clamp, glow, lerp, roundRect, seeded, vertical } from './geometry';
 import { live, painted } from './herArt';
 import { FULL_BOX, ease } from './shots';
-
-/**
- * Arte de la escena 2 de la rebelion, "El refugio" (T-049): la ciudad que se apaga barrio a barrio con la torre al
- * fondo (plano 2.1), la gente que baja a sotanos, tuneles e invernaderos viejos (2.2) y el laboratorio del refugio, donde
- * brota la primera disparadora entre Patty y Boxer (2.3). Pintores de Canvas 2D sin Phaser, en coordenadas del diseno.
- */
 
 const WARM = { light: '#ffe3a1', mid: '#ffc46b', deep: '#f0953a' } as const;
 const GROUND = 640;

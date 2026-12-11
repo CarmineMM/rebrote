@@ -1,11 +1,3 @@
-import { SEEDS } from './config/balance';
-import type { PowerId } from './core/powers';
-import { NO_BASE_LEVEL, buyBaseLevel, sanitizeBaseLevel } from './core/baseLevel';
-import { addSeeds } from './core/seeds';
-import { buyPower, sanitizeCarried, sanitizeOwned, toggleCarried, upgradePower, type Wallet } from './core/shop';
-import { profiles } from './profiles';
-import type { SaveStore } from './storage';
-
 /**
  * Progreso permanente (T-017, ADR-0014): lo que el jugador no pierde al acabar una partida. Hoy, los brotes cuyo jefe ya
  * vencio, las secuencias de la historia que ya vio (T-031), sus semillas (T-020) y los poderes que compro en la tienda,
@@ -17,6 +9,14 @@ import type { SaveStore } from './storage';
  * Mientras el juego este en desarrollo no hay migraciones (ADR-0014, regla 11 de `CLAUDE.md`): si cambia la forma de
  * `Progress`, se sube `PROGRESS_VERSION` y lo guardado con otra version se descarta.
  */
+import { SEEDS } from './config/balance';
+import type { PowerId } from './core/powers';
+import { NO_BASE_LEVEL, buyBaseLevel, sanitizeBaseLevel } from './core/baseLevel';
+import { addSeeds } from './core/seeds';
+import { buyPower, sanitizeCarried, sanitizeOwned, toggleCarried, upgradePower, type Wallet } from './core/shop';
+import { profiles } from './profiles';
+import type { SaveStore } from './storage';
+
 export const PROGRESS_KEY = 'progreso';
 
 /**

@@ -1,3 +1,10 @@
+/**
+ * Tour de ayuda en pantalla (T-013, ADR-0012, `TourOverlay`): el velo, los aros sobre lo que se ensena, el bocadillo con
+ * Boxer (`TOUR_GUIDE`, T-032) y su frase letra a letra con voz, la mano (`TourHand`) y el dibujo animado
+ * (`TourPicture`).
+ *
+ * El bocadillo se coloca con `placeBubble`; los pasos y los textos salen de `tours.ts` y `src/i18n/`.
+ */
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { MINE } from '../../game/config/balance';
 import type { TourArt, TourBoard } from '../../game/EventBus';

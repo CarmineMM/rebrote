@@ -1,11 +1,10 @@
-import { useId, type CSSProperties } from 'react';
-
 /**
  * Letras del logo, sin fuente: cada una es un trazo gordo dibujado a mano (`GLYPHS`) que se pinta en capas (sombra,
  * contorno oscuro, relleno y brillo), igual en todos los aparatos. Estan las de REBROTE, INVERNADERO y GREENHOUSE: una
  * palabra nueva en el titulo necesita sus letras aqui (un test avisa). Las usa el titulo (`TitleLogo`) y las propuestas
  * de `/proposals/logo.html`.
  */
+import { useId, type CSSProperties } from 'react';
 
 export interface Glyph {
   /** Ancho del trazo central; la letra ocupa ademas medio trazo y el contorno a cada lado. */

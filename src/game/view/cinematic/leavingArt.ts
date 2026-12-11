@@ -1,3 +1,16 @@
+/**
+ * Arte de la cinematica de la salida del refugio (T-057): Patty carga la carretilla, la puerta se abre al amanecer, la
+ * torre a lo lejos, el camino con la estatua dormida y la partida de Boxer y Patty.
+ *
+ * Arte de la cinematica de la salida del refugio (T-057): el Invernadero de noche, con Patty cargando la carretilla (plano
+ * 1); la puerta del refugio que se abre al amanecer (2); afuera, el cielo abierto con la torre a lo lejos y ella en lo alto,
+ * de la que solo se ven los ojos (3, SA-02); el camino con la estatua dormida (4) y Boxer y Patty que se van por el (5).
+ * Pintores de Canvas 2D sin Phaser, en coordenadas del diseno (1600 x 900).
+ *
+ * Es el mismo mundo que el juego: la sala del Invernadero son los pintores del refugio (`../refugeArt.ts`, T-036), afuera es
+ * el campo abierto del segundo acto (`landscapes/`, T-054) con su torre, y la estatua es la de Michelangelo (T-056), que
+ * recorta la escena (`cinematicCutouts`).
+ */
 import { WORLD } from '../layout';
 import { TOWER_LOOK, paintTower, paintTowerEye } from '../landscapes/towerArt';
 import { blade, fallenPole, farTree, grassClump, wildflower } from '../landscapes/outsideKit';
@@ -8,17 +21,6 @@ import { type Ctx, clamp, glow, lerp, roundRect, seeded, vertical } from './geom
 import { live, painted } from './herArt';
 import { paintBust } from './refugeArt';
 import { FULL_BOX, ease } from './shots';
-
-/**
- * Arte de la cinematica de la salida del refugio (T-057): el Invernadero de noche, con Patty cargando la carretilla (plano
- * 1); la puerta del refugio que se abre al amanecer (2); afuera, el cielo abierto con la torre a lo lejos y ella en lo alto,
- * de la que solo se ven los ojos (3, SA-02); el camino con la estatua dormida (4) y Boxer y Patty que se van por el (5).
- * Pintores de Canvas 2D sin Phaser, en coordenadas del diseno (1600 x 900).
- *
- * Es el mismo mundo que el juego: la sala del Invernadero son los pintores del refugio (`../refugeArt.ts`, T-036), afuera es
- * el campo abierto del segundo acto (`landscapes/`, T-054) con su torre, y la estatua es la de Michelangelo (T-056), que
- * recorta la escena (`cinematicCutouts`).
- */
 
 /** El color de un numero 0xrrggbb, para el lienzo. */
 const hex = (color: number) => `#${color.toString(16).padStart(6, '0')}`;

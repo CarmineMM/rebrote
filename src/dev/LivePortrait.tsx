@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
-import type { CharacterDesign, Expression } from '../game/view/characters/design';
-import { portraitUrl } from '../game/view/characters/portraitImage';
-
 /**
  * Retrato animado de un personaje (T-031): parpadea y, si habla, abre y cierra la boca. Lo usan la galeria de propuestas
  * (`/proposals/personajes.html`) y el catalogo (`/catalog/personajes.html`, T-040). Solo desarrollo.
  */
+import { useEffect, useState } from 'react';
+import type { CharacterDesign, Expression } from '../game/view/characters/design';
+import { portraitUrl } from '../game/view/characters/portraitImage';
+
 export function LivePortrait({ design, expression, talking, height, className = 'char-portrait' }: { design: CharacterDesign; expression: Expression; talking: boolean; height: number; className?: string }) {
   const [time, setTime] = useState(0);
   useEffect(() => {

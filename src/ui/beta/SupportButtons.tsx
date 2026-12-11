@@ -1,3 +1,7 @@
+/**
+ * Botones de apoyo al proyecto (T-044): `useSupport` junta las reglas de `support.ts` con el navegador, `SupportButtons`
+ * pinta "Compartir" y "Comentarios" y `SupportStatus`, su linea de estado.
+ */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { SUPPORT } from '../../game/config/support';
 import { useText } from '../useText';

@@ -1,3 +1,8 @@
+/**
+ * Donde va el panel de nivel (`placeLevelPanel`): elige el lado de la planta (`PanelSide`) donde cabe sin salirse de la
+ * pagina ni tapar lo importante, en coordenadas de pagina (`PageRect`), con su flechita (`PANEL_ARROW`). Puro y con
+ * test.
+ */
 import type { PagePoint } from '../game/EventBus';
 
 /** Rectangulo en coordenadas de la pagina (como `getBoundingClientRect`). */

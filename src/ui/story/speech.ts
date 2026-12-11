@@ -1,12 +1,11 @@
+/**
+ * Lo que dicen Boxer y Patty fuera de las vinetas (T-032): quien presenta cada desbloqueo con que frase, y lo que dice
+ * Patty en el Invernadero. Sin React: los textos estan en `src/i18n/` y aqui solo se elige cual toca.
+ */
 import type { OutbreakId } from '../../game/core/outbreaks';
 import { newFeaturesAt, roundUnlocks, unlockPresenter } from '../../game/core/rounds';
 import type { CharacterId, Expression } from '../../game/view/characters/design';
 import type { Dictionary } from '../../i18n';
-
-/**
- * Lo que dicen Boxer y Patty fuera de las viñetas (T-032): quien presenta cada desbloqueo con que frase, y lo que dice
- * Patty en el Invernadero. Sin React: los textos estan en `src/i18n/` y aqui solo se elige cual toca.
- */
 
 /** Una frase suelta de un personaje, con su cara. */
 export interface Speech {

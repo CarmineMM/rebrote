@@ -1,3 +1,8 @@
+/**
+ * Galeria de adornos de nivel de los gusanos: `npm run dev` y abrir `/proposals/gusanos.html`. Cuatro propuestas para marcar los
+ * tramos de nivel (5, 10, 15 y 20) de las tres tropas sin tocar su dibujo, como el jardincito de las disparadoras
+ * (T-027). No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
+ */
 import * as Phaser from 'phaser';
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -6,12 +11,6 @@ import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/vie
 import { WORM_FLAIRS, type WormFlairId } from './wormFlair';
 import { WORM_LAB_SCENES, WormBoardScene, WormLevelsScene, type LevelRange, type TroopChoice, type WormLabView } from './wormLabScenes';
 import './shooterLab.css';
-
-/**
- * Galeria de adornos de nivel de los gusanos: `npm run dev` y abrir `/proposals/gusanos.html`. Cuatro propuestas para marcar los
- * tramos de nivel (5, 10, 15 y 20) de las tres tropas sin tocar su dibujo, como el jardincito de las disparadoras
- * (T-027). No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
- */
 
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 

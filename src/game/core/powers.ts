@@ -1,11 +1,3 @@
-import { BOARD, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } from '../config/balance';
-import { isMilestone, milestonesReached } from './levels';
-import { isOnBoard, type Cell } from './board';
-import { enemyHalfLength, isAsleep, isOutOfReach, type Enemy, type Grenade } from './combat';
-import { statueBlocks } from './statue';
-import type { IceBlock, MatchState, Plant, Sown } from './match';
-import { plantMaxHp } from './plants';
-
 /**
  * Poderes (T-021, ADR-0020): habilidades de un uso que se lanzan desde el panel izquierdo. Cada partida trae los suyos
  * con sus cargas (`MatchState.powers`); cada uso gasta exactamente una, alcance o no a alguien. Las reglas son de aqui;
@@ -19,6 +11,14 @@ import { plantMaxHp } from './plants';
  * cargas, la granada hace mas dano y alcanza mas, y el muro aguanta mas y es mas largo (`relocateAt`, `grenadeAt`,
  * `iceWallAt`). La partida lleva el nivel de cada poder en su hueco (`PowerSlot.level`).
  */
+import { BOARD, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } from '../config/balance';
+import { isMilestone, milestonesReached } from './levels';
+import { isOnBoard, type Cell } from './board';
+import { enemyHalfLength, isAsleep, isOutOfReach, type Enemy, type Grenade } from './combat';
+import { statueBlocks } from './statue';
+import type { IceBlock, MatchState, Plant, Sown } from './match';
+import { plantMaxHp } from './plants';
+
 export type PowerId = 'relocate' | 'grenade' | 'iceWall';
 
 /** Todos los poderes, en el orden del panel. */

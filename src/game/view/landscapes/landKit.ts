@@ -1,3 +1,9 @@
+/**
+ * Piezas del terreno (`TEX.land`), sin Phaser: lo que pintan los paisajes (`LandscapeDesign`, T-054). Hasta T-054 vivian en
+ * `textures.ts` como un solo terreno, el del jardin del refugio (`garden.ts`); se sacaron tal cual, asi que ese terreno sale
+ * igual que antes. Los paisajes de afuera reutilizan las que no son del jardin: el suelo corrupto de la derecha, su brillo y
+ * el corte de tierra de delante.
+ */
 import { BOARD } from '../../config/balance';
 import type { BoardPoint } from '../../core/board';
 import { P, boardRect, cwAt } from '../boardCanvas';
@@ -5,13 +11,6 @@ import { type Ctx, circle, ellipse, leafShape, smallFlower } from '../canvasKit'
 import { SCENERY, VIEW, WORLD } from '../layout';
 import type { ScreenPoint } from '../perspective';
 import { pick, seededRandom } from '../random';
-
-/**
- * Piezas del terreno (`TEX.land`), sin Phaser: lo que pintan los paisajes (`LandscapeDesign`, T-054). Hasta T-054 vivian en
- * `textures.ts` como un solo terreno, el del jardin del refugio (`garden.ts`); se sacaron tal cual, asi que ese terreno sale
- * igual que antes. Los paisajes de afuera reutilizan las que no son del jardin: el suelo corrupto de la derecha, su brillo y
- * el corte de tierra de delante.
- */
 
 /**
  * El cielo solo se pinta hasta donde lo tapan las colinas, y el terreno solo desde las colinas hacia abajo:

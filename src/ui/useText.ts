@@ -1,3 +1,7 @@
+/**
+ * Los hooks del idioma en curso (T-011): `useLanguage` y `useText`, que dan el diccionario de `src/i18n/` y vuelven a
+ * pintar el componente al cambiar de idioma.
+ */
 import { useSyncExternalStore } from 'react';
 import { getLanguage, subscribeLanguage, text, type Dictionary, type Language } from '../i18n';
 

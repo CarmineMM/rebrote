@@ -1,3 +1,10 @@
+/**
+ * Invernadero (`Greenhouse`, T-019): la pantalla de fuera de la partida, con la ruta (`RouteMap`), el Laboratorio de
+ * Patty (`PattyLab`), Patty dentro (`GreenhousePatty`) y la eleccion de lo que se lleva (`Loadout`).
+ *
+ * Recibe el progreso permanente, la partida guardada y las imagenes recortadas por la escena (jefes de la ruta y plantas
+ * del vivero); React no pinta entidades del juego.
+ */
 import { useEffect, useId, useMemo, useRef, useState, type RefObject } from 'react';
 import { POWERS } from '../game/config/balance';
 import type { NurseryArt, RouteArt } from '../game/EventBus';

@@ -1,3 +1,14 @@
+/**
+ * Foto de la ficha de informacion (T-010, `portraitUrl`): compone con las texturas ya pintadas la planta, la mina o el
+ * enemigo en reposo sobre un fondo de jardin, y React la muestra como imagen. Tambien los recortes de jefes
+ * (`bossCutouts`, `cinematicCutouts`) y de las plantas del vivero (`nurseryPortraits`).
+ *
+ * Las texturas de cada enemigo salen de `KIND_LOOK` de `wormView.ts` (desde T-025; antes, `ENEMY_ART`): disquete, gorro
+ * y armadura incluidos. Las de los bichos del brote 3 (T-038), de su montaje de `bugArt.ts` (`bugPieces`), con sus
+ * colores aunque este oculto: la ficha lo dice. La de Brain (T-039), de `brainArt.ts` (`brainPieces`), con cara burlona.
+ *
+ * Sin fondo (`backdrop: false`), los dibujos recortados de los bocadillos de los tours (T-013).
+ */
 import type * as Phaser from 'phaser';
 import { BASE_LEVEL, OUTBREAKS } from '../config/balance';
 import type { EnemyKind } from '../core/combat';

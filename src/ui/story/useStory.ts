@@ -1,3 +1,9 @@
+/**
+ * Pone en marcha las vinetas de la historia (T-031, ADR-0019). Mira el momento (la ronda de la partida, la victoria o el
+ * Invernadero) y pone en cola las secuencias que tocan y aun no se vieron (`storiesAt`). Una secuencia cuenta como vista
+ * al acabarla o al saltarla, y se apunta en el progreso permanente del jugador: no vuelve a salir sola, tampoco tras
+ * recargar. Las vistas se pueden volver a ver desde el Invernadero (`replay`) sin apuntarlas otra vez.
+ */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { OutbreakId } from '../../game/core/outbreaks';
 import type { RoundInfo } from '../../game/EventBus';
@@ -34,12 +40,6 @@ interface Queued {
   readonly key: number;
 }
 
-/**
- * Pone en marcha las viñetas de la historia (T-031, ADR-0019). Mira el momento (la ronda de la partida, la victoria o el
- * Invernadero) y pone en cola las secuencias que tocan y aun no se vieron (`storiesAt`). Una secuencia cuenta como vista
- * al acabarla o al saltarla, y se apunta en el progreso permanente del jugador: no vuelve a salir sola, tampoco tras
- * recargar. Las vistas se pueden volver a ver desde el Invernadero (`replay`) sin apuntarlas otra vez.
- */
 export function useStory({ player, onBoard, round, wonOutbreak, greenhouse, playing, onSeen }: UseStoryOptions) {
   const [queue, setQueue] = useState<readonly Queued[]>([]);
   const [stepIndex, setStepIndex] = useState(0);

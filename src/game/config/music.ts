@@ -1,11 +1,13 @@
-import type { ActId } from '../core/acts';
-
 /**
  * Musica de fondo (T-015): las pistas, sus creditos y como se mezclan. El motor (`src/game/audio/music.ts`) las
  * reproduce en bucle y la regla de `musicCues.ts` decide cual toca. De donde sale cada archivo y como se recorta esta en
  * `scripts/audio/manifest.ts` (`MUSIC_MANIFEST`) y en `public/audio/musica/LICENCIAS.md`. Como los efectos (ADR-0013),
  * estos numeros no van en `balance.ts`: no cambian el juego, solo como suena.
+ *
+ * Contiene las pistas elegidas con su credito y la duracion del bucle (`MUSIC_TRACKS`), los tramos de la historia
+ * (`MUSIC_STAGES`) y la mezcla (`MUSIC`).
  */
+import type { ActId } from '../core/acts';
 
 /**
  * Las pistas: una por ambiente del primer acto (menu, ronda y jefe), la heroica de la historia (T-049), que suena con la

@@ -1,7 +1,7 @@
-import { type Ctx, circle, ellipse, leafShape } from './canvasKit';
-import { BARK_SCALES, LEAF, SHOOTER_COLORS, fillStroke } from './shooters/kit';
-
 /**
+ * Arte del muro (T-024), sin Phaser y con test: medidas (`WALL_SIZE`), desgaste segun la vida (`wallWear`,
+ * `WALL_WEAR_AT`) y su pintor (`paintWall`).
+ *
  * Muro (T-024): el escudo sembrado solo. Sin Phaser: lo pintan las texturas (`textures.ts`), la foto de la ficha y los
  * tests. Medidas en pixeles de su textura (diseno, 160 px por casilla), con los pies en el suelo como la disparadora.
  *
@@ -10,6 +10,9 @@ import { BARK_SCALES, LEAF, SHOOTER_COLORS, fillStroke } from './shooters/kit';
  * Mira a la derecha, por donde llegan los gusanos, con cara de defensor decidido. Con el desgaste pierde escamas (se ve
  * la madera clara de dentro, con sus anillos), se agrieta y se le nota el apuro.
  */
+import { type Ctx, circle, ellipse, leafShape } from './canvasKit';
+import { BARK_SCALES, LEAF, SHOOTER_COLORS, fillStroke } from './shooters/kit';
+
 export const WALL_SIZE = { width: 160, height: 180, footX: 80, footY: 174 } as const;
 
 /** Desgaste que se ve: entero, mordido y casi roto. */

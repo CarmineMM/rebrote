@@ -1,3 +1,10 @@
+/**
+ * Escenas de la galeria de las tropas del brote 3 (`/proposals/bichos.html`, T-038): solo con `npm run dev`. Usan la vista del juego
+ * (`BugView`) con cada propuesta (LK-01) sobre el tablero de verdad. "Aspecto" pone las tres propuestas lado a lado, andando
+ * y saltando sin moverse de su sitio; "Tablero" las suelta con las reglas de verdad (`stepCombat`): el Skipper salta las
+ * plantas y lo para un muro, y el Lurker se descubre al acercarse a lo sembrado. No las ve el jugador: sus textos van en
+ * espanol sin `src/i18n/`.
+ */
 import * as Phaser from 'phaser';
 import { BOARD, ENEMIES, HOP } from '../game/config/balance';
 import { spawnEnemy, stepCombat, type Enemy, type EnemyKind } from '../game/core/combat';
@@ -13,14 +20,6 @@ import { PlantView } from '../game/view/plantView';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../game/view/quality';
 import { registerBugTextures, registerTextures } from '../game/view/textures';
 import { WallView } from '../game/view/wallView';
-
-/**
- * Escenas de la galeria de las tropas del brote 3 (`/proposals/bichos.html`, T-038): solo con `npm run dev`. Usan la vista del juego
- * (`BugView`) con cada propuesta (LK-01) sobre el tablero de verdad. "Aspecto" pone las tres propuestas lado a lado, andando
- * y saltando sin moverse de su sitio; "Tablero" las suelta con las reglas de verdad (`stepCombat`): el Skipper salta las
- * plantas y lo para un muro, y el Lurker se descubre al acercarse a lo sembrado. No las ve el jugador: sus textos van en
- * espanol sin `src/i18n/`.
- */
 
 export const BUG_LAB_SCENES = { looks: 'buglab-looks', board: 'buglab-board' } as const;
 export type BugLabView = keyof typeof BUG_LAB_SCENES;

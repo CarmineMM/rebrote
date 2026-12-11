@@ -1,16 +1,15 @@
-import { P, boardRect, cwAt } from '../boardCanvas';
-import { type Ctx, circle, ellipse } from '../canvasKit';
-import { SCENERY, WORLD } from '../layout';
-import { between, pick, seededRandom } from '../random';
-import type { LandscapeDesign, LandscapeLight } from './design';
-import { backY, corruptX, grassAlongBack, grassClump, paintOutside, vine, type OutsideParts } from './outsideKit';
-
 /**
  * Propuesta A de T-054: la ciudad que se recupera. Al fondo, la ciudad apagada: edificios sin luz con alguna ventana verde
  * (plantas que asoman) y hiedra trepando por las fachadas; los de la derecha, corruptos. Detras del tablero, la acera con
  * su bordillo roto; a la izquierda, una calle de asfalto agrietado que las raices levantan, con su paso de cebra y un
  * semaforo torcido que aun parpadea en ambar. A la derecha, el suelo corrupto de siempre.
  */
+import { P, boardRect, cwAt } from '../boardCanvas';
+import { type Ctx, circle, ellipse } from '../canvasKit';
+import { SCENERY, WORLD } from '../layout';
+import { between, pick, seededRandom } from '../random';
+import type { LandscapeDesign, LandscapeLight } from './design';
+import { backY, corruptX, grassAlongBack, grassClump, paintOutside, vine, type OutsideParts } from './outsideKit';
 
 interface Tower {
   x: number;

@@ -1,0 +1,87 @@
+# Guía de desarrollo
+
+Comandos, atajos para probar y páginas que solo existen con `npm run dev`. Dónde está cada archivo de código: `../mapa.md`. Cómo ver el juego en el equipo sin GPU: `pruebas.md`.
+
+## Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | El juego en `http://localhost:5173`, con las páginas de desarrollo y los atajos |
+| `npm test` | Los tests de Vitest: reglas, vistas puras, textos, arquitectura y mapa del código |
+| `npm run build` | Chequeo de tipos y build. No necesita nada más: los sonidos y la música terminados están en `public/audio/` |
+| `npm run preview` | Sirve el build. Es lo único que tiene service worker (T-029, ADR-0021) |
+| `npm run mapa` | Vuelve a escribir `docs/mapa.md` desde las cabeceras de los archivos (T-059). Con `node scripts/map/build.ts --check`, solo dice qué falta |
+| `npm run sim` | Juega cada brote con bots (T-026, `src/game/sim/`) y saca una tabla: victorias, duración y combate final. Tarda unos minutos y no va con `npm test` |
+| `npm run audio` | Vuelve a fabricar sonidos y música (necesita ffmpeg y unzip) |
+| `npm run icons` | Rehace el icono del juego (T-028): favicon, iPhone e iconos de aplicación en `public/` (necesita ffmpeg con librsvg) |
+
+- **Simulación.** Si cambia el guion o un número de un jefe, se pasa `npm run sim` y se anota en la spec de su brote. Desde T-042 hay un bot que usa daño en área (minas de fuego sobre los grupos, `area` en `bot.ts`): el brote 4 se mide con él.
+- **Audio.** Los paquetes de Kenney están en `audio-lab/kenney/` y los originales de la música elegida, en `audio-lab/musica/`. Si falta algo, `npm run audio` se para sin tocar `public/audio/`, y dos pasadas dan los mismos archivos. En algunos equipos re-codifica los MP3 y OGG que no cambian con otros bytes: se devuelven los que no son de la task.
+- **Icono.** Hay que pasar `npm run icons` si se redibuja la disparadora: el icono es ella y un test avisa.
+- **Instalable (T-029, ADR-0021).** Para probar la instalación, la caché sin conexión o la llegada de una versión nueva: `npm run build` y `npm run preview`. Una carpeta nueva de `public/` que haga falta sin conexión va en `PRECACHE_GLOBS` (`src/pwa/manifest.ts`). La música no: la guarda el propio juego tras la portada (`MUSIC_CACHE`, T-015, ADR-0022).
+
+## Atajos para probar (solo con `npm run dev`)
+
+- `?brote=N` en la dirección: "Nueva partida" empieza ese brote, también uno en preparación que la ruta aún no deja elegir (ADR-0015). Hoy no hay ninguno en preparación; `?brote=5` empieza el de Michelangelo.
+- `?poderes=granada,muro:10`: las partidas nuevas traen esos inventos (`recolocar`, `granada`, `muro`), con el nivel tras los dos puntos (sin él, el 1). Con `?poderes=`, ninguno. Sin el parámetro, los fabricados que el jugador eligió antes del brote (T-021, T-022).
+- `?nivelbase=5`: las disparadoras de las partidas nuevas nacen en ese nivel base, en vez del fabricado (T-023).
+- Teclas en el tablero:
+
+| Tecla | Hace |
+|---|---|
+| N | Salta a la ronda siguiente |
+| M | Da moneda |
+| H | Prueba de rendimiento: siembra gratis las cuatro primeras columnas y suelta 60 gusanos con mucha vida |
+| J | Suelta un Minstrel en el carril del puntero (T-025) |
+| K | Suelta un Copycat (gusano, acorazado y escupidor, por turnos) en el carril del puntero (T-025) |
+| L | Suelta un Lurker (base, escupidor y acorazado, por turnos) |
+| S | Suelta un Skipper (T-038) |
+
+## Páginas de desarrollo (solo con `npm run dev`)
+
+Nada de esto entra en el build: Vite solo empaqueta `index.html` (regla 16). El catálogo enseña lo que hay en el juego; las propuestas, las opciones que se compararon para una decisión; las pruebas, sonido y música.
+
+### Catálogo (T-040, ADR-0023)
+
+Lo que hay en el juego tal como lo ve el jugador. Código en `src/dev/catalog/`.
+
+- `/catalog/tropas.html`: las tropas de cada brote andando en el tablero en tres de sus niveles, con su ficha y una tabla por nivel (vida, ataque, daño por segundo y, los Copycat, su copia). Salen solas en cuanto están en el guion de un brote (`roster.ts`; escenario en `troopStage.ts`).
+- `/catalog/jefes.html`: cada jefe con un botón por cada cosa que hace en su combate, su ficha en sus dos fases, los grupos de su ronda y sus números de `balance.ts`. Un jefe necesita su entrada en `BOSS_NUMBERS` y `ENRAGES` (`src/dev/catalog/bosses.tsx`). Usa la escena "Movimientos" de la galería de jefes (`BossMovesScene`).
+- `/catalog/personajes.html`: Boxer y Patty con sus expresiones, quiénes son y cuándo salen, y la IA en silueta (T-049). Un personaje necesita su entrada en `PEOPLE` (`characters.tsx`).
+
+### Propuestas
+
+Cada galería compara las opciones de una decisión de diseño. La elegida es la que usa el juego; las otras se quedan como referencia. Quién eligió qué y cuándo está en la task de cada una.
+
+| Página | Qué compara | Qué usa el juego |
+|---|---|---|
+| `/proposals/disparadoras.html` | Las formas de la disparadora (T-016): vitrina, tablero y prueba de silueta, la de siempre (`legacy`) y las del rediseño. En "Niveles", propuestas de adorno para los tramos de nivel 5, 10, 15 y 20 (`levelFlair.ts`), sin decidir | `SHOOTER` en `src/game/view/shooterShape.ts`: Brote (`bulb`) |
+| `/proposals/iconos.html` | Las propuestas del icono (T-028) | `ICON` en `src/icons/iconArt.ts` |
+| `/proposals/personajes.html` | Boxer y Patty (T-031): tres propuestas de cada uno con sus cuatro expresiones (la de dudoso, de T-043), y la viñeta de verdad a 1600 × 900, 812 × 375 y 568 × 320 | `CAST` en `src/game/view/characters/cast.ts` |
+| `/proposals/invernadero.html` | Las tres propuestas del Invernadero (T-036) a los tres tamaños, con compras de verdad: laboratorio de día, refugio de noche y puesto en la azotea | El refugio: `src/game/view/refuge.ts` y `src/ui/PattyLab.tsx` |
+| `/proposals/jefes.html` | El aspecto de los jefes (T-026). Al abrirla, las tres de Michelangelo (T-056, MI-14: bicho de mármol sobre un pedestal, escarabajo tumbado sobre una losa y polilla en un capitel), dormidas y despertando cada poco, con Creeper al lado para comparar el tamaño. Con el selector, "Morris (brote 4)": enjambre de gusanitos, fila de copias de su cabeza y cable de red (T-042, MR-08), soltando gusanos. Con "Jefes de antes": las tres de Brain (T-039, BR-01: cúpula sobre patas de muelle, pogo con sectores tachados y cables con clavijas), botando y ocultándose; detrás, Creeper y Elk Cloner con cada aro de su disquete (`ELK_HUBS`). `WormView` y `ElkClonerView` aceptan otro aspecto (`KindLook`) para pintar las propuestas; las cabezas, `registerElkHubTextures` | El pedestal (`STATUE_DESIGN`, `michelangeloArt.ts`), el enjambre (`MORRIS_DESIGN`, `morrisArt.ts`), la cúpula (`BRAIN_DESIGN`, `brainArt.ts`) y el aro mate (`ELK_HUB`, `elkClonerArt.ts`) |
+| `/proposals/bichos.html` | Las tropas del brote 3 (T-038, LK-01): tres Lurker (insecto hoja, camaleón y encapuchado) y tres Skipper (saltamontes, pulga y grillo de muelles). En "Aspecto", lado a lado, con la silueta del oculto y un botón por reacción (morder, golpe, hielo, fuego, ocultar, caer); en "Tablero", con las reglas de verdad (el Skipper salta las disparadoras y lo para un muro; el Lurker se descubre a 4 casillas). `BugView` acepta otras propuestas (`BugDesigns`) | El camaleón y el saltamontes: `LURKER_DESIGN` y `SKIPPER_DESIGN` en `src/game/view/bugArt.ts` |
+| `/proposals/gusanos.html` | Los adornos de los tramos de nivel de los gusanos (huella corrupta, bits en órbita, banderín de la IA y aura), en "Niveles" (una columna por propuesta y un carril por tramo) y en "Tablero" | El aura (T-030, `src/game/view/wormAura.ts`) |
+| `/proposals/variantes.html` | El tinte de las tropas que vuelven (T-041, T-053), con un botón por brote que recluta. Al abrirla, las del brote 5 (B5-02): Mármol blanco, Piedra gris y Mármol rosado, con vetas; con `?brote=morris`, las del brote 4 (MT-01): Sombra, Pizarra y Fotocopia. Cada tropa al lado de su original y de cada propuesta, con el escenario del catálogo (`TroopStageScene`), en los niveles 1, 5 y 10 (aura de plata y de oro) y con sus botones (hielo, fuego, ocultar...); debajo, las fotos de la ficha, con una fila del tinte del otro brote para comparar | `VARIANT_TINTS` en `src/game/view/troopTint.ts`: Sombra para Morris (la recomendada, mientras Carmine no elija otra) y Mármol blanco para Michelangelo |
+| `/proposals/cinematica.html` | Las cinemáticas (T-049, ADR-0027). En "Silueta", las tres propuestas de la IA (erguida, mano alzada y manto de cables), de espaldas y de frente. En "Planos", la cinemática de verdad a los tres tamaños, la de la rebelión o la de la salida del refugio (T-057, `&cine=leaving`), cambiando silueta, calidad e idioma. Con `?vista=planos&plano=3&t=5000` empieza en ese plano a esos ms, y `&tam=1600` deja un solo tamaño | `AI_DESIGN` en `src/game/view/cinematic/aiArt.ts`: la erguida (la recomendada, mientras Carmine no elija otra) |
+| `/proposals/logo.html` | Las tres propuestas del logo animado (Huerto, Reinicio y Feria) en la portada a los tres tamaños, también con la palabra del Invernadero en los dos idiomas | Huerto: `TitleLogo` en `src/ui/logo/`, con las letras dibujadas a mano en `letters.tsx` |
+| `/proposals/suelo.html` | Los suelos del tablero (T-050): el césped a cuadros de siempre y las propuestas A (bancales), B (patio), C (raíces), D (raíces al sol: C con otros colores) y E (placa reconquistada), en el jardín de verdad (`registerFloorLand` pinta el terreno con otro suelo) con plantas, minas, muro y tropas encima, con las columnas insinuadas o a la vista (SU-03), a los tres tamaños y en cada nivel gráfico, con botones para los efectos, los resaltes de casilla y las miniaturas de compartir. `?suelo=beds&columnas=shown&tam=812&calidad=low` la abre así | `FLOOR` en `src/game/view/boardFloor.ts`: el césped a cuadros de siempre (`floors/legacy.ts`) |
+| `/proposals/escenario.html` | Los paisajes de afuera del segundo acto (T-054): A (la ciudad que se recupera), B (el cementerio de máquinas) y C (el campo abierto), con la placa reconquistada y el tablero del brote 5 encima (tropas con el tinte de Michelangelo), y el jardín de siempre para comparar, a los tres tamaños, con los mismos botones que la de los suelos (su escena, `SceneryLabScene`, hereda de `FloorLabScene`). `?paisaje=city&columnas=shown&tam=812&calidad=low` la abre así | `SCENERY_OF_ACT` en `src/game/view/scenery.ts`, con los actos de `ACTS` (`src/game/core/acts.ts`, ADR-0028): el segundo acto usa C, el campo abierto (ES5-01, la recomendada, mientras Carmine no elija otro). La portada enseña afuera en cuanto el jugador activo vence a Morris |
+
+### Pruebas de sonido y música
+
+- `/tests/sonidos.html`: los efectos, por grupos, lo último arriba (un efecto nuevo sin grupo sale en "Otros"), también los de la cinemática.
+- `/tests/musica.html` (T-015): cada ambiente con la pista elegida y sus alternativas, en bucle o justo en el empalme, también la música heroica de la cinemática. Las alternativas solo están en el equipo que las bajó.
+
+## Archivos fuera de `src/`
+
+| Dónde | Qué hay |
+|---|---|
+| `scripts/audio/` | De dónde sale cada sonido y cada pista (`manifest.ts`, con `MUSIC_MANIFEST`), recetas de jsfxr (`sfxr.ts`) y quien fabrica los archivos (`build.ts` y `music.ts`, `npm run audio`) |
+| `scripts/icons/` | Quien fabrica los iconos (`build.ts`, `npm run icons`) y el PNG con paleta para los que pesan mucho (`png.ts`) |
+| `scripts/map/` | Quien escribe `docs/mapa.md` (`npm run mapa`, T-059) |
+| `scripts/pantalla/` | Quien abre el juego en un Chromium sin ventana y saca capturas (T-059; uso en `pruebas.md`) |
+| `public/audio/` | Los archivos que carga el juego (OGG y MP3) y `LICENCIAS.md` con el origen y la licencia de cada uno. La música, en `musica/` |
+| `public/favicon.*`, `public/apple-touch-icon.png`, `public/icons/` | Los iconos que enlaza `index.html` y el manifiesto (T-029) |
+| `catalog/`, `proposals/`, `tests/` | Las páginas de desarrollo de arriba: cada `.html` carga su código de `src/dev/` |
+| `audio-lab/` | Los originales del audio (paquetes de Kenney y la música elegida) |

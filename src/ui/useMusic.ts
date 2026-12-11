@@ -1,3 +1,7 @@
+/**
+ * Musica de fondo (T-015): le cuenta al motor donde esta el jugador. Que suena lo decide `musicFor`; el motor la
+ * descarga, la funde con la anterior y la deja en bucle.
+ */
 import { useEffect, useRef } from 'react';
 import { music } from '../game/audio/music';
 import { musicFor } from '../game/audio/musicCues';
@@ -23,10 +27,6 @@ interface MusicOptions {
   act?: ActId;
 }
 
-/**
- * Musica de fondo (T-015): le cuenta al motor donde esta el jugador. Que suena lo decide `musicFor`; el motor la
- * descarga, la funde con la anterior y la deja en bucle.
- */
 export function useMusic({ screen, round, halted, over, volume, story = null, storyAhead = null, act }: MusicOptions): void {
   const current = useRef<MusicTrackId | null>(null);
   useEffect(() => music.setVolume(volume), [volume]);

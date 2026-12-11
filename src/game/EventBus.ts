@@ -1,3 +1,7 @@
+/**
+ * Canal unico entre React y Phaser: el `EventBus`, los nombres de sus eventos (`GameEvents`) y los datos que viajan por
+ * el (partida, cartas, paneles, rondas, jefes, fichas, tours, ruta, derrota y victoria).
+ */
 import * as Phaser from 'phaser';
 import type { BossKind } from './core/combat';
 import type { CardId, MatchState } from './core/match';

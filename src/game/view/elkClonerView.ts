@@ -1,3 +1,11 @@
+/**
+ * Elk Cloner, el Poeta (T-026), jefe del brote 2. Su cuerpo es un `WormView` de pie (`ELK_POSE`), con su disquete por
+ * cabeza, su gorguera y su cornamenta; aqui va lo suyo: lo que dice en su bocadillo de pergamino (rimando), el aviso del
+ * poema entero (L-03: un pentagrama dorado en cada uno de los cinco carriles, que se llena hasta que lo suelta, y la
+ * cuenta atras sobre el), el poema al soltarlo, la derrota y la huida. Tambien `ElkClonerOmen`: Elk Cloner preparandose a
+ * la derecha en las rondas 6 y 7 (y en la preparacion de la 8), escribiendo su poema en un pergamino. No decide nada
+ * (ADR-0008): todo lo que dura sale del estado.
+ */
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import { panAt } from '../audio/voices';
@@ -12,14 +20,6 @@ import { FEET_SIZE, HAT_SIZE, QUILL_SIZE, RUFF_SIZE, SCROLL_SIZE, TEX, WORM_SIZE
 import { ELK_POSE, KIND_LOOK, WORM_LOOK, WormView, type EnemyView, type KindLook } from './wormView';
 import { text } from '../../i18n';
 
-/**
- * Elk Cloner, el Poeta (T-026), jefe del brote 2. Su cuerpo es un `WormView` de pie (`ELK_POSE`), con su disquete por
- * cabeza, su gorguera y su cornamenta; aqui va lo suyo: lo que dice en su bocadillo de pergamino (rimando), el aviso del
- * poema entero (L-03: un pentagrama dorado en cada uno de los cinco carriles, que se llena hasta que lo suelta, y la
- * cuenta atras sobre el), el poema al soltarlo, la derrota y la huida. Tambien `ElkClonerOmen`: Elk Cloner preparandose a
- * la derecha en las rondas 6 y 7 (y en la preparacion de la 8), escribiendo su poema en un pergamino. No decide nada
- * (ADR-0008): todo lo que dura sale del estado.
- */
 const ELK_LOOK = {
   gold: 0xffd36a,
   goldDeep: 0xe0a21c,

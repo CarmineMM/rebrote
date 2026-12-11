@@ -1,13 +1,12 @@
-import { type Ctx, ellipse, leafShape } from '../canvasKit';
-import { type BarkScaleColors, barkScaleRows, paintBarkScale, scalesInside } from '../wallArt';
-import type { Barrel, ShooterCannons, ShooterDesign, ShooterVariant } from './design';
-import { LEAF, SHOOTER_COLORS, type ShooterColors, bodyFill, curveTube, fillStroke, paintEye, paintMouth, paintSprout, shine } from './kit';
-
 /**
  * Propuesta "Brote" del rediseno (T-016, X-01 a): un bulbo gordito sentado en la tierra, sin tallo, con raicillas y un
  * brote de hojas en la punta. Los canones le salen del hombro como brotes nuevos: tallitos que suben, se doblan hacia
  * los gusanos y terminan en un capullo abierto. Al fusionarse el bulbo engorda y le sale otro brote.
  */
+import { type Ctx, ellipse, leafShape } from '../canvasKit';
+import { type BarkScaleColors, barkScaleRows, paintBarkScale, scalesInside } from '../wallArt';
+import type { Barrel, ShooterCannons, ShooterDesign, ShooterVariant } from './design';
+import { LEAF, SHOOTER_COLORS, type ShooterColors, bodyFill, curveTube, fillStroke, paintEye, paintMouth, paintSprout, shine } from './kit';
 
 const SIZE = { width: 160, height: 180, footX: 80, footY: 174 } as const;
 

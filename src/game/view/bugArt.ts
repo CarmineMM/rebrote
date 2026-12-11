@@ -1,5 +1,3 @@
-import { type Ctx, circle, ellipse } from './canvasKit';
-
 /**
  * Arte de las tropas del brote 3, el de Brain (T-038), sin Phaser. Brain era un virus de sector de arranque, no un gusano:
  * sus tropas son bichos nuevos. Hay tres propuestas para los Lurker (`LURKER_DESIGNS`) y tres para el Skipper
@@ -14,7 +12,14 @@ import { type Ctx, circle, ellipse } from './canvasKit';
  * Mismo estilo que el resto (guia de graficos, seccion 10): degradado con la luz arriba a la izquierda, contorno oscuro
  * del mismo tono, reflejo suave, ojos con brillo y mejillas. La armadura es un mapa de sectores de disco con alguno
  * marcado como defectuoso: Brain marcaba sectores defectuosos para esconder en ellos su copia.
+ *
+ * El juego usa `LURKER_DESIGN` y `SKIPPER_DESIGN`, el camaleon y el saltamontes (LK-01, elegidos por Carmine el 22 nov
+ * 2026): `registerTextures` solo pinta esas y las otras, la galeria. Cada bicho va en piezas (`BUG_SIZE`), con cabeza de
+ * varias caras (`LurkerMood`, `SkipperMood`); la pata de saltar del Skipper se coloca con cinematica inversa
+ * (`hopLegAngles`). Paletas en `LURKER_PALETTES`, silueta del oculto en `HIDDEN_LOOK`. Las registra
+ * `registerBugTextures` (`BUG_TEX`).
  */
+import { type Ctx, circle, ellipse } from './canvasKit';
 
 // ---------------------------------------------------------------------------
 // Propuestas

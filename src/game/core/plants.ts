@@ -1,3 +1,8 @@
+/**
+ * Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`,
+ * `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus
+ * canones.
+ */
 import { COSTS, FUSION, LEVELING, LIMITS, SHIELD, SHOOTER } from '../config/balance';
 import { compoundGrowth, isDoubleMilestone, isMilestone } from './levels';
 

@@ -1,3 +1,11 @@
+/**
+ * Ficha de informacion (T-010): nombre, nivel, vida, datos y como funciona una disparadora, una mina o un enemigo, con
+ * los numeros de las reglas de core. Sin Phaser: la escena le anade la foto (`portrait.ts`) y la manda a React. Los
+ * textos salen del idioma en curso (`src/i18n/`, T-011).
+ *
+ * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `iceInfo` y `enemyInfo`; los numeros salen en el formato del idioma
+ * con `formatNumber`. Con test.
+ */
 import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, HOP, ICE_WALL, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
@@ -32,11 +40,6 @@ import { medalTier, showsMedal } from './levelMedal';
 import { iceWear } from './powerArt';
 import { wallWear } from './wallArt';
 
-/**
- * Ficha de informacion (T-010): nombre, nivel, vida, datos y como funciona una disparadora, una mina o un enemigo, con
- * los numeros de las reglas de core. Sin Phaser: la escena le anade la foto (`portrait.ts`) y la manda a React. Los
- * textos salen del idioma en curso (`src/i18n/`, T-011).
- */
 export type EntityInfoData = Omit<EntityInfo, 'portrait'>;
 
 /** Numero con el separador decimal del idioma (57,5 en espanol; 57.5 en ingles). Ver `formatNumber` de `src/i18n/`. */

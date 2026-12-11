@@ -1,3 +1,9 @@
+/**
+ * Lo que la pantalla de jugadores cuenta de cada uno (T-034, `PlayerCard`, `describePlayer`): su perfil, su progreso, su
+ * partida a medias y si vio algun tour, y las lineas de lo que perderia al borrarlo (`lostLines`).
+ *
+ * Lee en el almacen de cada jugador (`profiles.storeOf`), sin tocar el del activo.
+ */
 import type { Profile } from '../game/profiles';
 import { ProgressKeeper, type Progress } from '../game/progress';
 import { readSave, summarizeSave, type SaveSummary } from '../game/save';

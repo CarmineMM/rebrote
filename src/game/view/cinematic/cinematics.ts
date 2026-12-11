@@ -1,3 +1,7 @@
+/**
+ * Todas las cinematicas (T-049, ADR-0027) y los pintores de sus capas. Otra cinematica es su tabla (como `REBELLION`), su
+ * arte y su entrada aqui: el reproductor no cambia.
+ */
 import type { CinematicArt } from './art';
 import { HER_ART } from './herArt';
 import { LEAVING } from './leaving';
@@ -5,11 +9,6 @@ import { LEAVING_ART } from './leavingArt';
 import { REBELLION } from './rebellion';
 import { REFUGE_ART } from './refugeArt';
 import type { Cinematic } from './shots';
-
-/**
- * Todas las cinematicas (T-049, ADR-0027) y los pintores de sus capas. Otra cinematica es su tabla (como `REBELLION`), su
- * arte y su entrada aqui: el reproductor no cambia.
- */
 
 /** Los pintores de todas las capas de las cinematicas, por su nombre: una capa de una puede usar los de otra. */
 export const CINEMATIC_ART: Readonly<Record<string, CinematicArt>> = { ...HER_ART, ...REFUGE_ART, ...LEAVING_ART };

@@ -1,3 +1,9 @@
+/**
+ * Monta el juego a pantalla completa. Al cambiar el nivel grafico o el idioma se recrea con la nueva resolucion, efectos
+ * y textos, y continua la misma partida (saldo, plantas, gusanos, balas y vidas) y el mismo estado de pausa. En el menu
+ * de inicio vuelve a la portada. Pasar de la portada al tablero y al reves no lo recrea: lo hacen las escenas (T-011).
+ * Con el movil en vertical el juego duerme entero (ADR-0011).
+ */
 import { useEffect, useRef } from 'react';
 import type { MatchState } from '../game/core/match';
 import { sfx } from '../game/audio/sfx';
@@ -19,12 +25,6 @@ interface GameCanvasProps {
   asleep: boolean;
 }
 
-/**
- * Monta el juego a pantalla completa. Al cambiar el nivel grafico o el idioma se recrea con la nueva resolucion, efectos
- * y textos, y continua la misma partida (saldo, plantas, gusanos, balas y vidas) y el mismo estado de pausa. En el menu
- * de inicio vuelve a la portada. Pasar de la portada al tablero y al reves no lo recrea: lo hacen las escenas (T-011).
- * Con el movil en vertical el juego duerme entero (ADR-0011).
- */
 export function GameCanvas({ quality, language, screen, place, paused, asleep }: GameCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const gameRef = useRef<ReturnType<typeof createGame> | null>(null);

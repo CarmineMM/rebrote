@@ -1,3 +1,8 @@
+/**
+ * Piezas comunes de los paisajes de afuera (T-054), sin Phaser. Todos se pintan en el mismo orden que el jardin (fondo,
+ * suelo de base, lo de detras del tablero, la izquierda, el suelo corrupto, el suelo del tablero y el corte de tierra) y
+ * comparten con el el suelo corrupto de la derecha, por donde llegan las tropas, y el corte de tierra de delante.
+ */
 import { BOARD } from '../../config/balance';
 import { P, boardRect, cwAt } from '../boardCanvas';
 import { type Ctx, circle, ellipse, leafShape, smallFlower } from '../canvasKit';
@@ -6,12 +11,6 @@ import { SCENERY, VIEW, WORLD } from '../layout';
 import { between, pick, seededRandom } from '../random';
 import type { LandscapeGrass } from './design';
 import { LAND_TOP, paintCorruption, paintFrontCut } from './landKit';
-
-/**
- * Piezas comunes de los paisajes de afuera (T-054), sin Phaser. Todos se pintan en el mismo orden que el jardin (fondo,
- * suelo de base, lo de detras del tablero, la izquierda, el suelo corrupto, el suelo del tablero y el corte de tierra) y
- * comparten con el el suelo corrupto de la derecha, por donde llegan las tropas, y el corte de tierra de delante.
- */
 
 /** Las partes de un paisaje de afuera, en el orden en que se pintan. */
 export interface OutsideParts {

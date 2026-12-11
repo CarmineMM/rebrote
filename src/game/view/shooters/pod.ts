@@ -1,13 +1,12 @@
-import { type Ctx, circle, ellipse } from '../canvasKit';
-import type { Barrel, ShooterCannons, ShooterDesign, ShooterVariant } from './design';
-import { GOLD, LEAF, SHOOTER_COLORS, type ShooterColors, bodyFill, fillStroke, paintBaseLeaves, paintEye, paintSprout, shine } from './kit';
-
 /**
  * Propuesta "Vaina" del rediseno (T-016, X-01 c): una vaina gordita de pie sobre un tallito corto, con la punta
  * enroscada. Se abre por el lado de los gusanos y asoma una semilla dorada por canon (como los puntos del tallo de la
  * de siempre), que sale disparada: cada semilla es una boca. Las semillas sobresalen del borde, asi que tambien se cuentan en la silueta. Al fusionarse la vaina se alarga y
  * asoma una semilla mas; la de 3 canones luce una flor en la punta.
  */
+import { type Ctx, circle, ellipse } from '../canvasKit';
+import type { Barrel, ShooterCannons, ShooterDesign, ShooterVariant } from './design';
+import { GOLD, LEAF, SHOOTER_COLORS, type ShooterColors, bodyFill, fillStroke, paintBaseLeaves, paintEye, paintSprout, shine } from './kit';
 
 const SIZE = { width: 160, height: 180, footX: 80, footY: 174 } as const;
 
