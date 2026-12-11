@@ -7,12 +7,23 @@ import { portraitUrl } from '../../game/view/characters/portraitImage';
 import { AI_DESIGN, type AiDesign } from '../../game/view/cinematic/aiArt';
 import { type ArtEnv, type CinematicImages, NO_IMAGES } from '../../game/view/cinematic/art';
 import { CinematicRenderer, layerResolution, stageFit, tintedImage } from '../../game/view/cinematic/render';
-import { type Cinematic, SCENE_TITLE_MS, TRANSITION_MS, beatsBetween, startsScene, transitionInto, type Transition } from '../../game/view/cinematic/shots';
+import {
+  type Cinematic,
+  SCENE_TITLE_MS,
+  TRANSITION_MS,
+  autoAdvanceAt,
+  beatsBetween,
+  narrationDelay,
+  startsScene,
+  transitionInto,
+  type Transition,
+} from '../../game/view/cinematic/shots';
 import { QUALITY_PROFILES, type QualityLevel } from '../../game/view/quality';
 import { NO_AUTO_FULLSCREEN } from '../useFullscreen';
 import { useText } from '../useText';
 import { Cameo, SpokenText, reducedMotion, toneStyle, useSpeech } from './Portrait';
-import { stepText, type StoryId, type StoryStep } from './stories';
+import { isSpoken, stepText, type StoryId, type StoryStep } from './stories';
+import { typingDuration } from './typewriter';
 
 interface CinematicOverlayProps {
   story: StoryId;
@@ -25,7 +36,7 @@ interface CinematicOverlayProps {
   name: string | null;
   /** Nivel grafico (ADR-0006): cuanto se pinta y a que resolucion. */
   quality: QualityLevel;
-  /** Creeper, el gusano y la disparadora recortados por la escena (regla 3); mientras no lleguen, no salen. */
+  /** Creeper, el gusano, la disparadora y la estatua recortados por la escena (regla 3); mientras no lleguen, no salen. */
   art: CinematicCutouts | null;
   /** Propuesta de la IA que se pinta; por defecto, la del juego. La galeria prueba otras. */
   ai?: AiDesign;
@@ -51,8 +62,8 @@ function loadImage(url: string): Promise<HTMLImageElement | null> {
 }
 
 /**
- * Las imagenes que usa la cinematica: los recortes de la escena (y sus versiones en el verde de las pantallas) y los bustos
- * de Boxer y Patty, con los ojos abiertos y cerrados.
+ * Las imagenes que usan las cinematicas: los recortes de la escena (y sus versiones en el verde de las pantallas) y los
+ * bustos de Boxer y Patty, con los ojos abiertos y cerrados.
  */
 function useCinematicImages(art: CinematicCutouts | null): CinematicImages {
   const [images, setImages] = useState<CinematicImages>(NO_IMAGES);
@@ -66,14 +77,16 @@ function useCinematicImages(art: CinematicCutouts | null): CinematicImages {
       loadImage(art?.creeper ?? ''),
       loadImage(art?.worm ?? ''),
       loadImage(art?.shooter ?? ''),
+      loadImage(art?.statue ?? ''),
       bust('boxer'),
       bust('patty'),
-    ]).then(([creeper, worm, shooter, boxer, patty]) => {
+    ]).then(([creeper, worm, shooter, statue, boxer, patty]) => {
       if (!alive) return;
       setImages({
         creeper,
         worm,
         shooter,
+        statue,
         creeperGreen: creeper ? tintedImage(creeper, '#2fd07a') : null,
         wormGreen: worm ? tintedImage(worm, '#2fd07a') : null,
         busts: { ...(boxer ? { boxer } : {}), ...(patty ? { patty } : {}) },
@@ -84,6 +97,15 @@ function useCinematicImages(art: CinematicCutouts | null): CinematicImages {
     };
   }, [art]);
   return images;
+}
+
+/**
+ * Las lineas de un rotulo (T-057): si lleva «: », lo de antes va pequeno encima, con los dos puntos, y lo de despues, grande
+ * ("Segunda parte:" / "el viaje"), como el titulo de un tebeo. Si no, una sola.
+ */
+export function captionParts(text: string): string[] {
+  const at = text.indexOf(': ');
+  return at > 0 ? [text.slice(0, at + 1), text.slice(at + 2)] : [text];
 }
 
 /** El reloj de la cinematica: el plano en curso, cuanto lleva, de cual se viene y cuanto lleva la transicion. */
@@ -97,10 +119,13 @@ interface Clock {
 
 /**
  * Una cinematica de la historia (T-049, ADR-0027): planos de motion comic a pantalla completa que pinta un lienzo
- * (`CinematicRenderer`), con la narracion de Boxer en una franja abajo (MC-07): su retrato redondo, su nombre y el texto
- * letra a letra, sin voz: solo suena la musica. Cada paso de la secuencia es un plano; como en las viñetas (MC-06), un toque, un clic, Espacio
- * o Intro completa el texto y el siguiente pasa de plano, mientras el plano sigue moviendose. "Saltar" (o Esc) la cierra
- * entera. Con movimiento reducido, los planos salen quietos y solo cambian con fundidos.
+ * (`CinematicRenderer`), con la narracion de quien habla en una franja abajo (MC-07): su retrato redondo, su nombre y el
+ * texto letra a letra, sin voz: solo suena la musica. Cada paso de la secuencia es un plano; como en las viñetas (MC-06), un
+ * toque, un clic, Espacio o Intro completa el texto y el siguiente pasa de plano, mientras el plano sigue moviendose. Si la
+ * cinematica avanza sola (`autoAdvance`, T-057), ademas pasa de plano sin tocar nada cuando ha dado tiempo a leerlo. Un
+ * paso de rotulo (T-057) no lo dice nadie: su texto sale grande sobre el plano, como el rotulo de un tebeo, y la franja va
+ * sin retrato. "Saltar" (o Esc) la cierra entera. Con movimiento reducido, los planos salen quietos y solo cambian con
+ * fundidos.
  */
 export function CinematicOverlay({ story, step, index, count, cinematic, name, quality, art, ai = AI_DESIGN, hidden = false, startAt = 0, onNext, onSkip }: CinematicOverlayProps) {
   const t = useText();
@@ -110,10 +135,23 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
   const nextButton = useRef<HTMLButtonElement>(null);
   const [leaving, setLeaving] = useState(false);
   const [caption, setCaption] = useState<string | null>(null);
+  /** El rotulo del plano ya entro (un paso de rotulo, T-057). */
+  const [titled, setTitled] = useState(false);
   const images = useCinematicImages(art);
   const text = stepText(t, story, step, name);
-  const speech = useSpeech({ speaker: step.speaker, text, delayMs: index === 0 ? 900 : 450, paused: hidden || leaving, replay: `${story}:${step.id}` });
+  /** Quien lo dice; null en un rotulo, que no lo dice nadie (su texto no sale en la franja). */
+  const spoken = isSpoken(step) ? step : null;
+  // Sin voz: el narrador solo pone la cara (`speaker` no suena aqui). Un rotulo no se "dice": sale entero.
+  const speech = useSpeech({
+    speaker: spoken?.speaker ?? 'boxer',
+    text: spoken ? text : '',
+    delayMs: narrationDelay(index),
+    paused: hidden || leaving,
+    replay: `${story}:${step.id}`,
+  });
   const last = index + 1 >= count;
+  /** A los cuantos ms del plano pasa solo al siguiente, o null si espera un toque (T-057). */
+  const autoAt = autoAdvanceAt(cinematic, index, spoken ? typingDuration(text) : 0);
 
   const renderer = useRef<CinematicRenderer | null>(null);
   if (!renderer.current) renderer.current = new CinematicRenderer(cinematic);
@@ -205,6 +243,12 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
       const showCaption = startsScene(cinematic, c.index) && c.t < SCENE_TITLE_MS;
       const scene = shot ? cinematic.scenes[shot.scene] : null;
       setCaption(showCaption && scene ? scene : null);
+      setTitled(shot?.caption !== undefined && (env.current.look.still || c.t >= shot.caption.at));
+      const auto = autoNext.current;
+      if (auto.at !== null && auto.index === c.index && c.t >= auto.at && auto.fired !== c.index && !leaving) {
+        auto.fired = c.index;
+        goOn.current();
+      }
       const ctx = canvas.current?.getContext('2d');
       if (ctx && renderer.current) {
         const mix = env.current.look.still && c.transition !== 'fade' ? 1 : Math.min(1, c.t / TRANSITION_MS[c.transition]);
@@ -242,6 +286,17 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
 
   const skip = useCallback(() => leave(onSkip), [leave, onSkip]);
 
+  /** Pasa solo de plano (o acaba), una vez por plano, cuando el reloj del plano llega a `autoAt`. */
+  const autoNext = useRef<{ at: number | null; index: number; fired: number }>({ at: autoAt, index, fired: -1 });
+  autoNext.current.at = autoAt;
+  autoNext.current.index = index;
+  const goOn = useRef(() => {});
+  goOn.current = () => {
+    if (leaving || hidden) return;
+    if (last) leave(onNext);
+    else onNext();
+  };
+
   // El boton de seguir tiene el foco: Espacio e Intro funcionan desde el principio.
   useEffect(() => {
     if (!hidden) nextButton.current?.focus({ preventScroll: true });
@@ -267,14 +322,13 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
     return () => window.removeEventListener('keydown', onKey, true);
   }, [hidden, advance, skip]);
 
-  const design = CAST[step.speaker];
   const scenes = t.story.cinematic.scenes as Readonly<Record<string, string>>;
 
   return (
     <div
       ref={host}
-      className={`cinematic is-${step.speaker}${leaving ? ' is-leaving' : ''}${hidden ? ' is-hidden' : ''}`}
-      style={toneStyle(design)}
+      className={`cinematic is-${spoken?.speaker ?? 'caption'}${leaving ? ' is-leaving' : ''}${hidden ? ' is-hidden' : ''}`}
+      style={spoken ? toneStyle(CAST[spoken.speaker]) : undefined}
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -289,16 +343,29 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
           {scenes[caption] ?? caption}
         </p>
       )}
-      <div className="cinematic-strip">
-        <Cameo speaker={step.speaker} expression={step.expression} open={speech.open} blink={speech.blink} className="cinematic-cameo" />
-        <div className="cinematic-say">
-          <p id={titleId} className="cinematic-name">
-            {t.story.names[step.speaker]}
-          </p>
-          <p className="cinematic-text">
-            <SpokenText text={text} typed={speech.typed} />
-          </p>
-        </div>
+      {!spoken && (
+        <p id={titleId} key={step.id} className={`cinematic-card${titled ? ' is-in' : ''}`}>
+          {captionParts(text).map((part, i, parts) => (
+            <span key={i} className={parts.length > 1 && i === 0 ? 'cinematic-card-kicker' : 'cinematic-card-title'}>
+              {part}
+            </span>
+          ))}
+        </p>
+      )}
+      <div className={`cinematic-strip${spoken ? '' : ' is-bare'}`}>
+        {spoken && (
+          <>
+            <Cameo speaker={spoken.speaker} expression={spoken.expression} open={speech.open} blink={speech.blink} className="cinematic-cameo" />
+            <div className="cinematic-say">
+              <p id={titleId} className="cinematic-name">
+                {t.story.names[spoken.speaker]}
+              </p>
+              <p className="cinematic-text">
+                <SpokenText text={text} typed={speech.typed} />
+              </p>
+            </div>
+          </>
+        )}
         <div className="cinematic-foot">
           <span className="cinematic-dots" role="img" aria-label={t.story.cinematic.shotOf(index + 1, count)}>
             {Array.from({ length: count }, (_, i) => (

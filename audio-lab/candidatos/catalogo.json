@@ -3086,6 +3086,108 @@
       ]
     },
     {
+      "id": "cineClink",
+      "about": "Cinemática de la salida (T-057): una maceta de barro (o la regadera) cae en la carretilla",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.45,
+        "maxVoices": 2,
+        "minGapMs": 120,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/cineClink",
+          "source": "Kenney Impact Sounds: `impactPlate_light_001.ogg`",
+          "seconds": 0.655
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/cineClink/1",
+          "source": "Kenney Impact Sounds: `impactPlate_light_003.ogg`",
+          "seconds": 0.528,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/cineClink/2",
+          "source": "Kenney Impact Sounds: `impactGlass_light_000.ogg`",
+          "seconds": 0.204,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "cineDoorOpen",
+      "about": "Cinemática de la salida (T-057): Boxer abre la puerta de madera del refugio y entra la luz",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.7,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/cineDoorOpen",
+          "source": "Kenney RPG Audio: `doorOpen_1.ogg`",
+          "seconds": 0.919
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/cineDoorOpen/1",
+          "source": "Kenney RPG Audio: `doorOpen_2.ogg`",
+          "seconds": 1.413,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/cineDoorOpen/2",
+          "source": "Kenney RPG Audio: `creak1.ogg`",
+          "seconds": 0.578,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "cineStamp",
+      "about": "Cinemática de la salida (T-057): el rótulo «Segunda parte: el viaje» se planta en la página",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/cineStamp",
+          "source": "Kenney RPG Audio: `bookPlace1.ogg`",
+          "seconds": 0.272
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/cineStamp/1",
+          "source": "Kenney RPG Audio: `bookPlace2.ogg`",
+          "seconds": 0.275,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/cineStamp/2",
+          "source": "Kenney Impact Sounds: `impactPunch_medium_000.ogg`",
+          "seconds": 0.284,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "button",
       "about": "Botón de un menú",
       "spec": {

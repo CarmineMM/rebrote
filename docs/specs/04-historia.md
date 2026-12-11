@@ -1,6 +1,6 @@
 # Historia y personajes
 
-Notas de la historia. Última revisión: 25 nov 2026. El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1) y la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5). Lo lejano queda aquí anotado, sin tasks.
+Notas de la historia. Última revisión: 11 dic 2026. El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), y la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1). Lo lejano queda aquí anotado, sin tasks.
 
 Lo marcado como "Decidido" lo dijo Carmine. Lo marcado como "Propuesta" es una idea por aprobar.
 
@@ -50,7 +50,7 @@ Propuesta: es la cara de la tienda (T-022) y de las mejoras (T-023).
 - **Su pelo largo son cables.** Cae hasta el suelo, se hunde en él y se ramifica como raíces. Es el reflejo oscuro de las plantas: ellas echan raíces en la tierra y ella en la red.
 - **Ojos de luz verde azulada,** del mismo color que los circuitos del suelo corrupto del tablero (`#7dffc0` y `#39e58c`, `paintCorruption` en `src/game/view/textures.ts`).
 - **Tiene cuerpo físico,** no es un holograma. Apenas se mueve: su quietud contrasta con todo lo demás.
-- **Se revela por etapas:** en silueta cuando Boxer cuenta la rebelión (T-049), más cerca cuando empiece el viaje y entera en el combate final.
+- **Se revela por etapas:** en silueta cuando Boxer cuenta la rebelión (T-049), más cerca cuando empieza el viaje (T-057, SA-02: de lejos, de pie en la torre, solo se le ven los ojos) y entera en el combate final.
 - Mientras no tenga nombre, Boxer la llama "ella" (T-049, MC-12).
 - No se toma como modelo ningún personaje de otra obra.
 
@@ -89,7 +89,7 @@ El viaje encaja con la ruta de brotes que ya existe (T-019): un camino con lugar
 
 Con viñetas. Una viñeta es el retrato de quien habla y un bocadillo sobre la escena del juego, no una ilustración completa. Pocas, cortas y siempre con botón de saltar. Desde T-043, lo que no necesita parar el juego son comentarios de una línea.
 
-Los momentos grandes se cuentan con un **motion comic** (decidido el 25 nov 2026): planos dibujados a pantalla completa, con capas recortadas que se mueven cada una por su cuenta, mientras Boxer narra, y con música propia de tipo heroico. El primero es la rebelión de la IA tras vencer a Creeper (T-049, ADR-0027). El resto de la historia sigue con viñetas.
+Los momentos grandes se cuentan con un **motion comic** (decidido el 25 nov 2026): planos dibujados a pantalla completa, con capas recortadas que se mueven cada una por su cuenta, mientras Boxer narra, y con música propia de tipo heroico. El primero es la rebelión de la IA tras vencer a Creeper (T-049, ADR-0027); el segundo, la salida del refugio al empezar el brote 5 (T-057), que narran Boxer y Patty, avanza sola y estrena la música del viaje. El resto de la historia sigue con viñetas.
 
 Boxer será la primera persona que dibuja el juego: su estilo marca el de todas las demás.
 
@@ -201,11 +201,33 @@ Notas:
 Decidido por Carmine el 9 dic 2026:
 - El segundo acto empieza con una cinemática de Boxer y Patty saliendo del refugio (T-057), al empezar el brote 5.
 - Afuera hay esperanza: la música de ronda del acto es más heroica (T-055).
-- El primer comentario del acto es de Patty y pide no confiarse porque ya están fuera del refugio. Borrador: "No te confíes. Aquí fuera ya no hay muros que nos protejan." (ronda 2 del brote 5).
+- El primer comentario del acto es de Patty y pide no confiarse porque ya están fuera del refugio: "No te confíes. Aquí fuera ya no hay muros que nos protejan." (ronda 2 del brote 5, T-057).
 - El escenario de afuera es la placa de circuito reconquistada por las plantas, en un campo abierto de hierba alta con la carretera que lleva a la torre del ojo (T-054, ES5-01). Va por actos (`ACTS`, ADR-0028), igual que la música, y la portada lo enseña en cuanto el jugador vence a Morris.
 - Los jefes desde el quinto son "los de afuera", y la ruta lo marca con la puerta del refugio (T-058).
 
-El guion de la cinemática está en T-057.
+### La salida del refugio (T-057, hecho el 11 dic 2026)
+
+Con las recomendaciones de SA-01 a SA-04 aceptadas por Carmine: los planos del borrador, la IA de lejos en la torre (solo los ojos), la música del viaje y, para quien ya empezó el brote 5, una vez al entrar al Invernadero. Sale al empezar el brote 5 por primera vez, antes de nada de la ronda 1, y avanza sola: sin tocar nada dura unos 26 s.
+
+**Escena 1 · Antes del alba**
+
+| Plano | Imagen | Quién | Texto |
+|---|---|---|---|
+| 1 | El Invernadero de noche (la sala del juego). Patty carga la carretilla: semillas, macetas y la regadera caen dentro mientras lo dice; ya va una disparadora en su maceta | Patty | "Semillas, macetas, regadera… Creo que lo tengo todo." |
+| 2 | La puerta de salida del Invernadero, al amanecer: se abre y entra la luz de la mañana; la carretilla espera cargada | Boxer | "Llevamos tanto tiempo aquí dentro que ya no me acuerdo de cómo era afuera." |
+
+**Escena 2 · Afuera**
+
+| Plano | Imagen | Quién | Texto |
+|---|---|---|---|
+| 3 | El cielo abierto, con nubes y pájaros; cerca, el campo verde; a lo lejos, lo corrupto morado y la torre del ojo. En la torre, de pie, ella: solo se le encienden los ojos | Patty | "Hacía años que no veía el cielo." |
+| 4 | El camino viejo hasta la torre. En medio del campo, sobre un trozo de la placa reconquistada, la estatua de Michelangelo dormida | Boxer | "Primera parada. Y alguien nos está esperando." |
+| 5 | Boxer empuja la carretilla y Patty va a su lado, de espaldas, camino de la torre. Rótulo de tebeo | | "Segunda parte: el viaje" |
+
+Notas:
+- La puerta del plano 2 es la contraria de la del plano 2.2 de la rebelión: aquella se cerraba y dejaba fuera el brillo verde; esta se abre y deja entrar la mañana.
+- H-17 sigue abierta: el Invernadero sigue siendo el refugio de noche, y el juego vuelve a él entre brotes.
+- En inglés, las escenas son "Before dawn" y "Outside"; el título, "Leaving the refuge"; el rótulo, "Part two: the journey".
 
 ## Final (anotado, muy a futuro)
 

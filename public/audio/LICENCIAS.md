@@ -106,6 +106,9 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `cinePrint` | Kenney Sci-Fi Sounds: `computerNoise_001.ogg` (recortado 0-2400 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `cinePowerDown` | Kenney Digital Audio: `phaserDown2.ogg` + Kenney Sci-Fi Sounds: `lowFrequency_explosion_000.ogg` (recortado 0-900 ms, -14 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `cineDoor` | Kenney RPG Audio: `doorClose_2.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
+| `cineClink` | Kenney Impact Sounds: `impactPlate_light_001.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
+| `cineDoorOpen` | Kenney RPG Audio: `doorOpen_1.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
+| `cineStamp` | Kenney RPG Audio: `bookPlace1.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `button` | Kenney Interface Sounds: `select_001.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `purchase` | Kenney RPG Audio: `handleCoins.ogg` (recortado 0-520 ms, -2 dB) + Kenney Interface Sounds: `confirmation_002.ogg` (+160 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `powerUpgrade` | Kenney Interface Sounds: `maximize_008.ogg` + Kenney RPG Audio: `handleCoins2.ogg` (-8 dB) | CC0 1.0 (Kenney, www.kenney.nl) |

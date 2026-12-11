@@ -26,21 +26,22 @@ export interface BustFrames {
 }
 
 /**
- * Las imagenes que no se pintan aqui. Creeper, el gusano y la disparadora son entidades del juego: los recorta la escena
- * de Phaser con sus texturas (`cinematicCutouts`, regla 3 de `CLAUDE.md`). Las versiones en verde son las mismas tenidas
- * de fosforo, para las pantallas. Los bustos de Boxer y Patty son sus retratos de siempre (`CAST`). Mientras no lleguen,
- * la capa que los usa no los pinta.
+ * Las imagenes que no se pintan aqui. Creeper, el gusano, la disparadora y la estatua dormida de Michelangelo (T-057) son
+ * entidades del juego: los recorta la escena de Phaser con sus texturas (`cinematicCutouts`, regla 3 de `CLAUDE.md`). Las
+ * versiones en verde son las mismas tenidas de fosforo, para las pantallas. Los bustos de Boxer y Patty son sus retratos
+ * de siempre (`CAST`). Mientras no lleguen, la capa que los usa no los pinta.
  */
 export interface CinematicImages {
   readonly creeper: CanvasImageSource | null;
   readonly worm: CanvasImageSource | null;
   readonly shooter: CanvasImageSource | null;
+  readonly statue: CanvasImageSource | null;
   readonly creeperGreen: CanvasImageSource | null;
   readonly wormGreen: CanvasImageSource | null;
   readonly busts: Readonly<Partial<Record<CharacterId, BustFrames>>>;
 }
 
-export const NO_IMAGES: CinematicImages = { creeper: null, worm: null, shooter: null, creeperGreen: null, wormGreen: null, busts: {} };
+export const NO_IMAGES: CinematicImages = { creeper: null, worm: null, shooter: null, statue: null, creeperGreen: null, wormGreen: null, busts: {} };
 
 /** Lado de los recortes de la escena, en unidades de pintor (como la foto de la ficha: 200 x 200, el sujeto dentro). */
 export const CUTOUT_SIZE = 200;

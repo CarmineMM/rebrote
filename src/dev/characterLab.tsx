@@ -6,7 +6,7 @@ import { CAST, CAST_CHOSEN } from '../game/view/characters/cast';
 import { type CharacterDesign, type CharacterId, EXPRESSIONS, type Expression } from '../game/view/characters/design';
 import { portraitUrl } from '../game/view/characters/portraitImage';
 import { LANGUAGES, getLanguage, setLanguage, type Language } from '../i18n';
-import { STORY_ORDER, STORY_PROMPTS, storySteps, type StoryId } from '../ui/story/stories';
+import { STORY_ORDER, STORY_PROMPTS, isSpoken, storySteps, type StoryId } from '../ui/story/stories';
 import { StoryOverlay } from '../ui/story/StoryOverlay';
 import { useLanguage } from '../ui/useText';
 import '../styles.css';
@@ -72,7 +72,8 @@ function Proposals({ talking }: { talking: boolean }) {
 
 /** Una viñeta de verdad en un marco del tamano de una pantalla: avanza al tocarla y vuelve a empezar al acabar. */
 function VignetteFrame({ width, height, scale, story, cast, restart }: { width: number; height: number; scale: number; story: StoryId; cast: Record<CharacterId, CharacterDesign>; restart: number }) {
-  const steps = storySteps(story, STORY_PROMPTS);
+  // Un rotulo de una cinematica (T-057) no es una viñeta: no sale aqui.
+  const steps = storySteps(story, STORY_PROMPTS).filter(isSpoken);
   const [index, setIndex] = useState(0);
   const [round, setRound] = useState(0);
   /** El nombre que se escribe en la viñeta que lo pregunta (T-033): las siguientes lo usan. */

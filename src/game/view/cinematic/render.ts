@@ -1,6 +1,6 @@
 import type { ArtEnv, CinematicArt, CinematicLook } from './art';
 import { clamp, lerp } from './geometry';
-import { CINEMATIC_ART } from './rebellion';
+import { CINEMATIC_ART } from './cinematics';
 import { type Cinematic, type LayerSpec, STAGE, type Transition, cameraAt, ease, parallax, poseAt } from './shots';
 
 /**

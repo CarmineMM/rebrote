@@ -61,6 +61,28 @@ describe('comentarios de la historia (T-043)', () => {
   });
 });
 
+describe('el primer comentario del viaje (T-057)', () => {
+  it('Patty, preocupada, en la preparacion de la ronda 2 del brote 5: en la 1 esta la cinematica de la salida', () => {
+    expect(REMARKS.michelangelo).toEqual([{ id: 'noWalls', round: 1, speaker: 'patty', expression: 'hurried' }]);
+    expect(remarkAt(at(1, 'prep', 'michelangelo'), [])?.id).toBe('noWalls');
+    expect(remarkAt(at(0, 'prep', 'michelangelo'), [])).toBeNull();
+    expect(STORY_AT_ROUND.michelangelo?.[0]).toBe('leaving');
+  });
+
+  it('solo la primera vez y sin parar el juego, como los del brote 4', () => {
+    const remark = remarkAt(at(1, 'prep', 'michelangelo'), []);
+    if (!remark) throw new Error('falta el comentario de Patty');
+    expect(remarkAt(at(1, 'prep', 'michelangelo'), [remarkKey('michelangelo', remark)])).toBeNull();
+    expect(remarkAt(at(1, 'attack', 'michelangelo'), [])).toBeNull();
+  });
+
+  it('dice lo del guion en los dos idiomas', () => {
+    const remark = (REMARKS.michelangelo ?? [])[0];
+    expect(remarkText(text('es'), 'michelangelo', remark, null)).toBe('No te confíes. Aquí fuera ya no hay muros que nos protejan.');
+    expect(remarkText(text('en'), 'michelangelo', remark, null)).toBe('Stay sharp. Out here, there are no walls to protect us.');
+  });
+});
+
 describe('los textos de los comentarios (T-043)', () => {
   it.each(LANGUAGES)('%s: cada uno tiene su texto, corto', (language) => {
     const t = text(language);

@@ -8,12 +8,12 @@ import { NameField } from '../NameField';
 import { NO_AUTO_FULLSCREEN } from '../useFullscreen';
 import { useText } from '../useText';
 import { FACE, PortraitFrames, SPEAKING, reducedMotion, toneStyle } from './Portrait';
-import { stepText, type StoryId, type StoryStep } from './stories';
+import { stepText, type SpokenStep, type StoryId } from './stories';
 import { glyphs, typedLength } from './typewriter';
 
 interface StoryOverlayProps {
   story: StoryId;
-  step: StoryStep;
+  step: SpokenStep;
   index: number;
   count: number;
   /** Nombre del jugador (T-033) o null: trato neutro. */

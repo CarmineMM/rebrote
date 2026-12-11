@@ -24,7 +24,8 @@ export interface Remark {
 
 /**
  * El guion de los comentarios de cada brote (`docs/specs/04-historia.md`). El brote 4, el giro: Boxer ve como juega el
- * jugador y propone salir; Patty duda un poco y se va convenciendo (T-043).
+ * jugador y propone salir; Patty duda un poco y se va convenciendo (T-043). El brote 5, el primero del viaje: Patty avisa
+ * de que afuera no hay que confiarse (T-057), en la ronda 2 porque la 1 la abre la cinematica de la salida.
  */
 export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> = {
   morris: [
@@ -35,6 +36,7 @@ export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> =
     { id: 'promise', round: 7, speaker: 'patty', expression: 'happy' },
     { id: 'lastOne', round: 8, speaker: 'boxer', expression: 'normal' },
   ],
+  michelangelo: [{ id: 'noWalls', round: 1, speaker: 'patty', expression: 'hurried' }],
 };
 
 /** Como se apunta en lo visto del jugador (`Progress.story`, junto a las viñetas): `remark:<brote>:<frase>`. */

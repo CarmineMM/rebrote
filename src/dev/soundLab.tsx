@@ -35,6 +35,7 @@ interface CatalogSound {
 
 /** Los grupos de la pagina, con lo ultimo arriba. Un efecto que no este en ninguno sale en "Otros" (`groups`). */
 const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
+  { title: 'Cinemática de la salida (T-057)', ids: ['cineClink', 'cineDoorOpen', 'cineStamp'] },
   { title: 'Michelangelo (T-056)', ids: ['michelangeloTalk', 'statueMark', 'statueLand', 'statueRefill', 'statueWake', 'michelangeloDefeated'] },
   { title: 'Retirada de Morris (T-051)', ids: ['morrisFlee', 'morrisBurrow', 'morrisSurface', 'morrisHeal'] },
   { title: 'Cinemática de la rebelión (T-049)', ids: ['cinePage', 'cineGlitch', 'cineCharge', 'cinePrint', 'cinePowerDown', 'cineDoor'] },

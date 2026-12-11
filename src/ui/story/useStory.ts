@@ -15,6 +15,11 @@ interface UseStoryOptions {
   /** Se esta en el Invernadero, con estos brotes vencidos, o null. */
   greenhouse: readonly string[] | null;
   /**
+   * El brote de la partida guardada, o null: quien ya empezo el brote 5 sin ver la salida del refugio la ve al entrar al
+   * Invernadero (T-057, SA-04).
+   */
+  playing: OutbreakId | null;
+  /**
    * Una secuencia vista quedo apuntada (acabada o saltada, no al volver a verla): quien guarda el progreso lo vuelve a
    * leer, y si es la que pregunta el nombre, comprueba que el jugador ya tiene uno (T-033).
    */
@@ -35,7 +40,7 @@ interface Queued {
  * al acabarla o al saltarla, y se apunta en el progreso permanente del jugador: no vuelve a salir sola, tampoco tras
  * recargar. Las vistas se pueden volver a ver desde el Invernadero (`replay`) sin apuntarlas otra vez.
  */
-export function useStory({ player, onBoard, round, wonOutbreak, greenhouse, onSeen }: UseStoryOptions) {
+export function useStory({ player, onBoard, round, wonOutbreak, greenhouse, playing, onSeen }: UseStoryOptions) {
   const [queue, setQueue] = useState<readonly Queued[]>([]);
   const [stepIndex, setStepIndex] = useState(0);
   const nextKey = useRef(1);
@@ -81,11 +86,11 @@ export function useStory({ player, onBoard, round, wonOutbreak, greenhouse, onSe
   const defeatedKey = greenhouse?.join(',') ?? '';
   useEffect(() => {
     if (!inGreenhouse) return;
-    const moment = `greenhouse:${player}:${defeatedKey}`;
+    const moment = `greenhouse:${player}:${defeatedKey}:${playing ?? ''}`;
     if (moment === lastMoment.current) return;
     lastMoment.current = moment;
-    enqueue(storiesAt({ kind: 'greenhouse', defeated: defeatedKey ? defeatedKey.split(',') : [] }, seen()));
-  }, [inGreenhouse, defeatedKey, player, enqueue]);
+    enqueue(storiesAt({ kind: 'greenhouse', defeated: defeatedKey ? defeatedKey.split(',') : [], playing }, seen()));
+  }, [inGreenhouse, defeatedKey, playing, player, enqueue]);
 
   // Al salir de la partida o del Invernadero, lo que no salio se queda sin ver: volvera a tocar la proxima vez.
   useEffect(() => {

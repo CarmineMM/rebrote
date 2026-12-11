@@ -894,20 +894,28 @@ export const BUSTS = { patty: { x: 300, flip: false }, boxer: { x: 1300, flip: f
 const BUST = { w: 320, h: 360 } as const;
 const BLINK = { everyMs: 3400, ms: 150 } as const;
 
+/**
+ * Un busto de siempre (`CAST`), recortado y parpadeando cada poco: centrado en `x`, apoyado en `bottom` y a `scale` de su
+ * retrato. Lo usan tambien los planos de la salida del refugio (T-057). Mientras no llegue su retrato, nada.
+ */
+export function paintBust(ctx: Ctx, t: number, env: ArtEnv, character: 'patty' | 'boxer', x: number, bottom: number, scale: number, flip = false): void {
+  const frames = env.images.busts[character];
+  if (!frames) return;
+  const offset = character === 'boxer' ? 1700 : 0;
+  const blink = !env.look.still && (t + offset) % BLINK.everyMs > BLINK.everyMs - BLINK.ms;
+  const w = BUST.w * scale;
+  const h = BUST.h * scale;
+  ctx.save();
+  ctx.translate(x, bottom - h / 2);
+  if (flip) ctx.scale(-1, 1);
+  ctx.drawImage(blink ? frames.blink : frames.open, -w / 2, -h / 2, w, h);
+  ctx.restore();
+}
+
 function drawBust(character: 'patty' | 'boxer') {
   return (ctx: Ctx, t: number, env: ArtEnv) => {
-    const frames = env.images.busts[character];
-    if (!frames) return;
     const spot = BUSTS[character];
-    const offset = character === 'boxer' ? 1700 : 0;
-    const blink = !env.look.still && (t + offset) % BLINK.everyMs > BLINK.everyMs - BLINK.ms;
-    const w = BUST.w * BUSTS.scale;
-    const h = BUST.h * BUSTS.scale;
-    ctx.save();
-    ctx.translate(spot.x, BUSTS.bottom - h / 2);
-    if (spot.flip) ctx.scale(-1, 1);
-    ctx.drawImage(blink ? frames.blink : frames.open, -w / 2, -h / 2, w, h);
-    ctx.restore();
+    paintBust(ctx, t, env, character, spot.x, BUSTS.bottom, BUSTS.scale, spot.flip);
   };
 }
 

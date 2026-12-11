@@ -610,11 +610,12 @@ export const es = {
     hint: 'Toca para seguir',
     stepOf: (step: number, count: number) => `Viñeta ${step} de ${count}`,
     /**
-     * Cinematica de la rebelion (T-049): el titulo de cada escena, que sale arriba al entrar en ella como el rotulo de un
-     * tebeo, y los puntos de los planos (lectores de pantalla).
+     * Cinematicas (T-049): el titulo de cada escena, que sale arriba al entrar en ella como el rotulo de un tebeo, y los
+     * puntos de los planos (lectores de pantalla). Las de la rebelion, "Ella" y "El refugio"; las de la salida del refugio
+     * (T-057), "Antes del alba" y "Afuera".
      */
     cinematic: {
-      scenes: { her: 'Ella', refuge: 'El refugio' },
+      scenes: { her: 'Ella', refuge: 'El refugio', dawn: 'Antes del alba', outside: 'Afuera' },
       shotOf: (shot: number, count: number) => `Plano ${shot} de ${count}`,
       /**
        * Lo que se lee en las pantallas de 1971 (plano 1.1). Es una cita: el mensaje de verdad de Creeper y la red de
@@ -640,6 +641,8 @@ export const es = {
       morrisOpening: 'Más que nunca',
       morrisDebate: '¿Y si salimos?',
       morrisDown: 'Un largo viaje',
+      // T-057: la cinematica que abre el segundo acto, al empezar el brote 5.
+      leaving: 'Saliendo del refugio',
     },
     /** Titulo de lo que cuenta Boxer de cada jefe (T-032), para volver a verlo. */
     loreTitle: (boss: string) => `El ${boss} de verdad`,
@@ -715,6 +718,17 @@ export const es = {
         convinced: 'Está bien. Me habéis convencido los dos.',
         journey: 'Nos espera un largo viaje.',
       },
+      /**
+       * La cinematica de la salida del refugio (T-057): un texto por plano, de Patty y de Boxer, y el rotulo del ultimo,
+       * que no dice nadie. Caben en dos lineas a 568 × 320.
+       */
+      leaving: {
+        packing: 'Semillas, macetas, regadera… Creo que lo tengo todo.',
+        door: 'Llevamos tanto tiempo aquí dentro que ya no me acuerdo de cómo era afuera.',
+        sky: 'Hacía años que no veía el cielo.',
+        road: 'Primera parada. Y alguien nos está esperando.',
+        title: 'Segunda parte: el viaje',
+      },
     },
     /**
      * Comentarios de una línea (T-043): un personaje en la preparación de una ronda, sin parar el juego, en un bocadillo
@@ -729,6 +743,10 @@ export const es = {
         maybe: 'Vale. Puede que tengas algo de razón.',
         promise: 'Si paramos a este, hablamos. Te lo prometo.',
         lastOne: 'Que sea el último que nos pilla esperando.',
+      },
+      // T-057: el primero del viaje, en la ronda 2 del brote 5 (en la 1 esta la cinematica).
+      michelangelo: {
+        noWalls: 'No te confíes. Aquí fuera ya no hay muros que nos protejan.',
       },
     },
     /** Para cerrar un comentario antes de tiempo (lectores de pantalla). */

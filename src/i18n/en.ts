@@ -488,7 +488,7 @@ export const en: Dictionary = {
     hint: 'Tap to continue',
     stepOf: (step, count) => `Scene ${step} of ${count}`,
     cinematic: {
-      scenes: { her: 'Her', refuge: 'The refuge' },
+      scenes: { her: 'Her', refuge: 'The refuge', dawn: 'Before dawn', outside: 'Outside' },
       shotOf: (shot, count) => `Shot ${shot} of ${count}`,
       screen: {
         creeper: ["I'M THE CREEPER :", 'CATCH ME IF YOU CAN!'],
@@ -507,6 +507,7 @@ export const en: Dictionary = {
       morrisOpening: 'More than ever',
       morrisDebate: 'What if we go?',
       morrisDown: 'A long journey',
+      leaving: 'Leaving the refuge',
     },
     loreTitle: (boss) => `The real ${boss}`,
     lore: {
@@ -566,6 +567,13 @@ export const en: Dictionary = {
         convinced: "All right. You've both convinced me.",
         journey: 'We have a long journey ahead.',
       },
+      leaving: {
+        packing: "Seeds, pots, watering can… I think I've got everything.",
+        door: "We've been in here so long, I can't remember what it's like outside.",
+        sky: "I haven't seen the sky in years.",
+        road: "First stop. And someone's waiting for us.",
+        title: 'Part two: the journey',
+      },
     },
     remarks: {
       morris: {
@@ -575,6 +583,9 @@ export const en: Dictionary = {
         maybe: "Okay. Maybe you've got a point.",
         promise: "If we stop this one, we'll talk. I promise.",
         lastOne: "Let's make this the last one that catches us waiting.",
+      },
+      michelangelo: {
+        noWalls: 'Stay sharp. Out here, there are no walls to protect us.',
       },
     },
     closeRemark: 'Close the comment',
