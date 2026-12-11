@@ -237,6 +237,13 @@ export const es = {
     restart: 'Empezar de cero',
     hint: 'Toca un lugar del camino para verlo.',
     keys: '← → para moverte por el camino · Esc para volver',
+    /** Rotulo de cada tramo de la ruta (T-058, RS-02): los actos de la historia (`ACTS`). Nunca "mundo". */
+    acts: { defense: 'El refugio', journey: 'El viaje' },
+    /** Cartel de la puerta que lleva a cada tramo (T-058): la del refugio, entre el brote 4 y el 5. */
+    gates: { journey: 'Saliendo del refugio' },
+    /** La puerta, cerrada: se abre al vencer al ultimo jefe de dentro (RS-03). */
+    gateClosed: (boss: string) => `Puerta cerrada: se abre al vencer a ${boss}`,
+    gateOpen: 'Puerta abierta',
   },
 
   /** Lo que dice Creeper en la portada al hacerle clic (o cada tanto). */

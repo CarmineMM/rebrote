@@ -66,7 +66,7 @@ Desde el brote 5 el jugador está fuera del refugio (decidido el 9 dic 2026). El
 
 | Brote | Jefe | Estado | Qué aporta |
 |---|---|---|---|
-| 5 | Michelangelo, el Paciente | Con su jefe desde T-056 (0.18.0): 600 monedas, 5 rondas con las tropas de los virus de arranque desde el nivel 4; el tope de nivel sigue en 5. El escenario (T-054) y la música (T-055) ya están; faltan la cinemática (T-057) y la ruta (T-058) (`08-brote-5-michelangelo.md`) | Una estatua que aparece en la ronda 1, duerme, lo resiste todo y, en cada cambio de ronda, avanza una casilla y cambia de carril aplastando lo que encuentra. Despierta al final de la última ronda |
+| 5 | Michelangelo, el Paciente | Con su jefe desde T-056 (0.18.0): 600 monedas, 5 rondas con las tropas de los virus de arranque desde el nivel 4; el tope de nivel sigue en 5. El escenario (T-054), la música (T-055), la cinemática (T-057) y su tramo en la ruta (T-058) ya están (`08-brote-5-michelangelo.md`) | Una estatua que aparece en la ronda 1, duerme, lo resiste todo y, en cada cambio de ronda, avanza una casilla y cambia de carril aplastando lo que encuentra. Despierta al final de la última ronda |
 
 ## Lo desbloqueado vale hacia atrás (norma, decidida el 22 nov 2026)
 

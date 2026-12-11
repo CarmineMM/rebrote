@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ROUTE_LOOK, layoutRoute, routeSegment, type RouteLayout } from './routeLayout';
+import { ROUTE_LOOK, fenceX, layoutRoute, routeSegment, stretchAt, type RouteLayout } from './routeLayout';
 
 /** Mapas de la ruta tal como quedan en pantalla: escritorio, movil en horizontal y el movil mas pequeno. */
 const DESKTOP = { width: 1040, height: 330 };
@@ -7,12 +7,13 @@ const PHONE = { width: 760, height: 190 };
 const SMALL = { width: 520, height: 150 };
 
 function expectInside(layout: RouteLayout) {
-  // Encima de cada lugar (menos el destino final, que nunca toca) cabe la flecha del que toca.
-  for (const p of layout.points.slice(0, -1)) expect(p.y - p.size * (0.5 + ROUTE_LOOK.headroom)).toBeGreaterThanOrEqual(0);
+  // Encima de cada lugar (menos el destino final, que nunca toca) cabe la flecha del que toca, bajo la franja de los
+  // rotulos de los tramos (T-058).
+  for (const p of layout.points.slice(0, -1)) expect(p.y - p.size * (0.5 + ROUTE_LOOK.headroom)).toBeGreaterThanOrEqual(ROUTE_LOOK.banner);
   for (const p of layout.points) {
     expect(p.x - p.size / 2).toBeGreaterThanOrEqual(0);
     expect(p.x + p.size / 2).toBeLessThanOrEqual(layout.width);
-    expect(p.y - p.size / 2).toBeGreaterThanOrEqual(0);
+    expect(p.y - p.size / 2).toBeGreaterThanOrEqual(ROUTE_LOOK.banner);
     // El nombre de debajo cabe.
     expect(p.y + p.size / 2 + ROUTE_LOOK.caption).toBeLessThanOrEqual(layout.height + 0.001);
   }
@@ -77,6 +78,56 @@ describe('colocar los lugares de la ruta (T-019)', () => {
         expect(p.size).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('la puerta entre tramos (T-058)', () => {
+  it('sin tramos no hay puerta y los lugares van como siempre', () => {
+    expect(layoutRoute(7, PHONE).gates).toEqual([]);
+    expect(layoutRoute(7, PHONE, []).points).toEqual(layoutRoute(7, PHONE).points);
+  });
+
+  it('va a mitad de camino entre sus dos lugares, con mas sitio que los demas huecos', () => {
+    for (const box of [DESKTOP, PHONE, SMALL]) {
+      const layout = layoutRoute(7, box, [4]);
+      const { points, gates } = layout;
+      expect(gates).toHaveLength(1);
+      const [gate] = gates;
+      expect(gate.x).toBeCloseTo((points[3].x + points[4].x) / 2);
+      expect(gate.y).toBeCloseTo((points[3].y + points[4].y) / 2);
+      const gaps = points.slice(1).map((p, i) => p.x - points[i].x);
+      expect(gaps[3]).toBeCloseTo(gaps[0] + gate.size * ROUTE_LOOK.gate);
+      // Entre la puerta y cada lugar de al lado queda sitio para ella y su cartel.
+      expect(gate.x - points[3].x - points[3].size / 2).toBeGreaterThanOrEqual(gate.size * 0.6);
+      expect(points[4].x - points[4].size / 2 - gate.x).toBeGreaterThanOrEqual(gate.size * 0.6);
+      expectInside(layout);
+    }
+  });
+
+  it('con pocos lugares (un jugador nuevo: Creeper, Elk Cloner y el destino final) cabe sin desplazar el mapa', () => {
+    const layout = layoutRoute(3, DESKTOP, [2]);
+    expect(layout.scrolls).toBe(false);
+    expect(layout.points[0].x).toBeCloseTo(layout.width - layout.points[2].x);
+  });
+
+  it('la valla cruza la puerta y deja cada lugar en su tramo, tambien con su nombre y su flecha', () => {
+    for (const box of [DESKTOP, PHONE, SMALL]) {
+      const { points, gates } = layoutRoute(7, box, [4]);
+      const [gate] = gates;
+      expect(fenceX(gate, gate.y)).toBeCloseTo(gate.x);
+      // Hacia el fondo (arriba) se aleja a la derecha.
+      expect(fenceX(gate, gate.y - 50)).toBeGreaterThan(gate.x);
+      points.forEach((p, i) => {
+        const side = i < 4 ? 0 : 1;
+        for (const [dx, dy] of [[-0.5, 0], [0.5, 0], [0, -0.5 - ROUTE_LOOK.headroom], [0, 0.5]]) {
+          expect(stretchAt(gates, p.x + dx * p.size, p.y + dy * p.size), `${i} en ${box.width}`).toBe(side);
+        }
+      });
+    }
+  });
+
+  it('una puerta fuera de la ruta (antes del primero o tras el ultimo) no cuenta', () => {
+    expect(layoutRoute(3, PHONE, [0, 3, 9]).gates).toEqual([]);
   });
 });
 

@@ -4,14 +4,15 @@ import { outbreakIndex, type OutbreakId } from './outbreaks';
 /**
  * Actos de la historia (T-054, ES5-02; `04-historia.md`): tramos seguidos de brotes que comparten escenario y musica. Es el
  * unico sitio que dice que brotes son de cada acto: lo usan la musica (`MUSIC_STAGES`), el escenario (`SCENERY_OF_ACT` en
- * `src/game/view/scenery.ts`) y la portada.
+ * `src/game/view/scenery.ts`), la portada y los tramos de la ruta de brotes (`routeStretches`, T-058).
  *
  * - La defensa: los cuatro primeros brotes (Creeper, Elk Cloner, Brain y Morris) defienden el jardin del refugio.
  * - El viaje: desde el brote 5 (Michelangelo), afuera, camino de la IA.
  *
  * Cada acto empieza en un brote (`from`) y llega hasta el siguiente acto. El ultimo no tiene fin: un brote nuevo que se
  * anada al final de `OUTBREAKS` es del ultimo acto sin tocar nada mas. Un acto nuevo es una entrada mas aqui (con su
- * nombre en `ActId`); entonces no compila hasta que tenga su musica y su escenario.
+ * nombre en `ActId`); entonces no compila hasta que tenga su musica, su escenario y su tramo de la ruta (`ACT_LOOK`, su
+ * rotulo y el cartel de su puerta).
  */
 export type ActId = 'defense' | 'journey';
 

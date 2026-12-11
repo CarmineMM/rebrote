@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { currentOutbreak, isGreenhouseOpen, isPlayable, lastOutbreak, outbreakStanding, ownedSoFar, reachedEnd, readyOutbreaks, routeStops, type RouteStop } from './route';
+import type { Act } from './acts';
+import { currentOutbreak, isGreenhouseOpen, isPlayable, lastOutbreak, outbreakStanding, ownedSoFar, reachedEnd, readyOutbreaks, routeStops, routeStretches, stopAct, type RouteStop } from './route';
 import type { OutbreakId } from './outbreaks';
 
 /**
@@ -165,3 +166,40 @@ describe('el ultimo brote del juego: el final de la beta (T-044)', () => {
   });
 });
 
+
+describe('tramos de la ruta: el refugio, la puerta y el viaje (T-058)', () => {
+  // Como el juego, en corto: alpha y beta son la defensa del refugio; desde gamma, el viaje.
+  const ACTS_OF_TEST: readonly Act[] = [
+    { id: 'defense', from: ALPHA },
+    { id: 'journey', from: GAMMA },
+  ];
+  const stretches = (defeated: string[]) =>
+    routeStretches(routeStops(defeated), defeated, ACTS_OF_TEST).map(({ act, first, last, reached }) => `${act}:${first}-${last}${reached ? '' : ' cerrado'}`);
+
+  it('los brotes de dentro quedan en el tramo del refugio y el destino final, fuera', () => {
+    expect(stretches([])).toEqual(['defense:0-1', 'journey:2-2 cerrado']);
+    expect(stretches(['alpha'])).toEqual(['defense:0-1', 'journey:2-3 cerrado']);
+  });
+
+  it('la puerta se abre al vencer al ultimo jefe de dentro, aunque el siguiente aun no se haya jugado (RS-03)', () => {
+    expect(stretches(['alpha', 'beta'])).toEqual(['defense:0-1', 'journey:2-4']);
+    expect(stretches(['alpha', 'beta', 'gamma'])).toEqual(['defense:0-1', 'journey:2-4']);
+    // Vencer solo al de dentro tambien abre la puerta (se puede rejugar en desarrollo, ES5-03).
+    expect(stretches(['beta'])[1]).toBe('journey:2-4');
+  });
+
+  it('mientras el primer brote de afuera esta en preparacion, el lugar por llegar queda fuera de la valla', () => {
+    outbreaks.splice(2, 1, { id: 'gamma', boss: null, startingBalance: 250, rounds: [{ unlocks: [], groups: [] }] });
+    const stops = routeStops(['alpha', 'beta']);
+    expect(sketch(stops)).toEqual(['alpha:defeated', 'beta:defeated', 'soon:3', 'final']);
+    expect(stopAct(stops[2], ACTS_OF_TEST)).toBe('journey');
+    expect(stretches(['alpha', 'beta'])).toEqual(['defense:0-1', 'journey:2-3']);
+  });
+
+  it('el lugar por llegar de un brote que aun no existe y el destino final son del ultimo acto', () => {
+    expect(stopAct({ kind: 'soon', number: 9 }, ACTS_OF_TEST)).toBe('journey');
+    expect(stopAct({ kind: 'final' }, ACTS_OF_TEST)).toBe('journey');
+    // Con un solo acto, todo es un tramo y no hay puerta.
+    expect(routeStretches(routeStops(['alpha']), ['alpha'], [{ id: 'defense', from: ALPHA }])).toHaveLength(1);
+  });
+});

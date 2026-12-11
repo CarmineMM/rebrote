@@ -175,6 +175,10 @@ export const en: Dictionary = {
     restart: 'Start over',
     hint: 'Tap a place on the road to see it.',
     keys: '← → to move along the road · Esc to go back',
+    acts: { defense: 'The refuge', journey: 'The journey' },
+    gates: { journey: 'Leaving the refuge' },
+    gateClosed: (boss) => `Gate closed: opens when you beat ${boss}`,
+    gateOpen: 'Gate open',
   },
 
   cover: {
