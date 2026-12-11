@@ -1,12 +1,13 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import type { RouteArt } from '../game/EventBus';
 import { outbreakNumber, outbreaksBefore, roundCount, type OutbreakId } from '../game/core/outbreaks';
-import { isPlayable, reachedEnd, routeStops, type RouteStop } from '../game/core/route';
+import { isPlayable, reachedEnd, routeStops, routeStretches, type RouteStop } from '../game/core/route';
 import type { Progress } from '../game/progress';
 import type { SaveSummary } from '../game/save';
 import { SupportButtons, SupportStatus, useSupport } from './beta/SupportButtons';
 import { bossName, outbreakTitle } from './outbreakName';
 import { layoutRoute, routeSegment, type RouteBox, type RoutePoint } from './routeLayout';
+import { RouteActs, RouteGate, RouteGround } from './RouteScenery';
 import { NO_AUTO_FULLSCREEN } from './useFullscreen';
 import { useDragScroll } from './useDragScroll';
 import { useText } from './useText';
@@ -56,7 +57,8 @@ function useBoxSize(ref: RefObject<HTMLElement | null>): RouteBox {
  * Ruta de brotes (T-019): un camino de izquierda a derecha con un lugar por brote (R-03): los vencidos, superados, con
  * su jefe en color y un sello; el que toca, destacado y con la flecha encima; el siguiente, en sombra y con candado; y
  * el destino final, pequeno y a lo lejos. El suelo va sano hasta donde llego el jugador y corrupto despues, como el
- * jardin del tablero. Tocar un lugar vencido o el que toca ensena abajo su nombre, su jefe y el boton para jugarlo (o
+ * jardin del tablero. Los brotes van por tramos, uno por acto (T-058): el refugio, dentro de su valla, y el viaje,
+ * afuera, con la puerta del refugio entre los dos (`RouteScenery`). Tocar un lugar vencido o el que toca ensena abajo su nombre, su jefe y el boton para jugarlo (o
  * para reanudar la partida a medias que haya alli). Tocar el lugar por llegar ensena el aviso de beta y los botones para
  * apoyar el proyecto (T-044). Los jefes son recortes de la escena (`routeArt`): React no los pinta.
  * Teclado: Tab o las flechas recorren los lugares, Enter elige y Esc vuelve (de la confirmacion a la ficha, de ahi al
@@ -66,6 +68,7 @@ export function RouteMap({ progress, summary, art, onPlay, onResume, onClose }: 
   const t = useText();
   const titleId = useId();
   const stops = useMemo(() => routeStops(progress.defeated), [progress.defeated]);
+  const stretches = useMemo(() => routeStretches(stops, progress.defeated), [stops, progress.defeated]);
   const choices = stops.filter(isChoice);
   // Elegido al abrir: el que toca o, si no hay, el ultimo vencido (nunca el por llegar). La ruta siempre tiene al menos
   // uno (el primer brote).
@@ -78,7 +81,8 @@ export function RouteMap({ progress, summary, art, onPlay, onResume, onClose }: 
   const stopButtons = useRef(new Map<Choice, HTMLButtonElement>());
   const keepButton = useRef<HTMLButtonElement>(null);
   const box = useBoxSize(mapRef);
-  const layout = useMemo(() => layoutRoute(stops.length, box), [stops.length, box]);
+  // Una puerta antes del primer lugar de cada tramo, menos el primero.
+  const layout = useMemo(() => layoutRoute(stops.length, box, stretches.slice(1).map((stretch) => stretch.first)), [stops.length, box, stretches]);
   const chosen = choices.find((stop) => choiceOf(stop) === selected) ?? null;
   const measured = box.width > 0 && box.height > 0;
   // Con muchos lugares, el camino se mueve arrastrando con el raton o con la rueda (sin barra).
@@ -149,7 +153,8 @@ export function RouteMap({ progress, summary, art, onPlay, onResume, onClose }: 
         <div ref={mapRef} className={`route-map${layout.scrolls ? ' is-scrolling' : ''}`}>
           {measured && (
             <div className="route-track" style={{ width: layout.width, height: layout.height, '--healed': `${Math.round(healedX)}px`, '--caption-max': `${Math.round(captionMax)}px` } as CSSProperties}>
-              <RouteGround layout={layout} healedX={healedX} />
+              <RouteGround layout={layout} stretches={stretches} healedX={healedX} />
+              <RouteActs layout={layout} stretches={stretches} />
               <svg className="route-path" width={layout.width} height={layout.height} aria-hidden="true">
                 {layout.points.slice(1).map((point, i) => {
                   const to = stops[i + 1];
@@ -164,6 +169,9 @@ export function RouteMap({ progress, summary, art, onPlay, onResume, onClose }: 
                   );
                 })}
               </svg>
+              {layout.gates.map((gate, i) => (
+                <RouteGate key={stretches[i + 1].first} gate={gate} stretch={stretches[i + 1]} />
+              ))}
               <ol className="route-stops">
                 {stops.map((stop, i) => (
                   <StopView
@@ -204,71 +212,6 @@ export function RouteMap({ progress, summary, art, onPlay, onResume, onClose }: 
         <p className="pause-hint route-keys">{t.route.keys}</p>
       </section>
     </div>
-  );
-}
-
-/** Suelo del mapa: una loma ondulada, sana hasta `healedX` y corrupta despues, con matas de cesped y lucecitas neon. */
-function RouteGround({ layout, healedX }: { layout: ReturnType<typeof layoutRoute>; healedX: number }) {
-  const id = useId();
-  const { width, height, points } = layout;
-  const final = points.at(-1);
-  const horizon = final ? Math.min(height * 0.62, final.y + final.size * 0.32) : height * 0.4;
-  // Ondas del horizonte cada ~180 px.
-  const waves = Math.max(2, Math.round(width / 180));
-  let d = `M 0 ${horizon.toFixed(1)}`;
-  for (let i = 0; i < waves; i++) {
-    const x0 = (width * i) / waves;
-    const x1 = (width * (i + 1)) / waves;
-    const lift = i % 2 === 0 ? -9 : 7;
-    d += ` Q ${((x0 + x1) / 2).toFixed(1)} ${(horizon + lift).toFixed(1)}, ${x1.toFixed(1)} ${horizon.toFixed(1)}`;
-  }
-  d += ` V ${height} H 0 Z`;
-  const fade = 70;
-  const healed = Math.max(0, Math.min(width, healedX));
-  // Adornos repartidos sin azar: matas y flores en lo sano; lucecitas y pistas de circuito en lo corrupto, como el suelo
-  // del tablero.
-  const bits: Array<{ x: number; y: number; healed: boolean; k: number }> = [];
-  const depth = Math.max(1, height - horizon - 24);
-  for (let k = 0, x = 22; x < width - 10; k++, x += 34 + ((k * 37) % 29)) {
-    const y = horizon + 14 + ((k * 53 + 17) % depth);
-    bits.push({ x, y, healed: x < healed - fade / 2, k });
-  }
-  return (
-    <svg className="route-ground" width={width} height={height} aria-hidden="true">
-      <defs>
-        <linearGradient id={`${id}-soil`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
-          <stop offset={Math.max(0, (healed - fade) / width)} className="route-soil-healed" />
-          <stop offset={Math.min(1, (healed + fade) / width)} className="route-soil-corrupt" />
-        </linearGradient>
-        <linearGradient id={`${id}-shade`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#000" stopOpacity="0" />
-          <stop offset="1" stopColor="#000" stopOpacity="0.28" />
-        </linearGradient>
-      </defs>
-      <path d={d} fill={`url(#${id}-soil)`} />
-      <path d={d} fill={`url(#${id}-shade)`} />
-      {bits.map(({ x, y, healed: sane, k }) => {
-        if (sane && k % 4 === 0) {
-          return (
-            <g key={k} className={`route-flower is-${k % 3}`}>
-              <path className="route-tuft" d={`M ${x} ${y} v -9`} />
-              <circle cx={x} cy={y - 11} r={3.4} />
-              <circle className="route-flower-heart" cx={x} cy={y - 11} r={1.4} />
-            </g>
-          );
-        }
-        if (sane) return <path key={k} className="route-tuft" d={`M ${x - 9} ${y} q 3 -13 6 -1 q 3 -16 6 0 q 3 -12 6 1`} />;
-        if (k % 3 === 0) {
-          return (
-            <g key={k} className="route-circuit" style={{ animationDelay: `${(k % 5) * 0.45}s` }}>
-              <path d={`M ${x - 14} ${y} h 12 l 6 -6 h 14`} />
-              <circle cx={x + 18} cy={y - 6} r={2.4} />
-            </g>
-          );
-        }
-        return <circle key={k} className="route-spark" cx={x} cy={y} r={1.6 + (k % 3) * 0.6} style={{ animationDelay: `${(k % 5) * 0.4}s` }} />;
-      })}
-    </svg>
   );
 }
 

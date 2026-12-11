@@ -1,6 +1,6 @@
 # Brote 5: Michelangelo
 
-Diseño del quinto brote, el primero del segundo acto, acordado con Carmine el 9 dic 2026. Lo construyen T-053 a T-058: el brote en preparación (T-053), el escenario (T-054), la música (T-055) y el jefe con sus rondas (T-056, 0.18.0) ya están, y la cinemática de la salida y el comentario de Patty (T-057, 0.18.1) también; falta la ruta (T-058). Lo que dice "decidido" lo decidió Carmine; los números son un punto de partida y se ajustan con `npm run sim`.
+Diseño del quinto brote, el primero del segundo acto, acordado con Carmine el 9 dic 2026. Lo construyen T-053 a T-058: el brote en preparación (T-053), el escenario (T-054), la música (T-055) y el jefe con sus rondas (T-056, 0.18.0) ya están, la cinemática de la salida y el comentario de Patty (T-057, 0.18.1) y la ruta (T-058, 0.18.2) también. Lo que dice "decidido" lo decidió Carmine; los números son un punto de partida y se ajustan con `npm run sim`.
 
 ## Idea
 
@@ -29,7 +29,7 @@ Su color es Mármol blanco, con vetas grises (B5-02, elegido por Carmine el 9 di
 
 ## En preparación (T-053) y con su jefe (T-056)
 
-El brote existió desde la 0.17.9 sin jefe (`boss: null`), con un guion provisional de 3 rondas, y solo se jugaba con `?brote=5` en desarrollo. Desde T-056 (0.18.0) tiene a Michelangelo y sus 5 rondas, y se abre al vencer a Morris (la ruta lo da por el que toca; la salida del refugio en la ruta es T-058). Empieza con 600 monedas (B5-03, como el brote 4) y trae todo lo de los brotes 1 a 4. El tope de nivel de las plantas sigue en 5, como en los brotes 1 a 4, hasta que Carmine diga el nuevo máximo. Desde T-055 (0.17.11), sus rondas suenan con la música del viaje, más heroica, y su jefe con la de siempre. Los brotes 1 a 4 no cambian (`npm run sim` da lo mismo).
+El brote existió desde la 0.17.9 sin jefe (`boss: null`), con un guion provisional de 3 rondas, y solo se jugaba con `?brote=5` en desarrollo. Desde T-056 (0.18.0) tiene a Michelangelo y sus 5 rondas, y se abre al vencer a Morris (la ruta lo da por el que toca, al otro lado de la puerta del refugio, T-058). Empieza con 600 monedas (B5-03, como el brote 4) y trae todo lo de los brotes 1 a 4. El tope de nivel de las plantas sigue en 5, como en los brotes 1 a 4, hasta que Carmine diga el nuevo máximo. Desde T-055 (0.17.11), sus rondas suenan con la música del viaje, más heroica, y su jefe con la de siempre. Los brotes 1 a 4 no cambian (`npm run sim` da lo mismo).
 
 ## El jefe: Michelangelo, el Paciente (decidido por Carmine)
 
@@ -93,7 +93,7 @@ Para comparar, el brote 4 va de 183 a 1132 y el 3, de 86 a 1230: el 5 tiene meno
 - **Al empezar el brote, la cinemática de la salida del refugio** (T-057, hecha). Cinco planos: Patty carga la carretilla de macetas, Boxer abre la puerta del refugio, salen y ven el cielo (y, de lejos, en la torre, los ojos de ella), el camino por delante con una estatua dormida a lo lejos, y el rótulo "Segunda parte: el viaje". Guion final en `04-historia.md`.
 - **Ronda 2, comentario de Patty, sin parar el juego:** "No te confíes. Aquí fuera ya no hay muros que nos protejan." Va en la ronda 2 porque en la 1 ya está la cinemática, y un comentario nunca coincide con una viñeta (regla de `REMARKS`).
 - **Lo que cuenta Boxer del Michelangelo real,** en la preparación de la ronda 4, cuando se prepara para despertar (`story.lore.michelangelo`, T-032): "¡Michelangelo va a despertar! En 1992 dormía todo el año en los disquetes… y despertaba cada 6 de marzo." (T-056).
-- **La ruta** marca la salida del refugio entre el brote 4 y el 5 (T-058).
+- **La ruta** marca la salida del refugio entre el brote 4 y el 5 (T-058, hecha): los brotes 1 a 4 en el tramo "El refugio", dentro de una valla de jardín; entre el 4 y el 5, la puerta con el cartel "Saliendo del refugio", cerrada hasta vencer a Morris; desde el 5, el tramo "El viaje", afuera, con el suelo recorrido de placa reconquistada (RS-01 a RS-03, la recomendación).
 
 ## Dificultad
 

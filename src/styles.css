@@ -2155,8 +2155,23 @@ body {
     linear-gradient(180deg, #8fd3ff 0%, #c4eaff 48%, #eef9ff 78%);
 }
 .route-ground, .route-path { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
-.route-soil-healed { stop-color: #7cc95a; }
+.route-soil-garden { stop-color: #7cc95a; }
 .route-soil-corrupt { stop-color: #4b3468; }
+/* Afuera (T-058, RS-01): lo recorrido es la placa reconquistada del tablero del viaje (barniz verde, cobre y musgo). */
+.route-soil-outside { stop-color: #3a8d56; }
+.route-copper { fill: none; stroke: #e5b54c; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.route-copper circle { fill: #8a6216; }
+.route-moss { fill: none; stroke: #9bd65e; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* Afuera, detras del horizonte: colinas lejanas, arboles y torres rotas, palidos por la distancia. */
+.route-hills-healed { stop-color: #b5d9b4; }
+.route-hills-corrupt { stop-color: #6c5a86; }
+.route-far-trees { fill: #8fc38c; opacity: 0.9; }
+.route-far-tower { fill: #8ea3a0; opacity: 0.75; }
+/* La valla del refugio: estacas blancas; pasado lo recorrido, apagadas. */
+.route-fence-stake { fill: #f7f1e1; stroke: #7d6a50; stroke-width: 1; stroke-linejoin: round; }
+.route-fence-stake.is-dim, .route-fence.is-dim .route-fence-stake { fill: #b9aecb; stroke: #4e3d66; }
+.route-fence-rail { fill: none; stroke: #b49a74; stroke-linecap: round; }
+.route-fence.is-dim .route-fence-rail { stroke: #7d6c96; }
 .route-tuft { fill: none; stroke: #3d8a2c; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .route-flower circle { fill: #ff8cc6; stroke: #8a2d5c; stroke-width: 1; }
 .route-flower.is-1 circle { fill: #fff6c0; stroke: #8a6a12; }
@@ -2181,6 +2196,65 @@ body {
 .route-segment.is-far { opacity: 0.8; }
 .route-segment.is-far .route-segment-edge, .route-segment.is-far .route-segment-steps { display: none; }
 .route-segment.is-far .route-segment-dirt { stroke: #8e74aa; stroke-width: calc(var(--path) * 0.42); stroke-dasharray: 1 12; }
+
+/* La puerta del refugio (T-058): arco con hiedra y rosas, dos hojas de valla y el cartel que se mece. Va sobre el camino
+   y bajo los lugares; el camino la cruza a la altura de su 81 %. */
+.route-gate {
+  position: absolute; width: var(--size); height: calc(var(--size) * 1.05); translate: -50% -81%; pointer-events: none;
+  animation: route-stop-in 0.45s 0.2s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.route-gate-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.route-gate-arch, .route-gate-arch-edge { fill: none; stroke-linecap: round; }
+.route-gate-arch-edge { stroke: #4a2f18; stroke-width: 9; }
+.route-gate-arch { stroke: #a86c38; stroke-width: 5.5; }
+.route-gate-post { fill: #a86c38; stroke: #4a2f18; stroke-width: 2; }
+.route-gate-cap { fill: #c48a4f; stroke: #4a2f18; stroke-width: 2; }
+.route-gate-cord { fill: none; stroke: #4a2f18; stroke-width: 1.4; }
+.route-gate-ivy { fill: #4f9a36; stroke: #2c5f1d; stroke-width: 0.8; }
+.route-gate-rose { fill: #ff8cc6; stroke: #8a2d5c; stroke-width: 1; }
+.route-gate-rose.is-1 { fill: #fff6c0; stroke: #8a6a12; }
+.route-gate-doors { position: absolute; left: 16%; right: 16%; top: 50%; height: 44%; perspective: calc(var(--size) * 2.4); }
+.route-gate-door { position: absolute; top: 0; bottom: 0; width: 50%; }
+.route-gate-door svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.route-gate-door.is-left { left: 0; transform-origin: 0 50%; }
+.route-gate-door.is-right { right: 0; transform-origin: 100% 50%; scale: -1 1; }
+.route-gate-board { fill: none; stroke: #a86c38; stroke-width: 3; stroke-linecap: round; }
+/* Abierta: las hojas se abren hacia fuera al entrar en la ruta. */
+.route-gate.is-open .route-gate-door.is-left { animation: route-gate-open 0.9s 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.route-gate.is-open .route-gate-door.is-right { animation: route-gate-open 0.9s 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes route-gate-open { from { transform: rotateY(0deg); } to { transform: rotateY(-74deg); } }
+.route-gate-lock {
+  position: absolute; left: 50%; top: 46%; margin: 0 0 0 -8px; width: 16px; height: 12px; color: #ffd23f;
+  filter: drop-shadow(0 1px 0 #5b3a1e) drop-shadow(0 0 1px #5b3a1e);
+}
+.route-gate-lock::before { left: 3px; top: -8px; width: 6px; height: 7px; }
+.route-gate-sign {
+  position: absolute; left: 50%; top: 26%; translate: -50% 0; width: max-content; max-width: calc(var(--size) * 1.1);
+  padding: 0.18em 0.5em 0.24em; border: 2px solid #5b3a1e; border-radius: 5px;
+  background: linear-gradient(180deg, #d39a5c 0%, #a86c38 100%); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  color: #fff6dc; font-size: clamp(9px, calc(var(--size) * 0.09), 12px); font-weight: 900; line-height: 1.1; text-align: center;
+  text-shadow: 0 1px 0 #4a2f18; text-wrap: balance; transform-origin: 50% -40%;
+  animation: route-sign 3.2s ease-in-out infinite;
+}
+@keyframes route-sign { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+
+/* Rotulos de los tramos (T-058) en la franja de arriba, que ningun lugar pisa (`ROUTE_LOOK.banner`). Cada uno se queda a
+   la vista mientras su tramo lo este. */
+.route-acts { position: absolute; left: 0; right: 0; top: 0; height: 24px; pointer-events: none; }
+.route-act { position: absolute; top: 3px; height: 19px; }
+.route-act-label {
+  position: sticky; left: 8px; display: inline-block; max-width: calc(100% - 16px); margin-left: 8px; overflow: hidden;
+  padding: 2px 10px 1px; border-radius: 6px; font-size: 0.66rem; font-weight: 900; letter-spacing: 0.12em; line-height: 1.35;
+  text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+/* El refugio: una tabla de madera, como el panel del Invernadero. */
+.route-act-label.is-garden { background: linear-gradient(180deg, #b47a42, #8a5a2b); border: 2px solid #4a2f18; color: #fff1d0; text-shadow: 0 1px 0 #4a2f18; }
+/* El viaje: un trozo de la placa reconquistada, barniz verde con borde de cobre. */
+.route-act-label.is-outside { background: linear-gradient(180deg, #3a8d56, #2d7346); border: 2px solid #e5b54c; color: #fff1b6; text-shadow: 0 1px 0 #1d4a2c; }
+@media (prefers-reduced-motion: reduce) {
+  .route-gate-sign { animation: none; }
+  .route-gate.is-open .route-gate-door { animation-duration: 0.01s; animation-delay: 0s; }
+}
 
 /* Cada lugar: un cerco redondo con cielo y loma, su jefe dentro y su nombre debajo. */
 .route-stops { margin: 0; padding: 0; list-style: none; }

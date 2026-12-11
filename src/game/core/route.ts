@@ -1,4 +1,5 @@
 import { OUTBREAKS } from '../config/balance';
+import { ACTS, actOf, reachedAct, type Act, type ActId } from './acts';
 import { FIRST_OUTBREAK, isOutbreakOpen, isOutbreakReady, roundCount, type OutbreakId } from './outbreaks';
 import { levelCapAt, unlockedAt, type Feature } from './rounds';
 
@@ -124,4 +125,46 @@ export function routeStops(defeated: readonly string[]): RouteStop[] {
   if (!shadowed) stops.push({ kind: 'soon', number });
   stops.push({ kind: 'final' });
   return stops;
+}
+
+/**
+ * Tramo de la ruta (T-058): lugares seguidos del mismo acto (`ACTS`, el mismo sitio que dice el escenario y la musica de
+ * cada brote, ES5-02). Entre un tramo y el siguiente hay una puerta: la del refugio, entre el brote 4 y el 5.
+ */
+export interface RouteStretch {
+  readonly act: ActId;
+  /** Primer y ultimo lugar del tramo: posiciones en `routeStops`. */
+  readonly first: number;
+  readonly last: number;
+  /**
+   * El jugador ya llego a este acto (`reachedAct`): la puerta de entrada al tramo esta abierta (RS-03). Con Morris
+   * vencido, el viaje, aunque el brote 5 aun no se pueda jugar.
+   */
+  readonly reached: boolean;
+}
+
+/**
+ * Acto de un lugar de la ruta: el de su brote. El lugar por llegar, el del brote que tendra su numero (uno en preparacion
+ * ya esta en la lista) o, si aun no existe, el ultimo acto, igual que el destino final.
+ */
+export function stopAct(stop: RouteStop, acts: readonly Act[] = ACTS): ActId {
+  if (stop.kind === 'outbreak') return actOf(stop.id, acts);
+  const coming = stop.kind === 'soon' ? OUTBREAKS[stop.number - 1] : undefined;
+  return coming ? actOf(coming.id, acts) : acts[acts.length - 1].id;
+}
+
+/** Tramos de la ruta, en orden (T-058). Nunca vacio: la ruta siempre tiene lugares. */
+export function routeStretches(stops: readonly RouteStop[], defeated: readonly string[], acts: readonly Act[] = ACTS): RouteStretch[] {
+  const reached = acts.findIndex((act) => act.id === reachedAct(defeated, acts));
+  const stretches: RouteStretch[] = [];
+  stops.forEach((stop, index) => {
+    const act = stopAct(stop, acts);
+    const open = stretches.at(-1);
+    if (open?.act === act) {
+      stretches[stretches.length - 1] = { ...open, last: index };
+      return;
+    }
+    stretches.push({ act, first: index, last: index, reached: acts.findIndex((a) => a.id === act) <= reached });
+  });
+  return stretches;
 }

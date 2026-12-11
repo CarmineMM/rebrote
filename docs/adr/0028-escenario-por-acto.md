@@ -49,7 +49,7 @@ Por acto, con la portada cambiando al vencer al brote 4. Decidido con las recome
 
 ## Consecuencias
 
-- Un brote nuevo del último acto toma su escenario y su música sin tocar código. Un acto nuevo pide su entrada en `ACTS`, su escenario y su música, y no compila sin ellos.
+- Un brote nuevo del último acto toma su escenario y su música sin tocar código. Un acto nuevo pide su entrada en `ACTS`, su escenario y su música, y no compila sin ellos. Desde T-058 la ruta de brotes también va por actos (`routeStretches`): un tramo por acto, con una puerta entre uno y otro, y un acto nuevo pide además cómo se ve su tramo (`ACT_LOOK`), su rótulo y el cartel de su puerta.
 - Cambiar el paisaje o el suelo de un acto es cambiar una línea de `scenery.ts`. Las propuestas que no se eligieron (la ciudad y la chatarrería) se quedan en la galería, como las de los suelos, y no entran en el juego.
 - Al pasar de un acto a otro (de la portada de afuera a rejugar el brote 1, por ejemplo), el terreno se repinta durante el arranque de la escena, tapado por el fundido. Medido el 9 dic 2026 con Chrome en una GPU de escritorio: el tablero del brote 5 va a 60 FPS. Falta medirlo en un móvil de verdad.
 - El Invernadero no cambia: tiene su propio decorado (el refugio de noche, T-036).
