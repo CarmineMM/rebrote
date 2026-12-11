@@ -1,3 +1,7 @@
+/**
+ * Jardincito de los niveles con premio en pantalla (T-027, `LevelGarden`): brota, se mece, destella en el tramo 4, se
+ * oscurece y se transparenta con su planta y se encoge al irse. El dibujo y los tramos estan en `gardenArt.ts`.
+ */
 import * as Phaser from 'phaser';
 import type { Effects } from './effects';
 import { GARDEN, gardenSpots } from './gardenArt';

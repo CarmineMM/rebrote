@@ -1,3 +1,9 @@
+/**
+ * Patty en el Invernadero (T-032, VT-05): su busto asoma por abajo, a la izquierda del panel, sin taparlo nunca. Respira y
+ * parpadea. A veces, al entrar, dice una frase corta en un bocadillo, letra a letra y con su voz; tocarla le hace decir
+ * otra. Las frases rotan sin repetir la anterior. Si al entrar sale una vineta (la de Patty la primera vez), no saluda:
+ * ya hablo.
+ */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CAST } from '../game/view/characters/cast';
 import { PortraitFrames, SpokenText, toneStyle, useSpeech } from './story/Portrait';
@@ -14,12 +20,6 @@ interface GreenhousePattyProps {
 /** La ultima frase que dijo en esta sesion: al volver a entrar no repite la misma. */
 let lastLine: number | null = null;
 
-/**
- * Patty en el Invernadero (T-032, VT-05): su busto asoma por abajo, a la izquierda del panel, sin taparlo nunca. Respira y
- * parpadea. A veces, al entrar, dice una frase corta en un bocadillo, letra a letra y con su voz; tocarla le hace decir
- * otra. Las frases rotan sin repetir la anterior. Si al entrar sale una viñeta (la de Patty la primera vez), no saluda:
- * ya hablo.
- */
 export function GreenhousePatty({ hidden, name }: GreenhousePattyProps) {
   const t = useText();
   const design = CAST.patty;

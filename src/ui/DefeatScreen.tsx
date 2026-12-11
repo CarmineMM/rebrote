@@ -1,3 +1,7 @@
+/**
+ * Pantalla de derrota (ADR-0007, `DefeatScreen`): una superposicion como el menu de pausa con "Jugar otra vez" y "Menu
+ * principal", la historia de Creeper si gano el (T-008) y las semillas que se lleva (T-020) con su saldo nuevo.
+ */
 import { useEffect, useId, useRef } from 'react';
 import { LIVES } from '../game/config/balance';
 import { FIRST_OUTBREAK } from '../game/core/outbreaks';

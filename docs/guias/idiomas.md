@@ -89,7 +89,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 - [ ] Si lleva números, es una función y los recibe formateados (`formatNumber`, `formatPercent`, `formatSeconds`). Ningún número de balance escrito dentro.
 - [ ] En escenas y vistas se lee con `text()` al usarlo; en React, con `useText()`.
 - [ ] Cabe en su sitio en los dos idiomas, también en el HUD compacto (860 y 568 px de ancho).
-- [ ] Si se pinta en una textura, se lee en el pintor de `textures.ts` (el juego se recrea al cambiar de idioma y la vuelve a pintar).
+- [ ] Si se pinta en una textura, se lee en su pintor (los `*Art.ts` que registra `textures.ts`) (el juego se recrea al cambiar de idioma y la vuelve a pintar).
 
 ### Ronda nueva
 - [ ] Su aviso de una línea está en `round.notices.<brote>` (el `id` de su brote), en su posición, en los dos idiomas (el test comprueba que hay uno por ronda de cada brote).

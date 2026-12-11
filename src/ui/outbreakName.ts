@@ -1,11 +1,11 @@
-import type { BossKind } from '../game/core/combat';
-import { FIRST_OUTBREAK, isOutbreakId, outbreakNumber, outbreakScript, type OutbreakId } from '../game/core/outbreaks';
-import type { Dictionary } from '../i18n';
-
 /**
  * Nombre del jefe del brote, en el idioma de `t`: el del enemigo que es su jefe o, si el brote esta en preparacion y su
  * jefe aun no es un enemigo del juego (T-024), el de `outbreak.comingBoss`. Sin ninguno de los dos, el numero del brote.
  */
+import type { BossKind } from '../game/core/combat';
+import { FIRST_OUTBREAK, isOutbreakId, outbreakNumber, outbreakScript, type OutbreakId } from '../game/core/outbreaks';
+import type { Dictionary } from '../i18n';
+
 export function bossName(t: Dictionary, id: OutbreakId): string {
   const { boss } = outbreakScript(id);
   if (boss) return t.info.enemy.names[boss];

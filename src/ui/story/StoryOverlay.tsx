@@ -1,3 +1,13 @@
+/**
+ * Una vineta de la historia (T-031, ADR-0019) sobre la escena oscurecida: el busto de quien habla, su nombre y el
+ * bocadillo. El texto sale letra a letra con la voz del personaje; un toque, un clic, Espacio o Intro lo completa y el
+ * siguiente pasa a la vineta siguiente. "Saltar" (o Esc) cierra toda la secuencia. Mientras habla abre y cierra la boca,
+ * y parpadea cada pocos segundos. El tamano sale del sitio que tiene (consultas de contenedor): se lee igual a
+ * 1600 x 900 que en un movil en horizontal, y con el teclado en pantalla abierto se mete en lo que se ve (T-033).
+ *
+ * En la vineta que pregunta el nombre (T-033), al acabar el texto sale el campo: se confirma con "¡Listo!" o con Intro
+ * (apagado mientras no haya nombre) o se elige "Prefiero no decirlo", y la vineta siguiente ya le llama asi.
+ */
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { sfx } from '../../game/audio/sfx';
 import { voiceCue } from '../../game/audio/cues';
@@ -39,16 +49,6 @@ interface StoryOverlayProps {
 /** Lo que tarda en irse la viñeta al acabar la secuencia o saltarla, en ms. La boca y el parpadeo van al ritmo de `FACE`. */
 const LOOK = { leaveMs: 220 } as const;
 
-/**
- * Una viñeta de la historia (T-031, ADR-0019) sobre la escena oscurecida: el busto de quien habla, su nombre y el
- * bocadillo. El texto sale letra a letra con la voz del personaje; un toque, un clic, Espacio o Intro lo completa y el
- * siguiente pasa a la viñeta siguiente. "Saltar" (o Esc) cierra toda la secuencia. Mientras habla abre y cierra la boca,
- * y parpadea cada pocos segundos. El tamano sale del sitio que tiene (consultas de contenedor): se lee igual a
- * 1600 x 900 que en un movil en horizontal, y con el teclado en pantalla abierto se mete en lo que se ve (T-033).
- *
- * En la viñeta que pregunta el nombre (T-033), al acabar el texto sale el campo: se confirma con "¡Listo!" o con Intro
- * (apagado mientras no haya nombre) o se elige "Prefiero no decirlo", y la viñeta siguiente ya le llama asi.
- */
 export function StoryOverlay({ story, step, index, count, name, onAnswer, initialName = '', hidden = false, cast = CAST, onNext, onSkip }: StoryOverlayProps) {
   const t = useText();
   const titleId = useId();

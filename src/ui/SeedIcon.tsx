@@ -1,9 +1,11 @@
-import { useId } from 'react';
-
 /**
  * Icono de las semillas (T-020): una semilla parda con un brote verde. La moneda de la partida es un disco dorado, asi que
  * no se confunden ni por la forma ni por el color. Decorativo: quien lo usa dice al lector de pantalla de que se trata.
+ *
+ * `SeedIcon` es la semilla parda con brote verde, nunca el dorado de la moneda.
  */
+import { useId } from 'react';
+
 export function SeedIcon({ className = '' }: { className?: string }) {
   const id = useId();
   const body = `seed-body-${id}`;

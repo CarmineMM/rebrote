@@ -1,3 +1,12 @@
+/**
+ * Pone en marcha los tours de ayuda (T-013, ADR-0012). Al empezar la preparacion de una ronda se ponen en cola los tours
+ * de lo que desbloquea; sale el primero que no se haya visto, si la ayuda esta encendida y no hay nada encima. Mientras
+ * hay tour, la escena no descuenta la preparacion (`tourHold`). Un paso se completa al hacerlo de verdad (`playerAction`,
+ * la ficha o el ataque) o con "Siguiente". El tour cuenta como visto al acabarlo, al saltarlo o si empieza el ataque.
+ * Tambien lleva la pista de la moneda en el suelo, que sale en mitad del juego sin parar nada. Los tours vistos son del
+ * jugador activo: al cambiar de jugador se leen los suyos. Los de los poderes (T-021) salen en la primera preparacion en
+ * que se llevan y la ronda no trae otro por ver: asi no se juntan con lo basico de la ronda 1.
+ */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { EventBus, GameEvents, type CoinGone, type DroppedCoin, type PlayerAction, type RoundInfo, type TourArt, type TourBoard } from '../../game/EventBus';
 import { hintDone, hintPending, hintShown, markTourDone, readTourProgress, writeTourProgress } from './tourProgress';
@@ -19,15 +28,6 @@ interface UseToursOptions {
 /** Lo que dura la celebracion de un paso hecho antes de pasar al siguiente. */
 const CHEER_MS = 900;
 
-/**
- * Pone en marcha los tours de ayuda (T-013, ADR-0012). Al empezar la preparacion de una ronda se ponen en cola los tours
- * de lo que desbloquea; sale el primero que no se haya visto, si la ayuda esta encendida y no hay nada encima. Mientras
- * hay tour, la escena no descuenta la preparacion (`tourHold`). Un paso se completa al hacerlo de verdad (`playerAction`,
- * la ficha o el ataque) o con "Siguiente". El tour cuenta como visto al acabarlo, al saltarlo o si empieza el ataque.
- * Tambien lleva la pista de la moneda en el suelo, que sale en mitad del juego sin parar nada. Los tours vistos son del
- * jugador activo: al cambiar de jugador se leen los suyos. Los de los poderes (T-021) salen en la primera preparacion en
- * que se llevan y la ronda no trae otro por ver: asi no se juntan con lo basico de la ronda 1.
- */
 export function useTours({ player, onBoard, round, help, covered, over }: UseToursOptions) {
   const [progress, setProgress] = useState(readTourProgress);
   /** Jugador cuyos tours vistos estan en `progress`. */

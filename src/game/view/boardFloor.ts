@@ -1,7 +1,7 @@
-import type { FloorDesign, FloorGrid } from './floors/design';
-import { LEGACY_FLOOR } from './floors/legacy';
-
 /**
+ * Que suelo del tablero usa el juego (`FLOOR`, T-050: el cesped a cuadros de siempre) y cuanto dibuja las columnas
+ * (`FLOOR_GRID`, SU-03).
+ *
  * Suelo del tablero que usa el juego (T-050). Cada suelo vive en `floors/` con su pintor; aqui se elige uno. Va en la
  * textura del terreno (`TEX.land`), asi que lo comparten el tablero, la portada, el catalogo y las galerias: cambiar
  * esta linea cambia el suelo en todo el juego (SU-04).
@@ -10,7 +10,12 @@ import { LEGACY_FLOOR } from './floors/legacy';
  * D, raices al sol (`SUNNY_ROOTS_FLOOR` en `floors/roots.ts`), que estuvo en el juego desde el 26 nov 2026 (T-050, SU-02).
  * Las propuestas siguen en `floors/` y se comparan en la galeria (`/proposals/suelo.html`), que no entra en `npm run build`.
  * Un suelo distinto por brote (SU-07) se eligira tambien aqui, cuando haga falta.
+ *
+ * Como va en la textura del terreno, lo comparten el tablero, la portada, el catalogo y las galerias.
  */
+import type { FloorDesign, FloorGrid } from './floors/design';
+import { LEGACY_FLOOR } from './floors/legacy';
+
 export const FLOOR: FloorDesign = LEGACY_FLOOR;
 
 /**

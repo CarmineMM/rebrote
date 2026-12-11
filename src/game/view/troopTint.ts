@@ -1,19 +1,24 @@
-import type { OutbreakId } from '../core/outbreaks';
-
 /**
  * Variante de color de las tropas que vuelven en otro brote (T-041), sin Phaser y con test. Una tropa reclutada por un brote
  * (`Enemy.variant`, `troopVariant` en `src/game/core/variants.ts`) se pinta con las mismas texturas que en su brote de
  * origen, pasadas por el tinte de ese brote: uno por brote, igual para todas sus tropas (MT-01), para que se lean como "las
- * tropas de Morris". Se tiñe el dibujo de la tropa (cuerpo, cabeza, patas, armadura, disquete, gorro); la medallita, el
+ * tropas de Morris". Se tine el dibujo de la tropa (cuerpo, cabeza, patas, armadura, disquete, gorro); la medallita, el
  * aura, las llamas, la escarcha y las rayas de velocidad no, porque son de su nivel o de su estado y tienen que seguir
- * leyéndose igual (MT-05). Oculta, la silueta es la de siempre: la pinta el tinte de relleno de la vista, por encima.
+ * leyendose igual (MT-05). Oculta, la silueta es la de siempre: la pinta el tinte de relleno de la vista, por encima.
  *
- * Cómo tiñe (`tintRgb`): cada píxel conserva su luz (así se conservan el volumen, los brillos y la silueta) y cambia su color
- * por el de la rampa del tinte a esa luz, más cuanto más color tenía. Lo que casi no tiene color (los blancos de los ojos,
- * las pupilas, el brillo, el acero) se queda casi igual: la cara sigue siendo simpática. Las luces verde neón de los virus
- * (`keepNeon`) no se tocan: son la marca de la corrupción. Un tinte puede llevar vetas (`veins`, T-053: el mármol de
- * Michelangelo): líneas finas que dependen de dónde cae el píxel en la textura (`marbleVein`), solo sobre lo que tiene color.
+ * Como tine (`tintRgb`): cada pixel conserva su luz (asi se conservan el volumen, los brillos y la silueta) y cambia su color
+ * por el de la rampa del tinte a esa luz, mas cuanto mas color tenia. Lo que casi no tiene color (los blancos de los ojos,
+ * las pupilas, el brillo, el acero) se queda casi igual: la cara sigue siendo simpatica. Las luces verde neon de los virus
+ * (`keepNeon`) no se tocan: son la marca de la corrupcion. Un tinte puede llevar vetas (`veins`, T-053: el marmol de
+ * Michelangelo): lineas finas que dependen de donde cae el pixel en la textura (`marbleVein`), solo sobre lo que tiene color.
+ *
+ * Contiene el tinte de cada brote que recluta (`VARIANT_TINTS`), las propuestas de cada brote (`TROOP_TINTS`,
+ * `tintsFor`: Sombra, Pizarra y Fotocopia para Morris; Marmol blanco, Piedra gris y Marmol rosado para Michelangelo,
+ * T-053), como se tine un pixel (`tintRgb`), las vetas de marmol (`veins`, `marbleVein`, `tintRgbAt`, en unidades de
+ * arte para que no cambien con el nivel grafico) y la clave de la textura tenida (`variantKey`). La textura la pinta
+ * `variantTexture` de `textures.ts` la primera vez que se pide, a partir de la de siempre.
  */
+import type { OutbreakId } from '../core/outbreaks';
 
 export type Rgb = readonly [number, number, number];
 

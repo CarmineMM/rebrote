@@ -1,5 +1,3 @@
-import { type Ctx, circle, ellipse } from './canvasKit';
-
 /**
  * Arte de las tropas del brote 2 (T-025), sin Phaser: lo que no es el cuerpo de gusano de siempre. Lo registra
  * `textures.ts` y lo colocan `wormView.ts` y la foto de la ficha (`portrait.ts`).
@@ -8,7 +6,12 @@ import { type Ctx, circle, ellipse } from './canvasKit';
  * - El verso (una onda de sonido que va hacia la izquierda) y la nota musical de sus particulas.
  * Mismo estilo que el resto (guia de graficos, seccion 10): degradado con la luz arriba a la izquierda, contorno oscuro
  * y un reflejo suave.
+ *
+ * Contiene el disquete de la espalda de los Copycat (`paintFloppy`, `FLOPPY_SIZE`), el gorro del Minstrel en su lienzo
+ * (`paintMinstrelHat`, `HAT_SIZE`), el verso (`paintVerse`, `VERSE_SIZE`) y la nota musical de sus particulas
+ * (`paintNote`).
  */
+import { type Ctx, circle, ellipse } from './canvasKit';
 
 /** Disquete de la espalda: lienzo cuadrado; `cx`, `cy` es su centro. */
 export const FLOPPY_SIZE = { width: 52, height: 52, cx: 26, cy: 26 } as const;

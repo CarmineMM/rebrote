@@ -1,10 +1,20 @@
+/**
+ * Escena del tablero (`BoardScene`, T-001, ADR-0008): avanza la partida, la pinta, anima lo que pasa y atiende al jugador.
+ *
+ * Escena del tablero (`BoardScene`, T-001; ADR-0008): avanza la partida con las reglas de `core/` (`stepRound`,
+ * `stepIncome`, `stepCombat`), pinta lo que hay, anima los eventos y atiende al jugador (cartas, arrastrar y fusionar,
+ * inventos, subir de nivel, ficha), con pausa, derrota, victoria y partida guardada.
+ *
+ * Lo que no depende del bucle esta en `board/` (T-059): aspecto y ritmo (`look.ts`), piezas del estado (`state.ts`), lo
+ * que se cuenta al HUD (`hud.ts`), la ficha (`info.ts`), lo que senalan los tours (`tourBoard.ts`) y las monedas
+ * (`coins.ts`).
+ */
 import * as Phaser from 'phaser';
 import { actionCue, combatCues, grenadeTicks, mineTicks, roundCues } from '../audio/cues';
 import { sfx } from '../audio/sfx';
-import { panAt } from '../audio/voices';
-import { BOARD, BRAIN, CREEPER, ECONOMY, ELK_CLONER, ENEMIES, ICE_WALL, LIMITS, MINE, MORRIS, OVERLOAD, SHIELD } from '../config/balance';
+import { BOARD, ENEMIES, LIMITS, MINE, SHIELD } from '../config/balance';
 import { cellAt, cellCenter, type BoardPoint, type Cell } from '../core/board';
-import { enemyFullHp, enemyMaxHp, enemyReward, isBoss, isBuried, isDefeated, isEnraged, isHidden, isRetreating, overloadFill, poemWarning, spawnEnemy, stepCombat, type BossKind, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
+import { enemyMaxHp, enemyReward, isBoss, isDefeated, spawnEnemy, stepCombat, type BossKind, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
 import { hasStatue } from '../core/statue';
 import { rollKillReward, stepIncome } from '../core/economy';
 import {
@@ -56,23 +66,19 @@ import {
   type CarriedPower,
   type PowerId,
 } from '../core/powers';
-import { FIRST_OUTBREAK, hasOverload, outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
-import { plantMaxHp, type ElementType } from '../core/plants';
+import { FIRST_OUTBREAK, outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
+import { plantMaxHp } from '../core/plants';
 import { settleSeeds, type SeedPayout } from '../core/seeds';
 import { NORMAL_SPEED, gameDelta, validSpeed, type GameSpeed } from '../core/speed';
 import {
   availableCards,
-  bossRoundIndex,
-  broodEveryMs,
   carriedFeatures,
   createRound,
-  infusableElements,
   infuseFeature,
   isBossPreparing,
   isBossRound,
   isUnlocked,
   isWon,
-  levelCap,
   roundUnlocks,
   startAttack,
   stepRound,
@@ -83,19 +89,13 @@ import {
   EventBus,
   GameEvents,
   type BossInfo,
-  type OverloadInfo,
   type CardPreview,
   type LossInfo,
   type MenuPlace,
   type PagePoint,
   type PlantPanel,
   type PlayerAction,
-  type PowerInfo,
-  type RoundInfo,
   type SeedSummary,
-  type TourArt,
-  type TourBoard,
-  type TourSpot,
   type UnlockInfo,
   type UnlockItem,
   type WinInfo,
@@ -107,23 +107,21 @@ import { BulletView } from '../view/bulletView';
 import { bossShouts, createBossOmen, createEnemyView, type BossOmen } from '../view/bossView';
 import { BrainView } from '../view/brainView';
 import { MorrisView } from '../view/morrisView';
-import { MichelangeloView, STATUE_LOOK, StatueMark } from '../view/michelangeloView';
+import { MichelangeloView, StatueMark } from '../view/michelangeloView';
 import { BugView } from '../view/bugView';
 import { CreeperView, OMEN_LEAP_MS, bossLoadProgress } from '../view/creeperView';
 import { ElkClonerView } from '../view/elkClonerView';
 import { Effects } from '../view/effects';
-import { enemyInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../view/entityInfo';
 import { DRAG_LOOK, FusionDragView, carriedMine, carriedShooter, carriedWall, dragGround } from '../view/fusionDragView';
 import { GrenadeView, grenadeFoot, grenadeScale } from '../view/grenadeView';
 import { ICE_LOOK, IceBlockView, iceBlockScale } from '../view/iceWallView';
-import { iceWear } from '../view/powerArt';
-import { DEPTH, SCENERY, VIEW, entityDepth, perspective } from '../view/layout';
+import { DEPTH, SCENERY, entityDepth, perspective } from '../view/layout';
 import { medalTier, showsMedal } from '../view/levelMedal';
 import { MineView, mineAreaColor, mineScale } from '../view/mineView';
 import { WallView, wallScale } from '../view/wallView';
 import { PlantView, plantPlacement } from '../view/plantView';
-import { cinematicCutouts, portraitUrl, tourGroundUrl, type PortraitSubject } from '../view/portrait';
-import { GARDEN_SCENERY, sceneryOf } from '../view/scenery';
+import { cinematicCutouts, portraitUrl } from '../view/portrait';
+import { sceneryOf } from '../view/scenery';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../view/quality';
 import { SpitView } from '../view/spitView';
 import { VerseView } from '../view/verseView';
@@ -141,188 +139,18 @@ import {
   wallTexture,
 } from '../view/textures';
 import { wallWear } from '../view/wallArt';
-import { tourCells } from '../view/tourSpots';
 import { WORM_LOOK, WormView, type EnemyView } from '../view/wormView';
 import { formatAmount, text } from '../../i18n';
 import { isOutbreakDefeated, playerProgress } from '../progress';
 import { clearSave, writeSave } from '../save';
 import { SCENES } from './keys';
 import { FpsMeter, applyPostFx, fitCamera } from './sceneKit';
-
-/** Solo aspecto y ritmo de las animaciones. Los numeros de juego viven en balance.ts. */
-/** Lo que tarda la estatua de Michelangelo en caer en su casilla (T-056): lo aplastado se va y el suelo tiembla entonces. */
-const MICHELANGELO_LANDING_MS = { leap: STATUE_LOOK.leap.ms, drop: STATUE_LOOK.drop.ms } as const;
-
-const LOOK = {
-  highlightOk: 0xfff7d6,
-  highlightBlocked: 0xff5a5f,
-  /** Casilla de una disparadora que se puede infundir, del color del elemento. */
-  highlightInfuse: { fire: 0xffa04d, ice: 0x6cc4ff, shield: 0xf0c27a },
-  coinSize: 0.42,
-  /** Altura a la que flota la moneda sobre el suelo, en anchos de casilla. */
-  coinHover: 0.36,
-  /** A partir de esta fraccion de su vida, la moneda soltada parpadea. */
-  coinBlinkFrom: 0.7,
-  /** Hacia donde vuelan las monedas cobradas: el saldo del HUD, medido desde la esquina superior derecha de la vista. */
-  coinTargetFromCorner: { x: 150, y: 40 },
-  /** Donde sale el aviso de vida perdida: en el camino, a la izquierda del cesped (casillas). */
-  lifeLostX: -0.45,
-  lifeLostText: { color: '#ff8fa3', stroke: '#5a0d1a' },
-  /** Tiempo entre perder la ultima vida y la pantalla de derrota: deja ver como se cuela el gusano. */
-  defeatDelayMs: 1100,
-  /** Texto que salta sobre la planta al fusionar (y al recolocarla, T-021). */
-  fusedText: { color: '#efffdf', stroke: '#24561c' },
-  /** Lo que cura recolocar con nivel (T-022): verde hoja, poco despues de "¡Recolocada!". */
-  healText: { color: '#b8ff8a', stroke: '#1d4a14' },
-  healTextDelayMs: 260,
-  /**
-   * Poderes (T-021): casilla a la que apunta la granada y su alcance (rojo granada), las del muro de hielo (azul helado) y la
-   * disparadora que se puede recolocar (dorada, como la seleccionada). El muro fantasma, mas transparente que la planta.
-   */
-  powerColors: { grenade: 0xff6a5a, iceWall: 0x9fe0ff, relocate: 0xffe36b },
-  iceGhostAlpha: 0.45,
-  /** La explosion de la granada sacude la camara algo mas que la mina. */
-  grenadeShake: { ms: 240, intensity: 0.0055 },
-  /** Casilla de la disparadora seleccionada para subirla de nivel (T-003): dorada, late despacio. */
-  pickedColor: 0xffe36b,
-  /** Donde se apoya el panel de nivel: sobre la cabeza y bajo los pies de la planta, en anchos de casilla. */
-  panelAbove: 1.08,
-  panelBelow: 0.14,
-  /** Si no cabe ni encima ni debajo, a un lado de la planta: a la altura del cuerpo, en anchos de casilla. */
-  panelSide: { x: 0.5, y: 0.5 },
-  /** Al arrancar (T-046): la moneda sale cuando la planta ya asoma fuera de la tierra. */
-  uprootCoinDelayMs: 160,
-  /** Empieza el ataque de una ronda (T-007): aviso junto a los agujeros, en los colores de la corrupcion. */
-  attackText: { color: '#b8ffd4', stroke: '#2b2034', fontSize: 44 },
-  /** Ronda superada (T-007): texto en el centro del cesped. */
-  clearedText: { color: '#fff6c0', stroke: '#24561c', fontSize: 48 },
-  /**
-   * Semillas que suma la ronda superada (T-020): debajo del texto de la ronda y algo despues, en el verde de las semillas
-   * (el de la moneda es dorado).
-   */
-  seedsText: { color: '#b9f27c', stroke: '#2f4a12', fontSize: 34 },
-  seedsBelow: 58,
-  seedsDelayMs: 260,
-  /** El premio de estreno de la ronda 1 del brote 1 (T-047): otra linea debajo, algo despues y con destellos. */
-  bonusBelow: 116,
-  bonusDelayMs: 620,
-  bonusSparkles: 10,
-  /** Partida ganada (T-007): tiempo de celebracion antes de que React muestre la victoria. */
-  victoryDelayMs: 1600,
-  /** Creeper (T-008): se escapa (en el camino) o lo derrotan (en el centro del cesped). */
-  bossEscapedText: { color: '#ffd6df', stroke: '#5a0d1a', fontSize: 40 },
-  /** Elk Cloner anuncia el poema entero (T-026): en dorado, en el centro del cesped. */
-  poemText: { color: '#fff3b0', stroke: '#6a3a00', fontSize: 46 },
-  /** La sobrecarga (T-042) se enciende: un rotulo rojo en el centro del cesped y un temblor corto. */
-  overloadText: { color: '#ffd0d6', stroke: '#7a0d22', fontSize: 44 },
-  overloadShake: { ms: 220, intensity: 0.004 },
-  /** Copia que deja el Creeper al saltar: destello verde de "copiarse" sobre ella. */
-  copyGlow: 0x39ff88,
-  /** Doble clic (o doble toque) para abrir una ficha (T-010): tiempo maximo entre los dos y lo que se puede mover el puntero. */
-  doubleTap: { ms: 450, distance: 30 },
-  /**
-   * Lo que ilumina un tour de ayuda (T-013), en anchos de casilla: una casilla (algo mayor que ella), el cuerpo de una
-   * disparadora (centro sobre los pies y radios) y el de una mina. El borde por donde se cuelan los gusanos va del camino
-   * (`fromX`) al borde del cesped.
-   */
-  tourSpot: {
-    cell: 1.12,
-    plant: { up: 0.42, rx: 0.58, ry: 0.66 },
-    mine: { up: 0.22, rx: 0.5, ry: 0.44 },
-    wall: { up: 0.42, rx: 0.62, ry: 0.62 },
-    exitFromX: -0.85,
-    /** Las tres casillas del muro de hielo (T-021): una elipse alta que las cubre. */
-    iceWall: { rx: 0.62, ry: 1.62 },
-  },
-} as const;
-
-/** Atajos de desarrollo para probar las rondas. */
-const DEBUG = {
-  /** Lo que da la tecla M. */
-  coins: 500,
-  /** Lo que sueltan las teclas J (un juglar) y K (un copion de cada tipo, por turnos) para probar las tropas de T-025. */
-  minstrel: 'minstrel',
-  copycats: ['copycat', 'copycatArmored', 'copycatSpitter'],
-  /** Lo que sueltan las teclas L (un Lurker de cada tipo, por turnos) y S (un Skipper) para probar las de T-038. */
-  lurkers: ['lurker', 'lurkerSpitter', 'lurkerArmored'],
-  skipper: 'skipper',
-} as const satisfies { coins: number; minstrel: EnemyKind; copycats: readonly EnemyKind[]; lurkers: readonly EnemyKind[]; skipper: EnemyKind };
-
-/** Prueba de rendimiento en desarrollo (tecla H): el presupuesto de T-002, 20 plantas y 60 enemigos. */
-const STRESS = {
-  plantColumns: 4,
-  enemies: 60,
-  /** Los gusanos salen repartidos por la derecha del cesped y tardan unos segundos en llegar a las plantas. */
-  fromX: 6,
-  gap: 0.3,
-  /** Mucha vida para que sigan en pantalla mientras se miden los fps. */
-  hpFactor: 20,
-} as const;
-
-const cellKey = (cell: Cell) => `${cell.lane}:${cell.col}`;
-const keyCell = (key: string): Cell => {
-  const [lane, col] = key.split(':').map(Number);
-  return { lane, col };
-};
-const sameCell = (a: Cell | null, b: Cell | null) => a !== null && b !== null && a.lane === b.lane && a.col === b.col;
-
-/**
- * Planta (o mina, T-009, o muro, T-024) pulsada con el boton aun abajo: si el puntero se mueve lo bastante, empieza a
- * arrastrarse (T-006).
- */
-interface PlantPress {
-  /** Una disparadora (para fusionarla o seleccionarla) o un elemento sembrado, mina o muro (para infundir con el). */
-  kind: 'plant' | 'element';
-  cell: Cell;
-  pointerId: number;
-  x: number;
-  y: number;
-}
-
-/**
- * Arrastre en curso de una planta para fusionarla con otra (T-006), o de una mina (T-009) o un muro (T-024) para infundir
- * una disparadora. Mientras dura, lo arrastrado sigue en su casilla.
- */
-interface PlantDrag {
-  kind: 'plant' | 'element';
-  from: Cell;
-  pointerId: number;
-  /** Del punto pulsado a los pies de la planta, en anchos de casilla (ver `dragGround`). */
-  grab: { x: number; y: number };
-  view: FusionDragView;
-  /** Casillas de las plantas sobre las que se puede soltar ahora mismo (fusionar o infundir). */
-  targets: Cell[];
-  /** Casilla bajo la planta arrastrada, si cae en el tablero. */
-  over: Cell | null;
-  /** Ancho de casilla de la ultima posicion valida (para cuando el puntero sale por encima del horizonte). */
-  cellWidth: number;
-}
-
-/**
- * Disparadora en la mano para recolocarla con el poder (T-021). Mientras dura, sigue en su casilla medio transparente. Se
- * elige con un toque (y espera el toque en su destino) o se arrastra hasta el (`dragging`), como al fusionar.
- */
-interface Relocation {
-  from: Cell;
-  view: FusionDragView;
-  /** Del punto pulsado a sus pies, en anchos de casilla (ver `dragGround`); 0 tras elegirla con un toque. */
-  grab: { x: number; y: number };
-  cellWidth: number;
-  /** Casilla bajo la planta que se lleva, si cae en el tablero. */
-  over: Cell | null;
-  /** Puntero que la tiene pulsada: si se mueve lo bastante, se arrastra. Null tras soltarla sin moverla. */
-  pointerId: number | null;
-  press: { x: number; y: number };
-  dragging: boolean;
-}
-
-/**
- * Lo que se puede inspeccionar con doble clic (T-010): lo sembrado en una casilla (planta, mina, muro o, T-021, bloque de
- * hielo) o un enemigo.
- */
-type InfoTarget = { kind: 'plant' | 'mine' | 'wall' | 'ice'; cell: Cell } | { kind: 'enemy'; id: number };
-
-const infoKey = (target: InfoTarget) => (target.kind === 'enemy' ? `enemy:${target.id}` : `${target.kind}:${cellKey(target.cell)}`);
+import { CoinDrops } from './board/coins';
+import { tourArtOf, tourBoardOf } from './board/tourBoard';
+import { infoOf } from './board/info';
+import { bossInfo, overloadInfo, powersInfo, roundInfo } from './board/hud';
+import { DEBUG, LOOK, MICHELANGELO_LANDING_MS, STRESS } from './board/look';
+import { cellKey, infoKey, keyCell, sameCell, type InfoTarget, type PlantDrag, type PlantPress, type Relocation } from './board/state';
 
 /** Datos con los que arranca la escena (ver createGame). */
 export interface BoardSceneData {
@@ -442,9 +270,8 @@ export class BoardScene extends Phaser.Scene {
   private speed: GameSpeed = NORMAL_SPEED;
   /** Ultimo `tourBoard` enviado, para avisar solo cuando cambia. */
   private tourBoardKey = '';
-  /** Monedas del suelo que ya se pueden recoger (T-013, pista de la moneda), por id: donde estan en el mundo y su tamano. */
-  private coinSpots = new Map<number, { x: number; y: number; size: number }>();
-  private coinSeq = 0;
+  /** Monedas del suelo y las que vuelan al saldo (`board/coins.ts`). */
+  private coins!: CoinDrops;
   private created = false;
 
   constructor() {
@@ -508,7 +335,7 @@ export class BoardScene extends Phaser.Scene {
     this.tourHold = false;
     this.speed = NORMAL_SPEED;
     this.tourBoardKey = '';
-    this.coinSpots = new Map();
+    this.coins = new CoinDrops(this, this.quality, { fx: () => this.fx, collect: (amount) => this.credit(amount), toPage: (x, y) => this.worldToPage(x, y) });
 
     registerTextures(this, this.quality.renderScale);
     this.fitView();
@@ -556,7 +383,7 @@ export class BoardScene extends Phaser.Scene {
   /** Lienzo y camara a la medida de la pantalla (ADR-0007, `fitCamera`). Las monedas del suelo cambian de sitio en la pagina. */
   private fitView(): void {
     fitCamera(this, this.quality.renderScale);
-    this.coinSpots.forEach((_spot, id) => this.emitCoin(id));
+    this.coins.refit();
   }
 
   /**
@@ -627,7 +454,7 @@ export class BoardScene extends Phaser.Scene {
     if (reward.kind === 'auto') {
       this.credit(reward.amount, at);
     } else {
-      this.spawnDroppedCoin(at, reward.amount);
+      this.coins.drop(at, reward.amount);
     }
   }
 
@@ -2368,9 +2195,8 @@ export class BoardScene extends Phaser.Scene {
     });
   }
 
-  /** Avisa al panel de poderes de sus cargas y de si se pueden usar ahora, solo si cambia. */
   private emitPowers(): void {
-    const info: PowerInfo[] = this.match.powers.map((slot) => ({ id: slot.id, level: slot.level, charges: slot.charges, blocker: powerBlocker(this.match, slot.id) }));
+    const info = powersInfo(this.match);
     const key = JSON.stringify(info);
     if (key === this.powersKey) return;
     this.powersKey = key;
@@ -2453,37 +2279,11 @@ export class BoardScene extends Phaser.Scene {
     return { kind: sown.kind === 'shooter' ? 'plant' : sown.kind, cell };
   }
 
-  /** Arma la ficha de lo inspeccionado con el estado de ahora y se la manda a React, que pausa el juego. */
+  /** Arma la ficha de lo inspeccionado con el estado de ahora (`infoOf`) y se la manda a React, que pausa el juego. */
   private openInfo(target: InfoTarget): void {
-    let data: EntityInfoData;
-    let subject: PortraitSubject;
-    if (target.kind === 'enemy') {
-      const enemy = this.match.enemies.find((e) => e.id === target.id);
-      if (!enemy) return;
-      data = enemyInfo(enemy, this.match.overload);
-      subject = { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: enemy.haste > 1, clone: enemy.clone, variant: enemy.variant, awake: enemy.statue?.awake };
-    } else if (target.kind === 'plant') {
-      const plant = plantAt(this.match, target.cell);
-      if (!plant) return;
-      data = shooterInfo(plant, target.cell, isUnlocked(this.match, 'levelUp') ? levelCap(this.match) : null, this.match.baseLevel);
-      const { cannons, element, level } = plant.shooter;
-      subject = { kind: 'shooter', cannons, element, level, baseLevel: this.match.baseLevel };
-    } else if (target.kind === 'wall') {
-      const wall = wallAt(this.match, target.cell);
-      if (!wall) return;
-      data = wallInfo(wall, target.cell, isUnlocked(this.match, infuseFeature('shield')));
-      subject = { kind: 'wall', wear: wallWear(wall.hp / SHIELD.wallHp) };
-    } else if (target.kind === 'ice') {
-      const block = iceAt(this.match, target.cell);
-      if (!block) return;
-      data = iceInfo(block, target.cell);
-      subject = { kind: 'ice', wear: iceWear(block.hp / block.maxHp) };
-    } else {
-      const mine = mineAt(this.match, target.cell);
-      if (!mine) return;
-      data = mineInfo(mine, target.cell);
-      subject = { kind: 'mine', element: mine.element, armed: mine.fuseMs !== null };
-    }
+    const info = infoOf(this.match, target);
+    if (!info) return;
+    const { data, subject } = info;
     // Un arrastre a medias no sobrevive a la pausa de la ficha.
     this.cancelDrag();
     EventBus.emit(GameEvents.entityInfo, { ...data, portrait: portraitUrl(this, subject, { floor: sceneryOf(this.match.outbreak).floor }) });
@@ -2603,6 +2403,24 @@ export class BoardScene extends Phaser.Scene {
     this.emitTourBoard();
   }
 
+  /** Dibujos de los bocadillos (`tourArtOf`): las mismas texturas del tablero, recortadas. */
+  private emitTourArt(): void {
+    EventBus.emit(GameEvents.tourArt, tourArtOf(this, this.match));
+  }
+
+  /** Lo que el tour puede senalar ahora mismo (`tourBoardOf`), en la pagina. Solo avisa si cambia. */
+  private emitTourBoard(): void {
+    const board = tourBoardOf(this.match, {
+      toPage: (x, y) => this.worldToPage(x, y),
+      mineFoot: (cell) => this.mineViews.get(cellKey(cell))?.foot(),
+      wallFoot: (cell) => this.wallViews.get(cellKey(cell))?.foot(),
+    });
+    const key = JSON.stringify(board);
+    if (key === this.tourBoardKey) return;
+    this.tourBoardKey = key;
+    EventBus.emit(GameEvents.tourBoard, board);
+  }
+
   /** El jugador acaba de hacer algo que un tour puede estar ensenando. Si se oye (T-014), suena desde su casilla. */
   private emitAction(action: PlayerAction, cell: Cell | null = null): void {
     EventBus.emit(GameEvents.playerAction, action);
@@ -2610,313 +2428,8 @@ export class BoardScene extends Phaser.Scene {
     if (cue) sfx.play(cue.id, cue.pan);
   }
 
-  /** Dibujos de los bocadillos: las mismas texturas del tablero, recortadas (como la foto de la ficha, sin fondo). */
-  private emitTourArt(): void {
-    const cutout = (subject: PortraitSubject) => portraitUrl(this, subject, { backdrop: false });
-    const shooter = (cannons: 1 | 2, element: ElementType | null) => cutout({ kind: 'shooter', cannons, element, level: 1 });
-    const mine = (element: 'fire' | 'ice', armed: boolean) => cutout({ kind: 'mine', element, armed });
-    const art: TourArt = {
-      shooter: shooter(1, null),
-      shooter2: shooter(2, null),
-      shooterFire: shooter(1, 'fire'),
-      shooterIce: shooter(1, 'ice'),
-      shooterShield: shooter(1, 'shield'),
-      fireMine: mine('fire', false),
-      fireMineArmed: mine('fire', true),
-      iceMine: mine('ice', false),
-      iceMineArmed: mine('ice', true),
-      wall: cutout({ kind: 'wall', wear: 0 }),
-      grenade: cutout({ kind: 'grenade' }),
-      iceBlock: cutout({ kind: 'ice', wear: 0 }),
-      spitter: cutout({ kind: 'enemy', enemy: 'spitter', level: 1, enraged: false, hasted: false }),
-      worm: cutout({ kind: 'enemy', enemy: 'worm', level: 1, enraged: false, hasted: false }),
-    };
-    // El suelo de los dibujos: el CSS pinta el del jardin; otro escenario manda el suyo (T-054).
-    const scenery = sceneryOf(this.match.outbreak);
-    if (scenery.floor.id !== GARDEN_SCENERY.floor.id) art.ground = tourGroundUrl(scenery.floor);
-    EventBus.emit(GameEvents.tourArt, art);
-  }
-
-  /** Lo que el tour puede senalar ahora mismo, en la pagina. Solo avisa si cambia. */
-  private emitTourBoard(): void {
-    const cells = tourCells(this.match);
-    const spots: TourBoard['spots'] = {};
-    const areas: TourBoard['areas'] = {};
-    if (cells.sowCell) spots.sowCell = this.cellSpot(cells.sowCell);
-    if (cells.mineCell) spots.mineCell = this.cellSpot(cells.mineCell);
-    if (cells.shooter) {
-      spots.shooter = this.plantSpot(cells.shooter);
-      areas.shooterLane = this.boardArea(cells.shooter.col, BOARD.columns, cells.shooter.lane, cells.shooter.lane + 1);
-    }
-    if (cells.infusable) spots.infusable = this.plantSpot(cells.infusable);
-    // Escudo (T-024): donde sembrar el muro, el muro sembrado y la disparadora que se puede infundir con escudo.
-    if (cells.wallCell) spots.wallCell = this.cellSpot(cells.wallCell);
-    if (cells.wall) spots.wall = this.wallSpot(cells.wall);
-    if (cells.shieldInfusable) spots.shieldInfusable = this.plantSpot(cells.shieldInfusable);
-    // T-037: el muro que se puede llevar a una disparadora y esa disparadora.
-    if (cells.wallInfusion) {
-      spots.wallSource = this.wallSpot(cells.wallInfusion.wall);
-      spots.wallTarget = this.plantSpot(cells.wallInfusion.target);
-    }
-    if (cells.mineInfusion) {
-      spots.mine = this.mineSpot(cells.mineInfusion.mine);
-      spots.mineTarget = this.plantSpot(cells.mineInfusion.target);
-    }
-    if (cells.fusion) {
-      spots.fuseFrom = this.plantSpot(cells.fusion.from);
-      spots.fuseTo = this.plantSpot(cells.fusion.to);
-    }
-    const { fire, ice } = cells.mines;
-    if (fire) {
-      spots.fireMine = this.mineSpot(fire);
-      spots.fireBlast = this.blastSpot(fire);
-    }
-    if (ice) {
-      spots.iceMine = this.mineSpot(ice);
-      spots.iceBlast = this.blastSpot(ice);
-    }
-    // Poderes (T-021): adonde recolocar la disparadora senalada, donde lanzar la granada (y su alcance) y el muro de hielo.
-    if (cells.relocateTo) spots.relocateTo = this.cellSpot(cells.relocateTo);
-    spots.grenadeCell = this.cellSpot(cells.grenadeCell);
-    spots.grenadeBlast = this.blastSpot(cells.grenadeCell, grenadeAt(powerLevel(this.match, 'grenade')).radius);
-    if (cells.iceWallCell) spots.iceWallCells = this.iceWallSpot(cells.iceWallCell);
-    areas.exit = this.boardArea(LOOK.tourSpot.exitFromX, 0, 0, BOARD.lanes);
-    const board: TourBoard = { spots, areas };
-    const key = JSON.stringify(board);
-    if (key === this.tourBoardKey) return;
-    this.tourBoardKey = key;
-    EventBus.emit(GameEvents.tourBoard, board);
-  }
-
-  /** Elipse de la pagina con centro en un punto del mundo y radios en unidades del mundo. */
-  private pageSpot(x: number, y: number, rx: number, ry: number): TourSpot {
-    const center = this.worldToPage(x, y);
-    const edge = this.worldToPage(x + rx, y + ry);
-    return { x: center.pageX, y: center.pageY, rx: Math.abs(edge.pageX - center.pageX), ry: Math.abs(edge.pageY - center.pageY) };
-  }
-
-  /** Una casilla del suelo, algo mayor que ella. */
-  private cellSpot(cell: Cell): TourSpot {
-    const center = cellCenter(cell);
-    const at = perspective.toScreen(center);
-    const top = perspective.toScreen({ x: center.x, y: cell.lane }).y;
-    const bottom = perspective.toScreen({ x: center.x, y: cell.lane + 1 }).y;
-    const grow = LOOK.tourSpot.cell;
-    return this.pageSpot(at.x, at.y, (perspective.cellWidthAt(center) / 2) * grow, ((bottom - top) / 2) * grow);
-  }
-
-  /** El cuerpo de la disparadora de una casilla. */
-  private plantSpot(cell: Cell): TourSpot {
-    const { screen, cellWidth } = plantPlacement(cell);
-    const { up, rx, ry } = LOOK.tourSpot.plant;
-    return this.pageSpot(screen.x, screen.y - cellWidth * up, cellWidth * rx, cellWidth * ry);
-  }
-
-  /** El cuerpo de la mina de una casilla. */
-  private mineSpot(cell: Cell): TourSpot {
-    const { screen, cellWidth } = plantPlacement(cell);
-    const foot = this.mineViews.get(cellKey(cell))?.foot() ?? screen;
-    const { up, rx, ry } = LOOK.tourSpot.mine;
-    return this.pageSpot(foot.x, foot.y - cellWidth * up, cellWidth * rx, cellWidth * ry);
-  }
-
-  /** El cuerpo del muro de una casilla (T-024): mas ancho y algo mas alto que una disparadora. */
-  private wallSpot(cell: Cell): TourSpot {
-    const { screen, cellWidth } = plantPlacement(cell);
-    const foot = this.wallViews.get(cellKey(cell))?.foot() ?? screen;
-    const { up, rx, ry } = LOOK.tourSpot.wall;
-    return this.pageSpot(foot.x, foot.y - cellWidth * up, cellWidth * rx, cellWidth * ry);
-  }
-
-  /**
-   * Las casillas del muro de hielo (T-021; tres, o mas con su nivel, T-022) que se pone apuntando a `cell`: una elipse alta
-   * sobre su columna, del primer carril al ultimo.
-   */
-  private iceWallSpot(cell: Cell): TourSpot {
-    const cells = iceWallCellsIn(this.match, cell);
-    const first = cells[0].lane;
-    const last = cells[cells.length - 1].lane;
-    const center = { x: cell.col + 0.5, y: (first + last + 1) / 2 };
-    const at = perspective.toScreen(center);
-    // La elipse de siempre cubre tres carriles; con mas, crece en proporcion.
-    const lane = (perspective.toScreen({ x: center.x, y: center.y + 0.5 }).y - perspective.toScreen({ x: center.x, y: center.y - 0.5 }).y) * (cells.length / ICE_WALL.span);
-    const { rx, ry } = LOOK.tourSpot.iceWall;
-    return this.pageSpot(at.x, at.y, perspective.cellWidthAt(center) * rx, lane * ry);
-  }
-
-  /** Hasta donde llega la explosion de una casilla (la de la mina, `MINE.blastRadius`, o la de la granada), aplastado por la camara. */
-  private blastSpot(cell: Cell, radius: number = MINE.blastRadius): TourSpot {
-    const center = cellCenter(cell);
-    const at = perspective.toScreen(center);
-    const top = perspective.toScreen({ x: center.x, y: center.y - radius }).y;
-    const bottom = perspective.toScreen({ x: center.x, y: center.y + radius }).y;
-    return this.pageSpot(at.x, at.y, perspective.cellWidthAt(center) * radius, (bottom - top) / 2);
-  }
-
-  /** Contorno en la pagina de un trozo del tablero (de `x0` a `x1` en columnas y de `y0` a `y1` en carriles). */
-  private boardArea(x0: number, x1: number, y0: number, y1: number): PagePoint[] {
-    return [
-      { x: x0, y: y0 },
-      { x: x1, y: y0 },
-      { x: x1, y: y1 },
-      { x: x0, y: y1 },
-    ].map((corner) => {
-      const at = perspective.toScreen(corner);
-      return this.worldToPage(at.x, at.y);
-    });
-  }
-
-  /** Avisa a React de donde esta una moneda del suelo que ya se puede recoger (T-013). */
-  private emitCoin(id: number): void {
-    const spot = this.coinSpots.get(id);
-    if (!spot) return;
-    const at = this.worldToPage(spot.x, spot.y);
-    const edge = this.worldToPage(spot.x + spot.size, spot.y);
-    EventBus.emit(GameEvents.coinDropped, { id, at, size: Math.abs(edge.pageX - at.pageX) });
-  }
-
-  /** La moneda del suelo se recogio o se perdio. */
-  private coinGone(id: number, collected: boolean): void {
-    if (this.coinSpots.delete(id)) EventBus.emit(GameEvents.coinGone, { id, collected });
-  }
-
   // -------------------------------------------------------------------------
   // Monedas
-
-  /**
-   * Moneda en el suelo: se cobra (con el extra ya incluido en `amount`) solo si el jugador hace clic. Se queda donde
-   * cae, pero se pinta por encima de enemigos y matas (T-010, `DEPTH.droppedCoins`) para que siempre se vea; su sombra
-   * sigue en el suelo, tapada por lo que pase por encima.
-   */
-  private spawnDroppedCoin(at: BoardPoint, amount: number): void {
-    const cellWidth = perspective.cellWidthAt(at);
-    const ground = perspective.toScreen(at);
-    const size = cellWidth * LOOK.coinSize;
-    const hover = cellWidth * LOOK.coinHover;
-    const landX = ground.x + Phaser.Math.FloatBetween(-0.25, 0.25) * cellWidth;
-    const restY = ground.y - hover;
-    // Entre monedas, la de delante (mas abajo en pantalla) tapa a la de atras.
-    const depth = DEPTH.droppedCoins + ground.y / VIEW.height;
-
-    const shadow = this.add
-      .image(landX, ground.y, TEX.shadow)
-      .setDisplaySize(size * 1.2, size * 0.38)
-      .setAlpha(0)
-      .setDepth(entityDepth(ground.y) - 0.5);
-    const glow = this.add
-      .image(landX, restY, TEX.glow)
-      .setDisplaySize(size * 2.4, size * 2.4)
-      .setTint(0xffe27a)
-      .setBlendMode(Phaser.BlendModes.ADD)
-      .setAlpha(0)
-      .setVisible(this.quality.glows)
-      .setDepth(depth - 0.002);
-    const coin = this.add.image(ground.x, restY, TEX.coin).setDisplaySize(size, size).setDepth(depth);
-    const label = this.add
-      .text(landX, restY - size * 0.95, `+${amount}`, this.fx.textStyle({ fontSize: Math.round(size * 0.5) }))
-      .setOrigin(0.5)
-      .setAlpha(0)
-      .setDepth(depth + 0.001);
-    // La moneda gira estrechandose; el clic lo recibe una zona fija y algo mas grande para que sea facil acertar.
-    const hit = this.add.zone(landX, restY, size * 1.6, size * 1.6).setDepth(depth + 0.002);
-    const parts = [shadow, glow, coin, label, hit];
-    const coinScale = coin.scaleX;
-    const id = ++this.coinSeq;
-
-    let collected = false;
-    const startIdle = () => {
-      if (collected) return;
-      hit.setInteractive({ useHandCursor: true });
-      // Ya se puede recoger: React la senala si toca la pista de la moneda (T-013).
-      this.coinSpots.set(id, { x: landX, y: restY, size });
-      this.emitCoin(id);
-      this.tweens.add({ targets: [shadow, label], alpha: 1, duration: 200 });
-      this.tweens.add({ targets: glow, alpha: { from: 0.25, to: 0.7 }, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
-      this.tweens.add({ targets: [coin, glow, hit], y: restY - cellWidth * 0.06, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
-      this.tweens.add({ targets: label, y: label.y - cellWidth * 0.06, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
-      this.tweens.add({ targets: coin, scaleX: coinScale * 0.2, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
-    };
-
-    // Sale despedida del enemigo, cae y rebota.
-    this.tweens.add({ targets: coin, x: landX, duration: 700 });
-    this.tweens.add({
-      targets: coin,
-      y: restY - cellWidth * 0.7,
-      duration: 260,
-      ease: 'Quad.Out',
-      onComplete: () => this.tweens.add({ targets: coin, y: restY, duration: 440, ease: 'Bounce.Out', onComplete: startIdle }),
-    });
-
-    const blink = this.time.delayedCall(ECONOMY.dropLifetimeMs * LOOK.coinBlinkFrom, () => {
-      this.tweens.add({ targets: [coin, label], alpha: 0.3, duration: 150, yoyo: true, repeat: -1 });
-    });
-    const expire = this.time.delayedCall(ECONOMY.dropLifetimeMs, () => {
-      collected = true;
-      this.coinGone(id, false);
-      hit.disableInteractive();
-      this.tweens.killTweensOf(parts);
-      this.tweens.add({
-        targets: parts,
-        alpha: 0,
-        scaleY: 0,
-        duration: 260,
-        ease: 'Back.In',
-        onComplete: () => parts.forEach((part) => part.destroy()),
-      });
-    });
-
-    hit.once(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, () => {
-      if (collected) return;
-      collected = true;
-      this.coinGone(id, true);
-      blink.remove();
-      expire.remove();
-      this.tweens.killTweensOf(parts);
-      [shadow, glow, label, hit].forEach((part) => part.destroy());
-      coin.setScale(coinScale);
-      this.credit(amount);
-      sfx.play('coin', panAt(at.x, BOARD.columns));
-      this.fx.floatText(`+${amount}`, coin.x, coin.y - size);
-      this.fx.sparkles(coin.x, coin.y, 14);
-      this.flyToBalance(coin, coinScale);
-    });
-  }
-
-  /** Moneda que se cobra sola: aparece, brilla y vuela al marcador. */
-  private spawnAutoCoin(at: BoardPoint): void {
-    const cellWidth = perspective.cellWidthAt(at);
-    const ground = perspective.toScreen(at);
-    const coin = this.add
-      .image(ground.x, ground.y - cellWidth * LOOK.coinHover, TEX.coin)
-      .setDepth(DEPTH.floatText - 2)
-      .setScale(0);
-    const scale = (cellWidth * LOOK.coinSize) / coin.width;
-    this.fx.sparkles(coin.x, coin.y, 8);
-    this.tweens.add({
-      targets: coin,
-      scale,
-      y: coin.y - cellWidth * 0.25,
-      duration: 260,
-      ease: 'Back.Out',
-      onComplete: () => this.flyToBalance(coin, scale),
-    });
-  }
-
-  private flyToBalance(coin: Phaser.GameObjects.Image, scale: number): void {
-    coin.setDepth(DEPTH.floatText - 2);
-    // El saldo esta en la esquina de la pantalla, que depende de la proporcion de la ventana.
-    const view = this.cameras.main.worldView;
-    this.tweens.add({
-      targets: coin,
-      x: view.right - LOOK.coinTargetFromCorner.x,
-      y: view.top + LOOK.coinTargetFromCorner.y,
-      scale: scale * 0.6,
-      angle: 200,
-      duration: 650,
-      ease: 'Cubic.In',
-      onComplete: () => coin.destroy(),
-    });
-  }
 
   private credit(amount: number, at?: BoardPoint): void {
     this.match = earn(this.match, amount);
@@ -2929,7 +2442,7 @@ export class BoardScene extends Phaser.Scene {
     const show = () => {
       const ground = perspective.toScreen(at);
       this.fx.floatText(`+${amount}`, ground.x, ground.y - perspective.cellWidthAt(at) * 0.8);
-      this.spawnAutoCoin(at);
+      this.coins.auto(at);
     };
     if (delayMs > 0) this.time.delayedCall(delayMs, show);
     else show();
@@ -2956,66 +2469,16 @@ export class BoardScene extends Phaser.Scene {
 
   /** Avisa al HUD de la ronda en curso (T-007), solo si cambia: en la preparacion, la cuenta atras cambia cada segundo. */
   private emitRound(): void {
-    const { round, outbreak } = this.match;
-    const bossRound = bossRoundIndex(outbreak);
-    const info: RoundInfo = {
-      outbreak,
-      number: round.index + 1,
-      total: roundCount(outbreak),
-      bossRound: bossRound === null ? null : bossRound + 1,
-      phase: round.phase,
-      prepSeconds: round.phase === 'prep' ? Math.ceil(round.prepMs / 1000) : null,
-      cards: availableCards(this.match),
-      infusable: infusableElements(this.match),
-      notice: text().round.notices[outbreak]?.[round.index] ?? '',
-      seeds: this.match.seeds.earned,
-      powers: this.match.powers.map((slot) => slot.id),
-    };
+    const info = roundInfo(this.match);
     const key = JSON.stringify(info);
     if (key === this.roundKey) return;
     this.roundKey = key;
     EventBus.emit(GameEvents.roundChanged, info);
   }
 
-  /**
-   * Avisa al HUD de la vida del jefe, solo si cambia: de Creeper (T-008), su fase y sus umbrales de salto; de Elk Cloner
-   * (T-026), los versos que lleva hacia el poema entero y si lo esta anunciando; de Brain (T-039), si esta oculto y donde
-   * entra en su fase 2. Derrotado, la barra se queda a 0 hasta la
-   * victoria; si se escapo, se queda como estaba.
-   */
+  /** Avisa al HUD de la vida del jefe (`bossInfo`), solo si cambia. */
   private emitBoss(): void {
-    const boss = this.match.enemies.find((enemy) => isBoss(enemy.kind));
-    let info: BossInfo | null = this.lastBoss;
-    if (boss && isBoss(boss.kind)) {
-      const kind = boss.kind;
-      info = {
-        kind,
-        name: text().info.enemy.names[kind],
-        hp: Math.max(0, Math.ceil(boss.hp)),
-        // La estatua de Michelangelo (T-056): su vida entera crece cada vez que se vacia dormida.
-        maxHp: enemyFullHp(boss),
-        enraged: isEnraged(boss),
-        // Creeper marca donde salta; Brain (T-039), donde entra en su fase 2; Morris (T-051), donde se retira.
-        jumpAt: kind === 'creeper' ? [...CREEPER.jumpAt] : kind === 'brain' ? [BRAIN.enragedBelow] : kind === 'morris' ? [MORRIS.retreat.below] : [],
-        poem: boss.recital ? { sung: Math.min(boss.recital.sung, ELK_CLONER.poemEvery), every: ELK_CLONER.poemEvery, warning: poemWarning(boss) !== null } : null,
-        // Michelangelo (T-056): dormido (se recupera) o despierto, y si muerde sin pararse.
-        statue: boss.statue ? { awake: boss.statue.awake, chewing: boss.statue.awake && boss.attackMs !== null } : null,
-        hidden: boss.revealMs === null ? null : isHidden(boss),
-        // Morris (T-042): cada cuanto suelta ahora un gusano (MR-07), en decimas de segundo para no avisar al HUD en cada
-        // fotograma, si muerde algo sin pararse (MR-06) y su retirada (T-051).
-        brood:
-          kind === 'morris'
-            ? {
-                everyMs: Math.round(broodEveryMs(this.match.round.brood?.sinceMs ?? 0) / 100) * 100,
-                chewing: boss.attackMs !== null,
-                retreat: isBuried(boss) ? 'buried' : isRetreating(boss) ? 'back' : null,
-                rush: boss.retreat?.stage === 'done' ? boss.haste : null,
-              }
-            : null,
-      };
-    } else if (this.lastBoss && !this.lostToBoss) {
-      info = { ...this.lastBoss, hp: 0 };
-    }
+    const info = bossInfo(this.match, this.lastBoss, this.lostToBoss);
     this.lastBoss = info;
     const key = JSON.stringify(info);
     if (key === this.bossKey) return;
@@ -3023,14 +2486,9 @@ export class BoardScene extends Phaser.Scene {
     EventBus.emit(GameEvents.bossChanged, info);
   }
 
-  /**
-   * Avisa al HUD de la barra de sobrecarga (T-042), solo si cambia: lo llena que esta (`overloadFill`) y si esta encendida.
-   * Null en un brote sin sobrecarga: no hay barra.
-   */
+  /** Avisa al HUD de la barra de sobrecarga (T-042, `overloadInfo`), solo si cambia. */
   private emitOverload(): void {
-    const info: OverloadInfo | null = hasOverload(this.match.outbreak)
-      ? { fill: overloadFill(this.match), active: this.match.overload, offBelow: OVERLOAD.offBelow }
-      : null;
+    const info = overloadInfo(this.match);
     const key = JSON.stringify(info);
     if (key === this.overloadKey) return;
     this.overloadKey = key;

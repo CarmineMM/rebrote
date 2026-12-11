@@ -1,3 +1,10 @@
+/**
+ * Carta del HUD. Al pulsarla queda elegida; se juega arrastrandola hasta una casilla
+ * o haciendo clic despues en la casilla. Pulsar otra vez la elegida la suelta, y soltarla arrastrada donde no se puede
+ * jugar, tambien (T-045). React solo avisa a Phaser por EventBus.
+ * Una carta de elemento sobre una disparadora de N canones muestra lo que costaria infundirla ("x3 = 225"),
+ * en rojo si no alcanza (D-04).
+ */
 import { useId, type PointerEvent as ReactPointerEvent } from 'react';
 import { canAfford, cardCost, type CardId } from '../game/core/match';
 import { EventBus, GameEvents, type CardPreview, type PagePoint } from '../game/EventBus';
@@ -19,13 +26,6 @@ const toPagePoint = (event: PointerEvent): PagePoint => ({ pageX: event.pageX, p
 const inside = (box: DOMRect, event: PointerEvent) =>
   event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
 
-/**
- * Carta del HUD. Al pulsarla queda elegida; se juega arrastrandola hasta una casilla
- * o haciendo clic despues en la casilla. Pulsar otra vez la elegida la suelta, y soltarla arrastrada donde no se puede
- * jugar, tambien (T-045). React solo avisa a Phaser por EventBus.
- * Una carta de elemento sobre una disparadora de N canones muestra lo que costaria infundirla ("x3 = 225"),
- * en rojo si no alcanza (D-04).
- */
 export function Card({ card, label, balance, selected, preview = null, canInfuse = false }: CardProps) {
   const cost = cardCost(card);
   const disabled = balance === null || !canAfford(balance, cost);

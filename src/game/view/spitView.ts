@@ -1,3 +1,8 @@
+/**
+ * Escupitajo del escupidor en vuelo (T-007): una gota de moco que sale bombeada de su boca y vuela a la izquierda
+ * por su carril, girando un poco, con una sombrita en el suelo. Sigue al estado en `sync`; no decide nada.
+ * Uno que se vuelve a pintar al continuar la partida (cambio de calidad) no sabe de donde salio y vuela recto.
+ */
 import * as Phaser from 'phaser';
 import { ENEMIES } from '../config/balance';
 import type { Spit } from '../core/combat';
@@ -22,11 +27,6 @@ const SPIT_LOOK = {
   ring: 0x39ff88,
 } as const;
 
-/**
- * Escupitajo del escupidor en vuelo (T-007): una gota de moco que sale bombeada de su boca y vuela a la izquierda
- * por su carril, girando un poco, con una sombrita en el suelo. Sigue al estado en `sync`; no decide nada.
- * Uno que se vuelve a pintar al continuar la partida (cambio de calidad) no sabe de donde salio y vuela recto.
- */
 export class SpitView {
   private readonly blob: Phaser.GameObjects.Image;
   private readonly shadow: Phaser.GameObjects.Image;

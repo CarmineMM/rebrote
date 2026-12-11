@@ -1,6 +1,3 @@
-import { BARROW, EXIT, HER_ON_TOWER, barrowLandings } from './leavingArt';
-import type { Cinematic } from './shots';
-
 /**
  * La cinematica de la salida del refugio (T-057, guion en `docs/tasks/T-057-cinematica-salida.md`): abre el segundo acto
  * al empezar el brote 5 por primera vez. Dos escenas, como un tebeo: "Antes del alba" (Patty carga la carretilla en el
@@ -12,6 +9,9 @@ import type { Cinematic } from './shots';
  * Los planos de afuera comparten capas: el mismo cielo, la misma torre y el mismo camino, vistos desde otro sitio. Las nubes
  * van a la deriva con un vaiven muy lento (`sway`): en lo que dura un plano solo se ve que se mueven hacia un lado.
  */
+import { BARROW, EXIT, HER_ON_TOWER, barrowLandings } from './leavingArt';
+import type { Cinematic } from './shots';
+
 export const LEAVING: Cinematic = {
   scenes: ['dawn', 'outside'],
   autoAdvance: { holdMs: 3000, captionMs: 3800 },

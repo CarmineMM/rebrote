@@ -1,7 +1,3 @@
-import { AUDIO, SFX, SFX_IDS, sfxFiles, type SfxBus, type SfxId } from '../config/audio';
-import type { SfxCue } from './cues';
-import { VoiceGate, jitteredVolume, pickFormat, pickVariant, pitchRate, volumeGain, type AudioFormat } from './voices';
-
 /**
  * El unico que reproduce sonidos (T-014, ADR-0013). Escenas, vistas y componentes piden `sfx.play(id)`; aqui se decide
  * si suena (volumen, pausa, limites de voces) y se reproduce con Web Audio.
@@ -15,6 +11,9 @@ import { VoiceGate, jitteredVolume, pickFormat, pickVariant, pitchRate, volumeGa
  * - **Pestana oculta y aviso de girar la pantalla.** El contexto entero se suspende: no suena nada.
  * - **Sin audio** (navegador sin Web Audio, archivo que falla): el juego sigue en silencio, sin errores.
  */
+import { AUDIO, SFX, SFX_IDS, sfxFiles, type SfxBus, type SfxId } from '../config/audio';
+import type { SfxCue } from './cues';
+import { VoiceGate, jitteredVolume, pickFormat, pickVariant, pitchRate, volumeGain, type AudioFormat } from './voices';
 
 interface Voice {
   readonly source: AudioBufferSourceNode;

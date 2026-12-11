@@ -1,6 +1,3 @@
-import { useLayoutEffect, useState, type RefObject } from 'react';
-import { roundFitsBesideLives } from './hudFit';
-
 /**
  * Si la ronda no cabe al lado de los corazones en la primera fila del HUD (`roundFitsBesideLives`). El HUD lleva entonces
  * `is-tight` y, en el movil en horizontal, la ronda baja debajo de los corazones (la regla esta en el CSS; en pantallas
@@ -8,6 +5,9 @@ import { roundFitsBesideLives } from './hudFit';
  * Lo que se mide no depende de donde esta la ronda, asi que moverla no hace que cambie de idea.
  * `watch`: cambia cuando aparecen o desaparecen las piezas (al entrar en el tablero, al llegar la primera ronda).
  */
+import { useLayoutEffect, useState, type RefObject } from 'react';
+import { roundFitsBesideLives } from './hudFit';
+
 export function useHudFit(hudRef: RefObject<HTMLElement | null>, watch: unknown): boolean {
   const [tight, setTight] = useState(false);
   useLayoutEffect(() => {

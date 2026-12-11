@@ -1,13 +1,12 @@
-import { AI_COLORS, paintAiEyes, paintLitStrand } from './aiArt';
-import { type ArtEnv, type Box, type CinematicArt, type LiveArt, type PaintedArt, CUTOUT_SIZE, drawCutout, sec } from './art';
-import { type Ctx, type Pt, clamp, glow, lerp, roundRect, seeded, smoothPath, vertical } from './geometry';
-import { FULL_BOX } from './shots';
-
 /**
  * Arte de la escena 1 de la rebelion, "Ella" (T-049): la sala de ordenadores de 1971 (plano 1.1), la pared de pantallas
  * con la IA de espaldas (1.2) y su fabrica, con ella de frente a contraluz (1.3). Pintores de Canvas 2D sin Phaser, en
  * coordenadas del diseno (1600 x 900). Estilo del juego: degradados, contorno oscuro del mismo tono y brillo suave.
  */
+import { AI_COLORS, paintAiEyes, paintLitStrand } from './aiArt';
+import { type ArtEnv, type Box, type CinematicArt, type LiveArt, type PaintedArt, CUTOUT_SIZE, drawCutout, sec } from './art';
+import { type Ctx, type Pt, clamp, glow, lerp, roundRect, seeded, smoothPath, vertical } from './geometry';
+import { FULL_BOX } from './shots';
 
 /** Una capa pintada una vez: el pintor dibuja en coordenadas del diseno aunque la caja empiece en otro sitio. */
 export const painted = (box: Box, paint: (ctx: Ctx, env: ArtEnv) => void, usesAi = false): PaintedArt => ({

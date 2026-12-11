@@ -1,3 +1,8 @@
+/**
+ * Creditos (T-011, I-09): autor, desarrollo con Claude (con su logo), estetica inspirada en Plants vs. Zombies, la
+ * musica (T-015: titulo, autor y licencia de cada pista) y los creditos tecnicos con el aviso de marca. Van en el panel
+ * de la derecha del menu de inicio.
+ */
 import type { RefObject } from 'react';
 import { LICENSE_URLS, MUSIC_TRACKS, MUSIC_TRACK_IDS } from '../game/config/music';
 import { ClaudeLogo } from './ClaudeLogo';

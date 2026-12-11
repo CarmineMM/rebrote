@@ -1,15 +1,16 @@
-import { BOARD } from '../../config/balance';
-import { P, boardPath, boardRect, cwAt } from '../boardCanvas';
-import { type Ctx, ellipse, leafShape } from '../canvasKit';
-import { between, pick, seededRandom } from '../random';
-import type { FloorDesign, FloorGrid } from './design';
-
 /**
  * Propuesta A de T-050: bancales del huerto. Cada carril es un bancal de tierra labrada con surcos a lo largo, un poco
  * levantado y con su tabla delante; entre bancales, un pasillo estrecho de hierba. Las columnas las marcan estaquillas:
  * con las columnas insinuadas (SU-03), solo en el borde de atras y en el de delante; a la vista, en todos los pasillos y
  * con una cuerda de siembra de lado a lado de cada bancal.
+ *
+ * Geometria pura: `bedBand` y `bedStakes`; el suelo es `BEDS_FLOOR`.
  */
+import { BOARD } from '../../config/balance';
+import { P, boardPath, boardRect, cwAt } from '../boardCanvas';
+import { type Ctx, ellipse, leafShape } from '../canvasKit';
+import { between, pick, seededRandom } from '../random';
+import type { FloorDesign, FloorGrid } from './design';
 
 /** Medidas de los bancales, en casillas (x) y carriles (y). */
 export const BEDS = {

@@ -1,13 +1,17 @@
+/**
+ * Efectos de respuesta compartidos por la escena y las vistas de plantas, gusanos y balas:
+ * rafagas de particulas, anillos, destellos y textos flotantes. Todo con el reloj y los tweens
+ * de la escena (la pausa lo congela) y enganchado al nivel grafico (ADR-0006).
+ *
+ * Rafagas de particulas: tierra, chispas, hojas, pixeles, jugo, llamas, brasas, humo, copos, esquirlas de hielo, vaho,
+ * moco, esquirlas de acero, astillas de corteza y notas musicales del Minstrel. Anillos (tambien tumbados en el suelo),
+ * destellos y textos flotantes.
+ */
 import * as Phaser from 'phaser';
 import { DEPTH } from './layout';
 import type { QualityProfile } from './quality';
 import { TEX, artInv } from './textures';
 
-/**
- * Efectos de respuesta compartidos por la escena y las vistas de plantas, gusanos y balas:
- * rafagas de particulas, anillos, destellos y textos flotantes. Todo con el reloj y los tweens
- * de la escena (la pausa lo congela) y enganchado al nivel grafico (ADR-0006).
- */
 export interface FloatTextOptions {
   color?: string;
   stroke?: string;

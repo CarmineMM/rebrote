@@ -1,14 +1,14 @@
+/**
+ * Todos los paisajes (T-054): el jardin del refugio y las propuestas de afuera. Solo lo usan la galeria de desarrollo
+ * (`/proposals/escenario.html`) y los tests: el juego importa solo los suyos (`SCENERY_OF_ACT` en `scenery.ts`), asi que los
+ * demas no entran en `npm run build`.
+ */
 import { CITY_LANDSCAPE } from './city';
 import type { LandscapeDesign } from './design';
 import { FIELD_LANDSCAPE } from './field';
 import { GARDEN_LANDSCAPE } from './garden';
 import { SCRAPYARD_LANDSCAPE } from './scrapyard';
 
-/**
- * Todos los paisajes (T-054): el jardin del refugio y las propuestas de afuera. Solo lo usan la galeria de desarrollo
- * (`/proposals/escenario.html`) y los tests: el juego importa solo los suyos (`SCENERY_OF_ACT` en `scenery.ts`), asi que los
- * demas no entran en `npm run build`.
- */
 export const LANDSCAPE_DESIGNS: readonly LandscapeDesign[] = [GARDEN_LANDSCAPE, CITY_LANDSCAPE, SCRAPYARD_LANDSCAPE, FIELD_LANDSCAPE];
 
 /** Nombre corto y letra de cada paisaje en la galeria, y la idea en una frase. */

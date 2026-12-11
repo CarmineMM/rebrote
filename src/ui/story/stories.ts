@@ -1,3 +1,8 @@
+/**
+ * Las vinetas de la historia (T-031, ADR-0019): que secuencias hay, quien dice cada vineta y con que cara, y cuando sale
+ * cada secuencia. Sin React ni Phaser. Los textos estan en `story.lines` de `src/i18n/` (el guion de
+ * `docs/specs/04-historia.md`); aqui solo sus claves.
+ */
 import { OUTBREAKS } from '../../game/config/balance';
 import { STORY_MUSIC, type MusicTrackId } from '../../game/config/music';
 import { FIRST_OUTBREAK, isOutbreakId, type OutbreakId } from '../../game/core/outbreaks';
@@ -7,12 +12,6 @@ import { NICKNAME } from '../../game/playerName';
 import type { CharacterId, Expression } from '../../game/view/characters/design';
 import type { Dictionary } from '../../i18n';
 import { bossName } from '../outbreakName';
-
-/**
- * Las viñetas de la historia (T-031, ADR-0019): que secuencias hay, quien dice cada viñeta y con que cara, y cuando sale
- * cada secuencia. Sin React ni Phaser. Los textos estan en `story.lines` de `src/i18n/` (el guion de
- * `docs/specs/04-historia.md`); aqui solo sus claves.
- */
 
 /** Las secuencias del guion, cada una con sus viñetas en `STORIES`. */
 export type ScriptedStoryId = 'opening' | 'rebellion' | 'creeperDown' | 'pattyGreenhouse' | 'morrisOpening' | 'morrisDebate' | 'morrisDown' | 'leaving';

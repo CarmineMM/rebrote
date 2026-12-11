@@ -1,5 +1,3 @@
-import type { Cinematic } from './shots';
-
 /**
  * La cinematica de la rebelion (T-049, guion en `docs/tasks/T-049-motion-comic-rebelion.md`, seccion 4.1): dos escenas
  * de tres planos que narra Boxer al vencer a Creeper por primera vez. Un plano por paso de `STORIES.rebellion`, en el
@@ -9,6 +7,8 @@ import type { Cinematic } from './shots';
  * Otra cinematica es otra tabla como esta (y su arte), con su entrada en `CINEMATICS` (`cinematics.ts`): el reproductor
  * no cambia.
  */
+import type { Cinematic } from './shots';
+
 export const REBELLION: Cinematic = {
   scenes: ['her', 'refuge'],
   shots: [

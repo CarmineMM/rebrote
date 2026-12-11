@@ -1,11 +1,3 @@
-import { useState } from 'react';
-import { createRoot } from 'react-dom/client';
-import { LANGUAGES, setLanguage, type Language } from '../i18n';
-import { useLanguage } from '../ui/useText';
-import { MOCKUP_IDS, Mockup, type MockupId } from './greenhouseMockups';
-import '../styles.css';
-import './greenhouseLab.css';
-
 /**
  * Galeria de propuestas del Invernadero: `npm run dev` y abrir `/proposals/invernadero.html`. Tres maquetas con la tienda ya
  * abierta (poderes y disparadora juntos), el menu a la derecha y "Volver a la portada" abajo a la izquierda, cada una a
@@ -13,6 +5,13 @@ import './greenhouseLab.css';
  * los `@media` responden como en el juego. Se puede comprar y mejorar: el progreso vive solo en la pagina. No la ve el
  * jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
  */
+import { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { LANGUAGES, setLanguage, type Language } from '../i18n';
+import { useLanguage } from '../ui/useText';
+import { MOCKUP_IDS, Mockup, type MockupId } from './greenhouseMockups';
+import '../styles.css';
+import './greenhouseLab.css';
 
 const params = new URLSearchParams(location.search);
 const solo = MOCKUP_IDS.find((id) => id === params.get('solo')) ?? null;

@@ -1,3 +1,8 @@
+/**
+ * Dibujo animado del bocadillo de un tour (T-013): una escena pequena en bucle que cuenta el paso sin palabras (la carta
+ * vuela y brota la planta, las semillas van por su carril, el gusano suelta su moneda...). Las plantas, minas y gusanos
+ * son imagenes que compone la escena con sus texturas (regla 3); el resto (cartas, monedas, corazones, ondas) es HUD.
+ */
 import type { CSSProperties, ReactNode } from 'react';
 import { COSTS, ENEMIES } from '../../game/config/balance';
 import { refundOf, type CardId } from '../../game/core/match';
@@ -13,11 +18,6 @@ interface TourPictureProps {
   art: TourArt | null;
 }
 
-/**
- * Dibujo animado del bocadillo de un tour (T-013): una escena pequena en bucle que cuenta el paso sin palabras (la carta
- * vuela y brota la planta, las semillas van por su carril, el gusano suelta su moneda...). Las plantas, minas y gusanos
- * son imagenes que compone la escena con sus texturas (regla 3); el resto (cartas, monedas, corazones, ondas) es HUD.
- */
 export function TourPicture({ id, art }: TourPictureProps) {
   const pic = (key: TourArtKey, className: string, fallback: ReactNode = null) =>
     art ? <img className={`pic-art ${className}`} src={art[key]} alt="" draggable={false} /> : <span className={`pic-art ${className}`}>{fallback}</span>;

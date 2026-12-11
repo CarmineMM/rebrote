@@ -1,10 +1,9 @@
-import { GAME_SPEED } from '../config/balance';
-
 /**
  * Velocidad del juego (T-048, ADR-0008). Acelerar no cambia ninguna regla: la escena da a `stepRound`, `stepIncome` y
  * `stepCombat` mas tiempo de juego por cada fotograma (`gameDelta`) y el combate lo reparte en pasos de `MAX_STEP_MS`.
  * La velocidad no va en la partida guardada: toda partida, nueva o continuada, empieza en la primera (VJ-05).
  */
+import { GAME_SPEED } from '../config/balance';
 
 /** Una de las velocidades de `GAME_SPEED.steps`. */
 export type GameSpeed = (typeof GAME_SPEED.steps)[number];

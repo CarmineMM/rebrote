@@ -1,0 +1,551 @@
+/* Capas de la partida (T-059): pantalla de carga, panel de nivel de la planta, menu de pausa, semillas ganadas y aviso de lo
+   desbloqueado. */
+/* ---------- Carga ---------- */
+.loading {
+  position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 18px;
+  background: radial-gradient(ellipse at 50% 40%, #2e5a33 0%, #10200f 75%);
+  font-size: 1.1rem; font-weight: 800; color: #c8f59a; letter-spacing: 0.02em;
+  animation: fade-in 0.25s ease-out;
+}
+.loading-sprout { position: relative; width: 60px; height: 70px; }
+.loading-sprout::before {
+  content: ''; position: absolute; left: 27px; bottom: 0; width: 6px; height: 46px; border-radius: 3px;
+  background: linear-gradient(#7fcf5f, #3f9a35); transform-origin: bottom; animation: sprout-grow 1.2s ease-in-out infinite alternate;
+}
+.loading-sprout::after {
+  content: ''; position: absolute; left: 6px; top: 6px; width: 48px; height: 24px;
+  background:
+    radial-gradient(ellipse 12px 8px at 12px 12px, #7fcf5f 98%, transparent),
+    radial-gradient(ellipse 12px 8px at 36px 12px, #62c046 98%, transparent);
+  transform-origin: 50% 100%; animation: leaves-sway 1.2s ease-in-out infinite alternate;
+}
+@keyframes sprout-grow { from { transform: scaleY(0.6); } to { transform: scaleY(1); } }
+@keyframes leaves-sway { from { transform: translateY(14px) rotate(-8deg) scale(0.8); } to { transform: rotate(8deg) scale(1); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/*
+ * ---------- Aviso de girar la pantalla (ADR-0011) ----------
+ * Movil o tableta en vertical: tapa todo (tambien la pausa y la carga) con el fondo de la carga. Un movil de pie gira y
+ * se pone de lado; el jardin de su pantalla esta pintado en horizontal, asi que de pie sale tumbado y al girar queda
+ * derecho. Una flecha curva marca el sentido del giro.
+ */
+.rotate-notice {
+  position: absolute; inset: 0; z-index: 10; display: grid; place-content: center; justify-items: center; gap: 12px;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 50% 38%, #2e5a33 0%, #10200f 78%);
+  text-align: center; animation: fade-in 0.25s ease-out;
+}
+.rotate-art { position: relative; width: 168px; height: 150px; margin-bottom: 8px; }
+.rotate-arrow { position: absolute; right: 0; top: 0; width: 54px; height: 54px; overflow: visible; }
+.rotate-arrow path { fill: none; stroke: #ffe066; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 0 #5a3d00); }
+.rotate-arrow path:first-child { stroke-dasharray: 100; animation: arrow-draw 3.6s ease-in-out infinite; }
+.rotate-arrow-head { animation: arrow-head 3.6s ease-in-out infinite; }
+.rotate-phone {
+  position: absolute; left: 50%; top: 50%; width: 66px; height: 112px; margin: -56px 0 0 -33px;
+  border-radius: 14px; border: 3px solid #5fa54f;
+  background: linear-gradient(180deg, #2e5233 0%, #1b3020 100%);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.12);
+  animation: phone-turn 3.6s ease-in-out infinite;
+}
+/* Altavoz del movil. */
+.rotate-phone::before { content: ''; position: absolute; left: 50%; top: 4px; width: 16px; height: 3px; margin-left: -8px; border-radius: 2px; background: #142a17; }
+.rotate-screen {
+  position: absolute; inset: 11px 5px; overflow: hidden; border-radius: 6px; background: #8fd0ff;
+  animation: screen-glow 3.6s ease-in-out infinite;
+}
+/* El jardin mide como la pantalla tumbada y va girado 90 grados: el cesped queda a la izquierda del movil de pie. */
+.rotate-garden {
+  position: absolute; left: 50%; top: 50%; width: 84px; height: 50px; margin: -25px 0 0 -42px; transform: rotate(90deg);
+  background:
+    linear-gradient(180deg, transparent 62%, #4aa236 62%, #3b8a2c 100%),
+    linear-gradient(180deg, #9fe0ff 0%, #d9f4ff 62%);
+}
+.rotate-sun { position: absolute; right: 8px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff6c0, #ffd23f); box-shadow: 0 0 8px rgba(255, 210, 63, 0.8); }
+.rotate-sprout { position: absolute; left: 20px; bottom: 16px; width: 18px; height: 20px; transform-origin: 50% 100%; animation: sprout-pop 3.6s ease-in-out infinite; }
+.rotate-sprout::before { content: ''; position: absolute; left: 8px; bottom: 0; width: 3px; height: 14px; border-radius: 2px; background: #3f9a35; }
+.rotate-sprout::after {
+  content: ''; position: absolute; left: 0; top: 0; width: 18px; height: 9px;
+  background:
+    radial-gradient(ellipse 5px 4px at 5px 5px, #7fcf5f 98%, transparent),
+    radial-gradient(ellipse 5px 4px at 13px 5px, #62c046 98%, transparent);
+}
+.rotate-worm {
+  position: absolute; right: 12px; bottom: 15px; width: 20px; height: 8px; border-radius: 6px;
+  background: linear-gradient(90deg, #ff9fb4, #e8708e); box-shadow: inset -3px 0 0 #c9506f;
+  transform-origin: 50% 100%; animation: worm-wiggle 0.9s ease-in-out infinite alternate;
+}
+.rotate-title { margin: 0; font-size: 1.9rem; font-weight: 900; color: #e9ffd6; text-shadow: 0 3px 0 #17301a; }
+.rotate-body { margin: 0; max-width: 30ch; font-size: 1.05rem; font-weight: 700; line-height: 1.4; color: #cfe8c2; }
+.rotate-paused {
+  margin: 6px 0 0; padding: 6px 14px; border-radius: 999px;
+  background: rgba(22, 40, 22, 0.78); border: 2px solid rgba(255, 224, 102, 0.35);
+  font-size: 0.9rem; font-weight: 800; color: #ffe066;
+}
+/* De pie, gira a tumbado con un rebote, se queda un rato asi y vuelve a empezar desvaneciendose. */
+@keyframes phone-turn {
+  0%, 18% { transform: rotate(0); opacity: 1; }
+  44% { transform: rotate(-96deg); }
+  50%, 84% { transform: rotate(-90deg); opacity: 1; }
+  90% { transform: rotate(-90deg); opacity: 0; }
+  91% { transform: rotate(0); opacity: 0; }
+  100% { transform: rotate(0); opacity: 1; }
+}
+@keyframes screen-glow { 0%, 40%, 92%, 100% { filter: brightness(0.62) saturate(0.7); } 52%, 84% { filter: brightness(1.05) saturate(1.1); } }
+@keyframes sprout-pop { 0%, 46%, 100% { transform: scale(0.75); } 54% { transform: scale(1.25); } 62%, 88% { transform: scale(1); } }
+@keyframes worm-wiggle { from { transform: scaleX(1) translateY(0); } to { transform: scaleX(0.82) translateY(-1px); } }
+@keyframes arrow-draw { 0%, 6% { stroke-dashoffset: 100; opacity: 0; } 12% { opacity: 1; } 40%, 70% { stroke-dashoffset: 0; opacity: 1; } 80%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes arrow-head { 0%, 34% { opacity: 0; } 40%, 70% { opacity: 1; } 80%, 100% { opacity: 0; } }
+
+/* ---------- Panel de nivel (T-003): flota junto a la disparadora seleccionada y la apunta con una flechita ---------- */
+.level-panel {
+  position: absolute; z-index: 3; width: max-content; min-width: 168px; max-width: calc(100vw - 16px);
+  display: grid; gap: 6px; padding: 9px 12px 12px;
+  border-radius: 16px; border: 2px solid rgba(255, 224, 102, 0.6);
+  background: linear-gradient(180deg, #2e5233 0%, #1b3020 100%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.1);
+  transform-origin: var(--arrow) calc(100% + 9px);
+  animation: panel-pop 0.26s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  user-select: none; -webkit-user-select: none;
+}
+.level-panel.is-below { transform-origin: var(--arrow) -9px; }
+.level-panel.is-right { transform-origin: -9px var(--arrow); }
+.level-panel.is-left { transform-origin: calc(100% + 9px) var(--arrow); }
+/*
+ * Flechita: un rombo con el borde del panel, asomando por abajo (o por arriba si el panel va bajo los pies, o por el
+ * lado de la planta si va a un lado: movil en horizontal, filas de abajo).
+ */
+.level-panel::after {
+  content: ''; position: absolute; left: var(--arrow); top: 100%; width: 14px; height: 14px;
+  background: #1b3020; border: 2px solid rgba(255, 224, 102, 0.6); border-top: 0; border-left: 0;
+  transform: translate(-50%, -6px) rotate(45deg);
+}
+.level-panel.is-below::after { top: 0; background: #2e5233; transform: translate(-50%, -8px) rotate(-135deg); }
+.level-panel.is-right::after { left: 0; top: var(--arrow); background: #24412a; transform: translate(-8px, -50%) rotate(135deg); }
+.level-panel.is-left::after { left: 100%; top: var(--arrow); background: #24412a; transform: translate(-6px, -50%) rotate(-45deg); }
+@keyframes panel-pop { from { opacity: 0; transform: scale(0.6) translateY(8px); } to { opacity: 1; transform: none; } }
+
+.level-panel-title { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; font-weight: 900; color: #e9ffd6; text-shadow: 0 2px 0 #17301a; }
+.level-panel-title small { font-size: 0.75rem; font-weight: 800; color: #ffe066; }
+/* Al subir de nivel el texto salta como la medallita. */
+.level-panel-level { display: inline-block; animation: cost-pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); transform-origin: left center; }
+.level-panel-stats { margin: 0; font-size: 0.78rem; font-weight: 700; color: #cfe8c2; white-space: nowrap; }
+/* En el tope de la ronda (T-009): hasta cuando. */
+.level-panel-cap { margin: 0; font-size: 0.75rem; font-weight: 800; color: #ffe066; white-space: nowrap; }
+/* El siguiente nivel da premio (5, 10, 15 y 20): titulo dorado que late y lo que suma debajo. */
+.level-panel-milestone { display: grid; margin: 1px 0 0; font-size: 0.72rem; font-weight: 800; color: #ffe066; white-space: nowrap; }
+.level-panel-milestone-title { justify-self: start; color: #fff3a0; text-shadow: 0 1px 0 #6b4505; transform-origin: left center; animation: milestone-pulse 1.4s ease-in-out infinite; }
+@keyframes milestone-pulse { 50% { transform: scale(1.06); filter: brightness(1.2); } }
+/* En pantallas bajas (un movil en horizontal) solo el titulo: el panel no crece hasta la bandeja. Lo que suma se ve al subir. */
+@media (max-height: 560px) {
+  .level-panel-milestone > span:last-child { display: none; }
+}
+
+/* La misma medallita que en la planta: disco con borde ondulado, color por tramo de 5 niveles. */
+.medal {
+  --medal-light: #ffe2c2; --medal-mid: #e3965a; --medal-dark: #a65a26; --medal-outline: #4f250b;
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, var(--medal-light) 0%, var(--medal-mid) 50%, var(--medal-dark) 100%);
+  border: 2px solid var(--medal-outline); box-shadow: 0 0 0 3px var(--medal-dark), 0 0 0 4.5px var(--medal-outline);
+  margin: 4px; color: #fff; font-size: 0.8rem; font-weight: 900; font-variant-numeric: tabular-nums;
+  text-shadow: -1px -1px 0 var(--medal-outline), 1px -1px 0 var(--medal-outline), -1px 1px 0 var(--medal-outline), 1px 1px 0 var(--medal-outline);
+  animation: medal-pop 0.45s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+.medal-tier-1 { --medal-light: #ffffff; --medal-mid: #cdd6e2; --medal-dark: #8592a6; --medal-outline: #2f3846; }
+.medal-tier-2 { --medal-light: #fff6c0; --medal-mid: #ffd23f; --medal-dark: #d1920f; --medal-outline: #6b4505; }
+.medal-tier-3 { --medal-light: #ffd3df; --medal-mid: #ff5c80; --medal-dark: #b3173e; --medal-outline: #55061b; }
+.medal-tier-4 { --medal-light: #ffffff; --medal-mid: #9fe9ff; --medal-dark: #7a62ff; --medal-outline: #24186b; }
+/* Nivel 1: en la planta no lleva medallita; en el panel, una lisa y apagada. */
+.medal-plain { --medal-light: #a9c79c; --medal-mid: #6f8f63; --medal-dark: #4b6342; --medal-outline: #22331d; }
+@keyframes medal-pop { from { transform: scale(0.2) rotate(-50deg); } to { transform: none; } }
+
+.level-up {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 7px 12px; border-radius: 12px; border: 2px solid #b07a0e;
+  background: linear-gradient(180deg, #ffe48a, #f2b632); color: #4a3000; box-shadow: 0 3px 0 #8a5d08;
+  font: inherit; font-size: 0.95rem; font-weight: 900; cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.level-up:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.level-up:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a5d08; }
+.level-up:focus-visible { outline: 3px solid #ffe066; outline-offset: 2px; }
+.level-up-arrow { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 8px solid currentColor; }
+.level-up-cost {
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 3px; border-radius: 999px;
+  background: rgba(74, 48, 0, 0.16); font-variant-numeric: tabular-nums; white-space: nowrap;
+  animation: cost-pop 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.coin-small { width: 14px; height: 14px; border-width: 2px; box-shadow: none; }
+.level-up.is-short { background: linear-gradient(180deg, #5a6b55, #3e4c3a); border-color: #2b3528; color: #d9e6d2; box-shadow: 0 3px 0 #1f281c; cursor: not-allowed; }
+.level-up.is-short:hover, .level-up.is-short:active { transform: none; filter: none; }
+.level-up.is-short .level-up-cost { background: rgba(0, 0, 0, 0.2); color: #ff8a8a; animation: cost-pop 0.3s cubic-bezier(0.2, 1.6, 0.4, 1), cost-shake 0.35s 0.15s ease-out; }
+.level-up.is-max { background: linear-gradient(180deg, #3f6f43, #2c5030); border-color: #5fa54f; color: #ffe066; box-shadow: 0 3px 0 #142a17; cursor: default; }
+.level-up.is-max:hover, .level-up.is-max:active { transform: none; filter: none; }
+
+/*
+ * Arrancar (T-046): boton secundario, color tierra y mas bajo que "Subir", para no pulsarlo por error. El primer toque lo
+ * enciende en naranja y pregunta ("¿Arrancar? +75"); el segundo arranca.
+ */
+.uproot {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 4px 10px; border-radius: 10px; border: 2px solid #6b4a2b;
+  background: linear-gradient(180deg, #8a6440, #6a4a2c); color: #ffe9c9; box-shadow: 0 2px 0 #3d2814;
+  font: inherit; font-size: 0.82rem; font-weight: 900; cursor: pointer; white-space: nowrap;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease, background 0.15s ease;
+}
+.uproot:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.uproot:active { transform: translateY(2px); box-shadow: 0 0 0 #3d2814; }
+.uproot:focus-visible { outline: 3px solid #ffe066; outline-offset: 2px; }
+.uproot-icon { flex: none; width: 18px; height: 18px; overflow: visible; }
+.uproot-icon-soil { fill: #4a3019; }
+.uproot-icon-root { fill: none; stroke: #e8cfa6; stroke-width: 1.4; stroke-linecap: round; }
+.uproot-icon-stem { fill: none; stroke: #9be36b; stroke-width: 1.8; stroke-linecap: round; }
+.uproot-icon-leaf { fill: #9be36b; stroke: #2f6b25; stroke-width: 0.8; }
+.uproot-icon-arrow { fill: none; stroke: #ffe066; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+/* El brote sube un poco al pasar por encima, y no para de tirar mientras pregunta. */
+.uproot-icon-sprout { transition: transform 0.18s ease; }
+.uproot:hover .uproot-icon-sprout { transform: translateY(-1.5px); }
+.uproot-label { display: inline-grid; }
+.uproot-label > span { grid-area: 1 / 1; text-align: center; }
+.uproot-label-ask, .uproot.is-armed .uproot-label-idle { visibility: hidden; }
+.uproot.is-armed .uproot-label-ask { visibility: visible; animation: cost-pop 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.uproot-refund {
+  display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px 1px 2px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2); color: #ffe066; font-variant-numeric: tabular-nums;
+  animation: cost-pop 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.uproot.is-armed {
+  border-color: #b8461b; background: linear-gradient(180deg, #ffb36b, #f07a32); color: #4a1800; box-shadow: 0 2px 0 #8a3510;
+  animation: uproot-ask 0.9s ease-in-out infinite;
+}
+.uproot.is-armed .uproot-refund { background: rgba(74, 24, 0, 0.18); color: #5a1d00; }
+.uproot.is-armed .uproot-icon-sprout { animation: uproot-tug 0.45s ease-in-out infinite; }
+@keyframes uproot-ask { 50% { filter: brightness(1.12); box-shadow: 0 2px 0 #8a3510, 0 0 0 4px rgba(255, 179, 107, 0.35); } }
+@keyframes uproot-tug { 50% { transform: translateY(-2.5px); } }
+/* Un muro, o una disparadora que aun no puede subir de nivel (T-046, AR-08 y AR-10): solo el titulo y "Arrancar". */
+.level-panel.is-uproot-only { min-width: 0; }
+/*
+ * En pantallas bajas (un movil en horizontal) el panel no crece: "Arrancar" va a la derecha del titulo, solo con su dibujo
+ * y lo que devuelve. Preguntando, se enciende igual. Asi sigue cabiendo a un lado de la planta sin taparla.
+ */
+@media (max-height: 560px) {
+  .level-panel:not(.is-uproot-only) { grid-template-columns: 1fr auto; column-gap: 10px; }
+  .level-panel:not(.is-uproot-only) > * { grid-column: 1 / -1; }
+  .level-panel:not(.is-uproot-only) > .level-panel-title { grid-column: 1; grid-row: 1; }
+  .level-panel:not(.is-uproot-only) > .uproot { grid-column: 2; grid-row: 1; align-self: center; padding: 4px 7px; }
+  .level-panel:not(.is-uproot-only) .uproot-label { display: none; }
+}
+.level-panel-title .card-icon { zoom: 0.8; }
+@media (prefers-reduced-motion: reduce) {
+  .uproot.is-armed, .uproot.is-armed .uproot-icon-sprout { animation: none; }
+}
+
+/* ---------- Menu de pausa ---------- */
+.pause-overlay {
+  position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 16px;
+  background: rgba(10, 25, 12, 0.45); backdrop-filter: blur(6px) saturate(1.1); -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  animation: fade-in 0.2s ease-out;
+}
+.pause-card {
+  width: min(420px, 100%); max-height: calc(100vh - 32px); overflow: auto;
+  padding: 24px; border-radius: 22px; border: 2px solid #5fa54f;
+  background: linear-gradient(180deg, #2e5233 0%, #1b3020 100%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.08);
+  animation: pop-in 0.28s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.pause-card.is-wide { width: min(560px, 100%); }
+/* Si no cabe (ajustes en una pantalla baja), se desplaza con una barra fina del color del menu. */
+.pause-card { scrollbar-width: thin; scrollbar-color: rgba(159, 216, 138, 0.45) transparent; }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.9) translateY(10px); } to { opacity: 1; transform: none; } }
+.pause-kicker { margin: 0; text-align: center; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #9fd88a; }
+.pause-title { margin: 4px 0 20px; text-align: center; font-size: 2.6rem; font-weight: 900; color: #e9ffd6; text-shadow: 0 3px 0 #17301a; }
+.pause-title.is-small { margin: 0; font-size: 1.6rem; text-align: left; }
+.pause-actions { display: grid; gap: 12px; }
+.pause-actions.is-row { margin-top: 18px; }
+.pause-hint { margin: 18px 0 0; text-align: center; font-size: 0.8rem; opacity: 0.65; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+  padding: 12px 18px; border-radius: 14px; border: 2px solid #5fa54f;
+  background: linear-gradient(180deg, #3f6f43, #2c5030); color: #f1f7ea;
+  font: inherit; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 4px 0 #142a17; transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #142a17; }
+.btn:focus-visible, .round-button:focus-visible, .card:focus-visible { outline: 3px solid #ffe066; outline-offset: 2px; }
+.btn-primary { background: linear-gradient(180deg, #ffe48a, #f2b632); border-color: #b07a0e; color: #4a3000; box-shadow: 0 4px 0 #8a5d08; }
+.btn-primary:active { box-shadow: 0 2px 0 #8a5d08; }
+.btn-ghost { width: 42px; height: 42px; padding: 0; border-radius: 50%; flex: none; }
+
+/* Pantalla de derrota: misma tarjeta que la pausa, con el velo algo rojizo y un corazon que se parte. */
+.pause-overlay.is-defeat { background: rgba(48, 14, 24, 0.42); }
+.defeat-art { display: grid; place-items: center; margin-bottom: 4px; }
+.broken-heart { width: 76px; height: 76px; overflow: visible; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.25)); animation: heart-sway 2.8s 1.1s ease-in-out infinite; }
+.broken-heart path { fill: #ff5d73; stroke: #8a1f33; stroke-width: 1.1; stroke-linejoin: round; }
+.broken-heart-half { transform-box: fill-box; transform-origin: 50% 100%; animation: 0.7s 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.broken-heart-half.is-left { animation-name: half-left; }
+.broken-heart-half.is-right { animation-name: half-right; }
+@keyframes half-left { to { transform: translateX(-1.5px) rotate(-14deg); } }
+@keyframes half-right { to { transform: translateX(1.5px) rotate(14deg); } }
+@keyframes heart-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.defeat-text { margin: -8px 0 20px; text-align: center; font-size: 1.1rem; font-weight: 700; color: #ffdfe4; }
+
+/* Victoria provisional (T-007): velo dorado, una copa con un brote que salta y destellos. */
+.pause-overlay.is-victory { background: rgba(44, 36, 6, 0.38); }
+.victory-art { position: relative; display: grid; place-items: center; height: 84px; margin-bottom: 4px; }
+.trophy {
+  width: 80px; height: 80px; overflow: visible; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.25));
+  animation: trophy-jump 0.7s 0.15s cubic-bezier(0.2, 1.6, 0.4, 1) both, heart-sway 2.8s 1s ease-in-out infinite;
+}
+.trophy-cup { fill: url(#trophy-gold); stroke: #6b4505; stroke-width: 2; stroke-linejoin: round; }
+.trophy-handle { fill: none; stroke: #b07a0e; stroke-width: 4.5; stroke-linecap: round; }
+.trophy-sprout { fill: #80d153; stroke: #2a6b22; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.trophy-shine { fill: rgba(255, 255, 255, 0.6); }
+@keyframes trophy-jump { from { opacity: 0; transform: translateY(24px) scale(0.3); } to { opacity: 1; transform: none; } }
+.victory-star {
+  position: absolute; width: 16px; height: 16px; background: #ffe066;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: star-twinkle 1.4s ease-in-out infinite;
+}
+.victory-star.is-a { left: calc(50% - 66px); top: 10px; }
+.victory-star.is-b { left: calc(50% + 48px); top: 0; width: 12px; height: 12px; animation-delay: 0.45s; }
+.victory-star.is-c { left: calc(50% + 40px); top: 58px; width: 10px; height: 10px; animation-delay: 0.9s; }
+@keyframes star-twinkle { 0%, 100% { opacity: 0.45; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
+.victory-text { margin: -8px 0 20px; text-align: center; font-size: 1.1rem; font-weight: 700; color: #fff6c0; }
+
+/* ---------- Semillas (T-020): lo que se lleva de la partida. Pardo y verde, nunca el dorado de la moneda ---------- */
+.seed-icon { width: 1.4em; height: 1.4em; flex: none; overflow: visible; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25)); }
+.seed-icon.is-small { width: 1.15em; height: 1.15em; }
+.seed-icon-body { stroke: #4a2a0e; stroke-width: 1.2; stroke-linejoin: round; }
+.seed-icon-seam { fill: none; stroke: rgba(74, 42, 14, 0.55); stroke-width: 1.1; stroke-linecap: round; }
+.seed-icon-stem { fill: none; stroke: #2a6b22; stroke-width: 1.6; stroke-linecap: round; }
+.seed-icon-leaf { fill: #8be05a; stroke: #2a6b22; stroke-width: 1.1; stroke-linejoin: round; }
+
+/* En la victoria y en la derrota: lo cobrado en grande, de donde sale y el saldo nuevo. */
+.seeds-earned {
+  margin: -6px 0 18px; padding: 10px 14px; border-radius: 16px;
+  background: rgba(8, 28, 10, 0.45); border: 2px solid rgba(185, 242, 124, 0.32); color: #e3f7d2;
+}
+.seeds-earned-total { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font-size: 1rem; font-weight: 800; color: #b9f27c; }
+.seeds-earned-total .seed-icon { width: 34px; height: 34px; animation: seed-pop 0.6s 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.seeds-earned-total strong {
+  font-size: 2rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 #1f3a0c;
+  animation: seed-count 0.5s 0.45s ease-out both;
+}
+.seeds-earned-lines { display: grid; gap: 2px; margin: 8px 0 0; }
+.seeds-earned-line { display: flex; justify-content: space-between; gap: 12px; font-size: 0.86rem; }
+.seeds-earned-line dt { opacity: 0.8; }
+.seeds-earned-line dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; color: #b9f27c; }
+.seeds-earned-note { margin: 6px 0 0; text-align: center; font-size: 0.78rem; opacity: 0.75; }
+.seeds-earned-balance {
+  display: flex; align-items: center; justify-content: center; gap: 6px; margin: 8px 0 0; padding-top: 7px;
+  border-top: 1px solid rgba(185, 242, 124, 0.2); font-size: 0.86rem; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+@keyframes seed-pop { from { opacity: 0; transform: translateY(8px) scale(0.3) rotate(-30deg); } to { opacity: 1; transform: none; } }
+@keyframes seed-count { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+.pause-note.is-seeds { color: #b9f27c; font-weight: 700; opacity: 0.9; }
+
+/* En el Invernadero: el saldo en una pastilla, arriba del panel. Seis cifras caben. */
+.seed-balance {
+  display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 12px; padding: 5px 14px;
+  border-radius: 999px; background: rgba(8, 28, 10, 0.5); border: 2px solid rgba(185, 242, 124, 0.32); color: #b9f27c; white-space: nowrap;
+}
+.seed-balance .seed-icon { width: 26px; height: 26px; }
+.seed-balance strong { font-size: 1.35rem; font-weight: 900; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 #1f3a0c; }
+.seed-balance span { font-size: 0.8rem; font-weight: 800; color: #e3f7d2; opacity: 0.85; }
+
+/* Pantallas bajas (un movil en horizontal): la victoria y la derrota se aprietan para que quepan las semillas y los botones. */
+@media (max-height: 560px) {
+  .is-victory .pause-card, .is-defeat .pause-card { padding: 14px 20px; }
+  .is-victory .victory-art { height: 54px; }
+  .is-victory .trophy { width: 52px; height: 52px; }
+  .is-defeat .broken-heart { width: 50px; height: 50px; }
+  .is-victory .pause-title, .is-defeat .pause-title { margin-bottom: 10px; font-size: 1.9rem; }
+  .victory-text, .defeat-text { margin: -4px 0 10px; font-size: 0.95rem; }
+  .seeds-earned { margin: 0 0 10px; padding: 6px 12px; }
+  .seeds-earned-total strong { font-size: 1.6rem; }
+  .seeds-earned-total .seed-icon { width: 28px; height: 28px; }
+  .seeds-earned-lines { margin-top: 4px; }
+  .is-victory .pause-hint, .is-defeat .pause-hint { margin-top: 10px; }
+}
+@media (max-height: 420px) {
+  .is-victory .pause-card, .is-defeat .pause-card { width: min(520px, 100%); padding: 8px 16px 10px; }
+  .is-victory .victory-art, .is-defeat .defeat-art { display: none; }
+  .is-victory .pause-title, .is-defeat .pause-title { margin: 0 0 4px; font-size: 1.45rem; }
+  .victory-text, .defeat-text { margin: 0 0 6px; font-size: 0.82rem; }
+  .is-victory .pause-hint, .is-defeat .pause-hint { margin-top: 6px; font-size: 0.72rem; }
+  .is-victory .pause-actions, .is-defeat .pause-actions { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .is-victory .pause-actions .btn, .is-defeat .pause-actions .btn { padding: 7px 10px; font-size: 0.9rem; }
+  .seeds-earned { margin: 0 0 8px; padding: 4px 12px 5px; }
+  .seeds-earned-total strong { font-size: 1.3rem; }
+  .seeds-earned-total .seed-icon { width: 22px; height: 22px; }
+  .seeds-earned-lines { margin-top: 2px; gap: 0; }
+  .seeds-earned-line, .seeds-earned-balance { font-size: 0.76rem; }
+  .seeds-earned-note { margin-top: 2px; font-size: 0.7rem; }
+  .seeds-earned-balance { margin-top: 3px; padding-top: 3px; }
+  .seed-balance { margin-bottom: 6px; padding: 1px 10px; }
+  .seed-balance strong { font-size: 1.05rem; }
+  .seed-balance .seed-icon { width: 20px; height: 20px; }
+}
+/* El movil mas pequeno (568 x 320): la pista de la victoria y la derrota sobra, los botones no. */
+@media (max-height: 360px) {
+  .is-victory .pause-hint, .is-defeat .pause-hint { display: none; }
+}
+
+/* ---------- Aviso de lo desbloqueado (T-009): "¡YA LO TIENES!" brillando, con rayos que giran detras ---------- */
+.pause-overlay.is-unlock { background: rgba(40, 32, 6, 0.4); overflow: hidden; }
+.unlock-rays {
+  position: absolute; left: 50%; top: 50%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 224, 102, 0.16) 0deg 9deg, rgba(255, 224, 102, 0) 9deg 22.5deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 42%); mask-image: radial-gradient(circle, #000 0%, transparent 42%);
+  animation: fade-in 0.5s ease-out both, rays-spin 24s linear infinite;
+}
+@keyframes rays-spin { to { transform: rotate(360deg); } }
+.unlock-card { position: relative; width: min(460px, 100%); border-color: #ffd23f; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(255, 210, 63, 0.25), 0 0 40px rgba(255, 210, 63, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.08); animation: pop-in 0.28s cubic-bezier(0.2, 1.3, 0.4, 1), unlock-halo 1.8s 0.3s ease-in-out infinite; }
+@keyframes unlock-halo { 50% { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(255, 210, 63, 0.35), 0 0 64px rgba(255, 210, 63, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.08); } }
+.unlock-card .victory-star { z-index: 1; }
+.unlock-title {
+  margin: 2px 0 16px; text-align: center; font-size: 2.6rem; font-weight: 900; letter-spacing: 0.02em; line-height: 1.05;
+  background: linear-gradient(100deg, #d1920f 0%, #ffd23f 30%, #fffbe6 45%, #ffd23f 60%, #d1920f 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 0 #6b4505) drop-shadow(0 0 14px rgba(255, 210, 63, 0.55));
+  animation: unlock-jump 0.6s 0.1s cubic-bezier(0.2, 1.6, 0.4, 1) both, unlock-shine 2.2s 0.7s ease-in-out infinite;
+}
+@keyframes unlock-jump { from { opacity: 0; transform: scale(0.3) rotate(-6deg); } to { opacity: 1; transform: none; } }
+@keyframes unlock-shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.unlock-list { display: grid; gap: 10px; margin: 0 0 20px; padding: 0; list-style: none; }
+.unlock-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px;
+  background: rgba(0, 0, 0, 0.22); border: 2px solid rgba(255, 224, 102, 0.35);
+  animation: unlock-item-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes unlock-item-in { from { opacity: 0; transform: translateY(14px) scale(0.9); } to { opacity: 1; transform: none; } }
+.unlock-icon { flex: none; display: grid; place-items: center; width: 52px; height: 44px; animation: icon-wiggle 1.6s ease-in-out infinite; }
+.unlock-pair { display: flex; }
+.unlock-pair .card-icon { width: 30px; zoom: 0.85; }
+.unlock-pair.is-fuse .card-icon + .card-icon { margin-left: -6px; }
+.unlock-arrow {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 36% 30%, #fff6c0, #ffd23f 55%, #d1920f); border: 2px solid #6b4505;
+}
+.unlock-arrow::after { content: ''; border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 12px solid #6b4505; margin-top: -3px; }
+.unlock-medal { width: 32px; height: 32px; font-size: 0.95rem; }
+/* Arrancar (T-046): la disparadora sube y baja de su monton de tierra, y la moneda salta a su lado. */
+.unlock-uproot { position: relative; display: grid; place-items: end center; width: 46px; height: 44px; }
+.unlock-uproot-soil { position: absolute; left: 4px; right: 4px; bottom: 1px; height: 9px; border-radius: 50%; background: linear-gradient(180deg, #9a6a42, #6e4628); }
+.unlock-uproot .card-icon { zoom: 0.85; animation: unlock-yank 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+.unlock-uproot .coin { position: absolute; right: -4px; top: 2px; animation: unlock-refund 1.6s ease-in-out infinite; }
+@keyframes unlock-yank { 0%, 30%, 100% { transform: none; } 38% { transform: scale(1.1, 0.88); } 52% { transform: translateY(-9px) scale(0.92, 1.1); } 70% { transform: translateY(-4px); } }
+@keyframes unlock-refund { 0%, 44% { opacity: 0; transform: translateY(6px) scale(0.5); } 56% { opacity: 1; transform: translateY(-4px) scale(1.15); } 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.unlock-text { display: grid; gap: 2px; text-align: left; }
+.unlock-text strong { font-size: 1.1rem; font-weight: 900; color: #fff6c0; }
+.unlock-text small { font-size: 0.85rem; font-weight: 700; color: #d9f0cc; line-height: 1.3; }
+.unlock-go { font-size: 1.2rem; }
+/* Quien presenta lo nuevo (T-032): su retrato y su frase en un bocadillo crema con el borde de su color. */
+.unlock-speaker { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; margin: -4px 0 10px; text-align: left; }
+.unlock-cameo { --cameo: 62px; animation: cameo-in 0.5s 0.15s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.unlock-line {
+  position: relative; flex: 1; min-width: 0; margin: 8px 0 0; padding: 12px 14px 9px; border-radius: 14px;
+  border: 2px solid var(--tone-dark); background: linear-gradient(180deg, #fffdf4 0%, #f4ecd4 100%); color: #2b2418;
+  font-size: 1rem; font-weight: 800; line-height: 1.3; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  animation: bubble-in 0.34s 0.25s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+/* Pico hacia quien habla. */
+.unlock-line::before {
+  content: ''; position: absolute; left: -8px; top: 50%; width: 12px; height: 12px; margin-top: -2px;
+  background: #f9f4e2; border-left: 2px solid var(--tone-dark); border-bottom: 2px solid var(--tone-dark); transform: rotate(45deg);
+}
+.unlock-line-name {
+  position: absolute; left: 10px; top: 0; transform: translateY(-58%); padding: 0 9px 1px; border-radius: 999px;
+  border: 2px solid var(--tone-dark); background: linear-gradient(180deg, var(--tone-mid), var(--tone-dark)); color: #fff;
+  font-size: 0.72rem; font-weight: 900; letter-spacing: 0.05em; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+/* Pantallas bajas (un movil en horizontal): la tarjeta se aprieta para que quepan quien presenta, lo nuevo y "¡A jugar!". */
+@media (max-height: 420px) {
+  .unlock-card { padding: 10px 16px 12px; }
+  .unlock-speaker { gap: 9px; margin: 0 0 2px; }
+  .unlock-cameo { --cameo: 42px; }
+  .unlock-line { margin-top: 6px; padding: 8px 10px 5px; font-size: 0.86rem; line-height: 1.25; }
+  .unlock-line-name { font-size: 0.64rem; }
+  .unlock-card .pause-kicker { font-size: 0.66rem; }
+  .unlock-title { margin-bottom: 6px; font-size: 1.6rem; }
+  .unlock-list { gap: 6px; margin-bottom: 8px; }
+  .unlock-item { padding: 6px 10px; }
+  .unlock-icon { height: 34px; }
+  .unlock-go { padding-top: 7px; padding-bottom: 7px; font-size: 1.05rem; }
+}
+
+.settings-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.settings-section { margin-top: 14px; }
+.settings-section h3 { margin: 0 0 8px; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #9fd88a; }
+.settings-note { margin: 8px 0 0; font-size: 0.78rem; opacity: 0.7; }
+
+.quality-list { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+.quality-option {
+  display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border-radius: 12px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.06); background: rgba(0, 0, 0, 0.12);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.quality-option:hover { background: rgba(255, 255, 255, 0.06); }
+.quality-option.is-active { background: rgba(255, 224, 102, 0.12); border-color: rgba(255, 224, 102, 0.5); }
+.quality-option input { margin-top: 3px; accent-color: #ffe066; }
+.quality-text { display: grid; gap: 2px; }
+.quality-text small { opacity: 0.75; line-height: 1.3; }
+
+.switch { display: flex; align-items: center; gap: 12px; padding: 8px 4px; cursor: pointer; }
+.switch.is-disabled { opacity: 0.5; cursor: not-allowed; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch-track {
+  position: relative; flex: none; width: 46px; height: 26px; border-radius: 999px;
+  background: #1a2a1b; border: 2px solid #4f8f45; transition: background 0.2s ease;
+}
+.switch-track::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: #cfe8c4; transition: transform 0.2s cubic-bezier(0.2, 1.4, 0.4, 1), background 0.2s ease;
+}
+.switch input:checked + .switch-track { background: #6f9f3a; border-color: #ffe066; }
+.switch input:checked + .switch-track::after { transform: translateX(20px); background: #fff6c0; }
+.switch input:focus-visible + .switch-track { outline: 3px solid #ffe066; outline-offset: 2px; }
+.switch-text { display: grid; gap: 2px; }
+.switch-text small { opacity: 0.7; }
+
+/* Volumen de los efectos (T-014): pista como la de los interruptores, rellena en dorado hasta el valor. */
+.volume { display: grid; gap: 8px; padding: 8px 4px; }
+.volume-text { display: grid; gap: 2px; }
+.volume-text small { opacity: 0.7; }
+.volume-row { display: flex; align-items: center; gap: 12px; }
+.volume-icon {
+  position: relative; flex: none; width: 22px; height: 18px;
+  background: linear-gradient(#cfe8c4, #cfe8c4) 0 5px / 7px 8px no-repeat;
+}
+.volume-icon::before {
+  content: ''; position: absolute; left: 4px; top: 1px; border-style: solid; border-width: 8px 9px 8px 0;
+  border-color: transparent #cfe8c4 transparent transparent;
+}
+.volume-icon::after {
+  content: ''; position: absolute; left: 13px; top: 3px; width: 8px; height: 12px; border-radius: 0 12px 12px 0;
+  border: 2px solid #ffe066; border-left: 0; transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.volume-icon.is-muted::after { opacity: 0; transform: scale(0.4); }
+.volume-row input[type='range'] {
+  flex: 1; min-width: 0; height: 26px; margin: 0; background: transparent; cursor: pointer; appearance: none; -webkit-appearance: none;
+}
+.volume-row input[type='range']::-webkit-slider-runnable-track {
+  height: 12px; border-radius: 999px; border: 2px solid #4f8f45;
+  background: linear-gradient(90deg, #6f9f3a 0 var(--fill), #1a2a1b var(--fill) 100%);
+}
+.volume-row input[type='range']::-moz-range-track {
+  height: 12px; border-radius: 999px; border: 2px solid #4f8f45;
+  background: linear-gradient(90deg, #6f9f3a 0 var(--fill), #1a2a1b var(--fill) 100%);
+}
+.volume-row input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin-top: -7px; border-radius: 50%;
+  background: #fff6c0; border: 2px solid #ffe066; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.volume-row input[type='range']::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%; background: #fff6c0; border: 2px solid #ffe066; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.volume-row input[type='range']:active::-webkit-slider-thumb { transform: scale(1.15); }
+.volume-row input[type='range']:focus-visible { outline: 3px solid #ffe066; outline-offset: 2px; border-radius: 999px; }
+.volume-value { flex: none; min-width: 3.4em; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff6c0; }

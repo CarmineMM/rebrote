@@ -1,3 +1,7 @@
+/**
+ * Mina de fuego (T-004) y de hielo (T-005) en pantalla (`MineView`): se entierra, duerme, se arma con cuenta atras
+ * visible, la muerden, explota (o estalla en escarcha) o se apaga si la destruyen.
+ */
 import * as Phaser from 'phaser';
 import { BOARD, MINE } from '../config/balance';
 import type { Cell } from '../core/board';

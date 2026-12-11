@@ -1,7 +1,3 @@
-import { OUTBREAKS } from '../config/balance';
-import type { EnemyKind } from './combat';
-import type { OutbreakId } from './outbreaks';
-
 /**
  * Tropas que vuelven en otro brote (T-041). Desde el brote 4 (Morris) los brotes reutilizan tropas de los anteriores en vez
  * de traer las suyas (`docs/specs/03-ruta-de-brotes.md`). Vuelven con el mismo nombre, las mismas reglas y los mismos
@@ -14,6 +10,9 @@ import type { OutbreakId } from './outbreaks';
  * hereda la copia de un Copycat y se conserva al guardar la partida. Puro y sin Phaser: el color lo pone la vista
  * (`src/game/view/troopVariants.ts`).
  */
+import { OUTBREAKS } from '../config/balance';
+import type { EnemyKind } from './combat';
+import type { OutbreakId } from './outbreaks';
 
 /** Las tropas que saca un grupo de un guion, o el jefe del brote: lo que hace que una tropa sea de ese brote. */
 function appearsIn(outbreak: (typeof OUTBREAKS)[number], kind: EnemyKind): boolean {

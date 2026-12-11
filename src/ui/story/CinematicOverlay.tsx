@@ -1,3 +1,9 @@
+/**
+ * La cinematica en pantalla (T-049, `CinematicOverlay`): el lienzo, el titulo de la escena y la franja con la narracion
+ * de Boxer, con el texto letra a letra (`captionParts`).
+ *
+ * Pinta con `CinematicRenderer` (`render.ts`).
+ */
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { cinematicCue, cinematicTransitionCue } from '../../game/audio/cues';
 import { sfx } from '../../game/audio/sfx';

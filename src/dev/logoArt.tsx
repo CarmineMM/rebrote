@@ -1,11 +1,10 @@
-import type { ReactNode } from 'react';
-import { CAP, Flower, Leaf, LetterGradient, LetterStrokes, OUTER, RIM, STROKE, cssVars, delays, layoutWord, polar, useSvgId } from '../ui/logo/letters';
-import { TitleLogo } from '../ui/logo/TitleLogo';
-
 /**
  * Propuestas del logo (`/proposals/logo.html`). Carmine eligio "Huerto" y ya esta en el juego (`TitleLogo`); las otras
  * dos se quedan como referencia. Usan las mismas letras (`src/ui/logo/letters.tsx`) y se mueven con CSS (`logoLab.css`).
  */
+import type { ReactNode } from 'react';
+import { CAP, Flower, Leaf, LetterGradient, LetterStrokes, OUTER, RIM, STROKE, cssVars, delays, layoutWord, polar, useSvgId } from '../ui/logo/letters';
+import { TitleLogo } from '../ui/logo/TitleLogo';
 
 export type LogoId = 'huerto' | 'reinicio' | 'feria';
 export const LOGO_IDS: LogoId[] = ['huerto', 'reinicio', 'feria'];

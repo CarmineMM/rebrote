@@ -1,11 +1,11 @@
-import type { CSSProperties } from 'react';
-import { CardIcon } from '../Card';
-import type { PlacedGesture } from './tours';
-
 /**
  * Mano de dibujos animados, hecha con SVG (T-013): un guante blanco con el indice estirado y un puno verde. La punta del
  * dedo esta en (22, 3) de su caja de 64 x 72: el CSS la coloca justo sobre el punto que senala.
  */
+import type { CSSProperties } from 'react';
+import { CardIcon } from '../Card';
+import type { PlacedGesture } from './tours';
+
 export function HandSvg() {
   const shapes = (
     <>

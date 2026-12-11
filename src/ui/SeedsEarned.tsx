@@ -1,3 +1,12 @@
+/**
+ * Semillas de la partida (T-020, `SeedsEarned`): lo cobrado y de donde sale, en la victoria y en la derrota, con el
+ * saldo nuevo. `SeedBalance` es el saldo de semillas del Invernadero.
+ *
+ * Lo que el jugador se lleva de la partida en semillas (T-020), en la victoria y en la derrota: lo cobrado en grande, de
+ * donde sale (las rondas, el jefe, su premio especial si lo tiene (T-052) y las vidas que quedan; al perder, la parte de las rondas que se cobra) y el saldo nuevo.
+ *
+ * `SeedBalance` es el saldo de semillas del Invernadero.
+ */
 import { heartBonusPercent } from '../game/core/seeds';
 import type { SeedSummary } from '../game/EventBus';
 import { formatAmount, formatPercent } from '../i18n';
@@ -9,10 +18,6 @@ interface Line {
   readonly value: number;
 }
 
-/**
- * Lo que el jugador se lleva de la partida en semillas (T-020), en la victoria y en la derrota: lo cobrado en grande, de
- * donde sale (las rondas, el jefe, su premio especial si lo tiene (T-052) y las vidas que quedan; al perder, la parte de las rondas que se cobra) y el saldo nuevo.
- */
 export function SeedsEarned({ seeds }: { seeds: SeedSummary }) {
   const t = useText();
   const language = useLanguage();

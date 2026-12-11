@@ -33,4 +33,4 @@ Perspectiva real con una homografía, en `src/game/view/perspective.ts`.
 - T-002: las velocidades de enemigos y balas van en casillas por segundo. La posición de un gusano es un `BoardPoint` y la vista la proyecta en cada frame.
 - El clic se traduce siempre con `toBoard` y `cellAt`. Nunca se divide la posición en píxeles entre un tamaño de casilla.
 - La resolución interna depende del nivel gráfico (ADR-0006). La cámara amplía para que las coordenadas de diseño no cambien. Una posición del DOM se lleva al mundo con `camera.getWorldPoint`.
-- Convenciones de dibujo (orígenes, sombras, capas, escala de arte): `docs/guias/graficos.md`.
+- Convenciones de dibujo (orígenes, sombras, capas, escala de arte): `docs/guias/graficos/base.md` (índice de la guía en `docs/guias/graficos.md`).

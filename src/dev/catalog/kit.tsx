@@ -1,3 +1,9 @@
+/**
+ * Piezas comunes de los catalogos de desarrollo (T-040, ADR-0023): `/catalog/tropas.html`, `/catalog/jefes.html` y
+ * `/catalog/personajes.html`. Ensenan lo que hay en el juego tal como lo ve el jugador (su ficha, su foto y sus vistas),
+ * con los numeros de las reglas de core. No los ve el jugador (`npm run build` no los incluye): sus textos propios van en
+ * espanol sin `src/i18n/`; los del juego (la ficha) salen del idioma en curso.
+ */
 import * as Phaser from 'phaser';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { BOARD, BRAIN, CREEPER, MORRIS } from '../../game/config/balance';
@@ -12,13 +18,6 @@ import { portraitUrl } from '../../game/view/portrait';
 import { registerTextures } from '../../game/view/textures';
 import { text } from '../../i18n';
 import { Cameo, toneStyle } from '../../ui/story/Portrait';
-
-/**
- * Piezas comunes de los catalogos de desarrollo (T-040, ADR-0023): `/catalog/tropas.html`, `/catalog/jefes.html` y
- * `/catalog/personajes.html`. Ensenan lo que hay en el juego tal como lo ve el jugador (su ficha, su foto y sus vistas),
- * con los numeros de las reglas de core. No los ve el jugador (`npm run build` no los incluye): sus textos propios van en
- * espanol sin `src/i18n/`; los del juego (la ficha) salen del idioma en curso.
- */
 
 export type CatalogPage = 'troops' | 'bosses' | 'characters';
 

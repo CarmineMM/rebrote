@@ -1,3 +1,8 @@
+/**
+ * Propuesta B de T-054: el cementerio de maquinas. Montanas de chatarra electronica (monitores, teclados, cajas y placas)
+ * cubiertas de enredaderas, torres de antenas caidas con su luz roja y cables por el suelo. A la izquierda, un monton de
+ * chatarra con un monitor viejo del que sale una planta y un paso de chapas remachadas. A lo lejos, la torre del ojo.
+ */
 import { P, boardRect, cwAt } from '../boardCanvas';
 import { type Ctx, circle, ellipse } from '../canvasKit';
 import { SCENERY, WORLD } from '../layout';
@@ -16,12 +21,6 @@ import {
   type OutsideParts,
   type Waves,
 } from './outsideKit';
-
-/**
- * Propuesta B de T-054: el cementerio de maquinas. Montanas de chatarra electronica (monitores, teclados, cajas y placas)
- * cubiertas de enredaderas, torres de antenas caidas con su luz roja y cables por el suelo. A la izquierda, un monton de
- * chatarra con un monitor viejo del que sale una planta y un paso de chapas remachadas. A lo lejos, la torre del ojo.
- */
 
 export const SCRAP_TOWER = { x: 1270, y: 346, scale: 0.6 } as const;
 

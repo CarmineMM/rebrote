@@ -1,3 +1,8 @@
+/**
+ * Pone el aviso de beta (T-044) cuando toca (`betaNoticeDue`): tras vencer al ultimo brote o, quien ya lo habia vencido,
+ * al entrar al Invernadero. Quien lo pinta espera a que acaben las vinetas. Cuenta como visto en cuanto se ve (`shown`),
+ * no al cerrarlo: recargar con el aviso delante no lo vuelve a sacar.
+ */
 import { useCallback, useEffect, useState } from 'react';
 import { lastOutbreak } from '../../game/core/route';
 import { betaNoticeDue, markBetaSeen, readBetaSeen, type BetaMoment } from './betaNotice';
@@ -13,11 +18,6 @@ interface UseBetaNoticeOptions {
   defeated: readonly string[];
 }
 
-/**
- * Pone el aviso de beta (T-044) cuando toca (`betaNoticeDue`): tras vencer al ultimo brote o, quien ya lo habia vencido,
- * al entrar al Invernadero. Quien lo pinta espera a que acaben las viñetas. Cuenta como visto en cuanto se ve (`shown`),
- * no al cerrarlo: recargar con el aviso delante no lo vuelve a sacar.
- */
 export function useBetaNotice({ player, wonOutbreak, greenhouse, defeated }: UseBetaNoticeOptions) {
   /** El ultimo brote del que se esta avisando, o null sin aviso. */
   const [open, setOpen] = useState<string | null>(null);

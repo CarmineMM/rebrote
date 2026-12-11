@@ -1,3 +1,14 @@
+/**
+ * Galeria de propuestas de la disparadora (T-016, fase 1): `npm run dev` y abrir `/proposals/disparadoras.html`. No la ve el
+ * jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin pasar por `src/i18n/`, y los botones
+ * llaman directamente a sus escenas (no es el juego: no hace falta el `EventBus`).
+ *
+ * Carmine eligio "Brote" (X-03) y es la disparadora del juego; la de antes queda como `legacy`. La vista "Niveles"
+ * ensena el jardincito de los niveles con premio (T-027) y como quedaria combinado con las otras propuestas.
+ *
+ * Vistas: vitrina, tablero y prueba de silueta; en "Niveles", las propuestas de adorno para los tramos de nivel 5, 10,
+ * 15 y 20 (`levelFlair.ts`), sin decidir.
+ */
 import * as Phaser from 'phaser';
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -18,15 +29,6 @@ import {
   type ShowcaseLook,
 } from './shooterLabScenes';
 import './shooterLab.css';
-
-/**
- * Galeria de propuestas de la disparadora (T-016, fase 1): `npm run dev` y abrir `/proposals/disparadoras.html`. No la ve el
- * jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin pasar por `src/i18n/`, y los botones
- * llaman directamente a sus escenas (no es el juego: no hace falta el `EventBus`).
- *
- * Carmine eligio "Brote" (X-03) y es la disparadora del juego; la de antes queda como `legacy`. La vista "Niveles"
- * ensena el jardincito de los niveles con premio (T-027) y como quedaria combinado con las otras propuestas.
- */
 
 /** Que es cada forma y que mirar, para Carmine. */
 const ABOUT: Record<string, string> = {

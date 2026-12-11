@@ -1,3 +1,11 @@
+/**
+ * Decorado de la ruta de brotes (T-019, T-058): el suelo de cada tramo, la valla del refugio, la puerta entre tramos y los
+ * rotulos. Todo es SVG y CSS quieto salvo lo que ya latia (lucecitas y circuitos) y el cartel de la puerta, que se mece
+ * en su propia capa: mas adornos no pueden bajar los fps de la ruta (T-058).
+ *
+ * `ACT_LOOK` dice como se ve el tramo de cada acto (jardin del refugio con su valla, o paisaje de afuera): un acto nuevo
+ * no compila sin el.
+ */
 import { useId, type CSSProperties } from 'react';
 import { ACTS, type ActId } from '../game/core/acts';
 import { outbreaksBefore } from '../game/core/outbreaks';
@@ -6,12 +14,6 @@ import type { Dictionary } from '../i18n';
 import { bossName } from './outbreakName';
 import { ROUTE_LOOK, fenceX, stretchAt, type RouteLayout, type RoutePoint } from './routeLayout';
 import { useText } from './useText';
-
-/**
- * Decorado de la ruta de brotes (T-019, T-058): el suelo de cada tramo, la valla del refugio, la puerta entre tramos y los
- * rotulos. Todo es SVG y CSS quieto salvo lo que ya latia (lucecitas y circuitos) y el cartel de la puerta, que se mece
- * en su propia capa: mas adornos no pueden bajar los fps de la ruta (T-058).
- */
 
 /** Como se ve cada tramo: el jardin del refugio, con su valla, o el paisaje de afuera. Un acto nuevo no compila sin el. */
 export type StretchLook = 'garden' | 'outside';

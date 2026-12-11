@@ -1,3 +1,8 @@
+/**
+ * Laboratorio de Patty (T-036, `PattyLab`): los inventos y el vivero, siempre abiertos en el Invernadero; fabricar y
+ * mejorar un invento (T-022) y subir el nivel base de la disparadora (T-023). `powerStats` resume lo que hace un invento
+ * en cada nivel; `LevelLeaves` adorna el vivero.
+ */
 import { useState, type CSSProperties } from 'react';
 import { shopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';

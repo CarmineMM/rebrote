@@ -1,3 +1,8 @@
+/**
+ * El juego instalable en React (T-029, ADR-0021): `useInstallOffer` dice que boton de instalar toca y
+ * `useUpdateWhenIdle` aplica una version nueva cuando el jugador esta en la portada y sin escribir. Las reglas puras
+ * estan en `src/pwa/policy.ts`.
+ */
 import { useEffect, useSyncExternalStore } from 'react';
 import { pwaInstall } from '../pwa/install';
 import type { InstallOffer } from '../pwa/policy';

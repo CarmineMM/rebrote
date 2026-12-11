@@ -1,3 +1,12 @@
+/**
+ * Disparadora en pantalla (`PlantView`, `PLANT_LOOK`, `plantPlacement`, `barrelMuzzle`): brota, respira, dispara, la
+ * muerden, se marchita y muere, y reacciona al arrastre, la fusion y la infusion.
+ *
+ * Al arrastrar otra planta se atenua, se levanta o da un saltito; al fusionarse o infundirse rebota y cambia de textura.
+ *
+ * Al subir de nivel: estiron y medallita nueva (`levelUp`). En los niveles con premio, su jardincito (`LevelGarden`). La
+ * de fuego suelta brasas y la de hielo, copos. `barrelMuzzle` da la boca de cada canon.
+ */
 import * as Phaser from 'phaser';
 import type { Cell } from '../core/board';
 import type { CannonCount, ElementType, Shooter } from '../core/plants';

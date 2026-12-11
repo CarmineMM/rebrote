@@ -1,10 +1,10 @@
-import { useSyncExternalStore } from 'react';
-
 /**
  * Pantalla tactil en vertical (ADR-0011): un movil o una tableta de pie. El juego solo se juega en horizontal, asi que
  * en ese caso se tapa con el aviso de girar la pantalla. Una ventana de escritorio estrecha (raton) no cuenta: ahi la
  * vista adaptable del ADR-0007 sigue mostrando el diseno entero.
  */
+import { useSyncExternalStore } from 'react';
+
 export const PORTRAIT_TOUCH_QUERY = '(orientation: portrait) and (pointer: coarse)';
 
 function query(): MediaQueryList | null {

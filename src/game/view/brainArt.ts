@@ -1,5 +1,3 @@
-import { type Ctx, circle, ellipse } from './canvasKit';
-
 /**
  * Arte de Brain, el Cerebro (T-039), jefe del brote 3, sin Phaser: lo registra `textures.ts` y lo colocan `brainView.ts` (en
  * el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`). Brain fue el primer virus de PC: se escondia de quien
@@ -13,7 +11,14 @@ import { type Ctx, circle, ellipse } from './canvasKit';
  * - **Cables** (`cables`): un cerebro con una antena que salta como un pulpo sobre seis cables con clavijas.
  * Mismo estilo que el resto (guia de graficos, seccion 10): degradado con la luz arriba a la izquierda, contorno oscuro del
  * mismo tono, un reflejo suave y cara tierna (ojos con brillo, mejillas). Mira a la izquierda, como todos los enemigos.
+ *
+ * El juego usa `BRAIN_DESIGN`, la cupula (BR-01, elegida por Carmine el 23 nov 2026); `registerTextures` solo pinta esa
+ * y las otras, la galeria. Piezas en `BRAIN_SIZE`: cuerpo, cara con siete humores (`BrainMood`), la cupula (solo la de
+ * cristal) y una pata, un cable o el pogo que se repite; donde va cada una, en su montaje (`BRAIN_RIGS`). Tambien el
+ * mapa de sectores que marca mientras se prepara (`SECTOR_MAP`, `paintBadSector`). Las registra `registerBrainTextures`
+ * (`BRAIN_TEX`).
  */
+import { type Ctx, circle, ellipse } from './canvasKit';
 
 export type BrainDesign = 'dome' | 'pogo' | 'cables';
 

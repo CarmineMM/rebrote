@@ -1,3 +1,7 @@
+/**
+ * Pista de la moneda en el suelo (T-013, G-08): sin parar el juego ni oscurecer nada, un aro dorado late alrededor de la
+ * moneda, la mano la toca y un bocadillo pequeno dice que vale mas. No recoge clics: el clic llega a la moneda.
+ */
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import type { DroppedCoin } from '../../game/EventBus';
 import { useText } from '../useText';
@@ -10,10 +14,6 @@ interface CoinHintProps {
 /** Distancia minima del bocadillo a los bordes de la pantalla. */
 const EDGE = 8;
 
-/**
- * Pista de la moneda en el suelo (T-013, G-08): sin parar el juego ni oscurecer nada, un aro dorado late alrededor de la
- * moneda, la mano la toca y un bocadillo pequeno dice que vale mas. No recoge clics: el clic llega a la moneda.
- */
 export function CoinHint({ coin }: CoinHintProps) {
   const t = useText();
   const label = useRef<HTMLSpanElement>(null);

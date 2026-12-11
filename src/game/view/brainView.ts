@@ -1,3 +1,14 @@
+/**
+ * Brain, el Cerebro (T-039), jefe del brote 3. Avanza oculto y a saltos como el Skipper, y se pinta como los bichos de su brote
+ * (`BugView`): oculto, una silueta morada que tiembla con los ojos en verde neon; al descubrirse destella y recupera sus
+ * colores. Aqui va lo suyo: su propuesta de aspecto (`brainArt.ts`), el aviso antes de cada salto (se agacha y aprieta los
+ * muelles), el vuelo en curva y el aterrizaje, el mordisco al escudo que lo para, la fase 2 (un halo rojo que late y la cara
+ * enfadada) y lo que dice en su bocadillo: burlas con el telefono que el Brain de verdad dejo en su codigo. Tambien
+ * `BrainOmen`, Brain preparandose a la derecha en las rondas 6 y 7. No decide nada (ADR-0008): todo sale del estado.
+ *
+ * Su paso de salto es `hopGait` (`Enemy.hop`) y sus frases salen en un bocadillo de contestador (`BRAIN_LOOK.bubble`).
+ * `BrainOmen` bota junto a un mapa de sectores que se llena de rojos tachados y se oculta un instante cada poco.
+ */
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import { panAt } from '../audio/voices';
@@ -15,14 +26,6 @@ import { BRAIN_TEX, BUG_TEX, FLAME_SIZE, FROST_SIZE, TEX, artInv } from './textu
 import type { EnemyView } from './wormView';
 import { text } from '../../i18n';
 
-/**
- * Brain, el Cerebro (T-039), jefe del brote 3. Avanza oculto y a saltos como el Skipper, y se pinta como los bichos de su brote
- * (`BugView`): oculto, una silueta morada que tiembla con los ojos en verde neon; al descubrirse destella y recupera sus
- * colores. Aqui va lo suyo: su propuesta de aspecto (`brainArt.ts`), el aviso antes de cada salto (se agacha y aprieta los
- * muelles), el vuelo en curva y el aterrizaje, el mordisco al escudo que lo para, la fase 2 (un halo rojo que late y la cara
- * enfadada) y lo que dice en su bocadillo: burlas con el telefono que el Brain de verdad dejo en su codigo. Tambien
- * `BrainOmen`, Brain preparandose a la derecha en las rondas 6 y 7. No decide nada (ADR-0008): todo sale del estado.
- */
 export const BRAIN_LOOK = {
   unitsPerCell: 160,
   /** Donde apoya dentro de su carril, como los bichos. */

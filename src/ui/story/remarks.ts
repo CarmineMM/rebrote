@@ -1,17 +1,16 @@
-import type { OutbreakId } from '../../game/core/outbreaks';
-import type { RoundPhase } from '../../game/core/rounds';
-import type { CharacterId, Expression } from '../../game/view/characters/design';
-import type { Dictionary } from '../../i18n';
-import { typingDuration } from './typewriter';
-
 /**
  * Los comentarios de la historia (T-043, ADR-0019): una frase de un personaje en la preparacion de una ronda, en un
- * bocadillo pequeno en una esquina, que no para el juego y se va sola. Cuentan la historia sin frenarla: las viñetas
+ * bocadillo pequeno en una esquina, que no para el juego y se va sola. Cuentan la historia sin frenarla: las vinetas
  * paran el juego y en un brote largo cansan (HG-01). Sin React ni Phaser: aqui solo que se dice, quien, con que cara y
  * cuando. Los textos estan en `story.remarks.<brote>` de `src/i18n/`.
  *
  * Anadir los de otro brote es anadir datos aqui y sus textos: ningun componente cambia.
  */
+import type { OutbreakId } from '../../game/core/outbreaks';
+import type { RoundPhase } from '../../game/core/rounds';
+import type { CharacterId, Expression } from '../../game/view/characters/design';
+import type { Dictionary } from '../../i18n';
+import { typingDuration } from './typewriter';
 
 export interface Remark {
   /** Clave de su texto en `story.remarks.<brote>`. */

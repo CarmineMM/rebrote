@@ -1,0 +1,239 @@
+/* Ficha de informacion (T-010, T-059): la foto a la izquierda y los datos a la derecha, con el tono de cada planta o
+   enemigo. */
+/* ---------- Ficha de informacion (T-010): foto a la izquierda y datos a la derecha, con el juego en pausa ---------- */
+.pause-overlay.is-info { background: rgba(10, 25, 12, 0.32); }
+.info-card {
+  --tone: #6cbf4f; --tone-light: #c9f2a8; --tone-bg: #2e5233; --tone-bg-dark: #1b3020; --tone-glow: rgba(108, 191, 79, 0.35);
+  position: relative; width: min(660px, 100%); max-height: calc(100vh - 32px); overflow: auto;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: start;
+  padding: 18px 22px 18px 18px; border-radius: 22px; border: 2px solid var(--tone);
+  background: linear-gradient(180deg, var(--tone-bg) 0%, var(--tone-bg-dark) 100%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 4px var(--tone-glow), inset 0 2px 0 rgba(255, 255, 255, 0.08);
+  animation: pop-in 0.28s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.info-card.tone-fire { --tone: #ff9a4a; --tone-light: #ffd2a8; --tone-bg: #6a3420; --tone-bg-dark: #3e1a10; --tone-glow: rgba(255, 154, 74, 0.32); }
+.info-card.tone-ice { --tone: #8fd8ff; --tone-light: #d4f2ff; --tone-bg: #2f5f80; --tone-bg-dark: #183247; --tone-glow: rgba(143, 216, 255, 0.32); }
+.info-card.tone-shield { --tone: #e0b070; --tone-light: #f6e3bc; --tone-bg: #5c3e22; --tone-bg-dark: #33210f; --tone-glow: rgba(224, 176, 112, 0.32); }
+/* Muro de hielo del poder (T-021): mas palido y frio que la mina de hielo. */
+.info-card.tone-iceWall { --tone: #bfe8ff; --tone-light: #f0fbff; --tone-bg: #2a5674; --tone-bg-dark: #142c3e; --tone-glow: rgba(191, 232, 255, 0.34); }
+.info-card.tone-worm { --tone: #b48cff; --tone-light: #e4d4ff; --tone-bg: #3d2c5c; --tone-bg-dark: #221836; --tone-glow: rgba(180, 140, 255, 0.32); }
+.info-card.tone-armored { --tone: #b4c5d6; --tone-light: #eef4fa; --tone-bg: #3a4b5e; --tone-bg-dark: #1f2a36; --tone-glow: rgba(180, 197, 214, 0.3); }
+.info-card.tone-spitter { --tone: #ff8cc6; --tone-light: #ffd6ea; --tone-bg: #5c2444; --tone-bg-dark: #351226; --tone-glow: rgba(255, 140, 198, 0.32); }
+.info-card.tone-creeper { --tone: #39ff88; --tone-light: #b8ffd4; --tone-bg: #173d28; --tone-bg-dark: #07170e; --tone-glow: rgba(57, 255, 136, 0.3); }
+/* Tropas del brote 2 (T-025): aguamarina los copiones, amarillo limon el escupidor copion y rojo amapola el juglar. */
+.info-card.tone-copycat { --tone: #5fdcc4; --tone-light: #cdfaee; --tone-bg: #17463f; --tone-bg-dark: #0a2622; --tone-glow: rgba(95, 220, 196, 0.32); }
+.info-card.tone-copycatArmored { --tone: #8fd8ca; --tone-light: #e0f6f1; --tone-bg: #2a3d44; --tone-bg-dark: #141f24; --tone-glow: rgba(143, 216, 202, 0.3); }
+.info-card.tone-copycatSpitter { --tone: #ffd84a; --tone-light: #fff3c0; --tone-bg: #5a4510; --tone-bg-dark: #332606; --tone-glow: rgba(255, 216, 74, 0.32); }
+.info-card.tone-minstrel { --tone: #ff6b66; --tone-light: #ffd8d4; --tone-bg: #5c1c26; --tone-bg-dark: #350d14; --tone-glow: rgba(255, 107, 102, 0.32); }
+.info-card.tone-elkCloner { --tone: #ffd36a; --tone-light: #fff3c9; --tone-bg: #2a3478; --tone-bg-dark: #121845; --tone-glow: rgba(255, 211, 106, 0.32); }
+/* Tropas del brote 3 (T-038): el camaleon (el escupidor, con los colores al reves) y el saltamontes rosa (LK-01). */
+.info-card.tone-lurker { --tone: #ff9b4e; --tone-light: #ffe9d2; --tone-bg: #5c2a10; --tone-bg-dark: #331606; --tone-glow: rgba(255, 155, 78, 0.32); }
+.info-card.tone-lurkerSpitter { --tone: #3fd2c4; --tone-light: #dcfffa; --tone-bg: #10433f; --tone-bg-dark: #082624; --tone-glow: rgba(63, 210, 196, 0.32); }
+.info-card.tone-lurkerArmored { --tone: #9fb0c8; --tone-light: #e6edf6; --tone-bg: #2f3a4c; --tone-bg-dark: #171d28; --tone-glow: rgba(159, 176, 200, 0.3); }
+.info-card.tone-skipper { --tone: #ff8cc8; --tone-light: #ffe6f3; --tone-bg: #5c2244; --tone-bg-dark: #351126; --tone-glow: rgba(255, 140, 200, 0.32); }
+/* Brain (T-039): el rosa de su cerebro sobre el morado de la corrupcion. */
+.info-card.tone-brain { --tone: #ff97c4; --tone-light: #ffe0ec; --tone-bg: #3a1838; --tone-bg-dark: #1e0b1e; --tone-glow: rgba(255, 151, 196, 0.34); }
+.info-card.tone-michelangelo { --tone: #d8ff7a; --tone-light: #fbfaf6; --tone-bg: #3e3c44; --tone-bg-dark: #242228; --tone-glow: rgba(216, 255, 122, 0.3); }
+
+/* La foto: una polaroid algo torcida con un trozo de cinta, que cae en su sitio. */
+.info-photo {
+  position: relative; margin: 6px 0 0; padding: 8px 8px 26px; border-radius: 6px;
+  background: #fbf8ef; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(0, 0, 0, 0.2);
+  transform: rotate(-3deg); animation: photo-in 0.5s 0.05s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.info-photo::before {
+  content: ''; position: absolute; left: 50%; top: -9px; width: 64px; height: 20px; border-radius: 3px;
+  background: rgba(255, 236, 160, 0.78); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transform: translateX(-50%) rotate(4deg);
+}
+.info-photo img { display: block; width: 168px; height: 168px; border-radius: 3px; image-rendering: auto; }
+@keyframes photo-in { from { opacity: 0; transform: rotate(-14deg) translateY(-18px) scale(0.8); } to { opacity: 1; transform: rotate(-3deg); } }
+
+.info-body { display: grid; gap: 9px; min-width: 0; padding-right: 26px; }
+.info-head { display: grid; gap: 1px; }
+.info-title { margin: 0; font-size: 1.7rem; font-weight: 900; line-height: 1.05; color: #fff; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); }
+.info-subtitle { margin: 0; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone-light); }
+.info-level { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 1rem; font-weight: 900; color: #fff; }
+.info-level .medal { margin: 4px 6px 4px 4px; }
+.info-level small { font-size: 0.8rem; font-weight: 800; color: #ffe066; }
+
+.info-hp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.info-hp-heart {
+  width: 16px; height: 16px; background: #ff5d73; transform: rotate(45deg) scale(0.8); border-radius: 3px 0 3px 3px; position: relative;
+  box-shadow: 0 0 0 2px #8a1f33;
+}
+.info-hp-heart::before, .info-hp-heart::after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #ff5d73; }
+.info-hp-heart::before { left: -8px; top: 0; }
+.info-hp-heart::after { left: 0; top: -8px; }
+.info-hp-bar { height: 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.35); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4); overflow: hidden; }
+.info-hp-fill {
+  display: block; height: 100%; width: calc(var(--life) * 100%); border-radius: inherit;
+  background: linear-gradient(180deg, #b6f58a, #5cc23f); transform-origin: left center; animation: hp-fill 0.6s 0.15s cubic-bezier(0.2, 1, 0.4, 1) both;
+}
+.info-hp-fill.is-low { background: linear-gradient(180deg, #ffb0a0, #ff5a5f); }
+@keyframes hp-fill { from { transform: scaleX(0); } to { transform: none; } }
+.info-hp-value { font-size: 0.92rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+
+.info-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.info-tag {
+  padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+  background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.3); color: #fff;
+  animation: tag-in 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.info-tag:nth-child(2) { animation-delay: 0.06s; }
+.info-tag:nth-child(3) { animation-delay: 0.12s; }
+.info-tag:nth-child(4) { animation-delay: 0.18s; }
+.info-tag.is-fire { background: rgba(255, 120, 50, 0.28); border-color: #ff9a4a; color: #ffe2c8; }
+.info-tag.is-ice { background: rgba(110, 196, 255, 0.24); border-color: #8fd8ff; color: #e2f6ff; }
+.info-tag.is-haste { background: rgba(57, 255, 136, 0.18); border-color: #39ff88; color: #c8ffe0; }
+.info-tag.is-alert { background: rgba(255, 90, 95, 0.24); border-color: #ff8a8a; color: #ffe0e0; }
+.info-tag.is-nursery { background: rgba(128, 209, 83, 0.24); border-color: #9be36a; color: #e4ffd2; }
+.info-tag.is-calm { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.35); color: #e6f2de; }
+/* Tropa que vuelve en otro brote con su color (T-041): el morado hondo de la sombra de Morris. */
+.info-tag.is-recruit { background: rgba(74, 58, 92, 0.6); border-color: #b9a6d6; color: #efe6ff; }
+@keyframes tag-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+
+/* Etiquetas y valores en dos columnas alineadas entre filas; la aclaracion, en pequeno bajo el valor. */
+.info-stats {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 14px; row-gap: 5px; align-items: baseline;
+  margin: 2px 0 0; padding: 9px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.22);
+}
+.info-stat { display: contents; }
+.info-stat dt { font-size: 0.8rem; font-weight: 700; color: var(--tone-light); opacity: 0.9; }
+.info-stat dd { margin: 0; font-size: 0.95rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+.info-stat dd small { display: block; font-size: 0.74rem; font-weight: 700; line-height: 1.2; color: rgba(255, 255, 255, 0.68); }
+.info-about { margin: 0; font-size: 0.86rem; line-height: 1.35; color: rgba(255, 255, 255, 0.82); }
+/* Lo que cuenta Boxer del virus de verdad (T-032): al pie de la ficha de un jefe, a todo lo ancho, con su retrato. */
+.info-lore { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 12px; margin-top: 14px; text-align: left; }
+.info-lore-cameo { --cameo: 50px; margin-top: 4px; }
+.info-lore-text {
+  position: relative; flex: 1; min-width: 0; margin: 10px 0 0; padding: 13px 14px 10px; border-radius: 14px;
+  border: 2px solid var(--tone-dark); background: linear-gradient(180deg, #fffdf4 0%, #f4ecd4 100%); color: #2b2418;
+  font-size: 0.86rem; font-weight: 700; line-height: 1.4; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+.info-lore-text::before {
+  content: ''; position: absolute; left: -8px; top: 18px; width: 12px; height: 12px;
+  background: #fcf8ea; border-left: 2px solid var(--tone-dark); border-bottom: 2px solid var(--tone-dark); transform: rotate(45deg);
+}
+.info-lore-name {
+  position: absolute; left: 10px; top: 0; transform: translateY(-58%); padding: 0 9px 1px; border-radius: 999px;
+  border: 2px solid var(--tone-dark); background: linear-gradient(180deg, var(--tone-mid), var(--tone-dark)); color: #fff;
+  font-size: 0.72rem; font-weight: 900; letter-spacing: 0.05em; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.info-close {
+  position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  border: 2px solid var(--tone); background: rgba(0, 0, 0, 0.25); color: #fff; cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.info-close:hover { transform: rotate(90deg) scale(1.08); background: rgba(0, 0, 0, 0.4); }
+.info-close:focus-visible { outline: 3px solid #ffe066; outline-offset: 2px; }
+.info-close span, .info-close span::after { display: block; width: 14px; height: 3px; border-radius: 2px; background: currentColor; transform: rotate(45deg); }
+.info-close span::after { content: ''; transform: rotate(90deg); }
+
+/* Pantallas bajas (un movil en horizontal): la foto encoge y la ficha se aprieta. */
+@media (max-height: 520px), (max-width: 600px) {
+  .info-card { column-gap: 14px; padding: 12px 14px 12px 12px; }
+  .info-photo { padding: 6px 6px 16px; }
+  .info-photo img { width: 112px; height: 112px; }
+  .info-body { gap: 6px; }
+  .info-title { font-size: 1.3rem; }
+  .info-stats { column-gap: 10px; row-gap: 3px; padding: 7px 10px; }
+  .info-stat dd { font-size: 0.86rem; }
+  .info-about { font-size: 0.78rem; }
+  .info-lore { gap: 9px; margin-top: 10px; }
+  .info-lore-cameo { --cameo: 40px; }
+  .info-lore-text { padding: 11px 11px 8px; font-size: 0.78rem; line-height: 1.35; }
+}
+
+/* Sin sitio en una fila para bandeja, ronda y marcadores: la ronda baja a una segunda fila, en linea. */
+@media (max-width: 1250px) {
+  .hud { grid-template-columns: auto 1fr auto; grid-template-areas: 'tray . right' 'round round round'; }
+  .round-info { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+  .boss-bar { flex-basis: 100%; max-width: min(380px, calc(100vw - 32px)); }
+}
+
+/*
+ * HUD compacto: con tres cartas (T-005), en un movil en horizontal no cabian bandeja, vidas, saldo y pausa. Tambien en
+ * pantallas bajas: en un movil grande en horizontal (932 x 430) la bandeja con nombres se salia por la derecha.
+ */
+@media (max-width: 860px), (max-height: 560px) {
+  .card-label { display: none; }
+  .seed-tray { --card-w: 82px; --card-h: 42px; --card-icon-zoom: 0.76; gap: 6px; padding: 6px; }
+  .card { column-gap: 5px; padding: 3px 6px 3px 5px; }
+  /* Sin nombre, el precio ocupa las dos filas; el de infundir ("×3 = 225") baja de tamano y parte en dos lineas. */
+  .card-cost { grid-row: 1 / span 2; grid-column: 2; white-space: normal; text-align: center; }
+  .card-cost.is-multiplied { font-size: 0.7rem; }
+  .hud { gap: 8px; }
+  .hud-right { gap: 6px; }
+  .hud-balance { font-size: 1.2rem; padding: 5px 12px 5px 8px; gap: 6px; }
+  .coin { width: 22px; height: 22px; }
+  .hud-lives { padding: 6px 8px; }
+  .heart { width: 20px; height: 20px; }
+  .round-button { width: 42px; height: 42px; }
+  .speed-value { font-size: 0.9rem; }
+  .round-badge { padding: 4px 12px; gap: 8px; }
+  .round-title { font-size: 0.95rem; }
+  .round-number { font-size: 1.1rem; }
+  .round-notice { font-size: 0.95rem; padding: 8px 14px; }
+  .unlock-title { font-size: 2rem; margin-bottom: 10px; }
+  .unlock-item { padding: 8px 10px; }
+  .unlock-text small { font-size: 0.8rem; }
+}
+@media (max-width: 600px) {
+  /* zoom y no transform: la carta elegida anima el transform del icono. */
+  .seed-tray { --card-w: 76px; --card-icon-zoom: 0.68; }
+  .hud-balance-value { min-width: 0; }
+  /*
+   * Con el boton de velocidad (T-048), a 568 px con cuatro cartas y un saldo de cinco cifras la pausa se salia por la
+   * derecha: menos separacion (la columna de la ronda suele ir vacia, que baja debajo de los corazones) y los marcadores
+   * algo mas pequenos y juntos.
+   */
+  .hud { column-gap: 4px; }
+  .hud-right { gap: 4px; }
+  .hud-lives { padding: 6px 6px; }
+  .hud-lives .heart { width: 17px; height: 17px; }
+  .hud-balance { font-size: 1.05rem; padding: 5px 10px 5px 6px; gap: 5px; }
+  .hud-balance .coin { width: 20px; height: 20px; }
+  .round-button { width: 40px; height: 40px; }
+  /* Cuatro cartas (T-024, el escudo): a 568 px no cabian con vidas, saldo y pausa. Solo cuando hay cuatro: con tres no cambia. */
+  .seed-tray:has(> .card-slot:nth-child(4)) { --card-w: 59px; --card-icon-zoom: 0.57; gap: 4px; padding: 5px; }
+  .seed-tray:has(> .card-slot:nth-child(4)) .card { column-gap: 3px; padding: 3px 4px 3px 3px; }
+  .seed-tray:has(> .card-slot:nth-child(4)) .card-cost { font-size: 0.78rem; }
+}
+/* Pantalla pequena (movil en horizontal): la ronda dice solo en cual se esta ("Ronda 3 de 10"), sin la fila de semillitas. */
+@media (max-width: 860px), (max-height: 560px) {
+  .round-progress { display: none; }
+}
+
+/*
+ * HUD del movil en horizontal: arriba, la bandeja a la izquierda y la ronda al lado de los corazones; debajo de la pausa,
+ * pegada a la derecha, la sobrecarga (T-042); en la segunda fila, a su izquierda, la cuenta atras o la barra del jefe, sin
+ * bajar al cesped (812 x 375 y 568 x 320). `.round-info` se deshace (`display: contents`) para que sus piezas se coloquen
+ * en la rejilla del HUD. Si la ronda no cabe al lado de los corazones (`is-tight`, lo mide `useHudFit`), va debajo de
+ * ellos y la sobrecarga, debajo de la ronda.
+ */
+@media (max-width: 860px), (max-height: 560px) {
+  .hud { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: none; }
+  .seed-tray { grid-area: 1 / 1; }
+  .hud-right { grid-area: 1 / 4; }
+  .round-info { display: contents; }
+  /* Alto de la pastilla de los corazones, para que vayan en linea. */
+  .round-badge { grid-area: 1 / 3; align-self: start; box-sizing: border-box; height: 36px; margin-top: 3px; padding: 0 12px; animation: drop-in 0.5s 0.05s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+  .round-prep, .boss-bar { grid-row: 2; grid-column: 1 / 4; justify-self: center; align-self: start; }
+  .round-prep { gap: 6px; padding: 3px 3px 3px 10px; }
+  .round-countdown { font-size: 0.85rem; }
+  .round-seconds { font-size: 1rem; }
+  .round-go { padding: 4px 11px; font-size: 0.85rem; }
+  .boss-bar { width: min(360px, 100%); max-width: none; gap: 8px; padding: 4px 10px 5px 6px; border-radius: 14px; }
+  .boss-face { zoom: 0.85; }
+  .boss-body { gap: 3px; }
+  .boss-label strong { font-size: 0.9rem; }
+  .boss-phase, .boss-bar.is-elkCloner .boss-phase, .boss-bar.is-brain .boss-phase { font-size: 0.72rem; }
+  .boss-track { height: 11px; }
+  /* Pegada bajo la pausa: sube lo que la bandeja es mas alta que los marcadores. */
+  .overload-bar { grid-area: 2 / 4; justify-self: end; align-self: start; position: relative; margin-top: -14px; pointer-events: none; }
+  /* La linea de ayuda cuelga sin ensanchar la columna de los marcadores. */
+  .overload-hint { position: absolute; top: calc(100% + 4px); right: 0; width: max-content; max-width: min(300px, 50vw); }
+  .hud.is-tight .round-badge { grid-area: 2 / 4; justify-self: end; height: 30px; margin-top: -14px; }
+  .hud.is-tight .overload-bar { margin-top: 20px; }
+}

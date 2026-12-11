@@ -1,7 +1,7 @@
-import { type Ctx, circle, ellipse } from './canvasKit';
-import { HAT_SIZE } from './troopArt';
-
 /**
+ * Arte de Elk Cloner, el Poeta (T-026), sin Phaser: cabeza de disquete con sus caras (`paintElkHead`, `ElkMood`),
+ * cuentas, gorguera, pies, cornamenta con pluma, tinta del poema (`POEM_INK`), pergamino y pluma.
+ *
  * Arte de Elk Cloner, el Poeta (T-026), sin Phaser: lo registra `textures.ts` y lo colocan `wormView.ts` (su cuerpo, con
  * la postura de pie de `KIND_LOOK.elkCloner`), `elkClonerView.ts` (su vista y la de cuando se prepara) y la foto de la
  * ficha (`portrait.ts`). L-09: un bicho con un disquete por cabeza, como Creeper lleva un monitor; para que no se le
@@ -15,6 +15,8 @@ import { HAT_SIZE } from './troopArt';
  * Mismo estilo que el resto (guia de graficos, seccion 10): degradado con la luz arriba a la izquierda, contorno oscuro
  * del mismo tono y un reflejo suave.
  */
+import { type Ctx, circle, ellipse } from './canvasKit';
+import { HAT_SIZE } from './troopArt';
 
 /** Cuanto se agranda el disquete dentro de su lienzo. */
 const ELK_HEAD_SCALE = 1.17;

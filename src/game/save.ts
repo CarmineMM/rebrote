@@ -1,3 +1,12 @@
+/**
+ * Partida guardada (T-011, ADR-0010). Un solo hueco por jugador, `partida` en su perfil (T-034, ADR-0018): se guarda sola
+ * al empezar la partida y cada ronda, y en el momento exacto al salir al menu o al ocultar o cerrar la pestana. Al perder o
+ * ganar se borra (I-04).
+ * Lo que se guarda es el estado entero de la partida (`MatchState`, ADR-0008), mas el aviso de desbloqueo que el
+ * jugador aun no acepto. Una guardada que no se entiende, de otra version o con una ronda que ya no existe, se ignora.
+ * Lo que no se pierde al acabar la partida (jefes vencidos) va aparte, en `progress.ts` (T-017, ADR-0014).
+ * Sin almacen, se usa el del jugador activo (`profiles.store()`).
+ */
 import { BOARD, ENEMIES, LIMITS, LIVES } from './config/balance';
 import type { Burn, Enemy, Hop, Jump, Recital, Retreat, Slow, Statue } from './core/combat';
 import type { MatchState, Sown } from './core/match';
@@ -9,15 +18,6 @@ import type { UnlockInfo } from './EventBus';
 import { profiles } from './profiles';
 import type { SaveStore } from './storage';
 
-/**
- * Partida guardada (T-011, ADR-0010). Un solo hueco por jugador, `partida` en su perfil (T-034, ADR-0018): se guarda sola
- * al empezar la partida y cada ronda, y en el momento exacto al salir al menu o al ocultar o cerrar la pestana. Al perder o
- * ganar se borra (I-04).
- * Lo que se guarda es el estado entero de la partida (`MatchState`, ADR-0008), mas el aviso de desbloqueo que el
- * jugador aun no acepto. Una guardada que no se entiende, de otra version o con una ronda que ya no existe, se ignora.
- * Lo que no se pierde al acabar la partida (jefes vencidos) va aparte, en `progress.ts` (T-017, ADR-0014).
- * Sin almacen, se usa el del jugador activo (`profiles.store()`).
- */
 export const SAVE_KEY = 'partida';
 
 /**

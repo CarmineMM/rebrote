@@ -1,13 +1,13 @@
-import { useEffect, type RefObject } from 'react';
-
-/** Pixeles que tiene que moverse el raton antes de que pulsar cuente como arrastrar (y no como tocar un lugar). */
-const DRAG_START = 6;
-
 /**
  * Desplaza en horizontal una caja con el raton: arrastrando con el boton izquierdo o con la rueda. El dedo ya la
  * desplaza solo (el navegador), asi que aqui solo se atiende al raton. Un arrastre no cuenta como clic en lo que hubiera
  * debajo al soltar. La caja lleva `is-dragging` mientras se arrastra.
  */
+import { useEffect, type RefObject } from 'react';
+
+/** Pixeles que tiene que moverse el raton antes de que pulsar cuente como arrastrar (y no como tocar un lugar). */
+const DRAG_START = 6;
+
 export function useDragScroll(ref: RefObject<HTMLElement | null>, enabled: boolean): void {
   useEffect(() => {
     const box = ref.current;

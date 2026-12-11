@@ -1,3 +1,7 @@
+/**
+ * Lo comun de los jefes (T-026): la vista de cada enemigo y la de su jefe si lo es (`createEnemyView`), el jefe que se
+ * prepara de cada brote (`createBossOmen`, `BossOmen`) y lo que grita cada uno al mandar a su escolta (`bossShouts`).
+ */
 import type * as Phaser from 'phaser';
 import type { BoardPoint } from '../core/board';
 import type { BossKind, Enemy } from '../core/combat';

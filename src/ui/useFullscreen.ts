@@ -1,3 +1,8 @@
+/**
+ * Pantalla completa del navegador (ADR-0007). Los navegadores solo dejan entrar tras un gesto del jugador,
+ * asi que con la preferencia activa se entra con el primer clic o tecla fuera de los menus.
+ * `onExit` avisa cuando el jugador sale (por ejemplo con Esc), para poner el juego en pausa.
+ */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { lockLandscape } from './useLandscapeOnly';
 
@@ -9,11 +14,6 @@ const isSupported = () =>
   document.fullscreenEnabled === true &&
   typeof document.documentElement.requestFullscreen === 'function';
 
-/**
- * Pantalla completa del navegador (ADR-0007). Los navegadores solo dejan entrar tras un gesto del jugador,
- * asi que con la preferencia activa se entra con el primer clic o tecla fuera de los menus.
- * `onExit` avisa cuando el jugador sale (por ejemplo con Esc), para poner el juego en pausa.
- */
 export function useFullscreen(preferred: boolean, onExit: () => void) {
   const [supported] = useState(isSupported);
   const [active, setActive] = useState(() => typeof document !== 'undefined' && !!document.fullscreenElement);

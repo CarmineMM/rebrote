@@ -1,13 +1,12 @@
-import { type Ctx, circle, ellipse, leafShape, smallFlower } from '../canvasKit';
-import type { BarkScaleColors } from '../wallArt';
-import type { Ellipse, Point, ShooterCannons, ShooterVariant } from './design';
-
 /**
  * Lo que comparten las propuestas del rediseno de la disparadora (T-016): colores por variante y piezas que se repiten
  * (ojo, boca del canon, hojas de la base, brote). Los colores son los de siempre (guia de graficos, seccion 10):
  * disparadora verde, fuego naranja y rojo, hielo azul claro. La de siempre (`legacy.ts`) lleva su copia y no usa esto,
  * para que nada de aqui la cambie.
  */
+import { type Ctx, circle, ellipse, leafShape, smallFlower } from '../canvasKit';
+import type { BarkScaleColors } from '../wallArt';
+import type { Ellipse, Point, ShooterCannons, ShooterVariant } from './design';
 
 export interface ShooterColors {
   /** Contorno del cuerpo, de los canones y del ojo. */

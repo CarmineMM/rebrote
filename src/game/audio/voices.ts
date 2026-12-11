@@ -1,9 +1,11 @@
-import { AUDIO, SFX, type SfxBus, type SfxId, type SfxSpec } from '../config/audio';
-
 /**
  * Lo que decide si un efecto suena y como (T-014, ADR-0013), sin Web Audio: asi se prueba con Vitest. El motor
  * (`sfx.ts`) le pregunta antes de cada sonido y le cuenta cuanto va a durar.
+ *
+ * `VoiceGate` lleva las voces a la vez, la separacion y las rafagas de cada efecto; `pitchRate`, `jitteredVolume`,
+ * `pickVariant` y `volumeGain` dan la variacion de tono, volumen y variante, y `panAt`, el paneo segun la columna.
  */
+import { AUDIO, SFX, type SfxBus, type SfxId, type SfxSpec } from '../config/audio';
 
 /** Cuantas voces suenan y cuando arranco la ultima de cada efecto. El tiempo es el del reloj de audio, en ms. */
 export class VoiceGate {

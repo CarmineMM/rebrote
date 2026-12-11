@@ -24,7 +24,7 @@ import {
  * once tropas que vuelven sin tocar su luz, sus blancos ni sus luces de virus.
  */
 
-/** El color de cuerpo de cada tropa que vuelve: el tono medio de su paleta (`docs/guias/graficos.md`, seccion 10). */
+/** El color de cuerpo de cada tropa que vuelve: el tono medio de su paleta (`docs/guias/graficos/plantas.md`, seccion 10b). */
 const BODIES: Record<string, string> = {
   worm: '#b48cff',
   spitter: '#ff8cc6',

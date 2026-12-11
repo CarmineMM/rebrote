@@ -52,5 +52,6 @@ export default defineConfig({
       },
     },
   },
-  test: { include: ['src/**/*.test.ts'] },
+  // Los tests de arquitectura (T-059) leen los estilos como texto: sin `css.include`, Vitest los cambia por una cadena vacia.
+  test: { include: ['src/**/*.test.ts'], css: { include: /\.css(\?.*)?$/ } },
 });

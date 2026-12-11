@@ -1,3 +1,15 @@
+/**
+ * Portada del menu de inicio (T-011, I-01 e I-12): Creeper, algunos gusanos y plantas en plena batalla sobre el cesped,
+ * a la izquierda, bajo el titulo. Todo se mueve como en el juego pero nadie se desplaza.
+ *
+ * Es el combate de verdad (`stepCombat`, ADR-0008) con un reparto fijo: las plantas disparan, las semillas dan, el
+ * gusano muerde, el escupidor escupe, el fuego quema y el hielo frena. Tras cada paso cada enemigo vuelve a su sitio y
+ * todos recuperan la vida: nadie avanza, nadie muere y nada se rompe. Los que "andan" ondulan en su sitio, como en una
+ * cinta (`stride` de `WormView.sync`). Responde al clic: la planta dispara, el gusano se queja, Creeper habla y la mina
+ * explota y vuelve a brotar.
+ *
+ * Reparto fijo en `COVER_LOOK`, combate de verdad con todos fijos en su sitio e inmortales, y respuesta al clic.
+ */
 import * as Phaser from 'phaser';
 import { combatCues, mineTicks } from '../audio/cues';
 import { sfx } from '../audio/sfx';
@@ -16,17 +28,6 @@ import { PlantView } from './plantView';
 import { SHOOTER, type ShooterDesign } from './shooterShape';
 import { SpitView } from './spitView';
 import { WormView, type EnemyView } from './wormView';
-
-/**
- * Portada del menu de inicio (T-011, I-01 e I-12): Creeper, algunos gusanos y plantas en plena batalla sobre el cesped,
- * a la izquierda, bajo el titulo. Todo se mueve como en el juego pero nadie se desplaza.
- *
- * Es el combate de verdad (`stepCombat`, ADR-0008) con un reparto fijo: las plantas disparan, las semillas dan, el
- * gusano muerde, el escupidor escupe, el fuego quema y el hielo frena. Tras cada paso cada enemigo vuelve a su sitio y
- * todos recuperan la vida: nadie avanza, nadie muere y nada se rompe. Los que "andan" ondulan en su sitio, como en una
- * cinta (`stride` de `WormView.sync`). Responde al clic: la planta dispara, el gusano se queja, Creeper habla y la mina
- * explota y vuelve a brotar.
- */
 
 /** Aspecto y ritmo de la portada. No son numeros de balance: los del combate salen de `balance.ts`. */
 export const COVER_LOOK = {

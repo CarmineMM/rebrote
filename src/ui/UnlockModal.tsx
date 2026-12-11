@@ -1,3 +1,8 @@
+/**
+ * Aviso de lo desbloqueado al empezar una ronda (T-009, `UnlockModal`): "¡YA LO TIENES!" con una tarjeta por cosa nueva
+ * (dibujo, nombre y una linea de como se usa), con Boxer o Patty presentandola; el juego espera en pausa hasta
+ * aceptarlo.
+ */
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { sfx } from '../game/audio/sfx';
 import { MINE } from '../game/config/balance';

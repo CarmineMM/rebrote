@@ -1,13 +1,15 @@
-import type { ArtEnv, CinematicArt, CinematicLook } from './art';
-import { clamp, lerp } from './geometry';
-import { CINEMATIC_ART } from './cinematics';
-import { type Cinematic, type LayerSpec, STAGE, type Transition, cameraAt, ease, parallax, poseAt } from './shots';
-
 /**
+ * Reproductor de cinematicas (`CinematicRenderer`, T-049, ADR-0027): junta las capas de cada plano en un lienzo de
+ * Canvas 2D con camara, paralaje, pose y transiciones; lo usan React (`CinematicOverlay`) y la galeria.
+ *
  * El que junta una cinematica en un lienzo (T-049, ADR-0027): pinta una vez las capas fijas de cada plano (a la
  * resolucion de la pantalla) y en cada fotograma las coloca con la camara, su paralaje y su pose, pinta las vivas y hace
  * la transicion entre planos. Canvas 2D sin Phaser: lo usa React (`CinematicOverlay`) y la galeria.
  */
+import type { ArtEnv, CinematicArt, CinematicLook } from './art';
+import { clamp, lerp } from './geometry';
+import { CINEMATIC_ART } from './cinematics';
+import { type Cinematic, type LayerSpec, STAGE, type Transition, cameraAt, ease, parallax, poseAt } from './shots';
 
 export interface Viewport {
   /** Tamano del lienzo en pixeles CSS. */

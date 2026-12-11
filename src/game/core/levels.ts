@@ -1,10 +1,9 @@
-import { LEVEL_MILESTONES } from '../config/balance';
-
 /**
  * Regla de los niveles (T-035): todo lo que tiene nivel (disparadoras, enemigos, poderes y el nivel base) da premio cada
  * `LEVEL_MILESTONES.every` niveles. Lo que da cada premio es de cada cosa; aqui solo se dice cuales lo dan y cuantos se
  * llevan, para que nadie escriba la lista 5, 10, 15, 20 a mano.
  */
+import { LEVEL_MILESTONES } from '../config/balance';
 
 /** ¿Da premio llegar al nivel `level`? El 5, el 10, el 15, el 20... */
 export function isMilestone(level: number): boolean {

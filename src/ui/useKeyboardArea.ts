@@ -1,8 +1,3 @@
-import { useEffect, useState } from 'react';
-import { isTextEntry, keyboardArea, type VisibleArea } from './keyboardArea';
-
-const same = (a: VisibleArea | null, b: VisibleArea | null) => a === b || (a !== null && b !== null && a.top === b.top && a.height === b.height);
-
 /**
  * El trozo de la ventana que se ve con el teclado en pantalla abierto, o null sin teclado (T-033, `keyboardArea`). Se
  * vuelve a medir al abrir, cerrar o mover el teclado y al entrar en un campo de texto. Al salir del campo no (ni al pasar
@@ -10,6 +5,11 @@ const same = (a: VisibleArea | null, b: VisibleArea | null) => a === b || (a !==
  * teclado abierto, nada se mueve bajo el dedo antes del clic. Con el teclado abierto, el campo en el que se escribe se
  * deja a la vista dentro de su panel.
  */
+import { useEffect, useState } from 'react';
+import { isTextEntry, keyboardArea, type VisibleArea } from './keyboardArea';
+
+const same = (a: VisibleArea | null, b: VisibleArea | null) => a === b || (a !== null && b !== null && a.top === b.top && a.height === b.height);
+
 export function useKeyboardArea(): VisibleArea | null {
   const [area, setArea] = useState<VisibleArea | null>(null);
   useEffect(() => {

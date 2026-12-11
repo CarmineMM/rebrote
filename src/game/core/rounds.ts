@@ -1,3 +1,10 @@
+/**
+ * Rondas con guion (T-007). Cada ronda empieza con una preparacion (se puede sembrar, infundir, fusionar y subir
+ * de nivel) y sigue con un ataque que saca sus grupos de enemigos a su hora. Acaba cuando no quedan enemigos por
+ * salir ni vivos; tras la ultima, la partida esta ganada. Cada brote tiene su guion (T-018, `OUTBREAKS` de balance.ts):
+ * anadir o cambiar una ronda es editar esos datos. La ultima de cada brote es el combate contra su jefe (T-008: Creeper
+ * en el brote 1), un grupo mas del guion.
+ */
 import { CLONE, CROWD, ENEMIES, LIMITS, MORRIS, OUTBREAKS, ROUND_PREP, STEALTH } from '../config/balance';
 import type { Cell } from './board';
 import { enemyPower, isAsleep, isBoss, isDefeated, rollEnemyLevel, sneaks, spawnEnemy, type Enemy, type EnemyKind } from './combat';
@@ -6,14 +13,6 @@ import { outbreakIndex, outbreakScript, outbreaksBefore, roundCount, type Outbre
 import type { ElementType } from './plants';
 import { creditRound } from './seeds';
 import { chooseLanding, findStatue, hasStatue, landStatue, sleepsOnBoard, statueColumnAt, wakeStatue } from './statue';
-
-/**
- * Rondas con guion (T-007). Cada ronda empieza con una preparacion (se puede sembrar, infundir, fusionar y subir
- * de nivel) y sigue con un ataque que saca sus grupos de enemigos a su hora. Acaba cuando no quedan enemigos por
- * salir ni vivos; tras la ultima, la partida esta ganada. Cada brote tiene su guion (T-018, `OUTBREAKS` de balance.ts):
- * anadir o cambiar una ronda es editar esos datos. La ultima de cada brote es el combate contra su jefe (T-008: Creeper
- * en el brote 1), un grupo mas del guion.
- */
 
 /**
  * Lo que una ronda desbloquea (un concepto nuevo por ronda): sembrar disparadoras, subir de nivel, sembrar o

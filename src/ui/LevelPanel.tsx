@@ -1,3 +1,10 @@
+/**
+ * Panel de nivel de la planta seleccionada (T-003, `LevelPanel`): su medallita y nivel, lo que suma ese nivel, el boton
+ * para subir con su precio ("x3 = 225" con varios canones) y, desde T-046, el de arrancar, que pide un segundo toque.
+ * Flota junto a la planta (`levelPanelPlace.ts`).
+ *
+ * Si el siguiente nivel da premio (5, 10, 15 y 20), lo anuncia en dorado con lo que suma.
+ */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { isMilestoneLevel, levelBonus, levelStepBonus } from '../game/core/plants';
 import { EventBus, GameEvents, type LevelUpPanel, type PlantPanel } from '../game/EventBus';

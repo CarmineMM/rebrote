@@ -1,3 +1,6 @@
+/**
+ * Saldo del HUD (`Balance`): al cambiar da un salto, dorado si sube y rojo si baja.
+ */
 import { useEffect, useRef, useState } from 'react';
 import { useText } from './useText';
 

@@ -1,3 +1,10 @@
+/**
+ * Aviso de beta (T-044): sale una vez al vencer al ultimo brote del juego, tras sus vinetas y antes de la tarjeta de la
+ * victoria (o al entrar al Invernadero, quien ya lo habia vencido). La misma tarjeta que la victoria, con un cartel que
+ * senala el camino que sigue: la version, "Has llegado al final de la beta", que viene mas, los dos botones para apoyar
+ * el proyecto, la linea de que el progreso puede reiniciarse (BT-06) y "Seguir". El foco empieza en "Seguir" y Esc
+ * tambien cierra: quien sigue jugando no se queda atrapado (objetivo 3).
+ */
 import { useEffect, useId, useRef, type RefObject } from 'react';
 import { NO_AUTO_FULLSCREEN } from '../useFullscreen';
 import { useText } from '../useText';
@@ -9,13 +16,6 @@ interface BetaNoticeProps {
   onClose: () => void;
 }
 
-/**
- * Aviso de beta (T-044): sale una vez al vencer al ultimo brote del juego, tras sus viñetas y antes de la tarjeta de la
- * victoria (o al entrar al Invernadero, quien ya lo habia vencido). La misma tarjeta que la victoria, con un cartel que
- * senala el camino que sigue: la version, "Has llegado al final de la beta", que viene mas, los dos botones para apoyar
- * el proyecto, la linea de que el progreso puede reiniciarse (BT-06) y "Seguir". El foco empieza en "Seguir" y Esc
- * tambien cierra: quien sigue jugando no se queda atrapado (objetivo 3).
- */
 export function BetaNotice({ onShown, onClose }: BetaNoticeProps) {
   const t = useText();
   const titleId = useId();

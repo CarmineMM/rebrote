@@ -1,8 +1,3 @@
-import { OUTBREAKS } from '../config/balance';
-import { ACTS, actOf, reachedAct, type Act, type ActId } from './acts';
-import { FIRST_OUTBREAK, isOutbreakOpen, isOutbreakReady, roundCount, type OutbreakId } from './outbreaks';
-import { levelCapAt, unlockedAt, type Feature } from './rounds';
-
 /**
  * Ruta de brotes e Invernadero (T-019, ADR-0016): que brotes ve el jugador fuera de la partida y cual le toca. Reglas
  * puras sobre los brotes vencidos del progreso permanente (`Progress.defeated`, ADR-0014); React las pinta.
@@ -12,6 +7,10 @@ import { levelCapAt, unlockedAt, type Feature } from './rounds';
  * - La ruta ensena los brotes vencidos, los que se pueden jugar, el siguiente en sombra y el destino final a lo lejos
  *   (R-03): no compromete un numero de brotes.
  */
+import { OUTBREAKS } from '../config/balance';
+import { ACTS, actOf, reachedAct, type Act, type ActId } from './acts';
+import { FIRST_OUTBREAK, isOutbreakOpen, isOutbreakReady, roundCount, type OutbreakId } from './outbreaks';
+import { levelCapAt, unlockedAt, type Feature } from './rounds';
 
 /** Como esta un brote para el jugador: vencido, abierto (se puede jugar y aun no se vencio) o cerrado. */
 export type OutbreakStanding = 'defeated' | 'open' | 'locked';

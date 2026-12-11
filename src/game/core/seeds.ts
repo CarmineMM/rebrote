@@ -1,8 +1,3 @@
-import { SEEDS } from '../config/balance';
-import { isDefeated } from './combat';
-import type { MatchState } from './match';
-import { outbreakIndex, outbreakScript, type OutbreakId } from './outbreaks';
-
 /**
  * Semillas (T-020): la moneda que el jugador se lleva de la partida, aparte de la de la partida (`MatchState.balance`).
  * Las rondas superadas las van sumando a la partida (`MatchState.seeds`), pero no se cobran hasta que acaba: al ganar, con
@@ -15,6 +10,10 @@ import { outbreakIndex, outbreakScript, type OutbreakId } from './outbreaks';
  * - Al perder se cobra, pero poco (C-04).
  * - Al ganar, cuantos mas corazones quedan, mas se cobra: un porcentaje de lo ganado (C-05).
  */
+import { SEEDS } from '../config/balance';
+import { isDefeated } from './combat';
+import type { MatchState } from './match';
+import { outbreakIndex, outbreakScript, type OutbreakId } from './outbreaks';
 
 /** Lo que se cobro al acabar una partida, y de donde sale, para ensenarlo en la victoria y en la derrota. */
 export interface SeedPayout {

@@ -1,3 +1,11 @@
+/**
+ * El jardin del refugio (`GARDEN_LANDSCAPE`, T-054): el paisaje de siempre, el del primer acto, con los pintores de
+ * `landKit.ts`; sale igual que el terreno de antes.
+ *
+ * El jardin del refugio, el paisaje de siempre (el del primer acto, la defensa): colinas con arboles y la ciudad lejana,
+ * el seto del fondo, el bancal y el camino de piedras a la izquierda, el suelo corrupto a la derecha, el corte de tierra y
+ * el tronco del arbol. Es el terreno que pintaba `textures.ts` hasta T-054, tal cual: sale igual que antes.
+ */
 import { seededRandom } from '../random';
 import type { LandscapeDesign } from './design';
 import {
@@ -12,11 +20,6 @@ import {
   paintTrunk,
 } from './landKit';
 
-/**
- * El jardin del refugio, el paisaje de siempre (el del primer acto, la defensa): colinas con arboles y la ciudad lejana,
- * el seto del fondo, el bancal y el camino de piedras a la izquierda, el suelo corrupto a la derecha, el corte de tierra y
- * el tronco del arbol. Es el terreno que pintaba `textures.ts` hasta T-054, tal cual: sale igual que antes.
- */
 export const GARDEN_LANDSCAPE: LandscapeDesign = {
   id: 'garden',
   paintLand(ctx, floor, grid) {

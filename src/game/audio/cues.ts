@@ -1,3 +1,9 @@
+/**
+ * Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso
+ * y reproduce lo que devuelve. Aqui se decide tambien lo que no suena, para que no sature (S-06).
+ *
+ * Con test. Funciones: `combatCues`, `roundCues`, `mineTicks`, `grenadeTicks` y `actionCue` (lo que hace el jugador).
+ */
 import type { SfxId } from '../config/audio';
 import { BOARD } from '../config/balance';
 import { isBoss, isShield, type BulletEffect, type CombatEvent } from '../core/combat';
@@ -9,11 +15,6 @@ import type { PlayerAction } from '../EventBus';
 import type { CharacterId } from '../view/characters/design';
 import type { CinematicBeat, Transition } from '../view/cinematic/shots';
 import { panAt } from './voices';
-
-/**
- * Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso
- * y reproduce lo que devuelve. Aqui se decide tambien lo que no suena, para que no sature (S-06).
- */
 
 /** Un sonido que pedir: el efecto y de donde viene en el tablero (paneo estereo, de -1 a 1). */
 export interface SfxCue {

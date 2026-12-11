@@ -1,5 +1,3 @@
-import type { Ctx } from '../canvasKit';
-
 /**
  * Forma de una disparadora (T-016): todo lo que el juego necesita saber de su dibujo para pintarla, colocarla y animarla.
  * Sin Phaser: la usan las texturas, las vistas, la galeria de propuestas y los tests.
@@ -7,6 +5,7 @@ import type { Ctx } from '../canvasKit';
  * Todas las medidas van en pixeles de su textura (diseno, 160 px por casilla). El juego usa una sola, la activa
  * (`SHOOTER` en `shooterShape.ts`); las demas quedan guardadas para poder cambiar de una a otra.
  */
+import type { Ctx } from '../canvasKit';
 
 export type ShooterCannons = 1 | 2 | 3;
 /** Normal o infundida: de fuego, de hielo o de escudo (T-024). */

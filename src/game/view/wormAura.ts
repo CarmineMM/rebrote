@@ -1,3 +1,7 @@
+/**
+ * Aura de nivel de las tropas en pantalla (`WormAura`, T-030): la luz suave del color de la medallita tras el gusano,
+ * con halo, motas y velo delantero segun el tramo.
+ */
 import * as Phaser from 'phaser';
 import type { Effects } from './effects';
 import { MEDAL_TIERS } from './levelMedal';

@@ -1,3 +1,9 @@
+/**
+ * Camara inclinada del tablero (ADR-0005): `createPerspective` y sus `toScreen`, `toBoard` y `cellWidthAt`, que pasan
+ * entre el tablero (casillas) y la pantalla (`ScreenPoint`, `BoardQuad`).
+ *
+ * Aqui va la unica matematica de la proyeccion: la logica nunca trabaja en pixeles.
+ */
 import type { BoardPoint } from '../core/board';
 
 export interface ScreenPoint {

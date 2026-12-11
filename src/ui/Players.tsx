@@ -1,3 +1,7 @@
+/**
+ * Jugadores del aparato (T-034, ADR-0018): quien juega y la pantalla de jugadores con su avatar y la confirmacion de
+ * borrar (`PlayerChip`, `PlayersPanel`, `PlayerAvatar`, `RemovePlayer`, `PlayerNameSetting`).
+ */
 import { useState, type RefObject } from 'react';
 import { cleanName, isValidName } from '../game/playerName';
 import { MAX_PROFILES, type Profile } from '../game/profiles';

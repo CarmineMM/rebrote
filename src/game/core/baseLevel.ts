@@ -1,5 +1,3 @@
-import { BASE_LEVEL } from '../config/balance';
-
 /**
  * Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026): una mejora permanente que se compra con
  * semillas en el Invernadero, del 1 al `BASE_LEVEL.max`. Toda disparadora sembrada en una partida nueva nace en ese
@@ -9,6 +7,7 @@ import { BASE_LEVEL } from '../config/balance';
  * Las reglas son puras, como las de la tienda (`shop.ts`): reciben lo que tiene el jugador y devuelven lo nuevo, o lo
  * mismo si no se puede (dos clics seguidos nunca cobran dos veces).
  */
+import { BASE_LEVEL } from '../config/balance';
 
 /** Lo que mira y cambia la mejora: las semillas y el nivel base. Es parte del progreso permanente (`Progress`). */
 export interface BaseLevelWallet {

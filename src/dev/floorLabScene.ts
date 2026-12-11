@@ -1,3 +1,11 @@
+/**
+ * Escena de la galeria de los suelos del tablero (T-050, fase 1): solo con `npm run dev`, en `/proposals/suelo.html`. El
+ * jardin de verdad con el suelo que se elija y, encima, lo que mas depende de el, con las vistas del juego: las cuatro
+ * variantes de la disparadora con 1 y 3 canones, una mina de fuego y una de hielo, un muro, un gusano, un acorazado, un
+ * Lurker oculto, un Skipper saltando con su sombra, una tropa con el tinte del brote 4 (que escupe) y un Minstrel (que
+ * recita). Sin reglas de combate: nadie se mueve de su sitio y los efectos salen con los botones. No la ve el jugador: sus
+ * textos van en espanol sin `src/i18n/`.
+ */
 import * as Phaser from 'phaser';
 import { BOARD, ECONOMY, ENEMIES, HOP, MINE, SHOOTER } from '../game/config/balance';
 import type { Cell } from '../game/core/board';
@@ -22,15 +30,6 @@ import { SHOOTER_SIZE, TEX, registerFloorLand, registerTextures, shooterTexture 
 import { VerseView } from '../game/view/verseView';
 import { WallView } from '../game/view/wallView';
 import type { EnemyView } from '../game/view/wormView';
-
-/**
- * Escena de la galeria de los suelos del tablero (T-050, fase 1): solo con `npm run dev`, en `/proposals/suelo.html`. El
- * jardin de verdad con el suelo que se elija y, encima, lo que mas depende de el, con las vistas del juego: las cuatro
- * variantes de la disparadora con 1 y 3 canones, una mina de fuego y una de hielo, un muro, un gusano, un acorazado, un
- * Lurker oculto, un Skipper saltando con su sombra, una tropa con el tinte del brote 4 (que escupe) y un Minstrel (que
- * recita). Sin reglas de combate: nadie se mueve de su sitio y los efectos salen con los botones. No la ve el jugador: sus
- * textos van en espanol sin `src/i18n/`.
- */
 
 export const FLOOR_LAB = 'floor-lab';
 

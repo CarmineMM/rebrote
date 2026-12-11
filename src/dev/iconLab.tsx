@@ -1,8 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
-import { createRoot } from 'react-dom/client';
-import { ICON, ICON_IDS, MASKABLE_SAFE_RADIUS, ICON_SIZE, THEME_COLOR, iconDataUrl, iconInfo, type IconId } from '../icons/iconArt';
-import './iconLab.css';
-
 /**
  * Galeria de propuestas del icono (T-028): `npm run dev` y abrir `/proposals/iconos.html`. Cada propuesta, en la pestana del
  * navegador (clara y oscura), a 16, 32, 180 y 512 pixeles sobre fondo claro y oscuro, recortada como la recorta Android
@@ -10,6 +5,10 @@ import './iconLab.css';
  * `npm run icons`. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin
  * `src/i18n/`.
  */
+import { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { ICON, ICON_IDS, MASKABLE_SAFE_RADIUS, ICON_SIZE, THEME_COLOR, iconDataUrl, iconInfo, type IconId } from '../icons/iconArt';
+import './iconLab.css';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 

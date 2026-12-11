@@ -1,3 +1,11 @@
+/**
+ * Barra de sobrecarga (T-042), el rasgo del brote 4: un medidor de memoria de maquina vieja que se llena con los enemigos
+ * vivos en el cesped. Verde, ambar y rojo segun se llena, con una marca donde se apaga (MR-04: al 60 %). Llena, se enciende:
+ * dice "¡Sobrecarga!", se pone roja y late hasta que baja de la marca. Para que el jugador sepa que es sin leer mas de una
+ * linea, la lleva debajo durante la ronda 1 (en el movil, donde taparia el carril de arriba, solo unos segundos) y unos
+ * segundos la primera vez que se llena (lo lleva su animacion CSS, que se congela con la pausa). React solo pinta: lo llena que esta y si esta encendida vienen de core (`overloadFill`,
+ * `MatchState.overload`) por EventBus.
+ */
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { OverloadInfo } from '../game/EventBus';
 import { formatPercent } from '../i18n';
@@ -9,14 +17,6 @@ interface OverloadBarProps {
   round: number;
 }
 
-/**
- * Barra de sobrecarga (T-042), el rasgo del brote 4: un medidor de memoria de maquina vieja que se llena con los enemigos
- * vivos en el cesped. Verde, ambar y rojo segun se llena, con una marca donde se apaga (MR-04: al 60 %). Llena, se enciende:
- * dice "¡Sobrecarga!", se pone roja y late hasta que baja de la marca. Para que el jugador sepa que es sin leer mas de una
- * linea, la lleva debajo durante la ronda 1 (en el movil, donde taparia el carril de arriba, solo unos segundos) y unos
- * segundos la primera vez que se llena (lo lleva su animacion CSS, que se congela con la pausa). React solo pinta: lo llena que esta y si esta encendida vienen de core (`overloadFill`,
- * `MatchState.overload`) por EventBus.
- */
 export function OverloadBar({ overload, round }: OverloadBarProps) {
   const { fill, active, offBelow } = overload;
   const t = useText();

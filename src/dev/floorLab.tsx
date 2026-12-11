@@ -1,3 +1,17 @@
+/**
+ * Galeria de los suelos del tablero (T-050, fase 1): `npm run dev` y abrir `/proposals/suelo.html`. El suelo de siempre y las
+ * propuestas (A bancales, B patio, C raices, D, C con otros colores, y E, la placa reconquistada) en el jardin de verdad, con lo que mas depende del suelo encima y botones
+ * para los efectos; con las columnas insinuadas o a la vista (SU-03), a 1600 x 900, 812 x 375 y 568 x 320, y en miniatura,
+ * como se ve al compartir una captura. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en
+ * espanol sin `src/i18n/`.
+ *
+ * En la direccion: `?suelo=beds` (o `patio`, `roots`, `sunnyRoots`, `reclaimed`, `legacy`), `&columnas=shown`, `&tam=812` (o `568`, `1600`) y
+ * `&calidad=low` (o `medium`, `high`, `ultra`) abren la galeria asi.
+ *
+ * `registerFloorLand` pinta el terreno con otro suelo. Hay botones para los efectos que mas dependen del suelo (fuego y
+ * su chamuscado, hielo y su escarcha, escupitajo, verso, moneda, textos), para los resaltes de casilla y para las
+ * miniaturas de compartir; se ve en cada nivel grafico.
+ */
 import * as Phaser from 'phaser';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -9,17 +23,6 @@ import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/vie
 import { setLanguage } from '../i18n';
 import { FLOOR_EFFECTS, FLOOR_LAB, FloorLabScene, type FloorLabData, type FloorMarks } from './floorLabScene';
 import './shooterLab.css';
-
-/**
- * Galeria de los suelos del tablero (T-050, fase 1): `npm run dev` y abrir `/proposals/suelo.html`. El suelo de siempre y las
- * propuestas (A bancales, B patio, C raices, D, C con otros colores, y E, la placa reconquistada) en el jardin de verdad, con lo que mas depende del suelo encima y botones
- * para los efectos; con las columnas insinuadas o a la vista (SU-03), a 1600 x 900, 812 x 375 y 568 x 320, y en miniatura,
- * como se ve al compartir una captura. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en
- * espanol sin `src/i18n/`.
- *
- * En la direccion: `?suelo=beds` (o `patio`, `roots`, `sunnyRoots`, `reclaimed`, `legacy`), `&columnas=shown`, `&tam=812` (o `568`, `1600`) y
- * `&calidad=low` (o `medium`, `high`, `ultra`) abren la galeria asi.
- */
 
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 const GRID_NAMES: Record<FloorGrid, string> = { hinted: 'Columnas insinuadas', shown: 'Columnas a la vista' };

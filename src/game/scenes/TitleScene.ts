@@ -1,3 +1,8 @@
+/**
+ * Escena de la portada del menu de inicio (`TitleScene`, T-011): el jardin animado con la camara corrida para dejar
+ * sitio al menu y `TitleCover` encima; en el Invernadero, el refugio de noche (T-036). Deja paso al tablero al pedir una
+ * partida.
+ */
 import * as Phaser from 'phaser';
 import { EventBus, GameEvents, type MatchRequest, type MenuPlace } from '../EventBus';
 import { playerProgress } from '../progress';

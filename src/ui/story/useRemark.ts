@@ -1,3 +1,7 @@
+/**
+ * Pone los comentarios de la historia en la preparacion de las rondas (T-043, `useRemark`): elige el que toca con
+ * `remarkAt`, lo apunta como visto al verse y lo retira al cerrarlo, acabarlo o empezar el ataque.
+ */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { OutbreakId } from '../../game/core/outbreaks';
 import type { RoundInfo } from '../../game/EventBus';

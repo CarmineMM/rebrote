@@ -1,3 +1,8 @@
+/**
+ * Campo para escribir el nombre del jugador (T-033): en la vineta en la que Boxer lo pregunta y en Opciones. No deja
+ * escribir mas letras que el maximo (contadas como las ve el jugador: un emoji es una) y dice cuantas lleva. Mientras se
+ * compone una letra con el teclado (acentos, japones, la sugerencia de Android) no se corta: se corta al acabarla.
+ */
 import { useId, useRef, type RefObject } from 'react';
 import { NAME_MAX_LENGTH, limitName, nameLength } from '../game/playerName';
 import { useText } from './useText';
@@ -13,11 +18,6 @@ interface NameFieldProps {
   tone?: 'light' | 'dark';
 }
 
-/**
- * Campo para escribir el nombre del jugador (T-033): en la viñeta en la que Boxer lo pregunta y en Opciones. No deja
- * escribir mas letras que el maximo (contadas como las ve el jugador: un emoji es una) y dice cuantas lleva. Mientras se
- * compone una letra con el teclado (acentos, japones, la sugerencia de Android) no se corta: se corta al acabarla.
- */
 export function NameField({ value, onChange, placeholder, inputRef, tone = 'dark' }: NameFieldProps) {
   const t = useText();
   const countId = useId();

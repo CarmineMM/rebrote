@@ -1,0 +1,92 @@
+/**
+ * Lo que la escena del tablero cuenta al HUD (T-059, antes en `BoardScene.ts`): la ronda (`roundInfo`), la barra del jefe
+ * (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`). Funciones puras, sin Phaser y con test: la
+ * escena las llama en cada fotograma y solo avisa por el `EventBus` si cambia lo que dan.
+ */
+import { BRAIN, CREEPER, ELK_CLONER, MORRIS, OVERLOAD } from '../../config/balance';
+import { enemyFullHp, isBoss, isBuried, isEnraged, isHidden, isRetreating, overloadFill, poemWarning } from '../../core/combat';
+import type { MatchState } from '../../core/match';
+import { hasOverload, roundCount } from '../../core/outbreaks';
+import { powerBlocker } from '../../core/powers';
+import { availableCards, bossRoundIndex, broodEveryMs, infusableElements } from '../../core/rounds';
+import type { BossInfo, OverloadInfo, PowerInfo, RoundInfo } from '../../EventBus';
+import { text } from '../../../i18n';
+
+/** La ronda en curso para el HUD (T-007); la escena avisa solo si cambia: en la preparacion, la cuenta atras cambia cada segundo. */
+export function roundInfo(match: MatchState): RoundInfo {
+  const { round, outbreak } = match;
+  const bossRound = bossRoundIndex(outbreak);
+  const info: RoundInfo = {
+    outbreak,
+    number: round.index + 1,
+    total: roundCount(outbreak),
+    bossRound: bossRound === null ? null : bossRound + 1,
+    phase: round.phase,
+    prepSeconds: round.phase === 'prep' ? Math.ceil(round.prepMs / 1000) : null,
+    cards: availableCards(match),
+    infusable: infusableElements(match),
+    notice: text().round.notices[outbreak]?.[round.index] ?? '',
+    seeds: match.seeds.earned,
+    powers: match.powers.map((slot) => slot.id),
+  };
+  return info;
+}
+
+/**
+ * La barra del jefe para el HUD; la escena avisa solo si cambia: de Creeper (T-008), su fase y sus umbrales de salto; de Elk Cloner
+ * (T-026), los versos que lleva hacia el poema entero y si lo esta anunciando; de Brain (T-039), si esta oculto y donde
+ * entra en su fase 2. Derrotado, la barra se queda a 0 hasta la
+ * victoria; si se escapo, se queda como estaba.
+ */
+export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBoss: boolean): BossInfo | null {
+  const boss = match.enemies.find((enemy) => isBoss(enemy.kind));
+  let info: BossInfo | null = lastBoss;
+  if (boss && isBoss(boss.kind)) {
+    const kind = boss.kind;
+    info = {
+      kind,
+      name: text().info.enemy.names[kind],
+      hp: Math.max(0, Math.ceil(boss.hp)),
+      // La estatua de Michelangelo (T-056): su vida entera crece cada vez que se vacia dormida.
+      maxHp: enemyFullHp(boss),
+      enraged: isEnraged(boss),
+      // Creeper marca donde salta; Brain (T-039), donde entra en su fase 2; Morris (T-051), donde se retira.
+      jumpAt: kind === 'creeper' ? [...CREEPER.jumpAt] : kind === 'brain' ? [BRAIN.enragedBelow] : kind === 'morris' ? [MORRIS.retreat.below] : [],
+      poem: boss.recital ? { sung: Math.min(boss.recital.sung, ELK_CLONER.poemEvery), every: ELK_CLONER.poemEvery, warning: poemWarning(boss) !== null } : null,
+      // Michelangelo (T-056): dormido (se recupera) o despierto, y si muerde sin pararse.
+      statue: boss.statue ? { awake: boss.statue.awake, chewing: boss.statue.awake && boss.attackMs !== null } : null,
+      hidden: boss.revealMs === null ? null : isHidden(boss),
+      // Morris (T-042): cada cuanto suelta ahora un gusano (MR-07), en decimas de segundo para no avisar al HUD en cada
+      // fotograma, si muerde algo sin pararse (MR-06) y su retirada (T-051).
+      brood:
+        kind === 'morris'
+          ? {
+              everyMs: Math.round(broodEveryMs(match.round.brood?.sinceMs ?? 0) / 100) * 100,
+              chewing: boss.attackMs !== null,
+              retreat: isBuried(boss) ? 'buried' : isRetreating(boss) ? 'back' : null,
+              rush: boss.retreat?.stage === 'done' ? boss.haste : null,
+            }
+          : null,
+    };
+  } else if (lastBoss && !lostToBoss) {
+    info = { ...lastBoss, hp: 0 };
+  }
+  return info;
+}
+
+/**
+ * La barra de la sobrecarga para el HUD (T-042); la escena avisa solo si cambia: lo llena que esta (`overloadFill`) y si esta encendida.
+ * Null en un brote sin sobrecarga: no hay barra.
+ */
+export function overloadInfo(match: MatchState): OverloadInfo | null {
+  const info: OverloadInfo | null = hasOverload(match.outbreak)
+    ? { fill: overloadFill(match), active: match.overload, offBelow: OVERLOAD.offBelow }
+    : null;
+  return info;
+}
+
+/** Los inventos de la partida para el panel izquierdo (T-021): nivel, cargas y por que no se pueden usar ahora. */
+export function powersInfo(match: MatchState): PowerInfo[] {
+  const info: PowerInfo[] = match.powers.map((slot) => ({ id: slot.id, level: slot.level, charges: slot.charges, blocker: powerBlocker(match, slot.id) }));
+  return info;
+}

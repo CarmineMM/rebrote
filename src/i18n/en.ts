@@ -1,10 +1,10 @@
-import type { Dictionary } from './es';
-
 /**
  * Textos del juego en ingles (T-011, ADR-0009). Mismas claves que `es.ts`, el idioma de referencia: si falta o sobra
  * algo, `npm run build` falla. Vocabulario fijo: shooter (disparadora), infuse (infundir), fuse (fusionar), level
  * (nivel), barrel (canon).
  */
+import type { Dictionary } from './es';
+
 export const en: Dictionary = {
   locale: 'en-US',
   decimalComma: false,

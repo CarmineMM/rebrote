@@ -1,3 +1,14 @@
+/**
+ * Escenario del catalogo de tropas (`TroopStageScene`, T-040): las tropas de un brote, una por carril, con la vista del
+ * juego en tres niveles y su variante de color (T-041). Lo usa tambien la galeria de variantes.
+ *
+ * Escenario del catalogo de tropas (`/catalog/tropas.html`, T-040): las tropas de un brote, una por carril, con la vista del
+ * juego (`createEnemyView`, la misma que usa el tablero) en tres de sus niveles, para ver la medallita y el aura de cada
+ * tramo, y con su variante de color si vuelven en otro brote (T-041). Andan sin moverse de su sitio (el Skipper salta en el
+ * suyo) y hacen lo que se les pida. Sin reglas de combate: lo que dura (el hielo, el fuego, el ataque) se lleva aqui a mano.
+ * Lo usa tambien la galeria de las variantes (`/proposals/variantes.html`, T-041), con una columna por tinte. No la ve el
+ * jugador: sus textos van en espanol.
+ */
 import * as Phaser from 'phaser';
 import { BOARD, ENEMIES, HOP } from '../../game/config/balance';
 import { spawnEnemy, type Enemy, type EnemyKind } from '../../game/core/combat';
@@ -13,15 +24,6 @@ import { registerTextures } from '../../game/view/textures';
 import { tintById, type TroopTintId } from '../../game/view/troopTint';
 import type { EnemyView } from '../../game/view/wormView';
 import { text } from '../../i18n';
-
-/**
- * Escenario del catalogo de tropas (`/catalog/tropas.html`, T-040): las tropas de un brote, una por carril, con la vista del
- * juego (`createEnemyView`, la misma que usa el tablero) en tres de sus niveles, para ver la medallita y el aura de cada
- * tramo, y con su variante de color si vuelven en otro brote (T-041). Andan sin moverse de su sitio (el Skipper salta en el
- * suyo) y hacen lo que se les pida. Sin reglas de combate: lo que dura (el hielo, el fuego, el ataque) se lleva aqui a mano.
- * Lo usa tambien la galeria de las variantes (`/proposals/variantes.html`, T-041), con una columna por tinte. No la ve el
- * jugador: sus textos van en espanol.
- */
 
 export const TROOP_STAGE = 'catalog-troops';
 

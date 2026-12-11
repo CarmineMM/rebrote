@@ -1,12 +1,14 @@
+/**
+ * Pintar con Canvas 2D en coordenadas de tablero (ADR-0005): el terreno (`textures.ts`) y los suelos del tablero
+ * (`floors/`) dibujan en casillas y aqui se pasan a la camara inclinada. Sin Phaser.
+ *
+ * Contiene `P`, `cwAt`, `boardRect`, `boardPolygon`, `boardPath` y `boardEllipse`. El aleatorio con semilla del arte
+ * (`seededRandom`, `pick`, `between`) esta aparte, en `random.ts`.
+ */
 import type { BoardPoint } from '../core/board';
 import type { Ctx } from './canvasKit';
 import { perspective } from './layout';
 import type { ScreenPoint } from './perspective';
-
-/**
- * Pintar con Canvas 2D en coordenadas de tablero (ADR-0005): el terreno (`textures.ts`) y los suelos del tablero
- * (`floors/`) dibujan en casillas y aqui se pasan a la camara inclinada. Sin Phaser.
- */
 
 /** Punto de pantalla de un punto del tablero (tambien fuera de el: camino, seto, suelo corrupto). */
 export const P = (x: number, y: number): ScreenPoint => perspective.toScreen({ x, y });

@@ -1,20 +1,33 @@
 # Documentación
 
-| Carpeta | Qué contiene | Cuándo se toca |
+| Carpeta o archivo | Qué contiene | Cuándo se toca |
 |---|---|---|
 | `adr/` | Decisiones técnicas y su porqué | Al tomar una decisión que cambia el rumbo |
-| `specs/` | Diseño del juego: reglas, brotes, enemigos | Al definir o cambiar una mecánica |
-| `tasks/` | Trabajo a ejecutar, una task por archivo | Al planificar y al cerrar trabajo |
-| `guias/` | Cómo se hace cada cosa: gráficos, animación, sonido, niveles gráficos, idiomas | Al pintar, animar o hacer sonar algo nuevo, al escribir un texto que ve el jugador, y al cambiar una convención |
+| `specs/` | Diseño del juego: reglas (`01-mecanicas.md` y `mecanicas/`), brotes, historia | Al definir o cambiar una mecánica |
+| `tasks/` | Trabajo a ejecutar, una task por archivo; las cerradas, en `tasks/completadas.md` | Al planificar y al cerrar trabajo |
+| `guias/` | Cómo se hace cada cosa: gráficos, animación y sonido (`graficos.md` y `graficos/`), idiomas, desarrollo y pruebas en pantalla | Al pintar, animar o hacer sonar algo nuevo, al escribir un texto que ve el jugador, y al cambiar una convención |
+| `mapa.md` | Una línea por archivo de código, sacada de su cabecera. Lo escribe `npm run mapa`: no se edita a mano | Nunca a mano: se cambia la cabecera del archivo |
 
-## Orden de lectura
+## Para empezar una task
+
+La documentación va por capas (T-059, ADR-0029): se lee el índice y, de cada cosa, solo el archivo del tema de la task.
+
+1. La task, en `tasks/`.
+2. `specs/01-mecanicas.md`: vocabulario, reglas básicas y qué archivo de `specs/mecanicas/` lleva cada tema. Se lee el del tema de la task.
+3. La spec del brote, si la task toca uno (`specs/02` a `specs/08`).
+4. Si pinta, anima o suena: `guias/graficos.md`, el índice que dice qué archivo de `guias/graficos/` leer.
+5. Si cambia un texto que ve el jugador: `guias/idiomas.md`.
+6. Para encontrar el código: `mapa.md` y el `CLAUDE.md` de la carpeta que se toca.
+
+## Para conocer el proyecto entero
 
 1. `specs/00-vision.md`
-2. `specs/01-mecanicas.md` (incluye las decisiones pendientes)
+2. `specs/01-mecanicas.md` y `specs/mecanicas/`
 3. `specs/02-brote-1-creeper.md`
 4. `specs/03-ruta-de-brotes.md`
 5. `specs/04-historia.md`
-6. `specs/05-brote-2-elk-cloner.md`, `specs/06-brote-3-brain.md`, `specs/07-brote-4-morris.md` y `specs/08-brote-5-michelangelo.md` (solo si la task toca ese brote)
+6. `specs/05-brote-2-elk-cloner.md`, `specs/06-brote-3-brain.md`, `specs/07-brote-4-morris.md` y `specs/08-brote-5-michelangelo.md`
 7. `tasks/README.md`
-8. `guias/graficos.md` (antes de pintar, animar o hacer sonar cualquier cosa)
-9. `guias/idiomas.md` (antes de escribir un texto que vea el jugador)
+8. `guias/graficos.md` y `guias/graficos/`
+9. `guias/idiomas.md`
+10. `guias/desarrollo.md` y `guias/pruebas.md`

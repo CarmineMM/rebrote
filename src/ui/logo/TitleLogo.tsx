@@ -1,7 +1,3 @@
-import { INK, SPROUT } from '../../icons/iconArt';
-import { CAP, DROP, Flower, Leaf, LetterGradient, LetterStrokes, OUTER, cssVars, delays, layoutWord, polar, useSvgId } from './letters';
-import './titleLogo.css';
-
 /**
  * Logo del titulo, "Huerto" (elegido entre tres en `/proposals/logo.html`): letras de tallo verde que brotan del suelo
  * una tras otra y luego se mecen por turnos. La primera "O" es una semilla rajada de la que sale el brote del icono
@@ -10,6 +6,9 @@ import './titleLogo.css';
  * del titulo de antes. Mide `1.1em` de alto: el tamano lo pone el `font-size` de `.title-logo`. Se mueve con CSS
  * (`titleLogo.css`).
  */
+import { INK, SPROUT } from '../../icons/iconArt';
+import { CAP, DROP, Flower, Leaf, LetterGradient, LetterStrokes, OUTER, cssVars, delays, layoutWord, polar, useSvgId } from './letters';
+import './titleLogo.css';
 
 const GREEN = ['#f6ffd8', '#c2f285', '#74cc48', '#3a8f2b'];
 const SEED = ['#fff1d2', '#f2c27a', '#c97a36', '#7f4519'];

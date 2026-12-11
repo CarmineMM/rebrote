@@ -1,3 +1,13 @@
+/**
+ * Galeria de los escenarios (T-054, fase 1): `npm run dev` y abrir `/proposals/escenario.html`. El tablero del brote 5 (la
+ * placa reconquistada de T-050, con plantas, minas, muro, las tropas de Michelangelo con su tinte y botones para los
+ * efectos) con cada propuesta del paisaje de alrededor: A, la ciudad que se recupera; B, el cementerio de maquinas; C, el
+ * campo abierto. Y el jardin de siempre, para comparar. A 1600 x 900, 812 x 375 y 568 x 320, en cada nivel grafico y en
+ * miniatura. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
+ *
+ * En la direccion: `?paisaje=city` (o `scrapyard`, `field`, `garden`), `&columnas=shown`, `&tam=812` (o `568`, `1600`) y
+ * `&calidad=low` (o `medium`, `high`, `ultra`) abren la galeria asi.
+ */
 import * as Phaser from 'phaser';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -10,17 +20,6 @@ import { setLanguage } from '../i18n';
 import { FLOOR_EFFECTS, type FloorMarks } from './floorLabScene';
 import { SCENERY_LAB, SceneryLabScene, type SceneryLabData } from './sceneryLabScene';
 import './shooterLab.css';
-
-/**
- * Galeria de los escenarios (T-054, fase 1): `npm run dev` y abrir `/proposals/escenario.html`. El tablero del brote 5 (la
- * placa reconquistada de T-050, con plantas, minas, muro, las tropas de Michelangelo con su tinte y botones para los
- * efectos) con cada propuesta del paisaje de alrededor: A, la ciudad que se recupera; B, el cementerio de maquinas; C, el
- * campo abierto. Y el jardin de siempre, para comparar. A 1600 x 900, 812 x 375 y 568 x 320, en cada nivel grafico y en
- * miniatura. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
- *
- * En la direccion: `?paisaje=city` (o `scrapyard`, `field`, `garden`), `&columnas=shown`, `&tam=812` (o `568`, `1600`) y
- * `&calidad=low` (o `medium`, `high`, `ultra`) abren la galeria asi.
- */
 
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 const GRID_NAMES: Record<FloorGrid, string> = { hinted: 'Columnas insinuadas', shown: 'Columnas a la vista' };

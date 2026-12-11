@@ -1,3 +1,10 @@
+/**
+ * Mapa de la ruta de brotes del Invernadero (T-019, `RouteMap`): los lugares vencidos, abiertos y por llegar con el jefe
+ * de cada brote, el detalle del elegido con sus botones de jugar y reanudar, y la torre de la IA al final. La colocacion
+ * sale de `routeLayout`.
+ *
+ * El decorado por tramos, la valla y la puerta del refugio estan en `RouteScenery.tsx` (T-058).
+ */
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import type { RouteArt } from '../game/EventBus';
 import { outbreakNumber, outbreaksBefore, roundCount, type OutbreakId } from '../game/core/outbreaks';

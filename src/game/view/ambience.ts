@@ -1,3 +1,11 @@
+/**
+ * Todo lo que se mueve en el escenario (ADR-0004): sol, nubes, pajaros, arbol, viento sobre el cesped,
+ * polen, hojas, mariposas, flores, luces de la ciudad y el suelo corrupto que late.
+ * Cuanto se pinta depende del nivel grafico (ADR-0006). Es solo decorado: no toca reglas ni estado.
+ *
+ * Tambien lo que pide el paisaje (copa del arbol, luces, torre del ojo, matas de hierba). Su opcion `scenery` elige el
+ * escenario (T-054) y `land`, otra textura del terreno ya pintada (las galerias).
+ */
 import * as Phaser from 'phaser';
 import { BOARD } from '../config/balance';
 import { DEPTH, SCENERY, VIEW, WORLD, entityDepth, perspective } from './layout';
@@ -6,11 +14,6 @@ import type { QualityProfile } from './quality';
 import { GARDEN_SCENERY, type Scenery } from './scenery';
 import { CANOPY, CORRUPTION_GLOW_AREA, LAND_TOP, TEX, TOWER_LOOK, artInv, artInvOf, registerLand, registerTowerTextures, seededRandom } from './textures';
 
-/**
- * Todo lo que se mueve en el escenario (ADR-0004): sol, nubes, pajaros, arbol, viento sobre el cesped,
- * polen, hojas, mariposas, flores, luces de la ciudad y el suelo corrupto que late.
- * Cuanto se pinta depende del nivel grafico (ADR-0006). Es solo decorado: no toca reglas ni estado.
- */
 export interface Ambience {
   update(deltaMs: number): void;
 }

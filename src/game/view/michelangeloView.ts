@@ -1,3 +1,16 @@
+/**
+ * Michelangelo, el Paciente (T-056), jefe del brote 5: una estatua de marmol con forma de bicho (`michelangeloArt.ts`) que
+ * duerme en el tablero desde la ronda 1. Dormida respira despacio y suelta alguna "z"; al recibir balas salta polvo de marmol;
+ * al vaciarse destella y vuelve llena (MI-03). En cada cambio de ronda salta a su casilla nueva en una parabola y cae con un
+ * golpe que aplasta lo que haya, diciendo su frase (MI-08). Al despertar se le encienden las grietas y los ojos, y camina
+ * meciendose hacia la salida, mordiendo al paso. Al caer se desmorona en esquirlas. Tambien `StatueMark`, la casilla agrietada
+ * a la que va a saltar (MI-06). No decide nada (ADR-0008): todo sale del estado y de los eventos que le cuenta la escena.
+ *
+ * `MichelangeloView`: dormida respira y suelta "z"; `appear` cae del cielo, `leap` salta en parabola de la casilla de
+ * antes a la nueva, `refilled` destella al vaciarse y `woke` le enciende las grietas; despierta se mece al andar y
+ * muerde al paso. `StatueMark` sigue a `RoundState.landing`: la casilla a la que saltara, con un borde ambar que late y
+ * una silueta transparente de la estatua encima.
+ */
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import { panAt } from '../audio/voices';
@@ -12,14 +25,6 @@ import { FLAME_SIZE, FROST_SIZE, STATUE_TEX, TEX, artInv } from './textures';
 import type { EnemyView } from './wormView';
 import { text } from '../../i18n';
 
-/**
- * Michelangelo, el Paciente (T-056), jefe del brote 5: una estatua de marmol con forma de bicho (`michelangeloArt.ts`) que
- * duerme en el tablero desde la ronda 1. Dormida respira despacio y suelta alguna "z"; al recibir balas salta polvo de marmol;
- * al vaciarse destella y vuelve llena (MI-03). En cada cambio de ronda salta a su casilla nueva en una parabola y cae con un
- * golpe que aplasta lo que haya, diciendo su frase (MI-08). Al despertar se le encienden las grietas y los ojos, y camina
- * meciendose hacia la salida, mordiendo al paso. Al caer se desmorona en esquirlas. Tambien `StatueMark`, la casilla agrietada
- * a la que va a saltar (MI-06). No decide nada (ADR-0008): todo sale del estado y de los eventos que le cuenta la escena.
- */
 export const STATUE_LOOK = {
   unitsPerCell: 160,
   /** Donde apoya dentro de su carril, como los gusanos. */

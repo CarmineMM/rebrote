@@ -1,3 +1,7 @@
+/**
+ * Menu de pausa (ADR-0007): el juego queda congelado detras y desde aqui se llega a los ajustes o se sale al menu de
+ * inicio (T-011), con la partida guardada. Dice las semillas que lleva la partida y que se cobran al acabar (T-020).
+ */
 import { useEffect, useId, useRef, useState } from 'react';
 import { SEEDS } from '../game/config/balance';
 import type { OutbreakId } from '../game/core/outbreaks';
@@ -24,10 +28,6 @@ interface PauseMenuProps {
   onExit: () => void;
 }
 
-/**
- * Menu de pausa (ADR-0007): el juego queda congelado detras y desde aqui se llega a los ajustes o se sale al menu de
- * inicio (T-011), con la partida guardada. Dice las semillas que lleva la partida y que se cobran al acabar (T-020).
- */
 export function PauseMenu({ outbreak, seeds, settings, autoLevel, fullscreenSupported, onChange, onResume, onExit }: PauseMenuProps) {
   const [view, setView] = useState<'main' | 'settings'>('main');
   const titleId = useId();

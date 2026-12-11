@@ -1,3 +1,8 @@
+/**
+ * Patty (T-031, Y-02): la botanica que creo las plantas. Siempre con el pelo negro y un flequillo que le tapa parte de las
+ * cejas (lo pidio Carmine); algo dice "botanica" sin texto. Tres propuestas para la galeria (`/proposals/personajes.html`), cada
+ * una de una edad: joven con bata, jardinera y exploradora.
+ */
 import type { CharacterDesign, Pose } from './design';
 import {
   CX,
@@ -27,12 +32,6 @@ import {
   roundRectPath,
   torsoPath,
 } from './kit';
-
-/**
- * Patty (T-031, Y-02): la botanica que creo las plantas. Siempre con el pelo negro y un flequillo que le tapa parte de las
- * cejas (lo pidio Carmine); algo dice "botanica" sin texto. Tres propuestas para la galeria (`/proposals/personajes.html`), cada
- * una de una edad: joven con bata, jardinera y exploradora.
- */
 
 const FACE: Face = { cx: CX, top: 70, cheekY: 154, cheekW: 71, jawY: 206, jawW: 55, chinY: 238, chinW: 20 };
 const NECK = { top: 214, bottom: 286, half: 21 } as const;

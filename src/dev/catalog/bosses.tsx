@@ -1,3 +1,10 @@
+/**
+ * Catalogo de jefes (T-040, ADR-0023): `npm run dev` y abrir `/catalog/jefes.html`. Arriba, el jefe elegido sobre el
+ * tablero con la vista del juego y un boton por cada cosa que hace (la escena de "Movimientos" que antes estaba en la
+ * galeria de propuestas). Debajo, en lista, cada jefe con su ficha del juego (y la de su fase 2, si la tiene), los grupos
+ * de su ronda (escolta y refuerzos) y sus numeros de `balance.ts`. Un jefe nuevo tiene que estar en `BOSS_NUMBERS` (si
+ * falta, no compila). No la ve el jugador: sus textos van en espanol sin `src/i18n/` (salvo la ficha, que es la del juego).
+ */
 import * as Phaser from 'phaser';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -14,14 +21,6 @@ import { CatalogBar, EntityCard, enemyCard, num, sampleEnemy, usePhotoScene } fr
 import { bossesInOrder } from './roster';
 import '../../styles.css';
 import './catalog.css';
-
-/**
- * Catalogo de jefes (T-040, ADR-0023): `npm run dev` y abrir `/catalog/jefes.html`. Arriba, el jefe elegido sobre el
- * tablero con la vista del juego y un boton por cada cosa que hace (la escena de "Movimientos" que antes estaba en la
- * galeria de propuestas). Debajo, en lista, cada jefe con su ficha del juego (y la de su fase 2, si la tiene), los grupos
- * de su ronda (escolta y refuerzos) y sus numeros de `balance.ts`. Un jefe nuevo tiene que estar en `BOSS_NUMBERS` (si
- * falta, no compila). No la ve el jugador: sus textos van en espanol sin `src/i18n/` (salvo la ficha, que es la del juego).
- */
 
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 

@@ -1,3 +1,14 @@
+/**
+ * Verso del juglar en vuelo (T-025): una onda de sonido magenta que sale de su boca, crece con un rebote y recorre el carril
+ * hacia la izquierda por encima de las plantas, respirando y dejando notas detras. Al pasar por una planta o una mina
+ * destella; contra un escudo se aplasta y se deshace en notas; al salir del tablero (o al caer el jefe, T-026) se apaga.
+ * Sigue al estado en `sync`; no decide nada. Uno que se vuelve a pintar al continuar la partida no sabe de donde salio y
+ * aparece ya entero. Los de Elk Cloner van mas grandes, y los de su poema entero, en dorado.
+ *
+ * `VerseView`: nace en la boca del Minstrel, cruza el carril respirando y dejando notas, destella al pasar por algo y se
+ * aplasta contra el escudo que lo para. Los de Elk Cloner (T-026) van mas grandes, y los de su poema entero, dorados
+ * (`TEX.poemVerse`).
+ */
 import * as Phaser from 'phaser';
 import type { Verse } from '../core/combat';
 import type { Effects } from './effects';
@@ -28,13 +39,6 @@ const VERSE_LOOK = {
   poemTint: 0xffd36a,
 } as const;
 
-/**
- * Verso del juglar en vuelo (T-025): una onda de sonido magenta que sale de su boca, crece con un rebote y recorre el carril
- * hacia la izquierda por encima de las plantas, respirando y dejando notas detras. Al pasar por una planta o una mina
- * destella; contra un escudo se aplasta y se deshace en notas; al salir del tablero (o al caer el jefe, T-026) se apaga.
- * Sigue al estado en `sync`; no decide nada. Uno que se vuelve a pintar al continuar la partida no sabe de donde salio y
- * aparece ya entero. Los de Elk Cloner van mas grandes, y los de su poema entero, en dorado.
- */
 export class VerseView {
   private readonly wave: Phaser.GameObjects.Image;
   private readonly footY: number;

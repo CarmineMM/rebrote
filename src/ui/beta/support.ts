@@ -1,5 +1,3 @@
-import { SUPPORT } from '../../game/config/support';
-
 /**
  * Los dos botones para apoyar el proyecto (T-044, BT-01): "Compartir" y "Comentarios". Aqui se decide que pasa al pulsar
  * cada uno; lo que hace falta del navegador llega en `SupportEnv`, asi las reglas se prueban sin navegador. El componente
@@ -8,6 +6,7 @@ import { SUPPORT } from '../../game/config/support';
  * Los dos abren algo fuera del juego (la hoja de compartir del aparato o la aplicacion de correo) sin navegar: la partida
  * y la pantalla completa no se tocan desde aqui. Sin conexion, ninguno lo intenta: lo dice (`offline`).
  */
+import { SUPPORT } from '../../game/config/support';
 
 /** Lo que el juego necesita del navegador para apoyar el proyecto. */
 export interface SupportEnv {

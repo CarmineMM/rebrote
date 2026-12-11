@@ -1,6 +1,3 @@
-import { WORLD } from './layout';
-import { type Ctx, circle, ellipse } from './canvasKit';
-
 /**
  * El refugio del Invernadero (T-036, LP-01): el invernadero atrincherado de noche. Fuera, el mundo corrupto; dentro, luz
  * calida. Aqui van las medidas y los pintores de Canvas 2D, sin Phaser; la animacion esta en `refuge.ts`.
@@ -8,7 +5,12 @@ import { type Ctx, circle, ellipse } from './canvasKit';
  * Todo se pinta en coordenadas del mundo (ADR-0007): el diseno (1600 x 900) mas el decorado extra, para que una pantalla
  * ancha o alta vea mas refugio y nunca bandas. Por capas: fuera (`paintRefugeOutside`), los circuitos que laten
  * (`paintRefugeCircuits`) y la sala (`paintRefugeRoom`), con los cristales transparentes para que se vea lo de fuera.
+ *
+ * Medidas en `REFUGE`.
  */
+import { WORLD } from './layout';
+import { type Ctx, circle, ellipse } from './canvasKit';
+
 export const REFUGE = {
   /** Donde acaban los cristales y empieza la pared baja de sacos terreros. */
   glassBottom: 610,

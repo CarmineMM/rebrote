@@ -1,10 +1,13 @@
-import { LIMITS } from '../config/balance';
-
 /**
  * Medallita de nivel (T-003): una insignia redonda con el numero, prendida en la nuca de la disparadora
  * (arriba a la izquierda de la cabeza), lejos de los puntos del tallo. Cambia de color cada 5 niveles.
  * Medidas en pixeles de la textura de la disparadora (160 por casilla). Sin Phaser: la usan las texturas y los tests.
+ *
+ * Sin Phaser y con test: donde va (`MEDAL`, `medalCenter`), el color de cada tramo (`MEDAL_TIERS`, `medalTier`) y cuales
+ * la llevan (`showsMedal`).
  */
+import { LIMITS } from '../config/balance';
+
 export const MEDAL = {
   /** Lado de su textura. */
   size: 44,

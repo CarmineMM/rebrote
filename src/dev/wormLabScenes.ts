@@ -1,3 +1,8 @@
+/**
+ * Escenas de la galeria de adornos de nivel de los gusanos (`/proposals/gusanos.html`): solo con `npm run dev`. Usan la vista del
+ * juego (`WormView`) sobre el tablero de verdad, asi que andan, ondulan y llevan su medallita como en una partida. No las
+ * ve el jugador: sus textos van en espanol sin `src/i18n/`.
+ */
 import * as Phaser from 'phaser';
 import { BOARD, ENEMIES, ENEMY_LEVELS } from '../game/config/balance';
 import { spawnEnemy, type Enemy, type EnemyKind } from '../game/core/combat';
@@ -10,12 +15,6 @@ import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../gam
 import { registerTextures } from '../game/view/textures';
 import { WormView } from '../game/view/wormView';
 import { WORM_FLAIRS, WormFlair, registerWormFlairTextures, wormFlairTier, type WormFlairId } from './wormFlair';
-
-/**
- * Escenas de la galeria de adornos de nivel de los gusanos (`/proposals/gusanos.html`): solo con `npm run dev`. Usan la vista del
- * juego (`WormView`) sobre el tablero de verdad, asi que andan, ondulan y llevan su medallita como en una partida. No las
- * ve el jugador: sus textos van en espanol sin `src/i18n/`.
- */
 
 export const WORM_LAB_SCENES = { levels: 'wlab-levels', board: 'wlab-board' } as const;
 export type WormLabView = keyof typeof WORM_LAB_SCENES;

@@ -1,10 +1,3 @@
-import * as Phaser from 'phaser';
-import { type Ctx, circle, ellipse, leafShape } from '../game/view/canvasKit';
-import type { Effects } from '../game/view/effects';
-import { MEDAL_TIERS, medalTier } from '../game/view/levelMedal';
-import type { ScreenPoint } from '../game/view/perspective';
-import { TEX, artInv } from '../game/view/textures';
-
 /**
  * Propuestas de adorno para los niveles con premio de la disparadora (5, 10, 15 y 20): algo mas vistoso que la
  * medallita, sin tocar el dibujo de la planta. Carmine eligio el jardincito (21 nov 2026), que ya esta en el juego
@@ -16,6 +9,12 @@ import { TEX, artInv } from '../game/view/textures';
  * respeta los niveles graficos: brillos aditivos solo con `glows`, destellos solo con `extras`, particulas espaciadas
  * con `ambientDelay`.
  */
+import * as Phaser from 'phaser';
+import { type Ctx, circle, ellipse, leafShape } from '../game/view/canvasKit';
+import type { Effects } from '../game/view/effects';
+import { MEDAL_TIERS, medalTier } from '../game/view/levelMedal';
+import type { ScreenPoint } from '../game/view/perspective';
+import { TEX, artInv } from '../game/view/textures';
 
 export type FlairId = 'aura' | 'garden' | 'fireflies' | 'gems';
 

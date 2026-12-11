@@ -1,3 +1,8 @@
+/**
+ * Todos los suelos del tablero (T-050): el de siempre y las propuestas. Solo lo usan la galeria de desarrollo
+ * (`/proposals/suelo.html`) y los tests: el juego importa solo el suyo (`FLOOR` en `boardFloor.ts`), asi que los demas no
+ * entran en `npm run build`.
+ */
 import { BEDS_FLOOR } from './beds';
 import type { FloorDesign } from './design';
 import { LEGACY_FLOOR } from './legacy';
@@ -5,11 +10,6 @@ import { PATIO_FLOOR } from './patio';
 import { RECLAIMED_FLOOR } from './reclaimed';
 import { ROOTS_FLOOR, SUNNY_ROOTS_FLOOR } from './roots';
 
-/**
- * Todos los suelos del tablero (T-050): el de siempre y las propuestas. Solo lo usan la galeria de desarrollo
- * (`/proposals/suelo.html`) y los tests: el juego importa solo el suyo (`FLOOR` en `boardFloor.ts`), asi que los demas no
- * entran en `npm run build`.
- */
 export const FLOOR_DESIGNS: readonly FloorDesign[] = [LEGACY_FLOOR, BEDS_FLOOR, PATIO_FLOOR, ROOTS_FLOOR, SUNNY_ROOTS_FLOOR, RECLAIMED_FLOOR];
 
 /** Nombre corto y letra de cada suelo en la galeria, y la idea en una frase. */

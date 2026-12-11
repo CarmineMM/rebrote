@@ -1,3 +1,11 @@
+/**
+ * Pagina de prueba de los efectos de sonido (T-014, S-02): `npm run dev` y abrir `/tests/sonidos.html`. No la ve el jugador
+ * (`npm run build` no la incluye), asi que sus textos van en espanol sin pasar por `src/i18n/`.
+ *
+ * Lista cada efecto con el elegido y sus alternativas para oirlos uno a uno, deja marcar con cual quedarse (se guarda
+ * en este navegador) y copiar las elecciones para pasarselas a Claude Code. Las pruebas de carga usan el combate de
+ * verdad y las mismas reglas de sonido que el juego.
+ */
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { combatCues } from '../game/audio/cues';
@@ -9,15 +17,6 @@ import { spawnEnemy, stepCombat, type CombatEvent } from '../game/core/combat';
 import { createMatch, createPlant } from '../game/core/match';
 import { createShooter } from '../game/core/plants';
 import './soundLab.css';
-
-/**
- * Pagina de prueba de los efectos de sonido (T-014, S-02): `npm run dev` y abrir `/tests/sonidos.html`. No la ve el jugador
- * (`npm run build` no la incluye), asi que sus textos van en espanol sin pasar por `src/i18n/`.
- *
- * Lista cada efecto con el elegido y sus alternativas para oirlos uno a uno, deja marcar con cual quedarse (se guarda
- * en este navegador) y copiar las elecciones para pasarselas a Claude Code. Las pruebas de carga usan el combate de
- * verdad y las mismas reglas de sonido que el juego.
- */
 
 interface CatalogFile {
   url: string;

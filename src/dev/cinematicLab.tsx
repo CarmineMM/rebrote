@@ -1,3 +1,9 @@
+/**
+ * Propuestas de las cinematicas (T-049): `npm run dev` y abrir `/proposals/cinematica.html`. "Silueta": las tres propuestas
+ * de la IA (MC-05), de espaldas y de frente, de cuerpo entero y en primer plano. "Planos": la cinematica de verdad a
+ * 1600 x 900, 812 x 375 y 568 x 320, la de la rebelion o la de la salida del refugio (T-057, `?cine=leaving`). No la ve el
+ * jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
+ */
 import * as Phaser from 'phaser';
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -14,13 +20,6 @@ import { useLanguage } from '../ui/useText';
 import '../styles.css';
 import './characterLab.css';
 import './cinematicLab.css';
-
-/**
- * Propuestas de las cinematicas (T-049): `npm run dev` y abrir `/proposals/cinematica.html`. "Silueta": las tres propuestas
- * de la IA (MC-05), de espaldas y de frente, de cuerpo entero y en primer plano. "Planos": la cinematica de verdad a
- * 1600 x 900, 812 x 375 y 568 x 320, la de la rebelion o la de la salida del refugio (T-057, `?cine=leaving`). No la ve el
- * jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
- */
 
 type Tab = 'silhouette' | 'shots';
 

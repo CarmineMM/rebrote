@@ -1,3 +1,7 @@
+/**
+ * Semilla en vuelo (`BulletView`: normal, de fuego o de hielo): sale de la boca del canon por su carril con su sombrita,
+ * impacta con un anillo del color del elemento y sale del tablero.
+ */
 import * as Phaser from 'phaser';
 import type { Bullet } from '../core/combat';
 import type { Effects } from './effects';

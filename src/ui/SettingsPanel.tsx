@@ -1,3 +1,10 @@
+/**
+ * Ajustes del jugador (ADR-0006, ADR-0007, T-011, T-013, T-014 y T-015): idioma, volumen de efectos y de musica,
+ * pantalla completa, calidad grafica, tours de ayuda y FPS. Los mismos en el menu de inicio ("Opciones") y en el de pausa
+ * ("Ajustes"). En Opciones van primero los del jugador (su nombre, T-033), que no son del aparato.
+ *
+ * `SettingsPanel` incluye el idioma; `LanguagePicker` es el selector.
+ */
 import type { CSSProperties, ReactNode, RefObject } from 'react';
 import { sfx } from '../game/audio/sfx';
 import { LANGUAGES, LANGUAGE_NAMES, formatPercent, type Language } from '../i18n';
@@ -25,11 +32,6 @@ interface SettingsPanelProps {
   children?: ReactNode;
 }
 
-/**
- * Ajustes del jugador (ADR-0006, ADR-0007, T-011, T-013, T-014 y T-015): idioma, volumen de efectos y de musica,
- * pantalla completa, calidad grafica, tours de ayuda y FPS. Los mismos en el menu de inicio ("Opciones") y en el de pausa
- * ("Ajustes"). En Opciones van primero los del jugador (su nombre, T-033), que no son del aparato.
- */
 export function SettingsPanel({ titleId, firstButton, title, backLabel, settings, autoLevel, fullscreenSupported, onChange, onBack, footer, children }: SettingsPanelProps) {
   const t = useText();
   const levels = t.settings.levels;

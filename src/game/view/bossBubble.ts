@@ -1,12 +1,12 @@
-import * as Phaser from 'phaser';
-import { DEPTH } from './layout';
-import type { Effects } from './effects';
-
 /**
  * Bocadillo de un jefe con lo que dice: sale con un salto, sigue a su cabeza y se va solo. El pico apunta a la cabeza; el
  * cuerpo va a la derecha y, si ahi no cabe en la pantalla, a la izquierda. Cada jefe tiene su estilo (`BubbleStyle`): el
  * de Creeper (T-008) es una terminal de fosforo con su cursor; el de Elk Cloner (T-026), un pergamino con letra de libro.
  */
+import * as Phaser from 'phaser';
+import { DEPTH } from './layout';
+import type { Effects } from './effects';
+
 export interface BubbleStyle {
   readonly font: string;
   readonly fontSize: number;

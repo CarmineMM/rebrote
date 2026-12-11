@@ -1,14 +1,13 @@
-import { ENEMIES, OUTBREAKS } from '../../game/config/balance';
-import { BOSS_KINDS, isBoss, type BossKind, type EnemyKind } from '../../game/core/combat';
-import type { OutbreakId } from '../../game/core/outbreaks';
-import type { Presenter, RoundGroup, RoundScript } from '../../game/core/rounds';
-
 /**
  * Quien sale en cada brote (T-040), sacado del guion de verdad (`OUTBREAKS` de `balance.ts`): las tropas de sus rondas, con
  * los niveles con que pueden salir en cada una, y su jefe con su escolta. Lo usan los catalogos de desarrollo
  * (`/catalog/tropas.html` y `/catalog/jefes.html`): una tropa o un jefe nuevo sale en ellos en cuanto esta en un guion.
  * Puro y sin Phaser.
  */
+import { ENEMIES, OUTBREAKS } from '../../game/config/balance';
+import { BOSS_KINDS, isBoss, type BossKind, type EnemyKind } from '../../game/core/combat';
+import type { OutbreakId } from '../../game/core/outbreaks';
+import type { Presenter, RoundGroup, RoundScript } from '../../game/core/rounds';
 
 export type TroopKind = Exclude<EnemyKind, BossKind>;
 

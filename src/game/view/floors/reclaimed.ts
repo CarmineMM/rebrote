@@ -1,10 +1,3 @@
-import type { BoardPoint } from '../../core/board';
-import { BOARD } from '../../config/balance';
-import { P, boardEllipse, boardPath, boardRect, cwAt } from '../boardCanvas';
-import { type Ctx, ellipse, leafShape, smallFlower } from '../canvasKit';
-import { between, pick, seededRandom } from '../random';
-import type { FloorDesign, FloorGrid } from './design';
-
 /**
  * Propuesta E de T-050 (libertad creativa, pedida por Carmine el 26 nov 2026): la placa reconquistada. El tablero es una
  * placa de circuito vieja y enorme, tirada en el jardin, que las plantas han hecho suya: barniz verde, pistas de cobre
@@ -13,7 +6,15 @@ import type { FloorDesign, FloorGrid } from './design';
  * propia. Una pista ancha de cobre (el bus) va por cada linea entre carriles y los dibuja; por dentro de cada carril,
  * pistas finas a 45 grados con sus vias. Columnas insinuadas (SU-03): una via en el bus donde cruza cada columna;
  * a la vista, ademas, la serigrafia del contorno de cada casilla, como la huella de un componente.
+ *
+ * Geometria pura: `busLineY` y `reclaimedTraces`; el suelo es `RECLAIMED_FLOOR`.
  */
+import type { BoardPoint } from '../../core/board';
+import { BOARD } from '../../config/balance';
+import { P, boardEllipse, boardPath, boardRect, cwAt } from '../boardCanvas';
+import { type Ctx, ellipse, leafShape, smallFlower } from '../canvasKit';
+import { between, pick, seededRandom } from '../random';
+import type { FloorDesign, FloorGrid } from './design';
 
 export const RECLAIMED = {
   /** Mitad del bus de cobre de cada linea entre carriles, en carriles. */

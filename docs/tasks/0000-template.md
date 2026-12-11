@@ -1,6 +1,6 @@
 # [Área] Título corto de la task
 
-<!-- Estado: "En curso" al empezar; "Completada (fecha, versión)" al cerrar (CLAUDE.md). Se cambia también en la tabla de README.md. -->
+<!-- Estado: "En curso" al empezar; "Completada (fecha, versión)" al cerrar (CLAUDE.md). Se cambia también en la tabla de README.md y, al cerrarla, su fila pasa a completadas.md. -->
 
 - **Estado:** En curso
 - **Prioridad:** Media
@@ -53,6 +53,7 @@ Hoy (comprobado el <fecha>, en <versión>):
 ### Calidad
 
 - [ ] `npm test` y `npm run build` pasan.
+- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
 - [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 <!-- Si hacen falta al cerrar, aquí van "## Cómo quedó (fecha)" o "## Añadido durante la task", numeradas en orden. -->

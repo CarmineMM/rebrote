@@ -1,0 +1,69 @@
+# Gráficos: sonido y música
+
+Parte de la guía de gráficos y animación (índice en `../graficos.md`). Efectos de sonido y música de fondo.
+
+Las referencias a "sección N" son a la numeración de antes de partir la guía (T-059): el índice (`../graficos.md`) dice en qué archivo está cada una.
+
+## 16. Sonido (T-014)
+
+Detalle y porqué en el ADR-0013. El arte se pinta con código; el sonido sale de archivos (Kenney y jsfxr) que fabrica `npm run audio`.
+
+- **Un solo módulo reproduce** (`sfx.play(id, pan)`). Nadie más usa Phaser ni Web Audio para sonar. Phaser va sin audio.
+- **Lo decide una regla pura.** La escena pasa los eventos de cada paso a `combatCues` y `roundCues` y reproduce lo que devuelven; el tic de la mina sale del estado (`mineTicks`), como su número. Lo que hace el jugador suena en `emitAction` (`actionCue`), desde su casilla. Las vistas solo suenan con lo que sale de su `sync` y no es un evento: la voz y el rugido del Creeper.
+- **Suena desde donde pasa.** El paneo sale de la columna en el tablero (`panAt`), nunca de los píxeles.
+- **Sin saturar.** Una planta de 3 cañones suena como un disparo. Cada efecto tiene un máximo de voces, una separación mínima y una ráfaga: diez cosas iguales en el mismo instante suenan como unas pocas, escalonadas y con tonos algo distintos. Lo que no cabe no suena; nunca se corta uno que suena. Lo grande tapa lo pequeño: los que caen en una explosión no suenan aparte.
+- **Pausa.** Lo del jardín se calla con un fundido corto y no suena nada nuevo; al reanudar sigue (la mina vuelve a hacer tic). Los botones de los menús siguen sonando. Con la pestaña oculta o el aviso de girar no suena nada.
+- **Portada.** Solo suena lo que el jugador pulsa y lo que eso provoca (S-04). La batalla de fondo y las frases que Creeper suelta solo van calladas (`CreeperView.voiced = false`).
+- **Botones de los menús.** Suenan todos con un solo oyente (`useButtonSounds`). Lo que ya suena por lo que hace (cartas, "Subir", "¡Que vengan!") lleva `data-silent`.
+- **Archivos.** Mono, OGG Vorbis con respaldo en MP3, con el volumen igualado (`build.ts`). La mezcla entre efectos se ajusta con el `volume` de cada uno en `SFX`, no editando archivos.
+- **Elegir de oído.** `npm run dev` y abrir `/tests/sonidos.html`: cada efecto con el elegido y sus alternativas, y pruebas de carga con el combate de verdad. Para cambiar uno, se mueve la alternativa a `pick` en `scripts/audio/manifest.ts` y se pasa `npm run audio`.
+
+### Música de fondo (T-015, ADR-0022)
+
+- **Tres ambientes.** En la portada, el Invernadero y la ruta suena la del menú; en el tablero, la de ronda de su acto; desde la ronda del jefe (también su preparación), la del jefe. Lo decide `musicFor` y React se lo pasa al motor (`useMusic`).
+- **La música de la historia (T-049, ADR-0027).** Una secuencia de la historia puede llevar su pista (`STORY_MUSIC`): la heroica suena con la cinemática de la rebelión y con las viñetas del nombre y del Invernadero que la siguen, a volumen normal (no baja como con una viñeta; tapada por la pausa o el aviso de girar, sí), y en la victoria sigue hasta salir del tablero. Se prepara en la ronda del jefe si lo que sale al vencerlo la lleva, y en la portada si toca verla al entrar al Invernadero.
+- **Por actos.** Cada acto de la historia (`ACTS`, `core/acts.ts`) tiene su música de ronda y de jefe (`MUSIC_STAGES`, un `Record` por acto: un acto nuevo no compila sin la suya). Los cuatro brotes de la defensa del refugio comparten las de siempre; el viaje, desde el brote 5, tiene su música de ronda, más heroica (`journey`, T-055), y la del jefe de siempre. Va por el brote que se juega: rejugar uno del refugio suena como antes. En la portada se prepara la de ronda del acto al que ha llegado el jugador.
+- **Bucle sin salto y fundidos.** Cada pista suena decodificada y en bucle; al cambiar, una baja mientras la otra sube. Volver al menú a mitad de un fundido deja una sola.
+- **Pausa y final.** Con la pausa, un aviso, una ficha o una viñeta baja al 40 %; con la derrota o la victoria, al 30 %. La pestaña oculta y el aviso de girar la callan, como a los efectos.
+- **Peso.** La portada no la espera: se descarga después, y con el volumen de música a 0 no se descarga nada. Se preparan (decodificadas) solo la que suena y la siguiente.
+- **Sin conexión (U-05).** En la versión publicada, tras la portada se bajan todas en el formato del navegador y se guardan en `MUSIC_CACHE`: suenan sin red. Cada archivo lleva su huella (`?v=`, `musicUrls.ts`).
+- **Elegir de oído.** `npm run dev` y abrir `/tests/musica.html`: cada ambiente con la elegida y sus alternativas, en bucle o justo en el empalme. Para cambiar una, se mueve la alternativa a `pick` en `MUSIC_MANIFEST`, se copian su crédito y su `loopSeconds` a `MUSIC_TRACKS` y se pasa `npm run audio` (y su original deja de estar ignorado en `.gitignore`).
+
+| Momento | Efecto |
+|---|---|
+| Sembrar, infundir fuego o hielo, fusionar, subir de nivel | `sow`, `infuseFire`, `infuseIce`, `fuse`, `levelUp`; subir a un nivel con premio (5, 10, 15 y 20, T-027), `unlock` |
+| Escudo (T-024): sembrar el muro, infundir escudo, un mordisco o un escupitajo que da a un escudo, el muro que se rompe | `sowWall`, `infuseShield`, `wallHit` (en vez de `bite` o `spitHit`), `wallBreak` (en vez de `plantDestroyed`). La de escudo dispara y da como una normal |
+| Tropas del brote 2 (T-025): el Minstrel toma aire y recita, su verso pasa por algo, un Copycat deja su copia | `minstrelInhale`, `verse`, `verseHit` (`wallHit` en el escudo que lo para), `clone`. La semilla normal que da a un Copycat acorazado suena a metal (`hitArmor`), como en el acorazado |
+| `shot` (uno por planta) y `hit` | `shot`, `shotFire`, `shotIce`; `hit`, `hitFire`, `hitIce` y `hitArmor` (semilla normal en un acorazado) |
+| `bite`, `spat`, `spitHit`, `plantDestroyed` | `bite`, `spit`, `spitHit`, `plantDestroyed` |
+| `enemyKilled`, `enemyEscaped` | `enemyKilled` (más bajo que el disparo), `enemyEscaped`; el Creeper, `creeperDefeated`; Elk Cloner, `elkClonerDefeated` |
+| Mina armada y cada segundo de su cuenta; `mineExploded` | `mineTick`; `fireExplosion` o `iceExplosion` |
+| `jumpWarned`, `jumped`, `landed`, bocadillo de Creeper, fase 2 | `creeperWarn`, `creeperTakeoff`, `creeperLand`, `creeperTalk`, `creeperRage` |
+| Elk Cloner (T-026): bocadillo, aviso del poema entero, poema, derrota | `elkClonerTalk` (dos pitidos de Apple II), `poemWarn`, `poem`, `elkClonerDefeated`. Sus versos suenan como los del Minstrel (`minstrelInhale`, `verse`) |
+| Retirada de Morris (T-051): se da la vuelta para irse, se mete bajo tierra, sale en otro carril y se cura | `morrisFlee`, `morrisBurrow`, `morrisSurface`, `morrisHeal` (sus frases suenan con su voz, `morrisTalk`) |
+| Moneda recogida del suelo (la que se cobra sola no suena, S-05) | `coin` |
+| `attackStarted`, `roundCleared`, aviso de desbloqueo, derrota, victoria | `attackStarted`, `roundCleared`, `unlock`, `defeat`, `victory` |
+| Botón de un menú | `button` |
+| Poderes (T-021): recolocar, lanzar la granada, la granada que cae y explota, el muro de hielo que brota, lo que le da, el bloque que se rompe y el que se derrite | `relocate`, `grenadeThrow`, `grenadeLand`, `grenadeBoom`, `iceWallRise`, `iceHit` (en vez de `bite`, `spitHit` o `wallHit`), `iceBreak` (en vez de `plantDestroyed`), `iceMelt`. La cuenta atrás de la granada hace el tic de la mina (`grenadeTicks`) |
+| Laboratorio de Patty (T-022, T-036): fabricar un invento, mejorarlo (al nivel 5 o 10, el de un desbloqueo) | `purchase`, `powerUpgrade` (`unlock` en los niveles con premio, `shopCue`) |
+| Habla un personaje (una de cada tres letras): en una viñeta (T-031), Boxer en el bocadillo de un tour y quien presenta un desbloqueo, y Patty en el Invernadero (T-032) | `voiceBoxer`, `voicePatty` |
+| Cinemática de la rebelión (T-049): pasar página al cambiar de escena, la pantalla que falla y la pared de pantallas que se enciende, los cables y los ojos que se encienden, la impresora, el apagón, la puerta del refugio. Lo que ya tiene sonido suena con el suyo: el mensaje de Creeper tecleado (`keystroke`), sus saltos y el gusano que sale rodando (`hop`), el brote (`sow`), la disparadora que aparece (`levelUp`) y su disparo (`shot`) | `cinePage`, `cineGlitch`, `cineCharge`, `cinePrint`, `cinePowerDown`, `cineDoor` (`cinematicCue` y `cinematicTransitionCue`, por el canal de los menús) |
+| Cinemática de la salida del refugio (T-057): cada cosa que cae en la carretilla, la puerta que se abre y el rótulo que se planta en la página. Sus ojos en la torre se encienden con los cables de la rebelión (`cineCharge`) y se pasa página al salir (`cinePage`) | `cineClink`, `cineDoorOpen`, `cineStamp` |
+
+## Listas de comprobación
+
+### Sonido nuevo (T-014, ADR-0013)
+- [ ] Su efecto en `SfxId` y en `SFX` (`src/game/config/audio.ts`): canal (`world` si es del jardín, `ui` si es de un menú), volumen, voces, separación, ráfaga, variación de tono y variantes. Si se repite mucho, bajo, corto y con pocas voces.
+- [ ] Su fuente en `scripts/audio/manifest.ts`, con dos o tres alternativas: capas de Kenney (CC0) o una receta nueva en `scripts/audio/sfxr.ts`. Otra fuente o licencia se anota en el manifiesto y sale en `LICENCIAS.md`.
+- [ ] `npm run audio` y, en `/tests/sonidos.html`, se oye solo y en su prueba de carga. Lo elige Carmine de oído. Va en su grupo de `GROUPS` (`src/dev/soundLab.tsx`; lo último, arriba): uno sin grupo sale en "Otros", al final.
+- [ ] Lo pide una regla de `cues.ts` con su test (o, si sale del estado y no de un evento, la vista con `sfx.play`). Nunca Phaser ni Web Audio directamente.
+- [ ] Suena desde su columna (`panAt`) si pasa en el tablero.
+- [ ] Con el menú de pausa abierto no suena; en la portada, solo si lo provoca un clic.
+
+### Música nueva (T-015, ADR-0022)
+- [ ] Candidatas con licencia CC0 o CC BY (sin "compartir igual" ni "no comercial"), bajadas a `audio-lab/musica/` y anotadas en `MUSIC_MANIFEST` con su página, su autor y su licencia.
+- [ ] Su bucle en compases enteros: `loopEnd` sale del tempo. Si el original trae algo detrás del bucle (una cola, el relleno de un MP3), `fold`; si no es un bucle, dos compases que suenen parecido y `seamMs`.
+- [ ] `npm run audio` y, en `/tests/musica.html`, oída entera y en el empalme. La elige Carmine de oído.
+- [ ] La elegida, en `MUSIC_TRACKS` (crédito y `loopSeconds`) y en su tramo de `MUSIC_STAGES`; su original, fuera de `.gitignore`. Pesa menos de 2,5 MB (un test lo comprueba).
+- [ ] Créditos: sale con su título, autor y licencia, y su ambiente en `credits.musicFor` de `src/i18n/`.
+- [ ] Si solo cambia cómo se fabrican los archivos (no la obra ni el bucle), se sube `MUSIC.fileVersion`: así quien la tiene guardada sin conexión la vuelve a bajar.

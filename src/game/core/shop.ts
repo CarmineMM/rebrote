@@ -1,7 +1,3 @@
-import { POWER_LEVELS, POWERS, SHOP } from '../config/balance';
-import { POWER_IDS, isPowerId, isPowerLevel, isPowerMilestone, type CarriedPower, type PowerId } from './powers';
-import { isGreenhouseOpen } from './route';
-
 /**
  * Tienda (T-022; T-01 a T-04 decididas por Carmine el 22 nov 2026): donde se gastan las semillas (T-020). Se abre al vencer
  * a Creeper, como el Invernadero (T-019), y vende los tres poderes (T-021):
@@ -16,6 +12,9 @@ import { isGreenhouseOpen } from './route';
  * Las reglas son puras: reciben lo que tiene el jugador (`Wallet`, parte de su progreso) y devuelven lo nuevo. Si algo no se
  * puede, devuelven lo mismo: dos clics seguidos nunca cobran dos veces ni dejan el saldo en negativo.
  */
+import { POWER_LEVELS, POWERS, SHOP } from '../config/balance';
+import { POWER_IDS, isPowerId, isPowerLevel, isPowerMilestone, type CarriedPower, type PowerId } from './powers';
+import { isGreenhouseOpen } from './route';
 
 /** Lo que tiene el jugador para la tienda. Es parte de su progreso permanente (`Progress`, ADR-0014). */
 export interface Wallet {

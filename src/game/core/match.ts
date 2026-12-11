@@ -1,3 +1,7 @@
+/**
+ * Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`,
+ * `IceBlock`), `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`).
+ */
 import { BOARD, COSTS, LIVES, MINE, SHIELD, UPROOT } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
 import type { Bullet, Enemy, Grenade, Spit, Verse } from './combat';

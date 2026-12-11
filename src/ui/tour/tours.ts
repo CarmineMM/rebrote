@@ -1,10 +1,3 @@
-import type { OutbreakId } from '../../game/core/outbreaks';
-import { newFeaturesAt, type Feature } from '../../game/core/rounds';
-import type { CardId } from '../../game/core/match';
-import type { PowerId } from '../../game/core/powers';
-import type { PagePoint, PlayerAction, TourAreaId, TourBoard, TourSpotId } from '../../game/EventBus';
-import type { CharacterId } from '../../game/view/characters/design';
-
 /**
  * Tours de ayuda (T-013, ADR-0012): que se ensena, con que pasos y cuando. Todo es dato y funciones puras: lo pinta
  * `TourOverlay` y lo pone en marcha `useTours`.
@@ -12,6 +5,13 @@ import type { CharacterId } from '../../game/view/characters/design';
  * Regla del proyecto: una mecanica nueva llega con su tour. Cada `Feature` de `rounds.ts` tiene el suyo en
  * `TOUR_OF_FEATURE` y cada poder (T-021, `PowerId`), en `TOUR_OF_POWER` (si se anade uno sin tour, no compila).
  */
+import type { OutbreakId } from '../../game/core/outbreaks';
+import { newFeaturesAt, type Feature } from '../../game/core/rounds';
+import type { CardId } from '../../game/core/match';
+import type { PowerId } from '../../game/core/powers';
+import type { PagePoint, PlayerAction, TourAreaId, TourBoard, TourSpotId } from '../../game/EventBus';
+import type { CharacterId } from '../../game/view/characters/design';
+
 export type TourId =
   | 'basics'
   | 'levelUp'

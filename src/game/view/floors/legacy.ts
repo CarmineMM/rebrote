@@ -1,15 +1,15 @@
-import { BOARD } from '../../config/balance';
-import { P, boardRect, cwAt } from '../boardCanvas';
-import { type Ctx, smallFlower } from '../canvasKit';
-import { pick } from '../random';
-import type { FloorDesign } from './design';
-
 /**
  * El suelo de siempre (T-050): el cesped a cuadros, guardado tal cual estaba al empezar la task (era `paintLawn` de
  * `textures.ts`), para poder compararlo con las propuestas y volver a el. No se toca: usa el aleatorio del terreno en el
  * mismo orden de siempre, asi que el terreno sale igual pixel a pixel. No dibuja nada distinto con las columnas a la vista
  * o insinuadas (SU-03): ya las dibuja siempre.
  */
+import { BOARD } from '../../config/balance';
+import { P, boardRect, cwAt } from '../boardCanvas';
+import { type Ctx, smallFlower } from '../canvasKit';
+import { pick } from '../random';
+import type { FloorDesign } from './design';
+
 export const LEGACY_FLOOR: FloorDesign = {
   id: 'legacy',
   swatch: { light: '#9ad874', dark: '#5aa642' },

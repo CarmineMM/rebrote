@@ -1,13 +1,16 @@
+/**
+ * Que se senala en el tablero en cada paso de un tour de ayuda (T-013, ADR-0012). Solo elige casillas con el estado y
+ * las reglas de core: no decide nada del juego ni pinta. La escena las pasa a coordenadas de la pagina (`TourBoard`).
+ *
+ * Sin Phaser y con test. `tourCells` elige una casilla libre para sembrar o para una mina, una disparadora, una que se
+ * pueda infundir, una mina y su destino, y dos que se puedan fusionar.
+ */
 import { BOARD } from '../config/balance';
 import type { Cell } from '../core/board';
 import { cardPlay, elementDragBlocker, elementInfusionTargets, fusionTargets, mineAt, plantAt, sownAt, wallAt, type MatchState } from '../core/match';
 import type { ElementType, MineElement } from '../core/plants';
 import { iceWallCellsIn, relocateTargets } from '../core/powers';
 
-/**
- * Que se senala en el tablero en cada paso de un tour de ayuda (T-013, ADR-0012). Solo elige casillas con el estado y
- * las reglas de core: no decide nada del juego ni pinta. La escena las pasa a coordenadas de la pagina (`TourBoard`).
- */
 export interface TourCells {
   /** Casilla libre para sembrar una disparadora: la mas a la izquierda del carril del centro (o del mas cercano). */
   sowCell: Cell | null;

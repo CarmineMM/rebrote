@@ -1,12 +1,14 @@
+/**
+ * Marcas sobre el tablero que comparten las cartas (sembrar, infundir) y el arrastre para fusionar:
+ * casillas, areas y el rotulo que cuenta que pasara al soltar. Las reglas las decide core; aqui solo se pinta.
+ *
+ * Contiene la casilla (`drawCell`), el area circular en perspectiva (`drawArea`, `areaSize`) y el rotulo de lo que
+ * pasara al soltar (`BoardLabel`, `LABEL_TONES`).
+ */
 import * as Phaser from 'phaser';
 import type { BoardPoint, Cell } from '../core/board';
 import type { Effects, FloatTextOptions } from './effects';
 import { DEPTH, perspective } from './layout';
-
-/**
- * Marcas sobre el tablero que comparten las cartas (sembrar, infundir) y el arrastre para fusionar:
- * casillas, areas y el rotulo que cuenta que pasara al soltar. Las reglas las decide core; aqui solo se pinta.
- */
 
 /** Pinta el rombo en perspectiva de una casilla. */
 export function drawCell(graphics: Phaser.GameObjects.Graphics, cell: Cell, color: number, fillAlpha: number, lineWidth: number): void {

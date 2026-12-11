@@ -1,12 +1,11 @@
-import { type Ctx, circle, ellipse, leafShape, smallFlower } from '../canvasKit';
-import { medalCenter } from '../levelMedal';
-import type { ShooterCannons, ShooterDesign, ShooterVariant } from './design';
-
 /**
  * La disparadora de siempre (T-001 a T-015), guardada tal cual como `legacy` al empezar su rediseno (T-016): cabeza
  * redonda sobre un tallo, canones rectos que salen de la cara, un punto dorado en el tallo por canon y hojas a los pies.
  * Para volver a ella basta con ponerla como `SHOOTER` en `shooterShape.ts`.
  */
+import { type Ctx, circle, ellipse, leafShape, smallFlower } from '../canvasKit';
+import { medalCenter } from '../levelMedal';
+import type { ShooterCannons, ShooterDesign, ShooterVariant } from './design';
 
 /** Punto de apoyo de la disparadora dentro de su textura (los pies). 160 de ancho: una casilla. */
 const SIZE = { width: 160, height: 180, footX: 80, footY: 174 } as const;

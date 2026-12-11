@@ -1,3 +1,7 @@
+/**
+ * Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en
+ * moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
+ */
 import { ECONOMY } from '../config/balance';
 import { isDefeated } from './combat';
 import { earn, type MatchState } from './match';

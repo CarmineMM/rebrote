@@ -1,3 +1,11 @@
+/**
+ * Propuesta C de T-054: el campo abierto. El mas luminoso: el de la esperanza. Un campo de hierba alta bajo un cielo grande
+ * (el horizonte, bajo y lejano), postes de luz caidos entre la hierba y la carretera vieja que sale por la izquierda del
+ * tablero y se va, cada vez mas fina, hasta la torre de la IA en el horizonte. A la derecha, el suelo corrupto de siempre.
+ *
+ * Es el paisaje que usa el juego en el segundo acto (`OUTSIDE_SCENERY` en `scenery.ts`), con la placa reconquistada como
+ * suelo.
+ */
 import { P, cwAt } from '../boardCanvas';
 import type { Ctx } from '../canvasKit';
 import { SCENERY, WORLD } from '../layout';
@@ -21,12 +29,6 @@ import {
   type OutsideParts,
   type Waves,
 } from './outsideKit';
-
-/**
- * Propuesta C de T-054: el campo abierto. El mas luminoso: el de la esperanza. Un campo de hierba alta bajo un cielo grande
- * (el horizonte, bajo y lejano), postes de luz caidos entre la hierba y la carretera vieja que sale por la izquierda del
- * tablero y se va, cada vez mas fina, hasta la torre de la IA en el horizonte. A la derecha, el suelo corrupto de siempre.
- */
 
 /** Donde esta la torre de la IA, en pantalla: su pie, escondido tras el horizonte. */
 export const FIELD_TOWER = { x: 1250, y: 352, scale: 0.52 } as const;

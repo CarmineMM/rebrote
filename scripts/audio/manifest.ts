@@ -1,8 +1,8 @@
-import type { MusicLicense, MusicTrackId } from '../../src/game/config/music.ts';
-import type { SfxId } from '../../src/game/config/audio.ts';
-import type { RecipeName } from './sfxr.ts';
-
 /**
+ * Fuente de cada efecto de sonido (`MANIFEST`, T-014) y de cada pista de musica (`MUSIC_MANIFEST`, T-015): de donde
+ * sale, la elegida y sus alternativas. Lo lee `npm run audio` (con `sfxr.ts`, `build.ts` y `music.ts` de esta carpeta),
+ * que fabrica los archivos de `public/audio/`.
+ *
  * De donde sale cada efecto de sonido (T-014, S-01 y S-02). `npm run audio` lo lee y escribe los archivos:
  * - `pick` es el elegido: va a `public/audio/` (una entrada por variante, como dice `variants` en `SFX`).
  * - `alternatives` son otras opciones para oir en la pagina de prueba (`/tests/sonidos.html`, solo en desarrollo). Para
@@ -11,6 +11,9 @@ import type { RecipeName } from './sfxr.ts';
  * Una fuente es una capa o varias mezcladas. Las medidas de cada candidato (duracion, volumen, brillo y melodia) se
  * tomaron con ffmpeg el 20 nov 2026 para elegir sin oirlos; la ultima palabra es de Carmine, de oido.
  */
+import type { MusicLicense, MusicTrackId } from '../../src/game/config/music.ts';
+import type { SfxId } from '../../src/game/config/audio.ts';
+import type { RecipeName } from './sfxr.ts';
 
 /** Paquetes de Kenney (CC0), en `audio-lab/kenney/<paquete>.zip`. */
 export const KENNEY_PACKS = {

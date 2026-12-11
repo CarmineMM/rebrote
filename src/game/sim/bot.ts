@@ -1,14 +1,3 @@
-import { BOARD, COSTS, LIMITS } from '../config/balance';
-import type { Cell } from '../core/board';
-import { enemyReach, enemyReward, hops, isAirborne, isDefeated, isHidden, isOutOfReach, isShield, onLawn, poemWarning, stepCombat, type Enemy } from '../core/combat';
-import { MINE } from '../config/balance';
-import { stepIncome } from '../core/economy';
-import { cardPlay, earn, fusionBlocker, fusePlants, levelUpOffer, levelUpPlant, playCard, plantAt, sownAt, uprootRefund, uprootSown, type CardId, type MatchState } from '../core/match';
-import { outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
-import { createMatch } from '../core/match';
-import { isBossRound, isUnlocked, isWon, roundScript, stepRound } from '../core/rounds';
-import { statueBlocks, statueCell } from '../core/statue';
-
 /**
  * Bots para simular un brote entero (T-026) sin pantalla: juegan con las reglas de `core` como lo haria un jugador que
  * sabe lo que hace, para ajustar el guion y comprobar que el escudo importa. No son parte del juego: los usa
@@ -34,6 +23,17 @@ import { statueBlocks, statueCell } from '../core/statue';
  * casilla a la que va a saltar (MI-06): no siembra en ella y, si tiene algo que se puede arrancar, lo arranca (T-046) y recupera la
  * mitad. Sin el, siembra como si no estuviera y la estatua le aplasta lo que pille.
  */
+import { BOARD, COSTS, LIMITS } from '../config/balance';
+import type { Cell } from '../core/board';
+import { enemyReach, enemyReward, hops, isAirborne, isDefeated, isHidden, isOutOfReach, isShield, onLawn, poemWarning, stepCombat, type Enemy } from '../core/combat';
+import { MINE } from '../config/balance';
+import { stepIncome } from '../core/economy';
+import { cardPlay, earn, fusionBlocker, fusePlants, levelUpOffer, levelUpPlant, playCard, plantAt, sownAt, uprootRefund, uprootSown, type CardId, type MatchState } from '../core/match';
+import { outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
+import { createMatch } from '../core/match';
+import { isBossRound, isUnlocked, isWon, roundScript, stepRound } from '../core/rounds';
+import { statueBlocks, statueCell } from '../core/statue';
+
 export interface BotStyle {
   readonly name: string;
   /**

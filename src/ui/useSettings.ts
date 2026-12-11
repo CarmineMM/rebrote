@@ -1,3 +1,7 @@
+/**
+ * Los ajustes del aparato (`Settings`, `useSettings`): calidad grafica, fps, pantalla completa, idioma (el del navegador
+ * al principio), volumen de efectos y de musica y ayuda; se guardan en `rebrote.ajustes`, fuera del perfil (regla 13).
+ */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { parseVolume } from '../game/audio/voices';
 import { AUDIO } from '../game/config/audio';
