@@ -54,6 +54,16 @@ Cinemáticas en React (`CinematicOverlay`, donde las viñetas) con un lienzo de 
 - Las capas fijas de un plano ocupan unos MB cada una; solo se guardan las del plano anterior, el actual y el siguiente.
 - Los pintores son Canvas 2D sin Phaser: se pueden reutilizar en la galería y, si algún día hace falta, en una escena.
 
+## Ampliación (T-057, 11 dic 2026)
+
+La segunda cinemática, la salida del refugio al empezar el brote 5, no cambió el reproductor de fondo; le añadió tres cosas que puede usar cualquier otra:
+
+- **Avanzar sola.** Una tabla puede llevar `autoAdvance` (`holdMs` y `captionMs`): cada plano pasa solo cuando ha dado tiempo a leerlo (`autoAdvanceAt`, pura y con test), contado con el reloj del plano, que se para tapado. Un toque sigue pasando antes. La salida lo necesita porque tiene que durar menos de 40 s sin tocar nada; la rebelión sigue esperando un toque (MC-06).
+- **Rótulos.** Un paso de la secuencia puede no tener narrador (`CaptionStep`): su plano lleva `caption` y su texto sale grande sobre el plano, como el rótulo de un tebeo, con la franja sin retrato. `StoryStep` es ahora la unión de lo que dice un personaje (`SpokenStep`) y el rótulo; las viñetas solo aceptan lo primero.
+- **Ponerse al día en el Invernadero.** Una secuencia de la ronda 1 de un brote (`STORY_AT_ROUND`) puede salir al entrar al Invernadero si el jugador ya empezó ese brote sin verla (`STORY_CATCH_UP`: con una partida suya guardada o con su jefe vencido), como la rebelión con MC-11.
+
+Además, las cinemáticas y sus pintores se juntan en `cinematics.ts` (`CINEMATICS`, `CINEMATIC_ART`, `cinematicOf`), y una capa puede usar el pintor de otra cinemática o de un decorado del juego que ya sea Canvas 2D sin Phaser (la sala del Invernadero, la torre, la hierba del campo). La escena recorta también la estatua de Michelangelo (`cinematicCutouts`).
+
 ## Cuándo se revisa
 
 Si una cinemática necesita que los personajes se muevan por partes (brazos, bocas en el plano, no solo en la franja), si alguna tiene que ir dentro del tablero (sin parar el juego) o si el coste de las capas vivas no deja ir fluido un móvil de verdad.

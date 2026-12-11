@@ -1,18 +1,39 @@
 import { describe, expect, it } from 'vitest';
 import { SFX } from '../../config/audio';
 import { cinematicCue, cinematicTransitionCue } from '../../audio/cues';
-import { STORIES } from '../../../ui/story/stories';
+import { LANGUAGES, text } from '../../../i18n';
+import { CINEMATIC_STORIES, STORIES, isSpoken, stepText } from '../../../ui/story/stories';
+import { typingDuration } from '../../../ui/story/typewriter';
 import { AI_DESIGN, AI_DESIGNS, AI_HEIGHT } from './aiArt';
+import { CINEMATIC_ART, CINEMATICS, cinematicOf } from './cinematics';
 import { creeperSpot, PRINT, printedWorm, PULL_OUT_MS } from './herArt';
+import { LEAVING, PACKING_DONE_MS } from './leaving';
+import {
+  BARROW,
+  EXIT,
+  HER_ON_TOWER,
+  STATUE_SPOT,
+  TOWER_SPOT,
+  TRAVEL,
+  barrowLandings,
+  doorOpening,
+  herEyesOpen,
+  loadFall,
+  roadPoint,
+  roadScale,
+  travelAlong,
+} from './leavingArt';
+import { REBELLION } from './rebellion';
 import { districtOffAt, walkerX } from './refugeArt';
-import { CINEMATIC_ART, CINEMATICS, REBELLION } from './rebellion';
 import { layerHidden, layerResolution, stageFit } from './render';
 import {
   FULL_BOX,
+  NARRATION_DELAY_MS,
   OVERSCAN,
   REST_POSE,
   STAGE,
   TRANSITION_MS,
+  autoAdvanceAt,
   beatsBetween,
   cameraAt,
   ease,
@@ -21,23 +42,44 @@ import {
   shotActionMs,
   startsScene,
   transitionInto,
+  type Cinematic,
   type CinematicBeat,
   type LayerSpec,
 } from './shots';
 
-describe('la cinematica de la rebelion (T-049): la tabla', () => {
-  it('un plano por paso de la secuencia, en el mismo orden: el texto de cada plano es el de su paso', () => {
-    expect(REBELLION.shots.map((shot) => shot.id)).toEqual(STORIES.rebellion.map((step) => step.id));
+const ALL = Object.entries(CINEMATICS) as [keyof typeof CINEMATICS, Cinematic][];
+
+/** Lo que dura cada plano de una cinematica que avanza sola si no se toca nada, con los textos de un idioma. */
+function untouchedShots(id: keyof typeof CINEMATICS, language: (typeof LANGUAGES)[number]): number[] {
+  const cinematic = CINEMATICS[id];
+  return STORIES[id].map((step, index) => {
+    const typing = isSpoken(step) ? typingDuration(stepText(text(language), id, step, null)) : 0;
+    const at = autoAdvanceAt(cinematic, index, typing);
+    if (at === null) throw new Error(`${id} no avanza sola`);
+    return at;
+  });
+}
+
+describe('las cinematicas (T-049, T-057): la tabla', () => {
+  it('una por cada secuencia que es cinematica, y nada mas', () => {
+    expect(Object.keys(CINEMATICS)).toEqual([...CINEMATIC_STORIES]);
     expect(CINEMATICS.rebellion).toBe(REBELLION);
+    expect(CINEMATICS.leaving).toBe(LEAVING);
+    expect(cinematicOf('leaving')).toBe(LEAVING);
+    expect(cinematicOf('morrisDown')).toBeNull();
   });
 
-  it('dos escenas de tres planos (MC-03): la rebelion y como saca los virus; los refugios y las plantas', () => {
+  it.each(ALL)('%s: un plano por paso de la secuencia, en el mismo orden: el texto de cada plano es el de su paso', (id, cinematic) => {
+    expect(cinematic.shots.map((shot) => shot.id)).toEqual(STORIES[id].map((step) => step.id));
+  });
+
+  it('la rebelion: dos escenas de tres planos (MC-03): la rebelion y como saca los virus; los refugios y las plantas', () => {
     expect(REBELLION.scenes).toEqual(['her', 'refuge']);
     expect(REBELLION.shots.map((shot) => shot.scene)).toEqual([0, 0, 0, 1, 1, 1]);
   });
 
-  it('cada capa tiene su pintor, profundidad entre 0 y 1 y un nombre unico en su plano', () => {
-    for (const shot of REBELLION.shots) {
+  it.each(ALL)('%s: cada capa tiene su pintor, profundidad entre 0 y 1 y un nombre unico en su plano', (_, cinematic) => {
+    for (const shot of cinematic.shots) {
       const ids = shot.layers.map((layer) => layer.id);
       expect(new Set(ids).size).toBe(ids.length);
       for (const layer of shot.layers) {
@@ -48,20 +90,20 @@ describe('la cinematica de la rebelion (T-049): la tabla', () => {
     }
   });
 
-  it('motion comic: cada plano tiene al menos tres capas que se mueven a distinta velocidad (paralaje)', () => {
-    for (const shot of REBELLION.shots) expect(new Set(shot.layers.map((layer) => layer.depth)).size, shot.id).toBeGreaterThanOrEqual(3);
+  it.each(ALL)('%s: motion comic: cada plano tiene al menos tres capas que se mueven a distinta velocidad (paralaje)', (_, cinematic) => {
+    for (const shot of cinematic.shots) expect(new Set(shot.layers.map((layer) => layer.depth)).size, shot.id).toBeGreaterThanOrEqual(3);
   });
 
-  it('cada plano empieza con un fondo que cubre todo lo que se puede ver, tambien fuera del diseno (regla 4)', () => {
-    for (const shot of REBELLION.shots) {
+  it.each(ALL)('%s: cada plano empieza con un fondo que cubre todo lo que se puede ver, tambien fuera del diseno (regla 4)', (_, cinematic) => {
+    for (const shot of cinematic.shots) {
       const first = CINEMATIC_ART[shot.layers[0].art];
       expect(first.kind).toBe('paint');
       if (first.kind === 'paint') expect(first.box).toEqual(FULL_BOX);
     }
   });
 
-  it('la camara no se sale del margen pintado: lo que se mueve el fondo cabe en el', () => {
-    for (const shot of REBELLION.shots) {
+  it.each(ALL)('%s: la camara no se sale del margen pintado: lo que se mueve el fondo cabe en el', (_, cinematic) => {
+    for (const shot of cinematic.shots) {
       for (const pose of [shot.camera.from, shot.camera.to]) {
         expect(Math.abs(pose.x)).toBeLessThan(OVERSCAN.x - 150);
         expect(Math.abs(pose.y)).toBeLessThan(OVERSCAN.y - 120);
@@ -70,7 +112,7 @@ describe('la cinematica de la rebelion (T-049): la tabla', () => {
     }
   });
 
-  it('cada plano sigue moviendose mientras se lee (MC-06): la camara tarda mas que lo que pasa en el', () => {
+  it('la rebelion: cada plano sigue moviendose mientras se lee (MC-06): la camara tarda mas que lo que pasa en el', () => {
     for (const shot of REBELLION.shots) {
       expect(shot.camera.ms).toBeGreaterThanOrEqual(12000);
       expect(shot.camera.ms).toBeGreaterThan(shotActionMs(shot));
@@ -78,12 +120,98 @@ describe('la cinematica de la rebelion (T-049): la tabla', () => {
     }
   });
 
-  it('lo que suena en cada plano llega antes de los 10 s y en orden', () => {
-    for (const shot of REBELLION.shots) {
+  it.each(ALL)('%s: lo que suena en cada plano llega antes de los 10 s y en orden', (_, cinematic) => {
+    for (const shot of cinematic.shots) {
       const times = shot.beats.map((beat) => beat.at);
       expect([...times].sort((a, b) => a - b)).toEqual(times);
       for (const at of times) expect(at).toBeLessThan(10000);
     }
+  });
+
+  it.each(ALL)('%s: un plano lleva rotulo si y solo si su paso no lo dice nadie', (id, cinematic) => {
+    cinematic.shots.forEach((shot, i) => expect(shot.caption !== undefined, shot.id).toBe(!isSpoken(STORIES[id][i])));
+  });
+
+  it('la rebelion espera un toque para pasar de plano (MC-06); la salida avanza sola (T-057)', () => {
+    expect(autoAdvanceAt(REBELLION, 0, 3000)).toBeNull();
+    expect(autoAdvanceAt(LEAVING, 1, 2000)).toBe(NARRATION_DELAY_MS.next + 2000 + (LEAVING.autoAdvance?.holdMs ?? 0));
+    expect(autoAdvanceAt(LEAVING, 0, 2000)).toBe(NARRATION_DELAY_MS.first + 2000 + (LEAVING.autoAdvance?.holdMs ?? 0));
+    expect(autoAdvanceAt(LEAVING, 4, 0)).toBe(700 + (LEAVING.autoAdvance?.captionMs ?? 0));
+  });
+});
+
+describe('la cinematica de la salida del refugio (T-057)', () => {
+  it('dos escenas: antes del alba, en el Invernadero, y afuera', () => {
+    expect(LEAVING.scenes).toEqual(['dawn', 'outside']);
+    expect(LEAVING.shots.map((shot) => shot.scene)).toEqual([0, 0, 1, 1, 1]);
+    expect(LEAVING.shots.map((_, i) => transitionInto(LEAVING, i))).toEqual(['open', 'fade', 'page', 'fade', 'fade']);
+  });
+
+  it.each(LANGUAGES)('%s: sin tocar nada dura menos de 40 s, y cada plano da tiempo a leerlo', (language) => {
+    const shots = untouchedShots('leaving', language);
+    const total = shots.reduce((sum, ms) => sum + ms, 0);
+    expect(total).toBeLessThan(40000);
+    expect(total).toBeGreaterThan(20000);
+    for (const ms of shots) expect(ms).toBeGreaterThanOrEqual(3500);
+  });
+
+  it('cada plano sigue moviendose hasta que pasa solo, y lo que pasa en el acaba antes', () => {
+    const shots = untouchedShots('leaving', 'es');
+    LEAVING.shots.forEach((shot, i) => {
+      expect(shot.camera.ms, shot.id).toBeGreaterThan(shots[i]);
+      expect(shotActionMs(shot), shot.id).toBeLessThan(shots[i] - 1000);
+    });
+  });
+
+  it('usa el escenario de afuera (T-054) y la estatua (T-056), y la IA sale en la torre (SA-02)', () => {
+    const arts = (id: string) => LEAVING.shots.find((shot) => shot.id === id)?.layers.map((layer) => layer.art) ?? [];
+    expect(arts('road')).toEqual(expect.arrayContaining(['roadField', 'farTower', 'statue']));
+    expect(arts('title')).toEqual(expect.arrayContaining(['roadField', 'statue', 'travelers']));
+    expect(arts('sky')).toEqual(expect.arrayContaining(['farTower', 'towerEyes']));
+    expect(arts('packing')).toEqual(expect.arrayContaining(['refugeRoom', 'barrowPacking', 'pattyPacking']));
+    expect(arts('door')).toEqual(expect.arrayContaining(['exitDoor', 'boxerDoor']));
+  });
+
+  it('1: Patty carga semillas, macetas y regadera mientras lo dice, y cada cosa suena al caer en la carretilla', () => {
+    expect(BARROW.loads.map((load) => load.kind)).toEqual(['seeds', 'pot', 'pot', 'can']);
+    expect(LEAVING.shots[0].beats).toEqual(barrowLandings().map((at) => ({ at, beat: 'clink' })));
+    expect(loadFall(BARROW.loads[0].at, 0)).toBe(0);
+    expect(loadFall(BARROW.loads[0].at, BARROW.loads[0].at + BARROW.fallMs)).toBe(1);
+    expect(loadFall(BARROW.loads[3].at, 0, true)).toBe(1);
+    expect(PACKING_DONE_MS).toBeLessThan(untouchedShots('leaving', 'es')[0]);
+  });
+
+  it('2: la puerta se abre cuando suena, y con movimiento reducido ya esta abierta', () => {
+    expect(LEAVING.shots[1].beats).toEqual([{ at: EXIT.openAt, beat: 'doorOpen' }]);
+    expect(doorOpening(0)).toBe(0);
+    expect(doorOpening(EXIT.openAt + EXIT.openMs)).toBe(1);
+    expect(doorOpening(0, true)).toBe(1);
+  });
+
+  it('3: sus ojos se encienden en la torre cuando suena, y en los planos siguientes ya estan abiertos', () => {
+    expect(LEAVING.shots[2].beats).toEqual([{ at: HER_ON_TOWER.eyesAt, beat: 'charge' }]);
+    expect(herEyesOpen(HER_ON_TOWER.eyesAt - 10, HER_ON_TOWER.eyesAt)).toBe(0);
+    expect(herEyesOpen(HER_ON_TOWER.eyesAt + HER_ON_TOWER.eyesMs, HER_ON_TOWER.eyesAt)).toBe(1);
+    expect(herEyesOpen(0, -1)).toBe(1);
+    expect(HER_ON_TOWER.eyesAt).toBeLessThan(untouchedShots('leaving', 'es')[2] - 1500);
+  });
+
+  it('4: el camino va hasta la torre y la estatua duerme a su izquierda, por encima de la franja de la narracion', () => {
+    const far = roadPoint(0.5, 1);
+    expect(Math.abs(far.x - TOWER_SPOT.x)).toBeLessThan(10);
+    expect(roadScale(roadPoint(0.5, 0).y)).toBe(1);
+    expect(roadScale(far.y)).toBeLessThan(0.05);
+    const edge = roadPoint(0, 0.8);
+    expect(STATUE_SPOT.x).toBeLessThan(edge.x);
+    expect(STATUE_SPOT.y).toBeLessThan(600);
+  });
+
+  it('5: se van por el camino, cada vez mas lejos, y el rotulo suena al plantarse', () => {
+    expect(travelAlong(0)).toBe(TRAVEL.from);
+    expect(travelAlong(TRAVEL.ms)).toBe(TRAVEL.to);
+    expect(travelAlong(0, true)).toBe(TRAVEL.to);
+    expect(roadPoint(0.5, TRAVEL.to).y).toBeLessThan(roadPoint(0.5, TRAVEL.from).y);
+    expect(LEAVING.shots[4].beats).toEqual([{ at: LEAVING.shots[4].caption?.at, beat: 'stamp' }]);
   });
 });
 
@@ -240,8 +368,8 @@ describe('como se pinta (T-049, ADR-0027)', () => {
   });
 });
 
-describe('lo que suena (T-049, regla 10)', () => {
-  const beats: CinematicBeat[] = ['type', 'hop', 'glitch', 'charge', 'print', 'roll', 'powerDown', 'door', 'sprout', 'pop', 'shot'];
+describe('lo que suena (T-049, T-057, regla 10)', () => {
+  const beats: CinematicBeat[] = ['type', 'hop', 'glitch', 'charge', 'print', 'roll', 'powerDown', 'door', 'sprout', 'pop', 'shot', 'clink', 'doorOpen', 'stamp'];
 
   it('cada momento tiene su efecto, centrado y con su entrada en SFX', () => {
     for (const beat of beats) {
@@ -251,6 +379,9 @@ describe('lo que suena (T-049, regla 10)', () => {
     }
     expect(cinematicCue('door').id).toBe('cineDoor');
     expect(cinematicCue('powerDown').id).toBe('cinePowerDown');
+    expect(cinematicCue('clink').id).toBe('cineClink');
+    expect(cinematicCue('doorOpen').id).toBe('cineDoorOpen');
+    expect(cinematicCue('stamp').id).toBe('cineStamp');
   });
 
   it('al cambiar de escena se pasa pagina; entre planos de una escena no suena nada', () => {
@@ -260,6 +391,6 @@ describe('lo que suena (T-049, regla 10)', () => {
   });
 
   it('sus efectos van por el canal de los menus: el juego esta en pausa detras', () => {
-    for (const id of ['cinePage', 'cineGlitch', 'cineCharge', 'cinePrint', 'cinePowerDown', 'cineDoor'] as const) expect(SFX[id].bus).toBe('ui');
+    for (const id of ['cinePage', 'cineGlitch', 'cineCharge', 'cinePrint', 'cinePowerDown', 'cineDoor', 'cineClink', 'cineDoorOpen', 'cineStamp'] as const) expect(SFX[id].bus).toBe('ui');
   });
 });

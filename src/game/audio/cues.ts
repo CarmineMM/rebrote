@@ -363,6 +363,9 @@ const CINEMATIC_SOUNDS: Readonly<Record<CinematicBeat, SfxId>> = {
   sprout: 'sow',
   pop: 'levelUp',
   shot: 'shot',
+  clink: 'cineClink',
+  doorOpen: 'cineDoorOpen',
+  stamp: 'cineStamp',
 };
 
 /** Al entrar en un plano: pasar pagina al cambiar de escena; entre planos de la misma escena, nada. */

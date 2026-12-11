@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AI_DESIGN, AI_DESIGNS, AI_HEIGHT, aiDesignById, paintAiEyes, paintLitStrand, type AiDesign, type AiView } from '../game/view/cinematic/aiArt';
 import { glow, vertical } from '../game/view/cinematic/geometry';
-import { REBELLION } from '../game/view/cinematic/rebellion';
+import { CINEMATICS, type CinematicId } from '../game/view/cinematic/cinematics';
 import { cinematicCutouts, type CinematicCutouts } from '../game/view/portrait';
 import { QUALITY_LEVELS, type QualityLevel } from '../game/view/quality';
 import { registerTextures } from '../game/view/textures';
@@ -16,10 +16,10 @@ import './characterLab.css';
 import './cinematicLab.css';
 
 /**
- * Propuestas de la cinematica (T-049): `npm run dev` y abrir `/proposals/cinematica.html`. "Silueta": las tres propuestas
+ * Propuestas de las cinematicas (T-049): `npm run dev` y abrir `/proposals/cinematica.html`. "Silueta": las tres propuestas
  * de la IA (MC-05), de espaldas y de frente, de cuerpo entero y en primer plano. "Planos": la cinematica de verdad a
- * 1600 x 900, 812 x 375 y 568 x 320. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en
- * espanol sin `src/i18n/`.
+ * 1600 x 900, 812 x 375 y 568 x 320, la de la rebelion o la de la salida del refugio (T-057, `?cine=leaving`). No la ve el
+ * jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
  */
 
 type Tab = 'silhouette' | 'shots';
@@ -152,8 +152,8 @@ const FRAMES = [
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 
 /** Un marco del tamano de una pantalla con la cinematica de verdad, escalado para caber en la pagina. */
-function Frame({ width, height, label, art, quality, ai, start, show, at }: { width: number; height: number; label: string; art: CinematicCutouts | null; quality: QualityLevel; ai: AiDesign; start: number; show: number; at: number }) {
-  const steps = STORIES.rebellion;
+function Frame({ cine, width, height, label, art, quality, ai, start, show, at }: { cine: CinematicId; width: number; height: number; label: string; art: CinematicCutouts | null; quality: QualityLevel; ai: AiDesign; start: number; show: number; at: number }) {
+  const steps = STORIES[cine];
   const [index, setIndex] = useState(start);
   const [run, setRun] = useState(0);
   useEffect(() => {
@@ -166,12 +166,12 @@ function Frame({ width, height, label, art, quality, ai, start, show, at }: { wi
       <div className="cin-frame-box" style={{ width: width * show, height: height * show }}>
         <div className="cin-frame" style={{ width, height, transform: `scale(${show})` }}>
           <CinematicOverlay
-            key={`${run}:${ai.id}:${quality}`}
-            story="rebellion"
+            key={`${cine}:${run}:${ai.id}:${quality}`}
+            story={cine}
             step={step}
             index={index}
             count={steps.length}
-            cinematic={REBELLION}
+            cinematic={CINEMATICS[cine]}
             name="Carmine"
             quality={quality}
             art={art}
@@ -205,15 +205,29 @@ function ShotsTab() {
   const [quality, setQuality] = useState<QualityLevel>((params.get('calidad') as QualityLevel) ?? 'high');
   const [aiId, setAiId] = useState(params.get('ia') ?? AI_DESIGN.id);
   const [start, setStart] = useState(Number(params.get('plano') ?? 1) - 1);
+  const [cine, setCine] = useState<CinematicId>(params.get('cine') === 'leaving' ? 'leaving' : 'rebellion');
   const only = params.get('tam');
   const frames = only ? FRAMES.filter((f) => String(f.width) === only) : FRAMES;
   return (
     <div className="cin-rows">
       <div className="cin-tools">
         <label>
+          Cinemática{' '}
+          <select
+            value={cine}
+            onChange={(e) => {
+              setCine(e.target.value as CinematicId);
+              setStart(0);
+            }}
+          >
+            <option value="rebellion">La rebelión (T-049)</option>
+            <option value="leaving">La salida del refugio (T-057)</option>
+          </select>
+        </label>
+        <label>
           Empezar en el plano{' '}
           <select value={start} onChange={(e) => setStart(Number(e.target.value))}>
-            {REBELLION.shots.map((shot, i) => (
+            {CINEMATICS[cine].shots.map((shot, i) => (
               <option key={shot.id} value={i}>
                 {i + 1}. {shot.id} (escena {shot.scene + 1})
               </option>
@@ -250,12 +264,15 @@ function ShotsTab() {
             ))}
           </select>
         </label>
-        <span className="cin-note">Un toque sigue; «Saltar» vuelve al principio. El sonido y la música se oyen en el juego, no aquí.</span>
+        <span className="cin-note">
+          Un toque sigue; «Saltar» vuelve al principio. La de la salida también sigue sola. El sonido y la música se oyen en el juego, no aquí.
+        </span>
       </div>
       <div className="cin-frames">
         {frames.map((frame) => (
           <Frame
-            key={frame.width}
+            key={`${cine}:${frame.width}`}
+            cine={cine}
             {...frame}
             art={art}
             quality={quality}
@@ -276,7 +293,7 @@ function Lab() {
     <div className="char-lab">
       <div className="char-bar">
         <h1>
-          Cinemática <span>T-049 · la rebelión</span>
+          Cinemáticas <span>T-049 · la rebelión · T-057 · la salida del refugio</span>
         </h1>
         <div className="char-tabs">
           <button type="button" className={tab === 'silhouette' ? 'is-on' : ''} onClick={() => setTab('silhouette')}>

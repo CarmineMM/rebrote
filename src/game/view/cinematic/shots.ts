@@ -81,8 +81,26 @@ export interface CameraMove {
   readonly ease?: Ease;
 }
 
-/** Lo que suena en un momento del plano: la regla de `cinematicCue` (`cues.ts`) dice que efecto. */
-export type CinematicBeat = 'type' | 'hop' | 'glitch' | 'charge' | 'print' | 'roll' | 'powerDown' | 'door' | 'sprout' | 'pop' | 'shot';
+/**
+ * Lo que suena en un momento del plano: la regla de `cinematicCue` (`cues.ts`) dice que efecto. Los de la salida del
+ * refugio (T-057): una maceta que cae en la carretilla (`clink`), la puerta que se abre (`doorOpen`) y el rotulo que se
+ * planta en la pagina (`stamp`).
+ */
+export type CinematicBeat =
+  | 'type'
+  | 'hop'
+  | 'glitch'
+  | 'charge'
+  | 'print'
+  | 'roll'
+  | 'powerDown'
+  | 'door'
+  | 'sprout'
+  | 'pop'
+  | 'shot'
+  | 'clink'
+  | 'doorOpen'
+  | 'stamp';
 
 export interface Shot {
   /** El paso de la secuencia que narra (`STORIES.<cinematica>`): su texto es el de ese paso. */
@@ -93,12 +111,46 @@ export interface Shot {
   /** De atras hacia delante. */
   readonly layers: readonly LayerSpec[];
   readonly beats: readonly { readonly at: number; readonly beat: CinematicBeat }[];
+  /**
+   * El plano de un rotulo (T-057): su paso de la secuencia no lo dice nadie (`CaptionStep`) y su texto sale grande sobre el
+   * plano a los `at` ms, como el rotulo de un tebeo.
+   */
+  readonly caption?: { readonly at: number };
+}
+
+/**
+ * Una cinematica que avanza sola (T-057): cada plano se queda `holdMs` con el texto ya entero y pasa al siguiente; un
+ * rotulo se queda `captionMs` desde que sale. Un toque sigue pasando antes. Sin esto, como en las viñetas, espera un toque
+ * (MC-06: la rebelion).
+ */
+export interface AutoAdvance {
+  readonly holdMs: number;
+  readonly captionMs: number;
 }
 
 export interface Cinematic {
   /** Clave de cada escena, para su titulo (`story.cinematic.scenes` de `src/i18n/`). */
   readonly scenes: readonly string[];
   readonly shots: readonly Shot[];
+  readonly autoAdvance?: AutoAdvance;
+}
+
+/** Lo que espera la narracion a empezar en cada plano: en el primero, a que se abra la cinematica; luego, a la transicion. */
+export const NARRATION_DELAY_MS = { first: 900, next: 450 } as const;
+
+export const narrationDelay = (index: number): number => (index === 0 ? NARRATION_DELAY_MS.first : NARRATION_DELAY_MS.next);
+
+/**
+ * A los cuantos ms de entrar el plano `index` pasa solo al siguiente (o se acaba, si es el ultimo), o null si espera un
+ * toque. `typingMs` es lo que tarda en salir su texto (`typingDuration`). Se cuenta con el reloj del plano, que se para
+ * tapado: con movimiento reducido el texto sale entero de golpe y el plano dura lo mismo, para que de tiempo a leerlo.
+ */
+export function autoAdvanceAt(cinematic: Cinematic, index: number, typingMs: number): number | null {
+  const pace = cinematic.autoAdvance;
+  const shot = cinematic.shots[index];
+  if (!pace || !shot) return null;
+  if (shot.caption) return shot.caption.at + pace.captionMs;
+  return narrationDelay(index) + typingMs + pace.holdMs;
 }
 
 /** Como se pasa de un plano a otro: el primero sale de negro, dentro de una escena se funden y entre escenas se pasa pagina. */

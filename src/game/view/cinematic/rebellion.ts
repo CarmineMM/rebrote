@@ -1,6 +1,3 @@
-import type { CinematicArt } from './art';
-import { HER_ART } from './herArt';
-import { REFUGE_ART } from './refugeArt';
 import type { Cinematic } from './shots';
 
 /**
@@ -9,7 +6,8 @@ import type { Cinematic } from './shots';
  * mismo orden; su texto es el de ese paso. Las capas van de atras hacia delante; `depth` es su paralaje (0, el fondo
  * quieto; 1, lo de delante). Los tiempos van en ms desde que entra el plano.
  *
- * Otra cinematica es otra tabla como esta (y su arte): el reproductor no cambia.
+ * Otra cinematica es otra tabla como esta (y su arte), con su entrada en `CINEMATICS` (`cinematics.ts`): el reproductor
+ * no cambia.
  */
 export const REBELLION: Cinematic = {
   scenes: ['her', 'refuge'],
@@ -140,11 +138,3 @@ export const REBELLION: Cinematic = {
     },
   ],
 };
-
-/** Los pintores de todas las capas de las cinematicas, por su nombre. */
-export const CINEMATIC_ART: Readonly<Record<string, CinematicArt>> = { ...HER_ART, ...REFUGE_ART };
-
-/** Las cinematicas, por la secuencia de la historia que cuentan (`CINEMATIC_STORIES` en `src/ui/story/stories.ts`). */
-export const CINEMATICS = { rebellion: REBELLION } as const satisfies Readonly<Record<string, Cinematic>>;
-
-export type CinematicId = keyof typeof CINEMATICS;

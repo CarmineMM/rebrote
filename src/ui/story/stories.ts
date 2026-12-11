@@ -15,7 +15,7 @@ import { bossName } from '../outbreakName';
  */
 
 /** Las secuencias del guion, cada una con sus viñetas en `STORIES`. */
-export type ScriptedStoryId = 'opening' | 'rebellion' | 'creeperDown' | 'pattyGreenhouse' | 'morrisOpening' | 'morrisDebate' | 'morrisDown';
+export type ScriptedStoryId = 'opening' | 'rebellion' | 'creeperDown' | 'pattyGreenhouse' | 'morrisOpening' | 'morrisDebate' | 'morrisDown' | 'leaving';
 
 /**
  * Lo que cuenta Boxer del virus de verdad antes de cada jefe (T-032, VT-04): una secuencia por brote, `lore:<brote>`, con
@@ -33,13 +33,29 @@ export type StoryId = ScriptedStoryId | LoreStoryId;
  */
 export type StoryPrompt = 'name';
 
-export interface StoryStep {
+/** Una viñeta (o un plano de una cinematica) que dice un personaje. */
+export interface SpokenStep {
   /** Clave de su texto en `story.lines.<secuencia>`. */
   readonly id: string;
   readonly speaker: CharacterId;
   readonly expression: Expression;
   readonly prompt?: StoryPrompt;
 }
+
+/**
+ * Un rotulo de tebeo sin narrador (T-057): solo en una cinematica, el plano del rotulo ("Segunda parte: el viaje"). Su
+ * texto, como el de los demas pasos, en `story.lines.<secuencia>.<id>`; sale grande sobre el plano y la franja va sin
+ * retrato ni nombre.
+ */
+export interface CaptionStep {
+  readonly id: string;
+  readonly caption: true;
+}
+
+export type StoryStep = SpokenStep | CaptionStep;
+
+/** Lo dice un personaje (no es un rotulo). */
+export const isSpoken = (step: StoryStep): step is SpokenStep => !('caption' in step);
 
 /** El guion del arranque (`docs/specs/04-historia.md`), viñeta a viñeta. */
 export const STORIES = {
@@ -85,6 +101,18 @@ export const STORIES = {
     { id: 'convinced', speaker: 'patty', expression: 'normal' },
     { id: 'journey', speaker: 'patty', expression: 'happy' },
   ],
+  /**
+   * Al empezar el brote 5 por primera vez: la cinematica de la salida del refugio (T-057), que abre el segundo acto. Patty
+   * carga la carretilla, Boxer abre la puerta, salen al cielo abierto, el camino con la estatua dormida y el rotulo. Cada
+   * paso es un plano (`LEAVING`, `src/game/view/cinematic/leaving.ts`).
+   */
+  leaving: [
+    { id: 'packing', speaker: 'patty', expression: 'normal' },
+    { id: 'door', speaker: 'boxer', expression: 'normal' },
+    { id: 'sky', speaker: 'patty', expression: 'happy' },
+    { id: 'road', speaker: 'boxer', expression: 'normal' },
+    { id: 'title', caption: true },
+  ],
 } as const satisfies Record<ScriptedStoryId, readonly StoryStep[]>;
 
 /** La viñeta de cada `lore:<brote>`: Boxer, con prisa, en una linea (VT-04). */
@@ -116,9 +144,10 @@ export const STORY_AFTER_BOSS: Readonly<Partial<Record<OutbreakId, readonly Stor
 
 /**
  * Las secuencias que son una cinematica (T-049, ADR-0027) y no viñetas: la pinta `CinematicOverlay` con los planos de
- * `CINEMATICS`, cada paso un plano.
+ * `CINEMATICS` (`src/game/view/cinematic/cinematics.ts`), cada paso un plano. La rebelion, al caer Creeper, y la salida
+ * del refugio, al empezar el brote 5 (T-057).
  */
-export const CINEMATIC_STORIES: readonly StoryId[] = ['rebellion'];
+export const CINEMATIC_STORIES: readonly StoryId[] = ['rebellion', 'leaving'];
 
 export const isCinematic = (id: StoryId): boolean => CINEMATIC_STORIES.includes(id);
 
@@ -129,7 +158,23 @@ export const isCinematic = (id: StoryId): boolean => CINEMATIC_STORIES.includes(
 export const STORY_AT_ROUND: Readonly<Partial<Record<OutbreakId, Readonly<Record<number, StoryId>>>>> = {
   creeper: { 0: 'opening' },
   morris: { 0: 'morrisOpening', 4: 'morrisDebate' },
+  // T-057: la cinematica de la salida del refugio abre el segundo acto, antes de todo lo de la ronda 1.
+  michelangelo: { 0: 'leaving' },
 };
+
+/**
+ * Las secuencias de `STORY_AT_ROUND` que, si el jugador ya empezo su brote sin verlas, salen al entrar al Invernadero
+ * (T-057, SA-04): quien empezo el brote 5 antes de que existiera la salida del refugio la ve una vez, como la rebelion
+ * (MC-11). Empezado quiere decir con una partida guardada de ese brote o con su jefe ya vencido. Las demas de
+ * `STORY_AT_ROUND` solo salen en su ronda.
+ */
+export const STORY_CATCH_UP: readonly StoryId[] = ['leaving'];
+
+/** El brote en cuya ronda sale una secuencia de `STORY_AT_ROUND`, o null. */
+function roundStoryOutbreak(id: StoryId): OutbreakId | null {
+  for (const [outbreak, rounds] of Object.entries(STORY_AT_ROUND)) if (rounds && Object.values(rounds).includes(id)) return outbreak as OutbreakId;
+  return null;
+}
 
 /** Las secuencias de `STORY_AT_ROUND` del brote, con su ronda, en orden. */
 function roundStories(outbreak: OutbreakId): { round: number; id: StoryId }[] {
@@ -156,8 +201,11 @@ export type StoryMoment =
   | { readonly kind: 'match'; readonly outbreak: OutbreakId; readonly round: number; readonly phase: RoundPhase }
   /** Se vencio al jefe del brote. */
   | { readonly kind: 'victory'; readonly outbreak: OutbreakId }
-  /** Se esta en el Invernadero, con estos brotes vencidos. */
-  | { readonly kind: 'greenhouse'; readonly defeated: readonly string[] };
+  /**
+   * Se esta en el Invernadero, con estos brotes vencidos y, si tiene una partida guardada, el brote que juega en ella (T-057,
+   * SA-04).
+   */
+  | { readonly kind: 'greenhouse'; readonly defeated: readonly string[]; readonly playing?: OutbreakId | null };
 
 /**
  * Las secuencias que salen solas en este momento, en orden, sin las ya vistas (una vista no vuelve a salir sola):
@@ -169,7 +217,8 @@ export type StoryMoment =
  * - al vencer a un jefe, lo que sale tras el (la cinematica de la rebelion y lo que cuenta Boxer tras Creeper, T-049; el
  *   final del giro con Morris, T-043);
  * - en el Invernadero, lo de despues de un jefe que quedo sin ver (quien vencio a Creeper sin verlo, Y-06; quien vio las
- *   viñetas de Creeper antes de T-049 ve una vez la cinematica, MC-11) y despues Patty.
+ *   viñetas de Creeper antes de T-049 ve una vez la cinematica, MC-11), lo que abre un brote ya empezado sin verlo
+ *   (`STORY_CATCH_UP`: la salida del refugio, T-057, SA-04) y despues Patty.
  */
 export function storiesAt(moment: StoryMoment, seen: readonly string[]): StoryId[] {
   const due: StoryId[] = [];
@@ -185,6 +234,10 @@ export function storiesAt(moment: StoryMoment, seen: readonly string[]): StoryId
     due.push(...(STORY_AFTER_BOSS[moment.outbreak] ?? []));
   } else if (isGreenhouseOpen(moment.defeated)) {
     for (const [outbreak, stories] of Object.entries(STORY_AFTER_BOSS)) if (stories && moment.defeated.includes(outbreak)) due.push(...stories);
+    for (const id of STORY_CATCH_UP) {
+      const outbreak = roundStoryOutbreak(id);
+      if (outbreak && (moment.defeated.includes(outbreak) || moment.playing === outbreak)) due.push(id);
+    }
     due.push('pattyGreenhouse');
   }
   return due.filter((id) => !seen.includes(id));
@@ -205,7 +258,7 @@ export function storyMusicOf(ids: readonly StoryId[]): MusicTrackId | null {
 /** Las viñetas que se ven de una secuencia: las que piden algo que aun nadie pide (el nombre sin T-033) se saltan. */
 export function storySteps(id: StoryId, prompts: readonly StoryPrompt[]): readonly StoryStep[] {
   const steps = storyScript(id);
-  return steps.filter((step) => !step.prompt || prompts.includes(step.prompt));
+  return steps.filter((step) => !isSpoken(step) || !step.prompt || prompts.includes(step.prompt));
 }
 
 /** Las secuencias que ya vio, en el orden de la historia: las que se pueden volver a ver desde el Invernadero (Y-05). */
@@ -218,7 +271,7 @@ export const STORY_PROMPTS: readonly StoryPrompt[] = ['name'];
 
 /** La secuencia pregunta el nombre (la de Creeper, NJ-01). */
 export function asksName(id: StoryId): boolean {
-  return storyScript(id).some((step) => step.prompt === 'name');
+  return storyScript(id).some((step) => isSpoken(step) && step.prompt === 'name');
 }
 
 /**

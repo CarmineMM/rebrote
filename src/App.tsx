@@ -61,9 +61,9 @@ import { CoinHint } from './ui/tour/CoinHint';
 import { TourOverlay } from './ui/tour/TourOverlay';
 import { useTours } from './ui/tour/useTours';
 import { RemarkBubble } from './ui/story/RemarkBubble';
-import { isCinematic, nameAfterStory, storiesAt, storyMusicOf, type StoryId } from './ui/story/stories';
+import { isSpoken, nameAfterStory, storiesAt, storyMusicOf, type StoryId } from './ui/story/stories';
 import { CinematicOverlay } from './ui/story/CinematicOverlay';
-import { CINEMATICS } from './game/view/cinematic/rebellion';
+import { cinematicOf } from './game/view/cinematic/cinematics';
 import type { CinematicCutouts } from './game/view/portrait';
 import { STORY_MUSIC, type MusicTrackId } from './game/config/music';
 import { StoryOverlay } from './ui/story/StoryOverlay';
@@ -143,7 +143,7 @@ export function App() {
   /** Jefes recortados por la portada para la ruta de brotes (T-019). */
   const [routeArt, setRouteArt] = useState<RouteArt | null>(null);
   const [nurseryArt, setNurseryArt] = useState<NurseryArt | null>(null);
-  /** Creeper, el gusano y la disparadora recortados por la escena para la cinematica de la rebelion (T-049). */
+  /** Lo que la escena recorta para las cinematicas: Creeper, el gusano y la disparadora (T-049) y la estatua (T-057). */
   const [cinematicArt, setCinematicArt] = useState<CinematicCutouts | null>(null);
   const [balance, setBalance] = useState<number | null>(null);
   const [lives, setLives] = useState<number | null>(null);
@@ -195,9 +195,12 @@ export function App() {
     round,
     wonOutbreak,
     greenhouse: screen === 'title' && inGreenhouse ? progress.defeated : null,
+    playing: saved?.match.outbreak ?? null,
     onSeen: storySeen,
   });
   const nextStoryStep = story.next;
+  /** La cinematica de la secuencia en curso (T-049, T-057), o null si es de viñetas. */
+  const storyCinematic = story.story ? cinematicOf(story.story) : null;
   /** El nombre que escribio en la viñeta, o el apodo (T-033): va a su perfil y la viñeta siguiente ya le llama asi. */
   const answerName = useCallback(
     (name: string) => {
@@ -261,7 +264,7 @@ export function App() {
       ? storyMusicOf(storiesAt({ kind: 'victory', outbreak: round.outbreak }, progress.story))
       : null
     : screen === 'title' && inGreenhouse
-      ? storyMusicOf(storiesAt({ kind: 'greenhouse', defeated: progress.defeated }, progress.story))
+      ? storyMusicOf(storiesAt({ kind: 'greenhouse', defeated: progress.defeated, playing: saved?.match.outbreak ?? null }, progress.story))
       : null;
   // Musica de fondo (T-015): la del menu, la de ronda o la del jefe; baja en pausa, con una viñeta y al acabar. En la
   // portada se prepara la de ronda del acto al que ha llegado el jugador (T-055).
@@ -712,14 +715,14 @@ export function App() {
         />
       )}
 
-      {story.story && story.step && isCinematic(story.story) && (
+      {story.story && story.step && storyCinematic && (
         <CinematicOverlay
           key={story.storyKey}
           story={story.story}
           step={story.step}
           index={story.stepIndex}
           count={story.stepCount}
-          cinematic={CINEMATICS.rebellion}
+          cinematic={storyCinematic}
           name={player.name}
           quality={level}
           art={cinematicArt}
@@ -729,7 +732,7 @@ export function App() {
         />
       )}
 
-      {story.story && story.step && !isCinematic(story.story) && (
+      {story.story && story.step && !storyCinematic && isSpoken(story.step) && (
         <StoryOverlay
           key={story.storyKey}
           story={story.story}

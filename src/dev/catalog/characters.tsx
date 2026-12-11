@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { OUTBREAKS } from '../../game/config/balance';
 import { CAST } from '../../game/view/characters/cast';
 import { AI_COLORS, AI_DESIGN, AI_HEIGHT, paintAiEyes, type AiView } from '../../game/view/cinematic/aiArt';
+import { LEAVING } from '../../game/view/cinematic/leaving';
 import { REBELLION } from '../../game/view/cinematic/rebellion';
 import { EXPRESSIONS, type CharacterId, type Expression } from '../../game/view/characters/design';
 import { portraitUrl } from '../../game/view/characters/portraitImage';
@@ -154,7 +155,7 @@ const AI_PERSON = {
     'Una IA que se creó para proteger de los virus, los aprendió todos y decidió que el fallo era la humanidad. Recrea en el mundo real los virus de la historia.',
     'Una mujer de figura realista, dibujada solo como silueta oscura. Su pelo largo son cables que caen hasta el suelo y echan raíces: el reflejo oscuro de las plantas.',
     'Ojos de luz verde azulada, el color de los circuitos del suelo corrupto. Tiene cuerpo físico y apenas se mueve.',
-    'Se revela por etapas: en silueta cuando Boxer cuenta la rebelión; más cerca cuando empiece el viaje; entera en el combate final.',
+    'Se revela por etapas: en silueta cuando Boxer cuenta la rebelión; más cerca cuando empieza el viaje (de lejos, en la torre: solo se le ven los ojos, T-057); entera en el combate final.',
     'Aún no tiene nombre (H-03): Boxer la llama «ella».',
   ],
 } as const;
@@ -187,6 +188,7 @@ function AiSilhouette({ view }: { view: AiView }) {
 
 function AiEntry() {
   const shots = REBELLION.shots.filter((shot) => shot.layers.some((layer) => layer.art.startsWith('ai')));
+  const tower = LEAVING.shots.filter((shot) => shot.layers.some((layer) => layer.art.startsWith('tower')));
   return (
     <article className="cat-person" id="ai" style={{ '--person': AI_COLORS.light } as CSSProperties}>
       <div className="cat-person-photo" style={{ display: 'flex', gap: 10 }}>
@@ -220,7 +222,8 @@ function AiEntry() {
           </dd>
           <dt>Sale</dt>
           <dd>
-            En la cinemática de la rebelión, al vencer a Creeper por primera vez (T-049): planos {shots.map((shot) => shot.id).join(' y ')}.
+            En la cinemática de la rebelión, al vencer a Creeper por primera vez (T-049): planos {shots.map((shot) => shot.id).join(' y ')}. En la de la
+            salida del refugio, al empezar el brote 5 (T-057), de lejos en la torre, solo los ojos (SA-02): planos {tower.map((shot) => shot.id).join(', ')}.
           </dd>
           <dt>Habla</dt>
           <dd>No: no tiene viñetas ni voz.</dd>

@@ -6,10 +6,13 @@ import {
   CINEMATIC_STORIES,
   STORIES,
   STORY_AFTER_BOSS,
+  STORY_AT_ROUND,
+  STORY_CATCH_UP,
   STORY_ORDER,
   STORY_PROMPTS,
   asksName,
   isCinematic,
+  isSpoken,
   loreOutbreak,
   loreStory,
   nameAfterStory,
@@ -79,7 +82,7 @@ describe('Boxer cuenta que fue cada jefe antes de su combate (T-032, VT-04)', ()
     expect(loreOutbreak('lore:creeper')).toBe('creeper');
     expect(loreOutbreak('creeperDown')).toBeNull();
     expect(loreOutbreak('lore:otro')).toBeNull();
-    expect(storyScript('lore:creeper').map((step) => step.speaker)).toEqual(['boxer']);
+    expect(storyScript('lore:creeper').map((step) => (isSpoken(step) ? step.speaker : null))).toEqual(['boxer']);
     const order = [...STORY_ORDER];
     expect(order.indexOf('lore:creeper')).toBeGreaterThan(order.indexOf('opening'));
     expect(order.indexOf('lore:creeper')).toBeLessThan(order.indexOf('creeperDown'));
@@ -126,8 +129,8 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
 
   it('se vuelven a ver en el orden de la historia, despues de las del brote 3', () => {
     const order = [...STORY_ORDER];
-    // Despues, lo del brote 5: lo que cuenta Boxer de Michelangelo (T-056), en la ronda 4.
-    expect(order.slice(-5)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'lore:michelangelo']);
+    // Despues, lo del brote 5: la salida del refugio (T-057), en la ronda 1, y lo que cuenta Boxer de Michelangelo (T-056), en la 4.
+    expect(order.slice(-6)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'leaving', 'lore:michelangelo']);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
   });
@@ -184,7 +187,7 @@ describe('Boxer pregunta el nombre (T-033)', () => {
   it('lo pregunta tras la caida de Creeper, despues de explicar el mundo en la cinematica (NJ-01, T-049)', () => {
     expect(storySteps('creeperDown', STORY_PROMPTS).map((step) => step.id)).toEqual(['name', 'onward']);
     expect(STORY_ORDER.indexOf('rebellion')).toBe(STORY_ORDER.indexOf('creeperDown') - 1);
-    expect(storySteps('creeperDown', STORY_PROMPTS).find((step) => step.prompt === 'name')?.id).toBe('name');
+    expect(storySteps('creeperDown', STORY_PROMPTS).find((step) => isSpoken(step) && step.prompt === 'name')?.id).toBe('name');
     expect(STORY_ORDER.filter(asksName)).toEqual(['creeperDown']);
   });
 
@@ -259,8 +262,8 @@ describe('el texto sale letra a letra (T-031, Y-07)', () => {
 });
 
 describe('la cinematica de la rebelion (T-049)', () => {
-  it('es una secuencia propia, la unica cinematica, y va justo antes de las viñetas del nombre', () => {
-    expect(CINEMATIC_STORIES).toEqual(['rebellion']);
+  it('es una secuencia propia, una de las dos cinematicas, y va justo antes de las viñetas del nombre', () => {
+    expect(CINEMATIC_STORIES).toEqual(['rebellion', 'leaving']);
     expect(isCinematic('rebellion')).toBe(true);
     expect(isCinematic('creeperDown')).toBe(false);
     expect(STORY_AFTER_BOSS.creeper).toEqual(['rebellion', 'creeperDown']);
@@ -282,6 +285,72 @@ describe('la cinematica de la rebelion (T-049)', () => {
   });
 });
 
+describe('la cinematica de la salida del refugio (T-057)', () => {
+  const defense = ['creeper', 'elkCloner', 'brain', 'morris'];
+  const before = ['opening', 'rebellion', 'creeperDown', 'pattyGreenhouse', 'morrisOpening', 'morrisDebate', 'morrisDown'];
+
+  it('sale al empezar el brote 5 por primera vez, en la preparacion de la ronda 1, antes que nada de la ronda', () => {
+    expect(isCinematic('leaving')).toBe(true);
+    expect(STORY_AT_ROUND.michelangelo).toEqual({ 0: 'leaving' });
+    expect(storiesAt({ kind: 'match', outbreak: 'michelangelo', round: 0, phase: 'prep' }, before)).toEqual(['leaving']);
+  });
+
+  it('vista una vez, no vuelve a salir sola; en el ataque o en otra ronda no sale', () => {
+    expect(storiesAt({ kind: 'match', outbreak: 'michelangelo', round: 0, phase: 'prep' }, [...before, 'leaving'])).toEqual([]);
+    expect(storiesAt({ kind: 'match', outbreak: 'michelangelo', round: 0, phase: 'attack' }, before)).toEqual([]);
+    expect(storiesAt({ kind: 'match', outbreak: 'michelangelo', round: 2, phase: 'prep' }, before)).toEqual([]);
+  });
+
+  it('quien ya empezo el brote 5 sin verla la ve al entrar al Invernadero (SA-04): con una partida suya guardada o con Michelangelo vencido', () => {
+    expect(STORY_CATCH_UP).toEqual(['leaving']);
+    expect(storiesAt({ kind: 'greenhouse', defeated: defense, playing: 'michelangelo' }, before)).toEqual(['leaving']);
+    expect(storiesAt({ kind: 'greenhouse', defeated: [...defense, 'michelangelo'], playing: null }, before)).toEqual(['leaving']);
+    expect(storiesAt({ kind: 'greenhouse', defeated: [...defense, 'michelangelo'] }, [...before, 'leaving'])).toEqual([]);
+  });
+
+  it('quien acaba de vencer a Morris no la ve en el Invernadero: sale al empezar el brote 5', () => {
+    expect(storiesAt({ kind: 'greenhouse', defeated: defense }, before)).toEqual([]);
+    expect(storiesAt({ kind: 'greenhouse', defeated: defense, playing: 'morris' }, before)).toEqual([]);
+  });
+
+  it('en el Invernadero va despues de lo que quedo sin ver de los jefes y antes de Patty', () => {
+    const due = storiesAt({ kind: 'greenhouse', defeated: defense, playing: 'michelangelo' }, ['opening']);
+    expect(due).toEqual(['rebellion', 'creeperDown', 'morrisDown', 'leaving', 'pattyGreenhouse']);
+  });
+
+  it('se vuelve a ver desde el Invernadero, tras el final del brote 4 y antes de lo que cuenta Boxer de Michelangelo', () => {
+    const order = [...STORY_ORDER];
+    expect(order.indexOf('leaving')).toBe(order.indexOf('morrisDown') + 1);
+    expect(order.indexOf('lore:michelangelo')).toBeGreaterThan(order.indexOf('leaving'));
+    expect(replayableStories([...before, 'leaving'])).toContain('leaving');
+  });
+
+  it('un rotulo solo puede ir en una cinematica: las viñetas siempre las dice alguien', () => {
+    for (const id of STORY_ORDER) if (!isCinematic(id)) expect(storyScript(id).every(isSpoken), id).toBe(true);
+  });
+
+  it('Patty y Boxer se turnan plano a plano y el ultimo es el rotulo, que no dice nadie; no pregunta nada', () => {
+    expect(STORIES.leaving.map((step) => (isSpoken(step) ? step.speaker : 'rotulo'))).toEqual(['patty', 'boxer', 'patty', 'boxer', 'rotulo']);
+    expect(storySteps('leaving', STORY_PROMPTS)).toHaveLength(5);
+    expect(asksName('leaving')).toBe(false);
+  });
+
+  it('cada plano tiene su texto en los dos idiomas, cortos, y el rotulo es el de la segunda parte', () => {
+    for (const language of LANGUAGES) {
+      for (const step of STORIES.leaving) {
+        const line = stepText(text(language), 'leaving', step, null);
+        expect(line.length, `${language}.${step.id}`).toBeGreaterThan(10);
+        expect(line.length, `${language}.${step.id}`).toBeLessThanOrEqual(90);
+      }
+      expect(storyTitle(text(language), 'leaving').length).toBeGreaterThan(0);
+    }
+    const title = STORIES.leaving[4];
+    expect(stepText(text('es'), 'leaving', title, null)).toBe('Segunda parte: el viaje');
+    expect(stepText(text('en'), 'leaving', title, null)).toBe('Part two: the journey');
+    expect(stepText(text('es'), 'leaving', STORIES.leaving[2], null)).toBe('Hacía años que no veía el cielo.');
+  });
+});
+
 describe('la musica de la historia (T-049, MC-09)', () => {
   it('cada secuencia con musica propia existe', () => {
     for (const id of Object.keys(STORY_MUSIC)) expect(STORY_ORDER).toContain(id);
@@ -291,6 +360,14 @@ describe('la musica de la historia (T-049, MC-09)', () => {
     expect(storyMusicOf(['rebellion'])).toBe('heroic');
     expect(storyMusicOf(['creeperDown'])).toBe('heroic');
     expect(storyMusicOf(['pattyGreenhouse', 'morrisDown', 'opening'])).toBeNull();
+  });
+
+  it('la salida del refugio estrena la del viaje (T-057, MV-03): se prepara si toca verla al entrar al Invernadero', () => {
+    expect(storyMusicOf(['leaving'])).toBe('journey');
+    const defense = ['creeper', 'elkCloner', 'brain', 'morris'];
+    const seen = ['opening', 'rebellion', 'creeperDown', 'pattyGreenhouse', 'morrisDown'];
+    expect(storyMusicOf(storiesAt({ kind: 'greenhouse', defeated: defense, playing: 'michelangelo' }, seen))).toBe('journey');
+    expect(storyMusicOf(storiesAt({ kind: 'greenhouse', defeated: defense }, seen))).toBeNull();
   });
 
   it('lo que saldria al vencer a Creeper por primera vez dice que se prepare la heroica; ya visto, nada', () => {

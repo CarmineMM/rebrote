@@ -508,6 +508,22 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: rpg('doorClose_2'),
     alternatives: [rpg('doorClose_1'), rpg('doorClose_4')],
   },
+  // Cinematica de la salida del refugio (T-057). Las elegidas, por lo que dicen sus nombres; la ultima palabra es de Carmine, de oido.
+  cineClink: {
+    about: 'Cinemática de la salida (T-057): una maceta de barro (o la regadera) cae en la carretilla',
+    pick: impact('impactPlate_light_001'),
+    alternatives: [impact('impactPlate_light_003'), impact('impactGlass_light_000')],
+  },
+  cineDoorOpen: {
+    about: 'Cinemática de la salida (T-057): Boxer abre la puerta de madera del refugio y entra la luz',
+    pick: rpg('doorOpen_1'),
+    alternatives: [rpg('doorOpen_2'), rpg('creak1')],
+  },
+  cineStamp: {
+    about: 'Cinemática de la salida (T-057): el rótulo «Segunda parte: el viaje» se planta en la página',
+    pick: rpg('bookPlace1'),
+    alternatives: [rpg('bookPlace2'), impact('impactPunch_medium_000')],
+  },
   voiceBoxer: {
     about: 'Boxer habla en una viñeta (T-031): un pluc grave por cada pocas letras',
     pick: ui('pluck_001', { rate: 0.78, fadeOutMs: 40 }),

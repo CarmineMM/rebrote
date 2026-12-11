@@ -77,6 +77,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 - El nombre del jugador (T-033) es un dato: nunca se traduce y siempre va como argumento dentro de la frase (`story.lines`, `greenhouse.hello`, `name.saved`).
 - La IA de la historia es "ella" en español y "she" en inglés (T-031).
 - **El giro (T-043).** En el brote 4 Boxer anima y propone salir; Patty duda, pero poco, sin drama, y se va convenciendo. Su última frase es "Nos espera un largo viaje." / "We have a long journey ahead."
+- **El viaje (T-057).** Afuera hay esperanza, pero no hay que confiarse: en la salida del refugio Boxer y Patty se maravillan del cielo, y en su primer comentario Patty avisa ("No te confíes. Aquí fuera ya no hay muros que nos protejan." / "Stay sharp. Out here, there are no walls to protect us."). El rótulo del segundo acto es "Segunda parte: el viaje" / "Part two: the journey".
 - **Quién habla (T-032).** Las frases de los tours las dice Boxer: de tú, con prisa y algo de gracia, pero cortas e igual de claras. Lo que presenta un desbloqueo lo dice Boxer en el brote 1 y Patty desde el brote 2 (`unlock.presenters`: Patty siempre empieza por "¡He creado algo nuevo!"). Patty en el Invernadero (`greenhouse.patty`): frases cortas que puedan salir en cualquier momento, sin contar nada del juego.
 - **El aviso de beta (T-044)** dice que viene más, nunca cuándo: sin fechas ni promesas. Sus textos están en `beta` de `src/i18n/`; el asunto del correo de "Comentarios" va en el idioma del jugador y lleva la versión del juego.
 - Un texto en inglés puede ser más largo: hay que comprobar que cabe donde va (cartas de tamaño fijo, botones del menú, rótulos del tablero) en los dos idiomas.
@@ -116,7 +117,8 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 - [ ] El texto de cada plano está en `story.lines.<secuencia>.<plano>` en los dos idiomas, con la misma clave que el paso de `STORIES` y que el plano de su tabla (los tests lo comprueban), y la secuencia tiene su título en `story.titles`.
 - [ ] Cada texto cabe en la franja a 568 × 320 en cuatro líneas como mucho: dos o tres frases.
 - [ ] Los títulos de sus escenas, en `story.cinematic.scenes`, cortos: salen como el rótulo de un tebeo.
-- [ ] Lo que sale escrito dentro del dibujo (el mensaje de Creeper en la pantalla de 1971) es una cita y no se traduce.
+- [ ] Un rótulo (un plano que no dice nadie, T-057) va en `story.lines` como los demás planos y es corto, como el título de un tebeo. Si lleva «: », lo de antes sale pequeño encima y lo de después, grande: «Segunda parte: el viaje» / «Part two: the journey».
+- [ ] Lo que sale escrito dentro del dibujo (el mensaje de Creeper en la pantalla de 1971) es una cita y no se traduce. Lo que no es texto no pasa por `src/i18n/` (las zetas de la estatua dormida son un dibujo).
 
 ### Comentario nuevo (T-043)
 - [ ] Su frase está en `story.remarks.<brote>.<frase>` en los dos idiomas, con la misma clave que en `REMARKS` (el test lo comprueba).

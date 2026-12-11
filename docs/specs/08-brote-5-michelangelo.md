@@ -1,6 +1,6 @@
 # Brote 5: Michelangelo
 
-Diseño del quinto brote, el primero del segundo acto, acordado con Carmine el 9 dic 2026. Lo construyen T-053 a T-058: el brote en preparación (T-053), el escenario (T-054), la música (T-055) y el jefe con sus rondas (T-056, 0.18.0) ya están; faltan la cinemática (T-057) y la ruta (T-058). Lo que dice "decidido" lo decidió Carmine; los números son un punto de partida y se ajustan con `npm run sim`.
+Diseño del quinto brote, el primero del segundo acto, acordado con Carmine el 9 dic 2026. Lo construyen T-053 a T-058: el brote en preparación (T-053), el escenario (T-054), la música (T-055) y el jefe con sus rondas (T-056, 0.18.0) ya están, y la cinemática de la salida y el comentario de Patty (T-057, 0.18.1) también; falta la ruta (T-058). Lo que dice "decidido" lo decidió Carmine; los números son un punto de partida y se ajustan con `npm run sim`.
 
 ## Idea
 
@@ -90,7 +90,7 @@ Para comparar, el brote 4 va de 183 a 1132 y el 3, de 86 a 1230: el 5 tiene meno
 
 ## Historia
 
-- **Al empezar el brote, la cinemática de la salida del refugio** (T-057). Cinco planos: Patty carga la carretilla de macetas, Boxer abre la puerta del refugio, salen y ven el cielo, el camino por delante con una estatua dormida a lo lejos, y el rótulo "Segunda parte: el viaje".
+- **Al empezar el brote, la cinemática de la salida del refugio** (T-057, hecha). Cinco planos: Patty carga la carretilla de macetas, Boxer abre la puerta del refugio, salen y ven el cielo (y, de lejos, en la torre, los ojos de ella), el camino por delante con una estatua dormida a lo lejos, y el rótulo "Segunda parte: el viaje". Guion final en `04-historia.md`.
 - **Ronda 2, comentario de Patty, sin parar el juego:** "No te confíes. Aquí fuera ya no hay muros que nos protejan." Va en la ronda 2 porque en la 1 ya está la cinemática, y un comentario nunca coincide con una viñeta (regla de `REMARKS`).
 - **Lo que cuenta Boxer del Michelangelo real,** en la preparación de la ronda 4, cuando se prepara para despertar (`story.lore.michelangelo`, T-032): "¡Michelangelo va a despertar! En 1992 dormía todo el año en los disquetes… y despertaba cada 6 de marzo." (T-056).
 - **La ruta** marca la salida del refugio entre el brote 4 y el 5 (T-058).

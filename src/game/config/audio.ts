@@ -116,6 +116,10 @@ export type SfxId =
   | 'cinePrint'
   | 'cinePowerDown'
   | 'cineDoor'
+  // Cinematica de la salida del refugio (T-057): una maceta que cae en la carretilla, la puerta que se abre y el rotulo
+  | 'cineClink'
+  | 'cineDoorOpen'
+  | 'cineStamp'
   // Menus
   | 'button';
 
@@ -263,6 +267,9 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   cinePrint: ui(0.45),
   cinePowerDown: ui(0.6),
   cineDoor: ui(0.7),
+  cineClink: ui(0.45, 2, 120),
+  cineDoorOpen: ui(0.7),
+  cineStamp: ui(0.6),
   button: ui(0.45, 2, 40),
   purchase: ui(0.65, 1, 120),
   powerUpgrade: ui(0.6, 1, 120),
