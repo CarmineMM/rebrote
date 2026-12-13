@@ -31,42 +31,42 @@ Hoy (comprobado el 13 dic 2026, en 0.18.5):
 
 ## 3. Alcance
 
-**Incluye:** las reglas en `core` con test, generalizando `statue.ts` y `statueTopple.ts`; sus números en `balance`; el guion definitivo de las 9 rondas con el envío masivo; su aspecto (tres propuestas), su barra, su ficha y sus bocadillos; sus sonidos, con la corneta; lo que cuenta Boxer de la de verdad y los comentarios del brote; el catálogo; el bot y la simulación; el brote abierto en la ruta; `mecanicas/jefes.md`, `03-ruta-de-brotes.md` y `09-brote-6-melissa.md` al día.
+**Incluye:** las reglas en `core` con test, generalizando `statue.ts` y `statueTopple.ts`; sus números en `balance`; el guion definitivo de las 8 rondas con el envío masivo; su aspecto (tres propuestas), su barra, su ficha y sus bocadillos; sus sonidos, con la corneta; lo que cuenta Boxer de la de verdad y los comentarios del brote; el catálogo; el bot y la simulación; el brote abierto en la ruta; `mecanicas/jefes.md`, `03-ruta-de-brotes.md` y `09-brote-6-melissa.md` al día.
 
 **No incluye:** la ballesta (T-064), Ada (T-062), viñetas al vencerla (si después del brote 6 sigue la beta, sale el aviso de beta como siempre).
 
 ## 4. Decisiones pendientes
 
-Cerrado por Carmine el 13 dic 2026: parecida a Michelangelo pero con escudo; aparece de una vez en el tablero y se acerca por sitios al azar; vaciarle la vida acaba la ronda; cada ronda empieza con un envío al 50 % por los cinco carriles, de lo más básico a los tanques de nivel 10 en la final; la corneta dura un segundo y medio. El mismo día cerró ML-01 a ML-14 con la recomendación y pidió 9 rondas (ML-15), lo que obliga a ajustar ML-03 y ML-09. Queda abierta ML-16, que sale de las 9 rondas.
+Cerrado por Carmine el 13 dic 2026: parecida a Michelangelo pero con escudo; aparece de una vez en el tablero y se acerca por sitios al azar; vaciarle la vida acaba la ronda; cada ronda empieza con un envío al 50 % por los cinco carriles, de lo más básico a los tanques de nivel 10 en la final; la corneta dura un segundo y medio. El mismo día cerró ML-01 a ML-14 con la recomendación, pidió 8 rondas (ML-15), lo que obliga a ajustar ML-03 y ML-09, y aceptó la recomendación de ML-16.
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | ML-01 | Aspecto | **Cerrada (13 dic 2026):** tres propuestas en `/proposals/jefes.html` (a, abeja cartera con saca y el escudo como un sobre gigante con lacre; b, escudo de panal; c, escudo-buzón), las tres con corneta de posta y sin logotipos de correos reales ni de programas. La a) va en el juego hasta que Carmine elija al verlas | Cerrada | **Carmine (13 dic 2026)** |
 | ML-02 | ¿Dónde aparece? | **Cerrada (13 dic 2026):** en la columna más alejada (la 9 contando desde la salida) y en un carril al azar, al empezar el ataque de la ronda 1 | Cerrada | **Carmine (13 dic 2026)** |
-| ML-03 | ¿Cómo se acerca? | **Cerrada (13 dic 2026), ajustada a las 9 rondas:** en cada cambio de ronda vuela a cualquier otro carril, al azar, y una columna más cerca de la salida cada dos rondas (en las rondas 3, 5, 7 y 9). Así empieza la ronda 9 en la columna 5, con cuatro libres. Avanzando una columna por ronda, con 9 rondas llegaría a la salida | Cerrada | **Carmine (13 dic 2026)** |
+| ML-03 | ¿Cómo se acerca? | **Cerrada (13 dic 2026), ajustada a las 8 rondas:** en cada cambio de ronda vuela a cualquier otro carril, al azar, y una columna más cerca de la salida en las rondas pares (2, 4, 6 y 8). Así empieza la ronda 8 en la columna 5, con cuatro libres. Avanzando una columna por ronda, con 8 rondas dejaría solo dos libres | Cerrada | **Carmine (13 dic 2026)** |
 | ML-04 | ¿Aplasta al posarse? | **Cerrada (13 dic 2026):** se posa en una casilla libre de la columna, al azar; si la columna está llena, aplasta lo de la casilla elegida | Cerrada | **Carmine (13 dic 2026)** |
 | ML-05 | Su escudo antes de la pelea | **Cerrada (13 dic 2026):** 5000 de vida (5500 con la fuerza de todos). Al vaciarse vuelve lleno y crece con las piezas que disparan (cuánto, ML-16). Vaciarlo en el ataque de una ronda que no es la final la tumba (T-061: caen las tropas con su moneda y lo que faltaba se paga con un 30 % más); en la final y en la preparación, suelta 25. PROVISIONAL | Cerrada | **Carmine (13 dic 2026)** |
 | ML-06 | ¿Tapa su carril? | **Cerrada (13 dic 2026):** sí: las balas chocan con el escudo; el virote lo atraviesa (T-064) | Cerrada | **Carmine (13 dic 2026)** |
 | ML-07 | ¿La detectan las minas? | **Cerrada (13 dic 2026):** no mientras está tras el escudo (como la estatua, MI-13); en la pelea, sí | Cerrada | **Carmine (13 dic 2026)** |
 | ML-08 | El envío masivo: cuándo y por dónde | **Cerrada (13 dic 2026):** al empezar cada ataque, tras posarse, toca la corneta 1,5 s y, al acabar, sale una tropa por cada carril por los agujeros de la derecha, al 50 % de su velocidad. En el guion es un grupo más (`lanes: ALL`, `haste: 0.5`, nivel fijo y un grito nuevo) | Cerrada | **Carmine (13 dic 2026)** |
-| ML-09 | ¿Qué tropas manda y de qué nivel? | **Cerrada (13 dic 2026), ajustada a las 9 rondas:** rondas 1 y 2, Copycat de nivel 6; 3 y 4, Copycat de nivel 7; 5 y 6, Copycat escupidor de nivel 8; 7 y 8, Copycat escupidor de nivel 9; 9, Copycat acorazado de nivel 10 | Cerrada | **Carmine (13 dic 2026)** |
+| ML-09 | ¿Qué tropas manda y de qué nivel? | **Cerrada (13 dic 2026), ajustada a las 8 rondas:** rondas 1 y 2, Copycat de nivel 6; 3 y 4, Copycat de nivel 7; 5 y 6, Copycat escupidor de nivel 8; 7, Copycat escupidor de nivel 9; 8, Copycat acorazado de nivel 10 | Cerrada | **Carmine (13 dic 2026)** |
 | ML-10 | La pelea final | **Cerrada (13 dic 2026): b), a saltos.** Tras su escolta suelta el escudo y cada 12 s vuela una columna más cerca, a otro carril al azar y a una casilla libre, con su sombra marcada 2 s antes; entre saltos se le dispara; si salta desde la columna de la salida, se pierde. Vida de partida: 8000 (8800 con la fuerza), unos 60 s para tumbarla. Se descartaron el vuelo recto y el escudo delante | Cerrada | **Carmine (13 dic 2026)** |
 | ML-11 | Escolta de la ronda final | **Cerrada (13 dic 2026):** dos Minstrel de nivel 10 justo antes de despegar, y refuerzos mientras vive | Cerrada | **Carmine (13 dic 2026)** |
 | ML-12 | Sus frases | **Cerrada (13 dic 2026):** al posarse, "Aquí tienes el documento que pediste. ¡No se lo enseñes a nadie!"; al mandar, "¡Correo para todos!"; al tumbarla, "¿Rebotado? Lo reenvío en la siguiente."; al despegar, "¡Entrega urgente!" | Cerrada | **Carmine (13 dic 2026)** |
 | ML-13 | La corneta y los demás sonidos | **Cerrada (13 dic 2026) en el método:** la corneta (1,5 s) con tres alternativas (metal sintetizado, chiptune de cuatro notas y una grabación CC0 anotada en el manifiesto y en `LICENCIAS.md`), más posarse, el escudo que se vacía, despegar y su voz. Carmine elige de oído en `/tests/sonidos.html`. Ninguna imita el aviso de correo de un programa conocido | Cerrada | **Carmine (13 dic 2026)** |
-| ML-14 | Comentarios y lo que cuenta Boxer | **Cerrada (13 dic 2026):** ronda 2, Ada: "Las balas chocan con su escudo. Mis virotes, no."; ronda 3, Patty: "Me gusta tenerla cerca. Aunque sea un poco mandona."; ronda 8, Boxer (`story.lore.melissa`): "¡Ojo, que viene Melissa! En 1999 llegaba en un correo y, al abrirlo, se reenviaba sola a cincuenta contactos." | Cerrada | **Carmine (13 dic 2026)** |
-| ML-15 | ¿Cuántas rondas? | **Cerrada (13 dic 2026):** 9. Se prepara en la 8 (Boxer cuenta quién fue) y pelea en la 9 | Cerrada | **Carmine (13 dic 2026)** |
-| ML-16 | ¿Cuánto puede crecer el escudo? | a) Crece sobre su vida de partida, no sobre la que tenía (5500 más un 8 % de 5500 por pieza), y nunca pasa de 3 veces la de partida (16.500); b) como la estatua: un 8 % por pieza sobre lo que ya tenía, sin tope | a): con 9 rondas se puede tumbar hasta 8 veces, y con la regla de la estatua diez piezas lo multiplicarían por 1,8 en cada vaciado, más de cien veces al final. El tope no cambia nada en el brote 5 | Carmine |
+| ML-14 | Comentarios y lo que cuenta Boxer | **Cerrada (13 dic 2026):** ronda 2, Ada: "Las balas chocan con su escudo. Mis virotes, no."; ronda 3, Patty: "Me gusta tenerla cerca. Aunque sea un poco mandona."; ronda 7, Boxer (`story.lore.melissa`): "¡Ojo, que viene Melissa! En 1999 llegaba en un correo y, al abrirlo, se reenviaba sola a cincuenta contactos." | Cerrada | **Carmine (13 dic 2026)** |
+| ML-15 | ¿Cuántas rondas? | **Cerrada (13 dic 2026):** 8 (primero 9; Carmine lo bajó el mismo día). Se prepara en la 7 (Boxer cuenta quién fue) y pelea en la 8 | Cerrada | **Carmine (13 dic 2026)** |
+| ML-16 | ¿Cuánto puede crecer el escudo? | **Cerrada (13 dic 2026):** a) crece sobre su vida de partida, no sobre la que tenía (5500 más un 8 % de 5500 por pieza), y nunca pasa de 3 veces la de partida (16.500). Con la regla de la estatua, tumbándola 7 veces con diez piezas, crecería más de sesenta veces. La estatua de Michelangelo no cambia | Cerrada | **Carmine (13 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
-### Tras el escudo (rondas 1 a 8)
+### Tras el escudo (rondas 1 a 7)
 
 - [ ] Aparece al empezar el ataque de la ronda 1 donde diga ML-02, con su casilla marcada ya en la preparación (su sombra en el suelo).
-- [ ] En cada cambio de ronda se marca la casilla siguiente (ML-03, ML-04) y, al empezar el ataque, vuela ahí: otro carril cada ronda y una columna más cerca en las rondas 3, 5, 7 y 9. Nunca repite carril.
+- [ ] En cada cambio de ronda se marca la casilla siguiente (ML-03, ML-04) y, al empezar el ataque, vuela ahí: otro carril cada ronda y una columna más cerca en las rondas pares (2, 4, 6 y 8). Nunca repite carril.
 - [ ] Al posarse sigue ML-04: casilla libre si la hay; si no, aplasta lo de la elegida, sin devolver nada.
 - [ ] Su escudo (ML-05) lo bajan las balas, los virotes, la quemadura, la granada y las explosiones de mina; al vaciarse vuelve lleno con su crecimiento (ML-16).
-- [ ] Vaciarlo en el ataque de las rondas 1 a 8 acaba la ronda con el premio de T-061 ("¡Premio por rapidez!"); en la preparación y en la ronda 9, suelta 25.
+- [ ] Vaciarlo en el ataque de las rondas 1 a 7 acaba la ronda con el premio de T-061 ("¡Premio por rapidez!"); en la preparación y en la ronda 8, suelta 25.
 - [ ] Tapa su carril (ML-06): las balas chocan; el virote de la ballesta da al escudo y sigue a los de detrás.
 - [ ] Ocupa su casilla: no se siembra, no se monta ni se recoloca ahí. Las tropas pasan sin pararse. Las minas no la detectan (ML-07).
 - [ ] No cuenta para acabar la ronda.
@@ -80,7 +80,7 @@ Cerrado por Carmine el 13 dic 2026: parecida a Michelangelo pero con escudo; apa
 
 ### La pelea final (ML-10: a saltos)
 
-- [ ] En la ronda 9, tras su escolta (ML-11), deja el escudo y pelea a saltos (ML-10), con su vida, su barra y su ficha de pelea.
+- [ ] En la ronda 8, tras su escolta (ML-11), deja el escudo y pelea a saltos (ML-10), con su vida, su barra y su ficha de pelea.
 - [ ] Cada salto marca su casilla 2 s antes; en el aire no le dan las balas ni las minas; si salta desde la columna de la salida, se pierde la partida.
 - [ ] Al vencerla caen todos con ella y se gana el brote.
 
@@ -111,17 +111,17 @@ Cerrado por Carmine el 13 dic 2026: parecida a Michelangelo pero con escudo; apa
 - **Partida que empieza más tarde (desarrollo):** aparece donde le tocaría tras sus vuelos, como la estatua.
 - **Envío masivo con el tablero lleno (`CROWD`, 60):** lo que no cabe espera fuera, como siempre, y sale despacio igual.
 - **El azar injusto:** que se pose delante de la mejor defensa o que, en la pelea, salte dos veces a carriles sin nada. Lo compensan la sombra marcada, que nunca repite carril, recolocar y la ballesta. Si en la simulación más de 1 de cada 10 derrotas es por eso, se revisa (por ejemplo, saltar solo a carriles con algo sembrado).
-- **La ronda 9 puede ser demasiado:** cinco acorazados de nivel 10 (2329 de vida y 291 de mordisco cada uno; los cinco, casi la vida de Michelangelo despierto) que tardan unos dos minutos en cruzar, más la escolta y la pelea. Si la simulación lo dice, el envío de la 9 baja a 3 carriles o al nivel 9 (se le pregunta a Carmine).
-- **La corneta cansa:** suena una vez por ronda, nueve por brote. Si cansa, se baja de volumen o se acorta.
-- **El escudo que crece sin freno:** ver ML-16. Un test comprueba que, tumbándola en las 8 primeras rondas con el tablero lleno, no pasa del tope.
+- **La ronda 8 puede ser demasiado:** cinco acorazados de nivel 10 (2329 de vida y 291 de mordisco cada uno; los cinco, casi la vida de Michelangelo despierto) que tardan unos dos minutos en cruzar, más la escolta y la pelea. Si la simulación lo dice, el envío de la 8 baja a 3 carriles o al nivel 9 (se le pregunta a Carmine).
+- **La corneta cansa:** suena una vez por ronda, ocho por brote. Si cansa, se baja de volumen o se acorta.
+- **El escudo que crece sin freno:** ver ML-16. Un test comprueba que, tumbándola en las 7 primeras rondas con el tablero lleno, no pasa del tope.
 - **A ×2:** las tropas salen a los 0,75 s reales; la corneta sigue sonando entera por encima. Aceptado.
 
 ## 7. Objetivo final con ejemplos
 
 - **Ronda 1:** al empezar el ataque, Melissa aparece en la columna 9, carril 3. Toca la corneta 1,5 s y salen 5 Copycat de nivel 6, uno por carril, despacio. El jugador le vacía el escudo a los 40 s con dos ballestas detrás de un muro: la ronda se acaba, caen las tropas y sale «¡Premio por rapidez!» con lo que faltaba más un 30 %.
-- **Ronda 2:** su sombra aparece en la columna 9, carril 0, en la preparación; al empezar el ataque vuela ahí (no aplasta: la casilla estaba libre).
-- **Ronda 3:** su sombra, en la columna 8 y en otro carril.
-- **Ronda 9:** salen 5 Copycat acorazados de nivel 10 al 50 %; a los ~50 s, dos Minstrel de nivel 10 y Melissa despega.
+- **Ronda 2:** su sombra aparece en la columna 8, carril 0, en la preparación; al empezar el ataque vuela ahí (no aplasta: la casilla estaba libre).
+- **Ronda 3:** su sombra, otra vez en la columna 8 y en otro carril.
+- **Ronda 8:** salen 5 Copycat acorazados de nivel 10 al 50 %; a los ~50 s, dos Minstrel de nivel 10 y Melissa despega.
 - **Error a evitar:** que la corneta suene después de que salgan las tropas, o que el envío salga por un solo carril.
 
 ## 8. Cómo probarlo (QA)
@@ -129,6 +129,6 @@ Cerrado por Carmine el 13 dic 2026: parecida a Michelangelo pero con escudo; apa
 1. Jugar el brote 6 en desarrollo (`?brote=6`): ver aparecer a Melissa, la corneta y el envío en la ronda 1.
 2. Vaciarle el escudo en la ronda 1 o 2: la ronda se acaba con el premio.
 3. Mirar la sombra en cada preparación y comprobar que nunca repite carril y que se posa en casillas libres.
-4. Llegar a la ronda 9 y ganar (o perder) la pelea final.
+4. Llegar a la ronda 8 y ganar (o perder) la pelea final.
 5. Repetir a ×2: la corneta suena entera.
 6. Abrir `/catalog/jefes.html`, `/proposals/jefes.html` y `/tests/sonidos.html`.

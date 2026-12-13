@@ -1,6 +1,6 @@
 # Brote 6: Melissa
 
-Diseño propuesto el 13 dic 2026, a partir de lo que pidió Carmine ese día: una inventora adolescente que aparece al caer Michelangelo y trae la ballesta, y un jefe parecido a Michelangelo pero con escudo, que se acerca por sitios al azar y abre cada ronda con un envío masivo de tropas. Lo construyen T-062 a T-065. El mismo día Carmine cerró el resto: se llama Ada, el brote tiene 9 rondas, empieza con 1200 monedas (y desde aquí ningún brote empieza con menos) y todo lo demás va con la recomendación. Lo que queda abierto es ML-16 (cuánto puede crecer el escudo) y elegir los dibujos y los sonidos en sus galerías. Los números son un punto de partida y se ajustan con `npm run sim`.
+Diseño propuesto el 13 dic 2026, a partir de lo que pidió Carmine ese día: una inventora adolescente que aparece al caer Michelangelo y trae la ballesta, y un jefe parecido a Michelangelo pero con escudo, que se acerca por sitios al azar y abre cada ronda con un envío masivo de tropas. Lo construyen T-062 a T-065. El mismo día Carmine cerró el resto: se llama Ada, el brote tiene 8 rondas, empieza con 1200 monedas (y desde aquí ningún brote empieza con menos) y todo lo demás va con la recomendación. Solo falta elegir los dibujos y los sonidos en sus galerías. Los números son un punto de partida y se ajustan con `npm run sim`.
 
 ## Idea
 
@@ -129,11 +129,11 @@ Decidido por Carmine el 13 dic 2026:
 ### Antes de la pelea: el escudo (decidido el 13 dic 2026, ML-02 a ML-07 y ML-15)
 
 - **Aparece** al empezar el ataque de la ronda 1 en la columna más alejada de la salida (la 9 contando desde la salida) y en un carril al azar, como Michelangelo desde T-061.
-- **Escondida tras su escudo:** su barra es la del escudo, 5000 de vida (5500 con la fuerza de todos; la estatua tiene 4000). Lo bajan las balas, los virotes, la quemadura, la granada y las minas. Al vaciarse vuelve lleno y crece con las piezas que disparan en el tablero, como la estatua. Con 9 rondas, el crecimiento de la estatua (un 8 % por pieza sobre lo que ya tenía) se dispara: cuánto puede crecer está abierto (ML-16).
+- **Escondida tras su escudo:** su barra es la del escudo, 5000 de vida (5500 con la fuerza de todos; la estatua tiene 4000). Lo bajan las balas, los virotes, la quemadura, la granada y las minas. Al vaciarse vuelve lleno y crece un 8 % por cada pieza que dispara en el tablero, pero sobre su vida de partida y nunca más del triple (16.500; ML-16). La estatua crece sobre lo que ya tenía; con tantas rondas, el escudo se dispararía.
 - **Vaciarlo acaba la ronda** en las rondas de antes de la final, con la regla de T-061 tal cual: caen las tropas del tablero con su moneda, y lo que faltaba por salir se paga con un 30 % más. En la ronda final, hasta que despega, suelta 25 monedas.
 - **Tapa su carril:** las balas chocan con el escudo, como con la estatua. El virote de la ballesta lo atraviesa.
 - **Ocupa su casilla:** no se siembra ni se recoloca ahí. Las tropas pasan sin pararse. Las minas no la detectan.
-- **En cada cambio de ronda vuela a otro sitio:** a **cualquier otro carril**, al azar (Michelangelo solo va al de al lado), y **una columna más cerca de la salida cada dos rondas** (ML-03, ajustada a las 9 rondas: avanzando una por ronda llegaría a la salida). La casilla se marca durante la preparación: su sombra en el suelo.
+- **En cada cambio de ronda vuela a otro sitio:** a **cualquier otro carril**, al azar (Michelangelo solo va al de al lado), y **una columna más cerca de la salida en las rondas pares** (ML-03, ajustada a las 8 rondas: avanzando una por ronda llegaría casi a la salida). La casilla se marca durante la preparación: su sombra en el suelo.
 - **Se posa solo en casillas libres** (ML-04): de las casillas vacías de la columna, una al azar. Si la columna está llena, aplasta lo de la casilla elegida, como Michelangelo. Así no es otra estatua que aplasta: su amenaza es el envío y el escudo.
 - **Al posarse dice:** "Aquí tienes el documento que pediste. ¡No se lo enseñes a nadie!" (ML-12).
 
@@ -149,16 +149,16 @@ Decidido por Carmine el 13 dic 2026:
 | 1 y 2 | Copycat | 6 | 275 | 1375 |
 | 3 y 4 | Copycat | 7 | 326 | 1630 |
 | 5 y 6 | Copycat escupidor | 8 | 542 | 2710 |
-| 7 y 8 | Copycat escupidor | 9 | 642 | 3210 |
-| 9 | Copycat acorazado | 10 (decidido) | 2329 | 11.645 |
+| 7 | Copycat escupidor | 9 | 642 | 3210 |
+| 8 | Copycat acorazado | 10 (decidido) | 2329 | 11.645 |
 
-Ojo con la ronda 9: los cinco acorazados de nivel 10 suman casi la vida de Michelangelo despierto (11.880), muerden 291 (una disparadora de nivel 5 tiene 375) y, al 50 %, tardan unos dos minutos en cruzar. Estarán en el césped toda la pelea final. Es lo que pidió Carmine y puede funcionar, pero hay que medirlo.
+Ojo con la ronda 8: los cinco acorazados de nivel 10 suman casi la vida de Michelangelo despierto (11.880), muerden 291 (una disparadora de nivel 5 tiene 375) y, al 50 %, tardan unos dos minutos en cruzar. Estarán en el césped toda la pelea final. Es lo que pidió Carmine y puede funcionar, pero hay que medirlo.
 
 ### La pelea final (decidido el 13 dic 2026: b, ML-10)
 
 Las tres opciones que se valoraron:
 
-- **a) Vuelo recto:** al final de la ronda 9, tras su escolta, suelta el escudo y vuela despacio y recto hacia la salida, picando al paso lo que toca, como Michelangelo despierto. Lo más barato: casi todo existe.
+- **a) Vuelo recto:** al final de la ronda 8, tras su escolta, suelta el escudo y vuela despacio y recto hacia la salida, picando al paso lo que toca, como Michelangelo despierto. Lo más barato: casi todo existe.
 - **b) A saltos por sitios al azar (la elegida):** suelta el escudo y sigue haciendo lo suyo, pero deprisa: cada 12 s vuela una columna más cerca de la salida, a otro carril al azar, a una casilla libre, con su sombra marcada 2 s antes. Entre salto y salto se le dispara. Si salta desde la columna de la salida, se va y se pierde la partida. Vida de partida: 8000 (8800 con la fuerza), unos 60 s para tumbarla. Es la idea de Carmine ("se va acercando por sitios al azar") convertida en la pelea, y premia la defensa repartida y la ballesta.
 - **c) Con el escudo delante:** como a), pero con el escudo como primera barra, que no vuelve.
 
@@ -172,7 +172,7 @@ Las tres opciones que se valoraron:
 
 | | Michelangelo | Melissa |
 |---|---|---|
-| Entre rondas | Al carril de al lado, una columna cada ronda | A cualquier carril, una columna cada dos rondas |
+| Entre rondas | Al carril de al lado, una columna cada ronda | A cualquier carril, una columna en las rondas pares |
 | Al caer | Aplasta lo que haya | Busca una casilla libre |
 | Su amenaza | Lo que aplasta | El envío masivo y el carril tapado |
 | La pelea | Camina recto mordiendo | A saltos por el tablero |
@@ -180,19 +180,18 @@ Las tres opciones que se valoraron:
 
 ## Rondas (decidido el 13 dic 2026, T-063 y T-065)
 
-9 rondas (Carmine). Columna de Melissa contando desde la salida: aparece en la 9, avanza una cada dos rondas y empieza la ronda 9 en la columna 5, con las cuatro primeras libres (regla de T-061: al menos tres). Cambia de carril en cada ronda.
+8 rondas (Carmine; primero pidió 9 y luego bajó a 8). Columna de Melissa contando desde la salida: aparece en la 9, avanza una en las rondas pares y empieza la ronda 8 en la columna 5, con las cuatro primeras libres (regla de T-061: al menos tres). Cambia de carril en cada ronda.
 
 | Ronda | Melissa | Envío masivo | Lo demás | Niveles (B6-04) |
 |---|---|---|---|---|
 | 1 | Aparece en la 9 | 5 Copycat, nivel 6 | Copycat, pocos a la vez; la ballesta y su tour | Del 4 al 7 |
-| 2 | Otro carril, en la 9 | 5 Copycat, nivel 6 | Copycat más seguidos | Del 4 al 7 |
-| 3 | Vuela a la 8 | 5 Copycat, nivel 7 | Llega el Minstrel | Del 4 al 8 |
-| 4 | Otro carril, en la 8 | 5 Copycat, nivel 7 | Copycat escupidor y Minstrel | Del 4 al 8 |
-| 5 | Vuela a la 7 | 5 Copycat escupidor, nivel 8 | Llega el Skipper | Del 5 al 9 |
-| 6 | Otro carril, en la 7 | 5 Copycat escupidor, nivel 8 | Llega el Copycat acorazado | Del 5 al 9 |
-| 7 | Vuela a la 6 | 5 Copycat escupidor, nivel 9 | Todo mezclado | Del 5 al 9 |
-| 8 | Otro carril, en la 6 | 5 Copycat escupidor, nivel 9 | Todo mezclado; Boxer cuenta quién fue la de verdad | Del 5 al 9 |
-| 9 | Vuela a la 5 | 5 Copycat acorazado, nivel 10 | Escolta de nivel 10 y la pelea a saltos (ML-10) | Del 5 al 9 |
+| 2 | Vuela a la 8 | 5 Copycat, nivel 6 | Copycat más seguidos; llega el Minstrel | Del 4 al 7 |
+| 3 | Otro carril, en la 8 | 5 Copycat, nivel 7 | Copycat escupidor y Minstrel | Del 4 al 8 |
+| 4 | Vuela a la 7 | 5 Copycat, nivel 7 | Llega el Skipper | Del 4 al 8 |
+| 5 | Otro carril, en la 7 | 5 Copycat escupidor, nivel 8 | Llega el Copycat acorazado | Del 5 al 9 |
+| 6 | Vuela a la 6 | 5 Copycat escupidor, nivel 8 | Todo mezclado | Del 5 al 9 |
+| 7 | Otro carril, en la 6 | 5 Copycat escupidor, nivel 9 | Todo mezclado; Boxer cuenta quién fue la de verdad | Del 5 al 9 |
+| 8 | Vuela a la 5 | 5 Copycat acorazado, nivel 10 | Escolta de nivel 10 y la pelea a saltos (ML-10) | Del 5 al 9 |
 
 ## Historia del brote (decidido el 13 dic 2026 con la recomendación)
 
@@ -200,7 +199,7 @@ Las tres opciones que se valoraron:
 - **Ronda 1 del brote 6:** el aviso de la ballesta lo presenta Ada: "¡Mi ballesta! El virote atraviesa: al primero le da entero y a los de detrás, un poco." Boxer enseña a montarla en el tour.
 - **Ronda 2, comentario de Ada:** "Las balas chocan con su escudo. Mis virotes, no." Es una pista de juego, no solo historia.
 - **Ronda 3, comentario de Patty:** "Me gusta tenerla cerca. Aunque sea un poco mandona."
-- **Ronda 8:** Boxer cuenta quién fue Melissa (`story.lore.melissa`), como con todos los jefes.
+- **Ronda 7:** Boxer cuenta quién fue Melissa (`story.lore.melissa`), como con todos los jefes.
 - **Al vencer a Melissa:** sin viñetas de momento; después, el aviso de beta si sigue siendo el último brote.
 
 ## Dificultad
@@ -212,10 +211,10 @@ Las tres opciones que se valoraron:
 ## Riesgos de diseño
 
 - **Que Melissa parezca Michelangelo con otro dibujo.** Dos jefes seguidos que duermen en el tablero y se acercan ronda a ronda. Lo que la separa es el envío, el carril al azar, posarse sin aplastar y la pelea a saltos (ML-04 y ML-10, cerradas así).
-- **El escudo puede crecer sin freno.** En 9 rondas se puede tumbar hasta 8 veces, y con el crecimiento de la estatua (compuesto, un 8 % por pieza) diez piezas lo multiplicarían por 1,8 en cada vaciado: más de cien veces al final. Por eso ML-16 propone que crezca sobre la vida de partida y con tope.
+- **El escudo podía crecer sin freno.** En 8 rondas se puede tumbar hasta 7 veces, y con el crecimiento de la estatua (compuesto, un 8 % por pieza) diez piezas lo multiplicarían por 1,8 en cada vaciado: más de sesenta veces al final. Por eso crece sobre su vida de partida y con tope (ML-16, cerrada).
 - **El azar puede ser injusto.** Que se pose delante de la mejor defensa o que, en la pelea, salte dos veces al carril sin nada. Lo compensan la sombra marcada antes, que nunca repite carril, recolocar y la ballesta. Se mira en la simulación cuántas partidas se pierden por mala suerte.
-- **La ronda 9 puede ser demasiado.** Cinco acorazados de nivel 10, lentos, más la escolta y la pelea. Si la simulación lo dice, el envío de la 9 puede ser de 3 carriles en vez de 5, o de nivel 9.
-- **Un brote largo.** 9 rondas, como el de Morris. Con 1200 monedas al empezar y el premio por tumbarla, debería ir más deprisa que el brote 5; se mira en la simulación.
+- **La ronda 8 puede ser demasiado.** Cinco acorazados de nivel 10, lentos, más la escolta y la pelea. Si la simulación lo dice, el envío de la 8 puede ser de 3 carriles en vez de 5, o de nivel 9.
+- **Un brote largo.** 8 rondas, una menos que el de Morris. Con 1200 monedas al empezar y el premio por tumbarla, debería ir más deprisa que el brote 5; se mira en la simulación.
 - **Tropas repetidas por tercera vez.** Copycat ya salió en los brotes 2, 4 y 5. Lo nuevo del brote está en el envío y en la ballesta; las tropas nuevas llegan hacia el brote 10.
 - **Nivel de las plantas.** Las tropas ya llegan al 9 y al 10 y las plantas siguen topadas en 5. La ballesta tampoco sube. Cada brote abre más esa distancia (B6-05).
 - **Una quinta carta.** La bandeja pasa de 4 cartas a 5. En el móvil pequeño (568 × 320) hay que comprobar que cabe sin tapar el césped (T-064).
@@ -223,4 +222,4 @@ Las tres opciones que se valoraron:
 
 ## Decisiones
 
-Están en sus tasks. Cerradas por Carmine el 13 dic 2026: IN-01 a IN-06 (T-062), B6-01 a B6-05 (T-063), BA-01 a BA-10 (T-064) y ML-01 a ML-15 (T-065). Abierta: ML-16 (cuánto puede crecer el escudo). Lo de la historia que queda abierto, en `04-historia.md` (H-18).
+Están en sus tasks. Cerradas por Carmine el 13 dic 2026: IN-01 a IN-06 (T-062), B6-01 a B6-06 (T-063), BA-01 a BA-10 (T-064) y ML-01 a ML-16 (T-065). Lo de la historia que queda abierto, en `04-historia.md` (H-18).

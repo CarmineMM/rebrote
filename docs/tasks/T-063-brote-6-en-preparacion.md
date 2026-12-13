@@ -28,22 +28,22 @@ Hoy (comprobado el 13 dic 2026, en 0.18.5):
 
 ## 3. Alcance
 
-**Incluye:** el brote `melissa` en `OUTBREAKS` sin jefe, con guion provisional de 9 rondas, saldo inicial de 1200 (y el mínimo desde el brote 6), `recruits: true` y quien presenta; propuestas de tinte en la galería y el elegido en `VARIANT_TINTS`; las tablas de nivel que decida Carmine; los avisos de sus rondas y su nombre de jefe por llegar en `src/i18n/`; tests y catálogo.
+**Incluye:** el brote `melissa` en `OUTBREAKS` sin jefe, con guion provisional de 8 rondas, saldo inicial de 1200 (y el mínimo desde el brote 6), `recruits: true` y quien presenta; propuestas de tinte en la galería y el elegido en `VARIANT_TINTS`; las tablas de nivel que decida Carmine; los avisos de sus rondas y su nombre de jefe por llegar en `src/i18n/`; tests y catálogo.
 
 **No incluye:** la ballesta (T-064), el jefe, el envío masivo y el guion definitivo (T-065), Ada (T-062).
 
 ## 4. Decisiones pendientes
 
-Cerradas por Carmine el 13 dic 2026: 9 rondas, 1200 monedas al empezar y el resto con la recomendación.
+Cerradas por Carmine el 13 dic 2026: 8 rondas, 1200 monedas al empezar y el resto con la recomendación.
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | B6-01 | ¿Qué tropas vuelven? | **Cerrada (13 dic 2026):** la familia del correo: Copycat (los tres), Minstrel y Skipper, sin los Lurker ni los gusanos | Cerrada | **Carmine (13 dic 2026)** |
 | B6-02 | ¿Qué tinte? | **Cerrada (13 dic 2026):** A, Miel (ámbar con rayas oscuras). Se hacen las tres propuestas en `/proposals/variantes.html` (botón "Brote 6"; B, Papel de sobre; C, Tinta) para comprobar que se lee bien | Cerrada | **Carmine (13 dic 2026)** |
 | B6-03 | ¿Saldo inicial? | **Cerrada (13 dic 2026):** 1200, el doble que los brotes 4 y 5 (el mismo salto que se dio en el brote 4), sin explicarlo en la historia. Desde el brote 6, ningún brote empieza con menos | Cerrada | **Carmine (13 dic 2026)** |
-| B6-04 | Nivel de las tropas (regla 14) | **Cerrada (13 dic 2026), ajustada a las 9 rondas:** rondas 1 y 2, del 4 al 7; rondas 3 y 4, del 4 al 8; rondas 5 a 9, del 5 al 9 (`high`); el envío masivo, 6, 6, 7, 7, 8, 8, 9, 9 y 10 (el 10 de la final, decidido); la escolta, 10 | Cerrada | **Carmine (13 dic 2026)** |
+| B6-04 | Nivel de las tropas (regla 14) | **Cerrada (13 dic 2026), ajustada a las 8 rondas:** rondas 1 y 2, del 4 al 7; rondas 3 y 4, del 4 al 8; rondas 5 a 8, del 5 al 9 (`high`); el envío masivo, 6, 6, 7, 7, 8, 8, 9 y 10 (el 10 de la final, decidido); la escolta, 10 | Cerrada | **Carmine (13 dic 2026)** |
 | B6-05 | ¿Sube el tope de nivel de las plantas? | **Cerrada (13 dic 2026):** sigue en 5 en esta task; se decide con la simulación de T-065 | Cerrada | **Carmine (13 dic 2026)** |
-| B6-06 | ¿Cuántas rondas? | **Cerrada (13 dic 2026):** 9 | Cerrada | **Carmine (13 dic 2026)** |
+| B6-06 | ¿Cuántas rondas? | **Cerrada (13 dic 2026):** 8 (primero 9; Carmine lo bajó el mismo día) | Cerrada | **Carmine (13 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
@@ -53,7 +53,7 @@ Cerradas por Carmine el 13 dic 2026: 9 rondas, 1200 monedas al empezar y el rest
 - [ ] Se juega afuera: el escenario y la música de ronda del viaje.
 - [ ] Empieza con 1200 monedas (B6-03) y con todo lo desbloqueado en los brotes 1 a 5.
 - [ ] Un test vigila que ningún brote desde el 6 empieza con menos de 1200 (el número, en `balance`, no repetido a mano).
-- [ ] Guion PROVISIONAL de 9 rondas (B6-06) con las tropas de B6-01 y las tablas de B6-04 (las tablas nuevas, en `ENEMY_LEVELS.tables`, nunca a mano en el guion). Sin jefe y sin envío masivo todavía.
+- [ ] Guion PROVISIONAL de 8 rondas (B6-06) con las tropas de B6-01 y las tablas de B6-04 (las tablas nuevas, en `ENEMY_LEVELS.tables`, nunca a mano en el guion). Sin jefe y sin envío masivo todavía.
 - [ ] Sus tropas salen con el tinte de B6-02, con su nombre y sus reglas de siempre.
 - [ ] El tope de nivel es el de B6-05 (un test lo vigila).
 - [ ] `presenter` del brote: Ada (IN-04 de T-062). Si T-062 aún no está hecha, Patty hasta entonces.
