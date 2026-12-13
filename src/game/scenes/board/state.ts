@@ -69,6 +69,9 @@ export interface Relocation {
  * Lo que se puede inspeccionar con doble clic (T-010): lo sembrado en una casilla (planta, mina, muro o, T-021, bloque de
  * hielo) o un enemigo.
  */
-export type InfoTarget = { kind: 'plant' | 'mine' | 'wall' | 'ice'; cell: Cell } | { kind: 'enemy'; id: number };
+export type InfoTarget = { kind: SownInfoKind; cell: Cell } | { kind: 'enemy'; id: number };
+
+/** Lo sembrado que tiene ficha: la disparadora, la mina, el muro, la ballesta (T-064) y el bloque de hielo. */
+export type SownInfoKind = 'plant' | 'mine' | 'wall' | 'crossbow' | 'ice';
 
 export const infoKey = (target: InfoTarget) => (target.kind === 'enemy' ? `enemy:${target.id}` : `${target.kind}:${cellKey(target.cell)}`);

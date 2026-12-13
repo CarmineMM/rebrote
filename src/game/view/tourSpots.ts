@@ -7,7 +7,7 @@
  */
 import { BOARD } from '../config/balance';
 import type { Cell } from '../core/board';
-import { cardPlay, elementDragBlocker, elementInfusionTargets, fusionTargets, mineAt, plantAt, sownAt, wallAt, type MatchState } from '../core/match';
+import { cardPlay, crossbowAt, elementDragBlocker, elementInfusionTargets, fusionTargets, mineAt, plantAt, sownAt, wallAt, type MatchState } from '../core/match';
 import type { ElementType, MineElement } from '../core/plants';
 import { iceWallCellsIn, relocateTargets } from '../core/powers';
 
@@ -43,6 +43,8 @@ export interface TourCells {
   grenadeCell: Cell;
   /** Donde poner el muro de hielo (T-021): una casilla con sus tres casillas libres, algo adelantada. */
   iceWallCell: Cell | null;
+  /** Una ballesta montada (T-064): la primera de izquierda a derecha, para senalarla con su carril. */
+  crossbow: Cell | null;
 }
 
 /** Columnas preferidas para lanzar la granada o poner el muro de hielo: por delante de las plantas. */
@@ -132,6 +134,7 @@ export function tourCells(state: MatchState): TourCells {
     relocateTo: firstShooter ? nearest(firstShooter, relocateTargets(state, firstShooter)) : null,
     grenadeCell: firstCell(POWER_COLUMNS, () => true) as Cell,
     iceWallCell: firstCell(POWER_COLUMNS, (cell) => iceWallCellsIn(state, cell).every(free)),
+    crossbow: firstCell(LEFT_TO_RIGHT, (cell) => crossbowAt(state, cell) !== null),
   };
 }
 

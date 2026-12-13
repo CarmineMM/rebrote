@@ -294,7 +294,7 @@ export const es = {
 
   hud: {
     cards: 'Cartas',
-    cardNames: { shooter: 'Disparadora', fire: 'Fuego', ice: 'Hielo', shield: 'Escudo' },
+    cardNames: { shooter: 'Disparadora', fire: 'Fuego', ice: 'Hielo', shield: 'Escudo', crossbow: 'Ballesta' },
     cardHelp: {
       shooter: 'Sembrar disparadora',
       fire: 'Fuego: en una casilla vacía, mina que explota',
@@ -304,6 +304,8 @@ export const es = {
       /** Hasta que se puede infundir (T-037: el escudo se infunde desde el brote 3), solo el muro. */
       shield: 'Escudo: en una casilla vacía, muro que aguanta y para los disparos',
       shieldInfuse: 'Escudo: en una casilla vacía, muro que aguanta y para los disparos; sobre una disparadora, la infunde (un escudo por cañón)',
+      /** La ballesta (T-064): el primer artilugio de Ada. Se monta (BA-03), no se siembra. */
+      crossbow: 'Ballesta: móntala en una casilla vacía; su virote atraviesa la fila',
     },
     noFunds: 'Saldo insuficiente',
     coins: 'Monedas',
@@ -473,6 +475,16 @@ export const es = {
     /** Un muro seleccionado para arrancarlo (T-046): su panel solo trae "Arrancar". */
     wall: 'Muro',
     wallAria: 'Muro',
+    /**
+     * La ballesta seleccionada (T-064): no sube de nivel (de momento) y, con arrancar desbloqueado, trae "Desmontar" (BA-04),
+     * que funciona como "Arrancar": "la mitad" es `UPROOT.refund`, como en `uprootTitle`.
+     */
+    crossbow: 'Ballesta',
+    noLevel: 'Sin nivel (de momento)',
+    dismantle: 'Desmontar',
+    dismantleConfirm: '¿Desmontar?',
+    dismantleTitle: (refund: number) => `Desmontar: recuperas ${refund}, la mitad de lo gastado`,
+    dismantleAgain: 'Toca otra vez para desmontar',
   },
 
   unlock: {
@@ -528,6 +540,14 @@ export const es = {
       title: 'Arrancar',
       text: 'Toca una disparadora o un muro y pulsa «Arrancar» dos veces: recuperas la mitad de lo que costó.',
     },
+    /**
+     * T-064: la ballesta, en la ronda 1 del brote 6; la presenta Ada. `count` son los que atraviesa detras del primero
+     * (`CROSSBOW.pierce`); "un tercio" es `CROSSBOW.pierceShare`: si cambia, cambian esta frase y la de la ficha.
+     */
+    crossbow: {
+      title: 'Ballesta',
+      text: (count: number) => `Móntala en una casilla vacía: su virote atraviesa la fila, entero al primero y un tercio a los ${count} siguientes.`,
+    },
   },
 
   /**
@@ -546,6 +566,7 @@ export const es = {
       shield: 'Escudo',
       shieldInfuse: 'Disparadora con escudo',
       uproot: 'Arrancar',
+      crossbow: 'Ballesta',
       relocate: 'Recolocar',
       grenade: 'Granada',
       iceWall: 'Muro de hielo',
@@ -600,6 +621,11 @@ export const es = {
       uproot: {
         pick: 'Toca una planta o un muro que sobre',
         pull: 'Dos toques a «Arrancar»: ¡la mitad de vuelta!',
+      },
+      // T-064: la ballesta de Ada, en el brote 6.
+      crossbow: {
+        setUp: '¡Monta la ballesta de Ada en el césped!',
+        pierce: '¡Su virote los atraviesa en fila!',
       },
       // T-021: los poderes del panel izquierdo.
       relocate: {
@@ -1182,6 +1208,10 @@ export const es = {
       /** Muro de hielo del poder (T-021): cuando se derrite. */
       melts: 'Se derrite',
       meltsIn: (time: string) => `Dentro de ${time}`,
+      /** La ballesta (T-064): su virote, entero al primero, y a cuantos atraviesa detras ("un tercio": `CROSSBOW.pierceShare`). */
+      toFirst: (damage: string) => `${damage} al primero`,
+      pierces: 'Atraviesa',
+      piercesValue: (count: number) => `Un tercio a los ${count} siguientes`,
     },
     tags: {
       waiting: 'Esperando a un enemigo',
@@ -1241,6 +1271,13 @@ export const es = {
       about: 'No dispara ni explota: aguanta los mordiscos y los disparos que iban a lo de detrás.',
       /** Lo que se suma a `about` cuando ya se puede infundir el escudo (T-037). */
       aboutInfuse: 'Arrástralo sobre una disparadora para infundirle escudo.',
+    },
+    /** La ballesta (T-064): el primer artilugio. No sube de nivel, de momento. */
+    crossbow: {
+      title: 'Ballesta',
+      subtitle: 'Artilugio de Ada',
+      about: 'Dispara virotes por su carril: atraviesan a los enemigos que van en fila.',
+      noLevel: 'Sin nivel (de momento)',
     },
     /** Bloque del muro de hielo del poder (T-021). */
     iceWall: {

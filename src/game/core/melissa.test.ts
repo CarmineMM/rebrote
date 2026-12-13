@@ -4,7 +4,7 @@ import { actOf } from './acts';
 import { createMatch } from './match';
 import { belowStartingFloor, isOutbreakOpen, isOutbreakReady, outbreakNumber, outbreakScript, roundCount, type OutbreakScript } from './outbreaks';
 import { lastOutbreak, ownedSoFar, readyOutbreaks, routeStops } from './route';
-import { carriedFeatures, isBossPreparing, levelCapAt, newFeaturesAt, roundUnlocks, stepRound, unlockedAt } from './rounds';
+import { carriedFeatures, isBossPreparing, levelCapAt, newFeaturesAt, roundUnlocks, stepRound, unlockedAt, unlockPresenter } from './rounds';
 import { troopHome, troopVariant } from './variants';
 
 /**
@@ -51,14 +51,16 @@ describe('brote 6 en preparacion (T-063)', () => {
     expect(match.enemies).toEqual([]);
   });
 
-  it('tiene 8 rondas (B6-06) y trae desde la ronda 1 todo lo de los brotes 1 a 5, sin nada nuevo todavia', () => {
+  it('tiene 8 rondas (B6-06) y trae desde la ronda 1 todo lo de los brotes 1 a 5, mas la ballesta (T-064, BA-10)', () => {
     expect(roundCount(MELISSA)).toBe(8);
-    expect(unlockedAt(MELISSA, 0)).toEqual(unlockedAt('michelangelo', roundCount('michelangelo') - 1));
-    for (let i = 0; i < roundCount(MELISSA); i++) expect(newFeaturesAt(MELISSA, i), `ronda ${i + 1}`).toEqual([]);
+    expect(unlockedAt(MELISSA, 0)).toEqual(new Set([...unlockedAt('michelangelo', roundCount('michelangelo') - 1), 'crossbow']));
+    expect(newFeaturesAt(MELISSA, 0)).toEqual(['crossbow']);
+    for (let i = 1; i < roundCount(MELISSA); i++) expect(newFeaturesAt(MELISSA, i), `ronda ${i + 1}`).toEqual([]);
   });
 
-  it('lo nuevo lo presenta Ada (IN-04 de T-062): la ballesta llegara en la ronda 1 (T-064)', () => {
+  it('lo nuevo lo presenta Ada (IN-04 de T-062): la ballesta, en la ronda 1 (T-064)', () => {
     expect(outbreakScript(MELISSA).presenter).toBe('ada');
+    expect(unlockPresenter(MELISSA, 0)).toBe('ada');
   });
 
   it('nadie se prepara a la derecha: no tiene jefe hasta T-065', () => {
@@ -126,15 +128,15 @@ describe('sus tropas (B6-01) y su nivel (B6-04)', () => {
 });
 
 describe('el tope de nivel (B6-05)', () => {
-  it('sigue en 5 en todo el brote 6, sin aviso', () => {
+  it('sigue en 5 en todo el brote 6, sin aviso; el unico aviso es el de la ballesta, en la ronda 1', () => {
     for (let i = 0; i < roundCount(MELISSA); i++) {
       expect(levelCapAt(MELISSA, i), `ronda ${i + 1}`).toBe(5);
-      expect(roundUnlocks(MELISSA, i)).toEqual([]);
+      expect(roundUnlocks(MELISSA, i)).toEqual(i === 0 ? [{ kind: 'feature', feature: 'crossbow' }] : []);
     }
   });
 
-  it('los brotes 1 a 5 no cambian aunque el 6 este vencido, y el Invernadero sigue hasta el 5', () => {
-    for (const id of BEFORE) expect(carriedFeatures(id, EVERY_OUTBREAK)).toEqual(carriedFeatures(id, BEFORE));
+  it('con el 6 vencido, los brotes 1 a 5 solo ganan la ballesta (regla 15), y el Invernadero sigue hasta el 5', () => {
+    for (const id of BEFORE) expect(carriedFeatures(id, EVERY_OUTBREAK)).toEqual([...carriedFeatures(id, BEFORE), 'crossbow']);
     expect(ownedSoFar(EVERY_OUTBREAK).levelCap).toBe(5);
   });
 });

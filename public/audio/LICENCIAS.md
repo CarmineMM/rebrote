@@ -23,6 +23,11 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `fuse` | Kenney Interface Sounds: `confirmation_004.ogg` + Kenney Impact Sounds: `impactSoft_medium_000.ogg` (-6 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `levelUp` | Kenney Interface Sounds: `maximize_005.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `uproot` | Kenney RPG Audio: `cloth3.ogg` (recortado 0-250 ms) + Kenney Interface Sounds: `drop_002.ogg` (+80 ms) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-450 ms, -6 dB, +200 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `setUp` | Kenney Impact Sounds: `impactPlank_medium_001.ogg` + Kenney Impact Sounds: `footstep_grass_002.ogg` (recortado 0-240 ms, -8 dB) + Kenney RPG Audio: `metalLatch.ogg` (-8 dB, +140 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `crossbowShot` | Kenney Interface Sounds: `pluck_001.ogg` (velocidad 0.42, sin agudos por encima de 2000 Hz) + Kenney Impact Sounds: `impactWood_light_002.ogg` (-8 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `boltHit` | Kenney Impact Sounds: `impactPlank_medium_000.ogg` (sin agudos por encima de 3000 Hz, -2 dB) + Kenney Impact Sounds: `impactPunch_medium_002.ogg` (-6 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `boltPierce` | Kenney Impact Sounds: `impactSoft_medium_004.ogg` (sin agudos por encima de 2600 Hz) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `dismantle` | Kenney RPG Audio: `creak2.ogg` (recortado 0-320 ms, -4 dB) + Kenney Impact Sounds: `impactWood_light_003.ogg` (-4 dB, +90 ms) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-450 ms, -6 dB, +220 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `plantDestroyed` | Kenney Impact Sounds: `impactPunch_medium_000.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `coin` | Kenney RPG Audio: `handleCoins2.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `hit-1` | Kenney Impact Sounds: `impactGeneric_light_000.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |

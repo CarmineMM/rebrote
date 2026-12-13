@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { BOARD, ELK_CLONER, ENEMIES, MICHELANGELO, MINE } from '../config/balance';
+import { SFX } from '../config/audio';
+import { BOARD, CROSSBOW, ELK_CLONER, ENEMIES, MICHELANGELO, MINE } from '../config/balance';
 import type { Cell } from '../core/board';
 import { spawnEnemy, stepCombat, type Bullet, type CombatEvent, type Enemy } from '../core/combat';
 import { createMatch, createMine, createPlant, createWall, type MatchState, type Mine, type Sown } from '../core/match';
+import { createBolt, createCrossbow } from '../core/gadgets';
 import { createShooter, type ElementType, type MineElement } from '../core/plants';
 import { FIRST_OUTBREAK, roundCount } from '../core/outbreaks';
 import { createIceBlock } from '../core/powers';
@@ -576,5 +578,36 @@ describe('Michelangelo (T-056)', () => {
       { type: 'enemyKilled', enemyId: lurker.id, kind: 'lurker', clone: false, at: { x: 6, y: 0.5 } },
     ];
     expect(ids(combatCues(events, state))).toEqual(['michelangeloDefeated']);
+  });
+});
+
+describe('la ballesta de Ada (T-064)', () => {
+  const empty = createMatch();
+  const crossbowAt = (state: MatchState, cell: Cell): MatchState => ({
+    ...state,
+    plants: state.plants.map((lane, l) => lane.map((p, c) => (l === cell.lane && c === cell.col ? createCrossbow() : p))),
+  });
+
+  it('montarla suena a madera y desmontarla, a madera que se pliega', () => {
+    expect(actionCue({ type: 'sow', card: 'crossbow' }, 2)?.id).toBe('setUp');
+    expect(actionCue({ type: 'dismantle' }, 2)?.id).toBe('dismantle');
+  });
+
+  it('dispara con su cuerda; el virote da un golpe seco al primero y uno flojo a cada uno de los que atraviesa', () => {
+    const bolt = createBolt(7, { lane: 1, col: 2 });
+    const hit = (order: number): CombatEvent => ({ type: 'boltHit', boltId: 7, enemyId: 10 + order, damage: 1, order, at: { x: 4 + order, y: 1.5 } });
+    const events: CombatEvent[] = [{ type: 'boltShot', cell: { lane: 1, col: 2 }, bolt }, hit(0), hit(1), hit(2), hit(3), { type: 'boltGone', boltId: 7 }];
+    expect(ids(combatCues(events, empty))).toEqual(['crossbowShot', 'boltHit', 'boltPierce', 'boltPierce', 'boltPierce']);
+  });
+
+  it('los que atraviesa suenan flojos y escalonados: mas bajos que el primero y sin sonar a la vez', () => {
+    expect(SFX.boltPierce.volume).toBeLessThan(SFX.boltHit.volume);
+    expect(SFX.boltPierce.minGapMs).toBeGreaterThan(0);
+    expect(SFX.boltPierce.burst).toBeGreaterThanOrEqual(CROSSBOW.pierce);
+  });
+
+  it('rota a mordiscos suena a madera que se parte, como el muro', () => {
+    const cell = { lane: 1, col: 3 };
+    expect(ids(combatCues([{ type: 'plantDestroyed', cell }], crossbowAt(empty, cell)))).toEqual(['wallBreak']);
   });
 });

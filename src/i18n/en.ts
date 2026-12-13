@@ -228,7 +228,7 @@ export const en: Dictionary = {
 
   hud: {
     cards: 'Cards',
-    cardNames: { shooter: 'Shooter', fire: 'Fire', ice: 'Ice', shield: 'Shield' },
+    cardNames: { shooter: 'Shooter', fire: 'Fire', ice: 'Ice', shield: 'Shield', crossbow: 'Crossbow' },
     cardHelp: {
       shooter: 'Plant a shooter',
       fire: 'Fire: on an empty tile, a mine that explodes',
@@ -237,6 +237,7 @@ export const en: Dictionary = {
       iceInfuse: 'Ice: on an empty tile, a mine that slows; on a shooter, it infuses it (one ice per barrel)',
       shield: 'Shield: on an empty tile, a sturdy wall that blocks shots',
       shieldInfuse: 'Shield: on an empty tile, a sturdy wall that blocks shots; on a shooter, it infuses it (one shield per barrel)',
+      crossbow: 'Crossbow: set it up on an empty tile; its bolt pierces the row',
     },
     noFunds: 'Not enough coins',
     coins: 'Coins',
@@ -378,6 +379,12 @@ export const en: Dictionary = {
     uprootAgain: 'Tap again to uproot',
     wall: 'Wall',
     wallAria: 'Wall',
+    crossbow: 'Crossbow',
+    noLevel: 'No levels (for now)',
+    dismantle: 'Dismantle',
+    dismantleConfirm: 'Dismantle?',
+    dismantleTitle: (refund) => `Dismantle: get ${refund} back, half of what you spent`,
+    dismantleAgain: 'Tap again to dismantle',
   },
 
   unlock: {
@@ -418,6 +425,10 @@ export const en: Dictionary = {
       title: 'Uproot',
       text: 'Tap a shooter or a wall and hit “Uproot” twice: you get back half of what it cost.',
     },
+    crossbow: {
+      title: 'Crossbow',
+      text: (count) => `Set it up on an empty tile: its bolt pierces the row, full damage to the first and a third to the next ${count}.`,
+    },
   },
 
   tour: {
@@ -432,6 +443,7 @@ export const en: Dictionary = {
       shield: 'Shield',
       shieldInfuse: 'Shield shooter',
       uproot: 'Uproot',
+      crossbow: 'Crossbow',
       relocate: 'Replant',
       grenade: 'Grenade',
       iceWall: 'Ice wall',
@@ -480,6 +492,10 @@ export const en: Dictionary = {
       uproot: {
         pick: 'Tap a plant or wall you can spare',
         pull: 'Hit “Uproot” twice: half comes back!',
+      },
+      crossbow: {
+        setUp: "Set up Ada's crossbow on the lawn!",
+        pierce: 'Its bolt goes right through a row!',
       },
       relocate: {
         pick: 'Tap “Replant”, on the left',
@@ -914,6 +930,9 @@ export const en: Dictionary = {
       dragValue: 'Infuses a shooter with a shield',
       melts: 'Melts',
       meltsIn: (time) => `In ${time}`,
+      toFirst: (damage) => `${damage} to the first`,
+      pierces: 'Pierces',
+      piercesValue: (count) => `A third to the next ${count}`,
     },
     tags: {
       waiting: 'Waiting for an enemy',
@@ -960,6 +979,12 @@ export const en: Dictionary = {
       subtitle: 'Shield planted on its own',
       about: 'It neither shoots nor explodes: it takes the bites and the shots aimed at what is behind it.',
       aboutInfuse: 'Drag it onto a shooter to infuse it with a shield.',
+    },
+    crossbow: {
+      title: 'Crossbow',
+      subtitle: "Ada's contraption",
+      about: 'Shoots bolts down its lane: they go through the enemies lined up in a row.',
+      noLevel: 'No levels (for now)',
     },
     iceWall: {
       title: 'Ice wall',

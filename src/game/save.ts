@@ -7,11 +7,12 @@
  * Lo que no se pierde al acabar la partida (jefes vencidos) va aparte, en `progress.ts` (T-017, ADR-0014).
  * Sin almacen, se usa el del jugador activo (`profiles.store()`).
  */
-import { BOARD, ENEMIES, LIMITS, LIVES } from './config/balance';
+import { BOARD, CROSSBOW, ENEMIES, LIMITS, LIVES } from './config/balance';
 import type { Burn, Enemy, Hop, Jump, Recital, Retreat, Slow, Statue } from './core/combat';
 import type { MatchState, Sown } from './core/match';
 import { isOutbreakId, roundCount, type OutbreakId } from './core/outbreaks';
 import { isBaseLevel } from './core/baseLevel';
+import { boltCapacity } from './core/gadgets';
 import { chargesAt, isPowerId, isPowerLevel } from './core/powers';
 import { isFeature } from './core/rounds';
 import type { UnlockInfo } from './EventBus';
@@ -37,9 +38,10 @@ export const SAVE_KEY = 'partida';
  * de 10 rondas a 9, y una guardada de antes cargaria en otra ronda (la 7 o la 8) con otros grupos. La 16 (T-051), la retirada de
  * Morris (`Enemy.retreat`). La 17 (T-056), la estatua de Michelangelo (`Enemy.statue`: dormida o despierta, su vida entera y
  * las veces que se vacio) y la casilla a la que saltara (`RoundState.landing`); con ella se descartan tambien las del brote 5
- * con el guion provisional de 3 rondas de T-053.
+ * con el guion provisional de 3 rondas de T-053. La 18 (T-064), la ballesta montada (`Crossbow` en `MatchState.plants`) y sus
+ * virotes en vuelo (`MatchState.bolts`).
  */
-export const SAVE_VERSION = 17;
+export const SAVE_VERSION = 18;
 
 export interface SavedGame {
   readonly version: number;
@@ -197,6 +199,8 @@ function isSown(value: unknown): value is Sown {
   if (!isRecord(value) || !isNumber(value.hp) || value.hp <= 0) return false;
   if (value.kind === 'mine') return isMineElement(value.element) && isNullOr(value.fuseMs, isNumber);
   if (value.kind === 'wall') return true;
+  // La ballesta (T-064): su vida, que no pasa de la entera, y su recarga.
+  if (value.kind === 'crossbow') return value.hp <= CROSSBOW.hp && isNumber(value.reloadMs);
   if (value.kind === 'ice') return isNumber(value.ms) && value.ms > 0 && isNumber(value.maxHp) && value.maxHp >= value.hp;
   if (value.kind !== 'shooter' || !isNumber(value.reloadMs) || !isInt(value.spent, 0) || !isRecord(value.shooter)) return false;
   const { shooter } = value;
@@ -236,6 +240,16 @@ const isBulletEffect = (value: unknown): boolean =>
 
 const isProjectile = (value: unknown): value is Data =>
   isRecord(value) && isInt(value.id, 0) && isLane(value.lane) && isNumber(value.x) && isNumber(value.damage);
+
+/** Virote de la ballesta (T-064): su carril, su punta y los que ya atraveso, nunca mas de los que puede. */
+const isBolt = (value: unknown): boolean =>
+  isRecord(value) &&
+  isInt(value.id, 0) &&
+  isLane(value.lane) &&
+  isNumber(value.x) &&
+  Array.isArray(value.hits) &&
+  value.hits.length < boltCapacity() &&
+  value.hits.every((id) => isInt(id, 0));
 
 /** Granada del poder (T-021): su casilla, lo que le queda de vuelo y de mecha. */
 const isGrenade = (value: unknown): boolean =>
@@ -292,7 +306,7 @@ function isRound(value: unknown, outbreak: OutbreakId): boolean {
 
 export function isMatchState(value: unknown): value is MatchState {
   if (!isRecord(value)) return false;
-  const { plants, enemies, bullets, spits, verses, grenades } = value;
+  const { plants, enemies, bullets, bolts, spits, verses, grenades } = value;
   return (
     isOutbreakId(value.outbreak) &&
     isInt(value.balance, 0) &&
@@ -304,6 +318,8 @@ export function isMatchState(value: unknown): value is MatchState {
     enemies.every(isEnemy) &&
     Array.isArray(bullets) &&
     bullets.every((bullet) => isProjectile(bullet) && isNullOr(bullet.effect, isBulletEffect)) &&
+    Array.isArray(bolts) &&
+    bolts.every(isBolt) &&
     Array.isArray(spits) &&
     spits.every(isProjectile) &&
     Array.isArray(verses) &&

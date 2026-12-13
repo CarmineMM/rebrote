@@ -66,6 +66,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-061 | [Jefe] Michelangelo: premio por tumbarlo y más sitio para sembrar | Completada (13 dic 2026, 0.18.5) | S | T-056 | Ninguna (MT-01 a MT-05 cerradas por Carmine) |
 | T-062 | [Historia] Llega Ada, la inventora: personaje nuevo y viñetas al caer Michelangelo | Completada (13 dic 2026, 0.19.0) | M | Ninguna | Ninguna (IN-01 a IN-06 cerradas; dibujo: la a)) |
 | T-063 | [Brotes] Brote 6 en preparación y tropas de Melissa | Completada (13 dic 2026, 0.19.1) | S | Ninguna | Ninguna (B6-01 a B6-06 cerradas: 8 rondas y 700 monedas, el mínimo desde el brote 6) |
+| T-064 | [Artilugios] La ballesta: el primer artilugio, con un virote que atraviesa | Completada (14 dic 2026, 0.20.0) | L | T-062, T-063 | Ninguna (BA-01 a BA-10 cerradas; el trípode, elegido el 14 dic 2026) |
 
 ## Orden en que se hicieron
 

@@ -44,6 +44,7 @@ export function tourArtOf(scene: Phaser.Scene, match: MatchState): TourArt {
     wall: cutout({ kind: 'wall', wear: 0 }),
     grenade: cutout({ kind: 'grenade' }),
     iceBlock: cutout({ kind: 'ice', wear: 0 }),
+    crossbow: cutout({ kind: 'crossbow' }),
     spitter: cutout({ kind: 'enemy', enemy: 'spitter', level: 1, enraged: false, hasted: false }),
     worm: cutout({ kind: 'enemy', enemy: 'worm', level: 1, enraged: false, hasted: false }),
   };
@@ -96,6 +97,11 @@ export function tourBoardOf(match: MatchState, page: TourPage): TourBoard {
   spots.grenadeCell = cellSpot(page, cells.grenadeCell);
   spots.grenadeBlast = blastSpot(page, cells.grenadeCell, grenadeAt(powerLevel(match, 'grenade')).radius);
   if (cells.iceWallCell) spots.iceWallCells = iceWallSpot(page, match, cells.iceWallCell);
+  // T-064: la ballesta montada y su carril, por donde vuela el virote.
+  if (cells.crossbow) {
+    spots.crossbow = plantSpot(page, cells.crossbow);
+    areas.crossbowLane = boardArea(page, cells.crossbow.col, BOARD.columns, cells.crossbow.lane, cells.crossbow.lane + 1);
+  }
   areas.exit = boardArea(page, LOOK.tourSpot.exitFromX, 0, 0, BOARD.lanes);
   return { spots, areas };
 }

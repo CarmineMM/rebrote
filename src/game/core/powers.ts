@@ -16,6 +16,7 @@ import { isMilestone, milestonesReached } from './levels';
 import { isOnBoard, type Cell } from './board';
 import { enemyHalfLength, isAsleep, isOutOfReach, type Enemy, type Grenade } from './combat';
 import { statueBlocks } from './statue';
+import { gadgetMaxHp, isFiringPiece, type Crossbow } from './gadgets';
 import type { IceBlock, MatchState, Plant, Sown } from './match';
 import { plantMaxHp } from './plants';
 
@@ -185,12 +186,15 @@ function withSown(state: MatchState, changes: ReadonlyArray<readonly [Cell, Sown
 /** Por que no se puede recolocar de `from` a `to`: lo del poder, fuera del tablero, sin disparadora, la misma casilla u ocupada. */
 export type RelocateBlocker = PowerBlocker | 'off-board' | 'no-plant' | 'same-cell' | 'occupied';
 
-/** Por que no se puede elegir la planta de `from` para recolocarla (o null si se puede): solo disparadoras (O-03). */
+/**
+ * Por que no se puede elegir la planta de `from` para recolocarla (o null si se puede): solo disparadoras (O-03) y, desde
+ * T-064 (BA-08), la ballesta.
+ */
 export function relocateSourceBlocker(state: MatchState, from: Cell): RelocateBlocker | null {
   const power = powerBlocker(state, 'relocate');
   if (power) return power;
   if (!isOnBoard(from)) return 'off-board';
-  return sownIn(state, from)?.kind === 'shooter' ? null : 'no-plant';
+  return isFiringPiece(sownIn(state, from)) ? null : 'no-plant';
 }
 
 export function relocateBlocker(state: MatchState, from: Cell, to: Cell): RelocateBlocker | null {
@@ -214,23 +218,23 @@ export function relocateTargets(state: MatchState, from: Cell): Cell[] {
 }
 
 /**
- * Vida con la que llega a su casilla nueva la planta que se recoloca con el poder de nivel `level` (T-022): la que tenia
- * mas lo que cura el nivel, en fraccion de su vida entera, sin pasarse de ella.
+ * Vida con la que llega a su casilla nueva la planta (o la ballesta, T-064) que se recoloca con el poder de nivel `level`
+ * (T-022): la que tenia mas lo que cura el nivel, en fraccion de su vida entera, sin pasarse de ella.
  */
-export function relocatedHp(plant: Plant, level: number): number {
-  const full = plantMaxHp(plant.shooter);
+export function relocatedHp(plant: Plant | Crossbow, level: number): number {
+  const full = plant.kind === 'shooter' ? plantMaxHp(plant.shooter) : gadgetMaxHp(plant);
   return Math.min(full, plant.hp + full * relocateAt(level).heal);
 }
 
 /**
- * Lleva la disparadora de `from` a la casilla vacia `to` tal como estaba: nivel, elemento, canones y recarga, y su vida
- * con lo que cura el nivel del poder (T-022; en el nivel 1, nada). Gasta una carga. Lo que la mordia sigue avanzando (ya
- * no tiene nada delante).
+ * Lleva la disparadora (o la ballesta, T-064) de `from` a la casilla vacia `to` tal como estaba: nivel, elemento, canones y
+ * recarga, y su vida con lo que cura el nivel del poder (T-022; en el nivel 1, nada). Gasta una carga. Lo que la mordia
+ * sigue avanzando (ya no tiene nada delante).
  */
 export function relocatePlant(state: MatchState, from: Cell, to: Cell): MatchState {
   const blocker = relocateBlocker(state, from, to);
   if (blocker) throw new Error(`No se puede recolocar: ${blocker}`);
-  const plant = sownIn(state, from) as Plant;
+  const plant = sownIn(state, from) as Plant | Crossbow;
   const hp = relocatedHp(plant, powerLevel(state, 'relocate'));
   return spend(
     withSown(state, [

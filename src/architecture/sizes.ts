@@ -14,10 +14,10 @@ export const MAX_LINES = 800;
  * `textures.ts` y `balance.ts`: pueden encoger, nunca crecer.
  */
 export const SIZE_LIMITS: Readonly<Record<string, number>> = {
-  'src/game/scenes/BoardScene.ts': 2519,
+  'src/game/scenes/BoardScene.ts': 2508,
   'src/dev/greenhouseLab.css': 1724,
   'src/game/view/bugArt.ts': 1657,
-  'src/game/core/combat.ts': 1632,
+  'src/game/core/combat.ts': 1600,
   'src/game/view/cinematic/leavingArt.ts': 1189,
   'src/game/view/wormView.ts': 1177,
   'src/game/view/morrisView.ts': 1014,
@@ -28,7 +28,6 @@ export const SIZE_LIMITS: Readonly<Record<string, number>> = {
   'src/game/core/combat.test.ts': 898,
   'src/dev/bossLabScenes.ts': 880,
   'src/game/view/cinematic/herArt.ts': 862,
-  'src/App.tsx': 801,
 };
 
 /**

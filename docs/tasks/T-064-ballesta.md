@@ -1,6 +1,6 @@
 # [Artilugios] La ballesta: el primer artilugio, con un virote que atraviesa
 
-- **Estado:** Pendiente
+- **Estado:** Completada (14 dic 2026, 0.20.0)
 - **Prioridad:** Alta
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-062 (Ada la presenta) y T-063 (se desbloquea en la ronda 1 del brote 6)
@@ -52,50 +52,50 @@ Cerradas también, el 13 dic 2026, BA-01 a BA-10 con la recomendación:
 | BA-06 | ¿Dónde va la carta? | **Cerrada (13 dic 2026):** la quinta, al final de la bandeja, con un marco de madera y latón que la distingue de las plantas | Cerrada | **Carmine (13 dic 2026)** |
 | BA-07 | ¿Cuenta para lo que crece la estatua (y el escudo de Melissa) al vaciarse? | **Cerrada (13 dic 2026):** sí, como pieza que dispara | Cerrada | **Carmine (13 dic 2026)** |
 | BA-08 | ¿Se recoloca con el invento? | **Cerrada (13 dic 2026):** sí | Cerrada | **Carmine (13 dic 2026)** |
-| BA-09 | Aspecto | **Cerrada (13 dic 2026) en el método:** tres propuestas en una galería nueva, `/proposals/artilugios.html` (servirá para los que vengan): a) de madera sobre un trípode de tablas, con muelle y manivela; b) sobre una rueda de carretilla, con la cuerda tensada por un resorte; c) montada en una caja de herramientas, con un pequeño cargador de virotes. Todas de madera, cuerda y latón, sin luces ni pantallas. Carmine elige al verlas | Cerrada | **Carmine (13 dic 2026)** |
+| BA-09 | Aspecto | **Cerrada (13 dic 2026) en el método:** tres propuestas en una galería nueva, `/proposals/artilugios.html` (servirá para los que vengan): a) de madera sobre un trípode de tablas, con muelle y manivela; b) sobre una rueda de carretilla, con la cuerda tensada por un resorte; c) montada en una caja de herramientas, con un pequeño cargador de virotes. Todas de madera, cuerda y latón, sin luces ni pantallas. Carmine elige al verlas. **Elegida (14 dic 2026): la a), el trípode** | Cerrada | **Carmine (13 dic 2026)** |
 | BA-10 | ¿A qué brote pertenece para la regla 15? | **Cerrada (13 dic 2026):** se desbloquea en la ronda 1 del brote 6 (con el brote 6 vencido, también en los brotes 1 a 5). Ada solo la promete al caer Michelangelo (T-062) | Cerrada | **Carmine (13 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
 ### Montarla
 
-- [ ] Con la ballesta desbloqueada, la carta "Ballesta" sale la quinta de la bandeja, con su precio (BA-02) y su marco de artilugio (BA-06). Se monta en una casilla vacía con el mismo gesto que una disparadora (arrastrar o tocar carta y casilla).
-- [ ] No se monta donde no se siembra: casilla ocupada, la de la estatua de Michelangelo, fuera del césped.
-- [ ] Soltar fuego, hielo o escudo sobre ella no hace nada y no cobra; arrastrar otra ballesta encima no fusiona (BA-05). Ninguna de las dos cosas rompe el gesto.
-- [ ] Su panel no tiene "Subir": dice "Sin nivel (de momento)". Tiene "Desmontar" con arrancar desbloqueado (BA-04), que devuelve la mitad de lo gastado, redondeado hacia abajo (75).
-- [ ] Se recoloca con el invento (BA-08).
-- [ ] El nivel base del vivero no le toca.
+- [x] Con la ballesta desbloqueada, la carta "Ballesta" sale la quinta de la bandeja, con su precio (BA-02) y su marco de artilugio (BA-06). Se monta en una casilla vacía con el mismo gesto que una disparadora (arrastrar o tocar carta y casilla).
+- [x] No se monta donde no se siembra: casilla ocupada, la de la estatua de Michelangelo, fuera del césped.
+- [x] Soltar fuego, hielo o escudo sobre ella no hace nada y no cobra; arrastrar otra ballesta encima no fusiona (BA-05). Ninguna de las dos cosas rompe el gesto.
+- [x] Su panel no tiene "Subir": dice "Sin nivel (de momento)". Tiene "Desmontar" con arrancar desbloqueado (BA-04), que devuelve la mitad de lo gastado, redondeado hacia abajo (75).
+- [x] Se recoloca con el invento (BA-08).
+- [x] El nivel base del vivero no le toca.
 
 ### Disparar
 
-- [ ] Dispara un virote por su carril cuando tiene delante un enemigo visible ya en el césped, solo durante el ataque, cada 2,4 s (BA-02).
-- [ ] El virote da al primer enemigo que toca con su daño entero y a cada uno de los 3 siguientes de la fila con un tercio (BA-01); después desaparece. Cada enemigo recibe un golpe por virote, aunque haya dos en el mismo punto.
-- [ ] Atraviesa la estatua de Michelangelo: le da entero (si es la primera) y sigue a los de detrás. Lo mismo con el escudo de Melissa cuando exista (T-065).
-- [ ] A los ocultos no les apunta; el virote en vuelo les da como una bala (LK-04). No da a los que están en el aire ni bajo tierra: los pasa.
-- [ ] Muerde, escupen y recitan a la ballesta como a cualquier cosa sembrada; Michelangelo la aplasta.
-- [ ] Cuenta como pieza que dispara para lo que crece la estatua al vaciarse (BA-07).
+- [x] Dispara un virote por su carril cuando tiene delante un enemigo visible ya en el césped, solo durante el ataque, cada 2,4 s (BA-02).
+- [x] El virote da al primer enemigo que toca con su daño entero y a cada uno de los 3 siguientes de la fila con un tercio (BA-01); después desaparece. Cada enemigo recibe un golpe por virote, aunque haya dos en el mismo punto.
+- [x] Atraviesa la estatua de Michelangelo: le da entero (si es la primera) y sigue a los de detrás. Lo mismo con el escudo de Melissa cuando exista (T-065).
+- [x] A los ocultos no les apunta; el virote en vuelo les da como una bala (LK-04). No da a los que están en el aire ni bajo tierra: los pasa.
+- [x] Muerde, escupen y recitan a la ballesta como a cualquier cosa sembrada; Michelangelo la aplasta.
+- [x] Cuenta como pieza que dispara para lo que crece la estatua al vaciarse (BA-07).
 
 ### Se ve, se oye y se aprende
 
-- [ ] Tres propuestas en `/proposals/artilugios.html` y la elegida en el juego (BA-09), animada: la cuerda se tensa durante la recarga y se suelta al disparar. Respeta los niveles gráficos (ADR-0006) y la escala de arte.
-- [ ] El virote se ve distinto de las semillas y deja un destello en cada enemigo que atraviesa.
-- [ ] Sonidos nuevos con dos o tres alternativas cada uno, para elegir de oído (regla 10): montar (madera), disparar (cuerda), el virote que da (golpe seco). Atravesar a cuatro no suena como cuatro golpes: el primero entero y los demás, flojos y escalonados.
-- [ ] Aviso de desbloqueo en la ronda 1 del brote 6, presentado por Ada (IN-04 de T-062), y su tour (regla 9): Boxer enseña a montarla y la mano lo hace sobre el tablero de verdad; dibujo animado en `TourPicture` con un virote que cruza una fila.
-- [ ] Su ficha: vida, daño, "Atraviesa: un tercio a los 3 siguientes", "Artilugio de Ada" y "Sin nivel (de momento)".
+- [x] Tres propuestas en `/proposals/artilugios.html` y la elegida en el juego (BA-09), animada: la cuerda se tensa durante la recarga y se suelta al disparar. Respeta los niveles gráficos (ADR-0006) y la escala de arte.
+- [x] El virote se ve distinto de las semillas y deja un destello en cada enemigo que atraviesa.
+- [x] Sonidos nuevos con dos o tres alternativas cada uno, para elegir de oído (regla 10): montar (madera), disparar (cuerda), el virote que da (golpe seco). Atravesar a cuatro no suena como cuatro golpes: el primero entero y los demás, flojos y escalonados.
+- [x] Aviso de desbloqueo en la ronda 1 del brote 6, presentado por Ada (IN-04 de T-062), y su tour (regla 9): Boxer enseña a montarla y la mano lo hace sobre el tablero de verdad; dibujo animado en `TourPicture` con un virote que cruza una fila.
+- [x] Su ficha: vida, daño, "Atraviesa: un tercio a los 3 siguientes", "Artilugio de Ada" y "Sin nivel (de momento)".
 
 ### Calidad
 
-- [ ] La regla, en un archivo nuevo de `core` (no en `combat.ts`, que está en su tope) con test: montar, disparar, atravesar con el tope, los ocultos, el aire, la estatua, desmontar y recolocar.
-- [ ] Sus números en un archivo nuevo de `balance/` (por ejemplo `gadgets.ts`), PROVISIONAL (regla 2).
-- [ ] ADR nuevo, "Artilugios" (regla 7): qué es un artilugio, cómo se guarda en `Sown`, qué reglas comparte con las plantas (vida, ser mordido, recolocar, arrancar) y cuáles no (infundir, fusionar, nivel).
-- [ ] `SAVE_VERSION` sube (regla 8). `Progress` no cambia.
-- [ ] El bot de la simulación sabe montar ballestas (por ejemplo, detrás de la estatua o donde suelen ir en fila), y la simulación de los brotes 1 a 5 se pasa con y sin ellas.
-- [ ] Vocabulario: "artilugio", "montar" y "desmontar" en `01-mecanicas.md` y en la regla 5 de `CLAUDE.md`; la ballesta en `mecanicas/`.
-- [ ] Textos en español e inglés (regla 6).
-- [ ] La bandeja con cinco cartas cabe en 1600 × 900, 812 × 375 y 568 × 320 sin tapar el césped ni el HUD.
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12: una unidad nueva que cambia el modo de juego es versión menor) y línea nueva en `CHANGELOG.md`.
+- [x] La regla, en un archivo nuevo de `core` (no en `combat.ts`, que está en su tope) con test: montar, disparar, atravesar con el tope, los ocultos, el aire, la estatua, desmontar y recolocar.
+- [x] Sus números en un archivo nuevo de `balance/` (por ejemplo `gadgets.ts`), PROVISIONAL (regla 2).
+- [x] ADR nuevo, "Artilugios" (regla 7): qué es un artilugio, cómo se guarda en `Sown`, qué reglas comparte con las plantas (vida, ser mordido, recolocar, arrancar) y cuáles no (infundir, fusionar, nivel).
+- [x] `SAVE_VERSION` sube (regla 8). `Progress` no cambia.
+- [x] El bot de la simulación sabe montar ballestas (por ejemplo, detrás de la estatua o donde suelen ir en fila), y la simulación de los brotes 1 a 5 se pasa con y sin ellas.
+- [x] Vocabulario: "artilugio", "montar" y "desmontar" en `01-mecanicas.md` y en la regla 5 de `CLAUDE.md`; la ballesta en `mecanicas/`.
+- [x] Textos en español e inglés (regla 6).
+- [x] La bandeja con cinco cartas cabe en 1600 × 900, 812 × 375 y 568 × 320 sin tapar el césped ni el HUD.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12: una unidad nueva que cambia el modo de juego es versión menor) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 

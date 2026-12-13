@@ -1,6 +1,7 @@
 /**
  * Panel de nivel de la planta seleccionada (T-003, `LevelPanel`): su medallita y nivel, lo que suma ese nivel, el boton
- * para subir con su precio ("x3 = 225" con varios canones) y, desde T-046, el de arrancar, que pide un segundo toque.
+ * para subir con su precio ("x3 = 225" con varios canones) y, desde T-046, el de arrancar, que pide un segundo toque. La
+ * ballesta de Ada (T-064) dice "Sin nivel (de momento)" y se desmonta con el mismo boton.
  * Flota junto a la planta (`levelPanelPlace.ts`).
  *
  * Si el siguiente nivel da premio (5, 10, 15 y 20), lo anuncia en dorado con lo que suma.
@@ -87,6 +88,11 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
     '--arrow': `${place?.arrow ?? 0}px`,
   } as CSSProperties;
   const wall = panel.subject === 'wall';
+  // La ballesta de Ada (T-064): no sube de nivel (de momento) y se desmonta en vez de arrancarse (BA-04).
+  const gadget = panel.subject === 'crossbow';
+  const remove = gadget
+    ? { label: t.level.dismantle, ask: t.level.dismantleConfirm, again: t.level.dismantleAgain, title: t.level.dismantleTitle }
+    : { label: t.level.uproot, ask: t.level.uprootConfirm, again: t.level.uprootAgain, title: t.level.uprootTitle };
 
   return (
     <div
@@ -94,13 +100,13 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
       className={`level-panel is-${place?.side ?? 'above'}${levelUp ? '' : ' is-uproot-only'}`}
       style={style}
       role="group"
-      aria-label={wall ? t.level.wallAria : t.level.aria(level)}
+      aria-label={wall ? t.level.wallAria : gadget ? t.level.crossbow : t.level.aria(level)}
     >
       <div className="level-panel-title">
-        {wall ? (
+        {wall || gadget ? (
           <>
-            <CardIcon card="shield" />
-            <span>{t.level.wall}</span>
+            <CardIcon card={gadget ? 'crossbow' : 'shield'} />
+            <span>{gadget ? t.level.crossbow : t.level.wall}</span>
           </>
         ) : (
           <>
@@ -116,6 +122,7 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
         )}
       </div>
       {levelUp && <LevelUpPart level={level} levelUp={levelUp} />}
+      {gadget && <p className="level-panel-stats">{t.level.noLevel}</p>}
       {uproot !== null && (
         <button
           type="button"
@@ -124,15 +131,15 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
           // El primer toque suena como un boton; el que arranca, con la escena (T-046).
           data-silent={armed ? '' : undefined}
           aria-pressed={armed}
-          aria-label={`${armed ? t.level.uprootConfirm : t.level.uproot} +${uproot}`}
-          title={armed ? t.level.uprootAgain : t.level.uprootTitle(uproot)}
+          aria-label={`${armed ? remove.ask : remove.label} +${uproot}`}
+          title={armed ? remove.again : remove.title(uproot)}
           onClick={onUproot}
         >
-          <UprootIcon />
+          {gadget ? <DismantleIcon /> : <UprootIcon />}
           {/* Las dos etiquetas ocupan el mismo hueco: el boton mide siempre lo de la mas larga. */}
           <span className="uproot-label" aria-hidden="true">
-            <span className="uproot-label-idle">{t.level.uproot}</span>
-            <span className="uproot-label-ask">{t.level.uprootConfirm}</span>
+            <span className="uproot-label-idle">{remove.label}</span>
+            <span className="uproot-label-ask">{remove.ask}</span>
           </span>
           <span key={`refund-${uproot}`} className="uproot-refund">
             <span className="coin coin-small" aria-hidden="true" />+{uproot}
@@ -207,6 +214,18 @@ function LevelUpPart({ level, levelUp }: { level: number; levelUp: LevelUpPanel 
         )}
       </button>
     </>
+  );
+}
+
+/** Dibujo del boton de desmontar la ballesta (T-064): una llave inglesa de laton que se afloja girando. */
+function DismantleIcon() {
+  return (
+    <svg className="uproot-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <g className="uproot-icon-sprout dismantle-icon-wrench">
+        <path d="M14.6 3.2a5 5 0 0 0-4.8 6.6L3.6 16a2.2 2.2 0 0 0 3.1 3.1l6.2-6.2a5 5 0 0 0 6.6-4.8l-3 3-2.8-.6-.6-2.8z" />
+      </g>
+      <path className="uproot-icon-arrow" d="M19.5 15.5a5 5 0 0 1-4 4.4M15.6 17.6l-.1 2.3 2.3.3" />
+    </svg>
   );
 }
 

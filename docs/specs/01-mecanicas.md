@@ -20,6 +20,10 @@
 | Laboratorio de Patty | Donde se fabrican y mejoran los inventos y se sube el nivel base (el vivero), en el Invernadero (T-036; antes, la tienda y las plantas) |
 | Fabricar | Comprar un invento con semillas (T-036; antes, "comprar") |
 | Nivel base | Nivel con el que nace toda disparadora sembrada, del 1 al 5; se mejora en el vivero del Laboratorio de Patty (T-023) |
+| Artilugio | Lo que fabrica Ada (T-062) de madera, cuerda, muelles y latón, sin un solo chip: no es una planta. Va en la bandeja detrás de las plantas y no se infunde, ni se fusiona, ni sube de nivel (de momento). El primero, la ballesta (T-064). En inglés, *Contraption*; en el código, `gadget` |
+| Montar | Poner un artilugio en una casilla vacía, como se siembra una planta (T-064, BA-03). En inglés, *Set up*. "Sembrar" sigue siendo para plantas y elementos |
+| Desmontar | Quitar un artilugio del tablero y recuperar la mitad de lo que costó: es arrancar con su nombre (T-064, BA-04). En inglés, *Dismantle* |
+| Virote | El proyectil de la ballesta: atraviesa la fila de enemigos de su carril (T-064). En inglés, *bolt* |
 
 No se usa la palabra "combinar": se confundía con fusionar.
 
@@ -72,6 +76,7 @@ Desde T-059 las reglas están partidas por tema en `mecanicas/`. Toda task lee e
 | Enemigos, tropas de los brotes 2 y 3, tropas reutilizadas, nivel y fuerza de los enemigos, sobrecarga | `mecanicas/enemigos.md` |
 | Jefes: Creeper, Elk Cloner, Brain, Morris y Michelangelo; la regla de los que avanzan por el tablero (T-061) | `mecanicas/jefes.md` |
 | Infundir, escudo, inventos, fuego, hielo, fusionar, arrancar, nivel y ficha de información | `mecanicas/plantas.md` |
+| Artilugios de Ada: la ballesta (T-064) | `mecanicas/artilugios.md` |
 | Menú de inicio y partida guardada, Invernadero y ruta, progreso permanente, semillas, Laboratorio de Patty, nivel base, jugadores, tours, viñetas y nombre del jugador | `mecanicas/interfaz-y-progreso.md` |
 | Reglas ya implementadas (cómo quedó cada una, task a task) | `mecanicas/historial.md` |
 

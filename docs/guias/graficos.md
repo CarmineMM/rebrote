@@ -10,7 +10,7 @@ Desde T-059 la guía está partida por temas en `graficos/`. Una task lee este �
 |---|---|
 | Una tropa o un jefe (cómo se ve, cómo reacciona) | `combate.md`; si suena, `sonido.md` |
 | Cómo se anima un evento del combate | `combate.md` |
-| Plantas, cartas, minas, muro, inventos, subir de nivel, la ficha, el icono | `plantas.md` |
+| Plantas, cartas, minas, muro, inventos, la ballesta y los artilugios, subir de nivel, la ficha, el icono | `plantas.md` |
 | El suelo del tablero, un paisaje, el escenario de un acto | `escenario.md` |
 | HUD, menús, portada, Invernadero, ruta, tours | `menus.md` (no hace falta `base.md` si no anima nada) |
 | Un texto que ve el jugador | lista "Texto nuevo en pantalla" de `menus.md` y `../idiomas.md` |
@@ -28,7 +28,7 @@ La numeración de antes se mantiene en los títulos, porque las tasks y los ADR 
 | 1. Principios; 3. Coordenadas y perspectiva; 4. Pantalla completa; 9. Capas; 10. Cómo se pinta el arte (el estilo y la escala de arte); 11. Cómo se anima; 12. Niveles gráficos; 13. Rendimiento | `base.md` |
 | 2. Dónde está cada cosa | `../mapa.md`, generado; lo que no es código, en `desarrollo.md` |
 | 5. Combate en pantalla; de la 7, los enemigos (quemado, acorazado, escupidor, tropas del brote 2, Creeper, nivel, aura, acelerado, frenado) | `combate.md` |
-| 6. Arrastrar y fusionar; 7. Cartas, minas e infundir, con Poderes; 8. Subir de nivel y ficha; de la 10, la paleta de referencia; 17. Icono del juego | `plantas.md` |
+| 6. Arrastrar y fusionar; 7. Cartas, minas e infundir, con Poderes y la ballesta de Ada; 8. Subir de nivel y ficha; de la 10, la paleta de referencia; 17. Icono del juego | `plantas.md` |
 | De la 10, el suelo del tablero y el escenario por acto | `escenario.md` |
 | 14. Menú de inicio y portada; 15. Tours de ayuda | `menus.md` |
 | 16. Sonido, con Música de fondo | `sonido.md` |

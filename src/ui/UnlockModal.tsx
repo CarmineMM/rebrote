@@ -1,11 +1,12 @@
 /**
- * Aviso de lo desbloqueado al empezar una ronda (T-009, `UnlockModal`): "¡YA LO TIENES!" con una tarjeta por cosa nueva
- * (dibujo, nombre y una linea de como se usa), con Boxer o Patty presentandola; el juego espera en pausa hasta
- * aceptarlo.
+ * Aviso de lo desbloqueado al empezar una ronda (T-009, `UnlockModal`): "¡YA LO TIENES!" con una tarjeta por cosa nueva.
+ *
+ * Cada tarjeta lleva dibujo, nombre y una linea de como se usa, con Boxer, Patty o Ada presentandola; el juego espera en
+ * pausa hasta aceptarlo.
  */
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { sfx } from '../game/audio/sfx';
-import { MINE } from '../game/config/balance';
+import { CROSSBOW, MINE } from '../game/config/balance';
 import type { OutbreakId } from '../game/core/outbreaks';
 import type { UnlockInfo, UnlockItem } from '../game/EventBus';
 import { CAST } from '../game/view/characters/cast';
@@ -133,6 +134,10 @@ function describe(t: Dictionary['unlock'], items: readonly UnlockItem[]): Shown[
           title: t.uproot.title,
           text: t.uproot.text,
         });
+        break;
+      // T-064: la ballesta de Ada, en la ronda 1 del brote 6. La presenta ella.
+      case 'crossbow':
+        shown.push({ key: item.id, icon: <CardIcon card="crossbow" />, title: t.crossbow.title, text: t.crossbow.text(CROSSBOW.pierce) });
         break;
     }
   }

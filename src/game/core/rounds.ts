@@ -10,6 +10,7 @@ import type { Cell } from './board';
 import { enemyPower, isAsleep, isBoss, isDefeated, rollEnemyLevel, sneaks, spawnEnemy, type Enemy, type EnemyKind } from './combat';
 import type { CardId, MatchState } from './match';
 import { outbreakIndex, outbreakScript, outbreaksBefore, roundCount, type OutbreakId } from './outbreaks';
+import { isGadgetKind } from './gadgets';
 import type { ElementType } from './plants';
 import { creditRound } from './seeds';
 import { chooseLanding, findStatue, hasStatue, landStatue, sleepsOnBoard, statueColumnAt, wakeStatue } from './statue';
@@ -32,7 +33,9 @@ export type Feature =
   | 'shield'
   | 'shieldInfuse'
   // Arrancar una disparadora o un muro (T-046), en la ronda 4 del brote 3.
-  | 'uproot';
+  | 'uproot'
+  // Montar la ballesta (T-064), el primer artilugio de Ada, en la ronda 1 del brote 6 (BA-10).
+  | 'crossbow';
 
 /** Todas las `Feature`, para comprobar las que trae una partida guardada (`MatchState.carried`). Sin una, no compila. */
 const FEATURE_SET: Record<Feature, true> = {
@@ -46,6 +49,7 @@ const FEATURE_SET: Record<Feature, true> = {
   shield: true,
   shieldInfuse: true,
   uproot: true,
+  crossbow: true,
 };
 
 export function isFeature(value: unknown): value is Feature {
@@ -334,9 +338,12 @@ export function unlockRound(outbreak: OutbreakId, feature: Feature): number | nu
   return index < 0 ? null : index;
 }
 
-/** Lo que hay que tener desbloqueado para sembrar la carta en una casilla vacia. El escudo, para el muro (T-024, T-037). */
+/**
+ * Lo que hay que tener desbloqueado para sembrar la carta en una casilla vacia. El escudo, para el muro (T-024, T-037); un
+ * artilugio, para montarlo (T-064).
+ */
 export function sowFeature(card: CardId): Feature {
-  if (card === 'shooter' || card === 'shield') return card;
+  if (card === 'shooter' || card === 'shield' || isGadgetKind(card)) return card;
   return card === 'fire' ? 'fireMine' : 'iceMine';
 }
 
@@ -349,13 +356,18 @@ export function infuseFeature(element: ElementType): Feature {
   return element === 'fire' ? 'fireInfuse' : 'iceInfuse';
 }
 
-/** Cartas de la bandeja, en orden. La del escudo (T-024) va la ultima: llega en el brote 2. */
-const CARDS: readonly CardId[] = ['shooter', 'fire', 'ice', 'shield'];
+/**
+ * Cartas de la bandeja, en orden. La del escudo (T-024) va detras de las plantas: llega en el brote 2. La de la ballesta
+ * (T-064, BA-06), la quinta, al final: es un artilugio.
+ */
+export const CARDS: readonly CardId[] = ['shooter', 'fire', 'ice', 'shield', 'crossbow'];
 
-/** Cartas de la bandeja: las que ya se pueden jugar de alguna forma (sembrar o infundir). Las bloqueadas no se ven. */
+/** Cartas de la bandeja: las que ya se pueden jugar de alguna forma (sembrar, montar o infundir). Las bloqueadas no se ven. */
 export function availableCards(state: MatchState): CardId[] {
   const unlocked = unlockedNow(state);
-  return CARDS.filter((card) => unlocked.has(sowFeature(card)) || (card !== 'shooter' && unlocked.has(infuseFeature(card))));
+  return CARDS.filter(
+    (card) => unlocked.has(sowFeature(card)) || (card !== 'shooter' && !isGadgetKind(card) && unlocked.has(infuseFeature(card))),
+  );
 }
 
 /** Elementos que ya se pueden infundir. */

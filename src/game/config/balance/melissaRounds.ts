@@ -14,15 +14,15 @@ import { ALL_LANES as ALL } from './match';
  * Skipper en la 4 y el acorazado en la 5; desde la 6, todo mezclado. Niveles (B6-04): rondas 1 y 2, del 4 al 7; 3 y 4, del 4
  * al 8; de la 5 a la 8, del 5 al 9 (`high`). El tope de nivel de las disparadoras sigue en 5 (B6-05).
  *
- * Deja sitio para lo que viene: la ballesta se desbloquea en la ronda 1 (T-064), y Melissa, su envio masivo al empezar cada
+ * Deja sitio para lo que viene: la ballesta ya se desbloquea en la ronda 1 (T-064), y Melissa, su envio masivo al empezar cada
  * ataque (los cinco carriles, antes de los 4 s del primer grupo), su escolta y la pelea final llegan con T-065, que hace el
  * guion definitivo. Hasta entonces la ronda 8 acaba como las demas y el brote se gana sin jefe. PROVISIONAL: se ajusta con
  * `npm run sim` en T-065.
  */
 export const MELISSA_ROUNDS: readonly RoundScript[] = [
   {
-    // Copycat, pocos a la vez. Aqui llegara la ballesta (T-064).
-    unlocks: [],
+    // Copycat, pocos a la vez. Llega la ballesta (T-064, BA-10), y la presenta Ada (`presenter` del brote).
+    unlocks: ['crossbow'],
     levels: ENEMY_LEVELS.tables.from4to7,
     groups: [
       { atMs: 4_000, kind: 'copycat', lanes: [2] },

@@ -1,6 +1,7 @@
 /**
  * Numeros de la partida (T-059, regla 2): tablero, nivel y premios, costes, arrancar, moneda, velocidad, vidas y semillas.
  */
+import { CROSSBOW } from './gadgets';
 
 /** Tamano del tablero en casillas. Donde y como se pinta en pantalla vive en src/game/view/layout.ts. */
 export const BOARD = {
@@ -29,6 +30,8 @@ export const COSTS = {
   ice: 75, // PROVISIONAL
   /** Escudo (T-024, E-05): sembrar un muro o infundir una disparadora de un canon. PROVISIONAL. */
   shield: 150,
+  /** Ballesta (T-064, BA-02): montarla. Su numero esta con los demas de la ballesta (`CROSSBOW`). */
+  crossbow: CROSSBOW.cost,
 } as const;
 
 /**

@@ -2,14 +2,18 @@
  * Combate como simulacion pura por pasos (ADR-0008). `stepCombat` avanza la partida un trozo de tiempo
  * y cuenta lo que paso; la escena solo pinta el estado y anima los eventos. Todo en casillas y milisegundos.
  */
-import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, ENEMY_LEVELS, ENEMY_POWER, FIRE, HOP, ICE, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
+import { BOARD, BRAIN, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, ENEMY_LEVELS, ENEMY_POWER, FIRE, HOP, ICE, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
 import type { BoardPoint, Cell } from './board';
 import type { MatchState, Mine, Sown } from './match';
 import { damageMultiplier, fireRateMultiplier, plantMaxHp, type MineElement, type Shooter } from './plants';
 import { compoundGrowth } from './levels';
+import { boltPierces, boltReach, createBolt, gadgetMaxHp, movedBolt, type Bolt } from './gadgets';
+import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from './lanePath';
 import { hasOverload, type OutbreakId } from './outbreaks';
 import { cutRound, emptyStatue } from './statueTopple';
 import { troopVariant } from './variants';
+
+export { hopLanding, isShield, waveReach } from './lanePath';
 
 export type EnemyKind = keyof typeof ENEMIES;
 
@@ -242,6 +246,12 @@ export type CombatEvent =
   | { readonly type: 'shot'; readonly cell: Cell; readonly bullet: Bullet; readonly cannon: number }
   | { readonly type: 'hit'; readonly bulletId: number; readonly enemyId: number; readonly at: BoardPoint }
   | { readonly type: 'bulletGone'; readonly bulletId: number }
+  /** La ballesta (T-064) dispara un virote; ya en `MatchState.bolts`. */
+  | { readonly type: 'boltShot'; readonly cell: Cell; readonly bolt: Bolt }
+  /** El virote atraviesa a un enemigo: `order` es su puesto en la fila (0, el primero, con el dano entero; BA-01). */
+  | { readonly type: 'boltHit'; readonly boltId: number; readonly enemyId: number; readonly damage: number; readonly order: number; readonly at: BoardPoint }
+  /** El virote desaparece: atraveso a todos los que podia o salio del tablero. */
+  | { readonly type: 'boltGone'; readonly boltId: number }
   | { readonly type: 'bite'; readonly enemyId: number; readonly cell: Cell }
   /** Un escupidor escupe (T-007): el escupitajo nace en su centro. */
   | { readonly type: 'spat'; readonly enemyId: number; readonly spit: Spit }
@@ -501,6 +511,7 @@ export function poemDamage(): number {
 function sownFullHp(sown: Sown): number {
   if (sown.kind === 'shooter') return plantMaxHp(sown.shooter);
   if (sown.kind === 'ice') return sown.maxHp;
+  if (sown.kind === 'crossbow') return gadgetMaxHp(sown);
   return sown.kind === 'mine' ? MINE.hp : SHIELD.wallHp;
 }
 
@@ -1047,6 +1058,22 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       bullets.push({ ...bullet, x: to });
     }
   }
+  // Virotes de la ballesta (T-064): atraviesan la fila de su carril (`boltPierces`), en el orden en que la tocan.
+  const bolts: Bolt[] = [];
+  for (const bolt of state.bolts) {
+    const to = boltReach(bolt, dtMs);
+    const lane = enemies.filter((e) => e.lane === bolt.lane && e.hp > 0 && !isOutOfReach(e));
+    const pierced = boltPierces(bolt, lane.map((e) => ({ id: e.id, front: enemyFront(e), x: e.x })), to);
+    for (const { id, damage, order } of pierced) {
+      const target = lane.find((e) => e.id === id) as Mutable<Enemy>;
+      target.hp -= damage;
+      events.push({ type: 'boltHit', boltId: bolt.id, enemyId: id, damage, order, at: { x: Math.max(bolt.x, enemyFront(target)), y: bolt.lane + 0.5 } });
+      if (target.hp <= 0) fall(target);
+    }
+    const moved = movedBolt(bolt, pierced, to);
+    if (moved) bolts.push(moved);
+    else events.push({ type: 'boltGone', boltId: bolt.id });
+  }
   // Sin su jefe (T-008, T-026), sus copias y los demas se desconectan: la partida esta ganada. Nadie deja copia, y los
   // versos en vuelo se deshacen. Igual al tumbar la estatua dormida (T-061): la ronda se acaba y ella sigue ahi.
   let flying: Verse[] = [...verses, ...sung];
@@ -1081,15 +1108,22 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   const overload = hasOverload(state.outbreak) && nextOverload(state.overload, overloadFill({ outbreak: state.outbreak, enemies: alive }));
   if (overload !== state.overload) events.push({ type: 'overloaded', active: overload });
 
-  // Plantas: recargan y disparan si tienen a quien, una bala por canon. Si la recarga acaba a mitad de paso,
-  // lo que sobra cuenta para el siguiente disparo; una planta que esperaba lista no acumula nada.
+  // Plantas: recargan y disparan si tienen a quien, una bala por canon; la ballesta (T-064), un virote. Si la recarga acaba
+  // a mitad de paso, lo que sobra cuenta para el siguiente disparo; una planta que esperaba lista no acumula nada.
   plants.forEach((lane, laneIndex) =>
     lane.forEach((plant, col) => {
-      if (plant?.kind !== 'shooter') return;
+      if (plant?.kind !== 'shooter' && plant?.kind !== 'crossbow') return;
       const cell = { lane: laneIndex, col };
       let reloadMs = plant.reloadMs - dtMs;
       if (reloadMs <= 0) {
-        if (hasTarget(alive, cell, state.round.phase === 'attack')) {
+        if (!hasTarget(alive, cell, state.round.phase === 'attack')) {
+          reloadMs = 0;
+        } else if (plant.kind === 'crossbow') {
+          const bolt = createBolt(nextId++, cell);
+          bolts.push(bolt);
+          events.push({ type: 'boltShot', cell, bolt });
+          reloadMs = (plant.reloadMs > 0 ? reloadMs : 0) + CROSSBOW.fireIntervalMs;
+        } else {
           const damage = bulletDamage(plant.shooter);
           const effect = bulletEffect(plant.shooter);
           for (let cannon = 0; cannon < plant.shooter.cannons; cannon++) {
@@ -1098,8 +1132,6 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
             events.push({ type: 'shot', cell, bullet, cannon });
           }
           reloadMs = (plant.reloadMs > 0 ? reloadMs : 0) + fireIntervalMs(plant.shooter);
-        } else {
-          reloadMs = 0;
         }
       }
       if (reloadMs !== plant.reloadMs) lane[col] = { ...plant, reloadMs };
@@ -1107,7 +1139,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   );
 
   const round = toppled ? cutRound(state) : state.round;
-  return { ...state, lives, plants, enemies: alive, bullets, spits: [...spits, ...launched], verses: flying, grenades, overload, nextId, round };
+  return { ...state, lives, plants, enemies: alive, bullets, bolts, spits: [...spits, ...launched], verses: flying, grenades, overload, nextId, round };
 }
 
 /**
@@ -1555,70 +1587,6 @@ function stepBrainStealth(e: Mutable<Enemy>, lane: ReadonlyArray<Sown | null>, d
   e.revealMs = Math.max(before - dtMs, exposure, 0);
   if (before <= 0 && e.revealMs > 0) events.push({ type: 'revealed', enemyId: e.id, cause: shielded ? 'shield' : 'blast' });
   else if (before > 0 && e.revealMs <= 0) events.push({ type: 'concealed', enemyId: e.id });
-}
-
-/**
- * ¿Para lo sembrado lo que va por su carril hacia lo de detras (T-024)? El muro y la disparadora con escudo (E-02): ningun
- * disparo enemigo ni salto pasa por encima de ellos, y lo que paran les quita vida (E-01). Las demas plantas y las minas,
- * no: el escupitajo da a lo primero que encuentra, pero los ataques que cruzan el carril por encima de las plantas (los
- * versos del juglar, T-025, y de Elk Cloner, T-026) atraviesan todo lo que no es escudo.
- */
-export function isShield(sown: Sown | null | undefined): boolean {
-  if (!sown) return false;
-  // El muro de hielo del poder (T-021, O-11) es un muro: para lo de detras como el escudo.
-  return sown.kind === 'wall' || sown.kind === 'ice' || (sown.kind === 'shooter' && sown.shooter.element === 'shield');
-}
-
-/**
- * Lo que alcanza un ataque que cruza el carril por encima de las plantas al ir de `from` a `to` (hacia la izquierda), como
- * una onda (T-024; la usan los versos del juglar, T-025, y los de Elk Cloner, T-026): las columnas de todo lo sembrado cuyo
- * centro cruza, de derecha a izquierda, hasta el primer escudo, que lo recibe y lo para. Lo que hay detras de un escudo no
- * recibe nada. `blockedAt` es la columna del escudo que lo paro, o null si sigue. Cruza el centro que queda en (`to`,
- * `from`]: paso a paso, una onda nunca da dos veces a lo mismo.
- */
-export function waveReach(lane: ReadonlyArray<Sown | null>, from: number, to: number): { readonly cols: number[]; readonly blockedAt: number | null } {
-  const cols: number[] = [];
-  for (let col = lane.length - 1; col >= 0; col--) {
-    const center = col + 0.5;
-    if (!lane[col] || center > from || center <= to) continue;
-    cols.push(col);
-    if (isShield(lane[col])) return { cols, blockedAt: col };
-  }
-  return { cols, blockedAt: null };
-}
-
-/**
- * Donde cae una unidad que salta por su carril por encima de lo sembrado, de `from` hacia `to` (hacia la izquierda; T-024,
- * para las que salten en el futuro): no puede pasar por encima de un escudo. Si hay uno entre medias (o justo donde iba a
- * caer), se queda delante de el, a `reach` de su centro, para morderlo; si ya estaba ahi, no se mueve. Las demas plantas
- * y las minas no la paran.
- */
-export function hopLanding(lane: ReadonlyArray<Sown | null>, from: number, to: number, reach: number): number {
-  for (let col = lane.length - 1; col >= 0; col--) {
-    const center = col + 0.5;
-    if (center >= from) continue;
-    if (center < to) break;
-    if (isShield(lane[col])) return Math.min(from, center + reach);
-  }
-  return to;
-}
-
-/** Columna de lo primero sembrado cuyo centro alcanza un escupitajo al ir de `from` a `to` (hacia la izquierda). */
-function firstSownInPath(lane: ReadonlyArray<Sown | null>, from: number, to: number): number | null {
-  for (let col = lane.length - 1; col >= 0; col--) {
-    const center = col + 0.5;
-    if (lane[col] && center <= from && center >= to) return col;
-  }
-  return null;
-}
-
-/** Columna de lo sembrado (planta o mina) que el enemigo en `x` tiene justo delante, a su alcance; null si no toca nada. */
-function bittenColumn(lane: ReadonlyArray<Sown | null>, x: number, reach: number): number | null {
-  for (let col = lane.length - 1; col >= 0; col--) {
-    const gap = x - (col + 0.5);
-    if (lane[col] && gap >= 0 && gap <= reach) return col;
-  }
-  return null;
 }
 
 /** Primer enemigo vivo del carril que la bala alcanza al ir de `from` a `to`. Los que ya quedaron atras no cuentan. */
