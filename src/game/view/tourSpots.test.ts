@@ -138,4 +138,18 @@ describe('lo que senala un tour de ayuda (T-013)', () => {
       expect(tourCells(state).iceWallCell).toEqual({ lane: 2, col: 5 });
     });
   });
+
+  describe('la ballesta de Ada (T-064)', () => {
+    /** Ronda 1 del brote 6, la de la ballesta, con saldo de sobra. */
+    const crossbowRound = () => earn(createMatch(undefined, 0, 'melissa'), 10_000);
+
+    it('se monta donde se sembraria y, montada, se senala ella con su carril; no cuenta como disparadora', () => {
+      expect(tourCells(crossbowRound()).sowCell).toEqual({ lane: 2, col: 0 });
+      expect(tourCells(crossbowRound()).crossbow).toBeNull();
+      const state = sow(crossbowRound(), 'crossbow', { lane: 2, col: 0 });
+      expect(tourCells(state).crossbow).toEqual({ lane: 2, col: 0 });
+      expect(tourCells(state).shooter).toBeNull();
+      expect(tourCells(state).sowCell).toEqual({ lane: 2, col: 1 });
+    });
+  });
 });

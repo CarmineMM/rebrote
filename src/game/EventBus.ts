@@ -223,8 +223,9 @@ export interface LevelUpPanel {
 export interface PlantPanel {
   /** Casilla de la planta ("carril:columna"): cambia al seleccionar otra. */
   id: string;
-  subject: 'shooter' | 'wall';
-  /** Nivel de la disparadora; 1 en un muro, que no tiene. */
+  /** Disparadora, muro (T-024) o ballesta de Ada (T-064): esta no sube de nivel y se desmonta en vez de arrancarse. */
+  subject: 'shooter' | 'wall' | 'crossbow';
+  /** Nivel de la disparadora; 1 en un muro o una ballesta, que no tienen. */
   level: number;
   /** Tramo de color de la medallita (cambia cada 5 niveles), para pintar la misma en el panel; null en nivel 1, que no lleva. */
   medalTier: number | null;
@@ -233,7 +234,7 @@ export interface PlantPanel {
    * de la ronda que deja subir (T-046, AR-10). Entonces el panel solo trae "Arrancar".
    */
   levelUp: LevelUpPanel | null;
-  /** Lo que devuelve arrancarlo (T-046), o null si en esta partida aun no se puede arrancar. */
+  /** Lo que devuelve arrancarlo (T-046) o desmontarla, o null si en esta partida aun no se puede arrancar. */
   uproot: number | null;
   /**
    * Donde se apoya el panel: sobre la cabeza de la planta, o bajo sus pies si arriba no cabe; si tampoco (un movil en
@@ -331,10 +332,10 @@ export interface RoundInfo {
 
 /**
  * Algo nuevo que se puede usar desde esta ronda (T-009). Infundir fuego y hielo llegan juntos y se cuentan como uno.
- * `levelCap` es el tope de nivel nuevo de las disparadoras.
+ * `levelCap` es el tope de nivel nuevo de las disparadoras; `crossbow`, la ballesta de Ada (T-064).
  */
 export type UnlockItem =
-  | { id: 'shooter' | 'levelUp' | 'fireMine' | 'iceMine' | 'infuse' | 'fuse' | 'shield' | 'shieldInfuse' | 'uproot' }
+  | { id: 'shooter' | 'levelUp' | 'fireMine' | 'iceMine' | 'infuse' | 'fuse' | 'shield' | 'shieldInfuse' | 'uproot' | 'crossbow' }
   | { id: 'levelCap'; level: number };
 
 /** Aviso de lo desbloqueado al empezar una ronda (T-009). Sale de `roundUnlocks` en core. */
@@ -459,10 +460,15 @@ export type TourSpotId =
   | 'relocateTo'
   | 'grenadeCell'
   | 'grenadeBlast'
-  | 'iceWallCells';
+  | 'iceWallCells'
+  // La ballesta montada (T-064)
+  | 'crossbow';
 
-/** Zonas del tablero que un tour ilumina con su contorno (T-013): el carril de una disparadora y el borde por donde se cuelan. */
-export type TourAreaId = 'shooterLane' | 'exit';
+/**
+ * Zonas del tablero que un tour ilumina con su contorno (T-013): el carril de una disparadora, el de la ballesta (T-064) y el
+ * borde por donde se cuelan.
+ */
+export type TourAreaId = 'shooterLane' | 'crossbowLane' | 'exit';
 
 /** Elipse en coordenadas de la pagina: centro y radios. */
 export interface TourSpot {
@@ -498,7 +504,9 @@ export type TourArtKey =
   | 'worm'
   // Poderes (T-021): la granada encendida y un bloque del muro de hielo.
   | 'grenade'
-  | 'iceBlock';
+  | 'iceBlock'
+  // La ballesta de Ada (T-064), con la cuerda tensa y el virote cargado.
+  | 'crossbow';
 /**
  * Los dibujos y, con un escenario de otro suelo (T-054), la franja del suelo de esos dibujos (`tourGroundUrl`): sin ella,
  * la del jardin, que pinta el CSS.
@@ -522,6 +530,8 @@ export type PlayerAction =
   | { type: 'fuse' }
   /** Arranco una disparadora o un muro (T-046). */
   | { type: 'uproot' }
+  /** Desmonto un artilugio (T-064): la ballesta. */
+  | { type: 'dismantle' }
   /** Tomo un poder del panel (T-021). */
   | { type: 'powerPicked'; power: PowerId }
   /** Uso un poder (T-021): recoloco una disparadora, lanzo la granada o puso el muro de hielo. */

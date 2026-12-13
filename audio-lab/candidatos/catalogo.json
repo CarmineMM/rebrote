@@ -471,6 +471,193 @@
       ]
     },
     {
+      "id": "setUp",
+      "about": "Montar la ballesta de Ada (T-064): golpe de tablas en el cesped y el clic del pestillo de laton",
+      "spec": {
+        "bus": "world",
+        "volume": 0.75,
+        "maxVoices": 2,
+        "minGapMs": 60,
+        "burst": 2,
+        "pitchJitter": 0.6,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/setUp",
+          "source": "Kenney Impact Sounds: `impactPlank_medium_001.ogg` + Kenney Impact Sounds: `footstep_grass_002.ogg` (recortado 0-240 ms, -8 dB) + Kenney RPG Audio: `metalLatch.ogg` (-8 dB, +140 ms)",
+          "seconds": 0.475
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/setUp/1",
+          "source": "Kenney Impact Sounds: `impactWood_medium_002.ogg` + Kenney RPG Audio: `metalClick.ogg` (-6 dB, +110 ms)",
+          "seconds": 0.448,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/setUp/2",
+          "source": "Kenney RPG Audio: `doorClose_2.ogg` (-2 dB) + Kenney RPG Audio: `metalLatch.ogg` (-10 dB, +160 ms)",
+          "seconds": 0.56,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/setUp/3",
+          "source": "Kenney Impact Sounds: `impactWood_heavy_001.ogg` (-3 dB) + Kenney Impact Sounds: `impactWood_light_001.ogg` (-6 dB, +120 ms)",
+          "seconds": 0.383,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "crossbowShot",
+      "about": "Disparo de la ballesta (T-064): la cuerda que se suelta (un pluck grave) y el golpe de la madera",
+      "spec": {
+        "bus": "world",
+        "volume": 0.45,
+        "maxVoices": 3,
+        "minGapMs": 60,
+        "burst": 2,
+        "pitchJitter": 1,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/crossbowShot",
+          "source": "Kenney Interface Sounds: `pluck_001.ogg` (velocidad 0.42, sin agudos por encima de 2000 Hz) + Kenney Impact Sounds: `impactWood_light_002.ogg` (-8 dB)",
+          "seconds": 0.233
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/crossbowShot/1",
+          "source": "Kenney Interface Sounds: `pluck_002.ogg` (velocidad 0.5, sin agudos por encima de 2200 Hz) + Kenney RPG Audio: `knifeSlice.ogg` (recortado 0-220 ms, -10 dB, +30 ms)",
+          "seconds": 0.278,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/crossbowShot/2",
+          "source": "Kenney Interface Sounds: `pluck_001.ogg` (velocidad 0.55, sin agudos por encima de 2400 Hz) + Kenney RPG Audio: `drawKnife2.ogg` (recortado 0-260 ms, -12 dB)",
+          "seconds": 0.197,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/crossbowShot/3",
+          "source": "Kenney Interface Sounds: `pluck_001.ogg` (velocidad 0.36, sin agudos por encima de 1800 Hz, eco de 60 ms)",
+          "seconds": 0.318,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "boltHit",
+      "about": "El virote da al primer enemigo (T-064): golpe seco, mas gordo que el de una semilla",
+      "spec": {
+        "bus": "world",
+        "volume": 0.42,
+        "maxVoices": 3,
+        "minGapMs": 60,
+        "burst": 2,
+        "pitchJitter": 1.2,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/boltHit",
+          "source": "Kenney Impact Sounds: `impactPlank_medium_000.ogg` (sin agudos por encima de 3000 Hz, -2 dB) + Kenney Impact Sounds: `impactPunch_medium_002.ogg` (-6 dB)",
+          "seconds": 0.424
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/boltHit/1",
+          "source": "Kenney Impact Sounds: `impactPunch_medium_002.ogg`",
+          "seconds": 0.355,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/boltHit/2",
+          "source": "Kenney Impact Sounds: `impactWood_medium_003.ogg` (sin agudos por encima de 2600 Hz) + jsfxr: receta `hitThud` (-6 dB)",
+          "seconds": 0.33,
+          "recipes": [
+            {
+              "name": "hitThud",
+              "code": "7BMHBGL5s2mfnjRaPBXcGPaESR2tEfw1UYbSHTPvtiwTzDYQppf6fBXcvDxjnRZ2SMRhyMDa35UECYUw9JzZsVF74gD1PEMvUcpHSLj26a88e4LeXkLSpCEMV"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boltPierce",
+      "about": "El virote atraviesa a los siguientes (T-064): golpecitos flojos y escalonados, no cuatro golpes enteros",
+      "spec": {
+        "bus": "world",
+        "volume": 0.2,
+        "maxVoices": 3,
+        "minGapMs": 70,
+        "burst": 3,
+        "pitchJitter": 1.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/boltPierce",
+          "source": "Kenney Impact Sounds: `impactSoft_medium_004.ogg` (sin agudos por encima de 2600 Hz)",
+          "seconds": 0.144
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/boltPierce/1",
+          "source": "Kenney Impact Sounds: `impactGeneric_light_001.ogg` (sin agudos por encima de 2000 Hz)",
+          "seconds": 0.115,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/boltPierce/2",
+          "source": "Kenney Impact Sounds: `footstep_carpet_001.ogg` (recortado 0-200 ms)",
+          "seconds": 0.142,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "dismantle",
+      "about": "Desmontar la ballesta (T-064): la madera que cruje al plegarse y la moneda que vuelve",
+      "spec": {
+        "bus": "world",
+        "volume": 0.75,
+        "maxVoices": 2,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/dismantle",
+          "source": "Kenney RPG Audio: `creak2.ogg` (recortado 0-320 ms, -4 dB) + Kenney Impact Sounds: `impactWood_light_003.ogg` (-4 dB, +90 ms) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-450 ms, -6 dB, +220 ms)",
+          "seconds": 0.559
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/dismantle/1",
+          "source": "Kenney RPG Audio: `metalLatch.ogg` (-4 dB) + Kenney Impact Sounds: `impactPlank_medium_002.ogg` (-6 dB, +80 ms) + Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-400 ms, -6 dB, +200 ms)",
+          "seconds": 0.5,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/dismantle/2",
+          "source": "Kenney RPG Audio: `creak1.ogg` (recortado 0-400 ms, -6 dB) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-450 ms, -6 dB, +180 ms)",
+          "seconds": 0.456,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "plantDestroyed",
       "about": "Una planta o una mina se rompen a mordiscos: golpe sordo y hojas",
       "spec": {
@@ -2833,7 +3020,7 @@
     },
     {
       "id": "voiceAda",
-      "about": "Ada habla en una viñeta (T-062): un pluc mas agudo y seco que el de Patty, de adolescente con prisa",
+      "about": "Ada habla en una viñeta (T-062): un pluc mas agudo y seco que el de Patty, de adolescente con prisa. Elegido de oido por Carmine (13 dic 2026)",
       "spec": {
         "bus": "ui",
         "volume": 0.36,

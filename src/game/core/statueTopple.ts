@@ -7,13 +7,14 @@
  */
 import { ENEMIES, MICHELANGELO } from '../config/balance';
 import type { CombatEvent, Enemy, EnemyKind, Statue } from './combat';
+import { isFiringPiece } from './gadgets';
 import type { MatchState, Sown } from './match';
 import { outbreakScript, roundCount } from './outbreaks';
 import type { RoundState } from './rounds';
 
 /**
- * Vida entera de la estatua dormida al vaciarse con `shooters` disparadoras sembradas (MI-03): la que tenia, `maxHp`, con un
- * `MICHELANGELO.sleep.growthPerPlant` mas por cada una.
+ * Vida entera de la estatua dormida al vaciarse con `shooters` piezas que disparan (MI-03; la ballesta cuenta, BA-07): la
+ * que tenia, `maxHp`, con un `MICHELANGELO.sleep.growthPerPlant` mas por cada una.
  */
 export function refilledMaxHp(maxHp: number, shooters: number): number {
   return maxHp * (1 + MICHELANGELO.sleep.growthPerPlant * shooters);
@@ -56,12 +57,13 @@ export interface EmptiedStatue {
 }
 
 /**
- * La estatua dormida `enemy` se vacia con `plants` sembradas: vuelve llena y crece por cada disparadora (MI-03), y paga lo suyo:
+ * La estatua dormida `enemy` se vacia con `plants` sembradas: vuelve llena y crece por cada pieza que dispara (MI-03: cada
+ * disparadora y, desde T-064, BA-07, cada ballesta; `isFiringPiece`), y paga lo suyo:
  * lo que faltaba por salir con el extra si la tumba (`toppleEndsRound`) o, si no, `MICHELANGELO.sleep.reward`.
  */
 export function emptyStatue(state: Pick<MatchState, 'outbreak' | 'round'>, enemy: Enemy, plants: readonly (readonly (Sown | null)[])[]): EmptiedStatue {
   const current = enemy.statue as Statue;
-  const shooters = plants.reduce((sum, lane) => sum + lane.filter((sown) => sown?.kind === 'shooter').length, 0);
+  const shooters = plants.reduce((sum, lane) => sum + lane.filter(isFiringPiece).length, 0);
   const maxHp = refilledMaxHp(current.maxHp, shooters);
   const toppled = toppleEndsRound(state);
   const reward = toppled ? toppleReward(state) : MICHELANGELO.sleep.reward;

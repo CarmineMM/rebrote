@@ -225,6 +225,31 @@ export function TourPicture({ id, art }: TourPictureProps) {
         </>
       );
       break;
+    // T-064: la carta de la ballesta vuela a la tierra y la ballesta se monta alli, como el muro.
+    case 'crossbowSetUp':
+      scene = (
+        <>
+          {card('crossbow', 'pic-fly')}
+          <span className="pic-mound" />
+          {pic('crossbow', 'pic-at-mound pic-pop is-crossbow', <CardIcon card="crossbow" />)}
+        </>
+      );
+      break;
+    // El virote cruza la fila: el primer gusano recibe el golpe entero y los de detras, el suyo, cada uno con su destello.
+    case 'crossbowPierce':
+      scene = (
+        <>
+          {pic('crossbow', 'pic-crossbow-left is-crossbow', <CardIcon card="crossbow" />)}
+          {worm('is-row pic-row-a')}
+          {worm('is-row pic-row-b')}
+          {worm('is-row pic-row-c')}
+          <span className="pic-bolt" />
+          <span className="pic-pierce is-a" />
+          <span className="pic-pierce is-b" />
+          <span className="pic-pierce is-c" />
+        </>
+      );
+      break;
     // Poderes (T-021). Recolocar: la disparadora salta en curva de su monton de tierra a otro y brota alli.
     case 'relocate':
       scene = (

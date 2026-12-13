@@ -1,6 +1,7 @@
 /**
- * Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`,
- * `IceBlock`), `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`).
+ * Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`),
+ * `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`). Desde T-064, tambien lo montado:
+ * los artilugios (`Crossbow`, en `gadgets.ts`).
  */
 import { BOARD, COSTS, LIVES, MINE, SHIELD, UPROOT } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
@@ -23,13 +24,17 @@ import {
 } from './plants';
 import { NO_BASE_LEVEL, isBaseLevel } from './baseLevel';
 import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
+import { createCrossbow, gadgetMaxHp, isGadgetKind, type Bolt, type Crossbow, type GadgetKind } from './gadgets';
 import { loadoutSlots, type CarriedPower, type PowerSlot } from './powers';
 import { createRound, infuseFeature, isUnlocked, levelCap, levelCapRaisedAfter, sowFeature, type Feature, type RoundState } from './rounds';
 import { newMatchSeeds, type MatchSeeds } from './seeds';
 import { statueBlocks } from './statue';
 
-/** Cartas que se pueden jugar desde el HUD: la disparadora y los elementos (fuego, hielo y, desde T-024, escudo). */
-export type CardId = 'shooter' | ElementType;
+/**
+ * Cartas que se pueden jugar desde el HUD: la disparadora, los elementos (fuego, hielo y, desde T-024, escudo) y los
+ * artilugios (T-064: la ballesta), que se montan en una casilla vacia.
+ */
+export type CardId = 'shooter' | ElementType | GadgetKind;
 
 /** Disparadora sembrada: lo que es (`shooter`) y como esta en el combate. */
 export interface Plant {
@@ -83,10 +88,10 @@ export interface IceBlock {
 }
 
 /**
- * Lo que ocupa una casilla: una disparadora, una mina, un muro (T-024) o un bloque de hielo (T-021). Los enemigos muerden
- * todo.
+ * Lo que ocupa una casilla: una disparadora, una mina, un muro (T-024), un bloque de hielo (T-021) o un artilugio montado
+ * (T-064, ADR-0030: la ballesta). Los enemigos muerden todo.
  */
-export type Sown = Plant | Mine | Wall | IceBlock;
+export type Sown = Plant | Mine | Wall | IceBlock | Crossbow;
 
 /**
  * Todo lo que forma una partida, incluido el combate. Al cambiar el nivel grafico el juego se recrea
@@ -101,6 +106,8 @@ export interface MatchState {
   readonly plants: ReadonlyArray<ReadonlyArray<Sown | null>>;
   readonly enemies: readonly Enemy[];
   readonly bullets: readonly Bullet[];
+  /** Virotes de las ballestas en vuelo (T-064): atraviesan la fila de su carril. */
+  readonly bolts: readonly Bolt[];
   /** Escupitajos de los escupidores en vuelo (T-007). */
   readonly spits: readonly Spit[];
   /** Versos de los juglares en vuelo (T-025): ondas que cruzan el carril hasta el primer escudo. */
@@ -170,6 +177,7 @@ export function createMatch(
     plants,
     enemies: [],
     bullets: [],
+    bolts: [],
     spits: [],
     verses: [],
     grenades: [],
@@ -184,9 +192,9 @@ export function createMatch(
   };
 }
 
-/** Elemento de la carta, o null si es la disparadora. */
+/** Elemento de la carta, o null si es la disparadora o un artilugio (T-064). */
 export function cardElement(card: CardId): ElementType | null {
-  return card === 'shooter' ? null : card;
+  return card === 'shooter' || isGadgetKind(card) ? null : card;
 }
 
 /** Precio de la carta en el HUD: sembrarla en una casilla vacia, o infundir una disparadora de un canon. */
@@ -227,9 +235,16 @@ export function iceAt(state: MatchState, cell: Cell): IceBlock | null {
   return sown?.kind === 'ice' ? sown : null;
 }
 
+/** Ballesta de la casilla (T-064), o null si no hay. */
+export function crossbowAt(state: MatchState, cell: Cell): Crossbow | null {
+  const sown = sownAt(state, cell);
+  return sown?.kind === 'crossbow' ? sown : null;
+}
+
+
 /**
- * Vida maxima de lo sembrado: la de la disparadora segun sus canones y su elemento, la de la mina, la del muro o la de un
- * bloque de hielo (T-021).
+ * Vida maxima de lo sembrado: la de la disparadora segun sus canones y su elemento, la de la mina, la del muro, la de un
+ * bloque de hielo (T-021) o la de un artilugio (T-064).
  */
 export function sownMaxHp(sown: Sown): number {
   switch (sown.kind) {
@@ -241,6 +256,8 @@ export function sownMaxHp(sown: Sown): number {
       return SHIELD.wallHp;
     case 'ice':
       return sown.maxHp;
+    case 'crossbow':
+      return gadgetMaxHp(sown);
   }
 }
 
@@ -308,9 +325,10 @@ export interface CardPlay {
 }
 
 /**
- * Que pasa al soltar `card` en `cell`. La disparadora se siembra en una casilla vacia. Un elemento se siembra
- * en una casilla vacia (mina, o muro el escudo) o se infunde en una disparadora sin elemento, y cuesta un elemento por canon.
- * Sembrar e infundir cada elemento se desbloquean por separado (T-007: el fuego solo llega antes que infundirlo).
+ * Que pasa al soltar `card` en `cell`. La disparadora se siembra en una casilla vacia, y un artilugio (T-064) se monta en
+ * una. Un elemento se siembra en una casilla vacia (mina, o muro el escudo) o se infunde en una disparadora sin elemento, y
+ * cuesta un elemento por canon. Sembrar e infundir cada elemento se desbloquean por separado (T-007: el fuego solo llega
+ * antes que infundirlo). Sobre un artilugio no se juega nada: ni se infunde ni se fusiona (BA-05).
  */
 export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay {
   const sow = (blocker: PlayBlocker | null): CardPlay => ({ action: 'sow', cost: cardCost(card), multiplier: 1, blocker });
@@ -322,10 +340,11 @@ export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay 
     if (!isUnlocked(state, sowFeature(card))) return sow('locked');
     return sow(canAfford(state.balance, cardCost(card)) ? null : 'insufficient-funds');
   }
-  if (card === 'shooter' || sown.kind !== 'shooter') return sow('occupied');
+  const element = cardElement(card);
+  if (!element || sown.kind !== 'shooter') return sow('occupied');
   const { shooter } = sown;
-  const cost = infusionCost(shooter, card);
-  const blocker = !isUnlocked(state, infuseFeature(card))
+  const cost = infusionCost(shooter, element);
+  const blocker = !isUnlocked(state, infuseFeature(element))
     ? 'locked'
     : !canInfuse(shooter)
       ? 'has-element'
@@ -348,8 +367,8 @@ export function cardTap(state: MatchState, card: CardId, cell: Cell | null): Car
 }
 
 /**
- * Juega la carta en la casilla (siembra o infunde) y cobra su costo. La disparadora nace en el nivel base de la partida
- * (T-023) y cuesta lo mismo. No modifica el estado recibido.
+ * Juega la carta en la casilla (siembra, monta o infunde) y cobra su costo. La disparadora nace en el nivel base de la
+ * partida (T-023) y cuesta lo mismo; al artilugio (T-064) no le toca. No modifica el estado recibido.
  */
 export function playCard(state: MatchState, card: CardId, cell: Cell): MatchState {
   const play = cardPlay(state, card, cell);
@@ -361,7 +380,7 @@ export function playCard(state: MatchState, card: CardId, cell: Cell): MatchStat
   if (play.action === 'infuse' && element) {
     placed = infusedPlant(plantAt(state, cell) as Plant, element);
   } else {
-    placed = element ? createSownElement(element) : createPlant(createShooter(state.baseLevel));
+    placed = element ? createSownElement(element) : card === 'crossbow' ? createCrossbow() : createPlant(createShooter(state.baseLevel));
   }
   const plants = state.plants.map((lane, laneIndex) =>
     laneIndex === cell.lane ? lane.map((sown, col) => (col === cell.col ? placed : sown)) : lane,
@@ -594,12 +613,13 @@ export function levelUpPlant(state: MatchState, cell: Cell): MatchState {
 }
 
 /**
- * Moneda gastada en lo sembrado (T-046): lo de la disparadora (`Plant.spent`) o lo que cuesta un muro, que no cambia
- * (AR-04). Null en lo que no se arranca: las minas, que se gastan solas o se arrastran para infundir, y el muro de hielo
- * del invento.
+ * Moneda gastada en lo sembrado (T-046): lo de la disparadora (`Plant.spent`) o lo que cuesta un muro o una ballesta (T-064,
+ * BA-04), que no cambia (AR-04). Null en lo que no se arranca: las minas, que se gastan solas o se arrastran para infundir,
+ * y el muro de hielo del invento.
  */
 export function sownSpent(sown: Sown): number | null {
   if (sown.kind === 'shooter') return sown.spent;
+  if (sown.kind === 'crossbow') return COSTS.crossbow;
   return sown.kind === 'wall' ? COSTS.shield : null;
 }
 
@@ -609,7 +629,7 @@ export function refundOf(spent: number): number {
 }
 
 /**
- * Lo que devolveria arrancar lo sembrado en `cell` (T-046), o null si no se puede: arrancar aun no esta desbloqueado (ni
+ * Lo que devolveria arrancar lo sembrado en `cell` (T-046), o desmontar la ballesta (T-064, BA-04), o null si no se puede: arrancar aun no esta desbloqueado (ni
  * lo trae un brote posterior vencido, regla 15), en la casilla no hay nada o lo que hay no se arranca (`sownSpent`). Se
  * puede siempre, tambien en el ataque (AR-05), y devuelve lo mismo este como este de vida (AR-06).
  */

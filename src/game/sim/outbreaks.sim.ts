@@ -252,3 +252,34 @@ describe('brote 5: Michelangelo (T-056)', () => {
     expect(prepared.seconds).toBeLessThan(plain.seconds);
   });
 });
+
+/**
+ * La ballesta (T-064): los brotes 1 a 5 con y sin ella, cada uno con su bot de referencia, como al rejugarlos con el brote 6
+ * vencido (regla 15). Se anota, no se exige: lo que mira la task es que no sea "tocha" (si los brotes 2 y 4 se acortan mucho,
+ * se baja el tercio o el tope, BA-01) y que la estatua del brote 5 pierda parte de su fuerza. Lo que da esta en
+ * `docs/specs/09-brote-6-melissa.md` ("La ballesta").
+ */
+describe('la ballesta en los brotes 1 a 5 (T-064)', () => {
+  const REFERENCE: ReadonlyArray<readonly [OutbreakId, BotStyle, number]> = [
+    [FIRST_OUTBREAK, SHIELDLESS, 1],
+    ['elkCloner', SHIELDED_STRONG, 1],
+    ['brain', SHIELDED_STRONG, 3],
+    ['morris', AREA_STRONG, 3],
+    ['michelangelo', STATUE_DODGE, 3],
+  ];
+  for (const [outbreak, style, baseLevel] of REFERENCE) {
+    it(`${outbreak}: con y sin ballestas (se anota)`, () => {
+      const armed: BotStyle = { ...style, name: `${style.name}, con ballestas`, crossbows: true };
+      const without = play(outbreak, style, baseLevel);
+      const withCrossbows = play(outbreak, armed, baseLevel);
+      report(outbreak, style, without, baseLevel);
+      report(outbreak, armed, withCrossbows, baseLevel);
+      const wins = (results: readonly SimResult[]) => results.filter((r) => r.outcome === 'won').length;
+      const time = (results: readonly SimResult[]) => minutes(results.reduce((sum, r) => sum + r.timeMs, 0) / results.length);
+      console.log(
+        `\n${outbreak} · ballesta: sin ella ${wins(without)} de ${RUNS} en ${time(without)} min; con ella ${wins(withCrossbows)} de ${RUNS} en ${time(withCrossbows)} min`,
+      );
+      expect(withCrossbows).toHaveLength(RUNS);
+    });
+  }
+});

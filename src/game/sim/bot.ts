@@ -22,6 +22,11 @@
  * Brote 5 (T-056): ninguno siembra en la casilla de la estatua dormida (no se puede). Con `statue: 'dodge'`, ademas, mira la
  * casilla a la que va a saltar (MI-06): no siembra en ella y, si tiene algo que se puede arrancar, lo arranca (T-046) y recupera la
  * mitad. Sin el, siembra como si no estuviera y la estatua le aplasta lo que pille.
+ *
+ * La ballesta (T-064): con `crossbows`, la partida la trae desde la ronda 1 (como con el brote 6 vencido, regla 15) y el bot
+ * monta una en cada carril detras de los muros, que pasan una columna mas adelante, en cuanto la primera columna del carril
+ * tiene sus canones; en el carril de la estatua dormida, que tapa las balas pero no el virote, antes que nada, delante de sus
+ * disparadoras y detras de ella.
  */
 import { BOARD, COSTS, LIMITS } from '../config/balance';
 import type { Cell } from '../core/board';
@@ -31,7 +36,7 @@ import { stepIncome } from '../core/economy';
 import { cardPlay, earn, fusionBlocker, fusePlants, levelUpOffer, levelUpPlant, playCard, plantAt, sownAt, uprootRefund, uprootSown, type CardId, type MatchState } from '../core/match';
 import { outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
 import { createMatch } from '../core/match';
-import { isBossRound, isUnlocked, isWon, roundScript, stepRound } from '../core/rounds';
+import { isBossRound, isUnlocked, isWon, roundScript, stepRound, type Feature } from '../core/rounds';
 import { statueBlocks, statueCell } from '../core/statue';
 
 export interface BotStyle {
@@ -64,6 +69,11 @@ export interface BotStyle {
   readonly areaEarly?: boolean;
   /** Brote 5 (T-056): mira la casilla a la que saltara la estatua (`dodge`): ni siembra en ella y arranca lo que haya. */
   readonly statue?: 'dodge';
+  /**
+   * La ballesta (T-064): la trae desde la ronda 1 y monta una por carril, detras de sus columnas (`crossbowRow`). Sin el, no
+   * la usa aunque este desbloqueada.
+   */
+  readonly crossbows?: boolean;
 }
 
 /**
@@ -77,12 +87,22 @@ function keepsFree(state: MatchState, style: BotStyle, at: Cell): boolean {
 }
 
 /**
- * Columna de los muros del carril: la de detras de sus columnas o, en el carril de la estatua dormida si esta ahi o mas cerca
- * de la salida (T-056), la de justo delante de ella: detras de la estatua las balas no llegan (MI-04) y lo que muerde el muro
- * se lo come tranquilo. -1 si la estatua esta en la columna 0.
+ * Columna de la ballesta (T-064), con `crossbows`: la de detras de sus columnas o, si usa muros, la de despues de ellos, que
+ * no se mueven de su sitio. Con los muros un paso mas adelante (y la ballesta detras) el bot perdia contra Brain: 5 de 10
+ * frente a 9 de 10 sin ballestas, y sin muros la ballesta tan adelantada le costaba el Creeper (4 de 10).
+ */
+const crossbowColumn = (style: BotStyle): number => ownWallColumn(style) + (style.shields === 'never' ? 0 : 1);
+
+/** Columna de los muros, sin contar con la estatua: la de detras de sus columnas. */
+const ownWallColumn = (style: BotStyle): number => style.columns + 1;
+
+/**
+ * Columna de los muros del carril: la de detras de sus columnas (`ownWallColumn`) o, en el carril de la estatua dormida si esta
+ * ahi o mas cerca de la salida (T-056), la de justo delante de ella: detras de la estatua las balas no llegan (MI-04) y lo que
+ * muerde el muro se lo come tranquilo. -1 si la estatua esta en la columna 0.
  */
 function wallColumn(state: MatchState, style: BotStyle, lane: number): number {
-  const own = style.columns + 1;
+  const own = ownWallColumn(style);
   const statue = statueAhead(state, style);
   return statue && statue.lane === lane && statue.col <= own ? statue.col - 1 : own;
 }
@@ -243,7 +263,7 @@ function areaMines(style: BotStyle): Move {
     let best: { at: Cell; hits: number } | null = null;
     // Solo delante de los muros: detras estan sus columnas y la de los muros, que tiene que poder reponer.
     for (let lane = 0; lane < BOARD.lanes; lane++) {
-      for (let col = style.columns + 2; col < BOARD.columns; col++) {
+      for (let col = ownWallColumn(style) + 1; col < BOARD.columns; col++) {
         const at = cell(lane, col);
         if (sownAt(state, at) || keepsFree(state, style, at)) continue;
         const near = (e: Enemy, x: number) => Math.hypot(x - (col + 0.5), e.lane - lane);
@@ -331,7 +351,7 @@ function allWalls(style: BotStyle): Move {
 function hiddenDoor(style: BotStyle): Move {
   return (state) => {
     if (style.shields !== 'always') return null;
-    const wallCol = style.columns + 1;
+    const wallCol = ownWallColumn(style);
     const ready = Array.from({ length: BOARD.lanes }, (_, lane) => (plantAt(state, cell(lane, 0))?.shooter.cannons ?? 0) >= style.cannons);
     if (!ready.every(Boolean)) return null;
     for (const lane of lanesByThreat(state)) {
@@ -407,6 +427,30 @@ function infuseFront(style: BotStyle): Move {
   };
 }
 
+/**
+ * La ballesta (T-064), con `crossbows`: una por carril en su columna (`crossbowColumn`), en cuanto la primera columna del
+ * carril tiene sus canones. En el carril de la estatua dormida (T-056), que tapa las balas pero no el virote (BA-07), antes que
+ * nada: en la primera casilla libre por detras de ella, empezando por la de la ballesta. No ahorra para ella: si no le llega,
+ * sigue montando sus columnas.
+ */
+function crossbowRow(style: BotStyle): Move {
+  return (state) => {
+    if (!style.crossbows || !isUnlocked(state, 'crossbow')) return null;
+    const statue = statueAhead(state, style);
+    for (const lane of lanesByThreat(state)) {
+      if (state.plants[lane].some((sown) => sown?.kind === 'crossbow')) continue;
+      const statueLane = statue?.lane === lane;
+      const ready = (plantAt(state, cell(lane, 0))?.shooter.cannons ?? 0) >= Math.min(style.cannons, LIMITS.maxCannons);
+      if (!statueLane && !ready) continue;
+      const first = statueLane ? Math.min(crossbowColumn(style), statue.col - 1) : crossbowColumn(style);
+      const cols = statueLane ? Array.from({ length: first + 1 }, (_, i) => first - i) : [first];
+      const col = cols.find((c) => c >= 0 && c < BOARD.columns && !sownAt(state, cell(lane, c)) && !keepsFree(state, style, cell(lane, c)));
+      if (col !== undefined && canPlay(state, 'crossbow', cell(lane, col))) return playCard(state, 'crossbow', cell(lane, col));
+    }
+    return null;
+  };
+}
+
 /** Sube la disparadora de nivel mas bajo (de las de delante si empatan), dejando `reserve` en la caja. */
 function levelLowest(reserve: number): Move {
   return (state) => {
@@ -441,6 +485,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
     ...(shieldsReady ? [doorMove(style), ...wallMoves(style)] : []),
     brainMines(style),
     cover(style),
+    crossbowRow(style),
     ...(style.areaEarly ? [areaMines(style)] : []),
     ...(shieldsReady ? [hiddenDoor(style)] : []),
     build(style),
@@ -508,11 +553,13 @@ const LIMIT_MS = 60 * 60 * 1000;
 
 /**
  * Juega el brote `outbreak` entero con el bot `style`, con las preparaciones enteras. `baseLevel`, el nivel con el que
- * nacen sus disparadoras (T-023); sin el, el 1.
+ * nacen sus disparadoras (T-023); sin el, el 1. Con `crossbows` (T-064), la partida trae la ballesta desde la ronda 1, como
+ * con el brote 6 vencido, y nada mas de lo que trae ese brote: se mide solo lo que cambia la ballesta.
  */
 export function simulate(outbreak: OutbreakId, style: BotStyle, seed: number, baseLevel = 1): SimResult {
   const random = seeded(seed);
-  let state = createMatch(undefined, 0, outbreak, false, undefined, baseLevel);
+  const carried: Feature[] = style.crossbows ? ['crossbow'] : [];
+  let state = createMatch(undefined, 0, outbreak, false, undefined, baseLevel, carried);
   let time = 0;
   let thought = -Infinity;
   let bossStart: number | null = null;

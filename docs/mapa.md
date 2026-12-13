@@ -52,6 +52,9 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `cinematicLab.tsx`: Propuestas de las cinematicas (T-049): `npm run dev` y abrir `/proposals/cinematica.html`.
 - `floorLab.tsx`: Galeria de los suelos del tablero (T-050, fase 1): `npm run dev` y abrir `/proposals/suelo.html`.
 - `floorLabScene.ts`: Escena de la galeria de los suelos del tablero (T-050, fase 1): solo con `npm run dev`, en `/proposals/suelo.html`.
+- `gadgetLab.css`: Galeria de artilugios (T-064): solo en desarrollo.
+- `gadgetLab.tsx`: Galeria de artilugios (T-064): `npm run dev` y abrir `/proposals/artilugios.html`.
+- `gadgetLabStage.ts`: Lo que pinta la galeria de artilugios (T-064): las texturas de las propuestas ya pintadas, el reloj de la recarga y los dibujos de la vitrina, del tablero, de la silueta y del virote.
 - `greenhouseBackdrops.tsx`: Decorados de las propuestas del Invernadero (`/proposals/invernadero.html`).
 - `greenhouseLab.css`: Galeria de propuestas del Invernadero: solo en desarrollo.
 - `greenhouseLab.tsx`: Galeria de propuestas del Invernadero: `npm run dev` y abrir `/proposals/invernadero.html`.
@@ -131,6 +134,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `creeperRounds.ts`: Guion del brote 1, Creeper (T-007 a T-009, T-047): sus rondas, grupo a grupo.
 - `elkClonerRounds.ts`: Guion del brote 2, Elk Cloner (T-025, T-026): sus rondas, grupo a grupo.
 - `enemies.ts`: Numeros de los enemigos (T-059, regla 2): cada tropa y jefe en `ENEMIES`, el salto y el oculto, la sobrecarga, el tope de enemigos a la vez, los versos, las copias, el nivel de los enemigos y su fuerza.
+- `gadgets.ts`: Numeros de los artilugios (T-064, regla 2): lo que Ada fabrica sin un solo chip y se monta en una casilla.
 - `match.ts`: Numeros de la partida (T-059, regla 2): tablero, nivel y premios, costes, arrancar, moneda, velocidad, vidas y semillas.
 - `melissaRounds.ts`: Guion PROVISIONAL del brote 6, Melissa (T-063): sus 8 rondas, grupo a grupo, sin jefe ni envio masivo.
 - `michelangeloRounds.ts`: Guion del brote 5, Michelangelo (T-053, T-056): sus rondas, grupo a grupo.
@@ -147,6 +151,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
 - `combat.ts`: Combate como simulacion pura por pasos (ADR-0008).
 - `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
+- `gadgets.ts`: Los artilugios (T-064, ADR-0030): lo que Ada fabrica sin un solo chip y se monta en una casilla, como se siembra una planta.
+- `lanePath.ts`: Lo sembrado en el camino de un carril (T-024): escudos, ondas, saltos, escupitajos y mordiscos.
 - `levels.ts`: Regla de los niveles (T-035): todo lo que tiene nivel (disparadoras, enemigos, poderes y el nivel base) da premio cada `LEVEL_MILESTONES.every` niveles.
 - `match.ts`: Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`), `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`).
 - `outbreaks.ts`: Brotes (T-018, ADR-0015): cada campana que acaba en un jefe ("Brote 1: Creeper").
@@ -172,8 +178,9 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 - `coins.ts`: Monedas del tablero (`CoinDrops`, T-010, T-013): la del suelo que se recoge, la que vuela sola al saldo y su pista.
 - `hud.ts`: Lo que la escena del tablero cuenta al HUD (T-059, antes en `BoardScene.ts`): la ronda (`roundInfo`), la barra del jefe (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`).
-- `info.ts`: Lo que se ensena en la ficha de informacion (T-010; T-059, antes en `BoardScene.ts`): los datos de lo senalado con doble clic (`infoOf`), sacados de las reglas (`view/entityInfo.ts`), y lo que tiene que salir en su foto (`PortraitSubject`).
+- `info.ts`: Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
 - `look.ts`: Aspecto y ritmo del tablero (`LOOK`), atajos de desarrollo (`DEBUG`) y prueba de rendimiento (`STRESS`).
+- `plantPanel.ts`: Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`): la disparadora con su nivel y lo que cuesta subirla, el muro que se puede arrancar (T-046) o la ballesta de Ada, que no sube y se desmonta.
 - `state.ts`: Piezas del estado de la escena del tablero: claves de casilla, pulsar, arrastrar, recolocar y lo que abre una ficha.
 - `tourBoard.ts`: Lo que un tour de ayuda senala en el tablero, pasado a la pagina (`tourBoardOf`), y sus dibujos (`tourArtOf`).
 
@@ -188,6 +195,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `boardCanvas.ts`: Pintar con Canvas 2D en coordenadas de tablero (ADR-0005): el terreno (`textures.ts`) y los suelos del tablero (`floors/`) dibujan en casillas y aqui se pasan a la camara inclinada.
 - `boardFloor.ts`: Que suelo del tablero usa el juego (`FLOOR`, T-050: el cesped a cuadros de siempre) y cuanto dibuja las columnas (`FLOOR_GRID`, SU-03).
 - `boardMarks.ts`: Marcas sobre el tablero que comparten las cartas (sembrar, infundir) y el arrastre para fusionar: casillas, areas y el rotulo que cuenta que pasara al soltar.
+- `boltView.ts`: Virote de la ballesta en vuelo (T-064, `BoltView`): cruza su carril y deja un destello en cada enemigo que atraviesa.
 - `bossBubble.ts`: Bocadillo de un jefe con lo que dice: sale con un salto, sigue a su cabeza y se va solo.
 - `bossView.ts`: Lo comun de los jefes (T-026): la vista de cada enemigo y la de su jefe si lo es (`createEnemyView`), el jefe que se prepara de cada brote (`createBossOmen`, `BossOmen`) y lo que grita cada uno al mandar a su escolta (`bossShouts`).
 - `brainArt.ts`: Arte de Brain, el Cerebro (T-039), jefe del brote 3, sin Phaser: lo registra `textures.ts` y lo colocan `brainView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
@@ -199,6 +207,10 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `canvasKit.ts`: Utilidades de pintado con Canvas 2D que comparten `textures.ts` y las formas de la disparadora (`shooters/`).
 - `creeperArt.ts`: Pintores del Creeper, sin Phaser (T-008, T-059, antes en `textures.ts`): la cabeza de monitor con sus caras y sus dos pantallas (`CREEPER_SCREEN`, `CREEPER_SCREENS`), los anillos y las rayas del gusano acelerado.
 - `creeperView.ts`: Creeper (T-008), jefe del brote 1.
+- `crossbowArt.ts`: Arte de la ballesta (T-064), el primer artilugio de Ada: su pintor (`paintCrossbow`) con la cuerda suelta o tensa, el virote que vuela (`paintBolt`) y el destello que deja en cada enemigo que atraviesa (`paintPierceFlash`).
+- `crossbowDesigns.ts`: Las tres monturas de la ballesta que propone BA-09 (T-064): trípode de tablas con manivela, rueda de carretilla con resorte y caja de herramientas con cargador.
+- `crossbowKit.ts`: Piezas comunes de la ballesta (T-064): medidas, paleta de madera, cuerda y latón, y lo que comparten las tres propuestas.
+- `crossbowView.ts`: Ballesta de Ada en pantalla (T-064, `CrossbowView`): se monta de un golpe de tablas, tensa la cuerda a saltos durante la recarga, retrocede al soltarla, la muerden, se desmonta, se recoloca y se rompe en astillas.
 - `effects.ts`: Efectos de respuesta compartidos por la escena y las vistas de plantas, gusanos y balas: rafagas de particulas, anillos, destellos y textos flotantes.
 - `elkClonerArt.ts`: Arte de Elk Cloner, el Poeta (T-026), sin Phaser: cabeza de disquete con sus caras (`paintElkHead`, `ElkMood`), cuentas, gorguera, pies, cornamenta con pluma, tinta del poema (`POEM_INK`), pergamino y pluma.
 - `elkClonerView.ts`: Elk Cloner, el Poeta (T-026), jefe del brote 2.
@@ -364,7 +376,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `ShopIcon.tsx`: Icono del Laboratorio de Patty (T-036; antes, el puesto de la tienda de T-022): un tarro de la despensa con su tapa de corcho y un brote que brilla dentro.
 - `SpeedButton.tsx`: Velocidad del juego (T-048, VJ-03): un boton redondo junto a la pausa que pasa a la velocidad siguiente y ensena siempre la de ahora ("×1", "×1,5", "×2").
 - `TitleScreen.tsx`: Menu de inicio (T-011): el titulo (`TitleScreen`, con `TitleLogo`) y el menu (`TitleMenu`) con Continuar, Invernadero, Opciones, Creditos, jugadores y la ayuda para instalar, segun lo guardado y el progreso del jugador activo.
-- `UnlockModal.tsx`: Aviso de lo desbloqueado al empezar una ronda (T-009, `UnlockModal`): "¡YA LO TIENES!" con una tarjeta por cosa nueva (dibujo, nombre y una linea de como se usa), con Boxer o Patty presentandola; el juego espera en pausa hasta aceptarlo.
+- `UnlockModal.tsx`: Aviso de lo desbloqueado al empezar una ronda (T-009, `UnlockModal`): "¡YA LO TIENES!" con una tarjeta por cosa nueva.
 - `VictoryScreen.tsx`: Victoria de un brote (T-008; por brote desde T-018): se superaron sus rondas y se atrapo a su jefe en la ultima.
 - `hudFit.ts`: En el movil en horizontal la ronda ("Ronda 9 de 9") va en la primera fila del HUD, entre la bandeja y los corazones.
 - `keyboardArea.ts`: El teclado en pantalla (T-033).

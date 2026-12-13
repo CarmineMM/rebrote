@@ -76,6 +76,20 @@ Regla 15: llega con el brote 6 y, con el brote 6 vencido, también al rejugar lo
 | Aplastar (Michelangelo, Melissa si aplasta) | Se aplasta como lo demás |
 | Lo que crece la estatua al vaciarse (8 % por disparadora) | La ballesta cuenta, como pieza que dispara (BA-07) |
 
+### En la simulación (T-064, 13 dic 2026)
+
+El bot de referencia de cada brote, con y sin ballestas (`npm run sim`, "la ballesta en los brotes 1 a 5"), 10 partidas cada uno. Con `crossbows` trae la ballesta desde la ronda 1, como al rejugar con el brote 6 vencido, y monta una por carril en cuanto la primera columna tiene sus cañones: detrás de sus columnas o, si usa muros, justo delante de ellos, que no se mueven de su sitio.
+
+| Brote | Sin ballestas | Con ballestas |
+|---|---|---|
+| 1, Creeper | 9 de 10, 15,9 min | 9 de 10, 15,7 min |
+| 2, Elk Cloner | 10 de 10, 15,7 min | 10 de 10, 15,8 min |
+| 3, Brain | 9 de 10, 14,9 min | 10 de 10, 14,7 min |
+| 4, Morris | 9 de 10, 17,2 min | 10 de 10, 17 min |
+| 5, Michelangelo | 0 de 10 | 0 de 10 |
+
+Ayuda poco y no rompe nada: es lo que se buscaba ("que no sea demasiado fuerte"). Donde se monta sí importa: con los muros un paso más adelante para dejarle sitio detrás, el bot ganaba a Brain 5 de 10. El brote 5 lo pierden los bots también sin ella (`08-brote-5-michelangelo.md`, "Dificultad"): no preparan el carril de la estatua para la pelea final.
+
 ## El original (1999)
 
 Melissa era un virus de macro: vivía en un documento de Word. Llegaba en un correo que decía, más o menos, "aquí tienes el documento que me pediste, no se lo enseñes a nadie" y, al abrirlo, se reenviaba sola a los primeros 50 contactos de la libreta de direcciones. En marzo de 1999 saturó los servidores de correo de muchas empresas, que tuvieron que apagarlos.
@@ -191,7 +205,7 @@ Las tres opciones que se valoraron:
 
 - Melissa no pide potencia: pide repartir. Su carril cambia cada ronda y el envío llega por los cinco.
 - La ballesta no es obligatoria, pero sin ella el carril de Melissa se queda sin defensa de lo que viene detrás.
-- Se mide con `npm run sim`: el bot tiene que aprender a montar ballestas (T-064) antes de medir el brote 6 (T-065).
+- Se mide con `npm run sim`: el bot ya monta ballestas (T-064, "En la simulación"); el brote 6 se mide en T-065.
 
 ## Riesgos de diseño
 

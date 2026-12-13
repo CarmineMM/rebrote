@@ -156,6 +156,42 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [impact('footstep_grass_000', { lengthMs: 300, fadeOutMs: 160 }), ui('pluck_002', { delayMs: 110, rate: 0.8 })],
     ],
   },
+  setUp: {
+    about: 'Montar la ballesta de Ada (T-064): golpe de tablas en el cesped y el clic del pestillo de laton',
+    pick: [impact('impactPlank_medium_001'), impact('footstep_grass_002', { lengthMs: 240, fadeOutMs: 140, gainDb: -8 }), rpg('metalLatch', { delayMs: 140, gainDb: -8 })],
+    alternatives: [
+      [impact('impactWood_medium_002'), rpg('metalClick', { delayMs: 110, gainDb: -6 })],
+      [rpg('doorClose_2', { gainDb: -2 }), rpg('metalLatch', { delayMs: 160, gainDb: -10 })],
+      [impact('impactWood_heavy_001', { gainDb: -3 }), impact('impactWood_light_001', { delayMs: 120, gainDb: -6 })],
+    ],
+  },
+  crossbowShot: {
+    about: 'Disparo de la ballesta (T-064): la cuerda que se suelta (un pluck grave) y el golpe de la madera',
+    pick: [ui('pluck_001', { rate: 0.42, lowpassHz: 2000 }), impact('impactWood_light_002', { gainDb: -8 })],
+    alternatives: [
+      [ui('pluck_002', { rate: 0.5, lowpassHz: 2200 }), rpg('knifeSlice', { delayMs: 30, lengthMs: 220, fadeOutMs: 120, gainDb: -10 })],
+      [ui('pluck_001', { rate: 0.55, lowpassHz: 2400 }), rpg('drawKnife2', { lengthMs: 260, fadeOutMs: 140, gainDb: -12 })],
+      ui('pluck_001', { rate: 0.36, lowpassHz: 1800, echoMs: 60 }),
+    ],
+  },
+  boltHit: {
+    about: 'El virote da al primer enemigo (T-064): golpe seco, mas gordo que el de una semilla',
+    pick: [impact('impactPlank_medium_000', { lowpassHz: 3000, gainDb: -2 }), impact('impactPunch_medium_002', { gainDb: -6 })],
+    alternatives: [impact('impactPunch_medium_002'), [impact('impactWood_medium_003', { lowpassHz: 2600 }), sfxr('hitThud', { gainDb: -6 })]],
+  },
+  boltPierce: {
+    about: 'El virote atraviesa a los siguientes (T-064): golpecitos flojos y escalonados, no cuatro golpes enteros',
+    pick: impact('impactSoft_medium_004', { lowpassHz: 2600 }),
+    alternatives: [impact('impactGeneric_light_001', { lowpassHz: 2000 }), impact('footstep_carpet_001', { lengthMs: 200, fadeOutMs: 100 })],
+  },
+  dismantle: {
+    about: 'Desmontar la ballesta (T-064): la madera que cruje al plegarse y la moneda que vuelve',
+    pick: [rpg('creak2', { lengthMs: 320, fadeOutMs: 160, gainDb: -4 }), impact('impactWood_light_003', { delayMs: 90, gainDb: -4 }), rpg('handleCoins', { delayMs: 220, lengthMs: 450, fadeOutMs: 220, gainDb: -6 })],
+    alternatives: [
+      [rpg('metalLatch', { gainDb: -4 }), impact('impactPlank_medium_002', { delayMs: 80, gainDb: -6 }), rpg('handleCoins2', { delayMs: 200, lengthMs: 400, fadeOutMs: 200, gainDb: -6 })],
+      [rpg('creak1', { lengthMs: 400, fadeOutMs: 220, gainDb: -6 }), rpg('handleCoins', { delayMs: 180, lengthMs: 450, fadeOutMs: 220, gainDb: -6 })],
+    ],
+  },
   plantDestroyed: {
     about: 'Una planta o una mina se rompen a mordiscos: golpe sordo y hojas',
     // Elegido de oido por Carmine (21 nov 2026).

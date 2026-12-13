@@ -24,6 +24,13 @@ export type SfxId =
   | 'levelUp'
   // Arrancar una disparadora o un muro (T-046): tiron de tierra y la moneda que vuelve
   | 'uproot'
+  // La ballesta de Ada (T-064): montarla (madera), su disparo (la cuerda), el virote que da al primero (golpe seco), el que
+  // atraviesa a los siguientes (flojo y escalonado) y desmontarla (crujido de madera y la moneda que vuelve)
+  | 'setUp'
+  | 'crossbowShot'
+  | 'boltHit'
+  | 'boltPierce'
+  | 'dismantle'
   | 'plantDestroyed'
   | 'coin'
   // Combate
@@ -188,6 +195,12 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   fuse: world(0.8, 2, 0, 0),
   levelUp: world(0.7, 2, 0, 0),
   uproot: world(0.75, 2, 0, 0.4),
+  setUp: world(0.75, 2, 60, 0.6),
+  crossbowShot: world(0.45, 3, 60, 1),
+  boltHit: world(0.42, 3, 60, 1.2),
+  // Los que atraviesa (T-064): flojos y escalonados, para que cuatro de golpe no suenen como cuatro virotes enteros.
+  boltPierce: world(0.2, 3, 70, 1.5, 1, 3),
+  dismantle: world(0.75, 2, 0, 0.4),
   plantDestroyed: world(0.6, 2, 120, 1),
   coin: world(0.7, 3, 50, 0.6),
   hit: world(0.3, 3, 50, 1.5, 3),

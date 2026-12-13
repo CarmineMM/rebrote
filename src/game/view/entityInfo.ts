@@ -3,10 +3,10 @@
  * los numeros de las reglas de core. Sin Phaser: la escena le anade la foto (`portrait.ts`) y la manda a React. Los
  * textos salen del idioma en curso (`src/i18n/`, T-011).
  *
- * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `iceInfo` y `enemyInfo`; los numeros salen en el formato del idioma
+ * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo` y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, HOP, ICE_WALL, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
+import { BOARD, BRAIN, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, HOP, ICE_WALL, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -31,6 +31,7 @@ import {
   verseDamage,
   type Enemy,
 } from '../core/combat';
+import { boltDamage, gadgetMaxHp, type Crossbow } from '../core/gadgets';
 import type { IceBlock, Mine, Plant, Wall } from '../core/match';
 import { FIRST_OUTBREAK, outbreakNumber, outbreakOfBoss, outbreakScript, type OutbreakId } from '../core/outbreaks';
 import { plantMaxHp } from '../core/plants';
@@ -145,6 +146,32 @@ export function wallInfo(wall: Wall, cell: Cell, canInfuse: boolean): EntityInfo
     stats,
     tags,
     about: canInfuse ? `${t.wall.about} ${t.wall.aboutInfuse}` : t.wall.about,
+    lore: null,
+  };
+}
+
+/**
+ * Ficha de la ballesta de Ada (T-064): un artilugio, no una planta. Su daño al primero, lo que da a los que atraviesa, su
+ * cadencia y su alcance; sin nivel (de momento, BA-04).
+ */
+export function crossbowInfo(crossbow: Crossbow, cell: Cell): EntityInfoData {
+  const t = text().info;
+  const stats: InfoStat[] = [
+    { label: t.stats.damage, value: t.stats.toFirst(formatNumber(CROSSBOW.damage)) },
+    { label: t.stats.pierces, value: t.stats.piercesValue(CROSSBOW.pierce), note: t.stats.damageEach(formatNumber(boltDamage(1))) },
+    { label: t.stats.rate, value: t.stats.every(formatSeconds(CROSSBOW.fireIntervalMs)) },
+    { label: t.stats.range, value: t.stats.rangeValue },
+  ];
+  return {
+    id: `ballesta:${cell.lane}:${cell.col}`,
+    tone: 'shield',
+    title: t.crossbow.title,
+    subtitle: t.crossbow.subtitle,
+    level: null,
+    hp: hpOf(crossbow.hp, gadgetMaxHp(crossbow)),
+    stats,
+    tags: [{ text: t.crossbow.noLevel, tone: 'calm' }],
+    about: t.crossbow.about,
     lore: null,
   };
 }

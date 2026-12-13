@@ -12,6 +12,8 @@ import { carriedLoadout } from './game/core/shop';
 import { isGreenhouseOpen } from './game/core/route';
 import { NORMAL_SPEED, nextSpeed, type GameSpeed } from './game/core/speed';
 import { reachedAct } from './game/core/acts';
+// Cartas de la bandeja, en orden (la ballesta de Ada, T-064, la quinta): solo se ven las que la ronda ya desbloqueo (T-007).
+import { CARDS } from './game/core/rounds';
 import type { GameScreen } from './game/createGame';
 import {
   EventBus,
@@ -76,9 +78,6 @@ import { useRemark } from './ui/story/useRemark';
 import { useStory } from './ui/story/useStory';
 import { BetaNotice } from './ui/beta/BetaNotice';
 import { betaNoticeShows, useBetaNotice } from './ui/beta/useBetaNotice';
-
-/** Cartas de la bandeja, en orden. Solo se ven las que la ronda ya desbloqueo (T-007). */
-const CARDS: readonly CardId[] = ['shooter', 'fire', 'ice', 'shield'];
 
 /**
  * Solo en desarrollo (T-024): con `?brote=2` en la direccion, "Nueva partida" empieza ese brote, tambien uno en
@@ -661,7 +660,7 @@ export function App() {
                   balance={balance}
                   selected={selected === id}
                   preview={id !== 'shooter' && preview?.card === id ? preview : null}
-                  canInfuse={id !== 'shooter' && (round?.infusable.includes(id) ?? false)}
+                  canInfuse={round?.infusable.some((element) => element === id) ?? false}
                 />
               </span>
             ))}

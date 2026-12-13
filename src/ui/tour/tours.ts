@@ -22,6 +22,7 @@ export type TourId =
   | 'shield'
   | 'shieldInfuse'
   | 'uproot'
+  | 'crossbow'
   | 'relocate'
   | 'grenade'
   | 'iceWall';
@@ -49,6 +50,8 @@ export const TOUR_OF_FEATURE: Record<Feature, TourId> = {
   shieldInfuse: 'shieldInfuse',
   // T-046: arrancar, en la ronda 4 del brote 3.
   uproot: 'uproot',
+  // T-064: la ballesta de Ada, en la ronda 1 del brote 6. La presenta Ada; el tour lo da Boxer, como todos.
+  crossbow: 'crossbow',
 };
 
 /**
@@ -67,6 +70,7 @@ export type HudTarget =
   | 'card-fire'
   | 'card-ice'
   | 'card-shield'
+  | 'card-crossbow'
   | 'balance'
   | 'lives'
   | 'round-go'
@@ -100,6 +104,8 @@ export type TourCue =
   | 'infuseShield'
   | 'fuse'
   | 'uproot'
+  // T-064: montar la ballesta.
+  | 'setUpCrossbow'
   | 'info'
   | 'attack'
   // T-021: tomar recolocar del panel y recolocar una disparadora.
@@ -128,6 +134,8 @@ export type PictureId =
   | 'shieldInfuse'
   | 'wallInfuse'
   | 'uproot'
+  | 'crossbowSetUp'
+  | 'crossbowPierce'
   | 'relocate'
   | 'grenade'
   | 'iceWall';
@@ -246,6 +254,18 @@ export const TOURS: Record<TourId, readonly TourStep[]> = {
     { id: 'pick', spots: [spot('shooter')], gesture: { kind: 'tap', at: spot('shooter') }, doneWhen: 'pick', picture: 'pick' },
     { id: 'pull', spots: [hud('uproot')], gesture: { kind: 'doubleTap', at: hud('uproot') }, doneWhen: 'uproot', picture: 'uproot' },
   ],
+  // T-064: montar la ballesta (de verdad, en el cesped) y ver como su virote atraviesa la fila. El segundo paso senala la
+  // ballesta montada y su carril, y se pasa con "¡Entendido!": el virote solo vuela en el ataque.
+  crossbow: [
+    {
+      id: 'setUp',
+      spots: [hud('card-crossbow'), spot('sowCell')],
+      gesture: { kind: 'drag', from: hud('card-crossbow'), to: spot('sowCell'), carry: 'crossbow' },
+      doneWhen: 'setUpCrossbow',
+      picture: 'crossbowSetUp',
+    },
+    { id: 'pierce', spots: [area('crossbowLane'), spot('crossbow')], gesture: null, doneWhen: null, picture: 'crossbowPierce' },
+  ],
   // T-021: los poderes. Recolocar se puede en la preparacion y se prueba de verdad; la granada y el muro solo van en el
   // ataque (O-07), asi que su paso se pasa con "Siguiente".
   relocate: [
@@ -301,6 +321,7 @@ export function cueOf(action: PlayerAction): TourCue | null {
   switch (action.type) {
     case 'sow':
       if (action.card === 'shield') return 'sowWall';
+      if (action.card === 'crossbow') return 'setUpCrossbow';
       return action.card === 'shooter' ? 'sowShooter' : action.card === 'fire' ? 'sowFire' : 'sowIce';
     case 'infuse':
       // El escudo se da por infundido igual con la carta que arrastrando el muro (T-024).
@@ -314,6 +335,9 @@ export function cueOf(action: PlayerAction): TourCue | null {
       return 'fuse';
     case 'uproot':
       return 'uproot';
+    // Desmontar la ballesta (T-064) no lo pide ningun paso.
+    case 'dismantle':
+      return null;
     // T-021: los poderes. Tomar la granada o el muro no completa nada (sus pasos se pasan con "Siguiente").
     case 'powerPicked':
       return action.power === 'relocate' ? 'pickRelocate' : null;

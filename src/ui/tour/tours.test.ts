@@ -205,6 +205,8 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     shieldInfuse: { card: 38, wall: 29 },
     // T-046: arrancar, con lo que mide.
     uproot: { pick: 35, pull: 45 },
+    // T-064: la ballesta, con lo que mide.
+    crossbow: { setUp: 39, pierce: 33 },
     // T-021: los poderes, con lo que miden.
     relocate: { pick: 32, move: 38 },
     grenade: { throw: 41 },
@@ -220,6 +222,7 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     shield: { wall: 31, block: 22 },
     shieldInfuse: { card: 32, wall: 38 },
     uproot: { pick: 33, pull: 36 },
+    crossbow: { setUp: 34, pierce: 34 },
     relocate: { pick: 26, move: 33 },
     grenade: { throw: 37 },
     iceWall: { place: 42 },

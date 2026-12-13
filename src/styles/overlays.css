@@ -235,6 +235,8 @@
   .level-panel:not(.is-uproot-only) .uproot-label { display: none; }
 }
 .level-panel-title .card-icon { zoom: 0.8; }
+/* Desmontar la ballesta (T-064): una llave de laton en vez del brote. */
+.dismantle-icon-wrench path { fill: #ffd56a; stroke: #8a5a10; stroke-width: 1.1; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) {
   .uproot.is-armed, .uproot.is-armed .uproot-icon-sprout { animation: none; }
 }

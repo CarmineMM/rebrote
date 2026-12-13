@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, MINE, SHIELD, SHOOTER } from '../config/balance';
+import { BRAIN, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, MINE, SHIELD, SHOOTER } from '../config/balance';
 import { enemyMaxHp, spawnEnemy, type Enemy } from '../core/combat';
 import { createMatch, createMine, createPlant } from '../core/match';
 import { createShooter, type Shooter } from '../core/plants';
 import { setLanguage } from '../../i18n';
-import { enemyInfo, formatNumber, mineInfo, shooterInfo, wallInfo } from './entityInfo';
+import { createCrossbow } from '../core/gadgets';
+import { crossbowInfo, enemyInfo, formatNumber, mineInfo, shooterInfo, wallInfo } from './entityInfo';
 
 const cell = { lane: 2, col: 3 };
 const shooter = (over: Partial<Shooter> = {}): Shooter => ({ ...createShooter(), ...over });
@@ -93,6 +94,15 @@ describe('escudo (T-024)', () => {
     expect(full.about).toContain('infundirle escudo');
     expect(wallInfo({ kind: 'wall', hp: SHIELD.wallHp * 0.5 }, cell, true).tags).toEqual([{ text: 'Agrietado', tone: 'calm' }]);
     expect(wallInfo({ kind: 'wall', hp: SHIELD.wallHp * 0.2 }, cell, true).tags).toEqual([{ text: '¡A punto de romperse!', tone: 'alert' }]);
+  });
+
+  it('la ballesta (T-064): artilugio de Ada, su daño al primero, lo que atraviesa y sin nivel (de momento)', () => {
+    const info = crossbowInfo({ ...createCrossbow(), hp: CROSSBOW.hp / 2 }, cell);
+    expect(info).toMatchObject({ id: 'ballesta:2:3', title: 'Ballesta', subtitle: 'Artilugio de Ada', level: null, hp: { current: CROSSBOW.hp / 2, max: CROSSBOW.hp } });
+    expect(stat(info, 'Daño')?.value).toBe(`${CROSSBOW.damage} al primero`);
+    expect(stat(info, 'Atraviesa')?.value).toBe(`Un tercio a los ${CROSSBOW.pierce} siguientes`);
+    expect(stat(info, 'Atraviesa')?.note).toBe(`${formatNumber(CROSSBOW.damage * CROSSBOW.pierceShare)} a cada enemigo`);
+    expect(info.tags).toEqual([{ text: 'Sin nivel (de momento)', tone: 'calm' }]);
   });
 
   it('el muro, antes de poder infundir el escudo (brote 2, T-037), no habla de infundir', () => {

@@ -1,17 +1,32 @@
 /**
- * Lo que se ensena en la ficha de informacion (T-010; T-059, antes en `BoardScene.ts`): los datos de lo senalado con doble
- * clic (`infoOf`), sacados de las reglas (`view/entityInfo.ts`), y lo que tiene que salir en su foto (`PortraitSubject`).
- * Puro, sin Phaser: la escena compone la foto con sus texturas y lo manda a React.
+ * Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
+ *
+ * `infoOf` saca los datos de las reglas (`view/entityInfo.ts`) y lo que tiene que salir en la foto (`PortraitSubject`);
+ * `frontmost` (T-064) elige lo de mas delante bajo el punto. Puro, sin Phaser: la escena compone la foto con sus texturas
+ * y lo manda a React.
  */
 import { SHIELD } from '../../config/balance';
 import { isEnraged } from '../../core/combat';
-import { iceAt, mineAt, plantAt, wallAt, type MatchState } from '../../core/match';
+import { crossbowAt, iceAt, mineAt, plantAt, wallAt, type MatchState } from '../../core/match';
 import { infuseFeature, isUnlocked, levelCap } from '../../core/rounds';
-import { enemyInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
+import { crossbowInfo, enemyInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
 import type { PortraitSubject } from '../../view/portrait';
 import { iceWear } from '../../view/powerArt';
 import { wallWear } from '../../view/wallArt';
 import type { InfoTarget } from './state';
+
+/** Algo con ficha bajo un punto de la pantalla y la altura a la que pisa (en pantalla). */
+export interface Touched {
+  readonly target: InfoTarget;
+  readonly footY: number;
+}
+
+/** De lo que hay bajo el punto, lo de mas delante (lo que pisa mas abajo tapa a lo de detras); con empate, el primero. */
+export function frontmost(hits: readonly Touched[]): InfoTarget | null {
+  let best: Touched | null = null;
+  for (const hit of hits) if (!best || hit.footY > best.footY) best = hit;
+  return best?.target ?? null;
+}
 
 /** La ficha de `target` con el estado de ahora, o null si ya no esta (un enemigo que cayo, una mina que exploto). */
 export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInfoData; subject: PortraitSubject } | null {
@@ -33,6 +48,11 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
     if (!wall) return null;
     data = wallInfo(wall, target.cell, isUnlocked(match, infuseFeature('shield')));
     subject = { kind: 'wall', wear: wallWear(wall.hp / SHIELD.wallHp) };
+  } else if (target.kind === 'crossbow') {
+    const crossbow = crossbowAt(match, target.cell);
+    if (!crossbow) return null;
+    data = crossbowInfo(crossbow, target.cell);
+    subject = { kind: 'crossbow' };
   } else if (target.kind === 'ice') {
     const block = iceAt(match, target.cell);
     if (!block) return null;

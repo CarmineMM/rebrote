@@ -20,6 +20,7 @@ import { SHOOTER } from './shooterShape';
 import { FLOOR } from './boardFloor';
 import type { FloorDesign } from './floors/design';
 import {
+  CROSSBOW_SIZE,
   FLOPPY_SIZE,
   GRENADE_SIZE,
   HAT_SIZE,
@@ -34,6 +35,7 @@ import {
   TEX,
   WALL_SIZE,
   WORM_SIZE,
+  crossbowTexture,
   iceBlockTexture,
   levelGardenTexture,
   medalTexture,
@@ -53,6 +55,7 @@ import { BUG_LOOK, GAME_BUGS, LURKER_VARIANT, isBugKind, type BugKind } from './
 import { BRAIN_DESIGN, BRAIN_RIGS, BRAIN_SIZE, brainLimbSize } from './brainArt';
 import { MORRIS_DESIGN, MORRIS_RIGS, MORRIS_SIZE } from './morrisArt';
 import { STATUE_DESIGN, STATUE_SIZE } from './michelangeloArt';
+import { CROSSBOW_DRAW_FRAMES } from './crossbowArt';
 
 /**
  * Foto de la ficha de informacion (T-010): la planta, la mina o el enemigo en reposo sobre un fondo de jardin, como
@@ -71,6 +74,8 @@ export type PortraitSubject =
   | { readonly kind: 'mine'; readonly element: MineElement; readonly armed: boolean }
   /** Muro (T-024), con su desgaste. */
   | { readonly kind: 'wall'; readonly wear: WallWear }
+  /** La ballesta de Ada (T-064): tensa y con el virote cargado. */
+  | { readonly kind: 'crossbow' }
   /** Bloque del muro de hielo del poder (T-021), con su desgaste; y la granada encendida, para los dibujos de su tour. */
   | { readonly kind: 'ice'; readonly wear: IceWear }
   | { readonly kind: 'grenade' }
@@ -339,7 +344,7 @@ function paintBackdrop(ctx: CanvasRenderingContext2D, subject: PortraitSubject, 
 /** Halo detras de lo fotografiado: el de su elemento, el de la planta o el de los enemigos. El muro, el del escudo. */
 function haloOf(subject: PortraitSubject): string {
   if (subject.kind === 'enemy') return BACKDROP.halo.enemy;
-  if (subject.kind === 'wall') return BACKDROP.halo.shield;
+  if (subject.kind === 'wall' || subject.kind === 'crossbow') return BACKDROP.halo.shield;
   if (subject.kind === 'ice') return BACKDROP.halo.ice;
   if (subject.kind === 'grenade') return BACKDROP.halo.fire;
   const element: ElementType | null = subject.element;
@@ -389,6 +394,10 @@ function piecesFor(subject: PortraitSubject): Piece[] {
   if (subject.kind === 'wall') {
     const { width, height, footX, footY } = WALL_SIZE;
     return [{ key: wallTexture(subject.wear), x: 0, y: 0, scale: 1, ox: footX / width, oy: footY / height, width, height }];
+  }
+  if (subject.kind === 'crossbow') {
+    const { width, height, footX, footY } = CROSSBOW_SIZE;
+    return [{ key: crossbowTexture(CROSSBOW_DRAW_FRAMES.length - 1, true), x: 0, y: 0, scale: 1, ox: footX / width, oy: footY / height, width, height }];
   }
   if (subject.kind === 'ice') {
     const { width, height, footX, footY } = ICE_BLOCK_SIZE;

@@ -53,6 +53,9 @@ const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grena
  *   vuelve llena, un destello desde donde esta (la moneda que suelta suena al cobrarla, como la de un enemigo). Despierta, cae
  *   como un jefe: su derrota. Si al vaciarse la tumba antes de la ronda final (T-061), el mismo destello, y los que caen con
  *   ella no suenan aparte, como con un jefe: luego suena la ronda superada (`roundCues`).
+ * - La ballesta de Ada (T-064) suena a cuerda al disparar. Su virote da un golpe seco al primero que toca y, a los que
+ *   atraviesa despues, uno flojo que se escalona (`boltPierce`): cuatro de golpe no suenan como cuatro virotes. La ballesta
+ *   que se rompe a mordiscos suena a madera que se parte, como el muro.
  */
 export function combatCues(events: readonly CombatEvent[], before: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
@@ -73,6 +76,12 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
       case 'shot':
         if (event.cannon === 0) cues.push(at(SHOT_OF[event.bullet.effect?.element ?? 'none'], event.cell.col + 0.5));
         break;
+      case 'boltShot':
+        cues.push(at('crossbowShot', event.cell.col + 0.5));
+        break;
+      case 'boltHit':
+        cues.push(at(event.order === 0 ? 'boltHit' : 'boltPierce', event.at.x));
+        break;
       case 'hit': {
         const element = bulletElement.get(event.bulletId) ?? null;
         const kind = enemies.get(event.enemyId)?.kind;
@@ -92,7 +101,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         break;
       case 'plantDestroyed': {
         const kind = sownKind(event.cell);
-        cues.push(at(kind === 'wall' ? 'wallBreak' : kind === 'ice' ? 'iceBreak' : 'plantDestroyed', event.cell.col + 0.5));
+        cues.push(at(kind === 'wall' || kind === 'crossbow' ? 'wallBreak' : kind === 'ice' ? 'iceBreak' : 'plantDestroyed', event.cell.col + 0.5));
         break;
       }
       case 'grenadeLanded':
@@ -184,6 +193,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
       // La mina armada suena con su cuenta atras (`mineTicks`); lo que se apaga o sale del tablero, no suena.
       case 'mineArmed':
       case 'bulletGone':
+      case 'boltGone':
       case 'spitGone':
       case 'verseGone':
         break;
@@ -261,19 +271,21 @@ export function grenadeTicks(before: MatchState, after: MatchState): SfxCue[] {
 }
 
 /**
- * Lo que suena cuando el jugador hace algo en el tablero: sembrar, infundir, fusionar, subir de nivel, arrancar (T-046) o
- * usar un poder.
+ * Lo que suena cuando el jugador hace algo en el tablero: sembrar (o montar la ballesta, T-064), infundir, fusionar, subir
+ * de nivel, arrancar (T-046), desmontar o usar un poder.
  */
 export function actionCue(action: PlayerAction, x: number): SfxCue | null {
   switch (action.type) {
     case 'sow':
-      return at(action.card === 'shield' ? 'sowWall' : 'sow', x);
+      return at(action.card === 'shield' ? 'sowWall' : action.card === 'crossbow' ? 'setUp' : 'sow', x);
     case 'infuse':
       return at(INFUSE_OF[action.element], x);
     case 'fuse':
       return at('fuse', x);
     case 'uproot':
       return at('uproot', x);
+    case 'dismantle':
+      return at('dismantle', x);
     case 'levelUp':
       // Llegar a un nivel con premio (5, 10, 15 y 20) suena a premio: el mismo "¡ya lo tienes!" del aviso de desbloqueo.
       return at(isMilestoneLevel(action.level) ? 'unlock' : 'levelUp', x);

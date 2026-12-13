@@ -36,6 +36,7 @@ import type { Ctx } from './canvasKit';
 import { SHOOTER, type ShooterCannons, type ShooterDesign, type ShooterVariant } from './shooterShape';
 import { SHOOTER_CANNONS, SHOOTER_VARIANTS } from './shooters/design';
 import { WALL_SIZE, WALL_WEARS, paintWall, type WallWear } from './wallArt';
+import { BOLT_SIZE, CROSSBOW_DESIGN, CROSSBOW_DRAW_FRAMES, CROSSBOW_SIZE, PIERCE_FLASH_SIZE, paintBolt, paintCrossbow, paintPierceFlash, type CrossbowDesign } from './crossbowArt';
 import { ARIL_SIZE, GRENADE_SIZE, ICE_BLOCK_SIZE, ICE_WEARS, paintAril, paintGrenade, paintIceBlock, type IceWear } from './powerArt';
 import { FLOPPY_SIZE, HAT_SIZE, NOTE_SIZE, VERSE_SIZE, paintFloppy, paintMinstrelHat, paintNote, paintVerse } from './troopArt';
 import { tintPixels, variantKey, variantTint, type TroopTint } from './troopTint';
@@ -212,6 +213,10 @@ export const TEX = {
   shooter: 'unit-shooter',
   /** Muro (T-024): el escudo sembrado solo, entero, mordido y casi roto (usar `wallTexture`, `wallArt.ts`). */
   wall: 'unit-wall',
+  /** La ballesta de Ada (T-064): un fotograma por tension de la cuerda (usar `crossbowTexture`), el virote y su destello. */
+  crossbow: 'unit-crossbow',
+  bolt: 'unit-bolt',
+  pierceFlash: 'fx-pierce-flash',
   /** Astilla de corteza: salta del muro al morderlo, al perder placas y al romperse (T-024). */
   barkChip: 'fx-bark-chip',
   /** Granada del poder (T-021): en vuelo (o de fantasma) y encendida, contando para explotar (`powerArt.ts`). */
@@ -480,11 +485,28 @@ export const wallTexture = (wear: WallWear): string => `${TEX.wall}-${wear}`;
 
 export { WALL_SIZE, type WallWear } from './wallArt';
 
+/** Textura de la ballesta (T-064) con la cuerda en el fotograma `frame` de `CROSSBOW_DRAW_FRAMES` y con el virote o sin el. */
+export const crossbowTexture = (frame: number, loaded: boolean, design: CrossbowDesign = CROSSBOW_DESIGN): string =>
+  `${TEX.crossbow}-${design}-${frame}${loaded ? '-loaded' : ''}`;
+
+export { BOLT_SIZE, CROSSBOW_SIZE, PIERCE_FLASH_SIZE } from './crossbowArt';
+
+/** Pinta la ballesta (T-064) de las propuestas `designs`, con el virote y su destello. El juego, la suya; la galeria, todas. */
+export function registerCrossbowTextures(scene: Phaser.Scene, designs: readonly CrossbowDesign[] = [CROSSBOW_DESIGN]): void {
+  const paint = (key: string, width: number, height: number, painter: Painter) => paintTexture(scene, artScale, key, width, height, painter);
+  for (const design of designs) {
+    CROSSBOW_DRAW_FRAMES.forEach((draw, frame) => {
+      for (const loaded of [false, true]) paint(crossbowTexture(frame, loaded, design), CROSSBOW_SIZE.width, CROSSBOW_SIZE.height, (ctx) => paintCrossbow(ctx, design, { draw, loaded }));
+    });
+  }
+  paint(TEX.bolt, BOLT_SIZE.width, BOLT_SIZE.height, paintBolt);
+  paint(TEX.pierceFlash, PIERCE_FLASH_SIZE.width, PIERCE_FLASH_SIZE.height, paintPierceFlash);
+}
+
 /** Textura del bloque de hielo (T-021) con el desgaste `wear` (`iceWear` de su vida). */
 export const iceBlockTexture = (wear: IceWear): string => `${TEX.iceBlock}-${wear}`;
 
 export { GRENADE_SIZE, ICE_BLOCK_SIZE, type IceWear } from './powerArt';
-
 
 /** Textura de la mina de `element`: dormida o en cuenta atras. */
 export const mineTexture = (element: MineElement, armed: boolean): string => TEX.mine[element][armed ? 'armed' : 'idle'];
@@ -494,8 +516,6 @@ export const levelGardenTexture = (tier: number, part: GardenPart): string => `$
 
 /** Medallita del nivel `level` (2 a 20): el numero y el color de su tramo van pintados (levelMedal.ts). */
 export const medalTexture = (level: number): string => `${TEX.medal}-${level}`;
-
-
 
 /** Rayas de velocidad del gusano acelerado (T-008): salen de la izquierda, junto a la cola. */
 export const HASTE_STREAK_SIZE = { width: 64, height: 28 } as const;
@@ -681,6 +701,7 @@ export function registerTextures(scene: Phaser.Scene, scale = 1): void {
   registerShooterTextures(scene, SHOOTER);
   for (const wear of WALL_WEARS) paint(wallTexture(wear), WALL_SIZE.width, WALL_SIZE.height, (ctx) => paintWall(ctx, wear));
   paint(TEX.barkChip, 20, 16, paintBarkChip);
+  registerCrossbowTextures(scene);
   // Poderes (T-021): la granada y los bloques del muro de hielo.
   paint(TEX.grenade.idle, GRENADE_SIZE.width, GRENADE_SIZE.height, (ctx) => paintGrenade(ctx, false));
   paint(TEX.grenade.lit, GRENADE_SIZE.width, GRENADE_SIZE.height, (ctx) => paintGrenade(ctx, true));

@@ -98,6 +98,7 @@ export function Card({ card, label, balance, selected, preview = null, canInfuse
 function cardTitle(t: Dictionary, card: CardId, canInfuse: boolean): string {
   const help = t.hud.cardHelp;
   if (card === 'shooter') return help.shooter;
+  if (card === 'crossbow') return help.crossbow;
   if (card === 'shield') return canInfuse ? help.shieldInfuse : help.shield;
   if (card === 'fire') return canInfuse ? help.fireInfuse : help.fire;
   return canInfuse ? help.iceInfuse : help.ice;
@@ -105,10 +106,17 @@ function cardTitle(t: Dictionary, card: CardId, canInfuse: boolean): string {
 
 /**
  * Dibujo de la carta: la disparadora (un "Brote" en miniatura, en SVG, T-016), una llama o un copo sobre un montoncito
- * de tierra (en CSS), o un escudo de corteza con musgo (SVG, T-024). Tambien en el aviso de desbloqueo (T-009) y en los
+ * de tierra (en CSS), un escudo de corteza con musgo (SVG, T-024) o la ballesta de Ada (SVG, T-064). Tambien en el aviso de desbloqueo (T-009) y en los
  * dibujos de los tours (T-013).
  */
 export function CardIcon({ card }: { card: CardId }) {
+  if (card === 'crossbow') {
+    return (
+      <span className="card-icon" aria-hidden="true">
+        <CrossbowIcon />
+      </span>
+    );
+  }
   if (card === 'shield') {
     return (
       <span className="card-icon" aria-hidden="true">
@@ -165,6 +173,41 @@ function ShieldIcon() {
       <path d="M20 5.6 Q17 2.2 13.6 1.6 Q15.6 5 20 5.6 Z" fill="#62c046" stroke="#3f6a1e" strokeWidth="1" strokeLinejoin="round" />
       <path d="M20 5.6 Q23.4 2 26.8 2 Q24.4 5.4 20 5.6 Z" fill="#62c046" stroke="#3f6a1e" strokeWidth="1" strokeLinejoin="round" />
       <ellipse cx="14.5" cy="13" rx="2.6" ry="1.5" fill="rgba(255, 255, 255, 0.45)" transform="rotate(-30 14.5 13)" />
+    </svg>
+  );
+}
+
+/**
+ * Ballesta de Ada en miniatura (T-064): la cureña de madera con el virote cargado, el arco con puntas de latón y la cuerda
+ * tensa, mirando a la derecha, con los colores de su textura (`crossbowKit.ts`). Sin montura: vale para las tres propuestas.
+ */
+function CrossbowIcon() {
+  const wood = `${useId()}-wood`;
+  const outline = '#3e220a';
+  return (
+    <svg className="card-icon-crossbow" viewBox="0 0 40 36" width="40" height="36">
+      <defs>
+        <linearGradient id={wood} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f0bf86" />
+          <stop offset="0.55" stopColor="#b8763a" />
+          <stop offset="1" stopColor="#74421a" />
+        </linearGradient>
+      </defs>
+      {/* Arco: madera oscura curvada hacia delante, con puntas de laton; la cuerda tensa va hasta la nuez. */}
+      <path className="card-icon-crossbow-string" d="M26.5 4.5 L13.5 19 L26.5 33.5" fill="none" stroke="#f4e6c4" strokeWidth="1.3" strokeLinejoin="round" />
+      <path d="M26.5 4.5 Q33.5 19 26.5 33.5" fill="none" stroke={outline} strokeWidth="4.6" strokeLinecap="round" />
+      <path d="M26.5 4.5 Q33.5 19 26.5 33.5" fill="none" stroke="#a86a34" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="26.5" cy="4.5" r="2" fill="#ffd56a" stroke="#8a5a10" strokeWidth="1" />
+      <circle cx="26.5" cy="33.5" r="2" fill="#ffd56a" stroke="#8a5a10" strokeWidth="1" />
+      {/* Cureña: la viga por la que corre el virote, con su culata y una abrazadera de laton. */}
+      <path d="M2.5 17.5 Q2.5 15.5 5 15.5 L33 16.5 Q34.5 17.5 33 19 L6 22.5 Q2.5 23 2.5 20.5 Z" fill={`url(#${wood})`} stroke={outline} strokeWidth="1.5" strokeLinejoin="round" />
+      <rect x="22" y="15.6" width="3" height="5.4" rx="1" fill="#ffd56a" stroke="#8a5a10" strokeWidth="0.9" />
+      {/* Virote cargado: asta clara, plumas y punta de laton. */}
+      <path d="M12 15 L35 15" stroke="#5a3a14" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M12 15 L35 15" stroke="#ecc890" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M11 12.4 L15 15 L11 17.6 Z" fill="#ff8a7a" stroke="#7a2a20" strokeWidth="0.8" strokeLinejoin="round" />
+      <path d="M34.5 12.6 L39 15 L34.5 17.4 Z" fill="#ffd56a" stroke="#8a5a10" strokeWidth="0.9" strokeLinejoin="round" />
+      <ellipse cx="9" cy="17.6" rx="3" ry="1" fill="rgba(255, 255, 255, 0.4)" />
     </svg>
   );
 }

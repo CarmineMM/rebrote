@@ -199,6 +199,10 @@
   .seed-tray:has(> .card-slot:nth-child(4)) { --card-w: 59px; --card-icon-zoom: 0.57; gap: 4px; padding: 5px; }
   .seed-tray:has(> .card-slot:nth-child(4)) .card { column-gap: 3px; padding: 3px 4px 3px 3px; }
   .seed-tray:has(> .card-slot:nth-child(4)) .card-cost { font-size: 0.78rem; }
+  /* Cinco cartas (T-064, la ballesta de Ada): aun mas estrechas, para que la pausa no se salga a 568 px. */
+  .seed-tray:has(> .card-slot:nth-child(5)) { --card-w: 52px; --card-icon-zoom: 0.5; gap: 3px; padding: 4px; }
+  .seed-tray:has(> .card-slot:nth-child(5)) .card { column-gap: 2px; padding: 3px 3px 3px 2px; }
+  .seed-tray:has(> .card-slot:nth-child(5)) .card-cost { font-size: 0.72rem; }
 }
 /* Pantalla pequena (movil en horizontal): la ronda dice solo en cual se esta ("Ronda 3 de 10"), sin la fila de semillitas. */
 @media (max-width: 860px), (max-height: 560px) {
