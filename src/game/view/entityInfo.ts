@@ -237,13 +237,15 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
     rows.push({ label: t.stats.poem, value: formatNumber(poemDamage()), note: t.stats.poemNote(ELK_CLONER.poemEvery, formatSeconds(ELK_CLONER.poemWarnMs)) });
   }
   if (enemy.kind === 'creeper') rows.push({ label: t.stats.slam, value: formatNumber(slamDamage()), note: t.stats.slamNote });
-  // Michelangelo (T-056): dormido lo resiste todo (MI-03) y salta en cada cambio de ronda (MI-07); despierto, nada lo para
-  // (MI-10), como a Morris.
+  // Michelangelo (T-056): dormido lo resiste todo (MI-03), salta en cada cambio de ronda (MI-07) y, vaciado antes de la ultima
+  // ronda, acaba la ronda (T-061); despierto, nada lo para (MI-10), como a Morris.
   if (enemy.kind === 'michelangelo') {
     if (isAsleep(enemy)) {
       rows.length = 0;
       rows.push({ label: t.stats.statue, value: t.stats.statueValue, note: t.stats.statueNote(formatPercent(MICHELANGELO.sleep.growthPerPlant), MICHELANGELO.sleep.reward) });
       rows.push({ label: t.stats.statueJump, value: t.stats.statueJumpValue, note: t.stats.statueJumpNote });
+      // T-061: vaciarla antes de la ultima ronda la tumba.
+      rows.push({ label: t.stats.statueTopple, value: t.stats.statueToppleValue, note: t.stats.statueToppleNote(formatPercent(MICHELANGELO.sleep.toppleBonusPercent / 100)) });
     } else {
       rows.push({ label: t.stats.chew, value: t.stats.chewValue, note: t.stats.chewNote });
     }

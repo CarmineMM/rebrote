@@ -922,6 +922,8 @@ export const es = {
     },
     /** Michelangelo despierta (T-056, MI-05): sale en el centro del cesped. */
     statueWoke: '¡Michelangelo despierta!',
+    /** Bajo "¡Ronda N superada!" si acabo al tumbar a Michelangelo (T-061): las monedas que pago. */
+    speedBonus: (coins: number) => `¡Premio por rapidez! +${coins}`,
     /** La sobrecarga (T-042) se enciende sobre el tablero. */
     overload: '¡Sobrecarga!',
     /** Elk Cloner anuncia el poema entero (T-026, L-03). */
@@ -1114,10 +1116,14 @@ export const es = {
       /** Michelangelo dormido (T-056): lo resiste todo (MI-03) y salta en cada cambio de ronda (MI-07). */
       statue: 'Dormido',
       statueValue: 'Lo resiste todo',
-      statueNote: (growth: string, coins: number) => `al vaciarse vuelve llena, un ${growth} más por cada disparadora, y suelta ${coins} monedas`,
+      statueNote: (growth: string, coins: number) => `al vaciarse vuelve llena, un ${growth} más por cada disparadora; en la última ronda suelta ${coins} monedas`,
       statueJump: 'Cada ronda',
       statueJumpValue: 'Salta una casilla',
       statueJumpNote: 'al carril de arriba o de abajo, y aplasta lo que haya',
+      /** Tumbarla (T-061): vaciarla antes de la ultima ronda acaba la ronda y paga lo que faltaba por salir, con un extra. */
+      statueTopple: 'Si la vacías',
+      statueToppleValue: 'Acaba la ronda',
+      statueToppleNote: (bonus: string) => `antes de la última ronda: caen todos y te paga lo que faltaba por salir, un ${bonus} más`,
       /** Morris (T-051): su retirada, una vez, con poca vida. */
       retreat: 'Con poca vida',
       retreatValue: (percent: string) => `Al ${percent}, se retira`,
@@ -1299,7 +1305,7 @@ export const es = {
         /** Michelangelo (T-056), dormido o despierto. */
         michelangelo: (asleep: boolean): string =>
           asleep
-            ? 'Una estatua dormida: no anda ni ataca, pero tapa su carril a tus balas y las minas no la ven. Al empezar cada ronda salta una casilla hacia la salida, al carril de arriba o de abajo, y aplasta lo que haya: el suelo se agrieta donde va a caer. Despierta al final de la última ronda.'
+            ? 'Una estatua dormida: no anda ni ataca, pero tapa su carril a tus balas y las minas no la ven. Al empezar cada ronda salta una casilla hacia la salida, al carril de arriba o de abajo, y aplasta lo que haya: el suelo se agrieta donde va a caer. Si la vacías antes de la última ronda, la ronda se acaba y te paga lo que faltaba. Despierta al final de la última ronda.'
             : 'Despierto: camina recto hacia la salida y muerde al paso lo que toca, sin pararse. Ya no se recupera. Solo le alcanzan las plantas que tiene delante en su carril. Si cruza el jardín, se pierde la partida.',
       },
     },

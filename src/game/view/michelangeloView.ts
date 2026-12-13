@@ -62,6 +62,8 @@ export const STATUE_LOOK = {
   chillTint: 0x9fd0ff,
   /** El color del despertar: el de las grietas. */
   wakeColor: 0xd8ff7a,
+  /** Tumbada antes de la ronda final (T-061): mas brillos, esquirlas y un destello mas grande (casillas). */
+  topple: { sparkles: 22, chips: 10, glow: 2.6 },
 } as const;
 
 interface Pulse {
@@ -282,15 +284,20 @@ export class MichelangeloView implements EnemyView {
     this.say(text().michelangelo.crush, 2600);
   }
 
-  /** Se vacio dormida y vuelve llena (MI-03): destella como marmol pulido, con brillos. */
-  refilled(): void {
+  /**
+   * Se vacio dormida y vuelve llena (MI-03): destella como marmol pulido, con brillos. Si la tumbaron antes de la ronda final
+   * (T-061), lo celebra: mas brillo y esquirlas (la moneda y el rotulo del premio los pone la escena).
+   */
+  refilled(toppled = false): void {
     if (this.gone) return;
     const heart = this.figure.point(this.figure.rig.heart);
+    const look = STATUE_LOOK.topple;
     this.pulse(this.shine, 700);
     this.pulse(this.stir, 900);
-    this.fx.glow(heart.x, heart.y, this.cellWidth * 1.7, 0xffffff, this.figure.holder.depth + 0.3, 520);
-    this.fx.sparkles(heart.x, heart.y, 10);
+    this.fx.glow(heart.x, heart.y, this.cellWidth * (toppled ? look.glow : 1.7), 0xffffff, this.figure.holder.depth + 0.3, 520);
+    this.fx.sparkles(heart.x, heart.y, toppled ? look.sparkles : 10);
     this.fx.ring(heart.x, heart.y, this.cellWidth * 1.3, 0xf3f0e8, this.figure.holder.depth + 0.3, 360);
+    if (toppled) this.chips(look.chips, { x: 0, y: -60 });
   }
 
   /** Despierta (MI-05): se le encienden las grietas y los ojos, salta polvo de marmol y lo dice. */

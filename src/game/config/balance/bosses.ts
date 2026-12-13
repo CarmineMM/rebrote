@@ -40,11 +40,12 @@ export const BRAIN = {
 /**
  * Lo propio de Michelangelo, el Paciente (T-056; MI-01 a MI-14 cerradas por Carmine el 10 dic 2026 con la recomendacion, y
  * MI-11 con sus niveles), jefe del brote 5. El de verdad dormia todo el ano en los disquetes y despertaba cada 6 de marzo.
- * - Aparece al empezar el ataque de la ronda 1 en `startColumn` (contando desde 0 en la salida: la 7 contando desde 1) y en un
- *   carril al azar, y se duerme: una estatua (MI-01).
+ * - Aparece al empezar el ataque de la ronda 1 en `startColumn`, la mas alejada de la salida (T-061, MT-04), y en un carril al
+ *   azar, y se duerme: una estatua (MI-01).
  * - Dormido lo resiste todo: las balas le quitan vida, pero al vaciarse la recupera entera y crece `sleep.growthPerPlant` por
- *   cada disparadora sembrada en ese momento, y suelta `sleep.reward` monedas, como un enemigo al caer (MI-03). Las balas chocan
- *   con el (MI-04) y las minas no lo detectan (MI-13).
+ *   cada disparadora sembrada en ese momento, y suelta `sleep.reward` monedas, como un enemigo al caer (MI-03). Antes de la ronda
+ *   final, vaciarlo durante el ataque ademas lo tumba (T-061): la ronda se acaba y paga lo que faltaba por salir con
+ *   `sleep.toppleBonusPercent` mas (`statueTopple.ts`). Las balas chocan con el (MI-04) y las minas no lo detectan (MI-13).
  * - Al empezar el ataque de cada ronda salta: una columna hacia la salida y al carril de arriba o de abajo, al azar (MI-07),
  *   y aplasta lo que haya en la casilla, sin devolver nada (MI-08). La casilla se marca al empezar la preparacion (MI-06).
  * - En la ronda del combate despierta, cuando su guion lo dice, con la vida de `ENEMIES.michelangelo`, y camina recto hacia la
@@ -52,19 +53,31 @@ export const BRAIN = {
  * PROVISIONAL: se ajusta con `npm run sim` (docs/specs/08-brote-5-michelangelo.md).
  */
 export const MICHELANGELO = {
-  /** MI-01: columna en la que aparece en la ronda 1, desde 0 en la salida. Con 5 rondas, la ultima empieza en la 2 (MI-02). */
-  startColumn: 6,
+  /**
+   * MI-01: columna en la que aparece en la ronda 1, desde 0 en la salida. Desde T-061 (MT-04, Carmine, 13 dic 2026), la mas
+   * alejada: con 5 rondas despierta en la 4 y deja libres las cuatro primeras (`BOSS_FREE_COLUMNS`). Antes, la 6.
+   */
+  startColumn: 8,
   sleep: {
     /** MI-03: vida de la estatua al aparecer, sin la fuerza de todos (4400 con ella). */
     hp: 4000,
     /** MI-03: al vaciarse vuelve llena con esto mas por cada disparadora sembrada en ese momento (sobre la que tenia). */
     growthPerPlant: 0.08,
-    /** MI-03: moneda que suelta cada vez que se vacia, como un acorazado al caer. PROVISIONAL. */
+    /** MI-03: moneda que suelta al vaciarse si no la tumba (en la ronda final), como un acorazado al caer. PROVISIONAL. */
     reward: 25,
+    /** T-061 (MT-01): al tumbarla se paga lo que faltaba por salir en la ronda con este tanto por ciento mas. */
+    toppleBonusPercent: 30,
   },
   /** MI-10: despierto, lo que avanza respecto a su paso mientras muerde algo (como Morris, `MORRIS.chewPace`). */
   chewPace: 0.5,
 } as const;
+
+/**
+ * Regla de los jefes que avanzan por el tablero ronda a ronda, como la estatua de Michelangelo (T-061, MT-05, Carmine, 13 dic
+ * 2026): cuando empieza la pelea, el jugador tiene siempre libres al menos estas columnas, las primeras desde la salida, para
+ * sembrar delante de el. Con dos no bastaba para defenderse. La vigila un test (`statueTopple.test.ts`).
+ */
+export const BOSS_FREE_COLUMNS = 3;
 
 /**
  * Lo propio de Morris, el Imparable (T-042; MR-06 y MR-07 cerradas por Carmine el 23 nov 2026 con la recomendacion), jefe del

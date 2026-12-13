@@ -37,8 +37,9 @@ Decisiones MI-01 a MI-14 cerradas por Carmine el 10 dic 2026: todas con la recom
 
 ### Dormido: la estatua
 
-- **Aparece al empezar el ataque de la ronda 1** (MI-01), en la columna 7 contando desde la salida (la 6 contando desde 0) y en un carril al azar, y se duerme: una estatua de mármol. Su casilla ya se ve agrietada en la preparación de la ronda 1.
-- **Lo resiste todo (MI-03).** Tiene 4000 de vida (4400 con la fuerza de todos), que las balas, la quemadura y la granada bajan; al llegar a cero la recupera entera con un 8 % más por cada disparadora sembrada en ese momento (sobre la que tenía) y suelta 25 monedas, como un enemigo al caer. Dormido no se le puede vencer.
+- **Aparece al empezar el ataque de la ronda 1** (MI-01), en la columna más alejada de la salida, la 9 contando desde la salida (la 8 contando desde 0; hasta T-061, la 7), y en un carril al azar, y se duerme: una estatua de mármol. Su casilla ya se ve agrietada en la preparación de la ronda 1.
+- **Lo resiste todo (MI-03).** Tiene 4000 de vida (4400 con la fuerza de todos), que las balas, la quemadura y la granada bajan; al llegar a cero la recupera entera con un 8 % más por cada disparadora sembrada en ese momento (sobre la que tenía). Dormido no se le puede vencer.
+- **Pero se le puede tumbar (T-061, MT-01 a MT-03, Carmine, 13 dic 2026).** Si se vacía durante el ataque de una ronda que no es la última, la ronda se acaba en el acto: las tropas del tablero caen con su moneda de siempre y lo que faltaba por salir ya no sale, y se paga de golpe con un 30 % más («¡Premio por rapidez!»). Es el premio por tumbarlo deprisa. En la ronda final, mientras duerme, suelta 25 monedas como un enemigo al caer y la ronda sigue.
 - **Las balas chocan con ella (MI-04):** tapa su carril para lo que viene detrás. Las plantas solo le disparan durante el ataque. Las tropas pasan por su casilla sin pararse.
 - **Las minas no la detectan mientras duerme (MI-13).** Si estalla una cerca, la daña como a todos.
 - **Ocupa su casilla:** ahí no se siembra, no se recoloca ni cabe el muro de hielo, que tampoco la mueve.
@@ -51,7 +52,7 @@ Decisiones MI-01 a MI-14 cerradas por Carmine el 10 dic 2026: todas con la recom
 - **Al final de la última ronda despierta (MI-05)**, cuando su guion lo dice, con su escolta: se le encienden las grietas y los ojos, y la vida deja de recuperarse. Su barra pasa de "Dormido · se recupera" a "¡Despierto!".
 - **Su vida es el 60 % de la vida entera de Morris** (MI-05, a): 10.800, 11.880 con la fuerza de todos.
 - **Camina recto hacia la salida (MI-09), despacio (0,06 casillas por segundo), mordiendo al paso lo que toca sin pararse (MI-10)**, como Morris: mientras muerde avanza a la mitad (mordisco de 88 cada 1,2 s, con la fuerza de todos). Tampoco se para ante un escudo.
-- **Solo le alcanzan las disparadoras que tiene delante en su carril:** con 5 rondas despierta en la columna 2 (la 3 desde la salida), así que caben dos. La pelea se prepara: con dos de 3 cañones y nivel 5, una de hielo (lo frena a él y a sus mordiscos) y una de fuego, cae en algo más de un minuto; con dos normales, cruza. Las minas en su carril y en los de al lado y la granada ayudan.
+- **Solo le alcanzan las disparadoras que tiene delante en su carril:** con 5 rondas despierta en la columna 4 (la 5 desde la salida), así que caben cuatro (T-061: hasta entonces despertaba en la 2, con sitio para dos, que no bastaban para defenderse; regla de las tres columnas en `mecanicas/jefes.md`). Con dos de 3 cañones y nivel 5 pegadas a la salida, una de hielo (lo frena a él y a sus mordiscos) y una de fuego, cae en 49 s; con dos normales, en 70 s. Las minas en su carril y en los de al lado y la granada ayudan.
 - **Si cruza el jardín, se pierde la partida,** como con los otros jefes. Si cae, caen todos con él y se gana el brote.
 
 ### Cómo se ve y se oye (T-056)
@@ -73,8 +74,9 @@ Pocas y largas (MI-02: 5), las justas para que la estatua llegue cerca de la sal
 | 5 (el centro) | Empieza la última en la columna 2 | Empieza la última en la columna 1, pegado a la salida |
 | 6 | Columna 3 | Columna 2 |
 | 7 | Columna 4 | Columna 3 |
+| 9 (la más alejada) | Columna 6 | Columna 5 |
 
-Cada cambio de ronda la acerca una columna. Decidido (MI-01 y MI-02): 5 rondas y aparecer en la columna 7, para que la pelea final tenga tres casillas de recorrido.
+Cada cambio de ronda la acerca una columna. Decidido (MI-01 y MI-02): 5 rondas y aparecer en la columna 7, para que la pelea final tenga tres casillas de recorrido. Cambiado en T-061 (MT-04, Carmine, 13 dic 2026): aparece en la 9, la más alejada, y empieza la última en la 5, con las cuatro primeras libres para sembrar (la regla pide al menos tres).
 
 El guion (T-056, en `OUTBREAKS` de `balance.ts`), sin gusanos (B5-01) y con las tropas desde el nivel 4 (MI-11):
 
@@ -113,12 +115,28 @@ Para comparar, el brote 4 va de 183 a 1132 y el 3, de 86 a 1230: el 5 tiene meno
 - **Lo que pide la task se cumple:** entre los tres niveles base, la estatua aplastó 12 plantas al bot que no la mira y ninguna al que arranca lo de la casilla marcada.
 - **Nadie gana:** con las tropas desde el nivel 4, sin mejoras la ronda 1 ya tumba a la mitad (las disparadoras nacen de nivel 1 y no da para subirlas). Con nivel base 3 o 5 se llega a la ronda 5 y ahí se pierden las vidas con la escolta y las tropas de nivel 5 a 9. Doblar el saldo inicial (1200) no cambió casi nada. Con una escolta más ligera (dos acorazados y sin Minstrel), el bot con nivel base 5 llegaba a la estatua despierta en 5 de 10 partidas y la estatua cruzaba: el bot no la prepara.
 - **El combate final se gana preparándolo** (prueba aparte, "el combate final se gana preparando su carril"): con la estatua despierta en la columna 2 y dos disparadoras de 3 cañones y nivel 5 delante, una de hielo y una de fuego, cae en 66 s; con dos normales, cruza en 57 s. Con 0,1 casillas por segundo cruzaba en 38 s incluso con hielo y fuego: por eso anda a 0,06 y muerde 80 (MI-05 fija su vida, no su paso).
-- **Pendiente de Carmine:** si el brote tiene que poder ganarse sin mejoras, o con nivel base 3 como Morris, las palancas que no están decididas son la escolta (composición), el número de tropas de las rondas 4 y 5 y el saldo inicial (B5-03). Las decididas que más pesan son MI-11 (nivel mínimo 4) y MI-05 (11.880 de vida con dos casillas delante).
+- **Pendiente de Carmine:** si el brote tiene que poder ganarse sin mejoras, o con nivel base 3 como Morris, las palancas que no están decididas son la escolta (composición), el número de tropas de las rondas 4 y 5 y el saldo inicial (B5-03). Las decididas que más pesan son MI-11 (nivel mínimo 4) y MI-05 (11.880 de vida; desde T-061, con cuatro casillas delante).
+
+### Simulación (T-061)
+
+La misma, con la estatua apareciendo en la columna más alejada y tumbándose antes de la ronda final (10 partidas por caso; el bot no busca tumbarla, la tumba al dispararle). `tumbadas`: rondas acabadas así entre las 10 partidas.
+
+| Bot | Sin mejoras | Nivel base 3 | Nivel base 5 |
+|---|---|---|---|
+| Área, 3 cañones, sin mirar la estatua | 0 de 10 (3 caen en la ronda 1, 7 en la 5) · 13 tumbadas, 340 monedas de media | 0 de 10 (todas en la 5) · 22 tumbadas, 295 de media | 0 de 10 (todas en la 5) · 31 tumbadas, 260 de media |
+| Área, 3 cañones, mirando la casilla marcada | Igual | Igual | 1 de 10 (la primera partida ganada del brote) · 31 tumbadas |
+| Disparadoras con escudo de puerta, mirando la casilla | — | 0 de 10 · 25 tumbadas | 0 de 10 · 30 tumbadas |
+
+- **Las rondas de antes duran menos:** el ataque de las rondas 2 a 4 baja de 102-159 s a 30-88 s, porque se acaban al tumbarla. Con nivel base 3 y 5 la partida baja de 10-11 min a 8-9 min; sin mejoras sube algo (de 6 a 7 min), porque más partidas llegan a la ronda 5.
+- **La pelea final dura más** (de 76-98 s a 102-125 s de media) y la estatua ya no cruza en ninguna: se pierden las vidas con las tropas y la escolta de la ronda 5, como antes.
+- **El combate final por sí solo ya no exige prepararlo:** despierta en la columna 4 y dos disparadoras de 3 cañones y nivel 5 pegadas a la salida la tumban, normales en 70 s y con hielo y fuego en 49 s (antes, en la columna 2, las normales no podían).
+- Lo aplastado no cambia: ninguna planta al bot que mira la casilla marcada (19 al que no; 12 antes).
+- Sigue pendiente de Carmine si el brote tiene que poder ganarse sin mejoras o con nivel base 3 (ver arriba): la dificultad está en las tropas de la ronda 5, no en la estatua.
 
 ## Riesgos de diseño
 
 - **Perder plantas sin aviso frustra.** Por eso la casilla a la que va a saltar se marca durante la preparación (MI-06): hay tiempo para arrancar o recolocar lo que haya.
 - **Disparar a una estatua que no se puede vencer es tirar balas.** Las balas chocan con ella y su carril queda tapado para lo que viene detrás (MI-04). La simulación lo confirma: los Skipper y los Minstrel que se quedan detrás de la estatua no reciben balas; contra los primeros sirve una puerta justo delante de donde va a caer, y contra los segundos, las minas y la granada.
-- **¿Para qué crece su vida?** Vaciarla suelta 25 monedas (MI-03). Como crece un 8 % por disparadora, con el tablero lleno se vacía pocas veces: en la simulación, unas cinco o seis por partida.
+- **¿Para qué crece su vida?** Vaciarla antes de la ronda final la tumba y acaba la ronda con premio (T-061); en la final suelta 25 monedas (MI-03). Como crece un 8 % por disparadora, con el tablero lleno cuesta más cada vez: en la simulación de T-061, el bot con nivel base 5 la tumba unas tres veces por partida y el de nivel base 1, poco más de una.
 - **Pocas rondas, pocas semillas.** Un brote de 5 rondas paga menos que uno de 9 (4 rondas superadas, más el jefe). No se ha tocado (T-056): queda para cuando se revise la economía del segundo acto.
 - **El escenario nuevo puede apagar efectos** pensados para el césped. T-050 ya comprobó la placa reconquistada en la galería, y T-054 con las tropas del brote 5 y su tinte en `/proposals/escenario.html`; hay que confirmarlo jugando.

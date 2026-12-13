@@ -7,8 +7,8 @@ import { ALL_LANES as ALL } from './match';
 
 /**
  * Las rondas del brote 5, el de Michelangelo (T-056; hasta entonces, un guion provisional de 3 rondas de T-053): 5, pocas y
- * largas (MI-02), las justas para que la estatua, que aparece en la columna 6 al empezar el ataque de la ronda 1 y salta una
- * columna en cada cambio de ronda, empiece la ultima en la 2, con tres casillas por delante hasta la salida. No trae tropas
+ * largas (MI-02): la estatua aparece en la columna mas alejada, la 8, al empezar el ataque de la ronda 1 (T-061, MT-04), salta
+ * una columna en cada cambio de ronda y empieza la ultima en la 4, con las cuatro primeras libres para sembrar. No trae tropas
  * nuevas (B5-01): vuelven las de los virus de arranque, la familia de Michelangelo (Elk Cloner y Brain), con su nombre y el
  * color de Michelangelo (`recruits`). Los gusanos no: Michelangelo no es un gusano. No desbloquea nada, y el tope de nivel de
  * las disparadoras sigue en 5 (Carmine, 9 dic 2026: hasta que diga el nuevo maximo). Sus tropas no bajan del nivel 4 y suben

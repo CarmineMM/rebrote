@@ -157,6 +157,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `shop.ts`: Tienda (T-022; T-01 a T-04 decididas por Carmine el 22 nov 2026): donde se gastan las semillas (T-020).
 - `speed.ts`: Velocidad del juego (T-048, ADR-0008).
 - `statue.ts`: La estatua de Michelangelo, el Paciente (T-056; MI-01 a MI-14, decididas por Carmine el 10 dic 2026): el jefe del brote 5 esta en el tablero desde la ronda 1, dormido.
+- `statueTopple.ts`: Lo que pasa cuando la estatua dormida de Michelangelo se vacia (T-056, MI-03; T-061): vuelve llena, con un poco mas por cada disparadora sembrada, y paga.
 - `variants.ts`: Tropas que vuelven en otro brote (T-041).
 
 ## src/game/scenes/

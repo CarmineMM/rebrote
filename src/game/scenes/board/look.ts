@@ -67,6 +67,8 @@ export const LOOK = {
   bonusBelow: 116,
   bonusDelayMs: 620,
   bonusSparkles: 10,
+  /** En la misma linea, el premio por rapidez de Michelangelo (T-061), en el dorado de la moneda. */
+  speedBonusText: { color: '#ffe27a', stroke: '#6a3a00', fontSize: 34 },
   /** Partida ganada (T-007): tiempo de celebracion antes de que React muestre la victoria. */
   victoryDelayMs: 1600,
   /** Creeper (T-008): se escapa (en el camino) o lo derrotan (en el centro del cesped). */
