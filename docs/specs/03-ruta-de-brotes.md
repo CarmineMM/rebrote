@@ -67,6 +67,9 @@ Desde el brote 5 el jugador está fuera del refugio (decidido el 9 dic 2026). El
 | Brote | Jefe | Estado | Qué aporta |
 |---|---|---|---|
 | 5 | Michelangelo, el Paciente | Con su jefe desde T-056 (0.18.0): 600 monedas, 5 rondas con las tropas de los virus de arranque desde el nivel 4; el tope de nivel sigue en 5. El escenario (T-054), la música (T-055), la cinemática (T-057) y su tramo en la ruta (T-058) ya están (`08-brote-5-michelangelo.md`) | Una estatua que aparece en la ronda 1, duerme, lo resiste todo y, en cada cambio de ronda, avanza una casilla y cambia de carril aplastando lo que encuentra. Despierta al final de la última ronda |
+| 6 | Melissa, la Mensajera | Diseñado el 13 dic 2026: T-062 a T-065, `09-brote-6-melissa.md`. 9 rondas y 1200 monedas al empezar | Antes del brote, al caer Michelangelo, llega Ada, la inventora, con el primer artilugio: la ballesta, cuyo virote atraviesa la fila de enemigos. El jefe espera tras su escudo desde la ronda 1, se acerca posándose en otro carril al azar cada ronda (y una columna cada dos), tumbarla acaba la ronda (como Michelangelo desde T-061) y abre cada ataque con una corneta y una tropa por carril, despacio. La pelea final, a saltos por el tablero |
+
+**Saldo inicial desde el brote 6 (decidido por Carmine el 13 dic 2026).** El brote 6 empieza con 1200 monedas, el doble que los brotes 4 y 5 (el mismo salto que se dio en el brote 4), sin explicarlo en la historia: es para dar más margen al jugador. Desde el brote 6, ningún brote empieza con menos (un test lo vigilará, T-063).
 
 ## Lo desbloqueado vale hacia atrás (norma, decidida el 22 nov 2026)
 
@@ -93,7 +96,7 @@ Blaster iba a ser el brote 2 y ya tenía diseño. Se conserva para cuando llegue
 ## Avisos
 
 - **Son 26 brotes.** A unos 15 minutos por brote son más de 6 horas de juego, y cada jefe necesita una mecánica propia para que no se sienta relleno. Conviene planificarlos por tramos de 4 o 5 y aceptar que algunos brotes sean más cortos que otros.
-- **Familias.** Virus de arranque: 2, 3, 5, 7. Gusanos: 1, 4, 8 a 15, 18. Troyanos: 16, 17. Ransomware: 19, 21, 22. Armas industriales: 23 a 25. Cada familia puede traer su mecánica de tropas y su escenario.
+- **Familias.** Virus de arranque: 2, 3, 5, 7. Virus de macro: 6 (Melissa se mandaba por correo, como los gusanos de correo 13 a 15, pero no es un gusano). Gusanos: 1, 4, 8 a 15, 18. Troyanos: 16, 17. Ransomware: 19, 21, 22. Armas industriales: 23 a 25. Cada familia puede traer su mecánica de tropas y su escenario.
 - **El orden por peligro es discutible** en los puestos intermedios. Si al diseñar un brote conviene intercambiar dos vecinos, se intercambian.
 - Son nombres de sucesos históricos. Antes de monetizar, revisar el uso de nombres y no usar logotipos ni material de nadie.
 

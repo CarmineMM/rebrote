@@ -1,6 +1,6 @@
 # Historia y personajes
 
-Notas de la historia. Última revisión: 11 dic 2026. El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), y la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1). Lo lejano queda aquí anotado, sin tasks.
+Notas de la historia. Última revisión: 13 dic 2026 (llega Ada, T-062). El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), y la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1). Lo lejano queda aquí anotado, sin tasks.
 
 Lo marcado como "Decidido" lo dijo Carmine. Lo marcado como "Propuesta" es una idea por aprobar.
 
@@ -44,6 +44,15 @@ Decidido (T-031, Y-02): joven, de unos 28 años, con media melena negra y un fle
 
 Propuesta: es la cara de la tienda (T-022) y de las mejoras (T-023).
 
+### Ada, la inventora (decidido el 13 dic 2026, T-062)
+- **Decidido:** una adolescente genio que aparece al vencer a Michelangelo. Les dice que eso fue muy peligroso y que no deberían estar ahí fuera, cuenta que lleva tiempo peleando contra virus y gusanos y se hace amiga de ellos. Presenta la ballesta, que no es una planta sino un artilugio (T-064). Patty también dice que fue muy peligroso.
+- **Decidido (IN-01):** se llama Ada, por Ada Lovelace, que programó la máquina analítica de Babbage, un ordenador de engranajes sin un solo chip.
+- Unos 15 años; lista, directa, un poco mandona y con humor; la primera que regaña a Boxer. Nada electrónico encima: gafas de soldador, ropa de taller, herramientas de mano, madera, latón y muelles. Su dibujo se elige entre tres propuestas en la galería (IN-02).
+- **Por qué artilugios:** la IA controla todo lo que lleva un chip; lo vivo no lo lleva, y una ballesta de madera, cuerda y muelles tampoco. Ada llegó a la misma idea que Patty por otro camino.
+- **Decidido (IN-03):** viaja con ellos desde el brote 6 y comenta en el viaje.
+- Su guion de entrada, aceptado por Carmine el 13 dic 2026, está en `09-brote-6-melissa.md` ("Guion"); al hacerse T-062 pasa aquí.
+- No se toma como modelo ningún personaje de otra obra. Es menor: tono de dibujos animados, nunca en peligro real en pantalla.
+
 ### La IA, el jefe final (aspecto decidido el 25 nov 2026; nombre por decidir, H-03)
 - **Es una mujer,** de figura realista y proporciones humanas. No es caricaturesca.
 - **Se dibuja solo la figura:** una silueta oscura. No hace falta detalle realista por dentro.
@@ -71,7 +80,7 @@ Las creó Patty. Ella puso la biología y Boxer, lo que sabe de combatir virus.
 
 Propuesta para completar la explicación en una frase: la IA controla todo lo que lleva un chip, así que las defensas tenían que ser algo vivo, lo único que no puede hackear.
 
-Esto da una regla útil para todo el juego: lo que el jugador recibe en el brote 1 se lo da Boxer (ya existía); lo que llega después lo crea Patty.
+Esto da una regla útil para todo el juego: lo que el jugador recibe en el brote 1 se lo da Boxer (ya existía); lo que llega después lo crea Patty. Desde el brote 6 (decidido el 13 dic 2026, IN-04 de T-062): los artilugios, que no son plantas, los fabrica Ada.
 
 ## Estructura (decidido en lo grueso)
 
@@ -227,6 +236,10 @@ Con las recomendaciones de SA-01 a SA-04 aceptadas por Carmine: los planos del b
 Notas:
 - La puerta del plano 2 es la contraria de la del plano 2.2 de la rebelión: aquella se cerraba y dejaba fuera el brillo verde; esta se abre y deja entrar la mañana.
 - H-17 sigue abierta: el Invernadero sigue siendo el refugio de noche, y el juego vuelve a él entre brotes.
+
+### Llega Ada (T-062, guion aceptado el 13 dic 2026)
+
+Al vencer a Michelangelo por primera vez, viñetas: Ada les echa la bronca ("Eso fue muy peligroso. No deberíais estar aquí fuera"), Patty le da la razón ("Fue muy peligroso, sí…"), Ada cuenta quién es y qué hace, y se une al viaje prometiendo enseñarles su ballesta. La ballesta llega en la ronda 1 del brote 6, con su aviso presentado por Ada. Guion completo y notas en `09-brote-6-melissa.md`.
 - En inglés, las escenas son "Before dawn" y "Outside"; el título, "Leaving the refuge"; el rótulo, "Part two: the journey".
 
 ## Final (anotado, muy a futuro)
@@ -248,3 +261,4 @@ Notas:
 | H-15 | ¿Quién creó a la IA? ¿Tuvo algo que ver Boxer? | Abierta. Recomendación: dejarlo como secreto para más adelante | Carmine |
 | H-16 | ¿Por qué se llama Boxer? | Abierta. Un apodo pide una explicación corta en algún momento | Carmine |
 | H-17 | Si salen del refugio, ¿qué es el Invernadero en el segundo acto? | Abierta. Recomendación: por ahora sigue igual (vuelven a él entre brotes); más adelante, un campamento que cambia con el viaje | Carmine |
+| H-18 | ¿De dónde sale Ada? Su taller, por qué está fuera de un refugio, su familia | Abierta. Recomendación: no explicarlo por ahora (tono de dibujos animados): su taller es su refugio. Si algún día se cuenta, que sea algo amable | Carmine |

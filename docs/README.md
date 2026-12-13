@@ -14,7 +14,7 @@ La documentación va por capas (T-059, ADR-0029): se lee el índice y, de cada c
 
 1. La task, en `tasks/`.
 2. `specs/01-mecanicas.md`: vocabulario, reglas básicas y qué archivo de `specs/mecanicas/` lleva cada tema. Se lee el del tema de la task.
-3. La spec del brote, si la task toca uno (`specs/02` a `specs/08`).
+3. La spec del brote, si la task toca uno (`specs/02` a `specs/09`).
 4. Si pinta, anima o suena: `guias/graficos.md`, el índice que dice qué archivo de `guias/graficos/` leer.
 5. Si cambia un texto que ve el jugador: `guias/idiomas.md`.
 6. Para encontrar el código: `mapa.md` y el `CLAUDE.md` de la carpeta que se toca.
@@ -26,7 +26,7 @@ La documentación va por capas (T-059, ADR-0029): se lee el índice y, de cada c
 3. `specs/02-brote-1-creeper.md`
 4. `specs/03-ruta-de-brotes.md`
 5. `specs/04-historia.md`
-6. `specs/05-brote-2-elk-cloner.md`, `specs/06-brote-3-brain.md`, `specs/07-brote-4-morris.md` y `specs/08-brote-5-michelangelo.md`
+6. `specs/05-brote-2-elk-cloner.md`, `specs/06-brote-3-brain.md`, `specs/07-brote-4-morris.md`, `specs/08-brote-5-michelangelo.md` y `specs/09-brote-6-melissa.md`
 7. `tasks/README.md`
 8. `guias/graficos.md` y `guias/graficos/`
 9. `guias/idiomas.md`

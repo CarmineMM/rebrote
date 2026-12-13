@@ -1,0 +1,226 @@
+# Brote 6: Melissa
+
+Diseño propuesto el 13 dic 2026, a partir de lo que pidió Carmine ese día: una inventora adolescente que aparece al caer Michelangelo y trae la ballesta, y un jefe parecido a Michelangelo pero con escudo, que se acerca por sitios al azar y abre cada ronda con un envío masivo de tropas. Lo construyen T-062 a T-065. El mismo día Carmine cerró el resto: se llama Ada, el brote tiene 9 rondas, empieza con 1200 monedas (y desde aquí ningún brote empieza con menos) y todo lo demás va con la recomendación. Lo que queda abierto es ML-16 (cuánto puede crecer el escudo) y elegir los dibujos y los sonidos en sus galerías. Los números son un punto de partida y se ajustan con `npm run sim`.
+
+## Idea
+
+Boxer y Patty acaban de tumbar a Michelangelo, a campo abierto. Una chica que lleva tiempo peleando sola contra los virus les echa la bronca: eso fue muy peligroso. Se hacen amigos y ella les enseña lo suyo, que no son plantas: son **artilugios**, máquinas sin un solo chip. El primero, la **ballesta**, dispara un virote que atraviesa a los bichos.
+
+En el camino les espera **Melissa, la Mensajera**: una abeja cartera escondida tras su escudo, que aparece en el tablero, se acerca ronda a ronda posándose en sitios al azar y, al empezar cada ataque, toca la corneta y manda tropas por los cinco carriles.
+
+Es el brote de **la fila**. Las tropas del envío masivo vienen despacio y en fila por todos los carriles, y el escudo de Melissa tapa el carril donde se posa: la ballesta, que atraviesa, es la respuesta a las dos cosas.
+
+## Antes del brote: llega la inventora (T-062)
+
+Decidido por Carmine el 13 dic 2026: al terminar el brote 5, tras vencer a Michelangelo, aparece un personaje nuevo, una adolescente genio. Les dice que eso fue muy peligroso y que no deberían estar ahí, y que lleva tiempo peleando contra los virus y los gusanos. Se hace amiga de ellos y presenta una unidad nueva, la ballesta, que no es una planta sino un artilugio. Patty también dice que fue muy peligroso.
+
+### Quién es (decidido el 13 dic 2026, IN-01 a IN-04 de T-062)
+
+- **Nombre: Ada** (decidido por Carmine, IN-01). Por Ada Lovelace, que escribió el primer programa para la máquina analítica de Babbage: un ordenador hecho de engranajes, sin un solo chip. Encaja con lo que ella hace.
+- **Unos 15 años.** Lista, directa, un poco mandona y con humor. Es la primera persona del juego que regaña a Boxer.
+- **Aspecto (IN-02, se elige en la galería):** nada electrónico encima. Gafas de soldador en la frente, ropa de taller con parches y bolsillos, herramientas de mano y piezas de latón, madera y muelles. Tres propuestas en `/proposals/personajes.html`, como las de Boxer y Patty. No se toma como modelo ningún personaje de otra obra.
+- **Su taller es su refugio** (H-18, abierta): no se explica más por ahora. Tono de dibujos animados: no se habla de su familia.
+- **Viaja con ellos desde aquí** (IN-03): así puede comentar en los brotes del viaje y presentar los artilugios que vengan.
+
+### Por qué artilugios y no plantas
+
+La historia dice que la IA controla todo lo que lleva un chip, y que por eso las defensas son plantas: lo vivo no lleva chip (`04-historia.md`). Una ballesta tampoco lleva chip: madera, cuerda y muelles. Ada llegó a la misma idea que Patty por otro camino. Así la regla de la historia queda así:
+
+- Lo del brote 1 lo da Boxer.
+- Las plantas y sus piezas las crea Patty.
+- **Los artilugios los fabrica Ada** (IN-04): sin chips, a mano.
+
+Además, una segunda familia de piezas que no son plantas ayuda a que el juego se parezca menos a Plantas contra Zombies, que era una preocupación de Carmine.
+
+### Guion (aceptado por Carmine el 13 dic 2026, IN-05 de T-062)
+
+Viñetas al vencer a Michelangelo por primera vez (`STORY_AFTER_BOSS.michelangelo`), antes del aviso de beta mientras el brote 5 sea el último. Las frases de Ada y la de Patty salen de lo que pidió Carmine. El juego está escrito en español de España, así que el "oigan" de la idea pasa a "vosotros".
+
+| # | Quién (cara) | Frase |
+|---|---|---|
+| 1 | Ada (con prisa) | "¡Eh, vosotros! Eso fue muy peligroso. No deberíais estar aquí fuera." |
+| 2 | Patty (dudosa) | "Fue muy peligroso, sí… Esa estatua casi nos aplasta el jardín entero." |
+| 3 | Boxer (normal) | "¿Y tú quién eres?" |
+| 4 | Ada (contenta) | "Ada. Llevo mucho tiempo peleando contra virus y gusanos desde mi taller." |
+| 5 | Ada (normal) | "Lo mío no son las plantas: son artilugios. Ni un chip, así ella no los puede tocar." |
+| 6 | Ada (contenta) | "Si vais hacia la torre, voy con vosotros. Alguien tiene que cuidaros. Y mañana os enseño mi ballesta, [nombre]." |
+
+Notas:
+- **La ballesta no se entrega aquí,** solo se promete: llega en la ronda 1 del brote 6 (T-064), con su aviso de desbloqueo presentado por Ada y el tour de Boxer. Así, mientras el brote 6 no esté abierto, nadie busca una ballesta que no tiene (el aviso de beta sale justo después).
+- Sin nombre del jugador, la frase 6 va sin él, como las demás.
+- Título para volver a verla en el Invernadero: "Ada" (en inglés, "Ada").
+- En inglés, la 1: "Hey, you lot! That was really dangerous. You shouldn't be out here." La 2: "It was really dangerous, yes… That statue nearly flattened the whole garden."
+
+## La ballesta (T-064)
+
+Decidido por Carmine el 13 dic 2026: no es una planta sino un artilugio. Dispara un proyectil que atraviesa a los enemigos: hace daño al primero y luego un porcentaje reducido a los que estén detrás. Hay que balancearla para que no sea demasiado fuerte. De momento no se puede infundir ni subir de nivel.
+
+### Qué hace (decidido el 13 dic 2026 con la recomendación, BA-01 a BA-10 de T-064)
+
+- **Se monta en una casilla vacía,** como se siembra una disparadora. Tiene vida y los enemigos la muerden, le escupen y le recitan como a todo lo sembrado.
+- **Dispara un virote por su carril** cuando tiene delante un enemigo visible y ya en el césped, igual que una disparadora, y solo durante el ataque.
+- **El virote atraviesa:** al primer enemigo que toca le hace su daño entero; a cada uno de los **3 siguientes** de la fila, un tercio. Después desaparece. Cada enemigo recibe un golpe por virote.
+- **No se infunde, no se fusiona, no sube de nivel** y el nivel base del vivero no le toca. Se ve en su ficha: "Sin nivel (de momento)".
+- **Se puede desmontar** (arrancar) y devuelve la mitad, y se puede recolocar con el invento.
+
+### Números de partida (PROVISIONAL)
+
+| Dato | Ballesta | Para comparar |
+|---|---|---|
+| Precio | 150 | Disparadora 100, escudo 150 |
+| Vida | 300 | Disparadora de nivel 1: 300 |
+| Daño del virote | 50 al primero | Bala de nivel 1: 20; de nivel 5: 34 |
+| A los de detrás | 1/3 (17) a cada uno de los 3 siguientes | |
+| Recarga | 2,4 s | Disparadora: 1,4 s (1,23 s en el nivel 5) |
+| Velocidad del virote | 9 casillas/s | Bala: 6 |
+
+Daño por segundo: 20,8 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 3, 19,2; de nivel 5, 27,7). Con la fila llena, 4 enemigos: 41,7. Por moneda, contra uno solo vale lo mismo que una disparadora de nivel 1 (13,9 por cada 100 frente a 14,3) y peor que una subida de nivel; su ventaja es la fila. Por eso no es "tocha": gana a una disparadora de nivel 5 solo con 3 o más enemigos en fila, y nunca le pasa del doble.
+
+### Con lo que ya existe
+
+Regla 15: llega con el brote 6 y, con el brote 6 vencido, también al rejugar los brotes 1 a 5. Tiene que portarse bien con todo:
+
+| Con | Qué pasa |
+|---|---|
+| La estatua de Michelangelo (dormida) | El virote le da entero y sigue a los de detrás con su tercio. Es lo único que no pierde el carril que ella tapa (MI-04). Decidido: "incluso podría atravesar a Michelangelo" |
+| El escudo de Melissa | Igual que con la estatua |
+| Muros, disparadoras con escudo y bloques de hielo propios | Lo mismo que hagan las balas |
+| Tropas ocultas (Lurker, Brain) | No les apunta, como una disparadora; el virote que ya vuela les da, como una bala (LK-04) |
+| En el aire (Skipper, Brain, Creeper saltando) o bajo tierra (Morris) | No les da; sigue |
+| Copias de los Copycat | Una más en la fila |
+| Aplastar (Michelangelo, Melissa si aplasta) | Se aplasta como lo demás |
+| Lo que crece la estatua al vaciarse (8 % por disparadora) | La ballesta cuenta, como pieza que dispara (BA-07) |
+
+## El original (1999)
+
+Melissa era un virus de macro: vivía en un documento de Word. Llegaba en un correo que decía, más o menos, "aquí tienes el documento que me pediste, no se lo enseñes a nadie" y, al abrirlo, se reenviaba sola a los primeros 50 contactos de la libreta de direcciones. En marzo de 1999 saturó los servidores de correo de muchas empresas, que tuvieron que apagarlos.
+
+**No es un gusano** según la regla de la ruta: es un virus de macro que se mandaba por correo.
+
+Su nombre, en griego, quiere decir **abeja**. De ahí su aspecto.
+
+Aviso: la historia del origen del nombre del virus no se cuenta en el juego, ni en la ficha.
+
+## Lo nuevo para el jugador
+
+- **La ballesta,** el primer artilugio, desde la ronda 1 (T-064).
+- **Ada,** que presenta la ballesta y, desde aquí, comenta en el viaje (T-062).
+- **El envío masivo:** cada ataque empieza con un toque de corneta y una tropa por carril, despacio (T-065).
+- **1200 monedas al empezar** (decidido por Carmine, B6-03): el doble que los brotes 4 y 5, el mismo salto que se dio en el brote 4, pero sin que nadie lo explique en la historia. Desde el brote 6, ningún brote empieza con menos.
+- El tope de nivel de las plantas sigue en 5; se decide el nuevo con la simulación de T-065 (B6-05 de T-063).
+
+## Tropas (decidido el 13 dic 2026 con la recomendación, B6-01 y B6-02 de T-063)
+
+Sin tropas nuevas: vuelven tropas de brotes anteriores con el color de Melissa (`recruits`, ADR-0024). Los gusanos no, porque Melissa no es un gusano.
+
+**La familia del correo.** Los Copycat (las tres clases), que al caer dejan su copia, como un correo reenviado; el Minstrel, que suelta versos, como mensajes que cruzan el carril, y el Skipper. Sin los Lurker: el brote 5 ya fue el de las tropas ocultas, y así este se nota distinto aunque las piezas se repitan.
+
+Color: **Miel**, ámbar con rayas oscuras, como la abeja. Se comprueba en `/proposals/variantes.html` junto a las otras dos propuestas (papel de sobre con sello rojo y tinta azul).
+
+## El jefe: Melissa, la Mensajera (T-065)
+
+Decidido por Carmine el 13 dic 2026:
+- Parecido a Michelangelo, pero en vez de estatua, con un escudo.
+- Sale de una vez en el tablero, ya colocada, y se va acercando por sitios al azar.
+- Si se le baja toda la vida (la del escudo), se acaba la ronda, como con Michelangelo desde T-061.
+- Cada ronda empieza mandando tropas al 50 % de velocidad por todos los carriles. La tropa es la más básica en las primeras rondas y llega a los tanques, de nivel 10, en la final.
+- Mandarlas suena a una trompeta durante un segundo y medio, como la señal de ataque.
+
+### Antes de la pelea: el escudo (decidido el 13 dic 2026, ML-02 a ML-07 y ML-15)
+
+- **Aparece** al empezar el ataque de la ronda 1 en la columna más alejada de la salida (la 9 contando desde la salida) y en un carril al azar, como Michelangelo desde T-061.
+- **Escondida tras su escudo:** su barra es la del escudo, 5000 de vida (5500 con la fuerza de todos; la estatua tiene 4000). Lo bajan las balas, los virotes, la quemadura, la granada y las minas. Al vaciarse vuelve lleno y crece con las piezas que disparan en el tablero, como la estatua. Con 9 rondas, el crecimiento de la estatua (un 8 % por pieza sobre lo que ya tenía) se dispara: cuánto puede crecer está abierto (ML-16).
+- **Vaciarlo acaba la ronda** en las rondas de antes de la final, con la regla de T-061 tal cual: caen las tropas del tablero con su moneda, y lo que faltaba por salir se paga con un 30 % más. En la ronda final, hasta que despega, suelta 25 monedas.
+- **Tapa su carril:** las balas chocan con el escudo, como con la estatua. El virote de la ballesta lo atraviesa.
+- **Ocupa su casilla:** no se siembra ni se recoloca ahí. Las tropas pasan sin pararse. Las minas no la detectan.
+- **En cada cambio de ronda vuela a otro sitio:** a **cualquier otro carril**, al azar (Michelangelo solo va al de al lado), y **una columna más cerca de la salida cada dos rondas** (ML-03, ajustada a las 9 rondas: avanzando una por ronda llegaría a la salida). La casilla se marca durante la preparación: su sombra en el suelo.
+- **Se posa solo en casillas libres** (ML-04): de las casillas vacías de la columna, una al azar. Si la columna está llena, aplasta lo de la casilla elegida, como Michelangelo. Así no es otra estatua que aplasta: su amenaza es el envío y el escudo.
+- **Al posarse dice:** "Aquí tienes el documento que pediste. ¡No se lo enseñes a nadie!" (ML-12).
+
+### El envío masivo y la corneta (decidido el 13 dic 2026, ML-08 y ML-09)
+
+- Al empezar el ataque de cada ronda, tras posarse, Melissa levanta su corneta de posta y toca **1,5 s**. Grita "¡Correo para todos!".
+- Al acabar el toque sale **una tropa por cada carril, los cinco a la vez, a la mitad de su velocidad**, por los agujeros de siempre, a la derecha.
+- En el guion es un grupo más: los cinco carriles, al 50 % (`haste`), con su nivel fijo y su grito. Casi todo son datos.
+- Las copias de un Copycat del envío heredan lo lento.
+
+| Ronda | Tropa del envío | Nivel (B6-04) | Vida de cada una | Las cinco juntas |
+|---|---|---|---|---|
+| 1 y 2 | Copycat | 6 | 275 | 1375 |
+| 3 y 4 | Copycat | 7 | 326 | 1630 |
+| 5 y 6 | Copycat escupidor | 8 | 542 | 2710 |
+| 7 y 8 | Copycat escupidor | 9 | 642 | 3210 |
+| 9 | Copycat acorazado | 10 (decidido) | 2329 | 11.645 |
+
+Ojo con la ronda 9: los cinco acorazados de nivel 10 suman casi la vida de Michelangelo despierto (11.880), muerden 291 (una disparadora de nivel 5 tiene 375) y, al 50 %, tardan unos dos minutos en cruzar. Estarán en el césped toda la pelea final. Es lo que pidió Carmine y puede funcionar, pero hay que medirlo.
+
+### La pelea final (decidido el 13 dic 2026: b, ML-10)
+
+Las tres opciones que se valoraron:
+
+- **a) Vuelo recto:** al final de la ronda 9, tras su escolta, suelta el escudo y vuela despacio y recto hacia la salida, picando al paso lo que toca, como Michelangelo despierto. Lo más barato: casi todo existe.
+- **b) A saltos por sitios al azar (la elegida):** suelta el escudo y sigue haciendo lo suyo, pero deprisa: cada 12 s vuela una columna más cerca de la salida, a otro carril al azar, a una casilla libre, con su sombra marcada 2 s antes. Entre salto y salto se le dispara. Si salta desde la columna de la salida, se va y se pierde la partida. Vida de partida: 8000 (8800 con la fuerza), unos 60 s para tumbarla. Es la idea de Carmine ("se va acercando por sitios al azar") convertida en la pelea, y premia la defensa repartida y la ballesta.
+- **c) Con el escudo delante:** como a), pero con el escudo como primera barra, que no vuelve.
+
+### Cómo se ve y se oye (ML-01 y ML-13)
+
+- **Aspecto:** una abeja cartera. Tres propuestas en `/proposals/jefes.html`, con a) por delante: a) con saca de cartas y el escudo como un sobre gigante con lacre; b) con el escudo de panal, hexágonos de cera; c) con un escudo-buzón. Lleva una corneta de posta a la espalda. Sin logotipos de correos reales ni de programas.
+- **Sonidos nuevos:** la corneta (1,5 s), posarse (zumbido y golpe), el escudo que se vacía y vuelve, despegar y su voz (un zumbido corto). La corneta tiene tres alternativas para elegir de oído: una receta de metal sintetizado, una de chiptune y una grabación libre (CC0). Ninguna imita el aviso de correo de ningún programa conocido.
+- **Barra:** "Escudo · se recupera" antes de la pelea; su vida en la pelea.
+
+### Lo que la distingue de Michelangelo
+
+| | Michelangelo | Melissa |
+|---|---|---|
+| Entre rondas | Al carril de al lado, una columna cada ronda | A cualquier carril, una columna cada dos rondas |
+| Al caer | Aplasta lo que haya | Busca una casilla libre |
+| Su amenaza | Lo que aplasta | El envío masivo y el carril tapado |
+| La pelea | Camina recto mordiendo | A saltos por el tablero |
+| Lo que la contrarresta | Sembrar lejos de su camino | La ballesta y la defensa repartida |
+
+## Rondas (decidido el 13 dic 2026, T-063 y T-065)
+
+9 rondas (Carmine). Columna de Melissa contando desde la salida: aparece en la 9, avanza una cada dos rondas y empieza la ronda 9 en la columna 5, con las cuatro primeras libres (regla de T-061: al menos tres). Cambia de carril en cada ronda.
+
+| Ronda | Melissa | Envío masivo | Lo demás | Niveles (B6-04) |
+|---|---|---|---|---|
+| 1 | Aparece en la 9 | 5 Copycat, nivel 6 | Copycat, pocos a la vez; la ballesta y su tour | Del 4 al 7 |
+| 2 | Otro carril, en la 9 | 5 Copycat, nivel 6 | Copycat más seguidos | Del 4 al 7 |
+| 3 | Vuela a la 8 | 5 Copycat, nivel 7 | Llega el Minstrel | Del 4 al 8 |
+| 4 | Otro carril, en la 8 | 5 Copycat, nivel 7 | Copycat escupidor y Minstrel | Del 4 al 8 |
+| 5 | Vuela a la 7 | 5 Copycat escupidor, nivel 8 | Llega el Skipper | Del 5 al 9 |
+| 6 | Otro carril, en la 7 | 5 Copycat escupidor, nivel 8 | Llega el Copycat acorazado | Del 5 al 9 |
+| 7 | Vuela a la 6 | 5 Copycat escupidor, nivel 9 | Todo mezclado | Del 5 al 9 |
+| 8 | Otro carril, en la 6 | 5 Copycat escupidor, nivel 9 | Todo mezclado; Boxer cuenta quién fue la de verdad | Del 5 al 9 |
+| 9 | Vuela a la 5 | 5 Copycat acorazado, nivel 10 | Escolta de nivel 10 y la pelea a saltos (ML-10) | Del 5 al 9 |
+
+## Historia del brote (decidido el 13 dic 2026 con la recomendación)
+
+- **Al vencer a Michelangelo:** las viñetas de Ada (arriba).
+- **Ronda 1 del brote 6:** el aviso de la ballesta lo presenta Ada: "¡Mi ballesta! El virote atraviesa: al primero le da entero y a los de detrás, un poco." Boxer enseña a montarla en el tour.
+- **Ronda 2, comentario de Ada:** "Las balas chocan con su escudo. Mis virotes, no." Es una pista de juego, no solo historia.
+- **Ronda 3, comentario de Patty:** "Me gusta tenerla cerca. Aunque sea un poco mandona."
+- **Ronda 8:** Boxer cuenta quién fue Melissa (`story.lore.melissa`), como con todos los jefes.
+- **Al vencer a Melissa:** sin viñetas de momento; después, el aviso de beta si sigue siendo el último brote.
+
+## Dificultad
+
+- Melissa no pide potencia: pide repartir. Su carril cambia cada ronda y el envío llega por los cinco.
+- La ballesta no es obligatoria, pero sin ella el carril de Melissa se queda sin defensa de lo que viene detrás.
+- Se mide con `npm run sim`: el bot tiene que aprender a montar ballestas (T-064) antes de medir el brote 6 (T-065).
+
+## Riesgos de diseño
+
+- **Que Melissa parezca Michelangelo con otro dibujo.** Dos jefes seguidos que duermen en el tablero y se acercan ronda a ronda. Lo que la separa es el envío, el carril al azar, posarse sin aplastar y la pelea a saltos (ML-04 y ML-10, cerradas así).
+- **El escudo puede crecer sin freno.** En 9 rondas se puede tumbar hasta 8 veces, y con el crecimiento de la estatua (compuesto, un 8 % por pieza) diez piezas lo multiplicarían por 1,8 en cada vaciado: más de cien veces al final. Por eso ML-16 propone que crezca sobre la vida de partida y con tope.
+- **El azar puede ser injusto.** Que se pose delante de la mejor defensa o que, en la pelea, salte dos veces al carril sin nada. Lo compensan la sombra marcada antes, que nunca repite carril, recolocar y la ballesta. Se mira en la simulación cuántas partidas se pierden por mala suerte.
+- **La ronda 9 puede ser demasiado.** Cinco acorazados de nivel 10, lentos, más la escolta y la pelea. Si la simulación lo dice, el envío de la 9 puede ser de 3 carriles en vez de 5, o de nivel 9.
+- **Un brote largo.** 9 rondas, como el de Morris. Con 1200 monedas al empezar y el premio por tumbarla, debería ir más deprisa que el brote 5; se mira en la simulación.
+- **Tropas repetidas por tercera vez.** Copycat ya salió en los brotes 2, 4 y 5. Lo nuevo del brote está en el envío y en la ballesta; las tropas nuevas llegan hacia el brote 10.
+- **Nivel de las plantas.** Las tropas ya llegan al 9 y al 10 y las plantas siguen topadas en 5. La ballesta tampoco sube. Cada brote abre más esa distancia (B6-05).
+- **Una quinta carta.** La bandeja pasa de 4 cartas a 5. En el móvil pequeño (568 × 320) hay que comprobar que cabe sin tapar el césped (T-064).
+- **Ada es menor.** Tono de dibujos animados: valiente, lista, nunca en peligro real en pantalla, sin bromas sobre ella que no se harían con una adolescente.
+
+## Decisiones
+
+Están en sus tasks. Cerradas por Carmine el 13 dic 2026: IN-01 a IN-06 (T-062), B6-01 a B6-05 (T-063), BA-01 a BA-10 (T-064) y ML-01 a ML-15 (T-065). Abierta: ML-16 (cuánto puede crecer el escudo). Lo de la historia que queda abierto, en `04-historia.md` (H-18).
