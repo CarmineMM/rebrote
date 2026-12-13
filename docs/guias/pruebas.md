@@ -5,7 +5,7 @@ Cómo ver el juego y sacar capturas en el equipo de desarrollo, una máquina vir
 ## Lo que vale y lo que no
 
 - **Sirve para:** comprobar que algo sale, sus textos y sus clases, capturas del HUD y del tablero, y comparar el arte de antes y de después.
-- **No sirve para:** los fps ni nada de rendimiento. El render es por software (unos 3 a 15 fps). Lo que pide GPU de verdad (rendimiento en Medio o Ultra, una partida entera) lo prueba Carmine.
+- **No sirve para:** los fps ni nada de rendimiento. El render es por software (unos 3 a 15 fps). Lo que pide GPU de verdad (rendimiento en Medio o Ultra, una partida entera) lo prueba Carmine, o se mide en su portátil (abajo, "Rendimiento con GPU").
 - **Para ver si algo cuesta en JavaScript,** se compara `ScriptDuration` de `Performance.getMetrics` con y sin carga.
 
 ## Arrancar
@@ -44,3 +44,13 @@ El script se ejecuta desde la raíz del repo con el `node` del equipo, que corre
 - **Relojes de React con `requestAnimationFrame`** (viñetas, comentarios): limitan el paso a 100 ms por fotograma, así que a pocos fps van más lentos que el reloj real.
 - **Galerías.** `/proposals/jefes.html` expone `window.__bossLab` (el juego): con `getScene('blab-looks').textures` se saca una hoja de contacto del arte. La de cinemáticas se recorta al marco `.cin-frame`; sus recortes de la escena tardan unos segundos. Una captura cada vez: varios Chromium a la vez saturan la máquina y salen en negro.
 - **Editar un archivo de la escena** hace que Vite recargue la página: hay que repetir la preparación de la prueba.
+
+## Rendimiento con GPU (T-060)
+
+En el portátil de Carmine sí hay GPU: una NVIDIA RTX 4060 (el equipo de referencia) y la gráfica integrada Intel UHD (el equipo modesto). `scripts/pantalla/rendimiento.ts` abre un Chrome sin ventana sobre una de las dos (`--gpu nvidia` o `--gpu intel`), pasa la prueba de rendimiento (`/tests/rendimiento.html`, `desarrollo.md`) y escribe su tabla. Con `--sin-vsync` la RTX pinta sin tope y se ve cuánto le sobra por encima de 60 fps.
+
+- **Una medida cada vez.** Dos Chrome a la vez se quitan GPU el uno al otro, y la Intel comparte memoria con la CPU: nada pesado en paralelo (tests, build, otra prueba). Si se corta una pasada con Ctrl+C, el script cierra su Chrome; antes de fiarse de una tabla rara, `pgrep -af rebrote-rendimiento` no debe dar nada.
+- **Editar el código recarga la prueba.** Vite recarga la página al guardar un archivo que usa. Para medir mientras se programa, se mide una copia del repo servida en otro puerto (`--base http://127.0.0.1:5196`).
+- **Comparar, siempre intercalado.** El ruido entre dos tablas medidas en momentos distintos (otros programas del equipo, la temperatura) es mayor que muchas mejoras. Con `--comparar` la prueba alterna base y cambio en cada pasada, y la tabla dice si la diferencia pasa el ruido.
+- **Qué cuesta fuera del JavaScript.** `--perfil` da el tiempo por función de la CPU y `--traza` el de pintar, rasterizar, componer y esperar a la GPU, por hilo. `--exp` acota lo que puede ganar un cambio sin tocar el juego: `nohud` quita el HUD, `quieto` (o `quieto=.boss-bar`) para sus animaciones y transiciones, `sinanim` y `sintrans` solo unas u otras, `units1` fuerza una textura por lote (cada cambio de textura es otra llamada de dibujo) y `nearest` lee las texturas sin suavizar.
+- **El arte, igual.** `--texturas` guarda la huella de cada textura al acabar; dos versiones con las mismas huellas pintan lo mismo.

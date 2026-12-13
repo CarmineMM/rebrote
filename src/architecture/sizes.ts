@@ -24,7 +24,7 @@ export const SIZE_LIMITS: Readonly<Record<string, number>> = {
   'src/game/view/cinematic/refugeArt.ts': 963,
   'src/game/view/brainView.ts': 954,
   'src/game/view/brainArt.ts': 949,
-  'src/game/view/bugView.ts': 928,
+  'src/game/view/bugView.ts': 896,
   'src/game/core/combat.test.ts': 898,
   'src/dev/bossLabScenes.ts': 880,
   'src/game/view/cinematic/herArt.ts': 862,

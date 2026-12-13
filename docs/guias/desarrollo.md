@@ -39,7 +39,7 @@ Comandos, atajos para probar y páginas que solo existen con `npm run dev`. Dón
 
 ## Páginas de desarrollo (solo con `npm run dev`)
 
-Nada de esto entra en el build: Vite solo empaqueta `index.html` (regla 16). El catálogo enseña lo que hay en el juego; las propuestas, las opciones que se compararon para una decisión; las pruebas, sonido y música.
+Nada de esto entra en el build: Vite solo empaqueta `index.html` (regla 16). El catálogo enseña lo que hay en el juego; las propuestas, las opciones que se compararon para una decisión; las pruebas, sonido, música y rendimiento.
 
 ### Catálogo (T-040, ADR-0023)
 
@@ -73,6 +73,25 @@ Cada galería compara las opciones de una decisión de diseño. La elegida es la
 - `/tests/sonidos.html`: los efectos, por grupos, lo último arriba (un efecto nuevo sin grupo sale en "Otros"), también los de la cinemática.
 - `/tests/musica.html` (T-015): cada ambiente con la pista elegida y sus alternativas, en bucle o justo en el empalme, también la música heroica de la cinemática. Las alternativas solo están en el equipo que las bajó.
 
+### Prueba de rendimiento (T-060)
+
+`/tests/rendimiento.html` pasa una tras otra las escenas fijas de la prueba, en los niveles gráficos elegidos y con la misma semilla en cada pasada, y saca la tabla (botón para copiarla, con el equipo, el navegador, la pantalla y la versión). Código en `src/dev/perf/`. Cada pasada carga el juego entero, HUD incluido, en un marco (`/tests/rendimiento-juego.html`) con un almacenamiento en memoria: no toca la partida ni el progreso de nadie.
+
+| Escena | Qué hay |
+|---|---|
+| E1 | La prueba H: 20 disparadoras y 60 gusanos con mucha vida |
+| E2 | Brote 4, ronda de Morris, con la sobrecarga encendida y 60 enemigos |
+| E3 | Brote 5: las tropas con el tinte de Michelangelo salen por primera vez a mitad de la medida |
+| E4 | Seis minas y una granada que explotan seguidas sobre un grupo |
+| E5 | 60 gusanos de nivel 20 con aura |
+| E6 | E1 a velocidad ×2 |
+| E7a, E7b | La portada y el refugio del Invernadero |
+
+- **Qué mide.** En tiempo real (`performance.now()`, no el reloj del juego): fps medianos, el fotograma mediano, el del percentil 95 y el del 99, los fps del 1 % más lento, los fotogramas de más de 33 ms, llamadas de dibujo, ms de JavaScript por fotograma, objetos y tweens vivos, y las texturas subidas y shaders compilados mientras se mide (en mitad de un ataque deberían ser 0). Tres pasadas de 8 s y la mediana.
+- **Dirección.** `?escenas=E1,E3&calidades=ultra,low&pasadas=3&s=8`; `&auto=1` empieza sola. `&comparar=quieto` alterna en cada pasada la base y un experimento (los de `perfGame.ts`, en `pruebas.md`) y dice si la diferencia pasa el ruido; `&captura=1` guarda el lienzo al acabar cada medida, sin HUD.
+- **Sin tocar el equipo:** `node scripts/pantalla/rendimiento.ts` la pasa en un Chrome sin ventana sobre la gráfica que se le pida (`pruebas.md`, "Rendimiento con GPU").
+- **Escena nueva.** Va en `PERF_SCENES` (`sceneList.ts`) y su preparación en `SETUPS` (`scenes.ts`): mismo estado de partida en cada pasada y, si cuenta algo, su nota (`rig.note`).
+
 ## Archivos fuera de `src/`
 
 | Dónde | Qué hay |
@@ -80,7 +99,7 @@ Cada galería compara las opciones de una decisión de diseño. La elegida es la
 | `scripts/audio/` | De dónde sale cada sonido y cada pista (`manifest.ts`, con `MUSIC_MANIFEST`), recetas de jsfxr (`sfxr.ts`) y quien fabrica los archivos (`build.ts` y `music.ts`, `npm run audio`) |
 | `scripts/icons/` | Quien fabrica los iconos (`build.ts`, `npm run icons`) y el PNG con paleta para los que pesan mucho (`png.ts`) |
 | `scripts/map/` | Quien escribe `docs/mapa.md` (`npm run mapa`, T-059) |
-| `scripts/pantalla/` | Quien abre el juego en un Chromium sin ventana y saca capturas (T-059; uso en `pruebas.md`) |
+| `scripts/pantalla/` | Quien abre el juego en un Chromium sin ventana y saca capturas (`captura.ts`, T-059) o pasa la prueba de rendimiento (`rendimiento.ts`, T-060); uso en `pruebas.md` |
 | `public/audio/` | Los archivos que carga el juego (OGG y MP3) y `LICENCIAS.md` con el origen y la licencia de cada uno. La música, en `musica/` |
 | `public/favicon.*`, `public/apple-touch-icon.png`, `public/icons/` | Los iconos que enlaza `index.html` y el manifiesto (T-029) |
 | `catalog/`, `proposals/`, `tests/` | Las páginas de desarrollo de arriba: cada `.html` carga su código de `src/dev/` |

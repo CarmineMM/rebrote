@@ -138,6 +138,8 @@ Todo efecto nuevo se engancha a un ajuste del perfil (`QualityProfile`):
 - **Tope de enemigos (T-042, ADR-0025):** nunca hay más de 60 a la vez (`CROWD` en `balance.ts`): lo que no cabe espera fuera. Un efecto por enemigo tiene que aguantar 60 a la vez en Bajo, en un móvil.
 - **Prueba de rendimiento:** en `npm run dev`, la tecla `H` siembra gratis las cuatro primeras columnas (20 disparadoras) y suelta 60 gusanos con mucha vida. Se mide con "Mostrar FPS".
 - Medido el 19 nov 2026 en un equipo sin GPU (Chromium con render por software): el JavaScript ocupa un 5 % del tiempo, igual con la prueba que sin ella. Lo que cuesta es rellenar píxeles.
+- **Prueba de rendimiento (T-060):** `/tests/rendimiento.html` pasa escenas fijas (la prueba H, Morris con la sobrecarga, tropas teñidas, minas, auras, ×2, portada e Invernadero) y da fps, percentiles, el 1 % más lento, fotogramas largos, llamadas de dibujo y texturas o shaders creados a mitad de partida (`desarrollo.md`). Meta (RD-02): en la RTX 4060, Ultra con el 1 % más lento por encima de 50 fps en todas. Medido el 11 dic 2026 (0.18.3): el código del juego es un 3–4 % del tiempo y el recolector de basura menos del 1 %; las llamadas de dibujo no cuestan (diez veces más dan lo mismo). En una gráfica integrada, Ultra no llega a 60: es relleno.
+- **Nada se pinta, se tiñe ni se compila en mitad de un ataque.** Las texturas se pintan en `registerTextures`; las variantes de color de las tropas del brote, en `pretintOutbreak` (`troopPretint.ts`); los shaders del lote de Phaser, en `warmBatchShaders` (`shaderWarmup.ts`). Una textura nueva que solo se crea al ocurrir algo en la partida da un tirón: se prepara al crear la escena.
 - El coste está en rellenar píxeles, no en JavaScript. Hay que evitar capas grandes transparentes: el cielo y el terreno ya se recortaron a lo que se ve.
 - Un `Graphics` redibujado en cada frame solo para pocos polígonos (el viento dibuja 8).
 - Los enemigos y las balas, si son muchos, conviene que sean imágenes de una textura compartida, no `Graphics`.
@@ -149,3 +151,5 @@ Todo efecto nuevo se engancha a un ajuste del perfil (`QualityProfile`):
 - [ ] Aparece y desaparece con animación.
 - [ ] Respeta `artInv()` y su ajuste de calidad.
 - [ ] No bloquea ni retrasa la regla que acompaña.
+- [ ] Si crea una textura o un tinte al ocurrir algo, se prepara al crear la escena (T-060).
+- [ ] Una animación del HUD que se repite sin fin solo mueve y funde (`transform`, `opacity`): una sombra, un filtro o un color animados se repintan en cada fotograma.

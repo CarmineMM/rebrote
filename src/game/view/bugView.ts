@@ -8,50 +8,29 @@
  */
 import * as Phaser from 'phaser';
 import { ENEMIES, HOP } from '../config/balance';
-import { hpFraction, isHidden, type Enemy, type EnemyKind } from '../core/combat';
+import { hpFraction, isHidden, type Enemy } from '../core/combat';
 import {
   BUG_SIZE,
   HIDDEN_LOOK,
-  LURKER_DESIGN,
   LURKER_RIGS,
-  SKIPPER_DESIGN,
   SKIPPER_RIGS,
   hopLegAngles,
   type LegMount,
-  type LurkerDesign,
   type LurkerRig,
-  type LurkerVariant,
   type Point,
-  type SkipperDesign,
   type SkipperRig,
 } from './bugArt';
 import type { Effects } from './effects';
 import { entityDepth, perspective } from './layout';
+import { bugPieces, GAME_BUGS, type BugDesigns, type BugKind } from './bugKinds';
 import { BUG_TEX, FLAME_SIZE, FROST_SIZE, TEX, artInv, medalTexture, variantTexture } from './textures';
 import type { TroopTint } from './troopTint';
 import { WormAura } from './wormAura';
 import { auraTier } from './wormAuraArt';
 import type { EnemyView } from './wormView';
 
-/** Las tropas del brote 3 (T-038): bichos, no gusanos. Las pinta `BugView`. */
-export const BUG_KINDS = ['lurker', 'lurkerSpitter', 'lurkerArmored', 'skipper'] as const;
-export type BugKind = (typeof BUG_KINDS)[number];
-export type LurkerKind = Exclude<BugKind, 'skipper'>;
-
-export function isBugKind(kind: EnemyKind): kind is BugKind {
-  return (BUG_KINDS as readonly EnemyKind[]).includes(kind);
-}
-
-/** Que Lurker es cada tropa oculta: la base, la que escupe o la acorazada. */
-export const LURKER_VARIANT: Record<LurkerKind, LurkerVariant> = { lurker: 'base', lurkerSpitter: 'spitter', lurkerArmored: 'armored' };
-
-/** Las propuestas con que se pinta: las del juego, u otras en la galeria `/proposals/bichos.html`. */
-export interface BugDesigns {
-  readonly lurker: LurkerDesign;
-  readonly skipper: SkipperDesign;
-}
-
-export const GAME_BUGS: BugDesigns = { lurker: LURKER_DESIGN, skipper: SKIPPER_DESIGN };
+// Las tropas que son bichos y sus piezas de color, en `bugKinds.ts` (T-060); aqui se reexportan.
+export { BUG_KINDS, GAME_BUGS, LURKER_VARIANT, bugPieceKeys, bugPieces, isBugKind, type BugDesigns, type BugKind, type BugPieces, type LurkerKind } from './bugKinds';
 
 /**
  * Aspecto y animacion de las tropas del brote 3. Medidas en pixeles de diseno, 160 por casilla, como el gusano.
@@ -211,32 +190,22 @@ export class BugView implements EnemyView {
     const inv = artInv();
     const { body, head, leg, thigh, shin, glow } = BUG_SIZE;
 
-    let bodyKey: string;
-    let legKey: string;
-    if (this.skipper) {
-      const d = designs.skipper;
-      bodyKey = tex(BUG_TEX.skipperBody(d));
-      legKey = tex(BUG_TEX.skipperLeg(d));
-      this.faces = {
-        idle: tex(BUG_TEX.skipperHead(d, 'idle')),
-        attack: tex(BUG_TEX.skipperHead(d, 'bite')),
-        hurt: tex(BUG_TEX.skipperHead(d, 'hurt')),
-        ready: tex(BUG_TEX.skipperHead(d, 'ready')),
-        air: tex(BUG_TEX.skipperHead(d, 'air')),
-      };
-    } else {
-      const d = designs.lurker;
-      const variant = LURKER_VARIANT[kind as LurkerKind];
-      bodyKey = tex(BUG_TEX.lurkerBody(d, variant));
-      legKey = tex(BUG_TEX.lurkerLeg(d, variant));
-      const face = (mood: 'idle' | 'attack' | 'hurt') => tex(BUG_TEX.lurkerHead(d, variant, mood));
-      this.faces = { idle: face('idle'), attack: face('attack'), hurt: face('hurt'), ready: face('attack'), air: face('idle') };
-      if (variant === 'armored') {
-        this.helmet = scene.add.image(0, 0, tex(BUG_TEX.lurkerHelmet(d))).setOrigin(head.cx / head.width, head.cy / head.height).setScale(inv);
-        this.plates = ([1, 0] as const).map((part) =>
-          scene.add.image(this.rig.body.x, this.rig.body.y, tex(BUG_TEX.lurkerPlate(d, part))).setOrigin(body.cx / body.width, body.cy / body.height).setScale(inv),
-        );
-      }
+    // Las piezas con el color de la tropa (`bugPieces`), con su tinte.
+    const pieces = bugPieces(kind, designs);
+    const bodyKey = tex(pieces.body);
+    const legKey = tex(pieces.leg);
+    this.faces = {
+      idle: tex(pieces.faces.idle),
+      attack: tex(pieces.faces.attack),
+      hurt: tex(pieces.faces.hurt),
+      ready: tex(pieces.faces.ready),
+      air: tex(pieces.faces.air),
+    };
+    if (pieces.helmet) {
+      this.helmet = scene.add.image(0, 0, tex(pieces.helmet)).setOrigin(head.cx / head.width, head.cy / head.height).setScale(inv);
+      this.plates = pieces.plates.map((plate) =>
+        scene.add.image(this.rig.body.x, this.rig.body.y, tex(plate)).setOrigin(body.cx / body.width, body.cy / body.height).setScale(inv),
+      );
     }
     this.headKey = this.faces.idle;
 
@@ -252,13 +221,12 @@ export class BugView implements EnemyView {
         .setOrigin(leg.hipX / leg.width, leg.hipY / leg.height)
         .setScale(inv),
     }));
-    if (this.skipper) {
-      const d = designs.skipper;
+    if (pieces.jump) {
       for (const far of [true, false]) {
         this.jumpLegs.push({
           far,
-          thigh: scene.add.image(0, 0, tex(BUG_TEX.skipperThigh(d))).setOrigin(thigh.pivotX / thigh.width, thigh.pivotY / thigh.height).setScale(inv),
-          shin: scene.add.image(0, 0, tex(BUG_TEX.skipperShin(d))).setOrigin(shin.pivotX / shin.width, shin.pivotY / shin.height).setScale(inv),
+          thigh: scene.add.image(0, 0, tex(pieces.jump.thigh)).setOrigin(thigh.pivotX / thigh.width, thigh.pivotY / thigh.height).setScale(inv),
+          shin: scene.add.image(0, 0, tex(pieces.jump.shin)).setOrigin(shin.pivotX / shin.width, shin.pivotY / shin.height).setScale(inv),
         });
       }
     }

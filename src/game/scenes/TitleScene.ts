@@ -12,6 +12,7 @@ import { bossCutouts, cinematicCutouts, nurseryPortraits } from '../view/portrai
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../view/quality';
 import { createRefuge } from '../view/refuge';
 import { coverScenery, type Scenery } from '../view/scenery';
+import { warmBatchShaders } from '../view/shaderWarmup';
 import { registerRefugeTextures, registerTextures } from '../view/textures';
 import { TitleCover } from '../view/titleCover';
 import type { BoardSceneData } from './BoardScene';
@@ -76,6 +77,7 @@ export class TitleScene extends Phaser.Scene {
 
   create(): void {
     registerTextures(this, this.quality.renderScale);
+    warmBatchShaders(this.game);
     const greenhouse = this.place === 'greenhouse';
     // El refugio se pinta la primera vez que se entra en el Invernadero; despues se queda en el juego.
     if (greenhouse) registerRefugeTextures(this);

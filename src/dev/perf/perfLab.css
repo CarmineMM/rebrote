@@ -1,0 +1,27 @@
+/* Pagina de la prueba de rendimiento (T-060): solo en desarrollo. */
+:root {
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #16241a; color: #eef7e8; font: 15px/1.4 system-ui, sans-serif; }
+.perf { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; }
+.perf h1 { margin: 0 0 6px; font-size: 1.8rem; color: #b9f08f; }
+.perf p { margin: 0 0 10px; color: #a9c6a0; max-width: 80ch; }
+.perf-meta { font-size: 0.9rem; }
+.perf-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+.perf fieldset { display: flex; flex-direction: column; gap: 4px; border: 1px solid #3b6a3a; border-radius: 12px; padding: 10px 14px; }
+.perf legend { color: #9fd88a; padding: 0 6px; }
+.perf input[type='number'] { width: 4em; }
+.perf-bar { display: flex; align-items: center; gap: 10px; margin: 14px 0; }
+.perf button { padding: 6px 14px; border-radius: 10px; border: 1px solid #3b6a3a; background: #2b4a2f; color: #eef7e8; font: inherit; cursor: pointer; }
+.perf button:disabled { opacity: 0.5; cursor: default; }
+.perf-state { padding: 4px 10px; border-radius: 999px; background: #1f4a25; color: #b9f08f; }
+.perf-report { white-space: pre-wrap; background: #0e1810; padding: 12px; border-radius: 12px; font-size: 0.8rem; }
+/* El juego mide a pantalla completa, por encima de todo. */
+.perf-frame { position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; visibility: hidden; z-index: 10; }
+.perf-frame.is-running { visibility: visible; }
+.perf-captures h3 { margin: 18px 0 6px; color: #9fd88a; font-size: 1rem; }
+.perf-capture-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.perf-capture figure { margin: 0; cursor: pointer; }
+.perf-capture img { width: 100%; display: block; border-radius: 8px; }
+.perf-capture figcaption { text-align: center; color: #a9c6a0; }
