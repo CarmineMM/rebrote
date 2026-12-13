@@ -51,7 +51,7 @@ const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
   { title: 'Creeper', ids: ['creeperWarn', 'creeperTakeoff', 'creeperLand', 'creeperTalk', 'creeperRage', 'creeperDefeated'] },
   { title: 'Elk Cloner (T-026)', ids: ['elkClonerTalk', 'poemWarn', 'poem', 'elkClonerDefeated'] },
   { title: 'Laboratorio de Patty (T-022)', ids: ['purchase', 'powerUpgrade'] },
-  { title: 'Historia y tours (T-031, T-013)', ids: ['voiceBoxer', 'voicePatty', 'keystroke'] },
+  { title: 'Historia y tours (T-031, T-013, T-062)', ids: ['voiceBoxer', 'voicePatty', 'voiceAda', 'keystroke'] },
   { title: 'Rondas, partida y menus', ids: ['attackStarted', 'roundCleared', 'unlock', 'defeat', 'victory', 'button'] },
 ];
 

@@ -61,9 +61,10 @@ export type BossShout = 'escort';
 /**
  * Quien presenta lo nuevo en el aviso "¡YA LO TIENES!" (T-032): un personaje de la historia (`CharacterId` de
  * `view/characters/design.ts`). La regla de la historia: lo del brote 1 lo da Boxer (VT-02); las plantas y piezas nuevas
- * de los brotes siguientes las crea Patty (VT-03). Es un dato del guion; la vista pinta su retrato y su frase.
+ * de los brotes siguientes las crea Patty (VT-03); los artilugios, que no son plantas, los fabrica Ada (T-062, IN-04).
+ * Es un dato del guion; la vista pinta su retrato y su frase.
  */
-export type Presenter = 'boxer' | 'patty';
+export type Presenter = 'boxer' | 'patty' | 'ada';
 
 /** Grupo del guion: un enemigo de `kind` por cada carril de `lanes`, todos a la vez. */
 export interface RoundGroup {

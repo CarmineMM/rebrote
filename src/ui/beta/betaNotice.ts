@@ -33,6 +33,14 @@ export function betaNoticeDue(moment: BetaMoment, defeated: readonly string[], s
   return moment.kind === 'greenhouse' || moment.outbreak === last;
 }
 
+/**
+ * El aviso se ve ya: toca (`due`, de `useBetaNotice`), no hay viñetas delante y la escena esta lista. Asi sale despues de
+ * las viñetas de la victoria (las de Ada al caer Michelangelo, T-062) y no encima de ellas.
+ */
+export function betaNoticeShows(due: boolean, storyOn: boolean, ready: boolean): boolean {
+  return due && !storyOn && ready;
+}
+
 /** El brote apuntado en lo guardado; lo que no se entiende cuenta como no visto (un aviso de mas antes que un juego roto). */
 export function parseBetaSeen(raw: string | null): string | null {
   if (!raw) return null;

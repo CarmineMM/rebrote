@@ -377,6 +377,7 @@ export const en: Dictionary = {
     presenters: {
       boxer: ["Here, you're going to need this.", 'One more thing for your toolbox.', "Oh, they're not going to like this!"],
       patty: ['I made something new!', 'I made something new! Freshly sprouted.', 'I made something new! Be gentle with it.'],
+      ada: ['Fresh out of the workshop!', 'Not a single chip: wood, string and springs.', 'I built it myself! Treat it well.'],
     },
     featureLines: {
       shieldInfuse: 'I reinforced the shield: now it holds on a shooter.',
@@ -486,7 +487,7 @@ export const en: Dictionary = {
 
   story: {
     label: 'Story',
-    names: { boxer: 'Boxer', patty: 'Patty' },
+    names: { boxer: 'Boxer', patty: 'Patty', ada: 'Ada' },
     skip: 'Skip',
     next: 'Next',
     hint: 'Tap to continue',
@@ -512,6 +513,7 @@ export const en: Dictionary = {
       morrisDebate: 'What if we go?',
       morrisDown: 'A long journey',
       leaving: 'Leaving the refuge',
+      michelangeloDown: 'Ada',
     },
     loreTitle: (boss) => `The real ${boss}`,
     lore: {
@@ -577,6 +579,15 @@ export const en: Dictionary = {
         sky: "I haven't seen the sky in years.",
         road: "First stop. And someone's waiting for us.",
         title: 'Part two: the journey',
+      },
+      michelangeloDown: {
+        dangerous: "Hey, you lot! That was really dangerous. You shouldn't be out here.",
+        flattened: 'It was really dangerous, yes… That statue nearly flattened the whole garden.',
+        whoAreYou: 'And who are you?',
+        workshop: "Ada. I've been fighting viruses and worms from my workshop for a long time.",
+        contraptions: "Plants aren't my thing: I build contraptions. Not a single chip, so she can't touch them.",
+        joining: (name: string | null) =>
+          `If you're heading for the tower, I'm coming with you. Someone has to look after you. And tomorrow I'll show you my crossbow${name ? `, ${name}` : ''}.`,
       },
     },
     remarks: {

@@ -7,6 +7,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { lastOutbreak } from '../../game/core/route';
 import { betaNoticeDue, markBetaSeen, readBetaSeen, type BetaMoment } from './betaNotice';
 
+export { betaNoticeShows } from './betaNotice';
+
 interface UseBetaNoticeOptions {
   /** Jugador activo (T-034): cada uno lo ve una vez. Solo cambia en la portada. */
   player: string;

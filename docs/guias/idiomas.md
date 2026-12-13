@@ -67,18 +67,20 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Arrancar (T-046: quitar una disparadora o un muro y recuperar la mitad) | Uproot |
   | Laboratorio de Patty, fabricar, mejorar, inventos del brote, vivero (T-022, T-036: antes "tienda", "comprar" y "plantas") | Patty's Lab, build, upgrade, outbreak gadgets, nursery |
   | Beta; compartir, comentarios; apoyar el proyecto (T-044) | Beta; share, feedback; support the project |
+  | Artilugio (T-062: lo que fabrica Ada, sin chips; "gadget" ya es invento) | Contraption |
 
 - Creeper habla en mayúsculas, como en su terminal. En inglés su frase de entrada es la del original de 1971: "I'M THE CREEPER: CATCH ME IF YOU CAN!".
 - Elk Cloner (T-026) habla siempre rimando, en español y en inglés: cada frase rima en su idioma (no se traduce palabra por palabra). Sus versos se inventan para el juego: no se reproduce el poema del virus de verdad.
 - Brain (T-039) habla como un contestador automático y se burla de que no lo ven: el Brain real dejó su teléfono en el código y enseñaba una copia limpia del disco a quien lo miraba. Su frase de entrada es "¿Me buscabas? Deja tu mensaje." (BR-09). Al caer, "¡Formateado!": un disquete se formatea para quitarle el virus.
 - Morris (T-042) pide perdón todo el rato mientras lo inunda todo: el Morris real lo escribió un estudiante que solo quería medir la red, y un fallo lo hacía copiarse sin parar. Su frase de entrada es "¡Perdón, perdón! ¡No paran de salir!" (MR-09). Habla en un bocadillo de consola, en minúsculas y sin gritar. Al caer, "¡Parcheado!": en 1988 se paró con parches. La sobrecarga es "Sobrecarga" y, en inglés, "Overload".
 - **Nombres que se conocen en inglés (22 nov 2026, Carmine):** si el nombre de un enemigo, un personaje o una pieza es más conocido en todo el mundo en inglés, se queda en inglés también en español, como un nombre propio y con mayúscula: Creeper, Copycat, Minstrel. Lo que lo describe sí se traduce ("Copycat acorazado" / "Armored Copycat"), y en plural no cambia ("los Copycat"). Si hay duda, se pregunta a Carmine.
-- No se traducen: "Rebrote", Creeper, Elk Cloner (T-026), Copycat y Minstrel (T-025), Lurker y Skipper (T-038), Brain (T-039), Morris (T-042), Boxer, Patty, los nombres de tecnologías, el nombre de cada idioma en el selector y el apodo que pone Boxer, "Rookie" (T-033, NJ-03), que vive en `src/game/playerName.ts` porque se guarda en el perfil como un nombre más.
+- No se traducen: "Rebrote", Creeper, Elk Cloner (T-026), Copycat y Minstrel (T-025), Lurker y Skipper (T-038), Brain (T-039), Morris (T-042), Boxer, Patty, Ada (T-062), los nombres de tecnologías, el nombre de cada idioma en el selector y el apodo que pone Boxer, "Rookie" (T-033, NJ-03), que vive en `src/game/playerName.ts` porque se guarda en el perfil como un nombre más.
 - El nombre del jugador (T-033) es un dato: nunca se traduce y siempre va como argumento dentro de la frase (`story.lines`, `greenhouse.hello`, `name.saved`).
 - La IA de la historia es "ella" en español y "she" en inglés (T-031).
 - **El giro (T-043).** En el brote 4 Boxer anima y propone salir; Patty duda, pero poco, sin drama, y se va convenciendo. Su última frase es "Nos espera un largo viaje." / "We have a long journey ahead."
 - **El viaje (T-057).** Afuera hay esperanza, pero no hay que confiarse: en la salida del refugio Boxer y Patty se maravillan del cielo, y en su primer comentario Patty avisa ("No te confíes. Aquí fuera ya no hay muros que nos protejan." / "Stay sharp. Out here, there are no walls to protect us."). El rótulo del segundo acto es "Segunda parte: el viaje" / "Part two: the journey".
-- **Quién habla (T-032).** Las frases de los tours las dice Boxer: de tú, con prisa y algo de gracia, pero cortas e igual de claras. Lo que presenta un desbloqueo lo dice Boxer en el brote 1 y Patty desde el brote 2 (`unlock.presenters`: Patty siempre empieza por "¡He creado algo nuevo!"). Patty en el Invernadero (`greenhouse.patty`): frases cortas que puedan salir en cualquier momento, sin contar nada del juego.
+- **Quién habla (T-032).** Las frases de los tours las dice Boxer: de tú, con prisa y algo de gracia, pero cortas e igual de claras. Lo que presenta un desbloqueo lo dice Boxer en el brote 1 y Patty desde el brote 2 (`unlock.presenters`: Patty siempre empieza por "¡He creado algo nuevo!"); los artilugios, Ada (T-062), orgullosa de que están hechos a mano y sin chips. Patty en el Invernadero (`greenhouse.patty`): frases cortas que puedan salir en cualquier momento, sin contar nada del juego.
+- **Ada (T-062).** Unos 15 años: lista, directa, un poco mandona y con humor. Habla de vosotros a Boxer, Patty y el jugador ("you lot" en inglés), y a la IA la llama "ella" ("she"), como los demás.
 - **El aviso de beta (T-044)** dice que viene más, nunca cuándo: sin fechas ni promesas. Sus textos están en `beta` de `src/i18n/`; el asunto del correo de "Comentarios" va en el idioma del jugador y lleva la versión del juego.
 - Un texto en inglés puede ser más largo: hay que comprobar que cabe donde va (cartas de tamaño fijo, botones del menú, rótulos del tablero) en los dos idiomas.
 
@@ -111,7 +113,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 - [ ] Su texto está en `story.lines.<secuencia>.<viñeta>` en los dos idiomas, con la misma clave que el paso de `STORIES` (el test lo comprueba), y la secuencia tiene su título en `story.titles`.
 - [ ] Es corta: dos o tres frases como mucho. Cabe en el bocadillo a 568 × 320 sin desplazarse.
 - [ ] Si nombra al jugador, es una función que recibe su nombre o null, y sin nombre se lee bien (trato neutro).
-- [ ] Los nombres de los personajes (Boxer, Patty) no se traducen.
+- [ ] Los nombres de los personajes (Boxer, Patty, Ada) no se traducen.
 
 ### Cinemática nueva (T-049)
 - [ ] El texto de cada plano está en `story.lines.<secuencia>.<plano>` en los dos idiomas, con la misma clave que el paso de `STORIES` y que el plano de su tabla (los tests lo comprueban), y la secuencia tiene su título en `story.titles`.

@@ -2832,6 +2832,51 @@
       ]
     },
     {
+      "id": "voiceAda",
+      "about": "Ada habla en una viñeta (T-062): un pluc mas agudo y seco que el de Patty, de adolescente con prisa",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.36,
+        "maxVoices": 1,
+        "minGapMs": 70,
+        "burst": 0,
+        "pitchJitter": 1.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/voiceAda",
+          "source": "Kenney Interface Sounds: `pluck_002.ogg` (recortado 0-100 ms, velocidad 1.45)",
+          "seconds": 0.062
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/voiceAda/1",
+          "source": "jsfxr: receta `voiceTeen`",
+          "seconds": 0.015,
+          "recipes": [
+            {
+              "name": "voiceTeen",
+              "code": "11111mqKRconsbF2jTTfDUGbWhzJ6JCKRDTw8jPr9T1kSQybePA6Wxcq8qWta5JkY6tkeqGFfMyttTEH9rEVbCUXc6WSRUkFYTka768bePPj5JJhD1jE4T9"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/voiceAda/2",
+          "source": "Kenney Interface Sounds: `drop_002.ogg` (recortado 0-100 ms, velocidad 1.35)",
+          "seconds": 0.064,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/voiceAda/3",
+          "source": "Kenney Interface Sounds: `tick_002.ogg` (sin agudos por encima de 6000 Hz)",
+          "seconds": 0.02,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "keystroke",
       "about": "Una tecla mientras sale la frase de un tour (tres variantes): la pulsación de un interruptor, sin la suelta",
       "spec": {

@@ -350,6 +350,7 @@ describe('voz de las viñetas (T-031)', () => {
   it('cada personaje suena con su voz, desde el centro', () => {
     expect(voiceCue('boxer', 'Hola', 0, 1)).toEqual({ id: 'voiceBoxer', pan: 0 });
     expect(voiceCue('patty', 'Hola', 0, 1)).toEqual({ id: 'voicePatty', pan: 0 });
+    expect(voiceCue('ada', 'Hola', 0, 1)).toEqual({ id: 'voiceAda', pan: 0 });
   });
 
   it('suena una de cada pocas letras, y los espacios y signos van callados', () => {

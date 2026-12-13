@@ -244,10 +244,12 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/view/characters/
 
+- `ada.ts`: Ada (T-062, IN-02): la inventora adolescente que llega al caer Michelangelo y fabrica artilugios sin un solo chip.
+- `adaKit.ts`: Las piezas de Ada (T-062): su cabeza de adolescente (cara redonda, ojos grandes y pecas), su cuerpo y las herramientas de taller que comparten sus tres propuestas (`ada.ts`): lapices, engranajes, puntadas, destornillador, llaves y poleas.
 - `boxer.ts`: Boxer (T-031, Y-01): el mentor, antes informatico.
 - `cast.ts`: Que dibujo de cada personaje usa el juego (T-031), como `SHOOTER` para la disparadora: cambiar una linea cambia el personaje en todas las vinetas.
-- `catalog.ts`: Catalogo de los dibujos de personajes para la galeria (T-031): `BOXER_DESIGNS` (el elegido y las tres propuestas de la segunda ronda) y `CHARACTER_PROPOSALS` (todos, con los de Patty).
-- `design.ts`: Que es un personaje dibujado (T-031): la forma comun de las propuestas de Boxer y Patty, para que la galeria, el juego y los tests las traten igual.
+- `catalog.ts`: Catalogo de los dibujos de personajes para la galeria (T-031): `BOXER_DESIGNS` (el elegido y las tres propuestas de la segunda ronda) y `CHARACTER_PROPOSALS` (todos, con los de Patty y, desde T-062, los de Ada).
+- `design.ts`: Que es un personaje dibujado (T-031): la forma comun de las propuestas de Boxer, Patty y Ada, para que la galeria, el juego y los tests las traten igual.
 - `kit.ts`: Piezas que comparten los personajes (T-031): cara, orejas, cuello, hombros, ojos, cejas, nariz, boca, mejillas, gafas, manos y gotas de sudor.
 - `patty.ts`: Patty (T-031, Y-02): la botanica que creo las plantas.
 - `portraitImage.ts`: Retrato de un personaje como imagen (T-031, ADR-0019): el pintor dibuja en un lienzo aparte y React solo ensena la imagen, como la foto de la ficha (`portrait.ts`).

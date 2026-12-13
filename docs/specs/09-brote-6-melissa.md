@@ -18,7 +18,7 @@ Decidido por Carmine el 13 dic 2026: al terminar el brote 5, tras vencer a Miche
 
 - **Nombre: Ada** (decidido por Carmine, IN-01). Por Ada Lovelace, que escribió el primer programa para la máquina analítica de Babbage: un ordenador hecho de engranajes, sin un solo chip. Encaja con lo que ella hace.
 - **Unos 15 años.** Lista, directa, un poco mandona y con humor. Es la primera persona del juego que regaña a Boxer.
-- **Aspecto (IN-02, se elige en la galería):** nada electrónico encima. Gafas de soldador en la frente, ropa de taller con parches y bolsillos, herramientas de mano y piezas de latón, madera y muelles. Tres propuestas en `/proposals/personajes.html`, como las de Boxer y Patty. No se toma como modelo ningún personaje de otra obra.
+- **Aspecto (IN-02, elegido por Carmine el 13 dic 2026: la a)):** nada electrónico encima. Gafas de soldador en la frente, ropa de taller con parches y bolsillos, herramientas de mano y piezas de latón, madera y muelles. Tres propuestas en `/proposals/personajes.html`, como las de Boxer y Patty (hechas en T-062): a) peto vaquero con moños, gafas de soldador y un engranaje en la mano; b) chaqueta de taller, pelo corto y llave inglesa; c) sudadera, gorro con lupas de relojero y un muelle. Carmine eligió la a), el peto. No se toma como modelo ningún personaje de otra obra.
 - **Su taller es su refugio** (H-18, abierta): no se explica más por ahora. Tono de dibujos animados: no se habla de su familia.
 - **Viaja con ellos desde aquí** (IN-03): así puede comentar en los brotes del viaje y presentar los artilugios que vengan.
 
@@ -32,24 +32,9 @@ La historia dice que la IA controla todo lo que lleva un chip, y que por eso las
 
 Además, una segunda familia de piezas que no son plantas ayuda a que el juego se parezca menos a Plantas contra Zombies, que era una preocupación de Carmine.
 
-### Guion (aceptado por Carmine el 13 dic 2026, IN-05 de T-062)
+### Guion (aceptado por Carmine el 13 dic 2026, IN-05 de T-062; hecho en T-062, 0.19.0)
 
-Viñetas al vencer a Michelangelo por primera vez (`STORY_AFTER_BOSS.michelangelo`), antes del aviso de beta mientras el brote 5 sea el último. Las frases de Ada y la de Patty salen de lo que pidió Carmine. El juego está escrito en español de España, así que el "oigan" de la idea pasa a "vosotros".
-
-| # | Quién (cara) | Frase |
-|---|---|---|
-| 1 | Ada (con prisa) | "¡Eh, vosotros! Eso fue muy peligroso. No deberíais estar aquí fuera." |
-| 2 | Patty (dudosa) | "Fue muy peligroso, sí… Esa estatua casi nos aplasta el jardín entero." |
-| 3 | Boxer (normal) | "¿Y tú quién eres?" |
-| 4 | Ada (contenta) | "Ada. Llevo mucho tiempo peleando contra virus y gusanos desde mi taller." |
-| 5 | Ada (normal) | "Lo mío no son las plantas: son artilugios. Ni un chip, así ella no los puede tocar." |
-| 6 | Ada (contenta) | "Si vais hacia la torre, voy con vosotros. Alguien tiene que cuidaros. Y mañana os enseño mi ballesta, [nombre]." |
-
-Notas:
-- **La ballesta no se entrega aquí,** solo se promete: llega en la ronda 1 del brote 6 (T-064), con su aviso de desbloqueo presentado por Ada y el tour de Boxer. Así, mientras el brote 6 no esté abierto, nadie busca una ballesta que no tiene (el aviso de beta sale justo después).
-- Sin nombre del jugador, la frase 6 va sin él, como las demás.
-- Título para volver a verla en el Invernadero: "Ada" (en inglés, "Ada").
-- En inglés, la 1: "Hey, you lot! That was really dangerous. You shouldn't be out here." La 2: "It was really dangerous, yes… That statue nearly flattened the whole garden."
+Viñetas al vencer a Michelangelo por primera vez, antes del aviso de beta: Ada les echa la bronca, Patty le da la razón, Boxer le pregunta quién es, Ada se presenta y se une al viaje prometiendo enseñarles su ballesta, que llega en la ronda 1 del brote 6 (T-064). Las seis frases, en español y en inglés, y sus notas están en `04-historia.md` ("Llega Ada"), con el resto de la historia.
 
 ## La ballesta (T-064)
 

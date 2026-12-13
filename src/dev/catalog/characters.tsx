@@ -44,6 +44,15 @@ const PEOPLE: Record<CharacterId, { readonly role: string; readonly facts: reado
       'En el brote 4 duda un poco de salir (el refugio es todo lo que tienen), se va convenciendo y cierra con "Nos espera un largo viaje" (T-043).',
     ],
   },
+  ada: {
+    role: 'La inventora',
+    facts: [
+      'Una adolescente genio, de unos 15 años: lista, directa, un poco mandona y con humor. Lleva tiempo peleando sola contra virus y gusanos desde su taller (T-062).',
+      'Aparece al caer Michelangelo: les echa la bronca por estar fuera ("Eso fue muy peligroso"), Patty le da la razón y se une al viaje.',
+      'No hace plantas: monta artilugios de madera, latón, cuerda y muelles, sin un solo chip, así la IA no los puede tocar. Presenta cada artilugio nuevo (IN-04); el primero, la ballesta, en el brote 6 (T-064).',
+      'Viaja con ellos desde el brote 6 y comenta en el camino (IN-03). Su dibujo, la a) de la galería: el peto (IN-02).',
+    ],
+  },
 };
 
 /** Las viñetas guionizadas en que habla, por secuencia. */

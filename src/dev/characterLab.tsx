@@ -1,12 +1,13 @@
 /**
- * Galeria de personajes (T-031): `npm run dev` y abrir `/proposals/personajes.html`. Tres propuestas de Boxer y tres de Patty (Y-01,
- * Y-02) con sus expresiones (Y-04; la cuarta, dudoso, de T-043), y la vineta de verdad con las elegidas a 1600 x 900, 812 x 375 y 568 x 320. No la
- * ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
+ * Galeria de personajes (T-031): `npm run dev` y abrir `/proposals/personajes.html`. Tres propuestas de Boxer, tres de Patty (Y-01,
+ * Y-02) y tres de Ada (T-062, IN-02) con sus expresiones (Y-04; la cuarta, dudoso, de T-043), y la vineta de verdad con las elegidas a
+ * 1600 x 900, 812 x 375 y 568 x 320. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin
+ * `src/i18n/`.
  */
 import { useEffect, useState } from 'react';
 import { LivePortrait } from './LivePortrait';
 import { createRoot } from 'react-dom/client';
-import { BOXER_DESIGNS, PATTY_PROPOSALS } from '../game/view/characters/catalog';
+import { ADA_PROPOSALS, BOXER_DESIGNS, PATTY_PROPOSALS } from '../game/view/characters/catalog';
 import { CAST, CAST_CHOSEN } from '../game/view/characters/cast';
 import { type CharacterDesign, type CharacterId, EXPRESSIONS, type Expression } from '../game/view/characters/design';
 import { portraitUrl } from '../game/view/characters/portraitImage';
@@ -52,6 +53,7 @@ function Proposals({ talking }: { talking: boolean }) {
         [
           ['Boxer', 'Y-01: elegida la mezcla de a) y b). Las tres de la segunda ronda quedan como referencia.', BOXER_DESIGNS, CAST.boxer],
           ['Patty', 'Y-02: elegida la bata, con una flor en el pelo. Las otras dos quedan como referencia.', PATTY_PROPOSALS, CAST.patty],
+          ['Ada', 'IN-02 (T-062): Carmine elige la a), la del peto (13 dic 2026).', ADA_PROPOSALS, CAST.ada],
         ] as const
       ).map(([name, rule, designs, chosen]) => (
         <section key={name}>
@@ -120,11 +122,13 @@ function VignetteFrame({ width, height, scale, story, cast, restart }: { width: 
 function Vignette() {
   const [boxer, setBoxer] = useState(CAST.boxer.id);
   const [patty, setPatty] = useState(CAST.patty.id);
+  const [ada, setAda] = useState(CAST.ada.id);
   const [story, setStory] = useState<StoryId>('creeperDown');
   const [restart, setRestart] = useState(0);
   const cast = {
     boxer: BOXER_DESIGNS.find((d) => d.id === boxer) ?? CAST.boxer,
     patty: PATTY_PROPOSALS.find((d) => d.id === patty) ?? CAST.patty,
+    ada: ADA_PROPOSALS.find((d) => d.id === ada) ?? CAST.ada,
   };
   return (
     <div className="char-vignette">
@@ -143,6 +147,16 @@ function Vignette() {
           Patty{' '}
           <select value={patty} onChange={(e) => setPatty(e.target.value)}>
             {PATTY_PROPOSALS.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Ada{' '}
+          <select value={ada} onChange={(e) => setAda(e.target.value)}>
+            {ADA_PROPOSALS.map((d) => (
               <option key={d.id} value={d.id}>
                 {d.label}
               </option>
@@ -181,7 +195,7 @@ function CharacterLab() {
     <div className="char-lab">
       <header className="char-bar">
         <h1>
-          Personajes · Boxer y Patty <span>propuestas, solo desarrollo</span>
+          Personajes · Boxer, Patty y Ada <span>propuestas, solo desarrollo</span>
         </h1>
         <nav className="char-tabs">
           <button className={tab === 'proposals' ? 'is-on' : ''} onClick={() => setTab('proposals')}>

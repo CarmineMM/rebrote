@@ -106,6 +106,8 @@ export type SfxId =
   // Viñetas de la historia (T-031)
   | 'voiceBoxer'
   | 'voicePatty'
+  // Ada (T-062): la inventora
+  | 'voiceAda'
   // Tours (T-013): el teclado que suena mientras sale la frase del bocadillo
   | 'keystroke'
   // Cinematica de la rebelion (T-049): pasar pagina, la pantalla que falla, los cables que se encienden, la impresora,
@@ -259,6 +261,7 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   victory: ui(0.7),
   voiceBoxer: voice(0.4),
   voicePatty: voice(0.36),
+  voiceAda: voice(0.36),
   keystroke: keys(0.16),
   // La cinematica para el juego: van por el canal de los menus, como las voces de las viñetas.
   cinePage: ui(0.6),

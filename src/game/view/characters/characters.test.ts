@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SvgCanvas } from '../../../icons/svgCanvas';
 import { CAST } from './cast';
-import { BOXER_PROPOSALS, CHARACTER_PROPOSALS, PATTY_PROPOSALS } from './catalog';
+import { ADA_PROPOSALS, BOXER_PROPOSALS, CHARACTER_PROPOSALS, PATTY_PROPOSALS } from './catalog';
 import { type CharacterDesign, EXPRESSIONS, PORTRAIT_SIZE, type Pose } from './design';
 
 /** Todas las poses que pinta la viñeta: las cuatro expresiones, con los ojos abiertos o cerrados y la boca abierta o cerrada. */
@@ -30,11 +30,13 @@ function paint(design: CharacterDesign, pose: Pose) {
 }
 
 describe('personajes (T-031)', () => {
-  it('hay tres propuestas de Boxer y tres de Patty, cada una con su id', () => {
+  it('hay tres propuestas de Boxer, tres de Patty y tres de Ada (T-062), cada una con su id', () => {
     expect(BOXER_PROPOSALS).toHaveLength(3);
     expect(PATTY_PROPOSALS).toHaveLength(3);
+    expect(ADA_PROPOSALS).toHaveLength(3);
     expect(BOXER_PROPOSALS.every((design) => design.character === 'boxer')).toBe(true);
     expect(PATTY_PROPOSALS.every((design) => design.character === 'patty')).toBe(true);
+    expect(ADA_PROPOSALS.every((design) => design.character === 'ada')).toBe(true);
     expect(new Set(CHARACTER_PROPOSALS.map((design) => design.id)).size).toBe(CHARACTER_PROPOSALS.length);
   });
 
@@ -43,6 +45,13 @@ describe('personajes (T-031)', () => {
     expect(CAST.patty.character).toBe('patty');
     expect(CHARACTER_PROPOSALS).toContain(CAST.boxer);
     expect(CHARACTER_PROPOSALS).toContain(CAST.patty);
+    expect(CAST.ada.character).toBe('ada');
+    expect(CHARACTER_PROPOSALS).toContain(CAST.ada);
+  });
+
+  it('cada personaje tiene su color, distinto del de los demas (la placa de su nombre)', () => {
+    const tones = Object.values(CAST).map((design) => design.tone.mid);
+    expect(new Set(tones).size).toBe(tones.length);
   });
 
   it.each(CHARACTER_PROPOSALS.map((design) => [design.id, design] as const))('%s: el busto cabe en el retrato en todas las poses', (_id, design) => {
