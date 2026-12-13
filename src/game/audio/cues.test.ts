@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOARD, ELK_CLONER, ENEMIES, MINE } from '../config/balance';
+import { BOARD, ELK_CLONER, ENEMIES, MICHELANGELO, MINE } from '../config/balance';
 import type { Cell } from '../core/board';
 import { spawnEnemy, stepCombat, type Bullet, type CombatEvent, type Enemy } from '../core/combat';
 import { createMatch, createMine, createPlant, createWall, type MatchState, type Mine, type Sown } from '../core/match';
@@ -521,7 +521,7 @@ describe('Michelangelo (T-056)', () => {
 
   it('la casilla que se agrieta suena desde su columna al empezar la preparacion', () => {
     const marked = stepRound(createMatch(0, 0, 'michelangelo'), 100, HOLE_X, () => 0);
-    expect(roundCues(marked.events, 5)).toEqual([{ id: 'statueMark', pan: pan(6.5) }]);
+    expect(roundCues(marked.events, 5)).toEqual([{ id: 'statueMark', pan: pan(MICHELANGELO.startColumn + 0.5) }]);
   });
 
   it('la estatua suena al caer en su casilla y, si aplasta algo, lo que se rompe: la planta, el muro o el hielo', () => {
@@ -548,12 +548,22 @@ describe('Michelangelo (T-056)', () => {
     const [statue] = state.enemies;
     const events: CombatEvent[] = [
       { type: 'hit', bulletId: 7, enemyId: statue.id, at: { x: 5.05, y: 1.5 } },
-      { type: 'statueRefilled', enemyId: statue.id, maxHp: 5000, reward: 25, at: { x: 5.5, y: 1.5 } },
+      { type: 'statueRefilled', enemyId: statue.id, maxHp: 5000, reward: 25, toppled: false, at: { x: 5.5, y: 1.5 } },
     ];
     expect(combatCues(events, state)).toEqual([
       { id: 'hitArmor', pan: pan(5.05) },
       { id: 'statueRefill', pan: pan(5.5) },
     ]);
+  });
+
+  it('tumbada antes de la ronda final (T-061), el mismo destello, y los que caen con ella no suenan aparte', () => {
+    const state = spawnEnemy(landStatue(createMatch(0, 1, 'michelangelo'), { lane: 1, col: 5 }).state, 'lurker', 0, 6);
+    const [statue, lurker] = state.enemies;
+    const events: CombatEvent[] = [
+      { type: 'statueRefilled', enemyId: statue.id, maxHp: 5000, reward: 130, toppled: true, at: { x: 5.5, y: 1.5 } },
+      { type: 'enemyKilled', enemyId: lurker.id, kind: 'lurker', clone: false, at: { x: 6, y: 0.5 } },
+    ];
+    expect(combatCues(events, state)).toEqual([{ id: 'statueRefill', pan: pan(5.5) }]);
   });
 
   it('despierta, si cae suena su derrota y no la de los que caen con ella', () => {

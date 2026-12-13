@@ -63,6 +63,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-058 | [Interfaz] Ruta: el refugio, la salida y el viaje | Completada (11 dic 2026, 0.18.2) | M | T-053 | Ninguna (RS-01 a RS-03 cerradas: la recomendación) |
 | T-059 | [Desarrollo] Código y documentación más fáciles de trabajar para la IA | Completada (11 dic 2026, 0.18.3) | L | Ninguna | Ninguna (OC-01 a OC-10 cerradas: la recomendación) |
 | T-060 | [Rendimiento] Más FPS y menos bajones, sin bajar la calidad | Completada (13 dic 2026, 0.18.4) | L | Ninguna | Ninguna (RD-01 a RD-08 cerradas: la recomendación) |
+| T-061 | [Jefe] Michelangelo: premio por tumbarlo y más sitio para sembrar | Completada (13 dic 2026, 0.18.5) | S | T-056 | Ninguna (MT-01 a MT-05 cerradas por Carmine) |
 
 ## Orden en que se hicieron
 

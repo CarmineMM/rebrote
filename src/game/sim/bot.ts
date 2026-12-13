@@ -482,6 +482,9 @@ export interface SimResult {
   readonly attackMs: readonly number[];
   /** Brote 5 (T-056): lo que aplasto la estatua al saltar (MI-08). */
   readonly crushed: number;
+  /** Brote 5 (T-061): las rondas que acabo tumbando la estatua, y lo que pago en total. */
+  readonly toppled: number;
+  readonly toppleCoins: number;
   /** Si se perdio porque el jefe cruzo el jardin (y no por quedarse sin vidas). */
   readonly bossEscaped: boolean;
 }
@@ -517,6 +520,8 @@ export function simulate(outbreak: OutbreakId, style: BotStyle, seed: number, ba
   let attackStart = 0;
   const attackMs: number[] = [];
   let crushed = 0;
+  let toppled = 0;
+  let toppleCoins = 0;
   let bossEscaped = false;
   const bossRound = roundCount(outbreak) - 1;
   while (!isDefeated(state) && !isWon(state) && time < LIMIT_MS) {
@@ -540,13 +545,14 @@ export function simulate(outbreak: OutbreakId, style: BotStyle, seed: number, ba
     state = combat.state;
     for (const event of combat.events) {
       if (event.type === 'enemyKilled') state = earn(state, enemyReward(event));
-      // La estatua dormida que se vacia suelta su moneda (T-056, MI-03).
+      // La estatua dormida que se vacia suelta su moneda (T-056, MI-03); tumbada, lo que faltaba por salir (T-061).
       if (event.type === 'statueRefilled') state = earn(state, event.reward);
+      if (event.type === 'statueRefilled' && event.toppled) [toppled, toppleCoins] = [toppled + 1, toppleCoins + event.reward];
       if (event.type === 'enemyEscaped' && event.kind === outbreakScript(outbreak).boss) bossEscaped = true;
     }
     time += STEP_MS;
   }
   if (bossStart !== null && bossFightMs === null && isDefeated(state)) bossFightMs = time - bossStart;
   const outcome = isWon(state) ? 'won' : isDefeated(state) ? 'lost' : 'timeout';
-  return { outcome, round: state.round.index + 1, lives: state.lives, timeMs: time, bossFightMs, attackMs, crushed, bossEscaped };
+  return { outcome, round: state.round.index + 1, lives: state.lives, timeMs: time, bossFightMs, attackMs, crushed, toppled, toppleCoins, bossEscaped };
 }

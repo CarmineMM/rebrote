@@ -8,6 +8,7 @@ import type { MatchState, Mine, Sown } from './match';
 import { damageMultiplier, fireRateMultiplier, plantMaxHp, type MineElement, type Shooter } from './plants';
 import { compoundGrowth } from './levels';
 import { hasOverload, type OutbreakId } from './outbreaks';
+import { cutRound, emptyStatue } from './statueTopple';
 import { troopVariant } from './variants';
 
 export type EnemyKind = keyof typeof ENEMIES;
@@ -317,10 +318,11 @@ export type CombatEvent =
   /** Morris sale de la tierra en `lane`, con prisa y con `healed` de vida mas (RT-06): la retirada esta hecha. */
   | { readonly type: 'surfaced'; readonly enemyId: number; readonly lane: number; readonly healed: number }
   /**
-   * La estatua dormida de Michelangelo (T-056, MI-03) se vacio: ya tiene la vida entera otra vez, `maxHp`, mas que antes, y
-   * suelta `reward` monedas en `at`, como un enemigo al caer.
+   * La estatua dormida de Michelangelo (T-056, MI-03) se vacio: ya tiene la vida entera otra vez, `maxHp`, mas que antes, y paga
+   * `reward` monedas en `at`. Si `toppled` (T-061), la tumbo antes de la ronda final: la ronda se acaba y `reward` es lo que
+   * faltaba por salir con su extra, cobrado solo; si no, suelta su moneda como un enemigo al caer.
    */
-  | { readonly type: 'statueRefilled'; readonly enemyId: number; readonly maxHp: number; readonly reward: number; readonly at: BoardPoint };
+  | { readonly type: 'statueRefilled'; readonly enemyId: number; readonly maxHp: number; readonly reward: number; readonly toppled: boolean; readonly at: BoardPoint };
 
 /** Lo que descubre a Brain (T-039): chocar con un escudo o la explosion de una mina o de la granada (`blast`). */
 export type RevealCause = 'shield' | 'blast';
@@ -672,14 +674,6 @@ export function isAsleep(enemy: Pick<Enemy, 'statue'>): boolean {
   return enemy.statue != null && !enemy.statue.awake;
 }
 
-/**
- * Vida entera de la estatua dormida al vaciarse con `shooters` disparadoras sembradas (MI-03): la que tenia, `maxHp`, con un
- * `MICHELANGELO.sleep.growthPerPlant` mas por cada una.
- */
-export function refilledMaxHp(maxHp: number, shooters: number): number {
-  return maxHp * (1 + MICHELANGELO.sleep.growthPerPlant * shooters);
-}
-
 /** Vida de la estatua de Michelangelo al aparecer, con la fuerza de todos (T-010). */
 export function statueSleepHp(): number {
   return MICHELANGELO.sleep.hp * enemyPower(1);
@@ -785,17 +779,13 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   const fallen: Enemy[] = [];
   /** A quien alcanzo la explosion de una mina o de la granada, y lo que lo descubre (Brain, T-039, BR-04). */
   const blasted = new Map<number, number>();
-  /**
-   * La estatua dormida de Michelangelo (T-056) se vacio: vuelve llena, con un poco mas por cada disparadora sembrada ahora
-   * mismo, y suelta su moneda (MI-03).
-   */
+  /** La estatua de Michelangelo, dormida, se vacio: vuelve llena y paga (MI-03); antes de la ronda final la tumba (T-061). */
+  let toppled = false;
   const refill = (e: Mutable<Enemy>) => {
-    const statue = e.statue as Statue;
-    const shooters = plants.reduce((sum, lane) => sum + lane.filter((sown) => sown?.kind === 'shooter').length, 0);
-    const maxHp = refilledMaxHp(statue.maxHp, shooters);
-    e.hp = maxHp;
-    e.statue = { ...statue, maxHp, refills: statue.refills + 1 };
-    events.push({ type: 'statueRefilled', enemyId: e.id, maxHp, reward: MICHELANGELO.sleep.reward, at: { x: e.x, y: e.lane + 0.5 } });
+    const emptied = emptyStatue(state, e, plants);
+    [e.hp, e.statue] = [emptied.hp, emptied.statue];
+    events.push(emptied.event);
+    toppled ||= emptied.event.toppled;
   };
   /**
    * Un enemigo se queda sin vida. `mayClone`: si es un copion, deja su copia (en una explosion, solo los primeros). La estatua
@@ -1058,11 +1048,11 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     }
   }
   // Sin su jefe (T-008, T-026), sus copias y los demas se desconectan: la partida esta ganada. Nadie deja copia, y los
-  // versos en vuelo se deshacen.
+  // versos en vuelo se deshacen. Igual al tumbar la estatua dormida (T-061): la ronda se acaba y ella sigue ahi.
   let flying: Verse[] = [...verses, ...sung];
-  if (bossDown) {
+  if (bossDown || toppled) {
     for (const e of enemies) {
-      if (e.hp <= 0) continue;
+      if (e.hp <= 0 || isAsleep(e)) continue;
       e.hp = 0;
       events.push(killed(e));
     }
@@ -1079,7 +1069,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     else stepStealth(e, plants[e.lane], dtMs, e.hp < (hpBefore.get(e.id) ?? e.hp), events);
   }
   // Los copiones caidos dejan su copia donde estaban (T-025, F-01).
-  if (!bossDown) {
+  if (!bossDown && !toppled) {
     for (const parent of fallen) {
       const clone = cloneOf(parent, nextId++);
       alive.push(clone);
@@ -1116,7 +1106,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     }),
   );
 
-  return { ...state, lives, plants, enemies: alive, bullets, spits: [...spits, ...launched], verses: flying, grenades, overload, nextId };
+  const round = toppled ? cutRound(state) : state.round;
+  return { ...state, lives, plants, enemies: alive, bullets, spits: [...spits, ...launched], verses: flying, grenades, overload, nextId, round };
 }
 
 /**

@@ -9,7 +9,6 @@ import {
   hasTarget,
   isAsleep,
   isBoss,
-  refilledMaxHp,
   spawnEnemy,
   statueSleepHp,
   stepCombat,
@@ -34,6 +33,7 @@ import {
   type RoundEvent,
 } from './rounds';
 import { chooseLanding, findStatue, jumpLanes, landStatue, statueBlocks, statueCell, statueColumnAt, wakeStatue } from './statue';
+import { refilledMaxHp } from './statueTopple';
 import { troopHome, troopVariant } from './variants';
 
 /**
@@ -187,12 +187,12 @@ describe('el tope de nivel (Carmine, 9 dic 2026)', () => {
 });
 
 describe('la estatua aparece (MI-01)', () => {
-  it('en la preparacion de la ronda 1 se marca su casilla: la columna 6 (la 7 desde la salida), en un carril al azar', () => {
-    expect(MICHELANGELO.startColumn).toBe(6);
+  it('en la preparacion de la ronda 1 se marca su casilla: la columna 8, la mas alejada (T-061, MT-04), en un carril al azar', () => {
+    expect(MICHELANGELO.startColumn).toBe(8);
     const marked = stepRound(match(), 100, HOLE_X, LAST);
     const prep = marked.state;
-    expect(prep.round.landing).toEqual({ lane: BOARD.lanes - 1, col: 6 });
-    expect(marked.events).toEqual([{ type: 'landingMarked', cell: { lane: BOARD.lanes - 1, col: 6 } }]);
+    expect(prep.round.landing).toEqual({ lane: BOARD.lanes - 1, col: 8 });
+    expect(marked.events).toEqual([{ type: 'landingMarked', cell: { lane: BOARD.lanes - 1, col: 8 } }]);
     expect(prep.enemies).toEqual([]);
     // La marca no cambia mientras dura la preparacion, y no vuelve a avisar.
     const later = stepRound(prep, 5000, HOLE_X, FIRST);
@@ -204,25 +204,25 @@ describe('la estatua aparece (MI-01)', () => {
     const { state, events, spawned } = attack(match(), LAST);
     const statue = statueOf(state);
     expect(spawned).toEqual([statue]);
-    expect(statue).toMatchObject({ kind: 'michelangelo', lane: 4, x: 6.5, statue: { awake: false, refills: 0 } });
+    expect(statue).toMatchObject({ kind: 'michelangelo', lane: 4, x: 8.5, statue: { awake: false, refills: 0 } });
     expect(isAsleep(statue)).toBe(true);
     expect(statue.hp).toBeCloseTo(4400, 6);
     expect(statueSleepHp()).toBeCloseTo(4400, 6);
     expect(enemyFullHp(statue)).toBeCloseTo(4400, 6);
-    expect(events).toContainEqual({ type: 'statueLanded', enemyId: statue.id, from: null, to: { lane: 4, col: 6 }, crushed: null });
+    expect(events).toContainEqual({ type: 'statueLanded', enemyId: statue.id, from: null, to: { lane: 4, col: 8 }, crushed: null });
     expect(state.round.landing).toBeNull();
   });
 
   it('tambien aplasta lo que se sembrara en su casilla', () => {
-    const planted = sow(stepRound(match(), 100, HOLE_X, FIRST).state, { lane: 0, col: 6 }, createPlant());
+    const planted = sow(stepRound(match(), 100, HOLE_X, FIRST).state, { lane: 0, col: 8 }, createPlant());
     const { state, events } = attack(planted);
-    expect(state.plants[0][6]).toBeNull();
-    expect(events).toContainEqual(expect.objectContaining({ type: 'statueLanded', crushed: { lane: 0, col: 6 } }));
+    expect(state.plants[0][8]).toBeNull();
+    expect(events).toContainEqual(expect.objectContaining({ type: 'statueLanded', crushed: { lane: 0, col: 8 } }));
   });
 
   it('una partida que empieza mas tarde la pone donde estaria tras sus saltos', () => {
-    expect([0, 1, 2, 3, 4].map(statueColumnAt)).toEqual([6, 5, 4, 3, 2]);
-    expect(chooseLanding(match(2), 2, FIRST)).toEqual({ lane: 0, col: 4 });
+    expect([0, 1, 2, 3, 4].map(statueColumnAt)).toEqual([8, 7, 6, 5, 4]);
+    expect(chooseLanding(match(2), 2, FIRST)).toEqual({ lane: 0, col: 6 });
   });
 });
 
@@ -242,7 +242,7 @@ describe('dormida, lo resiste todo (MI-03, MI-04 y MI-13)', () => {
     expect(hasTarget(state.enemies, { lane: 2, col: 5 }, true)).toBe(false);
   });
 
-  it('al vaciarse vuelve llena, con un 8 % mas por cada disparadora sembrada, y suelta su moneda', () => {
+  it('al vaciarse vuelve llena, con un 8 % mas por cada disparadora sembrada, y suelta su moneda (en la preparacion no la tumba)', () => {
     let state = withStatue({ lane: 2, col: 4 });
     for (const lane of [0, 1, 3]) state = sow(state, { lane, col: 0 }, createPlant());
     const statue = statueOf(state);
@@ -253,7 +253,7 @@ describe('dormida, lo resiste todo (MI-03, MI-04 y MI-13)', () => {
     expect(refilled.hp).toBeCloseTo(maxHp, 6);
     expect(refilled.statue).toEqual({ awake: false, maxHp: expect.closeTo(maxHp, 6), refills: 1 });
     expect(refilledMaxHp(4400, 3)).toBeCloseTo(maxHp, 6);
-    expect(events).toContainEqual({ type: 'statueRefilled', enemyId: statue.id, maxHp: expect.closeTo(maxHp, 6), reward: MICHELANGELO.sleep.reward, at: { x: 4.5, y: 2.5 } });
+    expect(events).toContainEqual({ type: 'statueRefilled', enemyId: statue.id, maxHp: expect.closeTo(maxHp, 6), reward: MICHELANGELO.sleep.reward, toppled: false, at: { x: 4.5, y: 2.5 } });
     expect(events.some((event) => event.type === 'enemyKilled')).toBe(false);
   });
 
@@ -371,12 +371,12 @@ describe('salta en cada cambio de ronda (MI-06, MI-07 y MI-08)', () => {
     expect(findStatue(next.state)).toEqual(statueOf(state));
   });
 
-  it('con 5 rondas empieza la ultima en la columna 2, con tres casillas hasta la salida', () => {
+  it('con 5 rondas empieza la ultima en la columna 4, con las cuatro primeras libres (T-061)', () => {
     let state = match();
     for (let index = 0; index < roundCount(MICHELANGELO_ID); index++) {
       state = attack({ ...state, round: createRound(MICHELANGELO_ID, index) }, () => 0.5).state;
     }
-    expect(Math.floor(statueOf(state).x)).toBe(2);
+    expect(Math.floor(statueOf(state).x)).toBe(4);
   });
 });
 
@@ -442,7 +442,7 @@ describe('despierta al final de la ultima ronda (MI-05, MI-09 y MI-10)', () => {
     const ready = { ...base, round: { ...base.round, phase: 'attack' as const, elapsedMs: groups[wake].atMs - 10, released: wake } };
     const { state, spawned } = stepRound(ready, 50, HOLE_X, FIRST);
     expect(spawned).toHaveLength(1);
-    expect(statueOf(state)).toMatchObject({ x: 2.5, statue: { awake: true } });
+    expect(statueOf(state)).toMatchObject({ x: 4.5, statue: { awake: true } });
   });
 });
 

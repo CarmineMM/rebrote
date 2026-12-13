@@ -51,7 +51,8 @@ const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grena
  * - La sobrecarga (T-042) suena al encenderse (una alarma) y al apagarse (un respiro); cae Morris, su derrota.
  * - La estatua dormida de Michelangelo (T-056): la semilla que le da suena a piedra (como en un acorazado) y, cuando se vacia y
  *   vuelve llena, un destello desde donde esta (la moneda que suelta suena al cobrarla, como la de un enemigo). Despierta, cae
- *   como un jefe: su derrota.
+ *   como un jefe: su derrota. Si al vaciarse la tumba antes de la ronda final (T-061), el mismo destello, y los que caen con
+ *   ella no suenan aparte, como con un jefe: luego suena la ronda superada (`roundCues`).
  */
 export function combatCues(events: readonly CombatEvent[], before: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
@@ -64,7 +65,8 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
   for (const event of events) if (event.type === 'shot') bulletElement.set(event.bullet.id, event.bullet.effect?.element ?? null);
   const enemies = new Map(before.enemies.map((enemy) => [enemy.id, enemy]));
   const blasted = new Set(events.flatMap((event) => (event.type === 'mineExploded' || event.type === 'grenadeExploded' ? event.enemyIds : [])));
-  const bossDown = events.some((event) => event.type === 'enemyKilled' && isBoss(event.kind));
+  /** Cae un jefe o se tumba la estatua (T-061): los que caen con el no suenan aparte. */
+  const bossDown = events.some((event) => (event.type === 'enemyKilled' && isBoss(event.kind)) || (event.type === 'statueRefilled' && event.toppled));
 
   for (const event of events) {
     switch (event.type) {

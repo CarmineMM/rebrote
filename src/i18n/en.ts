@@ -719,6 +719,7 @@ export const en: Dictionary = {
     openingBonus: (amount) => `Opening bonus! +${amount}`,
     bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!' },
     statueWoke: 'Michelangelo wakes up!',
+    speedBonus: (coins) => `Speed bonus! +${coins}`,
     overload: 'Overload!',
     poem: 'The whole poem!',
     gardenSafe: 'Garden saved!',
@@ -860,10 +861,13 @@ export const en: Dictionary = {
       chewNote: 'nothing stops it',
       statue: 'Asleep',
       statueValue: 'Shrugs everything off',
-      statueNote: (growth, coins) => `when emptied it comes back full, ${growth} more for each shooter, and drops ${coins} coins`,
+      statueNote: (growth, coins) => `when emptied it comes back full, ${growth} more for each shooter; in the last round it drops ${coins} coins`,
       statueJump: 'Every round',
       statueJumpValue: 'Jumps one tile',
       statueJumpNote: 'to the lane above or below, crushing whatever is there',
+      statueTopple: 'If you empty it',
+      statueToppleValue: 'The round ends',
+      statueToppleNote: (bonus) => `before the last round: everyone falls and it pays you for what was still to come, ${bonus} more`,
       retreat: 'When hurt',
       retreatValue: (percent) => `At ${percent}, it retreats`,
       retreatNote: (cells, heal, percent) => `backs off up to ${cells} tiles, switches lanes underground and comes back with ${heal} more health and ${percent} faster`,
@@ -1014,7 +1018,7 @@ export const en: Dictionary = {
           'Nothing stops it: it bites whatever it touches and keeps going at half speed. It sheds worms down all five lanes, faster and faster, and its worms soak up the shots meant for it. When badly hurt it apologizes, backs off, switches lanes underground and comes back healed and in a hurry. If it crosses the garden, you lose the game.',
         michelangelo: (asleep) =>
           asleep
-            ? "A sleeping statue: it doesn't move or attack, but it blocks its lane to your shots and mines can't see it. At the start of every round it jumps one tile toward the exit, to the lane above or below, and crushes whatever is there: the ground cracks where it will land. It wakes up at the end of the last round."
+            ? "A sleeping statue: it doesn't move or attack, but it blocks its lane to your shots and mines can't see it. At the start of every round it jumps one tile toward the exit, to the lane above or below, and crushes whatever is there: the ground cracks where it will land. Empty it before the last round and the round ends, paying you for what was still to come. It wakes up at the end of the last round."
             : "Awake: it walks straight to the exit and bites whatever it touches without stopping. It no longer recovers. Only the plants in front of it in its lane can hit it. If it crosses the garden, you lose the game.",
       },
     },

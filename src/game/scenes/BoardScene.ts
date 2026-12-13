@@ -111,7 +111,7 @@ import { MichelangeloView, StatueMark } from '../view/michelangeloView';
 import { BugView } from '../view/bugView';
 import { CreeperView, OMEN_LEAP_MS, bossLoadProgress } from '../view/creeperView';
 import { ElkClonerView } from '../view/elkClonerView';
-import { Effects } from '../view/effects';
+import { Effects, type FloatTextOptions } from '../view/effects';
 import { DRAG_LOOK, FusionDragView, carriedMine, carriedShooter, carriedWall, dragGround } from '../view/fusionDragView';
 import { GrenadeView, grenadeFoot, grenadeScale } from '../view/grenadeView';
 import { ICE_LOOK, IceBlockView, iceBlockScale } from '../view/iceWallView';
@@ -197,6 +197,8 @@ export class BoardScene extends Phaser.Scene {
   private wormViews = new Map<number, EnemyView>();
   /** Creeper preparandose a la derecha (T-008), mientras toca verlo. */
   private omen: BossOmen | null = null;
+  /** Lo que pago tumbar a Michelangelo (T-061): sale bajo "¡Ronda N superada!" en cuanto la ronda acaba, en el paso siguiente. */
+  private speedBonus = 0;
   /** La casilla agrietada a la que saltara la estatua de Michelangelo (T-056, MI-06): solo en su brote. */
   private statueMark: StatueMark | null = null;
   /** La partida se perdio porque el Creeper cruzo el jardin (T-008). */
@@ -891,9 +893,14 @@ export class BoardScene extends Phaser.Scene {
       case 'attackStarted':
         this.announceAttack();
         break;
-      case 'roundCleared':
-        if (event.index + 1 < roundCount(this.match.outbreak)) this.celebrate(text().board.roundCleared(event.index + 1), event.seeds, event.bonus);
+      case 'roundCleared': {
+        // Un premio aparte, en otra linea: el de estreno (T-047) o el de rapidez, si acabo al tumbar a Michelangelo (T-061).
+        const bonus = event.bonus > 0 ? { text: text().board.openingBonus(formatAmount(event.bonus)), style: LOOK.seedsText } : null;
+        const extra = bonus ?? (this.speedBonus > 0 ? { text: text().board.speedBonus(this.speedBonus), style: LOOK.speedBonusText } : null);
+        this.speedBonus = 0;
+        if (event.index + 1 < roundCount(this.match.outbreak)) this.celebrate(text().board.roundCleared(event.index + 1), event.seeds, extra);
         break;
+      }
       case 'won':
         this.enterVictory(LOOK.victoryDelayMs);
         break;
@@ -979,7 +986,7 @@ export class BoardScene extends Phaser.Scene {
   }
 
   /** Ronda superada: las plantas dan un saltito una tras otra, con destellos, y sale el texto en el centro. */
-  private celebrate(label: string, seeds = 0, bonus = 0): void {
+  private celebrate(label: string, seeds = 0, extra: { readonly text: string; readonly style: FloatTextOptions } | null = null): void {
     this.plantViews.forEach((view, key) => {
       const { col } = keyCell(key);
       // Si muere antes de su turno, ya no salta.
@@ -992,11 +999,11 @@ export class BoardScene extends Phaser.Scene {
     if (seeds > 0) {
       this.time.delayedCall(LOOK.seedsDelayMs, () => this.fx.floatText(text().board.seedsEarned(formatAmount(seeds), seeds), center.x, center.y + LOOK.seedsBelow, LOOK.seedsText));
     }
-    // El premio de estreno (T-047), en otra linea: se ve que es aparte de lo de la ronda.
-    if (bonus > 0) {
+    // El premio de estreno (T-047) o el de rapidez (T-061), en otra linea: se ve que es aparte de lo de la ronda.
+    if (extra) {
       this.time.delayedCall(LOOK.bonusDelayMs, () => {
         const y = center.y + LOOK.bonusBelow;
-        this.fx.floatText(text().board.openingBonus(formatAmount(bonus)), center.x, y, LOOK.seedsText);
+        this.fx.floatText(extra.text, center.x, y, extra.style);
         this.fx.sparkles(center.x, y, LOOK.bonusSparkles);
       });
     }
@@ -1191,9 +1198,12 @@ export class BoardScene extends Phaser.Scene {
         this.cameras.main.shake(220, 0.004);
         break;
       case 'statueRefilled':
-        // La estatua dormida se vacio (T-056, MI-03): destella, vuelve llena y suelta su moneda, como un enemigo al caer.
-        this.statueView(event.enemyId)?.refilled();
-        this.rewardCoins(event.at, event.reward);
+        // La estatua dormida se vacio (T-056, MI-03): destella, vuelve llena y suelta su moneda, como un enemigo al caer. Si la
+        // tumbo antes de la ronda final (T-061), el premio por rapidez: lo que faltaba por salir, cobrado solo, nunca al suelo.
+        this.statueView(event.enemyId)?.refilled(event.toppled);
+        if (!event.toppled) this.rewardCoins(event.at, event.reward);
+        else if (event.reward > 0) this.credit(event.reward, event.at);
+        if (event.toppled) this.speedBonus += event.reward;
         break;
       case 'overloaded':
         // La sobrecarga (T-042): al encenderse, su rotulo en el centro del cesped y un temblor; a Morris, si esta, le entra el
