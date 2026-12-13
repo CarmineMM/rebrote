@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: {},
+    comingBoss: { melissa: 'Melissa' },
   },
 
   title: {
@@ -326,6 +326,16 @@ export const en: Dictionary = {
         'Michelangelo is getting ready! It wakes up at the end of next round: prepare the lane where it lands',
         'Michelangelo wakes up! It walks to the exit biting as it goes: fire and ice in front of it',
       ],
+      melissa: [
+        'The Copycats are back, recruited by Melissa: each one leaves a copy behind, like a forwarded email',
+        'The Minstrel is back among the Copycats: a shield in front for its verses',
+        'The Spitter Copycat is back: a shield stops its spit too',
+        'The Skipper is back: a gate in every lane',
+        'The Armored Copycat is back: fire mines for the tough ones',
+        'All the mail at once: spread your defenses across all five lanes',
+        'More and more troops, and stronger. Leave no lane undefended',
+        'The last one! All the mail at once, down all five lanes',
+      ],
     },
   },
 
@@ -536,6 +546,10 @@ export const en: Dictionary = {
       michelangelo: {
         line: 'Michelangelo is about to wake up! In 1992 it slept all year long on floppy disks… and woke up every March 6.',
         card: 'Michelangelo (1992) was a boot sector virus, from the same family as Brain: it traveled on floppy disks and spent the whole year asleep, doing nothing. Every March 6, the birthday of the painter and sculptor, it woke up when the computer booted and wiped the start of the hard drive. Before the date it was all over the news: people talked about millions of infected computers, which turned out to be far fewer.',
+      },
+      melissa: {
+        line: "Melissa's coming! In 1999 it arrived in an email with a document… and forwarded itself to fifty contacts.",
+        card: 'Melissa (1999) was a macro virus: it lived inside a Word document. It arrived in an email that said, more or less, "here is the document you asked for, don\'t show it to anyone else". Once opened, it forwarded itself to the first fifty contacts in the address book. In a few days it flooded the mail servers of many companies, which had to shut them down.',
       },
     },
     lines: {

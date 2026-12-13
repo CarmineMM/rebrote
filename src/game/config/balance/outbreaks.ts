@@ -3,12 +3,13 @@
  *
  * Los brotes y sus rondas (T-018, regla 2): la preparacion de cada ronda (`ROUND_PREP`) y el guion de cada brote (`OUTBREAKS`),
  * que junta las rondas de cada uno (`creeperRounds.ts`, `elkClonerRounds.ts`, `brainRounds.ts`, `morrisRounds.ts`,
- * `michelangeloRounds.ts`).
+ * `michelangeloRounds.ts`, `melissaRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
  */
 import type { OutbreakScript } from '../../core/outbreaks';
 import { BRAIN_ROUNDS } from './brainRounds';
 import { CREEPER_ROUNDS } from './creeperRounds';
 import { ELK_CLONER_ROUNDS } from './elkClonerRounds';
+import { MELISSA_ROUNDS } from './melissaRounds';
 import { MICHELANGELO_ROUNDS } from './michelangeloRounds';
 import { MORRIS_ROUNDS } from './morrisRounds';
 
@@ -18,6 +19,15 @@ import { MORRIS_ROUNDS } from './morrisRounds';
  */
 export const ROUND_PREP = {
   durationMs: 20_000,
+} as const;
+
+/**
+ * Saldo inicial minimo (T-063, B6-03; Carmine, 13 dic 2026): desde el brote `from` (el 6, Melissa), ningun brote empieza con
+ * menos de `coins`. Un test lo vigila (`belowStartingFloor` en `src/game/core/outbreaks.ts`).
+ */
+export const STARTING_BALANCE_FLOOR = {
+  from: 'melissa',
+  coins: 700,
 } as const;
 
 /**
@@ -85,6 +95,18 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     // No trae nada nuevo: si algo lo presentara, seria Patty, como en los brotes 2 a 4.
     presenter: 'patty',
     // Sus tropas son las de los virus de arranque (brotes 2 y 3), con el color de Michelangelo (B5-01).
+    recruits: true,
+  },
+  {
+    id: 'melissa',
+    // T-063: en preparacion (`boss: null`) hasta que T-065 traiga a Melissa, la Mensajera.
+    boss: null,
+    // B6-03 (Carmine, 13 dic 2026): 700, y desde aqui ningun brote empieza con menos. Sin explicarlo en la historia.
+    startingBalance: STARTING_BALANCE_FLOOR.coins,
+    rounds: MELISSA_ROUNDS,
+    // Lo que trae son artilugios (la ballesta, T-064), y los fabrica Ada (T-062, IN-04).
+    presenter: 'ada',
+    // Sus tropas son la familia del correo (B6-01): los Copycat, el Minstrel y el Skipper, con el color de Melissa.
     recruits: true,
   },
 ];

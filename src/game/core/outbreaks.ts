@@ -9,7 +9,7 @@
  * - El nombre del jefe se ve siempre, tambien antes de llegar a el (B-03).
  * - Para entrar en un brote hay que haber vencido al jefe del anterior (B-04).
  */
-import { OUTBREAKS } from '../config/balance';
+import { OUTBREAKS, STARTING_BALANCE_FLOOR } from '../config/balance';
 import type { BossKind, EnemyKind } from './combat';
 import type { Presenter, RoundScript } from './rounds';
 
@@ -17,9 +17,9 @@ import type { Presenter, RoundScript } from './rounds';
  * Nombre de cada brote: el de su jefe. Al anadir un brote, su nombre va aqui. El brote 2, de Elk Cloner, existio desde
  * T-024 en preparacion (sin jefe) hasta que T-026 trajo a su jefe y su guion de verdad. El 3, de Brain, lo estuvo desde
  * T-037 hasta T-039. El 4, de Morris, lo estuvo desde T-041 hasta T-042, que trajo a su jefe y sus 9 rondas. El 5, de
- * Michelangelo, lo esta desde T-053, hasta que T-056 traiga a su jefe.
+ * Michelangelo, lo estuvo desde T-053 hasta T-056. El 6, de Melissa, lo esta desde T-063, hasta que T-065 traiga a su jefe.
  */
-export type OutbreakId = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo';
+export type OutbreakId = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa';
 
 export interface OutbreakScript {
   /**
@@ -137,4 +137,17 @@ export function isOutbreakOpen(id: OutbreakId, defeated: readonly string[]): boo
   if (!isOutbreakReady(id)) return false;
   const index = outbreakIndex(id);
   return index === 0 || defeated.includes(OUTBREAKS[index - 1].id);
+}
+
+/**
+ * Brotes que empiezan con menos del saldo minimo (T-063, B6-03): desde el brote de `STARTING_BALANCE_FLOOR`, ninguno puede
+ * empezar con menos de sus monedas. Lo vigila un test: tiene que dar una lista vacia.
+ */
+export function belowStartingFloor(
+  outbreaks: readonly OutbreakScript[] = OUTBREAKS,
+  floor: { readonly from: OutbreakId; readonly coins: number } = STARTING_BALANCE_FLOOR,
+): OutbreakId[] {
+  const from = outbreaks.findIndex((outbreak) => outbreak.id === floor.from);
+  if (from < 0) return [];
+  return outbreaks.slice(from).filter((outbreak) => outbreak.startingBalance < floor.coins).map((outbreak) => outbreak.id);
 }

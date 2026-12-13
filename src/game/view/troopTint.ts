@@ -11,11 +11,13 @@
  * las pupilas, el brillo, el acero) se queda casi igual: la cara sigue siendo simpatica. Las luces verde neon de los virus
  * (`keepNeon`) no se tocan: son la marca de la corrupcion. Un tinte puede llevar vetas (`veins`, T-053: el marmol de
  * Michelangelo): lineas finas que dependen de donde cae el pixel en la textura (`marbleVein`), solo sobre lo que tiene color.
+ * O rayas (`veins.pattern: 'stripes'`, T-063: la miel de Melissa): bandas anchas y horizontales, como las de una abeja
+ * (`beeStripe`).
  *
  * Contiene el tinte de cada brote que recluta (`VARIANT_TINTS`), las propuestas de cada brote (`TROOP_TINTS`,
  * `tintsFor`: Sombra, Pizarra y Fotocopia para Morris; Marmol blanco, Piedra gris y Marmol rosado para Michelangelo,
- * T-053), como se tine un pixel (`tintRgb`), las vetas de marmol (`veins`, `marbleVein`, `tintRgbAt`, en unidades de
- * arte para que no cambien con el nivel grafico) y la clave de la textura tenida (`variantKey`). La textura la pinta
+ * T-053; Miel, Papel de sobre y Tinta para Melissa, T-063), como se tine un pixel (`tintRgb`), las vetas de marmol y las
+ * rayas (`veins`, `marbleVein`, `beeStripe`, `tintRgbAt`, en unidades de arte para que no cambien con el nivel grafico) y la clave de la textura tenida (`variantKey`). La textura la pinta
  * `variantTexture` de `textures.ts` la primera vez que se pide, a partir de la de siempre.
  */
 import type { OutbreakId } from '../core/outbreaks';
@@ -39,13 +41,18 @@ export interface TroopTint {
   readonly strength: number;
   /** Luz que se le quita (negativo) o se le da (positivo) a lo que tiene color, de -1 a 1: oscurece o aclara la tropa entera. */
   readonly light: number;
-  /** Vetas de mármol (T-053), si las lleva: su color y cuánto se ven (0 a 1) en un píxel con todo el color. */
+  /** Vetas de mármol (T-053) o rayas (T-063), si las lleva: su color y cuánto se ven (0 a 1) en un píxel con todo el color. */
   readonly veins?: TintVeins;
 }
+
+/** Dibujo que se pinta encima del tinte: vetas de mármol (`marbleVein`, el de siempre) o rayas de abeja (`beeStripe`). */
+export type TintPattern = 'marble' | 'stripes';
 
 export interface TintVeins {
   readonly color: string;
   readonly strength: number;
+  /** Sin decirlo, vetas de mármol. */
+  readonly pattern?: TintPattern;
 }
 
 /**
@@ -58,6 +65,10 @@ export interface TintVeins {
  *
  * Las de Michelangelo (T-053, B5-02): que se lean como mármol, el de la estatua, y que no se confundan con Sombra, el tinte
  * de Morris (oscuro). Las tres cambian el color entero por el de una piedra, con sus vetas.
+ *
+ * Las de Melissa (T-063, B6-02): la abeja cartera. Vuelven la familia del correo (los Copycat, el Minstrel y el Skipper), y el
+ * Copycat escupidor ya es amarillo: un ámbar sin más lo dejaría igual. Por eso la miel oscurece y lleva rayas, que es lo que
+ * se lee como abeja. Ninguna puede parecerse al mármol de Michelangelo ni a la Sombra de Morris.
  */
 export const TROOP_TINTS = [
   {
@@ -123,6 +134,38 @@ export const TROOP_TINTS = [
     light: 0.03,
     veins: { color: '#8c4f4c', strength: 0.7 },
   },
+  {
+    id: 'honey',
+    recruiter: 'melissa',
+    letter: 'A',
+    name: 'Miel',
+    idea: 'Ámbar de miel con rayas oscuras, como la abeja cartera. Las rayas son lo que se lee de lejos: sin ellas, el Copycat escupidor, que ya es amarillo, apenas cambiaría. Ojo con el quemado, que es naranja: las rayas lo separan.',
+    ramp: ['#2a1402', '#c9800f', '#ffe7a3'],
+    strength: 0.92,
+    light: -0.1,
+    veins: { color: '#2b1806', strength: 0.82, pattern: 'stripes' },
+  },
+  {
+    id: 'envelope',
+    recruiter: 'melissa',
+    letter: 'B',
+    name: 'Papel de sobre',
+    idea: 'El papel de estraza de un sobre, marrón claro y mate, con las líneas de la dirección. Se lee como correo, pero es apagado y claro, y de lejos se confunde con el Mármol blanco de Michelangelo.',
+    ramp: ['#33261a', '#b39270', '#f6ead6'],
+    strength: 0.85,
+    light: 0,
+    veins: { color: '#7a3b2a', strength: 0.5, pattern: 'stripes' },
+  },
+  {
+    id: 'ink',
+    recruiter: 'melissa',
+    letter: 'C',
+    name: 'Tinta',
+    idea: 'Tinta de pluma, azul violeta y oscura, como la dirección escrita en un sobre. Es la que más cambia a todas, pero se confunde con la Sombra de Morris y el azul se acerca al frenado.',
+    ramp: ['#0d0b2a', '#3f3a9c', '#c9c6ff'],
+    strength: 0.8,
+    light: -0.12,
+  },
 ] as const satisfies readonly TroopTint[];
 
 export type TroopTintId = (typeof TROOP_TINTS)[number]['id'];
@@ -133,6 +176,8 @@ export const VARIANT_TINTS: Partial<Record<OutbreakId, TroopTintId>> = {
   morris: 'shadow',
   // B5-02: elegido por Carmine el 9 dic 2026 en `/proposals/variantes.html`.
   michelangelo: 'marble',
+  // B6-02: elegido por Carmine el 13 dic 2026 (A, Miel), comprobado en `/proposals/variantes.html`.
+  melissa: 'honey',
 };
 
 /** Las propuestas de tinte para el brote `recruiter`, en orden (A, B, C). */
@@ -197,7 +242,7 @@ export interface PreparedTint {
   readonly ramp: readonly [Rgb, Rgb, Rgb];
   readonly strength: number;
   readonly light: number;
-  readonly veins: { readonly color: Rgb; readonly strength: number } | null;
+  readonly veins: { readonly color: Rgb; readonly strength: number; readonly pattern: TintPattern } | null;
 }
 
 export function prepareTint(tint: TroopTint): PreparedTint {
@@ -205,7 +250,7 @@ export function prepareTint(tint: TroopTint): PreparedTint {
     ramp: tint.ramp.map(hexToRgb) as unknown as [Rgb, Rgb, Rgb],
     strength: tint.strength,
     light: tint.light,
-    veins: tint.veins ? { color: hexToRgb(tint.veins.color), strength: tint.veins.strength } : null,
+    veins: tint.veins ? { color: hexToRgb(tint.veins.color), strength: tint.veins.strength, pattern: tint.veins.pattern ?? 'marble' } : null,
   };
 }
 
@@ -245,11 +290,26 @@ export function marbleVein(x: number, y: number): number {
   return clamp01(1 - d / VEIN.width) ** 2;
 }
 
-/** Un píxel teñido con sus vetas (T-053): el tinte (`tintRgb`) y, encima, la veta del punto, solo sobre lo que tenía color. */
+/** Medidas de las rayas, en unidades de arte: cada cuanto se repiten, que parte es raya y lo suave de su borde. */
+const STRIPE = { period: 22, dark: 0.38, edge: 0.08 } as const;
+
+/**
+ * Cuánta raya hay en el punto (x, y) de una textura, en unidades de arte, de 0 a 1 (T-063): bandas horizontales anchas, como
+ * las de una abeja, de borde suave. Solo dependen de la altura: siempre las mismas en el mismo punto.
+ */
+export function beeStripe(_x: number, y: number): number {
+  const t = (((y / STRIPE.period) % 1) + 1) % 1;
+  // Distancia al borde de la raya (dentro, positiva), y de ahí un borde suave.
+  const inside = t <= STRIPE.dark ? Math.min(t, STRIPE.dark - t) : -Math.min(t - STRIPE.dark, 1 - t);
+  return clamp01(0.5 + inside / STRIPE.edge);
+}
+
+/** Un píxel teñido con su dibujo (T-053, T-063): el tinte (`tintRgb`) y, encima, la veta o la raya del punto, solo sobre lo que tenía color. */
 export function tintRgbAt(rgb: Rgb, tint: PreparedTint, x: number, y: number): Rgb {
   const tinted = tintRgb(rgb, tint);
   if (!tint.veins) return tinted;
-  const k = tint.veins.strength * colourAmount(rgb) * marbleVein(x, y);
+  const amount = tint.veins.pattern === 'stripes' ? beeStripe(x, y) : marbleVein(x, y);
+  const k = tint.veins.strength * colourAmount(rgb) * amount;
   if (k <= 0) return tinted;
   const [vr, vg, vb] = tint.veins.color;
   return [Math.round(mix(tinted[0], vr, k)), Math.round(mix(tinted[1], vg, k)), Math.round(mix(tinted[2], vb, k))];

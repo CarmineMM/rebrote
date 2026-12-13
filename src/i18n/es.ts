@@ -41,9 +41,9 @@ export const es = {
      * Jefe de un brote en preparacion (T-024): el brote ya tiene rondas, pero su jefe aun no es un enemigo del juego (no
      * esta en `info.enemy.names`). Cuando lo sea, sale de alli y se quita de aqui. Elk Cloner, el del brote 2, llego con
      * T-026; Brain, el del brote 3, con T-039; Morris, el del brote 4, con T-042, y Michelangelo, el del brote 5, con T-056
-     * (estuvo aqui desde T-053). Hoy no hay ninguno.
+     * (estuvo aqui desde T-053). Melissa, la del brote 6, esta aqui desde T-063 hasta que llegue con T-065.
      */
-    comingBoss: {} as Partial<Record<string, string>>,
+    comingBoss: { melissa: 'Melissa' } as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -407,6 +407,17 @@ export const es = {
         '¡Michelangelo se prepara! Despertará al final de la ronda que viene: prepara el carril donde caiga',
         '¡Michelangelo despierta! Caminará hacia la salida mordiendo al paso: fuego y hielo delante de él',
       ],
+      // T-063: el guion PROVISIONAL del brote 6, con las tropas que recluta Melissa, hasta T-065.
+      melissa: [
+        'Vuelven los Copycat, reclutados por Melissa: cada uno deja su copia, como un correo reenviado',
+        'Vuelve el Minstrel entre los Copycat: un escudo delante para sus versos',
+        'Vuelve el Copycat escupidor: sus escupitajos también los para un escudo',
+        'Vuelve el Skipper: una puerta en cada carril',
+        'Vuelve el Copycat acorazado: minas de fuego para los que aguantan',
+        'Todo el correo junto: reparte tus defensas por los cinco carriles',
+        'Cada vez más tropas, y más fuertes. No dejes ningún carril sin defensa',
+        '¡La última! Todo el correo a la vez por los cinco carriles',
+      ],
     },
   },
 
@@ -686,6 +697,11 @@ export const es = {
       michelangelo: {
         line: '¡Michelangelo va a despertar! En 1992 dormía todo el año en los disquetes… y despertaba cada 6 de marzo.',
         card: 'Michelangelo (1992) fue un virus del sector de arranque, de la familia de Brain: viajaba en los disquetes y pasaba el año entero dormido, sin hacer nada. Cada 6 de marzo, el cumpleaños del pintor y escultor, despertaba al arrancar el equipo y borraba el principio del disco duro. Antes de la fecha salió en todas las noticias: se habló de millones de equipos infectados, que luego no fueron tantos.',
+      },
+      // T-063: el brote 6. Sale cuando Melissa se prepare (T-065). El origen de su nombre no se cuenta en el juego.
+      melissa: {
+        line: '¡Que viene Melissa! En 1999 llegaba en un correo con un documento… y se reenviaba sola a cincuenta contactos.',
+        card: 'Melissa (1999) fue un virus de macro: vivía dentro de un documento de Word. Llegaba en un correo que decía, más o menos, «aquí tienes el documento que me pediste, no se lo enseñes a nadie». Al abrirlo, se reenviaba sola a los primeros cincuenta contactos de la libreta de direcciones. En pocos días saturó los servidores de correo de muchas empresas, que tuvieron que apagarlos.',
       },
     },
     lines: {

@@ -1,6 +1,6 @@
 # Brote 6: Melissa
 
-Diseño propuesto el 13 dic 2026, a partir de lo que pidió Carmine ese día: una inventora adolescente que aparece al caer Michelangelo y trae la ballesta, y un jefe parecido a Michelangelo pero con escudo, que se acerca por sitios al azar y abre cada ronda con un envío masivo de tropas. Lo construyen T-062 a T-065. El mismo día Carmine cerró el resto: se llama Ada, el brote tiene 8 rondas, empieza con 1200 monedas (y desde aquí ningún brote empieza con menos) y todo lo demás va con la recomendación. Solo falta elegir los dibujos y los sonidos en sus galerías. Los números son un punto de partida y se ajustan con `npm run sim`.
+Diseño propuesto el 13 dic 2026, a partir de lo que pidió Carmine ese día: una inventora adolescente que aparece al caer Michelangelo y trae la ballesta, y un jefe parecido a Michelangelo pero con escudo, que se acerca por sitios al azar y abre cada ronda con un envío masivo de tropas. Lo construyen T-062 a T-065. El mismo día Carmine cerró el resto: se llama Ada, el brote tiene 8 rondas, empieza con 700 monedas (primero dijo 1200 y lo bajó al empezar T-063; desde aquí ningún brote empieza con menos) y todo lo demás va con la recomendación. Solo falta elegir los dibujos y los sonidos en sus galerías. Los números son un punto de partida y se ajustan con `npm run sim`.
 
 ## Idea
 
@@ -91,7 +91,7 @@ Aviso: la historia del origen del nombre del virus no se cuenta en el juego, ni 
 - **La ballesta,** el primer artilugio, desde la ronda 1 (T-064).
 - **Ada,** que presenta la ballesta y, desde aquí, comenta en el viaje (T-062).
 - **El envío masivo:** cada ataque empieza con un toque de corneta y una tropa por carril, despacio (T-065).
-- **1200 monedas al empezar** (decidido por Carmine, B6-03): el doble que los brotes 4 y 5, el mismo salto que se dio en el brote 4, pero sin que nadie lo explique en la historia. Desde el brote 6, ningún brote empieza con menos.
+- **700 monedas al empezar** (decidido por Carmine, B6-03): cien más que los brotes 4 y 5, sin que nadie lo explique en la historia. Primero fueron 1200, el doble; Carmine lo bajó a 700 el 13 dic 2026, al empezar T-063. Desde el brote 6, ningún brote empieza con menos: es la regla de inicio desde aquí (`STARTING_BALANCE_FLOOR`, con su test).
 - El tope de nivel de las plantas sigue en 5; se decide el nuevo con la simulación de T-065 (B6-05 de T-063).
 
 ## Tropas (decidido el 13 dic 2026 con la recomendación, B6-01 y B6-02 de T-063)
@@ -199,7 +199,7 @@ Las tres opciones que se valoraron:
 - **El escudo podía crecer sin freno.** En 8 rondas se puede tumbar hasta 7 veces, y con el crecimiento de la estatua (compuesto, un 8 % por pieza) diez piezas lo multiplicarían por 1,8 en cada vaciado: más de sesenta veces al final. Por eso crece sobre su vida de partida y con tope (ML-16, cerrada).
 - **El azar puede ser injusto.** Que se pose delante de la mejor defensa o que, en la pelea, salte dos veces al carril sin nada. Lo compensan la sombra marcada antes, que nunca repite carril, recolocar y la ballesta. Se mira en la simulación cuántas partidas se pierden por mala suerte.
 - **La ronda 8 puede ser demasiado.** Cinco acorazados de nivel 10, lentos, más la escolta y la pelea. Si la simulación lo dice, el envío de la 8 puede ser de 3 carriles en vez de 5, o de nivel 9.
-- **Un brote largo.** 8 rondas, una menos que el de Morris. Con 1200 monedas al empezar y el premio por tumbarla, debería ir más deprisa que el brote 5; se mira en la simulación.
+- **Un brote largo.** 8 rondas, una menos que el de Morris. Con 700 monedas al empezar (cien más que el brote 5) y el premio por tumbarla, debería ir algo más deprisa que el brote 5; se mira en la simulación.
 - **Tropas repetidas por tercera vez.** Copycat ya salió en los brotes 2, 4 y 5. Lo nuevo del brote está en el envío y en la ballesta; las tropas nuevas llegan hacia el brote 10.
 - **Nivel de las plantas.** Las tropas ya llegan al 9 y al 10 y las plantas siguen topadas en 5. La ballesta tampoco sube. Cada brote abre más esa distancia (B6-05).
 - **Una quinta carta.** La bandeja pasa de 4 cartas a 5. En el móvil pequeño (568 × 320) hay que comprobar que cabe sin tapar el césped (T-064).
