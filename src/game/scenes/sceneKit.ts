@@ -2,8 +2,8 @@
  * Lo que comparten las escenas que pintan el jardin: el tablero (`BoardScene`) y la portada del menu de inicio
  * (`TitleScene`, T-011).
  *
- * Camara a pantalla completa (`fitCamera`, con desplazamiento opcional), filtros de la calidad Ultra (`applyPostFx`) y
- * medidor de fps (`FpsMeter`).
+ * Camara a pantalla completa (`fitCamera`, con desplazamiento opcional), filtros de la calidad Ultra (`applyPostFx`), avisos
+ * al HUD solo cuando cambia lo que dicen (`emitIfChanged`) y medidor de fps (`FpsMeter`).
  */
 import * as Phaser from 'phaser';
 import { EventBus, GameEvents } from '../EventBus';
@@ -46,6 +46,16 @@ export function applyPostFx(scene: Phaser.Scene, quality: QualityProfile): void 
   grade.colorMatrix.brightness(1.03, true);
   // En la vineta de Phaser el oscurecimiento crece casi en linea desde el centro: fuerza baja o apaga la escena.
   filters.addVignette(0.5, 0.55, 0.75, 0.07, 0x10240f);
+}
+
+/**
+ * Avisa al HUD con `event` solo si `info` ha cambiado desde la ultima vez: `last` es su JSON de entonces. Devuelve el de
+ * ahora, para guardarlo hasta el siguiente aviso.
+ */
+export function emitIfChanged(event: string, info: unknown, last: string): string {
+  const key = JSON.stringify(info);
+  if (key !== last) EventBus.emit(event, info);
+  return key;
 }
 
 /**

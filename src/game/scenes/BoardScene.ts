@@ -144,7 +144,9 @@ import { formatAmount, text } from '../../i18n';
 import { isOutbreakDefeated, playerProgress } from '../progress';
 import { clearSave, writeSave } from '../save';
 import { SCENES } from './keys';
-import { FpsMeter, applyPostFx, fitCamera } from './sceneKit';
+import { FpsMeter, applyPostFx, emitIfChanged, fitCamera } from './sceneKit';
+import { pretintOutbreak } from '../view/troopPretint';
+import { warmBatchShaders } from '../view/shaderWarmup';
 import { CoinDrops } from './board/coins';
 import { tourArtOf, tourBoardOf } from './board/tourBoard';
 import { infoOf } from './board/info';
@@ -338,6 +340,9 @@ export class BoardScene extends Phaser.Scene {
     this.coins = new CoinDrops(this, this.quality, { fx: () => this.fx, collect: (amount) => this.credit(amount), toPage: (x, y) => this.worldToPage(x, y) });
 
     registerTextures(this, this.quality.renderScale);
+    // T-060: las tropas que vuelven, tenidas, y los shaders del lote, compilados ya: no en mitad del ataque.
+    pretintOutbreak(this, this.match.outbreak);
+    warmBatchShaders(this.game);
     this.fitView();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.fitView, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off(Phaser.Scale.Events.RESIZE, this.fitView, this));
@@ -2196,11 +2201,7 @@ export class BoardScene extends Phaser.Scene {
   }
 
   private emitPowers(): void {
-    const info = powersInfo(this.match);
-    const key = JSON.stringify(info);
-    if (key === this.powersKey) return;
-    this.powersKey = key;
-    EventBus.emit(GameEvents.powersChanged, info);
+    this.powersKey = emitIfChanged(GameEvents.powersChanged, powersInfo(this.match), this.powersKey);
   }
 
   // -------------------------------------------------------------------------
@@ -2469,30 +2470,18 @@ export class BoardScene extends Phaser.Scene {
 
   /** Avisa al HUD de la ronda en curso (T-007), solo si cambia: en la preparacion, la cuenta atras cambia cada segundo. */
   private emitRound(): void {
-    const info = roundInfo(this.match);
-    const key = JSON.stringify(info);
-    if (key === this.roundKey) return;
-    this.roundKey = key;
-    EventBus.emit(GameEvents.roundChanged, info);
+    this.roundKey = emitIfChanged(GameEvents.roundChanged, roundInfo(this.match), this.roundKey);
   }
 
   /** Avisa al HUD de la vida del jefe (`bossInfo`), solo si cambia. */
   private emitBoss(): void {
-    const info = bossInfo(this.match, this.lastBoss, this.lostToBoss);
-    this.lastBoss = info;
-    const key = JSON.stringify(info);
-    if (key === this.bossKey) return;
-    this.bossKey = key;
-    EventBus.emit(GameEvents.bossChanged, info);
+    this.lastBoss = bossInfo(this.match, this.lastBoss, this.lostToBoss);
+    this.bossKey = emitIfChanged(GameEvents.bossChanged, this.lastBoss, this.bossKey);
   }
 
   /** Avisa al HUD de la barra de sobrecarga (T-042, `overloadInfo`), solo si cambia. */
   private emitOverload(): void {
-    const info = overloadInfo(this.match);
-    const key = JSON.stringify(info);
-    if (key === this.overloadKey) return;
-    this.overloadKey = key;
-    EventBus.emit(GameEvents.overloadChanged, info);
+    this.overloadKey = emitIfChanged(GameEvents.overloadChanged, overloadInfo(this.match), this.overloadKey);
   }
 
   private emitState(): void {

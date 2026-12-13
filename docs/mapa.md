@@ -23,6 +23,9 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## scripts/pantalla/
 
 - `captura.ts`: Abre el juego en un Chromium sin ventana y saca una captura o ejecuta codigo en la pagina (T-059): `node scripts/pantalla/captura.ts`.
+- `cdp.ts`: Cliente minimo del protocolo de DevTools para los scripts de `scripts/pantalla/` (T-059, T-060): busca el Chromium del equipo (`findChrome`), espera al servidor de desarrollo (`waitForServer`) y maneja una pestana (`Page`).
+- `rendimiento.ts`: Pasa la prueba de rendimiento (`/tests/rendimiento.html`, T-060) en un Chrome sin ventana y escribe su tabla: `node scripts/pantalla/rendimiento.ts --gpu nvidia --calidades ultra`.
+- `traza.ts`: Resume una traza de Chrome de la prueba de rendimiento (T-060, `rendimiento.ts --traza`).
 
 ## src/
 
@@ -81,6 +84,19 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `roster.ts`: Quien sale en cada brote (T-040), sacado del guion de verdad (`OUTBREAKS` de `balance.ts`): las tropas de sus rondas, con los niveles con que pueden salir en cada una, y su jefe con su escolta.
 - `troopStage.ts`: Escenario del catalogo de tropas (`TroopStageScene`, T-040): las tropas de un brote, una por carril, con la vista del juego en tres niveles y su variante de color (T-041).
 - `troops.tsx`: Catalogo de tropas (T-040, ADR-0023): `npm run dev` y abrir `/catalog/tropas.html`.
+
+## src/dev/perf/
+
+- `capture.ts`: Captura del lienzo para mirar la calidad (T-060): al acabar la medida, `freezeAndCapture` pausa la escena (sigue pintandose, pero nada avanza) y lee el lienzo en PNG.
+- `imageDiff.ts`: Compara dos capturas del lienzo pixel a pixel (T-060): cuantos pixeles cambian y la mayor diferencia de un canal.
+- `meter.ts`: Medidor de fotogramas de la prueba de rendimiento (T-060).
+- `perfGame.ts`: El juego de la prueba de rendimiento (T-060), dentro del marco de `/tests/rendimiento.html`.
+- `perfLab.css`: Pagina de la prueba de rendimiento (T-060): solo en desarrollo.
+- `perfLab.tsx`: Pagina de la prueba de rendimiento (T-060): `npm run dev` y abrir `/tests/rendimiento.html`.
+- `report.ts`: La tabla de resultados de la prueba de rendimiento (T-060).
+- `sceneList.ts`: Las escenas fijas de la prueba de rendimiento (T-060, seccion 7 de la task): su clave, su nombre y lo que necesita la direccion del juego para empezar (`?brote=`, `?poderes=`).
+- `scenes.ts`: Como se monta y se mide cada escena fija de la prueba de rendimiento (T-060) sobre la partida de verdad.
+- `stats.ts`: Cuentas de la prueba de rendimiento (T-060).
 
 ## src/game/
 
@@ -175,6 +191,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `brainArt.ts`: Arte de Brain, el Cerebro (T-039), jefe del brote 3, sin Phaser: lo registra `textures.ts` y lo colocan `brainView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
 - `brainView.ts`: Brain, el Cerebro (T-039), jefe del brote 3.
 - `bugArt.ts`: Arte de las tropas del brote 3, el de Brain (T-038), sin Phaser.
+- `bugKinds.ts`: Las tropas del brote 3 que son bichos y no gusanos (`BUG_KINDS`, T-038), las propuestas con que se pintan (`GAME_BUGS`) y sus piezas con el color de la tropa (`bugPieces`), las que tine la variante de color (T-041).
 - `bugView.ts`: Vista de las tropas del brote 3 (T-038): `BugView`, que cumple `EnemyView`, pinta al Lurker (oculto como silueta morada que tiembla y se descubre en verde, LK-02) y al Skipper (salta: se agacha, vuela en curva y se aplasta).
 - `bulletView.ts`: Semilla en vuelo (`BulletView`: normal, de fuego o de hielo): sale de la boca del canon por su carril con su sombrita, impacta con un anillo del color del elemento y sale del tablero.
 - `canvasKit.ts`: Utilidades de pintado con Canvas 2D que comparten `textures.ts` y las formas de la disparadora (`shooters/`).
@@ -207,12 +224,14 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `refugeArt.ts`: El refugio del Invernadero (T-036, LP-01): el invernadero atrincherado de noche.
 - `scenery.ts`: Escenario (T-054): donde se juega un brote.
 - `sceneryArt.ts`: Pintores del escenario de siempre, sin Phaser: cielo, sol, nubes, pajaros, copa del arbol, hojas, matas y flores.
+- `shaderWarmup.ts`: Compila en la carga los shaders del lote de imagenes de Phaser para cada numero de texturas (T-060, C2).
 - `shooterShape.ts`: Forma de la disparadora que usa el juego (T-016).
 - `spitView.ts`: Escupitajo del escupidor en vuelo (T-007): una gota de moco que sale bombeada de su boca y vuela a la izquierda por su carril, girando un poco, con una sombrita en el suelo.
 - `textures.ts`: Registro de todas las texturas del juego (`TEX`, `registerTextures`, `artInv`, `variantTexture`).
 - `titleCover.ts`: Portada del menu de inicio (T-011, I-01 e I-12): Creeper, algunos gusanos y plantas en plena batalla sobre el cesped, a la izquierda, bajo el titulo.
 - `tourSpots.ts`: Que se senala en el tablero en cada paso de un tour de ayuda (T-013, ADR-0012).
 - `troopArt.ts`: Arte de las tropas del brote 2 (T-025), sin Phaser: lo que no es el cuerpo de gusano de siempre.
+- `troopPretint.ts`: Tine durante la carga las texturas de las tropas que recluta un brote (`pretintOutbreak`, T-041 y T-060).
 - `troopTint.ts`: Variante de color de las tropas que vuelven en otro brote (T-041), sin Phaser y con test.
 - `verseView.ts`: Verso del juglar en vuelo (T-025): una onda de sonido magenta que sale de su boca, crece con un rebote y recorre el carril hacia la izquierda por encima de las plantas, respirando y dejando notas detras.
 - `wallArt.ts`: Arte del muro (T-024), sin Phaser y con test: medidas (`WALL_SIZE`), desgaste segun la vida (`wallWear`, `WALL_WEAR_AT`) y su pintor (`paintWall`).

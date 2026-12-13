@@ -28,6 +28,18 @@ describe('niveles de calidad', () => {
   });
 });
 
+describe('T-060: el rendimiento se gana sin bajar la calidad', () => {
+  it('los perfiles de cada nivel son los de antes de la task', () => {
+    // Si una optimizacion necesita tocar esto, no es de T-060: baja la calidad (seccion 3, "No incluye").
+    expect(QUALITY_PROFILES).toEqual({
+      low: { renderScale: 0.75, particles: 0.25, life: 0.5, sunRays: false, wind: false, cloudShadows: false, glows: false, extras: false, postFx: false, auras: 0 },
+      medium: { renderScale: 1, particles: 0.6, life: 0.8, sunRays: true, wind: true, cloudShadows: false, glows: true, extras: false, postFx: false, auras: 1 },
+      high: { renderScale: 1.25, particles: 1, life: 1, sunRays: true, wind: true, cloudShadows: true, glows: true, extras: true, postFx: false, auras: 2 },
+      ultra: { renderScale: 2, particles: 1.6, life: 1.4, sunRays: true, wind: true, cloudShadows: true, glows: true, extras: true, postFx: true, auras: 2 },
+    });
+  });
+});
+
 describe('modo automatico', () => {
   it('elige segun el equipo y nunca propone Ultra', () => {
     expect(suggestQuality({ cores: 2, memoryGb: 8, touch: false })).toBe('low');
