@@ -1,8 +1,8 @@
 /**
- * Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02): `npm run dev` y abrir `/proposals/variantes.html`.
- * Arriba se elige el brote que recluta: el 5 (Michelangelo, el que esta por decidir, al abrirla) o el 4 (Morris). Sus tropas que
- * vuelven, cada una al lado de su original y de cada propuesta de tinte del brote (`tintsFor`), con la vista del juego y sus
- * botones: andar, atacar, golpe, hielo, fuego, ocultar y caer. Despues se elige de que brote vienen y su nivel (el 5 y el 10
+ * Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02; T-063, B6-02): `npm run dev` y abrir
+ * `/proposals/variantes.html`. Arriba se elige el brote que recluta: el 6 (Melissa, el ultimo, al abrirla), el 5 (Michelangelo)
+ * o el 4 (Morris). Sus tropas que vuelven, cada una al lado de su original y de cada propuesta de tinte del brote
+ * (`tintsFor`), con la vista del juego y sus botones: andar, atacar, golpe, hielo, fuego, ocultar y caer. Despues se elige de que brote vienen y su nivel (el 5 y el 10
  * llevan aura de plata y de oro, MT-05). Debajo, las fotos de la ficha de todas, por propuesta, y una fila con el tinte de
  * los otros brotes que reclutan, para comparar. Con `?brote=morris` se abre en ese brote. No la ve el jugador
  * (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
@@ -61,6 +61,8 @@ const ASKS: Partial<Record<OutbreakId, string>> = {
     'MT-01: un tinte por brote, igual para las once tropas. Se recomienda A (Sombra): cada tropa conserva su color y se reconoce, todas cambian, y el aura de nivel se lee mejor que en la original. Un tinte de un solo color (se probó un ámbar de terminal) deja casi igual a la tropa que ya era de ese color.',
   michelangelo:
     'B5-02: un tinte por brote, igual para las ocho tropas que vuelven (las de los virus de arranque, B5-01). Carmine eligió A (Mármol blanco): es el que más se lee como la estatua, todas cambian igual de bien y es lo contrario de Sombra, así que no se confunden con las de Morris (la última fila de fotos).',
+  melissa:
+    'B6-02: un tinte por brote, igual para las cinco tropas que vuelven (la familia del correo: los tres Copycat, el Minstrel y el Skipper, B6-01). Carmine eligió A (Miel): las rayas la leen como la abeja y separan al Copycat escupidor, que ya era amarillo, de su original y del quemado (naranja, con «Fuego»). B se confunde con el Mármol blanco y C, con la Sombra (las últimas filas de fotos).',
 };
 
 function VariantLab() {

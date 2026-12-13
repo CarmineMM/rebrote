@@ -6,6 +6,7 @@ import {
   colourAmount,
   hexToRgb,
   keepNeon,
+  beeStripe,
   marbleVein,
   prepareTint,
   rgbToHsl,
@@ -50,6 +51,7 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
     for (const outbreak of recruitingOutbreaks()) expect(tintsFor(outbreak).map((t) => t.letter), outbreak).toEqual(['A', 'B', 'C']);
     expect(tintsFor('morris').map((t) => t.id)).toEqual(['shadow', 'slate', 'photocopy']);
     expect(tintsFor('michelangelo').map((t) => t.id)).toEqual(['marble', 'stone', 'roseMarble']);
+    expect(tintsFor('melissa').map((t) => t.id)).toEqual(['honey', 'envelope', 'ink']);
   });
 
   it('el tinte de cada brote es una de sus propuestas', () => {
@@ -63,6 +65,18 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
       for (const [kind, hex] of Object.entries(BODIES)) {
         const body = hexToRgb(hex);
         expect(distance(tintRgb(body, prepared), tintRgb(body, morris)), `${tint.id} ${kind}`).toBeGreaterThan(70);
+      }
+    }
+  });
+
+  it('las tropas de Melissa (B6-02, Miel) no se confunden con las de Morris ni con las de Michelangelo', () => {
+    const honey = prepareTint(variantTint('melissa') as TroopTint);
+    expect(variantTint('melissa')?.id).toBe('honey');
+    for (const other of ['morris', 'michelangelo'] as const) {
+      const tint = prepareTint(variantTint(other) as TroopTint);
+      for (const [kind, hex] of Object.entries(BODIES)) {
+        const body = hexToRgb(hex);
+        expect(distance(tintRgb(body, honey), tintRgb(body, tint)), `${other} ${kind}`).toBeGreaterThan(70);
       }
     }
   });
@@ -133,6 +147,32 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
         return Array.from({ length: 40 }, (_, i) => data[i * scale * 4]);
       };
       expect(lane(2)).toEqual(lane(1));
+    });
+  });
+
+  describe('rayas de abeja (T-063)', () => {
+    const honey = prepareTint(tintsFor('melissa')[0]);
+    const heights = Array.from({ length: 400 }, (_, i) => i / 4);
+
+    it('la Miel lleva rayas; las de mármol siguen con sus vetas', () => {
+      expect(honey.veins?.pattern).toBe('stripes');
+      expect(prepareTint(tintsFor('michelangelo')[0]).veins?.pattern).toBe('marble');
+    });
+
+    it('son bandas horizontales anchas: un tercio largo de la altura, iguales en toda la fila', () => {
+      const striped = heights.filter((y) => beeStripe(0, y) > 0.5).length / heights.length;
+      expect(striped).toBeGreaterThan(0.3);
+      expect(striped).toBeLessThan(0.45);
+      for (const y of heights) expect(beeStripe(37, y)).toBe(beeStripe(0, y));
+      // Sin saltos bruscos: de un cuarto de unidad al siguiente, como mucho media raya.
+      for (let i = 1; i < heights.length; i++) expect(Math.abs(beeStripe(0, heights[i]) - beeStripe(0, heights[i - 1]))).toBeLessThanOrEqual(0.5);
+    });
+
+    it('oscurecen lo que tiene color y no tocan los ojos, el acero ni las luces de virus', () => {
+      const y = heights.find((h) => beeStripe(0, h) === 1) as number;
+      const body = hexToRgb('#ffd84a');
+      expect(lightness(tintRgbAt(body, honey, 0, y))).toBeLessThan(lightness(tintRgb(body, honey)) - 0.2);
+      for (const hex of ['#ffffff', '#000000', '#808080', '#39ff88']) expect(tintRgbAt(hexToRgb(hex), honey, 0, y)).toEqual(hexToRgb(hex));
     });
   });
 
