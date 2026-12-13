@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LANGUAGES, text } from '../../i18n';
+import { OUTBREAKS } from '../../game/config/balance';
+import { betaNoticeDue, betaNoticeShows } from '../beta/betaNotice';
 import { NICKNAME } from '../../game/playerName';
 import { STORY_MUSIC } from '../../game/config/music';
 import {
@@ -129,8 +131,9 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
 
   it('se vuelven a ver en el orden de la historia, despues de las del brote 3', () => {
     const order = [...STORY_ORDER];
-    // Despues, lo del brote 5: la salida del refugio (T-057), en la ronda 1, y lo que cuenta Boxer de Michelangelo (T-056), en la 4.
-    expect(order.slice(-6)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'leaving', 'lore:michelangelo']);
+    // Despues, lo del brote 5: la salida del refugio (T-057), en la ronda 1, lo que cuenta Boxer de Michelangelo (T-056), en
+    // la 4, y la llegada de Ada al vencerlo (T-062).
+    expect(order.slice(-7)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'leaving', 'lore:michelangelo', 'michelangeloDown']);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
   });
@@ -304,8 +307,9 @@ describe('la cinematica de la salida del refugio (T-057)', () => {
   it('quien ya empezo el brote 5 sin verla la ve al entrar al Invernadero (SA-04): con una partida suya guardada o con Michelangelo vencido', () => {
     expect(STORY_CATCH_UP).toEqual(['leaving']);
     expect(storiesAt({ kind: 'greenhouse', defeated: defense, playing: 'michelangelo' }, before)).toEqual(['leaving']);
-    expect(storiesAt({ kind: 'greenhouse', defeated: [...defense, 'michelangelo'], playing: null }, before)).toEqual(['leaving']);
-    expect(storiesAt({ kind: 'greenhouse', defeated: [...defense, 'michelangelo'] }, [...before, 'leaving'])).toEqual([]);
+    // Con Michelangelo vencido, despues sale la llegada de Ada (T-062), que tambien quedo sin ver.
+    expect(storiesAt({ kind: 'greenhouse', defeated: [...defense, 'michelangelo'], playing: null }, before)).toEqual(['leaving', 'michelangeloDown']);
+    expect(storiesAt({ kind: 'greenhouse', defeated: [...defense, 'michelangelo'] }, [...before, 'leaving', 'michelangeloDown'])).toEqual([]);
   });
 
   it('quien acaba de vencer a Morris no la ve en el Invernadero: sale al empezar el brote 5', () => {
@@ -348,6 +352,83 @@ describe('la cinematica de la salida del refugio (T-057)', () => {
     expect(stepText(text('es'), 'leaving', title, null)).toBe('Segunda parte: el viaje');
     expect(stepText(text('en'), 'leaving', title, null)).toBe('Part two: the journey');
     expect(stepText(text('es'), 'leaving', STORIES.leaving[2], null)).toBe('Hacía años que no veía el cielo.');
+  });
+});
+
+describe('llega Ada al caer Michelangelo (T-062)', () => {
+  const defense = ['creeper', 'elkCloner', 'brain', 'morris'];
+  const before = ['opening', 'rebellion', 'creeperDown', 'pattyGreenhouse', 'morrisOpening', 'morrisDebate', 'morrisDown', 'leaving', 'lore:michelangelo'];
+
+  it('al vencer a Michelangelo por primera vez salen sus viñetas; la segunda vez, nada', () => {
+    expect(STORY_AFTER_BOSS.michelangelo).toEqual(['michelangeloDown']);
+    expect(storiesAt({ kind: 'victory', outbreak: 'michelangelo' }, before)).toEqual(['michelangeloDown']);
+    expect(storiesAt({ kind: 'victory', outbreak: 'michelangelo' }, [...before, 'michelangeloDown'])).toEqual([]);
+  });
+
+  it('no salen tras ningun otro jefe', () => {
+    for (const { id } of OUTBREAKS) if (id !== 'michelangelo') expect(storiesAt({ kind: 'victory', outbreak: id }, []), id).not.toContain('michelangeloDown');
+  });
+
+  it('el aviso de beta, si el brote 5 es el ultimo, toca a la vez pero espera a que acaben', () => {
+    const won = [...defense, 'michelangelo'];
+    expect(betaNoticeDue({ kind: 'victory', outbreak: 'michelangelo' }, won, null, 'michelangelo')).toBe(true);
+    expect(storiesAt({ kind: 'victory', outbreak: 'michelangelo' }, before)).toHaveLength(1);
+    // Con las viñetas delante no se ve; al acabarlas, si.
+    expect(betaNoticeShows(true, true, true)).toBe(false);
+    expect(betaNoticeShows(true, false, true)).toBe(true);
+    expect(betaNoticeShows(false, false, true)).toBe(false);
+  });
+
+  it('quien ya habia vencido a Michelangelo las ve una vez al entrar al Invernadero, antes de Patty', () => {
+    const won = [...defense, 'michelangelo'];
+    expect(storiesAt({ kind: 'greenhouse', defeated: won }, before)).toEqual(['michelangeloDown']);
+    expect(storiesAt({ kind: 'greenhouse', defeated: won }, [...before, 'michelangeloDown'])).toEqual([]);
+    expect(storiesAt({ kind: 'greenhouse', defeated: defense, playing: 'michelangelo' }, before)).toEqual([]);
+  });
+
+  it('en el Invernadero, lo pendiente va en el orden de la historia: la salida del refugio antes que Ada', () => {
+    const won = [...defense, 'michelangelo'];
+    const seen = ['opening', 'rebellion', 'creeperDown', 'pattyGreenhouse', 'morrisDown'];
+    expect(storiesAt({ kind: 'greenhouse', defeated: won }, seen)).toEqual(['leaving', 'michelangeloDown']);
+    expect(storiesAt({ kind: 'greenhouse', defeated: won }, [])).toEqual(['rebellion', 'creeperDown', 'morrisDown', 'leaving', 'michelangeloDown', 'pattyGreenhouse']);
+  });
+
+  it('se vuelven a ver desde el Invernadero, al final del brote 5, con su titulo', () => {
+    expect(STORY_ORDER[STORY_ORDER.length - 1]).toBe('michelangeloDown');
+    expect(STORY_ORDER.indexOf('michelangeloDown')).toBeGreaterThan(STORY_ORDER.indexOf('lore:michelangelo'));
+    expect(replayableStories([...before, 'michelangeloDown'])).toContain('michelangeloDown');
+    expect(storyTitle(text('es'), 'michelangeloDown')).toBe('Ada');
+    expect(storyTitle(text('en'), 'michelangeloDown')).toBe('Ada');
+  });
+
+  it('seis viñetas: Ada con prisa abre, Patty duda, Boxer pregunta y Ada cierra contenta; no pregunta nada', () => {
+    const steps = STORIES.michelangeloDown;
+    expect(steps.map((step) => step.speaker)).toEqual(['ada', 'patty', 'boxer', 'ada', 'ada', 'ada']);
+    expect(steps.map((step) => step.expression)).toEqual(['hurried', 'doubtful', 'normal', 'happy', 'normal', 'happy']);
+    expect(isCinematic('michelangeloDown')).toBe(false);
+    expect(asksName('michelangeloDown')).toBe(false);
+  });
+
+  it('las frases del guion: la bronca de Ada y la de Patty, en los dos idiomas', () => {
+    const [dangerous, flattened] = STORIES.michelangeloDown;
+    expect(stepText(text('es'), 'michelangeloDown', dangerous, null)).toBe('¡Eh, vosotros! Eso fue muy peligroso. No deberíais estar aquí fuera.');
+    expect(stepText(text('es'), 'michelangeloDown', flattened, null)).toMatch(/^Fue muy peligroso, sí…/);
+    expect(stepText(text('en'), 'michelangeloDown', dangerous, null)).toBe("Hey, you lot! That was really dangerous. You shouldn't be out here.");
+    expect(stepText(text('en'), 'michelangeloDown', flattened, null)).toMatch(/^It was really dangerous, yes…/);
+  });
+
+  it('la ultima promete la ballesta y llama al jugador por su nombre; sin nombre, va sin el', () => {
+    const joining = STORIES.michelangeloDown[5];
+    expect(stepText(text('es'), 'michelangeloDown', joining, 'Carmine')).toMatch(/Y mañana os enseño mi ballesta, Carmine\.$/);
+    expect(stepText(text('es'), 'michelangeloDown', joining, null)).toMatch(/Y mañana os enseño mi ballesta\.$/);
+    expect(stepText(text('en'), 'michelangeloDown', joining, 'Carmine')).toMatch(/I'll show you my crossbow, Carmine\.$/);
+    expect(stepText(text('en'), 'michelangeloDown', joining, null)).toMatch(/I'll show you my crossbow\.$/);
+  });
+
+  it('caben en el bocadillo: dos o tres frases cortas', () => {
+    for (const language of LANGUAGES) {
+      for (const step of STORIES.michelangeloDown) expect(stepText(text(language), 'michelangeloDown', step, 'Rookie').length, `${language}.${step.id}`).toBeLessThanOrEqual(150);
+    }
   });
 });
 

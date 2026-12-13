@@ -1,10 +1,10 @@
 /**
- * Que es un personaje dibujado (T-031): la forma comun de las propuestas de Boxer y Patty, para que la galeria, el juego
+ * Que es un personaje dibujado (T-031): la forma comun de las propuestas de Boxer, Patty y Ada, para que la galeria, el juego
  * y los tests las traten igual. Sin Phaser: un pintor de Canvas 2D que recibe el contexto y la pose.
  */
 
-/** Quien habla en las viñetas. El jugador no tiene cara (H-12). */
-export type CharacterId = 'boxer' | 'patty';
+/** Quien habla en las viñetas. El jugador no tiene cara (H-12). Ada, la inventora, desde T-062. */
+export type CharacterId = 'boxer' | 'patty' | 'ada';
 
 /** Expresiones de cada personaje (Y-04). Dudoso, desde T-043 (HG-05): la duda leve de Patty en el giro. */
 export type Expression = 'normal' | 'hurried' | 'happy' | 'doubtful';

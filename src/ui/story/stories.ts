@@ -14,7 +14,16 @@ import type { Dictionary } from '../../i18n';
 import { bossName } from '../outbreakName';
 
 /** Las secuencias del guion, cada una con sus viñetas en `STORIES`. */
-export type ScriptedStoryId = 'opening' | 'rebellion' | 'creeperDown' | 'pattyGreenhouse' | 'morrisOpening' | 'morrisDebate' | 'morrisDown' | 'leaving';
+export type ScriptedStoryId =
+  | 'opening'
+  | 'rebellion'
+  | 'creeperDown'
+  | 'pattyGreenhouse'
+  | 'morrisOpening'
+  | 'morrisDebate'
+  | 'morrisDown'
+  | 'leaving'
+  | 'michelangeloDown';
 
 /**
  * Lo que cuenta Boxer del virus de verdad antes de cada jefe (T-032, VT-04): una secuencia por brote, `lore:<brote>`, con
@@ -112,6 +121,18 @@ export const STORIES = {
     { id: 'road', speaker: 'boxer', expression: 'normal' },
     { id: 'title', caption: true },
   ],
+  /**
+   * Al caer Michelangelo por primera vez (T-062): llega Ada, la inventora. Les echa la bronca, Patty le da la razon, se
+   * presenta y se une al viaje prometiendo su ballesta, que llega con el brote 6 (T-064).
+   */
+  michelangeloDown: [
+    { id: 'dangerous', speaker: 'ada', expression: 'hurried' },
+    { id: 'flattened', speaker: 'patty', expression: 'doubtful' },
+    { id: 'whoAreYou', speaker: 'boxer', expression: 'normal' },
+    { id: 'workshop', speaker: 'ada', expression: 'happy' },
+    { id: 'contraptions', speaker: 'ada', expression: 'normal' },
+    { id: 'joining', speaker: 'ada', expression: 'happy' },
+  ],
 } as const satisfies Record<ScriptedStoryId, readonly StoryStep[]>;
 
 /** La viñeta de cada `lore:<brote>`: Boxer, con prisa, en una linea (VT-04). */
@@ -134,11 +155,12 @@ export function storyScript(id: StoryId): readonly StoryStep[] {
 
 /**
  * Las secuencias que salen al vencer por primera vez al jefe de cada brote, en orden. Tras Creeper, la cinematica de la
- * rebelion y luego las viñetas del nombre y del Invernadero (T-049).
+ * rebelion y luego las viñetas del nombre y del Invernadero (T-049); tras Michelangelo, la llegada de Ada (T-062).
  */
 export const STORY_AFTER_BOSS: Readonly<Partial<Record<OutbreakId, readonly StoryId[]>>> = {
   creeper: ['rebellion', 'creeperDown'],
   morris: ['morrisDown'],
+  michelangelo: ['michelangeloDown'],
 };
 
 /**
@@ -216,8 +238,9 @@ export type StoryMoment =
  * - al vencer a un jefe, lo que sale tras el (la cinematica de la rebelion y lo que cuenta Boxer tras Creeper, T-049; el
  *   final del giro con Morris, T-043);
  * - en el Invernadero, lo de despues de un jefe que quedo sin ver (quien vencio a Creeper sin verlo, Y-06; quien vio las
- *   viñetas de Creeper antes de T-049 ve una vez la cinematica, MC-11), lo que abre un brote ya empezado sin verlo
- *   (`STORY_CATCH_UP`: la salida del refugio, T-057, SA-04) y despues Patty.
+ *   viñetas de Creeper antes de T-049 ve una vez la cinematica, MC-11; quien vencio a Michelangelo antes de T-062, la
+ *   llegada de Ada) y lo que abre un brote ya empezado sin verlo (`STORY_CATCH_UP`: la salida del refugio, T-057, SA-04),
+ *   todo en el orden de la historia, y despues Patty.
  */
 export function storiesAt(moment: StoryMoment, seen: readonly string[]): StoryId[] {
   const due: StoryId[] = [];
@@ -232,12 +255,14 @@ export function storiesAt(moment: StoryMoment, seen: readonly string[]): StoryId
   } else if (moment.kind === 'victory') {
     due.push(...(STORY_AFTER_BOSS[moment.outbreak] ?? []));
   } else if (isGreenhouseOpen(moment.defeated)) {
-    for (const [outbreak, stories] of Object.entries(STORY_AFTER_BOSS)) if (stories && moment.defeated.includes(outbreak)) due.push(...stories);
+    const pending: StoryId[] = [];
+    for (const [outbreak, stories] of Object.entries(STORY_AFTER_BOSS)) if (stories && moment.defeated.includes(outbreak)) pending.push(...stories);
     for (const id of STORY_CATCH_UP) {
       const outbreak = roundStoryOutbreak(id);
-      if (outbreak && (moment.defeated.includes(outbreak) || moment.playing === outbreak)) due.push(id);
+      if (outbreak && (moment.defeated.includes(outbreak) || moment.playing === outbreak)) pending.push(id);
     }
-    due.push('pattyGreenhouse');
+    // La salida del refugio va antes que la llegada de Ada, aunque una salga al empezar un brote y la otra al acabarlo.
+    due.push(...pending.sort((a, b) => STORY_ORDER.indexOf(a) - STORY_ORDER.indexOf(b)), 'pattyGreenhouse');
   }
   return due.filter((id) => !seen.includes(id));
 }

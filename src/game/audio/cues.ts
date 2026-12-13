@@ -304,8 +304,8 @@ export function shopCue(action: ShopAction): SfxCue {
   return centered(isPowerMilestone(action.level) ? 'unlock' : 'powerUpgrade');
 }
 
-/** Voz de cada personaje en las viñetas (T-031). */
-const VOICE_OF: Record<CharacterId, SfxId> = { boxer: 'voiceBoxer', patty: 'voicePatty' };
+/** Voz de cada personaje en las viñetas (T-031; la de Ada, T-062). */
+const VOICE_OF: Record<CharacterId, SfxId> = { boxer: 'voiceBoxer', patty: 'voicePatty', ada: 'voiceAda' };
 
 /** Cada cuantas letras suena la voz mientras sale el texto de una viñeta. */
 export const VOICE_EVERY = 3;

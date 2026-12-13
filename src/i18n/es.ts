@@ -469,12 +469,14 @@ export const es = {
     title: '¡YA LO TIENES!',
     go: '¡A jugar!',
     /**
-     * Lo que dice quien presenta lo nuevo (T-032): Boxer en el brote 1 (VT-02) y Patty desde el brote 2, con lo que ella
-     * crea (VT-03). Rotan por orden: el primer aviso de cada uno dice la primera.
+     * Lo que dice quien presenta lo nuevo (T-032): Boxer en el brote 1 (VT-02), Patty desde el brote 2, con lo que ella
+     * crea (VT-03), y Ada con los artilugios que monta en su taller (T-062, IN-04). Rotan por orden: el primer aviso de
+     * cada uno dice la primera.
      */
     presenters: {
       boxer: ['Toma, esto te va a hacer falta.', 'Otra cosa para tu caja de herramientas.', '¡Esto no les va a gustar nada!'],
       patty: ['¡He creado algo nuevo!', '¡He creado algo nuevo! Recién brotado.', '¡He creado algo nuevo! Trátalo con cariño.'],
+      ada: ['¡Recién salido del taller!', 'Ni un chip: madera, cuerda y muelles.', '¡Lo he montado yo! Trátalo bien.'],
     },
     /**
      * Frase propia de quien presenta una cosa que no es nueva del todo, en vez de la que toca de `presenters` (T-037): el
@@ -610,7 +612,7 @@ export const es = {
    */
   story: {
     label: 'Historia',
-    names: { boxer: 'Boxer', patty: 'Patty' },
+    names: { boxer: 'Boxer', patty: 'Patty', ada: 'Ada' },
     skip: 'Saltar',
     next: 'Seguir',
     /** Pista bajo el bocadillo cuando el texto ya salio entero. */
@@ -650,6 +652,8 @@ export const es = {
       morrisDown: 'Un largo viaje',
       // T-057: la cinematica que abre el segundo acto, al empezar el brote 5.
       leaving: 'Saliendo del refugio',
+      // T-062: al caer Michelangelo llega Ada, la inventora.
+      michelangeloDown: 'Ada',
     },
     /** Titulo de lo que cuenta Boxer de cada jefe (T-032), para volver a verlo. */
     loreTitle: (boss: string) => `El ${boss} de verdad`,
@@ -735,6 +739,19 @@ export const es = {
         sky: 'Hacía años que no veía el cielo.',
         road: 'Primera parada. Y alguien nos está esperando.',
         title: 'Segunda parte: el viaje',
+      },
+      /**
+       * Al caer Michelangelo por primera vez (T-062): llega Ada y les echa la bronca, Patty le da la razón y Ada se une al
+       * viaje. `joining` recibe el nombre del jugador o null. La ballesta solo se promete: llega con el brote 6 (T-064).
+       */
+      michelangeloDown: {
+        dangerous: '¡Eh, vosotros! Eso fue muy peligroso. No deberíais estar aquí fuera.',
+        flattened: 'Fue muy peligroso, sí… Esa estatua casi nos aplasta el jardín entero.',
+        whoAreYou: '¿Y tú quién eres?',
+        workshop: 'Ada. Llevo mucho tiempo peleando contra virus y gusanos desde mi taller.',
+        contraptions: 'Lo mío no son las plantas: son artilugios. Ni un chip, así ella no los puede tocar.',
+        joining: (name: string | null) =>
+          `Si vais hacia la torre, voy con vosotros. Alguien tiene que cuidaros. Y mañana os enseño mi ballesta${name ? `, ${name}` : ''}.`,
       },
     },
     /**

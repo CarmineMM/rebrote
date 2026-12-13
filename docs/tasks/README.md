@@ -5,7 +5,6 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
-| T-062 | [Historia] Llega Ada, la inventora: personaje nuevo y viñetas al caer Michelangelo | Pendiente | M | Ninguna | Ninguna (IN-01 a IN-06 cerradas); el dibujo se elige en la galería |
 | T-063 | [Brotes] Brote 6 en preparación y tropas de Melissa | Pendiente | S | Ninguna | Ninguna (B6-01 a B6-06 cerradas: 8 rondas y 1200 monedas) |
 | T-064 | [Artilugios] La ballesta: el primer artilugio, con un virote que atraviesa | Pendiente | L | T-062, T-063 | Ninguna (BA-01 a BA-10 cerradas); el dibujo se elige en la galería |
 | T-065 | [Jefe] Melissa, la Mensajera: escudo, vuelos al azar y envío masivo con corneta | Pendiente | L | T-063, T-064 | Ninguna (ML-01 a ML-16 cerradas); el dibujo y la corneta se eligen en sus galerías |

@@ -1,6 +1,6 @@
 # [Historia] Llega Ada, la inventora: personaje nuevo y viñetas al caer Michelangelo
 
-- **Estado:** Pendiente
+- **Estado:** Completada (13 dic 2026, 0.19.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** ninguna
@@ -40,7 +40,7 @@ Cerradas por Carmine el 13 dic 2026: Ada, y todo lo demás con la recomendación
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | IN-01 | ¿Cómo se llama? | **Cerrada (13 dic 2026):** Ada, por Ada Lovelace, que programó la máquina analítica, un ordenador de engranajes sin chips. Se descartaron Hedy y Grace | Cerrada | **Carmine (13 dic 2026)** |
-| IN-02 | ¿Qué aspecto tiene? | **Cerrada (13 dic 2026) en el método:** tres propuestas en `/proposals/personajes.html` (a, gafas de soldador en la frente, peto con parches, cinturón de herramientas y dos moños con lápices clavados; b, chaqueta de taller arremangada, guantes de cuero y una llave inglesa al hombro; c, sudadera grande, gorro de lana con gafas de aumento y cuerda y poleas colgando), ninguna con nada electrónico ni copiada de otro personaje. Carmine elige al verlas | Cerrada | **Carmine (13 dic 2026)** |
+| IN-02 | ¿Qué aspecto tiene? | **Cerrada (13 dic 2026) en el método:** tres propuestas en `/proposals/personajes.html` (a, gafas de soldador en la frente, peto con parches, cinturón de herramientas y dos moños con lápices clavados; b, chaqueta de taller arremangada, guantes de cuero y una llave inglesa al hombro; c, sudadera grande, gorro de lana con gafas de aumento y cuerda y poleas colgando), ninguna con nada electrónico ni copiada de otro personaje. Carmine elige al verlas. **Elegida (13 dic 2026): la a)** | Cerrada | **Carmine (13 dic 2026)** |
 | IN-03 | ¿Viaja con ellos desde aquí? | **Cerrada (13 dic 2026):** sí; comenta en los brotes del viaje y presenta los artilugios | Cerrada | **Carmine (13 dic 2026)** |
 | IN-04 | ¿Quién presenta los artilugios? | **Cerrada (13 dic 2026):** Ada, nuevo `Presenter`. La regla de la historia queda "lo del brote 1, Boxer; las plantas, Patty; los artilugios, Ada" | Cerrada | **Carmine (13 dic 2026)** |
 | IN-05 | El guion | **Cerrada (13 dic 2026):** el de `09-brote-6-melissa.md` ("Guion"), seis viñetas, con la ballesta solo prometida ("mañana os enseño mi ballesta"); llega en la ronda 1 del brote 6 | Cerrada | **Carmine (13 dic 2026)** |
@@ -50,27 +50,27 @@ Cerradas por Carmine el 13 dic 2026: Ada, y todo lo demás con la recomendación
 
 ### El personaje
 
-- [ ] Tres propuestas de dibujo de Ada en `/proposals/personajes.html`, con sus cuatro caras (normal, con prisa, contenta y dudosa), parpadeo y boca al hablar, como las de Boxer y Patty (IN-02).
-- [ ] La elegida está en `CAST` y en `CAST_CHOSEN`; hasta que Carmine elija, la a), marcada como provisional en la galería.
-- [ ] `ada` en `CharacterId` y en `Presenter`. Sale en el catálogo (`/catalog/personajes.html`) con su papel y lo que presenta.
-- [ ] Su voz, `voiceAda`, suena una de cada tres letras como las otras, con dos o tres alternativas en `scripts/audio/manifest.ts` para elegir de oído en `/tests/sonidos.html` (regla 10).
+- [x] Tres propuestas de dibujo de Ada en `/proposals/personajes.html`, con sus cuatro caras (normal, con prisa, contenta y dudosa), parpadeo y boca al hablar, como las de Boxer y Patty (IN-02).
+- [x] La elegida está en `CAST` y en `CAST_CHOSEN`: la a), el peto, elegida por Carmine el 13 dic 2026.
+- [x] `ada` en `CharacterId` y en `Presenter`. Sale en el catálogo (`/catalog/personajes.html`) con su papel y lo que presenta.
+- [x] Su voz, `voiceAda`, suena una de cada tres letras como las otras, con dos o tres alternativas en `scripts/audio/manifest.ts` para elegir de oído en `/tests/sonidos.html` (regla 10). Carmine se queda con la elegida, el pluc agudo.
 
 ### Las viñetas
 
-- [ ] Al vencer a Michelangelo por primera vez salen las viñetas de Ada (IN-05), antes del aviso de beta si el brote 5 sigue siendo el último.
-- [ ] Ada habla con su retrato, su nombre en la placa y su voz; Patty dice que fue muy peligroso.
-- [ ] La frase que usa el nombre del jugador lo dice; sin nombre, la frase va sin él.
-- [ ] Quien ya venció a Michelangelo las ve una vez al entrar al Invernadero, como pasó con las de Morris.
-- [ ] Se vuelven a ver desde "Historia", en su sitio del orden de la historia, con su título.
+- [x] Al vencer a Michelangelo por primera vez salen las viñetas de Ada (IN-05), antes del aviso de beta si el brote 5 sigue siendo el último.
+- [x] Ada habla con su retrato, su nombre en la placa y su voz; Patty dice que fue muy peligroso.
+- [x] La frase que usa el nombre del jugador lo dice; sin nombre, la frase va sin él.
+- [x] Quien ya venció a Michelangelo las ve una vez al entrar al Invernadero, como pasó con las de Morris.
+- [x] Se vuelven a ver desde "Historia", en su sitio del orden de la historia, con su título.
 
 ### Calidad
 
-- [ ] Textos en español e inglés (regla 6; `docs/guias/idiomas.md`), con el registro de España ("vosotros").
-- [ ] Tests: las viñetas salen tras Michelangelo y no tras los demás jefes; el aviso de beta sale después de ellas; `CAST` y `PEOPLE` tienen a Ada.
-- [ ] `04-historia.md` (personaje, guion y la regla de quién da qué) y `09-brote-6-melissa.md` al día.
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12: un personaje nuevo es versión menor) y línea nueva en `CHANGELOG.md`.
+- [x] Textos en español e inglés (regla 6; `docs/guias/idiomas.md`), con el registro de España ("vosotros").
+- [x] Tests: las viñetas salen tras Michelangelo y no tras los demás jefes; el aviso de beta sale después de ellas; `CAST` y `PEOPLE` tienen a Ada.
+- [x] `04-historia.md` (personaje, guion y la regla de quién da qué) y `09-brote-6-melissa.md` al día.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12: un personaje nuevo es versión menor) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 

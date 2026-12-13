@@ -47,10 +47,11 @@ Propuesta: es la cara de la tienda (T-022) y de las mejoras (T-023).
 ### Ada, la inventora (decidido el 13 dic 2026, T-062)
 - **Decidido:** una adolescente genio que aparece al vencer a Michelangelo. Les dice que eso fue muy peligroso y que no deberían estar ahí fuera, cuenta que lleva tiempo peleando contra virus y gusanos y se hace amiga de ellos. Presenta la ballesta, que no es una planta sino un artilugio (T-064). Patty también dice que fue muy peligroso.
 - **Decidido (IN-01):** se llama Ada, por Ada Lovelace, que programó la máquina analítica de Babbage, un ordenador de engranajes sin un solo chip.
-- Unos 15 años; lista, directa, un poco mandona y con humor; la primera que regaña a Boxer. Nada electrónico encima: gafas de soldador, ropa de taller, herramientas de mano, madera, latón y muelles. Su dibujo se elige entre tres propuestas en la galería (IN-02).
+- Unos 15 años; lista, directa, un poco mandona y con humor; la primera que regaña a Boxer. Nada electrónico encima: gafas de soldador, ropa de taller, herramientas de mano, madera, latón y muelles. Su dibujo, de las tres propuestas de la galería, es la a): peto vaquero con parches, moños con lápices, gafas de soldador y un engranaje en la mano (IN-02, elegida por Carmine el 13 dic 2026).
 - **Por qué artilugios:** la IA controla todo lo que lleva un chip; lo vivo no lo lleva, y una ballesta de madera, cuerda y muelles tampoco. Ada llegó a la misma idea que Patty por otro camino.
 - **Decidido (IN-03):** viaja con ellos desde el brote 6 y comenta en el viaje.
-- Su guion de entrada, aceptado por Carmine el 13 dic 2026, está en `09-brote-6-melissa.md` ("Guion"); al hacerse T-062 pasa aquí.
+- **Hecho en T-062 (13 dic 2026, 0.19.0):** su guion de entrada ("Llega Ada", más abajo); su dibujo en `CAST` (`ada.ts`, con las piezas comunes en `adaKit.ts`), la a), el peto, elegida por Carmine; su color, azul de taller; su voz, `voiceAda` (el pluc agudo, elegido de oído por Carmine); `ada` en `Presenter` para los artilugios (IN-04), aunque aún no presenta ninguno; y su ficha en el catálogo de personajes.
+- Sus frases al presentar un artilugio (`unlock.presenters.ada`): "¡Recién salido del taller!", "Ni un chip: madera, cuerda y muelles." y "¡Lo he montado yo! Trátalo bien.".
 - No se toma como modelo ningún personaje de otra obra. Es menor: tono de dibujos animados, nunca en peligro real en pantalla.
 
 ### La IA, el jefe final (aspecto decidido el 25 nov 2026; nombre por decidir, H-03)
@@ -236,11 +237,27 @@ Con las recomendaciones de SA-01 a SA-04 aceptadas por Carmine: los planos del b
 Notas:
 - La puerta del plano 2 es la contraria de la del plano 2.2 de la rebelión: aquella se cerraba y dejaba fuera el brillo verde; esta se abre y deja entrar la mañana.
 - H-17 sigue abierta: el Invernadero sigue siendo el refugio de noche, y el juego vuelve a él entre brotes.
-
-### Llega Ada (T-062, guion aceptado el 13 dic 2026)
-
-Al vencer a Michelangelo por primera vez, viñetas: Ada les echa la bronca ("Eso fue muy peligroso. No deberíais estar aquí fuera"), Patty le da la razón ("Fue muy peligroso, sí…"), Ada cuenta quién es y qué hace, y se une al viaje prometiendo enseñarles su ballesta. La ballesta llega en la ronda 1 del brote 6, con su aviso presentado por Ada. Guion completo y notas en `09-brote-6-melissa.md`.
 - En inglés, las escenas son "Before dawn" y "Outside"; el título, "Leaving the refuge"; el rótulo, "Part two: the journey".
+
+### Llega Ada (T-062, hecho el 13 dic 2026)
+
+Guion aceptado por Carmine el 13 dic 2026 (IN-05). Viñetas al vencer a Michelangelo por primera vez (`STORY_AFTER_BOSS.michelangelo`, `michelangeloDown` en `src/ui/story/stories.ts`), antes del aviso de beta mientras el brote 5 sea el último (IN-06). Las frases de Ada y la de Patty salen de lo que pidió Carmine; el "oigan" de su idea pasa a "vosotros", porque el juego está escrito en español de España.
+
+| # | Quién (cara) | Frase |
+|---|---|---|
+| 1 | Ada (con prisa) | "¡Eh, vosotros! Eso fue muy peligroso. No deberíais estar aquí fuera." |
+| 2 | Patty (dudosa) | "Fue muy peligroso, sí… Esa estatua casi nos aplasta el jardín entero." |
+| 3 | Boxer (normal) | "¿Y tú quién eres?" |
+| 4 | Ada (contenta) | "Ada. Llevo mucho tiempo peleando contra virus y gusanos desde mi taller." |
+| 5 | Ada (normal) | "Lo mío no son las plantas: son artilugios. Ni un chip, así ella no los puede tocar." |
+| 6 | Ada (contenta) | "Si vais hacia la torre, voy con vosotros. Alguien tiene que cuidaros. Y mañana os enseño mi ballesta, [nombre]." |
+
+Notas:
+- **La ballesta no se entrega aquí,** solo se promete: llega en la ronda 1 del brote 6 (T-064), con su aviso de desbloqueo presentado por Ada y el tour de Boxer. Así, mientras el brote 6 no esté abierto, nadie busca una ballesta que no tiene: el aviso de beta sale justo después (`betaNoticeShows`, en `src/ui/beta/betaNotice.ts`).
+- Sin nombre del jugador, la frase 6 va sin él, como las demás.
+- Quien ya venció a Michelangelo antes de T-062 las ve una vez al entrar al Invernadero, detrás de las que tenga pendientes (la salida del refugio va antes) y antes del aviso de beta (`STORY_CATCH_UP`).
+- Se vuelven a ver desde "Historia", las últimas del brote 5. Título: "Ada" (también en inglés).
+- En inglés: 1 "Hey, you lot! That was really dangerous. You shouldn't be out here."; 2 "It was really dangerous, yes… That statue nearly flattened the whole garden."; 3 "And who are you?"; 4 "Ada. I've been fighting viruses and worms from my workshop for a long time."; 5 "Plants aren't my thing: I build contraptions. Not a single chip, so she can't touch them."; 6 "If you're heading for the tower, I'm coming with you. Someone has to look after you. And tomorrow I'll show you my crossbow, [name]." "Artilugio" es *contraption*, porque *gadget* ya es "invento" (`docs/guias/idiomas.md`).
 
 ## Final (anotado, muy a futuro)
 

@@ -75,7 +75,7 @@ import { StoryOverlay } from './ui/story/StoryOverlay';
 import { useRemark } from './ui/story/useRemark';
 import { useStory } from './ui/story/useStory';
 import { BetaNotice } from './ui/beta/BetaNotice';
-import { useBetaNotice } from './ui/beta/useBetaNotice';
+import { betaNoticeShows, useBetaNotice } from './ui/beta/useBetaNotice';
 
 /** Cartas de la bandeja, en orden. Solo se ven las que la ronda ya desbloqueo (T-007). */
 const CARDS: readonly CardId[] = ['shooter', 'fire', 'ice', 'shield'];
@@ -227,7 +227,7 @@ export function App() {
     greenhouse: screen === 'title' && inGreenhouse,
     defeated: progress.defeated,
   });
-  const betaOn = beta.open && !storyOn && ready;
+  const betaOn = betaNoticeShows(beta.open, storyOn, ready);
   const closeBeta = beta.close;
   /** Cierra el aviso. En el Invernadero el foco vuelve a su panel (en la victoria lo coge su tarjeta). */
   const dismissBeta = useCallback(() => {

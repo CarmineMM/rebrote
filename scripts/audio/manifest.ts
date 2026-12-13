@@ -537,6 +537,11 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: ui('pluck_001', { rate: 1.22, fadeOutMs: 30 }),
     alternatives: [sfxr('voiceHigh'), ui('pluck_002', { rate: 1.3, lengthMs: 110, fadeOutMs: 50 })],
   },
+  voiceAda: {
+    about: 'Ada habla en una viñeta (T-062): un pluc mas agudo y seco que el de Patty, de adolescente con prisa. Elegido de oido por Carmine (13 dic 2026)',
+    pick: ui('pluck_002', { rate: 1.45, lengthMs: 100, fadeOutMs: 40 }),
+    alternatives: [sfxr('voiceTeen'), ui('drop_002', { rate: 1.35, lengthMs: 100, fadeOutMs: 40 }), ui('tick_002', { lowpassHz: 6000 })],
+  },
   keystroke: {
     about: 'Una tecla mientras sale la frase de un tour (tres variantes): la pulsación de un interruptor, sin la suelta',
     // Cada interruptor de Kenney trae la pulsación (0-40 ms) y la suelta (a los 100 ms): con la pulsación sola suena a
