@@ -15,7 +15,7 @@ import { createRoot } from 'react-dom/client';
 import { viewFor } from '../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
 import type { CannonCount, ElementType } from '../game/core/plants';
-import { SHOOTER_DESIGNS } from '../game/view/shooters/catalog';
+import { REDESIGN_SHOOTERS } from '../game/view/shooters/catalog';
 import { FLAIRS, type FlairId } from './levelFlair';
 import {
   BoardLabScene,
@@ -83,7 +83,7 @@ function ShooterLab() {
   const [look, setLook] = useState<ShowcaseLook>('normal');
   const [level, setLevel] = useState(1);
   const [names, setNames] = useState(false);
-  const [order, setOrder] = useState(() => shuffled(SHOOTER_DESIGNS.length));
+  const [order, setOrder] = useState(() => shuffled(REDESIGN_SHOOTERS.length));
 
   // El juego se crea con su nivel grafico; cambiarlo lo vuelve a crear, como en el juego.
   useEffect(() => {
@@ -206,7 +206,7 @@ function ShooterLab() {
             <>
               <select value={cast} onChange={(event) => pickCast(event.target.value)}>
                 <option value="mix">Todas (un carril cada una)</option>
-                {SHOOTER_DESIGNS.map((design) => (
+                {REDESIGN_SHOOTERS.map((design) => (
                   <option key={design.id} value={design.id}>
                     {DESIGN_NAMES[design.id]}
                   </option>
@@ -241,7 +241,7 @@ function ShooterLab() {
                   start('levels', levelsData({ design: event.target.value }));
                 }}
               >
-                {SHOOTER_DESIGNS.map((design) => (
+                {REDESIGN_SHOOTERS.map((design) => (
                   <option key={design.id} value={design.id}>
                     {DESIGN_NAMES[design.id]}
                   </option>
@@ -290,7 +290,7 @@ function ShooterLab() {
               </button>
               <button
                 onClick={() => {
-                  const next = shuffled(SHOOTER_DESIGNS.length);
+                  const next = shuffled(REDESIGN_SHOOTERS.length);
                   setOrder(next);
                   start('silhouette', { names, order: next });
                 }}
@@ -324,7 +324,7 @@ function ShooterLab() {
           </>
         ) : (
           <>
-            {SHOOTER_DESIGNS.map((design) => (
+            {REDESIGN_SHOOTERS.map((design) => (
               <p key={design.id}>
                 <b>{DESIGN_NAMES[design.id]}.</b> {ABOUT[design.id]}
               </p>

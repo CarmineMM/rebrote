@@ -4,6 +4,9 @@
  *
  * Todas las medidas van en pixeles de su textura (diseno, 160 px por casilla). El juego usa una sola, la activa
  * (`SHOOTER` en `shooterShape.ts`); las demas quedan guardadas para poder cambiar de una a otra.
+ *
+ * Las formas sin cara (los injertos de T-071, IJ-02) no tienen ojo: su medallita va en la espalda, sin tapar los canones
+ * ni las marcas.
  */
 import type { Ctx } from '../canvasKit';
 
@@ -61,10 +64,10 @@ export interface ShooterDesign {
   readonly barrels: Readonly<Record<ShooterCannons, readonly Barrel[]>>;
   /** Una marca por canon, en el orden en que salen al fusionar: la ultima es la del canon nuevo. */
   marks(cannons: ShooterCannons): readonly Mark[];
-  /** Centro de la medallita de nivel: en la nuca, sin tapar el ojo, los canones ni las marcas. */
+  /** Centro de la medallita de nivel: en la nuca (o en la espalda, sin cara), sin tapar el ojo, los canones ni las marcas. */
   medal(cannons: ShooterCannons): Point;
-  /** Ojo: lo que mas se tiene que leer de la cara. */
-  eye(cannons: ShooterCannons): Ellipse;
+  /** Ojo: lo que mas se tiene que leer de la cara. Las formas sin cara (T-071) no lo tienen. */
+  eye?(cannons: ShooterCannons): Ellipse;
   /** Pinta la textura en medidas de diseno (el contexto ya va escalado a la resolucion del nivel grafico). */
   paint(ctx: Ctx, cannons: ShooterCannons, variant: ShooterVariant): void;
 }

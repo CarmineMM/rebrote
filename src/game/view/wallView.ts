@@ -27,6 +27,14 @@ export function wallScale(cellWidth: number): number {
   return ((cellWidth * WALL_LOOK.width) / WALL_SIZE.width) * artInv();
 }
 
+/** Texturas del muro: las del juego o, en la galeria de los injertos (T-071), las de una propuesta (misma `WALL_SIZE`). */
+export interface WallLook {
+  texture(wear: WallWear): string;
+}
+
+/** Las del muro del juego. */
+export const GAME_WALL: WallLook = { texture: wallTexture };
+
 interface Pulse {
   v: number;
 }
@@ -56,6 +64,7 @@ export class WallView {
     cell: Cell,
     wall: Wall,
     sprout: boolean,
+    private readonly look: WallLook = GAME_WALL,
   ) {
     const foot = { x: cell.col + 0.5, y: cell.lane + PLANT_LOOK.footY };
     this.base = perspective.toScreen(foot);
@@ -70,7 +79,7 @@ export class WallView {
       .setAlpha(sprout ? 0 : 1)
       .setDepth(depth - 0.5);
     this.body = scene.add
-      .image(0, 0, wallTexture(this.wear))
+      .image(0, 0, look.texture(this.wear))
       .setOrigin(WALL_SIZE.footX / WALL_SIZE.width, WALL_SIZE.footY / WALL_SIZE.height)
       .setScale(this.scale);
     this.figure = scene.add.container(0, 0, [this.body]);
@@ -115,7 +124,7 @@ export class WallView {
     if (wear !== this.wear) {
       const worse = wear > this.wear;
       this.wear = wear;
-      this.body.setTexture(wallTexture(wear));
+      this.body.setTexture(this.look.texture(wear));
       // Al perder una tanda de placas, salen volando con astillas y el muro se encoge un instante.
       if (worse) this.shed();
     }

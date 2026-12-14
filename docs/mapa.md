@@ -57,6 +57,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `gadgetLab.css`: Galeria de artilugios (T-064): solo en desarrollo.
 - `gadgetLab.tsx`: Galeria de artilugios (T-064): `npm run dev` y abrir `/proposals/artilugios.html`.
 - `gadgetLabStage.ts`: Lo que pinta la galeria de artilugios (T-064): las texturas de las propuestas ya pintadas, el reloj de la recarga y los dibujos de la vitrina, del tablero, de la silueta y del virote.
+- `graftLab.css`: Galeria de los injertos (T-071): solo en desarrollo.
+- `graftLab.tsx`: Galeria de los injertos (T-071): `npm run dev` y abrir `/proposals/injertos.html`.
+- `graftLabArt.ts`: Piezas comunes de la galeria de los injertos (T-071, `/proposals/injertos.html`): las filas que se comparan y sus texturas.
+- `graftLabBoard.ts`: Vistas de tablero de la galeria de los injertos (T-071, `/proposals/injertos.html`): minas y muros, el tablero y la familia.
+- `graftLabShowcase.ts`: Vitrina y prueba de silueta de la galeria de los injertos (T-071, `/proposals/injertos.html`).
 - `greenhouseBackdrops.tsx`: Decorados de las propuestas del Invernadero (`/proposals/invernadero.html`).
 - `greenhouseLab.css`: Galeria de propuestas del Invernadero: solo en desarrollo.
 - `greenhouseLab.tsx`: Galeria de propuestas del Invernadero: `npm run dev` y abrir `/proposals/invernadero.html`.
@@ -302,6 +307,12 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `reclaimed.ts`: Propuesta E de T-050 (libertad creativa, pedida por Carmine el 26 nov 2026): la placa reconquistada.
 - `roots.ts`: Propuesta C de T-050: la red de raices.
 
+## src/game/view/grafts/
+
+- `graftIds.ts`: Claves de los tres injertos (T-071, IJ-01): a) regadera, b) tuberia y c) carcasa.
+- `graftMines.ts`: Minas de los injertos (T-071, IJ-04): la de cada propuesta, dormida y en cuenta atras, de fuego y de hielo.
+- `graftWalls.ts`: Muros de los injertos (T-071, IJ-05): el de cada propuesta, entero, mordido y casi roto (los tres desgastes de `wallWear`).
+
 ## src/game/view/landscapes/
 
 - `catalog.ts`: Todos los paisajes (T-054): el jardin del refugio y las propuestas de afuera.
@@ -318,11 +329,15 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 - `bulb.ts`: Propuesta "Brote" del rediseno (T-016, X-01 a): un bulbo gordito sentado en la tierra, sin tallo, con raicillas y un brote de hojas en la punta.
 - `cactus.ts`: Propuesta "Cactus" del rediseno (T-016, X-01 b): un cactus gordito de pie, con costillas y pinchos de pelusa y un mechon lanudo en la coronilla.
-- `catalog.ts`: Todas las formas de la disparadora (T-016): la de siempre y las tres propuestas.
+- `casing.ts`: Injerto "Carcasa" (T-071, IJ-01 c): la caja vaciada de un aparato viejo, de esmalte gastado, reventada por la planta.
+- `catalog.ts`: Todas las formas de la disparadora: la de siempre, las tres del rediseno (T-016) y los tres injertos (T-071).
 - `design.ts`: Forma de una disparadora (T-016): todo lo que el juego necesita saber de su dibujo para pintarla, colocarla y animarla.
+- `graftKit.ts`: Piezas comunes de los injertos (T-071): chatarra sin chips con una planta dentro, que hace de motor.
 - `kit.ts`: Lo que comparten las propuestas del rediseno de la disparadora (T-016): colores por variante y piezas que se repiten (ojo, boca del canon, hojas de la base, brote).
 - `legacy.ts`: La disparadora de siempre (T-001 a T-015), guardada tal cual como `legacy` al empezar su rediseno (T-016): cabeza redonda sobre un tallo, canones rectos que salen de la cara, un punto dorado en el tallo por canon y hojas a los pies.
+- `pipes.ts`: Injerto "Tuberia" (T-071, IJ-01 b): codos de tubo de hierro oxidado que salen de un tubo tumbado en la tierra, abrazados por una enredadera que asoma por las juntas.
 - `pod.ts`: Propuesta "Vaina" del rediseno (T-016, X-01 c): una vaina gordita de pie sobre un tallito corto, con la punta enroscada.
+- `wateringCan.ts`: Injerto "Regadera" (T-071, IJ-01 a): una regadera vieja de zinc sentada en la tierra, con la planta dentro.
 
 ## src/i18n/
 

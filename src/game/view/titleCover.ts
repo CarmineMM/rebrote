@@ -23,7 +23,7 @@ import { text } from '../../i18n';
 import { BulletView } from './bulletView';
 import { CreeperView } from './creeperView';
 import type { Effects } from './effects';
-import { MineView } from './mineView';
+import { MineView, type MineLook } from './mineView';
 import { PlantView } from './plantView';
 import { SHOOTER, type ShooterDesign } from './shooterShape';
 import { SpitView } from './spitView';
@@ -79,7 +79,8 @@ export function engagedX(kind: EnemyKind, col: number): number {
 /** Reparto de una batalla de portada: plantas, minas y enemigos, cada uno en su sitio. */
 export interface CoverCast {
   plants: PlantSpot[];
-  mines: Array<{ cell: Cell; element: MineElement; nudge?: Nudge }>;
+  /** `look`: otras texturas para la mina (la galeria de los injertos, T-071); sin el, las del juego. */
+  mines: Array<{ cell: Cell; element: MineElement; nudge?: Nudge; look?: MineLook }>;
   enemies: EnemySpot[];
 }
 
@@ -133,6 +134,8 @@ export class TitleCover {
   private cursor = 'default';
   /** Forma de cada disparadora del reparto (por casilla). */
   private readonly designs = new Map<string, ShooterDesign>();
+  /** Texturas de cada mina del reparto (por casilla); sin entrada, las del juego. */
+  private readonly mineLooks = new Map<string, MineLook>();
   /** Lo que se corre cada pieza del centro de su casilla (por casilla); sin entrada, en el centro. */
   private readonly nudges = new Map<string, Nudge>();
 
@@ -154,7 +157,10 @@ export class TitleCover {
       plants[cell.lane][cell.col] = { ...plant, reloadMs: 250 + i * 330 };
       this.designs.set(cellKey(cell), design ?? SHOOTER);
     });
-    cast.mines.forEach(({ cell, element }) => (plants[cell.lane][cell.col] = createMine(element)));
+    cast.mines.forEach(({ cell, element, look }) => {
+      plants[cell.lane][cell.col] = createMine(element);
+      if (look) this.mineLooks.set(cellKey(cell), look);
+    });
     state = { ...state, plants };
     for (const spot of cast.enemies) {
       state = spawnEnemy(state, spot.kind, spot.lane, spot.x, undefined, spot.haste ?? 1, spot.level ?? 1);
@@ -313,7 +319,7 @@ export class TitleCover {
       const design = this.designs.get(cellKey(cell)) ?? SHOOTER;
       this.plantViews.set(cellKey(cell), new PlantView(this.scene, this.fx, at, sown.shooter, 1, sprout, design));
     } else if (sown.kind === 'mine') {
-      this.mineViews.set(cellKey(cell), new MineView(this.scene, this.fx, sown.element, at, sown, sprout));
+      this.mineViews.set(cellKey(cell), new MineView(this.scene, this.fx, sown.element, at, sown, sprout, this.mineLooks.get(cellKey(cell))));
     }
     // La portada y el Invernadero no llevan muros (T-024): su reparto no los pide.
   }
