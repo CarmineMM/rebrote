@@ -88,9 +88,12 @@ describe('desbloqueo', () => {
     }
   });
 
-  it('el brote 2 empieza con lo aprendido en el brote 1 y su ronda 1 no desbloquea nada: el tope sigue en 5 (T-035)', () => {
+  it('el brote 2 empieza con lo aprendido en el brote 1 y su ronda 1 desbloquea subir de nivel (T-067): el tope sigue en 5 (T-035)', () => {
     expect(availableCards(createMatch(0, 0, BROTE2))).toEqual(['shooter', 'fire', 'ice']);
-    expect(roundUnlocks(BROTE2, 0)).toEqual([]);
+    expect(roundUnlocks(BROTE2, 0)).toEqual([
+      { kind: 'feature', feature: 'levelUp' },
+      { kind: 'levelCap', level: 5 },
+    ]);
   });
 });
 
@@ -219,8 +222,9 @@ describe('lo desbloqueado vale hacia atras (norma ES-03, T-037)', () => {
   });
 
   it('rejugar el brote 1 con el 2 vencido trae el muro; con el 3, tambien la infusion', () => {
-    expect(carriedFeatures('creeper', ['creeper', BROTE2])).toEqual(['shield']);
-    expect(carriedFeatures('creeper', ['creeper', BROTE2, BROTE3]).sort()).toEqual(['shield', 'shieldInfuse', 'uproot']);
+    // T-067: subir de nivel tambien, que desde entonces llega en el brote 2.
+    expect(carriedFeatures('creeper', ['creeper', BROTE2]).sort()).toEqual(['levelUp', 'shield']);
+    expect(carriedFeatures('creeper', ['creeper', BROTE2, BROTE3]).sort()).toEqual(['levelUp', 'shield', 'shieldInfuse', 'uproot']);
     const replay = createMatch(2000, 0, 'creeper', true, undefined, undefined, ['shield']);
     expect(availableCards(replay)).toEqual(['shooter', 'shield']);
     expect(cardPlay(replay, 'shield', cell).blocker).toBeNull();

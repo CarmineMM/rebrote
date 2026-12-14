@@ -24,7 +24,7 @@ Un concepto nuevo por ronda.
 | Ronda | Concepto nuevo | Qué aprende el jugador |
 |---|---|---|
 | 1 | Disparadora y gusano | Sembrar y defender un carril |
-| 2 | Subir de nivel (hasta el 5) | Mejorar o sembrar otra: primera decisión con la moneda |
+| 2 | Nada nuevo (hasta T-067, subir de nivel hasta el 5, que desde entonces llega en la ronda 1 del brote 2) | Cubrir más carriles con lo que hay: sembrar otra |
 | 3 | Mina de fuego, llega el acorazado, enemigos con nivel | La mina y su conteo de 2 s |
 | 4 | Mina de hielo, llega el escupidor | Frenar para ganar tiempo y proteger las minas |
 | 5 | Infundir (carta o mina arrastrada) | El daño progresivo y el frenado en cada disparo |
@@ -66,6 +66,8 @@ Con T-047 (24 nov 2026), el brote pasa de 10 rondas a 9. `npm run sim`, 10 parti
 | 5 | 10 de 10 · 16,6 min · 45 s | 10 de 10 · 14,7 min · 45 s |
 
 La partida dura casi 2 minutos menos y no sale más difícil: la única que pierde con nivel base 1 la pierde contra Creeper, como antes, y el combate final dura casi lo mismo. Por eso no se ajusta nada (R9-03).
+
+Con T-067 (14 dic 2026), en el brote 1 ya no se sube de nivel: llega en la ronda 1 del brote 2. Con el mismo bot, nivel base 1: 9 de 10 · 16,1 min · combate final 72 s (antes 63 s); nivel base 3: 10 de 10 · 15,2 min · 56 s (antes 52 s); nivel base 5, igual que antes (ya nacían en el tope). Se gana lo mismo y solo cuesta unos segundos más tumbar a Creeper, así que no se ajusta nada. Detalle en la task T-067.
 
 ## Jefe: Creeper
 

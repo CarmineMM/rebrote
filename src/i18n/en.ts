@@ -280,7 +280,7 @@ export const en: Dictionary = {
     notices: {
       creeper: [
         'Plant shooters: each one guards its own lane',
-        'Tap a shooter to level it up (up to level 5)',
+        'More worms, closer together: leave no lane uncovered',
         'Plant fire on its own and it explodes. Here comes the armored worm, and worms now have levels!',
         'Plant ice on its own to slow down an area. Here comes the spitter!',
         'Drop fire or ice on a shooter (or drag a mine onto it) to infuse it',
@@ -290,7 +290,7 @@ export const en: Dictionary = {
         'Creeper arrives with its escort! It jumps lanes: spread out your defenses',
       ],
       elkCloner: [
-        'What you learned stays with you. Careful: Copycats leave a copy when they fall',
+        'You can now level up your shooters. Careful: Copycats leave a copy when they fall',
         'Plant the shield on an empty tile: a wall that blocks shots',
         'Minstrels are coming! Their verses cross the lane: only a shield stops them',
         'Armored worms, Minstrels and spitters together: mines for some, shields for others',
@@ -466,6 +466,7 @@ export const en: Dictionary = {
         go: 'Ready? Bring them on!',
       },
       levelUp: {
+        sow: 'First, plant a shooter',
         pick: 'Tap a shooter',
         up: 'Hit “Level up”: it gets stronger and faster',
       },

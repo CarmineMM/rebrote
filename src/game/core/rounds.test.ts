@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOARD, COSTS, CREEPER, ENEMIES, ENEMY_LEVELS, LIMITS, LIVES, OUTBREAKS, ROUND_PREP, SEEDS } from '../config/balance';
+import { BOARD, COSTS, CREEPER, ENEMIES, ENEMY_LEVELS, LIVES, OUTBREAKS, ROUND_PREP, SEEDS } from '../config/balance';
 import type { Cell } from './board';
 import { enemyMaxHp, spawnEnemy, stepCombat } from './combat';
 import { cardPlay, createMatch, createPlant, fusionBlocker, fusionTargets, levelUpOffer, playCard, type MatchState } from './match';
@@ -8,6 +8,7 @@ import {
   availableCards,
   bossFirstSeenRound,
   bossRoundIndex,
+  carriedFeatures,
   createRound,
   infusableElements,
   isBossPreparing,
@@ -190,7 +191,8 @@ describe('guion de las rondas (datos)', () => {
   });
 
   it('un concepto por ronda, en el orden de la spec (T-009)', () => {
-    const unlocks: Feature[][] = [['shooter'], ['levelUp'], ['fireMine'], ['iceMine'], ['fireInfuse', 'iceInfuse'], ['fuse'], [], [], []];
+    // T-067: subir de nivel ya no llega aqui, sino en la ronda 1 del brote 2.
+    const unlocks: Feature[][] = [['shooter'], [], ['fireMine'], ['iceMine'], ['fireInfuse', 'iceInfuse'], ['fuse'], [], [], []];
     expect(ROUNDS.map((round) => [...round.unlocks])).toEqual(unlocks);
   });
 
@@ -205,8 +207,9 @@ describe('guion de las rondas (datos)', () => {
 describe('desbloqueo', () => {
   it('lo de cada ronda se suma a lo de las anteriores', () => {
     expect([...unlockedAt(OUTBREAK_1, 0)]).toEqual(['shooter']);
-    expect([...unlockedAt(OUTBREAK_1, 2)]).toEqual(['shooter', 'levelUp', 'fireMine']);
-    expect(unlockedAt(OUTBREAK_1, ROUND_COUNT - 1).size).toBe(7);
+    expect([...unlockedAt(OUTBREAK_1, 2)]).toEqual(['shooter', 'fireMine']);
+    expect(unlockedAt(OUTBREAK_1, ROUND_COUNT - 1).size).toBe(6);
+    expect(unlockRound(OUTBREAK_1, 'levelUp')).toBeNull();
     expect(unlockRound(OUTBREAK_1, 'iceMine')).toBe(3);
     expect(unlockRound(OUTBREAK_1, 'fireInfuse')).toBe(4);
     expect(unlockRound(OUTBREAK_1, 'fuse')).toBe(5);
@@ -238,27 +241,27 @@ describe('desbloqueo', () => {
     expect(() => playCard(atRound(1), 'fire', empty)).toThrow();
   });
 
-  it('subir de nivel llega en la ronda 2', () => {
+  it('subir de nivel no llega en el brote 1, sino en la ronda 1 del brote 2 (T-067)', () => {
     const cell = { lane: 0, col: 0 };
-    expect(levelUpOffer(withPlantAt(atRound(0), cell), cell)?.blocker).toBe('locked');
-    expect(levelUpOffer(withPlantAt(atRound(1), cell), cell)?.blocker).toBeNull();
+    for (let i = 0; i < ROUND_COUNT; i++) expect(levelUpOffer(withPlantAt(atRound(i), cell), cell)?.blocker, `ronda ${i + 1}`).toBe('locked');
+    expect(unlockRound('elkCloner', 'levelUp')).toBe(0);
+    expect(levelUpOffer(withPlantAt(createMatch(1000, 0, 'elkCloner'), cell), cell)?.blocker).toBeNull();
+    // Rejugar el brote 1 con el 2 vencido lo trae desde la ronda 1 (regla 15), con el tope del brote 1.
+    expect(carriedFeatures(OUTBREAK_1, ['elkCloner'])).toContain('levelUp');
+    expect(carriedFeatures(OUTBREAK_1, [])).not.toContain('levelUp');
   });
 
-  it('el tope de nivel es 5 desde la ronda 2 hasta el final del brote 1 (T-010)', () => {
-    expect(ROUNDS.map((_, i) => levelCapAt(OUTBREAK_1, i))).toEqual([LIMITS.maxLevel, 5, 5, 5, 5, 5, 5, 5, 5]);
-    expect(levelCapRaisedAfter(OUTBREAK_1, 1, 5)).toBeNull();
+  it('el tope de nivel es 5 en todo el brote 1 (T-010), aunque alli aun no se suba (T-067)', () => {
+    expect(ROUNDS.map((_, i) => levelCapAt(OUTBREAK_1, i))).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5]);
+    expect(levelCapRaisedAfter(OUTBREAK_1, 0, 5)).toBeNull();
     expect(levelCapRaisedAfter(OUTBREAK_1, 6, 5)).toBeNull();
-    expect(levelCapRaisedAfter(OUTBREAK_1, 1, 3)).toBe(2);
   });
 
-  it('lo nuevo de cada ronda para el aviso que hay que aceptar (T-009); la ronda 1 y las de despues de fusionar no avisan (T-010)', () => {
+  it('lo nuevo de cada ronda para el aviso que hay que aceptar (T-009); la ronda 1, la 2 (T-067) y las de despues de fusionar no avisan (T-010)', () => {
     expect(ROUNDS[0].quiet).toBe(true);
     expect(ROUNDS.map((_, i) => roundUnlocks(OUTBREAK_1, i))).toEqual([
       [],
-      [
-        { kind: 'feature', feature: 'levelUp' },
-        { kind: 'levelCap', level: 5 },
-      ],
+      [],
       [{ kind: 'feature', feature: 'fireMine' }],
       [{ kind: 'feature', feature: 'iceMine' }],
       [

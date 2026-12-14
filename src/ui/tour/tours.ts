@@ -171,6 +171,14 @@ export const TOURS: Record<TourId, readonly TourStep[]> = {
     { id: 'go', spots: [hud('round-go')], gesture: { kind: 'tap', at: hud('round-go') }, doneWhen: 'attack', picture: 'go' },
   ],
   levelUp: [
+    // T-067: llega en la ronda 1 del brote 2, con el tablero vacio (B-02): primero, una disparadora que subir.
+    {
+      id: 'sow',
+      spots: [hud('card-shooter'), spot('sowCell')],
+      gesture: { kind: 'drag', from: hud('card-shooter'), to: spot('sowCell'), carry: 'shooter' },
+      doneWhen: 'sowShooter',
+      picture: 'sow',
+    },
     { id: 'pick', spots: [spot('shooter')], gesture: { kind: 'tap', at: spot('shooter') }, doneWhen: 'pick', picture: 'pick' },
     { id: 'up', spots: [hud('level-up')], gesture: { kind: 'tap', at: hud('level-up') }, doneWhen: 'levelUp', picture: 'levelUp' },
   ],

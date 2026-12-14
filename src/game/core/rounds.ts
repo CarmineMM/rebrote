@@ -313,17 +313,21 @@ export function levelCapRaisedAfter(outbreak: OutbreakId, index: number, level: 
 
 /**
  * Lo nuevo de la ronda `index` para el aviso que hay que aceptar (T-009, P-02): lo que desbloquea por primera vez y, si
- * cambia, el tope de nivel. En la ronda que desbloquea subir de nivel, el tope va con ello. Una ronda `quiet` (la 1 del
- * brote 1, T-010) no avisa.
+ * cambia, el tope de nivel. En la ronda que desbloquea subir de nivel, el tope va con ello, aunque no cambie (T-067).
+ * Una ronda `quiet` (la 1 del brote 1, T-010) no avisa.
  */
 export type Unlock = { readonly kind: 'feature'; readonly feature: Feature } | { readonly kind: 'levelCap'; readonly level: number };
 
 export function roundUnlocks(outbreak: OutbreakId, index: number): Unlock[] {
   const script = roundScript(outbreak, index);
   if (script.quiet) return [];
-  const unlocks: Unlock[] = newFeaturesAt(outbreak, index).map((feature) => ({ kind: 'feature', feature }));
+  const features = newFeaturesAt(outbreak, index);
+  const unlocks: Unlock[] = features.map((feature) => ({ kind: 'feature', feature }));
   if (script.levelCap !== undefined && lastLevelCap(roundsBefore(outbreak, index)) !== script.levelCap) {
     unlocks.push({ kind: 'levelCap', level: script.levelCap });
+  } else if (features.includes('levelUp')) {
+    // T-067: subir de nivel llega en el brote 2 con el tope que ya puso el brote 1; el aviso lo dice igual.
+    unlocks.push({ kind: 'levelCap', level: levelCapAt(outbreak, index) });
   }
   return unlocks;
 }

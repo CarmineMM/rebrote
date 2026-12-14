@@ -29,6 +29,7 @@ import {
 } from './match';
 import { FIRST_OUTBREAK, outbreakScript, roundCount } from './outbreaks';
 import { createShooter, infusionCost, plantMaxHp, type Shooter } from './plants';
+import { NO_BASE_LEVEL } from './baseLevel';
 
 /** Las partidas de estos tests son del primer brote (T-018): su saldo inicial y sus rondas. */
 const STARTING_BALANCE = outbreakScript(FIRST_OUTBREAK).startingBalance;
@@ -117,9 +118,12 @@ const shooter = (over: Partial<Shooter> = {}): Shooter => ({ ...createShooter(),
 
 /**
  * Partida en la ultima ronda, con todo desbloqueado (T-007): fusionar, infundir y subir de nivel se prueban aqui
- * sin depender de la ronda. Lo que bloquea cada ronda se prueba en `rounds.test.ts`.
+ * sin depender de la ronda. Lo que bloquea cada ronda se prueba en `rounds.test.ts`. Subir de nivel llega en el brote 2
+ * (T-067): en el brote 1 se trae de el, como al rejugarlo con el brote 2 vencido (regla 15).
  */
-const unlocked = (balance?: number) => createMatch(balance, ROUND_COUNT - 1);
+const replayed = (balance: number | undefined, round: number) =>
+  createMatch(balance, round, FIRST_OUTBREAK, false, undefined, NO_BASE_LEVEL, ['levelUp']);
+const unlocked = (balance?: number) => replayed(balance, ROUND_COUNT - 1);
 
 /** Pone plantas en el tablero sin cobrar. */
 function withPlants(state: MatchState, ...entries: Array<[Cell, Partial<Plant> & { shooter?: Shooter }]>): MatchState {
@@ -471,10 +475,10 @@ describe('subir de nivel', () => {
     expect(100_000 - state.balance).toBe(4 * LEVELING.baseCost + LEVELING.costStep * ((3 * 4) / 2));
   });
 
-  it('el tope es 5 de la ronda 2 al final del mundo 1 y no promete otra ronda (T-010)', () => {
-    const inRound = (round: number, level: number) => withPlants(createMatch(100_000, round), [at, { shooter: shooter({ level }) }]);
-    expect(levelUpOffer(inRound(1, 4), at)).toMatchObject({ cap: 5, blocker: null });
-    expect(levelUpOffer(inRound(1, 5), at)).toMatchObject({ cap: 5, capRaisedAt: null, cost: null, blocker: 'max-level' });
+  it('el tope es 5 en todo el brote 1 y no promete otra ronda (T-010, T-067)', () => {
+    const inRound = (round: number, level: number) => withPlants(replayed(100_000, round), [at, { shooter: shooter({ level }) }]);
+    expect(levelUpOffer(inRound(0, 4), at)).toMatchObject({ cap: 5, blocker: null });
+    expect(levelUpOffer(inRound(0, 5), at)).toMatchObject({ cap: 5, capRaisedAt: null, cost: null, blocker: 'max-level' });
     for (const round of [5, 6, 8]) {
       expect(levelUpOffer(inRound(round, 5), at)).toMatchObject({ cap: 5, capRaisedAt: null, blocker: 'max-level' });
     }

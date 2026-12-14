@@ -30,9 +30,9 @@ describe('tours de ayuda (T-013)', () => {
     for (const feature of features) expect(TOURS[TOUR_OF_FEATURE[feature]].length, feature).toBeGreaterThan(0);
   });
 
-  it('las rondas 1 a 6 del brote 1 traen su tour y las siguientes ninguno', () => {
+  it('las rondas 1 y 3 a 6 del brote 1 traen su tour; la 2 (T-067) y las siguientes, ninguno', () => {
     const tours = (index: number) => toursOfRound(FIRST_OUTBREAK, index);
-    expect([0, 1, 2, 3, 4, 5].map(tours)).toEqual([['basics'], ['levelUp'], ['fireMine'], ['iceMine'], ['infuse'], ['fuse']]);
+    expect([0, 1, 2, 3, 4, 5].map(tours)).toEqual([['basics'], [], ['fireMine'], ['iceMine'], ['infuse'], ['fuse']]);
     for (let i = 6; i < roundCount(FIRST_OUTBREAK); i++) expect(tours(i)).toEqual([]);
   });
 
@@ -71,8 +71,10 @@ describe('tours de ayuda (T-013)', () => {
     expect(TOURS.iceWall.every((step) => step.doneWhen === null)).toBe(true);
   });
 
-  it('la ronda 2 del brote 2 trae el tour del escudo (T-024), y la 1 ninguno', () => {
-    expect(toursOfRound('elkCloner', 0)).toEqual([]);
+  it('la ronda 2 del brote 2 trae el tour del escudo (T-024), y la 1 el de subir de nivel (T-067)', () => {
+    expect(toursOfRound('elkCloner', 0)).toEqual(['levelUp']);
+    // Su tablero empieza vacio (B-02): el tour empieza sembrando la disparadora que luego se sube.
+    expect(TOURS.levelUp.map((step) => step.id)).toEqual(['sow', 'pick', 'up']);
     expect(toursOfRound('elkCloner', 1)).toEqual(['shield']);
   });
 
@@ -112,8 +114,8 @@ describe('tours vistos (T-013, G-05)', () => {
   it('un tour visto deja de estar pendiente; con la ayuda apagada no hay ninguno', () => {
     const progress = markTourDone(emptyProgress(), 'basics');
     expect(pendingTours(FIRST_OUTBREAK, 0, progress, true)).toEqual([]);
-    expect(pendingTours(FIRST_OUTBREAK, 1, progress, true)).toEqual(['levelUp']);
-    expect(pendingTours(FIRST_OUTBREAK, 1, emptyProgress(), false)).toEqual([]);
+    expect(pendingTours(FIRST_OUTBREAK, 2, progress, true)).toEqual(['fireMine']);
+    expect(pendingTours(FIRST_OUTBREAK, 2, emptyProgress(), false)).toEqual([]);
     expect(markTourDone(progress, 'basics')).toBe(progress);
   });
 
@@ -195,7 +197,8 @@ describe('donde va el bocadillo (T-013)', () => {
 const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>>> = {
   es: {
     basics: { sow: 33, lane: 44, coins: 47, lives: 48, info: 43, go: 20 },
-    levelUp: { pick: 20, up: 43 },
+    // T-067: el paso de sembrar, con lo que mide.
+    levelUp: { sow: 32, pick: 20, up: 43 },
     fireMine: { sow: 29, boom: 42 },
     iceMine: { sow: 29, freeze: 43 },
     infuse: { card: 42, mine: 39 },
@@ -214,7 +217,7 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
   },
   en: {
     basics: { sow: 30, lane: 45, coins: 47, lives: 46, info: 38, go: 21 },
-    levelUp: { pick: 13, up: 43 },
+    levelUp: { sow: 22, pick: 13, up: 43 },
     fireMine: { sow: 26, boom: 52 },
     iceMine: { sow: 25, freeze: 50 },
     infuse: { card: 31, mine: 30 },

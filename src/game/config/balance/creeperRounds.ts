@@ -21,6 +21,9 @@ export const CREEPER_ROUNDS: readonly RoundScript[] = [
     unlocks: ['shooter'],
     // T-010 (A-01): la disparadora se da por sabida; basta el aviso de una linea.
     quiet: true,
+    // T-010 (A-05): el tope se queda en 5 todo el brote 1. Desde T-067 subir de nivel llega en el brote 2, pero el tope
+    // sigue aqui: vale al rejugarlo con el brote 2 vencido (regla 15) y para el nivel base del Invernadero (T-023).
+    levelCap: 5,
     groups: [
       { atMs: 3_000, kind: 'worm', lanes: [2] },
       { atMs: 15_000, kind: 'worm', lanes: [1] },
@@ -33,9 +36,8 @@ export const CREEPER_ROUNDS: readonly RoundScript[] = [
     ],
   },
   {
-    unlocks: ['levelUp'],
-    // T-010 (A-05): el tope se queda en 5 todo el brote 1.
-    levelCap: 5,
+    // T-067: hasta 0.21.1 desbloqueaba subir de nivel; ahora llega en la ronda 1 del brote 2.
+    unlocks: [],
     groups: [
       { atMs: 3_000, kind: 'worm', lanes: [2] },
       { atMs: 8_000, kind: 'worm', lanes: [2] },

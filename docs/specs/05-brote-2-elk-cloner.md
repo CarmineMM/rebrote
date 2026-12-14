@@ -24,7 +24,7 @@ Decisiones L-01, L-07 y L-08 cerradas el 22 nov 2026 con la recomendación. Un c
 
 | Ronda | Concepto nuevo | Qué aprende el jugador |
 |---|---|---|
-| 1 | Los Copycat (hasta T-035, también el tope de nivel a 10, que contaba Boxer) | Que lo aprendido sigue y que cada Copycat deja una copia |
+| 1 | Los Copycat y, desde T-067, subir de nivel (hasta el 5; lo presenta Boxer y su tour empieza sembrando una disparadora, porque el tablero está vacío). Hasta T-035, también el tope de nivel a 10, que contaba Boxer | Que lo aprendido sigue, que cada Copycat deja una copia y a mejorar o sembrar otra |
 | 2 | Escudo, como muro (lo presenta Patty y lo enseña Boxer). Desde T-037 la infusión llega en el brote 3 | Parar escupitajos antes de que lleguen a las disparadoras |
 | 3 | Llega el Minstrel | Sus versos cruzan el carril: solo los para un escudo |
 | 4 | Mezcla: acorazados, Minstrel y escupidores | Minas para unos, escudos para otros |

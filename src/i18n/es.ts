@@ -358,7 +358,7 @@ export const es = {
     notices: {
       creeper: [
         'Siembra disparadoras: cada una defiende su carril',
-        'Toca una disparadora para subirla de nivel (hasta el 5)',
+        'Más gusanos y más seguidos: no dejes ningún carril sin cubrir',
         'Siembra fuego solo y explota. ¡Llega el acorazado, y los gusanos ya tienen nivel!',
         'Siembra hielo solo y frena en área. ¡Llega el escupidor!',
         'Suelta fuego o hielo sobre una disparadora (o arrastra una mina hasta ella) para infundirla',
@@ -369,7 +369,7 @@ export const es = {
       ],
       // T-026: el guion del brote 2, con las tropas de T-025.
       elkCloner: [
-        'Lo aprendido sigue contigo. Ojo: los Copycat dejan una copia al caer',
+        'Ya puedes subir de nivel tus disparadoras. Ojo: los Copycat dejan una copia al caer',
         'Siembra el escudo en una casilla vacía: un muro que para los disparos',
         '¡Llegan los Minstrel! Sus versos cruzan el carril: solo los para un escudo',
         'Acorazados, Minstrel y escupidores juntos: minas para unos, escudos para otros',
@@ -594,6 +594,8 @@ export const es = {
         go: '¿Listo? ¡Que vengan!',
       },
       levelUp: {
+        // T-067: el tablero del brote 2 empieza vacio.
+        sow: 'Primero, siembra una disparadora',
         pick: 'Toca una disparadora',
         up: 'Dale a «Subir»: más fuerte y más rápida',
       },

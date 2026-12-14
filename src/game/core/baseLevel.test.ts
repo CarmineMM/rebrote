@@ -117,8 +117,13 @@ describe('el nivel base en la partida', () => {
   });
 
   it('en el brote 1 (tope 5), una de nivel base 5 nace al maximo para la ronda', () => {
+    // T-067: en el brote 1 aun no se sube de nivel, pero nace en su nivel base.
     const sown = playCard(lastRound('creeper', 5), 'shooter', at);
-    expect(levelUpOffer(sown, at)).toMatchObject({ level: 5, cap: 5, cost: null, capRaisedAt: null, blocker: 'max-level' });
+    expect(plantAt(sown, at)?.shooter.level).toBe(5);
+    expect(levelUpOffer(sown, at)?.blocker).toBe('locked');
+    // Rejugado con el brote 2 vencido, que trae subir de nivel (regla 15): al maximo.
+    const replay = playCard(createMatch(5000, roundCount('creeper') - 1, 'creeper', true, undefined, 5, ['levelUp']), 'shooter', at);
+    expect(levelUpOffer(replay, at)).toMatchObject({ level: 5, cap: 5, cost: null, capRaisedAt: null, blocker: 'max-level' });
   });
 
   it('con un tope mayor sube con normalidad desde su nivel, y cuesta lo de su nivel (N-06 a)', () => {
