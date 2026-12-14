@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOARD, COSTS, ECONOMY, LEVELING, LIMITS, LIVES, MINE, SHOOTER } from '../config/balance';
+import { BOARD, COSTS, ECONOMY, FIRE, LEVELING, LIMITS, LIVES, MINE, SHOOTER } from '../config/balance';
 import type { Cell } from './board';
 import {
   canAfford,
@@ -259,14 +259,14 @@ describe('fuego (T-004)', () => {
     expect(fusionTargets(match, plantCell)).toEqual([]);
   });
 
-  it('sobre una disparadora sin elemento la infunde, sin tocar su vida, recarga ni nivel', () => {
+  it('sobre una disparadora sin elemento la infunde, sin tocar su recarga ni su nivel, y su vida en proporcion (T-069)', () => {
     const before = withPlants(unlocked(), [plantCell, { shooter: shooter({ level: 4 }), hp: 120, reloadMs: 300 }]);
     expect(cardPlay(before, 'fire', plantCell)).toEqual({ action: 'infuse', cost: fire, multiplier: 1, blocker: null });
     const after = playCard(before, 'fire', plantCell);
     expect(plantAt(after, plantCell)).toEqual({
       kind: 'shooter',
       shooter: { element: 'fire', cannons: 1, level: 4 },
-      hp: 120,
+      hp: 120 * FIRE.hpMultiplier,
       reloadMs: 300,
       spent: cost + fire,
     });
@@ -524,7 +524,7 @@ describe('infundir con una mina sembrada (T-009)', () => {
     expect(elementInfusion(before, mineCell, plantCell)).toEqual({ cost: 2 * COSTS.fire, multiplier: 2, blocker: null });
     const after = infuseWithElement(before, mineCell, plantCell);
     expect(after.balance).toBe(1000 - 2 * COSTS.fire);
-    expect(plantAt(after, plantCell)).toMatchObject({ shooter: { element: 'fire', cannons: 3, level: 1 }, hp: 500, reloadMs: 120 });
+    expect(plantAt(after, plantCell)).toMatchObject({ shooter: { element: 'fire', cannons: 3, level: 1 }, hp: 500 * FIRE.hpMultiplier, reloadMs: 120 });
     const poor = board(2 * COSTS.fire - 1, 'fire', { shooter: shooter({ cannons: 3 }) });
     expect(elementInfusion(poor, mineCell, plantCell).blocker).toBe('insufficient-funds');
     expect(() => infuseWithElement(poor, mineCell, plantCell)).toThrow();

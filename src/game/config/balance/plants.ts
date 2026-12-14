@@ -96,6 +96,10 @@ export const FIRE = {
   burnDps: 8,
   /** Lo que dura la quemadura desde el ultimo impacto. PROVISIONAL. */
   burnMs: 3000,
+  /** Disparadora de fuego (T-069, Carmine, 14 dic 2026): un 10 % mas de dano de impacto que una normal. La quemadura no cambia. */
+  damageMultiplier: 1.1,
+  /** Y un 10 % menos de vida que una normal (T-069). */
+  hpMultiplier: 0.9,
 } as const;
 
 /**
@@ -119,4 +123,8 @@ export const ICE = {
   bulletSlowMs: 2500,
   /** Si el enemigo ralentizado tambien muerde y escupe mas despacio (en la misma proporcion que avanza). */
   slowsAttacks: true,
+  /** Disparadora de hielo (T-069, Carmine, 14 dic 2026): un 10 % menos de dano de impacto que una normal. Lo que frena no cambia. */
+  damageMultiplier: 0.9,
+  /** Y un 10 % mas de vida que una normal (T-069). */
+  hpMultiplier: 1.1,
 } as const;

@@ -57,6 +57,7 @@ Decisiones O-01 a O-11 cerradas el 22 nov 2026 (O-04 a O-06 cambiadas por Carmin
   - Cada mina lleva su propio conteo.
   - Los radios se miden en casillas, del centro de la mina al centro del enemigo.
 - **Disparadora de fuego (infundida):** cada semilla hace su daño de impacto y deja una quemadura que quita vida durante un tiempo.
+  - **Pega más y aguanta menos (T-069, Carmine, 14 dic 2026):** un 10 % más de daño de impacto y un 10 % menos de vida que una disparadora normal con sus mismos cañones y nivel (`FIRE.damageMultiplier` y `FIRE.hpMultiplier`). La quemadura no lleva ese 10 %. Al infundirla, la vida que le faltaba se conserva en proporción, como con el escudo.
   - La quemadura no se acumula: se queda la más fuerte y un nuevo impacto reinicia su duración.
   - Cada semilla lleva la quemadura con la fuerza del disparo entero (`damageMultiplier`). Así una de 3 cañones, que costó 3 fuegos, quema 3,5 veces más que una de 1. Como no se acumula, da igual que sean tres semillas: solo cuenta si la primera mata y la siguiente da a otro enemigo.
   - Un enemigo que muere quemado da su moneda como cualquier otro.
@@ -66,6 +67,7 @@ Decisiones O-01 a O-11 cerradas el 22 nov 2026 (O-04 a O-06 cambiadas por Carmin
 - **Mina de hielo (hielo sembrado solo):** la misma mina que la de fuego (vida propia, radio de detección, conteo de 2 s, explosión en área y casilla libre). Al explotar no hace daño: frena a todos los enemigos del radio de explosión.
   - **Cuánto (D-06, cerrada el 19 nov 2026 con la recomendación):** un 70 % más lentos durante 4 s.
 - **Disparadora de hielo (infundida):** cada semilla hace su daño de impacto y frena al enemigo que toca, menos que la mina.
+  - **Pega menos y aguanta más (T-069, Carmine, 14 dic 2026):** un 10 % menos de daño de impacto y un 10 % más de vida que una disparadora normal con sus mismos cañones y nivel (`ICE.damageMultiplier` y `ICE.hpMultiplier`). Lo que frena no cambia. Al infundirla, la vida que le faltaba se conserva en proporción.
   - Frena más cuantos más cañones tiene la planta (30, 40 y 50 %), porque infundir N cañones cuesta N hielos. El nivel no cambia lo que frena.
   - Dura más que la recarga de la planta, así que un enemigo al que le dispara sin parar va frenado todo el rato.
 - **Un enemigo frenado** avanza y muerde más despacio, en la misma proporción.

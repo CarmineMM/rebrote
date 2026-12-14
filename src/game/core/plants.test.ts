@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COSTS, ENEMIES, LEVELING, LIMITS, SHIELD, SHOOTER } from '../config/balance';
+import { COSTS, ENEMIES, FIRE, ICE, LEVELING, LIMITS, SHIELD, SHOOTER } from '../config/balance';
 import {
   canFuse,
   canInfuse,
@@ -9,6 +9,7 @@ import {
   fireRateMultiplier,
   fuse,
   fuseBlocker,
+  impactMultiplier,
   infuse,
   infusionCost,
   isMilestoneLevel,
@@ -203,5 +204,35 @@ describe('subir de nivel', () => {
     expect(plantMaxHp(shooter({ level: 9 }))).toBeCloseTo(SHOOTER.hp * 1.25);
     expect(plantMaxHp(shooter({ level: 10 }))).toBeCloseTo(SHOOTER.hp * 1.25 ** 2);
     expect(plantMaxHp(shooter({ cannons: 2, element: 'shield', level: 5 }))).toBeCloseTo(SHOOTER.hp * 2 * SHIELD.hpMultiplier * 1.25);
+  });
+});
+
+describe('fuego y hielo infundidos (T-069)', () => {
+  it('la de fuego: un 10 % mas de dano de impacto y un 10 % menos de vida que una normal', () => {
+    expect([FIRE.damageMultiplier, FIRE.hpMultiplier]).toEqual([1.1, 0.9]);
+    expect(impactMultiplier(shooter({ element: 'fire' }))).toBeCloseTo(1.1);
+    expect(plantMaxHp(shooter({ element: 'fire' }))).toBeCloseTo(SHOOTER.hp * 0.9);
+  });
+
+  it('la de hielo: un 10 % menos de dano de impacto y un 10 % mas de vida', () => {
+    expect([ICE.damageMultiplier, ICE.hpMultiplier]).toEqual([0.9, 1.1]);
+    expect(impactMultiplier(shooter({ element: 'ice' }))).toBeCloseTo(0.9);
+    expect(plantMaxHp(shooter({ element: 'ice' }))).toBeCloseTo(SHOOTER.hp * 1.1);
+  });
+
+  it('se suma a los canones y al nivel', () => {
+    for (const element of ['fire', 'ice'] as const) {
+      const factor = element === 'fire' ? FIRE : ICE;
+      const plant = shooter({ element, cannons: 3, level: 10 });
+      const plain = shooter({ cannons: 3, level: 10 });
+      expect(impactMultiplier(plant)).toBeCloseTo(damageMultiplier(plain) * factor.damageMultiplier);
+      expect(plantMaxHp(plant)).toBeCloseTo(plantMaxHp(plain) * factor.hpMultiplier);
+    }
+  });
+
+  it('la normal y la de escudo hacen el mismo dano de impacto; la quemadura no cambia', () => {
+    expect(impactMultiplier(shooter())).toBe(damageMultiplier(shooter()));
+    expect(impactMultiplier(shooter({ element: 'shield' }))).toBe(damageMultiplier(shooter()));
+    expect(damageMultiplier(shooter({ element: 'fire' }))).toBe(damageMultiplier(shooter()));
   });
 });

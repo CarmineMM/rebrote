@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COSTS, ENEMIES, SHIELD, SHOOTER } from '../config/balance';
+import { COSTS, ENEMIES, FIRE, ICE, SHIELD, SHOOTER } from '../config/balance';
 import { decodeSave, encodeSave, SAVE_VERSION } from '../save';
 import type { Cell } from './board';
 import { bulletDamage, bulletEffect, hopLanding, isShield, spawnEnemy, stepCombat, waveReach, type CombatEvent } from './combat';
@@ -310,9 +310,10 @@ describe('infusion (escudo sobre una disparadora, desde T-037 en el brote 3)', (
     expect(plantAt(after, cell)?.hp).toBe((SHOOTER.hp * SHIELD.hpMultiplier) / 2);
   });
 
-  it('el fuego y el hielo no cambian la vida al infundir', () => {
+  it('el fuego y el hielo tambien cambian la vida en proporcion al infundir (T-069)', () => {
     const hurt = { ...createPlant(), hp: 123.25 };
-    expect(plantAt(playCard(put(infuseMatch(), cell, hurt), 'fire', cell), cell)?.hp).toBe(123.25);
+    expect(plantAt(playCard(put(infuseMatch(), cell, hurt), 'fire', cell), cell)?.hp).toBeCloseTo(123.25 * FIRE.hpMultiplier);
+    expect(plantAt(playCard(put(infuseMatch(), cell, hurt), 'ice', cell), cell)?.hp).toBeCloseTo(123.25 * ICE.hpMultiplier);
   });
 
   it('no hay mezclas: con fuego o hielo no admite escudo, y con escudo no admite fuego ni hielo', () => {

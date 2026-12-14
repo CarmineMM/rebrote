@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.21.4 | 14 dic 2026 | T-069 | La disparadora de fuego pega un 10 % más y tiene un 10 % menos de vida que una normal; la de hielo, al revés. La quemadura y lo que frena no cambian |
 | 0.21.3 | 14 dic 2026 | T-068 | Regalo de consuelo de los jefes: la primera derrota en la pelea final contra un jefe aún sin vencer regala 300 semillas; el brote 1 no (sin Invernadero) y Michelangelo sigue con su regla |
 | 0.21.2 | 14 dic 2026 | T-067 | Subir de nivel las disparadoras llega en la ronda 1 del brote 2 (antes, en la 2 del brote 1), presentado por Boxer y con un tour que empieza sembrando; el nivel base del Invernadero sigue igual tras vencer a Creeper |
 | 0.21.1 | 14 dic 2026 | T-066 | Regalo de consuelo de Michelangelo: perder su pelea final regala 500 semillas la primera vez y 800 la segunda; el progreso guardado se descarta (versión 6) |

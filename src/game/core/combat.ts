@@ -5,7 +5,7 @@
 import { BOARD, BRAIN, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, ENEMY_LEVELS, ENEMY_POWER, FIRE, HOP, ICE, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
 import type { Cell } from './board';
 import type { MatchState, Mine, Sown } from './match';
-import { damageMultiplier, fireRateMultiplier, plantMaxHp, type MineElement, type Shooter } from './plants';
+import { damageMultiplier, fireRateMultiplier, impactMultiplier, plantMaxHp, type MineElement, type Shooter } from './plants';
 import { compoundGrowth } from './levels';
 import { boltPierces, boltReach, createBolt, gadgetMaxHp, movedBolt, type Bolt } from './gadgets';
 import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from './lanePath';
@@ -245,10 +245,10 @@ type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 
 /**
  * Dano de cada bala. El disparo entero (una bala por canon) hace el dano base de la disparadora por lo que
- * suman canones y nivel (`damageMultiplier`), repartido a partes iguales entre sus balas.
+ * suman canones, nivel y elemento (`impactMultiplier`, T-069), repartido a partes iguales entre sus balas.
  */
 export function bulletDamage(shooter: Shooter): number {
-  return (SHOOTER.damage * damageMultiplier(shooter)) / shooter.cannons;
+  return (SHOOTER.damage * impactMultiplier(shooter)) / shooter.cannons;
 }
 
 /**

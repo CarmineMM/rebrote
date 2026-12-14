@@ -2,8 +2,10 @@
  * Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`,
  * `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus
  * canones.
+ *
+ * Desde T-069 el elemento tambien cambia el dano de impacto y la vida: el fuego pega mas y aguanta menos; el hielo, al reves.
  */
-import { COSTS, FUSION, LEVELING, LIMITS, SHIELD, SHOOTER } from '../config/balance';
+import { COSTS, FIRE, FUSION, ICE, LEVELING, LIMITS, SHIELD, SHOOTER } from '../config/balance';
 import { compoundGrowth, isDoubleMilestone, isMilestone } from './levels';
 
 /** Elementos que, sembrados solos, son una mina (T-004, T-005). */
@@ -154,16 +156,33 @@ export function damageMultiplier(plant: Shooter): number {
   return byCannons * (1 + levelBonus(plant.level).damage);
 }
 
+/**
+ * Dano de impacto de cada disparo respecto a una disparadora normal de un canon y nivel 1: el de `damageMultiplier` por lo
+ * que cambia su elemento (T-069): la de fuego, un 10 % mas; la de hielo, un 10 % menos; la de escudo, igual (E-05). La
+ * quemadura sale de `damageMultiplier`, sin esto.
+ */
+export function impactMultiplier(plant: Shooter): number {
+  const element = plant.element === 'fire' ? FIRE.damageMultiplier : plant.element === 'ice' ? ICE.damageMultiplier : 1;
+  return damageMultiplier(plant) * element;
+}
+
 /** Disparos por unidad de tiempo respecto a una de nivel 1: cada nivel dispara un poco mas seguido. */
 export function fireRateMultiplier(plant: Shooter): number {
   return 1 + levelBonus(plant.level).fireRate;
 }
 
+/** Lo que el elemento multiplica la vida: el escudo, por 2 (T-024, E-05); el fuego, un 10 % menos, y el hielo, un 10 % mas (T-069). */
+function elementHpMultiplier(element: ElementType | null): number {
+  if (element === 'shield') return SHIELD.hpMultiplier;
+  if (element === 'fire') return FIRE.hpMultiplier;
+  if (element === 'ice') return ICE.hpMultiplier;
+  return 1;
+}
+
 /**
  * Vida maxima de la planta: la de la disparadora por cada canon (D-02: la suma de las partes), con lo que da su nivel
- * (T-035: un 25 % mas en cada nivel con premio, compuesto). La de escudo, por `SHIELD.hpMultiplier` (T-024, E-05).
+ * (T-035: un 25 % mas en cada nivel con premio, compuesto) y su elemento (`elementHpMultiplier`).
  */
 export function plantMaxHp(plant: Shooter): number {
-  const shield = plant.element === 'shield' ? SHIELD.hpMultiplier : 1;
-  return SHOOTER.hp * FUSION.hpByCannons[plant.cannons] * shield * (1 + levelBonus(plant.level).hp);
+  return SHOOTER.hp * FUSION.hpByCannons[plant.cannons] * elementHpMultiplier(plant.element) * (1 + levelBonus(plant.level).hp);
 }

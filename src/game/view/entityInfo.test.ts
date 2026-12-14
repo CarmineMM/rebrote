@@ -49,10 +49,11 @@ describe('ficha de una disparadora', () => {
     const plant = { ...createPlant(shooter({ element: 'fire', cannons: 3, level: 5 })), hp: 412.4 };
     const info = shooterInfo(plant, cell, 5);
     expect(info).toMatchObject({ tone: 'fire', title: 'Disparadora de fuego', subtitle: '3 cañones fusionados', level: { value: 5, medalTier: 1 } });
-    // 20 x 3,5 (tres canones) x 1,71 (nivel 5, con su premio: 1,125^3 x 1,2, T-035) = 119,6, en tres semillas.
-    expect(stat(info, 'Daño')).toMatchObject({ value: '119,6 por disparo', note: '3 semillas de 39,9' });
+    // 20 x 3,5 (tres canones) x 1,71 (nivel 5, con su premio: 1,125^3 x 1,2, T-035) x 1,1 (fuego, T-069) = 131,6, en tres semillas.
+    // La quemadura no lleva el 10 % del fuego: 8 x 3,5 x 1,71 = 47,8.
+    expect(stat(info, 'Daño')).toMatchObject({ value: '131,6 por disparo', note: '3 semillas de 43,9' });
     expect(stat(info, 'Quemadura')).toMatchObject({ value: '47,8 por segundo', note: 'durante 3 s' });
-    expect(info.hp).toEqual({ current: 413, max: 1125 });
+    expect(info.hp).toEqual({ current: 413, max: 1013 }); // 1125 x 0,9 (fuego, T-069)
   });
 
   it('la de hielo dice cuanto frena', () => {
@@ -270,7 +271,7 @@ describe('ficha en ingles (T-011)', () => {
     setLanguage('en');
     const fire = shooterInfo(createPlant(shooter({ element: 'fire', cannons: 3, level: 5 })), cell, 5);
     expect(fire).toMatchObject({ title: 'Fire shooter', subtitle: '3 fused barrels', level: { note: 'Cap 5' } });
-    expect(stat(fire, 'Damage')).toMatchObject({ value: '119.6 per shot', note: '3 seeds of 39.9' });
+    expect(stat(fire, 'Damage')).toMatchObject({ value: '131.6 per shot', note: '3 seeds of 43.9' });
     expect(stat(fire, 'Burn')).toMatchObject({ value: '47.8 per second', note: 'for 3 s' });
     const ice = shooterInfo(createPlant(shooter({ element: 'ice', cannons: 2 })), cell, 5);
     expect(stat(ice, 'Slows')).toMatchObject({ value: 'By 40%', note: 'for 2.5 s' });
