@@ -133,6 +133,30 @@ export const RECIPES = {
     about: 'Destello digital que sube con un fase: algo escondido que aparece. Un Lurker oculto se descubre (T-038)',
     params: { wave_type: 0, p_env_attack: 0.06, p_env_sustain: 0.14, p_env_decay: 0.26, p_base_freq: 0.34, p_freq_ramp: 0.2, p_arp_mod: 0.3, p_arp_speed: 0.55, p_duty: 0.3, p_pha_offset: 0.2, p_pha_ramp: 0.12, p_lpf_freq: 0.75, p_hpf_freq: 0.08 },
   },
+  hornBrass: {
+    about: 'Nota de metal con un poco de vibrato, como un laton: la corneta de posta de Melissa (T-065), en tres toques',
+    params: { wave_type: 1, p_env_attack: 0.04, p_env_sustain: 0.32, p_env_punch: 0.2, p_env_decay: 0.22, p_base_freq: 0.36, p_vib_strength: 0.12, p_vib_speed: 0.5, p_lpf_freq: 0.42, p_lpf_resonance: 0.4, p_hpf_freq: 0.04 },
+  },
+  hornChip: {
+    about: 'Nota corta y limpia de cuadrada: la corneta de Melissa (T-065) en chiptune, cuatro notas que suben',
+    params: { wave_type: 0, p_env_sustain: 0.16, p_env_punch: 0.3, p_env_decay: 0.16, p_base_freq: 0.4, p_duty: 0.5, p_lpf_freq: 0.75, p_hpf_freq: 0.05 },
+  },
+  hornBrassLong: {
+    about: 'La nota larga y aguda de la corneta de Melissa (T-065), la ultima del ta-ta-taaa: el mismo laton, sostenido',
+    params: { wave_type: 1, p_env_attack: 0.04, p_env_sustain: 0.62, p_env_punch: 0.2, p_env_decay: 0.4, p_base_freq: 0.44, p_vib_strength: 0.14, p_vib_speed: 0.5, p_lpf_freq: 0.46, p_lpf_resonance: 0.4, p_hpf_freq: 0.04 },
+  },
+  hornChipLong: {
+    about: 'La ultima nota, larga y aguda, de la corneta de Melissa (T-065) en chiptune',
+    params: { wave_type: 0, p_env_sustain: 0.5, p_env_punch: 0.3, p_env_decay: 0.35, p_base_freq: 0.56, p_duty: 0.5, p_lpf_freq: 0.75, p_hpf_freq: 0.05 },
+  },
+  buzz: {
+    about: 'Zumbido de abeja: una cuadrada grave con vibrato rapido. Melissa marca su casilla o va a saltar (T-065)',
+    params: { wave_type: 1, p_env_attack: 0.08, p_env_sustain: 0.3, p_env_decay: 0.2, p_base_freq: 0.2, p_vib_strength: 0.5, p_vib_speed: 0.8, p_lpf_freq: 0.5, p_hpf_freq: 0.06 },
+  },
+  voiceBee: {
+    about: 'Bip corto, agudo y zumbon: una silaba de Melissa en su bocadillo (T-065)',
+    params: { wave_type: 0, p_env_sustain: 0.05, p_env_punch: 0.2, p_env_decay: 0.08, p_base_freq: 0.44, p_freq_ramp: 0.05, p_vib_strength: 0.35, p_vib_speed: 0.75, p_duty: 0.35, p_lpf_freq: 0.6, p_hpf_freq: 0.05 },
+  },
   voiceLow: {
     about: 'Bip corto y grave de cuadrada suave: una silaba de Boxer en las viñetas',
     params: { wave_type: 0, p_env_sustain: 0.05, p_env_punch: 0.2, p_env_decay: 0.09, p_base_freq: 0.26, p_freq_ramp: -0.05, p_duty: 0.45, p_lpf_freq: 0.5, p_hpf_freq: 0.04 },

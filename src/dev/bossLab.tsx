@@ -1,10 +1,12 @@
 /**
- * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Michelangelo
+ * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Melissa (T-065,
+ * ML-01, `MELISSA_DESIGNS`), una por carril tras su escudo, que tocan la corneta, vacian el escudo, lo sueltan y lo recogen cada
+ * poco, con Creeper al lado. "Michelangelo (brote 5)" pone las tres de Michelangelo
  * (T-056, MI-14, `STATUE_DESIGNS`), una estatua por carril que despierta y se vuelve a dormir cada poco, con Creeper al lado para
  * comparar el tamano. "Morris (brote 4)" pone las tres de Morris (T-042, MR-08, `MORRIS_DESIGNS`), una por carril y soltando
  * gusanos, con Creeper al lado para comparar. "Jefes de antes"
  * pone a Creeper y a Elk Cloner lado a lado, Elk Cloner con cada propuesta del aro del disquete (`ELK_HUBS`), y detras las
- * tres propuestas de Brain (T-039, BR-01, `BRAIN_DESIGNS`). Usa las vistas del juego, asi que se ve como en una partida. Lo que hace cada jefe en su combate
+ * tres propuestas de Brain (T-039, BR-01, `BRAIN_DESIGNS`). Debajo, solo las notas de las que se ven. Usa las vistas del juego, asi que se ve como en una partida. Lo que hace cada jefe en su combate
  * ("Movimientos") esta en el catalogo, `/catalog/jefes.html` (T-040). No la ve el jugador (`npm run build` no la
  * incluye), asi que sus textos van en espanol sin `src/i18n/`.
  *
@@ -18,9 +20,11 @@ import { ELK_HUB, ELK_HUBS } from '../game/view/elkClonerArt';
 import { BRAIN_DESIGN, BRAIN_DESIGNS } from '../game/view/brainArt';
 import { MORRIS_DESIGN, MORRIS_DESIGNS } from '../game/view/morrisArt';
 import { STATUE_DESIGN, STATUE_DESIGNS } from '../game/view/michelangeloArt';
+import { MELISSA_DESIGN, MELISSA_DESIGNS } from '../game/view/melissaArt';
 import { viewFor } from '../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
-import { BOSS_LAB_SCENES, BossLooksScene, type BossLookShow } from './bossLabScenes';
+import { BOSS_LAB_SCENES, type BossLookShow } from './bossLabKit';
+import { BossLooksScene } from './bossLooksScene';
 import './shooterLab.css';
 
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
@@ -30,7 +34,7 @@ function BossLab() {
   const game = useRef<Phaser.Game | null>(null);
   const [quality, setQuality] = useState<QualityLevel>('high');
   const [zoom, setZoom] = useState(false);
-  const [show, setShow] = useState<BossLookShow>('michelangelo');
+  const [show, setShow] = useState<BossLookShow>('melissa');
   const restart = (next: Partial<{ zoom: boolean; show: BossLookShow }>) =>
     game.current?.scene.getScene(BOSS_LAB_SCENES.looks)?.scene.restart({ quality, zoom, show, ...next });
 
@@ -77,6 +81,7 @@ function BossLab() {
             }}
             title="Qué jefes"
           >
+            <option value="melissa">Melissa (brote 6)</option>
             <option value="michelangelo">Michelangelo (brote 5)</option>
             <option value="morris">Morris (brote 4)</option>
             <option value="earlier">Jefes de antes</option>
@@ -103,61 +108,93 @@ function BossLab() {
       </header>
       <div className="lab-stage" ref={host} />
       <footer className="lab-notes">
-        {STATUE_DESIGNS.map((option) => (
-          <p key={option.id}>
-            <b>
-              Michelangelo {option.letter} · {option.name}
-              {option.id === STATUE_DESIGN ? ' (en el juego)' : ''}.
-            </b>{' '}
-            {option.about}
-          </p>
-        ))}
-        <p className="lab-ask">
-          MI-14 (T-056): ¿qué aspecto tiene Michelangelo? Las tres son una estatua de mármol blanco con forma de bicho (no una persona ni una postura
-          famosa), dormida y con cara tierna; cada poco despiertan a la vez: se les encienden las grietas y los ojos. Carmine eligió la A, el pedestal (10 dic 2026); el juego usa la que diga `STATUE_DESIGN` (`src/game/view/michelangeloArt.ts`) y las otras se quedan como referencia. Lo que hace en su combate (saltar de
-          casilla, vaciarse y volver llena, despertar y morder al paso) está en el catálogo.
-        </p>
-        {MORRIS_DESIGNS.map((option) => (
-          <p key={option.id}>
-            <b>
-              Morris {option.letter} · {option.name}
-              {option.id === MORRIS_DESIGN ? ' (en el juego)' : ''}.
-            </b>{' '}
-            {option.about}
-          </p>
-        ))}
-        <p className="lab-ask">
-          MR-08 (T-042): ¿qué aspecto tiene Morris? Las tres son un gusano enorme que pide perdón todo el rato (sudor, cejas de apuro, bocadillo de consola ámbar), sin
-          pantalla, para no confundirse con Creeper, que está al lado. Carmine eligió la A, el enjambre (23 nov 2026); el juego usa la que diga
-          `MORRIS_DESIGN` en `src/game/view/morrisArt.ts`. Lo que hace en su combate (morder sin pararse, soltar gusanos, la sobrecarga) está en el catálogo.
-        </p>
-        {BRAIN_DESIGNS.map((option) => (
-          <p key={option.id}>
-            <b>
-              Brain {option.letter} · {option.name}
-              {option.id === BRAIN_DESIGN ? ' (en el juego)' : ''}.
-            </b>{' '}
-            {option.about}
-          </p>
-        ))}
-        <p className="lab-ask">
-          BR-01 (T-039): las tres van de pie y sin disquete, para no parecerse a Creeper ni a Elk Cloner. Carmine eligió la cúpula (A, 23 nov 2026); las otras se
-          quedan como referencia. Botan en su sitio y se ocultan a la vez cada poco (la silueta morada de los Lurker); lo que hace en su combate está en el
-          catálogo. El juego usa la que diga `BRAIN_DESIGN` en `src/game/view/brainArt.ts`.
-        </p>
-        {ELK_HUBS.map((option) => (
-          <p key={option.id}>
-            <b>
-              {option.letter} · {option.name}
-              {option.id === ELK_HUB ? ' (en el juego)' : ''}.
-            </b>{' '}
-            {option.about}
-          </p>
-        ))}
-        <p className="lab-ask">
-          El aro del centro del disquete de Elk Cloner parecía un tercer ojo. Carmine eligió el mate (C, 22 nov 2026); el juego usa el que diga `ELK_HUB` en
-          `src/game/view/elkClonerArt.ts`.
-        </p>
+        {/* Solo las notas de lo que se ve: con todas, la escena se quedaba sin sitio. */}
+        {show === 'melissa' && (
+          <>
+            {MELISSA_DESIGNS.map((option) => (
+              <p key={option.id}>
+                <b>
+                  Melissa {option.letter} · {option.name}
+                  {option.id === MELISSA_DESIGN ? ' (en el juego)' : ''}.
+                </b>{' '}
+                {option.about}
+              </p>
+            ))}
+            <p className="lab-ask">
+              ML-01 (T-065): ¿qué aspecto tiene Melissa? Las tres son la misma abeja cartera (gorra, saca de cuero con cartas y corneta de posta) y cambia el escudo:
+              un sobre gigante con lacre, un panal o un buzón, sin logotipos de correos reales ni de programas. Cada poco hacen a la vez lo siguiente: tocar la corneta,
+              vaciar el escudo, soltarlo y recogerlo. Hasta que Carmine elija, el juego usa la A, el sobre (`MELISSA_DESIGN` en `src/game/view/melissaArt.ts`). Lo que hace
+              en su combate (volar de casilla, el envío masivo, la pelea a saltos con su sombra) está en el catálogo.
+            </p>
+          </>
+        )}
+        {show === 'michelangelo' && (
+          <>
+            {STATUE_DESIGNS.map((option) => (
+              <p key={option.id}>
+                <b>
+                  Michelangelo {option.letter} · {option.name}
+                  {option.id === STATUE_DESIGN ? ' (en el juego)' : ''}.
+                </b>{' '}
+                {option.about}
+              </p>
+            ))}
+            <p className="lab-ask">
+              MI-14 (T-056): ¿qué aspecto tiene Michelangelo? Las tres son una estatua de mármol blanco con forma de bicho (no una persona ni una postura
+              famosa), dormida y con cara tierna; cada poco despiertan a la vez: se les encienden las grietas y los ojos. Carmine eligió la A, el pedestal (10 dic 2026); el juego usa la que diga `STATUE_DESIGN` (`src/game/view/michelangeloArt.ts`) y las otras se quedan como referencia. Lo que hace en su combate (saltar de
+              casilla, vaciarse y volver llena, despertar y morder al paso) está en el catálogo.
+            </p>
+          </>
+        )}
+        {show === 'morris' && (
+          <>
+            {MORRIS_DESIGNS.map((option) => (
+              <p key={option.id}>
+                <b>
+                  Morris {option.letter} · {option.name}
+                  {option.id === MORRIS_DESIGN ? ' (en el juego)' : ''}.
+                </b>{' '}
+                {option.about}
+              </p>
+            ))}
+            <p className="lab-ask">
+              MR-08 (T-042): ¿qué aspecto tiene Morris? Las tres son un gusano enorme que pide perdón todo el rato (sudor, cejas de apuro, bocadillo de consola ámbar), sin
+              pantalla, para no confundirse con Creeper, que está al lado. Carmine eligió la A, el enjambre (23 nov 2026); el juego usa la que diga
+              `MORRIS_DESIGN` en `src/game/view/morrisArt.ts`. Lo que hace en su combate (morder sin pararse, soltar gusanos, la sobrecarga) está en el catálogo.
+            </p>
+          </>
+        )}
+        {show === 'earlier' && (
+          <>
+            {BRAIN_DESIGNS.map((option) => (
+              <p key={option.id}>
+                <b>
+                  Brain {option.letter} · {option.name}
+                  {option.id === BRAIN_DESIGN ? ' (en el juego)' : ''}.
+                </b>{' '}
+                {option.about}
+              </p>
+            ))}
+            <p className="lab-ask">
+              BR-01 (T-039): las tres van de pie y sin disquete, para no parecerse a Creeper ni a Elk Cloner. Carmine eligió la cúpula (A, 23 nov 2026); las otras se
+              quedan como referencia. Botan en su sitio y se ocultan a la vez cada poco (la silueta morada de los Lurker); lo que hace en su combate está en el
+              catálogo. El juego usa la que diga `BRAIN_DESIGN` en `src/game/view/brainArt.ts`.
+            </p>
+            {ELK_HUBS.map((option) => (
+              <p key={option.id}>
+                <b>
+                  {option.letter} · {option.name}
+                  {option.id === ELK_HUB ? ' (en el juego)' : ''}.
+                </b>{' '}
+                {option.about}
+              </p>
+            ))}
+            <p className="lab-ask">
+              El aro del centro del disquete de Elk Cloner parecía un tercer ojo. Carmine eligió el mate (C, 22 nov 2026); el juego usa el que diga `ELK_HUB` en
+              `src/game/view/elkClonerArt.ts`.
+            </p>
+          </>
+        )}
       </footer>
     </div>
   );

@@ -224,6 +224,40 @@
 }
 .boss-bar.is-michelangelo.is-awake .boss-face::before { background: #d8ff7a; box-shadow: 0 0 6px #d8ff7a; }
 .boss-bar.is-michelangelo.is-awake .boss-face::after { height: 5px; top: 10px; border-radius: 50%; background: #d8ff7a; box-shadow: 10px 0 0 #d8ff7a, 0 0 6px #d8ff7a; }
+/* ---------- Melissa (T-065): un sobre de papel crema con su lacre; tras el escudo, apagada; en la pelea, a saltos, en ambar ---------- */
+.round-info.is-boss-melissa .round-seed.is-boss {
+  border-radius: 2px; background: linear-gradient(160deg, #fffaf0, #f6e7c4 60%, #e2cc98); border-color: #8a6a3a;
+  box-shadow: inset 0 0 0 1.5px #fffaf0, inset 0 -4px 0 -2px #d63a3a;
+}
+.round-info.is-boss-melissa .round-seed.is-boss.is-current { background: radial-gradient(circle at 50% 55%, #ffd0c8, #d63a3a 40%, #e2cc98); border-color: #8a1414; }
+.round-info.is-boss-melissa .round-seed.is-boss.is-done { background: radial-gradient(circle at 35% 30%, #fff6c0, #ffd23f 55%, #d1920f); border-color: #6b4505; box-shadow: none; }
+.boss-bar.is-melissa {
+  --boss-edge: #ffd23f; --boss-light: #fff6c0; --boss-mid: #ffd84a; --boss-dark: #c98012;
+  background: linear-gradient(180deg, rgba(58, 42, 22, 0.95), rgba(32, 22, 10, 0.95));
+  transition: border-color 0.3s, box-shadow 0.3s, filter 0.3s;
+}
+.boss-bar.is-melissa .boss-label strong { color: #fff6c0; text-shadow: 0 2px 0 #4a2c12; }
+.boss-bar.is-melissa .boss-phase { color: #f6e7c4; font-weight: 800; }
+/* Tras su escudo: no se la puede vencer. La barra va en papel, quieta, con el borde del sobre. */
+.boss-bar.is-melissa.is-asleep { --boss-edge: #e2cc98; --boss-light: #fffaf0; --boss-mid: #f6e7c4; --boss-dark: #b89a5e; }
+/* Sin escudo: late en ambar; en el aire, el rotulo vuela. */
+.boss-bar.is-melissa.is-awake { animation: boss-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both, boss-buzz 0.8s ease-in-out infinite; }
+.boss-bar.is-melissa.is-awake .boss-phase { color: #ffd23f; }
+.boss-bar.is-melissa.is-flying .boss-phase { animation: boss-flutter 0.35s ease-in-out infinite alternate; }
+@keyframes boss-buzz { 0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 8px rgba(255, 210, 63, 0.3); } 50% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 22px rgba(255, 210, 63, 0.85); } }
+@keyframes boss-flutter { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+/* Cara en miniatura: una cabeza de abeja con su gorra azul y dos antenas. */
+.boss-bar.is-melissa .boss-face {
+  width: 30px; height: 30px; border-radius: 50%; border-color: #6b3d08;
+  background: radial-gradient(circle at 35% 30%, #fff6c0, #ffd84a 55%, #e8a418);
+}
+.boss-bar.is-melissa .boss-face::before {
+  inset: auto; top: -5px; left: 3px; width: 22px; height: 9px; border-radius: 10px 10px 2px 2px; background: #2f4f9e; border: 2px solid #1c2c5c;
+}
+.boss-bar.is-melissa .boss-face::after {
+  top: 13px; left: 6px; width: 5px; height: 6px; border-radius: 50%; background: #2a1a0c; box-shadow: 10px 0 0 #2a1a0c;
+  animation: boss-blink 3.2s steps(1) infinite;
+}
 /* En un movil en horizontal la barra ya tapa parte del tablero: sin la fila de notas (el rotulo dice cuantos versos faltan). */
 @media (max-height: 560px) { .boss-verses { display: none; } }
 

@@ -10,6 +10,7 @@ import { isBoss, isShield, type BulletEffect, type CombatEvent } from '../core/c
 import type { MatchState } from '../core/match';
 import { isMilestoneLevel, type ElementType } from '../core/plants';
 import type { RoundEvent } from '../core/rounds';
+import { sleeperOf } from '../core/statue';
 import { isPowerMilestone, type PowerId } from '../core/powers';
 import type { PlayerAction } from '../EventBus';
 import type { CharacterId } from '../view/characters/design';
@@ -53,6 +54,8 @@ const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grena
  *   vuelve llena, un destello desde donde esta (la moneda que suelta suena al cobrarla, como la de un enemigo). Despierta, cae
  *   como un jefe: su derrota. Si al vaciarse la tumba antes de la ronda final (T-061), el mismo destello, y los que caen con
  *   ella no suenan aparte, como con un jefe: luego suena la ronda superada (`roundCues`).
+ * - Melissa (T-065): su escudo que se vacia suena a sobre que se rasga, y su derrota, a lluvia de cartas. En la pelea a saltos
+ *   (ML-10), un zumbido al avisar del salto, otro que sube al despegar y el golpe blando al posarse.
  * - La ballesta de Ada (T-064) suena a cuerda al disparar. Su virote da un golpe seco al primero que toca y, a los que
  *   atraviesa despues, uno flojo que se escalona (`boltPierce`): cuatro de golpe no suenan como cuatro virotes. La ballesta
  *   que se rompe a mordiscos suena a madera que se parte, como el muro.
@@ -119,6 +122,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         else if (event.kind === 'brain') cues.push(at('brainDefeated', event.at.x));
         else if (event.kind === 'morris') cues.push(at('morrisDefeated', event.at.x));
         else if (event.kind === 'michelangelo') cues.push(at('michelangeloDefeated', event.at.x));
+        else if (event.kind === 'melissa') cues.push(at('melissaDefeated', event.at.x));
         else if (!bossDown && !blasted.has(event.enemyId)) cues.push(at('enemyKilled', event.at.x));
         break;
       case 'enemyEscaped':
@@ -184,7 +188,17 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         break;
       }
       case 'statueRefilled':
-        cues.push(at('statueRefill', event.at.x));
+        cues.push(at(enemies.get(event.enemyId)?.kind === 'melissa' ? 'melissaShield' : 'statueRefill', event.at.x));
+        break;
+      // La pelea a saltos de Melissa (T-065, ML-10): desde la casilla de la que sale y la que llega.
+      case 'flightWarned':
+        cues.push(at('melissaMark', event.from.col + 0.5));
+        break;
+      case 'flew':
+        cues.push(at('melissaTakeoff', event.from.col + 0.5));
+        break;
+      case 'flightLanded':
+        cues.push(at('melissaLand', event.cell.col + 0.5));
         break;
       case 'overloaded':
         if (event.active) cues.push(centered('overloadOn'));
@@ -211,25 +225,33 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
  * (MI-06), el golpe al caer en ella al empezar el ataque (y, si aplasto algo, lo que suena al romperse: la planta, el muro o
  * el hielo, MI-08) y el retumbo al despertar (MI-05). `before`, el estado de antes del paso de la ronda: con el se sabe que
  * aplasto y donde despierta; sin el, lo aplastado suena a planta y el despertar sale sin paneo.
+ *
+ * Melissa (T-065), en su brote (lo dice `before`): un zumbido al marcar su sombra, su golpe blando al posarse y, al soltar el
+ * escudo, el del escudo que se vacia. Su corneta (ML-08) suena con su grito, `mail`, entera aunque el juego vaya mas deprisa.
  */
 export function roundCues(events: readonly RoundEvent[], rounds: number, before?: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
+  const melissa = before !== undefined && sleeperOf(before.outbreak) === 'melissa';
   for (const event of events) {
     if (event.type === 'attackStarted') cues.push(centered('attackStarted'));
     else if (event.type === 'roundCleared' && event.index + 1 < rounds) cues.push(centered('roundCleared'));
     // Morris suelta un gusano (T-042, MR-07): un plop por el lado de los agujeros, de donde sale.
     else if (event.type === 'brooded') cues.push(at('morrisBrood', BOARD.columns));
-    else if (event.type === 'landingMarked') cues.push(at('statueMark', event.cell.col + 0.5));
-    else if (event.type === 'statueLanded') {
+    else if (event.type === 'landingMarked') cues.push(at(melissa ? 'melissaMark' : 'statueMark', event.cell.col + 0.5));
+    else if (event.type === 'shout' && event.shout === 'mail') {
+      const boss = before?.enemies.find((enemy) => enemy.kind === 'melissa');
+      cues.push(boss ? at('melissaHorn', boss.x) : centered('melissaHorn'));
+    } else if (event.type === 'statueLanded') {
       const x = event.to.col + 0.5;
-      cues.push(at('statueLand', x));
+      cues.push(at(melissa ? 'melissaLand' : 'statueLand', x));
       if (event.crushed) {
         const kind = before?.plants[event.crushed.lane]?.[event.crushed.col]?.kind;
         cues.push(at(kind === 'wall' ? 'wallBreak' : kind === 'ice' ? 'iceBreak' : 'plantDestroyed', event.crushed.col + 0.5));
       }
     } else if (event.type === 'statueWoke') {
       const statue = before?.enemies.find((enemy) => enemy.id === event.enemyId);
-      cues.push(statue ? at('statueWake', statue.x) : centered('statueWake'));
+      const id = melissa ? 'melissaShield' : 'statueWake';
+      cues.push(statue ? at(id, statue.x) : centered(id));
     }
   }
   return cues;

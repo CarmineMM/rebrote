@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { BOARD, ENEMY_LEVELS, OUTBREAKS, STARTING_BALANCE_FLOOR } from '../config/balance';
+import { ENEMY_LEVELS, OUTBREAKS, STARTING_BALANCE_FLOOR } from '../config/balance';
 import { actOf } from './acts';
 import { createMatch } from './match';
 import { belowStartingFloor, isOutbreakOpen, isOutbreakReady, outbreakNumber, outbreakScript, roundCount, type OutbreakScript } from './outbreaks';
 import { lastOutbreak, ownedSoFar, readyOutbreaks, routeStops } from './route';
-import { carriedFeatures, isBossPreparing, levelCapAt, newFeaturesAt, roundUnlocks, stepRound, unlockedAt, unlockPresenter } from './rounds';
+import { bossFirstSeenRound, bossRoundIndex, carriedFeatures, isBossPreparing, levelCapAt, newFeaturesAt, roundUnlocks, unlockedAt, unlockPresenter } from './rounds';
 import { troopHome, troopVariant } from './variants';
 
 /**
- * El brote 6, el de Melissa, en preparacion (T-063; B6-01 a B6-06 cerradas por Carmine el 13 dic 2026, y el saldo, 700, ese
- * mismo dia): existe y se juega en desarrollo, pero el jugador no lo ve. Sus tropas son la familia del correo con el color de
- * Melissa, el tope de nivel sigue en 5 y, desde aqui, ningun brote empieza con menos de 700 monedas.
+ * El brote 6, el de Melissa (T-063; B6-01 a B6-06 cerradas por Carmine el 13 dic 2026, y el saldo, 700, ese mismo dia), con su
+ * jefa desde T-065: se abre al vencer a Michelangelo y es el ultimo de la beta. Sus tropas son la familia del correo con el color
+ * de Melissa, el tope de nivel sigue en 5 y, desde aqui, ningun brote empieza con menos de 700 monedas. Las reglas de Melissa,
+ * en `melissaBoss.test.ts`.
  */
 
 const MELISSA = 'melissa' as const;
@@ -18,25 +19,28 @@ const MELISSA = 'melissa' as const;
 const MAIL_TROOPS = ['copycat', 'copycatArmored', 'copycatSpitter', 'minstrel', 'skipper'];
 const EVERY_OUTBREAK = OUTBREAKS.map((outbreak) => outbreak.id);
 const BEFORE = EVERY_OUTBREAK.filter((id) => id !== MELISSA);
-const HOLE_X = BOARD.columns + 0.75;
 
-describe('brote 6 en preparacion (T-063)', () => {
-  it('es el sexto de la lista, sin jefe todavia', () => {
+describe('brote 6 con su jefa (T-063 y T-065)', () => {
+  it('es el sexto de la lista, con Melissa de jefa', () => {
     expect(outbreakNumber(MELISSA)).toBe(6);
-    expect(outbreakScript(MELISSA).boss).toBeNull();
-    expect(isOutbreakReady(MELISSA)).toBe(false);
+    expect(outbreakScript(MELISSA).boss).toBe(MELISSA);
+    expect(isOutbreakReady(MELISSA)).toBe(true);
   });
 
-  it('el jugador no lo puede jugar, aunque haya vencido a Michelangelo: en la ruta sigue por llegar', () => {
-    expect(isOutbreakOpen(MELISSA, BEFORE)).toBe(false);
-    expect(readyOutbreaks()).not.toContain(MELISSA);
-    const stops = routeStops(BEFORE);
-    expect(stops.some((stop) => stop.kind === 'outbreak' && stop.id === MELISSA)).toBe(false);
-    expect(stops).toContainEqual({ kind: 'soon', number: 6 });
+  it('se abre en la ruta al vencer a Michelangelo, y no antes', () => {
+    expect(isOutbreakOpen(MELISSA, BEFORE.filter((id) => id !== 'michelangelo'))).toBe(false);
+    expect(isOutbreakOpen(MELISSA, BEFORE)).toBe(true);
+    expect(readyOutbreaks()).toContain(MELISSA);
+    expect(routeStops(BEFORE).slice(-4)).toEqual([
+      { kind: 'outbreak', id: 'michelangelo', standing: 'defeated', current: false },
+      { kind: 'outbreak', id: MELISSA, standing: 'open', current: true },
+      { kind: 'soon', number: 7 },
+      { kind: 'final' },
+    ]);
   });
 
-  it('no cambia el aviso de beta: el ultimo brote sigue siendo el de Michelangelo', () => {
-    expect(lastOutbreak()).toBe('michelangelo');
+  it('el aviso de beta pasa a salir tras vencerla: es el ultimo brote', () => {
+    expect(lastOutbreak()).toBe(MELISSA);
   });
 
   it('se juega afuera, en el viaje: su escenario y su musica', () => {
@@ -63,19 +67,13 @@ describe('brote 6 en preparacion (T-063)', () => {
     expect(unlockPresenter(MELISSA, 0)).toBe('ada');
   });
 
-  it('nadie se prepara a la derecha: no tiene jefe hasta T-065', () => {
+  it('nadie se prepara a la derecha: Melissa ya esta en el tablero, tras su escudo', () => {
     for (let i = 0; i < roundCount(MELISSA); i++) expect(isBossPreparing(createMatch(5000, i, MELISSA)), `ronda ${i + 1}`).toBe(false);
   });
 
-  it('al acabar su ultima ronda se gana, como un brote en preparacion', () => {
-    const last = roundCount(MELISSA) - 1;
-    const prep = createMatch(5000, last, MELISSA);
-    const attacking = stepRound(prep, prep.round.prepMs, HOLE_X, () => 0).state;
-    const groups = outbreakScript(MELISSA).rounds[last].groups.length;
-    const empty = { ...attacking, enemies: [], round: { ...attacking.round, released: groups, waiting: [] } };
-    const events = stepRound(empty, 16, HOLE_X, () => 0).events;
-    expect(events).toContainEqual(expect.objectContaining({ type: 'roundCleared', index: last }));
-    expect(events).toContainEqual({ type: 'won' });
+  it('se prepara en la ronda 7 (Boxer cuenta quien fue) y pelea en la 8 (ML-15)', () => {
+    expect(bossFirstSeenRound(MELISSA)).toBe(6);
+    expect(bossRoundIndex(MELISSA)).toBe(7);
   });
 });
 
@@ -96,14 +94,15 @@ describe('saldo minimo desde el brote 6 (B6-03)', () => {
 describe('sus tropas (B6-01) y su nivel (B6-04)', () => {
   const rounds = outbreakScript(MELISSA).rounds;
   const kinds = new Set(rounds.flatMap((round) => round.groups.map((group) => group.kind)));
+  const troops = [...kinds].filter((kind) => kind !== MELISSA);
 
-  it('saca la familia del correo, toda, sin los Lurker ni ningun gusano', () => {
-    expect([...kinds].sort()).toEqual([...MAIL_TROOPS].sort());
-    for (const kind of kinds) expect(['elkCloner', 'brain'], kind).toContain(troopHome(kind));
+  it('saca la familia del correo, toda, sin los Lurker ni ningun gusano, y a Melissa', () => {
+    expect([...kinds].sort()).toEqual([...MAIL_TROOPS, MELISSA].sort());
+    for (const kind of troops) expect(['elkCloner', 'brain'], kind).toContain(troopHome(kind));
   });
 
   it('todas salen con el color de Melissa; en sus brotes de origen y en los de Morris y Michelangelo, como siempre', () => {
-    for (const kind of kinds) expect(troopVariant(kind, MELISSA), kind).toBe(MELISSA);
+    for (const kind of troops) expect(troopVariant(kind, MELISSA), kind).toBe(MELISSA);
     expect(troopVariant('copycat', 'elkCloner')).toBeNull();
     expect(troopVariant('skipper', 'brain')).toBeNull();
     expect(troopVariant('copycat', 'morris')).toBe('morris');
@@ -119,11 +118,14 @@ describe('sus tropas (B6-01) y su nivel (B6-04)', () => {
     expect(firstRound('copycatArmored')).toBe(5);
   });
 
-  it('rondas 1 y 2, del 4 al 7; 3 y 4, del 4 al 8; de la 5 a la 8, del 5 al 9; ninguna con nivel fijo todavia', () => {
+  it('rondas 1 y 2, del 4 al 7; 3 y 4, del 4 al 8; de la 5 a la 8, del 5 al 9; con nivel fijo, solo el envio y la escolta', () => {
     const { from4to7, from4to8, high } = ENEMY_LEVELS.tables;
     expect(rounds.map((round) => round.levels)).toEqual([from4to7, from4to7, from4to8, from4to8, high, high, high, high]);
     expect(Object.keys(high).map(Number)).toEqual([5, 6, 7, 8, 9]);
-    for (const round of rounds) expect(round.groups.every((group) => group.level === undefined && group.haste === undefined)).toBe(true);
+    for (const round of rounds) {
+      const fixed = round.groups.filter((group) => group.level !== undefined || group.haste !== undefined);
+      expect(fixed.every((group) => group.shout === 'mail' || (group.kind === 'minstrel' && group.level === 10))).toBe(true);
+    }
   });
 });
 

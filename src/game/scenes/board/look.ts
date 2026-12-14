@@ -2,16 +2,12 @@
  * Aspecto y ritmo del tablero (`LOOK`), atajos de desarrollo (`DEBUG`) y prueba de rendimiento (`STRESS`).
  *
  * Aspecto y ritmo del tablero (T-059, antes en `BoardScene.ts`): colores, tamanos, textos y tiempos de lo que pinta la
- * escena (`LOOK`), la espera de la estatua de Michelangelo, los atajos de desarrollo (`DEBUG`) y la prueba de rendimiento
+ * escena (`LOOK`), los atajos de desarrollo (`DEBUG`) y la prueba de rendimiento
  * de la tecla H (`STRESS`).
  *
  * Solo aspecto y ritmo de las animaciones: los numeros de juego viven en `balance.ts` (regla 2).
  */
 import type { EnemyKind } from '../../core/combat';
-import { STATUE_LOOK } from '../../view/michelangeloView';
-
-/** Lo que tarda la estatua de Michelangelo en caer en su casilla (T-056): lo aplastado se va y el suelo tiembla entonces. */
-export const MICHELANGELO_LANDING_MS = { leap: STATUE_LOOK.leap.ms, drop: STATUE_LOOK.drop.ms } as const;
 
 export const LOOK = {
   highlightOk: 0xfff7d6,

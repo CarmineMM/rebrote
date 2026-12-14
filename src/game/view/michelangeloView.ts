@@ -3,13 +3,12 @@
  * duerme en el tablero desde la ronda 1. Dormida respira despacio y suelta alguna "z"; al recibir balas salta polvo de marmol;
  * al vaciarse destella y vuelve llena (MI-03). En cada cambio de ronda salta a su casilla nueva en una parabola y cae con un
  * golpe que aplasta lo que haya, diciendo su frase (MI-08). Al despertar se le encienden las grietas y los ojos, y camina
- * meciendose hacia la salida, mordiendo al paso. Al caer se desmorona en esquirlas. Tambien `StatueMark`, la casilla agrietada
- * a la que va a saltar (MI-06). No decide nada (ADR-0008): todo sale del estado y de los eventos que le cuenta la escena.
+ * meciendose hacia la salida, mordiendo al paso. Al caer se desmorona en esquirlas. Tambien el aspecto de la casilla agrietada
+ * a la que va a saltar (MI-06, `statueMarkLook` para `sleeperMark.ts`). No decide nada (ADR-0008): todo sale del estado y de los eventos que le cuenta la escena.
  *
  * `MichelangeloView`: dormida respira y suelta "z"; `appear` cae del cielo, `leap` salta en parabola de la casilla de
  * antes a la nueva, `refilled` destella al vaciarse y `woke` le enciende las grietas; despierta se mece al andar y
- * muerde al paso. `StatueMark` sigue a `RoundState.landing`: la casilla a la que saltara, con un borde ambar que late y
- * una silueta transparente de la estatua encima.
+ * muerde al paso.
  */
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
@@ -19,9 +18,11 @@ import type { Cell } from '../core/board';
 import { isAsleep, type Enemy } from '../core/combat';
 import { BossBubble, type BubbleStyle } from './bossBubble';
 import type { Effects } from './effects';
-import { DEPTH, entityDepth, perspective } from './layout';
+import { entityDepth, perspective } from './layout';
+import type { MarkLook } from './sleeperMark';
 import { STATUE_DESIGN, STATUE_RIGS, STATUE_SIZE, type Point, type StatueDesign, type StatueMood, type StatueRig } from './michelangeloArt';
-import { FLAME_SIZE, FROST_SIZE, STATUE_TEX, TEX, artInv } from './textures';
+import { STATUE_TEX } from './sleeperTextures';
+import { FLAME_SIZE, FROST_SIZE, TEX, artInv } from './textures';
 import type { EnemyView } from './wormView';
 import { text } from '../../i18n';
 
@@ -548,79 +549,18 @@ export class MichelangeloView implements EnemyView {
   }
 }
 
-/**
- * La casilla a la que va a saltar la estatua (T-056, MI-06): se agrieta al empezar la preparacion y late hasta que empieza el
- * ataque. Encima, una silueta transparente de la estatua que sube y baja: asi se lee de un vistazo tambien a 568 x 320. Va en
- * el suelo, por debajo de las plantas y los enemigos.
- */
-export class StatueMark {
-  private readonly cracks: Phaser.GameObjects.Image;
-  private readonly ghost: Phaser.GameObjects.Image;
-  private readonly beat: Pulse = { v: 0 };
-  private cell: Cell | null = null;
-
-  constructor(
-    private readonly scene: Phaser.Scene,
-    private readonly fx: Effects,
-    design: StatueDesign = STATUE_DESIGN,
-  ) {
-    const { figure } = STATUE_SIZE;
-    this.cracks = scene.add.image(0, 0, STATUE_TEX.mark).setDepth(DEPTH.groundFx + 1).setVisible(false);
-    this.ghost = scene.add
-      .image(0, 0, STATUE_TEX.figure(design, 'sleep'))
-      .setOrigin(figure.footX / figure.width, figure.footY / figure.height)
-      .setTintMode(Phaser.TintModes.FILL)
-      .setTint(0xffe2a0)
-      .setVisible(false);
-    scene.tweens.add({ targets: this.beat, v: 1, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
-  }
-
-  /** Lo que marca ahora: la casilla de la preparacion (`RoundState.landing`), o null si no hay. Con `animate`, se agrieta. */
-  sync(cell: Cell | null, animate = true): void {
-    const same = cell && this.cell && cell.lane === this.cell.lane && cell.col === this.cell.col;
-    if (!same) {
-      if (this.cell) this.hide();
-      if (cell) this.show(cell, animate);
-    }
-    if (!this.cell) return;
-    const foot = { x: this.cell.col + 0.5, y: this.cell.lane + STATUE_LOOK.footY };
-    const at = perspective.toScreen(foot);
-    const width = perspective.cellWidthAt(foot);
-    const { mark } = STATUE_SIZE;
-    const grow = this.cracks.getData('grow') ?? 1;
-    const ground = perspective.toScreen({ x: this.cell.col + 0.5, y: this.cell.lane + 0.55 });
-    this.cracks
-      .setPosition(ground.x, ground.y)
-      .setDisplaySize(width * 0.98 * grow, ((width * 0.98 * mark.height) / mark.width) * 0.72 * grow)
-      .setAlpha(0.85 + 0.15 * this.beat.v);
-    const scale = (width / STATUE_LOOK.unitsPerCell) * STATUE_LOOK.size * artInv();
-    this.ghost
-      .setPosition(at.x, at.y - width * (0.12 + 0.08 * this.beat.v))
-      .setScale(scale * grow)
-      .setAlpha((0.3 + 0.18 * this.beat.v) * grow)
-      .setDepth(entityDepth(at.y) + 30);
-  }
-
-  private show(cell: Cell, animate: boolean): void {
-    this.cell = cell;
-    this.cracks.setVisible(true).setData('grow', animate ? 0 : 1);
-    this.ghost.setVisible(true);
-    if (!animate) return;
-    const grow = { v: 0 };
-    this.scene.tweens.add({ targets: grow, v: 1, duration: 420, ease: 'Back.Out', onUpdate: () => this.cracks.setData('grow', grow.v) });
-    const at = perspective.toScreen({ x: cell.col + 0.5, y: cell.lane + 0.55 });
-    this.fx.dirt(at.x, at.y, 6);
-  }
-
-  private hide(): void {
-    this.cell = null;
-    this.cracks.setVisible(false);
-    this.ghost.setVisible(false);
-  }
-
-  destroy(): void {
-    this.scene.tweens.killTweensOf(this.beat);
-    this.cracks.destroy();
-    this.ghost.destroy();
-  }
+/** La casilla a la que va a saltar (T-056, MI-06): el suelo agrietado, con la silueta de la estatua encima (`sleeperMark.ts`). */
+export function statueMarkLook(design: StatueDesign = STATUE_DESIGN): MarkLook {
+  const { figure, mark } = STATUE_SIZE;
+  return {
+    mark: STATUE_TEX.mark,
+    markSize: mark,
+    ghost: STATUE_TEX.figure(design, 'sleep'),
+    ghostOrigin: { x: figure.footX / figure.width, y: figure.footY / figure.height },
+    ghostPerCell: STATUE_LOOK.size / STATUE_LOOK.unitsPerCell,
+    footY: STATUE_LOOK.footY,
+    ghostLift: 0.12,
+    ghostTint: 0xffe2a0,
+    ghostAlpha: 0.48,
+  };
 }

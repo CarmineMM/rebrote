@@ -1,6 +1,6 @@
 # [Jefe] Melissa, la Mensajera: escudo, vuelos al azar y envío masivo con corneta
 
-- **Estado:** Pendiente
+- **Estado:** Completada (14 dic 2026, 0.21.0)
 - **Prioridad:** Alta
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-063 (el brote 6 en preparación) y T-064 (la ballesta, para medir el brote con ella)
@@ -62,47 +62,47 @@ Cerrado por Carmine el 13 dic 2026: parecida a Michelangelo pero con escudo; apa
 
 ### Tras el escudo (rondas 1 a 7)
 
-- [ ] Aparece al empezar el ataque de la ronda 1 donde diga ML-02, con su casilla marcada ya en la preparación (su sombra en el suelo).
-- [ ] En cada cambio de ronda se marca la casilla siguiente (ML-03, ML-04) y, al empezar el ataque, vuela ahí: otro carril cada ronda y una columna más cerca en las rondas pares (2, 4, 6 y 8). Nunca repite carril.
-- [ ] Al posarse sigue ML-04: casilla libre si la hay; si no, aplasta lo de la elegida, sin devolver nada.
-- [ ] Su escudo (ML-05) lo bajan las balas, los virotes, la quemadura, la granada y las explosiones de mina; al vaciarse vuelve lleno con su crecimiento (ML-16).
-- [ ] Vaciarlo en el ataque de las rondas 1 a 7 acaba la ronda con el premio de T-061 ("¡Premio por rapidez!"); en la preparación y en la ronda 8, suelta 25.
-- [ ] Tapa su carril (ML-06): las balas chocan; el virote de la ballesta da al escudo y sigue a los de detrás.
-- [ ] Ocupa su casilla: no se siembra, no se monta ni se recoloca ahí. Las tropas pasan sin pararse. Las minas no la detectan (ML-07).
-- [ ] No cuenta para acabar la ronda.
+- [x] Aparece al empezar el ataque de la ronda 1 donde diga ML-02, con su casilla marcada ya en la preparación (su sombra en el suelo).
+- [x] En cada cambio de ronda se marca la casilla siguiente (ML-03, ML-04) y, al empezar el ataque, vuela ahí: otro carril cada ronda y una columna más cerca en las rondas pares (2, 4, 6 y 8). Nunca repite carril.
+- [x] Al posarse sigue ML-04: casilla libre si la hay; si no, aplasta lo de la elegida, sin devolver nada.
+- [x] Su escudo (ML-05) lo bajan las balas, los virotes, la quemadura, la granada y las explosiones de mina; al vaciarse vuelve lleno con su crecimiento (ML-16).
+- [x] Vaciarlo en el ataque de las rondas 1 a 7 acaba la ronda con el premio de T-061 ("¡Premio por rapidez!"); en la preparación y en la ronda 8, suelta 25.
+- [x] Tapa su carril (ML-06): las balas chocan; el virote de la ballesta da al escudo y sigue a los de detrás.
+- [x] Ocupa su casilla: no se siembra, no se monta ni se recoloca ahí. Las tropas pasan sin pararse. Las minas no la detectan (ML-07).
+- [x] No cuenta para acabar la ronda.
 
 ### El envío masivo
 
-- [ ] Al empezar cada ataque, tras posarse, toca la corneta 1,5 s (la animación y el sonido empiezan juntos) y grita "¡Correo para todos!".
-- [ ] Al acabar el toque sale una tropa por cada carril, las cinco a la vez, al 50 % de su velocidad, con la tropa y el nivel de ML-09.
-- [ ] Sus copias (las de los Copycat) heredan lo lento.
-- [ ] Una ronda tumbada no deja el envío a medias: si la corneta ya sonó, las tropas caen con las demás.
+- [x] Al empezar cada ataque, tras posarse, toca la corneta 1,5 s (la animación y el sonido empiezan juntos) y grita "¡Correo para todos!".
+- [x] Al acabar el toque sale una tropa por cada carril, las cinco a la vez, al 50 % de su velocidad, con la tropa y el nivel de ML-09.
+- [x] Sus copias (las de los Copycat) heredan lo lento.
+- [x] Una ronda tumbada no deja el envío a medias: si la corneta ya sonó, las tropas caen con las demás.
 
 ### La pelea final (ML-10: a saltos)
 
-- [ ] En la ronda 8, tras su escolta (ML-11), deja el escudo y pelea a saltos (ML-10), con su vida, su barra y su ficha de pelea.
-- [ ] Cada salto marca su casilla 2 s antes; en el aire no le dan las balas ni las minas; si salta desde la columna de la salida, se pierde la partida.
-- [ ] Al vencerla caen todos con ella y se gana el brote.
+- [x] En la ronda 8, tras su escolta (ML-11), deja el escudo y pelea a saltos (ML-10), con su vida, su barra y su ficha de pelea.
+- [x] Cada salto marca su casilla 2 s antes; en el aire no le dan las balas ni las minas; si salta desde la columna de la salida, se pierde la partida.
+- [x] Al vencerla caen todos con ella y se gana el brote.
 
 ### Se ve, se oye y se cuenta
 
-- [ ] Tres propuestas en `/proposals/jefes.html` (ML-01) y la elegida en el juego, animada: el escudo que encaja los golpes, la corneta que se levanta, el vuelo y la sombra. Respeta los niveles gráficos y la escala de arte.
-- [ ] Su barra: "Escudo · se recupera" tras el escudo; su vida en la pelea. Su ficha cuenta el escudo, que tumbarla acaba la ronda, el envío masivo y cómo pelea.
-- [ ] Sus frases (ML-12) en su bocadillo, en español e inglés.
-- [ ] Sus sonidos (ML-13) con su regla en `cues.ts` y su test. A ×1,5 y ×2 la corneta suena entera aunque las tropas salgan antes.
-- [ ] Lo que cuenta Boxer y los comentarios (ML-14).
+- [x] Tres propuestas en `/proposals/jefes.html` (ML-01) y la elegida en el juego, animada: el escudo que encaja los golpes, la corneta que se levanta, el vuelo y la sombra. Respeta los niveles gráficos y la escala de arte.
+- [x] Su barra: "Escudo · se recupera" tras el escudo; su vida en la pelea. Su ficha cuenta el escudo, que tumbarla acaba la ronda, el envío masivo y cómo pelea.
+- [x] Sus frases (ML-12) en su bocadillo, en español e inglés.
+- [x] Sus sonidos (ML-13) con su regla en `cues.ts` y su test. A ×1,5 y ×2 la corneta suena entera aunque las tropas salgan antes.
+- [x] Lo que cuenta Boxer y los comentarios (ML-14).
 
 ### Calidad
 
-- [ ] Lo de la estatua se generaliza (jefes que esperan en el tablero, con lo propio de cada uno en sus números), sin copiar `statue.ts` ni `statueTopple.ts`. El test de `BOSS_FREE_COLUMNS` recorre también a Melissa.
-- [ ] Números en `balance` (un `MELISSA` en `bosses.ts` y su vida en `ENEMIES`), PROVISIONAL; el guion en un `melissaRounds.ts`.
-- [ ] Si cambia la forma de `MatchState`, sube `SAVE_VERSION` (regla 8).
-- [ ] El brote 6 se abre en la ruta al vencer a Michelangelo (`boss: 'melissa'`) y el aviso de beta pasa a salir tras vencerla.
-- [ ] Catálogo: `BOSS_NUMBERS` y `ENRAGES` (regla 16).
-- [ ] Simulación: el bot juega el brote 6 con y sin ballestas, con nivel base 1, 3 y 5; resultados anotados en `09-brote-6-melissa.md` ("Simulación (T-065)"), incluidas las partidas perdidas por mala suerte con los vuelos al azar. Con ese resultado, Carmine decide B6-05 (el tope de nivel de las plantas).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12: un brote y su jefe es versión menor) y línea nueva en `CHANGELOG.md`.
+- [x] Lo de la estatua se generaliza (jefes que esperan en el tablero, con lo propio de cada uno en sus números), sin copiar `statue.ts` ni `statueTopple.ts`. El test de `BOSS_FREE_COLUMNS` recorre también a Melissa.
+- [x] Números en `balance` (un `MELISSA` en `bosses.ts` y su vida en `ENEMIES`), PROVISIONAL; el guion en un `melissaRounds.ts`.
+- [x] Si cambia la forma de `MatchState`, sube `SAVE_VERSION` (regla 8).
+- [x] El brote 6 se abre en la ruta al vencer a Michelangelo (`boss: 'melissa'`) y el aviso de beta pasa a salir tras vencerla.
+- [x] Catálogo: `BOSS_NUMBERS` y `ENRAGES` (regla 16).
+- [x] Simulación: el bot juega el brote 6 con y sin ballestas, con nivel base 1, 3 y 5; resultados anotados en `09-brote-6-melissa.md` ("Simulación (T-065)"), incluidas las partidas perdidas por mala suerte con los vuelos al azar. Con ese resultado, Carmine decide B6-05 (el tope de nivel de las plantas).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12: un brote y su jefe es versión menor) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 

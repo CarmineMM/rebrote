@@ -313,6 +313,27 @@ export const ENEMIES = {
     /** Cabe en su casilla: dormido, su hocico queda dentro de ella. */
     halfLength: 0.45,
   },
+  /**
+   * Melissa, la Mensajera (T-065), jefa del brote 6. Espera en el tablero tras su escudo desde la ronda 1 (`MELISSA`, con las
+   * reglas de la estatua). Estos numeros son los de la pelea, al final de la ultima ronda (ML-10): suelta el escudo y vuela a
+   * saltos de casilla en casilla hacia la salida (`MELISSA.fight`), sin andar ni morder. Si salta desde la columna de la salida,
+   * se pierde la partida; al caer se gana: no da moneda.
+   */
+  melissa: {
+    reward: 0,
+    /** ML-10: 8000; 8800 con la fuerza de todos, unos 60 s para tumbarla entre salto y salto. PROVISIONAL. */
+    hp: 8000,
+    /** No anda: vuela a saltos (`MELISSA.fight`). */
+    speed: 0,
+    attack: 'bite',
+    /** No muerde: posada, solo espera a su siguiente salto. */
+    biteDamage: 0,
+    biteIntervalMs: 1200,
+    firstBiteMs: 600,
+    reach: 0.8,
+    /** Cabe en su casilla, como la estatua: su escudo queda dentro de ella. */
+    halfLength: 0.45,
+  },
 } as const;
 
 /**

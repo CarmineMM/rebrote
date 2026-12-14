@@ -106,7 +106,7 @@ Aviso: la historia del origen del nombre del virus no se cuenta en el juego, ni 
 - **Ada,** que presenta la ballesta y, desde aquí, comenta en el viaje (T-062).
 - **El envío masivo:** cada ataque empieza con un toque de corneta y una tropa por carril, despacio (T-065).
 - **700 monedas al empezar** (decidido por Carmine, B6-03): cien más que los brotes 4 y 5, sin que nadie lo explique en la historia. Primero fueron 1200, el doble; Carmine lo bajó a 700 el 13 dic 2026, al empezar T-063. Desde el brote 6, ningún brote empieza con menos: es la regla de inicio desde aquí (`STARTING_BALANCE_FLOOR`, con su test).
-- El tope de nivel de las plantas sigue en 5; se decide el nuevo con la simulación de T-065 (B6-05 de T-063).
+- El tope de nivel de las plantas sigue en 5; lo decide Carmine con la simulación de T-065 (B6-05 de T-063; resultados en "Simulación (T-065)").
 
 ## Tropas (decidido el 13 dic 2026 con la recomendación, B6-01 y B6-02 de T-063)
 
@@ -177,6 +177,17 @@ Las tres opciones que se valoraron:
 | La pelea | Camina recto mordiendo | A saltos por el tablero |
 | Lo que la contrarresta | Sembrar lejos de su camino | La ballesta y la defensa repartida |
 
+### Hecho en T-065 (14 dic 2026)
+
+Lo que no decían ML-01 a ML-16 y se decidió al hacerlo; las reglas enteras están en `mecanicas/jefes.md`:
+- **La casilla marcada es la definitiva.** Se elige al empezar la preparación entre las libres de la columna; si después el jugador siembra en ella, al posarse la aplasta. La sombra avisa.
+- **En la pelea ocupa su casilla mientras está posada** (no se siembra ahí), como tras el escudo. En el aire, no.
+- **El vuelo de la pelea dura 0,9 s** (`MELISSA.fight.airMs`, PROVISIONAL). El hielo alarga su descanso (los 12 s), no el aviso ni el vuelo, como el salto de Creeper.
+- **La escolta no grita:** el único grito del brote es el de la corneta. La corneta sale de su campana con el grito escrito, sin tapar la frase de posarse en su bocadillo.
+- **El sonido de soltar el escudo** es el mismo que el del escudo que se vacía (`melissaShield`): un sobre que se rasga.
+- **Una partida que empieza más tarde** (en desarrollo, `?brote=6` con otra ronda) la pone donde le tocaría tras sus vuelos.
+- **Aspecto:** las tres propuestas (sobre, panal y buzón) en `/proposals/jefes.html`; el juego usa el sobre (`MELISSA_DESIGN`) hasta que Carmine elija. La corneta, con tres alternativas de 1,5 s en `/tests/sonidos.html`: metal sintetizado (la del juego), chiptune de cuatro notas y un saxo grabado (Kenney, CC0).
+
 ## Rondas (decidido el 13 dic 2026, T-063 y T-065)
 
 8 rondas (Carmine; primero pidió 9 y luego bajó a 8). Columna de Melissa contando desde la salida: aparece en la 9, avanza una en las rondas pares y empieza la ronda 8 en la columna 5, con las cuatro primeras libres (regla de T-061: al menos tres). Cambia de carril en cada ronda.
@@ -205,13 +216,45 @@ Las tres opciones que se valoraron:
 
 - Melissa no pide potencia: pide repartir. Su carril cambia cada ronda y el envío llega por los cinco.
 - La ballesta no es obligatoria, pero sin ella el carril de Melissa se queda sin defensa de lo que viene detrás.
-- Se mide con `npm run sim`: el bot ya monta ballestas (T-064, "En la simulación"); el brote 6 se mide en T-065.
+- Se mide con `npm run sim`: el bot ya monta ballestas (T-064, "En la simulación"); el brote 6, en "Simulación (T-065)".
+
+## Simulación (T-065, 14 dic 2026)
+
+Con `npm run sim` (`src/game/sim/outbreaks.sim.ts`, "brote 6"): el bot del brote 5 que usa área y disparadoras de 3 cañones y esquiva la casilla marcada (y, en la pelea, la sombra de Melissa), con y sin ballestas, con nivel base 1, 3 y 5; 10 partidas de cada, con azar fijo. Para las perdidas por mala suerte, cada combate final perdido se vuelve a jugar 10 veces desde que empezó, con el mismo tablero y las mismas tropas y otros dados del combate (sobre todo, los vuelos): si gana la mitad o más de las repeticiones, se perdió por mala suerte (`replayBossFight`).
+
+| Bot | Nivel base | Ganadas | Llegan a la ronda 8 | Pierden la pelea final | Por mala suerte | Partida | Pelea final |
+|---|---|---|---|---|---|---|---|
+| Sin ballestas | 1 | 1 de 10 | 8 | 7 | 0 | 11,3 min | 116 s |
+| Sin ballestas | 3 | 9 de 10 | 10 | 1 | 1 (7 de 10 repeticiones ganadas) | 11,6 min | 98 s |
+| Sin ballestas | 5 | 10 de 10 | 10 | 0 | 0 | 9,8 min | 80 s |
+| Con ballestas | 1 | 0 de 10 | 9 | 9 | 0 | 11,8 min | 102 s |
+| Con ballestas | 3 | 1 de 10 | 10 | 9 | 1 (6 de 10) | 12,2 min | 113 s |
+| Con ballestas | 5 | 10 de 10 | 10 | 0 | 0 | 10,5 min | 80 s |
+
+- **Mala suerte con los vuelos: 2 de las 26 peleas finales perdidas.** Las demás se pierden porque el tablero no da: Melissa salta desde la columna de la salida con el 4 al 56 % de la vida (o las tropas se llevan las vidas antes), y con otros dados tampoco se gana (0 de 10 repeticiones en casi todas).
+- **Nunca aplasta nada** en las 60 partidas: siempre hay casilla libre y el bot no siembra en la marcada. Su amenaza es el envío y el escudo, como se quería (ML-04).
+- **En las partidas que llegan a la ronda 8 la tumban de 3 a 7 veces,** y el premio suma de 585 a 2153 monedas; con nivel base 5, 6 o 7 veces.
+- **Con nivel base 1 se puede perder la ronda 1** (1 de 10, la misma partida con y sin ballestas): el envío de cinco Copycat de nivel 6 llega con los de la ronda.
+- **Con ballestas el bot gana menos con nivel base 3** (1 de 10 frente a 9 de 10): monta una en cada carril al que vuela Melissa antes que nada, 150 cada una, y llega a la pelea con las disparadoras más bajas. Es cosa de cómo juega el bot más que de la ballesta: en los brotes 1 a 5 no cambiaba casi nada (T-064). Un jugador que la monta solo donde le hace falta no tiene por qué perder.
+- **Los brotes 1 a 5 dan lo mismo que antes de T-065** (comparado con `main`).
+
+La pelea a saltos sola, sin tropas: Melissa despierta donde despierta contra disparadoras de 3 cañones (fuego en la primera columna y hielo en la segunda); 30 peleas de cada, donde lo único al azar son sus vuelos.
+
+| Tablero | Nivel 1 | Nivel 3 | Nivel 5 |
+|---|---|---|---|
+| Lleno: tres columnas en cada carril | Cae en 30 de 30 (52 s) | 30 de 30 (38 s) | 30 de 30 (27 s) |
+| Desigual: tres columnas en los carriles 1, 3 y 5 y una en el 2 y el 4 | 17 de 30 (57 s) | 30 de 30 (48 s) | 30 de 30 (30 s) |
+| Corto: una columna en cada carril | 0 de 30 | 0 de 30 | 0 de 30 |
+
+Lo que decide es repartir: con un carril flojo de nivel 1 el azar decide casi la mitad; de nivel 3, ya no. Con una sola columna por carril no cae nunca, ni de nivel 5.
+
+**Para B6-05 (el tope de nivel de las plantas, lo decide Carmine):** con el tope en 5, el bot gana el brote con nivel base 3 (sin ballestas) o 5, y con nivel base 1 casi nunca. Subir el tope no hace falta para poder ganarlo; sí lo acortaría (con nivel base 5, la pelea final dura 80 s frente a 98 s con nivel base 3).
 
 ## Riesgos de diseño
 
 - **Que Melissa parezca Michelangelo con otro dibujo.** Dos jefes seguidos que duermen en el tablero y se acercan ronda a ronda. Lo que la separa es el envío, el carril al azar, posarse sin aplastar y la pelea a saltos (ML-04 y ML-10, cerradas así).
 - **El escudo podía crecer sin freno.** En 8 rondas se puede tumbar hasta 7 veces, y con el crecimiento de la estatua (compuesto, un 8 % por pieza) diez piezas lo multiplicarían por 1,8 en cada vaciado: más de sesenta veces al final. Por eso crece sobre su vida de partida y con tope (ML-16, cerrada).
-- **El azar puede ser injusto.** Que se pose delante de la mejor defensa o que, en la pelea, salte dos veces al carril sin nada. Lo compensan la sombra marcada antes, que nunca repite carril, recolocar y la ballesta. Se mira en la simulación cuántas partidas se pierden por mala suerte.
+- **El azar puede ser injusto.** Que se pose delante de la mejor defensa o que, en la pelea, salte dos veces al carril sin nada. Lo compensan la sombra marcada antes, que nunca repite carril, recolocar y la ballesta. En la simulación de T-065, 2 de 26 peleas finales perdidas fueron mala suerte ("Simulación (T-065)").
 - **La ronda 8 puede ser demasiado.** Cinco acorazados de nivel 10, lentos, más la escolta y la pelea. Si la simulación lo dice, el envío de la 8 puede ser de 3 carriles en vez de 5, o de nivel 9.
 - **Un brote largo.** 8 rondas, una menos que el de Morris. Con 700 monedas al empezar (cien más que el brote 5) y el premio por tumbarla, debería ir algo más deprisa que el brote 5; se mira en la simulación.
 - **Tropas repetidas por tercera vez.** Copycat ya salió en los brotes 2, 4 y 5. Lo nuevo del brote está en el envío y en la ballesta; las tropas nuevas llegan hacia el brote 10.

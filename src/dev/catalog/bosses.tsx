@@ -8,7 +8,7 @@
 import * as Phaser from 'phaser';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BRAIN, CREEPER, ELK_CLONER, ENEMIES, MICHELANGELO, MORRIS, OUTBREAKS } from '../../game/config/balance';
+import { BRAIN, CREEPER, ELK_CLONER, ENEMIES, MELISSA, MICHELANGELO, MORRIS, OUTBREAKS } from '../../game/config/balance';
 import { enemyMaxHp, isBoss, statueSleepHp, type BossKind } from '../../game/core/combat';
 import { BRAIN_DESIGN } from '../../game/view/brainArt';
 import { MORRIS_DESIGN } from '../../game/view/morrisArt';
@@ -31,16 +31,17 @@ const BOSS_NUMBERS: Record<BossKind, { readonly name: string; readonly values: o
   brain: { name: 'BRAIN', values: BRAIN },
   morris: { name: 'MORRIS', values: MORRIS },
   michelangelo: { name: 'MICHELANGELO', values: MICHELANGELO },
+  melissa: { name: 'MELISSA', values: MELISSA },
 };
 
 /**
- * Los que tienen fase 2 (cara roja, mas rapidos; Morris, ya retirado y con prisa, T-051; Michelangelo, despierto, T-056): se
- * ensena su ficha en las dos.
+ * Los que tienen fase 2 (cara roja, mas rapidos; Morris, ya retirado y con prisa, T-051; Michelangelo, despierto, T-056;
+ * Melissa, sin escudo, T-065): se ensena su ficha en las dos.
  */
-const ENRAGES: Record<BossKind, boolean> = { creeper: true, elkCloner: false, brain: true, morris: true, michelangelo: true };
+const ENRAGES: Record<BossKind, boolean> = { creeper: true, elkCloner: false, brain: true, morris: true, michelangelo: true, melissa: true };
 
-/** Lo que dice la casilla de su fase 2: Michelangelo (T-056) no se enfada, despierta. */
-const ENRAGE_LABEL: Partial<Record<BossKind, string>> = { michelangelo: 'Verlo despierto' };
+/** Lo que dice la casilla de su fase 2: Michelangelo (T-056) no se enfada, despierta; Melissa (T-065) suelta el escudo. */
+const ENRAGE_LABEL: Partial<Record<BossKind, string>> = { michelangelo: 'Verlo despierto', melissa: 'Verla sin escudo' };
 
 /** Un valor de `balance.ts` en una linea: numeros con su separador, listas separadas por comas y objetos por partes. */
 function flatten(values: object, prefix = ''): Array<[string, string]> {
@@ -88,16 +89,17 @@ function BossEntry({ boss, scene }: { boss: BossKind; scene: Phaser.Scene | null
             {outbreak && round ? `brote ${index + 1}, ronda ${roundIndex + 1} de ${outbreak.rounds.length}` : 'aún sin brote'} · vida en la partida{' '}
             {num(enemyMaxHp(boss))}
             {boss === 'michelangelo' ? ` despierto; dormido, ${num(statueSleepHp())} al aparecer en la ronda 1` : ''}
+            {boss === 'melissa' ? ` sin escudo; su escudo, ${num(statueSleepHp('melissa'))} al llegar en la ronda 1` : ''}
           </small>
         </h3>
         {round && (
           <ul className="cat-when">
             {round.groups.map((group, i) => (
-              <li key={i} className={group.shout === 'escort' ? 'is-escort' : ''}>
+              <li key={i} className={group.shout ? 'is-escort' : ''}>
                 <b>{clock(group.atMs)}</b> · {names[group.kind]}
                 {!isBoss(group.kind) && ` ×${group.lanes.length}`}
                 {group.level !== undefined ? ` · nivel ${group.level}` : ''}
-                {group.shout === 'escort' ? ' · escolta, con su grito' : ''}
+                {group.shout === 'escort' ? ' · escolta, con su grito' : group.shout === 'mail' ? ' · envío masivo, tras la corneta' : ''}
                 {!isBoss(group.kind) && group.atMs > bossAt ? ' · refuerzo mientras vive' : ''}
               </li>
             ))}

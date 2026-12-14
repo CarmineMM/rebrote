@@ -91,6 +91,15 @@ export type SfxId =
   | 'statueRefill'
   | 'statueWake'
   | 'michelangeloDefeated'
+  // Melissa (T-065): su voz en el bocadillo; la corneta del envio masivo, su sombra en la casilla a la que volara, posarse, el
+  // escudo que se vacia, despegar en la pelea y su derrota
+  | 'melissaTalk'
+  | 'melissaHorn'
+  | 'melissaMark'
+  | 'melissaLand'
+  | 'melissaShield'
+  | 'melissaTakeoff'
+  | 'melissaDefeated'
   // Poderes (T-021): recolocar; la granada que se lanza, cae y explota; el muro de hielo que brota, lo que le da, el bloque
   // que se rompe y el que se derrite
   | 'relocate'
@@ -259,6 +268,15 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   statueRefill: world(0.55, 1, 400, 0.5, 1, 0),
   statueWake: world(0.9, 1, 0, 0),
   michelangeloDefeated: world(0.9, 1, 0, 0),
+  // Melissa (T-065): la corneta suena una vez por ronda, entera aunque el juego vaya a x2 (los efectos no siguen la velocidad):
+  // una sola voz y sin variacion, para que suene siempre igual. Vuela una vez por ronda y, en la pelea, cada 12 s.
+  melissaTalk: world(0.45, 1, 300, 0.5, 1, 0),
+  melissaHorn: world(0.7, 1, 0, 0, 1, 0),
+  melissaMark: world(0.5, 1, 0, 0.4),
+  melissaLand: world(0.75, 1, 0, 0.3),
+  melissaShield: world(0.55, 1, 400, 0.5, 1, 0),
+  melissaTakeoff: world(0.6, 1, 0, 0.4),
+  melissaDefeated: world(0.9, 1, 0, 0),
   relocate: world(0.75, 1, 0, 0.5),
   grenadeThrow: world(0.6, 1, 0, 0.8),
   grenadeLand: world(0.6, 1, 0, 0.5),

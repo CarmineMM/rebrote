@@ -479,6 +479,47 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [digital('phaserDown3'), impact('impactMining_000', { delayMs: 200 }), impact('impactMining_002', { delayMs: 380, gainDb: -3 }), impact('footstep_concrete_003', { delayMs: 520, gainDb: -4 })],
     alternatives: [[scifi('explosionCrunch_001', { gainDb: -2 }), impact('impactMining_004', { delayMs: 250 })], [sfxr('powerDown'), impact('impactPlate_heavy_004', { delayMs: 300 })]],
   },
+  melissaTalk: {
+    about: 'Melissa habla en su bocadillo de carta (T-065): dos silabas agudas y zumbonas, de abeja con prisa',
+    pick: [sfxr('voiceBee'), sfxr('voiceBee', { rate: 1.15, delayMs: 110, gainDb: -3 })],
+    alternatives: [[sfxr('voiceHigh', { rate: 1.1 }), sfxr('buzz', { lengthMs: 200, fadeOutMs: 120, gainDb: -10 })], sfxr('chirp', { rate: 1.2 })],
+  },
+  melissaHorn: {
+    // ML-13: tres alternativas de 1,5 s, sin imitar el aviso de correo de ningun programa conocido. Carmine elige de oido en
+    // `/tests/sonidos.html`. La tercera es una grabacion CC0 de Kenney (Music Jingles, `jingles_SAX03`, un saxo de verdad,
+    // frenado al 70 % para que dure 1,5 s): si se elige, `npm run audio` la anota en `public/audio/LICENCIAS.md`.
+    about: 'La corneta de posta de Melissa (T-065, ML-08), 1,5 s antes del envio masivo: metal sintetizado en tres toques, ta-ta-taaa',
+    pick: [sfxr('hornBrass', { lengthMs: 260, fadeOutMs: 60 }), sfxr('hornBrass', { delayMs: 300, lengthMs: 260, fadeOutMs: 60 }), sfxr('hornBrassLong', { delayMs: 600, lengthMs: 900, fadeOutMs: 300 })],
+    alternatives: [
+      [sfxr('hornChip'), sfxr('hornChip', { rate: 1.26, delayMs: 250 }), sfxr('hornChip', { rate: 1.5, delayMs: 500 }), sfxr('hornChipLong', { delayMs: 750, lengthMs: 750, fadeOutMs: 300 })],
+      jingle('jingles_SAX03', { rate: 0.7 }),
+    ],
+  },
+  melissaMark: {
+    about: 'Melissa marca la casilla a la que volara (T-065, ML-03) o va a saltar en la pelea (ML-10): un zumbido de abeja',
+    pick: sfxr('buzz', { lengthMs: 520, fadeOutMs: 200 }),
+    alternatives: [[sfxr('buzz', { rate: 1.2, lengthMs: 400, fadeOutMs: 160 }), ui('drop_001', { delayMs: 300, gainDb: -8 })], scifi('forceField_000', { lengthMs: 500, fadeOutMs: 200, gainDb: -6 })],
+  },
+  melissaLand: {
+    about: 'Melissa se posa en su casilla (T-065): un golpe blando de saca llena de cartas y un revuelo de papel',
+    pick: [impact('impactSoft_heavy_001', { gainDb: -2 }), rpg('bookFlip2', { delayMs: 60, gainDb: -6 })],
+    alternatives: [[impact('impactSoft_medium_003'), rpg('bookPlace1', { delayMs: 40, gainDb: -4 })], [impact('impactPunch_medium_000', { rate: 0.8 }), rpg('cloth2', { delayMs: 50 })]],
+  },
+  melissaShield: {
+    about: 'El escudo de Melissa se vacia y vuelve lleno (T-065, ML-05): un sobre que se rasga y un destello',
+    pick: [rpg('bookFlip3', { rate: 1.2 }), ui('glass_004', { delayMs: 120, gainDb: -6 })],
+    alternatives: [[rpg('cloth3', { rate: 1.4 }), digital('powerUp2', { lengthMs: 300, fadeOutMs: 150, gainDb: -10 })], [ui('scratch_003'), ui('glass_003', { delayMs: 100 })]],
+  },
+  melissaTakeoff: {
+    about: 'Melissa despega en la pelea a saltos (T-065, ML-10): un zumbido que sube y un soplo de aire',
+    pick: [sfxr('buzz', { rate: 1.3, lengthMs: 420, fadeOutMs: 160 }), sfxr('jumpUp', { delayMs: 60, gainDb: -10 })],
+    alternatives: [[rpg('cloth1', { rate: 1.3 }), sfxr('buzz', { lengthMs: 300, fadeOutMs: 140, gainDb: -4 })], digital('phaserUp2', { lengthMs: 350, fadeOutMs: 160, gainDb: -6 })],
+  },
+  melissaDefeated: {
+    about: 'Cae Melissa (T-065): un apagon que baja y una lluvia de cartas',
+    pick: [digital('phaserDown3'), rpg('bookFlip1', { delayMs: 200 }), rpg('bookFlip2', { delayMs: 380, gainDb: -3 }), rpg('bookFlip3', { delayMs: 540, gainDb: -6 })],
+    alternatives: [[sfxr('powerDown'), rpg('bookPlace2', { delayMs: 260 })], [scifi('explosionCrunch_000', { gainDb: -4 }), rpg('cloth4', { delayMs: 200 })]],
+  },
   overloadOn: {
     about: 'Se enciende la sobrecarga (T-042): la alarma de una maquina sin recursos, que sube',
     // Elegido de oido por Carmine (23 nov 2026).

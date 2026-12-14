@@ -1,0 +1,115 @@
+/**
+ * Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo
+ * anime y suene (`cues.ts`). Separado de `combat.ts` en T-065 para que este no pase de su tope (regla 18).
+ */
+import type { BoardPoint, Cell } from './board';
+import type { Bullet, Enemy, EnemyKind, Spit, Verse } from './combat';
+import type { Bolt } from './gadgets';
+import type { MineElement } from './plants';
+
+/** Lo que paso durante un paso. La vista lo anima; la regla ya esta aplicada en el estado. */
+export type CombatEvent =
+  /** Una planta de N canones dispara N balas a la vez, un evento por bala. `cannon` es el canon (0 es el de arriba). */
+  | { readonly type: 'shot'; readonly cell: Cell; readonly bullet: Bullet; readonly cannon: number }
+  | { readonly type: 'hit'; readonly bulletId: number; readonly enemyId: number; readonly at: BoardPoint }
+  | { readonly type: 'bulletGone'; readonly bulletId: number }
+  /** La ballesta (T-064) dispara un virote; ya en `MatchState.bolts`. */
+  | { readonly type: 'boltShot'; readonly cell: Cell; readonly bolt: Bolt }
+  /** El virote atraviesa a un enemigo: `order` es su puesto en la fila (0, el primero, con el dano entero; BA-01). */
+  | { readonly type: 'boltHit'; readonly boltId: number; readonly enemyId: number; readonly damage: number; readonly order: number; readonly at: BoardPoint }
+  /** El virote desaparece: atraveso a todos los que podia o salio del tablero. */
+  | { readonly type: 'boltGone'; readonly boltId: number }
+  | { readonly type: 'bite'; readonly enemyId: number; readonly cell: Cell }
+  /** Un escupidor escupe (T-007): el escupitajo nace en su centro. */
+  | { readonly type: 'spat'; readonly enemyId: number; readonly spit: Spit }
+  /** Un escupitajo dio a lo sembrado en `cell` (planta o mina) y le quito vida. */
+  | { readonly type: 'spitHit'; readonly spitId: number; readonly cell: Cell }
+  /** Un escupitajo salio del tablero por la izquierda sin dar a nada. */
+  | { readonly type: 'spitGone'; readonly spitId: number }
+  /** Una disparadora o una mina se quedo sin vida (a mordiscos o a escupitajos). Una mina destruida asi no explota. */
+  | { readonly type: 'plantDestroyed'; readonly cell: Cell }
+  /**
+   * Un enemigo se quedo sin vida. Al caer un jefe (T-008, T-026) caen tambien los demas: sus copias se desconectan.
+   * `kind` dice cuanta moneda da (`ENEMIES[kind].reward`, T-009); una copia (`clone`, T-025) da `CLONE.reward`
+   * (`enemyReward`).
+   */
+  | { readonly type: 'enemyKilled'; readonly enemyId: number; readonly kind: EnemyKind; readonly clone: boolean; readonly at: BoardPoint }
+  /** Un copion cayo y dejo su copia (T-025, F-01), ya en el estado, donde estaba el. Va despues de su `enemyKilled`. */
+  | { readonly type: 'cloned'; readonly parentId: number; readonly clone: Enemy }
+  /** El juglar toma aire (T-025, F-04): se hincha y suelta su verso dentro de `ENEMIES.minstrel.warnMs`. */
+  | { readonly type: 'verseWarned'; readonly enemyId: number }
+  /** El juglar (o Elk Cloner, T-026) suelta un verso: nace en su centro. */
+  | { readonly type: 'sang'; readonly enemyId: number; readonly verse: Verse }
+  /** Elk Cloner (T-026, L-03) empieza a anunciar el poema entero: lo suelta dentro de `warnMs`, quieto. */
+  | { readonly type: 'poemWarned'; readonly enemyId: number; readonly warnMs: number }
+  /** Elk Cloner recita el poema entero: una onda por cada carril (`verses`, ya en el estado), todas desde su centro. */
+  | { readonly type: 'poemRecited'; readonly enemyId: number; readonly verses: readonly Verse[] }
+  /**
+   * Un verso cruzo lo sembrado en `cell` y le quito vida (si lo destruyo, sigue `plantDestroyed`). Si era un escudo,
+   * `blocked`: el verso se acaba ahi.
+   */
+  | { readonly type: 'verseHit'; readonly verseId: number; readonly cell: Cell; readonly blocked: boolean }
+  /** Un verso salio del tablero por la izquierda, o se deshizo porque cayo el jefe (T-026). */
+  | { readonly type: 'verseGone'; readonly verseId: number }
+  /** Cruzo el borde izquierdo: resta una vida. Si es un jefe (T-008, T-026), se pierde la partida. */
+  | { readonly type: 'enemyEscaped'; readonly enemyId: number; readonly lane: number; readonly kind: EnemyKind }
+  /** El Creeper (T-008) cruzo un umbral de vida: se agacha para saltar y marca el carril de destino durante `warnMs`. */
+  | { readonly type: 'jumpWarned'; readonly enemyId: number; readonly from: number; readonly to: number; readonly warnMs: number }
+  /** El Creeper despega hacia `to` y deja sus copias (ya en el estado) en el carril que abandona. */
+  | { readonly type: 'jumped'; readonly enemyId: number; readonly from: number; readonly to: number; readonly copies: readonly Enemy[] }
+  /** El Creeper aterriza en `lane`. Si golpeo algo sembrado, `cell` dice donde (y si lo destruyo, sigue `plantDestroyed`). */
+  | { readonly type: 'landed'; readonly enemyId: number; readonly lane: number; readonly cell: Cell | null }
+  /** Un enemigo entro en el radio de la mina: empieza su conteo. */
+  | { readonly type: 'mineArmed'; readonly cell: Cell }
+  /** La mina exploto y dejo su casilla. `enemyIds` son los enemigos alcanzados; los que mueren llevan su `enemyKilled`. */
+  | { readonly type: 'mineExploded'; readonly cell: Cell; readonly element: MineElement; readonly enemyIds: readonly number[] }
+  /** La granada del poder (T-021) acabo su vuelo y cayo en su casilla: empieza a contar. */
+  | { readonly type: 'grenadeLanded'; readonly grenadeId: number; readonly cell: Cell }
+  /** La granada exploto. `enemyIds` son los alcanzados; los que mueren llevan su `enemyKilled`. Las plantas no reciben nada. */
+  | { readonly type: 'grenadeExploded'; readonly grenadeId: number; readonly cell: Cell; readonly enemyIds: readonly number[] }
+  /** Un bloque del muro de hielo (T-021) acabo su tiempo y se derritio: deja la casilla libre. */
+  | { readonly type: 'iceMelted'; readonly cell: Cell }
+  /** El Skipper (T-038) despega de `from` y caera en `to` (ya en `Enemy.hop`). */
+  | { readonly type: 'hopped'; readonly enemyId: number; readonly from: number; readonly to: number }
+  /** El Skipper cae en `x`. Si cayo delante de un escudo, empieza a morderlo. */
+  | { readonly type: 'hopLanded'; readonly enemyId: number; readonly x: number }
+  /**
+   * Una tropa oculta (T-038) se descubre: desde ahora las plantas le apuntan. De Brain (T-039), `cause` dice que lo descubrio:
+   * el escudo que lo para o la explosion de una mina o de la granada.
+   */
+  | { readonly type: 'revealed'; readonly enemyId: number; readonly cause?: RevealCause }
+  /** Una tropa descubierta vuelve a ocultarse (LK-03): lejos de lo sembrado y sin dano, hielo ni fuego desde `STEALTH.holdMs`. */
+  | { readonly type: 'concealed'; readonly enemyId: number }
+  /**
+   * La sobrecarga (T-042) se enciende (`active`: la barra se lleno y todos, menos el jefe, aceleran) o se apaga (bajo de
+   * `OVERLOAD.offBelow`). Ya en `MatchState.overload`.
+   */
+  | { readonly type: 'overloaded'; readonly active: boolean }
+  /**
+   * Morris (T-051) llego a `MORRIS.retreat.below` de su vida: pide perdon, se da la vuelta y retrocedera de `from` a `to`.
+   * Ya en `Enemy.retreat`.
+   */
+  | { readonly type: 'retreatStarted'; readonly enemyId: number; readonly from: number; readonly to: number }
+  /** Morris acabo de retroceder y se mete bajo tierra: sale en `toLane` (ya en el estado). */
+  | { readonly type: 'burrowed'; readonly enemyId: number; readonly fromLane: number; readonly toLane: number }
+  /** Morris sale de la tierra en `lane`, con prisa y con `healed` de vida mas (RT-06): la retirada esta hecha. */
+  | { readonly type: 'surfaced'; readonly enemyId: number; readonly lane: number; readonly healed: number }
+  /**
+   * Melissa (T-065, ML-10) avisa de su siguiente salto: su sombra marca `to` durante `warnMs`. Si `to` es null, salta desde la
+   * columna de la salida: se va del jardin y se pierde la partida.
+   */
+  | { readonly type: 'flightWarned'; readonly enemyId: number; readonly from: Cell; readonly to: Cell | null; readonly warnMs: number }
+  /** Melissa despega de `from` hacia `to` (ya en el estado; null, fuera del jardin). En el aire no le dan las balas ni las minas. */
+  | { readonly type: 'flew'; readonly enemyId: number; readonly from: Cell; readonly to: Cell | null }
+  /** Melissa se posa en `cell`. Si aplasto lo que habia (ML-04: la columna estaba llena), le sigue `plantDestroyed`. */
+  | { readonly type: 'flightLanded'; readonly enemyId: number; readonly cell: Cell; readonly crushed: boolean }
+  /**
+   * Un jefe dormido en el tablero (T-056, MI-03: la estatua de Michelangelo; T-065, ML-05: el escudo de Melissa) se vacio: ya
+   * tiene la vida entera otra vez, `maxHp`, y paga `reward` monedas en `at`. Si `toppled` (T-061), la tumbo antes de la ronda
+   * final: la ronda se acaba y `reward` es lo que faltaba por salir con su extra, cobrado solo; si no, suelta su moneda como un
+   * enemigo al caer.
+   */
+  | { readonly type: 'statueRefilled'; readonly enemyId: number; readonly maxHp: number; readonly reward: number; readonly toppled: boolean; readonly at: BoardPoint };
+
+/** Lo que descubre a Brain (T-039): chocar con un escudo o la explosion de una mina o de la granada (`blast`). */
+export type RevealCause = 'shield' | 'blast';

@@ -21,7 +21,8 @@
  *
  * Brote 5 (T-056): ninguno siembra en la casilla de la estatua dormida (no se puede). Con `statue: 'dodge'`, ademas, mira la
  * casilla a la que va a saltar (MI-06): no siembra en ella y, si tiene algo que se puede arrancar, lo arranca (T-046) y recupera la
- * mitad. Sin el, siembra como si no estuviera y la estatua le aplasta lo que pille.
+ * mitad. Sin el, siembra como si no estuviera y la estatua le aplasta lo que pille. Brote 6 (T-065): Melissa tras su escudo es
+ * la misma estatua; en su pelea, el que esquiva mira tambien la casilla de su sombra (`hopTarget`).
  *
  * La ballesta (T-064): con `crossbows`, la partida la trae desde la ronda 1 (como con el brote 6 vencido, regla 15) y el bot
  * monta una en cada carril detras de los muros, que pasan una columna mas adelante, en cuanto la primera columna del carril
@@ -30,13 +31,15 @@
  */
 import { BOARD, COSTS, LIMITS } from '../config/balance';
 import type { Cell } from '../core/board';
-import { enemyReach, enemyReward, hops, isAirborne, isDefeated, isHidden, isOutOfReach, isShield, onLawn, poemWarning, stepCombat, type Enemy } from '../core/combat';
+import { enemyMaxHp, enemyReach, enemyReward, hops, isAirborne, isDefeated, isHidden, isOutOfReach, isShield, onLawn, poemWarning, stepCombat, type Enemy } from '../core/combat';
 import { MINE } from '../config/balance';
 import { stepIncome } from '../core/economy';
 import { cardPlay, earn, fusionBlocker, fusePlants, levelUpOffer, levelUpPlant, playCard, plantAt, sownAt, uprootRefund, uprootSown, type CardId, type MatchState } from '../core/match';
 import { outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
 import { createMatch } from '../core/match';
 import { isBossRound, isUnlocked, isWon, roundScript, stepRound, type Feature } from '../core/rounds';
+import { hopTarget } from '../core/melissaFight';
+import { isAsleep } from '../core/sleepers';
 import { statueBlocks, statueCell } from '../core/statue';
 
 export interface BotStyle {
@@ -78,13 +81,16 @@ export interface BotStyle {
 
 /**
  * ¿Deja libre la casilla? La de la estatua dormida, siempre (ahi no se siembra); con `statue: 'dodge'`, tambien la marcada,
- * a la que saltara (T-056).
+ * a la que saltara (T-056) o, en la pelea de Melissa, la de su sombra (T-065).
  */
 function keepsFree(state: MatchState, style: BotStyle, at: Cell): boolean {
   if (statueBlocks(state, at)) return true;
-  const landing = state.round.landing;
+  const landing = marked(state);
   return style.statue === 'dodge' && landing !== null && landing.lane === at.lane && landing.col === at.col;
 }
+
+/** La casilla marcada a la que va a caer: la de la estatua entre rondas o la sombra de Melissa en su pelea (T-065). */
+const marked = (state: MatchState): Cell | null => state.round.landing ?? hopTarget(state);
 
 /**
  * Columna de la ballesta (T-064), con `crossbows`: la de detras de sus columnas o, si usa muros, la de despues de ellos, que
@@ -141,7 +147,7 @@ function statueDoor(style: BotStyle): Move {
 /** Con `statue: 'dodge'` (T-056): en la preparacion, arranca lo que haya en la casilla a la que saltara la estatua. */
 function dodgeStatue(style: BotStyle): Move {
   return (state) => {
-    const landing = state.round.landing;
+    const landing = marked(state);
     if (style.statue !== 'dodge' || !landing || uprootRefund(state, landing) === null) return null;
     return uprootSown(state, landing);
   };
@@ -525,13 +531,20 @@ export interface SimResult {
   readonly bossFightMs: number | null;
   /** Lo que duro el ataque de cada ronda jugada, en orden. */
   readonly attackMs: readonly number[];
-  /** Brote 5 (T-056): lo que aplasto la estatua al saltar (MI-08). */
+  /** Brote 5 (T-056): lo que aplasto la estatua al saltar (MI-08); brote 6 (T-065), Melissa al posarse, tambien en su pelea. */
   readonly crushed: number;
   /** Brote 5 (T-061): las rondas que acabo tumbando la estatua, y lo que pago en total. */
   readonly toppled: number;
   readonly toppleCoins: number;
   /** Si se perdio porque el jefe cruzo el jardin (y no por quedarse sin vidas). */
   readonly bossEscaped: boolean;
+  /** La vida que le quedaba al jefe (despierto) la ultima vez que estuvo en el tablero, de 0 a 1; null si no llego a pelear. */
+  readonly bossHpLeft: number | null;
+  /**
+   * La partida al empezar el ataque de la ronda del jefe, si se llego a ella: desde ahi la vuelve a jugar `replayBossFight` con
+   * otros dados.
+   */
+  readonly bossState: MatchState | null;
 }
 
 /** Aleatorio con semilla (mulberry32): cada partida se puede repetir. */
@@ -559,11 +572,35 @@ const LIMIT_MS = 60 * 60 * 1000;
 export function simulate(outbreak: OutbreakId, style: BotStyle, seed: number, baseLevel = 1): SimResult {
   const random = seeded(seed);
   const carried: Feature[] = style.crossbows ? ['crossbow'] : [];
-  let state = createMatch(undefined, 0, outbreak, false, undefined, baseLevel, carried);
+  return playOn(createMatch(undefined, 0, outbreak, false, undefined, baseLevel, carried), style, random, random);
+}
+
+/**
+ * Vuelve a jugar el combate final de `result` desde que empezo su ataque, con el mismo tablero y el mismo bot (T-065): las tropas
+ * salen igual en cada repeticion (`ROUND_SEED`) y solo cambian los dados del combate (`seed`), que en el brote 6 son sobre todo
+ * los vuelos de Melissa. Null si la partida no llego al combate final.
+ */
+export function replayBossFight(result: SimResult, style: BotStyle, seed: number): SimResult | null {
+  return result.bossState && playOn(result.bossState, style, seeded(ROUND_SEED), seeded(seed));
+}
+
+/** Semilla de las rondas al repetir un combate final: las mismas tropas por los mismos carriles en cada repeticion. */
+const ROUND_SEED = 7;
+
+/**
+ * Juega desde `start` hasta ganar o perder. `roundRandom` tira los dados de las rondas (por donde sale cada tropa) y
+ * `combatRandom` los del combate (los saltos de carril, las copias y los vuelos de Melissa).
+ */
+function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, combatRandom: () => number): SimResult {
+  const outbreak = start.outbreak;
+  const boss = outbreakScript(outbreak).boss;
+  let state = start;
   let time = 0;
   let thought = -Infinity;
-  let bossStart: number | null = null;
+  let bossStart: number | null = isBossRound(outbreak, start.round.index) && start.round.phase === 'attack' ? 0 : null;
   let bossFightMs: number | null = null;
+  let bossState: MatchState | null = bossStart === null ? null : start;
+  let bossHpLeft: number | null = null;
   let attackStart = 0;
   const attackMs: number[] = [];
   let crushed = 0;
@@ -576,30 +613,48 @@ export function simulate(outbreak: OutbreakId, style: BotStyle, seed: number, ba
       state = botAct(state, style);
       thought = time;
     }
-    const round = stepRound(state, STEP_MS, HOLE_X, random);
+    const round = stepRound(state, STEP_MS, HOLE_X, roundRandom);
     state = round.state;
     // BR-05: el de las minas llega al combate final sin escudos en el carril de Brain.
     if (style.mines && round.events.some((event) => event.type === 'roundStarted' && event.index === bossRound)) state = clearShields(state, bossLane(state));
     for (const event of round.events) {
       if (event.type === 'attackStarted') attackStart = time;
       if (event.type === 'roundCleared') attackMs.push(time - attackStart);
-      if (event.type === 'attackStarted' && event.index === bossRound) bossStart = time;
+      if (event.type === 'attackStarted' && event.index === bossRound) [bossStart, bossState] = [time, state];
       if (event.type === 'won' && bossStart !== null) bossFightMs = time - bossStart;
       if (event.type === 'statueLanded' && event.crushed) crushed++;
     }
     state = stepIncome(state, STEP_MS).state;
-    const combat = stepCombat(state, STEP_MS, random);
+    const combat = stepCombat(state, STEP_MS, combatRandom);
     state = combat.state;
     for (const event of combat.events) {
       if (event.type === 'enemyKilled') state = earn(state, enemyReward(event));
       // La estatua dormida que se vacia suelta su moneda (T-056, MI-03); tumbada, lo que faltaba por salir (T-061).
       if (event.type === 'statueRefilled') state = earn(state, event.reward);
       if (event.type === 'statueRefilled' && event.toppled) [toppled, toppleCoins] = [toppled + 1, toppleCoins + event.reward];
-      if (event.type === 'enemyEscaped' && event.kind === outbreakScript(outbreak).boss) bossEscaped = true;
+      if (event.type === 'enemyEscaped' && event.kind === boss) bossEscaped = true;
+      if (event.type === 'flightLanded' && event.crushed) crushed++;
     }
+    // La vida del jefe en su pelea: la de la estatua dormida es la de su escudo, y no cuenta.
+    const bossNow = boss && state.enemies.find((enemy) => enemy.kind === boss && !isAsleep(enemy));
+    if (bossNow) bossHpLeft = bossNow.hp / enemyMaxHp(bossNow.kind);
+    if (boss && bossHpLeft !== null && !bossNow && isWon(state)) bossHpLeft = 0;
     time += STEP_MS;
   }
   if (bossStart !== null && bossFightMs === null && isDefeated(state)) bossFightMs = time - bossStart;
   const outcome = isWon(state) ? 'won' : isDefeated(state) ? 'lost' : 'timeout';
-  return { outcome, round: state.round.index + 1, lives: state.lives, timeMs: time, bossFightMs, attackMs, crushed, toppled, toppleCoins, bossEscaped };
+  return {
+    outcome,
+    round: state.round.index + 1,
+    lives: state.lives,
+    timeMs: time,
+    bossFightMs,
+    attackMs,
+    crushed,
+    toppled,
+    toppleCoins,
+    bossEscaped,
+    bossHpLeft,
+    bossState,
+  };
 }

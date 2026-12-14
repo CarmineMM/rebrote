@@ -8,7 +8,8 @@
  * retira (T-051) y, mientras lo hace, late y lo dice (bajo tierra, se apaga); al salir curado (RT-06), la barra destella en verde, y
  * despues dice que va con prisa y cuanto. La de Michelangelo (T-056), una placa de marmol: dormido dice que se recupera (no se le
  * puede vencer: al vaciarse vuelve llena) y se ve gris y quieta; despierto se le encienden las grietas y late, y mientras muerde
- * sin pararse lo dice como Morris. Lo que pierde se ve primero
+ * sin pararse lo dice como Morris. La de Melissa (T-065), un sobre con su lacre: tras su escudo, como la de Michelangelo dormido;
+ * en la pelea dice que va a saltos y, mientras vuela, que esta en el aire. Lo que pierde se ve primero
  * en claro y luego se va; derrotado, lo dice cada uno a su manera. React solo pinta: la vida vive en core y llega por
  * EventBus.
  */
@@ -40,10 +41,25 @@ export function BossBar({ boss }: BossBarProps) {
   const state =
     (down ? ' is-down' : enraged ? ' is-enraged' : reciting ? ' is-reciting' : retreating ? ' is-retreating' : chewing ? ' is-chewing' : '') +
     (veiled ? ' is-hidden' : buried ? ' is-buried' : '') +
-    (asleep ? ' is-asleep' : awake ? ' is-awake' : '');
+    (asleep ? ' is-asleep' : awake ? ' is-awake' : '') +
+    (!down && statue?.flying === true ? ' is-flying' : '');
   const t = useText();
   // Michelangelo (T-056): dormido se recupera; despierto, si muerde sin pararse, lo dice como Morris.
-  const statueStatus = statue ? (!statue.awake ? t.boss.asleep : statue.chewing ? t.boss.chewing : t.boss.awake) : null;
+  // Melissa (T-065): tras su escudo se recupera; en la pelea, a saltos o en el aire.
+  const statueStatus =
+    statue && kind === 'melissa'
+      ? !statue.awake
+        ? t.boss.shield
+        : statue.flying
+          ? t.boss.flying
+          : t.boss.hopping
+      : statue
+        ? !statue.awake
+          ? t.boss.asleep
+          : statue.chewing
+            ? t.boss.chewing
+            : t.boss.awake
+        : null;
   const status = down
     ? t.boss.caught[kind]
     : poem

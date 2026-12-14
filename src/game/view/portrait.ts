@@ -30,7 +30,6 @@ import {
   SHOOTER_SIZE,
   BRAIN_TEX,
   MORRIS_TEX,
-  STATUE_TEX,
   BUG_TEX,
   TEX,
   WALL_SIZE,
@@ -55,6 +54,8 @@ import { BUG_LOOK, GAME_BUGS, LURKER_VARIANT, isBugKind, type BugKind } from './
 import { BRAIN_DESIGN, BRAIN_RIGS, BRAIN_SIZE, brainLimbSize } from './brainArt';
 import { MORRIS_DESIGN, MORRIS_RIGS, MORRIS_SIZE } from './morrisArt';
 import { STATUE_DESIGN, STATUE_SIZE } from './michelangeloArt';
+import { MELISSA_DESIGN, MELISSA_RIG, MELISSA_SIZE } from './melissaArt';
+import { MELISSA_TEX, STATUE_TEX } from './sleeperTextures';
 import { CROSSBOW_DRAW_FRAMES } from './crossbowArt';
 
 /**
@@ -93,7 +94,7 @@ export type PortraitSubject =
       readonly variant?: OutbreakId | null;
       /** Otro tinte que el del brote: la galeria de propuestas (`/proposals/variantes.html`). */
       readonly tint?: TroopTintId;
-      /** La estatua de Michelangelo (T-056) despierta: con las grietas y los ojos encendidos. Sin decir, dormida. */
+      /** La estatua de Michelangelo (T-056) despierta, con las grietas y los ojos encendidos, o Melissa sin escudo (T-065). Sin decir, dormida. */
       readonly awake?: boolean;
     };
 
@@ -410,6 +411,7 @@ function piecesFor(subject: PortraitSubject): Piece[] {
   if (subject.enemy === 'brain') return brainPieces();
   if (subject.enemy === 'morris') return morrisPieces();
   if (subject.enemy === 'michelangelo') return statuePieces(subject.awake === true);
+  if (subject.enemy === 'melissa') return melissaPieces(subject.awake === true);
   return isBugKind(subject.enemy) ? bugPieces(subject, subject.enemy) : wormPieces(subject, subject.enemy);
 }
 
@@ -467,6 +469,26 @@ function statuePieces(awake: boolean): Piece[] {
   const at = { x: 0, y: 0, scale: 1, ox: footX / width, oy: footY / height, width, height };
   const pieces: Piece[] = [{ key: STATUE_TEX.figure(STATUE_DESIGN, awake ? 'awake' : 'sleep'), ...at }];
   if (awake) pieces.push({ key: STATUE_TEX.cracks(STATUE_DESIGN), ...at });
+  return pieces;
+}
+
+/**
+ * Melissa (T-065) con la propuesta del juego (`MELISSA_DESIGN`): sus alas, la abeja y, tras su escudo, el escudo delante; sin
+ * el, decidida, como en la pelea a saltos. No tiene nivel ni aura.
+ */
+function melissaPieces(awake: boolean): Piece[] {
+  const { figure, wing, shield } = MELISSA_SIZE;
+  const wings = MELISSA_RIG.wings.map(
+    (root, i): Piece => ({ key: MELISSA_TEX.wing, x: root.x, y: root.y, scale: 1, ox: wing.rootX / wing.width, oy: wing.rootY / wing.height, width: wing.width, height: wing.height, angle: i === 0 ? -14 : 6, alpha: i === 0 ? 0.75 : 1 }),
+  );
+  const pieces: Piece[] = [
+    ...wings,
+    { key: MELISSA_TEX.figure(MELISSA_DESIGN, awake ? 'rush' : 'calm'), x: 0, y: 0, scale: 1, ox: figure.footX / figure.width, oy: figure.footY / figure.height, width: figure.width, height: figure.height },
+  ];
+  if (!awake) {
+    const at = MELISSA_RIG.shield;
+    pieces.push({ key: MELISSA_TEX.shield(MELISSA_DESIGN), x: at.x, y: at.y, scale: 1, ox: shield.footX / shield.width, oy: shield.footY / shield.height, width: shield.width, height: shield.height });
+  }
   return pieces;
 }
 

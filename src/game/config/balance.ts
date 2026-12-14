@@ -6,7 +6,7 @@
  * - `match.ts`: tablero, nivel y premios, costes, arrancar, moneda, velocidad, vidas y semillas.
  * - `plants.ts`: disparadora, escudo, fusionar, subir de nivel, minas, fuego y hielo.
  * - `enemies.ts`: cada tropa y jefe en `ENEMIES`, salto, oculto, sobrecarga, tope, versos, copias, nivel y fuerza.
- * - `bosses.ts`: lo propio de cada jefe (Brain, Michelangelo, Morris, Elk Cloner y Creeper).
+ * - `bosses.ts`: lo propio de cada jefe (Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper).
  * - `outbreaks.ts`: preparacion de las rondas y guion de cada brote; las rondas, en `<jefe>Rounds.ts`.
  * - `powers.ts`: los inventos. `shop.ts`: el Laboratorio de Patty y el nivel base.
  * - `gadgets.ts`: los artilugios de Ada (T-064): la ballesta.

@@ -6,7 +6,7 @@
  * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo` y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BOARD, BRAIN, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, HOP, ICE_WALL, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
+import { BOARD, BRAIN, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, HOP, ICE_WALL, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -32,6 +32,7 @@ import {
   type Enemy,
 } from '../core/combat';
 import { boltDamage, gadgetMaxHp, type Crossbow } from '../core/gadgets';
+import { isFlying } from '../core/sleepers';
 import type { IceBlock, Mine, Plant, Wall } from '../core/match';
 import { FIRST_OUTBREAK, outbreakNumber, outbreakOfBoss, outbreakScript, type OutbreakId } from '../core/outbreaks';
 import { plantMaxHp } from '../core/plants';
@@ -220,6 +221,7 @@ function enemyAbout(enemy: Enemy): string {
   if (kind === 'skipper') return about.skipper(formatNumber(HOP.length));
   if (kind === 'brain') return about.brain(formatNumber(BRAIN.hopLength));
   if (kind === 'michelangelo') return about.michelangelo(isAsleep(enemy));
+  if (kind === 'melissa') return about.melissa(isAsleep(enemy));
   return about[kind];
 }
 
@@ -238,6 +240,7 @@ function bossSubtitle(enemy: Enemy): string {
   if (enemy.kind === 'brain') return isEnraged(enemy) ? subtitle.mastermindEnraged(number) : subtitle.mastermind(number);
   if (enemy.kind === 'morris') return subtitle.unstoppable(number);
   if (enemy.kind === 'michelangelo') return subtitle.patient(number);
+  if (enemy.kind === 'melissa') return subtitle.messenger(number);
   return isEnraged(enemy) ? subtitle.bossEnraged(number) : subtitle.boss(number);
 }
 
@@ -277,6 +280,20 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
       rows.push({ label: t.stats.chew, value: t.stats.chewValue, note: t.stats.chewNote });
     }
   }
+  // Melissa (T-065): tras su escudo lo resiste todo (ML-05), vuela cada ronda (ML-03 y ML-04), manda su correo (ML-08) y,
+  // vaciada antes de la ultima ronda, la acaba (ML-06); en la pelea no muerde: salta hacia la salida (ML-10).
+  if (enemy.kind === 'melissa') {
+    rows.length = 0;
+    const { sleep, fight } = MELISSA;
+    if (isAsleep(enemy)) {
+      rows.push({ label: t.stats.shield, value: t.stats.shieldValue, note: t.stats.shieldNote(formatPercent(sleep.growthPerPlant), sleep.maxGrowth, sleep.reward) });
+      rows.push({ label: t.stats.shieldFlight, value: t.stats.shieldFlightValue, note: t.stats.shieldFlightNote });
+      rows.push({ label: t.stats.send, value: t.stats.sendValue, note: t.stats.sendNote });
+      rows.push({ label: t.stats.shieldTopple, value: t.stats.statueToppleValue, note: t.stats.statueToppleNote(formatPercent(sleep.toppleBonusPercent / 100)) });
+    } else {
+      rows.push({ label: t.stats.hops, value: t.stats.hopsValue(formatSeconds(fight.everyMs)), note: t.stats.hopsNote });
+    }
+  }
   // Morris (T-042): nada lo para (MR-06) y suelta gusanos cada vez mas seguido (MR-07).
   if (enemy.kind === 'morris') {
     rows.push({ label: t.stats.chew, value: t.stats.chewValue, note: t.stats.chewNote });
@@ -291,7 +308,7 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
   if (enemy.hop) rows.push({ label: t.stats.hop, value: t.stats.hopValue(formatNumber(gait.length)), note: t.stats.hopNote(formatSeconds(gait.restMs)) });
   const speed = stats.speed * enemy.haste;
   // La estatua dormida (T-056) no anda: salta una casilla en cada ronda (ya lo dice arriba).
-  if (!isAsleep(enemy)) rows.push({ label: t.stats.speed, value: t.stats.speedValue(formatNumber(speed, 2)), note: t.stats.crosses(Math.round(BOARD.columns / speed)) });
+  if (!isAsleep(enemy) && enemy.kind !== 'melissa') rows.push({ label: t.stats.speed, value: t.stats.speedValue(formatNumber(speed, 2)), note: t.stats.crosses(Math.round(BOARD.columns / speed)) });
   // Lurker (T-038): a que distancia lo ven las plantas. A Brain (T-039), solo lo descubren el escudo, las minas y la granada.
   if (enemy.kind === 'brain') rows.push({ label: t.stats.revealedBy, value: t.stats.revealedByValue, note: t.stats.revealedByNote });
   else if (enemy.revealMs !== null) rows.push({ label: t.stats.seen, value: t.stats.seenValue(formatNumber(STEALTH.revealRadius)), note: t.stats.seenNote });
@@ -320,7 +337,11 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
   else if (enemy.hop && enemy.attackMs === null && enemy.hop.ms <= gait.crouchMs) tags.push({ text: t.tags.crouching, tone: 'alert' });
   if (boss && isEnraged(enemy)) tags.push({ text: t.tags.enraged, tone: 'alert' });
   // Michelangelo (T-056): dormido no se le puede vencer; despierto, si.
-  if (enemy.statue) tags.push(enemy.statue.awake ? { text: t.tags.awake, tone: 'alert' } : { text: t.tags.asleep, tone: 'calm' });
+  // Melissa (T-065): tras su escudo, o sin el; en el aire no le dan las balas.
+  if (enemy.kind === 'melissa' && enemy.statue) {
+    tags.push(enemy.statue.awake ? { text: t.tags.unshielded, tone: 'alert' } : { text: t.tags.shielded, tone: 'calm' });
+    if (isFlying(enemy)) tags.push({ text: t.tags.airborne, tone: 'alert' });
+  } else if (enemy.statue) tags.push(enemy.statue.awake ? { text: t.tags.awake, tone: 'alert' } : { text: t.tags.asleep, tone: 'calm' });
   // Morris (T-051): a mitad de su retirada, y bajo tierra.
   if (isBuried(enemy)) tags.push({ text: t.tags.buried, tone: 'alert' });
   else if (isRetreating(enemy)) tags.push({ text: t.tags.retreating, tone: 'alert' });

@@ -98,7 +98,11 @@ export function sampleEnemy(kind: EnemyKind, level: number, { clone = false, enr
     enemy = { ...enemy, jumpsUsed: jumpsCrossed(enemy) };
   }
   // Michelangelo (T-056): dormido, como aparece en la ronda 1; "su fase 2" es despierto.
-  if (kind === 'michelangelo' && !enraged) enemy = { ...enemy, hp: statueSleepHp(), statue: { awake: false, maxHp: statueSleepHp(), refills: 0 } };
+  // Melissa (T-065): tras su escudo, como llega en la ronda 1; "su fase 2" es sin escudo, a saltos.
+  if ((kind === 'michelangelo' || kind === 'melissa') && !enraged) {
+    const hp = statueSleepHp(kind);
+    enemy = { ...enemy, hp, statue: { awake: false, maxHp: hp, refills: 0, flight: null } };
+  }
   if (enraged && kind === 'morris') {
     // Despues de su retirada (T-051): la empezo justo bajo `below` y salio curado (RT-06) y con prisa.
     const lane = enemy.lane;

@@ -2479,6 +2479,290 @@
       ]
     },
     {
+      "id": "melissaTalk",
+      "about": "Melissa habla en su bocadillo de carta (T-065): dos silabas agudas y zumbonas, de abeja con prisa",
+      "spec": {
+        "bus": "world",
+        "volume": 0.45,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 0,
+        "pitchJitter": 0.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/melissaTalk",
+          "source": "jsfxr: receta `voiceBee` + jsfxr: receta `voiceBee` (velocidad 1.15, -3 dB, +110 ms)",
+          "seconds": 0.128
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/melissaTalk/1",
+          "source": "jsfxr: receta `voiceHigh` (velocidad 1.1) + jsfxr: receta `buzz` (recortado 0-200 ms, -10 dB)",
+          "seconds": 0.199,
+          "recipes": [
+            {
+              "name": "voiceHigh",
+              "code": "11111mqKRf3EAoyvf7qWVqUPhGaTE2wFFvMPBhr2Xqn7H1f3LTy3jqriTpjR5FB7gHrt9YF1UhSSUkJ3bKNGwVyTtSDX3B6S1dPNrp5twRFuDNhj3eBcjBV"
+            },
+            {
+              "name": "buzz",
+              "code": "39WX2AkLNPqxE14722oYrf8vvG8RiX1z1Pkn4HBjhUJa2KXkjqC21AE4r2DV2kMr9ixqMa2x5K77tbXyFFm8WRTm8LA2xL6yFewRSHoGAPqDpYkLGuths6o4s"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/melissaTalk/2",
+          "source": "jsfxr: receta `chirp` (velocidad 1.2)",
+          "seconds": 0.223,
+          "recipes": [
+            {
+              "name": "chirp",
+              "code": "11111FbzaGcjtvgpKmeGg2qsFLLzGyc6nBcKrgsdHW89ANquxnwjcUkDroGS4pi6p2XHkrzrmCWi53PYYN4Dy1VFthGTHJ1EeJ56FNiVV5H5vt2GcjjaDVbm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "melissaHorn",
+      "about": "La corneta de posta de Melissa (T-065, ML-08), 1,5 s antes del envio masivo: metal sintetizado en tres toques, ta-ta-taaa",
+      "spec": {
+        "bus": "world",
+        "volume": 0.7,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/melissaHorn",
+          "source": "jsfxr: receta `hornBrass` (recortado 0-260 ms) + jsfxr: receta `hornBrass` (recortado 0-260 ms, +300 ms) + jsfxr: receta `hornBrassLong` (recortado 0-900 ms, +600 ms)",
+          "seconds": 1.499
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/melissaHorn/1",
+          "source": "jsfxr: receta `hornChip` + jsfxr: receta `hornChip` (velocidad 1.26, +250 ms) + jsfxr: receta `hornChip` (velocidad 1.5, +500 ms) + jsfxr: receta `hornChipLong` (recortado 0-750 ms, +750 ms)",
+          "seconds": 1.497,
+          "recipes": [
+            {
+              "name": "hornChip",
+              "code": "11111mqKRhGfgXA2uH6r9v81j7BhsSRgjnWLAqWu8vWoB63zBDh52aFnrK4NSrCegcBLEyr6aaafzFeKnEfquHVeUBcubeUR5yuCU5cH4eAN6LjcH3i9zZm"
+            },
+            {
+              "name": "hornChip",
+              "code": "11111mqKRhGfgXA2uH6r9v81j7BhsSRgjnWLAqWu8vWoB63zBDh52aFnrK4NSrCegcBLEyr6aaafzFeKnEfquHVeUBcubeUR5yuCU5cH4eAN6LjcH3i9zZm"
+            },
+            {
+              "name": "hornChip",
+              "code": "11111mqKRhGfgXA2uH6r9v81j7BhsSRgjnWLAqWu8vWoB63zBDh52aFnrK4NSrCegcBLEyr6aaafzFeKnEfquHVeUBcubeUR5yuCU5cH4eAN6LjcH3i9zZm"
+            },
+            {
+              "name": "hornChipLong",
+              "code": "1111111144RNXH8c4hQJps5ScMfTZ5mUSJxQEm9UDsqwsVvkTAbXKCAyJFoHubSwgXM7iyFCjKivD9wS6eQ2RndaVigHfKvaWzeFLah6fzbMhFviUdUCCwH"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/melissaHorn/2",
+          "source": "Kenney Music Jingles: `jingles_SAX03.ogg` (velocidad 0.7)",
+          "seconds": 1.501,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "melissaMark",
+      "about": "Melissa marca la casilla a la que volara (T-065, ML-03) o va a saltar en la pelea (ML-10): un zumbido de abeja",
+      "spec": {
+        "bus": "world",
+        "volume": 0.5,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/melissaMark",
+          "source": "jsfxr: receta `buzz` (recortado 0-520 ms)",
+          "seconds": 0.308
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/melissaMark/1",
+          "source": "jsfxr: receta `buzz` (recortado 0-400 ms, velocidad 1.2) + Kenney Interface Sounds: `drop_001.ogg` (-8 dB, +300 ms)",
+          "seconds": 0.408,
+          "recipes": [
+            {
+              "name": "buzz",
+              "code": "39WX2AkLNPqxE14722oYrf8vvG8RiX1z1Pkn4HBjhUJa2KXkjqC21AE4r2DV2kMr9ixqMa2x5K77tbXyFFm8WRTm8LA2xL6yFewRSHoGAPqDpYkLGuths6o4s"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/melissaMark/2",
+          "source": "Kenney Sci-Fi Sounds: `forceField_000.ogg` (recortado 0-500 ms, -6 dB)",
+          "seconds": 0.484,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "melissaLand",
+      "about": "Melissa se posa en su casilla (T-065): un golpe blando de saca llena de cartas y un revuelo de papel",
+      "spec": {
+        "bus": "world",
+        "volume": 0.75,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.3,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/melissaLand",
+          "source": "Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (-2 dB) + Kenney RPG Audio: `bookFlip2.ogg` (-6 dB, +60 ms)",
+          "seconds": 0.569
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/melissaLand/1",
+          "source": "Kenney Impact Sounds: `impactSoft_medium_003.ogg` + Kenney RPG Audio: `bookPlace1.ogg` (-4 dB, +40 ms)",
+          "seconds": 0.294,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/melissaLand/2",
+          "source": "Kenney Impact Sounds: `impactPunch_medium_000.ogg` (velocidad 0.8) + Kenney RPG Audio: `cloth2.ogg` (+50 ms)",
+          "seconds": 0.426,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "melissaShield",
+      "about": "El escudo de Melissa se vacia y vuelve lleno (T-065, ML-05): un sobre que se rasga y un destello",
+      "spec": {
+        "bus": "world",
+        "volume": 0.55,
+        "maxVoices": 1,
+        "minGapMs": 400,
+        "burst": 0,
+        "pitchJitter": 0.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/melissaShield",
+          "source": "Kenney RPG Audio: `bookFlip3.ogg` (velocidad 1.2) + Kenney Interface Sounds: `glass_004.ogg` (-6 dB, +120 ms)",
+          "seconds": 0.764
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/melissaShield/1",
+          "source": "Kenney RPG Audio: `cloth3.ogg` (velocidad 1.4) + Kenney Digital Audio: `powerUp2.ogg` (recortado 0-300 ms, -10 dB)",
+          "seconds": 0.37,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/melissaShield/2",
+          "source": "Kenney Interface Sounds: `scratch_003.ogg` + Kenney Interface Sounds: `glass_003.ogg` (+100 ms)",
+          "seconds": 0.221,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "melissaTakeoff",
+      "about": "Melissa despega en la pelea a saltos (T-065, ML-10): un zumbido que sube y un soplo de aire",
+      "spec": {
+        "bus": "world",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/melissaTakeoff",
+          "source": "jsfxr: receta `buzz` (recortado 0-420 ms, velocidad 1.3) + jsfxr: receta `jumpUp` (-10 dB, +60 ms)",
+          "seconds": 0.31
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/melissaTakeoff/1",
+          "source": "Kenney RPG Audio: `cloth1.ogg` (velocidad 1.3) + jsfxr: receta `buzz` (recortado 0-300 ms, -4 dB)",
+          "seconds": 0.502,
+          "recipes": [
+            {
+              "name": "buzz",
+              "code": "39WX2AkLNPqxE14722oYrf8vvG8RiX1z1Pkn4HBjhUJa2KXkjqC21AE4r2DV2kMr9ixqMa2x5K77tbXyFFm8WRTm8LA2xL6yFewRSHoGAPqDpYkLGuths6o4s"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/melissaTakeoff/2",
+          "source": "Kenney Digital Audio: `phaserUp2.ogg` (recortado 0-350 ms, -6 dB)",
+          "seconds": 0.252,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "melissaDefeated",
+      "about": "Cae Melissa (T-065): un apagon que baja y una lluvia de cartas",
+      "spec": {
+        "bus": "world",
+        "volume": 0.9,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/melissaDefeated",
+          "source": "Kenney Digital Audio: `phaserDown3.ogg` + Kenney RPG Audio: `bookFlip1.ogg` (+200 ms) + Kenney RPG Audio: `bookFlip2.ogg` (-3 dB, +380 ms) + Kenney RPG Audio: `bookFlip3.ogg` (-6 dB, +540 ms)",
+          "seconds": 0.861
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/melissaDefeated/1",
+          "source": "jsfxr: receta `powerDown` + Kenney RPG Audio: `bookPlace2.ogg` (+260 ms)",
+          "seconds": 0.927,
+          "recipes": [
+            {
+              "name": "powerDown",
+              "code": "11111Fc13SdX6aXTZbZ5RD9BTDuZmocvi5NhcTFyZM5MxbBzYnRhp6aGcP5RsBLnbktMNBTmEnyB3Wat5ruouqjqh31ZfVJ67VUxRkiE5qfYrgo78nWiK56F"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/melissaDefeated/2",
+          "source": "Kenney Sci-Fi Sounds: `explosionCrunch_000.ogg` (-4 dB) + Kenney RPG Audio: `cloth4.ogg` (+200 ms)",
+          "seconds": 0.777,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "relocate",
       "about": "Recolocar una disparadora (T-021): sale de la tierra con un tirón y se vuelve a plantar con un bloop",
       "spec": {
