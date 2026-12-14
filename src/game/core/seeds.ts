@@ -12,6 +12,8 @@
  *
  * Decidido el 14 dic 2026 (T-066, CM-01 a CM-03): perder la pelea final contra un jefe con regalos de consuelo
  * (`defeatGifts`, hoy solo Michelangelo) regala, entero y sin azar, el siguiente de la lista que el jugador aun no recibio.
+ * Desde T-068 (14 dic 2026), los demas jefes regalan `SEEDS.firstDefeatGift` la primera vez, si aun no se les vencio; el
+ * brote 1 no, que aun no hay Invernadero.
  */
 import { SEEDS } from '../config/balance';
 import { isDefeated } from './combat';
@@ -39,7 +41,7 @@ export interface SeedPayout {
   readonly heartSeeds: number;
   /** Porcentaje de lo de las rondas que se cobra: 100 al ganar, `SEEDS.defeatPercent` al perder (C-04). */
   readonly keptPercent: number;
-  /** Regalo de consuelo (T-066) por perder la pelea final; 0 si se gano, se perdio antes o ya no quedan. Va entero en `total`. */
+  /** Regalo de consuelo (T-066, T-068) por perder la pelea final; 0 si se gano, se perdio antes o no toca. Va entero en `total`. */
   readonly giftSeeds: number;
   /** Lo que se cobra: lo que pasa al progreso permanente. */
   readonly total: number;
@@ -159,11 +161,14 @@ export function inFinalFight(state: Pick<MatchState, 'outbreak' | 'round'>): boo
 }
 
 /**
- * Regalo de consuelo (T-066) al perder la pelea final del brote cuando ya se recibieron `given` de los suyos: el siguiente de
- * `defeatGifts`, o 0 si el brote no tiene o ya se dieron todos.
+ * Regalo de consuelo al perder la pelea final del brote cuando ya se recibieron `given` de los suyos. Con regalos propios
+ * (T-066), el siguiente de `defeatGifts`, o 0 si ya se dieron todos. Sin ellos (T-068), `SEEDS.firstDefeatGift` la primera
+ * vez y solo si el brote no esta ya vencido (`replay`); despues, 0.
  */
-export function defeatGift(outbreak: OutbreakId, given: number): number {
-  return outbreakScript(outbreak).defeatGifts?.[Math.max(0, given)] ?? 0;
+export function defeatGift(outbreak: OutbreakId, given: number, replay: boolean): number {
+  const own = outbreakScript(outbreak).defeatGifts;
+  const gifts = own ?? (replay ? [] : [SEEDS.firstDefeatGift]);
+  return gifts[Math.max(0, given)] ?? 0;
 }
 
 /**
@@ -175,7 +180,7 @@ export function seedPayout(state: MatchState, random: () => number = Math.random
   const { replay, rounds, earned } = state.seeds;
   if (state.round.phase !== 'won') {
     const keptPercent = SEEDS.defeatPercent;
-    const giftSeeds = inFinalFight(state) ? defeatGift(state.outbreak, giftsGiven) : 0;
+    const giftSeeds = inFinalFight(state) ? defeatGift(state.outbreak, giftsGiven, replay) : 0;
     const total = Math.floor((earned * keptPercent) / 100) + giftSeeds;
     return { won: false, replay, rounds, roundSeeds: earned, bossSeeds: 0, bonusPercent: 0, bonusSeeds: 0, hearts: 0, heartSeeds: 0, keptPercent, giftSeeds, total };
   }

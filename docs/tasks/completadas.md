@@ -70,6 +70,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-065 | [Jefe] Melissa, la Mensajera: escudo, vuelos al azar y envío masivo con corneta | Completada (14 dic 2026, 0.21.0) | L | T-063, T-064 | Ninguna (ML-01 a ML-16 cerradas; el dibujo, la a) hasta que Carmine elija, y B6-05 pendiente de la simulación) |
 | T-066 | [Semillas] Regalo de consuelo al perder contra Michelangelo | Completada (14 dic 2026, 0.21.1) | S | T-056 | Ninguna (CM-01 a CM-03 cerradas) |
 | T-067 | [Plantas] Subir de nivel llega en el brote 2 | Completada (14 dic 2026, 0.21.2) | S | T-003, T-023 | Ninguna (SN-01 cerrada) |
+| T-068 | [Semillas] Regalo de consuelo de los jefes | Completada (14 dic 2026, 0.21.3) | S | T-066 | Ninguna |
 
 ## Orden en que se hicieron
 

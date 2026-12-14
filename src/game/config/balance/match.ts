@@ -102,6 +102,11 @@ export const SEEDS = {
   replayPercent: { min: 15, max: 25 },
   /** Al perder se cobra este % de lo que dieron las rondas superadas (C-04). PROVISIONAL. */
   defeatPercent: 25,
+  /**
+   * Regalo de consuelo de cada jefe (T-068, 14 dic 2026): la primera derrota en su pelea final, si aun no se le vencio, regala
+   * estas semillas, enteras y sin azar. Un brote con sus propios `defeatGifts` (`OUTBREAKS`) usa los suyos.
+   */
+  firstDefeatGift: 300,
   /** Al ganar, cada corazon que queda suma este % de lo ganado en las rondas y el jefe (C-05). PROVISIONAL. */
   heartPercent: 10,
   /** Saldo maximo: el marcador nunca pasa de 6 cifras. */

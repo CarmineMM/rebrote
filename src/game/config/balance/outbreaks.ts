@@ -49,6 +49,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     presenter: 'boxer',
     // T-047 (R9-05): la ronda 1 da el doble de semillas, para compensar la ronda de repaso que se quito.
     openingBonus: 100,
+    // T-068: perder contra Creeper no regala nada: aun no hay Invernadero en el que gastar las semillas.
+    defeatGifts: [],
   },
   {
     id: 'elkCloner',

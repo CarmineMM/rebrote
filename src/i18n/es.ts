@@ -971,7 +971,7 @@ export const es = {
     hearts: (hearts: number, percent: string) => `${hearts === 1 ? 'Te queda 1 vida' : `Te quedan ${hearts} vidas`} (+${percent})`,
     /** Al perder solo se cobra una parte de lo de las rondas (C-04). */
     kept: (percent: string) => `Al perder te llevas el ${percent}`,
-    /** Regalo de consuelo (T-066): al perder la pelea final contra Michelangelo, las dos primeras veces. */
+    /** Regalo de consuelo al perder la pelea final contra un jefe: la primera vez (T-068) y, con Michelangelo, las dos primeras (T-066). */
     gift: 'Regalo de consuelo',
     none: 'Supera una ronda para llevarte semillas.',
     /** Brote ya vencido (C-03). */

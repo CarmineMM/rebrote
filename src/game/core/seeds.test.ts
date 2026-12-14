@@ -340,10 +340,9 @@ describe('semillas: el regalo de consuelo de Michelangelo (T-066, CM-01 a CM-03)
   }
   const kept = Math.floor((200 * SEEDS.defeatPercent) / 100);
 
-  it('solo Michelangelo los tiene: 500 la primera vez y 800 la segunda', () => {
-    expect(OUTBREAKS.filter((outbreak) => outbreak.defeatGifts !== undefined).map((outbreak) => [outbreak.id, outbreak.defeatGifts])).toEqual([[MICHELANGELO, [500, 800]]]);
-    expect([0, 1, 2, 3].map((given) => defeatGift(MICHELANGELO, given))).toEqual([500, 800, 0, 0]);
-    expect(defeatGift(FIRST_OUTBREAK, 0)).toBe(0);
+  it('tiene los suyos: 500 la primera vez y 800 la segunda, haya vencido o no', () => {
+    expect(OUTBREAKS.find((outbreak) => outbreak.id === MICHELANGELO)?.defeatGifts).toEqual([500, 800]);
+    for (const replay of [false, true]) expect([0, 1, 2, 3].map((given) => defeatGift(MICHELANGELO, given, replay))).toEqual([500, 800, 0, 0]);
   });
 
   it('la pelea final empieza cuando sale su grupo, el que lo despierta (CM-01)', () => {
@@ -374,5 +373,45 @@ describe('semillas: el regalo de consuelo de Michelangelo (T-066, CM-01 a CM-03)
     expect(play(HIGH, { outbreak: MICHELANGELO }).seeds.payout?.giftSeeds).toBe(0);
     const paid = settleSeeds(lost(lastRound, bossGroup + 1), HIGH, 0);
     expect(settleSeeds(paid, HIGH, 1)).toBe(paid);
+  });
+});
+
+describe('semillas: el regalo de consuelo de los demas jefes (T-068)', () => {
+  /** Una partida perdida en la pelea final de `outbreak`, con su jefe ya fuera y 200 semillas de las rondas. */
+  function lostToBoss(outbreak: OutbreakId, replay = false): MatchState {
+    const index = roundCount(outbreak) - 1;
+    const { boss } = OUTBREAKS.find((script) => script.id === outbreak) as (typeof OUTBREAKS)[number];
+    const released = roundScript(outbreak, index).groups.findIndex((group) => group.kind === boss) + 1;
+    const match = createMatch(undefined, index, outbreak, replay);
+    return { ...match, lives: 0, round: { ...match.round, phase: 'attack', released }, seeds: { ...match.seeds, rounds: index, earned: 200 } };
+  }
+  const kept = Math.floor((200 * SEEDS.defeatPercent) / 100);
+  const withGift = OUTBREAKS.filter((outbreak) => outbreak.defeatGifts === undefined).map((outbreak) => outbreak.id);
+
+  it('300 semillas, la primera vez', () => {
+    expect(SEEDS.firstDefeatGift).toBe(300);
+    expect(withGift).toEqual(['elkCloner', 'brain', 'morris', 'melissa']);
+    for (const outbreak of withGift) {
+      expect(inFinalFight(lostToBoss(outbreak))).toBe(true);
+      expect(settleSeeds(lostToBoss(outbreak), HIGH, 0).seeds.payout).toMatchObject({ giftSeeds: 300, total: kept + 300 });
+      expect(settleSeeds(lostToBoss(outbreak), HIGH, 1).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
+    }
+  });
+
+  it('solo si aun no se le vencio', () => {
+    for (const outbreak of withGift) expect(settleSeeds(lostToBoss(outbreak, true), HIGH, 0).seeds.payout?.giftSeeds).toBe(0);
+  });
+
+  it('perder antes de que salga el jefe no regala nada', () => {
+    for (const outbreak of withGift) expect(settleSeeds({ ...lostToBoss(outbreak), round: { ...lostToBoss(outbreak).round, released: 0 } }, HIGH, 0).seeds.payout?.giftSeeds).toBe(0);
+  });
+
+  it('Creeper no regala: aun no hay Invernadero', () => {
+    expect(OUTBREAKS[0].defeatGifts).toEqual([]);
+    expect(settleSeeds(lostToBoss(FIRST_OUTBREAK), HIGH, 0).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
+  });
+
+  it('Michelangelo sigue con su regla: sin los 300 de los demas', () => {
+    expect(settleSeeds(lostToBoss('michelangelo'), HIGH, 0).seeds.payout?.giftSeeds).toBe(500);
   });
 });
