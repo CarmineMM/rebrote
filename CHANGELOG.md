@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.21.5 | 14 dic 2026 | T-070 | La ballesta recarga en 4 s en vez de 2,4: 12,5 de daño por segundo contra uno y 25 con la fila llena |
 | 0.21.4 | 14 dic 2026 | T-069 | La disparadora de fuego pega un 10 % más y tiene un 10 % menos de vida que una normal; la de hielo, al revés. La quemadura y lo que frena no cambian |
 | 0.21.3 | 14 dic 2026 | T-068 | Regalo de consuelo de los jefes: la primera derrota en la pelea final contra un jefe aún sin vencer regala 300 semillas; el brote 1 no (sin Invernadero) y Michelangelo sigue con su regla |
 | 0.21.2 | 14 dic 2026 | T-067 | Subir de nivel las disparadoras llega en la ronda 1 del brote 2 (antes, en la 2 del brote 1), presentado por Boxer y con un tour que empieza sembrando; el nivel base del Invernadero sigue igual tras vencer a Creeper |

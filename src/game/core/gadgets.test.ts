@@ -159,7 +159,7 @@ describe('desmontarla y recolocarla (BA-04, BA-08)', () => {
 });
 
 describe('disparar (BA-02)', () => {
-  it('dispara un virote cuando tiene delante un enemigo visible ya en el cesped, cada 2,4 s', () => {
+  it('dispara un virote cuando tiene delante un enemigo visible ya en el cesped, cada 4 s', () => {
     const state = worms(attacking(playCard(melissa(), 'crossbow', cell)), [7]);
     const first = stepCombat(state, 50);
     expect(first.events).toContainEqual({ type: 'boltShot', cell, bolt: expect.objectContaining({ lane: 2, x: 1.5, hits: [] }) });

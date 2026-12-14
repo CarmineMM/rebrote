@@ -56,10 +56,10 @@ Decidido por Carmine el 13 dic 2026: no es una planta sino un artilugio. Dispara
 | Vida | 300 | Disparadora de nivel 1: 300 |
 | Daño del virote | 50 al primero | Bala de nivel 1: 20; de nivel 5: 34 |
 | A los de detrás | 1/3 (17) a cada uno de los 3 siguientes | |
-| Recarga | 2,4 s | Disparadora: 1,4 s (1,23 s en el nivel 5) |
+| Recarga | 4 s (2,4 s hasta T-070) | Disparadora: 1,4 s (1,23 s en el nivel 5) |
 | Velocidad del virote | 9 casillas/s | Bala: 6 |
 
-Daño por segundo: 20,8 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 3, 19,2; de nivel 5, 27,7). Con la fila llena, 4 enemigos: 41,7. Por moneda, contra uno solo vale lo mismo que una disparadora de nivel 1 (13,9 por cada 100 frente a 14,3) y peor que una subida de nivel; su ventaja es la fila. Por eso no es "tocha": gana a una disparadora de nivel 5 solo con 3 o más enemigos en fila, y nunca le pasa del doble.
+Daño por segundo (desde T-070, 14 dic 2026, con la recarga de 4 s): 12,5 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 3, 19,2; de nivel 5, 27,7). Con la fila llena, 4 enemigos: 25. Por moneda, contra uno solo vale menos que una disparadora de nivel 1 (8,3 por cada 100 frente a 14,3); su ventaja es la fila: gana a una de nivel 1 con 2 enemigos en fila y a una de nivel 3 con 3, y nunca llega a una de nivel 5. Con la recarga de 2,4 s de T-064 eran 20,8 y 41,7, y Carmine la vio disparar demasiado para lo que pega cada virote.
 
 ### Con lo que ya existe
 

@@ -27,10 +27,10 @@ Decisiones BA-01 a BA-10 cerradas por Carmine el 13 dic 2026, con la recomendaci
 | Precio | 150 | Disparadora 100, escudo 150 |
 | Vida | 300 | Disparadora de nivel 1: 300 |
 | Daño del virote | 50 al primero; 16,7 (un tercio) a cada uno de los 3 siguientes | Bala de nivel 1: 20; de nivel 5: 34 |
-| Recarga | 2,4 s | Disparadora: 1,4 s (1,23 s en el nivel 5) |
+| Recarga | 4 s (2,4 s hasta T-070) | Disparadora: 1,4 s (1,23 s en el nivel 5) |
 | Velocidad del virote | 9 casillas/s | Bala: 6 |
 | Desmontarla | Devuelve 75 | |
 
-Daño por segundo: 20,8 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 5, 27,7) y 41,7 con la fila llena. Por moneda, contra uno solo vale lo mismo que una disparadora de nivel 1; su ventaja es la fila, con el tope de BA-01.
+Daño por segundo (desde T-070, 14 dic 2026): 12,5 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 5, 27,7) y 25 con la fila llena. Por moneda, contra uno solo vale menos que una disparadora de nivel 1; su ventaja es la fila (con dos en fila ya le gana a la de nivel 1, 16,7), con el tope de BA-01, y ni con la fila llena llega a una de nivel 5. Antes de T-070, con 2,4 s, hacía 20,8 y 41,7.
 
 **En la simulación (T-064, 13 dic 2026, `npm run sim`):** los brotes 1 a 5 con el bot de referencia de cada uno, con y sin ballestas (una por carril). Las rondas casi no se acortan y los combates finales, algo: Brain de 47 a 41 s y Morris de 118 a 107 s. No es "tocha". Detalle en `../09-brote-6-melissa.md` ("La ballesta").
