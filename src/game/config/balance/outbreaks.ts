@@ -99,8 +99,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
   },
   {
     id: 'melissa',
-    // T-063: en preparacion (`boss: null`) hasta que T-065 traiga a Melissa, la Mensajera.
-    boss: null,
+    // T-065: Melissa, la Mensajera (estuvo en preparacion, `boss: null`, desde T-063).
+    boss: 'melissa',
     // B6-03 (Carmine, 13 dic 2026): 700, y desde aqui ningun brote empieza con menos. Sin explicarlo en la historia.
     startingBalance: STARTING_BALANCE_FLOOR.coins,
     rounds: MELISSA_ROUNDS,

@@ -28,7 +28,7 @@ import { auraTier } from './wormAuraArt';
 import type { BugKind } from './bugView';
 
 /** Los que se pintan como gusanos: todos menos los bichos del brote 3 (T-038), su jefe, Brain (T-039, `BrainView`), y Morris (T-042, `MorrisView`). */
-export type WormKind = Exclude<EnemyKind, BugKind | 'brain' | 'morris' | 'michelangelo'>;
+export type WormKind = Exclude<EnemyKind, BugKind | 'brain' | 'morris' | 'michelangelo' | 'melissa'>;
 
 /**
  * Aspecto del gusano. Las medidas locales son pixeles de diseno con 160 por casilla, como la disparadora.

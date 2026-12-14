@@ -333,7 +333,7 @@ export interface CardPlay {
 export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay {
   const sow = (blocker: PlayBlocker | null): CardPlay => ({ action: 'sow', cost: cardCost(card), multiplier: 1, blocker });
   if (!isOnBoard(cell)) return sow('off-board');
-  // La estatua dormida de Michelangelo (T-056) ocupa su casilla: ahi no se siembra.
+  // El jefe que espera en el tablero (la estatua de Michelangelo, T-056; Melissa, T-065) ocupa su casilla: ahi no se siembra.
   if (statueBlocks(state, cell)) return sow('occupied');
   const sown = sownAt(state, cell);
   if (!sown) {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SFX } from '../config/audio';
-import { BOARD, CROSSBOW, ELK_CLONER, ENEMIES, MICHELANGELO, MINE } from '../config/balance';
+import { BOARD, CROSSBOW, ELK_CLONER, ENEMIES, MELISSA, MICHELANGELO, MINE } from '../config/balance';
 import type { Cell } from '../core/board';
 import { spawnEnemy, stepCombat, type Bullet, type CombatEvent, type Enemy } from '../core/combat';
 import { createMatch, createMine, createPlant, createWall, type MatchState, type Mine, type Sown } from '../core/match';
@@ -578,6 +578,63 @@ describe('Michelangelo (T-056)', () => {
       { type: 'enemyKilled', enemyId: lurker.id, kind: 'lurker', clone: false, at: { x: 6, y: 0.5 } },
     ];
     expect(ids(combatCues(events, state))).toEqual(['michelangeloDefeated']);
+  });
+});
+
+describe('Melissa (T-065)', () => {
+  const HOLE_X = BOARD.columns + 0.75;
+  const pan = (x: number) => panAt(x, BOARD.columns);
+  const landed = (index: number, cell: Cell) => landStatue(createMatch(0, index, 'melissa'), cell).state;
+
+  it('su sombra zumba al marcarse y su posarse es un golpe blando, no el de la estatua', () => {
+    const marked = stepRound(createMatch(0, 0, 'melissa'), 100, HOLE_X, () => 0);
+    expect(roundCues(marked.events, 5, createMatch(0, 0, 'melissa'))).toEqual([{ id: 'melissaMark', pan: pan(MELISSA.startColumn + 0.5) }]);
+    const cell = { lane: 3, col: 7 };
+    const before = landed(1, { lane: 1, col: 7 });
+    expect(ids(roundCues([{ type: 'statueLanded', enemyId: 1, from: { lane: 1, col: 7 }, to: cell, crushed: null }], 5, before))).toEqual(['melissaLand']);
+  });
+
+  it('la corneta del envio masivo (ML-08, ML-13) suena desde donde esta, entera aunque el juego vaya rapido', () => {
+    const before = landed(2, { lane: 2, col: 7 });
+    expect(roundCues([{ type: 'shout', shout: 'mail' }], 5, before)).toEqual([{ id: 'melissaHorn', pan: pan(before.enemies[0].x) }]);
+    expect(roundCues([{ type: 'shout', shout: 'mail' }], 5)).toEqual([{ id: 'melissaHorn', pan: 0 }]);
+    // Los efectos no siguen la velocidad del juego, y la corneta suena sin variar el tono: a x2 tambien dura su 1,5 s entero.
+    expect(SFX.melissaHorn.pitchJitter).toBe(0);
+    expect(SFX.melissaHorn.maxVoices).toBe(1);
+  });
+
+  it('el escudo que se vacia, o que se suelta en la ronda 8, suena a sobre que se rasga', () => {
+    const state = landed(1, { lane: 1, col: 6 });
+    const [melissa] = state.enemies;
+    const events: CombatEvent[] = [{ type: 'statueRefilled', enemyId: melissa.id, maxHp: 5500, reward: 25, toppled: false, at: { x: 6.5, y: 1.5 } }];
+    expect(combatCues(events, state)).toEqual([{ id: 'melissaShield', pan: pan(6.5) }]);
+    expect(ids(roundCues([{ type: 'statueWoke', enemyId: melissa.id }], 5, state))).toEqual(['melissaShield']);
+  });
+
+  it('a saltos (ML-10): zumba su sombra, despega y se posa, cada uno desde su casilla', () => {
+    const from = { lane: 1, col: 5 };
+    const to = { lane: 3, col: 4 };
+    const events: CombatEvent[] = [
+      { type: 'flightWarned', enemyId: 1, from, to, warnMs: MELISSA.fight.warnMs },
+      { type: 'flew', enemyId: 1, from, to },
+      { type: 'flightLanded', enemyId: 1, cell: to, crushed: false },
+    ];
+    expect(combatCues(events, createMatch(0, 7, 'melissa'))).toEqual([
+      { id: 'melissaMark', pan: pan(5.5) },
+      { id: 'melissaTakeoff', pan: pan(5.5) },
+      { id: 'melissaLand', pan: pan(4.5) },
+    ]);
+  });
+
+  it('si cae, suena su derrota y no la de los que caen con ella', () => {
+    let state = wakeStatue(landed(7, { lane: 2, col: 4 })).state;
+    state = spawnEnemy(state, 'copycat', 0, 6);
+    const [melissa, copycat] = state.enemies;
+    const events: CombatEvent[] = [
+      { type: 'enemyKilled', enemyId: melissa.id, kind: 'melissa', clone: false, at: { x: melissa.x, y: 2.5 } },
+      { type: 'enemyKilled', enemyId: copycat.id, kind: 'copycat', clone: false, at: { x: 6, y: 0.5 } },
+    ];
+    expect(ids(combatCues(events, state))).toEqual(['melissaDefeated']);
   });
 });
 

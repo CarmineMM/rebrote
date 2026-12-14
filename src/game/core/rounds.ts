@@ -5,7 +5,7 @@
  * anadir o cambiar una ronda es editar esos datos. La ultima de cada brote es el combate contra su jefe (T-008: Creeper
  * en el brote 1), un grupo mas del guion.
  */
-import { CLONE, CROWD, ENEMIES, LIMITS, MORRIS, OUTBREAKS, ROUND_PREP, STEALTH } from '../config/balance';
+import { CLONE, CROWD, ENEMIES, LIMITS, MELISSA, MORRIS, OUTBREAKS, ROUND_PREP, STEALTH } from '../config/balance';
 import type { Cell } from './board';
 import { enemyPower, isAsleep, isBoss, isDefeated, rollEnemyLevel, sneaks, spawnEnemy, type Enemy, type EnemyKind } from './combat';
 import type { CardId, MatchState } from './match';
@@ -57,10 +57,19 @@ export function isFeature(value: unknown): value is Feature {
 }
 
 /**
- * Gritos del jefe al sacar un grupo (T-009): hoy, el de mandar a su escolta. El texto de cada uno, en cada idioma y de cada
- * jefe, esta en `<jefe>.shouts` de `src/i18n/` (T-011; el de Elk Cloner, T-026).
+ * Gritos del jefe al sacar un grupo (T-009): el de mandar a su escolta y, desde T-065, el del envio masivo de Melissa (`mail`,
+ * ML-08), que suena con la corneta, antes de que salga su grupo (`shoutLeadMs`). El texto de cada uno, en cada idioma y de
+ * cada jefe, esta en `<jefe>.shouts` de `src/i18n/` (T-011; el de Elk Cloner, T-026).
  */
-export type BossShout = 'escort';
+export type BossShout = 'escort' | 'mail';
+
+/**
+ * Lo que se adelanta cada grito a la salida de su grupo: el de la escolta suena al salir; el del envio masivo de Melissa, al
+ * empezar la corneta (ML-08), `MELISSA.send.hornMs` antes de que salgan sus tropas.
+ */
+export function shoutLeadMs(shout: BossShout): number {
+  return shout === 'mail' ? MELISSA.send.hornMs : 0;
+}
 
 /**
  * Quien presenta lo nuevo en el aviso "¡YA LO TIENES!" (T-032): un personaje de la historia (`CharacterId` de
@@ -523,7 +532,10 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   let round = state.round;
   let current = state;
   let dt = dtMs;
+  /** Lo que llevaba el ataque antes de este paso; si empieza en este paso, antes de su comienzo (para los gritos que se adelantan). */
+  let before = round.elapsedMs;
   if (round.phase === 'prep') {
+    before = -1;
     // T-056 (MI-06): la casilla a la que saltara la estatua se marca en cuanto empieza la preparacion.
     if (round.landing === null && hasStatue(state.outbreak)) {
       round = { ...round, landing: chooseLanding(state, round.index, random) };
@@ -565,7 +577,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
         current = woken.state;
         events.push({ type: 'statueWoke', enemyId: woken.statue.id });
       } else if (!findStatue(current)) {
-        current = spawnEnemy(current, next.kind, next.lane, statueColumnAt(index) + 0.5);
+        current = spawnEnemy(current, next.kind, next.lane, statueColumnAt(next.kind, index) + 0.5);
         spawned.push(current.enemies[current.enemies.length - 1]);
       }
       return;
@@ -584,6 +596,12 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
     waiting.length = 0;
     brood = null;
   }
+  // T-065 (ML-08): un grito que se adelanta a su grupo (la corneta de Melissa) suena en cuanto llega su hora, aunque el grupo aun
+  // no salga. Los de la escolta suenan al salir su grupo, abajo.
+  for (const group of groups.slice(released)) {
+    const at = group.shout ? group.atMs - shoutLeadMs(group.shout) : null;
+    if (group.shout && at !== null && at < group.atMs && at > before && at <= elapsedMs) events.push({ type: 'shout', shout: group.shout });
+  }
   // Lo que esperaba fuera sale antes que lo nuevo, en orden, mientras quepa.
   while (waiting.length > 0 && current.enemies.length < CROWD.max) {
     const next = waiting.shift() as Waiting;
@@ -591,7 +609,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   }
   while (released < groups.length && groups[released].atMs <= elapsedMs) {
     const group = groups[released];
-    if (group.shout) events.push({ type: 'shout', shout: group.shout });
+    if (group.shout && shoutLeadMs(group.shout) === 0) events.push({ type: 'shout', shout: group.shout });
     for (const lane of group.lanes) {
       const level = group.level ?? rollEnemyLevel(levels, random);
       release({ kind: group.kind, lane, level, haste: group.haste ?? haste });

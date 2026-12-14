@@ -1,5 +1,5 @@
 /**
- * Numeros de los jefes (T-059, regla 2): Brain, Michelangelo, Morris, Elk Cloner y Creeper.
+ * Numeros de los jefes (T-059, regla 2): Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
  *
  * La vida y el ataque de cada jefe como enemigo estan en `ENEMIES` (`enemies.ts`).
  */
@@ -58,11 +58,20 @@ export const MICHELANGELO = {
    * alejada: con 5 rondas despierta en la 4 y deja libres las cuatro primeras (`BOSS_FREE_COLUMNS`). Antes, la 6.
    */
   startColumn: 8,
+  /** MI-06: avanza una columna hacia la salida en cada cambio de ronda (Melissa, cada dos). */
+  advanceEvery: 1,
+  /** MI-07: salta al carril de arriba o al de abajo (`'adjacent'`); Melissa, a cualquier otro (`'other'`). */
+  lanes: 'adjacent',
+  /** MI-08: cae donde le toca y aplasta lo que haya. Melissa busca antes una casilla libre (ML-04). */
+  prefersFree: false,
   sleep: {
     /** MI-03: vida de la estatua al aparecer, sin la fuerza de todos (4400 con ella). */
     hp: 4000,
     /** MI-03: al vaciarse vuelve llena con esto mas por cada disparadora sembrada en ese momento (sobre la que tenia). */
     growthPerPlant: 0.08,
+    /** MI-03: crece sobre la vida entera que tenia (`'current'`, en compuesto), sin tope. Melissa, sobre la de partida (ML-16). */
+    growth: 'current',
+    maxGrowth: null,
     /** MI-03: moneda que suelta al vaciarse si no la tumba (en la ronda final), como un acorazado al caer. PROVISIONAL. */
     reward: 25,
     /** T-061 (MT-01): al tumbarla se paga lo que faltaba por salir en la ronda con este tanto por ciento mas. */
@@ -70,6 +79,60 @@ export const MICHELANGELO = {
   },
   /** MI-10: despierto, lo que avanza respecto a su paso mientras muerde algo (como Morris, `MORRIS.chewPace`). */
   chewPace: 0.5,
+} as const;
+
+/**
+ * Lo propio de Melissa, la Mensajera (T-065; ML-01 a ML-16 cerradas por Carmine el 13 dic 2026), jefa del brote 6. La de verdad
+ * llegaba en un correo y se reenviaba sola a cincuenta contactos. Espera en el tablero como la estatua de Michelangelo (las
+ * mismas reglas, `sleepers.ts`), pero tras un escudo, y con lo suyo:
+ * - Aparece al empezar el ataque de la ronda 1 en `startColumn` (ML-02) y, en cada cambio de ronda, vuela a cualquier otro
+ *   carril, al azar, y una columna mas cerca de la salida en las rondas pares (ML-03: `advanceEvery`). Se posa en una casilla
+ *   libre de la columna; si no hay ninguna, aplasta lo de la elegida (ML-04).
+ * - El escudo (ML-05 y ML-16): al vaciarse vuelve lleno con `sleep.growthPerPlant` mas por cada pieza que dispara, pero sobre
+ *   su vida de partida (no sobre la que tenia) y nunca mas de `sleep.maxGrowth` veces ella. Antes de la ronda final, vaciarlo
+ *   en el ataque la tumba, con la regla de T-061 (`statueTopple.ts`).
+ * - El envio masivo (ML-08): al empezar cada ataque, ya posada, toca la corneta `send.hornMs` desde `send.hornAtMs` y, al
+ *   acabar, sale una tropa por cada carril, a `send.haste` de su paso. En el guion es un grupo mas (`melissaRounds.ts`).
+ * - La pelea a saltos (ML-10): tras su escolta suelta el escudo y, cada `fight.everyMs` en tierra, vuela una columna hacia la
+ *   salida, a otro carril y a una casilla libre, con su sombra marcada `fight.warnMs` antes. Si salta desde la columna de la
+ *   salida, se pierde la partida.
+ * PROVISIONAL: se ajusta con `npm run sim` (docs/specs/09-brote-6-melissa.md).
+ */
+export const MELISSA = {
+  /** ML-02: la columna mas alejada de la salida (la 9 contando desde ella), como Michelangelo. */
+  startColumn: 8,
+  /** ML-03: una columna mas cerca solo en las rondas pares (2, 4, 6 y 8): empieza la 8 en la columna 5. */
+  advanceEvery: 2,
+  /** ML-03: a cualquier otro carril, al azar. Nunca repite. */
+  lanes: 'other',
+  /** ML-04: de las casillas libres de la columna, una al azar; si no hay, aplasta lo de la elegida. */
+  prefersFree: true,
+  sleep: {
+    /** ML-05: vida del escudo al aparecer, sin la fuerza de todos (5500 con ella). PROVISIONAL. */
+    hp: 5000,
+    /** ML-16: al vaciarse vuelve lleno con esto mas por cada pieza que dispara... */
+    growthPerPlant: 0.08,
+    /** ...sobre su vida de partida, no sobre la que tenia (Carmine, 13 dic 2026: se recalcula cada vez desde ella)... */
+    growth: 'start',
+    /** ...y nunca mas de estas veces la de partida (16.500). */
+    maxGrowth: 3,
+    /** ML-05: lo que suelta al vaciarse si no la tumba (en la ronda final y en la preparacion). PROVISIONAL. */
+    reward: 25,
+    /** ML-05: al tumbarla se paga lo que faltaba por salir con este tanto por ciento mas, como a Michelangelo (T-061). */
+    toppleBonusPercent: 30,
+  },
+  /**
+   * ML-08: el envio masivo. La corneta empieza `hornAtMs` despues de empezar el ataque, cuando ya se poso (su vuelo cabe en ese
+   * tiempo), y suena `hornMs`; al acabar salen las tropas, a `haste` de su paso. Con todo, salen a los 2,3 s: antes del
+   * primer grupo de cada ronda (4 s).
+   */
+  send: { hornAtMs: 800, hornMs: 1500, haste: 0.5 },
+  /**
+   * ML-10: la pelea a saltos. En tierra `everyMs` entre un salto y el siguiente; los ultimos `warnMs` de ellos, su sombra ya
+   * marca la casilla a la que vuela (el aviso, a tiempo fijo). Luego vuela `airMs`: en el aire no le dan las balas ni las
+   * minas. El hielo alarga lo que descansa antes del aviso, no el aviso ni el vuelo. PROVISIONAL.
+   */
+  fight: { everyMs: 12_000, warnMs: 2_000, airMs: 900 },
 } as const;
 
 /**

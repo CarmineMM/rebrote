@@ -1,424 +1,39 @@
 /**
- * Escenas de los jefes: "Aspecto" es la de las propuestas (`/proposals/jefes.html`) y "Movimientos", la del catalogo
- * (`/catalog/jefes.html`, T-040). Solo con `npm run dev`. Usan las vistas del juego (`CreeperView`,
- * `ElkClonerView`, `BrainView`, `MorrisView`, sus versos y el jefe que se prepara) sobre el tablero de verdad, sin partida alrededor: lo que
- * dura (el aviso del poema, el salto de Creeper, los saltos de Brain, la quemadura) se lleva aqui a mano, como lo llevaria el
- * estado. No las ve el jugador: sus textos van en espanol sin `src/i18n/` (salvo lo que dicen los jefes, que es lo del juego).
+ * La escena "Movimientos" del catalogo de jefes (`/catalog/jefes.html`, T-040): un jefe sobre el tablero de verdad, con algo
+ * sembrado delante y un boton por cada cosa que hace. Usa las vistas del juego (`CreeperView`, `ElkClonerView`, `BrainView`,
+ * `MorrisView`, `MichelangeloView`, `MelissaView`, sus versos y el jefe que se prepara) sin partida alrededor: lo que dura (el aviso
+ * del poema, el salto de Creeper, los saltos de Brain y de Melissa, la quemadura) se lleva aqui a mano, como lo llevaria el estado.
+ * Lo comun con la de las propuestas (`bossLooksScene.ts`) esta en `bossLabKit.ts`. Solo con `npm run dev`; sus textos van en
+ * espanol sin `src/i18n/` (salvo lo que dicen los jefes, que es lo del juego).
  */
 import * as Phaser from 'phaser';
-import { BRAIN, CREEPER, ELK_CLONER, ENEMIES, VERSE } from '../game/config/balance';
-import { advanceRetreat, enemyMaxHp, hopGait, isRetreating, spawnEnemy, statueSleepHp, type BossKind, type Enemy, type Verse } from '../game/core/combat';
-import { createMatch, createWall } from '../game/core/match';
+import { BRAIN, CREEPER, ELK_CLONER, ENEMIES, MELISSA, VERSE } from '../game/config/balance';
+import { advanceRetreat, enemyMaxHp, hopGait, isRetreating, statueSleepHp, type BossKind, type Enemy, type Verse } from '../game/core/combat';
+import { createWall } from '../game/core/match';
 import { createShooter } from '../game/core/plants';
-import { applyPostFx, fitCamera } from '../game/scenes/sceneKit';
-import { createAmbience, type Ambience } from '../game/view/ambience';
-import { BossOmen } from '../game/view/bossView';
-import { createBossOmen } from '../game/view/bossView';
-import { BRAIN_DESIGN, BRAIN_DESIGNS, type BrainDesign } from '../game/view/brainArt';
+import type { Ambience } from '../game/view/ambience';
+import { BossOmen, createBossOmen } from '../game/view/bossView';
+import { BRAIN_DESIGN, type BrainDesign } from '../game/view/brainArt';
 import { BrainOmen, BrainView } from '../game/view/brainView';
-import { MORRIS_DESIGN, MORRIS_DESIGNS, type MorrisDesign } from '../game/view/morrisArt';
-import { MorrisOmen, MorrisView } from '../game/view/morrisView';
-import { STATUE_DESIGN, STATUE_DESIGNS, type StatueDesign } from '../game/view/michelangeloArt';
-import { MichelangeloView, STATUE_LOOK } from '../game/view/michelangeloView';
 import { CreeperView, OMEN_LEAP_MS } from '../game/view/creeperView';
-import { ELK_HUB, ELK_HUBS, type ElkHub } from '../game/view/elkClonerArt';
+import type { Effects } from '../game/view/effects';
+import { ELK_HUB, type ElkHub } from '../game/view/elkClonerArt';
 import { ElkClonerView } from '../game/view/elkClonerView';
-import { Effects } from '../game/view/effects';
-import { DEPTH, SCENERY, perspective } from '../game/view/layout';
+import { SCENERY, perspective } from '../game/view/layout';
+import { MELISSA_LOOK, MelissaView, melissaMarkLook } from '../game/view/melissaView';
+import { MichelangeloView, STATUE_LOOK } from '../game/view/michelangeloView';
+import { MORRIS_DESIGN, type MorrisDesign } from '../game/view/morrisArt';
+import { MorrisOmen, MorrisView } from '../game/view/morrisView';
 import { PlantView } from '../game/view/plantView';
-import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../game/view/quality';
-import { elkHeadTexture, registerBrainTextures, registerElkHubTextures, registerMorrisTextures, registerStatueTextures, registerTextures } from '../game/view/textures';
+import { QUALITY_PROFILES, type QualityProfile } from '../game/view/quality';
+import { SleeperMark } from '../game/view/sleeperMark';
 import { VerseView } from '../game/view/verseView';
 import { WallView } from '../game/view/wallView';
-import { KIND_LOOK, WORM_LOOK, type KindLook } from '../game/view/wormView';
+import { WORM_LOOK } from '../game/view/wormView';
 import { text } from '../i18n';
+import { BOSS_LAB_SCENES, DEMO, bossView, hopInPlace, makeBoss, prepare, type BossAction, type BossLabData, type LabBossView } from './bossLabKit';
 
-export const BOSS_LAB_SCENES = { looks: 'blab-looks', moves: 'blab-moves' } as const;
-export type BossLabView = keyof typeof BOSS_LAB_SCENES;
-
-/** Lo que se le puede pedir a un jefe en "Movimientos". Cada jefe tiene los suyos (`BOSS_ACTIONS`). */
-export type BossAction =
-  | 'walk'
-  | 'bite'
-  | 'hit'
-  | 'blast'
-  | 'freeze'
-  | 'burn'
-  | 'verse'
-  | 'poem'
-  | 'jump'
-  | 'hop'
-  | 'hide'
-  | 'rage'
-  | 'talk'
-  | 'brood'
-  | 'overload'
-  | 'retreat'
-  | 'leap'
-  | 'refill'
-  | 'wake'
-  | 'omen'
-  | 'die'
-  | 'escape'
-  | 'cheer'
-  | 'demo';
-
-const COMMON: ReadonlyArray<readonly [BossAction, string]> = [
-  ['walk', 'Andar'],
-  ['bite', 'Morder'],
-  ['hit', 'Golpe'],
-  ['blast', 'Explosión'],
-  ['freeze', 'Hielo'],
-  ['burn', 'Fuego'],
-];
-const ENDINGS: ReadonlyArray<readonly [BossAction, string]> = [
-  ['omen', 'Prepararse'],
-  ['die', 'Caer'],
-  ['escape', 'Escaparse'],
-  ['cheer', 'Celebrar'],
-];
-
-export const BOSS_ACTIONS: Record<BossKind, ReadonlyArray<readonly [BossAction, string]>> = {
-  creeper: [...COMMON, ['jump', 'Saltar de carril'], ['rage', 'Fase 2'], ['talk', 'Hablar'], ...ENDINGS],
-  elkCloner: [...COMMON, ['verse', 'Verso'], ['poem', 'Poema entero'], ...ENDINGS],
-  // Brain (T-039): "Andar" es botar sin parar en su sitio; "Saltar", un salto; "Ocultarse", alternar oculto y descubierto.
-  brain: [...COMMON, ['hop', 'Saltar'], ['hide', 'Ocultarse / descubrirse'], ['rage', 'Fase 2'], ['talk', 'Hablar'], ...ENDINGS],
-  // Morris (T-042): "Morder" es el mordisco al paso, sin pararse (MR-06); "Soltar gusano" (MR-07) y la sobrecarga, encender y apagar.
-  // La retirada (T-051): pide perdon, se da la vuelta, retrocede y sale de la tierra en otro carril, con prisa.
-  morris: [...COMMON, ['brood', 'Soltar gusano'], ['overload', 'Sobrecarga'], ['retreat', 'Retirada'], ['talk', 'Hablar'], ...ENDINGS],
-  // Michelangelo (T-056): dormido salta de casilla, se vacia y vuelve llena y lo resiste todo; al despertar anda y muerde al paso.
-  // No se prepara a la derecha: esta en el tablero desde la ronda 1.
-  michelangelo: [
-    ['leap', 'Saltar de casilla'],
-    ['refill', 'Vaciarse y volver llena'],
-    ['hit', 'Golpe'],
-    ['blast', 'Explosión'],
-    ['freeze', 'Hielo'],
-    ['burn', 'Fuego'],
-    ['wake', 'Despertar / dormir'],
-    ['walk', 'Andar (despierto)'],
-    ['bite', 'Morder (despierto)'],
-    ['talk', 'Hablar'],
-    ['die', 'Caer'],
-    ['escape', 'Escaparse'],
-    ['cheer', 'Celebrar'],
-  ],
-};
-
-/** Lo que hace "Ver todo seguido": cada accion y cuanto se espera despues. */
-const DEMO: Record<BossKind, ReadonlyArray<readonly [BossAction, number]>> = {
-  creeper: [['bite', 1200], ['hit', 700], ['jump', 2600], ['rage', 2200], ['jump', 2200], ['freeze', 2400], ['burn', 2400], ['rage', 1500], ['talk', 2400], ['die', 2400], ['omen', 11000], ['cheer', 3000]],
-  elkCloner: [['verse', 3000], ['bite', 1200], ['hit', 700], ['verse', 3200], ['poem', 7800], ['freeze', 2400], ['burn', 2400], ['blast', 1500], ['die', 2400], ['omen', 11000], ['escape', 2600]],
-  brain: [['hop', 4200], ['hide', 1800], ['hop', 4200], ['hide', 1600], ['bite', 1400], ['hit', 700], ['talk', 2600], ['rage', 2600], ['hop', 3600], ['freeze', 2400], ['burn', 2400], ['die', 2400], ['omen', 11000], ['cheer', 3000]],
-  morris: [['walk', 1600], ['brood', 1400], ['bite', 1400], ['brood', 1200], ['hit', 700], ['overload', 2600], ['brood', 900], ['brood', 1400], ['overload', 1200], ['freeze', 2400], ['burn', 2400], ['talk', 2600], ['retreat', 5600], ['walk', 400], ['die', 2400], ['omen', 11000], ['escape', 2600]],
-  michelangelo: [['hit', 700], ['hit', 700], ['refill', 1600], ['leap', 2600], ['leap', 2600], ['burn', 2200], ['wake', 2600], ['walk', 1800], ['bite', 1400], ['freeze', 2400], ['talk', 2600], ['walk', 600], ['die', 2600], ['cheer', 3000]],
-};
-
-const LABEL_STYLE = { fontFamily: 'ui-rounded, "Nunito", system-ui, sans-serif', fontStyle: '900', color: '#ffffff', stroke: '#1d2b1f', strokeThickness: 7 };
-
-interface BossLabData {
-  quality: QualityLevel;
-  /** Camara acercada a los jefes. */
-  zoom: boolean;
-}
-
-/** Lo que ensena "Aspecto": las propuestas de Michelangelo (T-056, MI-14), las de Morris (T-042, MR-08) o las de los jefes de antes. */
-export type BossLookShow = 'michelangelo' | 'morris' | 'earlier';
-
-/** Camara acercada: cuanto y a donde mira (en pantalla). */
-interface Zoom {
-  x: number;
-  y: number;
-  factor: number;
-}
-
-function prepare(scene: Phaser.Scene, quality: QualityProfile, zoomAt: Zoom | null): { ambience: Ambience; fx: Effects } {
-  registerTextures(scene, quality.renderScale);
-  registerElkHubTextures(scene);
-  registerBrainTextures(scene, BRAIN_DESIGNS.map((d) => d.id));
-  registerMorrisTextures(scene, MORRIS_DESIGNS.map((d) => d.id));
-  registerStatueTextures(scene, STATUE_DESIGNS.map((d) => d.id));
-  const fit = () => {
-    fitCamera(scene, quality.renderScale);
-    if (zoomAt) {
-      const camera = scene.cameras.main;
-      camera.setZoom(camera.zoom * zoomAt.factor).centerOn(zoomAt.x, zoomAt.y);
-    }
-  };
-  fit();
-  scene.scale.on(Phaser.Scale.Events.RESIZE, fit);
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.scale.off(Phaser.Scale.Events.RESIZE, fit));
-  const ambience = createAmbience(scene, quality);
-  applyPostFx(scene, quality);
-  return { ambience, fx: new Effects(scene, quality) };
-}
-
-/** Un enemigo del estado de combate, sin partida alrededor: solo para pintarlo. */
-function makeBoss(kind: BossKind, lane: number, x: number): Enemy {
-  const state = spawnEnemy(createMatch(), kind, lane, x);
-  const boss = state.enemies[state.enemies.length - 1];
-  // Michelangelo (T-056) empieza dormido, como en su brote: una estatua.
-  if (boss.kind === 'michelangelo') return { ...boss, hp: statueSleepHp(), statue: { awake: false, maxHp: statueSleepHp(), refills: 0 } };
-  // Elk Cloner sin reloj de versos: aqui recita cuando se le pide.
-  return boss.recital ? { ...boss, recital: { ms: Infinity, sung: 0, poemMs: null } } : boss;
-}
-
-/** El aspecto de Elk Cloner con el aro `hub` del disquete. */
-export function elkLook(hub: ElkHub): KindLook {
-  const head = (mood: Parameters<typeof elkHeadTexture>[0]) => elkHeadTexture(mood, hub);
-  return {
-    ...KIND_LOOK.elkCloner,
-    head: { idle: head('idle'), attack: head('bite'), hurt: head('hurt'), release: head('recite'), inhale: head('inhale'), poem: head('poem') },
-  };
-}
-
-type LabBossView = CreeperView | ElkClonerView | BrainView | MorrisView | MichelangeloView;
-
-function bossView(
-  scene: Phaser.Scene,
-  fx: Effects,
-  enemy: Enemy,
-  hub: ElkHub,
-  design: BrainDesign,
-  emerge: boolean,
-  delayMs = 0,
-  morris: MorrisDesign = MORRIS_DESIGN,
-  statue: StatueDesign = STATUE_DESIGN,
-): LabBossView {
-  if (enemy.kind === 'michelangelo') return new MichelangeloView(scene, fx, enemy, emerge, delayMs, statue);
-  if (enemy.kind === 'brain') return new BrainView(scene, fx, enemy, emerge, delayMs, design);
-  if (enemy.kind === 'morris') return new MorrisView(scene, fx, enemy, emerge, delayMs, morris);
-  return enemy.kind === 'creeper' ? new CreeperView(scene, fx, enemy, emerge, delayMs) : new ElkClonerView(scene, fx, enemy, emerge, delayMs, elkLook(hub));
-}
-
-/**
- * Salto en su sitio de Brain (T-039), como en `stepHop` de `combat.ts` pero sin avanzar: descansa (y se agacha al final),
- * vuela `hopGait` casillas y vuelve a su sitio al caer, asi que se pinta en `x + stride` sin moverse. `again`: si sigue
- * botando al caer o se queda quieto. Devuelve el enemigo y lo que hay que sumarle al pintarlo.
- */
-function hopInPlace(enemy: Enemy, anchor: number, delta: number, again: boolean, onTakeoff: () => void): { enemy: Enemy; stride: number } {
-  const hop = enemy.hop;
-  if (!hop) return { enemy, stride: 0 };
-  const gait = hopGait(enemy);
-  if (hop.stage === 'rest') {
-    if (!Number.isFinite(hop.ms)) return { enemy: { ...enemy, x: anchor }, stride: 0 };
-    const ms = hop.ms - delta * (enemy.slow ? 1 - enemy.slow.amount : 1);
-    if (ms > 0) return { enemy: { ...enemy, x: anchor, hop: { ...hop, ms } }, stride: 0 };
-    onTakeoff();
-    return { enemy: { ...enemy, x: anchor, hop: { stage: 'air', ms: 0, from: anchor, to: anchor - gait.length } }, stride: 0 };
-  }
-  const x = enemy.x - (gait.length / gait.airMs) * delta;
-  if (x > hop.to) return { enemy: { ...enemy, x }, stride: anchor - x };
-  return { enemy: { ...enemy, x: anchor, hop: { stage: 'rest', ms: again ? gait.restMs : Infinity, from: anchor, to: anchor } }, stride: 0 };
-}
-
-// ---------------------------------------------------------------------------
-// Aspecto
-
-/**
- * Donde va cada uno en "Aspecto": las propuestas de Brain (T-039, BR-01) en el carril de delante, botando en su sitio y
- * ocultandose cada poco, con su rotulo a los pies; Creeper y una Elk Cloner por cada aro, en el de atras.
- */
-const LOOKS = { lane: 1, creeperX: 1.35, elkX: [3.45, 5.15, 6.85, 8.55], brainLane: 3, brainX: [2.1, 4.9, 7.7], veilEveryMs: 2600 } as const;
-
-/**
- * Donde va cada uno con las propuestas de Morris (T-042, MR-08): una por carril (0, 2 y 4), andando sin moverse de su sitio y
- * soltando un gusano cada poco, con su rotulo a la izquierda; y Creeper en el carril 3, para ver que no se confunden.
- */
-const MORRIS_LOOKS = { lanes: [0, 2, 4], x: 6.1, labelX: 4.55, creeperLane: 3, creeperX: 1.6, broodEveryMs: 2600 } as const;
-
-/**
- * Donde va cada una con las propuestas de Michelangelo (T-056, MI-14): una por carril (0, 2 y 4), dormidas, con su rotulo a la
- * izquierda; cada poco despiertan todas a la vez y vuelven a dormirse, para comparar las grietas. Creeper en el carril 3, para
- * ver el tamano.
- */
-const STATUE_LOOKS = { lanes: [0, 2, 4], x: 6.5, labelX: 5.6, creeperLane: 3, creeperX: 1.6, toggleEveryMs: 4200 } as const;
-
-/**
- * Los dos jefes en reposo, andando sin moverse de su sitio, en el carril de delante: Creeper y Elk Cloner con cada uno de
- * los aros del disquete (`ELK_HUBS`), el que usa el juego marcado.
- */
-export class BossLooksScene extends Phaser.Scene {
-  private quality: QualityProfile = QUALITY_PROFILES.high;
-  private zoom = false;
-  private show: BossLookShow = 'michelangelo';
-  private ambience?: Ambience;
-  private walkers: Array<{ enemy: Enemy; view: LabBossView; stride: number; anchor: number }> = [];
-  private veilMs = 0;
-  private broodMs = 0;
-
-  constructor() {
-    super(BOSS_LAB_SCENES.looks);
-  }
-
-  init(data: Partial<BossLabData & { show: BossLookShow }>): void {
-    this.quality = QUALITY_PROFILES[data.quality ?? 'high'];
-    this.zoom = data.zoom ?? false;
-    this.show = data.show ?? 'michelangelo';
-    this.walkers = [];
-    this.veilMs = 0;
-    this.broodMs = 0;
-    this.statueMs = 0;
-  }
-
-  private statueMs = 0;
-
-  create(): void {
-    if (this.show === 'michelangelo') {
-      this.createStatues();
-      return;
-    }
-    if (this.show === 'morris') {
-      this.createMorris();
-      return;
-    }
-    const focus = perspective.toScreen({ x: 4.95, y: LOOKS.brainLane - 0.6 });
-    const { ambience, fx } = prepare(this, this.quality, this.zoom ? { ...focus, factor: 1.45 } : null);
-    this.ambience = ambience;
-    /** Rotulo encima (los del carril de atras) o, `below`, a los pies (los de Brain, delante). */
-    const label = (x: number, title: string, chosen: boolean, below = false) => {
-      const at = perspective.toScreen({ x, y: below ? LOOKS.brainLane + 0.95 : LOOKS.lane - 2.05 });
-      this.add
-        .text(at.x, at.y, chosen ? `★ ${title}\nen el juego` : title, {
-          ...LABEL_STYLE,
-          color: chosen ? '#ffe27a' : '#ffffff',
-          fontSize: '20px',
-          align: 'center',
-          resolution: this.quality.renderScale,
-        })
-        .setOrigin(0.5, below ? 0 : 1)
-        .setDepth(DEPTH.floatText);
-    };
-    const add = (enemy: Enemy, hub: ElkHub, design: BrainDesign = BRAIN_DESIGN) => {
-      const view = bossView(this, fx, enemy, hub, design, false);
-      view.voiced = false;
-      this.walkers.push({ enemy, view, stride: 0, anchor: enemy.x });
-    };
-    add(makeBoss('creeper', LOOKS.lane, LOOKS.creeperX), ELK_HUB);
-    label(LOOKS.creeperX, 'Creeper', false);
-    ELK_HUBS.forEach((hub, i) => {
-      add(makeBoss('elkCloner', LOOKS.lane, LOOKS.elkX[i]), hub.id);
-      label(LOOKS.elkX[i], `${hub.letter} · ${hub.name}`, hub.id === ELK_HUB);
-    });
-    BRAIN_DESIGNS.forEach((proposal, i) => {
-      const brain = makeBoss('brain', LOOKS.brainLane, LOOKS.brainX[i]);
-      // Cada una bota a su ritmo, y empiezan descubiertas.
-      add({ ...brain, revealMs: Infinity, hop: brain.hop && { ...brain.hop, ms: 700 + i * 900 } }, ELK_HUB, proposal.id);
-      label(LOOKS.brainX[i], `Brain ${proposal.letter} · ${proposal.short}`, proposal.id === BRAIN_DESIGN, true);
-    });
-  }
-
-  /** Las tres propuestas de Michelangelo (MI-14), una por carril, dormidas, y Creeper al lado para comparar el tamano. */
-  private createStatues(): void {
-    const focus = perspective.toScreen({ x: STATUE_LOOKS.x, y: 2.2 });
-    const { ambience, fx } = prepare(this, this.quality, this.zoom ? { ...focus, factor: 1.3 } : null);
-    this.ambience = ambience;
-    STATUE_DESIGNS.forEach((proposal, i) => {
-      const lane = STATUE_LOOKS.lanes[i];
-      const enemy = makeBoss('michelangelo', lane, STATUE_LOOKS.x);
-      const view = bossView(this, fx, enemy, ELK_HUB, BRAIN_DESIGN, false, 0, MORRIS_DESIGN, proposal.id);
-      view.voiced = false;
-      this.walkers.push({ enemy, view, stride: 0, anchor: enemy.x });
-      const at = perspective.toScreen({ x: STATUE_LOOKS.labelX, y: lane + 0.25 });
-      const chosen = proposal.id === STATUE_DESIGN;
-      this.add
-        .text(at.x, at.y, chosen ? `★ Michelangelo ${proposal.letter} · ${proposal.short}\nen el juego` : `Michelangelo ${proposal.letter} · ${proposal.short}`, {
-          ...LABEL_STYLE,
-          color: chosen ? '#ffe27a' : '#ffffff',
-          fontSize: '20px',
-          align: 'right',
-          resolution: this.quality.renderScale,
-        })
-        .setOrigin(1, 0.5)
-        .setDepth(DEPTH.floatText);
-    });
-    const creeper = makeBoss('creeper', STATUE_LOOKS.creeperLane, STATUE_LOOKS.creeperX);
-    const view = bossView(this, fx, creeper, ELK_HUB, BRAIN_DESIGN, false);
-    view.voiced = false;
-    this.walkers.push({ enemy: creeper, view, stride: 0, anchor: creeper.x });
-    const at = perspective.toScreen({ x: STATUE_LOOKS.creeperX, y: STATUE_LOOKS.creeperLane + 0.95 });
-    this.add
-      .text(at.x, at.y, 'Creeper, para comparar', { ...LABEL_STYLE, fontSize: '18px', resolution: this.quality.renderScale })
-      .setOrigin(0.5, 0)
-      .setDepth(DEPTH.floatText);
-  }
-
-  /** Las tres propuestas de Morris (MR-08), una por carril, y Creeper al lado para comparar. */
-  private createMorris(): void {
-    const focus = perspective.toScreen({ x: MORRIS_LOOKS.x, y: 2.2 });
-    const { ambience, fx } = prepare(this, this.quality, this.zoom ? { ...focus, factor: 1.3 } : null);
-    this.ambience = ambience;
-    const label = (x: number, lane: number, title: string, chosen: boolean) => {
-      const at = perspective.toScreen({ x, y: lane + 0.25 });
-      this.add
-        .text(at.x, at.y, chosen ? `★ ${title}\nen el juego` : title, {
-          ...LABEL_STYLE,
-          color: chosen ? '#ffe27a' : '#ffffff',
-          fontSize: '20px',
-          align: 'right',
-          resolution: this.quality.renderScale,
-        })
-        .setOrigin(1, 0.5)
-        .setDepth(DEPTH.floatText);
-    };
-    MORRIS_DESIGNS.forEach((proposal, i) => {
-      const lane = MORRIS_LOOKS.lanes[i];
-      const enemy = makeBoss('morris', lane, MORRIS_LOOKS.x);
-      const view = bossView(this, fx, enemy, ELK_HUB, BRAIN_DESIGN, false, 0, proposal.id);
-      view.voiced = false;
-      this.walkers.push({ enemy, view, stride: 0, anchor: enemy.x });
-      label(MORRIS_LOOKS.labelX, lane, `Morris ${proposal.letter} · ${proposal.short}`, proposal.id === MORRIS_DESIGN);
-    });
-    const creeper = makeBoss('creeper', MORRIS_LOOKS.creeperLane, MORRIS_LOOKS.creeperX);
-    const view = bossView(this, fx, creeper, ELK_HUB, BRAIN_DESIGN, false);
-    view.voiced = false;
-    this.walkers.push({ enemy: creeper, view, stride: 0, anchor: creeper.x });
-    const at = perspective.toScreen({ x: MORRIS_LOOKS.creeperX, y: MORRIS_LOOKS.creeperLane + 0.95 });
-    this.add
-      .text(at.x, at.y, 'Creeper, para comparar', { ...LABEL_STYLE, fontSize: '18px', resolution: this.quality.renderScale })
-      .setOrigin(0.5, 0)
-      .setDepth(DEPTH.floatText);
-  }
-
-  update(_time: number, delta: number): void {
-    this.ambience?.update(delta);
-    // Las de Michelangelo despiertan y se vuelven a dormir a la vez cada poco, para comparar las grietas.
-    this.statueMs += delta;
-    if (this.statueMs >= STATUE_LOOKS.toggleEveryMs) {
-      this.statueMs -= STATUE_LOOKS.toggleEveryMs;
-      for (const walker of this.walkers) {
-        const statue = walker.enemy.statue;
-        if (!statue || !(walker.view instanceof MichelangeloView)) continue;
-        walker.enemy = { ...walker.enemy, statue: { ...statue, awake: !statue.awake } };
-        if (statue.awake) walker.view.sleep();
-        else walker.view.woke();
-      }
-    }
-    // Las de Morris sueltan un gusano cada poco, por turnos.
-    this.broodMs += delta;
-    if (this.broodMs >= MORRIS_LOOKS.broodEveryMs) {
-      this.broodMs -= MORRIS_LOOKS.broodEveryMs;
-      const morrises = this.walkers.filter((w) => w.view instanceof MorrisView);
-      morrises.forEach((walker, i) =>
-        this.time.delayedCall(i * 500, () => walker.view instanceof MorrisView && walker.view.brooded((walker.enemy.lane + 1 + i) % 5)),
-      );
-    }
-    // Las de Brain se ocultan y se descubren a la vez cada poco, para comparar las siluetas.
-    this.veilMs += delta;
-    const veiled = Math.floor(this.veilMs / LOOKS.veilEveryMs) % 2 === 1;
-    for (const walker of this.walkers) {
-      if (walker.enemy.kind === 'brain') {
-        const view = walker.view;
-        const step = hopInPlace(walker.enemy, walker.anchor, delta, true, () => view instanceof BrainView && view.hopped());
-        walker.enemy = { ...step.enemy, revealMs: veiled ? 0 : Infinity };
-        walker.view.sync(walker.enemy, step.stride);
-        continue;
-      }
-      walker.stride += (ENEMIES[walker.enemy.kind].speed * delta) / 1000;
-      walker.view.sync(walker.enemy, walker.stride);
-    }
-  }
-}
+export { BOSS_ACTIONS, BOSS_LAB_SCENES, type BossAction } from './bossLabKit';
 
 // ---------------------------------------------------------------------------
 // Movimientos
@@ -471,6 +86,8 @@ export class BossMovesScene extends Phaser.Scene {
   private shooters = new Map<number, PlantView>();
   private walls = new Map<number, WallView>();
   private demo?: Phaser.Time.TimerEvent;
+  /** Melissa (T-065): su sombra en la casilla a la que salta en la pelea. */
+  private mark: SleeperMark | null = null;
 
   constructor() {
     super(BOSS_LAB_SCENES.moves);
@@ -493,6 +110,7 @@ export class BossMovesScene extends Phaser.Scene {
     this.biteMs = null;
     this.shooters = new Map();
     this.walls = new Map();
+    this.mark = null;
   }
 
   create(): void {
@@ -507,6 +125,7 @@ export class BossMovesScene extends Phaser.Scene {
       }
     }
     for (const lane of STAGE.wallLanes) this.walls.set(lane, new WallView(this, fx, { lane, col: STAGE.wallCol }, createWall(), true));
+    if (this.kind === 'melissa') this.mark = new SleeperMark(this, fx, melissaMarkLook());
     this.spawnBoss(true);
   }
 
@@ -605,9 +224,23 @@ export class BossMovesScene extends Phaser.Scene {
           view.leap({ lane: enemy.lane, col: Math.floor(enemy.x) });
           this.time.delayedCall(STATUE_LOOK.leap.ms, () => this.cameras.main.shake(260, 0.006));
         }
+        // Melissa (ML-03) vuela a otro carril cualquiera, sin cambiar de columna.
+        if (view instanceof MelissaView && enemy.statue && !enemy.statue.awake) {
+          const others = [0, 1, 2, 3, 4].filter((lane) => lane !== enemy.lane);
+          this.enemy = { ...enemy, lane: others[Math.floor(Math.random() * others.length)] };
+          view.leap({ lane: enemy.lane, col: Math.floor(enemy.x) });
+          this.time.delayedCall(MELISSA_LOOK.leap.ms, () => this.cameras.main.shake(260, 0.004));
+        }
         break;
       case 'refill':
-        if (view instanceof MichelangeloView && enemy.statue && !enemy.statue.awake) view.refilled();
+      case 'topple':
+        if ((view instanceof MichelangeloView || view instanceof MelissaView) && enemy.statue && !enemy.statue.awake) view.refilled(action === 'topple');
+        break;
+      case 'horn':
+        if (view instanceof MelissaView) view.horn(text().melissa.shouts.mail, MELISSA.send.hornMs);
+        break;
+      case 'hopFight':
+        this.startHop(enemy, view);
         break;
       case 'wake':
         if (view instanceof MichelangeloView && enemy.statue) {
@@ -620,6 +253,12 @@ export class BossMovesScene extends Phaser.Scene {
             this.walking = false;
             view.sleep();
           }
+        }
+        if (view instanceof MelissaView && enemy.statue && !enemy.statue.flight) {
+          const awake = !enemy.statue.awake;
+          this.enemy = { ...enemy, statue: { ...enemy.statue, awake }, hp: awake ? enemyMaxHp('melissa') : statueSleepHp('melissa') };
+          if (awake) view.woke();
+          else view.shieldUp();
         }
         break;
       case 'overload':
@@ -640,6 +279,11 @@ export class BossMovesScene extends Phaser.Scene {
         }
         if (view instanceof MichelangeloView) {
           const lines = [text().michelangelo.crush, text().michelangelo.wake, text().michelangelo.escape, text().michelangelo.cheer];
+          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
+        }
+        if (view instanceof MelissaView) {
+          const { land, toppled, wake, escape, cheer, shouts } = text().melissa;
+          const lines = [land, toppled, wake, escape, cheer, shouts.mail];
           view.taunt(lines[Math.floor(Math.random() * lines.length)]);
         }
         break;
@@ -689,6 +333,7 @@ export class BossMovesScene extends Phaser.Scene {
     next = this.stepRecital(next, delta);
     next = this.stepJump(next, delta);
     next = this.stepRetreat(next, delta);
+    next = this.stepHop(next, delta);
     let stride = this.stride;
     if (next.kind === 'brain') {
       const view = this.view;
@@ -751,6 +396,38 @@ export class BossMovesScene extends Phaser.Scene {
     return step.enemy;
   }
 
+  /**
+   * Melissa sin escudo (ML-10) avisa con su sombra en la casilla a la que va: una columna mas cerca (al llegar a la tercera vuelve a
+   * la suya) y otro carril.
+   */
+  private startHop(enemy: Enemy, view: LabBossView): void {
+    if (!(view instanceof MelissaView) || !enemy.statue?.awake || enemy.statue.flight) return;
+    const from = { lane: enemy.lane, col: Math.floor(enemy.x) };
+    const others = [0, 1, 2, 3, 4].filter((lane) => lane !== enemy.lane);
+    const to = { lane: others[Math.floor(Math.random() * others.length)], col: from.col - 1 < STAGE.wallCol ? Math.floor(STAGE.x) : from.col - 1 };
+    this.enemy = { ...enemy, statue: { ...enemy.statue, flight: { stage: 'warn', ms: MELISSA.fight.warnMs, from, to } } };
+    this.mark?.sync(to);
+    view.warned();
+  }
+
+  /** El salto de Melissa, como en `stepFlight` de `melissaFight.ts`: avisa, vuela y se posa. */
+  private stepHop(enemy: Enemy, delta: number): Enemy {
+    const flight = enemy.statue?.flight;
+    const view = this.view;
+    if (!flight || !enemy.statue || !(view instanceof MelissaView)) return enemy;
+    this.mark?.sync(flight.to);
+    const ms = flight.ms - delta;
+    if (ms > 0) return { ...enemy, statue: { ...enemy.statue, flight: { ...flight, ms } } };
+    if (flight.stage === 'warn' && flight.to) {
+      view.flew();
+      return { ...enemy, lane: flight.to.lane, x: flight.to.col + 0.5, statue: { ...enemy.statue, flight: { ...flight, stage: 'air', ms: MELISSA.fight.airMs } } };
+    }
+    view.flightLanded();
+    this.cameras.main.shake(200, 0.004);
+    this.mark?.sync(null);
+    return { ...enemy, statue: { ...enemy.statue, flight: null } };
+  }
+
   private launch(verse: Verse): void {
     if (!this.fx) return;
     this.verses.push({ verse, view: new VerseView(this, this.fx, verse, true) });
@@ -792,8 +469,9 @@ export class BossMovesScene extends Phaser.Scene {
     this.stride = 0;
     this.overload = false;
     this.view = bossView(this, this.fx, this.enemy, this.hub, this.design, emerge, delayMs, this.morrisDesign);
-    // La estatua (T-056) no sale por el agujero: cae del cielo en su casilla, como en la ronda 1.
-    if (emerge && this.view instanceof MichelangeloView) this.view.appear();
+    // La estatua (T-056) no sale por el agujero: cae del cielo en su casilla, como en la ronda 1; Melissa (T-065) llega volando.
+    this.mark?.sync(null);
+    if (emerge && (this.view instanceof MichelangeloView || this.view instanceof MelissaView)) this.view.appear();
   }
 
   /** El jefe de la galeria en `x`: Brain, descubierto y quieto hasta que se le pida saltar. */

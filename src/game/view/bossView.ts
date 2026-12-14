@@ -5,12 +5,14 @@
 import type * as Phaser from 'phaser';
 import type { BoardPoint } from '../core/board';
 import type { BossKind, Enemy } from '../core/combat';
+import type { BossShout } from '../core/rounds';
 import { CreeperOmen, CreeperView } from './creeperView';
 import type { Effects } from './effects';
 import { ElkClonerOmen, ElkClonerView } from './elkClonerView';
 import { BugView, isBugKind } from './bugView';
 import { BrainOmen, BrainView } from './brainView';
 import { MorrisOmen, MorrisView } from './morrisView';
+import { MelissaView } from './melissaView';
 import { MichelangeloView } from './michelangeloView';
 import { WormView, type EnemyView } from './wormView';
 import type { TroopTint } from './troopTint';
@@ -37,8 +39,8 @@ export interface BossOmen {
 }
 
 /**
- * El jefe que se prepara de cada brote. Michelangelo (T-056) no se prepara a la derecha: ya esta en el tablero, dormido
- * (`isBossPreparing` nunca lo pide); si se pidiera, saldria el de Creeper.
+ * El jefe que se prepara de cada brote. Michelangelo (T-056) y Melissa (T-065) no se preparan a la derecha: ya estan en el
+ * tablero (`isBossPreparing` nunca lo pide); si se pidiera, saldria el de Creeper.
  */
 export function createBossOmen(boss: BossKind, scene: Phaser.Scene, fx: Effects, progress: number, appear: boolean): BossOmen {
   if (boss === 'brain') return new BrainOmen(scene, fx, progress, appear);
@@ -57,14 +59,20 @@ export function createEnemyView(scene: Phaser.Scene, fx: Effects, enemy: Enemy, 
   if (enemy.kind === 'morris') return new MorrisView(scene, fx, enemy, emerge, emergeDelayMs);
   // Michelangelo (T-056): la estatua; aparece y salta con los eventos de la ronda (`appear`, `leap`).
   if (enemy.kind === 'michelangelo') return new MichelangeloView(scene, fx, enemy, emerge, emergeDelayMs);
+  // Melissa (T-065): tras su escudo; aparece y vuela con los eventos de la ronda, y pelea a saltos con los del combate.
+  if (enemy.kind === 'melissa') return new MelissaView(scene, fx, enemy, emerge, emergeDelayMs);
   // `tint`: otro tinte que el de la variante de la tropa (T-041), solo para la galeria `/proposals/variantes.html`.
   if (isBugKind(enemy.kind)) return new BugView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
   return new WormView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
 }
 
-/** Lo que grita cada jefe al mandar a su escolta (`shouts` de `creeper`, `elkCloner`, `brain`, `morris` y `michelangelo` en `src/i18n/`). */
-export function bossShouts(boss: BossKind) {
+/**
+ * Lo que grita cada jefe al mandar a su escolta o, Melissa (T-065), al tocar la corneta del envio masivo (`shouts` de cada jefe en
+ * `src/i18n/`). Cada uno tiene solo los suyos.
+ */
+export function bossShouts(boss: BossKind): Partial<Record<BossShout, string>> {
   if (boss === 'morris') return text().morris.shouts;
+  if (boss === 'melissa') return text().melissa.shouts;
   if (boss === 'michelangelo') return text().michelangelo.shouts;
   return boss === 'brain' ? text().brain.shouts : boss === 'elkCloner' ? text().elkCloner.shouts : text().creeper.shouts;
 }

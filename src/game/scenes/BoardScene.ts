@@ -15,7 +15,6 @@ import { sfx } from '../audio/sfx';
 import { BOARD, ENEMIES, LIMITS, MINE, SHIELD } from '../config/balance';
 import { cellAt, cellCenter, type BoardPoint, type Cell } from '../core/board';
 import { enemyMaxHp, enemyReward, isBoss, isDefeated, spawnEnemy, stepCombat, type BossKind, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
-import { hasStatue } from '../core/statue';
 import { rollKillReward, stepIncome } from '../core/economy';
 import {
   cardCost,
@@ -109,7 +108,6 @@ import { BoltView } from '../view/boltView';
 import { bossShouts, createBossOmen, createEnemyView, type BossOmen } from '../view/bossView';
 import { BrainView } from '../view/brainView';
 import { MorrisView } from '../view/morrisView';
-import { MichelangeloView, StatueMark } from '../view/michelangeloView';
 import { BugView } from '../view/bugView';
 import { CreeperView, OMEN_LEAP_MS, bossLoadProgress } from '../view/creeperView';
 import { CrossbowView, carriedCrossbow } from '../view/crossbowView';
@@ -155,7 +153,8 @@ import { tourArtOf, tourBoardOf } from './board/tourBoard';
 import { frontmost, infoOf, type Touched } from './board/info';
 import { plantPanelOf } from './board/plantPanel';
 import { bossInfo, overloadInfo, powersInfo, roundInfo } from './board/hud';
-import { DEBUG, LOOK, MICHELANGELO_LANDING_MS, STRESS } from './board/look';
+import { DEBUG, LOOK, STRESS } from './board/look';
+import { SleeperStage } from './board/sleepers';
 import { cellKey, infoKey, keyCell, sameCell, type InfoTarget, type PlantDrag, type PlantPress, type Relocation, type SownInfoKind } from './board/state';
 
 /** Datos con los que arranca la escena (ver createGame). */
@@ -204,7 +203,7 @@ export class BoardScene extends Phaser.Scene {
   /** Lo que pago tumbar a Michelangelo (T-061): sale bajo "¡Ronda N superada!" en cuanto la ronda acaba, en el paso siguiente. */
   private speedBonus = 0;
   /** La casilla agrietada a la que saltara la estatua de Michelangelo (T-056, MI-06): solo en su brote. */
-  private statueMark: StatueMark | null = null;
+  private sleepers: SleeperStage | null = null;
   /** La partida se perdio porque el Creeper cruzo el jardin (T-008). */
   private lostToBoss = false;
   /** Ultima barra del jefe enviada al HUD, para avisar solo cuando cambia. */
@@ -367,9 +366,8 @@ export class BoardScene extends Phaser.Scene {
     this.cardLabel = new BoardLabel(this, this.fx);
     this.restoreEntities();
     this.syncOmen(false);
-    // T-056: en el brote de Michelangelo, la marca de la casilla a la que saltara (si se carga en la preparacion, ya esta).
-    this.statueMark = hasStatue(this.match.outbreak) ? new StatueMark(this, this.fx) : null;
-    this.statueMark?.sync(this.match.round.landing, false);
+    // T-056 y T-065: el jefe que espera en el tablero y su casilla marcada (si se carga en la preparacion, ya esta).
+    this.sleepers = SleeperStage.create(this, this.fx, () => this.wormViews, this.match);
 
     this.bindPointer();
     this.bindHud();
@@ -801,17 +799,10 @@ export class BoardScene extends Phaser.Scene {
     this.match = round.state;
     this.showSpawned(round.spawned);
     round.events.forEach((event) => this.showRoundEvent(event));
-    // T-056: la casilla agrietada sigue al estado (se marca al empezar la preparacion y se va al saltar la estatua).
-    this.statueMark?.sync(this.match.round.landing);
-    // T-056: con el estado de antes, lo que aplasta la estatua suena segun lo que era, y su despertar, desde su columna. Su golpe
-    // suena cuando cae en pantalla, al acabar el salto (o la caida del cielo), no cuando despega.
-    const rounds = roundCount(this.match.outbreak);
-    sfx.playCues(roundCues(round.events.filter((event) => event.type !== 'statueLanded'), rounds, beforeRound));
-    for (const event of round.events) {
-      if (event.type !== 'statueLanded') continue;
-      const landMs = event.from ? MICHELANGELO_LANDING_MS.leap : MICHELANGELO_LANDING_MS.drop;
-      this.time.delayedCall(landMs, () => sfx.playCues(roundCues([event], rounds, beforeRound)));
-    }
+    // T-056 y T-065: la casilla marcada sigue al estado. Con el estado de antes, lo que aplasta suena segun lo que era, y el golpe
+    // del jefe que espera, cuando cae en pantalla (`SleeperStage`).
+    if (this.sleepers) this.sleepers.playRoundCues(round.events, roundCount(this.match.outbreak), beforeRound);
+    else sfx.playCues(roundCues(round.events, roundCount(this.match.outbreak), beforeRound));
 
     const income = stepIncome(this.match, delta);
     this.match = income.state;
@@ -856,6 +847,7 @@ export class BoardScene extends Phaser.Scene {
     if (this.power && powerBlocker(this.match, this.power)) this.cancelPower();
     this.emitPowers();
     if (this.match.lives !== livesBefore) this.emitLives();
+    this.sleepers?.sync(this.match);
     this.syncOmen(true);
     this.emitRound();
     this.emitBoss();
@@ -924,41 +916,26 @@ export class BoardScene extends Phaser.Scene {
         // Cada ronda que empieza queda guardada (T-011), con su aviso sin aceptar.
         this.saveGame();
         break;
-      case 'shout':
-        // El jefe manda a su escolta (T-009): lo grita desde donde se prepara (Creeper, ademas, la acelera).
-        this.omen?.command(bossShouts(this.bossKind())[event.shout]);
+      case 'shout': {
+        // El jefe manda a su escolta (T-009): lo grita desde donde se prepara (Creeper, ademas, la acelera). El que espera en el
+        // tablero lo dice en su bocadillo; Melissa toca la corneta del envio masivo (T-065, ML-08).
+        const line = bossShouts(this.bossKind())[event.shout];
+        if (this.omen && line) this.omen.command(line);
+        else this.sleepers?.shout(event.shout, line, this.speed);
         break;
+      }
       case 'brooded':
         // Morris suelta un gusano (T-042, MR-07): se le desprende uno; el de verdad sale por el agujero (`showSpawned`).
         this.morrisView()?.brooded(event.lane);
         break;
-      // La estatua de Michelangelo (T-056). La marca de la casilla la pinta `statueMark` siguiendo al estado.
+      // El jefe que espera en el tablero (T-056 y T-065): se posa en su casilla y despierta. La marca la sigue `SleeperStage`.
       case 'landingMarked':
         break;
-      case 'statueLanded': {
-        const view = this.statueView(event.enemyId);
-        if (event.from) view?.leap(event.from);
-        else view?.appear();
-        // Lo que aplasta (MI-08) se va como lo destruido a mordiscos, cuando cae, no antes.
-        const crushed = event.crushed;
-        if (crushed) this.time.delayedCall(event.from ? MICHELANGELO_LANDING_MS.leap : MICHELANGELO_LANDING_MS.drop, () => this.showEvent({ type: 'plantDestroyed', cell: crushed }));
-        this.time.delayedCall(event.from ? MICHELANGELO_LANDING_MS.leap : MICHELANGELO_LANDING_MS.drop, () => this.cameras.main.shake(260, 0.006));
+      case 'statueLanded':
+      case 'statueWoke':
+        this.sleepers?.roundEvent(event, (shown) => this.showEvent(shown));
         break;
-      }
-      case 'statueWoke': {
-        this.statueView(event.enemyId)?.woke();
-        const at = perspective.toScreen({ x: BOARD.columns / 2, y: BOARD.lanes / 2 - 0.4 });
-        this.fx.floatText(text().board.statueWoke, at.x, at.y, LOOK.poemText);
-        this.cameras.main.shake(420, 0.007);
-        break;
-      }
     }
-  }
-
-  /** La vista de la estatua de Michelangelo (T-056), si es la de `id`. */
-  private statueView(id: number): MichelangeloView | null {
-    const view = this.wormViews.get(id);
-    return view instanceof MichelangeloView ? view : null;
   }
 
   /**
@@ -1145,9 +1122,7 @@ export class BoardScene extends Phaser.Scene {
         const view = this.wormViews.get(event.enemyId);
         view?.die();
         this.wormViews.delete(event.enemyId);
-        if (view instanceof CreeperView || view instanceof ElkClonerView || view instanceof BrainView || view instanceof MorrisView || view instanceof MichelangeloView) {
-          this.cameras.main.shake(380, 0.008);
-        }
+        if (isBoss(event.kind)) this.cameras.main.shake(380, 0.008);
         this.rewardKill(event.at, event);
         break;
       }
@@ -1226,12 +1201,19 @@ export class BoardScene extends Phaser.Scene {
         this.cameras.main.shake(220, 0.004);
         break;
       case 'statueRefilled':
-        // La estatua dormida se vacio (T-056, MI-03): destella, vuelve llena y suelta su moneda, como un enemigo al caer. Si la
-        // tumbo antes de la ronda final (T-061), el premio por rapidez: lo que faltaba por salir, cobrado solo, nunca al suelo.
-        this.statueView(event.enemyId)?.refilled(event.toppled);
+        // La estatua dormida o el escudo de Melissa se vacio (T-056, MI-03; T-065, ML-05): destella, vuelve lleno y suelta su moneda,
+        // como un enemigo al caer. Si lo tumbo antes de la ronda final (T-061), el premio por rapidez: lo que faltaba por salir,
+        // cobrado solo, nunca al suelo.
+        this.sleepers?.combatEvent(event);
         if (!event.toppled) this.rewardCoins(event.at, event.reward);
         else if (event.reward > 0) this.credit(event.reward, event.at);
         if (event.toppled) this.speedBonus += event.reward;
+        break;
+      // La pelea a saltos de Melissa (T-065, ML-10): avisa, despega y se posa. Lo aplastado llega aparte (`plantDestroyed`).
+      case 'flightWarned':
+      case 'flew':
+      case 'flightLanded':
+        this.sleepers?.combatEvent(event);
         break;
       case 'overloaded':
         // La sobrecarga (T-042): al encenderse, su rotulo en el centro del cesped y un temblor; a Morris, si esta, le entra el

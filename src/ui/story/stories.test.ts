@@ -132,8 +132,8 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
   it('se vuelven a ver en el orden de la historia, despues de las del brote 3', () => {
     const order = [...STORY_ORDER];
     // Despues, lo del brote 5: la salida del refugio (T-057), en la ronda 1, lo que cuenta Boxer de Michelangelo (T-056), en
-    // la 4, y la llegada de Ada al vencerlo (T-062).
-    expect(order.slice(-7)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'leaving', 'lore:michelangelo', 'michelangeloDown']);
+    // la 4, y la llegada de Ada al vencerlo (T-062). Y lo que cuenta de Melissa en la ronda 7 del brote 6 (T-065).
+    expect(order.slice(-8)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'leaving', 'lore:michelangelo', 'michelangeloDown', 'lore:melissa']);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
   });
@@ -394,7 +394,8 @@ describe('llega Ada al caer Michelangelo (T-062)', () => {
   });
 
   it('se vuelven a ver desde el Invernadero, al final del brote 5, con su titulo', () => {
-    expect(STORY_ORDER[STORY_ORDER.length - 1]).toBe('michelangeloDown');
+    // Tras ellas, solo lo que cuenta Boxer de Melissa (T-065), ya en el brote 6.
+    expect(STORY_ORDER.slice(-2)).toEqual(['michelangeloDown', 'lore:melissa']);
     expect(STORY_ORDER.indexOf('michelangeloDown')).toBeGreaterThan(STORY_ORDER.indexOf('lore:michelangelo'));
     expect(replayableStories([...before, 'michelangeloDown'])).toContain('michelangeloDown');
     expect(storyTitle(text('es'), 'michelangeloDown')).toBe('Ada');

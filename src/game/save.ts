@@ -15,6 +15,7 @@ import { isBaseLevel } from './core/baseLevel';
 import { boltCapacity } from './core/gadgets';
 import { chargesAt, isPowerId, isPowerLevel } from './core/powers';
 import { isFeature } from './core/rounds';
+import { sleepsOnBoard } from './core/sleepers';
 import type { UnlockInfo } from './EventBus';
 import { profiles } from './profiles';
 import type { SaveStore } from './storage';
@@ -39,9 +40,10 @@ export const SAVE_KEY = 'partida';
  * Morris (`Enemy.retreat`). La 17 (T-056), la estatua de Michelangelo (`Enemy.statue`: dormida o despierta, su vida entera y
  * las veces que se vacio) y la casilla a la que saltara (`RoundState.landing`); con ella se descartan tambien las del brote 5
  * con el guion provisional de 3 rondas de T-053. La 18 (T-064), la ballesta montada (`Crossbow` en `MatchState.plants`) y sus
- * virotes en vuelo (`MatchState.bolts`).
+ * virotes en vuelo (`MatchState.bolts`). La 19 (T-065), Melissa: su escudo usa la estatua (`Enemy.statue`), que gana la pelea
+ * a saltos (`Statue.flight`), y el brote 6 deja de estar en preparacion: con ella se descartan tambien las del brote 6 sin jefe.
  */
-export const SAVE_VERSION = 18;
+export const SAVE_VERSION = 19;
 
 export interface SavedGame {
   readonly version: number;
@@ -184,12 +186,24 @@ const isRetreat = (value: unknown): value is Retreat =>
   isLane(value.fromLane) &&
   isLane(value.toLane);
 
-/** La estatua de Michelangelo (T-056): dormida o despierta, su vida entera (que crece al vaciarse) y las veces que se vacio. */
-const isStatue = (value: unknown): value is Statue =>
-  isRecord(value) && typeof value.awake === 'boolean' && isNumber(value.maxHp) && value.maxHp > 0 && isInt(value.refills, 0);
-
 /** Casilla del tablero (T-056: a la que saltara la estatua). */
 const isCell = (value: unknown): boolean => isRecord(value) && isLane(value.lane) && isInt(value.col, 0, BOARD.columns - 1);
+
+/** La pelea a saltos de Melissa (T-065): la etapa, lo que le queda, de donde sale y a donde va (null: fuera del jardin). */
+const isFlight = (value: unknown): boolean =>
+  isRecord(value) && ['rest', 'warn', 'air'].includes(value.stage as string) && isNumber(value.ms) && isCell(value.from) && isNullOr(value.to, isCell);
+
+/**
+ * Un jefe que espera en el tablero (T-056, T-065): dormido o despierto, su vida entera (que crece al vaciarse), las veces que se
+ * vacio y, Melissa despierta, su pelea a saltos.
+ */
+const isStatue = (value: unknown): value is Statue =>
+  isRecord(value) &&
+  typeof value.awake === 'boolean' &&
+  isNumber(value.maxHp) &&
+  value.maxHp > 0 &&
+  isInt(value.refills, 0) &&
+  isNullOr(value.flight, isFlight);
 
 /** Recital de Elk Cloner (T-026): su reloj de versos, los que lleva y el aviso del poema entero, si lo anuncia. */
 const isRecital = (value: unknown): value is Recital =>
@@ -231,7 +245,7 @@ function isEnemy(value: unknown): value is Enemy {
     isNullOr(value.variant, isOutbreakId) &&
     isNullOr(value.retreat, isRetreat) &&
     isNullOr(value.statue, isStatue) &&
-    (value.statue === null) === (value.kind !== 'michelangelo')
+    (value.statue === null) === !sleepsOnBoard(value.kind)
   );
 }
 

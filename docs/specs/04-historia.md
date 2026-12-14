@@ -259,6 +259,19 @@ Notas:
 - Se vuelven a ver desde "Historia", las últimas del brote 5. Título: "Ada" (también en inglés).
 - En inglés: 1 "Hey, you lot! That was really dangerous. You shouldn't be out here."; 2 "It was really dangerous, yes… That statue nearly flattened the whole garden."; 3 "And who are you?"; 4 "Ada. I've been fighting viruses and worms from my workshop for a long time."; 5 "Plants aren't my thing: I build contraptions. Not a single chip, so she can't touch them."; 6 "If you're heading for the tower, I'm coming with you. Someone has to look after you. And tomorrow I'll show you my crossbow, [name]." "Artilugio" es *contraption*, porque *gadget* ya es "invento" (`docs/guias/idiomas.md`).
 
+### Melissa (T-065, hecho el 14 dic 2026)
+
+Decidido por Carmine el 13 dic 2026 (ML-14). Sin viñetas: dos comentarios y lo que cuenta Boxer, como con los demás jefes.
+
+| Ronda del brote 6 | Quién (cara) | Frase |
+|---|---|---|
+| 2 (comentario, `story.remarks.melissa.bolts`) | Ada (contenta) | "Las balas chocan con su escudo. Mis virotes, no." |
+| 3 (comentario, `bossy`) | Patty (contenta) | "Me gusta tenerla cerca. Aunque sea un poco mandona." |
+| 7 (`story.lore.melissa`, cuando Melissa se prepara) | Boxer | "¡Ojo, que viene Melissa! En 1999 llegaba en un correo y, al abrirlo, se reenviaba sola a cincuenta contactos." |
+
+- El de Ada es una pista de juego: el virote atraviesa el escudo.
+- Al vencer a Melissa no hay viñetas de momento; después sale el aviso de beta, mientras el brote 6 sea el último.
+
 ## Final (anotado, muy a futuro)
 
 - Vencer al jefe final acaba con la persecución de la humanidad.

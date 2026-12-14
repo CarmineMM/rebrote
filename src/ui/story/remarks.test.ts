@@ -83,6 +83,20 @@ describe('el primer comentario del viaje (T-057)', () => {
   });
 });
 
+describe('Ada y Patty, sobre Melissa (T-065, ML-14)', () => {
+  it('Ada en la preparacion de la ronda 2 del brote 6 y Patty en la de la 3', () => {
+    expect(remarkAt(at(1, 'prep', 'melissa'), [])).toEqual({ id: 'bolts', round: 1, speaker: 'ada', expression: 'happy' });
+    expect(remarkAt(at(2, 'prep', 'melissa'), [])).toEqual({ id: 'bossy', round: 2, speaker: 'patty', expression: 'happy' });
+    expect(remarkAt(at(0, 'prep', 'melissa'), [])).toBeNull();
+  });
+
+  it('dicen lo del guion en español', () => {
+    const say = (id: string) => remarkText(text('es'), 'melissa', (REMARKS.melissa ?? []).find((remark) => remark.id === id) as Remark, null);
+    expect(say('bolts')).toBe('Las balas chocan con su escudo. Mis virotes, no.');
+    expect(say('bossy')).toBe('Me gusta tenerla cerca. Aunque sea un poco mandona.');
+  });
+});
+
 describe('los textos de los comentarios (T-043)', () => {
   it.each(LANGUAGES)('%s: cada uno tiene su texto, corto', (language) => {
     const t = text(language);

@@ -32,7 +32,8 @@ import {
   unlockedAt,
   type RoundEvent,
 } from './rounds';
-import { chooseLanding, findStatue, jumpLanes, landStatue, statueBlocks, statueCell, statueColumnAt, wakeStatue } from './statue';
+import { landingLanes, SLEEPERS } from './sleepers';
+import { chooseLanding, findStatue, landStatue, statueBlocks, statueCell, statueColumnAt, wakeStatue } from './statue';
 import { refilledMaxHp } from './statueTopple';
 import { troopHome, troopVariant } from './variants';
 
@@ -46,7 +47,8 @@ const MICHELANGELO_ID = 'michelangelo' as const;
 /** Las tropas de los virus de arranque: las de Elk Cloner y Brain (B5-01). */
 const BOOT_TROOPS = ['copycat', 'copycatArmored', 'copycatSpitter', 'minstrel', 'lurker', 'lurkerSpitter', 'lurkerArmored', 'skipper'];
 const EVERY_OUTBREAK = OUTBREAKS.map((outbreak) => outbreak.id);
-const BEFORE = EVERY_OUTBREAK.filter((id) => id !== MICHELANGELO_ID);
+/** Los brotes de antes del 5 (desde T-065 hay uno despues, el de Melissa). */
+const BEFORE = EVERY_OUTBREAK.slice(0, EVERY_OUTBREAK.indexOf(MICHELANGELO_ID));
 const HOLE_X = BOARD.columns + 0.75;
 const BOSS_ROUND = roundCount(MICHELANGELO_ID) - 1;
 /** Azar fijo: con 0 sale siempre lo primero (el carril de arriba, el 0, y al saltar, el de arriba si lo hay). */
@@ -83,11 +85,12 @@ describe('brote 5 con su jefe (T-056)', () => {
     expect(isOutbreakOpen(MICHELANGELO_ID, BEFORE)).toBe(true);
     expect(readyOutbreaks()).toContain(MICHELANGELO_ID);
     expect(routeStops(BEFORE)).toContainEqual({ kind: 'outbreak', id: MICHELANGELO_ID, standing: 'open', current: true });
-    expect(routeStops(BEFORE)).toContainEqual({ kind: 'soon', number: 6 });
+    // Tras el, el brote 6 en sombra (T-065).
+    expect(routeStops(BEFORE)).toContainEqual({ kind: 'outbreak', id: 'melissa', standing: 'locked', current: false });
   });
 
-  it('el aviso de beta pasa a contar hasta el: es el ultimo brote', () => {
-    expect(lastOutbreak()).toBe(MICHELANGELO_ID);
+  it('el aviso de beta ya no sale al vencerlo: desde T-065 el ultimo brote es el de Melissa', () => {
+    expect(lastOutbreak()).toBe('melissa');
   });
 
   it('empieza con 600 monedas (B5-03), como el brote 4, y el tablero vacio', () => {
@@ -175,7 +178,7 @@ describe('el tope de nivel (Carmine, 9 dic 2026)', () => {
 
   it('los brotes 1 a 4 siguen con su tope de 5 aunque el 5 este vencido', () => {
     for (const id of BEFORE) {
-      expect(carriedFeatures(id, EVERY_OUTBREAK)).toEqual(carriedFeatures(id, BEFORE));
+      expect(carriedFeatures(id, [...BEFORE, MICHELANGELO_ID])).toEqual(carriedFeatures(id, BEFORE));
       for (let i = 1; i < roundCount(id); i++) expect(levelCapAt(id, i), `${id} ${i + 1}`).toBe(5);
     }
   });
@@ -221,7 +224,7 @@ describe('la estatua aparece (MI-01)', () => {
   });
 
   it('una partida que empieza mas tarde la pone donde estaria tras sus saltos', () => {
-    expect([0, 1, 2, 3, 4].map(statueColumnAt)).toEqual([8, 7, 6, 5, 4]);
+    expect([0, 1, 2, 3, 4].map((index) => statueColumnAt('michelangelo', index))).toEqual([8, 7, 6, 5, 4]);
     expect(chooseLanding(match(2), 2, FIRST)).toEqual({ lane: 0, col: 6 });
   });
 });
@@ -251,8 +254,8 @@ describe('dormida, lo resiste todo (MI-03, MI-04 y MI-13)', () => {
     const refilled = statueOf(after);
     const maxHp = 4400 * (1 + 0.08 * 3);
     expect(refilled.hp).toBeCloseTo(maxHp, 6);
-    expect(refilled.statue).toEqual({ awake: false, maxHp: expect.closeTo(maxHp, 6), refills: 1 });
-    expect(refilledMaxHp(4400, 3)).toBeCloseTo(maxHp, 6);
+    expect(refilled.statue).toEqual({ awake: false, maxHp: expect.closeTo(maxHp, 6), refills: 1, flight: null });
+    expect(refilledMaxHp(MICHELANGELO, 4400, 4400, 3)).toBeCloseTo(maxHp, 6);
     expect(events).toContainEqual({ type: 'statueRefilled', enemyId: statue.id, maxHp: expect.closeTo(maxHp, 6), reward: MICHELANGELO.sleep.reward, toppled: false, at: { x: 4.5, y: 2.5 } });
     expect(events.some((event) => event.type === 'enemyKilled')).toBe(false);
   });
@@ -317,6 +320,7 @@ describe('salta en cada cambio de ronda (MI-06, MI-07 y MI-08)', () => {
     const base = withStatue({ lane: 2, col: 5 });
     expect(stepRound(base, 100, HOLE_X, FIRST).state.round.landing).toEqual({ lane: 1, col: 4 });
     expect(stepRound(base, 100, HOLE_X, LAST).state.round.landing).toEqual({ lane: 3, col: 4 });
+    const jumpLanes = (lane: number) => landingLanes(SLEEPERS.michelangelo, lane);
     expect(jumpLanes(0)).toEqual([1]);
     expect(jumpLanes(4)).toEqual([3]);
     expect(jumpLanes(2)).toEqual([1, 3]);
@@ -344,10 +348,10 @@ describe('salta en cada cambio de ronda (MI-06, MI-07 y MI-08)', () => {
 
   it('conserva la vida que tenia y lo que crecio', () => {
     const base = withStatue({ lane: 2, col: 5 });
-    const hurt = { ...base, enemies: [{ ...statueOf(base), hp: 1234, statue: { awake: false, maxHp: 6000, refills: 2 } }] };
+    const hurt = { ...base, enemies: [{ ...statueOf(base), hp: 1234, statue: { awake: false, maxHp: 6000, refills: 2, flight: null } }] };
     const statue = statueOf(attack(stepRound(hurt, 100, HOLE_X, FIRST).state).state);
     expect(statue.hp).toBe(1234);
-    expect(statue.statue).toEqual({ awake: false, maxHp: 6000, refills: 2 });
+    expect(statue.statue).toEqual({ awake: false, maxHp: 6000, refills: 2, flight: null });
   });
 
   it('una tropa en la casilla de destino sigue a lo suyo', () => {
@@ -392,7 +396,7 @@ describe('despierta al final de la ultima ronda (MI-05, MI-09 y MI-10)', () => {
   it('cuando su guion lo dice, con el 60 % de la vida entera de Morris, y su vida ya no se recupera', () => {
     const { state, events } = stepRound(beforeWaking(), 50, HOLE_X, FIRST);
     const statue = statueOf(state);
-    expect(statue.statue).toEqual({ awake: true, maxHp: enemyMaxHp('michelangelo'), refills: 0 });
+    expect(statue.statue).toEqual({ awake: true, maxHp: enemyMaxHp('michelangelo'), refills: 0, flight: null });
     expect(ENEMIES.michelangelo.hp).toBe(ENEMIES.morris.hp * 0.6);
     expect(statue.hp).toBeCloseTo(11_880, 6);
     expect(events).toContainEqual({ type: 'statueWoke', enemyId: statue.id });
@@ -449,7 +453,7 @@ describe('despierta al final de la ultima ronda (MI-05, MI-09 y MI-10)', () => {
 describe('partida guardada (T-056)', () => {
   it('conserva donde esta la estatua, su vida, su estado y la casilla marcada', () => {
     const base = stepRound(withStatue({ lane: 2, col: 5 }), 100, HOLE_X, FIRST).state;
-    const hurt = { ...base, enemies: [{ ...statueOf(base), hp: 999, statue: { awake: false, maxHp: 5000, refills: 1 } }] };
+    const hurt = { ...base, enemies: [{ ...statueOf(base), hp: 999, statue: { awake: false, maxHp: 5000, refills: 1, flight: null } }] };
     const saved = decodeSave(encodeSave(hurt, null, 1));
     expect(saved?.match.enemies).toEqual(hurt.enemies);
     expect(saved?.match.round.landing).toEqual({ lane: 1, col: 4 });

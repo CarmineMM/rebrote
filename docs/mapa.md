@@ -43,7 +43,9 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 - `LivePortrait.tsx`: Retrato animado de un personaje (T-031): parpadea y, si habla, abre y cierra la boca.
 - `bossLab.tsx`: Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`.
-- `bossLabScenes.ts`: Escenas de los jefes: "Aspecto" es la de las propuestas (`/proposals/jefes.html`) y "Movimientos", la del catalogo (`/catalog/jefes.html`, T-040).
+- `bossLabKit.ts`: Lo comun de las dos escenas de los jefes, la de las propuestas (`bossLooksScene.ts`) y la del catalogo (`bossLabScenes.ts`).
+- `bossLabScenes.ts`: La escena "Movimientos" del catalogo de jefes (`/catalog/jefes.html`, T-040): un jefe sobre el tablero de verdad, con algo sembrado delante y un boton por cada cosa que hace.
+- `bossLooksScene.ts`: La escena "Aspecto" de las propuestas de los jefes (`/proposals/jefes.html`), separada de `bossLabScenes.ts` en T-065.
 - `bugLab.tsx`: Galeria de las tropas del brote 3 (T-038): `npm run dev` y abrir `/proposals/bichos.html`.
 - `bugLabScenes.ts`: Escenas de la galeria de las tropas del brote 3 (`/proposals/bichos.html`, T-038): solo con `npm run dev`.
 - `characterLab.css`: Galeria de personajes (T-031): solo en desarrollo.
@@ -129,14 +131,14 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/config/balance/
 
-- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Brain, Michelangelo, Morris, Elk Cloner y Creeper.
+- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
 - `creeperRounds.ts`: Guion del brote 1, Creeper (T-007 a T-009, T-047): sus rondas, grupo a grupo.
 - `elkClonerRounds.ts`: Guion del brote 2, Elk Cloner (T-025, T-026): sus rondas, grupo a grupo.
 - `enemies.ts`: Numeros de los enemigos (T-059, regla 2): cada tropa y jefe en `ENEMIES`, el salto y el oculto, la sobrecarga, el tope de enemigos a la vez, los versos, las copias, el nivel de los enemigos y su fuerza.
 - `gadgets.ts`: Numeros de los artilugios (T-064, regla 2): lo que Ada fabrica sin un solo chip y se monta en una casilla.
 - `match.ts`: Numeros de la partida (T-059, regla 2): tablero, nivel y premios, costes, arrancar, moneda, velocidad, vidas y semillas.
-- `melissaRounds.ts`: Guion PROVISIONAL del brote 6, Melissa (T-063): sus 8 rondas, grupo a grupo, sin jefe ni envio masivo.
+- `melissaRounds.ts`: Guion PROVISIONAL del brote 6, Melissa (T-063 y T-065): sus 8 rondas, grupo a grupo, con el envio masivo al empezar cada ataque y, en la ultima, su escolta y la pelea a saltos.
 - `michelangeloRounds.ts`: Guion del brote 5, Michelangelo (T-053, T-056): sus rondas, grupo a grupo.
 - `morrisRounds.ts`: Guion del brote 4, Morris (T-041, T-042, T-051): sus rondas, grupo a grupo.
 - `outbreaks.ts`: Los brotes y la preparacion de sus rondas (T-018, regla 2): `OUTBREAKS` y `ROUND_PREP`.
@@ -150,11 +152,13 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `baseLevel.ts`: Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026): una mejora permanente que se compra con semillas en el Invernadero, del 1 al `BASE_LEVEL.max`.
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
 - `combat.ts`: Combate como simulacion pura por pasos (ADR-0008).
+- `combatEvents.ts`: Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo anime y suene (`cues.ts`).
 - `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
 - `gadgets.ts`: Los artilugios (T-064, ADR-0030): lo que Ada fabrica sin un solo chip y se monta en una casilla, como se siembra una planta.
 - `lanePath.ts`: Lo sembrado en el camino de un carril (T-024): escudos, ondas, saltos, escupitajos y mordiscos.
 - `levels.ts`: Regla de los niveles (T-035): todo lo que tiene nivel (disparadoras, enemigos, poderes y el nivel base) da premio cada `LEVEL_MILESTONES.every` niveles.
 - `match.ts`: Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`), `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`).
+- `melissaFight.ts`: La pelea a saltos de Melissa, la Mensajera (T-065, ML-10, Carmine, 13 dic 2026).
 - `outbreaks.ts`: Brotes (T-018, ADR-0015): cada campana que acaba en un jefe ("Brote 1: Creeper").
 - `plants.ts`: Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`, `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus canones.
 - `powers.ts`: Poderes (T-021, ADR-0020): habilidades de un uso que se lanzan desde el panel izquierdo.
@@ -162,9 +166,10 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `route.ts`: Ruta de brotes e Invernadero (T-019, ADR-0016): que brotes ve el jugador fuera de la partida y cual le toca.
 - `seeds.ts`: Semillas (T-020): la moneda que el jugador se lleva de la partida, aparte de la de la partida (`MatchState.balance`).
 - `shop.ts`: Tienda (T-022; T-01 a T-04 decididas por Carmine el 22 nov 2026): donde se gastan las semillas (T-020).
+- `sleepers.ts`: Los jefes que esperan en el tablero desde la ronda 1 de su brote (T-056, T-061 y T-065): la estatua de Michelangelo y Melissa tras su escudo.
 - `speed.ts`: Velocidad del juego (T-048, ADR-0008).
-- `statue.ts`: La estatua de Michelangelo, el Paciente (T-056; MI-01 a MI-14, decididas por Carmine el 10 dic 2026): el jefe del brote 5 esta en el tablero desde la ronda 1, dormido.
-- `statueTopple.ts`: Lo que pasa cuando la estatua dormida de Michelangelo se vacia (T-056, MI-03; T-061): vuelve llena, con un poco mas por cada disparadora sembrada, y paga.
+- `statue.ts`: Las reglas de ronda de los jefes que esperan en el tablero desde la ronda 1, puras (T-056: la estatua de Michelangelo; T-065: Melissa tras su escudo).
+- `statueTopple.ts`: Lo que pasa cuando un jefe dormido en el tablero se vacia (T-056, MI-03: la estatua de Michelangelo; T-065, ML-05: el escudo de Melissa): vuelve lleno, con un poco mas por cada pieza que dispara, y paga.
 - `variants.ts`: Tropas que vuelven en otro brote (T-041).
 
 ## src/game/scenes/
@@ -181,6 +186,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `info.ts`: Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
 - `look.ts`: Aspecto y ritmo del tablero (`LOOK`), atajos de desarrollo (`DEBUG`) y prueba de rendimiento (`STRESS`).
 - `plantPanel.ts`: Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`): la disparadora con su nivel y lo que cuesta subirla, el muro que se puede arrancar (T-046) o la ballesta de Ada, que no sube y se desmonta.
+- `sleepers.ts`: El jefe que espera en el tablero, en la escena del tablero (T-065, antes en `BoardScene.ts`): Michelangelo (T-056) o Melissa.
 - `state.ts`: Piezas del estado de la escena del tablero: claves de casilla, pulsar, arrastrar, recolocar y lo que abre una ficha.
 - `tourBoard.ts`: Lo que un tour de ayuda senala en el tablero, pasado a la pagina (`tourBoardOf`), y sus dibujos (`tourArtOf`).
 
@@ -222,6 +228,9 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `layout.ts`: Diseno de la vista y del mundo: `VIEW` (1600 x 900), `WORLD` con decorado extra (`BLEED`), la vista segun la pantalla (`viewFor`), el cesped (`LAWN`), las franjas del decorado (`SCENERY`) y las capas (`DEPTH`).
 - `levelGarden.ts`: Jardincito de los niveles con premio en pantalla (T-027, `LevelGarden`): brota, se mece, destella en el tramo 4, se oscurece y se transparenta con su planta y se encoge al irse.
 - `levelMedal.ts`: Medallita de nivel (T-003): una insignia redonda con el numero, prendida en la nuca de la disparadora (arriba a la izquierda de la cabeza), lejos de los puntos del tallo.
+- `melissaArt.ts`: Arte de Melissa, la Mensajera (T-065), jefa del brote 6, sin Phaser: lo registra `textures.ts` y lo colocan `melissaView.ts` (en el tablero) y la foto de la ficha (`portrait.ts`).
+- `melissaShieldArt.ts`: Los escudos de Melissa (T-065, ML-01), uno por propuesta, sin Phaser: el sobre gigante con su lacre (A), el panal de siete celdas (B) y el buzon de pie (C).
+- `melissaView.ts`: Melissa, la Mensajera (T-065), jefa del brote 6: una abeja cartera (`melissaArt.ts`) que flota batiendo las alas detras de su escudo, plantado en el suelo.
 - `michelangeloArt.ts`: Arte de Michelangelo, el Paciente (T-056), jefe del brote 5, sin Phaser: lo registra `textures.ts` y lo colocan `michelangeloView.ts` (en el tablero) y la foto de la ficha (`portrait.ts`).
 - `michelangeloView.ts`: Michelangelo, el Paciente (T-056), jefe del brote 5: una estatua de marmol con forma de bicho (`michelangeloArt.ts`) que duerme en el tablero desde la ronda 1.
 - `mineView.ts`: Mina de fuego (T-004) y de hielo (T-005) en pantalla (`MineView`): se entierra, duerme, se arma con cuenta atras visible, la muerden, explota (o estalla en escarcha) o se apaga si la destruyen.
@@ -240,6 +249,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `sceneryArt.ts`: Pintores del escenario de siempre, sin Phaser: cielo, sol, nubes, pajaros, copa del arbol, hojas, matas y flores.
 - `shaderWarmup.ts`: Compila en la carga los shaders del lote de imagenes de Phaser para cada numero de texturas (T-060, C2).
 - `shooterShape.ts`: Forma de la disparadora que usa el juego (T-016).
+- `sleeperMark.ts`: La casilla marcada de un jefe que espera en el tablero (T-056 y T-065): a la que saltara Michelangelo (MI-06, el suelo agrietado) o a la que volara Melissa (ML-03 y ML-10, su sombra).
+- `sleeperTextures.ts`: Texturas de los jefes que esperan en el tablero (T-056 y T-065): Michelangelo, la estatua (`michelangeloArt.ts`), y Melissa, la Mensajera (`melissaArt.ts`).
 - `spitView.ts`: Escupitajo del escupidor en vuelo (T-007): una gota de moco que sale bombeada de su boca y vuela a la izquierda por su carril, girando un poco, con una sombrita en el suelo.
 - `textures.ts`: Registro de todas las texturas del juego (`TEX`, `registerTextures`, `artInv`, `variantTexture`).
 - `titleCover.ts`: Portada del menu de inicio (T-011, I-01 e I-12): Creeper, algunos gusanos y plantas en plena batalla sobre el cesped, a la izquierda, bajo el titulo.

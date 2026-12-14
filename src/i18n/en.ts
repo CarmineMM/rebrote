@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: { melissa: 'Melissa' },
+    comingBoss: {},
   },
 
   title: {
@@ -328,20 +328,20 @@ export const en: Dictionary = {
         'Michelangelo wakes up! It walks to the exit biting as it goes: fire and ice in front of it',
       ],
       melissa: [
-        'The Copycats are back, recruited by Melissa: each one leaves a copy behind, like a forwarded email',
-        'The Minstrel is back among the Copycats: a shield in front for its verses',
+        'Melissa, behind her shield: every attack starts with her horn and a Copycat in each lane. Watch where her shadow falls!',
+        'The Minstrel is back. Melissa flies to another lane and comes closer: her shield blocks that lane to your shots',
         'The Spitter Copycat is back: a shield stops its spit too',
-        'The Skipper is back: a gate in every lane',
+        'The Skipper is back: a gate in every lane. Melissa comes one column closer',
         'The Armored Copycat is back: fire mines for the tough ones',
         'All the mail at once: spread your defenses across all five lanes',
-        'More and more troops, and stronger. Leave no lane undefended',
-        'The last one! All the mail at once, down all five lanes',
+        'Melissa is getting ready! Next round she drops her shield and hops toward the exit',
+        "The last one! Armored ones down all five lanes and Melissa hopping: don't let her reach the exit",
       ],
     },
   },
 
   boss: {
-    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!' },
+    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!', melissa: 'Returned!' },
     phase1: 'Phase 1',
     phase2: 'Phase 2: angry!',
     health: (name) => `${name}'s health`,
@@ -357,6 +357,9 @@ export const en: Dictionary = {
     rushing: (percent) => `In a hurry! · +${percent}`,
     asleep: 'Asleep · recovers',
     awake: 'Awake!',
+    shield: 'Shield · recovers',
+    hopping: 'No shield! · hopping',
+    flying: 'In the air!',
   },
 
   level: {
@@ -564,7 +567,7 @@ export const en: Dictionary = {
         card: 'Michelangelo (1992) was a boot sector virus, from the same family as Brain: it traveled on floppy disks and spent the whole year asleep, doing nothing. Every March 6, the birthday of the painter and sculptor, it woke up when the computer booted and wiped the start of the hard drive. Before the date it was all over the news: people talked about millions of infected computers, which turned out to be far fewer.',
       },
       melissa: {
-        line: "Melissa's coming! In 1999 it arrived in an email with a document… and forwarded itself to fifty contacts.",
+        line: "Watch out, Melissa's coming! In 1999 she arrived in an email and, once opened, forwarded herself to fifty contacts.",
         card: 'Melissa (1999) was a macro virus: it lived inside a Word document. It arrived in an email that said, more or less, "here is the document you asked for, don\'t show it to anyone else". Once opened, it forwarded itself to the first fifty contacts in the address book. In a few days it flooded the mail servers of many companies, which had to shut them down.',
       },
     },
@@ -632,6 +635,10 @@ export const en: Dictionary = {
       michelangelo: {
         noWalls: 'Stay sharp. Out here, there are no walls to protect us.',
       },
+      melissa: {
+        bolts: 'Bullets bounce off her shield. My bolts don’t.',
+        bossy: 'I like having her around. Even if she’s a little bossy.',
+      },
     },
     closeRemark: 'Close the comment',
   },
@@ -644,9 +651,11 @@ export const en: Dictionary = {
       brain: 'Brain crossed the garden!',
       morris: 'Morris crossed the garden!',
       michelangelo: 'Michelangelo crossed the garden!',
+      melissa: 'Melissa flew away!',
     },
     text: (crossed, round, total, outbreak) => {
-      const [one, many] = outbreak === 'brain' ? ['bug', 'bugs'] : outbreak === 'michelangelo' ? ['troop', 'troops'] : ['worm', 'worms'];
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa';
+      const [one, many] = outbreak === 'brain' ? ['bug', 'bugs'] : troops ? ['troop', 'troops'] : ['worm', 'worms'];
       return `${crossed === 1 ? `1 ${one}` : `${crossed} ${many}`} crossed the garden${round === null ? '' : ` in round ${round} of ${total}`}.`;
     },
     bossText: {
@@ -655,6 +664,7 @@ export const en: Dictionary = {
       brain: 'It hopped over everything, hidden, and crossed the garden in the final battle.',
       morris: 'It buried you in worms and crossed the garden in the final battle.',
       michelangelo: 'It woke up and crossed the garden, biting as it went.',
+      melissa: 'She hopped from tile to tile and flew out through the exit.',
     },
     hint: 'Each shooter only guards its own lane: cover all five.',
     bossHint: {
@@ -663,6 +673,7 @@ export const en: Dictionary = {
       brain: 'Only a shield stops it: put one in its lane and replace it when it falls. A mine next to it gives it away too.',
       morris: 'Its worms soak up your shots: blow up the crowds with fire mines or the grenade and your shots will reach it.',
       michelangelo: 'Once awake, only the plants in front of it in its lane can hit it: watch where it lands in the last round and put fire and ice there.',
+      melissa: 'In the fight she hops to any lane: spread your defenses across all five and watch her shadow, which warns of every hop.',
     },
     again: 'Play again',
     menu: 'Main menu',
@@ -675,6 +686,7 @@ export const en: Dictionary = {
       brain: 'You formatted Brain!',
       morris: 'You patched Morris!',
       michelangelo: 'You crumbled Michelangelo!',
+      melissa: 'You returned Melissa to sender!',
     },
     text: (rounds) => `You beat all ${rounds} rounds and the garden is safe.`,
     hint: {
@@ -683,6 +695,7 @@ export const en: Dictionary = {
       brain: 'Brain (1986) was the first PC virus: it hid in the boot sector of floppy disks.',
       morris: 'Morris (1988) was the first big internet worm: it copied itself again and again until the machines ran out of resources.',
       michelangelo: 'Michelangelo (1992) slept all year long on floppy disks and woke up every March 6 to wipe the hard drive.',
+      melissa: 'Melissa (1999) arrived in an email with a document and forwarded itself to fifty contacts.',
     },
     again: 'Play again',
     greenhouse: 'To the greenhouse',
@@ -758,8 +771,8 @@ export const en: Dictionary = {
     roundCleared: (round) => `Round ${round} cleared!`,
     seedsEarned: (amount, count) => `+${count === 1 ? '1 seed' : `${amount} seeds`}`,
     openingBonus: (amount) => `Opening bonus! +${amount}`,
-    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!' },
-    statueWoke: 'Michelangelo wakes up!',
+    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!', melissa: 'Melissa, returned to sender!' },
+    statueWoke: { michelangelo: 'Michelangelo wakes up!', melissa: 'Melissa drops her shield!' },
     speedBonus: (coins) => `Speed bonus! +${coins}`,
     overload: 'Overload!',
     poem: 'The whole poem!',
@@ -844,6 +857,15 @@ export const en: Dictionary = {
     shouts: { escort: 'Armored ones, rise! Minstrels, sing!' },
   },
 
+  melissa: {
+    land: "Here is the document you asked for. Don't show it to anyone!",
+    toppled: "Bounced? I'll resend it next round.",
+    wake: 'Urgent delivery!',
+    escape: 'Delivered! And cc’d to fifty contacts.',
+    cheer: 'Inbox full!',
+    shouts: { mail: 'Mail for everyone!' },
+  },
+
   info: {
     close: 'Close the info card',
     closeTitle: 'Close (Esc)',
@@ -909,6 +931,20 @@ export const en: Dictionary = {
       statueTopple: 'If you empty it',
       statueToppleValue: 'The round ends',
       statueToppleNote: (bonus) => `before the last round: everyone falls and it pays you for what was still to come, ${bonus} more`,
+      shield: 'Shield',
+      shieldValue: 'Takes anything',
+      shieldNote: (growth, cap, coins) =>
+        `when emptied it comes back full, ${growth} more for each shooting piece and never more than ${cap} times what it had on arrival; in the last round it drops ${coins} coins`,
+      shieldTopple: 'If you empty it',
+      shieldFlight: 'Every round',
+      shieldFlightValue: 'Flies to another lane',
+      shieldFlightNote: 'one column closer on even rounds, to a free tile; if there is none, it crushes whatever is there',
+      send: 'Every attack',
+      sendValue: 'Mass mailing',
+      sendNote: 'blows her horn and sends one troop down each lane, at half its pace',
+      hops: 'In the fight',
+      hopsValue: (time) => `Hops every ${time}`,
+      hopsNote: 'one column toward the exit and to another lane; her shadow warns first. If she hops from the exit, you lose',
       retreat: 'When hurt',
       retreatValue: (percent) => `At ${percent}, it retreats`,
       retreatNote: (cells, heal, percent) => `backs off up to ${cells} tiles, switches lanes underground and comes back with ${heal} more health and ${percent} faster`,
@@ -957,6 +993,8 @@ export const en: Dictionary = {
       crouching: 'About to hop!',
       asleep: "Asleep: it can't be beaten",
       awake: 'Awake!',
+      shielded: "Behind her shield: she can't be beaten",
+      unshielded: 'No shield!',
       retreating: 'Retreating!',
       buried: 'Underground: shots miss it',
       recruited: (boss: string) => `Recruited by ${boss}`,
@@ -1018,6 +1056,7 @@ export const en: Dictionary = {
         brain: 'Brain',
         morris: 'Morris',
         michelangelo: 'Michelangelo',
+        melissa: 'Melissa',
       },
       cloneNames: { copycat: 'Copycat copy', copycatArmored: 'Armored copy', copycatSpitter: 'Spitter copy' },
       subtitle: {
@@ -1040,6 +1079,7 @@ export const en: Dictionary = {
         mastermindEnraged: (outbreak) => `The Mastermind · outbreak ${outbreak} boss · phase 2`,
         unstoppable: (outbreak) => `The Unstoppable · outbreak ${outbreak} boss`,
         patient: (outbreak) => `The Patient · outbreak ${outbreak} boss`,
+        messenger: (outbreak) => `The Messenger · outbreak ${outbreak} boss`,
       },
       about: {
         worm: 'Crawls along its lane and bites the first thing it finds until it is destroyed.',
@@ -1070,6 +1110,10 @@ export const en: Dictionary = {
           asleep
             ? "A sleeping statue: it doesn't move or attack, but it blocks its lane to your shots and mines can't see it. At the start of every round it jumps one tile toward the exit, to the lane above or below, and crushes whatever is there: the ground cracks where it will land. Empty it before the last round and the round ends, paying you for what was still to come. It wakes up at the end of the last round."
             : "Awake: it walks straight to the exit and bites whatever it touches without stopping. It no longer recovers. Only the plants in front of it in its lane can hit it. If it crosses the garden, you lose the game.",
+        melissa: (shielded) =>
+          shielded
+            ? "A mail-carrier bee behind her shield: she doesn't walk or attack, but she blocks her lane to your shots (not to bolts) and mines can't see her. Every attack starts with her horn and one troop per lane, slowly. Every new round she flies to another lane, to a free tile if there is one: her shadow warns you."
+            : 'No shield: she hops from tile to tile toward the exit, to another lane each time, and her shadow warns of every hop. Shots miss her in the air. If she hops from the exit, you lose the game.',
       },
     },
   },

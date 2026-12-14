@@ -3,27 +3,30 @@
  * y cuenta lo que paso; la escena solo pinta el estado y anima los eventos. Todo en casillas y milisegundos.
  */
 import { BOARD, BRAIN, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, ENEMY_LEVELS, ENEMY_POWER, FIRE, HOP, ICE, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
-import type { BoardPoint, Cell } from './board';
+import type { Cell } from './board';
 import type { MatchState, Mine, Sown } from './match';
 import { damageMultiplier, fireRateMultiplier, plantMaxHp, type MineElement, type Shooter } from './plants';
 import { compoundGrowth } from './levels';
 import { boltPierces, boltReach, createBolt, gadgetMaxHp, movedBolt, type Bolt } from './gadgets';
 import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from './lanePath';
 import { hasOverload, type OutbreakId } from './outbreaks';
+import { stepFlight } from './melissaFight';
+import { awakeStatue, isAsleep, isFlying, sleepsOnBoard, SLEEPERS, type SleeperKind, type Statue } from './sleepers';
 import { cutRound, emptyStatue } from './statueTopple';
 import { troopVariant } from './variants';
 
 export { hopLanding, isShield, waveReach } from './lanePath';
+export { isAsleep, type Statue } from './sleepers';
 
 export type EnemyKind = keyof typeof ENEMIES;
 
 /**
- * Jefes (T-008, T-026, T-039, T-042 y T-056): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el jardin se
- * pierde la partida y, al caer, caen con ellos todos los demas, sin copias, y sus versos en vuelo se deshacen.
+ * Jefes (T-008, T-026, T-039, T-042, T-056 y T-065): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
+ * jardin se pierde la partida y, al caer, caen con ellos todos los demas, sin copias, y sus versos en vuelo se deshacen.
  */
-export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo';
+export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa';
 
-export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo'];
+export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa'];
 
 /** ¿Es el jefe de un brote? */
 export function isBoss(kind: EnemyKind): kind is BossKind {
@@ -107,19 +110,6 @@ export interface Recital {
   readonly poemMs: number | null;
 }
 
-/**
- * La estatua de Michelangelo (T-056, `MICHELANGELO`): dormida desde que aparece en la ronda 1 hasta que su guion la despierta en
- * la ronda del combate. Dormida no anda ni ataca, las minas no la detectan y, al vaciarse, recupera la vida entera y crece
- * (`maxHp`, MI-03). Despierta, es un jefe mas: su vida entera es la de `ENEMIES.michelangelo` y ya no se recupera.
- */
-export interface Statue {
-  readonly awake: boolean;
-  /** Su vida entera ahora: dormida, la que tenia al aparecer, mas lo que crecio cada vez que se vacio; despierta, la suya. */
-  readonly maxHp: number;
-  /** Las veces que se vacio dormida. */
-  readonly refills: number;
-}
-
 export interface Enemy {
   readonly id: number;
   readonly kind: EnemyKind;
@@ -173,7 +163,7 @@ export interface Enemy {
   readonly variant: OutbreakId | null;
   /** Retirada de Morris (T-051): null hasta que empieza, y en los demas. */
   readonly retreat: Retreat | null;
-  /** La estatua de Michelangelo (T-056): dormida o despierta. Null en los demas. */
+  /** Los jefes que esperan en el tablero (T-056, T-065: Michelangelo y Melissa): dormidos o despiertos. Null en los demas. */
   readonly statue: Statue | null;
 }
 
@@ -240,102 +230,8 @@ export interface Grenade {
   readonly radius: number;
 }
 
-/** Lo que paso durante un paso. La vista lo anima; la regla ya esta aplicada en el estado. */
-export type CombatEvent =
-  /** Una planta de N canones dispara N balas a la vez, un evento por bala. `cannon` es el canon (0 es el de arriba). */
-  | { readonly type: 'shot'; readonly cell: Cell; readonly bullet: Bullet; readonly cannon: number }
-  | { readonly type: 'hit'; readonly bulletId: number; readonly enemyId: number; readonly at: BoardPoint }
-  | { readonly type: 'bulletGone'; readonly bulletId: number }
-  /** La ballesta (T-064) dispara un virote; ya en `MatchState.bolts`. */
-  | { readonly type: 'boltShot'; readonly cell: Cell; readonly bolt: Bolt }
-  /** El virote atraviesa a un enemigo: `order` es su puesto en la fila (0, el primero, con el dano entero; BA-01). */
-  | { readonly type: 'boltHit'; readonly boltId: number; readonly enemyId: number; readonly damage: number; readonly order: number; readonly at: BoardPoint }
-  /** El virote desaparece: atraveso a todos los que podia o salio del tablero. */
-  | { readonly type: 'boltGone'; readonly boltId: number }
-  | { readonly type: 'bite'; readonly enemyId: number; readonly cell: Cell }
-  /** Un escupidor escupe (T-007): el escupitajo nace en su centro. */
-  | { readonly type: 'spat'; readonly enemyId: number; readonly spit: Spit }
-  /** Un escupitajo dio a lo sembrado en `cell` (planta o mina) y le quito vida. */
-  | { readonly type: 'spitHit'; readonly spitId: number; readonly cell: Cell }
-  /** Un escupitajo salio del tablero por la izquierda sin dar a nada. */
-  | { readonly type: 'spitGone'; readonly spitId: number }
-  /** Una disparadora o una mina se quedo sin vida (a mordiscos o a escupitajos). Una mina destruida asi no explota. */
-  | { readonly type: 'plantDestroyed'; readonly cell: Cell }
-  /**
-   * Un enemigo se quedo sin vida. Al caer un jefe (T-008, T-026) caen tambien los demas: sus copias se desconectan.
-   * `kind` dice cuanta moneda da (`ENEMIES[kind].reward`, T-009); una copia (`clone`, T-025) da `CLONE.reward`
-   * (`enemyReward`).
-   */
-  | { readonly type: 'enemyKilled'; readonly enemyId: number; readonly kind: EnemyKind; readonly clone: boolean; readonly at: BoardPoint }
-  /** Un copion cayo y dejo su copia (T-025, F-01), ya en el estado, donde estaba el. Va despues de su `enemyKilled`. */
-  | { readonly type: 'cloned'; readonly parentId: number; readonly clone: Enemy }
-  /** El juglar toma aire (T-025, F-04): se hincha y suelta su verso dentro de `ENEMIES.minstrel.warnMs`. */
-  | { readonly type: 'verseWarned'; readonly enemyId: number }
-  /** El juglar (o Elk Cloner, T-026) suelta un verso: nace en su centro. */
-  | { readonly type: 'sang'; readonly enemyId: number; readonly verse: Verse }
-  /** Elk Cloner (T-026, L-03) empieza a anunciar el poema entero: lo suelta dentro de `warnMs`, quieto. */
-  | { readonly type: 'poemWarned'; readonly enemyId: number; readonly warnMs: number }
-  /** Elk Cloner recita el poema entero: una onda por cada carril (`verses`, ya en el estado), todas desde su centro. */
-  | { readonly type: 'poemRecited'; readonly enemyId: number; readonly verses: readonly Verse[] }
-  /**
-   * Un verso cruzo lo sembrado en `cell` y le quito vida (si lo destruyo, sigue `plantDestroyed`). Si era un escudo,
-   * `blocked`: el verso se acaba ahi.
-   */
-  | { readonly type: 'verseHit'; readonly verseId: number; readonly cell: Cell; readonly blocked: boolean }
-  /** Un verso salio del tablero por la izquierda, o se deshizo porque cayo el jefe (T-026). */
-  | { readonly type: 'verseGone'; readonly verseId: number }
-  /** Cruzo el borde izquierdo: resta una vida. Si es un jefe (T-008, T-026), se pierde la partida. */
-  | { readonly type: 'enemyEscaped'; readonly enemyId: number; readonly lane: number; readonly kind: EnemyKind }
-  /** El Creeper (T-008) cruzo un umbral de vida: se agacha para saltar y marca el carril de destino durante `warnMs`. */
-  | { readonly type: 'jumpWarned'; readonly enemyId: number; readonly from: number; readonly to: number; readonly warnMs: number }
-  /** El Creeper despega hacia `to` y deja sus copias (ya en el estado) en el carril que abandona. */
-  | { readonly type: 'jumped'; readonly enemyId: number; readonly from: number; readonly to: number; readonly copies: readonly Enemy[] }
-  /** El Creeper aterriza en `lane`. Si golpeo algo sembrado, `cell` dice donde (y si lo destruyo, sigue `plantDestroyed`). */
-  | { readonly type: 'landed'; readonly enemyId: number; readonly lane: number; readonly cell: Cell | null }
-  /** Un enemigo entro en el radio de la mina: empieza su conteo. */
-  | { readonly type: 'mineArmed'; readonly cell: Cell }
-  /** La mina exploto y dejo su casilla. `enemyIds` son los enemigos alcanzados; los que mueren llevan su `enemyKilled`. */
-  | { readonly type: 'mineExploded'; readonly cell: Cell; readonly element: MineElement; readonly enemyIds: readonly number[] }
-  /** La granada del poder (T-021) acabo su vuelo y cayo en su casilla: empieza a contar. */
-  | { readonly type: 'grenadeLanded'; readonly grenadeId: number; readonly cell: Cell }
-  /** La granada exploto. `enemyIds` son los alcanzados; los que mueren llevan su `enemyKilled`. Las plantas no reciben nada. */
-  | { readonly type: 'grenadeExploded'; readonly grenadeId: number; readonly cell: Cell; readonly enemyIds: readonly number[] }
-  /** Un bloque del muro de hielo (T-021) acabo su tiempo y se derritio: deja la casilla libre. */
-  | { readonly type: 'iceMelted'; readonly cell: Cell }
-  /** El Skipper (T-038) despega de `from` y caera en `to` (ya en `Enemy.hop`). */
-  | { readonly type: 'hopped'; readonly enemyId: number; readonly from: number; readonly to: number }
-  /** El Skipper cae en `x`. Si cayo delante de un escudo, empieza a morderlo. */
-  | { readonly type: 'hopLanded'; readonly enemyId: number; readonly x: number }
-  /**
-   * Una tropa oculta (T-038) se descubre: desde ahora las plantas le apuntan. De Brain (T-039), `cause` dice que lo descubrio:
-   * el escudo que lo para o la explosion de una mina o de la granada.
-   */
-  | { readonly type: 'revealed'; readonly enemyId: number; readonly cause?: RevealCause }
-  /** Una tropa descubierta vuelve a ocultarse (LK-03): lejos de lo sembrado y sin dano, hielo ni fuego desde `STEALTH.holdMs`. */
-  | { readonly type: 'concealed'; readonly enemyId: number }
-  /**
-   * La sobrecarga (T-042) se enciende (`active`: la barra se lleno y todos, menos el jefe, aceleran) o se apaga (bajo de
-   * `OVERLOAD.offBelow`). Ya en `MatchState.overload`.
-   */
-  | { readonly type: 'overloaded'; readonly active: boolean }
-  /**
-   * Morris (T-051) llego a `MORRIS.retreat.below` de su vida: pide perdon, se da la vuelta y retrocedera de `from` a `to`.
-   * Ya en `Enemy.retreat`.
-   */
-  | { readonly type: 'retreatStarted'; readonly enemyId: number; readonly from: number; readonly to: number }
-  /** Morris acabo de retroceder y se mete bajo tierra: sale en `toLane` (ya en el estado). */
-  | { readonly type: 'burrowed'; readonly enemyId: number; readonly fromLane: number; readonly toLane: number }
-  /** Morris sale de la tierra en `lane`, con prisa y con `healed` de vida mas (RT-06): la retirada esta hecha. */
-  | { readonly type: 'surfaced'; readonly enemyId: number; readonly lane: number; readonly healed: number }
-  /**
-   * La estatua dormida de Michelangelo (T-056, MI-03) se vacio: ya tiene la vida entera otra vez, `maxHp`, mas que antes, y paga
-   * `reward` monedas en `at`. Si `toppled` (T-061), la tumbo antes de la ronda final: la ronda se acaba y `reward` es lo que
-   * faltaba por salir con su extra, cobrado solo; si no, suelta su moneda como un enemigo al caer.
-   */
-  | { readonly type: 'statueRefilled'; readonly enemyId: number; readonly maxHp: number; readonly reward: number; readonly toppled: boolean; readonly at: BoardPoint };
-
-/** Lo que descubre a Brain (T-039): chocar con un escudo o la explosion de una mina o de la granada (`blast`). */
-export type RevealCause = 'shield' | 'blast';
+export type { CombatEvent, RevealCause } from './combatEvents';
+import type { CombatEvent } from './combatEvents';
 
 export interface CombatStep {
   readonly state: MatchState;
@@ -561,8 +457,8 @@ function newEnemy(
   const recital = kind === 'elkCloner' ? { ms: ENEMIES.elkCloner.firstVerseMs, sung: 0, poemMs: null } : null;
   const hop: Hop | null = hops(kind) ? { stage: 'rest', ms: hopGait({ kind, hp, level, clone }).restMs, from: x, to: x } : null;
   const revealMs = sneaks(kind) ? 0 : null;
-  // Michelangelo que sale sin pasar por la estatua (en pruebas, o si su ronda llega sin ella) sale ya despierto.
-  const statue: Statue | null = kind === 'michelangelo' ? { awake: true, maxHp: enemyMaxHp(kind), refills: 0 } : null;
+  // Un jefe que espera en el tablero y sale sin pasar por dormido (en pruebas, o si su ronda llega sin el) sale ya despierto.
+  const statue = sleepsOnBoard(kind) ? awakeStatue(kind, enemyMaxHp(kind), 0, { lane, col: Math.max(0, Math.min(BOARD.columns - 1, Math.floor(x))) }) : null;
   return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue };
 }
 
@@ -639,8 +535,8 @@ export function spawnEnemy(
  * En el aire, a mitad de un salto (Creeper, T-008, o el Skipper, T-038): no le dan las balas ni las minas, y las plantas no
  * le apuntan.
  */
-export function isAirborne(enemy: Pick<Enemy, 'jump' | 'hop'>): boolean {
-  return enemy.jump?.stage === 'air' || enemy.hop?.stage === 'air';
+export function isAirborne(enemy: Pick<Enemy, 'jump' | 'hop'> & { readonly statue?: Statue | null }): boolean {
+  return enemy.jump?.stage === 'air' || enemy.hop?.stage === 'air' || isFlying(enemy);
 }
 
 /** Bajo tierra, a mitad de su retirada (Morris, T-051): pasa de un carril a otro. */
@@ -652,7 +548,7 @@ export function isBuried(enemy: Pick<Enemy, 'retreat'>): boolean {
  * Fuera de alcance: en el aire (`isAirborne`) o bajo tierra (`isBuried`). No le dan las balas, no lo detectan ni le alcanzan
  * las minas ni la granada, las plantas no le apuntan y el muro de hielo no lo mueve.
  */
-export function isOutOfReach(enemy: Pick<Enemy, 'jump' | 'hop' | 'retreat'>): boolean {
+export function isOutOfReach(enemy: Pick<Enemy, 'jump' | 'hop' | 'retreat'> & { readonly statue?: Statue | null }): boolean {
   return isAirborne(enemy) || isBuried(enemy);
 }
 
@@ -677,17 +573,9 @@ export function hpFraction(enemy: Pick<Enemy, 'kind' | 'hp' | 'level' | 'clone'>
   return enemy.hp / enemyFullHp(enemy);
 }
 
-/**
- * ¿Es la estatua dormida de Michelangelo (T-056)? No anda ni ataca, las minas no la detectan (MI-13), al vaciarse recupera la
- * vida (MI-03), no cuenta para acabar la ronda y solo es blanco de las plantas durante el ataque.
- */
-export function isAsleep(enemy: Pick<Enemy, 'statue'>): boolean {
-  return enemy.statue != null && !enemy.statue.awake;
-}
-
-/** Vida de la estatua de Michelangelo al aparecer, con la fuerza de todos (T-010). */
-export function statueSleepHp(): number {
-  return MICHELANGELO.sleep.hp * enemyPower(1);
+/** Vida de un jefe que espera en el tablero al aparecer dormido (la estatua, MI-03; el escudo, ML-05), con la fuerza de todos. */
+export function statueSleepHp(kind: SleeperKind = 'michelangelo'): number {
+  return SLEEPERS[kind].sleep.hp * enemyPower(1);
 }
 
 /**
@@ -790,10 +678,11 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   const fallen: Enemy[] = [];
   /** A quien alcanzo la explosion de una mina o de la granada, y lo que lo descubre (Brain, T-039, BR-04). */
   const blasted = new Map<number, number>();
-  /** La estatua de Michelangelo, dormida, se vacio: vuelve llena y paga (MI-03); antes de la ronda final la tumba (T-061). */
+  /** Un jefe dormido en el tablero se vacio: vuelve lleno y paga (MI-03, ML-05); antes de la ronda final lo tumba (T-061). */
   let toppled = false;
   const refill = (e: Mutable<Enemy>) => {
-    const emptied = emptyStatue(state, e, plants);
+    const kind = e.kind as SleeperKind;
+    const emptied = emptyStatue(state, { ...e, kind }, statueSleepHp(kind), plants);
     [e.hp, e.statue] = [emptied.hp, emptied.statue];
     events.push(emptied.event);
     toppled ||= emptied.event.toppled;
@@ -835,9 +724,15 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     const walkMs = e.slow ? dtMs - e.slow.amount * Math.min(dtMs, e.slow.ms) : dtMs;
     if (e.slow) e.slow = e.slow.ms > dtMs ? { ...e.slow, ms: e.slow.ms - dtMs } : null;
     const attackClockMs = ICE.slowsAttacks ? walkMs : dtMs;
-    // La estatua dormida de Michelangelo (T-056): ni anda ni ataca. Solo salta, al empezar el ataque de cada ronda (`stepRound`).
-    if (isAsleep(e)) {
+    // Dormido (T-056, T-065): ni anda ni ataca. Solo salta, al empezar el ataque de cada ronda (`stepRound`). Melissa despierta
+    // vuela a saltos (ML-10): si sale del jardin por la izquierda, se pierde la partida.
+    if (isAsleep(e) || e.statue?.flight) {
       e.attackMs = null;
+      if (e.statue?.flight && stepFlight(e, dtMs, walkMs, plants, events, random)) {
+        lives = 0;
+        events.push({ type: 'enemyEscaped', enemyId: e.id, lane: e.lane, kind: e.kind });
+        continue;
+      }
       enemies.push(e);
       continue;
     }

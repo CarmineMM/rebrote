@@ -37,6 +37,7 @@ const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
   { title: 'La ballesta de Ada (T-064)', ids: ['setUp', 'crossbowShot', 'boltHit', 'boltPierce', 'dismantle'] },
   { title: 'Cinemática de la salida (T-057)', ids: ['cineClink', 'cineDoorOpen', 'cineStamp'] },
   { title: 'Michelangelo (T-056)', ids: ['michelangeloTalk', 'statueMark', 'statueLand', 'statueRefill', 'statueWake', 'michelangeloDefeated'] },
+  { title: 'Melissa (T-065)', ids: ['melissaHorn', 'melissaTalk', 'melissaMark', 'melissaLand', 'melissaShield', 'melissaTakeoff', 'melissaDefeated'] },
   { title: 'Retirada de Morris (T-051)', ids: ['morrisFlee', 'morrisBurrow', 'morrisSurface', 'morrisHeal'] },
   { title: 'Cinemática de la rebelión (T-049)', ids: ['cinePage', 'cineGlitch', 'cineCharge', 'cinePrint', 'cinePowerDown', 'cineDoor'] },
   { title: 'Arrancar (T-046)', ids: ['uproot'] },

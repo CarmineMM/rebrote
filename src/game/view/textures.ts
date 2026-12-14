@@ -152,17 +152,7 @@ import {
   type MorrisDesign,
   type MorrisMood,
 } from './morrisArt';
-import {
-  STATUE_DESIGN,
-  STATUE_MOODS,
-  STATUE_SIZE,
-  paintStatue,
-  paintStatueChip,
-  paintStatueCracks,
-  paintStatueMark,
-  type StatueDesign,
-  type StatueMood,
-} from './michelangeloArt';
+import { registerMelissaTextures, registerStatueTextures } from './sleeperTextures';
 
 /**
  * Arte hecho por codigo (ADR-0004): todo se pinta con Canvas 2D una sola vez al arrancar
@@ -450,32 +440,6 @@ export function registerMorrisTextures(scene: Phaser.Scene, designs: readonly Mo
   paint(MORRIS_TEX.tallyMark, MORRIS_TALLY.cell, MORRIS_TALLY.cell, paintMorrisTallyMark);
 }
 
-/**
- * Texturas de Michelangelo, la estatua (T-056, `michelangeloArt.ts`) en la propuesta `design`: la figura con cada cara, el
- * brillo de sus grietas, la esquirla de marmol y la marca de la casilla a la que saltara.
- */
-export const STATUE_TEX = {
-  figure: (design: StatueDesign, mood: StatueMood) => `statue-${design}-${mood}`,
-  cracks: (design: StatueDesign) => `statue-${design}-cracks`,
-  chip: 'statue-chip',
-  mark: 'statue-mark',
-} as const;
-
-/**
- * Pinta a Michelangelo (T-056) en las propuestas `designs`: `registerTextures` pinta la del juego (`STATUE_DESIGN`); la galeria
- * `/proposals/jefes.html`, todas. Llamar despues de `registerTextures`.
- */
-export function registerStatueTextures(scene: Phaser.Scene, designs: readonly StatueDesign[] = [STATUE_DESIGN]): void {
-  const paint = (key: string, width: number, height: number, painter: Painter) => paintTexture(scene, artScale, key, width, height, painter);
-  const { figure, chip, mark } = STATUE_SIZE;
-  for (const design of designs) {
-    for (const mood of STATUE_MOODS) paint(STATUE_TEX.figure(design, mood), figure.width, figure.height, (ctx) => paintStatue(ctx, design, mood));
-    paint(STATUE_TEX.cracks(design), figure.width, figure.height, (ctx) => paintStatueCracks(ctx, design));
-  }
-  paint(STATUE_TEX.chip, chip.width, chip.height, paintStatueChip);
-  paint(STATUE_TEX.mark, mark.width, mark.height, paintStatueMark);
-}
-
 /** Textura de la semilla que dispara una planta con `element`. La de escudo dispara como una normal (T-024). */
 export const seedTexture = (element: ElementType | null): string =>
   element === 'fire' ? TEX.fireSeed : element === 'ice' ? TEX.iceSeed : TEX.seed;
@@ -529,7 +493,7 @@ export { FEET_SIZE, FLOPPY_SIZE, HAT_SIZE, NOTE_SIZE, QUILL_SIZE, RUFF_SIZE, SCR
 export { CANOPY, CREEPER_SCREEN, FLAME_SIZE, FROST_SIZE, MINE_SIZE, SEED_SIZE, SPIT_SIZE, WORM_SIZE };
 
 /** Pinta en medidas de diseno. `scale` es la resolucion real de la textura (para `shadowBlur`, que no escala). */
-type Painter = (ctx: Ctx, width: number, height: number, scale: number) => void;
+export type Painter = (ctx: Ctx, width: number, height: number, scale: number) => void;
 
 /** Limite seguro de textura en WebGL: las texturas grandes bajan algo de resolucion en Ultra para no pasarlo. */
 const MAX_TEXTURE_SIZE = 4096;
@@ -544,6 +508,11 @@ export const artInv = (): number => 1 / artScale;
 
 /** Igual que `artInv` pero para una textura concreta: las muy grandes (cielo, terreno) pueden ir a menos resolucion. */
 export const artInvOf = (key: string): number => 1 / (textureScales.get(key) ?? artScale);
+
+/** Pinta una textura una sola vez a la resolucion del nivel grafico: para los pintores de otros archivos (`sleeperTextures.ts`). */
+export function paintArt(scene: Phaser.Scene, key: string, width: number, height: number, painter: Painter): void {
+  paintTexture(scene, artScale, key, width, height, painter);
+}
 
 /** Pinta una textura una sola vez, a la resolucion `scale` (sin pasar de `MAX_TEXTURE_SIZE`). */
 function paintTexture(scene: Phaser.Scene, scale: number, key: string, width: number, height: number, painter: Painter): void {
@@ -790,6 +759,7 @@ export function registerTextures(scene: Phaser.Scene, scale = 1): void {
   registerBrainTextures(scene);
   registerMorrisTextures(scene);
   registerStatueTextures(scene);
+  registerMelissaTextures(scene);
 }
 
 // ---------------------------------------------------------------------------

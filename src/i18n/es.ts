@@ -40,10 +40,10 @@ export const es = {
     /**
      * Jefe de un brote en preparacion (T-024): el brote ya tiene rondas, pero su jefe aun no es un enemigo del juego (no
      * esta en `info.enemy.names`). Cuando lo sea, sale de alli y se quita de aqui. Elk Cloner, el del brote 2, llego con
-     * T-026; Brain, el del brote 3, con T-039; Morris, el del brote 4, con T-042, y Michelangelo, el del brote 5, con T-056
-     * (estuvo aqui desde T-053). Melissa, la del brote 6, esta aqui desde T-063 hasta que llegue con T-065.
+     * T-026; Brain, el del brote 3, con T-039; Morris, el del brote 4, con T-042; Michelangelo, el del brote 5, con T-056
+     * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063).
      */
-    comingBoss: { melissa: 'Melissa' } as Partial<Record<string, string>>,
+    comingBoss: {} as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -409,23 +409,23 @@ export const es = {
         '¡Michelangelo se prepara! Despertará al final de la ronda que viene: prepara el carril donde caiga',
         '¡Michelangelo despierta! Caminará hacia la salida mordiendo al paso: fuego y hielo delante de él',
       ],
-      // T-063: el guion PROVISIONAL del brote 6, con las tropas que recluta Melissa, hasta T-065.
+      // T-065: el guion del brote 6 (T-063 trajo uno provisional, sin jefa). La 1 presenta a Melissa y su envio masivo.
       melissa: [
-        'Vuelven los Copycat, reclutados por Melissa: cada uno deja su copia, como un correo reenviado',
-        'Vuelve el Minstrel entre los Copycat: un escudo delante para sus versos',
+        'Melissa, tras su escudo: cada ataque empieza con su corneta y un Copycat por carril. ¡Mira dónde cae su sombra!',
+        'Vuelve el Minstrel. Melissa vuela a otro carril y se acerca: su escudo tapa ese carril a tus balas',
         'Vuelve el Copycat escupidor: sus escupitajos también los para un escudo',
-        'Vuelve el Skipper: una puerta en cada carril',
+        'Vuelve el Skipper: una puerta en cada carril. Melissa se acerca otra columna',
         'Vuelve el Copycat acorazado: minas de fuego para los que aguantan',
         'Todo el correo junto: reparte tus defensas por los cinco carriles',
-        'Cada vez más tropas, y más fuertes. No dejes ningún carril sin defensa',
-        '¡La última! Todo el correo a la vez por los cinco carriles',
+        '¡Melissa se prepara! En la próxima suelta el escudo y salta hacia la salida',
+        '¡La última! Acorazados por los cinco carriles y Melissa a saltos: que no llegue a la salida',
       ],
     },
   },
 
   boss: {
     /** Derrotado, en su barra: cada jefe a su manera. */
-    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!' },
+    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!' },
     phase1: 'Fase 1',
     phase2: 'Fase 2: ¡enfadado!',
     health: (name: string) => `Vida de ${name}`,
@@ -445,6 +445,10 @@ export const es = {
     /** Michelangelo (T-056): dormido no se le puede vencer (se recupera, MI-03); despierto camina mordiendo al paso (MI-10). */
     asleep: 'Dormido · se recupera',
     awake: '¡Despierto!',
+    /** Melissa (T-065): tras su escudo, que se recupera (ML-05); en la pelea, a saltos (ML-10), y en el aire. */
+    shield: 'Escudo · se recupera',
+    hopping: '¡Sin escudo! · a saltos',
+    flying: '¡En el aire!',
   },
 
   level: {
@@ -724,9 +728,9 @@ export const es = {
         line: '¡Michelangelo va a despertar! En 1992 dormía todo el año en los disquetes… y despertaba cada 6 de marzo.',
         card: 'Michelangelo (1992) fue un virus del sector de arranque, de la familia de Brain: viajaba en los disquetes y pasaba el año entero dormido, sin hacer nada. Cada 6 de marzo, el cumpleaños del pintor y escultor, despertaba al arrancar el equipo y borraba el principio del disco duro. Antes de la fecha salió en todas las noticias: se habló de millones de equipos infectados, que luego no fueron tantos.',
       },
-      // T-063: el brote 6. Sale cuando Melissa se prepare (T-065). El origen de su nombre no se cuenta en el juego.
+      // T-063: el brote 6. Sale en la ronda 7, cuando Melissa se prepara (T-065, ML-14). El origen de su nombre no se cuenta en el juego.
       melissa: {
-        line: '¡Que viene Melissa! En 1999 llegaba en un correo con un documento… y se reenviaba sola a cincuenta contactos.',
+        line: '¡Ojo, que viene Melissa! En 1999 llegaba en un correo y, al abrirlo, se reenviaba sola a cincuenta contactos.',
         card: 'Melissa (1999) fue un virus de macro: vivía dentro de un documento de Word. Llegaba en un correo que decía, más o menos, «aquí tienes el documento que me pediste, no se lo enseñes a nadie». Al abrirlo, se reenviaba sola a los primeros cincuenta contactos de la libreta de direcciones. En pocos días saturó los servidores de correo de muchas empresas, que tuvieron que apagarlos.',
       },
     },
@@ -814,6 +818,11 @@ export const es = {
       michelangelo: {
         noWalls: 'No te confíes. Aquí fuera ya no hay muros que nos protejan.',
       },
+      // T-065 (ML-14): Ada da una pista de juego en la ronda 2 y Patty habla de ella en la 3.
+      melissa: {
+        bolts: 'Las balas chocan con su escudo. Mis virotes, no.',
+        bossy: 'Me gusta tenerla cerca. Aunque sea un poco mandona.',
+      },
     },
     /** Para cerrar un comentario antes de tiempo (lectores de pantalla). */
     closeRemark: 'Cerrar el comentario',
@@ -828,10 +837,12 @@ export const es = {
       brain: '¡Brain cruzó el jardín!',
       morris: '¡Morris cruzó el jardín!',
       michelangelo: '¡Michelangelo cruzó el jardín!',
+      melissa: '¡Melissa se fue volando!',
     },
-    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), Copycat y Lurker: tropas. */
+    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056) y el 6 (T-065), Copycat y otras: tropas. */
     text: (crossed: number, round: number | null, total: number, outbreak: string) => {
-      const [one, many] = outbreak === 'brain' ? ['bicho', 'bichos'] : outbreak === 'michelangelo' ? ['tropa', 'tropas'] : ['gusano', 'gusanos'];
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa';
+      const [one, many] = outbreak === 'brain' ? ['bicho', 'bichos'] : troops ? ['tropa', 'tropas'] : ['gusano', 'gusanos'];
       return `${crossed === 1 ? `1 ${one} cruzó` : `${crossed} ${many} cruzaron`} el jardín${round === null ? '' : ` en la ronda ${round} de ${total}`}.`;
     },
     bossText: {
@@ -840,6 +851,7 @@ export const es = {
       brain: 'Saltó oculto por encima de todo y cruzó el jardín en el combate final.',
       morris: 'Te enterró en gusanos y cruzó el jardín en el combate final.',
       michelangelo: 'Despertó y cruzó el jardín mordiendo al paso.',
+      melissa: 'Saltó de casilla en casilla y salió por la salida.',
     },
     hint: 'Cada disparadora solo defiende su carril: cubre los cinco.',
     bossHint: {
@@ -848,6 +860,7 @@ export const es = {
       brain: 'Solo lo para un escudo: pon uno en su carril y repónlo cuando caiga. Una mina a su lado también lo descubre.',
       morris: 'Sus gusanos se comen tus balas: tumba los grupos con minas de fuego o la granada y tus disparos le llegarán a él.',
       michelangelo: 'Despierto, solo le dan las plantas que tiene delante en su carril: mira dónde cae en la última ronda y ponle allí fuego y hielo.',
+      melissa: 'En la pelea salta a cualquier carril: reparte tus defensas por los cinco y mira su sombra, que avisa de cada salto.',
     },
     again: 'Jugar otra vez',
     menu: 'Menú principal',
@@ -861,6 +874,7 @@ export const es = {
       brain: '¡Formateaste a Brain!',
       morris: '¡Parcheaste a Morris!',
       michelangelo: '¡Desmoronaste a Michelangelo!',
+      melissa: '¡Devolviste a Melissa al remitente!',
     },
     text: (rounds: number) => `Superaste las ${rounds} rondas y el jardín está a salvo.`,
     hint: {
@@ -869,6 +883,7 @@ export const es = {
       brain: 'Brain (1986) fue el primer virus para PC: se escondía en el sector de arranque de los disquetes.',
       morris: 'Morris (1988) fue el primer gran gusano de internet: se copiaba una y otra vez hasta dejar las máquinas sin recursos.',
       michelangelo: 'Michelangelo (1992) dormía todo el año en los disquetes y despertaba cada 6 de marzo para borrar el disco duro.',
+      melissa: 'Melissa (1999) llegaba en un correo con un documento y se reenviaba sola a cincuenta contactos.',
     },
     again: 'Jugar otra vez',
     /** Tras vencer a un jefe se va al Invernadero (T-019). */
@@ -978,10 +993,11 @@ export const es = {
       brain: '¡Brain, formateado!',
       morris: '¡Morris, parcheado!',
       michelangelo: '¡Michelangelo, desmoronado!',
+      melissa: '¡Melissa, devuelta al remitente!',
     },
-    /** Michelangelo despierta (T-056, MI-05): sale en el centro del cesped. */
-    statueWoke: '¡Michelangelo despierta!',
-    /** Bajo "¡Ronda N superada!" si acabo al tumbar a Michelangelo (T-061): las monedas que pago. */
+    /** Un jefe que espera en el tablero despierta y empieza su pelea (T-056, MI-05; T-065, ML-10): sale en el centro del cesped. */
+    statueWoke: { michelangelo: '¡Michelangelo despierta!', melissa: '¡Melissa suelta el escudo!' },
+    /** Bajo "¡Ronda N superada!" si acabo al tumbar a Michelangelo (T-061) o a Melissa (T-065): las monedas que pago. */
     speedBonus: (coins: number) => `¡Premio por rapidez! +${coins}`,
     /** La sobrecarga (T-042) se enciende sobre el tablero. */
     overload: '¡Sobrecarga!',
@@ -1108,6 +1124,23 @@ export const es = {
     shouts: { escort: '¡Acorazados, en pie! ¡Minstrels, cantad!' },
   },
 
+  /**
+   * Lo que dice Melissa, la Mensajera (T-065, ML-12), en su bocadillo de carta: la de verdad llegaba en un correo con un
+   * documento de Word y se reenviaba sola a cincuenta contactos. Habla como una cartera con prisa.
+   */
+  melissa: {
+    /** Al posarse en su casilla en cada cambio de ronda (ML-12). */
+    land: 'Aquí tienes el documento que pediste. ¡No se lo enseñes a nadie!',
+    /** Al tumbarla antes de la ronda final (ML-12). */
+    toppled: '¿Rebotado? Lo reenvío en la siguiente.',
+    /** Al soltar el escudo para la pelea a saltos (ML-12). */
+    wake: '¡Entrega urgente!',
+    escape: '¡Entregado! Y con copia a cincuenta contactos.',
+    cheer: '¡Bandeja de entrada llena!',
+    /** Su grito al tocar la corneta del envio masivo (ML-08 y ML-12). */
+    shouts: { mail: '¡Correo para todos!' },
+  },
+
   /** Ficha de informacion (T-010). */
   info: {
     close: 'Cerrar la ficha',
@@ -1183,6 +1216,23 @@ export const es = {
       statueTopple: 'Si la vacías',
       statueToppleValue: 'Acaba la ronda',
       statueToppleNote: (bonus: string) => `antes de la última ronda: caen todos y te paga lo que faltaba por salir, un ${bonus} más`,
+      /** Melissa tras su escudo (T-065): lo resiste todo (ML-05) y crece con tope (ML-16); vuela cada ronda (ML-03 y ML-04). */
+      shield: 'Escudo',
+      shieldValue: 'Lo resiste todo',
+      shieldNote: (growth: string, cap: number, coins: number) =>
+        `al vaciarse vuelve lleno, un ${growth} más por cada pieza que dispara y nunca más de ${cap} veces lo que tenía al llegar; en la última ronda suelta ${coins} monedas`,
+      shieldTopple: 'Si lo vacías',
+      shieldFlight: 'Cada ronda',
+      shieldFlightValue: 'Vuela a otro carril',
+      shieldFlightNote: 'una columna más cerca en las rondas pares, a una casilla libre; si no hay, aplasta lo que haya',
+      /** El envio masivo (ML-08). */
+      send: 'Cada ataque',
+      sendValue: 'Envío masivo',
+      sendNote: 'toca la corneta y manda una tropa por cada carril, a la mitad de su paso',
+      /** La pelea a saltos (ML-10). */
+      hops: 'En la pelea',
+      hopsValue: (time: string) => `Salta cada ${time}`,
+      hopsNote: 'una columna hacia la salida y a otro carril; su sombra avisa antes. Si salta desde la salida, pierdes',
       /** Morris (T-051): su retirada, una vez, con poca vida. */
       retreat: 'Con poca vida',
       retreatValue: (percent: string) => `Al ${percent}, se retira`,
@@ -1244,6 +1294,9 @@ export const es = {
       /** Michelangelo (T-056): dormido no se le puede vencer; despierto, si. */
       asleep: 'Dormido: no se le puede vencer',
       awake: '¡Despierto!',
+      /** Melissa (T-065): tras su escudo no se la puede vencer; en la pelea, si. */
+      shielded: 'Tras su escudo: no se la puede vencer',
+      unshielded: '¡Sin escudo!',
       /** Morris (T-051) en su retirada, y bajo tierra. */
       retreating: '¡Se retira!',
       buried: 'Bajo tierra: no le dan las balas',
@@ -1319,6 +1372,8 @@ export const es = {
         morris: 'Morris',
         /** Jefe del brote 5 (T-056). */
         michelangelo: 'Michelangelo',
+        /** Jefa del brote 6 (T-065). */
+        melissa: 'Melissa',
       },
       /** La copia que deja cada Copycat al caer (T-025, F-01). */
       cloneNames: { copycat: 'Copia de Copycat', copycatArmored: 'Copia acorazada', copycatSpitter: 'Copia escupidora' },
@@ -1346,6 +1401,8 @@ export const es = {
         unstoppable: (outbreak: number) => `El Imparable · jefe del brote ${outbreak}`,
         /** Michelangelo, el Paciente (T-056). */
         patient: (outbreak: number) => `El Paciente · jefe del brote ${outbreak}`,
+        /** Melissa, la Mensajera (T-065). */
+        messenger: (outbreak: number) => `La Mensajera · jefa del brote ${outbreak}`,
       },
       about: {
         worm: 'Avanza por su carril y muerde lo primero que encuentra hasta destruirlo.',
@@ -1377,6 +1434,11 @@ export const es = {
           asleep
             ? 'Una estatua dormida: no anda ni ataca, pero tapa su carril a tus balas y las minas no la ven. Al empezar cada ronda salta una casilla hacia la salida, al carril de arriba o de abajo, y aplasta lo que haya: el suelo se agrieta donde va a caer. Si la vacías antes de la última ronda, la ronda se acaba y te paga lo que faltaba. Despierta al final de la última ronda.'
             : 'Despierto: camina recto hacia la salida y muerde al paso lo que toca, sin pararse. Ya no se recupera. Solo le alcanzan las plantas que tiene delante en su carril. Si cruza el jardín, se pierde la partida.',
+        /** Melissa (T-065), tras su escudo o en la pelea. */
+        melissa: (shielded: boolean): string =>
+          shielded
+            ? 'Una abeja cartera tras su escudo: no anda ni ataca, pero tapa su carril a tus balas (no a los virotes) y las minas no la ven. Cada ataque empieza con su corneta y una tropa por carril, despacio. En cada cambio de ronda vuela a otro carril, a una casilla libre si la hay: su sombra lo avisa.'
+            : 'Sin escudo: vuela de casilla en casilla hacia la salida, a otro carril cada vez, y su sombra avisa de cada salto. En el aire no le dan las balas. Si salta desde la salida, se pierde la partida.',
       },
     },
   },

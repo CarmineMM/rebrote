@@ -285,7 +285,7 @@ describe('con lo que ya existe', () => {
     state = put(state, { lane: 3, col: 0 }, createPlant());
     const statue = findStatue(state) as Enemy;
     const maxHp = statue.statue?.maxHp ?? 0;
-    expect(emptyStatue(state, statue, state.plants).hp).toBeCloseTo(maxHp * 1.24, 6);
+    expect(emptyStatue(state, { ...statue, kind: 'michelangelo' }, maxHp, state.plants).hp).toBeCloseTo(maxHp * 1.24, 6);
   });
 
   it('la muerden como a todo lo sembrado', () => {

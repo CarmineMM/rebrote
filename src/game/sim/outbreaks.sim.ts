@@ -11,7 +11,7 @@ import { createMatch, createPlant, type Plant } from '../core/match';
 import { FIRST_OUTBREAK, roundCount, type OutbreakId } from '../core/outbreaks';
 import { createShooter } from '../core/plants';
 import { findStatue, landStatue, statueColumnAt, wakeStatue } from '../core/statue';
-import { simulate, type BotStyle, type SimResult } from './bot';
+import { replayBossFight, seeded, simulate, type BotStyle, type SimResult } from './bot';
 
 const RUNS = 10;
 
@@ -25,6 +25,7 @@ const SHIELDLESS_STRONG: BotStyle = { name: 'sin escudos y con 3 canones', shiel
 const LATE: BotStyle = { name: 'escudos solo al oir el poema', shields: 'poem', columns: 3, cannons: 2 };
 
 const minutes = (ms: number) => Math.round((ms / 60_000) * 10) / 10;
+const percent = (part: number | null) => (part === null ? '-' : `${Math.round(part * 100)} %`);
 
 function play(outbreak: OutbreakId, style: BotStyle, baseLevel = 1): SimResult[] {
   return Array.from({ length: RUNS }, (_, i) => simulate(outbreak, style, 1000 + i, baseLevel));
@@ -49,7 +50,9 @@ function report(outbreak: OutbreakId, style: BotStyle, results: readonly SimResu
       minutos: minutes(r.timeMs),
       jefe_s: r.bossFightMs === null ? '-' : Math.round(r.bossFightMs / 1000),
       // T-056: si cruzo el jefe y lo que aplasto la estatua de Michelangelo; T-061: las rondas que acabo tumbandola y lo que pago.
-      ...(outbreak === 'michelangelo' ? { cruzo_el_jefe: r.bossEscaped, aplastadas: r.crushed, tumbadas: r.toppled, premio: r.toppleCoins } : {}),
+      ...(outbreak === 'michelangelo' || outbreak === 'melissa' ? { cruzo_el_jefe: r.bossEscaped, aplastadas: r.crushed, tumbadas: r.toppled, premio: r.toppleCoins } : {}),
+      // T-065: la vida que le quedaba a Melissa al acabar su pelea.
+      ...(outbreak === 'melissa' ? { vida_jefe: percent(r.bossHpLeft) } : {}),
     })),
   );
 }
@@ -235,7 +238,7 @@ describe('brote 5: Michelangelo (T-056)', () => {
   it('el combate final: con cuatro columnas delante (T-061) la tumban dos de nivel 5, y con hielo y fuego, antes', () => {
     const level5 = (element: 'fire' | 'ice' | null) => createPlant({ ...createShooter(5), cannons: 3, element });
     const duel = (front: Plant, back: Plant) => {
-      let state = wakeStatue(landStatue(createMatch(0, 4, 'michelangelo'), { lane: 2, col: statueColumnAt(roundCount('michelangelo') - 1) }).state).state;
+      let state = wakeStatue(landStatue(createMatch(0, 4, 'michelangelo'), { lane: 2, col: statueColumnAt('michelangelo', roundCount('michelangelo') - 1) }).state).state;
       state = { ...state, round: { ...state.round, phase: 'attack' }, plants: state.plants.map((row, lane) => (lane === 2 ? row.map((sown, col) => (col === 0 ? front : col === 1 ? back : sown)) : row)) };
       let ms = 0;
       while (ms < 300_000 && findStatue(state) && state.lives > 0) {
@@ -282,4 +285,91 @@ describe('la ballesta en los brotes 1 a 5 (T-064)', () => {
       expect(withCrossbows).toHaveLength(RUNS);
     });
   }
+});
+
+/**
+ * Brote 6: Melissa (T-065). El bot del brote 5 que esquiva la casilla marcada (y, en la pelea, la sombra de Melissa) juega el
+ * brote con y sin ballestas, con nivel base 1, 3 y 5, y se anota en `docs/specs/09-brote-6-melissa.md` ("Simulación (T-065)").
+ * Las partidas perdidas por mala suerte con los vuelos al azar: cada combate final perdido se repite `LUCK_RUNS` veces desde que
+ * empezo, con el mismo tablero, las mismas tropas y otros dados del combate (`replayBossFight`); si gana la mitad o mas, se perdio
+ * por mala suerte. Y la pelea a saltos sola, sin tropas, contra tableros llenos, desiguales y cortos de nivel 1, 3 y 5 (el tope de
+ * ahora): cuanto decide el azar de los vuelos. Con todo eso, Carmine decide B6-05 (el tope de nivel de las plantas).
+ */
+const LUCK_RUNS = 10;
+const MELISSA_BOT: BotStyle = { ...STATUE_DODGE, name: 'con area y 3 canones, esquivando su casilla y su sombra' };
+
+/** Cuantos combates finales perdidos de `results` se perdieron por mala suerte con los vuelos, y la tabla de cada uno. */
+function luck(style: BotStyle, results: readonly SimResult[], baseLevel: number): void {
+  const reached = results.filter((r) => r.bossState !== null);
+  const lost = reached.filter((r) => r.outcome !== 'won');
+  let unlucky = 0;
+  const rows = lost.map((r) => {
+    const replays = Array.from({ length: LUCK_RUNS }, (_, k) => replayBossFight(r, style, 5000 + k)).filter((x): x is SimResult => x !== null);
+    const wins = replays.filter((x) => x.outcome === 'won').length;
+    if (wins * 2 >= replays.length) unlucky++;
+    return { cruzo_el_jefe: r.bossEscaped, vidas: r.lives, vida_jefe: percent(r.bossHpLeft), repeticiones_ganadas: `${wins} de ${replays.length}` };
+  });
+  console.log(
+    `\nmelissa · ${style.name} · nivel base ${baseLevel}: llegan al combate final ${reached.length} de ${results.length}; lo pierden ${lost.length}, ` +
+      `por mala suerte con los vuelos ${unlucky} (ganan la mitad o mas de ${LUCK_RUNS} repeticiones con otros dados)`,
+  );
+  if (rows.length) console.table(rows);
+}
+
+/**
+ * La pelea a saltos sola (ML-10): Melissa despierta donde despierta (`statueColumnAt`), sin escolta ni envio, contra disparadoras
+ * de 3 canones de nivel `level`: en cada carril, las columnas que diga `columns` (fuego en la primera y hielo en la segunda, como
+ * el bot). Lo unico al azar son sus vuelos, asi que con un tablero desigual se ve cuanto decide en que carriles cae.
+ */
+function hopDuel(level: number, columns: readonly number[], seed: number): { fell: boolean; seconds: number } {
+  const shooter = (col: number) => createPlant({ ...createShooter(level), cannons: 3, element: col === 0 ? 'fire' : col === 1 ? 'ice' : null });
+  const last = roundCount('melissa') - 1;
+  let state = wakeStatue(landStatue(createMatch(0, last, 'melissa'), { lane: 2, col: statueColumnAt('melissa', last) }).state).state;
+  state = { ...state, round: { ...state.round, phase: 'attack' }, plants: state.plants.map((row, lane) => row.map((sown, col) => (col < columns[lane] ? shooter(col) : sown))) };
+  const random = seeded(seed);
+  let ms = 0;
+  let escaped = false;
+  while (ms < 300_000 && findStatue(state) && !escaped) {
+    const step = stepCombat(state, 50, random);
+    state = step.state;
+    escaped = step.events.some((event) => event.type === 'enemyEscaped' && event.kind === 'melissa');
+    ms += 50;
+  }
+  return { fell: !escaped && !findStatue(state), seconds: Math.round(ms / 1000) };
+}
+
+/** Tableros de la pelea sola: columnas de disparadoras de cada carril. */
+const DUEL_BOARDS: ReadonlyArray<readonly [string, readonly number[]]> = [
+  ['lleno (tres columnas en cada carril)', [3, 3, 3, 3, 3]],
+  ['desigual (tres columnas en los carriles 1, 3 y 5 y una en el 2 y el 4)', [3, 1, 3, 1, 3]],
+  ['corto (una columna en cada carril)', [1, 1, 1, 1, 1]],
+];
+
+describe('brote 6: Melissa (T-065)', () => {
+  for (const crossbows of [false, true]) {
+    it(`${crossbows ? 'con' : 'sin'} ballestas, con nivel base 1, 3 y 5 (se anota), y las perdidas por mala suerte con los vuelos`, () => {
+      const style: BotStyle = crossbows ? { ...MELISSA_BOT, name: `${MELISSA_BOT.name}, con ballestas`, crossbows: true } : MELISSA_BOT;
+      for (const baseLevel of [1, 3, 5]) {
+        const results = play('melissa', style, baseLevel);
+        report('melissa', style, results, baseLevel);
+        luck(style, results, baseLevel);
+        expect(results).toHaveLength(RUNS);
+      }
+    });
+  }
+
+  it('la pelea a saltos sola, con tableros de nivel 1, 3 y 5 (se anota): cuanto decide el azar de los vuelos', () => {
+    const DUELS = 30;
+    for (const [name, columns] of DUEL_BOARDS) {
+      const wins: number[] = [];
+      for (const level of [1, 3, 5]) {
+        const duels = Array.from({ length: DUELS }, (_, i) => hopDuel(level, columns, 9000 + i));
+        const fell = duels.filter((duel) => duel.fell);
+        wins.push(fell.length);
+        const seconds = fell.length ? Math.round(fell.reduce((sum, duel) => sum + duel.seconds, 0) / fell.length) : 0;
+        console.log(`\nmelissa · pelea a saltos sola, tablero ${name} de nivel ${level}: cae en ${fell.length} de ${DUELS} (en ${seconds} s de media), se escapa en ${DUELS - fell.length}`);
+      }
+      expect(wins[wins.length - 1], name).toBeGreaterThanOrEqual(wins[0]);
+    }
+  });
 });

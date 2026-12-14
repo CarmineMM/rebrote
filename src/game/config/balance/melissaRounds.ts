@@ -1,10 +1,26 @@
 /**
- * Guion PROVISIONAL del brote 6, Melissa (T-063): sus 8 rondas, grupo a grupo, sin jefe ni envio masivo. Lo junta `OUTBREAKS`
- * (`outbreaks.ts`).
+ * Guion PROVISIONAL del brote 6, Melissa (T-063 y T-065): sus 8 rondas, grupo a grupo, con el envio masivo al empezar cada
+ * ataque y, en la ultima, su escolta y la pelea a saltos. Lo junta `OUTBREAKS` (`outbreaks.ts`).
  */
-import type { RoundScript } from '../../core/rounds';
+import type { EnemyKind } from '../../core/combat';
+import type { RoundGroup, RoundScript } from '../../core/rounds';
+import { MELISSA } from './bosses';
 import { ENEMY_LEVELS } from './enemies';
 import { ALL_LANES as ALL } from './match';
+
+/**
+ * El envio masivo de Melissa (T-065, ML-08 y ML-09): al acabar la corneta, una tropa de `kind` y nivel `level` por cada carril,
+ * las cinco a la vez, a la mitad de su paso, con su grito ("¡Correo para todos!", que suena con la corneta). Es el primer grupo
+ * de cada ronda: sale a los 2,3 s, antes de los 4 s del siguiente.
+ */
+const send = (kind: EnemyKind, level: number): RoundGroup => ({
+  atMs: MELISSA.send.hornAtMs + MELISSA.send.hornMs,
+  kind,
+  lanes: ALL,
+  level,
+  haste: MELISSA.send.haste,
+  shout: 'mail',
+});
 
 /**
  * Las rondas del brote 6, el de Melissa (T-063, B6-06): 8. No trae tropas nuevas (B6-01): vuelve la familia del correo, los
@@ -14,10 +30,11 @@ import { ALL_LANES as ALL } from './match';
  * Skipper en la 4 y el acorazado en la 5; desde la 6, todo mezclado. Niveles (B6-04): rondas 1 y 2, del 4 al 7; 3 y 4, del 4
  * al 8; de la 5 a la 8, del 5 al 9 (`high`). El tope de nivel de las disparadoras sigue en 5 (B6-05).
  *
- * Deja sitio para lo que viene: la ballesta ya se desbloquea en la ronda 1 (T-064), y Melissa, su envio masivo al empezar cada
- * ataque (los cinco carriles, antes de los 4 s del primer grupo), su escolta y la pelea final llegan con T-065, que hace el
- * guion definitivo. Hasta entonces la ronda 8 acaba como las demas y el brote se gana sin jefe. PROVISIONAL: se ajusta con
- * `npm run sim` en T-065.
+ * La ballesta se desbloquea en la ronda 1 (T-064). Melissa (T-065) espera en el tablero desde la ronda 1, tras su escudo: cada
+ * ataque empieza con su envio masivo (`send`, ML-09: Copycat de nivel 6 en las rondas 1 y 2 y de nivel 7 en la 3 y la 4,
+ * Copycat escupidor de nivel 8 en la 5 y la 6 y de nivel 9 en la 7, y Copycat acorazado de nivel 10 en la 8). En la 7 se prepara
+ * (`bossPreparing`: Boxer cuenta quien fue la de verdad, ML-15) y en la 8, tras su escolta de dos Minstrel de nivel 10 (ML-11),
+ * suelta el escudo y pelea a saltos (ML-10). PROVISIONAL: se ajusta con `npm run sim` (docs/specs/09-brote-6-melissa.md).
  */
 export const MELISSA_ROUNDS: readonly RoundScript[] = [
   {
@@ -25,6 +42,7 @@ export const MELISSA_ROUNDS: readonly RoundScript[] = [
     unlocks: ['crossbow'],
     levels: ENEMY_LEVELS.tables.from4to7,
     groups: [
+      send('copycat', 6),
       { atMs: 4_000, kind: 'copycat', lanes: [2] },
       { atMs: 10_000, kind: 'copycat', lanes: [0] },
       { atMs: 15_000, kind: 'copycat', lanes: [4] },
@@ -42,6 +60,7 @@ export const MELISSA_ROUNDS: readonly RoundScript[] = [
     unlocks: [],
     levels: ENEMY_LEVELS.tables.from4to7,
     groups: [
+      send('copycat', 6),
       { atMs: 4_000, kind: 'copycat', lanes: [1, 3] },
       { atMs: 9_000, kind: 'copycat', lanes: [2] },
       { atMs: 14_000, kind: 'minstrel', lanes: [2] },
@@ -60,6 +79,7 @@ export const MELISSA_ROUNDS: readonly RoundScript[] = [
     unlocks: [],
     levels: ENEMY_LEVELS.tables.from4to8,
     groups: [
+      send('copycat', 7),
       { atMs: 4_000, kind: 'copycat', lanes: [1, 2, 3] },
       { atMs: 10_000, kind: 'copycatSpitter', lanes: [2] },
       { atMs: 16_000, kind: 'minstrel', lanes: [0, 4] },
@@ -78,6 +98,7 @@ export const MELISSA_ROUNDS: readonly RoundScript[] = [
     unlocks: [],
     levels: ENEMY_LEVELS.tables.from4to8,
     groups: [
+      send('copycat', 7),
       { atMs: 4_000, kind: 'copycat', lanes: [1, 2, 3] },
       { atMs: 10_000, kind: 'skipper', lanes: [2] },
       { atMs: 16_000, kind: 'copycatSpitter', lanes: [0, 4] },
@@ -97,6 +118,7 @@ export const MELISSA_ROUNDS: readonly RoundScript[] = [
     unlocks: [],
     levels: ENEMY_LEVELS.tables.high,
     groups: [
+      send('copycatSpitter', 8),
       { atMs: 4_000, kind: 'copycat', lanes: [1, 2, 3] },
       { atMs: 10_000, kind: 'copycatArmored', lanes: [2] },
       { atMs: 16_000, kind: 'copycatSpitter', lanes: [0, 4] },
@@ -116,6 +138,7 @@ export const MELISSA_ROUNDS: readonly RoundScript[] = [
     unlocks: [],
     levels: ENEMY_LEVELS.tables.high,
     groups: [
+      send('copycatSpitter', 8),
       { atMs: 4_000, kind: 'copycat', lanes: [0, 2, 4] },
       { atMs: 10_000, kind: 'minstrel', lanes: [1, 3] },
       { atMs: 16_000, kind: 'copycatArmored', lanes: [2] },
@@ -131,10 +154,12 @@ export const MELISSA_ROUNDS: readonly RoundScript[] = [
     ],
   },
   {
-    // Todo mezclado. Aqui se preparara Melissa y Boxer contara quien fue la de verdad (T-065).
+    // Todo mezclado. Melissa se prepara y Boxer cuenta quien fue la de verdad (ML-15; ya esta en el tablero, tras su escudo).
     unlocks: [],
+    bossPreparing: true,
     levels: ENEMY_LEVELS.tables.high,
     groups: [
+      send('copycatSpitter', 9),
       { atMs: 4_000, kind: 'copycat', lanes: [1, 2, 3] },
       { atMs: 10_000, kind: 'skipper', lanes: [0, 4] },
       { atMs: 16_000, kind: 'copycatArmored', lanes: [1, 3] },
@@ -150,22 +175,26 @@ export const MELISSA_ROUNDS: readonly RoundScript[] = [
     ],
   },
   {
-    // La ultima: todo mezclado. En T-065, la escolta de nivel 10 y la pelea a saltos.
+    // La pelea: acorazados de nivel 10 en el envio, tropas y, tras su escolta (ML-11: dos Minstrel de nivel 10), suelta el
+    // escudo y pelea a saltos (ML-10). Su carril en el guion no cuenta: despierta donde esta.
     unlocks: [],
     levels: ENEMY_LEVELS.tables.high,
     groups: [
-      { atMs: 4_000, kind: 'copycat', lanes: ALL },
-      { atMs: 10_000, kind: 'copycatArmored', lanes: [1, 3] },
-      { atMs: 16_000, kind: 'skipper', lanes: [0, 2, 4] },
-      { atMs: 22_000, kind: 'minstrel', lanes: [1, 3] },
-      { atMs: 28_000, kind: 'copycatSpitter', lanes: ALL },
-      { atMs: 34_000, kind: 'copycatArmored', lanes: [0, 2, 4] },
-      { atMs: 40_000, kind: 'skipper', lanes: [1, 3] },
-      { atMs: 46_000, kind: 'copycat', lanes: ALL },
-      { atMs: 52_000, kind: 'minstrel', lanes: [0, 2, 4] },
-      { atMs: 58_000, kind: 'copycatArmored', lanes: [1, 2, 3] },
-      { atMs: 65_000, kind: 'copycatSpitter', lanes: ALL },
-      { atMs: 72_000, kind: 'copycat', lanes: ALL },
+      send('copycatArmored', 10),
+      { atMs: 4_000, kind: 'copycat', lanes: [1, 2, 3] },
+      { atMs: 10_000, kind: 'skipper', lanes: [0, 4] },
+      { atMs: 16_000, kind: 'copycatSpitter', lanes: [1, 3] },
+      { atMs: 22_000, kind: 'minstrel', lanes: [0, 4] },
+      { atMs: 28_000, kind: 'copycatArmored', lanes: [2] },
+      { atMs: 34_000, kind: 'skipper', lanes: [1, 3] },
+      { atMs: 40_000, kind: 'copycat', lanes: ALL },
+      // Su escolta, justo antes de despegar.
+      { atMs: 48_000, kind: 'minstrel', lanes: [1, 3], level: 10 },
+      { atMs: 50_000, kind: 'melissa', lanes: [2] },
+      // Refuerzos, por si tarda: dejan de salir en cuanto cae.
+      { atMs: 75_000, kind: 'copycat', lanes: ALL },
+      { atMs: 95_000, kind: 'skipper', lanes: ALL },
+      { atMs: 115_000, kind: 'copycatSpitter', lanes: ALL },
     ],
   },
 ];

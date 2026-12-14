@@ -291,7 +291,7 @@ export interface BossInfo {
    * Michelangelo (T-056): si la estatua duerme (no se le puede vencer: al vaciarse vuelve llena, MI-03) o esta despierta, y
    * despierta, si muerde algo sin pararse (MI-10). Null si el jefe no es una estatua.
    */
-  statue: { awake: boolean; chewing: boolean } | null;
+  statue: { awake: boolean; chewing: boolean; flying: boolean } | null;
 }
 
 /**
@@ -382,6 +382,8 @@ export type InfoTone =
   | 'morris'
   // Michelangelo, jefe del brote 5 (T-056): el marmol y el oro verdoso de sus grietas.
   | 'michelangelo'
+  // Melissa, jefa del brote 6 (T-065): el amarillo de abeja y el lacre rojo de su sobre.
+  | 'melissa'
   // Muro de hielo del poder (T-021).
   | 'iceWall';
 

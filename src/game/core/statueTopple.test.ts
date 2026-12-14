@@ -87,7 +87,7 @@ describe('tumbarla acaba la ronda (MT-01 y MT-03)', () => {
     const statue = statueOf(state);
     const maxHp = 4400 * (1 + MICHELANGELO.sleep.growthPerPlant);
     expect(statue.hp).toBeCloseTo(maxHp, 6);
-    expect(statue.statue).toEqual({ awake: false, maxHp: expect.closeTo(maxHp, 6), refills: 1 });
+    expect(statue.statue).toEqual({ awake: false, maxHp: expect.closeTo(maxHp, 6), refills: 1, flight: null });
     expect(events).toContainEqual({ type: 'statueRefilled', enemyId: statue.id, maxHp: expect.closeTo(maxHp, 6), reward: toppleReward(before), toppled: true, at: { x: 4.5, y: 2.5 } });
   });
 
@@ -137,8 +137,9 @@ describe('regla de los jefes que avanzan por el tablero (MT-04 y MT-05)', () => 
   });
 
   it(`al empezar la ronda de su pelea deja libres al menos las ${BOSS_FREE_COLUMNS} primeras columnas`, () => {
+    // Todos los que esperan en el tablero: Michelangelo y Melissa (T-065), con su avance de cada dos rondas.
     const statues = OUTBREAKS.map((outbreak) => outbreak.id).filter(hasStatue);
-    expect(statues).toContain(ID);
+    expect(statues).toEqual(expect.arrayContaining([ID, 'melissa']));
     for (const id of statues) {
       let state = createMatch(0, 0, id);
       for (let index = 0; index < roundCount(id); index++) {
