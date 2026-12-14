@@ -96,6 +96,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     presenter: 'patty',
     // Sus tropas son las de los virus de arranque (brotes 2 y 3), con el color de Michelangelo (B5-01).
     recruits: true,
+    // T-066 (14 dic 2026): un jefe muy dificil. Perder la pelea final regala 500 semillas la primera vez y 800 la segunda.
+    defeatGifts: [500, 800],
   },
   {
     id: 'melissa',

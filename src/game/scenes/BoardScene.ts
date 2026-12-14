@@ -142,7 +142,7 @@ import {
 import { wallWear } from '../view/wallArt';
 import { WORM_LOOK, WormView, type EnemyView } from '../view/wormView';
 import { formatAmount, text } from '../../i18n';
-import { isOutbreakDefeated, playerProgress } from '../progress';
+import { giftsReceived, isOutbreakDefeated, playerProgress } from '../progress';
 import { clearSave, writeSave } from '../save';
 import { SCENES } from './keys';
 import { FpsMeter, applyPostFx, emitIfChanged, fitCamera } from './sceneKit';
@@ -1398,13 +1398,13 @@ export class BoardScene extends Phaser.Scene {
    * La partida acabo (T-020): apunta en ella lo que se cobra y, si aun no estaba cobrada, lo pasa al progreso permanente en
    * una sola escritura, con el jefe vencido si gano. Todo antes de borrar la partida guardada (I-04): si la pestana se cierra
    * justo ahora, no se pierde lo ganado, y no queda partida que cargar para cobrar dos veces. Una partida acabada que se
-   * recrea (al cambiar la calidad o el idioma) ya trae su cobro: no paga otra vez.
+   * recrea (al cambiar la calidad o el idioma) ya trae su cobro: no paga otra vez, ni gasta otro regalo de consuelo (T-066).
    */
   private settle(): SeedSummary {
-    const alreadyPaid = this.match.seeds.payout !== null;
-    this.match = settleSeeds(this.match);
+    const { outbreak, seeds } = this.match;
+    this.match = settleSeeds(this.match, Math.random, giftsReceived(playerProgress.read(), outbreak));
     const payout = this.match.seeds.payout as SeedPayout;
-    const progress = alreadyPaid ? playerProgress.read() : playerProgress.recordMatchEnd(isWon(this.match) ? this.match.outbreak : null, payout.total);
+    const progress = seeds.payout ? playerProgress.read() : playerProgress.recordMatchEnd(isWon(this.match) ? outbreak : null, payout.total, payout.giftSeeds > 0 ? outbreak : null);
     clearSave();
     return { payout, balance: progress.seeds };
   }

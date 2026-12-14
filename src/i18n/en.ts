@@ -759,6 +759,7 @@ export const en: Dictionary = {
     bossBonus: (percent) => `Special boss bonus (+${percent})`,
     hearts: (hearts, percent) => `${hearts === 1 ? '1 life left' : `${hearts} lives left`} (+${percent})`,
     kept: (percent) => `You lost: you keep ${percent}`,
+    gift: 'Consolation gift',
     none: 'Clear a round to take seeds home.',
     replay: 'Outbreak already beaten: fewer seeds.',
     balance: (amount) => `You now have ${amount}`,

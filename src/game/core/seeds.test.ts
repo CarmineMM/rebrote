@@ -6,7 +6,9 @@ import { roundScript, stepRound } from './rounds';
 import {
   addSeeds,
   creditRound,
+  defeatGift,
   heartBonusPercent,
+  inFinalFight,
   newMatchSeeds,
   openingBonusCap,
   rollSeedPercent,
@@ -130,6 +132,7 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       hearts: LIVES.start,
       heartSeeds: Math.floor((subtotal * LIVES.start * SEEDS.heartPercent) / 100),
       keptPercent: 100,
+      giftSeeds: 0,
       total: subtotal + Math.floor((subtotal * LIVES.start * SEEDS.heartPercent) / 100),
     });
   });
@@ -155,6 +158,7 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       hearts: 0,
       heartSeeds: 0,
       keptPercent: SEEDS.defeatPercent,
+      giftSeeds: 0,
       total: Math.floor((7 * SEEDS.round * SEEDS.defeatPercent) / 100),
     });
   });
@@ -321,5 +325,54 @@ describe('semillas: el premio especial de Morris, el jefe para farmear (T-052, P
     expect(range({ replay: true })).toEqual([859, 995]);
     const otherReplay = play(HIGH, { outbreak: 'brain', replay: true }).seeds.payout?.total ?? 0;
     expect(play(LOW, { outbreak: MORRIS, replay: true }).seeds.payout?.total ?? 0).toBeGreaterThan(2 * otherReplay);
+  });
+});
+
+describe('semillas: el regalo de consuelo de Michelangelo (T-066, CM-01 a CM-03)', () => {
+  const MICHELANGELO: OutbreakId = 'michelangelo';
+  const lastRound = roundCount(MICHELANGELO) - 1;
+  const bossGroup = roundScript(MICHELANGELO, lastRound).groups.findIndex((group) => group.kind === 'michelangelo');
+
+  /** Una partida del brote 5 perdida en la ronda `index`, con `released` grupos ya fuera y 200 semillas de las rondas. */
+  function lost(index: number, released: number, replay = false): MatchState {
+    const match = createMatch(undefined, index, MICHELANGELO, replay);
+    return { ...match, lives: 0, round: { ...match.round, phase: 'attack', released }, seeds: { ...match.seeds, rounds: index, earned: 200 } };
+  }
+  const kept = Math.floor((200 * SEEDS.defeatPercent) / 100);
+
+  it('solo Michelangelo los tiene: 500 la primera vez y 800 la segunda', () => {
+    expect(OUTBREAKS.filter((outbreak) => outbreak.defeatGifts !== undefined).map((outbreak) => [outbreak.id, outbreak.defeatGifts])).toEqual([[MICHELANGELO, [500, 800]]]);
+    expect([0, 1, 2, 3].map((given) => defeatGift(MICHELANGELO, given))).toEqual([500, 800, 0, 0]);
+    expect(defeatGift(FIRST_OUTBREAK, 0)).toBe(0);
+  });
+
+  it('la pelea final empieza cuando sale su grupo, el que lo despierta (CM-01)', () => {
+    expect(bossGroup).toBeGreaterThanOrEqual(0);
+    expect(inFinalFight(lost(lastRound, bossGroup))).toBe(false);
+    expect(inFinalFight(lost(lastRound, bossGroup + 1))).toBe(true);
+    expect(inFinalFight(lost(lastRound - 1, 99))).toBe(false);
+    expect(inFinalFight({ ...lost(lastRound, bossGroup + 1), round: { ...lost(lastRound, bossGroup + 1).round, phase: 'prep' } })).toBe(false);
+  });
+
+  it('perder la pelea final regala el que toca, entero y sin azar, aparte del 25 % de las rondas', () => {
+    const first = settleSeeds(lost(lastRound, bossGroup + 1), LOW, 0).seeds.payout;
+    expect(first).toMatchObject({ won: false, giftSeeds: 500, total: kept + 500 });
+    expect(settleSeeds(lost(lastRound, bossGroup + 1), HIGH, 1).seeds.payout).toMatchObject({ giftSeeds: 800, total: kept + 800 });
+    expect(settleSeeds(lost(lastRound, bossGroup + 1), HIGH, 2).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
+  });
+
+  it('perder antes de que despierte no regala nada', () => {
+    expect(settleSeeds(lost(lastRound, bossGroup), HIGH, 0).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
+    expect(settleSeeds(lost(2, 99), HIGH, 0).seeds.payout?.giftSeeds).toBe(0);
+  });
+
+  it('vale igual en un brote ya vencido (CM-02)', () => {
+    expect(settleSeeds(lost(lastRound, bossGroup + 1, true), HIGH, 0).seeds.payout?.giftSeeds).toBe(500);
+  });
+
+  it('ganar no regala nada, y una partida ya cobrada no regala otra vez', () => {
+    expect(play(HIGH, { outbreak: MICHELANGELO }).seeds.payout?.giftSeeds).toBe(0);
+    const paid = settleSeeds(lost(lastRound, bossGroup + 1), HIGH, 0);
+    expect(settleSeeds(paid, HIGH, 1)).toBe(paid);
   });
 });

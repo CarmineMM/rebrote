@@ -3,6 +3,8 @@
  * vencio, las secuencias de la historia que ya vio (T-031), sus semillas (T-020) y los poderes que compro en la tienda,
  * con su nivel y los que lleva al siguiente brote (T-022), y el nivel base de la disparadora (T-023).
  *
+ * Desde T-066 cuenta tambien los regalos de consuelo recibidos por perder contra un jefe.
+ *
  * Es de cada jugador (T-034, ADR-0018): va en el hueco `progreso` de su perfil, aparte de la partida guardada
  * (`save.ts`). Ganar, perder o empezar una partida nueva no lo toca; se pierde al borrar el jugador.
  *
@@ -25,8 +27,9 @@ export const PROGRESS_KEY = 'progreso';
  * 3 (T-020): las semillas (`seeds`).
  * 4 (T-022): los poderes comprados con su nivel (`powers`) y los que se llevan (`carried`).
  * 5 (T-023): el nivel base de la disparadora (`baseLevel`).
+ * 6 (T-066): los regalos de consuelo recibidos en cada brote (`gifts`).
  */
-export const PROGRESS_VERSION = 5;
+export const PROGRESS_VERSION = 6;
 
 /** Las semillas, los poderes y los que se llevan son lo que la tienda mira y cambia (`Wallet`, `core/shop.ts`). */
 export interface Progress extends Wallet {
@@ -51,9 +54,17 @@ export interface Progress extends Wallet {
    * una partida nueva (`core/baseLevel.ts`). 1 sin comprar nada.
    */
   readonly baseLevel: number;
+  /**
+   * Regalos de consuelo recibidos (T-066) por perder la pelea final de cada brote, por su nombre (`id` en `OUTBREAKS`): dice
+   * cual toca la siguiente vez (`defeatGifts`). Un brote sin regalos recibidos no sale.
+   */
+  readonly gifts: Readonly<Record<string, number>>;
 }
 
-export const emptyProgress = (): Progress => ({ defeated: [], story: [], seeds: 0, powers: {}, carried: [], baseLevel: NO_BASE_LEVEL });
+export const emptyProgress = (): Progress => ({ defeated: [], story: [], seeds: 0, powers: {}, carried: [], baseLevel: NO_BASE_LEVEL, gifts: {} });
+
+/** Mayor numero de regalos de consuelo que se guarda por brote: ningun jefe tiene tantos. */
+const MAX_GIFTS = 99;
 
 // ---------------------------------------------------------------------------
 // Reglas
@@ -78,19 +89,26 @@ export function recordStory(progress: Progress, id: string): Progress {
   return hasSeenStory(progress, id) ? progress : { ...progress, story: [...progress.story, id] };
 }
 
+/** Regalos de consuelo que ya recibio en el brote `id` (T-066). */
+export function giftsReceived(progress: Progress, id: string): number {
+  return progress.gifts[id] ?? 0;
+}
+
 /**
- * Apunta como acaba una partida (T-020): suma las semillas cobradas y, si gano, el jefe de su brote (`won`, su `id`).
- * Sin nada que apuntar devuelve el mismo progreso.
+ * Apunta como acaba una partida (T-020): suma las semillas cobradas y, si gano, el jefe de su brote (`won`, su `id`); si
+ * entre ellas iba un regalo de consuelo (T-066), uno mas recibido en su brote (`gift`, su `id`). Sin nada que apuntar
+ * devuelve el mismo progreso.
  */
-export function recordMatchEnd(progress: Progress, won: string | null, seeds: number): Progress {
+export function recordMatchEnd(progress: Progress, won: string | null, seeds: number, gift: string | null = null): Progress {
   const defeated = won === null ? progress : recordDefeat(progress, won);
-  const balance = addSeeds(defeated.seeds, seeds);
-  return balance === defeated.seeds ? defeated : { ...defeated, seeds: balance };
+  const gifted = gift === null ? defeated : { ...defeated, gifts: { ...defeated.gifts, [gift]: Math.min(MAX_GIFTS, giftsReceived(defeated, gift) + 1) } };
+  const balance = addSeeds(gifted.seeds, seeds);
+  return balance === gifted.seeds ? gifted : { ...gifted, seeds: balance };
 }
 
 /** Hay algo que perder si se borra. */
 export function hasProgress(progress: Progress): boolean {
-  return progress.defeated.length > 0 || progress.story.length > 0 || progress.seeds > 0 || Object.keys(progress.powers).length > 0 || progress.baseLevel > NO_BASE_LEVEL;
+  return progress.defeated.length > 0 || progress.story.length > 0 || progress.seeds > 0 || Object.keys(progress.powers).length > 0 || progress.baseLevel > NO_BASE_LEVEL || Object.keys(progress.gifts).length > 0;
 }
 
 // ---------------------------------------------------------------------------
@@ -127,7 +145,18 @@ function sanitize(data: Record<string, unknown>): Progress {
     powers,
     carried: sanitizeCarried(data.carried, powers),
     baseLevel: sanitizeBaseLevel(data.baseLevel),
+    gifts: giftCounts(data.gifts),
   };
+}
+
+/** Regalos recibidos por brote (T-066): solo nombres con un entero de 1 al maximo; lo demas se pierde. */
+function giftCounts(value: unknown): Record<string, number> {
+  if (!isRecord(value)) return {};
+  const counts: Record<string, number> = {};
+  for (const [id, count] of Object.entries(value)) {
+    if (isName(id) && Number.isInteger(count) && (count as number) > 0) counts[id] = Math.min(MAX_GIFTS, count as number);
+  }
+  return counts;
 }
 
 /** Un saldo de semillas: un entero de 0 al maximo. Lo que no lo es cuenta como 0; lo que pasa del maximo, como el maximo. */
@@ -186,11 +215,11 @@ export class ProgressKeeper {
   }
 
   /**
-   * Apunta como acabo una partida (T-020) en una sola escritura: las semillas cobradas y, si gano, el jefe vencido. Sin
-   * nada que apuntar, no escribe nada.
+   * Apunta como acabo una partida (T-020) en una sola escritura: las semillas cobradas, si gano, el jefe vencido y, si
+   * llevaba regalo de consuelo, su brote (T-066). Sin nada que apuntar, no escribe nada.
    */
-  recordMatchEnd(won: string | null, seeds: number): Progress {
-    return this.change((progress) => recordMatchEnd(progress, won, seeds));
+  recordMatchEnd(won: string | null, seeds: number, gift: string | null = null): Progress {
+    return this.change((progress) => recordMatchEnd(progress, won, seeds, gift));
   }
 
   /**

@@ -9,6 +9,7 @@ import {
   decodeProgress,
   emptyProgress,
   encodeProgress,
+  giftsReceived,
   hasProgress,
   hasSeenStory,
   isOutbreakDefeated,
@@ -69,7 +70,7 @@ const sessionKeeperOn = (store: SaveStore | null) => keeperOn(new SessionStore((
 
 describe('progreso permanente: reglas (T-017)', () => {
   it('empieza sin nada vencido', () => {
-    expect(emptyProgress()).toEqual({ defeated: [], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1 });
+    expect(emptyProgress()).toEqual({ defeated: [], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, gifts: {} });
     expect(hasProgress(emptyProgress())).toBe(false);
   });
 
@@ -92,7 +93,7 @@ describe('progreso permanente: guardar y recargar (T-017)', () => {
     keeperOn(store).recordDefeat(CREEPER);
     // Otra pagina: otro guardian con el mismo almacen.
     expect(isOutbreakDefeated(keeperOn(store).read(), CREEPER)).toBe(true);
-    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1 });
+    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, gifts: {} });
   });
 
   it('volver a vencer al mismo jefe no vuelve a escribir', () => {
@@ -144,6 +145,37 @@ describe('progreso permanente: la historia vista (T-031)', () => {
     keeperOn(store).recordDefeat(CREEPER);
     keeperOn(store).recordStory('creeperDown');
     expect(keeperOn(store).read()).toEqual({ ...emptyProgress(), defeated: ['creeper'], story: ['creeperDown'] });
+  });
+});
+
+describe('progreso permanente: los regalos de consuelo (T-066)', () => {
+  const MICHELANGELO = 'michelangelo';
+
+  it('cada regalo recibido se cuenta en su brote, en la misma escritura que las semillas', () => {
+    const store = memoryStore();
+    const keeper = keeperOn(store);
+    expect(giftsReceived(keeper.read(), MICHELANGELO)).toBe(0);
+    keeper.recordMatchEnd(null, 565, MICHELANGELO);
+    expect(store.writes).toBe(1);
+    keeper.recordMatchEnd(null, 865, MICHELANGELO);
+    expect(keeperOn(store).read()).toEqual({ ...emptyProgress(), seeds: 1430, gifts: { michelangelo: 2 } });
+    // Sin regalo no cuenta nada.
+    expect(recordMatchEnd(emptyProgress(), null, 65).gifts).toEqual({});
+  });
+
+  it('cuenta como algo que se pierde al borrar el jugador', () => {
+    expect(hasProgress({ ...emptyProgress(), gifts: { michelangelo: 1 } })).toBe(true);
+  });
+
+  it('un progreso de la version 5 (antes de los regalos) se descarta (ADR-0014)', () => {
+    expect(decodeProgress(JSON.stringify({ ...emptyProgress(), version: 5, gifts: undefined, defeated: ['creeper'] }))).toBeNull();
+  });
+
+  it('lo roto se pierde: solo nombres con un entero positivo', () => {
+    const decode = (gifts: unknown) => decodeProgress(JSON.stringify({ ...emptyProgress(), version: PROGRESS_VERSION, gifts }))?.gifts;
+    expect(decode({ michelangelo: 2, morris: 0, brain: -1, creeper: 'x', '': 3 })).toEqual({ michelangelo: 2 });
+    expect(decode([1, 2])).toEqual({});
+    expect(decode(undefined)).toEqual({});
   });
 });
 
@@ -208,7 +240,7 @@ describe('progreso permanente: sin migraciones mientras el juego esta en desarro
   it('lo descartado se pisa con el progreso de esta version al vencer a un jefe', () => {
     const store = memoryStore({ [PROGRESS_KEY]: JSON.stringify({ version: PROGRESS_VERSION + 1, defeated: ['creeper'], seeds: 300 }) });
     keeperOn(store).recordDefeat(CREEPER);
-    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1 });
+    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, gifts: {} });
   });
 });
 
@@ -336,7 +368,7 @@ describe('progreso permanente: la tienda (T-022)', () => {
       carried: ['grenade'],
     });
     expect(decodeProgress(raw({ grenade: 1, iceWall: 1, relocate: 1 }, ['iceWall', 'relocate', 'grenade', 'grenade']))?.carried).toEqual(['relocate', 'grenade']);
-    expect(decodeProgress(raw('todo', 'nada'))).toMatchObject({ powers: {}, carried: [], baseLevel: 1 });
+    expect(decodeProgress(raw('todo', 'nada'))).toMatchObject({ powers: {}, carried: [], baseLevel: 1, gifts: {} });
   });
 });
 
@@ -344,7 +376,7 @@ describe('progreso permanente: el nivel base de la disparadora (T-023)', () => {
   const rich = (seeds: number) => memoryStore({ [PROGRESS_KEY]: encodeProgress({ ...recordDefeat(emptyProgress(), CREEPER), seeds }) });
 
   it('un progreso de la version 4 (antes del nivel base) se descarta (ADR-0014)', () => {
-    expect(PROGRESS_VERSION).toBe(5);
+    expect(PROGRESS_VERSION).toBe(6);
     expect(decodeProgress(JSON.stringify({ version: 4, defeated: ['creeper'], story: [], seeds: 500, powers: {}, carried: [] }))).toBeNull();
   });
 

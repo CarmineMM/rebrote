@@ -31,7 +31,7 @@ Decisiones R-01 a R-04 cerradas el 21 nov 2026 con la recomendación. Cómo se h
 
 ### Progreso permanente (T-017)
 Decisiones K-01 y K-02 cerradas el 21 nov 2026 con la recomendación. Cómo se hace: ADR-0014.
-- **Qué es:** lo que el jugador no pierde al acabar una partida. Es de cada jugador (T-034). Hoy, los jefes vencidos, la historia vista (T-031), las semillas (T-020), los poderes comprados, con su nivel y los que se llevan (T-022), y el nivel base de la disparadora (T-023). Las cargas de los poderes (T-021) no: son de cada partida.
+- **Qué es:** lo que el jugador no pierde al acabar una partida. Es de cada jugador (T-034). Hoy, los jefes vencidos, la historia vista (T-031), las semillas (T-020), los poderes comprados, con su nivel y los que se llevan (T-022), el nivel base de la disparadora (T-023) y los regalos de consuelo recibidos (T-066). Las cargas de los poderes (T-021) no: son de cada partida.
 - **Jefe vencido:** al vencer al jefe de un brote queda apuntado para siempre. Volver a vencerlo no cambia nada.
 - **No se pierde** al ganar, al perder ni al empezar una partida nueva. Mientras el juego esté en desarrollo, un progreso guardado con otra versión de su forma se descarta, sin convertirlo (ADR-0014).
 - **Se borra con el jugador:** "Borrar jugador" en la pantalla de jugadores (T-034). Hasta T-034 era "Borrar progreso", en Opciones.
@@ -47,6 +47,7 @@ Decisiones C-01 a C-05 cerradas el 21 nov 2026. Los valores están en `SEEDS` de
 - **Jefe vencido:** entre el 75 y el 100 % de su tope, 500 en el brote 1.
 - **Brote ya vencido (C-03):** las rondas y el jefe dan entre el 15 y el 25 % de su tope. Vale lo que diga el progreso al empezar la partida.
 - **Premio especial del jefe (T-052, PM-01):** un brote puede tener `victoryBonus` en `OUTBREAKS`: al ganar, suma sus puntos al % del tope de cada ronda superada y del jefe, sin azar (`victoryBonusSeeds`). Hoy solo Morris, el jefe para farmear: 45 puntos la primera vez y 50 al repetir. Las vidas lo suben como lo demás y al perder no da nada. La victoria lo enseña en su propia línea: "Premio especial del jefe (+45 %)".
+- **Regalo de consuelo (T-066, CM-01 a CM-03):** un brote puede tener `defeatGifts` en `OUTBREAKS`: perder su pelea final (con el grupo del jefe ya fuera; en el brote 5, con Michelangelo despierto) regala el siguiente de la lista, entero, sin azar y aparte del 25 % de las rondas. Hoy solo Michelangelo: 500 semillas la primera vez y 800 la segunda; después, nada. Perder antes de que salga el jefe no regala ni gasta regalo. Vale igual en un brote ya vencido. Los recibidos se cuentan en el progreso del jugador (`Progress.gifts`, por brote). La derrota lo enseña en su propia línea: "Regalo de consuelo". Es la única forma de que perder dé más que repetir, y como mucho 1300 semillas por jugador.
 - **Se cobran al acabar la partida.** Al ganar, todo, y cada vida que queda suma un 10 % de lo ganado en las rondas y el jefe (C-05): con 3 vidas, un 30 % más. Al perder solo se cobra el 25 % de lo que dieron las rondas (C-04): perder da algo, pero poco. Salir al menú no cobra nada: lo sumado va en la partida guardada y se cobra cuando acabe.
 - **Cada brote da algo más:** los topes suben un 5 % de los del brote 1 por cada brote anterior (el brote 2, al 105 %; el 26, al 225 %).
 - **Siempre en enteros,** redondeando hacia abajo. El saldo no pasa de 999.999.
