@@ -67,15 +67,20 @@ describe('formas de la disparadora (T-016)', () => {
         for (const cannons of SHOOTER_CANNONS) expect(design.marks(cannons)).toHaveLength(cannons);
       });
 
-      it('lleva la medallita en la nuca, dentro de su textura, sin tapar el ojo, los canones ni las marcas', () => {
+      it('lleva la medallita en la nuca (sin cara, en la espalda), dentro de su textura, sin tapar el ojo, los canones ni las marcas', () => {
         for (const cannons of SHOOTER_CANNONS) {
           const center = design.medal(cannons);
-          const eye = design.eye(cannons);
-          expect(center.x).toBeLessThan(eye.x);
-          expect(center.y).toBeLessThan(eye.y);
+          const eye = design.eye?.(cannons);
+          if (eye) {
+            expect(center.x).toBeLessThan(eye.x);
+            expect(center.y).toBeLessThan(eye.y);
+            expect(gapToEllipse(center, eye)).toBeGreaterThan(MEDAL_REACH);
+          } else {
+            // Sin cara (los injertos, T-071): detras de los pies, lejos de las bocas.
+            expect(center.x).toBeLessThan(design.size.footX);
+          }
           expect(center.x - MEDAL_REACH).toBeGreaterThanOrEqual(0);
           expect(center.y - MEDAL_REACH).toBeGreaterThanOrEqual(0);
-          expect(gapToEllipse(center, eye)).toBeGreaterThan(MEDAL_REACH);
           for (const barrel of design.barrels[cannons]) expect(gapToBarrel(center, barrel)).toBeGreaterThan(MEDAL_REACH);
           for (const mark of design.marks(cannons)) {
             expect(Math.hypot(mark.x - center.x, mark.y - center.y)).toBeGreaterThan(MEDAL_REACH + mark.r);

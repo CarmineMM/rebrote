@@ -12,7 +12,7 @@ import { Effects } from '../game/view/effects';
 import { DEPTH, WORLD, entityDepth, perspective } from '../game/view/layout';
 import { PLANT_LOOK, PlantView, plantPlacement } from '../game/view/plantView';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../game/view/quality';
-import { SHOOTER_DESIGNS } from '../game/view/shooters/catalog';
+import { REDESIGN_SHOOTERS } from '../game/view/shooters/catalog';
 import { SHOOTER_CANNONS, type ShooterDesign } from '../game/view/shooters/design';
 import { LEGACY_SHOOTER } from '../game/view/shooters/legacy';
 import { SEED_SIZE, artInv, registerShooterTextures, registerTextures, seedTexture, shooterTexture } from '../game/view/textures';
@@ -38,7 +38,7 @@ const LABEL_STYLE = { fontFamily: 'ui-rounded, "Nunito", system-ui, sans-serif',
 /** Las texturas del juego, las de todas las formas y las de los adornos de nivel, a la resolucion del nivel grafico. */
 function paintAll(scene: Phaser.Scene, quality: QualityProfile): void {
   registerTextures(scene, quality.renderScale);
-  for (const design of SHOOTER_DESIGNS) registerShooterTextures(scene, design);
+  for (const design of REDESIGN_SHOOTERS) registerShooterTextures(scene, design);
   registerFlairTextures(scene);
 }
 
@@ -123,7 +123,7 @@ export class ShowcaseScene extends Phaser.Scene {
     this.fx = new Effects(this, this.quality);
     this.paintBackdrop();
 
-    SHOOTER_DESIGNS.forEach((design, row) => this.addRow(design, row));
+    REDESIGN_SHOOTERS.forEach((design, row) => this.addRow(design, row));
     this.time.addEvent({ delay: 120, loop: true, callback: () => this.shootSome() });
     if (this.start === 'grow') this.grow();
   }
@@ -170,7 +170,7 @@ export class ShowcaseScene extends Phaser.Scene {
     g.fillStyle(0x1d2b1f).fillRect(WORLD.left, WORLD.top, WORLD.width, WORLD.height);
     const groupX = this.groupX();
     const width = SHOWCASE.spacing * 3 + SHOWCASE.groupGap * 0.8;
-    SHOOTER_DESIGNS.forEach((_design, row) => {
+    REDESIGN_SHOOTERS.forEach((_design, row) => {
       const top = SHOWCASE.top + row * SHOWCASE.rowHeight;
       GROUPS.forEach((group, i) => {
         const x = groupX[i] - SHOWCASE.spacing / 2 - SHOWCASE.groupGap * 0.4;
@@ -335,12 +335,12 @@ function singleCast(design: ShooterDesign): CoverCast {
 /** Todas a la vez: un carril por forma (la actual arriba) y, en el de delante, la de 3 canones de cada una. */
 function mixCast(): CoverCast {
   const plants: PlantSpot[] = [];
-  SHOOTER_DESIGNS.forEach((design, lane) => {
+  REDESIGN_SHOOTERS.forEach((design, lane) => {
     plants.push({ cell: { lane, col: 0 }, cannons: 1, element: null, level: 1, design });
     plants.push({ cell: { lane, col: 1 }, cannons: 2, element: 'fire', level: 5, design });
     plants.push({ cell: { lane, col: 2 }, cannons: 3, element: 'ice', level: 10, design });
   });
-  SHOOTER_DESIGNS.forEach((design, col) => plants.push({ cell: { lane: 4, col }, cannons: 3, element: null, level: 2, design }));
+  REDESIGN_SHOOTERS.forEach((design, col) => plants.push({ cell: { lane: 4, col }, cannons: 3, element: null, level: 2, design }));
   return { plants, mines: [], enemies: enemiesFor(BOARD.lanes) };
 }
 
@@ -371,7 +371,7 @@ export class BoardLabScene extends Phaser.Scene {
     this.ambience = createAmbience(this, this.quality);
     applyPostFx(this, this.quality);
     const fx = new Effects(this, this.quality);
-    const design = SHOOTER_DESIGNS.find((d) => d.id === this.castId);
+    const design = REDESIGN_SHOOTERS.find((d) => d.id === this.castId);
     const cast = design ? singleCast(design) : mixCast();
     this.cover = new TitleCover(this, fx, cast);
     const flair = this.flair;
@@ -383,7 +383,7 @@ export class BoardLabScene extends Phaser.Scene {
       });
     }
     if (this.castId === 'mix') {
-      SHOOTER_DESIGNS.forEach((d, lane) => {
+      REDESIGN_SHOOTERS.forEach((d, lane) => {
         const at = perspective.toScreen({ x: -0.15, y: lane + 0.55 });
         this.add
           .text(at.x, at.y, DESIGN_NAMES[d.id] ?? d.id, { ...LABEL_STYLE, fontSize: '22px', resolution: this.quality.renderScale })
@@ -419,7 +419,7 @@ interface SilhouetteData extends LabSceneData {
 export class SilhouetteScene extends Phaser.Scene {
   private quality: QualityProfile = QUALITY_PROFILES.high;
   private names = false;
-  private order: number[] = SHOOTER_DESIGNS.map((_d, i) => i);
+  private order: number[] = REDESIGN_SHOOTERS.map((_d, i) => i);
 
   constructor() {
     super(LAB_SCENES.silhouette);
@@ -428,7 +428,7 @@ export class SilhouetteScene extends Phaser.Scene {
   init(data: Partial<SilhouetteData>): void {
     this.quality = QUALITY_PROFILES[data.quality ?? 'high'];
     this.names = data.names ?? false;
-    this.order = data.order ?? SHOOTER_DESIGNS.map((_d, i) => i);
+    this.order = data.order ?? REDESIGN_SHOOTERS.map((_d, i) => i);
   }
 
   create(): void {
@@ -438,7 +438,7 @@ export class SilhouetteScene extends Phaser.Scene {
     const size = 1.5;
     const columnWidth = 1600 / this.order.length;
     this.order.forEach((index, slot) => {
-      const design = SHOOTER_DESIGNS[index] ?? LEGACY_SHOOTER;
+      const design = REDESIGN_SHOOTERS[index] ?? LEGACY_SHOOTER;
       const cx = columnWidth * (slot + 0.5);
       const label = this.names ? `${'ABCD'[slot]} · ${DESIGN_NAMES[design.id]}` : 'ABCD'[slot];
       this.add
@@ -483,7 +483,7 @@ const LEVELS = {
  */
 export class LevelsScene extends Phaser.Scene {
   private quality: QualityProfile = QUALITY_PROFILES.high;
-  private design: ShooterDesign = SHOOTER_DESIGNS[1];
+  private design: ShooterDesign = REDESIGN_SHOOTERS[1];
   private element: ElementType | null = null;
   private cannons: CannonCount = 2;
 
@@ -493,7 +493,7 @@ export class LevelsScene extends Phaser.Scene {
 
   init(data: Partial<LevelsData>): void {
     this.quality = QUALITY_PROFILES[data.quality ?? 'high'];
-    this.design = SHOOTER_DESIGNS.find((d) => d.id === data.design) ?? SHOOTER_DESIGNS[1];
+    this.design = REDESIGN_SHOOTERS.find((d) => d.id === data.design) ?? REDESIGN_SHOOTERS[1];
     this.element = data.element ?? null;
     this.cannons = data.cannons ?? 2;
   }

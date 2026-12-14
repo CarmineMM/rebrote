@@ -51,6 +51,17 @@ export function mineScale(cellWidth: number): number {
   return ((cellWidth * MINE_LOOK.width) / MINE_SIZE.width) * artInv();
 }
 
+/**
+ * Texturas de la mina: las del juego o, en la galeria de los injertos (T-071), las de una propuesta. Misma medida
+ * (`MINE_SIZE`) y la mecha en la misma punta.
+ */
+export interface MineLook {
+  texture(element: MineElement, armed: boolean): string;
+}
+
+/** Las de la mina del juego. */
+export const GAME_MINE: MineLook = { texture: mineTexture };
+
 /** Valor animable suelto, como en el gusano: cada reaccion tiene el suyo. */
 interface Pulse {
   v: number;
@@ -87,6 +98,7 @@ export class MineView {
     cell: Cell,
     mine: Mine,
     sprout: boolean,
+    private readonly look: MineLook = GAME_MINE,
   ) {
     const foot = { x: cell.col + 0.5, y: cell.lane + PLANT_LOOK.footY };
     this.center = { x: cell.col + 0.5, y: cell.lane + 0.5 };
@@ -100,7 +112,7 @@ export class MineView {
       .image(this.base.x, this.base.y, TEX.shadow)
       .setDisplaySize(this.cellWidth * 0.62, this.cellWidth * 0.2)
       .setDepth(depth - 0.5);
-    this.body = scene.add.image(0, 0, mineTexture(element, false)).setOrigin(0.5, MINE_SIZE.footY / MINE_SIZE.height).setScale(this.scale);
+    this.body = scene.add.image(0, 0, look.texture(element, false)).setOrigin(0.5, MINE_SIZE.footY / MINE_SIZE.height).setScale(this.scale);
     this.holder = scene.add.container(this.base.x, this.base.y, [this.body]).setDepth(depth);
     this.count = scene.add
       .text(
@@ -214,7 +226,7 @@ export class MineView {
     if (this.armed) return;
     this.armed = true;
     const look = ELEMENT_LOOK[this.element];
-    this.body.setTexture(mineTexture(this.element, true));
+    this.body.setTexture(this.look.texture(this.element, true));
     drawArea(this.area, this.center, MINE.blastRadius, look.areaColor, 0.12, 3);
     this.area.setVisible(true).setAlpha(0);
     this.scene.tweens.add({ targets: this.area, alpha: { from: 0.55, to: 1 }, duration: 300, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
@@ -362,7 +374,7 @@ export class MineView {
    */
   die(): void {
     this.stop();
-    this.body.clearTint().setTexture(mineTexture(this.element, false));
+    this.body.clearTint().setTexture(this.look.texture(this.element, false));
     if (this.element === 'fire') this.fx.smoke(...this.tip(), 4);
     else this.fx.mist(...this.tip(), 4);
     this.fx.dirt(this.base.x, this.base.y, 10);
