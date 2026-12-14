@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.21.1 | 14 dic 2026 | T-066 | Regalo de consuelo de Michelangelo: perder su pelea final regala 500 semillas la primera vez y 800 la segunda; el progreso guardado se descarta (versión 6) |
 | 0.21.0 | 14 dic 2026 | T-065 | Melissa, la Mensajera, jefa del brote 6, que se abre en la ruta al vencer a Michelangelo: espera tras su escudo (5000, crece con tope) y vuela cada ronda a otro carril, toca la corneta y manda una tropa por carril a medio paso, tumbarla acaba la ronda y en la ronda 8 pelea a saltos hacia la salida con su sombra marcada; con sus tres propuestas de aspecto, sus sonidos, los comentarios de Ada y Patty, y el aviso de beta tras vencerla |
 | 0.20.0 | 14 dic 2026 | T-064 | La ballesta de Ada, el primer artilugio: llega en la ronda 1 del brote 6 (y, con él vencido, a los brotes 1 a 5), se monta por 150 en una casilla vacía y su virote da 50 al primero y un tercio a los 3 siguientes de la fila; no sube de nivel, se desmonta (+75) y se recoloca, con su carta de latón, su trípode animado, sonidos, aviso de Ada y tour de Boxer. |
 | 0.19.1 | 13 dic 2026 | T-063 | El brote 6, el de Melissa, en preparación: cerrado al jugador y jugable en desarrollo (`?brote=6`), afuera, con 700 monedas (desde este brote ningún brote empieza con menos) y un guion provisional de 8 rondas con la familia del correo (los tres Copycat, el Minstrel y el Skipper) de color miel con rayas de abeja |

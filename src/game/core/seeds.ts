@@ -9,6 +9,9 @@
  * - En un brote ya vencido el azar da mucho menos (C-03).
  * - Al perder se cobra, pero poco (C-04).
  * - Al ganar, cuantos mas corazones quedan, mas se cobra: un porcentaje de lo ganado (C-05).
+ *
+ * Decidido el 14 dic 2026 (T-066, CM-01 a CM-03): perder la pelea final contra un jefe con regalos de consuelo
+ * (`defeatGifts`, hoy solo Michelangelo) regala, entero y sin azar, el siguiente de la lista que el jugador aun no recibio.
  */
 import { SEEDS } from '../config/balance';
 import { isDefeated } from './combat';
@@ -36,6 +39,8 @@ export interface SeedPayout {
   readonly heartSeeds: number;
   /** Porcentaje de lo de las rondas que se cobra: 100 al ganar, `SEEDS.defeatPercent` al perder (C-04). */
   readonly keptPercent: number;
+  /** Regalo de consuelo (T-066) por perder la pelea final; 0 si se gano, se perdio antes o ya no quedan. Va entero en `total`. */
+  readonly giftSeeds: number;
   /** Lo que se cobra: lo que pasa al progreso permanente. */
   readonly total: number;
 }
@@ -142,16 +147,37 @@ export function creditRound(state: MatchState, random: () => number = Math.rando
 }
 
 /**
- * Lo que se cobra al acabar la partida. Ganada: las rondas, el jefe, el premio especial del jefe si lo tiene (T-052) y lo
- * de los corazones, que suben todo lo anterior. Perdida: solo `SEEDS.defeatPercent` de las rondas (C-04). Siempre en
- * enteros, hacia abajo.
+ * ¿Es la pelea final (T-066, CM-01)? La ronda en curso ya saco al grupo del jefe del brote: Michelangelo ya desperto.
+ * Sigue siendolo aunque el jefe haya cruzado el jardin.
  */
-export function seedPayout(state: MatchState, random: () => number = Math.random): SeedPayout {
+export function inFinalFight(state: Pick<MatchState, 'outbreak' | 'round'>): boolean {
+  const { round } = state;
+  if (round.phase !== 'attack') return false;
+  const { boss, rounds } = outbreakScript(state.outbreak);
+  const bossGroup = rounds[round.index]?.groups.findIndex((group) => group.kind === boss) ?? -1;
+  return bossGroup >= 0 && round.released > bossGroup;
+}
+
+/**
+ * Regalo de consuelo (T-066) al perder la pelea final del brote cuando ya se recibieron `given` de los suyos: el siguiente de
+ * `defeatGifts`, o 0 si el brote no tiene o ya se dieron todos.
+ */
+export function defeatGift(outbreak: OutbreakId, given: number): number {
+  return outbreakScript(outbreak).defeatGifts?.[Math.max(0, given)] ?? 0;
+}
+
+/**
+ * Lo que se cobra al acabar la partida. Ganada: las rondas, el jefe, el premio especial del jefe si lo tiene (T-052) y lo
+ * de los corazones, que suben todo lo anterior. Perdida: solo `SEEDS.defeatPercent` de las rondas (C-04) y, si se perdio la
+ * pelea final, el regalo de consuelo que toca tras los `giftsGiven` ya recibidos (T-066). Siempre en enteros, hacia abajo.
+ */
+export function seedPayout(state: MatchState, random: () => number = Math.random, giftsGiven = 0): SeedPayout {
   const { replay, rounds, earned } = state.seeds;
   if (state.round.phase !== 'won') {
     const keptPercent = SEEDS.defeatPercent;
-    const total = Math.floor((earned * keptPercent) / 100);
-    return { won: false, replay, rounds, roundSeeds: earned, bossSeeds: 0, bonusPercent: 0, bonusSeeds: 0, hearts: 0, heartSeeds: 0, keptPercent, total };
+    const giftSeeds = inFinalFight(state) ? defeatGift(state.outbreak, giftsGiven) : 0;
+    const total = Math.floor((earned * keptPercent) / 100) + giftSeeds;
+    return { won: false, replay, rounds, roundSeeds: earned, bossSeeds: 0, bonusPercent: 0, bonusSeeds: 0, hearts: 0, heartSeeds: 0, keptPercent, giftSeeds, total };
   }
   const bossSeeds = rollSeeds(seedCaps(state.outbreak).boss, replay, random);
   const bonusPercent = victoryBonusPercent(state.outbreak, replay);
@@ -159,16 +185,17 @@ export function seedPayout(state: MatchState, random: () => number = Math.random
   const hearts = Math.max(0, state.lives);
   const subtotal = earned + bossSeeds + bonusSeeds;
   const heartSeeds = Math.floor((subtotal * heartBonusPercent(hearts)) / 100);
-  return { won: true, replay, rounds, roundSeeds: earned, bossSeeds, bonusPercent, bonusSeeds, hearts, heartSeeds, keptPercent: 100, total: subtotal + heartSeeds };
+  return { won: true, replay, rounds, roundSeeds: earned, bossSeeds, bonusPercent, bonusSeeds, hearts, heartSeeds, keptPercent: 100, giftSeeds: 0, total: subtotal + heartSeeds };
 }
 
 /**
- * Cierra las semillas de una partida acabada (ganada o sin vidas): apunta en ella lo que se cobra. Si aun no acabo o ya
- * estaba cobrada, devuelve el mismo estado. No modifica el estado recibido.
+ * Cierra las semillas de una partida acabada (ganada o sin vidas): apunta en ella lo que se cobra, con `giftsGiven` regalos
+ * de consuelo de su brote ya recibidos por el jugador (T-066). Si aun no acabo o ya estaba cobrada, devuelve el mismo
+ * estado. No modifica el estado recibido.
  */
-export function settleSeeds(state: MatchState, random: () => number = Math.random): MatchState {
+export function settleSeeds(state: MatchState, random: () => number = Math.random, giftsGiven = 0): MatchState {
   if (state.seeds.payout || !(state.round.phase === 'won' || isDefeated(state))) return state;
-  return { ...state, seeds: { ...state.seeds, payout: seedPayout(state, random) } };
+  return { ...state, seeds: { ...state.seeds, payout: seedPayout(state, random, giftsGiven) } };
 }
 
 /** Suma `amount` a un saldo de semillas sin pasar de `SEEDS.maxBalance`. */

@@ -3,7 +3,8 @@
  * saldo nuevo. `SeedBalance` es el saldo de semillas del Invernadero.
  *
  * Lo que el jugador se lleva de la partida en semillas (T-020), en la victoria y en la derrota: lo cobrado en grande, de
- * donde sale (las rondas, el jefe, su premio especial si lo tiene (T-052) y las vidas que quedan; al perder, la parte de las rondas que se cobra) y el saldo nuevo.
+ * donde sale (las rondas, el jefe, su premio especial si lo tiene (T-052) y las vidas que quedan; al perder, la parte de las rondas que se cobra
+ * y el regalo de consuelo si toca, T-066) y el saldo nuevo.
  *
  * `SeedBalance` es el saldo de semillas del Invernadero.
  */
@@ -32,9 +33,10 @@ export function SeedsEarned({ seeds }: { seeds: SeedSummary }) {
     if (payout.bonusSeeds > 0) lines.push({ label: t.seeds.bossBonus(percent(payout.bonusPercent)), value: payout.bonusSeeds });
     if (payout.heartSeeds > 0) lines.push({ label: t.seeds.hearts(payout.hearts, percent(heartBonusPercent(payout.hearts))), value: payout.heartSeeds });
   } else if (payout.rounds > 0) {
-    lines.push({ label: t.seeds.kept(percent(payout.keptPercent)), value: payout.total });
+    lines.push({ label: t.seeds.kept(percent(payout.keptPercent)), value: payout.total - payout.giftSeeds });
   }
-  const note = !payout.won && payout.rounds === 0 ? t.seeds.none : payout.replay ? t.seeds.replay : null;
+  if (payout.giftSeeds > 0) lines.push({ label: t.seeds.gift, value: payout.giftSeeds });
+  const note = !payout.won && payout.rounds === 0 && payout.giftSeeds === 0 ? t.seeds.none : payout.replay ? t.seeds.replay : null;
 
   return (
     <section className={`seeds-earned${payout.won ? ' is-won' : ''}`} aria-label={t.seeds.name}>

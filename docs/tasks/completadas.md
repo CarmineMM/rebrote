@@ -68,6 +68,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-063 | [Brotes] Brote 6 en preparación y tropas de Melissa | Completada (13 dic 2026, 0.19.1) | S | Ninguna | Ninguna (B6-01 a B6-06 cerradas: 8 rondas y 700 monedas, el mínimo desde el brote 6) |
 | T-064 | [Artilugios] La ballesta: el primer artilugio, con un virote que atraviesa | Completada (14 dic 2026, 0.20.0) | L | T-062, T-063 | Ninguna (BA-01 a BA-10 cerradas; el trípode, elegido el 14 dic 2026) |
 | T-065 | [Jefe] Melissa, la Mensajera: escudo, vuelos al azar y envío masivo con corneta | Completada (14 dic 2026, 0.21.0) | L | T-063, T-064 | Ninguna (ML-01 a ML-16 cerradas; el dibujo, la a) hasta que Carmine elija, y B6-05 pendiente de la simulación) |
+| T-066 | [Semillas] Regalo de consuelo al perder contra Michelangelo | Completada (14 dic 2026, 0.21.1) | S | T-056 | Ninguna (CM-01 a CM-03 cerradas) |
 
 ## Orden en que se hicieron
 

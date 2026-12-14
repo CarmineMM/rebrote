@@ -64,6 +64,11 @@ export interface OutbreakScript {
    * nada. Solo Morris, el jefe para farmear: la primera vez, del 120 al 145 %; al repetir, del 65 al 75 %.
    */
   readonly victoryBonus?: { readonly first: number; readonly replay: number };
+  /**
+   * Regalos de consuelo (T-066): semillas que se regalan al perder la pelea final, con el jefe ya fuera, una por derrota y en
+   * orden; acabada la lista, no se regala nada mas. Valen tambien en un brote ya vencido (CM-02). Solo Michelangelo.
+   */
+  readonly defeatGifts?: readonly number[];
 }
 
 /** Brote con el que empieza el juego: el primero de la lista. */
