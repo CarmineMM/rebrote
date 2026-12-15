@@ -1,44 +1,53 @@
 /**
- * Galeria de propuestas del Invernadero: `npm run dev` y abrir `/proposals/invernadero.html`. Tres maquetas con la tienda ya
- * abierta (poderes y disparadora juntos), el menu a la derecha y "Volver a la portada" abajo a la izquierda, cada una a
- * 1600 x 900, 812 x 375 y 568 x 320. Cada marco es un `iframe` de ese tamano con la maqueta sola (`?solo=lab`), asi que
- * los `@media` responden como en el juego. Se puede comprar y mejorar: el progreso vive solo en la pagina. No la ve el
- * jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
+ * Galeria del Invernadero nuevo (T-074): `npm run dev` y abrir `/proposals/invernadero.html`. El Invernadero de hoy y las
+ * tres propuestas (a) El plano, b) Pestañas, c) Tres tarjetas), cada una a 1600 x 900, 812 x 375 y 568 x 320.
+ *
+ * Cada marco es un `iframe` de ese tamano con la maqueta sola (`?solo=plan`), asi que los `@media` responden como en el
+ * juego. Arriba se elige el momento del jugador: antes o despues de vencer a Melissa (IV-02), con o sin partida a medias,
+ * y cuantas semillas y engranajes tiene. Se puede fabricar, mejorar y recoger: el progreso vive solo en la pagina. No la
+ * ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
  */
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { LANGUAGES, setLanguage, type Language } from '../i18n';
 import { useLanguage } from '../ui/useText';
+import { setupFromParams, setupToParams, type MockSetup } from './greenhouseKit';
 import { MOCKUP_IDS, Mockup, type MockupId } from './greenhouseMockups';
 import '../styles.css';
 import './greenhouseLab.css';
+import './greenhouseMockups.css';
+import './refugeMock.css';
 
 const params = new URLSearchParams(location.search);
 const solo = MOCKUP_IDS.find((id) => id === params.get('solo')) ?? null;
-const startSeeds = Number(params.get('semillas') ?? 1040) || 0;
-const startLanguage = LANGUAGES.find((l) => l === params.get('idioma')) ?? 'es';
-setLanguage(startLanguage);
+setLanguage(LANGUAGES.find((l) => l === params.get('idioma')) ?? 'es');
 
 const INFO: Record<MockupId, { name: string; about: string[] }> = {
-  lab: {
-    name: 'Laboratorio de Patty',
+  today: {
+    name: 'Hoy',
     about: [
-      'La que pediste. Sin las plantas del jardín: estamos dentro del invernadero, de día, con su armazón de hierro blanco, enredaderas que cuelgan de la viga, rayos de sol, motas de polvo y una balda con matraces que burbujean.',
-      'La tienda ya está abierta, como una vitrina de madera con su placa: arriba los tres poderes, cada uno bajo una campana de cristal y con su etiqueta de laboratorio; abajo la disparadora en su maceta, con su lámpara de cultivo, y su nivel base. Patty junto al menú, como ahora. El menú a la derecha (Siguiente brote, Ruta, Historia) y "Volver a la portada" abajo a la izquierda.',
+      'El Invernadero del juego tal cual, con sus componentes de verdad: el menú a la derecha, Patty asomando y, a la izquierda, el Laboratorio y (con Melissa vencida) el Taller de Ada en dos pestañas. Para comparar: aquí no hay sitio para el Refugio.',
     ],
   },
-  refuge: {
-    name: 'Refugio en la noche',
+  plan: {
+    name: 'a) El plano',
     about: [
-      'El invernadero convertido en refugio. Fuera es de noche y está la corrupción: lluvia de bits, colinas con circuitos que laten, relámpagos morados y, de vez en cuando, un gusano que pasa por detrás del cristal. Dentro, tablas clavadas y cinta en los cristales, sacos terreros, una alfombra, guirnaldas y una lámpara que se mece y da luz cálida.',
-      'La tienda es la despensa: los poderes guardados en tarros con tapa de corcho y etiqueta de papel de estraza; la disparadora en una lata, bajo la luz. Mismo menú y misma "Volver a la portada", en tonos de madera.',
+      'El Invernadero visto entero, como un lugar: la mesa de Patty con sus tarros y la lata del vivero, el banco de Ada con la ballesta tal como la tienes mejorada, y el rincón de los supervivientes con su semillero, su cesto y la litera. El menú, pequeño, en la esquina de arriba (la ruta, la historia y la portada, en botones pequeños).',
+      'Tocar un sitio abre su panel a pantalla completa. Antes de Melissa solo está la mesa de Patty; donde irán el Taller y el Refugio hay cajas y macetas, y al vencerla aparecen. Es la que más se siente un lugar; en el juego la pintaría la escena.',
     ],
   },
-  stall: {
-    name: 'Puesto en la azotea',
+  tabs: {
+    name: 'b) Pestañas',
     about: [
-      'Al atardecer, en una azotea de la ciudad: el puesto de Patty con el toldo a rayas del icono de la tienda. Detrás, la ciudad enciende sus ventanas una a una, pasan pájaros y en el horizonte de la derecha asoma el brillo verde y morado de la corrupción. Guirnaldas, luciérnagas y macetas en el pretil.',
-      'Los poderes asoman de cajas de fruta con su pizarra de precio; la disparadora, en su maceta sobre el mostrador. Patty asoma junto al puesto. Mismo menú y misma "Volver a la portada".',
+      'La de hoy con una pestaña más: Laboratorio, Taller y Refugio en el sitio de la izquierda, el menú a la derecha y Patty entre los dos. Es la más barata y la que menos cambia para quien ya juega.',
+      'Antes de Melissa no hay pestañas, como hoy. Las nuevas llevan "¡Nuevo!" hasta que se abren, y un remache dorado si hay algo que hacer dentro.',
+    ],
+  },
+  cards: {
+    name: 'c) Tres tarjetas',
+    about: [
+      'El menú en fila en el centro y debajo una tarjeta por sitio, con quien lo lleva (Patty, Ada, la gente del Refugio) y su resumen: lo que tienes y lo que puedes hacer ahora. Tocar una tarjeta abre el sitio a pantalla completa, con los saldos arriba y la vuelta al Invernadero.',
+      'Antes de Melissa sale una sola tarjeta, la del Laboratorio. Lo que más se lee de un vistazo; el que menos se siente un lugar.',
     ],
   },
 };
@@ -49,36 +58,54 @@ const FRAMES = [
   { w: 568, h: 320, s: 1 },
 ] as const;
 
-const SEED_OPTIONS = [
-  { label: 'Tras el brote 1 (1040)', value: 1040 },
-  { label: 'Sin semillas (0)', value: 0 },
-  { label: 'Muchas (99 999)', value: 99_999 },
+const SEED_OPTIONS = [2400, 0, 99_999] as const;
+const GEAR_OPTIONS = [
+  { label: '25 (la primera victoria)', value: 25 },
+  { label: '0', value: 0 },
+  { label: '590 (todo el Taller)', value: 590 },
 ] as const;
 
 function Gallery() {
-  const [tab, setTab] = useState<MockupId>(() => MOCKUP_IDS.find((id) => id === params.get('propuesta')) ?? 'lab');
-  const [seeds, setSeeds] = useState(startSeeds);
+  const [tab, setTab] = useState<MockupId>(() => MOCKUP_IDS.find((id) => id === params.get('propuesta')) ?? 'plan');
+  const [setup, setSetup] = useState<MockSetup>(() => setupFromParams(params));
   const [round, setRound] = useState(0);
   const language = useLanguage();
-  const src = `/proposals/invernadero.html?solo=${tab}&semillas=${seeds}&idioma=${language}`;
+  const change = (patch: Partial<MockSetup>) => setSetup((s) => ({ ...s, ...patch }));
+  const src = `/proposals/invernadero.html?solo=${tab}&${setupToParams(setup)}&idioma=${language}`;
   return (
     <div className="ghl">
       <header className="ghl-bar">
         <h1>
-          Invernadero <span>propuestas</span>
+          Invernadero nuevo <span>T-074</span>
         </h1>
         <nav className="ghl-tabs">
-          {MOCKUP_IDS.map((id, i) => (
+          {MOCKUP_IDS.map((id) => (
             <button key={id} type="button" className={tab === id ? 'is-on' : ''} onClick={() => setTab(id)}>
-              {i + 1}. {INFO[id].name}
+              {INFO[id].name}
             </button>
           ))}
         </nav>
         <div className="ghl-tools">
-          <select value={seeds} onChange={(e) => setSeeds(Number(e.target.value))} aria-label="Semillas">
-            {SEED_OPTIONS.map((o) => (
+          <button type="button" className={setup.melissa ? '' : 'is-on'} onClick={() => change({ melissa: false })}>
+            Antes de Melissa
+          </button>
+          <button type="button" className={setup.melissa ? 'is-on' : ''} onClick={() => change({ melissa: true })}>
+            Después de Melissa
+          </button>
+          <button type="button" className={setup.saved ? 'is-on' : ''} onClick={() => change({ saved: !setup.saved })}>
+            Partida a medias
+          </button>
+          <select value={setup.seeds} onChange={(e) => change({ seeds: Number(e.target.value) })} aria-label="Semillas">
+            {SEED_OPTIONS.map((value) => (
+              <option key={value} value={value}>
+                {value.toLocaleString('es')} semillas
+              </option>
+            ))}
+          </select>
+          <select value={setup.gears} onChange={(e) => change({ gears: Number(e.target.value) })} aria-label="Engranajes" disabled={!setup.melissa}>
+            {GEAR_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
-                {o.label}
+                {o.label} engranajes
               </option>
             ))}
           </select>
@@ -94,9 +121,7 @@ function Gallery() {
       </header>
       <main className="ghl-main">
         <section className="ghl-about">
-          <h2>
-            {MOCKUP_IDS.indexOf(tab) + 1}. {INFO[tab].name}
-          </h2>
+          <h2>{INFO[tab].name}</h2>
           {INFO[tab].about.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -125,7 +150,7 @@ function Gallery() {
 const root = createRoot(document.getElementById('root')!);
 if (solo) {
   document.documentElement.classList.add('ghl-solo');
-  root.render(<Mockup id={solo} seeds={startSeeds} />);
+  root.render(<Mockup id={solo} setup={setupFromParams(params)} />);
 } else {
   root.render(<Gallery />);
 }

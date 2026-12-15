@@ -5,7 +5,7 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
-| T-074 | [Invernadero] El Invernadero nuevo: sitio para el Taller y el Refugio | Pendiente | L | T-073 | IV-01 a IV-03 (se elige entre tres maquetas) |
+| T-074 | [Invernadero] El Invernadero nuevo: sitio para el Taller y el Refugio | En curso | L | T-073 | IV-03 (Carmine elige entre las tres maquetas de `/proposals/invernadero.html`); IV-01 e IV-02 cerradas |
 | T-075 | [Refugio] Ada confía: llegan los supervivientes, el sitio y el semillero | Pendiente | L | T-073, T-074 | SV-01 a SV-04 (con recomendación) |
 | T-076 | [Refugio] Encontrar supervivientes, los exploradores y mandar a alguien a otro refugio | Pendiente | L | T-075 | EX-01 a EX-03 y MR-01 a MR-04 (con recomendación); RF-12 cerrada |
 | T-077 | [Refugio] El banco del taller y los recaderos | Pendiente | M | T-076 | RC-01 a RC-04 (con recomendación). Sus oficios piden los brotes 7 y 8 |

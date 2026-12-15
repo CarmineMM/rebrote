@@ -62,10 +62,13 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `graftLabArt.ts`: Piezas comunes de la galeria de los injertos (T-071, `/proposals/injertos.html`): las filas que se comparan y sus texturas.
 - `graftLabBoard.ts`: Vistas de tablero de la galeria de los injertos (T-071, `/proposals/injertos.html`): minas y muros, el tablero y la familia.
 - `graftLabShowcase.ts`: Vitrina y prueba de silueta de la galeria de los injertos (T-071, `/proposals/injertos.html`).
-- `greenhouseBackdrops.tsx`: Decorados de las propuestas del Invernadero (`/proposals/invernadero.html`).
-- `greenhouseLab.css`: Galeria de propuestas del Invernadero: solo en desarrollo.
-- `greenhouseLab.tsx`: Galeria de propuestas del Invernadero: `npm run dev` y abrir `/proposals/invernadero.html`.
-- `greenhouseMockups.tsx`: Maquetas de la galeria del Invernadero (`Mockup`, T-036): tres pantallas con la tienda abierta y el menu a la derecha, con las reglas de verdad de `core/shop.ts` y `core/baseLevel.ts`.
+- `greenhouseKit.tsx`: Piezas comunes de las maquetas del Invernadero nuevo (T-074): el progreso de prueba, las acciones con las reglas de verdad, las fotos de la disparadora y de la ballesta, el refugio de fondo y el menu.
+- `greenhouseLab.css`: Galeria del Invernadero nuevo (T-074): la pagina con sus marcos y lo comun a las maquetas (fondo, rotulos, "¡Nuevo!", el sitio abierto a pantalla completa y el menu compacto).
+- `greenhouseLab.tsx`: Galeria del Invernadero nuevo (T-074): `npm run dev` y abrir `/proposals/invernadero.html`.
+- `greenhouseMockups.css`: Las tres propuestas del Invernadero nuevo (T-074): b) Pestanas, c) Tres tarjetas y a) El plano.
+- `greenhouseMockups.tsx`: Maquetas del Invernadero nuevo (T-074, `Mockup`): el de hoy, con sus componentes de verdad, y las propuestas b) Pestañas y c) Tres tarjetas; la a), El plano, esta en `greenhousePlan.tsx`.
+- `greenhousePlan.tsx`: Propuesta a) del Invernadero nuevo (T-074, `PlanMockup`): el plano, el Invernadero visto entero como un lugar, con tres sitios que se tocan (la mesa de Patty, el banco de Ada y el rincon de los supervivientes) y el menu en una esquina.
+- `greenhouseSites.tsx`: Los tres sitios del Invernadero nuevo en las maquetas (T-074): el Laboratorio de Patty, el Taller de Ada y el Refugio, con su panel, su nombre, su resumen en una linea y si hay algo que hacer dentro.
 - `iconLab.css`: Galeria de propuestas del icono (T-028): solo en desarrollo.
 - `iconLab.tsx`: Galeria de propuestas del icono (T-028): `npm run dev` y abrir `/proposals/iconos.html`.
 - `levelFlair.ts`: Propuestas de adorno para los niveles con premio de la disparadora (5, 10, 15 y 20): algo mas vistoso que la medallita, sin tocar el dibujo de la planta.
@@ -73,6 +76,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `logoLab.css`: Propuestas del logo: solo en desarrollo.
 - `logoLab.tsx`: Propuestas del logo: `npm run dev` y abrir `/proposals/logo.html`.
 - `musicLab.tsx`: Pagina de prueba de la musica (T-015, U-02): `npm run dev` y abrir `/tests/musica.html`.
+- `refugeMock.css`: El Refugio de mentira de las maquetas del Invernadero nuevo (T-074): lona verde oliva con remiendos y costuras, la gente en sus camas y los cuatro oficios, cada uno en su remiendo de lona clara.
+- `refugeMock.tsx`: El Refugio de mentira de las maquetas del Invernadero nuevo (T-074): 5 supervivientes, sitio para 8, dos oficios abiertos (el semillero, con su cesto por recoger, y los exploradores) y dos cerrados, con los numeros de la spec.
 - `sceneryLab.tsx`: Galeria de los escenarios (T-054, fase 1): `npm run dev` y abrir `/proposals/escenario.html`.
 - `sceneryLabScene.ts`: Escena de la galeria de los escenarios (T-054, fase 1): solo con `npm run dev`, en `/proposals/escenario.html`.
 - `shooterLab.css`: Galeria de propuestas de la disparadora (T-016): solo en desarrollo.

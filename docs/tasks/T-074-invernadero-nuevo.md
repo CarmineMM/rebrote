@@ -1,6 +1,6 @@
 # [Invernadero] El Invernadero nuevo: sitio para el Taller y el Refugio
 
-- **Estado:** Pendiente
+- **Estado:** En curso (fase 1 hecha; falta IV-03 para la fase 2)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-073 (el Taller de Ada ya existe como pestaña)
@@ -11,13 +11,13 @@
 
 Carmine quiere que, al vencer a Melissa, se abra un Invernadero nuevo: con las mejoras de la ballesta (T-073) y con los supervivientes (T-075). El de hoy se pensó para una sola cosa, el Laboratorio de Patty, y con el Taller de Ada y el Refugio no cabe todo. Como con el Invernadero anterior (T-036), primero se decide viendo maquetas y luego se aplica la elegida.
 
-Hoy (comprobado el 15 dic 2026, en 0.21.7):
+Hoy (comprobado el 16 dic 2026, en 0.22.0, ya con T-073):
 
 - El Invernadero es `src/ui/Greenhouse.tsx`: el menú (Reanudar, Siguiente brote, Ruta de brotes, Historia) y, siempre abierto a la izquierda, el Laboratorio de Patty (`src/ui/PattyLab.tsx`, T-036) con los inventos y el vivero. Patty sale dentro (`GreenhousePatty.tsx`) y el saldo de semillas, arriba (`SeedBalance`). Antes de un brote se eligen los inventos que se llevan.
 - De fondo, la escena pinta el refugio de noche (`src/game/scenes/TitleScene.ts`, T-036).
 - Sus estilos están en `src/styles/greenhouse.css`.
-- La galería de maquetas ya existe: `/proposals/invernadero.html` (`src/dev/greenhouseLab.tsx` y `greenhouseMockups.tsx`). Enseña cada maqueta a 1600 × 900, 812 × 375 y 568 × 320, dentro de un marco de ese tamaño, y usa las reglas de verdad: se puede fabricar y mejorar, con un progreso que vive solo en la página.
-- Tras T-073, el Taller de Ada es una pestaña junto al Laboratorio.
+- La galería de maquetas ya existe: `/proposals/invernadero.html` (`src/dev/greenhouseLab.tsx`, `greenhouseMockups.tsx` y los decorados en SVG de `greenhouseBackdrops.tsx`). Enseña cada maqueta a 1600 × 900, 812 × 375 y 568 × 320, dentro de un marco de ese tamaño, y usa las reglas de verdad: se puede fabricar y mejorar, con un progreso que vive solo en la página. Sus tres maquetas son las de T-036 (Laboratorio de día, Refugio en la noche y Puesto en la azotea), ya elegidas y anteriores al Laboratorio de hoy.
+- Tras T-073, el Taller de Ada (`src/ui/AdaWorkshop.tsx`) es una pestaña encima de la del Laboratorio, en el mismo sitio de la izquierda (`LabDesk`, en `Greenhouse.tsx`), y solo sale con Melissa vencida (`isWorkshopOpen`, `src/game/core/gears.ts`). El saldo de engranajes (`GearBalance`) va junto al de semillas arriba del menú. Lo que se hace en los dos sitios llega por `LabActions` (`src/ui/useLabActions.ts`).
 
 ## 2. Objetivos
 
@@ -36,22 +36,30 @@ Hoy (comprobado el 15 dic 2026, en 0.21.7):
 
 ## 4. Decisiones pendientes
 
+IV-01 e IV-02, cerradas por Carmine el 16 dic 2026 con la recomendación. También decidió que las tres maquetas de T-036 salen de la galería: se queda el Invernadero de hoy y las tres nuevas.
+
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| IV-01 | ¿Qué tres maquetas? | a) **El plano:** el Invernadero como un lugar que se ve entero, con tres sitios que se tocan (la mesa de Patty, el banco de Ada y la zona de los supervivientes) y el menú en una esquina; al tocar un sitio se abre su panel. b) **Pestañas:** como hoy, con el panel de la izquierda en tres pestañas (Laboratorio, Taller y Refugio) y el menú a la derecha. c) **Tres tarjetas:** el menú en el centro y debajo tres tarjetas con el resumen de cada sitio (saldo, lo que hay por recoger, lo que se puede mejorar), que se abren a pantalla completa | Las tres. b) es la más barata; a) es la que más se siente un lugar, y la más difícil de encajar a 568 × 320 | Carmine |
-| IV-02 | ¿Quién ve el Invernadero nuevo? | a) Todos, con una sola pantalla: antes de vencer a Melissa solo enseña lo que está abierto (el Laboratorio) y al vencerla aparecen el Taller y el Refugio; b) dos pantallas distintas, la de hoy antes de Melissa y la nueva después | a): una sola pantalla que mantener, y el cambio se sigue notando porque aparecen dos sitios nuevos con su aviso | Carmine |
+| IV-01 | ¿Qué tres maquetas? | **Cerrada (16 dic 2026): las tres.** a) **El plano:** el Invernadero como un lugar que se ve entero, con tres sitios que se tocan (la mesa de Patty, el banco de Ada y la zona de los supervivientes) y el menú en una esquina; al tocar un sitio se abre su panel. b) **Pestañas:** como hoy, con el panel de la izquierda en tres pestañas (Laboratorio, Taller y Refugio) y el menú a la derecha. c) **Tres tarjetas:** el menú en el centro y debajo tres tarjetas con el resumen de cada sitio (saldo, lo que hay por recoger, lo que se puede mejorar), que se abren a pantalla completa | Las tres. b) es la más barata; a) es la que más se siente un lugar, y la más difícil de encajar a 568 × 320 | **Carmine (16 dic 2026)** |
+| IV-02 | ¿Quién ve el Invernadero nuevo? | **Cerrada (16 dic 2026): a).** a) Todos, con una sola pantalla: antes de vencer a Melissa solo enseña lo que está abierto (el Laboratorio) y al vencerla aparecen el Taller y el Refugio; b) dos pantallas distintas, la de hoy antes de Melissa y la nueva después | a): una sola pantalla que mantener, y el cambio se sigue notando porque aparecen dos sitios nuevos con su aviso | **Carmine (16 dic 2026)** |
 | IV-03 | ¿Cuál pasa a la fase 2? | La que elija Carmine al verlas | La fase 2 no empieza sin esta respuesta | Carmine |
 
 ## 5. Criterios de aceptación
 
 ### Fase 1: maquetas
 
-- [ ] `/proposals/invernadero.html` enseña las tres maquetas nuevas (IV-01) junto al Invernadero de hoy, cada una a 1600 × 900, 812 × 375 y 568 × 320.
-- [ ] En cada maqueta se puede fabricar y mejorar en el Laboratorio y en el Taller con las reglas de verdad, y el Refugio enseña un ejemplo: 5 supervivientes, sitio para 8, dos oficios abiertos, uno con algo por recoger y dos cerrados.
-- [ ] Los tres saldos (semillas y engranajes; las monedas no salen aquí) se ven siempre, cada uno con su icono.
-- [ ] Cada maqueta se puede ver "antes de Melissa" y "después de Melissa" (IV-02).
-- [ ] El juego sigue usando el Invernadero de hoy.
+- [x] `/proposals/invernadero.html` enseña las tres maquetas nuevas (IV-01) junto al Invernadero de hoy, cada una a 1600 × 900, 812 × 375 y 568 × 320.
+- [x] En cada maqueta se puede fabricar y mejorar en el Laboratorio y en el Taller con las reglas de verdad, y el Refugio enseña un ejemplo: 5 supervivientes, sitio para 8, dos oficios abiertos, uno con algo por recoger y dos cerrados.
+- [x] Los tres saldos (semillas y engranajes; las monedas no salen aquí) se ven siempre, cada uno con su icono.
+- [x] Cada maqueta se puede ver "antes de Melissa" y "después de Melissa" (IV-02).
+- [x] El juego sigue usando el Invernadero de hoy.
 - [ ] La fase 2 no empieza hasta que IV-03 esté respondida.
+
+Fase 1 hecha el 16 dic 2026, a la espera de IV-03. Cómo quedaron las maquetas:
+- Usan los componentes del juego (`PattyLab`, `AdaWorkshop` y, en "Hoy", `Greenhouse`) con las reglas de verdad sobre un progreso de la página. Las fotos de la disparadora y de la ballesta, y el refugio de fondo, se pintan con los mismos pintores de Canvas 2D del juego, sin Phaser (`src/dev/greenhouseKit.tsx`).
+- El Refugio de ejemplo (`src/dev/refugeMock.tsx`) usa los números de la spec: ampliar el sitio de 8 a 11 cuesta 3000 semillas y un puesto más, 10 engranajes; "Recoger" pasa el cesto (84) al saldo.
+- Los sitios recién abiertos llevan "¡Nuevo!" hasta que se entra en ellos: es una forma de señalarlos (fase 2, el aviso de que el Invernadero crece).
+- En El plano, el menú va arriba a la derecha y la vuelta a la portada pasa a un botón pequeño del menú: abajo está el Invernadero. En el móvil no hay título, como hoy.
 
 ### Fase 2: la elegida
 

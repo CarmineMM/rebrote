@@ -1,0 +1,168 @@
+/* Las tres propuestas del Invernadero nuevo (T-074): b) Pestanas, c) Tres tarjetas y a) El plano. Lo comun esta en
+   `greenhouseLab.css`; el Refugio de mentira, en `refugeMock.css`. */
+
+/* ---------- b) Pestanas: la tercera, la del Refugio, de lona verde oliva ---------- */
+.lab-tab.is-refuge { border-color: #2a3318; background: linear-gradient(180deg, #7a8c4e, #55663a); color: rgba(241, 236, 214, 0.78); }
+.lab-tab .ghk-fresh { top: -14px; right: -10px; }
+@media (max-height: 560px) {
+  .lab-tab .ghk-fresh { top: -9px; right: -12px; padding: 0 5px; font-size: 0.54rem; border-width: 1.5px; }
+}
+
+/* ---------- c) Tres tarjetas: el menu en fila en el centro y una tarjeta por sitio debajo ---------- */
+.ghc-wallet { position: absolute; top: max(28px, 5vh, env(safe-area-inset-top)); right: var(--panel-right); pointer-events: auto; animation: pop-in 0.4s 0.2s both; }
+.ghc-wallet .greenhouse-wallet { flex-wrap: nowrap; margin: 0; }
+.ghc-menu {
+  position: absolute; left: 50%; top: 37%; translate: -50% -50%; width: min(980px, calc(100vw - 32px)); pointer-events: auto;
+  animation: pop-in 0.45s 0.15s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.ghk-row.title-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.ghk-row > .btn { width: auto; flex: 0 1 auto; min-width: 200px; }
+.ghc-menu .btn:not(.btn-primary) { border-color: #b07d4b; background: linear-gradient(180deg, #7a5232, #573620); box-shadow: 0 4px 0 #2a190d; }
+.ghc-cards {
+  position: absolute; left: max(24px, 3vw); right: max(24px, 3vw); bottom: max(86px, 11vh); margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 360px)); justify-content: center; gap: 24px; pointer-events: auto;
+}
+.ghc-cards.is-1 { grid-template-columns: minmax(0, 400px); }
+.ghc-cards > li { min-width: 0; animation: pop-in 0.45s calc(0.3s + var(--i, 0) * 0.09s) cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.ghc-card {
+  position: relative; display: grid; grid-template-rows: auto 1fr; width: 100%; height: 100%; padding: 0; overflow: visible;
+  border: 5px solid #2b1a0e; border-radius: 16px; font: inherit; color: #f3e6cf; text-align: left; cursor: pointer;
+  background: repeating-linear-gradient(180deg, #5c3b22 0 40px, #4a2f1a 40px 43px); box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.ghc-card.is-workshop { border-color: #18263c; color: #e6eefa; background: linear-gradient(180deg, #3f5f8c, #2c4566); }
+.ghc-card.is-refuge { border-color: #2a3318; color: #f1ecd6; background: linear-gradient(180deg, #66773f, #4e5d31); }
+.ghc-card:hover, .ghc-card:focus-visible { transform: translateY(-5px); box-shadow: 0 22px 40px rgba(0, 0, 0, 0.6), 0 0 0 3px #ffd23f; outline: none; }
+.ghc-art {
+  position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 12px; height: 160px; overflow: hidden;
+  border-radius: 11px 11px 0 0; background: radial-gradient(ellipse at 50% 100%, rgba(255, 200, 110, 0.4), transparent 70%), rgba(0, 0, 0, 0.25);
+}
+.ghc-card.is-workshop .ghc-art { background: radial-gradient(ellipse at 50% 100%, rgba(184, 210, 242, 0.35), transparent 70%), rgba(0, 0, 0, 0.2); }
+.ghc-art .ghk-bust { height: 150px; margin-bottom: -6px; }
+.ghc-jars { display: flex; align-items: flex-end; gap: 6px; padding-bottom: 14px; }
+.ghc-jar {
+  display: grid; place-items: center; width: 46px; height: 58px; border-radius: 30% 30% 18% 18% / 16% 16% 12% 12%;
+  border: 2px solid rgba(220, 240, 255, 0.55); background: rgba(180, 220, 240, 0.14); box-shadow: inset 0 -8px 14px rgba(0, 0, 0, 0.25);
+}
+.ghc-jar .power-icon { width: 32px; height: 32px; }
+.ghc-crossbow { width: auto; height: 136px; margin-bottom: 4px; }
+.ghc-art.is-refuge { gap: 4px; padding-bottom: 12px; background: radial-gradient(ellipse at 50% 100%, rgba(241, 236, 214, 0.3), transparent 70%), rgba(0, 0, 0, 0.2); }
+.ghc-art.is-refuge .rfg-person { width: 44px; height: 59px; }
+.ghc-card-text { display: grid; align-content: start; gap: 3px; padding: 10px 40px 14px 16px; }
+.ghc-card-name { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 900; line-height: 1.15; }
+.ghc-card-line { font-size: 0.86rem; font-weight: 700; opacity: 0.85; }
+.ghc-card-todo { font-size: 0.84rem; font-weight: 900; color: #ffd23f; }
+.ghc-card-go { position: absolute; right: 14px; bottom: 12px; font-size: 1.8rem; font-weight: 900; line-height: 1; opacity: 0.6; }
+.ghc-card .ghk-fresh { top: -14px; right: -12px; font-size: 0.8rem; }
+
+@media (max-height: 760px) {
+  .ghc-art { height: 120px; }
+  .ghc-art .ghk-bust { height: 116px; }
+  .ghc-crossbow { height: 104px; }
+  .ghc-jar { width: 38px; height: 48px; }
+  .ghc-jar .power-icon { width: 26px; height: 26px; }
+  .ghc-art.is-refuge .rfg-person { width: 34px; height: 46px; }
+  .ghc-menu { top: 34%; }
+}
+@media (max-width: 860px), (max-height: 560px) {
+  .ghc-wallet { top: max(10px, env(safe-area-inset-top)); }
+  .ghc-wallet .seed-balance, .ghc-wallet .gear-balance { padding: 1px 10px; }
+  .ghc-menu { top: max(26%, 74px); }
+  .ghk-row.title-actions { gap: 8px; }
+  .ghk-row > .btn { min-width: 0; flex: 1 1 0; max-width: 220px; padding: 6px 10px; font-size: 0.86rem; }
+  .ghk-row .btn-detail { font-size: 0.66rem; }
+  .ghc-cards { left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: calc(max(10px, env(safe-area-inset-bottom)) + 46px); gap: 10px; }
+  .ghc-card { border-width: 3px; border-radius: 12px; }
+  .ghc-art { height: 66px; gap: 6px; border-radius: 9px 9px 0 0; }
+  .ghc-art .ghk-bust { height: 64px; margin-bottom: -3px; }
+  .ghc-crossbow { height: 58px; margin-bottom: 2px; }
+  .ghc-jars { gap: 3px; padding-bottom: 6px; }
+  .ghc-jar { width: 22px; height: 28px; border-width: 1.5px; }
+  .ghc-jar .power-icon { width: 16px; height: 16px; }
+  .ghc-art.is-refuge { padding-bottom: 6px; gap: 1px; }
+  .ghc-art.is-refuge .rfg-person { width: 20px; height: 27px; }
+  .ghc-card-text { gap: 1px; padding: 5px 24px 7px 9px; }
+  .ghc-card-name { gap: 6px; font-size: 0.84rem; }
+  .ghc-card-line { font-size: 0.66rem; line-height: 1.2; }
+  .ghc-card-todo { font-size: 0.66rem; line-height: 1.2; }
+  .ghc-card-go { right: 8px; bottom: 6px; font-size: 1.2rem; }
+  .ghc-card .ghk-fresh { top: -10px; right: -8px; font-size: 0.62rem; padding: 1px 6px; }
+}
+@media (max-height: 420px) {
+  .ghk-row .btn-detail { display: none; }
+  .ghc-menu { top: max(44px, env(safe-area-inset-top)); translate: -50% 0; }
+  .ghk-row.title-actions { gap: 6px; }
+  .ghk-row > .btn { flex: 0 1 auto; padding: 5px 10px; font-size: 0.78rem; white-space: nowrap; border-radius: 11px; }
+  .ghk-row .btn-line { gap: 6px; }
+  .ghc-cards { top: 98px; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 40px); }
+  .ghc-card-text { padding-right: 9px; }
+  .ghc-card-line, .ghc-card-todo { font-size: 0.62rem; }
+  .ghc-card-go { display: none; }
+  /* Las tarjetas llenan el alto que queda: el dibujo crece con ellas. */
+  .ghc-card { display: flex; flex-direction: column; }
+  .ghc-art { flex: 1 1 0; height: auto; min-height: 60px; }
+  .ghc-art .ghk-bust { height: 96%; }
+  .ghc-card.is-lab .ghk-bust { height: 84%; }
+  .ghc-crossbow { height: 80%; }
+  .ghc-jar { width: 26px; height: 33px; }
+  .ghc-jar .power-icon { width: 19px; height: 19px; }
+  .ghc-art.is-refuge .rfg-person { width: 26px; height: 35px; }
+}
+
+/* ---------- a) El plano: los sitios dibujados sobre el refugio, que se tocan ---------- */
+.ghp-scene { position: absolute; inset: 0; z-index: 1; }
+.ghp-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ghp-bust { position: absolute; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45)); }
+/* Lo que aparece al vencer a Melissa crece desde el suelo. */
+.ghp-new { transform-box: fill-box; transform-origin: 50% 100%; animation: ghp-grow 0.6s 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.ghp-new.is-late { animation-delay: 0.55s; }
+@keyframes ghp-grow { from { opacity: 0; transform: translateY(18px) scale(0.85); } }
+.ghp-jar-glow { opacity: 0.32; animation: ghp-glow 2.8s calc(var(--i, 0) * -0.9s) ease-in-out infinite; }
+@keyframes ghp-glow { 50% { opacity: 0.6; } }
+.ghp-person { transform-box: fill-box; transform-origin: 50% 100%; animation: ghp-breathe 3.2s calc(var(--i, 0) * -0.7s) ease-in-out infinite; }
+.ghp-person.is-working { animation: ghp-work 1.5s calc(var(--i, 0) * -0.5s) ease-in-out infinite; }
+@keyframes ghp-breathe { 50% { transform: scaleY(1.03); } }
+@keyframes ghp-work { 50% { transform: rotate(4deg) translateY(1px); } }
+.ghp-sprout { transform-box: fill-box; transform-origin: 50% 100%; animation: ghp-sway 2.6s calc(var(--i, 0) * -0.4s) ease-in-out infinite; }
+@keyframes ghp-sway { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+
+/* El boton de cada sitio: toda su caja. Con el puntero o el foco se ilumina y el rotulo da un saltito. */
+.ghp-spot {
+  position: absolute; display: flex; align-items: flex-start; justify-content: center; padding: 0; border: 0; background: none;
+  border-radius: calc(var(--u, 1px) * 28); font: inherit; cursor: pointer; pointer-events: auto;
+}
+.ghp-spot::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 70%, rgba(255, 214, 130, 0), transparent 70%); transition: background 0.2s, box-shadow 0.2s;
+}
+.ghp-spot:hover::after, .ghp-spot:focus-visible::after {
+  background: radial-gradient(ellipse at 50% 68%, rgba(255, 214, 130, 0.22), transparent 72%); box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.8);
+}
+.ghp-spot:focus-visible { outline: none; }
+.ghp-spot .ghk-sign { z-index: 1; translate: 0 -40%; transition: scale 0.15s; }
+.ghp-spot:hover .ghk-sign, .ghp-spot:focus-visible .ghk-sign { scale: 1.08; }
+.ghp-spot .ghk-fresh { top: -1.7em; right: -1.6em; padding: 1px 6px; font-size: max(9px, calc(var(--u, 1px) * 15)); letter-spacing: 0; }
+
+/* El menu, pequeno y en la esquina de arriba: lo de abajo es del Invernadero. */
+.ghm-plan .title-panel.ghp-menu { top: max(20px, 3vh, env(safe-area-inset-top)); translate: none; width: min(310px, 30vw); padding: 14px; }
+.ghp-menu .greenhouse-wallet { margin-bottom: 10px; }
+.ghp-menu .title-actions { gap: 8px; }
+/* En el movil, cada boton en una linea y los rotulos colgados algo mas abajo, para que el menu no los tape. */
+@media (max-width: 860px), (max-height: 560px) {
+  .ghm-plan .title-panel.ghp-menu { top: max(8px, env(safe-area-inset-top)); width: min(250px, 36vw); padding: 10px; }
+  .ghp-menu .greenhouse-wallet { margin-bottom: 6px; }
+  .ghp-menu .title-actions { gap: 6px; }
+  .ghp-menu .btn-detail { display: none; }
+  .ghm-plan .ghp-menu .btn { padding: 6px 10px; font-size: 0.84rem; }
+  .ghm-plan .ghp-menu .ghk-mini-row .btn { padding: 5px 6px; font-size: 0.76rem; white-space: nowrap; }
+  .ghp-spot .ghk-sign { translate: 0 10%; }
+}
+@media (max-height: 420px) {
+  .ghm-plan .title-panel.ghp-menu { width: min(220px, 38vw); padding: 6px 8px; border-radius: 14px; }
+  .ghp-menu .greenhouse-wallet { gap: 4px; margin-bottom: 4px; }
+  .ghp-menu .seed-balance, .ghp-menu .gear-balance { padding: 0 8px; }
+  .ghp-menu .seed-balance strong, .ghp-menu .gear-balance strong { font-size: 0.95rem; }
+  .ghp-menu .title-actions { gap: 4px; }
+  .ghm-plan .ghp-menu .btn { padding: 4px 8px; font-size: 0.8rem; }
+  .ghm-plan .ghp-menu .ghk-mini-row .btn { padding: 3px 6px; font-size: 0.74rem; }
+}
