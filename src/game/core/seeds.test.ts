@@ -328,21 +328,22 @@ describe('semillas: el premio especial de Morris, el jefe para farmear (T-052, P
   });
 });
 
-describe('semillas: el regalo de consuelo de Michelangelo (T-066, CM-01 a CM-03)', () => {
-  const MICHELANGELO: OutbreakId = 'michelangelo';
-  const lastRound = roundCount(MICHELANGELO) - 1;
-  const bossGroup = roundScript(MICHELANGELO, lastRound).groups.findIndex((group) => group.kind === 'michelangelo');
+// T-066 (Michelangelo) y T-072 (Melissa, 15 dic 2026): los dos jefes dificiles regalan lo mismo.
+describe.each<OutbreakId>(['michelangelo', 'melissa'])('semillas: el regalo de consuelo de %s (T-066, CM-01 a CM-03; T-072)', (OUTBREAK) => {
+  const lastRound = roundCount(OUTBREAK) - 1;
+  const { boss } = OUTBREAKS.find((script) => script.id === OUTBREAK) as (typeof OUTBREAKS)[number];
+  const bossGroup = roundScript(OUTBREAK, lastRound).groups.findIndex((group) => group.kind === boss);
 
-  /** Una partida del brote 5 perdida en la ronda `index`, con `released` grupos ya fuera y 200 semillas de las rondas. */
+  /** Una partida del brote perdida en la ronda `index`, con `released` grupos ya fuera y 200 semillas de las rondas. */
   function lost(index: number, released: number, replay = false): MatchState {
-    const match = createMatch(undefined, index, MICHELANGELO, replay);
+    const match = createMatch(undefined, index, OUTBREAK, replay);
     return { ...match, lives: 0, round: { ...match.round, phase: 'attack', released }, seeds: { ...match.seeds, rounds: index, earned: 200 } };
   }
   const kept = Math.floor((200 * SEEDS.defeatPercent) / 100);
 
   it('tiene los suyos: 500 la primera vez y 800 la segunda, haya vencido o no', () => {
-    expect(OUTBREAKS.find((outbreak) => outbreak.id === MICHELANGELO)?.defeatGifts).toEqual([500, 800]);
-    for (const replay of [false, true]) expect([0, 1, 2, 3].map((given) => defeatGift(MICHELANGELO, given, replay))).toEqual([500, 800, 0, 0]);
+    expect(OUTBREAKS.find((outbreak) => outbreak.id === OUTBREAK)?.defeatGifts).toEqual([500, 800]);
+    for (const replay of [false, true]) expect([0, 1, 2, 3].map((given) => defeatGift(OUTBREAK, given, replay))).toEqual([500, 800, 0, 0]);
   });
 
   it('la pelea final empieza cuando sale su grupo, el que lo despierta (CM-01)', () => {
@@ -370,7 +371,7 @@ describe('semillas: el regalo de consuelo de Michelangelo (T-066, CM-01 a CM-03)
   });
 
   it('ganar no regala nada, y una partida ya cobrada no regala otra vez', () => {
-    expect(play(HIGH, { outbreak: MICHELANGELO }).seeds.payout?.giftSeeds).toBe(0);
+    expect(play(HIGH, { outbreak: OUTBREAK }).seeds.payout?.giftSeeds).toBe(0);
     const paid = settleSeeds(lost(lastRound, bossGroup + 1), HIGH, 0);
     expect(settleSeeds(paid, HIGH, 1)).toBe(paid);
   });
@@ -390,7 +391,7 @@ describe('semillas: el regalo de consuelo de los demas jefes (T-068)', () => {
 
   it('300 semillas, la primera vez', () => {
     expect(SEEDS.firstDefeatGift).toBe(300);
-    expect(withGift).toEqual(['elkCloner', 'brain', 'morris', 'melissa']);
+    expect(withGift).toEqual(['elkCloner', 'brain', 'morris']);
     for (const outbreak of withGift) {
       expect(inFinalFight(lostToBoss(outbreak))).toBe(true);
       expect(settleSeeds(lostToBoss(outbreak), HIGH, 0).seeds.payout).toMatchObject({ giftSeeds: 300, total: kept + 300 });
@@ -411,7 +412,8 @@ describe('semillas: el regalo de consuelo de los demas jefes (T-068)', () => {
     expect(settleSeeds(lostToBoss(FIRST_OUTBREAK), HIGH, 0).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
   });
 
-  it('Michelangelo sigue con su regla: sin los 300 de los demas', () => {
+  it('Michelangelo y Melissa (T-072) siguen con su regla: sin los 300 de los demas', () => {
     expect(settleSeeds(lostToBoss('michelangelo'), HIGH, 0).seeds.payout?.giftSeeds).toBe(500);
+    expect(settleSeeds(lostToBoss('melissa'), HIGH, 0).seeds.payout?.giftSeeds).toBe(500);
   });
 });

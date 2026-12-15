@@ -112,5 +112,7 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     presenter: 'ada',
     // Sus tropas son la familia del correo (B6-01): los Copycat, el Minstrel y el Skipper, con el color de Melissa.
     recruits: true,
+    // T-072 (15 dic 2026): tambien dificil, con la regla de Michelangelo: 500 semillas la primera derrota y 800 la segunda.
+    defeatGifts: [500, 800],
   },
 ];

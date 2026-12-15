@@ -11,7 +11,7 @@
  * - Al ganar, cuantos mas corazones quedan, mas se cobra: un porcentaje de lo ganado (C-05).
  *
  * Decidido el 14 dic 2026 (T-066, CM-01 a CM-03): perder la pelea final contra un jefe con regalos de consuelo
- * (`defeatGifts`, hoy solo Michelangelo) regala, entero y sin azar, el siguiente de la lista que el jugador aun no recibio.
+ * (`defeatGifts`: Michelangelo y, desde T-072, Melissa) regala, entero y sin azar, el siguiente de la lista que el jugador aun no recibio.
  * Desde T-068 (14 dic 2026), los demas jefes regalan `SEEDS.firstDefeatGift` la primera vez, si aun no se les vencio; el
  * brote 1 no, que aun no hay Invernadero.
  */
