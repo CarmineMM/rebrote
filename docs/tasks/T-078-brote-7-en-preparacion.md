@@ -39,8 +39,8 @@ Hoy (comprobado el 15 dic 2026, en 0.21.7):
 | B7-01 | ¿Qué tropas vuelven? | a) Los tres Copycat y el Skipper; b) también el Minstrel; c) también los Lurker | a): el brote estrena el Brick y ponerse a cubierto, que ya es bastante que aprender | Carmine |
 | B7-02 | ¿Qué tinte? | Tres propuestas en `/proposals/variantes.html` (botón "Brote 7"): A, Hierro (gris oscuro azulado); B, Óxido (marrón rojizo); C, Ceniza (gris claro) | A, Hierro. Ninguna en naranja o rojo vivo, que son del quemado | Carmine |
 | B7-03 | ¿Cuántas rondas y con cuánto se empieza? | a) 8 rondas y 700 monedas, como el brote 6; b) otro número | a) | Carmine |
-| B7-04 | Nivel de las tropas (regla 14) | Propuesta: las reclutadas, del 5 al 9 (`high`) en todas las rondas; el Brick, por debajo: nivel 4 en las rondas 1 y 2, 5 en la 3 y la 4, 6 en la 5 y la 6, 7 en la 7; la escolta del jefe, 10, y su guardia, Bricks de nivel 8 | La propuesta. El Brick tiene 1000 de vida de base y las semillas le hacen la mitad: con el nivel de las demás sería un muro | Carmine |
-| B7-05 | ¿Sube el tope de nivel de las plantas? | a) Sigue en 5 y se decide con la simulación de T-080; b) sube a 7 en este brote; c) sube a 10 | a) en esta task. Carmine ya dijo que llegará a 10 más adelante: este brote, con el Brick y la ballesta mejorada, dirá cuándo | Carmine |
+| B7-04 | Nivel de las tropas (regla 14) | **Cerrada (15 dic 2026):** las reclutadas, del 5 al 9 (`high`) en todas las rondas; el Brick, por debajo: nivel 4 en las rondas 1 y 2, 5 en la 3 y la 4, 6 en la 5 y la 6, 7 en la 7; la escolta del jefe, 10, y su guardia, Bricks de nivel 8 | Cerrada | **Carmine (15 dic 2026)** |
+| B7-05 | ¿Sube el tope de nivel de las plantas? | **Cerrada (15 dic 2026):** en el brote 7 sigue en 5. Subirá a 10 al final del brote 8, cuando Patty diga que ha mejorado las plantas (`03-ruta-de-brotes.md`, "Lo que viene") | Cerrada | **Carmine (15 dic 2026)** |
 | B7-06 | ¿Quién presenta el brote? | a) Ada; b) Patty | a): no desbloquea nada, pero la tropa nueva pide ballesta | Carmine |
 
 ## 5. Criterios de aceptación
@@ -52,7 +52,7 @@ Hoy (comprobado el 15 dic 2026, en 0.21.7):
 - [ ] Empieza con el saldo de B7-03 (nunca por debajo del mínimo) y con todo lo desbloqueado en los brotes 1 a 6, también la ballesta.
 - [ ] Guion PROVISIONAL de 8 rondas con las tropas de B7-01 y las tablas de B7-04 (las nuevas, en `ENEMY_LEVELS.tables`). Sin Brick y sin jefe todavía.
 - [ ] Sus tropas salen con el tinte de B7-02, con su nombre y sus reglas de siempre.
-- [ ] El tope de nivel es el de B7-05 (un test lo vigila).
+- [ ] El tope de nivel sigue en 5 (B7-05; un test lo vigila).
 
 ### Calidad
 

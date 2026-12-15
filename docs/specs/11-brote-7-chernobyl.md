@@ -79,11 +79,11 @@ Cómo queda:
 | Lo sembrado se recupera | Sí, se vuelve a sembrar | Sí | No: la casilla se pierde |
 | Qué lo contrarresta | Sembrar lejos de su camino | La ballesta y repartir | Los muros (lo paran un rato), la ballesta (pasa a su guardia) y arrancar a tiempo |
 
-## Rondas (propuesta, B7-03 y B7-04)
+## Rondas (niveles decididos por Carmine el 15 dic 2026, B7-04; lo demás, propuesta de B7-03)
 
 8 rondas y 700 monedas al empezar, como el brote 6.
 
-| Ronda | Lo que llega | Niveles propuestos |
+| Ronda | Lo que llega | Niveles |
 |---|---|---|
 | 1 | Copycat, y el primer Brick, solo, para verlo llegar | Tropas del 5 al 9; Brick, nivel 4 |
 | 2 | Brick con dos Copycat a cubierto | Brick, 4 |
@@ -105,7 +105,7 @@ Cómo queda:
 
 - **Rondas eternas.** Un Brick tarda 2 minutos en cruzar y una ronda no acaba hasta que cae el último. Si las rondas se alargan demasiado, se baja su vida antes que subir su velocidad: lento es lo que lo define.
 - **Un muro de vida aburrido.** Si la respuesta es "disparar más rato", falla. Tiene que notarse que la ballesta, el fuego o una mina lo resuelven mejor: se comprueba con la simulación, con y sin ballestas.
-- **Las plantas siguen topadas en el nivel 5** y la ballesta mejorada pega mucho más (spec 10). Este brote es donde más se va a notar la diferencia: se mide y Carmine decide el tope (B7-05).
+- **Las plantas siguen topadas en el nivel 5** y la ballesta mejorada pega mucho más (spec 10). Este brote es donde más se va a notar la diferencia. Carmine decidió (B7-05) que el tope sube a 10 al final del brote 8, no antes: si la simulación dice que este brote no se puede con nivel 5, se le avisa.
 - **Ponerse a cubierto es una regla nueva para todas las tropas** y vale también hacia atrás (regla 15): solo pasa donde hay un Brick, así que los brotes 1 a 6 no cambian.
 - **Chernobyl puede dejar al jugador sin sitio.** Con mala suerte, su rastro cruza justo la defensa. Lo compensan el aviso al rojo, arrancar (devuelve la mitad) y recolocar. Se mira en la simulación cuántas casillas se pierden de media.
 - **El nombre** (ver "Cuidado con el nombre").

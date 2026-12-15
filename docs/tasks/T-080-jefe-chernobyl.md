@@ -76,7 +76,7 @@ Cerrado por Carmine el 15 dic 2026: lento; entra en la última ronda detrás de 
 - [ ] Sube `SAVE_VERSION` (las casillas fundidas van en la partida; regla 8).
 - [ ] El brote 7 se abre en la ruta al vencer a Melissa (`boss: 'chernobyl'`) y el aviso de beta pasa a salir tras vencerlo a él.
 - [ ] Catálogo: `BOSS_NUMBERS` y `ENRAGES`.
-- [ ] Simulación: el bot juega el brote 7 con y sin ballestas, con nivel base 1, 3 y 5, y con la ballesta sin mejorar y mejorada del todo (T-073). Se anota en la spec 11 cuántas casillas se pierden de media y cuánto dura la pelea. Con ese resultado, Carmine decide el tope de nivel de las plantas (B7-05).
+- [ ] Simulación: el bot juega el brote 7 con y sin ballestas, con nivel base 1, 3 y 5, y con la ballesta sin mejorar y mejorada del todo (T-073). Se anota en la spec 11 cuántas casillas se pierden de media y cuánto dura la pelea. El tope de nivel de las plantas sigue en 5 en este brote (B7-05): si la simulación dice que con nivel 5 no se puede, se le avisa a Carmine antes de tocar nada.
 - [ ] El bot arranca o deja morir lo que está en una casilla que brilla, según le convenga.
 - [ ] Textos en español e inglés (regla 6).
 - [ ] `npm test` y `npm run build` pasan.

@@ -10,7 +10,7 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | T-075 | [Refugio] Ada confía: llegan los supervivientes, el sitio y el semillero | Pendiente | L | T-073, T-074 | SV-01 a SV-04 (con recomendación) |
 | T-076 | [Refugio] Encontrar supervivientes, los exploradores y mandar a alguien a otro refugio | Pendiente | L | T-075 | EX-01 a EX-03 y MR-01 a MR-04 (con recomendación); RF-12 cerrada |
 | T-077 | [Refugio] El banco del taller y los recaderos | Pendiente | M | T-076 | RC-01 a RC-04 (con recomendación). Sus oficios piden los brotes 7 y 8 |
-| T-078 | [Brotes] Brote 7 en preparación y tropas de Chernobyl | Pendiente | S | Ninguna | B7-01 a B7-06 (tropas, tinte, rondas, niveles y tope de las plantas) |
+| T-078 | [Brotes] Brote 7 en preparación y tropas de Chernobyl | Pendiente | S | Ninguna | B7-01 a B7-03 y B7-06 (con recomendación); B7-04 y B7-05 cerradas |
 | T-079 | [Tropas] El Brick: un escudo con patas, y las tropas que se ponen a cubierto | Pendiente | L | T-078 | BK-01 a BK-06 (con recomendación) |
 | T-080 | [Jefe] Chernobyl, el Fundidor: lento, con guardia y dejando el suelo inservible | Pendiente | L | T-078, T-079 | CH-01 a CH-08 (sobre todo CH-01, el nombre, y CH-04, cómo serpentea) |
 | T-081 | [Taller] Los ingenios de Ada: la rueda dentada y los abrojos | Pendiente | L | T-073, T-074 | IG-02 a IG-09 (con recomendación); IG-01 cerrada |
