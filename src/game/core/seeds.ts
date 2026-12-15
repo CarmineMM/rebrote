@@ -11,7 +11,7 @@
  * - Al ganar, cuantos mas corazones quedan, mas se cobra: un porcentaje de lo ganado (C-05).
  *
  * Decidido el 14 dic 2026 (T-066, CM-01 a CM-03): perder la pelea final contra un jefe con regalos de consuelo
- * (`defeatGifts`, hoy solo Michelangelo) regala, entero y sin azar, el siguiente de la lista que el jugador aun no recibio.
+ * (`defeatGifts`: Michelangelo y, desde T-072, Melissa) regala, entero y sin azar, el siguiente de la lista que el jugador aun no recibio.
  * Desde T-068 (14 dic 2026), los demas jefes regalan `SEEDS.firstDefeatGift` la primera vez, si aun no se les vencio; el
  * brote 1 no, que aun no hay Invernadero.
  */
@@ -162,12 +162,13 @@ export function inFinalFight(state: Pick<MatchState, 'outbreak' | 'round'>): boo
 
 /**
  * Regalo de consuelo al perder la pelea final del brote cuando ya se recibieron `given` de los suyos. Con regalos propios
- * (T-066), el siguiente de `defeatGifts`, o 0 si ya se dieron todos. Sin ellos (T-068), `SEEDS.firstDefeatGift` la primera
- * vez y solo si el brote no esta ya vencido (`replay`); despues, 0.
+ * (T-066), el siguiente de `defeatGifts`, o 0 si ya se dieron todos; con el brote ya vencido (`replay`), solo el primero
+ * (T-072): los demas son para quien aun no ha vencido al jefe. Sin ellos (T-068), `SEEDS.firstDefeatGift` la primera vez
+ * y solo si el brote no esta ya vencido; despues, 0.
  */
 export function defeatGift(outbreak: OutbreakId, given: number, replay: boolean): number {
   const own = outbreakScript(outbreak).defeatGifts;
-  const gifts = own ?? (replay ? [] : [SEEDS.firstDefeatGift]);
+  const gifts = own ? (replay ? own.slice(0, 1) : own) : replay ? [] : [SEEDS.firstDefeatGift];
   return gifts[Math.max(0, given)] ?? 0;
 }
 

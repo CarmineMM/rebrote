@@ -66,9 +66,10 @@ export interface OutbreakScript {
   readonly victoryBonus?: { readonly first: number; readonly replay: number };
   /**
    * Regalos de consuelo propios (T-066): semillas que se regalan al perder la pelea final, con el jefe ya fuera, una por
-   * derrota y en orden; acabada la lista, no se regala nada mas. Valen tambien en un brote ya vencido (CM-02). Sin decirlo,
+   * derrota y en orden; acabada la lista, no se regala nada mas. En un brote ya vencido solo vale el primero (CM-02,
+   * cambiada en T-072): si ya se recibio, nada. Sin decirlo,
    * el brote da el regalo de siempre (T-068, `SEEDS.firstDefeatGift`): una vez y solo mientras no se haya vencido al jefe.
-   * Michelangelo tiene los suyos y Creeper una lista vacia (sin Invernadero aun, no regala nada).
+   * Michelangelo y Melissa (T-072) tienen los suyos y Creeper una lista vacia (sin Invernadero aun, no regala nada).
    */
   readonly defeatGifts?: readonly number[];
 }

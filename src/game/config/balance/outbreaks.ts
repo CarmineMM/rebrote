@@ -98,7 +98,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     presenter: 'patty',
     // Sus tropas son las de los virus de arranque (brotes 2 y 3), con el color de Michelangelo (B5-01).
     recruits: true,
-    // T-066 (14 dic 2026): un jefe muy dificil. Perder la pelea final regala 500 semillas la primera vez y 800 la segunda.
+    // T-066 (14 dic 2026): un jefe muy dificil. Perder la pelea final regala 500 semillas la primera vez y 800 la segunda
+    // (los 800, solo si aun no se le ha vencido: T-072).
     defeatGifts: [500, 800],
   },
   {
@@ -112,5 +113,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     presenter: 'ada',
     // Sus tropas son la familia del correo (B6-01): los Copycat, el Minstrel y el Skipper, con el color de Melissa.
     recruits: true,
+    // T-072 (15 dic 2026): tambien dificil, con la regla de Michelangelo: 500 semillas la primera derrota y 800 la segunda
+    // (los 800, solo si aun no se le ha vencido).
+    defeatGifts: [500, 800],
   },
 ];
