@@ -9,7 +9,7 @@
  * - `bosses.ts`: lo propio de cada jefe (Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper).
  * - `outbreaks.ts`: preparacion de las rondas y guion de cada brote; las rondas, en `<jefe>Rounds.ts`.
  * - `powers.ts`: los inventos. `shop.ts`: el Laboratorio de Patty y el nivel base.
- * - `gadgets.ts`: los artilugios de Ada (T-064): la ballesta.
+ * - `gadgets.ts`: los artilugios de Ada (T-064): la ballesta. `workshop.ts`: los engranajes y el Taller de Ada (T-073).
  */
 export * from './balance/match';
 export * from './balance/plants';
@@ -19,3 +19,4 @@ export * from './balance/outbreaks';
 export * from './balance/powers';
 export * from './balance/shop';
 export * from './balance/gadgets';
+export * from './balance/workshop';

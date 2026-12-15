@@ -3,15 +3,20 @@ import { SvgCanvas } from '../../icons/svgCanvas';
 import type { Ctx } from './canvasKit';
 import {
   BOLT_SIZE,
+  CROSSBOW_DESIGN,
   CROSSBOW_DESIGNS,
   CROSSBOW_DRAW_FRAMES,
   CROSSBOW_SIZE,
   type CrossbowDesign,
+  type CrossbowLook,
+  crossbowLook,
   PIERCE_FLASH_SIZE,
+  PLAIN_LOOK,
   paintBolt,
   paintCrossbow,
   paintPierceFlash,
 } from './crossbowArt';
+import { BOLT_TIPS, CORD_STYLES } from './crossbowKit';
 
 /** Pinta con el lienzo que escribe SVG (T-028): devuelve el dibujo y lo que ocupa, sin DOM. */
 function paint(painter: (ctx: Ctx) => void) {
@@ -105,5 +110,55 @@ describe('ballesta (T-064)', () => {
     expect(box.y0).toBeGreaterThanOrEqual(0);
     expect(box.x1).toBeLessThanOrEqual(PIERCE_FLASH_SIZE.width);
     expect(box.y1).toBeLessThanOrEqual(PIERCE_FLASH_SIZE.height);
+  });
+});
+
+/** Los pasos de cada mejora (0 a 5) y todas las combinaciones de cuerda y virote. */
+const STEPS = [0, 1, 2, 3, 4, 5] as const;
+const LOOKS: CrossbowLook[] = STEPS.flatMap((cord) => STEPS.map((bolt) => ({ cord, bolt })));
+
+describe('ballesta con las mejoras del Taller de Ada (T-073, EN-07)', () => {
+  const look = (l: CrossbowLook, draw = 1, loaded = true) => paint((ctx) => paintCrossbow(ctx, CROSSBOW_DESIGN, { draw, loaded }, l));
+
+  it('hay un estilo de cuerda y una punta por paso, del 0 al 5', () => {
+    expect(CORD_STYLES).toHaveLength(STEPS.length);
+    expect(BOLT_TIPS).toHaveLength(STEPS.length);
+  });
+
+  it('las mejoras del jugador dicen como se ve; sin ninguna, la de siempre', () => {
+    expect(crossbowLook({})).toEqual(PLAIN_LOOK);
+    expect(crossbowLook({ cord: 2, bolt: 5 })).toEqual({ cord: 2, bolt: 5 });
+    expect(look(PLAIN_LOOK).svg).toBe(crossbow(CROSSBOW_DESIGN, 1, true).svg);
+  });
+
+  it.each(LOOKS.map((l) => [l.cord, l.bolt, l] as const))('cuerda %d y virote %d: cada pose cabe en su textura', (_cord, _bolt, l) => {
+    for (const draw of CROSSBOW_DRAW_FRAMES) {
+      for (const loaded of [false, true]) {
+        const { box } = look(l, draw, loaded);
+        expect(box.x0).toBeGreaterThanOrEqual(0);
+        expect(box.y0).toBeGreaterThanOrEqual(0);
+        expect(box.x1).toBeLessThanOrEqual(CROSSBOW_SIZE.width);
+        expect(box.y1).toBeLessThanOrEqual(CROSSBOW_SIZE.height);
+      }
+    }
+  });
+
+  it('cada paso se ve distinto del anterior: la cuerda y la punta crecen con lo mejorado', () => {
+    expect(new Set(STEPS.map((cord) => look({ cord, bolt: 0 }).svg)).size).toBe(STEPS.length);
+    expect(new Set(STEPS.map((bolt) => look({ cord: 0, bolt }).svg)).size).toBe(STEPS.length);
+    expect(new Set(STEPS.map((step) => paint((ctx) => paintBolt(ctx, BOLT_SIZE.width, BOLT_SIZE.height, step)).svg)).size).toBe(STEPS.length);
+  });
+
+  it('cargada, con cualquier punta, llega justo a la boca', () => {
+    for (const bolt of STEPS) expect(Math.abs(look({ cord: 0, bolt }).box.x1 - CROSSBOW_SIZE.muzzleX)).toBeLessThanOrEqual(1);
+  });
+
+  it.each(STEPS.map((step) => [step]))('el virote en vuelo del paso %d cabe en su textura con la punta en su sitio', (step) => {
+    const { box } = paint((ctx) => paintBolt(ctx, BOLT_SIZE.width, BOLT_SIZE.height, step));
+    expect(box.x0).toBeGreaterThanOrEqual(0);
+    expect(box.y0).toBeGreaterThanOrEqual(0);
+    expect(box.x1).toBeLessThanOrEqual(BOLT_SIZE.width);
+    expect(box.y1).toBeLessThanOrEqual(BOLT_SIZE.height);
+    expect(Math.abs(box.x1 - BOLT_SIZE.tipX)).toBeLessThanOrEqual(1);
   });
 });

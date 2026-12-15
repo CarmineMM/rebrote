@@ -8,7 +8,7 @@ import { EventBus, GameEvents, type MatchRequest, type MenuPlace } from '../Even
 import { playerProgress } from '../progress';
 import { createAmbience, type Ambience } from '../view/ambience';
 import { Effects } from '../view/effects';
-import { bossCutouts, cinematicCutouts, nurseryPortraits } from '../view/portrait';
+import { bossCutouts, cinematicCutouts, nurseryPortraits, workshopPortrait } from '../view/portrait';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../view/quality';
 import { createRefuge } from '../view/refuge';
 import { coverScenery, type Scenery } from '../view/scenery';
@@ -114,6 +114,7 @@ export class TitleScene extends Phaser.Scene {
         outbreak: request.outbreak,
         loadout: request.loadout,
         baseLevel: request.baseLevel,
+        upgrades: request.upgrades,
         pendingUnlock: request.pendingUnlock ?? null,
       };
       this.input.setDefaultCursor('default');
@@ -129,6 +130,9 @@ export class TitleScene extends Phaser.Scene {
       EventBus.emit(GameEvents.cinematicArt, cinematicCutouts(this));
     };
     EventBus.on(GameEvents.stateRequested, onStateRequested);
+    // La ballesta del Taller de Ada con las mejoras del jugador (T-073): se pide al abrirlo y tras cada mejora.
+    const onWorkshopArt = () => EventBus.emit(GameEvents.workshopArt, workshopPortrait(this, playerProgress.read().upgrades));
+    EventBus.on(GameEvents.workshopArtRequested, onWorkshopArt);
     // Portada <-> Invernadero (T-019): fundido, y la escena vuelve a empezar en el otro sitio.
     const moveTo = (place: MenuPlace) => {
       this.leaving = true;
@@ -153,6 +157,7 @@ export class TitleScene extends Phaser.Scene {
     const unbind = () => {
       EventBus.off(GameEvents.matchRequested, onMatch);
       EventBus.off(GameEvents.stateRequested, onStateRequested);
+      EventBus.off(GameEvents.workshopArtRequested, onWorkshopArt);
       EventBus.off(GameEvents.menuPlaceChanged, onPlace);
       EventBus.off(GameEvents.playerChanged, onPlayer);
     };

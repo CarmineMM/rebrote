@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.22.0 | 16 dic 2026 | T-073 | Engranajes y el Taller de Ada: vencer a Melissa abre el Taller, cada victoria desde entonces da engranajes y con ellos se mejoran la cuerda (recarga) y el virote (daño) de la ballesta, 5 pasos cada una, que se ven en su dibujo |
 | 0.21.7 | 15 dic 2026 | T-072 | Regalo de consuelo de Melissa, como el de Michelangelo: perder su pelea final regala 500 semillas la primera vez y 800 la segunda (antes, 300 una vez). En los brotes 5 y 6 ya vencidos, solo los 500 |
 | 0.21.6 | 14 dic 2026 | T-071 | Galería de desarrollo de los injertos (`/proposals/injertos.html`): tres propuestas sin cara para las piezas de Patty, con su mina y su muro. En el juego no cambia nada |
 | 0.21.5 | 14 dic 2026 | T-070 | La ballesta recarga en 4 s en vez de 2,4: 12,5 de daño por segundo contra uno y 25 con la fila llena |

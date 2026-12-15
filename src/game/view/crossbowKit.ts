@@ -59,6 +59,44 @@ export const LATCH = { x: 78 } as const;
 /** Virote: de la cola a la punta, grosor del asta y largo de la punta de latón. */
 export const BOLT = { length: CROSSBOW_SIZE.muzzleX - LATCH.x, shaft: 6, head: 17 } as const;
 
+/**
+ * La cuerda en cada paso de su mejora del Taller (T-073, EN-07; el 0, sin mejorar): cada vez mas gruesa y de crema a
+ * coral, el color de Ada. Desde el paso 2 se ve trenzada (`twist`, las vueltas en otro tono) y en el 5 lleva remates de
+ * latón en las puntas (`ferrules`). `line` y `core` son los grosores del contorno y del color.
+ */
+export const CORD_STYLES = [
+  { line: 5, core: 2.4, color: '#fffaf0', twist: null, ferrules: false },
+  { line: 5.6, core: 3, color: '#fff0c4', twist: null, ferrules: false },
+  { line: 6.2, core: 3.5, color: '#ffdc8e', twist: 'rgba(168, 108, 36, 0.7)', ferrules: false },
+  { line: 6.8, core: 4, color: '#ffbf74', twist: 'rgba(150, 76, 26, 0.7)', ferrules: false },
+  { line: 7.4, core: 4.5, color: '#ff9a68', twist: 'rgba(138, 46, 22, 0.7)', ferrules: false },
+  { line: 8, core: 5, color: '#f2735a', twist: 'rgba(110, 24, 12, 0.75)', ferrules: true },
+] as const;
+
+/** Cobre: la punta del virote en los pasos 3 y 4 de su mejora (T-073). */
+const COPPER: Tone = { fill: ['#ffe0c2', '#de8a50', '#8c4620'], line: '#4a1e08' };
+/** Oro viejo: la punta del virote en el paso 5. */
+const GOLD: Tone = { fill: ['#fffbe0', '#ffd23f', '#c78a0c'], line: '#6a4206' };
+
+/**
+ * La punta del virote en cada paso de su mejora del Taller (T-073, EN-07; el 0, sin mejorar): cada vez mas larga (`head`)
+ * y ancha (`wide`, media anchura); desde el paso 2 con aletas hacia atras (`barbs`), de latón a cobre y a oro, y desde el 4
+ * con un lazo coral detras (`ribbon`). En el 5, un brillo en la punta (`glint`).
+ */
+export const BOLT_TIPS = [
+  { head: BOLT.head, wide: 6, barbs: false, tone: CROSSBOW_COLORS.brass, ribbon: false, glint: false },
+  { head: 19, wide: 7, barbs: false, tone: CROSSBOW_COLORS.brass, ribbon: false, glint: false },
+  { head: 20, wide: 7.6, barbs: true, tone: CROSSBOW_COLORS.brass, ribbon: false, glint: false },
+  { head: 22, wide: 8.2, barbs: true, tone: COPPER, ribbon: false, glint: false },
+  { head: 23, wide: 8.8, barbs: true, tone: COPPER, ribbon: true, glint: false },
+  { head: 25, wide: 9.6, barbs: true, tone: GOLD, ribbon: true, glint: true },
+] as const;
+
+/** El estilo del paso `step` de una tabla de pasos: fuera de ella, el mas cercano. */
+export function stepStyle<T>(styles: readonly T[], step: number): T {
+  return styles[Math.max(0, Math.min(styles.length - 1, Math.floor(step)))];
+}
+
 /** Arco: centro (donde se ata a la cureña), lo que sube cada brazo, punta en reposo y cuanto se doblan al tensar. */
 export const PROD = { x: 140, y: 101, reach: 54, tipX: 125, bend: 10, lift: 4 } as const;
 
@@ -336,10 +374,12 @@ export function paintTiller(ctx: Ctx, backX: number = RAIL.backX): void {
 
 /**
  * Virote con la cola en `nockX` y su eje a la altura `y`: asta de madera clara, punta de latón en hoja, una atadura detras
- * de la punta y dos plumas coral con una raya clara. Nada que ver con la semilla redonda y verde de las disparadoras.
+ * de la punta y dos plumas coral con una raya clara. Nada que ver con la semilla redonda y verde de las disparadoras. `step`
+ * es el paso de la mejora del virote (T-073): cambia la punta (`BOLT_TIPS`).
  */
-export function paintBoltBody(ctx: Ctx, nockX: number, y: number): void {
-  const { length, shaft, head } = BOLT;
+export function paintBoltBody(ctx: Ctx, nockX: number, y: number, step = 0): void {
+  const { length, shaft } = BOLT;
+  const { head } = stepStyle(BOLT_TIPS, step);
   const tipX = nockX + length;
   const fletch = CROSSBOW_COLORS.fletch;
   // Plumas, arriba y abajo.
@@ -366,30 +406,110 @@ export function paintBoltBody(ctx: Ctx, nockX: number, y: number): void {
   // Culo del virote, de latón, con su muesca.
   roundRectPath(ctx, nockX - 2, y - shaft / 2 - 0.6, 5, shaft + 1.2, 1.6);
   fillStroke(ctx, BRASS[1], BRASS_LINE, 1.2);
-  // Punta de latón en forma de hoja, con su atadura detras.
+  paintBoltTip(ctx, tipX, y, step);
+}
+
+/**
+ * Punta del virote con su extremo en (`tipX`, `y`), segun el paso `step` de su mejora (`BOLT_TIPS`): una hoja o, con
+ * aletas, una punta de flecha; su atadura detras y, si toca, el lazo coral y el brillo.
+ */
+function paintBoltTip(ctx: Ctx, tipX: number, y: number, step: number): void {
+  const { head, wide, barbs, tone, ribbon, glint } = stepStyle(BOLT_TIPS, step);
   const baseX = tipX - head;
+  if (ribbon) paintRibbon(ctx, baseX - 5, y);
   ctx.beginPath();
-  ctx.moveTo(baseX, y - 2.4);
-  ctx.quadraticCurveTo(baseX + head * 0.3, y - 7.4, baseX + head * 0.55, y - 6);
-  ctx.quadraticCurveTo(baseX + head * 0.85, y - 3.4, tipX, y);
-  ctx.quadraticCurveTo(baseX + head * 0.85, y + 3.4, baseX + head * 0.55, y + 6);
-  ctx.quadraticCurveTo(baseX + head * 0.3, y + 7.4, baseX, y + 2.4);
+  if (barbs) {
+    // Punta de flecha: dos aletas que apuntan hacia atras, mas alla del cuello.
+    ctx.moveTo(baseX + head * 0.18, y - 2.6);
+    ctx.lineTo(baseX - head * 0.16, y - wide * 1.1);
+    ctx.quadraticCurveTo(baseX + head * 0.42, y - wide * 1.02, tipX, y);
+    ctx.quadraticCurveTo(baseX + head * 0.42, y + wide * 1.02, baseX - head * 0.16, y + wide * 1.1);
+    ctx.lineTo(baseX + head * 0.18, y + 2.6);
+  } else {
+    ctx.moveTo(baseX, y - 2.4);
+    ctx.quadraticCurveTo(baseX + head * 0.3, y - wide * 1.23, baseX + head * 0.55, y - wide);
+    ctx.quadraticCurveTo(baseX + head * 0.85, y - wide * 0.57, tipX, y);
+    ctx.quadraticCurveTo(baseX + head * 0.85, y + wide * 0.57, baseX + head * 0.55, y + wide);
+    ctx.quadraticCurveTo(baseX + head * 0.3, y + wide * 1.23, baseX, y + 2.4);
+  }
   ctx.closePath();
-  fillStroke(ctx, sideFill(ctx, { x: baseX, y: y - 6 }, { x: baseX + 4, y: y + 6 }, CROSSBOW_COLORS.brass), BRASS_LINE, 1.6);
+  fillStroke(ctx, sideFill(ctx, { x: baseX, y: y - wide }, { x: baseX + 4, y: y + wide }, tone), tone.line, 1.6);
   ctx.beginPath();
   ctx.moveTo(baseX + 3, y - 1.4);
-  ctx.quadraticCurveTo(baseX + head * 0.5, y - 3.8, tipX - 3, y - 0.6);
+  ctx.quadraticCurveTo(baseX + head * 0.5, y - wide * 0.63, tipX - 3, y - 0.6);
   ctx.strokeStyle = 'rgba(255, 255, 240, 0.85)';
   ctx.lineWidth = 1.2;
   ctx.stroke();
-  paintLashing(ctx, baseX - 2.5, y, 4.5, shaft + 2.4);
+  if (glint) paintGlint(ctx, tipX - head * 0.38, y - wide * 0.42, 4.2);
+  paintLashing(ctx, baseX - 2.5, y, 4.5, BOLT.shaft + 2.4);
 }
 
-/** Cuerda del arco: de punta a punta pasando por donde tira (`apex`). Clara con contorno oscuro. */
-export function paintString(ctx: Ctx, rig: CrossbowRig): void {
+/** Lazo coral atado al asta detras de la punta (T-073): dos colas cortas que ondean hacia atras. */
+function paintRibbon(ctx: Ctx, x: number, y: number): void {
+  const tone = CROSSBOW_COLORS.fletch;
+  for (const side of [-1, 1]) {
+    ctx.beginPath();
+    ctx.moveTo(x + 2, y + side * 1.5);
+    ctx.quadraticCurveTo(x - 4, y + side * 4, x - 11, y + side * 7.5);
+    ctx.lineTo(x - 8, y + side * 3.2);
+    ctx.quadraticCurveTo(x - 4, y + side * 1.6, x - 1, y + side * 0.6);
+    ctx.closePath();
+    fillStroke(ctx, sideFill(ctx, { x, y: y + side * 1 }, { x: x - 10, y: y + side * 7 }, tone), tone.line, 1.4);
+  }
+}
+
+/** Destello de cuatro puntas, blanco: lo mas pulido del latón. */
+function paintGlint(ctx: Ctx, x: number, y: number, r: number): void {
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+    const k = i % 2 === 0 ? r : r * 0.28;
+    if (i === 0) ctx.moveTo(x + Math.cos(a) * k, y + Math.sin(a) * k);
+    else ctx.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k);
+  }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+  ctx.fill();
+}
+
+/**
+ * Cuerda del arco: de punta a punta pasando por donde tira (`apex`). Clara con contorno oscuro. `step` es el paso de la
+ * mejora de la cuerda (T-073): cambia su grosor, su color y si se ve trenzada (`CORD_STYLES`).
+ */
+export function paintString(ctx: Ctx, rig: CrossbowRig, step = 0): void {
+  const style = stepStyle(CORD_STYLES, step);
   const points = [rig.top, rig.apex, rig.bottom];
-  strokeLine(ctx, points, CROSSBOW_COLORS.string.line, 5);
-  strokeLine(ctx, points, CROSSBOW_COLORS.string.core, 2.4);
+  strokeLine(ctx, points, CROSSBOW_COLORS.string.line, style.line);
+  strokeLine(ctx, points, style.color, style.core);
+  if (style.twist) paintTwist(ctx, points, style.twist, style.core);
+  if (style.ferrules) for (const end of [rig.top, rig.bottom]) circle(ctx, end.x - 1, end.y + (end === rig.top ? 3 : -3), 3.2, litFill(ctx, end.x - 1, end.y, 3.2, CROSSBOW_COLORS.brass));
+}
+
+/** Paso entre vuelta y vuelta de la cuerda trenzada. */
+const TWIST_GAP = 4.6;
+
+/**
+ * Cuerda trenzada (T-073): las vueltas en otro tono (`color`), rayitas sesgadas cada `TWIST_GAP` a lo largo de los tramos
+ * de `points`, del ancho del color de la cuerda (`width`).
+ */
+function paintTwist(ctx: Ctx, points: readonly Point[], color: string, width: number): void {
+  ctx.beginPath();
+  for (let i = 1; i < points.length; i++) {
+    const [a, b] = [points[i - 1], points[i]];
+    const length = Math.hypot(b.x - a.x, b.y - a.y);
+    const [ux, uy] = [(b.x - a.x) / length, (b.y - a.y) / length];
+    // Sesgada: medio a lo largo y medio de traves de la cuerda.
+    const [dx, dy] = [((ux - uy) * width) / 2.8, ((uy + ux) * width) / 2.8];
+    for (let d = TWIST_GAP / 2; d < length; d += TWIST_GAP) {
+      const [x, y] = [a.x + ux * d, a.y + uy * d];
+      ctx.moveTo(x - dx, y - dy);
+      ctx.lineTo(x + dx, y + dy);
+    }
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = Math.max(1, width * 0.32);
+  ctx.lineCap = 'round';
+  ctx.stroke();
 }
 
 /** Taco de latón que corre por la canal con la cuerda: de aqui tiran el muelle, la manivela o la palanca. */

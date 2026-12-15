@@ -322,3 +322,35 @@ describe('con lo que ya existe', () => {
     expect(isMatchState({ ...state, bolts: undefined })).toBe(false);
   });
 });
+
+describe('con las mejoras del Taller de Ada (T-073)', () => {
+  /** La partida del brote 6 con las mejoras `upgrades` copiadas al empezar (EN-09). */
+  const upgraded = (upgrades: Parameters<typeof createMatch>[7]) => createMatch(5000, 0, 'melissa', false, [], 1, [], upgrades);
+
+  it('la cuerda acorta la recarga: con los 5 pasos, un virote cada 1,8 s', () => {
+    const state = worms(attacking(playCard(upgraded({ cord: 5 }), 'crossbow', cell)), [7]);
+    const first = stepCombat(state, 50);
+    expect(crossbowAt(first.state, cell)?.reloadMs).toBe(1800);
+    const { events } = run(first.state, 1800);
+    expect(events.filter((e) => e.type === 'boltShot')).toHaveLength(1);
+  });
+
+  it('el virote pega mas: entero al primero y un tercio de lo nuevo a los de detras', () => {
+    const state = worms(flying(attacking(upgraded({ bolt: 5 })), 3), [4, 4.6, 5.2, 5.8]);
+    const hits = boltHits(run(state, 1000).events);
+    expect(hits.map((h) => h.damage)).toEqual([125, 125 / 3, 125 / 3, 125 / 3]);
+  });
+
+  it('no cambian lo que cuesta ni su vida (EN-04), y la partida guardada las lleva', () => {
+    const state = playCard(upgraded({ cord: 3, bolt: 2 }), 'crossbow', cell);
+    expect(state.balance).toBe(5000 - COSTS.crossbow);
+    expect(crossbowAt(state, cell)).toEqual(crossbowAt(playCard(melissa(), 'crossbow', cell), cell));
+    expect(isMatchState(JSON.parse(JSON.stringify(state)))).toBe(true);
+    expect(isMatchState({ ...state, upgrades: { cord: 6 } })).toBe(false);
+    expect(isMatchState({ ...state, upgrades: undefined })).toBe(false);
+  });
+
+  it('unas mejoras que no existen no empiezan partida', () => {
+    expect(() => upgraded({ cord: 9 })).toThrow();
+  });
+});

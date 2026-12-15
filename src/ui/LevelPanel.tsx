@@ -122,7 +122,11 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
         )}
       </div>
       {levelUp && <LevelUpPart level={level} levelUp={levelUp} />}
-      {gadget && <p className="level-panel-stats">{t.level.noLevel}</p>}
+      {gadget && (
+        <p className="level-panel-stats">
+          {panel.steps ? t.info.crossbow.steps(panel.steps.cord, panel.steps.cordMax, panel.steps.bolt, panel.steps.boltMax) : t.level.noLevel}
+        </p>
+      )}
       {uproot !== null && (
         <button
           type="button"

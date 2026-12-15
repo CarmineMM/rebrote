@@ -1,0 +1,39 @@
+/**
+ * Lo que el jugador hace en el Laboratorio de Patty y en el Taller de Ada (`useLabActions`; T-022, T-023 y T-073):
+ * fabricar y mejorar inventos, llevarlos o dejarlos, subir el nivel base y mejorar los artilugios. Cada accion lee y
+ * escribe el progreso del jugador en el acto (dos clics seguidos nunca cobran dos veces) y se lo pasa a quien lo ensena.
+ */
+import { useMemo } from 'react';
+import type { PowerId } from '../game/core/powers';
+import type { UpgradeId } from '../game/core/workshop';
+import { playerProgress, type Progress, type ShopResult } from '../game/progress';
+
+export interface LabActions {
+  /** Fabricar un invento; true si se pudo (con las semillas que hay y sin tenerlo). */
+  readonly buyPower: (id: PowerId) => boolean;
+  /** Mejorar un invento un nivel; true si se pudo. */
+  readonly upgradePower: (id: PowerId) => boolean;
+  /** Vivero (T-023): un paso mas de nivel base de la disparadora; true si se pudo. */
+  readonly buyBaseLevel: () => boolean;
+  /** Llevar o dejar un invento en el siguiente brote (T-022, T-04). */
+  readonly toggleCarried: (id: PowerId) => void;
+  /** Taller de Ada (T-073): un paso mas de una mejora, pagado con engranajes; true si se pudo. */
+  readonly buyUpgrade: (id: UpgradeId) => boolean;
+}
+
+/** Las acciones, que dejan el progreso nuevo en `setProgress`. Lo que no se pudo no cambia nada. */
+export function useLabActions(setProgress: (progress: Progress) => void): LabActions {
+  return useMemo(() => {
+    const apply = (result: ShopResult) => {
+      setProgress(result.progress);
+      return result.changed;
+    };
+    return {
+      buyPower: (id) => apply(playerProgress.buyPower(id)),
+      upgradePower: (id) => apply(playerProgress.upgradePower(id)),
+      buyBaseLevel: () => apply(playerProgress.buyBaseLevel()),
+      toggleCarried: (id) => void apply(playerProgress.toggleCarried(id)),
+      buyUpgrade: (id) => apply(playerProgress.buyUpgrade(id)),
+    };
+  }, [setProgress]);
+}

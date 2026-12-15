@@ -113,6 +113,9 @@ export type SfxId =
   // Tienda (T-022): comprar un poder y mejorarlo
   | 'purchase'
   | 'powerUpgrade'
+  // Taller de Ada (T-073): cobrar engranajes en la victoria y mejorar un artilugio
+  | 'gears'
+  | 'workshopUpgrade'
   // Rondas y partida
   | 'attackStarted'
   | 'roundCleared'
@@ -307,6 +310,8 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   button: ui(0.45, 2, 40),
   purchase: ui(0.65, 1, 120),
   powerUpgrade: ui(0.6, 1, 120),
+  gears: ui(0.6, 1, 200),
+  workshopUpgrade: ui(0.6, 1, 120),
 };
 
 export const SFX_IDS = Object.keys(SFX) as SfxId[];

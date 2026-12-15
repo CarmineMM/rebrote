@@ -38,6 +38,7 @@ import {
   iceBlockTexture,
   levelGardenTexture,
   medalTexture,
+  registerCrossbowTextures,
   mineTexture,
   shooterTexture,
   variantTexture,
@@ -56,7 +57,8 @@ import { MORRIS_DESIGN, MORRIS_RIGS, MORRIS_SIZE } from './morrisArt';
 import { STATUE_DESIGN, STATUE_SIZE } from './michelangeloArt';
 import { MELISSA_DESIGN, MELISSA_RIG, MELISSA_SIZE } from './melissaArt';
 import { MELISSA_TEX, STATUE_TEX } from './sleeperTextures';
-import { CROSSBOW_DRAW_FRAMES } from './crossbowArt';
+import { CROSSBOW_DESIGN, CROSSBOW_DRAW_FRAMES, crossbowLook, type CrossbowLook } from './crossbowArt';
+import { hasUpgrades, type Upgrades } from '../core/workshop';
 
 /**
  * Foto de la ficha de informacion (T-010): la planta, la mina o el enemigo en reposo sobre un fondo de jardin, como
@@ -75,8 +77,8 @@ export type PortraitSubject =
   | { readonly kind: 'mine'; readonly element: MineElement; readonly armed: boolean }
   /** Muro (T-024), con su desgaste. */
   | { readonly kind: 'wall'; readonly wear: WallWear }
-  /** La ballesta de Ada (T-064): tensa y con el virote cargado. */
-  | { readonly kind: 'crossbow' }
+  /** La ballesta de Ada (T-064): tensa y con el virote cargado; con las mejoras del Taller de su partida (T-073), si lleva. */
+  | { readonly kind: 'crossbow'; readonly look?: CrossbowLook }
   /** Bloque del muro de hielo del poder (T-021), con su desgaste; y la granada encendida, para los dibujos de su tour. */
   | { readonly kind: 'ice'; readonly wear: IceWear }
   | { readonly kind: 'grenade' }
@@ -230,6 +232,16 @@ export function tourGroundUrl(floor: FloorDesign): string {
   const url = canvas.toDataURL('image/png');
   cache.set(key, url);
   return url;
+}
+
+/**
+ * Foto del Taller de Ada (T-073): la ballesta con las mejoras `upgrades`, tensa y cargada, recortada sobre transparente.
+ * Pinta antes sus texturas si aun no estan (cada mejora cambia la cuerda o la punta). Se guarda, como las demas fotos.
+ */
+export function workshopPortrait(scene: Phaser.Scene, upgrades: Upgrades): string {
+  const look = crossbowLook(upgrades);
+  registerCrossbowTextures(scene, [CROSSBOW_DESIGN], look);
+  return portraitUrl(scene, hasUpgrades(upgrades) ? { kind: 'crossbow', look } : { kind: 'crossbow' }, { backdrop: false });
 }
 
 /**
@@ -398,7 +410,7 @@ function piecesFor(subject: PortraitSubject): Piece[] {
   }
   if (subject.kind === 'crossbow') {
     const { width, height, footX, footY } = CROSSBOW_SIZE;
-    return [{ key: crossbowTexture(CROSSBOW_DRAW_FRAMES.length - 1, true), x: 0, y: 0, scale: 1, ox: footX / width, oy: footY / height, width, height }];
+    return [{ key: crossbowTexture(CROSSBOW_DRAW_FRAMES.length - 1, true, subject.look), x: 0, y: 0, scale: 1, ox: footX / width, oy: footY / height, width, height }];
   }
   if (subject.kind === 'ice') {
     const { width, height, footX, footY } = ICE_BLOCK_SIZE;

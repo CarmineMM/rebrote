@@ -11,6 +11,7 @@ import { createMatch, createPlant, type Plant } from '../core/match';
 import { FIRST_OUTBREAK, roundCount, type OutbreakId } from '../core/outbreaks';
 import { createShooter } from '../core/plants';
 import { findStatue, landStatue, statueColumnAt, wakeStatue } from '../core/statue';
+import { NO_UPGRADES, type Upgrades } from '../core/workshop';
 import { replayBossFight, seeded, simulate, type BotStyle, type SimResult } from './bot';
 
 const RUNS = 10;
@@ -27,8 +28,8 @@ const LATE: BotStyle = { name: 'escudos solo al oir el poema', shields: 'poem', 
 const minutes = (ms: number) => Math.round((ms / 60_000) * 10) / 10;
 const percent = (part: number | null) => (part === null ? '-' : `${Math.round(part * 100)} %`);
 
-function play(outbreak: OutbreakId, style: BotStyle, baseLevel = 1): SimResult[] {
-  return Array.from({ length: RUNS }, (_, i) => simulate(outbreak, style, 1000 + i, baseLevel));
+function play(outbreak: OutbreakId, style: BotStyle, baseLevel = 1, upgrades: Upgrades = NO_UPGRADES): SimResult[] {
+  return Array.from({ length: RUNS }, (_, i) => simulate(outbreak, style, 1000 + i, baseLevel, upgrades));
 }
 
 function report(outbreak: OutbreakId, style: BotStyle, results: readonly SimResult[], baseLevel = 1): void {
@@ -372,4 +373,42 @@ describe('brote 6: Melissa (T-065)', () => {
       expect(wins[wins.length - 1], name).toBeGreaterThanOrEqual(wins[0]);
     }
   });
+});
+
+/**
+ * El Taller de Ada (T-073): cada brote con ballestas y su bot de referencia (los del brote 6 vencido, regla 15, y el de
+ * Melissa con nivel base 3), sin mejoras, con la cuerda y el virote en el paso 3 y con las dos al maximo. Se anota, no se
+ * exige: lo que mira la task es cuanto acorta cada brote. Lo que da esta en `docs/specs/10-taller-y-refugio.md`
+ * ("Simulación (T-073)").
+ */
+describe('el Taller de Ada en los brotes 1 a 6 (T-073)', () => {
+  const ARMED: ReadonlyArray<readonly [OutbreakId, BotStyle, number]> = [
+    [FIRST_OUTBREAK, SHIELDLESS, 1],
+    ['elkCloner', SHIELDED_STRONG, 1],
+    ['brain', SHIELDED_STRONG, 3],
+    ['morris', AREA_STRONG, 3],
+    ['michelangelo', STATUE_DODGE, 3],
+    ['melissa', MELISSA_BOT, 3],
+  ];
+  const STEPS: ReadonlyArray<readonly [string, Upgrades]> = [
+    ['sin mejoras', NO_UPGRADES],
+    ['cuerda y virote en el paso 3', { cord: 3, bolt: 3 }],
+    ['las dos al maximo', { cord: 5, bolt: 5 }],
+  ];
+  for (const [outbreak, style, baseLevel] of ARMED) {
+    it(`${outbreak}: con ballestas, sin mejoras, en el paso 3 y al maximo (se anota)`, () => {
+      const armed: BotStyle = { ...style, name: `${style.name}, con ballestas`, crossbows: true };
+      const lines = STEPS.map(([name, upgrades]) => {
+        const results = play(outbreak, armed, baseLevel, upgrades);
+        const wins = results.filter((r) => r.outcome === 'won').length;
+        const time = minutes(results.reduce((sum, r) => sum + r.timeMs, 0) / results.length);
+        const fights = results.flatMap((r) => (r.bossFightMs === null ? [] : [r.bossFightMs]));
+        const fight = fights.length ? Math.round(fights.reduce((a, b) => a + b, 0) / fights.length / 1000) : 0;
+        const lives = Math.round((results.reduce((sum, r) => sum + r.lives, 0) / results.length) * 10) / 10;
+        return `${name}: ${wins} de ${RUNS} en ${time} min (combate final ${fight} s, ${lives} vidas de media)`;
+      });
+      console.log(`\n${outbreak} · Taller · bot ${armed.name} · nivel base ${baseLevel}: ${lines.join('; ')}`);
+      expect(lines).toHaveLength(STEPS.length);
+    });
+  }
 });

@@ -2,11 +2,13 @@
  * Los artilugios (T-064, ADR-0030): lo que Ada fabrica sin un solo chip y se monta en una casilla, como se siembra una planta.
  * Tienen vida, los enemigos los atacan, se desmontan como se arranca una planta y se recolocan con el invento; no se infunden,
  * no se fusionan ni suben de nivel (de momento). El primero es la ballesta (`Crossbow`): dispara virotes (`Bolt`) que
- * atraviesan la fila de su carril, con todo su dano al primero y un tercio a los tres siguientes (`boltPierces`).
+ * atraviesan la fila de su carril, con todo su dano al primero y un tercio a los tres siguientes (`boltPierces`). Su dano y
+ * su recarga dependen de las mejoras del Taller de Ada que lleva la partida (T-073, `crossbowStats` en `workshop.ts`).
  */
 import { BOARD, CROSSBOW } from '../config/balance';
 import type { Cell } from './board';
 import type { Plant } from './match';
+import { upgradeStep, upgradeValue, type Upgrades } from './workshop';
 
 /** Los artilugios que hay. Cada uno es una carta de la bandeja y lo que ocupa su casilla. */
 export type GadgetKind = 'crossbow';
@@ -22,7 +24,7 @@ export function isGadgetKind(value: unknown): value is GadgetKind {
 
 /**
  * La ballesta montada (T-064): dispara por su carril cuando tiene a quien, como una disparadora (`hasTarget`), cada
- * `CROSSBOW.fireIntervalMs`. Su vida entera es `CROSSBOW.hp`. Siempre costo lo mismo (`COSTS.crossbow`): no lleva la cuenta
+ * `CROSSBOW.fireIntervalMs` o lo que diga la cuerda del Taller (T-073). Su vida entera es `CROSSBOW.hp`. Siempre costo lo mismo (`COSTS.crossbow`): no lleva la cuenta
  * de lo gastado, como el muro.
  */
 export interface Crossbow {
@@ -53,6 +55,17 @@ export function createCrossbow(): Crossbow {
   return { kind: 'crossbow', hp: CROSSBOW.hp, reloadMs: 0 };
 }
 
+/** Como dispara una ballesta con unas mejoras del Taller (T-073): su recarga y el dano del virote al primero (EN-04). */
+export interface CrossbowStats {
+  readonly fireIntervalMs: number;
+  readonly damage: number;
+}
+
+/** La ballesta de una partida con las mejoras `upgrades`: la cuerda da la recarga y el virote el dano. Sin ellas, `CROSSBOW`. */
+export function crossbowStats(upgrades: Upgrades): CrossbowStats {
+  return { fireIntervalMs: upgradeValue('cord', upgradeStep(upgrades, 'cord')), damage: upgradeValue('bolt', upgradeStep(upgrades, 'bolt')) };
+}
+
 /** Vida entera del artilugio. */
 export function gadgetMaxHp(_gadget: Gadget): number {
   return CROSSBOW.hp;
@@ -76,9 +89,12 @@ export function createBolt(id: number, cell: Cell): Bolt {
   return { id, lane: cell.lane, x: cell.col + 0.5, hits: [] };
 }
 
-/** Lo que quita el virote al enemigo numero `order` que atraviesa (desde 0): el dano entero al primero y su parte a los demas. */
-export function boltDamage(order: number): number {
-  return order === 0 ? CROSSBOW.damage : CROSSBOW.damage * CROSSBOW.pierceShare;
+/**
+ * Lo que quita el virote al enemigo numero `order` que atraviesa (desde 0): el dano entero (`damage`, el de la partida con
+ * sus mejoras, T-073) al primero y su parte a los demas.
+ */
+export function boltDamage(order: number, damage: number = CROSSBOW.damage): number {
+  return order === 0 ? damage : damage * CROSSBOW.pierceShare;
 }
 
 /** A cuantos atraviesa un virote como mucho: el primero y los `CROSSBOW.pierce` siguientes (BA-01). */
@@ -106,13 +122,13 @@ export interface BoltPierce {
 }
 
 /**
- * A quien atraviesa el virote al llevar su punta hasta `to`, en el orden en que los toca (por su hocico; empatados, en el
- * orden de `targets`): los que aun no atraveso, con el centro por delante de su punta y el hocico ya a su alcance, hasta
+ * A quien atraviesa el virote al llevar su punta hasta `to`, con `damage` de dano entero (T-073), en el orden en que los
+ * toca (por su hocico; empatados, en el orden de `targets`): los que aun no atraveso, con el centro por delante de su punta y el hocico ya a su alcance, hasta
  * completar `boltCapacity`. Cada enemigo recibe un golpe por virote, aunque haya dos en el mismo punto. `targets` son los
  * enemigos vivos de su carril a los que se puede dar: ni en el aire ni bajo tierra, que los pasa; a los ocultos si, porque
  * el virote ya vuela (LK-04). Asi una copia que nace mas adelante en su camino tambien cuenta para la fila.
  */
-export function boltPierces(bolt: Bolt, targets: readonly BoltTarget[], to: number): BoltPierce[] {
+export function boltPierces(bolt: Bolt, targets: readonly BoltTarget[], to: number, damage: number = CROSSBOW.damage): BoltPierce[] {
   const left = boltCapacity() - bolt.hits.length;
   if (left <= 0) return [];
   return targets
@@ -121,7 +137,7 @@ export function boltPierces(bolt: Bolt, targets: readonly BoltTarget[], to: numb
     .slice(0, left)
     .map((t, i) => {
       const order = bolt.hits.length + i;
-      return { id: t.id, damage: boltDamage(order), order };
+      return { id: t.id, damage: boltDamage(order, damage), order };
     });
 }
 

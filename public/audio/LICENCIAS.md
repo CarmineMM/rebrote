@@ -125,6 +125,8 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `button` | Kenney Interface Sounds: `select_001.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `purchase` | Kenney RPG Audio: `handleCoins.ogg` (recortado 0-520 ms, -2 dB) + Kenney Interface Sounds: `confirmation_002.ogg` (+160 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `powerUpgrade` | Kenney Interface Sounds: `maximize_008.ogg` + Kenney RPG Audio: `handleCoins2.ogg` (-8 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `gears` | Kenney RPG Audio: `metalClick.ogg` + Kenney Impact Sounds: `impactMetal_light_002.ogg` (-4 dB, +110 ms) + Kenney Impact Sounds: `impactMetal_light_000.ogg` (velocidad 1.2, -7 dB, +230 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `workshopUpgrade` | Kenney RPG Audio: `metalLatch.ogg` + Kenney Interface Sounds: `maximize_006.ogg` (-2 dB, +120 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 
 ## Recetas de jsfxr
 

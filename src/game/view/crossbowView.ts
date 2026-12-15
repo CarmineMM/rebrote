@@ -4,13 +4,15 @@
  *
  * Sigue a la ballesta del estado en `sync`: lo que falta de su recarga dice cuanto se ha tensado la cuerda (uno de los
  * fotogramas de `CROSSBOW_DRAW_FRAMES`) y, en el ultimo, el virote ya va en la canal. Al disparar (`shoot`) vuelve de golpe
- * a la cuerda suelta. No decide nada: las reglas son de `core/gadgets.ts`.
+ * a la cuerda suelta. No decide nada: las reglas son de `core/gadgets.ts`. Con las mejoras del Taller de la partida (T-073)
+ * se ve su cuerda y su virote (`crossbowLook`), y la cuerda se tensa durante toda su recarga, sea la que sea.
  */
 import * as Phaser from 'phaser';
 import { CROSSBOW } from '../config/balance';
 import type { Cell } from '../core/board';
-import type { Crossbow } from '../core/gadgets';
-import { CROSSBOW_DRAW_FRAMES } from './crossbowArt';
+import { crossbowStats, type Crossbow } from '../core/gadgets';
+import { NO_UPGRADES, type Upgrades } from '../core/workshop';
+import { CROSSBOW_DRAW_FRAMES, crossbowLook, type CrossbowLook } from './crossbowArt';
 import type { Effects } from './effects';
 import type { CarriedLook } from './fusionDragView';
 import { entityDepth, perspective } from './layout';
@@ -34,18 +36,24 @@ export function crossbowScale(cellWidth: number): number {
   return ((cellWidth * CROSSBOW_LOOK.width) / CROSSBOW_SIZE.width) * artInv();
 }
 
-/** La ballesta en la mano, para recolocarla con el invento (T-021, BA-08): tensa y cargada, como espera a disparar. */
-export function carriedCrossbow(): CarriedLook {
-  return { texture: crossbowTexture(CROSSBOW_DRAW_FRAMES.length - 1, true), footY: CROSSBOW_SIZE.footY / CROSSBOW_SIZE.height, scaleFor: crossbowScale };
+export { crossbowLook };
+
+/**
+ * La ballesta en la mano, con las mejoras de la partida, para recolocarla con el invento (T-021, BA-08) o montarla desde
+ * su carta: tensa y cargada, como espera a disparar.
+ */
+export function carriedCrossbow(upgrades: Upgrades = NO_UPGRADES): CarriedLook {
+  const texture = crossbowTexture(CROSSBOW_DRAW_FRAMES.length - 1, true, crossbowLook(upgrades));
+  return { texture, footY: CROSSBOW_SIZE.footY / CROSSBOW_SIZE.height, scaleFor: crossbowScale };
 }
 
 /**
- * Fotograma de la cuerda con `reloadMs` de recarga por delante: suelta recien disparada y tensa del todo (con el virote en
- * la canal) en el ultimo tramo. Sin recarga, lista para disparar.
+ * Fotograma de la cuerda con `reloadMs` de recarga por delante, de las `intervalMs` que tiene (con la cuerda del Taller,
+ * T-073): suelta recien disparada y tensa del todo (con el virote en la canal) en el ultimo tramo. Sin recarga, lista.
  */
-export function crossbowPose(reloadMs: number): { frame: number; loaded: boolean } {
+export function crossbowPose(reloadMs: number, intervalMs: number = CROSSBOW.fireIntervalMs): { frame: number; loaded: boolean } {
   const last = CROSSBOW_DRAW_FRAMES.length - 1;
-  const drawn = Phaser.Math.Clamp(1 - reloadMs / CROSSBOW.fireIntervalMs, 0, 1);
+  const drawn = Phaser.Math.Clamp(1 - reloadMs / intervalMs, 0, 1);
   const frame = Math.min(last, Math.floor(drawn * CROSSBOW_DRAW_FRAMES.length));
   return { frame, loaded: frame === last };
 }
@@ -62,6 +70,9 @@ export class CrossbowView {
   private readonly base: ScreenPoint;
   private readonly cellWidth: number;
   private readonly squash: Pulse = { v: 0 };
+  /** Las mejoras de la partida (T-073): como se ve y cuanto tarda en tensarse. */
+  private readonly look: CrossbowLook;
+  private readonly intervalMs: number;
   private pose = '';
   private lifted = false;
   private flashTimer?: Phaser.Time.TimerEvent;
@@ -73,7 +84,10 @@ export class CrossbowView {
     cell: Cell,
     crossbow: Crossbow,
     sprout: boolean,
+    upgrades: Upgrades = NO_UPGRADES,
   ) {
+    this.look = crossbowLook(upgrades);
+    this.intervalMs = crossbowStats(upgrades).fireIntervalMs;
     const foot = { x: cell.col + 0.5, y: cell.lane + PLANT_LOOK.footY };
     this.base = perspective.toScreen(foot);
     this.cellWidth = perspective.cellWidthAt(foot);
@@ -85,7 +99,7 @@ export class CrossbowView {
       .setAlpha(sprout ? 0 : 1)
       .setDepth(depth - 0.5);
     this.body = scene.add
-      .image(0, 0, crossbowTexture(0, false))
+      .image(0, 0, crossbowTexture(0, false, this.look))
       .setOrigin(CROSSBOW_SIZE.footX / CROSSBOW_SIZE.width, CROSSBOW_SIZE.footY / CROSSBOW_SIZE.height)
       .setScale(crossbowScale(this.cellWidth));
     this.figure = scene.add.container(0, 0, [this.body]);
@@ -125,13 +139,13 @@ export class CrossbowView {
   /** Sigue a la ballesta del estado: la cuerda que se tensa con la recarga y el tinte de lo gastada que esta. */
   sync(crossbow: Crossbow | null): void {
     if (!crossbow || !this.holder.active) return;
-    const { frame, loaded } = crossbowPose(crossbow.reloadMs);
+    const { frame, loaded } = crossbowPose(crossbow.reloadMs, this.intervalMs);
     const pose = `${frame}:${loaded}`;
     if (pose !== this.pose) {
       // Cada salto de la cuerda (la manivela que da otra vuelta) se nota con un tiron pequeno; al cargar, algo mas.
       if (this.pose !== '' && frame > 0) this.pulse(this.squash, loaded ? 200 : 120);
       this.pose = pose;
-      this.body.setTexture(crossbowTexture(frame, loaded));
+      this.body.setTexture(crossbowTexture(frame, loaded, this.look));
     }
     this.setTintFor(crossbow);
     const squash = this.squash.v;
@@ -143,7 +157,7 @@ export class CrossbowView {
     if (!this.holder.active) return;
     const { back, squash, ms } = CROSSBOW_LOOK.recoil;
     this.pose = '0:false';
-    this.body.setTexture(crossbowTexture(0, false));
+    this.body.setTexture(crossbowTexture(0, false, this.look));
     this.scene.tweens.killTweensOf(this.figure);
     this.figure.setPosition(-this.cellWidth * back, 0).setScale(1 + squash, 1 - squash);
     this.scene.tweens.add({ targets: this.figure, x: 0, scaleX: 1, scaleY: 1, duration: ms, ease: 'Back.Out' });

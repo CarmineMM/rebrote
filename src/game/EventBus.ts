@@ -10,6 +10,7 @@ import type { ElementType } from './core/plants';
 import type { CarriedPower, PowerBlocker, PowerId } from './core/powers';
 import type { RoundPhase } from './core/rounds';
 import type { SeedPayout } from './core/seeds';
+import type { Upgrades } from './core/workshop';
 
 /** Canal unico entre React (interfaz) y Phaser (juego). */
 export const EventBus = new Phaser.Events.EventEmitter();
@@ -153,6 +154,16 @@ export const GameEvents = {
    */
   nurseryArt: 'nursery-art',
   /**
+   * React -> Phaser. Sin payload. El Taller de Ada (T-073) pide la foto de la ballesta con las mejoras que tiene el jugador:
+   * al abrirse, al arrancar la escena y tras cada mejora.
+   */
+  workshopArtRequested: 'workshop-art-requested',
+  /**
+   * Phaser -> React. Payload: string (data URL). La ballesta con las mejoras del Taller del jugador (T-073), compuesta con
+   * sus texturas, recortada sobre transparente. La manda la portada al pedirsela (`workshopArtRequested`).
+   */
+  workshopArt: 'workshop-art',
+  /**
    * Phaser -> React. Payload: CinematicCutouts (`view/portrait.ts`). Creeper, el gusano y la disparadora recortados con sus
    * texturas, para los planos de la cinematica de la rebelion (T-049). Lo mandan la portada y el tablero al arrancar.
    */
@@ -189,6 +200,8 @@ export interface MatchRequest {
    * el 1. En desarrollo, `?nivelbase=`. Una partida que se continua ya lleva el suyo.
    */
   baseLevel?: number;
+  /** Mejoras del Taller de Ada de la partida nueva (T-073): las compradas; sin ellas, ninguna. En desarrollo, `?taller=`. */
+  upgrades?: Upgrades;
   pendingUnlock?: UnlockInfo | null;
 }
 
@@ -237,6 +250,11 @@ export interface PlantPanel {
   /** Lo que devuelve arrancarlo (T-046) o desmontarla, o null si en esta partida aun no se puede arrancar. */
   uproot: number | null;
   /**
+   * Ballesta con mejoras del Taller de Ada (T-073): los pasos de la cuerda y del virote y cuantos tiene cada una. Null en lo
+   * demas y en una ballesta sin mejorar ("Sin nivel (de momento)").
+   */
+  steps: { cord: number; cordMax: number; bolt: number; boltMax: number } | null;
+  /**
    * Donde se apoya el panel: sobre la cabeza de la planta, o bajo sus pies si arriba no cabe; si tampoco (un movil en
    * horizontal, en las filas de abajo), a la altura de su cuerpo, a su derecha o a su izquierda.
    */
@@ -251,6 +269,8 @@ export interface PlantPanel {
 export interface SeedSummary {
   payout: SeedPayout;
   balance: number;
+  /** Saldo de engranajes tras cobrar (T-073): lo cobrado va en `payout.gears`. */
+  gears: number;
 }
 
 export interface LossInfo {
@@ -399,7 +419,7 @@ export interface InfoStat {
 export interface InfoTag {
   text: string;
   /**
-   * `nursery`: lo que viene del Invernadero, como el nivel base (T-023). `recruit`: una tropa que vuelve en otro brote con su
+   * `nursery`: lo que viene del Invernadero, como el nivel base (T-023) o las mejoras del Taller de Ada (T-073). `recruit`: una tropa que vuelve en otro brote con su
    * color (T-041, "Reclutado por Morris").
    */
   tone: 'fire' | 'ice' | 'haste' | 'alert' | 'calm' | 'nursery' | 'recruit';

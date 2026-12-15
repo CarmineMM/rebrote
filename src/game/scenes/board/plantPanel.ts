@@ -1,11 +1,13 @@
 /**
  * Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`): la disparadora con su nivel y lo
- * que cuesta subirla, el muro que se puede arrancar (T-046) o la ballesta de Ada, que no sube y se desmonta. Lo pinta React
- * (`LevelPanel`); aqui se arma con las reglas de core y los puntos de la pagina donde se apoya.
+ * que cuesta subirla, el muro que se puede arrancar (T-046) o la ballesta de Ada, que no sube y se desmonta. Con mejoras
+ * del Taller (T-073), la ballesta dice sus pasos. Lo pinta React (`LevelPanel`); aqui se arma con las reglas de core y los
+ * puntos de la pagina donde se apoya.
  */
 import type { Cell } from '../../core/board';
 import { crossbowAt, levelUpOffer, plantAt, uprootRefund, wallAt, type MatchState } from '../../core/match';
 import { isUnlocked } from '../../core/rounds';
+import { hasUpgrades, upgradeStep, upgradeSteps } from '../../core/workshop';
 import type { PagePoint, PlantPanel } from '../../EventBus';
 import { medalTier, showsMedal } from '../../view/levelMedal';
 import type { ScreenPoint } from '../../view/perspective';
@@ -40,6 +42,10 @@ export function plantPanelOf(match: MatchState, cell: Cell, foot: ScreenPoint, t
       affordable: offer.blocker === null,
     },
     uproot,
+    steps:
+      crossbow && hasUpgrades(match.upgrades)
+        ? { cord: upgradeStep(match.upgrades, 'cord'), cordMax: upgradeSteps('cord'), bolt: upgradeStep(match.upgrades, 'bolt'), boltMax: upgradeSteps('bolt') }
+        : null,
     above: toPage(foot.x, foot.y - cellWidth * LOOK.panelAbove),
     below: toPage(foot.x, foot.y + cellWidth * LOOK.panelBelow),
     right: toPage(foot.x + cellWidth * LOOK.panelSide.x, foot.y - cellWidth * LOOK.panelSide.y),

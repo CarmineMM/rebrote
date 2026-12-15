@@ -2,16 +2,17 @@
  * Virote de la ballesta en vuelo (T-064, `BoltView`): cruza su carril y deja un destello en cada enemigo que atraviesa.
  *
  * Sale de la boca de la ballesta con su sombrita, el destello de laton es mas grande en el primero y se apaga al gastarse o
- * al salir del tablero.
+ * al salir del tablero. Con la mejora del virote del Taller (T-073), con su punta.
  */
 import * as Phaser from 'phaser';
 import type { BoardPoint } from '../core/board';
 import type { Bolt } from '../core/gadgets';
+import { NO_UPGRADES, upgradeStep, type Upgrades } from '../core/workshop';
 import { CROSSBOW_LOOK } from './crossbowView';
 import type { Effects } from './effects';
 import { entityDepth, perspective } from './layout';
 import { PLANT_LOOK } from './plantView';
-import { BOLT_SIZE, CROSSBOW_SIZE, PIERCE_FLASH_SIZE, TEX, artInv } from './textures';
+import { BOLT_SIZE, CROSSBOW_SIZE, PIERCE_FLASH_SIZE, TEX, artInv, boltTexture } from './textures';
 
 const BOLT_LOOK = {
   /** Pixeles de diseno por casilla de las texturas de la ballesta y del virote. */
@@ -43,6 +44,7 @@ export class BoltView {
     private readonly fx: Effects,
     bolt: Bolt,
     fresh: boolean,
+    upgrades: Upgrades = NO_UPGRADES,
   ) {
     this.footY = bolt.lane + PLANT_LOOK.footY;
     this.cellWidth = perspective.cellWidthAt({ x: bolt.x, y: this.footY });
@@ -54,7 +56,7 @@ export class BoltView {
       .setAlpha(0.6)
       .setDepth(depth - 0.1);
     this.bolt = scene.add
-      .image(0, 0, TEX.bolt)
+      .image(0, 0, boltTexture(upgradeStep(upgrades, 'bolt')))
       .setOrigin(BOLT_SIZE.tipX / BOLT_SIZE.width, BOLT_SIZE.cy / BOLT_SIZE.height)
       .setScale((this.cellWidth / BOLT_LOOK.unitsPerCell) * artInv())
       .setDepth(depth);

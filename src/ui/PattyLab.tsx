@@ -1,9 +1,9 @@
 /**
  * Laboratorio de Patty (T-036, `PattyLab`): los inventos y el vivero, siempre abiertos en el Invernadero; fabricar y
  * mejorar un invento (T-022) y subir el nivel base de la disparadora (T-023). `powerStats` resume lo que hace un invento
- * en cada nivel; `LevelLeaves` adorna el vivero.
+ * en cada nivel; `LevelLeaves` adorna el vivero. `BuyButton` y `CheerText` los comparte con el Taller de Ada (T-073).
  */
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { shopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
 import { BASE_LEVEL, POWER_LEVELS, POWERS } from '../game/config/balance';
@@ -14,6 +14,7 @@ import { buyBlocker, nextPowerPrice, nextUpgrade, ownedLevel, upgradeBlocker } f
 import type { NurseryArt } from '../game/EventBus';
 import type { Progress } from '../game/progress';
 import { formatAmount, formatHpBonus, formatNumber, formatPercent, type Dictionary } from '../i18n';
+import { GearIcon } from './GearIcon';
 import { PowerIcon } from './PowerPanel';
 import { SeedIcon } from './SeedIcon';
 import { useLanguage, useText } from './useText';
@@ -58,8 +59,8 @@ export function LevelLeaves({
 }
 
 /** Lo ultimo que salio bien, para celebrarlo sobre su tarro o su lata: la clave cambia en cada compra y la animacion vuelve a empezar. */
-interface Cheer {
-  readonly id: PowerId | 'plant';
+export interface Cheer<Id extends string = PowerId | 'plant'> {
+  readonly id: Id;
   readonly text: string;
   readonly key: number;
 }
@@ -112,30 +113,34 @@ export function PattyLab({ progress, art, onBuy, onUpgrade, onBuyBaseLevel }: Pa
   };
 
   return (
-    <div className="plab-area">
-      <section className="plab" aria-label={t.shop.title}>
-        <h2 className="plab-title">{t.shop.title}</h2>
-        <p className="plab-hint">{t.shop.hint(POWERS.maxCarried)}</p>
-        <h3 className="plab-group">{t.hud.powers.label}</h3>
-        <ul className="plab-shelf">
-          {POWER_IDS.map((id, i) => (
-            <PowerOffer key={id} id={id} index={i} progress={progress} cheer={cheer?.id === id ? cheer : null} onAct={() => actPower(id)} />
-          ))}
-        </ul>
-        <h3 className="plab-group">{t.plantShop.title}</h3>
-        <PlantOffer progress={progress} art={art} cheer={cheer?.id === 'plant' ? cheer : null} onAct={actPlant} />
-      </section>
-    </div>
+    <section className="plab" aria-label={t.shop.title}>
+      <h2 className="plab-title">{t.shop.title}</h2>
+      <p className="plab-hint">{t.shop.hint(POWERS.maxCarried)}</p>
+      <h3 className="plab-group">{t.hud.powers.label}</h3>
+      <ul className="plab-shelf">
+        {POWER_IDS.map((id, i) => (
+          <PowerOffer key={id} id={id} index={i} progress={progress} cheer={cheer?.id === id ? cheer : null} onAct={() => actPower(id)} />
+        ))}
+      </ul>
+      <h3 className="plab-group">{t.plantShop.title}</h3>
+      <PlantOffer progress={progress} art={art} cheer={cheer?.id === 'plant' ? cheer : null} onAct={actPlant} />
+    </section>
   );
 }
 
-function BuyButton({
+/**
+ * Boton de fabricar o mejorar, con su precio: en semillas (el Laboratorio) o en engranajes (el Taller de Ada, T-073). Sin
+ * bastante, gris piedra y el precio en rojo (`blocker` 'seeds' o 'gears'); con todo, solo `maxedText` ('max-level' o
+ * 'max-step'). No suena: lo que se hace suena con lo suyo.
+ */
+export function BuyButton({
   name,
   action,
   price,
   blocker,
   maxedText,
   onClick,
+  currency = 'seeds',
 }: {
   name: string;
   action: string;
@@ -143,22 +148,25 @@ function BuyButton({
   blocker: string | null;
   maxedText: string;
   onClick: () => void;
+  currency?: 'seeds' | 'gears';
 }) {
   const t = useText();
   const language = useLanguage();
-  const short = blocker === 'seeds';
-  const maxed = blocker === 'max-level';
+  const short = blocker === 'seeds' || blocker === 'gears';
+  const maxed = blocker === 'max-level' || blocker === 'max-step';
+  const gears = currency === 'gears';
+  const shortText = gears ? t.workshop.noGears : t.shop.noSeeds;
+  const icon: ReactNode = gears ? <GearIcon /> : <SeedIcon />;
   const priceText = price === null ? '' : formatAmount(price, language);
-  const label = maxed
-    ? `${name}: ${maxedText}`
-    : `${action} ${name}: ${price === null ? '' : t.shop.price(priceText, price)}${short ? ` (${t.shop.noSeeds})` : ''}`;
+  const priceLabel = price === null ? '' : gears ? t.workshop.price(priceText, price) : t.shop.price(priceText, price);
+  const label = maxed ? `${name}: ${maxedText}` : `${action} ${name}: ${priceLabel}${short ? ` (${shortText})` : ''}`;
   return (
     <button
       type="button"
       className={`btn btn-primary shop-buy${blocker ? ' is-off' : ''}`}
       aria-disabled={blocker !== null}
       aria-label={label}
-      title={short ? t.shop.noSeeds : undefined}
+      title={short ? shortText : undefined}
       // Fabricar y mejorar suenan con lo suyo (`shopCue`); lo que no se puede, callado.
       data-silent
       onClick={onClick}
@@ -169,7 +177,7 @@ function BuyButton({
         <>
           <span className="shop-buy-action">{action}</span>
           <span className={`shop-price${short ? ' is-short' : ''}`} aria-hidden="true">
-            <SeedIcon /> {priceText}
+            {icon} {priceText}
           </span>
         </>
       )}
@@ -177,7 +185,7 @@ function BuyButton({
   );
 }
 
-function CheerText({ cheer }: { cheer: Cheer | null }) {
+export function CheerText({ cheer }: { cheer: Cheer<string> | null }) {
   return cheer ? (
     <span key={cheer.key} className="shop-cheer" aria-live="polite">
       {cheer.text}

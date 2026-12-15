@@ -3,12 +3,16 @@
  * pausa y la derrota, con una copa que salta y destellos. Lleva al Invernadero (T-019), donde la ruta ya ensena el jefe
  * superado y lo que viene; "Jugar otra vez" empieza el mismo brote desde la ronda 1. Ensena las semillas que se lleva
  * (T-020): de las rondas, del jefe y de las vidas que le quedan, y su saldo nuevo. La primera vez que cae Creeper avisa
- * de que la tienda esta abierta (T-022).
+ * de que la tienda esta abierta (T-022). Con el Taller de Ada abierto, debajo, los engranajes cobrados (T-073); la
+ * primera vez que cae Melissa, ademas, avisa de que el Taller esta abierto.
  */
 import { useEffect, useId, useRef } from 'react';
 import type { OutbreakId } from '../game/core/outbreaks';
+import { opensWorkshop } from '../game/core/gears';
 import { opensShop } from '../game/core/shop';
 import type { SeedSummary } from '../game/EventBus';
+import { GearIcon } from './GearIcon';
+import { GearsEarned } from './GearsEarned';
 import { GreenhouseIcon } from './GreenhouseIcon';
 import { outbreakBoss, outbreakTitle } from './outbreakName';
 import { SeedsEarned } from './SeedsEarned';
@@ -34,6 +38,7 @@ export function VictoryScreen({ outbreak, rounds, seeds, onRestart, onGreenhouse
   const t = useText();
   const boss = outbreakBoss(outbreak);
   const shopOpened = seeds !== null && opensShop(outbreak, seeds.payout.replay);
+  const workshopOpened = seeds !== null && opensWorkshop(outbreak, seeds.payout.replay);
 
   useEffect(() => {
     button.current?.focus();
@@ -69,11 +74,20 @@ export function VictoryScreen({ outbreak, rounds, seeds, onRestart, onGreenhouse
         </h2>
         <p className="victory-text">{t.victory.text(rounds)}</p>
         {seeds && <SeedsEarned seeds={seeds} />}
+        {seeds && seeds.payout.gears > 0 && <GearsEarned earned={seeds.payout.gears} balance={seeds.gears} />}
         {shopOpened && (
           <p className="victory-shop" role="status">
             <ShopIcon />
             <span>
               <strong>{t.victory.shopOpened}</strong> <span className="victory-shop-text">{t.victory.shopOpenedText}</span>
+            </span>
+          </p>
+        )}
+        {workshopOpened && (
+          <p className="victory-shop is-workshop" role="status">
+            <GearIcon />
+            <span>
+              <strong>{t.victory.workshopOpened}</strong> <span className="victory-shop-text">{t.victory.workshopOpenedText}</span>
             </span>
           </p>
         )}

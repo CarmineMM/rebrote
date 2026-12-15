@@ -9,6 +9,7 @@ import { FIRST_OUTBREAK, outbreakFromParam, type OutbreakId } from './game/core/
 import { baseLevelFromParam } from './game/core/baseLevel';
 import { powersFromParam, type PowerId } from './game/core/powers';
 import { carriedLoadout } from './game/core/shop';
+import { upgradesFromParam } from './game/core/workshop';
 import { isGreenhouseOpen } from './game/core/route';
 import { NORMAL_SPEED, nextSpeed, type GameSpeed } from './game/core/speed';
 import { reachedAct } from './game/core/acts';
@@ -56,6 +57,7 @@ import { NO_AUTO_FULLSCREEN, useFullscreen } from './ui/useFullscreen';
 import { SpeedButton } from './ui/SpeedButton';
 import { useHudFit } from './ui/useHudFit';
 import { useKeyboardArea } from './ui/useKeyboardArea';
+import { useLabActions } from './ui/useLabActions';
 import { useNeedsLandscape } from './ui/useLandscapeOnly';
 import { useUpdateWhenIdle } from './ui/usePwa';
 import { sfx } from './game/audio/sfx';
@@ -96,6 +98,9 @@ const DEV_POWERS = import.meta.env.DEV ? powersFromParam(new URLSearchParams(win
  * nivel base, en vez del comprado por el jugador.
  */
 const DEV_BASE_LEVEL = import.meta.env.DEV ? baseLevelFromParam(new URLSearchParams(window.location.search).get('nivelbase')) : null;
+
+/** Solo en desarrollo (T-073): con `?taller=3,5`, las ballestas de las partidas nuevas llevan esos pasos de la cuerda y del virote. */
+const DEV_UPGRADES = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('taller')) : null;
 
 /** Escena que tiene que estar lista para cada pantalla. */
 const SCENE_OF: Record<GameScreen, string> = { title: SCENES.title, board: SCENES.board };
@@ -431,11 +436,12 @@ export function App() {
       resetHud();
       setScreen('board');
       // Una partida nueva trae los poderes comprados que el jugador eligio (T-022); en desarrollo, `?poderes=` elige otros.
-      // Y sus disparadoras nacen en el nivel base comprado (T-023); en desarrollo, `?nivelbase=` elige otro.
+      // Y sus disparadoras nacen en el nivel base comprado (T-023); en desarrollo, `?nivelbase=` elige otro. Sus ballestas
+      // llevan las mejoras del Taller (T-073); en desarrollo, `?taller=C,V` (pasos de la cuerda y del virote).
       const progress = playerProgress.read();
       const fresh = request.resume
         ? request
-        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel };
+        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel, upgrades: DEV_UPGRADES ?? progress.upgrades };
       EventBus.emit(GameEvents.matchRequested, fresh);
       if (settings.fullscreen) fullscreen.enter();
     },
@@ -450,24 +456,8 @@ export function App() {
    */
   const playOutbreak = useCallback((outbreak: OutbreakId) => startMatch({ outbreak }), [startMatch]);
 
-  /** Tienda (T-022): cada compra lee y escribe el progreso en el acto; lo que no se pudo no cambia nada. */
-  const buyPower = useCallback((id: PowerId) => {
-    const result = playerProgress.buyPower(id);
-    setProgress(result.progress);
-    return result.changed;
-  }, []);
-  const upgradePower = useCallback((id: PowerId) => {
-    const result = playerProgress.upgradePower(id);
-    setProgress(result.progress);
-    return result.changed;
-  }, []);
-  /** Plantas del Invernadero (T-023): un paso mas de nivel base. */
-  const buyBaseLevel = useCallback(() => {
-    const result = playerProgress.buyBaseLevel();
-    setProgress(result.progress);
-    return result.changed;
-  }, []);
-  const toggleCarried = useCallback((id: PowerId) => setProgress(playerProgress.toggleCarried(id).progress), []);
+  /** Laboratorio de Patty y Taller de Ada (T-022, T-023, T-073): cada accion lee y escribe el progreso en el acto. */
+  const lab = useLabActions(setProgress);
 
   const loadGame = useCallback(() => {
     const save = readSave();
@@ -618,10 +608,7 @@ export function App() {
               nurseryArt={nurseryArt}
               onResume={loadGame}
               onPlay={playOutbreak}
-              onBuy={buyPower}
-              onUpgrade={upgradePower}
-              onBuyBaseLevel={buyBaseLevel}
-              onToggleCarried={toggleCarried}
+              lab={lab}
               onReplay={story.replay}
               onBack={() => setPlace('cover')}
               quiet={storyOn || betaOn}

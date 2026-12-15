@@ -1,6 +1,6 @@
 # [Taller] Engranajes y el Taller de Ada: la cuerda y el virote de la ballesta
 
-- **Estado:** Pendiente
+- **Estado:** Completada (16 dic 2026, 0.22.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** ninguna
@@ -56,43 +56,43 @@ Cerradas por Carmine el 15 dic 2026. Suyo: la moneda nueva para los artilugios d
 
 ### Los engranajes
 
-- [ ] El progreso del jugador guarda sus engranajes, un entero desde 0, dentro de su perfil (regla 13).
-- [ ] Ganar un brote con Melissa ya vencida, o vencerla por primera vez, da engranajes según EN-02. Perder no da ninguno.
-- [ ] La pantalla de victoria enseña lo cobrado, con su icono, debajo de las semillas. Si la partida no da engranajes, no sale la línea.
-- [ ] Una partida acabada que se recrea (al cambiar la calidad o el idioma) no paga otra vez, como las semillas.
-- [ ] El saldo se ve en el Invernadero junto al de semillas, desde que el Taller está abierto.
+- [x] El progreso del jugador guarda sus engranajes, un entero desde 0, dentro de su perfil (regla 13).
+- [x] Ganar un brote con Melissa ya vencida, o vencerla por primera vez, da engranajes según EN-02. Perder no da ninguno.
+- [x] La pantalla de victoria enseña lo cobrado, con su icono, debajo de las semillas. Si la partida no da engranajes, no sale la línea.
+- [x] Una partida acabada que se recrea (al cambiar la calidad o el idioma) no paga otra vez, como las semillas.
+- [x] El saldo se ve en el Invernadero junto al de semillas, desde que el Taller está abierto.
 
 ### El Taller de Ada
 
-- [ ] Se abre al vencer a Melissa por primera vez (EN-06); la victoria lo avisa con "¡Taller abierto!". Antes no se ve.
-- [ ] Enseña la ballesta con sus dos mejoras. Cada una: su nombre, qué hace, sus 5 pasos, lo que da ahora y lo que dará el siguiente, y el precio.
-- [ ] Las dos mejoras se compran por separado y en cualquier orden.
-- [ ] Sin engranajes suficientes, el botón sale gris y el precio en rojo. Con los 5 pasos, "Al máximo". Dos clics seguidos nunca cobran dos veces.
-- [ ] Lo comprado no se devuelve.
-- [ ] El jugador nunca lee "comprar", "tienda" ni "nivel": el botón dice "Mejorar" y lo hace Ada.
+- [x] Se abre al vencer a Melissa por primera vez (EN-06); la victoria lo avisa con "¡Taller abierto!". Antes no se ve.
+- [x] Enseña la ballesta con sus dos mejoras. Cada una: su nombre, qué hace, sus 5 pasos, lo que da ahora y lo que dará el siguiente, y el precio.
+- [x] Las dos mejoras se compran por separado y en cualquier orden.
+- [x] Sin engranajes suficientes, el botón sale gris y el precio en rojo. Con los 5 pasos, "Al máximo". Dos clics seguidos nunca cobran dos veces.
+- [x] Lo comprado no se devuelve.
+- [x] El jugador nunca lee "comprar", "tienda" ni "nivel": el botón dice "Mejorar" y lo hace Ada.
 
 ### En la partida
 
-- [ ] Las ballestas de una partida nueva disparan con la recarga y el daño de las mejoras compradas (EN-04), también al rejugar brotes anteriores (regla 15).
-- [ ] Las mejoras se copian al empezar el brote (EN-09). "Jugar otra vez" repite las de la partida que acaba.
-- [ ] El daño a los de detrás es un tercio del daño mejorado. Sigue atravesando a 3.
-- [ ] Montarla cuesta lo mismo y tiene la misma vida.
-- [ ] La ballesta enseña sus mejoras (EN-07), en el tablero y en la foto de su ficha. La ficha y el panel dicen los pasos de cada una y sus números de verdad.
-- [ ] La cuerda se sigue tensando durante toda la recarga, sea de 4 s o de 1,8 s.
+- [x] Las ballestas de una partida nueva disparan con la recarga y el daño de las mejoras compradas (EN-04), también al rejugar brotes anteriores (regla 15).
+- [x] Las mejoras se copian al empezar el brote (EN-09). "Jugar otra vez" repite las de la partida que acaba.
+- [x] El daño a los de detrás es un tercio del daño mejorado. Sigue atravesando a 3.
+- [x] Montarla cuesta lo mismo y tiene la misma vida.
+- [x] La ballesta enseña sus mejoras (EN-07), en el tablero y en la foto de su ficha. La ficha y el panel dicen los pasos de cada una y sus números de verdad.
+- [x] La cuerda se sigue tensando durante toda la recarga, sea de 4 s o de 1,8 s.
 
 ### Calidad
 
-- [ ] Reglas en `core`, puras y con test (cobro de engranajes, precios, bloqueos de compra y números de la ballesta por paso), siguiendo el modelo de `baseLevel.ts`. Números en `balance` (regla 2), PROVISIONAL.
-- [ ] Sube `PROGRESS_VERSION` y, si cambia la forma de `MatchState`, `SAVE_VERSION` (reglas 8 y 11). Sin migraciones.
-- [ ] ADR nuevo (regla 7): la segunda moneda permanente, de dónde sale, en qué se gasta y por qué no son niveles.
-- [ ] Sonidos con dos o tres alternativas para elegir de oído (regla 10): cobrar engranajes y mejorar en el Taller.
-- [ ] Icono del engranaje hecho por código, distinto de la semilla y de la moneda a tamaño pequeño.
-- [ ] Textos en español e inglés (regla 6). "Engranajes", "Taller de Ada" y "mejora" entran en el vocabulario de `01-mecanicas.md` y en la regla 5 de `CLAUDE.md`.
-- [ ] Simulación: los brotes 1 a 6 con la ballesta sin mejorar dan lo mismo que antes; con las dos mejoras en el paso 3 y con las dos enteras, se anota en `10-taller-y-refugio.md` cuánto cambian la duración y las victorias.
-- [ ] El Taller cabe en 1600 × 900, 812 × 375 y 568 × 320.
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12: da al jugador algo nuevo que hacer, versión menor) y línea nueva en `CHANGELOG.md`.
+- [x] Reglas en `core`, puras y con test (cobro de engranajes, precios, bloqueos de compra y números de la ballesta por paso), siguiendo el modelo de `baseLevel.ts`. Números en `balance` (regla 2), PROVISIONAL.
+- [x] Sube `PROGRESS_VERSION` y, si cambia la forma de `MatchState`, `SAVE_VERSION` (reglas 8 y 11). Sin migraciones.
+- [x] ADR nuevo (regla 7): la segunda moneda permanente, de dónde sale, en qué se gasta y por qué no son niveles.
+- [x] Sonidos con dos o tres alternativas para elegir de oído (regla 10): cobrar engranajes y mejorar en el Taller.
+- [x] Icono del engranaje hecho por código, distinto de la semilla y de la moneda a tamaño pequeño.
+- [x] Textos en español e inglés (regla 6). "Engranajes", "Taller de Ada" y "mejora" entran en el vocabulario de `01-mecanicas.md` y en la regla 5 de `CLAUDE.md`.
+- [x] Simulación: los brotes 1 a 6 con la ballesta sin mejorar dan lo mismo que antes; con las dos mejoras en el paso 3 y con las dos enteras, se anota en `10-taller-y-refugio.md` cuánto cambian la duración y las victorias.
+- [x] El Taller cabe en 1600 × 900, 812 × 375 y 568 × 320.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12: da al jugador algo nuevo que hacer, versión menor) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 

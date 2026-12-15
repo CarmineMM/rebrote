@@ -51,6 +51,7 @@ import {
   type Wall,
 } from '../core/match';
 import type { Crossbow } from '../core/gadgets';
+import type { Upgrades } from '../core/workshop';
 import {
   ICE_WALL_MAX_SPAN,
   grenadeAt,
@@ -69,7 +70,7 @@ import {
 } from '../core/powers';
 import { FIRST_OUTBREAK, outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
 import { plantMaxHp } from '../core/plants';
-import { settleSeeds, type SeedPayout } from '../core/seeds';
+import type { SeedPayout } from '../core/seeds';
 import { NORMAL_SPEED, gameDelta, validSpeed, type GameSpeed } from '../core/speed';
 import {
   availableCards,
@@ -110,7 +111,7 @@ import { BrainView } from '../view/brainView';
 import { MorrisView } from '../view/morrisView';
 import { BugView } from '../view/bugView';
 import { CreeperView, OMEN_LEAP_MS, bossLoadProgress } from '../view/creeperView';
-import { CrossbowView, carriedCrossbow } from '../view/crossbowView';
+import { CrossbowView, carriedCrossbow, crossbowLook } from '../view/crossbowView';
 import { ElkClonerView } from '../view/elkClonerView';
 import { Effects, type FloatTextOptions } from '../view/effects';
 import { DRAG_LOOK, FusionDragView, carriedMine, carriedShooter, carriedWall, dragGround } from '../view/fusionDragView';
@@ -142,7 +143,7 @@ import {
 import { wallWear } from '../view/wallArt';
 import { WORM_LOOK, WormView, type EnemyView } from '../view/wormView';
 import { formatAmount, text } from '../../i18n';
-import { giftsReceived, isOutbreakDefeated, playerProgress } from '../progress';
+import { isOutbreakDefeated, playerProgress } from '../progress';
 import { clearSave, writeSave } from '../save';
 import { SCENES } from './keys';
 import { FpsMeter, applyPostFx, emitIfChanged, fitCamera } from './sceneKit';
@@ -175,6 +176,8 @@ export interface BoardSceneData {
   loadout?: CarriedPower[];
   /** Nivel base de la partida nueva (T-023): el comprado en el Invernadero; sin el, el 1. Una que se continua lleva el suyo. */
   baseLevel?: number;
+  /** Mejoras del Taller de Ada de la partida nueva (T-073): las compradas; sin ellas, ninguna. Una que se continua lleva las suyas. */
+  upgrades?: Upgrades;
 }
 
 /**
@@ -233,9 +236,8 @@ export class BoardScene extends Phaser.Scene {
   private iceGhosts: Phaser.GameObjects.Image[] = [];
   /** Ultimo panel de poderes enviado al HUD, para avisar solo cuando cambia. */
   private powersKey = '';
-  /** Poderes de la partida nueva (T-021): se guardan para "Jugar otra vez". */
-  private loadout: CarriedPower[] | undefined;
-  private baseLevel: number | undefined;
+  /** Lo que trae la partida nueva del Invernadero: poderes (T-021), nivel base (T-023) y mejoras del Taller (T-073). */
+  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades'> = {};
   /** Siguiente copion que suelta la tecla K en desarrollo (T-025). */
   private debugCopycat = 0;
   /** Que Lurker suelta la tecla L la proxima vez (T-038). */
@@ -295,8 +297,7 @@ export class BoardScene extends Phaser.Scene {
     this.outbreak = data.outbreak ?? FIRST_OUTBREAK;
     this.restoredUnlock = data.pendingUnlock ?? null;
     this.wantPaused = data.paused ?? false;
-    this.loadout = data.loadout;
-    this.baseLevel = data.baseLevel;
+    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades };
     this.created = false;
   }
 
@@ -310,7 +311,7 @@ export class BoardScene extends Phaser.Scene {
       const progress = playerProgress.read();
       const replay = isOutbreakDefeated(progress, this.outbreak);
       const carried = carriedFeatures(this.outbreak, progress.defeated);
-      this.match = createMatch(undefined, 0, this.outbreak, replay, this.loadout, this.baseLevel, carried);
+      this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades);
     }
     this.selected = null;
     this.hoverCell = null;
@@ -349,7 +350,7 @@ export class BoardScene extends Phaser.Scene {
     this.tourBoardKey = '';
     this.coins = new CoinDrops(this, this.quality, { fx: () => this.fx, collect: (amount) => this.credit(amount), toPage: (x, y) => this.worldToPage(x, y) });
 
-    registerTextures(this, this.quality.renderScale);
+    registerTextures(this, this.quality.renderScale, crossbowLook(this.match.upgrades));
     // T-060: las tropas que vuelven, tenidas, y los shaders del lote, compilados ya: no en mitad del ataque.
     pretintOutbreak(this, this.match.outbreak);
     warmBatchShaders(this.game);
@@ -489,7 +490,7 @@ export class BoardScene extends Phaser.Scene {
     this.match.grenades.forEach((grenade) => this.grenadeViews.set(grenade.id, new GrenadeView(this, this.fx, grenade, false)));
     this.match.enemies.forEach((enemy) => this.addWormView(enemy, false));
     this.match.bullets.forEach((bullet) => this.bulletViews.set(bullet.id, new BulletView(this, this.fx, bullet, false)));
-    this.match.bolts.forEach((bolt) => this.boltViews.set(bolt.id, new BoltView(this, this.fx, bolt, false)));
+    this.match.bolts.forEach((bolt) => this.boltViews.set(bolt.id, new BoltView(this, this.fx, bolt, false, this.match.upgrades)));
     this.match.spits.forEach((spit) => this.spitViews.set(spit.id, new SpitView(this, this.fx, spit, false)));
     this.match.verses.forEach((verse) => this.verseViews.set(verse.id, new VerseView(this, this.fx, verse, false)));
   }
@@ -669,7 +670,8 @@ export class BoardScene extends Phaser.Scene {
       this.speed = validSpeed(speed);
     };
     // Partida nueva desde cero, del mismo brote: no continua la anterior (sin `resume`) y arranca sin pausa.
-    const onRestart = () => this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.loadout, baseLevel: this.match.baseLevel } satisfies BoardSceneData);
+    const onRestart = () =>
+      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades } satisfies BoardSceneData);
     // T-011: se guarda al ocultar o cerrar la pestana, y al salir al menu de inicio, que pasa a la portada.
     const onSave = () => this.saveGame();
     // T-019: la escena de portada arranca ya en el sitio al que se vuelve (la portada o, desde la victoria, el Invernadero).
@@ -1020,7 +1022,7 @@ export class BoardScene extends Phaser.Scene {
       // La ballesta de Ada (T-064): suelta la cuerda, el virote deja un destello en cada uno que atraviesa y se apaga.
       case 'boltShot':
         this.crossbowViews.get(cellKey(event.cell))?.shoot();
-        this.boltViews.set(event.bolt.id, new BoltView(this, this.fx, event.bolt, true));
+        this.boltViews.set(event.bolt.id, new BoltView(this, this.fx, event.bolt, true, this.match.upgrades));
         break;
       case 'boltHit':
         this.boltViews.get(event.boltId)?.pierce(event.at, event.order);
@@ -1325,7 +1327,7 @@ export class BoardScene extends Phaser.Scene {
   }
 
   private addCrossbowView(cell: Cell, crossbow: Crossbow, sprout: boolean): void {
-    this.crossbowViews.set(cellKey(cell), new CrossbowView(this, this.fx, cell, crossbow, sprout));
+    this.crossbowViews.set(cellKey(cell), new CrossbowView(this, this.fx, cell, crossbow, sprout, this.match.upgrades));
   }
 
   /** Un gusano se colo: aviso en el camino y un temblor corto. React quita el corazon. */
@@ -1401,12 +1403,10 @@ export class BoardScene extends Phaser.Scene {
    * recrea (al cambiar la calidad o el idioma) ya trae su cobro: no paga otra vez, ni gasta otro regalo de consuelo (T-066).
    */
   private settle(): SeedSummary {
-    const { outbreak, seeds } = this.match;
-    this.match = settleSeeds(this.match, Math.random, giftsReceived(playerProgress.read(), outbreak));
-    const payout = this.match.seeds.payout as SeedPayout;
-    const progress = seeds.payout ? playerProgress.read() : playerProgress.recordMatchEnd(isWon(this.match) ? outbreak : null, payout.total, payout.giftSeeds > 0 ? outbreak : null);
+    const settled = playerProgress.settleMatch(this.match);
+    this.match = settled.match;
     clearSave();
-    return { payout, balance: progress.seeds };
+    return { payout: this.match.seeds.payout as SeedPayout, balance: settled.progress.seeds, gears: settled.progress.gears };
   }
 
   /** Balas, escupitajos, versos y granadas (T-021) en vuelo se apagan (la partida acabo y ya no se mueven). */
@@ -1540,7 +1540,7 @@ export class BoardScene extends Phaser.Scene {
     const { screen, scale, cellWidth } = plantPlacement(cell);
     const element = cardElement(card);
     if (card === 'crossbow') {
-      const look = carriedCrossbow();
+      const look = carriedCrossbow(this.match.upgrades);
       this.ghost.setTexture(look.texture).setOrigin(CROSSBOW_SIZE.footX / CROSSBOW_SIZE.width, look.footY).setScale(look.scaleFor(cellWidth));
     } else if (element === 'shield') {
       this.ghost.setTexture(wallTexture(0)).setOrigin(WALL_SIZE.footX / WALL_SIZE.width, WALL_SIZE.footY / WALL_SIZE.height).setScale(wallScale(cellWidth));
@@ -2116,7 +2116,7 @@ export class BoardScene extends Phaser.Scene {
     const { cellWidth } = plantPlacement(cell);
     const foot = view.foot();
     const grab = pointerId === null ? { x: 0, y: 0 } : { x: (foot.x - at.x) / cellWidth, y: (foot.y - at.y) / cellWidth };
-    const carried = new FusionDragView(this, this.fx, plant ? carriedShooter(plant.shooter) : carriedCrossbow(), foot, cellWidth);
+    const carried = new FusionDragView(this, this.fx, plant ? carriedShooter(plant.shooter) : carriedCrossbow(this.match.upgrades), foot, cellWidth);
     view.setLifted(true);
     this.relocation = { from: cell, view: carried, grab, cellWidth, over: null, pointerId, press: { ...at }, dragging: false };
     this.highlight.setVisible(false);
