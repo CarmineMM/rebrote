@@ -83,6 +83,10 @@ Propuesta para completar la explicación en una frase: la IA controla todo lo qu
 
 Esto da una regla útil para todo el juego: lo que el jugador recibe en el brote 1 se lo da Boxer (ya existía); lo que llega después lo crea Patty. Desde el brote 6 (decidido el 13 dic 2026, IN-04 de T-062): los artilugios, que no son plantas, los fabrica Ada.
 
+## Ada confía y el Refugio (decidido el 15 dic 2026)
+
+Decidido por Carmine: tras el brote 6, Ada les dice que van en serio y que puede confiar en ellos, y desde ahí el Invernadero recibe supervivientes a los que se les dan trabajos. Lo que Ada guardaba es que no estaba sola: escondía a gente en su taller. El guion de las viñetas y cómo funciona el Refugio están en `10-taller-y-refugio.md`; lo construyen T-073 a T-077 (las viñetas, T-075). La gente del Refugio se llama "supervivientes".
+
 ## Estructura (decidido en lo grueso)
 
 | Tramo | Qué pasa | Escenario |
@@ -290,5 +294,6 @@ Decidido por Carmine el 13 dic 2026 (ML-14). Sin viñetas: dos comentarios y lo 
 | H-14 | ¿Existe la botánica del Invernadero? | Cerrada: sí, Patty | Carmine |
 | H-15 | ¿Quién creó a la IA? ¿Tuvo algo que ver Boxer? | Abierta. Recomendación: dejarlo como secreto para más adelante | Carmine |
 | H-16 | ¿Por qué se llama Boxer? | Abierta. Un apodo pide una explicación corta en algún momento | Carmine |
-| H-17 | Si salen del refugio, ¿qué es el Invernadero en el segundo acto? | Abierta. Recomendación: por ahora sigue igual (vuelven a él entre brotes); más adelante, un campamento que cambia con el viaje | Carmine |
-| H-18 | ¿De dónde sale Ada? Su taller, por qué está fuera de un refugio, su familia | Abierta. Recomendación: no explicarlo por ahora (tono de dibujos animados): su taller es su refugio. Si algún día se cuenta, que sea algo amable | Carmine |
+| H-17 | Si salen del refugio, ¿qué es el Invernadero en el segundo acto? | Cerrada (15 dic 2026): la casa a la que vuelven entre brotes. Desde el brote 6 recibe a los supervivientes que escondía Ada y crece: el Refugio (`10-taller-y-refugio.md`) | Carmine |
+| H-18 | ¿De dónde sale Ada? Su taller, por qué está fuera de un refugio, su familia | Cerrada en parte (15 dic 2026): su taller era su refugio y en él escondía a gente (H-19). De su familia no se cuenta nada | Carmine |
+| H-19 | ¿Qué cambia cuando Ada dice que confía en ellos, tras el brote 6? | Cerrada (15 dic 2026): cuenta que no estaba sola, que en su taller escondía a gente, y la manda al Invernadero. Guion en `10-taller-y-refugio.md` ("Parte 2"); lo construye T-075 | Carmine |

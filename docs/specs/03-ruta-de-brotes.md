@@ -97,6 +97,11 @@ Blaster iba a ser el brote 2 y ya tenía diseño. Se conserva para cuando llegue
 
 - **Son 26 brotes.** A unos 15 minutos por brote son más de 6 horas de juego, y cada jefe necesita una mecánica propia para que no se sienta relleno. Conviene planificarlos por tramos de 4 o 5 y aceptar que algunos brotes sean más cortos que otros.
 - **Familias.** Virus de arranque: 2, 3, 5, 7. Virus de macro: 6 (Melissa se mandaba por correo, como los gusanos de correo 13 a 15, pero no es un gusano). Gusanos: 1, 4, 8 a 15, 18. Troyanos: 16, 17. Ransomware: 19, 21, 22. Armas industriales: 23 a 25. Cada familia puede traer su mecánica de tropas y su escenario.
+- **Lo que viene (ideas de Carmine del 15 dic 2026, sin diseño cerrado ni task).**
+  - **Brote 7, Chernobyl** (diseñado el 15 dic 2026: `11-brote-7-chernobyl.md`, T-078 a T-080): llega una tropa nueva, la primera desde el brote 3, el Brick: muy lento, con escudo, con muchísima vida y poco daño, y las demás tropas se ponen a cubierto detrás de él; pensado para darle uso a la ballesta. El jefe entra en la última ronda, muy lento, tras su guardia de Bricks, y deja fundidas las casillas que pisa: ahí no se vuelve a sembrar en esa pelea.
+  - **Hacia el brote 9, Nimda:** una tropa o un jefe que dispara por arriba, como una catapulta, desde cualquier sitio a una planta al azar, avisando con tiempo. Y el artilugio que lo para: un paraguas que se monta encima de una planta o de la ballesta y dura para siempre. No antes del 9, para no dar tantas cosas de golpe.
+  - **Elegir qué se lleva:** con el paraguas habrá 6 cartas, y el jugador solo puede llevar 5 (regla anotada desde el principio). Tendrá que elegir antes del brote.
+  - **Los ingenios de Ada** (una rueda dentada que recorre un carril y unos abrojos en el suelo), pagados con engranajes y disponibles tras el brote 6: en `10-taller-y-refugio.md`, parte 4, y T-081.
 - **El orden por peligro es discutible** en los puestos intermedios. Si al diseñar un brote conviene intercambiar dos vecinos, se intercambian.
 - Son nombres de sucesos históricos. Antes de monetizar, revisar el uso de nombres y no usar logotipos ni material de nadie.
 

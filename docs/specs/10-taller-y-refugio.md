@@ -1,0 +1,220 @@
+# El Taller de Ada y el Refugio
+
+Diseño del 15 dic 2026, a partir de lo que pidió Carmine ese día: una moneda nueva para mejorar los artilugios de Ada, dos mejoras sueltas para la ballesta y, tras el brote 6, que Ada confíe en ellos y el Invernadero empiece a recibir supervivientes a los que se les dan trabajos. Es el segundo enganche del juego, junto a la historia: se va mejorando poco a poco, pide rejugar brotes y se puede llegar al final sin tenerlo todo.
+
+Carmine cerró las decisiones el mismo día. Todos los números son PROVISIONAL.
+
+Lo construyen T-073 a T-077 y, los ingenios de Ada, T-081.
+
+## Cómo está hoy la economía (comprobado en 0.21.7)
+
+- **Monedas:** las de la partida. Se gastan en sembrar y montar, y no salen de ella.
+- **Semillas:** lo que el jugador se lleva. Las dan las rondas y el jefe; cada recompensa es un azar entre el 75 y el 100 % de su tope la primera vez y entre el 15 y el 25 % al repetir un brote ya vencido (`SEEDS`, `src/game/config/balance/match.ts`). Los corazones que quedan suman un 10 % cada uno.
+- **En qué se gastan:** inventos del Laboratorio de Patty (45.900 semillas todo) y el nivel base de la disparadora (20.000 del 1 al 5).
+- **Cuánto da el brote 6** (cuentas a mano, con 3 corazones): unas 1200 semillas la primera vez y unas 275 al repetirlo.
+- La regla de siempre: repetir sirve, pero no vacía el Laboratorio en una tarde.
+
+## Parte 1: los engranajes y el Taller de Ada (T-073)
+
+Decidido por Carmine:
+- Una moneda nueva para mejorar los artilugios de Ada.
+- La ballesta tiene dos mejoras, separadas: **la cuerda**, que la hace disparar más deprisa, y **el virote**, que le da más daño. No sube de nivel: son mejoras sueltas.
+- Cada mejora tiene **5 pasos**. El daño sube de 50 a 65 en el primero y sigue creciendo parecido; la recarga llega a 1,8 s en el quinto.
+- Con todo comprado, la ballesta tiene que ser muy fuerte: las plantas llegarán al nivel 10 más adelante y no debe quedarse atrás.
+- Las mejoras llegan a partir del brote 6, junto con el Invernadero nuevo.
+
+Cómo queda:
+
+- **La moneda se llama engranajes** (en inglés, *Gears*). Ada lleva el nombre de quien programó una máquina de engranajes. "Artilugios" ya es el nombre de las piezas.
+- **De dónde salen:** de ganar brotes, desde la primera victoria contra Melissa. Cada brote tiene su tope (10 más 3 por cada brote anterior: el 1 da 10 y el 6, 25). La primera victoria lo da entero; repetir da un 20 % (el brote 6, 5). Solo al ganar, y sin azar. Más adelante, también del banco del taller (parte 3).
+- **El Taller de Ada** se abre en el Invernadero al vencer a Melissa.
+
+| Mejora | Sin mejorar | Paso 1 | Paso 2 | Paso 3 | Paso 4 | Paso 5 | Precio de cada paso |
+|---|---|---|---|---|---|---|---|
+| Cuerda (recarga) | 4,0 s | 3,6 s | 3,2 s | 2,8 s | 2,3 s | 1,8 s | 15, 30, 50, 80 y 120 engranajes |
+| Virote (daño al primero) | 50 | 65 | 80 | 95 | 110 | 125 | 15, 30, 50, 80 y 120 engranajes |
+
+- Los de detrás siguen llevándose un tercio del daño del virote, y sigue atravesando a 3.
+- **No es un nivel:** no lleva medallita ni el premio de cada 5 niveles (regla 14). Su ficha dice "Cuerda 2 de 5" y "Virote 1 de 5".
+- **Se copia al empezar la partida,** como el nivel base.
+
+Cuánto pega (daño por segundo):
+
+| Ballesta | Contra uno | Con la fila llena (4) |
+|---|---|---|
+| Sin mejorar | 12,5 | 25 |
+| Solo la cuerda entera | 27,8 | 55,6 |
+| Solo el virote entero | 31,3 | 62,5 |
+| Las dos en el paso 3 | 33,9 | 67,9 |
+| Las dos enteras | 69,4 | 138,9 |
+| Para comparar: disparadora de nivel 5 | 27,7 | 27,7 |
+| Para comparar: disparadora de nivel 10 | 69,4 | 69,4 |
+
+Con todo comprado iguala a una disparadora de nivel 10 contra un enemigo solo y la dobla con la fila llena: la misma proporción con la que se diseñó frente a la de nivel 5 (T-064), llevada al tope que tendrán las plantas.
+
+**Ojo:** mientras las plantas sigan topadas en el nivel 5, una ballesta con todo comprado pega 2,5 veces lo que una disparadora al máximo, y 5 veces con la fila llena, por 150 monedas y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 590 engranajes, y hoy un brote repetido da 5. Si se nota demasiado antes de que las plantas lleguen al 10, se suben los precios de los pasos 4 y 5, no se tocan los números.
+
+## Parte 2: Ada confía (historia; T-075)
+
+Decidido por Carmine: después del brote 6, Ada les dice algo como "Vaya, ustedes van en serio. Creo que puedo confiar en ustedes". A partir de ahí se abre el Invernadero nuevo, con las mejoras de la ballesta y los supervivientes.
+
+Aceptado por Carmine el 15 dic 2026:
+
+- **Qué significa que confíe.** Ada ya viaja con ellos y ya les dio la ballesta, así que la frase abre algo más: **no estaba sola.** En su taller escondía a gente, y no pensaba contárselo a dos desconocidos. Eso contesta a H-18 (de dónde sale Ada) sin hablar de su familia.
+- **Adónde va esa gente:** al Invernadero. El camino hasta allí ya está limpio: lo acaban de limpiar ellos al vencer a Michelangelo y a Melissa. Eso contesta a H-17: el Invernadero es la casa a la que vuelven entre brotes, y desde aquí crece.
+- **Guion** (viñetas al vencer a Melissa por primera vez; el juego está en español de España, así que "ustedes" pasa a "vosotros"):
+
+| # | Quién (cara) | Frase |
+|---|---|---|
+| 1 | Ada (normal) | "Vaya. Vais en serio." |
+| 2 | Ada (dudosa) | "Creo que puedo confiar en vosotros. Hay algo que no os conté." |
+| 3 | Ada (normal) | "No estaba sola en el taller. Escondo a gente. Poca, y cansada de esconderse." |
+| 4 | Patty (contenta) | "En el Invernadero hay sitio. Y el camino hasta allí ya está limpio." |
+| 5 | Boxer (normal) | "Más manos. Falta nos hacen." |
+| 6 | Ada (contenta) | "Entonces os los mando. Buscadles algo que hacer, que se aburren enseguida." |
+
+- Después se abre **el Refugio** en el Invernadero, con los 3 primeros supervivientes.
+
+## Parte 3: el Refugio (T-075 a T-077)
+
+Decidido por Carmine:
+- El Invernadero recibe **supervivientes** (se llaman así; "vecinos" se descartó). Ada trae a los primeros.
+- Hay que ampliar cuánta gente cabe.
+- A la gente se le dan trabajos, asignándola a lugares.
+- Los trabajos dan cuatro cosas: mejorar la recompensa al ganar un brote (solo al ganar; como mucho un 25 % más y como mucho un 60 % de posibilidades), producir semillas que hay que ir a recoger, producir engranajes en un taller, y que Ada o Patty aparezcan a la izquierda durante un brote con un "Conseguimos esto" y monedas para sembrar.
+- No se da todo al principio: se mejora a lo largo de los brotes, pide rejugar y se puede llegar al final sin el 60 o 70 % de las mejoras.
+- Los árboles que se compran, se plantan y se riegan se descartan: se parecen demasiado a otro juego.
+- De dónde llega la gente: 2 supervivientes por brote a partir del brote 7, y solo un 20 % de posibilidades de encontrar uno nuevo a partir del brote 5, que es cuando salen al exterior.
+
+### Supervivientes, sitio y oficios
+
+- **Supervivientes:** la gente del Refugio. No tienen nombre ni cara propia: se ven como figuritas en su sitio de trabajo.
+- **Sitio:** cuántos caben. Empieza en 3, justo los que trae Ada. Se amplía con semillas: lo hace Patty. Quien no cabe espera "de camino" y no se pierde.
+- **Oficios:** cuatro lugares. Cada superviviente trabaja en uno o descansa. Cada oficio empieza con 2 puestos y Ada le monta más con engranajes, hasta 5.
+
+| Oficio | Qué da | Con n supervivientes | Tope |
+|---|---|---|---|
+| Semillero | Semillas, que se guardan en un cesto y hay que ir a recogerlas | 3 semillas por superviviente por cada ronda superada | Cesto de 200; lleno, no produce más |
+| Exploradores | Al ganar un brote, quizá encuentran algo: más semillas | 15 % de posibilidades por superviviente; si sale, un 5 % más por superviviente | 60 % de posibilidades y un 25 % más |
+| Banco del taller | Engranajes, que se guardan en una caja y hay que ir a recogerlos | 1 engranaje por superviviente por cada 3 rondas superadas | Caja de 20 |
+| Recaderos | Durante un brote, Patty o Ada asoman a la izquierda con un "¡Hemos conseguido esto!" y monedas | 10 % de posibilidades por superviviente en cada preparación; 25 monedas por superviviente | 40 %, 100 monedas y 2 veces por brote |
+
+### Cuatro reglas que cambian la idea original (aceptadas el 15 dic 2026)
+
+1. **Se produce por rondas superadas, no por tiempo** (RF-02). Sin servidor, el tiempo se puede engañar: dejar la pestaña abierta toda la noche o adelantar el reloj. Lo producido se apunta al acabar la partida, como las semillas.
+2. **Lo asignado se fija al empezar el brote** (RF-05). En el Invernadero se cambia a los supervivientes de oficio cuando se quiera y gratis, pero un brote usa el reparto con el que empezó.
+3. **El azar se enseña.** Si los exploradores encuentran algo, la victoria lo dice con su línea. Si no, también.
+4. **El regalo de los recaderos llega en la preparación,** nunca en mitad de un ataque ni con una viñeta en pantalla. Usa el comentario que no para el juego.
+
+### De dónde llega la gente (RF-03, decidido por Carmine)
+
+| De dónde | Cuántos | Cuándo |
+|---|---|---|
+| Ada | 3 | Con las viñetas de "Ada confía", al vencer a Melissa |
+| Cada brote desde el 7 | 2 | La primera vez que se vence |
+| Cada brote desde el 5 (el exterior) | 1 cada vez que sale | Un 20 % de posibilidades en cada victoria, también al repetir |
+
+Los brotes 1 a 4 no esconden a nadie: están dentro del refugio.
+
+**Tope (RF-12, cerrada):** cada brote del exterior esconde como mucho a 2 de los que se encuentran por azar; sin tope, repitiendo el brote 5 se llenaría el Refugio entero. Con los 6 brotes de hoy: 3 de Ada y hasta 4 encontrados, 7 supervivientes.
+
+### Enviar a alguien a otro refugio (decidido por Carmine el 15 dic 2026; T-076)
+
+Cuando sobre gente, el jugador puede "dejar ir" a un superviviente a otro sitio, y este deja semillas o engranajes al irse. No se dice "vender" ni "despedir": se le envía a otro refugio, a echar una mano, y deja un regalo de despedida.
+
+- El jugador elige el regalo: 150 semillas u 8 engranajes.
+- No se deshace, así que pide confirmar.
+- El tope de 2 encontrados por brote cuenta los encontrados alguna vez: enviar a uno no deja volver a encontrarlo. Así no hay forma de fabricar monedas enviando y encontrando a los mismos.
+- Un oficio abierto se queda abierto aunque queden menos supervivientes.
+
+### No todo a la vez (RF-04)
+
+Los oficios se abren según cuántos supervivientes hay:
+
+| Supervivientes | Se abre | Con el juego de hoy |
+|---|---|---|
+| 3 (al llegar) | El semillero | Al vencer a Melissa |
+| 5 | Los exploradores | Encontrando a 2 en los brotes 5 y 6: unas 10 victorias |
+| 8 | El banco del taller | Hace falta el brote 7 |
+| 11 | Los recaderos | Hace falta el brote 8 |
+
+### En qué se gasta (RF-08)
+
+| Qué | Con qué | Precio |
+|---|---|---|
+| Sitio: de 3 a 5, a 8, a 11 y a 15 | Semillas | 800, 1600, 3000 y 5000 |
+| Un puesto más en un oficio (del 3.º al 5.º) | Engranajes | 10, 20 y 40 |
+
+Lo que produce el semillero con 4 supervivientes (unas 84 semillas por brote de 8 rondas) es un tercio de lo que da repetir el brote 6: ayuda, pero no rompe la regla de siempre.
+
+### La dificultad no cuenta con el Refugio (RF-09)
+
+Los brotes se siguen midiendo con la simulación sin Refugio, como pasa con el nivel base. Lo máximo que pueden dar los recaderos son 200 monedas por brote, cuando el brote 6 empieza con 700.
+
+### El Invernadero nuevo (RF-07; T-074)
+
+Hoy el Invernadero es un menú con el Laboratorio abierto a la izquierda. Con el Taller de Ada y el Refugio no cabe todo. Tres maquetas en la galería que ya existe (`/proposals/invernadero.html`), y elegir viendo, como en T-036. Tiene que caber en el móvil pequeño (568 × 320). Se abre al vencer a Melissa, con el Taller y el Refugio.
+
+## Parte 4: los ingenios de Ada (T-081)
+
+Decidido por Carmine en lo grueso: especiales nuevos, como la granada, el muro de hielo o recolocar, pero de Ada y pagados con engranajes. Se podrán conseguir una vez superado el brote 6. Dos ideas:
+
+- **Un carrito o una moto** que recorre un carril y hace daño a los enemigos por los que pasa.
+- **Un camino de púas,** como los que usa la policía para parar coches: se coloca como el muro de hielo y hace un daño moderado a los enemigos que pasan por encima. Dura algo más que el muro de hielo (que dura 30 s).
+
+Carmine aceptó la rueda dentada el 15 dic 2026. Lo demás se decide en T-081, que tiene también sus números:
+
+| # | Pregunta | Opciones | Recomendación | Decide |
+|---|---|---|---|---|
+| IG-01 | El carrito se parece a algo muy conocido de otro juego: el cortacésped que barre un carril | **Cerrada (15 dic 2026):** una rueda dentada gigante que Ada echa a rodar por el carril que elige el jugador. La lanza el jugador cuando quiere, hace daño al pasar sin matar de golpe y no parece un vehículo | Cerrada | **Carmine (15 dic 2026)** |
+| IG-02 | Las púas también tienen un pariente en otro juego: una planta de pinchos que daña a quien la pisa | a) Abrojos de chatarra, sin nada vivo, que se gastan con el tiempo y no se siembran como planta; b) descartarlas | a): es un recurso común de los juegos de defensa, y como ingenio temporal de Ada se aleja bastante | Carmine |
+| IG-03 | ¿Cómo se llaman estos especiales? | a) Ingenios (los de Ada), y los de Patty siguen siendo inventos; b) inventos todos | a) | Carmine |
+| IG-04 | ¿Cuántos se llevan a un brote? | a) Los 2 de siempre, a elegir entre inventos e ingenios; b) 2 inventos y 1 ingenio | a): obliga a elegir, que es lo que se busca | Carmine |
+| IG-05 | ¿A quién no afectan? | Propuesta: ninguno de los dos toca a lo que va por el aire o bajo tierra | La propuesta | Carmine |
+
+## Para más adelante (solo anotado)
+
+- **Modo supervivencia** u otra forma de jugar aparte de la historia. Sería un buen sitio para ganar engranajes y encontrar supervivientes. Sin diseño ni task.
+- **Más artilugios de Ada,** cada uno con sus mejoras en el Taller. El siguiente previsto: el paraguas, hacia el brote 9 (`03-ruta-de-brotes.md`).
+- **Elegir qué se lleva.** Con la sexta carta, el jugador tendrá que elegir 5 antes del brote (regla anotada desde el principio).
+- **Si los injertos salen adelante** (T-071, IJ-06), la chatarra sin chips podría ser lo que buscan los exploradores.
+
+## Riesgos
+
+- **Es un juego dentro del juego.** Tres pantallas nuevas, una moneda, cuatro oficios y un rediseño, con 6 brotes hechos de 26. Por eso va en trozos, y cada task vale sola.
+- **Tres monedas.** Monedas, semillas y engranajes. Las monedas son de la partida, las semillas son de Patty y los engranajes, de Ada.
+- **Rejugar por obligación.** Encontrar un superviviente es un 20 % por victoria: de media, 5 victorias cada uno. Si aburre, se sube la posibilidad antes que bajar los umbrales.
+- **La ballesta mejorada en los brotes viejos** y con las plantas topadas en el 5 (ver el aviso de la parte 1).
+- **Cada cambio del progreso guardado borra el de quien ya juega** mientras el juego esté en desarrollo (regla 11). Estas tasks lo cambian varias veces; conviene juntarlas antes de enseñar una beta nueva.
+- **Tono.** La gente escondida es un tema serio en un juego de dibujos animados: supervivientes con humor, que "se aburren enseguida", y nada de contar qué les pasó.
+
+## Decisiones
+
+De la parte 1, en T-073 (EN-01 a EN-09, cerradas). De las partes 2 y 3:
+
+| # | Pregunta | Decisión | Decide |
+|---|---|---|---|
+| RF-01 | ¿Cómo se llama la gente? | **Cerrada (15 dic 2026):** supervivientes. "Vecinos", descartado | **Carmine (15 dic 2026)** |
+| RF-02 | ¿Cómo producen el semillero y el taller? | **Cerrada (15 dic 2026):** por rondas superadas | **Carmine (15 dic 2026)** |
+| RF-03 | ¿De dónde llega la gente? | **Cerrada (15 dic 2026):** Ada trae 3; cada brote desde el 7 da 2 la primera vez que se vence; cada victoria en un brote desde el 5 tiene un 20 % de posibilidades de encontrar a uno | **Carmine (15 dic 2026)** |
+| RF-04 | ¿Cómo se abren los oficios? | **Cerrada (15 dic 2026):** según cuántos supervivientes hay (3, 5, 8 y 11) | **Carmine (15 dic 2026)** |
+| RF-05 | ¿Cuándo se cambia a alguien de oficio? | **Cerrada (15 dic 2026):** en el Invernadero, cuando se quiera y gratis; el brote usa el reparto con el que empezó | **Carmine (15 dic 2026)** |
+| RF-06 | ¿Qué mejoran los exploradores? | **Cerrada (15 dic 2026):** solo las semillas | **Carmine (15 dic 2026)** |
+| RF-07 | ¿Cómo se rediseña el Invernadero? | **Cerrada (15 dic 2026):** tres maquetas en la galería y elegir | **Carmine (15 dic 2026)** |
+| RF-08 | ¿Con qué se paga cada cosa? | **Cerrada (15 dic 2026):** el sitio con semillas y los puestos con engranajes | **Carmine (15 dic 2026)** |
+| RF-09 | ¿La dificultad cuenta con el Refugio? | **Cerrada (15 dic 2026):** no | **Carmine (15 dic 2026)** |
+| RF-10 | ¿Árboles que se plantan y se riegan? | **Cerrada (15 dic 2026):** descartados | **Carmine (15 dic 2026)** |
+| RF-11 | Los números de los oficios | **Cerrada (15 dic 2026):** los de la tabla, PROVISIONAL | **Carmine (15 dic 2026)** |
+| RF-12 | ¿Cuántos supervivientes se pueden encontrar por azar en cada brote? | **Cerrada (15 dic 2026):** como mucho 2 por brote | **Carmine (15 dic 2026)** |
+| RF-13 | ¿Se puede dejar ir a un superviviente? | **Cerrada (15 dic 2026):** sí: se le envía a otro refugio y deja semillas o engranajes. Detalle en T-076 (MR-01 a MR-04) | **Carmine (15 dic 2026)** |
+
+## Tasks
+
+| Task | Qué |
+|---|---|
+| T-073 | Los engranajes, el Taller de Ada y las dos mejoras de la ballesta |
+| T-074 | El Invernadero nuevo: maquetas y la elegida |
+| T-075 | "Ada confía": las viñetas y el Refugio con supervivientes, sitio y el semillero |
+| T-076 | Encontrar supervivientes, los exploradores y enviar a alguien a otro refugio |
+| T-077 | El banco del taller y los recaderos |
+| T-081 | Los ingenios de Ada: la rueda dentada y los abrojos |
