@@ -1,0 +1,38 @@
+/**
+ * Numeros de los engranajes y del Taller de Ada (T-073, regla 2): la moneda permanente de los artilugios, cuanto da cada
+ * brote y lo que cuesta y da cada paso de las mejoras de la ballesta. Todo PROVISIONAL.
+ */
+
+/**
+ * Engranajes (T-073, EN-02, decidida por Carmine el 15 dic 2026): se ganan al vencer brotes, desde la primera victoria
+ * contra Melissa. Cada brote tiene su tope (`first` mas `perOutbreak` por cada brote anterior: el 1, 10; el 6, 25). La
+ * primera victoria lo da entero; repetir, `replayPercent` de el, hacia abajo y nunca menos de `replayMin`. Solo al ganar y
+ * sin azar. PROVISIONAL.
+ */
+export const GEARS = {
+  /** Tope del brote 1. */
+  first: 10,
+  /** Lo que sube el tope por cada brote anterior. */
+  perOutbreak: 3,
+  /** Lo que da repetir un brote ya vencido, en % de su tope. */
+  replayPercent: 20,
+  /** Repetir un brote ya vencido nunca da menos. */
+  replayMin: 1,
+  /** Saldo maximo: con 5 cifras sobra (todo el Taller de hoy cuesta 590). */
+  maxBalance: 99_999,
+} as const;
+
+/**
+ * Las mejoras de la ballesta en el Taller de Ada (T-073, EN-03 a EN-05, decididas por Carmine el 15 dic 2026): dos,
+ * independientes, de 5 pasos cada una. No son niveles (EN-08): no llevan medallita ni el premio de cada 5 niveles.
+ * `prices[i]` es lo que cuesta el paso `i + 1`, igual en las dos (590 todo). En cada mejora, `steps[i]` es lo que da el paso
+ * `i + 1`; sin mejorar vale lo de `CROSSBOW`. Con todo, 69,4 de dano por segundo contra uno (una disparadora de nivel 10) y
+ * 138,9 con la fila llena. PROVISIONAL: si rompe los brotes 5 y 6, se suben los precios de los pasos 4 y 5.
+ */
+export const WORKSHOP = {
+  prices: [15, 30, 50, 80, 120],
+  /** La cuerda: tiempo entre disparos de la ballesta, en ms (sin mejorar, 4000). */
+  cord: [3600, 3200, 2800, 2300, 1800],
+  /** El virote: dano al primer enemigo que toca (sin mejorar, 50). Los de detras siguen llevandose un tercio. */
+  bolt: [65, 80, 95, 110, 125],
+} as const;

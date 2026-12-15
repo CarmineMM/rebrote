@@ -10,7 +10,7 @@ import { FIRST_OUTBREAK, roundCount } from '../core/outbreaks';
 import { createIceBlock } from '../core/powers';
 import { stepRound, type RoundEvent } from '../core/rounds';
 import { landStatue, wakeStatue } from '../core/statue';
-import { KEY_EVERY, VOICE_EVERY, actionCue, combatCues, keystrokeCue, mineTicks, roundCues, shopCue, voiceCue } from './cues';
+import { KEY_EVERY, VOICE_EVERY, actionCue, combatCues, gearsCue, keystrokeCue, mineTicks, roundCues, shopCue, voiceCue, workshopCue } from './cues';
 import { panAt } from './voices';
 
 const ids = (cues: ReadonlyArray<{ id: string }>) => cues.map((cue) => cue.id);
@@ -322,6 +322,19 @@ describe('shopCue (T-022)', () => {
   it('subir el nivel base (T-023) suena a mejora, y llegar al 5, el premio de las plantas, a desbloqueo', () => {
     for (const level of [2, 3, 4]) expect(shopCue({ type: 'baseLevel', level })).toEqual({ id: 'powerUpgrade', pan: 0 });
     expect(shopCue({ type: 'baseLevel', level: 5 }).id).toBe('unlock');
+  });
+});
+
+describe('Taller de Ada y engranajes (T-073)', () => {
+  it('mejorar en el Taller suena a taller; el ultimo paso, a premio', () => {
+    for (const step of [1, 2, 3, 4]) expect(workshopCue(step, 5)).toEqual({ id: 'workshopUpgrade', pan: 0 });
+    expect(workshopCue(5, 5).id).toBe('unlock');
+  });
+
+  it('cobrar engranajes en la victoria suena a ruedas; sin nada cobrado, callado', () => {
+    expect(gearsCue(25)).toEqual({ id: 'gears', pan: 0 });
+    expect(gearsCue(1)?.id).toBe('gears');
+    expect(gearsCue(0)).toBeNull();
   });
 });
 

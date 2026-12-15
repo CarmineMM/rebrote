@@ -150,6 +150,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `plants.ts`: Numeros de las plantas (T-059, regla 2): disparadora, escudo, fusionar, subir de nivel, minas, fuego y hielo.
 - `powers.ts`: Numeros de los inventos (T-021, T-059, regla 2; en el codigo, poderes): cuantos se llevan, sus niveles, recolocar, granada y muro de hielo.
 - `shop.ts`: Numeros del Laboratorio de Patty (T-022, T-023, T-059, regla 2; en el codigo, tienda): lo que cuesta fabricar y mejorar inventos y el nivel base de la disparadora.
+- `workshop.ts`: Numeros de los engranajes y del Taller de Ada (T-073, regla 2): la moneda permanente de los artilugios, cuanto da cada brote y lo que cuesta y da cada paso de las mejoras de la ballesta.
 
 ## src/game/core/
 
@@ -160,6 +161,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `combatEvents.ts`: Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo anime y suene (`cues.ts`).
 - `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
 - `gadgets.ts`: Los artilugios (T-064, ADR-0030): lo que Ada fabrica sin un solo chip y se monta en una casilla, como se siembra una planta.
+- `gears.ts`: Engranajes (T-073, ADR-0031): la moneda permanente de los artilugios de Ada, aparte de las semillas.
 - `lanePath.ts`: Lo sembrado en el camino de un carril (T-024): escudos, ondas, saltos, escupitajos y mordiscos.
 - `levels.ts`: Regla de los niveles (T-035): todo lo que tiene nivel (disparadoras, enemigos, poderes y el nivel base) da premio cada `LEVEL_MILESTONES.every` niveles.
 - `match.ts`: Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`), `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`).
@@ -176,6 +178,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `statue.ts`: Las reglas de ronda de los jefes que esperan en el tablero desde la ronda 1, puras (T-056: la estatua de Michelangelo; T-065: Melissa tras su escudo).
 - `statueTopple.ts`: Lo que pasa cuando un jefe dormido en el tablero se vacia (T-056, MI-03: la estatua de Michelangelo; T-065, ML-05: el escudo de Melissa): vuelve lleno, con un poco mas por cada pieza que dispara, y paga.
 - `variants.ts`: Tropas que vuelven en otro brote (T-041).
+- `workshop.ts`: El Taller de Ada (T-073, ADR-0031): las mejoras de los artilugios, que se pagan con engranajes (`gears.ts`) y valen para siempre.
 
 ## src/game/scenes/
 
@@ -369,9 +372,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `story.css`: Historia (T-031, T-043, T-049, T-059): personajes, vinetas, cinematicas, el nombre del jugador, Patty en el Invernadero y los comentarios.
 - `title.css`: Menu de inicio (T-011, T-059): titulo, portada, panel del menu, opciones, creditos y jugadores (T-034).
 - `tours.css`: Tours de ayuda (T-013, ADR-0012, T-059): velo, aros, la mano, el bocadillo con Boxer y los dibujos de cada paso.
+- `workshop.css`: Taller de Ada y engranajes (T-073): el icono, lo cobrado en la victoria, el saldo, las pestañas del Invernadero y el Taller.
 
 ## src/ui/
 
+- `AdaWorkshop.tsx`: Taller de Ada (T-073, `AdaWorkshop`): las mejoras de los artilugios, pagadas con engranajes, en el Invernadero junto al Laboratorio de Patty.
 - `Balance.tsx`: Saldo del HUD (`Balance`): al cambiar da un salto, dorado si sube y rojo si baja.
 - `BossBar.tsx`: Barra del jefe (T-008): nombre, estado y vida, con su cara.
 - `Card.tsx`: Carta del HUD.
@@ -379,6 +384,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `Credits.tsx`: Creditos (T-011, I-09): autor, desarrollo con Claude (con su logo), estetica inspirada en Plants vs.
 - `DefeatScreen.tsx`: Pantalla de derrota (ADR-0007, `DefeatScreen`): una superposicion como el menu de pausa con "Jugar otra vez" y "Menu principal", la historia de Creeper si gano el (T-008) y las semillas que se lleva (T-020) con su saldo nuevo.
 - `GameCanvas.tsx`: Monta el juego a pantalla completa.
+- `GearIcon.tsx`: Icono de los engranajes (T-073): una rueda dentada de acero azulado, el azul vaquero del peto de Ada, con su agujero.
+- `GearsEarned.tsx`: Engranajes de la partida (T-073, `GearsEarned`): lo cobrado en la victoria, en una linea con su icono, debajo de las semillas, y el saldo nuevo.
 - `Greenhouse.tsx`: Invernadero (`Greenhouse`, T-019): la pantalla de fuera de la partida, con la ruta (`RouteMap`), el Laboratorio de Patty (`PattyLab`), Patty dentro (`GreenhousePatty`) y la eleccion de lo que se lleva (`Loadout`).
 - `GreenhouseIcon.tsx`: El Invernadero (T-019) en dibujo: una casita de cristal en arco con el marco verde oscuro de las plantas del juego, un brillo en el cristal y un brote dentro que se mece.
 - `GreenhousePatty.tsx`: Patty en el Invernadero (T-032, VT-05): su busto asoma por abajo, a la izquierda del panel, sin taparlo nunca.
@@ -415,6 +422,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `useFullscreen.ts`: Pantalla completa del navegador (ADR-0007).
 - `useHudFit.ts`: Si la ronda no cabe al lado de los corazones en la primera fila del HUD (`roundFitsBesideLives`).
 - `useKeyboardArea.ts`: El trozo de la ventana que se ve con el teclado en pantalla abierto, o null sin teclado (T-033, `keyboardArea`).
+- `useLabActions.ts`: Lo que el jugador hace en el Laboratorio de Patty y en el Taller de Ada (`useLabActions`; T-022, T-023 y T-073): fabricar y mejorar inventos, llevarlos o dejarlos, subir el nivel base y mejorar los artilugios.
 - `useLandscapeOnly.ts`: Pantalla tactil en vertical (ADR-0011): un movil o una tableta de pie.
 - `useMusic.ts`: Musica de fondo (T-015): le cuenta al motor donde esta el jugador.
 - `usePwa.ts`: El juego instalable en React (T-029, ADR-0021): `useInstallOffer` dice que boton de instalar toca y `useUpdateWhenIdle` aplica una version nueva cuando el jugador esta en la portada y sin escribir.

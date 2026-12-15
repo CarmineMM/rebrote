@@ -31,7 +31,8 @@ import {
   verseDamage,
   type Enemy,
 } from '../core/combat';
-import { boltDamage, gadgetMaxHp, type Crossbow } from '../core/gadgets';
+import { boltDamage, crossbowStats, gadgetMaxHp, type Crossbow } from '../core/gadgets';
+import { NO_UPGRADES, hasUpgrades, upgradeStep, upgradeSteps, type Upgrades } from '../core/workshop';
 import { isFlying } from '../core/sleepers';
 import type { IceBlock, Mine, Plant, Wall } from '../core/match';
 import { FIRST_OUTBREAK, outbreakNumber, outbreakOfBoss, outbreakScript, type OutbreakId } from '../core/outbreaks';
@@ -153,16 +154,19 @@ export function wallInfo(wall: Wall, cell: Cell, canInfuse: boolean): EntityInfo
 
 /**
  * Ficha de la ballesta de Ada (T-064): un artilugio, no una planta. Su daño al primero, lo que da a los que atraviesa, su
- * cadencia y su alcance; sin nivel (de momento, BA-04).
+ * cadencia y su alcance, con las mejoras del Taller de la partida (T-073); sin nivel (de momento, BA-04) o, con alguna
+ * mejora, sus pasos ("Cuerda 2 de 5 · Virote 1 de 5", EN-07).
  */
-export function crossbowInfo(crossbow: Crossbow, cell: Cell): EntityInfoData {
+export function crossbowInfo(crossbow: Crossbow, cell: Cell, upgrades: Upgrades = NO_UPGRADES): EntityInfoData {
   const t = text().info;
+  const { damage, fireIntervalMs } = crossbowStats(upgrades);
   const stats: InfoStat[] = [
-    { label: t.stats.damage, value: t.stats.toFirst(formatNumber(CROSSBOW.damage)) },
-    { label: t.stats.pierces, value: t.stats.piercesValue(CROSSBOW.pierce), note: t.stats.damageEach(formatNumber(boltDamage(1))) },
-    { label: t.stats.rate, value: t.stats.every(formatSeconds(CROSSBOW.fireIntervalMs)) },
+    { label: t.stats.damage, value: t.stats.toFirst(formatNumber(damage)) },
+    { label: t.stats.pierces, value: t.stats.piercesValue(CROSSBOW.pierce), note: t.stats.damageEach(formatNumber(boltDamage(1, damage))) },
+    { label: t.stats.rate, value: t.stats.every(formatSeconds(fireIntervalMs)) },
     { label: t.stats.range, value: t.stats.rangeValue },
   ];
+  const steps = t.crossbow.steps(upgradeStep(upgrades, 'cord'), upgradeSteps('cord'), upgradeStep(upgrades, 'bolt'), upgradeSteps('bolt'));
   return {
     id: `ballesta:${cell.lane}:${cell.col}`,
     tone: 'shield',
@@ -171,7 +175,7 @@ export function crossbowInfo(crossbow: Crossbow, cell: Cell): EntityInfoData {
     level: null,
     hp: hpOf(crossbow.hp, gadgetMaxHp(crossbow)),
     stats,
-    tags: [{ text: t.crossbow.noLevel, tone: 'calm' }],
+    tags: [hasUpgrades(upgrades) ? { text: steps, tone: 'nursery' } : { text: t.crossbow.noLevel, tone: 'calm' }],
     about: t.crossbow.about,
     lore: null,
   };

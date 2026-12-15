@@ -1,0 +1,146 @@
+import { describe, expect, it } from 'vitest';
+import { CROSSBOW, WORKSHOP } from '../config/balance';
+import { boltDamage, crossbowStats } from './gadgets';
+import {
+  buyUpgrade,
+  hasUpgrades,
+  isUpgrades,
+  nextUpgradeStep,
+  NO_UPGRADES,
+  sanitizeUpgrades,
+  UPGRADE_IDS,
+  upgradeBlocker,
+  upgradesFromParam,
+  upgradesOf,
+  upgradeStep,
+  upgradeSteps,
+  upgradeValue,
+  workshopTotal,
+  type WorkshopWallet,
+} from './workshop';
+
+/**
+ * El Taller de Ada (T-073, EN-03 a EN-05 y EN-08): la cuerda y el virote de la ballesta, 5 pasos cada una, pagados con
+ * engranajes. No son niveles: se cuentan en pasos, sin medallita ni premio de cada 5.
+ */
+const wallet = (gears: number, upgrades = NO_UPGRADES): WorkshopWallet => ({ gears, upgrades });
+
+describe('Taller de Ada: las mejoras de la ballesta (EN-03, EN-04)', () => {
+  it('la ballesta tiene dos: la cuerda y el virote, en ese orden', () => {
+    expect(upgradesOf('crossbow')).toEqual(['cord', 'bolt']);
+    expect(UPGRADE_IDS).toEqual(['cord', 'bolt']);
+  });
+
+  it('la cuerda baja la recarga de 4 s a 1,8 s en 5 pasos', () => {
+    expect(upgradeSteps('cord')).toBe(5);
+    expect([0, 1, 2, 3, 4, 5].map((step) => upgradeValue('cord', step))).toEqual([CROSSBOW.fireIntervalMs, 3600, 3200, 2800, 2300, 1800]);
+    expect(CROSSBOW.fireIntervalMs).toBe(4000);
+  });
+
+  it('el virote sube el dano de 50 a 125 en 5 pasos', () => {
+    expect(upgradeSteps('bolt')).toBe(5);
+    expect([0, 1, 2, 3, 4, 5].map((step) => upgradeValue('bolt', step))).toEqual([CROSSBOW.damage, 65, 80, 95, 110, 125]);
+    expect(CROSSBOW.damage).toBe(50);
+  });
+
+  it('cada lista de pasos va con su lista de precios', () => {
+    expect(WORKSHOP.cord).toHaveLength(WORKSHOP.prices.length);
+    expect(WORKSHOP.bolt).toHaveLength(WORKSHOP.prices.length);
+  });
+});
+
+describe('Taller de Ada: los precios (EN-05)', () => {
+  it('15, 30, 50, 80 y 120 engranajes cada paso, igual en las dos: 590 todo el Taller', () => {
+    expect(WORKSHOP.prices).toEqual([15, 30, 50, 80, 120]);
+    for (const id of UPGRADE_IDS) {
+      expect([0, 1, 2, 3, 4].map((step) => nextUpgradeStep(wallet(0, { [id]: step }), id)?.cost)).toEqual(WORKSHOP.prices);
+    }
+    expect(workshopTotal()).toBe(590);
+  });
+
+  it('mejorar cuesta el precio del siguiente paso y lo apunta', () => {
+    expect(nextUpgradeStep(wallet(0), 'cord')).toEqual({ step: 1, cost: 15 });
+    expect(buyUpgrade(wallet(40), 'cord')).toEqual(wallet(25, { cord: 1 }));
+    expect(buyUpgrade(wallet(40, { cord: 1 }), 'bolt')).toEqual(wallet(25, { cord: 1, bolt: 1 }));
+  });
+
+  it('sin engranajes bastantes no se puede, y no cambia nada', () => {
+    const short = wallet(14);
+    expect(upgradeBlocker(short, 'cord')).toBe('gears');
+    expect(buyUpgrade(short, 'cord')).toBe(short);
+  });
+
+  it('con los 5 pasos, "Al maximo": no hay siguiente y no cobra', () => {
+    const full = wallet(999, { cord: 5 });
+    expect(nextUpgradeStep(full, 'cord')).toBeNull();
+    expect(upgradeBlocker(full, 'cord')).toBe('max-step');
+    expect(buyUpgrade(full, 'cord')).toBe(full);
+    expect(upgradeBlocker(full, 'bolt')).toBeNull();
+  });
+
+  it('comprar todo cuesta justo 590 y deja las dos al maximo', () => {
+    let current = wallet(workshopTotal());
+    for (const id of UPGRADE_IDS) for (let i = 0; i < upgradeSteps(id); i++) current = buyUpgrade(current, id);
+    expect(current).toEqual(wallet(0, { cord: 5, bolt: 5 }));
+  });
+
+  it('dos clics seguidos con engranajes para uno solo cobran una vez', () => {
+    const once = buyUpgrade(wallet(15), 'cord');
+    expect(buyUpgrade(once, 'cord')).toBe(once);
+    expect(once).toEqual(wallet(0, { cord: 1 }));
+  });
+
+  it('no modifica lo recibido', () => {
+    const before = wallet(100, { bolt: 2 });
+    buyUpgrade(before, 'bolt');
+    expect(before).toEqual(wallet(100, { bolt: 2 }));
+  });
+});
+
+describe('Taller de Ada: lo que da en la partida (EN-04, EN-09)', () => {
+  it('sin mejoras, la ballesta de siempre', () => {
+    expect(crossbowStats(NO_UPGRADES)).toEqual({ fireIntervalMs: CROSSBOW.fireIntervalMs, damage: CROSSBOW.damage });
+  });
+
+  it('cada mejora cambia lo suyo, sola', () => {
+    expect(crossbowStats({ cord: 3 })).toEqual({ fireIntervalMs: 2800, damage: CROSSBOW.damage });
+    expect(crossbowStats({ bolt: 3 })).toEqual({ fireIntervalMs: CROSSBOW.fireIntervalMs, damage: 95 });
+    expect(crossbowStats({ cord: 5, bolt: 5 })).toEqual({ fireIntervalMs: 1800, damage: 125 });
+  });
+
+  it('el virote sigue atravesando con un tercio de su dano a los de detras (EN-04)', () => {
+    expect(boltDamage(0, 125)).toBe(125);
+    expect(boltDamage(1, 125)).toBeCloseTo(125 / 3);
+    expect(boltDamage(3, 80)).toBeCloseTo(80 / 3);
+  });
+});
+
+describe('Taller de Ada: lo guardado', () => {
+  it('cuenta lo que hay', () => {
+    expect(hasUpgrades(NO_UPGRADES)).toBe(false);
+    expect(hasUpgrades({ cord: 0 })).toBe(false);
+    expect(hasUpgrades({ bolt: 1 })).toBe(true);
+    expect(upgradeStep({ bolt: 4 }, 'cord')).toBe(0);
+  });
+
+  it('la partida guardada solo acepta mejoras y pasos que existen', () => {
+    expect(isUpgrades({})).toBe(true);
+    expect(isUpgrades({ cord: 5, bolt: 0 })).toBe(true);
+    for (const bad of [null, [], 'cord', { cord: 6 }, { cord: 1.5 }, { cord: -1 }, { string: 2 }]) expect(isUpgrades(bad)).toBe(false);
+  });
+
+  it('el progreso se queda con lo valido y pierde lo demas', () => {
+    expect(sanitizeUpgrades({ cord: 2, bolt: 9, string: 3, '': 1 })).toEqual({ cord: 2 });
+    expect(sanitizeUpgrades({ cord: 0, bolt: 5 })).toEqual({ bolt: 5 });
+    expect(sanitizeUpgrades('todo')).toEqual({});
+    expect(sanitizeUpgrades(null)).toEqual({});
+  });
+
+  it('en desarrollo, ?taller=C,V elige los pasos de la cuerda y del virote', () => {
+    expect(upgradesFromParam('3,5')).toEqual({ cord: 3, bolt: 5 });
+    expect(upgradesFromParam('0,0')).toEqual({});
+    expect(upgradesFromParam(' 1 , 2 ')).toEqual({ cord: 1, bolt: 2 });
+    for (const bad of ['6,1', '1', '1,2,3', 'a,b', '']) expect(upgradesFromParam(bad)).toBeNull();
+    expect(upgradesFromParam(null)).toBeNull();
+  });
+});

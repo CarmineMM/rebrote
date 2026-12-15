@@ -3804,6 +3804,74 @@
           "recipes": []
         }
       ]
+    },
+    {
+      "id": "gears",
+      "about": "Cobrar engranajes en la victoria (T-073): unas ruedas de metal que caen en la caja, una tras otra",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 200,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/gears",
+          "source": "Kenney RPG Audio: `metalClick.ogg` + Kenney Impact Sounds: `impactMetal_light_002.ogg` (-4 dB, +110 ms) + Kenney Impact Sounds: `impactMetal_light_000.ogg` (velocidad 1.2, -7 dB, +230 ms)",
+          "seconds": 0.423
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/gears/1",
+          "source": "Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-520 ms, velocidad 0.8) + Kenney Impact Sounds: `impactPlate_light_002.ogg` (-6 dB, +90 ms)",
+          "seconds": 0.487,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/gears/2",
+          "source": "Kenney Impact Sounds: `impactMetal_light_004.ogg` + Kenney Interface Sounds: `confirmation_001.ogg` (-4 dB, +140 ms)",
+          "seconds": 0.427,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "workshopUpgrade",
+      "about": "Mejorar la ballesta en el Taller de Ada (T-073): Ada aprieta algo con la llave y suena un arpegio que sube",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 120,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/workshopUpgrade",
+          "source": "Kenney RPG Audio: `metalLatch.ogg` + Kenney Interface Sounds: `maximize_006.ogg` (-2 dB, +120 ms)",
+          "seconds": 0.488
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/workshopUpgrade/1",
+          "source": "Kenney Impact Sounds: `impactMetal_medium_001.ogg` (-4 dB) + Kenney Interface Sounds: `confirmation_003.ogg` (+100 ms)",
+          "seconds": 0.417,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/workshopUpgrade/2",
+          "source": "Kenney Interface Sounds: `switch_003.ogg` + Kenney Interface Sounds: `switch_006.ogg` (+90 ms) + Kenney Interface Sounds: `maximize_002.ogg` (+180 ms)",
+          "seconds": 0.493,
+          "recipes": []
+        }
+      ]
     }
   ]
 }

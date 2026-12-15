@@ -14,9 +14,13 @@
  * (`defeatGifts`: Michelangelo y, desde T-072, Melissa) regala, entero y sin azar, el siguiente de la lista que el jugador aun no recibio.
  * Desde T-068 (14 dic 2026), los demas jefes regalan `SEEDS.firstDefeatGift` la primera vez, si aun no se les vencio; el
  * brote 1 no, que aun no hay Invernadero.
+ *
+ * Desde T-073 el cobro lleva tambien los engranajes de la victoria (`gearPayout`, `gears.ts`): asi se pagan una sola vez,
+ * con las semillas.
  */
 import { SEEDS } from '../config/balance';
 import { isDefeated } from './combat';
+import { gearPayout } from './gears';
 import type { MatchState } from './match';
 import { outbreakIndex, outbreakScript, type OutbreakId } from './outbreaks';
 
@@ -45,6 +49,8 @@ export interface SeedPayout {
   readonly giftSeeds: number;
   /** Lo que se cobra: lo que pasa al progreso permanente. */
   readonly total: number;
+  /** Engranajes de la victoria (T-073, EN-02): pasan al progreso con las semillas. 0 al perder o con el Taller cerrado. */
+  readonly gears: number;
 }
 
 /** Semillas de una partida: lo que llevan sus rondas superadas y, cuando acaba, lo que se cobro. */
@@ -174,16 +180,17 @@ export function defeatGift(outbreak: OutbreakId, given: number, replay: boolean)
 
 /**
  * Lo que se cobra al acabar la partida. Ganada: las rondas, el jefe, el premio especial del jefe si lo tiene (T-052) y lo
- * de los corazones, que suben todo lo anterior. Perdida: solo `SEEDS.defeatPercent` de las rondas (C-04) y, si se perdio la
- * pelea final, el regalo de consuelo que toca tras los `giftsGiven` ya recibidos (T-066). Siempre en enteros, hacia abajo.
+ * de los corazones, que suben todo lo anterior; y los engranajes del brote si el Taller ya estaba abierto (`workshopOpen`)
+ * o esta victoria lo abre (T-073). Perdida: solo `SEEDS.defeatPercent` de las rondas (C-04) y, si se perdio la pelea
+ * final, el regalo de consuelo que toca tras los `giftsGiven` ya recibidos (T-066). Siempre en enteros, hacia abajo.
  */
-export function seedPayout(state: MatchState, random: () => number = Math.random, giftsGiven = 0): SeedPayout {
+export function seedPayout(state: MatchState, random: () => number = Math.random, giftsGiven = 0, workshopOpen = false): SeedPayout {
   const { replay, rounds, earned } = state.seeds;
   if (state.round.phase !== 'won') {
     const keptPercent = SEEDS.defeatPercent;
     const giftSeeds = inFinalFight(state) ? defeatGift(state.outbreak, giftsGiven, replay) : 0;
     const total = Math.floor((earned * keptPercent) / 100) + giftSeeds;
-    return { won: false, replay, rounds, roundSeeds: earned, bossSeeds: 0, bonusPercent: 0, bonusSeeds: 0, hearts: 0, heartSeeds: 0, keptPercent, giftSeeds, total };
+    return { won: false, replay, rounds, roundSeeds: earned, bossSeeds: 0, bonusPercent: 0, bonusSeeds: 0, hearts: 0, heartSeeds: 0, keptPercent, giftSeeds, total, gears: 0 };
   }
   const bossSeeds = rollSeeds(seedCaps(state.outbreak).boss, replay, random);
   const bonusPercent = victoryBonusPercent(state.outbreak, replay);
@@ -191,17 +198,18 @@ export function seedPayout(state: MatchState, random: () => number = Math.random
   const hearts = Math.max(0, state.lives);
   const subtotal = earned + bossSeeds + bonusSeeds;
   const heartSeeds = Math.floor((subtotal * heartBonusPercent(hearts)) / 100);
-  return { won: true, replay, rounds, roundSeeds: earned, bossSeeds, bonusPercent, bonusSeeds, hearts, heartSeeds, keptPercent: 100, giftSeeds: 0, total: subtotal + heartSeeds };
+  const gears = gearPayout(state.outbreak, true, replay, workshopOpen);
+  return { won: true, replay, rounds, roundSeeds: earned, bossSeeds, bonusPercent, bonusSeeds, hearts, heartSeeds, keptPercent: 100, giftSeeds: 0, total: subtotal + heartSeeds, gears };
 }
 
 /**
  * Cierra las semillas de una partida acabada (ganada o sin vidas): apunta en ella lo que se cobra, con `giftsGiven` regalos
- * de consuelo de su brote ya recibidos por el jugador (T-066). Si aun no acabo o ya estaba cobrada, devuelve el mismo
- * estado. No modifica el estado recibido.
+ * de consuelo de su brote ya recibidos por el jugador (T-066) y, para los engranajes, si el Taller ya estaba abierto
+ * (`workshopOpen`, T-073). Si aun no acabo o ya estaba cobrada, devuelve el mismo estado. No modifica el estado recibido.
  */
-export function settleSeeds(state: MatchState, random: () => number = Math.random, giftsGiven = 0): MatchState {
+export function settleSeeds(state: MatchState, random: () => number = Math.random, giftsGiven = 0, workshopOpen = false): MatchState {
   if (state.seeds.payout || !(state.round.phase === 'won' || isDefeated(state))) return state;
-  return { ...state, seeds: { ...state.seeds, payout: seedPayout(state, random, giftsGiven) } };
+  return { ...state, seeds: { ...state.seeds, payout: seedPayout(state, random, giftsGiven, workshopOpen) } };
 }
 
 /** Suma `amount` a un saldo de semillas sin pasar de `SEEDS.maxBalance`. */

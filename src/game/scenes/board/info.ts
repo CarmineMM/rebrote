@@ -10,6 +10,8 @@ import { isEnraged } from '../../core/combat';
 import { crossbowAt, iceAt, mineAt, plantAt, wallAt, type MatchState } from '../../core/match';
 import { infuseFeature, isUnlocked, levelCap } from '../../core/rounds';
 import { crossbowInfo, enemyInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
+import { hasUpgrades } from '../../core/workshop';
+import { crossbowLook } from '../../view/crossbowArt';
 import type { PortraitSubject } from '../../view/portrait';
 import { iceWear } from '../../view/powerArt';
 import { wallWear } from '../../view/wallArt';
@@ -51,8 +53,8 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
   } else if (target.kind === 'crossbow') {
     const crossbow = crossbowAt(match, target.cell);
     if (!crossbow) return null;
-    data = crossbowInfo(crossbow, target.cell);
-    subject = { kind: 'crossbow' };
+    data = crossbowInfo(crossbow, target.cell, match.upgrades);
+    subject = hasUpgrades(match.upgrades) ? { kind: 'crossbow', look: crossbowLook(match.upgrades) } : { kind: 'crossbow' };
   } else if (target.kind === 'ice') {
     const block = iceAt(match, target.cell);
     if (!block) return null;

@@ -893,6 +893,9 @@ export const es = {
     /** La primera vez que cae Creeper se abre el Laboratorio de Patty (T-022, T-036). */
     shopOpened: '¡Laboratorio abierto!',
     shopOpenedText: 'Patty ya puede fabricarte inventos con tus semillas.',
+    /** La primera vez que cae Melissa se abre el Taller de Ada (T-073, EN-06). */
+    workshopOpened: '¡Taller abierto!',
+    workshopOpenedText: 'Ada ya puede mejorar tu ballesta con engranajes.',
   },
 
   /**
@@ -943,6 +946,41 @@ export const es = {
     upgraded: (level: number) => `¡Nivel base ${level}!`,
   },
 
+  /**
+   * El Taller de Ada (T-073): mejora los artilugios con engranajes, para siempre. Sus mejoras no son niveles (EN-08): van
+   * por pasos y nunca dicen "nivel", "comprar" ni "tienda". Los numeros llegan de las reglas, ya formateados.
+   */
+  workshop: {
+    title: 'Taller de Ada',
+    hint: 'Ada mejora tus artilugios con engranajes. Lo mejorado es para siempre y llega a tu siguiente partida.',
+    /** Pestanas del panel de la izquierda del Invernadero: el Laboratorio de Patty y el Taller de Ada; las cortas, en el movil. */
+    tabs: { lab: 'Laboratorio de Patty', workshop: 'Taller de Ada', labShort: 'Laboratorio', workshopShort: 'Taller' },
+    /** La pestana del Taller cuando hay una mejora que ya se puede pagar. */
+    ready: 'Hay algo que mejorar',
+    gadget: 'Ballesta',
+    names: { cord: 'Cuerda', bolt: 'Virote' },
+    about: {
+      cord: 'Más tensa y más fuerte: la ballesta recarga antes.',
+      bolt: 'Más pesado y afilado: pega más al primero y a los de detrás.',
+    },
+    /** Lo que da la mejora en su paso de ahora. */
+    stats: {
+      cord: (seconds: string) => `Recarga en ${seconds}`,
+      bolt: (first: string, rest: string) => `${first} al primero · ${rest} a los de detrás`,
+    },
+    step: (step: number, max: number) => `Paso ${step} de ${max}`,
+    /** El siguiente paso: de lo de ahora a lo que dara. */
+    next: {
+      cord: (from: string, to: string) => `De ${from} a ${to}`,
+      bolt: (from: string, to: string) => `De ${from} a ${to} de daño`,
+    },
+    upgrade: 'Mejorar',
+    maxed: 'Al máximo',
+    noGears: 'Te faltan engranajes',
+    price: (amount: string, count: number) => (count === 1 ? '1 engranaje' : `${amount} engranajes`),
+    upgraded: (step: number) => `¡Paso ${step}!`,
+  },
+
   /** Antes de empezar un brote (T-022, T-04): que inventos se llevan. */
   loadout: {
     title: 'Inventos del brote',
@@ -981,6 +1019,18 @@ export const es = {
     pending: (amount: string, percent: string) => `Semillas de esta partida: ${amount}. Se cobran al acabar; si pierdes, solo el ${percent}.`,
     /** Saldo en el Invernadero. */
     owned: 'Tus semillas',
+  },
+
+  /** Engranajes (T-073): la moneda del Taller de Ada. Se ganan al vencer brotes desde la primera victoria contra Melissa. */
+  gears: {
+    name: 'Engranajes',
+    amount: (amount: string, count: number) => (count === 1 ? '1 engranaje' : `${amount} engranajes`),
+    /** Lo cobrado en la victoria, como las semillas: en grande y con su unidad al lado. */
+    earned: (amount: string) => `+${amount}`,
+    unit: (count: number): string => (count === 1 ? 'engranaje' : 'engranajes'),
+    balance: (amount: string) => `Ahora tienes ${amount}`,
+    /** Saldo en el Invernadero. */
+    owned: 'Tus engranajes',
   },
 
   /** Rotulos y textos que salen sobre el tablero. */
@@ -1335,6 +1385,8 @@ export const es = {
       subtitle: 'Artilugio de Ada',
       about: 'Dispara virotes por su carril: atraviesan a los enemigos que van en fila.',
       noLevel: 'Sin nivel (de momento)',
+      /** Con mejoras del Taller de Ada (T-073, EN-07): sus pasos, que no son niveles. Tambien en su panel del tablero. */
+      steps: (cord: number, cordMax: number, bolt: number, boltMax: number) => `Cuerda ${cord} de ${cordMax} · Virote ${bolt} de ${boltMax}`,
     },
     /** Bloque del muro de hielo del poder (T-021). */
     iceWall: {

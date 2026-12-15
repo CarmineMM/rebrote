@@ -641,6 +641,22 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [ui('maximize_008'), rpg('handleCoins2', { gainDb: -8 })],
     alternatives: [ui('maximize_003'), [ui('confirmation_004'), digital('powerUp8', { gainDb: -6, delayMs: 80 })]],
   },
+  gears: {
+    about: 'Cobrar engranajes en la victoria (T-073): unas ruedas de metal que caen en la caja, una tras otra',
+    pick: [rpg('metalClick'), impact('impactMetal_light_002', { delayMs: 110, gainDb: -4 }), impact('impactMetal_light_000', { delayMs: 230, gainDb: -7, rate: 1.2 })],
+    alternatives: [
+      [rpg('handleCoins2', { rate: 0.8, lengthMs: 520, fadeOutMs: 220 }), impact('impactPlate_light_002', { delayMs: 90, gainDb: -6 })],
+      [impact('impactMetal_light_004'), ui('confirmation_001', { delayMs: 140, gainDb: -4 })],
+    ],
+  },
+  workshopUpgrade: {
+    about: 'Mejorar la ballesta en el Taller de Ada (T-073): Ada aprieta algo con la llave y suena un arpegio que sube',
+    pick: [rpg('metalLatch'), ui('maximize_006', { delayMs: 120, gainDb: -2 })],
+    alternatives: [
+      [impact('impactMetal_medium_001', { gainDb: -4 }), ui('confirmation_003', { delayMs: 100 })],
+      [ui('switch_003'), ui('switch_006', { delayMs: 90 }), ui('maximize_002', { delayMs: 180 })],
+    ],
+  },
 };
 
 /**

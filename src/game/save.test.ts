@@ -166,6 +166,23 @@ describe('partida guardada: el nivel base (T-023)', () => {
   });
 });
 
+describe('partida guardada: las mejoras del Taller de Ada (T-073)', () => {
+  const save = (match: unknown) => JSON.stringify({ version: SAVE_VERSION, savedAt: 0, match, pendingUnlock: null });
+
+  it('guarda las mejoras copiadas al empezar y las recupera igual: lo que se mejore despues no le toca (EN-09)', () => {
+    const match = createMatch(undefined, 0, OUTBREAK, false, undefined, 1, [], { cord: 3, bolt: 1 });
+    expect(decodeSave(encodeSave(match, null, 0))?.match.upgrades).toEqual({ cord: 3, bolt: 1 });
+    expect(SAVE_VERSION).toBe(20);
+  });
+
+  it('una guardada sin mejoras, o con unas que no existen, no se carga', () => {
+    const { upgrades: _, ...without } = createMatch();
+    expect(decodeSave(save(without))).toBeNull();
+    expect(decodeSave(save({ ...createMatch(), upgrades: { cord: 7 } }))).toBeNull();
+    expect(decodeSave(save({ ...createMatch(), upgrades: { arrow: 1 } }))).toBeNull();
+  });
+});
+
 describe('partida guardada: lo gastado en cada disparadora (T-046)', () => {
   const cell = { lane: 1, col: 2 };
   const withPlant = (spent: unknown) => {

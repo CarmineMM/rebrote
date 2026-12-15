@@ -702,6 +702,8 @@ export const en: Dictionary = {
     greenhouse: 'To the greenhouse',
     shopOpened: 'The lab is open!',
     shopOpenedText: 'Patty can now build gadgets with your seeds.',
+    workshopOpened: 'The workshop is open!',
+    workshopOpenedText: 'Ada can now upgrade your crossbow with gears.',
   },
 
   shop: {
@@ -741,6 +743,33 @@ export const en: Dictionary = {
     upgraded: (level) => `Base level ${level}!`,
   },
 
+  workshop: {
+    title: "Ada's Workshop",
+    hint: 'Ada upgrades your contraptions with gears. Upgrades are yours forever and come with your next match.',
+    tabs: { lab: "Patty's Lab", workshop: "Ada's Workshop", labShort: 'Lab', workshopShort: 'Workshop' },
+    ready: 'Something to upgrade',
+    gadget: 'Crossbow',
+    names: { cord: 'String', bolt: 'Bolt' },
+    about: {
+      cord: 'Tighter and stronger: the crossbow reloads sooner.',
+      bolt: 'Heavier and sharper: hits the first one and the ones behind harder.',
+    },
+    stats: {
+      cord: (seconds) => `Reloads in ${seconds}`,
+      bolt: (first, rest) => `${first} to the first · ${rest} to the ones behind`,
+    },
+    step: (step, max) => `Step ${step} of ${max}`,
+    next: {
+      cord: (from, to) => `From ${from} to ${to}`,
+      bolt: (from, to) => `From ${from} to ${to} damage`,
+    },
+    upgrade: 'Upgrade',
+    maxed: 'Maxed out',
+    noGears: 'Not enough gears',
+    price: (amount, count) => (count === 1 ? '1 gear' : `${amount} gears`),
+    upgraded: (step) => `Step ${step}!`,
+  },
+
   loadout: {
     title: 'Outbreak gadgets',
     hint: (max) => `Pick up to ${max}. They bring their charges to the match.`,
@@ -766,6 +795,15 @@ export const en: Dictionary = {
     balance: (amount) => `You now have ${amount}`,
     pending: (amount, percent) => `Seeds this match: ${amount}. Paid when it ends; if you lose, only ${percent}.`,
     owned: 'Your seeds',
+  },
+
+  gears: {
+    name: 'Gears',
+    amount: (amount, count) => (count === 1 ? '1 gear' : `${amount} gears`),
+    earned: (amount) => `+${amount}`,
+    unit: (count) => (count === 1 ? 'gear' : 'gears'),
+    balance: (amount) => `You now have ${amount}`,
+    owned: 'Your gears',
   },
 
   board: {
@@ -1025,6 +1063,7 @@ export const en: Dictionary = {
       subtitle: "Ada's contraption",
       about: 'Shoots bolts down its lane: they go through the enemies lined up in a row.',
       noLevel: 'No levels (for now)',
+      steps: (cord, cordMax, bolt, boltMax) => `String ${cord} of ${cordMax} · Bolt ${bolt} of ${boltMax}`,
     },
     iceWall: {
       title: 'Ice wall',

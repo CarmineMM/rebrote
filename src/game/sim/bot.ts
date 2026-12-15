@@ -41,6 +41,7 @@ import { isBossRound, isUnlocked, isWon, roundScript, stepRound, type Feature } 
 import { hopTarget } from '../core/melissaFight';
 import { isAsleep } from '../core/sleepers';
 import { statueBlocks, statueCell } from '../core/statue';
+import { NO_UPGRADES, type Upgrades } from '../core/workshop';
 
 export interface BotStyle {
   readonly name: string;
@@ -567,12 +568,13 @@ const LIMIT_MS = 60 * 60 * 1000;
 /**
  * Juega el brote `outbreak` entero con el bot `style`, con las preparaciones enteras. `baseLevel`, el nivel con el que
  * nacen sus disparadoras (T-023); sin el, el 1. Con `crossbows` (T-064), la partida trae la ballesta desde la ronda 1, como
- * con el brote 6 vencido, y nada mas de lo que trae ese brote: se mide solo lo que cambia la ballesta.
+ * con el brote 6 vencido, y nada mas de lo que trae ese brote: se mide solo lo que cambia la ballesta. `upgrades`, las
+ * mejoras del Taller de Ada que lleva la partida (T-073); sin ellas, la ballesta de siempre.
  */
-export function simulate(outbreak: OutbreakId, style: BotStyle, seed: number, baseLevel = 1): SimResult {
+export function simulate(outbreak: OutbreakId, style: BotStyle, seed: number, baseLevel = 1, upgrades: Upgrades = NO_UPGRADES): SimResult {
   const random = seeded(seed);
   const carried: Feature[] = style.crossbows ? ['crossbow'] : [];
-  return playOn(createMatch(undefined, 0, outbreak, false, undefined, baseLevel, carried), style, random, random);
+  return playOn(createMatch(undefined, 0, outbreak, false, undefined, baseLevel, carried, upgrades), style, random, random);
 }
 
 /**

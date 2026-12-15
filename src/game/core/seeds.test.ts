@@ -134,6 +134,8 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       keptPercent: 100,
       giftSeeds: 0,
       total: subtotal + Math.floor((subtotal * LIVES.start * SEEDS.heartPercent) / 100),
+      // Sin el Taller abierto, ninguna victoria da engranajes (T-073).
+      gears: 0,
     });
   });
 
@@ -160,6 +162,7 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       keptPercent: SEEDS.defeatPercent,
       giftSeeds: 0,
       total: Math.floor((7 * SEEDS.round * SEEDS.defeatPercent) / 100),
+      gears: 0,
     });
   });
 

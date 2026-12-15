@@ -2,12 +2,12 @@
  * Combate como simulacion pura por pasos (ADR-0008). `stepCombat` avanza la partida un trozo de tiempo
  * y cuenta lo que paso; la escena solo pinta el estado y anima los eventos. Todo en casillas y milisegundos.
  */
-import { BOARD, BRAIN, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, ENEMY_LEVELS, ENEMY_POWER, FIRE, HOP, ICE, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
+import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, ENEMY_LEVELS, ENEMY_POWER, FIRE, HOP, ICE, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
 import type { Cell } from './board';
 import type { MatchState, Mine, Sown } from './match';
 import { damageMultiplier, fireRateMultiplier, impactMultiplier, plantMaxHp, type MineElement, type Shooter } from './plants';
 import { compoundGrowth } from './levels';
-import { boltPierces, boltReach, createBolt, gadgetMaxHp, movedBolt, type Bolt } from './gadgets';
+import { boltPierces, boltReach, createBolt, crossbowStats, gadgetMaxHp, movedBolt, type Bolt } from './gadgets';
 import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from './lanePath';
 import { hasOverload, type OutbreakId } from './outbreaks';
 import { stepFlight } from './melissaFight';
@@ -953,12 +953,12 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       bullets.push({ ...bullet, x: to });
     }
   }
-  // Virotes de la ballesta (T-064): atraviesan la fila de su carril (`boltPierces`), en el orden en que la tocan.
-  const bolts: Bolt[] = [];
+  // Virotes de la ballesta (T-064): atraviesan la fila de su carril (`boltPierces`), con el dano de las mejoras (T-073).
+  const bolts: Bolt[] = [], crossbow = crossbowStats(state.upgrades);
   for (const bolt of state.bolts) {
     const to = boltReach(bolt, dtMs);
     const lane = enemies.filter((e) => e.lane === bolt.lane && e.hp > 0 && !isOutOfReach(e));
-    const pierced = boltPierces(bolt, lane.map((e) => ({ id: e.id, front: enemyFront(e), x: e.x })), to);
+    const pierced = boltPierces(bolt, lane.map((e) => ({ id: e.id, front: enemyFront(e), x: e.x })), to, crossbow.damage);
     for (const { id, damage, order } of pierced) {
       const target = lane.find((e) => e.id === id) as Mutable<Enemy>;
       target.hp -= damage;
@@ -1017,7 +1017,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
           const bolt = createBolt(nextId++, cell);
           bolts.push(bolt);
           events.push({ type: 'boltShot', cell, bolt });
-          reloadMs = (plant.reloadMs > 0 ? reloadMs : 0) + CROSSBOW.fireIntervalMs;
+          reloadMs = (plant.reloadMs > 0 ? reloadMs : 0) + crossbow.fireIntervalMs;
         } else {
           const damage = bulletDamage(plant.shooter);
           const effect = bulletEffect(plant.shooter);

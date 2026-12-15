@@ -69,6 +69,8 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Laboratorio de Patty, fabricar, mejorar, inventos del brote, vivero (T-022, T-036: antes "tienda", "comprar" y "plantas") | Patty's Lab, build, upgrade, outbreak gadgets, nursery |
   | Beta; compartir, comentarios; apoyar el proyecto (T-044) | Beta; share, feedback; support the project |
   | Artilugio (T-062: lo que fabrica Ada, sin chips; "gadget" ya es invento) | Contraption |
+  | Engranajes; Taller de Ada; mejorar, mejora, paso, "Al máximo" (T-073) | Gears; Ada's Workshop; upgrade, upgrade, step, "Maxed out" |
+  | Cuerda y virote (las mejoras de la ballesta, T-073) | String and bolt |
 
 - Creeper habla en mayúsculas, como en su terminal. En inglés su frase de entrada es la del original de 1971: "I'M THE CREEPER: CATCH ME IF YOU CAN!".
 - Elk Cloner (T-026) habla siempre rimando, en español y en inglés: cada frase rima en su idioma (no se traduce palabra por palabra). Sus versos se inventan para el juego: no se reproduce el poema del virus de verdad.

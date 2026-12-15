@@ -54,6 +54,25 @@ Con todo comprado iguala a una disparadora de nivel 10 contra un enemigo solo y 
 
 **Ojo:** mientras las plantas sigan topadas en el nivel 5, una ballesta con todo comprado pega 2,5 veces lo que una disparadora al máximo, y 5 veces con la fila llena, por 150 monedas y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 590 engranajes, y hoy un brote repetido da 5. Si se nota demasiado antes de que las plantas lleguen al 10, se suben los precios de los pasos 4 y 5, no se tocan los números.
 
+### Simulación (T-073)
+
+`npm run sim`, sección "el Taller de Ada en los brotes 1 a 6": cada brote con ballestas (una por carril) y su bot de referencia, 10 partidas con el azar fijo, sin mejoras, con la cuerda y el virote en el paso 3 y con las dos al máximo. Sin mejoras, los brotes 1 a 6 dan exactamente lo mismo que antes de T-073 (comparado con `main`, 16 dic 2026).
+
+| Brote (bot, nivel base) | Sin mejoras | Las dos en el paso 3 | Las dos al máximo |
+|---|---|---|---|
+| 1, Creeper (sin escudos, 1) | 9 de 10 · 15,8 min · jefe 64 s | 10 de 10 · 15,4 min · jefe 52 s | 10 de 10 · 15,1 min · jefe 43 s |
+| 2, Elk Cloner (escudos y 3 cañones, 1) | 10 de 10 · 15,9 min · jefe 79 s | 10 de 10 · 15,7 min · jefe 75 s | 10 de 10 · 15,4 min · jefe 65 s |
+| 3, Brain (escudos y 3 cañones, 3) | 10 de 10 · 14,7 min · jefe 45 s | 10 de 10 · 14,7 min · jefe 45 s | 10 de 10 · 14,7 min · jefe 48 s |
+| 4, Morris (área y 3 cañones, 3) | 10 de 10 · 17,1 min · jefe 111 s | 10 de 10 · 16,8 min · jefe 100 s | 10 de 10 · 16,5 min · jefe 86 s |
+| 5, Michelangelo (esquivando la casilla, 3) | 0 de 10 · 9,3 min · jefe 121 s | 0 de 10 · 9,1 min · jefe 121 s | 0 de 10 · 9,0 min · jefe 127 s |
+| 6, Melissa (esquivando casilla y sombra, 3) | 0 de 10 · 12,2 min · jefe 115 s | 2 de 10 · 12,1 min · jefe 111 s | 3 de 10 · 11,7 min · jefe 109 s |
+
+Lo que dice:
+- **Las rondas apenas se acortan** (como mucho, 0,7 minutos en un brote de 15 a 17): lo que cambia es el combate final, hasta un tercio más corto con todo (Creeper, de 64 a 43 s; Morris, de 111 a 86 s). No es un paseo: una ballesta por carril no sustituye a las disparadoras.
+- **En el brote 6 ayuda de verdad:** el bot que monta ballestas pierde siempre sin mejoras (ya pasaba en T-065: las ballestas le quitan sitio y monedas a las disparadoras) y con todo gana 3 de 10, con casi una vida de media.
+- **El brote 5 no cambia:** este bot pierde igual con o sin mejoras (también sin ballestas, T-064); la estatua no se vacía antes de forma que se note.
+- **No hace falta subir los precios** de los pasos 4 y 5 por ahora (sección 6 de la task): ningún brote se rompe.
+
 ## Parte 2: Ada confía (historia; T-075)
 
 Decidido por Carmine: después del brote 6, Ada les dice algo como "Vaya, ustedes van en serio. Creo que puedo confiar en ustedes". A partir de ahí se abre el Invernadero nuevo, con las mejoras de la ballesta y los supervivientes.

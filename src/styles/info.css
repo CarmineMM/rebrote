@@ -160,10 +160,11 @@
  */
 @media (max-width: 860px), (max-height: 560px) {
   .card-label { display: none; }
-  .seed-tray { --card-w: 82px; --card-h: 42px; --card-icon-zoom: 0.76; gap: 6px; padding: 6px; }
-  .card { column-gap: 5px; padding: 3px 6px 3px 5px; }
+  /* Un 8 % mas pequena que hasta el 16 dic 2026 (Carmine: en el movil se veia muy grande). */
+  .seed-tray { --card-w: 75px; --card-h: 39px; --card-icon-zoom: 0.7; gap: 5px; padding: 5px; border-radius: 16px; }
+  .card { column-gap: 4px; padding: 3px 5px 3px 4px; border-radius: 11px; }
   /* Sin nombre, el precio ocupa las dos filas; el de infundir ("×3 = 225") baja de tamano y parte en dos lineas. */
-  .card-cost { grid-row: 1 / span 2; grid-column: 2; white-space: normal; text-align: center; }
+  .card-cost { grid-row: 1 / span 2; grid-column: 2; white-space: normal; text-align: center; font-size: 0.8rem; }
   .card-cost.is-multiplied { font-size: 0.7rem; }
   .hud { gap: 8px; }
   .hud-right { gap: 6px; }
@@ -176,14 +177,16 @@
   .round-badge { padding: 4px 12px; gap: 8px; }
   .round-title { font-size: 0.95rem; }
   .round-number { font-size: 1.1rem; }
-  .round-notice { font-size: 0.95rem; padding: 8px 14px; }
+  /* El aviso de la ronda, un 10 % mas pequeno desde el 16 dic 2026 (Carmine: en el movil se veia grande). */
+  .round-notice { max-width: min(504px, calc(100vw - 32px)); gap: 9px; font-size: 0.86rem; padding: 7px 13px; border-radius: 14px; }
+  .round-notice-spark { width: 16px; height: 16px; }
   .unlock-title { font-size: 2rem; margin-bottom: 10px; }
   .unlock-item { padding: 8px 10px; }
   .unlock-text small { font-size: 0.8rem; }
 }
 @media (max-width: 600px) {
   /* zoom y no transform: la carta elegida anima el transform del icono. */
-  .seed-tray { --card-w: 76px; --card-icon-zoom: 0.68; }
+  .seed-tray { --card-w: 70px; --card-icon-zoom: 0.63; }
   .hud-balance-value { min-width: 0; }
   /*
    * Con el boton de velocidad (T-048), a 568 px con cuatro cartas y un saldo de cinco cifras la pausa se salia por la
@@ -198,9 +201,9 @@
   .hud-balance .coin { width: 20px; height: 20px; }
   .round-button { width: 40px; height: 40px; }
   /* Cuatro cartas (T-024, el escudo): a 568 px no cabian con vidas, saldo y pausa. Solo cuando hay cuatro: con tres no cambia. */
-  .seed-tray:has(> .card-slot:nth-child(4)) { --card-w: 59px; --card-icon-zoom: 0.57; gap: 4px; padding: 5px; }
+  .seed-tray:has(> .card-slot:nth-child(4)) { --card-w: 54px; --card-icon-zoom: 0.52; gap: 4px; padding: 5px; }
   .seed-tray:has(> .card-slot:nth-child(4)) .card { column-gap: 3px; padding: 3px 4px 3px 3px; }
-  .seed-tray:has(> .card-slot:nth-child(4)) .card-cost { font-size: 0.78rem; }
+  .seed-tray:has(> .card-slot:nth-child(4)) .card-cost { font-size: 0.74rem; }
   /* Cinco cartas (T-064, la ballesta de Ada): aun mas estrechas, para que la pausa no se salga a 568 px. */
   .seed-tray:has(> .card-slot:nth-child(5)) { --card-w: 52px; --card-icon-zoom: 0.5; gap: 3px; padding: 4px; }
   .seed-tray:has(> .card-slot:nth-child(5)) .card { column-gap: 2px; padding: 3px 3px 3px 2px; }
@@ -213,8 +216,9 @@
 
 /*
  * HUD del movil en horizontal: arriba, la bandeja a la izquierda y la ronda al lado de los corazones; debajo de la pausa,
- * pegada a la derecha, la sobrecarga (T-042); en la segunda fila, a su izquierda, la cuenta atras o la barra del jefe, sin
- * bajar al cesped (812 x 375 y 568 x 320). `.round-info` se deshace (`display: contents`) para que sus piezas se coloquen
+ * pegada a la derecha, la sobrecarga (T-042); en la segunda fila, a su izquierda, la cuenta atras (centrada) o la barra
+ * del jefe (pegada a la izquierda, bajo la bandeja, y un 10 % mas pequena desde el 16 dic 2026), sin bajar al cesped
+ * (812 x 375 y 568 x 320). `.round-info` se deshace (`display: contents`) para que sus piezas se coloquen
  * en la rejilla del HUD. Si la ronda no cabe al lado de los corazones (`is-tight`, lo mide `useHudFit`), va debajo de
  * ellos y la sobrecarga, debajo de la ronda.
  */
@@ -226,20 +230,21 @@
   /* Alto de la pastilla de los corazones, para que vayan en linea. */
   .round-badge { grid-area: 1 / 3; align-self: start; box-sizing: border-box; height: 36px; margin-top: 3px; padding: 0 12px; animation: drop-in 0.5s 0.05s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
   .round-prep, .boss-bar { grid-row: 2; grid-column: 1 / 4; justify-self: center; align-self: start; }
+  .boss-bar { justify-self: start; }
   .round-prep { gap: 6px; padding: 3px 3px 3px 10px; }
   .round-countdown { font-size: 0.85rem; }
   .round-seconds { font-size: 1rem; }
   .round-go { padding: 4px 11px; font-size: 0.85rem; }
-  .boss-bar { width: min(360px, 100%); max-width: none; gap: 8px; padding: 4px 10px 5px 6px; border-radius: 14px; }
-  .boss-face { zoom: 0.85; }
+  .boss-bar { width: min(324px, 100%); max-width: none; gap: 7px; padding: 3px 9px 4px 5px; border-radius: 13px; }
+  .boss-face { zoom: 0.77; }
   .boss-body { gap: 3px; }
-  .boss-label strong { font-size: 0.9rem; }
-  .boss-phase, .boss-bar.is-elkCloner .boss-phase, .boss-bar.is-brain .boss-phase { font-size: 0.72rem; }
-  .boss-track { height: 11px; }
+  .boss-label strong { font-size: 0.81rem; }
+  .boss-phase, .boss-bar.is-elkCloner .boss-phase, .boss-bar.is-brain .boss-phase { font-size: 0.65rem; }
+  .boss-track { height: 10px; }
   /* Pegada bajo la pausa: sube lo que la bandeja es mas alta que los marcadores. */
-  .overload-bar { grid-area: 2 / 4; justify-self: end; align-self: start; position: relative; margin-top: -14px; pointer-events: none; }
+  .overload-bar { grid-area: 2 / 4; justify-self: end; align-self: start; position: relative; margin-top: -9px; pointer-events: none; }
   /* La linea de ayuda cuelga sin ensanchar la columna de los marcadores. */
   .overload-hint { position: absolute; top: calc(100% + 4px); right: 0; width: max-content; max-width: min(300px, 50vw); }
-  .hud.is-tight .round-badge { grid-area: 2 / 4; justify-self: end; height: 30px; margin-top: -14px; }
-  .hud.is-tight .overload-bar { margin-top: 20px; }
+  .hud.is-tight .round-badge { grid-area: 2 / 4; justify-self: end; height: 30px; margin-top: -9px; }
+  .hud.is-tight .overload-bar { margin-top: 25px; }
 }

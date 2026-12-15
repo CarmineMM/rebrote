@@ -23,7 +23,10 @@
 | Artilugio | Lo que fabrica Ada (T-062) de madera, cuerda, muelles y latón, sin un solo chip: no es una planta. Va en la bandeja detrás de las plantas y no se infunde, ni se fusiona, ni sube de nivel (de momento). El primero, la ballesta (T-064). En inglés, *Contraption*; en el código, `gadget` |
 | Montar | Poner un artilugio en una casilla vacía, como se siembra una planta (T-064, BA-03). En inglés, *Set up*. "Sembrar" sigue siendo para plantas y elementos |
 | Desmontar | Quitar un artilugio del tablero y recuperar la mitad de lo que costó: es arrancar con su nombre (T-064, BA-04). En inglés, *Dismantle* |
-| Virote | El proyectil de la ballesta: atraviesa la fila de enemigos de su carril (T-064). En inglés, *bolt* |
+| Virote | El proyectil de la ballesta: atraviesa la fila de enemigos de su carril (T-064). En inglés, *bolt*. También es una de sus dos mejoras del Taller (T-073) |
+| Engranajes | La moneda permanente de los artilugios de Ada (T-073, ADR-0031): se ganan al vencer brotes desde la primera victoria contra Melissa y se gastan en el Taller de Ada. En inglés, *Gears*; en el código, `gears` |
+| Taller de Ada | Donde se mejoran los artilugios con engranajes, en el Invernadero junto al Laboratorio de Patty; se abre al vencer a Melissa por primera vez (T-073). En inglés, *Ada's Workshop*; en el código, `workshop` |
+| Mejora | Lo que se compra en el Taller para un artilugio: la cuerda (recarga) y el virote (daño) de la ballesta, de 5 pasos cada una (T-073). No es un nivel: se cuenta en pasos ("Cuerda 2 de 5"), sin medallita ni premio cada 5 niveles. El botón dice "Mejorar". En inglés, *upgrade*; en el código, `upgrades` |
 
 No se usa la palabra "combinar": se confundía con fusionar.
 
@@ -76,8 +79,8 @@ Desde T-059 las reglas están partidas por tema en `mecanicas/`. Toda task lee e
 | Enemigos, tropas de los brotes 2 y 3, tropas reutilizadas, nivel y fuerza de los enemigos, sobrecarga | `mecanicas/enemigos.md` |
 | Jefes: Creeper, Elk Cloner, Brain, Morris, Michelangelo y Melissa; las reglas de los que avanzan por el tablero (T-061) y de los que esperan en él (T-065) | `mecanicas/jefes.md` |
 | Infundir, escudo, inventos, fuego, hielo, fusionar, arrancar, nivel y ficha de información | `mecanicas/plantas.md` |
-| Artilugios de Ada: la ballesta (T-064) | `mecanicas/artilugios.md` |
-| Menú de inicio y partida guardada, Invernadero y ruta, progreso permanente, semillas, Laboratorio de Patty, nivel base, jugadores, tours, viñetas y nombre del jugador | `mecanicas/interfaz-y-progreso.md` |
+| Artilugios de Ada: la ballesta (T-064) y sus mejoras (T-073) | `mecanicas/artilugios.md` |
+| Menú de inicio y partida guardada, Invernadero y ruta, progreso permanente, semillas, engranajes, Laboratorio de Patty, Taller de Ada, nivel base, jugadores, tours, viñetas y nombre del jugador | `mecanicas/interfaz-y-progreso.md` |
 | Reglas ya implementadas (cómo quedó cada una, task a task) | `mecanicas/historial.md` |
 
 ## Decisiones pendientes

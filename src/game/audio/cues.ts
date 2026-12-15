@@ -338,6 +338,20 @@ export function shopCue(action: ShopAction): SfxCue {
   return centered(isPowerMilestone(action.level) ? 'unlock' : 'powerUpgrade');
 }
 
+/**
+ * Lo que suena al mejorar un artilugio en el Taller de Ada (T-073) hasta el paso `step` de `steps`: una llave que aprieta y
+ * un arpegio (`workshopUpgrade`); el ultimo paso, "Al maximo", como un desbloqueo. No son niveles (EN-08): ningun otro paso
+ * celebra un premio. Lo que no se pudo hacer no suena.
+ */
+export function workshopCue(step: number, steps: number): SfxCue {
+  return centered(step >= steps ? 'unlock' : 'workshopUpgrade');
+}
+
+/** Lo que suena al ensenar los engranajes cobrados en la victoria (T-073): las ruedas que caen en la caja. Sin nada, callado. */
+export function gearsCue(earned: number): SfxCue | null {
+  return earned > 0 ? centered('gears') : null;
+}
+
 /** Voz de cada personaje en las viñetas (T-031; la de Ada, T-062). */
 const VOICE_OF: Record<CharacterId, SfxId> = { boxer: 'voiceBoxer', patty: 'voicePatty', ada: 'voiceAda' };
 

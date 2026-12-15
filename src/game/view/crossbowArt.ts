@@ -10,6 +10,9 @@
  * recarga la cuerda se tensa a saltos (con la manivela, el resorte o la palanca de cada propuesta) y al disparar vuelve
  * de golpe a suelta. El virote cargado (`loaded`) se pone al acabar de tensar; el que vuela sale con la punta en
  * `CROSSBOW_SIZE.muzzleX`, `muzzleY`, justo donde estaba la del cargado (`BOLT_SIZE.tipX` es su punta en su textura).
+ *
+ * Las mejoras del Taller de Ada (T-073, EN-07) se ven en ella (`CrossbowLook`): la cuerda, mas gruesa y de otro color, y
+ * el virote, con otra punta, cada vez mas en cada paso (`CORD_STYLES` y `BOLT_TIPS`, en `crossbowKit.ts`).
  */
 import {
   BOLT,
@@ -27,6 +30,7 @@ import {
   paintTiller,
 } from './crossbowKit';
 import { CROSSBOW_DESIGNS, CROSSBOW_MOUNTS, type CrossbowDesign } from './crossbowDesigns';
+import { upgradeStep, type Upgrades } from '../core/workshop';
 
 export { CROSSBOW_DESIGNS, CROSSBOW_SIZE, type CrossbowDesign };
 
@@ -39,14 +43,28 @@ export interface CrossbowPose {
   loaded: boolean;
 }
 
+/** Lo que se ve de las mejoras del Taller (T-073): los pasos de la cuerda y del virote, de 0 (sin mejorar) a 5. */
+export interface CrossbowLook {
+  readonly cord: number;
+  readonly bolt: number;
+}
+
+/** La ballesta sin mejorar: la de la portada, los tours y quien aun no tiene el Taller. */
+export const PLAIN_LOOK: CrossbowLook = { cord: 0, bolt: 0 };
+
+/** Lo que se ve de las mejoras del Taller `upgrades` en la ballesta (EN-07): los pasos de la cuerda y del virote. */
+export function crossbowLook(upgrades: Upgrades): CrossbowLook {
+  return { cord: upgradeStep(upgrades, 'cord'), bolt: upgradeStep(upgrades, 'bolt') };
+}
+
 /** Fotogramas de la cuerda que el juego pinta como texturas, de suelta a tensa. */
 export const CROSSBOW_DRAW_FRAMES = [0, 0.33, 0.66, 1] as const;
 
 /**
  * Pinta la ballesta en medidas de diseño (`CROSSBOW_SIZE`): la montura de la propuesta, el arco, la cureña, el virote si
- * esta cargado, la cuerda tensada `pose.draw` y el mecanismo que la tensa.
+ * esta cargado, la cuerda tensada `pose.draw` y el mecanismo que la tensa, con las mejoras `look` (T-073).
  */
-export function paintCrossbow(ctx: Ctx, design: CrossbowDesign, pose: CrossbowPose): void {
+export function paintCrossbow(ctx: Ctx, design: CrossbowDesign, pose: CrossbowPose, look: CrossbowLook = PLAIN_LOOK): void {
   const mount = CROSSBOW_MOUNTS[design];
   const rig = crossbowRig(pose.draw);
   ctx.save();
@@ -64,10 +82,10 @@ export function paintCrossbow(ctx: Ctx, design: CrossbowDesign, pose: CrossbowPo
     ctx.strokeStyle = 'rgba(58, 30, 8, 0.55)';
     ctx.lineWidth = 3;
     ctx.stroke();
-    paintBoltBody(ctx, LATCH.x, RAIL.y);
+    paintBoltBody(ctx, LATCH.x, RAIL.y, look.bolt);
   }
   paintSlider(ctx, rig);
-  paintString(ctx, rig);
+  paintString(ctx, rig, look.cord);
   mount.front(ctx, rig);
   ctx.restore();
 }
@@ -78,8 +96,8 @@ export function paintCrossbow(ctx: Ctx, design: CrossbowDesign, pose: CrossbowPo
  */
 export const BOLT_SIZE = { width: 104, height: 28, nockX: 24, tipX: 24 + BOLT.length, cy: 14 } as const;
 
-/** Pinta el virote en vuelo, mirando a la derecha, con sus rayas de velocidad. */
-export function paintBolt(ctx: Ctx, _w: number, h: number): void {
+/** Pinta el virote en vuelo, mirando a la derecha, con sus rayas de velocidad y la punta del paso `step` de su mejora (T-073). */
+export function paintBolt(ctx: Ctx, _w: number, h: number, step = 0): void {
   const cy = h / 2;
   const { nockX } = BOLT_SIZE;
   ctx.save();
@@ -99,7 +117,7 @@ export function paintBolt(ctx: Ctx, _w: number, h: number): void {
     ctx.lineWidth = 2.4;
     ctx.stroke();
   }
-  paintBoltBody(ctx, nockX, cy);
+  paintBoltBody(ctx, nockX, cy, step);
   ctx.restore();
 }
 
