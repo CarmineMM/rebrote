@@ -35,7 +35,7 @@ Hoy (comprobado el 14 dic 2026, en 0.21.0):
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | CM-01 | ¿Qué derrotas cuentan como "perder contra él"? | **Cerrada (14 dic 2026):** solo las de la pelea final, con Michelangelo ya despierto (su grupo de la ronda 5 ya salió). Las de antes no regalan nada | Cerrada | **Carmine (14 dic 2026)** |
-| CM-02 | ¿Cuenta también si ya lo venció antes? | **Cerrada (14 dic 2026):** sí: cuentan las dos primeras derrotas en la pelea final, haya ganado antes o no | Cerrada | **Carmine (14 dic 2026)** |
+| CM-02 | ¿Cuenta también si ya lo venció antes? | **Cerrada (14 dic 2026):** sí: cuentan las dos primeras derrotas en la pelea final, haya ganado antes o no. **Cambiada en T-072 (15 dic 2026):** ya vencido, solo los 500 | Cerrada | **Carmine (14 dic 2026)** |
 | CM-03 | ¿Dónde se guarda la cuenta? | **Cerrada (14 dic 2026):** en `Progress` (campo nuevo), subiendo `PROGRESS_VERSION`: lo guardado con la versión anterior se descarta (regla 11) | Cerrada | **Carmine (14 dic 2026)** |
 
 ## 5. Criterios de aceptación

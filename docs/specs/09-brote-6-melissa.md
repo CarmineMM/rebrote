@@ -105,7 +105,7 @@ Aviso: la historia del origen del nombre del virus no se cuenta en el juego, ni 
 - **La ballesta,** el primer artilugio, desde la ronda 1 (T-064).
 - **Ada,** que presenta la ballesta y, desde aquí, comenta en el viaje (T-062).
 - **El envío masivo:** cada ataque empieza con un toque de corneta y una tropa por carril, despacio (T-065).
-- **Regalo de consuelo (T-072, 15 dic 2026).** Como con Michelangelo: perder la pelea final contra Melissa regala 500 semillas la primera vez y 800 la segunda; después, nada (regla en `mecanicas/interfaz-y-progreso.md`, "Semillas").
+- **Regalo de consuelo (T-072, 15 dic 2026).** Como con Michelangelo: perder la pelea final contra Melissa regala 500 semillas la primera vez y 800 la segunda, esta solo si aún no se le ha vencido; después, nada (regla en `mecanicas/interfaz-y-progreso.md`, "Semillas").
 - **700 monedas al empezar** (decidido por Carmine, B6-03): cien más que los brotes 4 y 5, sin que nadie lo explique en la historia. Primero fueron 1200, el doble; Carmine lo bajó a 700 el 13 dic 2026, al empezar T-063. Desde el brote 6, ningún brote empieza con menos: es la regla de inicio desde aquí (`STARTING_BALANCE_FLOOR`, con su test).
 - El tope de nivel de las plantas sigue en 5; lo decide Carmine con la simulación de T-065 (B6-05 de T-063; resultados en "Simulación (T-065)").
 

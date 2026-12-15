@@ -341,9 +341,10 @@ describe.each<OutbreakId>(['michelangelo', 'melissa'])('semillas: el regalo de c
   }
   const kept = Math.floor((200 * SEEDS.defeatPercent) / 100);
 
-  it('tiene los suyos: 500 la primera vez y 800 la segunda, haya vencido o no', () => {
+  it('tiene los suyos: 500 la primera vez y 800 la segunda; ya vencido, solo los 500 (T-072)', () => {
     expect(OUTBREAKS.find((outbreak) => outbreak.id === OUTBREAK)?.defeatGifts).toEqual([500, 800]);
-    for (const replay of [false, true]) expect([0, 1, 2, 3].map((given) => defeatGift(OUTBREAK, given, replay))).toEqual([500, 800, 0, 0]);
+    expect([0, 1, 2, 3].map((given) => defeatGift(OUTBREAK, given, false))).toEqual([500, 800, 0, 0]);
+    expect([0, 1, 2, 3].map((given) => defeatGift(OUTBREAK, given, true))).toEqual([500, 0, 0, 0]);
   });
 
   it('la pelea final empieza cuando sale su grupo, el que lo despierta (CM-01)', () => {
@@ -366,8 +367,9 @@ describe.each<OutbreakId>(['michelangelo', 'melissa'])('semillas: el regalo de c
     expect(settleSeeds(lost(2, 99), HIGH, 0).seeds.payout?.giftSeeds).toBe(0);
   });
 
-  it('vale igual en un brote ya vencido (CM-02)', () => {
+  it('en un brote ya vencido solo vale el primero (CM-02, cambiada en T-072)', () => {
     expect(settleSeeds(lost(lastRound, bossGroup + 1, true), HIGH, 0).seeds.payout?.giftSeeds).toBe(500);
+    expect(settleSeeds(lost(lastRound, bossGroup + 1, true), HIGH, 1).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
   });
 
   it('ganar no regala nada, y una partida ya cobrada no regala otra vez', () => {

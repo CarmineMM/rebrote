@@ -162,12 +162,13 @@ export function inFinalFight(state: Pick<MatchState, 'outbreak' | 'round'>): boo
 
 /**
  * Regalo de consuelo al perder la pelea final del brote cuando ya se recibieron `given` de los suyos. Con regalos propios
- * (T-066), el siguiente de `defeatGifts`, o 0 si ya se dieron todos. Sin ellos (T-068), `SEEDS.firstDefeatGift` la primera
- * vez y solo si el brote no esta ya vencido (`replay`); despues, 0.
+ * (T-066), el siguiente de `defeatGifts`, o 0 si ya se dieron todos; con el brote ya vencido (`replay`), solo el primero
+ * (T-072): los demas son para quien aun no ha vencido al jefe. Sin ellos (T-068), `SEEDS.firstDefeatGift` la primera vez
+ * y solo si el brote no esta ya vencido; despues, 0.
  */
 export function defeatGift(outbreak: OutbreakId, given: number, replay: boolean): number {
   const own = outbreakScript(outbreak).defeatGifts;
-  const gifts = own ?? (replay ? [] : [SEEDS.firstDefeatGift]);
+  const gifts = own ? (replay ? own.slice(0, 1) : own) : replay ? [] : [SEEDS.firstDefeatGift];
   return gifts[Math.max(0, given)] ?? 0;
 }
 
