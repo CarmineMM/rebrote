@@ -69,6 +69,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `greenhouseMockups.tsx`: Maquetas del Invernadero nuevo (T-074, `Mockup`): el de hoy, con sus componentes de verdad, y las propuestas b) Pestañas y c) Tres tarjetas; la a), El plano, esta en `greenhousePlan.tsx`.
 - `greenhousePlan.tsx`: Propuesta a) del Invernadero nuevo (T-074, `PlanMockup`): el plano, el Invernadero visto entero como un lugar, con tres sitios que se tocan (la mesa de Patty, el banco de Ada y el rincon de los supervivientes) y el menu en una esquina.
 - `greenhouseSites.tsx`: Los tres sitios del Invernadero nuevo en las maquetas (T-074): el Laboratorio de Patty, el Taller de Ada y el Refugio, con su panel, su nombre, su resumen en una linea y si hay algo que hacer dentro.
+- `greenhouseVisit.css`: Ir a un sitio del plano (T-074, IV-03): la camara que se acerca (`.ghp-world`), lo que se aparta del plano y lo que sale al llegar (`greenhouseVisit.tsx`): la barra, el panel y quien lleva el sitio con su bocadillo.
+- `greenhouseVisit.tsx`: Ir a un sitio del plano (T-074, IV-03): el panel del sitio aparece en el sitio mismo, con quien lo lleva (Patty, Ada o Boxer) diciendo una frase de ayuda letra a letra y con su voz; tocarlo dice otra.
 - `iconLab.css`: Galeria de propuestas del icono (T-028): solo en desarrollo.
 - `iconLab.tsx`: Galeria de propuestas del icono (T-028): `npm run dev` y abrir `/proposals/iconos.html`.
 - `levelFlair.ts`: Propuestas de adorno para los niveles con premio de la disparadora (5, 10, 15 y 20): algo mas vistoso que la medallita, sin tocar el dibujo de la planta.

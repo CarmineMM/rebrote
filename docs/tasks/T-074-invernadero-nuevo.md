@@ -1,6 +1,6 @@
 # [Invernadero] El Invernadero nuevo: sitio para el Taller y el Refugio
 
-- **Estado:** En curso (fase 1 hecha; falta IV-03 para la fase 2)
+- **Estado:** En curso (IV-03: el plano, con cambios en la maqueta)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-073 (el Taller de Ada ya existe como pestaña)
@@ -36,13 +36,13 @@ Hoy (comprobado el 16 dic 2026, en 0.22.0, ya con T-073):
 
 ## 4. Decisiones pendientes
 
-IV-01 e IV-02, cerradas por Carmine el 16 dic 2026 con la recomendación. También decidió que las tres maquetas de T-036 salen de la galería: se queda el Invernadero de hoy y las tres nuevas.
+IV-01 e IV-02, cerradas por Carmine el 16 dic 2026 con la recomendación. También decidió que las tres maquetas de T-036 salen de la galería: se queda el Invernadero de hoy y las tres nuevas. Ese mismo día, viendo las maquetas, eligió el plano (IV-03) con dos cambios.
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | IV-01 | ¿Qué tres maquetas? | **Cerrada (16 dic 2026): las tres.** a) **El plano:** el Invernadero como un lugar que se ve entero, con tres sitios que se tocan (la mesa de Patty, el banco de Ada y la zona de los supervivientes) y el menú en una esquina; al tocar un sitio se abre su panel. b) **Pestañas:** como hoy, con el panel de la izquierda en tres pestañas (Laboratorio, Taller y Refugio) y el menú a la derecha. c) **Tres tarjetas:** el menú en el centro y debajo tres tarjetas con el resumen de cada sitio (saldo, lo que hay por recoger, lo que se puede mejorar), que se abren a pantalla completa | Las tres. b) es la más barata; a) es la que más se siente un lugar, y la más difícil de encajar a 568 × 320 | **Carmine (16 dic 2026)** |
 | IV-02 | ¿Quién ve el Invernadero nuevo? | **Cerrada (16 dic 2026): a).** a) Todos, con una sola pantalla: antes de vencer a Melissa solo enseña lo que está abierto (el Laboratorio) y al vencerla aparecen el Taller y el Refugio; b) dos pantallas distintas, la de hoy antes de Melissa y la nueva después | a): una sola pantalla que mantener, y el cambio se sigue notando porque aparecen dos sitios nuevos con su aviso | **Carmine (16 dic 2026)** |
-| IV-03 | ¿Cuál pasa a la fase 2? | La que elija Carmine al verlas | La fase 2 no empieza sin esta respuesta | Carmine |
+| IV-03 | ¿Cuál pasa a la fase 2? | **Cerrada (16 dic 2026): a) El plano, con dos cambios.** 1) Entrar en un sitio es ir allí: la cámara se acerca al sitio y su panel aparece en él, no encima como una ventana; "← Invernadero" vuelve alejándose. 2) Donde quepa, quien lleva el sitio sale abajo a la derecha con una frase de ayuda: Patty en el Laboratorio, Ada en el Taller y Boxer con los supervivientes ("Aquí repartimos el trabajo") | La fase 2 no empieza sin esta respuesta | **Carmine (16 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
@@ -53,7 +53,7 @@ IV-01 e IV-02, cerradas por Carmine el 16 dic 2026 con la recomendación. Tambi�
 - [x] Los tres saldos (semillas y engranajes; las monedas no salen aquí) se ven siempre, cada uno con su icono.
 - [x] Cada maqueta se puede ver "antes de Melissa" y "después de Melissa" (IV-02).
 - [x] El juego sigue usando el Invernadero de hoy.
-- [ ] La fase 2 no empieza hasta que IV-03 esté respondida.
+- [x] La fase 2 no empieza hasta que IV-03 esté respondida.
 
 Fase 1 hecha el 16 dic 2026, a la espera de IV-03. Cómo quedaron las maquetas:
 - Usan los componentes del juego (`PattyLab`, `AdaWorkshop` y, en "Hoy", `Greenhouse`) con las reglas de verdad sobre un progreso de la página. Las fotos de la disparadora y de la ballesta, y el refugio de fondo, se pintan con los mismos pintores de Canvas 2D del juego, sin Phaser (`src/dev/greenhouseKit.tsx`).
@@ -64,6 +64,8 @@ Fase 1 hecha el 16 dic 2026, a la espera de IV-03. Cómo quedaron las maquetas:
 ### Fase 2: la elegida
 
 - [ ] El Invernadero del juego es la maqueta elegida, con todo lo que tenía: reanudar, siguiente brote, ruta, historia, Laboratorio, vivero, inventos que se llevan y volver a la portada.
+- [ ] Tocar un sitio es ir allí (IV-03): la cámara de la escena se acerca a él, su panel aparece encima y "← Invernadero" (o Esc) vuelve alejándose. Con movimiento reducido, sin el viaje.
+- [ ] Donde quepa, quien lleva el sitio sale abajo a la derecha y dice una frase de ayuda, letra a letra y con su voz: Patty en el Laboratorio, Ada en el Taller y Boxer en el Refugio. Tocarlo dice otra. En el móvil, su retrato pequeño y la frase van en la barra de arriba.
 - [ ] Al vencer a Melissa por primera vez y entrar al Invernadero, un aviso dice que ha crecido y señala los sitios nuevos. Sale una sola vez por jugador.
 - [ ] El Refugio sale como sitio "por llegar" hasta que T-075 lo abra.
 - [ ] Se puede usar entero con teclado, y el foco va donde iba.
@@ -85,7 +87,7 @@ Fase 1 hecha el 16 dic 2026, a la espera de IV-03. Cómo quedaron las maquetas:
 - **Partida a medias al entrar:** "Reanudar" sigue siendo el primer botón.
 - **El plano en el móvil pequeño (maqueta a):** tres sitios, el menú y dos saldos en 568 × 320. Si no cabe sin apretar, esa maqueta no vale para móvil.
 - **Rendimiento:** el Invernadero ya pinta una escena de fondo. Si la maqueta elegida añade dibujo animado, se mide con la página de rendimiento (T-060).
-- **Tres sitios, tres personajes:** Patty en su laboratorio y Ada en su taller. Boxer no tiene sitio propio; puede ser quien recibe a los supervivientes (se decide en T-075).
+- **Tres sitios, tres personajes:** Patty en su laboratorio, Ada en su taller y Boxer con los supervivientes (IV-03, Carmine, 16 dic 2026). Lo que hace Boxer dentro del Refugio, más allá de recibir y ayudar, se decide en T-075.
 
 ## 7. Objetivo final con ejemplos
 

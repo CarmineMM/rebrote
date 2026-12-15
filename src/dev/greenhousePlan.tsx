@@ -5,16 +5,20 @@
  * Los sitios se dibujan con SVG en coordenadas del mundo sobre el refugio de fondo, en el mismo encuadre que la camara del
  * juego (`useDesignView`), asi que encajan a cualquier tamano; en el juego los pintaria la escena (regla 3). Por capas: lo
  * de la pared (estanteria, tablero de herramientas, litera), los bustos de Patty y Ada, lo de delante (mesa, banco,
- * semillero) y encima los botones de cada sitio con su rotulo. Tocar un sitio abre su panel a pantalla completa. Antes de
- * vencer a Melissa (IV-02 a) solo esta la mesa de Patty: donde iran el banco y el rincon hay cajas, sacos y macetas.
+ * semillero) y encima los botones de cada sitio con su rotulo. Antes de vencer a Melissa (IV-02 a) solo esta la mesa de
+ * Patty: donde iran el banco y el rincon hay cajas, sacos y macetas.
+ *
+ * Tocar un sitio es ir alli (IV-03): la camara se acerca a el, el plano se desenfoca y encima sale su panel con quien lo
+ * lleva (`greenhouseVisit.tsx`); volver aleja la camara. Con movimiento reducido no hay viaje.
  */
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { NurseryArt } from '../game/EventBus';
 import type { Progress } from '../game/progress';
 import type { ViewRect } from '../game/view/layout';
 import { TitleScreen } from '../ui/TitleScreen';
 import { MenuButtons, PLAYER_NAME, RefugeCanvas, SiteSign, Wallet, crossbowPhoto, placeAt, useDesignView, viewBoxOf, type MockSetup } from './greenhouseKit';
-import { Bust, FreshTag, SiteSheet, siteHasNews, useMockup, useSiteNames, type Site } from './greenhouseSites';
+import { Bust, FreshTag, siteHasNews, useMockup, useSiteNames, type Site } from './greenhouseSites';
+import { SiteVisit } from './greenhouseVisit';
 import { SurvivorBody } from './refugeMock';
 
 /** Donde esta cada sitio en el mundo (diseno de 1600 x 900): la caja que se toca y donde va el busto de quien lo lleva. */
@@ -217,49 +221,82 @@ function SpotButton({ site, view, label, dot, fresh, onOpen }: { site: Site; vie
   );
 }
 
+/** Cuanto se acerca la camara al ir a un sitio, y lo que tarda en volver (lo que dura la salida del panel). */
+const VISIT_ZOOM = 2.6;
+const LEAVE_MS = 260;
+
+/**
+ * La camara puesta sobre un sitio: el plano escalado `VISIT_ZOOM` veces con el sitio lo mas al centro posible, sin
+ * dejar ver lo que hay fuera del decorado. En el juego lo haria la camara de la escena (`zoomTo` y `pan`).
+ */
+function cameraOn(site: Site, view: ViewRect): string {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const spot = SPOTS[site];
+  const fx = ((spot.x + spot.w / 2 - view.x) / view.width) * width;
+  const fy = ((spot.y + spot.h * 0.4 - view.y) / view.height) * height;
+  const inside = (value: number, min: number) => Math.min(0, Math.max(min, value));
+  const tx = inside(width / 2 - VISIT_ZOOM * fx, width - VISIT_ZOOM * width);
+  const ty = inside(height / 2 - VISIT_ZOOM * fy, height - VISIT_ZOOM * height);
+  return `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${VISIT_ZOOM})`;
+}
+
 export function PlanMockup({ setup }: { setup: MockSetup }) {
   const m = useMockup(setup);
   const names = useSiteNames();
   const view = useDesignView();
-  const [open, setOpen] = useState<Site | null>(null);
+  /** El sitio al que se ha ido, y si se esta volviendo. */
+  const [visit, setVisit] = useState<{ site: Site; leaving: boolean } | null>(null);
+  const leaveTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(leaveTimer.current), []);
+  const there = visit && !visit.leaving ? visit.site : null;
+  const goBack = useCallback(() => {
+    setVisit((current) => (current && !current.leaving ? { ...current, leaving: true } : current));
+    window.clearTimeout(leaveTimer.current);
+    leaveTimer.current = window.setTimeout(() => setVisit(null), LEAVE_MS);
+  }, []);
   const unit = typeof window === 'undefined' ? 1 : window.innerWidth / view.width;
+  const away = (who: 'patty' | 'ada') => (there === (who === 'patty' ? 'lab' : 'workshop') ? ' is-away' : '');
   const svg = (className: string, children: ReactNode) => (
     <svg className={`ghp-layer ${className}`} viewBox={viewBoxOf(view)} preserveAspectRatio="none" aria-hidden="true">
       {children}
     </svg>
   );
   return (
-    <main className={`app ghm ghm-plan${open ? ' has-sheet' : ''}`} style={{ '--u': `${unit}px` } as CSSProperties}>
-      <RefugeCanvas />
-      <div className="ghp-scene" inert={open !== null}>
-        {svg('is-back', <BackLayer melissa={setup.melissa} />)}
-        <Bust who="patty" className="ghp-bust" style={placeAt(view, BUSTS.patty.x, BUSTS.patty.y, BUSTS.patty.w, BUSTS.patty.h)} />
-        {setup.melissa && <Bust who="ada" className="ghp-bust ghp-new" style={placeAt(view, BUSTS.ada.x, BUSTS.ada.y, BUSTS.ada.w, BUSTS.ada.h)} />}
-        {svg('is-front', <FrontLayer melissa={setup.melissa} progress={m.progress} nursery={m.nursery} basket={m.basket} />)}
-        {m.sites.map((site) => (
-          <SpotButton
-            key={site}
-            site={site}
-            view={view}
-            label={names[site].long}
-            dot={siteHasNews(site, m.progress, m.basket)}
-            fresh={m.fresh.includes(site)}
-            onOpen={() => {
-              setOpen(site);
-              m.visit(site);
-            }}
-          />
-        ))}
+    <main className={`app ghm ghm-plan${there ? ' is-visiting' : ''}`} style={{ '--u': `${unit}px` } as CSSProperties}>
+      <div className="ghp-world" style={{ transform: there ? cameraOn(there, view) : undefined }}>
+        <RefugeCanvas />
+        <div className="ghp-scene" inert={visit !== null}>
+          {svg('is-back', <BackLayer melissa={setup.melissa} />)}
+          <Bust who="patty" className={`ghp-bust${away('patty')}`} style={placeAt(view, BUSTS.patty.x, BUSTS.patty.y, BUSTS.patty.w, BUSTS.patty.h)} />
+          {setup.melissa && <Bust who="ada" className={`ghp-bust ghp-new${away('ada')}`} style={placeAt(view, BUSTS.ada.x, BUSTS.ada.y, BUSTS.ada.w, BUSTS.ada.h)} />}
+          {svg('is-front', <FrontLayer melissa={setup.melissa} progress={m.progress} nursery={m.nursery} basket={m.basket} />)}
+          {m.sites.map((site) => (
+            <SpotButton
+              key={site}
+              site={site}
+              view={view}
+              label={names[site].long}
+              dot={siteHasNews(site, m.progress, m.basket)}
+              fresh={m.fresh.includes(site)}
+              onOpen={() => {
+                window.clearTimeout(leaveTimer.current);
+                setVisit({ site, leaving: false });
+                m.visit(site);
+              }}
+            />
+          ))}
+        </div>
       </div>
       <TitleScreen greenhouse player={PLAYER_NAME}>
-        <nav className="title-panel pause-card greenhouse-panel ghp-menu" inert={open !== null}>
+        <nav className="title-panel pause-card greenhouse-panel ghp-menu" inert={visit !== null}>
           <Wallet progress={m.progress} melissa={setup.melissa} />
           <MenuButtons progress={m.progress} saved={m.saved} compact />
         </nav>
-        {open && (
-          <SiteSheet site={open} label={names[open].long} progress={m.progress} melissa={setup.melissa} onClose={() => setOpen(null)}>
-            {m.panel(open)}
-          </SiteSheet>
+        {visit && (
+          <SiteVisit key={visit.site} site={visit.site} label={names[visit.site].long} progress={m.progress} melissa={setup.melissa} leaving={visit.leaving} onClose={goBack}>
+            {m.panel(visit.site)}
+          </SiteVisit>
         )}
       </TitleScreen>
     </main>

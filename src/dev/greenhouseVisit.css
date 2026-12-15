@@ -1,0 +1,86 @@
+/* Ir a un sitio del plano (T-074, IV-03): la camara que se acerca (`.ghp-world`), lo que se aparta del plano y lo que
+   sale al llegar (`greenhouseVisit.tsx`): la barra, el panel y quien lleva el sitio con su bocadillo. */
+
+/* ---------- El viaje: el plano entero se acerca al sitio y se desenfoca un poco al llegar ---------- */
+.ghp-world {
+  position: absolute; inset: 0; transform-origin: 0 0; will-change: transform;
+  transition: transform 0.75s cubic-bezier(0.65, 0, 0.25, 1), filter 0.3s ease;
+}
+.ghm-plan.is-visiting .ghp-world {
+  filter: blur(2px) brightness(0.74) saturate(1.08);
+  transition: transform 0.75s cubic-bezier(0.65, 0, 0.25, 1), filter 0.45s 0.4s ease;
+}
+/* Lo del plano se aparta: los rotulos se apagan, el menu y el titulo se van, y quien lleva el sitio deja su sitio en
+   el plano para salir a recibir. Al volver, el menu y el titulo entran con su animacion de siempre. */
+.ghp-spot { transition: opacity 0.3s 0.45s; }
+.ghm-plan.is-visiting .ghp-spot { opacity: 0; transition: opacity 0.18s; }
+.ghp-bust { filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45)) opacity(1); transition: filter 0.3s 0.3s; }
+.ghm-plan.is-visiting .ghp-bust.is-away { filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0)) opacity(0); transition: filter 0.3s 0.25s; }
+.ghm-plan.is-visiting .ghp-menu, .ghm-plan.is-visiting .title-brand { animation: ghv-away 0.25s ease-in both; pointer-events: none; }
+@keyframes ghv-away { to { opacity: 0; transform: translateY(-14px) scale(0.96); } }
+
+/* ---------- Al llegar: la barra arriba, el panel y, a su derecha, quien lleva el sitio ---------- */
+.ghv {
+  --host-w: clamp(220px, 19vw, 300px);
+  position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; gap: 10px;
+  padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+.ghv > * { pointer-events: auto; }
+.ghv-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 12px; animation: ghv-bar-in 0.35s 0.35s ease-out both; }
+.ghv-bar > .ghk-back { justify-self: start; }
+.ghv-bar > .greenhouse-wallet { justify-self: end; flex-wrap: nowrap; margin: 0; }
+.ghv-bar .seed-balance { margin: 0; background: rgba(20, 10, 4, 0.6); border-color: rgba(255, 200, 120, 0.35); }
+@keyframes ghv-bar-in { from { opacity: 0; transform: translateY(-12px); } }
+/* El rotulo del sitio baja colgado, como en el plano pero mas grande. */
+.ghv-sign { --u: 1.25px; display: block; padding-top: 4px; animation: ghv-sign-in 0.55s 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes ghv-sign-in { from { opacity: 0; transform: translateY(-70%) rotate(-6deg); } }
+
+.ghv-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1040px) var(--host-w); justify-content: center; gap: 14px; }
+.ghv-panel { min-height: 0; display: grid; align-items: start; animation: ghv-panel-in 0.45s 0.42s cubic-bezier(0.2, 1.15, 0.4, 1) both; }
+.ghv-panel > .plab { width: 100%; max-height: 100%; animation-delay: 0s; }
+/* Donde cuelga el rotulo del sitio, el panel no repite su nombre. */
+@media (min-width: 1001px) and (min-height: 601px) {
+  .ghv-panel .plab-title { display: none; }
+}
+@keyframes ghv-panel-in { from { opacity: 0; transform: translateY(36px) scale(0.97); } }
+
+/* Quien lleva el sitio, abajo a la derecha: asoma desde abajo y habla. Reusa el busto y el bocadillo de Patty en el
+   Invernadero de hoy (`.patty-figure`, `.patty-bubble`, en `story.css`). */
+.ghv-host { position: relative; align-self: end; width: var(--host-w); height: calc(var(--host-w) * 360 / 320); }
+.ghv-host .patty-figure { animation-delay: 0.62s; }
+.ghv-bubble { right: 4%; bottom: 96%; max-width: calc(var(--host-w) + 10px); animation-delay: 0.95s; }
+.ghv-bubble.is-again { animation-delay: 0s; }
+
+/* Volver: todo baja y se apaga mientras la camara se aleja. */
+.ghv.is-leaving .ghv-bar, .ghv.is-leaving .ghv-panel, .ghv.is-leaving .ghv-host { animation: ghv-leave 0.24s ease-in both; }
+@keyframes ghv-leave { to { opacity: 0; transform: translateY(24px); } }
+
+/* En el movil quien lleva el sitio no cabe de cuerpo entero: su retrato pequeno y la frase van en la barra, en lugar del
+   rotulo. */
+.ghv-say { display: none; }
+@media (max-width: 1000px), (max-height: 600px) {
+  .ghv { gap: 6px; padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .ghv-body { grid-template-columns: minmax(0, 1040px); }
+  .ghv-host, .ghv-sign { display: none; }
+  .ghv-bar { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+  .ghv-bar .ghk-back.btn { padding: 5px 12px; font-size: 0.86rem; }
+  .ghv-say {
+    display: flex; align-items: center; gap: 7px; justify-self: center; min-width: 0; max-width: 460px; margin: 0; padding: 3px 12px 3px 3px;
+    border: 2px solid var(--tone-dark); border-radius: 16px; background: linear-gradient(180deg, #fffdf4 0%, #f4ecd4 100%);
+    color: #2b2418; font: inherit; font-size: 0.74rem; font-weight: 800; line-height: 1.2; text-align: left; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); animation: patty-bubble-in 0.36s 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+  .ghv-cameo { --cameo: 32px; }
+  .ghv-say-text { min-width: 0; }
+}
+@media (max-width: 640px) and (max-height: 420px) {
+  .ghv-say { font-size: 0.64rem; padding-right: 8px; }
+  .ghv-cameo { --cameo: 26px; }
+  .ghv-bar .ghk-back.btn { padding: 5px 9px; font-size: 0.8rem; }
+}
+
+/* Con movimiento reducido no hay viaje: el plano solo se oscurece. */
+@media (prefers-reduced-motion: reduce) {
+  .ghp-world, .ghm-plan.is-visiting .ghp-world { transform: none !important; transition: filter 0.2s; }
+}

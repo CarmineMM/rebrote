@@ -17,6 +17,7 @@ import '../styles.css';
 import './greenhouseLab.css';
 import './greenhouseMockups.css';
 import './refugeMock.css';
+import './greenhouseVisit.css';
 
 const params = new URLSearchParams(location.search);
 const solo = MOCKUP_IDS.find((id) => id === params.get('solo')) ?? null;
@@ -33,7 +34,8 @@ const INFO: Record<MockupId, { name: string; about: string[] }> = {
     name: 'a) El plano',
     about: [
       'El Invernadero visto entero, como un lugar: la mesa de Patty con sus tarros y la lata del vivero, el banco de Ada con la ballesta tal como la tienes mejorada, y el rincón de los supervivientes con su semillero, su cesto y la litera. El menú, pequeño, en la esquina de arriba (la ruta, la historia y la portada, en botones pequeños).',
-      'Tocar un sitio abre su panel a pantalla completa. Antes de Melissa solo está la mesa de Patty; donde irán el Taller y el Refugio hay cajas y macetas, y al vencerla aparecen. Es la que más se siente un lugar; en el juego la pintaría la escena.',
+      'Tocar un sitio es ir allí (elegida, IV-03): la cámara se acerca, el plano se desenfoca y aparece su panel con quien lo lleva abajo a la derecha (Patty, Ada o Boxer), que dice una frase de ayuda; tocarlo dice otra. En el móvil, su retrato pequeño y la frase van en la barra de arriba. "← Invernadero" o Esc vuelve alejándose.',
+      'Antes de Melissa solo está la mesa de Patty; donde irán el Taller y el Refugio hay cajas y macetas, y al vencerla aparecen. En el juego la pintaría la escena, y el viaje lo haría su cámara.',
     ],
   },
   tabs: {
