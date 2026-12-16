@@ -558,15 +558,16 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   chernobylMelt: {
-    about: 'Chernobyl empieza a fundir lo que para a su fila (T-080): metal al rojo que chisporrotea y sisea al tocarlo',
-    pick: [
-      scifi('thrusterFire_002', { startMs: 200, lengthMs: 800, fadeInMs: 30, fadeOutMs: 480, gainDb: -3, lowpassHz: 7000 }),
-      sfxr('sizzle', { gainDb: -4 }),
-      impact('impactMetal_light_001', { rate: 0.7, gainDb: -12 }),
-    ],
+    about: 'Chernobyl empieza a fundir lo que para a su fila (T-080): el soplo de un soplete y el crujido del metal que cede',
+    // Elegido de oido por Carmine (17 dic 2026): la segunda alternativa.
+    pick: [hiss(150, 650, -2), rpg('creak3', { rate: 0.7, delayMs: 60, gainDb: -8 })],
     alternatives: [
       [sfxr('sizzle'), sfxr('fizz', { delayMs: 140, gainDb: -6 })],
-      [hiss(150, 650, -2), rpg('creak3', { rate: 0.7, delayMs: 60, gainDb: -8 })],
+      [
+        scifi('thrusterFire_002', { startMs: 200, lengthMs: 800, fadeInMs: 30, fadeOutMs: 480, gainDb: -3, lowpassHz: 7000 }),
+        sfxr('sizzle', { gainDb: -4 }),
+        impact('impactMetal_light_001', { rate: 0.7, gainDb: -12 }),
+      ],
     ],
   },
   chernobylCrackle: {
@@ -619,16 +620,17 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   chernobylDefeated: {
-    about: 'Cae Chernobyl (T-080): un apagon que baja, el hierro que se desploma y el horno que se apaga con un ultimo siseo',
-    pick: [
-      digital('phaserDown3'),
-      impact('impactMetal_heavy_003', { rate: 0.6, delayMs: 200 }),
-      impact('impactPlate_heavy_004', { rate: 0.6, delayMs: 320, gainDb: -4 }),
-      scifi('thrusterFire_000', { startMs: 300, lengthMs: 900, delayMs: 380, fadeInMs: 60, fadeOutMs: 600, gainDb: -8 }),
-    ],
+    about: 'Cae Chernobyl (T-080): un estallido seco, el hierro que se desploma y el horno que se apaga con un ultimo siseo',
+    // Elegido de oido por Carmine (17 dic 2026): la segunda alternativa.
+    pick: [scifi('explosionCrunch_001', { gainDb: -2 }), impact('impactMetal_heavy_000', { rate: 0.55, delayMs: 150 }), sfxr('sizzle', { delayMs: 300, gainDb: -6 })],
     alternatives: [
       [sfxr('powerDown', { rate: 0.8 }), impact('impactPlate_heavy_004', { rate: 0.6, delayMs: 250 })],
-      [scifi('explosionCrunch_001', { gainDb: -2 }), impact('impactMetal_heavy_000', { rate: 0.55, delayMs: 150 }), sfxr('sizzle', { delayMs: 300, gainDb: -6 })],
+      [
+        digital('phaserDown3'),
+        impact('impactMetal_heavy_003', { rate: 0.6, delayMs: 200 }),
+        impact('impactPlate_heavy_004', { rate: 0.6, delayMs: 320, gainDb: -4 }),
+        scifi('thrusterFire_000', { startMs: 300, lengthMs: 900, delayMs: 380, fadeInMs: 60, fadeOutMs: 600, gainDb: -8 }),
+      ],
     ],
   },
   chernobylSpit: {

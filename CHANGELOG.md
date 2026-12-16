@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.29.3 | 17 dic 2026 | — | Sonidos de Chernobyl elegidos de oído por Carmine: al fundir, el soplo de un soplete y un crujido; al caer, un estallido seco, el hierro y el siseo. |
 | 0.29.2 | 17 dic 2026 | T-086 | Los brotes 2 y 3 empiezan con 150 monedas más (450), no 50, para compensar la ronda quitada. |
 | 0.29.1 | 16 dic 2026 | T-086 | Los brotes 2 y 3 pasan de 8 rondas a 7 (se quita la de las dos oleadas por los cinco carriles) y empiezan con 50 monedas más, 350. |
 | 0.29.0 | 16 dic 2026 | T-085 | Chernobyl, más duro: forja sus Bricks antes (12 s, y 8 s enfurecido), enfurecido escupe metal fundido que funde una casilla por delante de su fila y, con un 30 % de vida o menos, se pone al rojo vivo y anda un 50 % más deprisa. |

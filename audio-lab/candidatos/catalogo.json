@@ -2930,7 +2930,7 @@
     },
     {
       "id": "chernobylMelt",
-      "about": "Chernobyl empieza a fundir lo que para a su fila (T-080): metal al rojo que chisporrotea y sisea al tocarlo",
+      "about": "Chernobyl empieza a fundir lo que para a su fila (T-080): el soplo de un soplete y el crujido del metal que cede",
       "spec": {
         "bus": "world",
         "volume": 0.55,
@@ -2943,8 +2943,8 @@
       "pick": [
         {
           "url": "audio/chernobylMelt",
-          "source": "Kenney Sci-Fi Sounds: `thrusterFire_002.ogg` (recortado 200-1000 ms, sin agudos por encima de 7000 Hz, -3 dB) + jsfxr: receta `sizzle` (-4 dB) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (velocidad 0.7, -12 dB)",
-          "seconds": 0.786
+          "source": "Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 150-800 ms, -2 dB) + Kenney RPG Audio: `creak3.ogg` (velocidad 0.7, -8 dB, +60 ms)",
+          "seconds": 0.637
         }
       ],
       "alternatives": [
@@ -2965,9 +2965,14 @@
         },
         {
           "url": "audio-lab/candidatos/chernobylMelt/2",
-          "source": "Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 150-800 ms, -2 dB) + Kenney RPG Audio: `creak3.ogg` (velocidad 0.7, -8 dB, +60 ms)",
-          "seconds": 0.637,
-          "recipes": []
+          "source": "Kenney Sci-Fi Sounds: `thrusterFire_002.ogg` (recortado 200-1000 ms, sin agudos por encima de 7000 Hz, -3 dB) + jsfxr: receta `sizzle` (-4 dB) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (velocidad 0.7, -12 dB)",
+          "seconds": 0.786,
+          "recipes": [
+            {
+              "name": "sizzle",
+              "code": "7GQhofh85QrmxSxWVixDtRvrKJpjWa5aannuV6BEKCVwerkA1xd5eF9UoAALY545Q3oacgfNnof3EtQr5fUqFNmtrY99LURBwiDKdQzFWKMTaF6M8ftNiNwWX"
+            }
+          ]
         }
       ]
     },
@@ -3177,7 +3182,7 @@
     },
     {
       "id": "chernobylDefeated",
-      "about": "Cae Chernobyl (T-080): un apagon que baja, el hierro que se desploma y el horno que se apaga con un ultimo siseo",
+      "about": "Cae Chernobyl (T-080): un estallido seco, el hierro que se desploma y el horno que se apaga con un ultimo siseo",
       "spec": {
         "bus": "world",
         "volume": 0.9,
@@ -3190,8 +3195,8 @@
       "pick": [
         {
           "url": "audio/chernobylDefeated",
-          "source": "Kenney Digital Audio: `phaserDown3.ogg` + Kenney Impact Sounds: `impactMetal_heavy_003.ogg` (velocidad 0.6, +200 ms) + Kenney Impact Sounds: `impactPlate_heavy_004.ogg` (velocidad 0.6, -4 dB, +320 ms) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 300-1200 ms, -8 dB, +380 ms)",
-          "seconds": 1.202
+          "source": "Kenney Sci-Fi Sounds: `explosionCrunch_001.ogg` (-2 dB) + Kenney Impact Sounds: `impactMetal_heavy_000.ogg` (velocidad 0.55, +150 ms) + jsfxr: receta `sizzle` (-6 dB, +300 ms)",
+          "seconds": 1.357
         }
       ],
       "alternatives": [
@@ -3208,14 +3213,9 @@
         },
         {
           "url": "audio-lab/candidatos/chernobylDefeated/2",
-          "source": "Kenney Sci-Fi Sounds: `explosionCrunch_001.ogg` (-2 dB) + Kenney Impact Sounds: `impactMetal_heavy_000.ogg` (velocidad 0.55, +150 ms) + jsfxr: receta `sizzle` (-6 dB, +300 ms)",
-          "seconds": 1.357,
-          "recipes": [
-            {
-              "name": "sizzle",
-              "code": "7GQhofh85QrmxSxWVixDtRvrKJpjWa5aannuV6BEKCVwerkA1xd5eF9UoAALY545Q3oacgfNnof3EtQr5fUqFNmtrY99LURBwiDKdQzFWKMTaF6M8ftNiNwWX"
-            }
-          ]
+          "source": "Kenney Digital Audio: `phaserDown3.ogg` + Kenney Impact Sounds: `impactMetal_heavy_003.ogg` (velocidad 0.6, +200 ms) + Kenney Impact Sounds: `impactPlate_heavy_004.ogg` (velocidad 0.6, -4 dB, +320 ms) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 300-1200 ms, -8 dB, +380 ms)",
+          "seconds": 1.202,
+          "recipes": []
         }
       ]
     },
