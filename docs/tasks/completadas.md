@@ -71,7 +71,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-066 | [Semillas] Regalo de consuelo al perder contra Michelangelo | Completada (14 dic 2026, 0.21.1) | S | T-056 | Ninguna (CM-01 a CM-03 cerradas) |
 | T-067 | [Plantas] Subir de nivel llega en el brote 2 | Completada (14 dic 2026, 0.21.2) | S | T-003, T-023 | Ninguna (SN-01 cerrada) |
 | T-068 | [Semillas] Regalo de consuelo de los jefes | Completada (14 dic 2026, 0.21.3) | S | T-066 | Ninguna |
-| T-069 | [Plantas] Fuego y hielo cambian daño y vida | Completada (14 dic 2026, 0.21.4) | S | T-004, T-005 | Ninguna (FH-01 a FH-03, decididas con la recomendación) |
+| T-069 | [Plantas] Fuego y hielo cambian daño y vida | Completada (14 dic 2026, 0.21.4; ampliada el 16 dic 2026, 0.24.1: el escudo dispara más despacio) | S | T-004, T-005 | Ninguna (FH-01 a FH-03, decididas con la recomendación) |
 | T-070 | [Artilugios] La ballesta recarga en 4 s | Completada (14 dic 2026, 0.21.5) | XS | T-064 | Ninguna |
 | T-071 | [Arte] Injertos: propuesta visual para las piezas de Patty | Completada (14 dic 2026, 0.21.6) | L | Ninguna | Ninguna (IJ-01 a IJ-05 cerradas); IJ-06 sigue abierta, sin bloquear |
 | T-072 | [Semillas] Regalo de consuelo de Melissa, como el de Michelangelo | Completada (15 dic 2026, 0.21.7) | XS | T-066, T-068 | Ninguna |

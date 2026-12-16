@@ -1,6 +1,6 @@
 # [Plantas] Fuego y hielo cambian daño y vida
 
-- **Estado:** Completada (14 dic 2026, 0.21.4)
+- **Estado:** Completada (14 dic 2026, 0.21.4; ampliada el 16 dic 2026, 0.24.1: la de escudo dispara más despacio)
 - **Prioridad:** Media
 - **Tamaño estimado:** S (orientativo)
 - **Depende de:** T-004, T-005
@@ -53,6 +53,20 @@ Hoy (comprobado el 14 dic 2026, en 0.21.3):
 - **Reglas:** `impactMultiplier` (en `plants.ts`) es `damageMultiplier` por lo del elemento, y lo usa `bulletDamage`; la quemadura sigue con `damageMultiplier`. `plantMaxHp` multiplica por lo del elemento (escudo, fuego o hielo).
 - **Partida guardada:** no cambia su forma; una planta de fuego o hielo de una partida guardada antes conserva su vida actual, con el tope nuevo.
 
+### Ampliación: la de escudo dispara más despacio (16 dic 2026, 0.24.1)
+
+Carmine decidió el 16 dic 2026 bajar un poco la disparadora con escudo, que ya tiene el doble de vida (E-05): tarda un 10 % más entre disparos que una normal con sus mismos cañones y nivel. El daño de cada disparo no cambia, y el muro (escudo sembrado solo) tampoco, porque no dispara.
+
+- [x] La disparadora con escudo tarda `SHIELD.fireIntervalMultiplier` (1,1) veces lo de una normal entre disparos, multiplicado con lo que da su nivel. Nivel 1: 1,54 s en vez de 1,4 s.
+- [x] Su daño por disparo y su vida no cambian; la normal, la de fuego y la de hielo tampoco cambian.
+- [x] La ficha de información enseña la cadencia nueva (sale de `fireIntervalMs`).
+- [x] Regla en `fireRateMultiplier` (`src/game/core/plants.ts`) con test; el valor, en `SHIELD` (regla 2).
+- [x] Spec al día (`docs/specs/mecanicas/plantas.md` y la tabla de `docs/specs/01-mecanicas.md`).
+- [x] `npm test` y `npm run build` pasan; ningún archivo pasa su tope (regla 18).
+- [x] Versión subida (regla 12; ajuste: parche) y línea nueva en `CHANGELOG.md`.
+
+**Partida guardada:** no cambia su forma; la cadencia se calcula, no se guarda.
+
 ## 6. Casos límite y riesgos
 
 - **Fusionar:** dos de fuego suman su vida como siempre; el tope ya lleva el 0,9.
@@ -70,3 +84,4 @@ Hoy (comprobado el 14 dic 2026, en 0.21.3):
 1. Infundir fuego en una disparadora y abrir su ficha: daño y vida como en los ejemplos.
 2. Lo mismo con hielo.
 3. Infundir una disparadora herida: conserva la misma parte de su vida.
+4. Infundir escudo en una disparadora de nivel 1 y abrir su ficha: cadencia "cada 1,54 s" y el mismo daño por disparo que una normal.

@@ -14,7 +14,7 @@ export const SHOOTER = {
 /**
  * Escudo (T-024; E-01 a E-06 decididas el 21 nov 2026). Sembrado solo es un muro: no dispara ni explota, aguanta mucho y
  * los enemigos lo muerden hasta romperlo. Infundido, la disparadora dispara igual que una normal y tiene `hpMultiplier`
- * veces su vida (E-05). Los dos paran lo que va por su carril hacia lo de detras (E-02): ningun disparo enemigo ni salto
+ * veces su vida (E-05) y dispara un poco mas despacio (`fireIntervalMultiplier`, T-069). Los dos paran lo que va por su carril hacia lo de detras (E-02): ningun disparo enemigo ni salto
  * pasa por encima, y el disparo que paran les quita vida (E-01). El precio, en `COSTS.shield`. PROVISIONAL.
  */
 export const SHIELD = {
@@ -22,6 +22,11 @@ export const SHIELD = {
   wallHp: 1200,
   /** La disparadora con escudo tiene el doble de su vida normal, con sus canones (E-05). PROVISIONAL. */
   hpMultiplier: 2,
+  /**
+   * Y dispara mas despacio (T-069, Carmine, 16 dic 2026): un 10 % mas de tiempo entre disparos que una normal con sus mismos
+   * canones y nivel. El dano de cada disparo no cambia.
+   */
+  fireIntervalMultiplier: 1.1,
 } as const;
 
 /**

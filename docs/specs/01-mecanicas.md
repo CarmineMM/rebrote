@@ -53,7 +53,7 @@ El elemento solo siempre tiene un efecto mayor que su versión infundida, a camb
 
 | Pieza | Sembrada sola | Infundida en una disparadora |
 |---|---|---|
-| Escudo | Muro: aguanta mucho, no dispara ni explota y para lo que va hacia lo de detrás | Disparadora con escudo: dispara igual que una normal, con el doble de vida, y también para lo que va hacia las de detrás |
+| Escudo | Muro: aguanta mucho, no dispara ni explota y para lo que va hacia lo de detrás | Disparadora con escudo: pega como una normal pero un 10 % más despacio, con el doble de vida, y también para lo que va hacia las de detrás |
 
 El escudo no se gasta al sembrarlo solo: es la defensa pura. Llega en dos pasos (T-037): el muro en el brote 2 y la infusión en el brote 3. Ver "Escudo (T-024)".
 

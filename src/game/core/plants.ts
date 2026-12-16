@@ -4,6 +4,7 @@
  * canones.
  *
  * Desde T-069 el elemento tambien cambia el dano de impacto y la vida: el fuego pega mas y aguanta menos; el hielo, al reves.
+ * Desde el 16 dic 2026 (T-069) el escudo, que dobla la vida, dispara un poco mas despacio.
  */
 import { COSTS, FIRE, FUSION, ICE, LEVELING, LIMITS, SHIELD, SHOOTER } from '../config/balance';
 import { compoundGrowth, isDoubleMilestone, isMilestone } from './levels';
@@ -166,9 +167,13 @@ export function impactMultiplier(plant: Shooter): number {
   return damageMultiplier(plant) * element;
 }
 
-/** Disparos por unidad de tiempo respecto a una de nivel 1: cada nivel dispara un poco mas seguido. */
+/**
+ * Disparos por unidad de tiempo respecto a una normal de nivel 1: cada nivel dispara un poco mas seguido, y la de escudo,
+ * un poco mas despacio (T-069, 16 dic 2026: `SHIELD.fireIntervalMultiplier` veces el tiempo entre disparos).
+ */
 export function fireRateMultiplier(plant: Shooter): number {
-  return 1 + levelBonus(plant.level).fireRate;
+  const element = plant.element === 'shield' ? SHIELD.fireIntervalMultiplier : 1;
+  return (1 + levelBonus(plant.level).fireRate) / element;
 }
 
 /** Lo que el elemento multiplica la vida: el escudo, por 2 (T-024, E-05); el fuego, un 10 % menos, y el hielo, un 10 % mas (T-069). */

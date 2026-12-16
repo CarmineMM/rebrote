@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COSTS, ENEMIES, FIRE, ICE, LEVELING, LIMITS, SHIELD, SHOOTER } from '../config/balance';
+import { fireIntervalMs } from './combat';
 import {
   canFuse,
   canInfuse,
@@ -234,5 +235,13 @@ describe('fuego y hielo infundidos (T-069)', () => {
     expect(impactMultiplier(shooter())).toBe(damageMultiplier(shooter()));
     expect(impactMultiplier(shooter({ element: 'shield' }))).toBe(damageMultiplier(shooter()));
     expect(damageMultiplier(shooter({ element: 'fire' }))).toBe(damageMultiplier(shooter()));
+  });
+
+  it('la de escudo dispara mas despacio, con sus canones y nivel; las demas, como una normal (T-069, 16 dic 2026)', () => {
+    const plain = shooter({ cannons: 3, level: 10 });
+    expect(fireRateMultiplier(shooter({ element: 'shield', cannons: 3, level: 10 }))).toBeCloseTo(fireRateMultiplier(plain) / SHIELD.fireIntervalMultiplier);
+    expect(fireRateMultiplier(shooter({ element: 'fire' }))).toBe(1);
+    expect(fireRateMultiplier(shooter({ element: 'ice' }))).toBe(1);
+    expect(fireIntervalMs(shooter({ element: 'shield' }))).toBeCloseTo(SHOOTER.fireIntervalMs * SHIELD.fireIntervalMultiplier);
   });
 });
