@@ -2,9 +2,9 @@
  * El plano del Invernadero en la escena (T-074, IV-03): monta sobre el refugio de noche los muebles de cada sitio, los
  * bustos de Patty y Ada, sus tarros, la lata del vivero y la ballesta, y hace el viaje de la camara al ir a un sitio.
  *
- * Por capas: la estanteria, el tablero de Ada y la litera; los bustos (respiran y parpadean); los tarros con su luz, la
- * disparadora del vivero y la ballesta; y delante la mesa, el banco y las cajas. Antes de vencer a Melissa (IV-02), en
- * lugar del Taller y el Refugio, el almacen. React pone encima los rotulos de cada sitio y su panel.
+ * Por capas: la estanteria, el tablero de Ada, la litera y la mesa de investigacion (T-083); los bustos (respiran y
+ * parpadean); los tarros con su luz, la disparadora del vivero, la de la mesa y la ballesta; y delante la mesa, la maceta,
+ * el banco y las cajas. Antes de vencer a Melissa (IV-02), en lugar del Taller, el Refugio y la mesa, el almacen. React pone encima los rotulos de cada sitio y su panel.
  *
  * Ir a un sitio (`visit`): la camara se acerca a el (`GREENHOUSE.visit`) mientras la sala se oscurece un poco y el busto de
  * quien lo lleva se aparta (React lo saca de cuerpo entero junto al panel); volver lo deshace. Sin movimiento (el jugador
@@ -58,8 +58,8 @@ const loading = new Set<string>();
 /** Lo pintado del mundo: la camara nunca ensena lo de fuera. */
 const WORLD_BOX: Box = { x: WORLD.left, y: WORLD.top, w: WORLD.width, h: WORLD.height };
 
-/** Quien lleva cada sitio y esta en el plano como busto (Boxer solo sale en el panel). */
-const BUST_OF: Partial<Record<GreenhouseSite, 'patty' | 'ada'>> = { lab: 'patty', workshop: 'ada' };
+/** Quien lleva cada sitio y esta en el plano como busto (Boxer solo sale en el panel). La mesa la llevan las dos (T-083). */
+const BUST_OF: Partial<Record<GreenhouseSite, readonly ('patty' | 'ada')[]>> = { lab: ['patty'], workshop: ['ada'], research: ['patty', 'ada'] };
 
 export interface GreenhousePlanView {
   /** Va a `site` (con el viaje de la camara si `motion`) o vuelve al plano con null. */
@@ -105,6 +105,7 @@ export function createGreenhousePlan(scene: Phaser.Scene, quality: QualityProfil
   if (workshopOpen) {
     piece('pegboard');
     piece('refugeCorner');
+    piece('researchDesk');
   } else piece('storage');
 
   // Los bustos de quien lleva cada sitio.
@@ -115,6 +116,8 @@ export function createGreenhousePlan(scene: Phaser.Scene, quality: QualityProfil
   GREENHOUSE.jars.forEach((jar, i) => addJar(scene, quality, jar.x, jar.color, i));
   const nursery = photoSlot(scene, GREENHOUSE.nursery);
   const crossbow = workshopOpen ? photoSlot(scene, GREENHOUSE.crossbow) : null;
+  const researchShooter = workshopOpen ? photoSlot(scene, GREENHOUSE.researchShooter) : null;
+  if (workshopOpen) piece('researchPot');
 
   // Delante: la mesa, el banco y las cajas del Refugio.
   piece('labTable');
@@ -148,7 +151,7 @@ export function createGreenhousePlan(scene: Phaser.Scene, quality: QualityProfil
       if (!home || site === at) return;
       at = site;
       for (const [who, bust] of Object.entries(busts) as ['patty' | 'ada', Phaser.GameObjects.Image][]) {
-        const away = site !== null && BUST_OF[site] === who;
+        const away = site !== null && (BUST_OF[site]?.includes(who) ?? false);
         scene.tweens.add({ targets: bust, alpha: away ? 0 : 1, duration: LOOK.bustFadeMs, delay: away ? LOOK.bustFadeMs : LOOK.travelMs * 0.5 });
       }
       scene.tweens.killTweensOf(dim);
@@ -169,6 +172,7 @@ export function createGreenhousePlan(scene: Phaser.Scene, quality: QualityProfil
       if (!alive) return;
       nursery.show(`scene-gh-nursery-${baseLevel}`, () => nurseryPortrait(scene, baseLevel));
       crossbow?.show(`scene-gh-crossbow-${JSON.stringify(upgrades)}`, () => workshopPortrait(scene, upgrades));
+      researchShooter?.show('scene-gh-nursery-1', () => nurseryPortrait(scene, 1));
     },
   };
 }

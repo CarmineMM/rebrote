@@ -12,6 +12,7 @@
 import * as Phaser from 'phaser';
 import { BOARD, ENEMIES, HOP } from '../../game/config/balance';
 import { spawnEnemy, type Enemy, type EnemyKind } from '../../game/core/combat';
+import { shieldsSeeds } from '../../game/core/cover';
 import { createMatch } from '../../game/core/match';
 import type { OutbreakId } from '../../game/core/outbreaks';
 import { applyPostFx, fitCamera } from '../../game/scenes/sceneKit';
@@ -231,7 +232,8 @@ export class TroopStageScene extends Phaser.Scene {
           walker.attackMs = stats.attack === 'bite' ? stats.firstBiteMs : stats.attack === 'verse' ? stats.warnMs : 650;
           break;
         case 'hit':
-          view.hit();
+          // El Brick (T-079): el golpe le da en el escudo, que rebota con su chispa y su "½".
+          view.hit(shieldsSeeds(enemy.kind));
           break;
         case 'freeze':
           walker.enemy = { ...enemy, slow: { amount: 0.7, ms: 4000 } };

@@ -29,11 +29,17 @@ describe('el aviso de que el Invernadero ha crecido (T-074)', () => {
 });
 
 describe('los sitios nuevos del Invernadero (T-074)', () => {
-  it('con Melissa vencida, el Taller y el Refugio son nuevos hasta que se entra', () => {
-    expect(freshSites(true, NOTHING_SEEN)).toEqual(['workshop', 'refuge']);
+  it('con Melissa vencida, el Taller, el Refugio y la mesa de investigacion (T-083) son nuevos hasta que se entra', () => {
+    expect(freshSites(true, NOTHING_SEEN)).toEqual(['workshop', 'refuge', 'research']);
     const once = withVisit(NOTHING_SEEN, 'workshop');
-    expect(freshSites(true, once)).toEqual(['refuge']);
-    expect(freshSites(true, withVisit(once, 'refuge'))).toEqual([]);
+    expect(freshSites(true, once)).toEqual(['refuge', 'research']);
+    expect(freshSites(true, withVisit(once, 'refuge'))).toEqual(['research']);
+    expect(freshSites(true, withVisit(withVisit(once, 'refuge'), 'research'))).toEqual([]);
+  });
+
+  it('quien ya entro en el Taller y el Refugio antes de T-083 ve la mesa como nueva', () => {
+    const before = parseGreenhouseSeen(JSON.stringify({ grew: true, visited: ['workshop', 'refuge'] }));
+    expect(freshSites(true, before)).toEqual(['research']);
   });
 
   it('antes de Melissa no hay nada nuevo, y el Laboratorio nunca lo es', () => {

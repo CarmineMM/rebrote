@@ -2,11 +2,13 @@
  * Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso
  * y reproduce lo que devuelve. Aqui se decide tambien lo que no suena, para que no sature (S-06).
  *
- * Con test. Funciones: `combatCues`, `roundCues`, `mineTicks`, `grenadeTicks` y `actionCue` (lo que hace el jugador).
+ * Con test. Funciones: `combatCues`, `roundCues`, `mineTicks`, `grenadeTicks`, `brickSteps` y `actionCue` (lo que hace el
+ * jugador).
  */
-import type { SfxId } from '../config/audio';
+import { BRICK_STEPS, type SfxId } from '../config/audio';
 import { BOARD } from '../config/balance';
 import { isBoss, isShield, type BulletEffect, type CombatEvent } from '../core/combat';
+import { shieldsSeeds } from '../core/cover';
 import type { MatchState } from '../core/match';
 import { isMilestoneLevel, type ElementType } from '../core/plants';
 import type { RoundEvent } from '../core/rounds';
@@ -59,6 +61,8 @@ const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grena
  * - La ballesta de Ada (T-064) suena a cuerda al disparar. Su virote da un golpe seco al primero que toca y, a los que
  *   atraviesa despues, uno flojo que se escalona (`boltPierce`): cuatro de golpe no suenan como cuatro virotes. La ballesta
  *   que se rompe a mordiscos suena a madera que se parte, como el muro.
+ * - El Brick (T-079): la semilla que para su escudo suena a chapa, sea del elemento que sea, y al caer suena su escudo de
+ *   bruces. Sus pisadas, aparte (`brickSteps`).
  */
 export function combatCues(events: readonly CombatEvent[], before: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
@@ -90,7 +94,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         const kind = enemies.get(event.enemyId)?.kind;
         // La estatua de Michelangelo (T-056) es marmol: suena duro, como un acorazado.
         const armored = kind === 'armored' || kind === 'copycatArmored' || kind === 'lurkerArmored' || kind === 'michelangelo';
-        cues.push(at(element === null && armored ? 'hitArmor' : HIT_OF[element ?? 'none'], event.at.x));
+        cues.push(at(event.shielded ? 'brickBlock' : element === null && armored ? 'hitArmor' : HIT_OF[element ?? 'none'], event.at.x));
         break;
       }
       case 'bite':
@@ -123,7 +127,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         else if (event.kind === 'morris') cues.push(at('morrisDefeated', event.at.x));
         else if (event.kind === 'michelangelo') cues.push(at('michelangeloDefeated', event.at.x));
         else if (event.kind === 'melissa') cues.push(at('melissaDefeated', event.at.x));
-        else if (!bossDown && !blasted.has(event.enemyId)) cues.push(at('enemyKilled', event.at.x));
+        else if (!bossDown && !blasted.has(event.enemyId)) cues.push(at(shieldsSeeds(event.kind) ? 'brickFall' : 'enemyKilled', event.at.x));
         break;
       case 'enemyEscaped':
         cues.push(at('enemyEscaped', 0));
@@ -276,6 +280,23 @@ export function mineTicks(before: MatchState, after: MatchState): SfxCue[] {
 }
 
 /**
+ * Pisadas del Brick (T-079): una cada vez que llega a la siguiente de las `BRICK_STEPS.perCell` de cada casilla, con su
+ * desfase para que dos no pisen a la vez (el mismo que pinta su vista, `brickView.ts`). Sale del estado: parado (muerde) o
+ * en pausa no pisa.
+ */
+export function brickSteps(before: MatchState, after: MatchState): SfxCue[] {
+  const was = new Map(before.enemies.map((enemy) => [enemy.id, enemy.x]));
+  const step = (x: number, id: number) => Math.floor(x * BRICK_STEPS.perCell + ((id * 0.618) % 1));
+  const cues: SfxCue[] = [];
+  for (const enemy of after.enemies) {
+    const from = was.get(enemy.id);
+    if (!shieldsSeeds(enemy.kind) || from === undefined || enemy.attackMs !== null) continue;
+    if (step(from, enemy.id) !== step(enemy.x, enemy.id)) cues.push(at('brickStep', enemy.x));
+  }
+  return cues;
+}
+
+/**
  * Tic de la cuenta atras de la granada del poder (T-021), como el de las minas: uno al caer (cuando sale el "2") y otro cada
  * vez que baja el numero. Sale del estado: con la pausa no cuenta.
  */
@@ -324,7 +345,9 @@ export type ShopAction =
   | { readonly type: 'buy' }
   | { readonly type: 'upgrade'; readonly level: number }
   /** Subir el nivel base de la disparadora (T-023) al nivel `level`. */
-  | { readonly type: 'baseLevel'; readonly level: number };
+  | { readonly type: 'baseLevel'; readonly level: number }
+  /** Investigar algo en la mesa de Patty y Ada (T-083): siempre suena a desbloqueo. */
+  | { readonly type: 'research' };
 
 /**
  * Lo que suena en la tienda (T-022): comprar, un tintineo con ta-da; mejorar, un arpegio que sube; llegar a un nivel con
@@ -334,6 +357,7 @@ export type ShopAction =
  */
 export function shopCue(action: ShopAction): SfxCue {
   if (action.type === 'buy') return centered('purchase');
+  if (action.type === 'research') return centered('unlock');
   if (action.type === 'baseLevel') return centered(isMilestoneLevel(action.level) ? 'unlock' : 'powerUpgrade');
   return centered(isPowerMilestone(action.level) ? 'unlock' : 'powerUpgrade');
 }

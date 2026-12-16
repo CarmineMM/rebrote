@@ -441,7 +441,7 @@ export function App() {
       const progress = playerProgress.read();
       const fresh = request.resume
         ? request
-        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel, upgrades: DEV_UPGRADES ?? progress.upgrades, jobs: matchJobs(progress.refuge) };
+        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel, upgrades: DEV_UPGRADES ?? progress.upgrades, jobs: matchJobs(progress.refuge), research: progress.research };
       EventBus.emit(GameEvents.matchRequested, fresh);
       if (settings.fullscreen) fullscreen.enter();
     },

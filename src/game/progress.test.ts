@@ -17,7 +17,7 @@ import {
   recordMatchEnd,
   recordStory,
 } from './progress';
-import { BASE_LEVEL, REFUGE, SEEDS } from './config/balance';
+import { BASE_LEVEL, REFUGE, RESEARCH, SEEDS } from './config/balance';
 import { REFUGE_STORY, openRefuge } from './core/refuge';
 import { clearSave, readSave, writeSave } from './save';
 import { SessionStore, type SaveStore } from './storage';
@@ -71,7 +71,7 @@ const sessionKeeperOn = (store: SaveStore | null) => keeperOn(new SessionStore((
 
 describe('progreso permanente: reglas (T-017)', () => {
   it('empieza sin nada vencido', () => {
-    expect(emptyProgress()).toEqual({ defeated: [], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, gifts: {}, gears: 0, upgrades: {}, refuge: null });
+    expect(emptyProgress()).toEqual({ defeated: [], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, research: [], gifts: {}, gears: 0, upgrades: {}, refuge: null });
     expect(hasProgress(emptyProgress())).toBe(false);
   });
 
@@ -94,7 +94,7 @@ describe('progreso permanente: guardar y recargar (T-017)', () => {
     keeperOn(store).recordDefeat(CREEPER);
     // Otra pagina: otro guardian con el mismo almacen.
     expect(isOutbreakDefeated(keeperOn(store).read(), CREEPER)).toBe(true);
-    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, gifts: {}, gears: 0, upgrades: {}, refuge: null });
+    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, research: [], gifts: {}, gears: 0, upgrades: {}, refuge: null });
   });
 
   it('volver a vencer al mismo jefe no vuelve a escribir', () => {
@@ -241,7 +241,7 @@ describe('progreso permanente: sin migraciones mientras el juego esta en desarro
   it('lo descartado se pisa con el progreso de esta version al vencer a un jefe', () => {
     const store = memoryStore({ [PROGRESS_KEY]: JSON.stringify({ version: PROGRESS_VERSION + 1, defeated: ['creeper'], seeds: 300 }) });
     keeperOn(store).recordDefeat(CREEPER);
-    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, gifts: {}, gears: 0, upgrades: {}, refuge: null });
+    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, research: [], gifts: {}, gears: 0, upgrades: {}, refuge: null });
   });
 });
 
@@ -369,7 +369,7 @@ describe('progreso permanente: la tienda (T-022)', () => {
       carried: ['grenade'],
     });
     expect(decodeProgress(raw({ grenade: 1, iceWall: 1, relocate: 1 }, ['iceWall', 'relocate', 'grenade', 'grenade']))?.carried).toEqual(['relocate', 'grenade']);
-    expect(decodeProgress(raw('todo', 'nada'))).toMatchObject({ powers: {}, carried: [], baseLevel: 1, gifts: {}, gears: 0, upgrades: {}, refuge: null });
+    expect(decodeProgress(raw('todo', 'nada'))).toMatchObject({ powers: {}, carried: [], baseLevel: 1, research: [], gifts: {}, gears: 0, upgrades: {}, refuge: null });
   });
 });
 
@@ -382,14 +382,14 @@ describe('progreso permanente: el nivel base de la disparadora (T-023)', () => {
   });
 
   it('comprar un paso descuenta las semillas y queda guardado al recargar', () => {
-    const store = rich(BASE_LEVEL.prices[0] + 100);
+    const store = rich(BASE_LEVEL.first + 100);
     expect(keeperOn(store).buyBaseLevel().changed).toBe(true);
     const reloaded = keeperOn(store).read();
     expect(reloaded).toMatchObject({ baseLevel: 2, seeds: 100 });
   });
 
   it('dos clics seguidos con semillas para uno solo cobran una vez', () => {
-    const store = rich(BASE_LEVEL.prices[0]);
+    const store = rich(BASE_LEVEL.first);
     const keeper = keeperOn(store);
     expect(keeper.buyBaseLevel().changed).toBe(true);
     expect(keeper.buyBaseLevel().changed).toBe(false);
@@ -401,15 +401,56 @@ describe('progreso permanente: el nivel base de la disparadora (T-023)', () => {
   });
 
   it('un nivel base roto cuenta como el 1, sin perder lo demas', () => {
-    const raw = JSON.stringify({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 50, powers: {}, carried: [], baseLevel: 9 });
+    const raw = JSON.stringify({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 50, powers: {}, carried: [], baseLevel: 11 });
     expect(decodeProgress(raw)).toMatchObject({ defeated: ['creeper'], seeds: 50, baseLevel: 1 });
   });
 
+  it('sin la investigacion `level10` no pasa del 5; con ella, hasta el 10 (T-083)', () => {
+    const raw = (research: unknown) => JSON.stringify({ version: PROGRESS_VERSION, defeated: ['melissa'], seeds: 0, baseLevel: 9, research });
+    expect(decodeProgress(raw([]))).toMatchObject({ baseLevel: 5, research: [] });
+    expect(decodeProgress(raw(['level10']))).toMatchObject({ baseLevel: 9, research: ['level10'] });
+    expect(decodeProgress(raw(['nada', 'level10', 'level10']))).toMatchObject({ research: ['level10'] });
+    expect(decodeProgress(raw('level10'))).toMatchObject({ baseLevel: 5, research: [] });
+  });
+
   it('una partida guardada antes de comprar la mejora no cambia al cargarla', () => {
-    const store = rich(BASE_LEVEL.prices[0]);
+    const store = rich(BASE_LEVEL.first);
     writeSave(createMatch(), null, store);
     keeperOn(store).buyBaseLevel();
     expect(readSave(store)?.match.baseLevel).toBe(1);
+  });
+});
+
+describe('progreso permanente: la mesa de investigacion (T-083)', () => {
+  const store = (seeds: number, defeated: readonly string[]) => memoryStore({ [PROGRESS_KEY]: encodeProgress({ ...emptyProgress(), defeated, seeds }) });
+
+  it('un progreso de la version 10 (antes de las investigaciones) se descarta (ADR-0014)', () => {
+    expect(PROGRESS_VERSION).toBe(11);
+    expect(decodeProgress(JSON.stringify({ ...emptyProgress(), version: 10 }))).toBeNull();
+  });
+
+  it('investigar descuenta su precio, queda guardado y dos clics seguidos cobran una vez', () => {
+    const saved = store(RESEARCH.level10.price + 40, ['melissa']);
+    const keeper = keeperOn(saved);
+    expect(keeper.doResearch('level10').changed).toBe(true);
+    expect(keeper.doResearch('level10').changed).toBe(false);
+    expect(keeperOn(saved).read()).toMatchObject({ seeds: 40, research: ['level10'] });
+    expect(hasProgress({ ...emptyProgress(), research: ['level10'] })).toBe(true);
+  });
+
+  it('sin vencer a Melissa no se investiga, aunque sobren semillas', () => {
+    const keeper = keeperOn(store(99_999, ['creeper']));
+    expect(keeper.doResearch('level10').changed).toBe(false);
+    expect(keeper.read().research).toEqual([]);
+  });
+
+  it('con `level10`, el vivero pasa del 5', () => {
+    const saved = memoryStore({ [PROGRESS_KEY]: encodeProgress({ ...emptyProgress(), defeated: ['melissa'], seeds: 999_999, baseLevel: 5 }) });
+    const keeper = keeperOn(saved);
+    expect(keeper.buyBaseLevel().changed).toBe(false);
+    keeper.doResearch('level10');
+    expect(keeper.buyBaseLevel().changed).toBe(true);
+    expect(keeper.read().baseLevel).toBe(6);
   });
 });
 
@@ -674,7 +715,7 @@ describe('progreso permanente: el banco del taller (T-077)', () => {
   it('la caja se guarda y vuelve igual; la version 9 (sin caja) se descarta (ADR-0014)', () => {
     const progress = { ...emptyProgress(), refuge: { ...openRefuge(), box: 7 } };
     expect(decodeProgress(encodeProgress(progress))).toEqual(progress);
-    expect(PROGRESS_VERSION).toBe(10);
+    expect(PROGRESS_VERSION).toBeGreaterThanOrEqual(10);
     expect(decodeProgress(JSON.stringify({ ...emptyProgress(), version: 9 }))).toBeNull();
   });
 

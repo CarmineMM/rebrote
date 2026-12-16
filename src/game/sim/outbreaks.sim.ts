@@ -6,12 +6,14 @@
  * 3 canones, o con 2 y algo de nivel base comprado.
  */
 import { describe, expect, it } from 'vitest';
-import { stepCombat } from '../core/combat';
+import { spawnEnemy, stepCombat } from '../core/combat';
+import { createCrossbow } from '../core/gadgets';
 import { createMatch, createPlant, type Plant } from '../core/match';
 import { FIRST_OUTBREAK, roundCount, type OutbreakId } from '../core/outbreaks';
 import { createShooter } from '../core/plants';
 import { findStatue, landStatue, statueColumnAt, wakeStatue } from '../core/statue';
 import { NO_UPGRADES, type Upgrades } from '../core/workshop';
+import type { ResearchId } from '../core/research';
 import { replayBossFight, seeded, simulate, type BotStyle, type SimResult } from './bot';
 
 const RUNS = 10;
@@ -28,8 +30,8 @@ const LATE: BotStyle = { name: 'escudos solo al oir el poema', shields: 'poem', 
 const minutes = (ms: number) => Math.round((ms / 60_000) * 10) / 10;
 const percent = (part: number | null) => (part === null ? '-' : `${Math.round(part * 100)} %`);
 
-function play(outbreak: OutbreakId, style: BotStyle, baseLevel = 1, upgrades: Upgrades = NO_UPGRADES): SimResult[] {
-  return Array.from({ length: RUNS }, (_, i) => simulate(outbreak, style, 1000 + i, baseLevel, upgrades));
+function play(outbreak: OutbreakId, style: BotStyle, baseLevel = 1, upgrades: Upgrades = NO_UPGRADES, research: readonly ResearchId[] = []): SimResult[] {
+  return Array.from({ length: RUNS }, (_, i) => simulate(outbreak, style, 1000 + i, baseLevel, upgrades, research));
 }
 
 function report(outbreak: OutbreakId, style: BotStyle, results: readonly SimResult[], baseLevel = 1): void {
@@ -411,4 +413,83 @@ describe('el Taller de Ada en los brotes 1 a 6 (T-073)', () => {
       expect(lines).toHaveLength(STEPS.length);
     });
   }
+});
+
+/**
+ * Brote 7: Chernobyl, sin jefe todavia (T-079). Lo que pide la task: con y sin ballestas, con nivel base 1, 3 y 5, la duracion de
+ * cada ronda y las victorias, y que ninguna ronda pase de 4 minutos. El bot es el del brote 4 (area, muros y 3 canones) y, como
+ * todos, responde a cada columna con la ballesta o con fuego (`columnAnswer`). Lo que da esta en
+ * `docs/specs/11-brote-7-chernobyl.md` ("Simulación (T-079)").
+ */
+const CHERNOBYL_BOT: BotStyle = { ...AREA_STRONG, name: 'con area y 3 canones' };
+/** Lo mas que puede durar el ataque de una ronda del brote 7 (T-079): 4 minutos. */
+const LONGEST_ROUND_MS = 4 * 60_000;
+
+/**
+ * Un Brick de nivel `level` contra un carril armado (T-079, "Objetivo final" de la task): sale del agujero y camina hacia lo
+ * sembrado. Devuelve los segundos desde que pisa el cesped hasta que cae, o null si llega a morder la primera columna en 5
+ * minutos sin caer.
+ */
+function brickDuel(level: number, plants: ReadonlyArray<readonly [number, Plant | 'crossbow']>): number | null {
+  let state = createMatch(0, 0, 'chernobyl');
+  state = { ...state, round: { ...state.round, phase: 'attack' }, enemies: [] };
+  state = spawnEnemy(state, 'brick', 2, 9.75, undefined, 1, level);
+  const row = state.plants[2].map((sown, col) => {
+    const piece = plants.find(([c]) => c === col)?.[1];
+    return piece === undefined ? sown : piece === 'crossbow' ? createCrossbow() : piece;
+  });
+  state = { ...state, plants: state.plants.map((old, lane) => (lane === 2 ? row : old)) };
+  let ms = 0;
+  let lawnAt: number | null = null;
+  while (ms < 300_000 && state.enemies.length > 0) {
+    state = stepCombat(state, 50, () => 0.5).state;
+    ms += 50;
+    if (lawnAt === null && state.enemies.some((e) => e.x - 0.5 <= 9)) lawnAt = ms;
+  }
+  return state.enemies.length === 0 && lawnAt !== null ? Math.round((ms - lawnAt) / 1000) : null;
+}
+
+describe('brote 7: Chernobyl, sin jefe (T-079)', () => {
+  for (const crossbows of [false, true]) {
+    it(`${crossbows ? 'con' : 'sin'} ballestas, con nivel base 1, 3 y 5 (se anota): ninguna ronda pasa de 4 minutos`, () => {
+      const style: BotStyle = crossbows ? { ...CHERNOBYL_BOT, name: `${CHERNOBYL_BOT.name}, con ballestas`, crossbows: true } : CHERNOBYL_BOT;
+      for (const baseLevel of [1, 3, 5]) {
+        const results = play('chernobyl', style, baseLevel);
+        report('chernobyl', style, results, baseLevel);
+        const longest = Math.max(...results.flatMap((r) => r.attackMs));
+        console.log(`chernobyl · ${style.name} · nivel base ${baseLevel}: la ronda mas larga, ${Math.round(longest / 1000)} s`);
+        expect(longest).toBeLessThanOrEqual(LONGEST_ROUND_MS);
+      }
+    });
+  }
+
+  it('un Brick de nivel 8 contra una disparadora de nivel 5 y 3 canones, con fuego, con una ballesta y con las dos (se anota)', () => {
+    const shooter = (element: 'fire' | null) => createPlant({ ...createShooter(5), cannons: 3, element });
+    const boards: ReadonlyArray<readonly [string, ReadonlyArray<readonly [number, Plant | 'crossbow']>]> = [
+      ['una disparadora', [[0, shooter(null)]]],
+      ['una disparadora de fuego', [[0, shooter('fire')]]],
+      ['una disparadora y una ballesta detras', [[1, shooter(null)], [0, 'crossbow']]],
+      ['una disparadora de fuego y una ballesta detras', [[1, shooter('fire')], [0, 'crossbow']]],
+    ];
+    const seconds = boards.map(([name, plants]) => {
+      const time = brickDuel(8, plants);
+      console.log(`\nchernobyl · un Brick de nivel 8 contra ${name}: ${time === null ? 'llega a morder sin caer' : `cae en ${time} s`}`);
+      return time ?? Infinity;
+    });
+    expect(seconds[2]).toBeLessThan(seconds[0]);
+    expect(seconds[1]).toBeLessThan(seconds[0]);
+  });
+
+  it('con la investigacion `level10` (T-083): las disparadoras suben hasta el 10; nivel base 5 a 8 y 10 (se anota)', () => {
+    for (const crossbows of [false, true]) {
+      const style: BotStyle = crossbows ? { ...CHERNOBYL_BOT, name: `${CHERNOBYL_BOT.name}, con ballestas, tope 10`, crossbows: true } : { ...CHERNOBYL_BOT, name: `${CHERNOBYL_BOT.name}, tope 10` };
+      for (const baseLevel of [5, 6, 7, 8, 10]) {
+        const results = play('chernobyl', style, baseLevel, NO_UPGRADES, ['level10']);
+        report('chernobyl', style, results, baseLevel);
+        const longest = Math.max(...results.flatMap((r) => r.attackMs));
+        console.log(`chernobyl · ${style.name} · nivel base ${baseLevel}: la ronda mas larga, ${Math.round(longest / 1000)} s`);
+        expect(longest).toBeLessThanOrEqual(LONGEST_ROUND_MS);
+      }
+    }
+  });
 });

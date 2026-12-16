@@ -1,18 +1,18 @@
 /**
- * El plano del Invernadero (T-074, IV-03): donde esta cada sitio (el Laboratorio de Patty, el Taller de Ada y el Refugio) y
- * los pintores de Canvas 2D, sin Phaser, de sus muebles. La escena los monta en `greenhousePlan.ts` sobre el refugio de
+ * El plano del Invernadero (T-074, IV-03): donde esta cada sitio (el Laboratorio de Patty, el Taller de Ada, el Refugio y la
+ * mesa de investigacion, T-083) y los pintores de Canvas 2D, sin Phaser, de sus muebles. La escena los monta en `greenhousePlan.ts` sobre el refugio de
  * noche, y React coloca encima los rotulos de cada sitio con estas mismas medidas.
  *
  * Todo en coordenadas del mundo, en el diseno de 1600 x 900 (ADR-0007). Cada pieza se pinta en su propia caja (`box`) para
  * que la escena la ponga entre los bustos: detras, la estanteria de Patty, el tablero de Ada y la litera; delante, la mesa,
- * el banco y las cajas. Antes de vencer a Melissa (IV-02) el Taller y el Refugio no estan: en su sitio, el almacen.
+ * el banco y las cajas. Antes de vencer a Melissa (IV-02) el Taller, el Refugio y la mesa no estan: en su sitio, el almacen.
  */
 import { type Ctx, circle, ellipse } from './canvasKit';
 
 /** Los sitios del Invernadero. */
-export type GreenhouseSite = 'lab' | 'workshop' | 'refuge';
+export type GreenhouseSite = 'lab' | 'workshop' | 'refuge' | 'research';
 
-export const GREENHOUSE_SITES: readonly GreenhouseSite[] = ['lab', 'workshop', 'refuge'];
+export const GREENHOUSE_SITES: readonly GreenhouseSite[] = ['lab', 'research', 'workshop', 'refuge'];
 
 export interface Box {
   readonly x: number;
@@ -28,6 +28,8 @@ export const GREENHOUSE = {
     lab: { x: 60, y: 430, w: 520, h: 420 },
     workshop: { x: 600, y: 420, w: 470, h: 430 },
     refuge: { x: 1080, y: 440, w: 510, h: 430 },
+    /** La mesa de investigacion (T-083): un tablon en la ventana del fondo, entre el Laboratorio y el Taller. */
+    research: { x: 460, y: 236, w: 380, h: 172 },
   } satisfies Record<GreenhouseSite, Box>,
   /** Los bustos de quien lleva el Laboratorio y el Taller, detras de su mesa. */
   busts: {
@@ -36,6 +38,8 @@ export const GREENHOUSE = {
   },
   /** La disparadora del vivero, en su lata sobre la mesa de Patty, y la ballesta sobre el banco de Ada. */
   nursery: { x: 466, y: 560, w: 124, h: 124 },
+  /** La disparadora de la mesa de investigacion, en su maceta, bajo la lupa (T-083). */
+  researchShooter: { x: 650, y: 256, w: 100, h: 100 },
   crossbow: { x: 650, y: 486, w: 210, h: 210 },
   /** Los tarros de Patty: su izquierda y el color de su luz. */
   jars: [
@@ -211,6 +215,62 @@ function paintRefugeSupplies(ctx: Ctx): void {
   ctx.stroke();
 }
 
+/**
+ * La mesa de investigacion de Patty y Ada (T-083): un tablon en la ventana sobre dos escuadras, con un plano de Ada
+ * clavado detras, un cuaderno de Patty abierto, una gradilla de tubos de ensayo, una lupa en su pie que mira la disparadora
+ * y una llave y un destornillador. La disparadora la pone la escena, detras de su maceta (`paintResearchPot`).
+ */
+function paintResearchDesk(ctx: Ctx): void {
+  // El plano de Ada, clavado al marco de la ventana: lineas de tiza y una rueda, nada de la planta nueva.
+  ctx.save();
+  ctx.translate(530, 300);
+  ctx.rotate(-0.06);
+  block(ctx, -44, -40, 88, 70, 3, '#2f5f9a', '#16324f', 3);
+  shape(ctx, 'M-34 -28 L22 -28 M-34 -18 L6 -18 M-34 18 L30 18', null, 'rgba(232,242,255,0.75)', 2);
+  shape(ctx, gearPath(20, 0, 12, 8), null, 'rgba(232,242,255,0.8)', 2);
+  shape(ctx, 'M-30 8 C-20 -10 -6 -10 2 4', null, 'rgba(232,242,255,0.6)', 2);
+  circle(ctx, 0, -36, 4, '#e0b85a');
+  ctx.restore();
+  // Escuadras y tablon.
+  shape(ctx, 'M508 388 L508 430 L548 388 Z', '#6b4320', '#3a2210', 3);
+  shape(ctx, 'M792 388 L792 430 L752 388 Z', '#6b4320', '#3a2210', 3);
+  block(ctx, 472, 370, 356, 20, 5, '#a8743f', '#3a2210', 3);
+  shape(ctx, 'M480 376 L820 376', null, 'rgba(255,230,190,0.35)', 2);
+  // El cuaderno de Patty, abierto sobre el tablon, con sus notas.
+  shape(ctx, 'M486 369 L498 347 L536 345 L532 369 Z', '#f4ecd4', '#6b5a3a', 2);
+  shape(ctx, 'M532 369 L536 345 L574 347 L586 369 Z', '#fffaf0', '#6b5a3a', 2);
+  shape(ctx, 'M500 354 L528 353 M497 360 L526 359 M541 353 L568 354 M542 359 L573 360', null, '#7a8aa8', 1.5);
+  shape(ctx, 'M548 364 C552 357 560 357 563 364', null, '#4f8a5b', 2);
+  // La gradilla con tres tubos de ensayo, de los colores de los tarros de Patty.
+  ['#ff6e6e', '#78dcff', '#ffd65a'].forEach((color, i) => {
+    const x = 606 + i * 14;
+    block(ctx, x, 312, 10, 50, 5, 'rgba(190,225,245,0.3)', 'rgba(225,242,255,0.8)', 1.5);
+    block(ctx, x + 1.5, 338, 7, 22, 3.5, color);
+  });
+  block(ctx, 600, 348, 50, 8, 2, '#8a5a32', '#3a2210', 2);
+  block(ctx, 600, 360, 50, 10, 2, '#8a5a32', '#3a2210', 2);
+  // La llave y el destornillador de Ada, en la punta del tablon.
+  shape(ctx, 'M786 366 L816 356', null, '#9aa6b5', 6);
+  circle(ctx, 820, 354, 7, '#9aa6b5');
+  circle(ctx, 822, 352, 3, '#a8743f');
+  shape(ctx, 'M772 368 L792 361', null, '#4b5563', 3);
+  shape(ctx, 'M792 361 L806 356', null, '#c8553d', 6);
+  // La lupa en su pie, mirando la disparadora.
+  ellipse(ctx, 778, 367, 16, 5, '#6b4320');
+  shape(ctx, 'M778 366 L772 318 L760 306', null, '#5b4a2a', 4);
+  circle(ctx, 748, 300, 19, 'rgba(200,232,250,0.32)');
+  ctx.strokeStyle = '#c9a24a';
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  shape(ctx, 'M738 292 C741 287 746 285 751 285', null, 'rgba(255,255,255,0.7)', 2.5);
+}
+
+/** La maceta de barro de la disparadora de la mesa de investigacion (delante de su foto). */
+function paintResearchPot(ctx: Ctx): void {
+  shape(ctx, 'M678 334 L722 334 L716 370 L684 370 Z', '#b8643a', '#4a2010', 2.5);
+  block(ctx, 672, 326, 56, 12, 4, '#c9764a', '#4a2010', 2.5);
+}
+
 /** Antes de Melissa, donde iran el Taller y el Refugio: cajas, sacos y macetas. */
 function paintStorage(ctx: Ctx): void {
   block(ctx, 700, 640, 120, 100, 6, '#8a5a32', '#3a2210', 3);
@@ -243,11 +303,13 @@ export const GREENHOUSE_PIECES = {
   refugeCorner: { box: { x: 1094, y: 464, w: 488, h: 382 }, paint: paintRefugeCorner },
   refugeSupplies: { box: { x: 1124, y: 618, w: 244, h: 190 }, paint: paintRefugeSupplies },
   storage: { box: { x: 694, y: 520, w: 852, h: 256 }, paint: paintStorage },
+  researchDesk: { box: { x: 466, y: 252, w: 368, h: 184 }, paint: paintResearchDesk },
+  researchPot: { box: { x: 668, y: 322, w: 64, h: 52 }, paint: paintResearchPot },
 } satisfies Record<string, GreenhousePiece>;
 
 export type GreenhousePieceId = keyof typeof GREENHOUSE_PIECES;
 
-/** Lo que se ve del plano: antes de vencer a Melissa (IV-02), solo el Laboratorio y el almacen. */
+/** Lo que se ve del plano: antes de vencer a Melissa (IV-02), solo el Laboratorio y el almacen; despues, tambien la mesa (T-083). */
 export function greenhouseSites(workshopOpen: boolean): readonly GreenhouseSite[] {
   return workshopOpen ? GREENHOUSE_SITES : ['lab'];
 }

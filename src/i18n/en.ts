@@ -158,7 +158,7 @@ export const en: Dictionary = {
       (name) => (name ? `Hi again, ${name}! Come on in.` : 'Hi again! Come on in.'),
     ],
     talkTo: (name) => `Talk to ${name}`,
-    sites: { lab: "Patty's Lab", workshop: "Ada's Workshop", refuge: 'Refuge' },
+    sites: { lab: "Patty's Lab", workshop: "Ada's Workshop", refuge: 'Refuge', research: 'Research' },
     fresh: 'New!',
     backToPlan: 'Greenhouse',
     hosts: {
@@ -175,6 +175,12 @@ export const en: Dictionary = {
         'They get bored fast. Better to keep them busy.',
         'Win out there and sometimes you find someone. Bring them home!',
         'Too many of us? Send someone to another shelter. They leave a gift.',
+      ],
+      research: [
+        'Here we research new ways to fight the viruses.',
+        "Patty brings plants, I bring bolts. We'll tell you if we find more.",
+        'Research costs seeds, but it works in every match you play.',
+        "There's something else under the cloth… We can't show you yet.",
       ],
       refugeSoon: [
         'The survivors Ada is sending will sleep here.',
@@ -370,12 +376,12 @@ export const en: Dictionary = {
         "The last one! Armored ones down all five lanes and Melissa hopping: don't let her reach the exit",
       ],
       chernobyl: [
-        'The Copycats are back, recruited by Chernobyl: each one leaves a copy behind when it falls',
-        "More Copycats, and closer together: don't let their copies slip through",
-        'The Spitter Copycat is back: a shield in front for its spit',
-        'The Skipper is back: a gate in every lane',
-        'The Armored Copycat is back: fire mines for the tough ones',
-        'Three lanes at once: spread your defenses',
+        'Here comes the Brick! Your seeds bounce off its plate, but bolts go right through. The Copycats are back too',
+        'The Copycats take cover behind the Brick: your seeds hit it first',
+        'The Spitter Copycat is back, and it spits over the Brick: a shield in front for its spit',
+        'Columns in two lanes, and the Skipper is back: it hops right over the Brick',
+        'The Armored Copycat is back, in columns of three: fire and mines for the tough ones',
+        'Columns down three lanes at once: put the crossbow where it’s needed most',
         'More and more troops, and stronger. Leave no lane undefended',
         'The last one! Everything at once, down all five lanes',
       ],
@@ -695,6 +701,10 @@ export const en: Dictionary = {
         bolts: 'Bullets bounce off her shield. My bolts don’t.',
         bossy: 'I like having her around. Even if she’s a little bossy.',
       },
+      chernobyl: {
+        door: 'That’s no worm. That’s a door with legs.',
+        plate: 'Seeds bounce off the plate. A bolt doesn’t.',
+      },
     },
     closeRemark: 'Close the comment',
     runners: {
@@ -804,7 +814,27 @@ export const en: Dictionary = {
     now: (level) => (level === 1 ? 'Starts at level 1, as always' : `Starts at level ${level}`),
     milestone: 'Bonus and a little garden!',
     maxed: 'Max',
+    maxedForNow: 'Max for now',
+    needsResearch: (level) => `To go past level ${level}, research it at Patty and Ada's table.`,
     upgraded: (level) => `Base level ${level}!`,
+  },
+
+  research: {
+    title: 'Research',
+    hint: 'What Patty and Ada discover here is yours forever and works in every match you play.',
+    action: 'Research',
+    done: 'Researched',
+    cheer: 'Researched!',
+    ready: 'Something to research',
+    level10: {
+      name: 'Shooters up to level 10',
+      about: 'With what they learned from Melissa, your shooters grow further: in every match they level up to 10, and so does their base level in the nursery.',
+      effect: (from, to) => `Level cap: from ${from} to ${to}`,
+    },
+    mystery: {
+      name: 'Something new',
+      text: "Patty and Ada are working on it. They'll tell you when it's ready.",
+    },
   },
 
   workshop: {
@@ -1176,6 +1206,15 @@ export const en: Dictionary = {
       toFirst: (damage) => `${damage} to the first`,
       pierces: 'Pierces',
       piercesValue: (count) => `A third to the next ${count}`,
+      brickShield: 'Shield',
+      brickShieldValue: (share) => `Seeds deal ${share}`,
+      brickShieldNote: 'bolts, burns, mines, the grenade and ice hit it in full',
+      cover: 'Cover',
+      coverValue: 'Other troops, behind it',
+      coverNote: 'those that catch up in its lane walk behind it at its pace: your seeds hit it first',
+      counter: 'Counter it with',
+      counterValue: 'The crossbow or fire',
+      counterNote: 'the bolt pierces it and reaches the ones behind; mines and the grenade deal full damage too',
     },
     tags: {
       waiting: 'Waiting for an enemy',
@@ -1205,6 +1244,7 @@ export const en: Dictionary = {
       retreating: 'Retreating!',
       buried: 'Underground: shots miss it',
       recruited: (boss: string) => `Recruited by ${boss}`,
+      inCover: 'In cover behind a Brick',
     },
     shooter: {
       title: { plain: 'Shooter', fire: 'Fire shooter', ice: 'Ice shooter', shield: 'Shield shooter' },
@@ -1261,6 +1301,7 @@ export const en: Dictionary = {
         lurkerSpitter: 'Spitter Lurker',
         lurkerArmored: 'Armored Lurker',
         skipper: 'Skipper',
+        brick: 'Brick',
         brain: 'Brain',
         morris: 'Morris',
         michelangelo: 'Michelangelo',
@@ -1279,6 +1320,7 @@ export const en: Dictionary = {
         lurkerSpitter: 'Spits from the shadows',
         lurkerArmored: 'With sector plates',
         skipper: 'Hops over everything',
+        brick: 'Behind its iron plate',
         clone: 'Small and weak',
         boss: (outbreak) => `Outbreak ${outbreak} boss`,
         bossEnraged: (outbreak) => `Outbreak ${outbreak} boss · phase 2`,
@@ -1310,6 +1352,8 @@ export const en: Dictionary = {
           `Arrives hidden like the Lurker, and plants spot it at ${cells} tiles. It has four times its health and is slower. Its plates fall off as it loses health.`,
         skipper: (cells) =>
           `Hops ${cells} tiles at a time over plants and mines, and only a shield stops it, which it then bites. Shots miss it in the air: catch it on the ground.`,
+        brick: (share) =>
+          `Very slow and very tough, it walks behind an iron plate: seeds deal only ${share} of their damage, though the fire and ice they carry hit it in full. Other troops that catch up take cover behind it. Counter it with the crossbow, which pierces it and reaches the ones behind, or with fire, mines and the grenade.`,
         brain: (cells) =>
           `Moves hidden, hopping ${cells} tiles at a time over plants and mines, and plants don't aim at it. Only a shield stops it: it lands in front, shows itself and bites it. A mine or the grenade going off next to it also gives it away for a while. If it crosses the garden, you lose the game.`,
         morris:

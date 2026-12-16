@@ -6,7 +6,7 @@
  * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo` y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BOARD, BRAIN, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, HOP, ICE_WALL, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
+import { BOARD, BRAIN, BRICK, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, HOP, ICE_WALL, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -223,6 +223,7 @@ function enemyAbout(enemy: Enemy): string {
   if (kind === 'lurker' || kind === 'lurkerArmored') return about[kind](seen);
   if (kind === 'lurkerSpitter') return about.lurkerSpitter(seen, formatNumber(ENEMIES.lurkerSpitter.range));
   if (kind === 'skipper') return about.skipper(formatNumber(HOP.length));
+  if (kind === 'brick') return about.brick(formatPercent(BRICK.seedShare));
   if (kind === 'brain') return about.brain(formatNumber(BRAIN.hopLength));
   if (kind === 'michelangelo') return about.michelangelo(isAsleep(enemy));
   if (kind === 'melissa') return about.melissa(isAsleep(enemy));
@@ -252,8 +253,9 @@ function bossSubtitle(enemy: Enemy): string {
  * Ficha de un enemigo: su nivel y su tramo (T-009 y T-010), lo que quita, lo rapido que va y lo que le pasa ahora. Los
  * copiones (T-025) dicen que dejan copia; el juglar, su verso y si toma aire. Elk Cloner (T-026), su mordisco, su verso,
  * su poema entero y cuantos versos le faltan para el. Con la sobrecarga encendida (T-042, `overload`), lo que le acelera.
+ * El Brick (T-079), su escudo, que cubre a las demas y con que se le responde; `covered`, la que va a cubierto tras el.
  */
-export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
+export function enemyInfo(enemy: Enemy, overload = false, covered = false): EntityInfoData {
   const t = text().info;
   const stats = ENEMIES[enemy.kind];
   const boss = isBoss(enemy.kind);
@@ -307,6 +309,11 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
     const note = t.stats.retreatNote(formatNumber(cells), formatPercent(heal), formatPercent(rush - 1));
     rows.push({ label: t.stats.retreat, value: t.stats.retreatValue(formatPercent(below)), note });
   }
+  if (enemy.kind === 'brick') {
+    rows.push({ label: t.stats.brickShield, value: t.stats.brickShieldValue(formatPercent(BRICK.seedShare)), note: t.stats.brickShieldNote });
+    rows.push({ label: t.stats.cover, value: t.stats.coverValue, note: t.stats.coverNote });
+    rows.push({ label: t.stats.counter, value: t.stats.counterValue, note: t.stats.counterNote });
+  }
   // Skipper (T-038) y Brain (T-039): cuanto salta y cuanto descansa (Brain, el de su fase); su velocidad es la media de los dos.
   const gait = hopGait(enemy);
   if (enemy.hop) rows.push({ label: t.stats.hop, value: t.stats.hopValue(formatNumber(gait.length)), note: t.stats.hopNote(formatSeconds(gait.restMs)) });
@@ -337,6 +344,7 @@ export function enemyInfo(enemy: Enemy, overload = false): EntityInfoData {
   if (enemy.variant) tags.push({ text: t.tags.recruited(recruiterName(enemy.variant)), tone: 'recruit' });
   // Tropas del brote 3 (T-038): si esta oculta, y el Skipper, si esta en el aire o a punto de saltar.
   if (enemy.revealMs !== null) tags.push(isHidden(enemy) ? { text: t.tags.hidden, tone: 'calm' } : { text: t.tags.revealed, tone: 'alert' });
+  if (covered) tags.push({ text: t.tags.inCover, tone: 'calm' });
   if (enemy.hop?.stage === 'air') tags.push({ text: t.tags.airborne, tone: 'alert' });
   else if (enemy.hop && enemy.attackMs === null && enemy.hop.ms <= gait.crouchMs) tags.push({ text: t.tags.crouching, tone: 'alert' });
   if (boss && isEnraged(enemy)) tags.push({ text: t.tags.enraged, tone: 'alert' });

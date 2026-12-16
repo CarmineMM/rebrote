@@ -1,0 +1,109 @@
+/* La mesa de investigacion de Patty y Ada (T-083): un plano azul de Ada con las hojas del cuaderno de Patty clavadas
+   encima, y la ficha de lo que aun no se puede ensenar tapada con una tela oscura. El rotulo del plano, de papel de plano. */
+
+/* ---------- El rotulo en el plano y en la visita: papel de plano azul con letras de tiza ---------- */
+.site-sign.is-research { border-color: #16324f; color: #eef6ff; background: linear-gradient(180deg, #3c74b3, #24548a); animation-delay: -2.2s; }
+
+/* ---------- En la visita, Patty y Ada juntas: un poco mas pequenas, y la que habla, delante ---------- */
+.visit.is-research { --host-w: clamp(190px, 15.5vw, 250px); }
+.visit.is-research .visit-body { grid-template-columns: minmax(0, 960px) calc(var(--host-w) * 1.7); }
+.visit-hosts { display: flex; align-items: flex-end; align-self: end; }
+.visit-hosts .visit-host + .visit-host { margin-left: calc(var(--host-w) * -0.3); }
+.visit-hosts .visit-host.is-speaking { z-index: 1; }
+.visit-hosts .visit-host:not(.is-speaking) .host-body { filter: brightness(0.86); }
+.visit.is-leaving .visit-hosts { animation: visit-leave 0.24s ease-in both; }
+
+/* ---------- El plano de Ada: azul, con su cuadricula de tiza y chinchetas de laton en las esquinas ---------- */
+.rtable {
+  position: relative; display: flex; flex-direction: column; width: min(100%, 860px); max-height: 100%; overflow: hidden auto;
+  padding: 16px 24px 20px; border-radius: 6px; border: 5px solid #16324f; color: #eef6ff; pointer-events: auto;
+  background:
+    repeating-linear-gradient(0deg, rgba(220, 236, 255, 0.12) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(220, 236, 255, 0.12) 0 1px, transparent 1px 28px),
+    radial-gradient(ellipse at 50% 30%, #3a74b4, #24548a 70%);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(220, 236, 255, 0.18), 0 0 80px rgba(120, 180, 255, 0.16);
+  scrollbar-width: thin; scrollbar-color: rgba(220, 236, 255, 0.45) transparent;
+  animation: pop-in 0.45s 0.1s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.rtable::before, .rtable::after {
+  content: ''; position: absolute; top: 10px; width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff2b0, #d9a93a 60%, #8a6414); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+.rtable::before { left: 10px; }
+.rtable::after { right: 10px; }
+.rtable .rtable-title { color: rgba(238, 246, 255, 0.9); text-shadow: 0 0 1px rgba(238, 246, 255, 0.6); }
+.rtable-hint { margin: 0 0 12px; padding: 0 18px; text-align: center; font-size: 0.84rem; font-weight: 700; color: rgba(238, 246, 255, 0.8); }
+.rtable-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+
+/* Una hoja del cuaderno de Patty: papel de cuadricula crema, clavada con una chincheta roja y algo torcida. */
+.rtable-sheet {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 18px 16px 14px;
+  border-radius: 3px; color: #2b2418; text-align: center;
+  background:
+    repeating-linear-gradient(0deg, rgba(90, 130, 190, 0.18) 0 1px, transparent 1px 18px),
+    linear-gradient(180deg, #fffaf0, #f1e6cc);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4); rotate: calc((var(--i, 0) - 0.5) * 2.4deg);
+  animation: pop-in 0.4s calc(0.25s + var(--i, 0) * 0.1s) cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.rtable-sheet::before {
+  content: ''; position: absolute; top: -7px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffb0a0, #d8432c 60%, #7a1a0c); box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45);
+}
+.rtable-art { position: relative; display: grid; place-items: center; width: 132px; height: 132px; }
+.rtable-photo { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.3)); }
+/* El 10 de la disparadora crecida, a lapiz en un circulo. */
+.rtable-badge {
+  position: absolute; right: -4px; top: 4px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 3px solid #2f6e24; color: #2f6e24; font-size: 1.2rem; font-weight: 900; rotate: 10deg; background: rgba(255, 250, 240, 0.85);
+}
+/* Investigado: un sello verde, torcido, sobre el dibujo. */
+.rtable-stamp {
+  position: absolute; left: 50%; bottom: 10px; padding: 2px 10px; translate: -50% 0; rotate: -12deg; white-space: nowrap;
+  border: 3px solid #2f6e24; border-radius: 6px; color: #2f6e24; font-size: 0.95rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+  background: rgba(240, 255, 230, 0.8); animation: rtable-stamp 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+@keyframes rtable-stamp { from { opacity: 0; transform: scale(1.8); } }
+.rtable-text { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+.rtable-name { margin: 0; font-size: 1.12rem; font-weight: 900; line-height: 1.15; color: #2b2418; }
+.rtable-about { margin: 0; font-size: 0.8rem; line-height: 1.32; color: #4a3d28; }
+.rtable-effect { margin: 0; font-size: 0.86rem; font-weight: 900; color: #2f6e24; }
+.rtable-sheet .shop-buy { width: 100%; margin-top: auto; }
+.rtable-sheet .shop-cheer { top: 40px; z-index: 2; }
+
+/* Lo que aun no se puede ensenar: la hoja tapada con una tela oscura, sin dibujo ni silueta. */
+.rtable-sheet.is-mystery { justify-content: center; color: #e8e2f2; background: linear-gradient(180deg, #2c2638, #17131f); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.05); }
+.rtable-sheet.is-mystery::before { background: radial-gradient(circle at 35% 35%, #d8d0e8, #8a80a0 60%, #3a3448); }
+.rtable-cloth {
+  width: 110px; height: 110px; border-radius: 40% 46% 34% 38%;
+  background:
+    linear-gradient(115deg, transparent 0 30%, rgba(255, 255, 255, 0.05) 30% 34%, transparent 34% 58%, rgba(255, 255, 255, 0.04) 58% 62%, transparent 62%),
+    radial-gradient(ellipse at 40% 30%, #3a3248, #120f18 75%);
+  box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.55), 0 6px 10px rgba(0, 0, 0, 0.4);
+}
+.rtable-sheet.is-mystery .rtable-name { color: #d8d0e8; letter-spacing: 0.06em; }
+.rtable-sheet.is-mystery .rtable-about { color: rgba(232, 226, 242, 0.75); }
+
+/* ---------- Movil: quien habla va en la barra; las hojas, una al lado de otra, mas bajas ---------- */
+@media (max-width: 1000px), (max-height: 600px) {
+  .visit-hosts { display: none; }
+  .visit.is-research .visit-body { grid-template-columns: minmax(0, 1040px); }
+  .rtable { padding: 10px 14px 12px; }
+  .rtable-hint { margin-bottom: 8px; font-size: 0.74rem; }
+  .rtable-list { gap: 14px; }
+  .rtable-sheet { flex-direction: row; align-items: center; gap: 10px; padding: 12px 10px 10px; text-align: left; }
+  .rtable-text { align-items: stretch; }
+  .rtable-art { flex: none; width: 76px; height: 76px; }
+  .rtable-cloth { width: 64px; height: 64px; }
+  .rtable-badge { width: 28px; height: 28px; font-size: 0.9rem; border-width: 2px; }
+  .rtable-stamp { font-size: 0.7rem; padding: 1px 6px; bottom: 2px; }
+  .rtable-name { font-size: 0.92rem; }
+  .rtable-about { font-size: 0.7rem; }
+  .rtable-effect { font-size: 0.74rem; }
+  .rtable-sheet .shop-buy { padding: 6px 10px; font-size: 0.86rem; }
+}
+@media (max-height: 420px) {
+  .rtable-about { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rtable-stamp { animation: none; }
+}

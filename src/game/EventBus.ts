@@ -13,6 +13,7 @@ import type { RunnerGift } from './core/runners';
 import type { SeedPayout } from './core/seeds';
 import type { Upgrades } from './core/workshop';
 import type { Jobs } from './core/refuge';
+import type { ResearchId } from './core/research';
 import type { GreenhouseSite } from './view/greenhouseArt';
 
 /** Canal unico entre React (interfaz) y Phaser (juego). */
@@ -222,6 +223,8 @@ export interface MatchRequest {
   upgrades?: Upgrades;
   /** Reparto del Refugio de la partida nueva (T-075): el de ahora; sin el, nadie trabaja. */
   jobs?: Jobs;
+  /** Lo investigado en la mesa para la partida nueva (T-083): lo de ahora; sin ello, nada. */
+  research?: readonly ResearchId[];
   pendingUnlock?: UnlockInfo | null;
 }
 
@@ -418,6 +421,8 @@ export type InfoTone =
   | 'lurkerSpitter'
   | 'lurkerArmored'
   | 'skipper'
+  // El Brick (T-079): el hierro de su plancha.
+  | 'brick'
   // Brain, jefe del brote 3 (T-039).
   | 'brain'
   // Morris, jefe del brote 4 (T-042).

@@ -1,7 +1,8 @@
 /**
  * Invernadero (`Greenhouse`, T-019): la pantalla de fuera de la partida. Desde T-074 es un plano (IV-03): la escena pinta
  * el Invernadero entero con sus sitios, y aqui van los botones de cada sitio (`PlanSpots`), el menu pequeno de la esquina,
- * lo que sale al ir a un sitio (`SiteVisit`: el Laboratorio de Patty, el Taller de Ada o el Refugio, con quien lo lleva),
+ * lo que sale al ir a un sitio (`SiteVisit`: el Laboratorio de Patty, el Taller de Ada, el Refugio o la mesa de
+ * investigacion de T-083, con quien lo lleva),
  * el aviso de que ha crecido (`GrowthNotice`), la ruta (`RouteMap`) y la eleccion de lo que se lleva (`Loadout`).
  *
  * Recibe el progreso permanente, la partida guardada y las imagenes recortadas por la escena (jefes de la ruta y plantas
@@ -28,9 +29,11 @@ import { PlanSpots } from './greenhouse/PlanSpots';
 import { RefugeSoon, SiteVisit } from './greenhouse/SiteVisit';
 import { RefugePanel } from './refuge/RefugePanel';
 import { hasNews, isBasketFull, isBoxFull } from '../game/core/refuge';
+import { researchBlocker } from '../game/core/research';
 import { outbreakTitle } from './outbreakName';
 import { PattyLab } from './PattyLab';
 import { PowerIcon } from './PowerPanel';
+import { ResearchTable } from './ResearchTable';
 import { RouteMap } from './RouteMap';
 import { SeedBalance } from './SeedsEarned';
 import { reducedMotion } from './story/Portrait';
@@ -135,11 +138,12 @@ export function Greenhouse({
   const sites = greenhouseSites(workshop);
   const { refuge } = progress;
   // Un punto dorado si hay algo que hacer dentro: una mejora que ya se puede pagar, semillas en el cesto (T-075), engranajes
-  // en la caja (T-077) o alguien que ha llegado de fuera y aun no se ha visto (T-076).
+  // en la caja (T-077), alguien que ha llegado de fuera y aun no se ha visto (T-076) o algo que ya se puede investigar (T-083).
   const newcomers = refuge !== null && hasNews(refuge);
   const news: readonly GreenhouseSite[] = [
     ...(workshop && upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null) ? (['workshop'] as const) : []),
     ...(refuge && (refuge.basket > 0 || refuge.box > 0 || newcomers) ? (['refuge'] as const) : []),
+    ...(workshop && researchBlocker(progress, 'level10') === null ? (['research'] as const) : []),
   ];
   const refugeNews = newcomers ? t.refuge.newcomers : refuge && refuge.basket === 0 && refuge.box > 0 ? t.refuge.readyBox : null;
   const newsLabels: Partial<Record<GreenhouseSite, string>> = refugeNews ? { refuge: refugeNews } : {};
@@ -240,6 +244,8 @@ export function Greenhouse({
       <PattyLab progress={progress} art={nurseryArt} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} />
     ) : site === 'workshop' ? (
       <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} />
+    ) : site === 'research' ? (
+      <ResearchTable progress={progress} art={nurseryArt} onResearch={lab.doResearch} />
     ) : refuge ? (
       <RefugePanel progress={progress} refuge={refuge} actions={lab} />
     ) : (

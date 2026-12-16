@@ -16,8 +16,11 @@ const BULLET_LOOK = {
   size: 1.2,
 } as const;
 
-/** Color del anillo del impacto segun la semilla. */
-const IMPACT_RING = { normal: 0xb9ec5c, fire: 0xffa04d, ice: 0x8fd8ff } as const;
+/** El rebote de la semilla en el escudo del Brick (T-079): hacia atras y arriba (en casillas), cuanto gira y cuanto dura. */
+const SEED_BOUNCE = { dx: 0.42, dy: 0.3, spin: -300, ms: 380 } as const;
+
+/** Color del anillo del impacto segun la semilla. En el escudo del Brick (T-079), de metal. */
+const IMPACT_RING = { normal: 0xb9ec5c, fire: 0xffa04d, ice: 0x8fd8ff, shield: 0xe6edf6 } as const;
 
 /** Lo que deja la semilla al impactar: el elemento de su efecto (la de escudo no lleva, dispara como una normal, T-024). */
 type SeedElement = 'fire' | 'ice' | null;
@@ -76,19 +79,29 @@ export class BulletView {
 
   /**
    * Impacto: la semilla revienta en jugo verde con un anillo; la de fuego, en brasas con un anillo naranja; la de
-   * hielo, en unos copos con un anillo azul claro.
+   * hielo, en unos copos con un anillo azul claro. La que para el escudo del Brick (`shielded`, T-079) no revienta: rebota
+   * hacia atras girando, con un anillo de metal; lo que deja (brasas o copos) sale igual, porque le llega entero.
    */
-  impact(): void {
+  impact(shielded = false): void {
     const { x, y } = this.seed;
     // Pocas particulas: una fusionada dispara tres semillas a la vez y taparian al gusano.
     if (this.element === 'fire') this.fx.embers(x, y, 5);
     else if (this.element === 'ice') this.fx.frost(x, y, 3);
-    else this.fx.juice(x, y, 6);
+    else if (!shielded) this.fx.juice(x, y, 6);
     // Por encima del gusano al que le da, pero por debajo de lo que esta en el carril de delante.
     // Pequeno y translucido: con varias plantas dando al mismo gusano no debe taparle la cara.
-    this.fx.ring(x, y, this.cellWidth * 0.26, IMPACT_RING[this.element ?? 'normal'], this.seed.depth + 5, 170, 0.5);
+    this.fx.ring(x, y, this.cellWidth * 0.26, IMPACT_RING[shielded ? 'shield' : (this.element ?? 'normal')], this.seed.depth + 5, 170, 0.5);
     this.scene.tweens.killTweensOf(this.seed);
     this.shadow.destroy();
+    if (shielded) {
+      // Las semillas van hacia la derecha: rebota hacia la izquierda y arriba, de vuelta hacia la disparadora, girando.
+      const { dx, dy, spin, ms } = SEED_BOUNCE;
+      // Por encima del escudo, como el anillo: si no, la plancha la tapa justo al rebotar.
+      this.seed.setDepth(this.seed.depth + 5);
+      this.scene.tweens.add({ targets: this.seed, x: x - this.cellWidth * dx, y: y - this.cellWidth * dy, angle: spin, duration: ms, ease: 'Quad.Out', onComplete: () => this.seed.destroy() });
+      this.scene.tweens.add({ targets: this.seed, alpha: 0, delay: ms * 0.4, duration: ms * 0.6, ease: 'Quad.In' });
+      return;
+    }
     this.scene.tweens.add({
       targets: this.seed,
       scaleX: this.seed.scaleX * 0.5,

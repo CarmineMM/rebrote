@@ -15,6 +15,9 @@ import type { EnemyKind } from '../core/combat';
 import type { OutbreakId } from '../core/outbreaks';
 import type { CannonCount, ElementType, MineElement } from '../core/plants';
 import { GARDEN, gardenSpots, gardenTier } from './gardenArt';
+import { BRICK_DESIGN, BRICK_RIGS, BRICK_SIZE } from './brickArt';
+import { BRICK_TEX } from './brickTextures';
+import { BRICK_LOOK } from './brickView';
 import { MEDAL, MEDAL_SPROUT, showsMedal, showsSprout } from './levelMedal';
 import { SHOOTER } from './shooterShape';
 import { FLOOR } from './boardFloor';
@@ -427,7 +430,40 @@ function piecesFor(subject: PortraitSubject): Piece[] {
   if (subject.enemy === 'morris') return morrisPieces();
   if (subject.enemy === 'michelangelo') return statuePieces(subject.awake === true);
   if (subject.enemy === 'melissa') return melissaPieces(subject.awake === true);
+  if (subject.enemy === 'brick') return brickPieces(subject);
   return isBugKind(subject.enemy) ? bugPieces(subject, subject.enemy) : wormPieces(subject, subject.enemy);
+}
+
+/**
+ * El Brick (T-079) en reposo, con la propuesta del juego (`BRICK_DESIGN`): patas de atras, cuerpo, patas de delante, cabeza,
+ * medallita y, delante de todo, su escudo sin abolladuras.
+ */
+function brickPieces(subject: Extract<PortraitSubject, { kind: 'enemy' }>): Piece[] {
+  const rig = BRICK_RIGS[BRICK_DESIGN];
+  const { body, head, leg, shield } = BRICK_SIZE;
+  const at = (key: string, p: { x: number; y: number }, size: { width: number; height: number }, ox: number, oy: number, alpha = 1): Piece => ({
+    key,
+    x: p.x,
+    y: p.y,
+    scale: 1,
+    ox: ox / size.width,
+    oy: oy / size.height,
+    width: size.width,
+    height: size.height,
+    alpha,
+  });
+  const legs = (far: boolean) => rig.legs.filter((m) => m.far === far).map((m) => at(BRICK_TEX.leg(BRICK_DESIGN), m, leg, leg.hipX, leg.hipY, far ? 0.8 : 1));
+  const pieces = enemyBackdrop(subject, BRICK_LOOK.streak);
+  const backdrop = pieces.length;
+  pieces.push(...legs(true), at(BRICK_TEX.body(BRICK_DESIGN), rig.body, body, body.cx, body.cy), ...legs(false));
+  pieces.push(at(BRICK_TEX.head(BRICK_DESIGN, 'idle'), rig.head, head, head.cx, head.cy));
+  markOwn(pieces, backdrop);
+  if (subject.level > 1) {
+    const medal = { x: rig.head.x + rig.medal.x, y: rig.head.y + rig.medal.y };
+    pieces.push({ ...at(medalTexture(subject.level), medal, { width: MEDAL.size, height: MEDAL.size }, MEDAL.size / 2, MEDAL.size / 2), scale: BRICK_LOOK.medalScale });
+  }
+  pieces.push({ ...at(BRICK_TEX.shield(BRICK_DESIGN, 0), rig.shield, shield, shield.cx, shield.cy), own: true });
+  return pieces;
 }
 
 /**

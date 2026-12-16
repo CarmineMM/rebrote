@@ -4,6 +4,8 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.27.0 | 16 dic 2026 | T-083 | Patty y Ada abren su mesa de investigación en el Invernadero: investigar las disparadoras hasta el nivel 10 sube el tope en todos los brotes y el nivel base del vivero hasta el 10, con precios del vivero más suaves (cada paso un 62 % más) y, a oscuras, lo próximo que traerán |
+| 0.26.0 | 16 dic 2026 | T-079 | Llega el Brick al brote 7: una tropa lentísima detrás de una plancha de hierro donde las semillas rebotan y hacen la mitad de daño, y las demás tropas se ponen a cubierto detrás de él en columna; la ballesta, el fuego, las minas y la granada le llegan enteros. Desde el brote 7 las tropas salen del nivel 8 al 10, y el Brick en el 8 |
 | 0.25.2 | 16 dic 2026 | T-078 | El brote 7, Chernobyl, existe en preparación: cerrado al jugador y jugable en desarrollo con `?brote=7`, afuera, con 700 monedas, 8 rondas provisionales y los tres Copycat y el Skipper en Hierro, acero con planchas y remaches |
 | 0.25.1 | 16 dic 2026 | T-073, T-075, T-076, T-077 | Sonidos elegidos de oído: los engranajes cobrados tintinean sobre una chapa, la llegada y el hallazgo de supervivientes suenan con una puerta que se abre y una cancioncilla, la despedida con la puerta que se cierra, y el cesto y los recaderos con la bolsa de cuero que cae y un ta-da |
 | 0.25.0 | 16 dic 2026 | T-077 | Los dos últimos oficios del Refugio: el banco del taller (con 8 supervivientes) guarda engranajes en su caja por rondas superadas, y los recaderos (con 11) traen a veces monedas en la preparación de una ronda, que Patty o Ada dan asomando abajo a la izquierda; atajo `?refugio=N` para probarlos |

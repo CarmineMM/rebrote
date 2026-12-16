@@ -19,7 +19,8 @@
 | Nivel de un invento | Lo que se mejora en el Laboratorio de Patty, del 1 al 10 (T-022) |
 | Laboratorio de Patty | Donde se fabrican y mejoran los inventos y se sube el nivel base (el vivero), en el Invernadero (T-036; antes, la tienda y las plantas) |
 | Fabricar | Comprar un invento con semillas (T-036; antes, "comprar") |
-| Nivel base | Nivel con el que nace toda disparadora sembrada, del 1 al 5; se mejora en el vivero del Laboratorio de Patty (T-023) |
+| Nivel base | Nivel con el que nace toda disparadora sembrada, del 1 al 5 y, con la investigación `level10`, al 10; se mejora en el vivero del Laboratorio de Patty (T-023, T-083) |
+| Mesa de investigación | Donde Patty y Ada investigan, en el Invernadero; se abre al vencer a Melissa. Investigar se paga con semillas una vez y vale para todas las partidas (T-083). En inglés, *Research*; en el código, `research` |
 | Artilugio | Lo que fabrica Ada (T-062) de madera, cuerda, muelles y latón, sin un solo chip: no es una planta. Va en la bandeja detrás de las plantas y no se infunde, ni se fusiona, ni sube de nivel (de momento). El primero, la ballesta (T-064). En inglés, *Contraption*; en el código, `gadget` |
 | Montar | Poner un artilugio en una casilla vacía, como se siembra una planta (T-064, BA-03). En inglés, *Set up*. "Sembrar" sigue siendo para plantas y elementos |
 | Desmontar | Quitar un artilugio del tablero y recuperar la mitad de lo que costó: es arrancar con su nombre (T-064, BA-04). En inglés, *Dismantle* |
@@ -69,7 +70,7 @@ Decidida por Carmine el 22 nov 2026. Todo lo que tiene nivel (disparadoras, enem
 - Hay una sola moneda. Sembrar, infundir y subir de nivel compiten por ella.
 - Se gana por enemigo eliminado y por goteo pasivo. No hay planta generadora en el brote 1 (D-01, cerrada el 19 nov 2026). Arrancar (T-046) devuelve la mitad de lo gastado en lo arrancado.
 - **El goteo solo corre durante el ataque (T-010, A-02):** 25 por cada 10 s de ataque. En la preparación no se gana moneda esperando: su reloj se para y en el siguiente ataque sigue donde iba.
-- **Cuánto da cada enemigo (T-009, P-03):** gusano 15, escupidor 20 y acorazado 25, sea cual sea su nivel. Los jefes (Creeper, Elk Cloner, Brain, Morris, Michelangelo y Melissa) no dan moneda: al caer se gana la partida. La estatua dormida de Michelangelo (T-056, MI-03) y el escudo de Melissa (T-065, ML-05), al vaciarse en la ronda final, sueltan 25 monedas como un enemigo al caer (con la misma regla de cobrarse sola o quedarse en el suelo); en las rondas de antes la tumba (T-061): acaba la ronda y paga, cobrado solo, lo que faltaba por salir con un 30 % más (`mecanicas/jefes.md`). Las tropas del brote 2 (T-025) dan lo mismo que su pareja del brote 1 (Copycat 15, Copycat escupidor 20 y Copycat acorazado 25), el Minstrel 25 y la copia de un Copycat 5. Las del brote 3 (T-038), también: Lurker 15, Lurker escupidor 20 y Lurker acorazado 25; el Skipper, 20. Una tropa que vuelve en otro brote (T-041) da lo mismo que en el suyo.
+- **Cuánto da cada enemigo (T-009, P-03):** gusano 15, escupidor 20 y acorazado 25, sea cual sea su nivel. Los jefes (Creeper, Elk Cloner, Brain, Morris, Michelangelo y Melissa) no dan moneda: al caer se gana la partida. La estatua dormida de Michelangelo (T-056, MI-03) y el escudo de Melissa (T-065, ML-05), al vaciarse en la ronda final, sueltan 25 monedas como un enemigo al caer (con la misma regla de cobrarse sola o quedarse en el suelo); en las rondas de antes la tumba (T-061): acaba la ronda y paga, cobrado solo, lo que faltaba por salir con un 30 % más (`mecanicas/jefes.md`). Las tropas del brote 2 (T-025) dan lo mismo que su pareja del brote 1 (Copycat 15, Copycat escupidor 20 y Copycat acorazado 25), el Minstrel 25 y la copia de un Copycat 5. Las del brote 3 (T-038), también: Lurker 15, Lurker escupidor 20 y Lurker acorazado 25; el Skipper, 20. El Brick del brote 7 (T-079), 40. Una tropa que vuelve en otro brote (T-041) da lo mismo que en el suyo.
 - Al eliminar un enemigo, el 90 % de las veces la moneda se cobra sola. El otro 10 % el enemigo la suelta en el suelo y solo se cobra si el jugador le hace clic; recogida así vale un 15 % más, redondeado hacia arriba (25 pasa a 29, 15 a 18).
 - La moneda soltada que no se recoge se pierde al cabo de unos segundos.
 - La moneda siempre es entera: nunca hay decimales en el saldo.
@@ -91,7 +92,7 @@ Desde T-059 las reglas están partidas por tema en `mecanicas/`. Toda task lee e
 | Jefes: Creeper, Elk Cloner, Brain, Morris, Michelangelo y Melissa; las reglas de los que avanzan por el tablero (T-061) y de los que esperan en él (T-065) | `mecanicas/jefes.md` |
 | Infundir, escudo, inventos, fuego, hielo, fusionar, arrancar, nivel y ficha de información | `mecanicas/plantas.md` |
 | Artilugios de Ada: la ballesta (T-064) y sus mejoras (T-073) | `mecanicas/artilugios.md` |
-| Menú de inicio y partida guardada, Invernadero y ruta, progreso permanente, semillas, engranajes, Laboratorio de Patty, Taller de Ada, Refugio (T-075), nivel base, jugadores, tours, viñetas y nombre del jugador | `mecanicas/interfaz-y-progreso.md` |
+| Menú de inicio y partida guardada, Invernadero y ruta, progreso permanente, semillas, engranajes, Laboratorio de Patty, Taller de Ada, Refugio (T-075), mesa de investigación (T-083), nivel base, jugadores, tours, viñetas y nombre del jugador | `mecanicas/interfaz-y-progreso.md` |
 | Reglas ya implementadas (cómo quedó cada una, task a task) | `mecanicas/historial.md` |
 
 ## Decisiones pendientes

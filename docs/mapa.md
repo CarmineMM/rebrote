@@ -46,7 +46,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `bossLabKit.ts`: Lo comun de las dos escenas de los jefes, la de las propuestas (`bossLooksScene.ts`) y la del catalogo (`bossLabScenes.ts`).
 - `bossLabScenes.ts`: La escena "Movimientos" del catalogo de jefes (`/catalog/jefes.html`, T-040): un jefe sobre el tablero de verdad, con algo sembrado delante y un boton por cada cosa que hace.
 - `bossLooksScene.ts`: La escena "Aspecto" de las propuestas de los jefes (`/proposals/jefes.html`), separada de `bossLabScenes.ts` en T-065.
-- `bugLab.tsx`: Galeria de las tropas del brote 3 (T-038): `npm run dev` y abrir `/proposals/bichos.html`.
+- `brickLabScenes.ts`: Escenas del Brick (T-079, BK-02) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
+- `bugLab.tsx`: Galeria de las tropas que son bichos: `npm run dev` y abrir `/proposals/bichos.html`.
 - `bugLabScenes.ts`: Escenas de la galeria de las tropas del brote 3 (`/proposals/bichos.html`, T-038): solo con `npm run dev`.
 - `characterLab.css`: Galeria de personajes (T-031): solo en desarrollo.
 - `characterLab.tsx`: Galeria de personajes (T-031): `npm run dev` y abrir `/proposals/personajes.html`.
@@ -145,7 +146,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 - `bosses.ts`: Numeros de los jefes (T-059, regla 2): Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
-- `chernobylRounds.ts`: Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, sin el Brick ni el jefe todavia.
+- `chernobylRounds.ts`: Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, con el Brick (T-079) y sin el jefe todavia.
 - `creeperRounds.ts`: Guion del brote 1, Creeper (T-007 a T-009, T-047): sus rondas, grupo a grupo.
 - `elkClonerRounds.ts`: Guion del brote 2, Elk Cloner (T-025, T-026): sus rondas, grupo a grupo.
 - `enemies.ts`: Numeros de los enemigos (T-059, regla 2): cada tropa y jefe en `ENEMIES`, el salto y el oculto, la sobrecarga, el tope de enemigos a la vez, los versos, las copias, el nivel de los enemigos y su fuerza.
@@ -158,7 +159,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `plants.ts`: Numeros de las plantas (T-059, regla 2): disparadora, escudo, fusionar, subir de nivel, minas, fuego y hielo.
 - `powers.ts`: Numeros de los inventos (T-021, T-059, regla 2; en el codigo, poderes): cuantos se llevan, sus niveles, recolocar, granada y muro de hielo.
 - `refuge.ts`: Numeros del Refugio (T-075, regla 2): cuantos supervivientes trae Ada, el sitio y lo que cuesta ampliarlo, los puestos de cada oficio, cuantos supervivientes abren cada oficio y lo que da el semillero.
-- `shop.ts`: Numeros del Laboratorio de Patty (T-022, T-023, T-059, regla 2; en el codigo, tienda): lo que cuesta fabricar y mejorar inventos y el nivel base de la disparadora.
+- `shop.ts`: Numeros del Laboratorio de Patty (T-022, T-023, T-059, regla 2; en el codigo, tienda): lo que cuesta fabricar y mejorar inventos, el nivel base de la disparadora y las investigaciones de la mesa de Patty y Ada (T-083).
 - `workshop.ts`: Numeros de los engranajes y del Taller de Ada (T-073, regla 2): la moneda permanente de los artilugios, cuanto da cada brote y lo que cuesta y da cada paso de las mejoras de la ballesta.
 
 ## src/game/core/
@@ -168,6 +169,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
 - `combat.ts`: Combate como simulacion pura por pasos (ADR-0008).
 - `combatEvents.ts`: Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo anime y suene (`cues.ts`).
+- `cover.ts`: El escudo del Brick y la columna (T-079; BK-03 a BK-06 cerradas por Carmine el 16 dic 2026 con la recomendacion).
 - `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
 - `finds.ts`: Lo que se encuentra fuera al ganar un brote (T-076): supervivientes y, con los exploradores del Refugio, mas semillas.
 - `gadgets.ts`: Los artilugios (T-064, ADR-0030): lo que Ada fabrica sin un solo chip y se monta en una casilla, como se siembra una planta.
@@ -180,6 +182,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `plants.ts`: Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`, `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus canones.
 - `powers.ts`: Poderes (T-021, ADR-0020): habilidades de un uso que se lanzan desde el panel izquierdo.
 - `refuge.ts`: El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que trabajan.
+- `research.ts`: Investigaciones (T-083): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero, pagado una vez con semillas y para siempre.
 - `rounds.ts`: Rondas con guion (T-007).
 - `route.ts`: Ruta de brotes e Invernadero (T-019, ADR-0016): que brotes ve el jugador fuera de la partida y cual le toca.
 - `runners.ts`: Los recaderos del Refugio (T-077): en la preparacion de una ronda, quiza vuelven con monedas y Patty o Ada asoman a decirlo.
@@ -226,6 +229,10 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `bossView.ts`: Lo comun de los jefes (T-026): la vista de cada enemigo y la de su jefe si lo es (`createEnemyView`), el jefe que se prepara de cada brote (`createBossOmen`, `BossOmen`) y lo que grita cada uno al mandar a su escolta (`bossShouts`).
 - `brainArt.ts`: Arte de Brain, el Cerebro (T-039), jefe del brote 3, sin Phaser: lo registra `textures.ts` y lo colocan `brainView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
 - `brainView.ts`: Brain, el Cerebro (T-039), jefe del brote 3.
+- `brickArt.ts`: Arte del Brick (T-079), la tropa con escudo del brote 7, sin Phaser.
+- `brickShieldArt.ts`: Los escudos del Brick (T-079, BK-02), uno por propuesta, sin Phaser.
+- `brickTextures.ts`: Texturas del Brick (T-079): las piezas del bicho (`brickArt.ts`), su escudo con cada abolladura (`brickShieldArt.ts`) y la chispa y el "½" del rebote.
+- `brickView.ts`: Vista del Brick (T-079): `BrickView`, que cumple `EnemyView`, pinta al bicho detras de su escudo.
 - `bugArt.ts`: Arte de las tropas del brote 3, el de Brain (T-038), sin Phaser.
 - `bugKinds.ts`: Las tropas del brote 3 que son bichos y no gusanos (`BUG_KINDS`, T-038), las propuestas con que se pintan (`GAME_BUGS`) y sus piezas con el color de la tropa (`bugPieces`), las que tine la variante de color (T-041).
 - `bugView.ts`: Vista de las tropas del brote 3 (T-038): `BugView`, que cumple `EnemyView`, pinta al Lurker (oculto como silueta morada que tiembla y se descubre en verde, LK-02) y al Skipper (salta: se agacha, vuela en curva y se aplasta).
@@ -240,10 +247,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `effects.ts`: Efectos de respuesta compartidos por la escena y las vistas de plantas, gusanos y balas: rafagas de particulas, anillos, destellos y textos flotantes.
 - `elkClonerArt.ts`: Arte de Elk Cloner, el Poeta (T-026), sin Phaser: cabeza de disquete con sus caras (`paintElkHead`, `ElkMood`), cuentas, gorguera, pies, cornamenta con pluma, tinta del poema (`POEM_INK`), pergamino y pluma.
 - `elkClonerView.ts`: Elk Cloner, el Poeta (T-026), jefe del brote 2.
+- `enemyView.ts`: Lo que la escena le pide a la vista de cualquier enemigo (`EnemyView`): la cumplen el gusano (`WormView`, que envuelve `CreeperView`), los bichos (`BugView`), el Brick (`BrickView`) y cada jefe.
 - `entityInfo.ts`: Ficha de informacion (T-010): nombre, nivel, vida, datos y como funciona una disparadora, una mina o un enemigo, con los numeros de las reglas de core.
 - `fusionDragView.ts`: Aspecto del arrastre para fusionar (T-006) o para infundir con una mina (T-009) o un muro (T-024) sembrados.
 - `gardenArt.ts`: Jardincito de los niveles con premio (T-027), sin Phaser y con test: tramo segun el nivel (`gardenTier`), donde va cada trozo (`gardenSpots`) y su pintor (`paintGardenPiece`).
-- `greenhouseArt.ts`: El plano del Invernadero (T-074, IV-03): donde esta cada sitio (el Laboratorio de Patty, el Taller de Ada y el Refugio) y los pintores de Canvas 2D, sin Phaser, de sus muebles.
+- `greenhouseArt.ts`: El plano del Invernadero (T-074, IV-03): donde esta cada sitio (el Laboratorio de Patty, el Taller de Ada, el Refugio y la mesa de investigacion, T-083) y los pintores de Canvas 2D, sin Phaser, de sus muebles.
 - `greenhousePlan.ts`: El plano del Invernadero en la escena (T-074, IV-03): monta sobre el refugio de noche los muebles de cada sitio, los bustos de Patty y Ada, sus tarros, la lata del vivero y la ballesta, y hace el viaje de la camara al ir a un sitio.
 - `grenadeView.ts`: Granada del poder en pantalla (T-021, `GrenadeView`, `GRENADE_LOOK`): sale de detras de las plantas y vuela en curva girando, cae y bota, enciende la mecha con cuenta atras, parpadeo y alcance en el suelo, y explota con granos y llamas.
 - `iceWallView.ts`: Bloque del muro de hielo en pantalla (T-021, `IceBlockView`, `ICE_LOOK`): brota del suelo, respira y destella, lo muerden, se gasta, gotea y se derrite en un charquito o se rompe en esquirlas.
@@ -384,6 +392,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `info.css`: Ficha de informacion (T-010, T-059): la foto a la izquierda y los datos a la derecha, con el tono de cada planta o enemigo.
 - `overlays.css`: Capas de la partida (T-059): pantalla de carga, panel de nivel de la planta, menu de pausa, semillas ganadas y aviso de lo desbloqueado.
 - `refuge.css`: El Refugio (T-075): la lona, las camas, los oficios con sus puestos, el cesto, "¡Refugio abierto!" y lo que guardo el semillero.
+- `research.css`: La mesa de investigacion de Patty y Ada (T-083): un plano azul de Ada con las hojas del cuaderno de Patty clavadas encima, y la ficha de lo que aun no se puede ensenar tapada con una tela oscura.
 - `route.css`: Ruta de brotes (T-019, T-058, T-059): el mapa con el camino, sus lugares y la ficha del elegido.
 - `story.css`: Historia (T-031, T-043, T-049, T-059): personajes, vinetas, cinematicas, el nombre del jugador y los comentarios.
 - `title.css`: Menu de inicio (T-011, T-059): titulo, portada, panel del menu, opciones, creditos y jugadores (T-034).
@@ -414,6 +423,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `PauseMenu.tsx`: Menu de pausa (ADR-0007): el juego queda congelado detras y desde aqui se llega a los ajustes o se sale al menu de inicio (T-011), con la partida guardada.
 - `Players.tsx`: Jugadores del aparato (T-034, ADR-0018): quien juega y la pantalla de jugadores con su avatar y la confirmacion de borrar (`PlayerChip`, `PlayersPanel`, `PlayerAvatar`, `RemovePlayer`, `PlayerNameSetting`).
 - `PowerPanel.tsx`: Panel izquierdo de los poderes (T-021): un boton por poder, con su dibujo y sus cargas.
+- `ResearchTable.tsx`: La mesa de investigacion de Patty y Ada (T-083, `ResearchTable`): lo que investigan, cada cosa en una hoja del cuaderno de Patty clavada sobre un plano de Ada, con lo que da, "Investigar" y su precio en semillas.
 - `RotateNotice.tsx`: Aviso de girar la pantalla (ADR-0011).
 - `RoundHud.tsx`: Ronda en curso (T-007): "Ronda N de 10" con una semillita por ronda (las superadas, verdes; la actual late; la del jefe, una pantallita).
 - `RouteMap.tsx`: Mapa de la ruta de brotes del Invernadero (T-019, `RouteMap`): los lugares vencidos, abiertos y por llegar con el jefe de cada brote, el detalle del elegido con sus botones de jugar y reanudar, y la torre de la IA al final.
@@ -458,7 +468,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `PlanSpots.tsx`: Los sitios del plano del Invernadero que se tocan (T-074, IV-03): un boton por sitio, del tamano de su caja en el mundo y en el mismo encuadre que la camara de la escena, con su rotulo colgado encima.
 - `SiteVisit.tsx`: Lo que sale al ir a un sitio del Invernadero (T-074, IV-03): la barra de arriba, el panel del sitio y quien lo lleva.
 - `greenhouseSeen.ts`: Lo visto del Invernadero nuevo (T-074): el aviso de que el Invernadero ha crecido, que sale una vez por jugador al entrar con Melissa vencida, y los sitios nuevos en los que ya entro, que dejan de decir "¡Nuevo!".
-- `hosts.ts`: Quien lleva cada sitio del Invernadero (T-074, IV-03) y lo que dice al ir: Patty en el Laboratorio, Ada en el Taller y Boxer con los supervivientes.
+- `hosts.ts`: Quien lleva cada sitio del Invernadero (T-074, IV-03) y lo que dice al ir: Patty en el Laboratorio, Ada en el Taller, Boxer con los supervivientes y las dos en la mesa de investigacion (T-083), por turno.
 
 ## src/ui/logo/
 

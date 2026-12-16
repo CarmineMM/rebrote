@@ -53,6 +53,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Minstrel, verso (T-025) | Minstrel, verse |
   | Elk Cloner, el Poeta; poema entero (T-026) | Elk Cloner, the Poet; whole poem |
   | Lurker, Skipper (T-038); oculto, descubierto | Lurker, Skipper; hidden, spotted |
+  | Brick (T-079); a cubierto, la columna; el escudo, la plancha | Brick; in cover, the column; the shield, the plate |
   | Brain, el Cerebro (T-039); formateado | Brain, the Mastermind; formatted |
   | Reclutado por Morris (T-041: una tropa que vuelve en otro brote) | Recruited by Morris |
   | Reclutado por Michelangelo (T-053; desde T-056 su nombre sale de `info.enemy.names`, como el de los demás jefes) | Recruited by Michelangelo |
@@ -71,6 +72,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Beta; compartir, comentarios; apoyar el proyecto (T-044) | Beta; share, feedback; support the project |
   | Artilugio (T-062: lo que fabrica Ada, sin chips; "gadget" ya es invento) | Contraption |
   | Engranajes; Taller de Ada; mejorar, mejora, paso, "Al máximo" (T-073) | Gears; Ada's Workshop; upgrade, upgrade, step, "Maxed out" |
+  | Investigaciones (el rótulo de la mesa); investigar, investigado (T-083: nunca "comprar") | Research; research, researched |
   | Cuerda y virote (las mejoras de la ballesta, T-073) | String and bolt |
   | Refugio; supervivientes; sitio; oficio, puesto; descansar, "de camino" (T-075) | Refuge; survivors; room; job, spot; resting, "on the way" |
   | Semillero, cesto, recoger; exploradores, banco del taller, recaderos (los oficios, T-075) | Seedbed, basket, collect; scouts, workbench, runners |
@@ -81,7 +83,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 - Brain (T-039) habla como un contestador automático y se burla de que no lo ven: el Brain real dejó su teléfono en el código y enseñaba una copia limpia del disco a quien lo miraba. Su frase de entrada es "¿Me buscabas? Deja tu mensaje." (BR-09). Al caer, "¡Formateado!": un disquete se formatea para quitarle el virus.
 - Morris (T-042) pide perdón todo el rato mientras lo inunda todo: el Morris real lo escribió un estudiante que solo quería medir la red, y un fallo lo hacía copiarse sin parar. Su frase de entrada es "¡Perdón, perdón! ¡No paran de salir!" (MR-09). Habla en un bocadillo de consola, en minúsculas y sin gritar. Al caer, "¡Parcheado!": en 1988 se paró con parches. La sobrecarga es "Sobrecarga" y, en inglés, "Overload".
 - **Nombres que se conocen en inglés (22 nov 2026, Carmine):** si el nombre de un enemigo, un personaje o una pieza es más conocido en todo el mundo en inglés, se queda en inglés también en español, como un nombre propio y con mayúscula: Creeper, Copycat, Minstrel. Lo que lo describe sí se traduce ("Copycat acorazado" / "Armored Copycat"), y en plural no cambia ("los Copycat"). Si hay duda, se pregunta a Carmine.
-- No se traducen: "Rebrote", Creeper, Elk Cloner (T-026), Copycat y Minstrel (T-025), Lurker y Skipper (T-038), Brain (T-039), Morris (T-042), Boxer, Patty, Ada (T-062), los nombres de tecnologías, el nombre de cada idioma en el selector y el apodo que pone Boxer, "Rookie" (T-033, NJ-03), que vive en `src/game/playerName.ts` porque se guarda en el perfil como un nombre más.
+- No se traducen: "Rebrote", Creeper, Elk Cloner (T-026), Copycat y Minstrel (T-025), Lurker y Skipper (T-038), Brick (T-079), Brain (T-039), Morris (T-042), Boxer, Patty, Ada (T-062), los nombres de tecnologías, el nombre de cada idioma en el selector y el apodo que pone Boxer, "Rookie" (T-033, NJ-03), que vive en `src/game/playerName.ts` porque se guarda en el perfil como un nombre más.
 - El nombre del jugador (T-033) es un dato: nunca se traduce y siempre va como argumento dentro de la frase (`story.lines`, `greenhouse.hello`, `name.saved`).
 - La IA de la historia es "ella" en español y "she" en inglés (T-031).
 - **El giro (T-043).** En el brote 4 Boxer anima y propone salir; Patty duda, pero poco, sin drama, y se va convenciendo. Su última frase es "Nos espera un largo viaje." / "We have a long journey ahead."

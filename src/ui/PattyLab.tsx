@@ -7,7 +7,8 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { shopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
 import { BASE_LEVEL, POWER_LEVELS, POWERS } from '../game/config/balance';
-import { baseLevelBlocker, nextBaseStep } from '../game/core/baseLevel';
+import { baseLevelBlocker, baseLevelReach, nextBaseStep } from '../game/core/baseLevel';
+import { isResearchTableOpen } from '../game/core/research';
 import { isMilestoneLevel, levelBonus, levelStepBonus } from '../game/core/plants';
 import { POWER_IDS, grenadeAt, iceWallAt, isPowerMilestone, relocateAt, type PowerId } from '../game/core/powers';
 import { buyBlocker, nextPowerPrice, nextUpgrade, ownedLevel, upgradeBlocker } from '../game/core/shop';
@@ -241,12 +242,19 @@ function PowerOffer({ id, index, progress, cheer, onAct }: PowerOfferProps) {
   );
 }
 
-/** El vivero: la disparadora en su lata y su nivel base (T-023). */
+/**
+ * El vivero: la disparadora en su lata y su nivel base (T-023). Llega al 5 y, con la investigacion `level10` (T-083), al 10:
+ * las hojitas son las de hasta donde llega. En el 5 sin investigar, "Maximo" o, con la mesa ya en el Invernadero, "Maximo por
+ * ahora" y donde se sigue.
+ */
 function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: NurseryArt | null; cheer: Cheer | null; onAct: () => void }) {
   const t = useText();
   const level = progress.baseLevel;
-  const next = nextBaseStep(progress);
-  const blocker = baseLevelBlocker(progress);
+  const reach = baseLevelReach(progress.research);
+  const research = baseLevelBlocker(progress) === 'research';
+  const next = research ? null : nextBaseStep(progress);
+  const blocker = research ? 'max-level' : baseLevelBlocker(progress);
+  const tableOpen = research && isResearchTableOpen(progress.defeated);
   const step = next ? levelStepBonus(next.level) : null;
   const now = levelBonus(level);
   const photo = art?.[level];
@@ -264,9 +272,9 @@ function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: 
       <div className="plab-label">
         <div className="plab-plant-head">
           <h4 className="plab-name">{name}</h4>
-          <LevelLeaves level={level} label={t.plantShop.level(level, BASE_LEVEL.max)} max={BASE_LEVEL.max} bonus={isMilestoneLevel} />
+          <LevelLeaves level={level} label={t.plantShop.level(level, reach)} max={reach} bonus={isMilestoneLevel} />
         </div>
-        <p className="plab-plant-level">{t.plantShop.level(level, BASE_LEVEL.max)}</p>
+        <p className="plab-plant-level">{t.plantShop.level(level, reach)}</p>
         <p className="plab-about">{t.plantShop.about}</p>
         <p className="plab-stats">
           {t.plantShop.now(level)}
@@ -278,7 +286,15 @@ function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: 
             {isMilestoneLevel(next.level) && <span className="shop-bonus"> {t.plantShop.milestone}</span>}
           </p>
         )}
-        <BuyButton name={name} action={t.shop.upgrade} price={next?.cost ?? null} blocker={blocker} maxedText={t.plantShop.maxed} onClick={onAct} />
+        {tableOpen && <p className="plab-next">{t.plantShop.needsResearch(BASE_LEVEL.open)}</p>}
+        <BuyButton
+          name={name}
+          action={t.shop.upgrade}
+          price={next?.cost ?? null}
+          blocker={blocker}
+          maxedText={tableOpen ? t.plantShop.maxedForNow : t.plantShop.maxed}
+          onClick={onAct}
+        />
       </div>
       <CheerText cheer={cheer} />
     </div>

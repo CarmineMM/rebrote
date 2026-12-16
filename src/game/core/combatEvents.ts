@@ -11,7 +11,11 @@ import type { MineElement } from './plants';
 export type CombatEvent =
   /** Una planta de N canones dispara N balas a la vez, un evento por bala. `cannon` es el canon (0 es el de arriba). */
   | { readonly type: 'shot'; readonly cell: Cell; readonly bullet: Bullet; readonly cannon: number }
-  | { readonly type: 'hit'; readonly bulletId: number; readonly enemyId: number; readonly at: BoardPoint }
+  /**
+   * Una semilla da a un enemigo: `damage`, lo que le quito; `shielded`, si dio en el escudo del Brick (T-079), que para la mitad
+   * del golpe: la vista la hace rebotar.
+   */
+  | { readonly type: 'hit'; readonly bulletId: number; readonly enemyId: number; readonly damage: number; readonly shielded: boolean; readonly at: BoardPoint }
   | { readonly type: 'bulletGone'; readonly bulletId: number }
   /** La ballesta (T-064) dispara un virote; ya en `MatchState.bolts`. */
   | { readonly type: 'boltShot'; readonly cell: Cell; readonly bolt: Bolt }

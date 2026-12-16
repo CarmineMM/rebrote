@@ -31,6 +31,8 @@
 .info-card.tone-lurkerSpitter { --tone: #3fd2c4; --tone-light: #dcfffa; --tone-bg: #10433f; --tone-bg-dark: #082624; --tone-glow: rgba(63, 210, 196, 0.32); }
 .info-card.tone-lurkerArmored { --tone: #9fb0c8; --tone-light: #e6edf6; --tone-bg: #2f3a4c; --tone-bg-dark: #171d28; --tone-glow: rgba(159, 176, 200, 0.3); }
 .info-card.tone-skipper { --tone: #ff8cc8; --tone-light: #ffe6f3; --tone-bg: #5c2244; --tone-bg-dark: #351126; --tone-glow: rgba(255, 140, 200, 0.32); }
+/* El Brick (T-079): el hierro de su plancha, gris azulado (B7-02). */
+.info-card.tone-brick { --tone: #a9bcd8; --tone-light: #eef3fa; --tone-bg: #2e3a52; --tone-bg-dark: #19202e; --tone-glow: rgba(169, 188, 216, 0.32); }
 /* Brain (T-039): el rosa de su cerebro sobre el morado de la corrupcion. */
 .info-card.tone-brain { --tone: #ff97c4; --tone-light: #ffe0ec; --tone-bg: #3a1838; --tone-bg-dark: #1e0b1e; --tone-glow: rgba(255, 151, 196, 0.34); }
 .info-card.tone-michelangelo { --tone: #d8ff7a; --tone-light: #fbfaf6; --tone-bg: #3e3c44; --tone-bg-dark: #242228; --tone-glow: rgba(216, 255, 122, 0.3); }

@@ -1,13 +1,23 @@
 /**
- * Quien lleva cada sitio del Invernadero (T-074, IV-03) y lo que dice al ir: Patty en el Laboratorio, Ada en el Taller y
- * Boxer con los supervivientes. La primera frase sale al llegar; las demas, por turno, al tocarlo. En el Laboratorio, tras
- * sus frases de ayuda, Patty dice lo que decia en el Invernadero de antes (`greenhouse.patty`, T-032).
+ * Quien lleva cada sitio del Invernadero (T-074, IV-03) y lo que dice al ir: Patty en el Laboratorio, Ada en el Taller,
+ * Boxer con los supervivientes y las dos en la mesa de investigacion (T-083), por turno. La primera frase sale al llegar;
+ * las demas, por turno, al tocarlo. En el Laboratorio, tras sus frases de ayuda, Patty dice lo que decia en el Invernadero
+ * de antes (`greenhouse.patty`, T-032).
  */
 import type { CharacterId } from '../../game/view/characters/design';
 import type { GreenhouseSite } from '../../game/view/greenhouseArt';
 import type { Dictionary } from '../../i18n';
 
-export const HOST_OF: Readonly<Record<GreenhouseSite, CharacterId>> = { lab: 'patty', workshop: 'ada', refuge: 'boxer' };
+export const HOST_OF: Readonly<Record<GreenhouseSite, CharacterId>> = { lab: 'patty', workshop: 'ada', refuge: 'boxer', research: 'patty' };
+
+/** Quien acompana a quien lleva el sitio y habla por turno con el: en la mesa de investigacion, Ada con Patty (T-083). */
+export const PARTNER_OF: Readonly<Partial<Record<GreenhouseSite, CharacterId>>> = { research: 'ada' };
+
+/** Quien dice la frase `index` de `site`: con pareja, por turno, empezando por quien lleva el sitio. */
+export function speakerOf(site: GreenhouseSite, index: number): CharacterId {
+  const partner = PARTNER_OF[site];
+  return partner && index % 2 === 1 ? partner : HOST_OF[site];
+}
 
 /** Ritmo de la frase: la primera espera a que la camara llegue y el personaje asome; las siguientes, casi nada. */
 export const HOST_TALK = {
@@ -25,6 +35,7 @@ export function hostLines(t: Dictionary, site: GreenhouseSite, refugeOpen = fals
   const { hosts } = t.greenhouse;
   if (site === 'lab') return [...hosts.lab, ...t.greenhouse.patty];
   if (site === 'workshop') return hosts.workshop;
+  if (site === 'research') return hosts.research;
   return refugeOpen ? hosts.refuge : hosts.refugeSoon;
 }
 

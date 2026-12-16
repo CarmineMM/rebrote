@@ -415,7 +415,7 @@ export const HIDDEN_LOOK = { fill: 0x2b2034, alpha: 0.9, eyes: '#39ff88' } as co
 // ---------------------------------------------------------------------------
 // Utilidades
 
-function radial(ctx: Ctx, x: number, y: number, r: number, colors: readonly [string, string, string]): CanvasGradient {
+export function radial(ctx: Ctx, x: number, y: number, r: number, colors: readonly [string, string, string]): CanvasGradient {
   const g = ctx.createRadialGradient(x - r * 0.4, y - r * 0.45, r * 0.08, x, y, r);
   g.addColorStop(0, colors[0]);
   g.addColorStop(0.5, colors[1]);
@@ -423,13 +423,13 @@ function radial(ctx: Ctx, x: number, y: number, r: number, colors: readonly [str
   return g;
 }
 
-function stroke(ctx: Ctx, color: string, width: number): void {
+export function stroke(ctx: Ctx, color: string, width: number): void {
   ctx.strokeStyle = color;
   ctx.lineWidth = width;
   ctx.stroke();
 }
 
-function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number): void {
+export function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number): void {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
   ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -440,13 +440,13 @@ function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: numb
 }
 
 /** Pecas de pixel de virus (las luces de las tropas de todos los brotes). */
-function freckles(ctx: Ctx, color: string, spots: ReadonlyArray<readonly [number, number, number]>): void {
+export function freckles(ctx: Ctx, color: string, spots: ReadonlyArray<readonly [number, number, number]>): void {
   ctx.fillStyle = color;
   for (const [x, y, s] of spots) ctx.fillRect(x - s / 2, y - s / 2, s, s);
 }
 
 /** Ojo con brillo, la pupila mirando hacia donde va (la izquierda). Dolorido, apretado (>_<). */
-function eye(ctx: Ctx, x: number, y: number, rx: number, ry: number, outline: string, hurt: boolean, front: boolean, look = -0.38): void {
+export function eye(ctx: Ctx, x: number, y: number, rx: number, ry: number, outline: string, hurt: boolean, front: boolean, look = -0.38): void {
   if (hurt) {
     const dir = front ? 1 : -1;
     ctx.beginPath();
@@ -468,7 +468,7 @@ function eye(ctx: Ctx, x: number, y: number, rx: number, ry: number, outline: st
 }
 
 /** Ceja decidida sobre un ojo (atacando o a punto de saltar). */
-function brow(ctx: Ctx, x: number, y: number, rx: number, ry: number, outline: string): void {
+export function brow(ctx: Ctx, x: number, y: number, rx: number, ry: number, outline: string): void {
   ctx.beginPath();
   ctx.moveTo(x - rx, y - ry - 2);
   ctx.lineTo(x + rx * 0.6, y - ry + 4);
@@ -573,7 +573,7 @@ function armorFill(ctx: Ctx, x0: number, y0: number, x1: number, y1: number): vo
 }
 
 /** Pata articulada de cadera a pie pasando por la rodilla, con grosor `width` que adelgaza hacia el pie. */
-function jointedLeg(ctx: Ctx, points: readonly Point[], width: number, fill: string, outline: string): void {
+export function jointedLeg(ctx: Ctx, points: readonly Point[], width: number, fill: string, outline: string): void {
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   const path = () => {

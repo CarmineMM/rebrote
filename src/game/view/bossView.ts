@@ -15,6 +15,7 @@ import { MorrisOmen, MorrisView } from './morrisView';
 import { MelissaView } from './melissaView';
 import { MichelangeloView } from './michelangeloView';
 import { WormView, type EnemyView } from './wormView';
+import { BrickView } from './brickView';
 import type { TroopTint } from './troopTint';
 import { text } from '../../i18n';
 
@@ -61,6 +62,8 @@ export function createEnemyView(scene: Phaser.Scene, fx: Effects, enemy: Enemy, 
   if (enemy.kind === 'michelangelo') return new MichelangeloView(scene, fx, enemy, emerge, emergeDelayMs);
   // Melissa (T-065): tras su escudo; aparece y vuela con los eventos de la ronda, y pelea a saltos con los del combate.
   if (enemy.kind === 'melissa') return new MelissaView(scene, fx, enemy, emerge, emergeDelayMs);
+  // El Brick (T-079): detras de su escudo. Es del brote 7 y no vuelve en otros: no lleva tinte de variante.
+  if (enemy.kind === 'brick') return new BrickView(scene, fx, enemy, emerge, emergeDelayMs);
   // `tint`: otro tinte que el de la variante de la tropa (T-041), solo para la galeria `/proposals/variantes.html`.
   if (isBugKind(enemy.kind)) return new BugView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
   return new WormView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
