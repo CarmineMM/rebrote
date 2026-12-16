@@ -326,6 +326,10 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false): Enti
     rows.push({ label: t.stats.molten, value: t.stats.moltenValue, note: t.stats.moltenNote });
     rows.push({ label: t.stats.path, value: t.stats.pathValue(CHERNOBYL.turnEvery[enraged ? 'enraged' : 'calm']), note: t.stats.pathNote });
     rows.push({ label: t.stats.guard, value: t.stats.guardValue(guard.size, guard.level), note: t.stats.guardNote(formatSeconds(guard.forgeMs[enraged ? 'enraged' : 'calm'])) });
+    // T-085: escupe metal enfurecido (CH-11) y anda mas deprisa al rojo vivo (CH-10).
+    const { spit, rush } = CHERNOBYL;
+    rows.push({ label: t.stats.metal, value: t.stats.metalValue(formatSeconds(spit.everyMs)), note: t.stats.metalNote(spit.ahead.join('–'), formatSeconds(spit.warnMs)) });
+    rows.push({ label: t.stats.rush, value: t.stats.rushValue(formatPercent(rush.pace - 1)), note: t.stats.rushNote(formatPercent(rush.below)) });
   }
   if (enemy.kind === 'brick') {
     rows.push({ label: t.stats.brickShield, value: t.stats.brickShieldValue(formatPercent(BRICK.seedShare)), note: t.stats.brickShieldNote });

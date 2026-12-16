@@ -719,7 +719,7 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
       if (event.type === 'enemyEscaped' && event.kind === boss) bossEscaped = true;
       if (event.type === 'flightLanded' && event.crushed) crushed++;
       if (event.type === 'meltStarted') melted++;
-      if (event.type === 'cellMolten' && event.lost) lostInSlag++;
+      if ((event.type === 'cellMolten' || event.type === 'spitLanded') && event.lost) lostInSlag++;
     }
     // La vida del jefe en su pelea: la de la estatua dormida es la de su escudo, y no cuenta.
     const bossNow = boss && state.enemies.find((enemy) => enemy.kind === boss && !isAsleep(enemy));

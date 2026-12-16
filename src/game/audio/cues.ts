@@ -68,6 +68,9 @@ const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grena
  *   queda fundida (lo que se perdia en ella suena aparte, con su `plantDestroyed`), desde su columna; el yunque al forjar un
  *   Brick de su guardia, el rugido del horno al enfurecerse y su derrota, desde donde esta. Sus pisadas y el crepitar
  *   mientras funde, aparte (`chernobylSteps`, `meltCrackles`).
+ * - Chernobyl mas duro (T-085): enfurecido escupe metal fundido con un blorp y un siseo, desde donde esta; la casilla en la
+ *   que cae cruje como la que funde al entrar (y lo que se perdia suena aparte, con su `plantDestroyed`). Al ponerse al rojo
+ *   vivo vuelve a rugir su horno, salvo que ya ruja porque se enfurece en el mismo paso o que caiga.
  */
 export function combatCues(events: readonly CombatEvent[], before: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
@@ -227,6 +230,19 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
       case 'smelterEnraged':
         cues.push(at('chernobylRage', enemies.get(event.enemyId)?.x ?? BOARD.columns / 2));
         break;
+      // Chernobyl mas duro (T-085): la gota que escupe, desde el; la casilla que funde al caer, desde su columna.
+      case 'spitThrown':
+        cues.push(at('chernobylSpit', enemies.get(event.enemyId)?.x ?? event.cell.col + 0.5));
+        break;
+      case 'spitLanded':
+        cues.push(at('chernobylSlag', event.cell.col + 0.5));
+        break;
+      // Al rojo vivo, su horno otra vez; no si ya ruge porque se enfurece en el mismo paso, ni si cae (suena su derrota).
+      case 'smelterRushing': {
+        const roaring = events.some((other) => other.type === 'smelterEnraged');
+        if (!bossDown && !roaring) cues.push(at('chernobylRage', enemies.get(event.enemyId)?.x ?? BOARD.columns / 2));
+        break;
+      }
       // La mina armada suena con su cuenta atras (`mineTicks`); lo que se apaga o sale del tablero, no suena.
       case 'mineArmed':
       case 'bulletGone':

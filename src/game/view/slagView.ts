@@ -4,7 +4,9 @@
  * una partida cargada en mitad de la pelea se ve igual. Va en el suelo, por debajo de plantas y enemigos.
  *
  * Sobre la casilla al rojo flota un aviso, una gota con la punta hacia abajo, unida a su centro por un haz, por encima de todo:
- * la plancha del Brick de delante tapa la casilla justo cuando importa, y lo que se esta fundiendo tambien.
+ * la plancha del Brick de delante tapa la casilla justo cuando importa, y lo que se esta fundiendo tambien. Cada casilla al
+ * rojo es un `HotMark`: la de su camino y, desde T-085, la del metal que escupio (CH-11), que brilla siempre a tope hasta que
+ * funde (el charco que burbujea encima va en `moltenSpitView.ts`).
  *
  * La escoria recien hecha sale al rojo y se enfria en unos segundos; despues le laten las grietas (solo con los brillos del
  * nivel grafico: en Bajo se ve la costra con sus grietas pintadas, que ya se distingue del suelo). La casilla al rojo late
@@ -28,9 +30,9 @@ export const SLAG_LOOK = {
   /**
    * El aviso que flota encima: su ancho y su altura sobre el suelo, en casillas (justo por encima de la plancha de un Brick), lo
    * que sube y baja y su latido; en calma, mas tenue. Su haz baja hasta el centro de la casilla, con `beamAlpha` de su brillo;
-   * sin sumarse a lo de debajo, que sobre el cesped claro no se veria.
+   * sin sumarse a lo de debajo, que sobre el cesped claro no se veria. Al salir en otra casilla, crece con un rebote (`popMs`).
    */
-  marker: { width: 0.28, lift: 1, bob: 0.04, bobMs: 900, calmAlpha: 0.7, strongScale: 1.15, beamWidth: 0.12, beamAlpha: 0.8 },
+  marker: { width: 0.28, lift: 1, bob: 0.04, bobMs: 900, calmAlpha: 0.7, strongScale: 1.15, beamWidth: 0.12, beamAlpha: 0.8, popMs: 280 },
 } as const;
 
 interface Patch {
@@ -43,8 +45,10 @@ interface Patch {
 
 const keyOf = (cell: Cell): string => `${cell.lane}:${cell.col}`;
 
+const sameCell = (a: Cell | null, b: Cell | null): boolean => a !== null && b !== null && a.lane === b.lane && a.col === b.col;
+
 /** Centro de la casilla en pantalla y lo que mide ahi de ancho y de alto, con la perspectiva. */
-function cellBox(cell: Cell): { x: number; y: number; width: number; height: number } {
+export function cellBox(cell: Cell): { x: number; y: number; width: number; height: number } {
   const x = cell.col + 0.5;
   const center = perspective.toScreen({ x, y: cell.lane + 0.5 });
   const back = perspective.toScreen({ x, y: cell.lane });
@@ -52,13 +56,15 @@ function cellBox(cell: Cell): { x: number; y: number; width: number; height: num
   return { x: center.x, y: center.y, width: perspective.cellWidthAt({ x, y: cell.lane + 0.5 }), height: Math.abs(front.y - back.y) };
 }
 
-export class SlagField {
-  private readonly patches = new Map<string, Patch>();
+/** Una casilla al rojo (CH-04, CH-11): el resplandor en el suelo y el aviso que flota encima, con su haz. */
+class HotMark {
   private readonly hot: Phaser.GameObjects.Image;
   private readonly marker: Phaser.GameObjects.Image;
   private readonly beam: Phaser.GameObjects.Image;
-  private hotCell: Cell | null = null;
+  private cell: Cell | null = null;
   private nextSpark = 0;
+  /** Lo que ha salido al cambiar de casilla: 0 recien puesta, 1 del todo. */
+  private readonly pop = { v: 1 };
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -78,10 +84,67 @@ export class SlagField {
       .setVisible(false);
   }
 
+  /** En cada fotograma: la casilla que brilla (o ninguna), `strong` si avisa ya. Con `animate`, la nueva sale con un rebote. */
+  sync(cell: Cell | null, strong: boolean, now: number, animate: boolean): void {
+    if (!sameCell(cell, this.cell)) {
+      this.cell = cell;
+      this.hot.setVisible(cell !== null);
+      this.marker.setVisible(cell !== null);
+      this.beam.setVisible(cell !== null);
+      if (cell) {
+        const box = cellBox(cell);
+        this.hot.setPosition(box.x, box.y).setDisplaySize(box.width * SLAG_LOOK.fill, box.height * SLAG_LOOK.fill);
+        this.scene.tweens.killTweensOf(this.pop);
+        this.pop.v = animate ? 0 : 1;
+        if (animate) this.scene.tweens.add({ targets: this.pop, v: 1, duration: SLAG_LOOK.marker.popMs, ease: 'Back.Out' });
+      }
+    }
+    if (!cell) return;
+    const { hot, marker } = SLAG_LOOK;
+    const [min, max] = strong ? hot.strong : hot.calm;
+    const period = strong ? hot.strongMs : hot.calmMs;
+    const beat = 0.5 + 0.5 * Math.sin((now / period) * Math.PI * 2);
+    const pop = Math.max(0, this.pop.v);
+    this.hot.setAlpha((min + (max - min) * beat) * Math.min(1, pop));
+    const box = cellBox(cell);
+    const width = box.width * marker.width * (strong ? 1 + (marker.strongScale - 1) * beat : 1) * pop;
+    const bob = Math.sin((now / marker.bobMs) * Math.PI * 2) * marker.bob * box.width;
+    const alpha = strong ? 1 : marker.calmAlpha;
+    const tipY = box.y - box.width * marker.lift + bob;
+    this.marker
+      .setPosition(box.x, tipY)
+      .setDisplaySize(Math.max(1, width), Math.max(1, (width * SLAG_SIZE.marker.height) / SLAG_SIZE.marker.width))
+      .setAlpha(alpha);
+    this.beam
+      .setPosition(box.x, box.y)
+      .setDisplaySize(box.width * marker.beamWidth, Math.max(1, (box.y - tipY) * Math.min(1, pop)))
+      .setAlpha(alpha * marker.beamAlpha * (strong ? 0.7 + 0.3 * beat : 1));
+    if (strong && now >= this.nextSpark) {
+      this.nextSpark = now + hot.sparkEveryMs;
+      this.fx.embers(box.x, box.y, 2);
+    }
+  }
+}
+
+export class SlagField {
+  private readonly patches = new Map<string, Patch>();
+  /** La casilla siguiente de su camino (CH-04) y la del metal que escupio (CH-11). */
+  private readonly path: HotMark;
+  private readonly spit: HotMark;
+
+  constructor(
+    private readonly scene: Phaser.Scene,
+    private readonly fx: Effects,
+  ) {
+    this.path = new HotMark(scene, fx);
+    this.spit = new HotMark(scene, fx);
+  }
+
   /**
-   * En cada fotograma: la escoria de `slag` (las nuevas, al rojo si `animate`) y la casilla que brilla, `strong` si llega ya.
+   * En cada fotograma: la escoria de `slag` (las nuevas, al rojo si `animate`), la casilla que brilla, `strong` si llega ya, y la
+   * del metal que escupio (`spit`, T-085), siempre a tope. Si las dos son la misma, se ve una.
    */
-  sync(slag: readonly Cell[], glowing: Cell | null, strong: boolean, animate = true): void {
+  sync(slag: readonly Cell[], glowing: Cell | null, strong: boolean, spit: Cell | null = null, animate = true): void {
     // Una partida nueva (o reiniciada) empieza sin escoria: se quita la de antes.
     if (slag.length < this.patches.size) this.clear();
     for (const cell of slag) if (!this.patches.has(keyOf(cell))) this.add(cell, animate);
@@ -92,44 +155,8 @@ export class SlagField {
       if (!patch.glow) continue;
       patch.glow.setAlpha(Math.max(patch.heat.v, rest.min + (rest.max - rest.min) * beat));
     }
-    this.syncHot(glowing, strong, now);
-  }
-
-  private syncHot(cell: Cell | null, strong: boolean, now: number): void {
-    const same = cell && this.hotCell && cell.lane === this.hotCell.lane && cell.col === this.hotCell.col;
-    if (!same) {
-      this.hotCell = cell;
-      this.hot.setVisible(cell !== null);
-      this.marker.setVisible(cell !== null);
-      this.beam.setVisible(cell !== null);
-      if (cell) {
-        const box = cellBox(cell);
-        this.hot.setPosition(box.x, box.y).setDisplaySize(box.width * SLAG_LOOK.fill, box.height * SLAG_LOOK.fill);
-      }
-    }
-    if (!cell) return;
-    const { hot, marker } = SLAG_LOOK;
-    const [min, max] = strong ? hot.strong : hot.calm;
-    const period = strong ? hot.strongMs : hot.calmMs;
-    const beat = 0.5 + 0.5 * Math.sin((now / period) * Math.PI * 2);
-    this.hot.setAlpha(min + (max - min) * beat);
-    const box = cellBox(cell);
-    const width = box.width * marker.width * (strong ? 1 + (marker.strongScale - 1) * beat : 1);
-    const bob = Math.sin((now / marker.bobMs) * Math.PI * 2) * marker.bob * box.width;
-    const alpha = strong ? 1 : marker.calmAlpha;
-    const tipY = box.y - box.width * marker.lift + bob;
-    this.marker
-      .setPosition(box.x, tipY)
-      .setDisplaySize(width, (width * SLAG_SIZE.marker.height) / SLAG_SIZE.marker.width)
-      .setAlpha(alpha);
-    this.beam
-      .setPosition(box.x, box.y)
-      .setDisplaySize(box.width * marker.beamWidth, Math.max(1, box.y - tipY))
-      .setAlpha(alpha * marker.beamAlpha * (strong ? 0.7 + 0.3 * beat : 1));
-    if (strong && now >= this.nextSpark) {
-      this.nextSpark = now + hot.sparkEveryMs;
-      this.fx.embers(box.x, box.y, 2);
-    }
+    this.path.sync(sameCell(glowing, spit) ? null : glowing, strong, now, false);
+    this.spit.sync(spit, true, now, animate);
   }
 
   /** Una casilla recien fundida: la escoria sale al rojo con un golpe de chispas y humo, y se enfria. */

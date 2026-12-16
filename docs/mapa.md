@@ -275,6 +275,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `michelangeloArt.ts`: Arte de Michelangelo, el Paciente (T-056), jefe del brote 5, sin Phaser: lo registra `textures.ts` y lo colocan `michelangeloView.ts` (en el tablero) y la foto de la ficha (`portrait.ts`).
 - `michelangeloView.ts`: Michelangelo, el Paciente (T-056), jefe del brote 5: una estatua de marmol con forma de bicho (`michelangeloArt.ts`) que duerme en el tablero desde la ronda 1.
 - `mineView.ts`: Mina de fuego (T-004) y de hielo (T-005) en pantalla (`MineView`): se entierra, duerme, se arma con cuenta atras visible, la muerden, explota (o estalla en escarcha) o se apaga si la destruyen.
+- `moltenSpitView.ts`: El metal fundido que escupe Chernobyl enfurecido (T-085, CH-11), en pantalla: el pegote en vuelo y el charco que burbujea.
 - `morrisArt.ts`: Arte de Morris, el Imparable (T-042), jefe del brote 4, sin Phaser: lo registra `textures.ts` y lo colocan `morrisView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
 - `morrisView.ts`: Morris, el Imparable (T-042), jefe del brote 4.
 - `perspective.ts`: Camara inclinada del tablero (ADR-0005): `createPerspective` y sus `toScreen`, `toBoard` y `cellWidthAt`, que pasan entre el tablero (casillas) y la pantalla (`ScreenPoint`, `BoardQuad`).

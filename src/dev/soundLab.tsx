@@ -34,6 +34,7 @@ interface CatalogSound {
 
 /** Los grupos de la pagina, con lo ultimo arriba. Un efecto que no este en ninguno sale en "Otros" (`groups`). */
 const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
+  { title: 'Chernobyl más duro (T-085)', ids: ['chernobylSpit'] },
   {
     title: 'Chernobyl, el Fundidor (T-080)',
     ids: ['chernobylTalk', 'chernobylStep', 'chernobylMelt', 'chernobylCrackle', 'chernobylSlag', 'chernobylForge', 'chernobylRage', 'chernobylDefeated'],

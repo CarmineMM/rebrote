@@ -275,6 +275,8 @@
 .boss-bar.is-chernobyl.is-melting { animation: boss-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both, boss-forge 0.7s ease-in-out infinite; }
 .boss-bar.is-chernobyl.is-melting .boss-phase { color: #ffb35c; animation: boss-chew 0.45s ease-in-out infinite alternate; }
 .boss-bar.is-chernobyl.is-enraged { --boss-edge: #ff4d1a; --boss-mid: #ff6a1a; --boss-dark: #8a1a0c; }
+/* Al rojo vivo (T-085, CH-10): mas claro y amarillo, como el metal cuando pasa del rojo al blanco. */
+.boss-bar.is-chernobyl.is-red-hot { --boss-edge: #ffd24a; --boss-mid: #ff9a1a; --boss-dark: #a3260c; }
 @keyframes boss-forge { 0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 8px rgba(255, 122, 26, 0.3); } 50% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 24px rgba(255, 122, 26, 0.9); } }
 /* Cara en miniatura: una cabeza de carbon con grietas al rojo y dos ojos de brasa, cejas fruncidas. */
 .boss-bar.is-chernobyl .boss-face {

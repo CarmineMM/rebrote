@@ -2,7 +2,8 @@
  * Arte de lo que deja Chernobyl en el suelo (T-080), sin Phaser: la escoria, la casilla al rojo, las gotas y el calor.
  * La escoria de una casilla fundida (`paintSlag`) y sus grietas al rojo para que laten (`paintSlagGlow`), la casilla que brilla
  * antes de que llegue (`paintHotCell`) con su aviso flotante y el haz que lo une a ella (`paintHotMarker`, `paintHotBeam`), las gotas del chorro con el que funde (`paintMoltenDrop`) y el calor que le sale del
- * cuerpo (`paintHeat`). Los registra `chernobylTextures.ts`.
+ * cuerpo (`paintHeat`). Desde T-085, el pegote que escupe (`paintMoltenGlob`) y el charco que burbujea donde cae
+ * (`paintMoltenPuddle`, `paintMoltenBubble`). Los registra `chernobylTextures.ts`.
  *
  * La escoria es una costra negra con grietas naranjas, con la misma forma en cada partida (`seededRandom`): se distingue del
  * suelo de afuera y de una casilla vacia tambien en el nivel Bajo, sin brillos, y a 568 x 320. Vista desde arriba: la vista
@@ -20,6 +21,9 @@ export const SLAG_SIZE = {
   marker: { width: 72, height: 96 },
   /** El haz que baja del aviso hasta el centro de la casilla, para que se vea a cual senala. */
   beam: { width: 24, height: 128 },
+  /** El pegote de metal que escupe (T-085, CH-11) y las burbujas del charco que deja, que va en el lienzo de `cell`. */
+  glob: 64,
+  bubble: 24,
 } as const;
 
 /** Colores de la escoria: costra, grietas y su nucleo. */
@@ -224,4 +228,96 @@ export function paintHeat(ctx: Ctx): void {
   g.addColorStop(1, 'rgba(255, 80, 20, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, SLAG_SIZE.heat, SLAG_SIZE.heat);
+}
+
+/** Colores del metal recien escupido (T-085): borde de costra, y de dentro afuera, blanco, amarillo, naranja y rojo. */
+const MOLTEN = { rim: '#2b1d18', stops: ['#fff6cc', '#ffd15a', '#ff8a24', '#c8360c'] as const } as const;
+
+/**
+ * El pegote de metal fundido que escupe Chernobyl (T-085, CH-11): una bola con dos grumos, al rojo por dentro y con el borde
+ * oscuro, para que se lea sobre el cesped sin brillos. La vista lo hace girar en vuelo.
+ */
+export function paintMoltenGlob(ctx: Ctx): void {
+  const size = SLAG_SIZE.glob;
+  const c = size / 2;
+  const shape = (): void => {
+    ctx.beginPath();
+    ctx.arc(c, c + 2, 20, 0, Math.PI * 2);
+    ctx.moveTo(c + 24, c - 8);
+    ctx.arc(c + 15, c - 8, 9, 0, Math.PI * 2);
+    ctx.moveTo(c - 10, c - 14);
+    ctx.arc(c - 17, c - 14, 7, 0, Math.PI * 2);
+  };
+  shape();
+  ctx.lineWidth = 7;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = MOLTEN.rim;
+  ctx.stroke();
+  const g = ctx.createRadialGradient(c - 6, c - 8, 2, c, c, 26);
+  MOLTEN.stops.forEach((color, i) => g.addColorStop(i / (MOLTEN.stops.length - 1), color));
+  shape();
+  ctx.fillStyle = g;
+  ctx.fill();
+  ellipse(ctx, c - 8, c - 6, 6, 4, 'rgba(255, 255, 255, 0.85)', -0.6);
+  circle(ctx, c + 8, c + 10, 2.2, '#fff6cc');
+}
+
+/**
+ * El charco de metal que deja el pegote al caer (T-085, CH-11), en el lienzo de una casilla y visto desde arriba: metal al
+ * rojo con el borde de costra, islotes de escoria y burbujas pintadas. La vista lo hace crecer mientras falta para que funda
+ * y le saca burbujas que revientan (`paintMoltenBubble`).
+ */
+export function paintMoltenPuddle(ctx: Ctx): void {
+  const { width, height } = SLAG_SIZE.cell;
+  const cx = width / 2;
+  const cy = height / 2;
+  const rand = seededRandom(85);
+  blob(ctx, cx, cy, 70, rand);
+  ctx.fillStyle = 'rgba(30, 10, 4, 0.5)';
+  ctx.fill();
+  blob(ctx, cx, cy, 62, rand);
+  const g = ctx.createRadialGradient(cx - 10, cy - 12, 4, cx, cy, 64);
+  MOLTEN.stops.forEach((color, i) => g.addColorStop(i / (MOLTEN.stops.length - 1), color));
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.strokeStyle = MOLTEN.rim;
+  ctx.lineWidth = 6;
+  ctx.stroke();
+  // Islotes de costra que flotan cerca del borde.
+  for (let i = 0; i < 5; i++) {
+    const a = rand() * Math.PI * 2;
+    const r = 38 + rand() * 14;
+    ellipse(ctx, cx + Math.cos(a) * r, cy + Math.sin(a) * r, 7 + rand() * 5, 5 + rand() * 3, 'rgba(58, 30, 20, 0.75)', a);
+  }
+  // Burbujas pintadas: un aro mas oscuro con un brillo.
+  for (let i = 0; i < 6; i++) {
+    const a = rand() * Math.PI * 2;
+    const r = rand() * 36;
+    const x = cx + Math.cos(a) * r;
+    const y = cy + Math.sin(a) * r;
+    const size = 4 + rand() * 5;
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(200, 54, 12, 0.7)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    circle(ctx, x - size * 0.35, y - size * 0.35, size * 0.3, 'rgba(255, 255, 255, 0.7)');
+  }
+  ellipse(ctx, cx - 22, cy - 24, 14, 6, 'rgba(255, 255, 255, 0.45)', -0.5);
+}
+
+/** Una burbuja del charco que crece y revienta (T-085): naranja con el borde rojo oscuro y un brillo. */
+export function paintMoltenBubble(ctx: Ctx): void {
+  const c = SLAG_SIZE.bubble / 2;
+  const g = ctx.createRadialGradient(c - 2, c - 3, 1, c, c, 9);
+  g.addColorStop(0, '#fff0b0');
+  g.addColorStop(0.6, '#ffb347');
+  g.addColorStop(1, '#ff7a1a');
+  circle(ctx, c, c, 9, g);
+  ctx.beginPath();
+  ctx.arc(c, c, 9, 0, Math.PI * 2);
+  ctx.strokeStyle = '#7a2408';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  circle(ctx, c - 3, c - 3, 2.4, 'rgba(255, 255, 255, 0.9)');
 }

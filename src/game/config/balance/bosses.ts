@@ -13,7 +13,9 @@
  *   no la funde: estalla como con cualquier enemigo. La casilla en la que entra queda fundida hasta el final (CH-07).
  * - Su guardia (CH-05): `guard.size` Bricks de nivel `guard.level` delante de el, en su camino. Si le falta alguno, forja otro
  *   a los `guard.forgeMs`.
- * - Enfurecido (CH-06): con `enragedBelow` de su vida o menos, cambia de carril en cada columna y forja antes.
+ * - Enfurecido (CH-06): con `enragedBelow` de su vida o menos, cambia de carril en cada columna y forja antes, y escupe metal
+ *   fundido (T-085, CH-11): `spit`.
+ * - Al rojo vivo (T-085, CH-10): con `rush.below` de su vida o menos, anda `rush.pace` veces mas deprisa.
  * PROVISIONAL: se ajusta con `npm run sim` (docs/specs/11-brote-7-chernobyl.md).
  */
 export const CHERNOBYL = {
@@ -23,8 +25,20 @@ export const CHERNOBYL = {
   turnEvery: { calm: 2, enraged: 1 },
   /** CH-06: con la mitad de su vida o menos, se enfurece. */
   enragedBelow: 0.5,
-  /** Su guardia (CH-05): cuantos Bricks, de que nivel, y lo que tarda en forjar uno cuando le falta alguno (CH-06, enfurecido). */
-  guard: { size: 2, level: 8, forgeMs: { calm: 20_000, enraged: 12_000 } },
+  /**
+   * Su guardia (CH-05): cuantos Bricks, de que nivel, y lo que tarda en forjar uno cuando le falta alguno (CH-06, enfurecido).
+   * T-085 (Carmine, 16 dic 2026): forja antes, 12 s en calma y 8 enfurecido (eran 20 y 12).
+   */
+  guard: { size: 2, level: 8, forgeMs: { calm: 12_000, enraged: 8_000 } },
+  /** Al rojo vivo (T-085, CH-10, Carmine): con esta fraccion de vida o menos, anda `pace` veces mas deprisa. No vuelve atras. */
+  rush: { below: 0.3, pace: 1.5 },
+  /**
+   * Escupe metal fundido (T-085, CH-11, Carmine), solo enfurecido: el primero `firstMs` despues de enfurecerse y luego cada
+   * `everyMs` desde el anterior, a una casilla de su camino a `ahead` columnas por delante de la del primero de la fila (una de
+   * las dos al azar; mejor donde haya algo sembrado). La gota cae, brilla `warnMs` y funde la casilla como si el entrara: lo que
+   * haya se pierde. Sus relojes van frenados si el hielo lo frena.
+   */
+  spit: { firstMs: 2_000, everyMs: 9_000, warnMs: 3_000, ahead: [2, 3] },
   /** CH-04: la casilla que brilla lo hace mas fuerte en estos ultimos milisegundos antes de que llegue la fila. */
   glowStrongMs: 4_000,
 } as const;

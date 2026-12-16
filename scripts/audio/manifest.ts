@@ -631,6 +631,22 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [scifi('explosionCrunch_001', { gainDb: -2 }), impact('impactMetal_heavy_000', { rate: 0.55, delayMs: 150 }), sfxr('sizzle', { delayMs: 300, gainDb: -6 })],
     ],
   },
+  chernobylSpit: {
+    about: 'Chernobyl escupe metal fundido (T-085): un blorp humedo y ronco desde la garganta y el siseo de la gota al caer',
+    pick: [
+      scifi('slime_000', { rate: 0.6, lowpassHz: 2500 }),
+      sfxr('blorp', { gainDb: -5 }),
+      sfxr('sizzle', { delayMs: 260, gainDb: -7 }),
+    ],
+    alternatives: [
+      [
+        scifi('slime_001', { rate: 0.55, lengthMs: 450, fadeOutMs: 220, lowpassHz: 2200 }),
+        impact('impactSoft_heavy_001', { rate: 0.7, delayMs: 200, gainDb: -8 }),
+        scifi('thrusterFire_000', { startMs: 150, lengthMs: 650, delayMs: 240, fadeInMs: 20, fadeOutMs: 400, gainDb: -7 }),
+      ],
+      [sfxr('blorp', { rate: 0.85 }), sfxr('spit', { rate: 0.6, delayMs: 60, gainDb: -6 }), sfxr('fizz', { delayMs: 230, gainDb: -6 }), sfxr('sizzle', { delayMs: 300, gainDb: -10 })],
+    ],
+  },
   overloadOn: {
     about: 'Se enciende la sobrecarga (T-042): la alarma de una maquina sin recursos, que sube',
     // Elegido de oido por Carmine (23 nov 2026).

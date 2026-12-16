@@ -7,7 +7,7 @@ import { coverGap } from './cover';
 import { createCrossbow } from './gadgets';
 import { cardPlay, createMatch, createMine, createPlant, uprootRefund, uprootSown, type MatchState, type Sown } from './match';
 import { grenadeBlocker, iceWallBlocker, relocateBlocker } from './powers';
-import { decidePath, glowEtaMs, glowingCell, guardOf, guardX, isMolten, laneOf, meltDps, spawnSmelter, type Smelter } from './smelter';
+import { decidePath, glowEtaMs, glowingCell, guardOf, guardX, isMolten, laneOf, meltDps, spawnSmelter, spitTarget, type Smelter } from './smelter';
 
 /**
  * Chernobyl, el Fundidor (T-080; CH-01 y CH-03 a CH-09 cerradas por Carmine el 16 dic 2026 con la recomendacion): entra con su
@@ -253,7 +253,7 @@ describe('la casilla fundida (CH-07)', () => {
 });
 
 describe('su guardia (CH-05) y la fila', () => {
-  it('si le falta un Brick, lo forja a los 20 s en su sitio', () => {
+  it('si le falta un Brick, lo forja a los 12 s en su sitio (T-085; eran 20)', () => {
     const start = straight(withSmelter(8.6));
     const slot1 = guardOf(start.enemies, boss(start).id).find((g) => g.guard?.slot === 1) as Enemy;
     const missing = { ...start, enemies: start.enemies.filter((e) => e.id !== slot1.id) };
@@ -287,7 +287,7 @@ describe('su guardia (CH-05) y la fila', () => {
 });
 
 describe('enfurecido (CH-06)', () => {
-  it('por debajo de la mitad de su vida se enfurece una vez y forja en 12 s', () => {
+  it('por debajo de la mitad de su vida se enfurece una vez y forja en 8 s (T-085; eran 12)', () => {
     const start = straight(withSmelter(8.6));
     const half = { ...start, enemies: start.enemies.map((e) => (e.kind === 'chernobyl' ? { ...e, hp: enemyMaxHp('chernobyl') / 2 } : e)) };
     const slot2 = guardOf(half.enemies, boss(half).id).find((g) => g.guard?.slot === 2) as Enemy;
@@ -322,5 +322,85 @@ describe('cruzar o caer', () => {
     const { state: after, events } = run(dying, 100);
     expect(after.enemies).toEqual([]);
     expect(events.filter((e) => e.type === 'enemyKilled')).toHaveLength(3);
+  });
+});
+
+/** El estado con Chernobyl a `fraction` de su vida. */
+function atHealth(state: MatchState, fraction: number): MatchState {
+  return { ...state, enemies: state.enemies.map((e) => (e.kind === 'chernobyl' ? { ...e, hp: enemyMaxHp('chernobyl') * fraction } : e)) };
+}
+
+describe('mas duro (T-085, Carmine, 16 dic 2026)', () => {
+  it('forja antes: 12 s en calma y 8 enfurecido', () => {
+    expect(CHERNOBYL.guard.forgeMs).toEqual({ calm: 12_000, enraged: 8_000 });
+  });
+
+  it('al rojo vivo (CH-10): con un 30 % de vida o menos anda un 50 % mas deprisa, y lo avisa una vez', () => {
+    const walked = (fraction: number) => {
+      const start = atHealth(straight(withSmelter(8.6)), fraction);
+      const { state, events } = run(start, 2000);
+      return { distance: boss(start).x - boss(state).x, events, state };
+    };
+    const calm = walked(0.31);
+    const rush = walked(CHERNOBYL.rush.below);
+    expect(rush.distance).toBeCloseTo(calm.distance * CHERNOBYL.rush.pace);
+    expect(rush.events.filter((e) => e.type === 'smelterRushing')).toHaveLength(1);
+    expect(calm.events.some((e) => e.type === 'smelterRushing')).toBe(false);
+    expect(smelter(rush.state).rushing).toBe(true);
+    expect(isMatchState(rush.state)).toBe(true);
+  });
+
+  it('en calma no escupe', () => {
+    const { events } = run(straight(withSmelter(8.6)), 15_000);
+    expect(events.some((e) => e.type === 'spitThrown')).toBe(false);
+  });
+
+  it('enfurecido escupe metal (CH-11) a 2 o 3 columnas por delante de su fila, mejor donde hay algo sembrado', () => {
+    const start = put(atHealth(straight(withSmelter(7.6)), 0.45), { lane: LANE, col: 5 }, createPlant());
+    const thrown = until(start, 'spitThrown');
+    expect(thrown.at).toBeGreaterThanOrEqual(CHERNOBYL.spit.firstMs);
+    expect(thrown.at).toBeLessThan(CHERNOBYL.spit.firstMs + 100);
+    expect(thrown.events.find((e) => e.type === 'spitThrown')).toMatchObject({ cell: { lane: LANE, col: 5 } });
+    expect(smelter(thrown.state).spit).toMatchObject({ cell: { lane: LANE, col: 5 } });
+    expect(isMatchState(thrown.state)).toBe(true);
+    // Sin nada sembrado, una de las dos al azar.
+    const empty = { path: Array(BOARD.columns).fill(LANE) };
+    expect(spitTarget(empty, 7.6, fight().plants, [], () => 0)).toEqual({ lane: LANE, col: 5 });
+    expect(spitTarget(empty, 7.6, fight().plants, [], () => 0.99)).toEqual({ lane: LANE, col: 4 });
+    // Ni en una casilla ya fundida, ni fuera del tablero.
+    expect(spitTarget(empty, 7.6, fight().plants, [{ lane: LANE, col: 5 }, { lane: LANE, col: 4 }], () => 0)).toBeNull();
+    expect(spitTarget(empty, 1.5, fight().plants, [], () => 0)).toBeNull();
+  });
+
+  it('el metal brilla 3 s y luego funde la casilla: lo que haya se pierde', () => {
+    const start = put(atHealth(straight(withSmelter(7.6)), 0.45), { lane: LANE, col: 5 }, createPlant());
+    const thrown = until(start, 'spitThrown');
+    const landed = until(thrown.state, 'spitLanded');
+    expect(landed.at).toBeGreaterThanOrEqual(CHERNOBYL.spit.warnMs - 50);
+    expect(landed.at).toBeLessThan(CHERNOBYL.spit.warnMs + 100);
+    expect(landed.events.find((e) => e.type === 'spitLanded')).toMatchObject({ cell: { lane: LANE, col: 5 }, lost: true });
+    expect(landed.events.some((e) => e.type === 'plantDestroyed')).toBe(true);
+    expect(landed.state.plants[LANE][5]).toBeNull();
+    expect(isMolten(landed.state, { lane: LANE, col: 5 })).toBe(true);
+    expect(smelter(landed.state).spit).toBeNull();
+  });
+
+  it('lo que tiene la gota encima se puede arrancar a tiempo: funde la casilla vacia y no se pierde nada', () => {
+    const start = put(atHealth(straight(withSmelter(7.6)), 0.45), { lane: LANE, col: 5 }, createPlant());
+    const thrown = until(start, 'spitThrown');
+    expect(uprootRefund(thrown.state, { lane: LANE, col: 5 })).toBeGreaterThan(0);
+    const uprooted = uprootSown(thrown.state, { lane: LANE, col: 5 });
+    const landed = until(uprooted, 'spitLanded');
+    expect(landed.events.find((e) => e.type === 'spitLanded')).toMatchObject({ lost: false });
+    expect(landed.events.some((e) => e.type === 'plantDestroyed')).toBe(false);
+  });
+
+  it('uno cada vez, cada 9 s', () => {
+    const start = atHealth(straight(withSmelter(8.6)), 0.45);
+    const first = until(start, 'spitThrown');
+    const second = until(first.state, 'spitThrown');
+    expect(second.at).toBeGreaterThanOrEqual(CHERNOBYL.spit.everyMs - 50);
+    expect(second.at).toBeLessThan(CHERNOBYL.spit.everyMs + 100);
+    expect(CHERNOBYL.spit.everyMs).toBeGreaterThan(CHERNOBYL.spit.warnMs);
   });
 });

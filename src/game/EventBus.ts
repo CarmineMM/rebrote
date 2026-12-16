@@ -336,10 +336,11 @@ export interface BossInfo {
    */
   statue: { awake: boolean; chewing: boolean; flying: boolean } | null;
   /**
-   * Chernobyl (T-080): si esta fundiendo lo que paro a su fila (CH-09) y si esta forjando un Brick para su guardia (CH-05).
+   * Chernobyl (T-080): si esta fundiendo lo que paro a su fila (CH-09) y si esta forjando un Brick para su guardia (CH-05); y
+   * (T-085) si brilla el metal que escupio (CH-11) y, al rojo vivo (CH-10), lo que acelera (1,5 es un 50 % mas; null si no).
    * Null si el jefe no funde.
    */
-  smelter: { melting: boolean; forging: boolean } | null;
+  smelter: { melting: boolean; forging: boolean; spitting: boolean; rush: number | null } | null;
 }
 
 /**

@@ -124,7 +124,16 @@ export type CombatEvent =
   /** Chernobyl forjo un Brick de su guardia (CH-05): `guard`, ya en el estado, en su sitio de la fila. */
   | { readonly type: 'guardForged'; readonly enemyId: number; readonly guard: Enemy }
   /** Chernobyl se enfurecio (CH-06): desde ahora cambia de carril en cada columna y forja antes. */
-  | { readonly type: 'smelterEnraged'; readonly enemyId: number };
+  | { readonly type: 'smelterEnraged'; readonly enemyId: number }
+  /** Chernobyl esta al rojo vivo (T-085, CH-10): desde ahora anda mas deprisa. */
+  | { readonly type: 'smelterRushing'; readonly enemyId: number }
+  /** Chernobyl escupio metal fundido a `cell` (T-085, CH-11): ya en `Enemy.smelter.spit`, que brilla hasta que funda. */
+  | { readonly type: 'spitThrown'; readonly enemyId: number; readonly cell: Cell }
+  /**
+   * El metal que escupio Chernobyl fundio `cell` (CH-11): ya en `MatchState.slag`. `lost`, si habia algo sembrado y se perdio
+   * sin devolver nada (le sigue `plantDestroyed`).
+   */
+  | { readonly type: 'spitLanded'; readonly enemyId: number; readonly cell: Cell; readonly lost: boolean };
 
 /** Lo que descubre a Brain (T-039): chocar con un escudo o la explosion de una mina o de la granada (`blast`). */
 export type RevealCause = 'shield' | 'blast';

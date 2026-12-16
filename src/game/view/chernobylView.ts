@@ -2,7 +2,9 @@
  * Vista de Chernobyl, el Fundidor (T-080): `ChernobylView`, que cumple `EnemyView`. Anda pesado y lentisimo detras de su
  * guardia; al cambiar de carril se desliza en diagonal (CH-04). Cuando su fila se para, se inclina, entorna los ojos y echa un
  * chorro de metal fundido por encima de la guardia hasta lo que funde, que humea y suelta chispas (CH-09). Le late el calor
- * en el cuerpo, mas fuerte y mas deprisa enfurecido (CH-06). Habla en un bocadillo de chapa al rojo y, al caer, se enfria.
+ * en el cuerpo, mas fuerte y mas deprisa enfurecido (CH-06). Enfurecido, se echa atras y escupe un pegote de metal desde el
+ * crisol (T-085, CH-11, `moltenSpitView.ts`); al rojo vivo (CH-10) le late el calor a tope, alarga el paso y deja brasas y humo
+ * detras. Habla en un bocadillo de chapa al rojo y, al caer, se enfria.
  * No decide nada (ADR-0008): la postura y el chorro salen del estado; las frases, de los eventos que le pasa `SmelterStage`.
  * `CHERNOBYL_LOOK` guarda sus medidas. La de cuando se prepara, en `chernobylOmen.ts`.
  */
@@ -20,6 +22,7 @@ import { CHERNOBYL_TEX } from './chernobylTextures';
 import type { Effects } from './effects';
 import type { EnemyView } from './enemyView';
 import { SCENERY, entityDepth, perspective } from './layout';
+import { throwMetal, MOLTEN_SPIT_LOOK } from './moltenSpitView';
 import { FLAME_SIZE, FROST_SIZE, TEX, artInv } from './textures';
 import { text } from '../../i18n';
 
@@ -37,6 +40,14 @@ export const CHERNOBYL_LOOK = {
   melt: { puffEveryMs: 380, heatSize: 1.1 },
   /** Enfurecido (CH-06): chispas que le saltan del cuerpo cada tanto. */
   rageEmberEveryMs: 520,
+  /**
+   * Al rojo vivo (T-085, CH-10): alarga el paso (`stride`, 1 es el de siempre; las patas ya van mas deprisa porque anda mas),
+   * chispas del cuerpo mas a menudo, brasas por detras de los pies cada `trailMs` (con `ambientDelay`) y, con extras, humo cada
+   * `smokeMs`. Con brillos, un halo de calor que late deprisa detras de el (`aura`, en casillas).
+   */
+  rush: { stride: 1.35, emberEveryMs: 240, trailMs: 150, smokeMs: 650, aura: { size: 2.6, alpha: 0.5, beat: 0.18, beatMs: 95 } },
+  /** Escupir metal (T-085, CH-11): cuanto se echa atras (en inclinacion), lo que se levanta y lo que se queda asi al escupir. */
+  rear: { lean: 0.9, lift: 8, holdMs: 90 },
   /** Bocadillo de chapa al rojo: fondo de hierro, borde naranja y letra clara. */
   bubble: {
     font: 'ui-rounded, "Nunito", system-ui, sans-serif',
@@ -84,6 +95,9 @@ export class ChernobylView implements EnemyView {
   private readonly frost: Phaser.GameObjects.Image;
   private readonly drops: Phaser.GameObjects.Image[];
   private readonly meltHeat: Phaser.GameObjects.Image | null = null;
+  /** El halo del rojo vivo (T-085), con brillos, y lo encendido que esta (0 a 1). */
+  private readonly rushAura: Phaser.GameObjects.Image | null = null;
+  private aura = 0;
   private readonly offset: number;
   private footY: number;
   private boardX: number;
@@ -96,6 +110,8 @@ export class ChernobylView implements EnemyView {
   private lastSync = 0;
   private nextPuff = 0;
   private nextEmber = 0;
+  private nextTrail = 0;
+  private nextSmoke = 0;
   private lastLine = -Infinity;
   private burning = false;
   private chilled = false;
@@ -111,6 +127,8 @@ export class ChernobylView implements EnemyView {
   private readonly hurt: Pulse = { v: 0 };
   private readonly kick: Pulse = { v: 0 };
   private readonly hammer: Pulse = { v: 0 };
+  /** Se echa atras para escupir (T-085): 0 de pie, 1 echado atras del todo. */
+  private readonly rear: Pulse = { v: 0 };
   /** Con voz (T-014): la galeria y el catalogo lo callan para no repetirla en cada propuesta. */
   voiced = true;
 
@@ -154,6 +172,7 @@ export class ChernobylView implements EnemyView {
     const count = fx.quality.extras ? stream.drops : stream.dropsLow;
     this.drops = Array.from({ length: count }, () => scene.add.image(0, 0, CHERNOBYL_TEX.drop).setVisible(false));
     if (fx.quality.glows) this.meltHeat = scene.add.image(0, 0, CHERNOBYL_TEX.heat).setBlendMode(Phaser.BlendModes.ADD).setVisible(false);
+    if (fx.quality.glows) this.rushAura = scene.add.image(0, 0, CHERNOBYL_TEX.heat).setBlendMode(Phaser.BlendModes.ADD).setVisible(false);
     this.lastSync = scene.time.now;
 
     if (emerge) {
@@ -203,8 +222,10 @@ export class ChernobylView implements EnemyView {
 
     const melting = enemy.smelter?.melting ?? null;
     const enraged = enemy.smelter?.enraged ?? false;
+    const rushing = enemy.smelter?.rushing ?? false;
+    const { rush, rear } = CHERNOBYL_LOOK;
     const ease = 1 - Math.exp(-dt / 160);
-    this.walk += ((melting ? 0 : 1) - this.walk) * ease;
+    this.walk += ((melting ? 0 : rushing ? rush.stride : 1) - this.walk) * ease;
     this.lean += ((melting ? 1 : 0) - this.lean) * ease;
     const steps = (enemy.x - stride) * CHERNOBYL_STEPS.perCell + this.offset;
     if (!melting) this.phase = steps * Math.PI;
@@ -217,7 +238,7 @@ export class ChernobylView implements EnemyView {
 
     const rise = this.rise.v;
     const grow = this.scale * (0.3 + 0.7 * rise);
-    const bump = Math.sin(this.hammer.v * Math.PI) * 10 * this.scale;
+    const bump = (Math.sin(this.hammer.v * Math.PI) * 10 + this.rear.v * rear.lift) * this.scale;
     const holder = this.figure.holder;
     holder
       .setPosition(ground.x + this.kick.v * 8 * this.scale, ground.y + (1 - rise) * 30 * this.scale - bump)
@@ -228,15 +249,17 @@ export class ChernobylView implements EnemyView {
       .setDisplaySize(this.cellWidth * 1.9, this.cellWidth * 0.36)
       .setAlpha(Math.min(1, rise))
       .setDepth(depth - 0.5);
-    this.figure.pose(this.phase, this.walk, this.lean, this.hurt.v, enraged ? 1 : 0);
-    if (!this.gone) this.figure.setFace(this.hurt.v > 0.3 ? 'hurt' : melting ? 'melt' : 'idle');
+    this.figure.pose(this.phase, this.walk, this.lean - this.rear.v * rear.lean, this.hurt.v, rushing ? 2 : enraged ? 1 : 0);
+    if (!this.gone) this.figure.setFace(this.hurt.v > 0.3 ? 'hurt' : melting || this.rear.v > 0.2 ? 'melt' : 'idle');
 
     this.syncStream(melting, now);
-    if (enraged && !this.gone && !this.tunnel && now >= this.nextEmber) {
-      this.nextEmber = now + CHERNOBYL_LOOK.rageEmberEveryMs;
+    if ((enraged || rushing) && !this.gone && !this.tunnel && now >= this.nextEmber) {
+      this.nextEmber = now + (rushing ? rush.emberEveryMs : CHERNOBYL_LOOK.rageEmberEveryMs);
       const spot = this.figure.point(this.figure.rig.heat[0]);
       this.fx.embers(spot.x, spot.y, 2);
     }
+    if (rushing && !melting) this.rushTrail(ground, now);
+    this.syncAura(rushing, ease, depth, now);
     this.setBurning(enemy.burn !== null);
     this.setChilled(enemy.slow !== null);
     const { flame, frost } = CHERNOBYL_LOOK;
@@ -287,6 +310,39 @@ export class ChernobylView implements EnemyView {
     }
   }
 
+  /** El halo del rojo vivo (CH-10), con brillos: se enciende poco a poco detras de el y late deprisa. */
+  private syncAura(rushing: boolean, ease: number, depth: number, now: number): void {
+    const aura = this.rushAura;
+    if (!aura || this.gone) return;
+    this.aura += ((rushing && !this.tunnel ? 1 : 0) - this.aura) * ease;
+    aura.setVisible(this.aura > 0.01);
+    if (!aura.visible) return;
+    const look = CHERNOBYL_LOOK.rush.aura;
+    const at = this.figure.point(this.figure.rig.heat[0]);
+    const beat = Math.sin((now / look.beatMs) * Math.PI);
+    const size = this.cellWidth * look.size * (1 + 0.05 * beat);
+    aura
+      .setPosition(at.x, at.y)
+      .setDisplaySize(size, size * 0.8)
+      .setAlpha(this.aura * (look.alpha + look.beat * beat))
+      .setDepth(depth - 0.2);
+  }
+
+  /** Al rojo vivo y andando (CH-10): brasas por detras de los pies y, con extras, humo que le sale de debajo. */
+  private rushTrail(ground: { x: number; y: number }, now: number): void {
+    if (this.gone || this.tunnel) return;
+    const { rush } = CHERNOBYL_LOOK;
+    const back = ground.x + this.cellWidth * 0.55;
+    if (now >= this.nextTrail) {
+      this.nextTrail = now + this.fx.ambientDelay(rush.trailMs);
+      for (let i = 0; i < 2; i++) this.fx.ember(back - Math.random() * this.cellWidth * 0.8, ground.y - this.cellWidth * (0.02 + Math.random() * 0.1));
+    }
+    if (this.fx.quality.extras && now >= this.nextSmoke) {
+      this.nextSmoke = now + this.fx.ambientDelay(rush.smokeMs);
+      this.fx.smoke(back, ground.y - this.cellWidth * 0.15, 1);
+    }
+  }
+
   /** Su fila se paro delante de algo sembrado y empieza a fundirlo (CH-09): echa el cuerpo atras y escupe la primera gota. */
   meltStarted(): void {
     if (this.gone) return;
@@ -323,6 +379,47 @@ export class ChernobylView implements EnemyView {
     this.fx.glow(at.x, at.y, this.cellWidth * 2.6, CHERNOBYL_LOOK.glow, this.figure.holder.depth + 0.5, 600);
     this.fx.fire(at.x, at.y, 10);
     this.fx.embers(at.x, at.y, 14);
+  }
+
+  /**
+   * Escupe metal fundido a `cell` (T-085, CH-11): se echa atras, el crisol destella y el pegote sale en curva hacia la casilla
+   * (`throwMetal`). De vez en cuando lo dice: no en cada escupitajo.
+   */
+  spitMetal(cell: Cell): void {
+    if (this.gone) return;
+    const { rear } = CHERNOBYL_LOOK;
+    this.scene.tweens.killTweensOf(this.rear);
+    this.rear.v = 0;
+    this.scene.tweens.add({ targets: this.rear, v: 1, duration: MOLTEN_SPIT_LOOK.windupMs, hold: rear.holdMs, yoyo: true, ease: 'Quad.Out' });
+    this.scene.time.delayedCall(MOLTEN_SPIT_LOOK.windupMs, () => {
+      if (this.gone || !this.figure.holder.active) return;
+      this.pulse(this.kick, 240);
+      const from = this.figure.point(this.figure.rig.pour);
+      throwMetal(this.scene, this.fx, from, { x: this.shadow.x, y: this.shadow.y }, cell);
+    });
+    if (this.scene.time.now - this.lastLine >= CHERNOBYL_LOOK.quietMs) this.say(text().chernobyl.spit, 2200);
+  }
+
+  /** El metal que escupio fundio su casilla (CH-11): si se perdio algo, lo dice como al fundir. */
+  spitLanded(lost: boolean): void {
+    if (this.gone || !lost) return;
+    this.say(text().chernobyl.melt, 2400);
+  }
+
+  /** Se puso al rojo vivo (T-085, CH-10): llamarada, humo y chispas, un anillo amarillo, un respingo y lo dice. */
+  rushing(): void {
+    if (this.gone) return;
+    this.pulse(this.hammer, 480);
+    this.pulse(this.kick, 380);
+    const at = this.figure.point(this.figure.rig.heat[0]);
+    const depth = this.figure.holder.depth + 0.5;
+    this.fx.ring(at.x, at.y, this.cellWidth * 2.2, 0xffd15a, depth, 460);
+    this.fx.glow(at.x, at.y, this.cellWidth * 2.4, 0xff4a1a, depth, 520);
+    this.fx.fire(at.x, at.y, 8);
+    this.fx.embers(at.x, at.y, 14);
+    this.fx.sparkles(at.x, at.y - this.cellWidth * 0.3, 8);
+    this.fx.smoke(this.shadow.x + this.cellWidth * 0.4, this.shadow.y - this.cellWidth * 0.2, 4);
+    this.say(text().chernobyl.rush, 2200);
   }
 
   chomp(): void {}
@@ -484,6 +581,7 @@ export class ChernobylView implements EnemyView {
     this.flashTimer = undefined;
     for (const drop of this.drops) drop.destroy();
     this.meltHeat?.destroy();
+    this.rushAura?.destroy();
     this.flame.setVisible(false);
     this.frost.setVisible(false);
   }

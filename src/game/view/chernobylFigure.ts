@@ -71,7 +71,8 @@ export class ChernobylFigure {
 
   /**
    * Postura del fotograma. `phase`, el paso (en radianes: una pisada cada media vuelta); `walk`, cuanto anda (0 parado);
-   * `lean`, cuanto se inclina hacia lo que funde; `hurt`, el golpe; `hot`, lo enfurecido que esta (0 a 1).
+   * `lean`, cuanto se inclina hacia lo que funde (en negativo, se echa atras); `hurt`, el golpe; `hot`, lo enfurecido que esta (0
+   * a 1; 2, al rojo vivo, T-085: el calor le late mas fuerte y mas deprisa).
    */
   pose(phase: number, walk: number, lean: number, hurt: number, hot: number): void {
     const rig = this.rig;
@@ -94,7 +95,7 @@ export class ChernobylFigure {
     const { base, beat, hot: boost, melt } = GAIT.heat;
     this.heats.forEach((heat, i) => {
       const spot = rig.heat[i];
-      const pulse = Math.sin(now / (hot > 0 ? 140 : 260) + i * 1.7);
+      const pulse = Math.sin(now / (hot > 1 ? 85 : hot > 0 ? 140 : 260) + i * 1.7);
       heat
         .setPosition(spot.x - (i === 0 ? lean * 4 : 0), spot.y - lift * GAIT.bob)
         .setAlpha(Phaser.Math.Clamp(base + beat * pulse + boost * hot + melt * lean, 0, 1));

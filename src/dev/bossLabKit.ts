@@ -59,6 +59,8 @@ export type BossAction =
   | 'melt'
   | 'serpent'
   | 'forge'
+  | 'spit'
+  | 'rush'
   | 'omen'
   | 'die'
   | 'escape'
@@ -124,7 +126,8 @@ export const BOSS_ACTIONS: Record<BossKind, ReadonlyArray<readonly [BossAction, 
     ['cheer', 'Celebrar'],
   ],
   // Chernobyl (T-080): no muerde; funde con su chorro lo que para a su fila (CH-09), serpentea al carril de al lado (CH-04) y forja
-  // los Bricks de su guardia (CH-05). Se prepara a la derecha, avivando el horno, como los de antes.
+  // los Bricks de su guardia (CH-05). Se prepara a la derecha, avivando el horno, como los de antes. Desde T-085 escupe metal
+  // fundido (CH-11; en la partida, solo enfurecido) y se pone al rojo vivo (CH-10).
   chernobyl: [
     ['walk', 'Andar'],
     ['melt', 'Fundir'],
@@ -135,6 +138,8 @@ export const BOSS_ACTIONS: Record<BossKind, ReadonlyArray<readonly [BossAction, 
     ['freeze', 'Hielo'],
     ['burn', 'Fuego'],
     ['rage', 'Fase 2'],
+    ['spit', 'Escupir metal'],
+    ['rush', 'Al rojo vivo'],
     ['talk', 'Hablar'],
     ...ENDINGS,
   ],
@@ -147,7 +152,7 @@ export const DEMO: Record<BossKind, ReadonlyArray<readonly [BossAction, number]>
   brain: [['hop', 4200], ['hide', 1800], ['hop', 4200], ['hide', 1600], ['bite', 1400], ['hit', 700], ['talk', 2600], ['rage', 2600], ['hop', 3600], ['freeze', 2400], ['burn', 2400], ['die', 2400], ['omen', 11000], ['cheer', 3000]],
   morris: [['walk', 1600], ['brood', 1400], ['bite', 1400], ['brood', 1200], ['hit', 700], ['overload', 2600], ['brood', 900], ['brood', 1400], ['overload', 1200], ['freeze', 2400], ['burn', 2400], ['talk', 2600], ['retreat', 5600], ['walk', 400], ['die', 2400], ['omen', 11000], ['escape', 2600]],
   michelangelo: [['hit', 700], ['hit', 700], ['refill', 1600], ['leap', 2600], ['leap', 2600], ['burn', 2200], ['wake', 2600], ['walk', 1800], ['bite', 1400], ['freeze', 2400], ['talk', 2600], ['walk', 600], ['die', 2600], ['cheer', 3000]],
-  chernobyl: [['walk', 2600], ['walk', 300], ['melt', 3400], ['serpent', 1800], ['forge', 2200], ['hit', 700], ['rage', 2600], ['serpent', 1600], ['melt', 3400], ['freeze', 2400], ['burn', 2400], ['talk', 2600], ['die', 2800], ['omen', 11000], ['cheer', 3000]],
+  chernobyl: [['walk', 2600], ['walk', 300], ['melt', 3400], ['serpent', 1800], ['forge', 2200], ['hit', 700], ['rage', 2600], ['spit', 4400], ['serpent', 1600], ['melt', 3400], ['rush', 2400], ['walk', 2600], ['walk', 300], ['spit', 4400], ['freeze', 2400], ['burn', 2400], ['talk', 2600], ['die', 2800], ['omen', 11000], ['cheer', 3000]],
   melissa: [['horn', 2800], ['hit', 500], ['hit', 500], ['refill', 1800], ['leap', 3600], ['topple', 3000], ['wake', 3000], ['hopFight', 4200], ['hopFight', 4200], ['burn', 2000], ['talk', 2600], ['die', 2600], ['cheer', 3000]],
 };
 

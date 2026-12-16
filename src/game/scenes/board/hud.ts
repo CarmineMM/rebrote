@@ -53,14 +53,15 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
       // La estatua de Michelangelo (T-056): su vida entera crece cada vez que se vacia dormida.
       maxHp: enemyFullHp(boss),
       enraged: isEnraged(boss),
-      // Creeper marca donde salta; Brain (T-039) y Chernobyl (T-080), donde entran en su fase 2; Morris (T-051), donde se retira.
+      // Creeper marca donde salta; Brain (T-039) y Chernobyl (T-080), donde entran en su fase 2 (Chernobyl, tambien donde se pone
+      // al rojo vivo, T-085); Morris (T-051), donde se retira.
       jumpAt:
         kind === 'creeper'
           ? [...CREEPER.jumpAt]
           : kind === 'brain'
             ? [BRAIN.enragedBelow]
             : kind === 'chernobyl'
-              ? [CHERNOBYL.enragedBelow]
+              ? [CHERNOBYL.enragedBelow, CHERNOBYL.rush.below]
               : kind === 'morris'
                 ? [MORRIS.retreat.below]
                 : [],
@@ -69,8 +70,10 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
       // Melissa (T-065): tras su escudo, a saltos o en el aire.
       statue: boss.statue ? { awake: boss.statue.awake, chewing: boss.statue.awake && boss.attackMs !== null, flying: isFlying(boss) } : null,
       hidden: boss.revealMs === null ? null : isHidden(boss),
-      // Chernobyl (T-080): fundiendo lo que paro a su fila o forjando un Brick.
-      smelter: boss.smelter ? { melting: boss.smelter.melting !== null, forging: boss.smelter.forgeMs !== null } : null,
+      // Chernobyl (T-080): fundiendo lo que paro a su fila o forjando un Brick; y (T-085) su metal escupido y al rojo vivo.
+      smelter: boss.smelter
+        ? { melting: boss.smelter.melting !== null, forging: boss.smelter.forgeMs !== null, spitting: boss.smelter.spit !== null, rush: boss.smelter.rushing ? CHERNOBYL.rush.pace : null }
+        : null,
       // Morris (T-042): cada cuanto suelta ahora un gusano (MR-07), en decimas de segundo para no avisar al HUD en cada
       // fotograma, si muerde algo sin pararse (MR-06) y su retirada (T-051).
       brood:

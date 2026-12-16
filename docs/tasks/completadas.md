@@ -85,7 +85,8 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-080 | [Jefe] Chernobyl, el Fundidor: lento, con guardia y dejando el suelo inservible | Completada (16 dic 2026, 0.28.0) | L | T-078, T-079 | CH-01 a CH-09 cerradas (CH-02, el aspecto: el escarabajo) |
 | T-082 | [Rondas] Brote 1 en 6 rondas: más corto y más fácil de ganar | Completada (16 dic 2026, 0.23.1) | M | Ninguna | Ninguna (B6-01 a B6-04 cerradas: las minas juntas, premio de Creeper, copias de nivel 5) |
 | T-083 | [Invernadero] La mesa de investigación: disparadoras hasta el nivel 10 | Completada (16 dic 2026, 0.27.0) | M | T-074, T-079 | Ninguna (IN-01 a IN-07 cerradas por Carmine el 16 dic 2026) |
-| T-084 | [Plantas] El fuego y el hielo de las disparadoras se acumulan por semilla | Completada (16 dic 2026, 0.28.1) | S | Ninguna | Ninguna (AC-01 de Carmine; AC-02 y AC-03 con la recomendación) |
+| T-084 | [Plantas] El fuego y el hielo de las disparadoras se acumulan por semilla | Completada (16 dic 2026, 0.28.3; primera versión en 0.28.1) | S | Ninguna | Ninguna (AC-01 y AC-02 de Carmine, AC-02 corregida en 0.28.3; AC-03 con la recomendación) |
+| T-085 | [Jefes] Chernobyl, más duro: forja antes, escupe metal fundido y se pone al rojo vivo | Completada (16 dic 2026, 0.29.0) | M | T-080 | Ninguna (CH-10 a CH-12 de Carmine) |
 
 ## Orden en que se hicieron
 

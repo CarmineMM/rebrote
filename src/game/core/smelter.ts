@@ -9,6 +9,8 @@
  *   muerde por su cuenta (`marchGuard`). Cuando el primero de la fila toca algo sembrado, se para la fila entera y el lo funde.
  * - **La casilla fundida (CH-07).** En la que entra el queda fundida hasta que acaba la partida (`MatchState.slag`, `isMolten`):
  *   ahi no se siembra, no se monta ni se recoloca, y no cabe el muro de hielo.
+ * - **Mas duro (T-085, Carmine).** Enfurecido escupe metal fundido unas casillas por delante (CH-11, `spitTarget`), que brilla y
+ *   luego funde; al rojo vivo (CH-10) anda mas deprisa.
  */
 import { BOARD, CHERNOBYL, ENEMIES } from '../config/balance';
 import type { Cell } from './board';
@@ -31,6 +33,18 @@ export interface Smelter {
   readonly forgeMs: number | null;
   /** Ya se enfurecio (CH-06): no vuelve atras aunque algo lo cure. */
   readonly enraged: boolean;
+  /** Ya esta al rojo vivo (T-085, CH-10): anda mas deprisa. Tampoco vuelve atras. */
+  readonly rushing: boolean;
+  /** El metal que escupio y aun no ha fundido (T-085, CH-11), o null. */
+  readonly spit: SmelterSpit | null;
+  /** Lo que falta para escupir otra vez (CH-11); null hasta que se enfurece. */
+  readonly spitMs: number | null;
+}
+
+/** Metal fundido escupido por Chernobyl (CH-11): la casilla en la que cayo y lo que falta para que la funda. */
+export interface SmelterSpit {
+  readonly cell: Cell;
+  readonly ms: number;
 }
 
 /** Un Brick de la guardia de Chernobyl (CH-05): de quien es (`of`, su id) y su sitio en la fila, 1 el que va justo delante de el. */
@@ -61,7 +75,7 @@ function columnAt(x: number): number {
 export function newSmelter(lane: number, x: number): Smelter {
   const from = columnAt(x);
   const path = Array.from({ length: BOARD.columns }, (_, col) => (col >= from ? lane : null));
-  return { path, melting: null, forgeMs: null, enraged: false };
+  return { path, melting: null, forgeMs: null, enraged: false, rushing: false, spit: null, spitMs: null };
 }
 
 /** El carril de su camino en `x`: el de la columna que pisa; si aun no se decidio, el de la ultima decidida a su derecha. */
@@ -81,6 +95,16 @@ export function laneOf(smelter: Pick<Smelter, 'path'>, kind: Enemy['kind'], x: n
 /** ¿Esta enfurecido (CH-06)? Con `CHERNOBYL.enragedBelow` de su vida o menos. */
 export function isSmelterEnraged(enemy: Pick<Enemy, 'kind' | 'hp' | 'level' | 'clone'>): boolean {
   return smelts(enemy.kind) && hpFraction(enemy) <= CHERNOBYL.enragedBelow;
+}
+
+/** ¿Esta al rojo vivo (T-085, CH-10)? Con `CHERNOBYL.rush.below` de su vida o menos. */
+export function isSmelterRushing(enemy: Pick<Enemy, 'kind' | 'hp' | 'level' | 'clone'>): boolean {
+  return smelts(enemy.kind) && hpFraction(enemy) <= CHERNOBYL.rush.below;
+}
+
+/** Lo que anda respecto a su paso: su prisa (`Enemy.haste`) y, al rojo vivo, `CHERNOBYL.rush.pace` (CH-10). */
+export function smelterPace(boss: Pick<Enemy, 'haste' | 'smelter'>): number {
+  return boss.haste * (boss.smelter?.rushing ? CHERNOBYL.rush.pace : 1);
 }
 
 /** Lo que funde por segundo (CH-03), con la fuerza de todos. */
@@ -172,7 +196,7 @@ export function glowEtaMs(boss: Enemy, enemies: readonly Enemy[]): number | null
   const front = frontX(boss.x, slots);
   const reach = front === boss.x ? ENEMIES.chernobyl.reach : ENEMIES.brick.reach;
   const gap = Math.max(0, front - (cell.col + 0.5 + reach));
-  return (gap / (ENEMIES.chernobyl.speed * boss.haste)) * 1000;
+  return (gap / (ENEMIES.chernobyl.speed * smelterPace(boss))) * 1000;
 }
 
 /**
@@ -186,6 +210,32 @@ function ahead(path: ReadonlyArray<number | null>, plants: ReadonlyArray<Readonl
     if (plants[lane][col]) return { cell: { lane, col }, stop: col + 0.5 + reach };
   }
   return null;
+}
+
+/**
+ * Donde escupe (T-085, CH-11), con el primero de la fila en `front`: una casilla de su camino a `CHERNOBYL.spit.ahead` columnas
+ * por delante de la que pisa, sin fundir. Si en alguna hay algo sembrado, una de esas. Null si no queda ninguna en el tablero.
+ */
+export function spitTarget(smelter: Pick<Smelter, 'path'>, front: number, plants: ReadonlyArray<ReadonlyArray<Sown | null>>, slag: readonly Cell[], random: () => number): Cell | null {
+  const col = Math.min(BOARD.columns, Math.floor(front));
+  const cells = CHERNOBYL.spit.ahead
+    .map((d) => col - d)
+    .filter((c) => c >= 0)
+    .map((c): Cell => ({ lane: pathLane(smelter, c + 0.5), col: c }))
+    .filter((cell) => !isMolten({ slag }, cell));
+  const sown = cells.filter((cell) => plants[cell.lane][cell.col] !== null);
+  const pool = sown.length > 0 ? sown : cells;
+  return pool.length > 0 ? pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))] : null;
+}
+
+/** Deja `cell` fundida (CH-07), si no lo estaba: lo que hubiera ahi se pierde. Lo cuenta con un `cellMolten` o un `spitLanded`. */
+function meltCell(cell: Cell, enemyId: number, type: 'cellMolten' | 'spitLanded', step: Pick<SmelterStep, 'plants' | 'slag' | 'events'>): void {
+  if (isMolten({ slag: step.slag }, cell)) return;
+  const lost = step.plants[cell.lane][cell.col] !== null;
+  step.plants[cell.lane][cell.col] = null;
+  step.slag.push(cell);
+  step.events.push({ type, enemyId, cell, lost });
+  if (lost) step.events.push({ type: 'plantDestroyed', cell });
 }
 
 /** Lo que necesita un paso de Chernobyl, ademas de el. */
@@ -220,6 +270,9 @@ export function stepSmelter(e: Mutable<Enemy>, step: SmelterStep): boolean {
   const { plants, events } = step;
   const enraged = smelter.enraged || isSmelterEnraged(e);
   if (enraged && !smelter.enraged) events.push({ type: 'smelterEnraged', enemyId: e.id });
+  const rushing = smelter.rushing || isSmelterRushing(e);
+  if (rushing && !smelter.rushing) events.push({ type: 'smelterRushing', enemyId: e.id });
+  const pace = step.pace * (rushing ? CHERNOBYL.rush.pace : 1);
   const slots = guardOf(step.before, e.id).map((g) => (g.guard as Guard).slot);
   const path = decidePath(smelter.path, Math.floor(Math.min(BOARD.columns, frontX(e.x, slots))) - 1, enraged, step.random);
   e.attackMs = null;
@@ -230,7 +283,7 @@ export function stepSmelter(e: Mutable<Enemy>, step: SmelterStep): boolean {
     // Hasta donde puede llegar el con este de la fila tocando lo suyo.
     return found ? [{ cell: found.cell, limit: found.stop + (e.x - member.x) }] : [];
   });
-  const x = Math.min(e.x, Math.max(e.x - (ENEMIES.chernobyl.speed * step.pace * step.walkMs) / 1000, ...stops.map((s) => s.limit)));
+  const x = Math.min(e.x, Math.max(e.x - (ENEMIES.chernobyl.speed * pace * step.walkMs) / 1000, ...stops.map((s) => s.limit)));
   // Lo que toca alguien de la fila; lo mas cercano a el primero: lo que tiene justo delante antes que lo de su guardia.
   const touched = stops.filter((s) => s.limit >= x - NEAR).sort((a, b) => b.cell.col - a.cell.col);
   const melting = touched.length > 0 ? touched[0].cell : null;
@@ -243,21 +296,36 @@ export function stepSmelter(e: Mutable<Enemy>, step: SmelterStep): boolean {
   }
   e.x = x;
   if (e.x < 0) return true;
-  smelter = { ...smelter, path, melting, enraged };
+  smelter = { ...smelter, path, melting, enraged, rushing };
   e.lane = laneOf(smelter, e.kind, e.x);
 
   // La casilla de su camino en la columna que pisa con el centro queda fundida (CH-07): lo que hubiera ahi se pierde. No la del
   // carril que lleva, que cambia con la punta: al pasar al carril de al lado fundiria una que nunca brillo.
-  if (e.x < BOARD.columns) {
-    const cell = { lane: pathLane(smelter, e.x), col: columnAt(e.x) };
-    if (!isMolten({ slag: step.slag }, cell)) {
-      const lost = plants[cell.lane][cell.col] !== null;
-      plants[cell.lane][cell.col] = null;
-      step.slag.push(cell);
-      events.push({ type: 'cellMolten', enemyId: e.id, cell, lost });
-      if (lost) events.push({ type: 'plantDestroyed', cell });
+  if (e.x < BOARD.columns) meltCell({ lane: pathLane(smelter, e.x), col: columnAt(e.x) }, e.id, 'cellMolten', step);
+
+  // Enfurecido, escupe metal fundido unas casillas por delante (T-085, CH-11): cae, brilla y funde. Uno cada vez.
+  let spit = smelter.spit;
+  let spitMs = smelter.spitMs;
+  if (spit) {
+    spit = { ...spit, ms: spit.ms - step.meltMs };
+    if (spit.ms <= 0) {
+      meltCell(spit.cell, e.id, 'spitLanded', step);
+      spit = null;
     }
   }
+  if (enraged) {
+    spitMs = (spitMs ?? CHERNOBYL.spit.firstMs) - step.meltMs;
+    if (spitMs <= 0 && !spit) {
+      const cell = spitTarget(smelter, frontX(e.x, slots), plants, step.slag, step.random);
+      if (cell) {
+        spit = { cell, ms: CHERNOBYL.spit.warnMs };
+        events.push({ type: 'spitThrown', enemyId: e.id, cell });
+      }
+      spitMs = CHERNOBYL.spit.everyMs;
+    }
+    spitMs = Math.max(0, spitMs);
+  }
+  smelter = { ...smelter, spit, spitMs };
 
   // Forja la guardia que le falta (CH-05), de una en una, en el sitio libre mas cercano a el.
   const missing = Array.from({ length: CHERNOBYL.guard.size }, (_, i) => i + 1).filter((slot) => !slots.includes(slot));

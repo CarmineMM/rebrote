@@ -114,6 +114,9 @@ export type SfxId =
   | 'chernobylRage'
   | 'chernobylTalk'
   | 'chernobylDefeated'
+  // Chernobyl mas duro (T-085): la gota de metal fundido que escupe enfurecido (la casilla que funde al caer suena como la que
+  // funde al entrar, `chernobylSlag`, y al ponerse al rojo vivo vuelve a rugir su horno, `chernobylRage`)
+  | 'chernobylSpit'
   // Poderes (T-021): recolocar; la granada que se lanza, cae y explota; el muro de hielo que brota, lo que le da, el bloque
   // que se rompe y el que se derrite
   | 'relocate'
@@ -322,6 +325,8 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   chernobylRage: world(0.85, 1, 0, 0),
   chernobylTalk: world(0.45, 1, 300, 0.5, 1, 0),
   chernobylDefeated: world(0.9, 1, 0, 0),
+  // Escupe una vez cada 9 s, solo enfurecido (T-085): de una voz, que se oiga por encima de la pelea.
+  chernobylSpit: world(0.6, 1, 0, 0.6),
   relocate: world(0.75, 1, 0, 0.5),
   grenadeThrow: world(0.6, 1, 0, 0.8),
   grenadeLand: world(0.6, 1, 0, 0.5),

@@ -1,6 +1,7 @@
 /**
  * Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas
- * y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda. Lo usa `bot.ts`;
+ * y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda. Bajo el metal que
+ * escupe (T-085), lo arranca. Lo usa `bot.ts`;
  * en los demas brotes no hay escoria ni Chernobyl, y nada de esto cambia lo que hace el bot.
  */
 import { BOARD, COSTS, SHIELD } from '../config/balance';
@@ -27,13 +28,16 @@ const doomedCache = new WeakMap<MatchState, readonly Cell[]>();
 
 /**
  * Las casillas que va a fundir cada Chernobyl con lo que ya tiene decidido de su camino (CH-04, CH-07): las de su camino en las
- * columnas desde la que brilla hasta la que pisa el, una por columna. Sembrar en cualquiera de ellas es tirar la moneda.
+ * columnas desde la que brilla hasta la que pisa el, una por columna, y la del metal que escupio (T-085, CH-11). Sembrar en
+ * cualquiera de ellas es tirar la moneda.
  */
 export function doomedCells(state: MatchState): readonly Cell[] {
   const cached = doomedCache.get(state);
   if (cached) return cached;
   const cells: Cell[] = [];
   for (const boss of smelters(state)) {
+    const spit = boss.smelter?.spit;
+    if (spit) cells.push(spit.cell);
     const glow = glowingCell(boss, state.enemies, boss.id);
     const path = boss.smelter?.path;
     if (!glow || !path) continue;
@@ -77,6 +81,12 @@ function glowing(state: MatchState): Array<{ readonly cell: Cell; readonly etaMs
  * Lo que ya esta fundiendo no lo toca: arrancarlo a medio fundir devolveria lo mismo (AR-06) y el bot no juega a eso.
  */
 export function glowUproot(state: MatchState): MatchState | null {
+  // Bajo el metal que escupio (T-085) se pierde todo sin parar a nadie: se arranca siempre, un segundo antes, si devuelve algo.
+  for (const boss of smelters(state)) {
+    const spit = boss.smelter?.spit;
+    if (!spit || spit.ms > DECIDE_ETA_MS || !sownAt(state, spit.cell)) continue;
+    if ((uprootRefund(state, spit.cell) ?? 0) > 0) return uprootSown(state, spit.cell);
+  }
   for (const { cell, etaMs, melting } of glowing(state)) {
     if (etaMs > DECIDE_ETA_MS || melting) continue;
     const sown = sownAt(state, cell);

@@ -125,6 +125,27 @@ Lo que piden los riesgos de la task:
 - **Con ballestas la pelea dura más que sin ellas:** el virote le da entero a la guardia y solo un tercio a él, y el bot gasta en ballestas lo que no pone en disparadoras.
 - **Para Carmine, menor:** como arrancar devuelve lo mismo esté como esté la pieza (AR-06), arrancar justo antes de que acabe de fundirse da la parada de la fila y, además, la mitad de lo gastado. El bot no lo hace.
 
+### Simulación (T-085)
+
+Carmine pidió el 16 dic 2026 un Chernobyl más duro: forja antes (12 s y 8 s enfurecido), escupe metal fundido enfurecido (CH-11) y anda un 50 % más deprisa con un 30 % de vida o menos (CH-10). El mismo bloque (`-t "brote 7"`), con el bot que ahora arranca lo que hay bajo la gota un segundo antes de que funda (`smelterBot.ts`). Se midió con el fuego y el hielo por impacto de T-084 (0.28.3), que contra Chernobyl casi no cambiaban nada; la tabla de arriba es de 0.28.0.
+
+| Nivel base | Ballestas | Ganadas (antes) | Partida | Pelea con él (la más larga) | Casillas fundidas (antes) | Llega a la columna (antes) | Cruza toda la defensa | Perdidas: en su pelea / antes |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Sin ballestas | 5 de 10 (10) | 15,8 min | 167 s (232 s) | 11,7 (4,3) | 0,2 (4,7) | 8 de 10 | 5 / 0 |
+| 6 | Sin mejorar | 2 de 10 (8) | 16,4 min | 175 s (211 s) | 10,7 (5,4) | 0 (3,6) | 9 de 10 | 8 / 0 |
+| 6 | Al máximo | 2 de 10 (8) | 14,9 min | 184 s (232 s) | 12,1 (4,8) | 0 (4,2) | 7 de 7 | 5 / 3 |
+| 8 | Sin ballestas | 10 de 10 (10) | 13 min | 96 s (98 s) | 5,9 (2) | 1,8 (7) | 0 de 10 | 0 / 0 |
+| 8 | Sin mejorar | 9 de 10 (10) | 13,3 min | 111 s (185 s) | 7,5 (2,7) | 1,5 (6,3) | 2 de 10 | 1 / 0 |
+| 8 | Al máximo | 9 de 10 (10) | 12,9 min | 113 s (193 s) | 7,6 (4,1) | 1,5 (4,9) | 1 de 10 | 1 / 0 |
+| 10 | Sin ballestas | 10 de 10 (10) | 11,2 min | 78 s (79 s) | 3 (2) | 4,1 (7) | 0 de 10 | 0 / 0 |
+| 10 | Sin mejorar | 10 de 10 (10) | 11,3 min | 84 s (96 s) | 4,5 (2,1) | 2,4 (6,9) | 0 de 10 | 0 / 0 |
+| 10 | Al máximo | 10 de 10 (10) | 11,1 min | 79 s (95 s) | 3,6 (1,5) | 4,3 (7,5) | 0 de 10 | 0 / 0 |
+
+- **Ya no es flojo con nivel base 8 o más:** llega a la defensa (columna 1 a 4, antes moría en la 7) y funde el doble o el triple de casillas, aunque se le sigue ganando.
+- **Con nivel base 6 es muy duro:** 5 de 10 sin ballestas y 2 de 10 con ellas; las perdidas acaban con el jefe al 2–37 % de vida, casi siempre ya al rojo vivo. Para Carmine: si se quiere ganable con nivel base 6, lo primero que se toca es el rojo vivo (que empiece más abajo o acelere menos).
+- **La pelea pasa de 3 minutos de media solo con nivel base 6** (167–184 s; la más larga, 232 s).
+- **Del bloque del brote, sin ballestas:** nivel base 5, 0 de 10 (antes 1); 6, 5 de 10 (antes 10); 7, 10 de 10; 8, 10 de 10; 10, 10 de 10. Con ballestas: 5, 0; 6, 2; 7, 5; 8, 9; 10, 10.
+
 Las tablas de "Simulación (T-079)" se midieron sin el jefe; desde T-080 su ronda 8 lo trae, y sus bloques de la simulación también. Con la investigación del nivel 10 y sin ballestas quedan así: nivel base 5, 1 de 10 (la ronda más larga, 173 s); 6, 10 de 10 (14,8 min, 166 s); 7, 10 de 10 (13,7 min, 141 s); 8, 10 de 10 (12,5 min, 109 s); 10, 10 de 10 (11 min, 87 s). Ninguna ronda pasa de 4 minutos.
 
 ## Tropas (T-078)
@@ -144,12 +165,14 @@ Cómo queda:
 - **Entra por la derecha** en la ronda 8, tras su escolta de Copycat de nivel 10 (CH-08), como los jefes de los brotes 1 a 4: sale del agujero detrás de sus dos Bricks, uno tras otro, y dice su frase al asomar. En la ronda 7 se prepara a la derecha avivando el horno.
 - **Camina muy despacio (CH-03):** 0,05 casillas/s (Michelangelo despierto va a 0,06).
 - **Mucha vida (CH-03):** 14.000 (15.400 con la fuerza de todos).
-- **Su guardia (CH-05):** dos Bricks de nivel 8 delante de él, en su carril; cambian de carril con él. Si cae uno, forja otro a los 20 s en su sitio. Las semillas le dan a la guardia; el virote le llega con su tercio.
+- **Su guardia (CH-05):** dos Bricks de nivel 8 delante de él, en su carril; cambian de carril con él. Si cae uno, forja otro a los 12 s en su sitio (20 s hasta T-085). Las semillas le dan a la guardia; el virote le llega con su tercio.
 - **Funde lo que tiene delante (CH-09):** cuando el primero de la fila toca algo sembrado, se para la fila entera y él lo derrite por encima de su guardia (200 por segundo, 220 con la fuerza de todos: una disparadora dura un par de segundos; un muro, bastante más). No muerde, y los Bricks de su guardia tampoco. Una mina estalla al llegar la fila, como con cualquiera.
 - **La casilla en la que entra queda fundida (CH-07):** escoria, una por columna, la de su camino. Lo que hubiera ahí se pierde sin devolver nada. No se siembra, no se monta, no se recoloca ahí ni cabe el muro de hielo, hasta que acaba la partida; la granada sí, que no ocupa nada.
 - **Serpentea (CH-04):** cada 2 columnas se pasa en diagonal al carril de al lado, al azar (en los bordes, hacia dentro). La casilla siguiente de su camino brilla al rojo desde que se decide, y más fuerte en los últimos 4 s, con una gota flotando encima que la señala por encima de su guardia, así que da tiempo a arrancar o recolocar lo que haya: se puede hasta que se funde.
-- **Enfurecido (CH-06)** por debajo de la mitad de la vida: cambia de carril en cada columna y forja a su guardia en 12 s.
-- **Frases:** al entrar, "Hoy toca borrarlo todo."; al fundir una casilla, "Esta ya no arranca."; al forjar un Brick, "Otro ladrillo."; al caer, "Me... enfrío..."
+- **Enfurecido (CH-06)** por debajo de la mitad de la vida: cambia de carril en cada columna y forja a su guardia en 8 s (12 s hasta T-085).
+- **Escupe metal fundido (CH-11, T-085)** enfurecido: a los 2 s de enfurecerse y luego cada 9 s, una gota a una casilla de su camino 2 o 3 columnas por delante del primero de su fila, mejor donde hay algo sembrado (si no, al azar entre las dos). La casilla brilla al rojo 3 s con su gota encima, como la que va a pisar, y luego se funde: lo que haya se pierde sin devolver nada y queda escoria hasta el final de la partida. Da tiempo a arrancar o recolocar lo de ahí. Una gota cada vez; nunca a una casilla ya fundida.
+- **Al rojo vivo (CH-10, T-085)** con un 30 % de vida o menos: anda un 50 % más deprisa, él y su guardia. Su barra marca dónde pasa y se pone más clara.
+- **Frases:** al entrar, "Hoy toca borrarlo todo."; al fundir una casilla, "Esta ya no arranca."; al forjar un Brick, "Otro ladrillo."; al escupir, a veces, "¡Ahí va, recién fundido!"; al ponerse al rojo vivo, "¡Al rojo vivo!"; al caer, "Me... enfrío..."
 - **Al vencerlo** caen todos con él y se gana el brote. Si cruza el jardín, se pierde la partida; un Brick de su guardia que cruza resta una vida, como cualquier tropa.
 
 ### Lo que lo distingue de los anteriores
@@ -198,4 +221,4 @@ Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelv
 
 ## Decisiones
 
-En sus tasks: B7-01 a B7-06 (T-078), BK-01 a BK-06 (T-079) y CH-01 a CH-08 (T-080).
+En sus tasks: B7-01 a B7-06 (T-078), BK-01 a BK-06 (T-079), CH-01 a CH-09 (T-080) y CH-10 a CH-12 (T-085, Chernobyl más duro).

@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.29.0 | 16 dic 2026 | T-085 | Chernobyl, más duro: forja sus Bricks antes (12 s, y 8 s enfurecido), enfurecido escupe metal fundido que funde una casilla por delante de su fila y, con un 30 % de vida o menos, se pone al rojo vivo y anda un 50 % más deprisa. |
 | 0.28.3 | 16 dic 2026 | T-084 | El fuego y el hielo se acumulan por impacto, no por cañones: cada semilla frena un 10 % hasta el 30 %, y quema un tercio de lo de una de 1 cañón de su nivel hasta lo entero, venga de la planta que venga. |
 | 0.28.2 | 16 dic 2026 | — | Patty habla como Patty en el Invernadero: en su Laboratorio y en la mesa de investigación cuenta cosas de sus plantas y sus ideas, no cómo funciona el juego. |
 | 0.28.1 | 16 dic 2026 | T-084 | El fuego y el hielo de las disparadoras infundidas se acumulan: cada semilla suma un tercio de su quemadura o de lo que frena, hasta lo de antes (con 1 cañón, un 10 % por semilla hasta el 30 %), así que más cañones queman y frenan antes. |

@@ -527,6 +527,9 @@ export const es = {
     /** Chernobyl (T-080): fundiendo lo que tiene delante (CH-09) o forjando un Brick para su guardia (CH-05), y en su fase 2. */
     smelting: (enraged: boolean): string => (enraged ? '¡Fundiendo! · fase 2' : '¡Fundiendo!'),
     forging: (enraged: boolean): string => (enraged ? 'Forja un Brick · fase 2' : 'Forja un Brick'),
+    /** Chernobyl (T-085): mientras brilla el metal que escupio (CH-11), y al rojo vivo (CH-10), con lo que acelera. */
+    spitting: '¡Metal fundido!',
+    redHot: (percent: string) => `¡Al rojo vivo! · +${percent}`,
   },
 
   level: {
@@ -1499,6 +1502,9 @@ export const es = {
     escape: 'Borrado desde el principio.',
     cheer: 'Todo al rojo. Así me gusta.',
     preparing: 'Avivando el horno… Hoy no arranca nada.',
+    /** T-085: al escupir metal fundido (CH-11), de vez en cuando, y al ponerse al rojo vivo (CH-10). */
+    spit: '¡Ahí va, recién fundido!',
+    rush: '¡Al rojo vivo!',
     shouts: { escort: '¡Ladrillos, delante! ¡Los demás, a cubierto!' },
   },
 
@@ -1650,6 +1656,13 @@ export const es = {
       guard: 'Su guardia',
       guardValue: (count: number, level: number) => `${count} Bricks de nivel ${level}`,
       guardNote: (time: string) => `van delante y paran tus semillas; si cae uno, forja otro en ${time}`,
+      /** T-085: escupe metal fundido enfurecido (CH-11) y anda mas deprisa al rojo vivo (CH-10). */
+      metal: 'Escupe',
+      metalValue: (time: string) => `Metal fundido cada ${time}`,
+      metalNote: (ahead: string, time: string) => `enfurecido; cae ${ahead} casillas por delante de su fila, brilla ${time} y funde lo que haya`,
+      rush: 'Al rojo vivo',
+      rushValue: (percent: string) => `Anda un ${percent} más deprisa`,
+      rushNote: (percent: string) => `con un ${percent} de vida o menos`,
     },
     tags: {
       waiting: 'Esperando a un enemigo',

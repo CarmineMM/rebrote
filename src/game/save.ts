@@ -54,9 +54,10 @@ export const SAVE_KEY = 'partida';
  * (`MatchState.runners`): la ultima preparacion en que se tiro, los regalos dados y el que espera a salir. La 24 (T-083), lo
  * investigado en la mesa con que empezo (`MatchState.research`). La 25 (T-080), Chernobyl: las casillas fundidas
  * (`MatchState.slag`), su camino, lo que funde y la guardia que forja (`Enemy.smelter`), y los Bricks de su guardia
- * (`Enemy.guard`); el brote 7 deja de estar en preparacion: con ella se descartan tambien las del brote 7 sin jefe.
+ * (`Enemy.guard`); el brote 7 deja de estar en preparacion: con ella se descartan tambien las del brote 7 sin jefe. La 26 (T-085), Chernobyl
+ * mas duro: el metal que escupio, lo que le falta para escupir y si va al rojo vivo (`Smelter.spit`, `spitMs`, `rushing`).
  */
-export const SAVE_VERSION = 25;
+export const SAVE_VERSION = 26;
 
 export interface SavedGame {
   readonly version: number;
@@ -220,7 +221,8 @@ const isStatue = (value: unknown): value is Statue =>
 
 /**
  * Chernobyl (T-080): su camino (un carril o null por columna, decidido de derecha a izquierda, con la ultima siempre decidida),
- * lo que funde, lo que le falta para forjar y si ya se enfurecio.
+ * lo que funde, lo que le falta para forjar y si ya se enfurecio; y (T-085) el metal que escupio, lo que le falta para escupir
+ * y si va al rojo vivo.
  */
 const isSmelter = (value: unknown): value is Smelter => {
   if (!isRecord(value) || !Array.isArray(value.path) || value.path.length !== BOARD.columns) return false;
@@ -231,7 +233,10 @@ const isSmelter = (value: unknown): value is Smelter => {
     path.every((lane, col) => (col < decided ? lane === null : isLane(lane))) &&
     isNullOr(value.melting, isCell) &&
     isNullOr(value.forgeMs, (ms) => isNumber(ms) && ms >= 0) &&
-    typeof value.enraged === 'boolean'
+    typeof value.enraged === 'boolean' &&
+    typeof value.rushing === 'boolean' &&
+    isNullOr(value.spit, (spit) => isRecord(spit) && isCell(spit.cell) && isNumber(spit.ms) && spit.ms >= 0) &&
+    isNullOr(value.spitMs, (ms) => isNumber(ms) && ms >= 0)
   );
 };
 

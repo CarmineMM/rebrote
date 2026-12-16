@@ -413,6 +413,8 @@ export const en: Dictionary = {
     flying: 'In the air!',
     smelting: (enraged) => (enraged ? 'Melting! · phase 2' : 'Melting!'),
     forging: (enraged) => (enraged ? 'Forging a Brick · phase 2' : 'Forging a Brick'),
+    spitting: 'Molten metal!',
+    redHot: (percent) => `Red-hot! · +${percent}`,
   },
 
   level: {
@@ -1122,6 +1124,8 @@ export const en: Dictionary = {
     escape: 'Wiped from the very start.',
     cheer: 'All red-hot. Just how I like it.',
     preparing: 'Stoking the furnace… nothing boots today.',
+    spit: 'Here it comes, fresh from the furnace!',
+    rush: 'Red-hot!',
     shouts: { escort: 'Bricks, up front! Everyone else, take cover!' },
   },
 
@@ -1252,6 +1256,12 @@ export const en: Dictionary = {
       guard: 'Its guard',
       guardValue: (count, level) => `${count} level ${level} Bricks`,
       guardNote: (time) => `they march in front and stop your seeds; if one falls, it forges another in ${time}`,
+      metal: 'Spits',
+      metalValue: (time) => `Molten metal every ${time}`,
+      metalNote: (ahead, time) => `when enraged; it lands ${ahead} tiles ahead of his line, glows for ${time} and melts whatever is there`,
+      rush: 'Red-hot',
+      rushValue: (percent) => `Walks ${percent} faster`,
+      rushNote: (percent) => `at ${percent} health or less`,
     },
     tags: {
       waiting: 'Waiting for an enemy',

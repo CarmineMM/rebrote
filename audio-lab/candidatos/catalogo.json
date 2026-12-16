@@ -3220,6 +3220,57 @@
       ]
     },
     {
+      "id": "chernobylSpit",
+      "about": "Chernobyl escupe metal fundido (T-085): un blorp humedo y ronco desde la garganta y el siseo de la gota al caer",
+      "spec": {
+        "bus": "world",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.6,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/chernobylSpit",
+          "source": "Kenney Sci-Fi Sounds: `slime_000.ogg` (velocidad 0.6, sin agudos por encima de 2500 Hz) + jsfxr: receta `blorp` (-5 dB) + jsfxr: receta `sizzle` (-7 dB, +260 ms)",
+          "seconds": 0.889
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/chernobylSpit/1",
+          "source": "Kenney Sci-Fi Sounds: `slime_001.ogg` (recortado 0-450 ms, velocidad 0.55, sin agudos por encima de 2200 Hz) + Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (velocidad 0.7, -8 dB, +200 ms) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 150-800 ms, -7 dB, +240 ms)",
+          "seconds": 1.013,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/chernobylSpit/2",
+          "source": "jsfxr: receta `blorp` (velocidad 0.85) + jsfxr: receta `spit` (velocidad 0.6, -6 dB, +60 ms) + jsfxr: receta `fizz` (-6 dB, +230 ms) + jsfxr: receta `sizzle` (-10 dB, +300 ms)",
+          "seconds": 0.927,
+          "recipes": [
+            {
+              "name": "blorp",
+              "code": "11111mqnbfpRtowKzrRpCopGyBNmVgKHF5A8hrXKwZSAxhxXoHByv9kUZv6pcpzevMdVxSGFNuGBdhVYRpgiVjexK7kUzkynxShwwQW28PtXX3kFUsXEhoD"
+            },
+            {
+              "name": "spit",
+              "code": "7BMHBGAc8o7hqpxpjq6RL1FGMWx2W8h6f9jmT3i5Mo6ferVE7CxcPWAEuWfxPjEQ4ghmvSXmnHxoDsKUAaaqZtm5vEdygJkEcsWnwyKhPJ4MqHtnzQTsavg9V"
+            },
+            {
+              "name": "fizz",
+              "code": "7BMHBGL5rZbg8FVXPRuUAZvqJrahwp7mjPaVq6A1wUAN5ZmiLeeQXWDPKcWb9DA9vCiKQgw7ccpFcQJPR5XgiQ2iXge8nYN3Xbw4Pch4WCPLY8YqZMd8Nat9m"
+            },
+            {
+              "name": "sizzle",
+              "code": "7GQhofh85QrmxSxWVixDtRvrKJpjWa5aannuV6BEKCVwerkA1xd5eF9UoAALY545Q3oacgfNnof3EtQr5fUqFNmtrY99LURBwiDKdQzFWKMTaF6M8ftNiNwWX"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "relocate",
       "about": "Recolocar una disparadora (T-021): sale de la tierra con un tirón y se vuelve a plantar con un bloop",
       "spec": {

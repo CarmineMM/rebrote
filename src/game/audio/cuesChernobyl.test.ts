@@ -1,15 +1,15 @@
 /**
  * Lo que suena con Chernobyl, el Fundidor (T-080): sus eventos (`combatCues`), sus pisadas (`chernobylSteps`) y el crepitar
- * de lo que funde (`meltCrackles`), con el combate de verdad.
+ * de lo que funde (`meltCrackles`), con el combate de verdad; y, mas duro (T-085), la gota que escupe y su horno al rojo vivo.
  */
 import { describe, expect, it } from 'vitest';
 import { CHERNOBYL_STEPS, MELT_CRACKLE } from '../config/audio';
-import { BOARD, ENEMIES } from '../config/balance';
+import { BOARD, CHERNOBYL, ENEMIES } from '../config/balance';
 import type { Cell } from '../core/board';
-import { stepCombat, type CombatEvent, type Enemy } from '../core/combat';
+import { enemyMaxHp, stepCombat, type CombatEvent, type Enemy } from '../core/combat';
 import { createMatch, createPlant, type MatchState, type Sown } from '../core/match';
 import { meltDps, spawnSmelter } from '../core/smelter';
-import { chernobylSteps, combatCues, meltCrackles } from './cues';
+import { chernobylSteps, combatCues, meltCrackles, type SfxCue } from './cues';
 import { panAt } from './voices';
 
 const ids = (cues: ReadonlyArray<{ id: string }>) => cues.map((cue) => cue.id);
@@ -150,5 +150,73 @@ describe('Chernobyl suena (T-080)', () => {
     const crackles = heard.filter((id) => id === 'chernobylCrackle').length;
     expect(crackles).toBeGreaterThanOrEqual(Math.floor(meltingMs / MELT_CRACKLE.everyMs) - 1);
     expect(crackles).toBeLessThanOrEqual(Math.ceil(meltingMs / MELT_CRACKLE.everyMs) + 1);
+  });
+});
+
+/** Chernobyl a `fraction` de su vida: con la mitad o menos, enfurecido; con un 30 % o menos, ademas al rojo vivo. */
+function atHealth(state: MatchState, fraction: number): MatchState {
+  return { ...state, enemies: state.enemies.map((e) => (e.kind === 'chernobyl' ? { ...e, hp: enemyMaxHp('chernobyl') * fraction } : e)) };
+}
+
+/** Avanza el combate de verdad en pasos de 50 ms durante `ms`, con lo que pasa y lo que suena en cada paso. */
+function listen(state: MatchState, ms: number): Array<{ events: readonly CombatEvent[]; cues: SfxCue[] }> {
+  const steps: Array<{ events: readonly CombatEvent[]; cues: SfxCue[] }> = [];
+  let current = state;
+  for (let t = 0; t < ms; t += 50) {
+    const step = stepCombat(current, 50, RANDOM);
+    steps.push({ events: step.events, cues: combatCues(step.events, current) });
+    current = step.state;
+  }
+  return steps;
+}
+
+describe('Chernobyl mas duro suena (T-085)', () => {
+  it('la gota que escupe suena desde el, y la casilla en la que cae cruje desde su columna, como la que funde al entrar', () => {
+    const state = fight();
+    const chernobyl = boss(state);
+    const cell = { lane: LANE, col: 5 };
+    expect(combatCues([{ type: 'spitThrown', enemyId: chernobyl.id, cell }], state)).toEqual([{ id: 'chernobylSpit', pan: panAt(chernobyl.x, BOARD.columns) }]);
+    expect(combatCues([{ type: 'spitLanded', enemyId: chernobyl.id, cell, lost: false }], state)).toEqual([{ id: 'chernobylSlag', pan: panAt(5.5, BOARD.columns) }]);
+  });
+
+  it('si la gota cae sobre algo, suena tambien lo que se rompe, una vez cada cosa', () => {
+    const cell = { lane: LANE, col: 5 };
+    const plant = put(fight(), cell, createPlant());
+    const events: CombatEvent[] = [
+      { type: 'spitLanded', enemyId: boss(plant).id, cell, lost: true },
+      { type: 'plantDestroyed', cell },
+    ];
+    expect(ids(combatCues(events, plant))).toEqual(['chernobylSlag', 'plantDestroyed']);
+    const wall = put(fight(), cell, { kind: 'wall', hp: 100 });
+    expect(ids(combatCues(events, wall))).toEqual(['chernobylSlag', 'wallBreak']);
+  });
+
+  it('al rojo vivo ruge su horno otra vez: una sola si se enfurece en el mismo paso, y nada si cae', () => {
+    const state = fight();
+    const chernobyl = boss(state);
+    const rushing: CombatEvent = { type: 'smelterRushing', enemyId: chernobyl.id };
+    expect(combatCues([rushing], state)).toEqual([{ id: 'chernobylRage', pan: panAt(chernobyl.x, BOARD.columns) }]);
+    expect(ids(combatCues([{ type: 'smelterEnraged', enemyId: chernobyl.id }, rushing], state))).toEqual(['chernobylRage']);
+    const killed: CombatEvent = { type: 'enemyKilled', enemyId: chernobyl.id, kind: 'chernobyl', clone: false, at: { x: chernobyl.x, y: LANE + 0.5 } };
+    expect(ids(combatCues([rushing, killed], state))).toEqual(['chernobylDefeated']);
+  });
+
+  it('en el combate de verdad, de golpe al rojo vivo (y enfurecido a la vez), el horno ruge una sola vez', () => {
+    const heard = listen(atHealth(straight(fight(8.6)), CHERNOBYL.rush.below), 2000).flatMap((step) => ids(step.cues));
+    expect(heard.filter((id) => id === 'chernobylRage')).toHaveLength(1);
+  });
+
+  it('en el combate de verdad, enfurecido escupe a lo sembrado: el blorp al escupir y, al caer, el crujido y lo que se pierde', () => {
+    const cell = { lane: LANE, col: 5 };
+    const start = put(atHealth(straight(fight(7.6)), 0.45), cell, createPlant());
+    const steps = listen(start, CHERNOBYL.spit.firstMs + CHERNOBYL.spit.warnMs + 500);
+    const thrown = steps.filter((step) => step.events.some((e) => e.type === 'spitThrown'));
+    const landed = steps.filter((step) => step.events.some((e) => e.type === 'spitLanded'));
+    expect(thrown).toHaveLength(1);
+    expect(landed).toHaveLength(1);
+    expect(ids(thrown[0].cues)).toContain('chernobylSpit');
+    expect(landed[0].cues).toEqual(expect.arrayContaining([{ id: 'chernobylSlag', pan: panAt(5.5, BOARD.columns) }]));
+    expect(ids(landed[0].cues).filter((id) => id === 'chernobylSlag' || id === 'plantDestroyed')).toEqual(['chernobylSlag', 'plantDestroyed']);
+    expect(steps.flatMap((step) => ids(step.cues)).filter((id) => id === 'chernobylSpit')).toHaveLength(1);
   });
 });

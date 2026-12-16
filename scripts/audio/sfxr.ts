@@ -185,6 +185,10 @@ export const RECIPES = {
     about: 'Bip grave y ronco de diente de sierra con un filtro resonante, algo metalico: una silaba de Chernobyl (T-080)',
     params: { wave_type: 1, p_env_sustain: 0.07, p_env_punch: 0.25, p_env_decay: 0.12, p_base_freq: 0.2, p_freq_ramp: -0.06, p_vib_strength: 0.25, p_vib_speed: 0.55, p_lpf_freq: 0.36, p_lpf_resonance: 0.55, p_hpf_freq: 0.04 },
   },
+  blorp: {
+    about: 'Burbuja gorda y ronca que sube y vuelve a caer, con un temblor humedo: una gota de metal fundido que sale de la garganta (T-085)',
+    params: { wave_type: 0, p_env_sustain: 0.08, p_env_punch: 0.35, p_env_decay: 0.2, p_base_freq: 0.17, p_freq_ramp: 0.2, p_freq_dramp: -0.25, p_duty: 0.4, p_vib_strength: 0.3, p_vib_speed: 0.6, p_lpf_freq: 0.3, p_lpf_resonance: 0.6, p_hpf_freq: 0.02 },
+  },
 } satisfies Record<string, SfxrRecipe>;
 
 export type RecipeName = keyof typeof RECIPES;

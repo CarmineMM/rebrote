@@ -10,7 +10,8 @@
  * puede vencer: al vaciarse vuelve llena) y se ve gris y quieta; despierto se le encienden las grietas y late, y mientras muerde
  * sin pararse lo dice como Morris. La de Melissa (T-065), un sobre con su lacre: tras su escudo, como la de Michelangelo dormido;
  * en la pelea dice que va a saltos y, mientras vuela, que esta en el aire. La de Chernobyl (T-080), un lingote al rojo sobre carbon,
- * marca donde se enfurece y dice si esta fundiendo (y entonces late) o forjando un Brick. Lo que pierde se ve primero
+ * marca donde se enfurece y donde se pone al rojo vivo (T-085), y dice si esta fundiendo o brilla el metal que escupio (y entonces
+ * late), si forja un Brick o, al rojo vivo, cuanto acelera (y se pone mas roja). Lo que pierde se ve primero
  * en claro y luego se va; derrotado, lo dice cada uno a su manera. React solo pinta: la vida vive en core y llega por
  * EventBus.
  */
@@ -44,7 +45,8 @@ export function BossBar({ boss }: BossBarProps) {
     (veiled ? ' is-hidden' : buried ? ' is-buried' : '') +
     (asleep ? ' is-asleep' : awake ? ' is-awake' : '') +
     (!down && statue?.flying === true ? ' is-flying' : '') +
-    (!down && smelter?.melting === true ? ' is-melting' : '');
+    (!down && (smelter?.melting === true || smelter?.spitting === true) ? ' is-melting' : '') +
+    (!down && smelter?.rush ? ' is-red-hot' : '');
   const t = useText();
   // Michelangelo (T-056): dormido se recupera; despierto, si muerde sin pararse, lo dice como Morris.
   // Melissa (T-065): tras su escudo se recupera; en la pelea, a saltos o en el aire.
@@ -84,13 +86,17 @@ export function BossBar({ boss }: BossBarProps) {
                   : brood.rush !== null
                     ? t.boss.rushing(formatPercent(brood.rush - 1))
                     : t.boss.brood(formatSeconds(brood.everyMs))
-            : smelter?.melting
-              ? t.boss.smelting(enraged)
-              : smelter?.forging
-                ? t.boss.forging(enraged)
-                : enraged
-                  ? t.boss.phase2
-                  : t.boss.phase1;
+            : smelter?.spitting
+              ? t.boss.spitting
+              : smelter?.melting
+                ? t.boss.smelting(enraged)
+                : smelter?.forging
+                  ? t.boss.forging(enraged)
+                  : smelter?.rush
+                    ? t.boss.redHot(formatPercent(smelter.rush - 1))
+                    : enraged
+                      ? t.boss.phase2
+                      : t.boss.phase1;
   const width = { '--boss-hp': `${fraction * 100}%` } as CSSProperties;
 
   return (
