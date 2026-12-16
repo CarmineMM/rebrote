@@ -144,9 +144,9 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/config/balance/
 
-- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
+- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
-- `chernobylRounds.ts`: Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, con el Brick (T-079) y sin el jefe todavia.
+- `chernobylRounds.ts`: Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, con el Brick (T-079) y el jefe (T-080).
 - `creeperRounds.ts`: Guion del brote 1, Creeper (T-007 a T-009, T-047): sus rondas, grupo a grupo.
 - `elkClonerRounds.ts`: Guion del brote 2, Elk Cloner (T-025, T-026): sus rondas, grupo a grupo.
 - `enemies.ts`: Numeros de los enemigos (T-059, regla 2): cada tropa y jefe en `ENEMIES`, el salto y el oculto, la sobrecarga, el tope de enemigos a la vez, los versos, las copias, el nivel de los enemigos y su fuerza.
@@ -178,6 +178,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `levels.ts`: Regla de los niveles (T-035): todo lo que tiene nivel (disparadoras, enemigos, poderes y el nivel base) da premio cada `LEVEL_MILESTONES.every` niveles.
 - `match.ts`: Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`), `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`).
 - `melissaFight.ts`: La pelea a saltos de Melissa, la Mensajera (T-065, ML-10, Carmine, 13 dic 2026).
+- `morrisRetreat.ts`: La retirada de Morris (T-051, RT-01 a RT-07): al quedarle poca vida se da la vuelta, retrocede, cambia de carril bajo tierra y sale curado y con prisa.
 - `outbreaks.ts`: Brotes (T-018, ADR-0015): cada campana que acaba en un jefe ("Brote 1: Creeper").
 - `plants.ts`: Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`, `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus canones.
 - `powers.ts`: Poderes (T-021, ADR-0020): habilidades de un uso que se lanzan desde el panel izquierdo.
@@ -189,6 +190,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `seeds.ts`: Semillas (T-020): la moneda que el jugador se lleva de la partida, aparte de la de la partida (`MatchState.balance`).
 - `shop.ts`: Tienda (T-022; T-01 a T-04 decididas por Carmine el 22 nov 2026): donde se gastan las semillas (T-020).
 - `sleepers.ts`: Los jefes que esperan en el tablero desde la ronda 1 de su brote (T-056, T-061 y T-065): la estatua de Michelangelo y Melissa tras su escudo.
+- `smelter.ts`: Las reglas de Chernobyl, el Fundidor, jefe del brote 7 (T-080): su camino, su fila con la guardia, lo que funde y la escoria.
 - `speed.ts`: Velocidad del juego (T-048, ADR-0008).
 - `statue.ts`: Las reglas de ronda de los jefes que esperan en el tablero desde la ronda 1, puras (T-056: la estatua de Michelangelo; T-065: Melissa tras su escudo).
 - `statueTopple.ts`: Lo que pasa cuando un jefe dormido en el tablero se vacia (T-056, MI-03: la estatua de Michelangelo; T-065, ML-05: el escudo de Melissa): vuelve lleno, con un poco mas por cada pieza que dispara, y paga.
@@ -210,13 +212,16 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `look.ts`: Aspecto y ritmo del tablero (`LOOK`), atajos de desarrollo (`DEBUG`) y prueba de rendimiento (`STRESS`).
 - `plantPanel.ts`: Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`): la disparadora con su nivel y lo que cuesta subirla, el muro que se puede arrancar (T-046) o la ballesta de Ada, que no sube y se desmonta.
 - `sleepers.ts`: El jefe que espera en el tablero, en la escena del tablero (T-065, antes en `BoardScene.ts`): Michelangelo (T-056) o Melissa.
+- `smelterStage.ts`: Chernobyl en la escena del tablero (T-080): pinta la escoria y la casilla que brilla, y anima en su vista lo que cuentan sus eventos.
 - `state.ts`: Piezas del estado de la escena del tablero: claves de casilla, pulsar, arrastrar, recolocar y lo que abre una ficha.
+- `stress.ts`: La prueba de rendimiento en desarrollo (tecla H, T-002), sin Phaser: siembra gratis las primeras columnas y suelta muchos gusanos con mucha vida (`STRESS`).
 - `tourBoard.ts`: Lo que un tour de ayuda senala en el tablero, pasado a la pagina (`tourBoardOf`), y sus dibujos (`tourArtOf`).
 
 ## src/game/sim/
 
 - `bot.ts`: Bots para simular un brote entero (T-026) sin pantalla: juegan con las reglas de `core` como lo haria un jugador que sabe lo que hace, para ajustar el guion y comprobar que el escudo importa.
 - `outbreaks.sim.ts`: Simulacion de los brotes con bots (T-026): no va con `npm test`, sino con `npm run sim`, porque tarda.
+- `smelterBot.ts`: Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda.
 
 ## src/game/view/
 
@@ -238,6 +243,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `bugView.ts`: Vista de las tropas del brote 3 (T-038): `BugView`, que cumple `EnemyView`, pinta al Lurker (oculto como silueta morada que tiembla y se descubre en verde, LK-02) y al Skipper (salta: se agacha, vuela en curva y se aplasta).
 - `bulletView.ts`: Semilla en vuelo (`BulletView`: normal, de fuego o de hielo): sale de la boca del canon por su carril con su sombrita, impacta con un anillo del color del elemento y sale del tablero.
 - `canvasKit.ts`: Utilidades de pintado con Canvas 2D que comparten `textures.ts` y las formas de la disparadora (`shooters/`).
+- `chernobylArt.ts`: Arte de Chernobyl, el Fundidor (T-080), jefe del brote 7, sin Phaser: las tres propuestas de CH-02 (`CHERNOBYL_DESIGNS`).
+- `chernobylFigure.ts`: El cuerpo de Chernobyl en pantalla (T-080): monta sus piezas (`chernobylArt.ts`) en un contenedor y las pone en postura.
+- `chernobylOmen.ts`: Chernobyl preparandose a la derecha del jardin (T-080): `ChernobylOmen`, el `BossOmen` de su brote.
+- `chernobylTextures.ts`: Texturas de Chernobyl (T-080): las piezas del bicho (`chernobylArt.ts`) y lo que deja en el suelo (`slagArt.ts`).
+- `chernobylView.ts`: Vista de Chernobyl, el Fundidor (T-080): `ChernobylView`, que cumple `EnemyView`.
 - `creeperArt.ts`: Pintores del Creeper, sin Phaser (T-008, T-059, antes en `textures.ts`): la cabeza de monitor con sus caras y sus dos pantallas (`CREEPER_SCREEN`, `CREEPER_SCREENS`), los anillos y las rayas del gusano acelerado.
 - `creeperView.ts`: Creeper (T-008), jefe del brote 1.
 - `crossbowArt.ts`: Arte de la ballesta (T-064), el primer artilugio de Ada: su pintor (`paintCrossbow`) con la cuerda suelta o tensa, el virote que vuela (`paintBolt`) y el destello que deja en cada enemigo que atraviesa (`paintPierceFlash`).
@@ -279,6 +289,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `sceneryArt.ts`: Pintores del escenario de siempre, sin Phaser: cielo, sol, nubes, pajaros, copa del arbol, hojas, matas y flores.
 - `shaderWarmup.ts`: Compila en la carga los shaders del lote de imagenes de Phaser para cada numero de texturas (T-060, C2).
 - `shooterShape.ts`: Forma de la disparadora que usa el juego (T-016).
+- `slagArt.ts`: Arte de lo que deja Chernobyl en el suelo (T-080), sin Phaser: la escoria, la casilla al rojo, las gotas y el calor.
+- `slagView.ts`: Lo que Chernobyl deja en el suelo (T-080), en pantalla: `SlagField` pinta la escoria de cada casilla fundida (CH-07) y la casilla siguiente de su camino, que brilla al rojo (CH-04).
 - `sleeperMark.ts`: La casilla marcada de un jefe que espera en el tablero (T-056 y T-065): a la que saltara Michelangelo (MI-06, el suelo agrietado) o a la que volara Melissa (ML-03 y ML-10, su sombra).
 - `sleeperTextures.ts`: Texturas de los jefes que esperan en el tablero (T-056 y T-065): Michelangelo, la estatua (`michelangeloArt.ts`), y Melissa, la Mensajera (`melissaArt.ts`).
 - `spitView.ts`: Escupitajo del escupidor en vuelo (T-007): una gota de moco que sale bombeada de su boca y vuela a la izquierda por su carril, girando un poco, con una sombrita en el suelo.

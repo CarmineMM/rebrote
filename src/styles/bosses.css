@@ -258,6 +258,36 @@
   top: 13px; left: 6px; width: 5px; height: 6px; border-radius: 50%; background: #2a1a0c; box-shadow: 10px 0 0 #2a1a0c;
   animation: boss-blink 3.2s steps(1) infinite;
 }
+/* ---------- Chernobyl (T-080): un lingote al rojo sobre carbon; fundiendo, late en naranja; en su fase 2, arde ---------- */
+.round-info.is-boss-chernobyl .round-seed.is-boss {
+  border-radius: 3px; background: linear-gradient(160deg, #ffb35c, #ff7a1a 45%, #8a2a0c); border-color: #2a1410;
+  box-shadow: inset 0 -3px 0 -1px #3a2420, 0 0 6px rgba(255, 122, 26, 0.45);
+}
+.round-info.is-boss-chernobyl .round-seed.is-boss.is-current { background: radial-gradient(circle at 50% 55%, #fff2c0, #ff9a3c 40%, #8a2a0c); border-color: #2a1410; }
+.round-info.is-boss-chernobyl .round-seed.is-boss.is-done { background: radial-gradient(circle at 35% 30%, #d8dde6, #8a94a6 55%, #4a5262); border-color: #23272f; box-shadow: none; }
+.boss-bar.is-chernobyl {
+  --boss-edge: #ff7a1a; --boss-light: #ffe2b0; --boss-mid: #ff9a3c; --boss-dark: #a8300c;
+  background: linear-gradient(180deg, rgba(43, 29, 24, 0.95), rgba(24, 16, 13, 0.95));
+  transition: border-color 0.3s, box-shadow 0.3s, filter 0.3s;
+}
+.boss-bar.is-chernobyl .boss-label strong { color: #ffe2b0; text-shadow: 0 2px 0 #3a1a0c; }
+.boss-bar.is-chernobyl .boss-phase { color: #ffc98a; font-weight: 800; }
+.boss-bar.is-chernobyl.is-melting { animation: boss-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both, boss-forge 0.7s ease-in-out infinite; }
+.boss-bar.is-chernobyl.is-melting .boss-phase { color: #ffb35c; animation: boss-chew 0.45s ease-in-out infinite alternate; }
+.boss-bar.is-chernobyl.is-enraged { --boss-edge: #ff4d1a; --boss-mid: #ff6a1a; --boss-dark: #8a1a0c; }
+@keyframes boss-forge { 0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 8px rgba(255, 122, 26, 0.3); } 50% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 24px rgba(255, 122, 26, 0.9); } }
+/* Cara en miniatura: una cabeza de carbon con grietas al rojo y dos ojos de brasa, cejas fruncidas. */
+.boss-bar.is-chernobyl .boss-face {
+  width: 30px; height: 30px; border-radius: 45% 45% 40% 40%; border-color: #120a08;
+  background: radial-gradient(circle at 50% 80%, #ff7a1a, transparent 35%), radial-gradient(circle at 35% 30%, #5a4a44, #2b1d18 60%, #160e0b);
+}
+.boss-bar.is-chernobyl .boss-face::before {
+  inset: auto; top: 3px; left: 14px; width: 2px; height: 10px; background: #ff9a3c; transform: rotate(-20deg); border-radius: 1px; box-shadow: 0 0 4px #ff7a1a;
+}
+.boss-bar.is-chernobyl .boss-face::after {
+  top: 12px; left: 6px; width: 6px; height: 4px; border-radius: 0 0 50% 50%; background: #ffd23f; box-shadow: 10px 0 0 #ffd23f, 0 0 6px #ff7a1a;
+  animation: boss-blink 3.6s steps(1) infinite;
+}
 /* En un movil en horizontal la barra ya tapa parte del tablero: sin la fila de notas (el rotulo dice cuantos versos faltan). */
 @media (max-height: 560px) { .boss-verses { display: none; } }
 

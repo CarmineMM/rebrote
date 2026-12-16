@@ -15,6 +15,7 @@ import type { ElementType } from './plants';
 import { researchLevelCap } from './research';
 import { rollRunners } from './runners';
 import { creditRound } from './seeds';
+import { smelts, spawnSmelter } from './smelter';
 import { chooseLanding, findStatue, hasStatue, landStatue, sleepsOnBoard, statueColumnAt, wakeStatue } from './statue';
 
 /**
@@ -600,8 +601,10 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       waiting.push(next);
       return;
     }
-    current = spawnEnemy(current, next.kind, next.lane, spawnX, undefined, next.haste, next.level);
-    spawned.push(current.enemies[current.enemies.length - 1]);
+    // Chernobyl (T-080) sale con su guardia de Bricks delante (CH-05): el primero de la fila, por el agujero.
+    const count = current.enemies.length;
+    current = smelts(next.kind) ? spawnSmelter(current, next.lane, spawnX) : spawnEnemy(current, next.kind, next.lane, spawnX, undefined, next.haste, next.level);
+    spawned.push(...current.enemies.slice(count));
   };
   // T-026: en la ronda del jefe, cuando el jefe ya salio y cayo, los grupos que faltan (sus refuerzos) ya no salen, ni lo que
   // esperaba fuera (T-042), ni mas gusanos de Morris.

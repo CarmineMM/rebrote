@@ -1,0 +1,326 @@
+import { describe, expect, it } from 'vitest';
+import { BOARD, CHERNOBYL, ENEMIES, MINE } from '../config/balance';
+import { isMatchState } from '../save';
+import type { Cell } from './board';
+import { enemyMaxHp, isBoss, isEnraged, spawnEnemy, stepCombat, type CombatEvent, type Enemy } from './combat';
+import { coverGap } from './cover';
+import { createCrossbow } from './gadgets';
+import { cardPlay, createMatch, createMine, createPlant, uprootRefund, uprootSown, type MatchState, type Sown } from './match';
+import { grenadeBlocker, iceWallBlocker, relocateBlocker } from './powers';
+import { decidePath, glowEtaMs, glowingCell, guardOf, guardX, isMolten, laneOf, meltDps, spawnSmelter, type Smelter } from './smelter';
+
+/**
+ * Chernobyl, el Fundidor (T-080; CH-01 y CH-03 a CH-09 cerradas por Carmine el 16 dic 2026 con la recomendacion): entra con su
+ * guardia de Bricks delante, camina lentisimo por un camino que serpentea, funde lo que para a su fila y deja fundida la casilla
+ * en la que entra. Lo del guion (su ronda, su escolta), en `chernobyl.test.ts`.
+ */
+const LANE = 2;
+const RANDOM = () => 0.5;
+
+/** Partida del brote 7 en el ataque de su ultima ronda, sin nada sembrado. */
+function fight(): MatchState {
+  const state = createMatch(5000, 7, 'chernobyl', false, [
+    { id: 'relocate', level: 1 },
+    { id: 'iceWall', level: 1 },
+    { id: 'grenade', level: 1 },
+  ]);
+  return { ...state, round: { ...state.round, phase: 'attack' } };
+}
+
+/** El estado con `sown` en `at`. */
+function put(state: MatchState, at: Cell, sown: Sown | null): MatchState {
+  return { ...state, plants: state.plants.map((lane, l) => (l === at.lane ? lane.map((old, c) => (c === at.col ? sown : old)) : lane)) };
+}
+
+/** Chernobyl con su guardia, con el primero de la fila en `front` de `lane`. */
+const withSmelter = (front: number, lane = LANE, state = fight()): MatchState => spawnSmelter(state, lane, front);
+
+const boss = (state: MatchState): Enemy => state.enemies.find((e) => e.kind === 'chernobyl') as Enemy;
+const smelter = (state: MatchState): Smelter => boss(state).smelter as Smelter;
+
+/** Su camino ya decidido entero en `lane`, para las pruebas que no miran como serpentea. */
+function straight(state: MatchState, lane = LANE): MatchState {
+  const path = Array(BOARD.columns).fill(lane);
+  return { ...state, enemies: state.enemies.map((e) => (e.smelter ? { ...e, smelter: { ...e.smelter, path } } : e)) };
+}
+
+/** Avanza el combate en pasos de 50 ms durante `ms`, juntando los eventos. */
+function run(state: MatchState, ms: number): { state: MatchState; events: CombatEvent[] } {
+  const events: CombatEvent[] = [];
+  let current = state;
+  for (let t = 0; t < ms; t += 50) {
+    const step = stepCombat(current, 50, RANDOM);
+    current = step.state;
+    events.push(...step.events);
+  }
+  return { state: current, events };
+}
+
+/** Avanza hasta que pasa `type`, como mucho `ms`. */
+function until(state: MatchState, type: CombatEvent['type'], ms = 60_000): { state: MatchState; events: CombatEvent[]; at: number } {
+  const events: CombatEvent[] = [];
+  let current = state;
+  for (let t = 0; t < ms; t += 50) {
+    const step = stepCombat(current, 50, RANDOM);
+    current = step.state;
+    events.push(...step.events);
+    if (step.events.some((e) => e.type === type)) return { state: current, events, at: t + 50 };
+  }
+  throw new Error(`No paso ${type}`);
+}
+
+describe('Chernobyl, el Fundidor (T-080)', () => {
+  it('tiene los numeros de CH-03: 15 400 de vida con la fuerza de todos, 0,05 casillas/s y funde a 220 por segundo', () => {
+    expect(isBoss('chernobyl')).toBe(true);
+    expect(ENEMIES.chernobyl).toMatchObject({ hp: 14_000, speed: 0.05, reward: 0, biteDamage: 0 });
+    expect(Math.round(enemyMaxHp('chernobyl'))).toBe(15_400);
+    expect(meltDps()).toBeCloseTo(220);
+    expect(ENEMIES.chernobyl.speed).toBeLessThan(ENEMIES.michelangelo.speed);
+    // Funde antes de entrar en la casilla de lo que tiene delante.
+    expect(ENEMIES.chernobyl.reach).toBeGreaterThan(0.5);
+  });
+
+  it('sale con su guardia delante (CH-05): dos Bricks de nivel 8 en su carril, el primero donde sale cualquier tropa', () => {
+    const state = withSmelter(BOARD.columns + 0.75);
+    const guard = guardOf(state.enemies, boss(state).id);
+    expect(guard.map((g) => [g.kind, g.level, g.lane, g.guard?.slot])).toEqual([
+      ['brick', 8, LANE, 1],
+      ['brick', 8, LANE, 2],
+    ]);
+    expect(Math.min(...guard.map((g) => g.x))).toBeCloseTo(BOARD.columns + 0.75);
+    // En fila, pegados como una tropa a cubierto.
+    expect(boss(state).x - guard[0].x).toBeCloseTo(coverGap({ kind: 'brick', clone: false }, { kind: 'chernobyl', clone: false }));
+    expect(guard[0].x - guard[1].x).toBeCloseTo(coverGap({ kind: 'brick', clone: false }, { kind: 'brick', clone: false }));
+    expect(isMatchState(JSON.parse(JSON.stringify(state)))).toBe(true);
+  });
+
+  it('camina a su paso con su guardia, que no anda ni muerde por su cuenta', () => {
+    const start = straight(withSmelter(8.6));
+    const { state, events } = run(start, 4000);
+    expect(boss(start).x - boss(state).x).toBeCloseTo(ENEMIES.chernobyl.speed * 4, 5);
+    for (const g of guardOf(state.enemies, boss(state).id)) expect(g.x).toBeCloseTo(guardX(boss(state).x, g.guard?.slot ?? 0));
+    expect(events.filter((e) => e.type === 'bite')).toEqual([]);
+  });
+});
+
+describe('su camino serpentea (CH-04)', () => {
+  const entry = Array.from({ length: BOARD.columns }, (_, col) => (col === BOARD.columns - 1 ? LANE : null));
+
+  it('dos columnas por carril y luego, en diagonal, al de al lado; en el borde solo puede ir hacia dentro', () => {
+    expect(CHERNOBYL.turnEvery.calm).toBe(2);
+    // De la columna 0 a la 8: entra por el carril 2 y, con este azar, baja hasta el borde y vuelve hacia dentro.
+    expect(decidePath(entry, 0, false, RANDOM)).toEqual([4, 3, 3, 4, 4, 3, 3, 2, 2]);
+    expect(decidePath(entry, 0, false, () => 0)).toEqual([0, 1, 1, 0, 0, 1, 1, 2, 2]);
+  });
+
+  it('enfurecido, cambia de carril en cada columna (CH-06)', () => {
+    expect(decidePath(entry, 0, true, RANDOM)).toEqual([4, 3, 4, 3, 4, 3, 4, 3, 2]);
+  });
+
+  it('solo decide hasta donde le hace falta, y lo decidido no cambia', () => {
+    const near = decidePath(entry, 6, false, RANDOM);
+    expect(near).toEqual([null, null, null, null, null, null, 3, 2, 2]);
+    expect(decidePath(near, 0, true, () => 0).slice(6)).toEqual([3, 2, 2]);
+  });
+
+  it('la casilla siguiente de la fila brilla desde que se decide, y cada vez queda menos para que llegue', () => {
+    const start = withSmelter(7.5);
+    const first = run(start, 50).state;
+    expect(glowingCell(boss(first), first.enemies, boss(first).id)).toEqual({ lane: 3, col: 6 });
+    const later = run(first, 2000).state;
+    const eta = (s: MatchState) => glowEtaMs(boss(s), s.enemies) as number;
+    expect(eta(later)).toBeLessThan(eta(first));
+    expect(eta(first) - eta(later)).toBeCloseTo(2000, -2);
+  });
+
+  it('cada uno de la fila pasa al carril de la columna siguiente al entrar en ella con la punta: el primero, antes que el', () => {
+    const { state } = run(withSmelter(7.5), 12_000);
+    const path = smelter(state);
+    const [first, second] = guardOf(state.enemies, boss(state).id).sort((a, b) => a.x - b.x);
+    expect(first.x).toBeLessThan(7);
+    expect(first.lane).toBe(3);
+    expect(second.lane).toBe(laneOf(path, 'brick', second.x));
+    expect(boss(state).lane).toBe(LANE);
+  });
+});
+
+describe('funde lo que para a su fila (CH-09)', () => {
+  const glow = { lane: 3, col: 6 };
+
+  it('la fila se para cuando el primero lo toca y el lo funde, a 220 por segundo; los Bricks no muerden', () => {
+    const start = put(withSmelter(7.5), glow, createPlant());
+    const touched = until(start, 'meltStarted');
+    expect(touched.events).toContainEqual({ type: 'meltStarted', enemyId: boss(start).id, cell: glow });
+    // El primero se paro a su alcance de la disparadora.
+    const front = Math.min(...guardOf(touched.state.enemies, boss(start).id).map((g) => g.x));
+    expect(front).toBeCloseTo(glow.col + 0.5 + ENEMIES.brick.reach, 2);
+    const hp = (s: MatchState) => (s.plants[glow.lane][glow.col] as Sown).hp;
+    const melting = run(touched.state, 1000);
+    expect(hp(touched.state) - hp(melting.state)).toBeCloseTo(meltDps(), -1);
+    expect(boss(melting.state).x).toBeCloseTo(boss(touched.state).x);
+    expect(melting.events.filter((e) => e.type === 'bite')).toEqual([]);
+    // Al acabar de fundirla, la fila sigue.
+    const gone = until(melting.state, 'plantDestroyed');
+    const after = run(gone.state, 2000).state;
+    expect(boss(after).x).toBeLessThan(boss(gone.state).x);
+    expect(smelter(after).melting).toBeNull();
+  });
+
+  it('un muro aguanta mas que una disparadora: compra tiempo', () => {
+    const shooter = until(until(put(withSmelter(7.5), glow, createPlant()), 'meltStarted').state, 'plantDestroyed').at;
+    const wall = until(until(put(withSmelter(7.5), glow, { kind: 'wall', hp: 1200 }), 'meltStarted').state, 'plantDestroyed').at;
+    expect(wall).toBeGreaterThan(shooter * 3);
+  });
+
+  it('lo que brilla se puede arrancar hasta que se funde: devuelve la mitad y la fila no se para', () => {
+    const start = put(withSmelter(7.5), glow, createPlant());
+    const touched = until(start, 'meltStarted').state;
+    expect(uprootRefund(touched, glow)).toBeGreaterThan(0);
+    const uprooted = uprootSown(touched, glow);
+    const after = run(uprooted, 2000).state;
+    expect(boss(after).x).toBeLessThan(boss(touched).x);
+  });
+
+  it('una mina no la funde: estalla al llegar la fila, como con cualquiera', () => {
+    const start = put(withSmelter(7.5), glow, createMine('fire'));
+    const blast = until(start, 'mineExploded');
+    expect(blast.events.filter((e) => e.type === 'plantDestroyed')).toEqual([]);
+    const blasted = blast.events.find((e) => e.type === 'mineExploded') as Extract<CombatEvent, { type: 'mineExploded' }>;
+    expect(blasted.enemyIds.length).toBeGreaterThan(0);
+    expect(MINE.detectRadius).toBeGreaterThan(ENEMIES.brick.reach);
+  });
+});
+
+describe('la casilla fundida (CH-07)', () => {
+  /** Hasta que deja fundida la primera casilla: la de la columna 8 de su carril. */
+  const molten = () => until(withSmelter(8.2), 'cellMolten').state;
+  const cell = { lane: LANE, col: BOARD.columns - 1 };
+
+  it('la casilla en la que entra queda fundida', () => {
+    const state = molten();
+    expect(state.slag).toEqual([cell]);
+    expect(isMolten(state, cell)).toBe(true);
+    expect(boss(state).x).toBeLessThan(BOARD.columns);
+  });
+
+  it('una por columna y la de su camino: al cambiar de carril no funde la de al lado, y cada una brillo antes', () => {
+    let state = withSmelter(8.2);
+    const glowed = new Set<string>();
+    const events: CombatEvent[] = [];
+    while (boss(state).x > 1.5) {
+      const glow = glowingCell(boss(state), state.enemies, boss(state).id);
+      if (glow) glowed.add(`${glow.lane}:${glow.col}`);
+      const step = stepCombat(state, 50, () => 0);
+      state = step.state;
+      events.push(...step.events);
+    }
+    const { path } = smelter(state);
+    expect(new Set(path.filter((lane) => lane !== null)).size).toBeGreaterThan(1);
+    expect(new Set(state.slag.map((c) => c.col)).size).toBe(state.slag.length);
+    for (const c of state.slag) {
+      expect(path[c.col]).toBe(c.lane);
+      // La de su entrada no brilla: ahi sale.
+      if (c.col < BOARD.columns - 1) expect(glowed.has(`${c.lane}:${c.col}`)).toBe(true);
+    }
+    expect(events.some((e) => e.type === 'cellMolten' && e.lost)).toBe(false);
+  });
+
+  it('ahi no se siembra, no se monta, no se recoloca ni cabe el muro de hielo; la granada si, que no ocupa nada', () => {
+    const state = put(molten(), { lane: 0, col: 0 }, createPlant());
+    expect(cardPlay(state, 'shooter', cell).blocker).toBe('molten');
+    expect(cardPlay(state, 'fire', cell).blocker).toBe('molten');
+    expect(cardPlay(state, 'crossbow', cell).blocker).toBe('molten');
+    expect(relocateBlocker(state, { lane: 0, col: 0 }, cell)).toBe('molten');
+    expect(iceWallBlocker(state, cell)).toBe('molten');
+    expect(grenadeBlocker(state, cell)).toBeNull();
+    // Las de al lado, sin fundir, como siempre.
+    expect(cardPlay(state, 'shooter', { lane: LANE, col: 0 }).blocker).toBeNull();
+  });
+
+  it('dura hasta que acaba la partida y se guarda con ella', () => {
+    const state = run(molten(), 30_000).state;
+    expect(state.slag.length).toBeGreaterThan(1);
+    expect(state.slag[0]).toEqual(cell);
+    expect(isMatchState(JSON.parse(JSON.stringify(state)))).toBe(true);
+    expect(isMatchState({ ...state, slag: [{ lane: LANE, col: BOARD.columns }] })).toBe(false);
+  });
+
+  it('las tropas pasan por encima sin mas', () => {
+    const state = spawnEnemy({ ...molten(), enemies: [] }, 'copycat', LANE, BOARD.columns - 0.5);
+    const after = run(state, 2000).state;
+    expect(after.enemies[0].x).toBeLessThan(BOARD.columns - 0.5);
+  });
+});
+
+describe('su guardia (CH-05) y la fila', () => {
+  it('si le falta un Brick, lo forja a los 20 s en su sitio', () => {
+    const start = straight(withSmelter(8.6));
+    const slot1 = guardOf(start.enemies, boss(start).id).find((g) => g.guard?.slot === 1) as Enemy;
+    const missing = { ...start, enemies: start.enemies.filter((e) => e.id !== slot1.id) };
+    const forged = until(missing, 'guardForged');
+    expect(forged.at).toBeGreaterThanOrEqual(CHERNOBYL.guard.forgeMs.calm);
+    expect(forged.at).toBeLessThan(CHERNOBYL.guard.forgeMs.calm + 100);
+    const brick = guardOf(forged.state.enemies, boss(start).id).find((g) => g.guard?.slot === 1) as Enemy;
+    expect(brick).toMatchObject({ kind: 'brick', level: CHERNOBYL.guard.level });
+    expect(brick.x).toBeCloseTo(guardX(boss(forged.state).x, 1));
+    expect(smelter(forged.state).forgeMs).toBeNull();
+  });
+
+  it('las semillas le dan a la guardia; el virote le llega con su tercio', () => {
+    const start = put(put(straight(withSmelter(7.2)), { lane: LANE, col: 0 }, createPlant()), { lane: LANE, col: 1 }, createCrossbow());
+    const { events } = run(start, 6000);
+    const id = boss(start).id;
+    const hit = events.filter((e): e is Extract<CombatEvent, { type: 'hit' }> => e.type === 'hit');
+    expect(hit.length).toBeGreaterThan(0);
+    expect(hit.some((e) => e.enemyId === id)).toBe(false);
+    const bolts = events.filter((e): e is Extract<CombatEvent, { type: 'boltHit' }> => e.type === 'boltHit' && e.enemyId === id);
+    expect(bolts.length).toBeGreaterThan(0);
+    expect(bolts.every((e) => e.order === 2)).toBe(true);
+  });
+
+  it('quien llega por detras se queda detras de el: no se cuela en su fila', () => {
+    const start = spawnEnemy(straight(withSmelter(6)), 'copycat', LANE, 8.9);
+    const { state } = run(start, 10_000);
+    const copycat = state.enemies.find((e) => e.kind === 'copycat') as Enemy;
+    expect(copycat.x).toBeGreaterThanOrEqual(boss(state).x + coverGap({ kind: 'chernobyl', clone: false }, copycat) - 1e-6);
+  });
+});
+
+describe('enfurecido (CH-06)', () => {
+  it('por debajo de la mitad de su vida se enfurece una vez y forja en 12 s', () => {
+    const start = straight(withSmelter(8.6));
+    const half = { ...start, enemies: start.enemies.map((e) => (e.kind === 'chernobyl' ? { ...e, hp: enemyMaxHp('chernobyl') / 2 } : e)) };
+    const slot2 = guardOf(half.enemies, boss(half).id).find((g) => g.guard?.slot === 2) as Enemy;
+    const missing = { ...half, enemies: half.enemies.filter((e) => e.id !== slot2.id) };
+    const forged = until(missing, 'guardForged');
+    expect(forged.events.filter((e) => e.type === 'smelterEnraged')).toHaveLength(1);
+    expect(isEnraged(boss(forged.state))).toBe(true);
+    expect(forged.at).toBeGreaterThanOrEqual(CHERNOBYL.guard.forgeMs.enraged);
+    expect(forged.at).toBeLessThan(CHERNOBYL.guard.forgeMs.enraged + 100);
+  });
+});
+
+describe('cruzar o caer', () => {
+  it('si cruza el jardin, se pierde la partida', () => {
+    const state = straight(withSmelter(0.5));
+    const near = { ...state, enemies: state.enemies.filter((e) => !e.guard).map((e) => ({ ...e, x: 0.01 })) };
+    const { state: after, events } = run(near, 500);
+    expect(after.lives).toBe(0);
+    expect(events).toContainEqual(expect.objectContaining({ type: 'enemyEscaped', kind: 'chernobyl' }));
+  });
+
+  it('un Brick de su guardia que cruza resta una vida, como cualquier tropa', () => {
+    const state = straight(withSmelter(0.05));
+    const { state: after } = run(state, 2000);
+    expect(after.lives).toBe(state.lives - 1);
+    expect(guardOf(after.enemies, boss(state).id)).toHaveLength(1);
+  });
+
+  it('al caer el, cae su guardia con el', () => {
+    const state = straight(withSmelter(6));
+    const dying = { ...state, enemies: state.enemies.map((e) => (e.kind === 'chernobyl' ? { ...e, hp: 1, burn: { dps: 100, ms: 1000 } } : e)) };
+    const { state: after, events } = run(dying, 100);
+    expect(after.enemies).toEqual([]);
+    expect(events.filter((e) => e.type === 'enemyKilled')).toHaveLength(3);
+  });
+});

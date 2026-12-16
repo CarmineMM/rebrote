@@ -133,8 +133,8 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
     const order = [...STORY_ORDER];
     // Despues, lo del brote 5: la salida del refugio (T-057), en la ronda 1, lo que cuenta Boxer de Michelangelo (T-056), en
     // la 4, y la llegada de Ada al vencerlo (T-062). Y lo que cuenta de Melissa en la ronda 7 del brote 6 (T-065).
-    // Al final, lo que sale al vencer a Melissa (T-075).
-    expect(order.slice(-9)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'leaving', 'lore:michelangelo', 'michelangeloDown', 'lore:melissa', 'adaTrusts']);
+    // Al final, lo que sale al vencer a Melissa (T-075) y lo que cuenta Boxer de Chernobyl en la ronda 7 del brote 7 (T-080).
+    expect(order.slice(-10)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'leaving', 'lore:michelangelo', 'michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl']);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
   });
@@ -395,8 +395,9 @@ describe('llega Ada al caer Michelangelo (T-062)', () => {
   });
 
   it('se vuelven a ver desde el Invernadero, al final del brote 5, con su titulo', () => {
-    // Tras ellas, solo lo del brote 6: lo que cuenta Boxer de Melissa (T-065) y "Ada confia" (T-075).
-    expect(STORY_ORDER.slice(-3)).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts']);
+    // Tras ellas, solo lo del brote 6, lo que cuenta Boxer de Melissa (T-065) y "Ada confia" (T-075), y lo que cuenta de
+    // Chernobyl (T-080).
+    expect(STORY_ORDER.slice(-4)).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl']);
     expect(STORY_ORDER.indexOf('michelangeloDown')).toBeGreaterThan(STORY_ORDER.indexOf('lore:michelangelo'));
     expect(replayableStories([...before, 'michelangeloDown'])).toContain('michelangeloDown');
     expect(storyTitle(text('es'), 'michelangeloDown')).toBe('Ada');

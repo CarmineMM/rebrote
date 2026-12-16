@@ -10,15 +10,15 @@
  * (`coins.ts`).
  */
 import * as Phaser from 'phaser';
-import { actionCue, brickSteps, combatCues, grenadeTicks, mineTicks, roundCues } from '../audio/cues';
+import { actionCue, brickSteps, chernobylSteps, combatCues, grenadeTicks, meltCrackles, mineTicks, roundCues } from '../audio/cues';
 import { sfx } from '../audio/sfx';
-import { BOARD, ENEMIES, LIMITS, MINE, SHIELD } from '../config/balance';
+import { BOARD, LIMITS, MINE, SHIELD } from '../config/balance';
 import { cellAt, cellCenter, type BoardPoint, type Cell } from '../core/board';
 import { enemyMaxHp, enemyReward, isBoss, isDefeated, spawnEnemy, stepCombat, type BossKind, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
 import { coveredIds } from '../core/cover';
+import { isMolten } from '../core/smelter';
 import { rollKillReward, stepIncome } from '../core/economy';
 import {
-  cardCost,
   cardElement,
   cardPlay,
   cardTap,
@@ -156,7 +156,9 @@ import { tourArtOf, tourBoardOf } from './board/tourBoard';
 import { frontmost, infoOf, type Touched } from './board/info';
 import { plantPanelOf } from './board/plantPanel';
 import { bossInfo, overloadInfo, powersInfo, roundInfo } from './board/hud';
-import { DEBUG, LOOK, STRESS } from './board/look';
+import { DEBUG, LOOK } from './board/look';
+import { stressMatch } from './board/stress';
+import { SmelterStage, moltenLabelAt } from './board/smelterStage';
 import { SleeperStage } from './board/sleepers';
 import { cellKey, infoKey, keyCell, sameCell, type InfoTarget, type PlantDrag, type PlantPress, type Relocation, type SownInfoKind } from './board/state';
 
@@ -206,6 +208,7 @@ export class BoardScene extends Phaser.Scene {
   private speedBonus = 0;
   /** La casilla agrietada a la que saltara la estatua de Michelangelo (T-056, MI-06): solo en su brote. */
   private sleepers: SleeperStage | null = null;
+  private smelter: SmelterStage | null = null;
   /** La partida se perdio porque el Creeper cruzo el jardin (T-008). */
   private lostToBoss = false;
   /** Ultima barra del jefe enviada al HUD, para avisar solo cuando cambia. */
@@ -368,6 +371,7 @@ export class BoardScene extends Phaser.Scene {
     this.syncOmen(false);
     // T-056 y T-065: el jefe que espera en el tablero y su casilla marcada (si se carga en la preparacion, ya esta).
     this.sleepers = SleeperStage.create(this, this.fx, () => this.wormViews, this.match);
+    this.smelter = SmelterStage.create(this, this.fx, () => this.wormViews, this.match, (enemy) => this.addWormView(enemy, true));
 
     this.bindPointer();
     this.bindHud();
@@ -757,25 +761,15 @@ export class BoardScene extends Phaser.Scene {
     this.refreshHighlight();
   }
 
-  /** Siembra gratis las 4 primeras columnas (20 plantas) y suelta 60 gusanos con mucha vida. */
+  /** Siembra gratis las 4 primeras columnas (20 plantas) y suelta 60 gusanos con mucha vida (`stressMatch`). */
   private stressTest(): void {
     if (this.defeated || this.won) return;
     // Siembra en casillas que un arrastre a medias daria por vacias.
     this.cancelDrag();
-    for (let lane = 0; lane < BOARD.lanes; lane++) {
-      for (let col = 0; col < STRESS.plantColumns; col++) {
-        const cell = { lane, col };
-        if (sownAt(this.match, cell)) continue;
-        this.match = playCard(earn(this.match, cardCost('shooter')), 'shooter', cell);
-        this.addPlantView(cell, plantAt(this.match, cell) as Plant, true);
-      }
-    }
-    for (let i = 0; i < STRESS.enemies; i++) {
-      const lane = i % BOARD.lanes;
-      const x = STRESS.fromX + Math.floor(i / BOARD.lanes) * STRESS.gap;
-      this.match = spawnEnemy(this.match, 'worm', lane, x, ENEMIES.worm.hp * STRESS.hpFactor);
-      this.addWormView(this.match.enemies[this.match.enemies.length - 1], true);
-    }
+    const stress = stressMatch(this.match);
+    this.match = stress.match;
+    stress.sown.forEach((cell) => this.addPlantView(cell, plantAt(this.match, cell) as Plant, true));
+    stress.spawned.forEach((enemy) => this.addWormView(enemy, true));
     this.refreshHighlight();
   }
 
@@ -813,7 +807,7 @@ export class BoardScene extends Phaser.Scene {
     this.match = state;
     events.forEach((event) => this.showEvent(event));
     // Lo que suena (T-014) lo deciden las reglas de `cues.ts`: un disparo por planta, sin repetir lo que ya suena.
-    sfx.playCues([...combatCues(events, before), ...mineTicks(before, this.match), ...grenadeTicks(before, this.match), ...brickSteps(before, this.match)]);
+    sfx.playCues([...combatCues(events, before), ...mineTicks(before, this.match), ...grenadeTicks(before, this.match), ...brickSteps(before, this.match), ...chernobylSteps(before, this.match), ...meltCrackles(before, this.match)]);
 
     // Los que van a cubierto detras de un Brick (T-079) se pintan agachados.
     const covered = coveredIds(this.match.enemies);
@@ -848,6 +842,7 @@ export class BoardScene extends Phaser.Scene {
     this.emitPowers();
     if (this.match.lives !== livesBefore) this.emitLives();
     this.sleepers?.sync(this.match);
+    this.smelter?.sync(this.match);
     this.syncOmen(true);
     this.emitRound();
     this.emitBoss();
@@ -1001,6 +996,8 @@ export class BoardScene extends Phaser.Scene {
 
   /** La regla ya esta aplicada en el estado; aqui solo se anima. */
   private showEvent(event: CombatEvent): void {
+    // Lo de Chernobyl (T-080) lo anima `SmelterStage`, que saca tambien el Brick que forja.
+    if (this.smelter?.combatEvent(event)) return;
     switch (event.type) {
       case 'shot': {
         const plant = this.plantViews.get(cellKey(event.cell));
@@ -1505,7 +1502,9 @@ export class BoardScene extends Phaser.Scene {
     const plant = play.action === 'infuse' ? plantAt(this.match, cell) : null;
     const view = plant ? this.plantViews.get(cellKey(cell)) : undefined;
     if (!plant || !view) {
-      this.cardLabel.hide();
+      // Una casilla fundida (T-080) no se siembra, y lo dice.
+      if (play.blocker === 'molten') this.cardLabel.show(`molten:${cellKey(cell)}`, [{ text: text().board.molten, tone: 'blocked' }], ...moltenLabelAt(cell));
+      else this.cardLabel.hide();
       this.emitPreview(null);
       return;
     }
@@ -2054,16 +2053,17 @@ export class BoardScene extends Phaser.Scene {
       const cells = iceWallCellsIn(this.match, cell);
       const blocker = iceWallBlocker(this.match, cell);
       cells.forEach((c, i) => {
-        drawCell(this.highlight, c, sownAt(this.match, c) ? LOOK.highlightBlocked : LOOK.powerColors.iceWall, 0.25, 4);
+        drawCell(this.highlight, c, sownAt(this.match, c) || isMolten(this.match, c) ? LOOK.highlightBlocked : LOOK.powerColors.iceWall, 0.25, 4);
         const ghost = this.iceGhosts[i];
         if (blocker !== null || !ghost) return;
         const { screen, cellWidth } = plantPlacement(c);
         ghost.setPosition(screen.x, screen.y).setScale(iceBlockScale(cellWidth)).setDepth(entityDepth(screen.y)).setVisible(true);
       });
-      const taken = blocker === 'occupied' ? cells.find((c) => sownAt(this.match, c)) : undefined;
+      const taken = blocker === 'occupied' || blocker === 'molten' ? cells.find((c) => sownAt(this.match, c) || isMolten(this.match, c)) : undefined;
       if (taken) {
         const { screen, cellWidth } = plantPlacement(taken);
-        this.cardLabel.show(`ice:${cellKey(taken)}`, [{ text: text().board.iceBlocked, tone: 'blocked' }], screen.x, screen.y - cellWidth * 1.12, cellWidth);
+        const why = [{ text: isMolten(this.match, taken) ? text().board.molten : text().board.iceBlocked, tone: 'blocked' as const }];
+        this.cardLabel.show(`ice:${cellKey(taken)}`, why, screen.x, screen.y - cellWidth * 1.12, cellWidth);
       }
     } else {
       if (relocateSourceBlocker(this.match, cell) !== null) {
@@ -2172,7 +2172,7 @@ export class BoardScene extends Phaser.Scene {
     const foot = plantPlacement(to).screen;
     const labels = text().board;
     if (blocker === null) r.view.hover(to, 'ok', [{ text: labels.relocateHere, tone: 'ok' }], foot);
-    else if (blocker === 'occupied') r.view.hover(to, 'blocked', [{ text: labels.occupied, tone: 'blocked' }], foot);
+    else if (blocker === 'occupied' || blocker === 'molten') r.view.hover(to, 'blocked', [{ text: blocker === 'molten' ? labels.molten : labels.occupied, tone: 'blocked' }], foot);
     else r.view.hover(null, null);
   }
 

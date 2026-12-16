@@ -545,6 +545,92 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [digital('phaserDown3'), rpg('bookFlip1', { delayMs: 200 }), rpg('bookFlip2', { delayMs: 380, gainDb: -3 }), rpg('bookFlip3', { delayMs: 540, gainDb: -6 })],
     alternatives: [[sfxr('powerDown'), rpg('bookPlace2', { delayMs: 260 })], [scifi('explosionCrunch_000', { gainDb: -4 }), rpg('cloth4', { delayMs: 200 })]],
   },
+  chernobylStep: {
+    about: 'Pisada de Chernobyl (T-080): un golpe de hierro grave y lento, con el suelo que retumba (tres variantes)',
+    pick: [0, 1, 2].map((i) => [
+      impact(`impactMetal_heavy_00${i + 1}`, { rate: 0.5, lowpassHz: 1400 }),
+      impact(`footstep_concrete_00${i}`, { rate: 0.45, lowpassHz: 1200, gainDb: -2 }),
+      scifi('lowFrequency_explosion_001', { rate: 0.9, lengthMs: 380, fadeOutMs: 260, gainDb: -12 }),
+    ]),
+    alternatives: [
+      [impact('impactPlate_heavy_001', { rate: 0.5, lowpassHz: 1600 }), impact('impactPunch_heavy_002', { rate: 0.55, gainDb: -4, lowpassHz: 1200 })],
+      [rpg('metalPot2', { rate: 0.45, lengthMs: 500, fadeOutMs: 320, lowpassHz: 1800 }), impact('footstep_concrete_004', { rate: 0.5 })],
+    ],
+  },
+  chernobylMelt: {
+    about: 'Chernobyl empieza a fundir lo que para a su fila (T-080): metal al rojo que chisporrotea y sisea al tocarlo',
+    pick: [
+      scifi('thrusterFire_002', { startMs: 200, lengthMs: 800, fadeInMs: 30, fadeOutMs: 480, gainDb: -3, lowpassHz: 7000 }),
+      sfxr('sizzle', { gainDb: -4 }),
+      impact('impactMetal_light_001', { rate: 0.7, gainDb: -12 }),
+    ],
+    alternatives: [
+      [sfxr('sizzle'), sfxr('fizz', { delayMs: 140, gainDb: -6 })],
+      [hiss(150, 650, -2), rpg('creak3', { rate: 0.7, delayMs: 60, gainDb: -8 })],
+    ],
+  },
+  chernobylCrackle: {
+    about: 'Lo que funde Chernobyl crepita mientras dura (T-080): chasquidos suaves y espaciados, bajitos',
+    pick: [sfxr('crackle'), sfxr('crackle', { rate: 1.2, delayMs: 90, gainDb: -4 }), sfxr('crackle', { rate: 0.85, delayMs: 220, gainDb: -7 })],
+    alternatives: [sfxr('fizz', { rate: 0.75, lowpassHz: 4500 }), [ui('scratch_004', { rate: 0.6, lowpassHz: 3500 }), hiss(250, 200, -10)]],
+  },
+  chernobylSlag: {
+    about: 'Una casilla queda fundida (T-080): un crujido grave de escoria y el siseo de enfriarse',
+    pick: [
+      impact('impactMining_003', { rate: 0.6, lowpassHz: 2200 }),
+      impact('impactPlate_heavy_000', { rate: 0.5, delayMs: 30, gainDb: -8 }),
+      scifi('thrusterFire_000', { startMs: 400, lengthMs: 700, delayMs: 160, fadeInMs: 60, fadeOutMs: 460, gainDb: -6, lowpassHz: 6000 }),
+    ],
+    alternatives: [
+      [impact('impactPunch_heavy_003', { rate: 0.55 }), sfxr('sizzle', { delayMs: 120, gainDb: -6 })],
+      [scifi('lowFrequency_explosion_000', { rate: 0.8, lengthMs: 600, fadeOutMs: 350, gainDb: -6 }), scifi('slime_000', { rate: 0.6, delayMs: 100, gainDb: -6 }), sfxr('fizz', { delayMs: 180, gainDb: -8 })],
+    ],
+  },
+  chernobylForge: {
+    about: 'Chernobyl forja un Brick de su guardia (T-080): dos martillazos en el yunque que resuenan',
+    pick: [
+      impact('impactMetal_heavy_002', { rate: 1.1 }),
+      impact('impactBell_heavy_003', { rate: 1.6, lengthMs: 600, fadeOutMs: 400, gainDb: -12 }),
+      impact('impactMetal_heavy_002', { rate: 1.15, delayMs: 300, gainDb: -3 }),
+      impact('impactBell_heavy_003', { rate: 1.7, delayMs: 300, lengthMs: 600, fadeOutMs: 400, gainDb: -13 }),
+    ],
+    alternatives: [
+      [impact('impactMetal_heavy_004', { rate: 1.2 }), impact('impactBell_heavy_002', { rate: 1.8, lengthMs: 650, fadeOutMs: 450, gainDb: -9 })],
+      [impact('impactMetal_heavy_001', { rate: 1.2 }), impact('impactMetal_heavy_003', { rate: 1.25, delayMs: 280, gainDb: -2 }), scifi('thrusterFire_000', { startMs: 300, lengthMs: 500, delayMs: 520, fadeInMs: 40, fadeOutMs: 300, gainDb: -10 })],
+    ],
+  },
+  chernobylRage: {
+    about: 'Chernobyl se enfurece (T-080, CH-06): el rugido de un horno que se aviva, como con un fuelle',
+    pick: [
+      scifi('thrusterFire_003', { rate: 0.75, lengthMs: 1300, fadeInMs: 250, fadeOutMs: 550 }),
+      scifi('lowFrequency_explosion_000', { rate: 0.7, lengthMs: 1100, fadeInMs: 150, fadeOutMs: 500, gainDb: -6 }),
+    ],
+    alternatives: [
+      [sfxr('inhale', { rate: 0.55, gainDb: -2 }), scifi('thrusterFire_004', { rate: 0.7, delayMs: 380, lengthMs: 1000, fadeInMs: 60, fadeOutMs: 450 })],
+      [sfxr('furnace'), scifi('spaceEngineLow_002', { lengthMs: 1200, fadeInMs: 300, fadeOutMs: 500, gainDb: -4 })],
+    ],
+  },
+  chernobylTalk: {
+    about: 'Chernobyl habla en su bocadillo (T-080): dos silabas graves y roncas, con un eco de metal',
+    pick: [sfxr('voiceForge'), sfxr('voiceForge', { rate: 0.85, delayMs: 140, gainDb: -3 }), impact('impactMetal_light_003', { rate: 0.6, gainDb: -16, lowpassHz: 3000 })],
+    alternatives: [
+      [sfxr('voiceLow', { rate: 0.6 }), sfxr('voiceLow', { rate: 0.5, delayMs: 140, gainDb: -3 }), hiss(200, 200, -14)],
+      [digital('lowRandom', { rate: 0.7, lengthMs: 380, fadeOutMs: 160, gainDb: -4 }), impact('impactMetal_light_000', { rate: 0.55, gainDb: -12 })],
+    ],
+  },
+  chernobylDefeated: {
+    about: 'Cae Chernobyl (T-080): un apagon que baja, el hierro que se desploma y el horno que se apaga con un ultimo siseo',
+    pick: [
+      digital('phaserDown3'),
+      impact('impactMetal_heavy_003', { rate: 0.6, delayMs: 200 }),
+      impact('impactPlate_heavy_004', { rate: 0.6, delayMs: 320, gainDb: -4 }),
+      scifi('thrusterFire_000', { startMs: 300, lengthMs: 900, delayMs: 380, fadeInMs: 60, fadeOutMs: 600, gainDb: -8 }),
+    ],
+    alternatives: [
+      [sfxr('powerDown', { rate: 0.8 }), impact('impactPlate_heavy_004', { rate: 0.6, delayMs: 250 })],
+      [scifi('explosionCrunch_001', { gainDb: -2 }), impact('impactMetal_heavy_000', { rate: 0.55, delayMs: 150 }), sfxr('sizzle', { delayMs: 300, gainDb: -6 })],
+    ],
+  },
   overloadOn: {
     about: 'Se enciende la sobrecarga (T-042): la alarma de una maquina sin recursos, que sube',
     // Elegido de oido por Carmine (23 nov 2026).

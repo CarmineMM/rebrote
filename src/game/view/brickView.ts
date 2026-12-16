@@ -16,7 +16,7 @@ import { brickDent, type BrickDent } from './brickShieldArt';
 import { BRICK_TEX } from './brickTextures';
 import type { Effects } from './effects';
 import type { EnemyView } from './enemyView';
-import { entityDepth, perspective } from './layout';
+import { SCENERY, entityDepth, perspective } from './layout';
 import { FLAME_SIZE, FROST_SIZE, TEX, artInv, medalTexture } from './textures';
 import { WormAura } from './wormAura';
 import { auraTier } from './wormAuraArt';
@@ -26,6 +26,8 @@ export const BRICK_LOOK = {
   unitsPerCell: 160,
   /** Donde apoya dentro de su carril: como el gusano, un pelo por delante de las plantas. */
   footY: 0.64,
+  /** Lo que tarda en pasar al carril de al lado en la guardia de Chernobyl (T-080), como el. */
+  laneGlideMs: 220,
   /** Tamano respecto al gusano: grande y ancho, algo mas cuanto mas nivel. */
   size: 1.12,
   growthPerLevel: 0.018,
@@ -88,7 +90,12 @@ export class BrickView implements EnemyView {
   private readonly hasted: boolean;
   private readonly flames: Phaser.GameObjects.Image[];
   private readonly frost: Phaser.GameObjects.Image[];
-  private readonly aura: WormAura | null = null;
+  private aura: WormAura | null = null;
+  /**
+   * En la guardia de Chernobyl (T-080), el que sale por detras del agujero va bajo tierra hasta llegar a el (`SCENERY.holeX`):
+   * entonces sale, como cualquier tropa. Con su nivel, para ponerle el aura al salir.
+   */
+  private tunnel: { tier: number } | null = null;
   private readonly rig: BrickRig;
   private readonly design: BrickDesign;
   private readonly size: number;
@@ -193,9 +200,16 @@ export class BrickView implements EnemyView {
       ])
       .setDepth(depth);
     const tier = auraTier(enemy.kind, enemy.level);
-    if (tier > 0 && fx.quality.auras > 0) this.aura = new WormAura(scene, fx, tier, this, emerge ? emergeDelayMs : 0);
     this.lastSync = scene.time.now;
 
+    if (emerge && enemy.x > SCENERY.holeX + 0.01) {
+      this.tunnel = { tier };
+      this.rise.v = 0;
+      this.holder.setVisible(false);
+      this.sync(enemy);
+      return;
+    }
+    if (tier > 0 && fx.quality.auras > 0) this.aura = new WormAura(scene, fx, tier, this, emerge ? emergeDelayMs : 0);
     if (emerge && emergeDelayMs > 0) {
       this.rise.v = 0;
       this.holder.setVisible(false);
@@ -221,6 +235,10 @@ export class BrickView implements EnemyView {
    */
   sync(enemy: Enemy, stride = 0): void {
     const now = this.scene.time.now;
+    if (this.tunnel && enemy.x <= SCENERY.holeX) this.surface();
+    // En la guardia de Chernobyl (T-080) cambia de carril con el: se desliza en diagonal hasta el nuevo.
+    const lane = enemy.lane + BRICK_LOOK.footY;
+    this.footY += (lane - this.footY) * (1 - Math.exp(-Math.min(100, Math.max(0, now - this.lastSync)) / BRICK_LOOK.laneGlideMs));
     const foot = { x: enemy.x + this.shoveDx * this.shove.v, y: this.footY };
     const ground = perspective.toScreen(foot);
     this.cellWidth = perspective.cellWidthAt(foot);
@@ -235,7 +253,7 @@ export class BrickView implements EnemyView {
     const steps = (enemy.x - stride) * BRICK_STEPS.perCell + this.offset;
     if (!attacking) this.phase = steps * Math.PI;
     const footfall = Math.floor(steps);
-    if (!attacking && this.footfall !== null && footfall !== this.footfall && this.fx.quality.extras) this.fx.dirt(ground.x - 30 * this.scale, ground.y, 2);
+    if (!attacking && !this.tunnel && this.footfall !== null && footfall !== this.footfall && this.fx.quality.extras) this.fx.dirt(ground.x - 30 * this.scale, ground.y, 2);
     this.footfall = footfall;
     const chargeMs = stats.attack === 'bite' ? stats.firstBiteMs : 600;
     const windup = attacking ? Phaser.Math.Clamp(1 - (enemy.attackMs ?? 0) / chargeMs, 0, 1) : 0;
@@ -619,6 +637,16 @@ export class BrickView implements EnemyView {
       this.shield.setAlpha(1);
       if (!this.flashTimer) this.applyRestingTint();
     });
+  }
+
+  /** Llega al agujero desde bajo tierra (la guardia de Chernobyl, T-080): sale como cualquier tropa, con su aura. */
+  private surface(): void {
+    const tier = this.tunnel?.tier ?? 0;
+    this.tunnel = null;
+    if (!this.holder.active) return;
+    this.holder.setVisible(true);
+    if (tier > 0 && this.fx.quality.auras > 0) this.aura = new WormAura(this.scene, this.fx, tier, this);
+    this.emerge({ x: this.shadow.x, y: this.shadow.y });
   }
 
   private emerge(ground: { x: number; y: number }): void {

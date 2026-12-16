@@ -9,7 +9,8 @@
  * despues dice que va con prisa y cuanto. La de Michelangelo (T-056), una placa de marmol: dormido dice que se recupera (no se le
  * puede vencer: al vaciarse vuelve llena) y se ve gris y quieta; despierto se le encienden las grietas y late, y mientras muerde
  * sin pararse lo dice como Morris. La de Melissa (T-065), un sobre con su lacre: tras su escudo, como la de Michelangelo dormido;
- * en la pelea dice que va a saltos y, mientras vuela, que esta en el aire. Lo que pierde se ve primero
+ * en la pelea dice que va a saltos y, mientras vuela, que esta en el aire. La de Chernobyl (T-080), un lingote al rojo sobre carbon,
+ * marca donde se enfurece y dice si esta fundiendo (y entonces late) o forjando un Brick. Lo que pierde se ve primero
  * en claro y luego se va; derrotado, lo dice cada uno a su manera. React solo pinta: la vida vive en core y llega por
  * EventBus.
  */
@@ -23,7 +24,7 @@ interface BossBarProps {
 }
 
 export function BossBar({ boss }: BossBarProps) {
-  const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue } = boss;
+  const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue, smelter } = boss;
   const fraction = Math.max(0, Math.min(1, hp / maxHp));
   const down = hp <= 0;
   const reciting = poem?.warning ?? false;
@@ -42,7 +43,8 @@ export function BossBar({ boss }: BossBarProps) {
     (down ? ' is-down' : enraged ? ' is-enraged' : reciting ? ' is-reciting' : retreating ? ' is-retreating' : chewing ? ' is-chewing' : '') +
     (veiled ? ' is-hidden' : buried ? ' is-buried' : '') +
     (asleep ? ' is-asleep' : awake ? ' is-awake' : '') +
-    (!down && statue?.flying === true ? ' is-flying' : '');
+    (!down && statue?.flying === true ? ' is-flying' : '') +
+    (!down && smelter?.melting === true ? ' is-melting' : '');
   const t = useText();
   // Michelangelo (T-056): dormido se recupera; despierto, si muerde sin pararse, lo dice como Morris.
   // Melissa (T-065): tras su escudo se recupera; en la pelea, a saltos o en el aire.
@@ -82,9 +84,13 @@ export function BossBar({ boss }: BossBarProps) {
                   : brood.rush !== null
                     ? t.boss.rushing(formatPercent(brood.rush - 1))
                     : t.boss.brood(formatSeconds(brood.everyMs))
-            : enraged
-              ? t.boss.phase2
-              : t.boss.phase1;
+            : smelter?.melting
+              ? t.boss.smelting(enraged)
+              : smelter?.forging
+                ? t.boss.forging(enraged)
+                : enraged
+                  ? t.boss.phase2
+                  : t.boss.phase1;
   const width = { '--boss-hp': `${fraction * 100}%` } as CSSProperties;
 
   return (

@@ -166,6 +166,7 @@ import {
 } from './morrisArt';
 import { registerMelissaTextures, registerStatueTextures } from './sleeperTextures';
 import { registerBrickTextures } from './brickTextures';
+import { registerChernobylTextures } from './chernobylTextures';
 
 /**
  * Arte hecho por codigo (ADR-0004): todo se pinta con Canvas 2D una sola vez al arrancar
@@ -783,13 +784,14 @@ export function registerTextures(scene: Phaser.Scene, scale = 1, look: CrossbowL
   paint(TEX.elkScroll, SCROLL_SIZE.width, SCROLL_SIZE.height, paintElkScroll);
   paint(TEX.elkQuill, QUILL_SIZE.width, QUILL_SIZE.height, paintElkQuill);
   paint(TEX.hasteStreak, HASTE_STREAK_SIZE.width, HASTE_STREAK_SIZE.height, paintHasteStreak);
-  // Tropas del brote 3 (T-038) y el Brick (T-079), con las propuestas que usa el juego, y los jefes con la suya.
+  // Tropas del brote 3 (T-038) y el Brick (T-079), con las propuestas que usa el juego, y los jefes con la suya (Chernobyl, T-080).
   registerBugTextures(scene);
   registerBrainTextures(scene);
   registerMorrisTextures(scene);
   registerStatueTextures(scene);
   registerMelissaTextures(scene);
   registerBrickTextures(scene);
+  registerChernobylTextures(scene);
 }
 
 // ---------------------------------------------------------------------------

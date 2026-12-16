@@ -1,6 +1,6 @@
 /**
  * La escena "Aspecto" de las propuestas de los jefes (`/proposals/jefes.html`), separada de `bossLabScenes.ts` en T-065. Pone
- * las de Melissa (T-065), Michelangelo (T-056), Morris (T-042) o los jefes de antes sobre el tablero de verdad y con las vistas del
+ * las de Chernobyl (T-080), Melissa (T-065), Michelangelo (T-056), Morris (T-042) o los jefes de antes sobre el tablero de verdad y con las vistas del
  * juego, cada una haciendo lo suyo cada poco para compararlas. Solo con `npm run dev`; sus textos van en espanol sin `src/i18n/`.
  */
 import * as Phaser from 'phaser';
@@ -9,6 +9,8 @@ import type { Enemy } from '../game/core/combat';
 import type { Ambience } from '../game/view/ambience';
 import { BRAIN_DESIGN, BRAIN_DESIGNS, type BrainDesign } from '../game/view/brainArt';
 import { BrainView } from '../game/view/brainView';
+import { CHERNOBYL_DESIGN, CHERNOBYL_DESIGNS } from '../game/view/chernobylArt';
+import { ChernobylView } from '../game/view/chernobylView';
 import { ELK_HUB, ELK_HUBS, type ElkHub } from '../game/view/elkClonerArt';
 import { DEPTH, perspective } from '../game/view/layout';
 import { MELISSA_DESIGN, MELISSA_DESIGNS } from '../game/view/melissaArt';
@@ -49,13 +51,21 @@ const MELISSA_LOOKS = { lanes: [0, 2, 4], x: 6.6, labelX: 5.5, creeperLane: 3, c
 const MELISSA_CYCLE = ['horn', 'refill', 'wake', 'shield'] as const;
 
 /**
+ * Donde va cada uno con las propuestas de Chernobyl (T-080, CH-02): uno por carril (0, 2 y 4), andando sin moverse de su sitio,
+ * con su rotulo a la izquierda; cada poco hacen todos a la vez lo siguiente de `CHERNOBYL_CYCLE` (fundir lo de delante, forjar
+ * un Brick, enfurecerse y calmarse), para comparar. Creeper en el carril 3, para ver el tamano.
+ */
+const CHERNOBYL_LOOKS = { lanes: [0, 2, 4], x: 6.9, labelX: 5.6, meltCol: 3, meltMs: 2600, creeperLane: 3, creeperX: 1.6, everyMs: 3400 } as const;
+const CHERNOBYL_CYCLE = ['melt', 'forge', 'rage', 'calm'] as const;
+
+/**
  * Los dos jefes en reposo, andando sin moverse de su sitio, en el carril de delante: Creeper y Elk Cloner con cada uno de
  * los aros del disquete (`ELK_HUBS`), el que usa el juego marcado.
  */
 export class BossLooksScene extends Phaser.Scene {
   private quality: QualityProfile = QUALITY_PROFILES.high;
   private zoom = false;
-  private show: BossLookShow = 'melissa';
+  private show: BossLookShow = 'chernobyl';
   private ambience?: Ambience;
   private walkers: Array<{ enemy: Enemy; view: LabBossView; stride: number; anchor: number }> = [];
   private veilMs = 0;
@@ -68,20 +78,28 @@ export class BossLooksScene extends Phaser.Scene {
   init(data: Partial<BossLabData & { show: BossLookShow }>): void {
     this.quality = QUALITY_PROFILES[data.quality ?? 'high'];
     this.zoom = data.zoom ?? false;
-    this.show = data.show ?? 'melissa';
+    this.show = data.show ?? 'chernobyl';
     this.walkers = [];
     this.veilMs = 0;
     this.broodMs = 0;
     this.statueMs = 0;
     this.melissaMs = 0;
     this.melissaStep = 0;
+    this.chernobylMs = 0;
+    this.chernobylStep = 0;
   }
 
   private statueMs = 0;
   private melissaMs = 0;
   private melissaStep = 0;
+  private chernobylMs = 0;
+  private chernobylStep = 0;
 
   create(): void {
+    if (this.show === 'chernobyl') {
+      this.createChernobyls();
+      return;
+    }
     if (this.show === 'melissa') {
       this.createMelissas();
       return;
@@ -163,6 +181,65 @@ export class BossLooksScene extends Phaser.Scene {
       .text(at.x, at.y, 'Creeper, para comparar', { ...LABEL_STYLE, fontSize: '18px', resolution: this.quality.renderScale })
       .setOrigin(0.5, 0)
       .setDepth(DEPTH.floatText);
+  }
+
+  /** Las tres propuestas de Chernobyl (CH-02), una por carril, andando, y Creeper al lado para comparar el tamano. */
+  private createChernobyls(): void {
+    const focus = perspective.toScreen({ x: CHERNOBYL_LOOKS.x, y: 2.2 });
+    const { ambience, fx } = prepare(this, this.quality, this.zoom ? { ...focus, factor: 1.3 } : null);
+    this.ambience = ambience;
+    CHERNOBYL_DESIGNS.forEach((proposal, i) => {
+      const lane = CHERNOBYL_LOOKS.lanes[i];
+      const enemy = makeBoss('chernobyl', lane, CHERNOBYL_LOOKS.x);
+      const view = bossView(this, fx, enemy, ELK_HUB, BRAIN_DESIGN, false, 0, MORRIS_DESIGN, STATUE_DESIGN, undefined, proposal.id);
+      view.voiced = false;
+      this.walkers.push({ enemy, view, stride: 0, anchor: enemy.x });
+      const at = perspective.toScreen({ x: CHERNOBYL_LOOKS.labelX, y: lane + 0.25 });
+      const chosen = proposal.id === CHERNOBYL_DESIGN;
+      const title = `Chernobyl ${proposal.letter} · ${proposal.short}`;
+      this.add
+        .text(at.x, at.y, chosen ? `★ ${title}\nen el juego` : title, {
+          ...LABEL_STYLE,
+          color: chosen ? '#ffe27a' : '#ffffff',
+          fontSize: '20px',
+          align: 'right',
+          resolution: this.quality.renderScale,
+        })
+        .setOrigin(1, 0.5)
+        .setDepth(DEPTH.floatText);
+    });
+    const creeper = makeBoss('creeper', CHERNOBYL_LOOKS.creeperLane, CHERNOBYL_LOOKS.creeperX);
+    const view = bossView(this, fx, creeper, ELK_HUB, BRAIN_DESIGN, false);
+    view.voiced = false;
+    this.walkers.push({ enemy: creeper, view, stride: 0, anchor: creeper.x });
+    const at = perspective.toScreen({ x: CHERNOBYL_LOOKS.creeperX, y: CHERNOBYL_LOOKS.creeperLane + 0.95 });
+    this.add
+      .text(at.x, at.y, 'Creeper, para comparar', { ...LABEL_STYLE, fontSize: '18px', resolution: this.quality.renderScale })
+      .setOrigin(0.5, 0)
+      .setDepth(DEPTH.floatText);
+  }
+
+  /** Lo siguiente de `CHERNOBYL_CYCLE`, todos a la vez. Mientras funden, no andan. */
+  private stepChernobyls(): void {
+    const step = CHERNOBYL_CYCLE[this.chernobylStep++ % CHERNOBYL_CYCLE.length];
+    for (const walker of this.walkers) {
+      const { view } = walker;
+      const smelter = walker.enemy.smelter;
+      if (!(view instanceof ChernobylView) || !smelter) continue;
+      if (step === 'melt') {
+        walker.enemy = { ...walker.enemy, smelter: { ...smelter, melting: { lane: walker.enemy.lane, col: CHERNOBYL_LOOKS.meltCol } } };
+        view.meltStarted();
+        this.time.delayedCall(CHERNOBYL_LOOKS.meltMs, () => {
+          const now = walker.enemy.smelter;
+          if (now) walker.enemy = { ...walker.enemy, smelter: { ...now, melting: null } };
+          view.cellMolten(false);
+        });
+      } else if (step === 'forge') view.forged();
+      else if (step === 'rage') {
+        walker.enemy = { ...walker.enemy, smelter: { ...smelter, enraged: true } };
+        view.enraged();
+      } else walker.enemy = { ...walker.enemy, smelter: { ...smelter, enraged: false } };
+    }
   }
 
   /** Las tres propuestas de Melissa (ML-01), una por carril, tras su escudo, y Creeper al lado para comparar el tamano. */
@@ -258,6 +335,14 @@ export class BossLooksScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     this.ambience?.update(delta);
+    // Los de Chernobyl hacen a la vez lo siguiente de su ciclo cada poco.
+    if (this.show === 'chernobyl') {
+      this.chernobylMs += delta;
+      if (this.chernobylMs >= CHERNOBYL_LOOKS.everyMs) {
+        this.chernobylMs -= CHERNOBYL_LOOKS.everyMs;
+        this.stepChernobyls();
+      }
+    }
     // Las de Melissa hacen a la vez lo siguiente de su ciclo cada poco.
     if (this.show === 'melissa') {
       this.melissaMs += delta;
@@ -298,7 +383,9 @@ export class BossLooksScene extends Phaser.Scene {
         walker.view.sync(walker.enemy, step.stride);
         continue;
       }
-      walker.stride += (ENEMIES[walker.enemy.kind].speed * delta) / 1000;
+      // Chernobyl (T-080) anda lentisimo: aqui, al triple, para que se le vean los pasos; fundiendo, quieto.
+      const pace = walker.enemy.kind === 'chernobyl' ? (walker.enemy.smelter?.melting ? 0 : 3) : 1;
+      walker.stride += (ENEMIES[walker.enemy.kind].speed * pace * delta) / 1000;
       walker.view.sync(walker.enemy, walker.stride);
     }
   }

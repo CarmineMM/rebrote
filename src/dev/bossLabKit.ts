@@ -11,6 +11,9 @@ import { applyPostFx, fitCamera } from '../game/scenes/sceneKit';
 import { createAmbience, type Ambience } from '../game/view/ambience';
 import { BRAIN_DESIGNS, type BrainDesign } from '../game/view/brainArt';
 import { BrainView } from '../game/view/brainView';
+import { CHERNOBYL_DESIGN, CHERNOBYL_DESIGN_IDS, type ChernobylDesign } from '../game/view/chernobylArt';
+import { registerChernobylTextures } from '../game/view/chernobylTextures';
+import { ChernobylView } from '../game/view/chernobylView';
 import { CreeperView } from '../game/view/creeperView';
 import { Effects } from '../game/view/effects';
 import { type ElkHub } from '../game/view/elkClonerArt';
@@ -53,6 +56,9 @@ export type BossAction =
   | 'hopFight'
   | 'refill'
   | 'wake'
+  | 'melt'
+  | 'serpent'
+  | 'forge'
   | 'omen'
   | 'die'
   | 'escape'
@@ -117,6 +123,21 @@ export const BOSS_ACTIONS: Record<BossKind, ReadonlyArray<readonly [BossAction, 
     ['escape', 'Escaparse'],
     ['cheer', 'Celebrar'],
   ],
+  // Chernobyl (T-080): no muerde; funde con su chorro lo que para a su fila (CH-09), serpentea al carril de al lado (CH-04) y forja
+  // los Bricks de su guardia (CH-05). Se prepara a la derecha, avivando el horno, como los de antes.
+  chernobyl: [
+    ['walk', 'Andar'],
+    ['melt', 'Fundir'],
+    ['serpent', 'Cambiar de carril'],
+    ['forge', 'Forjar un Brick'],
+    ['hit', 'Golpe'],
+    ['blast', 'Explosión'],
+    ['freeze', 'Hielo'],
+    ['burn', 'Fuego'],
+    ['rage', 'Fase 2'],
+    ['talk', 'Hablar'],
+    ...ENDINGS,
+  ],
 };
 
 /** Lo que hace "Ver todo seguido": cada accion y cuanto se espera despues. */
@@ -126,6 +147,7 @@ export const DEMO: Record<BossKind, ReadonlyArray<readonly [BossAction, number]>
   brain: [['hop', 4200], ['hide', 1800], ['hop', 4200], ['hide', 1600], ['bite', 1400], ['hit', 700], ['talk', 2600], ['rage', 2600], ['hop', 3600], ['freeze', 2400], ['burn', 2400], ['die', 2400], ['omen', 11000], ['cheer', 3000]],
   morris: [['walk', 1600], ['brood', 1400], ['bite', 1400], ['brood', 1200], ['hit', 700], ['overload', 2600], ['brood', 900], ['brood', 1400], ['overload', 1200], ['freeze', 2400], ['burn', 2400], ['talk', 2600], ['retreat', 5600], ['walk', 400], ['die', 2400], ['omen', 11000], ['escape', 2600]],
   michelangelo: [['hit', 700], ['hit', 700], ['refill', 1600], ['leap', 2600], ['leap', 2600], ['burn', 2200], ['wake', 2600], ['walk', 1800], ['bite', 1400], ['freeze', 2400], ['talk', 2600], ['walk', 600], ['die', 2600], ['cheer', 3000]],
+  chernobyl: [['walk', 2600], ['walk', 300], ['melt', 3400], ['serpent', 1800], ['forge', 2200], ['hit', 700], ['rage', 2600], ['serpent', 1600], ['melt', 3400], ['freeze', 2400], ['burn', 2400], ['talk', 2600], ['die', 2800], ['omen', 11000], ['cheer', 3000]],
   melissa: [['horn', 2800], ['hit', 500], ['hit', 500], ['refill', 1800], ['leap', 3600], ['topple', 3000], ['wake', 3000], ['hopFight', 4200], ['hopFight', 4200], ['burn', 2000], ['talk', 2600], ['die', 2600], ['cheer', 3000]],
 };
 
@@ -138,10 +160,10 @@ export interface BossLabData {
 }
 
 /**
- * Lo que ensena "Aspecto": las propuestas de Melissa (T-065, ML-01), las de Michelangelo (T-056, MI-14), las de Morris (T-042,
- * MR-08) o las de los jefes de antes.
+ * Lo que ensena "Aspecto": las propuestas de Chernobyl (T-080, CH-02), las de Melissa (T-065, ML-01), las de Michelangelo (T-056,
+ * MI-14), las de Morris (T-042, MR-08) o las de los jefes de antes.
  */
-export type BossLookShow = 'melissa' | 'michelangelo' | 'morris' | 'earlier';
+export type BossLookShow = 'chernobyl' | 'melissa' | 'michelangelo' | 'morris' | 'earlier';
 
 /** Camara acercada: cuanto y a donde mira (en pantalla). */
 interface Zoom {
@@ -157,6 +179,7 @@ export function prepare(scene: Phaser.Scene, quality: QualityProfile, zoomAt: Zo
   registerMorrisTextures(scene, MORRIS_DESIGNS.map((d) => d.id));
   registerStatueTextures(scene, STATUE_DESIGNS.map((d) => d.id));
   registerMelissaTextures(scene, MELISSA_DESIGNS.map((d) => d.id));
+  registerChernobylTextures(scene, CHERNOBYL_DESIGN_IDS);
   const fit = () => {
     fitCamera(scene, quality.renderScale);
     if (zoomAt) {
@@ -194,7 +217,7 @@ export function elkLook(hub: ElkHub): KindLook {
   };
 }
 
-export type LabBossView = CreeperView | ElkClonerView | BrainView | MorrisView | MichelangeloView | MelissaView;
+export type LabBossView = CreeperView | ElkClonerView | BrainView | MorrisView | MichelangeloView | MelissaView | ChernobylView;
 
 export function bossView(
   scene: Phaser.Scene,
@@ -207,7 +230,9 @@ export function bossView(
   morris: MorrisDesign = MORRIS_DESIGN,
   statue: StatueDesign = STATUE_DESIGN,
   melissa: MelissaDesign = MELISSA_DESIGN,
+  chernobyl: ChernobylDesign = CHERNOBYL_DESIGN,
 ): LabBossView {
+  if (enemy.kind === 'chernobyl') return new ChernobylView(scene, fx, enemy, emerge, delayMs, chernobyl);
   if (enemy.kind === 'michelangelo') return new MichelangeloView(scene, fx, enemy, emerge, delayMs, statue);
   if (enemy.kind === 'melissa') return new MelissaView(scene, fx, enemy, emerge, delayMs, melissa);
   if (enemy.kind === 'brain') return new BrainView(scene, fx, enemy, emerge, delayMs, design);

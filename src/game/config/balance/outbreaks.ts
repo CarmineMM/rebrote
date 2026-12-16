@@ -125,8 +125,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
   },
   {
     id: 'chernobyl',
-    // T-078: en preparacion hasta que T-080 traiga a Chernobyl, el Fundidor.
-    boss: null,
+    // T-080: Chernobyl, el Fundidor (estuvo en preparacion, `boss: null`, desde T-078).
+    boss: 'chernobyl',
     // B7-03 (Carmine, 16 dic 2026): como el brote 6, el saldo minimo.
     startingBalance: STARTING_BALANCE_FLOOR.coins,
     rounds: CHERNOBYL_ROUNDS,

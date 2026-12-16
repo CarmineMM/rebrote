@@ -14,6 +14,8 @@ import { hasOverload, type OutbreakId } from './outbreaks';
 import { stepFlight } from './melissaFight';
 import { awakeStatue, isAsleep, isFlying, sleepsOnBoard, SLEEPERS, type SleeperKind, type Statue } from './sleepers';
 import { cutRound, emptyStatue } from './statueTopple';
+import { startRetreat, stepRetreat, type Retreat } from './morrisRetreat';
+import { isSmelterEnraged, marchGuard, newSmelter, smelts, stepSmelter, type Guard, type Smelter } from './smelter';
 import { troopVariant } from './variants';
 
 export { hopLanding, isShield, waveReach } from './lanePath';
@@ -22,12 +24,12 @@ export { isAsleep, type Statue } from './sleepers';
 export type EnemyKind = keyof typeof ENEMIES;
 
 /**
- * Jefes (T-008, T-026, T-039, T-042, T-056 y T-065): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
+ * Jefes (T-008, T-026, T-039, T-042, T-056, T-065 y T-080): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
  * jardin se pierde la partida y, al caer, caen con ellos todos los demas, sin copias, y sus versos en vuelo se deshacen.
  */
-export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa';
+export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl';
 
-export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa'];
+export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl'];
 
 /** ¿Es el jefe de un brote? */
 export function isBoss(kind: EnemyKind): kind is BossKind {
@@ -78,24 +80,6 @@ export interface Hop {
   /** Del salto en curso (o del ultimo, en tierra): de donde salio y donde cae, en casillas. */
   readonly from: number;
   readonly to: number;
-}
-
-/**
- * Retirada de Morris (T-051, `MORRIS.retreat`), una sola vez, al quedarle poca vida. Primero se da la vuelta (`turn`, quieto),
- * luego retrocede de `from` a `to` (`back`), se mete bajo tierra y sale en `toLane` (`burrow`: ya esta en ese carril, como
- * Creeper en el aire, y no le dan las balas, las minas ni la granada), y al salir queda hecha (`done`): desde entonces va con
- * prisa (`Enemy.haste`). Mientras no esta hecha no muerde.
- */
-export interface Retreat {
-  readonly stage: 'turn' | 'back' | 'burrow' | 'done';
-  /** Lo que le queda a la etapa: al darse la vuelta y bajo tierra. Al retroceder (acaba al llegar a `to`) y hecha, 0. */
-  readonly ms: number;
-  /** Donde empezo a retroceder y hasta donde llega, en casillas. */
-  readonly from: number;
-  readonly to: number;
-  /** Carril en el que se retiro y al que sale bajo tierra. */
-  readonly fromLane: number;
-  readonly toLane: number;
 }
 
 /**
@@ -166,6 +150,10 @@ export interface Enemy {
   readonly retreat: Retreat | null;
   /** Los jefes que esperan en el tablero (T-056, T-065: Michelangelo y Melissa): dormidos o despiertos. Null en los demas. */
   readonly statue: Statue | null;
+  /** Chernobyl (T-080): su camino, lo que funde y la guardia que forja. Null en los demas. */
+  readonly smelter: Smelter | null;
+  /** Un Brick de la guardia de Chernobyl (T-080, CH-05): va a su paso, delante de el, y no muerde. Null en los demas. */
+  readonly guard: Guard | null;
 }
 
 /** Lo que deja una bala infundida al impactar, ademas de su dano: la de fuego quema y la de hielo frena. */
@@ -444,7 +432,7 @@ export function rollEnemyLevel(table: Readonly<Record<number, number>> | undefin
  * el Skipper (T-038) y Brain (T-039), su descanso antes del primer salto; y las tropas del brote 3, su sigilo: salen
  * ocultas.
  */
-function newEnemy(
+export function newEnemy(
   id: number,
   kind: EnemyKind,
   lane: number,
@@ -460,7 +448,8 @@ function newEnemy(
   const revealMs = sneaks(kind) ? 0 : null;
   // Un jefe que espera en el tablero y sale sin pasar por dormido (en pruebas, o si su ronda llega sin el) sale ya despierto.
   const statue = sleepsOnBoard(kind) ? awakeStatue(kind, enemyMaxHp(kind), 0, { lane, col: Math.max(0, Math.min(BOARD.columns - 1, Math.floor(x))) }) : null;
-  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue };
+  const smelter = smelts(kind) ? newSmelter(lane, x) : null;
+  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null };
 }
 
 /** ¿Avanza a saltos (T-038, `HOP.kinds`)? El Skipper y Brain (T-039). */
@@ -586,7 +575,7 @@ export function statueSleepHp(kind: SleeperKind = 'michelangelo'): number {
 export function isEnraged(enemy: Pick<Enemy, 'kind' | 'hp' | 'level' | 'clone'>): boolean {
   if (enemy.kind === 'creeper') return hpFraction(enemy) <= CREEPER.enragedBelow;
   if (enemy.kind === 'brain') return hpFraction(enemy) <= BRAIN.enragedBelow;
-  return false;
+  return isSmelterEnraged(enemy);
 }
 
 /** Umbrales de salto (`CREEPER.jumpAt`) que ya cruzo con la vida que le queda. */
@@ -671,6 +660,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   meltIce(plants, dtMs, events);
   let lives = state.lives;
   let nextId = state.nextId;
+  /** Las casillas fundidas por Chernobyl (T-080, CH-07): las de antes y las de este paso. */
+  const slag = [...state.slag];
   const newId = () => nextId++;
   /** Copias que deja el Creeper al despegar: entran en juego despues de mover a los demas. */
   const copies: Enemy[] = [];
@@ -739,6 +730,21 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     }
     // Lo que avanza respecto a su tipo: su acelerado y, encendida, la sobrecarga (T-042). Muerde y escupe igual.
     const pace = e.haste * overloadHaste(state.overload, e.kind);
+    // Chernobyl (T-080) anda con su guardia, funde lo que la para y deja la casilla fundida; su guardia la coloca `marchGuard`.
+    if (e.guard) {
+      enemies.push(e);
+      continue;
+    }
+    if (e.smelter) {
+      const step = { before: state.enemies, plants, slag, dtMs, walkMs, meltMs: attackClockMs, pace, outbreak: state.outbreak, events, newId, random, forged: copies };
+      if (stepSmelter(e, step)) {
+        lives = 0;
+        events.push({ type: 'enemyEscaped', enemyId: e.id, lane: e.lane, kind: e.kind });
+      } else {
+        enemies.push(e);
+      }
+      continue;
+    }
     // Creeper (T-008): al cruzar un umbral de vida se agacha para saltar y luego vuela a otro carril. Mientras tanto
     // no avanza ni muerde. El aviso y el vuelo no van mas lentos aunque este ralentizado: el aviso es una promesa.
     if (e.kind === 'creeper') {
@@ -848,6 +854,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     enemies.push(e);
   }
   enemies.push(...copies.map((copy) => ({ ...copy })));
+  lives = Math.max(0, lives - marchGuard(enemies, events));
   // El Brick (T-079): quien lo alcanza en su carril se pone a cubierto detras, en fila, y no lo adelanta.
   takeCover(enemies, state.enemies);
 
@@ -1034,7 +1041,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   );
 
   const round = toppled ? cutRound(state) : state.round;
-  return { ...state, lives, plants, enemies: alive, bullets, bolts, spits: [...spits, ...launched], verses: flying, grenades, overload, nextId, round };
+  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, spits: [...spits, ...launched], verses: flying, grenades, overload, nextId, round };
 }
 
 /**
@@ -1198,71 +1205,6 @@ function startJump(e: Mutable<Enemy>, random: () => number, events: CombatEvent[
 }
 
 /**
- * Morris (T-051) llego a `MORRIS.retreat.below` de su vida: deja de morder, pide perdon y se da la vuelta. Retrocedera
- * `MORRIS.retreat.cells` casillas o hasta el borde derecho del cesped (RT-04), y saldra en un carril al azar distinto del suyo
- * (RT-01): se elige ya, para que el estado lo diga todo.
- */
-function startRetreat(e: Mutable<Enemy>, random: () => number, events: CombatEvent[]): void {
-  const others = Array.from({ length: BOARD.lanes }, (_, lane) => lane).filter((lane) => lane !== e.lane);
-  const toLane = others[Math.min(others.length - 1, Math.floor(random() * others.length))];
-  const to = Math.max(e.x, Math.min(e.x + MORRIS.retreat.cells, BOARD.columns));
-  e.attackMs = null;
-  e.retreat = { stage: 'turn', ms: MORRIS.retreat.turnMs, from: e.x, to, fromLane: e.lane, toLane };
-  events.push({ type: 'retreatStarted', enemyId: e.id, from: e.x, to });
-}
-
-/**
- * Un paso de la retirada de Morris (T-051), a tiempo fijo. Al acabar de darse la vuelta, retrocede a `MORRIS.retreat.backSpeed`
- * hasta `to`, por encima de lo sembrado (si un muro de hielo lo echo mas alla, no vuelve). Al llegar se mete bajo tierra y pasa
- * a su carril nuevo; al acabar `MORRIS.retreat.burrowMs` sale con prisa (su paso por `MORRIS.retreat.rush`) y recupera
- * `MORRIS.retreat.heal` de su vida entera, sin pasarse de ella (RT-06).
- */
-function stepRetreat(e: Mutable<Enemy>, dtMs: number, events: CombatEvent[]): void {
-  const retreat = e.retreat as Retreat;
-  if (retreat.stage === 'turn') {
-    const ms = retreat.ms - dtMs;
-    e.retreat = ms > 0 ? { ...retreat, ms } : { ...retreat, stage: 'back', ms: 0 };
-    return;
-  }
-  if (retreat.stage === 'back') {
-    if (e.x < retreat.to) e.x = Math.min(retreat.to, e.x + (MORRIS.retreat.backSpeed * dtMs) / 1000);
-    if (e.x < retreat.to) return;
-    e.lane = retreat.toLane;
-    e.retreat = { ...retreat, stage: 'burrow', ms: MORRIS.retreat.burrowMs };
-    events.push({ type: 'burrowed', enemyId: e.id, fromLane: retreat.fromLane, toLane: retreat.toLane });
-    return;
-  }
-  const ms = retreat.ms - dtMs;
-  if (ms > 0) {
-    e.retreat = { ...retreat, ms };
-    return;
-  }
-  const full = enemyMaxHp(e.kind, e.level, e.clone);
-  const healed = Math.min(full, e.hp + full * MORRIS.retreat.heal) - e.hp;
-  e.hp += healed;
-  e.retreat = { ...retreat, stage: 'done', ms: 0 };
-  e.haste *= MORRIS.retreat.rush;
-  events.push({ type: 'surfaced', enemyId: e.id, lane: e.lane, healed });
-}
-
-/**
- * La retirada de Morris (T-051) fuera de una partida, para el catalogo: la empieza (`random` elige el carril, como en
- * `stepCombat`) o la avanza `dtMs`, con las mismas reglas que en el combate. Devuelve como queda y lo que paso.
- */
-export function advanceRetreat(enemy: Enemy, dtMs: number, random: () => number = Math.random): { readonly enemy: Enemy; readonly events: CombatEvent[] } {
-  const e: Mutable<Enemy> = { ...enemy };
-  const events: CombatEvent[] = [];
-  if (e.retreat === null) startRetreat(e, random, events);
-  else if (e.retreat.stage !== 'done') stepRetreat(e, dtMs, events);
-  return { enemy: e, events };
-}
-
-/** ¿Esta Morris (T-051) a mitad de su retirada? Dandose la vuelta, retrocediendo o bajo tierra. */
-export function isRetreating(enemy: Pick<Enemy, 'retreat'>): boolean {
-  return enemy.retreat !== null && enemy.retreat.stage !== 'done';
-}
-
-/**
  * Tipo de una copia del Creeper (T-009, P-08): en la fase 1 un gusano; en la 2, al azar con los pesos de
  * `CREEPER.copyKinds.enraged`.
  */
@@ -1335,7 +1277,7 @@ function slamColumn(lane: ReadonlyArray<Sown | null>, x: number, behind: number)
 }
 
 /** Quita vida a lo sembrado en `cell` (planta, mina o muro). Si se queda sin vida, deja la casilla libre. */
-function damageSown(plants: Array<Array<Sown | null>>, cell: Cell, damage: number, events: CombatEvent[]): void {
+export function damageSown(plants: Array<Array<Sown | null>>, cell: Cell, damage: number, events: CombatEvent[]): void {
   const sown = plants[cell.lane][cell.col] as Sown;
   const hp = sown.hp - damage;
   if (hp > 0) {

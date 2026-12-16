@@ -16,12 +16,14 @@ import { MelissaView } from './melissaView';
 import { MichelangeloView } from './michelangeloView';
 import { WormView, type EnemyView } from './wormView';
 import { BrickView } from './brickView';
+import { ChernobylOmen } from './chernobylOmen';
+import { ChernobylView } from './chernobylView';
 import type { TroopTint } from './troopTint';
 import { text } from '../../i18n';
 
 /**
  * Lo que la escena le pide al jefe que se prepara a la derecha (T-008, T-026, T-039 y T-042): `CreeperOmen`, `ElkClonerOmen`,
- * `BrainOmen` o `MorrisOmen`. Se ve en las rondas que lo dicen (`bossPreparing`) y en la del combate hasta que sale.
+ * `BrainOmen`, `MorrisOmen` o `ChernobylOmen` (T-080). Se ve en las rondas que lo dicen (`bossPreparing`) y en la del combate hasta que sale.
  */
 export interface BossOmen {
   /** Lo que lleva preparado (0 a 1): la barra de Creeper, el poema de Elk Cloner, los sectores que marca Brain, las maquinas que cuenta Morris. */
@@ -46,6 +48,7 @@ export interface BossOmen {
 export function createBossOmen(boss: BossKind, scene: Phaser.Scene, fx: Effects, progress: number, appear: boolean): BossOmen {
   if (boss === 'brain') return new BrainOmen(scene, fx, progress, appear);
   if (boss === 'morris') return new MorrisOmen(scene, fx, progress, appear);
+  if (boss === 'chernobyl') return new ChernobylOmen(scene, fx, progress, appear);
   return boss === 'elkCloner' ? new ElkClonerOmen(scene, fx, progress, appear) : new CreeperOmen(scene, fx, progress, appear);
 }
 
@@ -64,6 +67,8 @@ export function createEnemyView(scene: Phaser.Scene, fx: Effects, enemy: Enemy, 
   if (enemy.kind === 'melissa') return new MelissaView(scene, fx, enemy, emerge, emergeDelayMs);
   // El Brick (T-079): detras de su escudo. Es del brote 7 y no vuelve en otros: no lleva tinte de variante.
   if (enemy.kind === 'brick') return new BrickView(scene, fx, enemy, emerge, emergeDelayMs);
+  // Chernobyl (T-080): el Fundidor, detras de su guardia.
+  if (enemy.kind === 'chernobyl') return new ChernobylView(scene, fx, enemy, emerge, emergeDelayMs);
   // `tint`: otro tinte que el de la variante de la tropa (T-041), solo para la galeria `/proposals/variantes.html`.
   if (isBugKind(enemy.kind)) return new BugView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
   return new WormView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
@@ -77,5 +82,6 @@ export function bossShouts(boss: BossKind): Partial<Record<BossShout, string>> {
   if (boss === 'morris') return text().morris.shouts;
   if (boss === 'melissa') return text().melissa.shouts;
   if (boss === 'michelangelo') return text().michelangelo.shouts;
+  if (boss === 'chernobyl') return text().chernobyl.shouts;
   return boss === 'brain' ? text().brain.shouts : boss === 'elkCloner' ? text().elkCloner.shouts : text().creeper.shouts;
 }

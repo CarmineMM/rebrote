@@ -33,6 +33,7 @@ import { createCrossbow, gadgetMaxHp, isGadgetKind, type Bolt, type Crossbow, ty
 import { loadoutSlots, type CarriedPower, type PowerSlot } from './powers';
 import { createRound, infuseFeature, isUnlocked, levelCap, levelCapRaisedAfter, sowFeature, type Feature, type RoundState } from './rounds';
 import { newMatchSeeds, type MatchSeeds } from './seeds';
+import { isMolten } from './smelter';
 import { statueBlocks } from './statue';
 
 /**
@@ -109,6 +110,11 @@ export interface MatchState {
   readonly lives: number;
   /** Lo sembrado por carril y columna (disparadoras y minas); null si la casilla esta vacia. */
   readonly plants: ReadonlyArray<ReadonlyArray<Sown | null>>;
+  /**
+   * Las casillas fundidas por Chernobyl (T-080, CH-07), en el orden en que se fundieron: ahi no se siembra, no se monta ni se
+   * recoloca, y no cabe el muro de hielo, hasta que acaba la partida (`isMolten`). Vacio en los demas brotes.
+   */
+  readonly slag: readonly Cell[];
   readonly enemies: readonly Enemy[];
   readonly bullets: readonly Bullet[];
   /** Virotes de las ballestas en vuelo (T-064): atraviesan la fila de su carril. */
@@ -207,6 +213,7 @@ export function createMatch(
     balance: start,
     lives: LIVES.start,
     plants,
+    slag: [],
     enemies: [],
     bullets: [],
     bolts: [],
@@ -346,7 +353,7 @@ export function infusedPlant(plant: Plant, element: ElementType): Plant {
  * en esta ronda (T-007), casilla ocupada (para sembrar, o una mina para infundir), disparadora que ya tiene
  * elemento, o saldo que no alcanza.
  */
-export type PlayBlocker = 'off-board' | 'locked' | 'occupied' | 'has-element' | 'insufficient-funds';
+export type PlayBlocker = 'off-board' | 'locked' | 'occupied' | 'molten' | 'has-element' | 'insufficient-funds';
 
 /** Lo que pasaria al soltar una carta en una casilla. */
 export interface CardPlay {
@@ -371,6 +378,8 @@ export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay 
   if (!isOnBoard(cell)) return sow('off-board');
   // El jefe que espera en el tablero (la estatua de Michelangelo, T-056; Melissa, T-065) ocupa su casilla: ahi no se siembra.
   if (statueBlocks(state, cell)) return sow('occupied');
+  // Chernobyl (T-080, CH-07): en la casilla fundida no se siembra ni se monta nada.
+  if (isMolten(state, cell)) return sow('molten');
   const sown = sownAt(state, cell);
   if (!sown) {
     if (!isUnlocked(state, sowFeature(card))) return sow('locked');

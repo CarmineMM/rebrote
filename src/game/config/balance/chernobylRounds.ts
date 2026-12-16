@@ -1,6 +1,6 @@
 /**
- * Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, con el Brick (T-079) y sin el jefe todavia.
- * Lo junta `OUTBREAKS` (`outbreaks.ts`).
+ * Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, con el Brick (T-079) y el jefe (T-080). Lo
+ * junta `OUTBREAKS` (`outbreaks.ts`).
  */
 import type { RoundScript } from '../../core/rounds';
 import { ENEMY_LEVELS } from './enemies';
@@ -18,14 +18,13 @@ const BRICK_LEVEL = { first: 8, second: 8, third: 8, last: 8 } as const;
  * Llegan como dice la tabla de rondas de `docs/specs/11-brote-7-chernobyl.md`: Copycat, el escupidor en la 3, el Skipper en la
  * 4 y el acorazado en la 5; desde la 6, todo mezclado. Nivel: del 8 al 10 (`from8to10`) en todas las rondas (Carmine,
  * 16 dic 2026: desde el brote 7 ninguna tropa baja del 8; B7-04 las ponia del 5 al 9). El tope de nivel de las disparadoras
- * sigue en 5 (B7-05).
+ * sigue en 5 (B7-05), salvo con la investigacion del nivel 10 (T-083).
  *
  * El Brick (T-079) llega en la ronda 1, solo en su carril, para verlo llegar, con nivel fijo (`BRICK_LEVEL`). Desde la 2, las
  * tropas que salen poco despues por su carril lo alcanzan y se ponen a cubierto detras: la columna. Salen unos 10 s despues que
  * el, cuando ya les ha dejado sitio para no salir pegadas. Hay menos grupos que en el brote 6: el Brick tarda unos 2 minutos en
- * cruzar y alarga las rondas. Chernobyl, su guardia de Bricks de nivel 8 y su escolta de nivel 10 llegan con T-080, que hace el
- * guion definitivo. Hasta entonces la ronda 8 acaba como las demas y el brote se gana sin jefe. PROVISIONAL: ajustado con
- * `npm run sim` en T-079.
+ * cruzar y alarga las rondas. En la 7 se prepara Chernobyl y Boxer cuenta quien fue; en la 8 llegan su escolta de nivel 10 y el,
+ * con su guardia de Bricks de nivel 8 (T-080, CH-05 y CH-08). PROVISIONAL: ajustado con `npm run sim` en T-079 y T-080.
  */
 export const CHERNOBYL_ROUNDS: readonly RoundScript[] = [
   {
@@ -123,9 +122,10 @@ export const CHERNOBYL_ROUNDS: readonly RoundScript[] = [
     ],
   },
   {
-    // Todo mezclado, con columnas en los carriles de fuera y una mas por el centro. En T-080, Chernobyl se preparara y Boxer
-    // contara quien fue el de verdad (`story.lore.chernobyl`).
+    // Todo mezclado, con columnas en los carriles de fuera y una mas por el centro. Chernobyl se prepara y Boxer cuenta quien
+    // fue el de verdad (`story.lore.chernobyl`).
     unlocks: [],
+    bossPreparing: true,
     levels: ENEMY_LEVELS.tables.from8to10,
     groups: [
       { atMs: 4_000, kind: 'copycat', lanes: [2] },
@@ -142,20 +142,16 @@ export const CHERNOBYL_ROUNDS: readonly RoundScript[] = [
     ],
   },
   {
-    // La ultima: todo mezclado, sin Brick hasta que T-080 traiga la escolta de nivel 10 y a Chernobyl con su guardia de Bricks de
-    // nivel 8.
+    // La ultima (CH-08): su escolta, tres columnas de nivel 10 (un Copycat acorazado con dos escupidores detras), con su grito, y
+    // Chernobyl por el carril del centro, con su guardia de Bricks de nivel 8 delante (CH-05). Sin refuerzos: su guardia es lo
+    // que le sale mientras vive.
     unlocks: [],
     levels: ENEMY_LEVELS.tables.from8to10,
     groups: [
-      { atMs: 4_000, kind: 'copycat', lanes: ALL },
-      { atMs: 10_000, kind: 'copycatArmored', lanes: [1, 3] },
-      { atMs: 16_000, kind: 'skipper', lanes: [0, 2, 4] },
-      { atMs: 22_000, kind: 'copycatSpitter', lanes: ALL },
-      { atMs: 29_000, kind: 'copycatArmored', lanes: [0, 2, 4] },
-      { atMs: 36_000, kind: 'skipper', lanes: [1, 3] },
-      { atMs: 43_000, kind: 'copycat', lanes: ALL },
-      { atMs: 50_000, kind: 'copycatArmored', lanes: [1, 2, 3] },
-      { atMs: 58_000, kind: 'copycatSpitter', lanes: ALL },
+      { atMs: 2_000, kind: 'copycatArmored', lanes: [0, 2, 4], level: 10, shout: 'escort' },
+      { atMs: 4_000, kind: 'copycatSpitter', lanes: [0, 2, 4], level: 10 },
+      { atMs: 6_000, kind: 'copycatSpitter', lanes: [0, 2, 4], level: 10 },
+      { atMs: 14_000, kind: 'chernobyl', lanes: [2] },
     ],
   },
 ];

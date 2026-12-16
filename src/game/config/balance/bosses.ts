@@ -1,8 +1,33 @@
 /**
- * Numeros de los jefes (T-059, regla 2): Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
+ * Numeros de los jefes (T-059, regla 2): Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
  *
  * La vida y el ataque de cada jefe como enemigo estan en `ENEMIES` (`enemies.ts`).
  */
+
+/**
+ * Lo propio de Chernobyl, el Fundidor (T-080; CH-01 y CH-03 a CH-09 cerradas por Carmine el 16 dic 2026 con la
+ * recomendacion), jefe del brote 7. Entra en la ultima ronda detras de su guardia de Bricks y camina por un camino que serpentea.
+ * - Su camino (CH-04): cada `turnEvery` columnas pasa en diagonal al carril de al lado, arriba o abajo al azar (en el borde,
+ *   hacia dentro). La casilla siguiente de la fila brilla al rojo desde que se decide, y mas fuerte los ultimos `glowStrongMs`.
+ * - Funde (CH-09): la fila (su guardia y el) se para cuando el primero toca algo sembrado, y el lo funde a `meltDps`. Una mina
+ *   no la funde: estalla como con cualquier enemigo. La casilla en la que entra queda fundida hasta el final (CH-07).
+ * - Su guardia (CH-05): `guard.size` Bricks de nivel `guard.level` delante de el, en su camino. Si le falta alguno, forja otro
+ *   a los `guard.forgeMs`.
+ * - Enfurecido (CH-06): con `enragedBelow` de su vida o menos, cambia de carril en cada columna y forja antes.
+ * PROVISIONAL: se ajusta con `npm run sim` (docs/specs/11-brote-7-chernobyl.md).
+ */
+export const CHERNOBYL = {
+  /** Lo que funde por segundo (CH-03): 220 con la fuerza de todos. Una disparadora dura un par de segundos; un muro, unos 5. */
+  meltDps: 200,
+  /** Columnas que anda por un carril antes de pasar al de al lado (CH-04); enfurecido, en cada una (CH-06). */
+  turnEvery: { calm: 2, enraged: 1 },
+  /** CH-06: con la mitad de su vida o menos, se enfurece. */
+  enragedBelow: 0.5,
+  /** Su guardia (CH-05): cuantos Bricks, de que nivel, y lo que tarda en forjar uno cuando le falta alguno (CH-06, enfurecido). */
+  guard: { size: 2, level: 8, forgeMs: { calm: 20_000, enraged: 12_000 } },
+  /** CH-04: la casilla que brilla lo hace mas fuerte en estos ultimos milisegundos antes de que llegue la fila. */
+  glowStrongMs: 4_000,
+} as const;
 
 /**
  * Lo propio de Brain, el Cerebro (T-039; BR-02 a BR-09 cerradas por Carmine el 22 nov 2026 con la recomendacion), jefe del

@@ -6,7 +6,7 @@
  * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo` y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BOARD, BRAIN, BRICK, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, HOP, ICE_WALL, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
+import { BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, HOP, ICE_WALL, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -20,7 +20,6 @@ import {
   isAsleep,
   isBuried,
   isEnraged,
-  isRetreating,
   isHidden,
   leavesClone,
   mineBlast,
@@ -31,6 +30,8 @@ import {
   verseDamage,
   type Enemy,
 } from '../core/combat';
+import { isRetreating } from '../core/morrisRetreat';
+import { meltDps } from '../core/smelter';
 import { boltDamage, crossbowStats, gadgetMaxHp, type Crossbow } from '../core/gadgets';
 import { NO_UPGRADES, hasUpgrades, upgradeStep, upgradeSteps, type Upgrades } from '../core/workshop';
 import { isFlying } from '../core/sleepers';
@@ -246,6 +247,7 @@ function bossSubtitle(enemy: Enemy): string {
   if (enemy.kind === 'morris') return subtitle.unstoppable(number);
   if (enemy.kind === 'michelangelo') return subtitle.patient(number);
   if (enemy.kind === 'melissa') return subtitle.messenger(number);
+  if (enemy.kind === 'chernobyl') return subtitle.smelter(number);
   return isEnraged(enemy) ? subtitle.bossEnraged(number) : subtitle.boss(number);
 }
 
@@ -309,6 +311,17 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false): Enti
     const note = t.stats.retreatNote(formatNumber(cells), formatPercent(heal), formatPercent(rush - 1));
     rows.push({ label: t.stats.retreat, value: t.stats.retreatValue(formatPercent(below)), note });
   }
+  // Chernobyl (T-080): no muerde, funde lo que para a su fila (CH-09); deja fundido donde pisa (CH-07), serpentea (CH-04, mas
+  // enfurecido, CH-06) y lleva su guardia (CH-05).
+  if (enemy.kind === 'chernobyl') {
+    const enraged = enemy.smelter?.enraged ?? false;
+    const { guard } = CHERNOBYL;
+    rows.length = 0;
+    rows.push({ label: t.stats.melt, value: t.stats.meltValue(formatNumber(meltDps())), note: t.stats.meltNote });
+    rows.push({ label: t.stats.molten, value: t.stats.moltenValue, note: t.stats.moltenNote });
+    rows.push({ label: t.stats.path, value: t.stats.pathValue(CHERNOBYL.turnEvery[enraged ? 'enraged' : 'calm']), note: t.stats.pathNote });
+    rows.push({ label: t.stats.guard, value: t.stats.guardValue(guard.size, guard.level), note: t.stats.guardNote(formatSeconds(guard.forgeMs[enraged ? 'enraged' : 'calm'])) });
+  }
   if (enemy.kind === 'brick') {
     rows.push({ label: t.stats.brickShield, value: t.stats.brickShieldValue(formatPercent(BRICK.seedShare)), note: t.stats.brickShieldNote });
     rows.push({ label: t.stats.cover, value: t.stats.coverValue, note: t.stats.coverNote });
@@ -345,6 +358,9 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false): Enti
   // Tropas del brote 3 (T-038): si esta oculta, y el Skipper, si esta en el aire o a punto de saltar.
   if (enemy.revealMs !== null) tags.push(isHidden(enemy) ? { text: t.tags.hidden, tone: 'calm' } : { text: t.tags.revealed, tone: 'alert' });
   if (covered) tags.push({ text: t.tags.inCover, tone: 'calm' });
+  // Chernobyl (T-080) fundiendo, y los Bricks de su guardia.
+  if (enemy.guard) tags.push({ text: t.tags.guard, tone: 'calm' });
+  if (enemy.smelter?.melting) tags.push({ text: t.tags.smelting, tone: 'fire' });
   if (enemy.hop?.stage === 'air') tags.push({ text: t.tags.airborne, tone: 'alert' });
   else if (enemy.hop && enemy.attackMs === null && enemy.hop.ms <= gait.crouchMs) tags.push({ text: t.tags.crouching, tone: 'alert' });
   if (boss && isEnraged(enemy)) tags.push({ text: t.tags.enraged, tone: 'alert' });

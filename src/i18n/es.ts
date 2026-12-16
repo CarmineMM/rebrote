@@ -42,9 +42,9 @@ export const es = {
      * esta en `info.enemy.names`). Cuando lo sea, sale de alli y se quita de aqui. Elk Cloner, el del brote 2, llego con
      * T-026; Brain, el del brote 3, con T-039; Morris, el del brote 4, con T-042; Michelangelo, el del brote 5, con T-056
      * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063). Chernobyl, el del brote 7,
-     * esta aqui desde T-078 hasta que llegue con T-080.
+     * llego con T-080 (estuvo aqui desde T-078). Ahora no hay ninguno.
      */
-    comingBoss: { chernobyl: 'Chernobyl' } as Partial<Record<string, string>>,
+    comingBoss: {} as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -488,15 +488,15 @@ export const es = {
         'Columnas en dos carriles, y vuelve el Skipper: ese salta por encima del Brick',
         'Vuelve el Copycat acorazado, en columnas de tres: fuego y minas para lo que aguanta',
         'Columnas por tres carriles a la vez: la ballesta, donde más falte',
-        'Cada vez más tropas, y más fuertes. No dejes ningún carril sin defensa',
-        '¡La última! Todo a la vez por los cinco carriles',
+        '¡Chernobyl se prepara! Cada vez más tropas: no dejes ningún carril sin defensa',
+        '¡La última! Chernobyl funde lo que toca: mira qué casilla brilla al rojo y arranca a tiempo',
       ],
     },
   },
 
   boss: {
     /** Derrotado, en su barra: cada jefe a su manera. */
-    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!' },
+    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!', chernobyl: '¡Enfriado!' },
     phase1: 'Fase 1',
     phase2: 'Fase 2: ¡enfadado!',
     health: (name: string) => `Vida de ${name}`,
@@ -520,6 +520,9 @@ export const es = {
     shield: 'Escudo · se recupera',
     hopping: '¡Sin escudo! · a saltos',
     flying: '¡En el aire!',
+    /** Chernobyl (T-080): fundiendo lo que tiene delante (CH-09) o forjando un Brick para su guardia (CH-05), y en su fase 2. */
+    smelting: (enraged: boolean): string => (enraged ? '¡Fundiendo! · fase 2' : '¡Fundiendo!'),
+    forging: (enraged: boolean): string => (enraged ? 'Forja un Brick · fase 2' : 'Forja un Brick'),
   },
 
   level: {
@@ -951,10 +954,11 @@ export const es = {
       morris: '¡Morris cruzó el jardín!',
       michelangelo: '¡Michelangelo cruzó el jardín!',
       melissa: '¡Melissa se fue volando!',
+      chernobyl: '¡Chernobyl cruzó el jardín!',
     },
-    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056) y el 6 (T-065), Copycat y otras: tropas. */
+    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), el 6 (T-065) y el 7 (T-080), Copycat y otras: tropas. */
     text: (crossed: number, round: number | null, total: number, outbreak: string) => {
-      const troops = outbreak === 'michelangelo' || outbreak === 'melissa';
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl';
       const [one, many] = outbreak === 'brain' ? ['bicho', 'bichos'] : troops ? ['tropa', 'tropas'] : ['gusano', 'gusanos'];
       return `${crossed === 1 ? `1 ${one} cruzó` : `${crossed} ${many} cruzaron`} el jardín${round === null ? '' : ` en la ronda ${round} de ${total}`}.`;
     },
@@ -965,6 +969,7 @@ export const es = {
       morris: 'Te enterró en gusanos y cruzó el jardín en el combate final.',
       michelangelo: 'Despertó y cruzó el jardín mordiendo al paso.',
       melissa: 'Saltó de casilla en casilla y salió por la salida.',
+      chernobyl: 'Lo fundió todo a su paso y cruzó el jardín.',
     },
     hint: 'Cada disparadora solo defiende su carril: cubre los cinco.',
     bossHint: {
@@ -974,6 +979,7 @@ export const es = {
       morris: 'Sus gusanos se comen tus balas: tumba los grupos con minas de fuego o la granada y tus disparos le llegarán a él.',
       michelangelo: 'Despierto, solo le dan las plantas que tiene delante en su carril: mira dónde cae en la última ronda y ponle allí fuego y hielo.',
       melissa: 'En la pelea salta a cualquier carril: reparte tus defensas por los cinco y mira su sombra, que avisa de cada salto.',
+      chernobyl: 'Mira qué casilla brilla al rojo y arranca o recoloca lo que haya antes de que llegue. La ballesta pasa a su guardia y le llega a él.',
     },
     again: 'Jugar otra vez',
     menu: 'Menú principal',
@@ -988,6 +994,7 @@ export const es = {
       morris: '¡Parcheaste a Morris!',
       michelangelo: '¡Desmoronaste a Michelangelo!',
       melissa: '¡Devolviste a Melissa al remitente!',
+      chernobyl: '¡Enfriaste a Chernobyl!',
     },
     text: (rounds: number) => `Superaste las ${rounds} rondas y el jardín está a salvo.`,
     hint: {
@@ -997,6 +1004,7 @@ export const es = {
       morris: 'Morris (1988) fue el primer gran gusano de internet: se copiaba una y otra vez hasta dejar las máquinas sin recursos.',
       michelangelo: 'Michelangelo (1992) dormía todo el año en los disquetes y despertaba cada 6 de marzo para borrar el disco duro.',
       melissa: 'Melissa (1999) llegaba en un correo con un documento y se reenviaba sola a cincuenta contactos.',
+      chernobyl: 'Chernobyl (1998), en realidad CIH, borraba el principio del disco duro y dejó muchos ordenadores sin volver a encender.',
     },
     again: 'Jugar otra vez',
     /** Tras vencer a un jefe se va al Invernadero (T-019). */
@@ -1323,6 +1331,7 @@ export const es = {
       morris: '¡Morris, parcheado!',
       michelangelo: '¡Michelangelo, desmoronado!',
       melissa: '¡Melissa, devuelta al remitente!',
+      chernobyl: '¡Chernobyl, enfriado!',
     },
     /** Un jefe que espera en el tablero despierta y empieza su pelea (T-056, MI-05; T-065, ML-10): sale en el centro del cesped. */
     statueWoke: { michelangelo: '¡Michelangelo despierta!', melissa: '¡Melissa suelta el escudo!' },
@@ -1360,6 +1369,8 @@ export const es = {
     relocateHere: 'Recolocar aquí',
     occupied: 'Casilla ocupada',
     iceBlocked: 'Hay algo en medio',
+    /** Una casilla fundida por Chernobyl (T-080, CH-07): ahi no se siembra, no se monta, no se recoloca ni cabe el muro de hielo. */
+    molten: 'Casilla fundida',
   },
 
   /** Lo que dice Creeper en su bocadillo de terminal. El original de 1971 escribia "I'M THE CREEPER : CATCH ME IF YOU CAN". */
@@ -1468,6 +1479,23 @@ export const es = {
     cheer: '¡Bandeja de entrada llena!',
     /** Su grito al tocar la corneta del envio masivo (ML-08 y ML-12). */
     shouts: { mail: '¡Correo para todos!' },
+  },
+
+  /**
+   * Lo que dice Chernobyl, el Fundidor (T-080, spec 11), en su bocadillo de chapa al rojo. El de verdad borraba el principio del
+   * disco: su frase al fundir juega, como la de Michelangelo, con los dos sentidos de "arrancar". Gruñón y de pocas palabras.
+   */
+  chernobyl: {
+    entrance: 'Hoy toca borrarlo todo.',
+    /** Al dejar una casilla fundida: siempre si se perdió algo; si no, de vez en cuando. */
+    melt: 'Esta ya no arranca.',
+    /** Al forjar un Brick para su guardia (CH-05). */
+    forge: 'Otro ladrillo.',
+    die: 'Me... enfrío...',
+    escape: 'Borrado desde el principio.',
+    cheer: 'Todo al rojo. Así me gusta.',
+    preparing: 'Avivando el horno… Hoy no arranca nada.',
+    shouts: { escort: '¡Ladrillos, delante! ¡Los demás, a cubierto!' },
   },
 
   /** Ficha de informacion (T-010). */
@@ -1601,6 +1629,19 @@ export const es = {
       counter: 'Se le responde',
       counterValue: 'Con la ballesta o el fuego',
       counterNote: 'el virote lo atraviesa y llega a los de detrás; las minas y la granada también le hacen todo',
+      /** Chernobyl (T-080): funde lo que tiene delante (CH-09), deja la casilla fundida (CH-07), serpentea (CH-04) y su guardia (CH-05). */
+      melt: 'Funde',
+      meltValue: (dps: string) => `${dps} por segundo`,
+      meltNote: 'su fila se para ante lo sembrado y él lo funde por encima de su guardia; no muerde. Las minas sí le estallan',
+      molten: 'Donde pisa',
+      moltenValue: 'Casilla fundida',
+      moltenNote: 'lo que haya se pierde sin devolver nada y ahí ya no se siembra en toda la partida',
+      path: 'Su camino',
+      pathValue: (columns: number) => (columns === 1 ? 'Cambia de carril en cada columna' : `Cambia de carril cada ${columns} columnas`),
+      pathNote: 'la casilla siguiente brilla al rojo antes de que llegue: arranca o recoloca lo que haya a tiempo',
+      guard: 'Su guardia',
+      guardValue: (count: number, level: number) => `${count} Bricks de nivel ${level}`,
+      guardNote: (time: string) => `van delante y paran tus semillas; si cae uno, forja otro en ${time}`,
     },
     tags: {
       waiting: 'Esperando a un enemigo',
@@ -1643,6 +1684,9 @@ export const es = {
       recruited: (boss: string) => `Reclutado por ${boss}`,
       /** A cubierto detras de un Brick (T-079): las semillas le dan antes al Brick. */
       inCover: 'A cubierto tras un Brick',
+      /** Chernobyl (T-080) fundiendo lo que tiene delante, y los Bricks de su guardia. */
+      smelting: '¡Fundiendo!',
+      guard: 'Guardia de Chernobyl',
     },
     shooter: {
       title: { plain: 'Disparadora', fire: 'Disparadora de fuego', ice: 'Disparadora de hielo', shield: 'Disparadora con escudo' },
@@ -1719,6 +1763,8 @@ export const es = {
         michelangelo: 'Michelangelo',
         /** Jefa del brote 6 (T-065). */
         melissa: 'Melissa',
+        /** Jefe del brote 7 (T-080). */
+        chernobyl: 'Chernobyl',
       },
       /** La copia que deja cada Copycat al caer (T-025, F-01). */
       cloneNames: { copycat: 'Copia de Copycat', copycatArmored: 'Copia acorazada', copycatSpitter: 'Copia escupidora' },
@@ -1749,6 +1795,8 @@ export const es = {
         patient: (outbreak: number) => `El Paciente · jefe del brote ${outbreak}`,
         /** Melissa, la Mensajera (T-065). */
         messenger: (outbreak: number) => `La Mensajera · jefa del brote ${outbreak}`,
+        /** Chernobyl, el Fundidor (T-080). */
+        smelter: (outbreak: number) => `El Fundidor · jefe del brote ${outbreak}`,
       },
       about: {
         worm: 'Avanza por su carril y muerde lo primero que encuentra hasta destruirlo.',
@@ -1782,6 +1830,9 @@ export const es = {
           asleep
             ? 'Una estatua dormida: no anda ni ataca, pero tapa su carril a tus balas y las minas no la ven. Al empezar cada ronda salta una casilla hacia la salida, al carril de arriba o de abajo, y aplasta lo que haya: el suelo se agrieta donde va a caer. Si la vacías antes de la última ronda, la ronda se acaba y te paga lo que faltaba. Despierta al final de la última ronda.'
             : 'Despierto: camina recto hacia la salida y muerde al paso lo que toca, sin pararse. Ya no se recupera. Solo le alcanzan las plantas que tiene delante en su carril. Si cruza el jardín, se pierde la partida.',
+        /** Chernobyl, el Fundidor (T-080). */
+        chernobyl:
+          'Lentísimo, avanza detrás de su guardia de Bricks, que paran tus semillas; si cae uno, forja otro. Cuando el primero de la fila toca algo sembrado, se paran todos y él lo funde. Cada casilla en la que entra queda fundida hasta el final de la partida: lo que hubiera se pierde y ahí ya no se siembra. Va cambiando de carril, y la casilla siguiente brilla al rojo antes de que llegue: arranca o recoloca a tiempo. La ballesta pasa a su guardia y le llega a él. Si cruza el jardín, se pierde la partida.',
         /** Melissa (T-065), tras su escudo o en la pelea. */
         melissa: (shielded: boolean): string =>
           shielded

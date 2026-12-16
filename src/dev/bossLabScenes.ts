@@ -7,14 +7,18 @@
  * espanol sin `src/i18n/` (salvo lo que dicen los jefes, que es lo del juego).
  */
 import * as Phaser from 'phaser';
-import { BRAIN, CREEPER, ELK_CLONER, ENEMIES, MELISSA, VERSE } from '../game/config/balance';
-import { advanceRetreat, enemyMaxHp, hopGait, isRetreating, statueSleepHp, type BossKind, type Enemy, type Verse } from '../game/core/combat';
+import { BRAIN, CHERNOBYL, CREEPER, ELK_CLONER, ENEMIES, MELISSA, VERSE } from '../game/config/balance';
+import { enemyMaxHp, hopGait, statueSleepHp, type BossKind, type Enemy, type Verse } from '../game/core/combat';
+import { advanceRetreat, isRetreating } from '../game/core/morrisRetreat';
 import { createWall } from '../game/core/match';
 import { createShooter } from '../game/core/plants';
 import type { Ambience } from '../game/view/ambience';
 import { BossOmen, createBossOmen } from '../game/view/bossView';
 import { BRAIN_DESIGN, type BrainDesign } from '../game/view/brainArt';
 import { BrainOmen, BrainView } from '../game/view/brainView';
+import type { Cell } from '../game/core/board';
+import { ChernobylView } from '../game/view/chernobylView';
+import { SlagField } from '../game/view/slagView';
 import { CreeperView, OMEN_LEAP_MS } from '../game/view/creeperView';
 import type { Effects } from '../game/view/effects';
 import { ELK_HUB, type ElkHub } from '../game/view/elkClonerArt';
@@ -88,6 +92,10 @@ export class BossMovesScene extends Phaser.Scene {
   private demo?: Phaser.Time.TimerEvent;
   /** Melissa (T-065): su sombra en la casilla a la que salta en la pelea. */
   private mark: SleeperMark | null = null;
+  /** Chernobyl (T-080): la escoria que deja y la casilla que brilla mientras funde, como en la partida. */
+  private slagField: SlagField | null = null;
+  private slag: Cell[] = [];
+  private hotCell: Cell | null = null;
 
   constructor() {
     super(BOSS_LAB_SCENES.moves);
@@ -111,6 +119,9 @@ export class BossMovesScene extends Phaser.Scene {
     this.shooters = new Map();
     this.walls = new Map();
     this.mark = null;
+    this.slagField = null;
+    this.slag = [];
+    this.hotCell = null;
   }
 
   create(): void {
@@ -126,6 +137,7 @@ export class BossMovesScene extends Phaser.Scene {
     }
     for (const lane of STAGE.wallLanes) this.walls.set(lane, new WallView(this, fx, { lane, col: STAGE.wallCol }, createWall(), true));
     if (this.kind === 'melissa') this.mark = new SleeperMark(this, fx, melissaMarkLook());
+    if (this.kind === 'chernobyl') this.slagField = new SlagField(this, fx);
     this.spawnBoss(true);
   }
 
@@ -197,6 +209,16 @@ export class BossMovesScene extends Phaser.Scene {
         }
         break;
       case 'rage': {
+        // Chernobyl (CH-06) se enfurece una vez y no vuelve atras en la partida; aqui, para repetirlo, si.
+        if (view instanceof ChernobylView && enemy.smelter) {
+          const enraged = !enemy.smelter.enraged;
+          this.enemy = { ...enemy, hp: enemyMaxHp('chernobyl') * (enraged ? CHERNOBYL.enragedBelow * 0.8 : 1), smelter: { ...enemy.smelter, enraged } };
+          if (enraged) {
+            view.enraged();
+            this.cameras.main.shake(360, 0.006);
+          }
+          break;
+        }
         const full = enemyMaxHp(enemy.kind);
         const below = enemy.kind === 'brain' ? BRAIN.enragedBelow : CREEPER.enragedBelow;
         this.enemy = { ...enemy, hp: enemy.hp > full * below ? full * 0.4 : full };
@@ -261,6 +283,39 @@ export class BossMovesScene extends Phaser.Scene {
           else view.shieldUp();
         }
         break;
+      case 'melt':
+        // Chernobyl (CH-09): su fila se para y funde lo que tiene delante (aqui, el muro de su carril, si lo hay), con la casilla
+        // al rojo; al acabar, la deja fundida (CH-07). Aqui no lleva su guardia: esa, en la partida.
+        if (view instanceof ChernobylView && enemy.smelter && !enemy.smelter.melting) {
+          const cell = { lane: enemy.lane, col: STAGE.wallCol };
+          this.walking = false;
+          this.hotCell = cell;
+          this.enemy = { ...enemy, smelter: { ...enemy.smelter, melting: cell } };
+          view.meltStarted();
+          this.time.delayedCall(2800, () => {
+            if (this.view !== view || !this.enemy?.smelter) return;
+            this.enemy = { ...this.enemy, smelter: { ...this.enemy.smelter, melting: null } };
+            this.hotCell = null;
+            const wall = this.walls.get(cell.lane);
+            if (wall) {
+              wall.die();
+              this.walls.delete(cell.lane);
+            }
+            if (!this.slag.some((c) => c.lane === cell.lane && c.col === cell.col)) this.slag = [...this.slag, cell];
+            view.cellMolten(wall !== undefined);
+          });
+        }
+        break;
+      case 'serpent':
+        // Chernobyl (CH-04) pasa en diagonal al carril de al lado: en la partida, al entrar en otra columna.
+        if (view instanceof ChernobylView && !enemy.smelter?.melting) this.enemy = { ...enemy, lane: enemy.lane === STAGE.lane ? STAGE.lane + 1 : STAGE.lane };
+        break;
+      case 'forge':
+        if (view instanceof ChernobylView) {
+          view.forged();
+          this.cameras.main.shake(200, 0.003);
+        }
+        break;
       case 'overload':
         if (view instanceof MorrisView) {
           this.overload = !this.overload;
@@ -279,6 +334,11 @@ export class BossMovesScene extends Phaser.Scene {
         }
         if (view instanceof MichelangeloView) {
           const lines = [text().michelangelo.crush, text().michelangelo.wake, text().michelangelo.escape, text().michelangelo.cheer];
+          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
+        }
+        if (view instanceof ChernobylView) {
+          const { entrance, melt, forge, escape, cheer, preparing } = text().chernobyl;
+          const lines = [entrance, melt, forge, escape, cheer, preparing];
           view.taunt(lines[Math.floor(Math.random() * lines.length)]);
         }
         if (view instanceof MelissaView) {
@@ -312,6 +372,7 @@ export class BossMovesScene extends Phaser.Scene {
   update(_time: number, delta: number): void {
     this.ambience?.update(delta);
     this.stepVerses(delta);
+    this.slagField?.sync(this.slag, this.hotCell, true);
     const enemy = this.enemy;
     if (!enemy || !this.view) return;
     let next: Enemy = enemy;
@@ -508,7 +569,9 @@ export class BossMovesScene extends Phaser.Scene {
     this.tweens.add({ targets: progress, v: 1, duration: 7000, onUpdate: () => omen.setProgress(progress.v) });
     for (let i = 0; i < 4; i++) this.time.delayedCall(1500 + i * 1100, () => omen.zap(i % 5));
     const shout =
-      this.kind === 'morris'
+      this.kind === 'chernobyl'
+        ? text().chernobyl.shouts.escort
+        : this.kind === 'morris'
         ? text().morris.shouts.escort
         : this.kind === 'brain'
           ? text().brain.shouts.escort

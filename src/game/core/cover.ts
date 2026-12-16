@@ -39,25 +39,38 @@ export function coverGap(front: Pick<Enemy, 'kind' | 'clone'>, back: Pick<Enemy,
 const NEAR = 1e-6;
 
 /**
+ * ¿Va en la fila de Chernobyl (T-080)? El o un Brick de su guardia: van a su paso y nadie los mueve a cubierto, pero quien llega
+ * por detras se queda detras de el, como detras de un Brick.
+ */
+function marches(e: Pick<Enemy, 'guard' | 'smelter'>): boolean {
+  return e.guard !== null || e.smelter !== null;
+}
+
+/**
  * Recorre las filas, carril a carril y de delante atras: cada Brick abre la suya y quien se pone a cubierto y llega a la ultima
  * de la fila (a `coverGap` o menos de ella) se queda detras, a cubierto, y pasa a ser la ultima. Quien aun no la alcanzo va a lo
  * suyo. `place` dice donde se queda la que se arrima, con `limit`, el sitio pegado a la de delante. Devuelve quien va a cubierto.
+ * La fila de Chernobyl (T-080) tambien abre o sigue una, sin moverse (`marches`).
  */
 function lineUp<E extends Enemy>(enemies: readonly E[], place: (e: E, limit: number) => void): Set<number> {
   const covered = new Set<number>();
   const lanes = new Map<number, E[]>();
   for (const e of enemies) {
-    if (e.hp <= 0 || isOutOfReach(e) || !takesCover(e.kind)) continue;
+    if (e.hp <= 0 || isOutOfReach(e) || !(takesCover(e.kind) || marches(e))) continue;
     const lane = lanes.get(e.lane);
     if (lane) lane.push(e);
     else lanes.set(e.lane, [e]);
   }
   for (const lane of lanes.values()) {
-    if (!lane.some((e) => shieldsSeeds(e.kind))) continue;
+    if (!lane.some((e) => shieldsSeeds(e.kind) || marches(e))) continue;
     // De delante atras; empatados, el Brick primero: es el que abre la fila.
     lane.sort((a, b) => a.x - b.x || Number(shieldsSeeds(b.kind)) - Number(shieldsSeeds(a.kind)));
     let last: E | null = null;
     for (const e of lane) {
+      if (marches(e)) {
+        last = e;
+        continue;
+      }
       const limit = last ? last.x + coverGap(last, e) : null;
       if (limit !== null && e.x <= limit + NEAR) {
         place(e, limit);

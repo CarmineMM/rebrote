@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.28.0 | 16 dic 2026 | T-080 | Llega Chernobyl, el Fundidor, jefe del brote 7: entra en la última ronda, lentísimo, tras su guardia de Bricks; su fila se para ante lo sembrado y él lo funde, y cada casilla en la que entra queda fundida para toda la partida. Serpentea entre carriles avisando al rojo de la casilla siguiente, para arrancar a tiempo. El brote 7 se abre al vencer a Melissa y el aviso de beta sale ahora al vencerlo a él |
 | 0.27.0 | 16 dic 2026 | T-083 | Patty y Ada abren su mesa de investigación en el Invernadero: investigar las disparadoras hasta el nivel 10 sube el tope en todos los brotes y el nivel base del vivero hasta el 10, con precios del vivero más suaves (cada paso un 62 % más) y, a oscuras, lo próximo que traerán |
 | 0.26.0 | 16 dic 2026 | T-079 | Llega el Brick al brote 7: una tropa lentísima detrás de una plancha de hierro donde las semillas rebotan y hacen la mitad de daño, y las demás tropas se ponen a cubierto detrás de él en columna; la ballesta, el fuego, las minas y la granada le llegan enteros. Desde el brote 7 las tropas salen del nivel 8 al 10, y el Brick en el 8 |
 | 0.25.2 | 16 dic 2026 | T-078 | El brote 7, Chernobyl, existe en preparación: cerrado al jugador y jugable en desarrollo con `?brote=7`, afuera, con 700 monedas, 8 rondas provisionales y los tres Copycat y el Skipper en Hierro, acero con planchas y remaches |

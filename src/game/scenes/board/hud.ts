@@ -3,8 +3,9 @@
  * (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`). Funciones puras, sin Phaser y con test: la
  * escena las llama en cada fotograma y solo avisa por el `EventBus` si cambia lo que dan.
  */
-import { BRAIN, CREEPER, ELK_CLONER, MORRIS, OVERLOAD } from '../../config/balance';
-import { enemyFullHp, isBoss, isBuried, isEnraged, isHidden, isRetreating, overloadFill, poemWarning } from '../../core/combat';
+import { BRAIN, CHERNOBYL, CREEPER, ELK_CLONER, MORRIS, OVERLOAD } from '../../config/balance';
+import { enemyFullHp, isBoss, isBuried, isEnraged, isHidden, overloadFill, poemWarning } from '../../core/combat';
+import { isRetreating } from '../../core/morrisRetreat';
 import type { MatchState } from '../../core/match';
 import { isFlying } from '../../core/sleepers';
 import { hasOverload, roundCount } from '../../core/outbreaks';
@@ -52,13 +53,24 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
       // La estatua de Michelangelo (T-056): su vida entera crece cada vez que se vacia dormida.
       maxHp: enemyFullHp(boss),
       enraged: isEnraged(boss),
-      // Creeper marca donde salta; Brain (T-039), donde entra en su fase 2; Morris (T-051), donde se retira.
-      jumpAt: kind === 'creeper' ? [...CREEPER.jumpAt] : kind === 'brain' ? [BRAIN.enragedBelow] : kind === 'morris' ? [MORRIS.retreat.below] : [],
+      // Creeper marca donde salta; Brain (T-039) y Chernobyl (T-080), donde entran en su fase 2; Morris (T-051), donde se retira.
+      jumpAt:
+        kind === 'creeper'
+          ? [...CREEPER.jumpAt]
+          : kind === 'brain'
+            ? [BRAIN.enragedBelow]
+            : kind === 'chernobyl'
+              ? [CHERNOBYL.enragedBelow]
+              : kind === 'morris'
+                ? [MORRIS.retreat.below]
+                : [],
       poem: boss.recital ? { sung: Math.min(boss.recital.sung, ELK_CLONER.poemEvery), every: ELK_CLONER.poemEvery, warning: poemWarning(boss) !== null } : null,
       // Michelangelo (T-056): dormido (se recupera) o despierto, y si muerde sin pararse.
       // Melissa (T-065): tras su escudo, a saltos o en el aire.
       statue: boss.statue ? { awake: boss.statue.awake, chewing: boss.statue.awake && boss.attackMs !== null, flying: isFlying(boss) } : null,
       hidden: boss.revealMs === null ? null : isHidden(boss),
+      // Chernobyl (T-080): fundiendo lo que paro a su fila o forjando un Brick.
+      smelter: boss.smelter ? { melting: boss.smelter.melting !== null, forging: boss.smelter.forgeMs !== null } : null,
       // Morris (T-042): cada cuanto suelta ahora un gusano (MR-07), en decimas de segundo para no avisar al HUD en cada
       // fotograma, si muerde algo sin pararse (MR-06) y su retirada (T-051).
       brood:
