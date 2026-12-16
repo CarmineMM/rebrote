@@ -142,9 +142,8 @@ describe('brote 4 (T-041; abierto con su jefe en T-042)', () => {
     expect(outbreakFromParam('morris')).toBe(MORRIS);
   });
 
-  it('empieza con 600 monedas (el doble que el brote 3) y el tablero vacio', () => {
+  it('empieza con 600 monedas (el doble que el brote 3 hasta T-086, que le dio 50 mas) y el tablero vacio', () => {
     expect(script.startingBalance).toBe(600);
-    expect(script.startingBalance).toBe(outbreakScript('brain').startingBalance * 2);
     const match = createMatch(undefined, 0, MORRIS);
     expect(match.balance).toBe(600);
     expect(match.plants.flat().every((sown) => sown === null)).toBe(true);

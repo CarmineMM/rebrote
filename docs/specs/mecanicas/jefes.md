@@ -35,7 +35,7 @@ Decisiones L-01 a L-09 cerradas el 21 y el 22 nov 2026 (L-02, por Carmine; las d
 - **No borra el tablero (L-04):** lo que tenía la vida entera, el poema lo deja como poco con el 25 % de su vida; lo ya dañado se lleva el golpe entero.
 - **Escolta (L-06):** un Copycat acorazado de nivel 10 por carril y dos Minstrel de nivel 10, que salen antes que él; luego, mientras vive, refuerzos. Al mandarla grita (`shout`).
 - **Si cruza el borde izquierdo** se pierde la partida, queden las vidas que queden.
-- **Al derrotarlo** caen todos con él, ningún Copycat deja copia y los versos en vuelo (también los de los Minstrel) se deshacen: la ronda 8 queda despejada y el brote, ganado.
+- **Al derrotarlo** caen todos con él, ningún Copycat deja copia y los versos en vuelo (también los de los Minstrel) se deshacen: la ronda 7 (la 8 hasta T-086) queda despejada y el brote, ganado.
 - **Aspecto (L-09):** un bicho de pie, con cuatro cuentas granate, gorguera de poeta, un disquete azul de 5¼ por cabeza (la cara en la etiqueta, la boca en la ventana de lectura) y una cornamenta dorada con una pluma. Habla rimando en un bocadillo de pergamino.
 - Los valores están como PROVISIONAL en `ENEMIES.elkCloner` y `ELK_CLONER` de `balance.ts`.
 

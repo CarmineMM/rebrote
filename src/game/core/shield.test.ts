@@ -50,8 +50,8 @@ const BROTE2 = 'elkCloner' as const;
 const BROTE3 = 'brain' as const;
 /** Ronda (desde 0) del brote 2 que trae el muro. */
 const SHIELD_ROUND = 1;
-/** Ronda (desde 0) del brote 3 que trae infundir el escudo (T-037). */
-const INFUSE_ROUND = 5;
+/** Ronda (desde 0) del brote 3 que trae infundir el escudo (T-037; la 5 desde T-086). */
+const INFUSE_ROUND = 4;
 
 /** Partida del brote 2 en la preparacion de la ronda del escudo, con `balance` de saldo. */
 const shieldMatch = (balance = 2000): MatchState => createMatch(balance, SHIELD_ROUND, BROTE2);
@@ -149,14 +149,14 @@ describe('escudo en dos pasos (T-037)', () => {
   const wall = { lane: 2, col: 6 };
 
   it('el brote 3 tiene su jefe desde T-039 (Brain), su saldo y quien presenta; se abre al vencer a Elk Cloner', () => {
-    expect(outbreakScript(BROTE3)).toMatchObject({ boss: 'brain', startingBalance: 300, presenter: 'patty' });
+    expect(outbreakScript(BROTE3)).toMatchObject({ boss: 'brain', startingBalance: 350, presenter: 'patty' });
     expect(isOutbreakReady(BROTE3)).toBe(true);
     expect(isOutbreakOpen(BROTE3, ['creeper'])).toBe(false);
     expect(isOutbreakOpen(BROTE3, ['creeper', BROTE2])).toBe(true);
     expect(currentOutbreak(['creeper', BROTE2])).toBe(BROTE3);
   });
 
-  it('el brote 3 trae el muro desde la ronda 1 y la infusion desde la 2, con su aviso, que presenta Patty', () => {
+  it('el brote 3 trae el muro desde la ronda 1 y la infusion desde la 5, con su aviso, que presenta Patty', () => {
     const first = createMatch(0, 0, BROTE3);
     expect(availableCards(first)).toEqual(['shooter', 'fire', 'ice', 'shield']);
     expect(isUnlocked(first, 'shield')).toBe(true);

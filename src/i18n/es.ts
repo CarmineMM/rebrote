@@ -437,7 +437,6 @@ export const es = {
         'Siembra el escudo en una casilla vacía: un muro que para los disparos',
         '¡Llegan los Minstrel! Sus versos cruzan el carril: solo los para un escudo',
         'Acorazados, Minstrel y escupidores juntos: minas para unos, escudos para otros',
-        'Dos oleadas por los cinco carriles, con Minstrel detrás de cada una',
         '¡Elk Cloner se prepara! Escribe su poema y sus tropas llegan más rápido',
         'Elk Cloner casi ha terminado su poema: aún más tropas y más rápidas',
         '¡Llega Elk Cloner! Cada pocos versos recita el poema entero por los cinco carriles: pon un escudo en cada uno',
@@ -448,7 +447,6 @@ export const es = {
         'Llegan muchos escupidores: un escudo delante les para los escupitajos',
         '¡Llega el Skipper! Salta por encima de todo: solo lo para un escudo',
         'Acorazados ocultos y Skipper juntos: minas para unos, escudos para otros',
-        'Dos oleadas por los cinco carriles: pon una puerta en cada uno',
         '¡Brain se prepara! Sus tropas llegan más rápido. Suelta el escudo sobre una disparadora: aguanta el doble',
         'Brain casi está listo: aún más tropas y más rápidas. Cierra los cinco carriles',
         '¡Llega Brain! Salta oculto por encima de todo: solo lo para un escudo, y las minas lo descubren',
@@ -793,7 +791,7 @@ export const es = {
         line: '¡Ojo, que viene Creeper, el primer gusano informático! Al de verdad lo paró Reaper, el primer antivirus. ¡Hoy el Reaper eres tú!',
         card: 'Creeper (1971) fue el primer gusano informático: un experimento que saltaba de un ordenador a otro por ARPANET, la red de la que nació internet. No rompía nada: solo escribía «I’M THE CREEPER: CATCH ME IF YOU CAN!». Para atraparlo se programó Reaper, el primer antivirus.',
       },
-      // T-026: sale en la ronda 6 del brote 2, cuando Elk Cloner empieza a prepararse.
+      // T-026: sale en la ronda 5 del brote 2 (la 6 hasta T-086), cuando Elk Cloner empieza a prepararse.
       elkCloner: {
         line: '¡Que viene Elk Cloner! En 1982 saltaba de disquete en disquete por los Apple II. ¡Y recitaba poemas!',
         card: 'Elk Cloner (1982) fue uno de los primeros virus que salió de un laboratorio. Viajaba en los disquetes de los Apple II: se copiaba en cada disquete que pasaba por un equipo infectado y, cada 50 arranques, enseñaba un poema en la pantalla. No rompía nada: lo escribió un estudiante de 15 años, como una broma.',

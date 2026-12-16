@@ -78,12 +78,12 @@ describe('tours de ayuda (T-013)', () => {
     expect(toursOfRound('elkCloner', 1)).toEqual(['shield']);
   });
 
-  it('el tour del escudo acaba en el muro, y la infusion tiene el suyo en la ronda 2 del brote 3 (T-037)', () => {
+  it('el tour del escudo acaba en el muro, y la infusion tiene el suyo en la ronda 5 del brote 3 (T-037, T-086)', () => {
     expect(TOURS.shield.map((step) => step.id)).toEqual(['wall', 'block']);
     expect(TOURS.shield.some((step) => step.doneWhen === 'infuseShield')).toBe(false);
     expect(TOUR_OF_FEATURE.shieldInfuse).toBe('shieldInfuse');
     expect(toursOfRound('brain', 0)).toEqual([]);
-    expect(toursOfRound('brain', 5)).toEqual(['shieldInfuse']);
+    expect(toursOfRound('brain', 4)).toEqual(['shieldInfuse']);
     // Con la carta o arrastrando un muro, el primer paso queda hecho; el del muro se ensena sin exigirlo.
     expect(TOURS.shieldInfuse.map((step) => step.doneWhen)).toEqual(['infuseShield', null]);
     expect(cueOf({ type: 'infuse', element: 'shield', dragged: true })).toBe('infuseShield');

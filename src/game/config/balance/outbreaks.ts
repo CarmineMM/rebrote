@@ -62,7 +62,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     id: 'elkCloner',
     // T-026: Elk Cloner, el Poeta. Hasta entonces el brote estaba en preparacion (T-024, `boss: null`).
     boss: 'elkCloner',
-    startingBalance: 300, // PROVISIONAL
+    // T-086: 50 mas (eran 300) al quitarle una ronda: llega al jefe con menos goteo. PROVISIONAL.
+    startingBalance: 350,
     rounds: ELK_CLONER_ROUNDS,
     // Lo nuevo desde el brote 2 lo crea Patty (T-032, VT-03).
     presenter: 'patty',
@@ -71,8 +72,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     id: 'brain',
     // T-039: Brain, el Cerebro. Desde T-037 el brote estaba en preparacion (`boss: null`).
     boss: 'brain',
-    // ES-04: como el brote 2.
-    startingBalance: 300, // PROVISIONAL
+    // ES-04: como el brote 2 (T-086: 350, eran 300). PROVISIONAL.
+    startingBalance: 350,
     rounds: BRAIN_ROUNDS,
     // Patty no crea nada nuevo: avisa de que el escudo ya se puede infundir (ES-01, `unlock.featureLines` de src/i18n/).
     presenter: 'patty',

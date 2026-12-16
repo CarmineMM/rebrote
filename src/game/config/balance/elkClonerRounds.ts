@@ -6,11 +6,12 @@ import { ENEMY_LEVELS } from './enemies';
 import { ALL_LANES as ALL } from './match';
 
 /**
- * Las rondas del brote 2, el de Elk Cloner (T-026; L-01, L-07 y L-08 cerradas el 22 nov 2026 con la recomendacion): 8
- * rondas, porque el jugador ya sabe jugar y solo hay dos cosas nuevas. Empiezan con lo aprendido en el brote 1 (B-01) y
+ * Las rondas del brote 2, el de Elk Cloner (T-026; L-01, L-07 y L-08 cerradas el 22 nov 2026 con la recomendacion): 7
+ * rondas (8 hasta T-086, que quito la de las dos oleadas por los cinco carriles), porque el jugador ya sabe jugar y solo hay
+ * dos cosas nuevas. Empiezan con lo aprendido en el brote 1 (B-01) y
  * con el tope de nivel en 5, como el brote 1 (T-035; hasta entonces subia a 10, L-08). Un concepto por ronda (L-07): en la 1, los Copycat (y, desde T-067, subir de nivel); en
- * la 2, el escudo; en la 3, el Minstrel; de la 4 a la 7, mezcla y mas dificultad (los niveles suben de `mid` a `high`), y
- * en la 6 y la 7 Elk Cloner se prepara a la derecha y acelera a sus tropas, como Creeper. La 8 es el combate: primero su
+ * la 2, el escudo; en la 3, el Minstrel; de la 4 a la 6, mezcla y mas dificultad (los niveles suben de `mid` a `high`), y
+ * en la 5 y la 6 Elk Cloner se prepara a la derecha y acelera a sus tropas, como Creeper. La 7 es el combate: primero su
  * escolta de acorazados de nivel 10 por los cinco carriles y dos Minstrel (L-06, para que las minas sigan sirviendo), y
  * detras el, por el centro; mientras vive llegan refuerzos, que dejan de salir en cuanto cae (`stepRound`). La simulacion
  * con bots que lo ajusta esta en `src/game/sim/` (`npm run sim`), y lo que dio, en `docs/specs/05-brote-2-elk-cloner.md`.
@@ -98,29 +99,6 @@ export const ELK_CLONER_ROUNDS: readonly RoundScript[] = [
       { atMs: 72_000, kind: 'copycatSpitter', lanes: [1, 3] },
       { atMs: 78_000, kind: 'copycat', lanes: ALL },
       { atMs: 84_000, kind: 'copycatArmored', lanes: [0, 2, 4] },
-    ],
-  },
-  {
-    unlocks: [],
-    levels: ENEMY_LEVELS.tables.late,
-    // Dos oleadas por los cinco carriles, con Minstrel detras de cada una.
-    groups: [
-      { atMs: 3_000, kind: 'copycat', lanes: ALL },
-      { atMs: 8_000, kind: 'minstrel', lanes: [1, 3] },
-      { atMs: 12_000, kind: 'copycatArmored', lanes: [0, 2, 4] },
-      { atMs: 18_000, kind: 'copycatSpitter', lanes: [1, 3] },
-      { atMs: 24_000, kind: 'copycat', lanes: ALL },
-      { atMs: 27_000, kind: 'copycat', lanes: ALL },
-      { atMs: 34_000, kind: 'minstrel', lanes: [0, 2, 4] },
-      { atMs: 40_000, kind: 'copycatArmored', lanes: [1, 3] },
-      { atMs: 46_000, kind: 'copycatSpitter', lanes: [0, 2, 4] },
-      { atMs: 54_000, kind: 'copycat', lanes: ALL },
-      { atMs: 58_000, kind: 'copycatArmored', lanes: ALL },
-      { atMs: 66_000, kind: 'minstrel', lanes: [1, 2, 3] },
-      { atMs: 72_000, kind: 'copycatSpitter', lanes: [0, 4] },
-      { atMs: 78_000, kind: 'copycat', lanes: ALL },
-      { atMs: 81_000, kind: 'copycat', lanes: ALL },
-      { atMs: 88_000, kind: 'copycatArmored', lanes: [1, 2, 3] },
     ],
   },
   {

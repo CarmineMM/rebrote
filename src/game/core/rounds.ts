@@ -371,7 +371,7 @@ export function sowFeature(card: CardId): Feature {
 
 /**
  * Lo que hay que tener desbloqueado para infundir el elemento en una disparadora. El escudo, desde T-037, aparte de su
- * muro: se infunde desde la ronda 2 del brote 3.
+ * muro: se infunde desde la ronda 5 del brote 3 (T-086; antes, la 6).
  */
 export function infuseFeature(element: ElementType): Feature {
   if (element === 'shield') return 'shieldInfuse';

@@ -16,7 +16,7 @@ Elk Cloner se copiaba en cada disquete y, de vez en cuando, enseñaba un poema. 
 | Minstrel | Se para a 3,5 casillas de lo primero sembrado y recita versos que cruzan el carril hasta el primer escudo. Da 25 | Ronda 3 |
 | Elk Cloner, el Poeta (jefe) | Un bicho de pie con un disquete por cabeza y cornamenta. Avanza despacio, muerde, recita versos por su carril y, cada pocos, el poema entero por los cinco | Ronda 8 |
 
-Las tropas tienen nivel desde la ronda 1, con las tablas de `ENEMY_LEVELS` (la `high`, del 5 al 9, desde la ronda 6). Desde T-035 ninguna pasa del nivel 9; solo la escolta de Elk Cloner lleva el 10. El tope de nivel de las disparadoras sigue en el 5 del brote 1 (T-035; hasta entonces subía a 10 en la ronda 1). Detalle de las tropas en "Tropas del brote 2 (T-025)" de `01-mecanicas.md`.
+Las tropas tienen nivel desde la ronda 1, con las tablas de `ENEMY_LEVELS` (la `high`, del 5 al 9, desde la ronda 5). Desde T-035 ninguna pasa del nivel 9; solo la escolta de Elk Cloner lleva el 10. El tope de nivel de las disparadoras sigue en el 5 del brote 1 (T-035; hasta entonces subía a 10 en la ronda 1). Detalle de las tropas en "Tropas del brote 2 (T-025)" de `01-mecanicas.md`.
 
 ## Rondas
 
@@ -35,7 +35,7 @@ Decisiones L-01, L-07 y L-08 cerradas el 22 nov 2026 con la recomendación. Un c
 
 ### Guion (T-026, PROVISIONAL)
 
-En las rondas del brote `elkCloner` de `OUTBREAKS` (`balance.ts`). Cada ronda empieza con 20 s de preparación que se pueden adelantar. El brote empieza con 300 monedas (`startingBalance`) y el tablero vacío (B-02).
+En las rondas del brote `elkCloner` de `OUTBREAKS` (`balance.ts`). Cada ronda empieza con 20 s de preparación que se pueden adelantar. El brote empieza con 350 monedas (`startingBalance`; 300 hasta T-086) y el tablero vacío (B-02). Desde T-086 son 7 rondas: se quitó la 5, la de las dos oleadas por los cinco carriles, y el saldo inicial sube 50 para compensar el goteo de esa ronda.
 
 | Ronda | Copycat | Escupidores | Acorazados | Minstrel | Último grupo | Niveles | Idea del guion |
 |---|---|---|---|---|---|---|---|
@@ -43,14 +43,13 @@ En las rondas del brote `elkCloner` de `OUTBREAKS` (`balance.ts`). Cada ronda em
 | 2 | 10 | 12 | 5 | 0 | 76 s | 1 a 7 | Muchos escupidores: el muro les para los escupitajos |
 | 3 | 18 | 6 | 8 | 8 | 80 s | 1 a 7 | Los primeros Minstrel, de uno en uno y luego en grupo |
 | 4 | 19 | 5 | 10 | 7 | 84 s | 3 a 9 | Mezcla: acorazados que piden minas, Minstrel que piden escudos |
-| 5 | 30 | 7 | 13 | 8 | 88 s | 3 a 9 | Dos oleadas por los cinco carriles, con Minstrel detrás |
-| 6 | 33 | 12 | 13 | 10 | 90 s | 5 a 9 | Elk Cloner se prepara: todo un 15 % más rápido |
-| 7 | 40 | 12 | 20 | 15 | 94 s | 5 a 9 | Todo un 25 % más rápido, con Minstrel por los cinco carriles |
-| 8 | 5 | 0 | 10 | 14 | 116 s | 5 a 9 | Escolta: un acorazado de nivel 10 por carril y dos Minstrel de nivel 10; Elk Cloner por el centro y refuerzos mientras vive |
+| 5 | 33 | 12 | 13 | 10 | 90 s | 5 a 9 | Elk Cloner se prepara: todo un 15 % más rápido |
+| 6 | 40 | 12 | 20 | 15 | 94 s | 5 a 9 | Todo un 25 % más rápido, con Minstrel por los cinco carriles |
+| 7 | 5 | 0 | 10 | 14 | 116 s | 5 a 9 | Escolta: un acorazado de nivel 10 por carril y dos Minstrel de nivel 10; Elk Cloner por el centro y refuerzos mientras vive |
 
-**Dificultad.** Lo dura que es cada ronda se mide con `roundThreat` (`rounds.ts`): la vida que saca el guion por segundo de ataque, con la fuerza media de sus niveles, las copias de los Copycat y lo que la acelera. Con la curva de T-035 sube de ronda en ronda (73, 153, 222, 362, 468, 681 y 967 hasta el combate; antes, 69, 136, 187, 271, 352, 540 y 764) y la ronda 1 ya es más dura que la 1 del brote 1 (18); las rondas 6 y 7 pasan a la 9 del brote 1 (660), la última antes de Creeper. Un test lo comprueba (`elkCloner.test.ts`).
+**Dificultad.** Lo dura que es cada ronda se mide con `roundThreat` (`rounds.ts`): la vida que saca el guion por segundo de ataque, con la fuerza media de sus niveles, las copias de los Copycat y lo que la acelera. Con la curva de T-035 sube de ronda en ronda (73, 153, 222, 362, 681 y 967 hasta el combate desde T-086, que quitó la de 468; antes, 69, 136, 187, 271, 352, 540 y 764) y la ronda 1 ya es más dura que la 1 del brote 1 (18); las rondas 6 y 7 pasan a la 9 del brote 1 (660), la última antes de Creeper. Un test lo comprueba (`elkCloner.test.ts`).
 
-**Refuerzos del combate final.** Mientras Elk Cloner vive, la ronda 8 sigue sacando grupos (Minstrel, acorazados y Copycat); cuando cae, los que faltan ya no salen y la ronda queda despejada (`stepRound`).
+**Refuerzos del combate final.** Mientras Elk Cloner vive, la ronda 7 (la 8 hasta T-086) sigue sacando grupos (Minstrel, acorazados y Copycat); cuando cae, los que faltan ya no salen y la ronda queda despejada (`stepRound`).
 
 ## Jefe: Elk Cloner
 
@@ -64,7 +63,7 @@ En las rondas del brote `elkCloner` de `OUTBREAKS` (`balance.ts`). Cada ronda em
 - **Escolta (L-06):** un Copycat acorazado de nivel 10 por carril y dos Minstrel de nivel 10, antes que él; luego refuerzos. Al mandarla grita "¡Copycat, en formación: que empiece la función!".
 - **Al caer:** caen todos con él, ningún Copycat deja copia y los versos en vuelo se deshacen. Se gana el brote, queda vencido en el progreso permanente (T-017) y da sus semillas (T-020). Abre el brote 3 cuando exista.
 - **No tiene nivel:** 10.890 de vida (9900 de base, con la fuerza de todos de T-010; 9900 hasta T-035), mordisco de 143 cada 1,2 s (110 hasta T-035).
-- **Se prepara (rondas 6 y 7, y la preparación de la 8):** de pie sobre el suelo corrupto, a la derecha, escribiendo su poema en un pergamino que se llena de tinta; a cada tropa acelerada le manda una nota. En la ronda 6 Boxer cuenta qué fue el virus de verdad (T-032).
+- **Se prepara (rondas 5 y 6, y la preparación de la 7; 6, 7 y 8 hasta T-086):** de pie sobre el suelo corrupto, a la derecha, escribiendo su poema en un pergamino que se llena de tinta; a cada tropa acelerada le manda una nota. En la ronda 6 Boxer cuenta qué fue el virus de verdad (T-032).
 - **Habla rimando,** en un bocadillo de pergamino: al llegar, al anunciar cada poema, una de cada tres veces que recita, al escapar y al ganar.
 - **Aspecto (L-09):** de pie, para no parecerse a Creeper, que va tumbado: cuatro cuentas granate con bandas de oro, una gorguera blanca de poeta, un disquete azul de 5¼ por cabeza con la cara dibujada en la etiqueta y la boca en la ventana de lectura, y una cornamenta dorada (el alce de su nombre) con una pluma de escribir. El aro del centro del disquete parecía un tercer ojo (Carmine, 22 nov 2026): hay cuatro propuestas (de metal, tenue, mate o sin aro) en `/proposals/jefes.html` y Carmine eligió la mate (C), que es la que usa el juego.
 
@@ -109,3 +108,17 @@ T-035 cambió el crecimiento por nivel (compuesto, `01-mecanicas.md`), dejó el 
 ### Tras el escudo en dos pasos de T-037 (22 nov 2026)
 
 Desde T-037 el escudo solo se siembra como muro en el brote 2; la infusión llega en el brote 3. Con `npm run sim`, la tabla del brote 2 (y la del brote 1) sale **idéntica** a la de T-035, partida a partida: el bot con escudos ya solo sembraba muros y nunca infundía escudo. No hace falta tocar valores. Las victorias del bot con escudos no cambian: 10 de 10 con 3 cañones, 0 de 10 con 2 sin mejoras y 8 de 10 con 2 y el nivel base 3.
+
+### En 7 rondas (T-086, 16 dic 2026)
+
+Carmine quitó una ronda (la 5, la de las dos oleadas) y subió el saldo inicial de 300 a 350. `npm run sim -- -t "brote 2: Elk"`, 10 partidas por bot, con el fuego y el hielo por impacto de T-084 (0.28.3) antes y después:
+
+| Bot | 8 rondas, 300 | 7 rondas, 350 | 7 rondas, 650 (prueba) | 7 rondas, 900 (prueba) |
+|---|---|---|---|---|
+| Escudos y 3 cañones | 10 de 10 (16 min, jefe en 80 s) | 0 de 10 (14,6 min; pierde contra él, 116 s) | 0 de 10 | 3 de 10 |
+| Escudos, 2 cañones, nivel base 3 | 3 de 10 | 0 de 10 | 0 de 10 | 0 de 10 |
+| Sin escudos | 0 de 10 | 0 de 10 | 0 de 10 | 0 de 10 |
+
+- **La partida dura unos 2 minutos menos** (de 16 a 14,6 min con escudos y 3 cañones).
+- **Las 50 monedas no compensan la ronda quitada.** Esa ronda daba unas 1100 monedas en recompensas y 250 de goteo; sin ella el bot llega al combate final con menos defensa y pierde contra Elk Cloner. Ni con 900 de saldo vuelve a ganar como antes: lo que se pierde es lo que crecía la defensa durante una ronda entera, no el dinero del principio.
+- **Para Carmine:** si el brote 2 tiene que seguir ganándose sin mejoras, lo que hay que tocar es el combate final (su escolta o sus refuerzos) o las rondas 5 y 6, no el saldo inicial. Desde este cambio fallan dos guardianes más de la simulación del brote 2: el de escudos y 3 cañones y el del aviso del poema.

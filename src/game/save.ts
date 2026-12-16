@@ -55,9 +55,10 @@ export const SAVE_KEY = 'partida';
  * investigado en la mesa con que empezo (`MatchState.research`). La 25 (T-080), Chernobyl: las casillas fundidas
  * (`MatchState.slag`), su camino, lo que funde y la guardia que forja (`Enemy.smelter`), y los Bricks de su guardia
  * (`Enemy.guard`); el brote 7 deja de estar en preparacion: con ella se descartan tambien las del brote 7 sin jefe. La 26 (T-085), Chernobyl
- * mas duro: el metal que escupio, lo que le falta para escupir y si va al rojo vivo (`Smelter.spit`, `spitMs`, `rushing`).
+ * mas duro: el metal que escupio, lo que le falta para escupir y si va al rojo vivo (`Smelter.spit`, `spitMs`, `rushing`). La 27
+ * (T-086) no cambia la forma: los brotes 2 y 3 pasan de 8 rondas a 7, y una guardada de antes cargaria en otra ronda.
  */
-export const SAVE_VERSION = 26;
+export const SAVE_VERSION = 27;
 
 export interface SavedGame {
   readonly version: number;
