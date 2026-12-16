@@ -4,6 +4,7 @@ import { OUTBREAKS } from '../../game/config/balance';
 import { betaNoticeDue, betaNoticeShows } from '../beta/betaNotice';
 import { NICKNAME } from '../../game/playerName';
 import { STORY_MUSIC } from '../../game/config/music';
+import { REFUGE_STORY } from '../../game/core/refuge';
 import {
   CINEMATIC_STORIES,
   STORIES,
@@ -133,7 +134,8 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
     const order = [...STORY_ORDER];
     // Despues, lo del brote 5: la salida del refugio (T-057), en la ronda 1, lo que cuenta Boxer de Michelangelo (T-056), en
     // la 4, y la llegada de Ada al vencerlo (T-062). Y lo que cuenta de Melissa en la ronda 7 del brote 6 (T-065).
-    expect(order.slice(-8)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'leaving', 'lore:michelangelo', 'michelangeloDown', 'lore:melissa']);
+    // Al final, lo que sale al vencer a Melissa (T-075).
+    expect(order.slice(-9)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'leaving', 'lore:michelangelo', 'michelangeloDown', 'lore:melissa', 'adaTrusts']);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
   });
@@ -394,8 +396,8 @@ describe('llega Ada al caer Michelangelo (T-062)', () => {
   });
 
   it('se vuelven a ver desde el Invernadero, al final del brote 5, con su titulo', () => {
-    // Tras ellas, solo lo que cuenta Boxer de Melissa (T-065), ya en el brote 6.
-    expect(STORY_ORDER.slice(-2)).toEqual(['michelangeloDown', 'lore:melissa']);
+    // Tras ellas, solo lo del brote 6: lo que cuenta Boxer de Melissa (T-065) y "Ada confia" (T-075).
+    expect(STORY_ORDER.slice(-3)).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts']);
     expect(STORY_ORDER.indexOf('michelangeloDown')).toBeGreaterThan(STORY_ORDER.indexOf('lore:michelangelo'));
     expect(replayableStories([...before, 'michelangeloDown'])).toContain('michelangeloDown');
     expect(storyTitle(text('es'), 'michelangeloDown')).toBe('Ada');
@@ -456,5 +458,38 @@ describe('la musica de la historia (T-049, MC-09)', () => {
     expect(storyMusicOf(storiesAt({ kind: 'victory', outbreak: 'creeper' }, ['opening']))).toBe('heroic');
     expect(storyMusicOf(storiesAt({ kind: 'victory', outbreak: 'creeper' }, ['rebellion', 'creeperDown']))).toBeNull();
     expect(storyMusicOf(storiesAt({ kind: 'victory', outbreak: 'morris' }, []))).toBeNull();
+  });
+});
+
+describe('Ada confia al caer Melissa (T-075)', () => {
+  const outside = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo'];
+  const before = ['opening', 'rebellion', 'creeperDown', 'pattyGreenhouse', 'morrisOpening', 'morrisDebate', 'morrisDown', 'leaving', 'michelangeloDown', 'lore:melissa'];
+
+  it('al vencer a Melissa por primera vez salen sus seis viñetas; la segunda vez, nada', () => {
+    expect(STORY_AFTER_BOSS.melissa).toEqual(['adaTrusts']);
+    expect(storyScript('adaTrusts')).toHaveLength(6);
+    expect(storiesAt({ kind: 'victory', outbreak: 'melissa' }, before)).toEqual(['adaTrusts']);
+    expect(storiesAt({ kind: 'victory', outbreak: 'melissa' }, [...before, 'adaTrusts'])).toEqual([]);
+  });
+
+  it('son las que abren el Refugio (REFUGE_STORY)', () => {
+    expect(REFUGE_STORY).toBe('adaTrusts');
+    expect(STORY_AFTER_BOSS.melissa).toContain(REFUGE_STORY);
+  });
+
+  it('quien ya habia vencido a Melissa las ve una vez al entrar al Invernadero', () => {
+    const won = [...outside, 'melissa'];
+    expect(storiesAt({ kind: 'greenhouse', defeated: won }, before)).toEqual(['adaTrusts']);
+    expect(storiesAt({ kind: 'greenhouse', defeated: won }, [...before, 'adaTrusts'])).toEqual([]);
+    expect(storiesAt({ kind: 'greenhouse', defeated: outside }, before)).toEqual([]);
+  });
+
+  it('el aviso de beta, si el brote 6 es el ultimo, espera a que acaben', () => {
+    expect(betaNoticeDue({ kind: 'victory', outbreak: 'melissa' }, [...outside, 'melissa'], null, 'melissa')).toBe(true);
+    expect(betaNoticeShows(true, true, true)).toBe(false);
+  });
+
+  it('se vuelven a ver desde el Invernadero, al final, con su titulo', () => {
+    expect(replayableStories([...before, 'adaTrusts']).at(-1)).toBe('adaTrusts');
   });
 });

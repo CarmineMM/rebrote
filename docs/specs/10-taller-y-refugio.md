@@ -93,6 +93,7 @@ Aceptado por Carmine el 15 dic 2026:
 | 6 | Ada (contenta) | "Entonces os los mando. Buscadles algo que hacer, que se aburren enseguida." |
 
 - Después se abre **el Refugio** en el Invernadero, con los 3 primeros supervivientes.
+- **Hecho en T-075** (16 dic 2026): las viñetas son `adaTrusts` (`STORY_AFTER_BOSS.melissa`); al acabarlas o saltarlas, el progreso las apunta y abre el Refugio en la misma escritura, y sale "¡Refugio abierto!" antes del aviso de beta. Guion y notas en `04-historia.md` ("Ada confía").
 
 ## Parte 3: el Refugio (T-075 a T-077)
 
@@ -173,6 +174,16 @@ Los brotes se siguen midiendo con la simulación sin Refugio, como pasa con el n
 ### El Invernadero nuevo (RF-07; T-074)
 
 Hoy el Invernadero es un menú con el Laboratorio abierto a la izquierda. Con el Taller de Ada y el Refugio no cabe todo. Tres maquetas en la galería que ya existe (`/proposals/invernadero.html`), y elegir viendo, como en T-036. Tiene que caber en el móvil pequeño (568 × 320). Se abre al vencer a Melissa, con el Taller y el Refugio.
+
+### Hecho en T-075 (16 dic 2026)
+
+Los supervivientes, el sitio, los oficios con sus puestos, el reparto y el semillero, con los números de arriba (`REFUGE`, `src/game/config/balance/refuge.ts`) y las reglas en `src/game/core/refuge.ts`. Cómo se juega y cómo se ve: `mecanicas/interfaz-y-progreso.md` ("Refugio"). Lo que decidió Carmine el 16 dic 2026, con la recomendación:
+- **SV-01:** los supervivientes son figuritas parecidas, sin nombre ni cara propia, con algo de su oficio en la mano.
+- **SV-02:** los recibe Boxer, que lleva el sitio del Refugio en el plano y lo explica con sus frases de ayuda.
+- **SV-03:** quien llega va al primer oficio abierto con puesto libre; si no hay, descansa. Con los 3 de Ada: 2 al semillero y 1 descansa.
+- **SV-04:** la ronda del jefe no produce: cuentan las mismas rondas que dan semillas.
+
+El reparto de cada partida va en `MatchState.jobs` (`SAVE_VERSION` 21) y lo que echa el semillero, en su cobro (`SeedPayout.seedbed`), así que se paga una sola vez. El Refugio entero va en el progreso del jugador (`Progress.refuge`, `PROGRESS_VERSION` 8). La simulación (`npm run sim`) da exactamente lo mismo que antes: juega sin Refugio (RF-09). Los oficios cerrados (exploradores, banco del taller y recaderos) se ven con su umbral y llegan con T-076 y T-077.
 
 ## Parte 4: los ingenios de Ada (T-081)
 

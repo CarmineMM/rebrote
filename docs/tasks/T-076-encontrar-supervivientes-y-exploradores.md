@@ -18,6 +18,7 @@ Hoy (comprobado el 15 dic 2026, en 0.21.7):
 - Saber si un brote ya estaba vencido al empezar es `MatchSeeds.replay`.
 - Los brotes del exterior son los del segundo acto, desde el 5 (`ACTS`, `src/game/core/acts.ts`). Los brotes 1 a 4 están dentro del refugio.
 - Hoy hay 6 brotes. El 7 no existe todavía.
+- Lo que dejó T-075 (0.23.0) en `src/game/core/refuge.ts`: `arrive(refuge, n)` ya hace entrar a los que caben, deja a los demás "de camino" (`Refuge.waiting`) y pone a cada uno en el primer oficio abierto con puesto libre (SV-03); ampliar el sitio (`growRoom`) hace entrar a los que esperan. Los oficios abiertos van en `Refuge.opened` y no se cierran. El reparto de la partida es `MatchState.jobs`, y lo que da cada oficio en la ficha del Refugio, `tradeYield` (`src/ui/refuge/RefugePanel.tsx`), que hoy solo dice algo del semillero. Lo del semillero va en el cobro (`SeedPayout.seedbed`) y su línea en la victoria es `SeedbedEarned`. El panel ya enseña "N de camino" si hay alguien esperando.
 
 ## 2. Objetivos
 

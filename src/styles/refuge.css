@@ -1,0 +1,180 @@
+/* El Refugio (T-075): la lona, las camas, los oficios con sus puestos, el cesto, "¡Refugio abierto!" y lo que guardo el
+   semillero. La lona verde oliva con remiendos y costuras es la de la maqueta de T-074; va sobre `.plab` (el panel del
+   Laboratorio). Lo que guardo el semillero sale en la victoria y la derrota. Los supervivientes son figuritas en SVG
+   (`ui/refuge/Survivor.tsx`). */
+
+/* ---------- La lona ---------- */
+.plab.refuge {
+  color: #f1ecd6; border-color: #2a3318;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, #66773f, #4e5d31);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(241, 236, 214, 0.12), 0 0 80px rgba(200, 230, 140, 0.12);
+}
+/* Las chapas de las esquinas, aqui ojales de laton. */
+.plab.refuge::before, .plab.refuge::after { width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle, #2a3318 4px, #c9a24a 5px, #8a6a1a 9px, transparent 10px); box-shadow: none; }
+.refuge .plab-title { color: rgba(241, 236, 214, 0.9); }
+.refuge > .plab-hint, .refuge .refuge-home .plab-about { color: rgba(241, 236, 214, 0.8); }
+
+/* ---------- Las figuritas: respiran, cada una a su ritmo ---------- */
+.refuge-person { display: block; width: 42px; height: 56px; overflow: visible; }
+.refuge-person:not(.is-empty) { animation: refuge-breathe 3.2s calc(var(--i, 0) * -0.7s) ease-in-out infinite; transform-origin: 50% 100%; }
+.refuge-person-shadow { fill: rgba(0, 0, 0, 0.25); }
+.refuge-person.is-empty path { fill: rgba(0, 0, 0, 0.22); stroke: rgba(241, 236, 214, 0.4); stroke-width: 1; stroke-dasharray: 2 2; }
+@keyframes refuge-breathe { 50% { transform: scaleY(1.03); } }
+
+/* ---------- Las camas y el sitio ---------- */
+.refuge-home {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 290px); align-items: center; gap: 10px 18px;
+  margin: 6px 0 12px; padding: 10px 14px; border-radius: 10px; background: rgba(30, 36, 16, 0.35); border: 2px dashed rgba(241, 236, 214, 0.32);
+}
+.refuge-beds { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Cada sitio es un catre: quien descansa, de pie en el suyo; el de quien trabaja, hecho; los que sobran, en sombra. */
+.refuge-bed {
+  display: grid; place-items: end center; width: 58px; height: 70px; padding: 0 0 6px; border: 0; border-radius: 8px 8px 4px 4px;
+  background: linear-gradient(180deg, #ece0c6, #cdbb94) bottom / 100% 12px no-repeat, rgba(0, 0, 0, 0.15); color: inherit; font: inherit;
+}
+.refuge-bed.is-made { background: linear-gradient(180deg, #8fb4d8, #5d86b0) bottom 6px center / 80% 10px no-repeat, linear-gradient(180deg, #ece0c6, #cdbb94) bottom / 100% 12px no-repeat, rgba(0, 0, 0, 0.15); }
+button.refuge-bed { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+button.refuge-bed:hover:not([aria-disabled='true']), button.refuge-bed:focus-visible { transform: translateY(-3px); box-shadow: 0 0 0 2px #ffd23f; outline: none; }
+button.refuge-bed[aria-disabled='true'] { cursor: default; }
+.refuge-home-label { display: grid; gap: 4px; }
+.refuge-count { margin: 0; font-weight: 800; }
+.refuge-count strong { font-size: 1.4rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.refuge-home .plab-about { margin: 0; }
+.refuge-home .shop-buy { width: 100%; }
+.refuge-home .shop-cheer { left: 70%; top: 0; }
+
+/* ---------- Los oficios, cada uno en su remiendo de lona clara ---------- */
+.refuge-trades { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.refuge-trade {
+  position: relative; display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 10px 12px 12px; border-radius: 8px;
+  color: #3a3418; background: linear-gradient(180deg, #efe6cb, #d9cda8); box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+  outline: 2px dashed rgba(90, 80, 40, 0.45); outline-offset: -6px; rotate: calc((var(--i, 0) - 1.5) * 0.8deg);
+  animation: pop-in 0.4s calc(0.25s + var(--i, 0) * 0.08s) cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.refuge-trade .plab-name { margin: 0; color: #3a3418; }
+.refuge-trade .plab-about { margin: 0; color: #5a5230; }
+.refuge-trade .plab-stats { margin: 0; color: #2f6e24; }
+.refuge-trade-head { display: flex; align-items: center; gap: 8px; }
+.refuge-icon { flex: none; width: 34px; height: 34px; }
+.refuge-posts { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2px; margin: 0; }
+/* Cada puesto se toca: el ocupado manda a descansar; el vacio trae a uno que descansa. */
+.refuge-post {
+  display: grid; place-items: end center; padding: 2px 1px 0; border: 0; border-radius: 6px; background: transparent; color: inherit; cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+.refuge-post:hover:not([aria-disabled='true']), .refuge-post:focus-visible { transform: translateY(-2px); background: rgba(255, 210, 63, 0.35); outline: none; }
+.refuge-post[aria-disabled='true'] { cursor: default; }
+.refuge-posts .refuge-person { width: 30px; height: 40px; }
+.refuge-posts .refuge-person.is-empty path { fill: rgba(60, 50, 20, 0.15); stroke: rgba(60, 50, 20, 0.45); }
+.refuge-posts-text { margin: 0; font-size: 0.74rem; font-weight: 800; }
+.refuge-trade .shop-buy { margin-top: auto; width: 100%; padding: 7px 10px; font-size: 0.88rem; }
+.refuge-trade .shop-cheer { top: 10px; }
+.refuge-trade.is-closed { color: #5a5230; background: linear-gradient(180deg, #cfc6aa, #b8ae8e); filter: saturate(0.55); }
+.refuge-trade.is-closed .refuge-icon { opacity: 0.6; }
+.refuge-locked { display: flex; align-items: center; gap: 8px; margin: auto 0 0; font-size: 0.8rem; font-weight: 900; color: #5a5230; }
+.refuge-locked-short { display: none; align-items: flex-end; gap: 1px; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.refuge-locked-short .refuge-person { width: 12px; height: 16px; }
+.refuge-locked-short .refuge-person.is-empty path { fill: rgba(60, 50, 20, 0.35); stroke: none; }
+
+/* ---------- El cesto del semillero ---------- */
+.refuge-basket { display: grid; gap: 5px; }
+.refuge-basket-label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; margin: 0; font-size: 0.78rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.refuge-basket-full { color: #a8321c; animation: site-fresh 1.6s ease-in-out infinite; }
+.refuge-basket-bar { height: 10px; border-radius: 999px; border: 1px solid rgba(60, 40, 10, 0.5); background: linear-gradient(90deg, #8a5a32 calc(var(--fill, 0) * 100%), rgba(0, 0, 0, 0.12) 0); }
+.refuge-basket.is-full .refuge-basket-bar { box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.7); }
+.refuge-collect { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; font-size: 0.95rem; }
+.refuge-collect .seed-icon { width: 18px; height: 18px; }
+.refuge-collect.is-off { background: linear-gradient(180deg, #ddd6c4, #b9b09a); border-color: #7d745e; color: #4f4838; box-shadow: 0 4px 0 #5e5646; cursor: default; }
+
+/* ---------- En el plano: el aviso del cesto lleno, en el rotulo del Refugio ---------- */
+.site-fresh.is-alert { color: #fff4e0; background: linear-gradient(180deg, #e0603f, #a8321c); border-color: #5a1a0c; }
+
+/* ---------- "¡Refugio abierto!": los de Ada entran andando ---------- */
+.pause-overlay.is-refuge { background: rgba(20, 30, 10, 0.45); }
+.refuge-notice { width: min(460px, 100%); text-align: center; }
+.refuge-notice-art { display: flex; justify-content: center; align-items: flex-end; gap: 10px; height: 84px; margin-bottom: 6px; }
+.refuge-notice-walker { display: block; animation: refuge-walk-in 0.9s calc(0.15s + var(--i, 0) * 0.22s) cubic-bezier(0.25, 1.2, 0.5, 1) both; }
+.refuge-notice-walker .refuge-person { width: 54px; height: 72px; animation: refuge-hop 0.5s calc(var(--i, 0) * -0.17s) ease-in-out infinite alternate; }
+.refuge-notice-title { margin-bottom: 8px; }
+.refuge-notice-text { margin: 0 0 16px; line-height: 1.4; }
+@keyframes refuge-walk-in { from { opacity: 0; transform: translateX(-140px); } to { opacity: 1; transform: none; } }
+@keyframes refuge-hop { to { transform: translateY(-4px); } }
+
+/* ---------- En la victoria y la derrota: lo que guardo el semillero, aparte de lo cobrado ---------- */
+.seedbed-earned {
+  display: flex; align-items: center; justify-content: center; gap: 8px; margin: -8px 0 16px; padding: 4px 14px; border-radius: 14px;
+  background: rgba(30, 40, 16, 0.5); border: 2px solid rgba(155, 229, 100, 0.4); color: #e6f2d2; font-size: 0.9rem; text-align: left;
+  animation: pop-in 0.4s 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.seedbed-earned .refuge-icon { width: 30px; height: 30px; }
+.seedbed-earned strong { font-weight: 900; color: #c8f59a; }
+.seedbed-earned.is-full { border-color: rgba(224, 96, 63, 0.6); }
+.seedbed-earned-full { font-size: 0.82rem; opacity: 0.9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .refuge-person:not(.is-empty), .refuge-notice-walker, .refuge-notice-walker .refuge-person, .refuge-basket-full { animation: none; }
+}
+
+@media (max-height: 760px) {
+  .refuge-bed { width: 44px; height: 54px; }
+  .refuge-person { width: 32px; height: 43px; }
+  .refuge-posts .refuge-person { width: 24px; height: 32px; }
+  .refuge-trade { gap: 3px; padding: 8px 10px 10px; }
+  .refuge-icon { width: 28px; height: 28px; }
+}
+@media (max-width: 860px), (max-height: 560px) {
+  .refuge-home { grid-template-columns: minmax(0, 1fr) minmax(0, 200px); gap: 4px 10px; margin: 2px 0 6px; padding: 4px 10px; }
+  .refuge-beds { gap: 3px; }
+  .refuge-bed { width: 30px; height: 36px; padding-bottom: 4px; background-size: 100% 8px, auto; }
+  .refuge-bed.is-made { background-size: 80% 7px, 100% 8px, auto; background-position: bottom 4px center, bottom, 0 0; }
+  .refuge-person { width: 21px; height: 28px; }
+  .refuge-count strong { font-size: 1.1rem; }
+  .refuge-count { font-size: 0.86rem; }
+  .refuge-home .refuge-room-by { display: none; }
+  .refuge-home .shop-buy { padding: 4px 10px; font-size: 0.86rem; }
+  /* Los cuatro oficios en una fila, el abierto mas ancho: lo que cuentan los dibujos (los puestos, el cesto) no se repite. */
+  .refuge-trades { grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .refuge-trade { gap: 3px; padding: 6px 8px 8px; outline-offset: -4px; }
+  .refuge-trade .plab-name { font-size: 0.84rem; line-height: 1.15; }
+  .refuge-trade .plab-about, .refuge-posts-text, .refuge-basket-label > span { display: none; }
+  .refuge-trade .plab-stats { font-size: 0.72rem; line-height: 1.2; }
+  .refuge-icon { width: 22px; height: 22px; }
+  .refuge-trade-head { gap: 5px; }
+  .refuge-posts .refuge-person { width: 18px; height: 24px; }
+  .refuge-basket { gap: 3px; }
+  .refuge-basket-label { font-size: 0.7rem; }
+  .refuge-basket-bar { height: 7px; }
+  .refuge-collect { padding: 4px 8px; font-size: 0.82rem; }
+  .refuge-collect .seed-icon { width: 15px; height: 15px; }
+  .refuge-trade .shop-buy { padding: 4px 8px; font-size: 0.78rem; }
+  .refuge-locked { gap: 5px; font-size: 0.68rem; line-height: 1.2; }
+  .seedbed-earned { margin: -4px 0 10px; font-size: 0.8rem; }
+  .seedbed-earned .refuge-icon { width: 22px; height: 22px; }
+}
+/* El movil pequeno (568 x 320): el semillero en dos columnas, con sus botones lado a lado, y los oficios cerrados en fichas
+   cortas a su derecha (el candado y cuantos supervivientes hacen falta). */
+@media (max-width: 640px) {
+  .refuge-trades { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-auto-flow: row dense; gap: 4px 6px; }
+  .refuge-trade:not(.is-closed) { grid-column: 1; grid-row: span 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; gap: 4px 6px; }
+  .refuge-trade:not(.is-closed) .refuge-posts { justify-self: end; }
+  .refuge-trade:not(.is-closed) .plab-stats { grid-column: 1 / -1; }
+  .refuge-trade:not(.is-closed) .shop-buy { align-self: end; margin: 0; }
+  .refuge-trade.is-closed { grid-column: 2; flex-direction: row; align-items: center; gap: 6px; padding: 4px 8px; rotate: none; }
+  .refuge-trade.is-closed .refuge-trade-head { flex: 1 1 auto; min-width: 0; }
+  .refuge-trade.is-closed .plab-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .refuge-trade.is-closed .refuge-locked { margin: 0; gap: 3px; }
+  .refuge-locked-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .refuge-locked-short { display: inline-flex; }
+  .refuge-collect, .refuge-trade .shop-buy { padding: 4px 6px; font-size: 0.74rem; }
+}
+
+@media (max-height: 420px) {
+  .refuge-home .plab-about { display: none; }
+  .refuge-notice-art { height: 52px; }
+  .refuge-notice-walker .refuge-person { width: 34px; height: 45px; }
+  .seedbed-earned { margin: -4px 0 4px; padding: 0 10px; font-size: 0.72rem; }
+  .seedbed-earned .refuge-icon { width: 16px; height: 16px; }
+  .seedbed-earned-full { display: none; }
+}

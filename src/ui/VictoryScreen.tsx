@@ -4,7 +4,8 @@
  * superado y lo que viene; "Jugar otra vez" empieza el mismo brote desde la ronda 1. Ensena las semillas que se lleva
  * (T-020): de las rondas, del jefe y de las vidas que le quedan, y su saldo nuevo. La primera vez que cae Creeper avisa
  * de que la tienda esta abierta (T-022). Con el Taller de Ada abierto, debajo, los engranajes cobrados (T-073); la
- * primera vez que cae Melissa, ademas, avisa de que el Taller esta abierto.
+ * primera vez que cae Melissa, ademas, avisa de que el Taller esta abierto. Lo que el semillero del Refugio echo al cesto
+ * va aparte, debajo (T-075).
  */
 import { useEffect, useId, useRef } from 'react';
 import type { OutbreakId } from '../game/core/outbreaks';
@@ -16,6 +17,7 @@ import { GearsEarned } from './GearsEarned';
 import { GreenhouseIcon } from './GreenhouseIcon';
 import { outbreakBoss, outbreakTitle } from './outbreakName';
 import { SeedsEarned } from './SeedsEarned';
+import { SeedbedEarned } from './refuge/SeedbedEarned';
 import { ShopIcon } from './ShopIcon';
 import { NO_AUTO_FULLSCREEN } from './useFullscreen';
 import { useText } from './useText';
@@ -75,6 +77,7 @@ export function VictoryScreen({ outbreak, rounds, seeds, onRestart, onGreenhouse
         <p className="victory-text">{t.victory.text(rounds)}</p>
         {seeds && <SeedsEarned seeds={seeds} />}
         {seeds && seeds.payout.gears > 0 && <GearsEarned earned={seeds.payout.gears} balance={seeds.gears} />}
+        {seeds && <SeedbedEarned payout={seeds.payout} />}
         {shopOpened && (
           <p className="victory-shop" role="status">
             <ShopIcon />

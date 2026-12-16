@@ -9,6 +9,7 @@ import type { LossInfo, RoundInfo } from '../game/EventBus';
 import { HEART_PATH } from './Lives';
 import { outbreakBoss, outbreakTitle } from './outbreakName';
 import { SeedsEarned } from './SeedsEarned';
+import { SeedbedEarned } from './refuge/SeedbedEarned';
 import { NO_AUTO_FULLSCREEN } from './useFullscreen';
 import { useText } from './useText';
 
@@ -73,6 +74,7 @@ export function DefeatScreen({ round, loss, onRestart, onMenu }: DefeatScreenPro
           {byBoss ? t.defeat.bossText[boss] : t.defeat.text(lives, round ? round.number : null, round?.total ?? 0, outbreak)}
         </p>
         {loss && <SeedsEarned seeds={loss.seeds} />}
+        {loss && <SeedbedEarned payout={loss.seeds.payout} />}
         <div className="pause-actions">
           <button ref={button} type="button" className="btn btn-primary" onClick={onRestart}>
             <span aria-hidden="true">↻</span> {t.defeat.again}

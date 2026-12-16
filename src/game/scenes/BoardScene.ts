@@ -169,15 +169,14 @@ export interface BoardSceneData {
   pendingUnlock?: UnlockInfo | null;
   /** Arrancar en pausa (por ejemplo, si se cambia la calidad desde el menu de pausa). */
   paused?: boolean;
-  /**
-   * Poderes de la partida nueva (T-021) con su nivel (T-022): los comprados que se eligieron antes del brote; sin ellos,
-   * ninguno. En desarrollo, `?poderes=` en la direccion. Una partida que se continua ya lleva los suyos.
-   */
+  /** Poderes de la partida nueva (T-021) con su nivel (T-022): los elegidos antes del brote. Una que se continua lleva los suyos. */
   loadout?: CarriedPower[];
   /** Nivel base de la partida nueva (T-023): el comprado en el Invernadero; sin el, el 1. Una que se continua lleva el suyo. */
   baseLevel?: number;
   /** Mejoras del Taller de Ada de la partida nueva (T-073): las compradas; sin ellas, ninguna. Una que se continua lleva las suyas. */
   upgrades?: Upgrades;
+  /** Reparto del Refugio de la partida nueva (T-075): el de ahora; sin el, nadie trabaja. Una que se continua lleva el suyo. */
+  jobs?: MatchState['jobs'];
 }
 
 /**
@@ -236,8 +235,8 @@ export class BoardScene extends Phaser.Scene {
   private iceGhosts: Phaser.GameObjects.Image[] = [];
   /** Ultimo panel de poderes enviado al HUD, para avisar solo cuando cambia. */
   private powersKey = '';
-  /** Lo que trae la partida nueva del Invernadero: poderes (T-021), nivel base (T-023) y mejoras del Taller (T-073). */
-  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades'> = {};
+  /** Lo que trae la partida nueva del Invernadero: poderes (T-021), nivel base (T-023), mejoras del Taller (T-073) y reparto (T-075). */
+  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'jobs'> = {};
   /** Siguiente copion que suelta la tecla K en desarrollo (T-025). */
   private debugCopycat = 0;
   /** Que Lurker suelta la tecla L la proxima vez (T-038). */
@@ -297,7 +296,7 @@ export class BoardScene extends Phaser.Scene {
     this.outbreak = data.outbreak ?? FIRST_OUTBREAK;
     this.restoredUnlock = data.pendingUnlock ?? null;
     this.wantPaused = data.paused ?? false;
-    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades };
+    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, jobs: data.jobs };
     this.created = false;
   }
 
@@ -311,7 +310,7 @@ export class BoardScene extends Phaser.Scene {
       const progress = playerProgress.read();
       const replay = isOutbreakDefeated(progress, this.outbreak);
       const carried = carriedFeatures(this.outbreak, progress.defeated);
-      this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades);
+      this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades, this.kit.jobs);
     }
     this.selected = null;
     this.hoverCell = null;
@@ -669,9 +668,9 @@ export class BoardScene extends Phaser.Scene {
     const onSpeed = (speed: unknown) => {
       this.speed = validSpeed(speed);
     };
-    // Partida nueva desde cero, del mismo brote: no continua la anterior (sin `resume`) y arranca sin pausa.
+    // Partida nueva desde cero, del mismo brote: no continua la anterior (sin `resume`) y arranca sin pausa. Repite su reparto (T-075).
     const onRestart = () =>
-      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades } satisfies BoardSceneData);
+      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, jobs: this.match.jobs } satisfies BoardSceneData);
     // T-011: se guarda al ocultar o cerrar la pestana, y al salir al menu de inicio, que pasa a la portada.
     const onSave = () => this.saveGame();
     // T-019: la escena de portada arranca ya en el sitio al que se vuelve (la portada o, desde la victoria, el Invernadero).

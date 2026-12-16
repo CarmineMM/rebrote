@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.23.0 | 16 dic 2026 | T-075 | Ada confía: al vencer a Melissa, sus viñetas cuentan que escondía a gente y manda 3 supervivientes al Refugio del Invernadero, donde se reparten en oficios, se amplía el sitio con semillas, se montan puestos con engranajes y el semillero llena un cesto con cada ronda superada que se recoge allí |
 | 0.22.1 | 16 dic 2026 | T-074 | El Invernadero nuevo es un plano: el Laboratorio de Patty y, desde Melissa, el Taller de Ada y el Refugio (por llegar) se ven enteros y tocar uno es ir allí, con la cámara acercándose y quien lo lleva (Patty, Ada o Boxer) diciendo para qué sirve; al crecer, un aviso lo cuenta una vez |
 | 0.22.0 | 16 dic 2026 | T-073 | Engranajes y el Taller de Ada: vencer a Melissa abre el Taller, cada victoria desde entonces da engranajes y con ellos se mejoran la cuerda (recarga) y el virote (daño) de la ballesta, 5 pasos cada una, que se ven en su dibujo |
 | 0.21.7 | 15 dic 2026 | T-072 | Regalo de consuelo de Melissa, como el de Michelangelo: perder su pelea final regala 500 semillas la primera vez y 800 la segunda (antes, 300 una vez). En los brotes 5 y 6 ya vencidos, solo los 500 |

@@ -1,14 +1,16 @@
 /**
- * Lo que el jugador hace en el Laboratorio de Patty y en el Taller de Ada (`useLabActions`; T-022, T-023 y T-073):
- * fabricar y mejorar inventos, llevarlos o dejarlos, subir el nivel base y mejorar los artilugios. Cada accion lee y
- * escribe el progreso del jugador en el acto (dos clics seguidos nunca cobran dos veces) y se lo pasa a quien lo ensena.
+ * Lo que el jugador hace en el Laboratorio de Patty, en el Taller de Ada y en el Refugio (`useLabActions`). Fabricar y
+ * mejorar inventos, llevarlos o dejarlos y subir el nivel base (T-022, T-023); mejorar los artilugios (T-073); ampliar el
+ * sitio, montar puestos, mover a la gente y recoger el cesto (T-075). Cada accion lee y escribe el progreso del jugador en
+ * el acto (dos clics seguidos nunca cobran dos veces) y se lo pasa a quien lo ensena.
  */
 import { useMemo } from 'react';
 import type { PowerId } from '../game/core/powers';
 import type { UpgradeId } from '../game/core/workshop';
 import { playerProgress, type Progress, type ShopResult } from '../game/progress';
+import type { RefugeActions } from './refuge/RefugePanel';
 
-export interface LabActions {
+export interface LabActions extends RefugeActions {
   /** Fabricar un invento; true si se pudo (con las semillas que hay y sin tenerlo). */
   readonly buyPower: (id: PowerId) => boolean;
   /** Mejorar un invento un nivel; true si se pudo. */
@@ -34,6 +36,10 @@ export function useLabActions(setProgress: (progress: Progress) => void): LabAct
       buyBaseLevel: () => apply(playerProgress.buyBaseLevel()),
       toggleCarried: (id) => void apply(playerProgress.toggleCarried(id)),
       buyUpgrade: (id) => apply(playerProgress.buyUpgrade(id)),
+      growRoom: () => apply(playerProgress.growRoom()),
+      addPost: (id) => apply(playerProgress.addPost(id)),
+      moveSurvivor: (from, to) => apply(playerProgress.moveSurvivor(from, to)),
+      collectBasket: () => apply(playerProgress.collectBasket()),
     };
   }, [setProgress]);
 }

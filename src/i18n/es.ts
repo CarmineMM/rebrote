@@ -238,7 +238,14 @@ export const es = {
         'La cuerda la hace recargar antes, y el virote pega más fuerte.',
         'Cada brote que ganas me trae engranajes. ¡Tráeme muchos!',
       ],
-      /** Boxer en el Refugio, mientras los supervivientes no llegan (hasta T-075). */
+      /** Boxer en el Refugio (T-075, SV-02): lo explica la primera vez que se va y ayuda despues. */
+      refuge: [
+        'Aquí repartimos el trabajo. Toca a alguien para cambiarlo de sitio.',
+        'El semillero llena el cesto en cada brote. ¡Ven a recogerlo!',
+        'Si hace falta más sitio, Patty lo hace. Los puestos los monta Ada.',
+        'Se aburren enseguida. Mejor con algo que hacer.',
+      ],
+      /** Boxer en el Refugio, mientras los supervivientes no llegan (antes de ver "Ada confía"). */
       refugeSoon: [
         'Aquí dormirán los supervivientes que manda Ada.',
         'Están en camino. Ya tenemos las camas hechas.',
@@ -253,7 +260,7 @@ export const es = {
     /** El aviso de que el Invernadero ha crecido: sale una vez, la primera vez que se entra con Melissa vencida. */
     grew: {
       title: '¡El Invernadero ha crecido!',
-      text: 'Ada ha montado aquí su taller, y al Refugio llegarán pronto los supervivientes que escondía. Toca cada sitio para ir.',
+      text: 'Ada ha montado aquí su taller, y en el Refugio ya están los supervivientes que escondía. Toca cada sitio para ir.',
       ok: '¡A verlo!',
     },
   },
@@ -734,6 +741,8 @@ export const es = {
       leaving: 'Saliendo del refugio',
       // T-062: al caer Michelangelo llega Ada, la inventora.
       michelangeloDown: 'Ada',
+      // T-075: al caer Melissa, Ada confia en ellos y manda al Invernadero a la gente que escondia.
+      adaTrusts: 'Ada confía',
     },
     /** Titulo de lo que cuenta Boxer de cada jefe (T-032), para volver a verlo. */
     loreTitle: (boss: string) => `El ${boss} de verdad`,
@@ -837,6 +846,18 @@ export const es = {
         contraptions: 'Lo mío no son las plantas: son artilugios. Ni un chip, así ella no los puede tocar.',
         joining: (name: string | null) =>
           `Si vais hacia la torre, voy con vosotros. Alguien tiene que cuidaros. Y mañana os enseño mi ballesta${name ? `, ${name}` : ''}.`,
+      },
+      /**
+       * Al caer Melissa por primera vez (T-075, spec 10, parte 2): Ada confia en ellos y cuenta que escondia a gente. Al
+       * acabar se abre el Refugio. Los supervivientes, con humor: no se cuenta que les paso.
+       */
+      adaTrusts: {
+        serious: 'Vaya. Vais en serio.',
+        trust: 'Creo que puedo confiar en vosotros. Hay algo que no os conté.',
+        hiding: 'No estaba sola en el taller. Escondo a gente. Poca, y cansada de esconderse.',
+        room: 'En el Invernadero hay sitio. Y el camino hasta allí ya está limpio.',
+        hands: 'Más manos. Falta nos hacen.',
+        sendThem: 'Entonces os los mando. Buscadles algo que hacer, que se aburren enseguida.',
       },
     },
     /**
@@ -1014,6 +1035,66 @@ export const es = {
     noGears: 'Te faltan engranajes',
     price: (amount: string, count: number) => (count === 1 ? '1 engranaje' : `${amount} engranajes`),
     upgraded: (step: number) => `¡Paso ${step}!`,
+  },
+
+  /**
+   * El Refugio (T-075): los supervivientes que manda Ada, el sitio, los oficios con sus puestos y el cesto del semillero.
+   * Siempre "supervivientes"; los oficios, por su nombre. Los numeros llegan de las reglas.
+   */
+  refuge: {
+    title: 'Refugio',
+    hint: 'La gente que escondía Ada. Dales un oficio: lo que hacen llega al acabar cada brote.',
+    /** "3 de 3": cuantos hay y cuantos caben. */
+    count: (survivors: number, room: number) => `${survivors} de ${room}`,
+    survivors: (count: number): string => (count === 1 ? 'superviviente' : 'supervivientes'),
+    resting: (count: number): string => (count === 0 ? 'Todos tienen oficio.' : count === 1 ? '1 descansa: no tiene oficio.' : `${count} descansan: no tienen oficio.`),
+    waiting: (count: number): string => (count === 1 ? '1 de camino: entra al hacer sitio.' : `${count} de camino: entran al hacer sitio.`),
+    room: 'Sitio',
+    roomAction: (room: number) => `Sitio para ${room}`,
+    roomMaxed: 'Sitio al máximo',
+    roomBy: 'Patty hace sitio con semillas.',
+    roomGrown: (room: number) => `¡Sitio para ${room}!`,
+    /** Los oficios (RF-04): su nombre y lo que hacen. */
+    trades: {
+      seedbed: 'Semillero',
+      scouts: 'Exploradores',
+      bench: 'Banco del taller',
+      runners: 'Recaderos',
+    },
+    about: {
+      seedbed: 'Cuidan el semillero. Lo que brota va al cesto: hay que venir a recogerlo.',
+      scouts: 'Salen fuera cuando ganas un brote. A veces vuelven con semillas.',
+      bench: 'Le echan una mano a Ada: hacen engranajes.',
+      runners: 'Patty o Ada asoman en mitad del brote con monedas.',
+    },
+    posts: (workers: number, posts: number) => `${workers} de ${posts} puestos`,
+    /** Lo que da el semillero con la gente de ahora: `seeds` por cada ronda superada. */
+    seedbedYield: (seeds: number): string => (seeds > 0 ? `Da ${seeds} semillas por ronda superada` : 'Sin nadie, no brota nada'),
+    addPost: 'Un puesto más',
+    postsMaxed: (posts: number) => `${posts} puestos`,
+    postAdded: '¡Un puesto más!',
+    opensAt: (count: number) => `Se abre con ${count} supervivientes`,
+    basket: (now: string, cap: string) => `Cesto: ${now} de ${cap}`,
+    collect: 'Recoger',
+    emptyBasket: 'Cesto vacío',
+    fullBasket: '¡Cesto lleno!',
+    /** El rotulo del Refugio en el plano cuando hay semillas en el cesto. */
+    ready: 'Hay semillas en el cesto',
+    /** Tocar a alguien: lo que hace, para los lectores de pantalla y el puntero. */
+    toRest: (trade: string) => `Mandar a descansar a uno de ${trade}`,
+    toWork: (trade: string) => `Poner a trabajar a uno en ${trade}`,
+    restingToWork: 'Poner a trabajar a uno que descansa',
+    nobodyResting: 'Nadie descansa',
+    noFreePost: 'No hay puestos libres',
+    /** El aviso al acabar "Ada confía": el Refugio se abre con los supervivientes de Ada. */
+    opened: {
+      title: '¡Refugio abierto!',
+      text: (count: number) => `Ada ha mandado a ${count} supervivientes al Invernadero. Dales un oficio en el Refugio.`,
+      ok: '¡Bienvenidos!',
+    },
+    /** En la victoria y en la derrota: lo que el semillero echó al cesto, aparte de lo cobrado. */
+    seedbedEarned: (amount: string, count: number): string => (count === 1 ? 'El semillero guardó 1 semilla' : `El semillero guardó ${amount} semillas`),
+    seedbedFull: 'El cesto está lleno: recógelo en el Refugio.',
   },
 
   /** Antes de empezar un brote (T-022, T-04): que inventos se llevan. */

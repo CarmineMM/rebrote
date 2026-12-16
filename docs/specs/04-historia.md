@@ -1,6 +1,6 @@
 # Historia y personajes
 
-Notas de la historia. Última revisión: 13 dic 2026 (llega Ada, T-062). El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), y la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1). Lo lejano queda aquí anotado, sin tasks.
+Notas de la historia. Última revisión: 16 dic 2026 (Ada confía, T-075). El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), y la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1). Lo lejano queda aquí anotado, sin tasks.
 
 Lo marcado como "Decidido" lo dijo Carmine. Lo marcado como "Propuesta" es una idea por aprobar.
 
@@ -85,7 +85,7 @@ Esto da una regla útil para todo el juego: lo que el jugador recibe en el brote
 
 ## Ada confía y el Refugio (decidido el 15 dic 2026)
 
-Decidido por Carmine: tras el brote 6, Ada les dice que van en serio y que puede confiar en ellos, y desde ahí el Invernadero recibe supervivientes a los que se les dan trabajos. Lo que Ada guardaba es que no estaba sola: escondía a gente en su taller. El guion de las viñetas y cómo funciona el Refugio están en `10-taller-y-refugio.md`; lo construyen T-073 a T-077 (las viñetas, T-075). La gente del Refugio se llama "supervivientes".
+Decidido por Carmine: tras el brote 6, Ada les dice que van en serio y que puede confiar en ellos, y desde ahí el Invernadero recibe supervivientes a los que se les dan trabajos. Lo que Ada guardaba es que no estaba sola: escondía a gente en su taller. El guion de las viñetas y cómo funciona el Refugio están en `10-taller-y-refugio.md`; lo construyen T-073 a T-077. Las viñetas ya están (T-075, más abajo: "Ada confía"). La gente del Refugio se llama "supervivientes".
 
 ## Estructura (decidido en lo grueso)
 
@@ -274,7 +274,28 @@ Decidido por Carmine el 13 dic 2026 (ML-14). Sin viñetas: dos comentarios y lo 
 | 7 (`story.lore.melissa`, cuando Melissa se prepara) | Boxer | "¡Ojo, que viene Melissa! En 1999 llegaba en un correo y, al abrirlo, se reenviaba sola a cincuenta contactos." |
 
 - El de Ada es una pista de juego: el virote atraviesa el escudo.
-- Al vencer a Melissa no hay viñetas de momento; después sale el aviso de beta, mientras el brote 6 sea el último.
+- Al vencer a Melissa salen las viñetas de "Ada confía" (T-075, abajo); después, el aviso de beta, mientras el brote 6 sea el último.
+
+### Ada confía (T-075, hecho el 16 dic 2026)
+
+Guion aceptado por Carmine el 15 dic 2026 (spec 10, parte 2). Viñetas al vencer a Melissa por primera vez (`STORY_AFTER_BOSS.melissa`, `adaTrusts` en `src/ui/story/stories.ts`).
+
+| # | Quién (cara) | Frase |
+|---|---|---|
+| 1 | Ada (normal) | "Vaya. Vais en serio." |
+| 2 | Ada (dudosa) | "Creo que puedo confiar en vosotros. Hay algo que no os conté." |
+| 3 | Ada (normal) | "No estaba sola en el taller. Escondo a gente. Poca, y cansada de esconderse." |
+| 4 | Patty (contenta) | "En el Invernadero hay sitio. Y el camino hasta allí ya está limpio." |
+| 5 | Boxer (normal) | "Más manos. Falta nos hacen." |
+| 6 | Ada (contenta) | "Entonces os los mando. Buscadles algo que hacer, que se aburren enseguida." |
+
+Notas:
+- **Al acabarlas (o saltarlas) se abre el Refugio** con los 3 supervivientes de Ada, en la misma escritura del progreso que las apunta como vistas (`REFUGE_STORY`, `recordStory` en `src/game/progress.ts`), y sale "¡Refugio abierto!": los tres entran andando. Después, el aviso de beta mientras el brote 6 sea el último, y la victoria.
+- Quien ya venció a Melissa antes de T-075 las ve una vez al entrar al Invernadero, y luego "¡Refugio abierto!" y el aviso de que el Invernadero ha crecido.
+- Se vuelven a ver desde "Historia", las últimas del brote 6. Título: "Ada confía" (*Ada trusts you*). Verlas otra vez no trae a nadie más.
+- En el Refugio los recibe Boxer (SV-02): sus frases de ayuda explican el reparto ("Aquí repartimos el trabajo. Toca a alguien para cambiarlo de sitio.").
+- **Tono:** no se cuenta qué les pasó a los supervivientes. Tienen humor y oficio: "se aburren enseguida".
+- En inglés: 1 "Well. You lot are serious."; 2 "I think I can trust you. There's something I didn't tell you."; 3 "I wasn't alone in the workshop. I hide people. Not many, and tired of hiding."; 4 "There's room in the Greenhouse. And the road there is already clear."; 5 "More hands. We could use them."; 6 "Then I'll send them over. Find them something to do: they get bored fast."
 
 ## Final (anotado, muy a futuro)
 

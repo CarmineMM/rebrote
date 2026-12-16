@@ -11,6 +11,7 @@ import type { CarriedPower, PowerBlocker, PowerId } from './core/powers';
 import type { RoundPhase } from './core/rounds';
 import type { SeedPayout } from './core/seeds';
 import type { Upgrades } from './core/workshop';
+import type { Jobs } from './core/refuge';
 import type { GreenhouseSite } from './view/greenhouseArt';
 
 /** Canal unico entre React (interfaz) y Phaser (juego). */
@@ -213,6 +214,8 @@ export interface MatchRequest {
   baseLevel?: number;
   /** Mejoras del Taller de Ada de la partida nueva (T-073): las compradas; sin ellas, ninguna. En desarrollo, `?taller=`. */
   upgrades?: Upgrades;
+  /** Reparto del Refugio de la partida nueva (T-075): el de ahora; sin el, nadie trabaja. */
+  jobs?: Jobs;
   pendingUnlock?: UnlockInfo | null;
 }
 

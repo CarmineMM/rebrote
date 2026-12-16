@@ -7,6 +7,9 @@
  *   pruebas). Con `--arrancar`, el script arranca `vite` en ese puerto y lo para al acabar.
  * - `--tam 1600x900`, `--calidad medium` (low, medium, high, ultra), `--idioma es`: la ventana y los ajustes del aparato
  *   (`rebrote.ajustes`), fijados antes de cargar. Con `--limpiar`, ademas, se borra todo lo guardado (partida, perfiles).
+ * - `--antes "codigo"` o `--antes-archivo f.js`: el cuerpo de una funcion asincrona que se ejecuta en el origen del juego
+ *   antes de cargarlo (T-075), con los ajustes ya puestos: para dejar guardado un progreso o una partida (`localStorage`, o
+ *   con los modulos del juego: `await import('/src/game/progress.ts')`). Lo que devuelve sale en JSON.
  * - `--espera 4000`: ms que espera tras desaparecer la pantalla de carga.
  * - `--eval "codigo"` o `--eval-archivo f.js`: el cuerpo de una funcion asincrona que se ejecuta en la pagina; lo que
  *   devuelve sale por la salida en JSON. Si devuelve `clic: { x, y }` (o una lista; con `doble: true`, doble clic), el
@@ -37,6 +40,8 @@ const waitMs = Number(option('espera', '4000'));
 const output = option('salida', '');
 const evalFile = option('eval-archivo', '');
 const code = evalFile ? readFileSync(evalFile, 'utf8') : option('eval', '');
+const beforeFile = option('antes-archivo', '');
+const beforeCode = beforeFile ? readFileSync(beforeFile, 'utf8') : option('antes', '');
 const afterFile = option('despues-archivo', '');
 const afterCode = afterFile ? readFileSync(afterFile, 'utf8') : option('despues', '');
 
@@ -84,6 +89,7 @@ async function main(): Promise<void> {
     await new Promise((resolve) => setTimeout(resolve, 800));
     const settings = { quality, fullscreen: false, showFps: false, language };
     await page.evaluate(`(() => { ${flag('limpiar') ? 'localStorage.clear();' : ''} localStorage.setItem('rebrote.ajustes', ${JSON.stringify(JSON.stringify(settings))}); return true; })()`);
+    if (beforeCode) console.log(JSON.stringify(await page.evaluate(`(async () => { ${beforeCode} })()`)));
     await page.send('Page.navigate', { url: new URL(url, base).toString() });
 
     // Espera a que se vaya la pantalla de carga (si la pagina la tiene) y luego lo pedido.

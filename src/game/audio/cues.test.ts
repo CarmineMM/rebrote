@@ -10,7 +10,7 @@ import { FIRST_OUTBREAK, roundCount } from '../core/outbreaks';
 import { createIceBlock } from '../core/powers';
 import { stepRound, type RoundEvent } from '../core/rounds';
 import { landStatue, wakeStatue } from '../core/statue';
-import { KEY_EVERY, VOICE_EVERY, actionCue, combatCues, gearsCue, keystrokeCue, mineTicks, roundCues, shopCue, voiceCue, workshopCue } from './cues';
+import { KEY_EVERY, VOICE_EVERY, actionCue, combatCues, gearsCue, keystrokeCue, mineTicks, refugeCue, roundCues, shopCue, voiceCue, workshopCue } from './cues';
 import { panAt } from './voices';
 
 const ids = (cues: ReadonlyArray<{ id: string }>) => cues.map((cue) => cue.id);
@@ -335,6 +335,19 @@ describe('Taller de Ada y engranajes (T-073)', () => {
     expect(gearsCue(25)).toEqual({ id: 'gears', pan: 0 });
     expect(gearsCue(1)?.id).toBe('gears');
     expect(gearsCue(0)).toBeNull();
+  });
+});
+
+describe('Refugio (T-075)', () => {
+  it('llegar gente, mover a uno, recoger el cesto y ampliar suenan cada uno a lo suyo, en el centro', () => {
+    expect(refugeCue('arrive')).toEqual({ id: 'survivorsArrive', pan: 0 });
+    expect(refugeCue('move')).toEqual({ id: 'survivorMove', pan: 0 });
+    expect(refugeCue('collect')).toEqual({ id: 'basketCollect', pan: 0 });
+  });
+
+  it('ampliar el sitio y montar un puesto suenan igual: los dos amplian el Refugio', () => {
+    expect(refugeCue('room').id).toBe('refugeExpand');
+    expect(refugeCue('post').id).toBe('refugeExpand');
   });
 });
 

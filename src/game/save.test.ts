@@ -172,7 +172,7 @@ describe('partida guardada: las mejoras del Taller de Ada (T-073)', () => {
   it('guarda las mejoras copiadas al empezar y las recupera igual: lo que se mejore despues no le toca (EN-09)', () => {
     const match = createMatch(undefined, 0, OUTBREAK, false, undefined, 1, [], { cord: 3, bolt: 1 });
     expect(decodeSave(encodeSave(match, null, 0))?.match.upgrades).toEqual({ cord: 3, bolt: 1 });
-    expect(SAVE_VERSION).toBe(20);
+    expect(SAVE_VERSION).toBeGreaterThanOrEqual(20);
   });
 
   it('una guardada sin mejoras, o con unas que no existen, no se carga', () => {
@@ -180,6 +180,23 @@ describe('partida guardada: las mejoras del Taller de Ada (T-073)', () => {
     expect(decodeSave(save(without))).toBeNull();
     expect(decodeSave(save({ ...createMatch(), upgrades: { cord: 7 } }))).toBeNull();
     expect(decodeSave(save({ ...createMatch(), upgrades: { arrow: 1 } }))).toBeNull();
+  });
+});
+
+describe('partida guardada: el reparto del Refugio (T-075)', () => {
+  const save = (match: unknown) => JSON.stringify({ version: SAVE_VERSION, savedAt: 0, match, pendingUnlock: null });
+
+  it('guarda el reparto con que empezo y lo recupera igual: cambiarlo despues no le toca (RF-05)', () => {
+    const match = createMatch(undefined, 0, OUTBREAK, false, undefined, 1, [], {}, { seedbed: 3 });
+    expect(decodeSave(encodeSave(match, null, 0))?.match.jobs).toEqual({ seedbed: 3 });
+    expect(SAVE_VERSION).toBe(21);
+  });
+
+  it('una guardada sin reparto, o con uno que no existe, no se carga', () => {
+    const { jobs: _, ...without } = createMatch();
+    expect(decodeSave(save(without))).toBeNull();
+    expect(decodeSave(save({ ...createMatch(), jobs: { seedbed: 9 } }))).toBeNull();
+    expect(decodeSave(save({ ...createMatch(), jobs: { farm: 1 } }))).toBeNull();
   });
 });
 
