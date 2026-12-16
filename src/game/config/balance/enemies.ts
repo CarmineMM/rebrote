@@ -128,13 +128,14 @@ export const ENEMIES = {
   armored: ARMORED,
   spitter: SPITTER,
   /**
-   * Creeper (T-008), jefe del brote 1 y unico enemigo de la ronda 10: muerde como el gusano, con mucha mas vida, y
+   * Creeper (T-008), jefe del brote 1, que sale con su escolta en la ronda 6 (T-082; la 10 hasta T-047 y la 9 hasta T-082): muerde como el gusano, con mucha mas vida, y
    * salta de carril al perder vida (`CREEPER`). Mas grande que el gusano: le dan antes y se para mas lejos a morder.
    * No tiene nivel: de `ENEMY_POWER` solo le toca la fuerza de todos (T-010). Al caer se gana la partida: no da moneda.
    */
   creeper: {
     reward: 0,
-    hp: 4000, // PROVISIONAL: con una defensa repartida, el combate dura cerca de un minuto
+    /** T-082 (B6-04): el 70 % de los 4000 de antes, para que el brote 1 se gane con facilidad. PROVISIONAL. */
+    hp: 2800,
     /** Casillas por segundo. PROVISIONAL. */
     speed: 0.2,
     attack: 'bite',
@@ -419,6 +420,10 @@ export const ENEMY_LEVELS = {
      * hace que el final del brote 2 sea mas duro que el del brote 1.
      */
     high: { 5: 12, 6: 18, 7: 25, 8: 25, 9: 20 },
+    /** Brote 1 desde la ronda 4 (T-082): del 1 al 5, el tope de sus tropas, con el pico en el 3 y el 4. */
+    firstMid: { 1: 8, 2: 16, 3: 28, 4: 28, 5: 20 },
+    /** Brote 1, cuando Creeper se prepara (T-082): del 2 al 5, casi siempre 4 o 5. */
+    firstLate: { 2: 10, 3: 25, 4: 35, 5: 30 },
     /**
      * Brote 5 (T-056, MI-11, Carmine, 10 dic 2026): ninguna tropa baja del nivel 4 y, de ahi, sube ronda a ronda. Ronda 1, del 4
      * al 6, mas probable cuanto mas bajo; ronda 2, del 4 al 7; ronda 3, del 4 al 8. Las rondas 4 y 5 usan `high` (del 5 al 9),

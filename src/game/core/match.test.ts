@@ -479,7 +479,7 @@ describe('subir de nivel', () => {
     const inRound = (round: number, level: number) => withPlants(replayed(100_000, round), [at, { shooter: shooter({ level }) }]);
     expect(levelUpOffer(inRound(0, 4), at)).toMatchObject({ cap: 5, blocker: null });
     expect(levelUpOffer(inRound(0, 5), at)).toMatchObject({ cap: 5, capRaisedAt: null, cost: null, blocker: 'max-level' });
-    for (const round of [5, 6, 8]) {
+    for (const round of [3, 4, 5]) {
       expect(levelUpOffer(inRound(round, 5), at)).toMatchObject({ cap: 5, capRaisedAt: null, blocker: 'max-level' });
     }
   });
@@ -549,10 +549,10 @@ describe('infundir con una mina sembrada (T-009)', () => {
     expect(elementDragBlocker(board(), plantCell)).toBe('no-element');
   });
 
-  it('solo desde la ronda que desbloquea infundir (la 5)', () => {
-    expect(elementDragBlocker(board(0, 'fire', {}, 3), mineCell)).toBe('locked');
-    expect(elementInfusion(board(0, 'fire', {}, 3), mineCell, plantCell).blocker).toBe('locked');
-    expect(elementDragBlocker(board(0, 'ice', {}, 4), mineCell)).toBeNull();
+  it('solo desde la ronda que desbloquea infundir (la 3 desde T-082; la 5 hasta entonces)', () => {
+    expect(elementDragBlocker(board(0, 'fire', {}, 1), mineCell)).toBe('locked');
+    expect(elementInfusion(board(0, 'fire', {}, 1), mineCell, plantCell).blocker).toBe('locked');
+    expect(elementDragBlocker(board(0, 'ice', {}, 2), mineCell)).toBeNull();
   });
 
   it('marca como destinos las disparadoras que se pueden infundir', () => {

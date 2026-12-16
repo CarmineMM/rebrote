@@ -41,22 +41,22 @@ describe('lo que senala un tour de ayuda (T-013)', () => {
   });
 
   it('solo senala para infundir una disparadora sin elemento y desde la ronda que lo desbloquea', () => {
-    const before = sow(matchAt(3), 'shooter', { lane: 2, col: 0 });
+    const before = sow(matchAt(1), 'shooter', { lane: 2, col: 0 });
     expect(tourCells(before).infusable).toBeNull();
-    let state = sow(matchAt(4), 'shooter', { lane: 2, col: 0 }, { lane: 1, col: 0 });
+    let state = sow(matchAt(2), 'shooter', { lane: 2, col: 0 }, { lane: 1, col: 0 });
     expect(tourCells(state).infusable).toEqual({ lane: 2, col: 0 });
     state = playCard(state, 'fire', { lane: 2, col: 0 });
     expect(tourCells(state).infusable).toEqual({ lane: 1, col: 0 });
   });
 
   it('busca una mina que espera y la disparadora mas cercana a la que puede infundir', () => {
-    const state = sow(sow(matchAt(4), 'shooter', { lane: 2, col: 0 }, { lane: 2, col: 4 }), 'ice', { lane: 2, col: 5 });
+    const state = sow(sow(matchAt(2), 'shooter', { lane: 2, col: 0 }, { lane: 2, col: 4 }), 'ice', { lane: 2, col: 5 });
     expect(tourCells(state).mineInfusion).toEqual({ mine: { lane: 2, col: 5 }, target: { lane: 2, col: 4 } });
     expect(tourCells(state).mines).toEqual({ fire: null, ice: { lane: 2, col: 5 } });
   });
 
   it('no propone infundir con una mina antes de la ronda de infundir', () => {
-    const state = sow(sow(matchAt(3), 'shooter', { lane: 2, col: 0 }), 'ice', { lane: 2, col: 5 });
+    const state = sow(sow(matchAt(1), 'shooter', { lane: 2, col: 0 }), 'ice', { lane: 2, col: 5 });
     expect(tourCells(state).mineInfusion).toBeNull();
   });
 
@@ -66,13 +66,13 @@ describe('lo que senala un tour de ayuda (T-013)', () => {
       { lane: 2, col: 1 },
       { lane: 0, col: 0 },
     ];
-    expect(tourCells(sow(matchAt(4), 'shooter', ...plants)).fusion).toBeNull();
-    const state = sow(matchAt(5), 'shooter', ...plants);
+    expect(tourCells(sow(matchAt(2), 'shooter', ...plants)).fusion).toBeNull();
+    const state = sow(matchAt(3), 'shooter', ...plants);
     expect(tourCells(state).fusion).toEqual({ from: { lane: 2, col: 0 }, to: { lane: 2, col: 1 } });
   });
 
   it('no propone fusionar variantes distintas', () => {
-    const state = playCard(sow(matchAt(5), 'shooter', { lane: 2, col: 0 }, { lane: 2, col: 1 }), 'fire', { lane: 2, col: 0 });
+    const state = playCard(sow(matchAt(3), 'shooter', { lane: 2, col: 0 }, { lane: 2, col: 1 }), 'fire', { lane: 2, col: 0 });
     expect(tourCells(state).fusion).toBeNull();
   });
 
@@ -106,7 +106,7 @@ describe('lo que senala un tour de ayuda (T-013)', () => {
     });
 
     it('antes de su ronda no hay a quien infundir con escudo', () => {
-      const state = sow(matchAt(5), 'shooter', { lane: 2, col: 0 });
+      const state = sow(matchAt(3), 'shooter', { lane: 2, col: 0 });
       expect(tourCells(state).shieldInfusable).toBeNull();
     });
 

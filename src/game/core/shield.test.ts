@@ -185,7 +185,8 @@ describe('escudo en dos pasos (T-037)', () => {
 
   it('la mina, en cambio, no se levanta antes de poder infundir su elemento (como siempre, T-009)', () => {
     const mine = { lane: 0, col: 5 };
-    const early = put(createMatch(0, 2), mine, createMine('fire'));
+    // T-082: en el brote 1 las minas llegan en la ronda 2 e infundir en la 3.
+    const early = put(createMatch(0, 1), mine, createMine('fire'));
     expect(elementDragBlocker(early, mine)).toBe('locked');
   });
 

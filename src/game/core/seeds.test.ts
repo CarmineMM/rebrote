@@ -126,17 +126,18 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
   it('al ganar: las rondas, el jefe y un 10 % de eso por cada vida que queda', () => {
     const won = play(HIGH);
     const rounds = roundCount(FIRST_OUTBREAK) - 1;
-    // T-047: con el premio de estreno de la ronda 1, una tirada mas.
+    // T-047: con el premio de estreno de la ronda 1, una tirada mas. T-082: y el premio especial de Creeper la primera vez.
     const roundSeeds = rounds * SEEDS.round + openingBonusCap(FIRST_OUTBREAK);
-    const subtotal = roundSeeds + SEEDS.boss;
+    const bonusSeeds = victoryBonusSeeds(FIRST_OUTBREAK, false, rounds);
+    const subtotal = roundSeeds + SEEDS.boss + bonusSeeds;
     expect(won.seeds.payout).toEqual({
       won: true,
       replay: false,
       rounds,
       roundSeeds,
       bossSeeds: SEEDS.boss,
-      bonusPercent: 0,
-      bonusSeeds: 0,
+      bonusPercent: victoryBonusPercent(FIRST_OUTBREAK, false),
+      bonusSeeds,
       hearts: LIVES.start,
       heartSeeds: Math.floor((subtotal * LIVES.start * SEEDS.heartPercent) / 100),
       keptPercent: 100,
@@ -159,12 +160,12 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
   });
 
   it('al perder: solo el 25 % de lo de las rondas superadas, sin jefe ni vidas', () => {
-    const lost = play(HIGH, { loseAt: 6 });
+    const lost = play(HIGH, { loseAt: 4 });
     expect(lost.seeds.payout).toEqual({
       won: false,
       replay: false,
-      rounds: 6,
-      roundSeeds: 7 * SEEDS.round,
+      rounds: 4,
+      roundSeeds: 5 * SEEDS.round,
       bossSeeds: 0,
       bonusPercent: 0,
       bonusSeeds: 0,
@@ -172,7 +173,7 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       heartSeeds: 0,
       keptPercent: SEEDS.defeatPercent,
       giftSeeds: 0,
-      total: Math.floor((7 * SEEDS.round * SEEDS.defeatPercent) / 100),
+      total: Math.floor((5 * SEEDS.round * SEEDS.defeatPercent) / 100),
       gears: 0,
       seedbed: 0,
       seedbedFull: false,
@@ -205,28 +206,30 @@ describe('semillas: los ejemplos de la task (T-020)', () => {
   /** Lo menos y lo mas que puede dar cada partida, con el azar en un extremo y en el otro. */
   const range = (options: Parameters<typeof play>[1]) => [play(LOW, options), play(HIGH, options)].map((state) => state.seeds.payout?.total);
 
-  it('vencer el brote 1 por primera vez sin perder vidas da unas 1000 (de 920 a 1235)', () => {
-    expect(range({})).toEqual([920, 1235]);
+  // T-082: con 6 rondas y el premio especial de Creeper la primera vez (con 9 rondas, de 920 a 1235, de 778 a 1045 y de
+  // 179 a 302).
+  it('vencer el brote 1 por primera vez sin perder vidas da unas 1080 (de 951 a 1215)', () => {
+    expect(range({})).toEqual([951, 1215]);
   });
 
-  it('vencerlo con una sola vida da menos (de 778 a 1045)', () => {
-    expect(range({ lives: 1 })).toEqual([778, 1045]);
+  it('vencerlo con una sola vida da menos (de 805 a 1028)', () => {
+    expect(range({ lives: 1 })).toEqual([805, 1028]);
   });
 
-  it('volver a vencerlo da mucho menos (de 179 a 302)', () => {
-    expect(range({ replay: true })).toEqual([179, 302]);
+  it('volver a vencerlo da mucho menos (de 152 a 256): al repetir no hay premio especial', () => {
+    expect(range({ replay: true })).toEqual([152, 256]);
   });
 
-  it('perder en la ronda 7 sin haberlo vencido da poco (de 64 a 87; de 55 a 75 hasta el premio de estreno, T-047)', () => {
-    expect(range({ loseAt: 6 })).toEqual([64, 87]);
+  it('perder en la ronda 5 sin haberlo vencido da poco (de 46 a 62)', () => {
+    expect(range({ loseAt: 4 })).toEqual([46, 62]);
   });
 
-  it('perder en el combate final sin haberlo vencido (de 83 a 112)', () => {
-    expect(range({ loseAt: roundCount(FIRST_OUTBREAK) - 1 })).toEqual([83, 112]);
+  it('perder en el combate final sin haberlo vencido (de 55 a 75; de 83 a 112 con 9 rondas)', () => {
+    expect(range({ loseAt: roundCount(FIRST_OUTBREAK) - 1 })).toEqual([55, 75]);
   });
 
-  it('perder en la ronda 7 de un brote ya vencido', () => {
-    expect(range({ replay: true, loseAt: 6 })).toEqual([12, 21]);
+  it('perder en la ronda 5 de un brote ya vencido (de 8 a 15)', () => {
+    expect(range({ replay: true, loseAt: 4 })).toEqual([8, 15]);
   });
 
   it('perder a proposito en el combate final nunca da mas que volver a ganar el brote', () => {
@@ -284,10 +287,14 @@ describe('semillas: el premio de estreno (T-047, R9-05)', () => {
     for (const outbreak of OUTBREAKS.slice(1)) expect(creditRound(firstRound(outbreak.id), HIGH).bonus, outbreak.id).toBe(0);
   });
 
-  it('compensa la ronda quitada: ganar el brote 1 da lo mismo que con las 10 rondas de antes', () => {
-    // Con 10 rondas: 9 superadas dando semillas y el jefe. Con 9: 8 superadas, el premio y el jefe.
-    expect(play(LOW).seeds.payout?.roundSeeds).toBe(9 * 37);
-    expect(play(HIGH).seeds.payout?.roundSeeds).toBe(9 * SEEDS.round);
+  it('con 6 rondas (T-082) el premio de estreno sigue: 5 superadas mas el premio dan lo de 6 rondas', () => {
+    expect(play(LOW).seeds.payout?.roundSeeds).toBe(6 * 37);
+    expect(play(HIGH).seeds.payout?.roundSeeds).toBe(6 * SEEDS.round);
+  });
+
+  it('T-082 (B6-02): con el premio especial de Creeper, la primera victoria da de media lo mismo que con 9 rondas (920 a 1235)', () => {
+    const mean = (play(LOW).seeds.payout?.total ?? 0) / 2 + (play(HIGH).seeds.payout?.total ?? 0) / 2;
+    expect(Math.abs(mean - (920 + 1235) / 2)).toBeLessThan(15);
   });
 
   it('al perder se cobra su 25 %, como lo de las rondas; perder en la ronda 1 sigue sin dar nada', () => {
@@ -302,12 +309,13 @@ describe('semillas: el premio especial de Morris, el jefe para farmear (T-052, P
   const range = (options: Parameters<typeof play>[1]) =>
     [play(LOW, { outbreak: MORRIS, ...options }), play(HIGH, { outbreak: MORRIS, ...options })].map((state) => state.seeds.payout?.total);
 
-  it('solo lo tiene Morris: 45 puntos la primera vez y 50 al repetir', () => {
-    expect(OUTBREAKS.filter((outbreak) => outbreak.victoryBonus).map((outbreak) => outbreak.id)).toEqual([MORRIS]);
+  it('lo tiene Morris: 45 puntos la primera vez y 50 al repetir; Creeper (T-082), 18 solo la primera vez', () => {
+    expect(OUTBREAKS.filter((outbreak) => outbreak.victoryBonus).map((outbreak) => outbreak.id)).toEqual([FIRST_OUTBREAK, MORRIS]);
     expect(victoryBonusPercent(MORRIS, false)).toBe(45);
     expect(victoryBonusPercent(MORRIS, true)).toBe(50);
-    expect(victoryBonusPercent(FIRST_OUTBREAK, false)).toBe(0);
-    expect(victoryBonusSeeds(FIRST_OUTBREAK, true, 8)).toBe(0);
+    expect(victoryBonusPercent(FIRST_OUTBREAK, false)).toBe(18);
+    expect(victoryBonusSeeds(FIRST_OUTBREAK, false, 5)).toBe(5 * 9 + 90);
+    expect(victoryBonusSeeds(FIRST_OUTBREAK, true, 5)).toBe(0);
   });
 
   it('suma sus puntos sobre el tope de cada ronda superada y del jefe, sin azar', () => {
@@ -455,7 +463,7 @@ describe('semillas: lo que el semillero echa al cesto (T-075, RF-11, SV-04)', ()
   });
 
   it('perdida tambien produce, por las rondas superadas; perder en la ronda 1 no', () => {
-    expect(play(HIGH, { loseAt: 6, jobs: { seedbed: 2 } }).seeds.payout?.seedbed).toBe(36);
+    expect(play(HIGH, { loseAt: 4, jobs: { seedbed: 2 } }).seeds.payout?.seedbed).toBe(24);
     expect(play(HIGH, { loseAt: 0, jobs: { seedbed: 2 } }).seeds.payout).toMatchObject({ seedbed: 0, seedbedFull: false });
   });
 

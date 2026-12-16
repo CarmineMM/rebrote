@@ -49,6 +49,11 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     presenter: 'boxer',
     // T-047 (R9-05): la ronda 1 da el doble de semillas, para compensar la ronda de repaso que se quito.
     openingBonus: 100,
+    // T-082 (B6-02): al pasar de 9 rondas a 6, la primera victoria suma 18 puntos al % de cada recompensa (unas 135
+    // semillas): da de media lo mismo que antes (unas 1080 con 3 corazones). Al repetir, nada. PROVISIONAL.
+    victoryBonus: { first: 18, replay: 0 },
+    // T-082 (B6-03): ninguna tropa que sale al azar pasa del nivel 5; la escolta y las copias de Creeper siguen en el 10.
+    troopLevelCap: 5,
     // T-068: perder contra Creeper no regala nada: aun no hay Invernadero en el que gastar las semillas.
     defeatGifts: [],
   },

@@ -148,7 +148,7 @@ describe('ficha de un enemigo', () => {
   it('Creeper: sin nivel, con su golpe, su proximo salto y su fase', () => {
     const boss = enemy('creeper');
     const info = enemyInfo(boss);
-    expect(info).toMatchObject({ tone: 'creeper', title: 'Creeper', subtitle: 'Jefe del brote 1', level: null, hp: { current: 4400, max: 4400 } });
+    expect(info).toMatchObject({ tone: 'creeper', title: 'Creeper', subtitle: 'Jefe del brote 1', level: null, hp: { current: 3080, max: 3080 } });
     expect(stat(info, 'Mordisco')?.value).toBe('129,3');
     expect(stat(info, 'Golpe al caer')?.value).toBe('165');
     expect(stat(info, 'Próximo salto')?.value).toBe('Al bajar del 80 % de vida');

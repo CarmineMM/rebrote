@@ -11,8 +11,8 @@ Generalizada al llegar Melissa, el segundo. Lo común es de la estatua de Michel
 ### Jefe: Creeper (T-008)
 Decisiones J-01 a J-05 cerradas el 20 nov 2026.
 - Muerde como el gusano, con mucha más vida. Es más grande: le dan antes y se para más lejos a morder.
-- **No tiene nivel (T-009, P-07):** muerde 117,5 (lo que mordía en T-009 un gusano de nivel 10). De la fuerza de T-010 solo le toca el 10 % de todos (A-08): 4400 de vida, mordisco de 129,25 y golpe al aterrizar de 165.
-- **Escolta (T-009, P-10):** al empezar el ataque de la ronda 9 (la de su combate), Creeper grita "¡ADELANTE, MIS ACORAZADOS!" y sale un acorazado de nivel 10 (T-010, A-10) por cada carril, acelerado a su paso. Él sale 3,5 s después por el carril del centro, detrás de ellos.
+- **No tiene nivel (T-009, P-07):** muerde 117,5 (lo que mordía en T-009 un gusano de nivel 10). De la fuerza de T-010 solo le toca el 10 % de todos (A-08): 3080 de vida (2800 de base desde T-082, B6-04; antes 4000, 4400 con la fuerza), mordisco de 129,25 y golpe al aterrizar de 165.
+- **Escolta (T-009, P-10):** al empezar el ataque de la ronda 6 (la de su combate; la 9 hasta T-082), Creeper grita "¡ADELANTE, MIS ACORAZADOS!" y sale un acorazado de nivel 10 (T-010, A-10) por cada carril, acelerado a su paso. Él sale 3,5 s después por el carril del centro, detrás de ellos.
 - **Salto de carril:** cada vez que su vida baja de un umbral (80 % y 60 % en la fase 1; 50, 40, 30, 20 y 10 % en la fase 2) salta a un carril al azar que no es el suyo.
   - **Aviso (J-01):** primero se agacha en su carril durante 1 s (0,6 s en la fase 2) con el destino marcado. Mientras avisa no avanza ni muerde, pero le siguen dando.
   - **Vuelo:** luego vuela al carril de destino, a la misma altura del césped. En el aire no le dan las balas ni las minas y las plantas no le apuntan; no avanza ni muerde.
@@ -20,11 +20,11 @@ Decisiones J-01 a J-05 cerradas el 20 nov 2026.
   - Las balas que iban por su carril viejo siguen y dan a lo siguiente que encuentren.
   - Un golpe que cruza dos umbrales da un solo salto, y los umbrales que cruza mientras salta se gastan: no encadena saltos.
 - **Copias (J-03):** al despegar deja en el carril que abandona, donde estaba, un gusano acelerado (+35 %); en la fase 2, dos, uno detrás del otro.
-  - **T-009 (P-08):** sus copias son siempre de nivel 10. En la fase 2 cada una de las dos sale al azar: 50 % gusano, 25 % acorazado y 25 % escupidor. Todas van aceleradas igual.
+  - **T-009 (P-08):** sus copias son siempre del mismo nivel: 10 hasta T-082 y 5 desde entonces (B6-03, el tope del brote 1). En la fase 2 cada una de las dos sale al azar: 50 % gusano, 25 % acorazado y 25 % escupidor. Todas van aceleradas igual.
 - **Aterrizaje (J-05):** golpea a lo primero sembrado que tiene delante en su carril nuevo, contando lo que queda bajo su cuerpo, con la fuerza de todos (`slamDamage`, T-010). Una mina rota así no explota.
 - **Fases (J-04):** la fase 2 empieza con la mitad de la vida o menos: salta más a menudo, avisa menos y deja dos copias.
 - **Si cruza el borde izquierdo** se pierde la partida, queden las vidas que queden.
-- **Al derrotarlo** sus copias (y cualquier otro enemigo) caen con él: la ronda 9 queda despejada y la partida, ganada.
+- **Al derrotarlo** sus copias (y cualquier otro enemigo) caen con él: la ronda 6 queda despejada y la partida, ganada.
 - Los valores están como PROVISIONAL en `ENEMIES.creeper` y `CREEPER` de `balance.ts`.
 
 ### Jefe: Elk Cloner (T-026)

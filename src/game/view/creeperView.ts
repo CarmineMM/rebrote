@@ -2,7 +2,7 @@
  * Creeper (T-008), jefe del brote 1. Su cuerpo es un `WormView` grande con cabeza de monitor; aqui va lo suyo: el
  * aviso del salto (diana en el carril de destino y la curva que hara), sus frases en un bocadillo de terminal, la luz
  * de la antena, el enfado de la fase 2, el aterrizaje y la derrota. Tambien `CreeperOmen`: Creeper preparandose a la
- * derecha en las rondas 7 y 8 (y en la preparacion de la 9), que acelera a los gusanos. No decide nada (ADR-0008).
+ * derecha en la ronda 5 (y en la preparacion de la 6, T-082), que acelera a los gusanos. No decide nada (ADR-0008).
  *
  * `CreeperView` envuelve un `WormView` grande. `CreeperOmen` se prepara en `OMEN_SPOT` con su barra de "CARGANDO"
  * (`bossLoadProgress`), chispazos a los agujeros y el salto al combate.
@@ -359,7 +359,7 @@ export class CreeperView implements EnemyView {
 }
 
 /**
- * Creeper preparandose (T-008): en las rondas 7 y 8, y en la preparacion de la 9, espera enroscado sobre el suelo
+ * Creeper preparandose (T-008): en la ronda 5, y en la preparacion de la 6 (T-082), espera enroscado sobre el suelo
  * corrupto, a la derecha. Respira, suelta pixeles y en su pantalla se llena una barra de "CARGANDO". Cada gusano
  * acelerado que sale recibe un chispazo suyo. Al empezar el combate salta al agujero de su carril.
  */
@@ -455,7 +455,7 @@ export class CreeperOmen {
     }
   }
 
-  /** Acelera a un gusano que sale (rondas 7 y 8): un chispazo de pixeles vuela de su cabeza al agujero del carril. */
+  /** Acelera a un gusano que sale (ronda 5, T-082): un chispazo de pixeles vuela de su cabeza al agujero del carril. */
   zap(lane: number): void {
     if (this.done) return;
     const from = this.facePoint(-20, -30);

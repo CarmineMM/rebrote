@@ -5,16 +5,19 @@ import type { RoundScript } from '../../core/rounds';
 import { ENEMIES, ENEMY_LEVELS } from './enemies';
 
 /**
- * Las rondas del brote 1, el de Creeper (T-007; de 7 a 10 en T-008; progresion de T-009 y T-010; de 10 a 9 en T-047, sin la de repaso), en orden. Cada una desbloquea lo suyo
- * al empezar su preparacion (`unlocks`, y el tope de nivel de las disparadoras en `levelCap`), avisa con una linea
- * (su texto, en `round.notices.creeper` de `src/i18n/`, T-011) y, si trae algo nuevo, con el aviso que hay que aceptar (salvo `quiet`: la ronda 1, T-010). Saca sus grupos de enemigos: cada grupo, un enemigo por carril de `lanes` a la vez, `atMs` milisegundos
- * despues de que empiece el ataque (en orden). La ronda acaba cuando no quedan enemigos por salir ni vivos. Los
- * carriles van de 0 (el del fondo) a 4 (el de delante).
- * Los enemigos salen con un nivel al azar segun `levels` (tablas de `ENEMY_LEVELS`; sin ella, nivel 1), salvo los
- * grupos que fijan el suyo (`level`).
- * En las rondas 7 y 8 Creeper se prepara (`bossPreparing`, se le ve a la derecha) y acelera a sus enemigos (`haste`:
- * velocidad respecto a la normal). La 9 es el combate contra Creeper: primero manda a su escolta (un grupo con su
- * propio `level` y `haste`, y un grito, `shout`, cuyo texto esta en `creeper.shouts` de `src/i18n/`) y sale detras. PROVISIONAL: se ajusta jugando.
+ * Las rondas del brote 1, el de Creeper (T-007; de 7 a 10 en T-008; progresion de T-009 y T-010; de 10 a 9 en T-047, sin
+ * la de repaso; de 9 a 6 en T-082, con las dos minas en la misma ronda y una sola de preparacion), en orden. Cada una
+ * desbloquea lo suyo al empezar su preparacion (`unlocks`, y el tope de nivel de las disparadoras en `levelCap`), avisa con
+ * una linea (su texto, en `round.notices.creeper` de `src/i18n/`, T-011) y, si trae algo nuevo, con el aviso que hay que
+ * aceptar (salvo `quiet`: la ronda 1, T-010). Saca sus grupos de enemigos: cada grupo, un enemigo por carril de `lanes` a la
+ * vez, `atMs` milisegundos despues de que empiece el ataque (en orden). La ronda acaba cuando no quedan enemigos por salir
+ * ni vivos. Los carriles van de 0 (el del fondo) a 4 (el de delante).
+ * Los enemigos salen con un nivel al azar segun `levels` (tablas de `ENEMY_LEVELS`; sin ella, nivel 1), sin pasar del 5
+ * (`troopLevelCap` del brote, T-082), salvo los grupos que fijan el suyo (`level`).
+ * En la ronda 5 Creeper se prepara (`bossPreparing`, se le ve a la derecha) y acelera a sus enemigos (`haste`: velocidad
+ * respecto a la normal). La 6 es el combate contra Creeper: primero manda a su escolta (un grupo con su propio `level` y
+ * `haste`, y un grito, `shout`, cuyo texto esta en `creeper.shouts` de `src/i18n/`) y sale detras. PROVISIONAL: se ajusta
+ * jugando.
  */
 export const CREEPER_ROUNDS: readonly RoundScript[] = [
   {
@@ -33,27 +36,14 @@ export const CREEPER_ROUNDS: readonly RoundScript[] = [
       { atMs: 45_000, kind: 'worm', lanes: [4] },
       { atMs: 52_000, kind: 'worm', lanes: [1, 3] },
       { atMs: 60_000, kind: 'worm', lanes: [0, 4] },
+      // T-082: las parejas en el mismo carril de la antigua ronda 2, que se quito.
+      { atMs: 66_000, kind: 'worm', lanes: [2] },
+      { atMs: 69_000, kind: 'worm', lanes: [2] },
     ],
   },
   {
-    // T-067: hasta 0.21.1 desbloqueaba subir de nivel; ahora llega en la ronda 1 del brote 2.
-    unlocks: [],
-    groups: [
-      { atMs: 3_000, kind: 'worm', lanes: [2] },
-      { atMs: 8_000, kind: 'worm', lanes: [2] },
-      { atMs: 16_000, kind: 'worm', lanes: [0, 4] },
-      { atMs: 24_000, kind: 'worm', lanes: [1] },
-      { atMs: 27_000, kind: 'worm', lanes: [1] },
-      { atMs: 34_000, kind: 'worm', lanes: [3] },
-      { atMs: 37_000, kind: 'worm', lanes: [3] },
-      { atMs: 45_000, kind: 'worm', lanes: [0, 2, 4] },
-      { atMs: 55_000, kind: 'worm', lanes: [1, 3] },
-      { atMs: 60_000, kind: 'worm', lanes: [2] },
-      { atMs: 64_000, kind: 'worm', lanes: [2] },
-    ],
-  },
-  {
-    unlocks: ['fireMine'],
+    // T-082 (B6-01): las dos minas a la vez, con el primer acorazado y los primeros niveles (la antigua ronda 3).
+    unlocks: ['fireMine', 'iceMine'],
     levels: ENEMY_LEVELS.tables.early,
     groups: [
       { atMs: 3_000, kind: 'worm', lanes: [2] },
@@ -72,7 +62,8 @@ export const CREEPER_ROUNDS: readonly RoundScript[] = [
     ],
   },
   {
-    unlocks: ['iceMine'],
+    // T-082: infundir, con los primeros escupidores (las oleadas de la antigua ronda 4).
+    unlocks: ['fireInfuse', 'iceInfuse'],
     levels: ENEMY_LEVELS.tables.early,
     groups: [
       { atMs: 3_000, kind: 'armored', lanes: [2] },
@@ -91,26 +82,9 @@ export const CREEPER_ROUNDS: readonly RoundScript[] = [
     ],
   },
   {
-    unlocks: ['fireInfuse', 'iceInfuse'],
-    levels: ENEMY_LEVELS.tables.mid,
-    groups: [
-      { atMs: 3_000, kind: 'worm', lanes: [1, 3] },
-      { atMs: 10_000, kind: 'armored', lanes: [2] },
-      { atMs: 18_000, kind: 'worm', lanes: [0, 1, 2, 3, 4] },
-      { atMs: 30_000, kind: 'armored', lanes: [0] },
-      { atMs: 32_000, kind: 'worm', lanes: [0] },
-      { atMs: 34_000, kind: 'worm', lanes: [0] },
-      { atMs: 44_000, kind: 'armored', lanes: [4] },
-      { atMs: 46_000, kind: 'worm', lanes: [3, 4] },
-      { atMs: 58_000, kind: 'worm', lanes: [0, 1, 2, 3, 4] },
-      { atMs: 61_000, kind: 'worm', lanes: [1, 2, 3] },
-      { atMs: 72_000, kind: 'armored', lanes: [1, 3] },
-      { atMs: 78_000, kind: 'worm', lanes: [0, 2, 4] },
-    ],
-  },
-  {
+    // T-082: fusionar, con las oleadas de la antigua ronda 6.
     unlocks: ['fuse'],
-    levels: ENEMY_LEVELS.tables.mid,
+    levels: ENEMY_LEVELS.tables.firstMid,
     groups: [
       { atMs: 3_000, kind: 'spitter', lanes: [2] },
       { atMs: 10_000, kind: 'worm', lanes: [1, 3] },
@@ -130,8 +104,9 @@ export const CREEPER_ROUNDS: readonly RoundScript[] = [
     unlocks: [],
     haste: 1.25,
     bossPreparing: true,
-    levels: ENEMY_LEVELS.tables.late,
-    // T-009: un 50 % mas de cada tipo que en T-008 (50 gusanos, 12 acorazados y 12 escupidores).
+    levels: ENEMY_LEVELS.tables.firstLate,
+    // T-009: un 50 % mas de cada tipo que en T-008 (50 gusanos, 12 acorazados y 12 escupidores). Desde T-082, la unica
+    // ronda en que Creeper se prepara.
     groups: [
       { atMs: 3_000, kind: 'worm', lanes: [0, 1, 3, 4] },
       { atMs: 6_000, kind: 'worm', lanes: [1, 3] },
@@ -166,50 +141,7 @@ export const CREEPER_ROUNDS: readonly RoundScript[] = [
   },
   {
     unlocks: [],
-    haste: 1.35,
-    bossPreparing: true,
-    levels: ENEMY_LEVELS.tables.late,
-    // T-009: un 50 % mas de cada tipo que en T-008 (59 gusanos, 20 acorazados y 15 escupidores).
-    groups: [
-      { atMs: 3_000, kind: 'worm', lanes: [0, 1, 2, 3, 4] },
-      { atMs: 5_000, kind: 'worm', lanes: [1, 3] },
-      { atMs: 8_000, kind: 'spitter', lanes: [0, 4] },
-      { atMs: 10_000, kind: 'worm', lanes: [0, 2, 4] },
-      { atMs: 12_000, kind: 'armored', lanes: [1, 3] },
-      { atMs: 15_000, kind: 'armored', lanes: [2] },
-      { atMs: 18_000, kind: 'worm', lanes: [0, 1, 2, 3, 4] },
-      { atMs: 20_000, kind: 'worm', lanes: [1, 2, 3] },
-      { atMs: 23_000, kind: 'spitter', lanes: [1, 3] },
-      { atMs: 25_000, kind: 'worm', lanes: [0, 4] },
-      { atMs: 28_000, kind: 'armored', lanes: [0, 2, 4] },
-      { atMs: 32_000, kind: 'spitter', lanes: [1, 3] },
-      { atMs: 35_000, kind: 'armored', lanes: [0, 4] },
-      { atMs: 38_000, kind: 'worm', lanes: [0, 2, 4] },
-      { atMs: 40_000, kind: 'worm', lanes: [0, 2, 4] },
-      { atMs: 44_000, kind: 'worm', lanes: [1, 2, 3] },
-      { atMs: 48_000, kind: 'spitter', lanes: [2] },
-      { atMs: 50_000, kind: 'armored', lanes: [1, 3] },
-      { atMs: 53_000, kind: 'spitter', lanes: [0, 4] },
-      { atMs: 56_000, kind: 'worm', lanes: [0, 1, 2, 3, 4] },
-      { atMs: 60_000, kind: 'worm', lanes: [0, 1, 3, 4] },
-      { atMs: 63_000, kind: 'armored', lanes: [2] },
-      { atMs: 66_000, kind: 'armored', lanes: [0, 2, 4] },
-      { atMs: 68_000, kind: 'spitter', lanes: [0, 1, 3, 4] },
-      { atMs: 72_000, kind: 'worm', lanes: [1, 2, 3] },
-      { atMs: 76_000, kind: 'worm', lanes: [0, 1, 2, 3, 4] },
-      { atMs: 79_000, kind: 'worm', lanes: [0, 1, 2, 3, 4] },
-      { atMs: 82_000, kind: 'spitter', lanes: [2] },
-      { atMs: 85_000, kind: 'armored', lanes: [0, 4] },
-      { atMs: 88_000, kind: 'worm', lanes: [0, 1, 2, 3, 4] },
-      { atMs: 91_000, kind: 'armored', lanes: [1, 2, 3] },
-      { atMs: 94_000, kind: 'worm', lanes: [0, 2, 4] },
-      { atMs: 97_000, kind: 'spitter', lanes: [2] },
-      { atMs: 99_000, kind: 'armored', lanes: [2] },
-    ],
-  },
-  {
-    unlocks: [],
-    levels: ENEMY_LEVELS.tables.late,
+    levels: ENEMY_LEVELS.tables.firstLate,
     groups: [
       // T-009 (P-10): su escolta, un acorazado por carril, va a su paso para no dejarse adelantar. De nivel 10 (T-010).
       {

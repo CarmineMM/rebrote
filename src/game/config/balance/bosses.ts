@@ -243,10 +243,13 @@ export const CREEPER = {
   copies: { calm: 1, enraged: 2 },
   /** De que tipo sale cada copia, con sus pesos: en la fase 1 siempre gusano; en la 2, 50 % gusano y 25 % cada otro. */
   copyKinds: { calm: { worm: 1 }, enraged: { worm: 50, armored: 25, spitter: 25 } },
-  /** Nivel de sus copias (no salen al azar como el resto). */
-  copyLevel: 10,
+  /**
+   * Nivel de sus copias (no salen al azar como el resto). 10 hasta T-082; desde entonces 5, el tope de las tropas del brote 1
+   * (B6-03): con el brote en 6 rondas, el bot de referencia pasa de 6 a 8 victorias de 10. Su escolta sigue en el 10.
+   */
+  copyLevel: 5,
   /** Distancia entre copias, hacia atras (a la derecha) desde donde estaba. */
   copyGap: 0.8,
-  /** Velocidad de sus copias respecto a la normal, como los gusanos que acelera en las rondas 8 y 9. PROVISIONAL. */
+  /** Velocidad de sus copias respecto a la normal, como los gusanos que acelera al prepararse (la ronda 8 hasta T-082). PROVISIONAL. */
   copyHaste: 1.35,
 } as const;

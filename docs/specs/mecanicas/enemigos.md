@@ -51,15 +51,17 @@ Decisiones MT-01 a MT-05 cerradas el 23 nov 2026 con la recomendación. Desde el
 ### Nivel de los enemigos (T-009; curva de T-035)
 Decidido el 20 nov 2026 (P-04 y P-05); la curva y el nivel máximo, por Carmine el 22 nov 2026 (T-035).
 - Cada enemigo sale con un nivel. Su vida y su daño (mordisco, escupitajo o verso) crecen en compuesto: cada nivel, un 18,5 % sobre los del nivel anterior, y en cada nivel con premio (5, 10...), un 27 %. La velocidad y la cadencia no cambian. Encima va la fuerza de T-010 (abajo).
-- **Nivel máximo (T-035):** en los brotes 1 y 2 (y en el 3 y el 4: T-039 y MR-01, T-042) ninguna tropa al azar pasa del nivel 9. Solo los aliados de los jefes llevan el 10: las copias de Creeper y las escoltas. Para los brotes siguientes, el nivel de los enemigos se pregunta a Carmine antes de escribir sus tablas.
+- **Brote 1 (T-082, B6-03, decidido por Carmine el 16 dic 2026):** ninguna tropa al azar pasa del nivel 5 (`troopLevelCap` del brote); las copias de Creeper tampoco (bajan del 10 al 5); su escolta sigue en el 10.
+- **Nivel máximo (T-035):** en los brotes 1 y 2 (y en el 3 y el 4: T-039 y MR-01, T-042) ninguna tropa al azar pasa del nivel 9. Solo los aliados de los jefes llevan el 10: las escoltas (y las copias de Creeper hasta T-082, que las bajó al 5). Para los brotes siguientes, el nivel de los enemigos se pregunta a Carmine antes de escribir sus tablas.
 - El nivel sale al azar con los pesos de su ronda:
-  - Rondas 1 y 2 del brote 1: siempre nivel 1.
-  - `early`: del 1 al 4, más probable cuanto más bajo (40, 30, 20 y 10 %). Rondas 3 y 4 del brote 1, ronda 1 del brote 2, rondas 1 y 2 del brote 3 y rondas 1 y 2 del brote 4.
-  - `mid`: del 1 al 7, con el pico en el 4 (24 %); menos el 1 (8 %) y aún menos el 7 (6 %). Rondas 5 a 7 del brote 1, 2 y 3 del brote 2, 3 y 4 del brote 3, y 3 a 5 del brote 4.
-  - `late`: del 3 al 9 (6, 10, 15, 20, 22, 15 y 12 %), con el pico en el 7. Rondas 8 a 10 del brote 1, 4 y 5 del brote 2, 5 y 6 del brote 3, y 6 y 7 del brote 4. Hasta T-035 llegaba al 10 (4 %).
+  - Ronda 1 del brote 1: siempre nivel 1.
+  - `early`: del 1 al 4, más probable cuanto más bajo (40, 30, 20 y 10 %). Rondas 2 y 3 del brote 1, ronda 1 del brote 2, rondas 1 y 2 del brote 3 y rondas 1 y 2 del brote 4.
+  - `mid`: del 1 al 7, con el pico en el 4 (24 %); menos el 1 (8 %) y aún menos el 7 (6 %). Rondas 2 y 3 del brote 2, 3 y 4 del brote 3, y 3 a 5 del brote 4.
+  - `late`: del 3 al 9 (6, 10, 15, 20, 22, 15 y 12 %), con el pico en el 7. Rondas 4 y 5 del brote 2, 5 y 6 del brote 3, y 6 y 7 del brote 4. Hasta T-035 llegaba al 10 (4 %).
+  - `firstMid` y `firstLate` (T-082): solo el brote 1, por debajo de su tope. `firstMid`, del 1 al 5 (8, 16, 28, 28 y 20 %), en la ronda 4; `firstLate`, del 2 al 5 (10, 25, 35 y 30 %), en la 5 y la 6.
   - `high`: del 5 al 9 (12, 18, 25, 25 y 20 %), con el pico en el 7 y el 8. Rondas 6 a 8 del brote 2, 7 y 8 del brote 3 (que va un tramo por detrás: el sigilo ya hace sus tropas más duras, T-039), y 8 y 9 del brote 4 (también los gusanos que suelta Morris). Hasta T-035 iba del 5 al 12.
 - **Brote 5 (T-056, MI-11, decidido por Carmine el 10 dic 2026):** ninguna tropa baja del nivel 4 y, de ahí, sube ronda a ronda con sus propias tablas: `from4to6` (del 4 al 6, más probable cuanto más bajo: 45, 33 y 22 %) en la ronda 1, `from4to7` (24, 30, 28 y 18 %) en la 2, `from4to8` (12, 20, 26, 24 y 18 %) en la 3 y `high` (del 5 al 9) en la 4 y la 5. Ninguna al azar pasa del 9.
-- No cuentan para estas tablas Creeper, Elk Cloner, Brain, Morris y Michelangelo (no tienen nivel), las copias de Creeper (nivel 10) ni las escoltas (nivel 10 desde T-010; la de Elk Cloner, sus acorazados y sus dos primeros Minstrel; la de Morris, sus acorazados y dos Minstrel; la de Michelangelo, tres Lurker acorazados y dos Minstrel).
+- No cuentan para estas tablas Creeper, Elk Cloner, Brain, Morris y Michelangelo (no tienen nivel), las copias de Creeper (nivel 5 desde T-082; antes, 10) ni las escoltas (nivel 10 desde T-010; la de Elk Cloner, sus acorazados y sus dos primeros Minstrel; la de Morris, sus acorazados y dos Minstrel; la de Michelangelo, tres Lurker acorazados y dos Minstrel).
 - Lo que da cada enemigo no cambia con el nivel.
 - Desde el nivel 2 llevan en la nuca la misma medallita que las disparadoras y son un poco más grandes.
 - **Aura (T-030, Z-01 a Z-04, 21 nov 2026):** desde el nivel 5, su primer premio, llevan un aura muy suave del color de su medallita que sube del suelo por detrás: plata del 5 al 9, oro del 10 al 14, rubí del 15 al 19 y cristal en el 20. También las copias de Creeper; los jefes (Creeper y Elk Cloner) no. Sale en el tablero, la portada y la foto de la ficha. En gráficos Bajo no se ve, y en Medio va sin motas.

@@ -198,7 +198,8 @@ describe('mas duro (T-009 y T-010)', () => {
     const creeper = creeperOf(withCreeper());
     expect(creeper.level).toBe(1);
     expect(enemyPower(1)).toBe(ENEMY_POWER.base);
-    expect(bossHp).toBeCloseTo(4400, 9);
+    // T-082 (B6-04): 2800 de vida (4000 hasta entonces), con el 10 %.
+    expect(bossHp).toBeCloseTo(3080, 9);
     expect(creeper.hp).toBe(bossHp);
     // Los 117,5 de T-009 (lo que mordia un gusano de nivel 10) con el 10 %.
     expect(enemyDamage(creeper)).toBeCloseTo(117.5 * 1.1, 9);
@@ -223,7 +224,7 @@ describe('mas duro (T-009 y T-010)', () => {
     expect(count('spitter')).toBe(25);
   });
 
-  it('en la fase 2 las dos copias pueden salir acorazado y escupidor, de nivel 10 y aceleradas', () => {
+  it('en la fase 2 las dos copias pueden salir acorazado y escupidor, de su nivel (5 desde T-082) y aceleradas', () => {
     const rolls = [0, 0.6, 0.9];
     let i = 0;
     // El primer numero elige el carril; los siguientes, el tipo de cada copia.
@@ -235,7 +236,7 @@ describe('mas duro (T-009 y T-010)', () => {
       ['armored', CREEPER.copyLevel, CREEPER.copyHaste],
       ['spitter', CREEPER.copyLevel, CREEPER.copyHaste],
     ]);
-    expect(jumped.copies.map((c) => c.hp)).toEqual([enemyMaxHp('armored', 10), enemyMaxHp('spitter', 10)]);
+    expect(jumped.copies.map((c) => c.hp)).toEqual([enemyMaxHp('armored', CREEPER.copyLevel), enemyMaxHp('spitter', CREEPER.copyLevel)]);
   });
 });
 
