@@ -1,7 +1,8 @@
 /**
  * Lo que el jugador hace en el Laboratorio de Patty, en el Taller de Ada y en el Refugio (`useLabActions`). Fabricar y
  * mejorar inventos, llevarlos o dejarlos y subir el nivel base (T-022, T-023); mejorar los artilugios (T-073); ampliar el
- * sitio, montar puestos, mover a la gente y recoger el cesto (T-075). Cada accion lee y escribe el progreso del jugador en
+ * sitio, montar puestos, mover a la gente y recoger el cesto (T-075); ver lo nuevo y enviar a alguien a otro refugio
+ * (T-076). Cada accion lee y escribe el progreso del jugador en
  * el acto (dos clics seguidos nunca cobran dos veces) y se lo pasa a quien lo ensena.
  */
 import { useMemo } from 'react';
@@ -40,6 +41,8 @@ export function useLabActions(setProgress: (progress: Progress) => void): LabAct
       addPost: (id) => apply(playerProgress.addPost(id)),
       moveSurvivor: (from, to) => apply(playerProgress.moveSurvivor(from, to)),
       collectBasket: () => apply(playerProgress.collectBasket()),
+      seeRefuge: () => void apply(playerProgress.seeRefuge()),
+      sendAway: (spot, gift, seen) => apply(playerProgress.sendAway(spot, gift, seen)),
     };
   }, [setProgress]);
 }

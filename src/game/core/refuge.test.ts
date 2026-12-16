@@ -12,6 +12,13 @@ import {
   isBasketFull,
   isJobs,
   isTradeOpen,
+  canSendAway,
+  farewellGain,
+  hasNews,
+  peopleAt,
+  population,
+  seeRefuge,
+  sendAway,
   matchJobs,
   maxPosts,
   moveSurvivor,
@@ -275,11 +282,135 @@ describe('Refugio: lo guardado', () => {
   it('de uno roto se queda con lo que cuadra', () => {
     const refuge = sanitizeRefuge({ survivors: 3, room: 4, waiting: -1, posts: { seedbed: 9, scouts: 3 }, jobs: { seedbed: 5, bench: 1 }, opened: ['farm'], basket: 999 });
     // Un sitio que no existe vuelve al de salida; los puestos que no caben, a los de salida.
-    expect(refuge).toEqual({ survivors: 3, waiting: 0, room: 3, posts: { scouts: 3 }, jobs: { seedbed: 2 }, opened: ['seedbed'], basket: 200 });
+    expect(refuge).toEqual({ survivors: 3, waiting: 0, room: 3, posts: { scouts: 3 }, jobs: { seedbed: 2 }, opened: ['seedbed'], basket: 200, found: {}, fresh: {}, unseen: [] });
   });
 
   it('nunca mas gente trabajando que supervivientes', () => {
     const refuge = sanitizeRefuge({ survivors: 5, room: 5, posts: { seedbed: 5, scouts: 5 }, jobs: { seedbed: 4, scouts: 4 }, opened: ['seedbed', 'scouts'], basket: 0 });
     expect(refuge?.jobs).toEqual({ seedbed: 4, scouts: 1 });
+  });
+});
+
+describe('Refugio: quien es nuevo (T-076)', () => {
+  it('los de Ada no salen como nuevos: el Refugio entero lo es', () => {
+    expect(openRefuge()).toMatchObject({ fresh: {}, unseen: [], found: {} });
+    expect(hasNews(openRefuge())).toBe(false);
+  });
+
+  it('quien llega de fuera queda senalado donde fue a parar, y el oficio que abre, sin ver', () => {
+    const grown = growRoom(wallet(openRefuge(), 99_999)).refuge as Refuge;
+    const after = arrive(grown, 2);
+    expect(after).toMatchObject({ survivors: 5, jobs: { seedbed: 2, scouts: 2 }, fresh: { scouts: 2 }, unseen: ['scouts'] });
+    expect(hasNews(after)).toBe(true);
+  });
+
+  it('las marcas se suman entre victorias y, al entrar al Refugio, se borran', () => {
+    const twice = arrive(arrive(openRefuge(), 1), 1);
+    expect(twice.fresh).toEqual({ waiting: 2 });
+    const seen = seeRefuge(twice);
+    expect(seen).toMatchObject({ fresh: {}, unseen: [], waiting: 2 });
+    expect(hasNews(seen)).toBe(false);
+    expect(seeRefuge(seen)).toBe(seen);
+  });
+
+  it('ampliar el sitio no marca como nuevos a los que ya se vieron esperando', () => {
+    const waiting = seeRefuge(arrive(openRefuge(), 1));
+    const grown = growRoom(wallet(waiting, 99_999)).refuge as Refuge;
+    expect(grown).toMatchObject({ survivors: 4, waiting: 0, fresh: {} });
+  });
+});
+
+describe('Refugio: enviar a otro refugio (T-076, MR-01 a MR-04)', () => {
+  /** El Refugio de Ada ampliado a 5 con 2 mas: 5 de 5 y los exploradores abiertos, con 1 de camino; ya visto. */
+  const full = (): Refuge => seeRefuge(arrive(growRoom(wallet(openRefuge(), 99_999)).refuge as Refuge, 3));
+
+  it('se puede enviar a cualquiera: de un oficio, a quien descansa o a uno de camino (MR-03)', () => {
+    const refuge = full();
+    expect(refuge).toMatchObject({ survivors: 5, waiting: 1, jobs: { seedbed: 2, scouts: 2 } });
+    expect(resting(refuge)).toBe(1);
+    for (const spot of ['seedbed', 'scouts', 'rest', 'waiting'] as const) expect(canSendAway(refuge, spot)).toBe(true);
+    expect(canSendAway(refuge, 'bench')).toBe(false);
+    expect(canSendAway(openRefuge(), 'waiting')).toBe(false);
+  });
+
+  it('deja el regalo elegido (MR-02): 150 semillas u 8 engranajes', () => {
+    const refuge = full();
+    expect(sendAway(wallet(refuge, 10, 1), 'rest', 'seeds')).toMatchObject({ seeds: 160, gears: 1 });
+    expect(sendAway(wallet(refuge, 10, 1), 'rest', 'gears')).toMatchObject({ seeds: 10, gears: 9 });
+  });
+
+  it('su sitio queda libre y entra el que esperaba de camino, que va al primer oficio con puesto libre', () => {
+    const after = sendAway(wallet(full()), 'scouts', 'seeds').refuge as Refuge;
+    expect(after).toMatchObject({ survivors: 5, waiting: 0, jobs: { seedbed: 2, scouts: 2 } });
+    const fromRest = sendAway(wallet(full()), 'rest', 'seeds').refuge as Refuge;
+    expect(fromRest).toMatchObject({ survivors: 5, waiting: 0 });
+    expect(resting(fromRest)).toBe(1);
+  });
+
+  it('enviar a uno de camino no cambia a los de dentro', () => {
+    const before = full();
+    const after = sendAway(wallet(before), 'waiting', 'gears').refuge as Refuge;
+    expect(after).toMatchObject({ survivors: 5, waiting: 0, jobs: before.jobs });
+  });
+
+  it('los oficios abiertos siguen abiertos aunque se quede con menos gente, y se puede enviar a todos (MR-04)', () => {
+    let refuge = full();
+    let w = wallet(refuge);
+    while (population(refuge) > 0) {
+      const spot = (['waiting', 'rest', 'scouts', 'seedbed'] as const).find((candidate) => canSendAway(refuge, candidate));
+      if (!spot) break;
+      w = sendAway(w, spot, 'seeds');
+      refuge = w.refuge as Refuge;
+    }
+    expect(refuge).toMatchObject({ survivors: 0, waiting: 0, jobs: {}, opened: ['seedbed', 'scouts'] });
+    expect(w.seeds).toBe(6 * REFUGE.farewell.seeds);
+    expect(isTradeOpen(refuge, 'scouts')).toBe(true);
+  });
+
+  it('un segundo clic que llega tarde no envia a otro ni da otro regalo', () => {
+    const before = wallet(full(), 0, 0);
+    const seen = population(before.refuge as Refuge);
+    const once = sendAway(before, 'rest', 'gears', seen);
+    expect(once.gears).toBe(8);
+    expect(sendAway(once, 'rest', 'gears', seen)).toBe(once);
+  });
+
+  it('sin nadie en ese sitio, o sin Refugio, no hace nada', () => {
+    const refuge = openRefuge();
+    const before = wallet(refuge, 5, 5);
+    expect(sendAway(before, 'waiting', 'seeds')).toBe(before);
+    expect(sendAway(before, 'bench', 'seeds')).toBe(before);
+    const closed = wallet(null);
+    expect(sendAway(closed, 'rest', 'seeds')).toBe(closed);
+  });
+
+  it('el regalo no pasa del tope de su moneda', () => {
+    expect(farewellGain({ seeds: SEEDS.maxBalance - 40, gears: 0 }, 'seeds')).toBe(40);
+    expect(farewellGain({ seeds: SEEDS.maxBalance, gears: 0 }, 'seeds')).toBe(0);
+    const after = sendAway(wallet(openRefuge(), SEEDS.maxBalance - 40), 'rest', 'seeds');
+    expect(after.seeds).toBe(SEEDS.maxBalance);
+    expect(after.refuge?.survivors).toBe(2);
+  });
+
+  it('si se va un recien llegado, su marca de nuevo se va con el', () => {
+    const fresh = arrive(openRefuge(), 1);
+    expect(fresh.fresh).toEqual({ waiting: 1 });
+    expect(sendAway(wallet(fresh), 'waiting', 'seeds').refuge?.fresh).toEqual({});
+    expect(peopleAt(fresh, 'waiting')).toBe(1);
+  });
+});
+
+describe('Refugio: lo guardado de T-076', () => {
+  it('se queda con los encontrados de cada brote, sin pasar del tope, y con las marcas que cuadran', () => {
+    const refuge = sanitizeRefuge({
+      ...openRefuge(),
+      waiting: 1,
+      found: { michelangelo: 1, melissa: 9, nada: 0, roto: 'x' },
+      fresh: { seedbed: 5, rest: 1, waiting: 1, farm: 2 },
+      unseen: ['seedbed', 'scouts', 'farm'],
+    });
+    expect(refuge?.found).toEqual({ michelangelo: 1, melissa: REFUGE.finds.perOutbreak });
+    expect(refuge?.fresh).toEqual({ seedbed: 2, rest: 1, waiting: 1 });
+    expect(refuge?.unseen).toEqual(['seedbed']);
   });
 });

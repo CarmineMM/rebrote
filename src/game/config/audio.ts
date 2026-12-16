@@ -121,6 +121,10 @@ export type SfxId =
   | 'survivorMove'
   | 'basketCollect'
   | 'refugeExpand'
+  // Lo de fuera (T-076): encontrar a un superviviente, el hallazgo de los exploradores y enviar a alguien a otro refugio
+  | 'survivorFound'
+  | 'scoutsFind'
+  | 'survivorFarewell'
   // Rondas y partida
   | 'attackStarted'
   | 'roundCleared'
@@ -321,6 +325,9 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   survivorMove: ui(0.5, 2, 60),
   basketCollect: ui(0.6, 1, 150),
   refugeExpand: ui(0.65, 1, 120),
+  survivorFound: ui(0.65, 1, 400),
+  scoutsFind: ui(0.6, 1, 300),
+  survivorFarewell: ui(0.6, 1, 300),
 };
 
 export const SFX_IDS = Object.keys(SFX) as SfxId[];

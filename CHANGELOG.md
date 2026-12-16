@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.24.0 | 16 dic 2026 | T-076 | Encontrar supervivientes: ganar un brote del exterior tiene un 20 % de posibilidades de encontrar a uno (hasta 2 por brote) y la victoria lo cuenta; con 5 se abren los exploradores, que al ganar a veces cobran más semillas; y a quien sobra se le puede enviar a otro refugio, con un regalo de despedida a elegir (semillas o engranajes) |
 | 0.23.1 | 16 dic 2026 | T-082 | El brote 1 pasa de 9 rondas a 6 (unos 10 minutos): las dos minas llegan juntas, Creeper se prepara en una sola ronda, tiene un 30 % menos de vida y sus tropas y copias no pasan del nivel 5; la primera victoria da las mismas semillas que antes |
 | 0.23.0 | 16 dic 2026 | T-075 | Ada confía: al vencer a Melissa, sus viñetas cuentan que escondía a gente y manda 3 supervivientes al Refugio del Invernadero, donde se reparten en oficios, se amplía el sitio con semillas, se montan puestos con engranajes y el semillero llena un cesto con cada ronda superada que se recoge allí |
 | 0.22.1 | 16 dic 2026 | T-074 | El Invernadero nuevo es un plano: el Laboratorio de Patty y, desde Melissa, el Taller de Ada y el Refugio (por llegar) se ven enteros y tocar uno es ir allí, con la cámara acercándose y quien lo lleva (Patty, Ada o Boxer) diciendo para qué sirve; al crecer, un aviso lo cuenta una vez |

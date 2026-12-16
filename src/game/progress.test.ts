@@ -555,7 +555,84 @@ describe('progreso permanente: el Refugio (T-075)', () => {
   });
 
   it('la version 7 (antes del Refugio) se descarta (ADR-0014)', () => {
-    expect(PROGRESS_VERSION).toBe(8);
     expect(decodeProgress(JSON.stringify({ ...emptyProgress(), version: 7 }))).toBeNull();
+  });
+});
+
+describe('progreso permanente: lo encontrado fuera y enviar a otro refugio (T-076)', () => {
+  const storeWith = (progress: Partial<ReturnType<typeof emptyProgress>>) =>
+    memoryStore({ [PROGRESS_KEY]: encodeProgress({ ...emptyProgress(), ...progress }) });
+  /** Una partida del brote `outbreak` recien ganada, ya vencido, con `jobs`, aun sin cobrar: 7 rondas superadas. */
+  const wonIn = (outbreak: OutbreakId, jobs = {}) => {
+    const match = createMatch(undefined, 0, outbreak, true, undefined, 1, [], {}, jobs);
+    return { ...match, seeds: { ...match.seeds, rounds: 7, earned: 700 }, round: { ...match.round, phase: 'won' as const } };
+  };
+  const lucky = () => 0;
+  const unlucky = () => 0.999;
+
+  it('quien se encuentra entra (o espera de camino), sale como nuevo y cuenta en su brote, en la misma escritura', () => {
+    const store = storeWith({ defeated: ['michelangelo', 'melissa'], refuge: openRefuge() });
+    const { match, progress } = keeperOn(store).settleMatch(wonIn('michelangelo'), lucky);
+    expect(match.seeds.payout?.survivors).toMatchObject({ found: 1, waiting: 1 });
+    expect(progress.refuge).toMatchObject({ survivors: 3, waiting: 1, found: { michelangelo: 1 }, fresh: { waiting: 1 } });
+    expect(store.writes).toBe(1);
+  });
+
+  it('una partida acabada que se recrea no vuelve a tirar ni trae a nadie mas', () => {
+    const store = storeWith({ defeated: ['michelangelo', 'melissa'], refuge: openRefuge() });
+    const keeper = keeperOn(store);
+    const first = keeper.settleMatch(wonIn('michelangelo'), lucky);
+    const again = keeper.settleMatch(first.match, lucky);
+    expect(again.progress.refuge).toMatchObject({ waiting: 1, found: { michelangelo: 1 } });
+    expect(store.writes).toBe(1);
+  });
+
+  it('sin suerte no llega nadie, y con el tope del brote ya no se encuentra a nadie mas', () => {
+    expect(keeperOn(storeWith({ refuge: openRefuge() })).settleMatch(wonIn('melissa'), unlucky).progress.refuge).toMatchObject({ waiting: 0, found: {} });
+    const capped = storeWith({ refuge: { ...openRefuge(), found: { melissa: 2 } } });
+    expect(keeperOn(capped).settleMatch(wonIn('melissa'), lucky).progress.refuge).toMatchObject({ waiting: 0, found: { melissa: 2 } });
+  });
+
+  it('enviar a alguien despues no deja volver a encontrarlo: el tope cuenta los de alguna vez', () => {
+    const store = storeWith({ refuge: { ...openRefuge(), waiting: 1, found: { melissa: 2 } } });
+    const keeper = keeperOn(store);
+    expect(keeper.sendAway('waiting', 'seeds', 4).changed).toBe(true);
+    expect(keeper.settleMatch(wonIn('melissa'), lucky).progress.refuge).toMatchObject({ waiting: 0, found: { melissa: 2 } });
+  });
+
+  it('los exploradores suman a lo cobrado y al saldo', () => {
+    const store = storeWith({ refuge: { ...openRefuge(), found: { melissa: 2 } } });
+    const { match, progress } = keeperOn(store).settleMatch(wonIn('melissa', { scouts: 2 }), lucky);
+    const payout = match.seeds.payout;
+    expect(payout?.scouts).toMatchObject({ found: true, percent: 10 });
+    expect(progress.seeds).toBe(payout?.total);
+  });
+
+  it('entrar al Refugio borra las marcas de nuevo; sin nada nuevo no escribe', () => {
+    const store = storeWith({ refuge: { ...openRefuge(), waiting: 1, fresh: { waiting: 1 } } });
+    const keeper = keeperOn(store);
+    expect(keeper.seeRefuge().changed).toBe(true);
+    expect(keeper.read().refuge?.fresh).toEqual({});
+    expect(keeper.seeRefuge().changed).toBe(false);
+    expect(keeperOn(storeWith({})).seeRefuge().changed).toBe(false);
+  });
+
+  it('enviar a otro refugio cobra el regalo una sola vez aunque lleguen dos clics', () => {
+    const store = storeWith({ seeds: 100, gears: 2, refuge: openRefuge() });
+    const keeper = keeperOn(store);
+    const seen = 3;
+    expect(keeper.sendAway('rest', 'gears', seen).changed).toBe(true);
+    expect(keeper.sendAway('rest', 'gears', seen).changed).toBe(false);
+    expect(keeper.read()).toMatchObject({ seeds: 100, gears: 10, refuge: { survivors: 2, opened: ['seedbed'] } });
+  });
+
+  it('lo nuevo del Refugio se guarda y vuelve igual', () => {
+    const progress = { ...emptyProgress(), refuge: { ...openRefuge(), waiting: 1, found: { melissa: 1 }, fresh: { waiting: 1 } } };
+    expect(decodeProgress(encodeProgress(progress))).toEqual(progress);
+  });
+
+  it('la version 8 (sin lo encontrado) se descarta (ADR-0014)', () => {
+    expect(PROGRESS_VERSION).toBe(9);
+    expect(decodeProgress(JSON.stringify({ ...emptyProgress(), version: 8 }))).toBeNull();
   });
 });

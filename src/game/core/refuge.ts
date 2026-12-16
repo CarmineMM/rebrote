@@ -1,7 +1,7 @@
 /**
  * El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que
- * trabajan. Hoy produce el semillero, que llena un cesto con semillas que hay que ir a recoger; los demas oficios
- * (exploradores, banco del taller y recaderos) se ven cerrados hasta que haya gente para abrirlos (T-076 y T-077).
+ * trabajan. El semillero llena un cesto con semillas que hay que ir a recoger; lo que encuentran fuera los supervivientes y
+ * los exploradores esta en `finds.ts` (T-076). El banco del taller y los recaderos llegan en T-077.
  *
  * Decidido por Carmine el 15 y el 16 dic 2026 (`docs/specs/10-taller-y-refugio.md`, partes 2 y 3; SV-01 a SV-04 de T-075),
  * con los numeros en `REFUGE` de `balance`:
@@ -12,11 +12,15 @@
  * - El sitio se amplia con semillas y los puestos se montan con engranajes (RF-08); los dos solo crecen.
  * - El reparto se cambia gratis cuando se quiera (RF-05); la partida se queda con el de cuando empezo (`MatchState.jobs`).
  * - El semillero produce por rondas superadas, las mismas que dan semillas (RF-02, SV-04), al acabar la partida.
+ * - Quien llega de fuera sale senalado la proxima vez que se entra al Refugio (`fresh`), como los oficios que su llegada
+ *   abre (`unseen`); al entrar, se ven y dejan de ser nuevos (T-076).
+ * - Se puede enviar a cualquiera a otro refugio, tambien a los de camino, y deja un regalo de despedida a elegir (T-076,
+ *   MR-01 a MR-04). Su sitio y su puesto quedan libres y los oficios abiertos siguen abiertos.
  *
  * Las reglas son puras, como las del Taller (`workshop.ts`): reciben lo que tiene el jugador y devuelven lo nuevo, o lo
  * mismo si no se puede (dos clics seguidos nunca cobran dos veces).
  */
-import { REFUGE, SEEDS } from '../config/balance';
+import { GEARS, REFUGE, SEEDS } from '../config/balance';
 
 /** Los oficios, por su nombre en `REFUGE.trades`. */
 export type TradeId = keyof typeof REFUGE.trades;
@@ -30,6 +34,9 @@ export function isTradeId(value: unknown): value is TradeId {
 
 /** Donde esta un superviviente: en un oficio o descansando. */
 export type Place = TradeId | 'rest';
+
+/** Donde puede estar alguien del Refugio: en un oficio, descansando o "de camino", esperando a que haya sitio (T-076). */
+export type Spot = Place | 'waiting';
 
 /** Cuantos trabajan en cada oficio; el que no sale, nadie. Los demas descansan. */
 export type Jobs = Readonly<Partial<Record<TradeId, number>>>;
@@ -57,6 +64,15 @@ export interface Refuge {
   readonly opened: readonly TradeId[];
   /** Semillas en el cesto del semillero, de 0 a `REFUGE.seedbed.basket`. */
   readonly basket: number;
+  /**
+   * Encontrados por azar en cada brote (T-076, RF-12), por su nombre (`id` en `OUTBREAKS`): los de alguna vez, sigan o no en
+   * el Refugio. Un brote sin ninguno no sale.
+   */
+  readonly found: Readonly<Record<string, number>>;
+  /** Llegados de fuera que aun no se han visto en el Refugio (T-076), por donde fueron a parar. */
+  readonly fresh: Readonly<Partial<Record<Spot, number>>>;
+  /** Oficios que abrio la llegada de alguien de fuera y aun no se han visto (T-076), en el orden en que se abrieron. */
+  readonly unseen: readonly TradeId[];
 }
 
 /** Lo que miran y cambian el Refugio y lo que se paga en el: las semillas, los engranajes y el Refugio (`Progress`). */
@@ -68,7 +84,7 @@ export interface RefugeWallet {
 }
 
 /** El Refugio antes de que llegue nadie: vacio, con el sitio de salida. */
-const EMPTY_REFUGE: Refuge = { survivors: 0, waiting: 0, room: REFUGE.room.start, posts: {}, jobs: NO_JOBS, opened: [], basket: 0 };
+const EMPTY_REFUGE: Refuge = { survivors: 0, waiting: 0, room: REFUGE.room.start, posts: {}, jobs: NO_JOBS, opened: [], basket: 0, found: {}, fresh: {}, unseen: [] };
 
 // ---------------------------------------------------------------------------
 // La gente
@@ -140,18 +156,61 @@ function admit(refuge: Refuge): Refuge {
     if (taken > 0) jobs[id] = workers(jobs, id) + taken;
     left -= taken;
   }
-  return { ...next, jobs: tidyJobs(jobs) };
+  const placed = { ...next, jobs: tidyJobs(jobs) };
+  return { ...placed, fresh: trimFresh(placed, placed.fresh) };
 }
 
-/** Llegan `count` supervivientes: entran los que caben (`admit`) y los demas esperan "de camino". */
+/** Cuantos hay en `spot`: trabajando en un oficio, descansando o de camino. */
+export function peopleAt(refuge: Refuge, spot: Spot): number {
+  if (spot === 'waiting') return refuge.waiting;
+  return spot === 'rest' ? resting(refuge) : workers(refuge.jobs, spot);
+}
+
+/** Todos los del Refugio: los que viven en el y los de camino. */
+export function population(refuge: Refuge): number {
+  return refuge.survivors + refuge.waiting;
+}
+
+/** Todos los sitios donde puede estar alguien, en el orden del Refugio: los oficios, el descanso y el camino. */
+const SPOTS: readonly Spot[] = [...TRADE_IDS, 'rest', 'waiting'];
+
+/** Las marcas de nuevo sin pasar de la gente que hay en cada sitio (alguien se fue) y sin los sitios a 0. */
+function trimFresh(refuge: Refuge, fresh: Partial<Record<Spot, number>>): Partial<Record<Spot, number>> {
+  const trimmed: Partial<Record<Spot, number>> = {};
+  for (const spot of SPOTS) {
+    const count = Math.min(fresh[spot] ?? 0, peopleAt(refuge, spot));
+    if (count > 0) trimmed[spot] = count;
+  }
+  return trimmed;
+}
+
+/**
+ * Llegan `count` supervivientes de fuera: entran los que caben (`admit`) y los demas esperan "de camino". Quedan senalados
+ * como nuevos donde fueron a parar (`fresh`), y los oficios que abre su llegada, como sin ver (`unseen`), hasta que se
+ * entre al Refugio (`seeRefuge`).
+ */
 export function arrive(refuge: Refuge, count: number): Refuge {
   if (count <= 0) return refuge;
-  return admit({ ...refuge, waiting: refuge.waiting + count });
+  const after = admit({ ...refuge, waiting: refuge.waiting + count });
+  const fresh: Partial<Record<Spot, number>> = { ...refuge.fresh };
+  for (const spot of SPOTS) fresh[spot] = (fresh[spot] ?? 0) + Math.max(0, peopleAt(after, spot) - peopleAt(refuge, spot));
+  const unseen = [...refuge.unseen, ...after.opened.filter((id) => !refuge.opened.includes(id))];
+  return { ...after, fresh: trimFresh(after, fresh), unseen };
 }
 
 /** El Refugio que abre "Ada confia": los supervivientes de Ada, en el sitio de salida; dos en el semillero y uno descansa. */
 export function openRefuge(): Refuge {
-  return arrive(EMPTY_REFUGE, REFUGE.fromAda);
+  return { ...arrive(EMPTY_REFUGE, REFUGE.fromAda), fresh: {}, unseen: [] };
+}
+
+/** ¿Hay alguien o algun oficio que aun no se ha visto? */
+export function hasNews(refuge: Refuge): boolean {
+  return refuge.unseen.length > 0 || SPOTS.some((spot) => (refuge.fresh[spot] ?? 0) > 0);
+}
+
+/** Se entra al Refugio: los recien llegados y los oficios recien abiertos dejan de ser nuevos. Sin nada nuevo, lo mismo. */
+export function seeRefuge(refuge: Refuge): Refuge {
+  return hasNews(refuge) ? { ...refuge, fresh: {}, unseen: [] } : refuge;
 }
 
 /** ¿Hay alguien en `from` para mover? En un oficio, alguien trabajando; en descanso, alguien descansando. */
@@ -234,6 +293,45 @@ export function addPost<W extends RefugeWallet>(wallet: W, id: TradeId): W {
 }
 
 // ---------------------------------------------------------------------------
+// Enviar a otro refugio (T-076)
+
+/** Lo que puede dejar quien se va (MR-02): semillas o engranajes. */
+export type FarewellGift = keyof typeof REFUGE.farewell;
+
+export const FAREWELL_GIFTS = Object.keys(REFUGE.farewell) as readonly FarewellGift[];
+
+/** ¿Se puede enviar a alguien de `spot` a otro refugio? Si hay alguien ahi: tambien de camino (MR-03). */
+export function canSendAway(refuge: Refuge, spot: Spot): boolean {
+  return peopleAt(refuge, spot) > 0;
+}
+
+/** Lo que de verdad llega al saldo con el regalo `gift`: el de `REFUGE.farewell`, sin pasar del tope de su moneda. */
+export function farewellGain(wallet: Pick<RefugeWallet, 'seeds' | 'gears'>, gift: FarewellGift): number {
+  const balance = gift === 'seeds' ? wallet.seeds : wallet.gears;
+  const max = gift === 'seeds' ? SEEDS.maxBalance : GEARS.maxBalance;
+  return Math.max(0, Math.min(REFUGE.farewell[gift], max - Math.max(0, balance)));
+}
+
+/**
+ * Envia a uno de `spot` a otro refugio, a echar una mano, y deja el regalo `gift` (MR-01 a MR-03): su sitio y su puesto
+ * quedan libres, y si alguien esperaba de camino, entra (`admit`). Los oficios abiertos siguen abiertos (MR-04). `seen` es
+ * cuanta gente habia cuando el jugador lo confirmo (`population`): si ya no es la misma (un segundo clic que llega tarde),
+ * no hace nada, y nunca se va mas de uno ni se dan dos regalos. Sin nadie en `spot`, lo mismo.
+ */
+export function sendAway<W extends RefugeWallet>(wallet: W, spot: Spot, gift: FarewellGift, seen?: number): W {
+  const { refuge } = wallet;
+  if (!refuge || !canSendAway(refuge, spot) || (seen !== undefined && seen !== population(refuge))) return wallet;
+  const jobs: Partial<Record<TradeId, number>> = { ...refuge.jobs };
+  if (spot !== 'waiting' && spot !== 'rest') jobs[spot] = workers(jobs, spot) - 1;
+  const gone: Refuge =
+    spot === 'waiting' ? { ...refuge, waiting: refuge.waiting - 1 } : { ...refuge, survivors: refuge.survivors - 1, jobs: tidyJobs(jobs) };
+  const left = admit({ ...gone, fresh: trimFresh(gone, refuge.fresh) });
+  const gain = farewellGain(wallet, gift);
+  const paid = gift === 'seeds' ? { seeds: wallet.seeds + gain } : { gears: wallet.gears + gain };
+  return { ...wallet, ...paid, refuge: left };
+}
+
+// ---------------------------------------------------------------------------
 // El semillero
 
 /** Lo que produce el semillero con `jobs` en una partida con `rounds` rondas superadas: 3 por superviviente y ronda. */
@@ -297,7 +395,9 @@ export function isJobs(value: unknown): value is Jobs {
 /**
  * El Refugio de lo guardado en el progreso, o null si no hay (aun no se abrio) o no se entiende. De lo que se entiende se
  * queda con lo que cuadra: un sitio que existe, nunca mas gente que sitio, puestos de los de salida al maximo, gente solo
- * en oficios abiertos y sin pasar de sus puestos ni, entre todos, de los supervivientes, y un cesto sin pasar de su tope.
+ * en oficios abiertos y sin pasar de sus puestos ni, entre todos, de los supervivientes, un cesto sin pasar de su tope, los
+ * encontrados de cada brote sin pasar del suyo, las marcas de nuevo sin pasar de la gente de cada sitio y, sin ver, solo
+ * oficios abiertos.
  */
 export function sanitizeRefuge(value: unknown): Refuge | null {
   if (!isRecord(value)) return null;
@@ -322,5 +422,19 @@ export function sanitizeRefuge(value: unknown): Refuge | null {
     }
   }
   const basket = isCount(value.basket) ? Math.min(REFUGE.seedbed.basket, value.basket) : 0;
-  return { ...base, jobs: tidyJobs(jobs), basket };
+  const placed: Refuge = { ...base, jobs: tidyJobs(jobs), basket };
+  const fresh: Partial<Record<Spot, number>> = {};
+  if (isRecord(value.fresh)) for (const spot of SPOTS) if (isCount(value.fresh[spot])) fresh[spot] = value.fresh[spot];
+  const unseen = Array.isArray(value.unseen) ? [...new Set(value.unseen.filter(isTradeId))].filter((id) => isTradeOpen(placed, id)) : [];
+  return { ...placed, found: foundCounts(value.found), fresh: trimFresh(placed, fresh), unseen };
+}
+
+/** Encontrados por brote (T-076): solo nombres con un entero de 1 al tope; lo demas se pierde. */
+function foundCounts(value: unknown): Record<string, number> {
+  if (!isRecord(value)) return {};
+  const counts: Record<string, number> = {};
+  for (const [id, count] of Object.entries(value)) {
+    if (id.length > 0 && id.length <= 64 && isCount(count) && count > 0) counts[id] = Math.min(REFUGE.finds.perOutbreak, count);
+  }
+  return counts;
 }

@@ -1,6 +1,6 @@
 # [Refugio] Encontrar supervivientes, los exploradores y mandar a alguien a otro refugio
 
-- **Estado:** Pendiente
+- **Estado:** Completada (16 dic 2026, 0.24.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-075
@@ -35,57 +35,57 @@ Hoy (comprobado el 15 dic 2026, en 0.21.7):
 
 ## 4. Decisiones pendientes
 
-Cerradas por Carmine el 15 dic 2026 (spec 10): RF-03 (de dónde llega la gente), RF-04 (los exploradores se abren con 5 supervivientes) y RF-06 (solo mejoran las semillas). Sus números: como mucho un 60 % de posibilidades y como mucho un 25 % más.
+Cerradas por Carmine el 15 dic 2026 (spec 10): RF-03 (de dónde llega la gente), RF-04 (los exploradores se abren con 5 supervivientes) y RF-06 (solo mejoran las semillas). Sus números: como mucho un 60 % de posibilidades y como mucho un 25 % más. Las de esta task, EX-01 a EX-03 y MR-01 a MR-04, las cerró Carmine el 16 dic 2026 con la recomendación; para enviar a alguien eligió además el modo enviar (un botón y se toca a quien se va) y la versión menor.
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | RF-12 | ¿Cuántos supervivientes se pueden encontrar por azar en cada brote? | **Cerrada (15 dic 2026):** como mucho 2 por brote. Cuenta los encontrados alguna vez, sigan o no en el Refugio | Cerrada | **Carmine (15 dic 2026)** |
-| EX-01 | ¿Sobre qué se calcula lo que encuentran los exploradores? | a) Sobre todo lo cobrado en la victoria, corazones incluidos; b) solo sobre rondas y jefe | a): un solo número que el jugador ya ve | Carmine |
-| EX-02 | ¿El 20 % de encontrar a alguien vale también la primera vez que se vence el brote? | a) Sí, en toda victoria en el exterior; b) solo al repetir | a) | Carmine |
-| EX-03 | ¿Quién ya tenía vencidos brotes del 7 en adelante al llegar esta task? | No aplica hoy (no existen). Regla: los 2 de cada brote llegan al vencerlo por primera vez con el Refugio abierto | La regla | Carmine |
-| MR-01 | ¿Cómo se dice? | a) "Enviar a otro refugio" (*Send to another shelter*): se va a echar una mano a otro sitio y deja un regalo de despedida. b) "Dejar ir". Nunca "vender" ni "despedir" | a): cuenta adónde va y por qué deja algo | Carmine |
-| MR-02 | ¿Qué deja al irse? | a) El jugador elige: 150 semillas u 8 engranajes; b) depende del oficio en el que estaba; c) siempre semillas | a): es la decisión que pidió Carmine. PROVISIONAL: 150 semillas son unos 7 brotes de su trabajo en el semillero | Carmine |
-| MR-03 | ¿A quién se puede enviar? | a) A cualquiera, también a los que esperan "de camino", con una confirmación porque no se deshace; b) a todos menos los 3 de Ada | a) | Carmine |
-| MR-04 | Si al irse alguien quedan menos de los que abren un oficio, ¿se cierra? | a) No: un oficio abierto se queda abierto; b) sí | a): cuenta cuántos han llegado, no cuántos quedan | Carmine |
+| EX-01 | ¿Sobre qué se calcula lo que encuentran los exploradores? | **Cerrada (16 dic 2026):** a) sobre todo lo cobrado en la victoria, corazones incluidos | a): un solo número que el jugador ya ve | **Carmine (16 dic 2026)** |
+| EX-02 | ¿El 20 % de encontrar a alguien vale también la primera vez que se vence el brote? | **Cerrada (16 dic 2026):** a) sí, en toda victoria en el exterior | a) | **Carmine (16 dic 2026)** |
+| EX-03 | ¿Quién ya tenía vencidos brotes del 7 en adelante al llegar esta task? | **Cerrada (16 dic 2026):** la regla: los 2 de cada brote llegan al vencerlo por primera vez con el Refugio abierto | La regla | **Carmine (16 dic 2026)** |
+| MR-01 | ¿Cómo se dice? | **Cerrada (16 dic 2026):** a) "Enviar a otro refugio" (*Send to another shelter*): se va a echar una mano a otro sitio y deja un regalo de despedida. Nunca "vender" ni "despedir" | a): cuenta adónde va y por qué deja algo | **Carmine (16 dic 2026)** |
+| MR-02 | ¿Qué deja al irse? | **Cerrada (16 dic 2026):** a) el jugador elige: 150 semillas u 8 engranajes (PROVISIONAL) | a): es la decisión que pidió Carmine. 150 semillas son unos 7 brotes de su trabajo en el semillero | **Carmine (16 dic 2026)** |
+| MR-03 | ¿A quién se puede enviar? | **Cerrada (16 dic 2026):** a) a cualquiera, también a los que esperan "de camino", con una confirmación porque no se deshace. Se hace en un modo enviar: se toca a quien se va | a) | **Carmine (16 dic 2026)** |
+| MR-04 | Si al irse alguien quedan menos de los que abren un oficio, ¿se cierra? | **Cerrada (16 dic 2026):** a) no: un oficio abierto se queda abierto | a): cuenta cuántos han llegado, no cuántos quedan | **Carmine (16 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
 ### Llega gente
 
-- [ ] La primera victoria en un brote desde el 7, con el Refugio abierto, trae 2 supervivientes. Se prueba con un brote de mentira en los tests, porque el 7 aún no existe.
-- [ ] Cada victoria en un brote del exterior (desde el 5), con el Refugio abierto, tiene un 20 % de posibilidades de encontrar a 1 superviviente, hasta 2 por brote (RF-12). El tope cuenta los encontrados alguna vez: mandar a uno a otro refugio no deja volver a encontrarlo.
-- [ ] Los brotes 1 a 4 nunca traen a nadie.
-- [ ] La victoria lo dice ("¡Has encontrado a un superviviente!") y, al entrar al Refugio, el nuevo sale señalado.
-- [ ] El que no cabe espera "de camino": el Refugio dice cuántos esperan, y entran solos al ampliar el sitio.
-- [ ] Un superviviente nuevo va al primer oficio abierto con puesto libre; si no hay, descansa (SV-03 de T-075).
-- [ ] El azar se tira una vez por partida y queda apuntado: una partida acabada que se recrea no vuelve a tirar.
+- [x] La primera victoria en un brote desde el 7, con el Refugio abierto, trae 2 supervivientes. Se prueba con un brote de mentira en los tests, porque el 7 aún no existe.
+- [x] Cada victoria en un brote del exterior (desde el 5), con el Refugio abierto, tiene un 20 % de posibilidades de encontrar a 1 superviviente, hasta 2 por brote (RF-12). El tope cuenta los encontrados alguna vez: mandar a uno a otro refugio no deja volver a encontrarlo.
+- [x] Los brotes 1 a 4 nunca traen a nadie.
+- [x] La victoria lo dice ("¡Has encontrado a un superviviente!") y, al entrar al Refugio, el nuevo sale señalado ("¡Nuevo!" donde fue a parar; en el plano, el punto dorado del rótulo).
+- [x] El que no cabe espera "de camino": el Refugio dice cuántos esperan, y entran solos al ampliar el sitio.
+- [x] Un superviviente nuevo va al primer oficio abierto con puesto libre; si no hay, descansa (SV-03 de T-075).
+- [x] El azar se tira una vez por partida y queda apuntado: una partida acabada que se recrea no vuelve a tirar.
 
 ### Los exploradores
 
-- [ ] El oficio se abre con 5 supervivientes en el Refugio, y se avisa.
-- [ ] Al ganar, con n supervivientes en los exploradores al empezar el brote: 15 % de posibilidades por cada uno, hasta el 60 %. Si sale, se cobra un 5 % más por cada uno, hasta el 25 % (EX-01).
-- [ ] La victoria enseña su línea: "Los exploradores encontraron 48 semillas" o "Los exploradores no encontraron nada esta vez". Sin nadie en el oficio, no sale la línea.
-- [ ] Al perder no hacen nada.
-- [ ] El oficio enseña sus números de verdad con la gente que tiene ("45 % de posibilidades de un 15 % más").
+- [x] El oficio se abre con 5 supervivientes en el Refugio, y se avisa.
+- [x] Al ganar, con n supervivientes en los exploradores al empezar el brote: 15 % de posibilidades por cada uno, hasta el 60 %. Si sale, se cobra un 5 % más por cada uno, hasta el 25 % (EX-01).
+- [x] La victoria enseña su línea: "Los exploradores encontraron 48 semillas" o "Los exploradores no encontraron nada esta vez". Sin nadie en el oficio, no sale la línea.
+- [x] Al perder no hacen nada.
+- [x] El oficio enseña sus números de verdad con la gente que tiene ("45 % de posibilidades de un 15 % más").
 
 ### Enviar a otro refugio
 
-- [ ] En el Refugio, cada superviviente (también los que esperan "de camino") se puede enviar a otro refugio (MR-01, MR-03).
-- [ ] Antes pide confirmar, diciendo que no se deshace y qué deja. El jugador elige el regalo (MR-02) y lo recibe al momento.
-- [ ] El que se va deja libre su puesto y su sitio; si alguien esperaba "de camino", entra.
-- [ ] Los oficios abiertos siguen abiertos aunque queden menos supervivientes (MR-04).
-- [ ] El jugador nunca lee "vender" ni "despedir".
+- [x] En el Refugio, cada superviviente (también los que esperan "de camino") se puede enviar a otro refugio (MR-01, MR-03).
+- [x] Antes pide confirmar, diciendo que no se deshace y qué deja. El jugador elige el regalo (MR-02) y lo recibe al momento.
+- [x] El que se va deja libre su puesto y su sitio; si alguien esperaba "de camino", entra.
+- [x] Los oficios abiertos siguen abiertos aunque queden menos supervivientes (MR-04).
+- [x] El jugador nunca lee "vender" ni "despedir".
 
 ### Calidad
 
-- [ ] Reglas en `core`, puras y con test, con el azar por parámetro como en `seedPayout`; números en `balance`, PROVISIONAL.
-- [ ] Sube `PROGRESS_VERSION` o `SAVE_VERSION` si cambian sus formas (reglas 8 y 11).
-- [ ] La simulación da lo mismo que antes.
-- [ ] Sonidos con alternativas (regla 10): encontrar a un superviviente y el hallazgo de los exploradores.
-- [ ] Textos en español e inglés (regla 6).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12: parche, o menor si Carmine lo ve como algo nuevo que hacer) y línea nueva en `CHANGELOG.md`.
+- [x] Reglas en `core`, puras y con test, con el azar por parámetro como en `seedPayout`; números en `balance`, PROVISIONAL.
+- [x] Sube `PROGRESS_VERSION` o `SAVE_VERSION` si cambian sus formas (reglas 8 y 11): `PROGRESS_VERSION` 9 (el Refugio guarda `found`, `fresh` y `unseen`); `SAVE_VERSION` no cambia, porque una partida guardada nunca lleva su cobro.
+- [x] La simulación da lo mismo que antes.
+- [x] Sonidos con alternativas (regla 10): encontrar a un superviviente y el hallazgo de los exploradores.
+- [x] Textos en español e inglés (regla 6).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12: parche, o menor si Carmine lo ve como algo nuevo que hacer) y línea nueva en `CHANGELOG.md`: 0.24.0, menor (Carmine, 16 dic 2026).
 
 ## 6. Casos límite y riesgos
 

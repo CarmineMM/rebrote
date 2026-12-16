@@ -168,6 +168,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `combat.ts`: Combate como simulacion pura por pasos (ADR-0008).
 - `combatEvents.ts`: Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo anime y suene (`cues.ts`).
 - `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
+- `finds.ts`: Lo que se encuentra fuera al ganar un brote (T-076): supervivientes y, con los exploradores del Refugio, mas semillas.
 - `gadgets.ts`: Los artilugios (T-064, ADR-0030): lo que Ada fabrica sin un solo chip y se monta en una casilla, como se siembra una planta.
 - `gears.ts`: Engranajes (T-073, ADR-0031): la moneda permanente de los artilugios de Ada, aparte de las semillas.
 - `lanePath.ts`: Lo sembrado en el camino de un carril (T-024): escudos, ondas, saltos, escupitajos y mordiscos.
@@ -465,9 +466,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/ui/refuge/
 
+- `FindsEarned.tsx`: Lo que se encontro fuera al ganar (T-076, `FindsEarned`), en la victoria, debajo de lo que guardo el semillero: un recuadro de lona con una fila por cosa, con su dibujo.
 - `RefugeNotice.tsx`: El aviso "¡Refugio abierto!" (T-075): al acabar (o saltar) las viñetas de "Ada confia", los supervivientes de Ada entran andando en una tarjeta, suena su llegada y se dice que ya estan en el Refugio del Invernadero.
 - `RefugePanel.tsx`: El Refugio (T-075, `RefugePanel`): lo que sale al ir a el en el Invernadero.
 - `SeedbedEarned.tsx`: Lo que el semillero del Refugio echo a su cesto al acabar la partida (T-075, `SeedbedEarned`), en la victoria y en la derrota.
+- `SendAway.tsx`: Enviar a alguien a otro refugio (T-076, `SendConfirm`): la confirmacion que sale en el Refugio al tocar a quien se va, en el modo enviar.
 - `Survivor.tsx`: Los supervivientes del Refugio en SVG (T-075, SV-01), y el dibujo de cada oficio.
 
 ## src/ui/story/

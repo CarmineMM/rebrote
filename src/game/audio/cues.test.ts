@@ -10,7 +10,7 @@ import { FIRST_OUTBREAK, roundCount } from '../core/outbreaks';
 import { createIceBlock } from '../core/powers';
 import { stepRound, type RoundEvent } from '../core/rounds';
 import { landStatue, wakeStatue } from '../core/statue';
-import { KEY_EVERY, VOICE_EVERY, actionCue, combatCues, gearsCue, keystrokeCue, mineTicks, refugeCue, roundCues, shopCue, voiceCue, workshopCue } from './cues';
+import { KEY_EVERY, VOICE_EVERY, actionCue, combatCues, findsCues, gearsCue, keystrokeCue, mineTicks, refugeCue, roundCues, shopCue, voiceCue, workshopCue } from './cues';
 import { panAt } from './voices';
 
 const ids = (cues: ReadonlyArray<{ id: string }>) => cues.map((cue) => cue.id);
@@ -348,6 +348,24 @@ describe('Refugio (T-075)', () => {
   it('ampliar el sitio y montar un puesto suenan igual: los dos amplian el Refugio', () => {
     expect(refugeCue('room').id).toBe('refugeExpand');
     expect(refugeCue('post').id).toBe('refugeExpand');
+  });
+
+  it('enviar a alguien a otro refugio suena a despedida (T-076)', () => {
+    expect(refugeCue('farewell')).toEqual({ id: 'survivorFarewell', pan: 0 });
+  });
+});
+
+describe('lo encontrado fuera, en la victoria (T-076)', () => {
+  const finds = (found: number, rescued = 0) => ({ found, rescued });
+
+  it('llega alguien: pasos y bienvenida; los exploradores encuentran algo: su hallazgo, despues', () => {
+    expect(ids(findsCues({ survivors: finds(1), scouts: { found: true } }))).toEqual(['survivorFound', 'scoutsFind']);
+    expect(ids(findsCues({ survivors: finds(0, 2), scouts: null }))).toEqual(['survivorFound']);
+  });
+
+  it('lo que no salio no suena: lo cuenta la linea', () => {
+    expect(findsCues({ survivors: finds(0), scouts: { found: false } })).toEqual([]);
+    expect(findsCues({ survivors: null, scouts: null })).toEqual([]);
   });
 });
 

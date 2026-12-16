@@ -354,18 +354,38 @@ export function gearsCue(earned: number): SfxCue | null {
 
 /**
  * Lo que hace el jugador en el Refugio (T-075), o lo que le pasa: llegan supervivientes, mueve a uno de oficio o a
- * descansar, recoge el cesto del semillero, amplia el sitio o monta un puesto.
+ * descansar, recoge el cesto del semillero, amplia el sitio o monta un puesto; y, desde T-076, envia a alguien a otro
+ * refugio.
  */
-export type RefugeAction = 'arrive' | 'move' | 'collect' | 'room' | 'post';
+export type RefugeAction = 'arrive' | 'move' | 'collect' | 'room' | 'post' | 'farewell';
 
 /**
  * Lo que suena en el Refugio (T-075): al llegar gente, pasos y una bienvenida; al moverla, un roce de ropa; al recoger el
- * cesto, las semillas en la bolsa; ampliar el sitio y montar un puesto, martillazos (los dos amplian el Refugio). Lo que no
- * se pudo hacer no suena.
+ * cesto, las semillas en la bolsa; ampliar el sitio y montar un puesto, martillazos (los dos amplian el Refugio); enviar a
+ * alguien a otro refugio, unos pasos que se alejan y una despedida alegre (T-076). Lo que no se pudo hacer no suena.
  */
 export function refugeCue(action: RefugeAction): SfxCue {
-  const id: Record<RefugeAction, SfxId> = { arrive: 'survivorsArrive', move: 'survivorMove', collect: 'basketCollect', room: 'refugeExpand', post: 'refugeExpand' };
+  const id: Record<RefugeAction, SfxId> = {
+    arrive: 'survivorsArrive',
+    move: 'survivorMove',
+    collect: 'basketCollect',
+    room: 'refugeExpand',
+    post: 'refugeExpand',
+    farewell: 'survivorFarewell',
+  };
   return centered(id[action]);
+}
+
+/**
+ * Lo que suena en la victoria con lo encontrado fuera (T-076), en orden: si llega alguien al Refugio (encontrado o de los
+ * que trae el brote), pasos y una bienvenida; si los exploradores encontraron algo, su hallazgo. Lo que no salio no suena:
+ * la linea lo cuenta.
+ */
+export function findsCues(payout: { readonly survivors: { readonly found: number; readonly rescued: number } | null; readonly scouts: { readonly found: boolean } | null }): SfxCue[] {
+  const cues: SfxCue[] = [];
+  if (payout.survivors && payout.survivors.found + payout.survivors.rescued > 0) cues.push(centered('survivorFound'));
+  if (payout.scouts?.found) cues.push(centered('scoutsFind'));
+  return cues;
 }
 
 /** Voz de cada personaje en las viñetas (T-031; la de Ada, T-062). */

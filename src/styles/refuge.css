@@ -1,7 +1,8 @@
 /* El Refugio (T-075): la lona, las camas, los oficios con sus puestos, el cesto, "¡Refugio abierto!" y lo que guardo el
    semillero. La lona verde oliva con remiendos y costuras es la de la maqueta de T-074; va sobre `.plab` (el panel del
    Laboratorio). Lo que guardo el semillero sale en la victoria y la derrota. Los supervivientes son figuritas en SVG
-   (`ui/refuge/Survivor.tsx`). */
+   (`ui/refuge/Survivor.tsx`). Desde T-076, los de camino, quien es nuevo, el modo enviar con su confirmacion y, en la
+   victoria, lo encontrado fuera; en la ruta, cuantos quedan por encontrar. */
 
 /* ---------- La lona ---------- */
 .plab.refuge {
@@ -44,6 +45,65 @@ button.refuge-bed[aria-disabled='true'] { cursor: default; }
 .refuge-home .plab-about { margin: 0; }
 .refuge-home .shop-buy { width: 100%; }
 .refuge-home .shop-cheer { left: 70%; top: 0; }
+
+/* ---------- Los de camino (T-076): junto a las camas, con su hatillo, algo transparentes ---------- */
+.refuge-road {
+  position: relative; display: flex; align-items: flex-end; gap: 0; height: 70px; margin-left: 6px; padding: 0 8px 6px; border: 0; border-radius: 8px;
+  background: repeating-linear-gradient(90deg, rgba(241, 236, 214, 0.45) 0 8px, transparent 8px 14px) bottom 4px left 0 / 100% 2px no-repeat; color: #f1ecd6; font: inherit;
+}
+.refuge-walker { position: relative; display: block; opacity: 0.78; }
+.refuge-walker:nth-child(even) .refuge-person { translate: 0 -3px; }
+.refuge-road-more { align-self: center; margin-left: 2px; font-size: 0.9rem; font-weight: 900; color: rgba(241, 236, 214, 0.85); }
+
+/* ---------- Quien llego de fuera (T-076): un halo dorado y "¡Nuevo!" hasta tocar algo ---------- */
+.refuge-bed, .refuge-post { position: relative; }
+.is-fresh > .refuge-person { filter: drop-shadow(0 0 4px #ffd23f) drop-shadow(0 0 2px #fff1a8); }
+.refuge-walker.is-fresh { opacity: 1; }
+.refuge-fresh {
+  position: absolute; top: -6px; left: 50%; translate: -50% 0; z-index: 2; padding: 0 5px; border-radius: 999px; rotate: -6deg; white-space: nowrap;
+  font-size: 0.62rem; font-weight: 900; color: #3a2400; background: linear-gradient(180deg, #fff1a8, #ffd23f); border: 1.5px solid #8a5a10;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35); pointer-events: none; animation: site-fresh 1.6s ease-in-out infinite;
+}
+.refuge-fresh.is-trade { position: static; translate: none; margin-left: auto; rotate: 6deg; }
+.refuge-trade.is-new { box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(255, 210, 63, 0.85); }
+
+/* ---------- Ampliar el sitio y enviar a otro refugio (T-076) ---------- */
+.refuge-home-actions { display: grid; gap: 6px; }
+.refuge-send {
+  display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 12px; font-size: 0.86rem;
+  color: #3a3418; background: linear-gradient(180deg, #efe6cb, #d9cda8); border-color: #6b5a30; box-shadow: 0 3px 0 #5a4a24;
+}
+.refuge-send.is-on { color: #fff4e0; background: linear-gradient(180deg, #8a7a4a, #66582e); border-color: #2a2410; box-shadow: 0 3px 0 #2a2410; }
+.refuge-send.is-off { opacity: 0.55; cursor: default; }
+.refuge-bindle { flex: none; width: 18px; height: 18px; }
+.refuge-send-short { display: none; }
+.refuge-send-pick { font-size: 0.95rem; line-height: 1.3; color: #fff1a8; }
+
+/* El modo enviar: quien se puede enviar late con un borde dorado discontinuo; lo demas queda quieto. */
+.refuge.is-sending .refuge-bed.is-resting, .refuge.is-sending .refuge-post.is-taken, .refuge.is-sending button.refuge-road {
+  outline: 2px dashed #ffd23f; outline-offset: 1px; cursor: pointer; animation: refuge-pick 1.1s ease-in-out infinite;
+}
+.refuge.is-sending .refuge-post:not(.is-taken), .refuge.is-sending .refuge-trade .shop-buy, .refuge.is-sending .refuge-collect { opacity: 0.45; pointer-events: none; }
+.refuge.is-sending button.refuge-road:hover, .refuge.is-sending button.refuge-road:focus-visible { background-color: rgba(255, 210, 63, 0.25); outline-style: solid; }
+@keyframes refuge-pick { 50% { outline-color: rgba(255, 210, 63, 0.35); } }
+
+/* La confirmacion: una tarjeta de lona clara sobre la lona oscurecida, con quien se va y su hatillo. */
+.refuge-send-veil { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 12px; background: rgba(20, 26, 10, 0.62); animation: fade-in 0.18s ease-out both; }
+.refuge-send-card {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; width: min(520px, 100%); padding: 14px 18px;
+  border-radius: 10px; color: #3a3418; background: linear-gradient(180deg, #f3ebd2, #ddd1ac); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+  outline: 2px dashed rgba(90, 80, 40, 0.5); outline-offset: -7px; animation: pop-in 0.3s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.refuge-send-walker .refuge-person { width: 58px; height: 78px; animation: refuge-hop 0.5s ease-in-out infinite alternate; }
+.refuge-send-title { margin: 0 0 4px; font-size: 1.15rem; font-weight: 900; }
+.refuge-send-text, .refuge-send-note { margin: 0; font-size: 0.88rem; font-weight: 700; line-height: 1.35; }
+.refuge-send-note { margin-top: 4px; color: #8a3a1c; }
+.refuge-send-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+.refuge-send-actions .btn { width: auto; margin: 0; }
+.refuge-send-gift { display: flex; align-items: center; gap: 6px; min-width: 96px; justify-content: center; font-size: 1rem; }
+.refuge-send-gift .seed-icon, .refuge-send-gift .gear-icon { width: 20px; height: 20px; }
+.refuge-send-gift.is-off { filter: grayscale(0.8); opacity: 0.6; cursor: default; }
+.refuge-send-no { font-size: 0.95rem; }
 
 /* ---------- Los oficios, cada uno en su remiendo de lona clara ---------- */
 .refuge-trades { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -113,11 +173,32 @@ button.refuge-bed[aria-disabled='true'] { cursor: default; }
 .seedbed-earned.is-full { border-color: rgba(224, 96, 63, 0.6); }
 .seedbed-earned-full { font-size: 0.82rem; opacity: 0.9; }
 
+/* ---------- En la victoria: lo que se encontro fuera (T-076), un recuadro de lona con una fila por cosa ---------- */
+.finds-earned {
+  display: grid; gap: 1px; margin: -8px 0 16px; padding: 4px 14px; list-style: none; border-radius: 14px;
+  background: rgba(30, 40, 16, 0.5); border: 2px solid rgba(255, 210, 63, 0.55); animation: pop-in 0.4s 0.65s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.finds-earned-line { display: flex; align-items: center; gap: 8px; text-align: left; font-size: 0.86rem; line-height: 1.25; color: #e6f2d2; animation: fade-in 0.3s both; }
+.finds-earned-line strong { font-weight: 900; }
+.finds-earned-line.is-good strong { color: #fff1a8; }
+.finds-earned-line.is-quiet { opacity: 0.85; }
+.finds-earned-icon { flex: none; display: grid; place-items: center; width: 26px; height: 26px; }
+.finds-earned-icon .refuge-person { width: 18px; height: 24px; }
+.finds-earned-icon .refuge-icon { width: 24px; height: 24px; }
+.finds-earned-icon .refuge-bindle { width: 20px; height: 20px; }
+.finds-earned-note { font-size: 0.78rem; opacity: 0.88; }
+
+/* ---------- En la ruta: cuantos supervivientes quedan por encontrar en un brote de fuera (T-076) ---------- */
+.route-detail-text p.route-detail-finds { color: #c8f59a; }
+.route-detail-text p.route-detail-finds.is-done { color: rgba(233, 255, 214, 0.6); }
+
 @media (prefers-reduced-motion: reduce) {
   .refuge-person:not(.is-empty), .refuge-notice-walker, .refuge-notice-walker .refuge-person, .refuge-basket-full { animation: none; }
+  .refuge-fresh, .refuge-send-walker .refuge-person, .refuge.is-sending .refuge-bed.is-resting, .refuge.is-sending .refuge-post.is-taken, .refuge.is-sending button.refuge-road { animation: none; }
 }
 
 @media (max-height: 760px) {
+  .refuge-road { height: 54px; }
   .refuge-bed { width: 44px; height: 54px; }
   .refuge-person { width: 32px; height: 43px; }
   .refuge-posts .refuge-person { width: 24px; height: 32px; }
@@ -134,6 +215,31 @@ button.refuge-bed[aria-disabled='true'] { cursor: default; }
   .refuge-count { font-size: 0.86rem; }
   .refuge-home .refuge-room-by { display: none; }
   .refuge-home .shop-buy { padding: 4px 10px; font-size: 0.86rem; }
+  /* Ampliar y enviar, lado a lado; enviar, con su palabra corta. */
+  .refuge-home { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); }
+  .refuge-home-actions { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+  .refuge-home .shop-buy { white-space: nowrap; }
+  .refuge-fresh.is-trade { position: absolute; top: -7px; right: 6px; margin: 0; }
+  .refuge-send { padding: 4px 8px; font-size: 0.8rem; gap: 4px; }
+  .refuge-send-long { display: none; }
+  .refuge-send-short { display: inline; }
+  .refuge-bindle { width: 14px; height: 14px; }
+  .refuge-send-pick { font-size: 0.78rem; line-height: 1.2; }
+  .refuge-road { height: 36px; margin-left: 2px; padding: 0 4px 4px; }
+  .refuge-road-more { font-size: 0.74rem; }
+  .refuge-fresh { top: -8px; font-size: 0.5rem; padding: 0 3px; }
+  .refuge-send-card { gap: 4px 10px; padding: 10px 14px; }
+  .refuge-send-walker .refuge-person { width: 36px; height: 48px; }
+  .refuge-send-title { font-size: 0.98rem; margin-bottom: 2px; }
+  .refuge-send-text, .refuge-send-note { font-size: 0.76rem; line-height: 1.25; }
+  .refuge-send-actions { gap: 6px; margin-top: 2px; }
+  .refuge-send-gift, .refuge-send-no { padding: 4px 10px; font-size: 0.84rem; min-width: 0; }
+  .refuge-send-gift .seed-icon, .refuge-send-gift .gear-icon { width: 16px; height: 16px; }
+  .finds-earned { margin: -4px 0 10px; padding: 2px 10px; }
+  .finds-earned-line { font-size: 0.76rem; gap: 6px; }
+  .finds-earned-icon { width: 20px; height: 20px; }
+  .finds-earned-icon .refuge-person { width: 14px; height: 19px; }
+  .finds-earned-icon .refuge-icon, .finds-earned-icon .refuge-bindle { width: 18px; height: 18px; }
   /* Los cuatro oficios en una fila, el abierto mas ancho: lo que cuentan los dibujos (los puestos, el cesto) no se repite. */
   .refuge-trades { grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); gap: 6px; }
   .refuge-trade { gap: 3px; padding: 6px 8px 8px; outline-offset: -4px; }
@@ -168,6 +274,21 @@ button.refuge-bed[aria-disabled='true'] { cursor: default; }
   .refuge-locked-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .refuge-locked-short { display: inline-flex; }
   .refuge-collect, .refuge-trade .shop-buy { padding: 4px 6px; font-size: 0.74rem; }
+  /* Ampliar con su precio y enviar, solo con el hatillo (su nombre lo dice al lector de pantalla y el puntero). */
+  .refuge-home { grid-template-columns: minmax(0, 1fr) minmax(0, 222px); }
+  .refuge-send .refuge-send-short { display: none; }
+  .refuge-send { padding: 4px 7px; }
+  .refuge-bindle { width: 18px; height: 18px; }
+  /* Con dos oficios abiertos (T-076), lado a lado y cada uno en una columna; los cerrados, a la derecha en fichas cortas,
+     solo con su dibujo, el candado y cuantos hacen falta. */
+  .refuge-trades[data-open='2'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.5fr); }
+  .refuge-trades[data-open='2'] .refuge-trade:not(.is-closed) { grid-column: auto; grid-row: span 2; display: flex; flex-direction: column; gap: 3px; }
+  .refuge-trades[data-open='2'] .refuge-trade:not(.is-closed) .refuge-posts { position: absolute; top: 4px; right: 6px; }
+  .refuge-trades[data-open='2'] .refuge-trade:not(.is-closed) .shop-buy { margin-top: auto; }
+  .refuge-trades[data-open='2'] .refuge-trade.is-closed { grid-column: 3; justify-content: center; padding: 4px; }
+  .refuge-trades[data-open='2'] .refuge-trade.is-closed .plab-name { display: none; }
+  .refuge-trades[data-open='2'] .refuge-trade.is-closed .refuge-trade-head { flex: none; }
+  .refuge-trades[data-open='2'] .refuge-fresh.is-trade { right: auto; left: 50%; translate: -50% 0; }
 }
 
 @media (max-height: 420px) {
@@ -177,4 +298,11 @@ button.refuge-bed[aria-disabled='true'] { cursor: default; }
   .seedbed-earned { margin: -4px 0 4px; padding: 0 10px; font-size: 0.72rem; }
   .seedbed-earned .refuge-icon { width: 16px; height: 16px; }
   .seedbed-earned-full { display: none; }
+  .finds-earned { margin: -4px 0 4px; padding: 0 10px; }
+  .finds-earned-line { font-size: 0.7rem; }
+  .finds-earned-note { display: none; }
+  .finds-earned-icon { width: 16px; height: 16px; }
+  .finds-earned-icon .refuge-person { width: 12px; height: 16px; }
+  .finds-earned-icon .refuge-icon, .finds-earned-icon .refuge-bindle { width: 16px; height: 16px; }
+  .refuge-send-text { font-size: 0.7rem; }
 }

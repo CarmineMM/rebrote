@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { BOARD, LIVES, OUTBREAKS, SEEDS } from '../config/balance';
+import { BOARD, LIVES, OUTBREAKS, REFUGE, SEEDS } from '../config/balance';
 import { createMatch, type MatchState } from './match';
 import { FIRST_OUTBREAK, roundCount, type OutbreakId } from './outbreaks';
-import { NO_JOBS, type Jobs } from './refuge';
+import { NO_JOBS, openRefuge, type Jobs, type Refuge } from './refuge';
 import { roundScript, stepRound } from './rounds';
 import {
   addSeeds,
@@ -34,7 +34,8 @@ function cleared(state: MatchState): MatchState {
 
 /**
  * Juega un brote entero (el 1 si no se dice), ronda a ronda, con el azar `random` y las vidas `lives`; perdiendo en
- * `loseAt` (desde 0) si se dice.
+ * `loseAt` (desde 0) si se dice. Con reparto (`jobs`) o con sitio en el cesto (`basketRoom`), el Refugio de Ada esta
+ * abierto, con el cesto lleno hasta dejar ese sitio; `refuge` pone otro (o ninguno, con null).
  */
 function play(
   random: () => number,
@@ -45,14 +46,18 @@ function play(
     outbreak = FIRST_OUTBREAK,
     jobs = NO_JOBS,
     basketRoom,
-  }: { replay?: boolean; lives?: number; loseAt?: number; outbreak?: OutbreakId; jobs?: Jobs; basketRoom?: number } = {},
+    refuge,
+  }: { replay?: boolean; lives?: number; loseAt?: number; outbreak?: OutbreakId; jobs?: Jobs; basketRoom?: number; refuge?: Refuge | null } = {},
 ): MatchState {
+  const open = jobs !== NO_JOBS || basketRoom !== undefined;
+  const home = refuge !== undefined ? refuge : open ? { ...openRefuge(), basket: REFUGE.seedbed.basket - (basketRoom ?? REFUGE.seedbed.basket) } : null;
+  const context = { refuge: home };
   let state: MatchState = { ...createMatch(undefined, 0, outbreak, replay, undefined, 1, [], {}, jobs), lives };
   while (state.round.phase !== 'won') {
-    if (state.round.index === loseAt) return settleSeeds({ ...state, lives: 0 }, random, 0, false, basketRoom);
+    if (state.round.index === loseAt) return settleSeeds({ ...state, lives: 0 }, random, context);
     state = stepRound(cleared(state), 16, HOLE_X, random).state;
   }
-  return settleSeeds(state, random, 0, false, basketRoom);
+  return settleSeeds(state, random, context);
 }
 
 describe('semillas: cada recompensa, al azar entre un porcentaje y otro de su tope (T-020, C-02 y C-03)', () => {
@@ -148,6 +153,9 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       // Sin nadie en el semillero, el cesto no suma (T-075).
       seedbed: 0,
       seedbedFull: false,
+      // Sin Refugio, no llega nadie ni hay exploradores (T-076).
+      survivors: null,
+      scouts: null,
     });
   });
 
@@ -177,6 +185,8 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       gears: 0,
       seedbed: 0,
       seedbedFull: false,
+      survivors: null,
+      scouts: null,
     });
   });
 
@@ -196,7 +206,7 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       const random = () => (i * 0.37) % 1;
       for (const options of [{}, { replay: true }, { lives: 1 }, { loseAt: 4 }, { replay: true, loseAt: 8 }]) {
         const payout = play(random, options).seeds.payout;
-        expect(payout && Object.values(payout).every((value) => typeof value === 'boolean' || Number.isInteger(value))).toBe(true);
+        expect(payout && Object.values(payout).every((value) => value === null || typeof value === 'boolean' || Number.isInteger(value))).toBe(true);
       }
     }
   });
@@ -380,26 +390,26 @@ describe.each<OutbreakId>(['michelangelo', 'melissa'])('semillas: el regalo de c
   });
 
   it('perder la pelea final regala el que toca, entero y sin azar, aparte del 25 % de las rondas', () => {
-    const first = settleSeeds(lost(lastRound, bossGroup + 1), LOW, 0).seeds.payout;
+    const first = settleSeeds(lost(lastRound, bossGroup + 1), LOW, { giftsGiven: 0 }).seeds.payout;
     expect(first).toMatchObject({ won: false, giftSeeds: 500, total: kept + 500 });
-    expect(settleSeeds(lost(lastRound, bossGroup + 1), HIGH, 1).seeds.payout).toMatchObject({ giftSeeds: 800, total: kept + 800 });
-    expect(settleSeeds(lost(lastRound, bossGroup + 1), HIGH, 2).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
+    expect(settleSeeds(lost(lastRound, bossGroup + 1), HIGH, { giftsGiven: 1 }).seeds.payout).toMatchObject({ giftSeeds: 800, total: kept + 800 });
+    expect(settleSeeds(lost(lastRound, bossGroup + 1), HIGH, { giftsGiven: 2 }).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
   });
 
   it('perder antes de que despierte no regala nada', () => {
-    expect(settleSeeds(lost(lastRound, bossGroup), HIGH, 0).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
-    expect(settleSeeds(lost(2, 99), HIGH, 0).seeds.payout?.giftSeeds).toBe(0);
+    expect(settleSeeds(lost(lastRound, bossGroup), HIGH, { giftsGiven: 0 }).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
+    expect(settleSeeds(lost(2, 99), HIGH, { giftsGiven: 0 }).seeds.payout?.giftSeeds).toBe(0);
   });
 
   it('en un brote ya vencido solo vale el primero (CM-02, cambiada en T-072)', () => {
-    expect(settleSeeds(lost(lastRound, bossGroup + 1, true), HIGH, 0).seeds.payout?.giftSeeds).toBe(500);
-    expect(settleSeeds(lost(lastRound, bossGroup + 1, true), HIGH, 1).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
+    expect(settleSeeds(lost(lastRound, bossGroup + 1, true), HIGH, { giftsGiven: 0 }).seeds.payout?.giftSeeds).toBe(500);
+    expect(settleSeeds(lost(lastRound, bossGroup + 1, true), HIGH, { giftsGiven: 1 }).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
   });
 
   it('ganar no regala nada, y una partida ya cobrada no regala otra vez', () => {
     expect(play(HIGH, { outbreak: OUTBREAK }).seeds.payout?.giftSeeds).toBe(0);
-    const paid = settleSeeds(lost(lastRound, bossGroup + 1), HIGH, 0);
-    expect(settleSeeds(paid, HIGH, 1)).toBe(paid);
+    const paid = settleSeeds(lost(lastRound, bossGroup + 1), HIGH, { giftsGiven: 0 });
+    expect(settleSeeds(paid, HIGH, { giftsGiven: 1 })).toBe(paid);
   });
 });
 
@@ -420,27 +430,27 @@ describe('semillas: el regalo de consuelo de los demas jefes (T-068)', () => {
     expect(withGift).toEqual(['elkCloner', 'brain', 'morris']);
     for (const outbreak of withGift) {
       expect(inFinalFight(lostToBoss(outbreak))).toBe(true);
-      expect(settleSeeds(lostToBoss(outbreak), HIGH, 0).seeds.payout).toMatchObject({ giftSeeds: 300, total: kept + 300 });
-      expect(settleSeeds(lostToBoss(outbreak), HIGH, 1).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
+      expect(settleSeeds(lostToBoss(outbreak), HIGH, { giftsGiven: 0 }).seeds.payout).toMatchObject({ giftSeeds: 300, total: kept + 300 });
+      expect(settleSeeds(lostToBoss(outbreak), HIGH, { giftsGiven: 1 }).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
     }
   });
 
   it('solo si aun no se le vencio', () => {
-    for (const outbreak of withGift) expect(settleSeeds(lostToBoss(outbreak, true), HIGH, 0).seeds.payout?.giftSeeds).toBe(0);
+    for (const outbreak of withGift) expect(settleSeeds(lostToBoss(outbreak, true), HIGH, { giftsGiven: 0 }).seeds.payout?.giftSeeds).toBe(0);
   });
 
   it('perder antes de que salga el jefe no regala nada', () => {
-    for (const outbreak of withGift) expect(settleSeeds({ ...lostToBoss(outbreak), round: { ...lostToBoss(outbreak).round, released: 0 } }, HIGH, 0).seeds.payout?.giftSeeds).toBe(0);
+    for (const outbreak of withGift) expect(settleSeeds({ ...lostToBoss(outbreak), round: { ...lostToBoss(outbreak).round, released: 0 } }, HIGH, { giftsGiven: 0 }).seeds.payout?.giftSeeds).toBe(0);
   });
 
   it('Creeper no regala: aun no hay Invernadero', () => {
     expect(OUTBREAKS[0].defeatGifts).toEqual([]);
-    expect(settleSeeds(lostToBoss(FIRST_OUTBREAK), HIGH, 0).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
+    expect(settleSeeds(lostToBoss(FIRST_OUTBREAK), HIGH, { giftsGiven: 0 }).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
   });
 
   it('Michelangelo y Melissa (T-072) siguen con su regla: sin los 300 de los demas', () => {
-    expect(settleSeeds(lostToBoss('michelangelo'), HIGH, 0).seeds.payout?.giftSeeds).toBe(500);
-    expect(settleSeeds(lostToBoss('melissa'), HIGH, 0).seeds.payout?.giftSeeds).toBe(500);
+    expect(settleSeeds(lostToBoss('michelangelo'), HIGH, { giftsGiven: 0 }).seeds.payout?.giftSeeds).toBe(500);
+    expect(settleSeeds(lostToBoss('melissa'), HIGH, { giftsGiven: 0 }).seeds.payout?.giftSeeds).toBe(500);
   });
 });
 
@@ -474,6 +484,55 @@ describe('semillas: lo que el semillero echa al cesto (T-075, RF-11, SV-04)', ()
 
   it('una partida ya cobrada no vuelve a echar nada: lo apuntado se queda como estaba', () => {
     const settled = play(HIGH, { jobs: { seedbed: 2 } });
-    expect(settleSeeds(settled, HIGH, 0, false, 200)).toBe(settled);
+    expect(settleSeeds(settled, HIGH, { refuge: openRefuge() })).toBe(settled);
+  });
+});
+
+describe('semillas: lo que se encuentra fuera al ganar (T-076)', () => {
+  /** Las victorias en el brote 5 (Michelangelo, del exterior), con el Refugio de Ada y el semillero entero en los exploradores. */
+  const outside = 'michelangelo' as const;
+
+  it('fuera, con el Refugio abierto, la victoria dice si se encontro a alguien; dentro, nada', () => {
+    expect(play(LOW, { outbreak: outside, refuge: openRefuge() }).seeds.payout?.survivors).toMatchObject({ rolled: true, found: 1, waiting: 1 });
+    expect(play(HIGH, { outbreak: outside, refuge: openRefuge() }).seeds.payout?.survivors).toMatchObject({ rolled: true, found: 0 });
+    expect(play(LOW, { refuge: openRefuge() }).seeds.payout?.survivors).toBeNull();
+  });
+
+  it('con el tope del brote alcanzado, ya no se encuentra a nadie y lo dice', () => {
+    const refuge = { ...openRefuge(), found: { [outside]: REFUGE.finds.perOutbreak } };
+    expect(play(LOW, { outbreak: outside, refuge }).seeds.payout?.survivors).toMatchObject({ rolled: false, found: 0, left: 0 });
+  });
+
+  it('al perder no se encuentra a nadie ni hacen nada los exploradores', () => {
+    const lost = play(LOW, { outbreak: outside, refuge: openRefuge(), jobs: { seedbed: 2, scouts: 2 }, loseAt: 3 }).seeds.payout;
+    expect(lost).toMatchObject({ won: false, survivors: null, scouts: null });
+  });
+
+  it('los exploradores suman su % a todo lo cobrado, corazones incluidos (EX-01), y va en lo cobrado', () => {
+    const without = play(LOW, { outbreak: outside, refuge: null }).seeds.payout;
+    const payout = play(LOW, { outbreak: outside, refuge: null, jobs: { scouts: 2 } }).seeds.payout;
+    const earned = (without?.total ?? 0);
+    expect(payout?.scouts).toEqual({ scouts: 2, chance: 30, percent: 10, found: true, seeds: Math.floor((earned * 10) / 100) });
+    expect(payout?.total).toBe(earned + (payout?.scouts?.seeds ?? 0));
+  });
+
+  it('si no encuentran nada, la linea lo dice y no suma; sin nadie en el oficio, no hay linea', () => {
+    const payout = play(HIGH, { outbreak: outside, jobs: { seedbed: 2, scouts: 1 } }).seeds.payout;
+    expect(payout?.scouts).toMatchObject({ found: false, seeds: 0 });
+    expect(play(HIGH, { outbreak: outside, jobs: { seedbed: 2 } }).seeds.payout?.scouts).toBeNull();
+  });
+
+  it('sin Refugio ni exploradores, el azar se tira igual que antes: lo cobrado no cambia', () => {
+    for (const random of [LOW, HIGH, () => 0.37]) {
+      const before = play(random, { outbreak: outside }).seeds.payout;
+      const inside = play(random, { refuge: openRefuge() }).seeds.payout;
+      expect(before?.survivors).toBeNull();
+      expect(inside).toEqual(play(random, {}).seeds.payout);
+    }
+  });
+
+  it('una partida ya cobrada no vuelve a tirar el azar de la gente ni de los exploradores', () => {
+    const paid = play(LOW, { outbreak: outside, refuge: openRefuge(), jobs: { seedbed: 2, scouts: 1 } });
+    expect(settleSeeds(paid, HIGH, { refuge: openRefuge() })).toBe(paid);
   });
 });

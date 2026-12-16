@@ -2,10 +2,11 @@
  * Los supervivientes del Refugio en SVG (T-075, SV-01), y el dibujo de cada oficio. Son figuritas redondas, todas
  * parecidas y sin cara propia (dos puntos de ojos), cada una con su ropa y, si trabaja, con algo de su oficio en la mano: un
  * cesto con un brote (semillero), un catalejo (exploradores), una llave inglesa (banco del taller) o una bolsa (recaderos).
- * Quien descansa cierra los ojos. No son entidades del juego (regla 3): son iconos de un menu, como los de los inventos.
+ * Quien descansa cierra los ojos. Quien esta de camino (T-076) lleva su hatillo al hombro, como quien se va a otro refugio.
+ * No son entidades del juego (regla 3): son iconos de un menu, como los de los inventos.
  */
 import type { CSSProperties, ReactNode } from 'react';
-import type { Place, TradeId } from '../../game/core/refuge';
+import type { Spot, TradeId } from '../../game/core/refuge';
 
 /** Ropa, piel y gorro de cada figurita: ninguna igual a la de al lado. */
 const LOOKS = [
@@ -49,8 +50,20 @@ const TOOLS: Record<TradeId, ReactNode> = {
   ),
 };
 
-/** Una figurita (caja de 24 x 32) con la ropa `look` y, segun donde este, lo de su oficio o los ojos cerrados. */
-export function SurvivorBody({ look = 0, place }: { look?: number; place?: Place }) {
+/** El hatillo de quien va de camino (T-076): un palo al hombro con un fardo de tela a la espalda. */
+const BINDLE: ReactNode = (
+  <>
+    <path d="M16.5 22 L2.5 12.5" stroke="#6b4320" strokeWidth="1.3" strokeLinecap="round" />
+    <path d="M1 9.6 C-0.6 12 0.8 15.6 3.8 15.2 C6.4 14.8 6.6 11.2 4.6 9.6 C3.4 8.7 2 8.6 1 9.6 Z" fill="#d9a441" stroke={INK} strokeWidth="1" />
+    <path d="M2.4 10.4 L4.4 13.2" stroke="#a8321c" strokeWidth="0.8" strokeLinecap="round" />
+  </>
+);
+
+/**
+ * Una figurita (caja de 24 x 32) con la ropa `look` y, segun donde este, lo de su oficio, los ojos cerrados o, de camino,
+ * su hatillo.
+ */
+export function SurvivorBody({ look = 0, place }: { look?: number; place?: Spot }) {
   const { coat, skin, hat } = LOOKS[((look % LOOKS.length) + LOOKS.length) % LOOKS.length];
   const asleep = place === 'rest';
   return (
@@ -68,7 +81,8 @@ export function SurvivorBody({ look = 0, place }: { look?: number; place?: Place
         </>
       )}
       {hat && <path d="M5.6 9.6 C6 4 18 4 18.4 9.6 Z" fill={hat} stroke={INK} strokeWidth="1.1" />}
-      {place && place !== 'rest' && TOOLS[place]}
+      {place === 'waiting' && BINDLE}
+      {place && place !== 'rest' && place !== 'waiting' && TOOLS[place]}
     </>
   );
 }
@@ -77,7 +91,7 @@ export function SurvivorBody({ look = 0, place }: { look?: number; place?: Place
  * Un superviviente suelto, en su icono, que respira (cada uno a su ritmo, `index`). Vacio: el hueco de un puesto o de una
  * cama, en sombra.
  */
-export function Survivor({ look, place, empty = false, index = 0 }: { look?: number; place?: Place; empty?: boolean; index?: number }) {
+export function Survivor({ look, place, empty = false, index = 0 }: { look?: number; place?: Spot; empty?: boolean; index?: number }) {
   if (empty) {
     return (
       <svg className="refuge-person is-empty" viewBox="0 0 24 32" aria-hidden="true" focusable="false">
@@ -127,6 +141,18 @@ const TRADE_ART: Record<TradeId, ReactNode> = {
     </>
   ),
 };
+
+/** El icono de enviar a alguien a otro refugio (T-076): el hatillo, solo: el palo y el fardo atado con sus dos orejas. */
+export function BindleIcon() {
+  return (
+    <svg className="refuge-bindle" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M2.5 22 L15 8" stroke="#6b4320" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M11.5 10.5 C8.5 13 9 20.5 15.5 20.5 C22 20.5 23 13.5 19.5 10.5 Z" fill="#d9a441" stroke={INK} strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M13 10.5 L11.2 6.4 L15.4 8.6 L19.6 6.2 L18.2 10.5 Z" fill="#c8553d" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
+      <path d="M12.6 15 L14 16.4 M17.4 13.8 L18.4 15.4 M15.4 18 L16.8 18.2" stroke="#a8321c" strokeWidth="1.1" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export function TradeIcon({ id }: { id: TradeId }) {
   return (

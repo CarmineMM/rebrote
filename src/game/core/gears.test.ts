@@ -71,7 +71,7 @@ describe('engranajes: cuando se cobran (EN-06)', () => {
     for (const { id } of OUTBREAKS) {
       for (const replay of [false, true]) {
         expect(gearPayout(id, false, replay, true)).toBe(0);
-        expect(settleSeeds(lost(id, replay), HIGH, 0, true).seeds.payout?.gears).toBe(0);
+        expect(settleSeeds(lost(id, replay), HIGH, { workshopOpen: true }).seeds.payout?.gears).toBe(0);
       }
     }
   });
@@ -81,17 +81,17 @@ describe('engranajes: van en el cobro de la partida (T-073)', () => {
   it('sin azar: con cualquier tirada se cobra lo mismo', () => {
     for (const { id } of OUTBREAKS) {
       for (const replay of [false, true]) {
-        const low = settleSeeds(won(id, replay), LOW, 0, true).seeds.payout?.gears;
-        expect(settleSeeds(won(id, replay), HIGH, 0, true).seeds.payout?.gears).toBe(low);
+        const low = settleSeeds(won(id, replay), LOW, { workshopOpen: true }).seeds.payout?.gears;
+        expect(settleSeeds(won(id, replay), HIGH, { workshopOpen: true }).seeds.payout?.gears).toBe(low);
         expect(low).toBe(gearsFor(id, replay));
       }
     }
   });
 
   it('una partida ya cobrada no paga otra vez, aunque el Taller se haya abierto despues', () => {
-    const paid = settleSeeds(won('creeper'), HIGH, 0, false);
+    const paid = settleSeeds(won('creeper'), HIGH);
     expect(paid.seeds.payout?.gears).toBe(0);
-    expect(settleSeeds(paid, HIGH, 0, true)).toBe(paid);
+    expect(settleSeeds(paid, HIGH, { workshopOpen: true })).toBe(paid);
   });
 });
 
