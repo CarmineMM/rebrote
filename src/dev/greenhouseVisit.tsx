@@ -66,12 +66,12 @@ function HostFigure({ host, name }: { host: HostLine; name: string }) {
   const talking = !speech.done;
   return (
     <div className={`ghv-host is-${who}`} style={toneStyle(CAST[who])}>
-      <p key={count} className={`patty-bubble ghv-bubble${count > 0 ? ' is-again' : ''}`} aria-live="polite">
-        <span className="patty-bubble-name">{name}</span>
+      <p key={count} className={`host-bubble ghv-bubble${count > 0 ? ' is-again' : ''}`} aria-live="polite">
+        <span className="host-bubble-name">{name}</span>
         <SpokenText text={text} typed={speech.typed} />
       </p>
-      <button type="button" className="patty-figure ghv-figure" aria-label={`Hablar con ${name}`} title={`Hablar con ${name}`} onClick={say} data-silent>
-        <span className={`patty-body${talking ? ' is-talking' : ''}`}>
+      <button type="button" className="host-figure ghv-figure" aria-label={`Hablar con ${name}`} title={`Hablar con ${name}`} onClick={say} data-silent>
+        <span className={`host-body${talking ? ' is-talking' : ''}`}>
           <PortraitFrames design={CAST[who]} expression={talking ? 'happy' : 'normal'} open={speech.open} blink={speech.blink} />
         </span>
       </button>

@@ -1,6 +1,6 @@
 # [Invernadero] El Invernadero nuevo: sitio para el Taller y el Refugio
 
-- **Estado:** En curso (IV-03: el plano, con cambios en la maqueta)
+- **Estado:** Completada (16 dic 2026, 0.22.1)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-073 (el Taller de Ada ya existe como pestaña)
@@ -63,22 +63,29 @@ Fase 1 hecha el 16 dic 2026, a la espera de IV-03. Cómo quedaron las maquetas:
 
 ### Fase 2: la elegida
 
-- [ ] El Invernadero del juego es la maqueta elegida, con todo lo que tenía: reanudar, siguiente brote, ruta, historia, Laboratorio, vivero, inventos que se llevan y volver a la portada.
-- [ ] Tocar un sitio es ir allí (IV-03): la cámara de la escena se acerca a él, su panel aparece encima y "← Invernadero" (o Esc) vuelve alejándose. Con movimiento reducido, sin el viaje.
-- [ ] Donde quepa, quien lleva el sitio sale abajo a la derecha y dice una frase de ayuda, letra a letra y con su voz: Patty en el Laboratorio, Ada en el Taller y Boxer en el Refugio. Tocarlo dice otra. En el móvil, su retrato pequeño y la frase van en la barra de arriba.
-- [ ] Al vencer a Melissa por primera vez y entrar al Invernadero, un aviso dice que ha crecido y señala los sitios nuevos. Sale una sola vez por jugador.
-- [ ] El Refugio sale como sitio "por llegar" hasta que T-075 lo abra.
-- [ ] Se puede usar entero con teclado, y el foco va donde iba.
-- [ ] Nada tapa nada a 568 × 320, y los botones se pueden tocar con el dedo.
+- [x] El Invernadero del juego es la maqueta elegida, con todo lo que tenía: reanudar, siguiente brote, ruta, historia, Laboratorio, vivero, inventos que se llevan y volver a la portada.
+- [x] Tocar un sitio es ir allí (IV-03): la cámara de la escena se acerca a él, su panel aparece encima y "← Invernadero" (o Esc) vuelve alejándose. Con movimiento reducido, sin el viaje.
+- [x] Donde quepa, quien lleva el sitio sale abajo a la derecha y dice una frase de ayuda, letra a letra y con su voz: Patty en el Laboratorio, Ada en el Taller y Boxer en el Refugio. Tocarlo dice otra. En el móvil, su retrato pequeño y la frase van en la barra de arriba.
+- [x] Al vencer a Melissa por primera vez y entrar al Invernadero, un aviso dice que ha crecido y señala los sitios nuevos. Sale una sola vez por jugador.
+- [x] El Refugio sale como sitio "por llegar" hasta que T-075 lo abra.
+- [x] Se puede usar entero con teclado, y el foco va donde iba.
+- [x] Nada tapa nada a 568 × 320, y los botones se pueden tocar con el dedo.
 
 ### Calidad
 
-- [ ] React pinta los menús y la escena, el fondo (regla 3). Si el fondo cambia, respeta los niveles gráficos (ADR-0006).
-- [ ] Textos en español e inglés (regla 6). El jugador nunca lee "tienda", "comprar" ni "poder".
-- [ ] Sonido al abrir cada sitio, con sus alternativas (regla 10), o los de hoy si encajan.
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida al cerrar la fase 2 (regla 12: cambio de diseño, parche) y línea nueva en `CHANGELOG.md`.
+- [x] React pinta los menús y la escena, el fondo (regla 3). Si el fondo cambia, respeta los niveles gráficos (ADR-0006).
+- [x] Textos en español e inglés (regla 6). El jugador nunca lee "tienda", "comprar" ni "poder".
+- [x] Sonido al abrir cada sitio, con sus alternativas (regla 10), o los de hoy si encajan.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida al cerrar la fase 2 (regla 12: cambio de diseño, parche) y línea nueva en `CHANGELOG.md`.
+
+Fase 2 hecha el 16 dic 2026. Cómo quedó:
+- El plano lo pinta la escena (`src/game/view/greenhousePlan.ts`, con medidas y pintores en `greenhouseArt.ts`) y React pone encima los sitios, el menú, el aviso y la visita (`src/ui/greenhouse/`). `LabDesk`, las pestañas y `GreenhousePatty` ya no existen; las frases de Patty siguen en su sitio, tras la de ayuda. La galería se queda con las tres maquetas (la "de hoy" se quitó: es el juego).
+- Lo visto va en el hueco `invernadero` del perfil: si el aviso salió y en qué sitios nuevos se ha entrado ("¡Nuevo!"). El aviso espera a las viñetas y al aviso de beta.
+- Sonido: los de hoy encajan. Tocar un sitio suena como un botón y, al llegar, quien lo lleva habla con su voz (`voicePatty`, `voiceAda`, `voiceBoxer`); no hizo falta uno nuevo.
+- Rendimiento: el plano añade dos bustos que respiran y parpadean y tres tarros (el latido y el halo, solo con `glows`). La página de rendimiento (T-060) mide el tablero, no el Invernadero; medido a mano en Chrome sin ventana sobre la RTX 4060, a 1600 × 900: 60 fps en el plano y durante el viaje, en Ultra y en Bajo. La primera vez que se va a cada sitio hay una tarea de 50 a 60 ms justo al tocarlo (React monta el panel y pinta el retrato de quien lo lleva), antes de que la cámara empiece a moverse; las siguientes, ninguna.
+- Probado en Chrome sin ventana a 1600 × 900, 1280 × 720, 812 × 375 y 568 × 320, antes y después de Melissa, en español e inglés, con teclado y con movimiento reducido.
 
 ## 6. Casos límite y riesgos
 

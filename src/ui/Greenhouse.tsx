@@ -1,14 +1,15 @@
 /**
- * Invernadero (`Greenhouse`, T-019): la pantalla de fuera de la partida, con la ruta (`RouteMap`), el Laboratorio de
- * Patty (`PattyLab`), Patty dentro (`GreenhousePatty`) y la eleccion de lo que se lleva (`Loadout`). Desde T-073, el Taller
- * de Ada (`AdaWorkshop`) va en otra pestaña del sitio del Laboratorio (`LabDesk`).
+ * Invernadero (`Greenhouse`, T-019): la pantalla de fuera de la partida. Desde T-074 es un plano (IV-03): la escena pinta
+ * el Invernadero entero con sus sitios, y aqui van los botones de cada sitio (`PlanSpots`), el menu pequeno de la esquina,
+ * lo que sale al ir a un sitio (`SiteVisit`: el Laboratorio de Patty, el Taller de Ada o el Refugio, con quien lo lleva),
+ * el aviso de que ha crecido (`GrowthNotice`), la ruta (`RouteMap`) y la eleccion de lo que se lleva (`Loadout`).
  *
  * Recibe el progreso permanente, la partida guardada y las imagenes recortadas por la escena (jefes de la ruta y plantas
  * del vivero); React no pinta entidades del juego.
  */
-import { useEffect, useId, useMemo, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { POWERS } from '../game/config/balance';
-import type { NurseryArt, RouteArt } from '../game/EventBus';
+import { EventBus, GameEvents, type NurseryArt, type RouteArt } from '../game/EventBus';
 import type { OutbreakId } from '../game/core/outbreaks';
 import type { PowerId } from '../game/core/powers';
 import { currentOutbreak, routeStops } from '../game/core/route';
@@ -17,15 +18,20 @@ import { isWorkshopOpen } from '../game/core/gears';
 import { upgradeBlocker, upgradesOf } from '../game/core/workshop';
 import type { Progress } from '../game/progress';
 import { summarizeSave, type SavedGame } from '../game/save';
+import { greenhouseSites, type GreenhouseSite } from '../game/view/greenhouseArt';
 import { formatSavedAt } from '../i18n';
 import { AdaWorkshop } from './AdaWorkshop';
 import { GearBalance } from './GearsEarned';
-import { GreenhousePatty } from './GreenhousePatty';
+import { GrowthNotice } from './greenhouse/GrowthNotice';
+import { freshSites, growthNoticeDue, readGreenhouseSeen, withVisit, writeGreenhouseSeen } from './greenhouse/greenhouseSeen';
+import { PlanSpots } from './greenhouse/PlanSpots';
+import { RefugeSoon, SiteVisit } from './greenhouse/SiteVisit';
 import { outbreakTitle } from './outbreakName';
 import { PattyLab } from './PattyLab';
 import { PowerIcon } from './PowerPanel';
 import { RouteMap } from './RouteMap';
 import { SeedBalance } from './SeedsEarned';
+import { reducedMotion } from './story/Portrait';
 import { replayableStories, storyTitle, type StoryId } from './story/stories';
 import type { LabActions } from './useLabActions';
 import { NO_AUTO_FULLSCREEN } from './useFullscreen';
@@ -55,9 +61,9 @@ interface GreenhouseProps {
   onReplay: (story: StoryId) => void;
   /** Vuelve a la portada. */
   onBack: () => void;
-  /** Hay una viñeta de la historia encima (T-031): Patty se esconde y no saluda (T-032). */
+  /** Hay una viñeta de la historia o un aviso encima (T-031): nadie habla y el aviso de que ha crecido espera. */
   quiet: boolean;
-  /** Nombre del jugador (T-033) o null, para lo que dice Patty. */
+  /** Nombre del jugador (T-033) o null, para lo que dicen Patty, Ada y Boxer. */
   name: string | null;
 }
 
@@ -69,6 +75,9 @@ type View =
   | { readonly name: 'loadout'; readonly outbreak: OutbreakId };
 
 const MAIN: View = { name: 'main' };
+
+/** Lo que tarda en irse lo de un sitio al volver al plano, mientras la camara se aleja. */
+const LEAVE_MS = 260;
 
 /** Boton de algo que aun no existe (el siguiente brote si no hay mas): con candado y "Proximamente". No suena. */
 function LockedButton({ label, detail }: { label: string; detail: string }) {
@@ -84,15 +93,15 @@ function LockedButton({ label, detail }: { label: string; detail: string }) {
 
 /**
  * Invernadero (T-019): el sitio entre un brote y el siguiente, con todo lo que se hace fuera de la partida. Se abre al
- * vencer a Creeper (R-01) y se llega desde "Continuar" en la portada o desde la victoria. Desde T-036 es un refugio de
- * noche (lo pinta la escena) con el Laboratorio de Patty siempre abierto a la izquierda (`PattyLab`: los inventos y el
- * vivero; con el Taller de Ada abierto, T-073, en pestañas con el Taller) y, en el panel de la derecha, como el menu de la
- * portada: las semillas (T-020; y los engranajes con el Taller abierto), reanudar la partida a medias
- * (con su brote y su ronda), jugar el siguiente brote, abrir la ruta de brotes y la historia vista para volver a verla
- * (T-031). "Volver a la portada", abajo a la izquierda. Empezar un brote con una partida a medias pide confirmacion, y
- * quien tiene inventos elige antes los que lleva (T-04), en el panel. Esc vuelve atras: de la confirmacion o de la
- * historia al Invernadero y de ahi a la portada. Patty (T-032, VT-05) asoma junto al panel: a veces dice algo al entrar;
- * con la ruta abierta se esconde, y el laboratorio tambien.
+ * vencer a Creeper (R-01) y se llega desde "Continuar" en la portada o desde la victoria. Desde T-074 es un plano: el
+ * Invernadero visto entero (lo pinta la escena) con sus sitios, que se tocan para ir (la camara se acerca) y sale su panel
+ * con quien lo lleva hablando. Antes de vencer a Melissa solo esta el Laboratorio de Patty (IV-02); despues, tambien el
+ * Taller de Ada y el Refugio, con "¡Nuevo!" hasta que se entra y un aviso la primera vez.
+ *
+ * El menu, pequeno y arriba a la derecha: las semillas (T-020; y los engranajes con el Taller abierto), reanudar la
+ * partida a medias, jugar el siguiente brote y, en una fila, la ruta, la historia vista (T-031) y la portada. Empezar un
+ * brote con una partida a medias pide confirmacion, y quien tiene inventos elige antes los que lleva (T-04), en el menu.
+ * Esc vuelve atras: del aviso, de un sitio, de la confirmacion o de la historia al plano, y del plano a la portada.
  */
 export function Greenhouse({
   saved,
@@ -121,61 +130,122 @@ export function Greenhouse({
   const stories = replayableStories(progress.story);
   const storyButton = useRef<HTMLButtonElement>(null);
   const workshop = isWorkshopOpen(progress.defeated);
+  const sites = greenhouseSites(workshop);
+  const news: readonly GreenhouseSite[] = workshop && upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null) ? ['workshop'] : [];
+
+  // Lo visto del Invernadero nuevo (T-074): el aviso de que ha crecido y los sitios nuevos ya visitados.
+  const [seen, setSeen] = useState(readGreenhouseSeen);
+  const notice = growthNoticeDue(workshop, seen) && !quiet;
+  const remember = useCallback((next: typeof seen) => {
+    writeGreenhouseSeen(next);
+    setSeen(next);
+  }, []);
+  const closeNotice = useCallback(() => {
+    remember({ ...seen, grew: true });
+    firstButton.current?.focus({ preventScroll: true });
+  }, [remember, seen]);
+
+  // El sitio al que se ha ido, si se esta volviendo y el boton del plano que lo abrio (el foco vuelve a el).
+  const [visit, setVisit] = useState<{ site: GreenhouseSite; leaving: boolean } | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const leaveTimer = useRef(0);
+  const openSite = (site: GreenhouseSite, button: HTMLButtonElement) => {
+    window.clearTimeout(leaveTimer.current);
+    opener.current = button;
+    setView(MAIN);
+    setVisit({ site, leaving: false });
+    const next = withVisit(growthNoticeDue(workshop, seen) ? { ...seen, grew: true } : seen, site);
+    if (next !== seen) remember(next);
+    EventBus.emit(GameEvents.greenhouseVisit, { site, motion: !reducedMotion() });
+  };
+  const goBack = useCallback(() => {
+    setVisit((now) => (now && !now.leaving ? { ...now, leaving: true } : now));
+    EventBus.emit(GameEvents.greenhouseVisit, { site: null, motion: !reducedMotion() });
+    window.clearTimeout(leaveTimer.current);
+    leaveTimer.current = window.setTimeout(() => setVisit(null), LEAVE_MS);
+  }, []);
+  useEffect(
+    () => () => {
+      window.clearTimeout(leaveTimer.current);
+      EventBus.emit(GameEvents.greenhouseVisit, { site: null, motion: false });
+    },
+    [],
+  );
+  useEffect(() => {
+    if (visit !== null || !opener.current) return;
+    opener.current.focus({ preventScroll: true });
+    opener.current = null;
+  }, [visit]);
+
+  // La lata del vivero y la ballesta del plano, con lo de ahora: al entrar y tras fabricar o mejorar.
+  const look = JSON.stringify([progress.baseLevel, progress.upgrades]);
+  useEffect(() => {
+    const [baseLevel, upgrades] = JSON.parse(look) as [number, Progress['upgrades']];
+    EventBus.emit(GameEvents.greenhouseLook, { baseLevel, upgrades });
+  }, [look]);
 
   useEffect(() => {
     const from = lastView.current;
     lastView.current = view.name;
-    if (view.name === 'route') return;
-    // Al cerrar la ruta o la historia, el foco vuelve a su boton; si no, al primero del panel.
+    // La ruta lleva su foco; el aviso de que ha crecido, el suyo.
+    if (view.name === 'route' || (from === view.name && notice)) return;
+    // Al cerrar la ruta o la historia, el foco vuelve a su boton; si no, al primero del menu.
     if (view.name === 'main' && from === 'route') routeButton.current?.focus({ preventScroll: true });
     else if (view.name === 'main' && from === 'story') storyButton.current?.focus({ preventScroll: true });
     else firstButton.current?.focus({ preventScroll: true });
+    // Solo al cambiar de vista: el aviso no la cambia.
   }, [view]);
 
   useEffect(() => {
-    // La ruta atiende su propio Esc.
-    if (view.name === 'route') return;
+    // La ruta atiende su propio Esc, y las viñetas y los avisos de encima el suyo.
+    if (view.name === 'route' || quiet) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || event.repeat) return;
-      if (view.name === 'confirm' || view.name === 'story' || view.name === 'loadout') setView(MAIN);
+      if (notice) closeNotice();
+      else if (visit) {
+        if (!visit.leaving) goBack();
+      } else if (view.name === 'confirm' || view.name === 'story' || view.name === 'loadout') setView(MAIN);
       else onBack();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [view, onBack]);
+  }, [view, onBack, quiet, notice, closeNotice, visit, goBack]);
 
   /** Ya confirmado (o sin partida a medias): con inventos fabricados, antes se eligen los que se llevan (T-04). */
   const play = (outbreak: OutbreakId) => (owned.length > 0 ? setView({ name: 'loadout', outbreak }) : onPlay(outbreak));
   /** Empezar un brote: con una partida a medias, antes se confirma. */
   const start = (outbreak: OutbreakId) => (summary ? setView({ name: 'confirm', outbreak }) : play(outbreak));
 
-  // Patty sigue montada con la ruta abierta (escondida): al cerrarla no vuelve a saludar como si acabara de entrar.
-  const patty = <GreenhousePatty hidden={quiet || view.name === 'route'} name={name} />;
-
   if (view.name === 'route') {
-    return (
-      <>
-        {patty}
-        <RouteMap progress={progress} summary={summary} art={art} onPlay={play} onResume={onResume} onClose={() => setView(MAIN)} />
-      </>
-    );
+    return <RouteMap progress={progress} summary={summary} art={art} onPlay={play} onResume={onResume} onClose={() => setView(MAIN)} />;
   }
+
+  /** El panel de cada sitio. */
+  const panel = (site: GreenhouseSite): ReactNode =>
+    site === 'lab' ? (
+      <PattyLab progress={progress} art={nurseryArt} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} />
+    ) : site === 'workshop' ? (
+      <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} />
+    ) : (
+      <RefugeSoon />
+    );
 
   return (
     <>
-      <LabDesk progress={progress} art={nurseryArt} lab={lab} workshop={workshop} />
-      {patty}
-      <button type="button" className="btn greenhouse-home" onClick={onBack} {...{ [NO_AUTO_FULLSCREEN]: '' }}>
-        <span aria-hidden="true">⌂</span> <span className="greenhouse-home-text">{t.greenhouse.back}</span>
-      </button>
-      <nav className="title-panel pause-card greenhouse-panel" aria-labelledby={titleId} {...{ [NO_AUTO_FULLSCREEN]: '' }}>
+      <PlanSpots sites={sites} fresh={freshSites(workshop, seen)} news={news} pointing={notice} away={visit !== null} onOpen={openSite} />
+      <nav
+        className={`title-panel pause-card greenhouse-panel${visit ? ' is-away' : ''}`}
+        aria-labelledby={titleId}
+        inert={visit !== null}
+        {...{ [NO_AUTO_FULLSCREEN]: '' }}
+      >
         {view.name === 'main' && (
           <>
             {/* El titulo grande de la izquierda ya dice "INVERNADERO": aqui solo para los lectores de pantalla. */}
             <h2 id={titleId} className="visually-hidden">
               {t.greenhouse.title}
             </h2>
-            {/* Las semillas del jugador (T-020), arriba del panel, y con el Taller abierto sus engranajes (T-073). */}
+            {/* Las semillas del jugador (T-020), arriba del menu, y con el Taller abierto sus engranajes (T-073). */}
             <div className="greenhouse-wallet">
               <SeedBalance balance={progress.seeds} />
               {workshop && <GearBalance balance={progress.gears} />}
@@ -205,25 +275,37 @@ export function Greenhouse({
               ) : (
                 <LockedButton label={t.greenhouse.next} detail={t.common.soon} />
               )}
-              <button
-                ref={(button) => {
-                  routeButton.current = button;
-                  if (!summary && !current) firstButton.current = button;
-                }}
-                type="button"
-                className="btn has-detail"
-                onClick={() => setView({ name: 'route' })}
-              >
-                <span className="btn-line">
+              {/* La ruta, la historia y la portada, en una fila de botones pequenos: lo de abajo es del plano. */}
+              <div className="greenhouse-row">
+                <button
+                  ref={(button) => {
+                    routeButton.current = button;
+                    if (!summary && !current) firstButton.current = button;
+                  }}
+                  type="button"
+                  className="btn"
+                  title={t.greenhouse.routeDetail(defeated)}
+                  onClick={() => setView({ name: 'route' })}
+                >
                   <span aria-hidden="true">⚑</span> {t.greenhouse.route}
-                </span>
-                <small className="btn-detail">{t.greenhouse.routeDetail(defeated)}</small>
-              </button>
-              {stories.length > 0 && (
-                <button ref={storyButton} type="button" className="btn" title={t.story.replayDetail} onClick={() => setView({ name: 'story' })}>
-                  <span aria-hidden="true">✎</span> {t.story.replay}
+                  <span className="visually-hidden">. {t.greenhouse.routeDetail(defeated)}</span>
                 </button>
-              )}
+                {stories.length > 0 && (
+                  <button
+                    ref={storyButton}
+                    type="button"
+                    className="btn is-icon"
+                    aria-label={t.story.replay}
+                    title={t.story.replayDetail}
+                    onClick={() => setView({ name: 'story' })}
+                  >
+                    <span aria-hidden="true">✎</span>
+                  </button>
+                )}
+                <button type="button" className="btn is-icon" aria-label={t.greenhouse.back} title={t.greenhouse.back} onClick={onBack}>
+                  <span aria-hidden="true">⌂</span>
+                </button>
+              </div>
             </div>
           </>
         )}
@@ -283,58 +365,13 @@ export function Greenhouse({
           />
         )}
       </nav>
-    </>
-  );
-}
-
-type Desk = 'lab' | 'workshop';
-
-/**
- * El sitio de la izquierda: el Laboratorio de Patty y, con el Taller abierto (T-073, EN-02), el de Ada en otra pestaña
- * encima, como dos fichas de archivador. La del Taller lleva un punto cuando hay alguna mejora que se puede pagar. Sin
- * Taller, solo el Laboratorio y sin pestañas. Al volver del tablero se abre otra vez el Laboratorio.
- */
-function LabDesk({ progress, art, lab, workshop }: { progress: Progress; art: NurseryArt | null; lab: LabActions; workshop: boolean }) {
-  const t = useText();
-  const [desk, setDesk] = useState<Desk>('lab');
-  const shown: Desk = workshop ? desk : 'lab';
-  const ready = upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null);
-  const tab = (id: Desk, label: string, short: string, dot: boolean) => (
-    <button
-      type="button"
-      className={`lab-tab is-${id}${shown === id ? ' is-on' : ''}`}
-      aria-pressed={shown === id}
-      title={dot ? t.workshop.ready : undefined}
-      onClick={() => setDesk(id)}
-    >
-      <span className="lab-tab-long">{label}</span>
-      <span className="lab-tab-short" aria-hidden="true">
-        {short}
-      </span>
-      {dot && (
-        <>
-          <span className="lab-tab-dot" aria-hidden="true" />
-          <span className="visually-hidden">{t.workshop.ready}</span>
-        </>
+      {notice && !visit && <GrowthNotice onClose={closeNotice} />}
+      {visit && (
+        <SiteVisit key={visit.site} site={visit.site} progress={progress} gears={workshop} name={name} quiet={quiet} leaving={visit.leaving} onClose={goBack}>
+          {panel(visit.site)}
+        </SiteVisit>
       )}
-    </button>
-  );
-  return (
-    <div className="plab-area">
-      <div className={`lab-stack is-${shown}`}>
-        {workshop && (
-          <div className="lab-tabs">
-            {tab('lab', t.workshop.tabs.lab, t.workshop.tabs.labShort, false)}
-            {tab('workshop', t.workshop.tabs.workshop, t.workshop.tabs.workshopShort, ready && shown !== 'workshop')}
-          </div>
-        )}
-        {shown === 'lab' ? (
-          <PattyLab progress={progress} art={art} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} />
-        ) : (
-          <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} />
-        )}
-      </div>
-    </div>
+    </>
   );
 }
 

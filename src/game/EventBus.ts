@@ -11,6 +11,7 @@ import type { CarriedPower, PowerBlocker, PowerId } from './core/powers';
 import type { RoundPhase } from './core/rounds';
 import type { SeedPayout } from './core/seeds';
 import type { Upgrades } from './core/workshop';
+import type { GreenhouseSite } from './view/greenhouseArt';
 
 /** Canal unico entre React (interfaz) y Phaser (juego). */
 export const EventBus = new Phaser.Events.EventEmitter();
@@ -163,6 +164,16 @@ export const GameEvents = {
    * sus texturas, recortada sobre transparente. La manda la portada al pedirsela (`workshopArtRequested`).
    */
   workshopArt: 'workshop-art',
+  /**
+   * React -> Phaser. Payload: GreenhouseVisit. Ir a un sitio del Invernadero (T-074, IV-03) o volver al plano (`site`
+   * null): la camara de la escena se acerca a el o se aleja.
+   */
+  greenhouseVisit: 'greenhouse-visit',
+  /**
+   * React -> Phaser. Payload: GreenhouseLook. Lo que se ve del jugador en el plano del Invernadero (T-074): la disparadora
+   * del vivero y la ballesta del banco. Al entrar y tras subir el nivel base o comprar una mejora.
+   */
+  greenhouseLook: 'greenhouse-look',
   /**
    * Phaser -> React. Payload: CinematicCutouts (`view/portrait.ts`). Creeper, el gusano y la disparadora recortados con sus
    * texturas, para los planos de la cinematica de la rebelion (T-049). Lo mandan la portada y el tablero al arrancar.
@@ -540,6 +551,19 @@ export type RouteArt = Readonly<Partial<Record<OutbreakId, string>>>;
 
 /** Foto de la disparadora recien sembrada (data URL) por nivel base, del 1 al maximo (T-023; ver `nurseryArt`). */
 export type NurseryArt = Readonly<Record<number, string>>;
+
+/** Ir a un sitio del Invernadero o volver al plano (T-074; ver `greenhouseVisit`). */
+export interface GreenhouseVisit {
+  readonly site: GreenhouseSite | null;
+  /** Con el viaje de la camara; sin el (movimiento reducido), la sala solo se oscurece. */
+  readonly motion: boolean;
+}
+
+/** Lo del jugador que se ve en el plano del Invernadero (T-074; ver `greenhouseLook`). */
+export interface GreenhouseLook {
+  readonly baseLevel: number;
+  readonly upgrades: Upgrades;
+}
 
 /** Algo que acaba de hacer el jugador y que un tour puede estar ensenando (T-013). */
 export type PlayerAction =

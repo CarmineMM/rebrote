@@ -424,7 +424,7 @@ export function SiteSign({ tone, children, dot = false }: { tone: 'lab' | 'works
   return (
     <span className={`ghk-sign is-${tone}`}>
       {children}
-      {dot && <span className="lab-tab-dot" aria-hidden="true" />}
+      {dot && <span className="site-sign-dot" aria-hidden="true" />}
     </span>
   );
 }

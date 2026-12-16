@@ -1,6 +1,6 @@
 /**
- * Galeria del Invernadero nuevo (T-074): `npm run dev` y abrir `/proposals/invernadero.html`. El Invernadero de hoy y las
- * tres propuestas (a) El plano, b) Pestañas, c) Tres tarjetas), cada una a 1600 x 900, 812 x 375 y 568 x 320.
+ * Galeria del Invernadero nuevo (T-074): `npm run dev` y abrir `/proposals/invernadero.html`. Las tres propuestas (a) El
+ * plano, la elegida y ya en el juego; b) Pestañas; c) Tres tarjetas), cada una a 1600 x 900, 812 x 375 y 568 x 320.
  *
  * Cada marco es un `iframe` de ese tamano con la maqueta sola (`?solo=plan`), asi que los `@media` responden como en el
  * juego. Arriba se elige el momento del jugador: antes o despues de vencer a Melissa (IV-02), con o sin partida a medias,
@@ -24,24 +24,18 @@ const solo = MOCKUP_IDS.find((id) => id === params.get('solo')) ?? null;
 setLanguage(LANGUAGES.find((l) => l === params.get('idioma')) ?? 'es');
 
 const INFO: Record<MockupId, { name: string; about: string[] }> = {
-  today: {
-    name: 'Hoy',
-    about: [
-      'El Invernadero del juego tal cual, con sus componentes de verdad: el menú a la derecha, Patty asomando y, a la izquierda, el Laboratorio y (con Melissa vencida) el Taller de Ada en dos pestañas. Para comparar: aquí no hay sitio para el Refugio.',
-    ],
-  },
   plan: {
     name: 'a) El plano',
     about: [
       'El Invernadero visto entero, como un lugar: la mesa de Patty con sus tarros y la lata del vivero, el banco de Ada con la ballesta tal como la tienes mejorada, y el rincón de los supervivientes con su semillero, su cesto y la litera. El menú, pequeño, en la esquina de arriba (la ruta, la historia y la portada, en botones pequeños).',
       'Tocar un sitio es ir allí (elegida, IV-03): la cámara se acerca, el plano se desenfoca y aparece su panel con quien lo lleva abajo a la derecha (Patty, Ada o Boxer), que dice una frase de ayuda; tocarlo dice otra. En el móvil, su retrato pequeño y la frase van en la barra de arriba. "← Invernadero" o Esc vuelve alejándose.',
-      'Antes de Melissa solo está la mesa de Patty; donde irán el Taller y el Refugio hay cajas y macetas, y al vencerla aparecen. En el juego la pintaría la escena, y el viaje lo haría su cámara.',
+      'Antes de Melissa solo está la mesa de Patty; donde irán el Taller y el Refugio hay cajas y macetas, y al vencerla aparecen. Ya está en el juego (fase 2): allí la pinta la escena y el viaje lo hace su cámara; el Refugio con gente llega con T-075.',
     ],
   },
   tabs: {
     name: 'b) Pestañas',
     about: [
-      'La de hoy con una pestaña más: Laboratorio, Taller y Refugio en el sitio de la izquierda, el menú a la derecha y Patty entre los dos. Es la más barata y la que menos cambia para quien ya juega.',
+      'El Invernadero de antes de T-074 con una pestaña más: Laboratorio, Taller y Refugio en el sitio de la izquierda y el menú a la derecha. Era la más barata y la que menos cambiaba para quien ya jugaba.',
       'Antes de Melissa no hay pestañas, como hoy. Las nuevas llevan "¡Nuevo!" hasta que se abren, y un remache dorado si hay algo que hacer dentro.',
     ],
   },

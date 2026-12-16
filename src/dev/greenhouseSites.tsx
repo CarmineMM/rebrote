@@ -55,13 +55,13 @@ function labCanAct(progress: Progress): boolean {
   return powers || baseLevelBlocker(progress) === null;
 }
 
-/** El nombre de cada sitio, largo y corto (los del juego para el Laboratorio y el Taller). */
+/** El nombre de cada sitio, el del juego y uno corto para las pestañas en el movil. */
 export function useSiteNames(): Record<Site, { long: string; short: string }> {
   const t = useText();
   return {
-    lab: { long: t.workshop.tabs.lab, short: t.workshop.tabs.labShort },
-    workshop: { long: t.workshop.tabs.workshop, short: t.workshop.tabs.workshopShort },
-    refuge: { long: 'Refugio', short: 'Refugio' },
+    lab: { long: t.greenhouse.sites.lab, short: 'Laboratorio' },
+    workshop: { long: t.greenhouse.sites.workshop, short: 'Taller' },
+    refuge: { long: t.greenhouse.sites.refuge, short: t.greenhouse.sites.refuge },
   };
 }
 

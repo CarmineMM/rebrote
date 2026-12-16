@@ -1,7 +1,49 @@
-/* Las tres propuestas del Invernadero nuevo (T-074): b) Pestanas, c) Tres tarjetas y a) El plano. Lo comun esta en
-   `greenhouseLab.css`; el Refugio de mentira, en `refugeMock.css`. */
+/* Las tres propuestas del Invernadero nuevo (T-074): b) Pestanas, c) Tres tarjetas y a) El plano (la elegida). Lo comun
+   esta en `greenhouseLab.css`; el Refugio de mentira, en `refugeMock.css`. */
 
-/* ---------- b) Pestanas: la tercera, la del Refugio, de lona verde oliva ---------- */
+/* ---------- b) Pestanas: el Invernadero de antes de T-074 con una pestana mas, la del Refugio, de lona verde oliva ---------- */
+/* El sitio de la izquierda y el menu a la derecha, como estaban en el juego. */
+.ghm-tabs .is-greenhouse .title-panel.greenhouse-panel { top: 50%; translate: 0 -50%; width: min(380px, 30vw); padding: 20px; }
+.ghm-tabs .plab-area {
+  position: absolute; left: max(24px, 3vw); right: calc(var(--panel-right) + min(380px, 30vw) + 22px);
+  top: calc(max(34px, 6vh) + clamp(2.4rem, 5vw, 4.4rem) + 30px); bottom: calc(max(18px, 3vh) + 62px);
+  display: grid; place-items: start center; pointer-events: none;
+}
+.lab-stack { display: flex; flex-direction: column; width: min(100%, 880px); max-height: 100%; min-height: 0; pointer-events: none; }
+.lab-stack > .plab { width: 100%; min-height: 0; flex: 0 1 auto; }
+.lab-tabs { position: relative; z-index: 1; display: flex; gap: 6px; margin: 0 0 -6px; padding: 0 22px; pointer-events: auto; }
+.lab-tab {
+  position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 16px 12px; border: 4px solid #2b1a0e; border-bottom: 0;
+  border-radius: 10px 10px 0 0; font: inherit; font-size: 0.8rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255, 236, 200, 0.7); background: linear-gradient(180deg, #6b4528, #4a2f1a); cursor: pointer; white-space: nowrap;
+  transform: translateY(5px); filter: brightness(0.72); transition: transform 0.15s, filter 0.15s;
+}
+.lab-tab-short { display: none; }
+.lab-tab.is-workshop { border-color: #18263c; background: linear-gradient(180deg, #4a6d9c, #2f4a70); color: rgba(219, 231, 246, 0.75); }
+.lab-tab.is-on { transform: none; filter: none; color: #fff6dc; }
+.lab-tab .site-sign-dot { width: 10px; height: 10px; }
+/* "Volver a la portada", abajo a la izquierda (b y c). */
+.greenhouse-home.btn {
+  position: absolute; left: max(24px, 3vw); bottom: max(18px, 3vh); width: auto; padding: 10px 18px; pointer-events: auto;
+  border-color: #b07d4b; background: linear-gradient(180deg, #7a5232, #573620); box-shadow: 0 4px 0 #2a190d;
+}
+@media (max-width: 860px), (max-height: 560px) {
+  .ghm-tabs .is-greenhouse .title-panel.greenhouse-panel { width: min(300px, 38vw); padding: 14px; }
+  .ghm-tabs .plab-area { left: 12px; right: calc(var(--panel-right) + min(300px, 38vw) + 22px); top: 30px; bottom: 56px; }
+  .lab-tabs { padding: 0 12px; }
+  .lab-tab { padding: 3px 10px 9px; font-size: 0.66rem; letter-spacing: 0.04em; }
+  .greenhouse-home.btn { left: 12px; bottom: 10px; padding: 6px 12px; font-size: 0.86rem; }
+}
+@media (max-height: 420px) {
+  .ghm-tabs .plab-area { top: 10px; bottom: 44px; }
+  .lab-tabs { margin-bottom: -5px; }
+  .lab-tab { padding: 2px 9px 7px; font-size: 0.62rem; }
+}
+@media (max-width: 640px) {
+  .lab-tab-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lab-tab-short { display: inline; }
+  .greenhouse-home-text { display: none; }
+}
 .lab-tab.is-refuge { border-color: #2a3318; background: linear-gradient(180deg, #7a8c4e, #55663a); color: rgba(241, 236, 214, 0.78); }
 .lab-tab .ghk-fresh { top: -14px; right: -10px; }
 @media (max-height: 560px) {

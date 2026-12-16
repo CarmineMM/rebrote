@@ -1,4 +1,5 @@
-/* Invernadero (T-019, T-036, T-059): el refugio, el Laboratorio de Patty, los inventos del brote y el aviso de beta (T-044). */
+/* Invernadero (T-019, T-036, T-059): el menu, el Laboratorio de Patty, los inventos del brote y el aviso de beta (T-044). El plano
+   y la visita a cada sitio (T-074), en `greenhousePlan.css`. */
 /* ---------- Invernadero (T-019): el mismo panel de la derecha; el titulo grande dice "INVERNADERO" ---------- */
 .greenhouse-panel { animation-delay: 0.05s; }
 /* La casita de cristal, en el boton de la victoria que lleva al Invernadero. */
@@ -54,17 +55,9 @@
 }
 @keyframes shop-ring { from { opacity: 0.9; transform: scale(0.4); } to { opacity: 0; transform: scale(1.6); } }
 
-/* ---------- Invernadero refugio (T-036): el Laboratorio de Patty a la izquierda, el menu a la derecha y la vuelta abajo ---------- */
-/* El refugio lo pinta la escena. Aqui, donde va cada cosa: el menu, algo mas estrecho; Patty entre el menu y el laboratorio;
-   el laboratorio, bajo el titulo, en lo que queda. `--k` escala los dibujos (tarros y lata) en las pantallas pequenas. */
-.title-screen.is-greenhouse {
-  --panel-w: min(380px, 30vw);
-  --lab-left: max(24px, 3vw, env(safe-area-inset-left));
-  --lab-top: calc(max(34px, 6vh, env(safe-area-inset-top)) + clamp(2.4rem, 5vw, 4.4rem) + 30px);
-  --lab-bottom: calc(max(18px, 3vh, env(safe-area-inset-bottom)) + 62px);
-  --patty-room: calc(clamp(104px, 36vh, 320px) * 320 / 360 + 16px);
-  --k: 1;
-}
+/* ---------- Invernadero (T-036, T-074): el titulo, el menu en madera y el Laboratorio de Patty ---------- */
+/* El refugio y el plano los pinta la escena. `--k` escala los dibujos del Laboratorio (tarros y lata) en las pantallas pequenas. */
+.title-screen.is-greenhouse { --k: 1; }
 .title-screen.is-greenhouse .title-logo { font-size: clamp(2.4rem, 5vw, 4.4rem); }
 /* El saludo va al lado del titulo, no debajo: el laboratorio gana alto. */
 .title-screen.is-greenhouse .title-brand { grid-auto-flow: column; align-items: center; gap: 0 4px; }
@@ -74,19 +67,10 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 2px 0 rgba(255, 220, 170, 0.1), 0 0 60px rgba(255, 170, 80, 0.12);
 }
 .greenhouse-panel .seed-balance { background: rgba(20, 10, 4, 0.5); border-color: rgba(255, 200, 120, 0.35); }
-.greenhouse-panel .btn:not(.btn-primary):not(.btn-danger), .greenhouse-home.btn {
+.greenhouse-panel .btn:not(.btn-primary):not(.btn-danger) {
   border-color: #b07d4b; background: linear-gradient(180deg, #7a5232, #573620); box-shadow: 0 4px 0 #2a190d;
 }
 .greenhouse-panel .loadout-power { border-color: rgba(255, 200, 120, 0.28); background: rgba(20, 10, 4, 0.45); }
-.greenhouse-home.btn {
-  position: absolute; left: var(--lab-left); bottom: max(18px, 3vh, env(safe-area-inset-bottom)); width: auto; padding: 10px 18px;
-  pointer-events: auto; animation: pop-in 0.4s 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
-}
-
-.plab-area {
-  position: absolute; left: var(--lab-left); right: calc(var(--panel-right) + var(--panel-w) + 22px + var(--patty-room));
-  top: var(--lab-top); bottom: var(--lab-bottom); display: grid; place-items: center; pointer-events: none;
-}
 /* La despensa: tablas oscuras, chapas atornilladas en las esquinas y el nombre pintado a plantilla. */
 .plab {
   position: relative; display: flex; flex-direction: column; width: min(100%, 880px); max-height: 100%; overflow: hidden auto;
@@ -219,11 +203,7 @@
   .plab-plant .plab-label { margin-bottom: 10px; }
 }
 @media (max-height: 760px) {
-  .title-screen.is-greenhouse {
-    --k: 0.62;
-    --lab-top: calc(max(34px, 6vh, env(safe-area-inset-top)) + 3rem + 26px);
-    --lab-bottom: calc(max(18px, 3vh, env(safe-area-inset-bottom)) + 54px);
-  }
+  .title-screen.is-greenhouse { --k: 0.62; }
   .title-screen.is-greenhouse .title-logo { font-size: 3rem; }
   .plab-group, .plab-next { display: none; }
   .plab-title { margin-bottom: 4px; }
@@ -233,19 +213,10 @@
 @media (max-height: 640px) {
   .plab-shelf .plab-about { display: none; }
 }
-/* Sin sitio para Patty entre el laboratorio y el menu, se queda fuera. */
-@media (max-width: 1180px), (max-height: 640px) {
-  .title-screen.is-greenhouse { --patty-room: 0px; }
-  .title-screen.is-greenhouse .greenhouse-patty { display: none; }
-}
 /* Pantallas pequenas: sin titulo ni linea de ayuda, el menu mas estrecho y los tarros mas pequenos. */
 @media (max-width: 860px), (max-height: 560px) {
-  .title-screen.is-greenhouse {
-    --panel-w: min(300px, 38vw); --lab-left: max(12px, env(safe-area-inset-left)); --lab-top: max(30px, env(safe-area-inset-top));
-    --lab-bottom: calc(max(10px, env(safe-area-inset-bottom)) + 46px); --k: 0.66;
-  }
+  .title-screen.is-greenhouse { --k: 0.66; }
   .title-screen.is-greenhouse .title-brand, .plab-hint { display: none; }
-  .greenhouse-home.btn { bottom: max(10px, env(safe-area-inset-bottom)); padding: 6px 12px; font-size: 0.86rem; border-radius: 12px; }
   .plab { padding: 10px 14px 12px; border-width: 4px; }
   .plab::before, .plab::after { width: 16px; height: 16px; top: 5px; }
   .plab-title { font-size: 1.05rem; }
@@ -265,7 +236,7 @@
 }
 /* Movil en horizontal (375 o 320 de alto): solo lo que hace falta para decidir. */
 @media (max-height: 420px) {
-  .title-screen.is-greenhouse { --panel-w: min(270px, 36vw); --lab-top: max(10px, env(safe-area-inset-top)); --lab-bottom: calc(max(8px, env(safe-area-inset-bottom)) + 36px); --k: 0.42; }
+  .title-screen.is-greenhouse { --k: 0.42; }
   .plab-title, .plab-group, .plab-about, .plab-next, .plab-plant-level, .plab-plant .plab-stats { display: none; }
   .plab { padding: 6px 12px; }
   .plab-label { margin-top: 7px; padding: 4px 6px 5px; }
@@ -275,21 +246,11 @@
   .plab-stats { font-size: 0.64rem; line-height: 1.15; }
   .plab-plant { align-items: center; }
   .plab-plant .plab-label { margin-bottom: 8px; }
-  .greenhouse-home.btn { padding: 5px 10px; font-size: 0.8rem; }
 }
-/* El mas pequeno (568 x 320): el menu aun mas estrecho, la vuelta solo con su casita y en los tarros solo el precio. */
+/* El mas pequeno (568 x 320): en los tarros solo el precio. */
 @media (max-width: 640px) and (max-height: 420px) {
-  .title-screen.is-greenhouse { --panel-w: 200px; }
-  .is-greenhouse .title-panel .btn { font-size: 0.84rem; }
-  .is-greenhouse .title-panel .btn-detail { font-size: 0.66rem; }
-  .greenhouse-home-text { display: none; }
   .plab-shelf .shop-buy { justify-content: center; }
   .plab-shelf .shop-buy-action { display: none; }
-}
-/* Ventana de escritorio en vertical: el menu baja (ver el titulo), y el laboratorio va encima, desplazandose si no cabe. */
-@media (max-aspect-ratio: 4/5) {
-  .plab-area { right: var(--lab-left); top: max(16px, env(safe-area-inset-top)); bottom: calc(62% + 24px); }
-  .title-screen.is-greenhouse .title-brand, .greenhouse-home.btn { display: none; }
 }
 
 /* ---------- Inventos del brote (T-022): antes de empezar, en el panel del Invernadero ---------- */

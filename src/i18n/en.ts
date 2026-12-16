@@ -157,7 +157,32 @@ export const en: Dictionary = {
       "If anything sprouts weird, tell me. Or don't: I love surprises.",
       (name) => (name ? `Hi again, ${name}! Come on in.` : 'Hi again! Come on in.'),
     ],
-    talkToPatty: 'Talk to Patty',
+    talkTo: (name) => `Talk to ${name}`,
+    sites: { lab: "Patty's Lab", workshop: "Ada's Workshop", refuge: 'Refuge' },
+    fresh: 'New!',
+    backToPlan: 'Greenhouse',
+    hosts: {
+      lab: ['Here I make the inventions you throw in outbreaks.', 'In the nursery I raise the level your shooters are born with.'],
+      workshop: [
+        'Here we tune the crossbow. Each upgrade costs gears.',
+        'The string makes it reload faster, and the bolt hits harder.',
+        'Every outbreak you win brings me gears. Bring me lots!',
+      ],
+      refugeSoon: [
+        'The survivors Ada is sending will sleep here.',
+        "They're on their way. The beds are already made.",
+        "When they arrive, we'll share out the work here.",
+      ],
+    },
+    refugeSoon: {
+      badge: 'On the way',
+      text: "Ada is sending the first survivors soon. They'll have a bed and work here.",
+    },
+    grew: {
+      title: 'The Greenhouse has grown!',
+      text: 'Ada has set up her workshop here, and the survivors she was hiding will soon arrive at the Refuge. Tap each place to go.',
+      ok: "Let's see!",
+    },
   },
 
   route: {
@@ -746,7 +771,6 @@ export const en: Dictionary = {
   workshop: {
     title: "Ada's Workshop",
     hint: 'Ada upgrades your contraptions with gears. Upgrades are yours forever and come with your next match.',
-    tabs: { lab: "Patty's Lab", workshop: "Ada's Workshop", labShort: 'Lab', workshopShort: 'Workshop' },
     ready: 'Something to upgrade',
     gadget: 'Crossbow',
     names: { cord: 'String', bolt: 'Bolt' },

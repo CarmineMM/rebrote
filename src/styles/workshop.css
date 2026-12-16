@@ -37,30 +37,6 @@
 .victory-shop.is-workshop .gear-icon { width: 30px; height: 30px; animation: gear-turn 6s linear infinite; }
 @keyframes gear-turn { to { transform: rotate(360deg); } }
 
-/* ---------- Pestañas del sitio de la izquierda: el Laboratorio (madera) y el Taller (vaquero), como fichas de archivador ---------- */
-/* Con pestañas, el sitio va arriba: al cambiar de una a otra no saltan. */
-.plab-area:has(.lab-tabs) { place-items: start center; }
-.lab-stack { display: flex; flex-direction: column; width: min(100%, 880px); max-height: 100%; min-height: 0; pointer-events: none; }
-.lab-stack > .plab { width: 100%; min-height: 0; flex: 0 1 auto; }
-.lab-tabs { position: relative; z-index: 1; display: flex; gap: 6px; margin: 0 0 -6px; padding: 0 22px; pointer-events: auto; }
-.lab-tab {
-  position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 16px 12px; border: 4px solid #2b1a0e; border-bottom: 0;
-  border-radius: 10px 10px 0 0; font: inherit; font-size: 0.8rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
-  color: rgba(255, 236, 200, 0.7); background: linear-gradient(180deg, #6b4528, #4a2f1a); cursor: pointer; white-space: nowrap;
-  transform: translateY(5px); filter: brightness(0.72); transition: transform 0.15s, filter 0.15s;
-}
-.lab-tab-short { display: none; }
-.lab-tab.is-workshop { border-color: #18263c; background: linear-gradient(180deg, #4a6d9c, #2f4a70); color: rgba(219, 231, 246, 0.75); }
-.lab-tab:hover { filter: brightness(0.9); }
-.lab-tab.is-on { transform: none; filter: none; color: #fff6dc; }
-.lab-tab:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
-/* Hay algo que mejorar: un remache dorado que late. */
-.lab-tab-dot {
-  width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6c0, #ffd23f 60%, #b07a0e);
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35); animation: lab-tab-dot 1.4s ease-in-out infinite;
-}
-@keyframes lab-tab-dot { 50% { transform: scale(1.3); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35), 0 0 10px rgba(255, 210, 63, 0.8); } }
-
 /* ---------- El Taller: tablero de herramientas azul vaquero con agujeros, tornillos de laton en las esquinas ---------- */
 .plab.wshop {
   border-color: #18263c; color: #e6eef8;
@@ -142,10 +118,6 @@
 .shop-price .gear-icon { width: 18px; height: 18px; }
 .shop-price.is-short .gear-icon { filter: grayscale(0.6); }
 
-/* Pantallas de portatil: sin la linea de ayuda (lo hace la del laboratorio) y la ballesta algo mas pequeña. */
-@media (max-height: 860px) {
-  .lab-tab { padding: 5px 14px 11px; font-size: 0.74rem; }
-}
 @media (max-height: 760px) {
   .wshop-bench { min-height: calc(220px * var(--k)); }
   .wshop-upgrades { gap: 8px; }
@@ -158,21 +130,10 @@
   .wshop-icon { display: none; }
   .wshop .plab-about { display: none; }
   .wshop-steps .gear-icon { width: 14px; height: 14px; }
-  .lab-tabs { padding: 0 12px; }
-  .lab-tab { padding: 3px 10px 9px; font-size: 0.66rem; letter-spacing: 0.04em; }
   .gears-earned { margin: 0 0 10px; padding: 4px 12px; }
   .gears-earned strong { font-size: 1.2rem; }
   .gears-earned .gear-icon { width: 22px; height: 22px; }
   .shop-price .gear-icon { width: 15px; height: 15px; }
-}
-/* El movil mas estrecho: las pestañas con su nombre corto, para que no partan la linea. El lector de pantalla lee el largo. */
-@media (max-width: 640px) {
-  .lab-tab-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .lab-tab-short { display: inline; }
-}
-/* El mas pequeño (568 x 320): las pestañas quitan alto al laboratorio, y sus tarros y su lata encogen un poco para caber. */
-@media (max-width: 640px) and (max-height: 420px) {
-  .title-screen.is-greenhouse:has(.lab-tabs) { --k: 0.37; }
 }
 @media (max-height: 420px) {
   /* Con los engranajes no cabe todo: sobra la frase de las rondas superadas, como con el aviso del laboratorio. */
@@ -185,9 +146,6 @@
   .gear-balance .gear-icon { width: 18px; height: 18px; }
   .greenhouse-wallet { margin-bottom: 6px; }
   .victory-shop.is-workshop .gear-icon { width: 22px; height: 22px; }
-  .lab-tabs { margin-bottom: -5px; }
-  .lab-tab { padding: 2px 9px 7px; font-size: 0.62rem; }
-  .lab-stack > .plab { padding-top: 3px; padding-bottom: 3px; }
   .wshop .plab-next { display: none; }
 }
 /* El movil mas pequeño (568 x 320) con la primera victoria sobre Melissa: semillas, engranajes y aviso del Taller juntos. */

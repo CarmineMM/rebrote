@@ -1,6 +1,6 @@
 /**
- * Maquetas del Invernadero nuevo (T-074, `Mockup`): el de hoy, con sus componentes de verdad, y las propuestas b)
- * Pestañas y c) Tres tarjetas; la a), El plano, esta en `greenhousePlan.tsx`.
+ * Maquetas del Invernadero nuevo (T-074, `Mockup`): las propuestas b) Pestañas y c) Tres tarjetas; la a), El plano (la
+ * elegida, IV-03, que ya esta en el juego), en `greenhousePlan.tsx`.
  *
  * Todas usan el Laboratorio de Patty y el Taller de Ada del juego (`PattyLab`, `AdaWorkshop`) con las reglas de verdad
  * sobre un progreso que vive solo en la pagina (`greenhouseKit.tsx`), y el Refugio de mentira (`refugeMock.tsx`). Antes
@@ -9,8 +9,6 @@
 import { useState, type CSSProperties } from 'react';
 import { POWER_IDS } from '../game/core/powers';
 import type { Progress } from '../game/progress';
-import { Greenhouse } from '../ui/Greenhouse';
-import { GreenhousePatty } from '../ui/GreenhousePatty';
 import { PowerIcon } from '../ui/PowerPanel';
 import { TitleScreen } from '../ui/TitleScreen';
 import { useText } from '../ui/useText';
@@ -19,37 +17,8 @@ import { PlanMockup } from './greenhousePlan';
 import { Bust, FreshTag, SiteSheet, siteHasNews, siteSummary, useMockup, useSiteNames, type Site } from './greenhouseSites';
 import { REFUGE_EXAMPLE, Survivor } from './refugeMock';
 
-export type MockupId = 'today' | 'plan' | 'tabs' | 'cards';
-export const MOCKUP_IDS: readonly MockupId[] = ['today', 'plan', 'tabs', 'cards'];
-
-const noop = () => {};
-
-// ---------------------------------------------------------------------------
-// Hoy: el Invernadero del juego, tal cual
-
-function TodayMockup({ setup }: { setup: MockSetup }) {
-  const m = useMockup(setup);
-  return (
-    <main className="app ghm ghm-today">
-      <RefugeCanvas />
-      <TitleScreen greenhouse player={PLAYER_NAME}>
-        <Greenhouse
-          saved={m.saved}
-          progress={m.progress}
-          art={null}
-          nurseryArt={m.nursery}
-          onResume={noop}
-          onPlay={noop}
-          lab={m.lab}
-          onReplay={noop}
-          onBack={noop}
-          quiet={false}
-          name={PLAYER_NAME}
-        />
-      </TitleScreen>
-    </main>
-  );
-}
+export type MockupId = 'plan' | 'tabs' | 'cards';
+export const MOCKUP_IDS: readonly MockupId[] = ['plan', 'tabs', 'cards'];
 
 // ---------------------------------------------------------------------------
 // b) Pestañas: como hoy, con el sitio de la izquierda en tres pestañas
@@ -85,7 +54,7 @@ function TabsMockup({ setup }: { setup: MockSetup }) {
                       <span className="lab-tab-short" aria-hidden="true">
                         {names[site].short}
                       </span>
-                      {dot && <span className="lab-tab-dot" aria-hidden="true" />}
+                      {dot && <span className="site-sign-dot" aria-hidden="true" />}
                       {m.fresh.includes(site) && <FreshTag />}
                     </button>
                   );
@@ -95,7 +64,6 @@ function TabsMockup({ setup }: { setup: MockSetup }) {
             {m.panel(shown)}
           </div>
         </div>
-        <GreenhousePatty hidden={false} name={PLAYER_NAME} />
         <HomeButton />
         <nav className="title-panel pause-card greenhouse-panel">
           <Wallet progress={m.progress} melissa={setup.melissa} />
@@ -171,7 +139,7 @@ function CardsMockup({ setup }: { setup: MockSetup }) {
                   <span className="ghc-card-text">
                     <strong className="ghc-card-name">
                       {names[site].long}
-                      {siteHasNews(site, m.progress, m.basket) && <span className="lab-tab-dot" aria-hidden="true" />}
+                      {siteHasNews(site, m.progress, m.basket) && <span className="site-sign-dot" aria-hidden="true" />}
                     </strong>
                     <span className="ghc-card-line">{line}</span>
                     {todo && <span className="ghc-card-todo">{todo}</span>}
@@ -199,6 +167,5 @@ function CardsMockup({ setup }: { setup: MockSetup }) {
 export function Mockup({ id, setup }: { id: MockupId; setup: MockSetup }) {
   if (id === 'plan') return <PlanMockup setup={setup} />;
   if (id === 'tabs') return <TabsMockup setup={setup} />;
-  if (id === 'cards') return <CardsMockup setup={setup} />;
-  return <TodayMockup setup={setup} />;
+  return <CardsMockup setup={setup} />;
 }
