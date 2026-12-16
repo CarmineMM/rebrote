@@ -77,6 +77,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-072 | [Semillas] Regalo de consuelo de Melissa, como el de Michelangelo | Completada (15 dic 2026, 0.21.7) | XS | T-066, T-068 | Ninguna |
 | T-073 | [Taller] Engranajes y el Taller de Ada: la cuerda y el virote de la ballesta | Completada (16 dic 2026, 0.22.0) | L | Ninguna | Ninguna (EN-01 a EN-09 cerradas: 5 pasos por mejora) |
 | T-074 | [Invernadero] El Invernadero nuevo: sitio para el Taller y el Refugio | Completada (16 dic 2026, 0.22.1) | L | T-073 | Ninguna (IV-01 a IV-03 cerradas: el plano, con el viaje al sitio y quien lo lleva hablando) |
+| T-075 | [Refugio] Ada confía: llegan los supervivientes, el sitio y el semillero | Completada (16 dic 2026, 0.23.0) | L | T-073, T-074 | Ninguna (SV-01 a SV-04 cerradas con la recomendación) |
 
 ## Orden en que se hicieron
 

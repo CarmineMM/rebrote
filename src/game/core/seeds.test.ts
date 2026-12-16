@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BOARD, LIVES, OUTBREAKS, SEEDS } from '../config/balance';
 import { createMatch, type MatchState } from './match';
 import { FIRST_OUTBREAK, roundCount, type OutbreakId } from './outbreaks';
+import { NO_JOBS, type Jobs } from './refuge';
 import { roundScript, stepRound } from './rounds';
 import {
   addSeeds,
@@ -37,14 +38,21 @@ function cleared(state: MatchState): MatchState {
  */
 function play(
   random: () => number,
-  { replay = false, lives = LIVES.start, loseAt, outbreak = FIRST_OUTBREAK }: { replay?: boolean; lives?: number; loseAt?: number; outbreak?: OutbreakId } = {},
+  {
+    replay = false,
+    lives = LIVES.start,
+    loseAt,
+    outbreak = FIRST_OUTBREAK,
+    jobs = NO_JOBS,
+    basketRoom,
+  }: { replay?: boolean; lives?: number; loseAt?: number; outbreak?: OutbreakId; jobs?: Jobs; basketRoom?: number } = {},
 ): MatchState {
-  let state: MatchState = { ...createMatch(undefined, 0, outbreak, replay), lives };
+  let state: MatchState = { ...createMatch(undefined, 0, outbreak, replay, undefined, 1, [], {}, jobs), lives };
   while (state.round.phase !== 'won') {
-    if (state.round.index === loseAt) return settleSeeds({ ...state, lives: 0 }, random);
+    if (state.round.index === loseAt) return settleSeeds({ ...state, lives: 0 }, random, 0, false, basketRoom);
     state = stepRound(cleared(state), 16, HOLE_X, random).state;
   }
-  return settleSeeds(state, random);
+  return settleSeeds(state, random, 0, false, basketRoom);
 }
 
 describe('semillas: cada recompensa, al azar entre un porcentaje y otro de su tope (T-020, C-02 y C-03)', () => {
@@ -136,6 +144,9 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       total: subtotal + Math.floor((subtotal * LIVES.start * SEEDS.heartPercent) / 100),
       // Sin el Taller abierto, ninguna victoria da engranajes (T-073).
       gears: 0,
+      // Sin nadie en el semillero, el cesto no suma (T-075).
+      seedbed: 0,
+      seedbedFull: false,
     });
   });
 
@@ -163,6 +174,8 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       giftSeeds: 0,
       total: Math.floor((7 * SEEDS.round * SEEDS.defeatPercent) / 100),
       gears: 0,
+      seedbed: 0,
+      seedbedFull: false,
     });
   });
 
@@ -420,5 +433,39 @@ describe('semillas: el regalo de consuelo de los demas jefes (T-068)', () => {
   it('Michelangelo y Melissa (T-072) siguen con su regla: sin los 300 de los demas', () => {
     expect(settleSeeds(lostToBoss('michelangelo'), HIGH, 0).seeds.payout?.giftSeeds).toBe(500);
     expect(settleSeeds(lostToBoss('melissa'), HIGH, 0).seeds.payout?.giftSeeds).toBe(500);
+  });
+});
+
+describe('semillas: lo que el semillero echa al cesto (T-075, RF-11, SV-04)', () => {
+  it('ganada: 3 por superviviente del semillero por cada ronda superada, sin la del jefe; no va en lo cobrado', () => {
+    const rounds = roundCount(FIRST_OUTBREAK) - 1;
+    const without = play(HIGH).seeds.payout;
+    const payout = play(HIGH, { jobs: { seedbed: 2 } }).seeds.payout;
+    expect(payout?.rounds).toBe(rounds);
+    expect(payout?.seedbed).toBe(2 * 3 * rounds);
+    expect(payout?.seedbedFull).toBe(false);
+    expect(payout?.total).toBe(without?.total);
+  });
+
+  it('un brote de 8 rondas ganado con 2 en el semillero da 42; con 3, 63', () => {
+    const eight = OUTBREAKS.find((outbreak) => roundCount(outbreak.id) === 8)?.id;
+    expect(eight).toBeDefined();
+    expect(play(HIGH, { outbreak: eight, jobs: { seedbed: 2 } }).seeds.payout?.seedbed).toBe(42);
+    expect(play(HIGH, { outbreak: eight, jobs: { seedbed: 3 } }).seeds.payout?.seedbed).toBe(63);
+  });
+
+  it('perdida tambien produce, por las rondas superadas; perder en la ronda 1 no', () => {
+    expect(play(HIGH, { loseAt: 6, jobs: { seedbed: 2 } }).seeds.payout?.seedbed).toBe(36);
+    expect(play(HIGH, { loseAt: 0, jobs: { seedbed: 2 } }).seeds.payout).toMatchObject({ seedbed: 0, seedbedFull: false });
+  });
+
+  it('con el cesto casi lleno, echa lo que cabe y avisa de que se lleno', () => {
+    expect(play(HIGH, { jobs: { seedbed: 2 }, basketRoom: 10 }).seeds.payout).toMatchObject({ seedbed: 10, seedbedFull: true });
+    expect(play(HIGH, { jobs: { seedbed: 2 }, basketRoom: 0 }).seeds.payout).toMatchObject({ seedbed: 0, seedbedFull: true });
+  });
+
+  it('una partida ya cobrada no vuelve a echar nada: lo apuntado se queda como estaba', () => {
+    const settled = play(HIGH, { jobs: { seedbed: 2 } });
+    expect(settleSeeds(settled, HIGH, 0, false, 200)).toBe(settled);
   });
 });

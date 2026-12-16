@@ -657,6 +657,37 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [ui('switch_003'), ui('switch_006', { delayMs: 90 }), ui('maximize_002', { delayMs: 180 })],
     ],
   },
+  survivorsArrive: {
+    about: 'Llegan supervivientes al Refugio (T-075): unos pasos sobre la madera que entran y una cancioncilla de bienvenida',
+    pick: [
+      impact('footstep_wood_000', { gainDb: -4 }),
+      impact('footstep_wood_001', { delayMs: 170, gainDb: -4 }),
+      impact('footstep_wood_002', { delayMs: 340, gainDb: -4 }),
+      jingle('jingles_PIZZI03', { delayMs: 420, gainDb: -3 }),
+    ],
+    alternatives: [
+      [rpg('doorOpen_1', { gainDb: -6 }), jingle('jingles_STEEL03', { delayMs: 260, gainDb: -3 })],
+      [impact('footstep_grass_000'), impact('footstep_grass_002', { delayMs: 200 }), ui('confirmation_004', { delayMs: 380 })],
+    ],
+  },
+  survivorMove: {
+    about: 'Mover a un superviviente de oficio o a descansar (T-075): el roce de la ropa y un paso suave',
+    pick: [rpg('cloth2', { lengthMs: 220, fadeOutMs: 100, gainDb: -2 }), ui('drop_002', { delayMs: 70, gainDb: -6 })],
+    alternatives: [impact('footstep_wood_003', { gainDb: -3 }), [ui('pluck_002', { rate: 0.9 }), rpg('cloth1', { lengthMs: 180, fadeOutMs: 80, gainDb: -8 })]],
+  },
+  basketCollect: {
+    about: 'Recoger el cesto del semillero (T-075): las semillas caen en la bolsa de cuero y un tintineo alegre',
+    pick: [rpg('handleSmallLeather'), ui('maximize_004', { delayMs: 140, gainDb: -4 })],
+    alternatives: [[rpg('dropLeather'), ui('confirmation_001', { delayMs: 120, gainDb: -2 })], [rpg('handleSmallLeather2'), jingle('jingles_PIZZI00', { delayMs: 100, gainDb: -6 })]],
+  },
+  refugeExpand: {
+    about: 'Ampliar el Refugio (T-075): unos martillazos en la madera, al montar un puesto o hacer sitio, y un arpegio que sube',
+    pick: [impact('impactPlank_medium_000', { gainDb: -3 }), impact('impactPlank_medium_002', { delayMs: 150, gainDb: -5 }), ui('maximize_006', { delayMs: 300, gainDb: -3 })],
+    alternatives: [
+      [impact('impactWood_heavy_000', { gainDb: -6 }), impact('impactWood_heavy_002', { delayMs: 180, gainDb: -8 }), ui('confirmation_003', { delayMs: 320 })],
+      [rpg('chop'), rpg('chop', { delayMs: 160, rate: 1.1 }), ui('maximize_002', { delayMs: 300 })],
+    ],
+  },
 };
 
 /**

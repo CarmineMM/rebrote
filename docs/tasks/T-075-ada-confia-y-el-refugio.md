@@ -1,6 +1,6 @@
 # [Refugio] Ada confía: llegan los supervivientes, el sitio y el semillero
 
-- **Estado:** Pendiente
+- **Estado:** Completada (16 dic 2026, 0.23.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-073 (los engranajes) y T-074 (el Invernadero nuevo)
@@ -35,54 +35,64 @@ Hoy (comprobado el 15 dic 2026, en 0.21.7):
 
 ## 4. Decisiones pendientes
 
-Cerradas por Carmine el 15 dic 2026 (RF-01 a RF-11 de la spec 10): se llaman supervivientes; Ada trae 3; se produce por rondas superadas; los oficios se abren con 3, 5, 8 y 11 supervivientes; el reparto se cambia gratis en el Invernadero y el brote usa el reparto con el que empezó; el sitio se paga con semillas y los puestos con engranajes; el guion de "Ada confía" es el de la spec.
+Cerradas por Carmine el 15 dic 2026 (RF-01 a RF-11 de la spec 10): se llaman supervivientes; Ada trae 3; se produce por rondas superadas; los oficios se abren con 3, 5, 8 y 11 supervivientes; el reparto se cambia gratis en el Invernadero y el brote usa el reparto con el que empezó; el sitio se paga con semillas y los puestos con engranajes; el guion de "Ada confía" es el de la spec. SV-01 a SV-04, cerradas por Carmine el 16 dic 2026 con la recomendación.
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| SV-01 | ¿Cómo se ven los supervivientes? | a) Figuritas sencillas, todas parecidas, con un detalle del oficio (un cesto, un catalejo, una llave, una bolsa); sin cara detallada ni nombre. b) Solo un número en cada oficio | a): se tiene que ver gente, pero no hacen falta personajes | Carmine |
-| SV-02 | ¿Quién los recibe en el Refugio? | a) Boxer, que no tiene sitio propio en el Invernadero: explica el Refugio la primera vez; b) Ada; c) nadie | a): Patty tiene su laboratorio y Ada su taller | Carmine |
-| SV-03 | ¿Dónde va cada superviviente al llegar? | a) Al semillero, si tiene puesto libre, y si no, a descansar; el jugador los mueve después. b) A descansar siempre | a): el Refugio produce desde el primer momento y enseña solo para qué sirve | Carmine |
-| SV-04 | ¿Se cuenta la ronda del jefe para producir? | a) No: cuentan las mismas rondas que dan semillas; b) sí | a): se reutiliza la cuenta que ya existe | Carmine |
+| SV-01 | ¿Cómo se ven los supervivientes? | **Cerrada (16 dic 2026): a).** a) Figuritas sencillas, todas parecidas, con un detalle del oficio (un cesto, un catalejo, una llave, una bolsa); sin cara detallada ni nombre. b) Solo un número en cada oficio | a): se tiene que ver gente, pero no hacen falta personajes | **Carmine (16 dic 2026)** |
+| SV-02 | ¿Quién los recibe en el Refugio? | **Cerrada (16 dic 2026): a).** a) Boxer, que no tiene sitio propio en el Invernadero: explica el Refugio la primera vez; b) Ada; c) nadie | a): Patty tiene su laboratorio y Ada su taller | **Carmine (16 dic 2026)** |
+| SV-03 | ¿Dónde va cada superviviente al llegar? | **Cerrada (16 dic 2026): a).** a) Al semillero, si tiene puesto libre, y si no, a descansar; el jugador los mueve después. b) A descansar siempre | a): el Refugio produce desde el primer momento y enseña solo para qué sirve | **Carmine (16 dic 2026)** |
+| SV-04 | ¿Se cuenta la ronda del jefe para producir? | **Cerrada (16 dic 2026): a).** a) No: cuentan las mismas rondas que dan semillas; b) sí | a): se reutiliza la cuenta que ya existe | **Carmine (16 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
 ### La historia
 
-- [ ] Al vencer a Melissa por primera vez salen las seis viñetas de "Ada confía" (spec 10, parte 2), antes del aviso de beta si el brote 6 sigue siendo el último.
-- [ ] Quien ya venció a Melissa las ve una vez al entrar al Invernadero, como pasó con las de Morris.
-- [ ] Se vuelven a ver desde "Historia", en su sitio, con su título.
-- [ ] Al acabarlas, el Refugio se abre con 3 supervivientes y sitio para 3, y se avisa ("¡Refugio abierto!").
+- [x] Al vencer a Melissa por primera vez salen las seis viñetas de "Ada confía" (spec 10, parte 2), antes del aviso de beta si el brote 6 sigue siendo el último.
+- [x] Quien ya venció a Melissa las ve una vez al entrar al Invernadero, como pasó con las de Morris.
+- [x] Se vuelven a ver desde "Historia", en su sitio, con su título.
+- [x] Al acabarlas, el Refugio se abre con 3 supervivientes y sitio para 3, y se avisa ("¡Refugio abierto!").
 
 ### Supervivientes, sitio y reparto
 
-- [ ] El Refugio enseña cuántos supervivientes hay y cuántos caben ("3 de 3").
-- [ ] El sitio se amplía con semillas a 5, 8, 11 y 15, con los precios de la spec. Sin semillas suficientes, el botón sale gris y el precio en rojo. Dos clics seguidos no cobran dos veces.
-- [ ] Cada oficio enseña sus puestos, quién está en ellos y lo que da con esa gente. Empieza con 2 puestos; el 3.º, el 4.º y el 5.º se montan con engranajes.
-- [ ] Se mueve a un superviviente de un oficio a otro, o a descansar, cuando se quiera y gratis. No se puede poner a más gente que puestos.
-- [ ] Los oficios que aún no se abren (exploradores, banco del taller y recaderos) se ven cerrados, con cuántos supervivientes hacen falta.
-- [ ] Al empezar un brote, la partida se queda con el reparto de ese momento. Cambiarlo con una partida a medias no la cambia; "Jugar otra vez" repite el de la partida que acaba.
+- [x] El Refugio enseña cuántos supervivientes hay y cuántos caben ("3 de 3").
+- [x] El sitio se amplía con semillas a 5, 8, 11 y 15, con los precios de la spec. Sin semillas suficientes, el botón sale gris y el precio en rojo. Dos clics seguidos no cobran dos veces.
+- [x] Cada oficio enseña sus puestos, quién está en ellos y lo que da con esa gente. Empieza con 2 puestos; el 3.º, el 4.º y el 5.º se montan con engranajes.
+- [x] Se mueve a un superviviente de un oficio a otro, o a descansar, cuando se quiera y gratis. No se puede poner a más gente que puestos.
+- [x] Los oficios que aún no se abren (exploradores, banco del taller y recaderos) se ven cerrados, con cuántos supervivientes hacen falta.
+- [x] Al empezar un brote, la partida se queda con el reparto de ese momento. Cambiarlo con una partida a medias no la cambia; "Jugar otra vez" repite el de la partida que acaba.
 
 ### El semillero
 
-- [ ] Se abre con 3 supervivientes: al llegar los de Ada.
-- [ ] Al acabar una partida, ganada o perdida, el cesto suma 3 semillas por cada superviviente que estaba en el semillero al empezarla y por cada ronda superada (SV-04).
-- [ ] El cesto guarda hasta 200. Lleno, no suma más, y se avisa en el Invernadero.
-- [ ] La pantalla de fin de partida dice lo que fue al cesto ("El semillero guardó 63 semillas"), aparte de lo cobrado.
-- [ ] En el Refugio, "Recoger" pasa lo del cesto al saldo de semillas y lo deja vacío. Con el cesto vacío, el botón no hace nada.
-- [ ] Una partida acabada que se recrea no suma dos veces.
+- [x] Se abre con 3 supervivientes: al llegar los de Ada.
+- [x] Al acabar una partida, ganada o perdida, el cesto suma 3 semillas por cada superviviente que estaba en el semillero al empezarla y por cada ronda superada (SV-04).
+- [x] El cesto guarda hasta 200. Lleno, no suma más, y se avisa en el Invernadero.
+- [x] La pantalla de fin de partida dice lo que fue al cesto ("El semillero guardó 63 semillas"), aparte de lo cobrado.
+- [x] En el Refugio, "Recoger" pasa lo del cesto al saldo de semillas y lo deja vacío. Con el cesto vacío, el botón no hace nada.
+- [x] Una partida acabada que se recrea no suma dos veces.
 
 ### Calidad
 
-- [ ] Reglas en `core`, puras y con test; números en `balance` (regla 2), PROVISIONAL. Los umbrales y los oficios son datos: añadir un oficio no pide tocar las reglas.
-- [ ] Sube `PROGRESS_VERSION` y, si cambia `MatchState`, `SAVE_VERSION` (reglas 8 y 11). Sin migraciones.
-- [ ] Todo lo del Refugio va en el progreso del jugador, dentro de su perfil (regla 13).
-- [ ] La simulación (`npm run sim`) da lo mismo que antes: el Refugio no cambia la dificultad.
-- [ ] Sonidos con alternativas (regla 10): llegar supervivientes, mover a uno, recoger el cesto y ampliar.
-- [ ] Textos en español e inglés (regla 6), con "supervivientes" (*survivors*).
-- [ ] El Refugio cabe en 1600 × 900, 812 × 375 y 568 × 320.
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12: da al jugador algo nuevo que hacer, versión menor) y línea nueva en `CHANGELOG.md`.
+- [x] Reglas en `core`, puras y con test; números en `balance` (regla 2), PROVISIONAL. Los umbrales y los oficios son datos: añadir un oficio no pide tocar las reglas.
+- [x] Sube `PROGRESS_VERSION` y, si cambia `MatchState`, `SAVE_VERSION` (reglas 8 y 11). Sin migraciones.
+- [x] Todo lo del Refugio va en el progreso del jugador, dentro de su perfil (regla 13).
+- [x] La simulación (`npm run sim`) da lo mismo que antes: el Refugio no cambia la dificultad.
+- [x] Sonidos con alternativas (regla 10): llegar supervivientes, mover a uno, recoger el cesto y ampliar.
+- [x] Textos en español e inglés (regla 6), con "supervivientes" (*survivors*).
+- [x] El Refugio cabe en 1600 × 900, 812 × 375 y 568 × 320.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12: da al jugador algo nuevo que hacer, versión menor) y línea nueva en `CHANGELOG.md`.
+
+Hecho el 16 dic 2026. Cómo quedó:
+- **Reglas** en `src/game/core/refuge.ts` (con test): el Refugio (`Refuge`: supervivientes, "de camino", sitio, puestos, reparto, oficios abiertos y cesto), llegar (`arrive`, SV-03), mover (`moveSurvivor`), ampliar (`growRoom`), montar (`addPost`), producir (`seedbedHarvest`) y recoger (`collectBasket`). Números en `REFUGE` (`src/game/config/balance/refuge.ts`), PROVISIONAL. Los oficios son las claves de `REFUGE.trades`: uno nuevo no toca las reglas.
+- **Se abre con la historia:** apuntar "Ada confía" como vista (`REFUGE_STORY`) abre el Refugio en la misma escritura del progreso (`recordStory`). Volver a verla desde "Historia" no trae a nadie más.
+- **La partida** guarda su reparto en `MatchState.jobs` (`SAVE_VERSION` 21); "Jugar otra vez" lo repite. Lo que echa el semillero va en el cobro (`SeedPayout.seedbed` y `seedbedFull`, `settleSeeds` con lo que cabe en el cesto), así que una partida recreada no suma otra vez. `Progress.refuge` (`PROGRESS_VERSION` 8).
+- **Pantallas** en `src/ui/refuge/`: el panel (`RefugePanel`), las figuritas (`Survivor`, SV-01), "¡Refugio abierto!" (`RefugeNotice`, entre las viñetas y el aviso de beta) y la línea de fin de partida (`SeedbedEarned`). Estilos en `src/styles/refuge.css`. Boxer explica el Refugio con sus frases de ayuda (SV-02): no es una `Feature` de ronda, así que no lleva tour (regla 9), como el Taller.
+- **Plano:** el rótulo del Refugio lleva el punto dorado con algo en el cesto y "¡Cesto lleno!" con el cesto lleno.
+- **Sonido:** `survivorsArrive`, `survivorMove`, `basketCollect` y `refugeExpand` (ampliar el sitio y montar un puesto), con dos alternativas cada uno en `/tests/sonidos.html` para elegir de oído; los decide `refugeCue`.
+- **Simulación:** `npm run sim` da exactamente lo mismo que en `main` (comparada la salida entera). Ojo: en los dos falla ya una comprobación del brote 3 que no es de esta task (Brain "sin mejoras": gana 3 de 10 y se espera 2 como mucho).
+- **Probado** en Chrome sin ventana a 1600 × 900, 812 × 375 y 568 × 320, en español e inglés: el Refugio cabe sin desplazarse en los tres; las acciones de verdad (mover, recoger dos veces, ampliar, montar), "¡Refugio abierto!" tras saltar las viñetas, "¡Cesto lleno!" en el plano y la línea del semillero en la victoria y la derrota (también a 568 × 320). Para dejar un progreso guardado antes de cargar el juego, `scripts/pantalla/captura.ts` tiene ahora `--antes` (`docs/guias/pruebas.md`).
 
 ## 6. Casos límite y riesgos
 

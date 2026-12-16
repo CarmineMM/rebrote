@@ -26,6 +26,7 @@ El script se ejecuta desde la raíz del repo con el `node` del equipo, que corre
 | `--calidad low` | Nivel gráfico fijo. En Automático el juego baja de nivel por los pocos fps y recrea la escena a mitad de prueba | `medium` |
 | `--idioma en` | Idioma | `es` |
 | `--limpiar` | Borra todo lo guardado antes (partida, perfiles, tours vistos): "Nueva partida" no pide confirmar | No |
+| `--antes "..."` o `--antes-archivo f.js` | Cuerpo de una función asíncrona que se ejecuta en el origen del juego antes de cargarlo, con los ajustes ya puestos (T-075): para dejar guardado un progreso o una partida, con `localStorage` o con los módulos del juego (`await import('/src/game/progress.ts')`) | Nada |
 | `--espera 8000` | Ms que espera tras irse la pantalla de carga | `4000` |
 | `--eval "..."` o `--eval-archivo f.js` | Cuerpo de una función asíncrona que se ejecuta en la página; lo que devuelve sale en JSON | Nada |
 | `--despues "..."` o `--despues-archivo f.js` | Si el `--eval` devuelve `clic: { x, y }` (o `doble: true`), el script hace ese clic de verdad y luego ejecuta esto | Nada |

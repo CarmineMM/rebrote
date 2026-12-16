@@ -10,6 +10,7 @@ import { baseLevelFromParam } from './game/core/baseLevel';
 import { powersFromParam, type PowerId } from './game/core/powers';
 import { carriedLoadout } from './game/core/shop';
 import { upgradesFromParam } from './game/core/workshop';
+import { matchJobs } from './game/core/refuge';
 import { isGreenhouseOpen } from './game/core/route';
 import { NORMAL_SPEED, nextSpeed, type GameSpeed } from './game/core/speed';
 import { reachedAct } from './game/core/acts';
@@ -79,6 +80,7 @@ import { StoryOverlay } from './ui/story/StoryOverlay';
 import { useRemark } from './ui/story/useRemark';
 import { useStory } from './ui/story/useStory';
 import { BetaNotice } from './ui/beta/BetaNotice';
+import { RefugeNotice, useRefugeNotice } from './ui/refuge/RefugeNotice';
 import { betaNoticeShows, useBetaNotice } from './ui/beta/useBetaNotice';
 
 /**
@@ -124,7 +126,7 @@ const SCENE_OF: Record<GameScreen, string> = { title: SCENES.title, board: SCENE
  * menu se meten en lo que se ve (`useKeyboardArea`). En el brote 4 (T-043, el giro) hay ademas viñetas al empezar, en la
  * ronda 5 y al caer Morris, y comentarios de una linea en la preparacion que no paran el juego (`useRemark`). Al vencer
  * al ultimo brote del juego sale una vez el aviso de beta (T-044), tras las viñetas y antes de la victoria; quien ya lo
- * habia vencido lo ve al entrar al Invernadero.
+ * habia vencido lo ve al entrar al Invernadero. Tras las de Melissa, antes, sale "¡Refugio abierto!" (T-075).
  */
 export function App() {
   const t = useText();
@@ -190,13 +192,16 @@ export function App() {
   const over = lost || won;
   /** Se vencio al jefe del brote: lo que Boxer cuenta de el sale antes de la victoria (T-031). */
   const wonOutbreak = onBoard && won && !lost ? (round?.outbreak ?? FIRST_OUTBREAK) : null;
+  /** "¡Refugio abierto!" (T-075): tras las viñetas de "Ada confia", antes del aviso de beta y de la victoria. */
+  const { open: refugeOpen, storySeen: refugeStorySeen, close: closeRefuge } = useRefugeNotice();
   /** Una secuencia vista: el progreso cambio y, si preguntaba el nombre y no lo dio, Boxer le pone el apodo (T-033). */
   const storySeen = useCallback((id: StoryId) => {
     setProgress(playerProgress.read());
+    refugeStorySeen(id);
     const player = profiles.active();
     const fallback = nameAfterStory(id, player.name);
     if (fallback) setPlayerList(profiles.rename(player.id, fallback));
-  }, []);
+  }, [refugeStorySeen]);
   // Viñetas de la historia (T-031): la apertura, lo que cuenta Boxer al caer Creeper y Patty en el Invernadero.
   const story = useStory({
     player: playerList.active,
@@ -231,7 +236,8 @@ export function App() {
     greenhouse: screen === 'title' && inGreenhouse,
     defeated: progress.defeated,
   });
-  const betaOn = betaNoticeShows(beta.open, storyOn, ready);
+  const refugeOn = refugeOpen && !storyOn && ready;
+  const betaOn = betaNoticeShows(beta.open, storyOn || refugeOpen, ready);
   const closeBeta = beta.close;
   /** Cierra el aviso. En el Invernadero el foco vuelve a su panel (en la victoria lo coge su tarjeta). */
   const dismissBeta = useCallback(() => {
@@ -437,11 +443,11 @@ export function App() {
       setScreen('board');
       // Una partida nueva trae los poderes comprados que el jugador eligio (T-022); en desarrollo, `?poderes=` elige otros.
       // Y sus disparadoras nacen en el nivel base comprado (T-023); en desarrollo, `?nivelbase=` elige otro. Sus ballestas
-      // llevan las mejoras del Taller (T-073); en desarrollo, `?taller=C,V` (pasos de la cuerda y del virote).
+      // llevan las mejoras del Taller (T-073); en desarrollo, `?taller=C,V` (pasos de la cuerda y del virote). Y el reparto del Refugio (T-075).
       const progress = playerProgress.read();
       const fresh = request.resume
         ? request
-        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel, upgrades: DEV_UPGRADES ?? progress.upgrades };
+        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel, upgrades: DEV_UPGRADES ?? progress.upgrades, jobs: matchJobs(progress.refuge) };
       EventBus.emit(GameEvents.matchRequested, fresh);
       if (settings.fullscreen) fullscreen.enter();
     },
@@ -599,7 +605,7 @@ export function App() {
       <GameCanvas quality={level} language={settings.language} screen={screen} place={scenePlace} paused={halted} asleep={needsLandscape} />
 
       {screen === 'title' && (
-        <TitleScreen greenhouse={inGreenhouse} player={playerName(t, player)} inert={storyOn || betaOn}>
+        <TitleScreen greenhouse={inGreenhouse} player={playerName(t, player)} inert={storyOn || betaOn || refugeOn}>
           {inGreenhouse ? (
             <Greenhouse
               saved={saved}
@@ -611,7 +617,7 @@ export function App() {
               lab={lab}
               onReplay={story.replay}
               onBack={() => setPlace('cover')}
-              quiet={storyOn || betaOn}
+              quiet={storyOn || betaOn || refugeOn}
               name={player.name}
             />
           ) : (
@@ -750,9 +756,10 @@ export function App() {
 
       {onBoard && lost && <DefeatScreen round={round} loss={loss} onRestart={restart} onMenu={exitToCover} />}
 
+      {refugeOn && <RefugeNotice onClose={closeRefuge} />}
       {betaOn && <BetaNotice onShown={beta.shown} onClose={dismissBeta} />}
 
-      {onBoard && won && !lost && !storyOn && !beta.open && (
+      {onBoard && won && !lost && !storyOn && !refugeOpen && !beta.open && (
         <VictoryScreen
           outbreak={round?.outbreak ?? FIRST_OUTBREAK}
           rounds={round?.total ?? 0}

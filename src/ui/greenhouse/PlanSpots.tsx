@@ -2,9 +2,9 @@
  * Los sitios del plano del Invernadero que se tocan (T-074, IV-03): un boton por sitio, del tamano de su caja en el mundo
  * y en el mismo encuadre que la camara de la escena, con su rotulo colgado encima. La escena pinta lo que hay debajo.
  *
- * El rotulo lleva "¡Nuevo!" en un sitio recien abierto hasta que se entra, y un punto dorado si hay algo que hacer dentro
- * (una mejora del Taller que ya se puede pagar). Con el aviso de que el Invernadero ha crecido abierto, los sitios nuevos
- * laten para que se vean.
+ * El rotulo lleva "¡Nuevo!" en un sitio recien abierto hasta que se entra, un punto dorado si hay algo que hacer dentro
+ * (una mejora del Taller que ya se puede pagar o semillas en el cesto del Refugio) y, si algo pide ir ya, su aviso (el
+ * cesto lleno, T-075). Con el aviso de que el Invernadero ha crecido abierto, los sitios nuevos laten para que se vean.
  */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { GREENHOUSE, type Box, type GreenhouseSite } from '../../game/view/greenhouseArt';
@@ -57,6 +57,8 @@ interface PlanSpotsProps {
   fresh: readonly GreenhouseSite[];
   /** Con algo que hacer dentro: llevan el punto dorado. */
   news: readonly GreenhouseSite[];
+  /** Lo que pide ir ya a un sitio, escrito en su rotulo: el cesto lleno del Refugio (T-075). */
+  alerts?: Partial<Record<GreenhouseSite, string>>;
   /** El aviso de que el Invernadero ha crecido esta abierto: los nuevos laten. */
   pointing: boolean;
   /** Se ha ido a un sitio: los rotulos se apagan y no se pueden tocar. */
@@ -64,7 +66,7 @@ interface PlanSpotsProps {
   onOpen: (site: GreenhouseSite, button: HTMLButtonElement) => void;
 }
 
-export function PlanSpots({ sites, fresh, news, pointing, away, onOpen }: PlanSpotsProps) {
+export function PlanSpots({ sites, fresh, news, alerts = {}, pointing, away, onOpen }: PlanSpotsProps) {
   const t = useText();
   const view = useWorldView();
   const unit = typeof window === 'undefined' ? 1 : window.innerWidth / view.width;
@@ -80,9 +82,10 @@ export function PlanSpots({ sites, fresh, news, pointing, away, onOpen }: PlanSp
             style={placeAt(view, GREENHOUSE.spots[site])}
             onClick={(event) => onOpen(site, event.currentTarget)}
           >
-            <SiteSign site={site} dot={news.includes(site)} dotLabel={site === 'workshop' ? t.workshop.ready : undefined}>
+            <SiteSign site={site} dot={news.includes(site)} dotLabel={site === 'workshop' ? t.workshop.ready : site === 'refuge' ? t.refuge.ready : undefined}>
               {t.greenhouse.sites[site]}
               {isFresh && <span className="site-fresh">{t.greenhouse.fresh}</span>}
+              {alerts[site] && !isFresh && <span className="site-fresh is-alert">{alerts[site]}</span>}
             </SiteSign>
           </button>
         );

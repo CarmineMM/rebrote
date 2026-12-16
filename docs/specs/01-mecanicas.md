@@ -27,6 +27,11 @@
 | Engranajes | La moneda permanente de los artilugios de Ada (T-073, ADR-0031): se ganan al vencer brotes desde la primera victoria contra Melissa y se gastan en el Taller de Ada. En inglés, *Gears*; en el código, `gears` |
 | Taller de Ada | Donde se mejoran los artilugios con engranajes, en el Invernadero junto al Laboratorio de Patty; se abre al vencer a Melissa por primera vez (T-073). En inglés, *Ada's Workshop*; en el código, `workshop` |
 | Mejora | Lo que se compra en el Taller para un artilugio: la cuerda (recarga) y el virote (daño) de la ballesta, de 5 pasos cada una (T-073). No es un nivel: se cuenta en pasos ("Cuerda 2 de 5"), sin medallita ni premio cada 5 niveles. El botón dice "Mejorar". En inglés, *upgrade*; en el código, `upgrades` |
+| Superviviente | La gente del Refugio (T-075, RF-01; "vecinos" se descartó): sin nombre ni cara propia, se cuentan. Los primeros los manda Ada tras "Ada confía". En inglés, *survivor*; en el código, `survivors` |
+| Refugio | El sitio del Invernadero donde viven los supervivientes y se les da trabajo (T-075). En inglés, *Refuge*; en el código, `refuge` |
+| Sitio | Cuántos supervivientes caben en el Refugio ("3 de 3"); lo amplía Patty con semillas (T-075). En inglés, *room* |
+| Oficio, puesto | Cada lugar de trabajo del Refugio (semillero, exploradores, banco del taller y recaderos) y cada hueco de un oficio para un superviviente; los puestos los monta Ada con engranajes (T-075). En inglés, *job* y *spot*; en el código, `trade` y `posts` |
+| Semillero, cesto, recoger | El primer oficio: produce semillas por rondas superadas y las guarda en su cesto, de donde se recogen en el Refugio (T-075). En inglés, *seedbed*, *basket* y *collect* |
 
 No se usa la palabra "combinar": se confundía con fusionar.
 
@@ -80,7 +85,7 @@ Desde T-059 las reglas están partidas por tema en `mecanicas/`. Toda task lee e
 | Jefes: Creeper, Elk Cloner, Brain, Morris, Michelangelo y Melissa; las reglas de los que avanzan por el tablero (T-061) y de los que esperan en él (T-065) | `mecanicas/jefes.md` |
 | Infundir, escudo, inventos, fuego, hielo, fusionar, arrancar, nivel y ficha de información | `mecanicas/plantas.md` |
 | Artilugios de Ada: la ballesta (T-064) y sus mejoras (T-073) | `mecanicas/artilugios.md` |
-| Menú de inicio y partida guardada, Invernadero y ruta, progreso permanente, semillas, engranajes, Laboratorio de Patty, Taller de Ada, nivel base, jugadores, tours, viñetas y nombre del jugador | `mecanicas/interfaz-y-progreso.md` |
+| Menú de inicio y partida guardada, Invernadero y ruta, progreso permanente, semillas, engranajes, Laboratorio de Patty, Taller de Ada, Refugio (T-075), nivel base, jugadores, tours, viñetas y nombre del jugador | `mecanicas/interfaz-y-progreso.md` |
 | Reglas ya implementadas (cómo quedó cada una, task a task) | `mecanicas/historial.md` |
 
 ## Decisiones pendientes

@@ -2,7 +2,7 @@
  * El Refugio de mentira de las maquetas del Invernadero nuevo (T-074): 5 supervivientes, sitio para 8, dos oficios
  * abiertos (el semillero, con su cesto por recoger, y los exploradores) y dos cerrados, con los numeros de la spec.
  *
- * Solo ensena como se veria el sitio: las reglas del Refugio llegan con T-075 a T-077 (`docs/specs/10-taller-y-refugio.md`,
+ * Solo ensena como se veria el sitio: el de verdad es `src/ui/refuge/RefugePanel.tsx` (T-075; `docs/specs/10-taller-y-refugio.md`,
  * parte 3). Recoger el cesto, ampliar el sitio y montar un puesto mas cambian los saldos de la maqueta; mover a la gente
  * de oficio no se hace aqui. Los supervivientes son figuritas sin nombre ni cara propia, hechas con SVG. Solo para
  * desarrollo: textos en espanol sin `src/i18n/`.

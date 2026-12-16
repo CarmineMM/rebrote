@@ -1,7 +1,7 @@
 /**
  * Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`),
  * `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`). Desde T-064, tambien lo montado:
- * los artilugios (`Crossbow`, en `gadgets.ts`).
+ * los artilugios (`Crossbow`, en `gadgets.ts`). Desde T-075, el reparto del Refugio con que empezo (`jobs`).
  */
 import { BOARD, COSTS, LIVES, MINE, SHIELD, UPROOT } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
@@ -24,6 +24,7 @@ import {
 } from './plants';
 import { NO_BASE_LEVEL, isBaseLevel } from './baseLevel';
 import { NO_UPGRADES, isUpgrades, type Upgrades } from './workshop';
+import { NO_JOBS, isJobs, type Jobs } from './refuge';
 import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
 import { createCrossbow, gadgetMaxHp, isGadgetKind, type Bolt, type Crossbow, type GadgetKind } from './gadgets';
 import { loadoutSlots, type CarriedPower, type PowerSlot } from './powers';
@@ -128,6 +129,11 @@ export interface MatchState {
    */
   readonly upgrades: Upgrades;
   /**
+   * Cuantos supervivientes del Refugio trabajaban en cada oficio al empezar la partida (T-075, RF-05): lo que produce al
+   * acabarla (el semillero, `seedbedYield`). No cambia aunque se cambie el reparto con la partida a medias.
+   */
+  readonly jobs: Jobs;
+  /**
    * Lo que la partida trae desbloqueado desde la ronda 1 por brotes posteriores ya vencidos (norma ES-03, T-037:
    * `carriedFeatures`). Se decide al empezarla y no cambia, aunque se venza otro brote con ella a medias.
    */
@@ -162,6 +168,7 @@ export interface MatchState {
  * que salen de la tienda y se eligen antes del brote; sin el, ninguno. `baseLevel`, el nivel con el que nacen sus
  * disparadoras (T-023); sin el, el 1. `carried`, lo que trae desbloqueado de brotes posteriores ya vencidos (ES-03,
  * `carriedFeatures`); sin el, nada. `upgrades`, las mejoras del Taller de Ada para sus ballestas (T-073); sin ellas, ninguna.
+ * `jobs`, el reparto del Refugio (T-075); sin el, nadie trabaja.
  */
 export function createMatch(
   balance?: number,
@@ -172,9 +179,11 @@ export function createMatch(
   baseLevel = NO_BASE_LEVEL,
   carried: readonly Feature[] = [],
   upgrades: Upgrades = NO_UPGRADES,
+  jobs: Jobs = NO_JOBS,
 ): MatchState {
   if (!isBaseLevel(baseLevel)) throw new Error(`Nivel base invalido: ${baseLevel}`);
   if (!isUpgrades(upgrades)) throw new Error(`Mejoras invalidas: ${JSON.stringify(upgrades)}`);
+  if (!isJobs(jobs)) throw new Error(`Reparto invalido: ${JSON.stringify(jobs)}`);
   const start = balance ?? outbreakScript(outbreak).startingBalance;
   assertWholeAmount(start);
   const plants = Array.from({ length: BOARD.lanes }, () => Array.from({ length: BOARD.columns }, (): Sown | null => null));
@@ -192,6 +201,7 @@ export function createMatch(
     powers: loadoutSlots(loadout),
     baseLevel,
     upgrades: { ...upgrades },
+    jobs: { ...jobs },
     carried: [...carried],
     round: createRound(outbreak, roundIndex),
     incomeMs: 0,

@@ -23,7 +23,8 @@ export type ScriptedStoryId =
   | 'morrisDebate'
   | 'morrisDown'
   | 'leaving'
-  | 'michelangeloDown';
+  | 'michelangeloDown'
+  | 'adaTrusts';
 
 /**
  * Lo que cuenta Boxer del virus de verdad antes de cada jefe (T-032, VT-04): una secuencia por brote, `lore:<brote>`, con
@@ -133,6 +134,18 @@ export const STORIES = {
     { id: 'contraptions', speaker: 'ada', expression: 'normal' },
     { id: 'joining', speaker: 'ada', expression: 'happy' },
   ],
+  /**
+   * Al caer Melissa por primera vez (T-075, spec 10, parte 2): Ada confia en ellos y cuenta que escondia a gente en su
+   * taller. Los manda al Invernadero: al acabar (o saltarla) se abre el Refugio con sus supervivientes (`REFUGE_STORY`).
+   */
+  adaTrusts: [
+    { id: 'serious', speaker: 'ada', expression: 'normal' },
+    { id: 'trust', speaker: 'ada', expression: 'doubtful' },
+    { id: 'hiding', speaker: 'ada', expression: 'normal' },
+    { id: 'room', speaker: 'patty', expression: 'happy' },
+    { id: 'hands', speaker: 'boxer', expression: 'normal' },
+    { id: 'sendThem', speaker: 'ada', expression: 'happy' },
+  ],
 } as const satisfies Record<ScriptedStoryId, readonly StoryStep[]>;
 
 /** La viñeta de cada `lore:<brote>`: Boxer, con prisa, en una linea (VT-04). */
@@ -155,12 +168,14 @@ export function storyScript(id: StoryId): readonly StoryStep[] {
 
 /**
  * Las secuencias que salen al vencer por primera vez al jefe de cada brote, en orden. Tras Creeper, la cinematica de la
- * rebelion y luego las viñetas del nombre y del Invernadero (T-049); tras Michelangelo, la llegada de Ada (T-062).
+ * rebelion y luego las viñetas del nombre y del Invernadero (T-049); tras Michelangelo, la llegada de Ada (T-062); tras
+ * Melissa, "Ada confia", que abre el Refugio (T-075).
  */
 export const STORY_AFTER_BOSS: Readonly<Partial<Record<OutbreakId, readonly StoryId[]>>> = {
   creeper: ['rebellion', 'creeperDown'],
   morris: ['morrisDown'],
   michelangelo: ['michelangeloDown'],
+  melissa: ['adaTrusts'],
 };
 
 /**
@@ -239,7 +254,7 @@ export type StoryMoment =
  *   final del giro con Morris, T-043);
  * - en el Invernadero, lo de despues de un jefe que quedo sin ver (quien vencio a Creeper sin verlo, Y-06; quien vio las
  *   viñetas de Creeper antes de T-049 ve una vez la cinematica, MC-11; quien vencio a Michelangelo antes de T-062, la
- *   llegada de Ada) y lo que abre un brote ya empezado sin verlo (`STORY_CATCH_UP`: la salida del refugio, T-057, SA-04),
+ *   llegada de Ada; quien vencio a Melissa antes de T-075, "Ada confia") y lo que abre un brote ya empezado sin verlo (`STORY_CATCH_UP`: la salida del refugio, T-057, SA-04),
  *   todo en el orden de la historia, y despues Patty.
  */
 export function storiesAt(moment: StoryMoment, seen: readonly string[]): StoryId[] {

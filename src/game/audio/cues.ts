@@ -352,6 +352,22 @@ export function gearsCue(earned: number): SfxCue | null {
   return earned > 0 ? centered('gears') : null;
 }
 
+/**
+ * Lo que hace el jugador en el Refugio (T-075), o lo que le pasa: llegan supervivientes, mueve a uno de oficio o a
+ * descansar, recoge el cesto del semillero, amplia el sitio o monta un puesto.
+ */
+export type RefugeAction = 'arrive' | 'move' | 'collect' | 'room' | 'post';
+
+/**
+ * Lo que suena en el Refugio (T-075): al llegar gente, pasos y una bienvenida; al moverla, un roce de ropa; al recoger el
+ * cesto, las semillas en la bolsa; ampliar el sitio y montar un puesto, martillazos (los dos amplian el Refugio). Lo que no
+ * se pudo hacer no suena.
+ */
+export function refugeCue(action: RefugeAction): SfxCue {
+  const id: Record<RefugeAction, SfxId> = { arrive: 'survivorsArrive', move: 'survivorMove', collect: 'basketCollect', room: 'refugeExpand', post: 'refugeExpand' };
+  return centered(id[action]);
+}
+
 /** Voz de cada personaje en las viñetas (T-031; la de Ada, T-062). */
 const VOICE_OF: Record<CharacterId, SfxId> = { boxer: 'voiceBoxer', patty: 'voicePatty', ada: 'voiceAda' };
 

@@ -6,7 +6,7 @@
  *
  * El viaje (la camara que se acerca y se aleja) lo hace la escena. En el movil no cabe de cuerpo entero: su retrato pequeno
  * y la frase van en la barra, en lugar del rotulo. Al volver, todo baja y se desvanece (`leaving`) mientras la camara se
- * aleja. Tambien el Refugio por llegar (`RefugeSoon`), hasta que lleguen los supervivientes (T-075).
+ * aleja. Tambien el Refugio por llegar (`RefugeSoon`), hasta que lleguen los supervivientes (T-075: al ver "Ada confia").
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Progress } from '../../game/progress';
@@ -20,12 +20,12 @@ import { HOST_OF, HOST_TALK, hostLine, hostLines } from './hosts';
 import { SiteSign } from './PlanSpots';
 
 /** La frase de quien lleva el sitio: cual va, como va saliendo y `say` para pasar a la siguiente. */
-function useHostLine(site: GreenhouseSite, name: string | null, paused: boolean) {
+function useHostLine(site: GreenhouseSite, name: string | null, paused: boolean, refugeOpen: boolean) {
   const t = useText();
-  const count = hostLines(t, site).length;
+  const count = hostLines(t, site, refugeOpen).length;
   const [talk, setTalk] = useState({ line: 0, times: 0 });
   const who = HOST_OF[site];
-  const text = hostLine(t, site, talk.line, name);
+  const text = hostLine(t, site, talk.line, name, refugeOpen);
   const speech = useSpeech({
     speaker: who,
     text,
@@ -93,7 +93,7 @@ interface SiteVisitProps {
 export function SiteVisit({ site, progress, gears, name, quiet, leaving, onClose, children }: SiteVisitProps) {
   const t = useText();
   const back = useRef<HTMLButtonElement>(null);
-  const host = useHostLine(site, name, quiet);
+  const host = useHostLine(site, name, quiet, progress.refuge !== null);
   const hostName = t.story.names[host.who];
   const label = t.greenhouse.sites[site];
   useEffect(() => {
@@ -122,7 +122,7 @@ export function SiteVisit({ site, progress, gears, name, quiet, leaving, onClose
   );
 }
 
-/** El Refugio mientras los supervivientes no llegan (hasta T-075): un letrero de lona con lo que vendra. */
+/** El Refugio mientras los supervivientes no llegan (antes de ver "Ada confia", T-075): un letrero de lona con lo que vendra. */
 export function RefugeSoon() {
   const t = useText();
   return (

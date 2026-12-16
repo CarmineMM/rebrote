@@ -13,7 +13,7 @@ Los dos últimos oficios del Refugio. El banco del taller produce engranajes, co
 
 Hoy (comprobado el 15 dic 2026, en 0.21.7):
 
-- El semillero (T-075) ya produce por ronda superada y guarda en un cesto que se recoge. El banco es lo mismo con otra moneda.
+- El semillero (T-075) ya produce por ronda superada y guarda en un cesto que se recoge. El banco es lo mismo con otra moneda: su producción puede ir en el cobro como la del semillero (`seedbedHarvest` y `SeedPayout.seedbed` en `src/game/core/`), y su caja y "Recoger", como el cesto de `src/ui/refuge/RefugePanel.tsx`. El reparto con que empezó la partida, también para los recaderos, es `MatchState.jobs`.
 - Los comentarios que no paran el juego son `REMARKS` (`src/ui/story/remarks.ts`): una frase de un personaje en la preparación de una ronda, en un bocadillo pequeño que se va solo. Los pone `useRemark` (`src/ui/story/useRemark.ts`), que espera si hay algo encima (una viñeta, un tour, un aviso, la pausa). Hoy son solo de la historia, con su ronda fija.
 - Las monedas de la partida son `MatchState.balance`. Las reglas de la partida son puras y la partida guardada es el `MatchState` entero (reglas 1 y 8).
 - La dificultad de cada brote se mide con `npm run sim`, sin nada del Invernadero salvo el nivel base.

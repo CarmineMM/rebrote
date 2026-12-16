@@ -1,6 +1,6 @@
 # Mecánicas: menús, progreso e historia
 
-Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Menú de inicio, Invernadero y ruta, progreso permanente, semillas, engranajes, Laboratorio de Patty, Taller de Ada, nivel base, jugadores, tours, viñetas y nombre del jugador.
+Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Menú de inicio, Invernadero y ruta, progreso permanente, semillas, engranajes, Laboratorio de Patty, Taller de Ada, Refugio, nivel base, jugadores, tours, viñetas y nombre del jugador.
 
 ### Menú de inicio y partida guardada (T-011)
 Decisiones I-01 a I-12 cerradas el 20 nov 2026.
@@ -99,6 +99,22 @@ Decisiones EN-01 a EN-09 cerradas por Carmine el 15 dic 2026. Cómo se hace: ADR
 - **No son niveles (EN-08):** se cuentan en pasos, sin medallita ni premio cada 5 niveles. Al jugador nunca se le dice "nivel", "comprar" ni "tienda".
 - **Las mejoras de la ballesta** (lo que dan, en `artilugios.md`) se copian a la partida al empezarla (EN-09): mejorar con una partida a medias no la cambia, y "Jugar otra vez" repite las de la partida que acaba.
 - **Sonido:** cobrar engranajes en la victoria suena a ruedas que caen (`gears`); mejorar, a cierre de taller (`workshopUpgrade`); el último paso de una mejora, como un desbloqueo.
+
+### Refugio (T-075)
+Decisiones RF-01 a RF-13 cerradas por Carmine el 15 dic 2026 y SV-01 a SV-04 el 16 dic 2026, con la recomendación. Reglas en `src/game/core/refuge.ts`; los valores, como PROVISIONAL en `REFUGE` (`src/game/config/balance/refuge.ts`). Diseño entero en `../10-taller-y-refugio.md` ("Parte 3"). Lo que falta (encontrar supervivientes, los exploradores, enviar a alguien a otro refugio, el banco del taller y los recaderos) llega en T-076 y T-077.
+- **Se abre** al acabar (o saltar) las viñetas de "Ada confía", tras vencer a Melissa por primera vez (`../04-historia.md`). Ada manda a 3 supervivientes y sale "¡Refugio abierto!". Antes, su sitio del plano dice "Por llegar".
+- **Supervivientes:** no tienen nombre ni cara propia (SV-01). Son figuritas redondas, todas parecidas, cada una con su ropa; quien trabaja lleva algo de su oficio en la mano (un cesto con un brote, un catalejo, una llave inglesa o una bolsa) y quien descansa cierra los ojos. Se cuentan: "3 de 3 supervivientes" (cuántos hay y cuántos caben).
+- **Sitio:** empieza en 3 y Patty lo amplía con semillas a 5, 8, 11 y 15 (800, 1600, 3000 y 5000). Quien llega y no cabe espera "de camino" y entra al ampliar (desde T-076: hoy solo llegan los de Ada, que caben).
+- **Oficios:** semillero, exploradores, banco del taller y recaderos, en ese orden. Se abren con 3, 5, 8 y 11 supervivientes (RF-04) y no se vuelven a cerrar. Cerrados, se ven con un candado y cuántos hacen falta. Cada uno empieza con 2 puestos; Ada monta el 3.º, el 4.º y el 5.º con engranajes (10, 20 y 40). Los oficios son datos (`REFUGE.trades`): añadir uno no cambia las reglas.
+- **Al llegar (SV-03),** cada superviviente va al primer oficio abierto con puesto libre; si no hay, descansa. Con los 3 de Ada: 2 al semillero y 1 descansa.
+- **El reparto se cambia gratis cuando se quiera (RF-05),** tocando a la gente: a quien descansa, va al primer oficio con puesto libre; a quien trabaja, vuelve a descansar; un puesto vacío trae a uno que descansa. No se pone a más gente que puestos.
+- **La partida se queda con el reparto de cuando empezó** (`MatchState.jobs`): cambiarlo con una partida a medias no la cambia, y "Jugar otra vez" repite el de la partida que acaba.
+- **El semillero (RF-11, SV-04):** al acabar una partida, ganada o perdida, suma al cesto 3 semillas por superviviente que estaba en él al empezarla y por ronda superada (las mismas rondas que dan semillas: la del jefe no cuenta). Un brote de 8 rondas ganado con 2 da 42; con 3, 63. Abandonar sin acabar no produce, y perder en la ronda 1 tampoco. Va en el cobro de la partida (`SeedPayout.seedbed`): una partida acabada que se recrea no suma otra vez.
+- **El cesto** guarda 200 como mucho; lleno, no suma más. La victoria y la derrota dicen lo que fue al cesto ("El semillero guardó 63 semillas"), aparte de lo cobrado, y si se llenó. En el plano, el rótulo del Refugio lleva el punto dorado si hay algo en el cesto y "¡Cesto lleno!" si está lleno. "Recoger" pasa el cesto al saldo de semillas (sin pasar de su máximo: lo que no cabe se queda) y lo deja vacío; con el cesto vacío, el botón dice "Cesto vacío" y no hace nada.
+- **Dos clics seguidos** nunca cobran dos veces: ampliar, montar y recoger leen el progreso guardado justo antes, como el Laboratorio.
+- **La dificultad no cuenta con el Refugio (RF-09):** la simulación juega sin él.
+- **Sonido:** llegan supervivientes (`survivorsArrive`, pasos y una bienvenida), mover a uno (`survivorMove`), recoger el cesto (`basketCollect`) y ampliar el sitio o montar un puesto (`refugeExpand`, martillazos), todos con `refugeCue`.
+- **En el móvil pequeño (568 × 320)** cabe sin desplazarse: el semillero en dos columnas, con sus botones lado a lado, y los oficios cerrados en fichas cortas con el candado y cuántos hacen falta.
 
 ### Nivel base de la disparadora (T-023)
 Decisiones N-01 a N-06 cerradas: N-01 el 21 nov 2026 y las demás el 22 nov 2026, con la recomendación. Reglas en `src/game/core/baseLevel.ts`; los valores, como PROVISIONAL en `BASE_LEVEL` de `balance.ts`.

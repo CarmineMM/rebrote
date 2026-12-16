@@ -13,6 +13,7 @@ import type { MatchState, Sown } from './core/match';
 import { isOutbreakId, roundCount, type OutbreakId } from './core/outbreaks';
 import { isBaseLevel } from './core/baseLevel';
 import { isUpgrades } from './core/workshop';
+import { isJobs } from './core/refuge';
 import { boltCapacity } from './core/gadgets';
 import { chargesAt, isPowerId, isPowerLevel } from './core/powers';
 import { isFeature } from './core/rounds';
@@ -43,9 +44,10 @@ export const SAVE_KEY = 'partida';
  * con el guion provisional de 3 rondas de T-053. La 18 (T-064), la ballesta montada (`Crossbow` en `MatchState.plants`) y sus
  * virotes en vuelo (`MatchState.bolts`). La 19 (T-065), Melissa: su escudo usa la estatua (`Enemy.statue`), que gana la pelea
  * a saltos (`Statue.flight`), y el brote 6 deja de estar en preparacion: con ella se descartan tambien las del brote 6 sin jefe.
- * La 20 (T-073), las mejoras del Taller de Ada con que empezo la partida (`MatchState.upgrades`).
+ * La 20 (T-073), las mejoras del Taller de Ada con que empezo la partida (`MatchState.upgrades`). La 21 (T-075), el reparto del
+ * Refugio con que empezo (`MatchState.jobs`).
  */
-export const SAVE_VERSION = 20;
+export const SAVE_VERSION = 21;
 
 export interface SavedGame {
   readonly version: number;
@@ -345,6 +347,7 @@ export function isMatchState(value: unknown): value is MatchState {
     isPowers(value.powers) &&
     isBaseLevel(value.baseLevel) &&
     isUpgrades(value.upgrades) &&
+    isJobs(value.jobs) &&
     Array.isArray(value.carried) &&
     value.carried.every(isFeature) &&
     isRound(value.round, value.outbreak) &&

@@ -17,16 +17,20 @@ export const HOST_TALK = {
 
 type Line = string | ((name: string | null) => string);
 
-/** Las frases de quien lleva `site`, por orden. El Refugio dice las de "por llegar" hasta que lleguen los supervivientes. */
-export function hostLines(t: Dictionary, site: GreenhouseSite): readonly Line[] {
+/**
+ * Las frases de quien lleva `site`, por orden. En el Refugio, Boxer explica como funciona (T-075, SV-02) o, hasta que
+ * lleguen los supervivientes (`refugeOpen`), dice las de "por llegar".
+ */
+export function hostLines(t: Dictionary, site: GreenhouseSite, refugeOpen = false): readonly Line[] {
   const { hosts } = t.greenhouse;
   if (site === 'lab') return [...hosts.lab, ...t.greenhouse.patty];
-  return site === 'workshop' ? hosts.workshop : hosts.refugeSoon;
+  if (site === 'workshop') return hosts.workshop;
+  return refugeOpen ? hosts.refuge : hosts.refugeSoon;
 }
 
 /** La frase `index` (da la vuelta al acabar), con el nombre del jugador si la usa (o null: trato neutro). */
-export function hostLine(t: Dictionary, site: GreenhouseSite, index: number, name: string | null): string {
-  const lines = hostLines(t, site);
+export function hostLine(t: Dictionary, site: GreenhouseSite, index: number, name: string | null, refugeOpen = false): string {
+  const lines = hostLines(t, site, refugeOpen);
   const line = lines[((index % lines.length) + lines.length) % lines.length];
   return typeof line === 'function' ? line(name) : line;
 }

@@ -26,6 +26,8 @@ import { GrowthNotice } from './greenhouse/GrowthNotice';
 import { freshSites, growthNoticeDue, readGreenhouseSeen, withVisit, writeGreenhouseSeen } from './greenhouse/greenhouseSeen';
 import { PlanSpots } from './greenhouse/PlanSpots';
 import { RefugeSoon, SiteVisit } from './greenhouse/SiteVisit';
+import { RefugePanel } from './refuge/RefugePanel';
+import { isBasketFull } from '../game/core/refuge';
 import { outbreakTitle } from './outbreakName';
 import { PattyLab } from './PattyLab';
 import { PowerIcon } from './PowerPanel';
@@ -131,7 +133,14 @@ export function Greenhouse({
   const storyButton = useRef<HTMLButtonElement>(null);
   const workshop = isWorkshopOpen(progress.defeated);
   const sites = greenhouseSites(workshop);
-  const news: readonly GreenhouseSite[] = workshop && upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null) ? ['workshop'] : [];
+  const { refuge } = progress;
+  // Un punto dorado si hay algo que hacer dentro: una mejora que ya se puede pagar o semillas en el cesto (T-075).
+  const news: readonly GreenhouseSite[] = [
+    ...(workshop && upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null) ? (['workshop'] as const) : []),
+    ...(refuge && refuge.basket > 0 ? (['refuge'] as const) : []),
+  ];
+  // Con el cesto lleno, el semillero ya no guarda nada: se avisa en el plano (T-075).
+  const alerts: Partial<Record<GreenhouseSite, string>> = refuge && isBasketFull(refuge) ? { refuge: t.refuge.fullBasket } : {};
 
   // Lo visto del Invernadero nuevo (T-074): el aviso de que ha crecido y los sitios nuevos ya visitados.
   const [seen, setSeen] = useState(readGreenhouseSeen);
@@ -226,13 +235,15 @@ export function Greenhouse({
       <PattyLab progress={progress} art={nurseryArt} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} />
     ) : site === 'workshop' ? (
       <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} />
+    ) : refuge ? (
+      <RefugePanel progress={progress} refuge={refuge} actions={lab} />
     ) : (
       <RefugeSoon />
     );
 
   return (
     <>
-      <PlanSpots sites={sites} fresh={freshSites(workshop, seen)} news={news} pointing={notice} away={visit !== null} onOpen={openSite} />
+      <PlanSpots sites={sites} fresh={freshSites(workshop, seen)} news={news} alerts={alerts} pointing={notice} away={visit !== null} onOpen={openSite} />
       <nav
         className={`title-panel pause-card greenhouse-panel${visit ? ' is-away' : ''}`}
         aria-labelledby={titleId}

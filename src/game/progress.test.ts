@@ -17,7 +17,8 @@ import {
   recordMatchEnd,
   recordStory,
 } from './progress';
-import { BASE_LEVEL, SEEDS } from './config/balance';
+import { BASE_LEVEL, REFUGE, SEEDS } from './config/balance';
+import { REFUGE_STORY, openRefuge } from './core/refuge';
 import { clearSave, readSave, writeSave } from './save';
 import { SessionStore, type SaveStore } from './storage';
 
@@ -70,7 +71,7 @@ const sessionKeeperOn = (store: SaveStore | null) => keeperOn(new SessionStore((
 
 describe('progreso permanente: reglas (T-017)', () => {
   it('empieza sin nada vencido', () => {
-    expect(emptyProgress()).toEqual({ defeated: [], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, gifts: {}, gears: 0, upgrades: {} });
+    expect(emptyProgress()).toEqual({ defeated: [], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, gifts: {}, gears: 0, upgrades: {}, refuge: null });
     expect(hasProgress(emptyProgress())).toBe(false);
   });
 
@@ -93,7 +94,7 @@ describe('progreso permanente: guardar y recargar (T-017)', () => {
     keeperOn(store).recordDefeat(CREEPER);
     // Otra pagina: otro guardian con el mismo almacen.
     expect(isOutbreakDefeated(keeperOn(store).read(), CREEPER)).toBe(true);
-    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, gifts: {}, gears: 0, upgrades: {} });
+    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, gifts: {}, gears: 0, upgrades: {}, refuge: null });
   });
 
   it('volver a vencer al mismo jefe no vuelve a escribir', () => {
@@ -240,7 +241,7 @@ describe('progreso permanente: sin migraciones mientras el juego esta en desarro
   it('lo descartado se pisa con el progreso de esta version al vencer a un jefe', () => {
     const store = memoryStore({ [PROGRESS_KEY]: JSON.stringify({ version: PROGRESS_VERSION + 1, defeated: ['creeper'], seeds: 300 }) });
     keeperOn(store).recordDefeat(CREEPER);
-    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, gifts: {}, gears: 0, upgrades: {} });
+    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], story: [], seeds: 0, powers: {}, carried: [], baseLevel: 1, gifts: {}, gears: 0, upgrades: {}, refuge: null });
   });
 });
 
@@ -368,7 +369,7 @@ describe('progreso permanente: la tienda (T-022)', () => {
       carried: ['grenade'],
     });
     expect(decodeProgress(raw({ grenade: 1, iceWall: 1, relocate: 1 }, ['iceWall', 'relocate', 'grenade', 'grenade']))?.carried).toEqual(['relocate', 'grenade']);
-    expect(decodeProgress(raw('todo', 'nada'))).toMatchObject({ powers: {}, carried: [], baseLevel: 1, gifts: {}, gears: 0, upgrades: {} });
+    expect(decodeProgress(raw('todo', 'nada'))).toMatchObject({ powers: {}, carried: [], baseLevel: 1, gifts: {}, gears: 0, upgrades: {}, refuge: null });
   });
 });
 
@@ -475,7 +476,86 @@ describe('progreso permanente: engranajes y Taller de Ada (T-073)', () => {
   });
 
   it('la version 6 (antes de los engranajes) se descarta (ADR-0014)', () => {
-    expect(PROGRESS_VERSION).toBe(7);
+    expect(PROGRESS_VERSION).toBeGreaterThanOrEqual(7);
     expect(decodeProgress(JSON.stringify({ ...emptyProgress(), version: 6, gears: undefined, upgrades: undefined }))).toBeNull();
+  });
+});
+
+describe('progreso permanente: el Refugio (T-075)', () => {
+  const storeWith = (progress: Partial<ReturnType<typeof emptyProgress>>) =>
+    memoryStore({ [PROGRESS_KEY]: encodeProgress({ ...emptyProgress(), ...progress }) });
+  /** Una partida de Melissa recien ganada con `seedbed` en el semillero, aun sin cobrar: 7 rondas superadas. */
+  const wonWith = (seedbed: number) => {
+    const match = createMatch(undefined, 0, 'melissa', true, undefined, 1, [], {}, { seedbed });
+    return { ...match, seeds: { ...match.seeds, rounds: 7 }, round: { ...match.round, phase: 'won' as const } };
+  };
+
+  it('sin ver "Ada confia" no hay Refugio', () => {
+    expect(emptyProgress().refuge).toBeNull();
+    expect(recordStory(emptyProgress(), 'michelangeloDown').refuge).toBeNull();
+  });
+
+  it('ver "Ada confia" lo abre con los 3 de Ada en la misma escritura; volver a verla no trae a mas', () => {
+    const store = storeWith({});
+    const keeper = keeperOn(store);
+    const opened = keeper.recordStory(REFUGE_STORY);
+    expect(opened.refuge).toEqual(openRefuge());
+    expect(store.writes).toBe(1);
+    expect(keeperOn(store).read().refuge?.survivors).toBe(3);
+    expect(keeper.recordStory(REFUGE_STORY)).toEqual(opened);
+    expect(store.writes).toBe(1);
+  });
+
+  it('al acabar una partida, lo del semillero va al cesto, aparte de lo cobrado; recreada, no suma otra vez', () => {
+    const store = storeWith({ defeated: ['melissa'], refuge: openRefuge() });
+    const keeper = keeperOn(store);
+    const first = keeper.settleMatch(wonWith(2));
+    expect(first.match.seeds.payout?.seedbed).toBe(42);
+    expect(first.progress.refuge?.basket).toBe(42);
+    expect(first.progress.seeds).toBe(first.match.seeds.payout?.total);
+    const again = keeper.settleMatch(first.match);
+    expect(again.progress.refuge?.basket).toBe(42);
+    expect(keeper.read().refuge?.basket).toBe(42);
+  });
+
+  it('con el cesto en 190, una partida que daria 42 lo deja en 200', () => {
+    const store = storeWith({ defeated: ['melissa'], refuge: { ...openRefuge(), basket: 190 } });
+    const { match, progress } = keeperOn(store).settleMatch(wonWith(2));
+    expect(match.seeds.payout).toMatchObject({ seedbed: 10, seedbedFull: true });
+    expect(progress.refuge?.basket).toBe(REFUGE.seedbed.basket);
+  });
+
+  it('la partida produce con su reparto, no con el de ahora', () => {
+    const store = storeWith({ defeated: ['melissa'], refuge: { ...openRefuge(), jobs: {} } });
+    expect(keeperOn(store).settleMatch(wonWith(2)).progress.refuge?.basket).toBe(42);
+  });
+
+  it('ampliar, montar, mover y recoger leen lo guardado justo antes: dos clics no cobran dos veces', () => {
+    const store = storeWith({ seeds: 1000, gears: 15, refuge: { ...openRefuge(), basket: 63 } });
+    const keeper = keeperOn(store);
+    expect(keeper.growRoom().changed).toBe(true);
+    expect(keeper.growRoom().changed).toBe(false);
+    expect(keeper.addPost('seedbed').changed).toBe(true);
+    expect(keeper.addPost('seedbed').changed).toBe(false);
+    expect(keeper.moveSurvivor('rest', 'seedbed').changed).toBe(true);
+    expect(keeper.collectBasket().changed).toBe(true);
+    expect(keeper.collectBasket().changed).toBe(false);
+    expect(keeperOn(store).read()).toMatchObject({ seeds: 263, gears: 5, refuge: { room: 5, posts: { seedbed: 3 }, jobs: { seedbed: 3 }, basket: 0 } });
+  });
+
+  it('sin Refugio nada de eso cambia nada', () => {
+    const keeper = keeperOn(storeWith({ seeds: 5000, gears: 100 }));
+    expect([keeper.growRoom(), keeper.addPost('seedbed'), keeper.moveSurvivor('rest', 'seedbed'), keeper.collectBasket()].map((r) => r.changed)).toEqual([false, false, false, false]);
+  });
+
+  it('el Refugio se guarda y vuelve igual, y cuenta como algo que se pierde al borrar el jugador', () => {
+    const progress = { ...emptyProgress(), refuge: { ...openRefuge(), basket: 84 } };
+    expect(decodeProgress(encodeProgress(progress))).toEqual(progress);
+    expect(hasProgress(progress)).toBe(true);
+  });
+
+  it('la version 7 (antes del Refugio) se descarta (ADR-0014)', () => {
+    expect(PROGRESS_VERSION).toBe(8);
+    expect(decodeProgress(JSON.stringify({ ...emptyProgress(), version: 7 }))).toBeNull();
   });
 });

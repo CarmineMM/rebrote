@@ -116,6 +116,11 @@ export type SfxId =
   // Taller de Ada (T-073): cobrar engranajes en la victoria y mejorar un artilugio
   | 'gears'
   | 'workshopUpgrade'
+  // Refugio (T-075): llegan supervivientes, mover a uno de oficio, recoger el cesto y ampliar (el sitio o un puesto)
+  | 'survivorsArrive'
+  | 'survivorMove'
+  | 'basketCollect'
+  | 'refugeExpand'
   // Rondas y partida
   | 'attackStarted'
   | 'roundCleared'
@@ -312,6 +317,10 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   powerUpgrade: ui(0.6, 1, 120),
   gears: ui(0.6, 1, 200),
   workshopUpgrade: ui(0.6, 1, 120),
+  survivorsArrive: ui(0.65, 1, 400),
+  survivorMove: ui(0.5, 2, 60),
+  basketCollect: ui(0.6, 1, 150),
+  refugeExpand: ui(0.65, 1, 120),
 };
 
 export const SFX_IDS = Object.keys(SFX) as SfxId[];

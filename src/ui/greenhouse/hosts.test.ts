@@ -11,12 +11,14 @@ describe('quien lleva cada sitio del Invernadero (T-074, IV-03)', () => {
   it.each(LANGUAGES)('%s: cada uno tiene varias frases cortas, y la que usa el nombre se lee bien sin el', (language) => {
     const t = text(language);
     for (const site of GREENHOUSE_SITES) {
-      const lines = hostLines(t, site);
-      expect(lines.length, site).toBeGreaterThanOrEqual(2);
-      for (let i = 0; i < lines.length; i++) {
-        // Cabe en el bocadillo y, en el movil, en dos lineas de la barra.
-        expect(hostLine(t, site, i, null).length, `${site} ${i}`).toBeLessThanOrEqual(70);
-        expect(hostLine(t, site, i, 'Carmine')).not.toContain('null');
+      for (const open of [false, true]) {
+        const lines = hostLines(t, site, open);
+        expect(lines.length, site).toBeGreaterThanOrEqual(2);
+        for (let i = 0; i < lines.length; i++) {
+          // Cabe en el bocadillo y, en el movil, en dos lineas de la barra.
+          expect(hostLine(t, site, i, null, open).length, `${site} ${i}`).toBeLessThanOrEqual(70);
+          expect(hostLine(t, site, i, 'Carmine', open)).not.toContain('null');
+        }
       }
     }
   });
@@ -35,5 +37,12 @@ describe('quien lleva cada sitio del Invernadero (T-074, IV-03)', () => {
     expect(hostLine(t, 'lab', 0, null)).toContain('inventos');
     expect(hostLine(t, 'workshop', 0, null)).toContain('ballesta');
     expect(hostLine(t, 'refuge', 0, null)).toContain('supervivientes');
+  });
+
+  it('con el Refugio abierto, Boxer explica el reparto (T-075, SV-02); antes, dice que vienen', () => {
+    const t = text('es');
+    expect(hostLines(t, 'refuge', true)).toEqual(t.greenhouse.hosts.refuge);
+    expect(hostLine(t, 'refuge', 0, null, true)).toContain('trabajo');
+    expect(hostLines(t, 'refuge')).toEqual(t.greenhouse.hosts.refugeSoon);
   });
 });

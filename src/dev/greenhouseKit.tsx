@@ -18,6 +18,7 @@ import type { PowerId } from '../game/core/powers';
 import { currentOutbreak } from '../game/core/route';
 import { buyPower, toggleCarried, upgradePower } from '../game/core/shop';
 import { buyUpgrade, type UpgradeId, type Upgrades } from '../game/core/workshop';
+import { addPost, collectBasket, growRoom, moveSurvivor, type Place, type TradeId } from '../game/core/refuge';
 import { EventBus, GameEvents, type NurseryArt } from '../game/EventBus';
 import { emptyProgress, type Progress } from '../game/progress';
 import { SAVE_VERSION, summarizeSave, type SavedGame } from '../game/save';
@@ -133,6 +134,11 @@ export function useMockLab(setup: MockSetup): { progress: Progress; lab: LabActi
       buyBaseLevel: () => apply((p) => buyBaseLevel(p)),
       toggleCarried: (id: PowerId) => void apply((p) => toggleCarried(p, id)),
       buyUpgrade: (id: UpgradeId) => apply((p) => buyUpgrade(p, id)),
+      // El Refugio de verdad (T-075); las maquetas ensenan el de mentira (`refugeMock.tsx`).
+      growRoom: () => apply((p) => growRoom(p)),
+      addPost: (id: TradeId) => apply((p) => addPost(p, id)),
+      moveSurvivor: (from: Place, to: Place) => apply((p) => (p.refuge ? { ...p, refuge: moveSurvivor(p.refuge, from, to) } : p)),
+      collectBasket: () => apply((p) => collectBasket(p)),
     };
     /** Suma (o gasta, en negativo) semillas y engranajes; lo que no alcanza no cambia nada (el Refugio de mentira). */
     const adjust = (seeds: number, gears: number) =>

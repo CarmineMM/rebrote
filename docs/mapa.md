@@ -156,6 +156,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `outbreaks.ts`: Los brotes y la preparacion de sus rondas (T-018, regla 2): `OUTBREAKS` y `ROUND_PREP`.
 - `plants.ts`: Numeros de las plantas (T-059, regla 2): disparadora, escudo, fusionar, subir de nivel, minas, fuego y hielo.
 - `powers.ts`: Numeros de los inventos (T-021, T-059, regla 2; en el codigo, poderes): cuantos se llevan, sus niveles, recolocar, granada y muro de hielo.
+- `refuge.ts`: Numeros del Refugio (T-075, regla 2): cuantos supervivientes trae Ada, el sitio y lo que cuesta ampliarlo, los puestos de cada oficio, cuantos supervivientes abren cada oficio y lo que da el semillero.
 - `shop.ts`: Numeros del Laboratorio de Patty (T-022, T-023, T-059, regla 2; en el codigo, tienda): lo que cuesta fabricar y mejorar inventos y el nivel base de la disparadora.
 - `workshop.ts`: Numeros de los engranajes y del Taller de Ada (T-073, regla 2): la moneda permanente de los artilugios, cuanto da cada brote y lo que cuesta y da cada paso de las mejoras de la ballesta.
 
@@ -176,6 +177,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `outbreaks.ts`: Brotes (T-018, ADR-0015): cada campana que acaba en un jefe ("Brote 1: Creeper").
 - `plants.ts`: Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`, `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus canones.
 - `powers.ts`: Poderes (T-021, ADR-0020): habilidades de un uso que se lanzan desde el panel izquierdo.
+- `refuge.ts`: El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que trabajan.
 - `rounds.ts`: Rondas con guion (T-007).
 - `route.ts`: Ruta de brotes e Invernadero (T-019, ADR-0016): que brotes ve el jugador fuera de la partida y cual le toca.
 - `seeds.ts`: Semillas (T-020): la moneda que el jugador se lleva de la partida, aparte de la de la partida (`MatchState.balance`).
@@ -378,6 +380,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `hud.css`: HUD de la partida (T-059): pantalla completa (ADR-0007), bandeja de cartas, vidas, saldo, velocidad, pausa, panel de inventos, cartas y ronda con su cuenta atras.
 - `info.css`: Ficha de informacion (T-010, T-059): la foto a la izquierda y los datos a la derecha, con el tono de cada planta o enemigo.
 - `overlays.css`: Capas de la partida (T-059): pantalla de carga, panel de nivel de la planta, menu de pausa, semillas ganadas y aviso de lo desbloqueado.
+- `refuge.css`: El Refugio (T-075): la lona, las camas, los oficios con sus puestos, el cesto, "¡Refugio abierto!" y lo que guardo el semillero.
 - `route.css`: Ruta de brotes (T-019, T-058, T-059): el mapa con el camino, sus lugares y la ficha del elegido.
 - `story.css`: Historia (T-031, T-043, T-049, T-059): personajes, vinetas, cinematicas, el nombre del jugador y los comentarios.
 - `title.css`: Menu de inicio (T-011, T-059): titulo, portada, panel del menu, opciones, creditos y jugadores (T-034).
@@ -431,7 +434,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `useFullscreen.ts`: Pantalla completa del navegador (ADR-0007).
 - `useHudFit.ts`: Si la ronda no cabe al lado de los corazones en la primera fila del HUD (`roundFitsBesideLives`).
 - `useKeyboardArea.ts`: El trozo de la ventana que se ve con el teclado en pantalla abierto, o null sin teclado (T-033, `keyboardArea`).
-- `useLabActions.ts`: Lo que el jugador hace en el Laboratorio de Patty y en el Taller de Ada (`useLabActions`; T-022, T-023 y T-073): fabricar y mejorar inventos, llevarlos o dejarlos, subir el nivel base y mejorar los artilugios.
+- `useLabActions.ts`: Lo que el jugador hace en el Laboratorio de Patty, en el Taller de Ada y en el Refugio (`useLabActions`).
 - `useLandscapeOnly.ts`: Pantalla tactil en vertical (ADR-0011): un movil o una tableta de pie.
 - `useMusic.ts`: Musica de fondo (T-015): le cuenta al motor donde esta el jugador.
 - `usePwa.ts`: El juego instalable en React (T-029, ADR-0021): `useInstallOffer` dice que boton de instalar toca y `useUpdateWhenIdle` aplica una version nueva cuando el jugador esta en la portada y sin escribir.
@@ -459,6 +462,13 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `TitleLogo.tsx`: Logo del titulo, "Huerto" (elegido entre tres en `/proposals/logo.html`): letras de tallo verde que brotan del suelo una tras otra y luego se mecen por turnos.
 - `letters.tsx`: Letras del logo, sin fuente: cada una es un trazo gordo dibujado a mano (`GLYPHS`) que se pinta en capas (sombra, contorno oscuro, relleno y brillo), igual en todos los aparatos.
 - `titleLogo.css`: Logo del titulo (`TitleLogo`): la caja es la de las letras; el brote, las hojas y la mariposa se salen por arriba.
+
+## src/ui/refuge/
+
+- `RefugeNotice.tsx`: El aviso "¡Refugio abierto!" (T-075): al acabar (o saltar) las viñetas de "Ada confia", los supervivientes de Ada entran andando en una tarjeta, suena su llegada y se dice que ya estan en el Refugio del Invernadero.
+- `RefugePanel.tsx`: El Refugio (T-075, `RefugePanel`): lo que sale al ir a el en el Invernadero.
+- `SeedbedEarned.tsx`: Lo que el semillero del Refugio echo a su cesto al acabar la partida (T-075, `SeedbedEarned`), en la victoria y en la derrota.
+- `Survivor.tsx`: Los supervivientes del Refugio en SVG (T-075, SV-01), y el dibujo de cada oficio.
 
 ## src/ui/story/
 
