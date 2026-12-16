@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.28.2 | 16 dic 2026 | — | Patty habla como Patty en el Invernadero: en su Laboratorio y en la mesa de investigación cuenta cosas de sus plantas y sus ideas, no cómo funciona el juego. |
 | 0.28.1 | 16 dic 2026 | T-084 | El fuego y el hielo de las disparadoras infundidas se acumulan: cada semilla suma un tercio de su quemadura o de lo que frena, hasta lo de antes (con 1 cañón, un 10 % por semilla hasta el 30 %), así que más cañones queman y frenan antes. |
 | 0.28.0 | 16 dic 2026 | T-080 | Llega Chernobyl, el Fundidor, jefe del brote 7: entra en la última ronda, lentísimo, tras su guardia de Bricks; su fila se para ante lo sembrado y él lo funde, y cada casilla en la que entra queda fundida para toda la partida. Serpentea entre carriles avisando al rojo de la casilla siguiente, para arrancar a tiempo. El brote 7 se abre al vencer a Melissa y el aviso de beta sale ahora al vencerlo a él |
 | 0.27.0 | 16 dic 2026 | T-083 | Patty y Ada abren su mesa de investigación en el Invernadero: investigar las disparadoras hasta el nivel 10 sube el tope en todos los brotes y el nivel base del vivero hasta el 10, con precios del vivero más suaves (cada paso un 62 % más) y, a oscuras, lo próximo que traerán |

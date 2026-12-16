@@ -162,7 +162,10 @@ export const en: Dictionary = {
     fresh: 'New!',
     backToPlan: 'Greenhouse',
     hosts: {
-      lab: ['Here I make the inventions you throw in outbreaks.', 'In the nursery I raise the level your shooters are born with.'],
+      lab: [
+        'Come in! My inventions sprout here, between pots and test tubes.',
+        'I read stories to the nursery seedlings. They grow stronger.',
+      ],
       workshop: [
         'Here we tune the crossbow. Each upgrade costs gears.',
         'The string makes it reload faster, and the bolt hits harder.',
@@ -177,9 +180,9 @@ export const en: Dictionary = {
         'Too many of us? Send someone to another shelter. They leave a gift.',
       ],
       research: [
-        'Here we research new ways to fight the viruses.',
+        "We research together here. We argue a lot: that's how ideas come.",
         "Patty brings plants, I bring bolts. We'll tell you if we find more.",
-        'Research costs seeds, but it works in every match you play.',
+        'An idea is like a seed: you have to wait for it to sprout.',
         "There's something else under the cloth… We can't show you yet.",
       ],
       refugeSoon: [

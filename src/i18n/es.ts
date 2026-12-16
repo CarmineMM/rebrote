@@ -230,10 +230,14 @@ export const es = {
     backToPlan: 'Invernadero',
     /**
      * Lo que dice quien lleva cada sitio al ir (T-074): la primera al llegar y las demas, por turno, al tocarlo. Cortas, de
-     * tu y que ayuden. En el Laboratorio, despues, Patty dice lo de `patty`.
+     * tu y que ayuden. Patty habla como Patty, sin detalles del juego (Carmine, 16 dic 2026): sus plantas, sus ideas y su
+     * Laboratorio. En el Laboratorio, despues, dice lo de `patty`.
      */
     hosts: {
-      lab: ['Aquí fabrico los inventos que lanzas en los brotes.', 'En el vivero subo el nivel con el que nacen tus disparadoras.'],
+      lab: [
+        '¡Pasa! Aquí brotan mis inventos, entre macetas y tubos de ensayo.',
+        'Les leo cuentos a los semilleros del vivero. Crecen más fuertes.',
+      ],
       workshop: [
         'Aquí afinamos la ballesta. Cada mejora cuesta engranajes.',
         'La cuerda la hace recargar antes, y el virote pega más fuerte.',
@@ -250,9 +254,9 @@ export const es = {
       ],
       /** La mesa de investigacion (T-083): Patty y Ada, por turno, empezando por Patty (`hosts.ts`). */
       research: [
-        'Aquí investigamos formas nuevas de pelear contra los virus.',
+        'Aquí investigamos juntas. Discutimos mucho: así salen buenas ideas.',
         'Patty pone las plantas y yo los tornillos. Si sale algo, te avisamos.',
-        'Investigar cuesta semillas, pero vale para todas tus partidas.',
+        'Una idea es como una semilla: hay que esperar a que brote.',
         'Hay algo más tapado en la mesa… Aún no te lo podemos enseñar.',
       ],
       /** Boxer en el Refugio, mientras los supervivientes no llegan (antes de ver "Ada confía"). */
