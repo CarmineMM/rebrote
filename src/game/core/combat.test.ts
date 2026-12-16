@@ -16,8 +16,6 @@ import {
   hpFraction,
   isDefeated,
   mineBlast,
-  refreshBurn,
-  refreshSlow,
   rollEnemyLevel,
   spawnEnemy,
   stepCombat,
@@ -505,6 +503,7 @@ describe('mina de fuego (T-004)', () => {
 
 describe('quemadura (T-004)', () => {
   const fireShooter = (over: Partial<Shooter> = {}) => shooter({ element: 'fire', ...over }); // Pega un 10 % mas que una normal (T-069).
+  const third = FIRE.burnDps / FIRE.burnStacks; // Lo que quema un impacto de una de 1 canon (T-084; el resto, en infusion.test.ts).
   const fireBullet = (id: number, x: number, plant: Shooter = fireShooter()): Bullet => ({
     id,
     lane: 0,
@@ -537,16 +536,16 @@ describe('quemadura (T-004)', () => {
     const hit = runUntil(state, 'hit', 5000, 50);
     const target = hit.state.enemies[0];
     expect(target.hp).toBeCloseTo(TOUGH - bulletDamage(fireShooter()));
-    expect(target.burn).toEqual({ dps: FIRE.burnDps, ms: FIRE.burnMs });
+    expect(target.burn).toEqual({ dps: third, ms: FIRE.burnMs });
 
     const halfway = run(hit.state, FIRE.burnMs / 2, 50).state.enemies[0];
-    expect(halfway.hp).toBeCloseTo(TOUGH - bulletDamage(fireShooter()) - (FIRE.burnDps * FIRE.burnMs) / 2000);
+    expect(halfway.hp).toBeCloseTo(TOUGH - bulletDamage(fireShooter()) - (third * FIRE.burnMs) / 2000);
     const done = run(hit.state, FIRE.burnMs + 2000, 50).state.enemies[0];
     expect(done.burn).toBeNull();
-    expect(done.hp).toBeCloseTo(TOUGH - bulletDamage(fireShooter()) - (FIRE.burnDps * FIRE.burnMs) / 1000);
+    expect(done.hp).toBeCloseTo(TOUGH - bulletDamage(fireShooter()) - (third * FIRE.burnMs) / 1000);
   });
 
-  it('no se acumula: un nuevo impacto reinicia su duracion', () => {
+  it('se acumula: el segundo impacto suma otro tercio y reinicia su duracion', () => {
     const gap = 1000;
     let state = spawnEnemy(createMatch(), 'worm', 0, 3, TOUGH);
     state = { ...state, bullets: [fireBullet(100, 2)] };
@@ -554,18 +553,9 @@ describe('quemadura (T-004)', () => {
     const later = run(first.state, gap, 50).state;
     expect(later.enemies[0].burn?.ms).toBe(FIRE.burnMs - gap);
     const second = runUntil({ ...later, bullets: [fireBullet(101, later.enemies[0].x - 0.5)] }, 'hit', 5000, 50);
-    expect(second.state.enemies[0].burn).toEqual({ dps: FIRE.burnDps, ms: FIRE.burnMs });
+    expect(second.state.enemies[0].burn).toEqual({ dps: 2 * third, ms: FIRE.burnMs });
     const done = run(second.state, FIRE.burnMs + 2000, 50).state.enemies[0];
-    const burnedMs = gap + second.t + FIRE.burnMs;
-    expect(done.hp).toBeCloseTo(TOUGH - 2 * bulletDamage(fireShooter()) - (FIRE.burnDps * burnedMs) / 1000);
-  });
-
-  it('entre quemaduras de distinta fuerza se queda la mas fuerte, con la duracion reiniciada', () => {
-    const weak = { dps: 8, ms: FIRE.burnMs };
-    const strong = { dps: 28, ms: FIRE.burnMs };
-    expect(refreshBurn(null, weak)).toEqual(weak);
-    expect(refreshBurn({ dps: 28, ms: 200 }, weak)).toEqual({ dps: 28, ms: FIRE.burnMs });
-    expect(refreshBurn({ dps: 8, ms: 200 }, strong)).toEqual(strong);
+    expect(done.hp).toBeCloseTo(second.state.enemies[0].hp - (2 * third * FIRE.burnMs) / 1000);
   });
 
   it('una disparadora de fuego mata antes que una normal', () => {
@@ -656,6 +646,7 @@ describe('mina de hielo (T-005)', () => {
 
 describe('balas de hielo (T-005)', () => {
   const iceShooter = (over: Partial<Shooter> = {}) => shooter({ element: 'ice', ...over });
+  const step = ICE.bulletSlowByCannons[1] / ICE.bulletSlowStacks; // Lo que frena una semilla de una de 1 canon (T-084).
   const iceBullet = (id: number, x: number, plant: Shooter = iceShooter()): Bullet => ({
     id,
     lane: 0,
@@ -690,11 +681,11 @@ describe('balas de hielo (T-005)', () => {
     const hit = runUntil(state, 'hit', 5000, 50);
     const target = hit.state.enemies[0];
     expect(target.hp).toBeCloseTo(TOUGH - SHOOTER.damage * ICE.damageMultiplier);
-    expect(target.slow).toEqual({ amount: ICE.bulletSlowByCannons[1], ms: ICE.bulletSlowMs });
+    expect(target.slow).toEqual({ amount: step, ms: ICE.bulletSlowMs });
     expect(target.burn).toBeNull();
 
     const slowed = run(hit.state, 1000, 50).state.enemies[0];
-    expect(target.x - slowed.x).toBeCloseTo(worm.speed * (1 - ICE.bulletSlowByCannons[1]));
+    expect(target.x - slowed.x).toBeCloseTo(worm.speed * (1 - step));
     const done = run(hit.state, ICE.bulletSlowMs + 1000, 50).state.enemies[0];
     expect(done.slow).toBeNull();
   });
@@ -709,19 +700,7 @@ describe('balas de hielo (T-005)', () => {
     expect(arrival(iceShooter())).toBeGreaterThan(arrival(createShooter()) * 1.3);
   });
 
-  it('no se acumula: se aplica la mas fuerte y se reinicia la duracion', () => {
-    const weak = { amount: 0.3, ms: ICE.bulletSlowMs };
-    const strong = { amount: 0.7, ms: ICE.blastSlowMs };
-    expect(refreshSlow(null, weak)).toEqual(weak);
-    // Igual o mas fuerte: la que llega, con la duracion entera.
-    expect(refreshSlow({ amount: 0.3, ms: 200 }, weak)).toEqual(weak);
-    expect(refreshSlow({ amount: 0.3, ms: 200 }, strong)).toEqual(strong);
-    // Mas debil: la que habia sigue como estaba (ni se acorta ni se alarga).
-    expect(refreshSlow({ amount: 0.7, ms: 200 }, weak)).toEqual({ amount: 0.7, ms: 200 });
-    expect(refreshSlow({ amount: 0.7, ms: 3900 }, weak)).toEqual({ amount: 0.7, ms: 3900 });
-  });
-
-  it('dos impactos seguidos: el segundo reinicia la duracion', () => {
+  it('dos impactos seguidos: el segundo frena otro tercio y reinicia la duracion', () => {
     const gap = 1000;
     let state = spawnEnemy(createMatch(), 'worm', 0, 3, TOUGH);
     state = { ...state, bullets: [iceBullet(100, 2)] };
@@ -729,7 +708,8 @@ describe('balas de hielo (T-005)', () => {
     const later = run(first.state, gap, 50).state;
     expect(later.enemies[0].slow?.ms).toBe(ICE.bulletSlowMs - gap);
     const second = runUntil({ ...later, bullets: [iceBullet(101, later.enemies[0].x - 0.5)] }, 'hit', 5000, 50);
-    expect(second.state.enemies[0].slow).toEqual({ amount: ICE.bulletSlowByCannons[1], ms: ICE.bulletSlowMs });
+    expect(second.state.enemies[0].slow?.amount).toBeCloseTo(2 * step);
+    expect(second.state.enemies[0].slow?.ms).toBe(ICE.bulletSlowMs);
   });
 
   it('una bala no acorta la ralentizacion de la mina', () => {
@@ -747,11 +727,11 @@ describe('balas de hielo (T-005)', () => {
     const hit = runUntil(state, 'hit', 5000, 50);
     const target = hit.state.enemies[0];
     expect(target.burn).toEqual({ ...burn, ms: burn.ms - hit.t });
-    expect(target.slow).toEqual({ amount: ICE.bulletSlowByCannons[1], ms: ICE.bulletSlowMs });
+    expect(target.slow).toEqual({ amount: step, ms: ICE.bulletSlowMs });
 
     const later = run(hit.state, 1000, 50).state.enemies[0];
     expect(target.hp - later.hp).toBeCloseTo(FIRE.burnDps);
-    expect(target.x - later.x).toBeCloseTo(worm.speed * (1 - ICE.bulletSlowByCannons[1]));
+    expect(target.x - later.x).toBeCloseTo(worm.speed * (1 - step));
     // Y al reves: una de fuego sobre un gusano frenado le deja las dos.
     const fire = shooter({ element: 'fire' });
     const fired = { ...hit.state, bullets: [{ id: 200, lane: 0, x: target.x - 0.5, damage: bulletDamage(fire), effect: bulletEffect(fire) }] };

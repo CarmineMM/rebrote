@@ -1517,6 +1517,10 @@ export const es = {
       during: (time: string) => `durante ${time}`,
       slows: 'Frena',
       slowBy: (percent: string) => `Un ${percent}`,
+      /** Lo que quema o frena una disparadora infundida, que llega por partes (T-084). */
+      burnUpTo: (amount: string) => `Hasta ${amount} por segundo`,
+      slowUpTo: (percent: string) => `Hasta un ${percent}`,
+      buildsUp: (seeds: number, each: string, time: string) => `${each} por semilla, hasta ${seeds} semillas; dura ${time}`,
       range: 'Alcance',
       rangeValue: 'Su carril, hacia delante',
       detects: 'Detecta',
@@ -1697,8 +1701,8 @@ export const es = {
       baseLevel: (level: number) => `Nivel base ${level}, del Invernadero`,
       about: {
         plain: 'Dispara semillas a los enemigos de su carril que tiene delante.',
-        fire: 'Sus semillas queman: el enemigo sigue perdiendo vida un rato después del impacto.',
-        ice: 'Sus semillas frenan: el enemigo avanza y muerde más despacio.',
+        fire: 'Sus semillas queman, y cada una más: el enemigo sigue perdiendo vida un rato después del impacto.',
+        ice: 'Sus semillas frenan, y cada una más: el enemigo avanza y muerde más despacio.',
         shield: 'Dispara como una normal y aguanta el doble. Los disparos enemigos se quedan en ella: no llegan a las de detrás.',
       },
     },

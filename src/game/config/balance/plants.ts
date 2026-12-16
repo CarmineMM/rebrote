@@ -88,8 +88,8 @@ export const MINE = {
 } as const;
 
 /**
- * Fuego (T-004). Solo, la mina dana en area. Infundido, cada semilla quema al enemigo que toca.
- * La quemadura no se acumula: se queda la mas fuerte y un nuevo impacto reinicia su duracion.
+ * Fuego (T-004). Solo, la mina dana en area. Infundido, cada semilla quema al enemigo que toca, un tercio de lo suyo
+ * (`burnStacks`, T-084) hasta lo entero. Una mas fuerte que la suya no baja, y cada impacto reinicia su duracion.
  */
 export const FIRE = {
   /** Dano de la explosion de la mina a cada enemigo alcanzado. PROVISIONAL. */
@@ -101,6 +101,11 @@ export const FIRE = {
   burnDps: 8,
   /** Lo que dura la quemadura desde el ultimo impacto. PROVISIONAL. */
   burnMs: 3000,
+  /**
+   * Impactos que hacen falta para llegar a la quemadura entera (T-084, Carmine, 16 dic 2026): cada semilla suma esa parte
+   * de la suya, hasta la entera. Una de 1 canon la alcanza en 3 disparos; una de 3, en uno.
+   */
+  burnStacks: 3,
   /** Disparadora de fuego (T-069, Carmine, 14 dic 2026): un 10 % mas de dano de impacto que una normal. La quemadura no cambia. */
   damageMultiplier: 1.1,
   /** Y un 10 % menos de vida que una normal (T-069). */
@@ -109,9 +114,9 @@ export const FIRE = {
 
 /**
  * Hielo (T-005). Solo, la mina no dana: frena con fuerza en area. Infundido, cada semilla frena al enemigo que toca,
- * menos que la mina. `slow` es la parte de la velocidad que se pierde (0,7 = va al 30 %).
- * La ralentizacion no se acumula: se queda la mas fuerte y, si el impacto es igual o mas fuerte, la duracion vuelve
- * a empezar. Un enemigo ralentizado avanza y muerde mas despacio, en la misma proporcion.
+ * menos que la mina, y mas con cada semilla hasta lo de sus canones (T-084). `slow` es la parte de la velocidad que se
+ * pierde (0,7 = va al 30 %). Lo que frena nunca baja por un impacto mas debil, y si sube, la duracion vuelve a empezar.
+ * Un enemigo ralentizado avanza y muerde mas despacio, en la misma proporcion.
  */
 export const ICE = {
   /** Dano de la explosion de la mina de hielo: ninguno, solo frena. */
@@ -126,6 +131,11 @@ export const ICE = {
   bulletSlowByCannons: { 1: 0.3, 2: 0.4, 3: 0.5 },
   /** Lo que dura la ralentizacion de una semilla desde el impacto: mas que la recarga de la planta. PROVISIONAL. */
   bulletSlowMs: 2500,
+  /**
+   * Semillas que hacen falta para frenar lo entero (T-084, Carmine, 16 dic 2026): cada una suma esa parte. Con 1 canon,
+   * un 10 % por semilla hasta el 30 %; con 3, el 50 % de una vez. La mina frena de golpe.
+   */
+  bulletSlowStacks: 3,
   /** Si el enemigo ralentizado tambien muerde y escupe mas despacio (en la misma proporcion que avanza). */
   slowsAttacks: true,
   /** Disparadora de hielo (T-069, Carmine, 14 dic 2026): un 10 % menos de dano de impacto que una normal. Lo que frena no cambia. */

@@ -6,7 +6,7 @@
  * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo` y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, HOP, ICE_WALL, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
+import { BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, ICE_WALL, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -75,10 +75,15 @@ export function shooterInfo(plant: Plant, cell: Cell, levelCap: number | null, b
     { label: t.stats.dps, value: formatNumber((shot * 1000) / intervalMs) },
   ];
   const effect = bulletEffect(shooter);
+  // Lo entero, que llega por partes: una por semilla (T-084).
   if (effect?.element === 'fire') {
-    stats.push({ label: t.stats.burn, value: t.stats.perSecond(formatNumber(effect.burn.dps)), note: t.stats.during(formatSeconds(effect.burn.ms)) });
+    const { dps, ms } = effect.burn;
+    const note = t.stats.buildsUp(FIRE.burnStacks, formatNumber(dps / FIRE.burnStacks), formatSeconds(ms));
+    stats.push({ label: t.stats.burn, value: t.stats.burnUpTo(formatNumber(dps)), note });
   } else if (effect?.element === 'ice') {
-    stats.push({ label: t.stats.slows, value: t.stats.slowBy(formatPercent(effect.slow.amount)), note: t.stats.during(formatSeconds(effect.slow.ms)) });
+    const { amount, ms } = effect.slow;
+    const note = t.stats.buildsUp(ICE.bulletSlowStacks, formatPercent(amount / ICE.bulletSlowStacks), formatSeconds(ms));
+    stats.push({ label: t.stats.slows, value: t.stats.slowUpTo(formatPercent(amount)), note });
   }
   stats.push({ label: t.stats.range, value: t.stats.rangeValue });
   // La de escudo (T-024, E-02) para lo que va hacia las de detras.
