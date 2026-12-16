@@ -3,7 +3,8 @@
  * saldo nuevo. `SeedBalance` es el saldo de semillas del Invernadero.
  *
  * Lo que el jugador se lleva de la partida en semillas (T-020), en la victoria y en la derrota: lo cobrado en grande, de
- * donde sale (las rondas, el jefe, su premio especial si lo tiene (T-052) y las vidas que quedan; al perder, la parte de las rondas que se cobra
+ * donde sale (las rondas, el jefe, su premio especial si lo tiene (T-052), las vidas que quedan y lo que encontraron los
+ * exploradores del Refugio (T-076); al perder, la parte de las rondas que se cobra
  * y el regalo de consuelo si toca, T-066) y el saldo nuevo.
  *
  * `SeedBalance` es el saldo de semillas del Invernadero.
@@ -32,6 +33,8 @@ export function SeedsEarned({ seeds }: { seeds: SeedSummary }) {
     lines.push({ label: t.seeds.boss, value: payout.bossSeeds });
     if (payout.bonusSeeds > 0) lines.push({ label: t.seeds.bossBonus(percent(payout.bonusPercent)), value: payout.bonusSeeds });
     if (payout.heartSeeds > 0) lines.push({ label: t.seeds.hearts(payout.hearts, percent(heartBonusPercent(payout.hearts))), value: payout.heartSeeds });
+    // Lo que encontraron los exploradores del Refugio (T-076): va en lo cobrado; su historia, en `FindsEarned`.
+    if (payout.scouts && payout.scouts.seeds > 0) lines.push({ label: t.seeds.scouts(percent(payout.scouts.percent)), value: payout.scouts.seeds });
   } else if (payout.rounds > 0) {
     lines.push({ label: t.seeds.kept(percent(payout.keptPercent)), value: payout.total - payout.giftSeeds });
   }

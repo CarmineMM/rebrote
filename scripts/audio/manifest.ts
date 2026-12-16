@@ -688,6 +688,40 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [rpg('chop'), rpg('chop', { delayMs: 160, rate: 1.1 }), ui('maximize_002', { delayMs: 300 })],
     ],
   },
+  survivorFound: {
+    about: 'Se encuentra a un superviviente al ganar fuera (T-076): unos pasos que se acercan por la hierba y una cancioncilla alegre',
+    pick: [
+      impact('footstep_grass_001', { gainDb: -8 }),
+      impact('footstep_grass_003', { delayMs: 180, gainDb: -5 }),
+      impact('footstep_grass_000', { delayMs: 360, gainDb: -3 }),
+      jingle('jingles_PIZZI06', { delayMs: 420, gainDb: -3 }),
+    ],
+    alternatives: [
+      [rpg('doorOpen_2', { gainDb: -6 }), jingle('jingles_STEEL04', { delayMs: 240, gainDb: -3 })],
+      [impact('footstep_carpet_001', { gainDb: -4 }), impact('footstep_carpet_003', { delayMs: 190, gainDb: -4 }), jingle('jingles_SAX04', { delayMs: 340, gainDb: -5 })],
+    ],
+  },
+  scoutsFind: {
+    about: 'Los exploradores encuentran algo (T-076): el clic del catalejo al plegarse, la bolsa que se abre y un ta-da corto',
+    pick: [rpg('metalClick', { gainDb: -4 }), rpg('handleSmallLeather2', { delayMs: 110, gainDb: -4 }), jingle('jingles_PIZZI09', { delayMs: 240, gainDb: -4 })],
+    alternatives: [
+      [rpg('metalLatch', { gainDb: -6 }), ui('maximize_008', { delayMs: 120, gainDb: -2 })],
+      [rpg('beltHandle1', { gainDb: -3 }), jingle('jingles_NES03', { delayMs: 140, gainDb: -6 })],
+    ],
+  },
+  survivorFarewell: {
+    about: 'Enviar a alguien a otro refugio (T-076): unos pasos que se alejan por la madera y una despedida alegre, sin pena',
+    pick: [
+      impact('footstep_wood_004', { gainDb: -3 }),
+      impact('footstep_wood_002', { delayMs: 200, gainDb: -7 }),
+      impact('footstep_wood_000', { delayMs: 400, gainDb: -11 }),
+      jingle('jingles_STEEL08', { delayMs: 300, gainDb: -6 }),
+    ],
+    alternatives: [
+      [rpg('doorClose_1', { gainDb: -6 }), jingle('jingles_PIZZI13', { delayMs: 200, gainDb: -4 })],
+      [impact('footstep_grass_004', { gainDb: -3 }), impact('footstep_grass_001', { delayMs: 220, gainDb: -8 }), ui('minimize_004', { delayMs: 380, gainDb: -3 })],
+    ],
+  },
 };
 
 /**

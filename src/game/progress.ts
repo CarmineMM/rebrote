@@ -5,7 +5,7 @@
  *
  * Desde T-066 cuenta tambien los regalos de consuelo recibidos por perder contra un jefe, desde T-073 los engranajes y
  * las mejoras compradas en el Taller de Ada, y desde T-075 el Refugio: sus supervivientes, su sitio, sus oficios y el cesto
- * del semillero.
+ * del semillero; desde T-076, con los encontrados fuera en cada brote y quien es nuevo.
  *
  * Es de cada jugador (T-034, ADR-0018): va en el hueco `progreso` de su perfil, aparte de la partida guardada
  * (`save.ts`). Ganar, perder o empezar una partida nueva no lo toca; se pierde al borrar el jugador.
@@ -18,8 +18,25 @@ import type { PowerId } from './core/powers';
 import { NO_BASE_LEVEL, buyBaseLevel, sanitizeBaseLevel } from './core/baseLevel';
 import { addGears, isWorkshopOpen, sanitizeGears } from './core/gears';
 import type { MatchState } from './core/match';
-import { isWon } from './core/rounds';
-import { REFUGE_STORY, addPost, basketRoom, collectBasket, fillBasket, growRoom, moveSurvivor, openRefuge, sanitizeRefuge, type Place, type Refuge, type RefugeWallet, type TradeId } from './core/refuge';
+import { welcomeFinds } from './core/finds';
+import {
+  REFUGE_STORY,
+  addPost,
+  collectBasket,
+  fillBasket,
+  growRoom,
+  moveSurvivor,
+  openRefuge,
+  sanitizeRefuge,
+  seeRefuge,
+  sendAway,
+  type FarewellGift,
+  type Place,
+  type Refuge,
+  type RefugeWallet,
+  type Spot,
+  type TradeId,
+} from './core/refuge';
 import { addSeeds, settleSeeds, type SeedPayout } from './core/seeds';
 import { buyPower, sanitizeCarried, sanitizeOwned, toggleCarried, upgradePower, type Wallet } from './core/shop';
 import { NO_UPGRADES, buyUpgrade, hasUpgrades, sanitizeUpgrades, type UpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
@@ -37,8 +54,9 @@ export const PROGRESS_KEY = 'progreso';
  * 6 (T-066): los regalos de consuelo recibidos en cada brote (`gifts`).
  * 7 (T-073): los engranajes (`gears`) y las mejoras del Taller de Ada (`upgrades`).
  * 8 (T-075): el Refugio (`refuge`).
+ * 9 (T-076): en el Refugio, los encontrados en cada brote (`found`) y quien es nuevo (`fresh` y `unseen`).
  */
-export const PROGRESS_VERSION = 8;
+export const PROGRESS_VERSION = 9;
 
 /**
  * Las semillas, los poderes y los que se llevan son lo que la tienda mira y cambia (`Wallet`, `core/shop.ts`); los
@@ -147,6 +165,17 @@ export function recordMatchEnd(progress: Progress, won: string | null, seeds: nu
   const withGears = geared === seeded.gears ? seeded : { ...seeded, gears: geared };
   const refuge = withGears.refuge ? fillBasket(withGears.refuge, seedbed) : null;
   return refuge === withGears.refuge ? withGears : { ...withGears, refuge };
+}
+
+/**
+ * Apunta el cobro de una partida acabada en el brote `outbreak` (T-020): lo de `recordMatchEnd` y, si al ganar llega gente
+ * al Refugio (T-076), la hace entrar (o esperar de camino) y suma el encontrado a los de su brote.
+ */
+export function recordPayout(progress: Progress, outbreak: string, payout: SeedPayout): Progress {
+  const ended = recordMatchEnd(progress, payout.won ? outbreak : null, payout.total, payout.giftSeeds > 0 ? outbreak : null, payout.gears, payout.seedbed);
+  const { survivors } = payout;
+  if (!survivors || !ended.refuge || survivors.found + survivors.rescued <= 0) return ended;
+  return { ...ended, refuge: welcomeFinds(ended.refuge, outbreak, survivors) };
 }
 
 /** Hay algo que perder si se borra. */
@@ -281,17 +310,17 @@ export class ProgressKeeper {
 
   /**
    * Cierra una partida acabada (T-020) y apunta lo cobrado: le pone su cobro (`settleSeeds`), con los regalos de consuelo
-   * de su brote ya recibidos (T-066), si el Taller ya estaba abierto (T-073) y lo que cabe en el cesto del semillero
-   * (T-075), y lo pasa al progreso en una sola escritura (`recordMatchEnd`). Una partida que ya traia su cobro (acabada y
-   * recreada al cambiar la calidad o el idioma) no paga otra vez. Si aun no acabo, no cambia nada.
+   * de su brote ya recibidos (T-066), si el Taller ya estaba abierto (T-073) y el Refugio (T-075, T-076), y lo pasa al
+   * progreso en una sola escritura (`recordPayout`). Una partida que ya traia su cobro (acabada y recreada al cambiar la
+   * calidad o el idioma) no paga otra vez ni vuelve a tirar el azar. Si aun no acabo, no cambia nada.
    */
   settleMatch(match: MatchState, random: () => number = Math.random): { match: MatchState; progress: Progress } {
     const before = this.read();
-    const settled = settleSeeds(match, random, giftsReceived(before, match.outbreak), isWorkshopOpen(before.defeated), basketRoom(before.refuge));
+    const context = { giftsGiven: giftsReceived(before, match.outbreak), workshopOpen: isWorkshopOpen(before.defeated), refuge: before.refuge };
+    const settled = settleSeeds(match, random, context);
     const payout: SeedPayout | null = settled.seeds.payout;
     if (match.seeds.payout || !payout) return { match: settled, progress: before };
-    const { outbreak } = match;
-    const progress = this.recordMatchEnd(isWon(settled) ? outbreak : null, payout.total, payout.giftSeeds > 0 ? outbreak : null, payout.gears, payout.seedbed);
+    const progress = this.change((progress) => recordPayout(progress, match.outbreak, payout));
     return { match: settled, progress };
   }
 
@@ -340,6 +369,22 @@ export class ProgressKeeper {
   /** Refugio (T-075): pasa lo del cesto del semillero al saldo de semillas. Con el cesto vacio, no escribe nada. */
   collectBasket(): ShopResult {
     return this.attempt((progress) => collectBasket(progress));
+  }
+
+  /** Refugio (T-076): se entra en el y lo nuevo deja de serlo. Sin nada nuevo, no escribe nada. */
+  seeRefuge(): ShopResult {
+    return this.attempt((progress) => {
+      const refuge = progress.refuge ? seeRefuge(progress.refuge) : null;
+      return refuge === progress.refuge ? progress : { ...progress, refuge };
+    });
+  }
+
+  /**
+   * Refugio (T-076): envia a uno de `spot` a otro refugio y cobra el regalo `gift`. `seen` es la gente que habia al
+   * confirmarlo: un segundo clic, que ya ve a uno menos, no envia a otro.
+   */
+  sendAway(spot: Spot, gift: FarewellGift, seen: number): ShopResult {
+    return this.attempt((progress) => sendAway(progress, spot, gift, seen));
   }
 
   /** Como `change`, diciendo ademas si cambio algo: lo que no se pudo hacer no suena ni se celebra. */

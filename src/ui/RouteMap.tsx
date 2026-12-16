@@ -7,7 +7,9 @@
  */
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import type { RouteArt } from '../game/EventBus';
+import { findsLeft, firstWinSurvivors, isOutside } from '../game/core/finds';
 import { outbreakNumber, outbreaksBefore, roundCount, type OutbreakId } from '../game/core/outbreaks';
+import type { Refuge } from '../game/core/refuge';
 import { isPlayable, reachedEnd, routeStops, routeStretches, type RouteStop } from '../game/core/route';
 import type { Progress } from '../game/progress';
 import type { SaveSummary } from '../game/save';
@@ -205,6 +207,7 @@ export function RouteMap({ progress, summary, art, onPlay, onResume, onClose }: 
               key={`${chosen.id}:${confirming}`}
               stop={chosen}
               summary={summary}
+              refuge={progress.refuge}
               confirming={confirming}
               keepButton={keepButton}
               onPlay={() => (summary ? setConfirming(true) : onPlay(chosen.id))}
@@ -342,6 +345,8 @@ function Caption({ kicker, name }: { kicker: string; name: string }) {
 interface StopDetailProps {
   stop: OutbreakStop;
   summary: SaveSummary | null;
+  /** El Refugio del jugador (T-076): con el abierto, la ficha de un brote de fuera dice cuantos quedan por encontrar. */
+  refuge: Refuge | null;
   confirming: boolean;
   keepButton: RefObject<HTMLButtonElement | null>;
   /** Jugar desde la ronda 1: si hay partida a medias, primero pide confirmacion. */
@@ -351,8 +356,12 @@ interface StopDetailProps {
   onResume: () => void;
 }
 
-/** Ficha del lugar elegido: su nombre, su jefe, sus rondas y el boton para jugarlo, o la confirmacion de pisar la partida. */
-function StopDetail({ stop, summary, confirming, keepButton, onPlay, onConfirm, onCancel, onResume }: StopDetailProps) {
+/**
+ * Ficha del lugar elegido: su nombre, su jefe, sus rondas y el boton para jugarlo, o la confirmacion de pisar la partida.
+ * Con el Refugio abierto (T-076), un brote de fuera dice cuantos supervivientes quedan por encontrar en el (o que ya no
+ * queda nadie, para no repetirlo en vano) y uno sin vencer desde el 7, que al vencerlo se unen los suyos.
+ */
+function StopDetail({ stop, summary, refuge, confirming, keepButton, onPlay, onConfirm, onCancel, onResume }: StopDetailProps) {
   const t = useText();
   const name = outbreakTitle(t, stop.id);
   const savedHere = summary?.outbreak === stop.id ? summary : null;
@@ -385,6 +394,7 @@ function StopDetail({ stop, summary, confirming, keepButton, onPlay, onConfirm, 
           <span className={`route-badge is-${stop.standing}`}>{stop.standing === 'defeated' ? t.route.defeated : t.route.current}</span>
         </h3>
         <p>{t.route.boss(bossName(t, stop.id), roundCount(stop.id))}</p>
+        {refuge && isOutside(stop.id) && <RouteFinds stop={stop} refuge={refuge} />}
         {savedHere && <p className="route-detail-note">{t.route.saved(savedHere.round, savedHere.total)}</p>}
       </div>
       <div className="route-detail-actions">
@@ -404,6 +414,19 @@ function StopDetail({ stop, summary, confirming, keepButton, onPlay, onConfirm, 
         )}
       </div>
     </div>
+  );
+}
+
+/** Los supervivientes que esconde un brote de fuera (T-076): los que quedan por encontrar y los que trae vencerlo. */
+function RouteFinds({ stop, refuge }: { stop: OutbreakStop; refuge: Refuge }) {
+  const t = useText();
+  const left = findsLeft(refuge.found[stop.id] ?? 0);
+  const rescued = stop.standing === 'defeated' ? 0 : firstWinSurvivors(outbreakNumber(stop.id));
+  return (
+    <p className={`route-detail-finds${left === 0 ? ' is-done' : ''}`}>
+      {rescued > 0 && <span>{t.route.firstWinSurvivors(rescued)} · </span>}
+      {t.route.findsLeft(left)}
+    </p>
   );
 }
 

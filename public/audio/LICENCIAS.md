@@ -131,6 +131,9 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `survivorMove` | Kenney RPG Audio: `cloth2.ogg` (recortado 0-220 ms, -2 dB) + Kenney Interface Sounds: `drop_002.ogg` (-6 dB, +70 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `basketCollect` | Kenney RPG Audio: `handleSmallLeather.ogg` + Kenney Interface Sounds: `maximize_004.ogg` (-4 dB, +140 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `refugeExpand` | Kenney Impact Sounds: `impactPlank_medium_000.ogg` (-3 dB) + Kenney Impact Sounds: `impactPlank_medium_002.ogg` (-5 dB, +150 ms) + Kenney Interface Sounds: `maximize_006.ogg` (-3 dB, +300 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `survivorFound` | Kenney Impact Sounds: `footstep_grass_001.ogg` (-8 dB) + Kenney Impact Sounds: `footstep_grass_003.ogg` (-5 dB, +180 ms) + Kenney Impact Sounds: `footstep_grass_000.ogg` (-3 dB, +360 ms) + Kenney Music Jingles: `jingles_PIZZI06.ogg` (-3 dB, +420 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `scoutsFind` | Kenney RPG Audio: `metalClick.ogg` (-4 dB) + Kenney RPG Audio: `handleSmallLeather2.ogg` (-4 dB, +110 ms) + Kenney Music Jingles: `jingles_PIZZI09.ogg` (-4 dB, +240 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `survivorFarewell` | Kenney Impact Sounds: `footstep_wood_004.ogg` (-3 dB) + Kenney Impact Sounds: `footstep_wood_002.ogg` (-7 dB, +200 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (-11 dB, +400 ms) + Kenney Music Jingles: `jingles_STEEL08.ogg` (-6 dB, +300 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 
 ## Recetas de jsfxr
 

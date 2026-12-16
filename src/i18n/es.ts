@@ -244,6 +244,8 @@ export const es = {
         'El semillero llena el cesto en cada brote. ¡Ven a recogerlo!',
         'Si hace falta más sitio, Patty lo hace. Los puestos los monta Ada.',
         'Se aburren enseguida. Mejor con algo que hacer.',
+        'Ganando ahí fuera, a veces encuentras a alguien. ¡Tráelo!',
+        'Si sobra gente, envíala a otro refugio. Deja un regalo al irse.',
       ],
       /** Boxer en el Refugio, mientras los supervivientes no llegan (antes de ver "Ada confía"). */
       refugeSoon: [
@@ -288,6 +290,14 @@ export const es = {
     /** La puerta, cerrada: se abre al vencer al ultimo jefe de dentro (RS-03). */
     gateClosed: (boss: string) => `Puerta cerrada: se abre al vencer a ${boss}`,
     gateOpen: 'Puerta abierta',
+    /**
+     * Supervivientes que esconde un brote del exterior (T-076, RF-12), con el Refugio abierto: los que quedan por
+     * encontrar por azar o que ya no queda nadie, para no repetirlo en vano.
+     */
+    findsLeft: (left: number): string =>
+      left === 0 ? 'Aquí ya no queda nadie por encontrar' : left === 1 ? 'Queda 1 superviviente por encontrar' : `Quedan ${left} supervivientes por encontrar`,
+    /** Los que se unen al Refugio al vencer por primera vez un brote desde el 7 (T-076, EX-03). */
+    firstWinSurvivors: (count: number) => `Al vencerlo, se unen ${count} supervivientes`,
   },
 
   /** Lo que dice Creeper en la portada al hacerle clic (o cada tanto). */
@@ -1068,6 +1078,9 @@ export const es = {
     posts: (workers: number, posts: number) => `${workers} de ${posts} puestos`,
     /** Lo que da el semillero con la gente de ahora: `seeds` por cada ronda superada. */
     seedbedYield: (seeds: number): string => (seeds > 0 ? `Da ${seeds} semillas por ronda superada` : 'Sin nadie, no brota nada'),
+    /** Lo que dan los exploradores con la gente de ahora (T-076): sus posibilidades al ganar y lo que suman. */
+    scoutsYield: (chance: string, bonus: string) => `${chance} de posibilidades de un ${bonus} más`,
+    scoutsIdle: 'Sin nadie, no salen a buscar',
     addPost: 'Un puesto más',
     postsMaxed: (posts: number) => `${posts} puestos`,
     postAdded: '¡Un puesto más!',
@@ -1078,6 +1091,64 @@ export const es = {
     fullBasket: '¡Cesto lleno!',
     /** El rotulo del Refugio en el plano cuando hay semillas en el cesto. */
     ready: 'Hay semillas en el cesto',
+    /** El rotulo del Refugio en el plano cuando ha llegado alguien que aun no se ha visto (T-076). */
+    newcomers: 'Ha llegado alguien nuevo',
+    /** Los de camino (T-076): esperan en la puerta a que haya sitio. */
+    onTheWay: 'De camino',
+    /** Un oficio que se abre (RF-04, T-076): en la victoria y al hacer sitio. */
+    tradeOpened: {
+      seedbed: '¡Se abre el semillero!',
+      scouts: '¡Se abren los exploradores!',
+      bench: '¡Se abre el banco del taller!',
+      runners: '¡Se abren los recaderos!',
+    },
+    /**
+     * Enviar a alguien a otro refugio (T-076, MR-01 a MR-03): se va a echar una mano a otro sitio y deja un regalo de
+     * despedida. Nunca "vender" ni "despedir".
+     */
+    send: {
+      button: 'Enviar a otro refugio',
+      short: 'Enviar',
+      cancel: 'Cancelar',
+      pick: 'Toca a quien se va a echar una mano a otro refugio.',
+      /** Lo mismo, corto, para el movil. */
+      pickShort: 'Toca a quien se va',
+      nobody: 'No hay nadie a quien enviar',
+      /** Tocar a alguien mientras se elige: para los lectores de pantalla y el puntero. */
+      who: {
+        rest: 'Enviar a uno que descansa',
+        waiting: 'Enviar a uno de camino',
+        trade: (trade: string) => `Enviar a uno de ${trade}`,
+      },
+      title: '¿Enviar a otro refugio?',
+      text: 'Se va a echar una mano a otro refugio y no vuelve. Como regalo de despedida, deja:',
+      /** Aviso de la confirmacion si quien se va era el ultimo de su oficio (el oficio sigue abierto, MR-04). */
+      emptied: {
+        seedbed: 'El semillero se queda sin nadie.',
+        scouts: 'Los exploradores se quedan sin nadie.',
+        bench: 'El banco del taller se queda sin nadie.',
+        runners: 'Los recaderos se quedan sin nadie.',
+      },
+      entering: 'Entra el que esperaba de camino.',
+      no: 'Mejor no',
+      done: '¡Buen viaje!',
+    },
+    /**
+     * Lo que se encuentra fuera al ganar (T-076): la gente que llega y lo que traen los exploradores. Lo dice la victoria,
+     * salga o no.
+     */
+    found: '¡Has encontrado a un superviviente!',
+    foundWaiting: 'Espera de camino: haz sitio en el Refugio.',
+    foundInside: 'Ya está en el Refugio.',
+    rescued: (count: number) => `¡${count} supervivientes se unen al Refugio!`,
+    rescuedWaiting: (count: number) => (count === 1 ? '1 espera de camino: haz sitio en el Refugio.' : `${count} esperan de camino: haz sitio en el Refugio.`),
+    notFound: 'Esta vez no había nadie escondido.',
+    stillHidden: (left: number) => (left === 1 ? 'Aquí queda 1 por encontrar.' : `Aquí quedan ${left} por encontrar.`),
+    noneLeft: 'Aquí ya no queda nadie por encontrar.',
+    scoutsFound: (amount: string, count: number): string => (count === 1 ? 'Los exploradores encontraron 1 semilla' : `Los exploradores encontraron ${amount} semillas`),
+    scoutsNothing: 'Los exploradores no encontraron nada esta vez',
+    /** Sus posibilidades, al lado de lo que encontraron o no. */
+    scoutsChance: (chance: string) => `(${chance} de posibilidades)`,
     /** Tocar a alguien: lo que hace, para los lectores de pantalla y el puntero. */
     toRest: (trade: string) => `Mandar a descansar a uno de ${trade}`,
     toWork: (trade: string) => `Poner a trabajar a uno en ${trade}`,
@@ -1125,6 +1196,8 @@ export const es = {
     kept: (percent: string) => `Al perder te llevas el ${percent}`,
     /** Regalo de consuelo al perder la pelea final contra un jefe: la primera vez (T-068) y, con Michelangelo, las dos primeras (T-066). */
     gift: 'Regalo de consuelo',
+    /** Lo que encontraron los exploradores del Refugio al ganar (T-076, EX-01): su % sobre todo lo de arriba. */
+    scouts: (percent: string) => `Exploradores (+${percent})`,
     none: 'Supera una ronda para llevarte semillas.',
     /** Brote ya vencido (C-03). */
     replay: 'Brote ya superado: da menos semillas.',

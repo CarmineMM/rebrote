@@ -16,15 +16,17 @@
  * brote 1 no, que aun no hay Invernadero.
  *
  * Desde T-073 el cobro lleva tambien los engranajes de la victoria (`gearPayout`, `gears.ts`): asi se pagan una sola vez,
- * con las semillas. Y desde T-075, lo que el semillero del Refugio echa a su cesto (`seedbedHarvest`, `refuge.ts`), ganada o
- * perdida, que no se cobra: se recoge en el Refugio.
+ * con las semillas. Desde T-075, lo que el semillero del Refugio echa a su cesto (`seedbedHarvest`, `refuge.ts`), ganada o
+ * perdida, que no se cobra: se recoge en el Refugio. Y desde T-076, lo que se encuentra fuera al ganar (`finds.ts`): la
+ * gente que llega al Refugio y lo que suman los exploradores, que si va en lo cobrado. Todo su azar se tira aqui, una vez.
  */
-import { REFUGE, SEEDS } from '../config/balance';
+import { SEEDS } from '../config/balance';
 import { isDefeated } from './combat';
+import { isOutside, rollScouts, rollSurvivors, type ScoutFind, type SurvivorFinds } from './finds';
 import { gearPayout } from './gears';
 import type { MatchState } from './match';
-import { outbreakIndex, outbreakScript, type OutbreakId } from './outbreaks';
-import { seedbedHarvest } from './refuge';
+import { outbreakIndex, outbreakNumber, outbreakScript, type OutbreakId } from './outbreaks';
+import { basketRoom, seedbedHarvest, workers, type Refuge } from './refuge';
 
 /** Lo que se cobro al acabar una partida, y de donde sale, para ensenarlo en la victoria y en la derrota. */
 export interface SeedPayout {
@@ -60,6 +62,26 @@ export interface SeedPayout {
   readonly seedbed: number;
   /** El cesto se lleno (o ya lo estaba) y no cupo todo lo producido, o justo cupo. */
   readonly seedbedFull: boolean;
+  /**
+   * La gente que llega al Refugio con esta victoria (T-076): la encontrada por azar fuera y la que trae vencer el brote por
+   * primera vez. Null al perder, con el Refugio cerrado o en un brote de dentro (1 a 4).
+   */
+  readonly survivors: SurvivorFinds | null;
+  /** Lo que encontraron los exploradores (T-076), que va en `total`. Null al perder o sin nadie en el oficio. */
+  readonly scouts: ScoutFind | null;
+}
+
+/** Lo que el cobro mira del progreso del jugador, tal como estaba al acabar la partida. */
+export interface SettleContext {
+  /** Regalos de consuelo de su brote ya recibidos (T-066): dice cual toca. */
+  readonly giftsGiven?: number;
+  /** El Taller de Ada ya estaba abierto (T-073), o lo abre esta victoria: da engranajes. */
+  readonly workshopOpen?: boolean;
+  /**
+   * El Refugio (T-075, T-076), o null si aun no se abrio: lo que cabe en el cesto, la gente que cabe y cuantos se
+   * encontraron ya en cada brote.
+   */
+  readonly refuge?: Refuge | null;
 }
 
 /** Semillas de una partida: lo que llevan sus rondas superadas y, cuando acaba, lo que se cobro. */
@@ -188,27 +210,43 @@ export function defeatGift(outbreak: OutbreakId, given: number, replay: boolean)
 }
 
 /**
- * Lo que se cobra al acabar la partida. Ganada: las rondas, el jefe, el premio especial del jefe si lo tiene (T-052) y lo
- * de los corazones, que suben todo lo anterior; y los engranajes del brote si el Taller ya estaba abierto (`workshopOpen`)
- * o esta victoria lo abre (T-073). Perdida: solo `SEEDS.defeatPercent` de las rondas (C-04) y, si se perdio la pelea
- * final, el regalo de consuelo que toca tras los `giftsGiven` ya recibidos (T-066). Siempre en enteros, hacia abajo.
- * Ganada o perdida, lo que el semillero echa a su cesto (T-075) con el reparto de la partida, si en el caben `basketRoom`.
+ * Lo que se cobra al acabar la partida, con lo que dice `context` del jugador. Ganada: las rondas, el jefe, el premio
+ * especial del jefe si lo tiene (T-052) y lo de los corazones, que suben todo lo anterior; lo que encuentran los
+ * exploradores sobre todo ello (T-076, EX-01); los engranajes del brote si el Taller ya estaba abierto o esta victoria lo
+ * abre (T-073); y la gente que llega al Refugio (T-076). Perdida: solo `SEEDS.defeatPercent` de las rondas (C-04) y, si se
+ * perdio la pelea final, el regalo de consuelo que toca tras los ya recibidos (T-066). Siempre en enteros, hacia abajo.
+ * Ganada o perdida, lo que el semillero echa a su cesto (T-075) con el reparto de la partida, lo que quepa en el.
+ *
+ * El azar se tira en este orden y solo si hace falta: el jefe, la gente de fuera y los exploradores. Sin Refugio, como antes
+ * de T-075.
  */
-export function seedPayout(
-  state: MatchState,
-  random: () => number = Math.random,
-  giftsGiven = 0,
-  workshopOpen = false,
-  basketRoom: number = REFUGE.seedbed.basket,
-): SeedPayout {
+export function seedPayout(state: MatchState, random: () => number = Math.random, context: SettleContext = {}): SeedPayout {
   const { replay, rounds, earned } = state.seeds;
-  const harvest = seedbedHarvest(state.jobs, rounds, basketRoom);
+  const refuge = context.refuge ?? null;
+  const harvest = seedbedHarvest(state.jobs, rounds, basketRoom(refuge));
   const seedbed = { seedbed: harvest.stored, seedbedFull: harvest.full };
   if (state.round.phase !== 'won') {
     const keptPercent = SEEDS.defeatPercent;
-    const giftSeeds = inFinalFight(state) ? defeatGift(state.outbreak, giftsGiven, replay) : 0;
+    const giftSeeds = inFinalFight(state) ? defeatGift(state.outbreak, context.giftsGiven ?? 0, replay) : 0;
     const total = Math.floor((earned * keptPercent) / 100) + giftSeeds;
-    return { won: false, replay, rounds, roundSeeds: earned, bossSeeds: 0, bonusPercent: 0, bonusSeeds: 0, hearts: 0, heartSeeds: 0, keptPercent, giftSeeds, total, gears: 0, ...seedbed };
+    return {
+      won: false,
+      replay,
+      rounds,
+      roundSeeds: earned,
+      bossSeeds: 0,
+      bonusPercent: 0,
+      bonusSeeds: 0,
+      hearts: 0,
+      heartSeeds: 0,
+      keptPercent,
+      giftSeeds,
+      total,
+      gears: 0,
+      ...seedbed,
+      survivors: null,
+      scouts: null,
+    };
   }
   const bossSeeds = rollSeeds(seedCaps(state.outbreak).boss, replay, random);
   const bonusPercent = victoryBonusPercent(state.outbreak, replay);
@@ -216,25 +254,22 @@ export function seedPayout(
   const hearts = Math.max(0, state.lives);
   const subtotal = earned + bossSeeds + bonusSeeds;
   const heartSeeds = Math.floor((subtotal * heartBonusPercent(hearts)) / 100);
-  const gears = gearPayout(state.outbreak, true, replay, workshopOpen);
-  return { won: true, replay, rounds, roundSeeds: earned, bossSeeds, bonusPercent, bonusSeeds, hearts, heartSeeds, keptPercent: 100, giftSeeds: 0, total: subtotal + heartSeeds, gears, ...seedbed };
+  const gears = gearPayout(state.outbreak, true, replay, context.workshopOpen ?? false);
+  const chance = { outside: isOutside(state.outbreak), number: outbreakNumber(state.outbreak), replay, found: refuge?.found[state.outbreak] ?? 0 };
+  const survivors = rollSurvivors(chance, refuge, random);
+  const scouts = rollScouts(workers(state.jobs, 'scouts'), subtotal + heartSeeds, random);
+  const total = subtotal + heartSeeds + (scouts?.seeds ?? 0);
+  return { won: true, replay, rounds, roundSeeds: earned, bossSeeds, bonusPercent, bonusSeeds, hearts, heartSeeds, keptPercent: 100, giftSeeds: 0, total, gears, ...seedbed, survivors, scouts };
 }
 
 /**
- * Cierra las semillas de una partida acabada (ganada o sin vidas): apunta en ella lo que se cobra, con `giftsGiven` regalos
- * de consuelo de su brote ya recibidos por el jugador (T-066), para los engranajes, si el Taller ya estaba abierto
- * (`workshopOpen`, T-073), y para el semillero, lo que cabe en su cesto (`basketRoom`, T-075). Si aun no acabo o ya estaba
- * cobrada, devuelve el mismo estado: una partida recreada no suma otra vez. No modifica el estado recibido.
+ * Cierra las semillas de una partida acabada (ganada o sin vidas): apunta en ella lo que se cobra (`seedPayout`), con lo que
+ * dice `context` del jugador. Si aun no acabo o ya estaba cobrada, devuelve el mismo estado: una partida recreada no suma
+ * otra vez ni vuelve a tirar el azar. No modifica el estado recibido.
  */
-export function settleSeeds(
-  state: MatchState,
-  random: () => number = Math.random,
-  giftsGiven = 0,
-  workshopOpen = false,
-  basketRoom: number = REFUGE.seedbed.basket,
-): MatchState {
+export function settleSeeds(state: MatchState, random: () => number = Math.random, context: SettleContext = {}): MatchState {
   if (state.seeds.payout || !(state.round.phase === 'won' || isDefeated(state))) return state;
-  return { ...state, seeds: { ...state.seeds, payout: seedPayout(state, random, giftsGiven, workshopOpen, basketRoom) } };
+  return { ...state, seeds: { ...state.seeds, payout: seedPayout(state, random, context) } };
 }
 
 /** Suma `amount` a un saldo de semillas sin pasar de `SEEDS.maxBalance`. */

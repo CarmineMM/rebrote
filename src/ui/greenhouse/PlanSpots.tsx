@@ -57,6 +57,8 @@ interface PlanSpotsProps {
   fresh: readonly GreenhouseSite[];
   /** Con algo que hacer dentro: llevan el punto dorado. */
   news: readonly GreenhouseSite[];
+  /** Lo que dice el punto de un sitio si no es lo de siempre: en el Refugio, que ha llegado alguien nuevo (T-076). */
+  newsLabels?: Partial<Record<GreenhouseSite, string>>;
   /** Lo que pide ir ya a un sitio, escrito en su rotulo: el cesto lleno del Refugio (T-075). */
   alerts?: Partial<Record<GreenhouseSite, string>>;
   /** El aviso de que el Invernadero ha crecido esta abierto: los nuevos laten. */
@@ -66,7 +68,7 @@ interface PlanSpotsProps {
   onOpen: (site: GreenhouseSite, button: HTMLButtonElement) => void;
 }
 
-export function PlanSpots({ sites, fresh, news, alerts = {}, pointing, away, onOpen }: PlanSpotsProps) {
+export function PlanSpots({ sites, fresh, news, newsLabels = {}, alerts = {}, pointing, away, onOpen }: PlanSpotsProps) {
   const t = useText();
   const view = useWorldView();
   const unit = typeof window === 'undefined' ? 1 : window.innerWidth / view.width;
@@ -82,7 +84,7 @@ export function PlanSpots({ sites, fresh, news, alerts = {}, pointing, away, onO
             style={placeAt(view, GREENHOUSE.spots[site])}
             onClick={(event) => onOpen(site, event.currentTarget)}
           >
-            <SiteSign site={site} dot={news.includes(site)} dotLabel={site === 'workshop' ? t.workshop.ready : site === 'refuge' ? t.refuge.ready : undefined}>
+            <SiteSign site={site} dot={news.includes(site)} dotLabel={newsLabels[site] ?? (site === 'workshop' ? t.workshop.ready : site === 'refuge' ? t.refuge.ready : undefined)}>
               {t.greenhouse.sites[site]}
               {isFresh && <span className="site-fresh">{t.greenhouse.fresh}</span>}
               {alerts[site] && !isFresh && <span className="site-fresh is-alert">{alerts[site]}</span>}

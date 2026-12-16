@@ -32,6 +32,10 @@
 | Sitio | Cuántos supervivientes caben en el Refugio ("3 de 3"); lo amplía Patty con semillas (T-075). En inglés, *room* |
 | Oficio, puesto | Cada lugar de trabajo del Refugio (semillero, exploradores, banco del taller y recaderos) y cada hueco de un oficio para un superviviente; los puestos los monta Ada con engranajes (T-075). En inglés, *job* y *spot*; en el código, `trade` y `posts` |
 | Semillero, cesto, recoger | El primer oficio: produce semillas por rondas superadas y las guarda en su cesto, de donde se recogen en el Refugio (T-075). En inglés, *seedbed*, *basket* y *collect* |
+| Exploradores | El segundo oficio, con 5 supervivientes: al ganar un brote, quizá encuentran algo y se cobran más semillas (T-076). En inglés, *scouts* |
+| Encontrar (a un superviviente) | Lo que pasa a veces al ganar un brote del exterior: alguien se une al Refugio (T-076). Como mucho 2 por brote, contando los encontrados alguna vez. En el código, `finds` |
+| De camino | Quien ha llegado y no cabe en el Refugio: espera junto a las camas y entra al hacer sitio (T-075, T-076). En inglés, *on the way*; en el código, `waiting` |
+| Enviar a otro refugio, regalo de despedida | Dejar ir a un superviviente, también a uno de camino: se va a echar una mano a otro sitio y deja, a elegir, semillas o engranajes (T-076, MR-01). Nunca "vender" ni "despedir". En inglés, *Send to another shelter* y *farewell gift*; en el código, `sendAway` y `farewell` |
 
 No se usa la palabra "combinar": se confundía con fusionar.
 

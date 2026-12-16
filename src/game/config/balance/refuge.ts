@@ -1,7 +1,9 @@
 /**
  * Numeros del Refugio (T-075, regla 2): cuantos supervivientes trae Ada, el sitio y lo que cuesta ampliarlo, los puestos de
- * cada oficio, cuantos supervivientes abren cada oficio y lo que da el semillero. Todo PROVISIONAL
- * (`docs/specs/10-taller-y-refugio.md`, parte 3; RF-03, RF-04, RF-08 y RF-11, cerradas por Carmine el 15 dic 2026).
+ * cada oficio, cuantos supervivientes abren cada oficio y lo que da el semillero. Desde T-076, de donde llega mas gente,
+ * lo que encuentran los exploradores y el regalo de quien se va a otro refugio. Todo PROVISIONAL
+ * (`docs/specs/10-taller-y-refugio.md`, parte 3; RF-03, RF-04, RF-06, RF-08, RF-11 y RF-12, cerradas por Carmine el 15 dic
+ * 2026, y MR-02 de T-076, el 16 dic 2026).
  */
 
 export const REFUGE = {
@@ -42,5 +44,35 @@ export const REFUGE = {
   seedbed: {
     perRound: 3,
     basket: 200,
+  },
+  /**
+   * De donde llega mas gente (T-076, RF-03 y RF-12). En cada victoria en un brote del exterior (desde el 5, el segundo acto)
+   * con el Refugio abierto, `chance` % de posibilidades de encontrar a uno, tambien la primera vez (EX-02), hasta
+   * `perOutbreak` por brote en toda la vida del jugador: cuentan los encontrados alguna vez, sigan o no en el Refugio. Y
+   * cada brote desde el `firstWinFrom` (por su numero) trae `firstWin` la primera vez que se vence (EX-03).
+   */
+  finds: {
+    chance: 20,
+    perOutbreak: 2,
+    firstWinFrom: 7,
+    firstWin: 2,
+  },
+  /**
+   * Los exploradores (T-076, RF-06): al ganar, `chancePer` % de posibilidades por cada uno, hasta `maxChance`, de cobrar un
+   * `bonusPer` % mas por cada uno, hasta `maxBonus`, sobre todo lo cobrado, corazones incluidos (EX-01).
+   */
+  scouts: {
+    chancePer: 15,
+    maxChance: 60,
+    bonusPer: 5,
+    maxBonus: 25,
+  },
+  /**
+   * Enviar a alguien a otro refugio (T-076, MR-02): el regalo de despedida que deja, a elegir. 150 semillas son unos 7 brotes
+   * de su trabajo en el semillero.
+   */
+  farewell: {
+    seeds: 150,
+    gears: 8,
   },
 } as const;

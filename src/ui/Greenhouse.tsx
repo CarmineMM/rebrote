@@ -27,7 +27,7 @@ import { freshSites, growthNoticeDue, readGreenhouseSeen, withVisit, writeGreenh
 import { PlanSpots } from './greenhouse/PlanSpots';
 import { RefugeSoon, SiteVisit } from './greenhouse/SiteVisit';
 import { RefugePanel } from './refuge/RefugePanel';
-import { isBasketFull } from '../game/core/refuge';
+import { hasNews, isBasketFull } from '../game/core/refuge';
 import { outbreakTitle } from './outbreakName';
 import { PattyLab } from './PattyLab';
 import { PowerIcon } from './PowerPanel';
@@ -134,11 +134,14 @@ export function Greenhouse({
   const workshop = isWorkshopOpen(progress.defeated);
   const sites = greenhouseSites(workshop);
   const { refuge } = progress;
-  // Un punto dorado si hay algo que hacer dentro: una mejora que ya se puede pagar o semillas en el cesto (T-075).
+  // Un punto dorado si hay algo que hacer dentro: una mejora que ya se puede pagar, semillas en el cesto (T-075) o alguien
+  // que ha llegado de fuera y aun no se ha visto (T-076).
+  const newcomers = refuge !== null && hasNews(refuge);
   const news: readonly GreenhouseSite[] = [
     ...(workshop && upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null) ? (['workshop'] as const) : []),
-    ...(refuge && refuge.basket > 0 ? (['refuge'] as const) : []),
+    ...(refuge && (refuge.basket > 0 || newcomers) ? (['refuge'] as const) : []),
   ];
+  const newsLabels: Partial<Record<GreenhouseSite, string>> = newcomers ? { refuge: t.refuge.newcomers } : {};
   // Con el cesto lleno, el semillero ya no guarda nada: se avisa en el plano (T-075).
   const alerts: Partial<Record<GreenhouseSite, string>> = refuge && isBasketFull(refuge) ? { refuge: t.refuge.fullBasket } : {};
 
@@ -243,7 +246,16 @@ export function Greenhouse({
 
   return (
     <>
-      <PlanSpots sites={sites} fresh={freshSites(workshop, seen)} news={news} alerts={alerts} pointing={notice} away={visit !== null} onOpen={openSite} />
+      <PlanSpots
+        sites={sites}
+        fresh={freshSites(workshop, seen)}
+        news={news}
+        newsLabels={newsLabels}
+        alerts={alerts}
+        pointing={notice}
+        away={visit !== null}
+        onOpen={openSite}
+      />
       <nav
         className={`title-panel pause-card greenhouse-panel${visit ? ' is-away' : ''}`}
         aria-labelledby={titleId}

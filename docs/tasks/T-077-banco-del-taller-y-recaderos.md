@@ -17,6 +17,7 @@ Hoy (comprobado el 15 dic 2026, en 0.21.7):
 - Los comentarios que no paran el juego son `REMARKS` (`src/ui/story/remarks.ts`): una frase de un personaje en la preparación de una ronda, en un bocadillo pequeño que se va solo. Los pone `useRemark` (`src/ui/story/useRemark.ts`), que espera si hay algo encima (una viñeta, un tour, un aviso, la pausa). Hoy son solo de la historia, con su ronda fija.
 - Las monedas de la partida son `MatchState.balance`. Las reglas de la partida son puras y la partida guardada es el `MatchState` entero (reglas 1 y 8).
 - La dificultad de cada brote se mide con `npm run sim`, sin nada del Invernadero salvo el nivel base.
+- Lo que dejó T-076 (0.24.0): el cobro recibe lo del jugador en un objeto (`SettleContext` en `src/game/core/seeds.ts`: regalos, Taller y Refugio), y lo que da cada oficio en su ficha es `tradeYield(t, language, id, count)` (`RefugePanel.tsx`), que dice algo del semillero y de los exploradores. En el móvil pequeño (568 × 320), el Refugio coloca los oficios según cuántos hay abiertos (`data-open` de `.refuge-trades` en `src/styles/refuge.css`): hay diseño para 1 y 2; con 3 o 4 abiertos hay que darles el suyo.
 
 ## 2. Objetivos
 

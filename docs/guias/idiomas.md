@@ -73,6 +73,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Cuerda y virote (las mejoras de la ballesta, T-073) | String and bolt |
   | Refugio; supervivientes; sitio; oficio, puesto; descansar, "de camino" (T-075) | Refuge; survivors; room; job, spot; resting, "on the way" |
   | Semillero, cesto, recoger; exploradores, banco del taller, recaderos (los oficios, T-075) | Seedbed, basket, collect; scouts, workbench, runners |
+  | Enviar a otro refugio, regalo de despedida (T-076; nunca "vender" ni "despedir") | Send to another shelter, farewell gift (never "sell" or "fire") |
 
 - Creeper habla en mayúsculas, como en su terminal. En inglés su frase de entrada es la del original de 1971: "I'M THE CREEPER: CATCH ME IF YOU CAN!".
 - Elk Cloner (T-026) habla siempre rimando, en español y en inglés: cada frase rima en su idioma (no se traduce palabra por palabra). Sus versos se inventan para el juego: no se reproduce el poema del virus de verdad.

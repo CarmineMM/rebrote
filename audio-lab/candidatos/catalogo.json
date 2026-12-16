@@ -4008,6 +4008,108 @@
           "recipes": []
         }
       ]
+    },
+    {
+      "id": "survivorFound",
+      "about": "Se encuentra a un superviviente al ganar fuera (T-076): unos pasos que se acercan por la hierba y una cancioncilla alegre",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.65,
+        "maxVoices": 1,
+        "minGapMs": 400,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/survivorFound",
+          "source": "Kenney Impact Sounds: `footstep_grass_001.ogg` (-8 dB) + Kenney Impact Sounds: `footstep_grass_003.ogg` (-5 dB, +180 ms) + Kenney Impact Sounds: `footstep_grass_000.ogg` (-3 dB, +360 ms) + Kenney Music Jingles: `jingles_PIZZI06.ogg` (-3 dB, +420 ms)",
+          "seconds": 1.135
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/survivorFound/1",
+          "source": "Kenney RPG Audio: `doorOpen_2.ogg` (-6 dB) + Kenney Music Jingles: `jingles_STEEL04.ogg` (-3 dB, +240 ms)",
+          "seconds": 1.39,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/survivorFound/2",
+          "source": "Kenney Impact Sounds: `footstep_carpet_001.ogg` (-4 dB) + Kenney Impact Sounds: `footstep_carpet_003.ogg` (-4 dB, +190 ms) + Kenney Music Jingles: `jingles_SAX04.ogg` (-5 dB, +340 ms)",
+          "seconds": 0.682,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "scoutsFind",
+      "about": "Los exploradores encuentran algo (T-076): el clic del catalejo al plegarse, la bolsa que se abre y un ta-da corto",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/scoutsFind",
+          "source": "Kenney RPG Audio: `metalClick.ogg` (-4 dB) + Kenney RPG Audio: `handleSmallLeather2.ogg` (-4 dB, +110 ms) + Kenney Music Jingles: `jingles_PIZZI09.ogg` (-4 dB, +240 ms)",
+          "seconds": 0.809
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/scoutsFind/1",
+          "source": "Kenney RPG Audio: `metalLatch.ogg` (-6 dB) + Kenney Interface Sounds: `maximize_008.ogg` (-2 dB, +120 ms)",
+          "seconds": 0.316,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/scoutsFind/2",
+          "source": "Kenney RPG Audio: `beltHandle1.ogg` (-3 dB) + Kenney Music Jingles: `jingles_NES03.ogg` (-6 dB, +140 ms)",
+          "seconds": 0.692,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "survivorFarewell",
+      "about": "Enviar a alguien a otro refugio (T-076): unos pasos que se alejan por la madera y una despedida alegre, sin pena",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/survivorFarewell",
+          "source": "Kenney Impact Sounds: `footstep_wood_004.ogg` (-3 dB) + Kenney Impact Sounds: `footstep_wood_002.ogg` (-7 dB, +200 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (-11 dB, +400 ms) + Kenney Music Jingles: `jingles_STEEL08.ogg` (-6 dB, +300 ms)",
+          "seconds": 1.101
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/survivorFarewell/1",
+          "source": "Kenney RPG Audio: `doorClose_1.ogg` (-6 dB) + Kenney Music Jingles: `jingles_PIZZI13.ogg` (-4 dB, +200 ms)",
+          "seconds": 1.078,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/survivorFarewell/2",
+          "source": "Kenney Impact Sounds: `footstep_grass_004.ogg` (-3 dB) + Kenney Impact Sounds: `footstep_grass_001.ogg` (-8 dB, +220 ms) + Kenney Interface Sounds: `minimize_004.ogg` (-3 dB, +380 ms)",
+          "seconds": 0.891,
+          "recipes": []
+        }
+      ]
     }
   ]
 }

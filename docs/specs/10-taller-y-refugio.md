@@ -185,6 +185,19 @@ Los supervivientes, el sitio, los oficios con sus puestos, el reparto y el semil
 
 El reparto de cada partida va en `MatchState.jobs` (`SAVE_VERSION` 21) y lo que echa el semillero, en su cobro (`SeedPayout.seedbed`), así que se paga una sola vez. El Refugio entero va en el progreso del jugador (`Progress.refuge`, `PROGRESS_VERSION` 8). La simulación (`npm run sim`) da exactamente lo mismo que antes: juega sin Refugio (RF-09). Los oficios cerrados (exploradores, banco del taller y recaderos) se ven con su umbral y llegan con T-076 y T-077.
 
+### Hecho en T-076 (16 dic 2026)
+
+Encontrar supervivientes, los exploradores y enviar a alguien a otro refugio, con los números de arriba (`REFUGE.finds`, `REFUGE.scouts` y `REFUGE.farewell`). Lo que se encuentra fuera está en `src/game/core/finds.ts` y enviar a alguien, en `src/game/core/refuge.ts` (`sendAway`). Cómo se juega y cómo se ve: `mecanicas/interfaz-y-progreso.md` ("Refugio"). Lo que decidió Carmine el 16 dic 2026, con la recomendación:
+- **EX-01:** los exploradores calculan su % sobre todo lo cobrado en la victoria, corazones incluidos: un solo número que el jugador ya ve.
+- **EX-02:** el 20 % de encontrar a alguien vale en toda victoria en el exterior, también la primera.
+- **EX-03:** los 2 de cada brote desde el 7 llegan al vencerlo por primera vez con el Refugio abierto (aún no hay brote 7: se prueba con uno de mentira).
+- **MR-01:** se dice "Enviar a otro refugio" (*Send to another shelter*): se va a echar una mano a otro sitio y deja un regalo de despedida.
+- **MR-02:** el jugador elige el regalo: 150 semillas u 8 engranajes.
+- **MR-03:** se puede enviar a cualquiera, también a los de camino, con una confirmación porque no se deshace. Se hace en un modo enviar: se toca a quien se va.
+- **MR-04:** un oficio abierto se queda abierto aunque quede menos gente.
+
+Todo el azar (la gente y los exploradores) se tira al cobrar la partida, después del jefe, y solo si hace falta: queda en el cobro (`SeedPayout.survivors` y `SeedPayout.scouts`) y una partida que se recrea no vuelve a tirar. Sin Refugio el cobro da lo mismo que antes y la simulación, que no cobra partidas, no cambia. El Refugio guarda los encontrados de cada brote (`found`) y quién es nuevo (`fresh` y `unseen`): `PROGRESS_VERSION` 9. La partida guardada no cambia de forma (el cobro nunca se guarda a medias).
+
 ## Parte 4: los ingenios de Ada (T-081)
 
 Decidido por Carmine en lo grueso: especiales nuevos, como la granada, el muro de hielo o recolocar, pero de Ada y pagados con engranajes. Se podrán conseguir una vez superado el brote 6. Dos ideas:
