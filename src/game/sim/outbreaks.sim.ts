@@ -12,7 +12,7 @@ import { createMatch, createPlant, type Plant } from '../core/match';
 import { FIRST_OUTBREAK, roundCount, type OutbreakId } from '../core/outbreaks';
 import { createShooter } from '../core/plants';
 import { findStatue, landStatue, statueColumnAt, wakeStatue } from '../core/statue';
-import { NO_UPGRADES, type Upgrades } from '../core/workshop';
+import { NO_UPGRADES, UPGRADE_IDS, upgradeSteps, type Upgrades } from '../core/workshop';
 import type { ResearchId } from '../core/research';
 import { replayBossFight, seeded, simulate, type BotStyle, type SimResult } from './bot';
 
@@ -416,7 +416,8 @@ describe('el Taller de Ada en los brotes 1 a 6 (T-073)', () => {
 });
 
 /**
- * Brote 7: Chernobyl, sin jefe todavia (T-079). Lo que pide la task: con y sin ballestas, con nivel base 1, 3 y 5, la duracion de
+ * Brote 7: Chernobyl, el Brick (T-079). Se midio sin jefe; desde T-080 la ronda 8 trae a Chernobyl y su guardia, y lo de abajo
+ * la cuenta con el. Lo que pide la task: con y sin ballestas, con nivel base 1, 3 y 5, la duracion de
  * cada ronda y las victorias, y que ninguna ronda pase de 4 minutos. El bot es el del brote 4 (area, muros y 3 canones) y, como
  * todos, responde a cada columna con la ballesta o con fuego (`columnAnswer`). Lo que da esta en
  * `docs/specs/11-brote-7-chernobyl.md` ("Simulación (T-079)").
@@ -449,7 +450,7 @@ function brickDuel(level: number, plants: ReadonlyArray<readonly [number, Plant 
   return state.enemies.length === 0 && lawnAt !== null ? Math.round((ms - lawnAt) / 1000) : null;
 }
 
-describe('brote 7: Chernobyl, sin jefe (T-079)', () => {
+describe('brote 7: Chernobyl, el Brick (T-079)', () => {
   for (const crossbows of [false, true]) {
     it(`${crossbows ? 'con' : 'sin'} ballestas, con nivel base 1, 3 y 5 (se anota): ninguna ronda pasa de 4 minutos`, () => {
       const style: BotStyle = crossbows ? { ...CHERNOBYL_BOT, name: `${CHERNOBYL_BOT.name}, con ballestas`, crossbows: true } : CHERNOBYL_BOT;
@@ -492,4 +493,81 @@ describe('brote 7: Chernobyl, sin jefe (T-079)', () => {
       }
     }
   });
+});
+
+/**
+ * Brote 7 con su jefe, Chernobyl, el Fundidor (T-080). Lo que pide la task: el bot del brote 7 con y sin ballestas, con nivel
+ * base 6, 8 y 10 y la investigacion `level10` (T-083), y con la ballesta sin mejorar y mejorada del todo (T-073). De cada caso,
+ * las ganadas, lo que dura la partida y la pelea con el (desde que sale hasta que cae o se pierde), las casillas que funde de
+ * media, en cuantas partidas su rastro cruza toda la defensa y si las perdidas caen en la pelea final o antes. Se anota, no se
+ * exige: si con nivel base 6 casi nunca se gana, se le avisa a Carmine antes de tocar nada; si el rastro cruza toda la defensa
+ * en mas de 1 de cada 10 partidas, cambia de carril menos veces; si la pelea pasa de 3 minutos y aburre, menos vida. El bot
+ * arranca o deja fundir lo de la casilla que brilla segun le convenga (`smelterBot.ts`). Sin ballestas, las mejoras del Taller
+ * no cambian nada: se juega una vez. Lo que da esta en `docs/specs/11-brote-7-chernobyl.md` ("Simulación (T-080)").
+ */
+const ALL_UPGRADES: Upgrades = Object.fromEntries(UPGRADE_IDS.map((id) => [id, upgradeSteps(id)]));
+/** Lo que puede durar la pelea con Chernobyl antes de aburrir (riesgo "pelea eterna" de T-080): 3 minutos. */
+const LONG_FIGHT_MS = 3 * 60_000;
+
+/**
+ * ¿Cruza su rastro toda la defensa? Si su fila llega al final del jardin: su escoria llega a la columna 0, o sale de el el
+ * jefe o un Brick de su guardia (que va hasta casilla y media por delante). Entonces ha pasado por todas las columnas en las que
+ * el bot tiene algo: sus disparadoras, la de fusionar, la de los muros y la de la ballesta.
+ */
+function crossesDefense(r: SimResult): boolean {
+  return r.bossEscaped || r.guardEscaped || r.slag.some((cell) => cell.col === 0);
+}
+
+/** La linea y la tabla de la pelea con Chernobyl de `results` (T-080). */
+function smelterReport(style: BotStyle, results: readonly SimResult[], baseLevel: number): void {
+  const average = (list: readonly number[]) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : 0);
+  const tenth = (n: number) => Math.round(n * 10) / 10;
+  const reached = results.filter((r) => r.bossOnBoardMs !== null);
+  const fights = reached.map((r) => r.bossOnBoardMs as number);
+  const wins = results.filter((r) => r.outcome === 'won').length;
+  const lostFinal = results.filter((r) => r.outcome !== 'won' && r.round === roundCount('chernobyl')).length;
+  const lostBefore = results.filter((r) => r.outcome !== 'won' && r.round < roundCount('chernobyl')).length;
+  console.log(
+    `\nchernobyl · T-080 · ${style.name} · nivel base ${baseLevel}: ${wins} de ${results.length} ganadas · ` +
+      `${minutes(average(results.map((r) => r.timeMs)))} min de media · llegan al jefe ${reached.length} · ` +
+      `pelea con el ${Math.round(average(fights) / 1000)} s de media (la mas larga ${Math.round(Math.max(0, ...fights) / 1000)} s; ` +
+      `${fights.filter((ms) => ms > LONG_FIGHT_MS).length} pasan de 3 min) · ${tenth(average(reached.map((r) => r.slag.length)))} casillas fundidas de media · ` +
+      `cruza toda la defensa en ${reached.filter(crossesDefense).length} · perdidas en la pelea final ${lostFinal}, antes ${lostBefore} · ` +
+      `de media, arranca ${tenth(average(reached.map((r) => r.glowCleared)))}, la fila se para ${tenth(average(reached.map((r) => r.melted)))} veces ` +
+      `y se pierden sin pararse ${tenth(average(reached.map((r) => r.lostInSlag)))}`,
+  );
+  console.table(
+    results.map((r) => ({
+      resultado: r.outcome,
+      ronda: r.round,
+      vidas: r.lives,
+      minutos: minutes(r.timeMs),
+      jefe_s: r.bossOnBoardMs === null ? '-' : Math.round(r.bossOnBoardMs / 1000),
+      vida_jefe: percent(r.bossHpLeft),
+      fundidas: r.slag.length,
+      hasta_columna: r.slag.length ? Math.min(...r.slag.map((cell) => cell.col)) : '-',
+      carriles: new Set(r.slag.map((cell) => cell.lane)).size,
+      cruza: crossesDefense(r),
+      arrancadas: r.glowCleared,
+      se_para: r.melted,
+      sin_pararse: r.lostInSlag,
+    })),
+  );
+}
+
+describe('brote 7: Chernobyl, el Fundidor (T-080)', () => {
+  const CASES: ReadonlyArray<readonly [BotStyle, Upgrades]> = [
+    [{ ...CHERNOBYL_BOT, name: `${CHERNOBYL_BOT.name}, tope 10` }, NO_UPGRADES],
+    [{ ...CHERNOBYL_BOT, name: `${CHERNOBYL_BOT.name}, con ballestas sin mejorar, tope 10`, crossbows: true }, NO_UPGRADES],
+    [{ ...CHERNOBYL_BOT, name: `${CHERNOBYL_BOT.name}, con ballestas al maximo, tope 10`, crossbows: true }, ALL_UPGRADES],
+  ];
+  for (const [style, upgrades] of CASES) {
+    it(`${style.name}: con nivel base 6, 8 y 10 (se anota)`, () => {
+      for (const baseLevel of [6, 8, 10]) {
+        const results = play('chernobyl', style, baseLevel, upgrades, ['level10']);
+        smelterReport(style, results, baseLevel);
+        expect(results).toHaveLength(RUNS);
+      }
+    });
+  }
 });

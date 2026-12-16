@@ -62,7 +62,9 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     id: 'elkCloner',
     // T-026: Elk Cloner, el Poeta. Hasta entonces el brote estaba en preparacion (T-024, `boss: null`).
     boss: 'elkCloner',
-    startingBalance: 300, // PROVISIONAL
+    // T-086: 150 mas (eran 300) al quitarle una ronda: llega al jefe con menos goteo. Primero fueron 50; Carmine lo subio a
+    // 150 el 17 dic 2026. PROVISIONAL.
+    startingBalance: 450,
     rounds: ELK_CLONER_ROUNDS,
     // Lo nuevo desde el brote 2 lo crea Patty (T-032, VT-03).
     presenter: 'patty',
@@ -71,8 +73,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     id: 'brain',
     // T-039: Brain, el Cerebro. Desde T-037 el brote estaba en preparacion (`boss: null`).
     boss: 'brain',
-    // ES-04: como el brote 2.
-    startingBalance: 300, // PROVISIONAL
+    // ES-04: como el brote 2 (T-086: 450, eran 300). PROVISIONAL.
+    startingBalance: 450,
     rounds: BRAIN_ROUNDS,
     // Patty no crea nada nuevo: avisa de que el escudo ya se puede infundir (ES-01, `unlock.featureLines` de src/i18n/).
     presenter: 'patty',
@@ -125,8 +127,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
   },
   {
     id: 'chernobyl',
-    // T-078: en preparacion hasta que T-080 traiga a Chernobyl, el Fundidor.
-    boss: null,
+    // T-080: Chernobyl, el Fundidor (estuvo en preparacion, `boss: null`, desde T-078).
+    boss: 'chernobyl',
     // B7-03 (Carmine, 16 dic 2026): como el brote 6, el saldo minimo.
     startingBalance: STARTING_BALANCE_FLOOR.coins,
     rounds: CHERNOBYL_ROUNDS,

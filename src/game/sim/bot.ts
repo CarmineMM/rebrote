@@ -32,6 +32,10 @@
  * Brote 7 (T-079): contra una columna (un Brick que pisa el cesped, con lo que lleve detras), cualquier bot responde antes de
  * seguir montando: con `crossbows`, una ballesta en ese carril; si no, o si ya la tiene, fuego en la disparadora mas adelantada
  * del carril, que la quemadura no mira el escudo (`columnAnswer`).
+ *
+ * Contra Chernobyl (T-080, `smelterBot.ts`): ninguno siembra, monta, infunde ni sube de nivel en una casilla fundida ni en
+ * las que va a fundir (las de su camino desde la que brilla hasta el), y con lo que tiene en la casilla que brilla decide a
+ * ultima hora si lo arranca o deja que lo funda, segun le convenga (`glowUproot`).
  */
 import { BOARD, COSTS, LIMITS } from '../config/balance';
 import type { Cell } from '../core/board';
@@ -49,6 +53,7 @@ import { statueBlocks, statueCell } from '../core/statue';
 import { NO_UPGRADES, type Upgrades } from '../core/workshop';
 import { NO_JOBS } from '../core/refuge';
 import { NO_RESEARCH, type ResearchId } from '../core/research';
+import { clearedGlowing, glowUproot, smelterBlocks } from './smelterBot';
 
 export interface BotStyle {
   readonly name: string;
@@ -88,11 +93,12 @@ export interface BotStyle {
 }
 
 /**
- * ¿Deja libre la casilla? La de la estatua dormida, siempre (ahi no se siembra); con `statue: 'dodge'`, tambien la marcada,
- * a la que saltara (T-056) o, en la pelea de Melissa, la de su sombra (T-065).
+ * ¿Deja libre la casilla? La de la estatua dormida, siempre (ahi no se siembra); la fundida por Chernobyl y las que va a fundir
+ * (T-080, `smelterBlocks`); con `statue: 'dodge'`, tambien la marcada, a la que saltara (T-056) o, en la pelea de Melissa, la
+ * de su sombra (T-065).
  */
 function keepsFree(state: MatchState, style: BotStyle, at: Cell): boolean {
-  if (statueBlocks(state, at)) return true;
+  if (statueBlocks(state, at) || smelterBlocks(state, at)) return true;
   const landing = marked(state);
   return style.statue === 'dodge' && landing !== null && landing.lane === at.lane && landing.col === at.col;
 }
@@ -407,7 +413,7 @@ function build(style: BotStyle): Move {
           if (sownAt(state, at) || keepsFree(state, style, at)) continue;
           return canPlay(state, 'shooter', at) ? playCard(state, 'shooter', at) : 'wait';
         }
-        if (!fuse || plant.shooter.cannons >= Math.min(style.cannons, LIMITS.maxCannons)) continue;
+        if (!fuse || plant.shooter.cannons >= Math.min(style.cannons, LIMITS.maxCannons) || smelterBlocks(state, at)) continue;
         const from = cell(lane, feeder);
         if (plantAt(state, from)) {
           if (fusionBlocker(state, from, at) === null) return fusePlants(state, from, at);
@@ -432,7 +438,7 @@ function infuseFront(style: BotStyle): Move {
     for (let lane = 0; lane < BOARD.lanes; lane++) {
       const at = cell(lane, col);
       const plant = plantAt(state, at);
-      if (!plant || plant.shooter.element || plant.shooter.cannons < style.cannons) continue;
+      if (!plant || plant.shooter.element || plant.shooter.cannons < style.cannons || smelterBlocks(state, at)) continue;
       if (cardPlay(state, card, at).blocker === 'locked') continue;
       return canPlay(state, card, at) ? playCard(state, card, at) : 'wait';
     }
@@ -484,7 +490,7 @@ function columnAnswer(style: BotStyle): Move {
       // Con sus canones: infundida antes, ya no se le podria fusionar la de detras.
       for (let col = BOARD.columns - 1; col >= 0; col--) {
         const plant = plantAt(state, cell(lane, col));
-        if (!plant || plant.shooter.element || plant.shooter.cannons < Math.min(style.cannons, LIMITS.maxCannons)) continue;
+        if (!plant || plant.shooter.element || plant.shooter.cannons < Math.min(style.cannons, LIMITS.maxCannons) || smelterBlocks(state, cell(lane, col))) continue;
         if (cardPlay(state, 'fire', cell(lane, col)).blocker === 'locked') break;
         return canPlay(state, 'fire', cell(lane, col)) ? playCard(state, 'fire', cell(lane, col)) : 'wait';
       }
@@ -493,7 +499,10 @@ function columnAnswer(style: BotStyle): Move {
   };
 }
 
-/** Sube la disparadora de nivel mas bajo (de las de delante si empatan), dejando `reserve` en la caja. */
+/**
+ * Sube la disparadora de nivel mas bajo (de las de delante si empatan), dejando `reserve` en la caja. No la que va a fundir
+ * Chernobyl (T-080).
+ */
 function levelLowest(reserve: number): Move {
   return (state) => {
     let best: { at: Cell; level: number; cost: number } | null = null;
@@ -501,6 +510,7 @@ function levelLowest(reserve: number): Move {
       lane.forEach((sown, col) => {
         if (sown?.kind !== 'shooter') return;
         const at = cell(laneIndex, col);
+        if (smelterBlocks(state, at)) return;
         const offer = levelUpOffer(state, at);
         if (!offer || offer.cost === null || offer.blocker === 'locked' || offer.blocker === 'max-level') return;
         if (!best || offer.level < best.level || (offer.level === best.level && offer.cost < best.cost)) best = { at, level: offer.level, cost: offer.cost };
@@ -522,6 +532,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
   const mining = style.mines && isBossRound(state.outbreak, state.round.index) ? 4 * 75 : 0;
   const reserve = style.shields === 'always' && shieldsReady ? 150 : saving + mining;
   const moves: Move[] = [
+    glowUproot,
     dodgeStatue(style),
     statueDoor(style),
     ...(shieldsReady ? [doorMove(style), ...wallMoves(style)] : []),
@@ -575,6 +586,8 @@ export interface SimResult {
   readonly toppleCoins: number;
   /** Si se perdio porque el jefe cruzo el jardin (y no por quedarse sin vidas). */
   readonly bossEscaped: boolean;
+  /** Brote 7 (T-080): si algun Brick de la guardia de Chernobyl salio del jardin, con su fila. */
+  readonly guardEscaped: boolean;
   /** La vida que le quedaba al jefe (despierto) la ultima vez que estuvo en el tablero, de 0 a 1; null si no llego a pelear. */
   readonly bossHpLeft: number | null;
   /**
@@ -582,6 +595,21 @@ export interface SimResult {
    * otros dados.
    */
   readonly bossState: MatchState | null;
+  /**
+   * Lo que estuvo el jefe en el tablero despierto (T-080): desde que salio (o desperto) hasta que cayo o acabo la partida; null si
+   * no llego a salir.
+   */
+  readonly bossOnBoardMs: number | null;
+  /** Brote 7 (T-080): las casillas fundidas por Chernobyl al acabar la partida. */
+  readonly slag: readonly Cell[];
+  /**
+   * Brote 7 (T-080): lo que el bot quito de la casilla que brilla antes de que llegara la fila, y las veces que la fila se paro
+   * ante algo sembrado (lo que dejo que fundiera, y las minas, que estallan).
+   */
+  readonly glowCleared: number;
+  readonly melted: number;
+  /** Brote 7 (T-080): lo sembrado que se perdio al fundirse su casilla sin que la fila se parase a fundirlo antes. */
+  readonly lostInSlag: number;
 }
 
 /** Aleatorio con semilla (mulberry32): cada partida se puede repetir. */
@@ -653,10 +681,18 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
   let toppled = 0;
   let toppleCoins = 0;
   let bossEscaped = false;
+  let guardEscaped = false;
+  let bossSeen: number | null = null;
+  let bossGone: number | null = null;
+  let glowCleared = 0;
+  let melted = 0;
+  let lostInSlag = 0;
   const bossRound = roundCount(outbreak) - 1;
   while (!isDefeated(state) && !isWon(state) && time < LIMIT_MS) {
     if (time - thought >= THINK_MS) {
+      const before = state;
       state = botAct(state, style);
+      glowCleared += clearedGlowing(before, state);
       thought = time;
     }
     const round = stepRound(state, STEP_MS, HOLE_X, roundRandom);
@@ -671,21 +707,27 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
       if (event.type === 'statueLanded' && event.crushed) crushed++;
     }
     state = stepIncome(state, STEP_MS).state;
+    const fighting = state;
     const combat = stepCombat(state, STEP_MS, combatRandom);
     state = combat.state;
     for (const event of combat.events) {
+      if (event.type === 'enemyEscaped' && fighting.enemies.some((e) => e.id === event.enemyId && e.guard)) guardEscaped = true;
       if (event.type === 'enemyKilled') state = earn(state, enemyReward(event));
       // La estatua dormida que se vacia suelta su moneda (T-056, MI-03); tumbada, lo que faltaba por salir (T-061).
       if (event.type === 'statueRefilled') state = earn(state, event.reward);
       if (event.type === 'statueRefilled' && event.toppled) [toppled, toppleCoins] = [toppled + 1, toppleCoins + event.reward];
       if (event.type === 'enemyEscaped' && event.kind === boss) bossEscaped = true;
       if (event.type === 'flightLanded' && event.crushed) crushed++;
+      if (event.type === 'meltStarted') melted++;
+      if ((event.type === 'cellMolten' || event.type === 'spitLanded') && event.lost) lostInSlag++;
     }
     // La vida del jefe en su pelea: la de la estatua dormida es la de su escudo, y no cuenta.
     const bossNow = boss && state.enemies.find((enemy) => enemy.kind === boss && !isAsleep(enemy));
     if (bossNow) bossHpLeft = bossNow.hp / enemyMaxHp(bossNow.kind);
     if (boss && bossHpLeft !== null && !bossNow && isWon(state)) bossHpLeft = 0;
     time += STEP_MS;
+    if (bossNow && bossSeen === null) bossSeen = time;
+    if (!bossNow && bossSeen !== null && bossGone === null) bossGone = time;
   }
   if (bossStart !== null && bossFightMs === null && isDefeated(state)) bossFightMs = time - bossStart;
   const outcome = isWon(state) ? 'won' : isDefeated(state) ? 'lost' : 'timeout';
@@ -700,7 +742,13 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
     toppled,
     toppleCoins,
     bossEscaped,
+    guardEscaped,
     bossHpLeft,
     bossState,
+    bossOnBoardMs: bossSeen === null ? null : (bossGone ?? time) - bossSeen,
+    slag: state.slag,
+    glowCleared,
+    melted,
+    lostInSlag,
   };
 }

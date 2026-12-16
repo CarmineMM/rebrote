@@ -4,6 +4,14 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.29.3 | 17 dic 2026 | — | Sonidos de Chernobyl elegidos de oído por Carmine: al fundir, el soplo de un soplete y un crujido; al caer, un estallido seco, el hierro y el siseo. |
+| 0.29.2 | 17 dic 2026 | T-086 | Los brotes 2 y 3 empiezan con 150 monedas más (450), no 50, para compensar la ronda quitada. |
+| 0.29.1 | 16 dic 2026 | T-086 | Los brotes 2 y 3 pasan de 8 rondas a 7 (se quita la de las dos oleadas por los cinco carriles) y empiezan con 50 monedas más, 350. |
+| 0.29.0 | 16 dic 2026 | T-085 | Chernobyl, más duro: forja sus Bricks antes (12 s, y 8 s enfurecido), enfurecido escupe metal fundido que funde una casilla por delante de su fila y, con un 30 % de vida o menos, se pone al rojo vivo y anda un 50 % más deprisa. |
+| 0.28.3 | 16 dic 2026 | T-084 | El fuego y el hielo se acumulan por impacto, no por cañones: cada semilla frena un 10 % hasta el 30 %, y quema un tercio de lo de una de 1 cañón de su nivel hasta lo entero, venga de la planta que venga. |
+| 0.28.2 | 16 dic 2026 | — | Patty habla como Patty en el Invernadero: en su Laboratorio y en la mesa de investigación cuenta cosas de sus plantas y sus ideas, no cómo funciona el juego. |
+| 0.28.1 | 16 dic 2026 | T-084 | El fuego y el hielo de las disparadoras infundidas se acumulan: cada semilla suma un tercio de su quemadura o de lo que frena, hasta lo de antes (con 1 cañón, un 10 % por semilla hasta el 30 %), así que más cañones queman y frenan antes. |
+| 0.28.0 | 16 dic 2026 | T-080 | Llega Chernobyl, el Fundidor, jefe del brote 7: entra en la última ronda, lentísimo, tras su guardia de Bricks; su fila se para ante lo sembrado y él lo funde, y cada casilla en la que entra queda fundida para toda la partida. Serpentea entre carriles avisando al rojo de la casilla siguiente, para arrancar a tiempo. El brote 7 se abre al vencer a Melissa y el aviso de beta sale ahora al vencerlo a él |
 | 0.27.0 | 16 dic 2026 | T-083 | Patty y Ada abren su mesa de investigación en el Invernadero: investigar las disparadoras hasta el nivel 10 sube el tope en todos los brotes y el nivel base del vivero hasta el 10, con precios del vivero más suaves (cada paso un 62 % más) y, a oscuras, lo próximo que traerán |
 | 0.26.0 | 16 dic 2026 | T-079 | Llega el Brick al brote 7: una tropa lentísima detrás de una plancha de hierro donde las semillas rebotan y hacen la mitad de daño, y las demás tropas se ponen a cubierto detrás de él en columna; la ballesta, el fuego, las minas y la granada le llegan enteros. Desde el brote 7 las tropas salen del nivel 8 al 10, y el Brick en el 8 |
 | 0.25.2 | 16 dic 2026 | T-078 | El brote 7, Chernobyl, existe en preparación: cerrado al jugador y jugable en desarrollo con `?brote=7`, afuera, con 700 monedas, 8 rondas provisionales y los tres Copycat y el Skipper en Hierro, acero con planchas y remaches |

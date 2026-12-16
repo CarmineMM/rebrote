@@ -8,7 +8,8 @@
  * Sin almacen, se usa el del jugador activo (`profiles.store()`).
  */
 import { BOARD, CROSSBOW, ENEMIES, LIMITS, LIVES } from './config/balance';
-import type { Burn, Enemy, Hop, Jump, Recital, Retreat, Slow, Statue } from './core/combat';
+import type { Burn, Enemy, Hop, Jump, Recital, Slow, Statue } from './core/combat';
+import type { Retreat } from './core/morrisRetreat';
 import type { MatchState, Sown } from './core/match';
 import { isOutbreakId, roundCount, type OutbreakId } from './core/outbreaks';
 import { isBaseLevel } from './core/baseLevel';
@@ -20,6 +21,7 @@ import { boltCapacity } from './core/gadgets';
 import { chargesAt, isPowerId, isPowerLevel } from './core/powers';
 import { isFeature } from './core/rounds';
 import { sleepsOnBoard } from './core/sleepers';
+import { smelts, type Guard, type Smelter } from './core/smelter';
 import type { UnlockInfo } from './EventBus';
 import { profiles } from './profiles';
 import type { SaveStore } from './storage';
@@ -50,9 +52,13 @@ export const SAVE_KEY = 'partida';
  * Refugio con que empezo (`MatchState.jobs`). La 22 (T-082) no cambia la forma: el brote 1 pasa de 9 rondas a 6, y una
  * guardada de antes cargaria en otra ronda con otros grupos. La 23 (T-077), los recaderos del Refugio
  * (`MatchState.runners`): la ultima preparacion en que se tiro, los regalos dados y el que espera a salir. La 24 (T-083), lo
- * investigado en la mesa con que empezo (`MatchState.research`).
+ * investigado en la mesa con que empezo (`MatchState.research`). La 25 (T-080), Chernobyl: las casillas fundidas
+ * (`MatchState.slag`), su camino, lo que funde y la guardia que forja (`Enemy.smelter`), y los Bricks de su guardia
+ * (`Enemy.guard`); el brote 7 deja de estar en preparacion: con ella se descartan tambien las del brote 7 sin jefe. La 26 (T-085), Chernobyl
+ * mas duro: el metal que escupio, lo que le falta para escupir y si va al rojo vivo (`Smelter.spit`, `spitMs`, `rushing`). La 27
+ * (T-086) no cambia la forma: los brotes 2 y 3 pasan de 8 rondas a 7, y una guardada de antes cargaria en otra ronda.
  */
-export const SAVE_VERSION = 24;
+export const SAVE_VERSION = 27;
 
 export interface SavedGame {
   readonly version: number;
@@ -214,6 +220,30 @@ const isStatue = (value: unknown): value is Statue =>
   isInt(value.refills, 0) &&
   isNullOr(value.flight, isFlight);
 
+/**
+ * Chernobyl (T-080): su camino (un carril o null por columna, decidido de derecha a izquierda, con la ultima siempre decidida),
+ * lo que funde, lo que le falta para forjar y si ya se enfurecio; y (T-085) el metal que escupio, lo que le falta para escupir
+ * y si va al rojo vivo.
+ */
+const isSmelter = (value: unknown): value is Smelter => {
+  if (!isRecord(value) || !Array.isArray(value.path) || value.path.length !== BOARD.columns) return false;
+  const path = value.path as unknown[];
+  const decided = path.findIndex((lane) => lane !== null);
+  return (
+    decided >= 0 &&
+    path.every((lane, col) => (col < decided ? lane === null : isLane(lane))) &&
+    isNullOr(value.melting, isCell) &&
+    isNullOr(value.forgeMs, (ms) => isNumber(ms) && ms >= 0) &&
+    typeof value.enraged === 'boolean' &&
+    typeof value.rushing === 'boolean' &&
+    isNullOr(value.spit, (spit) => isRecord(spit) && isCell(spit.cell) && isNumber(spit.ms) && spit.ms >= 0) &&
+    isNullOr(value.spitMs, (ms) => isNumber(ms) && ms >= 0)
+  );
+};
+
+/** Un Brick de la guardia de Chernobyl (T-080): de quien es y su sitio en la fila. */
+const isGuard = (value: unknown): value is Guard => isRecord(value) && isInt(value.of, 0) && isInt(value.slot, 1);
+
 /** Recital de Elk Cloner (T-026): su reloj de versos, los que lleva y el aviso del poema entero, si lo anuncia. */
 const isRecital = (value: unknown): value is Recital =>
   isRecord(value) && isNumber(value.ms) && isInt(value.sung, 0) && isNullOr(value.poemMs, isNumber);
@@ -254,7 +284,10 @@ function isEnemy(value: unknown): value is Enemy {
     isNullOr(value.variant, isOutbreakId) &&
     isNullOr(value.retreat, isRetreat) &&
     isNullOr(value.statue, isStatue) &&
-    (value.statue === null) === !sleepsOnBoard(value.kind)
+    (value.statue === null) === !sleepsOnBoard(value.kind) &&
+    isNullOr(value.smelter, isSmelter) &&
+    (value.smelter === null) === !smelts(value.kind as Enemy['kind']) &&
+    isNullOr(value.guard, isGuard)
   );
 }
 
@@ -337,6 +370,8 @@ export function isMatchState(value: unknown): value is MatchState {
     Array.isArray(plants) &&
     plants.length === BOARD.lanes &&
     plants.every((lane) => Array.isArray(lane) && lane.length === BOARD.columns && lane.every((cell) => isNullOr(cell, isSown))) &&
+    Array.isArray(value.slag) &&
+    value.slag.every(isCell) &&
     Array.isArray(enemies) &&
     enemies.every(isEnemy) &&
     Array.isArray(bullets) &&

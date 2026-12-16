@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { BRICK, CROSSBOW, ENEMIES, FIRE, MINE } from '../config/balance';
+import { BRICK, CROSSBOW, ENEMIES, FIRE, ICE, MINE } from '../config/balance';
 import { isMatchState } from '../save';
 import type { Cell } from './board';
-import { enemyDamage, enemyMaxHp, mineBlast, spawnEnemy, stepCombat, type CombatEvent, type Enemy, type EnemyKind } from './combat';
+import { enemyDamage, enemyMaxHp, mineBlast, refreshBurn, refreshSlow, spawnEnemy, stepCombat, type CombatEvent, type Enemy, type EnemyKind } from './combat';
 import { coverGap, coveredIds, seedDamage, shieldsSeeds, takesCover } from './cover';
 import { createMatch, createMine, createPlant, type MatchState, type Sown } from './match';
 import { createShooter } from './plants';
@@ -93,14 +93,14 @@ describe('su escudo (BK-05)', () => {
     expect(hits(events)).toEqual([expect.objectContaining({ damage: 40, shielded: false })]);
   });
 
-  it('lo que deja la semilla le llega entero: la de fuego lo quema y la de hielo lo frena como a cualquiera', () => {
+  it('lo que deja la semilla le llega como a cualquiera: la de fuego lo quema y la de hielo lo frena (su tercio, T-084)', () => {
     const burn = { dps: 30, ms: 2000 };
     const slow = { amount: 0.5, ms: 2000 };
     let state = troops(chernobyl(), 'brick', [4], 1000);
     state = { ...state, bullets: [{ id: 900, lane: LANE, x: 3.4, damage: 0, effect: { element: 'fire', burn } }, { id: 901, lane: LANE, x: 3.4, damage: 0, effect: { element: 'ice', slow } }] };
     const after = only(run(state, 50).state, 'brick');
-    expect(after.burn?.dps).toBe(burn.dps);
-    expect(after.slow?.amount).toBe(slow.amount);
+    expect(after.burn?.dps).toBe(refreshBurn(null, burn).dps);
+    expect(after.slow?.amount).toBe(refreshSlow(null, slow, ICE.bulletSlowStacks).amount);
   });
 
   it('la quemadura no mira el escudo: arde lo mismo que un Copycat', () => {

@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: { chernobyl: 'Chernobyl' },
+    comingBoss: {},
   },
 
   title: {
@@ -162,7 +162,10 @@ export const en: Dictionary = {
     fresh: 'New!',
     backToPlan: 'Greenhouse',
     hosts: {
-      lab: ['Here I make the inventions you throw in outbreaks.', 'In the nursery I raise the level your shooters are born with.'],
+      lab: [
+        'Come in! My inventions sprout here, between pots and test tubes.',
+        'I read stories to the nursery seedlings. They grow stronger.',
+      ],
       workshop: [
         'Here we tune the crossbow. Each upgrade costs gears.',
         'The string makes it reload faster, and the bolt hits harder.',
@@ -177,9 +180,9 @@ export const en: Dictionary = {
         'Too many of us? Send someone to another shelter. They leave a gift.',
       ],
       research: [
-        'Here we research new ways to fight the viruses.',
+        "We research together here. We argue a lot: that's how ideas come.",
         "Patty brings plants, I bring bolts. We'll tell you if we find more.",
-        'Research costs seeds, but it works in every match you play.',
+        'An idea is like a seed: you have to wait for it to sprout.',
         "There's something else under the cloth… We can't show you yet.",
       ],
       refugeSoon: [
@@ -332,7 +335,6 @@ export const en: Dictionary = {
         'Plant the shield on an empty tile: a wall that blocks shots',
         'Minstrels are coming! Their verses cross the lane: only a shield stops them',
         'Armored worms, Minstrels and spitters together: mines for some, shields for others',
-        'Two waves across all five lanes, with Minstrels behind each one',
         'Elk Cloner is getting ready! It writes its poem and its troops come faster',
         'Elk Cloner has almost finished its poem: even more troops, and even faster',
         'Elk Cloner is here! Every few verses it recites the whole poem across all five lanes: put a shield in each one',
@@ -342,7 +344,6 @@ export const en: Dictionary = {
         'Lots of spitters incoming: a shield in front stops their spit',
         'Here comes the Skipper! It hops over everything: only a shield stops it',
         'Hidden armored bugs and Skippers together: mines for some, shields for others',
-        'Two waves across all five lanes: put a gate in each one',
         'Brain is getting ready! Its troops come faster. Drop the shield on a shooter: it lasts twice as long',
         'Brain is almost ready: even more troops, and even faster. Close all five lanes',
         'Brain is here! It hops over everything, hidden: only a shield stops it, and mines give it away',
@@ -382,14 +383,14 @@ export const en: Dictionary = {
         'Columns in two lanes, and the Skipper is back: it hops right over the Brick',
         'The Armored Copycat is back, in columns of three: fire and mines for the tough ones',
         'Columns down three lanes at once: put the crossbow where it’s needed most',
-        'More and more troops, and stronger. Leave no lane undefended',
-        'The last one! Everything at once, down all five lanes',
+        'Chernobyl is getting ready! More and more troops: leave no lane undefended',
+        'The last one! Chernobyl melts what it touches: watch for the red-hot tile and uproot in time',
       ],
     },
   },
 
   boss: {
-    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!', melissa: 'Returned!' },
+    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!', melissa: 'Returned!', chernobyl: 'Cooled!' },
     phase1: 'Phase 1',
     phase2: 'Phase 2: angry!',
     health: (name) => `${name}'s health`,
@@ -408,6 +409,10 @@ export const en: Dictionary = {
     shield: 'Shield · recovers',
     hopping: 'No shield! · hopping',
     flying: 'In the air!',
+    smelting: (enraged) => (enraged ? 'Melting! · phase 2' : 'Melting!'),
+    forging: (enraged) => (enraged ? 'Forging a Brick · phase 2' : 'Forging a Brick'),
+    spitting: 'Molten metal!',
+    redHot: (percent) => `Red-hot! · +${percent}`,
   },
 
   level: {
@@ -727,9 +732,10 @@ export const en: Dictionary = {
       morris: 'Morris crossed the garden!',
       michelangelo: 'Michelangelo crossed the garden!',
       melissa: 'Melissa flew away!',
+      chernobyl: 'Chernobyl crossed the garden!',
     },
     text: (crossed, round, total, outbreak) => {
-      const troops = outbreak === 'michelangelo' || outbreak === 'melissa';
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl';
       const [one, many] = outbreak === 'brain' ? ['bug', 'bugs'] : troops ? ['troop', 'troops'] : ['worm', 'worms'];
       return `${crossed === 1 ? `1 ${one}` : `${crossed} ${many}`} crossed the garden${round === null ? '' : ` in round ${round} of ${total}`}.`;
     },
@@ -740,6 +746,7 @@ export const en: Dictionary = {
       morris: 'It buried you in worms and crossed the garden in the final battle.',
       michelangelo: 'It woke up and crossed the garden, biting as it went.',
       melissa: 'She hopped from tile to tile and flew out through the exit.',
+      chernobyl: 'It melted everything in its path and crossed the garden.',
     },
     hint: 'Each shooter only guards its own lane: cover all five.',
     bossHint: {
@@ -749,6 +756,7 @@ export const en: Dictionary = {
       morris: 'Its worms soak up your shots: blow up the crowds with fire mines or the grenade and your shots will reach it.',
       michelangelo: 'Once awake, only the plants in front of it in its lane can hit it: watch where it lands in the last round and put fire and ice there.',
       melissa: 'In the fight she hops to any lane: spread your defenses across all five and watch her shadow, which warns of every hop.',
+      chernobyl: 'Watch for the red-hot tile and uproot or replant what is there before it arrives. The crossbow gets past its guard to hit it.',
     },
     again: 'Play again',
     menu: 'Main menu',
@@ -762,6 +770,7 @@ export const en: Dictionary = {
       morris: 'You patched Morris!',
       michelangelo: 'You crumbled Michelangelo!',
       melissa: 'You returned Melissa to sender!',
+      chernobyl: 'You cooled Chernobyl down!',
     },
     text: (rounds) => `You beat all ${rounds} rounds and the garden is safe.`,
     hint: {
@@ -771,6 +780,7 @@ export const en: Dictionary = {
       morris: 'Morris (1988) was the first big internet worm: it copied itself again and again until the machines ran out of resources.',
       michelangelo: 'Michelangelo (1992) slept all year long on floppy disks and woke up every March 6 to wipe the hard drive.',
       melissa: 'Melissa (1999) arrived in an email with a document and forwarded itself to fifty contacts.',
+      chernobyl: 'Chernobyl (1998), really called CIH, wiped the start of the hard drive and left many computers unable to start again.',
     },
     again: 'Play again',
     greenhouse: 'To the greenhouse',
@@ -1008,7 +1018,7 @@ export const en: Dictionary = {
     roundCleared: (round) => `Round ${round} cleared!`,
     seedsEarned: (amount, count) => `+${count === 1 ? '1 seed' : `${amount} seeds`}`,
     openingBonus: (amount) => `Opening bonus! +${amount}`,
-    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!', melissa: 'Melissa, returned to sender!' },
+    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!', melissa: 'Melissa, returned to sender!', chernobyl: 'Chernobyl cooled down!' },
     statueWoke: { michelangelo: 'Michelangelo wakes up!', melissa: 'Melissa drops her shield!' },
     speedBonus: (coins) => `Speed bonus! +${coins}`,
     overload: 'Overload!',
@@ -1037,6 +1047,7 @@ export const en: Dictionary = {
     relocateHere: 'Replant here',
     occupied: 'Tile taken',
     iceBlocked: 'Something is in the way',
+    molten: 'Molten tile',
   },
 
   creeper: {
@@ -1103,6 +1114,19 @@ export const en: Dictionary = {
     shouts: { mail: 'Mail for everyone!' },
   },
 
+  chernobyl: {
+    entrance: 'Today, everything gets wiped.',
+    melt: "This one won't boot again.",
+    forge: 'Another brick.',
+    die: "I'm... cooling... down...",
+    escape: 'Wiped from the very start.',
+    cheer: 'All red-hot. Just how I like it.',
+    preparing: 'Stoking the furnace… nothing boots today.',
+    spit: 'Here it comes, fresh from the furnace!',
+    rush: 'Red-hot!',
+    shouts: { escort: 'Bricks, up front! Everyone else, take cover!' },
+  },
+
   info: {
     close: 'Close the info card',
     closeTitle: 'Close (Esc)',
@@ -1121,6 +1145,9 @@ export const en: Dictionary = {
       during: (time) => `for ${time}`,
       slows: 'Slows',
       slowBy: (percent) => `By ${percent}`,
+      burnUpTo: (amount) => `Up to ${amount} per second`,
+      slowUpTo: (percent) => `Up to ${percent}`,
+      buildsUp: (seeds, each, time) => `${each} per seed, up to ${seeds} seeds; lasts ${time}`,
       range: 'Range',
       rangeValue: 'Its lane, straight ahead',
       detects: 'Detects',
@@ -1215,6 +1242,24 @@ export const en: Dictionary = {
       counter: 'Counter it with',
       counterValue: 'The crossbow or fire',
       counterNote: 'the bolt pierces it and reaches the ones behind; mines and the grenade deal full damage too',
+      melt: 'Melts',
+      meltValue: (dps) => `${dps} per second`,
+      meltNote: 'its line stops at whatever is planted and it melts it over its guard; it never bites. Mines still blow up on it',
+      molten: 'Where it steps',
+      moltenValue: 'Molten tile',
+      moltenNote: 'whatever is there is lost with nothing back, and nothing can be planted there for the rest of the game',
+      path: 'Its path',
+      pathValue: (columns) => (columns === 1 ? 'Switches lanes every column' : `Switches lanes every ${columns} columns`),
+      pathNote: 'the next tile glows red-hot before it arrives: uproot or replant what is there in time',
+      guard: 'Its guard',
+      guardValue: (count, level) => `${count} level ${level} Bricks`,
+      guardNote: (time) => `they march in front and stop your seeds; if one falls, it forges another in ${time}`,
+      metal: 'Spits',
+      metalValue: (time) => `Molten metal every ${time}`,
+      metalNote: (ahead, time) => `when enraged; it lands ${ahead} tiles ahead of his line, glows for ${time} and melts whatever is there`,
+      rush: 'Red-hot',
+      rushValue: (percent) => `Walks ${percent} faster`,
+      rushNote: (percent) => `at ${percent} health or less`,
     },
     tags: {
       waiting: 'Waiting for an enemy',
@@ -1245,6 +1290,8 @@ export const en: Dictionary = {
       buried: 'Underground: shots miss it',
       recruited: (boss: string) => `Recruited by ${boss}`,
       inCover: 'In cover behind a Brick',
+      smelting: 'Melting!',
+      guard: 'Chernobyl’s guard',
     },
     shooter: {
       title: { plain: 'Shooter', fire: 'Fire shooter', ice: 'Ice shooter', shield: 'Shield shooter' },
@@ -1254,8 +1301,8 @@ export const en: Dictionary = {
       baseLevel: (level) => `Base level ${level}, from the Greenhouse`,
       about: {
         plain: 'Shoots seeds at the enemies ahead of it in its lane.',
-        fire: 'Its seeds burn: the enemy keeps losing health for a while after the hit.',
-        ice: 'Its seeds slow: the enemy moves and bites more slowly.',
+        fire: 'Its seeds burn, each one hotter: the enemy keeps losing health for a while after the hit.',
+        ice: 'Its seeds slow, each one more: the enemy moves and bites more slowly.',
         shield: 'Shoots like a normal one and lasts twice as long. Enemy shots stop at it: they never reach the ones behind.',
       },
     },
@@ -1306,6 +1353,7 @@ export const en: Dictionary = {
         morris: 'Morris',
         michelangelo: 'Michelangelo',
         melissa: 'Melissa',
+        chernobyl: 'Chernobyl',
       },
       cloneNames: { copycat: 'Copycat copy', copycatArmored: 'Armored copy', copycatSpitter: 'Spitter copy' },
       subtitle: {
@@ -1330,6 +1378,7 @@ export const en: Dictionary = {
         unstoppable: (outbreak) => `The Unstoppable · outbreak ${outbreak} boss`,
         patient: (outbreak) => `The Patient · outbreak ${outbreak} boss`,
         messenger: (outbreak) => `The Messenger · outbreak ${outbreak} boss`,
+        smelter: (outbreak) => `The Smelter · outbreak ${outbreak} boss`,
       },
       about: {
         worm: 'Crawls along its lane and bites the first thing it finds until it is destroyed.',
@@ -1362,6 +1411,8 @@ export const en: Dictionary = {
           asleep
             ? "A sleeping statue: it doesn't move or attack, but it blocks its lane to your shots and mines can't see it. At the start of every round it jumps one tile toward the exit, to the lane above or below, and crushes whatever is there: the ground cracks where it will land. Empty it before the last round and the round ends, paying you for what was still to come. It wakes up at the end of the last round."
             : "Awake: it walks straight to the exit and bites whatever it touches without stopping. It no longer recovers. Only the plants in front of it in its lane can hit it. If it crosses the garden, you lose the game.",
+        chernobyl:
+          'Painfully slow, it marches behind its guard of Bricks, which stop your seeds; if one falls, it forges another. When the front of the line touches something planted, they all stop and it melts it. Every tile it steps into stays molten until the end of the game: whatever was there is lost and nothing can be planted there again. It keeps switching lanes, and the next tile glows red-hot before it arrives: uproot or replant in time. The crossbow gets past its guard to hit it. If it crosses the garden, you lose the game.',
         melissa: (shielded) =>
           shielded
             ? "A mail-carrier bee behind her shield: she doesn't walk or attack, but she blocks her lane to your shots (not to bolts) and mines can't see her. Every attack starts with her horn and one troop per lane, slowly. Every new round she flies to another lane, to a free tile if there is one: her shadow warns you."

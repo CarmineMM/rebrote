@@ -15,6 +15,7 @@ import { BOARD, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } from '../con
 import { isMilestone, milestonesReached } from './levels';
 import { isOnBoard, type Cell } from './board';
 import { enemyHalfLength, isAsleep, isOutOfReach, type Enemy, type Grenade } from './combat';
+import { isMolten } from './smelter';
 import { statueBlocks } from './statue';
 import { gadgetMaxHp, isFiringPiece, type Crossbow } from './gadgets';
 import type { IceBlock, MatchState, Plant, Sown } from './match';
@@ -184,7 +185,7 @@ function withSown(state: MatchState, changes: ReadonlyArray<readonly [Cell, Sown
 // Recolocar (O-03)
 
 /** Por que no se puede recolocar de `from` a `to`: lo del poder, fuera del tablero, sin disparadora, la misma casilla u ocupada. */
-export type RelocateBlocker = PowerBlocker | 'off-board' | 'no-plant' | 'same-cell' | 'occupied';
+export type RelocateBlocker = PowerBlocker | 'off-board' | 'no-plant' | 'same-cell' | 'occupied' | 'molten';
 
 /**
  * Por que no se puede elegir la planta de `from` para recolocarla (o null si se puede): solo disparadoras (O-03) y, desde
@@ -202,7 +203,8 @@ export function relocateBlocker(state: MatchState, from: Cell, to: Cell): Reloca
   if (source) return source;
   if (!isOnBoard(to)) return 'off-board';
   if (from.lane === to.lane && from.col === to.col) return 'same-cell';
-  // La estatua dormida de Michelangelo (T-056) ocupa su casilla.
+  // La estatua dormida de Michelangelo (T-056) ocupa su casilla; a la fundida por Chernobyl (T-080, CH-07) no se lleva nada.
+  if (isMolten(state, to)) return 'molten';
   return sownIn(state, to) || statueBlocks(state, to) ? 'occupied' : null;
 }
 
@@ -298,13 +300,15 @@ export function iceWallCellsIn(state: MatchState, cell: Cell): Cell[] {
 }
 
 /** Por que no se puede poner el muro apuntando a una casilla: lo del poder, fuera del tablero o alguna de sus casillas ocupada. */
-export type IceWallBlocker = PowerBlocker | 'off-board' | 'occupied';
+export type IceWallBlocker = PowerBlocker | 'off-board' | 'occupied' | 'molten';
 
 export function iceWallBlocker(state: MatchState, cell: Cell): IceWallBlocker | null {
   const power = powerBlocker(state, 'iceWall');
   if (power) return power;
   const cells = iceWallCellsIn(state, cell);
   if (cells.length === 0) return 'off-board';
+  // En la casilla fundida por Chernobyl (T-080, CH-07) no cabe.
+  if (cells.some((c) => isMolten(state, c))) return 'molten';
   return cells.some((c) => sownIn(state, c) || statueBlocks(state, c)) ? 'occupied' : null;
 }
 

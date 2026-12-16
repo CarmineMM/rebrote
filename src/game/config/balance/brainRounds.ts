@@ -6,11 +6,11 @@ import { ENEMY_LEVELS } from './enemies';
 import { ALL_LANES as ALL } from './match';
 
 /**
- * Las rondas del brote 3, el de Brain (T-039; diseno en docs/specs/06-brote-3-brain.md): 8, como el brote 2, con un concepto
- * por ronda. En la 1, los Lurker ocultos (niveles `early`, como la 1 del brote 2: T-038); en la 2, infundir el escudo (T-037,
- * lo anuncia Patty, ES-01), con muchos escupidores; en la 3, el Skipper, de uno en uno; en la 4, mezcla de acorazados
- * ocultos y Skipper; en la 5, dos oleadas por los cinco carriles; en la 6 y la 7 Brain se prepara a la derecha y acelera a
- * sus tropas, como Elk Cloner; y la 8 es el combate: su escolta (BR-07, un Lurker acorazado oculto de nivel 10 por carril y
+ * Las rondas del brote 3, el de Brain (T-039; diseno en docs/specs/06-brote-3-brain.md): 7, como el brote 2 (8 hasta T-086,
+ * que quito la de las dos oleadas por los cinco carriles), con un concepto por ronda. En la 1, los Lurker ocultos (niveles
+ * `early`, como la 1 del brote 2: T-038); en la 2, muchos escupidores; en la 3, el Skipper, de uno en uno; en la 4, mezcla de
+ * acorazados ocultos y Skipper, y arrancar; en la 5 y la 6 Brain se prepara a la derecha y acelera a sus tropas, como Elk
+ * Cloner, y en la 5 se puede infundir el escudo (T-037, lo anuncia Patty, ES-01); y la 7 es el combate: su escolta (BR-07, un Lurker acorazado oculto de nivel 10 por carril y
  * dos Skipper de nivel 10), el por el centro y, mientras vive, refuerzos. Misma banda de niveles que el brote 2: ninguna
  * tropa pasa del 9, solo la escolta lleva el 10. La simulacion que lo ajusta esta en `src/game/sim/` (`npm run sim`).
  * PROVISIONAL: se ajusta jugando.
@@ -98,29 +98,6 @@ export const BRAIN_ROUNDS: readonly RoundScript[] = [
       { atMs: 72_000, kind: 'lurkerSpitter', lanes: [1, 3] },
       { atMs: 78_000, kind: 'lurker', lanes: ALL },
       { atMs: 84_000, kind: 'lurkerArmored', lanes: [0, 2, 4] },
-    ],
-  },
-  {
-    // Dos oleadas por los cinco carriles, con Skipper detras de cada una: una puerta en cada carril.
-    unlocks: [],
-    levels: ENEMY_LEVELS.tables.late,
-    groups: [
-      { atMs: 3_000, kind: 'lurker', lanes: ALL },
-      { atMs: 8_000, kind: 'skipper', lanes: [1, 3] },
-      { atMs: 12_000, kind: 'lurkerArmored', lanes: [0, 2, 4] },
-      { atMs: 18_000, kind: 'lurkerSpitter', lanes: [1, 3] },
-      { atMs: 24_000, kind: 'lurker', lanes: ALL },
-      { atMs: 27_000, kind: 'lurker', lanes: ALL },
-      { atMs: 34_000, kind: 'skipper', lanes: [0, 2, 4] },
-      { atMs: 40_000, kind: 'lurkerArmored', lanes: [1, 3] },
-      { atMs: 46_000, kind: 'lurkerSpitter', lanes: [0, 2, 4] },
-      { atMs: 54_000, kind: 'lurker', lanes: ALL },
-      { atMs: 58_000, kind: 'lurkerArmored', lanes: ALL },
-      { atMs: 66_000, kind: 'skipper', lanes: [1, 2, 3] },
-      { atMs: 72_000, kind: 'lurkerSpitter', lanes: [0, 4] },
-      { atMs: 78_000, kind: 'lurker', lanes: ALL },
-      { atMs: 81_000, kind: 'lurker', lanes: ALL },
-      { atMs: 88_000, kind: 'lurkerArmored', lanes: [1, 2, 3] },
     ],
   },
   {

@@ -274,28 +274,28 @@ describe('oculto: solo lo descubren el escudo, las minas y la granada', () => {
   });
 });
 
-describe('las 8 rondas del brote 3', () => {
+describe('las 7 rondas del brote 3 (8 hasta T-086)', () => {
   const BROTE3 = 'brain' as const;
   const BOSS_ROUND = roundCount(BROTE3) - 1;
   const kindsOf = (index: number) => new Set(roundScript(BROTE3, index).groups.map((group) => group.kind));
 
-  it('son 8; Brain sale en la ultima, por el centro, y se le ve prepararse en la 6 y la 7', () => {
-    expect(roundCount(BROTE3)).toBe(8);
+  it('son 7; Brain sale en la ultima, por el centro, y se le ve prepararse en la 5 y la 6', () => {
+    expect(roundCount(BROTE3)).toBe(7);
     expect(outbreakOfBoss('brain')).toBe(BROTE3);
-    expect(bossRoundIndex(BROTE3)).toBe(7);
+    expect(bossRoundIndex(BROTE3)).toBe(6);
     expect(roundScript(BROTE3, BOSS_ROUND).groups.find((group) => group.kind === 'brain')?.lanes).toEqual([2]);
-    expect(bossFirstSeenRound(BROTE3)).toBe(5);
+    expect(bossFirstSeenRound(BROTE3)).toBe(4);
+    expect(isBossPreparing(createMatch(0, 4, BROTE3))).toBe(true);
     expect(isBossPreparing(createMatch(0, 5, BROTE3))).toBe(true);
-    expect(isBossPreparing(createMatch(0, 6, BROTE3))).toBe(true);
-    expect(isBossPreparing(createMatch(0, 4, BROTE3))).toBe(false);
-    expect(roundHaste(BROTE3, 5)).toBeGreaterThan(1);
-    expect(roundHaste(BROTE3, 6)).toBeGreaterThan(roundHaste(BROTE3, 5));
+    expect(isBossPreparing(createMatch(0, 3, BROTE3))).toBe(false);
+    expect(roundHaste(BROTE3, 4)).toBeGreaterThan(1);
+    expect(roundHaste(BROTE3, 5)).toBeGreaterThan(roundHaste(BROTE3, 4));
   });
 
-  it('un concepto por ronda: Lurker en la 1, Skipper en la 3, infundir el escudo en la 6', () => {
+  it('un concepto por ronda: Lurker en la 1, Skipper en la 3, infundir el escudo en la 5', () => {
     expect(kindsOf(0).has('skipper')).toBe(false);
     expect([...kindsOf(0)].every((kind) => sneaks(kind))).toBe(true);
-    expect(roundScript(BROTE3, 5).unlocks).toEqual(['shieldInfuse']);
+    expect(roundScript(BROTE3, 4).unlocks).toEqual(['shieldInfuse']);
     expect(kindsOf(1).has('skipper')).toBe(false);
     expect(kindsOf(2).has('skipper')).toBe(true);
     for (let i = 3; i < BOSS_ROUND; i++) expect(kindsOf(i).has('skipper') && kindsOf(i).has('lurkerArmored'), `ronda ${i + 1}`).toBe(true);
@@ -304,11 +304,6 @@ describe('las 8 rondas del brote 3', () => {
   it('los primeros Skipper salen de uno en uno', () => {
     const skippers = roundScript(BROTE3, 2).groups.filter((group) => group.kind === 'skipper');
     expect(skippers.slice(0, 4).every((group) => group.lanes.length === 1)).toBe(true);
-  });
-
-  it('la ronda 5 trae dos oleadas por los cinco carriles', () => {
-    const full = roundScript(BROTE3, 4).groups.filter((group) => group.lanes.length === BOARD.lanes);
-    expect(full.length).toBeGreaterThanOrEqual(2);
   });
 
   it('la dificultad medida sube de ronda en ronda, y la 1 es mas dura que la 1 del brote 2', () => {

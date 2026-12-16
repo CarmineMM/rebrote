@@ -2,16 +2,17 @@
  * Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso
  * y reproduce lo que devuelve. Aqui se decide tambien lo que no suena, para que no sature (S-06).
  *
- * Con test. Funciones: `combatCues`, `roundCues`, `mineTicks`, `grenadeTicks`, `brickSteps` y `actionCue` (lo que hace el
- * jugador).
+ * Con test. Funciones: `combatCues`, `roundCues`, `mineTicks`, `grenadeTicks`, `brickSteps`, `chernobylSteps`, `meltCrackles`
+ * y `actionCue` (lo que hace el jugador).
  */
-import { BRICK_STEPS, type SfxId } from '../config/audio';
+import { BRICK_STEPS, CHERNOBYL_STEPS, MELT_CRACKLE, type SfxId } from '../config/audio';
 import { BOARD } from '../config/balance';
 import { isBoss, isShield, type BulletEffect, type CombatEvent } from '../core/combat';
 import { shieldsSeeds } from '../core/cover';
 import type { MatchState } from '../core/match';
 import { isMilestoneLevel, type ElementType } from '../core/plants';
 import type { RoundEvent } from '../core/rounds';
+import { meltDps, smelts } from '../core/smelter';
 import { sleeperOf } from '../core/statue';
 import { isPowerMilestone, type PowerId } from '../core/powers';
 import type { PlayerAction } from '../EventBus';
@@ -63,6 +64,13 @@ const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grena
  *   que se rompe a mordiscos suena a madera que se parte, como el muro.
  * - El Brick (T-079): la semilla que para su escudo suena a chapa, sea del elemento que sea, y al caer suena su escudo de
  *   bruces. Sus pisadas, aparte (`brickSteps`).
+ * - Chernobyl (T-080): un siseo de metal al rojo al empezar a fundir y el crujido con siseo de enfriarse de la casilla que
+ *   queda fundida (lo que se perdia en ella suena aparte, con su `plantDestroyed`), desde su columna; el yunque al forjar un
+ *   Brick de su guardia, el rugido del horno al enfurecerse y su derrota, desde donde esta. Sus pisadas y el crepitar
+ *   mientras funde, aparte (`chernobylSteps`, `meltCrackles`).
+ * - Chernobyl mas duro (T-085): enfurecido escupe metal fundido con un blorp y un siseo, desde donde esta; la casilla en la
+ *   que cae cruje como la que funde al entrar (y lo que se perdia suena aparte, con su `plantDestroyed`). Al ponerse al rojo
+ *   vivo vuelve a rugir su horno, salvo que ya ruja porque se enfurece en el mismo paso o que caiga.
  */
 export function combatCues(events: readonly CombatEvent[], before: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
@@ -127,6 +135,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         else if (event.kind === 'morris') cues.push(at('morrisDefeated', event.at.x));
         else if (event.kind === 'michelangelo') cues.push(at('michelangeloDefeated', event.at.x));
         else if (event.kind === 'melissa') cues.push(at('melissaDefeated', event.at.x));
+        else if (event.kind === 'chernobyl') cues.push(at('chernobylDefeated', event.at.x));
         else if (!bossDown && !blasted.has(event.enemyId)) cues.push(at(shieldsSeeds(event.kind) ? 'brickFall' : 'enemyKilled', event.at.x));
         break;
       case 'enemyEscaped':
@@ -208,6 +217,32 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         if (event.active) cues.push(centered('overloadOn'));
         else if (!bossDown) cues.push(centered('overloadOff'));
         break;
+      // Chernobyl (T-080): lo que funde y la casilla que deja fundida, desde su columna; forjar y enfurecerse, desde donde esta.
+      case 'meltStarted':
+        cues.push(at('chernobylMelt', event.cell.col + 0.5));
+        break;
+      case 'cellMolten':
+        cues.push(at('chernobylSlag', event.cell.col + 0.5));
+        break;
+      case 'guardForged':
+        cues.push(at('chernobylForge', enemies.get(event.enemyId)?.x ?? event.guard.x));
+        break;
+      case 'smelterEnraged':
+        cues.push(at('chernobylRage', enemies.get(event.enemyId)?.x ?? BOARD.columns / 2));
+        break;
+      // Chernobyl mas duro (T-085): la gota que escupe, desde el; la casilla que funde al caer, desde su columna.
+      case 'spitThrown':
+        cues.push(at('chernobylSpit', enemies.get(event.enemyId)?.x ?? event.cell.col + 0.5));
+        break;
+      case 'spitLanded':
+        cues.push(at('chernobylSlag', event.cell.col + 0.5));
+        break;
+      // Al rojo vivo, su horno otra vez; no si ya ruge porque se enfurece en el mismo paso, ni si cae (suena su derrota).
+      case 'smelterRushing': {
+        const roaring = events.some((other) => other.type === 'smelterEnraged');
+        if (!bossDown && !roaring) cues.push(at('chernobylRage', enemies.get(event.enemyId)?.x ?? BOARD.columns / 2));
+        break;
+      }
       // La mina armada suena con su cuenta atras (`mineTicks`); lo que se apaga o sale del tablero, no suena.
       case 'mineArmed':
       case 'bulletGone':
@@ -292,6 +327,44 @@ export function brickSteps(before: MatchState, after: MatchState): SfxCue[] {
     const from = was.get(enemy.id);
     if (!shieldsSeeds(enemy.kind) || from === undefined || enemy.attackMs !== null) continue;
     if (step(from, enemy.id) !== step(enemy.x, enemy.id)) cues.push(at('brickStep', enemy.x));
+  }
+  return cues;
+}
+
+/**
+ * Pisadas de Chernobyl (T-080), como las del Brick: una cada vez que llega a la siguiente de las `CHERNOBYL_STEPS.perCell` de
+ * cada casilla, con el mismo desfase por id que pinta su vista. Sale del estado: parado (fundiendo) o en pausa no pisa.
+ */
+export function chernobylSteps(before: MatchState, after: MatchState): SfxCue[] {
+  const was = new Map(before.enemies.map((enemy) => [enemy.id, enemy.x]));
+  const step = (x: number, id: number) => Math.floor(x * CHERNOBYL_STEPS.perCell + ((id * 0.618) % 1));
+  const cues: SfxCue[] = [];
+  for (const enemy of after.enemies) {
+    const from = was.get(enemy.id);
+    if (!smelts(enemy.kind) || from === undefined) continue;
+    if (step(from, enemy.id) !== step(enemy.x, enemy.id)) cues.push(at('chernobylStep', enemy.x));
+  }
+  return cues;
+}
+
+/**
+ * Crepitar de lo que funde Chernobyl (T-080): uno cada `MELT_CRACKLE.everyMs` de fundir, contado por la vida que pierde lo que
+ * tiene delante (baja a `meltDps`), desde su columna. Sale del estado, como el tic de la mina: con la pausa no funde, asi que
+ * tampoco crepita. Solo si ya lo fundia antes del paso (al empezar suena el siseo, `chernobylMelt`) y sigue en pie despues
+ * (si cae, suena su `plantDestroyed`).
+ */
+export function meltCrackles(before: MatchState, after: MatchState): SfxCue[] {
+  const chunk = (meltDps() * MELT_CRACKLE.everyMs) / 1000;
+  const was = new Map(before.enemies.map((enemy) => [enemy.id, enemy.smelter?.melting ?? null]));
+  const cues: SfxCue[] = [];
+  for (const enemy of after.enemies) {
+    const cell = enemy.smelter?.melting;
+    const previous = was.get(enemy.id);
+    if (!cell || !previous || previous.lane !== cell.lane || previous.col !== cell.col) continue;
+    const from = before.plants[cell.lane]?.[cell.col];
+    const to = after.plants[cell.lane]?.[cell.col];
+    if (!from || !to || to.hp <= 0) continue;
+    if (Math.floor(from.hp / chunk) > Math.floor(to.hp / chunk)) cues.push(at('chernobylCrackle', cell.col + 0.5));
   }
   return cues;
 }

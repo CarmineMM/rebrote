@@ -358,6 +358,31 @@ export const ENEMIES = {
     halfLength: 0.45,
   },
   /**
+   * Chernobyl, el Fundidor (T-080; CH-01 y CH-03 a CH-09 cerradas por Carmine el 16 dic 2026), jefe del brote 7. Entra en la
+   * ultima ronda detras de su guardia de Bricks y camina lentisimo, serpenteando (`CHERNOBYL`): no muerde, funde lo que tiene
+   * delante y la casilla en la que entra queda fundida hasta el final de la partida. No tiene nivel: de `ENEMY_POWER` solo le
+   * toca la fuerza de todos. Si cruza el jardin, se pierde la partida; al caer se gana: no da moneda. PROVISIONAL
+   * (docs/specs/11-brote-7-chernobyl.md).
+   */
+  chernobyl: {
+    reward: 0,
+    /** CH-03: 14 000; 15 400 con la fuerza de todos. PROVISIONAL. */
+    hp: 14_000,
+    /** CH-03: casillas por segundo, el mas lento de todos (Michelangelo despierto va a 0,06): mas de 3 minutos en cruzar. */
+    speed: 0.05,
+    attack: 'bite',
+    /** No muerde: funde lo que tiene delante (`CHERNOBYL.meltDps`). */
+    biteDamage: 0,
+    biteIntervalMs: 1000,
+    firstBiteMs: 600,
+    /**
+     * Hasta donde le llega el calor, desde su centro, a lo que tiene delante cuando no le queda guardia. Mas de media casilla:
+     * asi lo funde antes de entrar en su casilla.
+     */
+    reach: 0.8,
+    halfLength: 0.6,
+  },
+  /**
    * El Brick (T-079, BK-01 a BK-06), la tropa del brote 7: lentisimo, durisimo y con un escudo delante que para la mitad de
    * las semillas (`BRICK`). Muerde lo sembrado como las demas, despacio. Las tropas que lo alcanzan se ponen a cubierto detras
    * (`COVER`). No se oculta, no salta y no deja copia (BK-06). PROVISIONAL (docs/specs/11-brote-7-chernobyl.md).

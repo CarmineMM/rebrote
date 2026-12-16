@@ -9,7 +9,6 @@ import {
   isBoss,
   isDefeated,
   isOutOfReach,
-  isRetreating,
   nextOverload,
   overloadCount,
   overloadFill,
@@ -19,8 +18,8 @@ import {
   type CombatEvent,
   type Enemy,
   type EnemyKind,
-  type Retreat,
 } from './combat';
+import { isRetreating, type Retreat } from './morrisRetreat';
 import { createMatch, createMine, createPlant, createWall, type MatchState, type Sown } from './match';
 import { hasOverload, isOutbreakOpen, isOutbreakReady, outbreakOfBoss, roundCount } from './outbreaks';
 import { throwGrenade } from './powers';

@@ -18,6 +18,8 @@ import { GARDEN, gardenSpots, gardenTier } from './gardenArt';
 import { BRICK_DESIGN, BRICK_RIGS, BRICK_SIZE } from './brickArt';
 import { BRICK_TEX } from './brickTextures';
 import { BRICK_LOOK } from './brickView';
+import { CHERNOBYL_DESIGN, CHERNOBYL_RIGS, CHERNOBYL_SIZE, hasLegs } from './chernobylArt';
+import { CHERNOBYL_TEX } from './chernobylTextures';
 import { MEDAL, MEDAL_SPROUT, showsMedal, showsSprout } from './levelMedal';
 import { SHOOTER } from './shooterShape';
 import { FLOOR } from './boardFloor';
@@ -431,6 +433,7 @@ function piecesFor(subject: PortraitSubject): Piece[] {
   if (subject.enemy === 'michelangelo') return statuePieces(subject.awake === true);
   if (subject.enemy === 'melissa') return melissaPieces(subject.awake === true);
   if (subject.enemy === 'brick') return brickPieces(subject);
+  if (subject.enemy === 'chernobyl') return chernobylPieces();
   return isBugKind(subject.enemy) ? bugPieces(subject, subject.enemy) : wormPieces(subject, subject.enemy);
 }
 
@@ -464,6 +467,30 @@ function brickPieces(subject: Extract<PortraitSubject, { kind: 'enemy' }>): Piec
   }
   pieces.push({ ...at(BRICK_TEX.shield(BRICK_DESIGN, 0), rig.shield, shield, shield.cx, shield.cy), own: true });
   return pieces;
+}
+
+/**
+ * Chernobyl (T-080) en reposo, con la propuesta del juego (`CHERNOBYL_DESIGN`): patas de atras, cuerpo, patas de delante y
+ * cabeza, como en el tablero. No tiene nivel ni aura.
+ */
+function chernobylPieces(): Piece[] {
+  const design = CHERNOBYL_DESIGN;
+  const rig = CHERNOBYL_RIGS[design];
+  const { body, head, leg } = CHERNOBYL_SIZE;
+  const at = (key: string, p: { x: number; y: number }, size: { width: number; height: number }, ox: number, oy: number, alpha = 1): Piece => ({
+    key,
+    x: p.x,
+    y: p.y,
+    scale: 1,
+    ox: ox / size.width,
+    oy: oy / size.height,
+    width: size.width,
+    height: size.height,
+    alpha,
+  });
+  const legs = (far: boolean) =>
+    hasLegs(design) ? rig.legs.filter((m) => m.far === far).map((m) => at(CHERNOBYL_TEX.leg(design), m, leg, leg.hipX, leg.hipY, far ? 0.8 : 1)) : [];
+  return [...legs(true), at(CHERNOBYL_TEX.body(design), rig.body, body, body.cx, body.cy), ...legs(false), at(CHERNOBYL_TEX.head(design, 'idle'), rig.head, head, head.cx, head.cy)];
 }
 
 /**

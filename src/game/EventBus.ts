@@ -335,6 +335,12 @@ export interface BossInfo {
    * despierta, si muerde algo sin pararse (MI-10). Null si el jefe no es una estatua.
    */
   statue: { awake: boolean; chewing: boolean; flying: boolean } | null;
+  /**
+   * Chernobyl (T-080): si esta fundiendo lo que paro a su fila (CH-09) y si esta forjando un Brick para su guardia (CH-05); y
+   * (T-085) si brilla el metal que escupio (CH-11) y, al rojo vivo (CH-10), lo que acelera (1,5 es un 50 % mas; null si no).
+   * Null si el jefe no funde.
+   */
+  smelter: { melting: boolean; forging: boolean; spitting: boolean; rush: number | null } | null;
 }
 
 /**
@@ -431,6 +437,8 @@ export type InfoTone =
   | 'michelangelo'
   // Melissa, jefa del brote 6 (T-065): el amarillo de abeja y el lacre rojo de su sobre.
   | 'melissa'
+  // Chernobyl, jefe del brote 7 (T-080): el metal al rojo sobre el carbon.
+  | 'chernobyl'
   // Muro de hielo del poder (T-021).
   | 'iceWall';
 

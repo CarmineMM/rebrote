@@ -1,6 +1,6 @@
 # Brote 3: Brain
 
-Diseño del tercer brote, acordado con Carmine el 22 nov 2026. Lo construyeron T-037 (la infusión del escudo), T-038 (las tropas) y T-039 (el jefe y las 8 rondas). Lo que aquí dice "decidido" lo decidió Carmine; los números son un punto de partida y se ajustan con `npm run sim`.
+Diseño del tercer brote, acordado con Carmine el 22 nov 2026. Lo construyeron T-037 (la infusión del escudo), T-038 (las tropas) y T-039 (el jefe y las 8 rondas, 7 desde T-086). Lo que aquí dice "decidido" lo decidió Carmine; los números son un punto de partida y se ajustan con `npm run sim`.
 
 ## Idea
 
@@ -16,7 +16,7 @@ Brain fue el primer virus para PC. Lo escribieron dos hermanos de Lahore, que de
 
 ## Lo que aporta al jugador
 
-- **Infundir el escudo (decidido).** En el brote 2 el escudo solo se siembra como muro. La disparadora con escudo llega en este brote, en la ronda 6 (en la 2 hasta el 24 nov 2026). Patty no crea nada nuevo: avisa de que el escudo ya se puede infundir, y Boxer enseña a hacerlo. Es T-037. Hecho en T-037 (ES-01 a ES-04): Patty dice "He reforzado el escudo: ahora aguanta sobre una disparadora"; el saldo inicial es 300, como el brote 2; el brote está en preparación (`boss: null`, `?brote=3`) con un guion provisional de 3 rondas y las tropas del brote 2 sin el Minstrel, que T-038 ya cambió por las suyas (abajo) y T-039 cambiará por sus 8 rondas.
+- **Infundir el escudo (decidido).** En el brote 2 el escudo solo se siembra como muro. La disparadora con escudo llega en este brote, en la ronda 5 (la 6 hasta T-086, y la 2 hasta el 24 nov 2026). Patty no crea nada nuevo: avisa de que el escudo ya se puede infundir, y Boxer enseña a hacerlo. Es T-037. Hecho en T-037 (ES-01 a ES-04): Patty dice "He reforzado el escudo: ahora aguanta sobre una disparadora"; el saldo inicial es 300, como el brote 2; el brote está en preparación (`boss: null`, `?brote=3`) con un guion provisional de 3 rondas y las tropas del brote 2 sin el Minstrel, que T-038 ya cambió por las suyas (abajo) y T-039 cambiará por sus 8 rondas.
 - **Lo de este brote llega hacia atrás (norma ES-03):** quien vence a Brain puede infundir el escudo también al rejugar los brotes 1 y 2, desde su ronda 1. Las tropas y el jefe de este brote no cambian por eso, pero lo que traigan T-038 y T-039 (el Skipper que salta, el sigilo) tiene que funcionar también contra lo que el jugador ya lleva.
 - **Un segundo uso del escudo:** parar lo que salta.
 - **Un uso nuevo de las minas y del hielo:** descubren lo que está oculto.
@@ -92,7 +92,7 @@ El escenario es el mismo: sigue siendo la defensa del refugio. La música es la 
 
 ### Guion (T-039, PROVISIONAL)
 
-En las rondas del brote `brain` de `OUTBREAKS` (`balance.ts`). Cada ronda empieza con 20 s de preparación; el brote empieza con 300 monedas (ES-04) y el tablero vacío (B-02). Ninguna tropa pasa del nivel 9; la escolta lleva el 10.
+En las rondas del brote `brain` de `OUTBREAKS` (`balance.ts`). Cada ronda empieza con 20 s de preparación; el brote empieza con 450 monedas (ES-04; 300 hasta T-086) y el tablero vacío (B-02). Desde T-086 son 7 rondas: se quitó la 5, la de las dos oleadas por los cinco carriles, y el saldo inicial sube 150 para compensar lo que daba esa ronda (50 en 0.29.1). Ninguna tropa pasa del nivel 9; la escolta lleva el 10.
 
 | Ronda | Lurker | Escupidores | Acorazados | Skipper | Último grupo | Niveles | Acelera | Dificultad medida |
 |---|---|---|---|---|---|---|---|---|
@@ -100,14 +100,13 @@ En las rondas del brote `brain` de `OUTBREAKS` (`balance.ts`). Cada ronda empiez
 | 2 | 10 | 12 | 5 | 0 | 76 s | 1 a 4 | | 153 |
 | 3 | 18 | 6 | 8 | 7 | 80 s | 1 a 7 | | 273 |
 | 4 | 19 | 5 | 10 | 7 | 84 s | 1 a 7 | | 293 |
-| 5 | 30 | 7 | 13 | 8 | 88 s | 3 a 9 | | 609 |
-| 6 | 33 | 12 | 13 | 10 | 90 s | 3 a 9 | +15 % | 763 |
-| 7 | 40 | 12 | 20 | 15 | 94 s | 5 a 9 | +25 % | 1230 |
-| 8 | 5 | 0 | 10 | 14 | 104 s | 5 a 9 | | Escolta: un Lurker acorazado de nivel 10 por carril y dos Skipper de nivel 10; Brain por el centro y refuerzos mientras vive |
+| 5 | 33 | 12 | 13 | 10 | 90 s | 3 a 9 | +15 % | 763 |
+| 6 | 40 | 12 | 20 | 15 | 94 s | 5 a 9 | +25 % | 1230 |
+| 7 | 5 | 0 | 10 | 14 | 104 s | 5 a 9 | | Escolta: un Lurker acorazado de nivel 10 por carril y dos Skipper de nivel 10; Brain por el centro y refuerzos mientras vive |
 
 - **Mismo esqueleto que el brote 2**, con sus tropas: el Minstrel pasa a ser el Skipper. Los primeros Skipper (ronda 3) salen de uno en uno.
 - **La ronda 1 es más suave que la del brote 2 en tropas** (sin acorazados, más corta) porque a un oculto solo se le dispara en las últimas casillas: con la primera versión (la del brote 2 con Lurker, 74 s y tres acorazados) el bot perdía en la ronda 1 una de cada tres partidas. Era la provisional de T-038 con un acorazado; también se quitó, porque con 300 monedas el bot solo cubre tres carriles al principio y un acorazado oculto de nivel 4 rompe un carril con una disparadora.
-- **Los niveles van un tramo por detrás de los del brote 2** (`early` en la 1 y la 2, `mid` en la 3 y la 4, `late` en la 5 y la 6, `high` en la 7 y la 8): el sigilo ya los hace más duros. Con los del brote 2, el bot con escudos perdía en las rondas 2 a 4.
+- **Los niveles van un tramo por detrás de los del brote 2** (`early` en la 1 y la 2, `mid` en la 3 y la 4, `late` en la 5, `high` en la 6 y la 7): el sigilo ya los hace más duros. Con los del brote 2, el bot con escudos perdía en las rondas 2 a 4.
 - **Dificultad medida (`roundThreat`):** sube de ronda en ronda y la 1 (86) es más dura que la 1 del brote 2 (73). La vida de una tropa oculta cuenta 2,5 veces (`STEALTH.threat`): con las disparadoras atrás solo se le dispara desde 4 casillas, unas 3,4 de las 8,65 que anda hasta morder (el 40 %). Sin ese peso la ronda 1 medía 42.
 
 ## Hecho en T-039 (22 y 23 nov 2026)
@@ -123,7 +122,7 @@ Decisiones BR-02 a BR-09 cerradas por Carmine con la recomendación, y una nueva
 - **Grande y con la boca pegada al escudo:** su hocico queda por delante del de cualquier tropa que muerda el mismo escudo, así que descubierto se lleva él los disparos. Con el hocico del acorazado por delante, su escolta se comía las balas y descubierto apenas recibía 113 de daño por segundo.
 - **Vida 6750 de base (7425 con la fuerza de todos) y mordisco de 80 (88) cada 1,2 s.** T-039 la dejó en 4500 con la simulación (abajo); en 0.15.1 Carmine la subió un 50 % al probarlo. Con 8000 no se le ganaba ni con muros y 3 cañones (3 de 10); con 5000, 9 de 10, pero solo con minas hacía falta el nivel base 5.
 - **Habla (BR-09)** en un bocadillo de contestador: "¿Me buscabas? Deja tu mensaje." al llegar; se burla al ocultarse, al morder el escudo y al descubrirlo una mina, y al escapar y al ganar. Las frases las escribió Claude con el teléfono y el disco limpio del Brain real; Carmine las revisa antes de cerrar la task.
-- **Se prepara** en las rondas 6 y 7 (y en la preparación de la 8) a la derecha, marcando sectores como defectuosos en un mapa de sectores (se llena de rojos tachados) y ocultándose un instante cada poco. En la 6, Boxer cuenta qué fue el Brain real (`story.lore.brain`, de T-037).
+- **Se prepara** en las rondas 5 y 6 (y en la preparación de la 7; 6, 7 y 8 hasta T-086) a la derecha, marcando sectores como defectuosos en un mapa de sectores (se llena de rojos tachados) y ocultándose un instante cada poco. En la 5, Boxer cuenta qué fue el Brain real (`story.lore.brain`, de T-037).
 - **Se ve siempre:** oculto, la silueta morada que tiembla de los Lurker, con los ojos en verde; descubierto, sus colores, con un destello verde al descubrirse. Su barra dice "Oculto" o "¡Descubierto!" y marca dónde entra en la fase 2; en la fase 2 se enciende un halo rojo y pone cara de enfado.
 - **Aspecto (BR-01, Carmine, 23 nov 2026):** un cerebro rosa bajo una cúpula de cristal, sobre un platillo de metal con luces y cuatro patas de muelle que se aprietan antes de cada salto; muerde con la mandíbula del platillo. Se eligió en `/proposals/jefes.html` entre tres propuestas (las otras, un pogo con sectores tachados y un cerebro sobre cables con clavijas, se quedan como referencia). El juego usa `BRAIN_DESIGN` (`src/game/view/brainArt.ts`).
 - **Sonido:** su voz de contestador (`brainTalk`), un boing de muelle grave al saltar (`brainHop`), un golpe de metal al caer (`brainLand`) y su derrota (`brainDefeated`). Al descubrirse suena como sus tropas (`reveal`).
@@ -158,7 +157,7 @@ Con `npm run sim`, 10 partidas por bot, con el azar fijo. El bot de T-026 aprend
 - **Las minas y el hielo también lo descubren** un rato. Así el escudo es lo mejor contra él, pero no lo único.
 - **Si cruza el jardín, se pierde la partida,** queden las vidas que queden, como con Elk Cloner.
 - **Escolta:** Skipper y acorazados ocultos.
-- **Se prepara** en las rondas 6 y 7, a la derecha, como los otros jefes.
+- **Se prepara** en las rondas 5 y 6 (6 y 7 hasta T-086), a la derecha, como los otros jefes.
 - **Habla:** el Brain real dejaba su teléfono en el código. El del juego se burla del jugador con eso ("¿Me buscabas? Deja tu mensaje").
 
 En qué se distingue de los anteriores: Creeper cambia de carril; Elk Cloner ataca de lejos; Brain no se deja ver.
@@ -199,3 +198,18 @@ Al probar el combate, Carmine subió la vida de Brain un 50 % (de 4500 a 6750 de
 - **Sin comprar nivel base, a Brain casi no se le gana:** el brote 3 pide pasar por el vivero (el nivel base 3 cuesta 4500 semillas). En el brote 2, sin mejoras, con escudos y 3 cañones se ganaba siempre.
 - **BR-05 sigue siendo posible, pero solo con el nivel base 5** (el vivero entero).
 - **La disparadora con escudo sigue sirviendo** con nivel base: gana algo menos que el muro, pero sin perder vidas.
+
+### En 7 rondas (T-086, 16 dic 2026)
+
+Carmine quitó una ronda (la 5, la de las dos oleadas) y subió el saldo inicial de 300 a 350; al ver la simulación, el 17 dic 2026 lo subió a 450. `npm run sim -- -t "brote 3: Brain"`, 10 partidas por bot, con el fuego y el hielo por impacto de T-084 (0.28.3) antes y después:
+
+| Bot | 8 rondas, 300 | 7 rondas, 350 | 7 rondas, 450 (la de ahora) | 7 rondas, 650 (prueba) | 7 rondas, 900 (prueba) |
+|---|---|---|---|---|---|
+| Muros, 3 cañones, nivel base 3 | 3 de 10 (14,9 min) | 0 de 10 (12,8 min) | 0 de 10 (12,7 min) | 0 de 10 | 3 de 10 |
+| Disparadoras con escudo, 3 cañones, nivel base 3 | 4 de 10 | 0 de 10 | 0 de 10 | 0 de 10 | 3 de 10 |
+| Muros, 2 cañones, nivel base 5 | 10 de 10 | 10 de 10 | 10 de 10 | 10 de 10 | 10 de 10 |
+| Sin mejoras (todos) | 0 de 10 | 0 de 10 | 0 de 10 | 0 de 10 | 0 de 10 |
+
+- **La partida dura unos 2 minutos menos** (de 14,9 a 12,8 min).
+- **Con muros y nivel base 5 se sigue ganando siempre;** con 3 cañones y nivel base 3, ya no. Hace falta un saldo de unas 900 para volver a lo de antes: la ronda quitada daba unas 1075 monedas en recompensas y 250 de goteo.
+- **Para Carmine:** como en el brote 2, ni las 50 monedas ni las 150 compensan la ronda. Los guardianes de la simulación del brote 3 que fallan ya fallaban desde T-084 (0.28.3).

@@ -104,6 +104,19 @@ export type SfxId =
   | 'melissaShield'
   | 'melissaTakeoff'
   | 'melissaDefeated'
+  // Chernobyl, el Fundidor (T-080): su pisada de hierro, el siseo al empezar a fundir y el crepitar mientras funde, la casilla
+  // que queda fundida, el yunque al forjar un Brick de su guardia, el rugido del horno al enfurecerse, su voz y su derrota
+  | 'chernobylStep'
+  | 'chernobylMelt'
+  | 'chernobylCrackle'
+  | 'chernobylSlag'
+  | 'chernobylForge'
+  | 'chernobylRage'
+  | 'chernobylTalk'
+  | 'chernobylDefeated'
+  // Chernobyl mas duro (T-085): la gota de metal fundido que escupe enfurecido (la casilla que funde al caer suena como la que
+  // funde al entrar, `chernobylSlag`, y al ponerse al rojo vivo vuelve a rugir su horno, `chernobylRage`)
+  | 'chernobylSpit'
   // Poderes (T-021): recolocar; la granada que se lanza, cae y explota; el muro de hielo que brota, lo que le da, el bloque
   // que se rompe y el que se derrite
   | 'relocate'
@@ -301,6 +314,19 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   melissaShield: world(0.55, 1, 400, 0.5, 1, 0),
   melissaTakeoff: world(0.6, 1, 0, 0.4),
   melissaDefeated: world(0.9, 1, 0, 0),
+  // Chernobyl (T-080): pisa cada 1,3 s y crepita mientras funde, los dos bajos, de una voz y sin rafaga para que no tapen la pelea.
+  // La pisada lleva tres archivos para que no suene a metronomo. La casilla fundida suena una vez por columna que anda; forja
+  // cada pocos segundos; se enfurece una vez.
+  chernobylStep: world(0.5, 1, 400, 0.8, 3, 0),
+  chernobylMelt: world(0.55, 1, 300, 0.6),
+  chernobylCrackle: world(0.22, 1, 500, 2, 1, 0),
+  chernobylSlag: world(0.6, 2, 200, 0.5),
+  chernobylForge: world(0.6, 1, 0, 0.4),
+  chernobylRage: world(0.85, 1, 0, 0),
+  chernobylTalk: world(0.45, 1, 300, 0.5, 1, 0),
+  chernobylDefeated: world(0.9, 1, 0, 0),
+  // Escupe una vez cada 9 s, solo enfurecido (T-085): de una voz, que se oiga por encima de la pelea.
+  chernobylSpit: world(0.6, 1, 0, 0.6),
   relocate: world(0.75, 1, 0, 0.5),
   grenadeThrow: world(0.6, 1, 0, 0.8),
   grenadeLand: world(0.6, 1, 0, 0.5),
@@ -387,3 +413,16 @@ export function sfxFiles(id: SfxId): string[] {
  * (`brickView.ts`) para que el cuerpo caiga con cada una: a 0,08 casillas por segundo, una por segundo.
  */
 export const BRICK_STEPS = { perCell: 12 } as const;
+
+/**
+ * Pisadas de Chernobyl (T-080) por casilla andada, como las del Brick: las cuenta `chernobylSteps` (`cues.ts`) y su vista, con
+ * el mismo desfase, para que el cuerpo caiga con cada una. A 0,05 casillas por segundo, una cada 1,3 s.
+ */
+export const CHERNOBYL_STEPS = { perCell: 15 } as const;
+
+/**
+ * Crepitar de lo que funde Chernobyl (T-080): uno cada `everyMs` de fundir a su ritmo (`meltCrackles`, `cues.ts`), contado
+ * por la vida que le quita a lo que tiene delante: si el hielo lo frena, crepita mas despacio. Al empezar suena el siseo de
+ * fundir (`chernobylMelt`), no el crepitar.
+ */
+export const MELT_CRACKLE = { everyMs: 1600 } as const;

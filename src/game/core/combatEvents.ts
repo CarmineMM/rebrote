@@ -113,7 +113,27 @@ export type CombatEvent =
    * final: la ronda se acaba y `reward` es lo que faltaba por salir con su extra, cobrado solo; si no, suelta su moneda como un
    * enemigo al caer.
    */
-  | { readonly type: 'statueRefilled'; readonly enemyId: number; readonly maxHp: number; readonly reward: number; readonly toppled: boolean; readonly at: BoardPoint };
+  | { readonly type: 'statueRefilled'; readonly enemyId: number; readonly maxHp: number; readonly reward: number; readonly toppled: boolean; readonly at: BoardPoint }
+  /** Chernobyl (T-080, CH-09) empieza a fundir lo sembrado en `cell`: su fila se paro delante. Ya en `Enemy.smelter.melting`. */
+  | { readonly type: 'meltStarted'; readonly enemyId: number; readonly cell: Cell }
+  /**
+   * Chernobyl entro en `cell` y la dejo fundida hasta el final de la partida (CH-07): ya en `MatchState.slag`. `lost`, si habia
+   * algo sembrado y se perdio sin devolver nada (le sigue `plantDestroyed`).
+   */
+  | { readonly type: 'cellMolten'; readonly enemyId: number; readonly cell: Cell; readonly lost: boolean }
+  /** Chernobyl forjo un Brick de su guardia (CH-05): `guard`, ya en el estado, en su sitio de la fila. */
+  | { readonly type: 'guardForged'; readonly enemyId: number; readonly guard: Enemy }
+  /** Chernobyl se enfurecio (CH-06): desde ahora cambia de carril en cada columna y forja antes. */
+  | { readonly type: 'smelterEnraged'; readonly enemyId: number }
+  /** Chernobyl esta al rojo vivo (T-085, CH-10): desde ahora anda mas deprisa. */
+  | { readonly type: 'smelterRushing'; readonly enemyId: number }
+  /** Chernobyl escupio metal fundido a `cell` (T-085, CH-11): ya en `Enemy.smelter.spit`, que brilla hasta que funda. */
+  | { readonly type: 'spitThrown'; readonly enemyId: number; readonly cell: Cell }
+  /**
+   * El metal que escupio Chernobyl fundio `cell` (CH-11): ya en `MatchState.slag`. `lost`, si habia algo sembrado y se perdio
+   * sin devolver nada (le sigue `plantDestroyed`).
+   */
+  | { readonly type: 'spitLanded'; readonly enemyId: number; readonly cell: Cell; readonly lost: boolean };
 
 /** Lo que descubre a Brain (T-039): chocar con un escudo o la explosion de una mina o de la granada (`blast`). */
 export type RevealCause = 'shield' | 'blast';

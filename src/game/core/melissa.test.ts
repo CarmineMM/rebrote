@@ -35,13 +35,13 @@ describe('brote 6 con su jefa (T-063 y T-065)', () => {
     expect(routeStops(BEFORE).slice(-4)).toEqual([
       { kind: 'outbreak', id: 'michelangelo', standing: 'defeated', current: false },
       { kind: 'outbreak', id: MELISSA, standing: 'open', current: true },
-      { kind: 'soon', number: 7 },
+      { kind: 'outbreak', id: 'chernobyl', standing: 'locked', current: false },
       { kind: 'final' },
     ]);
   });
 
-  it('el aviso de beta pasa a salir tras vencerla: es el ultimo brote', () => {
-    expect(lastOutbreak()).toBe(MELISSA);
+  it('el aviso de beta ya no sale al vencerla: desde T-080 el ultimo brote es el de Chernobyl', () => {
+    expect(lastOutbreak()).toBe('chernobyl');
   });
 
   it('se juega afuera, en el viaje: su escenario y su musica', () => {

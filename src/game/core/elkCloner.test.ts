@@ -86,14 +86,14 @@ describe('jefe del brote 2', () => {
     expect(isBoss('minstrel')).toBe(false);
   });
 
-  it('sale en la ultima ronda (la 8) y se le ve prepararse en la 6 y la 7', () => {
-    expect(roundCount(BROTE2)).toBe(8);
+  it('sale en la ultima ronda (la 7; la 8 hasta T-086) y se le ve prepararse en la 5 y la 6', () => {
+    expect(roundCount(BROTE2)).toBe(7);
     expect(bossRoundIndex(BROTE2)).toBe(BOSS_ROUND);
     expect(isBossRound(BROTE2, BOSS_ROUND)).toBe(true);
-    expect(bossFirstSeenRound(BROTE2)).toBe(5);
+    expect(bossFirstSeenRound(BROTE2)).toBe(4);
+    expect(isBossPreparing(createMatch(0, 4, BROTE2))).toBe(true);
     expect(isBossPreparing(createMatch(0, 5, BROTE2))).toBe(true);
-    expect(isBossPreparing(createMatch(0, 6, BROTE2))).toBe(true);
-    expect(isBossPreparing(createMatch(0, 4, BROTE2))).toBe(false);
+    expect(isBossPreparing(createMatch(0, 3, BROTE2))).toBe(false);
     expect(isBossPreparing(createMatch(0, BOSS_ROUND, BROTE2))).toBe(true);
   });
 
@@ -333,8 +333,8 @@ describe('partida guardada (T-026)', () => {
 });
 
 describe('guion del brote 2 (L-01, L-07 y L-08)', () => {
-  it('8 rondas, con el escudo en la 2 y el Minstrel en la 3, y el tope de nivel en el 5 del brote 1 (T-035)', () => {
-    expect(roundCount(BROTE2)).toBe(8);
+  it('7 rondas (8 hasta T-086), con el escudo en la 2 y el Minstrel en la 3, y el tope de nivel en el 5 del brote 1 (T-035)', () => {
+    expect(roundCount(BROTE2)).toBe(7);
     expect(roundScript(BROTE2, 1).unlocks).toEqual(['shield']);
     const first = (kind: Enemy['kind']) => outbreakScript(BROTE2).rounds.findIndex((round) => round.groups.some((group) => group.kind === kind));
     expect(first('minstrel')).toBe(2);

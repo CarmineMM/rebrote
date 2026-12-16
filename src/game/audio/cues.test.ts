@@ -268,7 +268,7 @@ describe('tropas del brote 2 (T-025)', () => {
 describe('Elk Cloner (T-026)', () => {
   const lane = 2;
   const withBoss = (over: Partial<Enemy> = {}): MatchState => {
-    const state = spawnEnemy(createMatch(0, 7, 'elkCloner'), 'elkCloner', lane, 7.5, 1e9);
+    const state = spawnEnemy(createMatch(0, 6, 'elkCloner'), 'elkCloner', lane, 7.5, 1e9);
     return { ...state, enemies: [{ ...state.enemies[0], ...over }] };
   };
   const run = (state: MatchState, totalMs: number) => {

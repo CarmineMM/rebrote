@@ -293,7 +293,7 @@ describe('en el aire', () => {
 
   it('conserva la quemadura y la ralentizacion al saltar', () => {
     const burn = { dps: FIRE.burnDps, ms: 5000 };
-    const slow = { amount: ICE.bulletSlowByCannons[1], ms: 5000 };
+    const slow = { amount: ICE.bulletSlow, ms: 5000 };
     const start = withCreeper(2, 6, 0.79, { burn, slow });
     const { state } = run(start, CREEPER.warnMs.calm + 100);
     const creeper = creeperOf(state);

@@ -2,7 +2,7 @@
 
 Diseño del 15 dic 2026. Carmine pidió una tropa nueva que le dé uso a la ballesta (muy lenta, con escudo, con muchísima vida y poco daño) y un jefe lento, y aceptó la propuesta de ese día: el Brick y un jefe que funde el suelo. Lo construyen T-078 a T-080. Los números son un punto de partida y se ajustan con `npm run sim`.
 
-**Estado:** en preparación desde T-078 (0.25.2): se juega en desarrollo con `?brote=7`, con su guion provisional de 8 rondas. Desde T-079 (0.26.0) llega el Brick y las tropas se ponen a cubierto; falta el jefe (T-080), así que la ronda 8 acaba como las demás y el brote se gana sin él. La simulación lo juega sin jefe (abajo, "Simulación").
+**Estado:** con su jefe desde T-080 (0.28.0): se abre en la ruta al vencer a Melissa y el aviso de beta sale ahora al vencer a Chernobyl. Desde T-078 (0.25.2) tiene su guion de 8 rondas, y desde T-079 (0.26.0) llega el Brick y las tropas se ponen a cubierto. La simulación con el jefe, en "Simulación (T-080)".
 
 ## Idea
 
@@ -98,6 +98,56 @@ Un Brick de nivel 6 solo contra un carril armado (desde que pisa el césped hast
 
 El fuego y la ballesta lo resuelven claramente antes ("Un muro de vida aburrido"). La ballesta, además, les llega a los de detrás. El bot con ballestas no gana más porque gasta en ellas lo que no pone en disparadoras, y la suya no lleva mejoras.
 
+### Simulación (T-080)
+
+`npm run sim`, bloque "brote 7: Chernobyl, el Fundidor (T-080)" (`-t Fundidor`): el bot del brote (área, muros y 3 cañones) con la investigación del nivel 10, 10 partidas por caso. Contra el jefe no siembra en la escoria ni en lo que va a fundir, y lo de la casilla que brilla lo arranca o lo deja fundir un segundo antes de que llegue la fila, según le convenga (`smelterBot.ts`: arranca si lo que devuelve, en muros, aguantaría más que la pieza; así los muros se quedan, que compran tiempo, y las ballestas y lo recién sembrado se arrancan). Sus ballestas, sin mejorar o con las 5 de la cuerda y las 5 del virote (T-073).
+
+La pelea cuenta desde que sale por el agujero hasta que cae o se pierde; tarda unos 50 s en pisar la primera columna. Las casillas fundidas y la columna a la que llega son la media de las partidas que llegan a él (el tablero va de la columna 8 a la 0; el bot tiene disparadoras en la 0 a la 2, la de fusionar en la 3, muros en la 4 y la ballesta en la 5). "Cruza toda la defensa": su fila llega al final del jardín.
+
+| Nivel base | Ballestas | Ganadas | Partida | Pelea con él (la más larga) | Casillas fundidas | Llega a la columna | Cruza toda la defensa | Perdidas: en su pelea / antes |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Sin ballestas | 10 de 10 | 14,8 min | 130 s (152 s) | 4,3 | 4,7 | 0 de 10 | 0 / 0 |
+| 6 | Sin mejorar | 8 de 10 | 15,6 min | 152 s (203 s) | 5,4 | 3,6 | 1 de 9 | 1 / 1 |
+| 6 | Al máximo | 8 de 10 | 14,5 min | 146 s (176 s) | 4,8 | 4,2 | 0 de 8 | 0 / 2 |
+| 8 | Sin ballestas | 10 de 10 | 12,5 min | 87 s (87 s) | 2 | 7 | 0 de 10 | 0 / 0 |
+| 8 | Sin mejorar | 10 de 10 | 13 min | 100 s (110 s) | 2,7 | 6,3 | 0 de 10 | 0 / 0 |
+| 8 | Al máximo | 10 de 10 | 13,2 min | 128 s (146 s) | 4,1 | 4,9 | 0 de 10 | 0 / 0 |
+| 10 | Sin ballestas | 10 de 10 | 11 min | 73 s (73 s) | 2 | 7 | 0 de 10 | 0 / 0 |
+| 10 | Sin mejorar | 10 de 10 | 11,4 min | 86 s (105 s) | 2,1 | 6,9 | 0 de 10 | 0 / 0 |
+| 10 | Al máximo | 10 de 10 | 11 min | 73 s (77 s) | 1,5 | 7,5 | 0 de 10 | 0 / 0 |
+
+Lo que piden los riesgos de la task:
+
+- **Con nivel base 6 se gana:** 10 de 10 sin ballestas y 8 de 10 con ellas; de las 4 perdidas, 3 caen en la ronda 7, antes del jefe.
+- **Su rastro cruza toda la defensa en 1 partida de 10 como mucho** (nivel base 6 con la ballesta sin mejorar: el jefe se quedó al 2 % y un Brick salió del jardín). No hace falta que cambie de carril menos veces.
+- **La pelea no pasa de 3 minutos de media:** 152 s la más larga de media; solo dos peleas pasan (192 s y 203 s), las dos con nivel base 6 y la ballesta sin mejorar.
+- **Para Carmine: el jefe es flojo con nivel base 8 o más.** Muere en la columna 7, sin llegar a la defensa ni fundir casi nada. Solo con nivel base 6 llega a los muros y la ballesta (columnas 4 y 5).
+- **Con ballestas la pelea dura más que sin ellas:** el virote le da entero a la guardia y solo un tercio a él, y el bot gasta en ballestas lo que no pone en disparadoras.
+- **Para Carmine, menor:** como arrancar devuelve lo mismo esté como esté la pieza (AR-06), arrancar justo antes de que acabe de fundirse da la parada de la fila y, además, la mitad de lo gastado. El bot no lo hace.
+
+### Simulación (T-085)
+
+Carmine pidió el 16 dic 2026 un Chernobyl más duro: forja antes (12 s y 8 s enfurecido), escupe metal fundido enfurecido (CH-11) y anda un 50 % más deprisa con un 30 % de vida o menos (CH-10). El mismo bloque (`-t "brote 7"`), con el bot que ahora arranca lo que hay bajo la gota un segundo antes de que funda (`smelterBot.ts`). Se midió con el fuego y el hielo por impacto de T-084 (0.28.3), que contra Chernobyl casi no cambiaban nada; la tabla de arriba es de 0.28.0.
+
+| Nivel base | Ballestas | Ganadas (antes) | Partida | Pelea con él (la más larga) | Casillas fundidas (antes) | Llega a la columna (antes) | Cruza toda la defensa | Perdidas: en su pelea / antes |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Sin ballestas | 5 de 10 (10) | 15,8 min | 167 s (232 s) | 11,7 (4,3) | 0,2 (4,7) | 8 de 10 | 5 / 0 |
+| 6 | Sin mejorar | 2 de 10 (8) | 16,4 min | 175 s (211 s) | 10,7 (5,4) | 0 (3,6) | 9 de 10 | 8 / 0 |
+| 6 | Al máximo | 2 de 10 (8) | 14,9 min | 184 s (232 s) | 12,1 (4,8) | 0 (4,2) | 7 de 7 | 5 / 3 |
+| 8 | Sin ballestas | 10 de 10 (10) | 13 min | 96 s (98 s) | 5,9 (2) | 1,8 (7) | 0 de 10 | 0 / 0 |
+| 8 | Sin mejorar | 9 de 10 (10) | 13,3 min | 111 s (185 s) | 7,5 (2,7) | 1,5 (6,3) | 2 de 10 | 1 / 0 |
+| 8 | Al máximo | 9 de 10 (10) | 12,9 min | 113 s (193 s) | 7,6 (4,1) | 1,5 (4,9) | 1 de 10 | 1 / 0 |
+| 10 | Sin ballestas | 10 de 10 (10) | 11,2 min | 78 s (79 s) | 3 (2) | 4,1 (7) | 0 de 10 | 0 / 0 |
+| 10 | Sin mejorar | 10 de 10 (10) | 11,3 min | 84 s (96 s) | 4,5 (2,1) | 2,4 (6,9) | 0 de 10 | 0 / 0 |
+| 10 | Al máximo | 10 de 10 (10) | 11,1 min | 79 s (95 s) | 3,6 (1,5) | 4,3 (7,5) | 0 de 10 | 0 / 0 |
+
+- **Ya no es flojo con nivel base 8 o más:** llega a la defensa (columna 1 a 4, antes moría en la 7) y funde el doble o el triple de casillas, aunque se le sigue ganando.
+- **Con nivel base 6 es muy duro:** 5 de 10 sin ballestas y 2 de 10 con ellas; las perdidas acaban con el jefe al 2–37 % de vida, casi siempre ya al rojo vivo. Para Carmine: si se quiere ganable con nivel base 6, lo primero que se toca es el rojo vivo (que empiece más abajo o acelere menos).
+- **La pelea pasa de 3 minutos de media solo con nivel base 6** (167–184 s; la más larga, 232 s).
+- **Del bloque del brote, sin ballestas:** nivel base 5, 0 de 10 (antes 1); 6, 5 de 10 (antes 10); 7, 10 de 10; 8, 10 de 10; 10, 10 de 10. Con ballestas: 5, 0; 6, 2; 7, 5; 8, 9; 10, 10.
+
+Las tablas de "Simulación (T-079)" se midieron sin el jefe; desde T-080 su ronda 8 lo trae, y sus bloques de la simulación también. Con la investigación del nivel 10 y sin ballestas quedan así: nivel base 5, 1 de 10 (la ronda más larga, 173 s); 6, 10 de 10 (14,8 min, 166 s); 7, 10 de 10 (13,7 min, 141 s); 8, 10 de 10 (12,5 min, 109 s); 10, 10 de 10 (11 min, 87 s). Ninguna ronda pasa de 4 minutos.
+
 ## Tropas (T-078)
 
 El Brick es nuevo. Las demás vuelven de brotes anteriores con el color de Chernobyl (`recruits`): los tres Copycat y el Skipper. Sin los Lurker ni el Minstrel: la columna ya es bastante que aprender.
@@ -106,19 +156,24 @@ Color: **Hierro** (B7-02, elegido por Carmine el 16 dic 2026 en `/proposals/vari
 
 ## El jefe: Chernobyl, el Fundidor (T-080)
 
-Decidido por Carmine: un jefe lento. Aceptado el 15 dic 2026: entra en la última ronda, muy lento, detrás de una fila de Bricks; la casilla que pisa queda fundida, destruye lo sembrado y no se puede volver a sembrar ahí en lo que queda de pelea; no está en el tablero desde la ronda 1, como Michelangelo y Melissa.
+Decidido por Carmine: un jefe lento. Aceptado el 15 dic 2026: entra en la última ronda, muy lento, detrás de una fila de Bricks; la casilla que pisa queda fundida, destruye lo sembrado y no se puede volver a sembrar ahí en lo que queda de pelea; no está en el tablero desde la ronda 1, como Michelangelo y Melissa. Lo construyó T-080 con CH-01 y CH-03 a CH-09 cerradas por Carmine el 16 dic 2026 (todas con la recomendación); sus reglas, en `src/game/core/smelter.ts`, y los detalles, en `mecanicas/jefes.md`.
 
 Cómo queda:
 
-- **Entra por la derecha** en la última ronda, tras su escolta, como los jefes de los brotes 1 a 4.
-- **Camina muy despacio:** 0,05 casillas/s (Michelangelo despierto va a 0,06). Tarda más de 3 minutos en cruzar.
-- **Mucha vida:** 14.000 (15.400 con la fuerza de todos).
-- **Su guardia:** dos Bricks delante de él, en su carril. Si cae uno, forja otro a los 20 s. Las semillas le dan a la guardia; el virote le llega con su tercio.
-- **Funde lo que tiene delante:** se para ante lo sembrado y lo derrite con su calor (200 por segundo: una disparadora dura un par de segundos; un muro, bastante más). No muerde.
-- **La casilla que pisa queda fundida:** escoria. No se siembra, no se monta, no se recoloca ahí y no admite inventos, hasta que acaba la partida.
-- **Serpentea:** cada 2 columnas se pasa al carril de al lado. La casilla siguiente de su camino brilla al rojo unos segundos antes, así que da tiempo a arrancar o recolocar lo que haya. Su rastro va dejando agujeros en varios carriles: se pierde tablero poco a poco.
-- **Enfurecido** (por debajo de la mitad de la vida): cambia de carril en cada columna y forja a su guardia en 12 s.
-- **Frases:** al entrar, "Hoy toca borrarlo todo."; al fundir una casilla, "Esta ya no arranca."; al forjar un Brick, "Otro ladrillo."; al caer, "Me... enfrío..."
+- **Su nombre (CH-01):** "Chernobyl, el Fundidor". Es un fundidor: metal al rojo, escoria y forja. Sin radiación, sin símbolos nucleares y sin bromas con el accidente.
+- **Su aspecto (CH-02):** un escarabajo de forja con su crisol a la espalda (la A), elegido por Carmine el 16 dic 2026 (`CHERNOBYL_DESIGN`, `chernobylArt.ts`). Las otras dos propuestas, una babosa de metal fundido y un herrero con cucharón, siguen en `/proposals/jefes.html`.
+- **Entra por la derecha** en la ronda 8, tras su escolta de Copycat de nivel 10 (CH-08), como los jefes de los brotes 1 a 4: sale del agujero detrás de sus dos Bricks, uno tras otro, y dice su frase al asomar. En la ronda 7 se prepara a la derecha avivando el horno.
+- **Camina muy despacio (CH-03):** 0,05 casillas/s (Michelangelo despierto va a 0,06).
+- **Mucha vida (CH-03):** 14.000 (15.400 con la fuerza de todos).
+- **Su guardia (CH-05):** dos Bricks de nivel 8 delante de él, en su carril; cambian de carril con él. Si cae uno, forja otro a los 12 s en su sitio (20 s hasta T-085). Las semillas le dan a la guardia; el virote le llega con su tercio.
+- **Funde lo que tiene delante (CH-09):** cuando el primero de la fila toca algo sembrado, se para la fila entera y él lo derrite por encima de su guardia (200 por segundo, 220 con la fuerza de todos: una disparadora dura un par de segundos; un muro, bastante más). No muerde, y los Bricks de su guardia tampoco. Una mina estalla al llegar la fila, como con cualquiera.
+- **La casilla en la que entra queda fundida (CH-07):** escoria, una por columna, la de su camino. Lo que hubiera ahí se pierde sin devolver nada. No se siembra, no se monta, no se recoloca ahí ni cabe el muro de hielo, hasta que acaba la partida; la granada sí, que no ocupa nada.
+- **Serpentea (CH-04):** cada 2 columnas se pasa en diagonal al carril de al lado, al azar (en los bordes, hacia dentro). La casilla siguiente de su camino brilla al rojo desde que se decide, y más fuerte en los últimos 4 s, con una gota flotando encima que la señala por encima de su guardia, así que da tiempo a arrancar o recolocar lo que haya: se puede hasta que se funde.
+- **Enfurecido (CH-06)** por debajo de la mitad de la vida: cambia de carril en cada columna y forja a su guardia en 8 s (12 s hasta T-085).
+- **Escupe metal fundido (CH-11, T-085)** enfurecido: a los 2 s de enfurecerse y luego cada 9 s, una gota a una casilla de su camino 2 o 3 columnas por delante del primero de su fila, mejor donde hay algo sembrado (si no, al azar entre las dos). La casilla brilla al rojo 3 s con su gota encima, como la que va a pisar, y luego se funde: lo que haya se pierde sin devolver nada y queda escoria hasta el final de la partida. Da tiempo a arrancar o recolocar lo de ahí. Una gota cada vez; nunca a una casilla ya fundida.
+- **Al rojo vivo (CH-10, T-085)** con un 30 % de vida o menos: anda un 50 % más deprisa, él y su guardia. Su barra marca dónde pasa y se pone más clara.
+- **Frases:** al entrar, "Hoy toca borrarlo todo."; al fundir una casilla, "Esta ya no arranca."; al forjar un Brick, "Otro ladrillo."; al escupir, a veces, "¡Ahí va, recién fundido!"; al ponerse al rojo vivo, "¡Al rojo vivo!"; al caer, "Me... enfrío..."
+- **Al vencerlo** caen todos con él y se gana el brote. Si cruza el jardín, se pierde la partida; un Brick de su guardia que cruza resta una vida, como cualquier tropa.
 
 ### Lo que lo distingue de los anteriores
 
@@ -133,7 +188,7 @@ Cómo queda:
 
 8 rondas y 700 monedas al empezar, como el brote 6. Lo presenta Ada (B7-06): no desbloquea nada, pero el Brick pide su ballesta.
 
-Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelven llegan como dice la tabla, del nivel 8 al 10 desde el 16 dic 2026 (antes, del 5 al 9), con menos grupos que en el brote 6 para dejar sitio al Brick, que alarga las rondas. Desde T-079, el Brick llega como dice la tabla: en la ronda 1, solo en el carril del centro; desde la 2, las tropas que salen unos 10 s después por su carril lo alcanzan y se ponen a cubierto. La ronda 7 trae tres (dos por fuera y uno por el centro, más tarde). La ronda 8, con su escolta y el jefe, llega con T-080; hasta entonces no tiene Brick.
+Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelven llegan como dice la tabla, del nivel 8 al 10 desde el 16 dic 2026 (antes, del 5 al 9), con menos grupos que en el brote 6 para dejar sitio al Brick, que alarga las rondas. Desde T-079, el Brick llega como dice la tabla: en la ronda 1, solo en el carril del centro; desde la 2, las tropas que salen unos 10 s después por su carril lo alcanzan y se ponen a cubierto. La ronda 7 trae tres (dos por fuera y uno por el centro, más tarde). La ronda 8 trae su escolta y el jefe con su guardia desde T-080.
 
 | Ronda | Lo que llega | Niveles |
 |---|---|---|
@@ -143,14 +198,15 @@ Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelv
 | 4 | Dos carriles con columna; llega el Skipper | Brick, 8 |
 | 5 | Llega el Copycat acorazado; columnas de tres | Brick, 8 |
 | 6 | Columnas por tres carriles a la vez | Brick, 8 |
-| 7 | Todo mezclado; Boxer cuenta quién fue el de verdad | Brick, 8 |
-| 8 | Escolta de nivel 10 y Chernobyl con su guardia | Guardia, Brick de nivel 8 |
+| 7 | Todo mezclado; Chernobyl se prepara y Boxer cuenta quién fue el de verdad | Brick, 8 |
+| 8 | Escolta de Copycat de nivel 10 y Chernobyl con su guardia, por el carril 2 (T-080) | Guardia, Brick de nivel 8 |
 
 ## Historia del brote (propuesta)
 
 - **Ronda 1, comentario de Patty** (T-079, en `REMARKS`): "Eso no es un gusano. Es una puerta con patas."
 - **Ronda 3, comentario de Ada** (T-079): "Las semillas rebotan en la plancha. Un virote, no."
 - **El aviso de ronda** (T-079) presenta al Brick en la 1 ("¡Llega el Brick! Tus semillas rebotan en su plancha y los virotes la atraviesan…") y cuenta la columna en las siguientes.
+- **El aviso de ronda** (T-080) dice en la 7 que Chernobyl se prepara y en la 8: "¡La última! Chernobyl funde lo que toca: mira qué casilla brilla al rojo y arranca a tiempo".
 - **Ronda 7:** Boxer cuenta quién fue (`story.lore.chernobyl`, escrito en T-078): "¡Ojo, que viene Chernobyl! En 1998 borraba el principio del disco, y a más de un ordenador lo dejó sin volver a encender." No borraba el disco entero, sino su principio: con eso bastaba para perderlo todo. Su ficha cuenta lo de "El original", con el apodo "por esa fecha" y sin hablar del accidente.
 - **Al vencerlo:** sin viñetas de momento; llegan 2 supervivientes y, si sigue siendo el último brote, el aviso de beta.
 
@@ -160,9 +216,9 @@ Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelv
 - **Un muro de vida aburrido.** Si la respuesta es "disparar más rato", falla. Tiene que notarse que la ballesta, el fuego o una mina lo resuelven mejor: se comprueba con la simulación, con y sin ballestas.
 - **Las plantas siguen topadas en el nivel 5** y la ballesta mejorada pega mucho más (spec 10). Este brote es donde más se va a notar la diferencia. Carmine decidió (B7-05) que el tope sube a 10 al final del brote 8, no antes: si la simulación dice que este brote no se puede con nivel 5, se le avisa. Se le avisó (T-079) y el 16 dic 2026 lo cambió (T-083): el tope sube al 10 con una investigación de 3000 semillas en el Invernadero, abierta al vencer a Melissa, y el nivel base del vivero llega al 10. Lo que da en este brote, en "Simulación (T-079)".
 - **Ponerse a cubierto es una regla nueva para todas las tropas** y vale también hacia atrás (regla 15): solo pasa donde hay un Brick, así que los brotes 1 a 6 no cambian.
-- **Chernobyl puede dejar al jugador sin sitio.** Con mala suerte, su rastro cruza justo la defensa. Lo compensan el aviso al rojo, arrancar (devuelve la mitad) y recolocar. Se mira en la simulación cuántas casillas se pierden de media.
+- **Chernobyl puede dejar al jugador sin sitio.** Con mala suerte, su rastro cruza justo la defensa. Lo compensan el aviso al rojo, arrancar (devuelve la mitad) y recolocar. Se mira en la simulación cuántas casillas se pierden de media: entre 1,5 y 5,4, y cruza toda la defensa en 1 partida de 90 ("Simulación (T-080)").
 - **El nombre** (ver "Cuidado con el nombre").
 
 ## Decisiones
 
-En sus tasks: B7-01 a B7-06 (T-078), BK-01 a BK-06 (T-079) y CH-01 a CH-08 (T-080).
+En sus tasks: B7-01 a B7-06 (T-078), BK-01 a BK-06 (T-079), CH-01 a CH-09 (T-080) y CH-10 a CH-12 (T-085, Chernobyl más duro).

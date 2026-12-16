@@ -82,8 +82,12 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-077 | [Refugio] El banco del taller y los recaderos | Completada (16 dic 2026, 0.25.0) | M | T-076 | Ninguna (RC-01 a RC-04 cerradas con la recomendación) |
 | T-078 | [Brotes] Brote 7 en preparación y tropas de Chernobyl | Completada (16 dic 2026, 0.25.2) | S | Ninguna | Ninguna (B7-01 a B7-06 cerradas: la recomendación; el tinte, Hierro, elegido en la galería) |
 | T-079 | [Tropas] El Brick: un escudo con patas, y las tropas que se ponen a cubierto | Completada (16 dic 2026, 0.26.0) | L | T-078 | BK-01 y BK-03 a BK-06 cerradas con la recomendación; BK-02, el aspecto, en la galería (el juego lleva la A) |
+| T-080 | [Jefe] Chernobyl, el Fundidor: lento, con guardia y dejando el suelo inservible | Completada (16 dic 2026, 0.28.0) | L | T-078, T-079 | CH-01 a CH-09 cerradas (CH-02, el aspecto: el escarabajo) |
 | T-082 | [Rondas] Brote 1 en 6 rondas: más corto y más fácil de ganar | Completada (16 dic 2026, 0.23.1) | M | Ninguna | Ninguna (B6-01 a B6-04 cerradas: las minas juntas, premio de Creeper, copias de nivel 5) |
 | T-083 | [Invernadero] La mesa de investigación: disparadoras hasta el nivel 10 | Completada (16 dic 2026, 0.27.0) | M | T-074, T-079 | Ninguna (IN-01 a IN-07 cerradas por Carmine el 16 dic 2026) |
+| T-084 | [Plantas] El fuego y el hielo de las disparadoras se acumulan por semilla | Completada (16 dic 2026, 0.28.3; primera versión en 0.28.1) | S | Ninguna | Ninguna (AC-01 y AC-02 de Carmine, AC-02 corregida en 0.28.3; AC-03 con la recomendación) |
+| T-085 | [Jefes] Chernobyl, más duro: forja antes, escupe metal fundido y se pone al rojo vivo | Completada (16 dic 2026, 0.29.0) | M | T-080 | Ninguna (CH-10 a CH-12 de Carmine) |
+| T-086 | [Rondas] Brotes 2 y 3 en 7 rondas, con 150 monedas más al empezar | Completada (17 dic 2026, 0.29.2; primera versión en 0.29.1) | S | Ninguna | RD-01 (qué ronda se quita: la 5) a confirmar por Carmine |
 
 ## Orden en que se hicieron
 

@@ -2885,6 +2885,392 @@
       ]
     },
     {
+      "id": "chernobylStep",
+      "about": "Pisada de Chernobyl (T-080): un golpe de hierro grave y lento, con el suelo que retumba (tres variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.5,
+        "maxVoices": 1,
+        "minGapMs": 400,
+        "burst": 0,
+        "pitchJitter": 0.8,
+        "variants": 3
+      },
+      "pick": [
+        {
+          "url": "audio/chernobylStep-1",
+          "source": "Kenney Impact Sounds: `impactMetal_heavy_001.ogg` (velocidad 0.5, sin agudos por encima de 1400 Hz) + Kenney Impact Sounds: `footstep_concrete_000.ogg` (velocidad 0.45, sin agudos por encima de 1200 Hz, -2 dB) + Kenney Sci-Fi Sounds: `lowFrequency_explosion_001.ogg` (recortado 0-380 ms, velocidad 0.9, -12 dB)",
+          "seconds": 0.713
+        },
+        {
+          "url": "audio/chernobylStep-2",
+          "source": "Kenney Impact Sounds: `impactMetal_heavy_002.ogg` (velocidad 0.5, sin agudos por encima de 1400 Hz) + Kenney Impact Sounds: `footstep_concrete_001.ogg` (velocidad 0.45, sin agudos por encima de 1200 Hz, -2 dB) + Kenney Sci-Fi Sounds: `lowFrequency_explosion_001.ogg` (recortado 0-380 ms, velocidad 0.9, -12 dB)",
+          "seconds": 0.399
+        },
+        {
+          "url": "audio/chernobylStep-3",
+          "source": "Kenney Impact Sounds: `impactMetal_heavy_003.ogg` (velocidad 0.5, sin agudos por encima de 1400 Hz) + Kenney Impact Sounds: `footstep_concrete_002.ogg` (velocidad 0.45, sin agudos por encima de 1200 Hz, -2 dB) + Kenney Sci-Fi Sounds: `lowFrequency_explosion_001.ogg` (recortado 0-380 ms, velocidad 0.9, -12 dB)",
+          "seconds": 0.408
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/chernobylStep/1",
+          "source": "Kenney Impact Sounds: `impactPlate_heavy_001.ogg` (velocidad 0.5, sin agudos por encima de 1600 Hz) + Kenney Impact Sounds: `impactPunch_heavy_002.ogg` (velocidad 0.55, sin agudos por encima de 1200 Hz, -4 dB)",
+          "seconds": 0.715,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/chernobylStep/2",
+          "source": "Kenney RPG Audio: `metalPot2.ogg` (recortado 0-500 ms, velocidad 0.45, sin agudos por encima de 1800 Hz) + Kenney Impact Sounds: `footstep_concrete_004.ogg` (velocidad 0.5)",
+          "seconds": 1.108,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "chernobylMelt",
+      "about": "Chernobyl empieza a fundir lo que para a su fila (T-080): el soplo de un soplete y el crujido del metal que cede",
+      "spec": {
+        "bus": "world",
+        "volume": 0.55,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 2,
+        "pitchJitter": 0.6,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/chernobylMelt",
+          "source": "Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 150-800 ms, -2 dB) + Kenney RPG Audio: `creak3.ogg` (velocidad 0.7, -8 dB, +60 ms)",
+          "seconds": 0.637
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/chernobylMelt/1",
+          "source": "jsfxr: receta `sizzle` + jsfxr: receta `fizz` (-6 dB, +140 ms)",
+          "seconds": 0.631,
+          "recipes": [
+            {
+              "name": "sizzle",
+              "code": "7GQhofh85QrmxSxWVixDtRvrKJpjWa5aannuV6BEKCVwerkA1xd5eF9UoAALY545Q3oacgfNnof3EtQr5fUqFNmtrY99LURBwiDKdQzFWKMTaF6M8ftNiNwWX"
+            },
+            {
+              "name": "fizz",
+              "code": "7BMHBGL5rZbg8FVXPRuUAZvqJrahwp7mjPaVq6A1wUAN5ZmiLeeQXWDPKcWb9DA9vCiKQgw7ccpFcQJPR5XgiQ2iXge8nYN3Xbw4Pch4WCPLY8YqZMd8Nat9m"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/chernobylMelt/2",
+          "source": "Kenney Sci-Fi Sounds: `thrusterFire_002.ogg` (recortado 200-1000 ms, sin agudos por encima de 7000 Hz, -3 dB) + jsfxr: receta `sizzle` (-4 dB) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (velocidad 0.7, -12 dB)",
+          "seconds": 0.786,
+          "recipes": [
+            {
+              "name": "sizzle",
+              "code": "7GQhofh85QrmxSxWVixDtRvrKJpjWa5aannuV6BEKCVwerkA1xd5eF9UoAALY545Q3oacgfNnof3EtQr5fUqFNmtrY99LURBwiDKdQzFWKMTaF6M8ftNiNwWX"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chernobylCrackle",
+      "about": "Lo que funde Chernobyl crepita mientras dura (T-080): chasquidos suaves y espaciados, bajitos",
+      "spec": {
+        "bus": "world",
+        "volume": 0.22,
+        "maxVoices": 1,
+        "minGapMs": 500,
+        "burst": 0,
+        "pitchJitter": 2,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/chernobylCrackle",
+          "source": "jsfxr: receta `crackle` + jsfxr: receta `crackle` (velocidad 1.2, -4 dB, +90 ms) + jsfxr: receta `crackle` (velocidad 0.85, -7 dB, +220 ms)",
+          "seconds": 0.299
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/chernobylCrackle/1",
+          "source": "jsfxr: receta `fizz` (velocidad 0.75, sin agudos por encima de 4500 Hz)",
+          "seconds": 0.131,
+          "recipes": [
+            {
+              "name": "fizz",
+              "code": "7BMHBGL5rZbg8FVXPRuUAZvqJrahwp7mjPaVq6A1wUAN5ZmiLeeQXWDPKcWb9DA9vCiKQgw7ccpFcQJPR5XgiQ2iXge8nYN3Xbw4Pch4WCPLY8YqZMd8Nat9m"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/chernobylCrackle/2",
+          "source": "Kenney Interface Sounds: `scratch_004.ogg` (velocidad 0.6, sin agudos por encima de 3500 Hz) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 250-450 ms, -10 dB)",
+          "seconds": 0.487,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "chernobylSlag",
+      "about": "Una casilla queda fundida (T-080): un crujido grave de escoria y el siseo de enfriarse",
+      "spec": {
+        "bus": "world",
+        "volume": 0.6,
+        "maxVoices": 2,
+        "minGapMs": 200,
+        "burst": 2,
+        "pitchJitter": 0.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/chernobylSlag",
+          "source": "Kenney Impact Sounds: `impactMining_003.ogg` (velocidad 0.6, sin agudos por encima de 2200 Hz) + Kenney Impact Sounds: `impactPlate_heavy_000.ogg` (velocidad 0.5, -8 dB, +30 ms) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 400-1100 ms, sin agudos por encima de 6000 Hz, -6 dB, +160 ms)",
+          "seconds": 1.288
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/chernobylSlag/1",
+          "source": "Kenney Impact Sounds: `impactPunch_heavy_003.ogg` (velocidad 0.55) + jsfxr: receta `sizzle` (-6 dB, +120 ms)",
+          "seconds": 0.796,
+          "recipes": [
+            {
+              "name": "sizzle",
+              "code": "7GQhofh85QrmxSxWVixDtRvrKJpjWa5aannuV6BEKCVwerkA1xd5eF9UoAALY545Q3oacgfNnof3EtQr5fUqFNmtrY99LURBwiDKdQzFWKMTaF6M8ftNiNwWX"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/chernobylSlag/2",
+          "source": "Kenney Sci-Fi Sounds: `lowFrequency_explosion_000.ogg` (recortado 0-600 ms, velocidad 0.8, -6 dB) + Kenney Sci-Fi Sounds: `slime_000.ogg` (velocidad 0.6, -6 dB, +100 ms) + jsfxr: receta `fizz` (-8 dB, +180 ms)",
+          "seconds": 0.932,
+          "recipes": [
+            {
+              "name": "fizz",
+              "code": "7BMHBGL5rZbg8FVXPRuUAZvqJrahwp7mjPaVq6A1wUAN5ZmiLeeQXWDPKcWb9DA9vCiKQgw7ccpFcQJPR5XgiQ2iXge8nYN3Xbw4Pch4WCPLY8YqZMd8Nat9m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chernobylForge",
+      "about": "Chernobyl forja un Brick de su guardia (T-080): dos martillazos en el yunque que resuenan",
+      "spec": {
+        "bus": "world",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/chernobylForge",
+          "source": "Kenney Impact Sounds: `impactMetal_heavy_002.ogg` (velocidad 1.1) + Kenney Impact Sounds: `impactBell_heavy_003.ogg` (recortado 0-600 ms, velocidad 1.6, -12 dB) + Kenney Impact Sounds: `impactMetal_heavy_002.ogg` (velocidad 1.15, -3 dB, +300 ms) + Kenney Impact Sounds: `impactBell_heavy_003.ogg` (recortado 0-600 ms, velocidad 1.7, -13 dB, +300 ms)",
+          "seconds": 0.485
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/chernobylForge/1",
+          "source": "Kenney Impact Sounds: `impactMetal_heavy_004.ogg` (velocidad 1.2) + Kenney Impact Sounds: `impactBell_heavy_002.ogg` (recortado 0-650 ms, velocidad 1.8, -9 dB)",
+          "seconds": 0.231,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/chernobylForge/2",
+          "source": "Kenney Impact Sounds: `impactMetal_heavy_001.ogg` (velocidad 1.2) + Kenney Impact Sounds: `impactMetal_heavy_003.ogg` (velocidad 1.25, -2 dB, +280 ms) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 300-800 ms, -10 dB, +520 ms)",
+          "seconds": 1.002,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "chernobylRage",
+      "about": "Chernobyl se enfurece (T-080, CH-06): el rugido de un horno que se aviva, como con un fuelle",
+      "spec": {
+        "bus": "world",
+        "volume": 0.85,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/chernobylRage",
+          "source": "Kenney Sci-Fi Sounds: `thrusterFire_003.ogg` (recortado 0-1300 ms, velocidad 0.75) + Kenney Sci-Fi Sounds: `lowFrequency_explosion_000.ogg` (recortado 0-1100 ms, velocidad 0.7, -6 dB)",
+          "seconds": 1.709
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/chernobylRage/1",
+          "source": "jsfxr: receta `inhale` (velocidad 0.55, -2 dB) + Kenney Sci-Fi Sounds: `thrusterFire_004.ogg` (recortado 0-1000 ms, velocidad 0.7, +380 ms)",
+          "seconds": 1.798,
+          "recipes": [
+            {
+              "name": "inhale",
+              "code": "7vYG4aBE9jJVf8bGuRqjWiUJXFnu8ntQSt5wCdp9QgJVP7S7D8AJTzSHPs793jbcvzibESRd4zQ513qw7LfPLLpet2ZFFEJQpqhZMbuRPP8LGFVtU1LRTcTxB"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/chernobylRage/2",
+          "source": "jsfxr: receta `furnace` + Kenney Sci-Fi Sounds: `spaceEngineLow_002.ogg` (recortado 0-1200 ms, -4 dB)",
+          "seconds": 1.229,
+          "recipes": [
+            {
+              "name": "furnace",
+              "code": "8R28ockhmvKvwntSsjYqXp1NpDrwmYkJkyVH1b3eAAhs7krkhTYFNXf91auC6t5oLQsMiwqTncUbDtdDz5zZ7qJCmT2SUdtv85hoYKzr9Gmj8U6BFQBY5H4R5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chernobylTalk",
+      "about": "Chernobyl habla en su bocadillo (T-080): dos silabas graves y roncas, con un eco de metal",
+      "spec": {
+        "bus": "world",
+        "volume": 0.45,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 0,
+        "pitchJitter": 0.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/chernobylTalk",
+          "source": "jsfxr: receta `voiceForge` + jsfxr: receta `voiceForge` (velocidad 0.85, -3 dB, +140 ms) + Kenney Impact Sounds: `impactMetal_light_003.ogg` (velocidad 0.6, sin agudos por encima de 3000 Hz, -16 dB)",
+          "seconds": 0.389
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/chernobylTalk/1",
+          "source": "jsfxr: receta `voiceLow` (velocidad 0.6) + jsfxr: receta `voiceLow` (velocidad 0.5, -3 dB, +140 ms) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 200-400 ms, -14 dB)",
+          "seconds": 0.188,
+          "recipes": [
+            {
+              "name": "voiceLow",
+              "code": "11111FbzaGaWTV8VtE5LKhXvj5aeRc3J1ZqttyvUp8zDixnk73LSA8AMXHoTCTQsSi6t15w7cFpRDDvoGqP62GuLZ3Af98FDbUGeHYdnwy2dDG4VH8LJqWfZ"
+            },
+            {
+              "name": "voiceLow",
+              "code": "11111FbzaGaWTV8VtE5LKhXvj5aeRc3J1ZqttyvUp8zDixnk73LSA8AMXHoTCTQsSi6t15w7cFpRDDvoGqP62GuLZ3Af98FDbUGeHYdnwy2dDG4VH8LJqWfZ"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/chernobylTalk/2",
+          "source": "Kenney Digital Audio: `lowRandom.ogg` (recortado 0-380 ms, velocidad 0.7, -4 dB) + Kenney Impact Sounds: `impactMetal_light_000.ogg` (velocidad 0.55, -12 dB)",
+          "seconds": 0.536,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "chernobylDefeated",
+      "about": "Cae Chernobyl (T-080): un estallido seco, el hierro que se desploma y el horno que se apaga con un ultimo siseo",
+      "spec": {
+        "bus": "world",
+        "volume": 0.9,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/chernobylDefeated",
+          "source": "Kenney Sci-Fi Sounds: `explosionCrunch_001.ogg` (-2 dB) + Kenney Impact Sounds: `impactMetal_heavy_000.ogg` (velocidad 0.55, +150 ms) + jsfxr: receta `sizzle` (-6 dB, +300 ms)",
+          "seconds": 1.357
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/chernobylDefeated/1",
+          "source": "jsfxr: receta `powerDown` (velocidad 0.8) + Kenney Impact Sounds: `impactPlate_heavy_004.ogg` (velocidad 0.6, +250 ms)",
+          "seconds": 1.182,
+          "recipes": [
+            {
+              "name": "powerDown",
+              "code": "11111Fc13SdX6aXTZbZ5RD9BTDuZmocvi5NhcTFyZM5MxbBzYnRhp6aGcP5RsBLnbktMNBTmEnyB3Wat5ruouqjqh31ZfVJ67VUxRkiE5qfYrgo78nWiK56F"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/chernobylDefeated/2",
+          "source": "Kenney Digital Audio: `phaserDown3.ogg` + Kenney Impact Sounds: `impactMetal_heavy_003.ogg` (velocidad 0.6, +200 ms) + Kenney Impact Sounds: `impactPlate_heavy_004.ogg` (velocidad 0.6, -4 dB, +320 ms) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 300-1200 ms, -8 dB, +380 ms)",
+          "seconds": 1.202,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "chernobylSpit",
+      "about": "Chernobyl escupe metal fundido (T-085): un blorp humedo y ronco desde la garganta y el siseo de la gota al caer",
+      "spec": {
+        "bus": "world",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.6,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/chernobylSpit",
+          "source": "Kenney Sci-Fi Sounds: `slime_000.ogg` (velocidad 0.6, sin agudos por encima de 2500 Hz) + jsfxr: receta `blorp` (-5 dB) + jsfxr: receta `sizzle` (-7 dB, +260 ms)",
+          "seconds": 0.889
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/chernobylSpit/1",
+          "source": "Kenney Sci-Fi Sounds: `slime_001.ogg` (recortado 0-450 ms, velocidad 0.55, sin agudos por encima de 2200 Hz) + Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (velocidad 0.7, -8 dB, +200 ms) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 150-800 ms, -7 dB, +240 ms)",
+          "seconds": 1.013,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/chernobylSpit/2",
+          "source": "jsfxr: receta `blorp` (velocidad 0.85) + jsfxr: receta `spit` (velocidad 0.6, -6 dB, +60 ms) + jsfxr: receta `fizz` (-6 dB, +230 ms) + jsfxr: receta `sizzle` (-10 dB, +300 ms)",
+          "seconds": 0.927,
+          "recipes": [
+            {
+              "name": "blorp",
+              "code": "11111mqnbfpRtowKzrRpCopGyBNmVgKHF5A8hrXKwZSAxhxXoHByv9kUZv6pcpzevMdVxSGFNuGBdhVYRpgiVjexK7kUzkynxShwwQW28PtXX3kFUsXEhoD"
+            },
+            {
+              "name": "spit",
+              "code": "7BMHBGAc8o7hqpxpjq6RL1FGMWx2W8h6f9jmT3i5Mo6ferVE7CxcPWAEuWfxPjEQ4ghmvSXmnHxoDsKUAaaqZtm5vEdygJkEcsWnwyKhPJ4MqHtnzQTsavg9V"
+            },
+            {
+              "name": "fizz",
+              "code": "7BMHBGL5rZbg8FVXPRuUAZvqJrahwp7mjPaVq6A1wUAN5ZmiLeeQXWDPKcWb9DA9vCiKQgw7ccpFcQJPR5XgiQ2iXge8nYN3Xbw4Pch4WCPLY8YqZMd8Nat9m"
+            },
+            {
+              "name": "sizzle",
+              "code": "7GQhofh85QrmxSxWVixDtRvrKJpjWa5aannuV6BEKCVwerkA1xd5eF9UoAALY545Q3oacgfNnof3EtQr5fUqFNmtrY99LURBwiDKdQzFWKMTaF6M8ftNiNwWX"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "relocate",
       "about": "Recolocar una disparadora (T-021): sale de la tierra con un tirón y se vuelve a plantar con un bloop",
       "spec": {

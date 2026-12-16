@@ -169,6 +169,26 @@ export const RECIPES = {
     about: 'Bip corto y agudo de cuadrada suave: una silaba de Patty en las viñetas',
     params: { wave_type: 0, p_env_sustain: 0.04, p_env_punch: 0.2, p_env_decay: 0.08, p_base_freq: 0.4, p_freq_ramp: 0.04, p_duty: 0.35, p_lpf_freq: 0.6, p_hpf_freq: 0.05 },
   },
+  sizzle: {
+    about: 'Siseo largo de ruido agudo que se apaga despacio, con un temblor de chisporroteo: metal al rojo que toca algo (T-080)',
+    params: { wave_type: 3, p_env_attack: 0.02, p_env_sustain: 0.32, p_env_punch: 0.25, p_env_decay: 0.42, p_base_freq: 0.72, p_freq_ramp: -0.04, p_vib_strength: 0.4, p_vib_speed: 0.75, p_lpf_freq: 0.85, p_hpf_freq: 0.28 },
+  },
+  crackle: {
+    about: 'Chasquidos cortos de ruido que se repiten deprisa, bajitos: algo que crepita mientras se funde (T-080)',
+    params: { wave_type: 3, p_env_sustain: 0.1, p_env_punch: 0.5, p_env_decay: 0.14, p_base_freq: 0.6, p_freq_ramp: -0.1, p_repeat_speed: 0.7, p_lpf_freq: 0.7, p_hpf_freq: 0.15 },
+  },
+  furnace: {
+    about: 'Rugido grave de ruido que se hincha y tiembla: la boca de un horno que se aviva (T-080)',
+    params: { wave_type: 3, p_env_attack: 0.3, p_env_sustain: 0.5, p_env_punch: 0.2, p_env_decay: 0.45, p_base_freq: 0.12, p_freq_ramp: 0.04, p_vib_strength: 0.35, p_vib_speed: 0.35, p_lpf_freq: 0.32, p_lpf_ramp: 0.08 },
+  },
+  voiceForge: {
+    about: 'Bip grave y ronco de diente de sierra con un filtro resonante, algo metalico: una silaba de Chernobyl (T-080)',
+    params: { wave_type: 1, p_env_sustain: 0.07, p_env_punch: 0.25, p_env_decay: 0.12, p_base_freq: 0.2, p_freq_ramp: -0.06, p_vib_strength: 0.25, p_vib_speed: 0.55, p_lpf_freq: 0.36, p_lpf_resonance: 0.55, p_hpf_freq: 0.04 },
+  },
+  blorp: {
+    about: 'Burbuja gorda y ronca que sube y vuelve a caer, con un temblor humedo: una gota de metal fundido que sale de la garganta (T-085)',
+    params: { wave_type: 0, p_env_sustain: 0.08, p_env_punch: 0.35, p_env_decay: 0.2, p_base_freq: 0.17, p_freq_ramp: 0.2, p_freq_dramp: -0.25, p_duty: 0.4, p_vib_strength: 0.3, p_vib_speed: 0.6, p_lpf_freq: 0.3, p_lpf_resonance: 0.6, p_hpf_freq: 0.02 },
+  },
 } satisfies Record<string, SfxrRecipe>;
 
 export type RecipeName = keyof typeof RECIPES;

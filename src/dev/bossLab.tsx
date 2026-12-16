@@ -1,7 +1,8 @@
 /**
- * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Melissa (T-065,
- * ML-01, `MELISSA_DESIGNS`), una por carril tras su escudo, que tocan la corneta, vacian el escudo, lo sueltan y lo recogen cada
- * poco, con Creeper al lado. "Michelangelo (brote 5)" pone las tres de Michelangelo
+ * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Chernobyl (T-080,
+ * CH-02, `CHERNOBYL_DESIGNS`), una por carril andando, que funden lo de delante, forjan un Brick, se enfurecen y se calman cada
+ * poco, con Creeper al lado. "Melissa (brote 6)" pone las tres de Melissa (T-065, ML-01, `MELISSA_DESIGNS`), una por carril tras
+ * su escudo, que tocan la corneta, vacian el escudo, lo sueltan y lo recogen. "Michelangelo (brote 5)" pone las tres de Michelangelo
  * (T-056, MI-14, `STATUE_DESIGNS`), una estatua por carril que despierta y se vuelve a dormir cada poco, con Creeper al lado para
  * comparar el tamano. "Morris (brote 4)" pone las tres de Morris (T-042, MR-08, `MORRIS_DESIGNS`), una por carril y soltando
  * gusanos, con Creeper al lado para comparar. "Jefes de antes"
@@ -21,6 +22,7 @@ import { BRAIN_DESIGN, BRAIN_DESIGNS } from '../game/view/brainArt';
 import { MORRIS_DESIGN, MORRIS_DESIGNS } from '../game/view/morrisArt';
 import { STATUE_DESIGN, STATUE_DESIGNS } from '../game/view/michelangeloArt';
 import { MELISSA_DESIGN, MELISSA_DESIGNS } from '../game/view/melissaArt';
+import { CHERNOBYL_DESIGN, CHERNOBYL_DESIGNS } from '../game/view/chernobylArt';
 import { viewFor } from '../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
 import { BOSS_LAB_SCENES, type BossLookShow } from './bossLabKit';
@@ -34,7 +36,7 @@ function BossLab() {
   const game = useRef<Phaser.Game | null>(null);
   const [quality, setQuality] = useState<QualityLevel>('high');
   const [zoom, setZoom] = useState(false);
-  const [show, setShow] = useState<BossLookShow>('melissa');
+  const [show, setShow] = useState<BossLookShow>('chernobyl');
   const restart = (next: Partial<{ zoom: boolean; show: BossLookShow }>) =>
     game.current?.scene.getScene(BOSS_LAB_SCENES.looks)?.scene.restart({ quality, zoom, show, ...next });
 
@@ -81,6 +83,7 @@ function BossLab() {
             }}
             title="Qué jefes"
           >
+            <option value="chernobyl">Chernobyl (brote 7)</option>
             <option value="melissa">Melissa (brote 6)</option>
             <option value="michelangelo">Michelangelo (brote 5)</option>
             <option value="morris">Morris (brote 4)</option>
@@ -109,6 +112,26 @@ function BossLab() {
       <div className="lab-stage" ref={host} />
       <footer className="lab-notes">
         {/* Solo las notas de lo que se ve: con todas, la escena se quedaba sin sitio. */}
+        {show === 'chernobyl' && (
+          <>
+            {CHERNOBYL_DESIGNS.map((option) => (
+              <p key={option.id}>
+                <b>
+                  Chernobyl {option.letter} · {option.name}
+                  {option.id === CHERNOBYL_DESIGN ? ' (en el juego)' : ''}.
+                </b>{' '}
+                {option.about}
+              </p>
+            ))}
+            <p className="lab-ask">
+              CH-02 (T-080): ¿qué aspecto tiene Chernobyl, el Fundidor? Los tres son un fundidor de metal al rojo, con escoria y forja, sin radiación ni símbolos
+              nucleares: lo que cambia es el bicho (un escarabajo con su crisol, una babosa de metal fundido o un herrero con cucharón). Cada poco hacen a la vez lo
+              siguiente: fundir lo de delante con su chorro, forjar un Brick, enfurecerse y calmarse. Carmine eligió la A, el escarabajo (16 dic 2026); el juego usa
+              la que diga `CHERNOBYL_DESIGN` en `src/game/view/chernobylArt.ts` y las otras se quedan como referencia. Lo que hace en su combate (fundir con la casilla al rojo, la escoria, serpentear y forjar) está en el
+              catálogo, sin su guardia; con ella, en la partida (`?brote=7`).
+            </p>
+          </>
+        )}
         {show === 'melissa' && (
           <>
             {MELISSA_DESIGNS.map((option) => (

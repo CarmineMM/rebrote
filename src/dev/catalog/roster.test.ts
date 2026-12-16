@@ -17,14 +17,14 @@ describe('catalogo de unidades (T-040)', () => {
   it('brote 3: los niveles por tramo de rondas y la escolta de nivel 10 aparte', () => {
     const brain = outbreakRoster('brain');
     expect(brain.number).toBe(3);
-    expect(brain.bossRound).toBe(8);
+    expect(brain.bossRound).toBe(7);
     const armored = brain.troops.find((troop) => troop.kind === 'lurkerArmored')!;
     expect(armored.appearances).toEqual([
       { rounds: [2], levels: [1, 2, 3, 4], fixed: false, escort: false },
       { rounds: [3, 4], levels: [1, 2, 3, 4, 5, 6, 7], fixed: false, escort: false },
-      { rounds: [5, 6], levels: [3, 4, 5, 6, 7, 8, 9], fixed: false, escort: false },
-      { rounds: [7, 8], levels: [5, 6, 7, 8, 9], fixed: false, escort: false },
-      { rounds: [8], levels: [10], fixed: true, escort: true },
+      { rounds: [5], levels: [3, 4, 5, 6, 7, 8, 9], fixed: false, escort: false },
+      { rounds: [6, 7], levels: [5, 6, 7, 8, 9], fixed: false, escort: false },
+      { rounds: [7], levels: [10], fixed: true, escort: true },
     ]);
     expect(armored.levels).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     // Ninguna tropa al azar pasa del 9 (T-035).

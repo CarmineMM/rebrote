@@ -7,14 +7,19 @@
  * espanol sin `src/i18n/` (salvo lo que dicen los jefes, que es lo del juego).
  */
 import * as Phaser from 'phaser';
-import { BRAIN, CREEPER, ELK_CLONER, ENEMIES, MELISSA, VERSE } from '../game/config/balance';
-import { advanceRetreat, enemyMaxHp, hopGait, isRetreating, statueSleepHp, type BossKind, type Enemy, type Verse } from '../game/core/combat';
+import { BRAIN, CHERNOBYL, CREEPER, ELK_CLONER, ENEMIES, MELISSA, VERSE } from '../game/config/balance';
+import { enemyMaxHp, hopGait, statueSleepHp, type BossKind, type Enemy, type Verse } from '../game/core/combat';
+import { advanceRetreat, isRetreating } from '../game/core/morrisRetreat';
 import { createWall } from '../game/core/match';
 import { createShooter } from '../game/core/plants';
 import type { Ambience } from '../game/view/ambience';
 import { BossOmen, createBossOmen } from '../game/view/bossView';
 import { BRAIN_DESIGN, type BrainDesign } from '../game/view/brainArt';
 import { BrainOmen, BrainView } from '../game/view/brainView';
+import type { Cell } from '../game/core/board';
+import { ChernobylView } from '../game/view/chernobylView';
+import { SpitPuddle } from '../game/view/moltenSpitView';
+import { SlagField } from '../game/view/slagView';
 import { CreeperView, OMEN_LEAP_MS } from '../game/view/creeperView';
 import type { Effects } from '../game/view/effects';
 import { ELK_HUB, type ElkHub } from '../game/view/elkClonerArt';
@@ -88,6 +93,13 @@ export class BossMovesScene extends Phaser.Scene {
   private demo?: Phaser.Time.TimerEvent;
   /** Melissa (T-065): su sombra en la casilla a la que salta en la pelea. */
   private mark: SleeperMark | null = null;
+  /** Chernobyl (T-080): la escoria que deja y la casilla que brilla mientras funde, como en la partida. */
+  private slagField: SlagField | null = null;
+  private slag: Cell[] = [];
+  private hotCell: Cell | null = null;
+  /** Chernobyl (T-085, CH-11): el metal que escupio y aun no funde, y su charco. */
+  private spit: { cell: Cell; ms: number } | null = null;
+  private puddle: SpitPuddle | null = null;
 
   constructor() {
     super(BOSS_LAB_SCENES.moves);
@@ -111,6 +123,11 @@ export class BossMovesScene extends Phaser.Scene {
     this.shooters = new Map();
     this.walls = new Map();
     this.mark = null;
+    this.slagField = null;
+    this.slag = [];
+    this.hotCell = null;
+    this.spit = null;
+    this.puddle = null;
   }
 
   create(): void {
@@ -126,6 +143,10 @@ export class BossMovesScene extends Phaser.Scene {
     }
     for (const lane of STAGE.wallLanes) this.walls.set(lane, new WallView(this, fx, { lane, col: STAGE.wallCol }, createWall(), true));
     if (this.kind === 'melissa') this.mark = new SleeperMark(this, fx, melissaMarkLook());
+    if (this.kind === 'chernobyl') {
+      this.slagField = new SlagField(this, fx);
+      this.puddle = new SpitPuddle(this, fx);
+    }
     this.spawnBoss(true);
   }
 
@@ -197,6 +218,16 @@ export class BossMovesScene extends Phaser.Scene {
         }
         break;
       case 'rage': {
+        // Chernobyl (CH-06) se enfurece una vez y no vuelve atras en la partida; aqui, para repetirlo, si.
+        if (view instanceof ChernobylView && enemy.smelter) {
+          const enraged = !enemy.smelter.enraged;
+          this.enemy = { ...enemy, hp: enemyMaxHp('chernobyl') * (enraged ? CHERNOBYL.enragedBelow * 0.8 : 1), smelter: { ...enemy.smelter, enraged } };
+          if (enraged) {
+            view.enraged();
+            this.cameras.main.shake(360, 0.006);
+          }
+          break;
+        }
         const full = enemyMaxHp(enemy.kind);
         const below = enemy.kind === 'brain' ? BRAIN.enragedBelow : CREEPER.enragedBelow;
         this.enemy = { ...enemy, hp: enemy.hp > full * below ? full * 0.4 : full };
@@ -261,6 +292,61 @@ export class BossMovesScene extends Phaser.Scene {
           else view.shieldUp();
         }
         break;
+      case 'melt':
+        // Chernobyl (CH-09): su fila se para y funde lo que tiene delante (aqui, el muro de su carril, si lo hay), con la casilla
+        // al rojo; al acabar, la deja fundida (CH-07). Aqui no lleva su guardia: esa, en la partida.
+        if (view instanceof ChernobylView && enemy.smelter && !enemy.smelter.melting) {
+          const cell = { lane: enemy.lane, col: STAGE.wallCol };
+          this.walking = false;
+          this.hotCell = cell;
+          this.enemy = { ...enemy, smelter: { ...enemy.smelter, melting: cell } };
+          view.meltStarted();
+          this.time.delayedCall(2800, () => {
+            if (this.view !== view || !this.enemy?.smelter) return;
+            this.enemy = { ...this.enemy, smelter: { ...this.enemy.smelter, melting: null } };
+            this.hotCell = null;
+            const wall = this.walls.get(cell.lane);
+            if (wall) {
+              wall.die();
+              this.walls.delete(cell.lane);
+            }
+            if (!this.slag.some((c) => c.lane === cell.lane && c.col === cell.col)) this.slag = [...this.slag, cell];
+            view.cellMolten(wall !== undefined);
+          });
+        }
+        break;
+      case 'serpent':
+        // Chernobyl (CH-04) pasa en diagonal al carril de al lado: en la partida, al entrar en otra columna.
+        if (view instanceof ChernobylView && !enemy.smelter?.melting) this.enemy = { ...enemy, lane: enemy.lane === STAGE.lane ? STAGE.lane + 1 : STAGE.lane };
+        break;
+      case 'spit':
+        // Chernobyl (T-085, CH-11) escupe metal a dos o tres columnas por delante: aqui, a un muro si hay alguno a tiro.
+        if (view instanceof ChernobylView && !this.spit) {
+          const cell = this.spitCell(enemy.lane);
+          if (cell) {
+            this.spit = { cell, ms: CHERNOBYL.spit.warnMs };
+            view.spitMetal(cell);
+          }
+        }
+        break;
+      case 'rush':
+        // Al rojo vivo (T-085, CH-10): una vez en la partida; aqui se enciende y se apaga para repetirlo.
+        if (view instanceof ChernobylView && enemy.smelter) {
+          const rushing = !enemy.smelter.rushing;
+          const hp = enemyMaxHp('chernobyl') * (rushing ? CHERNOBYL.rush.below * 0.8 : 1);
+          this.enemy = { ...enemy, hp, smelter: { ...enemy.smelter, rushing, enraged: rushing || enemy.smelter.enraged } };
+          if (rushing) {
+            view.rushing();
+            this.cameras.main.shake(280, 0.004);
+          }
+        }
+        break;
+      case 'forge':
+        if (view instanceof ChernobylView) {
+          view.forged();
+          this.cameras.main.shake(200, 0.003);
+        }
+        break;
       case 'overload':
         if (view instanceof MorrisView) {
           this.overload = !this.overload;
@@ -279,6 +365,11 @@ export class BossMovesScene extends Phaser.Scene {
         }
         if (view instanceof MichelangeloView) {
           const lines = [text().michelangelo.crush, text().michelangelo.wake, text().michelangelo.escape, text().michelangelo.cheer];
+          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
+        }
+        if (view instanceof ChernobylView) {
+          const { entrance, melt, forge, escape, cheer, preparing, spit, rush } = text().chernobyl;
+          const lines = [entrance, melt, forge, escape, cheer, preparing, spit, rush];
           view.taunt(lines[Math.floor(Math.random() * lines.length)]);
         }
         if (view instanceof MelissaView) {
@@ -312,12 +403,17 @@ export class BossMovesScene extends Phaser.Scene {
   update(_time: number, delta: number): void {
     this.ambience?.update(delta);
     this.stepVerses(delta);
+    this.stepSpit(delta);
+    this.slagField?.sync(this.slag, this.hotCell, true, this.spit?.cell ?? null);
+    this.puddle?.sync(this.spit ? { cell: this.spit.cell, left: this.spit.ms / CHERNOBYL.spit.warnMs } : null);
     const enemy = this.enemy;
     if (!enemy || !this.view) return;
     let next: Enemy = enemy;
     // La estatua dormida (T-056) no anda.
     const still = enemy.statue !== null && !enemy.statue.awake;
-    if (this.walking && !still && !enemy.jump && !isRetreating(enemy) && next.recital?.poemMs == null) this.stride += (ENEMIES[enemy.kind].speed * enemy.haste * delta) / 1000;
+    // Al rojo vivo (T-085), Chernobyl anda mas deprisa.
+    const pace = enemy.haste * (enemy.smelter?.rushing ? CHERNOBYL.rush.pace : 1);
+    if (this.walking && !still && !enemy.jump && !isRetreating(enemy) && next.recital?.poemMs == null) this.stride += (ENEMIES[enemy.kind].speed * pace * delta) / 1000;
     // Mordisco: se echa atras mientras carga (`attackMs`) y se lanza al acabar.
     if (this.biteMs !== null) {
       this.biteMs -= delta;
@@ -343,6 +439,38 @@ export class BossMovesScene extends Phaser.Scene {
     }
     this.enemy = next;
     this.view.sync(next, stride);
+  }
+
+  /**
+   * Donde escupe Chernobyl en la galeria (CH-11): en las columnas de los muros y la de delante, en su carril o en los de al lado,
+   * sin fundir; mejor donde haya un muro. En la partida, en su camino (`spitTarget`).
+   */
+  private spitCell(lane: number): Cell | null {
+    const cells = [STAGE.wallCol, STAGE.wallCol + 1]
+      .flatMap((col) => [lane, lane - 1, lane + 1].filter((l) => l >= 0 && l < 5).map((l) => ({ lane: l, col })))
+      .filter((cell) => !this.slag.some((c) => c.lane === cell.lane && c.col === cell.col));
+    return cells.find((cell) => cell.col === STAGE.wallCol && this.walls.has(cell.lane)) ?? cells[0] ?? null;
+  }
+
+  /** El metal que escupio Chernobyl (CH-11): brilla `warnMs` y funde la casilla, con el muro que hubiera, como en `stepSmelter`. */
+  private stepSpit(delta: number): void {
+    const spit = this.spit;
+    if (!spit) return;
+    const ms = spit.ms - delta;
+    if (ms > 0) {
+      this.spit = { ...spit, ms };
+      return;
+    }
+    this.spit = null;
+    const { cell } = spit;
+    const wall = cell.col === STAGE.wallCol ? this.walls.get(cell.lane) : undefined;
+    if (wall) {
+      wall.die();
+      this.walls.delete(cell.lane);
+    }
+    if (!this.slag.some((c) => c.lane === cell.lane && c.col === cell.col)) this.slag = [...this.slag, cell];
+    if (this.view instanceof ChernobylView) this.view.spitLanded(wall !== undefined);
+    this.cameras.main.shake(160, 0.003);
   }
 
   /** Verso y poema de Elk Cloner, como en `recite` de `combat.ts`. */
@@ -508,7 +636,9 @@ export class BossMovesScene extends Phaser.Scene {
     this.tweens.add({ targets: progress, v: 1, duration: 7000, onUpdate: () => omen.setProgress(progress.v) });
     for (let i = 0; i < 4; i++) this.time.delayedCall(1500 + i * 1100, () => omen.zap(i % 5));
     const shout =
-      this.kind === 'morris'
+      this.kind === 'chernobyl'
+        ? text().chernobyl.shouts.escort
+        : this.kind === 'morris'
         ? text().morris.shouts.escort
         : this.kind === 'brain'
           ? text().brain.shouts.escort
