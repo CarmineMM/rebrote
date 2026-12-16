@@ -47,6 +47,7 @@ Decisiones MT-01 a MT-05 cerradas el 23 nov 2026 con la recomendación. Desde el
 - **Ficha (MT-02):** el nombre no cambia ("Gusano") y una pastilla dice quién la reclutó: "Reclutado por Morris".
 - El color no dice nada importante: las reglas son las mismas y la ficha lo aclara, así que quien no distingue bien los colores no pierde nada.
 - El brote 4 recluta las once tropas de los brotes 1 a 3, también el Minstrel. Su tinte, a elegir en `/proposals/variantes.html`: el juego usa Sombra (cada tropa conserva su color, más hondo y oscuro) mientras Carmine no elija otro.
+- El brote 7 (T-078) recluta los tres Copycat y el Skipper (B7-01), sin el Minstrel ni los Lurker. Su tinte es Hierro (B7-02, elegido por Carmine el 16 dic 2026): acero gris azulado con planchas y remaches, de la misma chapa que el escudo del Brick (T-079).
 
 ### Nivel de los enemigos (T-009; curva de T-035)
 Decidido el 20 nov 2026 (P-04 y P-05); la curva y el nivel máximo, por Carmine el 22 nov 2026 (T-035).

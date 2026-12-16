@@ -427,7 +427,8 @@ describe('semillas: el regalo de consuelo de los demas jefes (T-068)', () => {
     return { ...match, lives: 0, round: { ...match.round, phase: 'attack', released }, seeds: { ...match.seeds, rounds: index, earned: 200 } };
   }
   const kept = Math.floor((200 * SEEDS.defeatPercent) / 100);
-  const withGift = OUTBREAKS.filter((outbreak) => outbreak.defeatGifts === undefined).map((outbreak) => outbreak.id);
+  // Un brote en preparacion (T-078: el 7, aun sin Chernobyl) no tiene pelea final: no puede dar el regalo.
+  const withGift = OUTBREAKS.filter((outbreak) => outbreak.boss !== null && outbreak.defeatGifts === undefined).map((outbreak) => outbreak.id);
 
   it('300 semillas, la primera vez', () => {
     expect(SEEDS.firstDefeatGift).toBe(300);

@@ -3,10 +3,11 @@
  *
  * Los brotes y sus rondas (T-018, regla 2): la preparacion de cada ronda (`ROUND_PREP`) y el guion de cada brote (`OUTBREAKS`),
  * que junta las rondas de cada uno (`creeperRounds.ts`, `elkClonerRounds.ts`, `brainRounds.ts`, `morrisRounds.ts`,
- * `michelangeloRounds.ts`, `melissaRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
+ * `michelangeloRounds.ts`, `melissaRounds.ts`, `chernobylRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
  */
 import type { OutbreakScript } from '../../core/outbreaks';
 import { BRAIN_ROUNDS } from './brainRounds';
+import { CHERNOBYL_ROUNDS } from './chernobylRounds';
 import { CREEPER_ROUNDS } from './creeperRounds';
 import { ELK_CLONER_ROUNDS } from './elkClonerRounds';
 import { MELISSA_ROUNDS } from './melissaRounds';
@@ -121,5 +122,17 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     // T-072 (15 dic 2026): tambien dificil, con la regla de Michelangelo: 500 semillas la primera derrota y 800 la segunda
     // (los 800, solo si aun no se le ha vencido).
     defeatGifts: [500, 800],
+  },
+  {
+    id: 'chernobyl',
+    // T-078: en preparacion hasta que T-080 traiga a Chernobyl, el Fundidor.
+    boss: null,
+    // B7-03 (Carmine, 16 dic 2026): como el brote 6, el saldo minimo.
+    startingBalance: STARTING_BALANCE_FLOOR.coins,
+    rounds: CHERNOBYL_ROUNDS,
+    // B7-06 (Carmine, 16 dic 2026): no desbloquea nada, pero su tropa nueva, el Brick (T-079), pide la ballesta de Ada.
+    presenter: 'ada',
+    // Sus tropas son los tres Copycat y el Skipper (B7-01), con el color de Chernobyl.
+    recruits: true,
   },
 ];

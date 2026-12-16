@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.25.2 | 16 dic 2026 | T-078 | El brote 7, Chernobyl, existe en preparación: cerrado al jugador y jugable en desarrollo con `?brote=7`, afuera, con 700 monedas, 8 rondas provisionales y los tres Copycat y el Skipper en Hierro, acero con planchas y remaches |
 | 0.25.1 | 16 dic 2026 | T-073, T-075, T-076, T-077 | Sonidos elegidos de oído: los engranajes cobrados tintinean sobre una chapa, la llegada y el hallazgo de supervivientes suenan con una puerta que se abre y una cancioncilla, la despedida con la puerta que se cierra, y el cesto y los recaderos con la bolsa de cuero que cae y un ta-da |
 | 0.25.0 | 16 dic 2026 | T-077 | Los dos últimos oficios del Refugio: el banco del taller (con 8 supervivientes) guarda engranajes en su caja por rondas superadas, y los recaderos (con 11) traen a veces monedas en la preparación de una ronda, que Patty o Ada dan asomando abajo a la izquierda; atajo `?refugio=N` para probarlos |
 | 0.24.1 | 16 dic 2026 | T-069 | La disparadora con escudo tarda un 10 % más entre disparos (1,54 s en vez de 1,4 s en nivel 1); su daño y su doble de vida no cambian |
