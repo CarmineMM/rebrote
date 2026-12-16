@@ -22,7 +22,7 @@ Comandos, atajos para probar y páginas que solo existen con `npm run dev`. Dón
 
 ## Atajos para probar (solo con `npm run dev`)
 
-- `?brote=N` en la dirección: "Nueva partida" empieza ese brote, también uno en preparación que la ruta aún no deja elegir (ADR-0015). Desde T-065 no hay ninguno: `?brote=6` empieza el de Melissa, y `?brote=5`, el de Michelangelo.
+- `?brote=N` en la dirección: "Nueva partida" empieza ese brote, también uno en preparación que la ruta aún no deja elegir (ADR-0015). Hoy lo está el brote 7 (Chernobyl, T-078): `?brote=7` lo empieza, y `?brote=6`, el de Melissa.
 - `?poderes=granada,muro:10`: las partidas nuevas traen esos inventos (`recolocar`, `granada`, `muro`), con el nivel tras los dos puntos (sin él, el 1). Con `?poderes=`, ninguno. Sin el parámetro, los fabricados que el jugador eligió antes del brote (T-021, T-022).
 - `?nivelbase=5`: las disparadoras de las partidas nuevas nacen en ese nivel base, en vez del fabricado (T-023).
 - `?taller=3,5`: las ballestas de las partidas nuevas llevan esos pasos de la cuerda y del virote (de 0 a 5), en vez de los mejorados en el Taller de Ada (T-073).

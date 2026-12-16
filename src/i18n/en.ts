@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: {},
+    comingBoss: { chernobyl: 'Chernobyl' },
   },
 
   title: {
@@ -369,6 +369,16 @@ export const en: Dictionary = {
         'Melissa is getting ready! Next round she drops her shield and hops toward the exit',
         "The last one! Armored ones down all five lanes and Melissa hopping: don't let her reach the exit",
       ],
+      chernobyl: [
+        'The Copycats are back, recruited by Chernobyl: each one leaves a copy behind when it falls',
+        "More Copycats, and closer together: don't let their copies slip through",
+        'The Spitter Copycat is back: a shield in front for its spit',
+        'The Skipper is back: a gate in every lane',
+        'The Armored Copycat is back: fire mines for the tough ones',
+        'Three lanes at once: spread your defenses',
+        'More and more troops, and stronger. Leave no lane undefended',
+        'The last one! Everything at once, down all five lanes',
+      ],
     },
   },
 
@@ -603,6 +613,10 @@ export const en: Dictionary = {
       melissa: {
         line: "Watch out, Melissa's coming! In 1999 she arrived in an email and, once opened, forwarded herself to fifty contacts.",
         card: 'Melissa (1999) was a macro virus: it lived inside a Word document. It arrived in an email that said, more or less, "here is the document you asked for, don\'t show it to anyone else". Once opened, it forwarded itself to the first fifty contacts in the address book. In a few days it flooded the mail servers of many companies, which had to shut them down.',
+      },
+      chernobyl: {
+        line: "Watch out, Chernobyl's coming! In 1998 it wiped the start of the hard drive, and left more than one computer unable to turn on again.",
+        card: 'Chernobyl (1998) was really called CIH, and it was written by a student in Taiwan. It hid in the gaps inside programs, so it didn\'t make them any bigger and was hard to spot. It waited for April 26, and that date earned it the nickname Chernobyl. On that day it wiped the start of the hard drive and tried to overwrite the motherboard\'s boot memory: many computers never turned on again.',
       },
     },
     lines: {

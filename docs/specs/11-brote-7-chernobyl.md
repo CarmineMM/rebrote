@@ -2,6 +2,8 @@
 
 Diseño del 15 dic 2026. Carmine pidió una tropa nueva que le dé uso a la ballesta (muy lenta, con escudo, con muchísima vida y poco daño) y un jefe lento, y aceptó la propuesta de ese día: el Brick y un jefe que funde el suelo. Lo construyen T-078 a T-080. Los números son un punto de partida y se ajustan con `npm run sim`.
 
+**Estado:** en preparación desde T-078 (0.25.2): se juega en desarrollo con `?brote=7`, con su guion provisional de 8 rondas, sin el Brick ni el jefe. La simulación aún no lo juega: entra con T-079.
+
 ## Idea
 
 Es el brote de **la columna**. Llega el Brick, un bicho lentísimo que camina detrás de una plancha de hierro, y las demás tropas se ponen a cubierto detrás de él. Las semillas le dan siempre al primero, que es el que lleva el escudo. La ballesta, que atraviesa, llega a los de detrás.
@@ -52,7 +54,7 @@ Cuánta vida tiene según su nivel (con la fuerza de todos): 1830 en el 4, 2325 
 
 El Brick es nuevo. Las demás vuelven de brotes anteriores con el color de Chernobyl (`recruits`): los tres Copycat y el Skipper. Sin los Lurker ni el Minstrel: la columna ya es bastante que aprender.
 
-Color propuesto: **Hierro**, gris oscuro azulado. El naranja y el rojo no, que son del quemado.
+Color: **Hierro** (B7-02, elegido por Carmine el 16 dic 2026 en `/proposals/variantes.html`): acero gris azulado con planchas y remaches, de la misma chapa que el escudo del Brick. Se propuso gris oscuro, pero así se confundía con la Sombra de Morris, y quedó de tono medio. El naranja y el rojo no, que son del quemado; el azul del frenado se sigue leyendo encima (probado en la galería). Las otras dos propuestas, Óxido y Ceniza, siguen en la galería. Con el Hierro, el Copycat y el escupidor quedan casi del mismo color, como con la Miel: se distinguen por la forma.
 
 ## El jefe: Chernobyl, el Fundidor (T-080)
 
@@ -79,9 +81,11 @@ Cómo queda:
 | Lo sembrado se recupera | Sí, se vuelve a sembrar | Sí | No: la casilla se pierde |
 | Qué lo contrarresta | Sembrar lejos de su camino | La ballesta y repartir | Los muros (lo paran un rato), la ballesta (pasa a su guardia) y arrancar a tiempo |
 
-## Rondas (niveles decididos por Carmine el 15 dic 2026, B7-04; lo demás, propuesta de B7-03)
+## Rondas (niveles decididos por Carmine el 15 dic 2026, B7-04; rondas y saldo, B7-03, el 16 dic 2026)
 
-8 rondas y 700 monedas al empezar, como el brote 6.
+8 rondas y 700 monedas al empezar, como el brote 6. Lo presenta Ada (B7-06): no desbloquea nada, pero el Brick pide su ballesta.
+
+Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelven llegan como dice la tabla, todas del nivel 5 al 9, con menos grupos que en el brote 6 para dejar sitio al Brick, que alargará las rondas. El Brick entra con T-079 y la ronda 8, con su escolta y el jefe, con T-080.
 
 | Ronda | Lo que llega | Niveles |
 |---|---|---|
@@ -98,7 +102,7 @@ Cómo queda:
 
 - **Ronda 1, comentario de Patty:** "Eso no es un gusano. Es una puerta con patas."
 - **Ronda 3, comentario de Ada:** "Las semillas rebotan en la plancha. Un virote, no."
-- **Ronda 7:** Boxer cuenta quién fue (`story.lore.chernobyl`): "¡Ojo, que viene Chernobyl! En 1998 borraba el disco entero, y a más de un ordenador lo dejó sin volver a encender."
+- **Ronda 7:** Boxer cuenta quién fue (`story.lore.chernobyl`, escrito en T-078): "¡Ojo, que viene Chernobyl! En 1998 borraba el principio del disco, y a más de un ordenador lo dejó sin volver a encender." No borraba el disco entero, sino su principio: con eso bastaba para perderlo todo. Su ficha cuenta lo de "El original", con el apodo "por esa fecha" y sin hablar del accidente.
 - **Al vencerlo:** sin viñetas de momento; llegan 2 supervivientes y, si sigue siendo el último brote, el aviso de beta.
 
 ## Riesgos de diseño

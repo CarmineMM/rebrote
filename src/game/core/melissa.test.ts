@@ -18,7 +18,8 @@ const MELISSA = 'melissa' as const;
 /** La familia del correo (B6-01): los tres Copycat, el Minstrel y el Skipper. */
 const MAIL_TROOPS = ['copycat', 'copycatArmored', 'copycatSpitter', 'minstrel', 'skipper'];
 const EVERY_OUTBREAK = OUTBREAKS.map((outbreak) => outbreak.id);
-const BEFORE = EVERY_OUTBREAK.filter((id) => id !== MELISSA);
+/** Los brotes 1 a 5 (desde T-078 hay otro despues del 6). */
+const BEFORE = EVERY_OUTBREAK.slice(0, EVERY_OUTBREAK.indexOf(MELISSA));
 
 describe('brote 6 con su jefa (T-063 y T-065)', () => {
   it('es el sexto de la lista, con Melissa de jefa', () => {

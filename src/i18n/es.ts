@@ -41,9 +41,10 @@ export const es = {
      * Jefe de un brote en preparacion (T-024): el brote ya tiene rondas, pero su jefe aun no es un enemigo del juego (no
      * esta en `info.enemy.names`). Cuando lo sea, sale de alli y se quita de aqui. Elk Cloner, el del brote 2, llego con
      * T-026; Brain, el del brote 3, con T-039; Morris, el del brote 4, con T-042; Michelangelo, el del brote 5, con T-056
-     * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063).
+     * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063). Chernobyl, el del brote 7,
+     * esta aqui desde T-078 hasta que llegue con T-080.
      */
-    comingBoss: {} as Partial<Record<string, string>>,
+    comingBoss: { chernobyl: 'Chernobyl' } as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -472,6 +473,17 @@ export const es = {
         '¡Melissa se prepara! En la próxima suelta el escudo y salta hacia la salida',
         '¡La última! Acorazados por los cinco carriles y Melissa a saltos: que no llegue a la salida',
       ],
+      // T-078: el guion PROVISIONAL del brote 7, con las tropas que recluta Chernobyl, hasta T-079 (el Brick) y T-080 (el jefe).
+      chernobyl: [
+        'Vuelven los Copycat, reclutados por Chernobyl: cada uno deja su copia al caer',
+        'Más Copycat, y más seguidos: que sus copias no se te cuelen',
+        'Vuelve el Copycat escupidor: un escudo delante para sus escupitajos',
+        'Vuelve el Skipper: una puerta en cada carril',
+        'Vuelve el Copycat acorazado: minas de fuego para los que aguantan',
+        'Por tres carriles a la vez: reparte tus defensas',
+        'Cada vez más tropas, y más fuertes. No dejes ningún carril sin defensa',
+        '¡La última! Todo a la vez por los cinco carriles',
+      ],
     },
   },
 
@@ -788,6 +800,11 @@ export const es = {
       melissa: {
         line: '¡Ojo, que viene Melissa! En 1999 llegaba en un correo y, al abrirlo, se reenviaba sola a cincuenta contactos.',
         card: 'Melissa (1999) fue un virus de macro: vivía dentro de un documento de Word. Llegaba en un correo que decía, más o menos, «aquí tienes el documento que me pediste, no se lo enseñes a nadie». Al abrirlo, se reenviaba sola a los primeros cincuenta contactos de la libreta de direcciones. En pocos días saturó los servidores de correo de muchas empresas, que tuvieron que apagarlos.',
+      },
+      // T-078: el brote 7. Sale cuando Chernobyl se prepare (T-080). Su apodo se cuenta sin hablar del accidente (CH-01).
+      chernobyl: {
+        line: '¡Ojo, que viene Chernobyl! En 1998 borraba el principio del disco, y a más de un ordenador lo dejó sin volver a encender.',
+        card: 'Chernobyl (1998) se llamaba en realidad CIH, y lo escribió un estudiante en Taiwán. Se escondía en los huecos que los programas tienen por dentro, así que no los hacía más grandes y costaba verlo. Esperaba al 26 de abril, y por esa fecha lo apodaron Chernobyl. Ese día borraba el principio del disco duro e intentaba reescribir la memoria de arranque de la placa: muchos ordenadores no volvieron a encender.',
       },
     },
     lines: {

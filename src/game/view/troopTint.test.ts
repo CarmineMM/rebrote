@@ -7,6 +7,7 @@ import {
   hexToRgb,
   keepNeon,
   beeStripe,
+  ironPlate,
   marbleVein,
   prepareTint,
   rgbToHsl,
@@ -52,6 +53,7 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
     expect(tintsFor('morris').map((t) => t.id)).toEqual(['shadow', 'slate', 'photocopy']);
     expect(tintsFor('michelangelo').map((t) => t.id)).toEqual(['marble', 'stone', 'roseMarble']);
     expect(tintsFor('melissa').map((t) => t.id)).toEqual(['honey', 'envelope', 'ink']);
+    expect(tintsFor('chernobyl').map((t) => t.id)).toEqual(['iron', 'rust', 'ash']);
   });
 
   it('el tinte de cada brote es una de sus propuestas', () => {
@@ -78,6 +80,27 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
         const body = hexToRgb(hex);
         expect(distance(tintRgb(body, honey), tintRgb(body, tint)), `${other} ${kind}`).toBeGreaterThan(70);
       }
+    }
+  });
+
+  it('las tropas de Chernobyl (B7-02) no se confunden con las de Morris, las de Michelangelo ni las de Melissa', () => {
+    const chernobyl = prepareTint(variantTint('chernobyl') as TroopTint);
+    expect(variantTint('chernobyl')?.id).toBe('iron');
+    for (const other of ['morris', 'michelangelo', 'melissa'] as const) {
+      const tint = prepareTint(variantTint(other) as TroopTint);
+      for (const [kind, hex] of Object.entries(BODIES)) {
+        const body = hexToRgb(hex);
+        expect(distance(tintRgb(body, chernobyl), tintRgb(body, tint)), `${other} ${kind}`).toBeGreaterThan(70);
+      }
+    }
+  });
+
+  it('el tinte de Chernobyl no es naranja ni rojo vivo, que son del quemado (B7-02)', () => {
+    const chernobyl = prepareTint(variantTint('chernobyl') as TroopTint);
+    for (const [kind, hex] of Object.entries(BODIES)) {
+      const [h, s] = rgbToHsl(tintRgb(hexToRgb(hex), chernobyl));
+      const warm = h < 45 || h > 340;
+      expect(warm && s > 0.5, kind).toBe(false);
     }
   });
 
@@ -173,6 +196,44 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
       const body = hexToRgb('#ffd84a');
       expect(lightness(tintRgbAt(body, honey, 0, y))).toBeLessThan(lightness(tintRgb(body, honey)) - 0.2);
       for (const hex of ['#ffffff', '#000000', '#808080', '#39ff88']) expect(tintRgbAt(hexToRgb(hex), honey, 0, y)).toEqual(hexToRgb(hex));
+    });
+  });
+
+  describe('planchas de hierro (T-078)', () => {
+    const iron = prepareTint(tintsFor('chernobyl')[0]);
+    const points = Array.from({ length: 6400 }, (_, i) => [(i % 80) / 2, Math.floor(i / 80) / 2] as const);
+
+    it('el Hierro lleva planchas; el Oxido y la Ceniza, nada', () => {
+      expect(iron.veins?.pattern).toBe('plates');
+      expect(tintsFor('chernobyl')[1].veins).toBeUndefined();
+      expect(tintsFor('chernobyl')[2].veins).toBeUndefined();
+    });
+
+    it('son juntas finas con remaches: poca parte de la textura, y en el mismo punto, siempre lo mismo', () => {
+      const seamed = points.filter(([x, y]) => ironPlate(x, y) > 0.5).length / points.length;
+      expect(seamed).toBeGreaterThan(0.05);
+      expect(seamed).toBeLessThan(0.25);
+      for (const [x, y] of points) {
+        expect(ironPlate(x, y)).toBeGreaterThanOrEqual(0);
+        expect(ironPlate(x, y)).toBeLessThanOrEqual(1);
+      }
+      for (const [x, y] of points.slice(0, 50)) expect(ironPlate(x, y)).toBe(ironPlate(x, y));
+    });
+
+    it('las filas van al tresbolillo: la junta vertical de una fila cae en medio de la plancha de la siguiente', () => {
+      // Fila 0, junta vertical en x = 0; en la fila 1, ahí está el centro de una plancha.
+      expect(ironPlate(0, 8.5)).toBe(1);
+      expect(ironPlate(0, 17 + 8.5)).toBe(0);
+      expect(ironPlate(12.5, 17 + 8.5)).toBe(1);
+      // Lo mismo por debajo de 0: las texturas tienen su origen arriba, pero la regla no se rompe.
+      expect(ironPlate(12.5, -8.5)).toBe(1);
+    });
+
+    it('oscurecen lo que tiene color y no tocan los ojos, el acero ni las luces de virus', () => {
+      const body = hexToRgb('#5fdcc4');
+      expect(lightness(tintRgbAt(body, iron, 0, 8.5))).toBeLessThan(lightness(tintRgb(body, iron)) - 0.15);
+      expect(tintRgbAt(body, iron, 12.5, 8.5)).toEqual(tintRgb(body, iron));
+      for (const hex of ['#ffffff', '#000000', '#808080', '#39ff88']) expect(tintRgbAt(hexToRgb(hex), iron, 0, 8.5)).toEqual(hexToRgb(hex));
     });
   });
 

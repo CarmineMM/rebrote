@@ -12,12 +12,14 @@
  * (`keepNeon`) no se tocan: son la marca de la corrupcion. Un tinte puede llevar vetas (`veins`, T-053: el marmol de
  * Michelangelo): lineas finas que dependen de donde cae el pixel en la textura (`marbleVein`), solo sobre lo que tiene color.
  * O rayas (`veins.pattern: 'stripes'`, T-063: la miel de Melissa): bandas anchas y horizontales, como las de una abeja
- * (`beeStripe`).
+ * (`beeStripe`). O planchas (`veins.pattern: 'plates'`, T-078: el hierro de Chernobyl): juntas de chapa al tresbolillo, con
+ * un remache a cada lado de cada junta (`ironPlate`).
  *
  * Contiene el tinte de cada brote que recluta (`VARIANT_TINTS`), las propuestas de cada brote (`TROOP_TINTS`,
  * `tintsFor`: Sombra, Pizarra y Fotocopia para Morris; Marmol blanco, Piedra gris y Marmol rosado para Michelangelo,
- * T-053; Miel, Papel de sobre y Tinta para Melissa, T-063), como se tine un pixel (`tintRgb`), las vetas de marmol y las
- * rayas (`veins`, `marbleVein`, `beeStripe`, `tintRgbAt`, en unidades de arte para que no cambien con el nivel grafico) y la clave de la textura tenida (`variantKey`). La textura la pinta
+ * T-053; Miel, Papel de sobre y Tinta para Melissa, T-063; Hierro, Oxido y Ceniza para Chernobyl, T-078), como se tine un
+ * pixel (`tintRgb`), las vetas de marmol, las rayas y las planchas (`veins`, `marbleVein`, `beeStripe`, `ironPlate`,
+ * `tintRgbAt`, en unidades de arte para que no cambien con el nivel grafico) y la clave de la textura tenida (`variantKey`). La textura la pinta
  * `variantTexture` de `textures.ts` la primera vez que se pide, a partir de la de siempre.
  */
 import type { OutbreakId } from '../core/outbreaks';
@@ -41,12 +43,15 @@ export interface TroopTint {
   readonly strength: number;
   /** Luz que se le quita (negativo) o se le da (positivo) a lo que tiene color, de -1 a 1: oscurece o aclara la tropa entera. */
   readonly light: number;
-  /** Vetas de mármol (T-053) o rayas (T-063), si las lleva: su color y cuánto se ven (0 a 1) en un píxel con todo el color. */
+  /** Vetas de mármol (T-053), rayas (T-063) o planchas (T-078), si las lleva: su color y cuánto se ven (0 a 1) en un píxel con todo el color. */
   readonly veins?: TintVeins;
 }
 
-/** Dibujo que se pinta encima del tinte: vetas de mármol (`marbleVein`, el de siempre) o rayas de abeja (`beeStripe`). */
-export type TintPattern = 'marble' | 'stripes';
+/**
+ * Dibujo que se pinta encima del tinte: vetas de mármol (`marbleVein`, el de siempre), rayas de abeja (`beeStripe`) o planchas
+ * de hierro con remaches (`ironPlate`).
+ */
+export type TintPattern = 'marble' | 'stripes' | 'plates';
 
 export interface TintVeins {
   readonly color: string;
@@ -69,6 +74,11 @@ export interface TintVeins {
  * Las de Melissa (T-063, B6-02): la abeja cartera. Vuelven la familia del correo (los Copycat, el Minstrel y el Skipper), y el
  * Copycat escupidor ya es amarillo: un ámbar sin más lo dejaría igual. Por eso la miel oscurece y lleva rayas, que es lo que
  * se lee como abeja. Ninguna puede parecerse al mármol de Michelangelo ni a la Sombra de Morris.
+ *
+ * Las de Chernobyl (T-078, B7-02): el Fundidor, con metal, escoria y fragua. Vuelven los tres Copycat y el Skipper (B7-01).
+ * Ninguna en naranja o rojo vivo, que son del quemado, ni en azul de hielo, que es del frenado. Un gris oscuro sin más se
+ * confunde con la Sombra de Morris (se midió: el Copycat quedaba a 39 de ella, y el test pide 70), así que el Hierro es acero
+ * de tono medio y lleva planchas con remaches, que es lo que se lee como hierro.
  */
 export const TROOP_TINTS = [
   {
@@ -166,6 +176,37 @@ export const TROOP_TINTS = [
     strength: 0.8,
     light: -0.12,
   },
+  {
+    id: 'iron',
+    recruiter: 'chernobyl',
+    letter: 'A',
+    name: 'Hierro',
+    idea: 'Acero de fragua, gris azulado, con planchas y remaches: tropas forjadas por el Fundidor, de la misma chapa que el escudo del Brick. Las planchas son lo que se lee de lejos. Más claro que un hierro de verdad, porque un gris oscuro se confundía con la Sombra de Morris; ojo con el frenado, que también es azul.',
+    ramp: ['#151c28', '#62789a', '#e6edf6'],
+    strength: 0.95,
+    light: 0,
+    veins: { color: '#1c2430', strength: 0.62, pattern: 'plates' },
+  },
+  {
+    id: 'rust',
+    recruiter: 'chernobyl',
+    letter: 'B',
+    name: 'Óxido',
+    idea: 'Hierro viejo y oxidado, marrón rojizo y mate: chatarra que el Fundidor no ha vuelto a fundir. Es la más cálida y se distingue bien del suelo gris de la placa, pero se acerca al naranja del quemado y, en el Copycat escupidor, a la Sombra de Morris.',
+    ramp: ['#220e07', '#7e3b22', '#dca084'],
+    strength: 0.88,
+    light: -0.1,
+  },
+  {
+    id: 'ash',
+    recruiter: 'chernobyl',
+    letter: 'C',
+    name: 'Ceniza',
+    idea: 'El gris de la ceniza y la escoria que deja la fragua, cálido y apagado. Cambia mucho a todas, pero es la más sosa y, de lejos, se confunde con el Mármol blanco de Michelangelo.',
+    ramp: ['#282523', '#8c8782', '#dfdbd5'],
+    strength: 0.88,
+    light: -0.02,
+  },
 ] as const satisfies readonly TroopTint[];
 
 export type TroopTintId = (typeof TROOP_TINTS)[number]['id'];
@@ -178,6 +219,8 @@ export const VARIANT_TINTS: Partial<Record<OutbreakId, TroopTintId>> = {
   michelangelo: 'marble',
   // B6-02: elegido por Carmine el 13 dic 2026 (A, Miel), comprobado en `/proposals/variantes.html`.
   melissa: 'honey',
+  // B7-02: elegido por Carmine el 16 dic 2026 (A, Hierro), comprobado en `/proposals/variantes.html`.
+  chernobyl: 'iron',
 };
 
 /** Las propuestas de tinte para el brote `recruiter`, en orden (A, B, C). */
@@ -304,11 +347,47 @@ export function beeStripe(_x: number, y: number): number {
   return clamp01(0.5 + inside / STRIPE.edge);
 }
 
-/** Un píxel teñido con su dibujo (T-053, T-063): el tinte (`tintRgb`) y, encima, la veta o la raya del punto, solo sobre lo que tenía color. */
+/**
+ * Medidas de las planchas, en unidades de arte: alto y ancho de cada una, grosor de la junta, lo suave de su borde, radio del
+ * remache y a cuánto de la junta va.
+ */
+const PLATE = { height: 17, width: 25, seam: 1, edge: 0.7, rivet: 1.25, inset: 3.6 } as const;
+
+/**
+ * Cuánta junta o remache hay en el punto (x, y) de una textura, en unidades de arte, de 0 a 1 (T-078): planchas de chapa
+ * puestas al tresbolillo, como los ladrillos, con una junta fina entre ellas y un remache a cada lado de cada junta vertical,
+ * a media altura. Siempre lo mismo en el mismo punto: las planchas no bailan al andar.
+ */
+export function ironPlate(x: number, y: number): number {
+  const row = Math.floor(y / PLATE.height);
+  const ty = y - row * PLATE.height;
+  // Una fila de cada dos va media plancha corrida.
+  const shift = (((row % 2) + 2) % 2) * (PLATE.width / 2);
+  const px = x + shift;
+  const tx = px - Math.floor(px / PLATE.width) * PLATE.width;
+  const toSeam = Math.min(ty, PLATE.height - ty, tx, PLATE.width - tx);
+  const seam = clamp01(1 - (toSeam - PLATE.seam / 2) / PLATE.edge);
+  const midY = ty - PLATE.height / 2;
+  const toRivet = Math.min(Math.hypot(tx - PLATE.inset, midY), Math.hypot(tx - (PLATE.width - PLATE.inset), midY));
+  const rivet = clamp01(1 - (toRivet - PLATE.rivet) / PLATE.edge);
+  return Math.max(seam, rivet);
+}
+
+/** Cuánto dibujo hay en (x, y) según el patrón del tinte. */
+function patternAt(pattern: TintPattern, x: number, y: number): number {
+  if (pattern === 'stripes') return beeStripe(x, y);
+  if (pattern === 'plates') return ironPlate(x, y);
+  return marbleVein(x, y);
+}
+
+/**
+ * Un píxel teñido con su dibujo (T-053, T-063, T-078): el tinte (`tintRgb`) y, encima, la veta, la raya o la junta del punto,
+ * solo sobre lo que tenía color.
+ */
 export function tintRgbAt(rgb: Rgb, tint: PreparedTint, x: number, y: number): Rgb {
   const tinted = tintRgb(rgb, tint);
   if (!tint.veins) return tinted;
-  const amount = tint.veins.pattern === 'stripes' ? beeStripe(x, y) : marbleVein(x, y);
+  const amount = patternAt(tint.veins.pattern, x, y);
   const k = tint.veins.strength * colourAmount(rgb) * amount;
   if (k <= 0) return tinted;
   const [vr, vg, vb] = tint.veins.color;
