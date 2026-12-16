@@ -4,7 +4,7 @@
  * que lo reexporta; `stepCombat` lo aplica igual que antes.
  */
 import { FIRE, ICE } from '../config/balance';
-import { damageMultiplier, type MineElement, type Shooter } from './plants';
+import { levelBonus, type MineElement, type Shooter } from './plants';
 
 /** Quemadura (T-004): dano por segundo mientras le quede tiempo. */
 export interface Burn {
@@ -25,18 +25,16 @@ export interface Slow {
 export type BulletEffect = { readonly element: 'fire'; readonly burn: Burn } | { readonly element: 'ice'; readonly slow: Slow };
 
 /**
- * Lo que deja cada bala al impactar segun el elemento de la planta, entero: al enemigo le llega por partes
- * (`refreshBurn`, `refreshSlow`, T-084). Cada semilla lleva la quemadura del disparo entero (`damageMultiplier`): asi
- * una de 3 canones, que costo 3 fuegos, quema en proporcion, y con sus tres semillas la alcanza de una vez.
- * La de hielo frena segun los canones (`ICE.bulletSlowByCannons`), siempre menos que la mina.
+ * Lo que deja cada bala al impactar segun el elemento de la planta, entero: al enemigo le llega por partes, una por
+ * impacto (`refreshBurn`, `refreshSlow`, T-084). Cuenta cada impacto, no los canones (Carmine, 16 dic 2026): la quemadura
+ * crece con el nivel de la planta y no con sus canones, y la de hielo frena siempre hasta `ICE.bulletSlow`. Una de 3
+ * canones llega antes, con sus tres semillas, pero no mas lejos.
  */
 export function bulletEffect(shooter: Shooter): BulletEffect | null {
   if (shooter.element === 'fire') {
-    return { element: 'fire', burn: { dps: FIRE.burnDps * damageMultiplier(shooter), ms: FIRE.burnMs } };
+    return { element: 'fire', burn: { dps: FIRE.burnDps * (1 + levelBonus(shooter.level).damage), ms: FIRE.burnMs } };
   }
-  if (shooter.element === 'ice') {
-    return { element: 'ice', slow: { amount: ICE.bulletSlowByCannons[shooter.cannons], ms: ICE.bulletSlowMs } };
-  }
+  if (shooter.element === 'ice') return { element: 'ice', slow: { amount: ICE.bulletSlow, ms: ICE.bulletSlowMs } };
   return null;
 }
 

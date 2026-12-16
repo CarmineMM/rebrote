@@ -58,8 +58,8 @@ Decisiones O-01 a O-11 cerradas el 22 nov 2026 (O-04 a O-06 cambiadas por Carmin
   - Los radios se miden en casillas, del centro de la mina al centro del enemigo.
 - **Disparadora de fuego (infundida):** cada semilla hace su daño de impacto y deja una quemadura que quita vida durante un tiempo.
   - **Pega más y aguanta menos (T-069, Carmine, 14 dic 2026):** un 10 % más de daño de impacto y un 10 % menos de vida que una disparadora normal con sus mismos cañones y nivel (`FIRE.damageMultiplier` y `FIRE.hpMultiplier`). La quemadura no lleva ese 10 %. Al infundirla, la vida que le faltaba se conserva en proporción, como con el escudo.
-  - **Se acumula por semilla (T-084, Carmine, 16 dic 2026):** cada impacto suma un tercio de su quemadura, hasta la entera (`FIRE.burnStacks`). Una de 1 cañón la alcanza en 3 disparos; una de 3, con las tres semillas de un disparo. Una quemadura más fuerte que la que trae no baja. Cada impacto reinicia la duración.
-  - Cada semilla lleva la quemadura con la fuerza del disparo entero (`damageMultiplier`): una de 3 cañones, que costó 3 fuegos, quema hasta 3,5 veces más que una de 1.
+  - **Se acumula por impacto (T-084, Carmine, 16 dic 2026):** cada semilla que le da suma un tercio de la quemadura entera (`FIRE.burnStacks`), venga de una planta o de varias. Cuentan los impactos, no los cañones: una de 1 cañón llega a la entera en 3 disparos, dos plantas en 2 y una de 3 cañones en uno, pero ninguna pasa de ahí. Una quemadura más fuerte que la que trae no baja. Cada impacto reinicia la duración.
+  - La quemadura entera crece con el nivel de la planta (`levelBonus`), no con sus cañones: la de nivel 1 quema `FIRE.burnDps` por segundo.
   - Un enemigo que muere quemado da su moneda como cualquier otro.
 - Los valores están como PROVISIONAL en `MINE` y `FIRE` de `balance.ts`.
 
@@ -68,8 +68,7 @@ Decisiones O-01 a O-11 cerradas el 22 nov 2026 (O-04 a O-06 cambiadas por Carmin
   - **Cuánto (D-06, cerrada el 19 nov 2026 con la recomendación):** un 70 % más lentos durante 4 s.
 - **Disparadora de hielo (infundida):** cada semilla hace su daño de impacto y frena al enemigo que toca, menos que la mina.
   - **Pega menos y aguanta más (T-069, Carmine, 14 dic 2026):** un 10 % menos de daño de impacto y un 10 % más de vida que una disparadora normal con sus mismos cañones y nivel (`ICE.damageMultiplier` y `ICE.hpMultiplier`). Lo que frena no cambia. Al infundirla, la vida que le faltaba se conserva en proporción.
-  - Frena más cuantos más cañones tiene la planta (hasta el 30, 40 y 50 %), porque infundir N cañones cuesta N hielos. El nivel no cambia lo que frena.
-  - **Se acumula por semilla (T-084, Carmine, 16 dic 2026):** cada semilla suma un tercio de lo suyo, hasta lo entero (`ICE.bulletSlowStacks`). Con 1 cañón, un 10 % por semilla hasta el 30 %, en 3 disparos; con 3, el 50 % con las tres semillas de un disparo. Así poner más cañones de hielo frena antes.
+  - **Se acumula por impacto (T-084, Carmine, 16 dic 2026):** cada semilla que le da frena un 10 % más, hasta el 30 % (`ICE.bulletSlow`, `ICE.bulletSlowStacks`), venga de una planta o de varias. Cuentan los impactos, no los cañones: dos de 1 cañón, o una de 2, lo frenan un 20 % con un disparo; una de 3, el 30 %. Así poner más hielo frena antes, nunca más. El nivel tampoco cambia lo que frena.
   - Dura más que la recarga de la planta, así que un enemigo al que le dispara sin parar va frenado todo el rato.
 - **Un enemigo frenado** avanza y muerde más despacio, en la misma proporción.
 - **Nunca baja:** si lo que ya frena es más fuerte que lo que trae lo que llega, sigue como estaba: una semilla no acorta ni alarga lo que frena una mina. Si no, sube (la mina, de golpe; la semilla, su tercio) y la duración empieza entera.

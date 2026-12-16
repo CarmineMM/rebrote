@@ -95,15 +95,15 @@ export const FIRE = {
   /** Dano de la explosion de la mina a cada enemigo alcanzado. PROVISIONAL. */
   blastDamage: 200,
   /**
-   * Dano por segundo de la quemadura de una disparadora de fuego de un canon y nivel 1. Crece con el disparo
-   * entero (`damageMultiplier`): infundir N canones cuesta N fuegos y quema en proporcion. PROVISIONAL.
+   * Dano por segundo de la quemadura entera de una disparadora de fuego de nivel 1, con los canones que tenga: crece con su
+   * nivel, no con sus canones (T-084, Carmine, 16 dic 2026: cuenta cada impacto, venga de la planta que venga). PROVISIONAL.
    */
   burnDps: 8,
   /** Lo que dura la quemadura desde el ultimo impacto. PROVISIONAL. */
   burnMs: 3000,
   /**
-   * Impactos que hacen falta para llegar a la quemadura entera (T-084, Carmine, 16 dic 2026): cada semilla suma esa parte
-   * de la suya, hasta la entera. Una de 1 canon la alcanza en 3 disparos; una de 3, en uno.
+   * Impactos que hacen falta para llegar a la quemadura entera (T-084, Carmine, 16 dic 2026): cada semilla suma esa parte,
+   * venga de una planta o de varias. Una de 1 canon la alcanza en 3 disparos; una de 3, en uno.
    */
   burnStacks: 3,
   /** Disparadora de fuego (T-069, Carmine, 14 dic 2026): un 10 % mas de dano de impacto que una normal. La quemadura no cambia. */
@@ -114,7 +114,7 @@ export const FIRE = {
 
 /**
  * Hielo (T-005). Solo, la mina no dana: frena con fuerza en area. Infundido, cada semilla frena al enemigo que toca,
- * menos que la mina, y mas con cada semilla hasta lo de sus canones (T-084). `slow` es la parte de la velocidad que se
+ * menos que la mina, y mas con cada semilla, hasta `bulletSlow` (T-084). `slow` es la parte de la velocidad que se
  * pierde (0,7 = va al 30 %). Lo que frena nunca baja por un impacto mas debil, y si sube, la duracion vuelve a empezar.
  * Un enemigo ralentizado avanza y muerde mas despacio, en la misma proporcion.
  */
@@ -125,15 +125,16 @@ export const ICE = {
   blastSlow: 0.7,
   blastSlowMs: 4000,
   /**
-   * Lo que frena cada semilla segun los canones de la planta: infundir N canones cuesta N hielos y frena algo mas,
-   * siempre menos que la mina. PROVISIONAL.
+   * Lo mas que frenan las semillas (T-084, Carmine, 16 dic 2026): el 30 %, con los canones que sea; siempre menos que la
+   * mina. Los canones solo hacen que llegue antes, con mas semillas por disparo.
    */
-  bulletSlowByCannons: { 1: 0.3, 2: 0.4, 3: 0.5 },
+  bulletSlow: 0.3,
   /** Lo que dura la ralentizacion de una semilla desde el impacto: mas que la recarga de la planta. PROVISIONAL. */
   bulletSlowMs: 2500,
   /**
-   * Semillas que hacen falta para frenar lo entero (T-084, Carmine, 16 dic 2026): cada una suma esa parte. Con 1 canon,
-   * un 10 % por semilla hasta el 30 %; con 3, el 50 % de una vez. La mina frena de golpe.
+   * Semillas que hacen falta para frenar lo entero (T-084, Carmine, 16 dic 2026): cada una suma esa parte, un 10 %,
+   * venga de la planta que venga. Dos de 1 canon, o una de 2, frenan un 20 % con un disparo; una de 3, el 30 %. La mina
+   * frena de golpe.
    */
   bulletSlowStacks: 3,
   /** Si el enemigo ralentizado tambien muerde y escupe mas despacio (en la misma proporcion que avanza). */

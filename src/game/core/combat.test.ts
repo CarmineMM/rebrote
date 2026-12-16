@@ -520,9 +520,10 @@ describe('quemadura (T-004)', () => {
     expect(stepCombat(state, 16).state.bullets[0].effect).toEqual(bulletEffect(fireShooter()));
   });
 
-  it('cada semilla de una fusionada de fuego quema con la fuerza del disparo entero', () => {
+  it('cada semilla de una fusionada de fuego quema como una de 1 canon de su nivel: cuentan los impactos (T-084)', () => {
     const plant = fireShooter({ cannons: 3, level: 2 });
-    expect(bulletEffect(plant)).toEqual({ element: 'fire', burn: { dps: expect.closeTo(FIRE.burnDps * damageMultiplier(plant)), ms: FIRE.burnMs } });
+    expect(bulletEffect(plant)).toEqual(bulletEffect(fireShooter({ level: 2 })));
+    expect(bulletEffect(plant)).toEqual({ element: 'fire', burn: { dps: expect.closeTo(FIRE.burnDps * damageMultiplier(fireShooter({ level: 2 }))), ms: FIRE.burnMs } });
     let state = withPlant(createMatch(), { lane: 0, col: 0 }, plant);
     state = spawnEnemy(state, 'worm', 0, 6, TOUGH);
     const { bullets } = stepCombat(state, 16).state;
@@ -646,7 +647,7 @@ describe('mina de hielo (T-005)', () => {
 
 describe('balas de hielo (T-005)', () => {
   const iceShooter = (over: Partial<Shooter> = {}) => shooter({ element: 'ice', ...over });
-  const step = ICE.bulletSlowByCannons[1] / ICE.bulletSlowStacks; // Lo que frena una semilla de una de 1 canon (T-084).
+  const step = ICE.bulletSlow / ICE.bulletSlowStacks; // Lo que frena cada semilla (T-084).
   const iceBullet = (id: number, x: number, plant: Shooter = iceShooter()): Bullet => ({
     id,
     lane: 0,
@@ -655,14 +656,12 @@ describe('balas de hielo (T-005)', () => {
     effect: bulletEffect(plant),
   });
 
-  it('las balas de una disparadora de hielo frenan, mas cuantos mas canones', () => {
+  it('las balas de una disparadora de hielo frenan lo mismo con los canones que sea (T-084: cuentan los impactos)', () => {
     for (const cannons of [1, 2, 3] as const) {
       const plant = iceShooter({ cannons, level: 5 });
-      expect(bulletEffect(plant)).toEqual({ element: 'ice', slow: { amount: ICE.bulletSlowByCannons[cannons], ms: ICE.bulletSlowMs } });
+      expect(bulletEffect(plant)).toEqual({ element: 'ice', slow: { amount: ICE.bulletSlow, ms: ICE.bulletSlowMs } });
       expect(bulletDamage(plant)).toBeCloseTo(bulletDamage(shooter({ cannons, level: 5 })) * ICE.damageMultiplier);
     }
-    expect(ICE.bulletSlowByCannons[2]).toBeGreaterThan(ICE.bulletSlowByCannons[1]);
-    expect(ICE.bulletSlowByCannons[3]).toBeGreaterThan(ICE.bulletSlowByCannons[2]);
     let state = withPlant(createMatch(), { lane: 0, col: 0 }, iceShooter({ cannons: 3 }));
     state = spawnEnemy(state, 'worm', 0, 6, TOUGH);
     const { bullets } = stepCombat(state, 16).state;
@@ -671,7 +670,7 @@ describe('balas de hielo (T-005)', () => {
   });
 
   it('la mina frena mas y durante mas tiempo que cualquier bala', () => {
-    for (const cannons of [1, 2, 3] as const) expect(ICE.blastSlow).toBeGreaterThan(ICE.bulletSlowByCannons[cannons]);
+    expect(ICE.blastSlow).toBeGreaterThan(ICE.bulletSlow);
     expect(ICE.blastSlowMs).toBeGreaterThan(ICE.bulletSlowMs);
   });
 

@@ -1,6 +1,6 @@
 # [Plantas] El fuego y el hielo de las disparadoras se acumulan por semilla
 
-- **Estado:** Completada (16 dic 2026, 0.28.1)
+- **Estado:** Completada (16 dic 2026, 0.28.3; primera versión en 0.28.1)
 - **Prioridad:** Media
 - **Tamaño estimado:** S (orientativo)
 - **Depende de:** ninguna
@@ -32,13 +32,13 @@ Hoy (comprobado el 16 dic 2026, en 0.28.0):
 | # | Pregunta | Respuesta | Decide |
 |---|---|---|---|
 | AC-01 | ¿Cuánto suma cada semilla? | Un tercio de lo de hoy, hasta lo de hoy: con 1 cañón, un 10 % por semilla hasta el 30 %; la quemadura, un tercio por semilla | **Carmine (16 dic 2026)** |
-| AC-02 | ¿Y las fusionadas de 2 y 3 cañones? | Lo mismo con lo suyo: un tercio de su 40 o 50 % por semilla, y un tercio de su quemadura. Como cada disparo suelta una semilla por cañón, la de 3 llega a lo suyo con un solo disparo | Recomendación aplicada (Carmine pidió "lo mismo"; se puede cambiar) |
-| AC-03 | ¿Se suma lo de plantas distintas? | Sí, en el mismo enemigo: cada impacto sube un tercio de lo suyo, sin pasar de lo suyo. Nunca baja: si ya tenía más (de una más fuerte o de la mina), se queda | Recomendación aplicada |
+| AC-02 | ¿Y las fusionadas de 2 y 3 cañones? | **Corregida por Carmine (16 dic 2026), en 0.28.3:** cuentan los impactos que recibe el enemigo, no los cañones. El hielo frena como mucho un 30 % con los cañones que sea, y la quemadura entera es la de una de 1 cañón de su nivel. Dos plantas de 1 cañón, o una de 2, frenan un 20 % con un disparo; una de 3, el 30 %. En 0.28.1 cada fusionada llegaba a lo suyo de antes (40 y 50 %, y su quemadura) | **Carmine (16 dic 2026)** |
+| AC-03 | ¿Se suma lo de plantas distintas? | Sí: cada impacto suma su tercio, venga de la planta que venga. Nunca baja: si ya tenía más (de una de más nivel o de la mina), se queda | **Carmine (16 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
-- [x] Una de hielo de 1 cañón frena un 10 % con la primera semilla, un 20 % con la segunda y un 30 % con la tercera; la cuarta no lo pasa.
-- [x] Una de fuego de 1 cañón quema un tercio, dos tercios y lo entero con 3 impactos; una de 3 cañones llega a lo suyo con un disparo.
+- [x] Cada semilla de hielo frena un 10 % más, hasta el 30 %, venga de una planta o de varias y con los cañones que sea; la cuarta no lo pasa.
+- [x] Una de fuego de 1 cañón quema un tercio, dos tercios y lo entero con 3 impactos; una de 3 cañones llega a lo mismo (lo de una de 1 cañón de su nivel) con un disparo.
 - [x] Cada impacto reinicia la duración. Una semilla no baja, ni acorta ni alarga lo que frena una mina; la mina sigue frenando de golpe.
 - [x] La ficha de la disparadora dice hasta cuánto quema o frena y cuánto suma cada semilla, en español y en inglés.
 - [x] Tests en `src/game/core/infusion.test.ts` (y los de `combat.test.ts` y `cover.test.ts` al día); `npm test` y `npm run build` pasan.
@@ -55,31 +55,32 @@ Hoy (comprobado el 16 dic 2026, en 0.28.0):
 ## 7. Objetivo final con ejemplos
 
 - **Una de hielo de 1 cañón dispara a un gusano:** "Frenado un 10 %", luego un 20 % y, al tercer disparo, un 30 %, que se mantiene mientras le siga dando.
-- **Una de hielo de 3 cañones:** sus tres semillas lo dejan en el 50 % de una vez.
+- **Una de hielo de 3 cañones:** sus tres semillas lo dejan en el 30 % de una vez. **Dos de 1 cañón en el mismo carril:** un 20 % tras un disparo de cada una.
 - **Ficha de una de fuego de 1 cañón y nivel 1:** "Quemadura: hasta 8 por segundo; 2,67 por semilla, hasta 3 semillas; dura 3 s".
 
 ## 8. Cómo probarlo (QA)
 
 1. Una de hielo de 1 cañón: tocar al enemigo tras cada disparo y ver "Frenado un 10 %", "20 %" y "30 %".
 2. Una de fuego: ver cómo sube el "Quemado" en tres impactos.
-3. Una de 3 cañones de hielo: el enemigo pasa al 50 % con el primer disparo.
+3. Una de 3 cañones de hielo: el enemigo pasa al 30 % con el primer disparo, y de ahí no pasa.
 4. Mina de hielo sobre un enemigo que ya va frenado por semillas: sube al 70 % de golpe.
 
 ## 9. Simulación
 
-`npm run sim` entero, comparado con 0.28.0 (el commit de T-080), los mismos bots y semillas. Solo cambia lo que usa fuego o hielo infundidos. Ganadas de 10:
+`npm run sim` entero con los mismos bots y semillas. El bot infunde fuego en la primera columna y hielo en la segunda, siempre en disparadoras de 3 cañones, así que nota de lleno que ya no cuenten los cañones. Ganadas de 10, solo los escenarios que cambian:
 
-| Brote y bot | 0.28.0 | 0.28.1 |
-|---|---|---|
-| 2, Elk Cloner, con escudos y nivel base 3 | 8 (pelea final 93 s) | **5** (104 s) |
-| 2, Elk Cloner, con escudos y 3 cañones | 10 | 10 |
-| 1, Creeper, sin escudos | 8 | 9 |
-| 3, Brain, con escudos y nivel base 3 | 1 | 0 |
-| 4, Morris, con área y 3 cañones, nivel base 3 | 10 | **8** |
-| 4, Morris, con área y 2 cañones, nivel base 5 | 4 | **0** |
-| 5 y 6, Michelangelo y Melissa | igual | igual |
-| 7, Chernobyl, nivel base 6 a 10 (con y sin ballestas) | 10, 10, 10, 10 (8 con ballestas en el 6) | igual; la pelea con él, ±8 s |
+| Brote y bot | 0.28.0 (antes) | 0.28.1 (tercio de lo suyo) | 0.28.3 (por impacto, AC-02) |
+|---|---|---|---|
+| 2, Elk Cloner, con escudos, nivel base 3 | 8 | 5 | 3 |
+| 2, Elk Cloner, escudos, 3 cañones y ballestas | 10 | 10 | 0 |
+| 3, Brain, escudos y 3 cañones, nivel base 3 | 8 | 8 | 3 |
+| 3, Brain, disparadoras con escudo y 3 cañones, nivel base 3 | 9 | 9 | 4 |
+| 3, Brain, solo minas, nivel base 5 | 8 | 8 | 0 |
+| 4, Morris, escudos y 3 cañones, nivel base 3 | 10 | 10 | 1 |
+| 4, Morris, con área y 3 cañones, nivel base 3 | 10 | 8 | 0 |
+| 4, Morris, con área, 3 cañones y ballestas, nivel base 3 | 10 | 10 | 0 |
+| 6, Melissa, con área y 3 cañones, nivel base 3 | 10 | 10 | 1 |
+| 7, Chernobyl, nivel base 6 a 10 | 10, 10, 10, 10 | igual | igual (8 a 9 con ballestas en el 6) |
 
-- **Lo que más nota el cambio son los enjambres:** contra muchos enemigos que llegan de uno en uno (los clones de Elk Cloner, las tropas de Morris), cada uno empieza sin quemar ni frenar, y una disparadora de 1 o 2 cañones tarda 3 disparos en dejarlo como antes. Con 3 cañones no cambia nada.
-- **Un aviso de la simulación falla por esto:** "brote 2, con escudos y 2 cañones, con nivel base 3 se gana la mayoría" da 5 de 10 (pedía más de 5). Queda así a la espera de que Carmine decida si se compensa el brote 2 o se acepta.
-- **Otro aviso ya fallaba antes de esta task** (también en 0.27.0, antes de T-080): "brote 3, sin mejoras casi no se le gana" da 3 de 10 con escudos y 3 cañones (pedía 2 o menos). No lo cambia T-084.
+- **La disparadora de fuego de 3 cañones pierde casi toda su quemadura:** antes quemaba 3,5 veces lo de una de 1 cañón (28 por segundo en el nivel 1) y ahora lo mismo que ella (8). La de hielo de 3 cañones frenaba el 50 % y ahora el 30 %. Infundir 3 cañones sigue costando 3 fuegos o 3 hielos.
+- **Seis avisos de la simulación fallan** (brote 2, tres del brote 3 y uno del brote 4), uno de ellos ya antes de esta task: "brote 3, sin mejoras casi no se le gana". Quedan así a la espera de que Carmine decida si se compensa (más quemadura entera, infundir más barato o mirar brote a brote) o se acepta que los brotes 2 a 6 cuesten más.

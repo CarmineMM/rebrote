@@ -52,13 +52,13 @@ describe('ficha de una disparadora', () => {
     // 20 x 3,5 (tres canones) x 1,71 (nivel 5, con su premio: 1,125^3 x 1,2, T-035) x 1,1 (fuego, T-069) = 131,6, en tres semillas.
     // La quemadura no lleva el 10 % del fuego: 8 x 3,5 x 1,71 = 47,8.
     expect(stat(info, 'Daño')).toMatchObject({ value: '131,6 por disparo', note: '3 semillas de 43,9' });
-    expect(stat(info, 'Quemadura')).toMatchObject({ value: 'Hasta 47,8 por segundo', note: '15,9 por semilla, hasta 3 semillas; dura 3 s' });
+    expect(stat(info, 'Quemadura')).toMatchObject({ value: 'Hasta 13,7 por segundo', note: '4,6 por semilla, hasta 3 semillas; dura 3 s' });
     expect(info.hp).toEqual({ current: 413, max: 1013 }); // 1125 x 0,9 (fuego, T-069)
   });
 
   it('la de hielo dice cuanto frena', () => {
     const info = shooterInfo(createPlant(shooter({ element: 'ice', cannons: 2 })), cell, 5);
-    expect(stat(info, 'Frena')).toMatchObject({ value: 'Hasta un 40 %', note: '13,3 % por semilla, hasta 3 semillas; dura 2,5 s' });
+    expect(stat(info, 'Frena')).toMatchObject({ value: 'Hasta un 30 %', note: '10 % por semilla, hasta 3 semillas; dura 2,5 s' });
   });
 });
 
@@ -282,9 +282,9 @@ describe('ficha en ingles (T-011)', () => {
     const fire = shooterInfo(createPlant(shooter({ element: 'fire', cannons: 3, level: 5 })), cell, 5);
     expect(fire).toMatchObject({ title: 'Fire shooter', subtitle: '3 fused barrels', level: { note: 'Cap 5' } });
     expect(stat(fire, 'Damage')).toMatchObject({ value: '131.6 per shot', note: '3 seeds of 43.9' });
-    expect(stat(fire, 'Burn')).toMatchObject({ value: 'Up to 47.8 per second', note: '15.9 per seed, up to 3 seeds; lasts 3 s' });
+    expect(stat(fire, 'Burn')).toMatchObject({ value: 'Up to 13.7 per second', note: '4.6 per seed, up to 3 seeds; lasts 3 s' });
     const ice = shooterInfo(createPlant(shooter({ element: 'ice', cannons: 2 })), cell, 5);
-    expect(stat(ice, 'Slows')).toMatchObject({ value: 'Up to 40%', note: '13.3% per seed, up to 3 seeds; lasts 2.5 s' });
+    expect(stat(ice, 'Slows')).toMatchObject({ value: 'Up to 30%', note: '10% per seed, up to 3 seeds; lasts 2.5 s' });
     const mine = mineInfo({ ...createMine('fire'), fuseMs: 1240 }, cell);
     expect(mine.tags).toEqual([{ text: 'Explodes in 1.24 s!', tone: 'alert' }]);
     const armored = enemyInfo(enemy('armored', 10));
