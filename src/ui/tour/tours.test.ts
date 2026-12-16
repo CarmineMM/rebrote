@@ -30,10 +30,10 @@ describe('tours de ayuda (T-013)', () => {
     for (const feature of features) expect(TOURS[TOUR_OF_FEATURE[feature]].length, feature).toBeGreaterThan(0);
   });
 
-  it('las rondas 1 y 3 a 6 del brote 1 traen su tour; la 2 (T-067) y las siguientes, ninguno', () => {
+  it('las rondas 1 a 4 del brote 1 traen su tour (la 2, los de las dos minas, T-082); las siguientes, ninguno', () => {
     const tours = (index: number) => toursOfRound(FIRST_OUTBREAK, index);
-    expect([0, 1, 2, 3, 4, 5].map(tours)).toEqual([['basics'], [], ['fireMine'], ['iceMine'], ['infuse'], ['fuse']]);
-    for (let i = 6; i < roundCount(FIRST_OUTBREAK); i++) expect(tours(i)).toEqual([]);
+    expect([0, 1, 2, 3].map(tours)).toEqual([['basics'], ['fireMine', 'iceMine'], ['infuse'], ['fuse']]);
+    for (let i = 4; i < roundCount(FIRST_OUTBREAK); i++) expect(tours(i)).toEqual([]);
   });
 
   it('cada paso tiene su frase en los dos idiomas', () => {
@@ -114,8 +114,9 @@ describe('tours vistos (T-013, G-05)', () => {
   it('un tour visto deja de estar pendiente; con la ayuda apagada no hay ninguno', () => {
     const progress = markTourDone(emptyProgress(), 'basics');
     expect(pendingTours(FIRST_OUTBREAK, 0, progress, true)).toEqual([]);
-    expect(pendingTours(FIRST_OUTBREAK, 2, progress, true)).toEqual(['fireMine']);
-    expect(pendingTours(FIRST_OUTBREAK, 2, emptyProgress(), false)).toEqual([]);
+    expect(pendingTours(FIRST_OUTBREAK, 1, progress, true)).toEqual(['fireMine', 'iceMine']);
+    expect(pendingTours(FIRST_OUTBREAK, 1, markTourDone(progress, 'fireMine'), true)).toEqual(['iceMine']);
+    expect(pendingTours(FIRST_OUTBREAK, 1, emptyProgress(), false)).toEqual([]);
     expect(markTourDone(progress, 'basics')).toBe(progress);
   });
 

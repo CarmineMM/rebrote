@@ -562,6 +562,8 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   const { outbreak } = state;
   const script = roundScript(outbreak, round.index);
   const { groups, levels } = script;
+  /** Nivel al azar de una tropa, sin pasar del tope del brote (T-082): los grupos con nivel fijo y las copias, aparte. */
+  const rollLevel = () => Math.min(outbreakScript(outbreak).troopLevelCap ?? Infinity, rollEnemyLevel(levels, random));
   const elapsedMs = round.elapsedMs + dt;
   const haste = roundHaste(outbreak, round.index);
   let released = round.released;
@@ -615,7 +617,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
     const group = groups[released];
     if (group.shout && shoutLeadMs(group.shout) === 0) events.push({ type: 'shout', shout: group.shout });
     for (const lane of group.lanes) {
-      const level = group.level ?? rollEnemyLevel(levels, random);
+      const level = group.level ?? rollLevel();
       release({ kind: group.kind, lane, level, haste: group.haste ?? haste });
     }
     // T-042: Morris empieza a soltar gusanos en cuanto sale. Lo que tarda el primero cuenta desde su hora en el guion.
@@ -631,7 +633,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
     brood = step.brood;
     for (const lane of step.lanes) {
       events.push({ type: 'brooded', lane });
-      release({ kind: MORRIS.brood.kind, lane, level: rollEnemyLevel(levels, random), haste });
+      release({ kind: MORRIS.brood.kind, lane, level: rollLevel(), haste });
     }
   }
   round = { ...round, elapsedMs, released, waiting, brood };

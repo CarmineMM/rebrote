@@ -45,9 +45,10 @@ export const SAVE_KEY = 'partida';
  * virotes en vuelo (`MatchState.bolts`). La 19 (T-065), Melissa: su escudo usa la estatua (`Enemy.statue`), que gana la pelea
  * a saltos (`Statue.flight`), y el brote 6 deja de estar en preparacion: con ella se descartan tambien las del brote 6 sin jefe.
  * La 20 (T-073), las mejoras del Taller de Ada con que empezo la partida (`MatchState.upgrades`). La 21 (T-075), el reparto del
- * Refugio con que empezo (`MatchState.jobs`).
+ * Refugio con que empezo (`MatchState.jobs`). La 22 (T-082) no cambia la forma: el brote 1 pasa de 9 rondas a 6, y una
+ * guardada de antes cargaria en otra ronda con otros grupos.
  */
-export const SAVE_VERSION = 21;
+export const SAVE_VERSION = 22;
 
 export interface SavedGame {
   readonly version: number;

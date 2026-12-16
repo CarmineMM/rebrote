@@ -80,83 +80,75 @@ describe('brotes (datos, T-018)', () => {
 });
 
 describe('guion de las rondas (datos)', () => {
-  it('el brote 1 tiene 9 rondas (10 hasta T-047): la ultima es el combate contra Creeper (T-008)', () => {
-    expect(ROUND_COUNT).toBe(9);
-    expect(bossRoundIndex(OUTBREAK_1)).toBe(8);
-    expect(ROUNDS.map((_, i) => isBossRound(OUTBREAK_1, i))).toEqual([false, false, false, false, false, false, false, false, true]);
+  it('el brote 1 tiene 6 rondas (10 hasta T-047 y 9 hasta T-082): la ultima es el combate contra Creeper (T-008)', () => {
+    expect(ROUND_COUNT).toBe(6);
+    expect(bossRoundIndex(OUTBREAK_1)).toBe(5);
+    expect(ROUNDS.map((_, i) => isBossRound(OUTBREAK_1, i))).toEqual([false, false, false, false, false, true]);
   });
 
-  it('en la ronda 9 sale Creeper por el carril del centro, detras de su escolta (T-009)', () => {
-    const [escort, boss] = ROUNDS[8].groups;
-    expect(ROUNDS[8].groups).toHaveLength(2);
+  it('en la ronda 6 sale Creeper por el carril del centro, detras de su escolta (T-009)', () => {
+    const [escort, boss] = ROUNDS[5].groups;
+    expect(ROUNDS[5].groups).toHaveLength(2);
     expect(boss).toEqual({ atMs: expect.any(Number), kind: 'creeper', lanes: [2] });
-    // Un acorazado de nivel 10 (T-010) por carril, antes que el y a su paso, con su grito.
+    // Un acorazado de nivel 10 (T-010; sigue asi en T-082, B6-03) por carril, antes que el y a su paso, con su grito.
     expect(escort).toMatchObject({ kind: 'armored', lanes: [0, 1, 2, 3, 4], level: 10, shout: 'escort' });
     expect(escort.atMs).toBeLessThan(boss.atMs);
     expect(ENEMIES.armored.speed * (escort.haste ?? 1)).toBeCloseTo(ENEMIES.creeper.speed, 9);
-    const others = ROUNDS.slice(0, 8).flatMap((round) => round.groups.map((group) => group.kind));
+    const others = ROUNDS.slice(0, 5).flatMap((round) => round.groups.map((group) => group.kind));
     expect(others).not.toContain('creeper');
   });
 
-  it('en las rondas 7 y 8 Creeper se prepara y acelera a sus tropas un 25 % y un 35 %; las demas van a su velocidad', () => {
-    expect(ROUNDS.map((_, i) => roundHaste(OUTBREAK_1, i))).toEqual([1, 1, 1, 1, 1, 1, 1.25, 1.35, 1]);
-    expect(ROUNDS.map((round) => round.bossPreparing ?? false)).toEqual([false, false, false, false, false, false, true, true, false]);
+  it('en la ronda 5 Creeper se prepara y acelera a sus tropas un 25 %; las demas van a su velocidad (T-082)', () => {
+    expect(ROUNDS.map((_, i) => roundHaste(OUTBREAK_1, i))).toEqual([1, 1, 1, 1, 1.25, 1]);
+    expect(ROUNDS.map((round) => round.bossPreparing ?? false)).toEqual([false, false, false, false, true, false]);
   });
 
-  it('las rondas 7 y 8 sacan mas enemigos que la 6, y la 8 mas que la 7', () => {
+  it('la ronda 5 saca mas enemigos que la 4', () => {
     const count = (index: number) => ROUNDS[index].groups.reduce((sum, group) => sum + group.lanes.length, 0);
-    expect(count(6)).toBeGreaterThan(count(5));
-    expect(count(7)).toBeGreaterThan(count(6));
+    expect(count(4)).toBeGreaterThan(count(3));
   });
 
   /** Enemigos de cada tipo que saca la ronda `index`. */
   const tally = (index: number) =>
     ROUNDS[index].groups.reduce<Record<string, number>>((sum, g) => ({ ...sum, [g.kind]: (sum[g.kind] ?? 0) + g.lanes.length }), {});
 
-  it('rondas 7 y 8 (8 y 9 hasta T-047): un 50 % mas de cada tipo que antes de T-009 (redondeando hacia arriba)', () => {
-    const before = [
-      { worm: 33, armored: 8, spitter: 8 },
-      { worm: 39, armored: 13, spitter: 10 },
-    ];
-    before.forEach((counts, i) => {
-      const expected = Object.fromEntries(Object.entries(counts).map(([kind, n]) => [kind, Math.ceil(n * 1.5)]));
-      expect(tally(6 + i)).toEqual(expected);
-    });
+  it('las oleadas de antes en su ronda nueva (T-082): la 1 con las parejas de la antigua 2; la 2, la 3, la 4 y la 5, las de la 3, la 4, la 6 y la 7', () => {
+    expect(tally(0)).toEqual({ worm: 12 });
+    expect(tally(1)).toEqual({ worm: 19, armored: 1 });
+    expect(tally(2)).toEqual({ worm: 12, armored: 5, spitter: 2 });
+    expect(tally(3)).toEqual({ worm: 13, armored: 5, spitter: 5 });
+    // T-009: un 50 % mas de cada tipo que antes de T-009 (33 gusanos, 8 acorazados y 8 escupidores), hacia arriba.
+    expect(tally(4)).toEqual({ worm: 50, armored: 12, spitter: 12 });
   });
 
-  it('ronda 3 con un acorazado y ronda 4 con dos escupidores (T-009); las rondas 5 y 6, como estaban (T-047 quito la 7 de repaso)', () => {
-    expect(tally(2)).toEqual({ worm: 19, armored: 1 });
-    expect(tally(3)).toEqual({ worm: 12, armored: 5, spitter: 2 });
-    expect(tally(4)).toEqual({ worm: 22, armored: 5 });
-    expect(tally(5)).toEqual({ worm: 13, armored: 5, spitter: 5 });
-  });
-
-  it('niveles de los enemigos (T-009): rondas 1 y 2 de nivel 1; 3-4, 5-6 y 7-9 con su tabla', () => {
-    expect(ROUNDS.map((round) => round.levels ?? null)).toEqual([
-      null,
-      null,
-      ENEMY_LEVELS.tables.early,
-      ENEMY_LEVELS.tables.early,
-      ENEMY_LEVELS.tables.mid,
-      ENEMY_LEVELS.tables.mid,
-      ENEMY_LEVELS.tables.late,
-      ENEMY_LEVELS.tables.late,
-      ENEMY_LEVELS.tables.late,
-    ]);
-    const { early, mid, late } = ENEMY_LEVELS.tables;
+  it('niveles de los enemigos (T-009, T-082): la ronda 1 de nivel 1; las 2 y 3, del 1 al 4; la 4, del 1 al 5; la 5 y la 6, del 2 al 5', () => {
+    const { early, firstMid, firstLate } = ENEMY_LEVELS.tables;
+    expect(ROUNDS.map((round) => round.levels ?? null)).toEqual([null, early, early, firstMid, firstLate, firstLate]);
     const levels = (table: Record<number, number>) => Object.keys(table).map(Number);
     const weight = (table: Record<number, number>, level: number) => table[level];
-    // 3-4: del 1 al 4, mas probable cuanto mas bajo.
+    // Del 1 al 4, mas probable cuanto mas bajo.
     expect(levels(early)).toEqual([1, 2, 3, 4]);
     expect(weight(early, 1) > weight(early, 2) && weight(early, 2) > weight(early, 3) && weight(early, 3) > weight(early, 4)).toBe(true);
-    // 5-7: del 1 al 7, el 4 lo que mas; menos el 1, y aun menos el 7.
+    expect(levels(firstMid)).toEqual([1, 2, 3, 4, 5]);
+    expect(levels(firstLate)).toEqual([2, 3, 4, 5]);
+    expect(Math.max(...Object.values(firstLate))).toBe(weight(firstLate, 4));
+  });
+
+  it('las tablas de los demas brotes siguen como estaban (T-009, T-035)', () => {
+    const { mid, late } = ENEMY_LEVELS.tables;
+    const levels = (table: Record<number, number>) => Object.keys(table).map(Number);
     expect(levels(mid)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    expect(Math.max(...Object.values(mid))).toBe(weight(mid, 4));
-    expect(weight(mid, 7)).toBeLessThan(weight(mid, 1));
-    // 8-10: del 3 al 9 (T-035), el 7 lo que mas; menos el 3.
+    expect(Math.max(...Object.values(mid))).toBe(mid[4]);
     expect(levels(late)).toEqual([3, 4, 5, 6, 7, 8, 9]);
-    expect(Math.max(...Object.values(late))).toBe(weight(late, 7));
-    expect(weight(late, 3)).toBeLessThan(weight(late, 9));
+    expect(Math.max(...Object.values(late))).toBe(late[7]);
+  });
+
+  it('T-082 (B6-03): el brote 1 tiene tope de nivel 5 para sus tropas al azar y las copias de Creeper; su escolta, 10; los demas brotes, sin tope', () => {
+    expect(outbreakScript(OUTBREAK_1).troopLevelCap).toBe(5);
+    for (const round of ROUNDS) if (round.levels) expect(Math.max(...Object.keys(round.levels).map(Number))).toBeLessThanOrEqual(5);
+    expect(ROUNDS.flatMap((round) => round.groups.filter((group) => group.level !== undefined).map((group) => group.level))).toEqual([10]);
+    expect(CREEPER.copyLevel).toBe(5);
+    for (const outbreak of OUTBREAKS.slice(1)) expect(outbreak.troopLevelCap, outbreak.id).toBeUndefined();
   });
 
   it('T-035: en los brotes 1 y 2 ninguna tropa al azar pasa del nivel 9; el 10 solo lo llevan los aliados de los jefes', () => {
@@ -170,7 +162,8 @@ describe('guion de las rondas (datos)', () => {
         }
       });
     }
-    expect(CREEPER.copyLevel).toBe(10);
+    // T-082: las copias de Creeper, de nivel 5 (10 hasta entonces).
+    expect(CREEPER.copyLevel).toBeLessThanOrEqual(10);
   });
 
   it('cada grupo saca enemigos validos por carriles del tablero, sin repetir carril, y los grupos van en orden', () => {
@@ -192,53 +185,52 @@ describe('guion de las rondas (datos)', () => {
 
   it('un concepto por ronda, en el orden de la spec (T-009)', () => {
     // T-067: subir de nivel ya no llega aqui, sino en la ronda 1 del brote 2.
-    const unlocks: Feature[][] = [['shooter'], [], ['fireMine'], ['iceMine'], ['fireInfuse', 'iceInfuse'], ['fuse'], [], [], []];
+    // T-082 (B6-01): las dos minas, juntas en la ronda 2.
+    const unlocks: Feature[][] = [['shooter'], ['fireMine', 'iceMine'], ['fireInfuse', 'iceInfuse'], ['fuse'], [], []];
     expect(ROUNDS.map((round) => [...round.unlocks])).toEqual(unlocks);
   });
 
-  it('el acorazado llega en la ronda 3 y el escupidor en la 4 (T-009)', () => {
+  it('el acorazado llega en la ronda 2 y el escupidor en la 3 (T-009, T-082)', () => {
     const firstRound = (kind: string) => ROUNDS.findIndex((round) => round.groups.some((g) => g.kind === kind)) + 1;
     expect(firstRound('worm')).toBe(1);
-    expect(firstRound('armored')).toBe(3);
-    expect(firstRound('spitter')).toBe(4);
+    expect(firstRound('armored')).toBe(2);
+    expect(firstRound('spitter')).toBe(3);
   });
 });
 
 describe('desbloqueo', () => {
   it('lo de cada ronda se suma a lo de las anteriores', () => {
     expect([...unlockedAt(OUTBREAK_1, 0)]).toEqual(['shooter']);
-    expect([...unlockedAt(OUTBREAK_1, 2)]).toEqual(['shooter', 'fireMine']);
+    expect([...unlockedAt(OUTBREAK_1, 1)]).toEqual(['shooter', 'fireMine', 'iceMine']);
     expect(unlockedAt(OUTBREAK_1, ROUND_COUNT - 1).size).toBe(6);
     expect(unlockRound(OUTBREAK_1, 'levelUp')).toBeNull();
-    expect(unlockRound(OUTBREAK_1, 'iceMine')).toBe(3);
-    expect(unlockRound(OUTBREAK_1, 'fireInfuse')).toBe(4);
-    expect(unlockRound(OUTBREAK_1, 'fuse')).toBe(5);
+    expect(unlockRound(OUTBREAK_1, 'iceMine')).toBe(1);
+    expect(unlockRound(OUTBREAK_1, 'fireInfuse')).toBe(2);
+    expect(unlockRound(OUTBREAK_1, 'fuse')).toBe(3);
   });
 
   it('en la bandeja solo aparecen las cartas que ya se pueden jugar', () => {
     expect(availableCards(atRound(0))).toEqual(['shooter']);
-    expect(availableCards(atRound(1))).toEqual(['shooter']);
-    expect(availableCards(atRound(2))).toEqual(['shooter', 'fire']);
-    expect(availableCards(atRound(3))).toEqual(['shooter', 'fire', 'ice']);
-    expect(availableCards(atRound(4))).toEqual(['shooter', 'fire', 'ice']);
+    expect(availableCards(atRound(1))).toEqual(['shooter', 'fire', 'ice']);
+    expect(availableCards(atRound(2))).toEqual(['shooter', 'fire', 'ice']);
   });
 
-  it('la mina de fuego llega en la ronda 3, la de hielo en la 4 e infundir los dos en la 5 (T-009)', () => {
+  it('las dos minas llegan en la ronda 2 e infundir los dos en la 3 (T-009, T-082)', () => {
     const empty = { lane: 2, col: 4 };
     const plant = { lane: 1, col: 1 };
     const sow = (round: number, card: 'fire' | 'ice') => cardPlay(atRound(round), card, empty).blocker;
     const infuse = (round: number, card: 'fire' | 'ice') => cardPlay(withPlantAt(atRound(round), plant), card, plant);
-    expect(sow(1, 'fire')).toBe('locked');
-    expect(sow(2, 'fire')).toBeNull();
-    expect(sow(2, 'ice')).toBe('locked');
-    expect(sow(3, 'ice')).toBeNull();
-    expect(infuse(3, 'fire')).toMatchObject({ action: 'infuse', blocker: 'locked' });
-    expect(infuse(3, 'ice').blocker).toBe('locked');
-    expect(infuse(4, 'fire')).toMatchObject({ action: 'infuse', blocker: null, cost: COSTS.fire });
-    expect(infuse(4, 'ice').blocker).toBeNull();
-    expect(infusableElements(atRound(3))).toEqual([]);
-    expect(infusableElements(atRound(4))).toEqual(['fire', 'ice']);
-    expect(() => playCard(atRound(1), 'fire', empty)).toThrow();
+    expect(sow(0, 'fire')).toBe('locked');
+    expect(sow(0, 'ice')).toBe('locked');
+    expect(sow(1, 'fire')).toBeNull();
+    expect(sow(1, 'ice')).toBeNull();
+    expect(infuse(1, 'fire')).toMatchObject({ action: 'infuse', blocker: 'locked' });
+    expect(infuse(1, 'ice').blocker).toBe('locked');
+    expect(infuse(2, 'fire')).toMatchObject({ action: 'infuse', blocker: null, cost: COSTS.fire });
+    expect(infuse(2, 'ice').blocker).toBeNull();
+    expect(infusableElements(atRound(1))).toEqual([]);
+    expect(infusableElements(atRound(2))).toEqual(['fire', 'ice']);
+    expect(() => playCard(atRound(0), 'fire', empty)).toThrow();
   });
 
   it('subir de nivel no llega en el brote 1, sino en la ronda 1 del brote 2 (T-067)', () => {
@@ -252,18 +244,19 @@ describe('desbloqueo', () => {
   });
 
   it('el tope de nivel es 5 en todo el brote 1 (T-010), aunque alli aun no se suba (T-067)', () => {
-    expect(ROUNDS.map((_, i) => levelCapAt(OUTBREAK_1, i))).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5]);
+    expect(ROUNDS.map((_, i) => levelCapAt(OUTBREAK_1, i))).toEqual([5, 5, 5, 5, 5, 5]);
     expect(levelCapRaisedAfter(OUTBREAK_1, 0, 5)).toBeNull();
-    expect(levelCapRaisedAfter(OUTBREAK_1, 6, 5)).toBeNull();
+    expect(levelCapRaisedAfter(OUTBREAK_1, 4, 5)).toBeNull();
   });
 
-  it('lo nuevo de cada ronda para el aviso que hay que aceptar (T-009); la ronda 1, la 2 (T-067) y las de despues de fusionar no avisan (T-010)', () => {
+  it('lo nuevo de cada ronda para el aviso que hay que aceptar (T-009); la ronda 1 y las de despues de fusionar no avisan (T-010)', () => {
     expect(ROUNDS[0].quiet).toBe(true);
     expect(ROUNDS.map((_, i) => roundUnlocks(OUTBREAK_1, i))).toEqual([
       [],
-      [],
-      [{ kind: 'feature', feature: 'fireMine' }],
-      [{ kind: 'feature', feature: 'iceMine' }],
+      [
+        { kind: 'feature', feature: 'fireMine' },
+        { kind: 'feature', feature: 'iceMine' },
+      ],
       [
         { kind: 'feature', feature: 'fireInfuse' },
         { kind: 'feature', feature: 'iceInfuse' },
@@ -271,18 +264,17 @@ describe('desbloqueo', () => {
       [{ kind: 'feature', feature: 'fuse' }],
       [],
       [],
-      [],
     ]);
   });
 
-  it('fusionar llega en la ronda 6', () => {
+  it('fusionar llega en la ronda 4 (T-082)', () => {
     const a = { lane: 0, col: 0 };
     const b = { lane: 4, col: 8 };
     const pair = (round: number) => withPlantAt(withPlantAt(atRound(round), a), b);
-    expect(fusionBlocker(pair(4), a, b)).toBe('locked');
-    expect(fusionTargets(pair(4), a)).toEqual([]);
-    expect(fusionBlocker(pair(5), a, b)).toBeNull();
-    expect(isUnlocked(pair(5), 'fuse')).toBe(true);
+    expect(fusionBlocker(pair(2), a, b)).toBe('locked');
+    expect(fusionTargets(pair(2), a)).toEqual([]);
+    expect(fusionBlocker(pair(3), a, b)).toBeNull();
+    expect(isUnlocked(pair(3), 'fuse')).toBe(true);
   });
 });
 
@@ -338,9 +330,9 @@ describe('ataque', () => {
     expect(low.every((e) => e.level === 1)).toBe(true);
   });
 
-  it('la escolta de Creeper sale de nivel 10 (T-010) y a su paso, con su grito, y despues sale el (T-009)', () => {
-    const [escort, boss] = ROUNDS[8].groups;
-    const out = stepRound(attacking(8), escort.atMs, HOLE_X, () => 0.01);
+  it('la escolta de Creeper sale de nivel 10 (T-010, tambien con el tope de T-082) y a su paso, con su grito, y despues sale el (T-009)', () => {
+    const [escort, boss] = ROUNDS[5].groups;
+    const out = stepRound(attacking(5), escort.atMs, HOLE_X, () => 0.01);
     expect(out.events).toEqual([{ type: 'shout', shout: 'escort' }]);
     expect(out.spawned.map((e) => [e.kind, e.lane, e.level, e.haste, e.hp])).toEqual(
       escort.lanes.map((lane) => ['armored', lane, 10, escort.haste, enemyMaxHp('armored', 10)]),
@@ -349,24 +341,26 @@ describe('ataque', () => {
     expect(later.spawned.map((e) => e.kind)).toEqual(['creeper']);
   });
 
-  it('en las rondas 7 y 8 los enemigos salen acelerados (T-008)', () => {
-    for (const index of [6, 7]) {
+  it('en la ronda 5 los enemigos salen acelerados (T-008, T-082) y sin pasar del nivel 5', () => {
+    for (const index of [4]) {
       const [first] = ROUNDS[index].groups;
       const { spawned } = stepRound(attacking(index), first.atMs, HOLE_X);
       expect(spawned.length).toBeGreaterThan(0);
       expect(spawned.every((e) => e.haste === roundHaste(OUTBREAK_1, index))).toBe(true);
+      const high = stepRound(attacking(index), first.atMs, HOLE_X, () => 0.999).spawned;
+      expect(high.every((e) => e.level === 5)).toBe(true);
     }
   });
 
   it('el Creeper sale con la vida llena, sin nivel y sin saltos gastados', () => {
-    const group = ROUNDS[8].groups[1];
-    const { spawned } = stepRound(attacking(8, group.atMs - 1, 1), 1, HOLE_X);
+    const group = ROUNDS[5].groups[1];
+    const { spawned } = stepRound(attacking(5, group.atMs - 1, 1), 1, HOLE_X);
     expect(spawned).toEqual([expect.objectContaining({ kind: 'creeper', lane: 2, x: HOLE_X, hp: enemyMaxHp('creeper'), haste: 1, level: 1, jump: null, jumpsUsed: 0 })]);
   });
 
   it('un paso largo saca todos los grupos que tocan', () => {
-    const groups = ROUNDS[6].groups;
-    const out = stepRound(attacking(6), groups[2].atMs, HOLE_X);
+    const groups = ROUNDS[4].groups;
+    const out = stepRound(attacking(4), groups[2].atMs, HOLE_X);
     expect(out.state.round.released).toBe(3);
     expect(out.spawned).toHaveLength(groups[0].lanes.length + groups[1].lanes.length + groups[2].lanes.length);
     expect(out.spawned.map((e) => e.kind)).toEqual(groups.slice(0, 3).flatMap((g) => g.lanes.map(() => g.kind)));
@@ -446,19 +440,19 @@ describe('fin de ronda', () => {
 });
 
 describe('Creeper se prepara (T-008)', () => {
-  it('se le ve desde la ronda 7 hasta que sale en la 9 (T-047; antes, de la 8 a la 10); antes, no', () => {
-    expect([0, 3, 5].map((i) => isBossPreparing(atRound(i)))).toEqual([false, false, false]);
-    expect(isBossPreparing(atRound(6))).toBe(true);
-    expect(isBossPreparing(attacking(7, 40_000, 5))).toBe(true);
-    expect(isBossPreparing(atRound(8))).toBe(true);
-    expect(isBossPreparing(attacking(8, 0, 0))).toBe(true);
+  it('se le ve desde la ronda 5 hasta que sale en la 6 (T-082; antes, de la 7 a la 9); antes, no', () => {
+    expect([0, 2, 3].map((i) => isBossPreparing(atRound(i)))).toEqual([false, false, false]);
+    expect(isBossPreparing(atRound(4))).toBe(true);
+    expect(isBossPreparing(attacking(4, 40_000, 5))).toBe(true);
+    expect(isBossPreparing(atRound(5))).toBe(true);
+    expect(isBossPreparing(attacking(5, 0, 0))).toBe(true);
     // Sigue preparandose mientras sale su escolta (T-009); deja de verse al salir el.
-    expect(isBossPreparing(attacking(8, 3_000, 1))).toBe(true);
-    expect(isBossPreparing(attacking(8, 6_000, 2))).toBe(false);
+    expect(isBossPreparing(attacking(5, 3_000, 1))).toBe(true);
+    expect(isBossPreparing(attacking(5, 6_000, 2))).toBe(false);
   });
 
   it('al ganar ya no se le ve', () => {
-    const won: MatchState = { ...atRound(8), round: { index: 8, phase: 'won', prepMs: 0, elapsedMs: 0, released: 1, waiting: [], brood: null, landing: null } };
+    const won: MatchState = { ...atRound(5), round: { index: 5, phase: 'won', prepMs: 0, elapsedMs: 0, released: 1, waiting: [], brood: null, landing: null } };
     expect(isBossPreparing(won)).toBe(false);
   });
 });
@@ -493,7 +487,7 @@ describe('Boxer y Patty en el brote 1 (T-032)', () => {
     for (let i = 0; i < roundCount(OUTBREAK_1); i++) expect(unlockPresenter(OUTBREAK_1, i), `ronda ${i + 1}`).toBe('boxer');
   });
 
-  it('Creeper se ve por primera vez en la ronda 7, cuando empieza a prepararse (VT-04; la 8 hasta T-047)', () => {
-    expect(bossFirstSeenRound(OUTBREAK_1)).toBe(6);
+  it('Creeper se ve por primera vez en la ronda 5, cuando empieza a prepararse (VT-04; la 8 hasta T-047 y la 7 hasta T-082)', () => {
+    expect(bossFirstSeenRound(OUTBREAK_1)).toBe(4);
   });
 });

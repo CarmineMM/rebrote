@@ -46,7 +46,7 @@ Decisiones O-01 a O-11 cerradas el 22 nov 2026 (O-04 a O-06 cambiadas por Carmin
   - **Un enemigo dentro de una de sus casillas** (su centro cae en ella) sale con el cuerpo entero por el lado más cercano: hacia atrás si no pasó la mitad (y se para a morder el hielo) o hacia delante si la pasó (y sigue su camino), salvo que justo detrás del muro, en su carril, haya una disparadora: entonces también hacia atrás, para no soltarlo encima de ella (pedido por Carmine el 23 nov 2026). Una mina o un muro detrás no cuentan. Uno en el aire (Creeper saltando) no se mueve.
   - No se arrastra ni se infunde. Tiene ficha: no ataca, para lo de detrás y cuándo se derrite.
 - **Jefes (O-06):** igual que a todos: el muro es solo un muro y la granada, solo una explosión.
-- **Tours:** uno por poder. Salen en la primera preparación en que se lleva el poder y la ronda no trae otro tour por ver: con los poderes de prueba, un jugador nuevo los ve en la ronda 7 del brote 1; en el brote 2, en la 1. Recolocar se prueba de verdad; la granada y el muro se enseñan con su dibujo y "Siguiente", porque en la preparación no se pueden usar.
+- **Tours:** uno por poder. Salen en la primera preparación en que se lleva el poder y la ronda no trae otro tour por ver: con los poderes de prueba, un jugador nuevo los ve en la ronda 5 del brote 1 (la 7 hasta T-082); en el brote 2, en la 1. Recolocar se prueba de verdad; la granada y el muro se enseñan con su dibujo y "Siguiente", porque en la preparación no se pueden usar.
 - Las rondas se equilibran sin contar con los poderes.
 
 ### Fuego (T-004)

@@ -311,13 +311,10 @@ export const en: Dictionary = {
     notices: {
       creeper: [
         'Plant shooters: each one guards its own lane',
-        'More worms, closer together: leave no lane uncovered',
-        'Plant fire on its own and it explodes. Here comes the armored worm, and worms now have levels!',
-        'Plant ice on its own to slow down an area. Here comes the spitter!',
-        'Drop fire or ice on a shooter (or drag a mine onto it) to infuse it',
+        'Plant fire or ice on its own: fire explodes, ice slows. Here comes the armored worm, and worms now have levels!',
+        'Drop fire or ice on a shooter (or drag a mine onto it) to infuse it. Here comes the spitter!',
         'Drag a shooter onto a matching one to fuse them',
         'Creeper is getting ready! Its troops come faster and in greater numbers',
-        'Creeper is almost ready: even more troops, and even faster',
         'Creeper arrives with its escort! It jumps lanes: spread out your defenses',
       ],
       elkCloner: [

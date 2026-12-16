@@ -21,7 +21,7 @@ describe('aura de los gusanos (T-030)', () => {
     expect(auraTier('worm', 2 * LEVEL_MILESTONES.every)).toBe(2);
   });
 
-  it('la llevan las tres tropas, tambien las copias de Creeper (nivel 10, Z-02), pero no Creeper', () => {
+  it('la llevan las tres tropas de nivel 10 (las escoltas; las copias de Creeper hasta T-082, Z-02), pero no Creeper', () => {
     for (const kind of ['worm', 'armored', 'spitter'] as const) expect(auraTier(kind, 10)).toBe(2);
     expect(auraTier('creeper', 10)).toBe(0);
     expect(auraTier('creeper', 20)).toBe(0);

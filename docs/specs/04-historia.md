@@ -117,7 +117,7 @@ Y empieza la ronda 1, con los tours.
 
 ### Antes de Creeper (T-032)
 
-En la preparación de la ronda 8, cuando Creeper empieza a prepararse (aparece al cerrar la viñeta):
+En la preparación de la ronda 5 (desde T-082; la 7 hasta entonces y la 8 hasta T-047), cuando Creeper empieza a prepararse (aparece al cerrar la viñeta):
 
 > BOXER: ¡Ojo, que viene Creeper, el primer gusano informático! Al de verdad lo paró Reaper, el primer antivirus. ¡Hoy el Reaper eres tú!
 

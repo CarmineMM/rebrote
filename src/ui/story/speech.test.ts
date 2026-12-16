@@ -8,13 +8,13 @@ describe('quien presenta lo nuevo y que dice (T-032)', () => {
   it('en el brote 1, Boxer: el primer aviso dice "Toma, esto te va a hacer falta" (VT-02) y las frases rotan', () => {
     const t = text('es');
     const noticed = Array.from({ length: roundCount(FIRST_OUTBREAK) }, (_, i) => i).filter((i) => roundUnlocks(FIRST_OUTBREAK, i).length > 0);
-    // T-067: la ronda 2 ya no trae subir de nivel.
-    expect(noticed).toEqual([2, 3, 4, 5]);
+    // T-082: las minas en la 2, infundir en la 3 y fusionar en la 4.
+    expect(noticed).toEqual([1, 2, 3]);
     const speeches = noticed.map((i) => unlockSpeech(t, FIRST_OUTBREAK, i));
     expect(speeches.every((speech) => speech.speaker === 'boxer')).toBe(true);
     expect(speeches[0].text).toBe('Toma, esto te va a hacer falta.');
     const lines = t.unlock.presenters.boxer;
-    expect(speeches.map((speech) => speech.text)).toEqual([lines[0], lines[1], lines[2], lines[0]]);
+    expect(speeches.map((speech) => speech.text)).toEqual([lines[0], lines[1], lines[2]]);
   });
 
   it('subir de nivel, en la ronda 1 del brote 2, lo presenta Boxer: no es algo que cree Patty (T-067)', () => {

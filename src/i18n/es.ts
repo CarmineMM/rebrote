@@ -400,15 +400,13 @@ export const es = {
     goBoss: '¡Que venga!',
     /** Aviso de una linea de cada ronda de cada brote (T-018), en orden: uno por ronda de su guion en `OUTBREAKS`. */
     notices: {
+      // T-082: el brote 1 en 6 rondas, con las dos minas en la 2.
       creeper: [
         'Siembra disparadoras: cada una defiende su carril',
-        'Más gusanos y más seguidos: no dejes ningún carril sin cubrir',
-        'Siembra fuego solo y explota. ¡Llega el acorazado, y los gusanos ya tienen nivel!',
-        'Siembra hielo solo y frena en área. ¡Llega el escupidor!',
-        'Suelta fuego o hielo sobre una disparadora (o arrastra una mina hasta ella) para infundirla',
+        'Siembra fuego o hielo solo: el fuego explota y el hielo frena. ¡Llega el acorazado, y los gusanos ya tienen nivel!',
+        'Suelta fuego o hielo sobre una disparadora (o arrastra una mina hasta ella) para infundirla. ¡Llega el escupidor!',
         'Arrastra una disparadora sobre otra igual para fusionarlas',
         '¡Creeper se prepara! Sus tropas llegan más rápido y en mayor número',
-        'Creeper casi está listo: aún más tropas y más rápidas',
         '¡Llega Creeper con su escolta! Salta de carril: reparte tus defensas',
       ],
       // T-026: el guion del brote 2, con las tropas de T-025.

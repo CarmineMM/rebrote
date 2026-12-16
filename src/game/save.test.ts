@@ -189,7 +189,7 @@ describe('partida guardada: el reparto del Refugio (T-075)', () => {
   it('guarda el reparto con que empezo y lo recupera igual: cambiarlo despues no le toca (RF-05)', () => {
     const match = createMatch(undefined, 0, OUTBREAK, false, undefined, 1, [], {}, { seedbed: 3 });
     expect(decodeSave(encodeSave(match, null, 0))?.match.jobs).toEqual({ seedbed: 3 });
-    expect(SAVE_VERSION).toBe(21);
+    expect(SAVE_VERSION).toBeGreaterThanOrEqual(21);
   });
 
   it('una guardada sin reparto, o con uno que no existe, no se carga', () => {

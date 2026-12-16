@@ -61,9 +61,15 @@ export interface OutbreakScript {
   /**
    * Premio especial del jefe (T-052, PM-01): al ganar, puntos que se suman al % del tope de cada recompensa (las rondas
    * superadas y el jefe), aparte de su azar. `first` vale la primera vez y `replay` en un brote ya vencido. Al perder no da
-   * nada. Solo Morris, el jefe para farmear: la primera vez, del 120 al 145 %; al repetir, del 65 al 75 %.
+   * nada. Morris, el jefe para farmear: la primera vez, del 120 al 145 %; al repetir, del 65 al 75 %. Y Creeper la primera
+   * vez (T-082, B6-02), para que el brote 1 en 6 rondas de lo mismo que en 9.
    */
   readonly victoryBonus?: { readonly first: number; readonly replay: number };
+  /**
+   * Tope de nivel de las tropas que salen con nivel al azar (T-082, B6-03): ninguna pasa de el. Los grupos con su nivel fijo
+   * (la escolta de Creeper) y las copias que deja un jefe no cuentan. Solo el brote 1 (5): sin el, sin tope.
+   */
+  readonly troopLevelCap?: number;
   /**
    * Regalos de consuelo propios (T-066): semillas que se regalan al perder la pelea final, con el jefe ya fuera, una por
    * derrota y en orden; acabada la lista, no se regala nada mas. En un brote ya vencido solo vale el primero (CM-02,
