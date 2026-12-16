@@ -200,6 +200,25 @@ describe('partida guardada: el reparto del Refugio (T-075)', () => {
   });
 });
 
+describe('partida guardada: los recaderos del Refugio (T-077)', () => {
+  const save = (match: unknown) => JSON.stringify({ version: SAVE_VERSION, savedAt: 0, match, pendingUnlock: null });
+  const waiting = { given: 1, rolled: 2, pending: { amount: 50, round: 2, speaker: 'patty' } } as const;
+
+  it('guarda lo tirado y el regalo que espera: al cargar no se vuelve a tirar ni se pierde', () => {
+    const match = { ...createMatch(undefined, 2, OUTBREAK, false, undefined, 1, [], {}, { runners: 2 }), runners: waiting };
+    const loaded = decodeSave(encodeSave(match, null, 0))?.match;
+    expect(loaded?.runners).toEqual(waiting);
+    expect(SAVE_VERSION).toBeGreaterThanOrEqual(23);
+  });
+
+  it('una guardada sin recaderos, o con unos que no cuadran, no se carga', () => {
+    const { runners: _, ...without } = createMatch();
+    expect(decodeSave(save(without))).toBeNull();
+    expect(decodeSave(save({ ...createMatch(), runners: { given: 5, rolled: 0, pending: null } }))).toBeNull();
+    expect(decodeSave(save({ ...createMatch(), runners: { ...waiting, pending: { ...waiting.pending, speaker: 'boxer' } } }))).toBeNull();
+  });
+});
+
 describe('partida guardada: lo gastado en cada disparadora (T-046)', () => {
   const cell = { lane: 1, col: 2 };
   const withPlant = (spent: unknown) => {

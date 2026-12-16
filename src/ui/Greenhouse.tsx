@@ -27,7 +27,7 @@ import { freshSites, growthNoticeDue, readGreenhouseSeen, withVisit, writeGreenh
 import { PlanSpots } from './greenhouse/PlanSpots';
 import { RefugeSoon, SiteVisit } from './greenhouse/SiteVisit';
 import { RefugePanel } from './refuge/RefugePanel';
-import { hasNews, isBasketFull } from '../game/core/refuge';
+import { hasNews, isBasketFull, isBoxFull } from '../game/core/refuge';
 import { outbreakTitle } from './outbreakName';
 import { PattyLab } from './PattyLab';
 import { PowerIcon } from './PowerPanel';
@@ -134,16 +134,18 @@ export function Greenhouse({
   const workshop = isWorkshopOpen(progress.defeated);
   const sites = greenhouseSites(workshop);
   const { refuge } = progress;
-  // Un punto dorado si hay algo que hacer dentro: una mejora que ya se puede pagar, semillas en el cesto (T-075) o alguien
-  // que ha llegado de fuera y aun no se ha visto (T-076).
+  // Un punto dorado si hay algo que hacer dentro: una mejora que ya se puede pagar, semillas en el cesto (T-075), engranajes
+  // en la caja (T-077) o alguien que ha llegado de fuera y aun no se ha visto (T-076).
   const newcomers = refuge !== null && hasNews(refuge);
   const news: readonly GreenhouseSite[] = [
     ...(workshop && upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null) ? (['workshop'] as const) : []),
-    ...(refuge && (refuge.basket > 0 || newcomers) ? (['refuge'] as const) : []),
+    ...(refuge && (refuge.basket > 0 || refuge.box > 0 || newcomers) ? (['refuge'] as const) : []),
   ];
-  const newsLabels: Partial<Record<GreenhouseSite, string>> = newcomers ? { refuge: t.refuge.newcomers } : {};
-  // Con el cesto lleno, el semillero ya no guarda nada: se avisa en el plano (T-075).
-  const alerts: Partial<Record<GreenhouseSite, string>> = refuge && isBasketFull(refuge) ? { refuge: t.refuge.fullBasket } : {};
+  const refugeNews = newcomers ? t.refuge.newcomers : refuge && refuge.basket === 0 && refuge.box > 0 ? t.refuge.readyBox : null;
+  const newsLabels: Partial<Record<GreenhouseSite, string>> = refugeNews ? { refuge: refugeNews } : {};
+  // Con el cesto o la caja llenos, ya no guardan nada: se avisa en el plano (T-075, T-077).
+  const full = refuge && isBasketFull(refuge) ? t.refuge.fullBasket : refuge && isBoxFull(refuge) ? t.refuge.fullBox : null;
+  const alerts: Partial<Record<GreenhouseSite, string>> = full ? { refuge: full } : {};
 
   // Lo visto del Invernadero nuevo (T-074): el aviso de que ha crecido y los sitios nuevos ya visitados.
   const [seen, setSeen] = useState(readGreenhouseSeen);

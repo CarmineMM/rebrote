@@ -1,9 +1,9 @@
 /**
  * Numeros del Refugio (T-075, regla 2): cuantos supervivientes trae Ada, el sitio y lo que cuesta ampliarlo, los puestos de
  * cada oficio, cuantos supervivientes abren cada oficio y lo que da el semillero. Desde T-076, de donde llega mas gente,
- * lo que encuentran los exploradores y el regalo de quien se va a otro refugio. Todo PROVISIONAL
- * (`docs/specs/10-taller-y-refugio.md`, parte 3; RF-03, RF-04, RF-06, RF-08, RF-11 y RF-12, cerradas por Carmine el 15 dic
- * 2026, y MR-02 de T-076, el 16 dic 2026).
+ * lo que encuentran los exploradores y el regalo de quien se va a otro refugio; desde T-077, lo que dan el banco del taller
+ * y los recaderos. Todo PROVISIONAL (`docs/specs/10-taller-y-refugio.md`, parte 3; RF-03, RF-04, RF-06, RF-08, RF-11 y
+ * RF-12, cerradas por Carmine el 15 dic 2026, MR-02 de T-076 y RC-03 de T-077, el 16 dic 2026).
  */
 
 export const REFUGE = {
@@ -44,6 +44,29 @@ export const REFUGE = {
   seedbed: {
     perRound: 3,
     basket: 200,
+  },
+  /**
+   * El banco del taller (T-077, RF-11): `perWorker` engranajes por superviviente por cada `everyRounds` rondas superadas,
+   * hacia abajo (las que dan semillas: la del jefe no cuenta, SV-04), que van a una caja de `box` como mucho. Llena, no
+   * suma mas.
+   */
+  bench: {
+    perWorker: 1,
+    everyRounds: 3,
+    box: 20,
+  },
+  /**
+   * Los recaderos (T-077, RF-11): en cada preparacion desde la ronda `fromRound` (desde 0: la 1 empieza con el saldo entero,
+   * RC-03), `chancePer` % de posibilidades por cada uno, hasta `maxChance`, de traer `coinsPer` monedas por cada uno, hasta
+   * `maxCoins`; como mucho `perOutbreak` regalos por brote.
+   */
+  runners: {
+    chancePer: 10,
+    maxChance: 40,
+    coinsPer: 25,
+    maxCoins: 100,
+    perOutbreak: 2,
+    fromRound: 1,
   },
   /**
    * De donde llega mas gente (T-076, RF-03 y RF-12). En cada victoria en un brote del exterior (desde el 5, el segundo acto)

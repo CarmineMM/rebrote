@@ -12,6 +12,7 @@ import type { CardId, MatchState } from './match';
 import { outbreakIndex, outbreakScript, outbreaksBefore, roundCount, type OutbreakId } from './outbreaks';
 import { isGadgetKind } from './gadgets';
 import type { ElementType } from './plants';
+import { rollRunners } from './runners';
 import { creditRound } from './seeds';
 import { chooseLanding, findStatue, hasStatue, landStatue, sleepsOnBoard, statueColumnAt, wakeStatue } from './statue';
 
@@ -526,8 +527,8 @@ export function startAttack(state: MatchState): MatchState {
  * Avanza la ronda `dtMs` milisegundos: cuenta la preparacion, saca los grupos del guion a su hora (en `spawnX`, el
  * agujero de su carril, que pone la vista) y pasa a la siguiente ronda cuando la actual queda despejada. El tiempo
  * que sobra al acabar la preparacion cuenta para el ataque. No modifica el estado recibido. Sin vidas o con la
- * partida ganada no hace nada. `random` (en [0, 1), como Math.random) elige el nivel de cada enemigo (T-009) y las semillas de
- * cada ronda superada (T-020).
+ * partida ganada no hace nada. `random` (en [0, 1), como Math.random) elige el nivel de cada enemigo (T-009), las semillas de
+ * cada ronda superada (T-020) y si vuelven los recaderos del Refugio al empezar la preparacion siguiente (T-077).
  */
 export function stepRound(state: MatchState, dtMs: number, spawnX: number, random: () => number = Math.random): RoundStep {
   if (isDefeated(state) || isWon(state)) return { state, spawned: [], events: [] };
@@ -646,6 +647,8 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       current = credit.state;
       events.push({ type: 'roundCleared', index: round.index, seeds: credit.seeds, bonus: credit.bonus });
       round = createRound(outbreak, round.index + 1);
+      // T-077: al empezar la preparacion, quiza vuelven los recaderos del Refugio (sin ellos no se gasta azar).
+      current = rollRunners(current, round.index, random);
       events.push({ type: 'roundStarted', index: round.index });
     } else {
       events.push({ type: 'roundCleared', index: round.index, seeds: 0, bonus: 0 });

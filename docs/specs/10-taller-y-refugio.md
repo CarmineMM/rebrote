@@ -198,6 +198,16 @@ Encontrar supervivientes, los exploradores y enviar a alguien a otro refugio, co
 
 Todo el azar (la gente y los exploradores) se tira al cobrar la partida, después del jefe, y solo si hace falta: queda en el cobro (`SeedPayout.survivors` y `SeedPayout.scouts`) y una partida que se recrea no vuelve a tirar. Sin Refugio el cobro da lo mismo que antes y la simulación, que no cobra partidas, no cambia. El Refugio guarda los encontrados de cada brote (`found`) y quién es nuevo (`fresh` y `unseen`): `PROGRESS_VERSION` 9. La partida guardada no cambia de forma (el cobro nunca se guarda a medias).
 
+### Hecho en T-077 (16 dic 2026)
+
+El banco del taller y los recaderos, con los números de arriba (`REFUGE.bench` y `REFUGE.runners`). El banco está en `src/game/core/refuge.ts` (`benchHarvest`, `collectBox`) y los recaderos, en `src/game/core/runners.ts`. Cómo se juega y cómo se ve: `mecanicas/interfaz-y-progreso.md` ("Refugio"). Lo que decidió Carmine el 16 dic 2026, con la recomendación:
+- **RC-01:** el regalo lo traen Patty y Ada por turnos: el primero del brote, Patty.
+- **RC-02:** tres frases cada una, como "¡Hemos conseguido esto! Úsalo bien." y "Los recaderos han vuelto. Toma, [nombre]." (sin el nombre si no lo hay).
+- **RC-03:** se tira en cada preparación menos la de la ronda 1, que empieza con el saldo entero.
+- **RC-04:** si esa preparación tiene un comentario de la historia, el regalo sale después de él, no encima.
+
+Lo del banco va en el cobro de la partida (`SeedPayout.bench`) y su caja, en el Refugio (`Refuge.box`, `PROGRESS_VERSION` 10). El regalo se tira al empezar la preparación (`stepRound`) y espera en la partida hasta que se ve (`MatchState.runners`, `SAVE_VERSION` 23): sus monedas llegan entonces. Sin nadie en los recaderos no se tira azar, así que la simulación (`npm run sim`) da lo mismo que antes (RF-09). Como hoy no se llega a 8 supervivientes, el atajo `?refugio=11` (`guias/desarrollo.md`) abre el Refugio con los que se digan. El riesgo para la dificultad (hasta 200 monedas por brote) se revisa cuando existan los brotes 7 y 8.
+
 ## Parte 4: los ingenios de Ada (T-081)
 
 Decidido por Carmine en lo grueso: especiales nuevos, como la granada, el muro de hielo o recolocar, pero de Ada y pagados con engranajes. Se podrán conseguir una vez superado el brote 6. Dos ideas:
@@ -259,5 +269,5 @@ De la parte 1, en T-073 (EN-01 a EN-09, cerradas). De las partes 2 y 3:
 | T-074 | El Invernadero nuevo: maquetas y la elegida |
 | T-075 | "Ada confía": las viñetas y el Refugio con supervivientes, sitio y el semillero |
 | T-076 | Encontrar supervivientes, los exploradores y enviar a alguien a otro refugio |
-| T-077 | El banco del taller y los recaderos |
+| T-077 | El banco del taller y los recaderos (hecha el 16 dic 2026, 0.25.0) |
 | T-081 | Los ingenios de Ada: la rueda dentada y los abrojos |

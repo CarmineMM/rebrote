@@ -1,6 +1,6 @@
 # [Refugio] El banco del taller y los recaderos
 
-- **Estado:** Pendiente
+- **Estado:** Completada (16 dic 2026, 0.25.0)
 - **Prioridad:** Baja (sus oficios piden 8 y 11 supervivientes: hacen falta los brotes 7 y 8)
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** T-076
@@ -33,45 +33,47 @@ Hoy (comprobado el 15 dic 2026, en 0.21.7):
 
 ## 4. Decisiones pendientes
 
+RC-01 a RC-04, cerradas por Carmine el 16 dic 2026 con la recomendación: a), aceptar, a) y a).
+
 Cerradas por Carmine el 15 dic 2026 (spec 10): los números de los dos oficios (RF-11), que el banco se abre con 8 supervivientes y los recaderos con 11 (RF-04), que se produce por rondas superadas (RF-02) y que la dificultad no cuenta con el Refugio (RF-09).
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| RC-01 | ¿Quién asoma? | a) Patty y Ada, alternando; b) siempre Ada; c) al azar | a) | Carmine |
-| RC-02 | ¿Qué dicen? | Dos o tres frases cada una, por ejemplo: Patty, "¡Hemos conseguido esto! Úsalo bien."; Ada, "Los recaderos han vuelto. Toma, [nombre]." | Aceptar o cambiar | Carmine |
-| RC-03 | ¿En qué rondas puede salir? | a) En cualquier preparación menos la de la ronda 1 (se acaba de empezar con el saldo entero); b) en todas | a) | Carmine |
-| RC-04 | ¿Y si esa preparación ya tiene un comentario de la historia? | a) El regalo sale después de él, no encima; b) se pierde | a) | Carmine |
+| RC-01 | ¿Quién asoma? | a) Patty y Ada, alternando; b) siempre Ada; c) al azar | a) | **Carmine (16 dic 2026): a)** |
+| RC-02 | ¿Qué dicen? | Dos o tres frases cada una, por ejemplo: Patty, "¡Hemos conseguido esto! Úsalo bien."; Ada, "Los recaderos han vuelto. Toma, [nombre]." | Aceptar o cambiar | **Carmine (16 dic 2026): Aceptada** |
+| RC-03 | ¿En qué rondas puede salir? | a) En cualquier preparación menos la de la ronda 1 (se acaba de empezar con el saldo entero); b) en todas | a) | **Carmine (16 dic 2026): a)** |
+| RC-04 | ¿Y si esa preparación ya tiene un comentario de la historia? | a) El regalo sale después de él, no encima; b) se pierde | a) | **Carmine (16 dic 2026): a)** |
 
 ## 5. Criterios de aceptación
 
 ### El banco del taller
 
-- [ ] Se abre con 8 supervivientes, y se avisa.
-- [ ] Al acabar una partida, la caja suma 1 engranaje por cada superviviente del banco y por cada 3 rondas superadas, hacia abajo.
-- [ ] La caja guarda hasta 20. Llena, no suma más.
-- [ ] "Recoger" pasa lo de la caja al saldo de engranajes. La pantalla de fin de partida dice lo que fue a la caja.
+- [x] Se abre con 8 supervivientes, y se avisa.
+- [x] Al acabar una partida, la caja suma 1 engranaje por cada superviviente del banco y por cada 3 rondas superadas, hacia abajo.
+- [x] La caja guarda hasta 20. Llena, no suma más.
+- [x] "Recoger" pasa lo de la caja al saldo de engranajes. La pantalla de fin de partida dice lo que fue a la caja.
 
 ### Los recaderos
 
-- [ ] Se abren con 11 supervivientes, y se avisa.
-- [ ] Al empezar la preparación de una ronda (RC-03), con n supervivientes en los recaderos al empezar el brote: 10 % de posibilidades por cada uno, hasta el 40 %.
-- [ ] Si sale: Patty o Ada (RC-01) asoman a la izquierda con su frase y el jugador recibe 25 monedas por cada recadero, hasta 100, que puede gastar en esa misma preparación.
-- [ ] Como mucho 2 regalos por brote.
-- [ ] El bocadillo no para el juego, espera si hay algo encima y no tapa a un comentario de la historia (RC-04). Las monedas se ven llegar al marcador.
-- [ ] La tirada y los regalos dados quedan en la partida: cargar una partida guardada no vuelve a tirar la misma preparación.
-- [ ] Sin nadie en los recaderos, nunca sale.
+- [x] Se abren con 11 supervivientes, y se avisa.
+- [x] Al empezar la preparación de una ronda (RC-03), con n supervivientes en los recaderos al empezar el brote: 10 % de posibilidades por cada uno, hasta el 40 %.
+- [x] Si sale: Patty o Ada (RC-01) asoman a la izquierda con su frase y el jugador recibe 25 monedas por cada recadero, hasta 100, que puede gastar en esa misma preparación.
+- [x] Como mucho 2 regalos por brote.
+- [x] El bocadillo no para el juego, espera si hay algo encima y no tapa a un comentario de la historia (RC-04). Las monedas se ven llegar al marcador.
+- [x] La tirada y los regalos dados quedan en la partida: cargar una partida guardada no vuelve a tirar la misma preparación.
+- [x] Sin nadie en los recaderos, nunca sale.
 
 ### Calidad
 
-- [ ] Reglas en `core`, puras y con test, con el azar por parámetro; números en `balance`, PROVISIONAL.
-- [ ] Sube `SAVE_VERSION` y, si hace falta, `PROGRESS_VERSION` (reglas 8 y 11).
-- [ ] La simulación da lo mismo que antes: el bot juega sin recaderos.
-- [ ] Sonidos con alternativas (regla 10): el regalo de los recaderos y recoger engranajes.
-- [ ] Textos en español e inglés (regla 6). La frase con el nombre del jugador va sin él si no lo tiene.
-- [ ] El bocadillo y el marcador se leen a 568 × 320.
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Reglas en `core`, puras y con test, con el azar por parámetro; números en `balance`, PROVISIONAL.
+- [x] Sube `SAVE_VERSION` y, si hace falta, `PROGRESS_VERSION` (reglas 8 y 11).
+- [x] La simulación da lo mismo que antes: el bot juega sin recaderos.
+- [x] Sonidos con alternativas (regla 10): el regalo de los recaderos y recoger engranajes.
+- [x] Textos en español e inglés (regla 6). La frase con el nombre del jugador va sin él si no lo tiene.
+- [x] El bocadillo y el marcador se leen a 568 × 320.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -95,3 +97,13 @@ Cerradas por Carmine el 15 dic 2026 (spec 10): los números de los dos oficios (
 3. Poner gente en los recaderos y jugar un brote: ver el regalo en alguna preparación y las monedas en el marcador.
 4. Recargar en mitad de esa preparación: no se repite.
 5. Pasar `npm run sim`: los resultados no cambian.
+
+## 9. Cómo quedó (16 dic 2026, 0.25.0)
+
+- **El banco** es como el semillero con otra moneda: `benchHarvest` y `collectBox` en `src/game/core/refuge.ts`, la caja en `Refuge.box` (`PROGRESS_VERSION` 10) y lo de cada partida en su cobro (`SeedPayout.bench`). En el Refugio, el cesto y la caja son el mismo componente (`Store`, en `RefugePanel.tsx`), y la victoria y la derrota dicen los dos (`SeedbedEarned`).
+- **Los recaderos** están en `src/game/core/runners.ts`: `stepRound` tira al empezar cada preparación (sin recaderos no gasta azar, así que `npm run sim` da las mismas tablas que antes) y el regalo espera en `MatchState.runners` (`SAVE_VERSION` 23) hasta que se ve. En pantalla: `BoardRemarks` junta los comentarios de la historia y el regalo (`useRunnerGift`, `RunnerBubble`), que reutiliza el bocadillo de los comentarios (`RemarkBubble`, ahora con `side`) abajo a la izquierda, al lado del panel de inventos si lo hay. Las monedas vuelan al marcador y la escena las cobra con `runnerGiftClaimed`.
+- **Si el ataque empieza antes de que se vea el regalo,** sigue esperando a la preparación siguiente (no se tira otro mientras tanto); si la partida acaba, se pierde. No lo decía la task: es lo que pide "nunca en mitad de un ataque".
+- **Móvil pequeño:** con 3 o 4 oficios abiertos, los cuatro van en una fila; "Un puesto más" se queda en "+" con su precio y el cesto y la caja, sin su barra. Con sitio para 8 o más, las camas, en una fila.
+- **Atajo:** `?refugio=N` (`guias/desarrollo.md`).
+- **De paso:** `BoardScene.ts` registra sus oyentes del `EventBus` con una lista, para no pasar de su tope de líneas; `App.tsx` deja los comentarios a `BoardRemarks`.
+- **`npm run sim`** ya fallaba antes de esta task en una comprobación del brote 3 (`brain` con `SHIELDED_STRONG`, `outbreaks.sim.ts:141`): sale igual antes y después.

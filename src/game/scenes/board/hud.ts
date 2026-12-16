@@ -29,6 +29,7 @@ export function roundInfo(match: MatchState): RoundInfo {
     notice: text().round.notices[outbreak]?.[round.index] ?? '',
     seeds: match.seeds.earned,
     powers: match.powers.map((slot) => slot.id),
+    runnerGift: match.runners.pending,
   };
   return info;
 }

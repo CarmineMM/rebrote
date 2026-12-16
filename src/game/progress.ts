@@ -5,7 +5,8 @@
  *
  * Desde T-066 cuenta tambien los regalos de consuelo recibidos por perder contra un jefe, desde T-073 los engranajes y
  * las mejoras compradas en el Taller de Ada, y desde T-075 el Refugio: sus supervivientes, su sitio, sus oficios y el cesto
- * del semillero; desde T-076, con los encontrados fuera en cada brote y quien es nuevo.
+ * del semillero; desde T-076, con los encontrados fuera en cada brote y quien es nuevo, y desde T-077, la caja del banco del
+ * taller.
  *
  * Es de cada jugador (T-034, ADR-0018): va en el hueco `progreso` de su perfil, aparte de la partida guardada
  * (`save.ts`). Ganar, perder o empezar una partida nueva no lo toca; se pierde al borrar el jugador.
@@ -23,10 +24,13 @@ import {
   REFUGE_STORY,
   addPost,
   collectBasket,
+  collectBox,
   fillBasket,
+  fillBox,
   growRoom,
   moveSurvivor,
   openRefuge,
+  refugeWithAtLeast,
   sanitizeRefuge,
   seeRefuge,
   sendAway,
@@ -55,8 +59,9 @@ export const PROGRESS_KEY = 'progreso';
  * 7 (T-073): los engranajes (`gears`) y las mejoras del Taller de Ada (`upgrades`).
  * 8 (T-075): el Refugio (`refuge`).
  * 9 (T-076): en el Refugio, los encontrados en cada brote (`found`) y quien es nuevo (`fresh` y `unseen`).
+ * 10 (T-077): en el Refugio, la caja del banco del taller (`box`).
  */
-export const PROGRESS_VERSION = 9;
+export const PROGRESS_VERSION = 10;
 
 /**
  * Las semillas, los poderes y los que se llevan son lo que la tienda mira y cambia (`Wallet`, `core/shop.ts`); los
@@ -153,17 +158,17 @@ export function giftsReceived(progress: Progress, id: string): number {
 /**
  * Apunta como acaba una partida (T-020): suma las semillas cobradas y, si gano, el jefe de su brote (`won`, su `id`); si
  * entre ellas iba un regalo de consuelo (T-066), uno mas recibido en su brote (`gift`, su `id`); los engranajes de la
- * victoria (T-073); y lo que el semillero echo al cesto del Refugio (`seedbed`, T-075). Sin nada que apuntar devuelve el
- * mismo progreso.
+ * victoria (T-073); y lo que el semillero echo al cesto del Refugio (`seedbed`, T-075) y el banco del taller a su caja
+ * (`bench`, T-077). Sin nada que apuntar devuelve el mismo progreso.
  */
-export function recordMatchEnd(progress: Progress, won: string | null, seeds: number, gift: string | null = null, gears = 0, seedbed = 0): Progress {
+export function recordMatchEnd(progress: Progress, won: string | null, seeds: number, gift: string | null = null, gears = 0, seedbed = 0, bench = 0): Progress {
   const defeated = won === null ? progress : recordDefeat(progress, won);
   const gifted = gift === null ? defeated : { ...defeated, gifts: { ...defeated.gifts, [gift]: Math.min(MAX_GIFTS, giftsReceived(defeated, gift) + 1) } };
   const balance = addSeeds(gifted.seeds, seeds);
   const seeded = balance === gifted.seeds ? gifted : { ...gifted, seeds: balance };
   const geared = addGears(seeded.gears, gears);
   const withGears = geared === seeded.gears ? seeded : { ...seeded, gears: geared };
-  const refuge = withGears.refuge ? fillBasket(withGears.refuge, seedbed) : null;
+  const refuge = withGears.refuge ? fillBox(fillBasket(withGears.refuge, seedbed), bench) : null;
   return refuge === withGears.refuge ? withGears : { ...withGears, refuge };
 }
 
@@ -172,7 +177,7 @@ export function recordMatchEnd(progress: Progress, won: string | null, seeds: nu
  * al Refugio (T-076), la hace entrar (o esperar de camino) y suma el encontrado a los de su brote.
  */
 export function recordPayout(progress: Progress, outbreak: string, payout: SeedPayout): Progress {
-  const ended = recordMatchEnd(progress, payout.won ? outbreak : null, payout.total, payout.giftSeeds > 0 ? outbreak : null, payout.gears, payout.seedbed);
+  const ended = recordMatchEnd(progress, payout.won ? outbreak : null, payout.total, payout.giftSeeds > 0 ? outbreak : null, payout.gears, payout.seedbed, payout.bench);
   const { survivors } = payout;
   if (!survivors || !ended.refuge || survivors.found + survivors.rescued <= 0) return ended;
   return { ...ended, refuge: welcomeFinds(ended.refuge, outbreak, survivors) };
@@ -301,11 +306,11 @@ export class ProgressKeeper {
 
   /**
    * Apunta como acabo una partida (T-020) en una sola escritura: las semillas cobradas, si gano, el jefe vencido, si
-   * llevaba regalo de consuelo, su brote (T-066), los engranajes (T-073) y lo del semillero (T-075). Sin nada que apuntar,
-   * no escribe nada.
+   * llevaba regalo de consuelo, su brote (T-066), los engranajes (T-073), lo del semillero (T-075) y lo del banco del taller
+   * (T-077). Sin nada que apuntar, no escribe nada.
    */
-  recordMatchEnd(won: string | null, seeds: number, gift: string | null = null, gears = 0, seedbed = 0): Progress {
-    return this.change((progress) => recordMatchEnd(progress, won, seeds, gift, gears, seedbed));
+  recordMatchEnd(won: string | null, seeds: number, gift: string | null = null, gears = 0, seedbed = 0, bench = 0): Progress {
+    return this.change((progress) => recordMatchEnd(progress, won, seeds, gift, gears, seedbed, bench));
   }
 
   /**
@@ -369,6 +374,22 @@ export class ProgressKeeper {
   /** Refugio (T-075): pasa lo del cesto del semillero al saldo de semillas. Con el cesto vacio, no escribe nada. */
   collectBasket(): ShopResult {
     return this.attempt((progress) => collectBasket(progress));
+  }
+
+  /** Refugio (T-077): pasa lo de la caja del banco del taller al saldo de engranajes. Con la caja vacia, no escribe nada. */
+  collectBox(): ShopResult {
+    return this.attempt((progress) => collectBox(progress));
+  }
+
+  /**
+   * Solo en desarrollo (T-077, `?refugio=N`): el Refugio con N supervivientes como poco, para probar los oficios que aun no
+   * se alcanzan jugando. Con bastante gente ya, no escribe nada.
+   */
+  devRefuge(count: number): Progress {
+    return this.change((progress) => {
+      const refuge = refugeWithAtLeast(progress.refuge, count);
+      return refuge === progress.refuge ? progress : { ...progress, refuge };
+    });
   }
 
   /** Refugio (T-076): se entra en el y lo nuevo deja de serlo. Sin nada nuevo, no escribe nada. */

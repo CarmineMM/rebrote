@@ -393,6 +393,22 @@ describe('fin de ronda', () => {
     expect(state.seeds).toEqual({ replay: false, rounds: 1, earned: seeds, payout: null });
   });
 
+  it('al empezar la preparacion siguiente, quiza vuelven los recaderos (T-077); sin ellos no se gasta azar', () => {
+    const withRunners = { ...lastGroupOut(2), jobs: { runners: 3 } };
+    const gift = stepRound(withRunners, 16, HOLE_X, () => 0).state.runners;
+    expect(gift).toEqual({ given: 1, rolled: 3, pending: { amount: 75, round: 3, speaker: 'patty' } });
+    let draws = 0;
+    const counting = () => {
+      draws++;
+      return 0;
+    };
+    stepRound(lastGroupOut(2), 16, HOLE_X, counting);
+    const without = draws;
+    draws = 0;
+    stepRound(withRunners, 16, HOLE_X, counting);
+    expect(draws).toBe(without + 1);
+  });
+
   it('cada ronda superada suma sus semillas a la partida, sin cobrarlas (T-020); la 1, con el premio de estreno (T-047)', () => {
     const cleared = stepRound(lastGroupOut(0), 16, HOLE_X, () => 0.999);
     // T-047 (R9-05): la ronda 1 del brote 1 da ademas otra tirada del tope de una ronda.

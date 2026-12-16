@@ -153,6 +153,8 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       // Sin nadie en el semillero, el cesto no suma (T-075).
       seedbed: 0,
       seedbedFull: false,
+      bench: 0,
+      benchFull: false,
       // Sin Refugio, no llega nadie ni hay exploradores (T-076).
       survivors: null,
       scouts: null,
@@ -185,6 +187,8 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
       gears: 0,
       seedbed: 0,
       seedbedFull: false,
+      bench: 0,
+      benchFull: false,
       survivors: null,
       scouts: null,
     });

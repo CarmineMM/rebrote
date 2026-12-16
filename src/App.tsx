@@ -1,7 +1,7 @@
 /**
  * Raiz de React (`App`): decide la pantalla (portada, Invernadero, tablero) y monta el HUD, los menus, las vinetas, los
  * tours y el lienzo de Phaser, hablando con el juego solo por `EventBus` (regla 3). Lleva tambien los atajos de
- * desarrollo de `?brote=`, `?poderes=` y `?nivelbase=`.
+ * desarrollo de `?brote=`, `?poderes=`, `?nivelbase=`, `?taller=` y `?refugio=`.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { CardId } from './game/core/match';
@@ -10,7 +10,7 @@ import { baseLevelFromParam } from './game/core/baseLevel';
 import { powersFromParam, type PowerId } from './game/core/powers';
 import { carriedLoadout } from './game/core/shop';
 import { upgradesFromParam } from './game/core/workshop';
-import { matchJobs } from './game/core/refuge';
+import { matchJobs, refugeCountFromParam } from './game/core/refuge';
 import { isGreenhouseOpen } from './game/core/route';
 import { NORMAL_SPEED, nextSpeed, type GameSpeed } from './game/core/speed';
 import { reachedAct } from './game/core/acts';
@@ -70,14 +70,13 @@ import { VictoryScreen } from './ui/VictoryScreen';
 import { CoinHint } from './ui/tour/CoinHint';
 import { TourOverlay } from './ui/tour/TourOverlay';
 import { useTours } from './ui/tour/useTours';
-import { RemarkBubble } from './ui/story/RemarkBubble';
+import { BoardRemarks } from './ui/story/BoardRemarks';
 import { isSpoken, nameAfterStory, storiesAt, storyMusicOf, type StoryId } from './ui/story/stories';
 import { CinematicOverlay } from './ui/story/CinematicOverlay';
 import { cinematicOf } from './game/view/cinematic/cinematics';
 import type { CinematicCutouts } from './game/view/portrait';
 import { STORY_MUSIC, type MusicTrackId } from './game/config/music';
 import { StoryOverlay } from './ui/story/StoryOverlay';
-import { useRemark } from './ui/story/useRemark';
 import { useStory } from './ui/story/useStory';
 import { BetaNotice } from './ui/beta/BetaNotice';
 import { RefugeNotice, useRefugeNotice } from './ui/refuge/RefugeNotice';
@@ -104,6 +103,9 @@ const DEV_BASE_LEVEL = import.meta.env.DEV ? baseLevelFromParam(new URLSearchPar
 /** Solo en desarrollo (T-073): con `?taller=3,5`, las ballestas de las partidas nuevas llevan esos pasos de la cuerda y del virote. */
 const DEV_UPGRADES = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('taller')) : null;
 
+/** Solo en desarrollo (T-077): con `?refugio=11`, el Refugio del jugador tiene como poco 11 supervivientes (`devRefuge`). */
+const DEV_REFUGE = import.meta.env.DEV ? refugeCountFromParam(new URLSearchParams(window.location.search).get('refugio')) : null;
+
 /** Escena que tiene que estar lista para cada pantalla. */
 const SCENE_OF: Record<GameScreen, string> = { title: SCENES.title, board: SCENES.board };
 
@@ -124,7 +126,8 @@ const SCENE_OF: Record<GameScreen, string> = { title: SCENES.title, board: SCENE
  * dice o salta las viñetas se queda con el apodo de Boxer. Boxer da los tours y cuenta que fue cada jefe antes de su
  * combate; lo nuevo lo presenta quien diga el brote (Boxer o Patty), y Patty esta en el Invernadero (T-032). Con el teclado en pantalla abierto, la viñeta y el panel del
  * menu se meten en lo que se ve (`useKeyboardArea`). En el brote 4 (T-043, el giro) hay ademas viñetas al empezar, en la
- * ronda 5 y al caer Morris, y comentarios de una linea en la preparacion que no paran el juego (`useRemark`). Al vencer
+ * ronda 5 y al caer Morris, y comentarios de una linea en la preparacion que no paran el juego (`BoardRemarks`), como el
+ * regalo de los recaderos del Refugio (T-077). Al vencer
  * al ultimo brote del juego sale una vez el aviso de beta (T-044), tras las viñetas y antes de la victoria; quien ya lo
  * habia vencido lo ve al entrar al Invernadero. Tras las de Melissa, antes, sale "¡Refugio abierto!" (T-075).
  */
@@ -295,15 +298,6 @@ export function App() {
   });
   // Tours de ayuda (T-013): esperan debajo de cualquier cosa que tape el juego.
   const tours = useTours({ player: playerList.active, onBoard, round, help: settings.help, covered: halted || needsLandscape, over });
-  // Comentarios de la historia (T-043): una frase en la preparacion, sin parar el juego. Esperan a que no haya nada encima,
-  // tampoco un tour, y salen aunque la ayuda este apagada (HG-07).
-  const remark = useRemark({
-    player: playerList.active,
-    onBoard,
-    round,
-    over,
-    covered: halted || needsLandscape || tours.tour !== null || !ready,
-  });
 
   // Version nueva del juego instalado (T-029, V-03): sola y en la portada, nunca en mitad de una partida ni de una viñeta.
   useUpdateWhenIdle(screen === 'title', storyOn);
@@ -385,7 +379,7 @@ export function App() {
   const refreshPlayer = useCallback(() => {
     setPlayerList(profiles.read());
     setSaved(readSave());
-    setProgress(playerProgress.read());
+    setProgress(DEV_REFUGE ? playerProgress.devRefuge(DEV_REFUGE) : playerProgress.read());
   }, []);
 
   // Al volver al menu (o al abrirlo), "Continuar" mira lo que hay guardado, y el Invernadero, el progreso (un jefe recien
@@ -698,19 +692,16 @@ export function App() {
 
       {tours.hintCoin && <CoinHint key={tours.hintCoin.id} coin={tours.hintCoin} />}
 
-      {onBoard && remark.remark && remark.outbreak && (
-        <RemarkBubble
-          key={`${remark.outbreak}:${remark.remark.id}`}
-          outbreak={remark.outbreak}
-          remark={remark.remark}
-          name={player.name}
-          hidden={remark.hidden}
-          leaving={remark.leaving}
-          onShown={remark.shown}
-          onDismiss={remark.dismiss}
-          onGone={remark.gone}
-        />
-      )}
+      {/* Comentarios de la historia (T-043) y el regalo de los recaderos (T-077): sin parar el juego, esperan a que no haya
+          nada encima, tampoco un tour, y salen aunque la ayuda este apagada (HG-07). */}
+      <BoardRemarks
+        player={playerList.active}
+        name={player.name}
+        onBoard={onBoard}
+        round={round}
+        over={over}
+        covered={halted || needsLandscape || tours.tour !== null || !ready}
+      />
 
       {story.story && story.step && storyCinematic && (
         <CinematicOverlay

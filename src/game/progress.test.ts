@@ -632,7 +632,61 @@ describe('progreso permanente: lo encontrado fuera y enviar a otro refugio (T-07
   });
 
   it('la version 8 (sin lo encontrado) se descarta (ADR-0014)', () => {
-    expect(PROGRESS_VERSION).toBe(9);
+    expect(PROGRESS_VERSION).toBeGreaterThan(8);
     expect(decodeProgress(JSON.stringify({ ...emptyProgress(), version: 8 }))).toBeNull();
+  });
+});
+
+describe('progreso permanente: el banco del taller (T-077)', () => {
+  const storeWith = (progress: Partial<ReturnType<typeof emptyProgress>>) =>
+    memoryStore({ [PROGRESS_KEY]: encodeProgress({ ...emptyProgress(), ...progress }) });
+  /** Una partida de Melissa recien ganada con `bench` en el banco, aun sin cobrar: 7 rondas superadas. */
+  const wonWith = (bench: number) => {
+    const match = createMatch(undefined, 0, 'melissa', true, undefined, 1, [], {}, { bench });
+    return { ...match, seeds: { ...match.seeds, rounds: 7 }, round: { ...match.round, phase: 'won' as const } };
+  };
+
+  it('4 en el banco, 7 rondas superadas: 8 engranajes a la caja, aparte de los de la victoria; recreada, no suma otra vez', () => {
+    const store = storeWith({ defeated: ['melissa'], refuge: openRefuge() });
+    const keeper = keeperOn(store);
+    const first = keeper.settleMatch(wonWith(4));
+    expect(first.match.seeds.payout).toMatchObject({ bench: 8, benchFull: false });
+    expect(first.progress.refuge?.box).toBe(8);
+    expect(first.progress.gears).toBe(first.match.seeds.payout?.gears);
+    expect(keeper.settleMatch(first.match).progress.refuge?.box).toBe(8);
+  });
+
+  it('con la caja en 15, una partida que daria 8 la deja en 20', () => {
+    const store = storeWith({ defeated: ['melissa'], refuge: { ...openRefuge(), box: 15 } });
+    const { match, progress } = keeperOn(store).settleMatch(wonWith(4));
+    expect(match.seeds.payout).toMatchObject({ bench: 5, benchFull: true });
+    expect(progress.refuge?.box).toBe(REFUGE.bench.box);
+  });
+
+  it('"Recoger" pasa la caja al saldo de engranajes; dos clics no cobran dos veces', () => {
+    const store = storeWith({ gears: 3, refuge: { ...openRefuge(), box: 12 } });
+    const keeper = keeperOn(store);
+    expect(keeper.collectBox().changed).toBe(true);
+    expect(keeper.collectBox().changed).toBe(false);
+    expect(keeperOn(store).read()).toMatchObject({ gears: 15, refuge: { box: 0 } });
+  });
+
+  it('la caja se guarda y vuelve igual; la version 9 (sin caja) se descarta (ADR-0014)', () => {
+    const progress = { ...emptyProgress(), refuge: { ...openRefuge(), box: 7 } };
+    expect(decodeProgress(encodeProgress(progress))).toEqual(progress);
+    expect(PROGRESS_VERSION).toBe(10);
+    expect(decodeProgress(JSON.stringify({ ...emptyProgress(), version: 9 }))).toBeNull();
+  });
+
+  it('en desarrollo, ?refugio=11 abre el Refugio con 11 supervivientes y no escribe si ya los hay', () => {
+    const store = storeWith({});
+    const keeper = keeperOn(store);
+    const refuge = keeper.devRefuge(11).refuge;
+    expect(refuge?.survivors).toBe(11);
+    expect(refuge?.opened).toEqual(['seedbed', 'scouts', 'bench', 'runners']);
+    expect(refuge?.jobs).toEqual({ seedbed: 2, scouts: 2, bench: 2, runners: 2 });
+    const writes = store.writes;
+    keeper.devRefuge(8);
+    expect(store.writes).toBe(writes);
   });
 });

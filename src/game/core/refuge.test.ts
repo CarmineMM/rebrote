@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { REFUGE, SEEDS } from '../config/balance';
+import { GEARS, REFUGE, SEEDS } from '../config/balance';
 import {
   addPost,
   arrive,
   basketRoom,
+  benchHarvest,
+  benchYield,
+  boxRoom,
   canMove,
+  collectBox,
+  fillBox,
+  isBoxFull,
+  refugeCountFromParam,
+  refugeWithAtLeast,
   collectBasket,
   fillBasket,
   freePosts,
@@ -280,9 +288,9 @@ describe('Refugio: lo guardado', () => {
   });
 
   it('de uno roto se queda con lo que cuadra', () => {
-    const refuge = sanitizeRefuge({ survivors: 3, room: 4, waiting: -1, posts: { seedbed: 9, scouts: 3 }, jobs: { seedbed: 5, bench: 1 }, opened: ['farm'], basket: 999 });
+    const refuge = sanitizeRefuge({ survivors: 3, room: 4, waiting: -1, posts: { seedbed: 9, scouts: 3 }, jobs: { seedbed: 5, bench: 1 }, opened: ['farm'], basket: 999, box: 999 });
     // Un sitio que no existe vuelve al de salida; los puestos que no caben, a los de salida.
-    expect(refuge).toEqual({ survivors: 3, waiting: 0, room: 3, posts: { scouts: 3 }, jobs: { seedbed: 2 }, opened: ['seedbed'], basket: 200, found: {}, fresh: {}, unseen: [] });
+    expect(refuge).toEqual({ survivors: 3, waiting: 0, room: 3, posts: { scouts: 3 }, jobs: { seedbed: 2 }, opened: ['seedbed'], basket: 200, box: REFUGE.bench.box, found: {}, fresh: {}, unseen: [] });
   });
 
   it('nunca mas gente trabajando que supervivientes', () => {
@@ -412,5 +420,58 @@ describe('Refugio: lo guardado de T-076', () => {
     expect(refuge?.found).toEqual({ michelangelo: 1, melissa: REFUGE.finds.perOutbreak });
     expect(refuge?.fresh).toEqual({ seedbed: 2, rest: 1, waiting: 1 });
     expect(refuge?.unseen).toEqual(['seedbed']);
+  });
+});
+
+describe('Refugio: el banco del taller y su caja (T-077, RF-11)', () => {
+  it('1 engranaje por superviviente por cada 3 rondas superadas, hacia abajo', () => {
+    expect(benchYield({ bench: 4 }, 7)).toBe(8);
+    expect(benchYield({ bench: 1 }, 2)).toBe(0);
+    expect(benchYield({ bench: 2 }, 6)).toBe(4);
+    expect(benchYield({ seedbed: 2 }, 9)).toBe(0);
+    expect(benchYield({ bench: 3 }, -1)).toBe(0);
+  });
+
+  it('la caja guarda hasta 20: llena, no suma mas', () => {
+    const refuge = openRefuge();
+    expect(boxRoom(null)).toBe(0);
+    expect(boxRoom(refuge)).toBe(REFUGE.bench.box);
+    expect(benchHarvest({ bench: 4 }, 7, 20)).toEqual({ stored: 8, full: false });
+    expect(benchHarvest({ bench: 4 }, 7, 5)).toEqual({ stored: 5, full: true });
+    expect(benchHarvest({ bench: 4 }, 7, 0)).toEqual({ stored: 0, full: true });
+    expect(benchHarvest({}, 7, 0)).toEqual({ stored: 0, full: false });
+    const full = fillBox(fillBox(refuge, 15), 15);
+    expect(full.box).toBe(REFUGE.bench.box);
+    expect(isBoxFull(full)).toBe(true);
+    expect(fillBox(full, 3)).toBe(full);
+  });
+
+  it('"Recoger" pasa la caja al saldo de engranajes sin pasar del tope; lo que no cabe se queda', () => {
+    const stash = { seeds: 0, gears: 4, refuge: { ...openRefuge(), box: 12 } };
+    expect(collectBox(stash)).toMatchObject({ gears: 16, refuge: { box: 0 } });
+    const rich = { ...stash, gears: GEARS.maxBalance - 5 };
+    expect(collectBox(rich)).toMatchObject({ gears: GEARS.maxBalance, refuge: { box: 7 } });
+    expect(collectBox({ ...stash, refuge: openRefuge() })).toEqual({ ...stash, refuge: openRefuge() });
+    expect(collectBox({ seeds: 0, gears: 0, refuge: null })).toEqual({ seeds: 0, gears: 0, refuge: null });
+  });
+});
+
+describe('Refugio: el atajo de desarrollo ?refugio=N (T-077)', () => {
+  it('lee un numero de 1 al sitio maximo', () => {
+    expect(refugeCountFromParam(null)).toBeNull();
+    expect(refugeCountFromParam('11')).toBe(11);
+    expect(refugeCountFromParam(' 8 ')).toBe(8);
+    expect(refugeCountFromParam('0')).toBeNull();
+    expect(refugeCountFromParam('16')).toBeNull();
+    expect(refugeCountFromParam('muchos')).toBeNull();
+  });
+
+  it('abre el Refugio si hace falta, hace sitio y trae a los que faltan', () => {
+    const refuge = refugeWithAtLeast(null, 11);
+    expect(refuge).toMatchObject({ survivors: 11, waiting: 0, room: 11 });
+    expect(refuge.opened).toEqual(TRADE_IDS);
+    expect(workers(refuge.jobs, 'runners')).toBe(2);
+    expect(refugeWithAtLeast(refuge, 5)).toBe(refuge);
+    expect(refugeWithAtLeast(openRefuge(), 8)).toMatchObject({ survivors: 8, room: 8 });
   });
 });

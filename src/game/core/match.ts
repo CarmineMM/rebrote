@@ -1,7 +1,8 @@
 /**
  * Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`),
  * `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`). Desde T-064, tambien lo montado:
- * los artilugios (`Crossbow`, en `gadgets.ts`). Desde T-075, el reparto del Refugio con que empezo (`jobs`).
+ * los artilugios (`Crossbow`, en `gadgets.ts`). Desde T-075, el reparto del Refugio con que empezo (`jobs`), y desde T-077,
+ * lo que van dando sus recaderos (`runners`).
  */
 import { BOARD, COSTS, LIVES, MINE, SHIELD, UPROOT } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
@@ -25,6 +26,7 @@ import {
 import { NO_BASE_LEVEL, isBaseLevel } from './baseLevel';
 import { NO_UPGRADES, isUpgrades, type Upgrades } from './workshop';
 import { NO_JOBS, isJobs, type Jobs } from './refuge';
+import { NO_RUNNERS, type Runners } from './runners';
 import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
 import { createCrossbow, gadgetMaxHp, isGadgetKind, type Bolt, type Crossbow, type GadgetKind } from './gadgets';
 import { loadoutSlots, type CarriedPower, type PowerSlot } from './powers';
@@ -134,6 +136,11 @@ export interface MatchState {
    */
   readonly jobs: Jobs;
   /**
+   * Los recaderos del Refugio (T-077, `runners.ts`): la ultima preparacion en que se tiro, los regalos dados y el que espera a
+   * salir. Sin nadie en los recaderos (`jobs`), nunca cambia.
+   */
+  readonly runners: Runners;
+  /**
    * Lo que la partida trae desbloqueado desde la ronda 1 por brotes posteriores ya vencidos (norma ES-03, T-037:
    * `carriedFeatures`). Se decide al empezarla y no cambia, aunque se venza otro brote con ella a medias.
    */
@@ -202,6 +209,7 @@ export function createMatch(
     baseLevel,
     upgrades: { ...upgrades },
     jobs: { ...jobs },
+    runners: NO_RUNNERS,
     carried: [...carried],
     round: createRound(outbreak, roundIndex),
     incomeMs: 0,

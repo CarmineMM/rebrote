@@ -722,6 +722,27 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [impact('footstep_grass_004', { gainDb: -3 }), impact('footstep_grass_001', { delayMs: 220, gainDb: -8 }), ui('minimize_004', { delayMs: 380, gainDb: -3 })],
     ],
   },
+  boxCollect: {
+    about: 'Recoger la caja del banco del taller (T-077): el pestillo de la caja, los engranajes que tintinean en la mano y un arpegio corto',
+    pick: [rpg('metalLatch', { gainDb: -4 }), impact('impactMetal_light_001', { delayMs: 110, gainDb: -8 }), impact('impactMetal_light_003', { delayMs: 200, gainDb: -9 }), ui('maximize_004', { delayMs: 260, gainDb: -4 })],
+    alternatives: [
+      [rpg('metalClick', { gainDb: -4 }), rpg('metalPot2', { delayMs: 120, lengthMs: 400, fadeOutMs: 200, gainDb: -10 }), ui('confirmation_002', { delayMs: 220, gainDb: -3 })],
+      [impact('impactMetal_light_000', { gainDb: -6 }), impact('impactMetal_light_002', { delayMs: 90, gainDb: -7 }), impact('impactMetal_light_004', { delayMs: 180, gainDb: -8 }), jingle('jingles_PIZZI02', { delayMs: 240, gainDb: -6 })],
+    ],
+  },
+  runnersGift: {
+    about: 'Los recaderos vuelven con monedas (T-077): unos pasos que llegan corriendo, la bolsa de monedas y una nota alegre',
+    pick: [
+      impact('footstep_wood_001', { gainDb: -8 }),
+      impact('footstep_wood_003', { delayMs: 120, gainDb: -6 }),
+      rpg('handleCoins', { delayMs: 260, lengthMs: 520, fadeOutMs: 220, gainDb: -3 }),
+      jingle('jingles_PIZZI04', { delayMs: 420, gainDb: -6 }),
+    ],
+    alternatives: [
+      [rpg('dropLeather', { gainDb: -4 }), rpg('handleCoins2', { delayMs: 120, lengthMs: 450, fadeOutMs: 200, gainDb: -3 }), ui('confirmation_001', { delayMs: 320, gainDb: -2 })],
+      [impact('footstep_grass_002', { gainDb: -5 }), impact('footstep_grass_000', { delayMs: 130, gainDb: -5 }), rpg('handleCoins', { delayMs: 240, lengthMs: 450, fadeOutMs: 220, gainDb: -4 }), jingle('jingles_STEEL02', { delayMs: 380, gainDb: -7 })],
+    ],
+  },
 };
 
 /**

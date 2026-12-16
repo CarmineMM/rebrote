@@ -2,12 +2,14 @@
  * Los comentarios de la historia (T-043, ADR-0019): una frase de un personaje en la preparacion de una ronda, en un
  * bocadillo pequeno en una esquina, que no para el juego y se va sola. Cuentan la historia sin frenarla: las vinetas
  * paran el juego y en un brote largo cansan (HG-01). Sin React ni Phaser: aqui solo que se dice, quien, con que cara y
- * cuando. Los textos estan en `story.remarks.<brote>` de `src/i18n/`.
+ * cuando. Los textos estan en `story.remarks.<brote>` de `src/i18n/`. Desde T-077, tambien la frase del regalo de los
+ * recaderos del Refugio (`runnerLine`), que sale en el mismo bocadillo.
  *
  * Anadir los de otro brote es anadir datos aqui y sus textos: ningun componente cambia.
  */
 import type { OutbreakId } from '../../game/core/outbreaks';
 import type { RoundPhase } from '../../game/core/rounds';
+import type { RunnerGift } from '../../game/core/runners';
 import type { CharacterId, Expression } from '../../game/view/characters/design';
 import type { Dictionary } from '../../i18n';
 import { typingDuration } from './typewriter';
@@ -69,6 +71,16 @@ export function remarkText(t: Dictionary, outbreak: OutbreakId, remark: Remark, 
   const lines = (t.story.remarks as Readonly<Partial<Record<OutbreakId, Readonly<Record<string, string | ((name: string | null) => string)>>>>>)[outbreak];
   const line = lines?.[remark.id];
   return typeof line === 'function' ? line(name) : (line ?? '');
+}
+
+/**
+ * La frase del regalo de los recaderos del Refugio (T-077, RC-02): la de su ronda entre las de quien lo trae, asi no
+ * cambia al recargar. Con el nombre del jugador, si la usa.
+ */
+export function runnerLine(t: Dictionary, gift: RunnerGift, name: string | null): string {
+  const lines = t.story.runners[gift.speaker];
+  const line = lines[gift.round % lines.length];
+  return typeof line === 'function' ? line(name) : line;
 }
 
 /**

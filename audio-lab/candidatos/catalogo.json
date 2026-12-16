@@ -4110,6 +4110,74 @@
           "recipes": []
         }
       ]
+    },
+    {
+      "id": "boxCollect",
+      "about": "Recoger la caja del banco del taller (T-077): el pestillo de la caja, los engranajes que tintinean en la mano y un arpegio corto",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 150,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/boxCollect",
+          "source": "Kenney RPG Audio: `metalLatch.ogg` (-4 dB) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (-8 dB, +110 ms) + Kenney Impact Sounds: `impactMetal_light_003.ogg` (-9 dB, +200 ms) + Kenney Interface Sounds: `maximize_004.ogg` (-4 dB, +260 ms)",
+          "seconds": 0.676
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/boxCollect/1",
+          "source": "Kenney RPG Audio: `metalClick.ogg` (-4 dB) + Kenney RPG Audio: `metalPot2.ogg` (recortado 0-400 ms, -10 dB, +120 ms) + Kenney Interface Sounds: `confirmation_002.ogg` (-3 dB, +220 ms)",
+          "seconds": 0.744,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/boxCollect/2",
+          "source": "Kenney Impact Sounds: `impactMetal_light_000.ogg` (-6 dB) + Kenney Impact Sounds: `impactMetal_light_002.ogg` (-7 dB, +90 ms) + Kenney Impact Sounds: `impactMetal_light_004.ogg` (-8 dB, +180 ms) + Kenney Music Jingles: `jingles_PIZZI02.ogg` (-6 dB, +240 ms)",
+          "seconds": 1.196,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "runnersGift",
+      "about": "Los recaderos vuelven con monedas (T-077): unos pasos que llegan corriendo, la bolsa de monedas y una nota alegre",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 400,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/runnersGift",
+          "source": "Kenney Impact Sounds: `footstep_wood_001.ogg` (-8 dB) + Kenney Impact Sounds: `footstep_wood_003.ogg` (-6 dB, +120 ms) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-520 ms, -3 dB, +260 ms) + Kenney Music Jingles: `jingles_PIZZI04.ogg` (-6 dB, +420 ms)",
+          "seconds": 0.984
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/runnersGift/1",
+          "source": "Kenney RPG Audio: `dropLeather.ogg` (-4 dB) + Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-450 ms, -3 dB, +120 ms) + Kenney Interface Sounds: `confirmation_001.ogg` (-2 dB, +320 ms)",
+          "seconds": 0.607,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/runnersGift/2",
+          "source": "Kenney Impact Sounds: `footstep_grass_002.ogg` (-5 dB) + Kenney Impact Sounds: `footstep_grass_000.ogg` (-5 dB, +130 ms) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-450 ms, -4 dB, +240 ms) + Kenney Music Jingles: `jingles_STEEL02.ogg` (-7 dB, +380 ms)",
+          "seconds": 1.767,
+          "recipes": []
+        }
+      ]
     }
   ]
 }

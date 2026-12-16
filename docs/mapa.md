@@ -181,6 +181,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `refuge.ts`: El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que trabajan.
 - `rounds.ts`: Rondas con guion (T-007).
 - `route.ts`: Ruta de brotes e Invernadero (T-019, ADR-0016): que brotes ve el jugador fuera de la partida y cual le toca.
+- `runners.ts`: Los recaderos del Refugio (T-077): en la preparacion de una ronda, quiza vuelven con monedas y Patty o Ada asoman a decirlo.
 - `seeds.ts`: Semillas (T-020): la moneda que el jugador se lleva de la partida, aparte de la de la partida (`MatchState.balance`).
 - `shop.ts`: Tienda (T-022; T-01 a T-04 decididas por Carmine el 22 nov 2026): donde se gastan las semillas (T-020).
 - `sleepers.ts`: Los jefes que esperan en el tablero desde la ronda 1 de su brote (T-056, T-061 y T-065): la estatua de Michelangelo y Melissa tras su escudo.
@@ -469,21 +470,24 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `FindsEarned.tsx`: Lo que se encontro fuera al ganar (T-076, `FindsEarned`), en la victoria, debajo de lo que guardo el semillero: un recuadro de lona con una fila por cosa, con su dibujo.
 - `RefugeNotice.tsx`: El aviso "¡Refugio abierto!" (T-075): al acabar (o saltar) las viñetas de "Ada confia", los supervivientes de Ada entran andando en una tarjeta, suena su llegada y se dice que ya estan en el Refugio del Invernadero.
 - `RefugePanel.tsx`: El Refugio (T-075, `RefugePanel`): lo que sale al ir a el en el Invernadero.
-- `SeedbedEarned.tsx`: Lo que el semillero del Refugio echo a su cesto al acabar la partida (T-075, `SeedbedEarned`), en la victoria y en la derrota.
+- `SeedbedEarned.tsx`: Lo que el Refugio guardo al acabar la partida (T-075, `SeedbedEarned`), en la victoria y en la derrota: el semillero en su cesto y, desde T-077, el banco del taller en su caja.
 - `SendAway.tsx`: Enviar a alguien a otro refugio (T-076, `SendConfirm`): la confirmacion que sale en el Refugio al tocar a quien se va, en el modo enviar.
 - `Survivor.tsx`: Los supervivientes del Refugio en SVG (T-075, SV-01), y el dibujo de cada oficio.
 
 ## src/ui/story/
 
+- `BoardRemarks.tsx`: Lo que se dice en el tablero sin parar el juego (`BoardRemarks`): los comentarios de la historia (T-043, `useRemark`) y el regalo de los recaderos del Refugio (T-077, `useRunnerGift`).
 - `CinematicOverlay.tsx`: La cinematica en pantalla (T-049, `CinematicOverlay`): el lienzo, el titulo de la escena y la franja con la narracion de Boxer, con el texto letra a letra (`captionParts`).
 - `Portrait.tsx`: Los personajes en la interfaz (T-031, T-032): los fotogramas del retrato, la cara que habla y parpadea, y el retrato pequeno y redondo (`Cameo`) que sale en los tours, en los avisos de desbloqueo y en la ficha del jefe.
-- `RemarkBubble.tsx`: Comentario de la historia en pantalla (T-043, HG-01, `RemarkBubble`): el retrato redondo de quien habla en la esquina de abajo a la derecha y un bocadillo pequeno con su frase, letra a letra y con su voz.
+- `RemarkBubble.tsx`: Comentario de la historia en pantalla (T-043, HG-01, `RemarkBubble`): el retrato redondo de quien habla en una esquina de abajo y un bocadillo pequeno con su frase, letra a letra y con su voz.
+- `RunnerBubble.tsx`: El regalo de los recaderos del Refugio en pantalla (T-077, `RunnerBubble`): Patty o Ada asoman abajo a la izquierda con su frase y las monedas que traen, y las monedas vuelan desde su retrato al marcador.
 - `StoryOverlay.tsx`: Una vineta de la historia (T-031, ADR-0019) sobre la escena oscurecida: el busto de quien habla, su nombre y el bocadillo.
 - `remarks.ts`: Los comentarios de la historia (T-043, ADR-0019): una frase de un personaje en la preparacion de una ronda, en un bocadillo pequeno en una esquina, que no para el juego y se va sola.
 - `speech.ts`: Lo que dicen Boxer y Patty fuera de las vinetas (T-032): quien presenta cada desbloqueo con que frase.
 - `stories.ts`: Las vinetas de la historia (T-031, ADR-0019): que secuencias hay, quien dice cada vineta y con que cara, y cuando sale cada secuencia.
 - `typewriter.ts`: Ritmo del texto de las viñetas (T-031, Y-07): sale letra a letra, con una pausa tras cada signo que corta la frase, y un toque lo completa de golpe.
 - `useRemark.ts`: Pone los comentarios de la historia en la preparacion de las rondas (T-043, `useRemark`): elige el que toca con `remarkAt`, lo apunta como visto al verse y lo retira al cerrarlo, acabarlo o empezar el ataque.
+- `useRunnerGift.ts`: Pone el regalo de los recaderos del Refugio en la preparacion (T-077, `useRunnerGift`).
 - `useStory.ts`: Pone en marcha las vinetas de la historia (T-031, ADR-0019).
 
 ## src/ui/tour/

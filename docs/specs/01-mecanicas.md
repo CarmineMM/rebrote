@@ -32,6 +32,8 @@
 | Sitio | Cuántos supervivientes caben en el Refugio ("3 de 3"); lo amplía Patty con semillas (T-075). En inglés, *room* |
 | Oficio, puesto | Cada lugar de trabajo del Refugio (semillero, exploradores, banco del taller y recaderos) y cada hueco de un oficio para un superviviente; los puestos los monta Ada con engranajes (T-075). En inglés, *job* y *spot*; en el código, `trade` y `posts` |
 | Semillero, cesto, recoger | El primer oficio: produce semillas por rondas superadas y las guarda en su cesto, de donde se recogen en el Refugio (T-075). En inglés, *seedbed*, *basket* y *collect* |
+| Banco del taller, caja | El tercer oficio, con 8 supervivientes: produce engranajes por rondas superadas y los guarda en su caja, de donde se recogen (T-077). En inglés, *workbench* y *box*; en el código, `bench` y `box` |
+| Recaderos, regalo | El cuarto oficio, con 11 supervivientes: en la preparación de una ronda, a veces vuelven con monedas y Patty o Ada asoman a dárselas al jugador (T-077). En inglés, *runners*; en el código, `runners` y `RunnerGift` |
 | Exploradores | El segundo oficio, con 5 supervivientes: al ganar un brote, quizá encuentran algo y se cobran más semillas (T-076). En inglés, *scouts* |
 | Encontrar (a un superviviente) | Lo que pasa a veces al ganar un brote del exterior: alguien se une al Refugio (T-076). Como mucho 2 por brote, contando los encontrados alguna vez. En el código, `finds` |
 | De camino | Quien ha llegado y no cabe en el Refugio: espera junto a las camas y entra al hacer sitio (T-075, T-076). En inglés, *on the way*; en el código, `waiting` |
