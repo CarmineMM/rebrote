@@ -1627,6 +1627,128 @@
       ]
     },
     {
+      "id": "brickStep",
+      "about": "Pisada del Brick (T-079): un golpe sordo y pesado con un roce de su plancha (tres variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.42,
+        "maxVoices": 2,
+        "minGapMs": 180,
+        "burst": 2,
+        "pitchJitter": 1.2,
+        "variants": 3
+      },
+      "pick": [
+        {
+          "url": "audio/brickStep-1",
+          "source": "Kenney Impact Sounds: `footstep_concrete_000.ogg` (velocidad 0.65, sin agudos por encima de 1800 Hz) + Kenney Impact Sounds: `impactPlate_light_000.ogg` (velocidad 0.6, -16 dB, +30 ms)",
+          "seconds": 0.629
+        },
+        {
+          "url": "audio/brickStep-2",
+          "source": "Kenney Impact Sounds: `footstep_concrete_001.ogg` (velocidad 0.65, sin agudos por encima de 1800 Hz) + Kenney Impact Sounds: `impactPlate_light_001.ogg` (velocidad 0.6, -16 dB, +30 ms)",
+          "seconds": 0.887
+        },
+        {
+          "url": "audio/brickStep-3",
+          "source": "Kenney Impact Sounds: `footstep_concrete_002.ogg` (velocidad 0.65, sin agudos por encima de 1800 Hz) + Kenney Impact Sounds: `impactPlate_light_002.ogg` (velocidad 0.6, -16 dB, +30 ms)",
+          "seconds": 0.672
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/brickStep/1",
+          "source": "Kenney Impact Sounds: `impactPunch_heavy_000.ogg` (velocidad 0.6, sin agudos por encima de 1400 Hz, -6 dB)",
+          "seconds": 0.878,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/brickStep/2",
+          "source": "Kenney Impact Sounds: `footstep_wood_001.ogg` (velocidad 0.55, sin agudos por encima de 1500 Hz) + Kenney RPG Audio: `metalLatch.ogg` (velocidad 0.7, -14 dB, +40 ms)",
+          "seconds": 0.452,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "brickBlock",
+      "about": "Semilla que rebota en el escudo del Brick (T-079): chapa que suena hueca, distinta del acorazado (tres variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.3,
+        "maxVoices": 3,
+        "minGapMs": 70,
+        "burst": 2,
+        "pitchJitter": 1.5,
+        "variants": 3
+      },
+      "pick": [
+        {
+          "url": "audio/brickBlock-1",
+          "source": "Kenney Impact Sounds: `impactPlate_medium_000.ogg` (velocidad 1.1)",
+          "seconds": 0.554
+        },
+        {
+          "url": "audio/brickBlock-2",
+          "source": "Kenney Impact Sounds: `impactPlate_medium_001.ogg` (velocidad 1.1)",
+          "seconds": 0.558
+        },
+        {
+          "url": "audio/brickBlock-3",
+          "source": "Kenney Impact Sounds: `impactPlate_medium_002.ogg` (velocidad 1.1)",
+          "seconds": 0.468
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/brickBlock/1",
+          "source": "Kenney Impact Sounds: `impactMetal_medium_000.ogg`",
+          "seconds": 0.269,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/brickBlock/2",
+          "source": "Kenney RPG Audio: `metalPot1.ogg` (velocidad 1.2, -2 dB)",
+          "seconds": 1.259,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "brickFall",
+      "about": "El Brick cae (T-079): su escudo se va de bruces contra el suelo con un estruendo de chapa",
+      "spec": {
+        "bus": "world",
+        "volume": 0.8,
+        "maxVoices": 2,
+        "minGapMs": 150,
+        "burst": 2,
+        "pitchJitter": 0.6,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/brickFall",
+          "source": "Kenney Impact Sounds: `impactPlate_heavy_002.ogg` (velocidad 0.7) + Kenney Impact Sounds: `footstep_concrete_003.ogg` (velocidad 0.6, -6 dB, +40 ms) + Kenney Impact Sounds: `impactMetal_heavy_001.ogg` (velocidad 0.8, -4 dB, +120 ms)",
+          "seconds": 0.706
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/brickFall/1",
+          "source": "Kenney Impact Sounds: `impactMetal_heavy_003.ogg` (velocidad 0.7) + Kenney Impact Sounds: `impactPunch_heavy_001.ogg` (-6 dB, +60 ms)",
+          "seconds": 0.491,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/brickFall/2",
+          "source": "Kenney RPG Audio: `metalPot3.ogg` (velocidad 0.6) + Kenney Impact Sounds: `impactPlate_heavy_004.ogg` (velocidad 0.8, +90 ms)",
+          "seconds": 1.476,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "elkClonerTalk",
       "about": "Elk Cloner suelta una rima en su bocadillo de pergamino (T-026): dos pitidos de Apple II",
       "spec": {

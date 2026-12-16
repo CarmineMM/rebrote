@@ -97,6 +97,20 @@ describe('Ada y Patty, sobre Melissa (T-065, ML-14)', () => {
   });
 });
 
+describe('Patty y Ada, sobre el Brick (T-079)', () => {
+  it('Patty en la preparacion de la ronda 1 del brote 7 y Ada en la de la 3', () => {
+    expect(remarkAt(at(0, 'prep', 'chernobyl'), [])).toEqual({ id: 'door', round: 0, speaker: 'patty', expression: 'doubtful' });
+    expect(remarkAt(at(2, 'prep', 'chernobyl'), [])).toEqual({ id: 'plate', round: 2, speaker: 'ada', expression: 'happy' });
+    expect(remarkAt(at(1, 'prep', 'chernobyl'), [])).toBeNull();
+  });
+
+  it('dicen lo de la spec 11 en español', () => {
+    const say = (id: string) => remarkText(text('es'), 'chernobyl', (REMARKS.chernobyl ?? []).find((remark) => remark.id === id) as Remark, null);
+    expect(say('door')).toBe('Eso no es un gusano. Es una puerta con patas.');
+    expect(say('plate')).toBe('Las semillas rebotan en la plancha. Un virote, no.');
+  });
+});
+
 describe('los textos de los comentarios (T-043)', () => {
   it.each(LANGUAGES)('%s: cada uno tiene su texto, corto', (language) => {
     const t = text(language);

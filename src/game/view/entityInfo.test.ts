@@ -329,3 +329,31 @@ describe('ficha de Morris y de lo que acelera la sobrecarga (T-042)', () => {
     expect(enemyInfo(enemy('morris'), true).tags.some((tag) => tag.text.startsWith('Sobrecarga'))).toBe(false);
   });
 });
+
+describe('ficha del Brick (T-079)', () => {
+  afterEach(() => setLanguage('es'));
+
+  it('su vida, su escudo, que cubre a las demas y con que se le responde', () => {
+    const info = enemyInfo(enemy('brick', 4));
+    expect(info).toMatchObject({ tone: 'brick', title: 'Brick', subtitle: 'Detrás de su plancha', hp: { max: Math.round(enemyMaxHp('brick', 4)) } });
+    expect(stat(info, 'Escudo')).toEqual({ label: 'Escudo', value: 'Las semillas le hacen el 50 %', note: 'el virote, la quemadura, las minas, la granada y el hielo le llegan enteros' });
+    expect(stat(info, 'A cubierto')?.value).toBe('Las demás tropas, detrás');
+    expect(stat(info, 'Se le responde')?.value).toBe('Con la ballesta o el fuego');
+    expect(stat(info, 'Velocidad')?.value).toBe('0,08 casillas/s');
+    expect(info.about).toMatch(/el 50 % de su daño/);
+    expect(info.about).toMatch(/ballesta/);
+  });
+
+  it('la tropa que va a cubierto lo dice en su pastilla; las demas, no', () => {
+    expect(enemyInfo(enemy('copycat'), false, true).tags).toContainEqual({ text: 'A cubierto tras un Brick', tone: 'calm' });
+    expect(enemyInfo(enemy('copycat')).tags.some((tag) => tag.text.startsWith('A cubierto'))).toBe(false);
+  });
+
+  it('en ingles', () => {
+    setLanguage('en');
+    const info = enemyInfo(enemy('brick', 4));
+    expect(info).toMatchObject({ title: 'Brick', subtitle: 'Behind its iron plate' });
+    expect(stat(info, 'Shield')?.value).toBe('Seeds deal 50%');
+    expect(enemyInfo(enemy('copycat'), false, true).tags).toContainEqual({ text: 'In cover behind a Brick', tone: 'calm' });
+  });
+});

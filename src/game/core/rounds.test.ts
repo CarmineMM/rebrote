@@ -151,10 +151,12 @@ describe('guion de las rondas (datos)', () => {
     for (const outbreak of OUTBREAKS.slice(1)) expect(outbreak.troopLevelCap, outbreak.id).toBeUndefined();
   });
 
-  it('T-035: en los brotes 1 y 2 ninguna tropa al azar pasa del nivel 9; el 10 solo lo llevan los aliados de los jefes', () => {
-    for (const outbreak of OUTBREAKS) {
+  it('T-035: hasta el brote 6 ninguna tropa al azar pasa del nivel 9 y el 10 solo lo llevan los aliados de los jefes; desde el 7, llegan al 10', () => {
+    const highFrom = OUTBREAKS.findIndex((outbreak) => outbreak.id === 'chernobyl');
+    for (const [number, outbreak] of OUTBREAKS.entries()) {
+      const top = number < highFrom ? 9 : 10;
       outbreak.rounds.forEach((round, index) => {
-        if (round.levels) expect(Math.max(...Object.keys(round.levels).map(Number))).toBeLessThanOrEqual(9);
+        if (round.levels) expect(Math.max(...Object.keys(round.levels).map(Number)), outbreak.id).toBeLessThanOrEqual(top);
         for (const group of round.groups) {
           if (group.level === undefined || group.level <= 9) continue;
           expect(group.level).toBe(10);

@@ -1,6 +1,6 @@
 # [Tropas] El Brick: un escudo con patas, y las tropas que se ponen a cubierto
 
-- **Estado:** Pendiente
+- **Estado:** Completada (16 dic 2026, 0.26.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-078
@@ -47,45 +47,47 @@ Cerrado por Carmine el 15 dic 2026: la tropa (lenta, con escudo, mucha vida y po
 | BK-05 | ¿Qué ignora el escudo? | a) El virote, la quemadura, las minas, la granada y el frenado del hielo; solo para la mitad del daño del golpe de la semilla. b) También reduce las explosiones | a) | Carmine |
 | BK-06 | ¿Y los versos, los ocultos y demás reglas viejas? | Propuesta: el Brick no se oculta, no salta y no deja copia; la sobrecarga de Morris lo acelera como a los demás si se rejuega con Bricks (no pasa: solo sale en su brote) | La propuesta | Carmine |
 
+Cerradas por Carmine el 16 dic 2026 con la recomendación: BK-01 y BK-03 a BK-06. Ese mismo día decidió también que desde el brote 7 ninguna tropa baja del nivel 8, el Brick tampoco (B7-04 lo ponía del 4 al 7), y que las de al azar llegan al 10 (`from8to10`). BK-02 sigue abierta: las tres propuestas están en la galería y el juego lleva la A (la cochinilla con plancha, `BRICK_DESIGN` en `src/game/view/brickArt.ts`) hasta que Carmine elija; cambiarla es una línea.
+
 ## 5. Criterios de aceptación
 
 ### El Brick
 
-- [ ] Tiene los números de la spec 11 (1000 de vida, 0,08 casillas/s, 20 de mordisco, 40 monedas), PROVISIONAL, en `balance`.
-- [ ] Una semilla le quita la mitad de su daño. El efecto de la semilla (quemar o frenar) se le aplica entero.
-- [ ] El virote, la quemadura, la mina, la granada y el muro de hielo le afectan como a cualquier otra tropa (BK-05).
-- [ ] Muerde lo sembrado como las demás, despacio.
-- [ ] Sale en las rondas 1 a 7 del brote 7 con los niveles de B7-04 (T-078): solo en la 1, y desde la 2 con tropas que salen justo después por su carril.
+- [x] Tiene los números de la spec 11 (1000 de vida, 0,08 casillas/s, 20 de mordisco, 40 monedas), PROVISIONAL, en `balance`.
+- [x] Una semilla le quita la mitad de su daño. El efecto de la semilla (quemar o frenar) se le aplica entero.
+- [x] El virote, la quemadura, la mina, la granada y el muro de hielo le afectan como a cualquier otra tropa (BK-05).
+- [x] Muerde lo sembrado como las demás, despacio.
+- [x] Sale en las rondas 1 a 7 del brote 7 con los niveles de B7-04 (T-078): solo en la 1, y desde la 2 con tropas que salen justo después por su carril.
 
 ### Ponerse a cubierto
 
-- [ ] Una tropa que camina y alcanza a un Brick en su carril se queda detrás de él, a su paso, sin adelantarlo (BK-03).
-- [ ] Detrás de un Brick caben varias, en fila; las semillas le dan siempre al Brick mientras vaya delante.
-- [ ] El virote le da entero al Brick y un tercio a cada una de las 3 siguientes.
-- [ ] Si el Brick cae, las que iban a cubierto siguen a su paso de siempre.
-- [ ] Con el Brick parado mordiendo, las de detrás se paran; el escupidor escupe por encima (BK-04).
-- [ ] El Skipper no se pone a cubierto: salta.
-- [ ] En un brote sin Bricks no cambia nada: los brotes 1 a 6 dan lo mismo en `npm run sim`.
+- [x] Una tropa que camina y alcanza a un Brick en su carril se queda detrás de él, a su paso, sin adelantarlo (BK-03).
+- [x] Detrás de un Brick caben varias, en fila; las semillas le dan siempre al Brick mientras vaya delante.
+- [x] El virote le da entero al Brick y un tercio a cada una de las 3 siguientes.
+- [x] Si el Brick cae, las que iban a cubierto siguen a su paso de siempre.
+- [x] Con el Brick parado mordiendo, las de detrás se paran; el escupidor escupe por encima (BK-04).
+- [x] El Skipper no se pone a cubierto: salta.
+- [x] En un brote sin Bricks no cambia nada: los brotes 1 a 6 dan lo mismo en `npm run sim`.
 
 ### Se ve, se oye y se cuenta
 
-- [ ] Tres propuestas en `/proposals/bichos.html` (BK-02) y la elegida en el juego, con el color de su brote. Camina pesado, el escudo se ve desde lejos y se abolla con el daño.
-- [ ] La semilla que le da al escudo rebota con un destello y suena a chapa; el número de daño sale a la mitad. El virote lo atraviesa con su destello de siempre.
-- [ ] La tropa a cubierto se ve agachada detrás.
-- [ ] Sonidos nuevos con alternativas (regla 10): sus pasos, la semilla en el escudo y su caída.
-- [ ] Su ficha: vida, "Escudo: las semillas le hacen la mitad", "Las demás tropas se ponen a cubierto detrás" y con qué se le responde.
-- [ ] La primera vez que sale, el aviso de tropa nueva de siempre, y los comentarios de Patty (ronda 1) y Ada (ronda 3) de la spec 11.
+- [x] Tres propuestas en `/proposals/bichos.html` (BK-02) y la elegida en el juego, con el color de su brote. Camina pesado, el escudo se ve desde lejos y se abolla con el daño. *(Pestañas "Brick" y "Brick en el tablero". Mientras Carmine no elija, el juego lleva la A. Es de Hierro de nacimiento: en su brote no lleva variante.)*
+- [x] La semilla que le da al escudo rebota con un destello y suena a chapa; el número de daño sale a la mitad. El virote lo atraviesa con su destello de siempre. *(El juego no pinta números de daño: sube un "½" sobre el escudo.)*
+- [x] La tropa a cubierto se ve agachada detrás.
+- [x] Sonidos nuevos con alternativas (regla 10): sus pasos, la semilla en el escudo y su caída.
+- [x] Su ficha: vida, "Escudo: las semillas le hacen la mitad", "Las demás tropas se ponen a cubierto detrás" y con qué se le responde.
+- [x] La primera vez que sale, el aviso de tropa nueva de siempre, y los comentarios de Patty (ronda 1) y Ada (ronda 3) de la spec 11.
 
 ### Calidad
 
-- [ ] Reglas en un archivo nuevo de `core` (no en `combat.ts`), puras y con test: el escudo con cada tipo de daño, la fila, el Brick que cae y el que se para.
-- [ ] Si cambia `MatchState`, sube `SAVE_VERSION` (regla 8).
-- [ ] Simulación del brote 7 sin jefe, con y sin ballestas, con nivel base 1, 3 y 5: duración de cada ronda y victorias, anotadas en la spec 11. Ninguna ronda pasa de 4 minutos.
-- [ ] El bot sabe responder a una columna (ballesta en ese carril o fuego).
-- [ ] Textos en español e inglés (regla 6); `mecanicas/enemigos.md` al día.
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12: una unidad nueva que cambia el modo de juego, versión menor) y línea nueva en `CHANGELOG.md`.
+- [x] Reglas en un archivo nuevo de `core` (no en `combat.ts`), puras y con test: el escudo con cada tipo de daño, la fila, el Brick que cae y el que se para.
+- [x] Si cambia `MatchState`, sube `SAVE_VERSION` (regla 8). *(No cambia: quién va a cubierto se deduce de las posiciones, `coveredIds`.)*
+- [x] Simulación del brote 7 sin jefe, con y sin ballestas, con nivel base 1, 3 y 5: duración de cada ronda y victorias, anotadas en la spec 11. Ninguna ronda pasa de 4 minutos. *(Con los niveles de B7-04, la más larga, 144 s, y con nivel base 3 se gana 3 de 10. Después Carmine subió las tropas del brote 7 en adelante al 8 como mínimo, el Brick incluido, y al 10 como máximo: la más larga, 155 s, y con nivel base 5 se gana 1 de 10. Queda anotado en la spec 11 para que decida.)*
+- [x] El bot sabe responder a una columna (ballesta en ese carril o fuego).
+- [x] Textos en español e inglés (regla 6); `mecanicas/enemigos.md` al día.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12: una unidad nueva que cambia el modo de juego, versión menor) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 

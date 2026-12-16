@@ -34,6 +34,7 @@ interface CatalogSound {
 
 /** Los grupos de la pagina, con lo ultimo arriba. Un efecto que no este en ninguno sale en "Otros" (`groups`). */
 const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
+  { title: 'El Brick (T-079)', ids: ['brickStep', 'brickBlock', 'brickFall'] },
   { title: 'El banco del taller y los recaderos (T-077)', ids: ['boxCollect', 'runnersGift'] },
   { title: 'Lo de fuera (T-076)', ids: ['survivorFound', 'scoutsFind', 'survivorFarewell'] },
   { title: 'Refugio (T-075)', ids: ['survivorsArrive', 'survivorMove', 'basketCollect', 'refugeExpand'] },

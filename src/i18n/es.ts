@@ -473,14 +473,14 @@ export const es = {
         '¡Melissa se prepara! En la próxima suelta el escudo y salta hacia la salida',
         '¡La última! Acorazados por los cinco carriles y Melissa a saltos: que no llegue a la salida',
       ],
-      // T-078: el guion PROVISIONAL del brote 7, con las tropas que recluta Chernobyl, hasta T-079 (el Brick) y T-080 (el jefe).
+      // T-079: el guion del brote 7 con el Brick (T-078 trajo las tropas que recluta Chernobyl); el jefe llega con T-080.
       chernobyl: [
-        'Vuelven los Copycat, reclutados por Chernobyl: cada uno deja su copia al caer',
-        'Más Copycat, y más seguidos: que sus copias no se te cuelen',
-        'Vuelve el Copycat escupidor: un escudo delante para sus escupitajos',
-        'Vuelve el Skipper: una puerta en cada carril',
-        'Vuelve el Copycat acorazado: minas de fuego para los que aguantan',
-        'Por tres carriles a la vez: reparte tus defensas',
+        '¡Llega el Brick! Tus semillas rebotan en su plancha y los virotes la atraviesan. Vuelven también los Copycat',
+        'Los Copycat se ponen a cubierto detrás del Brick: tus semillas le dan antes a él',
+        'Vuelve el Copycat escupidor, y escupe por encima del Brick: un escudo delante para sus escupitajos',
+        'Columnas en dos carriles, y vuelve el Skipper: ese salta por encima del Brick',
+        'Vuelve el Copycat acorazado, en columnas de tres: fuego y minas para lo que aguanta',
+        'Columnas por tres carriles a la vez: la ballesta, donde más falte',
         'Cada vez más tropas, y más fuertes. No dejes ningún carril sin defensa',
         '¡La última! Todo a la vez por los cinco carriles',
       ],
@@ -907,6 +907,11 @@ export const es = {
       melissa: {
         bolts: 'Las balas chocan con su escudo. Mis virotes, no.',
         bossy: 'Me gusta tenerla cerca. Aunque sea un poco mandona.',
+      },
+      // T-079: Patty ve llegar el primer Brick en la ronda 1 y Ada da la pista en la 3.
+      chernobyl: {
+        door: 'Eso no es un gusano. Es una puerta con patas.',
+        plate: 'Las semillas rebotan en la plancha. Un virote, no.',
       },
     },
     /** Para cerrar un comentario antes de tiempo (lectores de pantalla). */
@@ -1552,6 +1557,16 @@ export const es = {
       toFirst: (damage: string) => `${damage} al primero`,
       pierces: 'Atraviesa',
       piercesValue: (count: number) => `Un tercio a los ${count} siguientes`,
+      /** El Brick (T-079, BK-05): lo que para su escudo, las tropas que se ponen a cubierto detras y como se le responde. */
+      brickShield: 'Escudo',
+      brickShieldValue: (share: string) => `Las semillas le hacen el ${share}`,
+      brickShieldNote: 'el virote, la quemadura, las minas, la granada y el hielo le llegan enteros',
+      cover: 'A cubierto',
+      coverValue: 'Las demás tropas, detrás',
+      coverNote: 'las que lo alcanzan en su carril van tras él, a su paso: tus semillas le dan antes a él',
+      counter: 'Se le responde',
+      counterValue: 'Con la ballesta o el fuego',
+      counterNote: 'el virote lo atraviesa y llega a los de detrás; las minas y la granada también le hacen todo',
     },
     tags: {
       waiting: 'Esperando a un enemigo',
@@ -1592,6 +1607,8 @@ export const es = {
       buried: 'Bajo tierra: no le dan las balas',
       /** Una tropa de un brote anterior que vuelve con el color del brote que la recluta (T-041, MT-02). */
       recruited: (boss: string) => `Reclutado por ${boss}`,
+      /** A cubierto detras de un Brick (T-079): las semillas le dan antes al Brick. */
+      inCover: 'A cubierto tras un Brick',
     },
     shooter: {
       title: { plain: 'Disparadora', fire: 'Disparadora de fuego', ice: 'Disparadora de hielo', shield: 'Disparadora con escudo' },
@@ -1658,6 +1675,8 @@ export const es = {
         lurkerSpitter: 'Lurker escupidor',
         lurkerArmored: 'Lurker acorazado',
         skipper: 'Skipper',
+        /** Tropa del brote 7 (T-079). */
+        brick: 'Brick',
         /** Jefe del brote 3 (T-039). */
         brain: 'Brain',
         /** Jefe del brote 4 (T-042). */
@@ -1681,6 +1700,7 @@ export const es = {
         lurkerSpitter: 'Escupe desde la sombra',
         lurkerArmored: 'Con placas de sectores',
         skipper: 'Salta por encima de todo',
+        brick: 'Detrás de su plancha',
         clone: 'Pequeña y débil',
         boss: (outbreak: number) => `Jefe del brote ${outbreak}`,
         bossEnraged: (outbreak: number) => `Jefe del brote ${outbreak} · fase 2`,
@@ -1717,6 +1737,8 @@ export const es = {
           `Llega oculto como el Lurker y las plantas lo ven a ${cells} casillas. Tiene cuatro veces su vida y va más lento. Se le caen las placas al perder vida.`,
         skipper: (cells: string) =>
           `Avanza a saltos de ${cells} casillas por encima de plantas y minas y solo lo para un escudo, al que muerde. En el aire no le dan las balas: hay que pillarlo en tierra.`,
+        brick: (share: string) =>
+          `Lentísimo y durísimo, avanza detrás de una plancha de hierro: las semillas le hacen el ${share} de su daño, aunque el fuego y el hielo que llevan le llegan enteros. Las demás tropas que lo alcanzan se ponen a cubierto detrás. Se le responde con la ballesta, que lo atraviesa y llega a los de detrás, con el fuego, las minas y la granada.`,
         brain: (cells: string) =>
           `Avanza oculto, a saltos de ${cells} casillas por encima de plantas y minas, y las plantas no le apuntan. Solo lo para un escudo: cae delante, se descubre y lo muerde. Una mina o la granada que estalla a su lado también lo descubre un rato. Si cruza el jardín, se pierde la partida.`,
         morris:

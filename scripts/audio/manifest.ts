@@ -365,6 +365,31 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [sfxr('decloak'), ui('glitch_002', { gainDb: -8 })],
     alternatives: [scifi('forceField_001', { lengthMs: 450, fadeOutMs: 220, gainDb: -3 }), digital('phaserUp2', { lengthMs: 360, fadeOutMs: 160, gainDb: -3 })],
   },
+  brickStep: {
+    about: 'Pisada del Brick (T-079): un golpe sordo y pesado con un roce de su plancha (tres variantes)',
+    pick: [0, 1, 2].map((i) => [impact(`footstep_concrete_00${i}`, { rate: 0.65, lowpassHz: 1800 }), impact(`impactPlate_light_00${i}`, { rate: 0.6, delayMs: 30, gainDb: -16 })]),
+    alternatives: [
+      impact('impactPunch_heavy_000', { rate: 0.6, gainDb: -6, lowpassHz: 1400 }),
+      [impact('footstep_wood_001', { rate: 0.55, lowpassHz: 1500 }), rpg('metalLatch', { delayMs: 40, rate: 0.7, gainDb: -14 })],
+    ],
+  },
+  brickBlock: {
+    about: 'Semilla que rebota en el escudo del Brick (T-079): chapa que suena hueca, distinta del acorazado (tres variantes)',
+    pick: [0, 1, 2].map((i) => impact(`impactPlate_medium_00${i}`, { rate: 1.1 })),
+    alternatives: [impact('impactMetal_medium_000'), rpg('metalPot1', { rate: 1.2, gainDb: -2 })],
+  },
+  brickFall: {
+    about: 'El Brick cae (T-079): su escudo se va de bruces contra el suelo con un estruendo de chapa',
+    pick: [
+      impact('impactPlate_heavy_002', { rate: 0.7 }),
+      impact('footstep_concrete_003', { delayMs: 40, rate: 0.6, gainDb: -6 }),
+      impact('impactMetal_heavy_001', { delayMs: 120, rate: 0.8, gainDb: -4 }),
+    ],
+    alternatives: [
+      [impact('impactMetal_heavy_003', { rate: 0.7 }), impact('impactPunch_heavy_001', { delayMs: 60, gainDb: -6 })],
+      [rpg('metalPot3', { rate: 0.6 }), impact('impactPlate_heavy_004', { delayMs: 90, rate: 0.8 })],
+    ],
+  },
   elkClonerTalk: {
     about: 'Elk Cloner suelta una rima en su bocadillo de pergamino (T-026): dos pitidos de Apple II',
     pick: sfxr('chirp'),

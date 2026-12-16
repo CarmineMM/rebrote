@@ -62,6 +62,13 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `clone` | Kenney Digital Audio: `phaseJump2.ogg` (recortado 0-320 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `hop` | jsfxr: receta `boing` + Kenney Impact Sounds: `footstep_grass_000.ogg` (recortado 0-180 ms, -8 dB) | CC0 1.0 (Kenney, www.kenney.nl) + propio, generado con jsfxr (dominio público) |
 | `reveal` | jsfxr: receta `decloak` + Kenney Interface Sounds: `glitch_002.ogg` (-8 dB) | CC0 1.0 (Kenney, www.kenney.nl) + propio, generado con jsfxr (dominio público) |
+| `brickStep-1` | Kenney Impact Sounds: `footstep_concrete_000.ogg` (velocidad 0.65, sin agudos por encima de 1800 Hz) + Kenney Impact Sounds: `impactPlate_light_000.ogg` (velocidad 0.6, -16 dB, +30 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `brickStep-2` | Kenney Impact Sounds: `footstep_concrete_001.ogg` (velocidad 0.65, sin agudos por encima de 1800 Hz) + Kenney Impact Sounds: `impactPlate_light_001.ogg` (velocidad 0.6, -16 dB, +30 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `brickStep-3` | Kenney Impact Sounds: `footstep_concrete_002.ogg` (velocidad 0.65, sin agudos por encima de 1800 Hz) + Kenney Impact Sounds: `impactPlate_light_002.ogg` (velocidad 0.6, -16 dB, +30 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `brickBlock-1` | Kenney Impact Sounds: `impactPlate_medium_000.ogg` (velocidad 1.1) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `brickBlock-2` | Kenney Impact Sounds: `impactPlate_medium_001.ogg` (velocidad 1.1) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `brickBlock-3` | Kenney Impact Sounds: `impactPlate_medium_002.ogg` (velocidad 1.1) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `brickFall` | Kenney Impact Sounds: `impactPlate_heavy_002.ogg` (velocidad 0.7) + Kenney Impact Sounds: `footstep_concrete_003.ogg` (velocidad 0.6, -6 dB, +40 ms) + Kenney Impact Sounds: `impactMetal_heavy_001.ogg` (velocidad 0.8, -4 dB, +120 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `elkClonerTalk` | jsfxr: receta `chirp` | propio, generado con jsfxr (dominio público) |
 | `poemWarn` | jsfxr: receta `swell` + Kenney Music Jingles: `jingles_SAX07.ogg` (velocidad 0.8, -6 dB) | CC0 1.0 (Kenney, www.kenney.nl) + propio, generado con jsfxr (dominio público) |
 | `poem` | Kenney Music Jingles: `jingles_PIZZI16.ogg` + Kenney Impact Sounds: `impactBell_heavy_000.ogg` (-8 dB) | CC0 1.0 (Kenney, www.kenney.nl) |

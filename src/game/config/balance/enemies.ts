@@ -80,6 +80,28 @@ export const HOP = {
   crouchMs: 350,
 } as const;
 
+/**
+ * El escudo del Brick (T-079; BK-05, Carmine, 16 dic 2026): una plancha delante que deja pasar `seedShare` del dano del golpe
+ * de cada semilla. Lo que deja la semilla (quemar o frenar) le llega entero, y lo demas (el virote, la quemadura, las minas, la
+ * granada y el muro de hielo) no mira el escudo. No se rompe ni se quita. PROVISIONAL.
+ */
+export const BRICK = {
+  /** Las tropas que llevan el escudo delante. */
+  kinds: ['brick'],
+  /** Parte del dano de una semilla que pasa el escudo: la mitad. */
+  seedShare: 0.5,
+} as const;
+
+/**
+ * Ponerse a cubierto (T-079; BK-03 y BK-04, Carmine, 16 dic 2026): la tropa que camina y alcanza a un Brick en su carril (o a
+ * la ultima de su fila) se queda detras, a su paso, sin adelantarla. Lo que se arriman: de centro a centro, la mitad de cada
+ * una menos `overlap`, para que se lean pegadas. PROVISIONAL.
+ */
+export const COVER = {
+  /** Casillas que se solapan dos tropas seguidas de la fila. */
+  overlap: 0.12,
+} as const;
+
 /** Vida de los Lurker respecto a su pareja del brote 1 (T-038, LK-09, ajustada con `npm run sim`). PROVISIONAL. */
 const LURKER_HP = 0.75;
 
@@ -335,6 +357,27 @@ export const ENEMIES = {
     /** Cabe en su casilla, como la estatua: su escudo queda dentro de ella. */
     halfLength: 0.45,
   },
+  /**
+   * El Brick (T-079, BK-01 a BK-06), la tropa del brote 7: lentisimo, durisimo y con un escudo delante que para la mitad de
+   * las semillas (`BRICK`). Muerde lo sembrado como las demas, despacio. Las tropas que lo alcanzan se ponen a cubierto detras
+   * (`COVER`). No se oculta, no salta y no deja copia (BK-06). PROVISIONAL (docs/specs/11-brote-7-chernobyl.md).
+   */
+  brick: {
+    reward: 40,
+    /** Dos veces y media la del acorazado: 1830 en el nivel 4 y 2755 en el 6, con la fuerza de todos. Contra las semillas, el doble. */
+    hp: 1000,
+    /** Casillas por segundo: la mitad que el acorazado, unos 2 minutos en cruzar. */
+    speed: 0.08,
+    attack: 'bite',
+    /** Poco: su peligro es lo que tapa. */
+    biteDamage: 20,
+    biteIntervalMs: 1000,
+    firstBiteMs: 600,
+    /** Muerde por debajo de la plancha, que va pegada a lo que tiene delante. */
+    reach: 0.66,
+    /** Del centro al escudo: ahi le dan las semillas. */
+    halfLength: 0.5,
+  },
 } as const;
 
 /**
@@ -432,6 +475,11 @@ export const ENEMY_LEVELS = {
     from4to6: { 4: 45, 5: 33, 6: 22 },
     from4to7: { 4: 24, 5: 30, 6: 28, 7: 18 },
     from4to8: { 4: 12, 5: 20, 6: 26, 7: 24, 8: 18 },
+    /**
+     * Desde el brote 7 (Carmine, 16 dic 2026): ninguna tropa baja del nivel 8, el Brick tampoco, y las de al azar llegan al 10,
+     * mas probable cuanto mas bajo (como `from4to6`). PROVISIONAL.
+     */
+    from8to10: { 8: 45, 9: 33, 10: 22 },
   },
 } as const;
 

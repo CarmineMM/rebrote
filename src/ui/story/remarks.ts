@@ -27,7 +27,7 @@ export interface Remark {
  * El guion de los comentarios de cada brote (`docs/specs/04-historia.md`). El brote 4, el giro: Boxer ve como juega el
  * jugador y propone salir; Patty duda un poco y se va convenciendo (T-043). El brote 5, el primero del viaje: Patty avisa
  * de que afuera no hay que confiarse (T-057), en la ronda 2 porque la 1 la abre la cinematica de la salida. El brote 6, Ada
- * y Patty sobre Melissa (T-065).
+ * y Patty sobre Melissa (T-065). El brote 7, el Brick (T-079): Patty lo ve llegar en la ronda 1 y Ada da la pista en la 3.
  */
 export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> = {
   morris: [
@@ -43,6 +43,10 @@ export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> =
   melissa: [
     { id: 'bolts', round: 1, speaker: 'ada', expression: 'happy' },
     { id: 'bossy', round: 2, speaker: 'patty', expression: 'happy' },
+  ],
+  chernobyl: [
+    { id: 'door', round: 0, speaker: 'patty', expression: 'doubtful' },
+    { id: 'plate', round: 2, speaker: 'ada', expression: 'happy' },
   ],
 };
 

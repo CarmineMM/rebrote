@@ -9,6 +9,7 @@ import { damageMultiplier, fireRateMultiplier, impactMultiplier, plantMaxHp, typ
 import { compoundGrowth } from './levels';
 import { boltPierces, boltReach, createBolt, crossbowStats, gadgetMaxHp, movedBolt, type Bolt } from './gadgets';
 import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from './lanePath';
+import { seedDamage, takeCover } from './cover';
 import { hasOverload, type OutbreakId } from './outbreaks';
 import { stepFlight } from './melissaFight';
 import { awakeStatue, isAsleep, isFlying, sleepsOnBoard, SLEEPERS, type SleeperKind, type Statue } from './sleepers';
@@ -847,6 +848,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     enemies.push(e);
   }
   enemies.push(...copies.map((copy) => ({ ...copy })));
+  // El Brick (T-079): quien lo alcanza en su carril se pone a cubierto detras, en fila, y no lo adelanta.
+  takeCover(enemies, state.enemies);
 
   // Escupitajos: dan a lo primero sembrado que encuentran en su carril (planta o mina) o desaparecen al salir
   // del tablero. Los que acaban de salir esperan al siguiente paso. Una mina destruida asi ya no explota.
@@ -938,14 +941,11 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     const to = from + (SHOOTER.bulletSpeed * dtMs) / 1000;
     const target = firstInPath(enemies, bullet.lane, from, to);
     if (target) {
-      target.hp -= bullet.damage;
+      // El escudo del Brick (T-079, BK-05) para la mitad del golpe; lo que deja la semilla le llega entero.
+      const damage = seedDamage(target, bullet.damage);
+      target.hp -= damage;
       applyBulletEffect(target, bullet.effect);
-      events.push({
-        type: 'hit',
-        bulletId: bullet.id,
-        enemyId: target.id,
-        at: { x: Math.max(from, enemyFront(target)), y: bullet.lane + 0.5 },
-      });
+      events.push({ type: 'hit', bulletId: bullet.id, enemyId: target.id, damage, shielded: damage < bullet.damage, at: { x: Math.max(from, enemyFront(target)), y: bullet.lane + 0.5 } });
       if (target.hp <= 0) fall(target);
     } else if (to > BOARD.columns) {
       events.push({ type: 'bulletGone', bulletId: bullet.id });

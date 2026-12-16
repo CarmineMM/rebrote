@@ -1,0 +1,36 @@
+/**
+ * Lo que la escena le pide a la vista de cualquier enemigo (`EnemyView`): la cumplen el gusano (`WormView`, que envuelve
+ * `CreeperView`), los bichos (`BugView`), el Brick (`BrickView`) y cada jefe. Separado de `wormView.ts` en T-079.
+ */
+import type { Enemy } from '../core/combat';
+
+export interface EnemyView {
+  /** `stride`: casillas que lleva andadas sin moverse de su sitio (portada del menu, T-011); en el tablero, 0. */
+  sync(enemy: Enemy, stride?: number): void;
+  /** La sobrecarga (T-042): las tropas llevan las rayas del acelerado mientras dura. Los jefes no la tienen: no aceleran. */
+  rush?(on: boolean): void;
+  /**
+   * A cubierto detras de un Brick (T-079) o ya no: el que se agacha lo dice con la postura. Sale del estado
+   * (`coveredIds`), como la posicion; quien no se agacha no lo tiene.
+   */
+  cover?(on: boolean): void;
+  chomp(): void;
+  spat(): void;
+  /** El juglar toma aire (T-025, F-04): el aviso de su verso. */
+  inhale(): void;
+  /** El juglar suelta su verso (T-025). */
+  sang(): void;
+  /** Le da una semilla. `shielded`: la paro el escudo del Brick (T-079), que la hace rebotar. */
+  hit(shielded?: boolean): void;
+  blasted(): void;
+  frosted(): void;
+  /** Sale de una casilla del muro de hielo del poder (T-021): se desliza de `fromX` a donde esta ya (casillas). */
+  shoved(fromX: number, toX: number): void;
+  die(): void;
+  escape(): void;
+  cheer(): void;
+  /** Pies en pantalla (en el suelo, aunque este en el aire) y ancho de casilla ahi. */
+  ground(): { x: number; y: number; cellWidth: number };
+  /** ¿Cae el punto de pantalla sobre el? Para abrir su ficha con doble clic (T-010). */
+  contains(x: number, y: number): boolean;
+}

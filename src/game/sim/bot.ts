@@ -28,6 +28,10 @@
  * monta una en cada carril detras de los muros, que pasan una columna mas adelante, en cuanto la primera columna del carril
  * tiene sus canones; en el carril de la estatua dormida, que tapa las balas pero no el virote, antes que nada, delante de sus
  * disparadoras y detras de ella.
+ *
+ * Brote 7 (T-079): contra una columna (un Brick que pisa el cesped, con lo que lleve detras), cualquier bot responde antes de
+ * seguir montando: con `crossbows`, una ballesta en ese carril; si no, o si ya la tiene, fuego en la disparadora mas adelantada
+ * del carril, que la quemadura no mira el escudo (`columnAnswer`).
  */
 import { BOARD, COSTS, LIMITS } from '../config/balance';
 import type { Cell } from '../core/board';
@@ -39,6 +43,7 @@ import { outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
 import { createMatch } from '../core/match';
 import { isBossRound, isUnlocked, isWon, roundScript, stepRound, type Feature } from '../core/rounds';
 import { hopTarget } from '../core/melissaFight';
+import { shieldsSeeds } from '../core/cover';
 import { isAsleep } from '../core/sleepers';
 import { statueBlocks, statueCell } from '../core/statue';
 import { NO_UPGRADES, type Upgrades } from '../core/workshop';
@@ -458,6 +463,34 @@ function crossbowRow(style: BotStyle): Move {
   };
 }
 
+/**
+ * Respuesta a una columna (T-079): en el carril de cada Brick que pisa el cesped, con `crossbows`, una ballesta en su columna o
+ * en la primera libre por detras; si no la usa o ya la tiene, y el carril no tiene fuego, fuego en la disparadora sin elemento
+ * mas adelantada que ya tiene sus canones. Si no le llega la moneda, ahorra para ello (`'wait'`): sin respuesta, la columna se
+ * come el carril.
+ */
+function columnAnswer(style: BotStyle): Move {
+  return (state) => {
+    for (const lane of lanesByThreat(state)) {
+      if (!state.enemies.some((e) => e.lane === lane && e.hp > 0 && shieldsSeeds(e.kind) && onLawn(e))) continue;
+      if (style.crossbows && isUnlocked(state, 'crossbow') && !state.plants[lane].some((sown) => sown?.kind === 'crossbow')) {
+        const first = Math.min(crossbowColumn(style), BOARD.columns - 1);
+        const col = Array.from({ length: first + 1 }, (_, i) => first - i).find((c) => !sownAt(state, cell(lane, c)) && !keepsFree(state, style, cell(lane, c)));
+        if (col !== undefined && canPlay(state, 'crossbow', cell(lane, col))) return playCard(state, 'crossbow', cell(lane, col));
+      }
+      if (state.plants[lane].some((sown) => sown?.kind === 'shooter' && sown.shooter.element === 'fire')) continue;
+      // Con sus canones: infundida antes, ya no se le podria fusionar la de detras.
+      for (let col = BOARD.columns - 1; col >= 0; col--) {
+        const plant = plantAt(state, cell(lane, col));
+        if (!plant || plant.shooter.element || plant.shooter.cannons < Math.min(style.cannons, LIMITS.maxCannons)) continue;
+        if (cardPlay(state, 'fire', cell(lane, col)).blocker === 'locked') break;
+        return canPlay(state, 'fire', cell(lane, col)) ? playCard(state, 'fire', cell(lane, col)) : 'wait';
+      }
+    }
+    return null;
+  };
+}
+
 /** Sube la disparadora de nivel mas bajo (de las de delante si empatan), dejando `reserve` en la caja. */
 function levelLowest(reserve: number): Move {
   return (state) => {
@@ -492,6 +525,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
     ...(shieldsReady ? [doorMove(style), ...wallMoves(style)] : []),
     brainMines(style),
     cover(style),
+    columnAnswer(style),
     crossbowRow(style),
     ...(style.areaEarly ? [areaMines(style)] : []),
     ...(shieldsReady ? [hiddenDoor(style)] : []),

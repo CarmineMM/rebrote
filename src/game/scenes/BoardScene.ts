@@ -10,11 +10,12 @@
  * (`coins.ts`).
  */
 import * as Phaser from 'phaser';
-import { actionCue, combatCues, grenadeTicks, mineTicks, roundCues } from '../audio/cues';
+import { actionCue, brickSteps, combatCues, grenadeTicks, mineTicks, roundCues } from '../audio/cues';
 import { sfx } from '../audio/sfx';
 import { BOARD, ENEMIES, LIMITS, MINE, SHIELD } from '../config/balance';
 import { cellAt, cellCenter, type BoardPoint, type Cell } from '../core/board';
 import { enemyMaxHp, enemyReward, isBoss, isDefeated, spawnEnemy, stepCombat, type BossKind, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
+import { coveredIds } from '../core/cover';
 import { rollKillReward, stepIncome } from '../core/economy';
 import {
   cardCost,
@@ -814,13 +815,14 @@ export class BoardScene extends Phaser.Scene {
     this.match = state;
     events.forEach((event) => this.showEvent(event));
     // Lo que suena (T-014) lo deciden las reglas de `cues.ts`: un disparo por planta, sin repetir lo que ya suena.
-    sfx.playCues(combatCues(events, before));
-    sfx.playCues(mineTicks(before, this.match));
-    sfx.playCues(grenadeTicks(before, this.match));
+    sfx.playCues([...combatCues(events, before), ...mineTicks(before, this.match), ...grenadeTicks(before, this.match), ...brickSteps(before, this.match)]);
 
+    // Los que van a cubierto detras de un Brick (T-079) se pintan agachados.
+    const covered = coveredIds(this.match.enemies);
     for (const enemy of this.match.enemies) {
       const view = this.wormViews.get(enemy.id);
       view?.sync(enemy);
+      view?.cover?.(covered.has(enemy.id));
       // La sobrecarga (T-042): mientras dura, las tropas llevan las rayas del acelerado.
       view?.rush?.(this.match.overload);
     }
@@ -1009,9 +1011,9 @@ export class BoardScene extends Phaser.Scene {
         break;
       }
       case 'hit':
-        this.bulletViews.get(event.bulletId)?.impact();
+        this.bulletViews.get(event.bulletId)?.impact(event.shielded);
         this.bulletViews.delete(event.bulletId);
-        this.wormViews.get(event.enemyId)?.hit();
+        this.wormViews.get(event.enemyId)?.hit(event.shielded);
         break;
       case 'bulletGone':
         this.bulletViews.get(event.bulletId)?.vanish();

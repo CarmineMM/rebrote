@@ -5,7 +5,6 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
-| T-079 | [Tropas] El Brick: un escudo con patas, y las tropas que se ponen a cubierto | Pendiente | L | T-078 | BK-01 a BK-06 (con recomendación) |
 | T-080 | [Jefe] Chernobyl, el Fundidor: lento, con guardia y dejando el suelo inservible | Pendiente | L | T-078, T-079 | CH-01 a CH-08 (sobre todo CH-01, el nombre, y CH-04, cómo serpentea) |
 | T-081 | [Taller] Los ingenios de Ada: la rueda dentada y los abrojos | Pendiente | L | T-073, T-074 | IG-02 a IG-09 (con recomendación); IG-01 cerrada |
 
@@ -34,7 +33,7 @@ Hecho (14 dic 2026): T-071, los injertos (0.21.6). Galería de desarrollo en `/p
 
 Pendiente (15 dic 2026): el segundo enganche del juego, el Taller de Ada y el Refugio. Diseño en `../specs/10-taller-y-refugio.md`. Carmine cerró sus decisiones el mismo día. En orden: T-073 (los engranajes y las dos mejoras de la ballesta, de 5 pasos), T-074 (el Invernadero nuevo, con maquetas primero), T-075 (las viñetas de "Ada confía" y el Refugio con supervivientes, sitio y semillero), T-076 (encontrar supervivientes y los exploradores; hecha el 16 dic 2026, 0.24.0) y T-077 (el banco del taller y los recaderos; hecha el 16 dic 2026, 0.25.0). Los ingenios de Ada (parte 4 de la spec) van en T-081, después del Invernadero nuevo.
 
-Pendiente (15 dic 2026): el brote 7, Chernobyl, el Fundidor. Diseño en `../specs/11-brote-7-chernobyl.md`. En orden: T-078 (el brote en preparación; hecha el 16 dic 2026, 0.25.2), T-079 (el Brick, la tropa nueva, y ponerse a cubierto) y T-080 (el jefe). No depende del Taller ni del Refugio: se puede hacer en paralelo.
+Pendiente (15 dic 2026): el brote 7, Chernobyl, el Fundidor. Diseño en `../specs/11-brote-7-chernobyl.md`. En orden: T-078 (el brote en preparación; hecha el 16 dic 2026, 0.25.2), T-079 (el Brick, la tropa nueva, y ponerse a cubierto; hecha el 16 dic 2026, 0.26.0) y T-080 (el jefe). No depende del Taller ni del Refugio: se puede hacer en paralelo.
 
 Al cerrar una task se sube la versión del juego (ADR-0017). Mientras el juego esté en desarrollo, ninguna task migra datos guardados (ADR-0014).
 

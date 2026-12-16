@@ -46,7 +46,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `bossLabKit.ts`: Lo comun de las dos escenas de los jefes, la de las propuestas (`bossLooksScene.ts`) y la del catalogo (`bossLabScenes.ts`).
 - `bossLabScenes.ts`: La escena "Movimientos" del catalogo de jefes (`/catalog/jefes.html`, T-040): un jefe sobre el tablero de verdad, con algo sembrado delante y un boton por cada cosa que hace.
 - `bossLooksScene.ts`: La escena "Aspecto" de las propuestas de los jefes (`/proposals/jefes.html`), separada de `bossLabScenes.ts` en T-065.
-- `bugLab.tsx`: Galeria de las tropas del brote 3 (T-038): `npm run dev` y abrir `/proposals/bichos.html`.
+- `brickLabScenes.ts`: Escenas del Brick (T-079, BK-02) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
+- `bugLab.tsx`: Galeria de las tropas que son bichos: `npm run dev` y abrir `/proposals/bichos.html`.
 - `bugLabScenes.ts`: Escenas de la galeria de las tropas del brote 3 (`/proposals/bichos.html`, T-038): solo con `npm run dev`.
 - `characterLab.css`: Galeria de personajes (T-031): solo en desarrollo.
 - `characterLab.tsx`: Galeria de personajes (T-031): `npm run dev` y abrir `/proposals/personajes.html`.
@@ -145,7 +146,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 - `bosses.ts`: Numeros de los jefes (T-059, regla 2): Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
-- `chernobylRounds.ts`: Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, sin el Brick ni el jefe todavia.
+- `chernobylRounds.ts`: Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, con el Brick (T-079) y sin el jefe todavia.
 - `creeperRounds.ts`: Guion del brote 1, Creeper (T-007 a T-009, T-047): sus rondas, grupo a grupo.
 - `elkClonerRounds.ts`: Guion del brote 2, Elk Cloner (T-025, T-026): sus rondas, grupo a grupo.
 - `enemies.ts`: Numeros de los enemigos (T-059, regla 2): cada tropa y jefe en `ENEMIES`, el salto y el oculto, la sobrecarga, el tope de enemigos a la vez, los versos, las copias, el nivel de los enemigos y su fuerza.
@@ -168,6 +169,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
 - `combat.ts`: Combate como simulacion pura por pasos (ADR-0008).
 - `combatEvents.ts`: Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo anime y suene (`cues.ts`).
+- `cover.ts`: El escudo del Brick y la columna (T-079; BK-03 a BK-06 cerradas por Carmine el 16 dic 2026 con la recomendacion).
 - `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
 - `finds.ts`: Lo que se encuentra fuera al ganar un brote (T-076): supervivientes y, con los exploradores del Refugio, mas semillas.
 - `gadgets.ts`: Los artilugios (T-064, ADR-0030): lo que Ada fabrica sin un solo chip y se monta en una casilla, como se siembra una planta.
@@ -226,6 +228,10 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `bossView.ts`: Lo comun de los jefes (T-026): la vista de cada enemigo y la de su jefe si lo es (`createEnemyView`), el jefe que se prepara de cada brote (`createBossOmen`, `BossOmen`) y lo que grita cada uno al mandar a su escolta (`bossShouts`).
 - `brainArt.ts`: Arte de Brain, el Cerebro (T-039), jefe del brote 3, sin Phaser: lo registra `textures.ts` y lo colocan `brainView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
 - `brainView.ts`: Brain, el Cerebro (T-039), jefe del brote 3.
+- `brickArt.ts`: Arte del Brick (T-079), la tropa con escudo del brote 7, sin Phaser.
+- `brickShieldArt.ts`: Los escudos del Brick (T-079, BK-02), uno por propuesta, sin Phaser.
+- `brickTextures.ts`: Texturas del Brick (T-079): las piezas del bicho (`brickArt.ts`), su escudo con cada abolladura (`brickShieldArt.ts`) y la chispa y el "½" del rebote.
+- `brickView.ts`: Vista del Brick (T-079): `BrickView`, que cumple `EnemyView`, pinta al bicho detras de su escudo.
 - `bugArt.ts`: Arte de las tropas del brote 3, el de Brain (T-038), sin Phaser.
 - `bugKinds.ts`: Las tropas del brote 3 que son bichos y no gusanos (`BUG_KINDS`, T-038), las propuestas con que se pintan (`GAME_BUGS`) y sus piezas con el color de la tropa (`bugPieces`), las que tine la variante de color (T-041).
 - `bugView.ts`: Vista de las tropas del brote 3 (T-038): `BugView`, que cumple `EnemyView`, pinta al Lurker (oculto como silueta morada que tiembla y se descubre en verde, LK-02) y al Skipper (salta: se agacha, vuela en curva y se aplasta).
@@ -240,6 +246,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `effects.ts`: Efectos de respuesta compartidos por la escena y las vistas de plantas, gusanos y balas: rafagas de particulas, anillos, destellos y textos flotantes.
 - `elkClonerArt.ts`: Arte de Elk Cloner, el Poeta (T-026), sin Phaser: cabeza de disquete con sus caras (`paintElkHead`, `ElkMood`), cuentas, gorguera, pies, cornamenta con pluma, tinta del poema (`POEM_INK`), pergamino y pluma.
 - `elkClonerView.ts`: Elk Cloner, el Poeta (T-026), jefe del brote 2.
+- `enemyView.ts`: Lo que la escena le pide a la vista de cualquier enemigo (`EnemyView`): la cumplen el gusano (`WormView`, que envuelve `CreeperView`), los bichos (`BugView`), el Brick (`BrickView`) y cada jefe.
 - `entityInfo.ts`: Ficha de informacion (T-010): nombre, nivel, vida, datos y como funciona una disparadora, una mina o un enemigo, con los numeros de las reglas de core.
 - `fusionDragView.ts`: Aspecto del arrastre para fusionar (T-006) o para infundir con una mina (T-009) o un muro (T-024) sembrados.
 - `gardenArt.ts`: Jardincito de los niveles con premio (T-027), sin Phaser y con test: tramo segun el nivel (`gardenTier`), donde va cada trozo (`gardenSpots`) y su pintor (`paintGardenPiece`).

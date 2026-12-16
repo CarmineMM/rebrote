@@ -62,6 +62,10 @@ export type SfxId =
   // Tropas del brote 3 (T-038): el Skipper salta y un Lurker oculto se descubre
   | 'hop'
   | 'reveal'
+  // El Brick (T-079): sus pisadas pesadas, la semilla que rebota en su escudo (chapa) y su caida con el escudo de bruces
+  | 'brickStep'
+  | 'brickBlock'
+  | 'brickFall'
   // Elk Cloner (T-026): su voz en el bocadillo, el aviso del poema entero, el poema y su derrota
   | 'elkClonerTalk'
   | 'poemWarn'
@@ -253,6 +257,11 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   // El Skipper salta cada poco: bajo, con pocas voces y con variacion de tono para que no canse.
   hop: world(0.3, 2, 110, 2),
   reveal: world(0.5, 2, 140, 1),
+  // Las pisadas, bajas y de tres en tres archivos para que una columna de Bricks no suene a metronomo. El golpe en el escudo
+  // se repite mucho (una fila de disparadoras): bajo, corto y con pocas voces, como el del acorazado.
+  brickStep: world(0.42, 2, 180, 1.2, 3),
+  brickBlock: world(0.3, 3, 70, 1.5, 3),
+  brickFall: world(0.8, 2, 150, 0.6),
   elkClonerTalk: world(0.45, 1, 300, 0.5, 1, 0),
   poemWarn: world(0.7, 1, 0, 0),
   poem: world(0.85, 1, 0, 0),
@@ -372,3 +381,9 @@ export function sfxFiles(id: SfxId): string[] {
   const { variants } = SFX[id];
   return variants === 1 ? [id] : Array.from({ length: variants }, (_, i) => `${id}-${i + 1}`);
 }
+
+/**
+ * Pisadas del Brick (T-079) por casilla andada. Las cuenta `brickSteps` (`cues.ts`) para que suenen y su vista
+ * (`brickView.ts`) para que el cuerpo caiga con cada una: a 0,08 casillas por segundo, una por segundo.
+ */
+export const BRICK_STEPS = { perCell: 12 } as const;

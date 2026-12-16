@@ -7,6 +7,7 @@
  */
 import { SHIELD } from '../../config/balance';
 import { isEnraged } from '../../core/combat';
+import { coveredIds } from '../../core/cover';
 import { crossbowAt, iceAt, mineAt, plantAt, wallAt, type MatchState } from '../../core/match';
 import { infuseFeature, isUnlocked, levelCap } from '../../core/rounds';
 import { crossbowInfo, enemyInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
@@ -37,7 +38,7 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
   if (target.kind === 'enemy') {
     const enemy = match.enemies.find((e) => e.id === target.id);
     if (!enemy) return null;
-    data = enemyInfo(enemy, match.overload);
+    data = enemyInfo(enemy, match.overload, coveredIds(match.enemies).has(enemy.id));
     subject = { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: enemy.haste > 1, clone: enemy.clone, variant: enemy.variant, awake: enemy.statue?.awake };
   } else if (target.kind === 'plant') {
     const plant = plantAt(match, target.cell);

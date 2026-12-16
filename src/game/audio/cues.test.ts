@@ -45,7 +45,7 @@ describe('combatCues', () => {
     state = spawnEnemy(state, 'worm', 2, 5);
     const worm = state.enemies[1].id;
     state = { ...state, bullets: [bullet(1, null), bullet(2, 'fire'), bullet(3, 'ice')] };
-    const hit = (bulletId: number, enemyId: number): CombatEvent => ({ type: 'hit', bulletId, enemyId, at: { x: 5, y: 1.5 } });
+    const hit = (bulletId: number, enemyId: number): CombatEvent => ({ type: 'hit', bulletId, enemyId, damage: 20, shielded: false, at: { x: 5, y: 1.5 } });
     expect(ids(combatCues([hit(1, worm), hit(2, worm), hit(3, worm), hit(1, armored), hit(2, armored)], state))).toEqual([
       'hit',
       'hitFire',
@@ -57,7 +57,7 @@ describe('combatCues', () => {
 
   it('un impacto de una semilla recien disparada en el mismo paso tambien sabe su elemento', () => {
     const state = spawnEnemy(empty, 'worm', 1, 3);
-    const events: CombatEvent[] = [shot(0, 'ice'), { type: 'hit', bulletId: 100, enemyId: state.enemies[0].id, at: { x: 3, y: 1.5 } }];
+    const events: CombatEvent[] = [shot(0, 'ice'), { type: 'hit', bulletId: 100, enemyId: state.enemies[0].id, damage: 20, shielded: false, at: { x: 3, y: 1.5 } }];
     expect(ids(combatCues(events, state))).toEqual(['shotIce', 'hitIce']);
   });
 
@@ -244,7 +244,7 @@ describe('tropas del brote 2 (T-025)', () => {
 
   it('la semilla normal que da a un acorazado copion suena a metal', () => {
     const state = { ...spawnEnemy(createMatch(), 'copycatArmored', 1, 5), bullets: [bullet(7, null)] };
-    const hit: CombatEvent = { type: 'hit', bulletId: 7, enemyId: state.enemies[0].id, at: { x: 4.5, y: 1.5 } };
+    const hit: CombatEvent = { type: 'hit', bulletId: 7, enemyId: state.enemies[0].id, damage: 20, shielded: false, at: { x: 4.5, y: 1.5 } };
     expect(ids(combatCues([hit], state))).toEqual(['hitArmor']);
   });
 
@@ -470,7 +470,7 @@ describe('tropas del brote 3 (T-038)', () => {
 
   it('una semilla normal suena a metal en el Lurker acorazado, como en los otros acorazados', () => {
     const state = spawnEnemy(createMatch(), 'lurkerArmored', 1, 5);
-    const hit: CombatEvent = { type: 'hit', bulletId: 7, enemyId: state.enemies[0].id, at: { x: 4.6, y: 1.5 } };
+    const hit: CombatEvent = { type: 'hit', bulletId: 7, enemyId: state.enemies[0].id, damage: 20, shielded: false, at: { x: 4.6, y: 1.5 } };
     expect(ids(combatCues([hit], { ...state, bullets: [bullet(7, null)] }))).toEqual(['hitArmor']);
   });
 
@@ -599,7 +599,7 @@ describe('Michelangelo (T-056)', () => {
     const state = landStatue(createMatch(0, 1, 'michelangelo'), { lane: 1, col: 5 }).state;
     const [statue] = state.enemies;
     const events: CombatEvent[] = [
-      { type: 'hit', bulletId: 7, enemyId: statue.id, at: { x: 5.05, y: 1.5 } },
+      { type: 'hit', bulletId: 7, enemyId: statue.id, damage: 20, shielded: false, at: { x: 5.05, y: 1.5 } },
       { type: 'statueRefilled', enemyId: statue.id, maxHp: 5000, reward: 25, toppled: false, at: { x: 5.5, y: 1.5 } },
     ];
     expect(combatCues(events, state)).toEqual([

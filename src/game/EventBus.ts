@@ -418,6 +418,8 @@ export type InfoTone =
   | 'lurkerSpitter'
   | 'lurkerArmored'
   | 'skipper'
+  // El Brick (T-079): el hierro de su plancha.
+  | 'brick'
   // Brain, jefe del brote 3 (T-039).
   | 'brain'
   // Morris, jefe del brote 4 (T-042).

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { EnemyKind } from './combat';
 import { BOARD, ENEMY_LEVELS, OUTBREAKS, STARTING_BALANCE_FLOOR } from '../config/balance';
 import { actOf } from './acts';
 import { createMatch } from './match';
@@ -11,12 +12,12 @@ import { troopHome, troopVariant } from './variants';
  * El brote 7, el de Chernobyl, en preparacion (T-078; B7-01, B7-02, B7-03 y B7-06 cerradas por Carmine el 16 dic 2026 con la
  * recomendacion, y B7-04 y B7-05 el 15 dic 2026): existe y se juega en desarrollo, pero el jugador no lo ve. Sus tropas son los
  * tres Copycat y el Skipper con el color de Chernobyl, todas del nivel 5 al 9, y el tope de nivel de las disparadoras sigue en 5.
- * El Brick llega con T-079 y el jefe, con T-080.
+ * El Brick, su tropa nueva, llega con T-079 (en las rondas 1 a 7, con nivel fijo) y el jefe, con T-080.
  */
 
 const CHERNOBYL = 'chernobyl' as const;
 /** Las tropas que vuelven (B7-01): los tres Copycat y el Skipper. */
-const RECRUITED = ['copycat', 'copycatArmored', 'copycatSpitter', 'skipper'];
+const RECRUITED: EnemyKind[] = ['copycat', 'copycatArmored', 'copycatSpitter', 'skipper'];
 const EVERY_OUTBREAK = OUTBREAKS.map((outbreak) => outbreak.id);
 const BEFORE = EVERY_OUTBREAK.filter((id) => id !== CHERNOBYL);
 const HOLE_X = BOARD.columns + 0.75;
@@ -87,13 +88,15 @@ describe('sus tropas (B7-01) y su nivel (B7-04)', () => {
   const rounds = outbreakScript(CHERNOBYL).rounds;
   const kinds = new Set(rounds.flatMap((round) => round.groups.map((group) => group.kind)));
 
-  it('saca los tres Copycat y el Skipper, sin el Minstrel, los Lurker ni ningun gusano', () => {
-    expect([...kinds].sort()).toEqual([...RECRUITED].sort());
-    for (const kind of kinds) expect(['elkCloner', 'brain'], kind).toContain(troopHome(kind));
+  it('saca los tres Copycat y el Skipper, sin el Minstrel, los Lurker ni ningun gusano, y el Brick, que es suyo (T-079)', () => {
+    expect([...kinds].sort()).toEqual([...RECRUITED, 'brick'].sort());
+    for (const kind of RECRUITED) expect(['elkCloner', 'brain'], kind).toContain(troopHome(kind));
+    expect(troopHome('brick')).toBe(CHERNOBYL);
   });
 
-  it('todas salen con el color de Chernobyl; en sus brotes de origen y en los de antes, como siempre', () => {
-    for (const kind of kinds) expect(troopVariant(kind, CHERNOBYL), kind).toBe(CHERNOBYL);
+  it('las que vuelven salen con el color de Chernobyl; el Brick, con el suyo; en sus brotes de origen, como siempre', () => {
+    for (const kind of RECRUITED) expect(troopVariant(kind, CHERNOBYL), kind).toBe(CHERNOBYL);
+    expect(troopVariant('brick', CHERNOBYL)).toBeNull();
     expect(troopVariant('copycat', 'elkCloner')).toBeNull();
     expect(troopVariant('skipper', 'brain')).toBeNull();
     expect(troopVariant('copycat', 'melissa')).toBe('melissa');
@@ -108,11 +111,42 @@ describe('sus tropas (B7-01) y su nivel (B7-04)', () => {
     expect(firstRound('copycatArmored')).toBe(5);
   });
 
-  it('del 5 al 9 (`high`) en todas las rondas; ninguna con nivel fijo todavia (el Brick y la escolta, en T-079 y T-080)', () => {
-    const { high } = ENEMY_LEVELS.tables;
-    expect(rounds.map((round) => round.levels)).toEqual(Array(8).fill(high));
-    expect(Object.keys(high).map(Number)).toEqual([5, 6, 7, 8, 9]);
-    for (const round of rounds) expect(round.groups.every((group) => group.level === undefined && group.haste === undefined)).toBe(true);
+  it('del 8 al 10 (`from8to10`, Carmine, 16 dic 2026) en todas las rondas; con nivel fijo, solo el Brick (la escolta, en T-080)', () => {
+    const { from8to10 } = ENEMY_LEVELS.tables;
+    expect(rounds.map((round) => round.levels)).toEqual(Array(8).fill(from8to10));
+    expect(Object.keys(from8to10).map(Number)).toEqual([8, 9, 10]);
+    for (const round of rounds) expect(round.groups.every((group) => (group.level === undefined) === (group.kind !== 'brick') && group.haste === undefined)).toBe(true);
+  });
+});
+
+describe('el Brick en el guion (T-079)', () => {
+  const rounds = outbreakScript(CHERNOBYL).rounds;
+  const bricks = (index: number) => rounds[index].groups.filter((group) => group.kind === 'brick');
+
+  it('sale en las rondas 1 a 7 en el nivel 8: desde el brote 7 ninguna tropa baja del 8, tampoco el Brick (16 dic 2026)', () => {
+    const levels = rounds.map((_, i) => [...new Set(bricks(i).map((group) => group.level))]);
+    expect(levels).toEqual([[8], [8], [8], [8], [8], [8], [8], []]);
+  });
+
+  it('en la ronda 1 va solo: nadie sale despues por su carril', () => {
+    const [brick] = bricks(0);
+    expect(brick.lanes).toHaveLength(1);
+    const after = rounds[0].groups.filter((group) => group.atMs > brick.atMs && group.lanes.includes(brick.lanes[0]));
+    expect(after).toEqual([]);
+  });
+
+  it('desde la 2, en cada carril con Brick sale poco despues una tropa que se pone a cubierto, sin salir pegada a el', () => {
+    for (let i = 1; i < 7; i++) {
+      for (const brick of bricks(i)) {
+        for (const lane of brick.lanes) {
+          const next = rounds[i].groups.find((group) => group.atMs > brick.atMs && group.lanes.includes(lane) && group.kind !== 'skipper' && group.kind !== 'brick');
+          expect(next, `ronda ${i + 1}, carril ${lane + 1}`).toBeDefined();
+          const wait = (next?.atMs ?? 0) - brick.atMs;
+          expect(wait, `ronda ${i + 1}, carril ${lane + 1}`).toBeGreaterThanOrEqual(8_000);
+          expect(wait, `ronda ${i + 1}, carril ${lane + 1}`).toBeLessThanOrEqual(20_000);
+        }
+      }
+    }
   });
 });
 

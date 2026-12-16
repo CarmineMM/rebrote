@@ -26,9 +26,10 @@ import type { OutbreakId } from '../core/outbreaks';
 import { WormAura, type AuraHost } from './wormAura';
 import { auraTier } from './wormAuraArt';
 import type { BugKind } from './bugView';
+import type { EnemyView } from './enemyView';
 
-/** Los que se pintan como gusanos: todos menos los bichos del brote 3 (T-038), su jefe, Brain (T-039, `BrainView`), y Morris (T-042, `MorrisView`). */
-export type WormKind = Exclude<EnemyKind, BugKind | 'brain' | 'morris' | 'michelangelo' | 'melissa'>;
+/** Los que se pintan como gusanos: todos menos los bichos del brote 3 (T-038), el Brick (T-079, `BrickView`) y los jefes con vista propia. */
+export type WormKind = Exclude<EnemyKind, BugKind | 'brick' | 'brain' | 'morris' | 'michelangelo' | 'melissa'>;
 
 /**
  * Aspecto del gusano. Las medidas locales son pixeles de diseno con 160 por casilla, como la disparadora.
@@ -100,6 +101,8 @@ export const WORM_LOOK = {
    * (altura en anchos de casilla, algo mas cuanto mas lejos salta) y su sombra se encoge en el suelo.
    */
   jump: { crouchSquash: 0.2, crouchShake: 2.2, liftCells: 0.75, liftPerLane: 0.12 },
+  /** A cubierto detras de un Brick (T-079): agachado, aplastado y con la cabeza recogida (baja `head`, atras `back`). */
+  huddle: { squash: 0.14, head: 9, back: 6, ms: 260 },
   /**
    * Nivel (T-009): desde el 2, la medallita de las disparadoras prendida en la nuca (respecto a la cabeza, que mira a
    * la izquierda: la nuca queda arriba a la derecha) y un poco mas grande por cada nivel. El de nivel 1 se ve como
@@ -330,31 +333,8 @@ export function recitePose(enemy: Enemy): { inhale: number; poem: number } {
   return { inhale: Phaser.Math.Clamp(next, 0, 1), poem: 0 };
 }
 
-/** Lo que la escena le pide a la vista de cualquier enemigo. `CreeperView` (T-008) envuelve a un `WormView`. */
-export interface EnemyView {
-  /** `stride`: casillas que lleva andadas sin moverse de su sitio (portada del menu, T-011); en el tablero, 0. */
-  sync(enemy: Enemy, stride?: number): void;
-  /** La sobrecarga (T-042): las tropas llevan las rayas del acelerado mientras dura. Los jefes no la tienen: no aceleran. */
-  rush?(on: boolean): void;
-  chomp(): void;
-  spat(): void;
-  /** El juglar toma aire (T-025, F-04): el aviso de su verso. */
-  inhale(): void;
-  /** El juglar suelta su verso (T-025). */
-  sang(): void;
-  hit(): void;
-  blasted(): void;
-  frosted(): void;
-  /** Sale de una casilla del muro de hielo del poder (T-021): se desliza de `fromX` a donde esta ya (casillas). */
-  shoved(fromX: number, toX: number): void;
-  die(): void;
-  escape(): void;
-  cheer(): void;
-  /** Pies en pantalla (en el suelo, aunque este en el aire) y ancho de casilla ahi. */
-  ground(): { x: number; y: number; cellWidth: number };
-  /** ¿Cae el punto de pantalla sobre el? Para abrir su ficha con doble clic (T-010). */
-  contains(x: number, y: number): boolean;
-}
+// La interfaz comun de las vistas de enemigos, en `enemyView.ts` (T-079); aqui se reexporta.
+export type { EnemyView } from './enemyView';
 
 /**
  * Postura del salto de carril (T-008), sacada del estado: en que carril se pinta (entre el de salida y el de destino
@@ -438,6 +418,9 @@ export class WormView implements EnemyView {
   private readonly shrink: Pulse = { v: 0 };
   /** Parpadeo de interferencia de la copia (T-025). */
   private readonly glitch: Pulse = { v: 0 };
+  /** A cubierto detras de un Brick (T-079): de 0 (de pie) a 1 (agachado). */
+  private readonly huddle: Pulse = { v: 0 };
+  private huddled = false;
   private flashTimer?: Phaser.Time.TimerEvent;
   private readonly flames: Phaser.GameObjects.Image[];
   private burning = false;
@@ -622,7 +605,8 @@ export class WormView implements EnemyView {
     const span = enemy.jump ? Math.abs(enemy.jump.to - enemy.jump.from) : 0;
     const lift = pose.lift * this.cellWidth * (look.liftCells + look.liftPerLane * span);
     const shake = pose.crouch * Math.sin(this.scene.time.now / 28) * look.crouchShake;
-    const squash = pose.crouch * look.crouchSquash + this.thud.v * 0.22 - pose.lift * 0.08;
+    const huddle = this.huddle.v;
+    const squash = pose.crouch * look.crouchSquash + this.thud.v * 0.22 - pose.lift * 0.08 + huddle * WORM_LOOK.huddle.squash;
     const jitter = this.glitch.v * Math.sin(this.scene.time.now / 11) * WORM_LOOK.clone.glitchShift;
     this.holder
       .setPosition(ground.x + (this.kick.v * 10 + shiver + shake + jitter) * this.scale, ground.y + (1 - rise) * 20 * this.scale - hop - lift)
@@ -651,7 +635,10 @@ export class WormView implements EnemyView {
     // Anunciando el poema, Elk Cloner echa la cabeza atras y mira al cielo.
     const gaze = recite.poem > 0 ? Math.min(1, recite.poem * 4) : 0;
     this.head
-      .setPosition(body.head.x + lean * 10 - lunge * 16 + gaze * 5, body.head.y - lean * 7 * rear + lunge * 9 + bob - gaze * 6)
+      .setPosition(
+        body.head.x + lean * 10 - lunge * 16 + gaze * 5 + huddle * WORM_LOOK.huddle.back,
+        body.head.y - lean * 7 * rear + lunge * 9 + bob - gaze * 6 + huddle * WORM_LOOK.huddle.head,
+      )
       .setAngle(lean * 10 * rear - lunge * 12 + Math.sin(this.phase) * 4 * this.walk + gaze * 10);
     const head = this.look.angryHead && isEnraged(enemy) ? this.look.angryHead : this.look.head;
     // Agachado para saltar o en el aire, pone la cara decidida. El juglar, al soltar el verso, pone cara de recitar. Elk
@@ -700,6 +687,14 @@ export class WormView implements EnemyView {
     const now = this.scene.time.now;
     this.aura?.sync(Math.min(100, Math.max(0, now - this.lastSync)));
     this.lastSync = now;
+  }
+
+  /** Se pone a cubierto detras de un Brick (T-079) o sale: se agacha o se yergue. */
+  cover(on: boolean): void {
+    if (on === this.huddled) return;
+    this.huddled = on;
+    this.scene.tweens.killTweensOf(this.huddle);
+    this.scene.tweens.add({ targets: this.huddle, v: on ? 1 : 0, duration: WORM_LOOK.huddle.ms, ease: 'Sine.InOut' });
   }
 
   /** Mordisco: la cabeza se lanza hacia delante y cierra la boca. */
