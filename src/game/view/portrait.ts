@@ -250,10 +250,13 @@ export function workshopPortrait(scene: Phaser.Scene, upgrades: Upgrades): strin
  */
 export function nurseryPortraits(scene: Phaser.Scene): Record<number, string> {
   const art: Record<number, string> = {};
-  for (let level = 1; level <= BASE_LEVEL.max; level++) {
-    art[level] = portraitUrl(scene, { kind: 'shooter', cannons: 1, element: null, level, baseLevel: level }, { backdrop: false });
-  }
+  for (let level = 1; level <= BASE_LEVEL.max; level++) art[level] = nurseryPortrait(scene, level);
   return art;
+}
+
+/** La de un nivel base solo (ver `nurseryPortraits`): la del plano del Invernadero (T-074). */
+export function nurseryPortrait(scene: Phaser.Scene, level: number): string {
+  return portraitUrl(scene, { kind: 'shooter', cannons: 1, element: null, level, baseLevel: level }, { backdrop: false });
 }
 
 /**

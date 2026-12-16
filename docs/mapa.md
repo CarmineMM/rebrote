@@ -62,10 +62,15 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `graftLabArt.ts`: Piezas comunes de la galeria de los injertos (T-071, `/proposals/injertos.html`): las filas que se comparan y sus texturas.
 - `graftLabBoard.ts`: Vistas de tablero de la galeria de los injertos (T-071, `/proposals/injertos.html`): minas y muros, el tablero y la familia.
 - `graftLabShowcase.ts`: Vitrina y prueba de silueta de la galeria de los injertos (T-071, `/proposals/injertos.html`).
-- `greenhouseBackdrops.tsx`: Decorados de las propuestas del Invernadero (`/proposals/invernadero.html`).
-- `greenhouseLab.css`: Galeria de propuestas del Invernadero: solo en desarrollo.
-- `greenhouseLab.tsx`: Galeria de propuestas del Invernadero: `npm run dev` y abrir `/proposals/invernadero.html`.
-- `greenhouseMockups.tsx`: Maquetas de la galeria del Invernadero (`Mockup`, T-036): tres pantallas con la tienda abierta y el menu a la derecha, con las reglas de verdad de `core/shop.ts` y `core/baseLevel.ts`.
+- `greenhouseKit.tsx`: Piezas comunes de las maquetas del Invernadero nuevo (T-074): el progreso de prueba, las acciones con las reglas de verdad, las fotos de la disparadora y de la ballesta, el refugio de fondo y el menu.
+- `greenhouseLab.css`: Galeria del Invernadero nuevo (T-074): la pagina con sus marcos y lo comun a las maquetas (fondo, rotulos, "¡Nuevo!", el sitio abierto a pantalla completa y el menu compacto).
+- `greenhouseLab.tsx`: Galeria del Invernadero nuevo (T-074): `npm run dev` y abrir `/proposals/invernadero.html`.
+- `greenhouseMockups.css`: Las tres propuestas del Invernadero nuevo (T-074): b) Pestanas, c) Tres tarjetas y a) El plano (la elegida).
+- `greenhouseMockups.tsx`: Maquetas del Invernadero nuevo (T-074, `Mockup`): las propuestas b) Pestañas y c) Tres tarjetas; la a), El plano (la elegida, IV-03, que ya esta en el juego), en `greenhousePlan.tsx`.
+- `greenhousePlan.tsx`: Propuesta a) del Invernadero nuevo (T-074, `PlanMockup`): el plano, el Invernadero visto entero como un lugar, con tres sitios que se tocan (la mesa de Patty, el banco de Ada y el rincon de los supervivientes) y el menu en una esquina.
+- `greenhouseSites.tsx`: Los tres sitios del Invernadero nuevo en las maquetas (T-074): el Laboratorio de Patty, el Taller de Ada y el Refugio, con su panel, su nombre, su resumen en una linea y si hay algo que hacer dentro.
+- `greenhouseVisit.css`: Ir a un sitio del plano (T-074, IV-03): la camara que se acerca (`.ghp-world`), lo que se aparta del plano y lo que sale al llegar (`greenhouseVisit.tsx`): la barra, el panel y quien lleva el sitio con su bocadillo.
+- `greenhouseVisit.tsx`: Ir a un sitio del plano (T-074, IV-03): el panel del sitio aparece en el sitio mismo, con quien lo lleva (Patty, Ada o Boxer) diciendo una frase de ayuda letra a letra y con su voz; tocarlo dice otra.
 - `iconLab.css`: Galeria de propuestas del icono (T-028): solo en desarrollo.
 - `iconLab.tsx`: Galeria de propuestas del icono (T-028): `npm run dev` y abrir `/proposals/iconos.html`.
 - `levelFlair.ts`: Propuestas de adorno para los niveles con premio de la disparadora (5, 10, 15 y 20): algo mas vistoso que la medallita, sin tocar el dibujo de la planta.
@@ -73,6 +78,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `logoLab.css`: Propuestas del logo: solo en desarrollo.
 - `logoLab.tsx`: Propuestas del logo: `npm run dev` y abrir `/proposals/logo.html`.
 - `musicLab.tsx`: Pagina de prueba de la musica (T-015, U-02): `npm run dev` y abrir `/tests/musica.html`.
+- `refugeMock.css`: El Refugio de mentira de las maquetas del Invernadero nuevo (T-074): lona verde oliva con remiendos y costuras, la gente en sus camas y los cuatro oficios, cada uno en su remiendo de lona clara.
+- `refugeMock.tsx`: El Refugio de mentira de las maquetas del Invernadero nuevo (T-074): 5 supervivientes, sitio para 8, dos oficios abiertos (el semillero, con su cesto por recoger, y los exploradores) y dos cerrados, con los numeros de la spec.
 - `sceneryLab.tsx`: Galeria de los escenarios (T-054, fase 1): `npm run dev` y abrir `/proposals/escenario.html`.
 - `sceneryLabScene.ts`: Escena de la galeria de los escenarios (T-054, fase 1): solo con `npm run dev`, en `/proposals/escenario.html`.
 - `shooterLab.css`: Galeria de propuestas de la disparadora (T-016): solo en desarrollo.
@@ -231,6 +238,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `entityInfo.ts`: Ficha de informacion (T-010): nombre, nivel, vida, datos y como funciona una disparadora, una mina o un enemigo, con los numeros de las reglas de core.
 - `fusionDragView.ts`: Aspecto del arrastre para fusionar (T-006) o para infundir con una mina (T-009) o un muro (T-024) sembrados.
 - `gardenArt.ts`: Jardincito de los niveles con premio (T-027), sin Phaser y con test: tramo segun el nivel (`gardenTier`), donde va cada trozo (`gardenSpots`) y su pintor (`paintGardenPiece`).
+- `greenhouseArt.ts`: El plano del Invernadero (T-074, IV-03): donde esta cada sitio (el Laboratorio de Patty, el Taller de Ada y el Refugio) y los pintores de Canvas 2D, sin Phaser, de sus muebles.
+- `greenhousePlan.ts`: El plano del Invernadero en la escena (T-074, IV-03): monta sobre el refugio de noche los muebles de cada sitio, los bustos de Patty y Ada, sus tarros, la lata del vivero y la ballesta, y hace el viaje de la camara al ir a un sitio.
 - `grenadeView.ts`: Granada del poder en pantalla (T-021, `GrenadeView`, `GRENADE_LOOK`): sale de detras de las plantas y vuela en curva girando, cae y bota, enciende la mecha con cuenta atras, parpadeo y alcance en el suelo, y explota con granos y llamas.
 - `iceWallView.ts`: Bloque del muro de hielo en pantalla (T-021, `IceBlockView`, `ICE_LOOK`): brota del suelo, respira y destella, lo muerden, se gasta, gotea y se derrite en un charquito o se rompe en esquirlas.
 - `layout.ts`: Diseno de la vista y del mundo: `VIEW` (1600 x 900), `WORLD` con decorado extra (`BLEED`), la vista segun la pantalla (`viewFor`), el cesped (`LAWN`), las franjas del decorado (`SCENERY`) y las capas (`DEPTH`).
@@ -364,12 +373,13 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 - `base.css`: Base de la pagina (T-059): reset, fondo, tipografia y utilidades como `.visually-hidden`.
 - `bosses.css`: Barras de los jefes (T-059): la barra de vida de cada jefe (Creeper, Elk Cloner, Brain, Morris, Michelangelo) y el medidor de la sobrecarga.
-- `greenhouse.css`: Invernadero (T-019, T-036, T-059): el refugio, el Laboratorio de Patty, los inventos del brote y el aviso de beta (T-044).
+- `greenhouse.css`: Invernadero (T-019, T-036, T-059): el menu, el Laboratorio de Patty, los inventos del brote y el aviso de beta (T-044).
+- `greenhousePlan.css`: El plano del Invernadero (T-074, IV-03): los rotulos de cada sitio sobre lo que pinta la escena, el menu pequeno de la esquina, el aviso de que ha crecido y lo que sale al ir a un sitio (la barra, el panel y quien lo lleva hablando).
 - `hud.css`: HUD de la partida (T-059): pantalla completa (ADR-0007), bandeja de cartas, vidas, saldo, velocidad, pausa, panel de inventos, cartas y ronda con su cuenta atras.
 - `info.css`: Ficha de informacion (T-010, T-059): la foto a la izquierda y los datos a la derecha, con el tono de cada planta o enemigo.
 - `overlays.css`: Capas de la partida (T-059): pantalla de carga, panel de nivel de la planta, menu de pausa, semillas ganadas y aviso de lo desbloqueado.
 - `route.css`: Ruta de brotes (T-019, T-058, T-059): el mapa con el camino, sus lugares y la ficha del elegido.
-- `story.css`: Historia (T-031, T-043, T-049, T-059): personajes, vinetas, cinematicas, el nombre del jugador, Patty en el Invernadero y los comentarios.
+- `story.css`: Historia (T-031, T-043, T-049, T-059): personajes, vinetas, cinematicas, el nombre del jugador y los comentarios.
 - `title.css`: Menu de inicio (T-011, T-059): titulo, portada, panel del menu, opciones, creditos y jugadores (T-034).
 - `tours.css`: Tours de ayuda (T-013, ADR-0012, T-059): velo, aros, la mano, el bocadillo con Boxer y los dibujos de cada paso.
 - `workshop.css`: Taller de Ada y engranajes (T-073): el icono, lo cobrado en la victoria, el saldo, las pestañas del Invernadero y el Taller.
@@ -386,9 +396,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `GameCanvas.tsx`: Monta el juego a pantalla completa.
 - `GearIcon.tsx`: Icono de los engranajes (T-073): una rueda dentada de acero azulado, el azul vaquero del peto de Ada, con su agujero.
 - `GearsEarned.tsx`: Engranajes de la partida (T-073, `GearsEarned`): lo cobrado en la victoria, en una linea con su icono, debajo de las semillas, y el saldo nuevo.
-- `Greenhouse.tsx`: Invernadero (`Greenhouse`, T-019): la pantalla de fuera de la partida, con la ruta (`RouteMap`), el Laboratorio de Patty (`PattyLab`), Patty dentro (`GreenhousePatty`) y la eleccion de lo que se lleva (`Loadout`).
+- `Greenhouse.tsx`: Invernadero (`Greenhouse`, T-019): la pantalla de fuera de la partida.
 - `GreenhouseIcon.tsx`: El Invernadero (T-019) en dibujo: una casita de cristal en arco con el marco verde oscuro de las plantas del juego, un brillo en el cristal y un brote dentro que se mece.
-- `GreenhousePatty.tsx`: Patty en el Invernadero (T-032, VT-05): su busto asoma por abajo, a la izquierda del panel, sin taparlo nunca.
 - `InfoPanel.tsx`: Ficha de una planta, una mina o un enemigo (T-010): sale con doble clic y el juego espera en pausa detras.
 - `InstallHelp.tsx`: Ayuda para instalar el juego (T-029, `InstallHelp`, con `usePwa`): los pasos con su icono (compartir, anadir a la pantalla de inicio, menu del navegador) segun el aparato.
 - `LevelPanel.tsx`: Panel de nivel de la planta seleccionada (T-003, `LevelPanel`): su medallita y nivel, lo que suma ese nivel, el boton para subir con su precio ("x3 = 225" con varios canones) y, desde T-046, el de arrancar, que pide un segundo toque.
@@ -437,6 +446,14 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `support.ts`: Los dos botones para apoyar el proyecto (T-044, BT-01): "Compartir" y "Comentarios".
 - `useBetaNotice.ts`: Pone el aviso de beta (T-044) cuando toca (`betaNoticeDue`): tras vencer al ultimo brote o, quien ya lo habia vencido, al entrar al Invernadero.
 
+## src/ui/greenhouse/
+
+- `GrowthNotice.tsx`: El aviso de que el Invernadero ha crecido (T-074): la primera vez que se entra con Melissa vencida, una nota dice que Ada ha montado su taller y que al Refugio llegaran los supervivientes, mientras los sitios nuevos laten en el plano.
+- `PlanSpots.tsx`: Los sitios del plano del Invernadero que se tocan (T-074, IV-03): un boton por sitio, del tamano de su caja en el mundo y en el mismo encuadre que la camara de la escena, con su rotulo colgado encima.
+- `SiteVisit.tsx`: Lo que sale al ir a un sitio del Invernadero (T-074, IV-03): la barra de arriba, el panel del sitio y quien lo lleva.
+- `greenhouseSeen.ts`: Lo visto del Invernadero nuevo (T-074): el aviso de que el Invernadero ha crecido, que sale una vez por jugador al entrar con Melissa vencida, y los sitios nuevos en los que ya entro, que dejan de decir "¡Nuevo!".
+- `hosts.ts`: Quien lleva cada sitio del Invernadero (T-074, IV-03) y lo que dice al ir: Patty en el Laboratorio, Ada en el Taller y Boxer con los supervivientes.
+
 ## src/ui/logo/
 
 - `TitleLogo.tsx`: Logo del titulo, "Huerto" (elegido entre tres en `/proposals/logo.html`): letras de tallo verde que brotan del suelo una tras otra y luego se mecen por turnos.
@@ -450,7 +467,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `RemarkBubble.tsx`: Comentario de la historia en pantalla (T-043, HG-01, `RemarkBubble`): el retrato redondo de quien habla en la esquina de abajo a la derecha y un bocadillo pequeno con su frase, letra a letra y con su voz.
 - `StoryOverlay.tsx`: Una vineta de la historia (T-031, ADR-0019) sobre la escena oscurecida: el busto de quien habla, su nombre y el bocadillo.
 - `remarks.ts`: Los comentarios de la historia (T-043, ADR-0019): una frase de un personaje en la preparacion de una ronda, en un bocadillo pequeno en una esquina, que no para el juego y se va sola.
-- `speech.ts`: Lo que dicen Boxer y Patty fuera de las vinetas (T-032): quien presenta cada desbloqueo con que frase, y lo que dice Patty en el Invernadero.
+- `speech.ts`: Lo que dicen Boxer y Patty fuera de las vinetas (T-032): quien presenta cada desbloqueo con que frase.
 - `stories.ts`: Las vinetas de la historia (T-031, ADR-0019): que secuencias hay, quien dice cada vineta y con que cara, y cuando sale cada secuencia.
 - `typewriter.ts`: Ritmo del texto de las viñetas (T-031, Y-07): sale letra a letra, con una pausa tras cada signo que corta la frase, y un toque lo completa de golpe.
 - `useRemark.ts`: Pone los comentarios de la historia en la preparacion de las rondas (T-043, `useRemark`): elige el que toca con `remarkAt`, lo apunta como visto al verse y lo retira al cerrarlo, acabarlo o empezar el ataque.

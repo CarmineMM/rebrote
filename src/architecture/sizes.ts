@@ -15,7 +15,6 @@ export const MAX_LINES = 800;
  */
 export const SIZE_LIMITS: Readonly<Record<string, number>> = {
   'src/game/scenes/BoardScene.ts': 2490,
-  'src/dev/greenhouseLab.css': 1724,
   'src/game/view/bugArt.ts': 1657,
   'src/game/core/combat.ts': 1495,
   'src/game/view/cinematic/leavingArt.ts': 1189,

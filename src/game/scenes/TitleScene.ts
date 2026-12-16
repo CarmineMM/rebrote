@@ -4,10 +4,12 @@
  * partida.
  */
 import * as Phaser from 'phaser';
-import { EventBus, GameEvents, type MatchRequest, type MenuPlace } from '../EventBus';
+import { isWorkshopOpen } from '../core/gears';
+import { EventBus, GameEvents, type GreenhouseLook, type GreenhouseVisit, type MatchRequest, type MenuPlace } from '../EventBus';
 import { playerProgress } from '../progress';
 import { createAmbience, type Ambience } from '../view/ambience';
 import { Effects } from '../view/effects';
+import { createGreenhousePlan, type GreenhousePlanView } from '../view/greenhousePlan';
 import { bossCutouts, cinematicCutouts, nurseryPortraits, workshopPortrait } from '../view/portrait';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../view/quality';
 import { createRefuge } from '../view/refuge';
@@ -46,8 +48,9 @@ const LOOK = {
  * en plena batalla a la izquierda (`TitleCover`). React pinta encima el titulo y el menu. Al pedir una partida deja
  * paso al tablero (`BoardScene`), en el mismo juego: las texturas ya estan pintadas.
  *
- * En el Invernadero (T-019) no hay jardin ni batalla: es el refugio de noche (T-036, `createRefuge`), con el Laboratorio
- * de Patty que React pinta encima. Al pasar de un sitio a otro la escena se funde y vuelve a empezar en el nuevo.
+ * En el Invernadero (T-019) no hay jardin ni batalla: es el refugio de noche (T-036, `createRefuge`) con el plano de sus
+ * sitios encima (T-074, `createGreenhousePlan`): React pone los rotulos y los paneles, y la camara de la escena va a cada
+ * sitio cuando React lo pide. Al pasar de un sitio a otro la escena se funde y vuelve a empezar en el nuevo.
  */
 export class TitleScene extends Phaser.Scene {
   private level: QualityLevel = 'medium';
@@ -61,6 +64,8 @@ export class TitleScene extends Phaser.Scene {
   private cover: TitleCover | null = null;
   /** El escenario de la portada (T-054): el del acto al que llego el jugador activo. */
   private scenery: Scenery | null = null;
+  /** En el Invernadero, el plano con sus sitios (T-074). */
+  private plan: GreenhousePlanView | null = null;
   private readonly fps = new FpsMeter();
 
   constructor() {
@@ -84,11 +89,17 @@ export class TitleScene extends Phaser.Scene {
     this.fitView();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.fitView, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off(Phaser.Scale.Events.RESIZE, this.fitView, this));
+    this.plan = null;
     if (greenhouse) {
       this.ambience = null;
       this.cover = null;
       this.scenery = null;
       createRefuge(this, this.quality);
+      // El plano (T-074): con Melissa vencida, tambien el Taller de Ada y el Refugio; con lo del jugador ya puesto.
+      const progress = playerProgress.read();
+      this.plan = createGreenhousePlan(this, this.quality, isWorkshopOpen(progress.defeated));
+      this.plan.refresh(progress.baseLevel, progress.upgrades);
+      this.fitView();
     } else {
       // El escenario hasta el que llego el jugador activo (ES5-03): el perfil se lee aqui, antes de pintar nada, asi que
       // la portada nunca ensena uno y luego otro. El jardin con Morris sin vencer; afuera, despues.
@@ -133,6 +144,11 @@ export class TitleScene extends Phaser.Scene {
     // La ballesta del Taller de Ada con las mejoras del jugador (T-073): se pide al abrirlo y tras cada mejora.
     const onWorkshopArt = () => EventBus.emit(GameEvents.workshopArt, workshopPortrait(this, playerProgress.read().upgrades));
     EventBus.on(GameEvents.workshopArtRequested, onWorkshopArt);
+    // Ir a un sitio del Invernadero o volver (T-074), y lo del jugador que se ve en el plano tras fabricar o mejorar.
+    const onVisit = ({ site, motion }: GreenhouseVisit) => this.plan?.visit(site, motion);
+    const onLook = ({ baseLevel, upgrades }: GreenhouseLook) => this.plan?.refresh(baseLevel, upgrades);
+    EventBus.on(GameEvents.greenhouseVisit, onVisit);
+    EventBus.on(GameEvents.greenhouseLook, onLook);
     // Portada <-> Invernadero (T-019): fundido, y la escena vuelve a empezar en el otro sitio.
     const moveTo = (place: MenuPlace) => {
       this.leaving = true;
@@ -158,6 +174,8 @@ export class TitleScene extends Phaser.Scene {
       EventBus.off(GameEvents.matchRequested, onMatch);
       EventBus.off(GameEvents.stateRequested, onStateRequested);
       EventBus.off(GameEvents.workshopArtRequested, onWorkshopArt);
+      EventBus.off(GameEvents.greenhouseVisit, onVisit);
+      EventBus.off(GameEvents.greenhouseLook, onLook);
       EventBus.off(GameEvents.menuPlaceChanged, onPlace);
       EventBus.off(GameEvents.playerChanged, onPlayer);
     };
@@ -175,8 +193,12 @@ export class TitleScene extends Phaser.Scene {
     this.fps.tick();
   }
 
-  /** Lienzo y camara a la medida de la pantalla (ADR-0007); en la portada, algo corrida para dejar sitio al menu. */
+  /**
+   * Lienzo y camara a la medida de la pantalla (ADR-0007); en la portada, algo corrida para dejar sitio al menu. En el
+   * Invernadero, si se esta en un sitio, la camara sigue en el (T-074).
+   */
   private fitView(): void {
-    fitCamera(this, this.quality.renderScale, this.place === 'greenhouse' ? 0 : LOOK.shiftX);
+    const view = fitCamera(this, this.quality.renderScale, this.place === 'greenhouse' ? 0 : LOOK.shiftX);
+    if (view) this.plan?.fit(view);
   }
 }

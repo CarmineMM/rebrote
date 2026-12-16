@@ -217,8 +217,45 @@ export const es = {
       'Si algo brota raro, avísame. O no: me encantan las sorpresas.',
       (name: string | null) => (name ? `¡Hola otra vez, ${name}! Pasa, pasa.` : '¡Hola otra vez! Pasa, pasa.'),
     ],
-    /** Para los lectores de pantalla y el puntero: tocarla le hace decir otra cosa. */
-    talkToPatty: 'Habla con Patty',
+    /** Para los lectores de pantalla y el puntero: tocar a quien lleva un sitio le hace decir otra cosa. */
+    talkTo: (name: string) => `Habla con ${name}`,
+    /**
+     * El plano (T-074, IV-03): los rotulos de los sitios del Invernadero y el de un sitio recien abierto, hasta que se
+     * entra en el.
+     */
+    sites: { lab: 'Laboratorio de Patty', workshop: 'Taller de Ada', refuge: 'Refugio' },
+    fresh: '¡Nuevo!',
+    /** Volver de un sitio al plano: "← Invernadero". */
+    backToPlan: 'Invernadero',
+    /**
+     * Lo que dice quien lleva cada sitio al ir (T-074): la primera al llegar y las demas, por turno, al tocarlo. Cortas, de
+     * tu y que ayuden. En el Laboratorio, despues, Patty dice lo de `patty`.
+     */
+    hosts: {
+      lab: ['Aquí fabrico los inventos que lanzas en los brotes.', 'En el vivero subo el nivel con el que nacen tus disparadoras.'],
+      workshop: [
+        'Aquí afinamos la ballesta. Cada mejora cuesta engranajes.',
+        'La cuerda la hace recargar antes, y el virote pega más fuerte.',
+        'Cada brote que ganas me trae engranajes. ¡Tráeme muchos!',
+      ],
+      /** Boxer en el Refugio, mientras los supervivientes no llegan (hasta T-075). */
+      refugeSoon: [
+        'Aquí dormirán los supervivientes que manda Ada.',
+        'Están en camino. Ya tenemos las camas hechas.',
+        'Cuando lleguen, aquí repartiremos el trabajo.',
+      ],
+    },
+    /** El Refugio por llegar (hasta T-075): lo que se ve al ir. */
+    refugeSoon: {
+      badge: 'Por llegar',
+      text: 'Ada manda pronto a los primeros supervivientes. Aquí tendrán cama y trabajo.',
+    },
+    /** El aviso de que el Invernadero ha crecido: sale una vez, la primera vez que se entra con Melissa vencida. */
+    grew: {
+      title: '¡El Invernadero ha crecido!',
+      text: 'Ada ha montado aquí su taller, y al Refugio llegarán pronto los supervivientes que escondía. Toca cada sitio para ir.',
+      ok: '¡A verlo!',
+    },
   },
 
   /** Ruta de brotes (T-019): un camino con un lugar por brote, hasta el destino final. */
@@ -953,9 +990,7 @@ export const es = {
   workshop: {
     title: 'Taller de Ada',
     hint: 'Ada mejora tus artilugios con engranajes. Lo mejorado es para siempre y llega a tu siguiente partida.',
-    /** Pestanas del panel de la izquierda del Invernadero: el Laboratorio de Patty y el Taller de Ada; las cortas, en el movil. */
-    tabs: { lab: 'Laboratorio de Patty', workshop: 'Taller de Ada', labShort: 'Laboratorio', workshopShort: 'Taller' },
-    /** La pestana del Taller cuando hay una mejora que ya se puede pagar. */
+    /** El rotulo del Taller en el plano del Invernadero cuando hay una mejora que ya se puede pagar. */
     ready: 'Hay algo que mejorar',
     gadget: 'Ballesta',
     names: { cord: 'Cuerda', bolt: 'Virote' },

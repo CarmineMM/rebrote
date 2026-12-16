@@ -76,6 +76,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-071 | [Arte] Injertos: propuesta visual para las piezas de Patty | Completada (14 dic 2026, 0.21.6) | L | Ninguna | Ninguna (IJ-01 a IJ-05 cerradas); IJ-06 sigue abierta, sin bloquear |
 | T-072 | [Semillas] Regalo de consuelo de Melissa, como el de Michelangelo | Completada (15 dic 2026, 0.21.7) | XS | T-066, T-068 | Ninguna |
 | T-073 | [Taller] Engranajes y el Taller de Ada: la cuerda y el virote de la ballesta | Completada (16 dic 2026, 0.22.0) | L | Ninguna | Ninguna (EN-01 a EN-09 cerradas: 5 pasos por mejora) |
+| T-074 | [Invernadero] El Invernadero nuevo: sitio para el Taller y el Refugio | Completada (16 dic 2026, 0.22.1) | L | T-073 | Ninguna (IV-01 a IV-03 cerradas: el plano, con el viaje al sitio y quien lo lleva hablando) |
 
 ## Orden en que se hicieron
 

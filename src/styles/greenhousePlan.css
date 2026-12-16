@@ -1,0 +1,246 @@
+/* El plano del Invernadero (T-074, IV-03): los rotulos de cada sitio sobre lo que pinta la escena, el menu pequeno de la
+   esquina, el aviso de que ha crecido y lo que sale al ir a un sitio (la barra, el panel y quien lo lleva hablando). */
+
+/* ---------- Los sitios: toda su caja se toca, con su rotulo colgado encima ---------- */
+/* Con `z-index` propio: los rotulos quedan dentro y el menu, que va despues, siempre por encima (la historia es alta). */
+.plan-spots { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.plan-spot {
+  position: absolute; display: flex; align-items: flex-start; justify-content: center; padding: 0; border: 0; background: none;
+  border-radius: calc(var(--u, 1px) * 28); font: inherit; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.3s 0.45s;
+}
+.plan-spot::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 70%, rgba(255, 214, 130, 0), transparent 70%); transition: background 0.2s, box-shadow 0.2s;
+}
+.plan-spot:hover::after, .plan-spot:focus-visible::after {
+  background: radial-gradient(ellipse at 50% 68%, rgba(255, 214, 130, 0.22), transparent 72%); box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.8);
+}
+.plan-spot:focus-visible { outline: none; }
+.plan-spot .site-sign { z-index: 1; translate: 0 -40%; transition: scale 0.15s; }
+.plan-spot:hover .site-sign, .plan-spot:focus-visible .site-sign { scale: 1.08; }
+/* Se ha ido a un sitio: los rotulos se apagan enseguida y vuelven cuando la camara ya se ha alejado. */
+.plan-spots.is-away .plan-spot { opacity: 0; transition: opacity 0.18s; }
+/* El aviso de que ha crecido abierto: los sitios nuevos laten con un aro dorado. */
+.plan-spot.is-pointed::after { animation: plan-point 1.3s ease-in-out infinite; }
+@keyframes plan-point {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 210, 63, 0.9), 0 0 30px rgba(255, 210, 63, 0.45); }
+}
+
+/* Rotulo de un sitio: de madera (Patty), de vaquero (Ada) o de lona (Refugio), colgado de dos cordeles y meciendose. */
+.site-sign {
+  position: relative; display: inline-flex; align-items: center; gap: 0.45em; padding: 0.3em 0.85em 0.36em;
+  border: 3px solid #2b1a0e; border-radius: 8px; white-space: nowrap;
+  font-size: max(11px, calc(var(--u, 1px) * 22)); font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #fff1d6; background: linear-gradient(180deg, #7a5232, #573620); box-shadow: 0 0.3em 0.6em rgba(0, 0, 0, 0.55);
+  transform-origin: 50% -1.4em; animation: site-sign-swing 4.5s ease-in-out infinite;
+}
+.site-sign::before, .site-sign::after { content: ''; position: absolute; bottom: 100%; width: 2px; height: 1.2em; background: rgba(232, 220, 192, 0.8); }
+.site-sign::before { left: 18%; }
+.site-sign::after { right: 18%; }
+.site-sign.is-workshop { border-color: #18263c; color: #e6eefa; background: linear-gradient(180deg, #4a6d9c, #2f4a70); animation-delay: -1.5s; }
+.site-sign.is-refuge { border-color: #2a3318; color: #f1ecd6; background: linear-gradient(180deg, #7a8c4e, #55663a); animation-delay: -3s; }
+@keyframes site-sign-swing { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
+/* Hay algo que hacer dentro: un remache dorado que late. */
+.site-sign-dot {
+  flex: none; width: 0.5em; height: 0.5em; min-width: 9px; min-height: 9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6c0, #ffd23f 60%, #b07a0e); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
+  animation: site-sign-dot 1.4s ease-in-out infinite;
+}
+@keyframes site-sign-dot { 50% { transform: scale(1.3); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35), 0 0 10px rgba(255, 210, 63, 0.8); } }
+/* "¡Nuevo!": un sitio recien abierto, hasta que se entra en el. */
+.site-fresh {
+  position: absolute; top: -1.7em; right: -1.6em; z-index: 2; padding: 1px 6px; border-radius: 999px; rotate: 8deg;
+  font-size: max(9px, calc(var(--u, 1px) * 15)); font-weight: 900; letter-spacing: 0; text-transform: none; white-space: nowrap; color: #3a2400;
+  background: linear-gradient(180deg, #fff1a8, #ffd23f); border: 2px solid #8a5a10; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  animation: site-fresh 1.6s ease-in-out infinite; pointer-events: none;
+}
+@keyframes site-fresh { 50% { scale: 1.12; } }
+
+/* ---------- El menu: pequeno y en la esquina de arriba, que lo de abajo es del plano ---------- */
+.is-greenhouse .title-panel.greenhouse-panel { top: max(20px, 3vh, env(safe-area-inset-top)); translate: none; width: min(310px, 30vw); padding: 14px; }
+.greenhouse-panel .greenhouse-wallet { margin-bottom: 10px; }
+.greenhouse-panel .title-actions { gap: 8px; }
+/* La ruta, la historia y la portada en una fila de botones pequenos; los de solo icono, cuadrados. Van con mas peso que los
+   botones del menu (`.title-panel .btn`), que en el movil cambian de tamano. */
+.greenhouse-row { display: flex; gap: 6px; }
+.greenhouse-panel .greenhouse-row .btn { flex: 1 1 auto; width: auto; min-width: 0; padding: 7px 10px; font-size: 0.86rem; white-space: nowrap; }
+.greenhouse-panel .greenhouse-row .btn.is-icon { flex: 0 0 auto; width: 44px; padding-left: 0; padding-right: 0; justify-content: center; }
+/* Al ir a un sitio, el menu y el titulo se van; al volver entran con su animacion de siempre. */
+/* Se van al ir a un sitio. `visibility` las esconde tambien sin movimiento (entonces no hay animacion ni transicion). */
+.greenhouse-panel.is-away, .title-screen.is-greenhouse:has(.visit) .title-brand { animation: visit-away 0.25s ease-in both; visibility: hidden; transition: visibility 0s linear 0.25s; pointer-events: none; }
+@keyframes visit-away { to { opacity: 0; transform: translateY(-14px) scale(0.96); } }
+
+/* ---------- El aviso de que el Invernadero ha crecido: una nota abajo a la izquierda, lejos de los sitios nuevos ---------- */
+.growth-notice {
+  position: absolute; left: max(24px, 3vw, env(safe-area-inset-left)); bottom: max(24px, 4vh, env(safe-area-inset-bottom)); z-index: 3;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 14px; width: min(460px, 42vw);
+  padding: 14px 18px 16px; border-radius: 18px; border: 2px solid #ffd23f; pointer-events: auto;
+  background: linear-gradient(180deg, #4d3220 0%, #2a190d 100%); color: #f3e6cf;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(255, 210, 63, 0.18), 0 0 60px rgba(255, 170, 80, 0.2);
+  animation: pop-in 0.45s 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.growth-notice-sprout {
+  grid-row: span 2; width: 46px; height: 46px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 214, 130, 0.35), transparent 70%);
+  position: relative; animation: site-fresh 1.6s ease-in-out infinite;
+}
+.growth-notice-sprout::before, .growth-notice-sprout::after {
+  content: ''; position: absolute; top: 12px; width: 18px; height: 24px; border: 2px solid #1f4d16;
+  background: linear-gradient(160deg, #c8f59a, #62c046);
+}
+.growth-notice-sprout::before { left: 5px; border-radius: 18px 2px 18px 2px; rotate: -20deg; }
+.growth-notice-sprout::after { right: 5px; border-radius: 2px 18px 2px 18px; rotate: 20deg; }
+.growth-notice-title { margin: 0; font-size: 1.3rem; font-weight: 900; line-height: 1.15; color: #fff6c0; }
+.growth-notice-text { margin: 0; font-size: 0.9rem; font-weight: 700; line-height: 1.35; color: rgba(243, 230, 207, 0.92); }
+.growth-notice-ok.btn { grid-column: 1 / -1; justify-self: end; width: auto; margin-top: 8px; padding: 8px 20px; }
+
+/* ---------- Al ir a un sitio: la barra arriba, el panel y, a su derecha, quien lleva el sitio ---------- */
+.visit {
+  --host-w: clamp(220px, 19vw, 300px);
+  position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; gap: 10px;
+  padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+.visit > * { pointer-events: auto; }
+.visit-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 12px; animation: visit-bar-in 0.35s 0.35s ease-out both; }
+.visit-back.btn {
+  justify-self: start; width: auto; padding: 8px 18px;
+  border-color: #b07d4b; background: linear-gradient(180deg, #7a5232, #573620); box-shadow: 0 4px 0 #2a190d;
+}
+.visit-bar > .greenhouse-wallet { justify-self: end; flex-wrap: nowrap; margin: 0; }
+.visit-bar .seed-balance { margin: 0; background: rgba(20, 10, 4, 0.6); border-color: rgba(255, 200, 120, 0.35); }
+@keyframes visit-bar-in { from { opacity: 0; transform: translateY(-12px); } }
+/* El rotulo del sitio baja colgado, como en el plano pero mas grande. */
+.visit-sign { --u: 1.25px; display: block; padding-top: 4px; animation: visit-sign-in 0.55s 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes visit-sign-in { from { opacity: 0; transform: translateY(-70%) rotate(-6deg); } }
+
+.visit-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1040px) var(--host-w); justify-content: center; gap: 14px; }
+.visit-panel { min-height: 0; display: grid; align-items: start; animation: visit-panel-in 0.45s 0.42s cubic-bezier(0.2, 1.15, 0.4, 1) both; }
+.visit-panel > .plab { width: 100%; max-height: 100%; animation-delay: 0s; }
+/* Donde cuelga el rotulo del sitio, el panel no repite su nombre. */
+@media (min-width: 1001px) and (min-height: 601px) {
+  .visit-panel .plab-title { display: none; }
+}
+@keyframes visit-panel-in { from { opacity: 0; transform: translateY(36px) scale(0.97); } }
+
+/* Volver: todo baja y se apaga mientras la camara se aleja. */
+.visit.is-leaving .visit-bar, .visit.is-leaving .visit-panel, .visit.is-leaving .visit-host { animation: visit-leave 0.24s ease-in both; }
+@keyframes visit-leave { to { opacity: 0; transform: translateY(24px); } }
+
+/* ---------- Quien lleva el sitio, abajo a la derecha: asoma desde abajo, respira y habla en un bocadillo crema ---------- */
+.visit-host { position: relative; align-self: end; width: var(--host-w); height: calc(var(--host-w) * 360 / 320); }
+.host-figure {
+  position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35)); -webkit-tap-highlight-color: transparent;
+  animation: host-in 0.7s 0.62s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.host-figure:focus-visible { outline: 3px solid #ffe066; outline-offset: -6px; border-radius: 24px; }
+@keyframes host-in { from { opacity: 0; transform: translateY(70%); } }
+.host-body { position: absolute; inset: 0; transform-origin: 50% 100%; animation: portrait-breathe 3.4s ease-in-out infinite; }
+.host-body.is-talking { animation: portrait-hop 0.42s cubic-bezier(0.2, 1.6, 0.4, 1) both, portrait-breathe 3.4s 0.42s ease-in-out infinite; }
+.host-figure:hover .host-body { filter: brightness(1.06); }
+.host-bubble {
+  position: absolute; right: 4%; bottom: 96%; width: max-content; max-width: calc(var(--host-w) + 10px);
+  margin: 0; padding: 13px 14px 9px; border-radius: 16px; border: 2px solid var(--tone-dark);
+  background: linear-gradient(180deg, #fffdf4 0%, #f4ecd4 100%); color: #2b2418;
+  font-size: 0.98rem; font-weight: 800; line-height: 1.3; text-align: left; pointer-events: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 0 4px color-mix(in srgb, var(--tone-mid) 30%, transparent);
+  transform-origin: 85% 100%; animation: host-bubble-in 0.36s 0.95s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.host-bubble.is-again { animation-delay: 0s; }
+/* Pico hacia su cabeza. */
+.host-bubble::before {
+  content: ''; position: absolute; right: 22px; bottom: -8px; width: 13px; height: 13px;
+  background: #f5eed8; border-right: 2px solid var(--tone-dark); border-bottom: 2px solid var(--tone-dark); transform: rotate(45deg);
+}
+@keyframes host-bubble-in { from { opacity: 0; transform: translateY(8px) scale(0.85); } }
+.host-bubble-name {
+  position: absolute; left: 12px; top: 0; transform: translateY(-58%); padding: 0 9px 1px; border-radius: 999px;
+  border: 2px solid var(--tone-dark); background: linear-gradient(180deg, var(--tone-mid), var(--tone-dark)); color: #fff;
+  font-size: 0.72rem; font-weight: 900; letter-spacing: 0.05em; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- El Refugio por llegar (hasta T-075): un letrero de lona con lo que vendra ---------- */
+.refuge-soon {
+  justify-self: center; display: grid; justify-items: center; gap: 10px; width: min(100%, 520px); margin-top: 6vh;
+  padding: 22px 26px 24px; border-radius: 12px; border: 5px solid #2a3318; color: #f1ecd6; text-align: center;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 22px, rgba(0, 0, 0, 0.07) 22px 24px),
+    linear-gradient(180deg, #7a8c4e, #55663a);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(241, 236, 214, 0.15);
+}
+.refuge-soon-badge {
+  margin: 0; padding: 3px 14px; border-radius: 999px; rotate: -2deg; font-size: 1rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #3a2400; background: linear-gradient(180deg, #fff1a8, #ffd23f); border: 2px solid #8a5a10; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+.refuge-soon-text { margin: 0; font-size: 1.05rem; font-weight: 800; line-height: 1.4; }
+
+/* ---------- Movil: menu mas pequeno; en un sitio, quien lo lleva va en la barra con su retrato pequeno y su frase ---------- */
+.visit-say { display: none; }
+@media (max-width: 1000px), (max-height: 600px) {
+  .visit { gap: 6px; padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .visit-body { grid-template-columns: minmax(0, 1040px); }
+  .visit-host, .visit-sign { display: none; }
+  .visit-bar { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+  .visit-back.btn { padding: 5px 12px; font-size: 0.86rem; }
+  .visit-say {
+    display: flex; align-items: center; gap: 7px; justify-self: center; min-width: 0; max-width: 460px; min-height: 40px; margin: 0; padding: 3px 12px 3px 3px;
+    border: 2px solid var(--tone-dark); border-radius: 16px; background: linear-gradient(180deg, #fffdf4 0%, #f4ecd4 100%);
+    color: #2b2418; font: inherit; font-size: 0.74rem; font-weight: 800; line-height: 1.2; text-align: left; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); animation: host-bubble-in 0.36s 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+  .visit-cameo { --cameo: 32px; }
+  .visit-say-text { min-width: 0; }
+  .refuge-soon { margin-top: 2vh; padding: 14px 18px 16px; }
+  .refuge-soon-text { font-size: 0.9rem; }
+}
+@media (max-width: 860px), (max-height: 560px) {
+  .is-greenhouse .title-panel.greenhouse-panel { top: max(8px, env(safe-area-inset-top)); width: min(250px, 36vw); padding: 10px; }
+  .greenhouse-panel .greenhouse-wallet { margin-bottom: 6px; }
+  .greenhouse-panel .title-actions { gap: 6px; }
+  .greenhouse-panel .btn-detail { display: none; }
+  .is-greenhouse .greenhouse-panel .btn { padding: 6px 10px; font-size: 0.84rem; }
+  .is-greenhouse .greenhouse-panel .greenhouse-row .btn { padding: 5px 6px; font-size: 0.76rem; }
+  .is-greenhouse .greenhouse-panel .greenhouse-row .btn.is-icon { width: 36px; padding: 5px 0; }
+  .plan-spot .site-sign { translate: 0 10%; }
+  .growth-notice { left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); width: min(380px, 56vw); gap: 2px 10px; padding: 10px 12px 12px; }
+  .growth-notice-sprout { width: 34px; height: 34px; }
+  .growth-notice-sprout::before, .growth-notice-sprout::after { top: 7px; width: 13px; height: 18px; }
+  .growth-notice-title { font-size: 1rem; }
+  .growth-notice-text { font-size: 0.76rem; line-height: 1.25; }
+  .growth-notice-ok.btn { margin-top: 4px; padding: 6px 14px; font-size: 0.86rem; }
+}
+/* Movil en horizontal: el aviso, bajo y ancho, con el boton a la derecha del texto, para que no tape los rotulos. */
+@media (max-height: 420px) {
+  .growth-notice { grid-template-columns: minmax(0, 1fr) auto; width: min(420px, 70vw); gap: 2px 12px; padding: 8px 12px; }
+  .growth-notice-sprout { display: none; }
+  .growth-notice-title { font-size: 0.92rem; }
+  .growth-notice-text { grid-column: 1; font-size: 0.7rem; }
+  .growth-notice-ok.btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; padding: 6px 12px; font-size: 0.8rem; }
+}
+@media (max-height: 420px) {
+  .is-greenhouse .title-panel.greenhouse-panel { width: min(220px, 38vw); padding: 6px 8px; border-radius: 14px; }
+  .greenhouse-panel .greenhouse-wallet { gap: 4px; margin-bottom: 4px; }
+  .greenhouse-panel .seed-balance, .greenhouse-panel .gear-balance { padding: 0 8px; }
+  .greenhouse-panel .seed-balance strong, .greenhouse-panel .gear-balance strong { font-size: 0.95rem; }
+  .greenhouse-panel .title-actions { gap: 4px; }
+  .is-greenhouse .greenhouse-panel .btn { padding: 5px 8px; font-size: 0.8rem; }
+  /* Mas pequenos no: aun se tocan bien con el dedo (unos 30 px de alto). */
+  .is-greenhouse .greenhouse-panel .greenhouse-row .btn { min-height: 30px; padding: 4px 6px; font-size: 0.74rem; }
+  .is-greenhouse .greenhouse-panel .greenhouse-row .btn.is-icon { width: 36px; padding: 4px 0; }
+}
+@media (max-width: 640px) and (max-height: 420px) {
+  .visit-say { font-size: 0.64rem; padding-right: 8px; }
+  .visit-cameo { --cameo: 26px; }
+  .visit-back.btn { padding: 5px 9px; font-size: 0.8rem; }
+}
+/* Ventana de escritorio en vertical: el menu se queda arriba, a la derecha, sin tapar los sitios de abajo. */
+@media (max-aspect-ratio: 4/5) {
+  .is-greenhouse .title-panel.greenhouse-panel { left: auto; right: var(--panel-right); top: max(16px, env(safe-area-inset-top)); bottom: auto; width: min(310px, 60vw); }
+}
+/* Con movimiento reducido no hay viaje (la escena solo oscurece) y nada se mece. */
+@media (prefers-reduced-motion: reduce) {
+  .site-sign, .site-fresh, .site-sign-dot, .plan-spot.is-pointed::after { animation: none; }
+}
