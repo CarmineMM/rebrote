@@ -149,7 +149,7 @@ describe('escudo en dos pasos (T-037)', () => {
   const wall = { lane: 2, col: 6 };
 
   it('el brote 3 tiene su jefe desde T-039 (Brain), su saldo y quien presenta; se abre al vencer a Elk Cloner', () => {
-    expect(outbreakScript(BROTE3)).toMatchObject({ boss: 'brain', startingBalance: 350, presenter: 'patty' });
+    expect(outbreakScript(BROTE3)).toMatchObject({ boss: 'brain', startingBalance: 450, presenter: 'patty' });
     expect(isOutbreakReady(BROTE3)).toBe(true);
     expect(isOutbreakOpen(BROTE3, ['creeper'])).toBe(false);
     expect(isOutbreakOpen(BROTE3, ['creeper', BROTE2])).toBe(true);

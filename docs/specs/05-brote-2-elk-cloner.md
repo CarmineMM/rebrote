@@ -35,7 +35,7 @@ Decisiones L-01, L-07 y L-08 cerradas el 22 nov 2026 con la recomendación. Un c
 
 ### Guion (T-026, PROVISIONAL)
 
-En las rondas del brote `elkCloner` de `OUTBREAKS` (`balance.ts`). Cada ronda empieza con 20 s de preparación que se pueden adelantar. El brote empieza con 350 monedas (`startingBalance`; 300 hasta T-086) y el tablero vacío (B-02). Desde T-086 son 7 rondas: se quitó la 5, la de las dos oleadas por los cinco carriles, y el saldo inicial sube 50 para compensar el goteo de esa ronda.
+En las rondas del brote `elkCloner` de `OUTBREAKS` (`balance.ts`). Cada ronda empieza con 20 s de preparación que se pueden adelantar. El brote empieza con 450 monedas (`startingBalance`; 300 hasta T-086) y el tablero vacío (B-02). Desde T-086 son 7 rondas: se quitó la 5, la de las dos oleadas por los cinco carriles, y el saldo inicial sube 150 para compensar lo que daba esa ronda (50 en 0.29.1).
 
 | Ronda | Copycat | Escupidores | Acorazados | Minstrel | Último grupo | Niveles | Idea del guion |
 |---|---|---|---|---|---|---|---|
@@ -111,14 +111,14 @@ Desde T-037 el escudo solo se siembra como muro en el brote 2; la infusión lleg
 
 ### En 7 rondas (T-086, 16 dic 2026)
 
-Carmine quitó una ronda (la 5, la de las dos oleadas) y subió el saldo inicial de 300 a 350. `npm run sim -- -t "brote 2: Elk"`, 10 partidas por bot, con el fuego y el hielo por impacto de T-084 (0.28.3) antes y después:
+Carmine quitó una ronda (la 5, la de las dos oleadas) y subió el saldo inicial de 300 a 350; al ver la simulación, el 17 dic 2026 lo subió a 450. `npm run sim -- -t "brote 2: Elk"`, 10 partidas por bot, con el fuego y el hielo por impacto de T-084 (0.28.3) antes y después:
 
-| Bot | 8 rondas, 300 | 7 rondas, 350 | 7 rondas, 650 (prueba) | 7 rondas, 900 (prueba) |
-|---|---|---|---|---|
-| Escudos y 3 cañones | 10 de 10 (16 min, jefe en 80 s) | 0 de 10 (14,6 min; pierde contra él, 116 s) | 0 de 10 | 3 de 10 |
-| Escudos, 2 cañones, nivel base 3 | 3 de 10 | 0 de 10 | 0 de 10 | 0 de 10 |
-| Sin escudos | 0 de 10 | 0 de 10 | 0 de 10 | 0 de 10 |
+| Bot | 8 rondas, 300 | 7 rondas, 350 | 7 rondas, 450 (la de ahora) | 7 rondas, 650 (prueba) | 7 rondas, 900 (prueba) |
+|---|---|---|---|---|---|
+| Escudos y 3 cañones | 10 de 10 (16 min, jefe en 80 s) | 0 de 10 (14,6 min; pierde contra él, 116 s) | 1 de 10 (14,4 min, 117 s) | 0 de 10 | 3 de 10 |
+| Escudos, 2 cañones, nivel base 3 | 3 de 10 | 0 de 10 | 0 de 10 | 0 de 10 | 0 de 10 |
+| Sin escudos | 0 de 10 | 0 de 10 | 0 de 10 | 0 de 10 | 0 de 10 |
 
 - **La partida dura unos 2 minutos menos** (de 16 a 14,6 min con escudos y 3 cañones).
-- **Las 50 monedas no compensan la ronda quitada.** Esa ronda daba unas 1100 monedas en recompensas y 250 de goteo; sin ella el bot llega al combate final con menos defensa y pierde contra Elk Cloner. Ni con 900 de saldo vuelve a ganar como antes: lo que se pierde es lo que crecía la defensa durante una ronda entera, no el dinero del principio.
+- **Ni las 50 monedas ni las 150 compensan la ronda quitada.** Esa ronda daba unas 1100 monedas en recompensas y 250 de goteo; sin ella el bot llega al combate final con menos defensa y pierde contra Elk Cloner. Ni con 900 de saldo vuelve a ganar como antes: lo que se pierde es lo que crecía la defensa durante una ronda entera, no el dinero del principio.
 - **Para Carmine:** si el brote 2 tiene que seguir ganándose sin mejoras, lo que hay que tocar es el combate final (su escolta o sus refuerzos) o las rondas 5 y 6, no el saldo inicial. Desde este cambio fallan dos guardianes más de la simulación del brote 2: el de escudos y 3 cañones y el del aviso del poema.

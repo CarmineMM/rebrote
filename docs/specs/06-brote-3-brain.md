@@ -92,7 +92,7 @@ El escenario es el mismo: sigue siendo la defensa del refugio. La música es la 
 
 ### Guion (T-039, PROVISIONAL)
 
-En las rondas del brote `brain` de `OUTBREAKS` (`balance.ts`). Cada ronda empieza con 20 s de preparación; el brote empieza con 350 monedas (ES-04; 300 hasta T-086) y el tablero vacío (B-02). Desde T-086 son 7 rondas: se quitó la 5, la de las dos oleadas por los cinco carriles, y el saldo inicial sube 50 para compensar el goteo de esa ronda. Ninguna tropa pasa del nivel 9; la escolta lleva el 10.
+En las rondas del brote `brain` de `OUTBREAKS` (`balance.ts`). Cada ronda empieza con 20 s de preparación; el brote empieza con 450 monedas (ES-04; 300 hasta T-086) y el tablero vacío (B-02). Desde T-086 son 7 rondas: se quitó la 5, la de las dos oleadas por los cinco carriles, y el saldo inicial sube 150 para compensar lo que daba esa ronda (50 en 0.29.1). Ninguna tropa pasa del nivel 9; la escolta lleva el 10.
 
 | Ronda | Lurker | Escupidores | Acorazados | Skipper | Último grupo | Niveles | Acelera | Dificultad medida |
 |---|---|---|---|---|---|---|---|---|
@@ -201,15 +201,15 @@ Al probar el combate, Carmine subió la vida de Brain un 50 % (de 4500 a 6750 de
 
 ### En 7 rondas (T-086, 16 dic 2026)
 
-Carmine quitó una ronda (la 5, la de las dos oleadas) y subió el saldo inicial de 300 a 350. `npm run sim -- -t "brote 3: Brain"`, 10 partidas por bot, con el fuego y el hielo por impacto de T-084 (0.28.3) antes y después:
+Carmine quitó una ronda (la 5, la de las dos oleadas) y subió el saldo inicial de 300 a 350; al ver la simulación, el 17 dic 2026 lo subió a 450. `npm run sim -- -t "brote 3: Brain"`, 10 partidas por bot, con el fuego y el hielo por impacto de T-084 (0.28.3) antes y después:
 
-| Bot | 8 rondas, 300 | 7 rondas, 350 | 7 rondas, 650 (prueba) | 7 rondas, 900 (prueba) |
-|---|---|---|---|---|
-| Muros, 3 cañones, nivel base 3 | 3 de 10 (14,9 min) | 0 de 10 (12,8 min) | 0 de 10 | 3 de 10 |
-| Disparadoras con escudo, 3 cañones, nivel base 3 | 4 de 10 | 0 de 10 | 0 de 10 | 3 de 10 |
-| Muros, 2 cañones, nivel base 5 | 10 de 10 | 10 de 10 | 10 de 10 | 10 de 10 |
-| Sin mejoras (todos) | 0 de 10 | 0 de 10 | 0 de 10 | 0 de 10 |
+| Bot | 8 rondas, 300 | 7 rondas, 350 | 7 rondas, 450 (la de ahora) | 7 rondas, 650 (prueba) | 7 rondas, 900 (prueba) |
+|---|---|---|---|---|---|
+| Muros, 3 cañones, nivel base 3 | 3 de 10 (14,9 min) | 0 de 10 (12,8 min) | 0 de 10 (12,7 min) | 0 de 10 | 3 de 10 |
+| Disparadoras con escudo, 3 cañones, nivel base 3 | 4 de 10 | 0 de 10 | 0 de 10 | 0 de 10 | 3 de 10 |
+| Muros, 2 cañones, nivel base 5 | 10 de 10 | 10 de 10 | 10 de 10 | 10 de 10 | 10 de 10 |
+| Sin mejoras (todos) | 0 de 10 | 0 de 10 | 0 de 10 | 0 de 10 | 0 de 10 |
 
 - **La partida dura unos 2 minutos menos** (de 14,9 a 12,8 min).
 - **Con muros y nivel base 5 se sigue ganando siempre;** con 3 cañones y nivel base 3, ya no. Hace falta un saldo de unas 900 para volver a lo de antes: la ronda quitada daba unas 1075 monedas en recompensas y 250 de goteo.
-- **Para Carmine:** como en el brote 2, las 50 monedas no compensan la ronda. Los guardianes de la simulación del brote 3 que fallan ya fallaban desde T-084 (0.28.3).
+- **Para Carmine:** como en el brote 2, ni las 50 monedas ni las 150 compensan la ronda. Los guardianes de la simulación del brote 3 que fallan ya fallaban desde T-084 (0.28.3).
