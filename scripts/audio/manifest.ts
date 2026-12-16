@@ -149,12 +149,12 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     alternatives: [
       [impact('impactSoft_medium_002', { gainDb: -4 }), impact('footstep_grass_001', { lengthMs: 260, fadeOutMs: 150 }), rpg('handleCoins2', { delayMs: 180, lengthMs: 400, fadeOutMs: 200, gainDb: -6 })],
       [
-        impact('footstep_grass_003', { lengthMs: 240, fadeOutMs: 130 }),
-        ui('pluck_001', { delayMs: 90, rate: 0.85 }),
-        rpg('handleCoins', { delayMs: 200, lengthMs: 450, fadeOutMs: 220, gainDb: -6 }),
+          impact('footstep_grass_003', { lengthMs: 240, fadeOutMs: 130 }),
+          ui('pluck_001', { delayMs: 90, rate: 0.85 }),
+          rpg('handleCoins', { delayMs: 200, lengthMs: 450, fadeOutMs: 220, gainDb: -6 }),
+        ],
+        [impact('footstep_grass_000', { lengthMs: 300, fadeOutMs: 160 }), ui('pluck_002', { delayMs: 110, rate: 0.8 })],
       ],
-      [impact('footstep_grass_000', { lengthMs: 300, fadeOutMs: 160 }), ui('pluck_002', { delayMs: 110, rate: 0.8 })],
-    ],
   },
   setUp: {
     about: 'Montar la ballesta de Ada (T-064): golpe de tablas en el cesped y el clic del pestillo de laton',
@@ -642,10 +642,11 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     alternatives: [ui('maximize_003'), [ui('confirmation_004'), digital('powerUp8', { gainDb: -6, delayMs: 80 })]],
   },
   gears: {
-    about: 'Cobrar engranajes en la victoria (T-073): unas ruedas de metal que caen en la caja, una tras otra',
-    pick: [rpg('metalClick'), impact('impactMetal_light_002', { delayMs: 110, gainDb: -4 }), impact('impactMetal_light_000', { delayMs: 230, gainDb: -7, rate: 1.2 })],
+    about: 'Cobrar engranajes en la victoria (T-073): los engranajes tintinean en la mano, más graves que las monedas, y caen sobre una chapa',
+    // Elegido de oido por Carmine (16 dic 2026).
+    pick: [rpg('handleCoins2', { rate: 0.8, lengthMs: 520, fadeOutMs: 220 }), impact('impactPlate_light_002', { delayMs: 90, gainDb: -6 })],
     alternatives: [
-      [rpg('handleCoins2', { rate: 0.8, lengthMs: 520, fadeOutMs: 220 }), impact('impactPlate_light_002', { delayMs: 90, gainDb: -6 })],
+      [rpg('metalClick'), impact('impactMetal_light_002', { delayMs: 110, gainDb: -4 }), impact('impactMetal_light_000', { delayMs: 230, gainDb: -7, rate: 1.2 })],
       [impact('impactMetal_light_004'), ui('confirmation_001', { delayMs: 140, gainDb: -4 })],
     ],
   },
@@ -658,15 +659,16 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   survivorsArrive: {
-    about: 'Llegan supervivientes al Refugio (T-075): unos pasos sobre la madera que entran y una cancioncilla de bienvenida',
-    pick: [
-      impact('footstep_wood_000', { gainDb: -4 }),
-      impact('footstep_wood_001', { delayMs: 170, gainDb: -4 }),
-      impact('footstep_wood_002', { delayMs: 340, gainDb: -4 }),
-      jingle('jingles_PIZZI03', { delayMs: 420, gainDb: -3 }),
-    ],
+    about: 'Llegan supervivientes al Refugio (T-075): la puerta que se abre y una cancioncilla de bienvenida',
+    // Elegido de oido por Carmine (16 dic 2026).
+    pick: [rpg('doorOpen_1', { gainDb: -6 }), jingle('jingles_STEEL03', { delayMs: 260, gainDb: -3 })],
     alternatives: [
-      [rpg('doorOpen_1', { gainDb: -6 }), jingle('jingles_STEEL03', { delayMs: 260, gainDb: -3 })],
+      [
+        impact('footstep_wood_000', { gainDb: -4 }),
+        impact('footstep_wood_001', { delayMs: 170, gainDb: -4 }),
+        impact('footstep_wood_002', { delayMs: 340, gainDb: -4 }),
+        jingle('jingles_PIZZI03', { delayMs: 420, gainDb: -3 }),
+      ],
       [impact('footstep_grass_000'), impact('footstep_grass_002', { delayMs: 200 }), ui('confirmation_004', { delayMs: 380 })],
     ],
   },
@@ -676,9 +678,13 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     alternatives: [impact('footstep_wood_003', { gainDb: -3 }), [ui('pluck_002', { rate: 0.9 }), rpg('cloth1', { lengthMs: 180, fadeOutMs: 80, gainDb: -8 })]],
   },
   basketCollect: {
-    about: 'Recoger el cesto del semillero (T-075): las semillas caen en la bolsa de cuero y un tintineo alegre',
-    pick: [rpg('handleSmallLeather'), ui('maximize_004', { delayMs: 140, gainDb: -4 })],
-    alternatives: [[rpg('dropLeather'), ui('confirmation_001', { delayMs: 120, gainDb: -2 })], [rpg('handleSmallLeather2'), jingle('jingles_PIZZI00', { delayMs: 100, gainDb: -6 })]],
+    about: 'Recoger el cesto del semillero (T-075): la bolsa de cuero que cae llena de semillas y un tintineo alegre',
+    // Elegido de oido por Carmine (16 dic 2026).
+    pick: [rpg('dropLeather'), ui('confirmation_001', { delayMs: 120, gainDb: -2 })],
+    alternatives: [
+      [rpg('handleSmallLeather'), ui('maximize_004', { delayMs: 140, gainDb: -4 })],
+      [rpg('handleSmallLeather2'), jingle('jingles_PIZZI00', { delayMs: 100, gainDb: -6 })],
+    ],
   },
   refugeExpand: {
     about: 'Ampliar el Refugio (T-075): unos martillazos en la madera, al montar un puesto o hacer sitio, y un arpegio que sube',
@@ -689,15 +695,16 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   survivorFound: {
-    about: 'Se encuentra a un superviviente al ganar fuera (T-076): unos pasos que se acercan por la hierba y una cancioncilla alegre',
-    pick: [
-      impact('footstep_grass_001', { gainDb: -8 }),
-      impact('footstep_grass_003', { delayMs: 180, gainDb: -5 }),
-      impact('footstep_grass_000', { delayMs: 360, gainDb: -3 }),
-      jingle('jingles_PIZZI06', { delayMs: 420, gainDb: -3 }),
-    ],
+    about: 'Se encuentra a un superviviente al ganar fuera (T-076): una puerta que se abre y una cancioncilla alegre',
+    // Elegido de oido por Carmine (16 dic 2026).
+    pick: [rpg('doorOpen_2', { gainDb: -6 }), jingle('jingles_STEEL04', { delayMs: 240, gainDb: -3 })],
     alternatives: [
-      [rpg('doorOpen_2', { gainDb: -6 }), jingle('jingles_STEEL04', { delayMs: 240, gainDb: -3 })],
+      [
+        impact('footstep_grass_001', { gainDb: -8 }),
+        impact('footstep_grass_003', { delayMs: 180, gainDb: -5 }),
+        impact('footstep_grass_000', { delayMs: 360, gainDb: -3 }),
+        jingle('jingles_PIZZI06', { delayMs: 420, gainDb: -3 }),
+      ],
       [impact('footstep_carpet_001', { gainDb: -4 }), impact('footstep_carpet_003', { delayMs: 190, gainDb: -4 }), jingle('jingles_SAX04', { delayMs: 340, gainDb: -5 })],
     ],
   },
@@ -710,15 +717,16 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   survivorFarewell: {
-    about: 'Enviar a alguien a otro refugio (T-076): unos pasos que se alejan por la madera y una despedida alegre, sin pena',
-    pick: [
-      impact('footstep_wood_004', { gainDb: -3 }),
-      impact('footstep_wood_002', { delayMs: 200, gainDb: -7 }),
-      impact('footstep_wood_000', { delayMs: 400, gainDb: -11 }),
-      jingle('jingles_STEEL08', { delayMs: 300, gainDb: -6 }),
-    ],
+    about: 'Enviar a alguien a otro refugio (T-076): la puerta que se cierra al salir y una despedida alegre, sin pena',
+    // Elegido de oido por Carmine (16 dic 2026).
+    pick: [rpg('doorClose_1', { gainDb: -6 }), jingle('jingles_PIZZI13', { delayMs: 200, gainDb: -4 })],
     alternatives: [
-      [rpg('doorClose_1', { gainDb: -6 }), jingle('jingles_PIZZI13', { delayMs: 200, gainDb: -4 })],
+      [
+        impact('footstep_wood_004', { gainDb: -3 }),
+        impact('footstep_wood_002', { delayMs: 200, gainDb: -7 }),
+        impact('footstep_wood_000', { delayMs: 400, gainDb: -11 }),
+        jingle('jingles_STEEL08', { delayMs: 300, gainDb: -6 }),
+      ],
       [impact('footstep_grass_004', { gainDb: -3 }), impact('footstep_grass_001', { delayMs: 220, gainDb: -8 }), ui('minimize_004', { delayMs: 380, gainDb: -3 })],
     ],
   },
@@ -731,15 +739,16 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   runnersGift: {
-    about: 'Los recaderos vuelven con monedas (T-077): unos pasos que llegan corriendo, la bolsa de monedas y una nota alegre',
-    pick: [
-      impact('footstep_wood_001', { gainDb: -8 }),
-      impact('footstep_wood_003', { delayMs: 120, gainDb: -6 }),
-      rpg('handleCoins', { delayMs: 260, lengthMs: 520, fadeOutMs: 220, gainDb: -3 }),
-      jingle('jingles_PIZZI04', { delayMs: 420, gainDb: -6 }),
-    ],
+    about: 'Los recaderos vuelven con monedas (T-077): la bolsa que cae, las monedas que tintinean y un ta-da',
+    // Elegido de oido por Carmine (16 dic 2026).
+    pick: [rpg('dropLeather', { gainDb: -4 }), rpg('handleCoins2', { delayMs: 120, lengthMs: 450, fadeOutMs: 200, gainDb: -3 }), ui('confirmation_001', { delayMs: 320, gainDb: -2 })],
     alternatives: [
-      [rpg('dropLeather', { gainDb: -4 }), rpg('handleCoins2', { delayMs: 120, lengthMs: 450, fadeOutMs: 200, gainDb: -3 }), ui('confirmation_001', { delayMs: 320, gainDb: -2 })],
+      [
+        impact('footstep_wood_001', { gainDb: -8 }),
+        impact('footstep_wood_003', { delayMs: 120, gainDb: -6 }),
+        rpg('handleCoins', { delayMs: 260, lengthMs: 520, fadeOutMs: 220, gainDb: -3 }),
+        jingle('jingles_PIZZI04', { delayMs: 420, gainDb: -6 }),
+      ],
       [impact('footstep_grass_002', { gainDb: -5 }), impact('footstep_grass_000', { delayMs: 130, gainDb: -5 }), rpg('handleCoins', { delayMs: 240, lengthMs: 450, fadeOutMs: 220, gainDb: -4 }), jingle('jingles_STEEL02', { delayMs: 380, gainDb: -7 })],
     ],
   },

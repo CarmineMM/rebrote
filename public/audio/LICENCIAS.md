@@ -125,17 +125,17 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `button` | Kenney Interface Sounds: `select_001.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `purchase` | Kenney RPG Audio: `handleCoins.ogg` (recortado 0-520 ms, -2 dB) + Kenney Interface Sounds: `confirmation_002.ogg` (+160 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `powerUpgrade` | Kenney Interface Sounds: `maximize_008.ogg` + Kenney RPG Audio: `handleCoins2.ogg` (-8 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
-| `gears` | Kenney RPG Audio: `metalClick.ogg` + Kenney Impact Sounds: `impactMetal_light_002.ogg` (-4 dB, +110 ms) + Kenney Impact Sounds: `impactMetal_light_000.ogg` (velocidad 1.2, -7 dB, +230 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `gears` | Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-520 ms, velocidad 0.8) + Kenney Impact Sounds: `impactPlate_light_002.ogg` (-6 dB, +90 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `workshopUpgrade` | Kenney RPG Audio: `metalLatch.ogg` + Kenney Interface Sounds: `maximize_006.ogg` (-2 dB, +120 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
-| `survivorsArrive` | Kenney Impact Sounds: `footstep_wood_000.ogg` (-4 dB) + Kenney Impact Sounds: `footstep_wood_001.ogg` (-4 dB, +170 ms) + Kenney Impact Sounds: `footstep_wood_002.ogg` (-4 dB, +340 ms) + Kenney Music Jingles: `jingles_PIZZI03.ogg` (-3 dB, +420 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `survivorsArrive` | Kenney RPG Audio: `doorOpen_1.ogg` (-6 dB) + Kenney Music Jingles: `jingles_STEEL03.ogg` (-3 dB, +260 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `survivorMove` | Kenney RPG Audio: `cloth2.ogg` (recortado 0-220 ms, -2 dB) + Kenney Interface Sounds: `drop_002.ogg` (-6 dB, +70 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
-| `basketCollect` | Kenney RPG Audio: `handleSmallLeather.ogg` + Kenney Interface Sounds: `maximize_004.ogg` (-4 dB, +140 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `basketCollect` | Kenney RPG Audio: `dropLeather.ogg` + Kenney Interface Sounds: `confirmation_001.ogg` (-2 dB, +120 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `refugeExpand` | Kenney Impact Sounds: `impactPlank_medium_000.ogg` (-3 dB) + Kenney Impact Sounds: `impactPlank_medium_002.ogg` (-5 dB, +150 ms) + Kenney Interface Sounds: `maximize_006.ogg` (-3 dB, +300 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
-| `survivorFound` | Kenney Impact Sounds: `footstep_grass_001.ogg` (-8 dB) + Kenney Impact Sounds: `footstep_grass_003.ogg` (-5 dB, +180 ms) + Kenney Impact Sounds: `footstep_grass_000.ogg` (-3 dB, +360 ms) + Kenney Music Jingles: `jingles_PIZZI06.ogg` (-3 dB, +420 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `survivorFound` | Kenney RPG Audio: `doorOpen_2.ogg` (-6 dB) + Kenney Music Jingles: `jingles_STEEL04.ogg` (-3 dB, +240 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `scoutsFind` | Kenney RPG Audio: `metalClick.ogg` (-4 dB) + Kenney RPG Audio: `handleSmallLeather2.ogg` (-4 dB, +110 ms) + Kenney Music Jingles: `jingles_PIZZI09.ogg` (-4 dB, +240 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
-| `survivorFarewell` | Kenney Impact Sounds: `footstep_wood_004.ogg` (-3 dB) + Kenney Impact Sounds: `footstep_wood_002.ogg` (-7 dB, +200 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (-11 dB, +400 ms) + Kenney Music Jingles: `jingles_STEEL08.ogg` (-6 dB, +300 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `survivorFarewell` | Kenney RPG Audio: `doorClose_1.ogg` (-6 dB) + Kenney Music Jingles: `jingles_PIZZI13.ogg` (-4 dB, +200 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `boxCollect` | Kenney RPG Audio: `metalLatch.ogg` (-4 dB) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (-8 dB, +110 ms) + Kenney Impact Sounds: `impactMetal_light_003.ogg` (-9 dB, +200 ms) + Kenney Interface Sounds: `maximize_004.ogg` (-4 dB, +260 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
-| `runnersGift` | Kenney Impact Sounds: `footstep_wood_001.ogg` (-8 dB) + Kenney Impact Sounds: `footstep_wood_003.ogg` (-6 dB, +120 ms) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-520 ms, -3 dB, +260 ms) + Kenney Music Jingles: `jingles_PIZZI04.ogg` (-6 dB, +420 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `runnersGift` | Kenney RPG Audio: `dropLeather.ogg` (-4 dB) + Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-450 ms, -3 dB, +120 ms) + Kenney Interface Sounds: `confirmation_001.ogg` (-2 dB, +320 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 
 ## Recetas de jsfxr
 

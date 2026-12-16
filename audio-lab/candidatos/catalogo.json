@@ -3807,7 +3807,7 @@
     },
     {
       "id": "gears",
-      "about": "Cobrar engranajes en la victoria (T-073): unas ruedas de metal que caen en la caja, una tras otra",
+      "about": "Cobrar engranajes en la victoria (T-073): los engranajes tintinean en la mano, más graves que las monedas, y caen sobre una chapa",
       "spec": {
         "bus": "ui",
         "volume": 0.6,
@@ -3820,15 +3820,15 @@
       "pick": [
         {
           "url": "audio/gears",
-          "source": "Kenney RPG Audio: `metalClick.ogg` + Kenney Impact Sounds: `impactMetal_light_002.ogg` (-4 dB, +110 ms) + Kenney Impact Sounds: `impactMetal_light_000.ogg` (velocidad 1.2, -7 dB, +230 ms)",
-          "seconds": 0.423
+          "source": "Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-520 ms, velocidad 0.8) + Kenney Impact Sounds: `impactPlate_light_002.ogg` (-6 dB, +90 ms)",
+          "seconds": 0.487
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/gears/1",
-          "source": "Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-520 ms, velocidad 0.8) + Kenney Impact Sounds: `impactPlate_light_002.ogg` (-6 dB, +90 ms)",
-          "seconds": 0.487,
+          "source": "Kenney RPG Audio: `metalClick.ogg` + Kenney Impact Sounds: `impactMetal_light_002.ogg` (-4 dB, +110 ms) + Kenney Impact Sounds: `impactMetal_light_000.ogg` (velocidad 1.2, -7 dB, +230 ms)",
+          "seconds": 0.423,
           "recipes": []
         },
         {
@@ -3875,7 +3875,7 @@
     },
     {
       "id": "survivorsArrive",
-      "about": "Llegan supervivientes al Refugio (T-075): unos pasos sobre la madera que entran y una cancioncilla de bienvenida",
+      "about": "Llegan supervivientes al Refugio (T-075): la puerta que se abre y una cancioncilla de bienvenida",
       "spec": {
         "bus": "ui",
         "volume": 0.65,
@@ -3888,15 +3888,15 @@
       "pick": [
         {
           "url": "audio/survivorsArrive",
-          "source": "Kenney Impact Sounds: `footstep_wood_000.ogg` (-4 dB) + Kenney Impact Sounds: `footstep_wood_001.ogg` (-4 dB, +170 ms) + Kenney Impact Sounds: `footstep_wood_002.ogg` (-4 dB, +340 ms) + Kenney Music Jingles: `jingles_PIZZI03.ogg` (-3 dB, +420 ms)",
-          "seconds": 1.567
+          "source": "Kenney RPG Audio: `doorOpen_1.ogg` (-6 dB) + Kenney Music Jingles: `jingles_STEEL03.ogg` (-3 dB, +260 ms)",
+          "seconds": 1.647
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/survivorsArrive/1",
-          "source": "Kenney RPG Audio: `doorOpen_1.ogg` (-6 dB) + Kenney Music Jingles: `jingles_STEEL03.ogg` (-3 dB, +260 ms)",
-          "seconds": 1.647,
+          "source": "Kenney Impact Sounds: `footstep_wood_000.ogg` (-4 dB) + Kenney Impact Sounds: `footstep_wood_001.ogg` (-4 dB, +170 ms) + Kenney Impact Sounds: `footstep_wood_002.ogg` (-4 dB, +340 ms) + Kenney Music Jingles: `jingles_PIZZI03.ogg` (-3 dB, +420 ms)",
+          "seconds": 1.567,
           "recipes": []
         },
         {
@@ -3943,7 +3943,7 @@
     },
     {
       "id": "basketCollect",
-      "about": "Recoger el cesto del semillero (T-075): las semillas caen en la bolsa de cuero y un tintineo alegre",
+      "about": "Recoger el cesto del semillero (T-075): la bolsa de cuero que cae llena de semillas y un tintineo alegre",
       "spec": {
         "bus": "ui",
         "volume": 0.6,
@@ -3956,15 +3956,15 @@
       "pick": [
         {
           "url": "audio/basketCollect",
-          "source": "Kenney RPG Audio: `handleSmallLeather.ogg` + Kenney Interface Sounds: `maximize_004.ogg` (-4 dB, +140 ms)",
-          "seconds": 0.523
+          "source": "Kenney RPG Audio: `dropLeather.ogg` + Kenney Interface Sounds: `confirmation_001.ogg` (-2 dB, +120 ms)",
+          "seconds": 0.406
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/basketCollect/1",
-          "source": "Kenney RPG Audio: `dropLeather.ogg` + Kenney Interface Sounds: `confirmation_001.ogg` (-2 dB, +120 ms)",
-          "seconds": 0.406,
+          "source": "Kenney RPG Audio: `handleSmallLeather.ogg` + Kenney Interface Sounds: `maximize_004.ogg` (-4 dB, +140 ms)",
+          "seconds": 0.523,
           "recipes": []
         },
         {
@@ -4011,7 +4011,7 @@
     },
     {
       "id": "survivorFound",
-      "about": "Se encuentra a un superviviente al ganar fuera (T-076): unos pasos que se acercan por la hierba y una cancioncilla alegre",
+      "about": "Se encuentra a un superviviente al ganar fuera (T-076): una puerta que se abre y una cancioncilla alegre",
       "spec": {
         "bus": "ui",
         "volume": 0.65,
@@ -4024,15 +4024,15 @@
       "pick": [
         {
           "url": "audio/survivorFound",
-          "source": "Kenney Impact Sounds: `footstep_grass_001.ogg` (-8 dB) + Kenney Impact Sounds: `footstep_grass_003.ogg` (-5 dB, +180 ms) + Kenney Impact Sounds: `footstep_grass_000.ogg` (-3 dB, +360 ms) + Kenney Music Jingles: `jingles_PIZZI06.ogg` (-3 dB, +420 ms)",
-          "seconds": 1.135
+          "source": "Kenney RPG Audio: `doorOpen_2.ogg` (-6 dB) + Kenney Music Jingles: `jingles_STEEL04.ogg` (-3 dB, +240 ms)",
+          "seconds": 1.39
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/survivorFound/1",
-          "source": "Kenney RPG Audio: `doorOpen_2.ogg` (-6 dB) + Kenney Music Jingles: `jingles_STEEL04.ogg` (-3 dB, +240 ms)",
-          "seconds": 1.39,
+          "source": "Kenney Impact Sounds: `footstep_grass_001.ogg` (-8 dB) + Kenney Impact Sounds: `footstep_grass_003.ogg` (-5 dB, +180 ms) + Kenney Impact Sounds: `footstep_grass_000.ogg` (-3 dB, +360 ms) + Kenney Music Jingles: `jingles_PIZZI06.ogg` (-3 dB, +420 ms)",
+          "seconds": 1.135,
           "recipes": []
         },
         {
@@ -4079,7 +4079,7 @@
     },
     {
       "id": "survivorFarewell",
-      "about": "Enviar a alguien a otro refugio (T-076): unos pasos que se alejan por la madera y una despedida alegre, sin pena",
+      "about": "Enviar a alguien a otro refugio (T-076): la puerta que se cierra al salir y una despedida alegre, sin pena",
       "spec": {
         "bus": "ui",
         "volume": 0.6,
@@ -4092,15 +4092,15 @@
       "pick": [
         {
           "url": "audio/survivorFarewell",
-          "source": "Kenney Impact Sounds: `footstep_wood_004.ogg` (-3 dB) + Kenney Impact Sounds: `footstep_wood_002.ogg` (-7 dB, +200 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (-11 dB, +400 ms) + Kenney Music Jingles: `jingles_STEEL08.ogg` (-6 dB, +300 ms)",
-          "seconds": 1.101
+          "source": "Kenney RPG Audio: `doorClose_1.ogg` (-6 dB) + Kenney Music Jingles: `jingles_PIZZI13.ogg` (-4 dB, +200 ms)",
+          "seconds": 1.078
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/survivorFarewell/1",
-          "source": "Kenney RPG Audio: `doorClose_1.ogg` (-6 dB) + Kenney Music Jingles: `jingles_PIZZI13.ogg` (-4 dB, +200 ms)",
-          "seconds": 1.078,
+          "source": "Kenney Impact Sounds: `footstep_wood_004.ogg` (-3 dB) + Kenney Impact Sounds: `footstep_wood_002.ogg` (-7 dB, +200 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (-11 dB, +400 ms) + Kenney Music Jingles: `jingles_STEEL08.ogg` (-6 dB, +300 ms)",
+          "seconds": 1.101,
           "recipes": []
         },
         {
@@ -4147,7 +4147,7 @@
     },
     {
       "id": "runnersGift",
-      "about": "Los recaderos vuelven con monedas (T-077): unos pasos que llegan corriendo, la bolsa de monedas y una nota alegre",
+      "about": "Los recaderos vuelven con monedas (T-077): la bolsa que cae, las monedas que tintinean y un ta-da",
       "spec": {
         "bus": "ui",
         "volume": 0.6,
@@ -4160,15 +4160,15 @@
       "pick": [
         {
           "url": "audio/runnersGift",
-          "source": "Kenney Impact Sounds: `footstep_wood_001.ogg` (-8 dB) + Kenney Impact Sounds: `footstep_wood_003.ogg` (-6 dB, +120 ms) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-520 ms, -3 dB, +260 ms) + Kenney Music Jingles: `jingles_PIZZI04.ogg` (-6 dB, +420 ms)",
-          "seconds": 0.984
+          "source": "Kenney RPG Audio: `dropLeather.ogg` (-4 dB) + Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-450 ms, -3 dB, +120 ms) + Kenney Interface Sounds: `confirmation_001.ogg` (-2 dB, +320 ms)",
+          "seconds": 0.607
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/runnersGift/1",
-          "source": "Kenney RPG Audio: `dropLeather.ogg` (-4 dB) + Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-450 ms, -3 dB, +120 ms) + Kenney Interface Sounds: `confirmation_001.ogg` (-2 dB, +320 ms)",
-          "seconds": 0.607,
+          "source": "Kenney Impact Sounds: `footstep_wood_001.ogg` (-8 dB) + Kenney Impact Sounds: `footstep_wood_003.ogg` (-6 dB, +120 ms) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-520 ms, -3 dB, +260 ms) + Kenney Music Jingles: `jingles_PIZZI04.ogg` (-6 dB, +420 ms)",
+          "seconds": 0.984,
           "recipes": []
         },
         {
