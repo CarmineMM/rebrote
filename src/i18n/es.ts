@@ -894,6 +894,22 @@ export const es = {
     },
     /** Para cerrar un comentario antes de tiempo (lectores de pantalla). */
     closeRemark: 'Cerrar el comentario',
+    /**
+     * El regalo de los recaderos del Refugio (T-077, RC-01 y RC-02): lo traen Patty y Ada por turnos, con una de sus frases
+     * (la de la ronda). Una frase corta cada una, como los comentarios; la de Ada con el nombre, sin el si no lo hay.
+     */
+    runners: {
+      patty: ['¡Hemos conseguido esto! Úsalo bien.', '¡Los recaderos han traído monedas! Siembra algo bonito.', 'Mira lo que han encontrado ahí fuera. ¡Para ti!'] as ReadonlyArray<
+        string | ((name: string | null) => string)
+      >,
+      ada: [
+        (name: string | null) => (name ? `Los recaderos han vuelto. Toma, ${name}.` : 'Los recaderos han vuelto. Toma.'),
+        'Han vuelto con monedas. No me las gastes en tonterías.',
+        'Mis recaderos son los más rápidos del refugio. Ahí va.',
+      ] as ReadonlyArray<string | ((name: string | null) => string)>,
+    },
+    /** Lo que traen, para los lectores de pantalla. */
+    runnerCoins: (amount: string) => `${amount} monedas`,
   },
 
   defeat: {
@@ -1081,6 +1097,12 @@ export const es = {
     /** Lo que dan los exploradores con la gente de ahora (T-076): sus posibilidades al ganar y lo que suman. */
     scoutsYield: (chance: string, bonus: string) => `${chance} de posibilidades de un ${bonus} más`,
     scoutsIdle: 'Sin nadie, no salen a buscar',
+    /** Lo que da el banco del taller con la gente de ahora (T-077): `gears` engranajes cada `every` rondas superadas. */
+    benchYield: (gears: number, every: number): string =>
+      gears > 0 ? `Da ${gears === 1 ? '1 engranaje' : `${gears} engranajes`} cada ${every} rondas superadas` : 'Sin nadie, no se hace nada',
+    /** Lo que traen los recaderos con la gente de ahora (T-077): sus posibilidades en cada ronda y las monedas. */
+    runnersYield: (chance: string, coins: string) => `${chance} de posibilidades de ${coins} monedas en cada ronda`,
+    runnersIdle: 'Sin nadie, no hay recados',
     addPost: 'Un puesto más',
     postsMaxed: (posts: number) => `${posts} puestos`,
     postAdded: '¡Un puesto más!',
@@ -1089,8 +1111,14 @@ export const es = {
     collect: 'Recoger',
     emptyBasket: 'Cesto vacío',
     fullBasket: '¡Cesto lleno!',
+    /** La caja del banco del taller (T-077). */
+    box: (now: string, cap: string) => `Caja: ${now} de ${cap}`,
+    emptyBox: 'Caja vacía',
+    fullBox: '¡Caja llena!',
     /** El rotulo del Refugio en el plano cuando hay semillas en el cesto. */
     ready: 'Hay semillas en el cesto',
+    /** Lo mismo, con engranajes en la caja del banco del taller (T-077). */
+    readyBox: 'Hay engranajes en la caja',
     /** El rotulo del Refugio en el plano cuando ha llegado alguien que aun no se ha visto (T-076). */
     newcomers: 'Ha llegado alguien nuevo',
     /** Los de camino (T-076): esperan en la puerta a que haya sitio. */
@@ -1164,6 +1192,10 @@ export const es = {
     /** En la victoria y en la derrota: lo que el semillero echó al cesto, aparte de lo cobrado. */
     seedbedEarned: (amount: string, count: number): string => (count === 1 ? 'El semillero guardó 1 semilla' : `El semillero guardó ${amount} semillas`),
     seedbedFull: 'El cesto está lleno: recógelo en el Refugio.',
+    /** Lo mismo con el banco del taller y su caja (T-077). */
+    benchEarned: (amount: string, count: number): string =>
+      count === 1 ? 'El banco del taller guardó 1 engranaje' : `El banco del taller guardó ${amount} engranajes`,
+    benchFull: 'La caja está llena: recógela en el Refugio.',
   },
 
   /** Antes de empezar un brote (T-022, T-04): que inventos se llevan. */

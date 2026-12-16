@@ -1,7 +1,8 @@
 /**
  * El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que
- * trabajan. El semillero llena un cesto con semillas que hay que ir a recoger; lo que encuentran fuera los supervivientes y
- * los exploradores esta en `finds.ts` (T-076). El banco del taller y los recaderos llegan en T-077.
+ * trabajan. El semillero llena un cesto con semillas que hay que ir a recoger, y el banco del taller, una caja con engranajes
+ * (T-077); lo que encuentran fuera los supervivientes y los exploradores esta en `finds.ts` (T-076), y los recaderos, que
+ * traen monedas durante un brote, en `runners.ts` (T-077).
  *
  * Decidido por Carmine el 15 y el 16 dic 2026 (`docs/specs/10-taller-y-refugio.md`, partes 2 y 3; SV-01 a SV-04 de T-075),
  * con los numeros en `REFUGE` de `balance`:
@@ -11,7 +12,8 @@
  * - Los oficios se abren segun cuantos supervivientes hay (RF-04) y no se vuelven a cerrar.
  * - El sitio se amplia con semillas y los puestos se montan con engranajes (RF-08); los dos solo crecen.
  * - El reparto se cambia gratis cuando se quiera (RF-05); la partida se queda con el de cuando empezo (`MatchState.jobs`).
- * - El semillero produce por rondas superadas, las mismas que dan semillas (RF-02, SV-04), al acabar la partida.
+ * - El semillero y el banco del taller producen por rondas superadas, las mismas que dan semillas (RF-02, SV-04), al acabar
+ *   la partida.
  * - Quien llega de fuera sale senalado la proxima vez que se entra al Refugio (`fresh`), como los oficios que su llegada
  *   abre (`unseen`); al entrar, se ven y dejan de ser nuevos (T-076).
  * - Se puede enviar a cualquiera a otro refugio, tambien a los de camino, y deja un regalo de despedida a elegir (T-076,
@@ -64,6 +66,8 @@ export interface Refuge {
   readonly opened: readonly TradeId[];
   /** Semillas en el cesto del semillero, de 0 a `REFUGE.seedbed.basket`. */
   readonly basket: number;
+  /** Engranajes en la caja del banco del taller (T-077), de 0 a `REFUGE.bench.box`. */
+  readonly box: number;
   /**
    * Encontrados por azar en cada brote (T-076, RF-12), por su nombre (`id` en `OUTBREAKS`): los de alguna vez, sigan o no en
    * el Refugio. Un brote sin ninguno no sale.
@@ -84,7 +88,7 @@ export interface RefugeWallet {
 }
 
 /** El Refugio antes de que llegue nadie: vacio, con el sitio de salida. */
-const EMPTY_REFUGE: Refuge = { survivors: 0, waiting: 0, room: REFUGE.room.start, posts: {}, jobs: NO_JOBS, opened: [], basket: 0, found: {}, fresh: {}, unseen: [] };
+const EMPTY_REFUGE: Refuge = { survivors: 0, waiting: 0, room: REFUGE.room.start, posts: {}, jobs: NO_JOBS, opened: [], basket: 0, box: 0, found: {}, fresh: {}, unseen: [] };
 
 // ---------------------------------------------------------------------------
 // La gente
@@ -377,6 +381,78 @@ export function collectBasket<W extends RefugeWallet>(wallet: W): W {
 }
 
 // ---------------------------------------------------------------------------
+// El banco del taller (T-077)
+
+/**
+ * Lo que produce el banco del taller con `jobs` en una partida con `rounds` rondas superadas: 1 engranaje por superviviente
+ * por cada 3 rondas, hacia abajo.
+ */
+export function benchYield(jobs: Jobs, rounds: number): number {
+  return workers(jobs, 'bench') * REFUGE.bench.perWorker * Math.floor(Math.max(0, rounds) / REFUGE.bench.everyRounds);
+}
+
+/** Lo que aun cabe en la caja; sin Refugio, nada. */
+export function boxRoom(refuge: Refuge | null): number {
+  return refuge ? Math.max(0, REFUGE.bench.box - refuge.box) : 0;
+}
+
+export function isBoxFull(refuge: Refuge): boolean {
+  return refuge.box >= REFUGE.bench.box;
+}
+
+/** Lo que va a la caja al acabar una partida, como el cesto (`seedbedHarvest`): lo producido hasta llenarla. */
+export function benchHarvest(jobs: Jobs, rounds: number, room: number): { stored: number; full: boolean } {
+  const produced = benchYield(jobs, rounds);
+  const stored = Math.min(produced, Math.max(0, room));
+  return { stored, full: produced > 0 && produced >= room };
+}
+
+/** Echa `amount` engranajes a la caja sin pasar de su tope. */
+export function fillBox(refuge: Refuge, amount: number): Refuge {
+  if (amount <= 0) return refuge;
+  const box = Math.min(REFUGE.bench.box, refuge.box + amount);
+  return box === refuge.box ? refuge : { ...refuge, box };
+}
+
+/**
+ * "Recoger": pasa lo de la caja al saldo de engranajes sin pasar de `GEARS.maxBalance`; lo que no cabe se queda en la caja.
+ * Con la caja vacia o el saldo al maximo, lo mismo.
+ */
+export function collectBox<W extends RefugeWallet>(wallet: W): W {
+  const { refuge } = wallet;
+  const taken = refuge ? Math.min(refuge.box, Math.max(0, GEARS.maxBalance - wallet.gears)) : 0;
+  if (!refuge || taken <= 0) return wallet;
+  return { ...wallet, gears: wallet.gears + taken, refuge: { ...refuge, box: refuge.box - taken } };
+}
+
+// ---------------------------------------------------------------------------
+// Solo en desarrollo (T-077)
+
+/** El sitio mas grande que puede tener el Refugio. */
+function maxRoom(): number {
+  return Math.max(REFUGE.room.start, ...REFUGE.room.steps.map((step) => step.to));
+}
+
+/** Solo en desarrollo (T-077): los supervivientes de `?refugio=N`, o null si no viene o no va de 1 al sitio maximo. */
+export function refugeCountFromParam(param: string | null): number | null {
+  if (param === null) return null;
+  const count = Number(param.trim());
+  return Number.isInteger(count) && count >= 1 && count <= maxRoom() ? count : null;
+}
+
+/**
+ * Solo en desarrollo (T-077): el Refugio con `count` supervivientes como poco, para probar los oficios que aun no se
+ * alcanzan jugando. Lo abre si hace falta, amplia el sitio gratis hasta que quepan y hace llegar a los que faltan, que van
+ * a los oficios con puesto libre (`arrive`). Con bastante gente ya, lo mismo.
+ */
+export function refugeWithAtLeast(refuge: Refuge | null, count: number): Refuge {
+  const base = refuge ?? openRefuge();
+  if (population(base) >= count) return base;
+  const room = REFUGE.room.steps.find((step) => step.to >= count)?.to ?? maxRoom();
+  return arrive({ ...base, room: Math.max(base.room, room) }, count - population(base));
+}
+
+// ---------------------------------------------------------------------------
 // Lo guardado
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -395,7 +471,7 @@ export function isJobs(value: unknown): value is Jobs {
 /**
  * El Refugio de lo guardado en el progreso, o null si no hay (aun no se abrio) o no se entiende. De lo que se entiende se
  * queda con lo que cuadra: un sitio que existe, nunca mas gente que sitio, puestos de los de salida al maximo, gente solo
- * en oficios abiertos y sin pasar de sus puestos ni, entre todos, de los supervivientes, un cesto sin pasar de su tope, los
+ * en oficios abiertos y sin pasar de sus puestos ni, entre todos, de los supervivientes, un cesto y una caja sin pasar de su tope, los
  * encontrados de cada brote sin pasar del suyo, las marcas de nuevo sin pasar de la gente de cada sitio y, sin ver, solo
  * oficios abiertos.
  */
@@ -422,7 +498,8 @@ export function sanitizeRefuge(value: unknown): Refuge | null {
     }
   }
   const basket = isCount(value.basket) ? Math.min(REFUGE.seedbed.basket, value.basket) : 0;
-  const placed: Refuge = { ...base, jobs: tidyJobs(jobs), basket };
+  const box = isCount(value.box) ? Math.min(REFUGE.bench.box, value.box) : 0;
+  const placed: Refuge = { ...base, jobs: tidyJobs(jobs), basket, box };
   const fresh: Partial<Record<Spot, number>> = {};
   if (isRecord(value.fresh)) for (const spot of SPOTS) if (isCount(value.fresh[spot])) fresh[spot] = value.fresh[spot];
   const unseen = Array.isArray(value.unseen) ? [...new Set(value.unseen.filter(isTradeId))].filter((id) => isTradeOpen(placed, id)) : [];

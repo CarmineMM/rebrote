@@ -10,7 +10,7 @@ import { FIRST_OUTBREAK, roundCount } from '../core/outbreaks';
 import { createIceBlock } from '../core/powers';
 import { stepRound, type RoundEvent } from '../core/rounds';
 import { landStatue, wakeStatue } from '../core/statue';
-import { KEY_EVERY, VOICE_EVERY, actionCue, combatCues, findsCues, gearsCue, keystrokeCue, mineTicks, refugeCue, roundCues, shopCue, voiceCue, workshopCue } from './cues';
+import { KEY_EVERY, VOICE_EVERY, actionCue, combatCues, findsCues, gearsCue, keystrokeCue, mineTicks, refugeCue, roundCues, runnersCue, shopCue, voiceCue, workshopCue } from './cues';
 import { panAt } from './voices';
 
 const ids = (cues: ReadonlyArray<{ id: string }>) => cues.map((cue) => cue.id);
@@ -343,6 +343,11 @@ describe('Refugio (T-075)', () => {
     expect(refugeCue('arrive')).toEqual({ id: 'survivorsArrive', pan: 0 });
     expect(refugeCue('move')).toEqual({ id: 'survivorMove', pan: 0 });
     expect(refugeCue('collect')).toEqual({ id: 'basketCollect', pan: 0 });
+  });
+
+  it('recoger la caja del banco del taller y el regalo de los recaderos suenan a lo suyo, en el centro (T-077)', () => {
+    expect(refugeCue('collectBox')).toEqual({ id: 'boxCollect', pan: 0 });
+    expect(runnersCue()).toEqual({ id: 'runnersGift', pan: 0 });
   });
 
   it('ampliar el sitio y montar un puesto suenan igual: los dos amplian el Refugio', () => {

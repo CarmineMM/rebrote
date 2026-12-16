@@ -125,6 +125,9 @@ export type SfxId =
   | 'survivorFound'
   | 'scoutsFind'
   | 'survivorFarewell'
+  // El banco del taller y los recaderos (T-077): recoger la caja de engranajes y el regalo de monedas durante el brote
+  | 'boxCollect'
+  | 'runnersGift'
   // Rondas y partida
   | 'attackStarted'
   | 'roundCleared'
@@ -328,6 +331,8 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   survivorFound: ui(0.65, 1, 400),
   scoutsFind: ui(0.6, 1, 300),
   survivorFarewell: ui(0.6, 1, 300),
+  boxCollect: ui(0.6, 1, 150),
+  runnersGift: ui(0.6, 1, 400),
 };
 
 export const SFX_IDS = Object.keys(SFX) as SfxId[];

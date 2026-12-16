@@ -683,6 +683,15 @@ export const en: Dictionary = {
       },
     },
     closeRemark: 'Close the comment',
+    runners: {
+      patty: ['We got hold of this! Use it well.', 'The runners brought coins! Plant something nice.', 'Look what they found out there. It’s yours!'],
+      ada: [
+        (name) => (name ? `The runners are back. Here, ${name}.` : 'The runners are back. Here you go.'),
+        'They came back with coins. Don’t waste them on silly stuff.',
+        'My runners are the fastest in the refuge. There you go.',
+      ],
+    },
+    runnerCoins: (amount) => `${amount} coins`,
   },
 
   defeat: {
@@ -838,6 +847,9 @@ export const en: Dictionary = {
     seedbedYield: (seeds) => (seeds > 0 ? `Gives ${seeds} seeds per round cleared` : 'Nobody here, nothing sprouts'),
     scoutsYield: (chance, bonus) => `${chance} chance of ${bonus} more`,
     scoutsIdle: 'Nobody here, nobody goes looking',
+    benchYield: (gears, every) => (gears > 0 ? `Makes ${gears === 1 ? '1 gear' : `${gears} gears`} every ${every} rounds cleared` : 'Nobody here, nothing gets made'),
+    runnersYield: (chance, coins) => `${chance} chance of ${coins} coins each round`,
+    runnersIdle: 'Nobody here, no errands',
     addPost: 'One more spot',
     postsMaxed: (posts) => `${posts} spots`,
     postAdded: 'One more spot!',
@@ -846,7 +858,11 @@ export const en: Dictionary = {
     collect: 'Collect',
     emptyBasket: 'Basket empty',
     fullBasket: 'Basket full!',
+    box: (now, cap) => `Box: ${now} of ${cap}`,
+    emptyBox: 'Box empty',
+    fullBox: 'Box full!',
     ready: 'There are seeds in the basket',
+    readyBox: 'There are gears in the box',
     newcomers: 'Someone new has arrived',
     onTheWay: 'On the way',
     tradeOpened: {
@@ -902,6 +918,8 @@ export const en: Dictionary = {
     },
     seedbedEarned: (amount, count) => (count === 1 ? 'The seedbed stored 1 seed' : `The seedbed stored ${amount} seeds`),
     seedbedFull: 'The basket is full: collect it in the Refuge.',
+    benchEarned: (amount, count) => (count === 1 ? 'The workbench stored 1 gear' : `The workbench stored ${amount} gears`),
+    benchFull: 'The box is full: collect it in the Refuge.',
   },
 
   loadout: {

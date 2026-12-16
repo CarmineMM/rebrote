@@ -144,6 +144,8 @@ button.refuge-bed[aria-disabled='true'] { cursor: default; }
 .refuge-basket-full { color: #a8321c; animation: site-fresh 1.6s ease-in-out infinite; }
 .refuge-basket-bar { height: 10px; border-radius: 999px; border: 1px solid rgba(60, 40, 10, 0.5); background: linear-gradient(90deg, #8a5a32 calc(var(--fill, 0) * 100%), rgba(0, 0, 0, 0.12) 0); }
 .refuge-basket.is-full .refuge-basket-bar { box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.7); }
+/* La caja del banco del taller (T-077): la barra en el gris azulado de los engranajes. */
+.refuge-basket.is-bench .refuge-basket-bar { background: linear-gradient(90deg, #6f8796 calc(var(--fill, 0) * 100%), rgba(0, 0, 0, 0.12) 0); }
 .refuge-collect { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; font-size: 0.95rem; }
 .refuge-collect .seed-icon { width: 18px; height: 18px; }
 .refuge-collect.is-off { background: linear-gradient(180deg, #ddd6c4, #b9b09a); border-color: #7d745e; color: #4f4838; box-shadow: 0 4px 0 #5e5646; cursor: default; }
@@ -258,6 +260,10 @@ button.refuge-bed[aria-disabled='true'] { cursor: default; }
   .refuge-locked { gap: 5px; font-size: 0.68rem; line-height: 1.2; }
   .seedbed-earned { margin: -4px 0 10px; font-size: 0.8rem; }
   .seedbed-earned .refuge-icon { width: 22px; height: 22px; }
+  /* Con tres o cuatro oficios abiertos (T-077), los cuatro del mismo ancho. */
+  .refuge-trades:is([data-open='3'], [data-open='4']) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .refuge-trades:is([data-open='3'], [data-open='4']) .shop-buy { margin-top: auto; }
+  .refuge-collect .gear-icon { width: 15px; height: 15px; }
 }
 /* El movil pequeno (568 x 320): el semillero en dos columnas, con sus botones lado a lado, y los oficios cerrados en fichas
    cortas a su derecha (el candado y cuantos supervivientes hacen falta). */
@@ -289,6 +295,32 @@ button.refuge-bed[aria-disabled='true'] { cursor: default; }
   .refuge-trades[data-open='2'] .refuge-trade.is-closed .plab-name { display: none; }
   .refuge-trades[data-open='2'] .refuge-trade.is-closed .refuge-trade-head { flex: none; }
   .refuge-trades[data-open='2'] .refuge-fresh.is-trade { right: auto; left: 50%; translate: -50% 0; }
+  /* Con tres o cuatro (T-077), los cuatro en una fila, cada uno en su columna: los puestos arriba a la derecha y los botones
+     abajo. El cerrado (con tres), solo con su dibujo, el candado y cuantos hacen falta. */
+  .refuge-trades:is([data-open='3'], [data-open='4']) { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.9fr); gap: 4px; }
+  .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-trade:not(.is-closed) { grid-column: auto; grid-row: auto; display: flex; flex-direction: column; gap: 2px; padding: 4px 5px 5px; }
+  .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-posts .refuge-person { width: 15px; height: 20px; }
+  .refuge:has(.refuge-trades:is([data-open='3'], [data-open='4'])) .refuge-home { margin: 0 0 4px; padding: 2px 8px; }
+  .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-trade:not(.is-closed) .refuge-posts { justify-self: auto; }
+  .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-trade .plab-stats { font-size: 0.66rem; }
+  .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-trade .plab-name { font-size: 0.74rem; }
+  .refuge-trades[data-open='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .refuge-trades[data-open='3'] .refuge-trade.is-closed { grid-column: 4; flex-direction: column; justify-content: center; padding: 4px; }
+  .refuge-trades[data-open='3'] .refuge-trade.is-closed .plab-name { display: none; }
+  .refuge-trades[data-open='3'] .refuge-trade.is-closed .refuge-trade-head { flex: none; }
+  .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-trade .plab-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-trade .plab-stats { font-size: 0.6rem; line-height: 1.1; }
+  /* "Un puesto mas", solo con un "+" y su precio (lo dice entero al lector de pantalla); "Recoger", con su moneda. */
+  .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-trade .shop-buy-action { display: none; }
+  .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-trade .shop-buy::before { content: '+'; font-weight: 900; margin-right: 2px; }
+  .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-trade .shop-buy { justify-content: center; }
+  .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-collect { padding: 3px 5px; font-size: 0.68rem; }
+  /* Con sitio para 8 o mas, las camas en una fila, mas estrechas. */
+  .refuge-beds:has(> :nth-child(8)) { gap: 1px; flex-wrap: nowrap; }
+  .refuge-beds:has(> :nth-child(8)) .refuge-bed { flex: 0 1 18px; min-width: 0; height: 30px; }
+  .refuge-beds:has(> :nth-child(8)) .refuge-person { width: 15px; height: 20px; }
+  /* El cesto y la caja, sin su barra: "Recoger" ya dice cuanto hay. */
+  .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-basket-label, .refuge-trades:is([data-open='3'], [data-open='4']) .refuge-basket-bar { display: none; }
 }
 
 @media (max-height: 420px) {

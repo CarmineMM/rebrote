@@ -14,6 +14,7 @@ import { isOutbreakId, roundCount, type OutbreakId } from './core/outbreaks';
 import { isBaseLevel } from './core/baseLevel';
 import { isUpgrades } from './core/workshop';
 import { isJobs } from './core/refuge';
+import { isRunners } from './core/runners';
 import { boltCapacity } from './core/gadgets';
 import { chargesAt, isPowerId, isPowerLevel } from './core/powers';
 import { isFeature } from './core/rounds';
@@ -46,9 +47,10 @@ export const SAVE_KEY = 'partida';
  * a saltos (`Statue.flight`), y el brote 6 deja de estar en preparacion: con ella se descartan tambien las del brote 6 sin jefe.
  * La 20 (T-073), las mejoras del Taller de Ada con que empezo la partida (`MatchState.upgrades`). La 21 (T-075), el reparto del
  * Refugio con que empezo (`MatchState.jobs`). La 22 (T-082) no cambia la forma: el brote 1 pasa de 9 rondas a 6, y una
- * guardada de antes cargaria en otra ronda con otros grupos.
+ * guardada de antes cargaria en otra ronda con otros grupos. La 23 (T-077), los recaderos del Refugio
+ * (`MatchState.runners`): la ultima preparacion en que se tiro, los regalos dados y el que espera a salir.
  */
-export const SAVE_VERSION = 22;
+export const SAVE_VERSION = 23;
 
 export interface SavedGame {
   readonly version: number;
@@ -349,6 +351,7 @@ export function isMatchState(value: unknown): value is MatchState {
     isBaseLevel(value.baseLevel) &&
     isUpgrades(value.upgrades) &&
     isJobs(value.jobs) &&
+    isRunners(value.runners, roundCount(value.outbreak)) &&
     Array.isArray(value.carried) &&
     value.carried.every(isFeature) &&
     isRound(value.round, value.outbreak) &&

@@ -3,7 +3,7 @@
  * tienda de campana. Arriba, las camas: quien descansa, de pie en la suya con los ojos cerrados; las de quien trabaja,
  * hechas; las que sobran, en sombra; al lado, los de camino con su hatillo (T-076); y ampliar el sitio y enviar a alguien a
  * otro refugio. Abajo, los oficios, cada uno en su remiendo: sus puestos con la gente (con algo de su oficio en la mano), lo
- * que da con ella, montar un puesto mas y, el semillero, su cesto.
+ * que da con ella, montar un puesto mas y, el semillero, su cesto, y el banco del taller, su caja de engranajes (T-077).
  *
  * Mover a la gente es tocarla (RF-05, gratis): a quien descansa, va al primer oficio con puesto libre; a quien trabaja,
  * vuelve a descansar; un puesto vacio, trae a uno que descansa. En el modo enviar (T-076), tocar a alguien (tambien a uno de
@@ -16,14 +16,17 @@ import { refugeCue } from '../../game/audio/cues';
 import { sfx } from '../../game/audio/sfx';
 import { REFUGE } from '../../game/config/balance';
 import { scoutBonus, scoutChance } from '../../game/core/finds';
+import { runnerChance, runnerCoins } from '../../game/core/runners';
 import {
   TRADE_IDS,
   canMove,
   canSendAway,
   collectBasket,
+  collectBox,
   freePosts,
   growRoom,
   isBasketFull,
+  isBoxFull,
   isTradeOpen,
   maxPosts,
   nextPost,
@@ -43,6 +46,7 @@ import {
 } from '../../game/core/refuge';
 import type { Progress } from '../../game/progress';
 import { formatAmount, formatPercent, type Dictionary, type Language } from '../../i18n';
+import { GearIcon } from '../GearIcon';
 import { BuyButton, CheerText, type Cheer } from '../PattyLab';
 import { SeedIcon } from '../SeedIcon';
 import { useLanguage, useText } from '../useText';
@@ -55,19 +59,26 @@ export interface RefugeActions {
   readonly addPost: (id: TradeId) => boolean;
   readonly moveSurvivor: (from: Place, to: Place) => boolean;
   readonly collectBasket: () => boolean;
+  /** Recoge la caja del banco del taller (T-077). */
+  readonly collectBox: () => boolean;
   /** Se entra al Refugio: lo nuevo deja de serlo (T-076). */
   readonly seeRefuge: () => void;
   /** Envia a uno de `spot` a otro refugio con el regalo `gift`; `seen`, la gente que habia al confirmarlo (T-076). */
   readonly sendAway: (spot: Spot, gift: FarewellGift, seen: number) => boolean;
 }
 
-/** Lo que da el oficio `id` con `count` personas, en una linea; null si aun no tiene que decir (los de T-077). */
-export function tradeYield(t: Dictionary, language: Language, id: TradeId, count: number): string | null {
-  if (id === 'seedbed') return t.refuge.seedbedYield(count * REFUGE.seedbed.perRound);
-  if (id === 'scouts') {
-    return count > 0 ? t.refuge.scoutsYield(formatPercent(scoutChance(count) / 100, language), formatPercent(scoutBonus(count) / 100, language)) : t.refuge.scoutsIdle;
+/** Lo que da el oficio `id` con `count` personas, en una linea. */
+export function tradeYield(t: Dictionary, language: Language, id: TradeId, count: number): string {
+  switch (id) {
+    case 'seedbed':
+      return t.refuge.seedbedYield(count * REFUGE.seedbed.perRound);
+    case 'scouts':
+      return count > 0 ? t.refuge.scoutsYield(formatPercent(scoutChance(count) / 100, language), formatPercent(scoutBonus(count) / 100, language)) : t.refuge.scoutsIdle;
+    case 'bench':
+      return t.refuge.benchYield(count * REFUGE.bench.perWorker, REFUGE.bench.everyRounds);
+    case 'runners':
+      return count > 0 ? t.refuge.runnersYield(formatPercent(runnerChance(count) / 100, language), formatAmount(runnerCoins(count), language)) : t.refuge.runnersIdle;
   }
-  return null;
 }
 
 /** El primer oficio con puesto libre: adonde va quien descansa al tocarlo. */
@@ -153,6 +164,12 @@ export function RefugePanel({ progress, refuge, actions }: RefugePanelProps) {
     if (taken <= 0 || !actions.collectBasket()) return;
     sfx.play(refugeCue('collect').id);
     celebrate('seedbed', `+${taken}`);
+  };
+  const collectGears = () => {
+    const taken = collectBox(progress).gears - progress.gears;
+    if (taken <= 0 || !actions.collectBox()) return;
+    sfx.play(refugeCue('collectBox').id);
+    celebrate('bench', `+${taken}`);
   };
   /** En el modo enviar, tocar a alguien elige a quien se va; si no, lo mueve. */
   const choose = (spot: Spot) => {
@@ -275,7 +292,7 @@ export function RefugePanel({ progress, refuge, actions }: RefugePanelProps) {
             onMove={move}
             onChoose={choose}
             onPost={() => post(id)}
-            onCollect={collect}
+            onCollect={id === 'bench' ? collectGears : collect}
           />
         ))}
       </ul>
@@ -388,7 +405,7 @@ function TradeCard({ id, index, progress, refuge, marks, sending, cheer, onMove,
             {t.refuge.posts(count, posts)}
           </p>
           {yields && <p className="plab-stats">{yields}</p>}
-          {id === 'seedbed' && <Basket refuge={refuge} onCollect={onCollect} />}
+          {(id === 'seedbed' || id === 'bench') && <Store trade={id} refuge={refuge} onCollect={onCollect} />}
           <BuyButton
             name={name}
             action={t.refuge.addPost}
@@ -415,27 +432,35 @@ function TradeCard({ id, index, progress, refuge, marks, sending, cheer, onMove,
   );
 }
 
-/** El cesto del semillero: cuanto lleva (una barra que se llena) y "Recoger". Vacio, el boton no hace nada. */
-function Basket({ refuge, onCollect }: { refuge: Refuge; onCollect: () => void }) {
+/**
+ * El cesto del semillero o la caja del banco del taller (T-077): cuanto lleva (una barra que se llena) y "Recoger". Vacio,
+ * el boton no hace nada.
+ */
+function Store({ trade, refuge, onCollect }: { trade: 'seedbed' | 'bench'; refuge: Refuge; onCollect: () => void }) {
   const t = useText();
   const language = useLanguage();
-  const cap = REFUGE.seedbed.basket;
-  const full = isBasketFull(refuge);
-  const has = refuge.basket > 0;
+  const seeds = trade === 'seedbed';
+  const now = seeds ? refuge.basket : refuge.box;
+  const cap = seeds ? REFUGE.seedbed.basket : REFUGE.bench.box;
+  const full = seeds ? isBasketFull(refuge) : isBoxFull(refuge);
+  const label = seeds ? t.refuge.basket : t.refuge.box;
+  const has = now > 0;
   return (
-    <div className={`refuge-basket${full ? ' is-full' : ''}`}>
+    <div className={`refuge-basket is-${trade}${full ? ' is-full' : ''}`}>
       <p className="refuge-basket-label">
-        <span>{t.refuge.basket(formatAmount(refuge.basket, language), formatAmount(cap, language))}</span>
-        {full && <strong className="refuge-basket-full">{t.refuge.fullBasket}</strong>}
+        <span>{label(formatAmount(now, language), formatAmount(cap, language))}</span>
+        {full && <strong className="refuge-basket-full">{seeds ? t.refuge.fullBasket : t.refuge.fullBox}</strong>}
       </p>
-      <span className="refuge-basket-bar" style={{ '--fill': refuge.basket / cap } as CSSProperties} aria-hidden="true" />
+      <span className="refuge-basket-bar" style={{ '--fill': now / cap } as CSSProperties} aria-hidden="true" />
       <button type="button" className={`btn btn-primary refuge-collect${has ? '' : ' is-off'}`} aria-disabled={!has} data-silent onClick={onCollect}>
         {has ? (
           <>
-            {t.refuge.collect} <SeedIcon /> {formatAmount(refuge.basket, language)}
+            {t.refuge.collect} {seeds ? <SeedIcon /> : <GearIcon />} {formatAmount(now, language)}
           </>
-        ) : (
+        ) : seeds ? (
           t.refuge.emptyBasket
+        ) : (
+          t.refuge.emptyBox
         )}
       </button>
     </div>

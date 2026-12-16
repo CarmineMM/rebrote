@@ -354,21 +354,23 @@ export function gearsCue(earned: number): SfxCue | null {
 
 /**
  * Lo que hace el jugador en el Refugio (T-075), o lo que le pasa: llegan supervivientes, mueve a uno de oficio o a
- * descansar, recoge el cesto del semillero, amplia el sitio o monta un puesto; y, desde T-076, envia a alguien a otro
- * refugio.
+ * descansar, recoge el cesto del semillero, amplia el sitio o monta un puesto; desde T-076, envia a alguien a otro
+ * refugio; y desde T-077, recoge la caja del banco del taller.
  */
-export type RefugeAction = 'arrive' | 'move' | 'collect' | 'room' | 'post' | 'farewell';
+export type RefugeAction = 'arrive' | 'move' | 'collect' | 'collectBox' | 'room' | 'post' | 'farewell';
 
 /**
  * Lo que suena en el Refugio (T-075): al llegar gente, pasos y una bienvenida; al moverla, un roce de ropa; al recoger el
  * cesto, las semillas en la bolsa; ampliar el sitio y montar un puesto, martillazos (los dos amplian el Refugio); enviar a
- * alguien a otro refugio, unos pasos que se alejan y una despedida alegre (T-076). Lo que no se pudo hacer no suena.
+ * alguien a otro refugio, unos pasos que se alejan y una despedida alegre (T-076); recoger la caja del banco del taller,
+ * los engranajes que tintinean en la mano (T-077). Lo que no se pudo hacer no suena.
  */
 export function refugeCue(action: RefugeAction): SfxCue {
   const id: Record<RefugeAction, SfxId> = {
     arrive: 'survivorsArrive',
     move: 'survivorMove',
     collect: 'basketCollect',
+    collectBox: 'boxCollect',
     room: 'refugeExpand',
     post: 'refugeExpand',
     farewell: 'survivorFarewell',
@@ -386,6 +388,14 @@ export function findsCues(payout: { readonly survivors: { readonly found: number
   if (payout.survivors && payout.survivors.found + payout.survivors.rescued > 0) cues.push(centered('survivorFound'));
   if (payout.scouts?.found) cues.push(centered('scoutsFind'));
   return cues;
+}
+
+/**
+ * Lo que suena cuando Patty o Ada asoman con el regalo de los recaderos del Refugio (T-077): unos pasos que llegan, la bolsa
+ * de monedas y una nota alegre. Uno por regalo, al salir el bocadillo.
+ */
+export function runnersCue(): SfxCue {
+  return centered('runnersGift');
 }
 
 /** Voz de cada personaje en las viñetas (T-031; la de Ada, T-062). */

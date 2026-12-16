@@ -9,6 +9,7 @@ import type { OutbreakId } from './core/outbreaks';
 import type { ElementType } from './core/plants';
 import type { CarriedPower, PowerBlocker, PowerId } from './core/powers';
 import type { RoundPhase } from './core/rounds';
+import type { RunnerGift } from './core/runners';
 import type { SeedPayout } from './core/seeds';
 import type { Upgrades } from './core/workshop';
 import type { Jobs } from './core/refuge';
@@ -96,6 +97,11 @@ export const GameEvents = {
    * toque del boton, el que confirma.
    */
   uprootRequested: 'uproot-requested',
+  /**
+   * React -> Phaser. Sin payload: el regalo de los recaderos (T-077) ya se vio y sus monedas llegaron al marcador; la escena
+   * las suma al saldo (`claimRunnerGift`). Sin regalo esperando, no hace nada.
+   */
+  runnerGiftClaimed: 'runner-gift-claimed',
   /** React -> Phaser. Sin payload: adelantar el ataque de la ronda en preparacion (boton "¡Que vengan!"). */
   attackRequested: 'attack-requested',
   /** React -> Phaser. Payload: si el juego queda en pausa (boolean). El menu de pausa lo controla. */
@@ -362,6 +368,8 @@ export interface RoundInfo {
   seeds: number;
   /** Poderes que lleva la partida (T-021), con o sin cargas: de ellos salen sus tours. */
   powers: PowerId[];
+  /** El regalo de los recaderos del Refugio que espera a salir (T-077), o null: lo pone `useRunnerGift`. */
+  runnerGift: RunnerGift | null;
 }
 
 /**

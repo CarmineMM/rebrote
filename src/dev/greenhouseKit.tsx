@@ -18,7 +18,7 @@ import type { PowerId } from '../game/core/powers';
 import { currentOutbreak } from '../game/core/route';
 import { buyPower, toggleCarried, upgradePower } from '../game/core/shop';
 import { buyUpgrade, type UpgradeId, type Upgrades } from '../game/core/workshop';
-import { addPost, collectBasket, growRoom, moveSurvivor, seeRefuge, sendAway, type FarewellGift, type Place, type Spot, type TradeId } from '../game/core/refuge';
+import { addPost, collectBasket, collectBox, growRoom, moveSurvivor, seeRefuge, sendAway, type FarewellGift, type Place, type Spot, type TradeId } from '../game/core/refuge';
 import { EventBus, GameEvents, type NurseryArt } from '../game/EventBus';
 import { emptyProgress, type Progress } from '../game/progress';
 import { SAVE_VERSION, summarizeSave, type SavedGame } from '../game/save';
@@ -139,6 +139,7 @@ export function useMockLab(setup: MockSetup): { progress: Progress; lab: LabActi
       addPost: (id: TradeId) => apply((p) => addPost(p, id)),
       moveSurvivor: (from: Place, to: Place) => apply((p) => (p.refuge ? { ...p, refuge: moveSurvivor(p.refuge, from, to) } : p)),
       collectBasket: () => apply((p) => collectBasket(p)),
+      collectBox: () => apply((p) => collectBox(p)),
       // Lo de T-076: ver lo nuevo y enviar a alguien a otro refugio.
       seeRefuge: () => void apply((p) => (p.refuge && seeRefuge(p.refuge) !== p.refuge ? { ...p, refuge: seeRefuge(p.refuge) } : p)),
       sendAway: (spot: Spot, gift: FarewellGift, seen: number) => apply((p) => sendAway(p, spot, gift, seen)),

@@ -19,6 +19,7 @@
  * con las semillas. Desde T-075, lo que el semillero del Refugio echa a su cesto (`seedbedHarvest`, `refuge.ts`), ganada o
  * perdida, que no se cobra: se recoge en el Refugio. Y desde T-076, lo que se encuentra fuera al ganar (`finds.ts`): la
  * gente que llega al Refugio y lo que suman los exploradores, que si va en lo cobrado. Todo su azar se tira aqui, una vez.
+ * Desde T-077, lo que el banco del taller echa a su caja (`benchHarvest`), como el semillero.
  */
 import { SEEDS } from '../config/balance';
 import { isDefeated } from './combat';
@@ -26,7 +27,7 @@ import { isOutside, rollScouts, rollSurvivors, type ScoutFind, type SurvivorFind
 import { gearPayout } from './gears';
 import type { MatchState } from './match';
 import { outbreakIndex, outbreakNumber, outbreakScript, type OutbreakId } from './outbreaks';
-import { basketRoom, seedbedHarvest, workers, type Refuge } from './refuge';
+import { basketRoom, benchHarvest, boxRoom, seedbedHarvest, workers, type Refuge } from './refuge';
 
 /** Lo que se cobro al acabar una partida, y de donde sale, para ensenarlo en la victoria y en la derrota. */
 export interface SeedPayout {
@@ -63,6 +64,13 @@ export interface SeedPayout {
   /** El cesto se lleno (o ya lo estaba) y no cupo todo lo producido, o justo cupo. */
   readonly seedbedFull: boolean;
   /**
+   * Lo que el banco del taller echo a su caja (T-077), ganada o perdida: engranajes que no van en `gears`, se recogen en el
+   * Refugio. 0 sin nadie en el banco al empezar o con menos de 3 rondas superadas.
+   */
+  readonly bench: number;
+  /** La caja se lleno (o ya lo estaba) y no cupo todo lo producido, o justo cupo. */
+  readonly benchFull: boolean;
+  /**
    * La gente que llega al Refugio con esta victoria (T-076): la encontrada por azar fuera y la que trae vencer el brote por
    * primera vez. Null al perder, con el Refugio cerrado o en un brote de dentro (1 a 4).
    */
@@ -78,8 +86,8 @@ export interface SettleContext {
   /** El Taller de Ada ya estaba abierto (T-073), o lo abre esta victoria: da engranajes. */
   readonly workshopOpen?: boolean;
   /**
-   * El Refugio (T-075, T-076), o null si aun no se abrio: lo que cabe en el cesto, la gente que cabe y cuantos se
-   * encontraron ya en cada brote.
+   * El Refugio (T-075, T-076), o null si aun no se abrio: lo que cabe en el cesto y en la caja (T-077), la gente que cabe
+   * y cuantos se encontraron ya en cada brote.
    */
   readonly refuge?: Refuge | null;
 }
@@ -215,7 +223,8 @@ export function defeatGift(outbreak: OutbreakId, given: number, replay: boolean)
  * exploradores sobre todo ello (T-076, EX-01); los engranajes del brote si el Taller ya estaba abierto o esta victoria lo
  * abre (T-073); y la gente que llega al Refugio (T-076). Perdida: solo `SEEDS.defeatPercent` de las rondas (C-04) y, si se
  * perdio la pelea final, el regalo de consuelo que toca tras los ya recibidos (T-066). Siempre en enteros, hacia abajo.
- * Ganada o perdida, lo que el semillero echa a su cesto (T-075) con el reparto de la partida, lo que quepa en el.
+ * Ganada o perdida, lo que el semillero echa a su cesto (T-075) y el banco del taller a su caja (T-077) con el reparto de la
+ * partida, lo que quepa en ellos.
  *
  * El azar se tira en este orden y solo si hace falta: el jefe, la gente de fuera y los exploradores. Sin Refugio, como antes
  * de T-075.
@@ -224,7 +233,8 @@ export function seedPayout(state: MatchState, random: () => number = Math.random
   const { replay, rounds, earned } = state.seeds;
   const refuge = context.refuge ?? null;
   const harvest = seedbedHarvest(state.jobs, rounds, basketRoom(refuge));
-  const seedbed = { seedbed: harvest.stored, seedbedFull: harvest.full };
+  const bench = benchHarvest(state.jobs, rounds, boxRoom(refuge));
+  const seedbed = { seedbed: harvest.stored, seedbedFull: harvest.full, bench: bench.stored, benchFull: bench.full };
   if (state.round.phase !== 'won') {
     const keptPercent = SEEDS.defeatPercent;
     const giftSeeds = inFinalFight(state) ? defeatGift(state.outbreak, context.giftsGiven ?? 0, replay) : 0;

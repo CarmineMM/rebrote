@@ -41,6 +41,7 @@ export function useLabActions(setProgress: (progress: Progress) => void): LabAct
       addPost: (id) => apply(playerProgress.addPost(id)),
       moveSurvivor: (from, to) => apply(playerProgress.moveSurvivor(from, to)),
       collectBasket: () => apply(playerProgress.collectBasket()),
+      collectBox: () => apply(playerProgress.collectBox()),
       seeRefuge: () => void apply(playerProgress.seeRefuge()),
       sendAway: (spot, gift, seen) => apply(playerProgress.sendAway(spot, gift, seen)),
     };

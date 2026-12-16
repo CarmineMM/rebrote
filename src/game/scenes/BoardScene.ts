@@ -87,6 +87,7 @@ import {
   unlockRound,
   type RoundEvent,
 } from '../core/rounds';
+import { claimRunnerGift, rollRunners } from '../core/runners';
 import {
   EventBus,
   GameEvents,
@@ -679,40 +680,38 @@ export class BoardScene extends Phaser.Scene {
       this.scene.start(SCENES.title, { quality: this.level, place } satisfies TitleSceneData);
     };
 
-    EventBus.on(GameEvents.cardPicked, onPicked);
-    EventBus.on(GameEvents.powerPicked, onPowerPicked);
-    EventBus.on(GameEvents.selectionCancelled, onCancelled);
-    EventBus.on(GameEvents.levelUpRequested, onLevelUp);
-    EventBus.on(GameEvents.uprootRequested, onUproot);
-    EventBus.on(GameEvents.attackRequested, onAttack);
-    EventBus.on(GameEvents.cardDragged, onDragged);
-    EventBus.on(GameEvents.cardDropped, onDropped);
-    EventBus.on(GameEvents.stateRequested, onStateRequested);
-    EventBus.on(GameEvents.unlockAccepted, onUnlockAccepted);
-    EventBus.on(GameEvents.pauseChanged, onPause);
-    EventBus.on(GameEvents.tourHold, onTourHold);
-    EventBus.on(GameEvents.speedChanged, onSpeed);
-    EventBus.on(GameEvents.restartRequested, onRestart);
-    EventBus.on(GameEvents.saveRequested, onSave);
-    EventBus.on(GameEvents.exitRequested, onExit);
+    // T-077: el regalo de los recaderos ya se vio; sus monedas llegan al saldo y la partida se guarda con el cobrado.
+    const onRunnerGift = () => {
+      const claimed = claimRunnerGift(this.match);
+      if (claimed === this.match || this.defeated || this.won) return;
+      this.match = claimed;
+      this.emitBalance();
+      this.emitRound();
+      this.saveGame();
+    };
 
+    const handlers: ReadonlyArray<readonly [string, (...args: never[]) => void]> = [
+      [GameEvents.cardPicked, onPicked],
+      [GameEvents.powerPicked, onPowerPicked],
+      [GameEvents.selectionCancelled, onCancelled],
+      [GameEvents.levelUpRequested, onLevelUp],
+      [GameEvents.uprootRequested, onUproot],
+      [GameEvents.attackRequested, onAttack],
+      [GameEvents.runnerGiftClaimed, onRunnerGift],
+      [GameEvents.cardDragged, onDragged],
+      [GameEvents.cardDropped, onDropped],
+      [GameEvents.stateRequested, onStateRequested],
+      [GameEvents.unlockAccepted, onUnlockAccepted],
+      [GameEvents.pauseChanged, onPause],
+      [GameEvents.tourHold, onTourHold],
+      [GameEvents.speedChanged, onSpeed],
+      [GameEvents.restartRequested, onRestart],
+      [GameEvents.saveRequested, onSave],
+      [GameEvents.exitRequested, onExit],
+    ];
+    for (const [event, handler] of handlers) EventBus.on(event, handler);
     const unbind = () => {
-      EventBus.off(GameEvents.cardPicked, onPicked);
-      EventBus.off(GameEvents.powerPicked, onPowerPicked);
-      EventBus.off(GameEvents.selectionCancelled, onCancelled);
-      EventBus.off(GameEvents.levelUpRequested, onLevelUp);
-      EventBus.off(GameEvents.uprootRequested, onUproot);
-      EventBus.off(GameEvents.attackRequested, onAttack);
-      EventBus.off(GameEvents.cardDragged, onDragged);
-      EventBus.off(GameEvents.cardDropped, onDropped);
-      EventBus.off(GameEvents.stateRequested, onStateRequested);
-      EventBus.off(GameEvents.unlockAccepted, onUnlockAccepted);
-      EventBus.off(GameEvents.pauseChanged, onPause);
-      EventBus.off(GameEvents.tourHold, onTourHold);
-      EventBus.off(GameEvents.speedChanged, onSpeed);
-      EventBus.off(GameEvents.restartRequested, onRestart);
-      EventBus.off(GameEvents.saveRequested, onSave);
-      EventBus.off(GameEvents.exitRequested, onExit);
+      for (const [event, handler] of handlers) EventBus.off(event, handler);
     };
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, unbind);
     this.events.once(Phaser.Scenes.Events.DESTROY, unbind);
@@ -752,7 +751,7 @@ export class BoardScene extends Phaser.Scene {
   private skipRound(): void {
     const next = this.match.round.index + 1;
     if (this.defeated || this.won || next >= roundCount(this.match.outbreak)) return;
-    this.match = { ...this.match, round: createRound(this.match.outbreak, next) };
+    this.match = rollRunners({ ...this.match, round: createRound(this.match.outbreak, next) }, next);
     this.cancelDrag();
     this.announceUnlocks(next);
     this.emitRound();

@@ -1,25 +1,29 @@
 /**
- * Comentario de la historia en pantalla (T-043, HG-01, `RemarkBubble`): el retrato redondo de quien habla en la esquina
- * de abajo a la derecha y un bocadillo pequeno con su frase, letra a letra y con su voz.
+ * Comentario de la historia en pantalla (T-043, HG-01, `RemarkBubble`): el retrato redondo de quien habla en una esquina
+ * de abajo y un bocadillo pequeno con su frase, letra a letra y con su voz.
  *
- * Un comentario de la historia (T-043, HG-01): el retrato redondo de quien habla en la esquina de abajo a la derecha, por
- * donde entran los enemigos (en la preparacion no hay ninguno), y a su lado un bocadillo pequeno con su nombre y la frase,
- * letra a letra y con su voz. No para el juego ni tapa la bandeja, los inventos o la barra de sobrecarga, y solo el
- * bocadillo recoge toques: el resto del tablero se sigue usando. Espera un poco a salir, se queda lo justo para leerlo
- * (`REMARK`, HG-03) y se va solo; un toque lo cierra antes.
+ * Un comentario de la historia (T-043, HG-01) sale en la esquina de abajo a la derecha, por donde entran los enemigos (en la
+ * preparacion no hay ninguno), con el bocadillo a su lado con su nombre y la frase. El regalo de los recaderos (T-077,
+ * `RunnerBubble`) usa el mismo, a la izquierda y con lo que traen dentro del bocadillo. No para el juego ni tapa la bandeja,
+ * los inventos o la barra de sobrecarga, y solo el bocadillo recoge toques: el resto del tablero se sigue usando. Espera un
+ * poco a salir, se queda lo justo para leerlo (`REMARK`, HG-03) y se va solo; un toque lo cierra antes.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CAST } from '../../game/view/characters/cast';
-import type { OutbreakId } from '../../game/core/outbreaks';
+import type { CharacterId, Expression } from '../../game/view/characters/design';
 import { useText } from '../useText';
 import { Cameo, SpokenText, reducedMotion, toneStyle, useSpeech } from './Portrait';
-import { REMARK, remarkHoldMs, remarkText, type Remark } from './remarks';
+import { REMARK, remarkHoldMs } from './remarks';
 
 interface RemarkBubbleProps {
-  outbreak: OutbreakId;
-  remark: Remark;
-  /** Nombre del jugador (T-033) o null, por si la frase lo usa. */
-  name: string | null;
+  speaker: CharacterId;
+  expression: Expression;
+  /** La frase, ya en el idioma del jugador (y con su nombre, si la usa). */
+  line: string;
+  /** La esquina: la derecha (los comentarios) o la izquierda (los recaderos, T-077). */
+  side?: 'left' | 'right';
+  /** Lo que va en el bocadillo debajo de la frase (las monedas de los recaderos). */
+  children?: ReactNode;
   /** Algo encima (`useRemark`): no se ve, no habla y su reloj no corre; al destaparse sigue donde iba. */
   hidden: boolean;
   /** Se va: cerrado, acabado o cortado por el ataque (HG-04). */
@@ -32,11 +36,11 @@ interface RemarkBubbleProps {
   onGone: () => void;
 }
 
-export function RemarkBubble({ outbreak, remark, name, hidden, leaving, onShown, onDismiss, onGone }: RemarkBubbleProps) {
+export function RemarkBubble({ speaker, expression, line, side = 'right', children, hidden, leaving, onShown, onDismiss, onGone }: RemarkBubbleProps) {
   const t = useText();
   const [visible, setVisible] = useState(false);
-  const text = visible ? remarkText(t, outbreak, remark, name) : '';
-  const speech = useSpeech({ speaker: remark.speaker, text, delayMs: 220, sound: 'voice', paused: hidden || leaving });
+  const text = visible ? line : '';
+  const speech = useSpeech({ speaker, text, delayMs: 220, sound: 'voice', paused: hidden || leaving });
   /** Lo que lleva esperando a salir y lo que lleva en pantalla con la frase entera. Solo corre si se ve. */
   const clock = useRef({ waited: 0, held: 0, last: null as number | null });
   const done = visible && speech.done;
@@ -84,17 +88,18 @@ export function RemarkBubble({ outbreak, remark, name, hidden, leaving, onShown,
   }, [leaving, visible, onGone]);
 
   if (!visible) return null;
-  const design = CAST[remark.speaker];
+  const design = CAST[speaker];
   return (
-    <div className={`remark is-${remark.speaker}${hidden ? ' is-hidden' : ''}${leaving ? ' is-leaving' : ''}`} style={toneStyle(design)} role="status">
+    <div className={`remark is-${speaker} is-${side}${hidden ? ' is-hidden' : ''}${leaving ? ' is-leaving' : ''}`} style={toneStyle(design)} role="status">
       <button type="button" className="remark-card" title={t.story.closeRemark} onClick={onDismiss} tabIndex={-1} data-silent>
         <span className="remark-bubble">
-          <span className="remark-name">{t.story.names[remark.speaker]}</span>
+          <span className="remark-name">{t.story.names[speaker]}</span>
           <span className="remark-text">
             <SpokenText text={text} typed={speech.typed} />
           </span>
+          {children}
         </span>
-        <Cameo speaker={remark.speaker} expression={remark.expression} open={speech.open} blink={speech.blink} className="remark-cameo" />
+        <Cameo speaker={speaker} expression={expression} open={speech.open} blink={speech.blink} className="remark-cameo" />
       </button>
     </div>
   );
