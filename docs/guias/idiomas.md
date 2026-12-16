@@ -72,6 +72,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Beta; compartir, comentarios; apoyar el proyecto (T-044) | Beta; share, feedback; support the project |
   | Artilugio (T-062: lo que fabrica Ada, sin chips; "gadget" ya es invento) | Contraption |
   | Engranajes; Taller de Ada; mejorar, mejora, paso, "Al máximo" (T-073) | Gears; Ada's Workshop; upgrade, upgrade, step, "Maxed out" |
+  | Investigaciones (el rótulo de la mesa); investigar, investigado (T-083: nunca "comprar") | Research; research, researched |
   | Cuerda y virote (las mejoras de la ballesta, T-073) | String and bolt |
   | Refugio; supervivientes; sitio; oficio, puesto; descansar, "de camino" (T-075) | Refuge; survivors; room; job, spot; resting, "on the way" |
   | Semillero, cesto, recoger; exploradores, banco del taller, recaderos (los oficios, T-075) | Seedbed, basket, collect; scouts, workbench, runners |

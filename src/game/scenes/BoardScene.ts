@@ -82,7 +82,7 @@ import {
   isBossRound,
   isUnlocked,
   isWon,
-  roundUnlocks,
+  matchUnlocks,
   startAttack,
   stepRound,
   unlockRound,
@@ -160,8 +160,8 @@ import { DEBUG, LOOK, STRESS } from './board/look';
 import { SleeperStage } from './board/sleepers';
 import { cellKey, infoKey, keyCell, sameCell, type InfoTarget, type PlantDrag, type PlantPress, type Relocation, type SownInfoKind } from './board/state';
 
-/** Datos con los que arranca la escena (ver createGame). */
-export interface BoardSceneData {
+/** Datos con los que arranca la escena (ver createGame); en una partida nueva, el reparto del Refugio (T-075) y lo investigado (T-083) de ahora. */
+export interface BoardSceneData extends Partial<Pick<MatchState, 'jobs' | 'research'>> {
   quality: QualityLevel;
   /** Partida a continuar: al cambiar el nivel grafico o el idioma, que recrean el juego, o al cargar la guardada (T-011). */
   resume?: MatchState;
@@ -177,8 +177,6 @@ export interface BoardSceneData {
   baseLevel?: number;
   /** Mejoras del Taller de Ada de la partida nueva (T-073): las compradas; sin ellas, ninguna. Una que se continua lleva las suyas. */
   upgrades?: Upgrades;
-  /** Reparto del Refugio de la partida nueva (T-075): el de ahora; sin el, nadie trabaja. Una que se continua lleva el suyo. */
-  jobs?: MatchState['jobs'];
 }
 
 /**
@@ -238,7 +236,7 @@ export class BoardScene extends Phaser.Scene {
   /** Ultimo panel de poderes enviado al HUD, para avisar solo cuando cambia. */
   private powersKey = '';
   /** Lo que trae la partida nueva del Invernadero: poderes (T-021), nivel base (T-023), mejoras del Taller (T-073) y reparto (T-075). */
-  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'jobs'> = {};
+  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'jobs' | 'research'> = {};
   /** Siguiente copion que suelta la tecla K en desarrollo (T-025). */
   private debugCopycat = 0;
   /** Que Lurker suelta la tecla L la proxima vez (T-038). */
@@ -298,7 +296,7 @@ export class BoardScene extends Phaser.Scene {
     this.outbreak = data.outbreak ?? FIRST_OUTBREAK;
     this.restoredUnlock = data.pendingUnlock ?? null;
     this.wantPaused = data.paused ?? false;
-    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, jobs: data.jobs };
+    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, jobs: data.jobs, research: data.research };
     this.created = false;
   }
 
@@ -312,7 +310,7 @@ export class BoardScene extends Phaser.Scene {
       const progress = playerProgress.read();
       const replay = isOutbreakDefeated(progress, this.outbreak);
       const carried = carriedFeatures(this.outbreak, progress.defeated);
-      this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades, this.kit.jobs);
+      this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades, this.kit.jobs, this.kit.research);
     }
     this.selected = null;
     this.hoverCell = null;
@@ -672,7 +670,7 @@ export class BoardScene extends Phaser.Scene {
     };
     // Partida nueva desde cero, del mismo brote: no continua la anterior (sin `resume`) y arranca sin pausa. Repite su reparto (T-075).
     const onRestart = () =>
-      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, jobs: this.match.jobs } satisfies BoardSceneData);
+      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, jobs: this.match.jobs, research: this.match.research } satisfies BoardSceneData);
     // T-011: se guarda al ocultar o cerrar la pestana, y al salir al menu de inicio, que pasa a la portada.
     const onSave = () => this.saveGame();
     // T-019: la escena de portada arranca ya en el sitio al que se vuelve (la portada o, desde la victoria, el Invernadero).
@@ -946,7 +944,7 @@ export class BoardScene extends Phaser.Scene {
    */
   private announceUnlocks(index: number): void {
     const items: UnlockItem[] = [];
-    for (const unlock of roundUnlocks(this.match.outbreak, index)) {
+    for (const unlock of matchUnlocks(this.match, index)) {
       if (unlock.kind === 'levelCap') {
         items.push({ id: 'levelCap', level: unlock.level });
         continue;

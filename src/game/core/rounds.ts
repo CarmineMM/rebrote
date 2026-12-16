@@ -12,6 +12,7 @@ import type { CardId, MatchState } from './match';
 import { outbreakIndex, outbreakScript, outbreaksBefore, roundCount, type OutbreakId } from './outbreaks';
 import { isGadgetKind } from './gadgets';
 import type { ElementType } from './plants';
+import { researchLevelCap } from './research';
 import { rollRunners } from './runners';
 import { creditRound } from './seeds';
 import { chooseLanding, findStatue, hasStatue, landStatue, sleepsOnBoard, statueColumnAt, wakeStatue } from './statue';
@@ -299,9 +300,9 @@ export function levelCapAt(outbreak: OutbreakId, index: number): number {
   return Math.min(lastLevelCap(roundsUpTo(outbreak, index)) ?? LIMITS.maxLevel, LIMITS.maxLevel);
 }
 
-/** Tope de nivel de las disparadoras en la ronda en curso. */
+/** Tope de nivel de las disparadoras en la ronda en curso: el del guion o, si es mas alto, el que da lo investigado (T-083). */
 export function levelCap(state: MatchState): number {
-  return levelCapAt(state.outbreak, state.round.index);
+  return Math.max(levelCapAt(state.outbreak, state.round.index), researchLevelCap(state.research));
 }
 
 /** Ronda (desde 0) del mismo brote en la que el tope de nivel sube por encima de `level`, o null si ninguna lo sube. */
@@ -315,22 +316,28 @@ export function levelCapRaisedAfter(outbreak: OutbreakId, index: number, level: 
 /**
  * Lo nuevo de la ronda `index` para el aviso que hay que aceptar (T-009, P-02): lo que desbloquea por primera vez y, si
  * cambia, el tope de nivel. En la ronda que desbloquea subir de nivel, el tope va con ello, aunque no cambie (T-067).
- * Una ronda `quiet` (la 1 del brote 1, T-010) no avisa.
+ * Una ronda `quiet` (la 1 del brote 1, T-010) no avisa. `floor`, el tope que da lo investigado (T-083): el aviso dice el
+ * tope de verdad, y un cambio del guion que no lo cambia no se avisa.
  */
 export type Unlock = { readonly kind: 'feature'; readonly feature: Feature } | { readonly kind: 'levelCap'; readonly level: number };
 
-export function roundUnlocks(outbreak: OutbreakId, index: number): Unlock[] {
+export function roundUnlocks(outbreak: OutbreakId, index: number, floor = 0): Unlock[] {
   const script = roundScript(outbreak, index);
   if (script.quiet) return [];
   const features = newFeaturesAt(outbreak, index);
   const unlocks: Unlock[] = features.map((feature) => ({ kind: 'feature', feature }));
-  if (script.levelCap !== undefined && lastLevelCap(roundsBefore(outbreak, index)) !== script.levelCap) {
-    unlocks.push({ kind: 'levelCap', level: script.levelCap });
-  } else if (features.includes('levelUp')) {
+  const before = lastLevelCap(roundsBefore(outbreak, index));
+  const raised = script.levelCap !== undefined && (before === undefined || Math.max(before, floor) !== Math.max(script.levelCap, floor));
+  if (raised || features.includes('levelUp')) {
     // T-067: subir de nivel llega en el brote 2 con el tope que ya puso el brote 1; el aviso lo dice igual.
-    unlocks.push({ kind: 'levelCap', level: levelCapAt(outbreak, index) });
+    unlocks.push({ kind: 'levelCap', level: Math.max(levelCapAt(outbreak, index), floor) });
   }
   return unlocks;
+}
+
+/** Lo nuevo de la ronda `index` de la partida, con el tope que da lo que trae investigado (`roundUnlocks`, T-083). */
+export function matchUnlocks(state: MatchState, index: number): Unlock[] {
+  return roundUnlocks(state.outbreak, index, researchLevelCap(state.research));
 }
 
 /**

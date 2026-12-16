@@ -47,6 +47,8 @@ import { shieldsSeeds } from '../core/cover';
 import { isAsleep } from '../core/sleepers';
 import { statueBlocks, statueCell } from '../core/statue';
 import { NO_UPGRADES, type Upgrades } from '../core/workshop';
+import { NO_JOBS } from '../core/refuge';
+import { NO_RESEARCH, type ResearchId } from '../core/research';
 
 export interface BotStyle {
   readonly name: string;
@@ -603,12 +605,20 @@ const LIMIT_MS = 60 * 60 * 1000;
  * Juega el brote `outbreak` entero con el bot `style`, con las preparaciones enteras. `baseLevel`, el nivel con el que
  * nacen sus disparadoras (T-023); sin el, el 1. Con `crossbows` (T-064), la partida trae la ballesta desde la ronda 1, como
  * con el brote 6 vencido, y nada mas de lo que trae ese brote: se mide solo lo que cambia la ballesta. `upgrades`, las
- * mejoras del Taller de Ada que lleva la partida (T-073); sin ellas, la ballesta de siempre.
+ * mejoras del Taller de Ada que lleva la partida (T-073); sin ellas, la ballesta de siempre. `research`, lo investigado en la
+ * mesa (T-083): con `level10`, el bot sube sus disparadoras hasta el 10.
  */
-export function simulate(outbreak: OutbreakId, style: BotStyle, seed: number, baseLevel = 1, upgrades: Upgrades = NO_UPGRADES): SimResult {
+export function simulate(
+  outbreak: OutbreakId,
+  style: BotStyle,
+  seed: number,
+  baseLevel = 1,
+  upgrades: Upgrades = NO_UPGRADES,
+  research: readonly ResearchId[] = NO_RESEARCH,
+): SimResult {
   const random = seeded(seed);
   const carried: Feature[] = style.crossbows ? ['crossbow'] : [];
-  return playOn(createMatch(undefined, 0, outbreak, false, undefined, baseLevel, carried, upgrades), style, random, random);
+  return playOn(createMatch(undefined, 0, outbreak, false, undefined, baseLevel, carried, upgrades, NO_JOBS, research), style, random, random);
 }
 
 /**

@@ -84,7 +84,7 @@ export function PlanSpots({ sites, fresh, news, newsLabels = {}, alerts = {}, po
             style={placeAt(view, GREENHOUSE.spots[site])}
             onClick={(event) => onOpen(site, event.currentTarget)}
           >
-            <SiteSign site={site} dot={news.includes(site)} dotLabel={newsLabels[site] ?? (site === 'workshop' ? t.workshop.ready : site === 'refuge' ? t.refuge.ready : undefined)}>
+            <SiteSign site={site} dot={news.includes(site)} dotLabel={newsLabels[site] ?? { workshop: t.workshop.ready, refuge: t.refuge.ready, research: t.research.ready, lab: undefined }[site]}>
               {t.greenhouse.sites[site]}
               {isFresh && <span className="site-fresh">{t.greenhouse.fresh}</span>}
               {alerts[site] && !isFresh && <span className="site-fresh is-alert">{alerts[site]}</span>}

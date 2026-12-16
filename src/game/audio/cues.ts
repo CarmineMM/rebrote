@@ -345,7 +345,9 @@ export type ShopAction =
   | { readonly type: 'buy' }
   | { readonly type: 'upgrade'; readonly level: number }
   /** Subir el nivel base de la disparadora (T-023) al nivel `level`. */
-  | { readonly type: 'baseLevel'; readonly level: number };
+  | { readonly type: 'baseLevel'; readonly level: number }
+  /** Investigar algo en la mesa de Patty y Ada (T-083): siempre suena a desbloqueo. */
+  | { readonly type: 'research' };
 
 /**
  * Lo que suena en la tienda (T-022): comprar, un tintineo con ta-da; mejorar, un arpegio que sube; llegar a un nivel con
@@ -355,6 +357,7 @@ export type ShopAction =
  */
 export function shopCue(action: ShopAction): SfxCue {
   if (action.type === 'buy') return centered('purchase');
+  if (action.type === 'research') return centered('unlock');
   if (action.type === 'baseLevel') return centered(isMilestoneLevel(action.level) ? 'unlock' : 'powerUpgrade');
   return centered(isPowerMilestone(action.level) ? 'unlock' : 'powerUpgrade');
 }

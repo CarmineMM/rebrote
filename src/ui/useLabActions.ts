@@ -2,11 +2,12 @@
  * Lo que el jugador hace en el Laboratorio de Patty, en el Taller de Ada y en el Refugio (`useLabActions`). Fabricar y
  * mejorar inventos, llevarlos o dejarlos y subir el nivel base (T-022, T-023); mejorar los artilugios (T-073); ampliar el
  * sitio, montar puestos, mover a la gente y recoger el cesto (T-075); ver lo nuevo y enviar a alguien a otro refugio
- * (T-076). Cada accion lee y escribe el progreso del jugador en
+ * (T-076); investigar en la mesa de Patty y Ada (T-083). Cada accion lee y escribe el progreso del jugador en
  * el acto (dos clics seguidos nunca cobran dos veces) y se lo pasa a quien lo ensena.
  */
 import { useMemo } from 'react';
 import type { PowerId } from '../game/core/powers';
+import type { ResearchId } from '../game/core/research';
 import type { UpgradeId } from '../game/core/workshop';
 import { playerProgress, type Progress, type ShopResult } from '../game/progress';
 import type { RefugeActions } from './refuge/RefugePanel';
@@ -22,6 +23,8 @@ export interface LabActions extends RefugeActions {
   readonly toggleCarried: (id: PowerId) => void;
   /** Taller de Ada (T-073): un paso mas de una mejora, pagado con engranajes; true si se pudo. */
   readonly buyUpgrade: (id: UpgradeId) => boolean;
+  /** Mesa de investigacion (T-083): investiga `id` con semillas; true si se pudo. */
+  readonly doResearch: (id: ResearchId) => boolean;
 }
 
 /** Las acciones, que dejan el progreso nuevo en `setProgress`. Lo que no se pudo no cambia nada. */
@@ -37,6 +40,7 @@ export function useLabActions(setProgress: (progress: Progress) => void): LabAct
       buyBaseLevel: () => apply(playerProgress.buyBaseLevel()),
       toggleCarried: (id) => void apply(playerProgress.toggleCarried(id)),
       buyUpgrade: (id) => apply(playerProgress.buyUpgrade(id)),
+      doResearch: (id) => apply(playerProgress.doResearch(id)),
       growRoom: () => apply(playerProgress.growRoom()),
       addPost: (id) => apply(playerProgress.addPost(id)),
       moveSurvivor: (from, to) => apply(playerProgress.moveSurvivor(from, to)),

@@ -63,6 +63,18 @@ Cuánta vida tiene según su nivel (con la fuerza de todos): 1830 en el 4, 2325 
 
 Un Brick de nivel 8 solo contra un carril: 79 s contra una disparadora de nivel 5 y 3 cañones, 39 s si es de fuego, 63 s con una ballesta detrás y 34 s con las dos. Ninguna ronda pasa de 4 minutos, pero con las disparadoras topadas en el nivel 5 (B7-05) el brote casi no se gana: es el aviso que pide "Las plantas siguen topadas", para que Carmine decida (subir el tope antes, bajar la vida del Brick o dejarlo así).
 
+**Con la investigación "Disparadoras hasta el nivel 10" (T-083, 16 dic 2026):** el mismo bot, con el tope en el 10 y el nivel base del vivero que haga falta:
+
+| Nivel base | Sin ballestas: ganadas | La ronda más larga | Con ballestas: ganadas | La ronda más larga |
+|---|---|---|---|---|
+| 5 | 1 de 10 | 155 s | 0 de 10 (llega a la 5) | 155 s |
+| 6 | 10 de 10 (13,5 min) | 128 s | 9 de 10 (14,1 min) | 128 s |
+| 7 | 10 de 10 (12,7 min) | 117 s | 10 de 10 (12,8 min) | 117 s |
+| 8 | 10 de 10 (11,8 min) | 109 s | 10 de 10 (12,1 min) | 109 s |
+| 10 | 10 de 10 (10,6 min) | 77 s | 10 de 10 (10,7 min) | 77 s |
+
+El tope solo no basta: con nivel base 5 el bot cae en las primeras rondas, antes de poder subir de nivel en la partida. Desde el nivel base 6 (10.300 semillas más tras el 5) se gana casi siempre. Para que Carmine lo mire: entre la investigación (3000) y el nivel base del 2 al 6 (24.500 con los precios nuevos), unas 27.500 semillas.
+
 **Primera simulación, con las tropas del 5 al 9 y el Brick del 4 al 7** (B7-04, como se hizo T-079):
 
 `npm run sim`, el bot con área y 3 cañones, 10 partidas por caso, sin jefe (la ronda 8, como las demás). Responde a cada columna antes de seguir montando: con ballestas, una en ese carril; si no, o si ya la tiene, fuego en la disparadora más adelantada (`columnAnswer`, `bot.ts`). Sus ballestas no llevan mejoras del Taller.
@@ -146,7 +158,7 @@ Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelv
 
 - **Rondas eternas.** Un Brick tarda 2 minutos en cruzar y una ronda no acaba hasta que cae el último. Si las rondas se alargan demasiado, se baja su vida antes que subir su velocidad: lento es lo que lo define.
 - **Un muro de vida aburrido.** Si la respuesta es "disparar más rato", falla. Tiene que notarse que la ballesta, el fuego o una mina lo resuelven mejor: se comprueba con la simulación, con y sin ballestas.
-- **Las plantas siguen topadas en el nivel 5** y la ballesta mejorada pega mucho más (spec 10). Este brote es donde más se va a notar la diferencia. Carmine decidió (B7-05) que el tope sube a 10 al final del brote 8, no antes: si la simulación dice que este brote no se puede con nivel 5, se le avisa.
+- **Las plantas siguen topadas en el nivel 5** y la ballesta mejorada pega mucho más (spec 10). Este brote es donde más se va a notar la diferencia. Carmine decidió (B7-05) que el tope sube a 10 al final del brote 8, no antes: si la simulación dice que este brote no se puede con nivel 5, se le avisa. Se le avisó (T-079) y el 16 dic 2026 lo cambió (T-083): el tope sube al 10 con una investigación de 3000 semillas en el Invernadero, abierta al vencer a Melissa, y el nivel base del vivero llega al 10. Lo que da en este brote, en "Simulación (T-079)".
 - **Ponerse a cubierto es una regla nueva para todas las tropas** y vale también hacia atrás (regla 15): solo pasa donde hay un Brick, así que los brotes 1 a 6 no cambian.
 - **Chernobyl puede dejar al jugador sin sitio.** Con mala suerte, su rastro cruza justo la defensa. Lo compensan el aviso al rojo, arrancar (devuelve la mitad) y recolocar. Se mira en la simulación cuántas casillas se pierden de media.
 - **El nombre** (ver "Cuidado con el nombre").

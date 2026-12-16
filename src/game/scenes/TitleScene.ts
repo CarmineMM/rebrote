@@ -127,6 +127,7 @@ export class TitleScene extends Phaser.Scene {
         baseLevel: request.baseLevel,
         upgrades: request.upgrades,
         jobs: request.jobs,
+        research: request.research,
         pendingUnlock: request.pendingUnlock ?? null,
       };
       this.input.setDefaultCursor('default');

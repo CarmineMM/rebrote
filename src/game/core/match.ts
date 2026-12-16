@@ -26,6 +26,7 @@ import {
 import { NO_BASE_LEVEL, isBaseLevel } from './baseLevel';
 import { NO_UPGRADES, isUpgrades, type Upgrades } from './workshop';
 import { NO_JOBS, isJobs, type Jobs } from './refuge';
+import { NO_RESEARCH, isResearchList, type ResearchId } from './research';
 import { NO_RUNNERS, type Runners } from './runners';
 import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
 import { createCrossbow, gadgetMaxHp, isGadgetKind, type Bolt, type Crossbow, type GadgetKind } from './gadgets';
@@ -136,6 +137,11 @@ export interface MatchState {
    */
   readonly jobs: Jobs;
   /**
+   * Lo investigado en la mesa de Patty y Ada al empezar la partida (T-083): con `level10`, el tope de nivel de toda ronda
+   * es como poco el 10 (`levelCap`). No cambia aunque se investigue algo con la partida a medias.
+   */
+  readonly research: readonly ResearchId[];
+  /**
    * Los recaderos del Refugio (T-077, `runners.ts`): la ultima preparacion en que se tiro, los regalos dados y el que espera a
    * salir. Sin nadie en los recaderos (`jobs`), nunca cambia.
    */
@@ -175,7 +181,7 @@ export interface MatchState {
  * que salen de la tienda y se eligen antes del brote; sin el, ninguno. `baseLevel`, el nivel con el que nacen sus
  * disparadoras (T-023); sin el, el 1. `carried`, lo que trae desbloqueado de brotes posteriores ya vencidos (ES-03,
  * `carriedFeatures`); sin el, nada. `upgrades`, las mejoras del Taller de Ada para sus ballestas (T-073); sin ellas, ninguna.
- * `jobs`, el reparto del Refugio (T-075); sin el, nadie trabaja.
+ * `jobs`, el reparto del Refugio (T-075); sin el, nadie trabaja. `research`, lo investigado en la mesa (T-083); sin ello, nada.
  */
 export function createMatch(
   balance?: number,
@@ -187,10 +193,12 @@ export function createMatch(
   carried: readonly Feature[] = [],
   upgrades: Upgrades = NO_UPGRADES,
   jobs: Jobs = NO_JOBS,
+  research: readonly ResearchId[] = NO_RESEARCH,
 ): MatchState {
   if (!isBaseLevel(baseLevel)) throw new Error(`Nivel base invalido: ${baseLevel}`);
   if (!isUpgrades(upgrades)) throw new Error(`Mejoras invalidas: ${JSON.stringify(upgrades)}`);
   if (!isJobs(jobs)) throw new Error(`Reparto invalido: ${JSON.stringify(jobs)}`);
+  if (!isResearchList(research)) throw new Error(`Investigaciones invalidas: ${JSON.stringify(research)}`);
   const start = balance ?? outbreakScript(outbreak).startingBalance;
   assertWholeAmount(start);
   const plants = Array.from({ length: BOARD.lanes }, () => Array.from({ length: BOARD.columns }, (): Sown | null => null));
@@ -209,6 +217,7 @@ export function createMatch(
     baseLevel,
     upgrades: { ...upgrades },
     jobs: { ...jobs },
+    research: [...research],
     runners: NO_RUNNERS,
     carried: [...carried],
     round: createRound(outbreak, roundIndex),

@@ -2,7 +2,8 @@
  * Lo que sale al ir a un sitio del Invernadero (T-074, IV-03): la barra de arriba, el panel del sitio y quien lo lleva.
  *
  * Arriba, volver al plano, el rotulo del sitio y los saldos; debajo, el panel y, a su derecha, quien lo lleva (Patty, Ada
- * o Boxer) diciendo una frase de ayuda letra a letra y con su voz. Tocarlo dice otra.
+ * o Boxer) diciendo una frase de ayuda letra a letra y con su voz. Tocarlo dice otra. En la mesa de investigacion (T-083)
+ * estan Patty y Ada juntas y hablan por turno: el bocadillo sale sobre quien habla.
  *
  * El viaje (la camara que se acerca y se aleja) lo hace la escena. En el movil no cabe de cuerpo entero: su retrato pequeno
  * y la frase van en la barra, en lugar del rotulo. Al volver, todo baja y se desvanece (`leaving`) mientras la camara se
@@ -11,12 +12,13 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Progress } from '../../game/progress';
 import { CAST } from '../../game/view/characters/cast';
+import type { CharacterId } from '../../game/view/characters/design';
 import type { GreenhouseSite } from '../../game/view/greenhouseArt';
 import { GearBalance } from '../GearsEarned';
 import { SeedBalance } from '../SeedsEarned';
 import { Cameo, PortraitFrames, SpokenText, toneStyle, useSpeech } from '../story/Portrait';
 import { useText } from '../useText';
-import { HOST_OF, HOST_TALK, hostLine, hostLines } from './hosts';
+import { HOST_OF, HOST_TALK, PARTNER_OF, hostLine, hostLines, speakerOf } from './hosts';
 import { SiteSign } from './PlanSpots';
 
 /** La frase de quien lleva el sitio: cual va, como va saliendo y `say` para pasar a la siguiente. */
@@ -24,7 +26,7 @@ function useHostLine(site: GreenhouseSite, name: string | null, paused: boolean,
   const t = useText();
   const count = hostLines(t, site, refugeOpen).length;
   const [talk, setTalk] = useState({ line: 0, times: 0 });
-  const who = HOST_OF[site];
+  const who = speakerOf(site, talk.line);
   const text = hostLine(t, site, talk.line, name, refugeOpen);
   const speech = useSpeech({
     speaker: who,
@@ -40,20 +42,26 @@ function useHostLine(site: GreenhouseSite, name: string | null, paused: boolean,
 
 type HostLine = ReturnType<typeof useHostLine>;
 
-/** De cuerpo entero, abajo a la derecha, con su bocadillo encima (pantallas grandes). */
-function HostFigure({ host, name }: { host: HostLine; name: string }) {
+/**
+ * De cuerpo entero, abajo a la derecha, con su bocadillo encima si es quien habla (pantallas grandes). Quien no habla (la
+ * pareja de la mesa, T-083) espera quieto; tocarlo tambien pasa a la siguiente frase.
+ */
+function HostFigure({ who, host, name }: { who: CharacterId; host: HostLine; name: string }) {
   const t = useText();
-  const { who, text, speech, times, say } = host;
-  const talking = !speech.done;
+  const { text, speech, times, say } = host;
+  const speaking = host.who === who;
+  const talking = speaking && !speech.done;
   return (
-    <div className={`visit-host is-${who}`} style={toneStyle(CAST[who])}>
-      <p key={times} className={`host-bubble${times > 0 ? ' is-again' : ''}`} aria-live="polite">
-        <span className="host-bubble-name">{name}</span>
-        <SpokenText text={text} typed={speech.typed} />
-      </p>
+    <div className={`visit-host is-${who}${speaking ? ' is-speaking' : ''}`} style={toneStyle(CAST[who])}>
+      {speaking && (
+        <p key={times} className={`host-bubble${times > 0 ? ' is-again' : ''}`} aria-live="polite">
+          <span className="host-bubble-name">{name}</span>
+          <SpokenText text={text} typed={speech.typed} />
+        </p>
+      )}
       <button type="button" className="host-figure visit-figure" aria-label={t.greenhouse.talkTo(name)} title={t.greenhouse.talkTo(name)} onClick={say} data-silent>
         <span className={`host-body${talking ? ' is-talking' : ''}`}>
-          <PortraitFrames design={CAST[who]} expression={talking ? 'happy' : 'normal'} open={speech.open} blink={speech.blink} />
+          <PortraitFrames design={CAST[who]} expression={talking ? 'happy' : 'normal'} open={speaking && speech.open} blink={speaking && speech.blink} />
         </span>
       </button>
     </div>
@@ -95,6 +103,7 @@ export function SiteVisit({ site, progress, gears, name, quiet, leaving, onClose
   const back = useRef<HTMLButtonElement>(null);
   const host = useHostLine(site, name, quiet, progress.refuge !== null);
   const hostName = t.story.names[host.who];
+  const partner = PARTNER_OF[site];
   const label = t.greenhouse.sites[site];
   useEffect(() => {
     back.current?.focus({ preventScroll: true });
@@ -116,7 +125,15 @@ export function SiteVisit({ site, progress, gears, name, quiet, leaving, onClose
       </div>
       <div className="visit-body">
         <div className="visit-panel">{children}</div>
-        <HostFigure host={host} name={hostName} />
+        {partner ? (
+          <div className="visit-hosts">
+            {[HOST_OF[site], partner].map((who) => (
+              <HostFigure key={who} who={who} host={host} name={t.story.names[who]} />
+            ))}
+          </div>
+        ) : (
+          <HostFigure who={host.who} host={host} name={hostName} />
+        )}
       </div>
     </div>
   );

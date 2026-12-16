@@ -224,7 +224,7 @@ export const es = {
      * El plano (T-074, IV-03): los rotulos de los sitios del Invernadero y el de un sitio recien abierto, hasta que se
      * entra en el.
      */
-    sites: { lab: 'Laboratorio de Patty', workshop: 'Taller de Ada', refuge: 'Refugio' },
+    sites: { lab: 'Laboratorio de Patty', workshop: 'Taller de Ada', refuge: 'Refugio', research: 'Investigaciones' },
     fresh: '¡Nuevo!',
     /** Volver de un sitio al plano: "← Invernadero". */
     backToPlan: 'Invernadero',
@@ -247,6 +247,13 @@ export const es = {
         'Se aburren enseguida. Mejor con algo que hacer.',
         'Ganando ahí fuera, a veces encuentras a alguien. ¡Tráelo!',
         'Si sobra gente, envíala a otro refugio. Deja un regalo al irse.',
+      ],
+      /** La mesa de investigacion (T-083): Patty y Ada, por turno, empezando por Patty (`hosts.ts`). */
+      research: [
+        'Aquí investigamos formas nuevas de pelear contra los virus.',
+        'Patty pone las plantas y yo los tornillos. Si sale algo, te avisamos.',
+        'Investigar cuesta semillas, pero vale para todas tus partidas.',
+        'Hay algo más tapado en la mesa… Aún no te lo podemos enseñar.',
       ],
       /** Boxer en el Refugio, mientras los supervivientes no llegan (antes de ver "Ada confía"). */
       refugeSoon: [
@@ -1047,7 +1054,34 @@ export const es = {
     /** Con premio: el nivel 5 suma mas y trae su jardincito (T-027). */
     milestone: '¡Premio y jardincito!',
     maxed: 'Máximo',
+    /** Sin la investigacion `level10` (T-083), con la mesa ya abierta: el 5 no es el maximo de verdad. */
+    maxedForNow: 'Máximo por ahora',
+    needsResearch: (level: number) => `Para pasar del nivel ${level}, investígalo en la mesa de Patty y Ada.`,
     upgraded: (level: number) => `¡Nivel base ${level}!`,
+  },
+
+  /**
+   * La mesa de investigacion de Patty y Ada (T-083): lo que descubren, pagado con semillas una vez y para siempre. Se dice
+   * "investigar", nunca "comprar".
+   */
+  research: {
+    title: 'Investigaciones',
+    hint: 'Lo que Patty y Ada descubren aquí es para siempre y vale para todas tus partidas.',
+    action: 'Investigar',
+    done: 'Investigado',
+    cheer: '¡Investigado!',
+    /** El rotulo de la mesa en el plano cuando hay algo que ya se puede investigar. */
+    ready: 'Hay algo que investigar',
+    level10: {
+      name: 'Disparadoras hasta el nivel 10',
+      about: 'Con lo aprendido de Melissa, tus disparadoras crecen más: en todas las partidas suben hasta el nivel 10, y su nivel base del vivero, también.',
+      effect: (from: number, to: number) => `Tope de nivel: del ${from} al ${to}`,
+    },
+    /** Lo que aun no se puede ensenar: una ficha a oscuras, sin dibujo. */
+    mystery: {
+      name: 'Algo nuevo',
+      text: 'Patty y Ada están en ello. Cuando lo tengan, te avisarán.',
+    },
   },
 
   /**

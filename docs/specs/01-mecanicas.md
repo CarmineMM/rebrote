@@ -19,7 +19,8 @@
 | Nivel de un invento | Lo que se mejora en el Laboratorio de Patty, del 1 al 10 (T-022) |
 | Laboratorio de Patty | Donde se fabrican y mejoran los inventos y se sube el nivel base (el vivero), en el Invernadero (T-036; antes, la tienda y las plantas) |
 | Fabricar | Comprar un invento con semillas (T-036; antes, "comprar") |
-| Nivel base | Nivel con el que nace toda disparadora sembrada, del 1 al 5; se mejora en el vivero del Laboratorio de Patty (T-023) |
+| Nivel base | Nivel con el que nace toda disparadora sembrada, del 1 al 5 y, con la investigación `level10`, al 10; se mejora en el vivero del Laboratorio de Patty (T-023, T-083) |
+| Mesa de investigación | Donde Patty y Ada investigan, en el Invernadero; se abre al vencer a Melissa. Investigar se paga con semillas una vez y vale para todas las partidas (T-083). En inglés, *Research*; en el código, `research` |
 | Artilugio | Lo que fabrica Ada (T-062) de madera, cuerda, muelles y latón, sin un solo chip: no es una planta. Va en la bandeja detrás de las plantas y no se infunde, ni se fusiona, ni sube de nivel (de momento). El primero, la ballesta (T-064). En inglés, *Contraption*; en el código, `gadget` |
 | Montar | Poner un artilugio en una casilla vacía, como se siembra una planta (T-064, BA-03). En inglés, *Set up*. "Sembrar" sigue siendo para plantas y elementos |
 | Desmontar | Quitar un artilugio del tablero y recuperar la mitad de lo que costó: es arrancar con su nombre (T-064, BA-04). En inglés, *Dismantle* |
@@ -91,7 +92,7 @@ Desde T-059 las reglas están partidas por tema en `mecanicas/`. Toda task lee e
 | Jefes: Creeper, Elk Cloner, Brain, Morris, Michelangelo y Melissa; las reglas de los que avanzan por el tablero (T-061) y de los que esperan en él (T-065) | `mecanicas/jefes.md` |
 | Infundir, escudo, inventos, fuego, hielo, fusionar, arrancar, nivel y ficha de información | `mecanicas/plantas.md` |
 | Artilugios de Ada: la ballesta (T-064) y sus mejoras (T-073) | `mecanicas/artilugios.md` |
-| Menú de inicio y partida guardada, Invernadero y ruta, progreso permanente, semillas, engranajes, Laboratorio de Patty, Taller de Ada, Refugio (T-075), nivel base, jugadores, tours, viñetas y nombre del jugador | `mecanicas/interfaz-y-progreso.md` |
+| Menú de inicio y partida guardada, Invernadero y ruta, progreso permanente, semillas, engranajes, Laboratorio de Patty, Taller de Ada, Refugio (T-075), mesa de investigación (T-083), nivel base, jugadores, tours, viñetas y nombre del jugador | `mecanicas/interfaz-y-progreso.md` |
 | Reglas ya implementadas (cómo quedó cada una, task a task) | `mecanicas/historial.md` |
 
 ## Decisiones pendientes

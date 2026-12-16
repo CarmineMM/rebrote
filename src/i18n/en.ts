@@ -158,7 +158,7 @@ export const en: Dictionary = {
       (name) => (name ? `Hi again, ${name}! Come on in.` : 'Hi again! Come on in.'),
     ],
     talkTo: (name) => `Talk to ${name}`,
-    sites: { lab: "Patty's Lab", workshop: "Ada's Workshop", refuge: 'Refuge' },
+    sites: { lab: "Patty's Lab", workshop: "Ada's Workshop", refuge: 'Refuge', research: 'Research' },
     fresh: 'New!',
     backToPlan: 'Greenhouse',
     hosts: {
@@ -175,6 +175,12 @@ export const en: Dictionary = {
         'They get bored fast. Better to keep them busy.',
         'Win out there and sometimes you find someone. Bring them home!',
         'Too many of us? Send someone to another shelter. They leave a gift.',
+      ],
+      research: [
+        'Here we research new ways to fight the viruses.',
+        "Patty brings plants, I bring bolts. We'll tell you if we find more.",
+        'Research costs seeds, but it works in every match you play.',
+        "There's something else under the cloth… We can't show you yet.",
       ],
       refugeSoon: [
         'The survivors Ada is sending will sleep here.',
@@ -808,7 +814,27 @@ export const en: Dictionary = {
     now: (level) => (level === 1 ? 'Starts at level 1, as always' : `Starts at level ${level}`),
     milestone: 'Bonus and a little garden!',
     maxed: 'Max',
+    maxedForNow: 'Max for now',
+    needsResearch: (level) => `To go past level ${level}, research it at Patty and Ada's table.`,
     upgraded: (level) => `Base level ${level}!`,
+  },
+
+  research: {
+    title: 'Research',
+    hint: 'What Patty and Ada discover here is yours forever and works in every match you play.',
+    action: 'Research',
+    done: 'Researched',
+    cheer: 'Researched!',
+    ready: 'Something to research',
+    level10: {
+      name: 'Shooters up to level 10',
+      about: 'With what they learned from Melissa, your shooters grow further: in every match they level up to 10, and so does their base level in the nursery.',
+      effect: (from, to) => `Level cap: from ${from} to ${to}`,
+    },
+    mystery: {
+      name: 'Something new',
+      text: "Patty and Ada are working on it. They'll tell you when it's ready.",
+    },
   },
 
   workshop: {

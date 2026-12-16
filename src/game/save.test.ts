@@ -161,7 +161,19 @@ describe('partida guardada: el nivel base (T-023)', () => {
   it('una guardada sin nivel base, o con uno que no existe, no se carga', () => {
     const { baseLevel: _, ...without } = createMatch();
     expect(decodeSave(JSON.stringify({ version: SAVE_VERSION, savedAt: 0, match: without, pendingUnlock: null }))).toBeNull();
-    const broken = { ...createMatch(), baseLevel: 6 };
+    const broken = { ...createMatch(), baseLevel: 11 };
+    expect(decodeSave(JSON.stringify({ version: SAVE_VERSION, savedAt: 0, match: broken, pendingUnlock: null }))).toBeNull();
+  });
+});
+
+describe('partida guardada: lo investigado (T-083)', () => {
+  it('se guarda y vuelve igual; sin ello o con algo que no existe, no se carga', () => {
+    const match = createMatch(undefined, 0, 'melissa', true, undefined, 8, [], undefined, undefined, ['level10']);
+    const ok = decodeSave(JSON.stringify({ version: SAVE_VERSION, savedAt: 0, match, pendingUnlock: null }));
+    expect(ok?.match.research).toEqual(['level10']);
+    const { research: _, ...without } = createMatch();
+    expect(decodeSave(JSON.stringify({ version: SAVE_VERSION, savedAt: 0, match: without, pendingUnlock: null }))).toBeNull();
+    const broken = { ...createMatch(), research: ['nada'] };
     expect(decodeSave(JSON.stringify({ version: SAVE_VERSION, savedAt: 0, match: broken, pendingUnlock: null }))).toBeNull();
   });
 });

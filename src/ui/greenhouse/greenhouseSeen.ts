@@ -12,8 +12,8 @@ import type { SaveStore } from '../../game/storage';
 
 export const GREENHOUSE_SLOT = 'invernadero';
 
-/** Los sitios que aparecen al vencer a Melissa (IV-02): llevan "¡Nuevo!" hasta que se entra. */
-export const NEW_SITES: readonly GreenhouseSite[] = ['workshop', 'refuge'];
+/** Los sitios que aparecen al vencer a Melissa (IV-02; la mesa de investigacion, T-083): llevan "¡Nuevo!" hasta que se entra. */
+export const NEW_SITES: readonly GreenhouseSite[] = ['workshop', 'refuge', 'research'];
 
 export interface GreenhouseSeen {
   /** Ya vio el aviso de que el Invernadero ha crecido. */

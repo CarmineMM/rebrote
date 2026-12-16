@@ -13,6 +13,7 @@ import { FIRST_OUTBREAK, roundCount, type OutbreakId } from '../core/outbreaks';
 import { createShooter } from '../core/plants';
 import { findStatue, landStatue, statueColumnAt, wakeStatue } from '../core/statue';
 import { NO_UPGRADES, type Upgrades } from '../core/workshop';
+import type { ResearchId } from '../core/research';
 import { replayBossFight, seeded, simulate, type BotStyle, type SimResult } from './bot';
 
 const RUNS = 10;
@@ -29,8 +30,8 @@ const LATE: BotStyle = { name: 'escudos solo al oir el poema', shields: 'poem', 
 const minutes = (ms: number) => Math.round((ms / 60_000) * 10) / 10;
 const percent = (part: number | null) => (part === null ? '-' : `${Math.round(part * 100)} %`);
 
-function play(outbreak: OutbreakId, style: BotStyle, baseLevel = 1, upgrades: Upgrades = NO_UPGRADES): SimResult[] {
-  return Array.from({ length: RUNS }, (_, i) => simulate(outbreak, style, 1000 + i, baseLevel, upgrades));
+function play(outbreak: OutbreakId, style: BotStyle, baseLevel = 1, upgrades: Upgrades = NO_UPGRADES, research: readonly ResearchId[] = []): SimResult[] {
+  return Array.from({ length: RUNS }, (_, i) => simulate(outbreak, style, 1000 + i, baseLevel, upgrades, research));
 }
 
 function report(outbreak: OutbreakId, style: BotStyle, results: readonly SimResult[], baseLevel = 1): void {
@@ -477,5 +478,18 @@ describe('brote 7: Chernobyl, sin jefe (T-079)', () => {
     });
     expect(seconds[2]).toBeLessThan(seconds[0]);
     expect(seconds[1]).toBeLessThan(seconds[0]);
+  });
+
+  it('con la investigacion `level10` (T-083): las disparadoras suben hasta el 10; nivel base 5 a 8 y 10 (se anota)', () => {
+    for (const crossbows of [false, true]) {
+      const style: BotStyle = crossbows ? { ...CHERNOBYL_BOT, name: `${CHERNOBYL_BOT.name}, con ballestas, tope 10`, crossbows: true } : { ...CHERNOBYL_BOT, name: `${CHERNOBYL_BOT.name}, tope 10` };
+      for (const baseLevel of [5, 6, 7, 8, 10]) {
+        const results = play('chernobyl', style, baseLevel, NO_UPGRADES, ['level10']);
+        report('chernobyl', style, results, baseLevel);
+        const longest = Math.max(...results.flatMap((r) => r.attackMs));
+        console.log(`chernobyl · ${style.name} · nivel base ${baseLevel}: la ronda mas larga, ${Math.round(longest / 1000)} s`);
+        expect(longest).toBeLessThanOrEqual(LONGEST_ROUND_MS);
+      }
+    }
   });
 });

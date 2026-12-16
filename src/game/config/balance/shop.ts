@@ -1,6 +1,6 @@
 /**
  * Numeros del Laboratorio de Patty (T-022, T-023, T-059, regla 2; en el codigo, tienda): lo que cuesta fabricar y mejorar
- * inventos y el nivel base de la disparadora.
+ * inventos, el nivel base de la disparadora y las investigaciones de la mesa de Patty y Ada (T-083).
  */
 
 /**
@@ -18,11 +18,29 @@ export const SHOP = {
 /**
  * Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026 con la recomendacion): una mejora permanente
  * del Invernadero con la que toda disparadora sembrada nace en ese nivel, sin cambiar el precio de sembrarla. Cada paso
- * da lo mismo que un nivel de partida (N-02: `LEVELING`, con el premio del nivel 5, N-05). `max` nunca pasa del tope de
- * nivel de ninguna ronda (un test lo comprueba). `prices[i]` es lo que cuesta subirlo al nivel `i + 2`: crecientes, y el
- * paso al 5, el articulo mas caro de la tienda (N-03: unas 10.000 semillas). 20.000 del 1 al 5. PROVISIONAL.
+ * da lo mismo que un nivel de partida (N-02: `LEVELING`, con el premio del nivel 5, N-05). Nunca pasa del tope de nivel
+ * de ninguna ronda (un test lo comprueba): hasta `open` sin mas, y del `open + 1` al `max` con la investigacion `level10`
+ * (T-083, Carmine, 16 dic 2026).
+ *
+ * Precios (T-083, Carmine, 16 dic 2026): el paso al 2 cuesta `first` y cada siguiente, `growthPercent` % mas, redondeado a
+ * `roundTo`. Antes iban 1500, 3000, 5500 y 10.000, cada paso un 88 % mas que el anterior de media; Carmine bajo esa tasa
+ * un 30 %, al 62 %, para que subir las plantas no cueste tanto y siga siendo algo dificil: 1500, 2400, 3900 y 6400 hasta
+ * el 5 (14.200, antes 20.000) y 10.300, 16.700, 27.100, 43.900 y 71.200 del 6 al 10. PROVISIONAL.
  */
 export const BASE_LEVEL = {
-  max: 5,
-  prices: [1500, 3000, 5500, 10_000],
+  max: 10,
+  open: 5,
+  first: 1500,
+  growthPercent: 62,
+  roundTo: 100,
+} as const;
+
+/**
+ * Investigaciones (T-083, Carmine, 16 dic 2026): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero,
+ * que se abre con el Taller al vencer a Melissa. Se pagan con semillas una sola vez y valen para todas las partidas.
+ * `level10`: el tope de nivel de las disparadoras sube a `levelCap` en todos los brotes, tambien al rejugar los de antes,
+ * y el vivero puede pasar del nivel base 5. Sustituye a B7-05 (el tope iba a subir al acabar el brote 8). PROVISIONAL.
+ */
+export const RESEARCH = {
+  level10: { price: 3000, after: 'melissa', levelCap: 10 },
 } as const;

@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { GREENHOUSE_SITES } from '../../game/view/greenhouseArt';
 import { LANGUAGES, text } from '../../i18n';
-import { HOST_OF, hostLine, hostLines } from './hosts';
+import { HOST_OF, PARTNER_OF, hostLine, hostLines, speakerOf } from './hosts';
 
 describe('quien lleva cada sitio del Invernadero (T-074, IV-03)', () => {
   it('Patty en el Laboratorio, Ada en el Taller y Boxer con los supervivientes', () => {
-    expect(HOST_OF).toEqual({ lab: 'patty', workshop: 'ada', refuge: 'boxer' });
+    expect(HOST_OF).toEqual({ lab: 'patty', workshop: 'ada', refuge: 'boxer', research: 'patty' });
+  });
+
+  it('en la mesa de investigacion hablan Patty y Ada por turno, empezando por Patty (T-083)', () => {
+    expect(PARTNER_OF).toEqual({ research: 'ada' });
+    expect([0, 1, 2, 3].map((i) => speakerOf('research', i))).toEqual(['patty', 'ada', 'patty', 'ada']);
+    expect([0, 1, 2].map((i) => speakerOf('workshop', i))).toEqual(['ada', 'ada', 'ada']);
+    // Un numero par de frases: al dar la vuelta, vuelve a empezar Patty.
+    for (const language of LANGUAGES) expect(hostLines(text(language), 'research').length % 2).toBe(0);
   });
 
   it.each(LANGUAGES)('%s: cada uno tiene varias frases cortas, y la que usa el nombre se lee bien sin el', (language) => {
@@ -37,6 +45,7 @@ describe('quien lleva cada sitio del Invernadero (T-074, IV-03)', () => {
     expect(hostLine(t, 'lab', 0, null)).toContain('inventos');
     expect(hostLine(t, 'workshop', 0, null)).toContain('ballesta');
     expect(hostLine(t, 'refuge', 0, null)).toContain('supervivientes');
+    expect(hostLine(t, 'research', 0, null)).toContain('investigamos');
   });
 
   it('con el Refugio abierto, Boxer explica el reparto (T-075, SV-02); antes, dice que vienen', () => {

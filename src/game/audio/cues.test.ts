@@ -322,6 +322,13 @@ describe('shopCue (T-022)', () => {
   it('subir el nivel base (T-023) suena a mejora, y llegar al 5, el premio de las plantas, a desbloqueo', () => {
     for (const level of [2, 3, 4]) expect(shopCue({ type: 'baseLevel', level })).toEqual({ id: 'powerUpgrade', pan: 0 });
     expect(shopCue({ type: 'baseLevel', level: 5 }).id).toBe('unlock');
+    // T-083: con la investigacion sube hasta el 10, que tambien es de premio.
+    for (const level of [6, 7, 8, 9]) expect(shopCue({ type: 'baseLevel', level }).id).toBe('powerUpgrade');
+    expect(shopCue({ type: 'baseLevel', level: 10 }).id).toBe('unlock');
+  });
+
+  it('investigar en la mesa (T-083) suena a desbloqueo', () => {
+    expect(shopCue({ type: 'research' })).toEqual({ id: 'unlock', pan: 0 });
   });
 });
 
