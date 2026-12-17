@@ -103,6 +103,11 @@ export const GameEvents = {
    * las suma al saldo (`claimRunnerGift`). Sin regalo esperando, no hace nada.
    */
   runnerGiftClaimed: 'runner-gift-claimed',
+  /**
+   * React -> Phaser. Sin payload: el bocadillo de Boxer contra Brain ya se vio y sus monedas llegaron al marcador; la escena
+   * las suma al saldo (`claimBoxerHelp`). Sin ayuda esperando, no hace nada.
+   */
+  boxerHelpClaimed: 'boxer-help-claimed',
   /** React -> Phaser. Sin payload: adelantar el ataque de la ronda en preparacion (boton "¡Que vengan!"). */
   attackRequested: 'attack-requested',
   /** React -> Phaser. Payload: si el juego queda en pausa (boolean). El menu de pausa lo controla. */
@@ -377,8 +382,10 @@ export interface RoundInfo {
   seeds: number;
   /** Poderes que lleva la partida (T-021), con o sin cargas: de ellos salen sus tours. */
   powers: PowerId[];
-  /** El regalo de los recaderos del Refugio que espera a salir (T-077), o null: lo pone `useRunnerGift`. */
+  /** El regalo de los recaderos del Refugio que espera a salir (T-077), o null: lo pone `useRunnerGift` (`useBoardGift.ts`). */
   runnerGift: RunnerGift | null;
+  /** La ayuda de Boxer contra Brain espera a salir (`core/boxerHelp.ts`): la pone `useBoxerHelp`, tambien en el ataque. */
+  boxerHelp: boolean;
 }
 
 /**

@@ -4,7 +4,7 @@
  *
  * Un comentario de la historia (T-043, HG-01) sale en la esquina de abajo a la derecha, por donde entran los enemigos (en la
  * preparacion no hay ninguno), con el bocadillo a su lado con su nombre y la frase. El regalo de los recaderos (T-077,
- * `RunnerBubble`) usa el mismo, a la izquierda y con lo que traen dentro del bocadillo. No para el juego ni tapa la bandeja,
+ * `GiftBubble`) usa el mismo, igual que la ayuda de Boxer contra Brain, a la izquierda y con lo que traen dentro del bocadillo. No para el juego ni tapa la bandeja,
  * los inventos o la barra de sobrecarga, y solo el bocadillo recoge toques: el resto del tablero se sigue usando. Espera un
  * poco a salir, se queda lo justo para leerlo (`REMARK`, HG-03) y se va solo; un toque lo cierra antes.
  */

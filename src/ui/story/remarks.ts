@@ -121,3 +121,12 @@ export function remarkFate(state: { readonly phase: RoundPhase | null; readonly 
   if (state.over || state.phase !== 'prep') return 'cut';
   return state.covered ? 'wait' : 'show';
 }
+
+/**
+ * Que hace la ayuda de Boxer contra Brain (`core/boxerHelp.ts`): sale en pleno ataque, asi que solo la corta que se acabe la
+ * partida. Como los comentarios, espera tapada mientras hay algo encima.
+ */
+export function boxerHelpFate(state: { readonly over: boolean; readonly covered: boolean }): RemarkFate {
+  if (state.over) return 'cut';
+  return state.covered ? 'wait' : 'show';
+}

@@ -961,6 +961,8 @@ export const es = {
     },
     /** Lo que traen, para los lectores de pantalla. */
     runnerCoins: (amount: string) => `${amount} monedas`,
+    /** Boxer asoma con monedas la primera vez que Brain se para a morder (`core/boxerHelp.ts`). */
+    boxerHelp: '¡Te ayudaré, amigo!',
   },
 
   defeat: {

@@ -732,6 +732,7 @@ export const en: Dictionary = {
       ],
     },
     runnerCoins: (amount) => `${amount} coins`,
+    boxerHelp: 'I’ll help you, friend!',
   },
 
   defeat: {

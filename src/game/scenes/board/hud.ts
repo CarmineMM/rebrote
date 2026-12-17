@@ -31,6 +31,7 @@ export function roundInfo(match: MatchState): RoundInfo {
     seeds: match.seeds.earned,
     powers: match.powers.map((slot) => slot.id),
     runnerGift: match.runners.pending,
+    boxerHelp: match.boxerHelp === 'pending',
   };
   return info;
 }

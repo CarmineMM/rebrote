@@ -87,6 +87,7 @@ import {
   type RoundEvent,
 } from '../core/rounds';
 import { claimRunnerGift, rollRunners } from '../core/runners';
+import { claimBoxerHelp, stepBoxerHelp } from '../core/boxerHelp';
 import {
   EventBus,
   GameEvents,
@@ -671,9 +672,7 @@ export class BoardScene extends Phaser.Scene {
     };
     const onPause = (paused: boolean) => this.applyPause(paused);
     const onTourHold = (hold: boolean) => this.setTourHold(hold);
-    const onSpeed = (speed: unknown) => {
-      this.speed = validSpeed(speed);
-    };
+    const onSpeed = (speed: unknown) => (this.speed = validSpeed(speed));
     // Partida nueva desde cero, del mismo brote: no continua la anterior (sin `resume`) y arranca sin pausa. Repite su reparto (T-075).
     const onRestart = () =>
       this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, jobs: this.match.jobs, research: this.match.research } satisfies BoardSceneData);
@@ -685,9 +684,9 @@ export class BoardScene extends Phaser.Scene {
       this.scene.start(SCENES.title, { quality: this.level, place } satisfies TitleSceneData);
     };
 
-    // T-077: el regalo de los recaderos ya se vio; sus monedas llegan al saldo y la partida se guarda con el cobrado.
-    const onRunnerGift = () => {
-      const claimed = claimRunnerGift(this.match);
+    // T-077: el regalo de los recaderos (o la ayuda de Boxer contra Brain) ya se vio; sus monedas llegan al saldo y se guarda.
+    const onGift = (claim: (match: MatchState) => MatchState) => () => {
+      const claimed = claim(this.match);
       if (claimed === this.match || this.defeated || this.won) return;
       this.match = claimed;
       this.emitBalance();
@@ -702,7 +701,8 @@ export class BoardScene extends Phaser.Scene {
       [GameEvents.levelUpRequested, onLevelUp],
       [GameEvents.uprootRequested, onUproot],
       [GameEvents.attackRequested, onAttack],
-      [GameEvents.runnerGiftClaimed, onRunnerGift],
+      [GameEvents.runnerGiftClaimed, onGift(claimRunnerGift)],
+      [GameEvents.boxerHelpClaimed, onGift(claimBoxerHelp)],
       [GameEvents.cardDragged, onDragged],
       [GameEvents.cardDropped, onDropped],
       [GameEvents.stateRequested, onStateRequested],
@@ -805,7 +805,7 @@ export class BoardScene extends Phaser.Scene {
 
     const livesBefore = this.match.lives;
     const before = this.match;
-    const { state, events } = stepCombat(this.match, delta);
+    const { state, events } = stepBoxerHelp(stepCombat(this.match, delta));
     this.match = state;
     events.forEach((event) => this.showEvent(event));
     // Lo que suena (T-014) lo deciden las reglas de `cues.ts`: un disparo por planta, sin repetir lo que ya suena.

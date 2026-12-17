@@ -1,27 +1,31 @@
 /**
- * El regalo de los recaderos del Refugio en pantalla (T-077, `RunnerBubble`): Patty o Ada asoman abajo a la izquierda con
- * su frase y las monedas que traen, y las monedas vuelan desde su retrato al marcador. Al llegar se cobran (la escena las
- * suma al saldo, que da su salto dorado); si el bocadillo se va antes, se cobran igual. Es el bocadillo de los comentarios
- * (`RemarkBubble`), con su ritmo: no para el juego y se va solo.
+ * Un regalo de monedas en pantalla (`GiftBubble`): el de los recaderos del Refugio (T-077), que traen Patty o Ada en la
+ * preparacion, y la ayuda de Boxer contra Brain (`core/boxerHelp.ts`), en pleno ataque. Quien lo trae asoma abajo a la
+ * izquierda con su frase y las monedas, y las monedas vuelan desde su retrato al marcador. Al llegar se cobran (la escena las
+ * suma al saldo con `claimEvent`, y da su salto dorado); si el bocadillo se va antes, se cobran igual. Es el bocadillo de los
+ * comentarios (`RemarkBubble`), con su ritmo: no para el juego y se va solo.
  */
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { runnersCue } from '../../game/audio/cues';
 import { sfx } from '../../game/audio/sfx';
-import type { RunnerGift } from '../../game/core/runners';
-import { EventBus, GameEvents } from '../../game/EventBus';
+import { EventBus } from '../../game/EventBus';
+import type { CharacterId } from '../../game/view/characters/design';
 import { formatAmount } from '../../i18n';
 import { useLanguage, useText } from '../useText';
 import { reducedMotion } from './Portrait';
 import { RemarkBubble } from './RemarkBubble';
-import { runnerLine } from './remarks';
 
 /** Las monedas que vuelan al marcador y lo que tarda en salir cada una tras la anterior. */
 const FLIGHT = { coins: 5, staggerMs: 90 } as const;
 
-interface RunnerBubbleProps {
-  gift: RunnerGift;
-  /** Nombre del jugador (T-033) o null. */
-  name: string | null;
+interface GiftBubbleProps {
+  speaker: CharacterId;
+  /** La frase, ya en el idioma del jugador. */
+  line: string;
+  /** Monedas que trae. */
+  amount: number;
+  /** El aviso a la escena para que las cobre (`GameEvents.runnerGiftClaimed` o `boxerHelpClaimed`). */
+  claimEvent: string;
   hidden: boolean;
   leaving: boolean;
   onShown: () => void;
@@ -29,7 +33,7 @@ interface RunnerBubbleProps {
   onGone: () => void;
 }
 
-export function RunnerBubble({ gift, name, hidden, leaving, onShown, onDismiss, onGone }: RunnerBubbleProps) {
+export function GiftBubble({ speaker, line, amount, claimEvent, hidden, leaving, onShown, onDismiss, onGone }: GiftBubbleProps) {
   const t = useText();
   const language = useLanguage();
   const [flying, setFlying] = useState(false);
@@ -37,8 +41,8 @@ export function RunnerBubble({ gift, name, hidden, leaving, onShown, onDismiss, 
   const claim = useCallback(() => {
     if (claimed.current) return;
     claimed.current = true;
-    EventBus.emit(GameEvents.runnerGiftClaimed);
-  }, []);
+    EventBus.emit(claimEvent);
+  }, [claimEvent]);
   // Si se va antes de que lleguen las monedas (el ataque lo corta), se cobran igual: el regalo ya se vio.
   useEffect(() => () => (flying ? claim() : undefined), [flying, claim]);
 
@@ -51,9 +55,9 @@ export function RunnerBubble({ gift, name, hidden, leaving, onShown, onDismiss, 
   return (
     <>
       <RemarkBubble
-        speaker={gift.speaker}
+        speaker={speaker}
         expression="happy"
-        line={runnerLine(t, gift, name)}
+        line={line}
         side="left"
         hidden={hidden}
         leaving={leaving}
@@ -61,9 +65,9 @@ export function RunnerBubble({ gift, name, hidden, leaving, onShown, onDismiss, 
         onDismiss={onDismiss}
         onGone={onGone}
       >
-        <span className="runner-gift" aria-label={t.story.runnerCoins(formatAmount(gift.amount, language))}>
+        <span className="runner-gift" aria-label={t.story.runnerCoins(formatAmount(amount, language))}>
           <span className="coin" aria-hidden="true" />
-          <span aria-hidden="true">+{formatAmount(gift.amount, language)}</span>
+          <span aria-hidden="true">+{formatAmount(amount, language)}</span>
         </span>
       </RemarkBubble>
       {flying && <CoinFlight onLanded={claim} />}

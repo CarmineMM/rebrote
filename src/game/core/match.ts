@@ -27,6 +27,7 @@ import { NO_BASE_LEVEL, isBaseLevel } from './baseLevel';
 import { NO_UPGRADES, isUpgrades, type Upgrades } from './workshop';
 import { NO_JOBS, isJobs, type Jobs } from './refuge';
 import { NO_RESEARCH, isResearchList, type ResearchId } from './research';
+import type { BoxerHelp } from './boxerHelp';
 import { NO_RUNNERS, type Runners } from './runners';
 import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
 import { createCrossbow, gadgetMaxHp, isGadgetKind, type Bolt, type Crossbow, type GadgetKind } from './gadgets';
@@ -161,6 +162,11 @@ export interface MatchState {
    */
   readonly runners: Runners;
   /**
+   * La ayuda de Boxer contra Brain (`boxerHelp.ts`): sin dar, esperando a que salga su bocadillo o ya cobrada. Una vez por
+   * partida.
+   */
+  readonly boxerHelp: BoxerHelp;
+  /**
    * Lo que la partida trae desbloqueado desde la ronda 1 por brotes posteriores ya vencidos (norma ES-03, T-037:
    * `carriedFeatures`). Se decide al empezarla y no cambia, aunque se venza otro brote con ella a medias.
    */
@@ -236,6 +242,7 @@ export function createMatch(
     jobs: { ...jobs },
     research: [...research],
     runners: NO_RUNNERS,
+    boxerHelp: 'none',
     carried: [...carried],
     round: createRound(outbreak, roundIndex),
     incomeMs: 0,

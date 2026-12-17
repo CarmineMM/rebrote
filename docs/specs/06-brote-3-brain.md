@@ -120,7 +120,8 @@ Decisiones BR-02 a BR-09 cerradas por Carmine con la recomendación, y una nueva
 - **En el aire no le dan las balas ni las minas (BR-08).**
 - **Escolta (BR-07):** un Lurker acorazado de nivel 10 por carril y dos Skipper de nivel 10, antes que él, con su grito; luego, refuerzos mientras vive.
 - **Grande y con la boca pegada al escudo:** su hocico queda por delante del de cualquier tropa que muerda el mismo escudo, así que descubierto se lleva él los disparos. Con el hocico del acorazado por delante, su escolta se comía las balas y descubierto apenas recibía 113 de daño por segundo.
-- **Vida 6750 de base (7425 con la fuerza de todos) y mordisco de 80 (88) cada 1,2 s.** T-039 la dejó en 4500 con la simulación (abajo); en 0.15.1 Carmine la subió un 50 % al probarlo. Con 8000 no se le ganaba ni con muros y 3 cañones (3 de 10); con 5000, 9 de 10, pero solo con minas hacía falta el nivel base 5.
+- **Vida 4725 de base (5197,5 con la fuerza de todos) y mordisco de 80 (88) cada 1,2 s.** T-039 la dejó en 4500 con la simulación (abajo); en 0.15.1 Carmine la subió un 50 % al probarlo (6750) y en 0.30.1 la bajó un 30 %, con la ayuda de Boxer. Con 8000 no se le ganaba ni con muros y 3 cañones (3 de 10); con 5000, 9 de 10, pero solo con minas hacía falta el nivel base 5.
+- **La ayuda de Boxer (0.30.1, Carmine, 17 dic 2026):** la primera vez en la partida que Brain llega a lo sembrado y se para a morder (un escudo lo para), Boxer asoma abajo a la izquierda con "¡Te ayudaré, amigo!" y regala 300 monedas (`BRAIN.boxerHelp`), en el bocadillo de los comentarios: no para el juego. Una vez por partida (`MatchState.boxerHelp`, `core/boxerHelp.ts`).
 - **Habla (BR-09)** en un bocadillo de contestador: "¿Me buscabas? Deja tu mensaje." al llegar; se burla al ocultarse, al morder el escudo y al descubrirlo una mina, y al escapar y al ganar. Las frases las escribió Claude con el teléfono y el disco limpio del Brain real; Carmine las revisa antes de cerrar la task.
 - **Se prepara** en las rondas 5 y 6 (y en la preparación de la 7; 6, 7 y 8 hasta T-086) a la derecha, marcando sectores como defectuosos en un mapa de sectores (se llena de rojos tachados) y ocultándose un instante cada poco. En la 5, Boxer cuenta qué fue el Brain real (`story.lore.brain`, de T-037).
 - **Se ve siempre:** oculto, la silueta morada que tiembla de los Lurker, con los ojos en verde; descubierto, sus colores, con un destello verde al descubrirse. Su barra dice "Oculto" o "¡Descubierto!" y marca dónde entra en la fase 2; en la fase 2 se enciende un halo rojo y pone cara de enfado.
@@ -198,6 +199,24 @@ Al probar el combate, Carmine subió la vida de Brain un 50 % (de 4500 a 6750 de
 - **Sin comprar nivel base, a Brain casi no se le gana:** el brote 3 pide pasar por el vivero (el nivel base 3 cuesta 4500 semillas). En el brote 2, sin mejoras, con escudos y 3 cañones se ganaba siempre.
 - **BR-05 sigue siendo posible, pero solo con el nivel base 5** (el vivero entero).
 - **La disparadora con escudo sigue sirviendo** con nivel base: gana algo menos que el muro, pero sin perder vidas.
+
+### Vida −30 % y la ayuda de Boxer (0.30.1, 17 dic 2026)
+
+Carmine bajó la vida de Brain un 30 % (de 6750 a 4725 de base) y pidió que Boxer regale 300 monedas la primera vez que Brain se para a morder. Los bots de la simulación cobran la ayuda en cuanto pasa. `npm run sim`, 10 partidas por bot:
+
+| Bot | Antes (6750, sin ayuda) | Ahora (4725, con ayuda) |
+|---|---|---|
+| Muros, 3 cañones, sin mejoras | 0 de 10 | 0 de 10 |
+| Muros, 3 cañones, nivel base 3 | 0 de 10 | 9 de 10 (jefe en 36 s) |
+| Disparadoras con escudo, 3 cañones, nivel base 3 | 0 de 10 | 9 de 10 (37 s) |
+| Muros, 2 cañones, nivel base 3 | 0 de 10 | 0 de 10 |
+| Muros, 2 cañones, nivel base 5 | 10 de 10 (56 s) | 10 de 10 (40 s) |
+| Solo minas contra Brain, 3 cañones, nivel base 5 (BR-05) | 0 de 10 | 10 de 10 (30 s) |
+| Muros, 3 cañones y ballestas, nivel base 3 | 0 de 10 | 3 de 10 |
+| Sin escudos ni minas | 0 de 10 | 0 de 10 |
+
+- **Vuelve a ganarse con nivel base 3**, como antes de T-086, y BR-05 vuelve a ser posible con el nivel base 5. Sin comprar nivel base sigue sin ganarse.
+- Los guardianes de la simulación del brote 3 vuelven a pasar; los de los brotes 2 y 4 que fallaban siguen igual.
 
 ### En 7 rondas (T-086, 16 dic 2026)
 

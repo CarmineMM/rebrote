@@ -74,6 +74,11 @@ export const BRAIN = {
   shieldRevealMs: 2000,
   /** BR-04: lo que lo descubre, como poco, una mina o la granada. La de hielo, lo que lo frena, si es mas. */
   revealMinMs: 3000,
+  /**
+   * La ayuda de Boxer (Carmine, 17 dic 2026, `core/boxerHelp.ts`): la primera vez que Brain se para a morder en una partida,
+   * Boxer asoma y regala estas monedas.
+   */
+  boxerHelp: { coins: 300 },
 } as const;
 
 /**

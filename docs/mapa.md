@@ -169,6 +169,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `acts.ts`: Actos de la historia (T-054, ES5-02; `04-historia.md`): tramos seguidos de brotes que comparten escenario y musica.
 - `baseLevel.ts`: Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026): una mejora permanente que se compra con semillas en el Invernadero, del 1 al `BASE_LEVEL.max`.
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
+- `boxerHelp.ts`: La ayuda de Boxer contra Brain (pedida por Carmine el 17 dic 2026): una vez por partida, Boxer regala monedas.
 - `combat.ts`: Combate como simulacion pura por pasos (ADR-0008).
 - `combatEvents.ts`: Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo anime y suene (`cues.ts`).
 - `cover.ts`: El escudo del Brick y la columna (T-079; BK-03 a BK-06 cerradas por Carmine el 16 dic 2026 con la recomendacion).
@@ -509,18 +510,18 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/ui/story/
 
-- `BoardRemarks.tsx`: Lo que se dice en el tablero sin parar el juego (`BoardRemarks`): los comentarios de la historia (T-043, `useRemark`) y el regalo de los recaderos del Refugio (T-077, `useRunnerGift`).
+- `BoardRemarks.tsx`: Lo que se dice en el tablero sin parar el juego (`BoardRemarks`): los comentarios de la historia (T-043, `useRemark`), el regalo de los recaderos del Refugio (T-077, `useRunnerGift`) y la ayuda de Boxer contra Brain (`useBoxerHelp`).
 - `CinematicOverlay.tsx`: La cinematica en pantalla (T-049, `CinematicOverlay`): el lienzo, el titulo de la escena y la franja con la narracion de Boxer, con el texto letra a letra (`captionParts`).
+- `GiftBubble.tsx`: Un regalo de monedas en pantalla (`GiftBubble`): el de los recaderos del Refugio (T-077), que traen Patty o Ada en la preparacion, y la ayuda de Boxer contra Brain (`core/boxerHelp.ts`), en pleno ataque.
 - `Portrait.tsx`: Los personajes en la interfaz (T-031, T-032): los fotogramas del retrato, la cara que habla y parpadea, y el retrato pequeno y redondo (`Cameo`) que sale en los tours, en los avisos de desbloqueo y en la ficha del jefe.
 - `RemarkBubble.tsx`: Comentario de la historia en pantalla (T-043, HG-01, `RemarkBubble`): el retrato redondo de quien habla en una esquina de abajo y un bocadillo pequeno con su frase, letra a letra y con su voz.
-- `RunnerBubble.tsx`: El regalo de los recaderos del Refugio en pantalla (T-077, `RunnerBubble`): Patty o Ada asoman abajo a la izquierda con su frase y las monedas que traen, y las monedas vuelan desde su retrato al marcador.
 - `StoryOverlay.tsx`: Una vineta de la historia (T-031, ADR-0019) sobre la escena oscurecida: el busto de quien habla, su nombre y el bocadillo.
 - `remarks.ts`: Los comentarios de la historia (T-043, ADR-0019): una frase de un personaje en la preparacion de una ronda, en un bocadillo pequeno en una esquina, que no para el juego y se va sola.
 - `speech.ts`: Lo que dicen Boxer y Patty fuera de las vinetas (T-032): quien presenta cada desbloqueo con que frase.
 - `stories.ts`: Las vinetas de la historia (T-031, ADR-0019): que secuencias hay, quien dice cada vineta y con que cara, y cuando sale cada secuencia.
 - `typewriter.ts`: Ritmo del texto de las viñetas (T-031, Y-07): sale letra a letra, con una pausa tras cada signo que corta la frase, y un toque lo completa de golpe.
+- `useBoardGift.ts`: Pone en el tablero los regalos de monedas que esperan en la partida (`useBoardGift`): el de los recaderos del Refugio en la preparacion (T-077, `useRunnerGift`) y la ayuda de Boxer contra Brain en pleno ataque (`useBoxerHelp`).
 - `useRemark.ts`: Pone los comentarios de la historia en la preparacion de las rondas (T-043, `useRemark`): elige el que toca con `remarkAt`, lo apunta como visto al verse y lo retira al cerrarlo, acabarlo o empezar el ataque.
-- `useRunnerGift.ts`: Pone el regalo de los recaderos del Refugio en la preparacion (T-077, `useRunnerGift`).
 - `useStory.ts`: Pone en marcha las vinetas de la historia (T-031, ADR-0019).
 
 ## src/ui/tour/

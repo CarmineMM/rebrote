@@ -40,6 +40,7 @@
  * las que va a fundir (las de su camino desde la que brilla hasta el), y con lo que tiene en la casilla que brilla decide a
  * ultima hora si lo arranca o deja que lo funda, segun le convenga (`glowUproot`).
  */
+import { claimBoxerHelp, stepBoxerHelp } from '../core/boxerHelp';
 import { BOARD, COSTS, LIMITS } from '../config/balance';
 import type { Cell } from '../core/board';
 import { enemyMaxHp, enemyReach, enemyReward, hops, isAirborne, isDefeated, isHidden, isOutOfReach, isShield, onLawn, poemWarning, stepCombat, type Enemy } from '../core/combat';
@@ -716,8 +717,9 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
     }
     state = stepIncome(state, STEP_MS).state;
     const fighting = state;
-    const combat = stepCombat(state, STEP_MS, combatRandom);
-    state = combat.state;
+    // La ayuda de Boxer contra Brain se cobra en cuanto Brain se para a morder: en el juego, lo que tarda su bocadillo.
+    const combat = stepBoxerHelp(stepCombat(state, STEP_MS, combatRandom));
+    state = claimBoxerHelp(combat.state);
     for (const event of combat.events) {
       if (event.type === 'enemyEscaped' && fighting.enemies.some((e) => e.id === event.enemyId && e.guard)) guardEscaped = true;
       if (event.type === 'enemyKilled') state = earn(state, enemyReward(event));

@@ -271,10 +271,11 @@ export const ENEMIES = {
   brain: {
     reward: 0,
     /**
-     * Solo se le dispara mientras esta descubierto. 0.15.1 (Carmine, 23 nov 2026): un 50 % mas que en T-039 (4500); 7425 con la
-     * fuerza de todos. PROVISIONAL (docs/specs/06-brote-3-brain.md).
+     * Solo se le dispara mientras esta descubierto. 0.15.1 (Carmine, 23 nov 2026): un 50 % mas que en T-039 (4500). 0.30.1
+     * (Carmine, 17 dic 2026): un 30 % menos (de 6750), con la ayuda de Boxer (`BRAIN.boxerHelp`). PROVISIONAL
+     * (docs/specs/06-brote-3-brain.md).
      */
-    hp: 6750,
+    hp: 4725,
     /** Casillas por segundo, de media en la fase 1: `BRAIN.hopLength` cada descanso y vuelo. */
     speed: BRAIN.hopLength / ((BRAIN.calm.restMs + BRAIN.airMs) / 1000),
     attack: 'bite',

@@ -16,6 +16,7 @@ import { isBaseLevel } from './core/baseLevel';
 import { isUpgrades } from './core/workshop';
 import { isResearchList } from './core/research';
 import { isJobs } from './core/refuge';
+import { isBoxerHelp } from './core/boxerHelp';
 import { isRunners } from './core/runners';
 import { boltCapacity } from './core/gadgets';
 import { chargesAt, isDeviceId, isPowerId, isPowerLevel } from './core/powers';
@@ -59,9 +60,9 @@ export const SAVE_KEY = 'partida';
  * mas duro: el metal que escupio, lo que le falta para escupir y si va al rojo vivo (`Smelter.spit`, `spitMs`, `rushing`). La 27
  * (T-086) no cambia la forma: los brotes 2 y 3 pasan de 8 rondas a 7, y una guardada de antes cargaria en otra ronda. La 28
  * (T-081), los ingenios de Ada: sus huecos en el panel (`PowerSlot`, siempre en el nivel 1), las ruedas dentadas que ruedan
- * (`MatchState.wheels`) y los abrojos del tablero (`MatchState.caltrops`).
+ * (`MatchState.wheels`) y los abrojos del tablero (`MatchState.caltrops`). La 29 (0.30.1), la ayuda de Boxer contra Brain (`MatchState.boxerHelp`).
  */
-export const SAVE_VERSION = 28;
+export const SAVE_VERSION = 29;
 
 export interface SavedGame {
   readonly version: number;
@@ -403,6 +404,7 @@ export function isMatchState(value: unknown): value is MatchState {
     isJobs(value.jobs) &&
     isResearchList(value.research) &&
     isRunners(value.runners, roundCount(value.outbreak)) &&
+    isBoxerHelp(value.boxerHelp) &&
     Array.isArray(value.carried) &&
     value.carried.every(isFeature) &&
     isRound(value.round, value.outbreak) &&

@@ -3,7 +3,7 @@ import { OUTBREAKS } from '../../game/config/balance';
 import { bossFirstSeenRound } from '../../game/core/rounds';
 import type { OutbreakId } from '../../game/core/outbreaks';
 import { LANGUAGES, text } from '../../i18n';
-import { REMARK, REMARKS, remarkAt, remarkFate, remarkHoldMs, remarkKey, remarkText, type Remark } from './remarks';
+import { REMARK, REMARKS, boxerHelpFate, remarkAt, remarkFate, remarkHoldMs, remarkKey, remarkText, type Remark } from './remarks';
 import { STORY_AT_ROUND, STORY_ORDER, replayableStories } from './stories';
 import { typingDuration } from './typewriter';
 
@@ -161,5 +161,13 @@ describe('que hace un comentario segun el momento (T-043)', () => {
     expect(remarkFate({ phase: 'attack', over: false, covered: true })).toBe('cut');
     expect(remarkFate({ phase: 'prep', over: true, covered: false })).toBe('cut');
     expect(remarkFate({ phase: null, over: false, covered: false })).toBe('cut');
+  });
+});
+
+describe('la ayuda de Boxer contra Brain en pantalla', () => {
+  it('sale en pleno ataque, espera tapada y solo la corta el final de la partida', () => {
+    expect(boxerHelpFate({ over: false, covered: false })).toBe('show');
+    expect(boxerHelpFate({ over: false, covered: true })).toBe('wait');
+    expect(boxerHelpFate({ over: true, covered: false })).toBe('cut');
   });
 });
