@@ -52,6 +52,20 @@ describe('progreso permanente: la ayuda de Patty y Boxer (0.30.3)', () => {
     expect(progress.gears).toBe(FRIENDS_HELP.gears);
   });
 
+  it('dadas 4 ayudas en brotes distintos, ya no ayudan en ninguno ni cuentan derrotas (0.30.4)', () => {
+    const helped = ['elkCloner', 'morris', 'michelangelo', 'melissa'];
+    expect(helped).toHaveLength(FRIENDS_HELP.maxTimes);
+    const store = memoryStore({ ...emptyProgress(), helped, losses: { [BRAIN]: FRIENDS_HELP.losses - 1 } });
+    const keeper = new ProgressKeeper(() => store);
+    const { match, progress } = keeper.settleMatch(lost(), LOW);
+    expect(match.seeds.payout).toMatchObject({ help: null, countsForHelp: false });
+    expect(progress.helped).toEqual(helped);
+    expect(lossStreak(progress, BRAIN)).toBe(FRIENDS_HELP.losses - 1);
+    // Con 3 dadas, la cuarta aun llega.
+    const three = memoryStore({ ...emptyProgress(), helped: helped.slice(1), losses: { [BRAIN]: FRIENDS_HELP.losses - 1 } });
+    expect(new ProgressKeeper(() => three).settleMatch(lost(), LOW).progress.helped).toEqual([...helped.slice(1), BRAIN]);
+  });
+
   it('perder antes de la mitad de las rondas no suma ni corta la racha', () => {
     const store = memoryStore({ ...emptyProgress(), losses: { [BRAIN]: 2 } });
     const keeper = new ProgressKeeper(() => store);

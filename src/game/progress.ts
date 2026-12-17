@@ -115,7 +115,10 @@ export interface Progress extends Wallet, WorkshopWallet, RefugeWallet, Research
    * Ganar el brote o recibir la ayuda las borra; un brote sin ninguna no sale.
    */
   readonly losses: Readonly<Record<string, number>>;
-  /** Brotes donde Patty y Boxer ya ayudaron (0.30.3), en orden: no vuelven a hacerlo. */
+  /**
+   * Brotes donde Patty y Boxer ya ayudaron (0.30.3), en orden: no vuelven a hacerlo, y con `FRIENDS_HELP.maxTimes` ya no
+   * ayudan en ninguno (0.30.4).
+   */
   readonly helped: readonly string[];
   /** Engranajes (T-073): lo cobrado al vencer brotes con el Taller abierto, menos lo gastado en el. Entero, de 0 a `GEARS.maxBalance`. */
   readonly gears: number;
@@ -398,6 +401,7 @@ export class ProgressKeeper {
       refuge: before.refuge,
       lossStreak: lossStreak(before, match.outbreak),
       helped: before.helped.includes(match.outbreak),
+      helpsGiven: before.helped.length,
     };
     const settled = settleSeeds(match, random, context);
     const payout: SeedPayout | null = settled.seeds.payout;

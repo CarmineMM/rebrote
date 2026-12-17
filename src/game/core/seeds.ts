@@ -61,7 +61,7 @@ export interface SeedPayout {
   readonly help: FriendsHelp | null;
   /**
    * Esta derrota cuenta para la ayuda (`countsForHelp`): llego a la mitad de las rondas de un brote sin vencer que aun no la
-   * dio. Si no da la ayuda, suma una a las seguidas. Falso al ganar.
+   * dio, con ayudas por dar. Si no da la ayuda, suma una a las seguidas. Falso al ganar.
    */
   readonly countsForHelp: boolean;
   /** Lo que se cobra: lo que pasa al progreso permanente. */
@@ -104,6 +104,8 @@ export interface SettleContext {
   readonly lossStreak?: number;
   /** Ya recibio la ayuda de Patty y Boxer en este brote. */
   readonly helped?: boolean;
+  /** Ayudas de Patty y Boxer que ya recibio en total (`FRIENDS_HELP.maxTimes` como mucho). */
+  readonly helpsGiven?: number;
   /**
    * El Refugio (T-075, T-076), o null si aun no se abrio: lo que cabe en el cesto y en la caja (T-077), la gente que cabe
    * y cuantos se encontraron ya en cada brote.
@@ -259,8 +261,8 @@ export function seedPayout(state: MatchState, random: () => number = Math.random
     const keptPercent = SEEDS.defeatPercent;
     const giftSeeds = inFinalFight(state) ? defeatGift(state.outbreak, context.giftsGiven ?? 0, replay) : 0;
     const workshopOpen = context.workshopOpen ?? false;
-    const helped = context.helped ?? false;
-    const help = friendsHelp(state.outbreak, state.round.index, replay, { streak: context.lossStreak ?? 0, helped, workshopOpen });
+    const past = { helped: context.helped ?? false, given: context.helpsGiven ?? 0 };
+    const help = friendsHelp(state.outbreak, state.round.index, replay, { ...past, streak: context.lossStreak ?? 0, workshopOpen });
     const total = Math.floor((earned * keptPercent) / 100) + giftSeeds + (help?.seeds ?? 0);
     return {
       won: false,
@@ -275,7 +277,7 @@ export function seedPayout(state: MatchState, random: () => number = Math.random
       keptPercent,
       giftSeeds,
       help,
-      countsForHelp: countsForHelp(state.outbreak, state.round.index, replay, helped),
+      countsForHelp: countsForHelp(state.outbreak, state.round.index, replay, past),
       total,
       gears: help?.gears ?? 0,
       ...seedbed,

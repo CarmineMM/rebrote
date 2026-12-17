@@ -118,12 +118,14 @@ export const SEEDS = {
  * sin haberlo vencido nunca, hace que Patty y Boxer, preocupados, regalen `seeds` semillas y, con el Taller de Ada abierto,
  * `gears` engranajes. Para que perder a proposito no sirva, solo cuenta la derrota que llega al menos a `minRoundsPercent`
  * de las rondas del brote (la ronda en que se pierde cuenta como jugada). Una vez por brote y nunca en el brote 1 (aun no
- * hay Invernadero ni se conoce a Patty). Los engranajes valen lo mismo que las semillas con la cuenta del regalo de
+ * hay Invernadero ni se conoce a Patty), y como mucho en `maxTimes` brotes distintos en todo el juego (18 dic 2026: que no se
+ * abuse de ella brote tras brote). Los engranajes valen lo mismo que las semillas con la cuenta del regalo de
  * despedida del Refugio (`REFUGE.farewell`: 150 semillas por 8 engranajes), que el test comprueba.
  */
 export const FRIENDS_HELP = {
   losses: 4,
   minRoundsPercent: 50,
+  maxTimes: 4,
   seeds: 1500,
   gears: 80,
 } as const;

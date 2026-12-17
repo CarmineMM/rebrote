@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { FRIENDS_HELP, REFUGE, SEEDS } from '../config/balance';
-import { countsForHelp, friendsHelp, helpRound, helpsIn } from './friendsHelp';
+import { countsForHelp, friendsHelp, helpRound, helpsIn, helpsLeft } from './friendsHelp';
 import { createMatch, type MatchState } from './match';
 import { FIRST_OUTBREAK, roundCount, type OutbreakId } from './outbreaks';
 import { settleSeeds } from './seeds';
 
 const BRAIN: OutbreakId = 'brain';
 const LOW = () => 0;
-const fresh = { streak: 0, helped: false, workshopOpen: false };
+const fresh = { streak: 0, helped: false, given: 0, workshopOpen: false };
+/** Sin ayudas recibidas. */
+const none = { helped: false, given: 0 };
 /** La ultima derrota que falta para la ayuda. */
 const almost = { ...fresh, streak: FRIENDS_HELP.losses - 1 };
 /** La primera ronda (desde 0) en la que perder cuenta. */
@@ -45,6 +47,21 @@ describe('la ayuda de Patty y Boxer (0.30.3): cuando llega', () => {
   });
 });
 
+describe('la ayuda de Patty y Boxer (0.30.4): como mucho en 4 brotes distintos', () => {
+  it('quedan ayudas mientras no se hayan dado 4', () => {
+    expect(FRIENDS_HELP.maxTimes).toBe(4);
+    expect(helpsLeft(FRIENDS_HELP.maxTimes - 1)).toBe(true);
+    expect(helpsLeft(FRIENDS_HELP.maxTimes)).toBe(false);
+  });
+
+  it('la cuarta ayuda aun llega; dadas las 4, ni llega otra ni cuenta la derrota', () => {
+    const last = { ...almost, given: FRIENDS_HELP.maxTimes - 1 };
+    expect(friendsHelp(BRAIN, counting(BRAIN), false, last)).not.toBeNull();
+    expect(friendsHelp(BRAIN, counting(BRAIN), false, { ...last, given: FRIENDS_HELP.maxTimes })).toBeNull();
+    expect(countsForHelp(BRAIN, counting(BRAIN), false, { ...none, given: FRIENDS_HELP.maxTimes })).toBe(false);
+  });
+});
+
 describe('la ayuda de Patty y Boxer (0.30.3): solo cuenta llegar a la mitad de las rondas', () => {
   it('la ronda que cuenta es la de la mitad, hacia arriba: en Brain, de 7 rondas, la 4', () => {
     expect(roundCount(BRAIN)).toBe(7);
@@ -53,15 +70,15 @@ describe('la ayuda de Patty y Boxer (0.30.3): solo cuenta llegar a la mitad de l
   });
 
   it('perder antes no cuenta ni da la ayuda', () => {
-    expect(countsForHelp(BRAIN, counting(BRAIN) - 1, false, false)).toBe(false);
-    expect(countsForHelp(BRAIN, counting(BRAIN), false, false)).toBe(true);
+    expect(countsForHelp(BRAIN, counting(BRAIN) - 1, false, none)).toBe(false);
+    expect(countsForHelp(BRAIN, counting(BRAIN), false, none)).toBe(true);
     expect(friendsHelp(BRAIN, counting(BRAIN) - 1, false, almost)).toBeNull();
   });
 
   it('tampoco cuenta en un brote vencido, ya ayudado o el primero', () => {
-    expect(countsForHelp(BRAIN, counting(BRAIN), true, false)).toBe(false);
-    expect(countsForHelp(BRAIN, counting(BRAIN), false, true)).toBe(false);
-    expect(countsForHelp(FIRST_OUTBREAK, roundCount(FIRST_OUTBREAK) - 1, false, false)).toBe(false);
+    expect(countsForHelp(BRAIN, counting(BRAIN), true, none)).toBe(false);
+    expect(countsForHelp(BRAIN, counting(BRAIN), false, { ...none, helped: true })).toBe(false);
+    expect(countsForHelp(FIRST_OUTBREAK, roundCount(FIRST_OUTBREAK) - 1, false, none)).toBe(false);
   });
 });
 
