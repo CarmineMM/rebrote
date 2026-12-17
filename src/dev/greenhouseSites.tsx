@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { baseLevelBlocker } from '../game/core/baseLevel';
-import { POWER_IDS } from '../game/core/powers';
+import { INVENTION_IDS } from '../game/core/powers';
 import { buyBlocker, ownedLevel, ownedPowers, upgradeBlocker as powerBlocker } from '../game/core/shop';
 import { upgradeBlocker, upgradeStep, upgradeSteps, upgradesOf } from '../game/core/workshop';
 import type { Progress } from '../game/progress';
@@ -35,7 +35,7 @@ export function useMockup(setup: MockSetup) {
     site === 'lab' ? (
       <PattyLab progress={progress} art={nursery} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} />
     ) : site === 'workshop' ? (
-      <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} />
+      <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} onBuild={lab.buildDevice} />
     ) : (
       <RefugePanel progress={progress} adjust={adjust} basket={basket} onCollect={() => setBasket(0)} />
     );
@@ -51,7 +51,7 @@ export function siteHasNews(site: Site, progress: Progress, basket: number): boo
 
 /** Lo que se puede hacer en el Laboratorio con las semillas de ahora: fabricar o mejorar algun invento o el vivero. */
 function labCanAct(progress: Progress): boolean {
-  const powers = POWER_IDS.some((id) => (ownedLevel(progress, id) === null ? buyBlocker(progress, id) : powerBlocker(progress, id)) === null);
+  const powers = INVENTION_IDS.some((id) => (ownedLevel(progress, id) === null ? buyBlocker(progress, id) : powerBlocker(progress, id)) === null);
   return powers || baseLevelBlocker(progress) === null;
 }
 
@@ -79,7 +79,7 @@ export function Bust({ who, className = '', style }: { who: 'patty' | 'ada'; cla
 export function siteSummary(site: Site, progress: Progress, basket: number): { line: string; todo: string | null } {
   if (site === 'lab') {
     return {
-      line: `${ownedPowers(progress).length} de ${POWER_IDS.length} inventos · nivel base ${progress.baseLevel}`,
+      line: `${ownedPowers(progress).length} de ${INVENTION_IDS.length} inventos · nivel base ${progress.baseLevel}`,
       todo: labCanAct(progress) ? 'Puedes fabricar o mejorar' : null,
     };
   }

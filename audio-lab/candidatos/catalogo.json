@@ -3558,6 +3558,162 @@
       ]
     },
     {
+      "id": "wheelRoll",
+      "about": "Ada echa a rodar la rueda dentada (T-081): crujido de madera y un traqueteo de dientes que se aleja",
+      "spec": {
+        "bus": "world",
+        "volume": 0.7,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/wheelRoll",
+          "source": "Kenney RPG Audio: `creak2.ogg` (-3 dB) + Kenney Impact Sounds: `impactWood_light_001.ogg` (-4 dB, +120 ms) + Kenney Impact Sounds: `impactWood_light_003.ogg` (-6 dB, +260 ms) + Kenney Impact Sounds: `impactWood_light_002.ogg` (-9 dB, +400 ms)",
+          "seconds": 0.737
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/wheelRoll/1",
+          "source": "Kenney RPG Audio: `creak1.ogg` + Kenney Impact Sounds: `footstep_wood_001.ogg` (+150 ms) + Kenney Impact Sounds: `footstep_wood_002.ogg` (-4 dB, +330 ms)",
+          "seconds": 0.578,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/wheelRoll/2",
+          "source": "Kenney Impact Sounds: `impactPlank_medium_001.ogg` + Kenney RPG Audio: `metalLatch.ogg` (-5 dB, +90 ms)",
+          "seconds": 0.475,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "wheelHit",
+      "about": "La rueda dentada pasa por encima de un enemigo (T-081): golpe seco de madera (tres variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.4,
+        "maxVoices": 3,
+        "minGapMs": 80,
+        "burst": 2,
+        "pitchJitter": 1,
+        "variants": 3
+      },
+      "pick": [
+        {
+          "url": "audio/wheelHit-1",
+          "source": "Kenney Impact Sounds: `impactPlank_medium_000.ogg`",
+          "seconds": 0.43
+        },
+        {
+          "url": "audio/wheelHit-2",
+          "source": "Kenney Impact Sounds: `impactPlank_medium_001.ogg`",
+          "seconds": 0.475
+        },
+        {
+          "url": "audio/wheelHit-3",
+          "source": "Kenney Impact Sounds: `impactPlank_medium_002.ogg`",
+          "seconds": 0.471
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/wheelHit/1",
+          "source": "Kenney Impact Sounds: `impactMetal_light_002.ogg`",
+          "seconds": 0.233,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/wheelHit/2",
+          "source": "Kenney Impact Sounds: `impactWood_heavy_001.ogg` (-3 dB) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (-8 dB)",
+          "seconds": 0.31,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "caltropsDrop",
+      "about": "Se tiran los abrojos (T-081): un puñado de chapa que cae y tintinea",
+      "spec": {
+        "bus": "world",
+        "volume": 0.65,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/caltropsDrop",
+          "source": "Kenney Impact Sounds: `impactTin_medium_001.ogg` + Kenney Impact Sounds: `impactTin_medium_003.ogg` (-3 dB, +70 ms) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (-6 dB, +150 ms)",
+          "seconds": 0.399
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/caltropsDrop/1",
+          "source": "Kenney RPG Audio: `handleCoins.ogg` (velocidad 0.8)",
+          "seconds": 0.944,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/caltropsDrop/2",
+          "source": "Kenney Impact Sounds: `impactPlate_light_002.ogg` + Kenney Impact Sounds: `impactPlate_light_004.ogg` (-4 dB, +90 ms)",
+          "seconds": 0.669,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "caltropsStep",
+      "about": "Un enemigo pisa los abrojos (T-081): crujido corto de chapa (tres variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.28,
+        "maxVoices": 2,
+        "minGapMs": 150,
+        "burst": 2,
+        "pitchJitter": 1.2,
+        "variants": 3
+      },
+      "pick": [
+        {
+          "url": "audio/caltropsStep-1",
+          "source": "Kenney Impact Sounds: `impactPlate_light_000.ogg`",
+          "seconds": 0.542
+        },
+        {
+          "url": "audio/caltropsStep-2",
+          "source": "Kenney Impact Sounds: `impactPlate_light_001.ogg`",
+          "seconds": 0.655
+        },
+        {
+          "url": "audio/caltropsStep-3",
+          "source": "Kenney Impact Sounds: `impactPlate_light_002.ogg`",
+          "seconds": 0.489
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/caltropsStep/1",
+          "source": "Kenney Impact Sounds: `impactTin_medium_004.ogg` (recortado 0-200 ms)",
+          "seconds": 0.177,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/caltropsStep/2",
+          "source": "Kenney RPG Audio: `metalClick.ogg`",
+          "seconds": 0.351,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "attackStarted",
       "about": "Empieza el ataque (\"¡Ahí vienen!\"): trino de 8 bits",
       "spec": {

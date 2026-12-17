@@ -10,6 +10,8 @@ import { compoundGrowth } from './levels';
 import { boltPierces, boltReach, createBolt, crossbowStats, gadgetMaxHp, movedBolt, type Bolt } from './gadgets';
 import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from './lanePath';
 import { seedDamage, takeCover } from './cover';
+import { rollWheels, wearCaltrops } from './devices';
+import { meltIce } from './powers';
 import { hasOverload, type OutbreakId } from './outbreaks';
 import { stepFlight } from './melissaFight';
 import { awakeStatue, isAsleep, isFlying, sleepsOnBoard, SLEEPERS, type SleeperKind, type Statue } from './sleepers';
@@ -802,6 +804,9 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   lives = Math.max(0, lives - marchGuard(enemies, events));
   // El Brick (T-079): quien lo alcanza en su carril se pone a cubierto detras, en fila, y no lo adelanta.
   takeCover(enemies, state.enemies);
+  // Los ingenios de Ada (T-081): la rueda dentada da a quien cruza y los abrojos, a quien los pisa.
+  const wheels = rollWheels(state.wheels, state.enemies, enemies, dtMs, events, fall);
+  const caltrops = wearCaltrops(state.caltrops, state.enemies, enemies, slag, dtMs, events, fall);
 
   // Escupitajos: dan a lo primero sembrado que encuentran en su carril (planta o mina) o desaparecen al salir
   // del tablero. Los que acaban de salir esperan al siguiente paso. Una mina destruida asi ya no explota.
@@ -986,7 +991,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   );
 
   const round = toppled ? cutRound(state) : state.round;
-  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, spits: [...spits, ...launched], verses: flying, grenades, overload, nextId, round };
+  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, spits: [...spits, ...launched], verses: flying, grenades, wheels, caltrops, overload, nextId, round };
 }
 
 /**
@@ -996,22 +1001,6 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
 export function chewPace(kind: EnemyKind): number | null {
   if (kind === 'morris') return MORRIS.chewPace;
   return kind === 'michelangelo' ? MICHELANGELO.chewPace : null;
-}
-
-/** Los bloques del muro de hielo (T-021) pierden `dtMs` de su tiempo; el que lo acaba se derrite y deja su casilla. */
-function meltIce(plants: Array<Array<Sown | null>>, dtMs: number, events: CombatEvent[]): void {
-  plants.forEach((lane, laneIndex) =>
-    lane.forEach((sown, col) => {
-      if (sown?.kind !== 'ice') return;
-      const ms = sown.ms - dtMs;
-      if (ms > 0) {
-        lane[col] = { ...sown, ms };
-        return;
-      }
-      lane[col] = null;
-      events.push({ type: 'iceMelted', cell: { lane: laneIndex, col } });
-    }),
-  );
 }
 
 /**

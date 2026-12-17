@@ -15,7 +15,7 @@
  * `Progress`, se sube `PROGRESS_VERSION` y lo guardado con otra version se descarta.
  */
 import { SEEDS } from './config/balance';
-import type { PowerId } from './core/powers';
+import type { DeviceId, InventionId, PowerId } from './core/powers';
 import { NO_BASE_LEVEL, baseLevelReach, buyBaseLevel, sanitizeBaseLevel } from './core/baseLevel';
 import { addGears, isWorkshopOpen, sanitizeGears } from './core/gears';
 import type { MatchState } from './core/match';
@@ -44,7 +44,7 @@ import {
 import { NO_RESEARCH, doResearch, sanitizeResearch, type ResearchId, type ResearchWallet } from './core/research';
 import { addSeeds, settleSeeds, type SeedPayout } from './core/seeds';
 import { buyPower, sanitizeCarried, sanitizeOwned, toggleCarried, upgradePower, type Wallet } from './core/shop';
-import { NO_UPGRADES, buyUpgrade, hasUpgrades, sanitizeUpgrades, type UpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
+import { NO_UPGRADES, buildDevice, buyUpgrade, hasUpgrades, sanitizeDevices, sanitizeUpgrades, type UpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
 import { profiles } from './profiles';
 import type { SaveStore } from './storage';
 
@@ -62,8 +62,9 @@ export const PROGRESS_KEY = 'progreso';
  * 9 (T-076): en el Refugio, los encontrados en cada brote (`found`) y quien es nuevo (`fresh` y `unseen`).
  * 10 (T-077): en el Refugio, la caja del banco del taller (`box`).
  * 11 (T-083): lo investigado en la mesa (`research`); el nivel base llega hasta el 10.
+ * 12 (T-081): los ingenios de Ada fabricados en su Taller (`devices`), que tambien se pueden llevar (`carried`).
  */
-export const PROGRESS_VERSION = 11;
+export const PROGRESS_VERSION = 12;
 
 /**
  * Las semillas, los poderes y los que se llevan son lo que la tienda mira y cambia (`Wallet`, `core/shop.ts`); los
@@ -83,9 +84,14 @@ export interface Progress extends Wallet, WorkshopWallet, RefugeWallet, Research
   readonly story: readonly string[];
   /** Semillas (T-020): lo cobrado al acabar cada partida, menos lo gastado en la tienda (T-022). Entero, de 0 a `SEEDS.maxBalance`. */
   readonly seeds: number;
-  /** Poderes comprados en la tienda (T-022) y su nivel, del 1 al maximo. */
-  readonly powers: Readonly<Partial<Record<PowerId, number>>>;
-  /** Los que se llevan al siguiente brote (T-022, T-04): comprados, en el orden del panel y como mucho dos (O-02). */
+  /** Inventos fabricados en el Laboratorio de Patty (T-022) y su nivel, del 1 al maximo. */
+  readonly powers: Readonly<Partial<Record<InventionId, number>>>;
+  /** Ingenios de Ada fabricados en su Taller con engranajes (T-081), sin nivel. */
+  readonly devices: readonly DeviceId[];
+  /**
+   * Los que se llevan al siguiente brote (T-022, T-04), inventos e ingenios (T-081, IG-04): de los que tiene, en el orden del
+   * panel y como mucho dos (O-02).
+   */
   readonly carried: readonly PowerId[];
   /**
    * Nivel base de la disparadora (T-023), del 1 al `BASE_LEVEL.max`: el nivel con el que nace toda disparadora sembrada en
@@ -118,6 +124,7 @@ export const emptyProgress = (): Progress => ({
   story: [],
   seeds: 0,
   powers: {},
+  devices: [],
   carried: [],
   baseLevel: NO_BASE_LEVEL,
   research: NO_RESEARCH,
@@ -198,6 +205,7 @@ export function hasProgress(progress: Progress): boolean {
     progress.story.length > 0 ||
     progress.seeds > 0 ||
     Object.keys(progress.powers).length > 0 ||
+    progress.devices.length > 0 ||
     progress.baseLevel > NO_BASE_LEVEL ||
     progress.research.length > 0 ||
     Object.keys(progress.gifts).length > 0 ||
@@ -234,13 +242,15 @@ function parse(raw: string | null): Record<string, unknown> | null {
 /** Se queda con lo que entiende de un progreso de esta version: lo que este roto se pierde, lo demas no. */
 function sanitize(data: Record<string, unknown>): Progress {
   const powers = sanitizeOwned(data.powers);
+  const devices = sanitizeDevices(data.devices);
   const research = sanitizeResearch(data.research);
   return {
     defeated: names(data.defeated),
     story: names(data.story),
     seeds: seedBalance(data.seeds),
     powers,
-    carried: sanitizeCarried(data.carried, powers),
+    devices,
+    carried: sanitizeCarried(data.carried, powers, devices),
     // Sin la investigacion no pasa del 5 (T-083): lo de mas se pierde.
     baseLevel: Math.min(sanitizeBaseLevel(data.baseLevel), baseLevelReach(research)),
     research,
@@ -346,11 +356,11 @@ export class ProgressKeeper {
    * progreso guardado justo antes, asi que dos clics seguidos ven el saldo ya descontado: lo que no se puede no escribe
    * nada y devuelve lo mismo.
    */
-  buyPower(id: PowerId): ShopResult {
+  buyPower(id: InventionId): ShopResult {
     return this.attempt((progress) => buyPower(progress, id));
   }
 
-  upgradePower(id: PowerId): ShopResult {
+  upgradePower(id: InventionId): ShopResult {
     return this.attempt((progress) => upgradePower(progress, id));
   }
 
@@ -371,6 +381,11 @@ export class ProgressKeeper {
   /** Taller de Ada (T-073): un paso mas de la mejora `id`, pagado con engranajes, con las mismas garantias que la tienda. */
   buyUpgrade(id: UpgradeId): ShopResult {
     return this.attempt((progress) => buyUpgrade(progress, id));
+  }
+
+  /** Taller de Ada (T-081): fabrica el ingenio `id` con engranajes, con las mismas garantias que la tienda. */
+  buildDevice(id: DeviceId): ShopResult {
+    return this.attempt((progress) => buildDevice(progress, id));
   }
 
   /** Refugio (T-075): amplia el sitio con semillas, con las mismas garantias que la tienda. */

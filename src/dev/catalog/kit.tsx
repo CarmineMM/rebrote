@@ -126,7 +126,7 @@ export function enemyCard(scene: Phaser.Scene | null, enemy: Enemy): EntityInfo 
 /** La ficha del juego tal cual (`InfoPanel`), pero quieta en la pagina: sin velo detras ni boton de cerrar. */
 export function EntityCard({ info }: { info: EntityInfo }) {
   const { level, hp } = info;
-  const life = hp.max > 0 ? hp.current / hp.max : 0;
+  const life = hp && hp.max > 0 ? hp.current / hp.max : 0;
   const t = text();
   return (
     <section className={`info-card tone-${info.tone} cat-card`}>
@@ -142,15 +142,17 @@ export function EntityCard({ info }: { info: EntityInfo }) {
             <span>{t.info.level(level.value)}</span>
           </p>
         )}
-        <div className="info-hp">
-          <span className="info-hp-heart" aria-hidden="true" />
-          <span className="info-hp-bar">
-            <span className={`info-hp-fill${life <= 0.3 ? ' is-low' : ''}`} style={{ '--life': life } as CSSProperties} />
-          </span>
-          <span className="info-hp-value">
-            {hp.current} / {hp.max}
-          </span>
-        </div>
+        {hp && (
+          <div className="info-hp">
+            <span className="info-hp-heart" aria-hidden="true" />
+            <span className="info-hp-bar">
+              <span className={`info-hp-fill${life <= 0.3 ? ' is-low' : ''}`} style={{ '--life': life } as CSSProperties} />
+            </span>
+            <span className="info-hp-value">
+              {hp.current} / {hp.max}
+            </span>
+          </div>
+        )}
         {info.tags.length > 0 && (
           <ul className="info-tags">
             {info.tags.map((tag) => (

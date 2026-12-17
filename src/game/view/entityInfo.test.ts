@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { BRAIN, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, MINE, SHIELD, SHOOTER } from '../config/balance';
+import { BRAIN, CALTROPS, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, MINE, SHIELD, SHOOTER } from '../config/balance';
 import { enemyMaxHp, spawnEnemy, type Enemy } from '../core/combat';
 import { createMatch, createMine, createPlant } from '../core/match';
 import { createShooter, type Shooter } from '../core/plants';
 import { setLanguage } from '../../i18n';
 import { createCrossbow } from '../core/gadgets';
-import { crossbowInfo, enemyInfo, formatNumber, mineInfo, shooterInfo, wallInfo } from './entityInfo';
+import { caltropsInfo, crossbowInfo, enemyInfo, formatNumber, mineInfo, shooterInfo, wallInfo } from './entityInfo';
 
 const cell = { lane: 2, col: 3 };
 const shooter = (over: Partial<Shooter> = {}): Shooter => ({ ...createShooter(), ...over });
@@ -136,7 +136,7 @@ describe('ficha de un enemigo', () => {
     const armored = { ...enemy('armored', 10, 1.25), burn: { dps: 8, ms: 1000 }, slow: { amount: 0.3, ms: 500 }, attackMs: 200 };
     const info = enemyInfo(armored);
     expect(info.level).toEqual({ value: 10, medalTier: 2, note: null });
-    expect(info.hp.max).toBe(Math.round(enemyMaxHp('armored', 10)));
+    expect(info.hp?.max).toBe(Math.round(enemyMaxHp('armored', 10)));
     expect(info.tags.map((t) => t.tone)).toEqual(['alert', 'fire', 'ice', 'haste']);
     expect(info.tags.map((t) => t.text)).toEqual(['Mordiendo', 'Quemado: −8 por segundo', 'Frenado un 30 %', 'Acelerado +25 %']);
   });
@@ -187,7 +187,7 @@ describe('ficha de las tropas del brote 2 (T-025)', () => {
     const clone: Enemy = { ...enemy('copycatArmored', 4), clone: true, hp: enemyMaxHp('copycatArmored', 4, true) };
     const info = enemyInfo(clone);
     expect(info).toMatchObject({ tone: 'copycatArmored', title: 'Copia acorazada', subtitle: 'Pequeña y débil' });
-    expect(info.hp.max).toBe(Math.round(enemyMaxHp('copycatArmored', 4) * CLONE.hp));
+    expect(info.hp?.max).toBe(Math.round(enemyMaxHp('copycatArmored', 4) * CLONE.hp));
     expect(stat(info, 'Al caer')).toBeUndefined();
     expect(stat(info, 'Recompensa')?.value).toBe(`${CLONE.reward} monedas`);
     expect(info.about).toBe('Salió de un Copycat al caer. Ataca como él, con el 30 % de su vida y el 50 % de su fuerza, y ya no deja otra copia.');
@@ -210,7 +210,7 @@ describe('ficha de Elk Cloner (T-026)', () => {
     const boss = enemy('elkCloner');
     const info = enemyInfo(boss);
     expect(info).toMatchObject({ tone: 'elkCloner', title: 'Elk Cloner', subtitle: 'El Poeta · jefe del brote 2', level: null });
-    expect(info.hp.max).toBe(Math.round(enemyMaxHp('elkCloner')));
+    expect(info.hp?.max).toBe(Math.round(enemyMaxHp('elkCloner')));
     expect(stat(info, 'Mordisco')?.value).toBe(formatNumber(ENEMIES.elkCloner.biteDamage * 1.1));
     expect(stat(info, 'Verso')).toEqual({ label: 'Verso', value: formatNumber(ENEMIES.elkCloner.verseDamage * 1.1), note: 'a cada cosa de su carril, cada 3,5 s' });
     expect(stat(info, 'Poema entero')?.note).toBe(`por los cinco carriles, cada ${ELK_CLONER.poemEvery} versos, tras 5 s de aviso`);
@@ -235,7 +235,7 @@ describe('ficha de Brain (T-039)', () => {
     const boss = enemy('brain');
     const info = enemyInfo(boss);
     expect(info).toMatchObject({ tone: 'brain', title: 'Brain', subtitle: 'El Cerebro · jefe del brote 3', level: null });
-    expect(info.hp.max).toBe(Math.round(enemyMaxHp('brain')));
+    expect(info.hp?.max).toBe(Math.round(enemyMaxHp('brain')));
     expect(stat(info, 'Salto')).toEqual({ label: 'Salto', value: `${BRAIN.hopLength} casillas`, note: 'y 3 s en tierra' });
     expect(stat(info, 'Lo descubren')?.value).toBe('Un escudo, una mina o la granada');
     expect(stat(info, 'Lo ven')).toBeUndefined();
@@ -355,5 +355,17 @@ describe('ficha del Brick (T-079)', () => {
     expect(info).toMatchObject({ title: 'Brick', subtitle: 'Behind its iron plate' });
     expect(stat(info, 'Shield')?.value).toBe('Seeds deal 50%');
     expect(enemyInfo(enemy('copycat'), false, true).tags).toContainEqual({ text: 'In cover behind a Brick', tone: 'calm' });
+  });
+});
+
+describe('ficha de los abrojos de Ada (T-081)', () => {
+  it('sin vida (nadie los muerde): cuanto pinchan, cuando se gastan y, al final, que se gastan', () => {
+    const cell = { lane: 2, col: 6 };
+    const fresh = caltropsInfo({ ...cell, ms: CALTROPS.durationMs }, cell);
+    expect(fresh.hp).toBeNull();
+    expect(fresh.tone).toBe('caltrops');
+    expect(fresh.stats.map((s) => s.value).join(' ')).toContain(String(CALTROPS.dps));
+    expect(fresh.tags).toEqual([]);
+    expect(caltropsInfo({ ...cell, ms: 2000 }, cell).tags).toHaveLength(1);
   });
 });

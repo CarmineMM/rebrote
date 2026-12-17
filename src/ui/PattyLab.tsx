@@ -10,7 +10,7 @@ import { BASE_LEVEL, POWER_LEVELS, POWERS } from '../game/config/balance';
 import { baseLevelBlocker, baseLevelReach, nextBaseStep } from '../game/core/baseLevel';
 import { isResearchTableOpen } from '../game/core/research';
 import { isMilestoneLevel, levelBonus, levelStepBonus } from '../game/core/plants';
-import { POWER_IDS, grenadeAt, iceWallAt, isPowerMilestone, relocateAt, type PowerId } from '../game/core/powers';
+import { INVENTION_IDS, grenadeAt, iceWallAt, isPowerMilestone, relocateAt, type InventionId, type PowerId } from '../game/core/powers';
 import { buyBlocker, nextPowerPrice, nextUpgrade, ownedLevel, upgradeBlocker } from '../game/core/shop';
 import type { NurseryArt } from '../game/EventBus';
 import type { Progress } from '../game/progress';
@@ -21,7 +21,7 @@ import { SeedIcon } from './SeedIcon';
 import { useLanguage, useText } from './useText';
 
 /** Lo que hace el invento `id` en el nivel `level`, en una linea, con los numeros de sus reglas (T-022). */
-export function powerStats(t: Dictionary, id: PowerId, level: number): string {
+export function powerStats(t: Dictionary, id: InventionId, level: number): string {
   if (id === 'grenade') {
     const { damage, radius } = grenadeAt(level);
     return t.shop.stats.grenade(damage, formatNumber(radius));
@@ -71,9 +71,9 @@ interface PattyLabProps {
   /** La disparadora de cada nivel base, recortada por la escena (React no la pinta). Null hasta que llega. */
   art: NurseryArt | null;
   /** Fabrica el invento; true si se pudo (con las semillas que hay y sin tenerlo). */
-  onBuy: (id: PowerId) => boolean;
+  onBuy: (id: InventionId) => boolean;
   /** Mejora el invento un nivel; true si se pudo. */
-  onUpgrade: (id: PowerId) => boolean;
+  onUpgrade: (id: InventionId) => boolean;
   /** Sube un paso el nivel base de la disparadora; true si se pudo. */
   onBuyBaseLevel: () => boolean;
 }
@@ -92,7 +92,7 @@ export function PattyLab({ progress, art, onBuy, onUpgrade, onBuyBaseLevel }: Pa
   const t = useText();
   const [cheer, setCheer] = useState<Cheer | null>(null);
 
-  const actPower = (id: PowerId) => {
+  const actPower = (id: InventionId) => {
     const level = ownedLevel(progress, id);
     if (level === null) {
       if (buyBlocker(progress, id) !== null || !onBuy(id)) return;
@@ -119,7 +119,7 @@ export function PattyLab({ progress, art, onBuy, onUpgrade, onBuyBaseLevel }: Pa
       <p className="plab-hint">{t.shop.hint(POWERS.maxCarried)}</p>
       <h3 className="plab-group">{t.hud.powers.label}</h3>
       <ul className="plab-shelf">
-        {POWER_IDS.map((id, i) => (
+        {INVENTION_IDS.map((id, i) => (
           <PowerOffer key={id} id={id} index={i} progress={progress} cheer={cheer?.id === id ? cheer : null} onAct={() => actPower(id)} />
         ))}
       </ul>
@@ -195,7 +195,7 @@ export function CheerText({ cheer }: { cheer: Cheer<string> | null }) {
 }
 
 interface PowerOfferProps {
-  id: PowerId;
+  id: InventionId;
   index: number;
   progress: Progress;
   cheer: Cheer | null;

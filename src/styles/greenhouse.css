@@ -305,6 +305,17 @@
   .shop-leaf { width: 7px; height: 10px; }
   .shop-leaf.is-bonus { width: 9px; height: 12px; }
   .loadout-hint { display: none; }
+  /*
+   * Con los ingenios de Ada (T-081) pueden ser cinco: en un movil en horizontal van en fichas pequeñas, tres por fila, con el
+   * dibujo, el nombre debajo y la marca en la esquina; el nivel no cabe (lo dice el Laboratorio).
+   */
+  .loadout-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .loadout-power { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1px; padding: 3px 3px 4px; font-size: 0.68rem; }
+  .loadout-power .power-icon { width: 26px; height: 26px; }
+  .loadout-name { max-width: 100%; text-align: center; }
+  .loadout-level { display: none; }
+  .loadout-check { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-width: 1.5px; }
+  .loadout-power.is-on .loadout-check::after { left: 3px; top: 0; width: 3px; height: 7px; border-width: 0 2px 2px 0; }
 }
 @media (max-height: 360px) {
   .victory-shop { padding: 3px 10px; }

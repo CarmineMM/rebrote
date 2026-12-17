@@ -3,10 +3,10 @@
  * los numeros de las reglas de core. Sin Phaser: la escena le anade la foto (`portrait.ts`) y la manda a React. Los
  * textos salen del idioma en curso (`src/i18n/`, T-011).
  *
- * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo` y `enemyInfo`; los numeros salen en el formato del idioma
+ * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo`, `caltropsInfo` (T-081) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, ICE_WALL, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
+import { BOARD, BRAIN, BRICK, CALTROPS, CHERNOBYL, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, ICE_WALL, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -36,6 +36,7 @@ import { boltDamage, crossbowStats, gadgetMaxHp, type Crossbow } from '../core/g
 import { NO_UPGRADES, hasUpgrades, upgradeStep, upgradeSteps, type Upgrades } from '../core/workshop';
 import { isFlying } from '../core/sleepers';
 import type { IceBlock, Mine, Plant, Wall } from '../core/match';
+import type { Caltrops } from '../core/devices';
 import { FIRST_OUTBREAK, outbreakNumber, outbreakOfBoss, outbreakScript, type OutbreakId } from '../core/outbreaks';
 import { plantMaxHp } from '../core/plants';
 import type { EntityInfo, InfoStat, InfoTag } from '../EventBus';
@@ -213,6 +214,31 @@ export function iceInfo(block: IceBlock, cell: Cell): EntityInfoData {
     stats,
     tags,
     about: t.iceWall.about(formatSeconds(ICE_WALL.durationMs)),
+    lore: null,
+  };
+}
+
+/**
+ * Ficha de los abrojos de Ada (T-081): no tienen vida (nadie los muerde), cuanto pinchan a quien los pisa y cuando se
+ * gastan. En sus ultimos segundos, gastandose.
+ */
+export function caltropsInfo(patch: Caltrops, cell: Cell): EntityInfoData {
+  const t = text().info;
+  const stats: InfoStat[] = [
+    { label: t.stats.pricks, value: t.stats.pricksValue(CALTROPS.dps) },
+    { label: t.stats.blocks, value: t.stats.noAttack },
+    { label: t.stats.wearsOut, value: t.stats.meltsIn(formatSeconds(Math.ceil(patch.ms / 1000) * 1000)) },
+  ];
+  return {
+    id: `abrojos:${cell.lane}:${cell.col}`,
+    tone: 'caltrops',
+    title: t.caltrops.title,
+    subtitle: t.caltrops.subtitle,
+    level: null,
+    hp: null,
+    stats,
+    tags: patch.ms <= CALTROPS.durationMs * 0.3 ? [{ text: t.tags.wearing, tone: 'calm' }] : [],
+    about: t.caltrops.about,
     lore: null,
   };
 }

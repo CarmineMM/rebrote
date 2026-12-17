@@ -11,6 +11,7 @@ import { cellCenter, type Cell } from '../../core/board';
 import type { MatchState } from '../../core/match';
 import type { ElementType } from '../../core/plants';
 import { grenadeAt, iceWallCellsIn, powerLevel } from '../../core/powers';
+import { caltropsCells } from '../../core/devices';
 import type { PagePoint, TourArt, TourBoard, TourSpot } from '../../EventBus';
 import { perspective } from '../../view/layout';
 import { plantPlacement } from '../../view/plantView';
@@ -45,6 +46,8 @@ export function tourArtOf(scene: Phaser.Scene, match: MatchState): TourArt {
     grenade: cutout({ kind: 'grenade' }),
     iceBlock: cutout({ kind: 'ice', wear: 0 }),
     crossbow: cutout({ kind: 'crossbow' }),
+    gearWheel: cutout({ kind: 'gearWheel' }),
+    caltrops: cutout({ kind: 'caltrops' }),
     spitter: cutout({ kind: 'enemy', enemy: 'spitter', level: 1, enraged: false, hasted: false }),
     worm: cutout({ kind: 'enemy', enemy: 'worm', level: 1, enraged: false, hasted: false }),
   };
@@ -96,7 +99,11 @@ export function tourBoardOf(match: MatchState, page: TourPage): TourBoard {
   if (cells.relocateTo) spots.relocateTo = cellSpot(page, cells.relocateTo);
   spots.grenadeCell = cellSpot(page, cells.grenadeCell);
   spots.grenadeBlast = blastSpot(page, cells.grenadeCell, grenadeAt(powerLevel(match, 'grenade')).radius);
-  if (cells.iceWallCell) spots.iceWallCells = iceWallSpot(page, match, cells.iceWallCell);
+  if (cells.iceWallCell) spots.iceWallCells = columnSpot(page, iceWallCellsIn(match, cells.iceWallCell));
+  // T-081: los ingenios de Ada. La rueda, su carril entero; los abrojos, sus tres casillas.
+  spots.wheelCell = cellSpot(page, cells.wheelCell);
+  areas.wheelLane = boardArea(page, 0, BOARD.columns, cells.wheelCell.lane, cells.wheelCell.lane + 1);
+  if (cells.caltropsCell) spots.caltropsCells = columnSpot(page, caltropsCells(cells.caltropsCell));
   // T-064: la ballesta montada y su carril, por donde vuela el virote.
   if (cells.crossbow) {
     spots.crossbow = plantSpot(page, cells.crossbow);
@@ -147,14 +154,13 @@ function wallSpot(page: TourPage, cell: Cell): TourSpot {
 }
 
 /**
- * Las casillas del muro de hielo (T-021; tres, o mas con su nivel, T-022) que se pone apuntando a `cell`: una elipse alta
- * sobre su columna, del primer carril al ultimo.
+ * Unas casillas de una columna: las del muro de hielo (T-021; tres, o mas con su nivel, T-022) o las de los abrojos (T-081).
+ * Una elipse alta sobre su columna, del primer carril al ultimo.
  */
-function iceWallSpot(page: TourPage, match: MatchState, cell: Cell): TourSpot {
-  const cells = iceWallCellsIn(match, cell);
+function columnSpot(page: TourPage, cells: readonly Cell[]): TourSpot {
   const first = cells[0].lane;
   const last = cells[cells.length - 1].lane;
-  const center = { x: cell.col + 0.5, y: (first + last + 1) / 2 };
+  const center = { x: cells[0].col + 0.5, y: (first + last + 1) / 2 };
   const at = perspective.toScreen(center);
   // La elipse de siempre cubre tres carriles; con mas, crece en proporcion.
   const lane = (perspective.toScreen({ x: center.x, y: center.y + 0.5 }).y - perspective.toScreen({ x: center.x, y: center.y - 0.5 }).y) * (cells.length / ICE_WALL.span);

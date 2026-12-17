@@ -1,18 +1,33 @@
 /**
  * Taller de Ada (T-073, `AdaWorkshop`): las mejoras de los artilugios, pagadas con engranajes, en el Invernadero junto al
  * Laboratorio de Patty. Hoy, la ballesta con su cuerda y su virote. `upgradeStats` y `upgradeChange` dicen en una linea lo
- * que da una mejora en un paso y lo que cambia el siguiente.
+ * que da una mejora en un paso y lo que cambia el siguiente. Desde T-081, debajo, los ingenios de Ada (la rueda dentada y los
+ * abrojos), que se fabrican aqui una vez y se llevan al brote como los inventos.
  */
 import { useEffect, useState, type CSSProperties } from 'react';
-import { workshopCue } from '../game/audio/cues';
+import { buildCue, workshopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
 import { boltDamage } from '../game/core/gadgets';
-import { nextUpgradeStep, upgradeBlocker, upgradeStep, upgradeSteps, upgradeValue, upgradesOf, type UpgradeId, type Upgrades } from '../game/core/workshop';
+import { CALTROPS, GEAR_WHEEL, POWERS } from '../game/config/balance';
+import { DEVICE_IDS, type DeviceId } from '../game/core/powers';
+import {
+  buildBlocker,
+  devicePrice,
+  nextUpgradeStep,
+  upgradeBlocker,
+  upgradeStep,
+  upgradeSteps,
+  upgradeValue,
+  upgradesOf,
+  type UpgradeId,
+  type Upgrades,
+} from '../game/core/workshop';
 import { EventBus, GameEvents } from '../game/EventBus';
 import type { Progress } from '../game/progress';
 import { formatNumber, formatSeconds, type Dictionary } from '../i18n';
 import { GearIcon } from './GearIcon';
 import { BuyButton, CheerText, type Cheer } from './PattyLab';
+import { PowerIcon } from './PowerPanel';
 import { useText } from './useText';
 
 /** Lo que da la mejora `id` en el paso `step`, en una linea, con los numeros de sus reglas: la recarga o el dano. */
@@ -52,6 +67,14 @@ interface AdaWorkshopProps {
   progress: Progress;
   /** Un paso mas de la mejora `id`; true si se pudo (con los engranajes que hay y sin estar al maximo). */
   onUpgrade: (id: UpgradeId) => boolean;
+  /** Fabrica el ingenio `id` (T-081); true si se pudo (con los engranajes que hay y sin tenerlo). */
+  onBuild: (id: DeviceId) => boolean;
+}
+
+/** Lo que hace el ingenio `id`, en una linea, con los numeros de sus reglas (T-081). */
+export function deviceStats(t: Dictionary, id: DeviceId): string {
+  const stats = t.workshop.devices.stats;
+  return id === 'gearWheel' ? stats.gearWheel(GEAR_WHEEL.damage) : stats.caltrops(CALTROPS.dps, formatSeconds(CALTROPS.durationMs));
 }
 
 /**
@@ -59,11 +82,12 @@ interface AdaWorkshopProps {
  * izquierda, la ballesta sobre el banco, bajo su lampara, como queda con lo mejorado; a la derecha, sus dos mejoras, cada
  * una en su chapa: su nombre, sus pasos en ruedecitas, que hace, lo que da ahora y lo que dara el siguiente, y "Mejorar"
  * con su precio en engranajes. Al mejorar suena lo suyo (`workshopCue`) y salta "¡Paso 3!" sobre la chapa. Nunca dice
- * "nivel" (EN-08): son pasos. Las reglas son de `core/workshop.ts`; lo guarda el progreso.
+ * "nivel" (EN-08): son pasos. Debajo, los ingenios (T-081): cada uno con su dibujo, su chapa y "Fabricar" con su precio en
+ * engranajes; fabricado, dice que es tuyo. Las reglas son de `core/workshop.ts`; lo guarda el progreso.
  */
-export function AdaWorkshop({ progress, onUpgrade }: AdaWorkshopProps) {
+export function AdaWorkshop({ progress, onUpgrade, onBuild }: AdaWorkshopProps) {
   const t = useText();
-  const [cheer, setCheer] = useState<Cheer<UpgradeId> | null>(null);
+  const [cheer, setCheer] = useState<Cheer<UpgradeId | DeviceId> | null>(null);
   const art = useWorkshopArt(progress.upgrades);
 
   const act = (id: UpgradeId) => {
@@ -71,6 +95,12 @@ export function AdaWorkshop({ progress, onUpgrade }: AdaWorkshopProps) {
     if (!next || upgradeBlocker(progress, id) !== null || !onUpgrade(id)) return;
     sfx.play(workshopCue(next.step, upgradeSteps(id)).id);
     setCheer({ id, text: t.workshop.upgraded(next.step), key: Date.now() });
+  };
+
+  const build = (id: DeviceId) => {
+    if (buildBlocker(progress, id) !== null || !onBuild(id)) return;
+    sfx.play(buildCue().id);
+    setCheer({ id, text: t.workshop.devices.built, key: Date.now() });
   };
 
   return (
@@ -87,10 +117,17 @@ export function AdaWorkshop({ progress, onUpgrade }: AdaWorkshopProps) {
         </div>
         <ul className="wshop-upgrades">
           {upgradesOf('crossbow').map((id, i) => (
-            <UpgradeOffer key={id} id={id} index={i} progress={progress} cheer={cheer?.id === id ? cheer : null} onAct={() => act(id)} />
+            <UpgradeOffer key={id} id={id} index={i} progress={progress} cheer={cheer?.id === id ? (cheer as Cheer<UpgradeId>) : null} onAct={() => act(id)} />
           ))}
         </ul>
       </div>
+      <h3 className="plab-group wshop-group">{t.workshop.devices.title}</h3>
+      <p className="plab-hint wshop-devices-hint">{t.workshop.devices.hint(POWERS.maxCarried)}</p>
+      <ul className="wshop-devices">
+        {DEVICE_IDS.map((id, i) => (
+          <DeviceOffer key={id} id={id} index={i + 2} progress={progress} cheer={cheer?.id === id ? cheer : null} onAct={() => build(id)} />
+        ))}
+      </ul>
     </section>
   );
 }
@@ -159,6 +196,39 @@ function UpgradeOffer({ id, index, progress, cheer, onAct }: UpgradeOfferProps) 
           </p>
         )}
         <BuyButton name={name} action={t.workshop.upgrade} price={next?.cost ?? null} blocker={upgradeBlocker(progress, id)} maxedText={t.workshop.maxed} onClick={onAct} currency="gears" />
+      </div>
+      <CheerText cheer={cheer} />
+    </li>
+  );
+}
+
+interface DeviceOfferProps {
+  id: DeviceId;
+  index: number;
+  progress: Progress;
+  cheer: Cheer<UpgradeId | DeviceId> | null;
+  onAct: () => void;
+}
+
+/** Un ingenio (T-081): su dibujo, el del panel de la partida, y su chapa de laton con "Fabricar" o que ya es tuyo. */
+function DeviceOffer({ id, index, progress, cheer, onAct }: DeviceOfferProps) {
+  const t = useText();
+  const blocker = buildBlocker(progress, id);
+  const owned = blocker === 'owned';
+  const name = t.hud.powers.names[id];
+  return (
+    <li className={`wshop-offer wshop-device power-${id}${owned ? ' is-owned' : ''}`} style={{ '--i': index } as CSSProperties}>
+      <span className="wshop-device-art" aria-hidden="true">
+        <PowerIcon power={id} />
+      </span>
+      <div className="wshop-plate">
+        <div className="wshop-head">
+          <h4 className="plab-name">{name}</h4>
+          {owned && <span className="wshop-owned">{t.workshop.devices.owned[id]}</span>}
+        </div>
+        <p className="plab-about">{t.workshop.devices.about[id]}</p>
+        <p className="plab-stats">{deviceStats(t, id)}</p>
+        {!owned && <BuyButton name={name} action={t.workshop.devices.build} price={devicePrice(id)} blocker={blocker} maxedText="" onClick={onAct} currency="gears" />}
       </div>
       <CheerText cheer={cheer} />
     </li>

@@ -10,6 +10,7 @@ import type { Cell } from '../core/board';
 import { cardPlay, crossbowAt, elementDragBlocker, elementInfusionTargets, fusionTargets, mineAt, plantAt, sownAt, wallAt, type MatchState } from '../core/match';
 import type { ElementType, MineElement } from '../core/plants';
 import { iceWallCellsIn, relocateTargets } from '../core/powers';
+import { caltropsCells, caltropsTaken } from '../core/devices';
 
 export interface TourCells {
   /** Casilla libre para sembrar una disparadora: la mas a la izquierda del carril del centro (o del mas cercano). */
@@ -45,6 +46,10 @@ export interface TourCells {
   iceWallCell: Cell | null;
   /** Una ballesta montada (T-064): la primera de izquierda a derecha, para senalarla con su carril. */
   crossbow: Cell | null;
+  /** Donde echar a rodar la rueda dentada (T-081): la primera casilla del carril del centro; la rueda recorre el carril entero. */
+  wheelCell: Cell;
+  /** Donde tirar los abrojos (T-081): como el muro de hielo, una casilla con sus tres casillas libres, algo adelantada. */
+  caltropsCell: Cell | null;
 }
 
 /** Columnas preferidas para lanzar la granada o poner el muro de hielo: por delante de las plantas. */
@@ -135,6 +140,8 @@ export function tourCells(state: MatchState): TourCells {
     grenadeCell: firstCell(POWER_COLUMNS, () => true) as Cell,
     iceWallCell: firstCell(POWER_COLUMNS, (cell) => iceWallCellsIn(state, cell).every(free)),
     crossbow: firstCell(LEFT_TO_RIGHT, (cell) => crossbowAt(state, cell) !== null),
+    wheelCell: { lane: lanesFromCenter()[0], col: 0 },
+    caltropsCell: firstCell(POWER_COLUMNS, (cell) => caltropsCells(cell).every((c) => !caltropsTaken(state, c))),
   };
 }
 

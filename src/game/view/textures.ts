@@ -49,6 +49,7 @@ import {
   type CrossbowDesign,
   type CrossbowLook,
 } from './crossbowArt';
+import { registerDeviceTextures } from './deviceArt';
 import { ARIL_SIZE, GRENADE_SIZE, ICE_BLOCK_SIZE, ICE_WEARS, paintAril, paintGrenade, paintIceBlock, type IceWear } from './powerArt';
 import { FLOPPY_SIZE, HAT_SIZE, NOTE_SIZE, VERSE_SIZE, paintFloppy, paintMinstrelHat, paintNote, paintVerse } from './troopArt';
 import { tintPixels, variantKey, variantTint, type TroopTint } from './troopTint';
@@ -701,14 +702,13 @@ export function registerTextures(scene: Phaser.Scene, scale = 1, look: CrossbowL
   for (const wear of WALL_WEARS) paint(wallTexture(wear), WALL_SIZE.width, WALL_SIZE.height, (ctx) => paintWall(ctx, wear));
   paint(TEX.barkChip, 20, 16, paintBarkChip);
   registerCrossbowTextures(scene, [CROSSBOW_DESIGN], look);
-  // Poderes (T-021): la granada y los bloques del muro de hielo.
-  paint(TEX.grenade.idle, GRENADE_SIZE.width, GRENADE_SIZE.height, (ctx) => paintGrenade(ctx, false));
-  paint(TEX.grenade.lit, GRENADE_SIZE.width, GRENADE_SIZE.height, (ctx) => paintGrenade(ctx, true));
+  // Poderes (T-021): la granada y los bloques del muro de hielo; los ingenios de Ada (T-081), en `deviceArt.ts`.
+  for (const lit of [false, true]) paint(lit ? TEX.grenade.lit : TEX.grenade.idle, GRENADE_SIZE.width, GRENADE_SIZE.height, (ctx) => paintGrenade(ctx, lit));
+  registerDeviceTextures(paint);
   paint(TEX.aril, ARIL_SIZE.width, ARIL_SIZE.height, paintAril);
   for (const wear of ICE_WEARS) paint(iceBlockTexture(wear), ICE_BLOCK_SIZE.width, ICE_BLOCK_SIZE.height, (ctx) => paintIceBlock(ctx, wear));
   for (const element of Object.keys(TEX.mine) as MineElement[]) {
-    paint(TEX.mine[element].idle, MINE_SIZE.width, MINE_SIZE.height, (ctx) => paintMine(ctx, false, MINE_PALETTES[element]));
-    paint(TEX.mine[element].armed, MINE_SIZE.width, MINE_SIZE.height, (ctx) => paintMine(ctx, true, MINE_PALETTES[element]));
+    for (const armed of [false, true]) paint(TEX.mine[element][armed ? 'armed' : 'idle'], MINE_SIZE.width, MINE_SIZE.height, (ctx) => paintMine(ctx, armed, MINE_PALETTES[element]));
   }
   paint(TEX.coin, 72, 72, paintCoin);
   for (let level = 2; level <= LIMITS.maxLevel; level++) {

@@ -5,7 +5,6 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
-| T-081 | [Taller] Los ingenios de Ada: la rueda dentada y los abrojos | Pendiente | L | T-073, T-074 | IG-02 a IG-09 (con recomendación); IG-01 cerrada |
 
 ## Estados
 
@@ -30,7 +29,7 @@ Hecho (14 dic 2026): el brote 6, Melissa, con Ada y la ballesta, ya se juega ent
 
 Hecho (14 dic 2026): T-071, los injertos (0.21.6). Galería de desarrollo en `/proposals/injertos.html`: chatarra sin chips con una planta dentro (regadera, tubería y carcasa), para ver si las piezas de Patty dejan de ser plantas con cara sin pasar a ser artilugios, que son de Ada. No cambia nada del juego. Queda en manos de Carmine IJ-06 (si se sigue adelante); si dice que sí, la sustitución será otra task.
 
-Pendiente (15 dic 2026): el segundo enganche del juego, el Taller de Ada y el Refugio. Diseño en `../specs/10-taller-y-refugio.md`. Carmine cerró sus decisiones el mismo día. En orden: T-073 (los engranajes y las dos mejoras de la ballesta, de 5 pasos), T-074 (el Invernadero nuevo, con maquetas primero), T-075 (las viñetas de "Ada confía" y el Refugio con supervivientes, sitio y semillero), T-076 (encontrar supervivientes y los exploradores; hecha el 16 dic 2026, 0.24.0) y T-077 (el banco del taller y los recaderos; hecha el 16 dic 2026, 0.25.0). Los ingenios de Ada (parte 4 de la spec) van en T-081, después del Invernadero nuevo.
+Pendiente (15 dic 2026): el segundo enganche del juego, el Taller de Ada y el Refugio. Diseño en `../specs/10-taller-y-refugio.md`. Carmine cerró sus decisiones el mismo día. En orden: T-073 (los engranajes y las dos mejoras de la ballesta, de 5 pasos), T-074 (el Invernadero nuevo, con maquetas primero), T-075 (las viñetas de "Ada confía" y el Refugio con supervivientes, sitio y semillero), T-076 (encontrar supervivientes y los exploradores; hecha el 16 dic 2026, 0.24.0) y T-077 (el banco del taller y los recaderos; hecha el 16 dic 2026, 0.25.0). Los ingenios de Ada (parte 4 de la spec), la rueda dentada y los abrojos, los hizo T-081 (17 dic 2026, 0.30.0); Carmine eligió su aspecto (IG-09, las a)) y se quedó con sus sonidos.
 
 Hecho (16 dic 2026): el brote 7, Chernobyl, el Fundidor, ya se juega entero. Diseño en `../specs/11-brote-7-chernobyl.md`, con la simulación de T-080. Lo hicieron T-078 (el brote en preparación, 0.25.2), T-079 (el Brick, la tropa nueva, y ponerse a cubierto, 0.26.0) y T-080 (el jefe, 0.28.0). Queda en manos de Carmine el dibujo del Brick (BK-02), hoy la a), en su galería; el de Chernobyl (CH-02) lo eligió: el escarabajo.
 

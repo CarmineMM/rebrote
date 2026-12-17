@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { CROSSBOW, WORKSHOP } from '../config/balance';
+import { CALTROPS, CROSSBOW, GEAR_WHEEL, WORKSHOP } from '../config/balance';
 import { boltDamage, crossbowStats } from './gadgets';
 import {
+  buildBlocker,
+  buildDevice,
   buyUpgrade,
+  devicePrice,
+  sanitizeDevices,
+  type DeviceWallet,
   hasUpgrades,
   isUpgrades,
   nextUpgradeStep,
@@ -142,5 +147,33 @@ describe('Taller de Ada: lo guardado', () => {
     expect(upgradesFromParam(' 1 , 2 ')).toEqual({ cord: 1, bolt: 2 });
     for (const bad of ['6,1', '1', '1,2,3', 'a,b', '']) expect(upgradesFromParam(bad)).toBeNull();
     expect(upgradesFromParam(null)).toBeNull();
+  });
+});
+
+describe('Taller de Ada: los ingenios (T-081)', () => {
+  const devices = (gears: number, owned: DeviceWallet['devices'] = [], carried: DeviceWallet['carried'] = []): DeviceWallet => ({ gears, devices: owned, carried });
+
+  it('cuestan lo suyo en engranajes (IG-06, IG-07)', () => {
+    expect(devicePrice('gearWheel')).toBe(GEAR_WHEEL.price);
+    expect(devicePrice('caltrops')).toBe(CALTROPS.price);
+  });
+
+  it('se fabrican una vez y no se devuelven; sin engranajes, no', () => {
+    expect(buildBlocker(devices(CALTROPS.price - 1), 'caltrops')).toBe('gears');
+    const built = buildDevice(devices(100), 'caltrops');
+    expect(built).toEqual({ gears: 100 - CALTROPS.price, devices: ['caltrops'], carried: ['caltrops'] });
+    expect(buildBlocker(built, 'caltrops')).toBe('owned');
+    expect(buildDevice(built, 'caltrops')).toBe(built);
+  });
+
+  it('van a lo que se lleva solo si cabe (POWERS.maxCarried)', () => {
+    const full = devices(100, [], ['grenade', 'iceWall']);
+    expect(buildDevice(full, 'gearWheel').carried).toEqual(['grenade', 'iceWall']);
+    expect(buildDevice(devices(100, [], ['grenade']), 'gearWheel').carried).toEqual(['grenade', 'gearWheel']);
+  });
+
+  it('lo guardado: solo los que existen, sin repetir y en su orden', () => {
+    expect(sanitizeDevices(['caltrops', 'nada', 'gearWheel', 'caltrops'])).toEqual(['gearWheel', 'caltrops']);
+    expect(sanitizeDevices('x')).toEqual([]);
   });
 });

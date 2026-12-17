@@ -23,7 +23,7 @@ Comandos, atajos para probar y páginas que solo existen con `npm run dev`. Dón
 ## Atajos para probar (solo con `npm run dev`)
 
 - `?brote=N` en la dirección: "Nueva partida" empieza ese brote, también uno en preparación que la ruta aún no deja elegir (ADR-0015). Hoy no hay ninguno: el brote 7 (Chernobyl) tiene su jefe desde T-080. `?brote=7` lo empieza, y `?brote=6`, el de Melissa.
-- `?poderes=granada,muro:10`: las partidas nuevas traen esos inventos (`recolocar`, `granada`, `muro`), con el nivel tras los dos puntos (sin él, el 1). Con `?poderes=`, ninguno. Sin el parámetro, los fabricados que el jugador eligió antes del brote (T-021, T-022).
+- `?poderes=granada,muro:10`: las partidas nuevas traen esos inventos (`recolocar`, `granada`, `muro`) o ingenios de Ada (`rueda`, `abrojos`, T-081, sin nivel), con el nivel tras los dos puntos (sin él, el 1). Con `?poderes=`, ninguno. Sin el parámetro, los fabricados que el jugador eligió antes del brote (T-021, T-022).
 - `?nivelbase=5`: las disparadoras de las partidas nuevas nacen en ese nivel base, en vez del fabricado (T-023).
 - `?taller=3,5`: las ballestas de las partidas nuevas llevan esos pasos de la cuerda y del virote (de 0 a 5), en vez de los mejorados en el Taller de Ada (T-073).
 - `?refugio=11`: el Refugio del jugador activo tiene como poco esos supervivientes (de 1 a 15), para probar los oficios que aún no se alcanzan jugando (T-077): lo abre si hace falta, amplía el sitio gratis y los que faltan van a los oficios con puesto libre (con 11, dos en cada oficio y tres descansan). Se escribe en su progreso al abrir el menú; con bastante gente ya, no cambia nada. Para ver el Refugio hay que haber vencido a Melissa. Con gente en los recaderos, la tecla N también tira su azar al pasar de ronda.

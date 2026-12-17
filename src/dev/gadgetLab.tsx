@@ -1,6 +1,7 @@
 /**
- * Galeria de artilugios (T-064): `npm run dev` y abrir `/proposals/artilugios.html`. Hoy, las tres propuestas de la ballesta
- * de Ada (BA-09) para que Carmine elija; servira tambien para los artilugios que vengan.
+ * Galeria de artilugios (T-064): `npm run dev` y abrir `/proposals/artilugios.html`. Las tres propuestas de la ballesta de Ada
+ * (BA-09) y, desde T-081, las de sus ingenios (IG-09): dos ruedas dentadas y dos abrojos (`deviceLabStage.ts`), para que
+ * Carmine elija.
  *
  * No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en español sin `src/i18n/`. Es Canvas 2D con
  * `requestAnimationFrame`, sin Phaser: los pintores son los del juego (`crossbowArt.ts`) y la cuerda se ve con los mismos
@@ -24,6 +25,8 @@ import {
   drawSilhouettes,
   type LabArt,
 } from './gadgetLabStage';
+import { CALTROP_DESIGNS, WHEEL_DESIGNS, type CaltropDesign, type WheelDesign } from '../game/view/deviceArt';
+import { CALTROP_PROPOSALS, WHEEL_PROPOSALS, createDeviceArt, drawCaltropsField, drawWheelLane, drawWheelShowcase, type DeviceArt } from './deviceLabStage';
 import './shooterLab.css';
 import './gadgetLab.css';
 
@@ -63,6 +66,42 @@ function LabCanvas({ width, height, paint, register }: { width: number; height: 
 }
 
 type Registered = (art: LabArt, t: number, smooth: boolean) => void;
+
+/** Lo de los ingenios (T-081) se pinta una vez, aparte de lo de la ballesta. */
+let deviceArt: DeviceArt | null = null;
+const devices = (): DeviceArt => (deviceArt ??= createDeviceArt());
+
+/** Una propuesta de la rueda (IG-09): su vitrina, girando, y un carril con una disparadora y tres gusanos. */
+function WheelCard({ design, register }: { design: WheelDesign; register: (painter: Registered) => () => void }) {
+  const p = WHEEL_PROPOSALS[design];
+  const showcase = useRef<Painter>((ctx, _art, w, h, t) => drawWheelShowcase(ctx, devices(), design, w, h, t)).current;
+  const lane = useRef<Painter>((ctx, art, w, h, t) => drawWheelLane(ctx, devices(), art, design, w, h, t)).current;
+  return (
+    <article className="gl-card">
+      <h3>
+        <span className="gl-letter">{p.letter}</span> {p.name}
+      </h3>
+      <LabCanvas width={380} height={200} paint={showcase} register={register} />
+      <p>{p.about}</p>
+      <LabCanvas width={380} height={110} paint={lane} register={register} />
+    </article>
+  );
+}
+
+/** Una propuesta de los abrojos (IG-09): tres casillas en columna que se van gastando y un gusano que las cruza. */
+function CaltropsCard({ design, register }: { design: CaltropDesign; register: (painter: Registered) => () => void }) {
+  const p = CALTROP_PROPOSALS[design];
+  const field = useRef<Painter>((ctx, art, w, h, t) => drawCaltropsField(ctx, devices(), art, design, w, h, t)).current;
+  return (
+    <article className="gl-card">
+      <h3>
+        <span className="gl-letter">{p.letter}</span> {p.name}
+      </h3>
+      <LabCanvas width={380} height={240} paint={field} register={register} />
+      <p>{p.about}</p>
+    </article>
+  );
+}
 
 function ProposalCard({ design, register }: { design: CrossbowDesign; register: (painter: Registered) => () => void }) {
   const p = PROPOSALS[design];
@@ -138,7 +177,7 @@ function GadgetLab() {
     <div className="lab gl-page">
       <header className="lab-bar">
         <h1>
-          Artilugios <span>la ballesta de Ada (T-064, BA-09), solo desarrollo</span>
+          Artilugios <span>la ballesta de Ada (T-064, BA-09) y sus ingenios (T-081, IG-09), solo desarrollo</span>
         </h1>
         <div className="lab-tools">
           <button className={paused ? 'is-on' : ''} onClick={() => setPaused(!paused)}>
@@ -192,6 +231,32 @@ function GadgetLab() {
         </div>
 
         <section>
+          <h2>La rueda dentada de Ada (T-081, IG-09)</h2>
+          <p className="gl-hint">
+            Rueda de izquierda a derecha por todo el carril, a 4 casillas por segundo, y a cada enemigo que cruza le quita 150. Pasa por encima de la
+            disparadora sin hacerle nada. No es un vehículo: sin motor, sin ruedas debajo y sin nadie encima.
+          </p>
+          <div className="gl-cards">
+            {WHEEL_DESIGNS.map((design) => (
+              <WheelCard key={design} design={design} register={register} />
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2>Los abrojos de Ada (T-081, IG-09)</h2>
+          <p className="gl-hint">
+            Tres casillas en columna, como el muro de hielo. Quitan 40 por segundo a quien camina por encima, sin pararlo; en 45 s se gastan (aquí, en
+            una vuelta): menos estrellas y más apagadas. Nada vivo: no es una planta.
+          </p>
+          <div className="gl-cards">
+            {CALTROP_DESIGNS.map((design) => (
+              <CaltropsCard key={design} design={design} register={register} />
+            ))}
+          </div>
+        </section>
+
+        <section>
           <h2>Silueta</h2>
           <p className="gl-hint">
             Disparadora, muro, a, b y c con casillas de {SILHOUETTE_CELLS.join(', ')} px: a color y, a la derecha, en sombra. ¿Se distinguen de un
@@ -206,6 +271,10 @@ function GadgetLab() {
           BA-09: Carmine eligió la a), el trípode (14 dic 2026), que va al juego con sus fotogramas de la cuerda; las otras se quedan aquí de referencia.
         </p>
         <p>Todas son de madera, cuerda y latón, sin luces ni pantallas, con los colores de Ada: latón, coral y azul vaquero.</p>
+        <p className="lab-ask">
+          IG-09 (T-081): Carmine eligió las a) el 17 dic 2026, el engranaje de latón y las estrellas de chapa (`WHEEL_DESIGN` y `CALTROP_DESIGN` en
+          `deviceArt.ts`); las b) se quedan aquí de referencia.
+        </p>
         <p>El virote no se parece a la semilla: asta de madera, punta de latón y plumas coral.</p>
       </footer>
     </div>

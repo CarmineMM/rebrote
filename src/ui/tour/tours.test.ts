@@ -215,6 +215,9 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     relocate: { pick: 32, move: 38 },
     grenade: { throw: 41 },
     iceWall: { place: 45 },
+    // T-081: los ingenios de Ada, con lo que miden.
+    gearWheel: { roll: 41 },
+    caltrops: { scatter: 38 },
   },
   en: {
     basics: { sow: 30, lane: 45, coins: 47, lives: 46, info: 38, go: 21 },
@@ -230,6 +233,8 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     relocate: { pick: 26, move: 33 },
     grenade: { throw: 37 },
     iceWall: { place: 42 },
+    gearWheel: { roll: 39 },
+    caltrops: { scatter: 47 },
   },
 };
 

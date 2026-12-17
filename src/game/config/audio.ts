@@ -127,6 +127,12 @@ export type SfxId =
   | 'iceHit'
   | 'iceBreak'
   | 'iceMelt'
+  // Ingenios de Ada (T-081): la rueda dentada que se echa a rodar y pasa por encima de un enemigo; los abrojos que se tiran y
+  // que alguien pisa
+  | 'wheelRoll'
+  | 'wheelHit'
+  | 'caltropsDrop'
+  | 'caltropsStep'
   // Tienda (T-022): comprar un poder y mejorarlo
   | 'purchase'
   | 'powerUpgrade'
@@ -335,6 +341,12 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   iceHit: world(0.4, 2, 120, 1, 3),
   iceBreak: world(0.7, 2, 120, 0.8),
   iceMelt: world(0.45, 2, 120, 1),
+  wheelRoll: world(0.7, 1, 0, 0.4),
+  // La rueda da a toda una fila en un par de segundos: corto, con variantes y separado, para que no tape la pelea.
+  wheelHit: world(0.4, 3, 80, 1, 3),
+  caltropsDrop: world(0.65, 1, 0, 0.4),
+  // Cada enemigo que empieza a pisarlos: flojo, que con una columna de tropas se repite mucho.
+  caltropsStep: world(0.28, 2, 150, 1.2, 3),
   attackStarted: world(0.55, 1, 0, 0),
   roundCleared: world(0.6, 1, 0, 0),
   unlock: ui(0.6),

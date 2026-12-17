@@ -7,7 +7,7 @@
  * Cada boton lleva su dibujo en SVG (`PowerIcon`, T-021).
  */
 import { useId, type PointerEvent as ReactPointerEvent } from 'react';
-import { GRENADE, ICE_WALL } from '../game/config/balance';
+import { CALTROPS, GEAR_WHEEL, GRENADE, ICE_WALL } from '../game/config/balance';
 import { iceWallAt, type PowerId } from '../game/core/powers';
 import { EventBus, GameEvents, type PagePoint, type PowerInfo } from '../game/EventBus';
 import { formatSeconds } from '../i18n';
@@ -44,7 +44,11 @@ function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean 
       ? help.grenade(formatSeconds(GRENADE.fuseMs))
       : id === 'iceWall'
         ? help.iceWall(iceWallAt(level).span, formatSeconds(ICE_WALL.durationMs))
-        : help.relocate;
+        : id === 'gearWheel'
+          ? help.gearWheel(GEAR_WHEEL.damage)
+          : id === 'caltrops'
+            ? help.caltrops(CALTROPS.dps, formatSeconds(CALTROPS.durationMs))
+            : help.relocate;
   const state = waiting ? t.hud.powers.attackOnly : !usable ? t.hud.powers.noCharges : t.hud.powers.charges(charges);
   // Con nivel (T-022), tambien lo dice la ayuda y una pastilla verde abajo.
   const levelText = level > 1 ? t.hud.powers.level(level) : null;
@@ -113,12 +117,84 @@ function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean 
 /**
  * Dibujo de cada poder (T-021), en SVG con los colores de su arte del tablero (`powerArt.ts`): un brote que salta de un
  * monton de tierra a otro (recolocar), la granada con su corona, su anilla y la mecha encendida, y tres bloques de hielo
- * apilados (el muro). Tambien en los dibujos de los tours.
+ * apilados (el muro). Los ingenios de Ada (T-081, `deviceArt.ts`): el engranaje de laton con su lazo coral y tres estrellas
+ * de chapa en el suelo. Tambien en los dibujos de los tours y en el Taller de Ada.
  */
 export function PowerIcon({ power }: { power: PowerId }) {
   if (power === 'grenade') return <GrenadeIcon />;
   if (power === 'iceWall') return <IceWallIcon />;
+  if (power === 'gearWheel') return <GearWheelIcon />;
+  if (power === 'caltrops') return <CaltropsIcon />;
   return <RelocateIcon />;
+}
+
+/** Puntos de un engranaje de `teeth` dientes alrededor de (20, 20), de la raiz `root` a la punta `tip`, para un `<polygon>`. */
+function gearPoints(teeth: number, root: number, tip: number): string {
+  const step = (Math.PI * 2) / teeth;
+  const points: string[] = [];
+  for (let i = 0; i < teeth; i++) {
+    const a = i * step - Math.PI / 2;
+    for (const [da, r] of [
+      [-0.3, root],
+      [-0.18, tip],
+      [0.18, tip],
+      [0.3, root],
+    ]) {
+      points.push(`${(20 + Math.cos(a + da * step) * r).toFixed(2)},${(20 + Math.sin(a + da * step) * r).toFixed(2)}`);
+    }
+  }
+  return points.join(' ');
+}
+
+const GEAR_POINTS = gearPoints(12, 14.5, 18);
+
+function GearWheelIcon() {
+  const fill = `${useId()}-brass`;
+  return (
+    <svg className="power-icon" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+      <defs>
+        <radialGradient id={fill} cx="0.36" cy="0.32" r="0.8">
+          <stop offset="0" stopColor="#fff2c0" />
+          <stop offset="0.5" stopColor="#e0b04a" />
+          <stop offset="1" stopColor="#9a6a1c" />
+        </radialGradient>
+      </defs>
+      <polygon points={GEAR_POINTS} fill={`url(#${fill})`} stroke="#5a3a0c" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="20" cy="20" r="11.5" fill="none" stroke="rgba(90, 58, 12, 0.55)" strokeWidth="1" />
+      {[0, 1, 2, 3, 4].map((i) => {
+        const a = (i * Math.PI * 2) / 5 - Math.PI / 2 + Math.PI / 5;
+        return <ellipse key={i} cx={20 + Math.cos(a) * 7.2} cy={20 + Math.sin(a) * 7.2} rx="2.6" ry="2" fill="#3a2608" />;
+      })}
+      <circle cx="20" cy="20" r="3.6" fill="#9aaabb" stroke="#26303c" strokeWidth="1.2" />
+      {/* El lazo coral de Ada, en el radio de arriba. */}
+      <path d="M20 10.6 Q16.4 7.4 15.6 10.8 Q17.6 12.2 20 10.6 Z M20 10.6 Q23.6 7.4 24.4 10.8 Q22.4 12.2 20 10.6 Z" fill="#f2735a" stroke="#8a3524" strokeWidth="0.9" />
+    </svg>
+  );
+}
+
+/** Una estrella de chapa tumbada, con una punta hacia arriba y su remache, en `(x, y)`. */
+function caltropStar(x: number, y: number, key: number) {
+  return (
+    <g key={key} transform={`translate(${x} ${y})`}>
+      <path d="M0 0 L9 1.6 L1.4 2.6 L-6.4 5.2 L-1 1.4 L-7.6 -2.2 L0.6 -0.8 Z" fill="#b9c4d0" stroke="#2f3946" strokeWidth="1.1" strokeLinejoin="round" />
+      <path d="M-1.6 0.4 L0.8 -8 L2 0.6 Z" fill="#f1f5fa" stroke="#2f3946" strokeWidth="1.1" strokeLinejoin="round" />
+      <ellipse cx="0" cy="0.6" rx="1.6" ry="1.1" fill="#e0b04a" stroke="#5a3a0c" strokeWidth="0.6" />
+    </g>
+  );
+}
+
+function CaltropsIcon() {
+  return (
+    <svg className="power-icon" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+      {/* El suelo, y tres estrellas de chapa tiradas encima. */}
+      <ellipse cx="20" cy="30" rx="18" ry="6.5" fill="rgba(90, 60, 30, 0.3)" />
+      <g transform="translate(20 26) scale(1.4) translate(-20 -26)">
+        {caltropStar(12, 27, 0)}
+        {caltropStar(28, 29.5, 1)}
+        {caltropStar(20, 22, 2)}
+      </g>
+    </svg>
+  );
 }
 
 function RelocateIcon() {

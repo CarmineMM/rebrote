@@ -15,13 +15,16 @@
 | Muro | El escudo sembrado solo (T-024) |
 | Arrancar | Quitar del tablero una disparadora o un muro y recuperar la mitad de lo gastado en ella (T-046). En inglés, *Uproot*; en el código, `uproot`. No es recolocar: arrancar la quita y devuelve moneda |
 | Invento | Habilidad de un uso que se lanza desde el panel izquierdo: recolocar, granada y muro de hielo (T-021). Los fabrica Patty en su laboratorio. Hasta T-036 se llamaba "poder": en el código sigue siendo `power` |
-| Carga | Cada uso de un invento en una partida (T-021) |
+| Carga | Cada uso de un invento o de un ingenio en una partida (T-021, T-081) |
 | Nivel de un invento | Lo que se mejora en el Laboratorio de Patty, del 1 al 10 (T-022) |
 | Laboratorio de Patty | Donde se fabrican y mejoran los inventos y se sube el nivel base (el vivero), en el Invernadero (T-036; antes, la tienda y las plantas) |
 | Fabricar | Comprar un invento con semillas (T-036; antes, "comprar") |
 | Nivel base | Nivel con el que nace toda disparadora sembrada, del 1 al 5 y, con la investigación `level10`, al 10; se mejora en el vivero del Laboratorio de Patty (T-023, T-083) |
 | Mesa de investigación | Donde Patty y Ada investigan, en el Invernadero; se abre al vencer a Melissa. Investigar se paga con semillas una vez y vale para todas las partidas (T-083). En inglés, *Research*; en el código, `research` |
 | Artilugio | Lo que fabrica Ada (T-062) de madera, cuerda, muelles y latón, sin un solo chip: no es una planta. Va en la bandeja detrás de las plantas y no se infunde, ni se fusiona, ni sube de nivel (de momento). El primero, la ballesta (T-064). En inglés, *Contraption*; en el código, `gadget` |
+| Ingenio | Especial de un uso de Ada, de madera, cuerda y metal: se fabrica una vez con engranajes en el Taller de Ada (desde que se vence a Melissa), no tiene niveles (de momento) y se lanza desde el panel izquierdo como un invento, con el que comparte los 2 huecos de lo que se lleva al brote (T-081, IG-03 e IG-04). Hoy, la rueda dentada y los abrojos. En inglés, *Device*; en el código, `device` (`DeviceId`, dentro de `PowerId`). No es un artilugio: no se monta en una casilla |
+| Rueda dentada | El ingenio que Ada echa a rodar por un carril: lo recorre entero y daña una vez a cada enemigo que cruza (T-081). En inglés, *Cogwheel*; en el código, `gearWheel` |
+| Abrojos | El ingenio de estrellas de chapa que se tira en tres casillas de una columna y pincha a quien camina por encima (T-081). En inglés, *Caltrops*; en el código, `caltrops` |
 | Montar | Poner un artilugio en una casilla vacía, como se siembra una planta (T-064, BA-03). En inglés, *Set up*. "Sembrar" sigue siendo para plantas y elementos |
 | Desmontar | Quitar un artilugio del tablero y recuperar la mitad de lo que costó: es arrancar con su nombre (T-064, BA-04). En inglés, *Dismantle* |
 | Virote | El proyectil de la ballesta: atraviesa la fila de enemigos de su carril (T-064). En inglés, *bolt*. También es una de sus dos mejoras del Taller (T-073) |
@@ -93,7 +96,7 @@ Desde T-059 las reglas están partidas por tema en `mecanicas/`. Toda task lee e
 | Enemigos, tropas de los brotes 2 y 3, tropas reutilizadas, nivel y fuerza de los enemigos, sobrecarga | `mecanicas/enemigos.md` |
 | Jefes: Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa y Chernobyl (la casilla fundida); las reglas de los que avanzan por el tablero (T-061) y de los que esperan en él (T-065) | `mecanicas/jefes.md` |
 | Infundir, escudo, inventos, fuego, hielo, fusionar, arrancar, nivel y ficha de información | `mecanicas/plantas.md` |
-| Artilugios de Ada: la ballesta (T-064) y sus mejoras (T-073) | `mecanicas/artilugios.md` |
+| Artilugios de Ada: la ballesta (T-064) y sus mejoras (T-073); los ingenios de Ada, la rueda dentada y los abrojos (T-081) | `mecanicas/artilugios.md` |
 | Menú de inicio y partida guardada, Invernadero y ruta, progreso permanente, semillas, engranajes, Laboratorio de Patty, Taller de Ada, Refugio (T-075), mesa de investigación (T-083), nivel base, jugadores, tours, viñetas y nombre del jugador | `mecanicas/interfaz-y-progreso.md` |
 | Reglas ya implementadas (cómo quedó cada una, task a task) | `mecanicas/historial.md` |
 

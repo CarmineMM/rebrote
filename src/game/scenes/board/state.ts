@@ -71,7 +71,7 @@ export interface Relocation {
  */
 export type InfoTarget = { kind: SownInfoKind; cell: Cell } | { kind: 'enemy'; id: number };
 
-/** Lo sembrado que tiene ficha: la disparadora, la mina, el muro, la ballesta (T-064) y el bloque de hielo. */
-export type SownInfoKind = 'plant' | 'mine' | 'wall' | 'crossbow' | 'ice';
+/** Lo del tablero que tiene ficha: la disparadora, la mina, el muro, la ballesta (T-064), el bloque de hielo y los abrojos (T-081). */
+export type SownInfoKind = 'plant' | 'mine' | 'wall' | 'crossbow' | 'ice' | 'caltrops';
 
 export const infoKey = (target: InfoTarget) => (target.kind === 'enemy' ? `enemy:${target.id}` : `${target.kind}:${cellKey(target.cell)}`);

@@ -25,7 +25,9 @@ export type TourId =
   | 'crossbow'
   | 'relocate'
   | 'grenade'
-  | 'iceWall';
+  | 'iceWall'
+  | 'gearWheel'
+  | 'caltrops';
 
 /**
  * Quien da los tours (T-032): Boxer, en todos. Lo nuevo de los brotes siguientes lo presenta Patty en el aviso (VT-03),
@@ -62,6 +64,9 @@ export const TOUR_OF_POWER: Record<PowerId, TourId> = {
   relocate: 'relocate',
   grenade: 'grenade',
   iceWall: 'iceWall',
+  // T-081: los ingenios de Ada, como los inventos.
+  gearWheel: 'gearWheel',
+  caltrops: 'caltrops',
 };
 
 /** Piezas del HUD que un tour puede senalar: llevan `data-tour` con este nombre. */
@@ -80,7 +85,9 @@ export type HudTarget =
   // Los poderes del panel izquierdo (T-021).
   | 'power-relocate'
   | 'power-grenade'
-  | 'power-iceWall';
+  | 'power-iceWall'
+  | 'power-gearWheel'
+  | 'power-caltrops';
 
 /** Algo que senalar: una pieza del HUD, una elipse del tablero o un contorno del tablero. */
 export type Target = { hud: HudTarget } | { spot: TourSpotId } | { area: TourAreaId };
@@ -138,7 +145,9 @@ export type PictureId =
   | 'crossbowPierce'
   | 'relocate'
   | 'grenade'
-  | 'iceWall';
+  | 'iceWall'
+  | 'gearWheel'
+  | 'caltrops';
 
 export interface TourStep {
   /** Clave de su frase en `tour.steps.<tour>` de `src/i18n/`. */
@@ -302,6 +311,25 @@ export const TOURS: Record<TourId, readonly TourStep[]> = {
       gesture: { kind: 'drag', from: hud('power-iceWall'), to: spot('iceWallCells') },
       doneWhen: null,
       picture: 'iceWall',
+    },
+  ],
+  // T-081: los ingenios de Ada, solo en el ataque como la granada y el muro: su paso se pasa con "Siguiente".
+  gearWheel: [
+    {
+      id: 'roll',
+      spots: [hud('power-gearWheel'), area('wheelLane')],
+      gesture: { kind: 'drag', from: hud('power-gearWheel'), to: spot('wheelCell') },
+      doneWhen: null,
+      picture: 'gearWheel',
+    },
+  ],
+  caltrops: [
+    {
+      id: 'scatter',
+      spots: [hud('power-caltrops'), spot('caltropsCells')],
+      gesture: { kind: 'drag', from: hud('power-caltrops'), to: spot('caltropsCells') },
+      doneWhen: null,
+      picture: 'caltrops',
     },
   ],
 };

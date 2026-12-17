@@ -299,12 +299,15 @@ export const en: Dictionary = {
     },
     powers: {
       label: 'Gadgets',
-      names: { relocate: 'Replant', grenade: 'Grenade', iceWall: 'Ice wall' },
+      names: { relocate: 'Replant', grenade: 'Grenade', iceWall: 'Ice wall', gearWheel: 'Cogwheel', caltrops: 'Caltrops' },
       help: {
         relocate: 'Replant: move a shooter to another tile, just as it is',
         grenade: (countdown) => `Grenade: throw it at a tile; it explodes after ${countdown} and hurts everything around`,
         iceWall: (blocks, time) => `Ice wall: ${blocks} blocks that cut off the way for ${time}`,
+        gearWheel: (damage) => `Cogwheel: Ada rolls it down a lane and it deals ${damage} to every enemy it crosses`,
+        caltrops: (dps, time) => `Caltrops: three tiles of spikes that deal ${dps} per second to whoever steps on them for ${time}`,
       },
+      device: 'Device',
       level: (level) => `Level ${level}`,
       charges: (count) => (count === 1 ? '1 charge' : `${count} charges`),
       noCharges: 'Already used this match',
@@ -503,6 +506,8 @@ export const en: Dictionary = {
       relocate: 'Replant',
       grenade: 'Grenade',
       iceWall: 'Ice wall',
+      gearWheel: 'Cogwheel',
+      caltrops: 'Caltrops',
     },
     next: 'Next',
     done: 'Got it!',
@@ -563,6 +568,12 @@ export const en: Dictionary = {
       },
       iceWall: {
         place: 'In the attack: blocks that stop them',
+      },
+      gearWheel: {
+        roll: 'In the attack: pick a lane and roll it!',
+      },
+      caltrops: {
+        scatter: 'In the attack: they prick whoever steps on them',
       },
     },
     coin: 'Tap it! It is worth more',
@@ -849,8 +860,8 @@ export const en: Dictionary = {
 
   workshop: {
     title: "Ada's Workshop",
-    hint: 'Ada upgrades your contraptions with gears. Upgrades are yours forever and come with your next match.',
-    ready: 'Something to upgrade',
+    hint: 'Ada upgrades your contraptions and builds devices with gears. They are yours forever and come with your next match.',
+    ready: 'Something to do',
     gadget: 'Crossbow',
     names: { cord: 'String', bolt: 'Bolt' },
     about: {
@@ -871,6 +882,21 @@ export const en: Dictionary = {
     noGears: 'Not enough gears',
     price: (amount, count) => (count === 1 ? '1 gear' : `${amount} gears`),
     upgraded: (step) => `Step ${step}!`,
+    devices: {
+      title: 'Devices',
+      hint: (max) => `Single use, like gadgets: before each outbreak you pick up to ${max} among both.`,
+      about: {
+        gearWheel: 'Ada rolls it down the lane you pick: it runs over the enemies and leaves your plants alone.',
+        caltrops: 'Bent tin stars scattered on three tiles: they prick whoever walks over them.',
+      },
+      stats: {
+        gearWheel: (damage) => `${damage} damage to every enemy it crosses`,
+        caltrops: (dps, time) => `${dps} damage per second · last ${time}`,
+      },
+      build: 'Build',
+      owned: { gearWheel: 'Yours', caltrops: 'Yours' },
+      built: 'Done!',
+    },
   },
 
   refuge: {
@@ -978,6 +1004,7 @@ export const en: Dictionary = {
 
   loadout: {
     title: 'Outbreak gadgets',
+    titleWithDevices: 'Gadgets and devices',
     hint: (max) => `Pick up to ${max}. They bring their charges to the match.`,
     count: (chosen, max) => `${chosen} of ${max} picked`,
     full: (max) => `You already have ${max}: drop one first`,
@@ -1230,6 +1257,9 @@ export const en: Dictionary = {
       dragValue: 'Infuses a shooter with a shield',
       melts: 'Melts',
       meltsIn: (time) => `In ${time}`,
+      pricks: 'Prick',
+      pricksValue: (dps) => `${dps} per second to whoever steps on them`,
+      wearsOut: 'Wear out',
       toFirst: (damage) => `${damage} to the first`,
       pierces: 'Pierces',
       piercesValue: (count) => `A third to the next ${count}`,
@@ -1278,6 +1308,7 @@ export const en: Dictionary = {
       cracked: 'Cracked',
       crumbling: 'About to break!',
       melting: 'Melting!',
+      wearing: 'Wearing out!',
       hidden: 'Hidden: plants can’t see it',
       revealed: 'Spotted',
       airborne: 'In the air: shots miss it',
@@ -1323,6 +1354,11 @@ export const en: Dictionary = {
       title: 'Ice wall',
       subtitle: 'Gadget: it melts',
       about: (time) => `It cuts off the way: enemies stop to bite it, and it stops the shots and verses aimed at what is behind. It lasts ${time}.`,
+    },
+    caltrops: {
+      title: 'Caltrops',
+      subtitle: "Ada's device: they wear out",
+      about: 'Tin stars on the ground: they stop no one, but they prick whoever walks over them. Nobody bites them and you cannot plant there while they last. Whatever flies or digs does not step on them.',
     },
     mine: {
       title: { fire: 'Fire mine', ice: 'Ice mine' },

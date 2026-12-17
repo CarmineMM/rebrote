@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { POWER_LEVELS, POWERS, SEEDS, SHOP } from '../config/balance';
-import { POWER_IDS } from './powers';
+import { INVENTION_IDS } from './powers';
 import { FIRST_OUTBREAK } from './outbreaks';
 import {
   buyBlocker,
   buyPower,
+  carriable,
   carriedLoadout,
   carryBlocker,
   isShopOpen,
@@ -26,7 +27,7 @@ import {
  * orden), se mejoran hasta el nivel 10 y nada se devuelve. Antes del brote se eligen hasta dos.
  */
 
-const wallet = (seeds: number, powers: Wallet['powers'] = {}, carried: Wallet['carried'] = []): Wallet => ({ seeds, powers, carried });
+const wallet = (seeds: number, powers: Wallet['powers'] = {}, carried: Wallet['carried'] = [], devices: Wallet['devices'] = []): Wallet => ({ seeds, powers, carried, devices });
 
 describe('abrir la tienda', () => {
   it('se abre al vencer a Creeper, como el Invernadero', () => {
@@ -83,7 +84,7 @@ describe('comprar un poder (T-01, T-02)', () => {
   it('el saldo nunca queda negativo, por muchas veces que se intente', () => {
     let state = wallet(2600);
     for (let i = 0; i < 10; i++) {
-      for (const id of POWER_IDS) state = upgradePower(buyPower(state, id), id);
+      for (const id of INVENTION_IDS) state = upgradePower(buyPower(state, id), id);
     }
     expect(state.seeds).toBeGreaterThanOrEqual(0);
     expect(Number.isInteger(state.seeds)).toBe(true);
@@ -146,5 +147,21 @@ describe('lo que se lleva al brote (T-04, O-02)', () => {
     expect(carriedLoadout(wallet(0, { grenade: 3 }))).toEqual([]);
     // Uno que ya no se tiene (lo guardado estaba roto) no viaja.
     expect(carriedLoadout(wallet(0, {}, ['grenade']))).toEqual([]);
+  });
+});
+
+describe('lo que se lleva, con los ingenios de Ada (T-081, IG-04)', () => {
+  it('se elige entre inventos e ingenios que se tienen, como mucho 2, en el orden del panel', () => {
+    const owned = wallet(0, { grenade: 1 }, [], ['gearWheel', 'caltrops']);
+    expect(carriable(owned)).toEqual(['grenade', 'gearWheel', 'caltrops']);
+    const two = toggleCarried(toggleCarried(owned, 'caltrops'), 'grenade');
+    expect(two.carried).toEqual(['grenade', 'caltrops']);
+    expect(carryBlocker(two, 'gearWheel')).toBe('full');
+    expect(carryBlocker(wallet(0), 'gearWheel')).toBe('not-owned');
+  });
+
+  it('un ingenio no cuenta para el precio del siguiente invento ni se fabrica con semillas', () => {
+    expect(nextPowerPrice(wallet(0, {}, [], ['gearWheel']))).toBe(1000);
+    expect(ownedLevel(wallet(0, {}, [], ['caltrops']), 'caltrops')).toBe(1);
   });
 });

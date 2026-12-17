@@ -10,21 +10,46 @@
  * Desde T-022 cada poder tiene su nivel, del 1 al `POWER_LEVELS.max`, que se mejora en la tienda: recolocar cura y trae mas
  * cargas, la granada hace mas dano y alcanza mas, y el muro aguanta mas y es mas largo (`relocateAt`, `grenadeAt`,
  * `iceWallAt`). La partida lleva el nivel de cada poder en su hueco (`PowerSlot.level`).
+ *
+ * Desde T-081 el panel lleva tambien los ingenios de Ada (`DeviceId`: la rueda dentada y los abrojos), que se fabrican con
+ * engranajes, no tienen niveles (IG-08) y comparten con los inventos los huecos de lo que se lleva (IG-04). Sus reglas estan
+ * en `devices.ts`; aqui, lo comun: que se llevan, sus cargas y cuando se pueden usar.
  */
-import { BOARD, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } from '../config/balance';
+import { BOARD, DEVICES, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } from '../config/balance';
 import { isMilestone, milestonesReached } from './levels';
 import { isOnBoard, type Cell } from './board';
-import { enemyHalfLength, isAsleep, isOutOfReach, type Enemy, type Grenade } from './combat';
+import { enemyHalfLength, isAsleep, isOutOfReach, type CombatEvent, type Enemy, type Grenade } from './combat';
 import { isMolten } from './smelter';
 import { statueBlocks } from './statue';
 import { gadgetMaxHp, isFiringPiece, type Crossbow } from './gadgets';
 import type { IceBlock, MatchState, Plant, Sown } from './match';
 import { plantMaxHp } from './plants';
 
-export type PowerId = 'relocate' | 'grenade' | 'iceWall';
+/** Los inventos de Patty (T-021): se fabrican con semillas en su Laboratorio y tienen niveles (T-022). */
+export type InventionId = 'relocate' | 'grenade' | 'iceWall';
 
-/** Todos los poderes, en el orden del panel. */
-export const POWER_IDS: readonly PowerId[] = ['relocate', 'grenade', 'iceWall'];
+/** Los ingenios de Ada (T-081): se fabrican con engranajes en su Taller y no tienen niveles (IG-08). */
+export type DeviceId = 'gearWheel' | 'caltrops';
+
+/** Lo que se lanza desde el panel izquierdo: un invento o un ingenio. */
+export type PowerId = InventionId | DeviceId;
+
+/** Los inventos, en el orden del panel y del Laboratorio. */
+export const INVENTION_IDS: readonly InventionId[] = ['relocate', 'grenade', 'iceWall'];
+
+/** Los ingenios, en el orden del panel y del Taller. */
+export const DEVICE_IDS: readonly DeviceId[] = ['gearWheel', 'caltrops'];
+
+/** Todos, en el orden del panel: primero los inventos y luego los ingenios. */
+export const POWER_IDS: readonly PowerId[] = [...INVENTION_IDS, ...DEVICE_IDS];
+
+export function isDeviceId(value: unknown): value is DeviceId {
+  return typeof value === 'string' && (DEVICE_IDS as readonly string[]).includes(value);
+}
+
+export function isInventionId(value: unknown): value is InventionId {
+  return typeof value === 'string' && (INVENTION_IDS as readonly string[]).includes(value);
+}
 
 /** Un poder que se lleva a una partida, con su nivel (T-022). */
 export interface CarriedPower {
@@ -91,8 +116,12 @@ export function iceWallAt(level: number): { hp: number; span: number } {
   };
 }
 
-/** Cargas con las que el poder `id` de nivel `level` empieza cada partida (O-01, b): recolocar, mas con sus premios. */
+/**
+ * Cargas con las que el poder `id` de nivel `level` empieza cada partida (O-01, b): recolocar, mas con sus premios. Un
+ * ingenio, las suyas (T-081, IG-08).
+ */
 export function chargesAt(id: PowerId, level: number): number {
+  if (isDeviceId(id)) return DEVICES.chargesPerMatch;
   return id === 'relocate' ? relocateAt(level).charges : POWERS.chargesPerMatch;
 }
 
@@ -101,12 +130,13 @@ export const ICE_WALL_MAX_SPAN = iceWallAt(POWER_LEVELS.max).span;
 
 /**
  * Lo que lleva una partida nueva: cada poder de `loadout` una vez, en el orden del panel, con las cargas de su nivel. Sin
- * `loadout`, ninguno: los poderes salen de la tienda (T-022) y se eligen antes de empezar el brote.
+ * `loadout`, ninguno: los poderes salen de la tienda (T-022) y se eligen antes de empezar el brote. Un ingenio va siempre
+ * en el nivel 1: no tiene niveles (T-081, IG-08).
  */
 export function loadoutSlots(loadout: readonly CarriedPower[] = []): PowerSlot[] {
   const levels = new Map<PowerId, number>();
   for (const carried of loadout) {
-    if (isPowerId(carried.id) && !levels.has(carried.id)) levels.set(carried.id, isPowerLevel(carried.level) ? carried.level : 1);
+    if (isPowerId(carried.id) && !levels.has(carried.id)) levels.set(carried.id, isPowerLevel(carried.level) && !isDeviceId(carried.id) ? carried.level : 1);
   }
   return POWER_IDS.filter((id) => levels.has(id)).map((id) => {
     const level = levels.get(id) as number;
@@ -115,7 +145,7 @@ export function loadoutSlots(loadout: readonly CarriedPower[] = []): PowerSlot[]
 }
 
 /**
- * Poderes de la direccion, en desarrollo (`?poderes=granada,muro:10`): asi se prueba una partida con otros poderes, con
+ * Poderes de la direccion, en desarrollo (`?poderes=granada,muro:10`; los ingenios, `rueda` y `abrojos`): asi se prueba una partida con otros poderes, con
  * otro nivel (tras dos puntos; sin el, el 1) o sin ninguno (`?poderes=` vacio). Null si no viene: la partida trae los
  * elegidos antes del brote. Lo que no se entiende se ignora; un nivel que no existe cuenta como el 1.
  */
@@ -127,6 +157,11 @@ const PARAM_NAMES: Readonly<Record<string, PowerId>> = {
   muro: 'iceWall',
   hielo: 'iceWall',
   icewall: 'iceWall',
+  rueda: 'gearWheel',
+  wheel: 'gearWheel',
+  gearwheel: 'gearWheel',
+  abrojos: 'caltrops',
+  caltrops: 'caltrops',
 };
 
 export function powersFromParam(param: string | null): CarriedPower[] | null {
@@ -137,7 +172,7 @@ export function powersFromParam(param: string | null): CarriedPower[] | null {
     const id = PARAM_NAMES[name.trim().toLowerCase()];
     if (!isPowerId(id) || carried.some((c) => c.id === id)) continue;
     const level = Number(rawLevel?.trim());
-    carried.push({ id, level: isPowerLevel(level) ? level : 1 });
+    carried.push({ id, level: isPowerLevel(level) && !isDeviceId(id) ? level : 1 });
   }
   return carried;
 }
@@ -167,12 +202,15 @@ export function powerBlocker(state: MatchState, id: PowerId): PowerBlocker | nul
   return null;
 }
 
-/** Gasta una carga del poder. Solo la llaman los usos, despues de comprobar que se puede. */
-function spend(state: MatchState, id: PowerId): MatchState {
+/** Gasta una carga del poder. Solo la llaman los usos, despues de comprobar que se puede (tambien los ingenios, `devices.ts`). */
+export function spend(state: MatchState, id: PowerId): MatchState {
   return { ...state, powers: state.powers.map((slot) => (slot.id === id ? { ...slot, charges: slot.charges - 1 } : slot)) };
 }
 
 const sownIn = (state: MatchState, cell: Cell): Sown | null => (isOnBoard(cell) ? state.plants[cell.lane][cell.col] : null);
+
+/** ¿Hay abrojos de Ada en la casilla (T-081)? Mientras estan, ahi no se recoloca ni cabe el muro de hielo. */
+const hasCaltrops = (state: MatchState, cell: Cell): boolean => state.caltrops.some((c) => c.lane === cell.lane && c.col === cell.col);
 
 /** Lo mismo que hay en el tablero, con `cells` cambiadas. */
 function withSown(state: MatchState, changes: ReadonlyArray<readonly [Cell, Sown | null]>): MatchState {
@@ -205,7 +243,8 @@ export function relocateBlocker(state: MatchState, from: Cell, to: Cell): Reloca
   if (from.lane === to.lane && from.col === to.col) return 'same-cell';
   // La estatua dormida de Michelangelo (T-056) ocupa su casilla; a la fundida por Chernobyl (T-080, CH-07) no se lleva nada.
   if (isMolten(state, to)) return 'molten';
-  return sownIn(state, to) || statueBlocks(state, to) ? 'occupied' : null;
+  // Mientras hay abrojos de Ada (T-081), ahi no se lleva nada.
+  return sownIn(state, to) || statueBlocks(state, to) || hasCaltrops(state, to) ? 'occupied' : null;
 }
 
 /** Casillas vacias a las que se puede llevar la planta de `from`. */
@@ -309,7 +348,7 @@ export function iceWallBlocker(state: MatchState, cell: Cell): IceWallBlocker | 
   if (cells.length === 0) return 'off-board';
   // En la casilla fundida por Chernobyl (T-080, CH-07) no cabe.
   if (cells.some((c) => isMolten(state, c))) return 'molten';
-  return cells.some((c) => sownIn(state, c) || statueBlocks(state, c)) ? 'occupied' : null;
+  return cells.some((c) => sownIn(state, c) || statueBlocks(state, c) || hasCaltrops(state, c)) ? 'occupied' : null;
 }
 
 /** Un enemigo que estaba dentro de una casilla del muro y sale de ella: de donde a donde (centro, en casillas). */
@@ -377,4 +416,20 @@ export function placeIceWall(state: MatchState, cell: Cell): IceWallPlaced {
   });
   const placed = withSown({ ...state, enemies }, cells.map((c) => [c, createIceBlock(level)] as const));
   return { state: spend(placed, 'iceWall'), cells, pushed };
+}
+
+/** Los bloques del muro de hielo pierden `dtMs` de su tiempo; el que lo acaba se derrite y deja su casilla (lo llama `stepCombat`). */
+export function meltIce(plants: Array<Array<Sown | null>>, dtMs: number, events: CombatEvent[]): void {
+  plants.forEach((lane, laneIndex) =>
+    lane.forEach((sown, col) => {
+      if (sown?.kind !== 'ice') return;
+      const ms = sown.ms - dtMs;
+      if (ms > 0) {
+        lane[col] = { ...sown, ms };
+        return;
+      }
+      lane[col] = null;
+      events.push({ type: 'iceMelted', cell: { lane: laneIndex, col } });
+    }),
+  );
 }

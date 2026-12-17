@@ -34,8 +34,8 @@ type SeedSound = 'none' | BulletEffect['element'];
 const SHOT_OF: Record<SeedSound, SfxId> = { none: 'shot', fire: 'shotFire', ice: 'shotIce' };
 const HIT_OF: Record<SeedSound, SfxId> = { none: 'hit', fire: 'hitFire', ice: 'hitIce' };
 const INFUSE_OF: Record<ElementType, SfxId> = { fire: 'infuseFire', ice: 'infuseIce', shield: 'infuseShield' };
-/** Usar cada poder (T-021): recolocar, lanzar la granada y poner el muro de hielo. */
-const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grenadeThrow', iceWall: 'iceWallRise' };
+/** Usar cada poder (T-021): recolocar, lanzar la granada y poner el muro de hielo; los ingenios (T-081), echar a rodar la rueda y tirar los abrojos. */
+const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grenadeThrow', iceWall: 'iceWallRise', gearWheel: 'wheelRoll', caltrops: 'caltropsDrop' };
 
 /**
  * Lo que suena con los eventos de un paso del combate. `before` es el estado de antes del paso: ahi siguen las balas que
@@ -127,6 +127,13 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         break;
       case 'iceMelted':
         cues.push(at('iceMelt', event.cell.col + 0.5));
+        break;
+      // Los ingenios de Ada (T-081): la rueda dentada pega con un golpe de madera y metal, y los abrojos crujen al pisarlos.
+      case 'wheelHit':
+        cues.push(at('wheelHit', event.at.x));
+        break;
+      case 'caltropsStepped':
+        cues.push(at('caltropsStep', event.cell.col + 0.5));
         break;
       case 'enemyKilled':
         if (event.kind === 'creeper') cues.push(at('creeperDefeated', event.at.x));
@@ -442,6 +449,11 @@ export function shopCue(action: ShopAction): SfxCue {
  */
 export function workshopCue(step: number, steps: number): SfxCue {
   return centered(step >= steps ? 'unlock' : 'workshopUpgrade');
+}
+
+/** Lo que suena al fabricar un ingenio de Ada en su Taller (T-081): la llave y el arpegio de mejorar, que es su sitio. */
+export function buildCue(): SfxCue {
+  return centered('workshopUpgrade');
 }
 
 /** Lo que suena al ensenar los engranajes cobrados en la victoria (T-073): las ruedas que caen en la caja. Sin nada, callado. */

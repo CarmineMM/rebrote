@@ -85,7 +85,7 @@ Decisiones T-01 a T-04 cerradas el 22 nov 2026 (T-01 cambiada por Carmine: los p
 | Recolocar | Cura un 5 % de la vida entera de la planta que se mueve, sin pasarse | Una carga más por partida | 3 usos, cura el 45 % |
 
 - **Cada poder enseña** su nombre, qué hace, sus niveles en hojitas, lo que hace en su nivel y en el siguiente, si ya es suyo y el precio. Sin semillas suficientes, el botón se ve gris y el precio en rojo; en el 10, "Nivel máximo". Dos clics seguidos nunca cobran dos veces: cada compra lee el progreso guardado justo antes.
-- **Los que se llevan (T-04, O-02):** con algún poder comprado, antes de empezar un brote (desde "Siguiente brote" o la ruta) se eligen hasta 2 en "Poderes del brote". Lo elegido se recuerda para el siguiente. Sin ninguno elegido, la partida va sin panel. Cambiar lo elegido no toca la partida a medias; "Jugar otra vez" repite lo de la partida que acaba.
+- **Los que se llevan (T-04, O-02):** con algún poder comprado (o, desde T-081, algún ingenio de Ada fabricado), antes de empezar un brote (desde "Siguiente brote" o la ruta) se eligen hasta 2 en "Poderes del brote" (con ingenios, "Inventos e ingenios"), entre inventos e ingenios (IG-04). Lo elegido se recuerda para el siguiente. Sin ninguno elegido, la partida va sin panel. Cambiar lo elegido no toca la partida a medias; "Jugar otra vez" repite lo de la partida que acaba.
 - **Sonido:** comprar suena a semillas y ta-da (`purchase`); mejorar, a arpegio (`powerUpgrade`); llegar al 5 o al 10, como un desbloqueo.
 
 ### Engranajes y Taller de Ada (T-073)
@@ -99,6 +99,7 @@ Decisiones EN-01 a EN-09 cerradas por Carmine el 15 dic 2026. Cómo se hace: ADR
 - **No son niveles (EN-08):** se cuentan en pasos, sin medallita ni premio cada 5 niveles. Al jugador nunca se le dice "nivel", "comprar" ni "tienda".
 - **Las mejoras de la ballesta** (lo que dan, en `artilugios.md`) se copian a la partida al empezarla (EN-09): mejorar con una partida a medias no la cambia, y "Jugar otra vez" repite las de la partida que acaba.
 - **Sonido:** cobrar engranajes en la victoria suena a ruedas que caen (`gears`); mejorar, a cierre de taller (`workshopUpgrade`); el último paso de una mejora, como un desbloqueo.
+- **Los ingenios de Ada (T-081):** debajo de las mejoras, "Ingenios": la rueda dentada (40 engranajes) y los abrojos (30), que se fabrican una vez y se llevan al brote como los inventos (lo que son y hacen, en `artilugios.md`). El remache del rótulo late también si hay un ingenio que ya se puede fabricar ("Hay algo que hacer"). Van en el progreso (`Progress.devices`, `PROGRESS_VERSION` 12).
 
 ### Refugio (T-075 a T-077)
 Decisiones RF-01 a RF-13 cerradas por Carmine el 15 dic 2026, y SV-01 a SV-04 (T-075), EX-01 a EX-03 y MR-01 a MR-04 (T-076) y RC-01 a RC-04 (T-077) el 16 dic 2026, con la recomendación. Reglas en `src/game/core/refuge.ts`; lo que se encuentra fuera, en `src/game/core/finds.ts`, y los recaderos, en `src/game/core/runners.ts`; los valores, como PROVISIONAL en `REFUGE` (`src/game/config/balance/refuge.ts`). Diseño entero en `../10-taller-y-refugio.md` ("Parte 3").
