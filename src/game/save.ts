@@ -18,7 +18,8 @@ import { isResearchList } from './core/research';
 import { isJobs } from './core/refuge';
 import { isRunners } from './core/runners';
 import { boltCapacity } from './core/gadgets';
-import { chargesAt, isPowerId, isPowerLevel } from './core/powers';
+import { chargesAt, isDeviceId, isPowerId, isPowerLevel } from './core/powers';
+import { isCaltropsList, isWheelList } from './core/devices';
 import { isFeature } from './core/rounds';
 import { sleepsOnBoard } from './core/sleepers';
 import { smelts, type Guard, type Smelter } from './core/smelter';
@@ -56,9 +57,11 @@ export const SAVE_KEY = 'partida';
  * (`MatchState.slag`), su camino, lo que funde y la guardia que forja (`Enemy.smelter`), y los Bricks de su guardia
  * (`Enemy.guard`); el brote 7 deja de estar en preparacion: con ella se descartan tambien las del brote 7 sin jefe. La 26 (T-085), Chernobyl
  * mas duro: el metal que escupio, lo que le falta para escupir y si va al rojo vivo (`Smelter.spit`, `spitMs`, `rushing`). La 27
- * (T-086) no cambia la forma: los brotes 2 y 3 pasan de 8 rondas a 7, y una guardada de antes cargaria en otra ronda.
+ * (T-086) no cambia la forma: los brotes 2 y 3 pasan de 8 rondas a 7, y una guardada de antes cargaria en otra ronda. La 28
+ * (T-081), los ingenios de Ada: sus huecos en el panel (`PowerSlot`, siempre en el nivel 1), las ruedas dentadas que ruedan
+ * (`MatchState.wheels`) y los abrojos del tablero (`MatchState.caltrops`).
  */
-export const SAVE_VERSION = 27;
+export const SAVE_VERSION = 28;
 
 export interface SavedGame {
   readonly version: number;
@@ -328,7 +331,15 @@ const isGrenade = (value: unknown): boolean =>
  */
 const isPowers = (value: unknown): boolean =>
   Array.isArray(value) &&
-  value.every((slot) => isRecord(slot) && isPowerId(slot.id) && isPowerLevel(slot.level) && isInt(slot.charges, 0, chargesAt(slot.id, slot.level))) &&
+  value.every(
+    (slot) =>
+      isRecord(slot) &&
+      isPowerId(slot.id) &&
+      isPowerLevel(slot.level) &&
+      // Un ingenio de Ada (T-081) no tiene niveles: siempre el 1.
+      (!isDeviceId(slot.id) || slot.level === 1) &&
+      isInt(slot.charges, 0, chargesAt(slot.id, slot.level)),
+  ) &&
   new Set(value.map((slot: Data) => slot.id)).size === value.length;
 
 /** Lo que espera fuera a que haya sitio (T-042, `CROWD`): un enemigo de un tipo del juego, con su carril, nivel y paso. */
@@ -384,6 +395,8 @@ export function isMatchState(value: unknown): value is MatchState {
     verses.every((verse) => isProjectile(verse) && typeof verse.by === 'string' && Object.hasOwn(ENEMIES, verse.by) && typeof verse.poem === 'boolean') &&
     Array.isArray(grenades) &&
     grenades.every(isGrenade) &&
+    isWheelList(value.wheels) &&
+    isCaltropsList(value.caltrops) &&
     isPowers(value.powers) &&
     isBaseLevel(value.baseLevel) &&
     isUpgrades(value.upgrades) &&

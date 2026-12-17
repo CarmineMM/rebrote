@@ -120,6 +120,14 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `iceHit-3` | Kenney Impact Sounds: `impactGlass_light_002.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `iceBreak` | Kenney Impact Sounds: `impactGlass_heavy_003.ogg` + Kenney Impact Sounds: `impactMining_002.ogg` (-7 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `iceMelt` | Kenney Sci-Fi Sounds: `slime_000.ogg` (velocidad 1.3, -6 dB) + Kenney Impact Sounds: `footstep_snow_003.ogg` (-8 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `wheelRoll` | Kenney RPG Audio: `creak2.ogg` (-3 dB) + Kenney Impact Sounds: `impactWood_light_001.ogg` (-4 dB, +120 ms) + Kenney Impact Sounds: `impactWood_light_003.ogg` (-6 dB, +260 ms) + Kenney Impact Sounds: `impactWood_light_002.ogg` (-9 dB, +400 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `wheelHit-1` | Kenney Impact Sounds: `impactPlank_medium_000.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
+| `wheelHit-2` | Kenney Impact Sounds: `impactPlank_medium_001.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
+| `wheelHit-3` | Kenney Impact Sounds: `impactPlank_medium_002.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
+| `caltropsDrop` | Kenney Impact Sounds: `impactTin_medium_001.ogg` + Kenney Impact Sounds: `impactTin_medium_003.ogg` (-3 dB, +70 ms) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (-6 dB, +150 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `caltropsStep-1` | Kenney Impact Sounds: `impactPlate_light_000.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
+| `caltropsStep-2` | Kenney Impact Sounds: `impactPlate_light_001.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
+| `caltropsStep-3` | Kenney Impact Sounds: `impactPlate_light_002.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `attackStarted` | Kenney Music Jingles: `jingles_NES13.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `roundCleared` | Kenney Music Jingles: `jingles_PIZZI04.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `unlock` | Kenney Music Jingles: `jingles_PIZZI02.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |

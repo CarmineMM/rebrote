@@ -12,6 +12,7 @@
  * - `gadgets.ts`: los artilugios de Ada (T-064): la ballesta. `workshop.ts`: los engranajes y el Taller de Ada (T-073).
  * - `refuge.ts`: el Refugio (T-075): supervivientes, sitio, puestos, oficios y semillero; desde T-076, encontrar gente,
  *   los exploradores y el regalo de quien se va a otro refugio.
+ * - `devices.ts`: los ingenios de Ada (T-081): la rueda dentada y los abrojos.
  */
 export * from './balance/match';
 export * from './balance/plants';
@@ -23,3 +24,4 @@ export * from './balance/shop';
 export * from './balance/gadgets';
 export * from './balance/workshop';
 export * from './balance/refuge';
+export * from './balance/devices';

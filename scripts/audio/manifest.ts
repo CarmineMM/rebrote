@@ -288,6 +288,29 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [scifi('slime_000', { rate: 1.3, gainDb: -6 }), impact('footstep_snow_003', { gainDb: -8 })],
     alternatives: [sfxr('fizz'), impact('footstep_snow_004')],
   },
+  wheelRoll: {
+    about: 'Ada echa a rodar la rueda dentada (T-081): crujido de madera y un traqueteo de dientes que se aleja',
+    pick: [rpg('creak2', { gainDb: -3 }), impact('impactWood_light_001', { delayMs: 120, gainDb: -4 }), impact('impactWood_light_003', { delayMs: 260, gainDb: -6 }), impact('impactWood_light_002', { delayMs: 400, gainDb: -9 })],
+    alternatives: [
+      [rpg('creak1'), impact('footstep_wood_001', { delayMs: 150 }), impact('footstep_wood_002', { delayMs: 330, gainDb: -4 })],
+      [impact('impactPlank_medium_001'), rpg('metalLatch', { delayMs: 90, gainDb: -5 })],
+    ],
+  },
+  wheelHit: {
+    about: 'La rueda dentada pasa por encima de un enemigo (T-081): golpe seco de madera (tres variantes)',
+    pick: variants(impact, 'impactPlank_medium', 3),
+    alternatives: [impact('impactMetal_light_002'), [impact('impactWood_heavy_001', { gainDb: -3 }), impact('impactTin_medium_002', { gainDb: -8 })]],
+  },
+  caltropsDrop: {
+    about: 'Se tiran los abrojos (T-081): un puñado de chapa que cae y tintinea',
+    pick: [impact('impactTin_medium_001'), impact('impactTin_medium_003', { delayMs: 70, gainDb: -3 }), impact('impactMetal_light_001', { delayMs: 150, gainDb: -6 })],
+    alternatives: [rpg('handleCoins', { rate: 0.8 }), [impact('impactPlate_light_002'), impact('impactPlate_light_004', { delayMs: 90, gainDb: -4 })]],
+  },
+  caltropsStep: {
+    about: 'Un enemigo pisa los abrojos (T-081): crujido corto de chapa (tres variantes)',
+    pick: variants(impact, 'impactPlate_light', 3),
+    alternatives: [impact('impactTin_medium_004', { lengthMs: 200, fadeOutMs: 100 }), rpg('metalClick')],
+  },
   mineTick: {
     about: 'Tic de la cuenta atrás de una mina (uno al armarse y otro por segundo)',
     pick: ui('tick_004'),

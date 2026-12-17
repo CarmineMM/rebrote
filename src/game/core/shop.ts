@@ -7,22 +7,40 @@
  *   `SHOP.upgradePerLevel` x N, y el doble en los niveles con premio.
  * - **Nada se devuelve** (T-03) y nada se compra dos veces.
  * - **Lo que se lleva** al siguiente brote (T-04) se elige antes de empezarlo, como mucho `POWERS.maxCarried` (O-02). Se
- *   recuerda para el siguiente; un poder recien comprado entra solo si cabe.
+ *   recuerda para el siguiente; un poder recien comprado entra solo si cabe. Desde T-081 (IG-04) se elige entre los inventos
+ *   y los ingenios de Ada que se tienen (`Wallet.devices`, que se fabrican en su Taller: `workshop.ts`).
  *
  * Las reglas son puras: reciben lo que tiene el jugador (`Wallet`, parte de su progreso) y devuelven lo nuevo. Si algo no se
  * puede, devuelven lo mismo: dos clics seguidos nunca cobran dos veces ni dejan el saldo en negativo.
  */
 import { POWER_LEVELS, POWERS, SHOP } from '../config/balance';
-import { POWER_IDS, isPowerId, isPowerLevel, isPowerMilestone, type CarriedPower, type PowerId } from './powers';
+import {
+  INVENTION_IDS,
+  POWER_IDS,
+  isDeviceId,
+  isInventionId,
+  isPowerId,
+  isPowerLevel,
+  isPowerMilestone,
+  type CarriedPower,
+  type DeviceId,
+  type InventionId,
+  type PowerId,
+} from './powers';
 import { isGreenhouseOpen } from './route';
 
 /** Lo que tiene el jugador para la tienda. Es parte de su progreso permanente (`Progress`, ADR-0014). */
 export interface Wallet {
   /** Semillas: entero, de 0 al maximo (T-020). */
   readonly seeds: number;
-  /** Poderes comprados y su nivel, del 1 al maximo. El que no esta, no se tiene. */
-  readonly powers: Readonly<Partial<Record<PowerId, number>>>;
-  /** Los que se llevan al siguiente brote, en el orden del panel: solo comprados y como mucho `POWERS.maxCarried`. */
+  /** Inventos fabricados y su nivel, del 1 al maximo. El que no esta, no se tiene. */
+  readonly powers: Readonly<Partial<Record<InventionId, number>>>;
+  /** Ingenios de Ada fabricados en su Taller (T-081), en su orden. No tienen nivel. */
+  readonly devices: readonly DeviceId[];
+  /**
+   * Los que se llevan al siguiente brote, inventos e ingenios, en el orden del panel: solo los que se tiene y como mucho
+   * `POWERS.maxCarried`.
+   */
   readonly carried: readonly PowerId[];
 }
 
@@ -39,14 +57,20 @@ export function opensShop(outbreak: string, replay: boolean): boolean {
   return !replay && isShopOpen([outbreak]);
 }
 
-/** Nivel del poder `id` del jugador, o null si no lo tiene. */
+/** Nivel del poder `id` del jugador, o null si no lo tiene. Un ingenio que tiene (T-081) va siempre en el 1. */
 export function ownedLevel(wallet: Wallet, id: PowerId): number | null {
+  if (isDeviceId(id)) return wallet.devices.includes(id) ? 1 : null;
   const level = wallet.powers[id];
   return level === undefined ? null : level;
 }
 
-/** Poderes que tiene, en el orden del panel. */
-export function ownedPowers(wallet: Wallet): PowerId[] {
+/** Inventos que tiene, en el orden del panel: lo que cuenta para el precio del siguiente (T-02). */
+export function ownedPowers(wallet: Wallet): InventionId[] {
+  return INVENTION_IDS.filter((id) => ownedLevel(wallet, id) !== null);
+}
+
+/** Todo lo que puede llevar al brote, inventos e ingenios (T-081), en el orden del panel. */
+export function carriable(wallet: Wallet): PowerId[] {
   return POWER_IDS.filter((id) => ownedLevel(wallet, id) !== null);
 }
 
@@ -63,20 +87,20 @@ export function upgradeCost(level: number): number {
 /** Por que no se puede comprar o mejorar un poder: ya lo tiene, aun no lo tiene, esta en el maximo o faltan semillas. */
 export type ShopBlocker = 'owned' | 'not-owned' | 'max-level' | 'seeds';
 
-export function buyBlocker(wallet: Wallet, id: PowerId): ShopBlocker | null {
+export function buyBlocker(wallet: Wallet, id: InventionId): ShopBlocker | null {
   if (ownedLevel(wallet, id) !== null) return 'owned';
   const price = nextPowerPrice(wallet);
   return price === null ? 'owned' : wallet.seeds < price ? 'seeds' : null;
 }
 
 /** Lo que costaria mejorar ahora el poder `id`: el siguiente nivel y su precio. Null si no lo tiene o ya esta en el maximo. */
-export function nextUpgrade(wallet: Wallet, id: PowerId): { level: number; cost: number } | null {
+export function nextUpgrade(wallet: Wallet, id: InventionId): { level: number; cost: number } | null {
   const level = ownedLevel(wallet, id);
   if (level === null || level >= POWER_LEVELS.max) return null;
   return { level: level + 1, cost: upgradeCost(level + 1) };
 }
 
-export function upgradeBlocker(wallet: Wallet, id: PowerId): ShopBlocker | null {
+export function upgradeBlocker(wallet: Wallet, id: InventionId): ShopBlocker | null {
   const level = ownedLevel(wallet, id);
   if (level === null) return 'not-owned';
   const next = nextUpgrade(wallet, id);
@@ -85,13 +109,13 @@ export function upgradeBlocker(wallet: Wallet, id: PowerId): ShopBlocker | null 
 }
 
 /** En el orden del panel y sin repetir. */
-const inPanelOrder = (ids: readonly PowerId[]): PowerId[] => POWER_IDS.filter((id) => ids.includes(id));
+export const inPanelOrder = (ids: readonly PowerId[]): PowerId[] => POWER_IDS.filter((id) => ids.includes(id));
 
 /**
  * Compra el poder `id`: descuenta su precio y lo deja en el nivel 1. Si cabe, va directo a lo que se lleva al siguiente
  * brote (lo recien comprado se quiere probar). Si no se puede comprar, devuelve lo mismo.
  */
-export function buyPower<W extends Wallet>(wallet: W, id: PowerId): W {
+export function buyPower<W extends Wallet>(wallet: W, id: InventionId): W {
   const price = nextPowerPrice(wallet);
   if (buyBlocker(wallet, id) !== null || price === null) return wallet;
   const carried = wallet.carried.length < POWERS.maxCarried ? inPanelOrder([...wallet.carried, id]) : wallet.carried;
@@ -99,7 +123,7 @@ export function buyPower<W extends Wallet>(wallet: W, id: PowerId): W {
 }
 
 /** Mejora el poder `id` un nivel: descuenta el precio del nivel nuevo. Si no se puede, devuelve lo mismo. */
-export function upgradePower<W extends Wallet>(wallet: W, id: PowerId): W {
+export function upgradePower<W extends Wallet>(wallet: W, id: InventionId): W {
   const next = nextUpgrade(wallet, id);
   if (upgradeBlocker(wallet, id) !== null || !next) return wallet;
   return { ...wallet, seeds: wallet.seeds - next.cost, powers: { ...wallet.powers, [id]: next.level } };
@@ -129,28 +153,35 @@ export function carriedLoadout(wallet: Wallet): CarriedPower[] {
   });
 }
 
-/** Lo que cuesta la tienda entera: los tres poderes y todas sus mejoras. Sirve para medirla contra lo que dan los brotes. */
+/**
+ * Lo que cuesta la tienda entera: los tres inventos y todas sus mejoras (los ingenios se pagan con engranajes). Sirve para
+ * medirla contra lo que dan los brotes.
+ */
 export function shopTotal(): number {
   let total = SHOP.powerPrices.reduce((sum, price) => sum + price, 0);
-  for (let level = 2; level <= POWER_LEVELS.max; level++) total += POWER_IDS.length * upgradeCost(level);
+  for (let level = 2; level <= POWER_LEVELS.max; level++) total += INVENTION_IDS.length * upgradeCost(level);
   return total;
 }
 
 // ---------------------------------------------------------------------------
 // Lo guardado (lo usa `progress.ts` al leer el progreso)
 
-/** Poderes comprados de lo guardado: cada uno con un nivel que existe. Lo demas se pierde. */
-export function sanitizeOwned(value: unknown): Partial<Record<PowerId, number>> {
-  const owned: Partial<Record<PowerId, number>> = {};
+/** Inventos fabricados de lo guardado: cada uno con un nivel que existe. Lo demas se pierde. */
+export function sanitizeOwned(value: unknown): Partial<Record<InventionId, number>> {
+  const owned: Partial<Record<InventionId, number>> = {};
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return owned;
   for (const [id, level] of Object.entries(value)) {
-    if (isPowerId(id) && isPowerLevel(level)) owned[id] = level;
+    if (isInventionId(id) && isPowerLevel(level)) owned[id] = level;
   }
   return owned;
 }
 
-/** Los que se llevan, de lo guardado: solo comprados, sin repetir, en el orden del panel y como mucho el maximo. */
-export function sanitizeCarried(value: unknown, owned: Partial<Record<PowerId, number>>): PowerId[] {
+/**
+ * Los que se llevan, de lo guardado: solo los que se tienen (inventos de `owned` o ingenios de `devices`, T-081), sin
+ * repetir, en el orden del panel y como mucho el maximo.
+ */
+export function sanitizeCarried(value: unknown, owned: Partial<Record<InventionId, number>>, devices: readonly DeviceId[] = []): PowerId[] {
   const listed: unknown[] = Array.isArray(value) ? value : [];
-  return inPanelOrder(listed.filter((id): id is PowerId => isPowerId(id) && owned[id] !== undefined)).slice(0, POWERS.maxCarried);
+  const has = (id: PowerId) => (isDeviceId(id) ? devices.includes(id) : owned[id] !== undefined);
+  return inPanelOrder(listed.filter((id): id is PowerId => isPowerId(id) && has(id))).slice(0, POWERS.maxCarried);
 }

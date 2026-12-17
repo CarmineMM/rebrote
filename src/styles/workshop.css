@@ -118,6 +118,18 @@
 .shop-price .gear-icon { width: 18px; height: 18px; }
 .shop-price.is-short .gear-icon { filter: grayscale(0.6); }
 
+/* Los ingenios (T-081): debajo de las mejoras, dos chapas lado a lado con su dibujo (el del panel de la partida). */
+.wshop-group { margin-top: 14px; color: #b8d2f2; }
+.wshop .wshop-devices-hint { margin: 0 0 8px; text-align: left; }
+.wshop-devices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.wshop-device-art { display: grid; place-items: center; width: 48px; height: 48px; margin-top: 8px; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35)); }
+.wshop-device-art .power-icon { width: 48px; height: 48px; }
+.wshop-device.is-owned .wshop-device-art { animation: icon-wiggle 2.4s calc(var(--i, 0) * -1.1s) ease-in-out infinite; }
+.wshop-owned {
+  padding: 1px 9px; border-radius: 999px; background: #2c4669; color: #dbe7f6; border: 1px solid #18263c;
+  font-size: 0.7rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+}
+
 @media (max-height: 760px) {
   .wshop-bench { min-height: calc(220px * var(--k)); }
   .wshop-upgrades { gap: 8px; }
@@ -129,6 +141,10 @@
   .wshop-offer { grid-template-columns: minmax(0, 1fr); }
   .wshop-icon { display: none; }
   .wshop .plab-about { display: none; }
+  .wshop-device-art { display: none; }
+  .wshop-group { margin-top: 8px; }
+  .wshop .wshop-devices-hint { display: none; }
+  .wshop-devices { gap: 8px; }
   .wshop-steps .gear-icon { width: 14px; height: 14px; }
   .gears-earned { margin: 0 0 10px; padding: 4px 12px; }
   .gears-earned strong { font-size: 1.2rem; }

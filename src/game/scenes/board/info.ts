@@ -10,7 +10,8 @@ import { isEnraged } from '../../core/combat';
 import { coveredIds } from '../../core/cover';
 import { crossbowAt, iceAt, mineAt, plantAt, wallAt, type MatchState } from '../../core/match';
 import { infuseFeature, isUnlocked, levelCap } from '../../core/rounds';
-import { crossbowInfo, enemyInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
+import { caltropsAt } from '../../core/devices';
+import { caltropsInfo, crossbowInfo, enemyInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
 import { hasUpgrades } from '../../core/workshop';
 import { crossbowLook } from '../../view/crossbowArt';
 import type { PortraitSubject } from '../../view/portrait';
@@ -56,6 +57,11 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
     if (!crossbow) return null;
     data = crossbowInfo(crossbow, target.cell, match.upgrades);
     subject = hasUpgrades(match.upgrades) ? { kind: 'crossbow', look: crossbowLook(match.upgrades) } : { kind: 'crossbow' };
+  } else if (target.kind === 'caltrops') {
+    const patch = caltropsAt(match, target.cell);
+    if (!patch) return null;
+    data = caltropsInfo(patch, target.cell);
+    subject = { kind: 'caltrops' };
   } else if (target.kind === 'ice') {
     const block = iceAt(match, target.cell);
     if (!block) return null;

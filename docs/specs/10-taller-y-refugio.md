@@ -215,15 +215,17 @@ Decidido por Carmine en lo grueso: especiales nuevos, como la granada, el muro d
 - **Un carrito o una moto** que recorre un carril y hace daño a los enemigos por los que pasa.
 - **Un camino de púas,** como los que usa la policía para parar coches: se coloca como el muro de hielo y hace un daño moderado a los enemigos que pasan por encima. Dura algo más que el muro de hielo (que dura 30 s).
 
-Carmine aceptó la rueda dentada el 15 dic 2026. Lo demás se decide en T-081, que tiene también sus números:
+Carmine aceptó la rueda dentada el 15 dic 2026 y el 17 dic 2026, con la recomendación, todo lo demás (IG-02 a IG-09 en T-081, con sus números). Hecho en T-081 (0.30.0); reglas en `mecanicas/artilugios.md` ("Los ingenios de Ada").
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | IG-01 | El carrito se parece a algo muy conocido de otro juego: el cortacésped que barre un carril | **Cerrada (15 dic 2026):** una rueda dentada gigante que Ada echa a rodar por el carril que elige el jugador. La lanza el jugador cuando quiere, hace daño al pasar sin matar de golpe y no parece un vehículo | Cerrada | **Carmine (15 dic 2026)** |
-| IG-02 | Las púas también tienen un pariente en otro juego: una planta de pinchos que daña a quien la pisa | a) Abrojos de chatarra, sin nada vivo, que se gastan con el tiempo y no se siembran como planta; b) descartarlas | a): es un recurso común de los juegos de defensa, y como ingenio temporal de Ada se aleja bastante | Carmine |
-| IG-03 | ¿Cómo se llaman estos especiales? | a) Ingenios (los de Ada), y los de Patty siguen siendo inventos; b) inventos todos | a) | Carmine |
-| IG-04 | ¿Cuántos se llevan a un brote? | a) Los 2 de siempre, a elegir entre inventos e ingenios; b) 2 inventos y 1 ingenio | a): obliga a elegir, que es lo que se busca | Carmine |
-| IG-05 | ¿A quién no afectan? | Propuesta: ninguno de los dos toca a lo que va por el aire o bajo tierra | La propuesta | Carmine |
+| IG-02 | Las púas también tienen un pariente en otro juego: una planta de pinchos que daña a quien la pisa | **Cerrada (17 dic 2026):** a) abrojos de chatarra, sin nada vivo, que se gastan con el tiempo y no se siembran como planta | a) | **Carmine (17 dic 2026)** |
+| IG-03 | ¿Cómo se llaman estos especiales? | **Cerrada (17 dic 2026):** a) ingenios (los de Ada); los de Patty siguen siendo inventos | a) | **Carmine (17 dic 2026)** |
+| IG-04 | ¿Cuántos se llevan a un brote? | **Cerrada (17 dic 2026):** a) los 2 de siempre, a elegir entre inventos e ingenios | a) | **Carmine (17 dic 2026)** |
+| IG-05 | ¿A quién no afectan? | **Cerrada (17 dic 2026):** ninguno de los dos toca a lo que va por el aire o bajo tierra; a los ocultos y a los jefes, sí | La propuesta | **Carmine (17 dic 2026)** |
+
+IG-06 a IG-09 (los números de la rueda y los abrojos, sin niveles, y su aspecto: las a), elegidas por Carmine el 17 dic 2026 en `/proposals/artilugios.html`) están en T-081. Simulación en `mecanicas/artilugios.md`.
 
 ## Para más adelante (solo anotado)
 
@@ -270,4 +272,4 @@ De la parte 1, en T-073 (EN-01 a EN-09, cerradas). De las partes 2 y 3:
 | T-075 | "Ada confía": las viñetas y el Refugio con supervivientes, sitio y el semillero |
 | T-076 | Encontrar supervivientes, los exploradores y enviar a alguien a otro refugio |
 | T-077 | El banco del taller y los recaderos (hecha el 16 dic 2026, 0.25.0) |
-| T-081 | Los ingenios de Ada: la rueda dentada y los abrojos |
+| T-081 | Los ingenios de Ada: la rueda dentada y los abrojos (hecha el 17 dic 2026, 0.30.0) |

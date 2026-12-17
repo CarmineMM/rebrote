@@ -33,6 +33,9 @@
  * seguir montando: con `crossbows`, una ballesta en ese carril; si no, o si ya la tiene, fuego en la disparadora mas adelantada
  * del carril, que la quemadura no mira el escudo (`columnAnswer`).
  *
+ * Los ingenios de Ada (T-081, `deviceBot.ts`): con `devices`, la partida trae la rueda dentada y los abrojos, y antes que nada
+ * los usa en el ataque si merece la pena.
+ *
  * Contra Chernobyl (T-080, `smelterBot.ts`): ninguno siembra, monta, infunde ni sube de nivel en una casilla fundida ni en
  * las que va a fundir (las de su camino desde la que brilla hasta el), y con lo que tiene en la casilla que brilla decide a
  * ultima hora si lo arranca o deja que lo funda, segun le convenga (`glowUproot`).
@@ -54,6 +57,7 @@ import { NO_UPGRADES, type Upgrades } from '../core/workshop';
 import { NO_JOBS } from '../core/refuge';
 import { NO_RESEARCH, type ResearchId } from '../core/research';
 import { clearedGlowing, glowUproot, smelterBlocks } from './smelterBot';
+import { DEVICE_LOADOUT, caltropsMove, wheelMove } from './deviceBot';
 
 export interface BotStyle {
   readonly name: string;
@@ -90,6 +94,8 @@ export interface BotStyle {
    * la usa aunque este desbloqueada.
    */
   readonly crossbows?: boolean;
+  /** Los ingenios de Ada (T-081): la partida trae la rueda y los abrojos y los usa en el ataque (`deviceBot.ts`). */
+  readonly devices?: boolean;
 }
 
 /**
@@ -532,6 +538,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
   const mining = style.mines && isBossRound(state.outbreak, state.round.index) ? 4 * 75 : 0;
   const reserve = style.shields === 'always' && shieldsReady ? 150 : saving + mining;
   const moves: Move[] = [
+    ...(style.devices ? [wheelMove, caltropsMove] : []),
     glowUproot,
     dodgeStatue(style),
     statueDoor(style),
@@ -646,7 +653,8 @@ export function simulate(
 ): SimResult {
   const random = seeded(seed);
   const carried: Feature[] = style.crossbows ? ['crossbow'] : [];
-  return playOn(createMatch(undefined, 0, outbreak, false, undefined, baseLevel, carried, upgrades, NO_JOBS, research), style, random, random);
+  const loadout = style.devices ? DEVICE_LOADOUT : undefined;
+  return playOn(createMatch(undefined, 0, outbreak, false, loadout, baseLevel, carried, upgrades, NO_JOBS, research), style, random, random);
 }
 
 /**

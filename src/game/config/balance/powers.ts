@@ -15,8 +15,11 @@ export const POWERS = {
   chargesPerMatch: 1,
   /** Cuantos se llevan a una partida (O-02). */
   maxCarried: 2,
-  /** Si se puede usar en la preparacion (O-07): solo recolocar; la granada y el muro, en el ataque. */
-  usableInPrep: { relocate: true, grenade: false, iceWall: false },
+  /**
+   * Si se puede usar en la preparacion (O-07): solo recolocar; la granada y el muro, en el ataque. Los ingenios de Ada
+   * (T-081), la rueda dentada y los abrojos, tambien solo en el ataque.
+   */
+  usableInPrep: { relocate: true, grenade: false, iceWall: false, gearWheel: false, caltrops: false },
 } as const;
 
 /**

@@ -571,3 +571,37 @@ describe('brote 7: Chernobyl, el Fundidor (T-080)', () => {
     });
   }
 });
+
+/**
+ * Los ingenios de Ada en los brotes 1 a 7 (T-081): el bot de referencia de cada brote, sin y con la rueda dentada y los
+ * abrojos (`deviceBot.ts`). Sin ellos, todo da lo mismo que antes: la partida no los trae. Lo que da esta en
+ * `docs/specs/10-taller-y-refugio.md` ("Simulación (T-081)").
+ */
+describe('los ingenios de Ada en los brotes 1 a 7 (T-081)', () => {
+  const REFERENCE: ReadonlyArray<readonly [OutbreakId, BotStyle, number]> = [
+    [FIRST_OUTBREAK, SHIELDLESS, 1],
+    ['elkCloner', SHIELDED_STRONG, 1],
+    ['brain', SHIELDED_STRONG, 3],
+    ['morris', AREA_STRONG, 3],
+    ['michelangelo', STATUE_DODGE, 3],
+    ['melissa', MELISSA_BOT, 3],
+    ['chernobyl', CHERNOBYL_BOT, 5],
+  ];
+  for (const [outbreak, style, baseLevel] of REFERENCE) {
+    it(`${outbreak}: sin y con ingenios (se anota)`, () => {
+      const withDevices: BotStyle = { ...style, name: `${style.name}, con ingenios`, devices: true };
+      const summary = (results: readonly SimResult[]) => {
+        const wins = results.filter((r) => r.outcome === 'won').length;
+        const time = minutes(results.reduce((sum, r) => sum + r.timeMs, 0) / results.length);
+        const fights = results.flatMap((r) => (r.bossFightMs === null ? [] : [r.bossFightMs]));
+        const fight = fights.length ? Math.round(fights.reduce((a, b) => a + b, 0) / fights.length / 1000) : 0;
+        const lives = Math.round((results.reduce((sum, r) => sum + r.lives, 0) / results.length) * 10) / 10;
+        return `${wins} de ${RUNS} en ${time} min (combate final ${fight} s, ${lives} vidas de media)`;
+      };
+      const without = play(outbreak, style, baseLevel);
+      const devices = play(outbreak, withDevices, baseLevel);
+      console.log(`\n${outbreak} · ingenios · bot ${style.name} · nivel base ${baseLevel}: sin ellos ${summary(without)}; con ellos ${summary(devices)}`);
+      expect(devices).toHaveLength(RUNS);
+    });
+  }
+});

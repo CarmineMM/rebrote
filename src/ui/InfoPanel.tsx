@@ -20,7 +20,7 @@ export function InfoPanel({ info, onClose }: InfoPanelProps) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
   const { level, hp } = info;
-  const life = hp.max > 0 ? hp.current / hp.max : 0;
+  const life = hp && hp.max > 0 ? hp.current / hp.max : 0;
   const t = useText();
 
   // El foco va al boton de cerrar: Enter tambien cierra.
@@ -56,15 +56,18 @@ export function InfoPanel({ info, onClose }: InfoPanelProps) {
               </span>
             </p>
           )}
-          <div className="info-hp" role="meter" aria-label={t.info.hp} aria-valuemin={0} aria-valuemax={hp.max} aria-valuenow={hp.current}>
-            <span className="info-hp-heart" aria-hidden="true" />
-            <span className="info-hp-bar">
-              <span className={`info-hp-fill${life <= 0.3 ? ' is-low' : ''}`} style={{ '--life': life } as CSSProperties} />
-            </span>
-            <span className="info-hp-value">
-              {hp.current} / {hp.max}
-            </span>
-          </div>
+          {/* Lo que no tiene vida (los abrojos de Ada, T-081) no lleva barra. */}
+          {hp && (
+            <div className="info-hp" role="meter" aria-label={t.info.hp} aria-valuemin={0} aria-valuemax={hp.max} aria-valuenow={hp.current}>
+              <span className="info-hp-heart" aria-hidden="true" />
+              <span className="info-hp-bar">
+                <span className={`info-hp-fill${life <= 0.3 ? ' is-low' : ''}`} style={{ '--life': life } as CSSProperties} />
+              </span>
+              <span className="info-hp-value">
+                {hp.current} / {hp.max}
+              </span>
+            </div>
+          )}
           {info.tags.length > 0 && (
             <ul className="info-tags">
               {info.tags.map((tag) => (

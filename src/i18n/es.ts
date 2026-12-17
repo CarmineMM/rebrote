@@ -395,12 +395,17 @@ export const es = {
     /** Panel izquierdo de los inventos (T-021, T-036: antes "poderes"). */
     powers: {
       label: 'Inventos',
-      names: { relocate: 'Recolocar', grenade: 'Granada', iceWall: 'Muro de hielo' },
+      /** Los inventos de Patty y, desde T-081, los ingenios de Ada. */
+      names: { relocate: 'Recolocar', grenade: 'Granada', iceWall: 'Muro de hielo', gearWheel: 'Rueda dentada', caltrops: 'Abrojos' },
       help: {
         relocate: 'Recolocar: lleva una disparadora a otra casilla, tal como está',
         grenade: (countdown: string) => `Granada: lánzala a una casilla; explota a los ${countdown} y daña a todos los de alrededor`,
         iceWall: (blocks: number, time: string) => `Muro de hielo: ${blocks} bloques que cortan el paso durante ${time}`,
+        gearWheel: (damage: number) => `Rueda dentada: Ada la echa a rodar por un carril y quita ${damage} a cada enemigo que cruza`,
+        caltrops: (dps: number, time: string) => `Abrojos: tres casillas de pinchos que quitan ${dps} por segundo a quien los pisa durante ${time}`,
       },
+      /** En lugar del nivel, para un ingenio de Ada (T-081): no tiene niveles. */
+      device: 'Ingenio',
       /** El nivel del poder (T-022), en la pastilla de su boton y en su ayuda. */
       level: (level: number) => `Nivel ${level}`,
       charges: (count: number) => (count === 1 ? '1 carga' : `${count} cargas`),
@@ -653,6 +658,8 @@ export const es = {
       relocate: 'Recolocar',
       grenade: 'Granada',
       iceWall: 'Muro de hielo',
+      gearWheel: 'Rueda dentada',
+      caltrops: 'Abrojos',
     },
     next: 'Siguiente',
     done: '¡Entendido!',
@@ -722,6 +729,13 @@ export const es = {
       },
       iceWall: {
         place: 'En el ataque: bloques que cortan el paso',
+      },
+      // T-081: los ingenios de Ada.
+      gearWheel: {
+        roll: 'En el ataque: elige un carril y ¡a rodar!',
+      },
+      caltrops: {
+        scatter: 'En el ataque: pinchan a quien los pisa',
       },
     },
     /** Pista de la moneda en el suelo (G-08). */
@@ -1103,9 +1117,9 @@ export const es = {
    */
   workshop: {
     title: 'Taller de Ada',
-    hint: 'Ada mejora tus artilugios con engranajes. Lo mejorado es para siempre y llega a tu siguiente partida.',
-    /** El rotulo del Taller en el plano del Invernadero cuando hay una mejora que ya se puede pagar. */
-    ready: 'Hay algo que mejorar',
+    hint: 'Ada mejora tus artilugios y fabrica ingenios con engranajes. Es para siempre y llega a tu siguiente partida.',
+    /** El rotulo del Taller en el plano del Invernadero cuando hay una mejora o un ingenio (T-081) que ya se puede pagar. */
+    ready: 'Hay algo que hacer',
     gadget: 'Ballesta',
     names: { cord: 'Cuerda', bolt: 'Virote' },
     about: {
@@ -1128,6 +1142,22 @@ export const es = {
     noGears: 'Te faltan engranajes',
     price: (amount: string, count: number) => (count === 1 ? '1 engranaje' : `${amount} engranajes`),
     upgraded: (step: number) => `¡Paso ${step}!`,
+    /** Los ingenios de Ada (T-081): especiales de un uso, sin niveles, que se llevan al brote como los inventos. */
+    devices: {
+      title: 'Ingenios',
+      hint: (max: number) => `De un uso, como los inventos: antes de cada brote eliges hasta ${max} entre unos y otros.`,
+      about: {
+        gearWheel: 'Ada la echa a rodar por el carril que elijas: pasa por encima de los enemigos y no toca tus plantas.',
+        caltrops: 'Estrellas de chapa que se tiran en tres casillas: pinchan a quien camina por encima.',
+      },
+      stats: {
+        gearWheel: (damage: number) => `${damage} de daño a cada enemigo que cruza`,
+        caltrops: (dps: number, time: string) => `${dps} de daño por segundo · duran ${time}`,
+      },
+      build: 'Fabricar',
+      owned: { gearWheel: 'Tuya', caltrops: 'Tuyos' },
+      built: '¡Listo!',
+    },
   },
 
   /**
@@ -1270,6 +1300,8 @@ export const es = {
   /** Antes de empezar un brote (T-022, T-04): que inventos se llevan. */
   loadout: {
     title: 'Inventos del brote',
+    /** Con algun ingenio de Ada (T-081), que tambien se elige aqui. */
+    titleWithDevices: 'Inventos e ingenios',
     hint: (max: number) => `Elige hasta ${max}. Traen sus cargas a la partida.`,
     count: (chosen: number, max: number) => `Llevas ${chosen} de ${max}`,
     full: (max: number) => `Ya llevas ${max}: deja otro antes`,
@@ -1627,6 +1659,10 @@ export const es = {
       /** Muro de hielo del poder (T-021): cuando se derrite. */
       melts: 'Se derrite',
       meltsIn: (time: string) => `Dentro de ${time}`,
+      /** Los abrojos de Ada (T-081): cuanto pinchan y cuando se gastan. */
+      pricks: 'Pinchan',
+      pricksValue: (dps: number) => `${dps} por segundo a quien los pisa`,
+      wearsOut: 'Se gastan',
       /** La ballesta (T-064): su virote, entero al primero, y a cuantos atraviesa detras ("un tercio": `CROSSBOW.pierceShare`). */
       toFirst: (damage: string) => `${damage} al primero`,
       pierces: 'Atraviesa',
@@ -1684,6 +1720,8 @@ export const es = {
       crumbling: '¡A punto de romperse!',
       /** Muro de hielo del poder (T-021) en sus ultimos segundos. */
       melting: '¡Derritiéndose!',
+      /** Los abrojos de Ada (T-081) en sus ultimos segundos. */
+      wearing: '¡Gastándose!',
       /** Tropas del brote 3 (T-038): oculta (las plantas no la ven) o descubierta. */
       hidden: 'Oculto: las plantas no lo ven',
       revealed: 'Descubierto',
@@ -1743,6 +1781,12 @@ export const es = {
       title: 'Muro de hielo',
       subtitle: 'Invento: se derrite',
       about: (time: string) => `Corta el paso: los enemigos se paran a morderlo, y para los disparos y los versos que iban a lo de detrás. Dura ${time}.`,
+    },
+    /** Los abrojos de Ada (T-081). */
+    caltrops: {
+      title: 'Abrojos',
+      subtitle: 'Ingenio de Ada: se gastan',
+      about: 'Estrellas de chapa en el suelo: no paran a nadie, pero pinchan a quien camina por encima. Nadie los muerde y ahí no se siembra mientras estén. Lo que va por el aire o bajo tierra no los pisa.',
     },
     mine: {
       title: { fire: 'Mina de fuego', ice: 'Mina de hielo' },

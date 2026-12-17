@@ -10,7 +10,7 @@ import { FIRST_OUTBREAK, roundCount } from '../core/outbreaks';
 import { createIceBlock } from '../core/powers';
 import { stepRound, type RoundEvent } from '../core/rounds';
 import { landStatue, wakeStatue } from '../core/statue';
-import { KEY_EVERY, VOICE_EVERY, actionCue, combatCues, findsCues, gearsCue, keystrokeCue, mineTicks, refugeCue, roundCues, runnersCue, shopCue, voiceCue, workshopCue } from './cues';
+import { KEY_EVERY, VOICE_EVERY, actionCue, buildCue, combatCues, findsCues, gearsCue, keystrokeCue, mineTicks, refugeCue, roundCues, runnersCue, shopCue, voiceCue, workshopCue } from './cues';
 import { panAt } from './voices';
 
 const ids = (cues: ReadonlyArray<{ id: string }>) => cues.map((cue) => cue.id);
@@ -722,5 +722,32 @@ describe('la ballesta de Ada (T-064)', () => {
   it('rota a mordiscos suena a madera que se parte, como el muro', () => {
     const cell = { lane: 1, col: 3 };
     expect(ids(combatCues([{ type: 'plantDestroyed', cell }], crossbowAt(empty, cell)))).toEqual(['wallBreak']);
+  });
+});
+
+describe('los ingenios de Ada (T-081)', () => {
+  const state = createMatch(0, 0, 'melissa');
+
+  it('echar a rodar la rueda y tirar los abrojos suenan desde su columna', () => {
+    expect(actionCue({ type: 'power', power: 'gearWheel' }, 0)?.id).toBe('wheelRoll');
+    expect(actionCue({ type: 'power', power: 'caltrops' }, 6)?.id).toBe('caltropsDrop');
+    expect(actionCue({ type: 'power', power: 'caltrops' }, 6)?.pan).toBe(actionCue({ type: 'uproot' }, 6)?.pan);
+  });
+
+  it('cada golpe de la rueda y cada enemigo que empieza a pisar los abrojos suenan donde pasa; que se gasten, no', () => {
+    const events: CombatEvent[] = [
+      { type: 'wheelHit', wheelId: 1, enemyId: 2, damage: 150, at: { x: 4.2, y: 2.5 } },
+      { type: 'caltropsStepped', enemyId: 3, cell: { lane: 1, col: 6 } },
+      { type: 'caltropsGone', cell: { lane: 1, col: 6 }, molten: false },
+      { type: 'wheelGone', wheelId: 1 },
+    ];
+    const cues = combatCues(events, state);
+    expect(ids(cues)).toEqual(['wheelHit', 'caltropsStep']);
+    expect(cues[0].pan).toBe(panAt(4.2, BOARD.columns));
+    expect(cues[1].pan).toBe(panAt(6.5, BOARD.columns));
+  });
+
+  it('fabricar uno en el Taller suena como mejorar', () => {
+    expect(buildCue()).toEqual({ id: 'workshopUpgrade', pan: 0 });
   });
 });

@@ -34,6 +34,7 @@ import { loadoutSlots, type CarriedPower, type PowerSlot } from './powers';
 import { createRound, infuseFeature, isUnlocked, levelCap, levelCapRaisedAfter, sowFeature, type Feature, type RoundState } from './rounds';
 import { newMatchSeeds, type MatchSeeds } from './seeds';
 import { isMolten } from './smelter';
+import { caltropsAt, type Caltrops, type GearWheel } from './devices';
 import { statueBlocks } from './statue';
 
 /**
@@ -125,6 +126,13 @@ export interface MatchState {
   readonly verses: readonly Verse[];
   /** Granadas lanzadas con el poder (T-021): en vuelo o contando para explotar. */
   readonly grenades: readonly Grenade[];
+  /** Ruedas dentadas de Ada que ruedan por su carril (T-081). */
+  readonly wheels: readonly GearWheel[];
+  /**
+   * Abrojos de Ada en el tablero (T-081), uno por casilla: no son lo sembrado (nadie los muerde), pero ahi no se siembra, no se
+   * monta ni se recoloca mientras estan.
+   */
+  readonly caltrops: readonly Caltrops[];
   /** Poderes que lleva la partida, en el orden del panel, con sus cargas (T-021). Vacio: sin panel. */
   readonly powers: readonly PowerSlot[];
   /**
@@ -220,6 +228,8 @@ export function createMatch(
     spits: [],
     verses: [],
     grenades: [],
+    wheels: [],
+    caltrops: [],
     powers: loadoutSlots(loadout),
     baseLevel,
     upgrades: { ...upgrades },
@@ -380,6 +390,8 @@ export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay 
   if (statueBlocks(state, cell)) return sow('occupied');
   // Chernobyl (T-080, CH-07): en la casilla fundida no se siembra ni se monta nada.
   if (isMolten(state, cell)) return sow('molten');
+  // Mientras hay abrojos de Ada (T-081), ahi tampoco.
+  if (caltropsAt(state, cell)) return sow('occupied');
   const sown = sownAt(state, cell);
   if (!sown) {
     if (!isUnlocked(state, sowFeature(card))) return sow('locked');

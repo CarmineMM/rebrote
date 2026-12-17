@@ -16,7 +16,6 @@ import { BOARD, LIMITS, MINE, SHIELD } from '../config/balance';
 import { cellAt, cellCenter, type BoardPoint, type Cell } from '../core/board';
 import { enemyMaxHp, enemyReward, isBoss, isDefeated, spawnEnemy, stepCombat, type BossKind, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
 import { coveredIds } from '../core/cover';
-import { isMolten } from '../core/smelter';
 import { rollKillReward, stepIncome } from '../core/economy';
 import {
   cardElement,
@@ -55,18 +54,17 @@ import type { Crossbow } from '../core/gadgets';
 import type { Upgrades } from '../core/workshop';
 import {
   ICE_WALL_MAX_SPAN,
-  grenadeAt,
   grenadeBlocker,
   iceWallBlocker,
-  iceWallCellsIn,
   placeIceWall,
   powerBlocker,
-  powerLevel,
   relocateBlocker,
   relocateSourceBlocker,
   relocatePlant,
   throwGrenade,
+  isDeviceId,
   type CarriedPower,
+  type DeviceId,
   type PowerId,
 } from '../core/powers';
 import { FIRST_OUTBREAK, outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
@@ -117,8 +115,8 @@ import { CrossbowView, carriedCrossbow, crossbowLook } from '../view/crossbowVie
 import { ElkClonerView } from '../view/elkClonerView';
 import { Effects, type FloatTextOptions } from '../view/effects';
 import { DRAG_LOOK, FusionDragView, carriedMine, carriedShooter, carriedWall, dragGround } from '../view/fusionDragView';
-import { GrenadeView, grenadeFoot, grenadeScale } from '../view/grenadeView';
-import { ICE_LOOK, IceBlockView, iceBlockScale } from '../view/iceWallView';
+import { GrenadeView } from '../view/grenadeView';
+import { ICE_LOOK, IceBlockView } from '../view/iceWallView';
 import { DEPTH, SCENERY, entityDepth, perspective } from '../view/layout';
 import { MineView, mineAreaColor, mineScale } from '../view/mineView';
 import { WallView, wallScale } from '../view/wallView';
@@ -130,11 +128,9 @@ import { SpitView } from '../view/spitView';
 import { VerseView } from '../view/verseView';
 import {
   CROSSBOW_SIZE,
-  GRENADE_SIZE,
   ICE_BLOCK_SIZE,
   MINE_SIZE,
   SHOOTER_SIZE,
-  TEX,
   WALL_SIZE,
   iceBlockTexture,
   registerTextures,
@@ -159,6 +155,9 @@ import { bossInfo, overloadInfo, powersInfo, roundInfo } from './board/hud';
 import { DEBUG, LOOK } from './board/look';
 import { stressMatch } from './board/stress';
 import { SmelterStage, moltenLabelAt } from './board/smelterStage';
+import { DeviceStage } from './board/deviceStage';
+import { caltropsAt } from '../core/devices';
+import { aimGrenade, aimIceWall } from './board/powerAim';
 import { SleeperStage } from './board/sleepers';
 import { cellKey, infoKey, keyCell, sameCell, type InfoTarget, type PlantDrag, type PlantPress, type Relocation, type SownInfoKind } from './board/state';
 
@@ -209,6 +208,8 @@ export class BoardScene extends Phaser.Scene {
   /** La casilla agrietada a la que saltara la estatua de Michelangelo (T-056, MI-06): solo en su brote. */
   private sleepers: SleeperStage | null = null;
   private smelter: SmelterStage | null = null;
+  /** Los ingenios de Ada (T-081): la rueda dentada y los abrojos. */
+  private devices: DeviceStage | null = null;
   /** La partida se perdio porque el Creeper cruzo el jardin (T-008). */
   private lostToBoss = false;
   /** Ultima barra del jefe enviada al HUD, para avisar solo cuando cambia. */
@@ -372,6 +373,7 @@ export class BoardScene extends Phaser.Scene {
     // T-056 y T-065: el jefe que espera en el tablero y su casilla marcada (si se carga en la preparacion, ya esta).
     this.sleepers = SleeperStage.create(this, this.fx, () => this.wormViews, this.match);
     this.smelter = SmelterStage.create(this, this.fx, () => this.wormViews, this.match, (enemy) => this.addWormView(enemy, true));
+    this.devices = DeviceStage.create(this, this.fx, this.match);
 
     this.bindPointer();
     this.bindHud();
@@ -843,6 +845,7 @@ export class BoardScene extends Phaser.Scene {
     if (this.match.lives !== livesBefore) this.emitLives();
     this.sleepers?.sync(this.match);
     this.smelter?.sync(this.match);
+    this.devices?.sync(this.match);
     this.syncOmen(true);
     this.emitRound();
     this.emitBoss();
@@ -996,8 +999,8 @@ export class BoardScene extends Phaser.Scene {
 
   /** La regla ya esta aplicada en el estado; aqui solo se anima. */
   private showEvent(event: CombatEvent): void {
-    // Lo de Chernobyl (T-080) lo anima `SmelterStage`, que saca tambien el Brick que forja.
-    if (this.smelter?.combatEvent(event)) return;
+    // Lo de Chernobyl (T-080) lo anima `SmelterStage`, que saca tambien el Brick que forja; lo de los ingenios (T-081), `DeviceStage`.
+    if (this.smelter?.combatEvent(event) || this.devices?.combatEvent(event)) return;
     switch (event.type) {
       case 'shot': {
         const plant = this.plantViews.get(cellKey(event.cell));
@@ -1406,6 +1409,7 @@ export class BoardScene extends Phaser.Scene {
 
   /** Balas, escupitajos, versos y granadas (T-021) en vuelo se apagan (la partida acabo y ya no se mueven). */
   private clearProjectiles(): void {
+    this.devices?.clear();
     this.grenadeViews.forEach((grenade) => grenade.vanish());
     this.grenadeViews.clear();
     this.bulletViews.forEach((bullet) => bullet.vanish());
@@ -1470,6 +1474,7 @@ export class BoardScene extends Phaser.Scene {
     const cell = this.hoverCell;
     this.highlight.clear();
     for (const ghost of this.iceGhosts) ghost.setVisible(false);
+    this.devices?.hideAim();
     if (this.power) {
       this.refreshPowerHighlight();
       return;
@@ -1975,10 +1980,9 @@ export class BoardScene extends Phaser.Scene {
     const x = pointer.worldX;
     const y = pointer.worldY;
     const cell = this.cellAtScreen(x, y);
-    if (this.power === 'grenade' || this.power === 'iceWall') {
+    if (this.power && this.power !== 'relocate') {
       if (!cell) this.cancelPower();
-      else if (this.power === 'grenade') this.tryGrenade(cell);
-      else this.tryIceWall(cell);
+      else this.tryAimed(cell);
       return;
     }
     const plantCell = this.plantCellAtScreen(x, y);
@@ -2011,8 +2015,7 @@ export class BoardScene extends Phaser.Scene {
     const world = this.pageToWorld(point);
     const cell = this.cellAtScreen(world.x, world.y);
     if (!cell) return;
-    if (this.power === 'grenade') this.tryGrenade(cell);
-    else if (this.power === 'iceWall') this.tryIceWall(cell);
+    if (this.power && this.power !== 'relocate') this.tryAimed(cell);
     else if (this.power === 'relocate' && !this.relocation) {
       const plantCell = this.plantCellAtScreen(world.x, world.y);
       if (plantCell && relocateSourceBlocker(this.match, plantCell) === null) this.startRelocation(plantCell, world, null);
@@ -2023,6 +2026,7 @@ export class BoardScene extends Phaser.Scene {
    * Con un poder elegido, lo que pasara al tocar la casilla bajo el puntero:
    * - Granada: la casilla y su alcance en el suelo (mayor que el de la mina) y la granada fantasma. Puede caer junto a una planta.
    * - Muro de hielo: sus tres casillas en azul helado con los bloques fantasma; las ocupadas, en rojo, y "Hay algo en medio".
+   * - Los ingenios de Ada (T-081): el carril de la rueda o las tres casillas de los abrojos (`DeviceStage.aim`).
    * - Recolocar: la disparadora bajo el puntero en dorado (con una en la mano, lo marca su vista).
    */
   private refreshPowerHighlight(): void {
@@ -2034,38 +2038,11 @@ export class BoardScene extends Phaser.Scene {
       this.highlight.setVisible(false);
       return;
     }
-    if (this.power === 'grenade') {
-      const blocked = grenadeBlocker(this.match, cell) !== null;
-      drawCell(this.highlight, cell, blocked ? LOOK.highlightBlocked : LOOK.powerColors.grenade, 0.25, 4);
-      if (!blocked) {
-        drawArea(this.highlight, cellCenter(cell), grenadeAt(powerLevel(this.match, 'grenade')).radius, LOOK.powerColors.grenade, 0.1, 2);
-        const foot = grenadeFoot(cell);
-        const at = perspective.toScreen(foot);
-        this.ghost
-          .setTexture(TEX.grenade.idle)
-          .setOrigin(0.5, GRENADE_SIZE.footY / GRENADE_SIZE.height)
-          .setScale(grenadeScale(perspective.cellWidthAt(foot)))
-          .setPosition(at.x, at.y)
-          .setDepth(entityDepth(at.y) + 1)
-          .setVisible(true);
-      }
-    } else if (this.power === 'iceWall') {
-      const cells = iceWallCellsIn(this.match, cell);
-      const blocker = iceWallBlocker(this.match, cell);
-      cells.forEach((c, i) => {
-        drawCell(this.highlight, c, sownAt(this.match, c) || isMolten(this.match, c) ? LOOK.highlightBlocked : LOOK.powerColors.iceWall, 0.25, 4);
-        const ghost = this.iceGhosts[i];
-        if (blocker !== null || !ghost) return;
-        const { screen, cellWidth } = plantPlacement(c);
-        ghost.setPosition(screen.x, screen.y).setScale(iceBlockScale(cellWidth)).setDepth(entityDepth(screen.y)).setVisible(true);
-      });
-      const taken = blocker === 'occupied' || blocker === 'molten' ? cells.find((c) => sownAt(this.match, c) || isMolten(this.match, c)) : undefined;
-      if (taken) {
-        const { screen, cellWidth } = plantPlacement(taken);
-        const why = [{ text: isMolten(this.match, taken) ? text().board.molten : text().board.iceBlocked, tone: 'blocked' as const }];
-        this.cardLabel.show(`ice:${cellKey(taken)}`, why, screen.x, screen.y - cellWidth * 1.12, cellWidth);
-      }
-    } else {
+    const marks = { highlight: this.highlight, ghost: this.ghost, iceGhosts: this.iceGhosts, label: this.cardLabel };
+    if (this.power === 'grenade') aimGrenade(marks, this.match, cell);
+    else if (this.power === 'iceWall') aimIceWall(marks, this.match, cell);
+    else if (isDeviceId(this.power)) this.devices?.aim(this.match, this.power, cell, this.highlight, this.cardLabel);
+    else {
       if (relocateSourceBlocker(this.match, cell) !== null) {
         this.highlight.setVisible(false);
         return;
@@ -2073,6 +2050,24 @@ export class BoardScene extends Phaser.Scene {
       drawCell(this.highlight, cell, LOOK.powerColors.relocate, 0.22, 4);
     }
     this.highlight.setVisible(true);
+  }
+
+  /** El poder elegido que se lanza a una casilla: la granada, el muro de hielo o un ingenio de Ada (T-081). */
+  private tryAimed(cell: Cell): void {
+    if (this.power === 'grenade') this.tryGrenade(cell);
+    else if (this.power === 'iceWall') this.tryIceWall(cell);
+    else if (this.power && isDeviceId(this.power)) this.tryDevice(this.power, cell);
+  }
+
+  /** Usa el ingenio `id` apuntando a `cell` si se puede (`DeviceStage.use`): la rueda echa a rodar o caen los abrojos. */
+  private tryDevice(id: DeviceId, cell: Cell): void {
+    const used = this.defeated || this.won ? null : this.devices?.use(this.match, id, cell);
+    if (!used) return;
+    this.match = used;
+    this.cancelPower();
+    this.emitPowers();
+    // La rueda suena desde donde sale, a la izquierda; los abrojos, donde caen.
+    this.emitAction({ type: 'power', power: id }, id === 'gearWheel' ? { lane: cell.lane, col: 0 } : cell);
   }
 
   /** Lanza la granada a `cell` si se puede: sale volando desde detras de las plantas y el poder queda gastado. */
@@ -2279,7 +2274,8 @@ export class BoardScene extends Phaser.Scene {
     for (const [id, view] of this.wormViews) if (view.contains(x, y)) hits.push({ target: { kind: 'enemy', id }, footY: view.ground().y });
     const cell = this.cellAtScreen(x, y);
     const under = cell ? sownAt(this.match, cell) : null;
-    return frontmost(hits) ?? (cell && under ? { kind: under.kind === 'shooter' ? 'plant' : under.kind, cell } : null);
+    // En una casilla vacia con abrojos de Ada (T-081), su ficha.
+    return frontmost(hits) ?? (cell && under ? { kind: under.kind === 'shooter' ? 'plant' : under.kind, cell } : cell && caltropsAt(this.match, cell) ? { kind: 'caltrops', cell } : null);
   }
 
   /** Arma la ficha de lo inspeccionado con el estado de ahora (`infoOf`) y se la manda a React, que pausa el juego. */

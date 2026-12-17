@@ -1,6 +1,6 @@
 # Mecánicas: artilugios
 
-Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Los artilugios de Ada (T-062), la ballesta (T-064) y sus mejoras del Taller de Ada (T-073). Cómo se hacen en el código: ADR-0030 y, las mejoras, ADR-0031.
+Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Los artilugios de Ada (T-062), la ballesta (T-064), sus mejoras del Taller de Ada (T-073) y los ingenios de Ada (T-081). Cómo se hacen en el código: ADR-0030 y, las mejoras, ADR-0031.
 
 ### Artilugios (T-064)
 Decidido por Carmine el 13 dic 2026: lo que fabrica Ada no son plantas sino artilugios, de madera, cuerda, muelles y latón, sin un solo chip, para que la IA no los pueda tocar. Los presenta Ada en el aviso (T-062, IN-04) y los enseña Boxer en su tour.
@@ -51,3 +51,32 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 - **Se nota en la ballesta** (EN-07), en el tablero y en la foto de su ficha: la cuerda es más gruesa y pasa de crema a coral, trenzada desde el paso 2 y con remates de latón en el 5; la punta del virote crece, con aletas desde el paso 2, de latón a cobre (pasos 3 y 4) y a oro (5), con un lazo coral desde el 4 y un brillo en el 5. La cuerda se tensa durante toda la recarga, sea de 4 s o de 1,8 s.
 - **Su panel y su ficha** dicen "Cuerda 2 de 5 · Virote 1 de 5" y los números de verdad (daño, lo que atraviesa y cadencia), sin hablar de nivel.
 - **Con todo comprado** iguala a una disparadora de nivel 10 contra un enemigo (69,4 de daño por segundo) y la dobla con la fila llena. **En la simulación** (16 dic 2026) acorta los combates finales hasta un tercio y en el brote 6 pasa de 0 a 3 victorias de 10 con el bot que monta ballestas. Detalle en `../10-taller-y-refugio.md` ("Simulación (T-073)").
+
+### Los ingenios de Ada (T-081)
+Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 2026 con la recomendación. Reglas en `src/game/core/devices.ts`; los valores, como PROVISIONAL en `GEAR_WHEEL`, `CALTROPS` y `DEVICES` (`src/game/config/balance/devices.ts`). Diseño en `../10-taller-y-refugio.md` ("Parte 4").
+- **Qué son (IG-03):** especiales de un uso de Ada, de madera, cuerda y metal, como los inventos de Patty pero suyos. No son artilugios: no se montan en una casilla. En el juego se dicen "ingenios" (*devices*).
+- **Se fabrican en el Taller de Ada** con engranajes, una vez y para siempre, desde que se vence a Melissa (el Taller se abre entonces). Debajo de las mejoras de la ballesta, cada uno en su chapa: dibujo, nombre, qué hace, sus números y "Fabricar" con su precio; fabricado, "Tuya" o "Tuyos". No se devuelven y dos clics seguidos no cobran dos veces. Recién fabricado va a lo que se lleva si cabe, como un invento.
+- **No tienen niveles (IG-08):** traen 1 carga por partida. Mejorarlos, más adelante.
+- **Se llevan como los inventos (IG-04):** los 2 huecos de siempre, a elegir entre inventos e ingenios antes del brote; lo elegido se recuerda. Van en el mismo panel izquierdo, después de los inventos, y se lanzan igual (tocar y tocar, o arrastrar). Solo en el ataque, como la granada y el muro.
+- **A quién no afectan (IG-05):** a lo que va por el aire (Creeper o Melissa en pleno salto, el Skipper y Brain saltando) ni bajo tierra (Morris). A los ocultos, sí (y les quita el sigilo como cualquier daño, salvo a Brain). A los jefes, como a todos (O-06).
+
+| Dato (IG-06, IG-07) | Rueda dentada | Abrojos | Para comparar |
+|---|---|---|---|
+| Precio | 40 engranajes | 30 engranajes | Una mejora de la ballesta, de 15 a 120 |
+| Daño | 150 a cada enemigo que cruza, una vez | 40 por segundo a quien los pisa | Granada: 200 en su alcance |
+| Alcance | Su carril entero, a 4 casillas/s | Tres casillas de una columna | Muro de hielo: tres casillas, 30 s |
+| Dura | Lo que tarda en cruzar (unos 2,5 s) | 45 s | |
+
+- **La rueda dentada (IG-01, IG-06):** se apunta a cualquier casilla y rueda por su carril. Ada la echa a rodar desde el camino de la izquierda; recorre el carril entero hacia la derecha y sale del jardín. A cada enemigo que cruza en el suelo le quita su daño, una vez, cuando su borde de delante pasa por el centro del enemigo. No frena, no empuja ni para a nadie, y pasa por encima de lo sembrado sin hacerle nada. Nunca sale sola: solo la lanza el jugador.
+  - **La copia de un Copycat** que cae bajo la rueda nace detrás de ella: no se lleva otro golpe.
+  - **La estatua de Michelangelo y el escudo de Melissa:** les da su golpe y sigue (al vaciarse, vuelven llenos y pagan como siempre).
+  - **El Brick:** le da entera, como la granada: su escudo para las semillas, no la rueda.
+- **Los abrojos (IG-02, IG-07):** se tiran como el muro de hielo, apuntando a una casilla: la suya y las de arriba y abajo (en el carril de arriba o el de abajo se meten dentro del tablero). Las tres tienen que estar libres de lo sembrado, del jefe que espera en el tablero, de otros abrojos y de la escoria de Chernobyl; los enemigos no estorban: caen a sus pies.
+  - A cada enemigo cuyo centro está en una de sus casillas, en el suelo y despierto, le quitan 40 por segundo, sin pararlo ni frenarlo: una tropa normal (0,25 casillas/s) se lleva unos 160 al cruzar; un Brick (0,08), unos 500, entero, porque su escudo va delante, no debajo.
+  - Nadie los muerde ni se para delante. Mientras están, en sus casillas no se siembra, no se monta, no se recoloca ni cabe el muro de hielo.
+  - Se gastan a los 45 s y dejan la casilla libre. Si Chernobyl funde su casilla, se funden con ella.
+  - Tienen ficha (doble clic): cuánto pinchan, cuándo se gastan y, al final, "¡Gastándose!". No tienen vida.
+- **Viajan hacia atrás** (regla 15): fabricados, se llevan a cualquier brote, también a los de antes de Melissa.
+- **Sonido:** echar a rodar la rueda (`wheelRoll`), cada golpe (`wheelHit`), tirar los abrojos (`caltropsDrop`) y cada enemigo que empieza a pisarlos (`caltropsStep`); fabricarlos en el Taller suena como mejorar (`buildCue`).
+- **Tours:** uno por ingenio (`gearWheel` y `caltrops`), en la primera preparación en que se llevan, como los inventos: el carril o las tres casillas, el gesto y "Siguiente", porque en la preparación no se pueden usar.
+- **En la simulación** (17 dic 2026, `npm run sim`, "los ingenios de Ada en los brotes 1 a 7"): el bot de referencia de cada brote, sin y con los dos (rueda al carril con 4 o más enemigos o al del jefe; abrojos delante de un Brick o de un grupo de 5). Sin ingenios todo da lo mismo que antes. Con ellos casi nada cambia (brotes 1, 3, 5 y 6 iguales; el 2, de 1 a 0 victorias de 10), salvo Morris (de 0 a 4 de 10, con nivel base 3) y Chernobyl (sigue en 0 de 10, pero aguanta de 8,5 a 13,8 min de media). Si los abrojos resultan la respuesta a todo lo lento, se baja su daño por segundo.

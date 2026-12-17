@@ -7,7 +7,7 @@ import { createMatch, createMine, createPlant, createWall, iceAt, plantAt, sownA
 import { createShooter, plantMaxHp } from './plants';
 import {
   ICE_WALL_MAX_SPAN,
-  POWER_IDS,
+  INVENTION_IDS,
   chargesAt,
   createIceBlock,
   grenadeAt,
@@ -40,7 +40,7 @@ import {
  */
 
 /** Los tres poderes en el nivel `level` (T-022): asi se prueban las reglas de siempre en el nivel 1. */
-const all = (level = 1): CarriedPower[] => POWER_IDS.map((id) => ({ id, level }));
+const all = (level = 1): CarriedPower[] => INVENTION_IDS.map((id) => ({ id, level }));
 const ALL = all();
 
 function put(state: MatchState, cell: Cell, sown: Sown): MatchState {
@@ -77,7 +77,7 @@ describe('cargas y panel', () => {
       { id: 'grenade', level: 1, charges: 1 },
       { id: 'iceWall', level: 4, charges: 1 },
     ]);
-    expect(createMatch(0, 0, 'creeper', false, ALL).powers).toEqual(POWER_IDS.map((id) => ({ id, level: 1, charges: 1 })));
+    expect(createMatch(0, 0, 'creeper', false, ALL).powers).toEqual(INVENTION_IDS.map((id) => ({ id, level: 1, charges: 1 })));
     // Un nivel que no existe cuenta como el 1.
     expect(loadoutSlots([{ id: 'relocate', level: 99 }])).toEqual([{ id: 'relocate', level: 1, charges: 1 }]);
   });
@@ -118,13 +118,13 @@ describe('cargas y panel', () => {
     expect(powerBlocker(prep, 'grenade')).toBe('attack-only');
     expect(powerBlocker(prep, 'iceWall')).toBe('attack-only');
     const attack = attacking(prep);
-    for (const id of POWER_IDS) expect(powerBlocker(attack, id), id).toBeNull();
+    for (const id of INVENTION_IDS) expect(powerBlocker(attack, id), id).toBeNull();
   });
 
   it('con la partida acabada no se usa ninguno', () => {
     const lost = { ...attacking(), lives: 0 };
     const won = { ...attacking(), round: { ...attacking().round, phase: 'won' as const } };
-    for (const id of POWER_IDS) {
+    for (const id of INVENTION_IDS) {
       expect(powerBlocker(lost, id)).toBe('over');
       expect(powerBlocker(won, id)).toBe('over');
     }

@@ -12,11 +12,11 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNod
 import { POWERS } from '../game/config/balance';
 import { EventBus, GameEvents, type NurseryArt, type RouteArt } from '../game/EventBus';
 import type { OutbreakId } from '../game/core/outbreaks';
-import type { PowerId } from '../game/core/powers';
+import { DEVICE_IDS, isDeviceId, type PowerId } from '../game/core/powers';
 import { currentOutbreak, routeStops } from '../game/core/route';
-import { carryBlocker, ownedLevel, ownedPowers } from '../game/core/shop';
+import { carriable, carryBlocker, ownedLevel } from '../game/core/shop';
 import { isWorkshopOpen } from '../game/core/gears';
-import { upgradeBlocker, upgradesOf } from '../game/core/workshop';
+import { buildBlocker, upgradeBlocker, upgradesOf } from '../game/core/workshop';
 import type { Progress } from '../game/progress';
 import { summarizeSave, type SavedGame } from '../game/save';
 import { greenhouseSites, type GreenhouseSite } from '../game/view/greenhouseArt';
@@ -127,7 +127,7 @@ export function Greenhouse({
   const titleId = useId();
   const firstButton = useRef<HTMLButtonElement>(null);
   const routeButton = useRef<HTMLButtonElement>(null);
-  const owned = ownedPowers(progress);
+  const owned = carriable(progress);
   const lastView = useRef<View['name']>(view.name);
   const summary = saved ? summarizeSave(saved) : null;
   const current = currentOutbreak(progress.defeated);
@@ -137,11 +137,13 @@ export function Greenhouse({
   const workshop = isWorkshopOpen(progress.defeated);
   const sites = greenhouseSites(workshop);
   const { refuge } = progress;
-  // Un punto dorado si hay algo que hacer dentro: una mejora que ya se puede pagar, semillas en el cesto (T-075), engranajes
+  // Un punto dorado si hay algo que hacer dentro: una mejora o un ingenio (T-081) que ya se puede pagar, semillas en el cesto (T-075), engranajes
   // en la caja (T-077), alguien que ha llegado de fuera y aun no se ha visto (T-076) o algo que ya se puede investigar (T-083).
   const newcomers = refuge !== null && hasNews(refuge);
   const news: readonly GreenhouseSite[] = [
-    ...(workshop && upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null) ? (['workshop'] as const) : []),
+    ...(workshop && (upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null) || DEVICE_IDS.some((id) => buildBlocker(progress, id) === null))
+      ? (['workshop'] as const)
+      : []),
     ...(refuge && (refuge.basket > 0 || refuge.box > 0 || newcomers) ? (['refuge'] as const) : []),
     ...(workshop && researchBlocker(progress, 'level10') === null ? (['research'] as const) : []),
   ];
@@ -243,7 +245,7 @@ export function Greenhouse({
     site === 'lab' ? (
       <PattyLab progress={progress} art={nurseryArt} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} />
     ) : site === 'workshop' ? (
-      <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} />
+      <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} onBuild={lab.buildDevice} />
     ) : site === 'research' ? (
       <ResearchTable progress={progress} art={nurseryArt} onResearch={lab.doResearch} />
     ) : refuge ? (
@@ -417,7 +419,7 @@ interface LoadoutProps {
 }
 
 /**
- * Antes de empezar un brote (T-022, T-04): los poderes comprados, cada uno un interruptor con su dibujo, su nombre y su
+ * Antes de empezar un brote (T-022, T-04): los inventos fabricados y, desde T-081, los ingenios de Ada, cada uno un interruptor con su dibujo, su nombre y su
  * nivel, y cuantos lleva de los que caben (O-02). Lo elegido se guarda y la proxima vez sale igual. Con el maximo
  * elegido, los demas se ven apagados y dicen que hay que dejar otro antes. "¡A jugar!" empieza el brote con lo elegido
  * (o sin poderes).
@@ -433,13 +435,13 @@ function Loadout({ outbreak, progress, titleId, firstButton, onToggle, onPlay, o
           <span aria-hidden="true">←</span>
         </button>
         <h2 id={titleId} className="pause-title is-small">
-          {t.loadout.title}
+          {progress.devices.length > 0 ? t.loadout.titleWithDevices : t.loadout.title}
         </h2>
       </div>
       <p className="pause-kicker">{outbreakTitle(t, outbreak)}</p>
       <p className="loadout-hint">{t.loadout.hint(max)}</p>
       <ul className="loadout-list">
-        {ownedPowers(progress).map((id) => {
+        {carriable(progress).map((id) => {
           const on = progress.carried.includes(id);
           const full = carryBlocker(progress, id) === 'full';
           const level = ownedLevel(progress, id) ?? 1;
@@ -455,7 +457,8 @@ function Loadout({ outbreak, progress, titleId, firstButton, onToggle, onPlay, o
               >
                 <PowerIcon power={id} />
                 <span className="loadout-name">{t.hud.powers.names[id]}</span>
-                <span className="loadout-level">{t.hud.powers.level(level)}</span>
+                {/* Un ingenio de Ada (T-081) no tiene nivel: dice de quien es. */}
+                <span className="loadout-level">{isDeviceId(id) ? t.hud.powers.device : t.hud.powers.level(level)}</span>
                 <span className="loadout-check" aria-hidden="true" />
               </button>
             </li>

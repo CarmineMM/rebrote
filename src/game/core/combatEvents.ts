@@ -73,6 +73,14 @@ export type CombatEvent =
   | { readonly type: 'grenadeExploded'; readonly grenadeId: number; readonly cell: Cell; readonly enemyIds: readonly number[] }
   /** Un bloque del muro de hielo (T-021) acabo su tiempo y se derritio: deja la casilla libre. */
   | { readonly type: 'iceMelted'; readonly cell: Cell }
+  /** La rueda dentada de Ada (T-081) paso por encima de un enemigo y le quito `damage` (si cae, sigue su `enemyKilled`). */
+  | { readonly type: 'wheelHit'; readonly wheelId: number; readonly enemyId: number; readonly damage: number; readonly at: BoardPoint }
+  /** La rueda dentada salio del jardin por la derecha: se acabo. */
+  | { readonly type: 'wheelGone'; readonly wheelId: number }
+  /** Un enemigo empieza a pisar los abrojos de `cell` (T-081). */
+  | { readonly type: 'caltropsStepped'; readonly enemyId: number; readonly cell: Cell }
+  /** Los abrojos de `cell` se gastaron o, `molten`, se fundieron con su casilla (Chernobyl, T-080): la casilla queda libre. */
+  | { readonly type: 'caltropsGone'; readonly cell: Cell; readonly molten: boolean }
   /** El Skipper (T-038) despega de `from` y caera en `to` (ya en `Enemy.hop`). */
   | { readonly type: 'hopped'; readonly enemyId: number; readonly from: number; readonly to: number }
   /** El Skipper cae en `x`. Si cayo delante de un escudo, empieza a morderlo. */

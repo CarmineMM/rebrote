@@ -7,9 +7,14 @@
  * (`baseLevel.ts`): reciben lo que tiene el jugador y devuelven lo nuevo, o lo mismo si no se puede (dos clics seguidos
  * nunca cobran dos veces). Un artilugio nuevo trae sus mejoras anadiendolas a `UPGRADE_GADGET` y sus pasos a `WORKSHOP`;
  * lo que dan en la partida lo dice el artilugio (`crossbowStats`, `gadgets.ts`).
+ *
+ * Desde T-081 el Taller fabrica tambien los ingenios de Ada (la rueda dentada y los abrojos): se pagan con engranajes una vez
+ * y para siempre, no tienen niveles (IG-08) y se llevan al brote como los inventos (`Wallet.carried`, IG-04).
  */
-import { CROSSBOW, WORKSHOP } from '../config/balance';
+import { CALTROPS, CROSSBOW, GEAR_WHEEL, POWERS, WORKSHOP } from '../config/balance';
 import type { GadgetKind } from './gadgets';
+import { DEVICE_IDS, isDeviceId, type DeviceId, type PowerId } from './powers';
+import { inPanelOrder } from './shop';
 
 /** Las mejoras que hay: la cuerda y el virote de la ballesta. */
 export type UpgradeId = 'cord' | 'bolt';
@@ -94,6 +99,46 @@ export function buyUpgrade<W extends WorkshopWallet>(wallet: W, id: UpgradeId): 
 export function workshopTotal(): number {
   const perUpgrade = WORKSHOP.prices.reduce((sum, price) => sum + price, 0);
   return perUpgrade * UPGRADE_IDS.length;
+}
+
+// ---------------------------------------------------------------------------
+// Los ingenios (T-081)
+
+/** Lo que mira y cambia el Taller al fabricar un ingenio: los engranajes, los ingenios que tiene y lo que lleva al brote. */
+export interface DeviceWallet {
+  readonly gears: number;
+  readonly devices: readonly DeviceId[];
+  readonly carried: readonly PowerId[];
+}
+
+/** Lo que cuesta fabricar el ingenio `id`, en engranajes (IG-06, IG-07). */
+export function devicePrice(id: DeviceId): number {
+  return id === 'gearWheel' ? GEAR_WHEEL.price : CALTROPS.price;
+}
+
+/** Por que no se puede fabricar un ingenio: ya lo tiene o faltan engranajes. */
+export type BuildBlocker = 'owned' | 'gears';
+
+export function buildBlocker(wallet: DeviceWallet, id: DeviceId): BuildBlocker | null {
+  if (wallet.devices.includes(id)) return 'owned';
+  return wallet.gears < devicePrice(id) ? 'gears' : null;
+}
+
+/**
+ * Fabrica el ingenio `id`: descuenta su precio y es suyo para siempre. Si cabe, va directo a lo que se lleva al siguiente
+ * brote, como un invento recien fabricado. Si no se puede, devuelve lo mismo (dos clics seguidos no cobran dos veces).
+ */
+export function buildDevice<W extends DeviceWallet>(wallet: W, id: DeviceId): W {
+  if (buildBlocker(wallet, id) !== null) return wallet;
+  const devices = DEVICE_IDS.filter((d) => d === id || wallet.devices.includes(d));
+  const carried = wallet.carried.length < POWERS.maxCarried ? inPanelOrder([...wallet.carried, id]) : wallet.carried;
+  return { ...wallet, gears: wallet.gears - devicePrice(id), devices, carried };
+}
+
+/** Los ingenios de lo guardado en el progreso: solo los que existen, sin repetir y en su orden. */
+export function sanitizeDevices(value: unknown): DeviceId[] {
+  const listed: unknown[] = Array.isArray(value) ? value : [];
+  return DEVICE_IDS.filter((id) => listed.some((d) => isDeviceId(d) && d === id));
 }
 
 /** ¿Hay algun paso comprado? */

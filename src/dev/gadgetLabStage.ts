@@ -183,7 +183,7 @@ function drawAtFoot(ctx: Ctx, image: CanvasImageSource, size: { width: number; h
   ctx.drawImage(image, x - size.footX * scale, y - size.footY * scale * squash, w, h);
 }
 
-function groundShadow(ctx: Ctx, x: number, y: number, rx: number): void {
+export function groundShadow(ctx: Ctx, x: number, y: number, rx: number): void {
   ctx.beginPath();
   ctx.ellipse(x, y, rx, rx * 0.22, 0, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(20, 60, 10, 0.22)';
@@ -227,7 +227,7 @@ function drawFlash(ctx: Ctx, art: LabArt, x: number, y: number, size: number, ag
 }
 
 /** Numero de daño que sube y se va. */
-function drawDamage(ctx: Ctx, value: number, x: number, y: number, cell: number, age: number, big: boolean): void {
+export function drawDamage(ctx: Ctx, value: number, x: number, y: number, cell: number, age: number, big: boolean): void {
   if (age < 0 || age > 0.9) return;
   const rise = Math.min(1, age / 0.9);
   const pop = age < 0.08 ? 0.6 + (age / 0.08) * 0.5 : age < 0.16 ? 1.1 - ((age - 0.08) / 0.08) * 0.1 : 1;
@@ -259,7 +259,7 @@ const WORM_POSE = {
   front: -62,
 } as const;
 
-function drawWorm(ctx: Ctx, art: LabArt, x: number, y: number, scale: number, t: number, hurtAge: number): void {
+export function drawWorm(ctx: Ctx, art: LabArt, x: number, y: number, scale: number, t: number, hurtAge: number): void {
   const knock = hurtAge >= 0 && hurtAge < 0.25 ? Math.sin((hurtAge / 0.25) * Math.PI) * 6 * scale : 0;
   const bx = x + knock;
   groundShadow(ctx, bx + 10 * scale, y, 52 * scale);

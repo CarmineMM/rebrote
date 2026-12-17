@@ -456,6 +456,48 @@
   100% { transform: translateX(-24px); filter: none; }
 }
 
+/* Rueda dentada (T-081): rueda de izquierda a derecha girando; cada gusano de la fila da un respingo al pasarle por encima. */
+.pic-wheel { left: -40px; bottom: 8px; width: 40px; height: 40px; animation: pic-wheel 2.4s linear infinite; }
+@keyframes pic-wheel {
+  0%, 8% { opacity: 0; transform: translateX(0) rotate(0); }
+  12% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(200px) rotate(900deg); }
+}
+.pic-wheel-plant { width: 40px; height: 40px; bottom: 10px; }
+.pic-art.pic-wheeled { animation: pic-wheeled 2.4s ease-out infinite; }
+.pic-wheeled.pic-row-a { animation-delay: 0s; }
+.pic-wheeled.pic-row-b { animation-delay: 0.22s; }
+.pic-wheeled.pic-row-c { animation-delay: 0.44s; }
+@keyframes pic-wheeled {
+  0%, 38% { transform: none; }
+  42% { transform: translateY(-7px) scale(0.9, 1.15); }
+  48% { transform: translateY(0) scale(1.1, 0.88); }
+  54%, 100% { transform: none; }
+}
+
+/* Abrojos (T-081): caen con un tintineo y el gusano que los cruza da saltitos, sin pararse. */
+.pic-art.pic-caltrops { left: 40px; width: 50px; height: 40px; bottom: 6px; animation: pic-caltrops 3.2s ease-out infinite; }
+@keyframes pic-caltrops {
+  0% { opacity: 0; transform: translateY(-40px) rotate(-30deg); }
+  10% { opacity: 1; transform: translateY(0) rotate(0); }
+  14% { transform: translateY(-5px); }
+  18%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(4px) scale(0.8); }
+}
+.pic-art.pic-pricked { right: -50px; animation: pic-pricked 3.2s linear infinite; }
+@keyframes pic-pricked {
+  0%, 20% { transform: translateX(0); }
+  40% { transform: translateX(-56px); }
+  44% { transform: translate(-62px, -6px); }
+  48% { transform: translate(-68px, 0); }
+  52% { transform: translate(-74px, -6px); }
+  56% { transform: translate(-80px, 0); }
+  60% { transform: translate(-86px, -5px); }
+  64% { transform: translate(-92px, 0); }
+  100% { transform: translateX(-150px); }
+}
+
 /* Pista de la moneda (G-08): aro dorado, la mano que la toca y un bocadillo pequeno encima (sobre el "+18" de la escena). Sin velo. */
 .coin-hint { position: absolute; z-index: 3; width: 0; height: 0; pointer-events: none; }
 .coin-hint-ring {

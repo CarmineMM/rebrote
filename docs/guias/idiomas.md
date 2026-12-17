@@ -71,6 +71,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Laboratorio de Patty, fabricar, mejorar, inventos del brote, vivero (T-022, T-036: antes "tienda", "comprar" y "plantas") | Patty's Lab, build, upgrade, outbreak gadgets, nursery |
   | Beta; compartir, comentarios; apoyar el proyecto (T-044) | Beta; share, feedback; support the project |
   | Artilugio (T-062: lo que fabrica Ada, sin chips; "gadget" ya es invento) | Contraption |
+  | Ingenio (T-081: lo de un uso que fabrica Ada); rueda dentada, abrojos; "Inventos e ingenios" | Device; cogwheel, caltrops; "Gadgets and devices" |
   | Engranajes; Taller de Ada; mejorar, mejora, paso, "Al máximo" (T-073) | Gears; Ada's Workshop; upgrade, upgrade, step, "Maxed out" |
   | Investigaciones (el rótulo de la mesa); investigar, investigado (T-083: nunca "comprar") | Research; research, researched |
   | Cuerda y virote (las mejoras de la ballesta, T-073) | String and bolt |

@@ -14,11 +14,11 @@ import { BASE_LEVEL, OUTBREAKS } from '../game/config/balance';
 import { buyBaseLevel } from '../game/core/baseLevel';
 import { createMatch } from '../game/core/match';
 import type { OutbreakId } from '../game/core/outbreaks';
-import type { PowerId } from '../game/core/powers';
+import type { DeviceId, InventionId, PowerId } from '../game/core/powers';
 import { currentOutbreak } from '../game/core/route';
 import { doResearch, type ResearchId } from '../game/core/research';
 import { buyPower, toggleCarried, upgradePower } from '../game/core/shop';
-import { buyUpgrade, type UpgradeId, type Upgrades } from '../game/core/workshop';
+import { buildDevice, buyUpgrade, type UpgradeId, type Upgrades } from '../game/core/workshop';
 import { addPost, collectBasket, collectBox, growRoom, moveSurvivor, seeRefuge, sendAway, type FarewellGift, type Place, type Spot, type TradeId } from '../game/core/refuge';
 import { EventBus, GameEvents, type NurseryArt } from '../game/EventBus';
 import { emptyProgress, type Progress } from '../game/progress';
@@ -130,11 +130,12 @@ export function useMockLab(setup: MockSetup): { progress: Progress; lab: LabActi
       return true;
     };
     const lab: LabActions = {
-      buyPower: (id: PowerId) => apply((p) => buyPower(p, id)),
-      upgradePower: (id: PowerId) => apply((p) => upgradePower(p, id)),
+      buyPower: (id: InventionId) => apply((p) => buyPower(p, id)),
+      upgradePower: (id: InventionId) => apply((p) => upgradePower(p, id)),
       buyBaseLevel: () => apply((p) => buyBaseLevel(p)),
       toggleCarried: (id: PowerId) => void apply((p) => toggleCarried(p, id)),
       buyUpgrade: (id: UpgradeId) => apply((p) => buyUpgrade(p, id)),
+      buildDevice: (id: DeviceId) => apply((p) => buildDevice(p, id)),
       doResearch: (id: ResearchId) => apply((p) => doResearch(p, id)),
       // El Refugio de verdad (T-075); las maquetas ensenan el de mentira (`refugeMock.tsx`).
       growRoom: () => apply((p) => growRoom(p)),

@@ -440,7 +440,9 @@ export type InfoTone =
   // Chernobyl, jefe del brote 7 (T-080): el metal al rojo sobre el carbon.
   | 'chernobyl'
   // Muro de hielo del poder (T-021).
-  | 'iceWall';
+  | 'iceWall'
+  // Los abrojos de Ada (T-081): la chapa de sus estrellas.
+  | 'caltrops';
 
 /** Una fila de datos de la ficha: "Mordisco 57,5 (cada 1 s)". */
 export interface InfoStat {
@@ -473,8 +475,8 @@ export interface EntityInfo {
   subtitle: string;
   /** Nivel, con el tramo de su medallita (null en nivel 1) y una nota ("Tope 5"); null si no tiene (minas y Creeper). */
   level: { value: number; medalTier: number | null; note: string | null } | null;
-  /** Vida que le queda y la llena, en enteros. */
-  hp: { current: number; max: number };
+  /** Vida que le queda y la llena, en enteros; null en lo que no tiene vida, como los abrojos de Ada (T-081). */
+  hp: { current: number; max: number } | null;
   stats: InfoStat[];
   tags: InfoTag[];
   /** Como funciona, en una o dos frases. */
@@ -518,14 +520,17 @@ export type TourSpotId =
   | 'grenadeCell'
   | 'grenadeBlast'
   | 'iceWallCells'
+  // Los ingenios de Ada (T-081): una casilla del carril de la rueda y las tres casillas de los abrojos
+  | 'wheelCell'
+  | 'caltropsCells'
   // La ballesta montada (T-064)
   | 'crossbow';
 
 /**
- * Zonas del tablero que un tour ilumina con su contorno (T-013): el carril de una disparadora, el de la ballesta (T-064) y el
- * borde por donde se cuelan.
+ * Zonas del tablero que un tour ilumina con su contorno (T-013): el carril de una disparadora, el de la ballesta (T-064), el
+ * de la rueda dentada (T-081) y el borde por donde se cuelan.
  */
-export type TourAreaId = 'shooterLane' | 'crossbowLane' | 'exit';
+export type TourAreaId = 'shooterLane' | 'crossbowLane' | 'wheelLane' | 'exit';
 
 /** Elipse en coordenadas de la pagina: centro y radios. */
 export interface TourSpot {
@@ -563,7 +568,10 @@ export type TourArtKey =
   | 'grenade'
   | 'iceBlock'
   // La ballesta de Ada (T-064), con la cuerda tensa y el virote cargado.
-  | 'crossbow';
+  | 'crossbow'
+  // Los ingenios de Ada (T-081): la rueda dentada y una estrella de los abrojos.
+  | 'gearWheel'
+  | 'caltrops';
 /**
  * Los dibujos y, con un escenario de otro suelo (T-054), la franja del suelo de esos dibujos (`tourGroundUrl`): sin ella,
  * la del jardin, que pinta el CSS.

@@ -287,6 +287,28 @@ export function TourPicture({ id, art }: TourPictureProps) {
         </>
       );
       break;
+    // Rueda dentada (T-081): rueda de izquierda a derecha por el carril y cada gusano de la fila da un respingo al pasarle
+    // por encima. La planta del carril ni se entera.
+    case 'gearWheel':
+      scene = (
+        <>
+          {plant('pic-left pic-wheel-plant')}
+          {worm('is-row pic-row-a pic-wheeled')}
+          {worm('is-row pic-row-b pic-wheeled')}
+          {worm('is-row pic-row-c pic-wheeled')}
+          {pic('gearWheel', 'pic-wheel', <PowerIcon power="gearWheel" />)}
+        </>
+      );
+      break;
+    // Abrojos (T-081): caen al suelo con un tintineo y el gusano que los cruza da saltitos de dolor, sin pararse.
+    case 'caltrops':
+      scene = (
+        <>
+          {pic('caltrops', 'pic-caltrops', <PowerIcon power="caltrops" />)}
+          {worm('pic-right pic-pricked')}
+        </>
+      );
+      break;
   }
 
   return (
