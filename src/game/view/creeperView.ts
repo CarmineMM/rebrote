@@ -444,6 +444,10 @@ export class CreeperOmen {
     }
   }
 
+  contains(x: number, y: number): boolean {
+    return !this.done && this.holder.active && this.holder.getBounds().contains(x, y);
+  }
+
   /** Lo que lleva cargado (0 a 1): la barra lo alcanza poco a poco. */
   setProgress(progress: number): void {
     if (this.done) return;

@@ -776,8 +776,7 @@ export class MorrisView implements EnemyView {
  * Morris preparandose (T-042): en las rondas 7 y 8, y en la preparacion de la 9, espera a la derecha sobre el suelo corrupto
  * con una tablilla en la que cuenta las maquinas de la red, como el de verdad (`bossLoadProgress`): en cada una que cuenta se
  * le cuela una copia suya, cada vez mas. Ondula en su sitio y, cada poco, se copia sin querer: se le escapa un gusanito y
- * pone cara de "¡uy!". A cada tropa acelerada le manda un gusanito al agujero de su carril. Al empezar el combate salta al
- * agujero del suyo. Mismo papel que `CreeperOmen`, `ElkClonerOmen` y `BrainOmen`.
+ * pone cara de "¡uy!". A cada tropa acelerada le manda un gusanito a su agujero; al empezar el combate salta al suyo (`BossOmen`).
  */
 export class MorrisOmen {
   private readonly figure: MorrisFigure;
@@ -826,14 +825,11 @@ export class MorrisOmen {
         .setDepth(depth - 0.4);
       scene.tweens.add({ targets: this.aura, alpha: 0.28, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
     }
-    const total = MORRIS_TALLY.cols * MORRIS_TALLY.rows;
     const board = scene.add.image(0, 0, MORRIS_TEX.tally).setOrigin(0, 0).setScale(inv);
-    this.marks = tallyOrder()
-      .slice(0, total)
-      .map((index) => {
-        const at = tallyCell(index);
-        return scene.add.image(at.x, at.y, MORRIS_TEX.tallyMark).setOrigin(0, 0).setScale(inv).setVisible(false);
-      });
+    this.marks = tallyOrder().slice(0, MORRIS_TALLY.cols * MORRIS_TALLY.rows).map((index) => {
+      const at = tallyCell(index);
+      return scene.add.image(at.x, at.y, MORRIS_TEX.tallyMark).setOrigin(0, 0).setScale(inv).setVisible(false);
+    });
     this.tally = scene.add
       .container(this.tallyAt.x - (MORRIS_TALLY.width * this.tallyAt.scale) / 2, this.tallyAt.y - MORRIS_TALLY.height * this.tallyAt.scale, [board, ...this.marks])
       .setScale(this.tallyAt.scale)
@@ -852,6 +848,10 @@ export class MorrisOmen {
       fx.glow(this.ground.x, this.ground.y - this.cellWidth * 0.6, this.cellWidth * 2.2, 0xc9a6ff, depth + 1, 600);
       scene.time.delayedCall(640, () => this.say(text().morris.preparing, 3800));
     }
+  }
+
+  contains(x: number, y: number): boolean {
+    return !this.done && this.figure.holder.active && this.figure.holder.getBounds().contains(x, y);
   }
 
   /** Lo que lleva contado (0 a 1): las maquinas con su copia lo alcanzan poco a poco. Mientras, ondula en su sitio. */

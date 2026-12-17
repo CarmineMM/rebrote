@@ -39,6 +39,11 @@ export interface BossOmen {
   leapTo(foot: BoardPoint, durationMs?: number): void;
   /** Deja de verse sin combate. */
   vanish(): void;
+  /**
+   * ¿Cae este punto de pantalla en su caja, con lo que tiene al lado (el pergamino, el mapa de sectores, la tablilla)? Para el
+   * doble clic de su ficha. Tras saltar al cesped o irse, ya no.
+   */
+  contains(x: number, y: number): boolean;
 }
 
 /**

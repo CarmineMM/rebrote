@@ -709,8 +709,7 @@ export class BrainView implements EnemyView {
  * Brain preparandose (T-039): en las rondas 6 y 7, y en la preparacion de la 8, espera a la derecha sobre el suelo corrupto
  * junto a un mapa de sectores en el que va marcando sectores como defectuosos, rojos y tachados (`bossLoadProgress`), como el
  * Brain real para esconderse en ellos. Bota en su sitio y, cada poco, se oculta un instante (la silueta morada). A cada
- * tropa acelerada le manda un chispazo verde. Al empezar el combate salta al agujero de su carril. Mismo papel que
- * `CreeperOmen` y `ElkClonerOmen`.
+ * tropa acelerada le manda un chispazo verde. Al empezar el combate salta al agujero de su carril (`BossOmen`).
  */
 export class BrainOmen {
   private readonly figure: BrainFigure;
@@ -758,14 +757,11 @@ export class BrainOmen {
         .setDepth(depth - 0.4);
       scene.tweens.add({ targets: this.aura, alpha: 0.3, duration: 1200, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
     }
-    const total = SECTOR_MAP.cols * SECTOR_MAP.rows;
     const panel = scene.add.image(0, 0, BRAIN_TEX.sectorMap).setOrigin(0, 0).setScale(inv);
-    this.marks = sectorOrder()
-      .slice(0, total)
-      .map((index) => {
-        const at = sectorCell(index);
-        return scene.add.image(at.x, at.y, BRAIN_TEX.badSector).setOrigin(0, 0).setScale(inv).setVisible(false);
-      });
+    this.marks = sectorOrder().slice(0, SECTOR_MAP.cols * SECTOR_MAP.rows).map((index) => {
+      const at = sectorCell(index);
+      return scene.add.image(at.x, at.y, BRAIN_TEX.badSector).setOrigin(0, 0).setScale(inv).setVisible(false);
+    });
     this.map = scene.add.container(this.mapAt.x - (SECTOR_MAP.width * this.mapAt.scale) / 2, this.mapAt.y - SECTOR_MAP.height * this.mapAt.scale, [panel, ...this.marks]).setScale(this.mapAt.scale);
     this.figure = new BrainFigure(scene, design, this.ground.x, this.ground.y, (front) => front.push(this.map));
     this.figure.holder.setDepth(depth).setScale(this.scale);
@@ -782,6 +778,10 @@ export class BrainOmen {
       fx.glow(this.ground.x, this.ground.y - this.cellWidth * 0.8, this.cellWidth * 2, 0x39ff88, depth + 1, 600);
       scene.time.delayedCall(600, () => this.say(text().brain.preparing, 3600));
     }
+  }
+
+  contains(x: number, y: number): boolean {
+    return !this.done && this.figure.holder.active && this.figure.holder.getBounds().contains(x, y);
   }
 
   /** Lo que lleva marcado (0 a 1): los sectores rojos lo alcanzan poco a poco. Mientras, bota y respira. */

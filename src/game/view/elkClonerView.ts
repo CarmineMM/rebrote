@@ -390,6 +390,10 @@ export class ElkClonerOmen {
     }
   }
 
+  contains(x: number, y: number): boolean {
+    return !this.done && this.holder.active && this.holder.getBounds().contains(x, y);
+  }
+
   /** Lo que lleva escrito (0 a 1): la tinta lo alcanza poco a poco. */
   setProgress(progress: number): void {
     if (this.done) return;

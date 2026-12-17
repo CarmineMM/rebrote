@@ -67,11 +67,12 @@ export interface Relocation {
 
 /**
  * Lo que se puede inspeccionar con doble clic (T-010): lo sembrado en una casilla (planta, mina, muro o, T-021, bloque de
- * hielo) o un enemigo.
+ * hielo), un enemigo o el jefe que se prepara a la derecha del tablero (`omen`), aunque aun no este en el cesped.
  */
-export type InfoTarget = { kind: SownInfoKind; cell: Cell } | { kind: 'enemy'; id: number };
+export type InfoTarget = { kind: SownInfoKind; cell: Cell } | { kind: 'enemy'; id: number } | { kind: 'omen' };
 
 /** Lo del tablero que tiene ficha: la disparadora, la mina, el muro, la ballesta (T-064), el bloque de hielo y los abrojos (T-081). */
 export type SownInfoKind = 'plant' | 'mine' | 'wall' | 'crossbow' | 'ice' | 'caltrops';
 
-export const infoKey = (target: InfoTarget) => (target.kind === 'enemy' ? `enemy:${target.id}` : `${target.kind}:${cellKey(target.cell)}`);
+export const infoKey = (target: InfoTarget) =>
+  target.kind === 'omen' ? 'omen' : target.kind === 'enemy' ? `enemy:${target.id}` : `${target.kind}:${cellKey(target.cell)}`;

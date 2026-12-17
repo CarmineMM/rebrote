@@ -122,6 +122,7 @@ Decisiones AR-01 a AR-10 cerradas por Carmine el 23 nov 2026, todas con la recom
 
 ### Ficha de información (T-010)
 - Doble clic (o doble toque) sobre una disparadora, una mina o un enemigo, sin carta elegida: el juego queda en pausa y sale su ficha. Se cierra con su botón, con Esc o haciendo clic fuera, y el juego sigue.
+- **El jefe que se prepara a la derecha (0.30.5):** Creeper, Elk Cloner, Brain, Morris y Chernobyl, mientras esperan fuera del césped, también tienen ficha: la del jefe tal como saldrá (sin nivel propio, con la vida llena y sus datos) y, al pie, lo que cuenta Boxer. Vale tocar su figura o lo que tiene al lado (el pergamino de Elk Cloner, el mapa de sectores de Brain, la tablilla de Morris). Al saltar al agujero ya es un enemigo más. Michelangelo y Melissa no se preparan a la derecha: esperan en el tablero y su ficha es la de siempre. Es el mismo gesto: no lleva tour ni sonido nuevos.
 - A la izquierda, su foto (la misma figura del tablero). A la derecha:
   - **Disparadora:** variante y cañones, nivel con el tope de la ronda (si ya se puede subir de nivel), vida, daño por disparo (y por semilla si es fusionada), cadencia, daño por segundo, quemadura o lo que frena, y alcance.
   - **Mina:** elemento, vida, a qué distancia detecta, cuándo explota y hasta dónde, daño o lo que frena, y si espera o cuánto le falta para explotar.

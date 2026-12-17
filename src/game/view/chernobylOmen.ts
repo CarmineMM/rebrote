@@ -77,6 +77,10 @@ export class ChernobylOmen {
     }
   }
 
+  contains(x: number, y: number): boolean {
+    return !this.done && this.figure.holder.active && this.figure.holder.getBounds().contains(x, y);
+  }
+
   /** Lo que lleva preparado (0 a 1): se le sube el calor. Mientras, respira en su sitio. */
   setProgress(progress: number): void {
     if (this.done) return;

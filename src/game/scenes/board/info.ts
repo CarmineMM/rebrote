@@ -2,14 +2,16 @@
  * Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
  *
  * `infoOf` saca los datos de las reglas (`view/entityInfo.ts`) y lo que tiene que salir en la foto (`PortraitSubject`);
- * `frontmost` (T-064) elige lo de mas delante bajo el punto. Puro, sin Phaser: la escena compone la foto con sus texturas
- * y lo manda a React.
+ * `frontmost` (T-064) elige lo de mas delante bajo el punto, y `preparingBoss`, el jefe que se prepara a la derecha tal como
+ * saldra. Puro, sin Phaser: la escena compone la foto con sus texturas y lo manda a React.
  */
-import { SHIELD } from '../../config/balance';
-import { isEnraged } from '../../core/combat';
+import { BOARD, SHIELD } from '../../config/balance';
+import { enemyMaxHp, isEnraged, newEnemy, type Enemy } from '../../core/combat';
 import { coveredIds } from '../../core/cover';
 import { crossbowAt, iceAt, mineAt, plantAt, wallAt, type MatchState } from '../../core/match';
-import { infuseFeature, isUnlocked, levelCap } from '../../core/rounds';
+import { outbreakScript } from '../../core/outbreaks';
+import { infuseFeature, isBossPreparing, isUnlocked, levelCap } from '../../core/rounds';
+import { troopVariant } from '../../core/variants';
 import { caltropsAt } from '../../core/devices';
 import { caltropsInfo, crossbowInfo, enemyInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
 import { hasUpgrades } from '../../core/workshop';
@@ -32,12 +34,26 @@ export function frontmost(hits: readonly Touched[]): InfoTarget | null {
   return best?.target ?? null;
 }
 
-/** La ficha de `target` con el estado de ahora, o null si ya no esta (un enemigo que cayo, una mina que exploto). */
+/**
+ * El jefe que se prepara a la derecha del tablero (T-008 y los demas, `isBossPreparing`) tal como saldra: con su vida llena, su
+ * variante y sin nivel propio, como lo saca el guion (`spawnEnemy`). Null si no hay ninguno preparandose. Aun no esta en la
+ * partida: su id no es de nadie y su carril, el del centro, solo sirve para la ficha.
+ */
+export function preparingBoss(match: MatchState): Enemy | null {
+  const boss = outbreakScript(match.outbreak).boss;
+  if (!boss || !isBossPreparing(match)) return null;
+  return newEnemy(-1, boss, Math.floor(BOARD.lanes / 2), BOARD.columns, enemyMaxHp(boss), 1, 1, troopVariant(boss, match.outbreak));
+}
+
+/**
+ * La ficha de `target` con el estado de ahora, o null si ya no esta (un enemigo que cayo, una mina que exploto, el jefe que
+ * ya salto al cesped).
+ */
 export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInfoData; subject: PortraitSubject } | null {
   let data: EntityInfoData;
   let subject: PortraitSubject;
-  if (target.kind === 'enemy') {
-    const enemy = match.enemies.find((e) => e.id === target.id);
+  if (target.kind === 'enemy' || target.kind === 'omen') {
+    const enemy = target.kind === 'omen' ? preparingBoss(match) : match.enemies.find((e) => e.id === target.id);
     if (!enemy) return null;
     data = enemyInfo(enemy, match.overload, coveredIds(match.enemies).has(enemy.id));
     subject = { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: enemy.haste > 1, clone: enemy.clone, variant: enemy.variant, awake: enemy.statue?.awake };

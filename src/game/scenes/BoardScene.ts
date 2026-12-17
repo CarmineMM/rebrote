@@ -111,7 +111,7 @@ import { bossShouts, createBossOmen, createEnemyView, type BossOmen } from '../v
 import { BrainView } from '../view/brainView';
 import { MorrisView } from '../view/morrisView';
 import { BugView } from '../view/bugView';
-import { CreeperView, OMEN_LEAP_MS, bossLoadProgress } from '../view/creeperView';
+import { CreeperView, OMEN_LEAP_MS, OMEN_SPOT, bossLoadProgress } from '../view/creeperView';
 import { CrossbowView, carriedCrossbow, crossbowLook } from '../view/crossbowView';
 import { ElkClonerView } from '../view/elkClonerView';
 import { Effects, type FloatTextOptions } from '../view/effects';
@@ -2258,8 +2258,8 @@ export class BoardScene extends Phaser.Scene {
   }
 
   /**
-   * Lo que tiene ficha bajo un punto de pantalla: lo que se ve ahi (lo de delante tapa a lo de atras, sea planta, mina o
-   * enemigo); si no hay nada, lo sembrado en la casilla bajo el punto.
+   * Lo que tiene ficha bajo un punto de pantalla: lo que se ve ahi (lo de delante tapa a lo de atras, sea planta, mina, enemigo
+   * o el jefe que se prepara a la derecha); si no hay nada, lo sembrado en la casilla bajo el punto.
    */
   private infoTargetAt(x: number, y: number): InfoTarget | null {
     const hits: Touched[] = [];
@@ -2272,6 +2272,7 @@ export class BoardScene extends Phaser.Scene {
     sown('crossbow', this.crossbowViews);
     sown('ice', this.iceViews);
     for (const [id, view] of this.wormViews) if (view.contains(x, y)) hits.push({ target: { kind: 'enemy', id }, footY: view.ground().y });
+    if (this.omen?.contains(x, y)) hits.push({ target: { kind: 'omen' }, footY: perspective.toScreen(OMEN_SPOT).y });
     const cell = this.cellAtScreen(x, y);
     const under = cell ? sownAt(this.match, cell) : null;
     // En una casilla vacia con abrojos de Ada (T-081), su ficha.
@@ -2282,10 +2283,9 @@ export class BoardScene extends Phaser.Scene {
   private openInfo(target: InfoTarget): void {
     const info = infoOf(this.match, target);
     if (!info) return;
-    const { data, subject } = info;
     // Un arrastre a medias no sobrevive a la pausa de la ficha.
     this.cancelDrag();
-    EventBus.emit(GameEvents.entityInfo, { ...data, portrait: portraitUrl(this, subject, { floor: sceneryOf(this.match.outbreak).floor }) });
+    EventBus.emit(GameEvents.entityInfo, { ...info.data, portrait: portraitUrl(this, info.subject, { floor: sceneryOf(this.match.outbreak).floor }) });
   }
 
   // -------------------------------------------------------------------------
