@@ -356,6 +356,48 @@
 .seed-balance strong { font-size: 1.35rem; font-weight: 900; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 #1f3a0c; }
 .seed-balance span { font-size: 0.8rem; font-weight: 800; color: #e3f7d2; opacity: 0.85; }
 
+/* La ayuda de Patty y Boxer en la derrota (0.30.3): cada uno con su retrato redondo y su bocadillo crema, Boxer a la
+   izquierda y Patty a la derecha, mirandose; dentro del de Patty, lo que regalan. */
+.friends-help { display: grid; gap: 8px; margin: -8px 0 16px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.friends-help-line { display: flex; align-items: flex-end; gap: 10px; animation: friends-help-in 0.36s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.friends-help-line.is-patty { flex-direction: row-reverse; }
+.friends-help-cameo { --cameo: 50px; }
+/* Patty y lo que regalan guardan su sitio desde el principio (sin verse), asi la tarjeta no salta al entrar. */
+.friends-help-line.is-waiting, .friends-help-gifts.is-waiting { visibility: hidden; }
+.friends-help-line.is-waiting, .friends-help-gifts.is-waiting .friends-help-gift { animation: none; }
+.friends-help-bubble {
+  position: relative; flex: 1; margin: 0 0 6px; padding: 11px 12px 8px; border-radius: 14px; text-align: left;
+  border: 2px solid var(--tone-dark); background: linear-gradient(180deg, #fffdf4 0%, #f4ecd4 100%); color: #2b2418;
+  font-size: 0.88rem; font-weight: 800; line-height: 1.28; text-wrap: pretty; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+/* Pico hacia quien habla. */
+.friends-help-bubble::after {
+  content: ''; position: absolute; left: -8px; bottom: 12px; width: 12px; height: 12px;
+  background: #f5eed8; border-left: 2px solid var(--tone-dark); border-bottom: 2px solid var(--tone-dark); transform: rotate(45deg);
+}
+.is-patty .friends-help-bubble::after { left: auto; right: -8px; transform: rotate(-135deg); }
+.friends-help-name {
+  position: absolute; left: 10px; top: 0; transform: translateY(-58%); padding: 0 8px 1px; border-radius: 999px;
+  border: 2px solid var(--tone-dark); background: linear-gradient(180deg, var(--tone-mid), var(--tone-dark)); color: #fff;
+  font-size: 0.66rem; font-weight: 900; letter-spacing: 0.05em; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+.friends-help-text { display: block; }
+.friends-help-gifts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.friends-help-gift {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px 2px 5px; border-radius: 999px;
+  background: linear-gradient(180deg, #e8ffd0, #b9f27c); border: 2px solid #3f7a1e; color: #234a10;
+  font-size: 0.95rem; font-weight: 900; font-variant-numeric: tabular-nums;
+  animation: friends-help-gift 0.42s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.friends-help-gift.is-gears { background: linear-gradient(180deg, #e3eefc, #b8d2f2); border-color: #3f5f8a; color: #1d3150; animation-delay: 0.12s; }
+.friends-help-gift .seed-icon { width: 20px; height: 20px; }
+.friends-help-gift .gear-icon { width: 18px; height: 18px; }
+@keyframes friends-help-in { from { opacity: 0; transform: translateY(8px) scale(0.92); } }
+@keyframes friends-help-gift { from { opacity: 0; transform: scale(0.4); } }
+@media (prefers-reduced-motion: reduce) {
+  .friends-help-line, .friends-help-gift { animation: none; }
+}
+
 /* Pantallas bajas (un movil en horizontal): la victoria y la derrota se aprietan para que quepan las semillas y los botones. */
 @media (max-height: 560px) {
   .is-victory .pause-card, .is-defeat .pause-card { padding: 14px 20px; }
@@ -365,6 +407,18 @@
   .is-victory .pause-title, .is-defeat .pause-title { margin-bottom: 10px; font-size: 1.9rem; }
   .victory-text, .defeat-text { margin: -4px 0 10px; font-size: 0.95rem; }
   .seeds-earned { margin: 0 0 10px; padding: 6px 12px; }
+  .friends-help { margin: 0 0 10px; }
+  .friends-help-cameo { --cameo: 38px; }
+  .friends-help-bubble { margin-bottom: 4px; padding: 9px 10px 6px; font-size: 0.78rem; line-height: 1.22; }
+  .friends-help-gifts { gap: 4px; margin-top: 4px; }
+  .friends-help-gift { padding: 1px 7px 1px 3px; font-size: 0.8rem; }
+  .friends-help-gift .seed-icon { width: 16px; height: 16px; }
+  .friends-help-gift .gear-icon { width: 15px; height: 15px; }
+  /* Con Patty y Boxer no cabe todo: los dos, uno al lado del otro; fuera el corazon roto, la frase de lo que cruzo, la
+     pista del pie y la linea de su regalo en las semillas (ya la dicen ellos), y el titulo, mas pequeno. */
+  .friends-help { grid-template-columns: 1fr 1fr; align-items: end; gap: 8px; }
+  .is-defeat:has(.friends-help) :is(.defeat-art, .defeat-text, .pause-hint, .seeds-earned-line.is-help) { display: none; }
+  .is-defeat:has(.friends-help) .pause-title { margin-bottom: 8px; font-size: 1.5rem; }
   .seeds-earned-total strong { font-size: 1.6rem; }
   .seeds-earned-total .seed-icon { width: 28px; height: 28px; }
   .seeds-earned-lines { margin-top: 4px; }

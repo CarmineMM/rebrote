@@ -6,7 +6,8 @@
  * Desde T-066 cuenta tambien los regalos de consuelo recibidos por perder contra un jefe, desde T-073 los engranajes y
  * las mejoras compradas en el Taller de Ada, y desde T-075 el Refugio: sus supervivientes, su sitio, sus oficios y el cesto
  * del semillero; desde T-076, con los encontrados fuera en cada brote y quien es nuevo, desde T-077, la caja del banco del
- * taller, y desde T-083, lo investigado en la mesa de Patty y Ada.
+ * taller, y desde T-083, lo investigado en la mesa de Patty y Ada. Desde 0.30.3, las derrotas seguidas en cada brote y
+ * donde ya ayudaron Patty y Boxer (`core/friendsHelp.ts`).
  *
  * Es de cada jugador (T-034, ADR-0018): va en el hueco `progreso` de su perfil, aparte de la partida guardada
  * (`save.ts`). Ganar, perder o empezar una partida nueva no lo toca; se pierde al borrar el jugador.
@@ -63,8 +64,9 @@ export const PROGRESS_KEY = 'progreso';
  * 10 (T-077): en el Refugio, la caja del banco del taller (`box`).
  * 11 (T-083): lo investigado en la mesa (`research`); el nivel base llega hasta el 10.
  * 12 (T-081): los ingenios de Ada fabricados en su Taller (`devices`), que tambien se pueden llevar (`carried`).
+ * 13 (0.30.3): las derrotas seguidas en cada brote (`losses`) y donde ya ayudaron Patty y Boxer (`helped`).
  */
-export const PROGRESS_VERSION = 12;
+export const PROGRESS_VERSION = 13;
 
 /**
  * Las semillas, los poderes y los que se llevan son lo que la tienda mira y cambia (`Wallet`, `core/shop.ts`); los
@@ -108,6 +110,13 @@ export interface Progress extends Wallet, WorkshopWallet, RefugeWallet, Research
    * cual toca la siguiente vez (`defeatGifts`). Un brote sin regalos recibidos no sale.
    */
   readonly gifts: Readonly<Record<string, number>>;
+  /**
+   * Derrotas seguidas en cada brote que cuentan para la ayuda de Patty y Boxer (0.30.3, `countsForHelp`), por su nombre.
+   * Ganar el brote o recibir la ayuda las borra; un brote sin ninguna no sale.
+   */
+  readonly losses: Readonly<Record<string, number>>;
+  /** Brotes donde Patty y Boxer ya ayudaron (0.30.3), en orden: no vuelven a hacerlo. */
+  readonly helped: readonly string[];
   /** Engranajes (T-073): lo cobrado al vencer brotes con el Taller abierto, menos lo gastado en el. Entero, de 0 a `GEARS.maxBalance`. */
   readonly gears: number;
   /** Pasos comprados de cada mejora del Taller de Ada (T-073); la que no sale, sin comprar. Se copian a cada partida nueva. */
@@ -129,12 +138,14 @@ export const emptyProgress = (): Progress => ({
   baseLevel: NO_BASE_LEVEL,
   research: NO_RESEARCH,
   gifts: {},
+  losses: {},
+  helped: [],
   gears: 0,
   upgrades: NO_UPGRADES,
   refuge: null,
 });
 
-/** Mayor numero de regalos de consuelo que se guarda por brote: ningun jefe tiene tantos. */
+/** Mayor numero de regalos de consuelo, o de derrotas seguidas, que se guarda por brote: ningun jefe tiene tantos. */
 const MAX_GIFTS = 99;
 
 // ---------------------------------------------------------------------------
@@ -187,12 +198,42 @@ export function recordMatchEnd(progress: Progress, won: string | null, seeds: nu
   return refuge === withGears.refuge ? withGears : { ...withGears, refuge };
 }
 
+/** Derrotas seguidas que cuentan para la ayuda de Patty y Boxer en el brote `id` (0.30.3). */
+export function lossStreak(progress: Progress, id: string): number {
+  return progress.losses[id] ?? 0;
+}
+
 /**
- * Apunta el cobro de una partida acabada en el brote `outbreak` (T-020): lo de `recordMatchEnd` y, si al ganar llega gente
- * al Refugio (T-076), la hace entrar (o esperar de camino) y suma el encontrado a los de su brote.
+ * Apunta en las derrotas seguidas como acabo una partida de `outbreak` (0.30.3): ganarla o recibir la ayuda las borra, y
+ * una derrota que cuenta (`countsForHelp`) suma una; las demas no las tocan. Si da la ayuda, el brote queda ayudado. Sin
+ * nada que cambiar devuelve el mismo progreso.
+ */
+export function recordLossStreak(progress: Progress, outbreak: string, payout: Pick<SeedPayout, 'won' | 'help' | 'countsForHelp'>): Progress {
+  if (payout.help) {
+    const helped = progress.helped.includes(outbreak) ? progress.helped : [...progress.helped, outbreak];
+    return { ...progress, losses: without(progress.losses, outbreak), helped };
+  }
+  if (payout.won) return outbreak in progress.losses ? { ...progress, losses: without(progress.losses, outbreak) } : progress;
+  if (!payout.countsForHelp) return progress;
+  return { ...progress, losses: { ...progress.losses, [outbreak]: Math.min(MAX_GIFTS, lossStreak(progress, outbreak) + 1) } };
+}
+
+/** Una copia de `record` sin la clave `key`. */
+function without(record: Readonly<Record<string, number>>, key: string): Record<string, number> {
+  return Object.fromEntries(Object.entries(record).filter(([id]) => id !== key));
+}
+
+/**
+ * Apunta el cobro de una partida acabada en el brote `outbreak` (T-020): lo de `recordMatchEnd`, las derrotas seguidas
+ * (`recordLossStreak`, 0.30.3) y, si al ganar llega gente al Refugio (T-076), la hace entrar (o esperar de camino) y suma
+ * el encontrado a los de su brote.
  */
 export function recordPayout(progress: Progress, outbreak: string, payout: SeedPayout): Progress {
-  const ended = recordMatchEnd(progress, payout.won ? outbreak : null, payout.total, payout.giftSeeds > 0 ? outbreak : null, payout.gears, payout.seedbed, payout.bench);
+  const ended = recordLossStreak(
+    recordMatchEnd(progress, payout.won ? outbreak : null, payout.total, payout.giftSeeds > 0 ? outbreak : null, payout.gears, payout.seedbed, payout.bench),
+    outbreak,
+    payout,
+  );
   const { survivors } = payout;
   if (!survivors || !ended.refuge || survivors.found + survivors.rescued <= 0) return ended;
   return { ...ended, refuge: welcomeFinds(ended.refuge, outbreak, survivors) };
@@ -209,6 +250,8 @@ export function hasProgress(progress: Progress): boolean {
     progress.baseLevel > NO_BASE_LEVEL ||
     progress.research.length > 0 ||
     Object.keys(progress.gifts).length > 0 ||
+    Object.keys(progress.losses).length > 0 ||
+    progress.helped.length > 0 ||
     progress.gears > 0 ||
     hasUpgrades(progress.upgrades) ||
     progress.refuge !== null
@@ -255,13 +298,18 @@ function sanitize(data: Record<string, unknown>): Progress {
     baseLevel: Math.min(sanitizeBaseLevel(data.baseLevel), baseLevelReach(research)),
     research,
     gifts: giftCounts(data.gifts),
+    losses: giftCounts(data.losses),
+    helped: names(data.helped),
     gears: sanitizeGears(data.gears),
     upgrades: sanitizeUpgrades(data.upgrades),
     refuge: sanitizeRefuge(data.refuge),
   };
 }
 
-/** Regalos recibidos por brote (T-066): solo nombres con un entero de 1 al maximo; lo demas se pierde. */
+/**
+ * Regalos recibidos por brote (T-066), o derrotas seguidas (0.30.3): solo nombres con un entero de 1 al maximo; lo demas se
+ * pierde.
+ */
 function giftCounts(value: unknown): Record<string, number> {
   if (!isRecord(value)) return {};
   const counts: Record<string, number> = {};
@@ -337,13 +385,20 @@ export class ProgressKeeper {
 
   /**
    * Cierra una partida acabada (T-020) y apunta lo cobrado: le pone su cobro (`settleSeeds`), con los regalos de consuelo
-   * de su brote ya recibidos (T-066), si el Taller ya estaba abierto (T-073) y el Refugio (T-075, T-076), y lo pasa al
+   * de su brote ya recibidos (T-066), si el Taller ya estaba abierto (T-073), el Refugio (T-075, T-076) y las derrotas
+   * seguidas en su brote y si ya ayudaron Patty y Boxer (0.30.3), y lo pasa al
    * progreso en una sola escritura (`recordPayout`). Una partida que ya traia su cobro (acabada y recreada al cambiar la
    * calidad o el idioma) no paga otra vez ni vuelve a tirar el azar. Si aun no acabo, no cambia nada.
    */
   settleMatch(match: MatchState, random: () => number = Math.random): { match: MatchState; progress: Progress } {
     const before = this.read();
-    const context = { giftsGiven: giftsReceived(before, match.outbreak), workshopOpen: isWorkshopOpen(before.defeated), refuge: before.refuge };
+    const context = {
+      giftsGiven: giftsReceived(before, match.outbreak),
+      workshopOpen: isWorkshopOpen(before.defeated),
+      refuge: before.refuge,
+      lossStreak: lossStreak(before, match.outbreak),
+      helped: before.helped.includes(match.outbreak),
+    };
     const settled = settleSeeds(match, random, context);
     const payout: SeedPayout | null = settled.seeds.payout;
     if (match.seeds.payout || !payout) return { match: settled, progress: before };

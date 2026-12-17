@@ -6,8 +6,10 @@ import { useEffect, useId, useRef } from 'react';
 import { LIVES } from '../game/config/balance';
 import { FIRST_OUTBREAK } from '../game/core/outbreaks';
 import type { LossInfo, RoundInfo } from '../game/EventBus';
+import { FriendsHelp } from './FriendsHelp';
+import { GearsEarned } from './GearsEarned';
 import { HEART_PATH } from './Lives';
-import { outbreakBoss, outbreakTitle } from './outbreakName';
+import { bossName, outbreakBoss, outbreakTitle } from './outbreakName';
 import { SeedsEarned } from './SeedsEarned';
 import { SeedbedEarned } from './refuge/SeedbedEarned';
 import { NO_AUTO_FULLSCREEN } from './useFullscreen';
@@ -73,7 +75,9 @@ export function DefeatScreen({ round, loss, onRestart, onMenu }: DefeatScreenPro
         <p className="defeat-text">
           {byBoss ? t.defeat.bossText[boss] : t.defeat.text(lives, round ? round.number : null, round?.total ?? 0, outbreak)}
         </p>
+        {loss?.seeds.payout.help && <FriendsHelp help={loss.seeds.payout.help} boss={bossName(t, outbreak)} />}
         {loss && <SeedsEarned seeds={loss.seeds} />}
+        {loss && loss.seeds.payout.gears > 0 && <GearsEarned earned={loss.seeds.payout.gears} balance={loss.seeds.gears} />}
         {loss && <SeedbedEarned payout={loss.seeds.payout} />}
         <div className="pause-actions">
           <button ref={button} type="button" className="btn btn-primary" onClick={onRestart}>

@@ -113,5 +113,20 @@ export const SEEDS = {
   maxBalance: 999_999,
 } as const;
 
+/**
+ * La ayuda de Patty y Boxer (0.30.3, decidida por Carmine el 18 dic 2026): perder `losses` veces seguidas el mismo brote,
+ * sin haberlo vencido nunca, hace que Patty y Boxer, preocupados, regalen `seeds` semillas y, con el Taller de Ada abierto,
+ * `gears` engranajes. Para que perder a proposito no sirva, solo cuenta la derrota que llega al menos a `minRoundsPercent`
+ * de las rondas del brote (la ronda en que se pierde cuenta como jugada). Una vez por brote y nunca en el brote 1 (aun no
+ * hay Invernadero ni se conoce a Patty). Los engranajes valen lo mismo que las semillas con la cuenta del regalo de
+ * despedida del Refugio (`REFUGE.farewell`: 150 semillas por 8 engranajes), que el test comprueba.
+ */
+export const FRIENDS_HELP = {
+  losses: 4,
+  minRoundsPercent: 50,
+  seeds: 1500,
+  gears: 80,
+} as const;
+
 /** Los cinco carriles, para los grupos que salen por todos a la vez. */
 export const ALL_LANES = [0, 1, 2, 3, 4] as const;

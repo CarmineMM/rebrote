@@ -772,6 +772,14 @@ export const en: Dictionary = {
     },
     again: 'Play again',
     menu: 'Main menu',
+    friendsHelp: {
+      label: 'Patty and Boxer lend you a hand',
+      boxer: (boss: string) => `${boss} again! Patty and I are worried about you.`,
+      patty: (gears: boolean) =>
+        gears ? 'Don’t give up, we’re going to help you! Take these seeds and gears.' : 'Don’t give up, we’re going to help you! Take these seeds.',
+      seeds: (amount: string) => `${amount} seeds`,
+      gears: (amount: string) => `${amount} gears`,
+    },
   },
 
   victory: {
@@ -1024,6 +1032,7 @@ export const en: Dictionary = {
     hearts: (hearts, percent) => `${hearts === 1 ? '1 life left' : `${hearts} lives left`} (+${percent})`,
     kept: (percent) => `You lost: you keep ${percent}`,
     gift: 'Consolation gift',
+    friendsHelp: 'Help from Patty and Boxer',
     scouts: (percent) => `Scouts (+${percent})`,
     none: 'Clear a round to take seeds home.',
     replay: 'Outbreak already beaten: fewer seeds.',

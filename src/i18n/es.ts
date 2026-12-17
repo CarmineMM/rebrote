@@ -1004,6 +1004,18 @@ export const es = {
     },
     again: 'Jugar otra vez',
     menu: 'Menú principal',
+    /**
+     * La ayuda de Patty y Boxer (0.30.3, `core/friendsHelp.ts`): tras perder varias veces seguidas el mismo brote, salen en
+     * la derrota preocupados y regalan semillas y, con el Taller de Ada abierto, engranajes (`gears`).
+     */
+    friendsHelp: {
+      label: 'Patty y Boxer te echan una mano',
+      boxer: (boss: string) => `¡Otra vez ${boss}! Patty y yo estamos preocupados por ti.`,
+      patty: (gears: boolean): string =>
+        gears ? '¡No te rindas, que te vamos a ayudar! Toma semillas y engranajes.' : '¡No te rindas, que te vamos a ayudar! Toma estas semillas.',
+      seeds: (amount: string) => `${amount} semillas`,
+      gears: (amount: string) => `${amount} engranajes`,
+    },
   },
 
   victory: {
@@ -1331,6 +1343,8 @@ export const es = {
     kept: (percent: string) => `Al perder te llevas el ${percent}`,
     /** Regalo de consuelo al perder la pelea final contra un jefe: la primera vez (T-068) y, con Michelangelo, las dos primeras (T-066). */
     gift: 'Regalo de consuelo',
+    /** La ayuda de Patty y Boxer tras varias derrotas seguidas (0.30.3, `core/friendsHelp.ts`). */
+    friendsHelp: 'Ayuda de Patty y Boxer',
     /** Lo que encontraron los exploradores del Refugio al ganar (T-076, EX-01): su % sobre todo lo de arriba. */
     scouts: (percent: string) => `Exploradores (+${percent})`,
     none: 'Supera una ronda para llevarte semillas.',

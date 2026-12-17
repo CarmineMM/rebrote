@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.30.3 | 18 dic 2026 | — | Tras perder 4 veces seguidas el mismo brote (llegando al menos a la mitad de sus rondas), Patty y Boxer salen preocupados en la derrota y regalan 1500 semillas y, con el Taller de Ada abierto, 80 engranajes; una vez por brote. |
 | 0.30.2 | 17 dic 2026 | — | Brain, algo más difícil: su vida baja solo un 20 % (5400 de base), no un 30 %. |
 | 0.30.1 | 17 dic 2026 | — | Brain tiene un 30 % menos de vida (4725 de base) y, la primera vez que se para a morder, Boxer asoma con "¡Te ayudaré, amigo!" y regala 300 monedas sin parar el juego. |
 | 0.30.0 | 17 dic 2026 | T-081 | Los ingenios de Ada: la rueda dentada y los abrojos se fabrican con engranajes en el Taller y se llevan al brote como los inventos. |
