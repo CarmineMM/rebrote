@@ -108,10 +108,21 @@ export function grenadeAt(level: number): { damage: number; radius: number } {
   };
 }
 
+/**
+ * Lo que suma la vida de un bloque del muro de hielo de nivel `level` sobre la de nivel 1, en fraccion: cada nivel del 2
+ * en adelante suma lo de su tramo en `ICE_WALL.hpPerLevel`, el de los niveles con premio alcanzados al llegar a el (0.30.6).
+ */
+function iceWallHpSum(level: number): number {
+  const rates = ICE_WALL.hpPerLevel;
+  let sum = 0;
+  for (let reached = 2; reached <= level; reached++) sum += rates[Math.min(powerMilestones(reached), rates.length - 1)];
+  return sum;
+}
+
 /** El muro de hielo en el nivel `level`: la vida de cada bloque (entera) y cuantas casillas ocupa, nunca mas que los carriles. */
 export function iceWallAt(level: number): { hp: number; span: number } {
   return {
-    hp: Math.round(ICE_WALL.hp * (1 + levelSum(level, ICE_WALL.hpPerLevel, ICE_WALL.hpPerMilestone))),
+    hp: Math.round(ICE_WALL.hp * (1 + iceWallHpSum(level))),
     span: Math.min(BOARD.lanes, ICE_WALL.span + powerMilestones(level) * ICE_WALL.spanPerMilestone),
   };
 }

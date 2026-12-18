@@ -87,7 +87,7 @@ Decisiones T-01 a T-04 cerradas el 22 nov 2026 (T-01 cambiada por Carmine: los p
 | Poder | Cada nivel | En los niveles 5 y 10 | En el 10 |
 |---|---|---|---|
 | Granada | +15 % del daño de nivel 1 | +40 % en vez del 15 %, y el alcance crece 0,3 casillas | 570 de daño, alcance 2,4 |
-| Muro de hielo | +20 % de la vida de nivel 1 en cada bloque | +35 % en vez del 20 %, y una casilla más | 930 por bloque, 5 casillas |
+| Muro de hielo | 400 de vida por bloque en el nivel 1; cada nivel suma a cada bloque un 45 % de esa vida hasta el 4, un 50 % del 5 al 9 y un 60 % del 10 en adelante (0.30.6, decidido por Carmine el 18 dic 2026; antes, 300 de base y +20 %) | Una casilla más | 2180 por bloque (1140 en el 5), 5 casillas |
 | Recolocar | Cura un 5 % de la vida entera de la planta que se mueve, sin pasarse | Una carga más por partida | 3 usos, cura el 45 % |
 
 - **Cada poder enseña** su nombre, qué hace, sus niveles en hojitas, lo que hace en su nivel y en el siguiente, si ya es suyo y el precio. Sin semillas suficientes, el botón se ve gris y el precio en rojo; en el 10, "Nivel máximo". Dos clics seguidos nunca cobran dos veces: cada compra lee el progreso guardado justo antes.

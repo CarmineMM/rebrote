@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.30.6 | 18 dic 2026 | — | El muro de hielo, más duro: 400 de vida por bloque en el nivel 1 y cada nivel suma un 45 %, un 50 % desde el 5 y un 60 % en el 10 (2180 en el nivel 10). |
 | 0.30.5 | 18 dic 2026 | — | Doble clic (o doble toque) sobre el jefe que se prepara a la derecha del tablero abre su ficha, con lo que cuenta Boxer del virus de verdad, antes de que salte al césped. |
 | 0.30.4 | 18 dic 2026 | — | La ayuda de Patty y Boxer llega como mucho 4 veces en todo el juego, en 4 brotes distintos. |
 | 0.30.3 | 18 dic 2026 | — | Tras perder 4 veces seguidas el mismo brote (llegando al menos a la mitad de sus rondas), Patty y Boxer salen preocupados en la derrota y regalan 1500 semillas y, con el Taller de Ada abierto, 80 engranajes; una vez por brote. |

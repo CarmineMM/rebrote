@@ -281,13 +281,13 @@ describe('muro de hielo (O-05, O-09 a O-11)', () => {
     expect(iceWallCells({ lane: 2, col: 9 })).toEqual([]);
   });
 
-  it('pone tres bloques con la vida de una disparadora de nivel 1 y gasta una carga (O-10)', () => {
+  it('pone tres bloques con 400 de vida en el nivel 1 y gasta una carga (O-10, 0.30.6)', () => {
     const { state, cells } = placeIceWall(attacking(), cell);
     expect(cells).toHaveLength(3);
-    expect(ICE_WALL.hp).toBe(SHOOTER.hp);
-    for (const c of cells) expect(iceAt(state, c)).toEqual({ kind: 'ice', hp: SHOOTER.hp, maxHp: SHOOTER.hp, ms: ICE_WALL.durationMs });
+    expect(ICE_WALL.hp).toBe(400);
+    for (const c of cells) expect(iceAt(state, c)).toEqual({ kind: 'ice', hp: ICE_WALL.hp, maxHp: ICE_WALL.hp, ms: ICE_WALL.durationMs });
     expect(powerCharges(state, 'iceWall')).toBe(0);
-    expect(sownMaxHp(createIceBlock())).toBe(SHOOTER.hp);
+    expect(sownMaxHp(createIceBlock())).toBe(ICE_WALL.hp);
   });
 
   it('no se puede poner si alguna de sus casillas esta ocupada, ni fuera del tablero', () => {
@@ -444,13 +444,13 @@ describe('niveles de los poderes (T-022, T-01)', () => {
     expect(grenadeAt(10)).toEqual({ damage: 570, radius: 2.4 });
   });
 
-  it('el muro de hielo: +20 % de vida por nivel y +35 % en el 5 y el 10; 4 casillas desde el 5 y 5 en el 10', () => {
-    expect(iceWallAt(1)).toEqual({ hp: SHOOTER.hp, span: 3 });
-    expect(iceWallAt(2).hp).toBe(360);
-    expect(iceWallAt(4)).toEqual({ hp: 480, span: 3 });
-    expect(iceWallAt(5)).toEqual({ hp: 585, span: 4 });
-    expect(iceWallAt(9)).toEqual({ hp: 825, span: 4 });
-    expect(iceWallAt(10)).toEqual({ hp: 930, span: BOARD.lanes });
+  it('el muro de hielo: +45 % de vida por nivel hasta el 4, +50 % del 5 al 9 y +60 % en el 10; 4 casillas desde el 5 y 5 en el 10', () => {
+    expect(iceWallAt(1)).toEqual({ hp: 400, span: 3 });
+    expect(iceWallAt(2).hp).toBe(580);
+    expect(iceWallAt(4)).toEqual({ hp: 940, span: 3 });
+    expect(iceWallAt(5)).toEqual({ hp: 1140, span: 4 });
+    expect(iceWallAt(9)).toEqual({ hp: 1940, span: 4 });
+    expect(iceWallAt(10)).toEqual({ hp: 2180, span: BOARD.lanes });
     expect(ICE_WALL_MAX_SPAN).toBe(BOARD.lanes);
   });
 
@@ -485,7 +485,7 @@ describe('niveles de los poderes (T-022, T-01)', () => {
     expect(iceWallCellsIn(five, { lane: 4, col: 4 }).map((c) => c.lane)).toEqual([1, 2, 3, 4]);
     const placed = placeIceWall(five, { lane: 3, col: 4 });
     expect(placed.cells).toHaveLength(4);
-    for (const c of placed.cells) expect(iceAt(placed.state, c)).toMatchObject({ hp: 585, maxHp: 585 });
+    for (const c of placed.cells) expect(iceAt(placed.state, c)).toMatchObject({ hp: 1140, maxHp: 1140 });
     // Algo sembrado en la cuarta casilla lo impide, aunque con nivel 1 cabria.
     expect(iceWallBlocker(put(five, { lane: 1, col: 4 }, createPlant()), { lane: 3, col: 4 })).toBe('occupied');
     expect(iceWallBlocker(put(attacking(), { lane: 1, col: 4 }, createPlant()), { lane: 3, col: 4 })).toBeNull();
