@@ -79,6 +79,14 @@ export function isPowerMilestone(level: number): boolean {
   return isMilestone(level) && level <= POWER_LEVELS.max;
 }
 
+/**
+ * ¿Se celebra como premio llegar con el invento `id` al nivel `level`? Los de `isPowerMilestone`, menos en recolocar (0.30.16,
+ * decidido por Carmine el 18 dic 2026): da un uso mas en cada nivel y nada especial en el 5 y el 10. El precio es el mismo.
+ */
+export function hasPowerBonus(id: PowerId, level: number): boolean {
+  return id !== 'relocate' && isPowerMilestone(level);
+}
+
 /** Cuantos niveles con premio alcanzo un poder de nivel `level`: 0 antes del 5, 1 del 5 al 9 y 2 en el 10. */
 export function powerMilestones(level: number): number {
   return milestonesReached(Math.min(level, POWER_LEVELS.max));
@@ -95,35 +103,36 @@ function tieredSum(level: number, rates: readonly number[]): number {
   return sum;
 }
 
-/** Recolocar en el nivel `level`: cargas por partida y lo que cura a la planta que se mueve, en fraccion de su vida entera. */
+/** Recolocar en el nivel `level`: cargas por partida, una mas por nivel, y lo que cura a lo que se mueve, en fraccion de su vida entera. */
 export function relocateAt(level: number): { charges: number; heal: number } {
-  return { charges: POWERS.chargesPerMatch + powerMilestones(level) * RELOCATE.chargesPerMilestone, heal: (level - 1) * RELOCATE.healPerLevel };
+  return { charges: POWERS.chargesPerMatch + (level - 1) * RELOCATE.chargesPerLevel, heal: RELOCATE.heal };
 }
 
 /** La granada en el nivel `level`: el dano a cada enemigo alcanzado (entero) y el alcance, en casillas. */
 export function grenadeAt(level: number): { damage: number; radius: number } {
   return {
     damage: Math.round(GRENADE.damage * (1 + tieredSum(level, GRENADE.damagePerLevel))),
-    // En centesimas: 1,8 + 0,3 da 2,1 y no 2,1000000000000001.
-    radius: Math.round((GRENADE.blastRadius + powerMilestones(level) * GRENADE.radiusPerMilestone) * 100) / 100,
+    radius: GRENADE.blastRadius[Math.min(powerMilestones(level), GRENADE.blastRadius.length - 1)],
   };
 }
 
-/** El muro de hielo en el nivel `level`: la vida de cada bloque (entera) y cuantas casillas ocupa, nunca mas que los carriles. */
-export function iceWallAt(level: number): { hp: number; span: number } {
+/** El muro de hielo en el nivel `level`: la vida de cada bloque (entera), cuantas casillas ocupa, nunca mas que los carriles, y lo que dura. */
+export function iceWallAt(level: number): { hp: number; span: number; durationMs: number } {
   return {
     hp: Math.round(ICE_WALL.hp * (1 + tieredSum(level, ICE_WALL.hpPerLevel))),
     span: Math.min(BOARD.lanes, ICE_WALL.span + powerMilestones(level) * ICE_WALL.spanPerMilestone),
+    durationMs: ICE_WALL.durationMs[Math.min(powerMilestones(level), ICE_WALL.durationMs.length - 1)],
   };
 }
 
 /**
- * Cargas con las que el poder `id` de nivel `level` empieza cada partida (O-01, b): recolocar, mas con sus premios. Un
- * ingenio, las suyas (T-081, IG-08).
+ * Cargas con las que el poder `id` de nivel `level` empieza cada partida (O-01, b): recolocar, una por nivel; la granada
+ * y el muro de hielo, una mas cada `POWERS.levelsPerCharge` niveles (0.30.12). Un ingenio, las suyas (T-081, IG-08).
  */
 export function chargesAt(id: PowerId, level: number): number {
   if (isDeviceId(id)) return DEVICES.chargesPerMatch;
-  return id === 'relocate' ? relocateAt(level).charges : POWERS.chargesPerMatch;
+  if (id === 'relocate') return relocateAt(level).charges;
+  return POWERS.chargesPerMatch + Math.floor(level / POWERS.levelsPerCharge);
 }
 
 /** Lo mas largo que llega a ser el muro de hielo: lo que hay que tener preparado para apuntarlo. */
@@ -261,7 +270,7 @@ export function relocateTargets(state: MatchState, from: Cell): Cell[] {
 
 /**
  * Vida con la que llega a su casilla nueva la planta (o la ballesta, T-064) que se recoloca con el poder de nivel `level`
- * (T-022): la que tenia mas lo que cura el nivel, en fraccion de su vida entera, sin pasarse de ella.
+ * (T-022): la que tenia mas lo que cura, en fraccion de su vida entera, sin pasarse de ella. Desde 0.30.15, la entera.
  */
 export function relocatedHp(plant: Plant | Crossbow, level: number): number {
   const full = plant.kind === 'shooter' ? plantMaxHp(plant.shooter) : gadgetMaxHp(plant);
@@ -270,7 +279,7 @@ export function relocatedHp(plant: Plant | Crossbow, level: number): number {
 
 /**
  * Lleva la disparadora (o la ballesta, T-064) de `from` a la casilla vacia `to` tal como estaba: nivel, elemento, canones y
- * recarga, y su vida con lo que cura el nivel del poder (T-022; en el nivel 1, nada). Gasta una carga. Lo que la mordia
+ * recarga, pero con la vida entera (0.30.15). Gasta una carga. Lo que la mordia
  * sigue avanzando (ya no tiene nada delante).
  */
 export function relocatePlant(state: MatchState, from: Cell, to: Cell): MatchState {
@@ -318,8 +327,8 @@ export function throwGrenade(state: MatchState, cell: Cell): MatchState {
  * nivel 1; `iceWallAt`, T-022), que es tambien la entera, y su tiempo entero.
  */
 export function createIceBlock(level = 1): IceBlock {
-  const { hp } = iceWallAt(level);
-  return { kind: 'ice', hp, maxHp: hp, ms: ICE_WALL.durationMs };
+  const { hp, durationMs } = iceWallAt(level);
+  return { kind: 'ice', hp, maxHp: hp, ms: durationMs };
 }
 
 /**

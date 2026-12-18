@@ -6,7 +6,7 @@
  * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo`, `caltropsInfo` (T-081) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BOARD, BRAIN, BRICK, CALTROPS, CHERNOBYL, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, ICE_WALL, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
+import { BOARD, BRAIN, BRICK, CALTROPS, CHERNOBYL, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -188,6 +188,9 @@ export function crossbowInfo(crossbow: Crossbow, cell: Cell, upgrades: Upgrades 
   };
 }
 
+/** Con esto o menos por delante, la ficha del bloque dice que se derrite. */
+const ICE_MELTING_MS = 10_000;
+
 /**
  * Ficha de un bloque del muro de hielo del poder (T-021): no ataca, para lo de detras (como el escudo, O-11) y cuando se
  * derrite. Con desgaste, agrietado o a punto de romperse; en sus ultimos segundos, derritiendose.
@@ -201,7 +204,7 @@ export function iceInfo(block: IceBlock, cell: Cell): EntityInfoData {
   ];
   const wear = iceWear(block.hp / block.maxHp);
   const tags: InfoTag[] = [];
-  if (block.ms <= ICE_WALL.durationMs * 0.3) tags.push({ text: t.tags.melting, tone: 'ice' });
+  if (block.ms <= ICE_MELTING_MS) tags.push({ text: t.tags.melting, tone: 'ice' });
   if (wear === 2) tags.push({ text: t.tags.crumbling, tone: 'alert' });
   else if (wear === 1) tags.push({ text: t.tags.cracked, tone: 'calm' });
   return {
@@ -213,7 +216,7 @@ export function iceInfo(block: IceBlock, cell: Cell): EntityInfoData {
     hp: hpOf(block.hp, block.maxHp),
     stats,
     tags,
-    about: t.iceWall.about(formatSeconds(ICE_WALL.durationMs)),
+    about: t.iceWall.about,
     lore: null,
   };
 }

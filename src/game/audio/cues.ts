@@ -14,7 +14,7 @@ import { isMilestoneLevel, type ElementType } from '../core/plants';
 import type { RoundEvent } from '../core/rounds';
 import { meltDps, smelts } from '../core/smelter';
 import { sleeperOf } from '../core/statue';
-import { isPowerMilestone, type PowerId } from '../core/powers';
+import { hasPowerBonus, type PowerId } from '../core/powers';
 import type { PlayerAction } from '../EventBus';
 import type { CharacterId } from '../view/characters/design';
 import type { CinematicBeat, Transition } from '../view/cinematic/shots';
@@ -423,7 +423,7 @@ export function actionCue(action: PlayerAction, x: number): SfxCue | null {
 /** Lo que hizo el jugador en la tienda (T-022): comprar un poder o subirlo a un nivel. */
 export type ShopAction =
   | { readonly type: 'buy' }
-  | { readonly type: 'upgrade'; readonly level: number }
+  | { readonly type: 'upgrade'; readonly id: PowerId; readonly level: number }
   /** Subir el nivel base de la disparadora (T-023) al nivel `level`. */
   | { readonly type: 'baseLevel'; readonly level: number }
   /** Investigar algo en la mesa de Patty y Ada (T-083): siempre suena a desbloqueo. */
@@ -431,7 +431,7 @@ export type ShopAction =
 
 /**
  * Lo que suena en la tienda (T-022): comprar, un tintineo con ta-da; mejorar, un arpegio que sube; llegar a un nivel con
- * premio (5 y 10), el "¡ya lo tienes!" de los desbloqueos, como en las plantas. Subir el nivel base de la disparadora
+ * premio (5 y 10; recolocar no tiene), el "¡ya lo tienes!" de los desbloqueos, como en las plantas. Subir el nivel base de la disparadora
  * (T-023) suena como mejorar un poder, y llegar al 5, el nivel con premio de las plantas, como un desbloqueo. Lo que no se
  * pudo hacer no suena.
  */
@@ -439,7 +439,7 @@ export function shopCue(action: ShopAction): SfxCue {
   if (action.type === 'buy') return centered('purchase');
   if (action.type === 'research') return centered('unlock');
   if (action.type === 'baseLevel') return centered(isMilestoneLevel(action.level) ? 'unlock' : 'powerUpgrade');
-  return centered(isPowerMilestone(action.level) ? 'unlock' : 'powerUpgrade');
+  return centered(hasPowerBonus(action.id, action.level) ? 'unlock' : 'powerUpgrade');
 }
 
 /**

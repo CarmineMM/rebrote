@@ -10,7 +10,7 @@ Decidido por Carmine el 13 dic 2026: lo que fabrica Ada no son plantas sino arti
 - **No se infunden, no se fusionan ni suben de nivel** (de momento), y el nivel base del vivero no les toca. Soltar fuego, hielo o escudo encima no hace nada y no cobra; otra carta de artilugio encima, tampoco. Su panel y su ficha dicen "Sin nivel (de momento)" o, con mejoras del Taller de Ada, sus pasos (T-073).
 - **Se mejoran en el Taller de Ada** (T-073) con engranajes: cada artilugio trae sus mejoras, de 5 pasos, que no son niveles (EN-08). Las reglas del Taller, en `interfaz-y-progreso.md`.
 - **Se desmontan** (BA-04) con las reglas de arrancar (T-046): desde que arrancar está desbloqueado, el botón "Desmontar" de su panel, con dos toques, devuelve la mitad de lo que costó, redondeado hacia abajo, esté como esté de vida.
-- **Se recolocan** con el invento (BA-08), como una disparadora: tal como están y, con nivel del invento, llegan curados.
+- **Se recolocan** con el invento (BA-08), como una disparadora, y llegan con la vida llena en cualquier nivel del invento (0.30.15).
 - **Viajan hacia atrás** como todo lo desbloqueado (regla 15): con su brote vencido, en los anteriores desde su ronda 1.
 
 ### La ballesta (T-064)

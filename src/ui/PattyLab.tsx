@@ -10,11 +10,11 @@ import { BASE_LEVEL, POWER_LEVELS, POWERS } from '../game/config/balance';
 import { baseLevelBlocker, baseLevelReach, nextBaseStep } from '../game/core/baseLevel';
 import { isResearchTableOpen } from '../game/core/research';
 import { isMilestoneLevel, levelBonus, levelStepBonus } from '../game/core/plants';
-import { INVENTION_IDS, grenadeAt, iceWallAt, isPowerMilestone, relocateAt, type InventionId, type PowerId } from '../game/core/powers';
+import { INVENTION_IDS, chargesAt, grenadeAt, hasPowerBonus, iceWallAt, isPowerMilestone, relocateAt, type InventionId, type PowerId } from '../game/core/powers';
 import { buyBlocker, nextPowerPrice, nextUpgrade, ownedLevel, upgradeBlocker } from '../game/core/shop';
 import type { NurseryArt } from '../game/EventBus';
 import type { Progress } from '../game/progress';
-import { formatAmount, formatHpBonus, formatNumber, formatPercent, type Dictionary } from '../i18n';
+import { formatAmount, formatHpBonus, formatNumber, formatPercent, formatSeconds, type Dictionary } from '../i18n';
 import { GearIcon } from './GearIcon';
 import { PowerIcon } from './PowerPanel';
 import { SeedIcon } from './SeedIcon';
@@ -24,11 +24,11 @@ import { useLanguage, useText } from './useText';
 export function powerStats(t: Dictionary, id: InventionId, level: number): string {
   if (id === 'grenade') {
     const { damage, radius } = grenadeAt(level);
-    return t.shop.stats.grenade(damage, formatNumber(radius));
+    return t.shop.stats.grenade(damage, formatNumber(radius), chargesAt(id, level));
   }
   if (id === 'iceWall') {
-    const { span, hp } = iceWallAt(level);
-    return t.shop.stats.iceWall(span, hp);
+    const { span, hp, durationMs } = iceWallAt(level);
+    return t.shop.stats.iceWall(span, hp, formatSeconds(durationMs), chargesAt(id, level));
   }
   const { charges, heal } = relocateAt(level);
   return t.shop.stats.relocate(charges, heal > 0 ? formatPercent(heal) : null);
@@ -102,7 +102,7 @@ export function PattyLab({ progress, art, onBuy, onUpgrade, onBuyBaseLevel }: Pa
     }
     const next = nextUpgrade(progress, id);
     if (!next || upgradeBlocker(progress, id) !== null || !onUpgrade(id)) return;
-    sfx.play(shopCue({ type: 'upgrade', level: next.level }).id);
+    sfx.play(shopCue({ type: 'upgrade', id, level: next.level }).id);
     setCheer({ id, text: t.shop.upgraded(next.level), key: Date.now() });
   };
 
@@ -226,13 +226,13 @@ function PowerOffer({ id, index, progress, cheer, onAct }: PowerOfferProps) {
       </div>
       <div className="plab-label">
         <h4 className="plab-name">{name}</h4>
-        {owned && <LevelLeaves level={level} label={t.shop.level(level, POWER_LEVELS.max)} />}
+        {owned && <LevelLeaves level={level} label={t.shop.level(level, POWER_LEVELS.max)} bonus={(n) => hasPowerBonus(id, n)} />}
         <p className="plab-about">{t.shop.about[id]}</p>
         <p className="plab-stats">{powerStats(t, id, level ?? 1)}</p>
         {next && (
           <p className="plab-next">
             <strong>{t.shop.next(next.level)}</strong> {powerStats(t, id, next.level)}
-            {isPowerMilestone(next.level) && <span className="shop-bonus"> {t.shop.milestone}</span>}
+            {hasPowerBonus(id, next.level) && <span className="shop-bonus"> {t.shop.milestone}</span>}
           </p>
         )}
         <BuyButton name={name} action={owned ? t.shop.upgrade : t.shop.buy} price={price} blocker={blocker} maxedText={t.shop.maxed} onClick={onAct} />
