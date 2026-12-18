@@ -187,9 +187,10 @@ describe('granada (O-04)', () => {
   const cell = { lane: 2, col: 5 };
   const center = cell.col + 0.5;
 
-  it('alcanza mas que la mina y hace su dano de fuego', () => {
+  it('alcanza mas que la mina y hace el doble de su dano de fuego (0.30.7)', () => {
     expect(GRENADE.blastRadius).toBeGreaterThan(MINE.blastRadius);
-    expect(GRENADE.damage).toBe(FIRE.blastDamage);
+    expect(GRENADE.damage).toBe(400);
+    expect(GRENADE.damage).toBe(FIRE.blastDamage * 2);
     expect(GRENADE.fuseMs).toBe(2000);
   });
 
@@ -435,13 +436,13 @@ describe('niveles de los poderes (T-022, T-01)', () => {
     expect([1, 4, 5, 9, 10].map(powerMilestones)).toEqual([0, 0, 1, 1, 2]);
   });
 
-  it('la granada: +15 % de dano por nivel y +40 % en el 5 y el 10; mas alcance en el 5 y el 10', () => {
-    expect(grenadeAt(1)).toEqual({ damage: FIRE.blastDamage, radius: GRENADE.blastRadius });
-    expect(grenadeAt(2).damage).toBe(230);
-    expect(grenadeAt(4).damage).toBe(290);
-    expect(grenadeAt(5)).toEqual({ damage: 370, radius: 2.1 });
-    expect(grenadeAt(9)).toEqual({ damage: 490, radius: 2.1 });
-    expect(grenadeAt(10)).toEqual({ damage: 570, radius: 2.4 });
+  it('la granada: +35 % de dano por nivel hasta el 4, +75 % del 5 al 9 y +180 % en el 10; mas alcance en el 5 y el 10', () => {
+    expect(grenadeAt(1)).toEqual({ damage: 400, radius: GRENADE.blastRadius });
+    expect(grenadeAt(2).damage).toBe(540);
+    expect(grenadeAt(4).damage).toBe(820);
+    expect(grenadeAt(5)).toEqual({ damage: 1120, radius: 2.1 });
+    expect(grenadeAt(9)).toEqual({ damage: 2320, radius: 2.1 });
+    expect(grenadeAt(10)).toEqual({ damage: 3040, radius: 2.4 });
   });
 
   it('el muro de hielo: +45 % de vida por nivel hasta el 4, +50 % del 5 al 9 y +60 % en el 10; 4 casillas desde el 5 y 5 en el 10', () => {

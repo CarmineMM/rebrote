@@ -2,7 +2,6 @@
  * Numeros de los inventos (T-021, T-059, regla 2; en el codigo, poderes): cuantos se llevan, sus niveles, recolocar,
  * granada y muro de hielo.
  */
-import { FIRE } from './plants';
 
 /**
  * Poderes (T-021, O-01 a O-11 decididas el 22 nov 2026): habilidades de un uso que se lanzan desde el panel izquierdo. Se
@@ -45,9 +44,10 @@ export const RELOCATE = {
 /**
  * Granada (T-021, O-04): alguien la lanza desde detras de las plantas, vuela en curva `flightMs` hasta el centro de la
  * casilla elegida, cuenta `fuseMs` y explota. Es invulnerable y no ocupa la casilla: los enemigos no la atacan ni se paran.
- * Alcanza mas que la mina (`MINE.blastRadius`) y hace el dano de la de fuego; no dana plantas ni le da a Creeper en el aire.
- * Con nivel (T-022): cada nivel suma `damagePerLevel` del dano del nivel 1 y los niveles con premio, `damagePerMilestone`
- * (570 en el nivel 10), y estos alargan el alcance `radiusPerMilestone` casillas (2,4 en el 10).
+ * Alcanza mas que la mina (`MINE.blastRadius`) y, desde 0.30.7, hace el doble de dano que la de fuego; no dana plantas ni le
+ * da a Creeper en el aire. Con nivel (T-022): cada nivel suma una parte del dano de nivel 1, que sube en cada tramo de
+ * niveles con premio (`damagePerLevel`: 1120 en el nivel 5 y 3040 en el 10), y los niveles con premio alargan el alcance
+ * `radiusPerMilestone` casillas (2,4 en el 10).
  */
 export const GRENADE = {
   /** Del lanzamiento a caer en la casilla. Solo aspecto de la curva, pero cuenta: la explosion llega despues. PROVISIONAL. */
@@ -56,12 +56,14 @@ export const GRENADE = {
   fuseMs: 2000,
   /** En el nivel 1, alcanza a todos los enemigos a esta distancia o menos de su casilla, en cualquier carril: mas que la mina (1,5). PROVISIONAL. */
   blastRadius: 1.8,
-  /** En el nivel 1, el de la mina de fuego (O-04). */
-  damage: FIRE.blastDamage,
-  /** Dano que suma cada nivel, en fraccion del de nivel 1 (T-01: un 15 %). */
-  damagePerLevel: 0.15,
-  /** Lo que suman los niveles 5 y 10 en vez de eso (T-01: un 40 %). */
-  damagePerMilestone: 0.4,
+  /** Dano a cada enemigo alcanzado en el nivel 1 (0.30.7, decidido por Carmine el 18 dic 2026; antes, los 200 de la mina de fuego, O-04). */
+  damage: 400,
+  /**
+   * Dano que suma cada nivel, en fraccion del de nivel 1, segun los niveles con premio alcanzados al llegar a el (0.30.7,
+   * decidido por Carmine el 18 dic 2026): un 35 % hasta el 4, un 75 % del 5 al 9 y un 180 % del 10 en adelante. Antes
+   * (T-01), un 15 % y un 40 % en los niveles con premio.
+   */
+  damagePerLevel: [0.35, 0.75, 1.8],
   /** Alcance que suman los niveles 5 y 10, en casillas. PROVISIONAL. */
   radiusPerMilestone: 0.3,
 } as const;

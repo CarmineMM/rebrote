@@ -85,12 +85,13 @@ export function powerMilestones(level: number): number {
 }
 
 /**
- * Lo que suma un poder de nivel `level` sobre el de nivel 1, en fraccion: cada nivel del 2 en adelante suma `perLevel`, y
- * los que tienen premio, `perMilestone` en su lugar. Como en las plantas (`levelBonus`), lo ganado se queda.
+ * Lo que suma un poder de nivel `level` sobre el de nivel 1, en fraccion de lo de nivel 1 (0.30.6): cada nivel del 2 en
+ * adelante suma lo de su tramo en `rates`, el de los niveles con premio alcanzados al llegar a el (el primero hasta el 4, el
+ * segundo desde el 5...; el ultimo vale para los que vengan). Como en las plantas (`levelBonus`), lo ganado se queda.
  */
-function levelSum(level: number, perLevel: number, perMilestone: number): number {
+function tieredSum(level: number, rates: readonly number[]): number {
   let sum = 0;
-  for (let reached = 2; reached <= level; reached++) sum += isPowerMilestone(reached) ? perMilestone : perLevel;
+  for (let reached = 2; reached <= level; reached++) sum += rates[Math.min(powerMilestones(reached), rates.length - 1)];
   return sum;
 }
 
@@ -102,27 +103,16 @@ export function relocateAt(level: number): { charges: number; heal: number } {
 /** La granada en el nivel `level`: el dano a cada enemigo alcanzado (entero) y el alcance, en casillas. */
 export function grenadeAt(level: number): { damage: number; radius: number } {
   return {
-    damage: Math.round(GRENADE.damage * (1 + levelSum(level, GRENADE.damagePerLevel, GRENADE.damagePerMilestone))),
+    damage: Math.round(GRENADE.damage * (1 + tieredSum(level, GRENADE.damagePerLevel))),
     // En centesimas: 1,8 + 0,3 da 2,1 y no 2,1000000000000001.
     radius: Math.round((GRENADE.blastRadius + powerMilestones(level) * GRENADE.radiusPerMilestone) * 100) / 100,
   };
 }
 
-/**
- * Lo que suma la vida de un bloque del muro de hielo de nivel `level` sobre la de nivel 1, en fraccion: cada nivel del 2
- * en adelante suma lo de su tramo en `ICE_WALL.hpPerLevel`, el de los niveles con premio alcanzados al llegar a el (0.30.6).
- */
-function iceWallHpSum(level: number): number {
-  const rates = ICE_WALL.hpPerLevel;
-  let sum = 0;
-  for (let reached = 2; reached <= level; reached++) sum += rates[Math.min(powerMilestones(reached), rates.length - 1)];
-  return sum;
-}
-
 /** El muro de hielo en el nivel `level`: la vida de cada bloque (entera) y cuantas casillas ocupa, nunca mas que los carriles. */
 export function iceWallAt(level: number): { hp: number; span: number } {
   return {
-    hp: Math.round(ICE_WALL.hp * (1 + iceWallHpSum(level))),
+    hp: Math.round(ICE_WALL.hp * (1 + tieredSum(level, ICE_WALL.hpPerLevel))),
     span: Math.min(BOARD.lanes, ICE_WALL.span + powerMilestones(level) * ICE_WALL.spanPerMilestone),
   };
 }
