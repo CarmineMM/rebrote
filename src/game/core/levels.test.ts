@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LEVEL_MILESTONES } from '../config/balance';
-import { compoundGrowth, isDoubleMilestone, isMilestone, milestonesReached } from './levels';
+import { compoundGrowth, isDoubleMilestone, isMilestone, milestoneRate, milestonesReached } from './levels';
 
 describe('regla de los niveles (T-035): premio cada 5 niveles', () => {
   it('da premio cada `every` niveles, tambien por encima del 20', () => {
@@ -24,5 +24,12 @@ describe('regla de los niveles (T-035): premio cada 5 niveles', () => {
     expect(compoundGrowth(5, 0.1, 0.5)).toBeCloseTo(1.1 ** 3 * 1.5);
     expect(compoundGrowth(10, 0.1, 0.5)).toBeCloseTo(1.1 ** 7 * 1.5 ** 2);
     expect(compoundGrowth(9, 0, 0.25)).toBeCloseTo(1.25);
+  });
+
+  it('un premio distinto en cada nivel con premio: el primero en el 5, el segundo en el 10, el ultimo para los que vengan (0.30.8)', () => {
+    expect([5, 9, 10, 15, 20].map((level) => milestoneRate(level, [0.45, 0.75]))).toEqual([0.45, 0.45, 0.75, 0.75, 0.75]);
+    expect(milestoneRate(10, 0.2)).toBe(0.2);
+    expect(compoundGrowth(10, 0.15, [0.45, 0.75])).toBeCloseTo(1.15 ** 7 * 1.45 * 1.75);
+    expect(compoundGrowth(15, 0.1, [0.5, 1, 2])).toBeCloseTo(1.1 ** 11 * 1.5 * 2 * 3);
   });
 });

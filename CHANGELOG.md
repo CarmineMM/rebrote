@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.30.8 | 18 dic 2026 | — | Las disparadoras suben más con el nivel: un 15 % de daño por nivel, un 45 % en el 5 y un 75 % en el 10 (compuesto: x2,21 en el nivel 5 y x6,75 en el 10). |
 | 0.30.7 | 18 dic 2026 | — | La granada, más fuerte: 400 de daño en el nivel 1 y cada nivel suma un 35 %, un 75 % desde el 5 y un 180 % en el 10 (3040 en el nivel 10). |
 | 0.30.6 | 18 dic 2026 | — | El muro de hielo, más duro: 400 de vida por bloque en el nivel 1 y cada nivel suma un 45 %, un 50 % desde el 5 y un 60 % en el 10 (2180 en el nivel 10). |
 | 0.30.5 | 18 dic 2026 | — | Doble clic (o doble toque) sobre el jefe que se prepara a la derecha del tablero abre su ficha, con lo que cuenta Boxer del virus de verdad, antes de que salte al césped. |

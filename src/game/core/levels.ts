@@ -21,11 +21,21 @@ export function milestonesReached(level: number): number {
 }
 
 /**
- * Crecimiento compuesto (T-035): lo que multiplica el nivel `level` lo del nivel 1. Cada nivel del 2 en adelante multiplica
- * lo del anterior por 1 + `perLevel`, y los niveles con premio por 1 + `perMilestone` en su lugar. Nivel 1, por 1.
+ * Lo que da el nivel con premio `level`: `perMilestone` si es uno solo, o, si es una lista, el de su premio (el primero en
+ * el 5, el segundo en el 10...; el ultimo vale para los que vengan).
  */
-export function compoundGrowth(level: number, perLevel: number, perMilestone: number): number {
+export function milestoneRate(level: number, perMilestone: number | readonly number[]): number {
+  if (typeof perMilestone === 'number') return perMilestone;
+  return perMilestone[Math.min(Math.max(0, milestonesReached(level) - 1), perMilestone.length - 1)] ?? 0;
+}
+
+/**
+ * Crecimiento compuesto (T-035): lo que multiplica el nivel `level` lo del nivel 1. Cada nivel del 2 en adelante multiplica
+ * lo del anterior por 1 + `perLevel`, y los niveles con premio por 1 + lo suyo de `perMilestone` en su lugar
+ * (`milestoneRate`). Nivel 1, por 1.
+ */
+export function compoundGrowth(level: number, perLevel: number, perMilestone: number | readonly number[]): number {
   let factor = 1;
-  for (let reached = 2; reached <= level; reached++) factor *= 1 + (isMilestone(reached) ? perMilestone : perLevel);
+  for (let reached = 2; reached <= level; reached++) factor *= 1 + (isMilestone(reached) ? milestoneRate(reached, perMilestone) : perLevel);
   return factor;
 }

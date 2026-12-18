@@ -158,11 +158,11 @@ describe('subir de nivel', () => {
       expect([0, 1, 2, 4, 6, 9, 11, 14, 16, 19].some(isMilestoneLevel)).toBe(false);
     });
 
-    it('en un nivel con premio el dano crece un 20 % y la vida un 25 %; la cadencia, x1,5 (x2 en el 10 y el 20)', () => {
+    it('en un nivel con premio el dano crece un 45 % en el 5 y un 75 % desde el 10, y la vida un 25 %; la cadencia, x1,5 (x2 en el 10 y el 20)', () => {
       const normal = levelStepBonus(4);
       expect(normal).toEqual({ damage: LEVELING.damagePerLevel, fireRate: LEVELING.fireRatePerLevel, hp: 0 });
       for (const level of [5, 10, 15, 20]) {
-        expect(levelStepBonus(level).damage).toBeCloseTo(LEVELING.damagePerMilestone);
+        expect(levelStepBonus(level).damage).toBeCloseTo(level === 5 ? 0.45 : 0.75);
         expect(levelStepBonus(level).hp).toBeCloseTo(LEVELING.hpPerMilestone);
       }
       for (const level of [5, 15]) expect(levelStepBonus(level).fireRate).toBeCloseTo(1.5 * normal.fireRate);
@@ -171,11 +171,12 @@ describe('subir de nivel', () => {
     });
 
     it('el premio se queda: cada nivel parte de lo que dio el anterior', () => {
-      // 12,5 % por nivel normal y 20 % en los de premio, compuesto: nivel 5 = 1,125^3 x 1,2 = x1,71; nivel 10 = x3,28.
-      expect(levelBonus(4).damage).toBeCloseTo(1.125 ** 3 - 1);
-      expect(levelBonus(5).damage).toBeCloseTo(1.125 ** 3 * 1.2 - 1);
-      expect(levelBonus(10).damage).toBeCloseTo(1.125 ** 7 * 1.2 ** 2 - 1);
-      expect(levelBonus(20).damage).toBeCloseTo(1.125 ** 15 * 1.2 ** 4 - 1);
+      // 15 % por nivel normal, 45 % en el 5 y 75 % desde el 10, compuesto (0.30.8): nivel 5 = 1,15^3 x 1,45 = x2,21;
+      // nivel 10 = x6,75.
+      expect(levelBonus(4).damage).toBeCloseTo(1.15 ** 3 - 1);
+      expect(levelBonus(5).damage).toBeCloseTo(1.15 ** 3 * 1.45 - 1);
+      expect(levelBonus(10).damage).toBeCloseTo(1.15 ** 7 * 1.45 * 1.75 - 1);
+      expect(levelBonus(20).damage).toBeCloseTo(1.15 ** 15 * 1.45 * 1.75 ** 3 - 1);
       expect(levelBonus(5).fireRate).toBeCloseTo(0.135);
       expect(levelBonus(20).fireRate).toBeCloseTo(0.66);
       expect([1, 4, 5, 9, 10, 15, 20].map((level) => levelBonus(level).hp)).toEqual([0, 0, 0.25, 0.25, 0.5625, 1.25 ** 3 - 1, 1.25 ** 4 - 1]);

@@ -44,17 +44,20 @@ export const FUSION = {
 /**
  * Subir de nivel una disparadora (T-003). Los niveles duran la partida (D-03, cerrada el 19 nov 2026).
  * Dano (tambien la quemadura) y vida crecen en compuesto (T-035, Carmine, 22 nov 2026): cada nivel multiplica el dano del
- * anterior por 1 + `damagePerLevel`, y cada nivel con premio (`LEVEL_MILESTONES`: 5, 10, 15...) por 1 + `damagePerMilestone`
- * y la vida por 1 + `hpPerMilestone`. Nivel 5: x1,71 de dano y 375 de vida; nivel 10: x3,28 y 469. La cadencia suma sobre la
+ * anterior por 1 + `damagePerLevel`, y cada nivel con premio (`LEVEL_MILESTONES`: 5, 10, 15...) por 1 + lo suyo de
+ * `damagePerMilestone` y la vida por 1 + `hpPerMilestone`. Nivel 5: x2,21 de dano y 375 de vida; nivel 10: x6,75 y 469. La cadencia suma sobre la
  * de nivel 1, como antes. Lo que frena una de hielo no cambia con el nivel (depende de sus canones, ver `ICE`).
  * Costo (D-05, cerrada el 19 nov 2026): creciente. De nivel 1 a 2 cuesta `baseCost` y cada nivel siguiente
  * `costStep` mas (75, 100, 125...), por canon, como infundir: una de 3 canones paga el triple.
  */
 export const LEVELING = {
-  /** Lo que crece el dano en cada nivel, sobre el del anterior (compuesto). PROVISIONAL. */
-  damagePerLevel: 0.125,
-  /** Lo mismo en cada nivel con premio, en vez de `damagePerLevel`. PROVISIONAL. */
-  damagePerMilestone: 0.2,
+  /** Lo que crece el dano en cada nivel, sobre el del anterior (compuesto; 0.30.8, Carmine, 18 dic 2026: antes, 12,5 %). PROVISIONAL. */
+  damagePerLevel: 0.15,
+  /**
+   * Lo mismo en cada nivel con premio, en vez de `damagePerLevel`, uno por premio (0.30.8, Carmine, 18 dic 2026): un 45 % en
+   * el 5 y un 75 % en el 10 y los que vengan. Antes, un 20 % en todos. PROVISIONAL.
+   */
+  damagePerMilestone: [0.45, 0.75],
   /** Lo que crece la vida en cada nivel con premio, sobre la que tenia (compuesto); en los demas no cambia. PROVISIONAL. */
   hpPerMilestone: 0.25,
   /** Cadencia que suma cada nivel sobre la de nivel 1. PROVISIONAL. */

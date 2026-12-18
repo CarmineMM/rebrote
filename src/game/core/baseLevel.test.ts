@@ -89,9 +89,9 @@ describe('comprar el nivel base', () => {
   });
 
   it('cada paso da lo mismo que un nivel de partida, con el premio del 5 (N-02, N-05)', () => {
-    // T-035: compuesto, un 12,5 % por nivel y un 20 % (y un 25 % de vida) en el 5.
+    // T-035: compuesto, un 15 % por nivel y un 45 % (y un 25 % de vida) en el 5 (0.30.8).
     expect(levelBonus(3).damage).toBeCloseTo((1 + LEVELING.damagePerLevel) ** 2 - 1);
-    expect(levelBonus(5).damage).toBeCloseTo(1.125 ** 3 * 1.2 - 1);
+    expect(levelBonus(5).damage).toBeCloseTo(1.15 ** 3 * 1.45 - 1);
     expect(levelBonus(5).hp).toBeCloseTo(0.25);
   });
 

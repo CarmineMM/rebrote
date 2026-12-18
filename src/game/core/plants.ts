@@ -7,7 +7,7 @@
  * Desde el 16 dic 2026 (T-069) el escudo, que dobla la vida, dispara un poco mas despacio.
  */
 import { COSTS, FIRE, FUSION, ICE, LEVELING, LIMITS, SHIELD, SHOOTER } from '../config/balance';
-import { compoundGrowth, isDoubleMilestone, isMilestone } from './levels';
+import { compoundGrowth, isDoubleMilestone, isMilestone, milestoneRate } from './levels';
 
 /** Elementos que, sembrados solos, son una mina (T-004, T-005). */
 export type MineElement = 'fire' | 'ice';
@@ -124,13 +124,14 @@ function fireRateWeight(level: number): number {
 
 /**
  * Lo que da llegar al nivel `level` desde el anterior (T-035): dano y vida, sobre los del nivel anterior (compuesto: un
- * 12,5 %, o un 20 % y un 25 % de vida en los niveles con premio); cadencia, lo que suma sobre la de nivel 1.
+ * 15 % de dano, o, en los niveles con premio, un 45 % en el 5 y un 75 % desde el 10, y un 25 % de vida); cadencia, lo que
+ * suma sobre la de nivel 1.
  */
 export function levelStepBonus(level: number): LevelBonus {
   if (level <= 1) return { damage: 0, fireRate: 0, hp: 0 };
   const milestone = isMilestone(level);
   return {
-    damage: milestone ? LEVELING.damagePerMilestone : LEVELING.damagePerLevel,
+    damage: milestone ? milestoneRate(level, LEVELING.damagePerMilestone) : LEVELING.damagePerLevel,
     fireRate: fireRateWeight(level) * LEVELING.fireRatePerLevel,
     hp: milestone ? LEVELING.hpPerMilestone : 0,
   };
