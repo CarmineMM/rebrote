@@ -444,7 +444,8 @@ export const VERSE = {
 
 /**
  * Copias de las tropas del brote 2 (T-025, F-01): al caer un copion deja en su sitio una copia suya, pequena y debil, que
- * ataca igual (muerde o escupe) y ya no deja otra. Hereda el nivel y lo acelerado; nada de la quemadura ni del frio.
+ * ataca igual (muerde o escupe) y ya no deja otra. Hereda lo acelerado y el nivel, salvo en las rondas con tabla propia para
+ * las copias (`copyLevels`, brote 2); nada de la quemadura ni del frio.
  * Si se cuela, resta una vida como cualquier otro. Si cae el jefe, no salen copias. PROVISIONAL.
  */
 export const CLONE = {
@@ -506,6 +507,20 @@ export const ENEMY_LEVELS = {
      * mas probable cuanto mas bajo (como `from4to6`). PROVISIONAL.
      */
     from8to10: { 8: 45, 9: 33, 10: 22 },
+  },
+  /**
+   * Niveles de las copias de los Copycat en el brote 2 (Carmine, 18 dic 2026): `copyLevels` de sus rondas. Los pesos son los de
+   * la tabla de su ronda, recortados a estos niveles; los de la 5 y la 6, los de `high` un nivel mas abajo. PROVISIONAL.
+   */
+  copyTables: {
+    /** Ronda 1 (`early`). */
+    from1to2: { 1: 57, 2: 43 },
+    /** Rondas 2 y 3 (`mid`), con el pico en el 4. */
+    from1to5: { 1: 10, 2: 17, 3: 24, 4: 29, 5: 20 },
+    /** Ronda 4 (`late`), mas probable cuanto mas alto. */
+    from3to6: { 3: 12, 4: 20, 5: 29, 6: 39 },
+    /** Rondas 5 y 6 (`high`), con el pico en el 6 y el 7. */
+    from4to8: { 4: 12, 5: 18, 6: 25, 7: 25, 8: 20 },
   },
 } as const;
 

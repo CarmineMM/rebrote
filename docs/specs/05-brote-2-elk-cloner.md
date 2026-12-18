@@ -47,7 +47,7 @@ En las rondas del brote `elkCloner` de `OUTBREAKS` (`balance.ts`). Cada ronda em
 | 6 | 40 | 12 | 20 | 15 | 94 s | 5 a 9 | Todo un 25 % más rápido, con Minstrel por los cinco carriles |
 | 7 | 5 | 0 | 10 | 14 | 116 s | 5 a 9 | Escolta: un acorazado de nivel 10 por carril y dos Minstrel de nivel 10; Elk Cloner por el centro y refuerzos mientras vive |
 
-**Dificultad.** Lo dura que es cada ronda se mide con `roundThreat` (`rounds.ts`): la vida que saca el guion por segundo de ataque, con la fuerza media de sus niveles, las copias de los Copycat y lo que la acelera. Con la curva de T-035 sube de ronda en ronda (73, 153, 222, 362, 681 y 967 hasta el combate desde T-086, que quitó la de 468; antes, 69, 136, 187, 271, 352, 540 y 764) y la ronda 1 ya es más dura que la 1 del brote 1 (18); las rondas 6 y 7 pasan a la 9 del brote 1 (660), la última antes de Creeper. Un test lo comprueba (`elkCloner.test.ts`).
+**Dificultad.** Lo dura que es cada ronda se mide con `roundThreat` (`rounds.ts`): la vida que saca el guion por segundo de ataque, con la fuerza media de sus niveles, las copias de los Copycat y lo que la acelera. Con la curva de T-035 sube de ronda en ronda (71, 149, 217, 345, 659 y 937 hasta el combate desde 0.30.9, que bajó el nivel de las copias; 73, 153, 222, 362, 681 y 967 desde T-086, que quitó la de 468; antes, 69, 136, 187, 271, 352, 540 y 764) y la ronda 1 ya es más dura que la 1 del brote 1 (18); las rondas 6 y 7 pasan a la 9 del brote 1 (660), la última antes de Creeper. Un test lo comprueba (`elkCloner.test.ts`).
 
 **Refuerzos del combate final.** Mientras Elk Cloner vive, la ronda 7 (la 8 hasta T-086) sigue sacando grupos (Minstrel, acorazados y Copycat); cuando cae, los que faltan ya no salen y la ronda queda despejada (`stepRound`).
 
@@ -58,7 +58,7 @@ En las rondas del brote `elkCloner` de `OUTBREAKS` (`balance.ts`). Cada ronda em
 **En el juego (T-026, decisiones L-02 a L-09 cerradas el 21 y 22 nov 2026).**
 - **Avanza despacio (L-05):** 0,15 casillas/s (0,1 hasta T-035), algo menos que Creeper, sin pararse. Muerde lo que toca, también un muro. Si cruza el jardín se pierde la partida, queden las vidas que queden.
 - **Versos (L-02):** mientras pisa el césped, cada 3,5 s toma aire (1 s, como el Minstrel) y suelta un verso por su carril: una onda que quita 75 (55 hasta T-035) a todo lo que cruza hasta el primer escudo, que lo recibe y lo para. Ralentizado, tarda más entre versos.
-- **Poema entero (L-03):** tras 2 versos, en vez del tercero anuncia el poema entero: se queda quieto (no avanza ni muerde) durante un aviso largo de 5 s, con un pentagrama dorado que se va encendiendo en los cinco carriles y la cuenta atrás. El aviso no va más lento aunque esté frenado. Luego suelta una onda dorada por cada carril, todas desde él, que quitan 558 (385 hasta T-035) a cada cosa que cruzan, hasta el primer escudo de su carril.
+- **Poema entero (L-03):** tras 2 versos, en vez del tercero anuncia el poema entero: se queda quieto (no avanza ni muerde) durante un aviso largo de 5 s, con un pentagrama dorado que se va encendiendo en los cinco carriles y la cuenta atrás. El aviso no va más lento aunque esté frenado. Luego suelta una onda dorada por cada carril, todas desde él, que quitan 412 (558 hasta 0.30.10 y 385 hasta T-035) a cada cosa que cruzan, hasta el primer escudo de su carril.
 - **No borra el tablero (L-04):** lo que tenía la vida entera se queda al menos con el 25 % de su vida; lo ya dañado no se salva.
 - **Escolta (L-06):** un Copycat acorazado de nivel 10 por carril y dos Minstrel de nivel 10, antes que él; luego refuerzos. Al mandarla grita "¡Copycat, en formación: que empiece la función!".
 - **Al caer:** caen todos con él, ningún Copycat deja copia y los versos en vuelo se deshacen. Se gana el brote, queda vencido en el progreso permanente (T-017) y da sus semillas (T-020). Abre el brote 3 cuando exista.
@@ -122,3 +122,32 @@ Carmine quitó una ronda (la 5, la de las dos oleadas) y subió el saldo inicial
 - **La partida dura unos 2 minutos menos** (de 16 a 14,6 min con escudos y 3 cañones).
 - **Ni las 50 monedas ni las 150 compensan la ronda quitada.** Esa ronda daba unas 1100 monedas en recompensas y 250 de goteo; sin ella el bot llega al combate final con menos defensa y pierde contra Elk Cloner. Ni con 900 de saldo vuelve a ganar como antes: lo que se pierde es lo que crecía la defensa durante una ronda entera, no el dinero del principio.
 - **Para Carmine:** si el brote 2 tiene que seguir ganándose sin mejoras, lo que hay que tocar es el combate final (su escolta o sus refuerzos) o las rondas 5 y 6, no el saldo inicial. Desde este cambio fallan dos guardianes más de la simulación del brote 2: el de escudos y 3 cañones y el del aviso del poema.
+
+### Copias con su propio nivel (0.30.9, 18 dic 2026)
+
+Carmine dio a las copias de los Copycat su propio nivel en las rondas 1 a 6 (tablas en `mecanicas/enemigos.md`, "Copycat"); en la 7 lo siguen heredando. `npm run sim -- -t "brote 2: Elk"`, 10 partidas por bot, antes (0.30.8) y después:
+
+| Bot | Antes | Después |
+|---|---|---|
+| Escudos y 3 cañones | 1 de 10 (pierde contra el jefe) | 0 de 10 (pierde contra el jefe) |
+| Escudos, 2 cañones | 0 de 10 (cae en la ronda 6, una vez en la 5) | 0 de 10 (cae siempre en la ronda 6) |
+| Escudos, 2 cañones, nivel base 3 | 0 de 10 (pierde contra el jefe) | 0 de 10 (pierde contra el jefe) |
+| Escudos solo al oír el poema | 0 de 10 (cae en la 5 tres veces y en la 6 siete) | 0 de 10 (cae siempre en la ronda 6) |
+
+- **Apenas se nota en los bots:** la dureza de las rondas baja entre un 2 y un 5 %, porque una copia solo tiene el 30 % de la vida. Los que se quedaban en la ronda 5 llegan ahora a la 6. Quien decide el brote sigue siendo el combate final, que no cambia; los guardianes de la simulación que fallaban desde T-086 siguen fallando.
+
+### Poema más flojo (0.30.10, 18 dic 2026)
+
+Carmine pidió que se gane una media de 4 de cada 10 partidas. Se mide con los dos bots que usan escudos y llegan al jefe, con sus niveles de copias de 0.30.9. De las opciones simuladas eligió bajar el poema de 558 a 412 (`ELK_CLONER.poemDamage`, 375 sin la fuerza):
+
+| Bot | Poema de 558 | Poema de 412 |
+|---|---|---|
+| Escudos y 3 cañones | 7 de 140 | 122 de 260 (4,7 de 10) |
+| Escudos, 2 cañones, nivel base 3 | 13 de 140 | 101 de 260 (3,9 de 10) |
+| Sin escudos, 3 cañones | — | 0 de 40 |
+| Escudos, 2 cañones, sin mejoras | — | 0 de 40 (no llega al jefe) |
+
+- **En la última tanda, de 100 partidas por bot, la media es justo 4 de 10** (43 y 37). De una tanda a otra cambia bastante, y las 10 semillas de `npm run sim` salen algo por encima (6 y 5 de 10).
+- **El combate final está muy al filo:** un nivel menos en la escolta (9 en vez de 10) ya da 6,7 y 9,5 de 10. Suavizar las rondas 5 y 6 casi no mueve nada.
+- Los guardianes de `npm run sim` de esos dos bots piden ahora de 2 a 7 de 10, en vez de la mayoría. El de reaccionar al aviso del poema sigue fallando desde T-086: ese bot cae en la ronda 6.
+- Los bots no usan el muro de hielo, así que sus 700 de vida (0.30.11) no entran en estas cifras.

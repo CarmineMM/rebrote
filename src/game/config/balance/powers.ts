@@ -73,14 +73,14 @@ export const GRENADE = {
  * (`span`; en el carril de arriba o el de abajo se mete dentro del tablero). Cada bloque es un muro (bloquea el paso y para
  * lo que va hacia lo de detras, como el escudo) con `hp` de vida y se derrite a los `durationMs`. Con nivel (T-022): cada
  * nivel suma a cada bloque una parte de la vida de nivel 1, que sube en cada tramo de niveles con premio (`hpPerLevel`,
- * 0.30.6: 1140 en el nivel 5 y 2180 en el 10), y los niveles con premio lo alargan `spanPerMilestone` casillas (4 desde el 5
+ * 1995 en el nivel 5 y 3815 en el 10), y los niveles con premio lo alargan `spanPerMilestone` casillas (4 desde el 5
  * y 5, la columna entera, en el 10).
  */
 export const ICE_WALL = {
   /** Carriles que ocupa en el nivel 1, en una columna (O-09). */
   span: 3,
-  /** Vida de cada bloque en el nivel 1 (O-05, O-10; 0.30.6, decidida por Carmine el 18 dic 2026: antes, la de una disparadora). */
-  hp: 400,
+  /** Vida de cada bloque en el nivel 1 (O-05, O-10; 0.30.11, decidida por Carmine el 18 dic 2026: antes, 400). */
+  hp: 700,
   /** Lo que dura cada bloque antes de derretirse (O-05 pedia "unos 10 s"; subido a 30 s el 24 nov 2026). PROVISIONAL. */
   durationMs: 30_000,
   /**

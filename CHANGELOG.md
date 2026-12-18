@@ -4,6 +4,9 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.30.11 | 18 dic 2026 | — | El muro de hielo, más duro: 700 de vida por bloque en el nivel 1 (antes, 400), con el mismo crecimiento por nivel (1995 en el nivel 5 y 3815 en el 10). |
+| 0.30.10 | 18 dic 2026 | — | El poema entero de Elk Cloner quita 412 en vez de 558: el brote 2 se gana más a menudo. |
+| 0.30.9 | 18 dic 2026 | — | Las copias de los Copycat, con su propio nivel en el brote 2: del 1 al 2 en la ronda 1, del 1 al 5 en la 2 y la 3, del 3 al 6 en la 4 y del 4 al 8 en la 5 y la 6; en el combate final siguen heredando el de su Copycat. |
 | 0.30.8 | 18 dic 2026 | — | Las disparadoras suben más con el nivel: un 15 % de daño por nivel, un 45 % en el 5 y un 75 % en el 10 (compuesto: x2,21 en el nivel 5 y x6,75 en el 10). |
 | 0.30.7 | 18 dic 2026 | — | La granada, más fuerte: 400 de daño en el nivel 1 y cada nivel suma un 35 %, un 75 % desde el 5 y un 180 % en el 10 (3040 en el nivel 10). |
 | 0.30.6 | 18 dic 2026 | — | El muro de hielo, más duro: 400 de vida por bloque en el nivel 1 y cada nivel suma un 45 %, un 50 % desde el 5 y un 60 % en el 10 (2180 en el nivel 10). |

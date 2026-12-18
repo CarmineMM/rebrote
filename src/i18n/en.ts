@@ -1438,7 +1438,7 @@ export const en: Dictionary = {
         copycatSpitter: (cells) => `Stops ${cells} tiles away from the first thing planted and spits at it. When it falls it leaves a small, weak copy behind, just once.`,
         minstrel: (cells) =>
           `Stops ${cells} tiles away from the first thing planted, puffs up and lets out a verse: a wave that crosses the lane and hurts everything it passes, mines too. Only a shield stops it.`,
-        clone: (hp, damage) => `It came out of a copycat that fell. It attacks like it, with ${hp} of its health and ${damage} of its strength, and leaves no copy of its own.`,
+        clone: (hp, damage) => `It came out of a copycat that fell. It attacks like it, with ${hp} of the health and ${damage} of the strength of a copycat of its level, and leaves no copy of its own.`,
         lurker: (cells) =>
           `Arrives hidden: plants don't aim at it until it is ${cells} tiles from the first thing planted in its lane. Taking damage, ice and fire give it away for a while. Bites like the worm.`,
         lurkerSpitter: (cells, range) =>

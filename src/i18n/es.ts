@@ -1889,7 +1889,7 @@ export const es = {
         copycatSpitter: (cells: string) => `Se para a ${cells} casillas de lo primero sembrado y le escupe. Al caer deja una copia pequeña y débil, una sola vez.`,
         minstrel: (cells: string) =>
           `Se para a ${cells} casillas de lo primero sembrado, se hincha y suelta un verso: una onda que cruza el carril y daña todo lo que pasa, minas incluidas. Solo la para un escudo.`,
-        clone: (hp: string, damage: string) => `Salió de un Copycat al caer. Ataca como él, con el ${hp} de su vida y el ${damage} de su fuerza, y ya no deja otra copia.`,
+        clone: (hp: string, damage: string) => `Salió de un Copycat al caer. Ataca como él, con el ${hp} de la vida y el ${damage} de la fuerza de un Copycat de su nivel, y ya no deja otra copia.`,
         lurker: (cells: string) =>
           `Llega oculto: las plantas no le apuntan hasta que está a ${cells} casillas de lo primero sembrado en su carril. Recibir daño, el hielo y el fuego lo descubren un rato. Muerde como el gusano.`,
         lurkerSpitter: (cells: string, range: string) =>

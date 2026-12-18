@@ -255,9 +255,10 @@ export const ELK_CLONER = {
   poemWarnMs: 5000,
   /**
    * Lo que quita el poema a cada cosa que cruza, sin la fuerza de todos (T-010). Alto (L-04). T-035: un 45 % mas que en
-   * T-026 (350); 558,25 con la fuerza. PROVISIONAL.
+   * T-026 (350), 507,5. 0.30.10 (Carmine, 18 dic 2026): 375 para que los bots de referencia ganen unas 4 de 10; 412,5 con la
+   * fuerza. PROVISIONAL.
    */
-  poemDamage: 507.5,
+  poemDamage: 375,
   /** L-04: a lo que tenia la vida entera, el poema lo deja como poco con esta parte de su vida: nunca lo mata. */
   spareFraction: 0.25,
 } as const;
