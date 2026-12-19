@@ -86,7 +86,7 @@ Decisiones T-01 a T-04 cerradas el 22 nov 2026 (T-01 cambiada por Carmine: los p
 
 | Poder | Cada nivel | En los niveles 5 y 10 | En el 10 |
 |---|---|---|---|
-| Granada | 400 de daño en el nivel 1; cada nivel suma un 35 % de ese daño hasta el 4, un 75 % del 5 al 9 y un 180 % del 10 en adelante (0.30.7, decidido por Carmine el 18 dic 2026; antes, 200 de base, +15 % y +40 %) | El alcance crece 0,3 casillas | 3040 de daño (1120 en el 5), alcance 2,4 |
+| Granada | 600 de daño en el nivel 1 (0.30.11, decidido por Carmine el 19 dic 2026; antes, 400); cada nivel suma un 35 % de ese daño hasta el 4, un 75 % del 5 al 9 y un 180 % del 10 en adelante (0.30.7, decidido por Carmine el 18 dic 2026; antes, 200 de base, +15 % y +40 %) | El alcance crece 0,3 casillas | 4560 de daño (1680 en el 5), alcance 2,4 |
 | Muro de hielo | 400 de vida por bloque en el nivel 1; cada nivel suma a cada bloque un 45 % de esa vida hasta el 4, un 50 % del 5 al 9 y un 60 % del 10 en adelante (0.30.6, decidido por Carmine el 18 dic 2026; antes, 300 de base y +20 %) | Una casilla más | 2180 por bloque (1140 en el 5), 5 casillas |
 | Recolocar | Cura un 5 % de la vida entera de la planta que se mueve, sin pasarse | Una carga más por partida | 3 usos, cura el 45 % |
 

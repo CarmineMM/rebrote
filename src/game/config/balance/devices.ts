@@ -7,13 +7,13 @@
 /**
  * La rueda dentada (T-081, IG-01 e IG-06): Ada la echa a rodar por el carril que elige el jugador, en el ataque. Sale por la
  * izquierda y recorre el carril entero; a cada enemigo que cruza en el suelo le hace `damage`, una vez. No frena, no empuja
- * y pasa por encima de lo sembrado sin hacerle nada. Menos que la granada (200), pero a todo un carril.
+ * y pasa por encima de lo sembrado sin hacerle nada. Menos que la granada (600), pero a todo un carril.
  */
 export const GEAR_WHEEL = {
   /** Lo que cuesta fabricarla en el Taller, en engranajes, una vez y para siempre. */
   price: 40,
-  /** Dano a cada enemigo que cruza. */
-  damage: 150,
+  /** Dano a cada enemigo que cruza (0.30.11, decidido por Carmine el 19 dic 2026; antes, 150, IG-06). */
+  damage: 375,
   /** Velocidad, en casillas por segundo: cruza el jardin de 9 columnas en algo mas de 2 s. */
   speed: 4,
   /** Donde nace su centro, en casillas: fuera del jardin, en el camino de la izquierda. */
@@ -37,7 +37,7 @@ export const CALTROPS = {
   span: 3,
   /** Dano por segundo a cada enemigo que camina por encima. */
   dps: 40,
-  /** Lo que duran (el muro de hielo, 30 s). */
+  /** Lo que duran (como el muro de hielo). */
   durationMs: 45_000,
 } as const;
 

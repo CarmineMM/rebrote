@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BOARD, ELK_CLONER, ENEMIES, FIRE, GRENADE, ICE_WALL, MINE, POWER_LEVELS, POWERS, SHOOTER } from '../config/balance';
 import { decodeSave, encodeSave, SAVE_VERSION } from '../save';
 import type { Cell } from './board';
-import { enemyHalfLength, enemyMaxHp, isShield, poemHit, spawnEnemy, stepCombat, waveReach, type CombatEvent, type Enemy } from './combat';
+import { enemyHalfLength, isShield, poemHit, spawnEnemy, stepCombat, waveReach, type CombatEvent, type Enemy } from './combat';
 import { createMatch, createMine, createPlant, createWall, iceAt, plantAt, sownAt, sownElement, sownMaxHp, elementDragBlocker, cardPlay, type MatchState, type Sown } from './match';
 import { createShooter, plantMaxHp } from './plants';
 import {
@@ -187,10 +187,10 @@ describe('granada (O-04)', () => {
   const cell = { lane: 2, col: 5 };
   const center = cell.col + 0.5;
 
-  it('alcanza mas que la mina y hace el doble de su dano de fuego (0.30.7)', () => {
+  it('alcanza mas que la mina y hace el triple de su dano de fuego (0.30.11)', () => {
     expect(GRENADE.blastRadius).toBeGreaterThan(MINE.blastRadius);
-    expect(GRENADE.damage).toBe(400);
-    expect(GRENADE.damage).toBe(FIRE.blastDamage * 2);
+    expect(GRENADE.damage).toBe(600);
+    expect(GRENADE.damage).toBe(FIRE.blastDamage * 3);
     expect(GRENADE.fuseMs).toBe(2000);
   });
 
@@ -217,18 +217,19 @@ describe('granada (O-04)', () => {
   });
 
   it('dana a los enemigos de su radio, tambien en otros carriles, y no a los de fuera', () => {
+    // Con vida de sobra para aguantarla.
+    const full = GRENADE.damage * 2;
     let state = attacking();
-    state = spawnEnemy(state, 'armored', 2, center, undefined, 0.0001);
+    state = spawnEnemy(state, 'armored', 2, center, full, 0.0001);
     const near = lastEnemy(state).id;
-    state = spawnEnemy(state, 'armored', 1, center + 1.4, undefined, 0.0001);
+    state = spawnEnemy(state, 'armored', 1, center + 1.4, full, 0.0001);
     const side = lastEnemy(state).id;
-    state = spawnEnemy(state, 'armored', 4, center + 0.6, undefined, 0.0001);
+    state = spawnEnemy(state, 'armored', 4, center + 0.6, full, 0.0001);
     const far = lastEnemy(state).id;
     state = throwGrenade(state, cell);
     const { state: after, events } = stepCombat(state, GRENADE.flightMs + GRENADE.fuseMs);
     const blast = ofType(events, 'grenadeExploded')[0];
     expect([...blast.enemyIds].sort()).toEqual([near, side].sort());
-    const full = enemyMaxHp('armored');
     expect(enemyById(after, near).hp).toBeCloseTo(full - GRENADE.damage);
     expect(enemyById(after, side).hp).toBeCloseTo(full - GRENADE.damage);
     expect(enemyById(after, far).hp).toBeCloseTo(full);
@@ -286,6 +287,7 @@ describe('muro de hielo (O-05, O-09 a O-11)', () => {
     const { state, cells } = placeIceWall(attacking(), cell);
     expect(cells).toHaveLength(3);
     expect(ICE_WALL.hp).toBe(400);
+    expect(ICE_WALL.durationMs).toBe(45_000);
     for (const c of cells) expect(iceAt(state, c)).toEqual({ kind: 'ice', hp: ICE_WALL.hp, maxHp: ICE_WALL.hp, ms: ICE_WALL.durationMs });
     expect(powerCharges(state, 'iceWall')).toBe(0);
     expect(sownMaxHp(createIceBlock())).toBe(ICE_WALL.hp);
@@ -437,12 +439,12 @@ describe('niveles de los poderes (T-022, T-01)', () => {
   });
 
   it('la granada: +35 % de dano por nivel hasta el 4, +75 % del 5 al 9 y +180 % en el 10; mas alcance en el 5 y el 10', () => {
-    expect(grenadeAt(1)).toEqual({ damage: 400, radius: GRENADE.blastRadius });
-    expect(grenadeAt(2).damage).toBe(540);
-    expect(grenadeAt(4).damage).toBe(820);
-    expect(grenadeAt(5)).toEqual({ damage: 1120, radius: 2.1 });
-    expect(grenadeAt(9)).toEqual({ damage: 2320, radius: 2.1 });
-    expect(grenadeAt(10)).toEqual({ damage: 3040, radius: 2.4 });
+    expect(grenadeAt(1)).toEqual({ damage: 600, radius: GRENADE.blastRadius });
+    expect(grenadeAt(2).damage).toBe(810);
+    expect(grenadeAt(4).damage).toBe(1230);
+    expect(grenadeAt(5)).toEqual({ damage: 1680, radius: 2.1 });
+    expect(grenadeAt(9)).toEqual({ damage: 3480, radius: 2.1 });
+    expect(grenadeAt(10)).toEqual({ damage: 4560, radius: 2.4 });
   });
 
   it('el muro de hielo: +45 % de vida por nivel hasta el 4, +50 % del 5 al 9 y +60 % en el 10; 4 casillas desde el 5 y 5 en el 10', () => {
@@ -471,7 +473,7 @@ describe('niveles de los poderes (T-022, T-01)', () => {
   it('la granada de nivel 10 dana mas y alcanza dos carriles mas alla', () => {
     const cell = { lane: 2, col: 5 };
     // Dos carriles por debajo y casi en la misma columna: a 2,06 casillas, fuera del alcance del nivel 1 (1,8).
-    const place = (level: number) => spawnEnemy(attacking(createMatch(0, 5, 'creeper', false, all(level))), 'creeper', 4, cell.col + 1);
+    const place = (level: number) => spawnEnemy(attacking(createMatch(0, 5, 'creeper', false, all(level))), 'creeper', 4, cell.col + 1, grenadeAt(10).damage * 2);
     const hp = lastEnemy(place(1)).hp;
     const missed = stepCombat(throwGrenade(place(1), cell), GRENADE.flightMs + GRENADE.fuseMs).state;
     expect(lastEnemy(missed).hp).toBe(hp);

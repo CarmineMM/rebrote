@@ -63,8 +63,8 @@ Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 20
 | Dato (IG-06, IG-07) | Rueda dentada | Abrojos | Para comparar |
 |---|---|---|---|
 | Precio | 40 engranajes | 30 engranajes | Una mejora de la ballesta, de 15 a 120 |
-| Daño | 150 a cada enemigo que cruza, una vez | 40 por segundo a quien los pisa | Granada: 200 en su alcance |
-| Alcance | Su carril entero, a 4 casillas/s | Tres casillas de una columna | Muro de hielo: tres casillas, 30 s |
+| Daño | 375 a cada enemigo que cruza, una vez (0.30.11, decidido por Carmine el 19 dic 2026; antes, 150) | 40 por segundo a quien los pisa | Granada: 600 en su alcance |
+| Alcance | Su carril entero, a 4 casillas/s | Tres casillas de una columna | Muro de hielo: tres casillas, 45 s |
 | Dura | Lo que tarda en cruzar (unos 2,5 s) | 45 s | |
 
 - **La rueda dentada (IG-01, IG-06):** se apunta a cualquier casilla y rueda por su carril. Ada la echa a rodar desde el camino de la izquierda; recorre el carril entero hacia la derecha y sale del jardín. A cada enemigo que cruza en el suelo le quita su daño, una vez, cuando su borde de delante pasa por el centro del enemigo. No frena, no empuja ni para a nadie, y pasa por encima de lo sembrado sin hacerle nada. Nunca sale sola: solo la lanza el jugador.

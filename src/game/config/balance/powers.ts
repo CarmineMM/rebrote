@@ -44,9 +44,9 @@ export const RELOCATE = {
 /**
  * Granada (T-021, O-04): alguien la lanza desde detras de las plantas, vuela en curva `flightMs` hasta el centro de la
  * casilla elegida, cuenta `fuseMs` y explota. Es invulnerable y no ocupa la casilla: los enemigos no la atacan ni se paran.
- * Alcanza mas que la mina (`MINE.blastRadius`) y, desde 0.30.7, hace el doble de dano que la de fuego; no dana plantas ni le
+ * Alcanza mas que la mina (`MINE.blastRadius`) y, desde 0.30.11, hace el triple de dano que la de fuego; no dana plantas ni le
  * da a Creeper en el aire. Con nivel (T-022): cada nivel suma una parte del dano de nivel 1, que sube en cada tramo de
- * niveles con premio (`damagePerLevel`: 1120 en el nivel 5 y 3040 en el 10), y los niveles con premio alargan el alcance
+ * niveles con premio (`damagePerLevel`: 1680 en el nivel 5 y 4560 en el 10), y los niveles con premio alargan el alcance
  * `radiusPerMilestone` casillas (2,4 en el 10).
  */
 export const GRENADE = {
@@ -56,8 +56,8 @@ export const GRENADE = {
   fuseMs: 2000,
   /** En el nivel 1, alcanza a todos los enemigos a esta distancia o menos de su casilla, en cualquier carril: mas que la mina (1,5). PROVISIONAL. */
   blastRadius: 1.8,
-  /** Dano a cada enemigo alcanzado en el nivel 1 (0.30.7, decidido por Carmine el 18 dic 2026; antes, los 200 de la mina de fuego, O-04). */
-  damage: 400,
+  /** Dano a cada enemigo alcanzado en el nivel 1 (0.30.11, decidido por Carmine el 19 dic 2026; antes, 400 y, hasta 0.30.7, los 200 de la mina de fuego, O-04). */
+  damage: 600,
   /**
    * Dano que suma cada nivel, en fraccion del de nivel 1, segun los niveles con premio alcanzados al llegar a el (0.30.7,
    * decidido por Carmine el 18 dic 2026): un 35 % hasta el 4, un 75 % del 5 al 9 y un 180 % del 10 en adelante. Antes
@@ -81,8 +81,8 @@ export const ICE_WALL = {
   span: 3,
   /** Vida de cada bloque en el nivel 1 (O-05, O-10; 0.30.6, decidida por Carmine el 18 dic 2026: antes, la de una disparadora). */
   hp: 400,
-  /** Lo que dura cada bloque antes de derretirse (O-05 pedia "unos 10 s"; subido a 30 s el 24 nov 2026). PROVISIONAL. */
-  durationMs: 30_000,
+  /** Lo que dura cada bloque antes de derretirse (O-05 pedia "unos 10 s"; 30 s desde el 24 nov 2026 y 45 s desde el 19 dic 2026, decidido por Carmine), igual en todos los niveles. */
+  durationMs: 45_000,
   /**
    * Vida que suma cada nivel, en fraccion de la de nivel 1, segun los niveles con premio alcanzados al llegar a el (0.30.6,
    * decidida por Carmine el 18 dic 2026): un 45 % hasta el 4, un 50 % del 5 al 9 y un 60 % del 10 en adelante. Antes (T-01),

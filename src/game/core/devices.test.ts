@@ -89,18 +89,19 @@ describe('la rueda dentada (IG-06)', () => {
     expect(wheelBlocker(attacking(), 5)).toBe('off-board');
   });
 
-  it('recorre el carril entero y a cada enemigo que cruza le quita lo suyo, una vez (seis Copycat de 275: 150 cada uno)', () => {
+  it('recorre el carril entero y a cada enemigo que cruza le quita lo suyo, una vez (seis Copycat de 600: 375 cada uno)', () => {
+    expect(GEAR_WHEEL.damage).toBe(375);
     let state = attacking();
-    for (const x of [2.5, 3.5, 4.5, 5.5, 6.5, 7.5]) state = spawnEnemy(state, 'copycat', 2, x, 275);
-    state = spawnEnemy(state, 'copycat', 1, 4.5, 275);
+    for (const x of [2.5, 3.5, 4.5, 5.5, 6.5, 7.5]) state = spawnEnemy(state, 'copycat', 2, x, 600);
+    state = spawnEnemy(state, 'copycat', 1, 4.5, 600);
     const ids = state.enemies.map((e) => e.id);
     const { state: after, events } = run(launchWheel(state, 2), CROSSING_MS);
     const hits = ofType(events, 'wheelHit');
     expect(hits.map((h) => h.enemyId).sort()).toEqual(ids.slice(0, 6).sort());
     expect(hits.every((h) => h.damage === GEAR_WHEEL.damage)).toBe(true);
-    for (const id of ids.slice(0, 6)) expect(byId(after, id)?.hp).toBe(275 - GEAR_WHEEL.damage);
+    for (const id of ids.slice(0, 6)) expect(byId(after, id)?.hp).toBe(600 - GEAR_WHEEL.damage);
     // El de otro carril, nada.
-    expect(byId(after, ids[6])?.hp).toBe(275);
+    expect(byId(after, ids[6])?.hp).toBe(600);
     expect(ofType(events, 'wheelGone')).toHaveLength(1);
     expect(after.wheels).toEqual([]);
   });
