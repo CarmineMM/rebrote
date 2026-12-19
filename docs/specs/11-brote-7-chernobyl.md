@@ -45,7 +45,7 @@ Propuesta, aceptada en lo grueso el 15 dic 2026, y sus detalles (BK-01 y BK-03 a
 - **No salta, no se esconde y no deja copia (BK-06).** El Skipper le pasa por encima y sigue solo; los jefes no se ponen a cubierto.
 - **Su aspecto (BK-02, pendiente):** tres propuestas en `/proposals/bichos.html`, pestañas "Brick" y "Brick en el tablero": A, una cochinilla gorda que empuja una plancha remachada con franjas de aviso; B, un escarabajo que carga una tapa de alcantarilla; C, un bicho de chapa que avanza de frente como un ariete. Las tres, con cara de terco, la plancha abollándose en dos pasos con la vida y su paso pesado. El juego usa la A hasta que Carmine elija (`BRICK_DESIGN`, `brickArt.ts`).
 
-Cuánta vida tiene según su nivel (con la fuerza de todos): 1830 en el 4, 2325 en el 5, 2755 en el 6, 3868 en el 8 y 5822 en el 10. Contra las semillas vale el doble. B7-04 lo ponía por debajo de las demás tropas (del 4 al 7), pero el 16 dic 2026 Carmine decidió que desde el brote 7 ninguna tropa baja del 8, tampoco el Brick: sale en el 8 en todas sus rondas.
+Cuánta vida tiene según su nivel (con la fuerza de todos): 1830 en el 4, 2325 en el 5, 2755 en el 6, 3868 en el 8 y 5822 en el 10. Contra las semillas vale el doble. B7-04 lo ponía por debajo de las demás tropas (del 4 al 7), y así sale desde el 19 dic 2026; entre medias (del 16 al 19) salió en el 8 en todas sus rondas.
 
 **Por qué asusta, si pega poco:** solo, no asusta. Lo que hace daño es lo que lleva detrás: un Copycat escupidor a cubierto escupe por encima del escudo sin que las semillas le lleguen.
 
@@ -97,6 +97,18 @@ Un Brick de nivel 6 solo contra un carril armado (desde que pisa el césped hast
 | La de fuego y una ballesta detrás | 25 s |
 
 El fuego y la ballesta lo resuelven claramente antes ("Un muro de vida aburrido"). La ballesta, además, les llega a los de detrás. El bot con ballestas no gana más porque gasta en ellas lo que no pone en disparadoras, y la suya no lleva mejoras.
+
+### Simulación (0.30.12, niveles del brote 6)
+
+`npm run sim`, `-t "brote 7"`, el mismo bot (área y 3 cañones, sin ballestas), 10 partidas por caso, antes (tropas del 8 al 10) y después (los niveles del brote 6, 19 dic 2026):
+
+| Nivel base | Antes | Después |
+|---|---|---|
+| 1 | 0 de 10 (cae en la ronda 1) | 0 de 10 (llega a la 5 o la 6) |
+| 3 | 0 de 10 (cae en la 1 o la 2) | 0 de 10 (llega a la 6, la 7 o la 8; 4 llegan al jefe) |
+| 5 | 10 de 10 (14,4 min) | 10 de 10 (11,9 min) |
+
+Con ballestas y nivel base 5, de 4 a 5 de 10. Con nivel base 3 lo que queda duro es la pelea con Chernobyl, que no cambia.
 
 ### Simulación (T-080)
 
@@ -184,21 +196,21 @@ Cómo queda:
 | Lo sembrado se recupera | Sí, se vuelve a sembrar | Sí | No: la casilla se pierde |
 | Qué lo contrarresta | Sembrar lejos de su camino | La ballesta y repartir | Los muros (lo paran un rato), la ballesta (pasa a su guardia) y arrancar a tiempo |
 
-## Rondas (niveles decididos por Carmine el 15 dic 2026, B7-04, y subidos el 16 dic 2026: ninguna tropa baja del 8; rondas y saldo, B7-03, el 16 dic 2026)
+## Rondas (niveles decididos por Carmine el 15 dic 2026, B7-04, subidos al 8 como mínimo el 16 dic 2026 y bajados a los del brote 6 el 19 dic 2026; rondas y saldo, B7-03, el 16 dic 2026)
 
 8 rondas y 700 monedas al empezar, como el brote 6. Lo presenta Ada (B7-06): no desbloquea nada, pero el Brick pide su ballesta.
 
-Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelven llegan como dice la tabla, del nivel 8 al 10 desde el 16 dic 2026 (antes, del 5 al 9), con menos grupos que en el brote 6 para dejar sitio al Brick, que alarga las rondas. Desde T-079, el Brick llega como dice la tabla: en la ronda 1, solo en el carril del centro; desde la 2, las tropas que salen unos 10 s después por su carril lo alcanzan y se ponen a cubierto. La ronda 7 trae tres (dos por fuera y uno por el centro, más tarde). La ronda 8 trae su escolta y el jefe con su guardia desde T-080.
+Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelven llegan como dice la tabla, con los niveles del brote 6 desde el 19 dic 2026 (del 8 al 10 era imposible), con menos grupos que en el brote 6 para dejar sitio al Brick, que alarga las rondas. Desde T-079, el Brick llega como dice la tabla: en la ronda 1, solo en el carril del centro; desde la 2, las tropas que salen unos 10 s después por su carril lo alcanzan y se ponen a cubierto. La ronda 7 trae tres (dos por fuera y uno por el centro, más tarde). La ronda 8 trae su escolta y el jefe con su guardia desde T-080.
 
 | Ronda | Lo que llega | Niveles |
 |---|---|---|
-| 1 | Copycat, y el primer Brick, solo, para verlo llegar | Tropas del 8 al 10; Brick, nivel 8 |
-| 2 | Brick con dos Copycat a cubierto | Brick, 8 |
-| 3 | Brick con un Copycat escupidor detrás | Brick, 8 |
-| 4 | Dos carriles con columna; llega el Skipper | Brick, 8 |
-| 5 | Llega el Copycat acorazado; columnas de tres | Brick, 8 |
-| 6 | Columnas por tres carriles a la vez | Brick, 8 |
-| 7 | Todo mezclado; Chernobyl se prepara y Boxer cuenta quién fue el de verdad | Brick, 8 |
+| 1 | Copycat, y el primer Brick, solo, para verlo llegar | Tropas del 4 al 7; Brick, nivel 4 |
+| 2 | Brick con dos Copycat a cubierto | Del 4 al 7; Brick, 4 |
+| 3 | Brick con un Copycat escupidor detrás | Del 4 al 8; Brick, 5 |
+| 4 | Dos carriles con columna; llega el Skipper | Del 4 al 8; Brick, 5 |
+| 5 | Llega el Copycat acorazado; columnas de tres | Del 5 al 9; Brick, 6 |
+| 6 | Columnas por tres carriles a la vez | Del 5 al 9; Brick, 6 |
+| 7 | Todo mezclado; Chernobyl se prepara y Boxer cuenta quién fue el de verdad | Del 5 al 9; Brick, 7 |
 | 8 | Escolta de Copycat de nivel 10 y Chernobyl con su guardia, por el carril 2 (T-080) | Guardia, Brick de nivel 8 |
 
 ## Historia del brote (propuesta)

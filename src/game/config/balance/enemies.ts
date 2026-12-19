@@ -501,11 +501,6 @@ export const ENEMY_LEVELS = {
     from4to6: { 4: 45, 5: 33, 6: 22 },
     from4to7: { 4: 24, 5: 30, 6: 28, 7: 18 },
     from4to8: { 4: 12, 5: 20, 6: 26, 7: 24, 8: 18 },
-    /**
-     * Desde el brote 7 (Carmine, 16 dic 2026): ninguna tropa baja del nivel 8, el Brick tampoco, y las de al azar llegan al 10,
-     * mas probable cuanto mas bajo (como `from4to6`). PROVISIONAL.
-     */
-    from8to10: { 8: 45, 9: 33, 10: 22 },
   },
 } as const;
 
