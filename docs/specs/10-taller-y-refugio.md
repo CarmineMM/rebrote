@@ -32,7 +32,7 @@ Cómo queda:
 | Mejora | Sin mejorar | Paso 1 | Paso 2 | Paso 3 | Paso 4 | Paso 5 | Precio de cada paso |
 |---|---|---|---|---|---|---|---|
 | Cuerda (recarga) | 4,0 s | 3,6 s | 3,2 s | 2,8 s | 2,3 s | 1,8 s | 15, 30, 50, 80 y 120 engranajes |
-| Virote (daño al primero) | 50 | 65 | 80 | 95 | 110 | 125 | 15, 30, 50, 80 y 120 engranajes |
+| Virote (daño al primero; 0.30.14) | 50 | 73 | 105 | 152 | 221 | 420 | 15, 30, 50, 80 y 120 engranajes |
 
 - Los de detrás siguen llevándose un tercio del daño del virote, y sigue atravesando a 3.
 - **No es un nivel:** no lleva medallita ni el premio de cada 5 niveles (regla 14). Su ficha dice "Cuerda 2 de 5" y "Virote 1 de 5".
@@ -44,15 +44,15 @@ Cuánto pega (daño por segundo):
 |---|---|---|
 | Sin mejorar | 12,5 | 25 |
 | Solo la cuerda entera | 27,8 | 55,6 |
-| Solo el virote entero | 31,3 | 62,5 |
-| Las dos en el paso 3 | 33,9 | 67,9 |
-| Las dos enteras | 69,4 | 138,9 |
-| Para comparar: disparadora de nivel 5 | 27,7 | 27,7 |
-| Para comparar: disparadora de nivel 10 | 69,4 | 69,4 |
+| Solo el virote entero | 105 | 210 |
+| Las dos en el paso 3 | 54,3 | 108,6 |
+| Las dos enteras | 233,3 | 466,7 |
+| Para comparar: disparadora de nivel 5 | 61,2 | 61,2 |
+| Para comparar: disparadora de nivel 10 | 447,3 | 447,3 |
 
-Con todo comprado iguala a una disparadora de nivel 10 contra un enemigo solo y la dobla con la fila llena: la misma proporción con la que se diseñó frente a la de nivel 5 (T-064), llevada al tope que tendrán las plantas.
+Con todo comprado pega la mitad que una disparadora de nivel 10 contra un enemigo solo y la alcanza con la fila llena (números de 0.30.13 y 0.30.14, Carmine, 19 dic 2026; al diseñarla la igualaba contra uno y la doblaba con la fila).
 
-**Ojo:** mientras las plantas sigan topadas en el nivel 5, una ballesta con todo comprado pega 2,5 veces lo que una disparadora al máximo, y 5 veces con la fila llena, por 150 monedas y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 590 engranajes, y hoy un brote repetido da 5. Si se nota demasiado antes de que las plantas lleguen al 10, se suben los precios de los pasos 4 y 5, no se tocan los números.
+**Ojo:** mientras las plantas sigan topadas en el nivel 5, una ballesta con todo comprado pega 3,8 veces lo que una disparadora al máximo, y 7,6 veces con la fila llena, por 150 monedas y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 590 engranajes, y hoy un brote repetido da 5. Si se nota demasiado antes de que las plantas lleguen al 10, se suben los precios de los pasos 4 y 5, no se tocan los números.
 
 ### Simulación (T-073)
 

@@ -109,8 +109,8 @@ describe('escudo (T-024)', () => {
   it('la ballesta con mejoras del Taller (T-073): sus numeros de verdad y sus pasos, sin decir nivel', () => {
     const info = crossbowInfo(createCrossbow(), cell, { cord: 2, bolt: 5 });
     expect(info.level).toBeNull();
-    expect(stat(info, 'Daño')?.value).toBe('125 al primero');
-    expect(stat(info, 'Atraviesa')?.note).toBe(`${formatNumber(125 / 3)} a cada enemigo`);
+    expect(stat(info, 'Daño')?.value).toBe('420 al primero');
+    expect(stat(info, 'Atraviesa')?.note).toBe(`${formatNumber(420 / 3)} a cada enemigo`);
     expect(stat(info, 'Cadencia')?.value).toMatch(/3,2/);
     expect(info.tags).toEqual([{ text: 'Cuerda 2 de 5 · Virote 5 de 5', tone: 'nursery' }]);
     expect(JSON.stringify(info)).not.toMatch(/nivel/i);

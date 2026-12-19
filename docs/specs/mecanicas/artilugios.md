@@ -27,12 +27,12 @@ Decisiones BA-01 a BA-10 cerradas por Carmine el 13 dic 2026, con la recomendaci
 |---|---|---|
 | Precio | 150 | Disparadora 100, escudo 150 |
 | Vida | 300 | Disparadora de nivel 1: 300 |
-| Daño del virote | 50 al primero; 16,7 (un tercio) a cada uno de los 3 siguientes | Bala de nivel 1: 20; de nivel 5: 34 |
+| Daño del virote | 50 al primero; 16,7 (un tercio) a cada uno de los 3 siguientes | Bala de nivel 1: 20; de nivel 5: 75,5 |
 | Recarga | 4 s (2,4 s hasta T-070) | Disparadora: 1,4 s (1,23 s en el nivel 5) |
 | Velocidad del virote | 9 casillas/s | Bala: 6 |
 | Desmontarla | Devuelve 75 | |
 
-Daño por segundo (desde T-070, 14 dic 2026): 12,5 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 5, 27,7) y 25 con la fila llena. Por moneda, contra uno solo vale menos que una disparadora de nivel 1; su ventaja es la fila (con dos en fila ya le gana a la de nivel 1, 16,7), con el tope de BA-01, y ni con la fila llena llega a una de nivel 5. Antes de T-070, con 2,4 s, hacía 20,8 y 41,7.
+Daño por segundo (desde T-070, 14 dic 2026): 12,5 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 5, 61,2 desde 0.30.13) y 25 con la fila llena. Por moneda, contra uno solo vale menos que una disparadora de nivel 1; su ventaja es la fila (con dos en fila ya le gana a la de nivel 1, 16,7), con el tope de BA-01, y ni con la fila llena llega a una de nivel 5. Antes de T-070, con 2,4 s, hacía 20,8 y 41,7.
 
 **En la simulación (T-064, 13 dic 2026, `npm run sim`):** los brotes 1 a 5 con el bot de referencia de cada uno, con y sin ballestas (una por carril). Las rondas casi no se acortan y los combates finales, algo: Brain de 47 a 41 s y Morris de 118 a 107 s. No es "tocha". Detalle en `../09-brote-6-melissa.md` ("La ballesta").
 
@@ -43,14 +43,15 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 | Mejora | Sin mejorar | Paso 1 | Paso 2 | Paso 3 | Paso 4 | Paso 5 |
 |---|---|---|---|---|---|---|
 | Cuerda (recarga) | 4,0 s | 3,6 s | 3,2 s | 2,8 s | 2,3 s | 1,8 s |
-| Virote (daño al primero) | 50 | 65 | 80 | 95 | 110 | 125 |
+| Virote (daño al primero) | 50 | 73 | 105 | 152 | 221 | 420 |
 
+- **Lo que sube el virote** (0.30.14, decidido por Carmine el 19 dic 2026): cada paso, un 45 % sobre el anterior, y el 5, un 90 %, en compuesto como las disparadoras (antes, 15 más por paso, hasta 125). La cadencia no cambia.
 - **Precio de cada paso** (EN-05): 15, 30, 50, 80 y 120 engranajes, igual en las dos; 590 todo el Taller.
-- **Los de detrás** siguen llevándose un tercio del daño del virote (con el virote entero, casi 42), y sigue atravesando a 3. Montarla cuesta lo mismo y tiene la misma vida.
+- **Los de detrás** siguen llevándose un tercio del daño del virote (con el virote entero, 140), y sigue atravesando a 3. Montarla cuesta lo mismo y tiene la misma vida.
 - **Se copian a la partida al empezarla** (EN-09), también al rejugar brotes anteriores (regla 15). Con el Taller cerrado, la ballesta es la de siempre.
 - **Se nota en la ballesta** (EN-07), en el tablero y en la foto de su ficha: la cuerda es más gruesa y pasa de crema a coral, trenzada desde el paso 2 y con remates de latón en el 5; la punta del virote crece, con aletas desde el paso 2, de latón a cobre (pasos 3 y 4) y a oro (5), con un lazo coral desde el 4 y un brillo en el 5. La cuerda se tensa durante toda la recarga, sea de 4 s o de 1,8 s.
 - **Su panel y su ficha** dicen "Cuerda 2 de 5 · Virote 1 de 5" y los números de verdad (daño, lo que atraviesa y cadencia), sin hablar de nivel.
-- **Con todo comprado** iguala a una disparadora de nivel 10 contra un enemigo (69,4 de daño por segundo) y la dobla con la fila llena. **En la simulación** (16 dic 2026) acorta los combates finales hasta un tercio y en el brote 6 pasa de 0 a 3 victorias de 10 con el bot que monta ballestas. Detalle en `../10-taller-y-refugio.md` ("Simulación (T-073)").
+- **Con todo comprado** hace 233,3 de daño por segundo contra un enemigo y 466,7 con la fila llena: entre una disparadora de nivel 5 (61,2) y una de nivel 10 (447,3), y la alcanza con la fila llena. **En la simulación** (16 dic 2026, con los números de antes) acorta los combates finales hasta un tercio y en el brote 6 pasa de 0 a 3 victorias de 10 con el bot que monta ballestas. Detalle en `../10-taller-y-refugio.md` ("Simulación (T-073)").
 
 ### Los ingenios de Ada (T-081)
 Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 2026 con la recomendación. Reglas en `src/game/core/devices.ts`; los valores, como PROVISIONAL en `GEAR_WHEEL`, `CALTROPS` y `DEVICES` (`src/game/config/balance/devices.ts`). Diseño en `../10-taller-y-refugio.md` ("Parte 4").

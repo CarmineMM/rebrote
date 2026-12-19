@@ -42,10 +42,11 @@ describe('Taller de Ada: las mejoras de la ballesta (EN-03, EN-04)', () => {
     expect(CROSSBOW.fireIntervalMs).toBe(4000);
   });
 
-  it('el virote sube el dano de 50 a 125 en 5 pasos', () => {
+  it('el virote sube el dano de 50 a 420 en 5 pasos: un 45 % sobre el anterior y un 90 % en el 5 (0.30.14)', () => {
     expect(upgradeSteps('bolt')).toBe(5);
-    expect([0, 1, 2, 3, 4, 5].map((step) => upgradeValue('bolt', step))).toEqual([CROSSBOW.damage, 65, 80, 95, 110, 125]);
+    expect([0, 1, 2, 3, 4, 5].map((step) => upgradeValue('bolt', step))).toEqual([CROSSBOW.damage, 73, 105, 152, 221, 420]);
     expect(CROSSBOW.damage).toBe(50);
+    expect(WORKSHOP.bolt).toEqual([1, 2, 3, 4, 5].map((step) => Math.round(50 * 1.45 ** Math.min(step, 4) * (step === 5 ? 1.9 : 1))));
   });
 
   it('cada lista de pasos va con su lista de precios', () => {
@@ -109,14 +110,14 @@ describe('Taller de Ada: lo que da en la partida (EN-04, EN-09)', () => {
 
   it('cada mejora cambia lo suyo, sola', () => {
     expect(crossbowStats({ cord: 3 })).toEqual({ fireIntervalMs: 2800, damage: CROSSBOW.damage });
-    expect(crossbowStats({ bolt: 3 })).toEqual({ fireIntervalMs: CROSSBOW.fireIntervalMs, damage: 95 });
-    expect(crossbowStats({ cord: 5, bolt: 5 })).toEqual({ fireIntervalMs: 1800, damage: 125 });
+    expect(crossbowStats({ bolt: 3 })).toEqual({ fireIntervalMs: CROSSBOW.fireIntervalMs, damage: 152 });
+    expect(crossbowStats({ cord: 5, bolt: 5 })).toEqual({ fireIntervalMs: 1800, damage: 420 });
   });
 
   it('el virote sigue atravesando con un tercio de su dano a los de detras (EN-04)', () => {
-    expect(boltDamage(0, 125)).toBe(125);
-    expect(boltDamage(1, 125)).toBeCloseTo(125 / 3);
-    expect(boltDamage(3, 80)).toBeCloseTo(80 / 3);
+    expect(boltDamage(0, 420)).toBe(420);
+    expect(boltDamage(1, 420)).toBeCloseTo(140);
+    expect(boltDamage(3, 105)).toBeCloseTo(35);
   });
 });
 

@@ -26,13 +26,17 @@ export const GEARS = {
  * Las mejoras de la ballesta en el Taller de Ada (T-073, EN-03 a EN-05, decididas por Carmine el 15 dic 2026): dos,
  * independientes, de 5 pasos cada una. No son niveles (EN-08): no llevan medallita ni el premio de cada 5 niveles.
  * `prices[i]` es lo que cuesta el paso `i + 1`, igual en las dos (590 todo). En cada mejora, `steps[i]` es lo que da el paso
- * `i + 1`; sin mejorar vale lo de `CROSSBOW`. Con todo, 69,4 de dano por segundo contra uno (una disparadora de nivel 10) y
- * 138,9 con la fila llena. PROVISIONAL: si rompe los brotes 5 y 6, se suben los precios de los pasos 4 y 5.
+ * `i + 1`; sin mejorar vale lo de `CROSSBOW`. Con todo, 233,3 de dano por segundo contra uno y
+ * 466,7 con la fila llena. PROVISIONAL: si rompe los brotes 5 y 6, se suben los precios de los pasos 4 y 5.
  */
 export const WORKSHOP = {
   prices: [15, 30, 50, 80, 120],
   /** La cuerda: tiempo entre disparos de la ballesta, en ms (sin mejorar, 4000). */
   cord: [3600, 3200, 2800, 2300, 1800],
-  /** El virote: dano al primer enemigo que toca (sin mejorar, 50). Los de detras siguen llevandose un tercio. */
-  bolt: [65, 80, 95, 110, 125],
+  /**
+   * El virote: dano al primer enemigo que toca (sin mejorar, 50). Los de detras siguen llevandose un tercio. Cada paso suma un
+   * 45 % sobre el anterior y el 5, un 90 % (compuesto, como las disparadoras, y redondeado; 0.30.14, Carmine, 19 dic 2026:
+   * antes, 15 mas por paso, hasta 125).
+   */
+  bolt: [73, 105, 152, 221, 420],
 } as const;
