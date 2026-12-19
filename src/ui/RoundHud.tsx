@@ -10,6 +10,7 @@ import { EventBus, GameEvents, type BossInfo, type OverloadInfo, type RoundInfo 
 import { BossBar } from './BossBar';
 import { OverloadBar } from './OverloadBar';
 import { bossName, outbreakBoss } from './outbreakName';
+import { useSnugText } from './useSnugText';
 import { useText } from './useText';
 
 interface RoundHudProps {
@@ -48,7 +49,7 @@ export function RoundHud({ round, boss, overload }: RoundHudProps) {
       {phase === 'prep' && prepSeconds !== null && (
         <div className="round-prep">
           <span className={`round-countdown${prepSeconds <= 3 ? ' is-soon' : ''}`}>
-            {isBoss ? t.round.bossIn(bossName(t, round.outbreak)) : t.round.startsIn}{' '}
+            <span className="round-countdown-text">{isBoss ? t.round.bossIn(bossName(t, round.outbreak)) : t.round.startsIn} </span>
             <strong key={prepSeconds} className="round-seconds">
               {prepSeconds}
             </strong>{' '}
@@ -76,6 +77,7 @@ const NOTICE_MS = 7000;
  */
 function RoundNotice({ text }: { text: string }) {
   const [shown, setShown] = useState(true);
+  const textRef = useSnugText<HTMLSpanElement>(text);
   useEffect(() => {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setTimeout(() => setShown(false), NOTICE_MS);
@@ -85,7 +87,9 @@ function RoundNotice({ text }: { text: string }) {
   return (
     <p className="round-notice" role="status" onAnimationEnd={(event) => event.animationName === 'notice-life' && setShown(false)}>
       <span className="round-notice-spark" aria-hidden="true" />
-      {text}
+      <span ref={textRef} className="round-notice-text">
+        {text}
+      </span>
     </p>
   );
 }

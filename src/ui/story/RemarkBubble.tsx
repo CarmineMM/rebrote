@@ -11,6 +11,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CAST } from '../../game/view/characters/cast';
 import type { CharacterId, Expression } from '../../game/view/characters/design';
+import { useSnugText } from '../useSnugText';
 import { useText } from '../useText';
 import { Cameo, SpokenText, reducedMotion, toneStyle, useSpeech } from './Portrait';
 import { REMARK, remarkHoldMs } from './remarks';
@@ -40,6 +41,7 @@ export function RemarkBubble({ speaker, expression, line, side = 'right', childr
   const t = useText();
   const [visible, setVisible] = useState(false);
   const text = visible ? line : '';
+  const textRef = useSnugText<HTMLSpanElement>(text);
   const speech = useSpeech({ speaker, text, delayMs: 220, sound: 'voice', paused: hidden || leaving });
   /** Lo que lleva esperando a salir y lo que lleva en pantalla con la frase entera. Solo corre si se ve. */
   const clock = useRef({ waited: 0, held: 0, last: null as number | null });
@@ -94,7 +96,7 @@ export function RemarkBubble({ speaker, expression, line, side = 'right', childr
       <button type="button" className="remark-card" title={t.story.closeRemark} onClick={onDismiss} tabIndex={-1} data-silent>
         <span className="remark-bubble">
           <span className="remark-name">{t.story.names[speaker]}</span>
-          <span className="remark-text">
+          <span ref={textRef} className="remark-text">
             <SpokenText text={text} typed={speech.typed} />
           </span>
           {children}

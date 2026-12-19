@@ -477,6 +477,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `useMusic.ts`: Musica de fondo (T-015): le cuenta al motor donde esta el jugador.
 - `usePwa.ts`: El juego instalable en React (T-029, ADR-0021): `useInstallOffer` dice que boton de instalar toca y `useUpdateWhenIdle` aplica una version nueva cuando el jugador esta en la portada y sin escribir.
 - `useSettings.ts`: Los ajustes del aparato (`Settings`, `useSettings`): calidad grafica, fps, pantalla completa, idioma (el del navegador al principio), volumen de efectos y de musica y ayuda; se guardan en `rebrote.ajustes`, fuera del perfil (regla 13).
+- `useSnugText.ts`: Ajusta un texto de varias lineas a su linea mas larga, para que su tarjeta no deje un hueco a la derecha.
 - `useText.ts`: Los hooks del idioma en curso (T-011): `useLanguage` y `useText`, que dan el diccionario de `src/i18n/` y vuelven a pintar el componente al cambiar de idioma.
 
 ## src/ui/beta/
