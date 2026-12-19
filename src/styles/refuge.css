@@ -190,10 +190,6 @@ button.refuge-bed[aria-disabled='true'] { cursor: default; }
 .finds-earned-icon .refuge-bindle { width: 20px; height: 20px; }
 .finds-earned-note { font-size: 0.78rem; opacity: 0.88; }
 
-/* ---------- En la ruta: cuantos supervivientes quedan por encontrar en un brote de fuera (T-076) ---------- */
-.route-detail-text p.route-detail-finds { color: #c8f59a; }
-.route-detail-text p.route-detail-finds.is-done { color: rgba(233, 255, 214, 0.6); }
-
 @media (prefers-reduced-motion: reduce) {
   .refuge-person:not(.is-empty), .refuge-notice-walker, .refuge-notice-walker .refuge-person, .refuge-basket-full { animation: none; }
   .refuge-fresh, .refuge-send-walker .refuge-person, .refuge.is-sending .refuge-bed.is-resting, .refuge.is-sending .refuge-post.is-taken, .refuge.is-sending button.refuge-road { animation: none; }

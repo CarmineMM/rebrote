@@ -302,14 +302,6 @@ export const es = {
     /** La puerta, cerrada: se abre al vencer al ultimo jefe de dentro (RS-03). */
     gateClosed: (boss: string) => `Puerta cerrada: se abre al vencer a ${boss}`,
     gateOpen: 'Puerta abierta',
-    /**
-     * Supervivientes que esconde un brote del exterior (T-076, RF-12), con el Refugio abierto: los que quedan por
-     * encontrar por azar o que ya no queda nadie, para no repetirlo en vano.
-     */
-    findsLeft: (left: number): string =>
-      left === 0 ? 'Aquí ya no queda nadie por encontrar' : left === 1 ? 'Queda 1 superviviente por encontrar' : `Quedan ${left} supervivientes por encontrar`,
-    /** Los que se unen al Refugio al vencer por primera vez un brote desde el 7 (T-076, EX-03). */
-    firstWinSurvivors: (count: number) => `Al vencerlo, se unen ${count} supervivientes`,
   },
 
   /** Lo que dice Creeper en la portada al hacerle clic (o cada tanto). */

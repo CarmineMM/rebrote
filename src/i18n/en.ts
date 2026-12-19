@@ -221,8 +221,6 @@ export const en: Dictionary = {
     gates: { journey: 'Leaving the refuge' },
     gateClosed: (boss) => `Gate closed: opens when you beat ${boss}`,
     gateOpen: 'Gate open',
-    findsLeft: (left) => (left === 0 ? 'Nobody left to find here' : left === 1 ? '1 survivor left to find' : `${left} survivors left to find`),
-    firstWinSurvivors: (count) => `Beat it and ${count} survivors join you`,
   },
 
   cover: {
