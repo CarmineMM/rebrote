@@ -12,7 +12,7 @@
  * `iceWallAt`). La partida lleva el nivel de cada poder en su hueco (`PowerSlot.level`).
  *
  * Desde T-081 el panel lleva tambien los ingenios de Ada (`DeviceId`: la rueda dentada y los abrojos), que se fabrican con
- * engranajes, no tienen niveles (IG-08) y comparten con los inventos los huecos de lo que se lleva (IG-04). Sus reglas estan
+ * engranajes, tienen niveles (0.31.0) y comparten con los inventos los huecos de lo que se lleva (IG-04). Sus reglas estan
  * en `devices.ts`; aqui, lo comun: que se llevan, sus cargas y cuando se pueden usar.
  */
 import { BOARD, DEVICES, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } from '../config/balance';
@@ -28,7 +28,7 @@ import { plantMaxHp } from './plants';
 /** Los inventos de Patty (T-021): se fabrican con semillas en su Laboratorio y tienen niveles (T-022). */
 export type InventionId = 'relocate' | 'grenade' | 'iceWall';
 
-/** Los ingenios de Ada (T-081): se fabrican con engranajes en su Taller y no tienen niveles (IG-08). */
+/** Los ingenios de Ada (T-081): se fabrican con engranajes en su Taller y, desde 0.31.0, tienen niveles (`DEVICES.maxLevel`). */
 export type DeviceId = 'gearWheel' | 'caltrops';
 
 /** Lo que se lanza desde el panel izquierdo: un invento o un ingenio. */
@@ -71,6 +71,16 @@ export function isPowerLevel(value: unknown): value is number {
   return Number.isInteger(value) && (value as number) >= 1 && (value as number) <= POWER_LEVELS.max;
 }
 
+/** Hasta que nivel llega `id`: un invento, al `POWER_LEVELS.max`; un ingenio (0.31.0), al `DEVICES.maxLevel`. */
+export function maxLevelOf(id: PowerId): number {
+  return isDeviceId(id) ? DEVICES.maxLevel : POWER_LEVELS.max;
+}
+
+/** Un nivel que existe para `id`: entero, del 1 al suyo maximo. */
+export function isLevelOf(id: PowerId, value: unknown): value is number {
+  return isPowerLevel(value) && value <= maxLevelOf(id);
+}
+
 // ---------------------------------------------------------------------------
 // Niveles (T-022, T-01)
 
@@ -85,11 +95,11 @@ export function powerMilestones(level: number): number {
 }
 
 /**
- * Lo que suma un poder de nivel `level` sobre el de nivel 1, en fraccion de lo de nivel 1 (0.30.6): cada nivel del 2 en
+ * Lo que suma un poder (o, desde 0.31.0, un ingenio) de nivel `level` sobre el de nivel 1, en fraccion de lo de nivel 1 (0.30.6): cada nivel del 2 en
  * adelante suma lo de su tramo en `rates`, el de los niveles con premio alcanzados al llegar a el (el primero hasta el 4, el
  * segundo desde el 5...; el ultimo vale para los que vengan). Como en las plantas (`levelBonus`), lo ganado se queda.
  */
-function tieredSum(level: number, rates: readonly number[]): number {
+export function tieredSum(level: number, rates: readonly number[]): number {
   let sum = 0;
   for (let reached = 2; reached <= level; reached++) sum += rates[Math.min(powerMilestones(reached), rates.length - 1)];
   return sum;
@@ -119,7 +129,7 @@ export function iceWallAt(level: number): { hp: number; span: number } {
 
 /**
  * Cargas con las que el poder `id` de nivel `level` empieza cada partida (O-01, b): recolocar, mas con sus premios. Un
- * ingenio, las suyas (T-081, IG-08).
+ * ingenio, las suyas, iguales en todos sus niveles (T-081).
  */
 export function chargesAt(id: PowerId, level: number): number {
   if (isDeviceId(id)) return DEVICES.chargesPerMatch;
@@ -131,13 +141,13 @@ export const ICE_WALL_MAX_SPAN = iceWallAt(POWER_LEVELS.max).span;
 
 /**
  * Lo que lleva una partida nueva: cada poder de `loadout` una vez, en el orden del panel, con las cargas de su nivel. Sin
- * `loadout`, ninguno: los poderes salen de la tienda (T-022) y se eligen antes de empezar el brote. Un ingenio va siempre
- * en el nivel 1: no tiene niveles (T-081, IG-08).
+ * `loadout`, ninguno: los poderes salen de la tienda (T-022) y se eligen antes de empezar el brote. Un nivel
+ * que no existe cuenta como el 1.
  */
 export function loadoutSlots(loadout: readonly CarriedPower[] = []): PowerSlot[] {
   const levels = new Map<PowerId, number>();
   for (const carried of loadout) {
-    if (isPowerId(carried.id) && !levels.has(carried.id)) levels.set(carried.id, isPowerLevel(carried.level) && !isDeviceId(carried.id) ? carried.level : 1);
+    if (isPowerId(carried.id) && !levels.has(carried.id)) levels.set(carried.id, isLevelOf(carried.id, carried.level) ? carried.level : 1);
   }
   return POWER_IDS.filter((id) => levels.has(id)).map((id) => {
     const level = levels.get(id) as number;
@@ -173,7 +183,7 @@ export function powersFromParam(param: string | null): CarriedPower[] | null {
     const id = PARAM_NAMES[name.trim().toLowerCase()];
     if (!isPowerId(id) || carried.some((c) => c.id === id)) continue;
     const level = Number(rawLevel?.trim());
-    carried.push({ id, level: isPowerLevel(level) && !isDeviceId(id) ? level : 1 });
+    carried.push({ id, level: isLevelOf(id, level) ? level : 1 });
   }
   return carried;
 }

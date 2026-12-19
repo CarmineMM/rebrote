@@ -361,11 +361,11 @@ describe('ficha del Brick (T-079)', () => {
 describe('ficha de los abrojos de Ada (T-081)', () => {
   it('sin vida (nadie los muerde): cuanto pinchan, cuando se gastan y, al final, que se gastan', () => {
     const cell = { lane: 2, col: 6 };
-    const fresh = caltropsInfo({ ...cell, ms: CALTROPS.durationMs }, cell);
+    const fresh = caltropsInfo({ ...cell, dps: CALTROPS.dps, ms: CALTROPS.durationMs }, cell);
     expect(fresh.hp).toBeNull();
     expect(fresh.tone).toBe('caltrops');
     expect(fresh.stats.map((s) => s.value).join(' ')).toContain(String(CALTROPS.dps));
     expect(fresh.tags).toEqual([]);
-    expect(caltropsInfo({ ...cell, ms: 2000 }, cell).tags).toHaveLength(1);
+    expect(caltropsInfo({ ...cell, dps: CALTROPS.dps, ms: 2000 }, cell).tags).toHaveLength(1);
   });
 });

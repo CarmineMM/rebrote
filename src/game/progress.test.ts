@@ -72,7 +72,7 @@ const sessionKeeperOn = (store: SaveStore | null) => keeperOn(new SessionStore((
 
 describe('progreso permanente: reglas (T-017)', () => {
   it('empieza sin nada vencido', () => {
-    expect(emptyProgress()).toEqual({ defeated: [], replayed: [], story: [], seeds: 0, powers: {}, devices: [], carried: [], baseLevel: 1, research: [], gifts: {}, losses: {}, helped: [], gears: 0, upgrades: {}, refuge: null });
+    expect(emptyProgress()).toEqual({ defeated: [], replayed: [], story: [], seeds: 0, powers: {}, devices: {}, carried: [], baseLevel: 1, research: [], gifts: {}, losses: {}, helped: [], gears: 0, upgrades: {}, refuge: null });
     expect(hasProgress(emptyProgress())).toBe(false);
   });
 
@@ -95,7 +95,7 @@ describe('progreso permanente: guardar y recargar (T-017)', () => {
     keeperOn(store).recordDefeat(CREEPER);
     // Otra pagina: otro guardian con el mismo almacen.
     expect(isOutbreakDefeated(keeperOn(store).read(), CREEPER)).toBe(true);
-    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], replayed: [], story: [], seeds: 0, powers: {}, devices: [], carried: [], baseLevel: 1, research: [], gifts: {}, losses: {}, helped: [], gears: 0, upgrades: {}, refuge: null });
+    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], replayed: [], story: [], seeds: 0, powers: {}, devices: {}, carried: [], baseLevel: 1, research: [], gifts: {}, losses: {}, helped: [], gears: 0, upgrades: {}, refuge: null });
   });
 
   it('volver a vencer al mismo jefe no vuelve a escribir', () => {
@@ -242,7 +242,7 @@ describe('progreso permanente: sin migraciones mientras el juego esta en desarro
   it('lo descartado se pisa con el progreso de esta version al vencer a un jefe', () => {
     const store = memoryStore({ [PROGRESS_KEY]: JSON.stringify({ version: PROGRESS_VERSION + 1, defeated: ['creeper'], seeds: 300 }) });
     keeperOn(store).recordDefeat(CREEPER);
-    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], replayed: [], story: [], seeds: 0, powers: {}, devices: [], carried: [], baseLevel: 1, research: [], gifts: {}, losses: {}, helped: [], gears: 0, upgrades: {}, refuge: null });
+    expect(JSON.parse(store.data.get(PROGRESS_KEY) ?? '')).toEqual({ version: PROGRESS_VERSION, defeated: ['creeper'], replayed: [], story: [], seeds: 0, powers: {}, devices: {}, carried: [], baseLevel: 1, research: [], gifts: {}, losses: {}, helped: [], gears: 0, upgrades: {}, refuge: null });
   });
 });
 
@@ -370,7 +370,7 @@ describe('progreso permanente: la tienda (T-022)', () => {
       carried: ['grenade'],
     });
     expect(decodeProgress(raw({ grenade: 1, iceWall: 1, relocate: 1 }, ['iceWall', 'relocate', 'grenade', 'grenade']))?.carried).toEqual(['relocate', 'grenade']);
-    expect(decodeProgress(raw('todo', 'nada'))).toMatchObject({ powers: {}, devices: [], carried: [], baseLevel: 1, research: [], gifts: {}, losses: {}, helped: [], gears: 0, upgrades: {}, refuge: null });
+    expect(decodeProgress(raw('todo', 'nada'))).toMatchObject({ powers: {}, devices: {}, carried: [], baseLevel: 1, research: [], gifts: {}, losses: {}, helped: [], gears: 0, upgrades: {}, refuge: null });
   });
 });
 
@@ -762,22 +762,31 @@ describe('progreso permanente: los ingenios de Ada (T-081)', () => {
     const keeper = keeperOn(store);
     expect(keeper.buildDevice('gearWheel').changed).toBe(true);
     expect(keeper.buildDevice('gearWheel').changed).toBe(false);
-    expect(keeperOn(store).read()).toMatchObject({ gears: 5, devices: ['gearWheel'], carried: ['gearWheel'] });
+    expect(keeperOn(store).read()).toMatchObject({ gears: 5, devices: { gearWheel: 1 }, carried: ['gearWheel'] });
     // Sin engranajes bastantes, nada.
     expect(keeper.buildDevice('caltrops').changed).toBe(false);
   });
 
   it('lo que se lleva puede ser un invento y un ingenio, y la partida nueva los trae (IG-04)', () => {
-    const store = storeWith({ powers: { grenade: 3 }, devices: ['caltrops'], carried: ['grenade', 'caltrops'] });
+    const store = storeWith({ powers: { grenade: 3 }, devices: { caltrops: 4 }, carried: ['grenade', 'caltrops'] });
     const progress = keeperOn(store).read();
     expect(carriedLoadout(progress)).toEqual([
       { id: 'grenade', level: 3 },
-      { id: 'caltrops', level: 1 },
+      { id: 'caltrops', level: 4 },
     ]);
   });
 
+  it('mejorar un ingenio descuenta engranajes y queda guardado; dos clics con engranajes para uno cobran una vez (0.31.0)', () => {
+    const store = storeWith({ gears: 35, devices: { gearWheel: 1 } });
+    const keeper = keeperOn(store);
+    expect(keeper.upgradeDevice('gearWheel').changed).toBe(true);
+    expect(keeper.upgradeDevice('gearWheel').changed).toBe(false);
+    expect(keeper.upgradeDevice('caltrops').changed).toBe(false);
+    expect(keeperOn(store).read()).toMatchObject({ gears: 5, devices: { gearWheel: 2 } });
+  });
+
   it('lo guardado que no se tiene no se lleva', () => {
-    const raw = encodeProgress({ ...emptyProgress(), devices: [], carried: ['caltrops'] });
+    const raw = encodeProgress({ ...emptyProgress(), devices: {}, carried: ['caltrops'] });
     expect(decodeProgress(raw)?.carried).toEqual([]);
   });
 

@@ -44,8 +44,8 @@ import {
 } from './core/refuge';
 import { NO_RESEARCH, doResearch, sanitizeResearch, type ResearchId, type ResearchWallet } from './core/research';
 import { addSeeds, settleSeeds, type SeedPayout } from './core/seeds';
-import { buyPower, sanitizeCarried, sanitizeOwned, toggleCarried, upgradePower, type Wallet } from './core/shop';
-import { NO_UPGRADES, buildDevice, buyUpgrade, hasUpgrades, sanitizeDevices, sanitizeUpgrades, type UpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
+import { buyPower, sanitizeCarried, sanitizeOwned, toggleCarried, upgradePower, type Devices, type Wallet } from './core/shop';
+import { NO_UPGRADES, buildDevice, buyUpgrade, hasUpgrades, sanitizeDevices, sanitizeUpgrades, upgradeDevice, type UpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
 import { profiles } from './profiles';
 import type { SaveStore } from './storage';
 
@@ -66,8 +66,9 @@ export const PROGRESS_KEY = 'progreso';
  * 12 (T-081): los ingenios de Ada fabricados en su Taller (`devices`), que tambien se pueden llevar (`carried`).
  * 13 (0.30.3): las derrotas seguidas en cada brote (`losses`) y donde ya ayudaron Patty y Boxer (`helped`).
  * 14 (0.30.16): los brotes que ya se volvieron a ganar (`replayed`).
+ * 15 (0.31.0): los ingenios de Ada, con su nivel (`devices`).
  */
-export const PROGRESS_VERSION = 14;
+export const PROGRESS_VERSION = 15;
 
 /**
  * Las semillas, los poderes y los que se llevan son lo que la tienda mira y cambia (`Wallet`, `core/shop.ts`); los
@@ -94,8 +95,8 @@ export interface Progress extends Wallet, WorkshopWallet, RefugeWallet, Research
   readonly seeds: number;
   /** Inventos fabricados en el Laboratorio de Patty (T-022) y su nivel, del 1 al maximo. */
   readonly powers: Readonly<Partial<Record<InventionId, number>>>;
-  /** Ingenios de Ada fabricados en su Taller con engranajes (T-081), sin nivel. */
-  readonly devices: readonly DeviceId[];
+  /** Ingenios de Ada fabricados en su Taller con engranajes (T-081) y su nivel (0.31.0). */
+  readonly devices: Devices;
   /**
    * Los que se llevan al siguiente brote (T-022, T-04), inventos e ingenios (T-081, IG-04): de los que tiene, en el orden del
    * panel y como mucho dos (O-02).
@@ -143,7 +144,7 @@ export const emptyProgress = (): Progress => ({
   story: [],
   seeds: 0,
   powers: {},
-  devices: [],
+  devices: {},
   carried: [],
   baseLevel: NO_BASE_LEVEL,
   research: NO_RESEARCH,
@@ -261,7 +262,7 @@ export function hasProgress(progress: Progress): boolean {
     progress.story.length > 0 ||
     progress.seeds > 0 ||
     Object.keys(progress.powers).length > 0 ||
-    progress.devices.length > 0 ||
+    Object.keys(progress.devices).length > 0 ||
     progress.baseLevel > NO_BASE_LEVEL ||
     progress.research.length > 0 ||
     Object.keys(progress.gifts).length > 0 ||
@@ -458,6 +459,11 @@ export class ProgressKeeper {
   /** Taller de Ada (T-081): fabrica el ingenio `id` con engranajes, con las mismas garantias que la tienda. */
   buildDevice(id: DeviceId): ShopResult {
     return this.attempt((progress) => buildDevice(progress, id));
+  }
+
+  /** Taller de Ada (0.31.0): sube un nivel el ingenio `id` con engranajes, con las mismas garantias que la tienda. */
+  upgradeDevice(id: DeviceId): ShopResult {
+    return this.attempt((progress) => upgradeDevice(progress, id));
   }
 
   /** Refugio (T-075): amplia el sitio con semillas, con las mismas garantias que la tienda. */

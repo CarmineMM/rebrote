@@ -27,7 +27,7 @@ import {
  * orden), se mejoran hasta el nivel 10 y nada se devuelve. Antes del brote se eligen hasta dos.
  */
 
-const wallet = (seeds: number, powers: Wallet['powers'] = {}, carried: Wallet['carried'] = [], devices: Wallet['devices'] = []): Wallet => ({ seeds, powers, carried, devices });
+const wallet = (seeds: number, powers: Wallet['powers'] = {}, carried: Wallet['carried'] = [], devices: Wallet['devices'] = {}): Wallet => ({ seeds, powers, carried, devices });
 
 describe('abrir la tienda', () => {
   it('se abre al vencer a Creeper, como el Invernadero', () => {
@@ -152,7 +152,7 @@ describe('lo que se lleva al brote (T-04, O-02)', () => {
 
 describe('lo que se lleva, con los ingenios de Ada (T-081, IG-04)', () => {
   it('se elige entre inventos e ingenios que se tienen, como mucho 2, en el orden del panel', () => {
-    const owned = wallet(0, { grenade: 1 }, [], ['gearWheel', 'caltrops']);
+    const owned = wallet(0, { grenade: 1 }, [], { gearWheel: 1, caltrops: 1 });
     expect(carriable(owned)).toEqual(['grenade', 'gearWheel', 'caltrops']);
     const two = toggleCarried(toggleCarried(owned, 'caltrops'), 'grenade');
     expect(two.carried).toEqual(['grenade', 'caltrops']);
@@ -161,7 +161,7 @@ describe('lo que se lleva, con los ingenios de Ada (T-081, IG-04)', () => {
   });
 
   it('un ingenio no cuenta para el precio del siguiente invento ni se fabrica con semillas', () => {
-    expect(nextPowerPrice(wallet(0, {}, [], ['gearWheel']))).toBe(1000);
-    expect(ownedLevel(wallet(0, {}, [], ['caltrops']), 'caltrops')).toBe(1);
+    expect(nextPowerPrice(wallet(0, {}, [], { gearWheel: 1 }))).toBe(1000);
+    expect(ownedLevel(wallet(0, {}, [], { caltrops: 3 }), 'caltrops')).toBe(3);
   });
 });

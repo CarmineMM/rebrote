@@ -19,7 +19,7 @@ import { isJobs } from './core/refuge';
 import { isBoxerHelp } from './core/boxerHelp';
 import { isRunners } from './core/runners';
 import { boltCapacity } from './core/gadgets';
-import { chargesAt, isDeviceId, isPowerId, isPowerLevel } from './core/powers';
+import { chargesAt, isLevelOf, isPowerId } from './core/powers';
 import { isCaltropsList, isWheelList } from './core/devices';
 import { isFeature } from './core/rounds';
 import { sleepsOnBoard } from './core/sleepers';
@@ -62,8 +62,9 @@ export const SAVE_KEY = 'partida';
  * (T-081), los ingenios de Ada: sus huecos en el panel (`PowerSlot`, siempre en el nivel 1), las ruedas dentadas que ruedan
  * (`MatchState.wheels`) y los abrojos del tablero (`MatchState.caltrops`). La 29 (0.30.1), la ayuda de Boxer contra Brain (`MatchState.boxerHelp`).
  * La 30 (0.30.16), si el brote ya se habia vuelto a ganar (`MatchSeeds.replayed`).
+ * La 31 (0.31.0), los niveles de los ingenios: el de su hueco en el panel y lo que pinchan los abrojos (`Caltrops.dps`).
  */
-export const SAVE_VERSION = 30;
+export const SAVE_VERSION = 31;
 
 export interface SavedGame {
   readonly version: number;
@@ -337,9 +338,7 @@ const isPowers = (value: unknown): boolean =>
     (slot) =>
       isRecord(slot) &&
       isPowerId(slot.id) &&
-      isPowerLevel(slot.level) &&
-      // Un ingenio de Ada (T-081) no tiene niveles: siempre el 1.
-      (!isDeviceId(slot.id) || slot.level === 1) &&
+      isLevelOf(slot.id, slot.level) &&
       isInt(slot.charges, 0, chargesAt(slot.id, slot.level)),
   ) &&
   new Set(value.map((slot: Data) => slot.id)).size === value.length;

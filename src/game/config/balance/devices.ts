@@ -1,7 +1,7 @@
 /**
  * Numeros de los ingenios de Ada (T-081, regla 2): la rueda dentada y los abrojos, especiales de un uso que se fabrican con
- * engranajes en el Taller y se lanzan desde el panel izquierdo, como los inventos de Patty. Sin niveles (IG-08). Todo
- * PROVISIONAL (IG-06 e IG-07): se ajusta con `npm run sim`.
+ * engranajes en el Taller y se lanzan desde el panel izquierdo, como los inventos de Patty. Desde 0.31.0 tienen
+ * niveles (`DEVICES`). Todo PROVISIONAL (IG-06 e IG-07): se ajusta con `npm run sim`.
  */
 
 /**
@@ -12,7 +12,7 @@
 export const GEAR_WHEEL = {
   /** Lo que cuesta fabricarla en el Taller, en engranajes, una vez y para siempre. */
   price: 40,
-  /** Dano a cada enemigo que cruza (0.30.11, decidido por Carmine el 19 dic 2026; antes, 150, IG-06). */
+  /** Dano a cada enemigo que cruza, en el nivel 1 (0.30.11, decidido por Carmine el 19 dic 2026; antes, 150, IG-06). */
   damage: 375,
   /** Velocidad, en casillas por segundo: cruza el jardin de 9 columnas en algo mas de 2 s. */
   speed: 4,
@@ -27,7 +27,7 @@ export const GEAR_WHEEL = {
 /**
  * Los abrojos (T-081, IG-02 e IG-07): estrellas de chapa que se tiran, en el ataque, en tres casillas vacias de una columna,
  * como el muro de hielo. No paran ni frenan: a cada enemigo que camina por encima le quitan `dps` por segundo. Los enemigos
- * no los muerden; mientras estan, en esas casillas no se siembra ni se monta. Una tropa normal se lleva unos 160 al cruzar
+ * no los muerden; mientras estan, en esas casillas no se siembra ni se monta. En el nivel 1, una tropa normal se lleva unos 160 al cruzar
  * una casilla y un Brick, que va despacio, unos 500.
  */
 export const CALTROPS = {
@@ -35,13 +35,23 @@ export const CALTROPS = {
   price: 30,
   /** Casillas que ocupan, en una columna: la elegida y las de arriba y abajo. */
   span: 3,
-  /** Dano por segundo a cada enemigo que camina por encima. */
+  /** Dano por segundo a cada enemigo que camina por encima, en el nivel 1. */
   dps: 40,
   /** Lo que duran (como el muro de hielo). */
   durationMs: 45_000,
 } as const;
 
-/** Los ingenios (T-081): cuantas cargas trae cada uno a una partida (IG-08: sin niveles, 1). */
+/**
+ * Los ingenios (T-081): cuantas cargas trae cada uno a una partida y, desde 0.31.0 (Carmine, 19 dic 2026), sus niveles, los
+ * mismos en los dos. Se fabrican en el 1 y se mejoran con engranajes en el Taller hasta `maxLevel`. Cada nivel suma una parte
+ * del dano de nivel 1 (`damagePerLevel`), como la granada: la rueda, 375, 544, 713, 881 y 1238; los abrojos, 40, 58, 76, 94 y
+ * 132 por segundo. Los precios y lo demas (cargas, alcance y duracion) no cambian con el nivel.
+ */
 export const DEVICES = {
   chargesPerMatch: 1,
+  maxLevel: 5,
+  /** Dano que suma cada nivel, en fraccion del de nivel 1, segun los premios alcanzados: un 45 % hasta el 4 y un 95 % en el 5. */
+  damagePerLevel: [0.45, 0.95],
+  /** Lo que cuesta subir al nivel 2, 3, 4 y 5, en engranajes: lo que los pasos 2 a 5 de la ballesta (280 cada ingenio). PROVISIONAL. */
+  levelPrices: [30, 50, 80, 120],
 } as const;

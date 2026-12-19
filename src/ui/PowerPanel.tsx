@@ -7,7 +7,8 @@
  * Cada boton lleva su dibujo en SVG (`PowerIcon`, T-021).
  */
 import { useId, type PointerEvent as ReactPointerEvent } from 'react';
-import { CALTROPS, GEAR_WHEEL, GRENADE, ICE_WALL } from '../game/config/balance';
+import { CALTROPS, GRENADE, ICE_WALL } from '../game/config/balance';
+import { caltropsDps, wheelDamage } from '../game/core/devices';
 import { iceWallAt, type PowerId } from '../game/core/powers';
 import { EventBus, GameEvents, type PagePoint, type PowerInfo } from '../game/EventBus';
 import { formatSeconds } from '../i18n';
@@ -45,9 +46,9 @@ function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean 
       : id === 'iceWall'
         ? help.iceWall(iceWallAt(level).span, formatSeconds(ICE_WALL.durationMs))
         : id === 'gearWheel'
-          ? help.gearWheel(GEAR_WHEEL.damage)
+          ? help.gearWheel(wheelDamage(level))
           : id === 'caltrops'
-            ? help.caltrops(CALTROPS.dps, formatSeconds(CALTROPS.durationMs))
+            ? help.caltrops(caltropsDps(level), formatSeconds(CALTROPS.durationMs))
             : help.relocate;
   const state = waiting ? t.hud.powers.attackOnly : !usable ? t.hud.powers.noCharges : t.hud.powers.charges(charges);
   // Con nivel (T-022), tambien lo dice la ayuda y una pastilla verde abajo.

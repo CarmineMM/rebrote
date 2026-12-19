@@ -7,10 +7,12 @@ import {
   caltropsAt,
   caltropsBlocker,
   caltropsCells,
+  caltropsDps,
   caltropsWear,
   launchWheel,
   scatterCaltrops,
   wheelBlocker,
+  wheelDamage,
 } from './devices';
 import { cardPlay, createMatch, createPlant, plantAt, type MatchState, type Sown } from './match';
 import { iceWallBlocker, powerBlocker, powerCharges, powersFromParam, relocateBlocker, type CarriedPower } from './powers';
@@ -58,16 +60,16 @@ const byId = (state: MatchState, id: number): Enemy | undefined => state.enemies
 const CROSSING_MS = ((GEAR_WHEEL.endX - GEAR_WHEEL.startX) / GEAR_WHEEL.speed) * 1000 + 200;
 
 describe('en el panel', () => {
-  it('se llevan como los inventos, sin niveles (IG-08), y se piden por la direccion en desarrollo', () => {
+  it('se llevan como los inventos y se piden por la direccion en desarrollo', () => {
     const state = createMatch(0, 0, 'creeper', false, [
-      { id: 'gearWheel', level: 7 },
+      { id: 'gearWheel', level: 1 },
       { id: 'caltrops', level: 1 },
     ]);
     expect(state.powers).toEqual([
       { id: 'gearWheel', level: 1, charges: 1 },
       { id: 'caltrops', level: 1, charges: 1 },
     ]);
-    expect(powersFromParam('rueda:5,abrojos')).toEqual(DEVICES);
+    expect(powersFromParam('rueda,abrojos')).toEqual(DEVICES);
   });
 
   it('solo en el ataque, como la granada y el muro', () => {
@@ -76,6 +78,50 @@ describe('en el panel', () => {
     expect(powerBlocker(prep, 'caltrops')).toBe('attack-only');
     expect(powerBlocker(attacking(prep), 'gearWheel')).toBeNull();
     expect(powerBlocker(attacking(prep), 'caltrops')).toBeNull();
+  });
+});
+
+describe('los niveles de los ingenios (0.31.0, Carmine, 19 dic 2026)', () => {
+  const carrying = (level: number): CarriedPower[] => [
+    { id: 'gearWheel', level },
+    { id: 'caltrops', level },
+  ];
+
+  it('cada nivel suma un 45 % del dano de nivel 1 y el 5, un 95 %, como la granada: igual en los dos', () => {
+    const levels = [1, 2, 3, 4, 5];
+    expect(levels.map(wheelDamage)).toEqual([375, 544, 713, 881, 1238]);
+    expect(levels.map(caltropsDps)).toEqual([40, 58, 76, 94, 132]);
+    // Pasado el maximo no crecen mas.
+    expect(wheelDamage(6)).toBe(wheelDamage(5));
+  });
+
+  it('la partida los trae con su nivel, con una carga; uno que no existe cuenta como el 1', () => {
+    expect(createMatch(undefined, 0, 'melissa', false, carrying(5)).powers).toEqual([
+      { id: 'gearWheel', level: 5, charges: 1 },
+      { id: 'caltrops', level: 5, charges: 1 },
+    ]);
+    expect(createMatch(undefined, 0, 'melissa', false, carrying(6)).powers.map((p) => p.level)).toEqual([1, 1]);
+    expect(powersFromParam('rueda:4,abrojos:9')).toEqual([
+      { id: 'gearWheel', level: 4 },
+      { id: 'caltrops', level: 1 },
+    ]);
+  });
+
+  it('la rueda y los abrojos hacen lo de su nivel', () => {
+    const state = attacking(createMatch(undefined, 0, 'melissa', false, carrying(5)));
+    const hit = run(launchWheel(spawnEnemy(state, 'copycat', 2, 4.5, 2000), 2), CROSSING_MS);
+    expect(ofType(hit.events, 'wheelHit').map((h) => h.damage)).toEqual([1238]);
+    const pricked = spawnEnemy(scatterCaltrops(state, { lane: 2, col: 6 }).state, 'worm', 2, 7.2, 5000);
+    const worm = byId(run(pricked, 12_000).state, pricked.enemies[0].id) as Enemy;
+    expect(5000 - worm.hp).toBeCloseTo(132 / ENEMIES.worm.speed, 0);
+  });
+
+  it('en la partida guardada, ninguno pasa de su maximo', () => {
+    const state = createMatch(undefined, 0, 'melissa', false, carrying(5));
+    expect(isMatchState(state)).toBe(true);
+    expect(isMatchState({ ...state, powers: state.powers.map((p) => ({ ...p, level: 6 })) })).toBe(false);
+    const thrown = scatterCaltrops(attacking(state), { lane: 2, col: 6 }).state;
+    expect(isMatchState({ ...thrown, caltrops: thrown.caltrops.map(({ lane, col, ms }) => ({ lane, col, ms })) })).toBe(false);
   });
 });
 
@@ -195,7 +241,7 @@ describe('los abrojos (IG-07)', () => {
     expect(caltropsBlocker(put(attacking(), { lane: 3, col: 6 }, createPlant()), at)).toBe('occupied');
     expect(caltropsBlocker({ ...attacking(), slag: [{ lane: 1, col: 6 }] }, at)).toBe('molten');
     expect(caltropsBlocker(spawnEnemy(attacking(), 'worm', 2, 6.5), at)).toBeNull();
-    const twice = { ...attacking(), caltrops: [{ lane: 3, col: 6, ms: 1000 }] };
+    const twice = { ...attacking(), caltrops: [{ lane: 3, col: 6, dps: CALTROPS.dps, ms: 1000 }] };
     expect(caltropsBlocker(twice, at)).toBe('occupied');
   });
 

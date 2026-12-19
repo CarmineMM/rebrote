@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { CALTROPS, CROSSBOW, GEAR_WHEEL, WORKSHOP } from '../config/balance';
+import { CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, WORKSHOP } from '../config/balance';
 import { boltDamage, crossbowStats } from './gadgets';
 import {
   buildBlocker,
   buildDevice,
   buyUpgrade,
+  canImproveDevice,
   devicePrice,
+  deviceUpgradeBlocker,
+  nextDeviceLevel,
+  upgradeDevice,
   sanitizeDevices,
   type DeviceWallet,
   hasUpgrades,
@@ -152,7 +156,7 @@ describe('Taller de Ada: lo guardado', () => {
 });
 
 describe('Taller de Ada: los ingenios (T-081)', () => {
-  const devices = (gears: number, owned: DeviceWallet['devices'] = [], carried: DeviceWallet['carried'] = []): DeviceWallet => ({ gears, devices: owned, carried });
+  const devices = (gears: number, owned: DeviceWallet['devices'] = {}, carried: DeviceWallet['carried'] = []): DeviceWallet => ({ gears, devices: owned, carried });
 
   it('cuestan lo suyo en engranajes (IG-06, IG-07)', () => {
     expect(devicePrice('gearWheel')).toBe(GEAR_WHEEL.price);
@@ -162,19 +166,41 @@ describe('Taller de Ada: los ingenios (T-081)', () => {
   it('se fabrican una vez y no se devuelven; sin engranajes, no', () => {
     expect(buildBlocker(devices(CALTROPS.price - 1), 'caltrops')).toBe('gears');
     const built = buildDevice(devices(100), 'caltrops');
-    expect(built).toEqual({ gears: 100 - CALTROPS.price, devices: ['caltrops'], carried: ['caltrops'] });
+    expect(built).toEqual({ gears: 100 - CALTROPS.price, devices: { caltrops: 1 }, carried: ['caltrops'] });
     expect(buildBlocker(built, 'caltrops')).toBe('owned');
     expect(buildDevice(built, 'caltrops')).toBe(built);
   });
 
   it('van a lo que se lleva solo si cabe (POWERS.maxCarried)', () => {
-    const full = devices(100, [], ['grenade', 'iceWall']);
+    const full = devices(100, {}, ['grenade', 'iceWall']);
     expect(buildDevice(full, 'gearWheel').carried).toEqual(['grenade', 'iceWall']);
-    expect(buildDevice(devices(100, [], ['grenade']), 'gearWheel').carried).toEqual(['grenade', 'gearWheel']);
+    expect(buildDevice(devices(100, {}, ['grenade']), 'gearWheel').carried).toEqual(['grenade', 'gearWheel']);
   });
 
-  it('lo guardado: solo los que existen, sin repetir y en su orden', () => {
-    expect(sanitizeDevices(['caltrops', 'nada', 'gearWheel', 'caltrops'])).toEqual(['gearWheel', 'caltrops']);
-    expect(sanitizeDevices('x')).toEqual([]);
+  it('se mejoran hasta el nivel 5: cada nivel cuesta lo que su paso de la ballesta (0.31.0)', () => {
+    expect(DEVICES).toMatchObject({ maxLevel: 5, levelPrices: WORKSHOP.prices.slice(1) });
+    let wallet = devices(300, { caltrops: 1 });
+    expect(nextDeviceLevel(wallet, 'caltrops')).toEqual({ level: 2, cost: 30 });
+    for (let level = 2; level <= 5; level++) wallet = upgradeDevice(wallet, 'caltrops');
+    expect(wallet).toEqual({ gears: 300 - 280, devices: { caltrops: 5 }, carried: [] });
+    expect(deviceUpgradeBlocker(wallet, 'caltrops')).toBe('max-level');
+    expect(upgradeDevice(wallet, 'caltrops')).toBe(wallet);
+  });
+
+  it('sin tenerlo o sin engranajes no se mejora; el rotulo avisa solo de lo que se puede pagar', () => {
+    expect(deviceUpgradeBlocker(devices(99), 'gearWheel')).toBe('not-owned');
+    const poor = devices(29, { gearWheel: 1 });
+    expect(deviceUpgradeBlocker(poor, 'gearWheel')).toBe('gears');
+    expect(upgradeDevice(poor, 'gearWheel')).toBe(poor);
+    expect(canImproveDevice(poor, 'gearWheel')).toBe(false);
+    expect(canImproveDevice(devices(30, { gearWheel: 1 }), 'gearWheel')).toBe(true);
+    expect(canImproveDevice(devices(GEAR_WHEEL.price), 'gearWheel')).toBe(true);
+    expect(canImproveDevice(devices(999, { gearWheel: 5 }), 'gearWheel')).toBe(false);
+  });
+
+  it('lo guardado: solo los que existen, con un nivel que existe', () => {
+    expect(sanitizeDevices({ caltrops: 5, nada: 2, gearWheel: 6 })).toEqual({ caltrops: 5 });
+    expect(sanitizeDevices(['caltrops'])).toEqual({});
+    expect(sanitizeDevices('x')).toEqual({});
   });
 });

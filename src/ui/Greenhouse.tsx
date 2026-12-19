@@ -12,11 +12,11 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNod
 import { POWERS } from '../game/config/balance';
 import { EventBus, GameEvents, type NurseryArt, type RouteArt } from '../game/EventBus';
 import type { OutbreakId } from '../game/core/outbreaks';
-import { DEVICE_IDS, isDeviceId, type PowerId } from '../game/core/powers';
+import { DEVICE_IDS, type PowerId } from '../game/core/powers';
 import { currentOutbreak, routeStops } from '../game/core/route';
 import { carriable, carryBlocker, ownedLevel } from '../game/core/shop';
 import { isWorkshopOpen } from '../game/core/gears';
-import { buildBlocker, upgradeBlocker, upgradesOf } from '../game/core/workshop';
+import { canImproveDevice, upgradeBlocker, upgradesOf } from '../game/core/workshop';
 import type { Progress } from '../game/progress';
 import { summarizeSave, type SavedGame } from '../game/save';
 import { greenhouseSites, type GreenhouseSite } from '../game/view/greenhouseArt';
@@ -141,7 +141,7 @@ export function Greenhouse({
   // en la caja (T-077), alguien que ha llegado de fuera y aun no se ha visto (T-076) o algo que ya se puede investigar (T-083).
   const newcomers = refuge !== null && hasNews(refuge);
   const news: readonly GreenhouseSite[] = [
-    ...(workshop && (upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null) || DEVICE_IDS.some((id) => buildBlocker(progress, id) === null))
+    ...(workshop && (upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null) || DEVICE_IDS.some((id) => canImproveDevice(progress, id)))
       ? (['workshop'] as const)
       : []),
     ...(refuge && (refuge.basket > 0 || refuge.box > 0 || newcomers) ? (['refuge'] as const) : []),
@@ -245,7 +245,7 @@ export function Greenhouse({
     site === 'lab' ? (
       <PattyLab progress={progress} art={nurseryArt} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} />
     ) : site === 'workshop' ? (
-      <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} onBuild={lab.buildDevice} />
+      <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} onBuild={lab.buildDevice} onUpgradeDevice={lab.upgradeDevice} />
     ) : site === 'research' ? (
       <ResearchTable progress={progress} art={nurseryArt} onResearch={lab.doResearch} />
     ) : refuge ? (
@@ -435,7 +435,7 @@ function Loadout({ outbreak, progress, titleId, firstButton, onToggle, onPlay, o
           <span aria-hidden="true">←</span>
         </button>
         <h2 id={titleId} className="pause-title is-small">
-          {progress.devices.length > 0 ? t.loadout.titleWithDevices : t.loadout.title}
+          {Object.keys(progress.devices).length > 0 ? t.loadout.titleWithDevices : t.loadout.title}
         </h2>
       </div>
       <p className="pause-kicker">{outbreakTitle(t, outbreak)}</p>
@@ -457,8 +457,7 @@ function Loadout({ outbreak, progress, titleId, firstButton, onToggle, onPlay, o
               >
                 <PowerIcon power={id} />
                 <span className="loadout-name">{t.hud.powers.names[id]}</span>
-                {/* Un ingenio de Ada (T-081) no tiene nivel: dice de quien es. */}
-                <span className="loadout-level">{isDeviceId(id) ? t.hud.powers.device : t.hud.powers.level(level)}</span>
+                <span className="loadout-level">{t.hud.powers.level(level)}</span>
                 <span className="loadout-check" aria-hidden="true" />
               </button>
             </li>

@@ -1,7 +1,7 @@
 /**
  * Lo que el jugador hace en el Laboratorio de Patty, en el Taller de Ada y en el Refugio (`useLabActions`). Fabricar y
- * mejorar inventos, llevarlos o dejarlos y subir el nivel base (T-022, T-023); mejorar los artilugios (T-073) y fabricar los
- * ingenios (T-081); ampliar el
+ * mejorar inventos, llevarlos o dejarlos y subir el nivel base (T-022, T-023); mejorar los artilugios (T-073) y fabricar y
+ * mejorar los ingenios (T-081); ampliar el
  * sitio, montar puestos, mover a la gente y recoger el cesto (T-075); ver lo nuevo y enviar a alguien a otro refugio
  * (T-076); investigar en la mesa de Patty y Ada (T-083). Cada accion lee y escribe el progreso del jugador en
  * el acto (dos clics seguidos nunca cobran dos veces) y se lo pasa a quien lo ensena.
@@ -26,6 +26,8 @@ export interface LabActions extends RefugeActions {
   readonly buyUpgrade: (id: UpgradeId) => boolean;
   /** Taller de Ada (T-081): fabrica el ingenio `id` con engranajes; true si se pudo. */
   readonly buildDevice: (id: DeviceId) => boolean;
+  /** Taller de Ada (0.31.0): sube un nivel el ingenio `id` con engranajes; true si se pudo. */
+  readonly upgradeDevice: (id: DeviceId) => boolean;
   /** Mesa de investigacion (T-083): investiga `id` con semillas; true si se pudo. */
   readonly doResearch: (id: ResearchId) => boolean;
 }
@@ -44,6 +46,7 @@ export function useLabActions(setProgress: (progress: Progress) => void): LabAct
       toggleCarried: (id) => void apply(playerProgress.toggleCarried(id)),
       buyUpgrade: (id) => apply(playerProgress.buyUpgrade(id)),
       buildDevice: (id) => apply(playerProgress.buildDevice(id)),
+      upgradeDevice: (id) => apply(playerProgress.upgradeDevice(id)),
       doResearch: (id) => apply(playerProgress.doResearch(id)),
       growRoom: () => apply(playerProgress.growRoom()),
       addPost: (id) => apply(playerProgress.addPost(id)),

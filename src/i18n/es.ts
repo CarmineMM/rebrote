@@ -396,8 +396,6 @@ export const es = {
         gearWheel: (damage: number) => `Rueda dentada: Ada la echa a rodar por un carril y quita ${damage} a cada enemigo que cruza`,
         caltrops: (dps: number, time: string) => `Abrojos: tres casillas de pinchos que quitan ${dps} por segundo a quien los pisa durante ${time}`,
       },
-      /** En lugar del nivel, para un ingenio de Ada (T-081): no tiene niveles. */
-      device: 'Ingenio',
       /** El nivel del poder (T-022), en la pastilla de su boton y en su ayuda. */
       level: (level: number) => `Nivel ${level}`,
       charges: (count: number) => (count === 1 ? '1 carga' : `${count} cargas`),
@@ -1148,7 +1146,7 @@ export const es = {
     noGears: 'Te faltan engranajes',
     price: (amount: string, count: number) => (count === 1 ? '1 engranaje' : `${amount} engranajes`),
     upgraded: (step: number) => `¡Paso ${step}!`,
-    /** Los ingenios de Ada (T-081): especiales de un uso, sin niveles, que se llevan al brote como los inventos. */
+    /** Los ingenios de Ada (T-081): especiales de un uso, con niveles (0.31.0), que se llevan al brote como los inventos. */
     devices: {
       title: 'Ingenios',
       hint: (max: number) => `De un uso, como los inventos: antes de cada brote eliges hasta ${max} entre unos y otros.`,
@@ -1161,7 +1159,6 @@ export const es = {
         caltrops: (dps: number, time: string) => `${dps} de daño por segundo · duran ${time}`,
       },
       build: 'Fabricar',
-      owned: { gearWheel: 'Tuya', caltrops: 'Tuyos' },
       built: '¡Listo!',
     },
   },

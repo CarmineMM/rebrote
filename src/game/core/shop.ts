@@ -29,14 +29,17 @@ import {
 } from './powers';
 import { isGreenhouseOpen } from './route';
 
+/** Ingenios fabricados y su nivel, del 1 al `DEVICES.maxLevel` (0.31.0). */
+export type Devices = Readonly<Partial<Record<DeviceId, number>>>;
+
 /** Lo que tiene el jugador para la tienda. Es parte de su progreso permanente (`Progress`, ADR-0014). */
 export interface Wallet {
   /** Semillas: entero, de 0 al maximo (T-020). */
   readonly seeds: number;
   /** Inventos fabricados y su nivel, del 1 al maximo. El que no esta, no se tiene. */
   readonly powers: Readonly<Partial<Record<InventionId, number>>>;
-  /** Ingenios de Ada fabricados en su Taller (T-081), en su orden. No tienen nivel. */
-  readonly devices: readonly DeviceId[];
+  /** Ingenios de Ada fabricados en su Taller (T-081) y su nivel (0.31.0). El que no esta, no se tiene. */
+  readonly devices: Devices;
   /**
    * Los que se llevan al siguiente brote, inventos e ingenios, en el orden del panel: solo los que se tiene y como mucho
    * `POWERS.maxCarried`.
@@ -57,10 +60,9 @@ export function opensShop(outbreak: string, replay: boolean): boolean {
   return !replay && isShopOpen([outbreak]);
 }
 
-/** Nivel del poder `id` del jugador, o null si no lo tiene. Un ingenio que tiene (T-081) va siempre en el 1. */
+/** Nivel del poder `id` del jugador, o null si no lo tiene: un invento o un ingenio (T-081). */
 export function ownedLevel(wallet: Wallet, id: PowerId): number | null {
-  if (isDeviceId(id)) return wallet.devices.includes(id) ? 1 : null;
-  const level = wallet.powers[id];
+  const level = isDeviceId(id) ? wallet.devices[id] : wallet.powers[id];
   return level === undefined ? null : level;
 }
 
@@ -180,8 +182,8 @@ export function sanitizeOwned(value: unknown): Partial<Record<InventionId, numbe
  * Los que se llevan, de lo guardado: solo los que se tienen (inventos de `owned` o ingenios de `devices`, T-081), sin
  * repetir, en el orden del panel y como mucho el maximo.
  */
-export function sanitizeCarried(value: unknown, owned: Partial<Record<InventionId, number>>, devices: readonly DeviceId[] = []): PowerId[] {
+export function sanitizeCarried(value: unknown, owned: Partial<Record<InventionId, number>>, devices: Devices = {}): PowerId[] {
   const listed: unknown[] = Array.isArray(value) ? value : [];
-  const has = (id: PowerId) => (isDeviceId(id) ? devices.includes(id) : owned[id] !== undefined);
+  const has = (id: PowerId) => (isDeviceId(id) ? devices[id] : owned[id]) !== undefined;
   return inPanelOrder(listed.filter((id): id is PowerId => isPowerId(id) && has(id))).slice(0, POWERS.maxCarried);
 }

@@ -225,7 +225,7 @@ Carmine aceptó la rueda dentada el 15 dic 2026 y el 17 dic 2026, con la recomen
 | IG-04 | ¿Cuántos se llevan a un brote? | **Cerrada (17 dic 2026):** a) los 2 de siempre, a elegir entre inventos e ingenios | a) | **Carmine (17 dic 2026)** |
 | IG-05 | ¿A quién no afectan? | **Cerrada (17 dic 2026):** ninguno de los dos toca a lo que va por el aire o bajo tierra; a los ocultos y a los jefes, sí | La propuesta | **Carmine (17 dic 2026)** |
 
-IG-06 a IG-09 (los números de la rueda y los abrojos, sin niveles, y su aspecto: las a), elegidas por Carmine el 17 dic 2026 en `/proposals/artilugios.html`) están en T-081. Simulación en `mecanicas/artilugios.md`.
+Desde 0.31.0 (Carmine, 19 dic 2026) los dos tienen 5 niveles: números en `mecanicas/artilugios.md`. IG-06 a IG-09 (los números de la rueda y los abrojos, sin niveles entonces, y su aspecto: las a), elegidas por Carmine el 17 dic 2026 en `/proposals/artilugios.html`) están en T-081. Simulación en `mecanicas/artilugios.md`.
 
 ## Para más adelante (solo anotado)
 
