@@ -97,9 +97,18 @@ describe('`level10` en la partida', () => {
     );
     expect(index).toBeDefined();
     expect(roundUnlocks('elkCloner', index!)).toContainEqual({ kind: 'levelCap', level: 5 });
-    const match = createMatch(undefined, index!, 'elkCloner', true, undefined, 1, [], undefined, undefined, ['level10']);
+    const match = createMatch(undefined, index!, 'elkCloner', false, undefined, 1, [], undefined, undefined, ['level10']);
     expect(matchUnlocks(match, index!)).toContainEqual({ kind: 'levelCap', level: 10 });
     expect(matchUnlocks(match, index!)).not.toContainEqual({ kind: 'levelCap', level: 5 });
+  });
+
+  it('el aviso de lo nuevo sale hasta vencer el brote; al rejugarlo, en ninguna ronda (0.31.3)', () => {
+    for (const outbreak of ['creeper', 'elkCloner', 'melissa'] as const) {
+      const rounds = Array.from({ length: roundCount(outbreak) }, (_, i) => i);
+      const notices = (replay: boolean) => rounds.flatMap((i) => matchUnlocks(createMatch(undefined, i, outbreak, replay), i));
+      expect(notices(false).length).toBeGreaterThan(0);
+      expect(notices(true)).toEqual([]);
+    }
   });
 
   it('una partida guarda lo investigado al empezar y lo que no existe no se acepta', () => {

@@ -338,8 +338,12 @@ export function roundUnlocks(outbreak: OutbreakId, index: number, floor = 0): Un
   return unlocks;
 }
 
-/** Lo nuevo de la ronda `index` de la partida, con el tope que da lo que trae investigado (`roundUnlocks`, T-083). */
+/**
+ * Lo nuevo de la ronda `index` de la partida, con el tope que da lo que trae investigado (`roundUnlocks`, T-083). Al
+ * rejugar un brote ya vencido no hay nada que avisar: el jugador ya lo conoce (0.31.3).
+ */
 export function matchUnlocks(state: MatchState, index: number): Unlock[] {
+  if (state.seeds.replay) return [];
   return roundUnlocks(state.outbreak, index, researchLevelCap(state.research));
 }
 
