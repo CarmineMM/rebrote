@@ -39,11 +39,13 @@ export const REFUGE = {
   },
   /**
    * El semillero (RF-11): `perRound` semillas por superviviente por cada ronda superada (las que dan semillas: la del jefe
-   * no cuenta, SV-04), que van a un cesto de `basket` como mucho. Lleno, no suma mas.
+   * no cuenta, SV-04), que van a un cesto de `basket` como mucho. Lleno, no suma mas. Desde 0.30.10 (Carmine, 19 dic 2026)
+   * son 200 por superviviente (antes, 3), y en el cesto (antes, de 200) cabe un brote entero con los cinco puestos: 5 x 200 x
+   * las 8 rondas con semillas del brote mas largo.
    */
   seedbed: {
-    perRound: 3,
-    basket: 200,
+    perRound: 200,
+    basket: 8000,
   },
   /**
    * El banco del taller (T-077, RF-11): `perWorker` engranajes por superviviente por cada `everyRounds` rondas superadas,
@@ -91,8 +93,8 @@ export const REFUGE = {
     maxBonus: 25,
   },
   /**
-   * Enviar a alguien a otro refugio (T-076, MR-02): el regalo de despedida que deja, a elegir. 150 semillas son unos 7 brotes
-   * de su trabajo en el semillero.
+   * Enviar a alguien a otro refugio (T-076, MR-02): el regalo de despedida que deja, a elegir. 150 semillas son menos
+   * que una ronda de su trabajo en el semillero desde 0.30.10.
    */
   farewell: {
     seeds: 150,

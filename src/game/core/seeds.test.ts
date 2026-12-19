@@ -464,25 +464,25 @@ describe('semillas: el regalo de consuelo de los demas jefes (T-068)', () => {
 });
 
 describe('semillas: lo que el semillero echa al cesto (T-075, RF-11, SV-04)', () => {
-  it('ganada: 3 por superviviente del semillero por cada ronda superada, sin la del jefe; no va en lo cobrado', () => {
+  it('ganada: 200 por superviviente del semillero por cada ronda superada, sin la del jefe; no va en lo cobrado', () => {
     const rounds = roundCount(FIRST_OUTBREAK) - 1;
     const without = play(HIGH).seeds.payout;
     const payout = play(HIGH, { jobs: { seedbed: 2 } }).seeds.payout;
     expect(payout?.rounds).toBe(rounds);
-    expect(payout?.seedbed).toBe(2 * 3 * rounds);
+    expect(payout?.seedbed).toBe(2 * 200 * rounds);
     expect(payout?.seedbedFull).toBe(false);
     expect(payout?.total).toBe(without?.total);
   });
 
-  it('un brote de 8 rondas ganado con 2 en el semillero da 42; con 3, 63', () => {
+  it('un brote de 8 rondas ganado con 2 en el semillero da 2800; con 3, 4200', () => {
     const eight = OUTBREAKS.find((outbreak) => roundCount(outbreak.id) === 8)?.id;
     expect(eight).toBeDefined();
-    expect(play(HIGH, { outbreak: eight, jobs: { seedbed: 2 } }).seeds.payout?.seedbed).toBe(42);
-    expect(play(HIGH, { outbreak: eight, jobs: { seedbed: 3 } }).seeds.payout?.seedbed).toBe(63);
+    expect(play(HIGH, { outbreak: eight, jobs: { seedbed: 2 } }).seeds.payout?.seedbed).toBe(2800);
+    expect(play(HIGH, { outbreak: eight, jobs: { seedbed: 3 } }).seeds.payout?.seedbed).toBe(4200);
   });
 
   it('perdida tambien produce, por las rondas superadas; perder en la ronda 1 no', () => {
-    expect(play(HIGH, { loseAt: 4, jobs: { seedbed: 2 } }).seeds.payout?.seedbed).toBe(24);
+    expect(play(HIGH, { loseAt: 4, jobs: { seedbed: 2 } }).seeds.payout?.seedbed).toBe(1600);
     expect(play(HIGH, { loseAt: 0, jobs: { seedbed: 2 } }).seeds.payout).toMatchObject({ seedbed: 0, seedbedFull: false });
   });
 

@@ -552,16 +552,16 @@ describe('progreso permanente: el Refugio (T-075)', () => {
     const store = storeWith({ defeated: ['melissa'], refuge: openRefuge() });
     const keeper = keeperOn(store);
     const first = keeper.settleMatch(wonWith(2));
-    expect(first.match.seeds.payout?.seedbed).toBe(42);
-    expect(first.progress.refuge?.basket).toBe(42);
+    expect(first.match.seeds.payout?.seedbed).toBe(2800);
+    expect(first.progress.refuge?.basket).toBe(2800);
     expect(first.progress.seeds).toBe(first.match.seeds.payout?.total);
     const again = keeper.settleMatch(first.match);
-    expect(again.progress.refuge?.basket).toBe(42);
-    expect(keeper.read().refuge?.basket).toBe(42);
+    expect(again.progress.refuge?.basket).toBe(2800);
+    expect(keeper.read().refuge?.basket).toBe(2800);
   });
 
-  it('con el cesto en 190, una partida que daria 42 lo deja en 200', () => {
-    const store = storeWith({ defeated: ['melissa'], refuge: { ...openRefuge(), basket: 190 } });
+  it('con el cesto en 7990, una partida que daria 2800 lo deja en 8000', () => {
+    const store = storeWith({ defeated: ['melissa'], refuge: { ...openRefuge(), basket: 7990 } });
     const { match, progress } = keeperOn(store).settleMatch(wonWith(2));
     expect(match.seeds.payout).toMatchObject({ seedbed: 10, seedbedFull: true });
     expect(progress.refuge?.basket).toBe(REFUGE.seedbed.basket);
@@ -569,7 +569,7 @@ describe('progreso permanente: el Refugio (T-075)', () => {
 
   it('la partida produce con su reparto, no con el de ahora', () => {
     const store = storeWith({ defeated: ['melissa'], refuge: { ...openRefuge(), jobs: {} } });
-    expect(keeperOn(store).settleMatch(wonWith(2)).progress.refuge?.basket).toBe(42);
+    expect(keeperOn(store).settleMatch(wonWith(2)).progress.refuge?.basket).toBe(2800);
   });
 
   it('ampliar, montar, mover y recoger leen lo guardado justo antes: dos clics no cobran dos veces', () => {

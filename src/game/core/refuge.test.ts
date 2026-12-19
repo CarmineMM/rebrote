@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GEARS, REFUGE, SEEDS } from '../config/balance';
+import { GEARS, OUTBREAKS, REFUGE, SEEDS } from '../config/balance';
 import {
   addPost,
   arrive,
@@ -47,6 +47,7 @@ import {
   type Refuge,
   type RefugeWallet,
 } from './refuge';
+import { roundCount } from './outbreaks';
 
 /**
  * El Refugio (T-075, spec 10, parte 3): los supervivientes de Ada, el sitio, los oficios con sus puestos y el semillero
@@ -219,10 +220,10 @@ describe('Refugio: montar puestos con engranajes (RF-08)', () => {
 });
 
 describe('Refugio: el semillero y su cesto (RF-11, SV-04)', () => {
-  it('3 semillas por superviviente por ronda superada: 2 en el semillero y 7 rondas dan 42; 3, 63', () => {
-    expect(REFUGE.seedbed.perRound).toBe(3);
-    expect(seedbedYield({ seedbed: 2 }, 7)).toBe(42);
-    expect(seedbedYield({ seedbed: 3 }, 7)).toBe(63);
+  it('200 semillas por superviviente por ronda superada (0.30.10): 2 en el semillero y 7 rondas dan 2800; 3, 4200', () => {
+    expect(REFUGE.seedbed.perRound).toBe(200);
+    expect(seedbedYield({ seedbed: 2 }, 7)).toBe(2800);
+    expect(seedbedYield({ seedbed: 3 }, 7)).toBe(4200);
   });
 
   it('sin rondas superadas o sin nadie en el semillero no produce', () => {
@@ -231,19 +232,24 @@ describe('Refugio: el semillero y su cesto (RF-11, SV-04)', () => {
     expect(seedbedYield({ scouts: 2 }, 7)).toBe(0);
   });
 
-  it('el cesto guarda 200: con 190 y una partida que daria 42, se queda en 200 y avisa de que se lleno', () => {
-    expect(REFUGE.seedbed.basket).toBe(200);
-    const refuge = { ...openRefuge(), basket: 190 };
+  it('el cesto guarda 8000: con 7990 y una partida que daria 2800, se queda en 8000 y avisa de que se lleno', () => {
+    expect(REFUGE.seedbed.basket).toBe(8000);
+    const refuge = { ...openRefuge(), basket: 7990 };
     expect(basketRoom(refuge)).toBe(10);
     expect(seedbedHarvest({ seedbed: 2 }, 7, basketRoom(refuge))).toEqual({ stored: 10, full: true });
     const filled = fillBasket(refuge, 10);
-    expect(filled.basket).toBe(200);
+    expect(filled.basket).toBe(8000);
     expect(isBasketFull(filled)).toBe(true);
     expect(fillBasket(filled, 42)).toBe(filled);
   });
 
+  it('en el cesto vacio cabe el brote mas largo con los cinco puestos ocupados', () => {
+    const longest = Math.max(...OUTBREAKS.map((outbreak) => roundCount(outbreak.id))) - 1;
+    expect(seedbedYield({ seedbed: REFUGE.posts.start + REFUGE.posts.prices.length }, longest)).toBeLessThanOrEqual(REFUGE.seedbed.basket);
+  });
+
   it('lo que cabe entero no llena el cesto', () => {
-    expect(seedbedHarvest({ seedbed: 2 }, 7, 200)).toEqual({ stored: 42, full: false });
+    expect(seedbedHarvest({ seedbed: 2 }, 7, REFUGE.seedbed.basket)).toEqual({ stored: 2800, full: false });
     expect(seedbedHarvest({ seedbed: 2 }, 0, 0)).toEqual({ stored: 0, full: false });
   });
 
@@ -288,9 +294,9 @@ describe('Refugio: lo guardado', () => {
   });
 
   it('de uno roto se queda con lo que cuadra', () => {
-    const refuge = sanitizeRefuge({ survivors: 3, room: 4, waiting: -1, posts: { seedbed: 9, scouts: 3 }, jobs: { seedbed: 5, bench: 1 }, opened: ['farm'], basket: 999, box: 999 });
+    const refuge = sanitizeRefuge({ survivors: 3, room: 4, waiting: -1, posts: { seedbed: 9, scouts: 3 }, jobs: { seedbed: 5, bench: 1 }, opened: ['farm'], basket: 99_999, box: 999 });
     // Un sitio que no existe vuelve al de salida; los puestos que no caben, a los de salida.
-    expect(refuge).toEqual({ survivors: 3, waiting: 0, room: 3, posts: { scouts: 3 }, jobs: { seedbed: 2 }, opened: ['seedbed'], basket: 200, box: REFUGE.bench.box, found: {}, fresh: {}, unseen: [] });
+    expect(refuge).toEqual({ survivors: 3, waiting: 0, room: 3, posts: { scouts: 3 }, jobs: { seedbed: 2 }, opened: ['seedbed'], basket: REFUGE.seedbed.basket, box: REFUGE.bench.box, found: {}, fresh: {}, unseen: [] });
   });
 
   it('nunca mas gente trabajando que supervivientes', () => {
