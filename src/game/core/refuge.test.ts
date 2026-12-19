@@ -220,10 +220,10 @@ describe('Refugio: montar puestos con engranajes (RF-08)', () => {
 });
 
 describe('Refugio: el semillero y su cesto (RF-11, SV-04)', () => {
-  it('200 semillas por superviviente por ronda superada (0.30.18): 2 en el semillero y 7 rondas dan 2800; 3, 4200', () => {
-    expect(REFUGE.seedbed.perRound).toBe(200);
-    expect(seedbedYield({ seedbed: 2 }, 7)).toBe(2800);
-    expect(seedbedYield({ seedbed: 3 }, 7)).toBe(4200);
+  it('115 semillas por superviviente por ronda superada (0.31.2): 2 en el semillero y 7 rondas dan 1610; 3, 2415', () => {
+    expect(REFUGE.seedbed.perRound).toBe(115);
+    expect(seedbedYield({ seedbed: 2 }, 7)).toBe(1610);
+    expect(seedbedYield({ seedbed: 3 }, 7)).toBe(2415);
   });
 
   it('sin rondas superadas o sin nadie en el semillero no produce', () => {
@@ -232,7 +232,7 @@ describe('Refugio: el semillero y su cesto (RF-11, SV-04)', () => {
     expect(seedbedYield({ scouts: 2 }, 7)).toBe(0);
   });
 
-  it('el cesto guarda 8000: con 7990 y una partida que daria 2800, se queda en 8000 y avisa de que se lleno', () => {
+  it('el cesto guarda 8000: con 7990 y una partida que daria 1610, se queda en 8000 y avisa de que se lleno', () => {
     expect(REFUGE.seedbed.basket).toBe(8000);
     const refuge = { ...openRefuge(), basket: 7990 };
     expect(basketRoom(refuge)).toBe(10);
@@ -249,7 +249,7 @@ describe('Refugio: el semillero y su cesto (RF-11, SV-04)', () => {
   });
 
   it('lo que cabe entero no llena el cesto', () => {
-    expect(seedbedHarvest({ seedbed: 2 }, 7, REFUGE.seedbed.basket)).toEqual({ stored: 2800, full: false });
+    expect(seedbedHarvest({ seedbed: 2 }, 7, REFUGE.seedbed.basket)).toEqual({ stored: 1610, full: false });
     expect(seedbedHarvest({ seedbed: 2 }, 0, 0)).toEqual({ stored: 0, full: false });
   });
 

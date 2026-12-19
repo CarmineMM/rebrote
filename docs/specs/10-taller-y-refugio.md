@@ -114,7 +114,7 @@ Decidido por Carmine:
 
 | Oficio | Qué da | Con n supervivientes | Tope |
 |---|---|---|---|
-| Semillero | Semillas, que se guardan en un cesto y hay que ir a recogerlas | 200 semillas por superviviente por cada ronda superada (0.30.18; antes, 3) | Cesto de 8000 (antes, 200); lleno, no produce más |
+| Semillero | Semillas, que se guardan en un cesto y hay que ir a recogerlas | 115 semillas por superviviente por cada ronda superada (0.31.2; 200 desde 0.30.18 y, al principio, 3) | Cesto de 8000 (antes, 200); lleno, no produce más |
 | Exploradores | Al ganar un brote, quizá encuentran algo: más semillas | 15 % de posibilidades por superviviente; si sale, un 5 % más por superviviente | 60 % de posibilidades y un 25 % más |
 | Banco del taller | Engranajes, que se guardan en una caja y hay que ir a recogerlos | 1 engranaje por superviviente por cada 3 rondas superadas | Caja de 20 |
 | Recaderos | Durante un brote, Patty o Ada asoman a la izquierda con un "¡Hemos conseguido esto!" y monedas | 10 % de posibilidades por superviviente en cada preparación; 25 monedas por superviviente | 40 %, 100 monedas y 2 veces por brote |
@@ -165,7 +165,7 @@ Los oficios se abren según cuántos supervivientes hay:
 | Sitio: de 3 a 5, a 8, a 11 y a 15 | Semillas | 800, 1600, 3000 y 5000 |
 | Un puesto más en un oficio (del 3.º al 5.º) | Engranajes | 10, 20 y 40 |
 
-Al diseñarlo, el semillero con 4 supervivientes daba unas 84 semillas por brote de 8 rondas, un tercio de lo que da repetir el brote 6. Desde 0.30.18 (Carmine, 19 dic 2026) da 5600: es la mayor fuente de semillas del juego.
+Al diseñarlo, el semillero con 4 supervivientes daba unas 84 semillas por brote de 8 rondas, un tercio de lo que da repetir el brote 6. Desde 0.31.2 (Carmine, 19 dic 2026) da 3220 (5600 desde 0.30.18).
 
 ### La dificultad no cuenta con el Refugio (RF-09)
 

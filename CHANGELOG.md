@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.31.2 | 19 dic 2026 | — | El semillero da 115 semillas por superviviente y ronda superada (antes, 200). El cesto sigue en 8000. |
 | 0.31.1 | 19 dic 2026 | — | Al perder, como al ganar, el botón dice "Volver al Invernadero" y lleva a él (antes de vencer a Creeper, que aún no está abierto, sigue "Menú principal"). La ballesta ya no dice "Sin nivel (de momento)". |
 | 0.31.0 | 19 dic 2026 | — | La rueda dentada y los abrojos tienen 5 niveles, que se mejoran con engranajes en el Taller de Ada: un 45 % más de daño por nivel y un 95 % en el 5 (la rueda, de 375 a 1238; los abrojos, de 40 a 132 por segundo). El progreso guardado de antes se descarta (`PROGRESS_VERSION` 15). |
 | 0.30.24 | 19 dic 2026 | — | Desde el brote 5, repetirlo da un 75 % de las semillas y los engranajes de la primera vez y, cuando ya se ha vuelto a ganar, un 45 % (antes, en torno al 20 %). Los supervivientes se encuentran igual. El progreso guardado de antes se descarta (`PROGRESS_VERSION` 14). |
