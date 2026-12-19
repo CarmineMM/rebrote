@@ -12,7 +12,7 @@ import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from '
 import { seedDamage, takeCover } from './cover';
 import { rollWheels, wearCaltrops } from './devices';
 import { meltIce } from './powers';
-import { hasOverload, type OutbreakId } from './outbreaks';
+import { hasOverload, outbreakScript, type OutbreakId } from './outbreaks';
 import { stepFlight } from './melissaFight';
 import { awakeStatue, isAsleep, isFlying, sleepsOnBoard, SLEEPERS, type SleeperKind, type Statue } from './sleepers';
 import { cutRound, emptyStatue } from './statueTopple';
@@ -433,11 +433,11 @@ export function isHidden(enemy: Pick<Enemy, 'revealMs'>): boolean {
 }
 
 /**
- * Copia que deja un copion al caer (T-025, F-01): de su tipo, nivel y paso, en su sitio, con la vida llena de una copia.
- * No hereda la quemadura ni el frio: es otra. Si la tiene, hereda su variante de color (T-041).
+ * Copia que deja un copion al caer (T-025, F-01), sin quemadura ni frio. Nivel: de `levels` (`copyLevels`) o el de quien la deja.
  */
-function cloneOf(parent: Enemy, id: number): Enemy {
-  return newEnemy(id, parent.kind, parent.lane, parent.x, enemyMaxHp(parent.kind, parent.level, true), parent.haste, parent.level, parent.variant, true);
+function cloneOf(parent: Enemy, id: number, levels: Readonly<Record<number, number>> | undefined, random: () => number): Enemy {
+  const level = levels ? rollEnemyLevel(levels, random) : parent.level;
+  return newEnemy(id, parent.kind, parent.lane, parent.x, enemyMaxHp(parent.kind, level, true), parent.haste, level, parent.variant, true);
 }
 
 /**
@@ -950,7 +950,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   // Los copiones caidos dejan su copia donde estaban (T-025, F-01).
   if (!bossDown && !toppled) {
     for (const parent of fallen) {
-      const clone = cloneOf(parent, nextId++);
+      const clone = cloneOf(parent, nextId++, outbreakScript(state.outbreak).rounds[state.round.index]?.copyLevels, random);
       alive.push(clone);
       events.push({ type: 'cloned', parentId: parent.id, clone });
     }

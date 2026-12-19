@@ -15,7 +15,12 @@ Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el comba
 ### Tropas del brote 2 (T-025)
 Decisiones F-01 a F-06 cerradas el 22 nov 2026 con la recomendación. Los valores están como PROVISIONAL en `ENEMIES`, `CLONE` y `VERSE` de `balance.ts`.
 - **Copycat (F-01):** el brote 2 tiene su tropa normal, la que dispara y la acorazada: el Copycat, el Copycat escupidor y el Copycat acorazado. Hacen lo mismo y con los mismos números que su pareja del brote 1, pero se ven distintos (aguamarina, o amarillo el escupidor, con un disquete a la espalda; el acorazado, con casco y placas de disquete) y **al caer dejan una copia**, como Elk Cloner se copiaba a cada disquete.
-  - **La copia** sale donde cayó el Copycat, de su mismo tipo, nivel y paso, y ataca igual (muerde o escupe). Es más pequeña (62 %): su hocico va más atrás, así que le dan un poco más tarde, y muerde desde más cerca, con la boca donde la pondría su tipo. Tiene el 30 % de la vida y el 50 % del daño de su tipo y nivel, da 5 monedas y no deja otra copia. No hereda la quemadura ni el frío. Si se cuela, resta una vida como cualquier otro.
+  - **La copia** sale donde cayó el Copycat, de su mismo tipo y paso, y ataca igual (muerde o escupe). Es más pequeña (62 %): su hocico va más atrás, así que le dan un poco más tarde, y muerde desde más cerca, con la boca donde la pondría su tipo. Tiene el 30 % de la vida y el 50 % del daño de su tipo y nivel, da 5 monedas y no deja otra copia. No hereda la quemadura ni el frío. Si se cuela, resta una vida como cualquier otro.
+  - **Su nivel:** el del Copycat que la deja, salvo en las rondas 1 a 6 del brote 2 (Carmine, 18 dic 2026), que lo sacan al azar de su propia tabla (`copyLevels`, `ENEMY_LEVELS.copyTables`), sin mirar el de su Copycat: puede salir con más nivel que él. En la ronda 7 y en los demás brotes se hereda.
+    - Ronda 1: del 1 al 2 (57 y 43 %).
+    - Rondas 2 y 3: del 1 al 5 (10, 17, 24, 29 y 20 %).
+    - Ronda 4: del 3 al 6 (12, 20, 29 y 39 %).
+    - Rondas 5 y 6: del 4 al 8 (12, 18, 25, 25 y 20 %).
   - Una explosión de mina que tumba a varios Copycat solo deja dos copias, las de los primeros que alcanza.
   - Si cae el jefe, caen todos y no sale ninguna copia.
 - **Minstrel (F-02 a F-06):** la tropa nueva. Se para a 3,5 casillas de lo primero sembrado que tiene delante en su carril (nunca antes de pisar el césped, así que las disparadoras de su carril siempre le pueden dar) y recita.

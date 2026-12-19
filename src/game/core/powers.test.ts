@@ -24,6 +24,7 @@ import {
   powerLevel,
   powerMilestones,
   powersFromParam,
+  hasPowerBonus,
   relocateAt,
   relocateBlocker,
   relocatePlant,
@@ -75,7 +76,7 @@ describe('cargas y panel', () => {
     ];
     expect(createMatch(0, 0, 'creeper', false, loadout).powers).toEqual([
       { id: 'grenade', level: 1, charges: 1 },
-      { id: 'iceWall', level: 4, charges: 1 },
+      { id: 'iceWall', level: 4, charges: 2 },
     ]);
     expect(createMatch(0, 0, 'creeper', false, ALL).powers).toEqual(INVENTION_IDS.map((id) => ({ id, level: 1, charges: 1 })));
     // Un nivel que no existe cuenta como el 1.
@@ -135,13 +136,13 @@ describe('recolocar (O-03)', () => {
   const from = { lane: 1, col: 2 };
   const to = { lane: 3, col: 6 };
 
-  it('lleva la disparadora tal como estaba a la casilla vacia y gasta una carga', () => {
+  it('lleva la disparadora a la casilla vacia, con la vida llena y lo demas como estaba, y gasta una carga', () => {
     const shooter = { ...createShooter(), cannons: 2 as const, element: 'fire' as const, level: 4 };
     const plant = { ...createPlant(shooter), hp: 123, reloadMs: 456 };
     const state = put(createMatch(0, 4, 'creeper', false, ALL), from, plant);
     const moved = relocatePlant(state, from, to);
     expect(sownAt(moved, from)).toBeNull();
-    expect(plantAt(moved, to)).toEqual(plant);
+    expect(plantAt(moved, to)).toEqual({ ...plant, hp: plantMaxHp(shooter) });
     expect(powerCharges(moved, 'relocate')).toBe(0);
     // Las demas cargas no cambian.
     expect(powerCharges(moved, 'grenade')).toBe(1);
@@ -179,7 +180,7 @@ describe('recolocar (O-03)', () => {
     state = stepCombat(state, 1000).state;
     expect(lastEnemy(state).attackMs).toBeNull();
     expect(lastEnemy(state).x).toBeLessThan(x);
-    expect(plantAt(state, to)?.hp).toBe(SHOOTER.hp - ENEMIES.worm.biteDamage * 1.1);
+    expect(plantAt(state, to)?.hp).toBe(SHOOTER.hp);
   });
 });
 
@@ -188,7 +189,7 @@ describe('granada (O-04)', () => {
   const center = cell.col + 0.5;
 
   it('alcanza mas que la mina y hace el triple de su dano de fuego (0.30.19)', () => {
-    expect(GRENADE.blastRadius).toBeGreaterThan(MINE.blastRadius);
+    expect(grenadeAt(1).radius).toBeGreaterThan(MINE.blastRadius);
     expect(GRENADE.damage).toBe(600);
     expect(GRENADE.damage).toBe(FIRE.blastDamage * 3);
     expect(GRENADE.fuseMs).toBe(2000);
@@ -283,12 +284,11 @@ describe('muro de hielo (O-05, O-09 a O-11)', () => {
     expect(iceWallCells({ lane: 2, col: 9 })).toEqual([]);
   });
 
-  it('pone tres bloques con 400 de vida en el nivel 1 y gasta una carga (O-10, 0.30.6)', () => {
+  it('pone tres bloques con 700 de vida en el nivel 1 y gasta una carga (O-10, 0.30.11)', () => {
     const { state, cells } = placeIceWall(attacking(), cell);
     expect(cells).toHaveLength(3);
-    expect(ICE_WALL.hp).toBe(400);
-    expect(ICE_WALL.durationMs).toBe(45_000);
-    for (const c of cells) expect(iceAt(state, c)).toEqual({ kind: 'ice', hp: ICE_WALL.hp, maxHp: ICE_WALL.hp, ms: ICE_WALL.durationMs });
+    expect(ICE_WALL.hp).toBe(700);
+    for (const c of cells) expect(iceAt(state, c)).toEqual({ kind: 'ice', hp: ICE_WALL.hp, maxHp: ICE_WALL.hp, ms: iceWallAt(1).durationMs });
     expect(powerCharges(state, 'iceWall')).toBe(0);
     expect(sownMaxHp(createIceBlock())).toBe(ICE_WALL.hp);
   });
@@ -303,9 +303,9 @@ describe('muro de hielo (O-05, O-09 a O-11)', () => {
     expect(powerCharges(state, 'iceWall')).toBe(1);
   });
 
-  it('se derrite a los 10 s y deja las casillas libres', () => {
+  it('se derrite a los 45 s y deja las casillas libres', () => {
     const { state } = placeIceWall(attacking(), cell);
-    const almost = stepCombat(state, ICE_WALL.durationMs - 50);
+    const almost = stepCombat(state, 45_000 - 50);
     expect(ofType(almost.events, 'iceMelted')).toHaveLength(0);
     const melted = stepCombat(almost.state, 50);
     expect(ofType(melted.events, 'iceMelted').map((e) => e.cell)).toEqual(iceWallCells(cell));
@@ -315,7 +315,7 @@ describe('muro de hielo (O-05, O-09 a O-11)', () => {
   it('bloquea el paso: el gusano se para a morderlo y lo rompe', () => {
     let { state } = placeIceWall(attacking(), cell);
     state = spawnEnemy(state, 'worm', cell.lane, cell.col + 0.5 + ENEMIES.worm.reach + 0.05);
-    const bites = stepCombat(state, 8000);
+    const bites = stepCombat(state, 16_000);
     expect(ofType(bites.events, 'bite').length).toBeGreaterThan(0);
     expect(ofType(bites.events, 'plantDestroyed').map((e) => e.cell)).toEqual([cell]);
     // Los otros dos siguen ahi.
@@ -413,8 +413,8 @@ describe('partida guardada', () => {
     state = stepCombat(state, 500).state;
     const loaded = decodeSave(encodeSave(state, null, 1));
     expect(loaded?.match).toEqual(state);
-    // Recolocar de nivel 10 trae tres cargas: le quedan dos.
-    expect(loaded?.match.powers.map((slot) => slot.charges)).toEqual([2, 0, 0]);
+    // Recolocar de nivel 10 trae diez cargas: le quedan nueve.
+    expect(loaded?.match.powers.map((slot) => slot.charges)).toEqual([9, 3, 3]);
     expect(loaded?.match.grenades[0]).toMatchObject(grenadeAt(10));
     expect(iceAt(loaded!.match, { lane: 2, col: 3 })?.maxHp).toBe(iceWallAt(10).hp);
   });
@@ -423,9 +423,11 @@ describe('partida guardada', () => {
     const state = attacking();
     const save = (powers: unknown) => JSON.stringify({ version: SAVE_VERSION, savedAt: 1, match: { ...state, powers }, pendingUnlock: null });
     expect(decodeSave(save([{ id: 'grenade', level: 1, charges: 1 }]))).not.toBeNull();
-    expect(decodeSave(save([{ id: 'relocate', level: 5, charges: 2 }]))).not.toBeNull();
-    expect(decodeSave(save([{ id: 'relocate', level: 4, charges: 2 }]))).toBeNull();
-    expect(decodeSave(save([{ id: 'grenade', level: 10, charges: 2 }]))).toBeNull();
+    expect(decodeSave(save([{ id: 'relocate', level: 5, charges: 5 }]))).not.toBeNull();
+    expect(decodeSave(save([{ id: 'relocate', level: 4, charges: 5 }]))).toBeNull();
+    expect(decodeSave(save([{ id: 'grenade', level: 10, charges: 4 }]))).not.toBeNull();
+    expect(decodeSave(save([{ id: 'grenade', level: 10, charges: 5 }]))).toBeNull();
+    expect(decodeSave(save([{ id: 'iceWall', level: 2, charges: 2 }]))).toBeNull();
     expect(decodeSave(save([{ id: 'grenade', level: 11, charges: 1 }]))).toBeNull();
     expect(decodeSave(save([{ id: 'grenade', charges: 1 }]))).toBeNull();
     expect(decodeSave(save([{ id: 'meteor', level: 1, charges: 1 }]))).toBeNull();
@@ -439,35 +441,44 @@ describe('niveles de los poderes (T-022, T-01)', () => {
   });
 
   it('la granada: +35 % de dano por nivel hasta el 4, +75 % del 5 al 9 y +180 % en el 10; mas alcance en el 5 y el 10', () => {
-    expect(grenadeAt(1)).toEqual({ damage: 600, radius: GRENADE.blastRadius });
+    expect(grenadeAt(1)).toEqual({ damage: 600, radius: 1.9 });
     expect(grenadeAt(2).damage).toBe(810);
-    expect(grenadeAt(4).damage).toBe(1230);
-    expect(grenadeAt(5)).toEqual({ damage: 1680, radius: 2.1 });
-    expect(grenadeAt(9)).toEqual({ damage: 3480, radius: 2.1 });
-    expect(grenadeAt(10)).toEqual({ damage: 4560, radius: 2.4 });
+    expect(grenadeAt(4)).toEqual({ damage: 1230, radius: 1.9 });
+    expect(grenadeAt(5)).toEqual({ damage: 1680, radius: 2.5 });
+    expect(grenadeAt(9)).toEqual({ damage: 3480, radius: 2.5 });
+    expect(grenadeAt(10)).toEqual({ damage: 4560, radius: 3 });
   });
 
-  it('el muro de hielo: +45 % de vida por nivel hasta el 4, +50 % del 5 al 9 y +60 % en el 10; 4 casillas desde el 5 y 5 en el 10', () => {
-    expect(iceWallAt(1)).toEqual({ hp: 400, span: 3 });
-    expect(iceWallAt(2).hp).toBe(580);
-    expect(iceWallAt(4)).toEqual({ hp: 940, span: 3 });
-    expect(iceWallAt(5)).toEqual({ hp: 1140, span: 4 });
-    expect(iceWallAt(9)).toEqual({ hp: 1940, span: 4 });
-    expect(iceWallAt(10)).toEqual({ hp: 2180, span: BOARD.lanes });
+  it('el muro de hielo: +45 % de vida por nivel hasta el 4, +50 % del 5 al 9 y +60 % en el 10; 4 casillas y 60 s desde el 5, 5 casillas y 120 s en el 10', () => {
+    expect(iceWallAt(1)).toEqual({ hp: 700, span: 3, durationMs: 45_000 });
+    expect(iceWallAt(2).hp).toBe(1015);
+    expect(iceWallAt(4)).toEqual({ hp: 1645, span: 3, durationMs: 45_000 });
+    expect(iceWallAt(5)).toEqual({ hp: 1995, span: 4, durationMs: 60_000 });
+    expect(iceWallAt(9)).toEqual({ hp: 3395, span: 4, durationMs: 60_000 });
+    expect(iceWallAt(10)).toEqual({ hp: 3815, span: BOARD.lanes, durationMs: 120_000 });
     expect(ICE_WALL_MAX_SPAN).toBe(BOARD.lanes);
   });
 
-  it('recolocar: cura un 5 % por nivel y trae una carga mas en el 5 y otra en el 10', () => {
-    expect(relocateAt(1)).toEqual({ charges: 1, heal: 0 });
-    expect(relocateAt(4).charges).toBe(1);
-    expect(relocateAt(5).charges).toBe(2);
-    expect(relocateAt(5).heal).toBeCloseTo(0.2);
-    expect(relocateAt(10).charges).toBe(3);
-    expect(relocateAt(10).heal).toBeCloseTo(0.45);
-    // La granada y el muro siempre traen una.
-    expect(chargesAt('grenade', 10)).toBe(1);
-    expect(chargesAt('iceWall', 10)).toBe(1);
-    expect(createMatch(0, 0, 'creeper', false, [{ id: 'relocate', level: 5 }]).powers).toEqual([{ id: 'relocate', level: 5, charges: 2 }]);
+  it('la granada y el muro traen una carga mas cada 3 niveles, tambien en los que vengan (0.30.12)', () => {
+    for (const id of ['grenade', 'iceWall'] as const) {
+      expect([1, 2, 3, 5, 6, 8, 9, 10, 12, 15].map((level) => chargesAt(id, level))).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 6]);
+    }
+  });
+
+  it('con dos cargas se ponen dos muros seguidos en la misma ronda, no uno encima del otro', () => {
+    const state: MatchState = { ...attacking(), powers: loadoutSlots([{ id: 'iceWall', level: 3 }]) };
+    const first = placeIceWall(state, { lane: 2, col: 5 }).state;
+    expect(iceWallBlocker(first, { lane: 2, col: 5 })).toBe('occupied');
+    const second = placeIceWall(first, { lane: 2, col: 6 }).state;
+    expect(iceWallBlocker(second, { lane: 2, col: 7 })).toBe('no-charges');
+  });
+
+  it('recolocar: una carga por nivel, del 1 al 10, y siempre cura del todo (0.30.15)', () => {
+    for (let level = 1; level <= POWER_LEVELS.max; level++) expect(relocateAt(level)).toEqual({ charges: level, heal: 1 });
+    // Sin nada especial en el 5 y el 10 (0.30.16); la granada y el muro, si.
+    expect([5, 10].map((level) => hasPowerBonus('relocate', level))).toEqual([false, false]);
+    for (const id of ['grenade', 'iceWall'] as const) expect([4, 5, 9, 10].map((level) => hasPowerBonus(id, level))).toEqual([false, true, false, true]);
+    expect(createMatch(0, 0, 'creeper', false, [{ id: 'relocate', level: 5 }]).powers).toEqual([{ id: 'relocate', level: 5, charges: 5 }]);
   });
 
   it('la granada de nivel 10 dana mas y alcanza dos carriles mas alla', () => {
@@ -488,7 +499,7 @@ describe('niveles de los poderes (T-022, T-01)', () => {
     expect(iceWallCellsIn(five, { lane: 4, col: 4 }).map((c) => c.lane)).toEqual([1, 2, 3, 4]);
     const placed = placeIceWall(five, { lane: 3, col: 4 });
     expect(placed.cells).toHaveLength(4);
-    for (const c of placed.cells) expect(iceAt(placed.state, c)).toMatchObject({ hp: 1140, maxHp: 1140 });
+    for (const c of placed.cells) expect(iceAt(placed.state, c)).toMatchObject({ hp: 1995, maxHp: 1995 });
     // Algo sembrado en la cuarta casilla lo impide, aunque con nivel 1 cabria.
     expect(iceWallBlocker(put(five, { lane: 1, col: 4 }, createPlant()), { lane: 3, col: 4 })).toBe('occupied');
     expect(iceWallBlocker(put(attacking(), { lane: 1, col: 4 }, createPlant()), { lane: 3, col: 4 })).toBeNull();
@@ -496,17 +507,17 @@ describe('niveles de los poderes (T-022, T-01)', () => {
     expect(placeIceWall(ten, { lane: 0, col: 2 }).cells.map((c) => c.lane)).toEqual([0, 1, 2, 3, 4]);
   });
 
-  it('recolocar con nivel cura la planta al llegar, sin pasarse de su vida entera, y gasta solo una carga', () => {
+  it('recolocar cura del todo la planta al llegar, sin pasarse de su vida entera, y gasta solo una carga', () => {
     const from = { lane: 1, col: 2 };
     const to = { lane: 3, col: 6 };
     const plant = { ...createPlant(), hp: 50 };
     const full = plantMaxHp(plant.shooter);
     const state = put(createMatch(0, 4, 'creeper', false, all(10)), from, plant);
     const moved = relocatePlant(state, from, to);
-    expect(plantAt(moved, to)?.hp).toBeCloseTo(50 + full * 0.45);
-    expect(powerCharges(moved, 'relocate')).toBe(2);
+    expect(plantAt(moved, to)?.hp).toBe(full);
+    expect(powerCharges(moved, 'relocate')).toBe(9);
     expect(relocatedHp({ ...plant, hp: full - 10 }, 10)).toBe(full);
-    // En el nivel 1 llega igual que estaba.
-    expect(relocatedHp(plant, 1)).toBe(50);
+    // Tambien en el nivel 1 (0.30.15).
+    expect(relocatedHp(plant, 1)).toBe(full);
   });
 });

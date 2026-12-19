@@ -299,7 +299,7 @@ export const en: Dictionary = {
       label: 'Gadgets',
       names: { relocate: 'Replant', grenade: 'Grenade', iceWall: 'Ice wall', gearWheel: 'Cogwheel', caltrops: 'Caltrops' },
       help: {
-        relocate: 'Replant: move a shooter to another tile, just as it is',
+        relocate: 'Replant: move a shooter or a contraption to another tile, at full health',
         grenade: (countdown) => `Grenade: throw it at a tile; it explodes after ${countdown} and hurts everything around`,
         iceWall: (blocks, time) => `Ice wall: ${blocks} blocks that cut off the way for ${time}`,
         gearWheel: (damage) => `Cogwheel: Ada rolls it down a lane and it deals ${damage} to every enemy it crosses`,
@@ -811,14 +811,14 @@ export const en: Dictionary = {
     title: "Patty's Lab",
     hint: (max) => `What Patty builds is yours forever. Before each outbreak you pick up to ${max} gadgets.`,
     about: {
-      relocate: 'Moves a shooter to another tile, just as it is.',
+      relocate: 'Moves a shooter or a contraption to another tile, at full health.',
       grenade: 'Lands on a tile, explodes and hurts everything around.',
       iceWall: 'Ice blocks that cut off the way for a while.',
     },
     stats: {
       relocate: (charges, heal) => `${charges === 1 ? '1 use' : `${charges} uses`} per match${heal ? ` · heals ${heal}` : ''}`,
-      grenade: (damage, radius) => `Damage ${damage} · reach ${radius}`,
-      iceWall: (blocks, hp) => `${blocks} blocks with ${hp} health`,
+      grenade: (damage, radius, charges) => `Damage ${damage} · reach ${radius} · ${charges === 1 ? '1\u00a0use' : `${charges}\u00a0uses`}`,
+      iceWall: (blocks, hp, time, charges) => `${blocks} blocks with ${hp} health · ${time} · ${charges === 1 ? '1\u00a0use' : `${charges}\u00a0uses`}`,
     },
     level: (level, max) => `Level ${level} of ${max}`,
     next: (level) => `Level ${level}:`,
@@ -1360,7 +1360,7 @@ export const en: Dictionary = {
     iceWall: {
       title: 'Ice wall',
       subtitle: 'Gadget: it melts',
-      about: (time) => `It cuts off the way: enemies stop to bite it, and it stops the shots and verses aimed at what is behind. It lasts ${time}.`,
+      about: 'It cuts off the way: enemies stop to bite it, and it stops the shots and verses aimed at what is behind.',
     },
     caltrops: {
       title: 'Caltrops',
@@ -1435,7 +1435,7 @@ export const en: Dictionary = {
         copycatSpitter: (cells) => `Stops ${cells} tiles away from the first thing planted and spits at it. When it falls it leaves a small, weak copy behind, just once.`,
         minstrel: (cells) =>
           `Stops ${cells} tiles away from the first thing planted, puffs up and lets out a verse: a wave that crosses the lane and hurts everything it passes, mines too. Only a shield stops it.`,
-        clone: (hp, damage) => `It came out of a copycat that fell. It attacks like it, with ${hp} of its health and ${damage} of its strength, and leaves no copy of its own.`,
+        clone: (hp, damage) => `It came out of a copycat that fell. It attacks like it, with ${hp} of the health and ${damage} of the strength of a copycat of its level, and leaves no copy of its own.`,
         lurker: (cells) =>
           `Arrives hidden: plants don't aim at it until it is ${cells} tiles from the first thing planted in its lane. Taking damage, ice and fire give it away for a while. Bites like the worm.`,
         lurkerSpitter: (cells, range) =>

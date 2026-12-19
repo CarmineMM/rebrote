@@ -7,7 +7,7 @@
  * Cada boton lleva su dibujo en SVG (`PowerIcon`, T-021).
  */
 import { useId, type PointerEvent as ReactPointerEvent } from 'react';
-import { CALTROPS, GRENADE, ICE_WALL } from '../game/config/balance';
+import { CALTROPS, GRENADE } from '../game/config/balance';
 import { caltropsDps, wheelDamage } from '../game/core/devices';
 import { iceWallAt, type PowerId } from '../game/core/powers';
 import { EventBus, GameEvents, type PagePoint, type PowerInfo } from '../game/EventBus';
@@ -44,7 +44,7 @@ function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean 
     id === 'grenade'
       ? help.grenade(formatSeconds(GRENADE.fuseMs))
       : id === 'iceWall'
-        ? help.iceWall(iceWallAt(level).span, formatSeconds(ICE_WALL.durationMs))
+        ? help.iceWall(iceWallAt(level).span, formatSeconds(iceWallAt(level).durationMs))
         : id === 'gearWheel'
           ? help.gearWheel(wheelDamage(level))
           : id === 'caltrops'

@@ -26,6 +26,7 @@ export const ELK_CLONER_ROUNDS: readonly RoundScript[] = [
     // T-035: el tope de nivel sigue en el 5 del brote 1 (antes subia a 10 aqui, L-08). Sube a 10 en el brote 5, con Patty.
     // El tablero empieza vacio (B-02): de uno en uno al principio, como en el brote 1, pero ya con nivel y con copias.
     levels: ENEMY_LEVELS.tables.early,
+    copyLevels: ENEMY_LEVELS.copyTables.from1to2,
     groups: [
       { atMs: 3_000, kind: 'copycat', lanes: [2] },
       { atMs: 12_000, kind: 'copycat', lanes: [1] },
@@ -43,6 +44,7 @@ export const ELK_CLONER_ROUNDS: readonly RoundScript[] = [
   {
     unlocks: ['shield'],
     levels: ENEMY_LEVELS.tables.mid,
+    copyLevels: ENEMY_LEVELS.copyTables.from1to5,
     // Muchos escupidores: el muro les para los escupitajos antes de que lleguen a las disparadoras.
     groups: [
       { atMs: 3_000, kind: 'copycatSpitter', lanes: [2] },
@@ -62,6 +64,7 @@ export const ELK_CLONER_ROUNDS: readonly RoundScript[] = [
   {
     unlocks: [],
     levels: ENEMY_LEVELS.tables.mid,
+    copyLevels: ENEMY_LEVELS.copyTables.from1to5,
     // Llegan los Minstrel: sus versos cruzan el carril y solo los para un escudo.
     groups: [
       { atMs: 3_000, kind: 'copycatArmored', lanes: [0, 4] },
@@ -82,6 +85,7 @@ export const ELK_CLONER_ROUNDS: readonly RoundScript[] = [
   {
     unlocks: [],
     levels: ENEMY_LEVELS.tables.late,
+    copyLevels: ENEMY_LEVELS.copyTables.from3to6,
     // Mezcla: acorazados que piden minas, Minstrel que piden escudos y escupidores que los desgastan.
     groups: [
       { atMs: 3_000, kind: 'copycat', lanes: [0, 2, 4] },
@@ -106,6 +110,7 @@ export const ELK_CLONER_ROUNDS: readonly RoundScript[] = [
     haste: 1.15,
     bossPreparing: true,
     levels: ENEMY_LEVELS.tables.high,
+    copyLevels: ENEMY_LEVELS.copyTables.from4to8,
     groups: [
       { atMs: 3_000, kind: 'copycat', lanes: ALL },
       { atMs: 6_000, kind: 'copycatArmored', lanes: [2] },
@@ -134,6 +139,7 @@ export const ELK_CLONER_ROUNDS: readonly RoundScript[] = [
     haste: 1.25,
     bossPreparing: true,
     levels: ENEMY_LEVELS.tables.high,
+    copyLevels: ENEMY_LEVELS.copyTables.from4to8,
     groups: [
       { atMs: 3_000, kind: 'copycat', lanes: ALL },
       { atMs: 5_000, kind: 'copycatArmored', lanes: [1, 3] },
@@ -163,6 +169,7 @@ export const ELK_CLONER_ROUNDS: readonly RoundScript[] = [
   {
     unlocks: [],
     levels: ENEMY_LEVELS.tables.high,
+    // Sin `copyLevels`: aqui las copias heredan el nivel de su Copycat, tambien las de la escolta.
     groups: [
       // L-06: su escolta, un acorazado de nivel 10 por carril (como la de Creeper) y dos Minstrel de nivel 10.
       { atMs: 2_000, kind: 'copycatArmored', lanes: ALL, level: 10, shout: 'escort' },

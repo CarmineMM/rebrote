@@ -5,6 +5,7 @@ import type { Cell } from './board';
 import {
   BOSS_KINDS,
   enemyDamage,
+  enemyFront,
   enemyMaxHp,
   enemyPower,
   isBoss,
@@ -340,6 +341,28 @@ describe('guion del brote 2 (L-01, L-07 y L-08)', () => {
     expect(first('minstrel')).toBe(2);
     expect(first('copycat')).toBe(0);
     for (let i = 0; i < roundCount(BROTE2); i++) expect(levelCapAt(BROTE2, i)).toBe(5);
+  });
+
+  it('niveles de las copias por ronda: 1 a 2, 1 a 5, 1 a 5, 3 a 6, 4 a 8 y 4 a 8; en el combate y en los demas brotes, heredan', () => {
+    const range = (table: Readonly<Record<number, number>> | undefined) => table && [Math.min(...Object.keys(table).map(Number)), Math.max(...Object.keys(table).map(Number))];
+    const rounds = outbreakScript(BROTE2).rounds;
+    expect(rounds.map((round) => range(round.copyLevels))).toEqual([[1, 2], [1, 5], [1, 5], [3, 6], [4, 8], [4, 8], undefined]);
+    for (const { copyLevels } of rounds) if (copyLevels) expect(Object.values(copyLevels).reduce((sum, weight) => sum + weight, 0)).toBe(100);
+    for (const { id } of OUTBREAKS) if (id !== BROTE2) for (const round of outbreakScript(id).rounds) expect(round.copyLevels, id).toBeUndefined();
+  });
+
+  it('la copia sale con el nivel de la tabla de su ronda, no con el de su Copycat; en el combate final, con el suyo', () => {
+    const copyOf = (index: number, random: number) => {
+      const match = createMatch(undefined, 0, BROTE2);
+      const state = spawnEnemy({ ...match, round: { ...match.round, index } }, 'copycat', 2, 5, 1, 1, 9);
+      const parent = state.enemies[0];
+      const bullets = [{ id: 900, lane: 2, x: enemyFront(parent) - 0.01, damage: 10, effect: null }];
+      return stepCombat({ ...state, bullets }, 16, () => random).state.enemies[0];
+    };
+    expect(copyOf(0, 0)).toMatchObject({ clone: true, level: 1, hp: enemyMaxHp('copycat', 1, true) });
+    expect(copyOf(0, 0.999)).toMatchObject({ clone: true, level: 2, hp: enemyMaxHp('copycat', 2, true) });
+    expect(copyOf(5, 0.999)).toMatchObject({ clone: true, level: 8 });
+    expect(copyOf(BOSS_ROUND, 0)).toMatchObject({ clone: true, level: 9, hp: enemyMaxHp('copycat', 9, true) });
   });
 
   it('la dificultad sube de ronda en ronda hasta el combate final', () => {

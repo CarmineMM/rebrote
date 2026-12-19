@@ -113,6 +113,8 @@ export interface RoundScript {
   readonly levelCap?: number;
   /** Con que pesos sale cada nivel de enemigo (T-009). Sin tabla, todos de nivel 1. */
   readonly levels?: LevelTable;
+  /** Con que pesos sale el nivel de las copias de los Copycat (brote 2). Sin tabla, heredan el de quien las deja. */
+  readonly copyLevels?: LevelTable;
   /**
    * Lo que desbloquea no sale en el aviso que hay que aceptar (T-010, A-01: la disparadora de la ronda 1 se da por
    * sabida). El aviso de una linea sale igual.
@@ -465,15 +467,16 @@ function expectedPower(table: LevelTable | undefined): number {
  * la usa.
  */
 export function roundThreat(outbreak: OutbreakId, index: number): number {
-  const { groups, levels, haste } = roundScript(outbreak, index);
+  const { groups, levels, copyLevels, haste } = roundScript(outbreak, index);
   const { boss } = outbreakScript(outbreak);
   let hp = 0;
   for (const group of groups) {
     if (group.kind === boss) continue;
     const power = group.level === undefined ? expectedPower(levels) : enemyPower(group.level);
-    const copies = (CLONE.kinds as readonly EnemyKind[]).includes(group.kind) ? 1 + CLONE.hp : 1;
+    const copyPower = copyLevels ? expectedPower(copyLevels) : power;
+    const copies = (CLONE.kinds as readonly EnemyKind[]).includes(group.kind) ? CLONE.hp * copyPower : 0;
     const hidden = sneaks(group.kind) ? STEALTH.threat : 1;
-    hp += ENEMIES[group.kind].hp * power * copies * hidden * group.lanes.length * (group.haste ?? haste ?? 1);
+    hp += ENEMIES[group.kind].hp * (power + copies) * hidden * group.lanes.length * (group.haste ?? haste ?? 1);
   }
   const lastAt = Math.max(...groups.map((group) => group.atMs));
   return hp / (lastAt / 1000);

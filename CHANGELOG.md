@@ -10,9 +10,17 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 | 0.30.22 | 19 dic 2026 | — | El virote de la ballesta pega más con cada mejora: un 45 % sobre la anterior y un 90 % en la quinta (de 50 a 420; antes, hasta 125). La cadencia no cambia. |
 | 0.30.21 | 19 dic 2026 | — | Las disparadoras suben mucho más con el nivel: un 28 % de daño por nivel, un 80 % en el 5 y un 135 % en el 10 (compuesto: x3,77 en el nivel 5 y x23,81 en el 10). La quemadura empieza en 9 por segundo (antes, 8) y crece igual. |
 | 0.30.20 | 19 dic 2026 | — | Las tropas del brote 7 salen con los niveles del brote 6 (del 4 al 9 según la ronda; antes, del 8 al 10) y el Brick, del 4 al 7. |
-| 0.30.19 | 19 dic 2026 | — | La rueda dentada hace 375 de daño (antes, 150); la granada, 600 en el nivel 1 (antes, 400; 4560 en el 10); y el muro de hielo dura 45 s (antes, 30). Los precios no cambian. |
+| 0.30.19 | 19 dic 2026 | — | La rueda dentada hace 375 de daño (antes, 150); la granada, 600 en el nivel 1 (antes, 400; 4560 en el 10); y el muro de hielo dura 45 s hasta el nivel 4 (antes, 35; siguen los 60 s desde el 5 y los 120 en el 10). Los precios no cambian. |
 | 0.30.18 | 19 dic 2026 | — | El semillero da 200 semillas por superviviente y ronda superada (antes, 3), y en su cesto caben 8000 (antes, 200). |
 | 0.30.17 | 19 dic 2026 | — | En el móvil, la barra de vida del jefe va pegada a la derecha y ya no tapa "¡Que vengan!"; y la tarjeta de los avisos y los comentarios mide lo que su texto, sin hueco a la derecha. |
+| 0.30.16 | 18 dic 2026 | — | Recolocar ya no anuncia premio en los niveles 5 y 10: da un uso más en cada nivel y nada especial. Los precios no cambian. |
+| 0.30.15 | 18 dic 2026 | — | Recolocar da un uso por nivel (10 en el 10) y la disparadora o el artilugio que se mueve llega siempre con la vida llena. |
+| 0.30.14 | 18 dic 2026 | — | La granada alcanza más lejos: 1,9 casillas, 2,5 desde el nivel 5 y 3 en el 10 (antes, 1,8, 2,1 y 2,4). |
+| 0.30.13 | 18 dic 2026 | — | El muro de hielo dura más: 35 segundos, 60 desde el nivel 5 y 120 en el 10 (antes, 30 en todos). |
+| 0.30.12 | 18 dic 2026 | — | La granada y el muro de hielo traen un uso más por partida cada 3 niveles: 2 en el 3, 3 en el 6 y 4 en el 9. |
+| 0.30.11 | 18 dic 2026 | — | El muro de hielo, más duro: 700 de vida por bloque en el nivel 1 (antes, 400), con el mismo crecimiento por nivel (1995 en el nivel 5 y 3815 en el 10). |
+| 0.30.10 | 18 dic 2026 | — | El poema entero de Elk Cloner quita 412 en vez de 558: el brote 2 se gana más a menudo. |
+| 0.30.9 | 18 dic 2026 | — | Las copias de los Copycat, con su propio nivel en el brote 2: del 1 al 2 en la ronda 1, del 1 al 5 en la 2 y la 3, del 3 al 6 en la 4 y del 4 al 8 en la 5 y la 6; en el combate final siguen heredando el de su Copycat. |
 | 0.30.8 | 18 dic 2026 | — | Las disparadoras suben más con el nivel: un 15 % de daño por nivel, un 45 % en el 5 y un 75 % en el 10 (compuesto: x2,21 en el nivel 5 y x6,75 en el 10). |
 | 0.30.7 | 18 dic 2026 | — | La granada, más fuerte: 400 de daño en el nivel 1 y cada nivel suma un 35 %, un 75 % desde el 5 y un 180 % en el 10 (3040 en el nivel 10). |
 | 0.30.6 | 18 dic 2026 | — | El muro de hielo, más duro: 400 de vida por bloque en el nivel 1 y cada nivel suma un 45 %, un 50 % desde el 5 y un 60 % en el 10 (2180 en el nivel 10). |

@@ -5,13 +5,18 @@
 
 /**
  * Poderes (T-021, O-01 a O-11 decididas el 22 nov 2026): habilidades de un uso que se lanzan desde el panel izquierdo. Se
- * compran una vez en la tienda (T-022) y traen `chargesPerMatch` cargas a cada partida (O-01, b; recolocar, mas con sus
- * niveles: `RELOCATE`). Se llevan `maxCarried` (O-02), elegidos antes de empezar el brote (T-04). En la preparacion solo
+ * compran una vez en la tienda (T-022) y traen `chargesPerMatch` cargas a cada partida (O-01, b), y mas con sus
+ * niveles (`levelsPerCharge`; recolocar, `RELOCATE`). Se llevan `maxCarried` (O-02), elegidos antes de empezar el brote (T-04). En la preparacion solo
  * se recoloca (O-07). Afectan a los jefes igual que a los demas (O-06). PROVISIONAL.
  */
 export const POWERS = {
   /** Cargas de cada poder en cada partida (O-01, b), en su nivel 1. */
   chargesPerMatch: 1,
+  /**
+   * La granada y el muro de hielo traen una carga mas cada tantos niveles (0.30.12, decidida por Carmine el 18 dic 2026): 2 desde
+   * el 3, 3 desde el 6 y 4 desde el 9, y asi con los niveles que vengan. Recolocar, una por nivel (`RELOCATE`).
+   */
+  levelsPerCharge: 3,
   /** Cuantos se llevan a una partida (O-02). */
   maxCarried: 2,
   /**
@@ -32,13 +37,14 @@ export const POWER_LEVELS = {
 } as const;
 
 /**
- * Recolocar con nivel (T-022): cada nivel por encima del 1 cura a la planta que se mueve `healPerLevel` de su vida entera
- * (45 % en el nivel 10), y cada nivel con premio trae `chargesPerMilestone` cargas mas por partida (2 en el 5, 3 en el 10).
- * PROVISIONAL.
+ * Recolocar (0.30.15, decidido por Carmine el 18 dic 2026): cada nivel trae `chargesPerLevel` cargas mas por partida (una por
+ * nivel: 10 en el 10) y, en todos, lo que se mueve (una disparadora o un artilugio) llega curado del todo (`heal`). Antes, una
+ * carga mas en el 5 y otra en el 10, y un 5 % de cura por nivel.
  */
 export const RELOCATE = {
-  healPerLevel: 0.05,
-  chargesPerMilestone: 1,
+  chargesPerLevel: 1,
+  /** Parte de su vida entera que se cura lo que se mueve. */
+  heal: 1,
 } as const;
 
 /**
@@ -47,15 +53,19 @@ export const RELOCATE = {
  * Alcanza mas que la mina (`MINE.blastRadius`) y, desde 0.30.19, hace el triple de dano que la de fuego; no dana plantas ni le
  * da a Creeper en el aire. Con nivel (T-022): cada nivel suma una parte del dano de nivel 1, que sube en cada tramo de
  * niveles con premio (`damagePerLevel`: 1680 en el nivel 5 y 4560 en el 10), y los niveles con premio alargan el alcance
- * `radiusPerMilestone` casillas (2,4 en el 10).
+ * (`blastRadius`: 2,5 casillas en el 5 y 3 en el 10).
  */
 export const GRENADE = {
   /** Del lanzamiento a caer en la casilla. Solo aspecto de la curva, pero cuenta: la explosion llega despues. PROVISIONAL. */
   flightMs: 900,
   /** Desde que cae hasta que explota (O-04: "a los 2 s"). */
   fuseMs: 2000,
-  /** En el nivel 1, alcanza a todos los enemigos a esta distancia o menos de su casilla, en cualquier carril: mas que la mina (1,5). PROVISIONAL. */
-  blastRadius: 1.8,
+  /**
+   * Alcanza a todos los enemigos a esta distancia o menos de su casilla, en cualquier carril (la mina, 1,5), segun los niveles con
+   * premio alcanzados (0.30.14, decidido por Carmine el 18 dic 2026): 1,9 hasta el 4, 2,5 del 5 al 9 y 3 del 10 en adelante.
+   * Antes, 1,8, 2,1 y 2,4.
+   */
+  blastRadius: [1.9, 2.5, 3],
   /** Dano a cada enemigo alcanzado en el nivel 1 (0.30.19, decidido por Carmine el 19 dic 2026; antes, 400 y, hasta 0.30.7, los 200 de la mina de fuego, O-04). */
   damage: 600,
   /**
@@ -64,25 +74,26 @@ export const GRENADE = {
    * (T-01), un 15 % y un 40 % en los niveles con premio.
    */
   damagePerLevel: [0.35, 0.75, 1.8],
-  /** Alcance que suman los niveles 5 y 10, en casillas. PROVISIONAL. */
-  radiusPerMilestone: 0.3,
 } as const;
 
 /**
  * Muro de hielo (T-021, O-05, O-09 a O-11): tres bloques de hielo en una columna, la casilla elegida y las de arriba y abajo
  * (`span`; en el carril de arriba o el de abajo se mete dentro del tablero). Cada bloque es un muro (bloquea el paso y para
- * lo que va hacia lo de detras, como el escudo) con `hp` de vida y se derrite a los `durationMs`. Con nivel (T-022): cada
+ * lo que va hacia lo de detras, como el escudo) con `hp` de vida y se derrite al acabar su tiempo (`durationMs`, segun su nivel). Con nivel (T-022): cada
  * nivel suma a cada bloque una parte de la vida de nivel 1, que sube en cada tramo de niveles con premio (`hpPerLevel`,
- * 0.30.6: 1140 en el nivel 5 y 2180 en el 10), y los niveles con premio lo alargan `spanPerMilestone` casillas (4 desde el 5
+ * 1995 en el nivel 5 y 3815 en el 10), y los niveles con premio lo alargan `spanPerMilestone` casillas (4 desde el 5
  * y 5, la columna entera, en el 10).
  */
 export const ICE_WALL = {
   /** Carriles que ocupa en el nivel 1, en una columna (O-09). */
   span: 3,
-  /** Vida de cada bloque en el nivel 1 (O-05, O-10; 0.30.6, decidida por Carmine el 18 dic 2026: antes, la de una disparadora). */
-  hp: 400,
-  /** Lo que dura cada bloque antes de derretirse (O-05 pedia "unos 10 s"; 30 s desde el 24 nov 2026 y 45 s desde el 19 dic 2026, decidido por Carmine), igual en todos los niveles. */
-  durationMs: 45_000,
+  /** Vida de cada bloque en el nivel 1 (O-05, O-10; 0.30.11, decidida por Carmine el 18 dic 2026: antes, 400). */
+  hp: 700,
+  /**
+   * Lo que dura cada bloque antes de derretirse, segun los niveles con premio alcanzados (0.30.13, decidido por Carmine el 18
+   * dic 2026): 45 s hasta el 4 (0.30.19; antes, 35), 60 s del 5 al 9 y 120 s del 10 en adelante. Antes, 30 s en todos.
+   */
+  durationMs: [45_000, 60_000, 120_000],
   /**
    * Vida que suma cada nivel, en fraccion de la de nivel 1, segun los niveles con premio alcanzados al llegar a el (0.30.6,
    * decidida por Carmine el 18 dic 2026): un 45 % hasta el 4, un 50 % del 5 al 9 y un 60 % del 10 en adelante. Antes (T-01),

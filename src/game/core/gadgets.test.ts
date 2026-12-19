@@ -145,15 +145,15 @@ describe('desmontarla y recolocarla (BA-04, BA-08)', () => {
     expect(after.balance).toBe(state.balance + 75);
   });
 
-  it('se recoloca con el invento tal como esta, y llega curada con su nivel (T-022)', () => {
+  it('se recoloca con el invento con su recarga, y llega con la vida llena (0.30.15)', () => {
     let state = playCard(melissa(5000, [{ id: 'relocate', level: 1 }]), 'crossbow', cell);
     state = put(state, cell, { kind: 'crossbow', hp: 120, reloadMs: 800 });
     expect(relocateSourceBlocker(state, cell)).toBeNull();
     const to = { lane: 4, col: 6 };
     const moved = relocatePlant(state, cell, to);
     expect(crossbowAt(moved, cell)).toBeNull();
-    expect(crossbowAt(moved, to)).toEqual({ kind: 'crossbow', hp: 120, reloadMs: 800 });
-    expect(relocatedHp({ kind: 'crossbow', hp: 120, reloadMs: 0 }, 10)).toBeGreaterThan(120);
+    expect(crossbowAt(moved, to)).toEqual({ kind: 'crossbow', hp: CROSSBOW.hp, reloadMs: 800 });
+    expect(relocatedHp({ kind: 'crossbow', hp: 120, reloadMs: 0 }, 1)).toBe(CROSSBOW.hp);
     expect(relocatedHp({ kind: 'crossbow', hp: 290, reloadMs: 0 }, 10)).toBe(CROSSBOW.hp);
   });
 });

@@ -2,7 +2,7 @@
  * Simulacion de los brotes con bots (T-026): no va con `npm test`, sino con `npm run sim`, porque tarda. Juega cada brote
  * varias veces con cada bot (con azar fijo, asi que repetirla da lo mismo) y saca una tabla. Lo que dio esta en
  * `docs/specs/05-brote-2-elk-cloner.md`. Lo que comprueba es lo que pide la task: sin escudos se pierde el brote 2 casi
- * siempre; usandolos bien, se gana la mayoria. Desde T-035 (curva compuesta y tope 5), usarlos bien es con disparadoras de
+ * siempre; usandolos bien, se gana unas 4 de 10 (0.30.10). Desde T-035 (curva compuesta y tope 5), usarlos bien es con disparadoras de
  * 3 canones, o con 2 y algo de nivel base comprado.
  */
 import { describe, expect, it } from 'vitest';
@@ -60,6 +60,13 @@ function report(outbreak: OutbreakId, style: BotStyle, results: readonly SimResu
   );
 }
 
+/** El objetivo de Carmine para el brote 2 (0.30.10): una media de 4 de cada 10, con margen porque son pocas partidas. */
+function expectAboutFour(results: readonly SimResult[]): void {
+  const wins = results.filter((r) => r.outcome === 'won').length;
+  expect(wins).toBeGreaterThanOrEqual(RUNS * 0.2);
+  expect(wins).toBeLessThanOrEqual(RUNS * 0.7);
+}
+
 describe('brote 2: Elk Cloner (T-026)', () => {
   it('sin escudos se pierde casi siempre', () => {
     const results = play('elkCloner', SHIELDLESS);
@@ -73,19 +80,19 @@ describe('brote 2: Elk Cloner (T-026)', () => {
     expect(results.filter((r) => r.outcome === 'won').length).toBeLessThanOrEqual(RUNS * 0.2);
   });
 
-  it('con escudos bien puestos y disparadoras de 3 canones se gana la mayoria', () => {
+  it('con escudos bien puestos y disparadoras de 3 canones se gana unas 4 de 10 (0.30.10)', () => {
     const results = play('elkCloner', SHIELDED_STRONG);
     report('elkCloner', SHIELDED_STRONG, results);
-    expect(results.filter((r) => r.outcome === 'won').length).toBeGreaterThan(RUNS / 2);
+    expectAboutFour(results);
   });
 
-  it('con escudos y 2 canones hace falta nivel base (T-035): sin el se pierde, con el 3 se gana la mayoria', () => {
+  it('con escudos y 2 canones hace falta nivel base (T-035): sin el se pierde, con el 3 se gana unas 4 de 10 (0.30.10)', () => {
     const bare = play('elkCloner', SHIELDED);
     report('elkCloner', SHIELDED, bare);
     expect(bare.filter((r) => r.outcome === 'won').length).toBeLessThanOrEqual(RUNS * 0.2);
     const bought = play('elkCloner', SHIELDED, 3);
     report('elkCloner', SHIELDED, bought, 3);
-    expect(bought.filter((r) => r.outcome === 'won').length).toBeGreaterThan(RUNS / 2);
+    expectAboutFour(bought);
   });
 
   it('llegando sin escudos, el aviso del poema da tiempo a reaccionar (se anota, no se exige)', () => {

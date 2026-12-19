@@ -267,7 +267,7 @@ describe('oculto: solo lo descubren el escudo, las minas y la granada', () => {
 
   it('la granada (invento) lo descubre', () => {
     const state = withBrain(createMatch(), 6.5);
-    const grenade = { id: 500, cell: { lane: 2, col: 6 }, flightMs: 0, fuseMs: 10, damage: GRENADE.damage, radius: GRENADE.blastRadius };
+    const grenade = { id: 500, cell: { lane: 2, col: 6 }, flightMs: 0, fuseMs: 10, damage: GRENADE.damage, radius: GRENADE.blastRadius[0] };
     const revealed = runUntil({ ...state, grenades: [grenade] }, 'revealed', 200);
     expect(revealed.event.cause).toBe('blast');
     expect(brainOf(revealed.state).revealMs).toBe(blastRevealMs(null));

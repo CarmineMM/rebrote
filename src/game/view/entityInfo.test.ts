@@ -190,7 +190,7 @@ describe('ficha de las tropas del brote 2 (T-025)', () => {
     expect(info.hp?.max).toBe(Math.round(enemyMaxHp('copycatArmored', 4) * CLONE.hp));
     expect(stat(info, 'Al caer')).toBeUndefined();
     expect(stat(info, 'Recompensa')?.value).toBe(`${CLONE.reward} monedas`);
-    expect(info.about).toBe('Salió de un Copycat al caer. Ataca como él, con el 30 % de su vida y el 50 % de su fuerza, y ya no deja otra copia.');
+    expect(info.about).toBe('Salió de un Copycat al caer. Ataca como él, con el 30 % de la vida y el 50 % de la fuerza de un Copycat de su nivel, y ya no deja otra copia.');
   });
 
   it('el Minstrel: su verso, su distancia, y si recita o toma aire', () => {

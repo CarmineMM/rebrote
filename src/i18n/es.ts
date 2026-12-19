@@ -390,7 +390,7 @@ export const es = {
       /** Los inventos de Patty y, desde T-081, los ingenios de Ada. */
       names: { relocate: 'Recolocar', grenade: 'Granada', iceWall: 'Muro de hielo', gearWheel: 'Rueda dentada', caltrops: 'Abrojos' },
       help: {
-        relocate: 'Recolocar: lleva una disparadora a otra casilla, tal como está',
+        relocate: 'Recolocar: lleva una disparadora o un artilugio a otra casilla, con la vida llena',
         grenade: (countdown: string) => `Granada: lánzala a una casilla; explota a los ${countdown} y daña a todos los de alrededor`,
         iceWall: (blocks: number, time: string) => `Muro de hielo: ${blocks} bloques que cortan el paso durante ${time}`,
         gearWheel: (damage: number) => `Rueda dentada: Ada la echa a rodar por un carril y quita ${damage} a cada enemigo que cruza`,
@@ -1049,15 +1049,15 @@ export const es = {
     hint: (max: number) => `Lo que Patty fabrica es para siempre. Antes de cada brote eliges hasta ${max} inventos.`,
     /** Que hace cada invento, en una frase. */
     about: {
-      relocate: 'Lleva una disparadora a otra casilla, tal como está.',
+      relocate: 'Lleva una disparadora o un artilugio a otra casilla, con la vida llena.',
       grenade: 'Cae en una casilla, explota y daña a todos los de alrededor.',
       iceWall: 'Bloques de hielo que cortan el paso un rato.',
     },
     /** Lo que hace en un nivel. */
     stats: {
-      relocate: (charges: number, heal: string | null) => `${charges === 1 ? '1 uso' : `${charges} usos`} por partida${heal ? ` · cura un ${heal}` : ''}`,
-      grenade: (damage: number, radius: string) => `Daño ${damage} · alcance ${radius}`,
-      iceWall: (blocks: number, hp: number) => `${blocks} bloques de ${hp} de vida`,
+      relocate: (charges: number, heal: string | null) => `${charges === 1 ? '1 uso' : `${charges} usos`} por partida${heal ? ` · cura el ${heal}` : ''}`,
+      grenade: (damage: number, radius: string, charges: number) => `Daño ${damage} · alcance ${radius} · ${charges === 1 ? '1\u00a0uso' : `${charges}\u00a0usos`}`,
+      iceWall: (blocks: number, hp: number, time: string, charges: number) => `${blocks} bloques de ${hp} de vida · ${time} · ${charges === 1 ? '1\u00a0uso' : `${charges}\u00a0usos`}`,
     },
     level: (level: number, max: number) => `Nivel ${level} de ${max}`,
     /** Delante de lo que hara con la mejora. */
@@ -1787,7 +1787,7 @@ export const es = {
     iceWall: {
       title: 'Muro de hielo',
       subtitle: 'Invento: se derrite',
-      about: (time: string) => `Corta el paso: los enemigos se paran a morderlo, y para los disparos y los versos que iban a lo de detrás. Dura ${time}.`,
+      about: 'Corta el paso: los enemigos se paran a morderlo, y para los disparos y los versos que iban a lo de detrás.',
     },
     /** Los abrojos de Ada (T-081). */
     caltrops: {
@@ -1880,7 +1880,7 @@ export const es = {
         copycatSpitter: (cells: string) => `Se para a ${cells} casillas de lo primero sembrado y le escupe. Al caer deja una copia pequeña y débil, una sola vez.`,
         minstrel: (cells: string) =>
           `Se para a ${cells} casillas de lo primero sembrado, se hincha y suelta un verso: una onda que cruza el carril y daña todo lo que pasa, minas incluidas. Solo la para un escudo.`,
-        clone: (hp: string, damage: string) => `Salió de un Copycat al caer. Ataca como él, con el ${hp} de su vida y el ${damage} de su fuerza, y ya no deja otra copia.`,
+        clone: (hp: string, damage: string) => `Salió de un Copycat al caer. Ataca como él, con el ${hp} de la vida y el ${damage} de la fuerza de un Copycat de su nivel, y ya no deja otra copia.`,
         lurker: (cells: string) =>
           `Llega oculto: las plantas no le apuntan hasta que está a ${cells} casillas de lo primero sembrado en su carril. Recibir daño, el hielo y el fuego lo descubren un rato. Muerde como el gusano.`,
         lurkerSpitter: (cells: string, range: string) =>

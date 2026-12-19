@@ -314,9 +314,11 @@ describe('Elk Cloner (T-026)', () => {
 describe('shopCue (T-022)', () => {
   it('comprar suena a compra y mejorar, a mejora; los niveles 5 y 10, a premio, como en las plantas', () => {
     expect(shopCue({ type: 'buy' })).toEqual({ id: 'purchase', pan: 0 });
-    expect(shopCue({ type: 'upgrade', level: 2 }).id).toBe('powerUpgrade');
-    expect(shopCue({ type: 'upgrade', level: 9 }).id).toBe('powerUpgrade');
-    for (const level of [5, 10]) expect(shopCue({ type: 'upgrade', level }).id).toBe('unlock');
+    expect(shopCue({ type: 'upgrade', id: 'grenade', level: 2 }).id).toBe('powerUpgrade');
+    expect(shopCue({ type: 'upgrade', id: 'grenade', level: 9 }).id).toBe('powerUpgrade');
+    for (const level of [5, 10]) expect(shopCue({ type: 'upgrade', id: 'grenade', level }).id).toBe('unlock');
+    // Recolocar no tiene premios (0.30.16).
+    for (const level of [5, 10]) expect(shopCue({ type: 'upgrade', id: 'relocate', level }).id).toBe('powerUpgrade');
   });
 
   it('subir el nivel base (T-023) suena a mejora, y llegar al 5, el premio de las plantas, a desbloqueo', () => {
