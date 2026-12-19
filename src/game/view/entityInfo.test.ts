@@ -97,13 +97,13 @@ describe('escudo (T-024)', () => {
     expect(wallInfo({ kind: 'wall', hp: SHIELD.wallHp * 0.2 }, cell, true).tags).toEqual([{ text: '¡A punto de romperse!', tone: 'alert' }]);
   });
 
-  it('la ballesta (T-064): artilugio de Ada, su daño al primero, lo que atraviesa y sin nivel (de momento)', () => {
+  it('la ballesta (T-064): artilugio de Ada, su daño al primero, lo que atraviesa y sin decir nada de niveles', () => {
     const info = crossbowInfo({ ...createCrossbow(), hp: CROSSBOW.hp / 2 }, cell);
     expect(info).toMatchObject({ id: 'ballesta:2:3', title: 'Ballesta', subtitle: 'Artilugio de Ada', level: null, hp: { current: CROSSBOW.hp / 2, max: CROSSBOW.hp } });
     expect(stat(info, 'Daño')?.value).toBe(`${CROSSBOW.damage} al primero`);
     expect(stat(info, 'Atraviesa')?.value).toBe(`Un tercio a los ${CROSSBOW.pierce} siguientes`);
     expect(stat(info, 'Atraviesa')?.note).toBe(`${formatNumber(CROSSBOW.damage * CROSSBOW.pierceShare)} a cada enemigo`);
-    expect(info.tags).toEqual([{ text: 'Sin nivel (de momento)', tone: 'calm' }]);
+    expect(info.tags).toEqual([]);
   });
 
   it('la ballesta con mejoras del Taller (T-073): sus numeros de verdad y sus pasos, sin decir nivel', () => {

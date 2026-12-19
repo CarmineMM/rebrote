@@ -161,8 +161,8 @@ export function wallInfo(wall: Wall, cell: Cell, canInfuse: boolean): EntityInfo
 
 /**
  * Ficha de la ballesta de Ada (T-064): un artilugio, no una planta. Su daño al primero, lo que da a los que atraviesa, su
- * cadencia y su alcance, con las mejoras del Taller de la partida (T-073); sin nivel (de momento, BA-04) o, con alguna
- * mejora, sus pasos ("Cuerda 2 de 5 · Virote 1 de 5", EN-07).
+ * cadencia y su alcance, con las mejoras del Taller de la partida (T-073); no tiene nivel (BA-04) y, con alguna
+ * mejora, dice sus pasos ("Cuerda 2 de 5 · Virote 1 de 5", EN-07).
  */
 export function crossbowInfo(crossbow: Crossbow, cell: Cell, upgrades: Upgrades = NO_UPGRADES): EntityInfoData {
   const t = text().info;
@@ -182,7 +182,7 @@ export function crossbowInfo(crossbow: Crossbow, cell: Cell, upgrades: Upgrades 
     level: null,
     hp: hpOf(crossbow.hp, gadgetMaxHp(crossbow)),
     stats,
-    tags: [hasUpgrades(upgrades) ? { text: steps, tone: 'nursery' } : { text: t.crossbow.noLevel, tone: 'calm' }],
+    tags: hasUpgrades(upgrades) ? [{ text: steps, tone: 'nursery' }] : [],
     about: t.crossbow.about,
     lore: null,
   };

@@ -432,7 +432,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `Card.tsx`: Carta del HUD.
 - `ClaudeLogo.tsx`: Logo de Claude para los creditos (T-011): la chispa de rayos redondeados en su color terracota, dibujada con codigo como el resto del arte del juego (ADR-0004).
 - `Credits.tsx`: Creditos (T-011, I-09): autor, desarrollo con Claude (con su logo), estetica inspirada en Plants vs.
-- `DefeatScreen.tsx`: Pantalla de derrota (ADR-0007, `DefeatScreen`): una superposicion como el menu de pausa con "Jugar otra vez" y "Menu principal", la historia de Creeper si gano el (T-008) y las semillas que se lleva (T-020) con su saldo nuevo.
+- `DefeatScreen.tsx`: Pantalla de derrota (ADR-0007, `DefeatScreen`): una superposicion como el menu de pausa con "Jugar otra vez" y "Volver al Invernadero", la historia de Creeper si gano el (T-008) y las semillas que se lleva (T-020) con su saldo nuevo.
 - `FriendsHelp.tsx`: La ayuda de Patty y Boxer en la pantalla de derrota (0.30.3, `FriendsHelp`): Boxer dice que estan preocupados y Patty, que le van a ayudar, con lo que regalan.
 - `GameCanvas.tsx`: Monta el juego a pantalla completa.
 - `GearIcon.tsx`: Icono de los engranajes (T-073): una rueda dentada de acero azulado, el azul vaquero del peto de Ada, con su agujero.

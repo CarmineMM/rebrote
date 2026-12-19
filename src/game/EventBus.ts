@@ -279,7 +279,7 @@ export interface PlantPanel {
   uproot: number | null;
   /**
    * Ballesta con mejoras del Taller de Ada (T-073): los pasos de la cuerda y del virote y cuantos tiene cada una. Null en lo
-   * demas y en una ballesta sin mejorar ("Sin nivel (de momento)").
+   * demas y en una ballesta sin mejorar.
    */
   steps: { cord: number; cordMax: number; bolt: number; boltMax: number } | null;
   /**

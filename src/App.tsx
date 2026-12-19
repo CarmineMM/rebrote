@@ -469,7 +469,7 @@ export function App() {
   }, [startMatch]);
 
   /**
-   * Vuelve al menu de inicio: a la portada o, desde la victoria, al Invernadero (T-019). La escena guarda la partida (si
+   * Vuelve al menu de inicio: a la portada o, al acabar la partida, al Invernadero (T-019). La escena guarda la partida (si
    * no esta acabada) y deja paso a la escena de portada.
    */
   const exitToMenu = useCallback(
@@ -745,7 +745,15 @@ export function App() {
         </div>
       )}
 
-      {onBoard && lost && <DefeatScreen round={round} loss={loss} onRestart={restart} onMenu={exitToCover} />}
+      {onBoard && lost && (
+        <DefeatScreen
+          round={round}
+          loss={loss}
+          onRestart={restart}
+          onGreenhouse={isGreenhouseOpen(progress.defeated) ? exitToGreenhouse : null}
+          onMenu={exitToCover}
+        />
+      )}
 
       {refugeOn && <RefugeNotice onClose={closeRefuge} />}
       {betaOn && <BetaNotice onShown={beta.shown} onClose={dismissBeta} />}

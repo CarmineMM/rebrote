@@ -17,8 +17,8 @@ import { LOOK } from './look';
 
 /**
  * Panel de lo sembrado en `cell`, con sus pies en pantalla en `foot`, o null si no lleva: una disparadora con algo que
- * hacer (subir o arrancar), un muro que se puede arrancar o una ballesta, que siempre lo abre (dice "Sin nivel (de
- * momento)" y, si ya se puede arrancar, trae "Desmontar", BA-04).
+ * hacer (subir o arrancar), un muro que se puede arrancar o una ballesta, que siempre lo abre (con sus
+ * pasos si tiene mejoras y, si ya se puede arrancar, "Desmontar", BA-04).
  */
 export function plantPanelOf(match: MatchState, cell: Cell, foot: ScreenPoint, toPage: (x: number, y: number) => PagePoint): PlantPanel | null {
   const plant = plantAt(match, cell);

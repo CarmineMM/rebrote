@@ -436,7 +436,6 @@ export const en: Dictionary = {
     wall: 'Wall',
     wallAria: 'Wall',
     crossbow: 'Crossbow',
-    noLevel: 'No levels (for now)',
     dismantle: 'Dismantle',
     dismantleConfirm: 'Dismantle?',
     dismantleTitle: (refund) => `Dismantle: get ${refund} back, half of what you spent`,
@@ -768,6 +767,7 @@ export const en: Dictionary = {
       chernobyl: 'Watch for the red-hot tile and uproot or replant what is there before it arrives. The crossbow gets past its guard to hit it.',
     },
     again: 'Play again',
+    greenhouse: 'Back to the greenhouse',
     menu: 'Main menu',
     friendsHelp: {
       label: 'Patty and Boxer lend you a hand',
@@ -800,7 +800,7 @@ export const en: Dictionary = {
       chernobyl: 'Chernobyl (1998), really called CIH, wiped the start of the hard drive and left many computers unable to start again.',
     },
     again: 'Play again',
-    greenhouse: 'To the greenhouse',
+    greenhouse: 'Back to the greenhouse',
     shopOpened: 'The lab is open!',
     shopOpenedText: 'Patty can now build gadgets with your seeds.',
     workshopOpened: 'The workshop is open!',
@@ -1354,7 +1354,6 @@ export const en: Dictionary = {
       title: 'Crossbow',
       subtitle: "Ada's contraption",
       about: 'Shoots bolts down its lane: they go through the enemies lined up in a row.',
-      noLevel: 'No levels (for now)',
       steps: (cord, cordMax, bolt, boltMax) => `String ${cord} of ${cordMax} · Bolt ${bolt} of ${boltMax}`,
     },
     iceWall: {

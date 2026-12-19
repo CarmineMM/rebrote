@@ -558,7 +558,6 @@ export const es = {
      * que funciona como "Arrancar": "la mitad" es `UPROOT.refund`, como en `uprootTitle`.
      */
     crossbow: 'Ballesta',
-    noLevel: 'Sin nivel (de momento)',
     dismantle: 'Desmontar',
     dismantleConfirm: '¿Desmontar?',
     dismantleTitle: (refund: number) => `Desmontar: recuperas ${refund}, la mitad de lo gastado`,
@@ -993,6 +992,8 @@ export const es = {
       chernobyl: 'Mira qué casilla brilla al rojo y arranca o recoloca lo que haya antes de que llegue. La ballesta pasa a su guardia y le llega a él.',
     },
     again: 'Jugar otra vez',
+    greenhouse: 'Volver al Invernadero',
+    /** Solo mientras el Invernadero no se ha abierto (antes de vencer a Creeper). */
     menu: 'Menú principal',
     /**
      * La ayuda de Patty y Boxer (0.30.3, `core/friendsHelp.ts`): tras perder varias veces seguidas el mismo brote, salen en
@@ -1031,7 +1032,7 @@ export const es = {
     },
     again: 'Jugar otra vez',
     /** Tras vencer a un jefe se va al Invernadero (T-019). */
-    greenhouse: 'Al Invernadero',
+    greenhouse: 'Volver al Invernadero',
     /** La primera vez que cae Creeper se abre el Laboratorio de Patty (T-022, T-036). */
     shopOpened: '¡Laboratorio abierto!',
     shopOpenedText: 'Patty ya puede fabricarte inventos con tus semillas.',
@@ -1779,7 +1780,6 @@ export const es = {
       title: 'Ballesta',
       subtitle: 'Artilugio de Ada',
       about: 'Dispara virotes por su carril: atraviesan a los enemigos que van en fila.',
-      noLevel: 'Sin nivel (de momento)',
       /** Con mejoras del Taller de Ada (T-073, EN-07): sus pasos, que no son niveles. Tambien en su panel del tablero. */
       steps: (cord: number, cordMax: number, bolt: number, boltMax: number) => `Cuerda ${cord} de ${cordMax} · Virote ${bolt} de ${boltMax}`,
     },

@@ -45,7 +45,7 @@ Decidido por Carmine el 13 dic 2026: no es una planta sino un artilugio. Dispara
 - **Se monta en una casilla vacía,** como se siembra una disparadora. Tiene vida y los enemigos la muerden, le escupen y le recitan como a todo lo sembrado.
 - **Dispara un virote por su carril** cuando tiene delante un enemigo visible y ya en el césped, igual que una disparadora, y solo durante el ataque.
 - **El virote atraviesa:** al primer enemigo que toca le hace su daño entero; a cada uno de los **3 siguientes** de la fila, un tercio. Después desaparece. Cada enemigo recibe un golpe por virote.
-- **No se infunde, no se fusiona, no sube de nivel** y el nivel base del vivero no le toca. Se ve en su ficha: "Sin nivel (de momento)".
+- **No se infunde, no se fusiona, no sube de nivel** y el nivel base del vivero no le toca. Su ficha no lo dice (0.31.1).
 - **Se puede desmontar** (arrancar) y devuelve la mitad, y se puede recolocar con el invento.
 
 ### Números de partida (PROVISIONAL)
