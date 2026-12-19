@@ -110,6 +110,8 @@ El fuego y la ballesta lo resuelven claramente antes ("Un muro de vida aburrido"
 
 Con ballestas y nivel base 5, de 4 a 5 de 10. Con nivel base 3 lo que queda duro es la pelea con Chernobyl, que no cambia.
 
+Con la disparadora y la quemadura de 0.30.13 (y la ballesta sin mejorar), nivel base 3 sigue en 0 de 10 y nivel base 5 gana 10 de 10 también con ballestas.
+
 ### Simulación (T-080)
 
 `npm run sim`, bloque "brote 7: Chernobyl, el Fundidor (T-080)" (`-t Fundidor`): el bot del brote (área, muros y 3 cañones) con la investigación del nivel 10, 10 partidas por caso. Contra el jefe no siembra en la escoria ni en lo que va a fundir, y lo de la casilla que brilla lo arranca o lo deja fundir un segundo antes de que llegue la fila, según le convenga (`smelterBot.ts`: arranca si lo que devuelve, en muros, aguantaría más que la pieza; así los muros se quedan, que compran tiempo, y las ballestas y lo recién sembrado se arrancan). Sus ballestas, sin mejorar o con las 5 de la cuerda y las 5 del virote (T-073).

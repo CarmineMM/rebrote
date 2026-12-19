@@ -45,19 +45,19 @@ export const FUSION = {
  * Subir de nivel una disparadora (T-003). Los niveles duran la partida (D-03, cerrada el 19 nov 2026).
  * Dano (tambien la quemadura) y vida crecen en compuesto (T-035, Carmine, 22 nov 2026): cada nivel multiplica el dano del
  * anterior por 1 + `damagePerLevel`, y cada nivel con premio (`LEVEL_MILESTONES`: 5, 10, 15...) por 1 + lo suyo de
- * `damagePerMilestone` y la vida por 1 + `hpPerMilestone`. Nivel 5: x2,21 de dano y 375 de vida; nivel 10: x6,75 y 469. La cadencia suma sobre la
+ * `damagePerMilestone` y la vida por 1 + `hpPerMilestone`. Nivel 5: x3,77 de dano y 375 de vida; nivel 10: x23,81 y 469. La cadencia suma sobre la
  * de nivel 1, como antes. Lo que frena una de hielo no cambia con el nivel (depende de sus canones, ver `ICE`).
  * Costo (D-05, cerrada el 19 nov 2026): creciente. De nivel 1 a 2 cuesta `baseCost` y cada nivel siguiente
  * `costStep` mas (75, 100, 125...), por canon, como infundir: una de 3 canones paga el triple.
  */
 export const LEVELING = {
-  /** Lo que crece el dano en cada nivel, sobre el del anterior (compuesto; 0.30.8, Carmine, 18 dic 2026: antes, 12,5 %). PROVISIONAL. */
-  damagePerLevel: 0.15,
+  /** Lo que crece el dano en cada nivel, sobre el del anterior (compuesto; 0.30.13, Carmine, 19 dic 2026: antes, 15 % y, hasta 0.30.8, 12,5 %). PROVISIONAL. */
+  damagePerLevel: 0.28,
   /**
-   * Lo mismo en cada nivel con premio, en vez de `damagePerLevel`, uno por premio (0.30.8, Carmine, 18 dic 2026): un 45 % en
-   * el 5 y un 75 % en el 10 y los que vengan. Antes, un 20 % en todos. PROVISIONAL.
+   * Lo mismo en cada nivel con premio, en vez de `damagePerLevel`, uno por premio (0.30.13, Carmine, 19 dic 2026): un 80 % en
+   * el 5 y un 135 % en el 10 y los que vengan. Antes, un 45 % y un 75 %. PROVISIONAL.
    */
-  damagePerMilestone: [0.45, 0.75],
+  damagePerMilestone: [0.8, 1.35],
   /** Lo que crece la vida en cada nivel con premio, sobre la que tenia (compuesto); en los demas no cambia. PROVISIONAL. */
   hpPerMilestone: 0.25,
   /** Cadencia que suma cada nivel sobre la de nivel 1. PROVISIONAL. */
@@ -99,9 +99,10 @@ export const FIRE = {
   blastDamage: 200,
   /**
    * Dano por segundo de la quemadura entera de una disparadora de fuego de nivel 1, con los canones que tenga: crece con su
-   * nivel, no con sus canones (T-084, Carmine, 16 dic 2026: cuenta cada impacto, venga de la planta que venga). PROVISIONAL.
+   * nivel, no con sus canones (T-084, Carmine, 16 dic 2026: cuenta cada impacto, venga de la planta que venga). Desde 0.30.13
+   * (Carmine, 19 dic 2026) empieza en 9 (antes, 8) y sigue creciendo como el dano de la disparadora (`LEVELING`). PROVISIONAL.
    */
-  burnDps: 8,
+  burnDps: 9,
   /** Lo que dura la quemadura desde el ultimo impacto. PROVISIONAL. */
   burnMs: 3000,
   /**
