@@ -49,7 +49,7 @@ describe('ficha de una disparadora', () => {
     const plant = { ...createPlant(shooter({ element: 'fire', cannons: 3, level: 5 })), hp: 412.4 };
     const info = shooterInfo(plant, cell, 5);
     expect(info).toMatchObject({ tone: 'fire', title: 'Disparadora de fuego', subtitle: '3 cañones fusionados', level: { value: 5, medalTier: 1 } });
-    // 20 x 3,5 (tres canones) x 3,77 (nivel 5, con su premio: 1,28^3 x 1,8, T-035 y 0.30.13) x 1,1 (fuego, T-069) = 290,7, en
+    // 20 x 3,5 (tres canones) x 3,77 (nivel 5, con su premio: 1,28^3 x 1,8, T-035 y 0.30.21) x 1,1 (fuego, T-069) = 290,7, en
     // tres semillas. La quemadura no lleva el 10 % del fuego ni los canones: 9 x 3,77 = 34.
     expect(stat(info, 'Daño')).toMatchObject({ value: '290,7 por disparo', note: '3 semillas de 96,9' });
     expect(stat(info, 'Quemadura')).toMatchObject({ value: 'Hasta 34 por segundo', note: '11,3 por semilla, hasta 3 semillas; dura 3 s' });

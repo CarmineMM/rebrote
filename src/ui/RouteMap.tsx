@@ -353,7 +353,7 @@ interface StopDetailProps {
 
 /**
  * Ficha del lugar elegido: su nombre, su jefe, sus rondas y el boton para jugarlo, o la confirmacion de pisar la partida.
- * No dice que fuera se encuentran supervivientes (0.30.15, Carmine): eso lo descubre el jugador al volver a jugar un brote.
+ * No dice que fuera se encuentran supervivientes (0.30.23, Carmine): eso lo descubre el jugador al volver a jugar un brote.
  */
 function StopDetail({ stop, summary, confirming, keepButton, onPlay, onConfirm, onCancel, onResume }: StopDetailProps) {
   const t = useText();

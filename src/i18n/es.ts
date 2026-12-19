@@ -1339,7 +1339,7 @@ export const es = {
     none: 'Supera una ronda para llevarte semillas.',
     /** Brote ya vencido (C-03). */
     replay: 'Brote ya superado: da menos semillas.',
-    /** Brote ya vencido desde el 5 (0.30.16): la parte que da, en semillas y engranajes. */
+    /** Brote ya vencido desde el 5 (0.30.24): la parte que da, en semillas y engranajes. */
     replayPercent: (percent: string) => `Brote repetido: da el ${percent} de la recompensa.`,
     balance: (amount: string) => `Ahora tienes ${amount}`,
     /** En el menu de pausa: lo que llevan las rondas, sin cobrar. */

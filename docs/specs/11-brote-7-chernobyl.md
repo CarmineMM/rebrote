@@ -98,7 +98,7 @@ Un Brick de nivel 6 solo contra un carril armado (desde que pisa el césped hast
 
 El fuego y la ballesta lo resuelven claramente antes ("Un muro de vida aburrido"). La ballesta, además, les llega a los de detrás. El bot con ballestas no gana más porque gasta en ellas lo que no pone en disparadoras, y la suya no lleva mejoras.
 
-### Simulación (0.30.12, niveles del brote 6)
+### Simulación (0.30.20, niveles del brote 6)
 
 `npm run sim`, `-t "brote 7"`, el mismo bot (área y 3 cañones, sin ballestas), 10 partidas por caso, antes (tropas del 8 al 10) y después (los niveles del brote 6, 19 dic 2026):
 
@@ -110,7 +110,7 @@ El fuego y la ballesta lo resuelven claramente antes ("Un muro de vida aburrido"
 
 Con ballestas y nivel base 5, de 4 a 5 de 10. Con nivel base 3 lo que queda duro es la pelea con Chernobyl, que no cambia.
 
-Con la disparadora y la quemadura de 0.30.13 (y la ballesta sin mejorar), nivel base 3 sigue en 0 de 10 y nivel base 5 gana 10 de 10 también con ballestas.
+Con la disparadora y la quemadura de 0.30.21 (y la ballesta sin mejorar), nivel base 3 sigue en 0 de 10 y nivel base 5 gana 10 de 10 también con ballestas.
 
 ### Simulación (T-080)
 

@@ -114,7 +114,7 @@ export const SEEDS = {
 } as const;
 
 /**
- * Lo que da repetir un brote ya vencido desde el numero `from` (0.30.16, decidido por Carmine el 19 dic 2026), en % de lo que
+ * Lo que da repetir un brote ya vencido desde el numero `from` (0.30.24, decidido por Carmine el 19 dic 2026), en % de lo que
  * daria la primera vez, en semillas y en engranajes: `first` hasta que se vuelve a ganar y `after` de ahi en adelante. Los
  * brotes 1 a 4 siguen con `SEEDS.replayPercent` y `GEARS.replayPercent`. No toca los supervivientes que se encuentran.
  */

@@ -5,7 +5,7 @@ import { outbreakNumber, roundCount, type OutbreakId } from './outbreaks';
 import { replayRewardPercent } from './replayReward';
 import { creditRound, rollReward, seedCaps, settleSeeds } from './seeds';
 
-/** Lo que da volver a ganar un brote desde el 5 (0.30.16, Carmine, 19 dic 2026): el 75 % la primera vez y el 45 % despues. */
+/** Lo que da volver a ganar un brote desde el 5 (0.30.24, Carmine, 19 dic 2026): el 75 % la primera vez y el 45 % despues. */
 const LOW = () => 0;
 const HIGH = () => 0.999_999;
 const FIRST = { replay: false, replayed: false };
@@ -19,7 +19,7 @@ function total(outbreak: OutbreakId, { replay, replayed }: typeof FIRST, random:
   return settleSeeds({ ...state, round: { ...state.round, phase: 'won' } }, random).seeds.payout?.total ?? 0;
 }
 
-describe('repetir un brote desde el 5 (0.30.16)', () => {
+describe('repetir un brote desde el 5 (0.30.24)', () => {
   it('la parte: 75 % la primera repeticion y 45 % las demas; ganar por primera vez y los brotes 1 a 4, la suya de siempre', () => {
     expect(REPLAY_REWARD).toEqual({ from: 5, first: 75, after: 45 });
     for (const { id } of OUTBREAKS) {

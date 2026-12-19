@@ -189,7 +189,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `plants.ts`: Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`, `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus canones.
 - `powers.ts`: Poderes (T-021, ADR-0020): habilidades de un uso que se lanzan desde el panel izquierdo.
 - `refuge.ts`: El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que trabajan.
-- `replayReward.ts`: Lo que da volver a ganar un brote ya vencido (0.30.16).
+- `replayReward.ts`: Lo que da volver a ganar un brote ya vencido (0.30.24).
 - `research.ts`: Investigaciones (T-083): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero, pagado una vez con semillas y para siempre.
 - `rounds.ts`: Rondas con guion (T-007).
 - `route.ts`: Ruta de brotes e Invernadero (T-019, ADR-0016): que brotes ve el jugador fuera de la partida y cual le toca.

@@ -44,7 +44,7 @@ export const RELOCATE = {
 /**
  * Granada (T-021, O-04): alguien la lanza desde detras de las plantas, vuela en curva `flightMs` hasta el centro de la
  * casilla elegida, cuenta `fuseMs` y explota. Es invulnerable y no ocupa la casilla: los enemigos no la atacan ni se paran.
- * Alcanza mas que la mina (`MINE.blastRadius`) y, desde 0.30.11, hace el triple de dano que la de fuego; no dana plantas ni le
+ * Alcanza mas que la mina (`MINE.blastRadius`) y, desde 0.30.19, hace el triple de dano que la de fuego; no dana plantas ni le
  * da a Creeper en el aire. Con nivel (T-022): cada nivel suma una parte del dano de nivel 1, que sube en cada tramo de
  * niveles con premio (`damagePerLevel`: 1680 en el nivel 5 y 4560 en el 10), y los niveles con premio alargan el alcance
  * `radiusPerMilestone` casillas (2,4 en el 10).
@@ -56,7 +56,7 @@ export const GRENADE = {
   fuseMs: 2000,
   /** En el nivel 1, alcanza a todos los enemigos a esta distancia o menos de su casilla, en cualquier carril: mas que la mina (1,5). PROVISIONAL. */
   blastRadius: 1.8,
-  /** Dano a cada enemigo alcanzado en el nivel 1 (0.30.11, decidido por Carmine el 19 dic 2026; antes, 400 y, hasta 0.30.7, los 200 de la mina de fuego, O-04). */
+  /** Dano a cada enemigo alcanzado en el nivel 1 (0.30.19, decidido por Carmine el 19 dic 2026; antes, 400 y, hasta 0.30.7, los 200 de la mina de fuego, O-04). */
   damage: 600,
   /**
    * Dano que suma cada nivel, en fraccion del de nivel 1, segun los niveles con premio alcanzados al llegar a el (0.30.7,

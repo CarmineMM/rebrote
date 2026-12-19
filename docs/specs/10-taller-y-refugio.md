@@ -9,9 +9,9 @@ Lo construyen T-073 a T-077 y, los ingenios de Ada, T-081.
 ## Cómo está hoy la economía (comprobado en 0.21.7)
 
 - **Monedas:** las de la partida. Se gastan en sembrar y montar, y no salen de ella.
-- **Semillas:** lo que el jugador se lleva. Las dan las rondas y el jefe; cada recompensa es un azar entre el 75 y el 100 % de su tope la primera vez y entre el 15 y el 25 % al repetir un brote ya vencido (desde 0.30.16, del brote 5 en adelante, el 75 % de lo de la primera vez y luego el 45 %: `REPLAY_REWARD`) (`SEEDS`, `src/game/config/balance/match.ts`). Los corazones que quedan suman un 10 % cada uno.
+- **Semillas:** lo que el jugador se lleva. Las dan las rondas y el jefe; cada recompensa es un azar entre el 75 y el 100 % de su tope la primera vez y entre el 15 y el 25 % al repetir un brote ya vencido (desde 0.30.24, del brote 5 en adelante, el 75 % de lo de la primera vez y luego el 45 %: `REPLAY_REWARD`) (`SEEDS`, `src/game/config/balance/match.ts`). Los corazones que quedan suman un 10 % cada uno.
 - **En qué se gastan:** inventos del Laboratorio de Patty (45.900 semillas todo) y el nivel base de la disparadora (20.000 del 1 al 5).
-- **Cuánto da el brote 6** (cuentas a mano, con 3 corazones): unas 1200 semillas la primera vez y unas 275 al repetirlo (desde 0.30.16, unas 900 la primera repetición y unas 540 las demás).
+- **Cuánto da el brote 6** (cuentas a mano, con 3 corazones): unas 1200 semillas la primera vez y unas 275 al repetirlo (desde 0.30.24, unas 900 la primera repetición y unas 540 las demás).
 - La regla de siempre: repetir sirve, pero no vacía el Laboratorio en una tarde.
 
 ## Parte 1: los engranajes y el Taller de Ada (T-073)
@@ -26,13 +26,13 @@ Decidido por Carmine:
 Cómo queda:
 
 - **La moneda se llama engranajes** (en inglés, *Gears*). Ada lleva el nombre de quien programó una máquina de engranajes. "Artilugios" ya es el nombre de las piezas.
-- **De dónde salen:** de ganar brotes, desde la primera victoria contra Melissa. Cada brote tiene su tope (10 más 3 por cada brote anterior: el 1 da 10 y el 6, 25). La primera victoria lo da entero; repetir da un 20 % (desde 0.30.16, el brote 6 da 18 la primera vez que se repite y 11 después). Solo al ganar, y sin azar. Más adelante, también del banco del taller (parte 3).
+- **De dónde salen:** de ganar brotes, desde la primera victoria contra Melissa. Cada brote tiene su tope (10 más 3 por cada brote anterior: el 1 da 10 y el 6, 25). La primera victoria lo da entero; repetir da un 20 % (desde 0.30.24, el brote 6 da 18 la primera vez que se repite y 11 después). Solo al ganar, y sin azar. Más adelante, también del banco del taller (parte 3).
 - **El Taller de Ada** se abre en el Invernadero al vencer a Melissa.
 
 | Mejora | Sin mejorar | Paso 1 | Paso 2 | Paso 3 | Paso 4 | Paso 5 | Precio de cada paso |
 |---|---|---|---|---|---|---|---|
 | Cuerda (recarga) | 4,0 s | 3,6 s | 3,2 s | 2,8 s | 2,3 s | 1,8 s | 15, 30, 50, 80 y 120 engranajes |
-| Virote (daño al primero; 0.30.14) | 50 | 73 | 105 | 152 | 221 | 420 | 15, 30, 50, 80 y 120 engranajes |
+| Virote (daño al primero; 0.30.22) | 50 | 73 | 105 | 152 | 221 | 420 | 15, 30, 50, 80 y 120 engranajes |
 
 - Los de detrás siguen llevándose un tercio del daño del virote, y sigue atravesando a 3.
 - **No es un nivel:** no lleva medallita ni el premio de cada 5 niveles (regla 14). Su ficha dice "Cuerda 2 de 5" y "Virote 1 de 5".
@@ -50,7 +50,7 @@ Cuánto pega (daño por segundo):
 | Para comparar: disparadora de nivel 5 | 61,2 | 61,2 |
 | Para comparar: disparadora de nivel 10 | 447,3 | 447,3 |
 
-Con todo comprado pega la mitad que una disparadora de nivel 10 contra un enemigo solo y la alcanza con la fila llena (números de 0.30.13 y 0.30.14, Carmine, 19 dic 2026; al diseñarla la igualaba contra uno y la doblaba con la fila).
+Con todo comprado pega la mitad que una disparadora de nivel 10 contra un enemigo solo y la alcanza con la fila llena (números de 0.30.21 y 0.30.22, Carmine, 19 dic 2026; al diseñarla la igualaba contra uno y la doblaba con la fila).
 
 **Ojo:** mientras las plantas sigan topadas en el nivel 5, una ballesta con todo comprado pega 3,8 veces lo que una disparadora al máximo, y 7,6 veces con la fila llena, por 150 monedas y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 590 engranajes, y hoy un brote repetido da 5. Si se nota demasiado antes de que las plantas lleguen al 10, se suben los precios de los pasos 4 y 5, no se tocan los números.
 
@@ -114,7 +114,7 @@ Decidido por Carmine:
 
 | Oficio | Qué da | Con n supervivientes | Tope |
 |---|---|---|---|
-| Semillero | Semillas, que se guardan en un cesto y hay que ir a recogerlas | 200 semillas por superviviente por cada ronda superada (0.30.10; antes, 3) | Cesto de 8000 (antes, 200); lleno, no produce más |
+| Semillero | Semillas, que se guardan en un cesto y hay que ir a recogerlas | 200 semillas por superviviente por cada ronda superada (0.30.18; antes, 3) | Cesto de 8000 (antes, 200); lleno, no produce más |
 | Exploradores | Al ganar un brote, quizá encuentran algo: más semillas | 15 % de posibilidades por superviviente; si sale, un 5 % más por superviviente | 60 % de posibilidades y un 25 % más |
 | Banco del taller | Engranajes, que se guardan en una caja y hay que ir a recogerlos | 1 engranaje por superviviente por cada 3 rondas superadas | Caja de 20 |
 | Recaderos | Durante un brote, Patty o Ada asoman a la izquierda con un "¡Hemos conseguido esto!" y monedas | 10 % de posibilidades por superviviente en cada preparación; 25 monedas por superviviente | 40 %, 100 monedas y 2 veces por brote |
@@ -165,7 +165,7 @@ Los oficios se abren según cuántos supervivientes hay:
 | Sitio: de 3 a 5, a 8, a 11 y a 15 | Semillas | 800, 1600, 3000 y 5000 |
 | Un puesto más en un oficio (del 3.º al 5.º) | Engranajes | 10, 20 y 40 |
 
-Al diseñarlo, el semillero con 4 supervivientes daba unas 84 semillas por brote de 8 rondas, un tercio de lo que da repetir el brote 6. Desde 0.30.10 (Carmine, 19 dic 2026) da 5600: es la mayor fuente de semillas del juego.
+Al diseñarlo, el semillero con 4 supervivientes daba unas 84 semillas por brote de 8 rondas, un tercio de lo que da repetir el brote 6. Desde 0.30.18 (Carmine, 19 dic 2026) da 5600: es la mayor fuente de semillas del juego.
 
 ### La dificultad no cuenta con el Refugio (RF-09)
 

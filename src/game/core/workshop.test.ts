@@ -46,7 +46,7 @@ describe('Taller de Ada: las mejoras de la ballesta (EN-03, EN-04)', () => {
     expect(CROSSBOW.fireIntervalMs).toBe(4000);
   });
 
-  it('el virote sube el dano de 50 a 420 en 5 pasos: un 45 % sobre el anterior y un 90 % en el 5 (0.30.14)', () => {
+  it('el virote sube el dano de 50 a 420 en 5 pasos: un 45 % sobre el anterior y un 90 % en el 5 (0.30.22)', () => {
     expect(upgradeSteps('bolt')).toBe(5);
     expect([0, 1, 2, 3, 4, 5].map((step) => upgradeValue('bolt', step))).toEqual([CROSSBOW.damage, 73, 105, 152, 221, 420]);
     expect(CROSSBOW.damage).toBe(50);

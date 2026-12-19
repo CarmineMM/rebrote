@@ -12,7 +12,7 @@
 export const GEAR_WHEEL = {
   /** Lo que cuesta fabricarla en el Taller, en engranajes, una vez y para siempre. */
   price: 40,
-  /** Dano a cada enemigo que cruza, en el nivel 1 (0.30.11, decidido por Carmine el 19 dic 2026; antes, 150, IG-06). */
+  /** Dano a cada enemigo que cruza, en el nivel 1 (0.30.19, decidido por Carmine el 19 dic 2026; antes, 150, IG-06). */
   damage: 375,
   /** Velocidad, en casillas por segundo: cruza el jardin de 9 columnas en algo mas de 2 s. */
   speed: 4,

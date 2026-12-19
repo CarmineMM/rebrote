@@ -171,7 +171,7 @@ describe('subir de nivel', () => {
     });
 
     it('el premio se queda: cada nivel parte de lo que dio el anterior', () => {
-      // 28 % por nivel normal, 80 % en el 5 y 135 % desde el 10, compuesto (0.30.13): nivel 5 = 1,28^3 x 1,8 = x3,77;
+      // 28 % por nivel normal, 80 % en el 5 y 135 % desde el 10, compuesto (0.30.21): nivel 5 = 1,28^3 x 1,8 = x3,77;
       // nivel 10 = x23,81.
       expect(levelBonus(4).damage).toBeCloseTo(1.28 ** 3 - 1);
       expect(levelBonus(5).damage).toBeCloseTo(1.28 ** 3 * 1.8 - 1);

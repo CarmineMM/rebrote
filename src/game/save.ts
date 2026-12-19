@@ -61,7 +61,7 @@ export const SAVE_KEY = 'partida';
  * (T-086) no cambia la forma: los brotes 2 y 3 pasan de 8 rondas a 7, y una guardada de antes cargaria en otra ronda. La 28
  * (T-081), los ingenios de Ada: sus huecos en el panel (`PowerSlot`, siempre en el nivel 1), las ruedas dentadas que ruedan
  * (`MatchState.wheels`) y los abrojos del tablero (`MatchState.caltrops`). La 29 (0.30.1), la ayuda de Boxer contra Brain (`MatchState.boxerHelp`).
- * La 30 (0.30.16), si el brote ya se habia vuelto a ganar (`MatchSeeds.replayed`).
+ * La 30 (0.30.24), si el brote ya se habia vuelto a ganar (`MatchSeeds.replayed`).
  * La 31 (0.31.0), los niveles de los ingenios: el de su hueco en el panel y lo que pinchan los abrojos (`Caltrops.dps`).
  */
 export const SAVE_VERSION = 31;

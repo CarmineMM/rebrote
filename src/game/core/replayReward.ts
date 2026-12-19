@@ -1,5 +1,5 @@
 /**
- * Lo que da volver a ganar un brote ya vencido (0.30.16). Decidido por Carmine el 19 dic 2026, con los numeros en
+ * Lo que da volver a ganar un brote ya vencido (0.30.24). Decidido por Carmine el 19 dic 2026, con los numeros en
  * `REPLAY_REWARD` de `balance`: desde el brote 5, un 75 % de lo que daria la primera vez hasta que se gana otra vez y un
  * 45 % de ahi en adelante. Vale para las semillas (`seeds.ts`) y los engranajes (`gears.ts`), no para los supervivientes
  * (`finds.ts`). Los brotes de antes siguen con su parte de siempre (`SEEDS.replayPercent` y `GEARS.replayPercent`).

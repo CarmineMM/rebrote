@@ -51,10 +51,10 @@ export const FUSION = {
  * `costStep` mas (75, 100, 125...), por canon, como infundir: una de 3 canones paga el triple.
  */
 export const LEVELING = {
-  /** Lo que crece el dano en cada nivel, sobre el del anterior (compuesto; 0.30.13, Carmine, 19 dic 2026: antes, 15 % y, hasta 0.30.8, 12,5 %). PROVISIONAL. */
+  /** Lo que crece el dano en cada nivel, sobre el del anterior (compuesto; 0.30.21, Carmine, 19 dic 2026: antes, 15 % y, hasta 0.30.8, 12,5 %). PROVISIONAL. */
   damagePerLevel: 0.28,
   /**
-   * Lo mismo en cada nivel con premio, en vez de `damagePerLevel`, uno por premio (0.30.13, Carmine, 19 dic 2026): un 80 % en
+   * Lo mismo en cada nivel con premio, en vez de `damagePerLevel`, uno por premio (0.30.21, Carmine, 19 dic 2026): un 80 % en
    * el 5 y un 135 % en el 10 y los que vengan. Antes, un 45 % y un 75 %. PROVISIONAL.
    */
   damagePerMilestone: [0.8, 1.35],
@@ -99,7 +99,7 @@ export const FIRE = {
   blastDamage: 200,
   /**
    * Dano por segundo de la quemadura entera de una disparadora de fuego de nivel 1, con los canones que tenga: crece con su
-   * nivel, no con sus canones (T-084, Carmine, 16 dic 2026: cuenta cada impacto, venga de la planta que venga). Desde 0.30.13
+   * nivel, no con sus canones (T-084, Carmine, 16 dic 2026: cuenta cada impacto, venga de la planta que venga). Desde 0.30.21
    * (Carmine, 19 dic 2026) empieza en 9 (antes, 8) y sigue creciendo como el dano de la disparadora (`LEVELING`). PROVISIONAL.
    */
   burnDps: 9,

@@ -35,7 +35,7 @@ export const WORKSHOP = {
   cord: [3600, 3200, 2800, 2300, 1800],
   /**
    * El virote: dano al primer enemigo que toca (sin mejorar, 50). Los de detras siguen llevandose un tercio. Cada paso suma un
-   * 45 % sobre el anterior y el 5, un 90 % (compuesto, como las disparadoras, y redondeado; 0.30.14, Carmine, 19 dic 2026:
+   * 45 % sobre el anterior y el 5, un 90 % (compuesto, como las disparadoras, y redondeado; 0.30.22, Carmine, 19 dic 2026:
    * antes, 15 mas por paso, hasta 125).
    */
   bolt: [73, 105, 152, 221, 420],

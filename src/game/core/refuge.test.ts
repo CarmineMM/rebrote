@@ -220,7 +220,7 @@ describe('Refugio: montar puestos con engranajes (RF-08)', () => {
 });
 
 describe('Refugio: el semillero y su cesto (RF-11, SV-04)', () => {
-  it('200 semillas por superviviente por ronda superada (0.30.10): 2 en el semillero y 7 rondas dan 2800; 3, 4200', () => {
+  it('200 semillas por superviviente por ronda superada (0.30.18): 2 en el semillero y 7 rondas dan 2800; 3, 4200', () => {
     expect(REFUGE.seedbed.perRound).toBe(200);
     expect(seedbedYield({ seedbed: 2 }, 7)).toBe(2800);
     expect(seedbedYield({ seedbed: 3 }, 7)).toBe(4200);

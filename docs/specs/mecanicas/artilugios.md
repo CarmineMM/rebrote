@@ -32,7 +32,7 @@ Decisiones BA-01 a BA-10 cerradas por Carmine el 13 dic 2026, con la recomendaci
 | Velocidad del virote | 9 casillas/s | Bala: 6 |
 | Desmontarla | Devuelve 75 | |
 
-Daño por segundo (desde T-070, 14 dic 2026): 12,5 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 5, 61,2 desde 0.30.13) y 25 con la fila llena. Por moneda, contra uno solo vale menos que una disparadora de nivel 1; su ventaja es la fila (con dos en fila ya le gana a la de nivel 1, 16,7), con el tope de BA-01, y ni con la fila llena llega a una de nivel 5. Antes de T-070, con 2,4 s, hacía 20,8 y 41,7.
+Daño por segundo (desde T-070, 14 dic 2026): 12,5 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 5, 61,2 desde 0.30.21) y 25 con la fila llena. Por moneda, contra uno solo vale menos que una disparadora de nivel 1; su ventaja es la fila (con dos en fila ya le gana a la de nivel 1, 16,7), con el tope de BA-01, y ni con la fila llena llega a una de nivel 5. Antes de T-070, con 2,4 s, hacía 20,8 y 41,7.
 
 **En la simulación (T-064, 13 dic 2026, `npm run sim`):** los brotes 1 a 5 con el bot de referencia de cada uno, con y sin ballestas (una por carril). Las rondas casi no se acortan y los combates finales, algo: Brain de 47 a 41 s y Morris de 118 a 107 s. No es "tocha". Detalle en `../09-brote-6-melissa.md` ("La ballesta").
 
@@ -45,7 +45,7 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 | Cuerda (recarga) | 4,0 s | 3,6 s | 3,2 s | 2,8 s | 2,3 s | 1,8 s |
 | Virote (daño al primero) | 50 | 73 | 105 | 152 | 221 | 420 |
 
-- **Lo que sube el virote** (0.30.14, decidido por Carmine el 19 dic 2026): cada paso, un 45 % sobre el anterior, y el 5, un 90 %, en compuesto como las disparadoras (antes, 15 más por paso, hasta 125). La cadencia no cambia.
+- **Lo que sube el virote** (0.30.22, decidido por Carmine el 19 dic 2026): cada paso, un 45 % sobre el anterior, y el 5, un 90 %, en compuesto como las disparadoras (antes, 15 más por paso, hasta 125). La cadencia no cambia.
 - **Precio de cada paso** (EN-05): 15, 30, 50, 80 y 120 engranajes, igual en las dos; 590 todo el Taller.
 - **Los de detrás** siguen llevándose un tercio del daño del virote (con el virote entero, 140), y sigue atravesando a 3. Montarla cuesta lo mismo y tiene la misma vida.
 - **Se copian a la partida al empezarla** (EN-09), también al rejugar brotes anteriores (regla 15). Con el Taller cerrado, la ballesta es la de siempre.
@@ -71,7 +71,7 @@ Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 20
 | Dato en el nivel 1 (IG-06, IG-07) | Rueda dentada | Abrojos | Para comparar |
 |---|---|---|---|
 | Precio | 40 engranajes | 30 engranajes | Una mejora de la ballesta, de 15 a 120 |
-| Daño | 375 a cada enemigo que cruza, una vez (0.30.11, decidido por Carmine el 19 dic 2026; antes, 150) | 40 por segundo a quien los pisa | Granada: 600 en su alcance |
+| Daño | 375 a cada enemigo que cruza, una vez (0.30.19, decidido por Carmine el 19 dic 2026; antes, 150) | 40 por segundo a quien los pisa | Granada: 600 en su alcance |
 | Alcance | Su carril entero, a 4 casillas/s | Tres casillas de una columna | Muro de hielo: tres casillas, 45 s |
 | Dura | Lo que tarda en cruzar (unos 2,5 s) | 45 s | |
 

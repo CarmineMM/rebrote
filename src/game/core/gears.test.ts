@@ -7,7 +7,7 @@ import { settleSeeds } from './seeds';
 
 /**
  * Engranajes (T-073, EN-02 y EN-06): la moneda del Taller de Ada. Cada brote tiene su tope, la primera victoria lo da
- * entero y repetir un 20 % (desde el brote 5, el 75 % la primera vez y el 45 % despues, 0.30.16); solo al ganar, sin azar, y desde la primera victoria contra Melissa, que abre el Taller.
+ * entero y repetir un 20 % (desde el brote 5, el 75 % la primera vez y el 45 % despues, 0.30.24); solo al ganar, sin azar, y desde la primera victoria contra Melissa, que abre el Taller.
  */
 const LOW = () => 0;
 const HIGH = () => 0.999_999;
@@ -37,7 +37,7 @@ describe('engranajes: lo que da cada brote (EN-02)', () => {
     }
   });
 
-  it('desde el brote 5, repetir da el 75 % la primera vez y el 45 % despues, hacia abajo (0.30.16)', () => {
+  it('desde el brote 5, repetir da el 75 % la primera vez y el 45 % despues, hacia abajo (0.30.24)', () => {
     expect([gearsFor('michelangelo', true), gearsFor('michelangelo', true, true)]).toEqual([16, 9]);
     expect([gearsFor('melissa', true), gearsFor('melissa', true, true)]).toEqual([18, 11]);
     expect([gearsFor('chernobyl', true), gearsFor('chernobyl', true, true)]).toEqual([21, 12]);

@@ -5,14 +5,14 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
 | 0.31.0 | 19 dic 2026 | — | La rueda dentada y los abrojos tienen 5 niveles, que se mejoran con engranajes en el Taller de Ada: un 45 % más de daño por nivel y un 95 % en el 5 (la rueda, de 375 a 1238; los abrojos, de 40 a 132 por segundo). El progreso guardado de antes se descarta (`PROGRESS_VERSION` 15). |
-| 0.30.16 | 19 dic 2026 | — | Desde el brote 5, repetirlo da un 75 % de las semillas y los engranajes de la primera vez y, cuando ya se ha vuelto a ganar, un 45 % (antes, en torno al 20 %). Los supervivientes se encuentran igual. El progreso guardado de antes se descarta (`PROGRESS_VERSION` 14). |
-| 0.30.15 | 19 dic 2026 | — | La ruta de brotes ya no dice cuántos supervivientes quedan por encontrar ni cuántos se unen al vencer: se descubre jugando. |
-| 0.30.14 | 19 dic 2026 | — | El virote de la ballesta pega más con cada mejora: un 45 % sobre la anterior y un 90 % en la quinta (de 50 a 420; antes, hasta 125). La cadencia no cambia. |
-| 0.30.13 | 19 dic 2026 | — | Las disparadoras suben mucho más con el nivel: un 28 % de daño por nivel, un 80 % en el 5 y un 135 % en el 10 (compuesto: x3,77 en el nivel 5 y x23,81 en el 10). La quemadura empieza en 9 por segundo (antes, 8) y crece igual. |
-| 0.30.12 | 19 dic 2026 | — | Las tropas del brote 7 salen con los niveles del brote 6 (del 4 al 9 según la ronda; antes, del 8 al 10) y el Brick, del 4 al 7. |
-| 0.30.11 | 19 dic 2026 | — | La rueda dentada hace 375 de daño (antes, 150); la granada, 600 en el nivel 1 (antes, 400; 4560 en el 10); y el muro de hielo dura 45 s (antes, 30). Los precios no cambian. |
-| 0.30.10 | 19 dic 2026 | — | El semillero da 200 semillas por superviviente y ronda superada (antes, 3), y en su cesto caben 8000 (antes, 200). |
-| 0.30.9 | 19 dic 2026 | — | En el móvil, la barra de vida del jefe va pegada a la derecha y ya no tapa "¡Que vengan!"; y la tarjeta de los avisos y los comentarios mide lo que su texto, sin hueco a la derecha. |
+| 0.30.24 | 19 dic 2026 | — | Desde el brote 5, repetirlo da un 75 % de las semillas y los engranajes de la primera vez y, cuando ya se ha vuelto a ganar, un 45 % (antes, en torno al 20 %). Los supervivientes se encuentran igual. El progreso guardado de antes se descarta (`PROGRESS_VERSION` 14). |
+| 0.30.23 | 19 dic 2026 | — | La ruta de brotes ya no dice cuántos supervivientes quedan por encontrar ni cuántos se unen al vencer: se descubre jugando. |
+| 0.30.22 | 19 dic 2026 | — | El virote de la ballesta pega más con cada mejora: un 45 % sobre la anterior y un 90 % en la quinta (de 50 a 420; antes, hasta 125). La cadencia no cambia. |
+| 0.30.21 | 19 dic 2026 | — | Las disparadoras suben mucho más con el nivel: un 28 % de daño por nivel, un 80 % en el 5 y un 135 % en el 10 (compuesto: x3,77 en el nivel 5 y x23,81 en el 10). La quemadura empieza en 9 por segundo (antes, 8) y crece igual. |
+| 0.30.20 | 19 dic 2026 | — | Las tropas del brote 7 salen con los niveles del brote 6 (del 4 al 9 según la ronda; antes, del 8 al 10) y el Brick, del 4 al 7. |
+| 0.30.19 | 19 dic 2026 | — | La rueda dentada hace 375 de daño (antes, 150); la granada, 600 en el nivel 1 (antes, 400; 4560 en el 10); y el muro de hielo dura 45 s (antes, 30). Los precios no cambian. |
+| 0.30.18 | 19 dic 2026 | — | El semillero da 200 semillas por superviviente y ronda superada (antes, 3), y en su cesto caben 8000 (antes, 200). |
+| 0.30.17 | 19 dic 2026 | — | En el móvil, la barra de vida del jefe va pegada a la derecha y ya no tapa "¡Que vengan!"; y la tarjeta de los avisos y los comentarios mide lo que su texto, sin hueco a la derecha. |
 | 0.30.8 | 18 dic 2026 | — | Las disparadoras suben más con el nivel: un 15 % de daño por nivel, un 45 % en el 5 y un 75 % en el 10 (compuesto: x2,21 en el nivel 5 y x6,75 en el 10). |
 | 0.30.7 | 18 dic 2026 | — | La granada, más fuerte: 400 de daño en el nivel 1 y cada nivel suma un 35 %, un 75 % desde el 5 y un 180 % en el 10 (3040 en el nivel 10). |
 | 0.30.6 | 18 dic 2026 | — | El muro de hielo, más duro: 400 de vida por bloque en el nivel 1 y cada nivel suma un 45 %, un 50 % desde el 5 y un 60 % en el 10 (2180 en el nivel 10). |

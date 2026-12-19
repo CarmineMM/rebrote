@@ -6,7 +6,7 @@
  *
  * Decidido el 21 nov 2026 (C-01 a C-05), con los valores en `SEEDS` de `balance.ts`:
  * - Cada recompensa es un azar entre un porcentaje y otro de su tope, nunca un valor fijo (C-02).
- * - En un brote ya vencido el azar da mucho menos (C-03). Desde 0.30.16, del brote 5 en adelante da una parte de lo que
+ * - En un brote ya vencido el azar da mucho menos (C-03). Desde 0.30.24, del brote 5 en adelante da una parte de lo que
  *   daria la primera vez: el 75 % al repetirlo por primera vez y el 45 % despues (`replayReward.ts`).
  * - Al perder se cobra, pero poco (C-04).
  * - Al ganar, cuantos mas corazones quedan, mas se cobra: un porcentaje de lo ganado (C-05).
@@ -38,7 +38,7 @@ export interface SeedPayout {
   readonly won: boolean;
   /** El brote ya estaba vencido al empezar la partida (C-03). */
   readonly replay: boolean;
-  /** La parte, en %, de lo que daria la primera vez (0.30.16): desde el brote 5 al repetirlo. Null si no toca. */
+  /** La parte, en %, de lo que daria la primera vez (0.30.24): desde el brote 5 al repetirlo. Null si no toca. */
   readonly replayPercent: number | null;
   /** Rondas superadas que dieron semillas (la del jefe no cuenta: da `bossSeeds`). */
   readonly rounds: number;
@@ -121,7 +121,7 @@ export interface SettleContext {
 export interface MatchSeeds extends ReplayStanding {
   /** El brote ya estaba vencido al empezar (C-03): todo da menos. No cambia aunque se venza en otra pestana. */
   readonly replay: boolean;
-  /** Y ya se habia vuelto a ganar (0.30.16): desde el brote 5, da menos que la primera vez que se repite. */
+  /** Y ya se habia vuelto a ganar (0.30.24): desde el brote 5, da menos que la primera vez que se repite. */
   readonly replayed: boolean;
   /** Rondas superadas que ya sumaron. */
   readonly rounds: number;

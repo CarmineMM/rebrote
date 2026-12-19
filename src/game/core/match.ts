@@ -202,7 +202,7 @@ export interface MatchState {
  * disparadoras (T-023); sin el, el 1. `carried`, lo que trae desbloqueado de brotes posteriores ya vencidos (ES-03,
  * `carriedFeatures`); sin el, nada. `upgrades`, las mejoras del Taller de Ada para sus ballestas (T-073); sin ellas, ninguna.
  * `jobs`, el reparto del Refugio (T-075); sin el, nadie trabaja. `research`, lo investigado en la mesa (T-083); sin ello, nada.
- * `replayed`, si el brote ya se habia vuelto a ganar (0.30.16): desde el 5, da menos que la primera vez que se repite.
+ * `replayed`, si el brote ya se habia vuelto a ganar (0.30.24): desde el 5, da menos que la primera vez que se repite.
  */
 export function createMatch(
   balance?: number,

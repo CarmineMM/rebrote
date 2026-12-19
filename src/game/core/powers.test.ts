@@ -187,7 +187,7 @@ describe('granada (O-04)', () => {
   const cell = { lane: 2, col: 5 };
   const center = cell.col + 0.5;
 
-  it('alcanza mas que la mina y hace el triple de su dano de fuego (0.30.11)', () => {
+  it('alcanza mas que la mina y hace el triple de su dano de fuego (0.30.19)', () => {
     expect(GRENADE.blastRadius).toBeGreaterThan(MINE.blastRadius);
     expect(GRENADE.damage).toBe(600);
     expect(GRENADE.damage).toBe(FIRE.blastDamage * 3);

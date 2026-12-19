@@ -65,7 +65,7 @@ export const PROGRESS_KEY = 'progreso';
  * 11 (T-083): lo investigado en la mesa (`research`); el nivel base llega hasta el 10.
  * 12 (T-081): los ingenios de Ada fabricados en su Taller (`devices`), que tambien se pueden llevar (`carried`).
  * 13 (0.30.3): las derrotas seguidas en cada brote (`losses`) y donde ya ayudaron Patty y Boxer (`helped`).
- * 14 (0.30.16): los brotes que ya se volvieron a ganar (`replayed`).
+ * 14 (0.30.24): los brotes que ya se volvieron a ganar (`replayed`).
  * 15 (0.31.0): los ingenios de Ada, con su nivel (`devices`).
  */
 export const PROGRESS_VERSION = 15;
@@ -82,7 +82,7 @@ export interface Progress extends Wallet, WorkshopWallet, RefugeWallet, Research
    */
   readonly defeated: readonly string[];
   /**
-   * Brotes que, ya vencidos, se volvieron a ganar al menos una vez (0.30.16), en orden: desde el 5, la primera repeticion da
+   * Brotes que, ya vencidos, se volvieron a ganar al menos una vez (0.30.24), en orden: desde el 5, la primera repeticion da
    * mas que las siguientes (`core/replayReward.ts`).
    */
   readonly replayed: readonly string[];
@@ -172,7 +172,7 @@ export function recordDefeat(progress: Progress, id: string): Progress {
   return isOutbreakDefeated(progress, id) ? progress : { ...progress, defeated: [...progress.defeated, id] };
 }
 
-/** Apunta que el brote `id`, ya vencido, se volvio a ganar (0.30.16). Si ya lo estaba, devuelve el mismo progreso. */
+/** Apunta que el brote `id`, ya vencido, se volvio a ganar (0.30.24). Si ya lo estaba, devuelve el mismo progreso. */
 export function recordReplayWin(progress: Progress, id: string): Progress {
   return progress.replayed.includes(id) ? progress : { ...progress, replayed: [...progress.replayed, id] };
 }
@@ -241,7 +241,7 @@ function without(record: Readonly<Record<string, number>>, key: string): Record<
 
 /**
  * Apunta el cobro de una partida acabada en el brote `outbreak` (T-020): lo de `recordMatchEnd`, las derrotas seguidas
- * (`recordLossStreak`, 0.30.3), si se volvio a ganar (`recordReplayWin`, 0.30.16) y, si al ganar llega gente al Refugio (T-076), la hace entrar (o esperar de camino) y suma
+ * (`recordLossStreak`, 0.30.3), si se volvio a ganar (`recordReplayWin`, 0.30.24) y, si al ganar llega gente al Refugio (T-076), la hace entrar (o esperar de camino) y suma
  * el encontrado a los de su brote.
  */
 export function recordPayout(progress: Progress, outbreak: string, payout: SeedPayout): Progress {

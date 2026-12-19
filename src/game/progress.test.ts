@@ -483,7 +483,7 @@ describe('progreso permanente: engranajes y Taller de Ada (T-073)', () => {
     expect(keeperOn(store).settleMatch(won('creeper', true)).progress.gears).toBe(42);
   });
 
-  it('desde el brote 5, la primera repeticion ganada da el 75 % y queda apuntada; las demas, el 45 % (0.30.16)', () => {
+  it('desde el brote 5, la primera repeticion ganada da el 75 % y queda apuntada; las demas, el 45 % (0.30.24)', () => {
     const keeper = keeperOn(storeWith({ defeated: beaten('melissa') }));
     const again = (replayed: boolean) => {
       const match = won('melissa', true);
