@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { GEARS, OUTBREAKS } from '../config/balance';
+import { GEARS, OUTBREAKS, REPLAY_REWARD } from '../config/balance';
 import { addGears, gearCap, gearPayout, gearsFor, isWorkshopOpen, opensWorkshop, sanitizeGears, WORKSHOP_OUTBREAK } from './gears';
 import { createMatch, type MatchState } from './match';
-import { outbreakIndex, type OutbreakId } from './outbreaks';
+import { outbreakIndex, outbreakNumber, type OutbreakId } from './outbreaks';
 import { settleSeeds } from './seeds';
 
 /**
  * Engranajes (T-073, EN-02 y EN-06): la moneda del Taller de Ada. Cada brote tiene su tope, la primera victoria lo da
- * entero y repetir un 20 %; solo al ganar, sin azar, y desde la primera victoria contra Melissa, que abre el Taller.
+ * entero y repetir un 20 % (desde el brote 5, el 75 % la primera vez y el 45 % despues, 0.30.16); solo al ganar, sin azar, y desde la primera victoria contra Melissa, que abre el Taller.
  */
 const LOW = () => 0;
 const HIGH = () => 0.999_999;
@@ -29,14 +29,18 @@ describe('engranajes: lo que da cada brote (EN-02)', () => {
     for (const { id } of OUTBREAKS) expect(gearCap(id)).toBe(GEARS.first + GEARS.perOutbreak * outbreakIndex(id));
   });
 
-  it('la primera victoria da el tope entero; repetir, un 20 % hacia abajo y al menos 1', () => {
+  it('la primera victoria da el tope entero; repetir uno del 1 al 4, un 20 % hacia abajo y al menos 1', () => {
     expect(gearsFor('melissa', false)).toBe(25);
-    expect(gearsFor('melissa', true)).toBe(5);
     expect(gearsFor('creeper', true)).toBe(2);
-    for (const { id } of OUTBREAKS) {
-      expect(gearsFor(id, true)).toBe(Math.max(1, Math.floor(gearCap(id) / 5)));
-      expect(gearsFor(id, true)).toBeLessThan(gearsFor(id, false));
+    for (const { id } of OUTBREAKS.filter((o) => outbreakNumber(o.id) < REPLAY_REWARD.from)) {
+      for (const replayed of [false, true]) expect(gearsFor(id, true, replayed)).toBe(Math.max(1, Math.floor(gearCap(id) / 5)));
     }
+  });
+
+  it('desde el brote 5, repetir da el 75 % la primera vez y el 45 % despues, hacia abajo (0.30.16)', () => {
+    expect([gearsFor('michelangelo', true), gearsFor('michelangelo', true, true)]).toEqual([16, 9]);
+    expect([gearsFor('melissa', true), gearsFor('melissa', true, true)]).toEqual([18, 11]);
+    expect([gearsFor('chernobyl', true), gearsFor('chernobyl', true, true)]).toEqual([21, 12]);
   });
 });
 
@@ -61,8 +65,9 @@ describe('engranajes: cuando se cobran (EN-06)', () => {
     expect(gearPayout('melissa', true, false, false)).toBe(25);
   });
 
-  it('con el Taller abierto, cada victoria da lo suyo: el tope la primera vez y el 20 % al repetir', () => {
-    expect(gearPayout('melissa', true, true, true)).toBe(5);
+  it('con el Taller abierto, cada victoria da lo suyo: el tope la primera vez y su parte al repetir', () => {
+    expect(gearPayout('melissa', true, true, true)).toBe(18);
+    expect(gearPayout('melissa', true, true, true, true)).toBe(11);
     expect(gearPayout('creeper', true, true, true)).toBe(2);
     expect(gearPayout('morris', true, false, true)).toBe(gearCap('morris'));
   });

@@ -65,8 +65,9 @@ export const PROGRESS_KEY = 'progreso';
  * 11 (T-083): lo investigado en la mesa (`research`); el nivel base llega hasta el 10.
  * 12 (T-081): los ingenios de Ada fabricados en su Taller (`devices`), que tambien se pueden llevar (`carried`).
  * 13 (0.30.3): las derrotas seguidas en cada brote (`losses`) y donde ya ayudaron Patty y Boxer (`helped`).
+ * 14 (0.30.16): los brotes que ya se volvieron a ganar (`replayed`).
  */
-export const PROGRESS_VERSION = 13;
+export const PROGRESS_VERSION = 14;
 
 /**
  * Las semillas, los poderes y los que se llevan son lo que la tienda mira y cambia (`Wallet`, `core/shop.ts`); los
@@ -79,6 +80,11 @@ export interface Progress extends Wallet, WorkshopWallet, RefugeWallet, Research
    * `OUTBREAKS`, T-018: el de su jefe).
    */
   readonly defeated: readonly string[];
+  /**
+   * Brotes que, ya vencidos, se volvieron a ganar al menos una vez (0.30.16), en orden: desde el 5, la primera repeticion da
+   * mas que las siguientes (`core/replayReward.ts`).
+   */
+  readonly replayed: readonly string[];
   /**
    * Secuencias de viñetas de la historia que ya vio, acabadas o saltadas (T-031, ADR-0019), por su nombre (`StoryId` de
    * `src/ui/story/stories.ts`), en el orden en que se vieron. Una vista no vuelve a salir sola.
@@ -133,6 +139,7 @@ export interface Progress extends Wallet, WorkshopWallet, RefugeWallet, Research
 
 export const emptyProgress = (): Progress => ({
   defeated: [],
+  replayed: [],
   story: [],
   seeds: 0,
   powers: {},
@@ -162,6 +169,11 @@ export function isOutbreakDefeated(progress: Progress, id: string): boolean {
 /** Apunta el jefe del brote `id` como vencido. Si ya lo estaba, devuelve el mismo progreso. */
 export function recordDefeat(progress: Progress, id: string): Progress {
   return isOutbreakDefeated(progress, id) ? progress : { ...progress, defeated: [...progress.defeated, id] };
+}
+
+/** Apunta que el brote `id`, ya vencido, se volvio a ganar (0.30.16). Si ya lo estaba, devuelve el mismo progreso. */
+export function recordReplayWin(progress: Progress, id: string): Progress {
+  return progress.replayed.includes(id) ? progress : { ...progress, replayed: [...progress.replayed, id] };
 }
 
 /** Ya vio la secuencia `id` de la historia (T-031). */
@@ -228,12 +240,12 @@ function without(record: Readonly<Record<string, number>>, key: string): Record<
 
 /**
  * Apunta el cobro de una partida acabada en el brote `outbreak` (T-020): lo de `recordMatchEnd`, las derrotas seguidas
- * (`recordLossStreak`, 0.30.3) y, si al ganar llega gente al Refugio (T-076), la hace entrar (o esperar de camino) y suma
+ * (`recordLossStreak`, 0.30.3), si se volvio a ganar (`recordReplayWin`, 0.30.16) y, si al ganar llega gente al Refugio (T-076), la hace entrar (o esperar de camino) y suma
  * el encontrado a los de su brote.
  */
 export function recordPayout(progress: Progress, outbreak: string, payout: SeedPayout): Progress {
   const ended = recordLossStreak(
-    recordMatchEnd(progress, payout.won ? outbreak : null, payout.total, payout.giftSeeds > 0 ? outbreak : null, payout.gears, payout.seedbed, payout.bench),
+    recordMatchEnd(payout.won && payout.replay ? recordReplayWin(progress, outbreak) : progress, payout.won ? outbreak : null, payout.total, payout.giftSeeds > 0 ? outbreak : null, payout.gears, payout.seedbed, payout.bench),
     outbreak,
     payout,
   );
@@ -292,6 +304,7 @@ function sanitize(data: Record<string, unknown>): Progress {
   const research = sanitizeResearch(data.research);
   return {
     defeated: names(data.defeated),
+    replayed: names(data.replayed),
     story: names(data.story),
     seeds: seedBalance(data.seeds),
     powers,

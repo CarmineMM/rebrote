@@ -103,7 +103,7 @@ describe('semillas: cada recompensa, al azar entre un porcentaje y otro de su to
 describe('semillas: lo que llevan las rondas de la partida (T-020)', () => {
   it('una partida empieza sin nada sumado ni cobrado, y sabe si su brote ya estaba vencido', () => {
     expect(createMatch().seeds).toEqual(newMatchSeeds(false));
-    expect(createMatch(undefined, 0, FIRST_OUTBREAK, true).seeds).toEqual({ replay: true, rounds: 0, earned: 0, payout: null });
+    expect(createMatch(undefined, 0, FIRST_OUTBREAK, true).seeds).toEqual({ replay: true, replayed: false, rounds: 0, earned: 0, payout: null });
   });
 
   it('cada ronda superada suma lo suyo y cuenta una ronda mas; la 1 del brote 1, tambien el premio de estreno (T-047)', () => {
@@ -112,7 +112,7 @@ describe('semillas: lo que llevan las rondas de la partida (T-020)', () => {
     expect(first.bonus).toBe(SEEDS.round);
     const second = creditRound({ ...first.state, round: createMatch(undefined, 1).round }, LOW);
     expect(second.bonus).toBe(0);
-    expect(second.state.seeds).toEqual({ replay: false, rounds: 2, earned: 2 * SEEDS.round + 37, payout: null });
+    expect(second.state.seeds).toEqual({ replay: false, replayed: false, rounds: 2, earned: 2 * SEEDS.round + 37, payout: null });
   });
 
   it('no modifica el estado recibido', () => {
@@ -138,6 +138,7 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
     expect(won.seeds.payout).toEqual({
       won: true,
       replay: false,
+      replayPercent: null,
       rounds,
       roundSeeds,
       bossSeeds: SEEDS.boss,
@@ -176,6 +177,7 @@ describe('semillas: lo que se cobra al acabar (T-020, C-04 y C-05)', () => {
     expect(lost.seeds.payout).toEqual({
       won: false,
       replay: false,
+      replayPercent: null,
       rounds: 4,
       roundSeeds: 5 * SEEDS.round,
       bossSeeds: 0,

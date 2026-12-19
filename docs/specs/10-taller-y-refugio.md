@@ -9,9 +9,9 @@ Lo construyen T-073 a T-077 y, los ingenios de Ada, T-081.
 ## Cómo está hoy la economía (comprobado en 0.21.7)
 
 - **Monedas:** las de la partida. Se gastan en sembrar y montar, y no salen de ella.
-- **Semillas:** lo que el jugador se lleva. Las dan las rondas y el jefe; cada recompensa es un azar entre el 75 y el 100 % de su tope la primera vez y entre el 15 y el 25 % al repetir un brote ya vencido (`SEEDS`, `src/game/config/balance/match.ts`). Los corazones que quedan suman un 10 % cada uno.
+- **Semillas:** lo que el jugador se lleva. Las dan las rondas y el jefe; cada recompensa es un azar entre el 75 y el 100 % de su tope la primera vez y entre el 15 y el 25 % al repetir un brote ya vencido (desde 0.30.16, del brote 5 en adelante, el 75 % de lo de la primera vez y luego el 45 %: `REPLAY_REWARD`) (`SEEDS`, `src/game/config/balance/match.ts`). Los corazones que quedan suman un 10 % cada uno.
 - **En qué se gastan:** inventos del Laboratorio de Patty (45.900 semillas todo) y el nivel base de la disparadora (20.000 del 1 al 5).
-- **Cuánto da el brote 6** (cuentas a mano, con 3 corazones): unas 1200 semillas la primera vez y unas 275 al repetirlo.
+- **Cuánto da el brote 6** (cuentas a mano, con 3 corazones): unas 1200 semillas la primera vez y unas 275 al repetirlo (desde 0.30.16, unas 900 la primera repetición y unas 540 las demás).
 - La regla de siempre: repetir sirve, pero no vacía el Laboratorio en una tarde.
 
 ## Parte 1: los engranajes y el Taller de Ada (T-073)
@@ -26,7 +26,7 @@ Decidido por Carmine:
 Cómo queda:
 
 - **La moneda se llama engranajes** (en inglés, *Gears*). Ada lleva el nombre de quien programó una máquina de engranajes. "Artilugios" ya es el nombre de las piezas.
-- **De dónde salen:** de ganar brotes, desde la primera victoria contra Melissa. Cada brote tiene su tope (10 más 3 por cada brote anterior: el 1 da 10 y el 6, 25). La primera victoria lo da entero; repetir da un 20 % (el brote 6, 5). Solo al ganar, y sin azar. Más adelante, también del banco del taller (parte 3).
+- **De dónde salen:** de ganar brotes, desde la primera victoria contra Melissa. Cada brote tiene su tope (10 más 3 por cada brote anterior: el 1 da 10 y el 6, 25). La primera victoria lo da entero; repetir da un 20 % (desde 0.30.16, el brote 6 da 18 la primera vez que se repite y 11 después). Solo al ganar, y sin azar. Más adelante, también del banco del taller (parte 3).
 - **El Taller de Ada** se abre en el Invernadero al vencer a Melissa.
 
 | Mejora | Sin mejorar | Paso 1 | Paso 2 | Paso 3 | Paso 4 | Paso 5 | Precio de cada paso |

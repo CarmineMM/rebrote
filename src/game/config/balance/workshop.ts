@@ -6,15 +6,15 @@
 /**
  * Engranajes (T-073, EN-02, decidida por Carmine el 15 dic 2026): se ganan al vencer brotes, desde la primera victoria
  * contra Melissa. Cada brote tiene su tope (`first` mas `perOutbreak` por cada brote anterior: el 1, 10; el 6, 25). La
- * primera victoria lo da entero; repetir, `replayPercent` de el, hacia abajo y nunca menos de `replayMin`. Solo al ganar y
- * sin azar. PROVISIONAL.
+ * primera victoria lo da entero; repetir, `replayPercent` de el, hacia abajo y nunca menos de `replayMin` (desde el brote 5,
+ * lo de `REPLAY_REWARD`, en `match.ts`). Solo al ganar y sin azar. PROVISIONAL.
  */
 export const GEARS = {
   /** Tope del brote 1. */
   first: 10,
   /** Lo que sube el tope por cada brote anterior. */
   perOutbreak: 3,
-  /** Lo que da repetir un brote ya vencido, en % de su tope. */
+  /** Lo que da repetir un brote ya vencido, del 1 al 4, en % de su tope. Desde el 5, `REPLAY_REWARD`. */
   replayPercent: 20,
   /** Repetir un brote ya vencido nunca da menos. */
   replayMin: 1,

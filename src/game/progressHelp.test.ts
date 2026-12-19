@@ -94,7 +94,7 @@ describe('progreso permanente: la ayuda de Patty y Boxer (0.30.3)', () => {
   });
 
   it('un progreso de la version 12 (antes de la ayuda) se descarta (ADR-0014)', () => {
-    expect(PROGRESS_VERSION).toBe(13);
+    expect(PROGRESS_VERSION).toBeGreaterThanOrEqual(13);
     expect(decodeProgress(JSON.stringify({ ...emptyProgress(), version: 12, defeated: ['creeper'] }))).toBeNull();
   });
 });

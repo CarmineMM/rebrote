@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.30.16 | 19 dic 2026 | — | Desde el brote 5, repetirlo da un 75 % de las semillas y los engranajes de la primera vez y, cuando ya se ha vuelto a ganar, un 45 % (antes, en torno al 20 %). Los supervivientes se encuentran igual. El progreso guardado de antes se descarta (`PROGRESS_VERSION` 14). |
 | 0.30.15 | 19 dic 2026 | — | La ruta de brotes ya no dice cuántos supervivientes quedan por encontrar ni cuántos se unen al vencer: se descubre jugando. |
 | 0.30.14 | 19 dic 2026 | — | El virote de la ballesta pega más con cada mejora: un 45 % sobre la anterior y un 90 % en la quinta (de 50 a 420; antes, hasta 125). La cadencia no cambia. |
 | 0.30.13 | 19 dic 2026 | — | Las disparadoras suben mucho más con el nivel: un 28 % de daño por nivel, un 80 % en el 5 y un 135 % en el 10 (compuesto: x3,77 en el nivel 5 y x23,81 en el 10). La quemadura empieza en 9 por segundo (antes, 8) y crece igual. |

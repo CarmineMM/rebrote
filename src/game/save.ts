@@ -61,8 +61,9 @@ export const SAVE_KEY = 'partida';
  * (T-086) no cambia la forma: los brotes 2 y 3 pasan de 8 rondas a 7, y una guardada de antes cargaria en otra ronda. La 28
  * (T-081), los ingenios de Ada: sus huecos en el panel (`PowerSlot`, siempre en el nivel 1), las ruedas dentadas que ruedan
  * (`MatchState.wheels`) y los abrojos del tablero (`MatchState.caltrops`). La 29 (0.30.1), la ayuda de Boxer contra Brain (`MatchState.boxerHelp`).
+ * La 30 (0.30.16), si el brote ya se habia vuelto a ganar (`MatchSeeds.replayed`).
  */
-export const SAVE_VERSION = 29;
+export const SAVE_VERSION = 30;
 
 export interface SavedGame {
   readonly version: number;
@@ -423,6 +424,7 @@ function isMatchSeeds(value: unknown, outbreak: OutbreakId): boolean {
   return (
     isRecord(value) &&
     typeof value.replay === 'boolean' &&
+    typeof value.replayed === 'boolean' &&
     isInt(value.rounds, 0, roundCount(outbreak)) &&
     isInt(value.earned, 0) &&
     value.payout === null

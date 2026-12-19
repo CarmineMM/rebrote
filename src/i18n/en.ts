@@ -1034,6 +1034,7 @@ export const en: Dictionary = {
     scouts: (percent) => `Scouts (+${percent})`,
     none: 'Clear a round to take seeds home.',
     replay: 'Outbreak already beaten: fewer seeds.',
+    replayPercent: (percent) => `Outbreak replayed: it gives ${percent} of the reward.`,
     balance: (amount) => `You now have ${amount}`,
     pending: (amount, percent) => `Seeds this match: ${amount}. Paid when it ends; if you lose, only ${percent}.`,
     owned: 'Your seeds',
