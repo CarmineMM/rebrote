@@ -2,19 +2,20 @@
  * El Taller de Ada (T-073, ADR-0031): las mejoras de los artilugios, que se pagan con engranajes (`gears.ts`) y valen para
  * siempre. Hoy, las dos de la ballesta: la cuerda (recarga) y el virote (dano), de 5 pasos cada una (EN-03 a EN-05).
  *
- * No son niveles (EN-08): sin medallita ni premio de cada 5 niveles (regla 14), y por eso se cuentan en pasos. Se copian a
+ * El jugador las ve como niveles, del 1 al 6 (`upgradeLevel`, 0.31.6), sin medallita ni premio de cada 5 (regla 14); aqui son pasos. Se copian a
  * la partida al empezarla (EN-09, `MatchState.upgrades`), como el nivel base. Las reglas son puras, como las del nivel base
  * (`baseLevel.ts`): reciben lo que tiene el jugador y devuelven lo nuevo, o lo mismo si no se puede (dos clics seguidos
  * nunca cobran dos veces). Un artilugio nuevo trae sus mejoras anadiendolas a `UPGRADE_GADGET` y sus pasos a `WORKSHOP`;
  * lo que dan en la partida lo dice el artilugio (`crossbowStats`, `gadgets.ts`).
  *
  * Desde T-081 el Taller fabrica tambien los ingenios de Ada (la rueda dentada y los abrojos): se pagan con engranajes una vez
- * y para siempre, no tienen niveles (IG-08) y se llevan al brote como los inventos (`Wallet.carried`, IG-04).
+ * y para siempre y se llevan al brote como los inventos (`Wallet.carried`, IG-04). Desde 0.31.0 tienen niveles, del 1 al
+ * `DEVICES.maxLevel`, que se pagan aqui tambien con engranajes (`upgradeDevice`).
  */
-import { CALTROPS, CROSSBOW, GEAR_WHEEL, POWERS, WORKSHOP } from '../config/balance';
+import { CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, POWERS, WORKSHOP } from '../config/balance';
 import type { GadgetKind } from './gadgets';
-import { DEVICE_IDS, isDeviceId, type DeviceId, type PowerId } from './powers';
-import { inPanelOrder } from './shop';
+import { DEVICE_IDS, isLevelOf, type DeviceId, type PowerId } from './powers';
+import { inPanelOrder, type Devices } from './shop';
 
 /** Las mejoras que hay: la cuerda y el virote de la ballesta. */
 export type UpgradeId = 'cord' | 'bolt';
@@ -112,10 +113,10 @@ export function workshopTotal(): number {
 // ---------------------------------------------------------------------------
 // Los ingenios (T-081)
 
-/** Lo que mira y cambia el Taller al fabricar un ingenio: los engranajes, los ingenios que tiene y lo que lleva al brote. */
+/** Lo que mira y cambia el Taller al fabricar o mejorar un ingenio: los engranajes, los ingenios que tiene y lo que lleva al brote. */
 export interface DeviceWallet {
   readonly gears: number;
-  readonly devices: readonly DeviceId[];
+  readonly devices: Devices;
   readonly carried: readonly PowerId[];
 }
 
@@ -128,25 +129,61 @@ export function devicePrice(id: DeviceId): number {
 export type BuildBlocker = 'owned' | 'gears';
 
 export function buildBlocker(wallet: DeviceWallet, id: DeviceId): BuildBlocker | null {
-  if (wallet.devices.includes(id)) return 'owned';
+  if (wallet.devices[id] !== undefined) return 'owned';
   return wallet.gears < devicePrice(id) ? 'gears' : null;
 }
 
 /**
- * Fabrica el ingenio `id`: descuenta su precio y es suyo para siempre. Si cabe, va directo a lo que se lleva al siguiente
+ * Fabrica el ingenio `id`: descuenta su precio y es suyo para siempre, en el nivel 1. Si cabe, va directo a lo que se lleva al siguiente
  * brote, como un invento recien fabricado. Si no se puede, devuelve lo mismo (dos clics seguidos no cobran dos veces).
  */
 export function buildDevice<W extends DeviceWallet>(wallet: W, id: DeviceId): W {
   if (buildBlocker(wallet, id) !== null) return wallet;
-  const devices = DEVICE_IDS.filter((d) => d === id || wallet.devices.includes(d));
   const carried = wallet.carried.length < POWERS.maxCarried ? inPanelOrder([...wallet.carried, id]) : wallet.carried;
-  return { ...wallet, gears: wallet.gears - devicePrice(id), devices, carried };
+  return { ...wallet, gears: wallet.gears - devicePrice(id), devices: { ...wallet.devices, [id]: 1 }, carried };
 }
 
-/** Los ingenios de lo guardado en el progreso: solo los que existen, sin repetir y en su orden. */
-export function sanitizeDevices(value: unknown): DeviceId[] {
-  const listed: unknown[] = Array.isArray(value) ? value : [];
-  return DEVICE_IDS.filter((id) => listed.some((d) => isDeviceId(d) && d === id));
+/** Lo que cuesta subir un ingenio al nivel `level` (del 2 al maximo), en engranajes: igual en todos. */
+export function deviceLevelCost(level: number): number {
+  const price = DEVICES.levelPrices[level - 2];
+  if (price === undefined) throw new Error(`No hay nivel ${level} de ingenio`);
+  return price;
+}
+
+/** El siguiente nivel del ingenio `id` y su precio. Null si no lo tiene o ya esta en el maximo. */
+export function nextDeviceLevel(wallet: DeviceWallet, id: DeviceId): { level: number; cost: number } | null {
+  const level = wallet.devices[id];
+  if (level === undefined || level >= DEVICES.maxLevel) return null;
+  return { level: level + 1, cost: deviceLevelCost(level + 1) };
+}
+
+/** Por que no se puede mejorar un ingenio: aun no lo tiene, esta en el maximo o faltan engranajes. */
+export type DeviceUpgradeBlocker = 'not-owned' | 'max-level' | 'gears';
+
+export function deviceUpgradeBlocker(wallet: DeviceWallet, id: DeviceId): DeviceUpgradeBlocker | null {
+  if (wallet.devices[id] === undefined) return 'not-owned';
+  const next = nextDeviceLevel(wallet, id);
+  if (!next) return 'max-level';
+  return wallet.gears < next.cost ? 'gears' : null;
+}
+
+/** Sube un nivel el ingenio `id`: descuenta el precio del nivel nuevo. Si no se puede, devuelve lo mismo. */
+export function upgradeDevice<W extends DeviceWallet>(wallet: W, id: DeviceId): W {
+  const next = nextDeviceLevel(wallet, id);
+  if (deviceUpgradeBlocker(wallet, id) !== null || !next) return wallet;
+  return { ...wallet, gears: wallet.gears - next.cost, devices: { ...wallet.devices, [id]: next.level } };
+}
+
+/** ¿Hay algo que hacer con el ingenio `id` y se puede pagar ya? Fabricarlo o subirlo de nivel. */
+export function canImproveDevice(wallet: DeviceWallet, id: DeviceId): boolean {
+  return buildBlocker(wallet, id) === null || deviceUpgradeBlocker(wallet, id) === null;
+}
+
+/** Los ingenios de lo guardado en el progreso: solo los que existen, con un nivel que existe. Lo demas se pierde. */
+export function sanitizeDevices(value: unknown): Devices {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return {};
+  const saved = value as Record<string, unknown>;
+  return Object.fromEntries(DEVICE_IDS.filter((id) => isLevelOf(id, saved[id])).map((id) => [id, saved[id]]));
 }
 
 /** ¿Hay algun paso comprado? */

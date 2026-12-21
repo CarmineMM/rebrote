@@ -98,6 +98,32 @@ Un Brick de nivel 6 solo contra un carril armado (desde que pisa el césped hast
 
 El fuego y la ballesta lo resuelven claramente antes ("Un muro de vida aburrido"). La ballesta, además, les llega a los de detrás. El bot con ballestas no gana más porque gasta en ellas lo que no pone en disparadoras, y la suya no lleva mejoras.
 
+### Simulación (0.31.5, todas de nivel 4 y 5)
+
+El mismo bot (área y 3 cañones, sin ballestas ni investigación), 44 partidas por caso, con las disparadoras de 0.30.21. Se comparan los niveles del brote 6 en la escala nueva (tropas del 2 al 5 según la ronda, Brick del 2 al 4) con todas las tropas de nivel 4 y 5 y el Brick en el 4, lo que eligió Carmine el 21 dic 2026:
+
+| Nivel base | Niveles del brote 6 | Todas de nivel 4 y 5 (la de ahora) |
+|---|---|---|
+| 1 | 0 %, llega a la ronda 4 | 0 %, cae en la 1 |
+| 3 | 9 %, llega a la ronda 8 | 0 %, cae en la 2 |
+| 5 | 100 % | 100 % |
+
+El brote pide llegar con las disparadoras bien subidas en el vivero: es lo primero que se mira si resulta demasiado duro.
+
+### Simulación (0.30.20, niveles del brote 6)
+
+`npm run sim`, `-t "brote 7"`, el mismo bot (área y 3 cañones, sin ballestas), 10 partidas por caso, antes (tropas del 8 al 10) y después (los niveles del brote 6, 19 dic 2026):
+
+| Nivel base | Antes | Después |
+|---|---|---|
+| 1 | 0 de 10 (cae en la ronda 1) | 0 de 10 (llega a la 5 o la 6) |
+| 3 | 0 de 10 (cae en la 1 o la 2) | 0 de 10 (llega a la 6, la 7 o la 8; 4 llegan al jefe) |
+| 5 | 10 de 10 (14,4 min) | 10 de 10 (11,9 min) |
+
+Con ballestas y nivel base 5, de 4 a 5 de 10. Con nivel base 3 lo que queda duro es la pelea con Chernobyl, que no cambia.
+
+Con la disparadora y la quemadura de 0.30.21 (y la ballesta sin mejorar), nivel base 3 sigue en 0 de 10 y nivel base 5 gana 10 de 10 también con ballestas.
+
 ### Simulación (T-080)
 
 `npm run sim`, bloque "brote 7: Chernobyl, el Fundidor (T-080)" (`-t Fundidor`): el bot del brote (área, muros y 3 cañones) con la investigación del nivel 10, 10 partidas por caso. Contra el jefe no siembra en la escoria ni en lo que va a fundir, y lo de la casilla que brilla lo arranca o lo deja fundir un segundo antes de que llegue la fila, según le convenga (`smelterBot.ts`: arranca si lo que devuelve, en muros, aguantaría más que la pieza; así los muros se quedan, que compran tiempo, y las ballestas y lo recién sembrado se arrancan). Sus ballestas, sin mejorar o con las 5 de la cuerda y las 5 del virote (T-073).
@@ -184,11 +210,11 @@ Cómo queda:
 | Lo sembrado se recupera | Sí, se vuelve a sembrar | Sí | No: la casilla se pierde |
 | Qué lo contrarresta | Sembrar lejos de su camino | La ballesta y repartir | Los muros (lo paran un rato), la ballesta (pasa a su guardia) y arrancar a tiempo |
 
-## Rondas (niveles decididos por Carmine el 15 dic 2026, B7-04, y subidos el 16 dic 2026: ninguna tropa baja del 8; rondas y saldo, B7-03, el 16 dic 2026)
+## Rondas (niveles decididos por Carmine el 15 dic 2026, B7-04, subidos al 8 como mínimo el 16 dic 2026 bajados a los del brote 6 el 19 dic 2026 y todos 4 y 5 desde el 21 dic 2026; rondas y saldo, B7-03, el 16 dic 2026)
 
 8 rondas y 700 monedas al empezar, como el brote 6. Lo presenta Ada (B7-06): no desbloquea nada, pero el Brick pide su ballesta.
 
-Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelven llegan como dice la tabla, de nivel 4 y 5 desde 0.31.5 (Carmine, 21 dic 2026; antes, del 8 al 10, con la misma fuerza), con menos grupos que en el brote 6 para dejar sitio al Brick, que alarga las rondas. Desde T-079, el Brick llega como dice la tabla: en la ronda 1, solo en el carril del centro; desde la 2, las tropas que salen unos 10 s después por su carril lo alcanzan y se ponen a cubierto. La ronda 7 trae tres (dos por fuera y uno por el centro, más tarde). La ronda 8 trae su escolta y el jefe con su guardia desde T-080.
+Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelven llegan como dice la tabla, de nivel 4 y 5 desde 0.31.5 (Carmine, 21 dic 2026): la fuerza que tenían del 8 al 10, por encima de los niveles del brote 6 que llevó del 19 al 21, con menos grupos que en el brote 6 para dejar sitio al Brick, que alarga las rondas. Desde T-079, el Brick llega como dice la tabla: en la ronda 1, solo en el carril del centro; desde la 2, las tropas que salen unos 10 s después por su carril lo alcanzan y se ponen a cubierto. La ronda 7 trae tres (dos por fuera y uno por el centro, más tarde). La ronda 8 trae su escolta y el jefe con su guardia desde T-080.
 
 | Ronda | Lo que llega | Niveles |
 |---|---|---|

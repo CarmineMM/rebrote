@@ -1,6 +1,6 @@
 /**
  * Los ingenios de Ada (T-081): la rueda dentada y los abrojos, especiales de un uso que se lanzan desde el panel izquierdo
- * como los inventos de Patty (`powers.ts`), pero de madera, cuerda y metal y sin niveles (IG-08). Aqui, sus reglas: apuntar,
+ * como los inventos de Patty (`powers.ts`), pero de madera, cuerda y metal. Desde 0.31.0 tienen niveles. Aqui, sus reglas: apuntar,
  * lanzar o tirar (cada uso gasta una carga) y lo que hacen en cada paso del combate (`rollWheels` y `wearCaltrops`, que llama
  * `stepCombat`). La escena solo apunta, pinta y anima.
  * - **La rueda dentada** (IG-01, IG-06): nace en el camino de la izquierda del carril elegido y lo recorre entero hacia la
@@ -9,11 +9,11 @@
  *   camina por encima, sin pararlo; nadie los muerde, ahi no se siembra mientras estan y se gastan a los `CALTROPS.durationMs`.
  * Ninguno toca a lo que va por el aire o bajo tierra (IG-05); a los ocultos y a los jefes, si.
  */
-import { BOARD, CALTROPS, GEAR_WHEEL } from '../config/balance';
+import { BOARD, CALTROPS, DEVICES, GEAR_WHEEL } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
 import { isAsleep, isOutOfReach, onLawn, type CombatEvent, type Enemy } from './combat';
 import type { MatchState } from './match';
-import { iceWallCells, powerBlocker, spend, type PowerBlocker } from './powers';
+import { iceWallCells, powerBlocker, powerLevel, spend, tieredSum, type PowerBlocker } from './powers';
 import { isMolten } from './smelter';
 import { statueBlocks } from './statue';
 
@@ -33,11 +33,29 @@ export interface GearWheel {
 export interface Caltrops {
   readonly lane: number;
   readonly col: number;
+  /** Lo que quitan por segundo a quien los pisa: lo del nivel con que se tiraron (0.31.0). */
+  readonly dps: number;
   /** Lo que les queda antes de gastarse. */
   readonly ms: number;
 }
 
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
+
+// ---------------------------------------------------------------------------
+// Niveles (0.31.0)
+
+/** Lo que multiplica el nivel `level` el dano de un ingenio: los dos crecen igual (`DEVICES.damagePerLevel`), como la granada. */
+const deviceGrowth = (level: number): number => 1 + tieredSum(Math.min(level, DEVICES.maxLevel), DEVICES.damagePerLevel);
+
+/** Lo que quita la rueda dentada de nivel `level` a cada enemigo que cruza (entero). */
+export function wheelDamage(level: number): number {
+  return Math.round(GEAR_WHEEL.damage * deviceGrowth(level));
+}
+
+/** Lo que quitan por segundo los abrojos de nivel `level` a quien los pisa (entero). */
+export function caltropsDps(level: number): number {
+  return Math.round(CALTROPS.dps * deviceGrowth(level));
+}
 
 // ---------------------------------------------------------------------------
 // La rueda dentada (IG-06)
@@ -49,11 +67,11 @@ export function wheelBlocker(state: MatchState, lane: number): WheelBlocker | nu
   return powerBlocker(state, 'gearWheel') ?? (isOnBoard({ lane, col: 0 }) ? null : 'off-board');
 }
 
-/** Echa a rodar la rueda por el carril `lane`: nace en el camino de la izquierda. Gasta una carga. */
+/** Echa a rodar la rueda por el carril `lane`: nace en el camino de la izquierda, con el dano de su nivel. Gasta una carga. */
 export function launchWheel(state: MatchState, lane: number): MatchState {
   const blocker = wheelBlocker(state, lane);
   if (blocker) throw new Error(`No se puede echar a rodar la rueda: ${blocker}`);
-  const wheel: GearWheel = { id: state.nextId, lane, x: GEAR_WHEEL.startX, damage: GEAR_WHEEL.damage, hit: [] };
+  const wheel: GearWheel = { id: state.nextId, lane, x: GEAR_WHEEL.startX, damage: wheelDamage(powerLevel(state, 'gearWheel')), hit: [] };
   return spend({ ...state, wheels: [...state.wheels, wheel], nextId: state.nextId + 1 }, 'gearWheel');
 }
 
@@ -135,12 +153,13 @@ export interface CaltropsScattered {
   readonly cells: readonly Cell[];
 }
 
-/** Tira los abrojos apuntando a `cell`: uno por casilla, con su tiempo entero. Gasta una carga. */
+/** Tira los abrojos apuntando a `cell`: uno por casilla, con el dano de su nivel y su tiempo entero. Gasta una carga. */
 export function scatterCaltrops(state: MatchState, cell: Cell): CaltropsScattered {
   const blocker = caltropsBlocker(state, cell);
   if (blocker) throw new Error(`No se pueden tirar los abrojos: ${blocker}`);
   const cells = caltropsCells(cell);
-  const added = cells.map((c): Caltrops => ({ lane: c.lane, col: c.col, ms: CALTROPS.durationMs }));
+  const dps = caltropsDps(powerLevel(state, 'caltrops'));
+  const added = cells.map((c): Caltrops => ({ lane: c.lane, col: c.col, dps, ms: CALTROPS.durationMs }));
   return { state: spend({ ...state, caltrops: [...state.caltrops, ...added] }, 'caltrops'), cells };
 }
 
@@ -151,7 +170,7 @@ export function treads(patch: Pick<Caltrops, 'lane' | 'col'>, e: Enemy): boolean
 }
 
 /**
- * Los abrojos pierden `dtMs` de su tiempo y quitan `CALTROPS.dps` a quien los pisa (`treads`). Los de una casilla que se acaba
+ * Los abrojos pierden `dtMs` de su tiempo y quitan su `dps` a quien los pisa (`treads`). Los de una casilla que se acaba
  * de fundir (Chernobyl, `slag`) se funden con ella; los que acaban su tiempo, se gastan. Quien empieza a pisarlos en este paso
  * (su centro no estaba en la casilla al empezar, en `before`) lo cuenta su evento, para que suene. Los que caen, por `fall`.
  */
@@ -176,7 +195,7 @@ export function wearCaltrops(
       if (!treads(patch, e)) continue;
       const prior = was.get(e.id);
       if (!prior || !treads(patch, prior)) events.push({ type: 'caltropsStepped', enemyId: e.id, cell });
-      e.hp -= (CALTROPS.dps * Math.min(dtMs, patch.ms)) / 1000;
+      e.hp -= (patch.dps * Math.min(dtMs, patch.ms)) / 1000;
       if (e.hp <= 0) fall(e);
     }
     const ms = patch.ms - dtMs;
@@ -200,8 +219,8 @@ export function isCaltropsList(value: unknown): value is Caltrops[] {
     const key = `${(c as Cell).lane},${(c as Cell).col}`;
     if (seen.has(key)) return false;
     seen.add(key);
-    const ms = (c as Caltrops).ms;
-    return typeof ms === 'number' && ms > 0 && ms <= CALTROPS.durationMs;
+    const { dps, ms } = c as Caltrops;
+    return typeof dps === 'number' && dps > 0 && typeof ms === 'number' && ms > 0 && ms <= CALTROPS.durationMs;
   });
 }
 

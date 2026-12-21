@@ -124,7 +124,7 @@ function fireRateWeight(level: number): number {
 
 /**
  * Lo que da llegar al nivel `level` desde el anterior (T-035): dano y vida, sobre los del nivel anterior (compuesto: un
- * 15 % de dano, o, en los niveles con premio, un 45 % en el 5 y un 75 % desde el 10, y un 25 % de vida); cadencia, lo que
+ * 28 % de dano, o, en los niveles con premio, un 80 % en el 5 y un 135 % desde el 10, y un 25 % de vida); cadencia, lo que
  * suma sobre la de nivel 1.
  */
 export function levelStepBonus(level: number): LevelBonus {

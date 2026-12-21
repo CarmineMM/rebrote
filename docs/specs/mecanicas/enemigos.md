@@ -76,7 +76,7 @@ Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-0
   | Vida y daño, sin la fuerza de T-010 | ×1 | ×1,66 | ×2,50 | ×3,52 | ×5,29 | ×7,43 | ×15,7 | ×33,2 |
 
 - **Cómo se calcula:** la curva sigue siendo compuesta y por pasos, un 18,5 % en cada paso y un 27 % en los que tienen premio (5, 10...). Cada nivel desde el 2 vale dos pasos (`ENEMY_LEVELS.stepsPerLevel`).
-- **El mismo número no es la misma fuerza.** Una disparadora de nivel 5 hace unas 2,5 veces el daño por segundo de una de nivel 1, y un enemigo de nivel 5 tiene 5,3 veces la vida. La distancia crece después del 5 (unas 8,9 veces frente a 33 en el 10): los brotes nuevos suben de nivel despacio.
+- **El mismo número no es la misma fuerza.** Una disparadora de nivel 5 hace unas 4,3 veces el daño por segundo de una de nivel 1 (con la curva de 0.30.21), y un enemigo de nivel 5 tiene 5,3 veces la vida. En el nivel 10 casi se igualan: 31 veces frente a 33.
 - **Nivel máximo:** en los brotes 1 a 7 ninguna tropa pasa del 5. En los brotes 2 a 7, las escoltas de los jefes llevan el 5; en el brote 1, también. Para los brotes siguientes, el nivel de los enemigos se pregunta a Carmine antes de escribir sus tablas.
 - **Brote 1 (T-082, B6-03):** ninguna tropa al azar pasa del nivel 3 (`troopLevelCap` del brote); las copias de Creeper, tampoco (2 o 3).
 - El nivel sale al azar con los pesos de su ronda. Cada tabla da la misma fuerza media que tenía con los niveles de antes (entre paréntesis), con menos de un 1 % de diferencia; un test lo comprueba:
@@ -87,9 +87,9 @@ Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-0
   - `high`: del 2 al 5 (6, 37, 50 y 7 %; antes, del 5 al 9). Las últimas rondas de los brotes 2 a 6 (también los gusanos que suelta Morris).
   - `firstMid` y `firstLate` (T-082): solo el brote 1. `firstMid`, del 1 al 3 (30, 59 y 11 %; antes, del 1 al 5), en la ronda 4; `firstLate`, del 1 al 3 (17, 67 y 16 %; antes, del 2 al 5), en la 5 y la 6.
 - **Brote 5 (T-056, MI-11) y rondas 1 a 4 del 6:** ninguna tropa baja del nivel 2 y, de ahí, sube ronda a ronda: `from2to3` (60 y 40 %; antes, del 4 al 6) en la ronda 1 del brote 5, `from2to4` (38, 54 y 8 %; antes, del 4 al 7) en la 2, y `from2to4Strong` (21, 50 y 29 %; antes, del 4 al 8) en la 3; luego, `high`. El brote 6 usa `from2to4` en las rondas 1 y 2 y `from2to4Strong` en la 3 y la 4.
-- **Brote 7 (Carmine, 16 y 21 dic 2026):** todas las tropas son de nivel 4 o 5 (`from4to5`, 66 y 34 %; antes, del 8 al 10). El Brick, siempre el 4. La escolta de Chernobyl, el 5.
+- **Brote 7 (Carmine, 16 y 21 dic 2026):** todas las tropas son de nivel 4 o 5 (`from4to5`, 66 y 34 %), la fuerza que tenían del 8 al 10. El Brick, siempre el 4. La escolta de Chernobyl, el 5. Entre 0.30.20 (19 dic) y 0.31.5 llevó los niveles del brote 6; Carmine eligió volver a subirlo con las dos medidas delante (`../11-brote-7-chernobyl.md`, "Simulación (0.31.5)").
 - No tienen nivel los jefes.
-- **Simulación de la escala (0.31.5, 21 dic 2026):** unas 90 partidas por brote con el mismo bot y las mismas semillas, con los niveles de antes y con los nuevos. Misma ronda media, misma duración y mismo combate final (2 s de diferencia como mucho).
+- **Simulación de la escala (0.31.5, 21 dic 2026):** unas 90 partidas por brote con el mismo bot y las mismas semillas, con los niveles de antes y con los nuevos, y con las disparadoras de antes de 0.30.21. Misma ronda media, misma duración y mismo combate final (2 s de diferencia como mucho).
 
   | Brote | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
   |---|---|---|---|---|---|---|---|

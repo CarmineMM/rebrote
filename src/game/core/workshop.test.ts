@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { CALTROPS, CROSSBOW, GEAR_WHEEL, WORKSHOP } from '../config/balance';
+import { CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, WORKSHOP } from '../config/balance';
 import { boltDamage, crossbowStats } from './gadgets';
 import {
   buildBlocker,
   buildDevice,
   buyUpgrade,
+  canImproveDevice,
   devicePrice,
+  deviceUpgradeBlocker,
+  nextDeviceLevel,
+  upgradeDevice,
   sanitizeDevices,
   type DeviceWallet,
   hasUpgrades,
@@ -42,10 +46,11 @@ describe('Taller de Ada: las mejoras de la ballesta (EN-03, EN-04)', () => {
     expect(CROSSBOW.fireIntervalMs).toBe(4000);
   });
 
-  it('el virote sube el dano de 50 a 125 en 5 pasos', () => {
+  it('el virote sube el dano de 50 a 420 en 5 pasos: un 45 % sobre el anterior y un 90 % en el 5 (0.30.22)', () => {
     expect(upgradeSteps('bolt')).toBe(5);
-    expect([0, 1, 2, 3, 4, 5].map((step) => upgradeValue('bolt', step))).toEqual([CROSSBOW.damage, 65, 80, 95, 110, 125]);
+    expect([0, 1, 2, 3, 4, 5].map((step) => upgradeValue('bolt', step))).toEqual([CROSSBOW.damage, 73, 105, 152, 221, 420]);
     expect(CROSSBOW.damage).toBe(50);
+    expect(WORKSHOP.bolt).toEqual([1, 2, 3, 4, 5].map((step) => Math.round(50 * 1.45 ** Math.min(step, 4) * (step === 5 ? 1.9 : 1))));
   });
 
   it('cada lista de pasos va con su lista de precios', () => {
@@ -109,14 +114,14 @@ describe('Taller de Ada: lo que da en la partida (EN-04, EN-09)', () => {
 
   it('cada mejora cambia lo suyo, sola', () => {
     expect(crossbowStats({ cord: 3 })).toEqual({ fireIntervalMs: 2800, damage: CROSSBOW.damage });
-    expect(crossbowStats({ bolt: 3 })).toEqual({ fireIntervalMs: CROSSBOW.fireIntervalMs, damage: 95 });
-    expect(crossbowStats({ cord: 5, bolt: 5 })).toEqual({ fireIntervalMs: 1800, damage: 125 });
+    expect(crossbowStats({ bolt: 3 })).toEqual({ fireIntervalMs: CROSSBOW.fireIntervalMs, damage: 152 });
+    expect(crossbowStats({ cord: 5, bolt: 5 })).toEqual({ fireIntervalMs: 1800, damage: 420 });
   });
 
   it('el virote sigue atravesando con un tercio de su dano a los de detras (EN-04)', () => {
-    expect(boltDamage(0, 125)).toBe(125);
-    expect(boltDamage(1, 125)).toBeCloseTo(125 / 3);
-    expect(boltDamage(3, 80)).toBeCloseTo(80 / 3);
+    expect(boltDamage(0, 420)).toBe(420);
+    expect(boltDamage(1, 420)).toBeCloseTo(140);
+    expect(boltDamage(3, 105)).toBeCloseTo(35);
   });
 });
 
@@ -151,7 +156,7 @@ describe('Taller de Ada: lo guardado', () => {
 });
 
 describe('Taller de Ada: los ingenios (T-081)', () => {
-  const devices = (gears: number, owned: DeviceWallet['devices'] = [], carried: DeviceWallet['carried'] = []): DeviceWallet => ({ gears, devices: owned, carried });
+  const devices = (gears: number, owned: DeviceWallet['devices'] = {}, carried: DeviceWallet['carried'] = []): DeviceWallet => ({ gears, devices: owned, carried });
 
   it('cuestan lo suyo en engranajes (IG-06, IG-07)', () => {
     expect(devicePrice('gearWheel')).toBe(GEAR_WHEEL.price);
@@ -161,19 +166,41 @@ describe('Taller de Ada: los ingenios (T-081)', () => {
   it('se fabrican una vez y no se devuelven; sin engranajes, no', () => {
     expect(buildBlocker(devices(CALTROPS.price - 1), 'caltrops')).toBe('gears');
     const built = buildDevice(devices(100), 'caltrops');
-    expect(built).toEqual({ gears: 100 - CALTROPS.price, devices: ['caltrops'], carried: ['caltrops'] });
+    expect(built).toEqual({ gears: 100 - CALTROPS.price, devices: { caltrops: 1 }, carried: ['caltrops'] });
     expect(buildBlocker(built, 'caltrops')).toBe('owned');
     expect(buildDevice(built, 'caltrops')).toBe(built);
   });
 
   it('van a lo que se lleva solo si cabe (POWERS.maxCarried)', () => {
-    const full = devices(100, [], ['grenade', 'iceWall']);
+    const full = devices(100, {}, ['grenade', 'iceWall']);
     expect(buildDevice(full, 'gearWheel').carried).toEqual(['grenade', 'iceWall']);
-    expect(buildDevice(devices(100, [], ['grenade']), 'gearWheel').carried).toEqual(['grenade', 'gearWheel']);
+    expect(buildDevice(devices(100, {}, ['grenade']), 'gearWheel').carried).toEqual(['grenade', 'gearWheel']);
   });
 
-  it('lo guardado: solo los que existen, sin repetir y en su orden', () => {
-    expect(sanitizeDevices(['caltrops', 'nada', 'gearWheel', 'caltrops'])).toEqual(['gearWheel', 'caltrops']);
-    expect(sanitizeDevices('x')).toEqual([]);
+  it('se mejoran hasta el nivel 5: cada nivel cuesta lo que su paso de la ballesta (0.31.0)', () => {
+    expect(DEVICES).toMatchObject({ maxLevel: 5, levelPrices: WORKSHOP.prices.slice(1) });
+    let wallet = devices(300, { caltrops: 1 });
+    expect(nextDeviceLevel(wallet, 'caltrops')).toEqual({ level: 2, cost: 30 });
+    for (let level = 2; level <= 5; level++) wallet = upgradeDevice(wallet, 'caltrops');
+    expect(wallet).toEqual({ gears: 300 - 280, devices: { caltrops: 5 }, carried: [] });
+    expect(deviceUpgradeBlocker(wallet, 'caltrops')).toBe('max-level');
+    expect(upgradeDevice(wallet, 'caltrops')).toBe(wallet);
+  });
+
+  it('sin tenerlo o sin engranajes no se mejora; el rotulo avisa solo de lo que se puede pagar', () => {
+    expect(deviceUpgradeBlocker(devices(99), 'gearWheel')).toBe('not-owned');
+    const poor = devices(29, { gearWheel: 1 });
+    expect(deviceUpgradeBlocker(poor, 'gearWheel')).toBe('gears');
+    expect(upgradeDevice(poor, 'gearWheel')).toBe(poor);
+    expect(canImproveDevice(poor, 'gearWheel')).toBe(false);
+    expect(canImproveDevice(devices(30, { gearWheel: 1 }), 'gearWheel')).toBe(true);
+    expect(canImproveDevice(devices(GEAR_WHEEL.price), 'gearWheel')).toBe(true);
+    expect(canImproveDevice(devices(999, { gearWheel: 5 }), 'gearWheel')).toBe(false);
+  });
+
+  it('lo guardado: solo los que existen, con un nivel que existe', () => {
+    expect(sanitizeDevices({ caltrops: 5, nada: 2, gearWheel: 6 })).toEqual({ caltrops: 5 });
+    expect(sanitizeDevices(['caltrops'])).toEqual({});
+    expect(sanitizeDevices('x')).toEqual({});
   });
 });

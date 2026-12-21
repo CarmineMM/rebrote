@@ -44,8 +44,8 @@ import {
 } from './core/refuge';
 import { NO_RESEARCH, doResearch, sanitizeResearch, type ResearchId, type ResearchWallet } from './core/research';
 import { addSeeds, settleSeeds, type SeedPayout } from './core/seeds';
-import { buyPower, sanitizeCarried, sanitizeOwned, toggleCarried, upgradePower, type Wallet } from './core/shop';
-import { NO_UPGRADES, buildDevice, buyUpgrade, hasUpgrades, sanitizeDevices, sanitizeUpgrades, type UpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
+import { buyPower, sanitizeCarried, sanitizeOwned, toggleCarried, upgradePower, type Devices, type Wallet } from './core/shop';
+import { NO_UPGRADES, buildDevice, buyUpgrade, hasUpgrades, sanitizeDevices, sanitizeUpgrades, upgradeDevice, type UpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
 import { profiles } from './profiles';
 import type { SaveStore } from './storage';
 
@@ -65,8 +65,10 @@ export const PROGRESS_KEY = 'progreso';
  * 11 (T-083): lo investigado en la mesa (`research`); el nivel base llega hasta el 10.
  * 12 (T-081): los ingenios de Ada fabricados en su Taller (`devices`), que tambien se pueden llevar (`carried`).
  * 13 (0.30.3): las derrotas seguidas en cada brote (`losses`) y donde ya ayudaron Patty y Boxer (`helped`).
+ * 14 (0.30.24): los brotes que ya se volvieron a ganar (`replayed`).
+ * 15 (0.31.0): los ingenios de Ada, con su nivel (`devices`).
  */
-export const PROGRESS_VERSION = 13;
+export const PROGRESS_VERSION = 15;
 
 /**
  * Las semillas, los poderes y los que se llevan son lo que la tienda mira y cambia (`Wallet`, `core/shop.ts`); los
@@ -80,6 +82,11 @@ export interface Progress extends Wallet, WorkshopWallet, RefugeWallet, Research
    */
   readonly defeated: readonly string[];
   /**
+   * Brotes que, ya vencidos, se volvieron a ganar al menos una vez (0.30.24), en orden: desde el 5, la primera repeticion da
+   * mas que las siguientes (`core/replayReward.ts`).
+   */
+  readonly replayed: readonly string[];
+  /**
    * Secuencias de viñetas de la historia que ya vio, acabadas o saltadas (T-031, ADR-0019), por su nombre (`StoryId` de
    * `src/ui/story/stories.ts`), en el orden en que se vieron. Una vista no vuelve a salir sola.
    */
@@ -88,8 +95,8 @@ export interface Progress extends Wallet, WorkshopWallet, RefugeWallet, Research
   readonly seeds: number;
   /** Inventos fabricados en el Laboratorio de Patty (T-022) y su nivel, del 1 al maximo. */
   readonly powers: Readonly<Partial<Record<InventionId, number>>>;
-  /** Ingenios de Ada fabricados en su Taller con engranajes (T-081), sin nivel. */
-  readonly devices: readonly DeviceId[];
+  /** Ingenios de Ada fabricados en su Taller con engranajes (T-081) y su nivel (0.31.0). */
+  readonly devices: Devices;
   /**
    * Los que se llevan al siguiente brote (T-022, T-04), inventos e ingenios (T-081, IG-04): de los que tiene, en el orden del
    * panel y como mucho dos (O-02).
@@ -133,10 +140,11 @@ export interface Progress extends Wallet, WorkshopWallet, RefugeWallet, Research
 
 export const emptyProgress = (): Progress => ({
   defeated: [],
+  replayed: [],
   story: [],
   seeds: 0,
   powers: {},
-  devices: [],
+  devices: {},
   carried: [],
   baseLevel: NO_BASE_LEVEL,
   research: NO_RESEARCH,
@@ -162,6 +170,11 @@ export function isOutbreakDefeated(progress: Progress, id: string): boolean {
 /** Apunta el jefe del brote `id` como vencido. Si ya lo estaba, devuelve el mismo progreso. */
 export function recordDefeat(progress: Progress, id: string): Progress {
   return isOutbreakDefeated(progress, id) ? progress : { ...progress, defeated: [...progress.defeated, id] };
+}
+
+/** Apunta que el brote `id`, ya vencido, se volvio a ganar (0.30.24). Si ya lo estaba, devuelve el mismo progreso. */
+export function recordReplayWin(progress: Progress, id: string): Progress {
+  return progress.replayed.includes(id) ? progress : { ...progress, replayed: [...progress.replayed, id] };
 }
 
 /** Ya vio la secuencia `id` de la historia (T-031). */
@@ -228,12 +241,12 @@ function without(record: Readonly<Record<string, number>>, key: string): Record<
 
 /**
  * Apunta el cobro de una partida acabada en el brote `outbreak` (T-020): lo de `recordMatchEnd`, las derrotas seguidas
- * (`recordLossStreak`, 0.30.3) y, si al ganar llega gente al Refugio (T-076), la hace entrar (o esperar de camino) y suma
+ * (`recordLossStreak`, 0.30.3), si se volvio a ganar (`recordReplayWin`, 0.30.24) y, si al ganar llega gente al Refugio (T-076), la hace entrar (o esperar de camino) y suma
  * el encontrado a los de su brote.
  */
 export function recordPayout(progress: Progress, outbreak: string, payout: SeedPayout): Progress {
   const ended = recordLossStreak(
-    recordMatchEnd(progress, payout.won ? outbreak : null, payout.total, payout.giftSeeds > 0 ? outbreak : null, payout.gears, payout.seedbed, payout.bench),
+    recordMatchEnd(payout.won && payout.replay ? recordReplayWin(progress, outbreak) : progress, payout.won ? outbreak : null, payout.total, payout.giftSeeds > 0 ? outbreak : null, payout.gears, payout.seedbed, payout.bench),
     outbreak,
     payout,
   );
@@ -249,7 +262,7 @@ export function hasProgress(progress: Progress): boolean {
     progress.story.length > 0 ||
     progress.seeds > 0 ||
     Object.keys(progress.powers).length > 0 ||
-    progress.devices.length > 0 ||
+    Object.keys(progress.devices).length > 0 ||
     progress.baseLevel > NO_BASE_LEVEL ||
     progress.research.length > 0 ||
     Object.keys(progress.gifts).length > 0 ||
@@ -292,6 +305,7 @@ function sanitize(data: Record<string, unknown>): Progress {
   const research = sanitizeResearch(data.research);
   return {
     defeated: names(data.defeated),
+    replayed: names(data.replayed),
     story: names(data.story),
     seeds: seedBalance(data.seeds),
     powers,
@@ -445,6 +459,11 @@ export class ProgressKeeper {
   /** Taller de Ada (T-081): fabrica el ingenio `id` con engranajes, con las mismas garantias que la tienda. */
   buildDevice(id: DeviceId): ShopResult {
     return this.attempt((progress) => buildDevice(progress, id));
+  }
+
+  /** Taller de Ada (0.31.0): sube un nivel el ingenio `id` con engranajes, con las mismas garantias que la tienda. */
+  upgradeDevice(id: DeviceId): ShopResult {
+    return this.attempt((progress) => upgradeDevice(progress, id));
   }
 
   /** Refugio (T-075): amplia el sitio con semillas, con las mismas garantias que la tienda. */

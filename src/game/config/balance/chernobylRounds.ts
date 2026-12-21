@@ -17,7 +17,7 @@ const BRICK_LEVEL = { first: 4, second: 4, third: 4, last: 4 } as const;
  * el color de Chernobyl (`recruits`); sin los Lurker ni el Minstrel, porque la columna del Brick ya es bastante que aprender.
  * Llegan como dice la tabla de rondas de `docs/specs/11-brote-7-chernobyl.md`: Copycat, el escupidor en la 3, el Skipper en la
  * 4 y el acorazado en la 5; desde la 6, todo mezclado. Nivel: 4 o 5 (`from4to5`) en todas las rondas (Carmine,
- * 16 y 21 dic 2026; hasta 0.31.5, del 8 al 10, con la misma fuerza). El tope de nivel de las disparadoras
+ * 21 dic 2026: la fuerza que tenian del 8 al 10; del 19 al 21 llevaron los niveles del brote 6). El tope de nivel de las disparadoras
  * sigue en 5 (B7-05), salvo con la investigacion del nivel 10 (T-083).
  *
  * El Brick (T-079) llega en la ronda 1, solo en su carril, para verlo llegar, con nivel fijo (`BRICK_LEVEL`). Desde la 2, las

@@ -9,6 +9,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { OverloadInfo } from '../game/EventBus';
 import { formatPercent } from '../i18n';
+import { useSnugText } from './useSnugText';
 import { useText } from './useText';
 
 interface OverloadBarProps {
@@ -51,14 +52,26 @@ export function OverloadBar({ overload, round }: OverloadBarProps) {
         </span>
       </div>
       {round === 1 ? (
-        <p className="overload-hint">{t.hud.overload.hint}</p>
+        <p className="overload-hint">
+          <HintText text={t.hud.overload.hint} />
+        </p>
       ) : (
         hint && (
           <p className="overload-hint is-brief" onAnimationEnd={(event) => event.animationName === 'overload-hint-life' && setHint(false)}>
-            {t.hud.overload.hint}
+            <HintText text={t.hud.overload.hint} />
           </p>
         )
       )}
     </div>
+  );
+}
+
+/** La linea de ayuda, con la tarjeta a la medida de su texto. */
+function HintText({ text }: { text: string }) {
+  const ref = useSnugText<HTMLSpanElement>(text);
+  return (
+    <span ref={ref} className="overload-hint-text">
+      {text}
+    </span>
   );
 }

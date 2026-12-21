@@ -19,7 +19,7 @@ import { isJobs } from './core/refuge';
 import { isBoxerHelp } from './core/boxerHelp';
 import { isRunners } from './core/runners';
 import { boltCapacity } from './core/gadgets';
-import { chargesAt, isDeviceId, isPowerId, isPowerLevel } from './core/powers';
+import { chargesAt, isLevelOf, isPowerId } from './core/powers';
 import { isCaltropsList, isWheelList } from './core/devices';
 import { isFeature } from './core/rounds';
 import { sleepsOnBoard } from './core/sleepers';
@@ -61,9 +61,11 @@ export const SAVE_KEY = 'partida';
  * (T-086) no cambia la forma: los brotes 2 y 3 pasan de 8 rondas a 7, y una guardada de antes cargaria en otra ronda. La 28
  * (T-081), los ingenios de Ada: sus huecos en el panel (`PowerSlot`, siempre en el nivel 1), las ruedas dentadas que ruedan
  * (`MatchState.wheels`) y los abrojos del tablero (`MatchState.caltrops`). La 29 (0.30.1), la ayuda de Boxer contra Brain (`MatchState.boxerHelp`).
- * La 30 (0.31.5) no cambia la forma: los niveles de los enemigos cambian de escala, y los de una guardada de antes serian mas fuertes.
+ * La 30 (0.30.24), si el brote ya se habia vuelto a ganar (`MatchSeeds.replayed`).
+ * La 31 (0.31.0), los niveles de los ingenios: el de su hueco en el panel y lo que pinchan los abrojos (`Caltrops.dps`).
+ * La 32 (0.31.5) no cambia la forma: los niveles de los enemigos cambian de escala, y los de una guardada de antes serian mas fuertes.
  */
-export const SAVE_VERSION = 30;
+export const SAVE_VERSION = 32;
 
 export interface SavedGame {
   readonly version: number;
@@ -337,9 +339,7 @@ const isPowers = (value: unknown): boolean =>
     (slot) =>
       isRecord(slot) &&
       isPowerId(slot.id) &&
-      isPowerLevel(slot.level) &&
-      // Un ingenio de Ada (T-081) no tiene niveles: siempre el 1.
-      (!isDeviceId(slot.id) || slot.level === 1) &&
+      isLevelOf(slot.id, slot.level) &&
       isInt(slot.charges, 0, chargesAt(slot.id, slot.level)),
   ) &&
   new Set(value.map((slot: Data) => slot.id)).size === value.length;
@@ -424,6 +424,7 @@ function isMatchSeeds(value: unknown, outbreak: OutbreakId): boolean {
   return (
     isRecord(value) &&
     typeof value.replay === 'boolean' &&
+    typeof value.replayed === 'boolean' &&
     isInt(value.rounds, 0, roundCount(outbreak)) &&
     isInt(value.earned, 0) &&
     value.payout === null

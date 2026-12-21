@@ -49,10 +49,10 @@ describe('ficha de una disparadora', () => {
     const plant = { ...createPlant(shooter({ element: 'fire', cannons: 3, level: 5 })), hp: 412.4 };
     const info = shooterInfo(plant, cell, 5);
     expect(info).toMatchObject({ tone: 'fire', title: 'Disparadora de fuego', subtitle: '3 cañones fusionados', level: { value: 5, medalTier: 1 } });
-    // 20 x 3,5 (tres canones) x 2,21 (nivel 5, con su premio: 1,15^3 x 1,45, T-035 y 0.30.8) x 1,1 (fuego, T-069) = 169,8, en
-    // tres semillas. La quemadura no lleva el 10 % del fuego ni los canones: 8 x 2,21 = 17,6.
-    expect(stat(info, 'Daño')).toMatchObject({ value: '169,8 por disparo', note: '3 semillas de 56,6' });
-    expect(stat(info, 'Quemadura')).toMatchObject({ value: 'Hasta 17,6 por segundo', note: '5,9 por semilla, hasta 3 semillas; dura 3 s' });
+    // 20 x 3,5 (tres canones) x 3,77 (nivel 5, con su premio: 1,28^3 x 1,8, T-035 y 0.30.21) x 1,1 (fuego, T-069) = 290,7, en
+    // tres semillas. La quemadura no lleva el 10 % del fuego ni los canones: 9 x 3,77 = 34.
+    expect(stat(info, 'Daño')).toMatchObject({ value: '290,7 por disparo', note: '3 semillas de 96,9' });
+    expect(stat(info, 'Quemadura')).toMatchObject({ value: 'Hasta 34 por segundo', note: '11,3 por semilla, hasta 3 semillas; dura 3 s' });
     expect(info.hp).toEqual({ current: 413, max: 1013 }); // 1125 x 0,9 (fuego, T-069)
   });
 
@@ -109,8 +109,8 @@ describe('escudo (T-024)', () => {
   it('la ballesta con mejoras del Taller (T-073): sus numeros de verdad y el nivel de cada una (0.31.6)', () => {
     const info = crossbowInfo(createCrossbow(), cell, { cord: 2, bolt: 5 });
     expect(info.level).toBeNull();
-    expect(stat(info, 'Daño')?.value).toBe('125 al primero');
-    expect(stat(info, 'Atraviesa')?.note).toBe(`${formatNumber(125 / 3)} a cada enemigo`);
+    expect(stat(info, 'Daño')?.value).toBe('420 al primero');
+    expect(stat(info, 'Atraviesa')?.note).toBe(`${formatNumber(420 / 3)} a cada enemigo`);
     expect(stat(info, 'Cadencia')?.value).toMatch(/3,2/);
     expect(info.tags).toEqual([{ text: 'Cuerda nivel 3 · Virote nivel 6', tone: 'nursery' }]);
   });
@@ -280,8 +280,8 @@ describe('ficha en ingles (T-011)', () => {
     setLanguage('en');
     const fire = shooterInfo(createPlant(shooter({ element: 'fire', cannons: 3, level: 5 })), cell, 5);
     expect(fire).toMatchObject({ title: 'Fire shooter', subtitle: '3 fused barrels', level: { note: 'Cap 5' } });
-    expect(stat(fire, 'Damage')).toMatchObject({ value: '169.8 per shot', note: '3 seeds of 56.6' });
-    expect(stat(fire, 'Burn')).toMatchObject({ value: 'Up to 17.6 per second', note: '5.9 per seed, up to 3 seeds; lasts 3 s' });
+    expect(stat(fire, 'Damage')).toMatchObject({ value: '290.7 per shot', note: '3 seeds of 96.9' });
+    expect(stat(fire, 'Burn')).toMatchObject({ value: 'Up to 34 per second', note: '11.3 per seed, up to 3 seeds; lasts 3 s' });
     const ice = shooterInfo(createPlant(shooter({ element: 'ice', cannons: 2 })), cell, 5);
     expect(stat(ice, 'Slows')).toMatchObject({ value: 'Up to 30%', note: '10% per seed, up to 3 seeds; lasts 2.5 s' });
     const mine = mineInfo({ ...createMine('fire'), fuseMs: 1240 }, cell);
@@ -360,11 +360,11 @@ describe('ficha del Brick (T-079)', () => {
 describe('ficha de los abrojos de Ada (T-081)', () => {
   it('sin vida (nadie los muerde): cuanto pinchan, cuando se gastan y, al final, que se gastan', () => {
     const cell = { lane: 2, col: 6 };
-    const fresh = caltropsInfo({ ...cell, ms: CALTROPS.durationMs }, cell);
+    const fresh = caltropsInfo({ ...cell, dps: CALTROPS.dps, ms: CALTROPS.durationMs }, cell);
     expect(fresh.hp).toBeNull();
     expect(fresh.tone).toBe('caltrops');
     expect(fresh.stats.map((s) => s.value).join(' ')).toContain(String(CALTROPS.dps));
     expect(fresh.tags).toEqual([]);
-    expect(caltropsInfo({ ...cell, ms: 2000 }, cell).tags).toHaveLength(1);
+    expect(caltropsInfo({ ...cell, dps: CALTROPS.dps, ms: 2000 }, cell).tags).toHaveLength(1);
   });
 });

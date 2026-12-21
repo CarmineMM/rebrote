@@ -2,17 +2,20 @@
  * Taller de Ada (T-073, `AdaWorkshop`): las mejoras de los artilugios, pagadas con engranajes, en el Invernadero junto al
  * Laboratorio de Patty. Hoy, la ballesta con su cuerda y su virote. `upgradeStats` y `upgradeChange` dicen en una linea lo
  * que da una mejora en un paso y lo que cambia el siguiente. Desde T-081, debajo, los ingenios de Ada (la rueda dentada y los
- * abrojos), que se fabrican aqui una vez y se llevan al brote como los inventos.
+ * abrojos), que se fabrican aqui una vez, se mejoran por niveles (0.31.0) y se llevan al brote como los inventos.
  */
 import { useEffect, useState, type CSSProperties } from 'react';
 import { buildCue, workshopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
 import { boltDamage } from '../game/core/gadgets';
-import { CALTROPS, GEAR_WHEEL, POWERS } from '../game/config/balance';
+import { CALTROPS, DEVICES, POWERS } from '../game/config/balance';
+import { caltropsDps, wheelDamage } from '../game/core/devices';
 import { DEVICE_IDS, type DeviceId } from '../game/core/powers';
 import {
   buildBlocker,
   devicePrice,
+  deviceUpgradeBlocker,
+  nextDeviceLevel,
   nextUpgradeStep,
   upgradeBlocker,
   upgradeStep,
@@ -70,22 +73,25 @@ interface AdaWorkshopProps {
   onUpgrade: (id: UpgradeId) => boolean;
   /** Fabrica el ingenio `id` (T-081); true si se pudo (con los engranajes que hay y sin tenerlo). */
   onBuild: (id: DeviceId) => boolean;
+  /** Sube un nivel el ingenio `id` (0.31.0); true si se pudo (con los engranajes que hay y sin estar al maximo). */
+  onUpgradeDevice: (id: DeviceId) => boolean;
 }
 
-/** Lo que hace el ingenio `id`, en una linea, con los numeros de sus reglas (T-081). */
-export function deviceStats(t: Dictionary, id: DeviceId): string {
+/** Lo que hace el ingenio `id` en el nivel `level`, en una linea, con los numeros de sus reglas (T-081). */
+export function deviceStats(t: Dictionary, id: DeviceId, level: number): string {
   const stats = t.workshop.devices.stats;
-  return id === 'gearWheel' ? stats.gearWheel(GEAR_WHEEL.damage) : stats.caltrops(CALTROPS.dps, formatSeconds(CALTROPS.durationMs));
+  return id === 'gearWheel' ? stats.gearWheel(wheelDamage(level)) : stats.caltrops(caltropsDps(level), formatSeconds(CALTROPS.durationMs));
 }
 
 /**
  * El Taller de Ada (T-073): un tablero de herramientas azul vaquero, como el peto de Ada, con latón en las esquinas. A la
  * izquierda, la ballesta sobre el banco, bajo su lampara, como queda con lo mejorado; a la derecha, sus dos mejoras, cada
  * una en su chapa: su nombre, su nivel con lo mejorado en ruedecitas, que hace, lo que da ahora y lo que dara el siguiente, y "Mejorar"
- * con su precio en engranajes. Al mejorar suena lo suyo (`workshopCue`) y salta "¡Nivel 3!" sobre la chapa (0.31.6). Debajo, los ingenios (T-081): cada uno con su dibujo, su chapa y "Fabricar" con su precio en
- * engranajes; fabricado, dice que es tuyo. Las reglas son de `core/workshop.ts`; lo guarda el progreso.
+ * con su precio en engranajes. Al mejorar suena lo suyo (`workshopCue`) y salta "¡Nivel 3!" sobre la chapa (0.31.6).
+ * Debajo, los ingenios (T-081): cada uno con su dibujo, su chapa y "Fabricar"
+ * con su precio en engranajes; fabricado, sus niveles (0.31.0) en ruedecitas y "Mejorar". Las reglas son de `core/workshop.ts`; lo guarda el progreso.
  */
-export function AdaWorkshop({ progress, onUpgrade, onBuild }: AdaWorkshopProps) {
+export function AdaWorkshop({ progress, onUpgrade, onBuild, onUpgradeDevice }: AdaWorkshopProps) {
   const t = useText();
   const [cheer, setCheer] = useState<Cheer<UpgradeId | DeviceId> | null>(null);
   const art = useWorkshopArt(progress.upgrades);
@@ -97,7 +103,14 @@ export function AdaWorkshop({ progress, onUpgrade, onBuild }: AdaWorkshopProps) 
     setCheer({ id, text: t.workshop.upgraded(upgradeLevel(next.step)), key: Date.now() });
   };
 
-  const build = (id: DeviceId) => {
+  const actDevice = (id: DeviceId) => {
+    const next = nextDeviceLevel(progress, id);
+    if (next) {
+      if (deviceUpgradeBlocker(progress, id) !== null || !onUpgradeDevice(id)) return;
+      sfx.play(workshopCue(next.level, DEVICES.maxLevel).id);
+      setCheer({ id, text: t.shop.upgraded(next.level), key: Date.now() });
+      return;
+    }
     if (buildBlocker(progress, id) !== null || !onBuild(id)) return;
     sfx.play(buildCue().id);
     setCheer({ id, text: t.workshop.devices.built, key: Date.now() });
@@ -125,14 +138,14 @@ export function AdaWorkshop({ progress, onUpgrade, onBuild }: AdaWorkshopProps) 
       <p className="plab-hint wshop-devices-hint">{t.workshop.devices.hint(POWERS.maxCarried)}</p>
       <ul className="wshop-devices">
         {DEVICE_IDS.map((id, i) => (
-          <DeviceOffer key={id} id={id} index={i + 2} progress={progress} cheer={cheer?.id === id ? cheer : null} onAct={() => build(id)} />
+          <DeviceOffer key={id} id={id} index={i + 2} progress={progress} cheer={cheer?.id === id ? cheer : null} onAct={() => actDevice(id)} />
         ))}
       </ul>
     </section>
   );
 }
 
-/** Los pasos de una mejora en ruedecitas: las compradas, de acero azulado; las que faltan, en sombra. No es un nivel. */
+/** Los pasos de una mejora, o los niveles de un ingenio, en ruedecitas: los que tiene, de acero azulado; los que faltan, en sombra. */
 function StepCogs({ step, max, label }: { step: number; max: number; label: string }) {
   return (
     <p className="wshop-steps" aria-label={label} title={label}>
@@ -210,11 +223,13 @@ interface DeviceOfferProps {
   onAct: () => void;
 }
 
-/** Un ingenio (T-081): su dibujo, el del panel de la partida, y su chapa de laton con "Fabricar" o que ya es tuyo. */
+/** Un ingenio (T-081): su dibujo, el del panel de la partida, y su chapa de laton con "Fabricar" o, si ya es tuyo, "Mejorar". */
 function DeviceOffer({ id, index, progress, cheer, onAct }: DeviceOfferProps) {
   const t = useText();
-  const blocker = buildBlocker(progress, id);
-  const owned = blocker === 'owned';
+  const level = progress.devices[id];
+  const owned = level !== undefined;
+  const next = nextDeviceLevel(progress, id);
+  const max = DEVICES.maxLevel;
   const name = t.hud.powers.names[id];
   return (
     <li className={`wshop-offer wshop-device power-${id}${owned ? ' is-owned' : ''}`} style={{ '--i': index } as CSSProperties}>
@@ -224,11 +239,24 @@ function DeviceOffer({ id, index, progress, cheer, onAct }: DeviceOfferProps) {
       <div className="wshop-plate">
         <div className="wshop-head">
           <h4 className="plab-name">{name}</h4>
-          {owned && <span className="wshop-owned">{t.workshop.devices.owned[id]}</span>}
+          {owned && <StepCogs step={level} max={max} label={t.shop.level(level, max)} />}
         </div>
         <p className="plab-about">{t.workshop.devices.about[id]}</p>
-        <p className="plab-stats">{deviceStats(t, id)}</p>
-        {!owned && <BuyButton name={name} action={t.workshop.devices.build} price={devicePrice(id)} blocker={blocker} maxedText="" onClick={onAct} currency="gears" />}
+        <p className="plab-stats">{deviceStats(t, id, level ?? 1)}</p>
+        {next && (
+          <p className="plab-next">
+            <strong>{t.shop.next(next.level)}</strong> {deviceStats(t, id, next.level)}
+          </p>
+        )}
+        <BuyButton
+          name={name}
+          action={owned ? t.workshop.upgrade : t.workshop.devices.build}
+          price={owned ? (next?.cost ?? null) : devicePrice(id)}
+          blocker={owned ? deviceUpgradeBlocker(progress, id) : buildBlocker(progress, id)}
+          maxedText={t.workshop.maxed}
+          onClick={onAct}
+          currency="gears"
+        />
       </div>
       <CheerText cheer={cheer} />
     </li>

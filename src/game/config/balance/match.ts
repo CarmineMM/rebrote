@@ -80,7 +80,7 @@ export const LIVES = {
  * de ella (la tienda, T-022, y el nivel base, T-023). Va en el progreso permanente, nunca en el saldo de la partida.
  * - Cada ronda superada (menos la ultima, la del jefe) suma a lo que lleva la partida un azar entre el `firstPercent` de
  *   su tope (`round`): nunca dan lo mismo (C-02). Vencer al jefe da lo mismo con su tope (`boss`).
- * - En un brote ya vencido, el azar es el de `replayPercent` (C-03).
+ * - En un brote ya vencido, el azar es el de `replayPercent` (C-03); desde el brote 5, el de siempre por `REPLAY_REWARD`.
  * - Se cobra al acabar la partida. Al ganar, cada corazon que queda suma `heartPercent` de lo ganado (C-05); al perder
  *   solo se cobra `defeatPercent` de lo de las rondas (C-04): perder da poco.
  * - Los topes son los del brote 1 y suben `growthPercent` (de los del brote 1) en cada brote siguiente: los brotes de
@@ -98,7 +98,7 @@ export const SEEDS = {
   growthPercent: 5,
   /** Lo que da cada recompensa en un brote sin vencer, en % de su tope, al azar (C-02). */
   firstPercent: { min: 75, max: 100 },
-  /** Lo mismo en un brote ya vencido (C-03): repetir sirve, pero no vacia la tienda en una tarde. */
+  /** Lo mismo en un brote ya vencido (C-03), del 1 al 4: repetir sirve, pero no vacia la tienda en una tarde. Desde el 5, `REPLAY_REWARD`. */
   replayPercent: { min: 15, max: 25 },
   /** Al perder se cobra este % de lo que dieron las rondas superadas (C-04). PROVISIONAL. */
   defeatPercent: 25,
@@ -111,6 +111,17 @@ export const SEEDS = {
   heartPercent: 10,
   /** Saldo maximo: el marcador nunca pasa de 6 cifras. */
   maxBalance: 999_999,
+} as const;
+
+/**
+ * Lo que da repetir un brote ya vencido desde el numero `from` (0.30.24, decidido por Carmine el 19 dic 2026), en % de lo que
+ * daria la primera vez, en semillas y en engranajes: `first` hasta que se vuelve a ganar y `after` de ahi en adelante. Los
+ * brotes 1 a 4 siguen con `SEEDS.replayPercent` y `GEARS.replayPercent`. No toca los supervivientes que se encuentran.
+ */
+export const REPLAY_REWARD = {
+  from: 5,
+  first: 75,
+  after: 45,
 } as const;
 
 /**

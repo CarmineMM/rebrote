@@ -217,6 +217,10 @@ Carmine pidió que Boxer regale 300 monedas la primera vez que Brain se para a m
 - **Con nivel base 3 vuelve a ganarse la mayoría** (algo menos que con el 30 %), como antes de T-086. Sin comprar nivel base sigue sin ganarse.
 - **BR-05 (solo minas) sigue sin poder ganarse ni con el nivel base 5:** su guardián de la simulación falla, como desde T-084. Con el 30 % volvía a pasar.
 
+### Vida −7 % (0.31.7, 21 dic 2026)
+
+Carmine bajó la vida de Brain de 5400 a 5022 de base para que el brote sea algo más fácil. Bot con muros y 3 cañones, 44 partidas por caso, con las disparadoras de 0.30.21: con nivel base 2 gana el 50 % (antes, el 32 %); con el 1 sigue sin ganar y con el 3 gana siempre, como antes.
+
 ### En 7 rondas (T-086, 16 dic 2026)
 
 Carmine quitó una ronda (la 5, la de las dos oleadas) y subió el saldo inicial de 300 a 350; al ver la simulación, el 17 dic 2026 lo subió a 450. `npm run sim -- -t "brote 3: Brain"`, 10 partidas por bot, con el fuego y el hielo por impacto de T-084 (0.28.3) antes y después:

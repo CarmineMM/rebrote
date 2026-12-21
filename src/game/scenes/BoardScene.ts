@@ -315,7 +315,7 @@ export class BoardScene extends Phaser.Scene {
       const progress = playerProgress.read();
       const replay = isOutbreakDefeated(progress, this.outbreak);
       const carried = carriedFeatures(this.outbreak, progress.defeated);
-      this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades, this.kit.jobs, this.kit.research);
+      this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades, this.kit.jobs, this.kit.research, progress.replayed.includes(this.outbreak));
     }
     this.selected = null;
     this.hoverCell = null;

@@ -335,6 +335,7 @@
   background: rgba(27, 48, 32, 0.9); border: 1.5px solid rgba(255, 224, 102, 0.35);
   font-size: 0.8rem; font-weight: 700; color: #f1f7ea; text-align: center; text-wrap: balance; pointer-events: none;
 }
+.overload-hint-text { display: block; }
 .overload-hint.is-brief { animation: overload-hint-life 6s ease both; }
 @keyframes overload-hint-life { 0% { opacity: 0; transform: translateY(-4px); } 8%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 .app.is-paused .overload-bar, .app.is-paused .overload-meter, .app.is-paused .overload-hint { animation-play-state: paused; }

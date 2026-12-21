@@ -27,12 +27,12 @@ Decisiones BA-01 a BA-10 cerradas por Carmine el 13 dic 2026, con la recomendaci
 |---|---|---|
 | Precio | 150 | Disparadora 100, escudo 150 |
 | Vida | 300 | Disparadora de nivel 1: 300 |
-| Daño del virote | 50 al primero; 16,7 (un tercio) a cada uno de los 3 siguientes | Bala de nivel 1: 20; de nivel 5: 34 |
+| Daño del virote | 50 al primero; 16,7 (un tercio) a cada uno de los 3 siguientes | Bala de nivel 1: 20; de nivel 5: 75,5 |
 | Recarga | 4 s (2,4 s hasta T-070) | Disparadora: 1,4 s (1,23 s en el nivel 5) |
 | Velocidad del virote | 9 casillas/s | Bala: 6 |
 | Desmontarla | Devuelve 75 | |
 
-Daño por segundo (desde T-070, 14 dic 2026): 12,5 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 5, 27,7) y 25 con la fila llena. Por moneda, contra uno solo vale menos que una disparadora de nivel 1; su ventaja es la fila (con dos en fila ya le gana a la de nivel 1, 16,7), con el tope de BA-01, y ni con la fila llena llega a una de nivel 5. Antes de T-070, con 2,4 s, hacía 20,8 y 41,7.
+Daño por segundo (desde T-070, 14 dic 2026): 12,5 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 5, 61,2 desde 0.30.21) y 25 con la fila llena. Por moneda, contra uno solo vale menos que una disparadora de nivel 1; su ventaja es la fila (con dos en fila ya le gana a la de nivel 1, 16,7), con el tope de BA-01, y ni con la fila llena llega a una de nivel 5. Antes de T-070, con 2,4 s, hacía 20,8 y 41,7.
 
 **En la simulación (T-064, 13 dic 2026, `npm run sim`):** los brotes 1 a 5 con el bot de referencia de cada uno, con y sin ballestas (una por carril). Las rondas casi no se acortan y los combates finales, algo: Brain de 47 a 41 s y Morris de 118 a 107 s. No es "tocha". Detalle en `../09-brote-6-melissa.md` ("La ballesta").
 
@@ -43,28 +43,36 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 | Mejora | Sin mejorar | Paso 1 | Paso 2 | Paso 3 | Paso 4 | Paso 5 |
 |---|---|---|---|---|---|---|
 | Cuerda (recarga) | 4,0 s | 3,6 s | 3,2 s | 2,8 s | 2,3 s | 1,8 s |
-| Virote (daño al primero) | 50 | 65 | 80 | 95 | 110 | 125 |
+| Virote (daño al primero) | 50 | 73 | 105 | 152 | 221 | 420 |
 
+- **Lo que sube el virote** (0.30.22, decidido por Carmine el 19 dic 2026): cada paso, un 45 % sobre el anterior, y el 5, un 90 %, en compuesto como las disparadoras (antes, 15 más por paso, hasta 125). La cadencia no cambia.
 - **Precio de cada paso** (EN-05): 15, 30, 50, 80 y 120 engranajes, igual en las dos; 590 todo el Taller.
-- **Los de detrás** siguen llevándose un tercio del daño del virote (con el virote entero, casi 42), y sigue atravesando a 3. Montarla cuesta lo mismo y tiene la misma vida.
+- **Los de detrás** siguen llevándose un tercio del daño del virote (con el virote entero, 140), y sigue atravesando a 3. Montarla cuesta lo mismo y tiene la misma vida.
 - **Se copian a la partida al empezarla** (EN-09), también al rejugar brotes anteriores (regla 15). Con el Taller cerrado, la ballesta es la de siempre.
 - **Se nota en la ballesta** (EN-07), en el tablero y en la foto de su ficha: la cuerda es más gruesa y pasa de crema a coral, trenzada desde el paso 2 y con remates de latón en el 5; la punta del virote crece, con aletas desde el paso 2, de latón a cobre (pasos 3 y 4) y a oro (5), con un lazo coral desde el 4 y un brillo en el 5. La cuerda se tensa durante toda la recarga, sea de 4 s o de 1,8 s.
 - **Su panel y su ficha** dicen "Cuerda nivel 3 · Virote nivel 2" y los números de verdad (daño, lo que atraviesa y cadencia). Sin mejorar, las dos van en el nivel 1. Hasta 0.31.6 decían "Cuerda 2 de 5", que parecía que tuviera varias cuerdas o varios disparos (Carmine, 21 dic 2026).
-- **Con todo comprado** iguala a una disparadora de nivel 10 contra un enemigo (69,4 de daño por segundo) y la dobla con la fila llena. **En la simulación** (16 dic 2026) acorta los combates finales hasta un tercio y en el brote 6 pasa de 0 a 3 victorias de 10 con el bot que monta ballestas. Detalle en `../10-taller-y-refugio.md` ("Simulación (T-073)").
+- **Con todo comprado** hace 233,3 de daño por segundo contra un enemigo y 466,7 con la fila llena: entre una disparadora de nivel 5 (61,2) y una de nivel 10 (447,3), y la alcanza con la fila llena. **En la simulación** (16 dic 2026, con los números de antes) acorta los combates finales hasta un tercio y en el brote 6 pasa de 0 a 3 victorias de 10 con el bot que monta ballestas. Detalle en `../10-taller-y-refugio.md` ("Simulación (T-073)").
 
 ### Los ingenios de Ada (T-081)
 Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 2026 con la recomendación. Reglas en `src/game/core/devices.ts`; los valores, como PROVISIONAL en `GEAR_WHEEL`, `CALTROPS` y `DEVICES` (`src/game/config/balance/devices.ts`). Diseño en `../10-taller-y-refugio.md` ("Parte 4").
 - **Qué son (IG-03):** especiales de un uso de Ada, de madera, cuerda y metal, como los inventos de Patty pero suyos. No son artilugios: no se montan en una casilla. En el juego se dicen "ingenios" (*devices*).
-- **Se fabrican en el Taller de Ada** con engranajes, una vez y para siempre, desde que se vence a Melissa (el Taller se abre entonces). Debajo de las mejoras de la ballesta, cada uno en su chapa: dibujo, nombre, qué hace, sus números y "Fabricar" con su precio; fabricado, "Tuya" o "Tuyos". No se devuelven y dos clics seguidos no cobran dos veces. Recién fabricado va a lo que se lleva si cabe, como un invento.
-- **No tienen niveles (IG-08):** traen 1 carga por partida. Mejorarlos, más adelante.
+- **Se fabrican en el Taller de Ada** con engranajes, una vez y para siempre, desde que se vence a Melissa (el Taller se abre entonces). Debajo de las mejoras de la ballesta, cada uno en su chapa: dibujo, nombre, qué hace, sus números y "Fabricar" con su precio; fabricado, sus niveles y "Mejorar". No se devuelven y dos clics seguidos no cobran dos veces. Recién fabricado va a lo que se lleva si cabe, como un invento.
+- **Niveles (0.31.0, Carmine, 19 dic 2026; hasta entonces, sin niveles, IG-08):** del 1 al 5, los dos igual. Se fabrican en el 1 y se mejoran en el Taller con engranajes. Cada nivel suma un 45 % del daño de nivel 1 y el 5, un 95 %, sumando como la granada (`DEVICES.damagePerLevel`, `wheelDamage` y `caltropsDps`). Solo sube el daño: siguen trayendo 1 carga por partida, con el mismo alcance y la misma duración. Los precios de cada nivel son PROVISIONAL: los de los pasos 2 a 5 de la ballesta, 280 engranajes cada ingenio. El Taller enseña los niveles en ruedecitas, lo que da el siguiente y "Mejorar"; en el nivel 5, "Al máximo".
+
+| Nivel | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Rueda dentada, daño a cada enemigo | 375 | 544 | 713 | 881 | 1238 |
+| Abrojos, daño por segundo | 40 | 58 | 76 | 94 | 132 |
+| Precio de subir a él, en engranajes | — | 30 | 50 | 80 | 120 |
+
 - **Se llevan como los inventos (IG-04):** los 2 huecos de siempre, a elegir entre inventos e ingenios antes del brote; lo elegido se recuerda. Van en el mismo panel izquierdo, después de los inventos, y se lanzan igual (tocar y tocar, o arrastrar). Solo en el ataque, como la granada y el muro.
 - **A quién no afectan (IG-05):** a lo que va por el aire (Creeper o Melissa en pleno salto, el Skipper y Brain saltando) ni bajo tierra (Morris). A los ocultos, sí (y les quita el sigilo como cualquier daño, salvo a Brain). A los jefes, como a todos (O-06).
 
-| Dato (IG-06, IG-07) | Rueda dentada | Abrojos | Para comparar |
+| Dato en el nivel 1 (IG-06, IG-07) | Rueda dentada | Abrojos | Para comparar |
 |---|---|---|---|
 | Precio | 40 engranajes | 30 engranajes | Una mejora de la ballesta, de 15 a 120 |
-| Daño | 150 a cada enemigo que cruza, una vez | 40 por segundo a quien los pisa | Granada: 200 en su alcance |
-| Alcance | Su carril entero, a 4 casillas/s | Tres casillas de una columna | Muro de hielo: tres casillas, 30 s |
+| Daño | 375 a cada enemigo que cruza, una vez (0.30.19, decidido por Carmine el 19 dic 2026; antes, 150) | 40 por segundo a quien los pisa | Granada: 600 en su alcance |
+| Alcance | Su carril entero, a 4 casillas/s | Tres casillas de una columna | Muro de hielo: tres casillas, 45 s |
 | Dura | Lo que tarda en cruzar (unos 2,5 s) | 45 s | |
 
 - **La rueda dentada (IG-01, IG-06):** se apunta a cualquier casilla y rueda por su carril. Ada la echa a rodar desde el camino de la izquierda; recorre el carril entero hacia la derecha y sale del jardín. A cada enemigo que cruza en el suelo le quita su daño, una vez, cuando su borde de delante pasa por el centro del enemigo. No frena, no empuja ni para a nadie, y pasa por encima de lo sembrado sin hacerle nada. Nunca sale sola: solo la lanza el jugador.
@@ -72,7 +80,7 @@ Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 20
   - **La estatua de Michelangelo y el escudo de Melissa:** les da su golpe y sigue (al vaciarse, vuelven llenos y pagan como siempre).
   - **El Brick:** le da entera, como la granada: su escudo para las semillas, no la rueda.
 - **Los abrojos (IG-02, IG-07):** se tiran como el muro de hielo, apuntando a una casilla: la suya y las de arriba y abajo (en el carril de arriba o el de abajo se meten dentro del tablero). Las tres tienen que estar libres de lo sembrado, del jefe que espera en el tablero, de otros abrojos y de la escoria de Chernobyl; los enemigos no estorban: caen a sus pies.
-  - A cada enemigo cuyo centro está en una de sus casillas, en el suelo y despierto, le quitan 40 por segundo, sin pararlo ni frenarlo: una tropa normal (0,25 casillas/s) se lleva unos 160 al cruzar; un Brick (0,08), unos 500, entero, porque su escudo va delante, no debajo.
+  - A cada enemigo cuyo centro está en una de sus casillas, en el suelo y despierto, le quitan 40 por segundo en el nivel 1, sin pararlo ni frenarlo: una tropa normal (0,25 casillas/s) se lleva unos 160 al cruzar; un Brick (0,08), unos 500, entero, porque su escudo va delante, no debajo.
   - Nadie los muerde ni se para delante. Mientras están, en sus casillas no se siembra, no se monta, no se recoloca ni cabe el muro de hielo.
   - Se gastan a los 45 s y dejan la casilla libre. Si Chernobyl funde su casilla, se funden con ella.
   - Tienen ficha (doble clic): cuánto pinchan, cuándo se gastan y, al final, "¡Gastándose!". No tienen vida.

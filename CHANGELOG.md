@@ -6,8 +6,20 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 |---|---|---|---|
 | 0.31.7 | 21 dic 2026 | — | Brain tiene un 7 % menos de vida (5022 de base; antes, 5400): el brote 3 se gana algo más a menudo. |
 | 0.31.6 | 21 dic 2026 | — | La cuerda y el virote de la ballesta se cuentan en niveles, del 1 al 6, en su panel, en su ficha y en el Taller de Ada: "0 de 5" parecía decir que tenía varias cuerdas o varios disparos. |
-| 0.31.5 | 21 dic 2026 | — | Los niveles de los enemigos, en la escala de las plantas: un nivel vale dos de los de antes (el 5 tiene la fuerza del 10) y en los brotes 1 a 7 ninguno pasa del 5. La dificultad no cambia. Las partidas a medias se descartan. |
+| 0.31.5 | 21 dic 2026 | — | Los niveles de los enemigos, en la escala de las plantas: un nivel vale dos de los de antes (el 5 tiene la fuerza del 10) y en los brotes 1 a 7 ninguno pasa del 5. La dificultad no cambia, salvo en el brote 7: todas sus tropas son de nivel 4 o 5, la fuerza de antes de 0.30.20. Las partidas a medias se descartan. |
 | 0.31.4 | 21 dic 2026 | — | Recolocar repara las casillas fundidas de Chernobyl: se puede llevar ahí una disparadora o un artilugio y la casilla vuelve a servir. Regla para todo jefe futuro que bloquee casillas. |
+| 0.31.3 | 19 dic 2026 | — | Al rejugar un brote ya vencido no sale "¡YA LO TIENES!": Boxer, Patty y Ada solo presentan lo nuevo hasta que se vence por primera vez. |
+| 0.31.2 | 19 dic 2026 | — | El semillero da 115 semillas por superviviente y ronda superada (antes, 200). El cesto sigue en 8000. |
+| 0.31.1 | 19 dic 2026 | — | Al perder, como al ganar, el botón dice "Volver al Invernadero" y lleva a él (antes de vencer a Creeper, que aún no está abierto, sigue "Menú principal"). La ballesta ya no dice "Sin nivel (de momento)". |
+| 0.31.0 | 19 dic 2026 | — | La rueda dentada y los abrojos tienen 5 niveles, que se mejoran con engranajes en el Taller de Ada: un 45 % más de daño por nivel y un 95 % en el 5 (la rueda, de 375 a 1238; los abrojos, de 40 a 132 por segundo). El progreso guardado de antes se descarta (`PROGRESS_VERSION` 15). |
+| 0.30.24 | 19 dic 2026 | — | Desde el brote 5, repetirlo da un 75 % de las semillas y los engranajes de la primera vez y, cuando ya se ha vuelto a ganar, un 45 % (antes, en torno al 20 %). Los supervivientes se encuentran igual. El progreso guardado de antes se descarta (`PROGRESS_VERSION` 14). |
+| 0.30.23 | 19 dic 2026 | — | La ruta de brotes ya no dice cuántos supervivientes quedan por encontrar ni cuántos se unen al vencer: se descubre jugando. |
+| 0.30.22 | 19 dic 2026 | — | El virote de la ballesta pega más con cada mejora: un 45 % sobre la anterior y un 90 % en la quinta (de 50 a 420; antes, hasta 125). La cadencia no cambia. |
+| 0.30.21 | 19 dic 2026 | — | Las disparadoras suben mucho más con el nivel: un 28 % de daño por nivel, un 80 % en el 5 y un 135 % en el 10 (compuesto: x3,77 en el nivel 5 y x23,81 en el 10). La quemadura empieza en 9 por segundo (antes, 8) y crece igual. |
+| 0.30.20 | 19 dic 2026 | — | Las tropas del brote 7 salen con los niveles del brote 6 (del 4 al 9 según la ronda; antes, del 8 al 10) y el Brick, del 4 al 7. |
+| 0.30.19 | 19 dic 2026 | — | La rueda dentada hace 375 de daño (antes, 150); la granada, 600 en el nivel 1 (antes, 400; 4560 en el 10); y el muro de hielo dura 45 s hasta el nivel 4 (antes, 35; siguen los 60 s desde el 5 y los 120 en el 10). Los precios no cambian. |
+| 0.30.18 | 19 dic 2026 | — | El semillero da 200 semillas por superviviente y ronda superada (antes, 3), y en su cesto caben 8000 (antes, 200). |
+| 0.30.17 | 19 dic 2026 | — | En el móvil, la barra de vida del jefe va pegada a la derecha y ya no tapa "¡Que vengan!"; y la tarjeta de los avisos y los comentarios mide lo que su texto, sin hueco a la derecha. |
 | 0.30.16 | 18 dic 2026 | — | Recolocar ya no anuncia premio en los niveles 5 y 10: da un uso más en cada nivel y nada especial. Los precios no cambian. |
 | 0.30.15 | 18 dic 2026 | — | Recolocar da un uso por nivel (10 en el 10) y la disparadora o el artilugio que se mueve llega siempre con la vida llena. |
 | 0.30.14 | 18 dic 2026 | — | La granada alcanza más lejos: 1,9 casillas, 2,5 desde el nivel 5 y 3 en el 10 (antes, 1,8, 2,1 y 2,4). |

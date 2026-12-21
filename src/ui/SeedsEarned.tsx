@@ -44,7 +44,7 @@ export function SeedsEarned({ seeds }: { seeds: SeedSummary }) {
   }
   if (payout.giftSeeds > 0) lines.push({ label: t.seeds.gift, value: payout.giftSeeds });
   if (helpSeeds > 0) lines.push({ label: t.seeds.friendsHelp, value: helpSeeds, help: true });
-  const note = !payout.won && payout.rounds === 0 && payout.giftSeeds === 0 && helpSeeds === 0 ? t.seeds.none : payout.replay ? t.seeds.replay : null;
+  const note = !payout.won && payout.rounds === 0 && payout.giftSeeds === 0 && helpSeeds === 0 ? t.seeds.none : payout.replayPercent !== null ? t.seeds.replayPercent(percent(payout.replayPercent)) : payout.replay ? t.seeds.replay : null;
 
   return (
     <section className={`seeds-earned${payout.won ? ' is-won' : ''}`} aria-label={t.seeds.name}>

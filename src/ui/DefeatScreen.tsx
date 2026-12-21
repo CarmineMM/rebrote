@@ -1,6 +1,6 @@
 /**
- * Pantalla de derrota (ADR-0007, `DefeatScreen`): una superposicion como el menu de pausa con "Jugar otra vez" y "Menu
- * principal", la historia de Creeper si gano el (T-008) y las semillas que se lleva (T-020) con su saldo nuevo.
+ * Pantalla de derrota (ADR-0007, `DefeatScreen`): una superposicion como el menu de pausa con "Jugar otra vez" y
+ * "Volver al Invernadero", la historia de Creeper si gano el (T-008) y las semillas que se lleva (T-020) con su saldo nuevo.
  */
 import { useEffect, useId, useRef } from 'react';
 import { LIVES } from '../game/config/balance';
@@ -8,6 +8,7 @@ import { FIRST_OUTBREAK } from '../game/core/outbreaks';
 import type { LossInfo, RoundInfo } from '../game/EventBus';
 import { FriendsHelp } from './FriendsHelp';
 import { GearsEarned } from './GearsEarned';
+import { GreenhouseIcon } from './GreenhouseIcon';
 import { HEART_PATH } from './Lives';
 import { bossName, outbreakBoss, outbreakTitle } from './outbreakName';
 import { SeedsEarned } from './SeedsEarned';
@@ -21,6 +22,8 @@ interface DefeatScreenProps {
   /** Como se perdio: si el Creeper cruzo el jardin (T-008), lo dice y da su pista. */
   loss: LossInfo | null;
   onRestart: () => void;
+  /** Vuelve al Invernadero, o null si aun no se ha abierto (antes de vencer a Creeper): entonces sale "Menu principal". */
+  onGreenhouse: (() => void) | null;
   /** Vuelve al menu de inicio (T-011). */
   onMenu: () => void;
 }
@@ -30,11 +33,11 @@ const CRACK = 'L10.6 7 L13.2 11 L10.8 15 L12 24';
 
 /**
  * Pantalla de derrota (ADR-0007): una superposicion como el menu de pausa, con el juego detenido detras.
- * "Jugar otra vez" empieza una partida nueva desde la ronda 1, no continua la anterior; "Menu principal" vuelve al menu
- * de inicio (T-011; la partida guardada ya se borro al perder). Si gano el Creeper (T-008), lo cuenta a su manera. Ensena
+ * "Jugar otra vez" empieza una partida nueva desde la ronda 1, no continua la anterior; "Volver al Invernadero" lleva a
+ * el (0.31.1) o, si aun no se ha abierto, "Menu principal" a la portada (la partida guardada ya se borro al perder). Si gano el Creeper (T-008), lo cuenta a su manera. Ensena
  * las pocas semillas que se lleva (T-020): la parte de lo de sus rondas que se cobra al perder, y su saldo nuevo.
  */
-export function DefeatScreen({ round, loss, onRestart, onMenu }: DefeatScreenProps) {
+export function DefeatScreen({ round, loss, onRestart, onGreenhouse, onMenu }: DefeatScreenProps) {
   const titleId = useId();
   const button = useRef<HTMLButtonElement>(null);
   const lives: number = LIVES.start;
@@ -83,9 +86,15 @@ export function DefeatScreen({ round, loss, onRestart, onMenu }: DefeatScreenPro
           <button ref={button} type="button" className="btn btn-primary" onClick={onRestart}>
             <span aria-hidden="true">↻</span> {t.defeat.again}
           </button>
-          <button type="button" className="btn" onClick={onMenu}>
-            <span aria-hidden="true">⌂</span> {t.defeat.menu}
-          </button>
+          {onGreenhouse ? (
+            <button type="button" className="btn" onClick={onGreenhouse}>
+              <GreenhouseIcon /> {t.defeat.greenhouse}
+            </button>
+          ) : (
+            <button type="button" className="btn" onClick={onMenu}>
+              <span aria-hidden="true">⌂</span> {t.defeat.menu}
+            </button>
+          )}
         </div>
         <p className="pause-hint">
           {byBoss ? t.defeat.bossHint[boss] : t.defeat.hint}

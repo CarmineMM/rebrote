@@ -387,7 +387,7 @@ describe('fin de ronda', () => {
       { type: 'roundStarted', index: 3 },
     ]);
     expect(state.round).toEqual(createRound(OUTBREAK_1, 3));
-    expect(state.seeds).toEqual({ replay: false, rounds: 1, earned: seeds, payout: null });
+    expect(state.seeds).toEqual({ replay: false, replayed: false, rounds: 1, earned: seeds, payout: null });
   });
 
   it('al empezar la preparacion siguiente, quiza vuelven los recaderos (T-077); sin ellos no se gasta azar', () => {
@@ -410,10 +410,10 @@ describe('fin de ronda', () => {
     const cleared = stepRound(lastGroupOut(0), 16, HOLE_X, () => 0.999);
     // T-047 (R9-05): la ronda 1 del brote 1 da ademas otra tirada del tope de una ronda.
     expect(cleared.events[0]).toEqual({ type: 'roundCleared', index: 0, seeds: SEEDS.round, bonus: SEEDS.round });
-    expect(cleared.state.seeds).toEqual({ replay: false, rounds: 1, earned: 2 * SEEDS.round, payout: null });
+    expect(cleared.state.seeds).toEqual({ replay: false, replayed: false, rounds: 1, earned: 2 * SEEDS.round, payout: null });
     const next = stepRound({ ...lastGroupOut(1), seeds: cleared.state.seeds }, 16, HOLE_X, () => 0.999);
     expect(next.events[0]).toEqual({ type: 'roundCleared', index: 1, seeds: SEEDS.round, bonus: 0 });
-    expect(next.state.seeds).toEqual({ replay: false, rounds: 2, earned: 3 * SEEDS.round, payout: null });
+    expect(next.state.seeds).toEqual({ replay: false, replayed: false, rounds: 2, earned: 3 * SEEDS.round, payout: null });
   });
 
   it('plantas, saldo y vidas se conservan de una ronda a la siguiente', () => {

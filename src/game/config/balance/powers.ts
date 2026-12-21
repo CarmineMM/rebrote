@@ -50,9 +50,9 @@ export const RELOCATE = {
 /**
  * Granada (T-021, O-04): alguien la lanza desde detras de las plantas, vuela en curva `flightMs` hasta el centro de la
  * casilla elegida, cuenta `fuseMs` y explota. Es invulnerable y no ocupa la casilla: los enemigos no la atacan ni se paran.
- * Alcanza mas que la mina (`MINE.blastRadius`) y, desde 0.30.7, hace el doble de dano que la de fuego; no dana plantas ni le
+ * Alcanza mas que la mina (`MINE.blastRadius`) y, desde 0.30.19, hace el triple de dano que la de fuego; no dana plantas ni le
  * da a Creeper en el aire. Con nivel (T-022): cada nivel suma una parte del dano de nivel 1, que sube en cada tramo de
- * niveles con premio (`damagePerLevel`: 1120 en el nivel 5 y 3040 en el 10), y los niveles con premio alargan el alcance
+ * niveles con premio (`damagePerLevel`: 1680 en el nivel 5 y 4560 en el 10), y los niveles con premio alargan el alcance
  * (`blastRadius`: 2,5 casillas en el 5 y 3 en el 10).
  */
 export const GRENADE = {
@@ -66,8 +66,8 @@ export const GRENADE = {
    * Antes, 1,8, 2,1 y 2,4.
    */
   blastRadius: [1.9, 2.5, 3],
-  /** Dano a cada enemigo alcanzado en el nivel 1 (0.30.7, decidido por Carmine el 18 dic 2026; antes, los 200 de la mina de fuego, O-04). */
-  damage: 400,
+  /** Dano a cada enemigo alcanzado en el nivel 1 (0.30.19, decidido por Carmine el 19 dic 2026; antes, 400 y, hasta 0.30.7, los 200 de la mina de fuego, O-04). */
+  damage: 600,
   /**
    * Dano que suma cada nivel, en fraccion del de nivel 1, segun los niveles con premio alcanzados al llegar a el (0.30.7,
    * decidido por Carmine el 18 dic 2026): un 35 % hasta el 4, un 75 % del 5 al 9 y un 180 % del 10 en adelante. Antes
@@ -91,9 +91,9 @@ export const ICE_WALL = {
   hp: 700,
   /**
    * Lo que dura cada bloque antes de derretirse, segun los niveles con premio alcanzados (0.30.13, decidido por Carmine el 18
-   * dic 2026): 35 s hasta el 4, 60 s del 5 al 9 y 120 s del 10 en adelante. Antes, 30 s en todos.
+   * dic 2026): 45 s hasta el 4 (0.30.19; antes, 35), 60 s del 5 al 9 y 120 s del 10 en adelante. Antes, 30 s en todos.
    */
-  durationMs: [35_000, 60_000, 120_000],
+  durationMs: [45_000, 60_000, 120_000],
   /**
    * Vida que suma cada nivel, en fraccion de la de nivel 1, segun los niveles con premio alcanzados al llegar a el (0.30.6,
    * decidida por Carmine el 18 dic 2026): un 45 % hasta el 4, un 50 % del 5 al 9 y un 60 % del 10 en adelante. Antes (T-01),

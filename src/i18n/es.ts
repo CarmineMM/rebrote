@@ -302,14 +302,6 @@ export const es = {
     /** La puerta, cerrada: se abre al vencer al ultimo jefe de dentro (RS-03). */
     gateClosed: (boss: string) => `Puerta cerrada: se abre al vencer a ${boss}`,
     gateOpen: 'Puerta abierta',
-    /**
-     * Supervivientes que esconde un brote del exterior (T-076, RF-12), con el Refugio abierto: los que quedan por
-     * encontrar por azar o que ya no queda nadie, para no repetirlo en vano.
-     */
-    findsLeft: (left: number): string =>
-      left === 0 ? 'Aquí ya no queda nadie por encontrar' : left === 1 ? 'Queda 1 superviviente por encontrar' : `Quedan ${left} supervivientes por encontrar`,
-    /** Los que se unen al Refugio al vencer por primera vez un brote desde el 7 (T-076, EX-03). */
-    firstWinSurvivors: (count: number) => `Al vencerlo, se unen ${count} supervivientes`,
   },
 
   /** Lo que dice Creeper en la portada al hacerle clic (o cada tanto). */
@@ -404,8 +396,6 @@ export const es = {
         gearWheel: (damage: number) => `Rueda dentada: Ada la echa a rodar por un carril y quita ${damage} a cada enemigo que cruza`,
         caltrops: (dps: number, time: string) => `Abrojos: tres casillas de pinchos que quitan ${dps} por segundo a quien los pisa durante ${time}`,
       },
-      /** En lugar del nivel, para un ingenio de Ada (T-081): no tiene niveles. */
-      device: 'Ingenio',
       /** El nivel del poder (T-022), en la pastilla de su boton y en su ayuda. */
       level: (level: number) => `Nivel ${level}`,
       charges: (count: number) => (count === 1 ? '1 carga' : `${count} cargas`),
@@ -1002,6 +992,8 @@ export const es = {
       chernobyl: 'Mira qué casilla brilla al rojo y arranca o recoloca lo que haya antes de que llegue. La ballesta pasa a su guardia y le llega a él.',
     },
     again: 'Jugar otra vez',
+    greenhouse: 'Volver al Invernadero',
+    /** Solo mientras el Invernadero no se ha abierto (antes de vencer a Creeper). */
     menu: 'Menú principal',
     /**
      * La ayuda de Patty y Boxer (0.30.3, `core/friendsHelp.ts`): tras perder varias veces seguidas el mismo brote, salen en
@@ -1040,7 +1032,7 @@ export const es = {
     },
     again: 'Jugar otra vez',
     /** Tras vencer a un jefe se va al Invernadero (T-019). */
-    greenhouse: 'Al Invernadero',
+    greenhouse: 'Volver al Invernadero',
     /** La primera vez que cae Creeper se abre el Laboratorio de Patty (T-022, T-036). */
     shopOpened: '¡Laboratorio abierto!',
     shopOpenedText: 'Patty ya puede fabricarte inventos con tus semillas.',
@@ -1155,7 +1147,7 @@ export const es = {
     noGears: 'Te faltan engranajes',
     price: (amount: string, count: number) => (count === 1 ? '1 engranaje' : `${amount} engranajes`),
     upgraded: (level: number) => `¡Nivel ${level}!`,
-    /** Los ingenios de Ada (T-081): especiales de un uso, sin niveles, que se llevan al brote como los inventos. */
+    /** Los ingenios de Ada (T-081): especiales de un uso, con niveles (0.31.0), que se llevan al brote como los inventos. */
     devices: {
       title: 'Ingenios',
       hint: (max: number) => `De un uso, como los inventos: antes de cada brote eliges hasta ${max} entre unos y otros.`,
@@ -1168,7 +1160,6 @@ export const es = {
         caltrops: (dps: number, time: string) => `${dps} de daño por segundo · duran ${time}`,
       },
       build: 'Fabricar',
-      owned: { gearWheel: 'Tuya', caltrops: 'Tuyos' },
       built: '¡Listo!',
     },
   },
@@ -1349,6 +1340,8 @@ export const es = {
     none: 'Supera una ronda para llevarte semillas.',
     /** Brote ya vencido (C-03). */
     replay: 'Brote ya superado: da menos semillas.',
+    /** Brote ya vencido desde el 5 (0.30.24): la parte que da, en semillas y engranajes. */
+    replayPercent: (percent: string) => `Brote repetido: da el ${percent} de la recompensa.`,
     balance: (amount: string) => `Ahora tienes ${amount}`,
     /** En el menu de pausa: lo que llevan las rondas, sin cobrar. */
     pending: (amount: string, percent: string) => `Semillas de esta partida: ${amount}. Se cobran al acabar; si pierdes, solo el ${percent}.`,

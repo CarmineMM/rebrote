@@ -228,7 +228,7 @@ export function iceInfo(block: IceBlock, cell: Cell): EntityInfoData {
 export function caltropsInfo(patch: Caltrops, cell: Cell): EntityInfoData {
   const t = text().info;
   const stats: InfoStat[] = [
-    { label: t.stats.pricks, value: t.stats.pricksValue(CALTROPS.dps) },
+    { label: t.stats.pricks, value: t.stats.pricksValue(patch.dps) },
     { label: t.stats.blocks, value: t.stats.noAttack },
     { label: t.stats.wearsOut, value: t.stats.meltsIn(formatSeconds(Math.ceil(patch.ms / 1000) * 1000)) },
   ];

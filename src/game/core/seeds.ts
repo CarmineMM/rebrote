@@ -6,7 +6,8 @@
  *
  * Decidido el 21 nov 2026 (C-01 a C-05), con los valores en `SEEDS` de `balance.ts`:
  * - Cada recompensa es un azar entre un porcentaje y otro de su tope, nunca un valor fijo (C-02).
- * - En un brote ya vencido el azar da mucho menos (C-03).
+ * - En un brote ya vencido el azar da mucho menos (C-03). Desde 0.30.24, del brote 5 en adelante da una parte de lo que
+ *   daria la primera vez: el 75 % al repetirlo por primera vez y el 45 % despues (`replayReward.ts`).
  * - Al perder se cobra, pero poco (C-04).
  * - Al ganar, cuantos mas corazones quedan, mas se cobra: un porcentaje de lo ganado (C-05).
  *
@@ -29,6 +30,7 @@ import { isOutside, rollScouts, rollSurvivors, type ScoutFind, type SurvivorFind
 import { gearPayout } from './gears';
 import type { MatchState } from './match';
 import { outbreakIndex, outbreakNumber, outbreakScript, type OutbreakId } from './outbreaks';
+import { replayRewardPercent, type ReplayStanding } from './replayReward';
 import { basketRoom, benchHarvest, boxRoom, seedbedHarvest, workers, type Refuge } from './refuge';
 
 /** Lo que se cobro al acabar una partida, y de donde sale, para ensenarlo en la victoria y en la derrota. */
@@ -36,6 +38,8 @@ export interface SeedPayout {
   readonly won: boolean;
   /** El brote ya estaba vencido al empezar la partida (C-03). */
   readonly replay: boolean;
+  /** La parte, en %, de lo que daria la primera vez (0.30.24): desde el brote 5 al repetirlo. Null si no toca. */
+  readonly replayPercent: number | null;
   /** Rondas superadas que dieron semillas (la del jefe no cuenta: da `bossSeeds`). */
   readonly rounds: number;
   /** Lo que dieron esas rondas, entero: al perder solo se cobra `keptPercent` de ello. */
@@ -114,9 +118,11 @@ export interface SettleContext {
 }
 
 /** Semillas de una partida: lo que llevan sus rondas superadas y, cuando acaba, lo que se cobro. */
-export interface MatchSeeds {
+export interface MatchSeeds extends ReplayStanding {
   /** El brote ya estaba vencido al empezar (C-03): todo da menos. No cambia aunque se venza en otra pestana. */
   readonly replay: boolean;
+  /** Y ya se habia vuelto a ganar (0.30.24): desde el brote 5, da menos que la primera vez que se repite. */
+  readonly replayed: boolean;
   /** Rondas superadas que ya sumaron. */
   readonly rounds: number;
   /** Lo que sumaron, aun sin cobrar. */
@@ -143,8 +149,8 @@ export interface RoundCredit {
 }
 
 /** Semillas de una partida que empieza: nada sumado ni cobrado. */
-export function newMatchSeeds(replay = false): MatchSeeds {
-  return { replay, rounds: 0, earned: 0, payout: null };
+export function newMatchSeeds(replay = false, replayed = false): MatchSeeds {
+  return { replay, replayed: replay && replayed, rounds: 0, earned: 0, payout: null };
 }
 
 /** Topes del brote: los del brote 1 (`SEEDS.round` y `SEEDS.boss`) mas `SEEDS.growthPercent` por cada brote anterior. */
@@ -167,6 +173,16 @@ export function rollSeedPercent(replay: boolean, random: () => number = Math.ran
 /** Una recompensa de tope `cap`: su porcentaje al azar, redondeado hacia abajo. */
 export function rollSeeds(cap: number, replay: boolean, random: () => number = Math.random): number {
   return Math.floor((cap * rollSeedPercent(replay, random)) / 100);
+}
+
+/**
+ * Lo que da en la partida de `seeds` una recompensa de `outbreak` con tope `cap`: la de `rollSeeds` o, al repetir un brote
+ * desde el 5, la de la primera vez por su parte (`replayRewardPercent`), hacia abajo.
+ */
+export function rollReward(outbreak: OutbreakId, cap: number, seeds: ReplayStanding, random: () => number = Math.random): number {
+  const percent = replayRewardPercent(outbreak, seeds);
+  if (percent === null) return rollSeeds(cap, seeds.replay, random);
+  return Math.floor((cap * rollSeedPercent(false, random) * percent) / 10_000);
 }
 
 /** Lo que suman los corazones que quedan al ganar, en % de lo ganado (C-05). */
@@ -206,10 +222,9 @@ export function victoryBonusSeeds(outbreak: OutbreakId, replay: boolean, rounds:
  */
 export function creditRound(state: MatchState, random: () => number = Math.random): RoundCredit {
   if (state.seeds.payout) return { state, seeds: 0, bonus: 0 };
-  const { replay } = state.seeds;
-  const seeds = rollSeeds(seedCaps(state.outbreak).round, replay, random);
+  const seeds = rollReward(state.outbreak, seedCaps(state.outbreak).round, state.seeds, random);
   const bonusCap = state.round.index === 0 ? openingBonusCap(state.outbreak) : 0;
-  const bonus = bonusCap > 0 ? rollSeeds(bonusCap, replay, random) : 0;
+  const bonus = bonusCap > 0 ? rollReward(state.outbreak, bonusCap, state.seeds, random) : 0;
   const next: MatchSeeds = { ...state.seeds, rounds: state.seeds.rounds + 1, earned: state.seeds.earned + seeds + bonus };
   return { state: { ...state, seeds: next }, seeds, bonus };
 }
@@ -252,7 +267,8 @@ export function defeatGift(outbreak: OutbreakId, given: number, replay: boolean)
  * de T-075.
  */
 export function seedPayout(state: MatchState, random: () => number = Math.random, context: SettleContext = {}): SeedPayout {
-  const { replay, rounds, earned } = state.seeds;
+  const { replay, replayed, rounds, earned } = state.seeds;
+  const replayPercent = replayRewardPercent(state.outbreak, state.seeds);
   const refuge = context.refuge ?? null;
   const harvest = seedbedHarvest(state.jobs, rounds, basketRoom(refuge));
   const bench = benchHarvest(state.jobs, rounds, boxRoom(refuge));
@@ -267,6 +283,7 @@ export function seedPayout(state: MatchState, random: () => number = Math.random
     return {
       won: false,
       replay,
+      replayPercent,
       rounds,
       roundSeeds: earned,
       bossSeeds: 0,
@@ -285,18 +302,18 @@ export function seedPayout(state: MatchState, random: () => number = Math.random
       scouts: null,
     };
   }
-  const bossSeeds = rollSeeds(seedCaps(state.outbreak).boss, replay, random);
+  const bossSeeds = rollReward(state.outbreak, seedCaps(state.outbreak).boss, state.seeds, random);
   const bonusPercent = victoryBonusPercent(state.outbreak, replay);
   const bonusSeeds = victoryBonusSeeds(state.outbreak, replay, rounds);
   const hearts = Math.max(0, state.lives);
   const subtotal = earned + bossSeeds + bonusSeeds;
   const heartSeeds = Math.floor((subtotal * heartBonusPercent(hearts)) / 100);
-  const gears = gearPayout(state.outbreak, true, replay, context.workshopOpen ?? false);
+  const gears = gearPayout(state.outbreak, true, replay, context.workshopOpen ?? false, replayed);
   const chance = { outside: isOutside(state.outbreak), number: outbreakNumber(state.outbreak), replay, found: refuge?.found[state.outbreak] ?? 0 };
   const survivors = rollSurvivors(chance, refuge, random);
   const scouts = rollScouts(workers(state.jobs, 'scouts'), subtotal + heartSeeds, random);
   const total = subtotal + heartSeeds + (scouts?.seeds ?? 0);
-  return { won: true, replay, rounds, roundSeeds: earned, bossSeeds, bonusPercent, bonusSeeds, hearts, heartSeeds, keptPercent: 100, giftSeeds: 0, help: null, countsForHelp: false, total, gears, ...seedbed, survivors, scouts };
+  return { won: true, replay, replayPercent, rounds, roundSeeds: earned, bossSeeds, bonusPercent, bonusSeeds, hearts, heartSeeds, keptPercent: 100, giftSeeds: 0, help: null, countsForHelp: false, total, gears, ...seedbed, survivors, scouts };
 }
 
 /**
