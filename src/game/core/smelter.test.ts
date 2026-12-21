@@ -6,7 +6,7 @@ import { enemyMaxHp, isBoss, isEnraged, spawnEnemy, stepCombat, type CombatEvent
 import { coverGap } from './cover';
 import { createCrossbow } from './gadgets';
 import { cardPlay, createMatch, createMine, createPlant, uprootRefund, uprootSown, type MatchState, type Sown } from './match';
-import { grenadeBlocker, iceWallBlocker, relocateBlocker } from './powers';
+import { grenadeBlocker, iceWallBlocker, powerCharges, relocateBlocker, relocatePlant, relocateTargets } from './powers';
 import { decidePath, glowEtaMs, glowingCell, guardOf, guardX, isMolten, laneOf, meltDps, spawnSmelter, spitTarget, type Smelter } from './smelter';
 
 /**
@@ -225,16 +225,54 @@ describe('la casilla fundida (CH-07)', () => {
     expect(events.some((e) => e.type === 'cellMolten' && e.lost)).toBe(false);
   });
 
-  it('ahi no se siembra, no se monta, no se recoloca ni cabe el muro de hielo; la granada si, que no ocupa nada', () => {
+  it('ahi no se siembra, no se monta ni cabe el muro de hielo; la granada si, que no ocupa nada', () => {
     const state = put(molten(), { lane: 0, col: 0 }, createPlant());
     expect(cardPlay(state, 'shooter', cell).blocker).toBe('molten');
     expect(cardPlay(state, 'fire', cell).blocker).toBe('molten');
     expect(cardPlay(state, 'crossbow', cell).blocker).toBe('molten');
-    expect(relocateBlocker(state, { lane: 0, col: 0 }, cell)).toBe('molten');
     expect(iceWallBlocker(state, cell)).toBe('molten');
     expect(grenadeBlocker(state, cell)).toBeNull();
     // Las de al lado, sin fundir, como siempre.
     expect(cardPlay(state, 'shooter', { lane: LANE, col: 0 }).blocker).toBeNull();
+  });
+
+  describe('recolocar la repara (0.30.17)', () => {
+    const from = { lane: 0, col: 0 };
+    /** Fundida la columna 8 y Chernobyl ya en la 7, con una disparadora en `from`. */
+    const passed = () => {
+      let state = put(molten(), from, createPlant());
+      while (boss(state).x >= cell.col) state = stepCombat(state, 50, RANDOM).state;
+      return state;
+    };
+
+    it('lleva la planta a la casilla fundida, la deja reparada y gasta un uso', () => {
+      const state = passed();
+      expect(relocateBlocker(state, from, cell)).toBeNull();
+      expect(relocateTargets(state, from)).toContainEqual(cell);
+      const moved = relocatePlant(state, from, cell);
+      expect(moved.plants[cell.lane][cell.col]).toMatchObject({ kind: 'shooter' });
+      expect(isMolten(moved, cell)).toBe(false);
+      // Solo esa: las demas siguen fundidas.
+      expect(moved.slag).toEqual(state.slag.filter((c) => c.col !== cell.col));
+      expect(moved.slag.length).toBe(state.slag.length - 1);
+      expect(powerCharges(moved, 'relocate')).toBe(0);
+      expect(isMatchState(JSON.parse(JSON.stringify(moved)))).toBe(true);
+    });
+
+    it('la planta sigue ahi cuando el sigue andando, y sin ella la casilla admite de todo', () => {
+      const moved = relocatePlant(passed(), from, cell);
+      expect(run(moved, 2000).state.plants[cell.lane][cell.col]).not.toBeNull();
+      const empty = put(moved, cell, null);
+      expect(cardPlay(empty, 'shooter', cell).blocker).toBeNull();
+      expect(cardPlay(empty, 'fire', cell).blocker).toBeNull();
+    });
+
+    it('la que el pisa ahora no, que la volveria a fundir en el acto; caido el, si', () => {
+      const state = put(molten(), from, createPlant());
+      expect(relocateBlocker(state, from, cell)).toBe('molten');
+      expect(relocateTargets(state, from)).not.toContainEqual(cell);
+      expect(relocateBlocker({ ...state, enemies: [] }, from, cell)).toBeNull();
+    });
   });
 
   it('dura hasta que acaba la partida y se guarda con ella', () => {

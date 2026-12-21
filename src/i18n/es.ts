@@ -1420,9 +1420,12 @@ export const es = {
     healed: (hp: number) => `+${hp}`,
     pickShooter: 'Elige una disparadora',
     relocateHere: 'Recolocar aquí',
+    /** Recolocar en una casilla fundida la repara (0.30.17). */
+    repairHere: 'Reparar y recolocar',
+    repaired: '¡Casilla reparada!',
     occupied: 'Casilla ocupada',
     iceBlocked: 'Hay algo en medio',
-    /** Una casilla fundida por Chernobyl (T-080, CH-07): ahi no se siembra, no se monta, no se recoloca ni cabe el muro de hielo. */
+    /** Una casilla fundida por Chernobyl (T-080, CH-07): ahi no se siembra, no se monta ni cabe el muro de hielo; recolocar la repara. */
     molten: 'Casilla fundida',
   },
 
@@ -1699,7 +1702,7 @@ export const es = {
       meltNote: 'su fila se para ante lo sembrado y él lo funde por encima de su guardia; no muerde. Las minas sí le estallan',
       molten: 'Donde pisa',
       moltenValue: 'Casilla fundida',
-      moltenNote: 'lo que haya se pierde sin devolver nada y ahí ya no se siembra en toda la partida',
+      moltenNote: 'lo que haya se pierde sin devolver nada y ahí ya no se siembra, salvo que la repares con Recolocar',
       path: 'Su camino',
       pathValue: (columns: number) => (columns === 1 ? 'Cambia de carril en cada columna' : `Cambia de carril cada ${columns} columnas`),
       pathNote: 'la casilla siguiente brilla al rojo antes de que llegue: arranca o recoloca lo que haya a tiempo',
@@ -1911,7 +1914,7 @@ export const es = {
             : 'Despierto: camina recto hacia la salida y muerde al paso lo que toca, sin pararse. Ya no se recupera. Solo le alcanzan las plantas que tiene delante en su carril. Si cruza el jardín, se pierde la partida.',
         /** Chernobyl, el Fundidor (T-080). */
         chernobyl:
-          'Lentísimo, avanza detrás de su guardia de Bricks, que paran tus semillas; si cae uno, forja otro. Cuando el primero de la fila toca algo sembrado, se paran todos y él lo funde. Cada casilla en la que entra queda fundida hasta el final de la partida: lo que hubiera se pierde y ahí ya no se siembra. Va cambiando de carril, y la casilla siguiente brilla al rojo antes de que llegue: arranca o recoloca a tiempo. La ballesta pasa a su guardia y le llega a él. Si cruza el jardín, se pierde la partida.',
+          'Lentísimo, avanza detrás de su guardia de Bricks, que paran tus semillas; si cae uno, forja otro. Cuando el primero de la fila toca algo sembrado, se paran todos y él lo funde. Cada casilla en la que entra queda fundida hasta el final de la partida: lo que hubiera se pierde y ahí ya no se siembra, salvo que la repares con Recolocar. Va cambiando de carril, y la casilla siguiente brilla al rojo antes de que llegue: arranca o recoloca a tiempo. La ballesta pasa a su guardia y le llega a él. Si cruza el jardín, se pierde la partida.',
         /** Melissa (T-065), tras su escudo o en la pelea. */
         melissa: (shielded: boolean): string =>
           shielded

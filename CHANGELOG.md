@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.30.17 | 21 dic 2026 | — | Recolocar repara las casillas fundidas de Chernobyl: se puede llevar ahí una disparadora o un artilugio y la casilla vuelve a servir. Regla para todo jefe futuro que bloquee casillas. |
 | 0.30.16 | 18 dic 2026 | — | Recolocar ya no anuncia premio en los niveles 5 y 10: da un uso más en cada nivel y nada especial. Los precios no cambian. |
 | 0.30.15 | 18 dic 2026 | — | Recolocar da un uso por nivel (10 en el 10) y la disparadora o el artilugio que se mueve llega siempre con la vida llena. |
 | 0.30.14 | 18 dic 2026 | — | La granada alcanza más lejos: 1,9 casillas, 2,5 desde el nivel 5 y 3 en el 10 (antes, 1,8, 2,1 y 2,4). |

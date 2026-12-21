@@ -9,7 +9,8 @@ import { CHERNOBYL } from '../../config/balance';
 import type { Cell } from '../../core/board';
 import type { CombatEvent, Enemy } from '../../core/combat';
 import type { MatchState } from '../../core/match';
-import { glowEtaMs, glowingCell, smelts } from '../../core/smelter';
+import { glowEtaMs, glowingCell, isMolten, smelts } from '../../core/smelter';
+import { text } from '../../../i18n';
 import { ChernobylView } from '../../view/chernobylView';
 import type { Effects } from '../../view/effects';
 import type { EnemyView } from '../../view/enemyView';
@@ -23,6 +24,12 @@ export function moltenLabelAt(cell: Cell): [number, number, number] {
   const at = perspective.toScreen(foot);
   const cellWidth = perspective.cellWidthAt(foot);
   return [at.x, at.y - cellWidth * 0.7, cellWidth];
+}
+
+/** Lo que se dice al recolocar en `to`: con la disparadora encima y al soltarla. Una casilla fundida, ademas, se repara (0.30.17). */
+export function relocateTexts(match: MatchState, to: Cell): { here: string; done: string } {
+  const { board } = text();
+  return isMolten(match, to) ? { here: board.repairHere, done: board.repaired } : { here: board.relocateHere, done: board.relocated };
 }
 
 export class SmelterStage {

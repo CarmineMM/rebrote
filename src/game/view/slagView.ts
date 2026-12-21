@@ -25,6 +25,8 @@ export const SLAG_LOOK = {
   rest: { min: 0.12, max: 0.34, periodMs: 1700 },
   /** La casilla al rojo: lo que se ve en calma y avisando (minimo y maximo), y lo que dura cada latido. */
   hot: { calm: [0.35, 0.7], strong: [0.65, 1], calmMs: 900, strongMs: 260, sparkEveryMs: 420 },
+  /** Lo que tarda en deshacerse la de una casilla reparada (0.30.17), en ms. */
+  repairMs: 420,
   /** Lo que ocupa cada una respecto a la casilla. */
   fill: 1.02,
   /**
@@ -145,8 +147,8 @@ export class SlagField {
    * del metal que escupio (`spit`, T-085), siempre a tope. Si las dos son la misma, se ve una.
    */
   sync(slag: readonly Cell[], glowing: Cell | null, strong: boolean, spit: Cell | null = null, animate = true): void {
-    // Una partida nueva (o reiniciada) empieza sin escoria: se quita la de antes.
-    if (slag.length < this.patches.size) this.clear();
+    // La que ya no esta fundida se quita: la reparo recolocar (0.30.17) o empezo una partida nueva.
+    for (const patch of [...this.patches.values()]) if (!slag.some((cell) => sameCell(cell, patch.cell))) this.remove(patch, animate);
     for (const cell of slag) if (!this.patches.has(keyOf(cell))) this.add(cell, animate);
     const now = this.scene.time.now;
     const { rest } = SLAG_LOOK;
@@ -185,12 +187,21 @@ export class SlagField {
     this.fx.smoke(box.x, box.y - box.height * 0.3, 3);
   }
 
-  private clear(): void {
-    for (const patch of this.patches.values()) {
-      this.scene.tweens.killTweensOf(patch.heat);
-      patch.base.destroy();
-      patch.glow?.destroy();
+  /** Una casilla reparada: la costra se encoge y se deshace en humo, y vuelve a verse el suelo. */
+  private remove(patch: Patch, animate: boolean): void {
+    this.patches.delete(keyOf(patch.cell));
+    const pieces = patch.glow ? [patch.base, patch.glow] : [patch.base];
+    this.scene.tweens.killTweensOf([patch.heat, patch.base]);
+    if (!animate) {
+      for (const piece of pieces) piece.destroy();
+      return;
     }
-    this.patches.clear();
+    for (const piece of pieces) {
+      const { scaleX, scaleY } = piece;
+      this.scene.tweens.add({ targets: piece, scaleX: scaleX * 0.6, scaleY: scaleY * 0.6, alpha: 0, duration: SLAG_LOOK.repairMs, ease: 'Quad.In', onComplete: () => piece.destroy() });
+    }
+    const box = cellBox(patch.cell);
+    this.fx.smoke(box.x, box.y - box.height * 0.2, 4);
+    this.fx.sparkles(box.x, box.y, 6);
   }
 }

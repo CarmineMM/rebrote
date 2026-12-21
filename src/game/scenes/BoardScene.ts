@@ -155,7 +155,7 @@ import { plantPanelOf } from './board/plantPanel';
 import { bossInfo, overloadInfo, powersInfo, roundInfo } from './board/hud';
 import { DEBUG, LOOK } from './board/look';
 import { stressMatch } from './board/stress';
-import { SmelterStage, moltenLabelAt } from './board/smelterStage';
+import { SmelterStage, moltenLabelAt, relocateTexts } from './board/smelterStage';
 import { DeviceStage } from './board/deviceStage';
 import { caltropsAt } from '../core/devices';
 import { aimGrenade, aimIceWall } from './board/powerAim';
@@ -2154,7 +2154,7 @@ export class BoardScene extends Phaser.Scene {
     else this.cancelRelocation();
   }
 
-  /** Casilla bajo la disparadora que se recoloca: verde y "Recolocar aqui" si esta vacia; roja y "Casilla ocupada" si no. */
+  /** Casilla bajo la disparadora que se recoloca: verde y "Recolocar aqui" (o "Reparar") si esta vacia; roja y "Casilla ocupada" si no. */
   private refreshRelocationHover(): void {
     const r = this.relocation;
     if (!r) return;
@@ -2166,7 +2166,7 @@ export class BoardScene extends Phaser.Scene {
     const blocker = relocateBlocker(this.match, r.from, to);
     const foot = plantPlacement(to).screen;
     const labels = text().board;
-    if (blocker === null) r.view.hover(to, 'ok', [{ text: labels.relocateHere, tone: 'ok' }], foot);
+    if (blocker === null) r.view.hover(to, 'ok', [{ text: relocateTexts(this.match, to).here, tone: 'ok' }], foot);
     else if (blocker === 'occupied' || blocker === 'molten') r.view.hover(to, 'blocked', [{ text: blocker === 'molten' ? labels.molten : labels.occupied, tone: 'blocked' }], foot);
     else r.view.hover(null, null);
   }
@@ -2179,7 +2179,7 @@ export class BoardScene extends Phaser.Scene {
     const r = this.relocation;
     if (!r || relocateBlocker(this.match, r.from, to) !== null) return;
     this.relocation = null;
-    const before = sownAt(this.match, r.from);
+    const before = this.match;
     this.match = relocatePlant(this.match, r.from, to);
     const fromKey = cellKey(r.from);
     const fromView = this.plantViews.get(fromKey) ?? this.crossbowViews.get(fromKey);
@@ -2193,9 +2193,9 @@ export class BoardScene extends Phaser.Scene {
     else if (moved?.kind === 'shooter') this.addPlantView(to, moved, true);
     this.fx.groundRing(screen.x, screen.y, cellWidth, cellWidth * 0.32, LOOK.powerColors.relocate, entityDepth(screen.y) - 0.4, 380, 0.85);
     this.fx.leaves(screen.x, screen.y - cellWidth * 0.4, 6);
-    this.fx.floatText(text().board.relocated, screen.x, screen.y - cellWidth * 1.05, LOOK.fusedText);
+    this.fx.floatText(relocateTexts(before, to).done, screen.x, screen.y - cellWidth * 1.05, LOOK.fusedText);
     // Con nivel, llega curada (T-022): lo que gano sube un poco despues, en verde, con unos destellos.
-    const healed = Math.round((moved?.hp ?? 0) - (before?.hp ?? moved?.hp ?? 0));
+    const healed = Math.round((moved?.hp ?? 0) - (sownAt(before, r.from)?.hp ?? moved?.hp ?? 0));
     if (healed > 0) {
       this.time.delayedCall(LOOK.healTextDelayMs, () => {
         this.fx.floatText(text().board.healed(healed), screen.x, screen.y - cellWidth * 0.72, LOOK.healText);

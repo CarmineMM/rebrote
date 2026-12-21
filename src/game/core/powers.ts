@@ -19,7 +19,7 @@ import { BOARD, DEVICES, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } fro
 import { isMilestone, milestonesReached } from './levels';
 import { isOnBoard, type Cell } from './board';
 import { enemyHalfLength, isAsleep, isOutOfReach, type CombatEvent, type Enemy, type Grenade } from './combat';
-import { isMolten } from './smelter';
+import { isMolten, isUnderSmelter, repairCell } from './smelter';
 import { statueBlocks } from './statue';
 import { gadgetMaxHp, isFiringPiece, type Crossbow } from './gadgets';
 import type { IceBlock, MatchState, Plant, Sown } from './match';
@@ -251,13 +251,15 @@ export function relocateBlocker(state: MatchState, from: Cell, to: Cell): Reloca
   if (source) return source;
   if (!isOnBoard(to)) return 'off-board';
   if (from.lane === to.lane && from.col === to.col) return 'same-cell';
-  // La estatua dormida de Michelangelo (T-056) ocupa su casilla; a la fundida por Chernobyl (T-080, CH-07) no se lleva nada.
-  if (isMolten(state, to)) return 'molten';
+  // Una casilla que bloqueo un jefe, como la fundida por Chernobyl (T-080, CH-07), se repara al recolocar en ella (0.30.17):
+  // solo no vale la que el pisa ahora, que volveria a fundir en el acto.
+  if (isMolten(state, to) && isUnderSmelter(state, to)) return 'molten';
+  // La estatua dormida de Michelangelo (T-056) ocupa su casilla con el cuerpo: no es un sitio bloqueado.
   // Mientras hay abrojos de Ada (T-081), ahi no se lleva nada.
   return sownIn(state, to) || statueBlocks(state, to) || hasCaltrops(state, to) ? 'occupied' : null;
 }
 
-/** Casillas vacias a las que se puede llevar la planta de `from`. */
+/** Casillas vacias (o fundidas, que se reparan) a las que se puede llevar la planta de `from`. */
 export function relocateTargets(state: MatchState, from: Cell): Cell[] {
   const targets: Cell[] = [];
   for (let lane = 0; lane < BOARD.lanes; lane++) {
@@ -279,21 +281,19 @@ export function relocatedHp(plant: Plant | Crossbow, level: number): number {
 
 /**
  * Lleva la disparadora (o la ballesta, T-064) de `from` a la casilla vacia `to` tal como estaba: nivel, elemento, canones y
- * recarga, pero con la vida entera (0.30.15). Gasta una carga. Lo que la mordia
- * sigue avanzando (ya no tiene nada delante).
+ * recarga, pero con la vida entera (0.30.15). Gasta una carga. Si `to` estaba fundida, la repara y se queda reparada aunque
+ * luego se quite la planta (0.30.17). Lo que la mordia sigue avanzando (ya no tiene nada delante).
  */
 export function relocatePlant(state: MatchState, from: Cell, to: Cell): MatchState {
   const blocker = relocateBlocker(state, from, to);
   if (blocker) throw new Error(`No se puede recolocar: ${blocker}`);
   const plant = sownIn(state, from) as Plant | Crossbow;
   const hp = relocatedHp(plant, powerLevel(state, 'relocate'));
-  return spend(
-    withSown(state, [
-      [from, null],
-      [to, hp === plant.hp ? plant : { ...plant, hp }],
-    ]),
-    'relocate',
-  );
+  const moved = withSown(state, [
+    [from, null],
+    [to, hp === plant.hp ? plant : { ...plant, hp }],
+  ]);
+  return spend({ ...moved, slag: repairCell(state.slag, to) }, 'relocate');
 }
 
 // ---------------------------------------------------------------------------

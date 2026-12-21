@@ -42,7 +42,7 @@
 | Encontrar (a un superviviente) | Lo que pasa a veces al ganar un brote del exterior: alguien se une al Refugio (T-076). Como mucho 2 por brote, contando los encontrados alguna vez. En el código, `finds` |
 | De camino | Quien ha llegado y no cabe en el Refugio: espera junto a las camas y entra al hacer sitio (T-075, T-076). En inglés, *on the way*; en el código, `waiting` |
 | Enviar a otro refugio, regalo de despedida | Dejar ir a un superviviente, también a uno de camino: se va a echar una mano a otro sitio y deja, a elegir, semillas o engranajes (T-076, MR-01). Nunca "vender" ni "despedir". En inglés, *Send to another shelter* y *farewell gift*; en el código, `sendAway` y `farewell` |
-| Casilla fundida, escoria | La casilla que deja Chernobyl al pisarla (T-080, CH-07): lo que hubiera se pierde sin devolver nada y ahí no se siembra, no se monta ni se recoloca hasta el final de la partida. En inglés, *molten tile*; en el código, `slag` y el bloqueo `'molten'` |
+| Casilla fundida, escoria | La casilla que deja Chernobyl al pisarla (T-080, CH-07): lo que hubiera se pierde sin devolver nada y ahí no se siembra ni se monta hasta el final de la partida, salvo que se repare con recolocar (0.30.17). En inglés, *molten tile*; en el código, `slag` y el bloqueo `'molten'` |
 | Casilla que brilla | La siguiente del camino de Chernobyl, al rojo antes de que llegue su fila (T-080, CH-04): lo que haya se puede arrancar o recolocar hasta que se funde. En el código, `glowingCell` |
 
 No se usa la palabra "combinar": se confundía con fusionar.

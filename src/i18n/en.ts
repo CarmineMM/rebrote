@@ -1082,6 +1082,8 @@ export const en: Dictionary = {
     healed: (hp) => `+${hp}`,
     pickShooter: 'Pick a shooter',
     relocateHere: 'Replant here',
+    repairHere: 'Repair and replant',
+    repaired: 'Tile repaired!',
     occupied: 'Tile taken',
     iceBlocked: 'Something is in the way',
     molten: 'Molten tile',
@@ -1287,7 +1289,7 @@ export const en: Dictionary = {
       meltNote: 'its line stops at whatever is planted and it melts it over its guard; it never bites. Mines still blow up on it',
       molten: 'Where it steps',
       moltenValue: 'Molten tile',
-      moltenNote: 'whatever is there is lost with nothing back, and nothing can be planted there for the rest of the game',
+      moltenNote: 'whatever is there is lost with nothing back, and nothing can be planted there unless you repair it with Replant',
       path: 'Its path',
       pathValue: (columns) => (columns === 1 ? 'Switches lanes every column' : `Switches lanes every ${columns} columns`),
       pathNote: 'the next tile glows red-hot before it arrives: uproot or replant what is there in time',
@@ -1458,7 +1460,7 @@ export const en: Dictionary = {
             ? "A sleeping statue: it doesn't move or attack, but it blocks its lane to your shots and mines can't see it. At the start of every round it jumps one tile toward the exit, to the lane above or below, and crushes whatever is there: the ground cracks where it will land. Empty it before the last round and the round ends, paying you for what was still to come. It wakes up at the end of the last round."
             : "Awake: it walks straight to the exit and bites whatever it touches without stopping. It no longer recovers. Only the plants in front of it in its lane can hit it. If it crosses the garden, you lose the game.",
         chernobyl:
-          'Painfully slow, it marches behind its guard of Bricks, which stop your seeds; if one falls, it forges another. When the front of the line touches something planted, they all stop and it melts it. Every tile it steps into stays molten until the end of the game: whatever was there is lost and nothing can be planted there again. It keeps switching lanes, and the next tile glows red-hot before it arrives: uproot or replant in time. The crossbow gets past its guard to hit it. If it crosses the garden, you lose the game.',
+          'Painfully slow, it marches behind its guard of Bricks, which stop your seeds; if one falls, it forges another. When the front of the line touches something planted, they all stop and it melts it. Every tile it steps into stays molten until the end of the game: whatever was there is lost and nothing can be planted there again, unless you repair it with Replant. It keeps switching lanes, and the next tile glows red-hot before it arrives: uproot or replant in time. The crossbow gets past its guard to hit it. If it crosses the garden, you lose the game.',
         melissa: (shielded) =>
           shielded
             ? "A mail-carrier bee behind her shield: she doesn't walk or attack, but she blocks her lane to your shots (not to bolts) and mines can't see her. Every attack starts with her horn and one troop per lane, slowly. Every new round she flies to another lane, to a free tile if there is one: her shadow warns you."

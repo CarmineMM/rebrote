@@ -113,8 +113,8 @@ export interface MatchState {
   /** Lo sembrado por carril y columna (disparadoras y minas); null si la casilla esta vacia. */
   readonly plants: ReadonlyArray<ReadonlyArray<Sown | null>>;
   /**
-   * Las casillas fundidas por Chernobyl (T-080, CH-07), en el orden en que se fundieron: ahi no se siembra, no se monta ni se
-   * recoloca, y no cabe el muro de hielo, hasta que acaba la partida (`isMolten`). Vacio en los demas brotes.
+   * Las casillas fundidas por Chernobyl (T-080, CH-07), en el orden en que se fundieron: ahi no se siembra ni se
+   * monta, y no cabe el muro de hielo, hasta que acaba la partida (`isMolten`) o la repara recolocar. Vacio en los demas brotes.
    */
   readonly slag: readonly Cell[];
   readonly enemies: readonly Enemy[];
