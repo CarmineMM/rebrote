@@ -272,10 +272,10 @@ export const ENEMIES = {
     reward: 0,
     /**
      * Solo se le dispara mientras esta descubierto. 0.15.1 (Carmine, 23 nov 2026): un 50 % mas que en T-039 (4500). 0.30.2
-     * (Carmine, 17 dic 2026): un 20 % menos (de 6750), con la ayuda de Boxer (`BRAIN.boxerHelp`). PROVISIONAL
-     * (docs/specs/06-brote-3-brain.md).
+     * (Carmine, 17 dic 2026): un 20 % menos (de 6750), con la ayuda de Boxer (`BRAIN.boxerHelp`). 0.31.7 (Carmine): un 7 % menos
+     * (de 5400). PROVISIONAL (docs/specs/06-brote-3-brain.md).
      */
-    hp: 5400,
+    hp: 5022,
     /** Casillas por segundo, de media en la fase 1: `BRAIN.hopLength` cada descanso y vuelo. */
     speed: BRAIN.hopLength / ((BRAIN.calm.restMs + BRAIN.airMs) / 1000),
     attack: 'bite',
@@ -463,7 +463,7 @@ export const CLONE = {
 } as const;
 
 /**
- * Niveles de los enemigos (T-009; curva de T-035; escala de 0.30.18, Carmine, 21 dic 2026). Un nivel vale `stepsPerLevel` pasos
+ * Niveles de los enemigos (T-009; curva de T-035; escala de 0.31.5, Carmine, 21 dic 2026). Un nivel vale `stepsPerLevel` pasos
  * de la curva: el nivel 5 tiene la fuerza del 10 de antes y el 10, la del 20; el 1 se queda en la base. Asi los numeros se leen
  * al lado de los de las disparadoras, que en los brotes 1 a 6 llegan al 5, sin cambiar la dificultad. Cada paso multiplica la
  * vida y el dano (mordisco, escupitajo o verso) del anterior por 1 + `perStep`, y cada paso con premio (`LEVEL_MILESTONES`)
@@ -474,7 +474,7 @@ export const CLONE = {
  * la misma fuerza media que tenia con los niveles de antes (los de T-035, entre parentesis). PROVISIONAL.
  */
 export const ENEMY_LEVELS = {
-  /** Pasos de la curva que vale cada nivel, del 2 en adelante (0.30.18). */
+  /** Pasos de la curva que vale cada nivel, del 2 en adelante (0.31.5). */
   stepsPerLevel: 2,
   /** Lo que crece la vida y el dano en cada paso, sobre los del anterior (compuesto). */
   perStep: 0.185,
@@ -506,7 +506,7 @@ export const ENEMY_LEVELS = {
   },
   /**
    * Niveles de las copias de los Copycat en el brote 2 (Carmine, 18 dic 2026): `copyLevels` de sus rondas, algo por debajo de los
-   * de la tabla de su ronda. Desde 0.30.18, en la escala nueva y con la misma fuerza media. PROVISIONAL.
+   * de la tabla de su ronda. Desde 0.31.5, en la escala nueva y con la misma fuerza media. PROVISIONAL.
    */
   copyTables: {
     /** Ronda 1 (antes, del 1 al 2). */

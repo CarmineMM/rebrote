@@ -53,7 +53,7 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     // T-082 (B6-02): al pasar de 9 rondas a 6, la primera victoria suma 18 puntos al % de cada recompensa (unas 135
     // semillas): da de media lo mismo que antes (unas 1080 con 3 corazones). Al repetir, nada. PROVISIONAL.
     victoryBonus: { first: 18, replay: 0 },
-    // T-082 (B6-03): ninguna tropa que sale al azar pasa del nivel 3 (el 5 de antes de 0.30.18); la escolta de Creeper va en el 5.
+    // T-082 (B6-03): ninguna tropa que sale al azar pasa del nivel 3 (el 5 de antes de 0.31.5); la escolta de Creeper va en el 5.
     troopLevelCap: 3,
     // T-068: perder contra Creeper no regala nada: aun no hay Invernadero en el que gastar las semillas.
     defeatGifts: [],

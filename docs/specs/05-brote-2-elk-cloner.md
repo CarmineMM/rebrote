@@ -16,7 +16,7 @@ Elk Cloner se copiaba en cada disquete y, de vez en cuando, enseñaba un poema. 
 | Minstrel | Se para a 3,5 casillas de lo primero sembrado y recita versos que cruzan el carril hasta el primer escudo. Da 25 | Ronda 3 |
 | Elk Cloner, el Poeta (jefe) | Un bicho de pie con un disquete por cabeza y cornamenta. Avanza despacio, muerde, recita versos por su carril y, cada pocos, el poema entero por los cinco | Ronda 8 |
 
-Las tropas tienen nivel desde la ronda 1, con las tablas de `ENEMY_LEVELS` (la `high`, del 2 al 5, desde la ronda 5). Ninguna pasa del nivel 5, el de la escolta de Elk Cloner. Escala de 0.30.18: un nivel vale dos de los de antes, con la misma fuerza (`mecanicas/enemigos.md`); las simulaciones de abajo van con los niveles de entonces. El tope de nivel de las disparadoras sigue en el 5 del brote 1 (T-035; hasta entonces subía a 10 en la ronda 1). Detalle de las tropas en "Tropas del brote 2 (T-025)" de `01-mecanicas.md`.
+Las tropas tienen nivel desde la ronda 1, con las tablas de `ENEMY_LEVELS` (la `high`, del 2 al 5, desde la ronda 5). Ninguna pasa del nivel 5, el de la escolta de Elk Cloner. Escala de 0.31.5: un nivel vale dos de los de antes, con la misma fuerza (`mecanicas/enemigos.md`); las simulaciones de abajo van con los niveles de entonces. El tope de nivel de las disparadoras sigue en el 5 del brote 1 (T-035; hasta entonces subía a 10 en la ronda 1). Detalle de las tropas en "Tropas del brote 2 (T-025)" de `01-mecanicas.md`.
 
 ## Rondas
 

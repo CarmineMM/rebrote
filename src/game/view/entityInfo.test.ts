@@ -106,7 +106,7 @@ describe('escudo (T-024)', () => {
     expect(info.tags).toEqual([{ text: 'Cuerda nivel 1 · Virote nivel 1', tone: 'calm' }]);
   });
 
-  it('la ballesta con mejoras del Taller (T-073): sus numeros de verdad y el nivel de cada una (0.30.19)', () => {
+  it('la ballesta con mejoras del Taller (T-073): sus numeros de verdad y el nivel de cada una (0.31.6)', () => {
     const info = crossbowInfo(createCrossbow(), cell, { cord: 2, bolt: 5 });
     expect(info.level).toBeNull();
     expect(stat(info, 'Daño')?.value).toBe('125 al primero');

@@ -251,7 +251,7 @@ export function relocateBlocker(state: MatchState, from: Cell, to: Cell): Reloca
   if (source) return source;
   if (!isOnBoard(to)) return 'off-board';
   if (from.lane === to.lane && from.col === to.col) return 'same-cell';
-  // Una casilla que bloqueo un jefe, como la fundida por Chernobyl (T-080, CH-07), se repara al recolocar en ella (0.30.17):
+  // Una casilla que bloqueo un jefe, como la fundida por Chernobyl (T-080, CH-07), se repara al recolocar en ella (0.31.4):
   // solo no vale la que el pisa ahora, que volveria a fundir en el acto.
   if (isMolten(state, to) && isUnderSmelter(state, to)) return 'molten';
   // La estatua dormida de Michelangelo (T-056) ocupa su casilla con el cuerpo: no es un sitio bloqueado.
@@ -282,7 +282,7 @@ export function relocatedHp(plant: Plant | Crossbow, level: number): number {
 /**
  * Lleva la disparadora (o la ballesta, T-064) de `from` a la casilla vacia `to` tal como estaba: nivel, elemento, canones y
  * recarga, pero con la vida entera (0.30.15). Gasta una carga. Si `to` estaba fundida, la repara y se queda reparada aunque
- * luego se quite la planta (0.30.17). Lo que la mordia sigue avanzando (ya no tiene nada delante).
+ * luego se quite la planta (0.31.4). Lo que la mordia sigue avanzando (ya no tiene nada delante).
  */
 export function relocatePlant(state: MatchState, from: Cell, to: Cell): MatchState {
   const blocker = relocateBlocker(state, from, to);

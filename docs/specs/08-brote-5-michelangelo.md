@@ -99,7 +99,7 @@ Para comparar, el brote 4 va de 183 a 1132 y el 3, de 86 a 1230: el 5 tiene meno
 
 ## Dificultad
 
-- **Nivel de las tropas (regla 14, MI-11, decidido por Carmine el 10 dic 2026):** ninguna baja del nivel 2 y, de ahí, sube ronda a ronda con tablas propias del brote: 2 o 3 en la ronda 1 (más probable el 2), del 2 al 4 en la 2 y, más altos, en la 3, y del 2 al 5 en la 4 y la 5 (`high`, la de los brotes de antes). La escolta del final lleva el 5. Escala de 0.30.18: un nivel vale dos de los de antes, con la misma fuerza (`mecanicas/enemigos.md`): hasta entonces, del 4 al 9 y la escolta, el 10.
+- **Nivel de las tropas (regla 14, MI-11, decidido por Carmine el 10 dic 2026):** ninguna baja del nivel 2 y, de ahí, sube ronda a ronda con tablas propias del brote: 2 o 3 en la ronda 1 (más probable el 2), del 2 al 4 en la 2 y, más altos, en la 3, y del 2 al 5 en la 4 y la 5 (`high`, la de los brotes de antes). La escolta del final lleva el 5. Escala de 0.31.5: un nivel vale dos de los de antes, con la misma fuerza (`mecanicas/enemigos.md`): hasta entonces, del 4 al 9 y la escolta, el 10.
 - **Objetivo:** que un jugador sin mejoras del Vivero pueda ganar si siembra con cabeza. La simulación lo mide con nivel base 1, 3 y 5 (abajo): los bots no lo consiguen.
 
 ### Simulación (T-056)

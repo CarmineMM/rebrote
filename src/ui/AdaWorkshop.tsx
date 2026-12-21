@@ -82,7 +82,7 @@ export function deviceStats(t: Dictionary, id: DeviceId): string {
  * El Taller de Ada (T-073): un tablero de herramientas azul vaquero, como el peto de Ada, con latón en las esquinas. A la
  * izquierda, la ballesta sobre el banco, bajo su lampara, como queda con lo mejorado; a la derecha, sus dos mejoras, cada
  * una en su chapa: su nombre, su nivel con lo mejorado en ruedecitas, que hace, lo que da ahora y lo que dara el siguiente, y "Mejorar"
- * con su precio en engranajes. Al mejorar suena lo suyo (`workshopCue`) y salta "¡Nivel 3!" sobre la chapa (0.30.19). Debajo, los ingenios (T-081): cada uno con su dibujo, su chapa y "Fabricar" con su precio en
+ * con su precio en engranajes. Al mejorar suena lo suyo (`workshopCue`) y salta "¡Nivel 3!" sobre la chapa (0.31.6). Debajo, los ingenios (T-081): cada uno con su dibujo, su chapa y "Fabricar" con su precio en
  * engranajes; fabricado, dice que es tuyo. Las reglas son de `core/workshop.ts`; lo guarda el progreso.
  */
 export function AdaWorkshop({ progress, onUpgrade, onBuild }: AdaWorkshopProps) {

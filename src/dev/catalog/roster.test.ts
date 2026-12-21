@@ -27,7 +27,7 @@ describe('catalogo de unidades (T-040)', () => {
       { rounds: [7], levels: [5], fixed: true, escort: true },
     ]);
     expect(armored.levels).toEqual([1, 2, 3, 4, 5]);
-    // Ninguna tropa pasa del 5 (0.30.18).
+    // Ninguna tropa pasa del 5 (0.31.5).
     for (const troop of brain.troops) for (const a of troop.appearances) if (!a.fixed) expect(Math.max(...a.levels)).toBeLessThanOrEqual(5);
   });
 

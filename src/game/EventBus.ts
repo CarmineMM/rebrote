@@ -278,7 +278,7 @@ export interface PlantPanel {
   /** Lo que devuelve arrancarlo (T-046) o desmontarla, o null si en esta partida aun no se puede arrancar. */
   uproot: number | null;
   /**
-   * Ballesta: el nivel de su cuerda y su virote, que se mejoran en el Taller de Ada (T-073); 1 sin mejorar (0.30.19). Null en
+   * Ballesta: el nivel de su cuerda y su virote, que se mejoran en el Taller de Ada (T-073); 1 sin mejorar (0.31.6). Null en
    * lo demas.
    */
   upgradeLevels: { cord: number; bolt: number } | null;

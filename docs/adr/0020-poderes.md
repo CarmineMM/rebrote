@@ -58,6 +58,6 @@ Para el muro, dentro de las entidades: una entidad aparte con su vida y sus tres
 
 La tienda siguió este camino sin cambiar el rumbo. Lo comprado va en el progreso del jugador (`Progress.powers`, con su nivel, y `Progress.carried`, los que se llevan; versión 4, ADR-0014), y la partida sigue llevando sus cargas. Cada hueco lleva además el nivel del poder (`PowerSlot.level`), y lo que depende de él se guarda en lo que deja en el tablero: el daño y el alcance en cada granada y la vida entera en cada bloque de hielo (partida guardada, versión 8). Así, una partida guardada se juega igual aunque luego se mejore el poder. `POWERS.trialLoadout` desaparece: sin poderes elegidos, la partida no trae ninguno.
 
-## Después: recolocar repara (0.30.17, 21 dic 2026)
+## Después: recolocar repara (0.31.4, 21 dic 2026)
 
 Decidido por Carmine: recolocar puede llevar una planta a una casilla que bloqueó un jefe (hoy, las fundidas de Chernobyl) y la repara. Vale para todo jefe futuro que bloquee casillas. La regla entera, en `docs/specs/mecanicas/jefes.md`.

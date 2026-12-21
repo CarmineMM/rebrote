@@ -236,7 +236,7 @@ describe('la casilla fundida (CH-07)', () => {
     expect(cardPlay(state, 'shooter', { lane: LANE, col: 0 }).blocker).toBeNull();
   });
 
-  describe('recolocar la repara (0.30.17)', () => {
+  describe('recolocar la repara (0.31.4)', () => {
     const from = { lane: 0, col: 0 };
     /** Fundida la columna 8 y Chernobyl ya en la 7, con una disparadora en `from`. */
     const passed = () => {

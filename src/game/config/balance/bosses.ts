@@ -290,7 +290,7 @@ export const CREEPER = {
   copyKinds: { calm: { worm: 1 }, enraged: { worm: 50, armored: 25, spitter: 25 } },
   /**
    * Pesos del nivel de sus copias: 2 o 3, el tope de las tropas del brote 1 (B6-03). Entre los dos dan la fuerza del nivel 5 de
-   * antes de 0.30.18, el que llevaban desde T-082. Su escolta va en el 5.
+   * antes de 0.31.5, el que llevaban desde T-082. Su escolta va en el 5.
    */
   copyLevels: { 2: 47, 3: 53 },
   /** Distancia entre copias, hacia atras (a la derecha) desde donde estaba. */

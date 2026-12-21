@@ -7,8 +7,8 @@ Decidido por Carmine el 13 dic 2026: lo que fabrica Ada no son plantas sino arti
 - **Se montan** en una casilla vacía, con el mismo gesto que se siembra una disparadora (arrastrar la carta, o tocar carta y casilla). No se montan donde no se siembra: casilla ocupada, la de la estatua de Michelangelo o fuera del césped.
 - **Su carta** va en la bandeja detrás de las plantas (BA-06), con un marco de madera y latón que la distingue.
 - **Como lo sembrado:** tienen vida; los enemigos los muerden, les escupen, les recitan y los aplastan como a todo lo demás.
-- **No se infunden, no se fusionan ni suben de nivel en la partida**, y el nivel base del vivero no les toca. Soltar fuego, hielo o escudo encima no hace nada y no cobra; otra carta de artilugio encima, tampoco. Su panel y su ficha dicen el nivel de cada mejora del Taller de Ada (T-073, 0.30.19).
-- **Se mejoran en el Taller de Ada** (T-073) con engranajes: cada artilugio trae sus mejoras, de 5 pasos, que el jugador ve como niveles del 1 al 6 (0.30.19). Las reglas del Taller, en `interfaz-y-progreso.md`.
+- **No se infunden, no se fusionan ni suben de nivel en la partida**, y el nivel base del vivero no les toca. Soltar fuego, hielo o escudo encima no hace nada y no cobra; otra carta de artilugio encima, tampoco. Su panel y su ficha dicen el nivel de cada mejora del Taller de Ada (T-073, 0.31.6).
+- **Se mejoran en el Taller de Ada** (T-073) con engranajes: cada artilugio trae sus mejoras, de 5 pasos, que el jugador ve como niveles del 1 al 6 (0.31.6). Las reglas del Taller, en `interfaz-y-progreso.md`.
 - **Se desmontan** (BA-04) con las reglas de arrancar (T-046): desde que arrancar está desbloqueado, el botón "Desmontar" de su panel, con dos toques, devuelve la mitad de lo que costó, redondeado hacia abajo, esté como esté de vida.
 - **Se recolocan** con el invento (BA-08), como una disparadora, y llegan con la vida llena en cualquier nivel del invento (0.30.15).
 - **Viajan hacia atrás** como todo lo desbloqueado (regla 15): con su brote vencido, en los anteriores desde su ronda 1.
@@ -49,7 +49,7 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 - **Los de detrás** siguen llevándose un tercio del daño del virote (con el virote entero, casi 42), y sigue atravesando a 3. Montarla cuesta lo mismo y tiene la misma vida.
 - **Se copian a la partida al empezarla** (EN-09), también al rejugar brotes anteriores (regla 15). Con el Taller cerrado, la ballesta es la de siempre.
 - **Se nota en la ballesta** (EN-07), en el tablero y en la foto de su ficha: la cuerda es más gruesa y pasa de crema a coral, trenzada desde el paso 2 y con remates de latón en el 5; la punta del virote crece, con aletas desde el paso 2, de latón a cobre (pasos 3 y 4) y a oro (5), con un lazo coral desde el 4 y un brillo en el 5. La cuerda se tensa durante toda la recarga, sea de 4 s o de 1,8 s.
-- **Su panel y su ficha** dicen "Cuerda nivel 3 · Virote nivel 2" y los números de verdad (daño, lo que atraviesa y cadencia). Sin mejorar, las dos van en el nivel 1. Hasta 0.30.19 decían "Cuerda 2 de 5", que parecía que tuviera varias cuerdas o varios disparos (Carmine, 21 dic 2026).
+- **Su panel y su ficha** dicen "Cuerda nivel 3 · Virote nivel 2" y los números de verdad (daño, lo que atraviesa y cadencia). Sin mejorar, las dos van en el nivel 1. Hasta 0.31.6 decían "Cuerda 2 de 5", que parecía que tuviera varias cuerdas o varios disparos (Carmine, 21 dic 2026).
 - **Con todo comprado** iguala a una disparadora de nivel 10 contra un enemigo (69,4 de daño por segundo) y la dobla con la fila llena. **En la simulación** (16 dic 2026) acorta los combates finales hasta un tercio y en el brote 6 pasa de 0 a 3 victorias de 10 con el bot que monta ballestas. Detalle en `../10-taller-y-refugio.md` ("Simulación (T-073)").
 
 ### Los ingenios de Ada (T-081)

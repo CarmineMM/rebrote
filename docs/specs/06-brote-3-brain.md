@@ -92,7 +92,7 @@ El escenario es el mismo: sigue siendo la defensa del refugio. La música es la 
 
 ### Guion (T-039, PROVISIONAL)
 
-En las rondas del brote `brain` de `OUTBREAKS` (`balance.ts`). Cada ronda empieza con 20 s de preparación; el brote empieza con 450 monedas (ES-04; 300 hasta T-086) y el tablero vacío (B-02). Desde T-086 son 7 rondas: se quitó la 5, la de las dos oleadas por los cinco carriles, y el saldo inicial sube 150 para compensar lo que daba esa ronda (50 en 0.29.1). Ninguna tropa pasa del nivel 5, el de la escolta. Escala de 0.30.18: un nivel vale dos de los de antes, con la misma fuerza (`mecanicas/enemigos.md`).
+En las rondas del brote `brain` de `OUTBREAKS` (`balance.ts`). Cada ronda empieza con 20 s de preparación; el brote empieza con 450 monedas (ES-04; 300 hasta T-086) y el tablero vacío (B-02). Desde T-086 son 7 rondas: se quitó la 5, la de las dos oleadas por los cinco carriles, y el saldo inicial sube 150 para compensar lo que daba esa ronda (50 en 0.29.1). Ninguna tropa pasa del nivel 5, el de la escolta. Escala de 0.31.5: un nivel vale dos de los de antes, con la misma fuerza (`mecanicas/enemigos.md`).
 
 | Ronda | Lurker | Escupidores | Acorazados | Skipper | Último grupo | Niveles | Acelera | Dificultad medida |
 |---|---|---|---|---|---|---|---|---|
@@ -120,7 +120,7 @@ Decisiones BR-02 a BR-09 cerradas por Carmine con la recomendación, y una nueva
 - **En el aire no le dan las balas ni las minas (BR-08).**
 - **Escolta (BR-07):** un Lurker acorazado de nivel 5 por carril y dos Skipper de nivel 5, antes que él, con su grito; luego, refuerzos mientras vive.
 - **Grande y con la boca pegada al escudo:** su hocico queda por delante del de cualquier tropa que muerda el mismo escudo, así que descubierto se lleva él los disparos. Con el hocico del acorazado por delante, su escolta se comía las balas y descubierto apenas recibía 113 de daño por segundo.
-- **Vida 5400 de base (5940 con la fuerza de todos) y mordisco de 80 (88) cada 1,2 s.** T-039 la dejó en 4500 con la simulación (abajo); en 0.15.1 Carmine la subió un 50 % al probarlo (6750) y en 0.30.2 la bajó un 20 %, con la ayuda de Boxer (en 0.30.1 fue un 30 %). Con 8000 no se le ganaba ni con muros y 3 cañones (3 de 10); con 5000, 9 de 10, pero solo con minas hacía falta el nivel base 5.
+- **Vida 5022 de base (5524 con la fuerza de todos; el 21 dic 2026 Carmine la bajó un 7 %, de 5400) y mordisco de 80 (88) cada 1,2 s.** T-039 la dejó en 4500 con la simulación (abajo); en 0.15.1 Carmine la subió un 50 % al probarlo (6750) y en 0.30.2 la bajó un 20 %, con la ayuda de Boxer (en 0.30.1 fue un 30 %). Con 8000 no se le ganaba ni con muros y 3 cañones (3 de 10); con 5000, 9 de 10, pero solo con minas hacía falta el nivel base 5.
 - **La ayuda de Boxer (0.30.1, Carmine, 17 dic 2026):** la primera vez en la partida que Brain llega a lo sembrado y se para a morder (un escudo lo para), Boxer asoma abajo a la izquierda con "¡Te ayudaré, amigo!" y regala 300 monedas (`BRAIN.boxerHelp`), en el bocadillo de los comentarios: no para el juego. Una vez por partida (`MatchState.boxerHelp`, `core/boxerHelp.ts`).
 - **Habla (BR-09)** en un bocadillo de contestador: "¿Me buscabas? Deja tu mensaje." al llegar; se burla al ocultarse, al morder el escudo y al descubrirlo una mina, y al escapar y al ganar. Las frases las escribió Claude con el teléfono y el disco limpio del Brain real; Carmine las revisa antes de cerrar la task.
 - **Se prepara** en las rondas 5 y 6 (y en la preparación de la 7; 6, 7 y 8 hasta T-086) a la derecha, marcando sectores como defectuosos en un mapa de sectores (se llena de rojos tachados) y ocultándose un instante cada poco. En la 5, Boxer cuenta qué fue el Brain real (`story.lore.brain`, de T-037).
@@ -165,7 +165,7 @@ En qué se distingue de los anteriores: Creeper cambia de carril; Elk Cloner ata
 
 ## Dificultad
 
-- **Nivel de las tropas (decidido):** la misma banda que el brote 2. Ninguna pasa del nivel 5, el de la escolta del jefe (0.30.18; hasta entonces, 9 y 10, con la misma fuerza).
+- **Nivel de las tropas (decidido):** la misma banda que el brote 2. Ninguna pasa del nivel 5, el de la escolta del jefe (0.31.5; hasta entonces, 9 y 10, con la misma fuerza).
 - **Por qué no sube:** el tope de nivel de las disparadoras sigue en 5 hasta el brote 5, y la simulación del brote 2 ya dice que sin mejoras hacen falta 3 cañones y escudos. Subir el nivel de las tropas obligaría a pasar por el Vivero. La dificultad sale del sigilo y del Skipper.
 - **Skipper y vidas:** hay 3 vidas y cada Skipper que cruza quita una. Al principio salen de uno en uno.
 

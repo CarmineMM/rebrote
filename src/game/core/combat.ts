@@ -283,7 +283,7 @@ function killed(e: Enemy): CombatEvent {
 
 /**
  * Lo que multiplica el nivel a la vida y al dano de nivel 1 (T-035): compuesto, un 18,5 % en cada paso de la curva y un 27 %
- * en los que tienen premio (`ENEMY_LEVELS`). Cada nivel vale dos pasos (0.30.18): 1, x1; 2, x1,66; 3, x2,50; 4, x3,52; 5, x5,29.
+ * en los que tienen premio (`ENEMY_LEVELS`). Cada nivel vale dos pasos (0.31.5): 1, x1; 2, x1,66; 3, x2,50; 4, x3,52; 5, x5,29.
  * Sin la fuerza de todos (ver `enemyPower`).
  */
 export function enemyLevelFactor(level: number): number {

@@ -26,7 +26,7 @@ export function moltenLabelAt(cell: Cell): [number, number, number] {
   return [at.x, at.y - cellWidth * 0.7, cellWidth];
 }
 
-/** Lo que se dice al recolocar en `to`: con la disparadora encima y al soltarla. Una casilla fundida, ademas, se repara (0.30.17). */
+/** Lo que se dice al recolocar en `to`: con la disparadora encima y al soltarla. Una casilla fundida, ademas, se repara (0.31.4). */
 export function relocateTexts(match: MatchState, to: Cell): { here: string; done: string } {
   const { board } = text();
   return isMolten(match, to) ? { here: board.repairHere, done: board.repaired } : { here: board.relocateHere, done: board.relocated };

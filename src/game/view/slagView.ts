@@ -25,7 +25,7 @@ export const SLAG_LOOK = {
   rest: { min: 0.12, max: 0.34, periodMs: 1700 },
   /** La casilla al rojo: lo que se ve en calma y avisando (minimo y maximo), y lo que dura cada latido. */
   hot: { calm: [0.35, 0.7], strong: [0.65, 1], calmMs: 900, strongMs: 260, sparkEveryMs: 420 },
-  /** Lo que tarda en deshacerse la de una casilla reparada (0.30.17), en ms. */
+  /** Lo que tarda en deshacerse la de una casilla reparada (0.31.4), en ms. */
   repairMs: 420,
   /** Lo que ocupa cada una respecto a la casilla. */
   fill: 1.02,
@@ -147,7 +147,7 @@ export class SlagField {
    * del metal que escupio (`spit`, T-085), siempre a tope. Si las dos son la misma, se ve una.
    */
   sync(slag: readonly Cell[], glowing: Cell | null, strong: boolean, spit: Cell | null = null, animate = true): void {
-    // La que ya no esta fundida se quita: la reparo recolocar (0.30.17) o empezo una partida nueva.
+    // La que ya no esta fundida se quita: la reparo recolocar (0.31.4) o empezo una partida nueva.
     for (const patch of [...this.patches.values()]) if (!slag.some((cell) => sameCell(cell, patch.cell))) this.remove(patch, animate);
     for (const cell of slag) if (!this.patches.has(keyOf(cell))) this.add(cell, animate);
     const now = this.scene.time.now;

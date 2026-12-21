@@ -1126,7 +1126,7 @@ export const es = {
 
   /**
    * El Taller de Ada (T-073): mejora los artilugios con engranajes, para siempre. Cada mejora tiene su nivel, del 1
-   * (sin mejorar) al 6 (0.30.19), y nunca dicen "comprar" ni "tienda". Los numeros llegan de las reglas, ya formateados.
+   * (sin mejorar) al 6 (0.31.6), y nunca dicen "comprar" ni "tienda". Los numeros llegan de las reglas, ya formateados.
    */
   workshop: {
     title: 'Taller de Ada',
@@ -1419,7 +1419,7 @@ export const es = {
     healed: (hp: number) => `+${hp}`,
     pickShooter: 'Elige una disparadora',
     relocateHere: 'Recolocar aquí',
-    /** Recolocar en una casilla fundida la repara (0.30.17). */
+    /** Recolocar en una casilla fundida la repara (0.31.4). */
     repairHere: 'Reparar y recolocar',
     repaired: '¡Casilla reparada!',
     occupied: 'Casilla ocupada',
@@ -1790,7 +1790,7 @@ export const es = {
       title: 'Ballesta',
       subtitle: 'Artilugio de Ada',
       about: 'Dispara virotes por su carril: atraviesan a los enemigos que van en fila.',
-      /** El nivel de sus dos mejoras (0.30.19): sin mejorar, 1. Tambien en su panel del tablero. */
+      /** El nivel de sus dos mejoras (0.31.6): sin mejorar, 1. Tambien en su panel del tablero. */
       levels: (cord: number, bolt: number) => `Cuerda nivel ${cord} · Virote nivel ${bolt}`,
     },
     /** Bloque del muro de hielo del poder (T-021). */

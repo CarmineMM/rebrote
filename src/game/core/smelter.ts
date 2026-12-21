@@ -8,7 +8,7 @@
  * - **La fila (CH-05, CH-09).** Su guardia va delante de el, a su paso y por su camino, en sitios fijos (`guardX`); no anda ni
  *   muerde por su cuenta (`marchGuard`). Cuando el primero de la fila toca algo sembrado, se para la fila entera y el lo funde.
  * - **La casilla fundida (CH-07).** En la que entra el queda fundida hasta que acaba la partida (`MatchState.slag`, `isMolten`):
- *   ahi no se siembra ni se monta, y no cabe el muro de hielo. Solo la repara el invento de recolocar (0.30.17, `repairCell`).
+ *   ahi no se siembra ni se monta, y no cabe el muro de hielo. Solo la repara el invento de recolocar (0.31.4, `repairCell`).
  * - **Mas duro (T-085, Carmine).** Enfurecido escupe metal fundido unas casillas por delante (CH-11, `spitTarget`), que brilla y
  *   luego funde; al rojo vivo (CH-10) anda mas deprisa.
  */
@@ -142,7 +142,7 @@ export function isUnderSmelter(state: Pick<MatchState, 'enemies'>, cell: Cell): 
   return state.enemies.some((e) => e.smelter && e.hp > 0 && e.x < BOARD.columns && columnAt(e.x) === cell.col && pathLane(e.smelter, e.x) === cell.lane);
 }
 
-/** Las casillas fundidas sin `cell`: la repara el invento de recolocar (0.30.17) y vuelve a ser una casilla como las demas. */
+/** Las casillas fundidas sin `cell`: la repara el invento de recolocar (0.31.4) y vuelve a ser una casilla como las demas. */
 export function repairCell(slag: readonly Cell[], cell: Cell): readonly Cell[] {
   return isMolten({ slag }, cell) ? slag.filter((c) => c.lane !== cell.lane || c.col !== cell.col) : slag;
 }

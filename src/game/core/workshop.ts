@@ -56,7 +56,7 @@ export function upgradeStep(upgrades: Upgrades, id: UpgradeId): number {
 }
 
 /**
- * El nivel que ve el jugador con `step` pasos comprados (0.30.19, Carmine): 1 sin mejorar y uno mas por paso. Es solo como se
+ * El nivel que ve el jugador con `step` pasos comprados (0.31.6, Carmine): 1 sin mejorar y uno mas por paso. Es solo como se
  * cuenta: ni medallita ni premio cada 5 niveles.
  */
 export function upgradeLevel(step: number): number {

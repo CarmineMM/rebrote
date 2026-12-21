@@ -30,7 +30,7 @@
 | Virote | El proyectil de la ballesta: atraviesa la fila de enemigos de su carril (T-064). En inglés, *bolt*. También es una de sus dos mejoras del Taller (T-073) |
 | Engranajes | La moneda permanente de los artilugios de Ada (T-073, ADR-0031): se ganan al vencer brotes desde la primera victoria contra Melissa y se gastan en el Taller de Ada. En inglés, *Gears*; en el código, `gears` |
 | Taller de Ada | Donde se mejoran los artilugios con engranajes, en el Invernadero junto al Laboratorio de Patty; se abre al vencer a Melissa por primera vez (T-073). En inglés, *Ada's Workshop*; en el código, `workshop` |
-| Mejora | Lo que se compra en el Taller para un artilugio: la cuerda (recarga) y el virote (daño) de la ballesta, de 5 pasos cada una (T-073). El jugador la ve en niveles, del 1 (sin mejorar) al 6 ("Cuerda nivel 3", 0.30.19), sin medallita ni premio cada 5 niveles. El botón dice "Mejorar". En inglés, *upgrade*; en el código, `upgrades` |
+| Mejora | Lo que se compra en el Taller para un artilugio: la cuerda (recarga) y el virote (daño) de la ballesta, de 5 pasos cada una (T-073). El jugador la ve en niveles, del 1 (sin mejorar) al 6 ("Cuerda nivel 3", 0.31.6), sin medallita ni premio cada 5 niveles. El botón dice "Mejorar". En inglés, *upgrade*; en el código, `upgrades` |
 | Superviviente | La gente del Refugio (T-075, RF-01; "vecinos" se descartó): sin nombre ni cara propia, se cuentan. Los primeros los manda Ada tras "Ada confía". En inglés, *survivor*; en el código, `survivors` |
 | Refugio | El sitio del Invernadero donde viven los supervivientes y se les da trabajo (T-075). En inglés, *Refuge*; en el código, `refuge` |
 | Sitio | Cuántos supervivientes caben en el Refugio ("3 de 3"); lo amplía Patty con semillas (T-075). En inglés, *room* |
@@ -42,7 +42,7 @@
 | Encontrar (a un superviviente) | Lo que pasa a veces al ganar un brote del exterior: alguien se une al Refugio (T-076). Como mucho 2 por brote, contando los encontrados alguna vez. En el código, `finds` |
 | De camino | Quien ha llegado y no cabe en el Refugio: espera junto a las camas y entra al hacer sitio (T-075, T-076). En inglés, *on the way*; en el código, `waiting` |
 | Enviar a otro refugio, regalo de despedida | Dejar ir a un superviviente, también a uno de camino: se va a echar una mano a otro sitio y deja, a elegir, semillas o engranajes (T-076, MR-01). Nunca "vender" ni "despedir". En inglés, *Send to another shelter* y *farewell gift*; en el código, `sendAway` y `farewell` |
-| Casilla fundida, escoria | La casilla que deja Chernobyl al pisarla (T-080, CH-07): lo que hubiera se pierde sin devolver nada y ahí no se siembra ni se monta hasta el final de la partida, salvo que se repare con recolocar (0.30.17). En inglés, *molten tile*; en el código, `slag` y el bloqueo `'molten'` |
+| Casilla fundida, escoria | La casilla que deja Chernobyl al pisarla (T-080, CH-07): lo que hubiera se pierde sin devolver nada y ahí no se siembra ni se monta hasta el final de la partida, salvo que se repare con recolocar (0.31.4). En inglés, *molten tile*; en el código, `slag` y el bloqueo `'molten'` |
 | Casilla que brilla | La siguiente del camino de Chernobyl, al rojo antes de que llegue su fila (T-080, CH-04): lo que haya se puede arrancar o recolocar hasta que se funde. En el código, `glowingCell` |
 
 No se usa la palabra "combinar": se confundía con fusionar.
@@ -69,7 +69,7 @@ El escudo no se gasta al sembrarlo solo: es la defensa pura. Llega en dos pasos 
 
 ### Regla de los niveles: premio cada 5 (T-035)
 Decidida por Carmine el 22 nov 2026. Todo lo que tiene nivel (disparadoras, enemigos, poderes y el nivel base) da premio cada 5 niveles: el 5, el 10, el 15, el 20 y los que vengan si algún día el tope pasa del 20. Lo que da cada premio es de cada cosa (abajo, en la suya). Nunca se escribe la lista de niveles a mano: la regla está en `LEVEL_MILESTONES` de `balance.ts` y en `src/game/core/levels.ts` (`isMilestone`, `milestonesReached`, `compoundGrowth`).
-- **Crecimiento compuesto:** el daño y la vida de plantas y enemigos crecen sobre lo que tenían en el nivel anterior, no sobre el nivel 1. En los enemigos, cada nivel vale dos pasos de su curva desde 0.30.18 (`mecanicas/enemigos.md`), y el premio va cada 5 pasos.
+- **Crecimiento compuesto:** el daño y la vida de plantas y enemigos crecen sobre lo que tenían en el nivel anterior, no sobre el nivel 1. En los enemigos, cada nivel vale dos pasos de su curva desde 0.31.5 (`mecanicas/enemigos.md`), y el premio va cada 5 pasos.
 
 ### Moneda
 - Hay una sola moneda. Sembrar, infundir y subir de nivel compiten por ella.

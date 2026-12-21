@@ -90,7 +90,7 @@ describe('guion de las rondas (datos)', () => {
     const [escort, boss] = ROUNDS[5].groups;
     expect(ROUNDS[5].groups).toHaveLength(2);
     expect(boss).toEqual({ atMs: expect.any(Number), kind: 'creeper', lanes: [2] });
-    // Un acorazado de nivel 5 (el 10 de T-010, en la escala de 0.30.18) por carril, antes que el y a su paso, con su grito.
+    // Un acorazado de nivel 5 (el 10 de T-010, en la escala de 0.31.5) por carril, antes que el y a su paso, con su grito.
     expect(escort).toMatchObject({ kind: 'armored', lanes: [0, 1, 2, 3, 4], level: 5, shout: 'escort' });
     expect(escort.atMs).toBeLessThan(boss.atMs);
     expect(ENEMIES.armored.speed * (escort.haste ?? 1)).toBeCloseTo(ENEMIES.creeper.speed, 9);
@@ -134,7 +134,7 @@ describe('guion de las rondas (datos)', () => {
     expect(Math.max(...Object.values(firstLate))).toBe(weight(firstLate, 2));
   });
 
-  it('las tablas de los demas brotes: del 1 al 4 con el pico en el 2 y del 1 al 5 con el pico en el 3 (0.30.18)', () => {
+  it('las tablas de los demas brotes: del 1 al 4 con el pico en el 2 y del 1 al 5 con el pico en el 3 (0.31.5)', () => {
     const { mid, late } = ENEMY_LEVELS.tables;
     const levels = (table: Record<number, number>) => Object.keys(table).map(Number);
     expect(levels(mid)).toEqual([1, 2, 3, 4]);
@@ -151,7 +151,7 @@ describe('guion de las rondas (datos)', () => {
     for (const outbreak of OUTBREAKS.slice(1)) expect(outbreak.troopLevelCap, outbreak.id).toBeUndefined();
   });
 
-  it('0.30.18: en los brotes 1 a 7 ninguna tropa pasa del nivel 5; con nivel fijo, el 5 solo lo llevan los aliados de los jefes', () => {
+  it('0.31.5: en los brotes 1 a 7 ninguna tropa pasa del nivel 5; con nivel fijo, el 5 solo lo llevan los aliados de los jefes', () => {
     for (const outbreak of OUTBREAKS) {
       outbreak.rounds.forEach((round, index) => {
         if (round.levels) expect(Math.max(...Object.keys(round.levels).map(Number)), outbreak.id).toBeLessThanOrEqual(5);

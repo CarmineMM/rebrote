@@ -16,7 +16,7 @@ const PLAIN_LANES = [0, 2, 4] as const;
  * El envio masivo de Melissa (T-065, ML-08 y ML-09): al acabar la corneta, una tropa de `kind` y nivel `level` por cada carril,
  * las cinco a la vez, a la mitad de su paso, con su grito ("¡Correo para todos!", que suena con la corneta). Es lo primero de
  * cada ronda: sale a los 2,3 s, antes de los 4 s del siguiente grupo. Con `strong`, los carriles 1 y 3 la llevan de ese nivel
- * (0.30.18): entre las cinco suman la fuerza de los niveles 7 y 9 de antes, que no tienen uno igual en la escala nueva.
+ * (0.31.5): entre las cinco suman la fuerza de los niveles 7 y 9 de antes, que no tienen uno igual en la escala nueva.
  */
 const send = (kind: EnemyKind, level: number, strong?: number): RoundGroup[] => {
   const group: RoundGroup = { atMs: MELISSA.send.hornAtMs + MELISSA.send.hornMs, kind, lanes: ALL, level, haste: MELISSA.send.haste };

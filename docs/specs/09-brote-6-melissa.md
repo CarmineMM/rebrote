@@ -123,7 +123,7 @@ Decidido por Carmine el 13 dic 2026:
 - Parecido a Michelangelo, pero en vez de estatua, con un escudo.
 - Sale de una vez en el tablero, ya colocada, y se va acercando por sitios al azar.
 - Si se le baja toda la vida (la del escudo), se acaba la ronda, como con Michelangelo desde T-061.
-- Cada ronda empieza mandando tropas al 50 % de velocidad por todos los carriles. La tropa es la más básica en las primeras rondas y llega a los tanques, de nivel 5 (el 10 de antes de 0.30.18), en la final.
+- Cada ronda empieza mandando tropas al 50 % de velocidad por todos los carriles. La tropa es la más básica en las primeras rondas y llega a los tanques, de nivel 5 (el 10 de antes de 0.31.5), en la final.
 - Mandarlas suena a una trompeta durante un segundo y medio, como la señal de ataque.
 
 ### Antes de la pelea: el escudo (decidido el 13 dic 2026, ML-02 a ML-07 y ML-15)

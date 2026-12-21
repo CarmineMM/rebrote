@@ -1,16 +1,16 @@
-/** Comprueba la escala de niveles de los enemigos (0.30.18): un nivel vale dos de los de antes y las tablas conservan la fuerza. */
+/** Comprueba la escala de niveles de los enemigos (0.31.5): un nivel vale dos de los de antes y las tablas conservan la fuerza. */
 import { describe, expect, it } from 'vitest';
 import { CREEPER, ENEMY_LEVELS } from '../config/balance';
 import { enemyLevelFactor } from './combat';
 import { compoundGrowth } from './levels';
 
-describe('escala de niveles de los enemigos (0.30.18)', () => {
+describe('escala de niveles de los enemigos (0.31.5)', () => {
   it('el 1 se queda en la base y, desde el 2, cada nivel tiene la fuerza del doble de antes', () => {
     expect(enemyLevelFactor(1)).toBe(1);
     for (let level = 2; level <= 10; level++) expect(enemyLevelFactor(level)).toBeCloseTo(compoundGrowth(2 * level, 0.185, 0.27), 9);
   });
 
-  it('las tablas de niveles dan la misma fuerza media que con los niveles de antes de 0.30.18', () => {
+  it('las tablas de niveles dan la misma fuerza media que con los niveles de antes de 0.31.5', () => {
     const { tables, copyTables } = ENEMY_LEVELS;
     const mean = (table: Readonly<Record<number, number>>) => {
       const entries = Object.entries(table);

@@ -251,7 +251,7 @@ describe('el envio masivo (ML-08 y ML-09)', () => {
   });
 
   it('salen al 50 % de su paso, con la tropa y el nivel de cada ronda', () => {
-    // La tropa y el nivel de los carriles 0 a 4: donde se mezclan dos, el 1 y el 3 llevan la mas fuerte (0.30.18).
+    // La tropa y el nivel de los carriles 0 a 4: donde se mezclan dos, el 1 y el 3 llevan la mas fuerte (0.31.5).
     const expected: [string, number[]][] = [
       ['copycat', [3, 3, 3, 3, 3]],
       ['copycat', [3, 3, 3, 3, 3]],

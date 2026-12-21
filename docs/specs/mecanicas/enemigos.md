@@ -65,10 +65,10 @@ Decisiones MT-01 a MT-05 cerradas el 23 nov 2026 con la recomendación. Desde el
 - El brote 4 recluta las once tropas de los brotes 1 a 3, también el Minstrel. Su tinte, a elegir en `/proposals/variantes.html`: el juego usa Sombra (cada tropa conserva su color, más hondo y oscuro) mientras Carmine no elija otro.
 - El brote 7 (T-078) recluta los tres Copycat y el Skipper (B7-01), sin el Minstrel ni los Lurker. Su tinte es Hierro (B7-02, elegido por Carmine el 16 dic 2026): acero gris azulado con planchas y remaches, de la misma chapa que el escudo del Brick (T-079).
 
-### Nivel de los enemigos (T-009; curva de T-035; escala de 0.30.18)
+### Nivel de los enemigos (T-009; curva de T-035; escala de 0.31.5)
 Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-035); la escala, por Carmine el 21 dic 2026.
 - Cada enemigo sale con un nivel, que multiplica su vida y su daño (mordisco, escupitajo o verso). La velocidad y la cadencia no cambian. Encima va la fuerza de T-010 (abajo).
-- **La escala (0.30.18): un nivel vale dos de los de antes.** El nivel 5 tiene la fuerza que tenía el 10; el 10 tendrá la del 20. El nivel 1 no cambia. Así el nivel de los enemigos se lee al lado del de las plantas, que en los brotes 1 a 6 llegan al 5, sin cambiar la dificultad.
+- **La escala (0.31.5): un nivel vale dos de los de antes.** El nivel 5 tiene la fuerza que tenía el 10; el 10 tendrá la del 20. El nivel 1 no cambia. Así el nivel de los enemigos se lee al lado del de las plantas, que en los brotes 1 a 6 llegan al 5, sin cambiar la dificultad.
 
   | Nivel | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 |
   |---|---|---|---|---|---|---|---|---|
@@ -89,7 +89,7 @@ Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-0
 - **Brote 5 (T-056, MI-11) y rondas 1 a 4 del 6:** ninguna tropa baja del nivel 2 y, de ahí, sube ronda a ronda: `from2to3` (60 y 40 %; antes, del 4 al 6) en la ronda 1 del brote 5, `from2to4` (38, 54 y 8 %; antes, del 4 al 7) en la 2, y `from2to4Strong` (21, 50 y 29 %; antes, del 4 al 8) en la 3; luego, `high`. El brote 6 usa `from2to4` en las rondas 1 y 2 y `from2to4Strong` en la 3 y la 4.
 - **Brote 7 (Carmine, 16 y 21 dic 2026):** todas las tropas son de nivel 4 o 5 (`from4to5`, 66 y 34 %; antes, del 8 al 10). El Brick, siempre el 4. La escolta de Chernobyl, el 5.
 - No tienen nivel los jefes.
-- **Simulación de la escala (0.30.18, 21 dic 2026):** unas 90 partidas por brote con el mismo bot y las mismas semillas, con los niveles de antes y con los nuevos. Misma ronda media, misma duración y mismo combate final (2 s de diferencia como mucho).
+- **Simulación de la escala (0.31.5, 21 dic 2026):** unas 90 partidas por brote con el mismo bot y las mismas semillas, con los niveles de antes y con los nuevos. Misma ronda media, misma duración y mismo combate final (2 s de diferencia como mucho).
 
   | Brote | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
   |---|---|---|---|---|---|---|---|
