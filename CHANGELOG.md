@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.31.8 | 21 dic 2026 | — | Investigar "Disparadoras hasta el nivel 10" cuesta 5000 semillas (antes, 3000). Quien ya la tiene no paga nada. |
 | 0.31.7 | 21 dic 2026 | — | Brain tiene un 7 % menos de vida (5022 de base; antes, 5400): el brote 3 se gana algo más a menudo. |
 | 0.31.6 | 21 dic 2026 | — | La cuerda y el virote de la ballesta se cuentan en niveles, del 1 al 6, en su panel, en su ficha y en el Taller de Ada: "0 de 5" parecía decir que tenía varias cuerdas o varios disparos. |
 | 0.31.5 | 21 dic 2026 | — | Los niveles de los enemigos, en la escala de las plantas: un nivel vale dos de los de antes (el 5 tiene la fuerza del 10) y en los brotes 1 a 7 ninguno pasa del 5. La dificultad no cambia, salvo en el brote 7: todas sus tropas son de nivel 4 o 5, la fuerza de antes de 0.30.20. Las partidas a medias se descartan. |

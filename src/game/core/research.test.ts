@@ -17,7 +17,7 @@ import { levelCap, matchUnlocks, roundUnlocks } from './rounds';
 
 /**
  * Investigaciones (T-083, Carmine, 16 dic 2026): la mesa de Patty y Ada se abre al vencer a Melissa, y `level10` sube el
- * tope de nivel de las disparadoras al 10 en todos los brotes por 3000 semillas.
+ * tope de nivel de las disparadoras al 10 en todos los brotes por 5000 semillas.
  */
 
 const wallet = (seeds: number, defeated: readonly string[] = ['melissa']): ResearchWallet => ({ seeds, defeated, research: [] });
@@ -30,13 +30,13 @@ describe('investigar en la mesa', () => {
     expect(isResearchTableOpen(['creeper', 'melissa'])).toBe(true);
   });
 
-  it('`level10` cuesta 3000 semillas y sube el tope al 10 (Carmine)', () => {
+  it('`level10` cuesta 5000 semillas y sube el tope al 10 (Carmine)', () => {
     expect(RESEARCH_IDS).toEqual(['level10']);
-    expect(RESEARCH.level10).toEqual({ price: 3000, after: 'melissa', levelCap: 10 });
+    expect(RESEARCH.level10).toEqual({ price: 5000, after: 'melissa', levelCap: 10 });
   });
 
   it('investigar descuenta el precio y lo apunta; dos veces no cobra dos', () => {
-    const done = doResearch(wallet(3200), 'level10');
+    const done = doResearch(wallet(5200), 'level10');
     expect(done).toEqual({ seeds: 200, defeated: ['melissa'], research: ['level10'] });
     expect(isResearched(done.research, 'level10')).toBe(true);
     expect(researchBlocker(done, 'level10')).toBe('done');
@@ -44,7 +44,7 @@ describe('investigar en la mesa', () => {
   });
 
   it('sin semillas o sin Melissa vencida no se puede, y no cambia nada', () => {
-    const poor = wallet(2999);
+    const poor = wallet(4999);
     expect(researchBlocker(poor, 'level10')).toBe('seeds');
     expect(doResearch(poor, 'level10')).toBe(poor);
     const early = wallet(99_999, ['creeper', 'michelangelo']);

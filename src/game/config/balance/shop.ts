@@ -39,8 +39,8 @@ export const BASE_LEVEL = {
  * Investigaciones (T-083, Carmine, 16 dic 2026): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero,
  * que se abre con el Taller al vencer a Melissa. Se pagan con semillas una sola vez y valen para todas las partidas.
  * `level10`: el tope de nivel de las disparadoras sube a `levelCap` en todos los brotes, tambien al rejugar los de antes,
- * y el vivero puede pasar del nivel base 5. Sustituye a B7-05 (el tope iba a subir al acabar el brote 8). PROVISIONAL.
+ * y el vivero puede pasar del nivel base 5. Cuesta 5000 desde 0.31.8 (Carmine; antes, 3000). Sustituye a B7-05. PROVISIONAL.
  */
 export const RESEARCH = {
-  level10: { price: 3000, after: 'melissa', levelCap: 10 },
+  level10: { price: 5000, after: 'melissa', levelCap: 10 },
 } as const;
