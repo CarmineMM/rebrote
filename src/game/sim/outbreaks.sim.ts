@@ -471,7 +471,7 @@ describe('brote 7: Chernobyl, el Brick (T-079)', () => {
     });
   }
 
-  it('un Brick de nivel 8 contra una disparadora de nivel 5 y 3 canones, con fuego, con una ballesta y con las dos (se anota)', () => {
+  it('un Brick de nivel 4 contra una disparadora de nivel 5 y 3 canones, con fuego, con una ballesta y con las dos (se anota)', () => {
     const shooter = (element: 'fire' | null) => createPlant({ ...createShooter(5), cannons: 3, element });
     const boards: ReadonlyArray<readonly [string, ReadonlyArray<readonly [number, Plant | 'crossbow']>]> = [
       ['una disparadora', [[0, shooter(null)]]],
@@ -480,8 +480,8 @@ describe('brote 7: Chernobyl, el Brick (T-079)', () => {
       ['una disparadora de fuego y una ballesta detras', [[1, shooter('fire')], [0, 'crossbow']]],
     ];
     const seconds = boards.map(([name, plants]) => {
-      const time = brickDuel(8, plants);
-      console.log(`\nchernobyl · un Brick de nivel 8 contra ${name}: ${time === null ? 'llega a morder sin caer' : `cae en ${time} s`}`);
+      const time = brickDuel(4, plants);
+      console.log(`\nchernobyl · un Brick de nivel 4 contra ${name}: ${time === null ? 'llega a morder sin caer' : `cae en ${time} s`}`);
       return time ?? Infinity;
     });
     expect(seconds[2]).toBeLessThan(seconds[0]);

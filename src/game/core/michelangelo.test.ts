@@ -133,37 +133,37 @@ describe('sus tropas (B5-01) y su nivel (MI-11, Carmine, 10 dic 2026)', () => {
     expect(troopVariant('copycat', 'morris')).toBe('morris');
   });
 
-  it('ninguna tropa al azar baja del nivel 4 ni pasa del 9', () => {
+  it('ninguna tropa al azar baja del nivel 2 ni pasa del 5', () => {
     for (const [i, round] of rounds.entries()) {
       const levels = Object.keys(round.levels ?? {}).map(Number);
-      expect(Math.min(...levels), `ronda ${i + 1}`).toBe(i < 3 ? 4 : 5);
-      expect(Math.max(...levels), `ronda ${i + 1}`).toBeLessThanOrEqual(9);
+      expect(Math.min(...levels), `ronda ${i + 1}`).toBe(2);
+      expect(Math.max(...levels), `ronda ${i + 1}`).toBeLessThanOrEqual(5);
     }
   });
 
-  it('suben ronda a ronda: del 4 al 6, al 7, al 8 y del 5 al 9 en las dos ultimas', () => {
+  it('suben ronda a ronda: del 2 al 3, del 2 al 4 (en la 3, mas altos) y del 2 al 5 en las dos ultimas', () => {
     expect(rounds.map((round) => round.levels)).toEqual([
-      ENEMY_LEVELS.tables.from4to6,
-      ENEMY_LEVELS.tables.from4to7,
-      ENEMY_LEVELS.tables.from4to8,
+      ENEMY_LEVELS.tables.from2to3,
+      ENEMY_LEVELS.tables.from2to4,
+      ENEMY_LEVELS.tables.from2to4Strong,
       ENEMY_LEVELS.tables.high,
       ENEMY_LEVELS.tables.high,
     ]);
-    expect(Object.keys(ENEMY_LEVELS.tables.from4to6).map(Number)).toEqual([4, 5, 6]);
-    expect(Object.keys(ENEMY_LEVELS.tables.from4to7).map(Number)).toEqual([4, 5, 6, 7]);
-    expect(Object.keys(ENEMY_LEVELS.tables.from4to8).map(Number)).toEqual([4, 5, 6, 7, 8]);
+    expect(Object.keys(ENEMY_LEVELS.tables.from2to3).map(Number)).toEqual([2, 3]);
+    expect(Object.keys(ENEMY_LEVELS.tables.from2to4).map(Number)).toEqual([2, 3, 4]);
+    expect(Object.keys(ENEMY_LEVELS.tables.from2to4Strong).map(Number)).toEqual([2, 3, 4]);
     // En la primera, mas probable cuanto mas bajo.
-    const first = Object.values(ENEMY_LEVELS.tables.from4to6);
+    const first = Object.values(ENEMY_LEVELS.tables.from2to3);
     expect([...first].sort((a, b) => b - a)).toEqual(first);
   });
 
-  it('solo la escolta del final lleva nivel fijo, el 10, y sale con su grito antes de que despierte', () => {
+  it('solo la escolta del final lleva nivel fijo, el 5, y sale con su grito antes de que despierte', () => {
     const fixed = troops.filter((group) => group.level !== undefined);
     expect(fixed.length).toBeGreaterThan(0);
-    for (const group of fixed) expect(group.level).toBe(10);
+    for (const group of fixed) expect(group.level).toBe(5);
     const boss = roundScript(MICHELANGELO_ID, BOSS_ROUND).groups;
     const wake = boss.findIndex((group) => group.kind === 'michelangelo');
-    expect(boss.slice(0, wake).some((group) => group.shout === 'escort' && group.level === 10)).toBe(true);
+    expect(boss.slice(0, wake).some((group) => group.shout === 'escort' && group.level === 5)).toBe(true);
     for (const round of rounds.slice(0, BOSS_ROUND)) expect(round.groups.every((group) => group.level === undefined)).toBe(true);
   });
 });

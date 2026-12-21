@@ -141,7 +141,7 @@ export const STEALTH = {
  * Enemigos. Posiciones y velocidades en casillas (ADR-0005): la logica no sabe de pixeles.
  * `attack` dice como ataca: `bite` muerde lo que toca; `spit` se para a distancia y escupe (T-007); `verse` se para a
  * distancia y suelta versos, ondas que cruzan el carril por encima de las plantas (T-025, el juglar).
- * `hp` y el dano son la base de nivel 1: cada nivel suma `ENEMY_LEVELS.perLevel` (T-009) y despues los multiplica la
+ * `hp` y el dano son la base de nivel 1: cada nivel la sube (`ENEMY_LEVELS`, T-009) y despues los multiplica la
  * fuerza de `ENEMY_POWER` (T-010). `reward` es la moneda que da al caer (T-009, P-03): fija por tipo, sea cual sea su
  * nivel.
  */
@@ -161,7 +161,7 @@ export const ENEMIES = {
     /** Casillas por segundo. PROVISIONAL. */
     speed: 0.2,
     attack: 'bite',
-    /** Lo que mordia en T-009 un gusano de nivel 10 (P-07). Con la fuerza de T-010, 129,25. PROVISIONAL. */
+    /** Lo que mordia en T-009 un gusano del nivel 10 de entonces (P-07). Con la fuerza de T-010, 129,25. PROVISIONAL. */
     biteDamage: 117.5,
     biteIntervalMs: 1000, // PROVISIONAL
     firstBiteMs: 500,
@@ -390,7 +390,7 @@ export const ENEMIES = {
    */
   brick: {
     reward: 40,
-    /** Dos veces y media la del acorazado: 1830 en el nivel 4 y 2755 en el 6, con la fuerza de todos. Contra las semillas, el doble. */
+    /** Dos veces y media la del acorazado: 1830 en el nivel 2 y 3868 en el 4, con la fuerza de todos. Contra las semillas, el doble. */
     hp: 1000,
     /** Casillas por segundo: la mitad que el acorazado, unos 2 minutos en cruzar. */
     speed: 0.08,
@@ -463,64 +463,60 @@ export const CLONE = {
 } as const;
 
 /**
- * Niveles de los enemigos (T-009; curva de T-035, Carmine, 22 nov 2026). Crecimiento compuesto: cada nivel multiplica la
- * vida y el dano (mordisco, escupitajo o verso) del nivel anterior por 1 + `perLevel`, y cada nivel con premio
- * (`LEVEL_MILESTONES`) por 1 + `perMilestone`; la velocidad y la cadencia no cambian. Encima va la fuerza de todos
- * (`ENEMY_POWER`). Nivel 5, x2,11 sobre la base del tipo (con la fuerza, x2,33); nivel 9, x4,17 (x4,58); nivel 10, x5,29
- * (x5,82). Cada ronda dice con que pesos sale cada nivel (`levels` en las rondas de `OUTBREAKS`); sin tabla, todos de
- * nivel 1. Las copias del Creeper y las escoltas de los jefes tienen nivel fijo.
- * T-035: en los brotes 1 y 2 ninguna tropa al azar pasa del nivel 9; solo los aliados de los jefes llevan el 10. Para
- * los brotes siguientes, el nivel de los enemigos se pregunta a Carmine. PROVISIONAL.
+ * Niveles de los enemigos (T-009; curva de T-035; escala de 0.30.18, Carmine, 21 dic 2026). Un nivel vale `stepsPerLevel` pasos
+ * de la curva: el nivel 5 tiene la fuerza del 10 de antes y el 10, la del 20; el 1 se queda en la base. Asi los numeros se leen
+ * al lado de los de las disparadoras, que en los brotes 1 a 6 llegan al 5, sin cambiar la dificultad. Cada paso multiplica la
+ * vida y el dano (mordisco, escupitajo o verso) del anterior por 1 + `perStep`, y cada paso con premio (`LEVEL_MILESTONES`)
+ * por 1 + `perMilestone`; la velocidad y la cadencia no cambian. Encima va la fuerza de todos (`ENEMY_POWER`). Nivel 2, x1,66
+ * sobre la base del tipo; 3, x2,50; 4, x3,52; 5, x5,29 (con la fuerza, x5,82); 10, x33,2. Cada ronda dice con que pesos sale
+ * cada nivel (`levels` en las rondas de `OUTBREAKS`); sin tabla, todos de nivel 1. Las escoltas de los jefes tienen nivel fijo.
+ * Hasta el brote 7 ninguna tropa pasa del 5. Para los siguientes, el nivel se pregunta a Carmine. Los pesos de cada tabla dan
+ * la misma fuerza media que tenia con los niveles de antes (los de T-035, entre parentesis). PROVISIONAL.
  */
 export const ENEMY_LEVELS = {
-  /** Lo que crece la vida y el dano en cada nivel, sobre los del anterior (compuesto). */
-  perLevel: 0.185,
-  /** Lo mismo en cada nivel con premio (`LEVEL_MILESTONES`: 5, 10, 15...), en vez de `perLevel`. */
+  /** Pasos de la curva que vale cada nivel, del 2 en adelante (0.30.18). */
+  stepsPerLevel: 2,
+  /** Lo que crece la vida y el dano en cada paso, sobre los del anterior (compuesto). */
+  perStep: 0.185,
+  /** Lo mismo en cada paso con premio (`LEVEL_MILESTONES`: 5, 10, 15...), en vez de `perStep`. */
   perMilestone: 0.27,
   /** Pesos de cada nivel (no hace falta que sumen 100). */
   tables: {
-    /** Del 1 al 4, mas probable cuanto mas bajo. */
-    early: { 1: 40, 2: 30, 3: 20, 4: 10 },
-    /** Del 1 al 7, con el pico en el 4; menos el 1 y aun menos el 7. */
-    mid: { 1: 8, 2: 14, 3: 20, 4: 24, 5: 16, 6: 12, 7: 6 },
-    /** Del 3 al 9, con el pico en el 7 (T-035: sin el 10, que era el 4 %; su parte, al 8 y al 9). */
-    late: { 3: 6, 4: 10, 5: 15, 6: 20, 7: 22, 8: 15, 9: 12 },
+    /** El principio de los brotes 1 a 4, casi todo nivel 1 (antes, del 1 al 4). */
+    early: { 1: 69, 2: 31 },
+    /** Del 1 al 4, con el pico en el 2 (antes, del 1 al 7). */
+    mid: { 1: 26, 2: 48, 3: 23, 4: 3 },
+    /** Del 1 al 5, con el pico en el 3 (antes, del 3 al 9). */
+    late: { 1: 2, 2: 21, 3: 40, 4: 33, 5: 4 },
+    /** El final de los brotes 2 a 6: del 2 al 5, casi siempre 3 o 4 (antes, del 5 al 9). */
+    high: { 2: 6, 3: 37, 4: 50, 5: 7 },
+    /** Brote 1 desde la ronda 4 (T-082): del 1 al 3, el tope de sus tropas, con el pico en el 2 (antes, del 1 al 5). */
+    firstMid: { 1: 30, 2: 59, 3: 11 },
+    /** Brote 1, cuando Creeper se prepara (T-082): del 1 al 3, casi siempre 2 (antes, del 2 al 5). */
+    firstLate: { 1: 17, 2: 67, 3: 16 },
     /**
-     * Brote 2 desde la ronda 6 (T-026): del 5 al 9, con el pico en el 7 y el 8 (T-035: antes llegaba al 12). Es lo que
-     * hace que el final del brote 2 sea mas duro que el del brote 1.
+     * Brote 5 (T-056, MI-11, Carmine, 10 dic 2026) y rondas 1 a 4 del 6: ninguna tropa baja del nivel 2 y, de ahi, sube ronda a
+     * ronda. Las tres eran del 4 al 6, del 4 al 7 y del 4 al 8. Despues, `high`; la escolta, el 5.
      */
-    high: { 5: 12, 6: 18, 7: 25, 8: 25, 9: 20 },
-    /** Brote 1 desde la ronda 4 (T-082): del 1 al 5, el tope de sus tropas, con el pico en el 3 y el 4. */
-    firstMid: { 1: 8, 2: 16, 3: 28, 4: 28, 5: 20 },
-    /** Brote 1, cuando Creeper se prepara (T-082): del 2 al 5, casi siempre 4 o 5. */
-    firstLate: { 2: 10, 3: 25, 4: 35, 5: 30 },
-    /**
-     * Brote 5 (T-056, MI-11, Carmine, 10 dic 2026): ninguna tropa baja del nivel 4 y, de ahi, sube ronda a ronda. Ronda 1, del 4
-     * al 6, mas probable cuanto mas bajo; ronda 2, del 4 al 7; ronda 3, del 4 al 8. Las rondas 4 y 5 usan `high` (del 5 al 9),
-     * y la escolta, el 10.
-     */
-    from4to6: { 4: 45, 5: 33, 6: 22 },
-    from4to7: { 4: 24, 5: 30, 6: 28, 7: 18 },
-    from4to8: { 4: 12, 5: 20, 6: 26, 7: 24, 8: 18 },
-    /**
-     * Desde el brote 7 (Carmine, 16 dic 2026): ninguna tropa baja del nivel 8, el Brick tampoco, y las de al azar llegan al 10,
-     * mas probable cuanto mas bajo (como `from4to6`). PROVISIONAL.
-     */
-    from8to10: { 8: 45, 9: 33, 10: 22 },
+    from2to3: { 2: 60, 3: 40 },
+    from2to4: { 2: 38, 3: 54, 4: 8 },
+    from2to4Strong: { 2: 21, 3: 50, 4: 29 },
+    /** Brote 7 (Carmine, 16 y 21 dic 2026): todas del 4 o del 5, mas probable el 4 (antes, del 8 al 10); el Brick, el 4. */
+    from4to5: { 4: 66, 5: 34 },
   },
   /**
-   * Niveles de las copias de los Copycat en el brote 2 (Carmine, 18 dic 2026): `copyLevels` de sus rondas. Los pesos son los de
-   * la tabla de su ronda, recortados a estos niveles; los de la 5 y la 6, los de `high` un nivel mas abajo. PROVISIONAL.
+   * Niveles de las copias de los Copycat en el brote 2 (Carmine, 18 dic 2026): `copyLevels` de sus rondas, algo por debajo de los
+   * de la tabla de su ronda. Desde 0.30.18, en la escala nueva y con la misma fuerza media. PROVISIONAL.
    */
   copyTables: {
-    /** Ronda 1 (`early`). */
-    from1to2: { 1: 57, 2: 43 },
-    /** Rondas 2 y 3 (`mid`), con el pico en el 4. */
-    from1to5: { 1: 10, 2: 17, 3: 24, 4: 29, 5: 20 },
-    /** Ronda 4 (`late`), mas probable cuanto mas alto. */
-    from3to6: { 3: 12, 4: 20, 5: 29, 6: 39 },
-    /** Rondas 5 y 6 (`high`), con el pico en el 6 y el 7. */
-    from4to8: { 4: 12, 5: 18, 6: 25, 7: 25, 8: 20 },
+    /** Ronda 1 (antes, del 1 al 2). */
+    from1to2: { 1: 88, 2: 12 },
+    /** Rondas 2 y 3, con el pico en el 2 (antes, del 1 al 5). */
+    from1to3: { 1: 32, 2: 57, 3: 11 },
+    /** Ronda 4, mas probable cuanto mas alto (antes, del 3 al 6). */
+    from1to3Strong: { 1: 5, 2: 40, 3: 55 },
+    /** Rondas 5 y 6, con el pico en el 3 (antes, del 4 al 8). */
+    from2to4: { 2: 20, 3: 48, 4: 32 },
   },
 } as const;
 

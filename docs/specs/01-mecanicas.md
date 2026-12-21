@@ -30,7 +30,7 @@
 | Virote | El proyectil de la ballesta: atraviesa la fila de enemigos de su carril (T-064). En inglés, *bolt*. También es una de sus dos mejoras del Taller (T-073) |
 | Engranajes | La moneda permanente de los artilugios de Ada (T-073, ADR-0031): se ganan al vencer brotes desde la primera victoria contra Melissa y se gastan en el Taller de Ada. En inglés, *Gears*; en el código, `gears` |
 | Taller de Ada | Donde se mejoran los artilugios con engranajes, en el Invernadero junto al Laboratorio de Patty; se abre al vencer a Melissa por primera vez (T-073). En inglés, *Ada's Workshop*; en el código, `workshop` |
-| Mejora | Lo que se compra en el Taller para un artilugio: la cuerda (recarga) y el virote (daño) de la ballesta, de 5 pasos cada una (T-073). No es un nivel: se cuenta en pasos ("Cuerda 2 de 5"), sin medallita ni premio cada 5 niveles. El botón dice "Mejorar". En inglés, *upgrade*; en el código, `upgrades` |
+| Mejora | Lo que se compra en el Taller para un artilugio: la cuerda (recarga) y el virote (daño) de la ballesta, de 5 pasos cada una (T-073). El jugador la ve en niveles, del 1 (sin mejorar) al 6 ("Cuerda nivel 3", 0.30.19), sin medallita ni premio cada 5 niveles. El botón dice "Mejorar". En inglés, *upgrade*; en el código, `upgrades` |
 | Superviviente | La gente del Refugio (T-075, RF-01; "vecinos" se descartó): sin nombre ni cara propia, se cuentan. Los primeros los manda Ada tras "Ada confía". En inglés, *survivor*; en el código, `survivors` |
 | Refugio | El sitio del Invernadero donde viven los supervivientes y se les da trabajo (T-075). En inglés, *Refuge*; en el código, `refuge` |
 | Sitio | Cuántos supervivientes caben en el Refugio ("3 de 3"); lo amplía Patty con semillas (T-075). En inglés, *room* |
@@ -69,7 +69,7 @@ El escudo no se gasta al sembrarlo solo: es la defensa pura. Llega en dos pasos 
 
 ### Regla de los niveles: premio cada 5 (T-035)
 Decidida por Carmine el 22 nov 2026. Todo lo que tiene nivel (disparadoras, enemigos, poderes y el nivel base) da premio cada 5 niveles: el 5, el 10, el 15, el 20 y los que vengan si algún día el tope pasa del 20. Lo que da cada premio es de cada cosa (abajo, en la suya). Nunca se escribe la lista de niveles a mano: la regla está en `LEVEL_MILESTONES` de `balance.ts` y en `src/game/core/levels.ts` (`isMilestone`, `milestonesReached`, `compoundGrowth`).
-- **Crecimiento compuesto:** el daño y la vida de plantas y enemigos crecen sobre lo que tenían en el nivel anterior, no sobre el nivel 1.
+- **Crecimiento compuesto:** el daño y la vida de plantas y enemigos crecen sobre lo que tenían en el nivel anterior, no sobre el nivel 1. En los enemigos, cada nivel vale dos pasos de su curva desde 0.30.18 (`mecanicas/enemigos.md`), y el premio va cada 5 pasos.
 
 ### Moneda
 - Hay una sola moneda. Sembrar, infundir y subir de nivel compiten por ella.

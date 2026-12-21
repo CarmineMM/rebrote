@@ -119,13 +119,13 @@ describe('sus tropas (B6-01) y su nivel (B6-04)', () => {
     expect(firstRound('copycatArmored')).toBe(5);
   });
 
-  it('rondas 1 y 2, del 4 al 7; 3 y 4, del 4 al 8; de la 5 a la 8, del 5 al 9; con nivel fijo, solo el envio y la escolta', () => {
-    const { from4to7, from4to8, high } = ENEMY_LEVELS.tables;
-    expect(rounds.map((round) => round.levels)).toEqual([from4to7, from4to7, from4to8, from4to8, high, high, high, high]);
-    expect(Object.keys(high).map(Number)).toEqual([5, 6, 7, 8, 9]);
+  it('de la 1 a la 4, del 2 al 4 (mas altos en la 3 y la 4); de la 5 a la 8, del 2 al 5; con nivel fijo, solo el envio y la escolta', () => {
+    const { from2to4, from2to4Strong, high } = ENEMY_LEVELS.tables;
+    expect(rounds.map((round) => round.levels)).toEqual([from2to4, from2to4, from2to4Strong, from2to4Strong, high, high, high, high]);
+    expect(Object.keys(high).map(Number)).toEqual([2, 3, 4, 5]);
     for (const round of rounds) {
       const fixed = round.groups.filter((group) => group.level !== undefined || group.haste !== undefined);
-      expect(fixed.every((group) => group.shout === 'mail' || (group.kind === 'minstrel' && group.level === 10))).toBe(true);
+      expect(fixed.every((group) => group.haste === 0.5 || (group.kind === 'minstrel' && group.level === 5))).toBe(true);
     }
   });
 });

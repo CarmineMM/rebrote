@@ -7,30 +7,30 @@ import { ENEMY_LEVELS } from './enemies';
 import { ALL_LANES as ALL } from './match';
 
 /**
- * Nivel fijo del Brick en cada ronda. B7-04 (15 dic 2026) lo ponia del 4 al 7, por debajo de las demas; desde el 16 dic 2026
- * (Carmine) ninguna tropa del brote 7 en adelante baja del 8, tampoco el Brick, asi que va en el 8 en todas.
+ * Nivel fijo del Brick en cada ronda: el 4, el mas bajo de las tropas del brote 7 (Carmine, 16 y 21 dic 2026). Es la misma
+ * fuerza que su nivel 8 de antes de 0.30.18.
  */
-const BRICK_LEVEL = { first: 8, second: 8, third: 8, last: 8 } as const;
+const BRICK_LEVEL = { first: 4, second: 4, third: 4, last: 4 } as const;
 
 /**
  * Las rondas del brote 7, el de Chernobyl (T-078, B7-03): 8. Vuelven los tres Copycat y el Skipper (B7-01), con su nombre y
  * el color de Chernobyl (`recruits`); sin los Lurker ni el Minstrel, porque la columna del Brick ya es bastante que aprender.
  * Llegan como dice la tabla de rondas de `docs/specs/11-brote-7-chernobyl.md`: Copycat, el escupidor en la 3, el Skipper en la
- * 4 y el acorazado en la 5; desde la 6, todo mezclado. Nivel: del 8 al 10 (`from8to10`) en todas las rondas (Carmine,
- * 16 dic 2026: desde el brote 7 ninguna tropa baja del 8; B7-04 las ponia del 5 al 9). El tope de nivel de las disparadoras
+ * 4 y el acorazado en la 5; desde la 6, todo mezclado. Nivel: 4 o 5 (`from4to5`) en todas las rondas (Carmine,
+ * 16 y 21 dic 2026; hasta 0.30.18, del 8 al 10, con la misma fuerza). El tope de nivel de las disparadoras
  * sigue en 5 (B7-05), salvo con la investigacion del nivel 10 (T-083).
  *
  * El Brick (T-079) llega en la ronda 1, solo en su carril, para verlo llegar, con nivel fijo (`BRICK_LEVEL`). Desde la 2, las
  * tropas que salen poco despues por su carril lo alcanzan y se ponen a cubierto detras: la columna. Salen unos 10 s despues que
  * el, cuando ya les ha dejado sitio para no salir pegadas. Hay menos grupos que en el brote 6: el Brick tarda unos 2 minutos en
- * cruzar y alarga las rondas. En la 7 se prepara Chernobyl y Boxer cuenta quien fue; en la 8 llegan su escolta de nivel 10 y el,
- * con su guardia de Bricks de nivel 8 (T-080, CH-05 y CH-08). PROVISIONAL: ajustado con `npm run sim` en T-079 y T-080.
+ * cruzar y alarga las rondas. En la 7 se prepara Chernobyl y Boxer cuenta quien fue; en la 8 llegan su escolta de nivel 5 y el,
+ * con su guardia de Bricks de nivel 4 (T-080, CH-05 y CH-08). PROVISIONAL: ajustado con `npm run sim` en T-079 y T-080.
  */
 export const CHERNOBYL_ROUNDS: readonly RoundScript[] = [
   {
     // Copycat, pocos a la vez, y el primer Brick, solo en su carril, para verlo llegar: nadie sale despues por el suyo.
     unlocks: [],
-    levels: ENEMY_LEVELS.tables.from8to10,
+    levels: ENEMY_LEVELS.tables.from4to5,
     groups: [
       { atMs: 4_000, kind: 'copycat', lanes: [2] },
       { atMs: 11_000, kind: 'copycat', lanes: [0] },
@@ -45,7 +45,7 @@ export const CHERNOBYL_ROUNDS: readonly RoundScript[] = [
   {
     // Copycat mas seguidos, y un Brick con dos Copycat a cubierto.
     unlocks: [],
-    levels: ENEMY_LEVELS.tables.from8to10,
+    levels: ENEMY_LEVELS.tables.from4to5,
     groups: [
       { atMs: 4_000, kind: 'copycat', lanes: [1, 3] },
       { atMs: 8_000, kind: 'brick', lanes: [2], level: BRICK_LEVEL.first },
@@ -60,7 +60,7 @@ export const CHERNOBYL_ROUNDS: readonly RoundScript[] = [
   {
     // Vuelve el Copycat escupidor, y un Brick con un escupidor detras, que escupe por encima del escudo.
     unlocks: [],
-    levels: ENEMY_LEVELS.tables.from8to10,
+    levels: ENEMY_LEVELS.tables.from4to5,
     groups: [
       { atMs: 4_000, kind: 'copycat', lanes: [1, 3] },
       { atMs: 6_000, kind: 'brick', lanes: [2], level: BRICK_LEVEL.second },
@@ -75,7 +75,7 @@ export const CHERNOBYL_ROUNDS: readonly RoundScript[] = [
   {
     // Vuelve el Skipper, que le salta por encima a la columna, y columnas en dos carriles.
     unlocks: [],
-    levels: ENEMY_LEVELS.tables.from8to10,
+    levels: ENEMY_LEVELS.tables.from4to5,
     groups: [
       { atMs: 4_000, kind: 'copycat', lanes: [2] },
       { atMs: 6_000, kind: 'brick', lanes: [1, 3], level: BRICK_LEVEL.second },
@@ -91,7 +91,7 @@ export const CHERNOBYL_ROUNDS: readonly RoundScript[] = [
   {
     // Vuelve el Copycat acorazado, y columnas de tres: Brick, escupidor y acorazado.
     unlocks: [],
-    levels: ENEMY_LEVELS.tables.from8to10,
+    levels: ENEMY_LEVELS.tables.from4to5,
     groups: [
       { atMs: 4_000, kind: 'copycat', lanes: [1, 2, 3] },
       { atMs: 6_000, kind: 'brick', lanes: [0, 4], level: BRICK_LEVEL.third },
@@ -107,7 +107,7 @@ export const CHERNOBYL_ROUNDS: readonly RoundScript[] = [
   {
     // Columnas por tres carriles a la vez, y todo mezclado.
     unlocks: [],
-    levels: ENEMY_LEVELS.tables.from8to10,
+    levels: ENEMY_LEVELS.tables.from4to5,
     groups: [
       { atMs: 4_000, kind: 'brick', lanes: [0, 2, 4], level: BRICK_LEVEL.third },
       { atMs: 6_000, kind: 'copycat', lanes: [1, 3] },
@@ -126,7 +126,7 @@ export const CHERNOBYL_ROUNDS: readonly RoundScript[] = [
     // fue el de verdad (`story.lore.chernobyl`).
     unlocks: [],
     bossPreparing: true,
-    levels: ENEMY_LEVELS.tables.from8to10,
+    levels: ENEMY_LEVELS.tables.from4to5,
     groups: [
       { atMs: 4_000, kind: 'copycat', lanes: [2] },
       { atMs: 6_000, kind: 'brick', lanes: [0, 4], level: BRICK_LEVEL.last },
@@ -142,15 +142,15 @@ export const CHERNOBYL_ROUNDS: readonly RoundScript[] = [
     ],
   },
   {
-    // La ultima (CH-08): su escolta, tres columnas de nivel 10 (un Copycat acorazado con dos escupidores detras), con su grito, y
-    // Chernobyl por el carril del centro, con su guardia de Bricks de nivel 8 delante (CH-05). Sin refuerzos: su guardia es lo
+    // La ultima (CH-08): su escolta, tres columnas de nivel 5 (un Copycat acorazado con dos escupidores detras), con su grito, y
+    // Chernobyl por el carril del centro, con su guardia de Bricks de nivel 4 delante (CH-05). Sin refuerzos: su guardia es lo
     // que le sale mientras vive.
     unlocks: [],
-    levels: ENEMY_LEVELS.tables.from8to10,
+    levels: ENEMY_LEVELS.tables.from4to5,
     groups: [
-      { atMs: 2_000, kind: 'copycatArmored', lanes: [0, 2, 4], level: 10, shout: 'escort' },
-      { atMs: 4_000, kind: 'copycatSpitter', lanes: [0, 2, 4], level: 10 },
-      { atMs: 6_000, kind: 'copycatSpitter', lanes: [0, 2, 4], level: 10 },
+      { atMs: 2_000, kind: 'copycatArmored', lanes: [0, 2, 4], level: 5, shout: 'escort' },
+      { atMs: 4_000, kind: 'copycatSpitter', lanes: [0, 2, 4], level: 5 },
+      { atMs: 6_000, kind: 'copycatSpitter', lanes: [0, 2, 4], level: 5 },
       { atMs: 14_000, kind: 'chernobyl', lanes: [2] },
     ],
   },

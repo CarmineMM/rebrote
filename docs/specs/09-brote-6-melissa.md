@@ -123,7 +123,7 @@ Decidido por Carmine el 13 dic 2026:
 - Parecido a Michelangelo, pero en vez de estatua, con un escudo.
 - Sale de una vez en el tablero, ya colocada, y se va acercando por sitios al azar.
 - Si se le baja toda la vida (la del escudo), se acaba la ronda, como con Michelangelo desde T-061.
-- Cada ronda empieza mandando tropas al 50 % de velocidad por todos los carriles. La tropa es la más básica en las primeras rondas y llega a los tanques, de nivel 10, en la final.
+- Cada ronda empieza mandando tropas al 50 % de velocidad por todos los carriles. La tropa es la más básica en las primeras rondas y llega a los tanques, de nivel 5 (el 10 de antes de 0.30.18), en la final.
 - Mandarlas suena a una trompeta durante un segundo y medio, como la señal de ataque.
 
 ### Antes de la pelea: el escudo (decidido el 13 dic 2026, ML-02 a ML-07 y ML-15)
@@ -152,7 +152,7 @@ Decidido por Carmine el 13 dic 2026:
 | 7 | Copycat escupidor | 9 | 642 | 3210 |
 | 8 | Copycat acorazado | 10 (decidido) | 2329 | 11.645 |
 
-Ojo con la ronda 8: los cinco acorazados de nivel 10 suman casi la vida de Michelangelo despierto (11.880), muerden 291 (una disparadora de nivel 5 tiene 375) y, al 50 %, tardan unos dos minutos en cruzar. Estarán en el césped toda la pelea final. Es lo que pidió Carmine y puede funcionar, pero hay que medirlo.
+Ojo con la ronda 8: los cinco acorazados de nivel 5 suman casi la vida de Michelangelo despierto (11.880), muerden 291 (una disparadora de nivel 5 tiene 375) y, al 50 %, tardan unos dos minutos en cruzar. Estarán en el césped toda la pelea final. Es lo que pidió Carmine y puede funcionar, pero hay que medirlo.
 
 ### La pelea final (decidido el 13 dic 2026: b, ML-10)
 
@@ -195,14 +195,14 @@ Lo que no decían ML-01 a ML-16 y se decidió al hacerlo; las reglas enteras est
 
 | Ronda | Melissa | Envío masivo | Lo demás | Niveles (B6-04) |
 |---|---|---|---|---|
-| 1 | Aparece en la 9 | 5 Copycat, nivel 6 | Copycat, pocos a la vez; la ballesta y su tour | Del 4 al 7 |
-| 2 | Vuela a la 8 | 5 Copycat, nivel 6 | Copycat más seguidos; llega el Minstrel | Del 4 al 7 |
-| 3 | Otro carril, en la 8 | 5 Copycat, nivel 7 | Copycat escupidor y Minstrel | Del 4 al 8 |
-| 4 | Vuela a la 7 | 5 Copycat, nivel 7 | Llega el Skipper | Del 4 al 8 |
-| 5 | Otro carril, en la 7 | 5 Copycat escupidor, nivel 8 | Llega el Copycat acorazado | Del 5 al 9 |
-| 6 | Vuela a la 6 | 5 Copycat escupidor, nivel 8 | Todo mezclado | Del 5 al 9 |
-| 7 | Otro carril, en la 6 | 5 Copycat escupidor, nivel 9 | Todo mezclado; Boxer cuenta quién fue la de verdad | Del 5 al 9 |
-| 8 | Vuela a la 5 | 5 Copycat acorazado, nivel 10 | Escolta de nivel 10 y la pelea a saltos (ML-10) | Del 5 al 9 |
+| 1 | Aparece en la 9 | 5 Copycat, nivel 3 | Copycat, pocos a la vez; la ballesta y su tour | Del 2 al 4 |
+| 2 | Vuela a la 8 | 5 Copycat, nivel 3 | Copycat más seguidos; llega el Minstrel | Del 2 al 4 |
+| 3 | Otro carril, en la 8 | 5 Copycat, niveles 3 y 4 | Copycat escupidor y Minstrel | Del 2 al 4, más altos |
+| 4 | Vuela a la 7 | 5 Copycat, niveles 3 y 4 | Llega el Skipper | Del 2 al 4, más altos |
+| 5 | Otro carril, en la 7 | 5 Copycat escupidor, nivel 4 | Llega el Copycat acorazado | Del 2 al 5 |
+| 6 | Vuela a la 6 | 5 Copycat escupidor, nivel 4 | Todo mezclado | Del 2 al 5 |
+| 7 | Otro carril, en la 6 | 5 Copycat escupidor, niveles 4 y 5 | Todo mezclado; Boxer cuenta quién fue la de verdad | Del 2 al 5 |
+| 8 | Vuela a la 5 | 5 Copycat acorazado, nivel 5 | Escolta de nivel 5 y la pelea a saltos (ML-10) | Del 2 al 5 |
 
 ## Historia del brote (decidido el 13 dic 2026 con la recomendación)
 

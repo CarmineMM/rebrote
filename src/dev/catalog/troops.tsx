@@ -40,7 +40,7 @@ function attackOf(kind: EnemyKind): { label: string; intervalMs: number } {
   return { label: 'Mordisco', intervalMs: stats.biteIntervalMs ?? 1000 };
 }
 
-/** "+18,5 %": lo que sube la vida respecto al nivel anterior (compuesto, T-035). */
+/** "+40,4 %": lo que sube la vida respecto al nivel anterior (compuesto, T-035). */
 function growth(kind: EnemyKind, level: number): string {
   if (level <= 1) return '—';
   return `+${num((enemyMaxHp(kind, level) / enemyMaxHp(kind, level - 1) - 1) * 100, 1)} %`;
@@ -234,8 +234,8 @@ function TroopCatalog() {
       <main className="cat-main">
         <p className="cat-intro">
           Las tropas de cada brote, sacadas de su guion (<code>OUTBREAKS</code> en <code>balance.ts</code>), con su ficha del juego y lo que tienen en cada nivel
-          con que salen. La vida y el daño ya llevan la fuerza de todos (T-010) y la curva de nivel (T-035): cada nivel sube un {num(ENEMY_LEVELS.perLevel * 100, 1)} % sobre el anterior,
-          y los que tienen premio (5, 10…), un {num(ENEMY_LEVELS.perMilestone * 100, 1)} %.
+          con que salen. La vida y el daño ya llevan la fuerza de todos (T-010) y la curva de nivel (T-035): cada nivel vale {ENEMY_LEVELS.stepsPerLevel} pasos,
+          y cada paso sube un {num(ENEMY_LEVELS.perStep * 100, 1)} % sobre el anterior o, si tiene premio (5, 10…), un {num(ENEMY_LEVELS.perMilestone * 100, 1)} %.
         </p>
         <section className="cat-stage-box">
           <div className="cat-stage-bar">

@@ -82,11 +82,11 @@ El guion (T-056, en `OUTBREAKS` de `balance.ts`), sin gusanos (B5-01) y con las 
 
 | Ronda | Qué trae | Niveles | Dureza (`roundThreat`) |
 |---|---|---|---|
-| 1 | Los tres Copycat, pocos a la vez. La estatua aparece al empezar el ataque | Del 4 al 6 (`from4to6`) | 126 |
-| 2 | El Minstrel y los tres Lurker | Del 4 al 7 (`from4to7`) | 199 |
-| 3 | El Skipper, de uno en uno al principio, con todo lo demás | Del 4 al 8 (`from4to8`) | 218 |
-| 4 | Todo mezclado. Michelangelo se prepara (`bossPreparing`: Boxer cuenta quién fue el de verdad; nadie se prepara a la derecha) | Del 5 al 9 (`high`) | 329 |
-| 5 | Tropas y, a los 54 s, despierta con su escolta: un Lurker acorazado de nivel 10 en los carriles 0, 2 y 4, con su grito, y dos Minstrel de nivel 10. Luego, refuerzos mientras vive | Del 5 al 9; escolta, 10 | 306 |
+| 1 | Los tres Copycat, pocos a la vez. La estatua aparece al empezar el ataque | Del 2 al 3 (`from2to3`) | 126 |
+| 2 | El Minstrel y los tres Lurker | Del 2 al 4 (`from2to4`) | 199 |
+| 3 | El Skipper, de uno en uno al principio, con todo lo demás | Del 2 al 4, más altos (`from2to4Strong`) | 218 |
+| 4 | Todo mezclado. Michelangelo se prepara (`bossPreparing`: Boxer cuenta quién fue el de verdad; nadie se prepara a la derecha) | Del 2 al 5 (`high`) | 329 |
+| 5 | Tropas y, a los 54 s, despierta con su escolta: un Lurker acorazado de nivel 5 en los carriles 0, 2 y 4, con su grito, y dos Minstrel de nivel 5. Luego, refuerzos mientras vive | Del 2 al 5; escolta, 5 | 306 |
 
 Para comparar, el brote 4 va de 183 a 1132 y el 3, de 86 a 1230: el 5 tiene menos tropas, pero más fuertes.
 
@@ -99,7 +99,7 @@ Para comparar, el brote 4 va de 183 a 1132 y el 3, de 86 a 1230: el 5 tiene meno
 
 ## Dificultad
 
-- **Nivel de las tropas (regla 14, MI-11, decidido por Carmine el 10 dic 2026):** ninguna baja del nivel 4 y, de ahí, sube ronda a ronda con tablas propias del brote: del 4 al 6 en la ronda 1 (más probable cuanto más bajo), del 4 al 7 en la 2, del 4 al 8 en la 3 y del 5 al 9 en la 4 y la 5 (`high`, la de los brotes de antes). Ninguna tropa al azar pasa del 9; la escolta del final lleva el 10.
+- **Nivel de las tropas (regla 14, MI-11, decidido por Carmine el 10 dic 2026):** ninguna baja del nivel 2 y, de ahí, sube ronda a ronda con tablas propias del brote: 2 o 3 en la ronda 1 (más probable el 2), del 2 al 4 en la 2 y, más altos, en la 3, y del 2 al 5 en la 4 y la 5 (`high`, la de los brotes de antes). La escolta del final lleva el 5. Escala de 0.30.18: un nivel vale dos de los de antes, con la misma fuerza (`mecanicas/enemigos.md`): hasta entonces, del 4 al 9 y la escolta, el 10.
 - **Objetivo:** que un jugador sin mejoras del Vivero pueda ganar si siembra con cabeza. La simulación lo mide con nivel base 1, 3 y 5 (abajo): los bots no lo consiguen.
 
 ### Simulación (T-056)

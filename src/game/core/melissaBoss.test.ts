@@ -251,27 +251,33 @@ describe('el envio masivo (ML-08 y ML-09)', () => {
   });
 
   it('salen al 50 % de su paso, con la tropa y el nivel de cada ronda', () => {
-    const expected: [string, number][] = [
-      ['copycat', 6],
-      ['copycat', 6],
-      ['copycat', 7],
-      ['copycat', 7],
-      ['copycatSpitter', 8],
-      ['copycatSpitter', 8],
-      ['copycatSpitter', 9],
-      ['copycatArmored', 10],
+    // La tropa y el nivel de los carriles 0 a 4: donde se mezclan dos, el 1 y el 3 llevan la mas fuerte (0.30.18).
+    const expected: [string, number[]][] = [
+      ['copycat', [3, 3, 3, 3, 3]],
+      ['copycat', [3, 3, 3, 3, 3]],
+      ['copycat', [3, 4, 3, 4, 3]],
+      ['copycat', [3, 4, 3, 4, 3]],
+      ['copycatSpitter', [4, 4, 4, 4, 4]],
+      ['copycatSpitter', [4, 4, 4, 4, 4]],
+      ['copycatSpitter', [4, 5, 4, 5, 4]],
+      ['copycatArmored', [5, 5, 5, 5, 5]],
     ];
     for (let index = 0; index < roundCount(ID); index++) {
-      const first = roundScript(ID, index).groups[0];
-      expect(first, `ronda ${index + 1}`).toEqual({ atMs: SEND_AT, kind: expected[index][0], lanes: [0, 1, 2, 3, 4], level: expected[index][1], haste: 0.5, shout: 'mail' });
-      expect(roundScript(ID, index).groups[1].atMs).toBeGreaterThan(SEND_AT);
+      const { groups } = roundScript(ID, index);
+      const mail = groups.filter((group) => group.atMs === SEND_AT);
+      const [kind, levels] = expected[index];
+      expect(mail.every((group) => group.kind === kind && group.haste === 0.5), `ronda ${index + 1}`).toBe(true);
+      expect([0, 1, 2, 3, 4].map((lane) => mail.filter((group) => group.lanes.includes(lane)).map((group) => group.level)), `ronda ${index + 1}`).toEqual(levels.map((level) => [level]));
+      // Va lo primero, con un solo grito.
+      expect(mail.map((group) => group.shout)).toEqual(mail.length === 1 ? ['mail'] : ['mail', undefined]);
+      expect(groups.slice(0, mail.length)).toEqual(mail);
     }
     const troops = play(4, 2400).spawned.filter((entry) => entry.enemy.kind !== ID);
-    expect(troops.every((entry) => entry.enemy.haste === 0.5 && entry.enemy.level === 8 && entry.enemy.kind === 'copycatSpitter')).toBe(true);
+    expect(troops.every((entry) => entry.enemy.haste === 0.5 && entry.enemy.level === 4 && entry.enemy.kind === 'copycatSpitter')).toBe(true);
   });
 
   it('las copias de los Copycat del envio heredan lo lento', () => {
-    let state = spawnEnemy({ ...match(0), round: { ...match(0).round, phase: 'attack' } }, 'copycat', 1, 6, undefined, 0.5, 6);
+    let state = spawnEnemy({ ...match(0), round: { ...match(0).round, phase: 'attack' } }, 'copycat', 1, 6, undefined, 0.5, 3);
     state = { ...state, enemies: state.enemies.map((e) => ({ ...e, hp: 1, burn: { dps: 100, ms: 1000 } })) };
     const { events } = stepCombat(state, 50);
     const cloned = events.find((event) => event.type === 'cloned');
@@ -309,10 +315,10 @@ describe('la pelea a saltos (ML-10 y ML-11)', () => {
     return { state: current, events };
   }
 
-  it('tras su escolta (dos Minstrel de nivel 10) suelta el escudo en la ronda 8, con 8800 de vida', () => {
+  it('tras su escolta (dos Minstrel de nivel 5) suelta el escudo en la ronda 8, con 8800 de vida', () => {
     const groups = roundScript(ID, LAST_ROUND).groups;
     const boss = groups.findIndex((group) => group.kind === ID);
-    expect(groups[boss - 1]).toMatchObject({ kind: 'minstrel', lanes: [1, 3], level: 10 });
+    expect(groups[boss - 1]).toMatchObject({ kind: 'minstrel', lanes: [1, 3], level: 5 });
     expect(ENEMIES.melissa.hp).toBe(8000);
     let state = landStatue(match(LAST_ROUND), { lane: 2, col: 4 }).state;
     state = { ...state, round: { ...state.round, phase: 'attack', elapsedMs: groups[boss].atMs - 10, released: boss } };

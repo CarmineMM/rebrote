@@ -15,7 +15,7 @@ Los gusanos informáticos se copian solos de máquina en máquina. En el juego s
 | Gusano escupidor | Se detiene a distancia y escupe. Puede destruir minas antes de que exploten. Da 20 | Ronda 3 |
 | Creeper (jefe) | Gusano gigante con cabeza de monitor. Llega con escolta, salta de carril al perder vida y deja copias suyas | Ronda 6 |
 
-Desde la ronda 2 los enemigos tienen nivel (T-009): más vida y más daño, cada vez más alto, pero nunca por encima del 5 (T-082, B6-03: `troopLevelCap`). Solo la escolta de Creeper es de nivel 10; las copias que deja al saltar, de nivel 5. Desde T-010 todos, también Creeper, son un 10 % más fuertes, y los de nivel 5 a 9 y 10 o más, un 20 % y un 40 % más. Detalle en `01-mecanicas.md`.
+Desde la ronda 2 los enemigos tienen nivel (T-009): más vida y más daño, cada vez más alto, pero nunca por encima del 3 (T-082, B6-03: `troopLevelCap`). Solo la escolta de Creeper es de nivel 5; las copias que deja al saltar, de nivel 2 o 3. Escala de 0.30.18: un nivel vale dos de los de antes, con la misma fuerza (`mecanicas/enemigos.md`): eran 5, 10 y 5. Desde T-010 todos, también Creeper, son un 10 % más fuertes. Detalle en `01-mecanicas.md`.
 
 ## Rondas
 
@@ -52,11 +52,11 @@ Borrador en las rondas del brote `creeper` de `OUTBREAKS` (`creeperRounds.ts`), 
 | Ronda | Gusanos | Acorazados | Escupidores | Último grupo | Niveles | Idea del guion |
 |---|---|---|---|---|---|---|
 | 1 | 12 | 0 | 0 | 69 s | 1 | Uno por carril, de uno en uno: hay que cubrir los cinco. Al final, una pareja en el mismo carril |
-| 2 | 19 | 1 | 0 | 66 s | Del 1 al 4 | Grupos juntos y en carriles vecinos: donde una mina rinde. Primer acorazado |
-| 3 | 12 | 5 | 2 | 72 s | Del 1 al 4 | Un acorazado por carril cada poco, con gusanos que distraen y los dos primeros escupidores |
-| 4 | 13 | 5 | 5 | 82 s | Del 1 al 5 | Escupidores que revientan minas y desgastan la primera planta |
-| 5 | 50 | 12 | 12 | 92 s | Del 2 al 5 | Todo un 25 % más rápido. Oleadas por los cinco carriles |
-| 6 | 0 | 5 | 0 | 5,5 s | Escolta de nivel 10 | Escolta de cinco acorazados de nivel 10 (T-010) y Creeper detrás, por el centro (más sus copias, de nivel 5) |
+| 2 | 19 | 1 | 0 | 66 s | Del 1 al 2 | Grupos juntos y en carriles vecinos: donde una mina rinde. Primer acorazado |
+| 3 | 12 | 5 | 2 | 72 s | Del 1 al 2 | Un acorazado por carril cada poco, con gusanos que distraen y los dos primeros escupidores |
+| 4 | 13 | 5 | 5 | 82 s | Del 1 al 3 | Escupidores que revientan minas y desgastan la primera planta |
+| 5 | 50 | 12 | 12 | 92 s | Del 1 al 3 | Todo un 25 % más rápido. Oleadas por los cinco carriles |
+| 6 | 0 | 5 | 0 | 5,5 s | Escolta de nivel 5 | Escolta de cinco acorazados de nivel 5 y Creeper detrás, por el centro (más sus copias, de nivel 2 o 3) |
 
 Simulado con una defensa sólida (tres columnas de disparadoras), las 7 primeras rondas duran unos 11 minutos con las preparaciones enteras. Un bot que siembra por columnas, sube de nivel e infunde supera las 10 sin perder vidas en unos 13 minutos sin contar las preparaciones (unos 16 con ellas).
 
@@ -95,7 +95,7 @@ Todas las derrotas son contra Creeper; cuando gana, el bot no pierde vidas. Con 
 - **Se prepara (ronda 5 desde T-082; la 7 y la 8 hasta entonces, y la 8 y la 9 hasta T-047):** se le ve enroscado sobre el suelo corrupto, a la derecha, con "CARGANDO" en su pantalla y una barra que se llena. Acelera a los gusanos: cada uno que sale recibe un chispazo suyo.
 - **Sale (ronda 6 desde T-082; la 9 hasta entonces y la 10 hasta T-047):** primero grita "¡ADELANTE, MIS ACORAZADOS!" y manda a su escolta, un acorazado de nivel 10 por carril a su paso (T-009; nivel 10 desde T-010). Luego salta al agujero del carril del centro y dice "SOY CREEPER: ¡ATRÁPAME SI PUEDES!", como el original.
 - **Salto de carril (J-01, J-02):** al perder cada 20 % de vida se agacha, marca el carril de destino durante 1 s y salta a él. El destino es al azar, nunca su carril. En el aire no le dan las balas ni las minas.
-- **Copias (J-03):** al despegar deja un gusano acelerado en el carril que abandona. Las copias son de nivel 5 desde T-082 (de nivel 10 desde T-009) y en la fase 2 pueden ser acorazados o escupidores. Muerde 117,5, lo que un gusano de nivel 10 en T-009; con la fuerza de T-010, 129,25. Tiene 2800 de vida de base, 3080 con la fuerza (T-082, B6-04; antes 4000 y 4400). Su escolta sigue de nivel 10 y sus copias bajan al 5 (B6-03).
+- **Copias (J-03):** al despegar deja un gusano acelerado en el carril que abandona. Las copias son de nivel 5 desde T-082 (de nivel 10 desde T-009) y en la fase 2 pueden ser acorazados o escupidores. Muerde 117,5, lo que un gusano de nivel 10 en T-009; con la fuerza de T-010, 129,25. Tiene 2800 de vida de base, 3080 con la fuerza (T-082, B6-04; antes 4000 y 4400). Su escolta sigue de nivel 10 y sus copias bajan al 5 (B6-03). Desde 0.30.18, en la escala nueva y con la misma fuerza: la escolta, nivel 5; las copias, 2 o 3.
 - **Aterrizaje (J-05):** golpea a lo primero sembrado que tiene delante.
 - **Fase 2 (J-04):** por debajo del 50 % la pantalla se le pone roja, se enfada y salta cada 10 %, avisa solo 0,6 s y deja dos copias.
 - **Fin:** si cruza el borde izquierdo se pierde la partida. Al derrotarlo sus copias se desconectan y el brote 1 está superado: queda vencido para siempre en el progreso permanente (T-017) y abre el brote 2 (T-018, B-04).

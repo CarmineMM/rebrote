@@ -564,11 +564,10 @@ export const es = {
     wall: 'Muro',
     wallAria: 'Muro',
     /**
-     * La ballesta seleccionada (T-064): no sube de nivel (de momento) y, con arrancar desbloqueado, trae "Desmontar" (BA-04),
+     * La ballesta seleccionada (T-064): dice el nivel de su cuerda y su virote y, con arrancar desbloqueado, trae "Desmontar" (BA-04),
      * que funciona como "Arrancar": "la mitad" es `UPROOT.refund`, como en `uprootTitle`.
      */
     crossbow: 'Ballesta',
-    noLevel: 'Sin nivel (de momento)',
     dismantle: 'Desmontar',
     dismantleConfirm: '¿Desmontar?',
     dismantleTitle: (refund: number) => `Desmontar: recuperas ${refund}, la mitad de lo gastado`,
@@ -1126,8 +1125,8 @@ export const es = {
   },
 
   /**
-   * El Taller de Ada (T-073): mejora los artilugios con engranajes, para siempre. Sus mejoras no son niveles (EN-08): van
-   * por pasos y nunca dicen "nivel", "comprar" ni "tienda". Los numeros llegan de las reglas, ya formateados.
+   * El Taller de Ada (T-073): mejora los artilugios con engranajes, para siempre. Cada mejora tiene su nivel, del 1
+   * (sin mejorar) al 6 (0.30.19), y nunca dicen "comprar" ni "tienda". Los numeros llegan de las reglas, ya formateados.
    */
   workshop: {
     title: 'Taller de Ada',
@@ -1140,13 +1139,13 @@ export const es = {
       cord: 'Más tensa y más fuerte: la ballesta recarga antes.',
       bolt: 'Más pesado y afilado: pega más al primero y a los de detrás.',
     },
-    /** Lo que da la mejora en su paso de ahora. */
+    /** Lo que da la mejora en su nivel de ahora. */
     stats: {
       cord: (seconds: string) => `Recarga en ${seconds}`,
       bolt: (first: string, rest: string) => `${first} al primero · ${rest} a los de detrás`,
     },
-    step: (step: number, max: number) => `Paso ${step} de ${max}`,
-    /** El siguiente paso: de lo de ahora a lo que dara. */
+    level: (level: number, max: number) => `Nivel ${level} de ${max}`,
+    /** El siguiente nivel: de lo de ahora a lo que dara. */
     next: {
       cord: (from: string, to: string) => `De ${from} a ${to}`,
       bolt: (from: string, to: string) => `De ${from} a ${to} de daño`,
@@ -1155,7 +1154,7 @@ export const es = {
     maxed: 'Al máximo',
     noGears: 'Te faltan engranajes',
     price: (amount: string, count: number) => (count === 1 ? '1 engranaje' : `${amount} engranajes`),
-    upgraded: (step: number) => `¡Paso ${step}!`,
+    upgraded: (level: number) => `¡Nivel ${level}!`,
     /** Los ingenios de Ada (T-081): especiales de un uso, sin niveles, que se llevan al brote como los inventos. */
     devices: {
       title: 'Ingenios',
@@ -1786,14 +1785,13 @@ export const es = {
       /** Lo que se suma a `about` cuando ya se puede infundir el escudo (T-037). */
       aboutInfuse: 'Arrástralo sobre una disparadora para infundirle escudo.',
     },
-    /** La ballesta (T-064): el primer artilugio. No sube de nivel, de momento. */
+    /** La ballesta (T-064): el primer artilugio. */
     crossbow: {
       title: 'Ballesta',
       subtitle: 'Artilugio de Ada',
       about: 'Dispara virotes por su carril: atraviesan a los enemigos que van en fila.',
-      noLevel: 'Sin nivel (de momento)',
-      /** Con mejoras del Taller de Ada (T-073, EN-07): sus pasos, que no son niveles. Tambien en su panel del tablero. */
-      steps: (cord: number, cordMax: number, bolt: number, boltMax: number) => `Cuerda ${cord} de ${cordMax} · Virote ${bolt} de ${boltMax}`,
+      /** El nivel de sus dos mejoras (0.30.19): sin mejorar, 1. Tambien en su panel del tablero. */
+      levels: (cord: number, bolt: number) => `Cuerda nivel ${cord} · Virote nivel ${bolt}`,
     },
     /** Bloque del muro de hielo del poder (T-021). */
     iceWall: {

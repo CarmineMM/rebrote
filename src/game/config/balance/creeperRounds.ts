@@ -12,7 +12,7 @@ import { ENEMIES, ENEMY_LEVELS } from './enemies';
  * aceptar (salvo `quiet`: la ronda 1, T-010). Saca sus grupos de enemigos: cada grupo, un enemigo por carril de `lanes` a la
  * vez, `atMs` milisegundos despues de que empiece el ataque (en orden). La ronda acaba cuando no quedan enemigos por salir
  * ni vivos. Los carriles van de 0 (el del fondo) a 4 (el de delante).
- * Los enemigos salen con un nivel al azar segun `levels` (tablas de `ENEMY_LEVELS`; sin ella, nivel 1), sin pasar del 5
+ * Los enemigos salen con un nivel al azar segun `levels` (tablas de `ENEMY_LEVELS`; sin ella, nivel 1), sin pasar del 3
  * (`troopLevelCap` del brote, T-082), salvo los grupos que fijan el suyo (`level`).
  * En la ronda 5 Creeper se prepara (`bossPreparing`, se le ve a la derecha) y acelera a sus enemigos (`haste`: velocidad
  * respecto a la normal). La 6 es el combate contra Creeper: primero manda a su escolta (un grupo con su propio `level` y
@@ -143,12 +143,12 @@ export const CREEPER_ROUNDS: readonly RoundScript[] = [
     unlocks: [],
     levels: ENEMY_LEVELS.tables.firstLate,
     groups: [
-      // T-009 (P-10): su escolta, un acorazado por carril, va a su paso para no dejarse adelantar. De nivel 10 (T-010).
+      // T-009 (P-10): su escolta, un acorazado por carril, va a su paso para no dejarse adelantar. De nivel 5 (T-010).
       {
         atMs: 2_000,
         kind: 'armored',
         lanes: [0, 1, 2, 3, 4],
-        level: 10,
+        level: 5,
         haste: ENEMIES.creeper.speed / ENEMIES.armored.speed,
         shout: 'escort',
       },

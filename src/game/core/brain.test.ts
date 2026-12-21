@@ -311,21 +311,21 @@ describe('las 7 rondas del brote 3 (8 hasta T-086)', () => {
     expect(roundThreat(BROTE3, 0)).toBeGreaterThan(roundThreat('elkCloner', 0));
   });
 
-  it('ninguna tropa pasa del nivel 9, salvo la escolta, que lleva el 10', () => {
+  it('ninguna tropa pasa del nivel 5, el de la escolta', () => {
     for (let i = 0; i < roundCount(BROTE3); i++) {
       const { groups, levels } = roundScript(BROTE3, i);
-      expect(Math.max(...Object.keys(levels ?? { 1: 1 }).map(Number)), `ronda ${i + 1}`).toBeLessThanOrEqual(9);
-      for (const group of groups) if (group.level !== undefined) expect(group.level).toBe(10);
+      expect(Math.max(...Object.keys(levels ?? { 1: 1 }).map(Number)), `ronda ${i + 1}`).toBeLessThanOrEqual(5);
+      for (const group of groups) if (group.level !== undefined) expect(group.level).toBe(5);
     }
   });
 
-  it('escolta (BR-07): un Lurker acorazado de nivel 10 por carril, con su grito, y dos Skipper de nivel 10, antes que el', () => {
+  it('escolta (BR-07): un Lurker acorazado de nivel 5 por carril, con su grito, y dos Skipper de nivel 5, antes que el', () => {
     const { groups } = roundScript(BROTE3, BOSS_ROUND);
     const bossAt = groups.findIndex((group) => group.kind === 'brain');
     const escort = groups.slice(0, bossAt);
-    expect(escort).toContainEqual(expect.objectContaining({ kind: 'lurkerArmored', lanes: [0, 1, 2, 3, 4], level: 10, shout: 'escort' }));
+    expect(escort).toContainEqual(expect.objectContaining({ kind: 'lurkerArmored', lanes: [0, 1, 2, 3, 4], level: 5, shout: 'escort' }));
     expect(escort.filter((group) => group.kind === 'skipper').flatMap((group) => group.lanes)).toHaveLength(2);
-    expect(escort.filter((group) => group.kind === 'skipper').every((group) => group.level === 10)).toBe(true);
+    expect(escort.filter((group) => group.kind === 'skipper').every((group) => group.level === 5)).toBe(true);
     expect(groups.length).toBeGreaterThan(bossAt + 1);
   });
 

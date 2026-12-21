@@ -4,6 +4,8 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.30.19 | 21 dic 2026 | — | La cuerda y el virote de la ballesta se cuentan en niveles, del 1 al 6, en su panel, en su ficha y en el Taller de Ada: "0 de 5" parecía decir que tenía varias cuerdas o varios disparos. |
+| 0.30.18 | 21 dic 2026 | — | Los niveles de los enemigos, en la escala de las plantas: un nivel vale dos de los de antes (el 5 tiene la fuerza del 10) y en los brotes 1 a 7 ninguno pasa del 5. La dificultad no cambia. Las partidas a medias se descartan. |
 | 0.30.17 | 21 dic 2026 | — | Recolocar repara las casillas fundidas de Chernobyl: se puede llevar ahí una disparadora o un artilugio y la casilla vuelve a servir. Regla para todo jefe futuro que bloquee casillas. |
 | 0.30.16 | 18 dic 2026 | — | Recolocar ya no anuncia premio en los niveles 5 y 10: da un uso más en cada nivel y nada especial. Los precios no cambian. |
 | 0.30.15 | 18 dic 2026 | — | Recolocar da un uso por nivel (10 en el 10) y la disparadora o el artilugio que se mueve llega siempre con la vida llena. |

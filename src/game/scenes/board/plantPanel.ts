@@ -7,7 +7,7 @@
 import type { Cell } from '../../core/board';
 import { crossbowAt, levelUpOffer, plantAt, uprootRefund, wallAt, type MatchState } from '../../core/match';
 import { isUnlocked } from '../../core/rounds';
-import { hasUpgrades, upgradeStep, upgradeSteps } from '../../core/workshop';
+import { upgradeLevel, upgradeStep } from '../../core/workshop';
 import type { PagePoint, PlantPanel } from '../../EventBus';
 import { medalTier, showsMedal } from '../../view/levelMedal';
 import type { ScreenPoint } from '../../view/perspective';
@@ -17,8 +17,8 @@ import { LOOK } from './look';
 
 /**
  * Panel de lo sembrado en `cell`, con sus pies en pantalla en `foot`, o null si no lleva: una disparadora con algo que
- * hacer (subir o arrancar), un muro que se puede arrancar o una ballesta, que siempre lo abre (dice "Sin nivel (de
- * momento)" y, si ya se puede arrancar, trae "Desmontar", BA-04).
+ * hacer (subir o arrancar), un muro que se puede arrancar o una ballesta, que siempre lo abre (dice el nivel
+ * de su cuerda y su virote y, si ya se puede arrancar, trae "Desmontar", BA-04).
  */
 export function plantPanelOf(match: MatchState, cell: Cell, foot: ScreenPoint, toPage: (x: number, y: number) => PagePoint): PlantPanel | null {
   const plant = plantAt(match, cell);
@@ -42,10 +42,7 @@ export function plantPanelOf(match: MatchState, cell: Cell, foot: ScreenPoint, t
       affordable: offer.blocker === null,
     },
     uproot,
-    steps:
-      crossbow && hasUpgrades(match.upgrades)
-        ? { cord: upgradeStep(match.upgrades, 'cord'), cordMax: upgradeSteps('cord'), bolt: upgradeStep(match.upgrades, 'bolt'), boltMax: upgradeSteps('bolt') }
-        : null,
+    upgradeLevels: crossbow ? { cord: upgradeLevel(upgradeStep(match.upgrades, 'cord')), bolt: upgradeLevel(upgradeStep(match.upgrades, 'bolt')) } : null,
     above: toPage(foot.x, foot.y - cellWidth * LOOK.panelAbove),
     below: toPage(foot.x, foot.y + cellWidth * LOOK.panelBelow),
     right: toPage(foot.x + cellWidth * LOOK.panelSide.x, foot.y - cellWidth * LOOK.panelSide.y),

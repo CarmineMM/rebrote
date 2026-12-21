@@ -80,12 +80,12 @@ describe('Chernobyl, el Fundidor (T-080)', () => {
     expect(ENEMIES.chernobyl.reach).toBeGreaterThan(0.5);
   });
 
-  it('sale con su guardia delante (CH-05): dos Bricks de nivel 8 en su carril, el primero donde sale cualquier tropa', () => {
+  it('sale con su guardia delante (CH-05): dos Bricks de nivel 4 en su carril, el primero donde sale cualquier tropa', () => {
     const state = withSmelter(BOARD.columns + 0.75);
     const guard = guardOf(state.enemies, boss(state).id);
     expect(guard.map((g) => [g.kind, g.level, g.lane, g.guard?.slot])).toEqual([
-      ['brick', 8, LANE, 1],
-      ['brick', 8, LANE, 2],
+      ['brick', 4, LANE, 1],
+      ['brick', 4, LANE, 2],
     ]);
     expect(Math.min(...guard.map((g) => g.x))).toBeCloseTo(BOARD.columns + 0.75);
     // En fila, pegados como una tropa a cubierto.

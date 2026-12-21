@@ -109,7 +109,7 @@ export const WORM_LOOK = {
    * siempre.
    */
   medal: { x: 25, y: -27, scale: 0.92 },
-  growthPerLevel: 0.018,
+  growthPerLevel: 0.036,
   /**
    * Caja holgada alrededor de cabeza, cuerpo y cola en reposo, en sus medidas locales (pies en 0, 0): ahi se le puede
    * hacer doble clic para ver su ficha (T-010).

@@ -30,7 +30,7 @@ export const BRICK_LOOK = {
   laneGlideMs: 220,
   /** Tamano respecto al gusano: grande y ancho, algo mas cuanto mas nivel. */
   size: 1.12,
-  growthPerLevel: 0.018,
+  growthPerLevel: 0.036,
   /** Andar pesado: lo que sube el cuerpo entre pisada y pisada, cuanto se aplasta al pisar y lo que se mece el escudo. */
   stride: { bob: 5, stomp: 0.05, shieldSway: 1.8, shieldLift: 2 },
   /** Al morder empuja con el escudo: lo que lo echa adelante y lo que lo inclina. */

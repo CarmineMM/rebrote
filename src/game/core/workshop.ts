@@ -55,6 +55,14 @@ export function upgradeStep(upgrades: Upgrades, id: UpgradeId): number {
   return upgrades[id] ?? 0;
 }
 
+/**
+ * El nivel que ve el jugador con `step` pasos comprados (0.30.19, Carmine): 1 sin mejorar y uno mas por paso. Es solo como se
+ * cuenta: ni medallita ni premio cada 5 niveles.
+ */
+export function upgradeLevel(step: number): number {
+  return step + 1;
+}
+
 /** ¿Es un paso que existe para `id`? Entero de 0 a sus pasos. */
 export function isUpgradeStep(id: UpgradeId, value: unknown): value is number {
   return Number.isInteger(value) && (value as number) >= 0 && (value as number) <= upgradeSteps(id);

@@ -97,23 +97,22 @@ describe('escudo (T-024)', () => {
     expect(wallInfo({ kind: 'wall', hp: SHIELD.wallHp * 0.2 }, cell, true).tags).toEqual([{ text: '¡A punto de romperse!', tone: 'alert' }]);
   });
 
-  it('la ballesta (T-064): artilugio de Ada, su daño al primero, lo que atraviesa y sin nivel (de momento)', () => {
+  it('la ballesta (T-064): artilugio de Ada, su daño al primero, lo que atraviesa y, sin mejorar, sus dos partes en el nivel 1', () => {
     const info = crossbowInfo({ ...createCrossbow(), hp: CROSSBOW.hp / 2 }, cell);
     expect(info).toMatchObject({ id: 'ballesta:2:3', title: 'Ballesta', subtitle: 'Artilugio de Ada', level: null, hp: { current: CROSSBOW.hp / 2, max: CROSSBOW.hp } });
     expect(stat(info, 'Daño')?.value).toBe(`${CROSSBOW.damage} al primero`);
     expect(stat(info, 'Atraviesa')?.value).toBe(`Un tercio a los ${CROSSBOW.pierce} siguientes`);
     expect(stat(info, 'Atraviesa')?.note).toBe(`${formatNumber(CROSSBOW.damage * CROSSBOW.pierceShare)} a cada enemigo`);
-    expect(info.tags).toEqual([{ text: 'Sin nivel (de momento)', tone: 'calm' }]);
+    expect(info.tags).toEqual([{ text: 'Cuerda nivel 1 · Virote nivel 1', tone: 'calm' }]);
   });
 
-  it('la ballesta con mejoras del Taller (T-073): sus numeros de verdad y sus pasos, sin decir nivel', () => {
+  it('la ballesta con mejoras del Taller (T-073): sus numeros de verdad y el nivel de cada una (0.30.19)', () => {
     const info = crossbowInfo(createCrossbow(), cell, { cord: 2, bolt: 5 });
     expect(info.level).toBeNull();
     expect(stat(info, 'Daño')?.value).toBe('125 al primero');
     expect(stat(info, 'Atraviesa')?.note).toBe(`${formatNumber(125 / 3)} a cada enemigo`);
     expect(stat(info, 'Cadencia')?.value).toMatch(/3,2/);
-    expect(info.tags).toEqual([{ text: 'Cuerda 2 de 5 · Virote 5 de 5', tone: 'nursery' }]);
-    expect(JSON.stringify(info)).not.toMatch(/nivel/i);
+    expect(info.tags).toEqual([{ text: 'Cuerda nivel 3 · Virote nivel 6', tone: 'nursery' }]);
   });
 
   it('el muro, antes de poder infundir el escudo (brote 2, T-037), no habla de infundir', () => {

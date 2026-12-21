@@ -278,10 +278,10 @@ export interface PlantPanel {
   /** Lo que devuelve arrancarlo (T-046) o desmontarla, o null si en esta partida aun no se puede arrancar. */
   uproot: number | null;
   /**
-   * Ballesta con mejoras del Taller de Ada (T-073): los pasos de la cuerda y del virote y cuantos tiene cada una. Null en lo
-   * demas y en una ballesta sin mejorar ("Sin nivel (de momento)").
+   * Ballesta: el nivel de su cuerda y su virote, que se mejoran en el Taller de Ada (T-073); 1 sin mejorar (0.30.19). Null en
+   * lo demas.
    */
-  steps: { cord: number; cordMax: number; bolt: number; boltMax: number } | null;
+  upgradeLevels: { cord: number; bolt: number } | null;
   /**
    * Donde se apoya el panel: sobre la cabeza de la planta, o bajo sus pies si arriba no cabe; si tampoco (un movil en
    * horizontal, en las filas de abajo), a la altura de su cuerpo, a su derecha o a su izquierda.

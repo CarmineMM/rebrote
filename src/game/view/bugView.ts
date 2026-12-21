@@ -41,7 +41,7 @@ export const BUG_LOOK = {
   footY: 0.64,
   /** Tamano respecto al gusano. El acorazado, algo mas grande, como el del brote 1. */
   size: { lurker: 1, lurkerSpitter: 1, lurkerArmored: 1.1, skipper: 0.95 } satisfies Record<BugKind, number>,
-  growthPerLevel: 0.018,
+  growthPerLevel: 0.036,
   /** Pasos (un ciclo de patas) por casilla andada. */
   stepsPerCell: 2.6,
   /** Lo que sube y baja el cuerpo con cada paso. */

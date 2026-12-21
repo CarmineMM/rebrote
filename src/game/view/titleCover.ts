@@ -99,11 +99,11 @@ const CAST: CoverCast = {
   ],
   mines: [{ cell: { lane: 4, col: 2 }, element: 'fire' }],
   enemies: [
-    { kind: 'spitter', lane: 0, x: engagedX('spitter', 0), level: 3 },
+    { kind: 'spitter', lane: 0, x: engagedX('spitter', 0), level: 2 },
     { kind: 'worm', lane: 1, x: 3.4, level: 2, haste: 1.25 },
     { kind: 'creeper', lane: 2, x: 4.9 },
-    { kind: 'worm', lane: 3, x: engagedX('worm', 2), level: 4 },
-    { kind: 'armored', lane: 4, x: 4.6, level: 7 },
+    { kind: 'worm', lane: 3, x: engagedX('worm', 2), level: 2 },
+    { kind: 'armored', lane: 4, x: 4.6, level: 4 },
   ],
 };
 

@@ -17,10 +17,10 @@ Decisiones F-01 a F-06 cerradas el 22 nov 2026 con la recomendación. Los valore
 - **Copycat (F-01):** el brote 2 tiene su tropa normal, la que dispara y la acorazada: el Copycat, el Copycat escupidor y el Copycat acorazado. Hacen lo mismo y con los mismos números que su pareja del brote 1, pero se ven distintos (aguamarina, o amarillo el escupidor, con un disquete a la espalda; el acorazado, con casco y placas de disquete) y **al caer dejan una copia**, como Elk Cloner se copiaba a cada disquete.
   - **La copia** sale donde cayó el Copycat, de su mismo tipo y paso, y ataca igual (muerde o escupe). Es más pequeña (62 %): su hocico va más atrás, así que le dan un poco más tarde, y muerde desde más cerca, con la boca donde la pondría su tipo. Tiene el 30 % de la vida y el 50 % del daño de su tipo y nivel, da 5 monedas y no deja otra copia. No hereda la quemadura ni el frío. Si se cuela, resta una vida como cualquier otro.
   - **Su nivel:** el del Copycat que la deja, salvo en las rondas 1 a 6 del brote 2 (Carmine, 18 dic 2026), que lo sacan al azar de su propia tabla (`copyLevels`, `ENEMY_LEVELS.copyTables`), sin mirar el de su Copycat: puede salir con más nivel que él. En la ronda 7 y en los demás brotes se hereda.
-    - Ronda 1: del 1 al 2 (57 y 43 %).
-    - Rondas 2 y 3: del 1 al 5 (10, 17, 24, 29 y 20 %).
-    - Ronda 4: del 3 al 6 (12, 20, 29 y 39 %).
-    - Rondas 5 y 6: del 4 al 8 (12, 18, 25, 25 y 20 %).
+    - Ronda 1: del 1 al 2 (88 y 12 %).
+    - Rondas 2 y 3: del 1 al 3 (32, 57 y 11 %).
+    - Ronda 4: del 1 al 3, más altos (5, 40 y 55 %).
+    - Rondas 5 y 6: del 2 al 4 (20, 48 y 32 %).
   - Una explosión de mina que tumba a varios Copycat solo deja dos copias, las de los primeros que alcanza.
   - Si cae el jefe, caen todos y no sale ninguna copia.
 - **Minstrel (F-02 a F-06):** la tropa nueva. Se para a 3,5 casillas de lo primero sembrado que tiene delante en su carril (nunca antes de pisar el césped, así que las disparadoras de su carril siempre le pueden dar) y recita.
@@ -46,7 +46,7 @@ Decisiones LK-02 a LK-09 cerradas por Carmine el 22 nov 2026 con la recomendaci�
 
 ### El Brick y la columna (T-079)
 Decisiones BK-01 y BK-03 a BK-06 cerradas por Carmine el 16 dic 2026 con la recomendación; BK-02 (su aspecto), en la galería `/proposals/bichos.html`. La tropa nueva del brote 7, la primera desde el brote 3. Los valores están como PROVISIONAL en `ENEMIES.brick`, `BRICK` y `COVER` de `balance.ts`; las reglas, en `src/game/core/cover.ts`. Diseño del brote en `11-brote-7-chernobyl.md`.
-- **El Brick (BK-01):** un bicho lentísimo que camina detrás de una plancha de hierro. 1000 de vida, 0,08 casillas/s (unos 2 minutos en cruzar el jardín), 20 de mordisco por segundo y 40 monedas, en el nivel 1. En el brote 7 sale siempre en el nivel 8 (3868 de vida). Muerde lo sembrado como un gusano. No se oculta, no salta y no deja copia (BK-06).
+- **El Brick (BK-01):** un bicho lentísimo que camina detrás de una plancha de hierro. 1000 de vida, 0,08 casillas/s (unos 2 minutos en cruzar el jardín), 20 de mordisco por segundo y 40 monedas, en el nivel 1. En el brote 7 sale siempre en el nivel 4 (3868 de vida). Muerde lo sembrado como un gusano. No se oculta, no salta y no deja copia (BK-06).
 - **Su escudo (BK-05):** va delante, así que las semillas, que siempre le llegan de frente, le quitan la mitad de su daño (`BRICK.seedShare`). Lo que deja la semilla le llega entero: la de fuego lo quema y la de hielo lo frena como a cualquiera. El virote, la quemadura, las minas, la granada y el muro de hielo no miran el escudo. El escudo no se rompe ni se le quita.
 - **Ponerse a cubierto (BK-03):** toda tropa que camina y alcanza a un Brick en su carril se queda detrás, pegada a él y a su paso, sin adelantarlo: la columna. Caben varias en fila, cada una detrás de la anterior, y otro Brick que lo alcance se queda detrás del primero. Las copias de los Copycat también, y la que nace donde cayó una que iba a cubierto ya nace en la fila. No se ponen a cubierto el Skipper, que le salta por encima, ni los jefes. La que aún no lo ha alcanzado va a su paso; la que va frenada por el hielo se queda atrás y lo alcanza luego.
 - **Lo primero es el escudo:** mientras el Brick va delante, las semillas le dan a él. El virote le da entero y un tercio a cada una de las 3 siguientes, como a cualquier fila.
@@ -65,21 +65,36 @@ Decisiones MT-01 a MT-05 cerradas el 23 nov 2026 con la recomendación. Desde el
 - El brote 4 recluta las once tropas de los brotes 1 a 3, también el Minstrel. Su tinte, a elegir en `/proposals/variantes.html`: el juego usa Sombra (cada tropa conserva su color, más hondo y oscuro) mientras Carmine no elija otro.
 - El brote 7 (T-078) recluta los tres Copycat y el Skipper (B7-01), sin el Minstrel ni los Lurker. Su tinte es Hierro (B7-02, elegido por Carmine el 16 dic 2026): acero gris azulado con planchas y remaches, de la misma chapa que el escudo del Brick (T-079).
 
-### Nivel de los enemigos (T-009; curva de T-035)
-Decidido el 20 nov 2026 (P-04 y P-05); la curva y el nivel máximo, por Carmine el 22 nov 2026 (T-035).
-- Cada enemigo sale con un nivel. Su vida y su daño (mordisco, escupitajo o verso) crecen en compuesto: cada nivel, un 18,5 % sobre los del nivel anterior, y en cada nivel con premio (5, 10...), un 27 %. La velocidad y la cadencia no cambian. Encima va la fuerza de T-010 (abajo).
-- **Brote 1 (T-082, B6-03, decidido por Carmine el 16 dic 2026):** ninguna tropa al azar pasa del nivel 5 (`troopLevelCap` del brote); las copias de Creeper tampoco (bajan del 10 al 5); su escolta sigue en el 10.
-- **Nivel máximo (T-035):** en los brotes 1 y 2 (y en el 3 y el 4: T-039 y MR-01, T-042) ninguna tropa al azar pasa del nivel 9. Solo los aliados de los jefes llevan el 10: las escoltas (y las copias de Creeper hasta T-082, que las bajó al 5). Para los brotes siguientes, el nivel de los enemigos se pregunta a Carmine antes de escribir sus tablas.
-- El nivel sale al azar con los pesos de su ronda:
+### Nivel de los enemigos (T-009; curva de T-035; escala de 0.30.18)
+Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-035); la escala, por Carmine el 21 dic 2026.
+- Cada enemigo sale con un nivel, que multiplica su vida y su daño (mordisco, escupitajo o verso). La velocidad y la cadencia no cambian. Encima va la fuerza de T-010 (abajo).
+- **La escala (0.30.18): un nivel vale dos de los de antes.** El nivel 5 tiene la fuerza que tenía el 10; el 10 tendrá la del 20. El nivel 1 no cambia. Así el nivel de los enemigos se lee al lado del de las plantas, que en los brotes 1 a 6 llegan al 5, sin cambiar la dificultad.
+
+  | Nivel | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 |
+  |---|---|---|---|---|---|---|---|---|
+  | Nivel de antes con la misma fuerza | 1 | 4 | 6 | 8 | 10 | 12 | 16 | 20 |
+  | Vida y daño, sin la fuerza de T-010 | ×1 | ×1,66 | ×2,50 | ×3,52 | ×5,29 | ×7,43 | ×15,7 | ×33,2 |
+
+- **Cómo se calcula:** la curva sigue siendo compuesta y por pasos, un 18,5 % en cada paso y un 27 % en los que tienen premio (5, 10...). Cada nivel desde el 2 vale dos pasos (`ENEMY_LEVELS.stepsPerLevel`).
+- **El mismo número no es la misma fuerza.** Una disparadora de nivel 5 hace unas 2,5 veces el daño por segundo de una de nivel 1, y un enemigo de nivel 5 tiene 5,3 veces la vida. La distancia crece después del 5 (unas 8,9 veces frente a 33 en el 10): los brotes nuevos suben de nivel despacio.
+- **Nivel máximo:** en los brotes 1 a 7 ninguna tropa pasa del 5. En los brotes 2 a 7, las escoltas de los jefes llevan el 5; en el brote 1, también. Para los brotes siguientes, el nivel de los enemigos se pregunta a Carmine antes de escribir sus tablas.
+- **Brote 1 (T-082, B6-03):** ninguna tropa al azar pasa del nivel 3 (`troopLevelCap` del brote); las copias de Creeper, tampoco (2 o 3).
+- El nivel sale al azar con los pesos de su ronda. Cada tabla da la misma fuerza media que tenía con los niveles de antes (entre paréntesis), con menos de un 1 % de diferencia; un test lo comprueba:
   - Ronda 1 del brote 1: siempre nivel 1.
-  - `early`: del 1 al 4, más probable cuanto más bajo (40, 30, 20 y 10 %). Rondas 2 y 3 del brote 1, ronda 1 del brote 2, rondas 1 y 2 del brote 3 y rondas 1 y 2 del brote 4.
-  - `mid`: del 1 al 7, con el pico en el 4 (24 %); menos el 1 (8 %) y aún menos el 7 (6 %). Rondas 2 y 3 del brote 2, 3 y 4 del brote 3, y 3 a 5 del brote 4.
-  - `late`: del 3 al 9 (6, 10, 15, 20, 22, 15 y 12 %), con el pico en el 7. Rondas 4 y 5 del brote 2, 5 y 6 del brote 3, y 6 y 7 del brote 4. Hasta T-035 llegaba al 10 (4 %).
-  - `firstMid` y `firstLate` (T-082): solo el brote 1, por debajo de su tope. `firstMid`, del 1 al 5 (8, 16, 28, 28 y 20 %), en la ronda 4; `firstLate`, del 2 al 5 (10, 25, 35 y 30 %), en la 5 y la 6.
-  - `high`: del 5 al 9 (12, 18, 25, 25 y 20 %), con el pico en el 7 y el 8. Rondas 6 a 8 del brote 2, 7 y 8 del brote 3 (que va un tramo por detrás: el sigilo ya hace sus tropas más duras, T-039), y 8 y 9 del brote 4 (también los gusanos que suelta Morris). Hasta T-035 iba del 5 al 12.
-- **Brote 5 (T-056, MI-11, decidido por Carmine el 10 dic 2026):** ninguna tropa baja del nivel 4 y, de ahí, sube ronda a ronda con sus propias tablas: `from4to6` (del 4 al 6, más probable cuanto más bajo: 45, 33 y 22 %) en la ronda 1, `from4to7` (24, 30, 28 y 18 %) en la 2, `from4to8` (12, 20, 26, 24 y 18 %) en la 3 y `high` (del 5 al 9) en la 4 y la 5. Ninguna al azar pasa del 9.
-- **Desde el brote 7 (Carmine, 16 dic 2026):** ninguna tropa baja del nivel 8, tampoco el Brick, y las de al azar llegan al 10 con `from8to10` (8, 9 y 10; 45, 33 y 22 %, más probable cuanto más bajo). Vale para el brote 7 y los que vengan después. El Brick sale en el 8 en todas sus rondas (B7-04 lo ponía del 4 al 7). Hasta el brote 6, el tope de las tropas al azar sigue en el 9.
-- No cuentan para estas tablas Creeper, Elk Cloner, Brain, Morris y Michelangelo (no tienen nivel), las copias de Creeper (nivel 5 desde T-082; antes, 10) ni las escoltas (nivel 10 desde T-010; la de Elk Cloner, sus acorazados y sus dos primeros Minstrel; la de Morris, sus acorazados y dos Minstrel; la de Michelangelo, tres Lurker acorazados y dos Minstrel).
+  - `early`: 1 o 2 (69 y 31 %; antes, del 1 al 4). Rondas 2 y 3 del brote 1, 1 del brote 2, y 1 y 2 de los brotes 3 y 4.
+  - `mid`: del 1 al 4 (26, 48, 23 y 3 %; antes, del 1 al 7). Rondas 2 y 3 del brote 2, 3 y 4 del brote 3, y 3 a 5 del brote 4.
+  - `late`: del 1 al 5 (2, 21, 40, 33 y 4 %; antes, del 3 al 9). Ronda 4 del brote 2, 5 del brote 3, y 6 y 7 del brote 4.
+  - `high`: del 2 al 5 (6, 37, 50 y 7 %; antes, del 5 al 9). Las últimas rondas de los brotes 2 a 6 (también los gusanos que suelta Morris).
+  - `firstMid` y `firstLate` (T-082): solo el brote 1. `firstMid`, del 1 al 3 (30, 59 y 11 %; antes, del 1 al 5), en la ronda 4; `firstLate`, del 1 al 3 (17, 67 y 16 %; antes, del 2 al 5), en la 5 y la 6.
+- **Brote 5 (T-056, MI-11) y rondas 1 a 4 del 6:** ninguna tropa baja del nivel 2 y, de ahí, sube ronda a ronda: `from2to3` (60 y 40 %; antes, del 4 al 6) en la ronda 1 del brote 5, `from2to4` (38, 54 y 8 %; antes, del 4 al 7) en la 2, y `from2to4Strong` (21, 50 y 29 %; antes, del 4 al 8) en la 3; luego, `high`. El brote 6 usa `from2to4` en las rondas 1 y 2 y `from2to4Strong` en la 3 y la 4.
+- **Brote 7 (Carmine, 16 y 21 dic 2026):** todas las tropas son de nivel 4 o 5 (`from4to5`, 66 y 34 %; antes, del 8 al 10). El Brick, siempre el 4. La escolta de Chernobyl, el 5.
+- No tienen nivel los jefes.
+- **Simulación de la escala (0.30.18, 21 dic 2026):** unas 90 partidas por brote con el mismo bot y las mismas semillas, con los niveles de antes y con los nuevos. Misma ronda media, misma duración y mismo combate final (2 s de diferencia como mucho).
+
+  | Brote | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+  |---|---|---|---|---|---|---|---|
+  | Ganadas, antes | 63 % | 54 % | 77 % | 29 % | 90 % | 100 % | 100 % |
+  | Ganadas, ahora | 70 % | 57 % | 76 % | 29 % | 86 % | 100 % | 100 % |
 - Lo que da cada enemigo no cambia con el nivel.
 - Desde el nivel 2 llevan en la nuca la misma medallita que las disparadoras y son un poco más grandes.
 - **Aura (T-030, Z-01 a Z-04, 21 nov 2026):** desde el nivel 5, su primer premio, llevan un aura muy suave del color de su medallita que sube del suelo por detrás: plata del 5 al 9, oro del 10 al 14, rubí del 15 al 19 y cristal en el 20. También las copias de Creeper; los jefes (Creeper y Elk Cloner) no. Sale en el tablero, la portada y la foto de la ficha. En gráficos Bajo no se ve, y en Medio va sin motas.
@@ -88,13 +103,12 @@ Decidido el 20 nov 2026 (P-04 y P-05); la curva y el nivel máximo, por Carmine 
 ### Fuerza de los enemigos (T-010)
 Decidida el 20 nov 2026 (A-07) y bajada ese mismo día (de 15, 25 y 40 % a 10, 20 y 40 %). Vale para todos los enemigos, también Creeper, Elk Cloner y los que vengan en otros brotes.
 - **Todos:** un 10 % más de vida y de daño (mordisco, escupitajo, verso, el golpe de Creeper al aterrizar y el poema de Elk Cloner). La velocidad no cambia.
-- **Por tramo de nivel (hasta T-035):** del 5 al 9 llevaban un 20 % más y desde el 10 un 40 %. Desde T-035 no hay tramo: lo sustituye el premio de cada 5 niveles de su curva.
-- Se multiplica todo: vida o daño = base de su tipo × nivel × 1,10. Un nivel 5 tiene 1,185³ × 1,27 × 1,10 = 2,33 veces la base; un nivel 9, 4,58; un nivel 10, 5,82. Ningún nivel es más débil que el anterior.
+- **Por tramo de nivel (hasta T-035):** del 5 al 9 llevaban un 20 % más y desde el 10 un 40 %. Desde T-035 no hay tramo: lo sustituye el premio de cada 5 pasos de su curva.
+- Se multiplica todo: vida o daño = base de su tipo × nivel × 1,10. Un nivel 5 tiene 1,185⁷ × 1,27² × 1,10 = 5,82 veces la base. Ningún nivel es más débil que el anterior.
 
-  | Nivel | 1 | 4 | 5 | 7 | 9 | 10 |
-  |---|---|---|---|---|---|---|
-  | Vida de un gusano (T-010) | 110 | 160 | 211 | 251 | 290 | 362 |
-  | Vida de un gusano (T-035) | 110 | 183 | 232 | 326 | 458 | 582 |
+  | Nivel | 1 | 2 | 3 | 4 | 5 |
+  |---|---|---|---|---|---|
+  | Vida de un gusano | 110 | 183 | 275 | 387 | 582 |
 
 - Los valores están como PROVISIONAL en `ENEMY_POWER` de `balance.ts`.
 

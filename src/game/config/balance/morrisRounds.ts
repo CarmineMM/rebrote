@@ -11,7 +11,7 @@ import { ALL_LANES as ALL } from './match';
  * (`recruits`, T-041). Cada ronda repasa una leccion de antes, ahora en cantidad: gusanos en la 1, acorazados y escupidores en
  * la 2, Copycat en la 3, el Minstrel en la 4, los Lurker en la 5 y el Skipper en la 6; en la 7 y la 8 Morris se prepara (todo
  * mezclado y acelerado) y la 9 es su combate. No desbloquea nada: todo llega de los brotes anteriores (B-01). La dificultad
- * sale de la cantidad y de la sobrecarga (`OVERLOAD`), no del nivel: ninguna tropa pasa del 9 (MR-01); el 10, solo con el
+ * sale de la cantidad y de la sobrecarga (`OVERLOAD`), no del nivel: ninguna tropa pasa del 5 (MR-01); fijo, solo con el
  * jefe. Empieza con 600 monedas, asi que las primeras rondas aprietan desde el principio. PROVISIONAL: ajustado con
  * `npm run sim`.
  */
@@ -294,9 +294,9 @@ export const MORRIS_ROUNDS: readonly RoundScript[] = [
     unlocks: [],
     levels: ENEMY_LEVELS.tables.high,
     groups: [
-      // Su escolta (MR-01): un acorazado de nivel 10 por carril, con su grito, y dos Minstrel de nivel 10.
-      { atMs: 2_000, kind: 'armored', lanes: ALL, level: 10, shout: 'escort' },
-      { atMs: 4_000, kind: 'minstrel', lanes: [1, 3], level: 10 },
+      // Su escolta (MR-01): un acorazado de nivel 5 por carril, con su grito, y dos Minstrel de nivel 5.
+      { atMs: 2_000, kind: 'armored', lanes: ALL, level: 5, shout: 'escort' },
+      { atMs: 4_000, kind: 'minstrel', lanes: [1, 3], level: 5 },
       { atMs: 6_000, kind: 'morris', lanes: [2] },
       // Lo demas lo saca el mientras vive (MR-07, `MORRIS.brood`). Refuerzos, por si tarda: dejan de salir en cuanto cae.
       { atMs: 30_000, kind: 'copycat', lanes: ALL },

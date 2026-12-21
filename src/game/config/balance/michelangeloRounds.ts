@@ -11,16 +11,16 @@ import { ALL_LANES as ALL } from './match';
  * una columna en cada cambio de ronda y empieza la ultima en la 4, con las cuatro primeras libres para sembrar. No trae tropas
  * nuevas (B5-01): vuelven las de los virus de arranque, la familia de Michelangelo (Elk Cloner y Brain), con su nombre y el
  * color de Michelangelo (`recruits`). Los gusanos no: Michelangelo no es un gusano. No desbloquea nada, y el tope de nivel de
- * las disparadoras sigue en 5 (Carmine, 9 dic 2026: hasta que diga el nuevo maximo). Sus tropas no bajan del nivel 4 y suben
- * ronda a ronda (MI-11: `from4to6`, `from4to7`, `from4to8` y `high`); la escolta, el 10. En la 4 se prepara (Boxer cuenta quien
+ * las disparadoras sigue en 5 (Carmine, 9 dic 2026: hasta que diga el nuevo maximo). Sus tropas no bajan del nivel 2 y suben
+ * ronda a ronda (MI-11: `from2to3`, `from2to4`, `from2to4Strong` y `high`); la escolta, el 5. En la 4 se prepara (Boxer cuenta quien
  * fue el de verdad) y en la 5, al final, despierta con su escolta. PROVISIONAL: ajustado con `npm run sim`.
  */
 export const MICHELANGELO_ROUNDS: readonly RoundScript[] = [
   {
-    // Los tres Copycat, que dejan su copia. La estatua aparece al empezar el ataque. Pocos a la vez: ya llegan del nivel 4.
+    // Los tres Copycat, que dejan su copia. La estatua aparece al empezar el ataque. Pocos a la vez: ya llegan del nivel 2.
     unlocks: [],
     quiet: true,
-    levels: ENEMY_LEVELS.tables.from4to6,
+    levels: ENEMY_LEVELS.tables.from2to3,
     groups: [
       { atMs: 4_000, kind: 'copycat', lanes: [2] },
       { atMs: 11_000, kind: 'copycat', lanes: [1] },
@@ -39,7 +39,7 @@ export const MICHELANGELO_ROUNDS: readonly RoundScript[] = [
   {
     // El Minstrel y los tres Lurker, ocultos.
     unlocks: [],
-    levels: ENEMY_LEVELS.tables.from4to7,
+    levels: ENEMY_LEVELS.tables.from2to4,
     groups: [
       { atMs: 4_000, kind: 'lurker', lanes: [2] },
       { atMs: 10_000, kind: 'copycat', lanes: [1, 3] },
@@ -59,7 +59,7 @@ export const MICHELANGELO_ROUNDS: readonly RoundScript[] = [
   {
     // El Skipper, con todo lo demas.
     unlocks: [],
-    levels: ENEMY_LEVELS.tables.from4to8,
+    levels: ENEMY_LEVELS.tables.from2to4Strong,
     groups: [
       { atMs: 4_000, kind: 'copycat', lanes: [1, 2, 3] },
       { atMs: 10_000, kind: 'skipper', lanes: [2] },
@@ -101,7 +101,7 @@ export const MICHELANGELO_ROUNDS: readonly RoundScript[] = [
     ],
   },
   {
-    // El combate: tropas y, al final, despierta con su escolta (MI-11: de nivel 10). Su carril en el guion no cuenta: despierta
+    // El combate: tropas y, al final, despierta con su escolta (MI-11: de nivel 5). Su carril en el guion no cuenta: despierta
     // donde esta.
     unlocks: [],
     levels: ENEMY_LEVELS.tables.high,
@@ -113,9 +113,9 @@ export const MICHELANGELO_ROUNDS: readonly RoundScript[] = [
       { atMs: 28_000, kind: 'minstrel', lanes: [0, 4] },
       { atMs: 34_000, kind: 'lurkerSpitter', lanes: [1, 2, 3] },
       { atMs: 40_000, kind: 'copycat', lanes: ALL },
-      // Su escolta, con su grito: un Lurker acorazado de nivel 10 en los carriles 0, 2 y 4, y dos Minstrel de nivel 10.
-      { atMs: 50_000, kind: 'lurkerArmored', lanes: [0, 2, 4], level: 10, shout: 'escort' },
-      { atMs: 52_000, kind: 'minstrel', lanes: [1, 3], level: 10 },
+      // Su escolta, con su grito: un Lurker acorazado de nivel 5 en los carriles 0, 2 y 4, y dos Minstrel de nivel 5.
+      { atMs: 50_000, kind: 'lurkerArmored', lanes: [0, 2, 4], level: 5, shout: 'escort' },
+      { atMs: 52_000, kind: 'minstrel', lanes: [1, 3], level: 5 },
       { atMs: 54_000, kind: 'michelangelo', lanes: [2] },
       // Refuerzos, por si tarda: dejan de salir en cuanto cae.
       { atMs: 75_000, kind: 'copycat', lanes: ALL },

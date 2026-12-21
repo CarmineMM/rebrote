@@ -16,7 +16,7 @@ Elk Cloner se copiaba en cada disquete y, de vez en cuando, enseñaba un poema. 
 | Minstrel | Se para a 3,5 casillas de lo primero sembrado y recita versos que cruzan el carril hasta el primer escudo. Da 25 | Ronda 3 |
 | Elk Cloner, el Poeta (jefe) | Un bicho de pie con un disquete por cabeza y cornamenta. Avanza despacio, muerde, recita versos por su carril y, cada pocos, el poema entero por los cinco | Ronda 8 |
 
-Las tropas tienen nivel desde la ronda 1, con las tablas de `ENEMY_LEVELS` (la `high`, del 5 al 9, desde la ronda 5). Desde T-035 ninguna pasa del nivel 9; solo la escolta de Elk Cloner lleva el 10. El tope de nivel de las disparadoras sigue en el 5 del brote 1 (T-035; hasta entonces subía a 10 en la ronda 1). Detalle de las tropas en "Tropas del brote 2 (T-025)" de `01-mecanicas.md`.
+Las tropas tienen nivel desde la ronda 1, con las tablas de `ENEMY_LEVELS` (la `high`, del 2 al 5, desde la ronda 5). Ninguna pasa del nivel 5, el de la escolta de Elk Cloner. Escala de 0.30.18: un nivel vale dos de los de antes, con la misma fuerza (`mecanicas/enemigos.md`); las simulaciones de abajo van con los niveles de entonces. El tope de nivel de las disparadoras sigue en el 5 del brote 1 (T-035; hasta entonces subía a 10 en la ronda 1). Detalle de las tropas en "Tropas del brote 2 (T-025)" de `01-mecanicas.md`.
 
 ## Rondas
 
@@ -39,13 +39,13 @@ En las rondas del brote `elkCloner` de `OUTBREAKS` (`balance.ts`). Cada ronda em
 
 | Ronda | Copycat | Escupidores | Acorazados | Minstrel | Último grupo | Niveles | Idea del guion |
 |---|---|---|---|---|---|---|---|
-| 1 | 15 | 3 | 3 | 0 | 74 s | 1 a 4 | De uno en uno al principio, como en el brote 1, pero ya con nivel y con copias |
-| 2 | 10 | 12 | 5 | 0 | 76 s | 1 a 7 | Muchos escupidores: el muro les para los escupitajos |
-| 3 | 18 | 6 | 8 | 8 | 80 s | 1 a 7 | Los primeros Minstrel, de uno en uno y luego en grupo |
-| 4 | 19 | 5 | 10 | 7 | 84 s | 3 a 9 | Mezcla: acorazados que piden minas, Minstrel que piden escudos |
-| 5 | 33 | 12 | 13 | 10 | 90 s | 5 a 9 | Elk Cloner se prepara: todo un 15 % más rápido |
-| 6 | 40 | 12 | 20 | 15 | 94 s | 5 a 9 | Todo un 25 % más rápido, con Minstrel por los cinco carriles |
-| 7 | 5 | 0 | 10 | 14 | 116 s | 5 a 9 | Escolta: un acorazado de nivel 10 por carril y dos Minstrel de nivel 10; Elk Cloner por el centro y refuerzos mientras vive |
+| 1 | 15 | 3 | 3 | 0 | 74 s | 1 a 2 | De uno en uno al principio, como en el brote 1, pero ya con nivel y con copias |
+| 2 | 10 | 12 | 5 | 0 | 76 s | 1 a 4 | Muchos escupidores: el muro les para los escupitajos |
+| 3 | 18 | 6 | 8 | 8 | 80 s | 1 a 4 | Los primeros Minstrel, de uno en uno y luego en grupo |
+| 4 | 19 | 5 | 10 | 7 | 84 s | 1 a 5 | Mezcla: acorazados que piden minas, Minstrel que piden escudos |
+| 5 | 33 | 12 | 13 | 10 | 90 s | 2 a 5 | Elk Cloner se prepara: todo un 15 % más rápido |
+| 6 | 40 | 12 | 20 | 15 | 94 s | 2 a 5 | Todo un 25 % más rápido, con Minstrel por los cinco carriles |
+| 7 | 5 | 0 | 10 | 14 | 116 s | 2 a 5 | Escolta: un acorazado de nivel 5 por carril y dos Minstrel de nivel 5; Elk Cloner por el centro y refuerzos mientras vive |
 
 **Dificultad.** Lo dura que es cada ronda se mide con `roundThreat` (`rounds.ts`): la vida que saca el guion por segundo de ataque, con la fuerza media de sus niveles, las copias de los Copycat y lo que la acelera. Con la curva de T-035 sube de ronda en ronda (71, 149, 217, 345, 659 y 937 hasta el combate desde 0.30.9, que bajó el nivel de las copias; 73, 153, 222, 362, 681 y 967 desde T-086, que quitó la de 468; antes, 69, 136, 187, 271, 352, 540 y 764) y la ronda 1 ya es más dura que la 1 del brote 1 (18); las rondas 6 y 7 pasan a la 9 del brote 1 (660), la última antes de Creeper. Un test lo comprueba (`elkCloner.test.ts`).
 
@@ -60,7 +60,7 @@ En las rondas del brote `elkCloner` de `OUTBREAKS` (`balance.ts`). Cada ronda em
 - **Versos (L-02):** mientras pisa el césped, cada 3,5 s toma aire (1 s, como el Minstrel) y suelta un verso por su carril: una onda que quita 75 (55 hasta T-035) a todo lo que cruza hasta el primer escudo, que lo recibe y lo para. Ralentizado, tarda más entre versos.
 - **Poema entero (L-03):** tras 2 versos, en vez del tercero anuncia el poema entero: se queda quieto (no avanza ni muerde) durante un aviso largo de 5 s, con un pentagrama dorado que se va encendiendo en los cinco carriles y la cuenta atrás. El aviso no va más lento aunque esté frenado. Luego suelta una onda dorada por cada carril, todas desde él, que quitan 412 (558 hasta 0.30.10 y 385 hasta T-035) a cada cosa que cruzan, hasta el primer escudo de su carril.
 - **No borra el tablero (L-04):** lo que tenía la vida entera se queda al menos con el 25 % de su vida; lo ya dañado no se salva.
-- **Escolta (L-06):** un Copycat acorazado de nivel 10 por carril y dos Minstrel de nivel 10, antes que él; luego refuerzos. Al mandarla grita "¡Copycat, en formación: que empiece la función!".
+- **Escolta (L-06):** un Copycat acorazado de nivel 5 por carril y dos Minstrel de nivel 5, antes que él; luego refuerzos. Al mandarla grita "¡Copycat, en formación: que empiece la función!".
 - **Al caer:** caen todos con él, ningún Copycat deja copia y los versos en vuelo se deshacen. Se gana el brote, queda vencido en el progreso permanente (T-017) y da sus semillas (T-020). Abre el brote 3 cuando exista.
 - **No tiene nivel:** 10.890 de vida (9900 de base, con la fuerza de todos de T-010; 9900 hasta T-035), mordisco de 143 cada 1,2 s (110 hasta T-035).
 - **Se prepara (rondas 5 y 6, y la preparación de la 7; 6, 7 y 8 hasta T-086):** de pie sobre el suelo corrupto, a la derecha, escribiendo su poema en un pergamino que se llena de tinta; a cada tropa acelerada le manda una nota. En la ronda 6 Boxer cuenta qué fue el virus de verdad (T-032).

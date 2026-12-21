@@ -45,7 +45,7 @@ Propuesta, aceptada en lo grueso el 15 dic 2026, y sus detalles (BK-01 y BK-03 a
 - **No salta, no se esconde y no deja copia (BK-06).** El Skipper le pasa por encima y sigue solo; los jefes no se ponen a cubierto.
 - **Su aspecto (BK-02, pendiente):** tres propuestas en `/proposals/bichos.html`, pestañas "Brick" y "Brick en el tablero": A, una cochinilla gorda que empuja una plancha remachada con franjas de aviso; B, un escarabajo que carga una tapa de alcantarilla; C, un bicho de chapa que avanza de frente como un ariete. Las tres, con cara de terco, la plancha abollándose en dos pasos con la vida y su paso pesado. El juego usa la A hasta que Carmine elija (`BRICK_DESIGN`, `brickArt.ts`).
 
-Cuánta vida tiene según su nivel (con la fuerza de todos): 1830 en el 4, 2325 en el 5, 2755 en el 6, 3868 en el 8 y 5822 en el 10. Contra las semillas vale el doble. B7-04 lo ponía por debajo de las demás tropas (del 4 al 7), pero el 16 dic 2026 Carmine decidió que desde el brote 7 ninguna tropa baja del 8, tampoco el Brick: sale en el 8 en todas sus rondas.
+Cuánta vida tiene según su nivel (con la fuerza de todos): 1830 en el 2, 2755 en el 3, 3868 en el 4 y 5822 en el 5 (escala de 0.30.18; eran el 4, el 6, el 8 y el 10). Contra las semillas vale el doble. B7-04 lo ponía por debajo de las demás tropas (del 4 al 7), pero el 16 dic 2026 Carmine decidió que desde el brote 7 ninguna tropa baja del 8, tampoco el Brick: sale en el 8 en todas sus rondas, que desde 0.30.18 es el 4, con la misma vida. Las simulaciones de abajo van con los niveles de entonces.
 
 **Por qué asusta, si pega poco:** solo, no asusta. Lo que hace daño es lo que lleva detrás: un Copycat escupidor a cubierto escupe por encima del escudo sin que las semillas le lleguen.
 
@@ -162,10 +162,10 @@ Cómo queda:
 
 - **Su nombre (CH-01):** "Chernobyl, el Fundidor". Es un fundidor: metal al rojo, escoria y forja. Sin radiación, sin símbolos nucleares y sin bromas con el accidente.
 - **Su aspecto (CH-02):** un escarabajo de forja con su crisol a la espalda (la A), elegido por Carmine el 16 dic 2026 (`CHERNOBYL_DESIGN`, `chernobylArt.ts`). Las otras dos propuestas, una babosa de metal fundido y un herrero con cucharón, siguen en `/proposals/jefes.html`.
-- **Entra por la derecha** en la ronda 8, tras su escolta de Copycat de nivel 10 (CH-08), como los jefes de los brotes 1 a 4: sale del agujero detrás de sus dos Bricks, uno tras otro, y dice su frase al asomar. En la ronda 7 se prepara a la derecha avivando el horno.
+- **Entra por la derecha** en la ronda 8, tras su escolta de Copycat de nivel 5 (CH-08), como los jefes de los brotes 1 a 4: sale del agujero detrás de sus dos Bricks, uno tras otro, y dice su frase al asomar. En la ronda 7 se prepara a la derecha avivando el horno.
 - **Camina muy despacio (CH-03):** 0,05 casillas/s (Michelangelo despierto va a 0,06).
 - **Mucha vida (CH-03):** 14.000 (15.400 con la fuerza de todos).
-- **Su guardia (CH-05):** dos Bricks de nivel 8 delante de él, en su carril; cambian de carril con él. Si cae uno, forja otro a los 12 s en su sitio (20 s hasta T-085). Las semillas le dan a la guardia; el virote le llega con su tercio.
+- **Su guardia (CH-05):** dos Bricks de nivel 4 delante de él, en su carril; cambian de carril con él. Si cae uno, forja otro a los 12 s en su sitio (20 s hasta T-085). Las semillas le dan a la guardia; el virote le llega con su tercio.
 - **Funde lo que tiene delante (CH-09):** cuando el primero de la fila toca algo sembrado, se para la fila entera y él lo derrite por encima de su guardia (200 por segundo, 220 con la fuerza de todos: una disparadora dura un par de segundos; un muro, bastante más). No muerde, y los Bricks de su guardia tampoco. Una mina estalla al llegar la fila, como con cualquiera.
 - **La casilla en la que entra queda fundida (CH-07):** escoria, una por columna, la de su camino. Lo que hubiera ahí se pierde sin devolver nada. No se siembra, no se monta ahí ni cabe el muro de hielo, hasta que acaba la partida o se repara con recolocar (0.30.17, regla en `mecanicas/jefes.md`); la granada sí, que no ocupa nada.
 - **Serpentea (CH-04):** cada 2 columnas se pasa en diagonal al carril de al lado, al azar (en los bordes, hacia dentro). La casilla siguiente de su camino brilla al rojo desde que se decide, y más fuerte en los últimos 4 s, con una gota flotando encima que la señala por encima de su guardia, así que da tiempo a arrancar o recolocar lo que haya: se puede hasta que se funde.
@@ -188,18 +188,18 @@ Cómo queda:
 
 8 rondas y 700 monedas al empezar, como el brote 6. Lo presenta Ada (B7-06): no desbloquea nada, pero el Brick pide su ballesta.
 
-Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelven llegan como dice la tabla, del nivel 8 al 10 desde el 16 dic 2026 (antes, del 5 al 9), con menos grupos que en el brote 6 para dejar sitio al Brick, que alarga las rondas. Desde T-079, el Brick llega como dice la tabla: en la ronda 1, solo en el carril del centro; desde la 2, las tropas que salen unos 10 s después por su carril lo alcanzan y se ponen a cubierto. La ronda 7 trae tres (dos por fuera y uno por el centro, más tarde). La ronda 8 trae su escolta y el jefe con su guardia desde T-080.
+Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelven llegan como dice la tabla, de nivel 4 y 5 desde 0.30.18 (Carmine, 21 dic 2026; antes, del 8 al 10, con la misma fuerza), con menos grupos que en el brote 6 para dejar sitio al Brick, que alarga las rondas. Desde T-079, el Brick llega como dice la tabla: en la ronda 1, solo en el carril del centro; desde la 2, las tropas que salen unos 10 s después por su carril lo alcanzan y se ponen a cubierto. La ronda 7 trae tres (dos por fuera y uno por el centro, más tarde). La ronda 8 trae su escolta y el jefe con su guardia desde T-080.
 
 | Ronda | Lo que llega | Niveles |
 |---|---|---|
-| 1 | Copycat, y el primer Brick, solo, para verlo llegar | Tropas del 8 al 10; Brick, nivel 8 |
-| 2 | Brick con dos Copycat a cubierto | Brick, 8 |
-| 3 | Brick con un Copycat escupidor detrás | Brick, 8 |
-| 4 | Dos carriles con columna; llega el Skipper | Brick, 8 |
-| 5 | Llega el Copycat acorazado; columnas de tres | Brick, 8 |
-| 6 | Columnas por tres carriles a la vez | Brick, 8 |
-| 7 | Todo mezclado; Chernobyl se prepara y Boxer cuenta quién fue el de verdad | Brick, 8 |
-| 8 | Escolta de Copycat de nivel 10 y Chernobyl con su guardia, por el carril 2 (T-080) | Guardia, Brick de nivel 8 |
+| 1 | Copycat, y el primer Brick, solo, para verlo llegar | Tropas, 4 y 5; Brick, nivel 4 |
+| 2 | Brick con dos Copycat a cubierto | Brick, 4 |
+| 3 | Brick con un Copycat escupidor detrás | Brick, 4 |
+| 4 | Dos carriles con columna; llega el Skipper | Brick, 4 |
+| 5 | Llega el Copycat acorazado; columnas de tres | Brick, 4 |
+| 6 | Columnas por tres carriles a la vez | Brick, 4 |
+| 7 | Todo mezclado; Chernobyl se prepara y Boxer cuenta quién fue el de verdad | Brick, 4 |
+| 8 | Escolta de Copycat de nivel 5 y Chernobyl con su guardia, por el carril 2 (T-080) | Guardia, Brick de nivel 4 |
 
 ## Historia del brote (propuesta)
 

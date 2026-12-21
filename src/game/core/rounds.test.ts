@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOARD, COSTS, CREEPER, ENEMIES, ENEMY_LEVELS, LIVES, OUTBREAKS, ROUND_PREP, SEEDS } from '../config/balance';
+import { BOARD, COSTS, CREEPER, ENEMIES, ENEMY_LEVELS, LIVES, MELISSA, OUTBREAKS, ROUND_PREP, SEEDS } from '../config/balance';
 import type { Cell } from './board';
 import { enemyMaxHp, spawnEnemy, stepCombat } from './combat';
 import { cardPlay, createMatch, createPlant, fusionBlocker, fusionTargets, levelUpOffer, playCard, type MatchState } from './match';
@@ -90,8 +90,8 @@ describe('guion de las rondas (datos)', () => {
     const [escort, boss] = ROUNDS[5].groups;
     expect(ROUNDS[5].groups).toHaveLength(2);
     expect(boss).toEqual({ atMs: expect.any(Number), kind: 'creeper', lanes: [2] });
-    // Un acorazado de nivel 10 (T-010; sigue asi en T-082, B6-03) por carril, antes que el y a su paso, con su grito.
-    expect(escort).toMatchObject({ kind: 'armored', lanes: [0, 1, 2, 3, 4], level: 10, shout: 'escort' });
+    // Un acorazado de nivel 5 (el 10 de T-010, en la escala de 0.30.18) por carril, antes que el y a su paso, con su grito.
+    expect(escort).toMatchObject({ kind: 'armored', lanes: [0, 1, 2, 3, 4], level: 5, shout: 'escort' });
     expect(escort.atMs).toBeLessThan(boss.atMs);
     expect(ENEMIES.armored.speed * (escort.haste ?? 1)).toBeCloseTo(ENEMIES.creeper.speed, 9);
     const others = ROUNDS.slice(0, 5).flatMap((round) => round.groups.map((group) => group.kind));
@@ -121,51 +121,46 @@ describe('guion de las rondas (datos)', () => {
     expect(tally(4)).toEqual({ worm: 50, armored: 12, spitter: 12 });
   });
 
-  it('niveles de los enemigos (T-009, T-082): la ronda 1 de nivel 1; las 2 y 3, del 1 al 4; la 4, del 1 al 5; la 5 y la 6, del 2 al 5', () => {
+  it('niveles de los enemigos (T-009, T-082): la ronda 1 de nivel 1; las 2 y 3, del 1 al 2; de la 4 a la 6, del 1 al 3', () => {
     const { early, firstMid, firstLate } = ENEMY_LEVELS.tables;
     expect(ROUNDS.map((round) => round.levels ?? null)).toEqual([null, early, early, firstMid, firstLate, firstLate]);
     const levels = (table: Record<number, number>) => Object.keys(table).map(Number);
     const weight = (table: Record<number, number>, level: number) => table[level];
     // Del 1 al 4, mas probable cuanto mas bajo.
-    expect(levels(early)).toEqual([1, 2, 3, 4]);
-    expect(weight(early, 1) > weight(early, 2) && weight(early, 2) > weight(early, 3) && weight(early, 3) > weight(early, 4)).toBe(true);
-    expect(levels(firstMid)).toEqual([1, 2, 3, 4, 5]);
-    expect(levels(firstLate)).toEqual([2, 3, 4, 5]);
-    expect(Math.max(...Object.values(firstLate))).toBe(weight(firstLate, 4));
+    expect(levels(early)).toEqual([1, 2]);
+    expect(weight(early, 1)).toBeGreaterThan(weight(early, 2));
+    expect(levels(firstMid)).toEqual([1, 2, 3]);
+    expect(levels(firstLate)).toEqual([1, 2, 3]);
+    expect(Math.max(...Object.values(firstLate))).toBe(weight(firstLate, 2));
   });
 
-  it('las tablas de los demas brotes siguen como estaban (T-009, T-035)', () => {
+  it('las tablas de los demas brotes: del 1 al 4 con el pico en el 2 y del 1 al 5 con el pico en el 3 (0.30.18)', () => {
     const { mid, late } = ENEMY_LEVELS.tables;
     const levels = (table: Record<number, number>) => Object.keys(table).map(Number);
-    expect(levels(mid)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    expect(Math.max(...Object.values(mid))).toBe(mid[4]);
-    expect(levels(late)).toEqual([3, 4, 5, 6, 7, 8, 9]);
-    expect(Math.max(...Object.values(late))).toBe(late[7]);
+    expect(levels(mid)).toEqual([1, 2, 3, 4]);
+    expect(Math.max(...Object.values(mid))).toBe(mid[2]);
+    expect(levels(late)).toEqual([1, 2, 3, 4, 5]);
+    expect(Math.max(...Object.values(late))).toBe(late[3]);
   });
 
-  it('T-082 (B6-03): el brote 1 tiene tope de nivel 5 para sus tropas al azar y las copias de Creeper; su escolta, 10; los demas brotes, sin tope', () => {
-    expect(outbreakScript(OUTBREAK_1).troopLevelCap).toBe(5);
-    for (const round of ROUNDS) if (round.levels) expect(Math.max(...Object.keys(round.levels).map(Number))).toBeLessThanOrEqual(5);
-    expect(ROUNDS.flatMap((round) => round.groups.filter((group) => group.level !== undefined).map((group) => group.level))).toEqual([10]);
-    expect(CREEPER.copyLevel).toBe(5);
+  it('T-082 (B6-03): el brote 1 tiene tope de nivel 3 para sus tropas al azar y las copias de Creeper; su escolta, 5; los demas brotes, sin tope', () => {
+    expect(outbreakScript(OUTBREAK_1).troopLevelCap).toBe(3);
+    for (const round of ROUNDS) if (round.levels) expect(Math.max(...Object.keys(round.levels).map(Number))).toBeLessThanOrEqual(3);
+    expect(ROUNDS.flatMap((round) => round.groups.filter((group) => group.level !== undefined).map((group) => group.level))).toEqual([5]);
+    expect(Math.max(...Object.keys(CREEPER.copyLevels).map(Number))).toBe(3);
     for (const outbreak of OUTBREAKS.slice(1)) expect(outbreak.troopLevelCap, outbreak.id).toBeUndefined();
   });
 
-  it('T-035: hasta el brote 6 ninguna tropa al azar pasa del nivel 9 y el 10 solo lo llevan los aliados de los jefes; desde el 7, llegan al 10', () => {
-    const highFrom = OUTBREAKS.findIndex((outbreak) => outbreak.id === 'chernobyl');
-    for (const [number, outbreak] of OUTBREAKS.entries()) {
-      const top = number < highFrom ? 9 : 10;
+  it('0.30.18: en los brotes 1 a 7 ninguna tropa pasa del nivel 5; con nivel fijo, el 5 solo lo llevan los aliados de los jefes', () => {
+    for (const outbreak of OUTBREAKS) {
       outbreak.rounds.forEach((round, index) => {
-        if (round.levels) expect(Math.max(...Object.keys(round.levels).map(Number)), outbreak.id).toBeLessThanOrEqual(top);
+        if (round.levels) expect(Math.max(...Object.keys(round.levels).map(Number)), outbreak.id).toBeLessThanOrEqual(5);
         for (const group of round.groups) {
-          if (group.level === undefined || group.level <= 9) continue;
-          expect(group.level).toBe(10);
-          expect(index).toBe(outbreak.rounds.length - 1);
+          expect(group.level ?? 1, outbreak.id).toBeLessThanOrEqual(5);
+          if (group.level === 5 && group.shout !== 'mail' && group.haste !== MELISSA.send.haste) expect(index, outbreak.id).toBe(outbreak.rounds.length - 1);
         }
       });
     }
-    // T-082: las copias de Creeper, de nivel 5 (10 hasta entonces).
-    expect(CREEPER.copyLevel).toBeLessThanOrEqual(10);
   });
 
   it('cada grupo saca enemigos validos por carriles del tablero, sin repetir carril, y los grupos van en orden', () => {
@@ -327,30 +322,30 @@ describe('ataque', () => {
     const [first] = ROUNDS[2].groups;
     // 0,95 cae en el nivel mas alto de la tabla de las rondas 3 y 4.
     const { spawned } = stepRound(attacking(2), first.atMs, HOLE_X, () => 0.95);
-    expect(spawned.map((e) => [e.level, e.hp])).toEqual(first.lanes.map(() => [4, enemyMaxHp(first.kind, 4)]));
+    expect(spawned.map((e) => [e.level, e.hp])).toEqual(first.lanes.map(() => [2, enemyMaxHp(first.kind, 2)]));
     const low = stepRound(attacking(0), ROUNDS[0].groups[0].atMs, HOLE_X, () => 0.95).spawned;
     expect(low.every((e) => e.level === 1)).toBe(true);
   });
 
-  it('la escolta de Creeper sale de nivel 10 (T-010, tambien con el tope de T-082) y a su paso, con su grito, y despues sale el (T-009)', () => {
+  it('la escolta de Creeper sale de nivel 5 (tambien con el tope de T-082) y a su paso, con su grito, y despues sale el (T-009)', () => {
     const [escort, boss] = ROUNDS[5].groups;
     const out = stepRound(attacking(5), escort.atMs, HOLE_X, () => 0.01);
     expect(out.events).toEqual([{ type: 'shout', shout: 'escort' }]);
     expect(out.spawned.map((e) => [e.kind, e.lane, e.level, e.haste, e.hp])).toEqual(
-      escort.lanes.map((lane) => ['armored', lane, 10, escort.haste, enemyMaxHp('armored', 10)]),
+      escort.lanes.map((lane) => ['armored', lane, 5, escort.haste, enemyMaxHp('armored', 5)]),
     );
     const later = stepRound(out.state, boss.atMs - escort.atMs, HOLE_X);
     expect(later.spawned.map((e) => e.kind)).toEqual(['creeper']);
   });
 
-  it('en la ronda 5 los enemigos salen acelerados (T-008, T-082) y sin pasar del nivel 5', () => {
+  it('en la ronda 5 los enemigos salen acelerados (T-008, T-082) y sin pasar del nivel 3', () => {
     for (const index of [4]) {
       const [first] = ROUNDS[index].groups;
       const { spawned } = stepRound(attacking(index), first.atMs, HOLE_X);
       expect(spawned.length).toBeGreaterThan(0);
       expect(spawned.every((e) => e.haste === roundHaste(OUTBREAK_1, index))).toBe(true);
       const high = stepRound(attacking(index), first.atMs, HOLE_X, () => 0.999).spawned;
-      expect(high.every((e) => e.level === 5)).toBe(true);
+      expect(high.every((e) => e.level === 3)).toBe(true);
     }
   });
 

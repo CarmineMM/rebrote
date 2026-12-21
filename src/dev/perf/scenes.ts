@@ -109,7 +109,7 @@ export const SETUPS: Record<string, Setup> = {
     const bossAt = roundScript('morris', last).groups[bossGroup].atMs;
     board.match = { ...board.match, round: { ...createRound('morris', last), phase: 'attack', prepMs: 0, elapsedMs: bossAt - 500, released: bossGroup } };
     sowShooters(board);
-    spawnTroops(board, TROOPS, 59, { fromX: 4, gap: 0.45, level: 10, hpFactor: STRESS.hpFactor });
+    spawnTroops(board, TROOPS, 59, { fromX: 4, gap: 0.45, level: 5, hpFactor: STRESS.hpFactor });
     await rig.wait(SETTLE_MS + 1000);
     rig.note(`sobrecarga ${board.match.overload ? 'encendida' : 'apagada'}, ${board.match.enemies.length} enemigos`);
     return rig.measure(ms);
@@ -121,7 +121,7 @@ export const SETUPS: Record<string, Setup> = {
     sowShooters(board);
     await rig.wait(SETTLE_MS);
     // Las tropas salen a mitad de la medida: la primera vez de cada una es cuando se tine (`variantTexture`).
-    const stats = await rig.measure(ms, [[1000, () => spawnTroops(board, BOOT_TROOPS, 40, { fromX: 6, gap: 0.4, level: 5, hpFactor: STRESS.hpFactor })]]);
+    const stats = await rig.measure(ms, [[1000, () => spawnTroops(board, BOOT_TROOPS, 40, { fromX: 6, gap: 0.4, level: 3, hpFactor: STRESS.hpFactor })]]);
     rig.note(`${board.match.enemies.filter((enemy) => enemy.variant).length} tropas teñidas`);
     return stats;
   },
@@ -155,7 +155,7 @@ export const SETUPS: Record<string, Setup> = {
     const board = need(rig);
     freezePrep(board);
     sowShooters(board);
-    spawnTroops(board, ['worm'], STRESS.enemies, { fromX: STRESS.fromX, gap: STRESS.gap, level: 20, hpFactor: STRESS.hpFactor });
+    spawnTroops(board, ['worm'], STRESS.enemies, { fromX: STRESS.fromX, gap: STRESS.gap, level: 10, hpFactor: STRESS.hpFactor });
     await rig.wait(SETTLE_MS);
     return rig.measure(ms);
   },

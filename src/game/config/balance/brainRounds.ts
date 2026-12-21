@@ -10,9 +10,9 @@ import { ALL_LANES as ALL } from './match';
  * que quito la de las dos oleadas por los cinco carriles), con un concepto por ronda. En la 1, los Lurker ocultos (niveles
  * `early`, como la 1 del brote 2: T-038); en la 2, muchos escupidores; en la 3, el Skipper, de uno en uno; en la 4, mezcla de
  * acorazados ocultos y Skipper, y arrancar; en la 5 y la 6 Brain se prepara a la derecha y acelera a sus tropas, como Elk
- * Cloner, y en la 5 se puede infundir el escudo (T-037, lo anuncia Patty, ES-01); y la 7 es el combate: su escolta (BR-07, un Lurker acorazado oculto de nivel 10 por carril y
- * dos Skipper de nivel 10), el por el centro y, mientras vive, refuerzos. Misma banda de niveles que el brote 2: ninguna
- * tropa pasa del 9, solo la escolta lleva el 10. La simulacion que lo ajusta esta en `src/game/sim/` (`npm run sim`).
+ * Cloner, y en la 5 se puede infundir el escudo (T-037, lo anuncia Patty, ES-01); y la 7 es el combate: su escolta (BR-07, un Lurker acorazado oculto de nivel 5 por carril y
+ * dos Skipper de nivel 5), el por el centro y, mientras vive, refuerzos. Misma banda de niveles que el brote 2: ninguna
+ * tropa pasa del 5, el nivel de la escolta. La simulacion que lo ajusta esta en `src/game/sim/` (`npm run sim`).
  * PROVISIONAL: se ajusta jugando.
  */
 export const BRAIN_ROUNDS: readonly RoundScript[] = [
@@ -166,9 +166,9 @@ export const BRAIN_ROUNDS: readonly RoundScript[] = [
     unlocks: [],
     levels: ENEMY_LEVELS.tables.high,
     groups: [
-      // BR-07: su escolta, un Lurker acorazado oculto de nivel 10 por carril y dos Skipper de nivel 10, con su grito.
-      { atMs: 2_000, kind: 'lurkerArmored', lanes: ALL, level: 10, shout: 'escort' },
-      { atMs: 4_000, kind: 'skipper', lanes: [1, 3], level: 10 },
+      // BR-07: su escolta, un Lurker acorazado oculto de nivel 5 por carril y dos Skipper de nivel 5, con su grito.
+      { atMs: 2_000, kind: 'lurkerArmored', lanes: ALL, level: 5, shout: 'escort' },
+      { atMs: 4_000, kind: 'skipper', lanes: [1, 3], level: 5 },
       { atMs: 6_000, kind: 'brain', lanes: [2] },
       // Refuerzos mientras vive: dejan de salir en cuanto cae.
       { atMs: 24_000, kind: 'skipper', lanes: [0, 4] },

@@ -156,12 +156,12 @@ describe('copias (J-03)', () => {
     const [jumped] = ofType(events, 'jumped');
     expect(jumped.copies).toHaveLength(CREEPER.copies.calm);
     const [copy] = jumped.copies;
+    expect(Object.keys(CREEPER.copyLevels).map(Number)).toContain(copy.level);
     expect(copy).toMatchObject({
       kind: 'worm',
       lane: 2,
       x: 6,
-      level: CREEPER.copyLevel,
-      hp: enemyMaxHp('worm', CREEPER.copyLevel),
+      hp: enemyMaxHp('worm', copy.level),
       haste: CREEPER.copyHaste,
       jump: null,
     });
@@ -224,19 +224,19 @@ describe('mas duro (T-009 y T-010)', () => {
     expect(count('spitter')).toBe(25);
   });
 
-  it('en la fase 2 las dos copias pueden salir acorazado y escupidor, de su nivel (5 desde T-082) y aceleradas', () => {
+  it('en la fase 2 las dos copias pueden salir acorazado y escupidor, de nivel 2 o 3 y aceleradas', () => {
     const rolls = [0, 0.6, 0.9];
     let i = 0;
-    // El primer numero elige el carril; los siguientes, el tipo de cada copia.
+    // El primer numero elige el carril; los siguientes, el tipo y el nivel de cada copia.
     const random = () => rolls[Math.min(i++, rolls.length - 1)];
     const warned = stepCombat(withCreeper(2, 6, 0.49), 16, random).state;
     const { events } = run(warned, CREEPER.warnMs.enraged + 16, random);
     const [jumped] = ofType(events, 'jumped');
     expect(jumped.copies.map((c) => [c.kind, c.level, c.haste])).toEqual([
-      ['armored', CREEPER.copyLevel, CREEPER.copyHaste],
-      ['spitter', CREEPER.copyLevel, CREEPER.copyHaste],
+      ['armored', 3, CREEPER.copyHaste],
+      ['spitter', 3, CREEPER.copyHaste],
     ]);
-    expect(jumped.copies.map((c) => c.hp)).toEqual([enemyMaxHp('armored', CREEPER.copyLevel), enemyMaxHp('spitter', CREEPER.copyLevel)]);
+    expect(jumped.copies.map((c) => c.hp)).toEqual([enemyMaxHp('armored', 3), enemyMaxHp('spitter', 3)]);
   });
 });
 

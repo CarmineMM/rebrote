@@ -29,7 +29,7 @@ export const CHERNOBYL = {
    * Su guardia (CH-05): cuantos Bricks, de que nivel, y lo que tarda en forjar uno cuando le falta alguno (CH-06, enfurecido).
    * T-085 (Carmine, 16 dic 2026): forja antes, 12 s en calma y 8 enfurecido (eran 20 y 12).
    */
-  guard: { size: 2, level: 8, forgeMs: { calm: 12_000, enraged: 8_000 } },
+  guard: { size: 2, level: 4, forgeMs: { calm: 12_000, enraged: 8_000 } },
   /** Al rojo vivo (T-085, CH-10, Carmine): con esta fraccion de vida o menos, anda `pace` veces mas deprisa. No vuelve atras. */
   rush: { below: 0.3, pace: 1.5 },
   /**
@@ -270,7 +270,7 @@ export const ELK_CLONER = {
  * (gusanos normales, acelerados) en el carril que abandona. Por debajo de `enragedBelow` entra en su fase 2: salta
  * cada 10 % en vez de cada 20 %, avisa menos y deja dos copias en vez de una. Si cruza el borde izquierdo, se pierde
  * la partida. Al derrotarlo se desconectan sus copias.
- * T-009 (P-07 y P-08): sus copias son de nivel 10 y en la fase 2 cada copia puede ser un acorazado o un escupidor.
+ * T-009 (P-07 y P-08): sus copias tienen su propio nivel (`copyLevels`) y en la fase 2 cada copia puede ser un acorazado o un escupidor.
  * T-010: su mordisco (`ENEMIES.creeper.biteDamage`) y su golpe llevan la fuerza de todos (`ENEMY_POWER.base`).
  */
 export const CREEPER = {
@@ -289,10 +289,10 @@ export const CREEPER = {
   /** De que tipo sale cada copia, con sus pesos: en la fase 1 siempre gusano; en la 2, 50 % gusano y 25 % cada otro. */
   copyKinds: { calm: { worm: 1 }, enraged: { worm: 50, armored: 25, spitter: 25 } },
   /**
-   * Nivel de sus copias (no salen al azar como el resto). 10 hasta T-082; desde entonces 5, el tope de las tropas del brote 1
-   * (B6-03): con el brote en 6 rondas, el bot de referencia pasa de 6 a 8 victorias de 10. Su escolta sigue en el 10.
+   * Pesos del nivel de sus copias: 2 o 3, el tope de las tropas del brote 1 (B6-03). Entre los dos dan la fuerza del nivel 5 de
+   * antes de 0.30.18, el que llevaban desde T-082. Su escolta va en el 5.
    */
-  copyLevel: 5,
+  copyLevels: { 2: 47, 3: 53 },
   /** Distancia entre copias, hacia atras (a la derecha) desde donde estaba. */
   copyGap: 0.8,
   /** Velocidad de sus copias respecto a la normal, como los gusanos que acelera al prepararse (la ronda 8 hasta T-082). PROVISIONAL. */

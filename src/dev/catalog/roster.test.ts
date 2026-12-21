@@ -14,21 +14,21 @@ describe('catalogo de unidades (T-040)', () => {
     expect(bossesInOrder().slice(0, OUTBREAKS.length)).toEqual(OUTBREAKS.map((o) => o.boss).filter(Boolean));
   });
 
-  it('brote 3: los niveles por tramo de rondas y la escolta de nivel 10 aparte', () => {
+  it('brote 3: los niveles por tramo de rondas y la escolta de nivel 5 aparte', () => {
     const brain = outbreakRoster('brain');
     expect(brain.number).toBe(3);
     expect(brain.bossRound).toBe(7);
     const armored = brain.troops.find((troop) => troop.kind === 'lurkerArmored')!;
     expect(armored.appearances).toEqual([
-      { rounds: [2], levels: [1, 2, 3, 4], fixed: false, escort: false },
-      { rounds: [3, 4], levels: [1, 2, 3, 4, 5, 6, 7], fixed: false, escort: false },
-      { rounds: [5], levels: [3, 4, 5, 6, 7, 8, 9], fixed: false, escort: false },
-      { rounds: [6, 7], levels: [5, 6, 7, 8, 9], fixed: false, escort: false },
-      { rounds: [7], levels: [10], fixed: true, escort: true },
+      { rounds: [2], levels: [1, 2], fixed: false, escort: false },
+      { rounds: [3, 4], levels: [1, 2, 3, 4], fixed: false, escort: false },
+      { rounds: [5], levels: [1, 2, 3, 4, 5], fixed: false, escort: false },
+      { rounds: [6, 7], levels: [2, 3, 4, 5], fixed: false, escort: false },
+      { rounds: [7], levels: [5], fixed: true, escort: true },
     ]);
-    expect(armored.levels).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    // Ninguna tropa al azar pasa del 9 (T-035).
-    for (const troop of brain.troops) for (const a of troop.appearances) if (!a.fixed) expect(Math.max(...a.levels)).toBeLessThanOrEqual(9);
+    expect(armored.levels).toEqual([1, 2, 3, 4, 5]);
+    // Ninguna tropa pasa del 5 (0.30.18).
+    for (const troop of brain.troops) for (const a of troop.appearances) if (!a.fixed) expect(Math.max(...a.levels)).toBeLessThanOrEqual(5);
   });
 
   it('cuenta los tramos como se leen', () => {

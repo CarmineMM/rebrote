@@ -16,6 +16,7 @@ import {
   nextUpgradeStep,
   upgradeBlocker,
   upgradeStep,
+  upgradeLevel,
   upgradeSteps,
   upgradeValue,
   upgradesOf,
@@ -80,9 +81,8 @@ export function deviceStats(t: Dictionary, id: DeviceId): string {
 /**
  * El Taller de Ada (T-073): un tablero de herramientas azul vaquero, como el peto de Ada, con latón en las esquinas. A la
  * izquierda, la ballesta sobre el banco, bajo su lampara, como queda con lo mejorado; a la derecha, sus dos mejoras, cada
- * una en su chapa: su nombre, sus pasos en ruedecitas, que hace, lo que da ahora y lo que dara el siguiente, y "Mejorar"
- * con su precio en engranajes. Al mejorar suena lo suyo (`workshopCue`) y salta "¡Paso 3!" sobre la chapa. Nunca dice
- * "nivel" (EN-08): son pasos. Debajo, los ingenios (T-081): cada uno con su dibujo, su chapa y "Fabricar" con su precio en
+ * una en su chapa: su nombre, su nivel con lo mejorado en ruedecitas, que hace, lo que da ahora y lo que dara el siguiente, y "Mejorar"
+ * con su precio en engranajes. Al mejorar suena lo suyo (`workshopCue`) y salta "¡Nivel 3!" sobre la chapa (0.30.19). Debajo, los ingenios (T-081): cada uno con su dibujo, su chapa y "Fabricar" con su precio en
  * engranajes; fabricado, dice que es tuyo. Las reglas son de `core/workshop.ts`; lo guarda el progreso.
  */
 export function AdaWorkshop({ progress, onUpgrade, onBuild }: AdaWorkshopProps) {
@@ -94,7 +94,7 @@ export function AdaWorkshop({ progress, onUpgrade, onBuild }: AdaWorkshopProps) 
     const next = nextUpgradeStep(progress, id);
     if (!next || upgradeBlocker(progress, id) !== null || !onUpgrade(id)) return;
     sfx.play(workshopCue(next.step, upgradeSteps(id)).id);
-    setCheer({ id, text: t.workshop.upgraded(next.step), key: Date.now() });
+    setCheer({ id, text: t.workshop.upgraded(upgradeLevel(next.step)), key: Date.now() });
   };
 
   const build = (id: DeviceId) => {
@@ -186,13 +186,13 @@ function UpgradeOffer({ id, index, progress, cheer, onAct }: UpgradeOfferProps) 
       <div className="wshop-plate">
         <div className="wshop-head">
           <h4 className="plab-name">{name}</h4>
-          <StepCogs step={step} max={max} label={t.workshop.step(step, max)} />
+          <StepCogs step={step} max={max} label={t.workshop.level(upgradeLevel(step), upgradeLevel(max))} />
         </div>
         <p className="plab-about">{t.workshop.about[id]}</p>
         <p className="plab-stats">{upgradeStats(t, id, step)}</p>
         {next && (
           <p className="plab-next">
-            <strong>{t.workshop.step(next.step, max)}:</strong> {upgradeChange(t, id, step, next.step)}
+            <strong>{t.workshop.level(upgradeLevel(next.step), upgradeLevel(max))}:</strong> {upgradeChange(t, id, step, next.step)}
           </p>
         )}
         <BuyButton name={name} action={t.workshop.upgrade} price={next?.cost ?? null} blocker={upgradeBlocker(progress, id)} maxedText={t.workshop.maxed} onClick={onAct} currency="gears" />

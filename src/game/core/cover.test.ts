@@ -50,8 +50,8 @@ describe('el Brick (T-079)', () => {
   it('tiene los numeros de la spec 11: 1000 de vida, 0,08 casillas/s, 20 de mordisco y 40 monedas', () => {
     expect(ENEMIES.brick).toMatchObject({ hp: 1000, speed: 0.08, biteDamage: 20, reward: 40, attack: 'bite' });
     expect(ENEMIES.brick.speed).toBe(ENEMIES.armored.speed / 2);
-    expect(Math.round(enemyMaxHp('brick', 4))).toBe(1830);
-    expect(Math.round(enemyMaxHp('brick', 6))).toBe(2755);
+    expect(Math.round(enemyMaxHp('brick', 2))).toBe(1830);
+    expect(Math.round(enemyMaxHp('brick', 4))).toBe(3868);
   });
 
   it('solo el Brick lleva escudo; se ponen a cubierto las tropas que caminan, no el Skipper ni los jefes (BK-03)', () => {

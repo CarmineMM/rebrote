@@ -1,7 +1,7 @@
 /**
  * Panel de nivel de la planta seleccionada (T-003, `LevelPanel`): su medallita y nivel, lo que suma ese nivel, el boton
  * para subir con su precio ("x3 = 225" con varios canones) y, desde T-046, el de arrancar, que pide un segundo toque. La
- * ballesta de Ada (T-064) dice "Sin nivel (de momento)" y se desmonta con el mismo boton.
+ * ballesta de Ada (T-064) dice el nivel de su cuerda y su virote y se desmonta con el mismo boton.
  * Flota junto a la planta (`levelPanelPlace.ts`).
  *
  * Si el siguiente nivel da premio (5, 10, 15 y 20), lo anuncia en dorado con lo que suma.
@@ -122,11 +122,7 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
         )}
       </div>
       {levelUp && <LevelUpPart level={level} levelUp={levelUp} />}
-      {gadget && (
-        <p className="level-panel-stats">
-          {panel.steps ? t.info.crossbow.steps(panel.steps.cord, panel.steps.cordMax, panel.steps.bolt, panel.steps.boltMax) : t.level.noLevel}
-        </p>
-      )}
+      {panel.upgradeLevels && <p className="level-panel-stats">{t.info.crossbow.levels(panel.upgradeLevels.cord, panel.upgradeLevels.bolt)}</p>}
       {uproot !== null && (
         <button
           type="button"

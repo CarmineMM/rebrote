@@ -116,10 +116,10 @@ Decisiones MR-02 a MR-07, MR-09 y MR-10 cerradas por Carmine al empezar la task 
 
 ### Morris
 - **Nada lo para (MR-06):** muerde lo que toca y, mientras, avanza a la mitad (0,065 casillas por segundo en vez de 0,13).
-- **Suelta gusanos (MR-07):** por los agujeros de los cinco carriles, por turnos; el primero a los 4 s y luego uno cada 1,5 s, que baja en línea recta hasta uno cada 0,4 s a los 50 s. Con los niveles de su ronda (`high`, del 5 al 9), sin acelerar y con la variante de Morris.
+- **Suelta gusanos (MR-07):** por los agujeros de los cinco carriles, por turnos; el primero a los 4 s y luego uno cada 1,5 s, que baja en línea recta hasta uno cada 0,4 s a los 50 s. Con los niveles de su ronda (`high`, del 2 al 5), sin acelerar y con la variante de Morris.
 - **Vida 15.000 de base (16.500 con la fuerza de todos)** y mordisco de 120 (132) cada 1,2 s. Con la simulación (abajo): con 14.000 el de área ganaba 9 de 10 y el de muros ninguna; con 14.500, 20 y 11 de 30; con 15.000, 16 y 2 de 30; con 16.000, 4 de 10 el de área.
 - **Se gana con área:** sus gusanos se paran a morder los muros delante de él y se comen las balas que iban a Morris. La mina de fuego y la granada los tumban en grupo y las balas le llegan. Así no es un tercer jefe seguido que se resuelve con muros.
-- **Escolta:** un acorazado de nivel 10 por carril y dos Minstrel de nivel 10, con su grito; después, refuerzos (Copycat, Lurker y Skipper) mientras vive.
+- **Escolta:** un acorazado de nivel 5 por carril y dos Minstrel de nivel 5, con su grito; después, refuerzos (Copycat, Lurker y Skipper) mientras vive.
 - **Habla (MR-09):** "¡Perdón, perdón! ¡No paran de salir!" al salir. Las demás frases, en el mismo tono (`morris` en `src/i18n/`), las escribió Claude y Carmine las dio por buenas (23 nov 2026).
 - **Aspecto (MR-08, en la galería `/proposals/jefes.html`):** tres propuestas que no se confunden con Creeper (sin pantalla, de pie y mucho más grande, unas 2,5 casillas): A, un gusano enorme hecho de gusanitos apretados que asoman la cara y se le desprenden al soltar uno, con un parche en la frente (la recomendada, y la que eligió Carmine el 23 nov 2026: `MORRIS_DESIGN` en `src/game/view/morrisArt.ts`); B, una fila de copias de su propia cabeza, cada vez más pequeñas y todas pidiendo perdón; C, un gusano de cable de red amarillo con tomas de las que asoman gusanitos. Las tres sudan y ponen cara de apuro. Se prepara a la derecha con una tablilla en la que cuenta máquinas y se le escapa algún gusanito. Las otras dos se quedan en la galería como referencia.
 - **Sonido:** su voz de consola (`morrisTalk`), un plop al soltar cada gusano (`morrisBrood`), su derrota (`morrisDefeated`), y la sobrecarga al encenderse (`overloadOn`) y al apagarse (`overloadOff`). Sus fuentes, con dos alternativas cada uno, están en `scripts/audio/manifest.ts` y se oyen en `/tests/sonidos.html`; los elige Carmine de oído.
@@ -130,15 +130,15 @@ En las rondas del brote `morris` de `OUTBREAKS` (`balance.ts`). Cada ronda empie
 
 | Ronda | Gusanos, acorazados y escupidores | Copycat | Minstrel | Lurker | Skipper | Último grupo | Niveles | Acelera | Dificultad medida |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 108 (solo gusanos) | 0 | 0 | 0 | 0 | 78 s | 1 a 4 | | 183 |
-| 2 | 90 | 0 | 0 | 0 | 0 | 80 s | 1 a 4 | | 258 |
-| 3 | 13 | 72 | 0 | 0 | 0 | 84 s | 1 a 7 | | 362 |
-| 4 | 50 | 40 | 11 | 0 | 0 | 85 s | 1 a 7 | | 383 |
-| 5 | 20 | 11 | 2 | 59 | 0 | 87 s | 1 a 7 | | 476 |
-| 6 | 35 | 23 | 1 | 25 | 20 | 90 s | 3 a 9 | | 535 |
-| 7 | 44 | 31 | 3 | 23 | 12 | 94 s | 3 a 9 | +15 % | 766 |
-| 8 | 46 | 39 | 5 | 28 | 12 | 96 s | 5 a 9 | +25 % | 1132 |
-| 9 | 5 | 5 | 2 | 5 | 8 | 110 s | 5 a 9 | | Escolta: un acorazado de nivel 10 por carril y dos Minstrel de nivel 10; Morris por el centro, sus gusanos y refuerzos mientras vive |
+| 1 | 108 (solo gusanos) | 0 | 0 | 0 | 0 | 78 s | 1 a 2 | | 183 |
+| 2 | 90 | 0 | 0 | 0 | 0 | 80 s | 1 a 2 | | 258 |
+| 3 | 13 | 72 | 0 | 0 | 0 | 84 s | 1 a 4 | | 362 |
+| 4 | 50 | 40 | 11 | 0 | 0 | 85 s | 1 a 4 | | 383 |
+| 5 | 20 | 11 | 2 | 59 | 0 | 87 s | 1 a 4 | | 476 |
+| 6 | 35 | 23 | 1 | 25 | 20 | 90 s | 1 a 5 | | 535 |
+| 7 | 44 | 31 | 3 | 23 | 12 | 94 s | 1 a 5 | +15 % | 766 |
+| 8 | 46 | 39 | 5 | 28 | 12 | 96 s | 2 a 5 | +25 % | 1132 |
+| 9 | 5 | 5 | 2 | 5 | 8 | 110 s | 2 a 5 | | Escolta: un acorazado de nivel 5 por carril y dos Minstrel de nivel 5; Morris por el centro, sus gusanos y refuerzos mientras vive |
 
 - **La ronda 1 es más dura que la 1 del brote 3 aun contando las 600 monedas:** su dificultad por moneda inicial (183 / 600 = 0,31) pasa a la del brote 3 (86 / 300 = 0,29). Son muchos gusanos de nivel bajo y cada vez más seguidos: con menos gusanos de más nivel (de 1 a 7) el bot perdía en la ronda 1 diecisiete partidas de veinte, porque tardan más en caer y se amontonan.
 - **La 1 aprieta la moneda:** el bot la acaba con 35 monedas de media.

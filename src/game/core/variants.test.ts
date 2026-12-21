@@ -174,12 +174,12 @@ describe('brote 4 (T-041; abierto con su jefe en T-042)', () => {
     expect(troopHome('morris')).toBe(MORRIS);
   });
 
-  it('ninguna tropa pasa del nivel 9 (MR-01): el 10, solo la escolta de su combate', () => {
+  it('ninguna tropa pasa del nivel 5 (MR-01): fijo, solo en la escolta de su combate', () => {
     script.rounds.forEach((round, index) => {
       const table = round.levels ?? ENEMY_LEVELS.tables.early;
-      expect(Math.max(...Object.keys(table).map(Number))).toBeLessThanOrEqual(9);
+      expect(Math.max(...Object.keys(table).map(Number))).toBeLessThanOrEqual(5);
       const bossRound = round.groups.some((group) => group.kind === 'morris');
-      for (const group of round.groups) expect(group.level ?? 1, `ronda ${index + 1}`).toBeLessThanOrEqual(bossRound ? 10 : 9);
+      for (const group of round.groups) expect(group.level ?? 1, `ronda ${index + 1}`).toBeLessThanOrEqual(bossRound ? 5 : 1);
     });
   });
 });

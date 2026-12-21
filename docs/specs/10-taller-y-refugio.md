@@ -35,7 +35,7 @@ Cómo queda:
 | Virote (daño al primero) | 50 | 65 | 80 | 95 | 110 | 125 | 15, 30, 50, 80 y 120 engranajes |
 
 - Los de detrás siguen llevándose un tercio del daño del virote, y sigue atravesando a 3.
-- **No es un nivel:** no lleva medallita ni el premio de cada 5 niveles (regla 14). Su ficha dice "Cuerda 2 de 5" y "Virote 1 de 5".
+- **Se cuenta en niveles (0.30.19, Carmine, 21 dic 2026):** nivel 1 sin mejorar y uno más por paso, hasta el 6. Su ficha dice "Cuerda nivel 3 · Virote nivel 2". No lleva medallita ni el premio de cada 5 niveles (regla 14). Hasta entonces se contaba en pasos (EN-08).
 - **Se copia al empezar la partida,** como el nivel base.
 
 Cuánto pega (daño por segundo):

@@ -439,7 +439,6 @@ export const en: Dictionary = {
     wall: 'Wall',
     wallAria: 'Wall',
     crossbow: 'Crossbow',
-    noLevel: 'No levels (for now)',
     dismantle: 'Dismantle',
     dismantleConfirm: 'Dismantle?',
     dismantleTitle: (refund) => `Dismantle: get ${refund} back, half of what you spent`,
@@ -881,7 +880,7 @@ export const en: Dictionary = {
       cord: (seconds) => `Reloads in ${seconds}`,
       bolt: (first, rest) => `${first} to the first · ${rest} to the ones behind`,
     },
-    step: (step, max) => `Step ${step} of ${max}`,
+    level: (level, max) => `Level ${level} of ${max}`,
     next: {
       cord: (from, to) => `From ${from} to ${to}`,
       bolt: (from, to) => `From ${from} to ${to} damage`,
@@ -890,7 +889,7 @@ export const en: Dictionary = {
     maxed: 'Maxed out',
     noGears: 'Not enough gears',
     price: (amount, count) => (count === 1 ? '1 gear' : `${amount} gears`),
-    upgraded: (step) => `Step ${step}!`,
+    upgraded: (level) => `Level ${level}!`,
     devices: {
       title: 'Devices',
       hint: (max) => `Single use, like gadgets: before each outbreak you pick up to ${max} among both.`,
@@ -1359,8 +1358,7 @@ export const en: Dictionary = {
       title: 'Crossbow',
       subtitle: "Ada's contraption",
       about: 'Shoots bolts down its lane: they go through the enemies lined up in a row.',
-      noLevel: 'No levels (for now)',
-      steps: (cord, cordMax, bolt, boltMax) => `String ${cord} of ${cordMax} · Bolt ${bolt} of ${boltMax}`,
+      levels: (cord, bolt) => `String level ${cord} · Bolt level ${bolt}`,
     },
     iceWall: {
       title: 'Ice wall',

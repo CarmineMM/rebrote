@@ -38,7 +38,7 @@ Una moneda propia, los engranajes, y mejoras en pasos que no son niveles. Decidi
 - **Se cobran con las semillas:** van en el cobro de la partida (`SeedPayout.gears`), así que una partida acabada que se recrea no paga otra vez. `ProgressKeeper.settleMatch` mira si el Taller ya estaba abierto y lo apunta todo en una sola escritura.
 - **Se guardan** en el progreso del jugador (`Progress.gears`, con tope `GEARS.maxBalance`) junto a los pasos comprados (`Progress.upgrades`). `PROGRESS_VERSION` 7: lo guardado antes se descarta.
 - **Se gastan en el Taller de Ada,** una pestaña junto al Laboratorio de Patty en el Invernadero (hasta el Invernadero nuevo, T-074). Hoy, en las dos mejoras de la ballesta (`src/game/core/workshop.ts`, `WORKSHOP` en `balance`): 15, 30, 50, 80 y 120 engranajes cada paso.
-- **No son niveles (EN-08):** se cuentan en pasos ("Cuerda 2 de 5"), sin medallita ni premio cada 5 niveles; al jugador nunca se le dice "nivel", "comprar" ni "tienda": es "Mejorar".
+- **Al jugador se le cuentan en niveles** (0.30.19, Carmine, 21 dic 2026: "Cuerda 2 de 5" parecía decir que tenía varias cuerdas), del 1, sin mejorar, al 6, sin medallita ni premio cada 5 niveles. Hasta entonces, en pasos (EN-08), como siguen en el código. Nunca se le dice "comprar" ni "tienda": es "Mejorar".
 - **Entran en la partida al empezarla (EN-09),** como el nivel base: `MatchState.upgrades` (`SAVE_VERSION` 20). Lo que dan lo calcula el artilugio (`crossbowStats`, `src/game/core/gadgets.ts`), y la ballesta los enseña en su dibujo (EN-07).
 
 ## Consecuencias

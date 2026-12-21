@@ -282,17 +282,17 @@ function killed(e: Enemy): CombatEvent {
 }
 
 /**
- * Lo que multiplica el nivel a la vida y al dano de nivel 1 (T-035): compuesto, un 18,5 % sobre el nivel anterior en
- * cada nivel y un 27 % en los que tienen premio (`ENEMY_LEVELS`). Nivel 1, por 1; nivel 5, por 2,11; nivel 10, por 5,29.
+ * Lo que multiplica el nivel a la vida y al dano de nivel 1 (T-035): compuesto, un 18,5 % en cada paso de la curva y un 27 %
+ * en los que tienen premio (`ENEMY_LEVELS`). Cada nivel vale dos pasos (0.30.18): 1, x1; 2, x1,66; 3, x2,50; 4, x3,52; 5, x5,29.
  * Sin la fuerza de todos (ver `enemyPower`).
  */
 export function enemyLevelFactor(level: number): number {
-  return compoundGrowth(level, ENEMY_LEVELS.perLevel, ENEMY_LEVELS.perMilestone);
+  return compoundGrowth(level > 1 ? level * ENEMY_LEVELS.stepsPerLevel : 1, ENEMY_LEVELS.perStep, ENEMY_LEVELS.perMilestone);
 }
 
 /**
  * Lo que multiplica la vida y el dano de la base de su tipo un enemigo de nivel `level`: lo que da el nivel y la fuerza de
- * todos (T-010). Nivel 1, por 1,1; nivel 5, por 2,33; nivel 9, por 4,58; nivel 10, por 5,82.
+ * todos (T-010). Nivel 1, por 1,1; nivel 3, por 2,75; nivel 5, por 5,82.
  */
 export function enemyPower(level: number): number {
   return enemyLevelFactor(level) * ENEMY_POWER.base;
@@ -1156,7 +1156,7 @@ export function rollCopyKind(enraged: boolean, random: () => number = Math.rando
 
 /**
  * Avanza el salto del Creeper. Al acabar el aviso despega: pasa al carril de destino y deja sus copias (aceleradas y
- * de nivel `CREEPER.copyLevel`; en la fase 2 pueden ser acorazados o escupidores) en el que abandona. Al acabar el
+ * con el nivel de `CREEPER.copyLevels`; en la fase 2 pueden ser acorazados o escupidores) en el que abandona. Al acabar el
  * vuelo aterriza y golpea lo primero sembrado que tiene delante; los umbrales que cruzo mientras saltaba se gastan,
  * asi que no encadena dos saltos seguidos.
  */
@@ -1178,9 +1178,9 @@ function stepJump(
   if (jump.stage === 'crouch') {
     const enraged = isEnraged(e);
     const count = enraged ? CREEPER.copies.enraged : CREEPER.copies.calm;
-    const level = CREEPER.copyLevel;
     const left = Array.from({ length: count }, (_, i) => {
       const kind = rollCopyKind(enraged, random);
+      const level = rollEnemyLevel(CREEPER.copyLevels, random);
       // Sin variante (T-041): Creeper solo sale en el brote 1, el de origen de sus copias.
       return newEnemy(newId(), kind, jump.from, e.x + i * CREEPER.copyGap, enemyMaxHp(kind, level), CREEPER.copyHaste, level, null);
     });

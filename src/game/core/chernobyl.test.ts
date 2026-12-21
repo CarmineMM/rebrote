@@ -10,7 +10,7 @@ import { troopHome, troopVariant } from './variants';
 
 /**
  * El brote 7, el de Chernobyl (T-078; B7-01, B7-02, B7-03 y B7-06 cerradas por Carmine el 16 dic 2026 con la recomendacion, y
- * B7-04 y B7-05 el 15 dic 2026). Sus tropas son los tres Copycat y el Skipper con el color de Chernobyl, del nivel 8 al 10, y el
+ * B7-04 y B7-05 el 15 dic 2026). Sus tropas son los tres Copycat y el Skipper con el color de Chernobyl, de nivel 4 y 5, y el
  * tope de nivel de las disparadoras sigue en 5. El Brick, su tropa nueva, llega con T-079 (en las rondas 1 a 7, con nivel fijo)
  * y el jefe con T-080: desde entonces el brote se juega y es el ultimo de la ruta. Las reglas del jefe, en `smelter.test.ts`.
  */
@@ -77,7 +77,7 @@ describe('brote 7 con su jefe (T-078 y T-080)', () => {
     expect(isBossPreparing(createMatch(5000, 6, CHERNOBYL))).toBe(true);
   });
 
-  it('en la ronda 8 llega su escolta de nivel 10 con su grito (CH-08) y despues el, por el carril del centro, con su guardia', () => {
+  it('en la ronda 8 llega su escolta de nivel 5 con su grito (CH-08) y despues el, por el carril del centro, con su guardia', () => {
     const last = roundCount(CHERNOBYL) - 1;
     const { groups } = outbreakScript(CHERNOBYL).rounds[last];
     const boss = groups.findIndex((group) => group.kind === 'chernobyl');
@@ -85,7 +85,7 @@ describe('brote 7 con su jefe (T-078 y T-080)', () => {
     expect(boss).toBe(groups.length - 1);
     const escort = groups.slice(0, boss);
     expect(escort.map((group) => group.kind)).toEqual(['copycatArmored', 'copycatSpitter', 'copycatSpitter']);
-    expect(escort.every((group) => group.level === 10 && group.lanes.join() === '0,2,4')).toBe(true);
+    expect(escort.every((group) => group.level === 5 && group.lanes.join() === '0,2,4')).toBe(true);
     expect(escort[0].shout).toBe('escort');
 
     const prep = createMatch(5000, last, CHERNOBYL);
@@ -125,10 +125,10 @@ describe('sus tropas (B7-01) y su nivel (B7-04)', () => {
     expect(firstRound('copycatArmored')).toBe(5);
   });
 
-  it('del 8 al 10 (`from8to10`, Carmine, 16 dic 2026) en todas las rondas; con nivel fijo, solo el Brick y la escolta del jefe', () => {
-    const { from8to10 } = ENEMY_LEVELS.tables;
-    expect(rounds.map((round) => round.levels)).toEqual(Array(8).fill(from8to10));
-    expect(Object.keys(from8to10).map(Number)).toEqual([8, 9, 10]);
+  it('del 4 y el 5 (`from4to5`, Carmine, 21 dic 2026) en todas las rondas; con nivel fijo, solo el Brick y la escolta del jefe', () => {
+    const { from4to5 } = ENEMY_LEVELS.tables;
+    expect(rounds.map((round) => round.levels)).toEqual(Array(8).fill(from4to5));
+    expect(Object.keys(from4to5).map(Number)).toEqual([4, 5]);
     for (const round of rounds.slice(0, 7)) expect(round.groups.every((group) => (group.level === undefined) === (group.kind !== 'brick') && group.haste === undefined)).toBe(true);
   });
 });
@@ -137,9 +137,9 @@ describe('el Brick en el guion (T-079)', () => {
   const rounds = outbreakScript(CHERNOBYL).rounds;
   const bricks = (index: number) => rounds[index].groups.filter((group) => group.kind === 'brick');
 
-  it('sale en las rondas 1 a 7 en el nivel 8: desde el brote 7 ninguna tropa baja del 8, tampoco el Brick (16 dic 2026)', () => {
+  it('sale en las rondas 1 a 7 en el nivel 4, el mas bajo de las tropas del brote (21 dic 2026)', () => {
     const levels = rounds.map((_, i) => [...new Set(bricks(i).map((group) => group.level))]);
-    expect(levels).toEqual([[8], [8], [8], [8], [8], [8], [8], []]);
+    expect(levels).toEqual([[4], [4], [4], [4], [4], [4], [4], []]);
   });
 
   it('en la ronda 1 va solo: nadie sale despues por su carril', () => {

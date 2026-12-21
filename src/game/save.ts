@@ -61,8 +61,9 @@ export const SAVE_KEY = 'partida';
  * (T-086) no cambia la forma: los brotes 2 y 3 pasan de 8 rondas a 7, y una guardada de antes cargaria en otra ronda. La 28
  * (T-081), los ingenios de Ada: sus huecos en el panel (`PowerSlot`, siempre en el nivel 1), las ruedas dentadas que ruedan
  * (`MatchState.wheels`) y los abrojos del tablero (`MatchState.caltrops`). La 29 (0.30.1), la ayuda de Boxer contra Brain (`MatchState.boxerHelp`).
+ * La 30 (0.30.18) no cambia la forma: los niveles de los enemigos cambian de escala, y los de una guardada de antes serian mas fuertes.
  */
-export const SAVE_VERSION = 29;
+export const SAVE_VERSION = 30;
 
 export interface SavedGame {
   readonly version: number;
