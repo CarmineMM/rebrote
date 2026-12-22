@@ -6,6 +6,7 @@ Una task tentativa no se ejecuta: primero se pasa a normal.
 
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
+| TT-002 | [Historia] El tercer acto: la ciudad que se recupera, desde el brote 10 | Tentativa | M | T-096 y el brote 10 | TA-02 a TA-05 |
 
 ## Cómo se escribe
 - Archivo en esta carpeta: `TT-<número>-<nombre>.md`. La numeración `TT-` es propia y no gasta números `T-`.

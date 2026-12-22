@@ -1,6 +1,6 @@
 # Historia y personajes
 
-Notas de la historia. Última revisión: 16 dic 2026 (Ada confía, T-075). El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), y la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1). Lo lejano queda aquí anotado, sin tasks.
+Notas de la historia. Última revisión: 23 dic 2026 (el guion del brote 9 y el secreto de Boxer; antes, 22 dic, Moira y el final del viaje). El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), y la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1). Lo lejano queda aquí anotado, sin tasks.
 
 Lo marcado como "Decidido" lo dijo Carmine. Lo marcado como "Propuesta" es una idea por aprobar.
 
@@ -10,7 +10,8 @@ Lo marcado como "Decidido" lo dijo Carmine. Lo marcado como "Propuesta" es una i
 - Para hacerlo recrea en el mundo real los virus informáticos de la historia.
 - La gente se reagrupó en refugios y se defiende con plantas.
 - Los jefes vencidos desaparecen.
-- El jefe final es la propia IA. Todavía no tiene nombre.
+- El jefe final es la propia IA. Se llama **Moira** (decidido el 22 dic 2026, H-03). Su nombre se descubre al acabar el viaje, al vencer al brote 9; hasta entonces es "ella".
+- Está repartida en varios centros. Hay que destruirlos para poder enfrentarse a ella (decidido el 22 dic 2026).
 
 ## Tono (decidido)
 
@@ -33,6 +34,7 @@ Aventura de dibujos animados: hay peligro y hay prisa, pero no se ve morir a nad
 - Lo del brote 1 se lo da él al jugador: presenta cada desbloqueo con un "Toma, esto te va a hacer falta" (T-032, VT-02).
 - Antes de cada jefe cuenta en una línea qué fue el virus de verdad, en la ronda en que el jefe se prepara; lo completo está en la ficha del jefe (T-032, VT-04, decidido).
 - Tras el cuarto jefe, propone dejar de defenderse e ir a por el jefe final.
+- **Su secreto (decidido el 23 dic 2026, H-15):** estuvo en el equipo que creó a Moira. Se calla al leer su nombre en el brote 9 y se sabe al vencer a CryptoLocker, en el 19.
 
 ### Patty, la botánica (decidido)
 - Cuida el Invernadero.
@@ -54,20 +56,20 @@ Propuesta: es la cara de la tienda (T-022) y de las mejoras (T-023).
 - Sus frases al presentar un artilugio (`unlock.presenters.ada`): "¡Recién salido del taller!", "Ni un chip: madera, cuerda y muelles." y "¡Lo he montado yo! Trátalo bien.".
 - No se toma como modelo ningún personaje de otra obra. Es menor: tono de dibujos animados, nunca en peligro real en pantalla.
 
-### La IA, el jefe final (aspecto decidido el 25 nov 2026; nombre por decidir, H-03)
+### Moira, la IA y jefe final (aspecto decidido el 25 nov 2026; nombre, el 22 dic 2026)
 - **Es una mujer,** de figura realista y proporciones humanas. No es caricaturesca.
 - **Se dibuja solo la figura:** una silueta oscura. No hace falta detalle realista por dentro.
 - **Su pelo largo son cables.** Cae hasta el suelo, se hunde en él y se ramifica como raíces. Es el reflejo oscuro de las plantas: ellas echan raíces en la tierra y ella en la red.
 - **Ojos de luz verde azulada,** del mismo color que los circuitos del suelo corrupto del tablero (`#7dffc0` y `#39e58c`, `paintCorruption` en `src/game/view/textures.ts`).
 - **Tiene cuerpo físico,** no es un holograma. Apenas se mueve: su quietud contrasta con todo lo demás.
 - **Se revela por etapas:** en silueta cuando Boxer cuenta la rebelión (T-049), más cerca cuando empieza el viaje (T-057, SA-02: de lejos, de pie en la torre, solo se le ven los ojos) y entera en el combate final.
-- Mientras no tenga nombre, Boxer la llama "ella" (T-049, MC-12).
+- Hasta el final del brote 9, Boxer la llama "ella" (T-049, MC-12). Después, Moira.
+- **Retoques por el nombre (22 dic 2026):** Carmine quiere mantener el pelo larguísimo y concretar un poco más la cara. Propuesta (tres mechones, uno por torre; un hilo siempre entre los dedos; la cara por etapas) en `13-la-ciudad-y-el-final.md`, "Moira".
 - No se toma como modelo ningún personaje de otra obra.
 
 Ideas anotadas, sin decidir:
 - Nunca se desconecta del todo: en el combate final habría que cortarle las raíces.
 - Por qué tiene forma humana: nos imita porque fuimos su único modelo.
-- Nombre propuesto: RAÍZ (H-03).
 
 ### Cómo saca los virus a la realidad (decidido con el guion de T-049, 25 nov 2026)
 Un virus solo es código. Ella les fabrica un cuerpo: lee cómo se escribieron y sus fábricas, que lleva conectadas con las raíces de su pelo, los imprimen. Empezó por el más viejo, Creeper (viñeta 5 de abajo).
@@ -94,8 +96,10 @@ Decidido por Carmine: tras el brote 6, Ada les dice que van en serio y que puede
 | Arranque | Boxer rescata al jugador en pleno ataque | El jardín del refugio (el actual) |
 | Defensa | Los cuatro primeros jefes atacan el refugio: Creeper, Elk Cloner, Brain y Morris | El mismo |
 | El giro | Tras el cuarto, Boxer decide que ya tienen lo necesario y propone ir a atacar | |
-| El viaje | Los jefes siguientes se combaten yendo hacia la IA | Afuera: el campo abierto con la placa reconquistada (T-054), y los siguientes |
-| Final | Cae la IA y termina la persecución. La gente sale de los refugios | Por diseñar |
+| El viaje | Los jefes 5 a 9 se combaten yendo hacia la torre. Al vencer al 9 descubren que ella no está ahí: está repartida (decidido el 22 dic 2026) | Afuera: el campo abierto con la placa reconquistada (T-054), hasta el brote 9 |
+| La ciudad | Brotes 10 a 19, el arco más largo, a por la segunda torre (decidido el 22 dic 2026). Plan en `13-la-ciudad-y-el-final.md` | "La ciudad que se recupera", la propuesta A de T-054 (TT-002) |
+| La tercera torre | Brotes 20 a 23 (decidido el 22 dic 2026) | Propuesta: "El cementerio de máquinas", la propuesta B de T-054 |
+| Final | Sus dos guardias, Industroyer (24) y Triton (25), y Moira. Cae la IA y termina la persecución. La gente sale de los refugios | Por diseñar |
 
 El viaje encaja con la ruta de brotes que ya existe (T-019): un camino con lugares hasta una torre al fondo.
 
@@ -297,6 +301,83 @@ Notas:
 - **Tono:** no se cuenta qué les pasó a los supervivientes. Tienen humor y oficio: "se aburren enseguida".
 - En inglés: 1 "Well. You lot are serious."; 2 "I think I can trust you. There's something I didn't tell you."; 3 "I wasn't alone in the workshop. I hide people. Not many, and tired of hiding."; 4 "There's room in the Greenhouse. And the road there is already clear."; 5 "More hands. We could use them."; 6 "Then I'll send them over. Find them something to do: they get bored fast."
 
+## El final del viaje (22 dic 2026)
+
+Decidido por Carmine el 22 dic 2026:
+- En los brotes 7 y 8, Boxer y Ada dicen que están llegando a donde está la IA.
+- El brote 9 es el fin de la segunda parte, "El viaje". Al llegar: "Hemos llegado a la torre. Aquí debería estar la IA principal." Ada duda: "No creo que sea tan fácil."
+- Al vencer al brote 9, una cinemática: encuentran documentos que enseñan cómo está repartida la IA, que hay que destruir sus centros para poder enfrentarse a ella, y cómo se llama: Moira.
+- El brote 9 no trae nada más: el paraguas de Ada pasa al 12 y elegir cartas, a más adelante.
+- La cinemática acaba mandándolos a la ciudad, a por el segundo centro.
+- Hasta el brote 9 no cambia el escenario, aunque hayan llegado a la torre.
+
+Lo que sigue es propuesta, hasta que Carmine lo apruebe.
+
+### Se acerca la torre (propuesta, T-090)
+
+Seis comentarios de una línea, sin parar el juego: brote 7, rondas 4 y 6; brote 8, rondas 1, 2, 5 y 7. El guion, en `../tasks/T-090-se-acerca-la-torre.md` (HV-01). El de la ronda 1 del brote 8 es también una pista: el hielo no frena.
+
+### Los tres centros (en parte decidido, H-20)
+
+Decidido (22 dic 2026): son tres torres, la del camino, la de la ciudad y una tercera. Qué guarda cada una sigue siendo propuesta.
+
+Carmine propuso un centro de procesamiento, uno de datos y un tercero. Encajan con lo que ya hay dibujado y contado si la torre es el que faltaba:
+
+| Centro | Qué hace | Dónde | Qué pasa al destruirlo |
+|---|---|---|---|
+| 1. Comunicaciones | Con él manda en todo lo que lleva un chip, de lejos | La torre, brote 9 | Las máquinas de la ciudad dejan de obedecerla. Por eso la ciudad "se recupera" |
+| 2. Datos | Guarda todo lo que aprendió: los virus de la historia | La ciudad | Deja de poder recrear virus nuevos: le quedan los que ya tiene en cola |
+| 3. Proceso y fábrica | Donde piensa y donde imprime los cuerpos | El cementerio de máquinas | Se queda sin manos: solo queda ella |
+
+Por qué la torre no puede ser el de datos: si perdiera los virus en el brote 9, no tendría con qué fabricar los dieciséis jefes que faltan.
+
+Las raíces de su pelo unen los tres. Es la idea anotada de "cortarle las raíces" para el combate final.
+
+### Su nombre: Moira (decidido el 22 dic 2026, H-03)
+
+Las Moiras eran tres hermanas de la mitología griega: Cloto hila el hilo de la vida, Láquesis lo mide y Átropos lo corta. Tres torres, y los cables de su pelo son los hilos. Se escribe igual en los dos idiomas.
+
+- Cada torre lleva el nombre de una (propuesta): Cloto, la del camino; Láquesis, la de la ciudad; Átropos, la tercera.
+- Se descartaron Atenea (empieza como Ada y es muy usado para una IA), Aracne, Perséfone, Raíz, Medusa, Gaia y Hades.
+
+### La torre vacía (propuesta, T-096)
+
+Viñetas al empezar el brote 9:
+
+| # | Quién (cara) | Frase |
+|---|---|---|
+| 1 | Boxer (normal) | "Hemos llegado. Esta es la torre. Aquí debería estar la IA principal." |
+| 2 | Ada (dudosa) | "No creo que sea tan fácil. Mirad: la puerta está abierta." |
+| 3 | Patty (dudosa) | "¿Cuál de ellas? Hay cientos." |
+
+La 3 presenta a Nimda, el de las Mil Puertas. Durante el brote hay tres comentarios más y, en la ronda 7, Boxer cuenta quién fue; ni él ni la ficha dicen que es "admin" al revés. Todo, con su versión en inglés, en `../tasks/T-096-la-torre-vacia.md`.
+
+Cinemática al vencerlo. Carmine decidió el 22 dic 2026 que descubren documentos; el guion es propuesta:
+
+| Plano | Imagen | Quién | Texto |
+|---|---|---|---|
+| 1 | Lo alto de la torre. Contra el ventanal, de espaldas, la silueta que vieron al salir del refugio | Boxer | "Ahí está. No os mováis." |
+| 2 | Ada le da la vuelta: es una carcasa hueca, con los cables sueltos por dentro y los ojos apagados | Ada | "Está vacía. Es un cuerpo de repuesto." |
+| 3 | Detrás, cajones hasta el techo llenos de papel. Ada tira de uno y las hojas vuelan | Ada | "Papel. Lo imprime todo. Hasta sus planes." |
+| 4 | Los tres de rodillas, con un farol, sobre un plano enorme: tres torres unidas por raíces. Boxer tacha la primera | Boxer | "Tres torres. Está repartida entre las tres. Mientras quede una en pie, no hay a quién vencer." |
+| 5 | Una hoja a contraluz: NIMDA, del revés, se lee ADMIN. Debajo, el boceto de una cara y un nombre: MOIRA. Boxer se queda callado | Patty | "Administradora: Moira. Así que tienes nombre." |
+| 6 | Por el ventanal, la ciudad: sus luces verdes se apagan por barrios y vuelve alguna amarilla | Patty | "La siguiente está ahí. En la ciudad." Rótulo: "Tercera parte: la ciudad" |
+
+Notas:
+- **"Nimda" es "admin" al revés de verdad:** la pista está a la vista desde que se abre el brote.
+- **El papel tiene su lógica:** es lo que hacen sus fábricas, imprimir. Y no lleva chip, así que Ada puede tocarlo.
+- **El plano 1 explica el de la salida del refugio** (SA-02): lo que vieron en la ventana era uno de sus cuerpos.
+- **El plano 5 es la primera vez que se le ve la cara,** en un boceto. Boxer reconoce el nombre y no dice nada: estuvo en el equipo que la creó (H-15), y no se sabrá hasta el brote 19.
+- **El 6 es el contrario del 2.1 de la rebelión:** allí la ciudad se apagaba y se volvía verde.
+
+### El encargo: "Mientras tanto..." (decidido en lo grueso el 22 dic 2026)
+
+Cinemática al vencer al brote 11: Moira le cuenta a CryptoLocker que alguien ha destruido su primera torre y le manda averiguar quién. A él no se le ve; a los lados de ella están Industroyer y Triton. Guion propuesto en `13-la-ciudad-y-el-final.md`.
+
+### La derrota (decidido en lo grueso el 22 dic 2026)
+
+En el brote 12 se pierde la primera vez, sí o sí. Boxer manda retirarse y Ada y Patty inventan el paraguas y el arma antiaérea. En `13-la-ciudad-y-el-final.md`, "Brote 12".
+
 ## Final (anotado, muy a futuro)
 
 - Vencer al jefe final acaba con la persecución de la humanidad.
@@ -306,15 +387,16 @@ Notas:
 
 | # | Pregunta | Estado | Decide |
 |---|---|---|---|
-| H-03 | Nombre de la IA y del jefe final | Abierta. Carmine lo pensará. Idea anotada: RAÍZ | Carmine |
+| H-03 | Nombre de la IA y del jefe final | Cerrada (22 dic 2026): Moira | Carmine |
 | H-09 | Nombre del mentor | Cerrada: Boxer | Carmine |
 | H-10 | ¿Por qué disparan las plantas? | Cerrada: las creó Patty con ayuda de Boxer | Carmine |
 | H-11 | ¿De qué rescatan al jugador exactamente? | Abierta. Recomendación: de un ataque a su ciudad, sin más detalle | Carmine |
 | H-12 | ¿El jugador habla o tiene cara? | Cerrada: no. Solo tiene el nombre que elige | Carmine |
 | H-13 | ¿El giro llega tras 3 jefes o tras 4? | Cerrada: tras 4 | Carmine |
 | H-14 | ¿Existe la botánica del Invernadero? | Cerrada: sí, Patty | Carmine |
-| H-15 | ¿Quién creó a la IA? ¿Tuvo algo que ver Boxer? | Abierta. Recomendación: dejarlo como secreto para más adelante | Carmine |
+| H-15 | ¿Quién creó a la IA? ¿Tuvo algo que ver Boxer? | Cerrada (23 dic 2026): sí, Boxer estuvo en el equipo que la creó. Se descubre al vencer a CryptoLocker, en el brote 19, y explica su silencio en el 9. Que él le pusiera el nombre es propuesta (LC-08, `13-la-ciudad-y-el-final.md`) | Carmine |
 | H-16 | ¿Por qué se llama Boxer? | Abierta. Un apodo pide una explicación corta en algún momento | Carmine |
 | H-17 | Si salen del refugio, ¿qué es el Invernadero en el segundo acto? | Cerrada (15 dic 2026): la casa a la que vuelven entre brotes. Desde el brote 6 recibe a los supervivientes que escondía Ada y crece: el Refugio (`10-taller-y-refugio.md`) | Carmine |
 | H-18 | ¿De dónde sale Ada? Su taller, por qué está fuera de un refugio, su familia | Cerrada en parte (15 dic 2026): su taller era su refugio y en él escondía a gente (H-19). De su familia no se cuenta nada | Carmine |
 | H-19 | ¿Qué cambia cuando Ada dice que confía en ellos, tras el brote 6? | Cerrada (15 dic 2026): cuenta que no estaba sola, que en su taller escondía a gente, y la manda al Invernadero. Guion en `10-taller-y-refugio.md` ("Parte 2"); lo construye T-075 | Carmine |
+| H-20 | ¿Qué es cada centro de la IA? | Cerrada en parte (22 dic 2026): son tres torres; la primera, la del camino; la segunda, la de la ciudad; la tercera, en los brotes 20 a 23. Abierto qué guarda cada una. Recomendación: comunicaciones, datos, y proceso y fábrica | Carmine |
