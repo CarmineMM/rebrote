@@ -114,9 +114,9 @@ Decidido por Carmine:
 
 | Oficio | Qué da | Con n supervivientes | Tope |
 |---|---|---|---|
-| Semillero | Semillas, que se guardan en un cesto y hay que ir a recogerlas | 115 semillas por superviviente por cada ronda superada (0.31.2; 200 desde 0.30.18 y, al principio, 3) | Cesto de 8000 (antes, 200); lleno, no produce más |
+| Semillero | Semillas, que se guardan en un cesto y hay que ir a recogerlas | 95 semillas por superviviente por cada ronda superada (0.31.9; 115 desde 0.31.2, 200 desde 0.30.18 y, al principio, 3) | Cesto de 8000 (antes, 200); lleno, no produce más |
 | Exploradores | Al ganar un brote, quizá encuentran algo: más semillas | 15 % de posibilidades por superviviente; si sale, un 5 % más por superviviente | 60 % de posibilidades y un 25 % más |
-| Banco del taller | Engranajes, que se guardan en una caja y hay que ir a recogerlos | 1 engranaje por superviviente por cada 3 rondas superadas | Caja de 20 |
+| Banco del taller | Engranajes, que se guardan en una caja y hay que ir a recogerlos | 3 engranajes por superviviente por cada ronda superada (0.31.9; antes, 1 por cada 3 rondas) | Caja de 200 (antes, 20) |
 | Recaderos | Durante un brote, Patty o Ada asoman a la izquierda con un "¡Hemos conseguido esto!" y monedas | 10 % de posibilidades por superviviente en cada preparación; 25 monedas por superviviente | 40 %, 100 monedas y 2 veces por brote |
 
 ### Cuatro reglas que cambian la idea original (aceptadas el 15 dic 2026)

@@ -75,7 +75,7 @@ export function tradeYield(t: Dictionary, language: Language, id: TradeId, count
     case 'scouts':
       return count > 0 ? t.refuge.scoutsYield(formatPercent(scoutChance(count) / 100, language), formatPercent(scoutBonus(count) / 100, language)) : t.refuge.scoutsIdle;
     case 'bench':
-      return t.refuge.benchYield(count * REFUGE.bench.perWorker, REFUGE.bench.everyRounds);
+      return t.refuge.benchYield(count * REFUGE.bench.perRound);
     case 'runners':
       return count > 0 ? t.refuge.runnersYield(formatPercent(runnerChance(count) / 100, language), formatAmount(runnerCoins(count), language)) : t.refuge.runnersIdle;
   }

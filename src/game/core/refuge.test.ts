@@ -220,10 +220,10 @@ describe('Refugio: montar puestos con engranajes (RF-08)', () => {
 });
 
 describe('Refugio: el semillero y su cesto (RF-11, SV-04)', () => {
-  it('115 semillas por superviviente por ronda superada (0.31.2): 2 en el semillero y 7 rondas dan 1610; 3, 2415', () => {
-    expect(REFUGE.seedbed.perRound).toBe(115);
-    expect(seedbedYield({ seedbed: 2 }, 7)).toBe(1610);
-    expect(seedbedYield({ seedbed: 3 }, 7)).toBe(2415);
+  it('95 semillas por superviviente por ronda superada (0.31.9): 2 en el semillero y 7 rondas dan 1330; 3, 1995', () => {
+    expect(REFUGE.seedbed.perRound).toBe(95);
+    expect(seedbedYield({ seedbed: 2 }, 7)).toBe(1330);
+    expect(seedbedYield({ seedbed: 3 }, 7)).toBe(1995);
   });
 
   it('sin rondas superadas o sin nadie en el semillero no produce', () => {
@@ -232,7 +232,7 @@ describe('Refugio: el semillero y su cesto (RF-11, SV-04)', () => {
     expect(seedbedYield({ scouts: 2 }, 7)).toBe(0);
   });
 
-  it('el cesto guarda 8000: con 7990 y una partida que daria 1610, se queda en 8000 y avisa de que se lleno', () => {
+  it('el cesto guarda 8000: con 7990 y una partida que daria 1330, se queda en 8000 y avisa de que se lleno', () => {
     expect(REFUGE.seedbed.basket).toBe(8000);
     const refuge = { ...openRefuge(), basket: 7990 };
     expect(basketRoom(refuge)).toBe(10);
@@ -249,7 +249,7 @@ describe('Refugio: el semillero y su cesto (RF-11, SV-04)', () => {
   });
 
   it('lo que cabe entero no llena el cesto', () => {
-    expect(seedbedHarvest({ seedbed: 2 }, 7, REFUGE.seedbed.basket)).toEqual({ stored: 1610, full: false });
+    expect(seedbedHarvest({ seedbed: 2 }, 7, REFUGE.seedbed.basket)).toEqual({ stored: 1330, full: false });
     expect(seedbedHarvest({ seedbed: 2 }, 0, 0)).toEqual({ stored: 0, full: false });
   });
 
@@ -430,23 +430,30 @@ describe('Refugio: lo guardado de T-076', () => {
 });
 
 describe('Refugio: el banco del taller y su caja (T-077, RF-11)', () => {
-  it('1 engranaje por superviviente por cada 3 rondas superadas, hacia abajo', () => {
-    expect(benchYield({ bench: 4 }, 7)).toBe(8);
-    expect(benchYield({ bench: 1 }, 2)).toBe(0);
-    expect(benchYield({ bench: 2 }, 6)).toBe(4);
+  it('3 engranajes por superviviente por ronda superada (0.31.9)', () => {
+    expect(REFUGE.bench.perRound).toBe(3);
+    expect(benchYield({ bench: 4 }, 7)).toBe(84);
+    expect(benchYield({ bench: 1 }, 1)).toBe(3);
+    expect(benchYield({ bench: 2 }, 0)).toBe(0);
     expect(benchYield({ seedbed: 2 }, 9)).toBe(0);
     expect(benchYield({ bench: 3 }, -1)).toBe(0);
   });
 
-  it('la caja guarda hasta 20: llena, no suma mas', () => {
+  it('en la caja vacia cabe el brote mas largo con los cinco puestos ocupados', () => {
+    const longest = Math.max(...OUTBREAKS.map((outbreak) => roundCount(outbreak.id))) - 1;
+    expect(benchYield({ bench: REFUGE.posts.start + REFUGE.posts.prices.length }, longest)).toBeLessThanOrEqual(REFUGE.bench.box);
+  });
+
+  it('la caja guarda hasta 200: llena, no suma mas', () => {
+    expect(REFUGE.bench.box).toBe(200);
     const refuge = openRefuge();
     expect(boxRoom(null)).toBe(0);
     expect(boxRoom(refuge)).toBe(REFUGE.bench.box);
-    expect(benchHarvest({ bench: 4 }, 7, 20)).toEqual({ stored: 8, full: false });
+    expect(benchHarvest({ bench: 4 }, 7, 200)).toEqual({ stored: 84, full: false });
     expect(benchHarvest({ bench: 4 }, 7, 5)).toEqual({ stored: 5, full: true });
     expect(benchHarvest({ bench: 4 }, 7, 0)).toEqual({ stored: 0, full: true });
     expect(benchHarvest({}, 7, 0)).toEqual({ stored: 0, full: false });
-    const full = fillBox(fillBox(refuge, 15), 15);
+    const full = fillBox(fillBox(refuge, 150), 150);
     expect(full.box).toBe(REFUGE.bench.box);
     expect(isBoxFull(full)).toBe(true);
     expect(fillBox(full, 3)).toBe(full);

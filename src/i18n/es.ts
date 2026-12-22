@@ -1200,9 +1200,9 @@ export const es = {
     /** Lo que dan los exploradores con la gente de ahora (T-076): sus posibilidades al ganar y lo que suman. */
     scoutsYield: (chance: string, bonus: string) => `${chance} de posibilidades de un ${bonus} más`,
     scoutsIdle: 'Sin nadie, no salen a buscar',
-    /** Lo que da el banco del taller con la gente de ahora (T-077): `gears` engranajes cada `every` rondas superadas. */
-    benchYield: (gears: number, every: number): string =>
-      gears > 0 ? `Da ${gears === 1 ? '1 engranaje' : `${gears} engranajes`} cada ${every} rondas superadas` : 'Sin nadie, no se hace nada',
+    /** Lo que da el banco del taller con la gente de ahora (T-077): `gears` engranajes por cada ronda superada. */
+    benchYield: (gears: number): string =>
+      gears > 0 ? `Da ${gears === 1 ? '1 engranaje' : `${gears} engranajes`} por ronda superada` : 'Sin nadie, no se hace nada',
     /** Lo que traen los recaderos con la gente de ahora (T-077): sus posibilidades en cada ronda y las monedas. */
     runnersYield: (chance: string, coins: string) => `${chance} de posibilidades de ${coins} monedas en cada ronda`,
     runnersIdle: 'Sin nadie, no hay recados',

@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.31.9 | 22 dic 2026 | — | El semillero da 95 semillas por superviviente y ronda superada (antes, 115). El banco del taller da 3 engranajes por superviviente y ronda superada (antes, 1 por cada 3 rondas), y en su caja caben 200 (antes, 20). |
 | 0.31.8 | 21 dic 2026 | — | Investigar "Disparadoras hasta el nivel 10" cuesta 5000 semillas (antes, 3000). Quien ya la tiene no paga nada. |
 | 0.31.7 | 21 dic 2026 | — | Brain tiene un 7 % menos de vida (5022 de base; antes, 5400): el brote 3 se gana algo más a menudo. |
 | 0.31.6 | 21 dic 2026 | — | La cuerda y el virote de la ballesta se cuentan en niveles, del 1 al 6, en su panel, en su ficha y en el Taller de Ada: "0 de 5" parecía decir que tenía varias cuerdas o varios disparos. |

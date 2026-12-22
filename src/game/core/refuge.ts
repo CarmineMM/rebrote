@@ -384,11 +384,11 @@ export function collectBasket<W extends RefugeWallet>(wallet: W): W {
 // El banco del taller (T-077)
 
 /**
- * Lo que produce el banco del taller con `jobs` en una partida con `rounds` rondas superadas: 1 engranaje por superviviente
- * por cada 3 rondas, hacia abajo.
+ * Lo que produce el banco del taller con `jobs` en una partida con `rounds` rondas superadas: `REFUGE.bench.perRound`
+ * engranajes por superviviente y ronda.
  */
 export function benchYield(jobs: Jobs, rounds: number): number {
-  return workers(jobs, 'bench') * REFUGE.bench.perWorker * Math.floor(Math.max(0, rounds) / REFUGE.bench.everyRounds);
+  return workers(jobs, 'bench') * REFUGE.bench.perRound * Math.max(0, rounds);
 }
 
 /** Lo que aun cabe en la caja; sin Refugio, nada. */

@@ -932,7 +932,7 @@ export const en: Dictionary = {
     seedbedYield: (seeds) => (seeds > 0 ? `Gives ${seeds} seeds per round cleared` : 'Nobody here, nothing sprouts'),
     scoutsYield: (chance, bonus) => `${chance} chance of ${bonus} more`,
     scoutsIdle: 'Nobody here, nobody goes looking',
-    benchYield: (gears, every) => (gears > 0 ? `Makes ${gears === 1 ? '1 gear' : `${gears} gears`} every ${every} rounds cleared` : 'Nobody here, nothing gets made'),
+    benchYield: (gears) => (gears > 0 ? `Makes ${gears === 1 ? '1 gear' : `${gears} gears`} per round cleared` : 'Nobody here, nothing gets made'),
     runnersYield: (chance, coins) => `${chance} chance of ${coins} coins each round`,
     runnersIdle: 'Nobody here, no errands',
     addPost: 'One more spot',

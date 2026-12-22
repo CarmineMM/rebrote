@@ -572,15 +572,15 @@ describe('progreso permanente: el Refugio (T-075)', () => {
     const store = storeWith({ defeated: ['melissa'], refuge: openRefuge() });
     const keeper = keeperOn(store);
     const first = keeper.settleMatch(wonWith(2));
-    expect(first.match.seeds.payout?.seedbed).toBe(1610);
-    expect(first.progress.refuge?.basket).toBe(1610);
+    expect(first.match.seeds.payout?.seedbed).toBe(1330);
+    expect(first.progress.refuge?.basket).toBe(1330);
     expect(first.progress.seeds).toBe(first.match.seeds.payout?.total);
     const again = keeper.settleMatch(first.match);
-    expect(again.progress.refuge?.basket).toBe(1610);
-    expect(keeper.read().refuge?.basket).toBe(1610);
+    expect(again.progress.refuge?.basket).toBe(1330);
+    expect(keeper.read().refuge?.basket).toBe(1330);
   });
 
-  it('con el cesto en 7990, una partida que daria 1610 lo deja en 8000', () => {
+  it('con el cesto en 7990, una partida que daria 1330 lo deja en 8000', () => {
     const store = storeWith({ defeated: ['melissa'], refuge: { ...openRefuge(), basket: 7990 } });
     const { match, progress } = keeperOn(store).settleMatch(wonWith(2));
     expect(match.seeds.payout).toMatchObject({ seedbed: 10, seedbedFull: true });
@@ -589,7 +589,7 @@ describe('progreso permanente: el Refugio (T-075)', () => {
 
   it('la partida produce con su reparto, no con el de ahora', () => {
     const store = storeWith({ defeated: ['melissa'], refuge: { ...openRefuge(), jobs: {} } });
-    expect(keeperOn(store).settleMatch(wonWith(2)).progress.refuge?.basket).toBe(1610);
+    expect(keeperOn(store).settleMatch(wonWith(2)).progress.refuge?.basket).toBe(1330);
   });
 
   it('ampliar, montar, mover y recoger leen lo guardado justo antes: dos clics no cobran dos veces', () => {
@@ -708,18 +708,18 @@ describe('progreso permanente: el banco del taller (T-077)', () => {
     return { ...match, seeds: { ...match.seeds, rounds: 7 }, round: { ...match.round, phase: 'won' as const } };
   };
 
-  it('4 en el banco, 7 rondas superadas: 8 engranajes a la caja, aparte de los de la victoria; recreada, no suma otra vez', () => {
+  it('4 en el banco, 7 rondas superadas: 84 engranajes a la caja, aparte de los de la victoria; recreada, no suma otra vez', () => {
     const store = storeWith({ defeated: ['melissa'], refuge: openRefuge() });
     const keeper = keeperOn(store);
     const first = keeper.settleMatch(wonWith(4));
-    expect(first.match.seeds.payout).toMatchObject({ bench: 8, benchFull: false });
-    expect(first.progress.refuge?.box).toBe(8);
+    expect(first.match.seeds.payout).toMatchObject({ bench: 84, benchFull: false });
+    expect(first.progress.refuge?.box).toBe(84);
     expect(first.progress.gears).toBe(first.match.seeds.payout?.gears);
-    expect(keeper.settleMatch(first.match).progress.refuge?.box).toBe(8);
+    expect(keeper.settleMatch(first.match).progress.refuge?.box).toBe(84);
   });
 
-  it('con la caja en 15, una partida que daria 8 la deja en 20', () => {
-    const store = storeWith({ defeated: ['melissa'], refuge: { ...openRefuge(), box: 15 } });
+  it('con la caja en 195, una partida que daria 84 la deja en 200', () => {
+    const store = storeWith({ defeated: ['melissa'], refuge: { ...openRefuge(), box: 195 } });
     const { match, progress } = keeperOn(store).settleMatch(wonWith(4));
     expect(match.seeds.payout).toMatchObject({ bench: 5, benchFull: true });
     expect(progress.refuge?.box).toBe(REFUGE.bench.box);

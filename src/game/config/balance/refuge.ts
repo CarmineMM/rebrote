@@ -39,23 +39,23 @@ export const REFUGE = {
   },
   /**
    * El semillero (RF-11): `perRound` semillas por superviviente por cada ronda superada (las que dan semillas: la del jefe
-   * no cuenta, SV-04), que van a un cesto de `basket` como mucho. Lleno, no suma mas. Desde 0.31.2 (Carmine, 19 dic 2026)
-   * son 115 por superviviente (200 desde 0.30.18; al principio, 3). En el cesto cabe de sobra un brote entero con los cinco
-   * puestos: 5 x 115 x las 8 rondas con semillas del brote mas largo son 4600.
+   * no cuenta, SV-04), que van a un cesto de `basket` como mucho. Lleno, no suma mas. Desde 0.31.9 (Carmine, 22 dic 2026)
+   * son 95 por superviviente (115 desde 0.31.2; 200 desde 0.30.18; al principio, 3). En el cesto cabe de sobra un brote entero con los cinco
+   * puestos: 5 x 95 x las 8 rondas con semillas del brote mas largo son 3800.
    */
   seedbed: {
-    perRound: 115,
+    perRound: 95,
     basket: 8000,
   },
   /**
-   * El banco del taller (T-077, RF-11): `perWorker` engranajes por superviviente por cada `everyRounds` rondas superadas,
-   * hacia abajo (las que dan semillas: la del jefe no cuenta, SV-04), que van a una caja de `box` como mucho. Llena, no
-   * suma mas.
+   * El banco del taller (T-077, RF-11): `perRound` engranajes por superviviente por cada ronda superada (las que dan
+   * semillas: la del jefe no cuenta, SV-04), que van a una caja de `box` como mucho. Llena, no suma mas. Desde 0.31.9
+   * (Carmine, 22 dic 2026) son 3 por ronda (antes, 1 por cada 3 rondas) y la caja, de 200 (antes, 20): cabe de sobra un
+   * brote entero con los cinco puestos (5 x 3 x 8 rondas son 120).
    */
   bench: {
-    perWorker: 1,
-    everyRounds: 3,
-    box: 20,
+    perRound: 3,
+    box: 200,
   },
   /**
    * Los recaderos (T-077, RF-11): en cada preparacion desde la ronda `fromRound` (desde 0: la 1 empieza con el saldo entero,
@@ -94,7 +94,7 @@ export const REFUGE = {
   },
   /**
    * Enviar a alguien a otro refugio (T-076, MR-02): el regalo de despedida que deja, a elegir. 150 semillas son algo mas
-   * que una ronda de su trabajo en el semillero (115 desde 0.31.2).
+   * que ronda y media de su trabajo en el semillero (95 por ronda desde 0.31.9).
    */
   farewell: {
     seeds: 150,
