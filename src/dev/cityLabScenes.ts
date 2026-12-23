@@ -120,7 +120,7 @@ export class CityShowScene extends Phaser.Scene {
       const troop = CITY_TROOPS[role];
       const lane = SHOW.lanes[role];
       const at = perspective.toScreen({ x: -0.1, y: lane + 0.42 });
-      cityLabel(this, this.quality, at.x, at.y, `${troop.title}\n«${troop.proposedName}»`, { size: 21, origin: [1, 0.5], wrap: 210, align: 'right' });
+      cityLabel(this, this.quality, at.x, at.y, `${troop.title}\n«${troop.displayName}»`, { size: 21, origin: [1, 0.5], wrap: 210, align: 'right' });
       troop.designs.forEach((design, column) => this.walkers.push(this.place(role, design, SHOW.columns[column], lane, row, `${design.letter} · ${design.name}${design.id === troop.chosen ? ' ✔' : ''}`)));
       if (role === 'armored') this.walkers.push(this.place(role, null, SHOW.columns[2], lane, row, 'El Brick del juego, para comparar'));
     });

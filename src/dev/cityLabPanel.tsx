@@ -67,7 +67,7 @@ export function CityLabTools({ view, options, row, onChange, onRow }: ToolsProps
             <select key={role} value={picks[role]} title={CITY_TROOPS[role].title} onChange={(event) => onChange({ picks: { ...picks, [role]: event.target.value as CityDesignId } })}>
               {CITY_TROOPS[role].designs.map((design) => (
                 <option key={design.id} value={design.id}>
-                  {CITY_TROOPS[role].proposedName} {design.letter}
+                  {CITY_TROOPS[role].displayName} {design.letter}
                 </option>
               ))}
             </select>
@@ -112,7 +112,7 @@ export function CityLabNotes({ row }: { row: CityRole | null }) {
         return (
           <section key={role}>
             <b>
-              {troop.decision} · {troop.title} («{troop.proposedName}»)
+              {troop.decision} · {troop.title} («{troop.displayName}»)
             </b>
             {troop.designs.map((design) => (
               <p key={design.id}>
@@ -127,8 +127,8 @@ export function CityLabNotes({ row }: { row: CityRole | null }) {
         );
       })}
       <p className="lab-ask">
-        Carmine eligió el 23 dic 2026 la hormiga, la tapa a la espalda, la araña y la mantis farola (`chosen` en `src/game/view/cityTroops/catalog.ts`); las otras se quedan como referencia. Faltan
-        los nombres (TC-06). Entran en el juego con T-098 y, la que dispara de lejos, con Blaster (brote 11).
+        Carmine eligió el 23 dic 2026 la hormiga, la tapa a la espalda, la araña y la mantis farola (`chosen` en `src/game/view/cityTroops/catalog.ts`); las otras se quedan como referencia. Los
+        nombres también están cerrados (TC-06). Entran en el juego con T-098 y, la que dispara de lejos, con Blaster (brote 11).
       </p>
     </footer>
   );

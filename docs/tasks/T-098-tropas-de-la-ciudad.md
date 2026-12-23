@@ -11,7 +11,7 @@
 
 Desde el brote 10 las tropas son otras, con las reglas de siempre y aspecto nuevo. Carmine decidió el 22 dic 2026 que su nivel 1 valga lo que el 5 de las de antes. Esta task mete en el juego las elegidas en T-091 (23 dic 2026): la hormiga con chapa (`capAnt`), el escarabajo con la tapa a la espalda (`lidShell`) y la araña con surtidor (`pumpSpider`). Su arte y su vista ya están en `src/game/view/cityTroops/`; se ven en `/proposals/bichos.html`. La que dispara de lejos espera a Blaster (brote 11).
 
-Los nombres (*Capper*, *Lid* y *Sprayer*) son los propuestos en TC-06; si cambian, cambian aquí.
+Los nombres, *Capper*, *Lid* y *Sprayer*, los cerró Carmine el 23 dic 2026 (TC-06), iguales en los dos idiomas.
 
 Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
@@ -39,7 +39,6 @@ Cerrado por Carmine: reglas reutilizadas y nivel 1 igual al 5 de las de antes (2
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| TC-06 | Sus nombres (viene de T-091). En inglés en los dos idiomas | Común, *Capper*; acorazada, *Lid*; la que dispara, *Sprayer*, o uno que diga más de la araña y su surtidor. La de lejos, *Spotter*, para el brote 11 | Los propuestos | Carmine |
 | CT-01 | Sus números | Común: 529 de vida, 265 de daño. Acorazada: 2117 y 265. La que dispara: 741 y 132, a 2,6 casillas. Velocidad, ritmo y monedas, los de las viejas | Así, PROVISIONAL | Carmine |
 | CT-02 | ¿Suenan distinto? | a) Sonidos propios al morder, disparar y caer. b) Los de las viejas | a), al menos la acorazada: metal de tapa | Carmine |
 | CT-03 | ¿Salen en el catálogo antes de verlas? | a) Como las demás: según la regla que ya sigue el catálogo. b) Ocultas hasta el brote 10 | a) | Carmine |
