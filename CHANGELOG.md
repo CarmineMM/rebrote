@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.33.6 | 23 dic 2026 | — | Dos sonidos elegidos de oído por Carmine: la bajamar de Code Red, agua sorda y un tono grave que cae, y Nimda cuando sale a pie, la puerta, un bote y un golpe sordo. |
 | 0.33.5 | 23 dic 2026 | T-098 | Las tropas de la ciudad ya están en el juego, con sus reglas, su ficha y sus sonidos: Capper, Lid y Sprayer. Su nivel 1 vale lo que el 5 de los gusanos. Aún no salen en ningún brote (serán las del 10); se ven en `/catalog/tropas.html`, en "Sin brote". Las partidas a medias de antes no se cargan. |
 | 0.33.4 | 23 dic 2026 | — | En las cinemáticas, los brillos se desvanecen en su color: el sol y la torre de la salida del refugio ya no llevan un disco gris alrededor. |
 | 0.33.3 | 23 dic 2026 | T-096 | La historia del brote 9: la llegada a la torre, tres comentarios durante el brote y, al vencer a Nimda, la cinemática "La torre vacía", que cierra el viaje. Se vuelve a ver desde "Historia". |

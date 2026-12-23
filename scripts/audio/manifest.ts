@@ -761,10 +761,10 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   tideFall: {
-    about: 'Baja la marea (T-089): el agua que se retira y un bostezo de burbujas que cae',
-    pick: [sfxr('ebb'), sfxr('voiceBubble', { rate: 0.6, delayMs: 420, gainDb: -8 }), sfxr('voiceBubble', { rate: 0.48, delayMs: 640, gainDb: -10 })],
+    about: 'Baja la marea (T-089): el agua que se retira, sorda, y un tono grave que cae (elegido por Carmine, 23 dic 2026)',
+    pick: [scifi('thrusterFire_000', { startMs: 200, lengthMs: 1200, fadeInMs: 40, fadeOutMs: 900, lowpassHz: 1800 }), digital('phaserDown2', { rate: 0.7, lengthMs: 700, fadeOutMs: 400, gainDb: -14, lowpassHz: 1600 })],
     alternatives: [
-      [scifi('thrusterFire_000', { startMs: 200, lengthMs: 1200, fadeInMs: 40, fadeOutMs: 900, lowpassHz: 1800 }), digital('phaserDown2', { rate: 0.7, lengthMs: 700, fadeOutMs: 400, gainDb: -14, lowpassHz: 1600 })],
+      [sfxr('ebb'), sfxr('voiceBubble', { rate: 0.6, delayMs: 420, gainDb: -8 }), sfxr('voiceBubble', { rate: 0.48, delayMs: 640, gainDb: -10 })],
       [sfxr('surf', { rate: 0.85, lowpassHz: 1700, gainDb: -2 }), sfxr('womp', { rate: 0.8, delayMs: 300, gainDb: -12 })],
     ],
   },
@@ -876,14 +876,14 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   nimdaAfoot: {
-    about: 'Nimda se queda sin puertas y sale a pie (T-094): el manojo de llaves al suelo y muchos zapatitos que echan a andar',
-    pick: [
-      rpg('handleCoins2', { rate: 0.8 }),
-      impact('impactMetal_medium_001', { rate: 0.8, delayMs: 140, gainDb: -10 }),
-      ...[0, 1, 2, 3, 4, 5].map((i) => impact(`footstep_wood_00${i % 5}`, { rate: 1.25, delayMs: 420 + i * 85, gainDb: -4 })),
-    ],
+    about: 'Nimda se queda sin puertas y sale a pie (T-094): la puerta que se abre, un bote y el golpe sordo al caer al suelo (elegido por Carmine, 23 dic 2026)',
+    pick: [rpg('doorOpen_1', { rate: 0.85 }), sfxr('boing', { delayMs: 160, gainDb: -8 }), impact('impactSoft_heavy_001', { delayMs: 480, rate: 0.8 })],
     alternatives: [
-      [rpg('doorOpen_1', { rate: 0.85 }), sfxr('boing', { delayMs: 160, gainDb: -8 }), impact('impactSoft_heavy_001', { delayMs: 480, rate: 0.8 })],
+      [
+        rpg('handleCoins2', { rate: 0.8 }),
+        impact('impactMetal_medium_001', { rate: 0.8, delayMs: 140, gainDb: -10 }),
+        ...[0, 1, 2, 3, 4, 5].map((i) => impact(`footstep_wood_00${i % 5}`, { rate: 1.25, delayMs: 420 + i * 85, gainDb: -4 })),
+      ],
       [impact('impactBell_heavy_000', { rate: 0.7, lengthMs: 900, fadeOutMs: 500, gainDb: -6 }), ...[0, 1, 2, 3].map((i) => impact(`footstep_wood_00${i}`, { rate: 1.1, delayMs: 260 + i * 110 }))],
     ],
   },

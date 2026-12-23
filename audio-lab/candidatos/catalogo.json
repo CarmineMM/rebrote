@@ -3745,7 +3745,7 @@
     },
     {
       "id": "tideFall",
-      "about": "Baja la marea (T-089): el agua que se retira y un bostezo de burbujas que cae",
+      "about": "Baja la marea (T-089): el agua que se retira, sorda, y un tono grave que cae (elegido por Carmine, 23 dic 2026)",
       "spec": {
         "bus": "world",
         "volume": 0.7,
@@ -3758,16 +3758,29 @@
       "pick": [
         {
           "url": "audio/tideFall",
-          "source": "jsfxr: receta `ebb` + jsfxr: receta `voiceBubble` (velocidad 0.6, -8 dB, +420 ms) + jsfxr: receta `voiceBubble` (velocidad 0.48, -10 dB, +640 ms)",
-          "seconds": 1.161
+          "source": "Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 200-1400 ms, sin agudos por encima de 1800 Hz) + Kenney Digital Audio: `phaserDown2.ogg` (recortado 0-700 ms, velocidad 0.7, sin agudos por encima de 1600 Hz, -14 dB)",
+          "seconds": 1.18
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/tideFall/1",
-          "source": "Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 200-1400 ms, sin agudos por encima de 1800 Hz) + Kenney Digital Audio: `phaserDown2.ogg` (recortado 0-700 ms, velocidad 0.7, sin agudos por encima de 1600 Hz, -14 dB)",
-          "seconds": 1.18,
-          "recipes": []
+          "source": "jsfxr: receta `ebb` + jsfxr: receta `voiceBubble` (velocidad 0.6, -8 dB, +420 ms) + jsfxr: receta `voiceBubble` (velocidad 0.48, -10 dB, +640 ms)",
+          "seconds": 1.161,
+          "recipes": [
+            {
+              "name": "ebb",
+              "code": "8LRswF1ChR8xogd2MdZeL3yLJkcGnxgdBTPDVQb2V5HwF7Ty87Sd2qfYm5Svm7fkAy5HiuurBdMD9hvW7CwChwr4vWrkGjLSpu7dtHr1QD4RGmJBZq5wFa2K1"
+            },
+            {
+              "name": "voiceBubble",
+              "code": "57uBnWV6nyhNotSYWGYFEsAXQwKr1sDd526QL5jz4o3h16bKC8qskH4BJTmQy9jgkgHegTsEHQUZiLAGaGK8gresxCDRf1hAz2UqEX32UdaeeE4EQ22y1VGST"
+            },
+            {
+              "name": "voiceBubble",
+              "code": "57uBnWV6nyhNotSYWGYFEsAXQwKr1sDd526QL5jz4o3h16bKC8qskH4BJTmQy9jgkgHegTsEHQUZiLAGaGK8gresxCDRf1hAz2UqEX32UdaeeE4EQ22y1VGST"
+            }
+          ]
         },
         {
           "url": "audio-lab/candidatos/tideFall/2",
@@ -4255,7 +4268,7 @@
     },
     {
       "id": "nimdaAfoot",
-      "about": "Nimda se queda sin puertas y sale a pie (T-094): el manojo de llaves al suelo y muchos zapatitos que echan a andar",
+      "about": "Nimda se queda sin puertas y sale a pie (T-094): la puerta que se abre, un bote y el golpe sordo al caer al suelo (elegido por Carmine, 23 dic 2026)",
       "spec": {
         "bus": "world",
         "volume": 0.8,
@@ -4268,21 +4281,16 @@
       "pick": [
         {
           "url": "audio/nimdaAfoot",
-          "source": "Kenney RPG Audio: `handleCoins2.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactMetal_medium_001.ogg` (velocidad 0.8, -10 dB, +140 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (velocidad 1.25, -4 dB, +420 ms) + Kenney Impact Sounds: `footstep_wood_001.ogg` (velocidad 1.25, -4 dB, +505 ms) + Kenney Impact Sounds: `footstep_wood_002.ogg` (velocidad 1.25, -4 dB, +590 ms) + Kenney Impact Sounds: `footstep_wood_003.ogg` (velocidad 1.25, -4 dB, +675 ms) + Kenney Impact Sounds: `footstep_wood_004.ogg` (velocidad 1.25, -4 dB, +760 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (velocidad 1.25, -4 dB, +845 ms)",
-          "seconds": 1.018
+          "source": "Kenney RPG Audio: `doorOpen_1.ogg` (velocidad 0.85) + jsfxr: receta `boing` (-8 dB, +160 ms) + Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (velocidad 0.8, +480 ms)",
+          "seconds": 1.191
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/nimdaAfoot/1",
-          "source": "Kenney RPG Audio: `doorOpen_1.ogg` (velocidad 0.85) + jsfxr: receta `boing` (-8 dB, +160 ms) + Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (velocidad 0.8, +480 ms)",
-          "seconds": 1.191,
-          "recipes": [
-            {
-              "name": "boing",
-              "code": "57uBnWgpsMuHdwQQgKWeB2kU48CzjvzZudqJpztTqimnhTjGiQK1fpLdp687MqDzGSJHZLYh34aTaxuqeso8mSNEd9poaY5qcFmnNUjzYLcjrHXKGwp2j34B1"
-            }
-          ]
+          "source": "Kenney RPG Audio: `handleCoins2.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactMetal_medium_001.ogg` (velocidad 0.8, -10 dB, +140 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (velocidad 1.25, -4 dB, +420 ms) + Kenney Impact Sounds: `footstep_wood_001.ogg` (velocidad 1.25, -4 dB, +505 ms) + Kenney Impact Sounds: `footstep_wood_002.ogg` (velocidad 1.25, -4 dB, +590 ms) + Kenney Impact Sounds: `footstep_wood_003.ogg` (velocidad 1.25, -4 dB, +675 ms) + Kenney Impact Sounds: `footstep_wood_004.ogg` (velocidad 1.25, -4 dB, +760 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (velocidad 1.25, -4 dB, +845 ms)",
+          "seconds": 1.018,
+          "recipes": []
         },
         {
           "url": "audio-lab/candidatos/nimdaAfoot/2",
