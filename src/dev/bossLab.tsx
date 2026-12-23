@@ -1,5 +1,5 @@
 /**
- * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Chernobyl (T-080,
+ * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Code Red (T-089, CE-07); tambien las de Chernobyl (T-080,
  * CH-02, `CHERNOBYL_DESIGNS`), una por carril andando, que funden lo de delante, forjan un Brick, se enfurecen y se calman cada
  * poco, con Creeper al lado. "Melissa (brote 6)" pone las tres de Melissa (T-065, ML-01, `MELISSA_DESIGNS`), una por carril tras
  * su escudo, que tocan la corneta, vacian el escudo, lo sueltan y lo recogen. "Michelangelo (brote 5)" pone las tres de Michelangelo
@@ -23,6 +23,7 @@ import { MORRIS_DESIGN, MORRIS_DESIGNS } from '../game/view/morrisArt';
 import { STATUE_DESIGN, STATUE_DESIGNS } from '../game/view/michelangeloArt';
 import { MELISSA_DESIGN, MELISSA_DESIGNS } from '../game/view/melissaArt';
 import { CHERNOBYL_DESIGN, CHERNOBYL_DESIGNS } from '../game/view/chernobylArt';
+import { CODE_RED_DESIGN, CODE_RED_DESIGNS } from '../game/view/codeRedArt';
 import { viewFor } from '../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
 import { BOSS_LAB_SCENES, type BossLookShow } from './bossLabKit';
@@ -36,7 +37,7 @@ function BossLab() {
   const game = useRef<Phaser.Game | null>(null);
   const [quality, setQuality] = useState<QualityLevel>('high');
   const [zoom, setZoom] = useState(false);
-  const [show, setShow] = useState<BossLookShow>('chernobyl');
+  const [show, setShow] = useState<BossLookShow>('codeRed');
   const restart = (next: Partial<{ zoom: boolean; show: BossLookShow }>) =>
     game.current?.scene.getScene(BOSS_LAB_SCENES.looks)?.scene.restart({ quality, zoom, show, ...next });
 
@@ -83,6 +84,7 @@ function BossLab() {
             }}
             title="Qué jefes"
           >
+            <option value="codeRed">Code Red (brote 8)</option>
             <option value="chernobyl">Chernobyl (brote 7)</option>
             <option value="melissa">Melissa (brote 6)</option>
             <option value="michelangelo">Michelangelo (brote 5)</option>
@@ -112,6 +114,25 @@ function BossLab() {
       <div className="lab-stage" ref={host} />
       <footer className="lab-notes">
         {/* Solo las notas de lo que se ve: con todas, la escena se quedaba sin sitio. */}
+        {show === 'codeRed' && (
+          <>
+            {CODE_RED_DESIGNS.map((option) => (
+              <p key={option.id}>
+                <b>
+                  Code Red {option.letter} · {option.name}
+                  {option.id === CODE_RED_DESIGN ? ' (en el juego)' : ''}.
+                </b>{' '}
+                {option.about}
+              </p>
+            ))}
+            <p className="lab-ask">
+              CE-07 (T-089): ¿qué aspecto tiene Code Red, la Marea Roja? Los tres se levantan con la marea alta y se tumban a dormir con la baja, y ninguno es rojo
+              puro: granate, rosa de espuma y agua oscura, para que no se confundan con lo que quema. Cada poco hacen a la vez lo siguiente: sacar una oleada,
+              dormirse, despertar, morder, enfurecerse y calmarse. El juego usa la que diga `CODE_RED_DESIGN` en `src/game/view/codeRedArt.ts` (de momento, la A, la
+              ola) y las otras se quedan como referencia. Su pelea de verdad, con la orilla y las oleadas, está en la partida (`?brote=8`).
+            </p>
+          </>
+        )}
         {show === 'chernobyl' && (
           <>
             {CHERNOBYL_DESIGNS.map((option) => (

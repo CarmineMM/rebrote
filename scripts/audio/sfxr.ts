@@ -189,6 +189,22 @@ export const RECIPES = {
     about: 'Burbuja gorda y ronca que sube y vuelve a caer, con un temblor humedo: una gota de metal fundido que sale de la garganta (T-085)',
     params: { wave_type: 0, p_env_sustain: 0.08, p_env_punch: 0.35, p_env_decay: 0.2, p_base_freq: 0.17, p_freq_ramp: 0.2, p_freq_dramp: -0.25, p_duty: 0.4, p_vib_strength: 0.3, p_vib_speed: 0.6, p_lpf_freq: 0.3, p_lpf_resonance: 0.6, p_hpf_freq: 0.02 },
   },
+  surf: {
+    about: 'Ola que rompe: ruido grave que se hincha, se abre y se retira despacio. La marea de Code Red (T-089)',
+    params: { wave_type: 3, p_env_attack: 0.42, p_env_sustain: 0.3, p_env_punch: 0.15, p_env_decay: 0.62, p_base_freq: 0.34, p_freq_ramp: 0.05, p_vib_strength: 0.12, p_vib_speed: 0.2, p_lpf_freq: 0.3, p_lpf_ramp: 0.12, p_hpf_freq: 0.02 },
+  },
+  ebb: {
+    about: 'Agua que se retira por un desague: ruido que baja y se cierra. La marea de Code Red al bajar (T-089)',
+    params: { wave_type: 3, p_env_attack: 0.12, p_env_sustain: 0.36, p_env_punch: 0.1, p_env_decay: 0.62, p_base_freq: 0.42, p_freq_ramp: -0.12, p_vib_strength: 0.3, p_vib_speed: 0.3, p_lpf_freq: 0.42, p_lpf_ramp: -0.16, p_hpf_freq: 0.03 },
+  },
+  gurgle: {
+    about: 'Gorgoteo: una burbuja grave que se repite y sube. La marea de Code Red esta a punto de cambiar (T-089)',
+    params: { wave_type: 2, p_env_sustain: 0.34, p_env_punch: 0.2, p_env_decay: 0.3, p_base_freq: 0.2, p_freq_ramp: 0.24, p_repeat_speed: 0.62, p_vib_strength: 0.25, p_vib_speed: 0.5, p_lpf_freq: 0.6 },
+  },
+  voiceBubble: {
+    about: 'Burbuja redonda y grave que sube: una silaba de Code Red en su bocadillo (T-089)',
+    params: { wave_type: 2, p_env_sustain: 0.07, p_env_punch: 0.3, p_env_decay: 0.14, p_base_freq: 0.24, p_freq_ramp: 0.22, p_vib_strength: 0.2, p_vib_speed: 0.6, p_lpf_freq: 0.7 },
+  },
 } satisfies Record<string, SfxrRecipe>;
 
 export type RecipeName = keyof typeof RECIPES;

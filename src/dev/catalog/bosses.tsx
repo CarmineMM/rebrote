@@ -8,7 +8,7 @@
 import * as Phaser from 'phaser';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BRAIN, CHERNOBYL, CREEPER, ELK_CLONER, ENEMIES, MELISSA, MICHELANGELO, MORRIS, OUTBREAKS } from '../../game/config/balance';
+import { BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, ENEMIES, MELISSA, MICHELANGELO, MORRIS, OUTBREAKS } from '../../game/config/balance';
 import { enemyMaxHp, isBoss, statueSleepHp, type BossKind } from '../../game/core/combat';
 import { BRAIN_DESIGN } from '../../game/view/brainArt';
 import { MORRIS_DESIGN } from '../../game/view/morrisArt';
@@ -33,13 +33,15 @@ const BOSS_NUMBERS: Record<BossKind, { readonly name: string; readonly values: o
   michelangelo: { name: 'MICHELANGELO', values: MICHELANGELO },
   melissa: { name: 'MELISSA', values: MELISSA },
   chernobyl: { name: 'CHERNOBYL', values: CHERNOBYL },
+  codeRed: { name: 'CODE_RED', values: CODE_RED },
 };
 
 /**
  * Los que tienen fase 2 (cara roja, mas rapidos; Morris, ya retirado y con prisa, T-051; Michelangelo, despierto, T-056;
- * Melissa, sin escudo, T-065; Chernobyl, que serpentea en cada columna y forja antes, T-080): se ensena su ficha en las dos.
+ * Melissa, sin escudo, T-065; Chernobyl, que serpentea en cada columna y forja antes, T-080; Code Red, con la marea alta mas larga y mas
+ * acorazados, T-089): se ensena su ficha en las dos.
  */
-const ENRAGES: Record<BossKind, boolean> = { creeper: true, elkCloner: false, brain: true, morris: true, michelangelo: true, melissa: true, chernobyl: true };
+const ENRAGES: Record<BossKind, boolean> = { creeper: true, elkCloner: false, brain: true, morris: true, michelangelo: true, melissa: true, chernobyl: true, codeRed: true };
 
 /** Lo que dice la casilla de su fase 2: Michelangelo (T-056) no se enfada, despierta; Melissa (T-065) suelta el escudo. */
 const ENRAGE_LABEL: Partial<Record<BossKind, string>> = { michelangelo: 'Verlo despierto', melissa: 'Verla sin escudo' };

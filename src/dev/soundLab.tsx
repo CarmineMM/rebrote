@@ -34,6 +34,7 @@ interface CatalogSound {
 
 /** Los grupos de la pagina, con lo ultimo arriba. Un efecto que no este en ninguno sale en "Otros" (`groups`). */
 const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
+  { title: 'Code Red, la Marea Roja (T-089)', ids: ['tideWarn', 'tideRise', 'tideFall', 'tideWave', 'codeRedRage', 'codeRedTalk', 'codeRedDefeated'] },
   { title: 'Inmunidad (T-088)', ids: ['resist'] },
   { title: 'Ingenios de Ada (T-081)', ids: ['wheelRoll', 'wheelHit', 'caltropsDrop', 'caltropsStep'] },
   { title: 'Chernobyl más duro (T-085)', ids: ['chernobylSpit'] },

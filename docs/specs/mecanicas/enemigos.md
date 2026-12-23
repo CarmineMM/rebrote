@@ -130,7 +130,7 @@ Decisiones MR-02 a MR-05 cerradas por Carmine el 23 nov 2026 con la recomendaci�
 ### Inmunidad a efectos (T-088)
 Decisiones IE-01 a IE-05 cerradas por Carmine el 23 dic 2026 con la recomendación. Lo nuevo del brote 8. Diseño y simulación en `../12-brote-8-code-red.md`.
 - **Qué es:** un brote dice en su guion a qué efectos son inmunes sus enemigos (`immuneTo` en `OUTBREAKS`, una lista: `slow`, la ralentización, y `burn`, la quemadura). Hoy solo la usa el 8, con `slow`; la quemadura está preparada y probada con test, pero ningún brote la usa.
-- **Quién (IE-01):** todos los enemigos del brote, desde la ronda 1. Se pregunta a la partida (`immunitiesOf`, `src/game/core/immunity.ts`), no a la tropa, para que un jefe pueda quitarla un rato (T-089).
+- **Quién (IE-01):** todos los enemigos del brote, desde la ronda 1. Se pregunta a la partida (`immunitiesOf`, `src/game/core/immunity.ts`), no a la tropa, para que un jefe pueda quitarla un rato: Code Red lo hace con la marea baja (T-089), y entonces el hielo frena a todos y la carta pierde su copo tachado.
 - **Qué cambia:** la semilla de hielo hace su daño y no frena; la mina de hielo se puede sembrar, estalla, deja la casilla libre y no frena a nadie (IE-02). La quemadura funciona igual.
 - **El muro de hielo sigue parando (IE-03):** es una pared, no un efecto.
 - **Se ve y se oye (IE-04):** la primera vez que cada enemigo lo resiste, un copo se rompe contra él, sale la palabra "Inmune" y suena un rebote corto. No se repite con ese enemigo (`Enemy.resisted`). El tinte azul del frenado no sale nunca.

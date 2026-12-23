@@ -155,7 +155,8 @@ import { plantPanelOf } from './board/plantPanel';
 import { bossInfo, overloadInfo, powersInfo, roundInfo } from './board/hud';
 import { DEBUG, LOOK } from './board/look';
 import { stressMatch } from './board/stress';
-import { SmelterStage, moltenLabelAt, relocateTexts } from './board/smelterStage';
+import { BossStages } from './board/bossStages';
+import { moltenLabelAt, relocateTexts } from './board/smelterStage';
 import { DeviceStage } from './board/deviceStage';
 import { caltropsAt } from '../core/devices';
 import { immunitiesOf } from '../core/immunity';
@@ -210,7 +211,7 @@ export class BoardScene extends Phaser.Scene {
   private speedBonus = 0;
   /** La casilla agrietada a la que saltara la estatua de Michelangelo (T-056, MI-06): solo en su brote. */
   private sleepers: SleeperStage | null = null;
-  private smelter: SmelterStage | null = null;
+  private bossStages: BossStages | null = null;
   /** Los ingenios de Ada (T-081): la rueda dentada y los abrojos. */
   private devices: DeviceStage | null = null;
   /** La partida se perdio porque el Creeper cruzo el jardin (T-008). */
@@ -375,7 +376,7 @@ export class BoardScene extends Phaser.Scene {
     this.syncOmen(false);
     // T-056 y T-065: el jefe que espera en el tablero y su casilla marcada (si se carga en la preparacion, ya esta).
     this.sleepers = SleeperStage.create(this, this.fx, () => this.wormViews, this.match);
-    this.smelter = SmelterStage.create(this, this.fx, () => this.wormViews, this.match, (enemy) => this.addWormView(enemy, true));
+    this.bossStages = BossStages.create(this, this.fx, () => this.wormViews, this.match, (enemy) => this.addWormView(enemy, true));
     this.devices = DeviceStage.create(this, this.fx, this.match);
 
     this.bindPointer();
@@ -846,7 +847,7 @@ export class BoardScene extends Phaser.Scene {
     this.emitPowers();
     if (this.match.lives !== livesBefore) this.emitLives();
     this.sleepers?.sync(this.match);
-    this.smelter?.sync(this.match);
+    this.bossStages?.sync(this.match);
     this.devices?.sync(this.match);
     this.syncOmen(true);
     this.emitRound();
@@ -894,6 +895,7 @@ export class BoardScene extends Phaser.Scene {
 
   /** Lo que pasa con las rondas (T-007). El aviso del concepto nuevo y la cuenta atras los pinta React. */
   private showRoundEvent(event: RoundEvent): void {
+    if (this.bossStages?.roundEvent(event)) return;
     switch (event.type) {
       case 'attackStarted':
         this.announceAttack();
@@ -1002,7 +1004,7 @@ export class BoardScene extends Phaser.Scene {
   /** La regla ya esta aplicada en el estado; aqui solo se anima. */
   private showEvent(event: CombatEvent): void {
     // Lo de Chernobyl (T-080) lo anima `SmelterStage`, que saca tambien el Brick que forja; lo de los ingenios (T-081), `DeviceStage`.
-    if (this.smelter?.combatEvent(event) || this.devices?.combatEvent(event) || showResisted(this, this.fx, event)) return;
+    if (this.bossStages?.combatEvent(event) || this.devices?.combatEvent(event) || showResisted(this, this.fx, event)) return;
     switch (event.type) {
       case 'shot': {
         const plant = this.plantViews.get(cellKey(event.cell));

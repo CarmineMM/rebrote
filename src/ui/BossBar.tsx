@@ -11,7 +11,9 @@
  * sin pararse lo dice como Morris. La de Melissa (T-065), un sobre con su lacre: tras su escudo, como la de Michelangelo dormido;
  * en la pelea dice que va a saltos y, mientras vuela, que esta en el aire. La de Chernobyl (T-080), un lingote al rojo sobre carbon,
  * marca donde se enfurece y donde se pone al rojo vivo (T-085), y dice si esta fundiendo o brilla el metal que escupio (y entonces
- * late), si forja un Brick o, al rojo vivo, cuanto acelera (y se pone mas roja). Lo que pierde se ve primero
+ * late), si forja un Brick o, al rojo vivo, cuanto acelera (y se pone mas roja). La de Code Red (T-089), agua granate con espuma, lleva
+ * debajo la marea: un canal de olas que se vacia mientras esta alta y se vuelve a llenar mientras esta baja (`TideGauge`), y late justo
+ * antes de cambiar. Lo que pierde se ve primero
  * en claro y luego se va; derrotado, lo dice cada uno a su manera. React solo pinta: la vida vive en core y llega por
  * EventBus.
  */
@@ -24,8 +26,23 @@ interface BossBarProps {
   boss: BossInfo;
 }
 
+/**
+ * La marea de Code Red (T-089), sin numeros: el agua llega hasta donde esta la marea. Alta, baja poco a poco hasta vaciarse; baja, sube
+ * hasta llenarse. El punto del borde es el jefe: despierto en lo alto y dormido abajo. Lo que dice, en el rotulo de al lado.
+ */
+function TideGauge({ tide }: { readonly tide: NonNullable<BossInfo['tide']> }) {
+  const level = tide.stage === 'high' ? tide.left : 1 - tide.left;
+  const style = { '--tide': `${level * 100}%`, '--tide-step': `${tide.stepMs}ms` } as CSSProperties;
+  return (
+    <div className="boss-tide" style={style} aria-hidden="true">
+      <span className="boss-tide-water" />
+      <span className="boss-tide-buoy" />
+    </div>
+  );
+}
+
 export function BossBar({ boss }: BossBarProps) {
-  const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue, smelter } = boss;
+  const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue, smelter, tide } = boss;
   const fraction = Math.max(0, Math.min(1, hp / maxHp));
   const down = hp <= 0;
   const reciting = poem?.warning ?? false;
@@ -46,7 +63,8 @@ export function BossBar({ boss }: BossBarProps) {
     (asleep ? ' is-asleep' : awake ? ' is-awake' : '') +
     (!down && statue?.flying === true ? ' is-flying' : '') +
     (!down && (smelter?.melting === true || smelter?.spitting === true) ? ' is-melting' : '') +
-    (!down && smelter?.rush ? ' is-red-hot' : '');
+    (!down && smelter?.rush ? ' is-red-hot' : '') +
+    (!down && tide ? ` is-${tide.stage}-tide${tide.turning ? ' is-turning' : ''}` : '');
   const t = useText();
   // Michelangelo (T-056): dormido se recupera; despierto, si muerde sin pararse, lo dice como Morris.
   // Melissa (T-065): tras su escudo se recupera; en la pelea, a saltos o en el aire.
@@ -86,6 +104,10 @@ export function BossBar({ boss }: BossBarProps) {
                   : brood.rush !== null
                     ? t.boss.rushing(formatPercent(brood.rush - 1))
                     : t.boss.brood(formatSeconds(brood.everyMs))
+            : tide
+              ? tide.stage === 'low'
+                ? t.boss.lowTide
+                : t.boss.highTide(enraged)
             : smelter?.spitting
               ? t.boss.spitting
               : smelter?.melting
@@ -130,6 +152,7 @@ export function BossBar({ boss }: BossBarProps) {
             />
           ))}
         </div>
+        {tide && !down && <TideGauge tide={tide} />}
         {poem && !down && (
           <div className="boss-verses" aria-hidden="true">
             {Array.from({ length: poem.every }, (_, i) => (

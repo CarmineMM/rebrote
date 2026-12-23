@@ -2,7 +2,7 @@
 
 Diseño del 22 dic 2026. Carmine pidió reutilizar la sobrecarga del brote 4, estrenar la inmunidad a efectos (aquí, a la ralentización), usar solo gusanos, acorazados y Bricks, todos de nivel 5, y que el jefe se asome a la derecha desde la ronda 4 acelerando a sus tropas, un 50 % más en las dos últimas. Lo construyen T-087 a T-090. Lo marcado "propuesta" está por aprobar; los números son un punto de partida y se ajustan con `npm run sim`.
 
-**Estado:** en preparación desde T-087 (0.31.10): sus 8 rondas, sin jefe, se juegan con `?brote=8`. Desde T-088 (0.31.11), sus tropas son inmunes a la ralentización. Faltan el jefe (T-089) y los comentarios (T-090).
+**Estado:** en el juego desde T-089 (0.32.0), que trajo a su jefe y lo abrió en la ruta. Sus 8 rondas llegaron con T-087 (0.31.10) y la inmunidad a la ralentización, con T-088 (0.31.11). Faltan los comentarios de Boxer y Ada (T-090).
 
 ## Idea
 
@@ -72,9 +72,9 @@ Se multiplica con la sobrecarga: 1,45 × 1,25 = 1,81 veces la velocidad normal.
 | 5 | Dos Bricks y oleadas dobles | 75 | 8 | 2 | +25 % |
 | 6 | Bricks por fuera y por el centro | 95 | 24 | 3 | +25 % |
 | 7 | La marea sube: oleadas triples | 115 | 36 | 4 | +45 % |
-| 8 | Escolta y Code Red | 68 | 20 | 2 | +45 % |
+| 8 | Escolta y, a los 16 s, Code Red | 15 | 5 | 2 | +45 % |
 
-Son las cantidades del juego (`CODE_RED_ROUNDS`, T-087). El borrador tenía 52, 96 y 117 gusanos en las rondas 4, 6 y 7: ahora son oleadas enteras de cinco carriles.
+Son las cantidades del juego (`CODE_RED_ROUNDS`, T-087). En la ronda 8, desde que entra Code Red, todo lo saca él con la marea (T-089); hasta entonces eran 68 gusanos, 20 acorazados y dos Bricks, y así se midió en las simulaciones de T-087 y T-088. El borrador tenía 52, 96 y 117 gusanos en las rondas 4, 6 y 7: ahora son oleadas enteras de cinco carriles.
 
 **La entrada es suave a propósito.** Con 30 gusanos de nivel 5 en la ronda 1, quien venga con nivel base 4 cae ahí mismo en 7 de cada 10 partidas, sin entender por qué. Con 17 juega varias rondas y ve lo que le falta. A quien trae el 5 o más no le cambia nada.
 
@@ -132,18 +132,67 @@ Bloque "brote 8: hielo contra fuego" de `npm run sim`: el mismo bot, que aquí i
 - **Las cifras de T-087 no cambian** con la inmunidad puesta.
 - Límites: el bot usa minas de fuego en todos los casos, y no usa ballestas, granada ni muro de hielo.
 
-## El jefe: Code Red, la Marea Roja (propuesta, T-089)
+## El jefe: Code Red, la Marea Roja (T-089)
 
-Carmine decidió cuándo se le ve, cuánto acelera y, el 22 dic 2026, que pelee con pleamar y bajamar y que en la bajamar el hielo vuelva a frenar (CE-03). Los números siguen por aprobar:
+Decisiones CE-01 a CE-07 de Carmine, del 22 y el 23 dic 2026. Las reglas, en `mecanicas/jefes.md` y `src/game/core/tide.ts`; los números, como PROVISIONAL en `CODE_RED` y `ENEMIES.codeRed`.
 
-- **Pleamar y bajamar.** Del calendario del original. En la **pleamar** avanza, saca oleadas de gusanos por los cinco carriles y sus tropas van aceleradas y son inmunes. En la **bajamar** se duerme unos segundos: ni anda ni saca nada, y **nadie es inmune ni va acelerado**.
-- **Ahí el hielo vuelve a servir.** Es el giro del brote: durante siete rondas el hielo no vale y en la última, guardado para el momento justo, frena a toda la marea a la vez. Quien lo tiró todo pierde una ventana.
+| | En calma | Enfurecido (menos de la mitad de la vida) |
+|---|---|---|
+| **Pleamar:** anda, muerde y saca oleadas; nadie frena con hielo y todos van a +45 % | 16 s | 20 s |
+| Una oleada de cinco, una por carril, todas de nivel 5 | Cada 3,5 s: gusanos, gusanos, acorazados | Cada 2,25 s: tres de acorazados y una de gusanos |
+| **Bajamar:** duerme; nadie es inmune ni va acelerado y no sale nadie | 6 s | 5 s |
+
+45.000 de vida (49.500 con la fuerza de todos), 0,07 casillas/s y el mordisco de un acorazado de nivel 5.
+
+- **Ahí el hielo vuelve a servir.** Es el giro del brote: durante siete rondas el hielo no vale y en la última, guardado para el momento justo, frena a toda la marea a la vez.
 - **En qué se distingue de Morris:** Morris no para nunca y cada vez va más deprisa; es una carrera. Code Red va y viene; es cuestión de ritmo.
-- **Enfurecido** por debajo de la mitad de la vida: la pleamar dura más y la bajamar, menos.
-- **Si cruza el jardín, se pierde la partida.**
+- **De qué no se habla (CE-01):** ni la bebida de la que sale su nombre, ni el mensaje que dejaba, ni el país ni la víctima.
 
-**Prototipo del combate (23 dic 2026).** Con 20.000 de vida, la primera propuesta, caía en 60 s con nivel base 5 y en 23 con el 8: casi sin ver la bajamar. Con 45.000, 103 y 43 s. Pero la vida solo lo alarga; lo que cambia quién gana son las oleadas de acorazados. Los números nuevos, en T-089 (CE-04 a CE-06).
+### Prototipo (23 dic 2026)
 
+Con 20.000 de vida, la primera propuesta, caía en 60 s con nivel base 5 y en 23 con el 8: casi sin ver la bajamar. Con 45.000, 103 y 43 s. Pero la vida solo lo alarga; lo que cambia quién gana son las oleadas de acorazados.
+
+### Simulación (T-089, 23 dic 2026)
+
+`npm run sim`, bloque "brote 8: Code Red, la Marea Roja": el bot de siempre (muros, 3 cañones, minas de fuego), 20 partidas por caso con el guion movido un poco. Carmine pidió ajustar **solo las oleadas** hasta que, con nivel base 5, gane entre 4 y 7 de cada 10. En calma quedaron como en la propuesta; enfurecido, de una cada 2,5 s pasaron a cada 2,25 s, con tres de cada cuatro de acorazados.
+
+| Nivel base | Sin ballestas | Guarda hielo para la bajamar | Ballestas sin mejorar | Ballestas al máximo |
+|---|---|---|---|---|
+| 4 | 0 de 20 | 0 de 20 | 0 de 20 | 0 de 20 (llega al jefe y lo deja al 20 %) |
+| 5 | **13 de 20** (pelea de 121 s) | 9 de 20 (130 s) | 1 de 20 | 20 de 20 (58 s) |
+| 6 | 20 de 20 (70 s) | 20 de 20 | 20 de 20 | 20 de 20 (50 s) |
+| 8 | 20 de 20 (36 s) | 20 de 20 | 20 de 20 | 20 de 20 (30 s) |
+
+Con otras 60 partidas de nivel base 5, 38 ganadas (63 %).
+
+**El jugador que Carmine espera aquí** (23 dic 2026): disparadoras de nivel 5 y 2 o 3 mejoras del virote. Con la cuerda sin mejorar, 20 partidas por caso:
+
+| Nivel base | 2 mejoras del virote | 3 mejoras del virote |
+|---|---|---|
+| 4 | 0 de 20 | 0 de 20 |
+| 5 | **14 de 20** (121 s) | **20 de 20** (118 s) |
+| 6 | 20 de 20 (64 s) | 20 de 20 (62 s) |
+
+Carmine da por buena la diferencia que marcan las ballestas: no se tocan.
+
+- **Con nivel base 5 cumple el objetivo,** pero el escalón sigue ahí: con el 4 no se llega ni al jefe y con el 6 se gana siempre.
+- **Las mejoras de la ballesta deciden.** Sin mejorar, le quita al bot el sitio y el dinero de una columna de disparadoras; al máximo, gana siempre.
+- **Guardar hielo no ayuda al bot,** que gasta en minas de hielo lo que no gasta en daño. Un jugador puede hacerlo mejor: el bot no elige dónde se juntan.
+- **Es muy sensible al ritmo de las oleadas:** unas centésimas entre una y otra mueven varias partidas de cada 20.
+- **Nunca cruza el jardín:** se pierde por la tropa, no por el jefe. Con nivel base 5, la pelea ganada dura 2 minutos de media: no se hace eterna.
+- El prototipo decía que con una oleada de acorazados de cada dos, cada 3 s, no se ganaba nunca: con el juego entero no se cumple.
+- Límites: el bot no usa granada, muro de hielo ni ingenios.
+
+**Fuego o hielo, con el jefe puesto** (bloque "brote 8: hielo contra fuego", el bot que infunde lo mismo en sus dos primeras columnas en cuanto tiene los 3 cañones; 20 partidas por caso):
+
+| Nivel base | Todo fuego | Todo hielo | Todo hielo, si el hielo frenara siempre |
+|---|---|---|---|
+| 4 | 0 de 20 | 0 de 20 | 0 de 20 |
+| 5 | 19 de 20 (pelea de 115 s) | 0 de 20 (12 caen en la pelea, con el jefe al 9 %) | 5 de 20 |
+| 6 | 20 de 20 (63 s) | 20 de 20 (72 s) | 20 de 20 (75 s) |
+
+- **El jefe agranda la diferencia:** con nivel base 5, sin él, el de hielo ganaba 12 de 20; con él, ninguna. La respuesta del brote es el daño, y el hielo es para la bajamar.
+- **Infundir fuego pronto vale mucho:** el mismo bot, que infunde al final, gana 13 de 20 con nivel base 5.
 ## Historia
 
 En `04-historia.md` ("Se acerca la torre"), y la construye T-090. En resumen: Boxer y Ada van notando que la torre está cada vez más cerca en los brotes 7 y 8; en el brote 9 llegan. Boxer cuenta quién fue Code Red en la ronda 4, porque es la primera en que se le ve (`bossFirstSeenRound`).
@@ -151,7 +200,7 @@ En `04-historia.md` ("Se acerca la torre"), y la construye T-090. En resumen: Bo
 ## Riesgos de diseño
 
 - **Que el jugador siga echando hielo sin saber por qué falla.** Es el riesgo principal. Se avisa en la ronda 1, en el enemigo, en la carta y en la ficha (T-088).
-- **Que el escalón del nivel base frustre.** Si se confirma con el jefe puesto, dos salidas: un "nivel recomendado: 5" en la ruta o tropas de nivel 4 y 5 en las rondas 1 a 3. Lo decide Carmine con la simulación de T-089.
+- **Que el escalón del nivel base frustre.** Se confirma con el jefe puesto (T-089): con el 4 no se llega a él. Carmine espera que se llegue con el 5, así que se queda así; un "nivel recomendado" en la ruta, descartado por Carmine (23 dic 2026). El 5 es la referencia interna de las simulaciones.
 - **Que se sienta un Morris repetido.** Lo separan el Brick, la inmunidad, tres tipos de tropa en vez de once y el vaivén del jefe.
 - **El tope de 60 enemigos a la vez** (`CROWD.max`): en la ronda 7, con el jugador desbordado, se llega a él y las tropas esperan fuera. La ronda se alarga, no se rompe.
 

@@ -141,8 +141,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
   },
   {
     id: 'codeRed',
-    // T-087: en preparacion hasta que T-089 traiga a Code Red, la Marea Roja.
-    boss: null,
+    // T-089: Code Red, la Marea Roja (estuvo en preparacion, `boss: null`, desde T-087).
+    boss: 'codeRed',
     // Como los brotes 6 y 7, el saldo minimo.
     startingBalance: STARTING_BALANCE_FLOOR.coins,
     rounds: CODE_RED_ROUNDS,

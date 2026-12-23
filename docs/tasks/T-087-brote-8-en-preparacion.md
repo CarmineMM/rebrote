@@ -44,7 +44,7 @@ Todas cerradas: se puede empezar. Cerrado por Carmine el 22 dic 2026: gusanos, a
 | CR-02 | La aceleración | **Cerrada (23 dic 2026):** a) +25 % en las rondas 4 a 6 y +45 % en la 7 y la 8 | Cerrada | **Carmine (23 dic 2026)** |
 | CR-03 | El umbral de la sobrecarga | **Cerrada (23 dic 2026):** a) 14, solo en este brote | Cerrada | **Carmine (23 dic 2026)** |
 | CR-04 | El color de sus tropas | **Cerrada (23 dic 2026):** a) granate vino con cresta clara, como espuma. Se comprueba en `/proposals/variantes.html` con el quemado encima | Cerrada | **Carmine (23 dic 2026)** |
-| CR-05 | Si alguien entra con nivel base 4 | **Cerrada (23 dic 2026), con la recomendación:** a) entrada suave (17 y 19 gusanos en las rondas 1 y 2). "Nivel recomendado: 5" en la ruta se decide con la simulación de T-089 | Cerrada | **Carmine (23 dic 2026)** |
+| CR-05 | Si alguien entra con nivel base 4 | **Cerrada (23 dic 2026), con la recomendación:** a) entrada suave (17 y 19 gusanos en las rondas 1 y 2). "Nivel recomendado: 5" en la ruta, descartado al cerrar T-089: al jugador no se le dice nada "recomendado" | Cerrada | **Carmine (23 dic 2026)** |
 
 ## 5. Criterios de aceptación
 

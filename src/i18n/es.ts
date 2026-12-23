@@ -42,9 +42,10 @@ export const es = {
      * esta en `info.enemy.names`). Cuando lo sea, sale de alli y se quita de aqui. Elk Cloner, el del brote 2, llego con
      * T-026; Brain, el del brote 3, con T-039; Morris, el del brote 4, con T-042; Michelangelo, el del brote 5, con T-056
      * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063). Chernobyl, el del brote 7,
-     * llego con T-080 (estuvo aqui desde T-078). Code Red, el del brote 8, esta aqui desde T-087 hasta que llegue con T-089.
+     * llego con T-080 (estuvo aqui desde T-078). Code Red, el del brote 8, llego con T-089 (estuvo
+     * aqui desde T-087). Ahora no hay ninguno por llegar.
      */
-    comingBoss: { codeRed: 'Code Red' } as Partial<Record<string, string>>,
+    comingBoss: {} as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -490,7 +491,7 @@ export const es = {
         '¡Chernobyl se prepara! Cada vez más tropas: no dejes ningún carril sin defensa',
         '¡La última! Chernobyl funde lo que toca: mira qué casilla brilla al rojo y arranca a tiempo',
       ],
-      // T-087: el guion PROVISIONAL del brote 8, la marea; el jefe llega con T-089.
+      // T-087 y T-089: el brote 8, la marea, con su jefe en la ronda 8.
       codeRed: [
         'Aquí el hielo no frena a nadie. Vuelve la sobrecarga, y se llena antes: que no se te junten',
         'Vuelven los acorazados, reclutados por Code Red: fuego y tres cañones para los que aguantan',
@@ -499,14 +500,14 @@ export const es = {
         'Dos Bricks y oleadas dobles: lo que se queda detrás de un Brick también llena la barra',
         'Bricks por fuera y por el centro: reparte tus defensas por los cinco carriles',
         '¡La marea sube! Oleadas triples y aún más rápidas: guarda las minas para cuando se llene la barra',
-        '¡La última! Sigue la marea alta, con dos Bricks delante. Aguanta los cinco carriles',
+        '¡La última! Aguanta la marea alta y pega en la baja: Code Red se duerme y el hielo frena',
       ],
     },
   },
 
   boss: {
     /** Derrotado, en su barra: cada jefe a su manera. */
-    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!', chernobyl: '¡Enfriado!' },
+    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!', chernobyl: '¡Enfriado!', codeRed: '¡Reiniciado!' },
     phase1: 'Fase 1',
     phase2: 'Fase 2: ¡enfadado!',
     health: (name: string) => `Vida de ${name}`,
@@ -536,6 +537,9 @@ export const es = {
     /** Chernobyl (T-085): mientras brilla el metal que escupio (CH-11), y al rojo vivo (CH-10), con lo que acelera. */
     spitting: '¡Metal fundido!',
     redHot: (percent: string) => `¡Al rojo vivo! · +${percent}`,
+    /** Code Red (T-089): la marea alta, en la que anda y saca oleadas, y la baja, en la que duerme (CE-04). */
+    highTide: (enraged: boolean): string => (enraged ? 'Marea alta · fase 2' : 'Marea alta'),
+    lowTide: 'Marea baja · duerme',
   },
 
   level: {
@@ -983,10 +987,11 @@ export const es = {
       michelangelo: '¡Michelangelo cruzó el jardín!',
       melissa: '¡Melissa se fue volando!',
       chernobyl: '¡Chernobyl cruzó el jardín!',
+      codeRed: '¡Code Red cruzó el jardín!',
     },
-    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), el 6 (T-065) y el 7 (T-080), Copycat y otras: tropas. */
+    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), el 6 (T-065) y el 7 (T-080), Copycat y otras, y en el 8 (T-089), gusanos y Bricks: tropas. */
     text: (crossed: number, round: number | null, total: number, outbreak: string) => {
-      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl';
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed';
       const [one, many] = outbreak === 'brain' ? ['bicho', 'bichos'] : troops ? ['tropa', 'tropas'] : ['gusano', 'gusanos'];
       return `${crossed === 1 ? `1 ${one} cruzó` : `${crossed} ${many} cruzaron`} el jardín${round === null ? '' : ` en la ronda ${round} de ${total}`}.`;
     },
@@ -998,6 +1003,7 @@ export const es = {
       michelangelo: 'Despertó y cruzó el jardín mordiendo al paso.',
       melissa: 'Saltó de casilla en casilla y salió por la salida.',
       chernobyl: 'Lo fundió todo a su paso y cruzó el jardín.',
+      codeRed: 'La marea lo cubrió todo y cruzó el jardín.',
     },
     hint: 'Cada disparadora solo defiende su carril: cubre los cinco.',
     bossHint: {
@@ -1008,6 +1014,7 @@ export const es = {
       michelangelo: 'Despierto, solo le dan las plantas que tiene delante en su carril: mira dónde cae en la última ronda y ponle allí fuego y hielo.',
       melissa: 'En la pelea salta a cualquier carril: reparte tus defensas por los cinco y mira su sombra, que avisa de cada salto.',
       chernobyl: 'Mira qué casilla brilla al rojo y arranca o recoloca lo que haya antes de que llegue. La ballesta pasa a su guardia y le llega a él.',
+      codeRed: 'Con la marea alta, minas de fuego para sus oleadas. Con la baja se duerme y el hielo vuelve a frenar: es el momento de pegarle.',
     },
     again: 'Jugar otra vez',
     greenhouse: 'Volver al Invernadero',
@@ -1037,6 +1044,7 @@ export const es = {
       michelangelo: '¡Desmoronaste a Michelangelo!',
       melissa: '¡Devolviste a Melissa al remitente!',
       chernobyl: '¡Enfriaste a Chernobyl!',
+      codeRed: '¡Reiniciaste a Code Red!',
     },
     text: (rounds: number) => `Superaste las ${rounds} rondas y el jardín está a salvo.`,
     hint: {
@@ -1047,6 +1055,7 @@ export const es = {
       michelangelo: 'Michelangelo (1992) dormía todo el año en los disquetes y despertaba cada 6 de marzo para borrar el disco duro.',
       melissa: 'Melissa (1999) llegaba en un correo con un documento y se reenviaba sola a cincuenta contactos.',
       chernobyl: 'Chernobyl (1998), en realidad CIH, borraba el principio del disco duro y dejó muchos ordenadores sin volver a encender.',
+      codeRed: 'Code Red (2001) entraba solo en los servidores web y vivía en la memoria: reiniciar lo limpiaba, hasta que volvía a entrar.',
     },
     again: 'Jugar otra vez',
     /** Tras vencer a un jefe se va al Invernadero (T-019). */
@@ -1395,6 +1404,7 @@ export const es = {
       michelangelo: '¡Michelangelo, desmoronado!',
       melissa: '¡Melissa, devuelta al remitente!',
       chernobyl: '¡Chernobyl, enfriado!',
+      codeRed: '¡Code Red, reiniciado!',
     },
     /** Un jefe que espera en el tablero despierta y empieza su pelea (T-056, MI-05; T-065, ML-10): sale en el centro del cesped. */
     statueWoke: { michelangelo: '¡Michelangelo despierta!', melissa: '¡Melissa suelta el escudo!' },
@@ -1569,6 +1579,23 @@ export const es = {
     shouts: { escort: '¡Ladrillos, delante! ¡Los demás, a cubierto!' },
   },
 
+  /** Frases de Code Red, la Marea Roja (T-089). Nada del mensaje del virus, su marca ni su país (CE-01). */
+  codeRed: {
+    entrance: 'Sube la marea.',
+    /** Al volver la marea alta (CE-04). */
+    highTide: '¡Todos a la vez!',
+    /** Al bajar la marea, cuando se duerme. */
+    sleep: 'Solo... un momento...',
+    /** Al enfurecerse (CE-06). */
+    rage: '¡Código rojo!',
+    die: 'Se retira... la marea...',
+    escape: 'La marea siempre llega.',
+    cheer: '¡Marea llena!',
+    /** Asomado a la derecha, en la ronda 4. */
+    preparing: 'Hoy toca subir. Todos.',
+    shouts: { escort: '¡Que suban los acorazados!' },
+  },
+
   /** Ficha de informacion (T-010). */
   info: {
     close: 'Cerrar la ficha',
@@ -1733,6 +1760,13 @@ export const es = {
       rush: 'Al rojo vivo',
       rushValue: (percent: string) => `Anda un ${percent} más deprisa`,
       rushNote: (percent: string) => `con un ${percent} de vida o menos`,
+      /** Code Red (T-089): la marea alta con sus oleadas y la baja (CE-04), y enfurecido (CE-06). */
+      highTide: 'Marea alta',
+      highTideValue: (time: string) => `${time}: anda y saca oleadas`,
+      highTideNote: (every: string, armored: number, of: number) => `una tropa por carril cada ${every}; ${armored} de cada ${of} oleadas, de acorazados`,
+      lowTide: 'Marea baja',
+      lowTideValue: (time: string) => `${time}: se duerme`,
+      lowTideNote: 'ni anda ni muerde ni saca nada; nadie va acelerado y el hielo frena a todos, también a él',
     },
     tags: {
       waiting: 'Esperando a un enemigo',
@@ -1768,6 +1802,8 @@ export const es = {
       crouching: '¡Va a saltar!',
       /** Michelangelo (T-056): dormido no se le puede vencer; despierto, si. */
       asleep: 'Dormido: no se le puede vencer',
+      /** Code Red con la marea baja (T-089): dormido, pero se le hace dano como siempre. */
+      ebbing: 'Dormido: pégale ahora',
       awake: '¡Despierto!',
       /** Melissa (T-065): tras su escudo no se la puede vencer; en la pelea, si. */
       shielded: 'Tras su escudo: no se la puede vencer',
@@ -1869,6 +1905,7 @@ export const es = {
         melissa: 'Melissa',
         /** Jefe del brote 7 (T-080). */
         chernobyl: 'Chernobyl',
+        codeRed: 'Code Red',
       },
       /** La copia que deja cada Copycat al caer (T-025, F-01). */
       cloneNames: { copycat: 'Copia de Copycat', copycatArmored: 'Copia acorazada', copycatSpitter: 'Copia escupidora' },
@@ -1901,6 +1938,7 @@ export const es = {
         messenger: (outbreak: number) => `La Mensajera · jefa del brote ${outbreak}`,
         /** Chernobyl, el Fundidor (T-080). */
         smelter: (outbreak: number) => `El Fundidor · jefe del brote ${outbreak}`,
+        redTide: (outbreak: number) => `La Marea Roja · jefe del brote ${outbreak}`,
       },
       about: {
         worm: 'Avanza por su carril y muerde lo primero que encuentra hasta destruirlo.',
@@ -1937,6 +1975,9 @@ export const es = {
         /** Chernobyl, el Fundidor (T-080). */
         chernobyl:
           'Lentísimo, avanza detrás de su guardia de Bricks, que paran tus semillas; si cae uno, forja otro. Cuando el primero de la fila toca algo sembrado, se paran todos y él lo funde. Cada casilla en la que entra queda fundida hasta el final de la partida: lo que hubiera se pierde y ahí ya no se siembra, salvo que la repares con Recolocar. Va cambiando de carril, y la casilla siguiente brilla al rojo antes de que llegue: arranca o recoloca a tiempo. La ballesta pasa a su guardia y le llega a él. Si cruza el jardín, se pierde la partida.',
+        /** Code Red, la Marea Roja (T-089): el ciclo, el hielo en la bajamar y como se le responde. */
+        codeRed:
+          'Va y viene con la marea. Cuando está alta, anda, muerde lo que lo para y llena los cinco carriles de tropas rápidas a las que el hielo no frena: aguanta con minas de fuego, que no se te junten. Un segundo antes de cambiar, tiembla. Cuando baja, se duerme en su charco, a sus tropas se les va el color y la prisa, y el hielo vuelve a frenar a todos: es el momento de pegarle y de gastar las minas de hielo. Por debajo de la mitad de su vida, la marea alta dura más y trae más acorazados. Si cruza el jardín, se pierde la partida.',
         /** Melissa (T-065), tras su escudo o en la pelea. */
         melissa: (shielded: boolean): string =>
           shielded

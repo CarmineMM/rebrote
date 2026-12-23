@@ -3,16 +3,27 @@
  * (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`). Funciones puras, sin Phaser y con test: la
  * escena las llama en cada fotograma y solo avisa por el `EventBus` si cambia lo que dan.
  */
-import { BRAIN, CHERNOBYL, CREEPER, ELK_CLONER, MORRIS, OVERLOAD } from '../../config/balance';
+import { BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, MORRIS, OVERLOAD } from '../../config/balance';
 import { enemyFullHp, isBoss, isBuried, isEnraged, isHidden, overloadFill, poemWarning } from '../../core/combat';
+import { immunitiesOf } from '../../core/immunity';
 import { isRetreating } from '../../core/morrisRetreat';
 import type { MatchState } from '../../core/match';
 import { isFlying } from '../../core/sleepers';
 import { hasOverload, roundCount } from '../../core/outbreaks';
 import { powerBlocker } from '../../core/powers';
 import { availableCards, bossRoundIndex, broodEveryMs, infusableElements } from '../../core/rounds';
+import type { Tide } from '../../core/tide';
 import type { BossInfo, OverloadInfo, PowerInfo, RoundInfo } from '../../EventBus';
 import { text } from '../../../i18n';
+
+/** En cuantos saltos cuenta la barra lo que le queda a la marea (T-089): asi el HUD no se avisa en cada fotograma. */
+export const TIDE_STEPS = 20;
+
+/** La marea para la barra del jefe: lo que le queda, redondeado hacia arriba al salto. */
+export function tideGauge(tide: Tide): NonNullable<BossInfo['tide']> {
+  const left = Math.ceil((tide.ms / tide.stageMs) * TIDE_STEPS) / TIDE_STEPS;
+  return { stage: tide.stage, left, stepMs: tide.stageMs / TIDE_STEPS, turning: tide.ms <= CODE_RED.warnMs };
+}
 
 /** La ronda en curso para el HUD (T-007); la escena avisa solo si cambia: en la preparacion, la cuenta atras cambia cada segundo. */
 export function roundInfo(match: MatchState): RoundInfo {
@@ -27,6 +38,7 @@ export function roundInfo(match: MatchState): RoundInfo {
     prepSeconds: round.phase === 'prep' ? Math.ceil(round.prepMs / 1000) : null,
     cards: availableCards(match),
     infusable: infusableElements(match),
+    immune: immunitiesOf(match),
     notice: text().round.notices[outbreak]?.[round.index] ?? '',
     seeds: match.seeds.earned,
     powers: match.powers.map((slot) => slot.id),
@@ -55,7 +67,7 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
       maxHp: enemyFullHp(boss),
       enraged: isEnraged(boss),
       // Creeper marca donde salta; Brain (T-039) y Chernobyl (T-080), donde entran en su fase 2 (Chernobyl, tambien donde se pone
-      // al rojo vivo, T-085); Morris (T-051), donde se retira.
+      // al rojo vivo, T-085) y Code Red (T-089), donde se enfurece; Morris (T-051), donde se retira.
       jumpAt:
         kind === 'creeper'
           ? [...CREEPER.jumpAt]
@@ -63,6 +75,8 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
             ? [BRAIN.enragedBelow]
             : kind === 'chernobyl'
               ? [CHERNOBYL.enragedBelow, CHERNOBYL.rush.below]
+              : kind === 'codeRed'
+                ? [CODE_RED.enragedBelow]
               : kind === 'morris'
                 ? [MORRIS.retreat.below]
                 : [],
@@ -75,6 +89,8 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
       smelter: boss.smelter
         ? { melting: boss.smelter.melting !== null, forging: boss.smelter.forgeMs !== null, spitting: boss.smelter.spit !== null, rush: boss.smelter.rushing ? CHERNOBYL.rush.pace : null }
         : null,
+      // Code Red (T-089): la marea y lo que le queda.
+      tide: match.round.tide ? tideGauge(match.round.tide) : null,
       // Morris (T-042): cada cuanto suelta ahora un gusano (MR-07), en decimas de segundo para no avisar al HUD en cada
       // fotograma, si muerde algo sin pararse (MR-06) y su retirada (T-051).
       brood:

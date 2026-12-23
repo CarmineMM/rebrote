@@ -3,13 +3,13 @@
  * varias veces con cada bot (con azar fijo, asi que repetirla da lo mismo) y saca una tabla. Lo que dio esta en
  * `docs/specs/05-brote-2-elk-cloner.md`. Lo que comprueba es lo que pide la task: sin escudos se pierde el brote 2 casi
  * siempre; usandolos bien, se gana unas 4 de 10 (0.30.10). Desde T-035 (curva compuesta y tope 5), usarlos bien es con disparadoras de
- * 3 canones, o con 2 y algo de nivel base comprado.
+ * 3 canones, o con 2 y algo de nivel base comprado. El brote 8, en `codeRed.sim.ts`.
  */
 import { describe, expect, it } from 'vitest';
 import { spawnEnemy, stepCombat } from '../core/combat';
 import { createCrossbow } from '../core/gadgets';
 import { createMatch, createPlant, type Plant } from '../core/match';
-import { FIRST_OUTBREAK, outbreakScript, roundCount, type OutbreakId, type OutbreakScript } from '../core/outbreaks';
+import { FIRST_OUTBREAK, roundCount, type OutbreakId } from '../core/outbreaks';
 import { createShooter } from '../core/plants';
 import { findStatue, landStatue, statueColumnAt, wakeStatue } from '../core/statue';
 import { NO_UPGRADES, UPGRADE_IDS, upgradeSteps, type Upgrades } from '../core/workshop';
@@ -610,103 +610,5 @@ describe('los ingenios de Ada en los brotes 1 a 7 (T-081)', () => {
       console.log(`\n${outbreak} · ingenios · bot ${style.name} · nivel base ${baseLevel}: sin ellos ${summary(without)}; con ellos ${summary(devices)}`);
       expect(devices).toHaveLength(RUNS);
     });
-  }
-});
-
-/**
- * Brote 8: Code Red, la marea, todavia sin jefe (T-087). Lo que pide la task: el bot del brote 7 con nivel base 4, 5, 6 y 8 (los
- * dos ultimos, con la investigacion `level10`), y de cada ronda, cuanto tiempo esta encendida la sobrecarga y lo mas llena que se
- * ve la barra. Su guion no tiene nada al azar, asi que cada partida lo mueve un poco (`shuffledTide`), como en la simulacion del
- * borrador. Se anota, no se exige ganar. Lo que da esta en `docs/specs/12-brote-8-code-red.md` ("Simulación (T-087)").
- */
-const TIDE_RUNS = 20;
-/** Lo que se mueve la salida de cada grupo, como mucho, a cada lado. */
-const TIDE_JITTER_MS = 1_000;
-
-/** Juega con el guion del brote 8 movido: los carriles en espejo la mitad de las veces y cada grupo, hasta un segundo antes o despues. */
-function shuffledTide<T>(seed: number, run: () => T): T {
-  const script = outbreakScript('codeRed') as { rounds: OutbreakScript['rounds'] };
-  const { rounds } = script;
-  const random = seeded(seed);
-  const mirror = random() < 0.5;
-  script.rounds = rounds.map((round) => ({
-    ...round,
-    groups: round.groups
-      .map((group) => ({ ...group, atMs: Math.max(0, group.atMs + (random() * 2 - 1) * TIDE_JITTER_MS), lanes: mirror ? group.lanes.map((lane) => 4 - lane) : group.lanes }))
-      .sort((a, b) => a.atMs - b.atMs),
-  }));
-  try {
-    return run();
-  } finally {
-    script.rounds = rounds;
-  }
-}
-
-describe('brote 8: Code Red, la marea (T-087)', () => {
-  const TIDE_BOT: BotStyle = { ...AREA_STRONG, name: 'con area y 3 canones' };
-  for (const baseLevel of [4, 5, 6, 8]) {
-    it(`con nivel base ${baseLevel} (se anota)`, () => {
-      const research: readonly ResearchId[] = baseLevel > 5 ? ['level10'] : [];
-      const results = Array.from({ length: TIDE_RUNS }, (_, i) => shuffledTide(4000 + i, () => simulate('codeRed', TIDE_BOT, 1000 + i, baseLevel, NO_UPGRADES, research)));
-      const wins = results.filter((r) => r.outcome === 'won').length;
-      const average = (list: readonly number[]) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : 0);
-      const fell = results.filter((r) => r.outcome !== 'won').map((r) => r.round);
-      // Solo las rondas superadas: de la que se pierde no se sabe lo que habria durado.
-      const rows = Array.from({ length: roundCount('codeRed') }, (_, i) => {
-        const passed = results.filter((r) => r.attackMs[i] !== undefined);
-        return {
-          ronda: i + 1,
-          superada: passed.length,
-          cae_ahi: fell.filter((round) => round === i + 1).length,
-          ataque_s: Math.round(average(passed.map((r) => r.attackMs[i])) / 1000),
-          sobrecarga: percent(average(passed.map((r) => r.overloadMs[i] / r.attackMs[i]))),
-          barra_mas_llena: percent(average(results.flatMap((r) => (r.fullest[i] === undefined ? [] : [r.fullest[i]])))),
-        };
-      });
-      console.log(
-        `\ncodeRed · bot ${TIDE_BOT.name} · nivel base ${baseLevel}: ${wins} de ${results.length} ganadas · ` +
-          `${minutes(average(results.map((r) => r.timeMs)))} min de media · ${Math.round(average(results.map((r) => r.lives)) * 10) / 10} vidas de media`,
-      );
-      console.table(rows);
-      expect(results.every((r) => r.outcome !== 'timeout')).toBe(true);
-    });
-  }
-});
-
-/**
- * Hielo contra fuego en el brote 8 (T-088): el mismo bot con las dos columnas de fuego o las dos de hielo, con la inmunidad del
- * brote y sin ella (como si el hielo frenara). Se anota, no se exige ganar. Lo que da esta en `docs/specs/12-brote-8-code-red.md`.
- */
-describe('brote 8: hielo contra fuego (T-088)', () => {
-  /** Juega con la inmunidad del brote 8 quitada. */
-  function withoutImmunity<T>(run: () => T): T {
-    const script = outbreakScript('codeRed') as { immuneTo?: OutbreakScript['immuneTo'] };
-    const { immuneTo } = script;
-    script.immuneTo = [];
-    try {
-      return run();
-    } finally {
-      script.immuneTo = immuneTo;
-    }
-  }
-  for (const element of ['fire', 'ice'] as const) {
-    for (const immune of [true, false]) {
-      for (const baseLevel of [4, 5, 6]) {
-        it(`${element}, ${immune ? 'inmunes' : 'sin inmunidad'}, nivel base ${baseLevel} (se anota)`, () => {
-          const style: BotStyle = { ...AREA_STRONG, name: `todo ${element}`, elements: [element, element] };
-          const research: readonly ResearchId[] = baseLevel > 5 ? ['level10'] : [];
-          const all = () =>
-            Array.from({ length: TIDE_RUNS }, (_, i) => shuffledTide(4000 + i, () => simulate('codeRed', style, 1000 + i, baseLevel, NO_UPGRADES, research)));
-          const results = immune ? all() : withoutImmunity(all);
-          const wins = results.filter((r) => r.outcome === 'won').length;
-          const mean = (list: readonly number[]) => list.reduce((a, b) => a + b, 0) / list.length;
-          console.log(
-            `codeRed · ${style.name} · ${immune ? 'inmunes' : 'sin inmunidad'} · nivel base ${baseLevel}: ${wins} de ${results.length} ganadas · ` +
-              `${Math.round(mean(results.map((r) => r.lives)) * 10) / 10} vidas de media · ronda ${Math.round(mean(results.map((r) => r.round)) * 10) / 10} de media · ${minutes(mean(results.map((r) => r.timeMs)))} min`,
-          );
-          expect(results.every((r) => r.outcome !== 'timeout')).toBe(true);
-        });
-      }
-    }
   }
 });

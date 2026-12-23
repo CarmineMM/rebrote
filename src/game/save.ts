@@ -25,6 +25,7 @@ import { isCaltropsList, isWheelList } from './core/devices';
 import { isFeature } from './core/rounds';
 import { sleepsOnBoard } from './core/sleepers';
 import { smelts, type Guard, type Smelter } from './core/smelter';
+import type { Tide } from './core/tide';
 import type { UnlockInfo } from './EventBus';
 import { profiles } from './profiles';
 import type { SaveStore } from './storage';
@@ -66,8 +67,10 @@ export const SAVE_KEY = 'partida';
  * La 31 (0.31.0), los niveles de los ingenios: el de su hueco en el panel y lo que pinchan los abrojos (`Caltrops.dps`).
  * La 32 (0.31.5) no cambia la forma: los niveles de los enemigos cambian de escala, y los de una guardada de antes serian mas fuertes.
  * La 33 (T-088), los efectos que ya se vio que no le hacen nada a cada enemigo (`Enemy.resisted`).
+ * La 34 (T-089), Code Red: la marea de su ronda (`RoundState.tide`); el brote 8 deja de estar en preparacion: con ella se descartan
+ * tambien las del brote 8 sin jefe.
  */
-export const SAVE_VERSION = 33;
+export const SAVE_VERSION = 34;
 
 export interface SavedGame {
   readonly version: number;
@@ -361,6 +364,18 @@ const isWaiting = (value: unknown): boolean =>
 /** Los gusanos de Morris (T-042): lo que lleva fuera, lo que falta para el siguiente y cuantos lleva. */
 const isBrood = (value: unknown): boolean => isRecord(value) && isNumber(value.sinceMs) && value.sinceMs >= 0 && isNumber(value.nextMs) && isInt(value.count, 0);
 
+/** La marea de Code Red (T-089): en que etapa va, lo que le queda, sus oleadas y si ya se enfurecio. */
+const isTide = (value: unknown): value is Tide =>
+  isRecord(value) &&
+  (value.stage === 'high' || value.stage === 'low') &&
+  isNumber(value.stageMs) &&
+  isNumber(value.ms) &&
+  value.ms >= 0 &&
+  value.ms <= value.stageMs &&
+  isNumber(value.waveMs) &&
+  isInt(value.waves, 0) &&
+  typeof value.enraged === 'boolean';
+
 /** Ronda que existe en el guion del brote de la partida (T-018: cada brote tiene sus rondas). */
 function isRound(value: unknown, outbreak: OutbreakId): boolean {
   return (
@@ -373,6 +388,7 @@ function isRound(value: unknown, outbreak: OutbreakId): boolean {
     Array.isArray(value.waiting) &&
     value.waiting.every(isWaiting) &&
     isNullOr(value.brood, isBrood) &&
+    isNullOr(value.tide, isTide) &&
     isNullOr(value.landing, isCell)
   );
 }

@@ -5,7 +5,7 @@
  * anadir o cambiar una ronda es editar esos datos. La ultima de cada brote es el combate contra su jefe (T-008: Creeper
  * en el brote 1), un grupo mas del guion.
  */
-import { CLONE, CROWD, ENEMIES, LIMITS, MELISSA, MORRIS, OUTBREAKS, ROUND_PREP, STEALTH } from '../config/balance';
+import { BOARD, CLONE, CODE_RED, CROWD, ENEMIES, LIMITS, MELISSA, MORRIS, OUTBREAKS, ROUND_PREP, STEALTH } from '../config/balance';
 import type { Cell } from './board';
 import { enemyPower, isAsleep, isBoss, isDefeated, rollEnemyLevel, sneaks, spawnEnemy, type Enemy, type EnemyKind } from './combat';
 import type { CardId, MatchState } from './match';
@@ -17,6 +17,7 @@ import { rollRunners } from './runners';
 import { creditRound } from './seeds';
 import { smelts, spawnSmelter } from './smelter';
 import { chooseLanding, findStatue, hasStatue, landStatue, sleepsOnBoard, statueColumnAt, wakeStatue } from './statue';
+import { hasTide, isLowTide, isTideEnraged, newTide, stepTide, type Tide, type TideEvent } from './tide';
 
 /**
  * Lo que una ronda desbloquea (un concepto nuevo por ronda): sembrar disparadoras, subir de nivel, sembrar o
@@ -173,6 +174,8 @@ export interface RoundState {
   readonly waiting: readonly Waiting[];
   /** Los gusanos de Morris (T-042), desde que sale en el combate final; null antes y en las demas rondas. */
   readonly brood: Brood | null;
+  /** La marea de Code Red (T-089), desde que sale en el combate final hasta que cae; null antes y en las demas rondas. */
+  readonly tide: Tide | null;
   /**
    * La casilla en la que caera la estatua de Michelangelo al empezar el ataque (T-056, MI-06): se elige al empezar la
    * preparacion y se ve marcada mientras dura (`chooseLanding`). Null en los demas brotes, en el ataque y si ya esta despierta.
@@ -209,7 +212,9 @@ export type RoundEvent =
   /** La estatua despierta (T-056, MI-05): ya tiene su vida de despierto y camina hacia la salida. */
   | { readonly type: 'statueWoke'; readonly enemyId: number }
   /** Empieza la preparacion y se agrieta la casilla `cell`, a la que saltara la estatua al empezar el ataque (T-056, MI-06). */
-  | { readonly type: 'landingMarked'; readonly cell: Cell };
+  | { readonly type: 'landingMarked'; readonly cell: Cell }
+  /** La marea de Code Red (T-089): sus oleadas, sus avisos y sus cambios (`tide.ts`). */
+  | TideEvent;
 
 export interface RoundStep {
   readonly state: MatchState;
@@ -223,7 +228,7 @@ export function createRound(outbreak: OutbreakId, index = 0): RoundState {
   if (!Number.isInteger(index) || index < 0 || index >= roundCount(outbreak)) {
     throw new Error(`Ronda invalida: ${index} del brote ${outbreak}`);
   }
-  return { index, phase: 'prep', prepMs: ROUND_PREP.durationMs, elapsedMs: 0, released: 0, waiting: [], brood: null, landing: null };
+  return { index, phase: 'prep', prepMs: ROUND_PREP.durationMs, elapsedMs: 0, released: 0, waiting: [], brood: null, tide: null, landing: null };
 }
 
 export function roundScript(outbreak: OutbreakId, index: number): RoundScript {
@@ -586,6 +591,9 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   let brood = round.brood;
   /** Lo que corre este paso el reloj de los gusanos de Morris: todo el paso o, si acaba de salir, desde su hora. */
   let broodMs = dt;
+  /** La marea de Code Red (T-089), con su reloj, que corre como el de los gusanos de Morris. */
+  let tide = round.tide;
+  let tideMs = dt;
   const waiting = [...round.waiting];
   const index = round.index;
   /**
@@ -614,11 +622,12 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
     spawned.push(...current.enemies.slice(count));
   };
   // T-026: en la ronda del jefe, cuando el jefe ya salio y cayo, los grupos que faltan (sus refuerzos) ya no salen, ni lo que
-  // esperaba fuera (T-042), ni mas gusanos de Morris.
+  // esperaba fuera (T-042), ni mas gusanos de Morris ni mas marea de Code Red.
   if (bossFallen(outbreak, script, released, current.enemies)) {
     released = groups.length;
     waiting.length = 0;
     brood = null;
+    tide = null;
   }
   // T-065 (ML-08): un grito que se adelanta a su grupo (la corneta de Melissa) suena en cuanto llega su hora, aunque el grupo aun
   // no salga. Los de la escolta suenan al salir su grupo, abajo.
@@ -626,8 +635,8 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
     const at = group.shout ? group.atMs - shoutLeadMs(group.shout) : null;
     if (group.shout && at !== null && at < group.atMs && at > before && at <= elapsedMs) events.push({ type: 'shout', shout: group.shout });
   }
-  // Lo que esperaba fuera sale antes que lo nuevo, en orden, mientras quepa.
-  while (waiting.length > 0 && current.enemies.length < CROWD.max) {
+  // Lo que esperaba fuera sale antes que lo nuevo, en orden, mientras quepa. Con la marea baja (T-089) no sale nadie.
+  while (waiting.length > 0 && current.enemies.length < CROWD.max && !isLowTide(tide)) {
     const next = waiting.shift() as Waiting;
     release(next);
   }
@@ -643,6 +652,10 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       brood = newBrood();
       broodMs = elapsedMs - group.atMs;
     }
+    if (hasTide(group.kind)) {
+      tide = newTide();
+      tideMs = elapsedMs - group.atMs;
+    }
     released++;
   }
   // Los gusanos de Morris (MR-07): mientras vive, uno cada poco por turnos en los cinco carriles, con los niveles de la ronda.
@@ -654,7 +667,17 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       release({ kind: MORRIS.brood.kind, lane, level: rollLevel(), haste });
     }
   }
-  round = { ...round, elapsedMs, released, waiting, brood };
+  // La marea de Code Red (T-089): en la pleamar, una oleada cada poco por los cinco carriles, acelerada como la ronda.
+  if (tide) {
+    const step = stepTide(tide, tideMs, current.enemies.some(isTideEnraged));
+    tide = step.tide;
+    for (const event of step.events) {
+      events.push(event);
+      if (event.type !== 'tideWave') continue;
+      for (let lane = 0; lane < BOARD.lanes; lane++) release({ kind: event.kind, lane, level: CODE_RED.level, haste });
+    }
+  }
+  round = { ...round, elapsedMs, released, waiting, brood, tide };
 
   // La estatua dormida (T-056) no cuenta: se queda en el tablero de una ronda a la siguiente.
   if (released === groups.length && current.enemies.every(isAsleep) && waiting.length === 0) {
@@ -669,7 +692,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       events.push({ type: 'roundStarted', index: round.index });
     } else {
       events.push({ type: 'roundCleared', index: round.index, seeds: 0, bonus: 0 });
-      round = { ...round, phase: 'won', brood: null };
+      round = { ...round, phase: 'won', brood: null, tide: null };
       events.push({ type: 'won' });
     }
     // T-042: la sobrecarga no pasa a la preparacion siguiente.

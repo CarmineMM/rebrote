@@ -4,6 +4,7 @@ import { createMatch, playCard } from '../../core/match';
 import { OUTBREAKS } from '../../config/balance';
 import { isOutbreakReady, roundCount, type OutbreakId } from '../../core/outbreaks';
 import { isBossPreparing, roundHaste } from '../../core/rounds';
+import { newTide } from '../../core/tide';
 import { troopVariant } from '../../core/variants';
 import { text } from '../../../i18n';
 import { infoOf, preparingBoss } from './info';
@@ -68,7 +69,7 @@ describe('la ficha de informacion (T-010, T-059)', () => {
 
   it('el jefe que se prepara a la derecha tiene ficha antes de salir: entero, sin nivel propio y con lo que cuenta Boxer', () => {
     const preparing = OUTBREAKS.filter((outbreak) => isOutbreakReady(outbreak.id) && outbreak.boss && firstPreparing(outbreak.id) >= 0);
-    expect(preparing.map((outbreak) => outbreak.boss)).toEqual(expect.arrayContaining(['creeper', 'elkCloner', 'brain', 'morris', 'chernobyl']));
+    expect(preparing.map((outbreak) => outbreak.boss)).toEqual(expect.arrayContaining(['creeper', 'elkCloner', 'brain', 'morris', 'chernobyl', 'codeRed']));
     for (const { id, boss } of preparing) {
       const match = createMatch(0, firstPreparing(id), id);
       const enemy = preparingBoss(match);
@@ -90,13 +91,33 @@ describe('la ficha de informacion (T-010, T-059)', () => {
     }
   });
 
-  it('un brote en preparacion con el jefe asomado (T-087, Code Red): sin jefe no hay a quien pintar ni ficha, y nada se rompe', () => {
+  it('Code Red se asoma desde la ronda 4 (T-087) y tiene su ficha: el ciclo de la marea y que se le responde en la baja (T-089)', () => {
+    expect(firstPreparing('codeRed')).toBe(3);
+    const t = text().info;
     for (let i = 3; i < roundCount('codeRed'); i++) {
-      const match = createMatch(0, i, 'codeRed');
-      expect(isBossPreparing(match), `ronda ${i + 1}`).toBe(true);
-      expect(preparingBoss(match), `ronda ${i + 1}`).toBeNull();
-      expect(infoOf(match, { kind: 'omen' }), `ronda ${i + 1}`).toBeNull();
+      const info = infoOf(createMatch(0, i, 'codeRed'), { kind: 'omen' });
+      expect(info?.data.title, `ronda ${i + 1}`).toBe('Code Red');
+      expect(info?.data.stats.map((stat) => stat.label), `ronda ${i + 1}`).toEqual(expect.arrayContaining([t.stats.highTide, t.stats.lowTide]));
+      // Cruza en 129 s andando, mas ocho siestas de 6 s.
+      expect(info?.data.stats.find((stat) => stat.label === t.stats.speed)?.note, `ronda ${i + 1}`).toBe(t.stats.crosses(177));
     }
+  });
+
+  it('con la marea baja (T-089), la tropa ni va acelerada, ni es inmune, ni sale teñida, y el jefe sale dormido', () => {
+    const start = createMatch(0, 7, 'codeRed');
+    const troop = spawnEnemy(start, 'armored', 2, 8, undefined, roundHaste('codeRed', 7), 5, 'codeRed');
+    const high = spawnEnemy(troop, 'codeRed', 1, 6);
+    const low: typeof high = { ...high, round: { ...high.round, tide: { ...newTide(), stage: 'low' } } };
+    const t = text().info.tags;
+    const card = (match: typeof high, i: number) => infoOf(match, { kind: 'enemy', id: match.enemies[i].id });
+    const tags = (match: typeof high, i: number) => card(match, i)?.data.tags.map((tag) => tag.text) ?? [];
+    expect(card(high, 0)?.subject).toMatchObject({ hasted: true, variant: 'codeRed' });
+    expect(tags(high, 0)).toContain(t.immune.slow);
+    expect(tags(high, 1)).not.toContain(t.ebbing);
+    expect(card(low, 0)?.subject).toMatchObject({ hasted: false, variant: null });
+    expect(tags(low, 0)).not.toContain(t.immune.slow);
+    expect(card(low, 0)?.data.tags.some((tag) => tag.tone === 'haste')).toBe(false);
+    expect(tags(low, 1)).toContain(t.ebbing);
   });
 
   it('las tropas del brote 8 (T-087): la ficha dice que las recluto Code Red y cuanto van aceleradas, y la foto sale teñida', () => {

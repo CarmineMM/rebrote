@@ -18,6 +18,7 @@ import { awakeStatue, isAsleep, isFlying, sleepsOnBoard, SLEEPERS, type SleeperK
 import { cutRound, emptyStatue } from './statueTopple';
 import { startRetreat, stepRetreat, type Retreat } from './morrisRetreat';
 import { isSmelterEnraged, marchGuard, newSmelter, smelts, stepSmelter, type Guard, type Smelter } from './smelter';
+import { isEbbing, isTideEnraged, tideHaste } from './tide';
 import { troopVariant } from './variants';
 import { applyEffect, immunitiesOf, type StatusEffect } from './immunity';
 import { bulletEffect, mineBlast, type Burn, type BulletEffect, type Slow } from './infusion';
@@ -30,12 +31,12 @@ export { isAsleep, type Statue } from './sleepers';
 export type EnemyKind = keyof typeof ENEMIES;
 
 /**
- * Jefes (T-008, T-026, T-039, T-042, T-056, T-065 y T-080): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
+ * Jefes (T-008, T-026, T-039, T-042, T-056, T-065, T-080 y T-089): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
  * jardin se pierde la partida y, al caer, caen con ellos todos los demas, sin copias, y sus versos en vuelo se deshacen.
  */
-export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl';
+export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed';
 
-export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl'];
+export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed'];
 
 /** ¿Es el jefe de un brote? */
 export function isBoss(kind: EnemyKind): kind is BossKind {
@@ -519,7 +520,7 @@ export function statueSleepHp(kind: SleeperKind = 'michelangelo'): number {
 export function isEnraged(enemy: Pick<Enemy, 'kind' | 'hp' | 'level' | 'clone'>): boolean {
   if (enemy.kind === 'creeper') return hpFraction(enemy) <= CREEPER.enragedBelow;
   if (enemy.kind === 'brain') return hpFraction(enemy) <= BRAIN.enragedBelow;
-  return isSmelterEnraged(enemy);
+  return isSmelterEnraged(enemy) || isTideEnraged(enemy);
 }
 
 /** Umbrales de salto (`CREEPER.jumpAt`) que ya cruzo con la vida que le queda. */
@@ -661,8 +662,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     if (e.slow) e.slow = e.slow.ms > dtMs ? { ...e.slow, ms: e.slow.ms - dtMs } : null;
     const attackClockMs = ICE.slowsAttacks ? walkMs : dtMs;
     // Dormido (T-056, T-065): ni anda ni ataca. Solo salta, al empezar el ataque de cada ronda (`stepRound`). Melissa despierta
-    // vuela a saltos (ML-10): si sale del jardin por la izquierda, se pierde la partida.
-    if (isAsleep(e) || e.statue?.flight) {
+    // vuela a saltos (ML-10): si sale del jardin por la izquierda, se pierde la partida. Code Red, con la marea baja, duerme (T-089).
+    if (isAsleep(e) || e.statue?.flight || isEbbing(e, state.round.tide)) {
       e.attackMs = null;
       if (e.statue?.flight && stepFlight(e, dtMs, walkMs, plants, events, random)) {
         lives = 0;
@@ -672,8 +673,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       enemies.push(e);
       continue;
     }
-    // Lo que avanza respecto a su tipo: su acelerado y, encendida, la sobrecarga (T-042). Muerde y escupe igual.
-    const pace = e.haste * overloadHaste(state.overload, e.kind);
+    // Lo que avanza respecto a su tipo: su acelerado (con la marea baja, no: T-089) y, encendida, la sobrecarga (T-042). Muerde igual.
+    const pace = tideHaste(e, state.round.tide) * overloadHaste(state.overload, e.kind);
     // Chernobyl (T-080) anda con su guardia, funde lo que la para y deja la casilla fundida; su guardia la coloca `marchGuard`.
     if (e.guard) {
       enemies.push(e);

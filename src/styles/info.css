@@ -39,6 +39,7 @@
 .info-card.tone-michelangelo { --tone: #d8ff7a; --tone-light: #fbfaf6; --tone-bg: #3e3c44; --tone-bg-dark: #242228; --tone-glow: rgba(216, 255, 122, 0.3); }
 /* Melissa (T-065): el amarillo de abeja sobre el cuero de su saca. */
 .info-card.tone-chernobyl { --tone: #ff9a3c; --tone-light: #ffe2b0; --tone-bg: #3a2420; --tone-bg-dark: #1e1210; --tone-glow: rgba(255, 122, 26, 0.34); }
+.info-card.tone-codeRed { --tone: #f3a6bd; --tone-light: #fdeff0; --tone-bg: #4a1630; --tone-bg-dark: #260a18; --tone-glow: rgba(243, 166, 189, 0.32); }
 .info-card.tone-melissa { --tone: #ffd23f; --tone-light: #fff6c0; --tone-bg: #4a3214; --tone-bg-dark: #2a1a08; --tone-glow: rgba(255, 210, 63, 0.32); }
 
 /* La foto: una polaroid algo torcida con un trozo de cinta, que cae en su sitio. */

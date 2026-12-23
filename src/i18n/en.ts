@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: { codeRed: 'Code Red' },
+    comingBoss: {},
   },
 
   title: {
@@ -395,13 +395,13 @@ export const en: Dictionary = {
         'Two Bricks and double waves: whatever is stuck behind a Brick fills the bar too',
         'Bricks on the outside and down the middle: spread your defenses across all five lanes',
         'The tide is rising! Triple waves, faster still: save your mines for when the bar fills up',
-        'The last one! The tide is still high, with two Bricks up front. Hold all five lanes',
+        'The last one! Hold on at high tide and strike at low tide: Code Red sleeps and ice slows',
       ],
     },
   },
 
   boss: {
-    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!', melissa: 'Returned!', chernobyl: 'Cooled!' },
+    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!', melissa: 'Returned!', chernobyl: 'Cooled!', codeRed: 'Rebooted!' },
     phase1: 'Phase 1',
     phase2: 'Phase 2: angry!',
     health: (name) => `${name}'s health`,
@@ -424,6 +424,8 @@ export const en: Dictionary = {
     forging: (enraged) => (enraged ? 'Forging a Brick · phase 2' : 'Forging a Brick'),
     spitting: 'Molten metal!',
     redHot: (percent) => `Red-hot! · +${percent}`,
+    highTide: (enraged) => (enraged ? 'High tide · phase 2' : 'High tide'),
+    lowTide: 'Low tide · asleep',
   },
 
   level: {
@@ -756,9 +758,10 @@ export const en: Dictionary = {
       michelangelo: 'Michelangelo crossed the garden!',
       melissa: 'Melissa flew away!',
       chernobyl: 'Chernobyl crossed the garden!',
+      codeRed: 'Code Red crossed the garden!',
     },
     text: (crossed, round, total, outbreak) => {
-      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl';
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed';
       const [one, many] = outbreak === 'brain' ? ['bug', 'bugs'] : troops ? ['troop', 'troops'] : ['worm', 'worms'];
       return `${crossed === 1 ? `1 ${one}` : `${crossed} ${many}`} crossed the garden${round === null ? '' : ` in round ${round} of ${total}`}.`;
     },
@@ -770,6 +773,7 @@ export const en: Dictionary = {
       michelangelo: 'It woke up and crossed the garden, biting as it went.',
       melissa: 'She hopped from tile to tile and flew out through the exit.',
       chernobyl: 'It melted everything in its path and crossed the garden.',
+      codeRed: 'The tide covered everything and it crossed the garden.',
     },
     hint: 'Each shooter only guards its own lane: cover all five.',
     bossHint: {
@@ -780,6 +784,7 @@ export const en: Dictionary = {
       michelangelo: 'Once awake, only the plants in front of it in its lane can hit it: watch where it lands in the last round and put fire and ice there.',
       melissa: 'In the fight she hops to any lane: spread your defenses across all five and watch her shadow, which warns of every hop.',
       chernobyl: 'Watch for the red-hot tile and uproot or replant what is there before it arrives. The crossbow gets past its guard to hit it.',
+      codeRed: "At high tide, use fire mines on its waves. At low tide it falls asleep and ice slows everyone again: that's the time to hit it.",
     },
     again: 'Play again',
     greenhouse: 'Back to the greenhouse',
@@ -803,6 +808,7 @@ export const en: Dictionary = {
       michelangelo: 'You crumbled Michelangelo!',
       melissa: 'You returned Melissa to sender!',
       chernobyl: 'You cooled Chernobyl down!',
+      codeRed: 'You rebooted Code Red!',
     },
     text: (rounds) => `You beat all ${rounds} rounds and the garden is safe.`,
     hint: {
@@ -813,6 +819,7 @@ export const en: Dictionary = {
       michelangelo: 'Michelangelo (1992) slept all year long on floppy disks and woke up every March 6 to wipe the hard drive.',
       melissa: 'Melissa (1999) arrived in an email with a document and forwarded itself to fifty contacts.',
       chernobyl: 'Chernobyl (1998), really called CIH, wiped the start of the hard drive and left many computers unable to start again.',
+      codeRed: 'Code Red (2001) got into web servers all by itself and lived in memory: a reboot cleaned it out, until it got back in.',
     },
     again: 'Play again',
     greenhouse: 'Back to the greenhouse',
@@ -1067,7 +1074,7 @@ export const en: Dictionary = {
     roundCleared: (round) => `Round ${round} cleared!`,
     seedsEarned: (amount, count) => `+${count === 1 ? '1 seed' : `${amount} seeds`}`,
     openingBonus: (amount) => `Opening bonus! +${amount}`,
-    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!', melissa: 'Melissa, returned to sender!', chernobyl: 'Chernobyl cooled down!' },
+    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!', melissa: 'Melissa, returned to sender!', chernobyl: 'Chernobyl cooled down!', codeRed: 'Code Red rebooted!' },
     statueWoke: { michelangelo: 'Michelangelo wakes up!', melissa: 'Melissa drops her shield!' },
     speedBonus: (coins) => `Speed bonus! +${coins}`,
     overload: 'Overload!',
@@ -1177,6 +1184,18 @@ export const en: Dictionary = {
     spit: 'Here it comes, fresh from the furnace!',
     rush: 'Red-hot!',
     shouts: { escort: 'Bricks, up front! Everyone else, take cover!' },
+  },
+
+  codeRed: {
+    entrance: 'The tide is rising.',
+    highTide: 'All at once!',
+    sleep: 'Just... a moment...',
+    rage: 'Code red!',
+    die: 'The tide... goes out...',
+    escape: 'The tide always comes in.',
+    cheer: 'Full tide!',
+    preparing: 'Today we rise. All of us.',
+    shouts: { escort: 'Armored worms, up you come!' },
   },
 
   info: {
@@ -1318,6 +1337,12 @@ export const en: Dictionary = {
       rush: 'Red-hot',
       rushValue: (percent) => `Walks ${percent} faster`,
       rushNote: (percent) => `at ${percent} health or less`,
+      highTide: 'High tide',
+      highTideValue: (time) => `${time}: walks and sends waves`,
+      highTideNote: (every, armored, of) => `one troop per lane every ${every}; ${armored} in every ${of} waves are armored`,
+      lowTide: 'Low tide',
+      lowTideValue: (time) => `${time}: falls asleep`,
+      lowTideNote: "it doesn't walk, bite or send anything; nobody is sped up and ice slows everyone, itself included",
     },
     tags: {
       waiting: 'Waiting for an enemy',
@@ -1343,6 +1368,7 @@ export const en: Dictionary = {
       airborne: 'In the air: shots miss it',
       crouching: 'About to hop!',
       asleep: "Asleep: it can't be beaten",
+      ebbing: 'Asleep: hit it now',
       awake: 'Awake!',
       shielded: "Behind her shield: she can't be beaten",
       unshielded: 'No shield!',
@@ -1420,6 +1446,7 @@ export const en: Dictionary = {
         michelangelo: 'Michelangelo',
         melissa: 'Melissa',
         chernobyl: 'Chernobyl',
+        codeRed: 'Code Red',
       },
       cloneNames: { copycat: 'Copycat copy', copycatArmored: 'Armored copy', copycatSpitter: 'Spitter copy' },
       subtitle: {
@@ -1445,6 +1472,7 @@ export const en: Dictionary = {
         patient: (outbreak) => `The Patient · outbreak ${outbreak} boss`,
         messenger: (outbreak) => `The Messenger · outbreak ${outbreak} boss`,
         smelter: (outbreak) => `The Smelter · outbreak ${outbreak} boss`,
+        redTide: (outbreak) => `The Red Tide · outbreak ${outbreak} boss`,
       },
       about: {
         worm: 'Crawls along its lane and bites the first thing it finds until it is destroyed.',
@@ -1479,6 +1507,8 @@ export const en: Dictionary = {
             : "Awake: it walks straight to the exit and bites whatever it touches without stopping. It no longer recovers. Only the plants in front of it in its lane can hit it. If it crosses the garden, you lose the game.",
         chernobyl:
           'Painfully slow, it marches behind its guard of Bricks, which stop your seeds; if one falls, it forges another. When the front of the line touches something planted, they all stop and it melts it. Every tile it steps into stays molten until the end of the game: whatever was there is lost and nothing can be planted there again, unless you repair it with Replant. It keeps switching lanes, and the next tile glows red-hot before it arrives: uproot or replant in time. The crossbow gets past its guard to hit it. If it crosses the garden, you lose the game.',
+        codeRed:
+          "It comes and goes with the tide. At high tide it walks, bites whatever stops it and fills all five lanes with fast troops that ice can't slow: hold on with fire mines and don't let them pile up. A second before the tide changes, it shivers. At low tide it falls asleep in its puddle, its troops lose their color and their rush, and ice slows everyone again: that's the time to hit it and to spend your ice mines. Below half its health, high tide lasts longer and brings more armored worms. If it crosses the garden, you lose the game.",
         melissa: (shielded) =>
           shielded
             ? "A mail-carrier bee behind her shield: she doesn't walk or attack, but she blocks her lane to your shots (not to bolts) and mines can't see her. Every attack starts with her horn and one troop per lane, slowly. Every new round she flies to another lane, to a free tile if there is one: her shadow warns you."

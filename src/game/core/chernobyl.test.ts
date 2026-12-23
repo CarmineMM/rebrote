@@ -12,7 +12,7 @@ import { troopHome, troopVariant } from './variants';
  * El brote 7, el de Chernobyl (T-078; B7-01, B7-02, B7-03 y B7-06 cerradas por Carmine el 16 dic 2026 con la recomendacion, y
  * B7-04 y B7-05 el 15 dic 2026). Sus tropas son los tres Copycat y el Skipper con el color de Chernobyl, de nivel 4 y 5, y el
  * tope de nivel de las disparadoras sigue en 5. El Brick, su tropa nueva, llega con T-079 (en las rondas 1 a 7, con nivel fijo)
- * y el jefe con T-080: desde entonces el brote se juega y es el ultimo de la ruta. Las reglas del jefe, en `smelter.test.ts`.
+ * y el jefe con T-080: desde entonces el brote se juega. Las reglas del jefe, en `smelter.test.ts`.
  */
 
 const CHERNOBYL = 'chernobyl' as const;
@@ -40,13 +40,14 @@ describe('brote 7 con su jefe (T-078 y T-080)', () => {
     expect(routeStops(BEFORE).slice(-4)).toEqual([
       { kind: 'outbreak', id: 'melissa', standing: 'defeated', current: false },
       { kind: 'outbreak', id: CHERNOBYL, standing: 'open', current: true },
-      { kind: 'soon', number: 8 },
+      // Tras el, el brote 8 en sombra (T-089).
+      { kind: 'outbreak', id: 'codeRed', standing: 'locked', current: false },
       { kind: 'final' },
     ]);
   });
 
-  it('el aviso de beta pasa a salir tras vencerlo: es el ultimo brote', () => {
-    expect(lastOutbreak()).toBe(CHERNOBYL);
+  it('el aviso de beta ya no sale al vencerlo: desde T-089 el ultimo brote es el de Code Red', () => {
+    expect(lastOutbreak()).toBe('codeRed');
   });
 
   it('se juega afuera, en el viaje: su escenario y su musica', () => {

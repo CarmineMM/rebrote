@@ -1,16 +1,18 @@
 /**
  * La escena "Aspecto" de las propuestas de los jefes (`/proposals/jefes.html`), separada de `bossLabScenes.ts` en T-065. Pone
- * las de Chernobyl (T-080), Melissa (T-065), Michelangelo (T-056), Morris (T-042) o los jefes de antes sobre el tablero de verdad y con las vistas del
+ * las de Code Red (T-089), Chernobyl (T-080), Melissa (T-065), Michelangelo (T-056), Morris (T-042) o los jefes de antes sobre el tablero de verdad y con las vistas del
  * juego, cada una haciendo lo suyo cada poco para compararlas. Solo con `npm run dev`; sus textos van en espanol sin `src/i18n/`.
  */
 import * as Phaser from 'phaser';
-import { ENEMIES, MELISSA } from '../game/config/balance';
-import type { Enemy } from '../game/core/combat';
+import { CODE_RED, ENEMIES, MELISSA } from '../game/config/balance';
+import { enemyMaxHp, type Enemy } from '../game/core/combat';
 import type { Ambience } from '../game/view/ambience';
 import { BRAIN_DESIGN, BRAIN_DESIGNS, type BrainDesign } from '../game/view/brainArt';
 import { BrainView } from '../game/view/brainView';
 import { CHERNOBYL_DESIGN, CHERNOBYL_DESIGNS } from '../game/view/chernobylArt';
 import { ChernobylView } from '../game/view/chernobylView';
+import { CODE_RED_DESIGN, CODE_RED_DESIGNS } from '../game/view/codeRedArt';
+import { CodeRedView } from '../game/view/codeRedView';
 import { ELK_HUB, ELK_HUBS, type ElkHub } from '../game/view/elkClonerArt';
 import { DEPTH, perspective } from '../game/view/layout';
 import { MELISSA_DESIGN, MELISSA_DESIGNS } from '../game/view/melissaArt';
@@ -59,13 +61,21 @@ const CHERNOBYL_LOOKS = { lanes: [0, 2, 4], x: 6.9, labelX: 5.6, meltCol: 3, mel
 const CHERNOBYL_CYCLE = ['melt', 'forge', 'rage', 'calm'] as const;
 
 /**
+ * Donde va cada uno con las propuestas de Code Red (T-089, CE-07): uno por carril (0, 2 y 4), andando sin moverse de su sitio, con su
+ * rotulo a la izquierda; cada poco hacen todos a la vez lo siguiente de `CODE_RED_CYCLE` (sacar una oleada, dormirse con la marea
+ * baja, despertar con la alta, morder, enfurecerse y calmarse), para comparar. Creeper en el carril 3, para ver el tamano.
+ */
+const CODE_RED_LOOKS = { lanes: [0, 2, 4], x: 6.9, labelX: 5.5, creeperLane: 3, creeperX: 1.6, everyMs: 3000 } as const;
+const CODE_RED_CYCLE = ['wave', 'low', 'high', 'bite', 'rage', 'calm'] as const;
+
+/**
  * Los dos jefes en reposo, andando sin moverse de su sitio, en el carril de delante: Creeper y Elk Cloner con cada uno de
  * los aros del disquete (`ELK_HUBS`), el que usa el juego marcado.
  */
 export class BossLooksScene extends Phaser.Scene {
   private quality: QualityProfile = QUALITY_PROFILES.high;
   private zoom = false;
-  private show: BossLookShow = 'chernobyl';
+  private show: BossLookShow = 'codeRed';
   private ambience?: Ambience;
   private walkers: Array<{ enemy: Enemy; view: LabBossView; stride: number; anchor: number }> = [];
   private veilMs = 0;
@@ -78,7 +88,7 @@ export class BossLooksScene extends Phaser.Scene {
   init(data: Partial<BossLabData & { show: BossLookShow }>): void {
     this.quality = QUALITY_PROFILES[data.quality ?? 'high'];
     this.zoom = data.zoom ?? false;
-    this.show = data.show ?? 'chernobyl';
+    this.show = data.show ?? 'codeRed';
     this.walkers = [];
     this.veilMs = 0;
     this.broodMs = 0;
@@ -87,6 +97,8 @@ export class BossLooksScene extends Phaser.Scene {
     this.melissaStep = 0;
     this.chernobylMs = 0;
     this.chernobylStep = 0;
+    this.codeRedMs = 0;
+    this.codeRedStep = 0;
   }
 
   private statueMs = 0;
@@ -94,8 +106,14 @@ export class BossLooksScene extends Phaser.Scene {
   private melissaStep = 0;
   private chernobylMs = 0;
   private chernobylStep = 0;
+  private codeRedMs = 0;
+  private codeRedStep = 0;
 
   create(): void {
+    if (this.show === 'codeRed') {
+      this.createCodeReds();
+      return;
+    }
     if (this.show === 'chernobyl') {
       this.createChernobyls();
       return;
@@ -181,6 +199,56 @@ export class BossLooksScene extends Phaser.Scene {
       .text(at.x, at.y, 'Creeper, para comparar', { ...LABEL_STYLE, fontSize: '18px', resolution: this.quality.renderScale })
       .setOrigin(0.5, 0)
       .setDepth(DEPTH.floatText);
+  }
+
+  /** Las tres propuestas de Code Red (CE-07), una por carril, andando, y Creeper al lado para comparar el tamano. */
+  private createCodeReds(): void {
+    const focus = perspective.toScreen({ x: CODE_RED_LOOKS.x, y: 2.2 });
+    const { ambience, fx } = prepare(this, this.quality, this.zoom ? { ...focus, factor: 1.3 } : null);
+    this.ambience = ambience;
+    const add = (enemy: Enemy, view: LabBossView) => {
+      view.voiced = false;
+      this.walkers.push({ enemy, view, stride: 0, anchor: enemy.x });
+    };
+    const label = (x: number, y: number, title: string, chosen: boolean, originX: number) => {
+      const at = perspective.toScreen({ x, y });
+      this.add
+        .text(at.x, at.y, chosen ? `★ ${title}\nen el juego` : title, {
+          ...LABEL_STYLE,
+          color: chosen ? '#ffe27a' : '#ffffff',
+          fontSize: '20px',
+          align: 'right',
+          resolution: this.quality.renderScale,
+        })
+        .setOrigin(originX, 0.5)
+        .setDepth(DEPTH.floatText);
+    };
+    CODE_RED_DESIGNS.forEach((proposal, i) => {
+      const lane = CODE_RED_LOOKS.lanes[i];
+      const enemy = makeBoss('codeRed', lane, CODE_RED_LOOKS.x);
+      add(enemy, new CodeRedView(this, fx, enemy, false, 0, proposal.id));
+      label(CODE_RED_LOOKS.labelX, lane + 0.25, `Code Red ${proposal.letter} · ${proposal.short}`, proposal.id === CODE_RED_DESIGN, 1);
+    });
+    const creeper = makeBoss('creeper', CODE_RED_LOOKS.creeperLane, CODE_RED_LOOKS.creeperX);
+    add(creeper, bossView(this, fx, creeper, ELK_HUB, BRAIN_DESIGN, false));
+    label(CODE_RED_LOOKS.creeperX, CODE_RED_LOOKS.creeperLane + 1.1, 'Creeper, para comparar', false, 0.5);
+  }
+
+  /** Lo siguiente de `CODE_RED_CYCLE`, todos a la vez. Dormidos, no andan. */
+  private stepCodeReds(): void {
+    const step = CODE_RED_CYCLE[this.codeRedStep++ % CODE_RED_CYCLE.length];
+    for (const walker of this.walkers) {
+      const { view } = walker;
+      if (!(view instanceof CodeRedView)) continue;
+      if (step === 'wave') view.called();
+      else if (step === 'low' || step === 'high') view.turn(step);
+      else if (step === 'bite') view.chomp();
+      else {
+        const full = enemyMaxHp('codeRed');
+        walker.enemy = { ...walker.enemy, hp: step === 'rage' ? full * CODE_RED.enragedBelow * 0.8 : full };
+        if (step === 'rage') view.enraged();
+      }
+    }
   }
 
   /** Las tres propuestas de Chernobyl (CH-02), una por carril, andando, y Creeper al lado para comparar el tamano. */
@@ -343,6 +411,14 @@ export class BossLooksScene extends Phaser.Scene {
         this.stepChernobyls();
       }
     }
+    // Las de Code Red, lo suyo.
+    if (this.show === 'codeRed') {
+      this.codeRedMs += delta;
+      if (this.codeRedMs >= CODE_RED_LOOKS.everyMs) {
+        this.codeRedMs -= CODE_RED_LOOKS.everyMs;
+        this.stepCodeReds();
+      }
+    }
     // Las de Melissa hacen a la vez lo siguiente de su ciclo cada poco.
     if (this.show === 'melissa') {
       this.melissaMs += delta;
@@ -384,7 +460,9 @@ export class BossLooksScene extends Phaser.Scene {
         continue;
       }
       // Chernobyl (T-080) anda lentisimo: aqui, al triple, para que se le vean los pasos; fundiendo, quieto.
-      const pace = walker.enemy.kind === 'chernobyl' ? (walker.enemy.smelter?.melting ? 0 : 3) : 1;
+      // Code Red (T-089), con la marea baja, duerme.
+      const asleep = walker.enemy.kind === 'codeRed' && CODE_RED_CYCLE[(this.codeRedStep - 1) % CODE_RED_CYCLE.length] === 'low';
+      const pace = asleep ? 0 : walker.enemy.kind === 'chernobyl' ? (walker.enemy.smelter?.melting ? 0 : 3) : 1;
       walker.stride += (ENEMIES[walker.enemy.kind].speed * pace * delta) / 1000;
       walker.view.sync(walker.enemy, walker.stride);
     }

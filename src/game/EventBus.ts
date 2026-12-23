@@ -5,12 +5,14 @@
 import * as Phaser from 'phaser';
 import type { BossKind } from './core/combat';
 import type { CardId, MatchState } from './core/match';
+import type { StatusEffect } from './core/immunity';
 import type { OutbreakId } from './core/outbreaks';
 import type { ElementType } from './core/plants';
 import type { CarriedPower, PowerBlocker, PowerId } from './core/powers';
 import type { RoundPhase } from './core/rounds';
 import type { RunnerGift } from './core/runners';
 import type { SeedPayout } from './core/seeds';
+import type { TideStage } from './core/tide';
 import type { Upgrades } from './core/workshop';
 import type { Jobs } from './core/refuge';
 import type { ResearchId } from './core/research';
@@ -346,6 +348,11 @@ export interface BossInfo {
    * Null si el jefe no funde.
    */
   smelter: { melting: boolean; forging: boolean; spitting: boolean; rush: number | null } | null;
+  /**
+   * Code Red (T-089): si la marea esta alta o baja, lo que le queda (de 1 a 0, a saltos: `TIDE_STEPS` de `hud.ts`), lo que dura cada
+   * salto, para que la barra lo llene seguido, y si esta a punto de cambiar (`CODE_RED.warnMs`). Null si el jefe no tiene marea.
+   */
+  tide: { stage: TideStage; left: number; stepMs: number; turning: boolean } | null;
 }
 
 /**
@@ -374,6 +381,8 @@ export interface RoundInfo {
   prepSeconds: number | null;
   /** Cartas de la bandeja: las desbloqueadas. Las bloqueadas no se ven. */
   cards: CardId[];
+  /** Los efectos que ahora no le hacen nada a los enemigos (T-088); con la marea de Code Red baja (T-089), ninguno. */
+  immune: readonly StatusEffect[];
   /** Elementos que ya se pueden infundir (el fuego se siembra solo una ronda antes de poder infundirlo). */
   infusable: ElementType[];
   /** Aviso de una linea con el concepto nuevo de la ronda. */
@@ -446,6 +455,8 @@ export type InfoTone =
   | 'melissa'
   // Chernobyl, jefe del brote 7 (T-080): el metal al rojo sobre el carbon.
   | 'chernobyl'
+  // Code Red (T-089): el rosa de su espuma sobre granate.
+  | 'codeRed'
   // Muro de hielo del poder (T-021).
   | 'iceWall'
   // Los abrojos de Ada (T-081): la chapa de sus estrellas.

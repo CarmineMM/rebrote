@@ -1,8 +1,39 @@
 /**
- * Numeros de los jefes (T-059, regla 2): Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
+ * Numeros de los jefes (T-059, regla 2): Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
  *
  * La vida y el ataque de cada jefe como enemigo estan en `ENEMIES` (`enemies.ts`).
  */
+
+/**
+ * Lo propio de Code Red, la Marea Roja (T-089; CE-03 a CE-06 cerradas por Carmine el 22 y el 23 dic 2026), jefe del brote 8: su
+ * marea (`src/game/core/tide.ts`), que empieza alta en cuanto sale.
+ * - Pleamar (`highMs`): anda, muerde lo que lo para y saca una oleada por los cinco carriles cada `waveEveryMs`, de tropas de nivel
+ *   `level`. Las oleadas van por turnos: la que toca en `waves`, y vuelta a empezar.
+ * - Bajamar (`lowMs`): duerme. Ni anda, ni muerde, ni saca nada; nadie es inmune y nadie va acelerado por la ronda. La sobrecarga
+ *   sigue su regla.
+ * - Enfurecido (CE-06), con `enragedBelow` de su vida o menos: lo que dura la siguiente pleamar y la siguiente bajamar cambia, y sus
+ *   oleadas salen mas seguidas. No vuelve atras.
+ * - Un aviso (`warnMs`) antes de cada cambio.
+ * PROVISIONAL: se ajusta con `npm run sim`, y solo las oleadas (Carmine, 23 dic 2026).
+ */
+export const CODE_RED = {
+  /** Lo que dura cada pleamar y cada bajamar (CE-04 y CE-06). */
+  highMs: { calm: 16_000, enraged: 20_000 },
+  lowMs: { calm: 6_000, enraged: 5_000 },
+  /**
+   * Las oleadas, la perilla fina del combate: cada cuanto y de que. En calma, las de CE-04: una de cada tres, de acorazados.
+   * Enfurecido, mas duras que en CE-06 (una de cada tres cada 2,5 s, con las que un bot de nivel base 5 ganaba siempre): asi gana 6
+   * de 10. Es muy sensible: 5 centesimas de segundo mueven un 15 % las partidas ganadas. PROVISIONAL.
+   */
+  waveEveryMs: { calm: 3_500, enraged: 2_250 },
+  waves: { calm: ['worm', 'worm', 'armored'], enraged: ['armored', 'armored', 'armored', 'worm'] },
+  /** Nivel de sus tropas (Carmine, 22 dic 2026). */
+  level: 5,
+  /** CE-06: con esta fraccion de su vida o menos, se enfurece. */
+  enragedBelow: 0.5,
+  /** Lo que se adelanta el aviso a cada cambio. */
+  warnMs: 1_000,
+} as const;
 
 /**
  * Lo propio de Chernobyl, el Fundidor (T-080; CH-01 y CH-03 a CH-09 cerradas por Carmine el 16 dic 2026 con la

@@ -5,7 +5,8 @@
  *
  * `applyEffect` es el unico sitio por el que un efecto llega a un enemigo, venga de una semilla o de una mina. La primera vez que
  * un enemigo resiste cada efecto lo apunta (`Enemy.resisted`) y lo cuenta (`resisted`), para que la vista lo ensene una sola vez
- * por enemigo (IE-04). `immunitiesOf` lo pregunta a la partida y no al brote, para que un jefe pueda quitarla un rato.
+ * por enemigo (IE-04). `immunitiesOf` lo pregunta a la partida y no al brote, para que un jefe pueda quitarla un rato: Code Red, con la
+ * marea baja (T-089).
  */
 import type { CombatEvent } from './combatEvents';
 import type { Enemy } from './combat';
@@ -13,6 +14,8 @@ import { refreshBurn, refreshSlow, type BulletEffect } from './infusion';
 import type { MatchState } from './match';
 import { outbreakScript } from './outbreaks';
 import type { MineElement } from './plants';
+import type { RoundState } from './rounds';
+import { isLowTide } from './tide';
 
 /** Lo que un elemento deja encima de un enemigo: la quemadura (fuego) o la ralentizacion (hielo). */
 export type StatusEffect = 'burn' | 'slow';
@@ -24,8 +27,12 @@ export function isStatusEffect(value: unknown): value is StatusEffect {
   return value === 'burn' || value === 'slow';
 }
 
-/** A que son inmunes ahora los enemigos de la partida. Solo mira su brote: tener vencido el 8 no cambia los anteriores (regla 15). */
-export function immunitiesOf(match: Pick<MatchState, 'outbreak'>): readonly StatusEffect[] {
+/**
+ * A que son inmunes ahora los enemigos de la partida. Solo mira su brote: tener vencido el 8 no cambia los anteriores (regla 15). Con
+ * la marea de Code Red baja (T-089, CE-03), a nada: ni las tropas ni el. Sin `round`, lo que dice el brote.
+ */
+export function immunitiesOf(match: Pick<MatchState, 'outbreak'> & { readonly round?: Pick<RoundState, 'tide'> }): readonly StatusEffect[] {
+  if (isLowTide(match.round?.tide)) return [];
   return outbreakScript(match.outbreak).immuneTo ?? [];
 }
 

@@ -145,10 +145,10 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/config/balance/
 
-- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
+- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
 - `chernobylRounds.ts`: Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, con el Brick (T-079) y el jefe (T-080).
-- `codeRedRounds.ts`: Guion PROVISIONAL del brote 8, Code Red (T-087): sus 8 rondas, la marea, con las oleadas que la forman (`tide`).
+- `codeRedRounds.ts`: Guion del brote 8, Code Red (T-087; la ronda 8, con el jefe, T-089): sus 8 rondas, la marea, con las oleadas que la forman (`tide`).
 - `creeperRounds.ts`: Guion del brote 1, Creeper (T-007 a T-009, T-047): sus rondas, grupo a grupo.
 - `devices.ts`: Numeros de los ingenios de Ada (T-081, regla 2): la rueda dentada y los abrojos, especiales de un uso que se fabrican con engranajes en el Taller y se lanzan desde el panel izquierdo, como los inventos de Patty.
 - `elkClonerRounds.ts`: Guion del brote 2, Elk Cloner (T-025, T-026): sus rondas, grupo a grupo.
@@ -203,6 +203,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `speed.ts`: Velocidad del juego (T-048, ADR-0008).
 - `statue.ts`: Las reglas de ronda de los jefes que esperan en el tablero desde la ronda 1, puras (T-056: la estatua de Michelangelo; T-065: Melissa tras su escudo).
 - `statueTopple.ts`: Lo que pasa cuando un jefe dormido en el tablero se vacia (T-056, MI-03: la estatua de Michelangelo; T-065, ML-05: el escudo de Melissa): vuelve lleno, con un poco mas por cada pieza que dispara, y paga.
+- `tide.ts`: La marea de Code Red, la Marea Roja, jefe del brote 8 (T-089): cuando sube, cuando baja, las oleadas que trae y lo que apaga al bajar.
 - `variants.ts`: Tropas que vuelven en otro brote (T-041).
 - `workshop.ts`: El Taller de Ada (T-073, ADR-0031): las mejoras de los artilugios, que se pagan con engranajes (`gears.ts`) y valen para siempre.
 
@@ -215,6 +216,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/scenes/board/
 
+- `bossStages.ts`: Los jefes que ponen algo suyo en el tablero (T-089): `BossStages` junta la escoria de Chernobyl (`SmelterStage`) y la marea de Code Red (`TideStage`) para que la escena les pase el estado y los eventos en un solo sitio.
 - `coins.ts`: Monedas del tablero (`CoinDrops`, T-010, T-013): la del suelo que se recoge, la que vuela sola al saldo y su pista.
 - `deviceStage.ts`: Los ingenios de Ada en la escena del tablero (T-081): apuntarlos, usarlos y llevar sus vistas.
 - `hud.ts`: Lo que la escena del tablero cuenta al HUD (T-059, antes en `BoardScene.ts`): la ronda (`roundInfo`), la barra del jefe (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`).
@@ -226,14 +228,17 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `smelterStage.ts`: Chernobyl en la escena del tablero (T-080): pinta la escoria y la casilla que brilla, y anima en su vista lo que cuentan sus eventos.
 - `state.ts`: Piezas del estado de la escena del tablero: claves de casilla, pulsar, arrastrar, recolocar y lo que abre una ficha.
 - `stress.ts`: La prueba de rendimiento en desarrollo (tecla H, T-002), sin Phaser: siembra gratis las primeras columnas y suelta muchos gusanos con mucha vida (`STRESS`).
+- `tideStage.ts`: Code Red en la escena del tablero (T-089): `TideStage` lleva la marea del estado a la pantalla.
 - `tourBoard.ts`: Lo que un tour de ayuda senala en el tablero, pasado a la pagina (`tourBoardOf`), y sus dibujos (`tourArtOf`).
 
 ## src/game/sim/
 
 - `bot.ts`: Bots para simular un brote entero (T-026) sin pantalla: juegan con las reglas de `core` como lo haria un jugador que sabe lo que hace, para ajustar el guion y comprobar que el escudo importa.
+- `codeRed.sim.ts`: Simulacion del brote 8, Code Red, la Marea Roja (T-087, T-088 y T-089), con bots: `npm run sim`.
 - `deviceBot.ts`: Lo que hace el bot de la simulacion con los ingenios de Ada (T-081), con `devices` en su estilo (`bot.ts`): la partida trae la rueda dentada y los abrojos, y los usa como un jugador que sabe lo que hace, solo en el ataque.
 - `outbreaks.sim.ts`: Simulacion de los brotes con bots (T-026): no va con `npm test`, sino con `npm run sim`, porque tarda.
 - `smelterBot.ts`: Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda.
+- `tideBot.ts`: Lo que sabe el bot de la simulacion contra Code Red, la Marea Roja (T-089): guardar una mina de hielo para la bajamar, que es cuando el hielo frena, y sembrarla donde alcance a mas tropas.
 
 ## src/game/view/
 
@@ -243,6 +248,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `boardMarks.ts`: Marcas sobre el tablero que comparten las cartas (sembrar, infundir) y el arrastre para fusionar: casillas, areas y el rotulo que cuenta que pasara al soltar.
 - `boltView.ts`: Virote de la ballesta en vuelo (T-064, `BoltView`): cruza su carril y deja un destello en cada enemigo que atraviesa.
 - `bossBubble.ts`: Bocadillo de un jefe con lo que dice: sale con un salto, sigue a su cabeza y se va solo.
+- `bossTextures.ts`: Registra las texturas de los ultimos jefes (T-089): Melissa, Chernobyl y Code Red, cada uno con la propuesta del juego.
 - `bossView.ts`: Lo comun de los jefes (T-026): la vista de cada enemigo y la de su jefe si lo es (`createEnemyView`), el jefe que se prepara de cada brote (`createBossOmen`, `BossOmen`) y lo que grita cada uno al mandar a su escolta (`bossShouts`).
 - `brainArt.ts`: Arte de Brain, el Cerebro (T-039), jefe del brote 3, sin Phaser: lo registra `textures.ts` y lo colocan `brainView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
 - `brainView.ts`: Brain, el Cerebro (T-039), jefe del brote 3.
@@ -260,6 +266,12 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `chernobylOmen.ts`: Chernobyl preparandose a la derecha del jardin (T-080): `ChernobylOmen`, el `BossOmen` de su brote.
 - `chernobylTextures.ts`: Texturas de Chernobyl (T-080): las piezas del bicho (`chernobylArt.ts`) y lo que deja en el suelo (`slagArt.ts`).
 - `chernobylView.ts`: Vista de Chernobyl, el Fundidor (T-080): `ChernobylView`, que cumple `EnemyView`.
+- `codeRedArt.ts`: Arte de Code Red, la Marea Roja (T-089), jefe del brote 8, sin Phaser: las tres propuestas de CE-07 (`CODE_RED_DESIGNS`).
+- `codeRedFigure.ts`: El cuerpo de Code Red en pantalla (T-089): monta sus piezas (`codeRedArt.ts`) en un contenedor y las pone en postura.
+- `codeRedOmen.ts`: Code Red asomado a la derecha del jardin (T-089): `CodeRedOmen`, el `BossOmen` de su brote, desde la ronda 4.
+- `codeRedPortrait.ts`: La foto de Code Red (T-089) para la ficha, la ruta y el catalogo: `codeRedPieces` da sus piezas en reposo, con la marea alta y la propuesta del juego (`CODE_RED_DESIGN`), a `portrait.ts`.
+- `codeRedTextures.ts`: Texturas de Code Red (T-089): las piezas del jefe (`codeRedArt.ts`) y la orilla de la marea (`tideArt.ts`).
+- `codeRedView.ts`: Vista de Code Red, la Marea Roja (T-089): `CodeRedView`, que cumple `EnemyView`.
 - `creeperArt.ts`: Pintores del Creeper, sin Phaser (T-008, T-059, antes en `textures.ts`): la cabeza de monitor con sus caras y sus dos pantallas (`CREEPER_SCREEN`, `CREEPER_SCREENS`), los anillos y las rayas del gusano acelerado.
 - `creeperView.ts`: Creeper (T-008), jefe del brote 1.
 - `crossbowArt.ts`: Arte de la ballesta (T-064), el primer artilugio de Ada: su pintor (`paintCrossbow`) con la cuerda suelta o tensa, el virote que vuela (`paintBolt`) y el destello que deja en cada enemigo que atraviesa (`paintPierceFlash`).
@@ -312,6 +324,9 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `sleeperTextures.ts`: Texturas de los jefes que esperan en el tablero (T-056 y T-065): Michelangelo, la estatua (`michelangeloArt.ts`), y Melissa, la Mensajera (`melissaArt.ts`).
 - `spitView.ts`: Escupitajo del escupidor en vuelo (T-007): una gota de moco que sale bombeada de su boca y vuela a la izquierda por su carril, girando un poco, con una sombrita en el suelo.
 - `textures.ts`: Registro de todas las texturas del juego (`TEX`, `registerTextures`, `artInv`, `variantTexture`).
+- `tideArt.ts`: Arte de la marea de Code Red en el cesped (T-089), sin Phaser: un trozo de orilla (`paintShore`), la lengua de agua granate con su borde de espuma, uno por carril.
+- `tideTint.ts`: El color de las tropas con la marea de Code Red (T-089, CE-03): al bajar se les va el granate del brote (`troopTint.ts`) y se ven como en el suyo; al subir les vuelve.
+- `tideView.ts`: La marea de Code Red en el cesped (T-089): `TideShore`.
 - `titleCover.ts`: Portada del menu de inicio (T-011, I-01 e I-12): Creeper, algunos gusanos y plantas en plena batalla sobre el cesped, a la izquierda, bajo el titulo.
 - `tourSpots.ts`: Que se senala en el tablero en cada paso de un tour de ayuda (T-013, ADR-0012).
 - `troopArt.ts`: Arte de las tropas del brote 2 (T-025), sin Phaser: lo que no es el cuerpo de gusano de siempre.

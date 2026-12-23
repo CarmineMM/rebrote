@@ -165,10 +165,10 @@ import {
   type MorrisDesign,
   type MorrisMood,
 } from './morrisArt';
-import { registerMelissaTextures, registerStatueTextures } from './sleeperTextures';
+import { registerStatueTextures } from './sleeperTextures';
 import { registerBrickTextures } from './brickTextures';
 import { registerResistTextures } from './resistArt';
-import { registerChernobylTextures } from './chernobylTextures';
+import { registerBossTextures } from './bossTextures';
 
 /**
  * Arte hecho por codigo (ADR-0004): todo se pinta con Canvas 2D una sola vez al arrancar
@@ -789,9 +789,8 @@ export function registerTextures(scene: Phaser.Scene, scale = 1, look: CrossbowL
   registerBrainTextures(scene);
   registerMorrisTextures(scene);
   registerStatueTextures(scene);
-  registerMelissaTextures(scene);
   registerBrickTextures(scene);
-  registerChernobylTextures(scene);
+  registerBossTextures(scene);
 }
 
 // ---------------------------------------------------------------------------
