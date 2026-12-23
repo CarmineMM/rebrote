@@ -539,7 +539,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `TitleScreen.tsx`: Menu de inicio (T-011): el titulo (`TitleScreen`, con `TitleLogo`) y el menu (`TitleMenu`) con Continuar, Invernadero, Opciones, Creditos, jugadores y la ayuda para instalar, segun lo guardado y el progreso del jugador activo.
 - `UnlockModal.tsx`: Aviso de lo desbloqueado al empezar una ronda (T-009, `UnlockModal`): "¡YA LO TIENES!" con una tarjeta por cosa nueva.
 - `VictoryScreen.tsx`: Victoria de un brote (T-008; por brote desde T-018): se superaron sus rondas y se atrapo a su jefe en la ultima.
-- `hudFit.ts`: En el movil en horizontal la ronda ("Ronda 9 de 9") va en la primera fila del HUD, entre la bandeja y los corazones.
+- `hudFit.ts`: Si la ronda cabe en la primera fila del HUD, entre la bandeja y los marcadores (vidas, saldo, velocidad y pausa).
 - `keyboardArea.ts`: El teclado en pantalla (T-033).
 - `levelPanelPlace.ts`: Donde va el panel de nivel (`placeLevelPanel`): elige el lado de la planta (`PanelSide`) donde cabe sin salirse de la pagina ni tapar lo importante, en coordenadas de pagina (`PageRect`), con su flechita (`PANEL_ARROW`).
 - `outbreakName.ts`: Nombre del jefe del brote, en el idioma de `t`: el del enemigo que es su jefe o, si el brote esta en preparacion y su jefe aun no es un enemigo del juego (T-024), el de `outbreak.comingBoss`.

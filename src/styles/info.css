@@ -165,6 +165,42 @@
   .round-info { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
   .boss-bar { flex-basis: 100%; max-width: min(380px, calc(100vw - 32px)); }
 }
+/* Y por encima, solo cuando no cabe (`useHudFit`): cinco cartas en un portatil, o cuatro con la barra del jefe. */
+@media (min-width: 1251px) and (min-height: 561px) {
+  .hud.is-tight { grid-template-columns: auto 1fr auto; grid-template-areas: 'tray . right' 'round round round'; }
+  .hud.is-tight .round-info { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+  .hud.is-tight .boss-bar { flex-basis: 100%; max-width: 380px; }
+  /* La linea del hielo (T-088) va debajo de esa segunda fila, y mientras dura el aviso de la ronda, que cae ahi mismo, espera. */
+  .hud.is-tight .seed-tray { z-index: 1; }
+  .hud.is-tight .card-note { top: calc(100% + 84px); }
+  .hud.is-tight:has(.round-notice) .card-note { visibility: hidden; }
+}
+/*
+ * Tableta en horizontal o ventana mediana (1024 x 768): las cartas encogen lo justo para que quepan los marcadores y se
+ * reparten a partes iguales lo que queda. 450 px son los margenes, las separaciones, el borde de la bandeja y los marcadores
+ * con un saldo de cinco cifras; 8, el hueco entre cartas. Depende del ancho y de cuantas hay, no del saldo: asi la bandeja no
+ * baila. La carta en la que el nombre ya no cabe entero se queda con el dibujo y el precio, como en el movil.
+ */
+@media (min-width: 861px) and (max-width: 1250px) and (min-height: 561px) {
+  .seed-tray { --cards: 3; --card-w: min(141px, calc((100vw - 450px) / var(--cards) - 8px)); }
+  .seed-tray:has(> .card-slot:nth-child(4)) { --cards: 4; }
+  .seed-tray:has(> .card-slot:nth-child(5)) { --cards: 5; }
+  .card-slot { container-type: inline-size; width: var(--card-w); }
+  /* La linea del hielo, debajo de la segunda fila (la ronda), como arriba. */
+  .seed-tray { z-index: 1; }
+  .card-note { top: calc(100% + 84px); }
+  .hud:has(.round-notice) .card-note { visibility: hidden; }
+  @container (max-width: 132px) {
+    .card-label { display: none; }
+    .card-cost { grid-row: 1 / span 2; grid-column: 2; white-space: normal; text-align: center; }
+  }
+  @container (max-width: 100px) {
+    .card { --card-icon-zoom: 0.7; column-gap: 4px; padding: 3px 5px 3px 4px; }
+    .card-cost { font-size: 0.8rem; }
+    .card-cost.is-multiplied { font-size: 0.7rem; }
+    .card-no-slow { top: 1px; right: 1px; width: 14px; height: 14px; }
+  }
+}
 
 /*
  * HUD compacto: con tres cartas (T-005), en un movil en horizontal no cabian bandeja, vidas, saldo y pausa. Tambien en
