@@ -733,6 +733,14 @@ export const en: Dictionary = {
       chernobyl: {
         door: 'That’s no worm. That’s a door with legs.',
         plate: 'Seeds bounce off the plate. A bolt doesn’t.',
+        thumb: 'See the tower? Not long ago I could hide it behind my thumb. Not today.',
+        cables: 'More and more cables on the ground. And they all lead there.',
+      },
+      codeRed: {
+        noShiver: 'Ice won’t even make these shiver. I’d try fire.',
+        hum: 'You can hear the tower now. It hums like an old fridge.',
+        sheKnows: 'If she’s up there, she already knows we’re coming.',
+        knock: 'Let her. After this one, we knock on her door.',
       },
     },
     closeRemark: 'Close the comment',

@@ -2,7 +2,7 @@
 
 Diseño del 22 dic 2026. Carmine pidió reutilizar la sobrecarga del brote 4, estrenar la inmunidad a efectos (aquí, a la ralentización), usar solo gusanos, acorazados y Bricks, todos de nivel 5, y que el jefe se asome a la derecha desde la ronda 4 acelerando a sus tropas, un 50 % más en las dos últimas. Lo construyen T-087 a T-090. Lo marcado "propuesta" está por aprobar; los números son un punto de partida y se ajustan con `npm run sim`.
 
-**Estado:** en el juego desde T-089 (0.32.0), que trajo a su jefe y lo abrió en la ruta. Sus 8 rondas llegaron con T-087 (0.31.10) y la inmunidad a la ralentización, con T-088 (0.31.11). Faltan los comentarios de Boxer y Ada (T-090).
+**Estado:** en el juego desde T-089 (0.32.0), que trajo a su jefe y lo abrió en la ruta. Sus 8 rondas llegaron con T-087 (0.31.10) y la inmunidad a la ralentización, con T-088 (0.31.11). Los comentarios de Boxer y Ada, con T-090 (0.32.1).
 
 ## Idea
 

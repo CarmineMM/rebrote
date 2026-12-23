@@ -111,6 +111,47 @@ describe('Patty y Ada, sobre el Brick (T-079)', () => {
   });
 });
 
+describe('se acerca la torre (T-090)', () => {
+  it('Boxer y Ada en las rondas 4 y 6 del brote 7, detras de los del Brick', () => {
+    expect(remarkAt(at(3, 'prep', 'chernobyl'), [])).toEqual({ id: 'thumb', round: 3, speaker: 'boxer', expression: 'normal' });
+    expect(remarkAt(at(5, 'prep', 'chernobyl'), [])).toEqual({ id: 'cables', round: 5, speaker: 'ada', expression: 'doubtful' });
+  });
+
+  it('en el brote 8, en las rondas 1, 2, 5 y 7; en la 4, la primera con Code Red a la vista, solo la viñeta', () => {
+    expect((REMARKS.codeRed ?? []).map(({ round, speaker, expression }) => [round + 1, speaker, expression])).toEqual([
+      [1, 'ada', 'doubtful'],
+      [2, 'boxer', 'normal'],
+      [5, 'ada', 'normal'],
+      [7, 'boxer', 'happy'],
+    ]);
+    expect(bossFirstSeenRound('codeRed')).toBe(3);
+    expect(remarkAt(at(3, 'prep', 'codeRed'), [])).toBeNull();
+  });
+
+  it.each(LANGUAGES)('%s: a la IA no se la llama por su nombre, que se descubre al vencer al brote 9 (MC-12)', (language) => {
+    for (const { outbreak, remark } of all) expect(remarkText(text(language), outbreak, remark, null)).not.toMatch(/moira/i);
+  });
+
+  it('dicen lo del guion en los dos idiomas', () => {
+    const say = (language: 'es' | 'en', outbreak: OutbreakId) =>
+      (REMARKS[outbreak] ?? []).filter((remark) => outbreak !== 'chernobyl' || remark.round > 2).map((remark) => remarkText(text(language), outbreak, remark, null));
+    expect(say('es', 'chernobyl')).toEqual(['¿Veis la torre? Hace nada la tapaba con el pulgar. Hoy ya no.', 'Cada vez hay más cables por el suelo. Y todos van hacia allí.']);
+    expect(say('es', 'codeRed')).toEqual([
+      'A estos el hielo ni les hace tiritar. Yo probaría con fuego.',
+      'Ya se oye la torre. Zumba como una nevera vieja.',
+      'Si ella está ahí arriba, ya sabe que venimos.',
+      'Que lo sepa. Después de este, llamamos a su puerta.',
+    ]);
+    expect(say('en', 'chernobyl')).toEqual(['See the tower? Not long ago I could hide it behind my thumb. Not today.', 'More and more cables on the ground. And they all lead there.']);
+    expect(say('en', 'codeRed')).toEqual([
+      'Ice won’t even make these shiver. I’d try fire.',
+      'You can hear the tower now. It hums like an old fridge.',
+      'If she’s up there, she already knows we’re coming.',
+      'Let her. After this one, we knock on her door.',
+    ]);
+  });
+});
+
 describe('los textos de los comentarios (T-043)', () => {
   it.each(LANGUAGES)('%s: cada uno tiene su texto, corto', (language) => {
     const t = text(language);

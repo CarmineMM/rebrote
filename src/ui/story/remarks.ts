@@ -28,6 +28,8 @@ export interface Remark {
  * jugador y propone salir; Patty duda un poco y se va convenciendo (T-043). El brote 5, el primero del viaje: Patty avisa
  * de que afuera no hay que confiarse (T-057), en la ronda 2 porque la 1 la abre la cinematica de la salida. El brote 6, Ada
  * y Patty sobre Melissa (T-065). El brote 7, el Brick (T-079): Patty lo ve llegar en la ronda 1 y Ada da la pista en la 3.
+ * Y se acerca la torre (T-090): Boxer y Ada lo van notando al final del 7 y durante el 8, cuya ronda 4 es de la viñeta de
+ * Boxer sobre Code Red. La de la ronda 1 del 8 es ademas una pista: el hielo no frena.
  */
 export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> = {
   morris: [
@@ -47,6 +49,14 @@ export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> =
   chernobyl: [
     { id: 'door', round: 0, speaker: 'patty', expression: 'doubtful' },
     { id: 'plate', round: 2, speaker: 'ada', expression: 'happy' },
+    { id: 'thumb', round: 3, speaker: 'boxer', expression: 'normal' },
+    { id: 'cables', round: 5, speaker: 'ada', expression: 'doubtful' },
+  ],
+  codeRed: [
+    { id: 'noShiver', round: 0, speaker: 'ada', expression: 'doubtful' },
+    { id: 'hum', round: 1, speaker: 'boxer', expression: 'normal' },
+    { id: 'sheKnows', round: 4, speaker: 'ada', expression: 'normal' },
+    { id: 'knock', round: 6, speaker: 'boxer', expression: 'happy' },
   ],
 };
 

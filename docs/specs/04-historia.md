@@ -311,11 +311,24 @@ Decidido por Carmine el 22 dic 2026:
 - La cinemática acaba mandándolos a la ciudad, a por el segundo centro.
 - Hasta el brote 9 no cambia el escenario, aunque hayan llegado a la torre.
 
-Lo que sigue lo aprobó Carmine el 23 dic 2026, menos los comentarios de T-090, que siguen como propuesta (HV-01).
+Lo que sigue lo aprobó Carmine el 23 dic 2026.
 
-### Se acerca la torre (propuesta, T-090)
+### Se acerca la torre (hecho, T-090)
 
-Seis comentarios de una línea, sin parar el juego: brote 7, rondas 4 y 6; brote 8, rondas 1, 2, 5 y 7. El guion, en `../tasks/T-090-se-acerca-la-torre.md` (HV-01). El de la ronda 1 del brote 8 es también una pista: el hielo no frena.
+Seis comentarios de una línea (`REMARKS`), sin parar el juego y solo la primera vez, también al rejugar un brote ya vencido (HV-02). El escenario no cambia (HV-03).
+
+| Brote | Ronda | Quién (cara) | Español | Inglés |
+|---|---|---|---|---|
+| 7 | 4 (`story.remarks.chernobyl.thumb`) | Boxer (normal) | "¿Veis la torre? Hace nada la tapaba con el pulgar. Hoy ya no." | "See the tower? Not long ago I could hide it behind my thumb. Not today." |
+| 7 | 6 (`cables`) | Ada (dudosa) | "Cada vez hay más cables por el suelo. Y todos van hacia allí." | "More and more cables on the ground. And they all lead there." |
+| 8 | 1 (`story.remarks.codeRed.noShiver`) | Ada (dudosa) | "A estos el hielo ni les hace tiritar. Yo probaría con fuego." | "Ice won't even make these shiver. I'd try fire." |
+| 8 | 2 (`hum`) | Boxer (normal) | "Ya se oye la torre. Zumba como una nevera vieja." | "You can hear the tower now. It hums like an old fridge." |
+| 8 | 5 (`sheKnows`) | Ada (normal) | "Si ella está ahí arriba, ya sabe que venimos." | "If she's up there, she already knows we're coming." |
+| 8 | 7 (`knock`) | Boxer (contento) | "Que lo sepa. Después de este, llamamos a su puerta." | "Let her. After this one, we knock on her door." |
+
+- El de la ronda 1 del brote 8 es también una pista: el hielo no frena. No nombra controles.
+- En la ronda 4 del brote 8 no hay comentario: es la de la viñeta de Boxer sobre Code Red.
+- A la IA se la llama "ella": su nombre se descubre al vencer al brote 9.
 
 ### Los tres centros (decidido, H-20)
 
