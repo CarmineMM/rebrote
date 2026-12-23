@@ -54,7 +54,7 @@ De menos a más daño, mezclando dos cosas: lo que le hizo a los equipos y lo qu
 
 Después de estos cuatro brotes, la historia pasa de la defensa al ataque y cambia el escenario (decidido el 21 nov 2026, ver `04-historia.md`). Por eso los cuatro tienen que dejar al jugador con todas las piezas básicas en la mano.
 
-Los cuatro comparten la música de ronda y la del jefe (T-015, `MUSIC_STAGES`) y el escenario, el jardín del refugio. Desde T-054 (ADR-0028), la música y el escenario van por actos (`ACTS`, `src/game/core/acts.ts`): desde el brote 5, el viaje se juega afuera, en el campo abierto con la placa reconquistada, con su música de ronda, más heroica (T-055).
+Los cuatro comparten la música de ronda y la del jefe (T-015, `MUSIC_STAGES`) y el escenario, el jardín del refugio. Desde T-054 (ADR-0028), la música y el escenario van por actos (`ACTS`, `src/game/core/acts.ts`): desde el brote 5, el viaje se juega afuera, en el campo abierto con la placa reconquistada, con su música de ronda, más heroica (T-055), y desde el brote 10, la ciudad, con la suya (T-097).
 
 **Nivel de las plantas (T-035, decidido por Carmine el 22 nov 2026).** Durante los cuatro brotes de la defensa el tope de nivel de las disparadoras se queda en 5. Se decidió que en el brote 5, el primero del ataque, Patty contara que las plantas ya pueden llegar al nivel 10; el 9 dic 2026 Carmine lo dejó en suspenso: el tope sigue en 5, también en el brote 5, hasta que diga el nuevo máximo. Cuando lo diga, se pone `levelCap` en la ronda que toque y su presentador (`presenter`). **Desde T-083 (Carmine, 16 dic 2026)** el tope sube al 10 con una investigación, "Disparadoras hasta el nivel 10", en la mesa de investigación del Invernadero: 5000 semillas (3000 hasta 0.31.8), abierta al vencer a Melissa, y vale en todos los brotes (sustituye a B7-05, que lo subía al acabar el brote 8). El nivel de los enemigos de los brotes 3 en adelante se pregunta a Carmine antes de escribir sus tablas (en los brotes 1 y 2, como mucho el 9, y el 10 solo los aliados de los jefes).
 
@@ -78,7 +78,7 @@ Desde el brote 5 el jugador está fuera del refugio (decidido el 9 dic 2026). El
 
 | Tramo | Brotes | Escenario |
 |---|---|---|
-| La ciudad, el arco más largo | 10 a 19 | "La ciudad que se recupera" (T-097) |
+| La ciudad, el arco más largo | 10 a 19 | "La ciudad que se recupera", al amanecer (T-097, 0.33.8) |
 | La tercera torre | 20 a 23 | Por decidir |
 | El final | 24 y 25, los dos guardias, y Moira | Por diseñar |
 
@@ -86,7 +86,7 @@ Desde el brote 10 hay tropas nuevas; de las de antes solo vuelve el Brick. En el
 
 | Brote | Jefe | Estado | Qué aporta |
 |---|---|---|---|
-| 10 | Sasser, el Apagón | En preparación desde T-099 (0.33.7; `15-brote-10-sasser.md`): 8 rondas y 700 monedas al empezar, presentado por Ada, sin reinicios ni jefe todavía (T-097 y T-100 a T-102). Las tropas de la ciudad, con su color, del nivel 1 al 3, la escolta en el 4 y el Brick cuatro por encima (decidido) | La ciudad, las tropas nuevas y el reinicio: lo que cae mientras Sasser cuenta se levanta. Al vencerlo se destapa el Tirachinas en la mesa de investigación |
+| 10 | Sasser, el Apagón | En preparación desde T-099 (0.33.7; `15-brote-10-sasser.md`): 8 rondas y 700 monedas al empezar, presentado por Ada, sin reinicios ni jefe todavía (T-100 a T-102). El escenario, la música y el tramo de la ruta ya están (T-097, 0.33.8). Las tropas de la ciudad, con su color, del nivel 1 al 3, la escolta en el 4 y el Brick cuatro por encima (decidido) | La ciudad, las tropas nuevas y el reinicio: lo que cae mientras Sasser cuenta se levanta. Al vencerlo se destapa el Tirachinas en la mesa de investigación |
 
 ## Lo desbloqueado vale hacia atrás (norma, decidida el 22 nov 2026)
 

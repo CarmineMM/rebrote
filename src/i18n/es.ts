@@ -289,6 +289,12 @@ export const es = {
     locked: (boss: string) => `Bloqueado: se abre al vencer a ${boss}`,
     final: '???',
     finalHint: 'El final del camino',
+    /** La primera torre, vencido Nimda: sigue junto a su brote, apagada (T-097). */
+    towerDown: 'Apagada',
+    tower: 'Torre vacía',
+    /** El final de la ruta desde entonces: las torres que le quedan a la IA, a lo lejos (T-097, TA-04). */
+    towersLeft: (count: number) => `${count === 2 ? 'Dos' : count} torres`,
+    towersHint: 'A lo lejos',
     boss: (name: string, rounds: number) => `Jefe: ${name} · ${rounds} rondas`,
     saved: (round: number, total: number) => `Partida a medias: ronda ${round} de ${total}`,
     play: 'Jugar',
@@ -298,9 +304,9 @@ export const es = {
     hint: 'Toca un lugar del camino para verlo.',
     keys: '← → para moverte por el camino · Esc para volver',
     /** Rotulo de cada tramo de la ruta (T-058, RS-02): los actos de la historia (`ACTS`). Nunca "mundo". */
-    acts: { defense: 'El refugio', journey: 'El viaje' },
+    acts: { defense: 'El refugio', journey: 'El viaje', city: 'La ciudad' },
     /** Cartel de la puerta que lleva a cada tramo (T-058): la del refugio, entre el brote 4 y el 5. */
-    gates: { journey: 'Saliendo del refugio' },
+    gates: { journey: 'Saliendo del refugio', city: 'Camino de la ciudad' },
     /** La puerta, cerrada: se abre al vencer al ultimo jefe de dentro (RS-03). */
     gateClosed: (boss: string) => `Puerta cerrada: se abre al vencer a ${boss}`,
     gateOpen: 'Puerta abierta',
@@ -2153,7 +2159,7 @@ export const es = {
     music: 'Música',
     musicTitle: (title: string) => `«${title}»`,
     musicBy: (author: string) => `de ${author}`,
-    musicFor: { menu: 'menús', round: 'rondas', boss: 'jefes', heroic: 'historia', journey: 'rondas del viaje' },
+    musicFor: { menu: 'menús', round: 'rondas', boss: 'jefes', heroic: 'historia', journey: 'rondas del viaje', city: 'rondas de la ciudad' },
     tech: 'Hecho con',
     thanks: '¡Gracias por jugar!',
     legal:

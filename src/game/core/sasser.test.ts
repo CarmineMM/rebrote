@@ -41,9 +41,14 @@ describe('brote 10 en preparacion (T-099)', () => {
     expect(outbreakFromParam(SASSER)).toBe(SASSER);
   });
 
-  it('en la ruta sale por llegar, detras de Nimda, y el aviso de beta sigue saliendo al vencer a Nimda', () => {
+  it('en la ruta sale por llegar, detras de Nimda y de la torre apagada (T-097), y el aviso de beta sigue saliendo al vencer a Nimda', () => {
     expect(isOutbreakOpen(SASSER, BEFORE)).toBe(false);
-    expect(routeStops(BEFORE).slice(-3)).toEqual([{ kind: 'outbreak', id: 'nimda', standing: 'defeated', current: false }, { kind: 'soon', number: 10 }, { kind: 'final' }]);
+    expect(routeStops(BEFORE).slice(-4)).toEqual([
+      { kind: 'outbreak', id: 'nimda', standing: 'defeated', current: false },
+      { kind: 'tower', act: 'journey' },
+      { kind: 'soon', number: 10 },
+      { kind: 'final', act: 'city', towers: 2 },
+    ]);
     expect(lastOutbreak()).toBe('nimda');
     expect(reachedEnd(BEFORE)).toBe(true);
   });

@@ -2,14 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { OUTBREAKS } from '../config/balance';
 import { ACTS } from '../core/acts';
 import type { Ctx } from './canvasKit';
+import { ASPHALT_FLOOR } from './floors/asphalt';
 import { FLOOR_GRIDS } from './floors/design';
 import { RECLAIMED_FLOOR } from './floors/reclaimed';
 import { LANDSCAPE_DESIGNS, LANDSCAPE_NAMES } from './landscapes/catalog';
+import { CITY_LANDSCAPE, CITY_SKYLINE } from './landscapes/city';
 import { FIELD_LANDSCAPE } from './landscapes/field';
 import { GARDEN_LANDSCAPE } from './landscapes/garden';
-import { SKY_HEIGHT } from './landscapes/landKit';
+import { LAND_TOP, SKY_HEIGHT } from './landscapes/landKit';
 import { WORLD } from './layout';
-import { GARDEN_SCENERY, OUTSIDE_SCENERY, SCENERY_OF_ACT, coverScenery, sceneryOf } from './scenery';
+import { CITY_SCENERY, GARDEN_SCENERY, OUTSIDE_SCENERY, SCENERY_OF_ACT, coverScenery, sceneryOf } from './scenery';
 
 /** Un lienzo de mentira: acepta todo y no pinta nada (los tests corren sin canvas). */
 function fakeCtx(): Ctx {
@@ -39,6 +41,13 @@ describe('escenario de cada brote (T-054)', () => {
     expect(OUTSIDE_SCENERY.landscape).toBe(FIELD_LANDSCAPE);
   });
 
+  it('los brotes 5 a 9 siguen afuera y el 10 se juega en la ciudad: su calle de asfalto con raices (T-097, TA-02)', () => {
+    for (const id of ['michelangelo', 'melissa', 'chernobyl', 'codeRed', 'nimda'] as const) expect(sceneryOf(id)).toBe(OUTSIDE_SCENERY);
+    expect(sceneryOf('sasser')).toBe(CITY_SCENERY);
+    expect(CITY_SCENERY.floor).toBe(ASPHALT_FLOOR);
+    expect(CITY_SCENERY.landscape).toBe(CITY_LANDSCAPE);
+  });
+
   it('cada acto tiene su escenario, y uno distinto del de los demas', () => {
     const ids = ACTS.map((act) => SCENERY_OF_ACT[act.id].id);
     expect(new Set(ids).size).toBe(ACTS.length);
@@ -54,6 +63,12 @@ describe('escenario de la portada (ES5-03, a)', () => {
     expect(coverScenery([])).toBe(GARDEN_SCENERY);
     expect(coverScenery(['creeper', 'elkCloner', 'brain'])).toBe(GARDEN_SCENERY);
     expect(coverScenery(['creeper', 'elkCloner', 'brain', 'morris'])).toBe(OUTSIDE_SCENERY);
+  });
+
+  it('la ciudad en cuanto se vence a Nimda, no antes (T-097)', () => {
+    const before = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed'];
+    expect(coverScenery(before)).toBe(OUTSIDE_SCENERY);
+    expect(coverScenery([...before, 'nimda'])).toBe(CITY_SCENERY);
   });
 });
 
@@ -91,6 +106,22 @@ describe('paisajes (T-054)', () => {
       expect(life.tower.y, id).toBeLessThan(SKY_HEIGHT);
       expect(life.tower.y, id).toBeGreaterThan(SKY_HEIGHT - 40);
     }
+  });
+
+  it('la luz de un paisaje (T-097): cada una con su clave y con el sol en el cielo; la del jardin y el campo es la de siempre', () => {
+    const skies = LANDSCAPE_DESIGNS.flatMap(({ sky }) => (sky ? [sky] : []));
+    expect(new Set(skies.map((sky) => sky.id)).size).toBe(skies.length);
+    for (const { sun } of skies) {
+      expect(sun.y).toBeGreaterThan(WORLD.top);
+      expect(sun.y).toBeLessThan(SKY_HEIGHT);
+    }
+    expect(CITY_LANDSCAPE.sky).toBeDefined();
+    expect(GARDEN_LANDSCAPE.sky).toBeUndefined();
+    expect(FIELD_LANDSCAPE.sky).toBeUndefined();
+  });
+
+  it('los edificios de la ciudad caben en la textura del terreno: ni salen cortados ni tapan el cielo de las voladoras (T-097)', () => {
+    for (const tower of CITY_SKYLINE) expect(tower.top - 3).toBeGreaterThanOrEqual(LAND_TOP);
   });
 
   it('el arbol del refugio solo esta en el jardin', () => {

@@ -52,11 +52,11 @@ describe('brote 9 con su jefe (T-092 y T-094)', () => {
   it('se abre en la ruta al vencer a Code Red, y no antes; el aviso de beta pasa a salir tras vencerlo a el', () => {
     expect(isOutbreakOpen(NIMDA, BEFORE.filter((id) => id !== 'codeRed'))).toBe(false);
     expect(isOutbreakOpen(NIMDA, BEFORE)).toBe(true);
-    expect(routeStops(BEFORE).slice(-4)).toEqual([
+    // Tras el, solo la torre: el brote 10 no se ensena hasta vencerlo, para no contar que no era la ultima (T-097).
+    expect(routeStops(BEFORE).slice(-3)).toEqual([
       { kind: 'outbreak', id: 'codeRed', standing: 'defeated', current: false },
       { kind: 'outbreak', id: NIMDA, standing: 'open', current: true },
-      { kind: 'soon', number: 10 },
-      { kind: 'final' },
+      { kind: 'final', act: 'journey', towers: 1 },
     ]);
     expect(lastOutbreak()).toBe(NIMDA);
   });

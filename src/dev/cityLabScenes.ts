@@ -111,7 +111,7 @@ export class CityShowScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { ambience, fx, fit } = prepareCity(this, this.quality, () => this.lookAtRow());
+    const { ambience, fx, fit } = prepareCity(this, this.quality, () => this.lookAtRow(), this.options.light);
     this.refit = fit;
     this.ambience = ambience;
     this.fx = fx;
@@ -296,7 +296,7 @@ export class CitySilhouetteScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { fx } = prepareCity(this, this.quality, () => this.closeUp(), false);
+    const { fx } = prepareCity(this, this.quality, () => this.closeUp(), null);
     this.add.rectangle(WORLD.left, WORLD.top, WORLD.width, WORLD.height, SILHOUETTE.paper).setOrigin(0).setDepth(-1);
     for (const role of CITY_ROLES) {
       const lane = SILHOUETTE.lanes[role];

@@ -14,19 +14,16 @@ import { CITY_DESIGNS, CITY_TROOPS } from '../game/view/cityTroops/catalog';
 import type { CityDesignId, CityRole } from '../game/view/cityTroops/design';
 import { registerCityTextures } from '../game/view/cityTroops/textures';
 import { Effects } from '../game/view/effects';
-import { RECLAIMED_FLOOR } from '../game/view/floors/reclaimed';
-import { CITY_LANDSCAPE } from '../game/view/landscapes/city';
 import { DEPTH, SCENERY, WORLD, perspective } from '../game/view/layout';
 import type { QualityLevel, QualityProfile } from '../game/view/quality';
-import type { Scenery } from '../game/view/scenery';
+import { CITY_SCENERY, type Scenery } from '../game/view/scenery';
 import { TEX, artInv, registerTextures } from '../game/view/textures';
 
 export const CITY_LAB_SCENES = { cityShow: 'citylab-show', citySilhouette: 'citylab-silhouette', cityBoard: 'citylab-board' } as const;
 
-/** Las luces de la ciudad (LC-02): el dia de siempre, el amanecer del brote 10, la lluvia y la noche. */
-export type CityLight = 'day' | 'dawn' | 'rain' | 'night';
+/** Las luces de la ciudad (LC-02): el amanecer, que es la del juego (T-097), y dos de prueba, la lluvia y la noche. */
+export type CityLight = 'dawn' | 'rain' | 'night';
 export const CITY_LIGHTS: ReadonlyArray<readonly [CityLight, string]> = [
-  ['day', 'Día'],
   ['dawn', 'Amanecer'],
   ['rain', 'Lluvia'],
   ['night', 'Noche'],
@@ -56,7 +53,7 @@ export const CITY_CHOSEN: CityPicks = {
 };
 
 export const CITY_LAB_DEFAULTS: CityLabOptions = {
-  light: 'day',
+  light: 'dawn',
   level: 1,
   picks: CITY_CHOSEN,
   crowd: false,
@@ -71,13 +68,14 @@ export interface CityLabData {
 /** Con que reglas se mueve cada tropa: las suyas (T-098) o, la que dispara de lejos, que aun no las tiene, las del escupidor. */
 export const STAND_IN: Readonly<Record<CityRole, EnemyKind>> = { common: 'capper', armored: 'lid', sprayer: 'sprayer', spotter: 'spitter' };
 
-const CITY_SCENERY: Scenery = { id: 'lab-city', landscape: CITY_LANDSCAPE, floor: RECLAIMED_FLOOR, grid: 'hinted' };
+/** La ciudad con el cielo de siempre, sin amanecer: la que tinen la lluvia y la noche. */
+const GREY_CITY: Scenery = { ...CITY_SCENERY, landscape: { ...CITY_SCENERY.landscape, sky: undefined } };
 
 /**
- * Prepara texturas, camara y ciudad. `onFit` se llama cada vez que se coloca la camara, para
- * acercarla; `fit` la vuelve a colocar.
+ * Prepara texturas, camara y ciudad con su luz (`null`, sin decorado). `onFit` se llama cada vez que se coloca la camara,
+ * para acercarla; `fit` la vuelve a colocar.
  */
-export function prepareCity(scene: Phaser.Scene, quality: QualityProfile, onFit?: () => void, scenery = true): { ambience: Ambience | undefined; fx: Effects; fit: () => void } {
+export function prepareCity(scene: Phaser.Scene, quality: QualityProfile, onFit?: () => void, light: CityLight | null = 'dawn'): { ambience: Ambience | undefined; fx: Effects; fit: () => void } {
   registerTextures(scene, quality.renderScale);
   registerBrickTextures(scene, [BRICK_DESIGN]);
   registerCityTextures(scene, CITY_DESIGNS);
@@ -87,16 +85,17 @@ export function prepareCity(scene: Phaser.Scene, quality: QualityProfile, onFit?
   fit();
   scene.scale.on(Phaser.Scale.Events.RESIZE, fit);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.scale.off(Phaser.Scale.Events.RESIZE, fit));
-  const ambience = scenery ? createAmbience(scene, quality, { scenery: CITY_SCENERY }) : undefined;
-  if (scenery) applyPostFx(scene, quality);
+  const ambience = light ? createAmbience(scene, quality, { scenery: light === 'dawn' ? CITY_SCENERY : GREY_CITY }) : undefined;
+  if (light) applyPostFx(scene, quality);
   return { ambience, fx: new Effects(scene, quality), fit };
 }
 
 /**
  * Tinte de cada luz: multiplica todo lo que hay debajo, tropas y plantas incluidas. Va por encima del decorado y por debajo
- * de los avisos de la que dispara de lejos y de los rotulos. Es una prueba para mirar los bichos: la luz de verdad es de T-097.
+ * de los avisos de la que dispara de lejos y de los rotulos. Es una prueba para mirar los bichos: el
+ * amanecer, la del juego, va en el cielo del paisaje (`LandscapeSky`, T-097) y no tine nada.
  */
-const LIGHT_TINT: Record<Exclude<CityLight, 'day'>, number> = { dawn: 0xffd9c4, rain: 0x93a5bd, night: 0x6f7cc0 };
+const LIGHT_TINT: Record<Exclude<CityLight, 'dawn'>, number> = { rain: 0x93a5bd, night: 0x6f7cc0 };
 const LIGHT_DEPTH = 1180;
 
 /** Ventanas y farolas encendidas de noche, en pixeles de diseno. */
@@ -108,16 +107,14 @@ const NIGHT_LAMPS = [
 ] as const;
 
 export function addCityLight(scene: Phaser.Scene, quality: QualityProfile, light: CityLight): void {
-  if (light === 'day') return;
+  if (light === 'dawn') return;
   scene.add
     .rectangle(WORLD.left, WORLD.top, WORLD.width, WORLD.height, LIGHT_TINT[light])
     .setOrigin(0)
     .setBlendMode(Phaser.BlendModes.MULTIPLY)
     .setDepth(LIGHT_DEPTH);
   // Con lluvia y de noche no hay sol; de noche, una luna en su sitio.
-  if (light !== 'dawn') {
-    for (const child of scene.children.list) if (child instanceof Phaser.GameObjects.Image && child.depth >= DEPTH.sun && child.depth < DEPTH.tower) child.setVisible(false);
-  }
+  for (const child of scene.children.list) if (child instanceof Phaser.GameObjects.Image && child.depth >= DEPTH.sun && child.depth < DEPTH.tower) child.setVisible(false);
   if (light === 'night') {
     scene.add.circle(SCENERY.sun.x, SCENERY.sun.y, 46, 0xfff6d8).setDepth(DEPTH.sun);
     for (const lamp of NIGHT_LAMPS) {

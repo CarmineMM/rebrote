@@ -15,7 +15,7 @@ Lo marcado "Decidido" lo dijo Carmine. Las propuestas las aceptó en bloque el 2
 - La ciudad es donde la historia profundiza más.
 - 24 y 25, Industroyer y Triton, son los dos guardias de Moira.
 
-**Contra la monotonía (LC-02, decidido en lo grueso el 23 dic 2026).** Diez brotes en el mismo sitio son casi la mitad del juego. Carmine ya tenía pensado que haya jefes o lugares que obliguen a mecánicas nuevas, y el primero es la noche. El mismo dibujo con tres luces: amanecer (10 a 12), lluvia (13 a 15) y noche (16 a 19). Con cada jefe vencido se enciende un barrio más al fondo.
+**Contra la monotonía (LC-02, decidido en lo grueso el 23 dic 2026).** Diez brotes en el mismo sitio son casi la mitad del juego. Carmine ya tenía pensado que haya jefes o lugares que obliguen a mecánicas nuevas, y el primero es la noche. El mismo dibujo con tres luces: amanecer (10 a 12), lluvia (13 a 15) y noche (16 a 19). Con cada jefe vencido se enciende un barrio más al fondo. El amanecer está en el juego desde T-097 (0.33.8); los barrios llegan con el brote 11 (TA-06).
 
 ## Los tres centros, revisados
 

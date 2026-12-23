@@ -22,7 +22,7 @@ Las tres cosas están en el brote: la cuenta, volver a empezar y poder cancelarl
 
 | Qué | Dónde |
 |---|---|
-| La ciudad: escenario, música y tramo de la ruta | T-097 |
+| La ciudad: escenario, música y tramo de la ruta. Hecho (0.33.8) | T-097 |
 | Las tropas de la ciudad, las de corta distancia y el Brick | T-098 |
 | El reinicio | T-100 |
 | Al vencerlo se destapa la ficha oscura de la mesa de investigación: el Tirachinas | Su propia spec, con el brote 11 |

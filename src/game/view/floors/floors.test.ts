@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BOARD } from '../../config/balance';
+import { ASPHALT, asphaltCracks } from './asphalt';
 import { BEDS, bedBand, bedStakes } from './beds';
 import { FLOOR_DESIGNS, FLOOR_NAMES } from './catalog';
 import { FLOOR_GRIDS } from './design';
@@ -173,5 +174,28 @@ describe('E: placa reconquistada', () => {
         expect(point.x).toBeLessThan(BOARD.columns);
       }
     }
+  });
+});
+
+describe('F: asfalto con raices (T-097)', () => {
+  it('sale siempre igual', () => {
+    expect(asphaltCracks()).toEqual(asphaltCracks());
+  });
+
+  it('las grietas van por la franja de atras de su carril, detras de lo que se apoya, y dentro del tablero', () => {
+    for (const crack of asphaltCracks()) {
+      const lane = Math.floor(crack[0].y);
+      for (const point of crack) {
+        expect(point.y).toBeGreaterThanOrEqual(lane + ASPHALT.cracks.from - 1e-9);
+        expect(point.y).toBeLessThanOrEqual(lane + ASPHALT.cracks.to + 1e-9);
+        expect(point.x).toBeGreaterThan(0);
+        expect(point.x).toBeLessThan(BOARD.columns);
+      }
+    }
+    expect(ASPHALT.cracks.to).toBeLessThan(0.62);
+  });
+
+  it('todos los carriles tienen alguna', () => {
+    expect(new Set(asphaltCracks().map((crack) => Math.floor(crack[0].y))).size).toBe(BOARD.lanes);
   });
 });

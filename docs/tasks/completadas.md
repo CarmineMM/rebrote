@@ -100,6 +100,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-096 | [Historia] La torre vacía: la llegada en el brote 9 y la cinemática que cierra el viaje | Completada (23 dic 2026, 0.33.3) | L | T-094, T-095 | Ninguna (H-20 y TV-01 a TV-07 cerradas) |
 | T-098 | [Tropas] Las tropas de la ciudad en el juego: la común, la acorazada y la que dispara | Completada (23 dic 2026, 0.33.5) | L | T-091 | Ninguna (CT-01 a CT-03 cerradas) |
 | T-099 | [Brote] Brote 10, Sasser, en preparación: las primeras calles | Completada (23 dic 2026, 0.33.7) | M | T-094, T-098 | Ninguna (SS-01 a SS-05 cerradas) |
+| T-097 | [Historia] El tercer acto: la ciudad que se recupera, desde el brote 10 | Completada (23 dic 2026, 0.33.8) | M | T-099 | Ninguna (TA-02 a TA-06 cerradas) |
 | T-091 | [Arte] Las tropas de la ciudad: propuesta visual | Completada (23 dic 2026, 0.33.2) | L | Ninguna | Ninguna (TC-01 a TC-06 cerradas) |
 
 ## Orden en que se hicieron

@@ -50,7 +50,7 @@ Por acto, con la portada cambiando al vencer al brote 4. Decidido con las recome
 ## Consecuencias
 
 - Un brote nuevo del último acto toma su escenario y su música sin tocar código. Un acto nuevo pide su entrada en `ACTS`, su escenario y su música, y no compila sin ellos. Desde T-058 la ruta de brotes también va por actos (`routeStretches`): un tramo por acto, con una puerta entre uno y otro, y un acto nuevo pide además cómo se ve su tramo (`ACT_LOOK`), su rótulo y el cartel de su puerta.
-- Cambiar el paisaje o el suelo de un acto es cambiar una línea de `scenery.ts`. Las propuestas que no se eligieron (la ciudad y la chatarrería) se quedan en la galería, como las de los suelos, y no entran en el juego.
+- Cambiar el paisaje o el suelo de un acto es cambiar una línea de `scenery.ts`. La propuesta que no se eligió (la chatarrería) se queda en la galería, como las de los suelos, y no entra en el juego. La ciudad es, desde T-097, el tercer acto.
 - Al pasar de un acto a otro (de la portada de afuera a rejugar el brote 1, por ejemplo), el terreno se repinta durante el arranque de la escena, tapado por el fundido. Medido el 9 dic 2026 con Chrome en una GPU de escritorio: el tablero del brote 5 va a 60 FPS. Falta medirlo en un móvil de verdad.
 - El Invernadero no cambia: tiene su propio decorado (el refugio de noche, T-036).
 - La guía de gráficos tiene la lista "Mundo o escenario nuevo" al día.
@@ -58,3 +58,10 @@ Por acto, con la portada cambiando al vencer al brote 4. Decidido con las recome
 ## Cuándo se revisa
 
 Si repintar el terreno al cambiar de acto se nota en un móvil de verdad (entonces, pintarlo por trozos o en un worker), si un acto necesita más de un escenario (uno por brote dentro del acto) o si la portada tiene que enseñar algo del acto distinto de su escenario (la estatua de Michelangelo dormida, cuando exista T-056).
+
+## Historial
+
+- **2026-12-23, el tercer acto, la ciudad (T-097):** `city`, desde el brote 10 (Sasser), con "La ciudad que se recupera" (la propuesta A de T-054), un suelo propio de asfalto roto con raíces (TA-02) y su pista de ronda (TA-03; ADR-0022). El viaje deja de ser el último acto: ahora acaba en el brote 9. Cambia tres cosas de esta decisión:
+  - **Un paisaje puede traer su luz** (`LandscapeDesign.sky`): los colores del cielo, dónde está el sol y cómo tiñe las nubes. La ciudad la usa para el amanecer; el jardín y el campo no la llevan y siguen con el cielo de siempre, píxel a píxel. Es lo que harán la lluvia y la noche (LC-02). Va en su textura (`registerSky`, `skyTexture.ts`), pintada como el terreno al montar el decorado y, como mucho, una a la vez. Se pinta a escala 1 en todos los niveles: es un degradado, no se nota, y subir a la GPU otra textura del tamaño del mundo costaba 35 ms en Ultra.
+  - **Un acto puede acabar en una torre de la IA** (`Act.tower`). En la ruta, la torre del acto que toca es el destino y no enseña nada de lo que hay detrás: ni la puerta ni "Próximamente", para no destripar que no era la última. Vencido el acto, se queda en su sitio, apagada, y el destino pasa a ser las que faltan (TA-04). La regla es pura (`routeStops`, `core/route.ts`).
+  - **Medido** el 23 dic 2026 en la RTX 4060, en Ultra: pintar y subir la ciudad con su cielo, 152 ms; el campo, 154; el jardín, 129. Con 40 tropas quietas y sin tope de fotogramas, 398 y 388 fps en la ciudad y 390 y 379 en el campo. Sigue faltando un móvil de verdad.

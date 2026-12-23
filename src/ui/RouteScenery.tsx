@@ -3,21 +3,23 @@
  * rotulos. Todo es SVG y CSS quieto salvo lo que ya latia (lucecitas y circuitos) y el cartel de la puerta, que se mece
  * en su propia capa: mas adornos no pueden bajar los fps de la ruta (T-058).
  *
- * `ACT_LOOK` dice como se ve el tramo de cada acto (jardin del refugio con su valla, o paisaje de afuera): un acto nuevo
- * no compila sin el.
+ * `ACT_LOOK` dice como se ve el tramo de cada acto (jardin del refugio con su valla, paisaje de afuera o la ciudad): un acto
+ * nuevo no compila sin el. Las piezas de la ciudad estan en `RouteCity.tsx` (T-097).
  */
 import { useId, type CSSProperties } from 'react';
 import { ACTS, type ActId } from '../game/core/acts';
 import { outbreaksBefore } from '../game/core/outbreaks';
 import type { RouteStretch } from '../game/core/route';
 import type { Dictionary } from '../i18n';
+import { CityBarrier, CityBit, CityGateDoor, CityGateFrame, FarCity } from './RouteCity';
 import { bossName } from './outbreakName';
 import { ROUTE_LOOK, fenceX, stretchAt, type RouteLayout, type RoutePoint } from './routeLayout';
 import { useText } from './useText';
 
-/** Como se ve cada tramo: el jardin del refugio, con su valla, o el paisaje de afuera. Un acto nuevo no compila sin el. */
-export type StretchLook = 'garden' | 'outside';
-export const ACT_LOOK: Readonly<Record<ActId, StretchLook>> = { defense: 'garden', journey: 'outside' };
+/** Como se ve cada tramo: el jardin del refugio, con su valla, el paisaje de afuera o la ciudad. Un acto nuevo no compila sin el. */
+export type StretchLook = 'garden' | 'outside' | 'city';
+export const ACT_LOOK: Readonly<Record<ActId, StretchLook>> = { defense: 'garden', journey: 'outside', city: 'city' };
+const LOOKS: readonly StretchLook[] = ['garden', 'outside', 'city'];
 
 /** Cartel de la puerta que lleva al acto `act`. El primero no tiene puerta. */
 function gateSign(t: Dictionary, act: ActId): string | null {
@@ -59,7 +61,8 @@ function horizonLine(width: number, horizon: number) {
 /**
  * Suelo del mapa: una loma ondulada con un trozo por tramo, cortados por la valla de cada puerta. En el refugio, cesped
  * con matas y flores; afuera, colinas lejanas y, en lo recorrido, la placa reconquistada del tablero del viaje (RS-01:
- * barniz verde, pistas de cobre y musgo). Pasado lo recorrido, todo corrupto: morado, con lucecitas y pistas de neon.
+ * barniz verde, pistas de cobre y musgo); en la ciudad, edificios y su calle de asfalto (T-097). Pasado lo recorrido, todo
+ * corrupto: morado, con lucecitas y pistas de neon.
  */
 export function RouteGround({ layout, stretches, healedX }: GroundProps) {
   const id = useId();
@@ -100,7 +103,7 @@ export function RouteGround({ layout, stretches, healedX }: GroundProps) {
   return (
     <svg className="route-ground" width={width} height={height} aria-hidden="true">
       <defs>
-        {(['garden', 'outside'] as const).map((look) => (
+        {LOOKS.map((look) => (
           <linearGradient key={look} id={`${id}-soil-${look}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
             <stop offset={healedStop} className={`route-soil-${look}`} />
             <stop offset={corruptStop} className="route-soil-corrupt" />
@@ -108,6 +111,10 @@ export function RouteGround({ layout, stretches, healedX }: GroundProps) {
         ))}
         <linearGradient id={`${id}-hills`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
           <stop offset={healedStop} className="route-hills-healed" />
+          <stop offset={corruptStop} className="route-hills-corrupt" />
+        </linearGradient>
+        <linearGradient id={`${id}-walls`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
+          <stop offset={healedStop} className="route-walls-healed" />
           <stop offset={corruptStop} className="route-hills-corrupt" />
         </linearGradient>
         <linearGradient id={`${id}-shade`} x1="0" y1="0" x2="0" y2="1">
@@ -121,11 +128,15 @@ export function RouteGround({ layout, stretches, healedX }: GroundProps) {
         ))}
       </defs>
       {looks.map((look, i) =>
-        look === 'outside' ? (
+        look === 'garden' ? null : (
           <g key={`far-${i}`} clipPath={`url(#${id}-stretch-${i})`}>
-            <FarLand width={width} horizon={horizon} size={size} fill={`url(#${id}-hills)`} />
+            {look === 'city' ? (
+              <FarCity width={width} horizon={horizon} size={size} fill={`url(#${id}-walls)`} />
+            ) : (
+              <FarLand width={width} horizon={horizon} size={size} fill={`url(#${id}-hills)`} />
+            )}
           </g>
-        ) : null,
+        ),
       )}
       {looks.map((look, i) => (
         <path key={`soil-${i}`} d={ground} fill={`url(#${id}-soil-${look})`} clipPath={`url(#${id}-stretch-${i})`} />
@@ -143,9 +154,10 @@ export function RouteGround({ layout, stretches, healedX }: GroundProps) {
           />
         ) : null,
       )}
-      {gates.map((gate, i) => (
-        <SideFence key={`side-${i}`} gate={gate} top={line.y(fenceX(gate, horizon))} bottom={height} healed={healed} />
-      ))}
+      {gates.map((gate, i) => {
+        const Side = looks[i + 1] === 'city' ? CityBarrier : SideFence;
+        return <Side key={`side-${i}`} gate={gate} top={line.y(fenceX(gate, horizon))} bottom={height} healed={healed} />;
+      })}
       {bits.map(({ x, y, look, k }) => (
         <Bit key={k} x={x} y={y} look={look} k={k} />
       ))}
@@ -153,7 +165,7 @@ export function RouteGround({ layout, stretches, healedX }: GroundProps) {
   );
 }
 
-/** Un adorno del suelo: matas y flores en el jardin; pistas de cobre y musgo en la placa; lucecitas en lo corrupto. */
+/** Un adorno del suelo: matas y flores en el jardin; cobre y musgo en la placa; grietas en la ciudad; lucecitas en lo corrupto. */
 function Bit({ x, y, look, k }: { x: number; y: number; look: StretchLook | null; k: number }) {
   if (look === 'garden' && k % 4 === 0) {
     return (
@@ -165,6 +177,7 @@ function Bit({ x, y, look, k }: { x: number; y: number; look: StretchLook | null
     );
   }
   if (look === 'garden') return <path className="route-tuft" d={`M ${x - 9} ${y} q 3 -13 6 -1 q 3 -16 6 0 q 3 -12 6 1`} />;
+  if (look === 'city') return <CityBit x={x} y={y} k={k} />;
   if (look === 'outside' && k % 3 === 0) {
     // Pista de cobre con su via, sin luz propia: la placa ya es de las plantas.
     return (
@@ -290,7 +303,8 @@ function SideFence({ gate, top, bottom, healed }: { gate: RoutePoint; top: numbe
 
 /**
  * La puerta del refugio (T-058): un arco de madera con hiedra y rosas, dos hojas de valla y el cartel colgado. Cerrada y
- * con candado hasta vencer al ultimo jefe de dentro (RS-03); abierta, sus hojas se abren al entrar en la ruta.
+ * con candado hasta vencer al ultimo jefe de dentro (RS-03); abierta, sus hojas se abren al entrar en la ruta. La de la
+ * ciudad (T-097) es un portico de carretera con barreras de obra, y funciona igual.
  */
 export function RouteGate({ gate, stretch }: { gate: RoutePoint; stretch: RouteStretch }) {
   const t = useText();
@@ -299,30 +313,39 @@ export function RouteGate({ gate, stretch }: { gate: RoutePoint; stretch: RouteS
   const keeper = gateKeeper(stretch.act);
   const state = stretch.reached ? t.route.gateOpen : keeper ? t.route.gateClosed(bossName(t, keeper)) : t.route.gateOpen;
   const style = { left: gate.x, top: gate.y, '--size': `${gate.size}px` } as CSSProperties;
+  const city = ACT_LOOK[stretch.act] === 'city';
+  const Door = city ? CityGateDoor : GateDoor;
   return (
-    <div className={`route-gate${stretch.reached ? ' is-open' : ''}`} style={style} role="img" aria-label={`${sign} · ${state}`} title={state}>
-      <svg className="route-gate-frame" viewBox="0 0 100 105" aria-hidden="true">
-        <path className="route-gate-arch-edge" d="M 12 23 Q 50 -5 88 23" />
-        <path className="route-gate-arch" d="M 12 23 Q 50 -5 88 23" />
-        <path className="route-gate-cord" d="M 33 13 V 29 M 67 13 V 29" />
-        <rect className="route-gate-post" x="7" y="20" width="10" height="82" rx="2" />
-        <rect className="route-gate-post" x="83" y="20" width="10" height="82" rx="2" />
-        <circle className="route-gate-cap" cx="12" cy="19" r="5.5" />
-        <circle className="route-gate-cap" cx="88" cy="19" r="5.5" />
-        <path className="route-gate-ivy" d={IVY} />
-        {ROSES.map(([x, y], i) => (
-          <circle key={i} className={`route-gate-rose is-${i % 2}`} cx={x} cy={y} r={3.2} />
-        ))}
-      </svg>
+    <div className={`route-gate${city ? ' is-city' : ''}${stretch.reached ? ' is-open' : ''}`} style={style} role="img" aria-label={`${sign} · ${state}`} title={state}>
+      {city ? <CityGateFrame /> : <RefugeGateFrame />}
       <span className="route-gate-doors" aria-hidden="true">
-        <GateDoor side="left" />
-        <GateDoor side="right" />
+        <Door side="left" />
+        <Door side="right" />
         {!stretch.reached && <span className="lock-icon route-gate-lock" />}
       </span>
       <span className="route-gate-sign" aria-hidden="true">
         {sign}
       </span>
     </div>
+  );
+}
+
+/** El marco de la puerta del refugio: el arco de madera con su hiedra y sus rosas. */
+function RefugeGateFrame() {
+  return (
+    <svg className="route-gate-frame" viewBox="0 0 100 105" aria-hidden="true">
+      <path className="route-gate-arch-edge" d="M 12 23 Q 50 -5 88 23" />
+      <path className="route-gate-arch" d="M 12 23 Q 50 -5 88 23" />
+      <path className="route-gate-cord" d="M 33 13 V 29 M 67 13 V 29" />
+      <rect className="route-gate-post" x="7" y="20" width="10" height="82" rx="2" />
+      <rect className="route-gate-post" x="83" y="20" width="10" height="82" rx="2" />
+      <circle className="route-gate-cap" cx="12" cy="19" r="5.5" />
+      <circle className="route-gate-cap" cx="88" cy="19" r="5.5" />
+      <path className="route-gate-ivy" d={IVY} />
+      {ROSES.map(([x, y], i) => (
+        <circle key={i} className={`route-gate-rose is-${i % 2}`} cx={x} cy={y} r={3.2} />
+      ))}
+    </svg>
   );
 }
 

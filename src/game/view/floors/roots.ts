@@ -297,42 +297,47 @@ function rootsFloor(id: string, pal: RootsPalette): FloorDesign {
       ctx.fill();
     },
     paintFront(ctx) {
-      // Raices que asoman por el borde de delante y cuelgan sobre el corte de tierra, curvas y en punta.
-      const rand = seededRandom(9501);
-      for (let x = 0.5; x < ROOTS.toX - 0.4; x += between(rand, 0.9, 1.6)) {
-        const length = between(rand, 0.18, 0.34);
-        const hook = between(rand, -0.12, 0.12);
-        const cw = cwAt(x, BOARD.lanes);
-        const start = P(x, BOARD.lanes - 0.03);
-        const points: BoardPoint[] = [];
-        const widths: number[] = [];
-        for (let i = 0; i <= 10; i++) {
-          const t = i / 10;
-          // Bajan en pantalla: se pinta en pixeles y se pasa a casillas solo para el grueso.
-          points.push({
-            x: start.x + cw * (hook * Math.sin(t * 2.4) + 0.03 * t),
-            y: start.y + cw * length * t,
-          });
-          widths.push((0.024 * (1 - t) + 0.003) * pal.thick);
-        }
-        const segment = (pass: "outline" | "body") => {
-          ctx.lineCap = "round";
-          for (let i = 0; i < points.length - 1; i++) {
-            const w = widths[i] * cw;
-            ctx.beginPath();
-            ctx.moveTo(points[i].x, points[i].y);
-            ctx.lineTo(points[i + 1].x, points[i + 1].y);
-            ctx.strokeStyle =
-              pass === "outline" ? pal.root.outline : pal.root.body;
-            ctx.lineWidth = pass === "outline" ? w + 2 : w;
-            ctx.stroke();
-          }
-        };
-        segment("outline");
-        segment("body");
-      }
+      paintRootFringe(ctx, 9501, pal);
     },
   };
+}
+
+/** Raices que asoman por el borde de delante del tablero. Tambien las del asfalto de la ciudad (`asphalt.ts`, T-097). */
+export function paintRootFringe(ctx: Ctx, seed: number, pal: RootsPalette): void {
+  // Raices que asoman por el borde de delante y cuelgan sobre el corte de tierra, curvas y en punta.
+  const rand = seededRandom(seed);
+  for (let x = 0.5; x < ROOTS.toX - 0.4; x += between(rand, 0.9, 1.6)) {
+    const length = between(rand, 0.18, 0.34);
+    const hook = between(rand, -0.12, 0.12);
+    const cw = cwAt(x, BOARD.lanes);
+    const start = P(x, BOARD.lanes - 0.03);
+    const points: BoardPoint[] = [];
+    const widths: number[] = [];
+    for (let i = 0; i <= 10; i++) {
+      const t = i / 10;
+      // Bajan en pantalla: se pinta en pixeles y se pasa a casillas solo para el grueso.
+      points.push({
+        x: start.x + cw * (hook * Math.sin(t * 2.4) + 0.03 * t),
+        y: start.y + cw * length * t,
+      });
+      widths.push((0.024 * (1 - t) + 0.003) * pal.thick);
+    }
+    const segment = (pass: "outline" | "body") => {
+      ctx.lineCap = "round";
+      for (let i = 0; i < points.length - 1; i++) {
+        const w = widths[i] * cw;
+        ctx.beginPath();
+        ctx.moveTo(points[i].x, points[i].y);
+        ctx.lineTo(points[i + 1].x, points[i + 1].y);
+        ctx.strokeStyle =
+          pass === "outline" ? pal.root.outline : pal.root.body;
+        ctx.lineWidth = pass === "outline" ? w + 2 : w;
+        ctx.stroke();
+      }
+    };
+    segment("outline");
+    segment("body");
+  }
 }
 
 export const ROOTS_FLOOR: FloorDesign = rootsFloor("roots", DEEP_SOIL);
@@ -417,7 +422,7 @@ function paintSoil(ctx: Ctx, rand: () => number, pal: RootsPalette): void {
 }
 
 /** Traza una raiz por tramos (su grueso cambia por el camino). Cerca del suelo corrupto se apaga un poco. */
-function strokeStrand(
+export function strokeStrand(
   ctx: Ctx,
   strand: Strand,
   pass: "shadow" | "outline" | "body" | "light",

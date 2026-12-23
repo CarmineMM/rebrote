@@ -1,6 +1,6 @@
 # [Historia] El tercer acto: la ciudad que se recupera, desde el brote 10
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.33.8)
 - **Prioridad:** Media
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** T-099 (el brote 10 en preparación)
@@ -38,41 +38,41 @@ Cerrado por Carmine: la ciudad va del 10 al 19 (TA-01, 22 dic 2026) y cambia de 
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| TA-02 | El suelo del tablero | a) La placa reconquistada, como en el viaje. b) Asfalto roto con raíces | b) si hay tiempo; a) vale para empezar | Carmine |
-| TA-03 | La música de ronda | a) Una pista propia. b) La del viaje | a) | Carmine |
-| TA-04 | Qué se ve al final de la ruta | a) Una silueta de Moira, con sus ojos, detrás de la ciudad. b) Las otras dos torres, a lo lejos. c) Niebla | b): dice cuántas quedan | Carmine |
-| TA-05 | El cartel de la puerta entre el 9 y el 10 | "Camino de la ciudad" (*On the way to the city*) | Así | Carmine |
-| TA-06 | ¿Se enciende un barrio por cada jefe vencido? (LC-02) | a) Ya en esta task. b) Con el brote 11, cuando haya algo que comparar | b): hoy las luces del paisaje son fijas y habría que darles el progreso | Carmine |
+| TA-02 | El suelo del tablero | a) La placa reconquistada, como en el viaje. b) Asfalto roto con raíces | **Cerrada (23 dic 2026): b).** Asfalto roto con raíces | Carmine |
+| TA-03 | La música de ronda | a) Una pista propia. b) La del viaje | **Cerrada (23 dic 2026): a).** Una pista propia, a elegir de oído | Carmine |
+| TA-04 | Qué se ve al final de la ruta | a) Una silueta de Moira, con sus ojos, detrás de la ciudad. b) Las otras dos torres, a lo lejos. c) Niebla | **Cerrada (23 dic 2026): b).** Las otras dos torres, a lo lejos | Carmine |
+| TA-05 | El cartel de la puerta entre el 9 y el 10 | "Camino de la ciudad" (*On the way to the city*) | **Cerrada (23 dic 2026): "Camino de la ciudad",** y el rótulo del tramo, "La ciudad" (*The city*) | Carmine |
+| TA-06 | ¿Se enciende un barrio por cada jefe vencido? (LC-02) | a) Ya en esta task. b) Con el brote 11, cuando haya algo que comparar | **Cerrada (23 dic 2026): b).** Con el brote 11 | Carmine |
 
 ## 5. Criterios de aceptación
 
 ### El acto
 
-- [ ] El brote 10 sale con la ciudad y su música, también con `?brote=10`.
-- [ ] Los brotes 1 a 9 se ven y suenan como hoy, también al rejugarlos.
-- [ ] La portada enseña la ciudad en cuanto se vence a Nimda.
-- [ ] El test de los actos cubre el nuevo.
+- [x] El brote 10 sale con la ciudad y su música, también con `?brote=10`.
+- [x] Los brotes 1 a 9 se ven y suenan como hoy, también al rejugarlos.
+- [x] La portada enseña la ciudad en cuanto se vence a Nimda.
+- [x] El test de los actos cubre el nuevo.
 
 ### El tablero
 
-- [ ] Con 40 tropas en pantalla se distinguen todas del fondo, en los tres niveles gráficos y en el móvil pequeño.
-- [ ] El cielo queda despejado: desde el brote 12 hay tropas que vuelan.
-- [ ] Cambiar del viaje a la ciudad no congela la pantalla más que cambiar del jardín al viaje.
+- [x] Con 40 tropas en pantalla se distinguen todas del fondo, en los tres niveles gráficos y en el móvil pequeño.
+- [x] El cielo queda despejado: desde el brote 12 hay tropas que vuelan.
+- [x] Cambiar del viaje a la ciudad no congela la pantalla más que cambiar del jardín al viaje.
 
 ### La ruta
 
-- [ ] Hay una puerta entre el brote 9 y el 10, con su cartel (TA-05). La abre Nimda.
-- [ ] La torre queda junto al brote 9, con el ojo encendido hasta vencerlo y apagado después.
-- [ ] El final es el de TA-04 y su texto de ayuda ya no dice que la torre es el destino.
-- [ ] Con Nimda sin vencer, la ruta no destripa que la torre no era el final.
+- [x] Hay una puerta entre el brote 9 y el 10, con su cartel (TA-05). La abre Nimda.
+- [x] La torre queda junto al brote 9, con el ojo encendido hasta vencerlo y apagado después.
+- [x] El final es el de TA-04 y su texto de ayuda ya no dice que la torre es el destino.
+- [x] Con Nimda sin vencer, la ruta no destripa que la torre no era el final.
 
 ### Calidad
 
-- [ ] La música, con licencia de las aceptadas (`MusicLicense`) y en los créditos.
-- [ ] Textos en español e inglés (regla 6).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] La música, con licencia de las aceptadas (`MusicLicense`) y en los créditos.
+- [x] Textos en español e inglés (regla 6).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -92,3 +92,19 @@ Cerrado por Carmine: la ciudad va del 10 al 19 (TA-01, 22 dic 2026) y cambia de 
 2. Con un perfil que no ha vencido a Nimda, abrir la ruta: la torre, al fondo, como hoy.
 3. Con uno que sí, la puerta abierta y la torre apagada.
 4. Jugar la ronda 7 del brote 10 en el móvil, a pleno sol.
+
+## 9. Cómo quedó
+
+- **El suelo** es el asfalto con raíces (`floors/asphalt.ts`), claro y cálido para que Lid y el Brick, de color pizarra, destaquen. Los remiendos son oscuros: uno claro se confundía con el resalte de sembrar.
+- **La luz** va en el paisaje (`LandscapeDesign.sky`): el amanecer de la ciudad, sin tocar el cielo de los brotes 1 a 9. Servirá para la lluvia y la noche.
+- **La ruta** corta en la torre del acto que toca. Con Nimda sin vencer ya no sale ni "Próximamente": antes, el lugar del brote 10 contaba que había algo detrás.
+- **La música** es la recomendada, «Urban Battle», mientras Carmine no elija de oído en `/tests/musica.html`.
+
+**Comprobado (23 dic 2026, Chrome sin ventana en la RTX 4060):**
+
+- Los brotes 1 a 9: las texturas del jardín, del brote 5 y de la portada son idénticas píxel a píxel a las de `develop`.
+- 40 tropas (22 Capper, 7 Lid, 8 Sprayer y 3 Brick) en Bajo, Medio y Ultra a 1600 × 900, y a 812 × 375 y 568 × 320.
+- El tablero y la portada a 21:9 y a 4:3; la ruta en español y en inglés, también a 568 × 320.
+- Pintar la ciudad en Ultra, 152 ms; el campo, 154. Fps con 40 tropas, iguales que en el campo.
+
+**Sin comprobar:** un móvil de verdad a pleno sol (QA, paso 4).

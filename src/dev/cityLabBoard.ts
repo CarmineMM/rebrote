@@ -141,7 +141,7 @@ export class CityBoardScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { ambience, fx } = prepareCity(this, this.quality);
+    const { ambience, fx } = prepareCity(this, this.quality, undefined, this.options.light);
     this.ambience = ambience;
     this.fx = fx;
     const { crowd, light } = this.options;

@@ -59,7 +59,7 @@ describe('brote 8 con su jefe (T-087 y T-089)', () => {
       { kind: 'outbreak', id: 'chernobyl', standing: 'defeated', current: false },
       { kind: 'outbreak', id: CODE_RED, standing: 'open', current: true },
       { kind: 'outbreak', id: 'nimda', standing: 'locked', current: false },
-      { kind: 'final' },
+      { kind: 'final', act: 'journey', towers: 1 },
     ]);
   });
 

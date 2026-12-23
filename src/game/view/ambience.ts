@@ -9,9 +9,10 @@
 import * as Phaser from 'phaser';
 import { BOARD } from '../config/balance';
 import { DEPTH, SCENERY, VIEW, WORLD, entityDepth, perspective } from './layout';
-import type { LandscapeGrass, LandscapeLight, LandscapeTower } from './landscapes/design';
+import type { LandscapeGrass, LandscapeLight, LandscapeSky, LandscapeTower } from './landscapes/design';
 import type { QualityProfile } from './quality';
 import { GARDEN_SCENERY, type Scenery } from './scenery';
+import { registerSky } from './skyTexture';
 import { CANOPY, CORRUPTION_GLOW_AREA, LAND_TOP, TEX, TOWER_LOOK, artInv, artInvOf, registerLand, registerTowerTextures, seededRandom } from './textures';
 
 export interface Ambience {
@@ -65,12 +66,13 @@ export interface AmbienceOptions {
 
 export function createAmbience(scene: Phaser.Scene, quality: QualityProfile, options: AmbienceOptions = {}): Ambience {
   const scenery = options.scenery ?? GARDEN_SCENERY;
-  const { life } = scenery.landscape;
+  const { life, sky: light } = scenery.landscape;
   // El terreno del escenario: se pinta aqui la primera vez y suelta el de otro escenario (T-054).
   const land = options.land ?? registerLand(scene, scenery.landscape, scenery.floor, scenery.grid);
-  scene.add.image(WORLD.left, WORLD.top, TEX.sky).setOrigin(0).setScale(artInvOf(TEX.sky)).setDepth(DEPTH.sky);
-  addSun(scene, quality);
-  const drifters = addClouds(scene, quality);
+  const sky = registerSky(scene, scenery.landscape);
+  scene.add.image(WORLD.left, WORLD.top, sky).setOrigin(0).setScale(artInvOf(sky)).setDepth(DEPTH.sky);
+  addSun(scene, quality, light);
+  const drifters = addClouds(scene, quality, light);
   scheduleBirds(scene, quality);
   if (life.tower) addTower(scene, quality, life.tower);
 
@@ -81,7 +83,7 @@ export function createAmbience(scene: Phaser.Scene, quality: QualityProfile, opt
   if (quality.cloudShadows) drifters.push(addCloudShadow(scene));
   if (quality.wind) addWind(scene);
   if (quality.extras) {
-    addLightShafts(scene);
+    addLightShafts(scene, light);
     addDew(scene, quality);
   }
   if (life.flowers) addFlowers(scene, quality);
@@ -106,16 +108,17 @@ export function createAmbience(scene: Phaser.Scene, quality: QualityProfile, opt
   };
 }
 
-function addSun(scene: Phaser.Scene, quality: QualityProfile): void {
-  const { x, y } = SCENERY.sun;
-  const core = scene.add.image(x, y, TEX.sunCore).setScale(artInv()).setDepth(DEPTH.sun + 0.1);
+/** El sol, en su sitio de siempre o en el de la luz del paisaje (`LandscapeSky`, T-097). */
+function addSun(scene: Phaser.Scene, quality: QualityProfile, light?: LandscapeSky): void {
+  const { x, y } = light?.sun ?? SCENERY.sun;
+  const core = scene.add.image(x, y, TEX.sunCore).setScale(artInv()).setTint(light?.sun.tint ?? 0xffffff).setDepth(DEPTH.sun + 0.1);
   breathe(scene, core, { scale: core.scale * 1.05, duration: 1800 });
   if (!quality.sunRays) return;
 
   const halo = scene.add
     .image(x, y, TEX.glow)
     .setDisplaySize(440, 440)
-    .setTint(0xfff1a8)
+    .setTint(light?.sun.halo ?? 0xfff1a8)
     .setAlpha(0.55)
     .setBlendMode(Phaser.BlendModes.ADD)
     .setDepth(DEPTH.sun);
@@ -125,7 +128,7 @@ function addSun(scene: Phaser.Scene, quality: QualityProfile): void {
   breathe(scene, halo, { alpha: 0.8, scale: halo.scale * 1.08, duration: 2600 });
 }
 
-function addClouds(scene: Phaser.Scene, quality: QualityProfile): Drifter[] {
+function addClouds(scene: Phaser.Scene, quality: QualityProfile, light?: LandscapeSky): Drifter[] {
   const rand = seededRandom(31);
   const drifters: Drifter[] = [];
   const count = amount(8, quality.life, 4);
@@ -138,6 +141,7 @@ function addClouds(scene: Phaser.Scene, quality: QualityProfile): Drifter[] {
       .image(WORLD.left + rand() * WORLD.width, minY + rand() * (maxY - minY), TEX.clouds[i % TEX.clouds.length])
       .setScale(scale * artInv())
       .setAlpha(0.85 + rand() * 0.15)
+      .setTint(light?.cloudTint ?? 0xffffff)
       .setDepth(DEPTH.clouds);
     // Las grandes parecen mas cerca: se mueven algo mas rapido.
     drifters.push({ image, speed: 6 + scale * 14, minY, maxY });
@@ -356,8 +360,8 @@ function addWind(scene: Phaser.Scene): void {
 }
 
 /** Haces de luz que bajan del sol y se mecen despacio (Alto y Ultra). */
-function addLightShafts(scene: Phaser.Scene): void {
-  const { x, y } = SCENERY.sun;
+function addLightShafts(scene: Phaser.Scene, light?: LandscapeSky): void {
+  const { x, y } = light?.sun ?? SCENERY.sun;
   [
     { angle: 28, alpha: 0.1, width: 1.2 },
     { angle: 46, alpha: 0.08, width: 0.8 },
