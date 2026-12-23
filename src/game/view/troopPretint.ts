@@ -9,6 +9,7 @@ import { ENEMIES } from '../config/balance';
 import type { EnemyKind } from '../core/combat';
 import type { OutbreakId } from '../core/outbreaks';
 import { troopVariant } from '../core/variants';
+import { brickPieceKeys } from './brickTextures';
 import { bugPieceKeys, isBugKind } from './bugView';
 import { variantTexture } from './textures';
 import { KIND_LOOK, variantLook, type WormKind } from './wormView';
@@ -20,6 +21,8 @@ export function pretintOutbreak(scene: Phaser.Scene, outbreak: OutbreakId): void
     if (!variant) continue;
     if (isBugKind(kind)) {
       for (const key of bugPieceKeys(kind)) variantTexture(scene, key, variant);
+    } else if (kind === 'brick') {
+      for (const key of brickPieceKeys()) variantTexture(scene, key, variant);
     } else if (kind in KIND_LOOK) {
       variantLook(scene, KIND_LOOK[kind as WormKind], variant);
     }

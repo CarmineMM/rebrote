@@ -88,8 +88,8 @@ describe('la barra de sobrecarga (T-042, MR-05)', () => {
     expect(overloadFill(crowd(attacking(), OVERLOAD.fullAt * 2))).toBe(1);
   });
 
-  it('solo el brote 4 tiene sobrecarga: en los demas la barra esta siempre vacia', () => {
-    expect(OUTBREAKS.filter((outbreak) => hasOverload(outbreak.id)).map((outbreak) => outbreak.id)).toEqual([MORRIS_ID]);
+  it('solo la tienen el brote 4 y, desde T-087, el 8: en los demas la barra esta siempre vacia', () => {
+    expect(OUTBREAKS.filter((outbreak) => hasOverload(outbreak.id)).map((outbreak) => outbreak.id)).toEqual([MORRIS_ID, 'codeRed']);
     const brain = crowd(attacking(0, 'brain'), OVERLOAD.fullAt);
     expect(overloadFill(brain)).toBe(0);
     expect(run(brain, 1000).state.overload).toBe(false);

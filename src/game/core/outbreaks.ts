@@ -18,9 +18,9 @@ import type { Presenter, RoundScript } from './rounds';
  * T-024 en preparacion (sin jefe) hasta que T-026 trajo a su jefe y su guion de verdad. El 3, de Brain, lo estuvo desde
  * T-037 hasta T-039. El 4, de Morris, lo estuvo desde T-041 hasta T-042, que trajo a su jefe y sus 9 rondas. El 5, de
  * Michelangelo, lo estuvo desde T-053 hasta T-056. El 6, de Melissa, lo estuvo desde T-063 hasta T-065. El 7, de Chernobyl,
- * lo esta desde T-078, hasta que T-080 traiga a su jefe.
+ * lo estuvo desde T-078 hasta T-080. El 8, de Code Red, lo esta desde T-087, hasta que T-089 traiga a su jefe.
  */
-export type OutbreakId = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl';
+export type OutbreakId = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed';
 
 export interface OutbreakScript {
   /**
@@ -51,9 +51,10 @@ export interface OutbreakScript {
   readonly recruits?: boolean;
   /**
    * Tiene sobrecarga (T-042, `OVERLOAD`): una barra sube con los enemigos vivos en el cesped y, llena, los acelera a todos menos
-   * al jefe. El rasgo del brote 4, desde su ronda 1 (MR-02).
+   * al jefe. El rasgo del brote 4, desde su ronda 1 (MR-02); vuelve en el 8 (T-087). `fullAt`, su umbral: los enemigos vivos en
+   * el cesped con los que la barra se llena.
    */
-  readonly overload?: boolean;
+  readonly overload?: { readonly fullAt: number };
   /**
    * Premio de estreno (T-047, R9-05): al superar la ronda 1 suma, ademas de lo de la ronda, este % del tope de una ronda,
    * con su azar (`creditRound`). Cuenta como lo de las rondas. Solo el brote 1, que perdio su ronda de repaso: 100, el doble.
@@ -126,9 +127,14 @@ export function outbreaksBefore(id: OutbreakId): readonly OutbreakScript[] {
   return OUTBREAKS.slice(0, outbreakIndex(id));
 }
 
-/** ¿Tiene sobrecarga el brote (T-042)? El 4, el de Morris. */
+/** ¿Tiene sobrecarga el brote (T-042)? El 4, el de Morris, y el 8, el de Code Red (T-087). */
 export function hasOverload(id: OutbreakId): boolean {
-  return outbreakScript(id).overload === true;
+  return outbreakScript(id).overload !== undefined;
+}
+
+/** Enemigos vivos en el cesped con los que se llena la barra de sobrecarga del brote (T-087, CR-03). Sin sobrecarga, nunca. */
+export function overloadFullAt(id: OutbreakId): number {
+  return outbreakScript(id).overload?.fullAt ?? Infinity;
 }
 
 /** Brote cuyo jefe es `kind`, o null si no es jefe de ninguno. */

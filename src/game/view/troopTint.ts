@@ -13,12 +13,14 @@
  * Michelangelo): lineas finas que dependen de donde cae el pixel en la textura (`marbleVein`), solo sobre lo que tiene color.
  * O rayas (`veins.pattern: 'stripes'`, T-063: la miel de Melissa): bandas anchas y horizontales, como las de una abeja
  * (`beeStripe`). O planchas (`veins.pattern: 'plates'`, T-078: el hierro de Chernobyl): juntas de chapa al tresbolillo, con
- * un remache a cada lado de cada junta (`ironPlate`).
+ * un remache a cada lado de cada junta (`ironPlate`). O espuma (`veins.pattern: 'foam'`, T-087: la marea de Code Red): crestas
+ * claras y onduladas, como las de una ola (`foamCrest`).
  *
  * Contiene el tinte de cada brote que recluta (`VARIANT_TINTS`), las propuestas de cada brote (`TROOP_TINTS`,
  * `tintsFor`: Sombra, Pizarra y Fotocopia para Morris; Marmol blanco, Piedra gris y Marmol rosado para Michelangelo,
- * T-053; Miel, Papel de sobre y Tinta para Melissa, T-063; Hierro, Oxido y Ceniza para Chernobyl, T-078), como se tine un
- * pixel (`tintRgb`), las vetas de marmol, las rayas y las planchas (`veins`, `marbleVein`, `beeStripe`, `ironPlate`,
+ * T-053; Miel, Papel de sobre y Tinta para Melissa, T-063; Hierro, Oxido y Ceniza para Chernobyl, T-078; Granate, ya decidido,
+ * para Code Red, T-087), como se tine un pixel (`tintRgb`), las vetas de marmol, las rayas, las planchas y la espuma (`veins`,
+ * `marbleVein`, `beeStripe`, `ironPlate`, `foamCrest`,
  * `tintRgbAt`, en unidades de arte para que no cambien con el nivel grafico) y la clave de la textura tenida (`variantKey`). La textura la pinta
  * `variantTexture` de `textures.ts` la primera vez que se pide, a partir de la de siempre.
  */
@@ -43,15 +45,15 @@ export interface TroopTint {
   readonly strength: number;
   /** Luz que se le quita (negativo) o se le da (positivo) a lo que tiene color, de -1 a 1: oscurece o aclara la tropa entera. */
   readonly light: number;
-  /** Vetas de mármol (T-053), rayas (T-063) o planchas (T-078), si las lleva: su color y cuánto se ven (0 a 1) en un píxel con todo el color. */
+  /** Vetas de mármol (T-053), rayas (T-063), planchas (T-078) o espuma (T-087), si las lleva: su color y cuánto se ven (0 a 1) en un píxel con todo el color. */
   readonly veins?: TintVeins;
 }
 
 /**
- * Dibujo que se pinta encima del tinte: vetas de mármol (`marbleVein`, el de siempre), rayas de abeja (`beeStripe`) o planchas
- * de hierro con remaches (`ironPlate`).
+ * Dibujo que se pinta encima del tinte: vetas de mármol (`marbleVein`, el de siempre), rayas de abeja (`beeStripe`), planchas
+ * de hierro con remaches (`ironPlate`) o crestas de espuma (`foamCrest`).
  */
-export type TintPattern = 'marble' | 'stripes' | 'plates';
+export type TintPattern = 'marble' | 'stripes' | 'plates' | 'foam';
 
 export interface TintVeins {
   readonly color: string;
@@ -79,6 +81,9 @@ export interface TintVeins {
  * Ninguna en naranja o rojo vivo, que son del quemado, ni en azul de hielo, que es del frenado. Un gris oscuro sin más se
  * confunde con la Sombra de Morris (se midió: el Copycat quedaba a 39 de ella, y el test pide 70), así que el Hierro es acero
  * de tono medio y lleva planchas con remaches, que es lo que se lee como hierro.
+ *
+ * La de Code Red (T-087, CR-04) es una sola, porque Carmine la decidió sin galería: granate vino con cresta clara, como espuma.
+ * El rojo del nombre no vale, que es del quemado: es un vino oscuro y tirando a morado, y la espuma, lo que se lee de lejos.
  */
 export const TROOP_TINTS = [
   {
@@ -207,6 +212,17 @@ export const TROOP_TINTS = [
     strength: 0.88,
     light: -0.02,
   },
+  {
+    id: 'garnet',
+    recruiter: 'codeRed',
+    letter: 'A',
+    name: 'Granate',
+    idea: 'Granate vino, oscuro y tirando a morado, con crestas claras de espuma: la marea roja. Las crestas son lo que se lee de lejos y lo que lo separa del quemado, que es naranja, y de la Sombra de Morris.',
+    ramp: ['#22060f', '#7c2245', '#f3d6d9'],
+    strength: 0.95,
+    light: -0.18,
+    veins: { color: '#f6dfe0', strength: 0.78, pattern: 'foam' },
+  },
 ] as const satisfies readonly TroopTint[];
 
 export type TroopTintId = (typeof TROOP_TINTS)[number]['id'];
@@ -221,6 +237,8 @@ export const VARIANT_TINTS: Partial<Record<OutbreakId, TroopTintId>> = {
   melissa: 'honey',
   // B7-02: elegido por Carmine el 16 dic 2026 (A, Hierro), comprobado en `/proposals/variantes.html`.
   chernobyl: 'iron',
+  // CR-04: decidido por Carmine el 23 dic 2026, granate vino con cresta clara.
+  codeRed: 'garnet',
 };
 
 /** Las propuestas de tinte para el brote `recruiter`, en orden (A, B, C). */
@@ -373,15 +391,37 @@ export function ironPlate(x: number, y: number): number {
   return Math.max(seam, rivet);
 }
 
+/**
+ * Medidas de la espuma, en unidades de arte: cada cuánto se repite una cresta hacia abajo, lo que ondula (alto y ancho de cada
+ * onda), su grosor, lo suave de su borde de arriba y lo que se deshace por debajo.
+ */
+const FOAM = { period: 25, height: 4, width: 15, crest: 2, edge: 0.8, fade: 5 } as const;
+
+/**
+ * Cuánta espuma hay en el punto (x, y) de una textura, en unidades de arte, de 0 a 1 (T-087): crestas claras en ondas, con el
+ * borde de arriba limpio y deshaciéndose hacia abajo, como las de una ola. Una fila de cada dos va media onda corrida. Siempre
+ * lo mismo en el mismo punto: la espuma no baila al andar.
+ */
+export function foamCrest(x: number, y: number): number {
+  const row = Math.floor(y / FOAM.period);
+  const shift = (((row % 2) + 2) % 2) * (FOAM.width / 2);
+  // Lo que baja el borde de la cresta en este punto de la onda: 0 en lo alto y `height` donde se juntan dos.
+  const dip = FOAM.height * (1 - Math.abs(Math.sin((Math.PI * (x + shift)) / FOAM.width)));
+  const below = y - row * FOAM.period - FOAM.edge - dip;
+  if (below < 0) return clamp01(1 + below / FOAM.edge);
+  return below <= FOAM.crest ? 1 : 0.6 * clamp01(1 - (below - FOAM.crest) / FOAM.fade);
+}
+
 /** Cuánto dibujo hay en (x, y) según el patrón del tinte. */
 function patternAt(pattern: TintPattern, x: number, y: number): number {
   if (pattern === 'stripes') return beeStripe(x, y);
   if (pattern === 'plates') return ironPlate(x, y);
+  if (pattern === 'foam') return foamCrest(x, y);
   return marbleVein(x, y);
 }
 
 /**
- * Un píxel teñido con su dibujo (T-053, T-063, T-078): el tinte (`tintRgb`) y, encima, la veta, la raya o la junta del punto,
+ * Un píxel teñido con su dibujo (T-053, T-063, T-078, T-087): el tinte (`tintRgb`) y, encima, la veta, la raya, la junta o la espuma del punto,
  * solo sobre lo que tenía color.
  */
 export function tintRgbAt(rgb: Rgb, tint: PreparedTint, x: number, y: number): Rgb {

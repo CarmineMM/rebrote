@@ -151,12 +151,13 @@ describe('guion de las rondas (datos)', () => {
     for (const outbreak of OUTBREAKS.slice(1)) expect(outbreak.troopLevelCap, outbreak.id).toBeUndefined();
   });
 
-  it('0.31.5: en los brotes 1 a 7 ninguna tropa pasa del nivel 5; con nivel fijo, el 5 solo lo llevan los aliados de los jefes', () => {
+  it('0.31.5: en los brotes 1 a 8 ninguna tropa pasa del nivel 5; con nivel fijo, el 5 solo lo llevan los aliados de los jefes, salvo en el 8 (T-087), donde lo llevan todas', () => {
     for (const outbreak of OUTBREAKS) {
       outbreak.rounds.forEach((round, index) => {
         if (round.levels) expect(Math.max(...Object.keys(round.levels).map(Number)), outbreak.id).toBeLessThanOrEqual(5);
         for (const group of round.groups) {
           expect(group.level ?? 1, outbreak.id).toBeLessThanOrEqual(5);
+          if (outbreak.id === 'codeRed') continue;
           if (group.level === 5 && group.shout !== 'mail' && group.haste !== MELISSA.send.haste) expect(index, outbreak.id).toBe(outbreak.rounds.length - 1);
         }
       });

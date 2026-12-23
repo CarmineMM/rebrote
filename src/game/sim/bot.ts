@@ -43,7 +43,7 @@
 import { claimBoxerHelp, stepBoxerHelp } from '../core/boxerHelp';
 import { BOARD, COSTS, LIMITS } from '../config/balance';
 import type { Cell } from '../core/board';
-import { enemyMaxHp, enemyReach, enemyReward, hops, isAirborne, isDefeated, isHidden, isOutOfReach, isShield, onLawn, poemWarning, stepCombat, type Enemy } from '../core/combat';
+import { enemyMaxHp, enemyReach, enemyReward, hops, isAirborne, isDefeated, isHidden, isOutOfReach, isShield, onLawn, overloadFill, poemWarning, stepCombat, type Enemy } from '../core/combat';
 import { MINE } from '../config/balance';
 import { stepIncome } from '../core/economy';
 import { cardPlay, earn, fusionBlocker, fusePlants, levelUpOffer, levelUpPlant, playCard, plantAt, sownAt, uprootRefund, uprootSown, type CardId, type MatchState } from '../core/match';
@@ -618,6 +618,9 @@ export interface SimResult {
   readonly melted: number;
   /** Brote 7 (T-080): lo sembrado que se perdio al fundirse su casilla sin que la fila se parase a fundirlo antes. */
   readonly lostInSlag: number;
+  /** Brote 8 (T-087): de cada ronda jugada, los ms de ataque con la sobrecarga encendida y lo mas llena que estuvo la barra. */
+  readonly overloadMs: readonly number[];
+  readonly fullest: readonly number[];
 }
 
 /** Aleatorio con semilla (mulberry32): cada partida se puede repetir. */
@@ -696,6 +699,8 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
   let glowCleared = 0;
   let melted = 0;
   let lostInSlag = 0;
+  const overloadMs: number[] = [];
+  const fullest: number[] = [];
   const bossRound = roundCount(outbreak) - 1;
   while (!isDefeated(state) && !isWon(state) && time < LIMIT_MS) {
     if (time - thought >= THINK_MS) {
@@ -731,6 +736,9 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
       if (event.type === 'meltStarted') melted++;
       if ((event.type === 'cellMolten' || event.type === 'spitLanded') && event.lost) lostInSlag++;
     }
+    const { index } = state.round;
+    overloadMs[index] = (overloadMs[index] ?? 0) + (state.overload ? STEP_MS : 0);
+    fullest[index] = Math.max(fullest[index] ?? 0, overloadFill(state));
     // La vida del jefe en su pelea: la de la estatua dormida es la de su escudo, y no cuenta.
     const bossNow = boss && state.enemies.find((enemy) => enemy.kind === boss && !isAsleep(enemy));
     if (bossNow) bossHpLeft = bossNow.hp / enemyMaxHp(bossNow.kind);
@@ -760,5 +768,7 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
     glowCleared,
     melted,
     lostInSlag,
+    overloadMs,
+    fullest,
   };
 }

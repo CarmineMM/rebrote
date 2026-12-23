@@ -64,6 +64,7 @@ Decisiones MT-01 a MT-05 cerradas el 23 nov 2026 con la recomendación. Desde el
 - El color no dice nada importante: las reglas son las mismas y la ficha lo aclara, así que quien no distingue bien los colores no pierde nada.
 - El brote 4 recluta las once tropas de los brotes 1 a 3, también el Minstrel. Su tinte, a elegir en `/proposals/variantes.html`: el juego usa Sombra (cada tropa conserva su color, más hondo y oscuro) mientras Carmine no elija otro.
 - El brote 7 (T-078) recluta los tres Copycat y el Skipper (B7-01), sin el Minstrel ni los Lurker. Su tinte es Hierro (B7-02, elegido por Carmine el 16 dic 2026): acero gris azulado con planchas y remaches, de la misma chapa que el escudo del Brick (T-079).
+- El brote 8 (T-087) recluta el gusano, el acorazado y el Brick, nada más. Su tinte es Granate (CR-04, decidido por Carmine el 23 dic 2026): granate vino con crestas claras, como espuma. Es la primera vez que vuelve el Brick, y su plancha también se tiñe.
 
 ### Nivel de los enemigos (T-009; curva de T-035; escala de 0.31.5)
 Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-035); la escala, por Carmine el 21 dic 2026.
@@ -88,6 +89,7 @@ Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-0
   - `firstMid` y `firstLate` (T-082): solo el brote 1. `firstMid`, del 1 al 3 (30, 59 y 11 %; antes, del 1 al 5), en la ronda 4; `firstLate`, del 1 al 3 (17, 67 y 16 %; antes, del 2 al 5), en la 5 y la 6.
 - **Brote 5 (T-056, MI-11) y rondas 1 a 4 del 6:** ninguna tropa baja del nivel 2 y, de ahí, sube ronda a ronda: `from2to3` (60 y 40 %; antes, del 4 al 6) en la ronda 1 del brote 5, `from2to4` (38, 54 y 8 %; antes, del 4 al 7) en la 2, y `from2to4Strong` (21, 50 y 29 %; antes, del 4 al 8) en la 3; luego, `high`. El brote 6 usa `from2to4` en las rondas 1 y 2 y `from2to4Strong` en la 3 y la 4.
 - **Brote 7 (Carmine, 16 y 21 dic 2026):** todas las tropas son de nivel 4 o 5 (`from4to5`, 66 y 34 %), la fuerza que tenían del 8 al 10. El Brick, siempre el 4. La escolta de Chernobyl, el 5. Entre 0.30.20 (19 dic) y 0.31.5 llevó los niveles del brote 6; Carmine eligió volver a subirlo con las dos medidas delante (`../11-brote-7-chernobyl.md`, "Simulación (0.31.5)").
+- **Brote 8 (Carmine, 22 dic 2026):** todas las tropas son de nivel 5 desde la ronda 1, con el nivel fijo en cada grupo del guion, sin tabla.
 - No tienen nivel los jefes.
 - **Simulación de la escala (0.31.5, 21 dic 2026):** unas 90 partidas por brote con el mismo bot y las mismas semillas, con los niveles de antes y con los nuevos, y con las disparadoras de antes de 0.30.21. Misma ronda media, misma duración y mismo combate final (2 s de diferencia como mucho).
 
@@ -113,14 +115,14 @@ Decidida el 20 nov 2026 (A-07) y bajada ese mismo día (de 15, 25 y 40 % a 10, 2
 - Los valores están como PROVISIONAL en `ENEMY_POWER` de `balance.ts`.
 
 ### Sobrecarga (T-042)
-Decisiones MR-02 a MR-05 cerradas por Carmine el 23 nov 2026 con la recomendación. El rasgo del brote 4 (`overload` en `OUTBREAKS`), como el sigilo lo fue del brote 3. Diseño y simulación en `07-brote-4-morris.md`.
-- **La barra (MR-05):** sube y baja con los enemigos vivos que pisan el césped, también las copias y los ocultos. El jefe no cuenta, ni los que esperan fuera por el tope. Se llena con 24 (`OVERLOAD.fullAt`).
+Decisiones MR-02 a MR-05 cerradas por Carmine el 23 nov 2026 con la recomendación. El rasgo del brote 4 (`overload` en `OUTBREAKS`), como el sigilo lo fue del brote 3; vuelve en el 8 (T-087). Diseño y simulación en `07-brote-4-morris.md`.
+- **La barra (MR-05):** sube y baja con los enemigos vivos que pisan el césped, también las copias y los ocultos. El jefe no cuenta, ni los que esperan fuera por el tope. Se llena con el umbral de su brote (`overload.fullAt` en `OUTBREAKS`; CR-03): 24 en el brote 4 y 14 en el 8.
 - **Desde la ronda 1 (MR-02):** con un umbral que, jugando bien, en las primeras rondas apenas se alcanza: llega aprendida al jefe.
 - **Encendida (MR-03):** al llenarse, todos los enemigos menos el jefe avanzan un 25 % más deprisa. Como el acelerado de las rondas antes del jefe, solo cambia lo que avanzan: muerden, escupen y recitan igual; el Skipper descansa menos y vuela más deprisa.
 - **Se apaga al 60 % (MR-04):** encendida, sigue hasta que la barra baja del 60 %, y los enemigos vuelven a su paso. Sin ese margen parpadearía.
-- **Se combina multiplicando:** con el acelerado de la ronda (+25 % en la 8: 1,25 × 1,25) y con lo que frena el hielo, que frena sobre todo eso (decidido al hacerla).
+- **Se combina multiplicando:** con el acelerado de la ronda (+25 % en la 8 del brote 4: 1,25 × 1,25; +45 % en las dos últimas del 8: 1,45 × 1,25 = 1,81) y con lo que frena el hielo, que frena sobre todo eso (decidido al hacerla).
 - **Se vacía** tumbando enemigos: una mina de fuego o la granada sobre un grupo, o el muro de hielo que los para mientras caen.
 - **Al acabar la ronda se apaga:** no pasa a la preparación siguiente. En la preparación no hay enemigos, así que no cambia; en pausa, tampoco.
 - **Se ve y se oye:** una barra bajo la ronda (verde, ámbar y roja, con una marca en el 60 %); encendida dice "¡Sobrecarga!", se pone roja y late, y los enemigos llevan las rayas del acelerado. Suena una alarma al encenderse y un respiro al apagarse. Debajo, durante la ronda 1 y unos segundos la primera vez que se llena, una línea: "Si la barra se llena, todos corren más. ¡Limpia el césped!". La ficha de un enemigo acelerado por ella lo dice.
-- Solo el brote 4 la tiene: en los demás, la barra no sale y no cambia nada.
-- Los valores están como PROVISIONAL en `OVERLOAD` de `balance.ts`.
+- Solo la tienen los brotes 4 y 8: en los demás, la barra no sale y no cambia nada.
+- Los valores están como PROVISIONAL en `OVERLOAD` de `balance.ts`; el umbral de cada brote, en `OUTBREAKS`.

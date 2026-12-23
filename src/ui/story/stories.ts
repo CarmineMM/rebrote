@@ -5,7 +5,7 @@
  */
 import { OUTBREAKS } from '../../game/config/balance';
 import { STORY_MUSIC, type MusicTrackId } from '../../game/config/music';
-import { FIRST_OUTBREAK, isOutbreakId, type OutbreakId } from '../../game/core/outbreaks';
+import { FIRST_OUTBREAK, isOutbreakId, roundCount, type OutbreakId } from '../../game/core/outbreaks';
 import { isGreenhouseOpen } from '../../game/core/route';
 import { bossFirstSeenRound, bossRoundIndex, type RoundPhase } from '../../game/core/rounds';
 import { NICKNAME } from '../../game/playerName';
@@ -263,8 +263,9 @@ export function storiesAt(moment: StoryMoment, seen: readonly string[]): StoryId
     const atRound = STORY_AT_ROUND[moment.outbreak]?.[moment.round];
     if (atRound && moment.phase === 'prep') due.push(atRound);
     const seenFrom = bossFirstSeenRound(moment.outbreak);
-    const fight = bossRoundIndex(moment.outbreak);
-    if (moment.phase === 'prep' && seenFrom !== null && fight !== null && moment.round >= seenFrom && moment.round <= fight) {
+    // Un brote en preparacion (T-087) puede tener al jefe asomado sin su combate todavia: hasta su ultima ronda.
+    const fight = bossRoundIndex(moment.outbreak) ?? roundCount(moment.outbreak) - 1;
+    if (moment.phase === 'prep' && seenFrom !== null && moment.round >= seenFrom && moment.round <= fight) {
       due.push(loreStory(moment.outbreak));
     }
   } else if (moment.kind === 'victory') {

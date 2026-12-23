@@ -89,7 +89,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `shooterLabScenes.ts`: Escenas de la galeria de propuestas de la disparadora (T-016, fase 1): solo con `npm run dev`, en `/proposals/disparadoras.html`.
 - `soundLab.css`: Pagina de prueba de los sonidos (T-014): solo en desarrollo.
 - `soundLab.tsx`: Pagina de prueba de los efectos de sonido (T-014, S-02): `npm run dev` y abrir `/tests/sonidos.html`.
-- `variantLab.tsx`: Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02; T-063, B6-02; T-078, B7-02): `npm run dev` y abrir `/proposals/variantes.html`.
+- `variantLab.tsx`: Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02; T-063, B6-02; T-078, B7-02; T-087, CR-04): `npm run dev` y abrir `/proposals/variantes.html`.
 - `wormFlair.ts`: Propuestas de adorno para los tramos de nivel de los gusanos (5, 10, 15 y 20), como el jardincito de las disparadoras (T-027): algo que se vea de un vistazo sin tocar el dibujo del gusano, del acorazado ni del escupidor.
 - `wormLab.tsx`: Galeria de adornos de nivel de los gusanos: `npm run dev` y abrir `/proposals/gusanos.html`.
 - `wormLabScenes.ts`: Escenas de la galeria de adornos de nivel de los gusanos (`/proposals/gusanos.html`): solo con `npm run dev`.
@@ -148,6 +148,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `bosses.ts`: Numeros de los jefes (T-059, regla 2): Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
 - `chernobylRounds.ts`: Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, con el Brick (T-079) y el jefe (T-080).
+- `codeRedRounds.ts`: Guion PROVISIONAL del brote 8, Code Red (T-087): sus 8 rondas, la marea, con las oleadas que la forman (`tide`).
 - `creeperRounds.ts`: Guion del brote 1, Creeper (T-007 a T-009, T-047): sus rondas, grupo a grupo.
 - `devices.ts`: Numeros de los ingenios de Ada (T-081, regla 2): la rueda dentada y los abrojos, especiales de un uso que se fabrican con engranajes en el Taller y se lanzan desde el panel izquierdo, como los inventos de Patty.
 - `elkClonerRounds.ts`: Guion del brote 2, Elk Cloner (T-025, T-026): sus rondas, grupo a grupo.

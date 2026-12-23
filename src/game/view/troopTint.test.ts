@@ -7,6 +7,7 @@ import {
   hexToRgb,
   keepNeon,
   beeStripe,
+  foamCrest,
   ironPlate,
   marbleVein,
   prepareTint,
@@ -47,13 +48,14 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
     expect(Object.keys(VARIANT_TINTS).sort()).toEqual([...recruitingOutbreaks()].sort());
   });
 
-  it('las propuestas tienen nombres distintos, y cada brote que recluta, las suyas: A, B y C', () => {
+  it('las propuestas tienen nombres distintos, y cada brote que recluta, las suyas: A, B y C (Code Red, una sola: ya estaba decidida, CR-04)', () => {
     expect(new Set(TROOP_TINTS.map((t) => t.id)).size).toBe(TROOP_TINTS.length);
-    for (const outbreak of recruitingOutbreaks()) expect(tintsFor(outbreak).map((t) => t.letter), outbreak).toEqual(['A', 'B', 'C']);
+    for (const outbreak of recruitingOutbreaks()) expect(tintsFor(outbreak).map((t) => t.letter), outbreak).toEqual(outbreak === 'codeRed' ? ['A'] : ['A', 'B', 'C']);
     expect(tintsFor('morris').map((t) => t.id)).toEqual(['shadow', 'slate', 'photocopy']);
     expect(tintsFor('michelangelo').map((t) => t.id)).toEqual(['marble', 'stone', 'roseMarble']);
     expect(tintsFor('melissa').map((t) => t.id)).toEqual(['honey', 'envelope', 'ink']);
     expect(tintsFor('chernobyl').map((t) => t.id)).toEqual(['iron', 'rust', 'ash']);
+    expect(tintsFor('codeRed').map((t) => t.id)).toEqual(['garnet']);
   });
 
   it('el tinte de cada brote es una de sus propuestas', () => {
@@ -102,6 +104,27 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
       const warm = h < 45 || h > 340;
       expect(warm && s > 0.5, kind).toBe(false);
     }
+  });
+
+  it('las tropas de Code Red (CR-04) no se confunden con las de Melissa, Michelangelo ni Chernobyl, ni su gusano con el de Morris', () => {
+    const garnet = prepareTint(variantTint('codeRed') as TroopTint);
+    for (const other of ['morris', 'michelangelo', 'melissa', 'chernobyl'] as const) {
+      const tint = prepareTint(variantTint(other) as TroopTint);
+      for (const [kind, hex] of Object.entries(BODIES)) {
+        // Con la Sombra de Morris, que conserva algo del color, se mide el gusano, que es lo que reclutan los dos.
+        if (other === 'morris' && kind !== 'worm') continue;
+        const body = hexToRgb(hex);
+        expect(distance(tintRgb(body, garnet), tintRgb(body, tint)), `${other} ${kind}`).toBeGreaterThan(70);
+      }
+    }
+  });
+
+  it('el granate es un vino oscuro: ni naranja ni rojo vivo, que son del quemado (CR-04)', () => {
+    const garnet = prepareTint(variantTint('codeRed') as TroopTint);
+    const [h, , l] = rgbToHsl(tintRgb(hexToRgb(BODIES.worm), garnet));
+    expect(h).toBeGreaterThan(320);
+    expect(h).toBeLessThan(345);
+    expect(l).toBeLessThan(0.4);
   });
 
   it('la textura teñida lleva la variante en su clave', () => {
@@ -234,6 +257,27 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
       expect(lightness(tintRgbAt(body, iron, 0, 8.5))).toBeLessThan(lightness(tintRgb(body, iron)) - 0.15);
       expect(tintRgbAt(body, iron, 12.5, 8.5)).toEqual(tintRgb(body, iron));
       for (const hex of ['#ffffff', '#000000', '#808080', '#39ff88']) expect(tintRgbAt(hexToRgb(hex), iron, 0, 8.5)).toEqual(hexToRgb(hex));
+    });
+  });
+
+  describe('espuma (T-087)', () => {
+    const garnet = prepareTint(tintsFor('codeRed')[0]);
+    const points = Array.from({ length: 10_000 }, (_, i) => [i % 100, Math.floor(i / 100)] as const);
+
+    it('son crestas finas: poca parte de la textura, entre 0 y 1', () => {
+      const values = points.map(([x, y]) => foamCrest(x, y));
+      const crest = values.filter((v) => v > 0.6).length / values.length;
+      expect(crest).toBeGreaterThan(0.05);
+      expect(crest).toBeLessThan(0.25);
+      expect(Math.min(...values)).toBeGreaterThanOrEqual(0);
+      expect(Math.max(...values)).toBe(1);
+    });
+
+    it('aclaran lo que tiene color y no tocan los ojos, el acero ni las luces de virus', () => {
+      const body = hexToRgb(BODIES.worm);
+      const [x, y] = points.find(([px, py]) => foamCrest(px, py) === 1) as readonly [number, number];
+      expect(lightness(tintRgbAt(body, garnet, x, y))).toBeGreaterThan(lightness(tintRgb(body, garnet)) + 0.3);
+      for (const hex of ['#ffffff', '#000000', '#808080', '#39ff88']) expect(tintRgbAt(hexToRgb(hex), garnet, x, y)).toEqual(hexToRgb(hex));
     });
   });
 

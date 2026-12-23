@@ -41,7 +41,7 @@ Lo nuevo de la partida (`MatchState.overload`, `RoundState.waiting` y `RoundStat
 
 ## Consecuencias
 
-- Un brote nuevo con sobrecarga solo pone `overload: true`; su umbral es de todos (`OVERLOAD`). Si un brote necesitara otro, habría que llevarlo a su guion.
+- Un brote nuevo con sobrecarga solo pone `overload: true`; su umbral es de todos (`OVERLOAD`). Si un brote necesitara otro, habría que llevarlo a su guion. **Desde T-087** lo necesita el brote 8 (14 en vez de 24): `overload` ya no es un sí o no, sino `{ fullAt }`, y cada brote que la tiene dice el suyo (`overloadFullAt`).
 - Una regla nueva que mueva enemigos tiene que usar su paso con la sobrecarga (`pace` en `substep`), como el andar y el salto.
 - Una forma nueva de sacar enemigos por los agujeros tiene que pasar por la cola de `stepRound`. Lo que nace dentro del tablero de otro enemigo (copias) no.
 - El rendimiento con el tope lleno se mide en un móvil con la calidad más baja: en este equipo, sin GPU, solo se puede medir el JavaScript.

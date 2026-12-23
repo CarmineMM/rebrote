@@ -17,7 +17,8 @@ import { BRICK_TEX } from './brickTextures';
 import type { Effects } from './effects';
 import type { EnemyView } from './enemyView';
 import { SCENERY, entityDepth, perspective } from './layout';
-import { FLAME_SIZE, FROST_SIZE, TEX, artInv, medalTexture } from './textures';
+import { FLAME_SIZE, FROST_SIZE, TEX, artInv, medalTexture, variantTexture } from './textures';
+import type { TroopTint } from './troopTint';
 import { WormAura } from './wormAura';
 import { auraTier } from './wormAuraArt';
 
@@ -98,6 +99,8 @@ export class BrickView implements EnemyView {
   private tunnel: { tier: number } | null = null;
   private readonly rig: BrickRig;
   private readonly design: BrickDesign;
+  /** La textura de una pieza con el color del brote que lo recluto (T-041, T-087); en el suyo, la de siempre. */
+  private readonly tex: (key: string) => string;
   private readonly size: number;
   private readonly offset: number;
   private phase = 0;
@@ -134,8 +137,11 @@ export class BrickView implements EnemyView {
     emergeDelayMs = 0,
     /** Otra propuesta que la del juego: la galeria `/proposals/bichos.html` pinta asi las que compara (BK-02). */
     design: BrickDesign = BRICK_DESIGN,
+    /** Otro tinte que el del brote de su variante: la galeria `/proposals/variantes.html` pinta asi las propuestas. */
+    tint: TroopTint | null = null,
   ) {
     this.design = design;
+    this.tex = (key) => variantTexture(scene, key, enemy.variant, tint);
     this.rig = BRICK_RIGS[design];
     this.offset = stepOffset(enemy.id);
     this.size = BRICK_LOOK.size * (1 + (enemy.level - 1) * BRICK_LOOK.growthPerLevel);
@@ -149,15 +155,15 @@ export class BrickView implements EnemyView {
     const origin = (image: Phaser.GameObjects.Image, size: { width: number; height: number }, x: number, y: number) =>
       image.setOrigin(x / size.width, y / size.height).setScale(inv);
 
-    this.headKey = BRICK_TEX.head(design, 'idle');
+    this.headKey = this.tex(BRICK_TEX.head(design, 'idle'));
     this.shadow = scene.add
       .image(ground.x, ground.y, TEX.shadow)
       .setDisplaySize(this.cellWidth * 1.25 * this.size, this.cellWidth * 0.3 * this.size)
       .setDepth(depth - 0.5);
-    this.body = origin(scene.add.image(this.rig.body.x, this.rig.body.y, BRICK_TEX.body(design)), body, body.cx, body.cy);
-    this.legs = this.rig.legs.map((mount) => ({ mount, image: origin(scene.add.image(mount.x, mount.y, BRICK_TEX.leg(design)), leg, leg.hipX, leg.hipY) }));
+    this.body = origin(scene.add.image(this.rig.body.x, this.rig.body.y, this.tex(BRICK_TEX.body(design))), body, body.cx, body.cy);
+    this.legs = this.rig.legs.map((mount) => ({ mount, image: origin(scene.add.image(mount.x, mount.y, this.tex(BRICK_TEX.leg(design))), leg, leg.hipX, leg.hipY) }));
     this.head = origin(scene.add.image(this.rig.head.x, this.rig.head.y, this.headKey), head, head.cx, head.cy);
-    this.shield = origin(scene.add.image(this.rig.shield.x, this.rig.shield.y, BRICK_TEX.shield(design, 0)), shield, shield.cx, shield.cy);
+    this.shield = origin(scene.add.image(this.rig.shield.x, this.rig.shield.y, this.tex(BRICK_TEX.shield(design, 0))), shield, shield.cx, shield.cy);
     this.spark = scene.add.image(0, 0, BRICK_TEX.spark).setScale(inv).setVisible(false);
     this.half = scene.add.image(0, 0, BRICK_TEX.half).setScale(inv).setVisible(false);
     if (enemy.level > 1) this.medal = scene.add.image(0, 0, medalTexture(enemy.level)).setScale(BRICK_LOOK.medalScale * inv);
@@ -497,7 +503,7 @@ export class BrickView implements EnemyView {
     if (dent === this.dent) return;
     const first = this.dent === null;
     this.dent = dent;
-    this.shield.setTexture(BRICK_TEX.shield(this.design, dent));
+    this.shield.setTexture(this.tex(BRICK_TEX.shield(this.design, dent)));
     if (first) return;
     const at = { x: this.holder.x + this.shield.x * this.holder.scaleX, y: this.holder.y + (this.shield.y - 70) * this.holder.scaleY };
     this.fx.scrap(at.x, at.y, 6);
@@ -674,7 +680,7 @@ export class BrickView implements EnemyView {
   }
 
   private setHead(mood: 'idle' | 'attack' | 'hurt'): void {
-    const key = BRICK_TEX.head(this.design, mood);
+    const key = this.tex(BRICK_TEX.head(this.design, mood));
     if (key === this.headKey) return;
     this.headKey = key;
     this.head.setTexture(key);

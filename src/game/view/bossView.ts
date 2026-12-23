@@ -70,8 +70,8 @@ export function createEnemyView(scene: Phaser.Scene, fx: Effects, enemy: Enemy, 
   if (enemy.kind === 'michelangelo') return new MichelangeloView(scene, fx, enemy, emerge, emergeDelayMs);
   // Melissa (T-065): tras su escudo; aparece y vuela con los eventos de la ronda, y pelea a saltos con los del combate.
   if (enemy.kind === 'melissa') return new MelissaView(scene, fx, enemy, emerge, emergeDelayMs);
-  // El Brick (T-079): detras de su escudo. Es del brote 7 y no vuelve en otros: no lleva tinte de variante.
-  if (enemy.kind === 'brick') return new BrickView(scene, fx, enemy, emerge, emergeDelayMs);
+  // El Brick (T-079): detras de su escudo. Desde T-087 vuelve en el brote 8, con su tinte.
+  if (enemy.kind === 'brick') return new BrickView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
   // Chernobyl (T-080): el Fundidor, detras de su guardia.
   if (enemy.kind === 'chernobyl') return new ChernobylView(scene, fx, enemy, emerge, emergeDelayMs);
   // `tint`: otro tinte que el de la variante de la tropa (T-041), solo para la galeria `/proposals/variantes.html`.

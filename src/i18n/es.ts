@@ -42,9 +42,9 @@ export const es = {
      * esta en `info.enemy.names`). Cuando lo sea, sale de alli y se quita de aqui. Elk Cloner, el del brote 2, llego con
      * T-026; Brain, el del brote 3, con T-039; Morris, el del brote 4, con T-042; Michelangelo, el del brote 5, con T-056
      * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063). Chernobyl, el del brote 7,
-     * llego con T-080 (estuvo aqui desde T-078). Ahora no hay ninguno.
+     * llego con T-080 (estuvo aqui desde T-078). Code Red, el del brote 8, esta aqui desde T-087 hasta que llegue con T-089.
      */
-    comingBoss: {} as Partial<Record<string, string>>,
+    comingBoss: { codeRed: 'Code Red' } as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -488,6 +488,17 @@ export const es = {
         '¡Chernobyl se prepara! Cada vez más tropas: no dejes ningún carril sin defensa',
         '¡La última! Chernobyl funde lo que toca: mira qué casilla brilla al rojo y arranca a tiempo',
       ],
+      // T-087: el guion PROVISIONAL del brote 8, la marea; el jefe llega con T-089.
+      codeRed: [
+        'Vuelve la barra de sobrecarga, y esta vez se llena antes: que no se te junten en el césped',
+        'Vuelven los acorazados, reclutados por Code Red: fuego y tres cañones para los que aguantan',
+        'Un Brick por el centro, con gusanos a cubierto detrás: la ballesta y el fuego les llegan',
+        '¡Code Red se asoma! Desde ahora todos van más rápido, y en oleadas por los cinco carriles',
+        'Dos Bricks y oleadas dobles: lo que se queda detrás de un Brick también llena la barra',
+        'Bricks por fuera y por el centro: reparte tus defensas por los cinco carriles',
+        '¡La marea sube! Oleadas triples y aún más rápidas: guarda las minas para cuando se llene la barra',
+        '¡La última! Sigue la marea alta, con dos Bricks delante. Aguanta los cinco carriles',
+      ],
     },
   },
 
@@ -823,6 +834,11 @@ export const es = {
       chernobyl: {
         line: '¡Ojo, que viene Chernobyl! En 1998 borraba el principio del disco, y a más de un ordenador lo dejó sin volver a encender.',
         card: 'Chernobyl (1998) se llamaba en realidad CIH, y lo escribió un estudiante en Taiwán. Se escondía en los huecos que los programas tienen por dentro, así que no los hacía más grandes y costaba verlo. Esperaba al 26 de abril, y por esa fecha lo apodaron Chernobyl. Ese día borraba el principio del disco duro e intentaba reescribir la memoria de arranque de la placa: muchos ordenadores no volvieron a encender.',
+      },
+      // T-087: el brote 8. Sale en la ronda 4, la primera con el jefe asomado. Sin marca, pais ni victima (CE-01).
+      codeRed: {
+        line: '¡Ojo, que viene Code Red! En 2001 infectó más de 300.000 servidores en menos de un día. Y ni siquiera tocaba el disco.',
+        card: 'Code Red (2001) fue un gusano: entraba solo en los servidores web, sin que nadie abriera nada. Un día de julio infectó más de 300.000 en menos de catorce horas. Vivía por calendario: del 1 al 19 de cada mes se copiaba, después atacaban todos a la vez y a final de mes se dormía. No guardaba nada en el disco, solo vivía en la memoria: reiniciar el equipo lo limpiaba, aunque podía volver a entrar.',
       },
     },
     lines: {

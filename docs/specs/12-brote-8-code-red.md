@@ -2,7 +2,7 @@
 
 Diseño del 22 dic 2026. Carmine pidió reutilizar la sobrecarga del brote 4, estrenar la inmunidad a efectos (aquí, a la ralentización), usar solo gusanos, acorazados y Bricks, todos de nivel 5, y que el jefe se asome a la derecha desde la ronda 4 acelerando a sus tropas, un 50 % más en las dos últimas. Lo construyen T-087 a T-090. Lo marcado "propuesta" está por aprobar; los números son un punto de partida y se ajustan con `npm run sim`.
 
-**Estado:** diseñado, sin empezar.
+**Estado:** en preparación desde T-087 (0.31.10): sus 8 rondas, sin jefe, se juegan con `?brote=8`. Faltan la inmunidad (T-088), el jefe (T-089) y los comentarios (T-090).
 
 ## Idea
 
@@ -43,7 +43,7 @@ El gusano y el acorazado de nivel 5 muerden 291 por segundo: una disparadora de 
 
 ## La sobrecarga, con su umbral (decidido el 23 dic 2026, CR-03)
 
-Hoy la barra se llena con 24 enemigos, igual para todos. Con la curva de disparadoras de 0.30.21, quien llega aquí con nivel base 5 limpia tan deprisa que casi nunca la ve encendida. Cada brote podrá decir su umbral, y este usa **14**. El brote 4 no cambia.
+En el brote 4 la barra se llena con 24 enemigos. Con la curva de disparadoras de 0.30.21, quien llega aquí con nivel base 5 limpia tan deprisa que casi nunca la vería encendida. Desde T-087 cada brote dice su umbral en su guion (`overload.fullAt` en `OUTBREAKS`), y este usa **14**. El brote 4 no cambia.
 
 ## La aceleración del jefe
 
@@ -68,11 +68,13 @@ Se multiplica con la sobrecarga: 1,45 × 1,25 = 1,81 veces la velocidad normal.
 | 1 | Gusanos sueltos: se ve que el hielo no los frena | 17 | 0 | 0 | |
 | 2 | Los primeros acorazados | 19 | 5 | 0 | |
 | 3 | El primer Brick, por el centro, con gusanos a cubierto | 36 | 4 | 1 | |
-| 4 | **Code Red se asoma.** Oleadas de cinco carriles | 52 | 9 | 0 | +25 % |
+| 4 | **Code Red se asoma.** Oleadas de cinco carriles | 50 | 9 | 0 | +25 % |
 | 5 | Dos Bricks y oleadas dobles | 75 | 8 | 2 | +25 % |
-| 6 | Bricks por fuera y por el centro | 96 | 24 | 3 | +25 % |
-| 7 | La marea sube: oleadas triples | 117 | 36 | 4 | +45 % |
+| 6 | Bricks por fuera y por el centro | 95 | 24 | 3 | +25 % |
+| 7 | La marea sube: oleadas triples | 115 | 36 | 4 | +45 % |
 | 8 | Escolta y Code Red | 68 | 20 | 2 | +45 % |
+
+Son las cantidades del juego (`CODE_RED_ROUNDS`, T-087). El borrador tenía 52, 96 y 117 gusanos en las rondas 4, 6 y 7: ahora son oleadas enteras de cinco carriles.
 
 **La entrada es suave a propósito.** Con 30 gusanos de nivel 5 en la ronda 1, quien venga con nivel base 4 cae ahí mismo en 7 de cada 10 partidas, sin entender por qué. Con 17 juega varias rondas y ve lo que le falta. A quien trae el 5 o más no le cambia nada.
 
@@ -97,6 +99,22 @@ Lo que enseña:
 - **La inmunidad casi no cambia el resultado del bot:** uno que infunde solo hielo gana 16 de 16 con las tropas inmunes y 15 de 16 sin serlo. Frenar un 30 % ya pesaba poco. No es un defecto: es una lección que se entiende sin castigar. Pero no hay que contar con ella para la dificultad.
 
 Límites: el bot no usa ballestas, granada ni muro de hielo, y no hay jefe. Es una guía para empezar, no el balance final.
+
+## Simulación (T-087, 23 dic 2026)
+
+Con el guion que está en el juego (`npm run sim`, bloque "brote 8: Code Red, la marea"), el mismo bot del borrador y 20 partidas por caso, con los carriles y los tiempos movidos un poco en cada una. **Sin jefe.**
+
+| Nivel base | Ganadas | Dónde cae | Duración media | Sobrecarga encendida, rondas 5, 6, 7 y 8 |
+|---|---|---|---|---|
+| 4 | 0 de 20 | 11 en la ronda 5 y 9 en la 6 | 9,3 min | 45 % en la 5 |
+| 5 | 20 de 20 | | 11,4 min | 20, 23, 51 y 13 % del ataque |
+| 6 | 20 de 20 | | 11,1 min | 6, 14, 22 y 4 % |
+| 8 | 20 de 20 | | 10,9 min | 1, 3, 1 y 0 % |
+
+- **Confirma el borrador:** el mismo escalón entre el nivel base 4 y el 5, y las tropas solas no ganan a quien trae el 5. Con el 5 la ronda 6 aprieta algo menos que en el borrador (23 % contra 38) y la 7, algo más (51 contra 46).
+- **La entrada es suave:** con nivel base 4 se pasan siempre las rondas 1 a 4. Con el 5, la barra no pasa del 41 % en la ronda 1.
+- **Las oleadas van más juntas que en la primera versión del guion.** Con las mismas tropas más repartidas, la sobrecarga casi no salía con nivel base 5 (1, 4 y 21 % en las rondas 5, 6 y 7). Importa más cuánto se juntan que cuántas son.
+- **Los brotes 1 a 7 dan lo mismo que antes** en la simulación: el umbral por brote no los toca.
 
 ## El jefe: Code Red, la Marea Roja (propuesta, T-089)
 

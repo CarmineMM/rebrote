@@ -3,7 +3,9 @@ import { spawnEnemy } from '../../core/combat';
 import { createMatch, playCard } from '../../core/match';
 import { OUTBREAKS } from '../../config/balance';
 import { isOutbreakReady, roundCount, type OutbreakId } from '../../core/outbreaks';
-import { isBossPreparing } from '../../core/rounds';
+import { isBossPreparing, roundHaste } from '../../core/rounds';
+import { troopVariant } from '../../core/variants';
+import { text } from '../../../i18n';
 import { infoOf, preparingBoss } from './info';
 
 /** La primera ronda en que el jefe de `outbreak` se prepara a la derecha (en su preparacion), o -1 si nunca. */
@@ -54,6 +56,26 @@ describe('la ficha de informacion (T-010, T-059)', () => {
     for (const outbreak of ['michelangelo', 'melissa'] as const) {
       const id = OUTBREAKS.find((o) => o.boss === outbreak)?.id as OutbreakId;
       for (let i = 0; i < roundCount(id); i++) expect(infoOf(createMatch(0, i, id), { kind: 'omen' }), `${id} ${i}`).toBeNull();
+    }
+  });
+
+  it('un brote en preparacion con el jefe asomado (T-087, Code Red): sin jefe no hay a quien pintar ni ficha, y nada se rompe', () => {
+    for (let i = 3; i < roundCount('codeRed'); i++) {
+      const match = createMatch(0, i, 'codeRed');
+      expect(isBossPreparing(match), `ronda ${i + 1}`).toBe(true);
+      expect(preparingBoss(match), `ronda ${i + 1}`).toBeNull();
+      expect(infoOf(match, { kind: 'omen' }), `ronda ${i + 1}`).toBeNull();
+    }
+  });
+
+  it('las tropas del brote 8 (T-087): la ficha dice que las recluto Code Red y cuanto van aceleradas, y la foto sale teñida', () => {
+    for (const kind of ['worm', 'armored', 'brick'] as const) {
+      const match = spawnEnemy(createMatch(0, 6, 'codeRed'), kind, 2, 8, undefined, roundHaste('codeRed', 6), 5, troopVariant(kind, 'codeRed'));
+      const info = infoOf(match, { kind: 'enemy', id: match.enemies[0].id });
+      const tags = info?.data.tags ?? [];
+      expect(tags.map((tag) => tag.text), kind).toContain(text().info.tags.recruited('Code Red'));
+      expect(tags.some((tag) => tag.tone === 'haste' && tag.text.includes('45')), kind).toBe(true);
+      expect(info?.subject, kind).toMatchObject({ enemy: kind, variant: 'codeRed', hasted: true });
     }
   });
 });

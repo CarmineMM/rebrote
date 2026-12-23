@@ -19,7 +19,8 @@ const CHERNOBYL = 'chernobyl' as const;
 /** Las tropas que vuelven (B7-01): los tres Copycat y el Skipper. */
 const RECRUITED: EnemyKind[] = ['copycat', 'copycatArmored', 'copycatSpitter', 'skipper'];
 const EVERY_OUTBREAK = OUTBREAKS.map((outbreak) => outbreak.id);
-const BEFORE = EVERY_OUTBREAK.filter((id) => id !== CHERNOBYL);
+/** Los brotes 1 a 6 (desde T-087 hay otro despues del 7). */
+const BEFORE = EVERY_OUTBREAK.slice(0, EVERY_OUTBREAK.indexOf(CHERNOBYL));
 const HOLE_X = BOARD.columns + 0.75;
 
 describe('brote 7 con su jefe (T-078 y T-080)', () => {
@@ -29,7 +30,7 @@ describe('brote 7 con su jefe (T-078 y T-080)', () => {
     expect(isOutbreakReady(CHERNOBYL)).toBe(true);
     expect(outbreakFromParam('7')).toBe(CHERNOBYL);
     expect(outbreakFromParam(CHERNOBYL)).toBe(CHERNOBYL);
-    expect(outbreakFromParam('8')).toBeNull();
+    expect(outbreakFromParam('8')).toBe('codeRed');
   });
 
   it('se abre en la ruta al vencer a Melissa, y no antes', () => {

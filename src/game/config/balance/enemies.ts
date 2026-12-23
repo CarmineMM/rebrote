@@ -415,7 +415,7 @@ export const ENEMIES = {
  * hielo. Desde la ronda 1 (MR-02): en las primeras casi no se llena. Al acabar la ronda se apaga. PROVISIONAL.
  */
 export const OVERLOAD = {
-  /** Enemigos vivos en el cesped con los que la barra se llena. PROVISIONAL. */
+  /** Enemigos vivos en el cesped con los que la barra se llena en el brote 4. Cada brote dice el suyo (`overload`, T-087). PROVISIONAL. */
   fullAt: 24,
   /** MR-04: encendida, se apaga al bajar de esta parte de la barra. */
   offBelow: 0.6,

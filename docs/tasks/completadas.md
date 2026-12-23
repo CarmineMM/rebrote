@@ -89,6 +89,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-084 | [Plantas] El fuego y el hielo de las disparadoras se acumulan por semilla | Completada (16 dic 2026, 0.28.3; primera versión en 0.28.1) | S | Ninguna | Ninguna (AC-01 y AC-02 de Carmine, AC-02 corregida en 0.28.3; AC-03 con la recomendación) |
 | T-085 | [Jefes] Chernobyl, más duro: forja antes, escupe metal fundido y se pone al rojo vivo | Completada (16 dic 2026, 0.29.0) | M | T-080 | Ninguna (CH-10 a CH-12 de Carmine) |
 | T-086 | [Rondas] Brotes 2 y 3 en 7 rondas, con 150 monedas más al empezar | Completada (17 dic 2026, 0.29.2; primera versión en 0.29.1) | S | Ninguna | RD-01 (qué ronda se quita: la 5) a confirmar por Carmine |
+| T-087 | [Brote] Brote 8, Code Red, en preparación: la marea y la aceleración desde la ronda 4 | Completada (23 dic 2026, 0.31.10) | M | Ninguna | Ninguna (CR-01 a CR-05 cerradas) |
 
 ## Orden en que se hicieron
 

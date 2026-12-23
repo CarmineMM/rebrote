@@ -59,6 +59,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Reclutado por Michelangelo (T-053; desde T-056 su nombre sale de `info.enemy.names`, como el de los demás jefes) | Recruited by Michelangelo |
   | Reclutado por Melissa (T-063; desde T-065 su nombre sale de `info.enemy.names`, como el de los demás jefes) | Recruited by Melissa |
   | Reclutado por Chernobyl (T-078; mientras su brote está en preparación, su nombre sale de `outbreak.comingBoss`) | Recruited by Chernobyl |
+  | Reclutado por Code Red (T-087; hasta T-089, su nombre sale de `outbreak.comingBoss`) | Recruited by Code Red |
   | Moneda | Coin |
   | Semillas (T-020) | Seeds |
   | Vidas | Lives |

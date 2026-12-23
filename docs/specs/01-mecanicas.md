@@ -11,7 +11,7 @@
 | Variante | Normal, de fuego, de hielo o con escudo (T-024) |
 | Variante de color | El color con que vuelve una tropa de un brote anterior en el brote que la recluta (T-041): "las tropas de Morris". No es la variante de una disparadora |
 | Reclutar | Lo que hace un brote que saca tropas de los anteriores en vez de traer las suyas (T-041). La ficha dice "Reclutado por Morris" |
-| Sobrecarga | El rasgo del brote 4 (T-042): una barra que se llena con los enemigos vivos en el césped y, llena, acelera a todos menos al jefe |
+| Sobrecarga | El rasgo del brote 4 (T-042), que vuelve en el 8 con su propio umbral (T-087): una barra que se llena con los enemigos vivos en el césped y, llena, acelera a todos menos al jefe |
 | Muro | El escudo sembrado solo (T-024) |
 | Arrancar | Quitar del tablero una disparadora o un muro y recuperar la mitad de lo gastado en ella (T-046). En inglés, *Uproot*; en el código, `uproot`. No es recolocar: arrancar la quita y devuelve moneda |
 | Invento | Habilidad de un uso que se lanza desde el panel izquierdo: recolocar, granada y muro de hielo (T-021). Los fabrica Patty en su laboratorio. Hasta T-036 se llamaba "poder": en el código sigue siendo `power` |

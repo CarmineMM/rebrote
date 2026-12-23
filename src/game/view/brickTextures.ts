@@ -17,6 +17,12 @@ export const BRICK_TEX = {
   half: 'brick-half',
 } as const;
 
+/** Las texturas del Brick del juego que llevan el color del brote que lo recluta (T-087): todas menos la chispa y el "½". */
+export function brickPieceKeys(): string[] {
+  const { body, head, leg, shield } = BRICK_TEX;
+  return [body(BRICK_DESIGN), leg(BRICK_DESIGN), ...BRICK_MOODS.map((mood) => head(BRICK_DESIGN, mood)), ...BRICK_DENTS.map((dent) => shield(BRICK_DESIGN, dent))];
+}
+
 /** Pinta el Brick en las propuestas `designs`. Llamar despues de `registerTextures`, que fija la resolucion. */
 export function registerBrickTextures(scene: Phaser.Scene, designs: readonly BrickDesign[] = [BRICK_DESIGN]): void {
   const { body, head, leg, shield } = BRICK_SIZE;

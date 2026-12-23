@@ -3,13 +3,15 @@
  *
  * Los brotes y sus rondas (T-018, regla 2): la preparacion de cada ronda (`ROUND_PREP`) y el guion de cada brote (`OUTBREAKS`),
  * que junta las rondas de cada uno (`creeperRounds.ts`, `elkClonerRounds.ts`, `brainRounds.ts`, `morrisRounds.ts`,
- * `michelangeloRounds.ts`, `melissaRounds.ts`, `chernobylRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
+ * `michelangeloRounds.ts`, `melissaRounds.ts`, `chernobylRounds.ts`, `codeRedRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
  */
 import type { OutbreakScript } from '../../core/outbreaks';
 import { BRAIN_ROUNDS } from './brainRounds';
 import { CHERNOBYL_ROUNDS } from './chernobylRounds';
+import { CODE_RED_ROUNDS } from './codeRedRounds';
 import { CREEPER_ROUNDS } from './creeperRounds';
 import { ELK_CLONER_ROUNDS } from './elkClonerRounds';
+import { OVERLOAD } from './enemies';
 import { MELISSA_ROUNDS } from './melissaRounds';
 import { MICHELANGELO_ROUNDS } from './michelangeloRounds';
 import { MORRIS_ROUNDS } from './morrisRounds';
@@ -91,7 +93,7 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     // Sus tropas son las de los brotes 1 a 3, con el color de Morris (T-041).
     recruits: true,
     // Su rasgo (T-042): la sobrecarga, desde la ronda 1 (MR-02).
-    overload: true,
+    overload: { fullAt: OVERLOAD.fullAt },
     // T-052 (PM-01): el jefe para farmear. Vencerlo suma 45 puntos al % de cada recompensa la primera vez y 50 al repetir.
     victoryBonus: { first: 45, replay: 50 },
   },
@@ -136,5 +138,20 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     presenter: 'ada',
     // Sus tropas son los tres Copycat y el Skipper (B7-01), con el color de Chernobyl.
     recruits: true,
+  },
+  {
+    id: 'codeRed',
+    // T-087: en preparacion hasta que T-089 traiga a Code Red, la Marea Roja.
+    boss: null,
+    // Como los brotes 6 y 7, el saldo minimo.
+    startingBalance: STARTING_BALANCE_FLOOR.coins,
+    rounds: CODE_RED_ROUNDS,
+    // No trae nada que sembrar, montar ni investigar: si algo lo presentara, seria Patty.
+    presenter: 'patty',
+    // Sus tropas son el gusano, el acorazado y el Brick, con el color de Code Red (CR-04).
+    recruits: true,
+    // Vuelve la sobrecarga, con su umbral (CR-03, Carmine, 23 dic 2026): con los 24 de Morris, quien llega con nivel base 5
+    // casi nunca la ve encendida. PROVISIONAL.
+    overload: { fullAt: 14 },
   },
 ];

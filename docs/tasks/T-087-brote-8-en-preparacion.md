@@ -1,6 +1,6 @@
 # [Brote] Brote 8, Code Red, en preparación: la marea y la aceleración desde la ronda 4
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.31.10)
 - **Prioridad:** Media
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** ninguna
@@ -50,31 +50,31 @@ Todas cerradas: se puede empezar. Cerrado por Carmine el 22 dic 2026: gusanos, a
 
 ### Rondas
 
-- [ ] `?brote=8` abre el brote 8 con 700 monedas y las rondas de CR-01. En la ruta sale en preparación, detrás de Chernobyl.
-- [ ] Solo salen gusanos, acorazados y Bricks, todos de nivel 5, con el color de CR-04 y su nombre de siempre. La ficha dice "Reclutado por Code Red".
-- [ ] Las cantidades siguen la tabla de rondas de la spec 12, con un margen de un 10 %.
-- [ ] En la ronda 3 el primer Brick llega por el centro y los gusanos que salen después por su carril se ponen a cubierto.
-- [ ] Las rondas 1 a 3 van a velocidad normal; las siguientes, con la de CR-02. La ficha de un enemigo dice cuánto va acelerado.
+- [x] `?brote=8` abre el brote 8 con 700 monedas y las rondas de CR-01. En la ruta sale en preparación, detrás de Chernobyl.
+- [x] Solo salen gusanos, acorazados y Bricks, todos de nivel 5, con el color de CR-04 y su nombre de siempre. La ficha dice "Reclutado por Code Red".
+- [x] Las cantidades siguen la tabla de rondas de la spec 12, con un margen de un 10 %.
+- [x] En la ronda 3 el primer Brick llega por el centro y los gusanos que salen después por su carril se ponen a cubierto.
+- [x] Las rondas 1 a 3 van a velocidad normal; las siguientes, con la de CR-02. La ficha de un enemigo dice cuánto va acelerado.
 
 ### Sobrecarga
 
-- [ ] La barra sale desde la ronda 1 y se llena con el umbral de CR-03. Se apaga al 60 % de ese umbral.
-- [ ] En el brote 4 se sigue llenando con 24 (hay test).
-- [ ] La aceleración de la ronda y la de la sobrecarga se multiplican (1,45 × 1,25 = 1,81; hay test).
+- [x] La barra sale desde la ronda 1 y se llena con el umbral de CR-03. Se apaga al 60 % de ese umbral.
+- [x] En el brote 4 se sigue llenando con 24 (hay test).
+- [x] La aceleración de la ronda y la de la sobrecarga se multiplican (1,45 × 1,25 = 1,81; hay test).
 
 ### Se cuenta
 
-- [ ] Los ocho avisos de ronda en `round.notices.codeRed`. El de la 1 dice que vuelve la barra; el de la 4, que Code Red se asoma y todo va más rápido; el de la 7, que la marea sube.
-- [ ] `story.lore.codeRed`, frase y ficha, sin marca, país ni víctima (CE-01, spec 12). Propuesta de frase: "¡Ojo, que viene Code Red! En 2001 infectó más de 300.000 servidores en menos de un día. Y ni siquiera tocaba el disco."
+- [x] Los ocho avisos de ronda en `round.notices.codeRed`. El de la 1 dice que vuelve la barra; el de la 4, que Code Red se asoma y todo va más rápido; el de la 7, que la marea sube.
+- [x] `story.lore.codeRed`, frase y ficha, sin marca, país ni víctima (CE-01, spec 12). Propuesta de frase: "¡Ojo, que viene Code Red! En 2001 infectó más de 300.000 servidores en menos de un día. Y ni siquiera tocaba el disco."
 
 ### Calidad
 
-- [ ] Números en `balance`, PROVISIONAL (regla 2). El umbral por brote va en su guion, no en una condición por nombre.
-- [ ] `outbreaks.sim.ts` tiene el bloque del brote 8 con nivel base 4, 5, 6 y 8. El resultado se anota en la spec 12 junto al del borrador.
-- [ ] Textos en español e inglés (regla 6).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Números en `balance`, PROVISIONAL (regla 2). El umbral por brote va en su guion, no en una condición por nombre.
+- [x] `outbreaks.sim.ts` tiene el bloque del brote 8 con nivel base 4, 5, 6 y 8. El resultado se anota en la spec 12 junto al del borrador.
+- [x] Textos en español e inglés (regla 6).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 

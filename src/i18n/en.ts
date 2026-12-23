@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: {},
+    comingBoss: { codeRed: 'Code Red' },
   },
 
   title: {
@@ -386,6 +386,16 @@ export const en: Dictionary = {
         'Chernobyl is getting ready! More and more troops: leave no lane undefended',
         'The last one! Chernobyl melts what it touches: watch for the red-hot tile and uproot in time',
       ],
+      codeRed: [
+        "The overload bar is back, and it fills up sooner this time: don't let them pile up on the lawn",
+        'The armored worms are back, recruited by Code Red: fire and three barrels for the tough ones',
+        'A Brick down the middle, with worms taking cover behind it: the crossbow and fire still reach them',
+        'Code Red is peeking in! From now on everyone moves faster, in waves down all five lanes',
+        'Two Bricks and double waves: whatever is stuck behind a Brick fills the bar too',
+        'Bricks on the outside and down the middle: spread your defenses across all five lanes',
+        'The tide is rising! Triple waves, faster still: save your mines for when the bar fills up',
+        'The last one! The tide is still high, with two Bricks up front. Hold all five lanes',
+      ],
     },
   },
 
@@ -635,6 +645,10 @@ export const en: Dictionary = {
       chernobyl: {
         line: "Watch out, Chernobyl's coming! In 1998 it wiped the start of the hard drive, and left more than one computer unable to turn on again.",
         card: 'Chernobyl (1998) was really called CIH, and it was written by a student in Taiwan. It hid in the gaps inside programs, so it didn\'t make them any bigger and was hard to spot. It waited for April 26, and that date earned it the nickname Chernobyl. On that day it wiped the start of the hard drive and tried to overwrite the motherboard\'s boot memory: many computers never turned on again.',
+      },
+      codeRed: {
+        line: "Watch out, Code Red's coming! In 2001 it infected more than 300,000 servers in less than a day. And it never even touched the disk.",
+        card: 'Code Red (2001) was a worm: it got into web servers all by itself, without anyone opening anything. One day in July it infected more than 300,000 of them in under fourteen hours. It lived by the calendar: from the 1st to the 19th of each month it copied itself, then they all attacked at once, and at the end of the month it went to sleep. It saved nothing to the disk and lived only in memory: restarting the computer cleaned it, though it could get back in.',
       },
     },
     lines: {

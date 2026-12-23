@@ -12,7 +12,7 @@ import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from '
 import { seedDamage, takeCover } from './cover';
 import { rollWheels, wearCaltrops } from './devices';
 import { meltIce } from './powers';
-import { hasOverload, outbreakScript, type OutbreakId } from './outbreaks';
+import { hasOverload, outbreakScript, overloadFullAt, type OutbreakId } from './outbreaks';
 import { stepFlight } from './melissaFight';
 import { awakeStatue, isAsleep, isFlying, sleepsOnBoard, SLEEPERS, type SleeperKind, type Statue } from './sleepers';
 import { cutRound, emptyStatue } from './statueTopple';
@@ -557,10 +557,9 @@ export function overloadCount(enemies: readonly Enemy[]): number {
   return enemies.filter((e) => e.hp > 0 && !isBoss(e.kind) && onLawn(e)).length;
 }
 
-/** Lo llena que esta la barra de sobrecarga (T-042), de 0 a 1: llena con `OVERLOAD.fullAt`. Siempre 0 en un brote sin ella. */
+/** Lo llena que esta la barra de sobrecarga (T-042), de 0 a 1: llena con el umbral de su brote (`overloadFullAt`). Siempre 0 en un brote sin ella. */
 export function overloadFill(state: Pick<MatchState, 'outbreak' | 'enemies'>): number {
-  if (!hasOverload(state.outbreak)) return 0;
-  return Math.min(1, overloadCount(state.enemies) / OVERLOAD.fullAt);
+  return Math.min(1, overloadCount(state.enemies) / overloadFullAt(state.outbreak));
 }
 
 /**
