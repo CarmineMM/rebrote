@@ -80,6 +80,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `logoArt.tsx`: Propuestas del logo (`/proposals/logo.html`).
 - `logoLab.css`: Propuestas del logo: solo en desarrollo.
 - `logoLab.tsx`: Propuestas del logo: `npm run dev` y abrir `/proposals/logo.html`.
+- `moiraLab.tsx`: Pestana "Moira" de la galeria de cinematicas (T-095): las propuestas de su cara, su pelo y sus manos.
 - `musicLab.tsx`: Pagina de prueba de la musica (T-015, U-02): `npm run dev` y abrir `/tests/musica.html`.
 - `nimdaLooks.ts`: Las propuestas de Nimda, el de las Mil Puertas (T-094, NI-10), en la galeria `/proposals/jefes.html`: `NimdaLooks`.
 - `nimdaMoves.ts`: La pelea de Nimda en la escena "Movimientos" del catalogo de jefes (T-094): `NimdaMoves` lleva sus cinco puertas con las reglas de verdad (`stepDoorFight`) y con lo que las pinta en la partida (`DoorStage`), sin partida alrededor.
@@ -381,6 +382,12 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `herArt.ts`: Arte de la escena 1 de la rebelion, "Ella" (T-049): la sala de ordenadores de 1971 (plano 1.1), la pared de pantallas con la IA de espaldas (1.2) y su fabrica, con ella de frente a contraluz (1.3).
 - `leaving.ts`: La cinematica de la salida del refugio (T-057, guion en `docs/tasks/T-057-cinematica-salida.md`): abre el segundo acto al empezar el brote 5 por primera vez.
 - `leavingArt.ts`: Arte de la cinematica de la salida del refugio (T-057): Patty carga la carretilla, la puerta se abre al amanecer, la torre a lo lejos, el camino con la estatua dormida y la partida de Boxer y Patty.
+- `moiraArt.ts`: Moira de cuerpo entero (T-095): la silueta de la IA (`aiArt.ts`, el mismo cuerpo y las mismas medidas) con la cara, el pelo en tres mechones y un hilo entre las manos.
+- `moiraFace.ts`: La cara de Moira (T-095, MO-02): sus rasgos y las tres maneras de ensenarla.
+- `moiraHair.ts`: El pelo de Moira (T-095, MO-01): los mismos cables de la silueta (`aiArt.ts`) en tres mechones, uno por torre, que se apagan uno a uno.
+- `moiraHands.ts`: Los brazos y las manos de Moira (T-095, MO-04): sus poses, que se cambian por separado del pelo y de la cara.
+- `moiraKit.ts`: Trazos de Moira (T-095): curvas muestreadas y lineas de ancho variable, que se afinan en las puntas como una linea de luz o de tinta.
+- `moiraSketch.ts`: El boceto de Moira a tinta sobre papel (T-095), el que sale en los documentos del brote 9 (T-096): la misma cara y el mismo pelo de una propuesta, pero dibujados a mano.
 - `rebellion.ts`: La cinematica de la rebelion (T-049, guion en `docs/tasks/T-049-motion-comic-rebelion.md`, seccion 4.1): dos escenas de tres planos que narra Boxer al vencer a Creeper por primera vez.
 - `refugeArt.ts`: Arte de la escena 2 de la rebelion, "El refugio" (T-049): la ciudad que se apaga, la gente que baja a los refugios y el laboratorio donde brota la primera disparadora.
 - `render.ts`: Reproductor de cinematicas (`CinematicRenderer`, T-049, ADR-0027): junta las capas de cada plano en un lienzo de Canvas 2D con camara, paralaje, pose y transiciones; lo usan React (`CinematicOverlay`) y la galeria.

@@ -174,4 +174,4 @@ Límites: el bot no adelanta plantas para empujar puertas, que es justo lo que h
 
 ## Decisiones
 
-Abiertas: MO-01 a MO-04 en T-095. Todas las NI, las PU y las TV están cerradas (23 dic 2026).
+Todas las NI, las PU, las TV y las MO están cerradas (23 dic 2026).

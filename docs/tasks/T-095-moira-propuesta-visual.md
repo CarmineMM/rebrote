@@ -1,6 +1,6 @@
 # [Arte] Moira: propuesta visual de su cara y su pelo
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.33.1)
 - **Prioridad:** Media
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** ninguna
@@ -37,25 +37,27 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 ## 4. Decisiones pendientes
 
+El 23 dic 2026 Carmine cerró MO-03 y dejó MO-01, MO-02 y MO-04 para la galería: por eso cada propuesta lleva un pelo y una cara distintos, y una cuarta tarjeta deja mezclar las piezas. Ese mismo día, con la galería delante, eligió el pelo, la cara, las mangas y las manos: es `MOIRA`, en `src/game/view/cinematic/moiraArt.ts`.
+
 Cerrado por Carmine (22 y 23 dic 2026): se llama Moira, es una mujer de aspecto humano, conserva el pelo larguísimo y se concreta un poco más la cara.
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| MO-01 | El pelo | a) Suelto, en tres mechones que caen por separado hasta el suelo. b) Tres trenzas de cable. c) Como hoy, sin separar | a): cuenta las torres sin cambiar su silueta | Carmine |
-| MO-02 | Cuánta cara se ve | a) Rasgos finos, dibujados solo con luz sobre la silueta oscura. b) Cara entera, con piel y color. c) Solo ojos y boca | a): concreta la cara y no la separa de lo que ya se vio | Carmine |
-| MO-03 | Qué la delata | a) Un hilo de luz fino que le cruza la mejilla, como una costura. b) Los ojos y nada más. c) Placas en el cuello | a): es también la marca de los cuerpos que imprime | Carmine |
-| MO-04 | Las manos | a) Siempre con un hilo entre los dedos. b) Quietas, como hoy | a) | Carmine |
+| MO-01 | El pelo | **Cerrada (23 dic 2026):** a) suelto, en tres mechones que caen por separado hasta el suelo. Descartadas: b) tres trenzas de cable y c) como hoy, sin separar | Cerrada | **Carmine (23 dic 2026)** |
+| MO-02 | Cuánta cara se ve | **Cerrada (23 dic 2026):** a) rasgos finos, dibujados solo con luz sobre la silueta oscura. Descartadas: b) cara entera, con piel y color, y c) solo ojos y boca | Cerrada | **Carmine (23 dic 2026)** |
+| MO-03 | Qué la delata | **Cerrada (23 dic 2026):** a) un hilo de luz fino que le cruza la mejilla, como una costura; es también la marca de los cuerpos que imprime | Cerrada | **Carmine (23 dic 2026)** |
+| MO-04 | Las manos | **Cerrada (23 dic 2026):** mangas abullonadas de vestido antiguo y manos estilizadas, de palma estrecha y dedos largos que acaban en punta, sin que se vea la uña. En reposo, con el hilo entre los dedos (`sleeves`); como gestos para las cinemáticas, dar una orden (`command`) e intentar coger al jugador (`reach`). Descartadas: solo el hilo, sin mangas, y quietas, como hoy | Cerrada | **Carmine (23 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
-- [ ] Tres propuestas, cada una con su letra, en una pestaña nueva de `/proposals/cinematica.html`, junto a la silueta de hoy.
-- [ ] De cada una: cuerpo entero de espaldas y de frente, primer plano, media cara con un ojo encendido, y boceto a tinta sobre papel.
-- [ ] El pelo se puede ver con tres, dos, uno y ningún mechón encendido.
-- [ ] Proporciones humanas y realistas, adulta y serena. No es caricatura ni se parece a un personaje de otra obra.
-- [ ] A 568 × 320 se reconoce por el pelo y los ojos.
-- [ ] `rebellion` y `leaving` se ven igual que antes.
-- [ ] La cara va en un archivo nuevo, sin Phaser, con la cabecera y `npm run mapa` pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] `npm test` y `npm run build` pasan. Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Tres propuestas, cada una con su letra, en una pestaña nueva de `/proposals/cinematica.html`, junto a la silueta de hoy.
+- [x] De cada una: cuerpo entero de espaldas y de frente, primer plano, media cara con un ojo encendido, y boceto a tinta sobre papel.
+- [x] El pelo se puede ver con tres, dos, uno y ningún mechón encendido.
+- [x] Proporciones humanas y realistas, adulta y serena. No es caricatura ni se parece a un personaje de otra obra.
+- [x] A 568 × 320 se reconoce por el pelo y los ojos.
+- [x] `rebellion` y `leaving` se ven igual que antes.
+- [x] La cara va en un archivo nuevo, sin Phaser, con la cabecera y `npm run mapa` pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] `npm test` y `npm run build` pasan. Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 

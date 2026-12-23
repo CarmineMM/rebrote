@@ -249,7 +249,7 @@ Propuestas de aspecto. Cada animal sale de lo que hacía el virus de verdad:
 
 ## Moira
 
-Decidido: se llama Moira. Mujer, con el pelo larguísimo como hoy. Se concreta un poco más la cara. Propuesta:
+Decidido: se llama Moira. Mujer, con el pelo larguísimo como hoy. Se concreta un poco más la cara, con un hilo de luz fino en la mejilla, como una costura (MO-03, 23 dic 2026), que es también la marca de los cuerpos que imprime. El pelo, suelto en tres mechones hasta el suelo, uno por torre (MO-01); la cara, solo con rasgos de luz (MO-02); el vestido, con mangas abullonadas antiguas, y las manos estrechas, de dedos largos acabados en punta (MO-04). Se ve en `/proposals/cinematica.html` (T-095). Propuesta:
 
 - **El pelo, en tres mechones:** Cloto, Láquesis y Átropos, uno por torre. Cuando cae una torre, su mechón se apaga. Es el marcador de la historia sin escribir nada.
 - **La cara, por etapas:** un boceto en los documentos del brote 9, media cara en la cinemática del 11, entera en el final. Serena, adulta, sin rasgos de máquina salvo los ojos y un hilo de luz fino, como una costura.
