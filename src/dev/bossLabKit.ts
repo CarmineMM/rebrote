@@ -25,6 +25,9 @@ import { MELISSA_DESIGN, MELISSA_DESIGNS, type MelissaDesign } from '../game/vie
 import { MelissaView } from '../game/view/melissaView';
 import { STATUE_DESIGN, STATUE_DESIGNS, type StatueDesign } from '../game/view/michelangeloArt';
 import { MichelangeloView } from '../game/view/michelangeloView';
+import { NIMDA_DESIGN_IDS } from '../game/view/nimdaArt';
+import { registerNimdaTextures } from '../game/view/nimdaTextures';
+import { NimdaView } from '../game/view/nimdaView';
 import { MORRIS_DESIGN, MORRIS_DESIGNS, type MorrisDesign } from '../game/view/morrisArt';
 import { MorrisView } from '../game/view/morrisView';
 import type { QualityLevel, QualityProfile } from '../game/view/quality';
@@ -66,6 +69,9 @@ export type BossAction =
   | 'rush'
   | 'tide'
   | 'wave'
+  | 'slip'
+  | 'slam'
+  | 'afoot'
   | 'omen'
   | 'die'
   | 'escape'
@@ -163,6 +169,22 @@ export const BOSS_ACTIONS: Record<BossKind, ReadonlyArray<readonly [BossAction, 
     ['talk', 'Hablar'],
     ...ENDINGS,
   ],
+  // Nimda (T-094): asomado a sus puertas, se va a otra o le cierran la suya de un portazo; sin ellas sale a pie, anda y muerde.
+  nimda: [
+    ['slip', 'Irse a otra puerta'],
+    ['slam', 'Cerrarle la puerta'],
+    ['hit', 'Golpe'],
+    ['blast', 'Explosión'],
+    ['freeze', 'Hielo'],
+    ['burn', 'Fuego'],
+    ['afoot', 'Salir a pie / volver'],
+    ['walk', 'Andar (a pie)'],
+    ['bite', 'Morder (a pie)'],
+    ['talk', 'Hablar'],
+    // No se prepara a la derecha: en la ronda 7 se asoma por dos puertas.
+    ['omen', 'Asomarse (ronda 7)'],
+    ...ENDINGS.filter(([action]) => action !== 'omen'),
+  ],
 };
 
 /** Lo que hace "Ver todo seguido": cada accion y cuanto se espera despues. */
@@ -174,6 +196,7 @@ export const DEMO: Record<BossKind, ReadonlyArray<readonly [BossAction, number]>
   michelangelo: [['hit', 700], ['hit', 700], ['refill', 1600], ['leap', 2600], ['leap', 2600], ['burn', 2200], ['wake', 2600], ['walk', 1800], ['bite', 1400], ['freeze', 2400], ['talk', 2600], ['walk', 600], ['die', 2600], ['cheer', 3000]],
   chernobyl: [['walk', 2600], ['walk', 300], ['melt', 3400], ['serpent', 1800], ['forge', 2200], ['hit', 700], ['rage', 2600], ['spit', 4400], ['serpent', 1600], ['melt', 3400], ['rush', 2400], ['walk', 2600], ['walk', 300], ['spit', 4400], ['freeze', 2400], ['burn', 2400], ['talk', 2600], ['die', 2800], ['omen', 11000], ['cheer', 3000]],
   codeRed: [['walk', 1800], ['wave', 1400], ['bite', 1400], ['hit', 700], ['tide', 4600], ['freeze', 2400], ['tide', 3400], ['rage', 2800], ['wave', 1200], ['wave', 1400], ['burn', 2400], ['tide', 4200], ['tide', 2600], ['talk', 2600], ['die', 2800], ['omen', 11000], ['cheer', 3000]],
+  nimda: [['hit', 700], ['slip', 3200], ['burn', 2200], ['slam', 3400], ['slip', 3200], ['freeze', 2400], ['talk', 2600], ['afoot', 2800], ['walk', 2400], ['bite', 1200], ['bite', 1400], ['hit', 700], ['walk', 600], ['die', 2800], ['omen', 13000], ['cheer', 3000]],
   melissa: [['horn', 2800], ['hit', 500], ['hit', 500], ['refill', 1800], ['leap', 3600], ['topple', 3000], ['wake', 3000], ['hopFight', 4200], ['hopFight', 4200], ['burn', 2000], ['talk', 2600], ['die', 2600], ['cheer', 3000]],
 };
 
@@ -186,10 +209,10 @@ export interface BossLabData {
 }
 
 /**
- * Lo que ensena "Aspecto": las propuestas de Code Red (T-089, CE-07), las de Chernobyl (T-080, CH-02), las de Melissa (T-065, ML-01), las de Michelangelo (T-056,
+ * Lo que ensena "Aspecto": las propuestas de Nimda (T-094, NI-10), las de Code Red (T-089, CE-07), las de Chernobyl (T-080, CH-02), las de Melissa (T-065, ML-01), las de Michelangelo (T-056,
  * MI-14), las de Morris (T-042, MR-08) o las de los jefes de antes.
  */
-export type BossLookShow = 'codeRed' | 'chernobyl' | 'melissa' | 'michelangelo' | 'morris' | 'earlier';
+export type BossLookShow = 'nimda' | 'codeRed' | 'chernobyl' | 'melissa' | 'michelangelo' | 'morris' | 'earlier';
 
 /** Camara acercada: cuanto y a donde mira (en pantalla). */
 interface Zoom {
@@ -207,6 +230,7 @@ export function prepare(scene: Phaser.Scene, quality: QualityProfile, zoomAt: Zo
   registerMelissaTextures(scene, MELISSA_DESIGNS.map((d) => d.id));
   registerChernobylTextures(scene, CHERNOBYL_DESIGN_IDS);
   registerCodeRedTextures(scene, CODE_RED_DESIGN_IDS);
+  registerNimdaTextures(scene, NIMDA_DESIGN_IDS);
   const fit = () => {
     fitCamera(scene, quality.renderScale);
     if (zoomAt) {
@@ -244,7 +268,7 @@ export function elkLook(hub: ElkHub): KindLook {
   };
 }
 
-export type LabBossView = CreeperView | ElkClonerView | BrainView | MorrisView | MichelangeloView | MelissaView | ChernobylView | CodeRedView;
+export type LabBossView = CreeperView | ElkClonerView | BrainView | MorrisView | MichelangeloView | MelissaView | ChernobylView | CodeRedView | NimdaView;
 
 export function bossView(
   scene: Phaser.Scene,
@@ -260,6 +284,7 @@ export function bossView(
   chernobyl: ChernobylDesign = CHERNOBYL_DESIGN,
   codeRed: CodeRedDesign = CODE_RED_DESIGN,
 ): LabBossView {
+  if (enemy.kind === 'nimda') return new NimdaView(scene, fx, enemy, emerge, delayMs);
   if (enemy.kind === 'codeRed') return new CodeRedView(scene, fx, enemy, emerge, delayMs, codeRed);
   if (enemy.kind === 'chernobyl') return new ChernobylView(scene, fx, enemy, emerge, delayMs, chernobyl);
   if (enemy.kind === 'michelangelo') return new MichelangeloView(scene, fx, enemy, emerge, delayMs, statue);

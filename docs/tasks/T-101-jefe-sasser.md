@@ -15,7 +15,7 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 - Los jefes van en `BossKind` (`src/game/core/combat.ts:35`), con sus números en `ENEMIES` y `src/game/config/balance/bosses.ts`. Los de los brotes 5 a 7 tienen sus reglas en archivos propios.
 - El jefe sale siempre, aunque el tablero esté en el tope, y al caer caen todos con él y no salen más refuerzos (`bossFallen`, `rounds.ts:528`).
-- Referencias: Chernobyl anda a 0,05 casillas/s; Code Red y Nimda están previstos con 45.000 de vida.
+- Referencias: Chernobyl anda a 0,05 casillas/s; Code Red tiene 45.000 de vida y Nimda, 55.000, de los que 12.000 son a pie (T-094).
 - En la mesa de investigación hay una ficha a oscuras para el Tirachinas (IN-07, T-083).
 
 ## 2. Objetivos

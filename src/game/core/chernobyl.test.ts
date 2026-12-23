@@ -46,8 +46,8 @@ describe('brote 7 con su jefe (T-078 y T-080)', () => {
     ]);
   });
 
-  it('el aviso de beta ya no sale al vencerlo: desde T-089 el ultimo brote es el de Code Red', () => {
-    expect(lastOutbreak()).toBe('codeRed');
+  it('el aviso de beta ya no sale al vencerlo: desde T-094 el ultimo brote es el de Nimda', () => {
+    expect(lastOutbreak()).toBe('nimda');
   });
 
   it('se juega afuera, en el viaje: su escenario y su musica', () => {

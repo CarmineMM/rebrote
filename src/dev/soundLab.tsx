@@ -34,6 +34,7 @@ interface CatalogSound {
 
 /** Los grupos de la pagina, con lo ultimo arriba. Un efecto que no este en ninguno sale en "Otros" (`groups`). */
 const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
+  { title: 'Nimda, el de las Mil Puertas (T-094)', ids: ['nimdaKnock', 'nimdaPeek', 'nimdaSlip', 'nimdaSlam', 'nimdaAfoot', 'nimdaTalk', 'nimdaDefeated'] },
   { title: 'Las puertas de Nimda (T-093)', ids: ['doorMark', 'doorOpen', 'doorUse', 'doorClose'] },
   { title: 'Code Red, la Marea Roja (T-089)', ids: ['tideWarn', 'tideRise', 'tideFall', 'tideWave', 'codeRedRage', 'codeRedTalk', 'codeRedDefeated'] },
   { title: 'Inmunidad (T-088)', ids: ['resist'] },

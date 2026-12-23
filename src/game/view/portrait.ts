@@ -1,17 +1,15 @@
 /**
  * Foto de la ficha de informacion (T-010, `portraitUrl`): compone con las texturas ya pintadas la planta, la mina o el
  * enemigo en reposo sobre un fondo de jardin, y React la muestra como imagen. Tambien los recortes de jefes
- * (`bossCutouts`, `cinematicCutouts`) y de las plantas del vivero (`nurseryPortraits`).
+ * (`bossCutouts`, `cinematicCutouts`), de las plantas del vivero (`nurseryPortraits`) y, sin fondo (`backdrop: false`), de los tours (T-013).
  *
  * Las texturas de cada enemigo salen de `KIND_LOOK` de `wormView.ts` (desde T-025; antes, `ENEMY_ART`): disquete, gorro
  * y armadura incluidos. Las de los bichos del brote 3 (T-038), de su montaje de `bugArt.ts` (`bugPieces`), con sus
  * colores aunque este oculto: la ficha lo dice. La de Brain (T-039), de `brainArt.ts` (`brainPieces`), con cara burlona.
- *
- * Sin fondo (`backdrop: false`), los dibujos recortados de los bocadillos de los tours (T-013).
  */
 import type * as Phaser from 'phaser';
 import { BASE_LEVEL, OUTBREAKS } from '../config/balance';
-import type { EnemyKind } from '../core/combat';
+import { isBoss, type EnemyKind } from '../core/combat';
 import type { OutbreakId } from '../core/outbreaks';
 import type { CannonCount, ElementType, MineElement } from '../core/plants';
 import { GARDEN, gardenSpots, gardenTier } from './gardenArt';
@@ -21,6 +19,7 @@ import { BRICK_LOOK } from './brickView';
 import { CHERNOBYL_DESIGN, CHERNOBYL_RIGS, CHERNOBYL_SIZE, hasLegs } from './chernobylArt';
 import { CHERNOBYL_TEX } from './chernobylTextures';
 import { codeRedPieces } from './codeRedPortrait';
+import { nimdaPieces } from './nimdaPortrait';
 import { doorPieces } from './doorPortrait';
 import { MEDAL, MEDAL_SPROUT, showsMedal, showsSprout } from './levelMedal';
 import { SHOOTER } from './shooterShape';
@@ -55,7 +54,6 @@ import {
 import { tintById, type TroopTintId } from './troopTint';
 import type { WallWear } from './wallArt';
 import { AURA_LOOK, auraTier, veilSize, veilStrength } from './wormAuraArt';
-import { isBoss } from '../core/combat';
 import { KIND_LOOK, WORM_LOOK, poseOf, type WormKind } from './wormView';
 import { BUG_SIZE, LURKER_RIGS, SKIPPER_RIGS, hopLegAngles, type LegMount, type SkipperRig } from './bugArt';
 import { BUG_LOOK, GAME_BUGS, LURKER_VARIANT, isBugKind, type BugKind } from './bugView';
@@ -445,6 +443,7 @@ function piecesFor(subject: PortraitSubject): Piece[] {
   if (subject.enemy === 'brick') return brickPieces(subject);
   if (subject.enemy === 'chernobyl') return chernobylPieces();
   if (subject.enemy === 'codeRed') return codeRedPieces(subject.enraged);
+  if (subject.enemy === 'nimda') return nimdaPieces(subject.enraged);
   return isBugKind(subject.enemy) ? bugPieces(subject, subject.enemy) : wormPieces(subject, subject.enemy);
 }
 

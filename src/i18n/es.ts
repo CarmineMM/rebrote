@@ -43,9 +43,9 @@ export const es = {
      * T-026; Brain, el del brote 3, con T-039; Morris, el del brote 4, con T-042; Michelangelo, el del brote 5, con T-056
      * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063). Chernobyl, el del brote 7,
      * llego con T-080 (estuvo aqui desde T-078). Code Red, el del brote 8, llego con T-089 (estuvo
-     * aqui desde T-087). Nimda, el del brote 9, esta aqui desde T-092 hasta que llegue con T-094.
+     * aqui desde T-087). Nimda, el del brote 9, estuvo aqui de T-092 a T-094.
      */
-    comingBoss: { nimda: 'Nimda' } as Partial<Record<string, string>>,
+    comingBoss: {} as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -502,7 +502,7 @@ export const es = {
         '¡La marea sube! Oleadas triples y aún más rápidas: guarda las minas para cuando se llene la barra',
         '¡La última! Aguanta la marea alta y pega en la baja: Code Red se duerme y el hielo frena',
       ],
-      // T-093: las puertas en el cesped, el rasgo del brote 9. La ronda 8, en preparacion, aun sin jefe (T-094).
+      // T-093 y T-094: el brote 9, las puertas en el cesped, con su jefe en la ronda 8.
       nimda: [
         'Se va a abrir una puerta en el césped: mira la marca. Si siembras ahí, se abre más lejos',
         'Por dos puertas salen escupidores, y por la derecha, acorazados: escudos para unos y minas de fuego para otros',
@@ -511,14 +511,14 @@ export const es = {
         'Tres puertas y el Skipper, que salta por encima de lo que adelantes: solo lo para un escudo',
         'Cuatro puertas, aún más cerca. Por el carril que queda, un Brick con tropas a cubierto detrás',
         '¡Nimda se prepara! Una puerta en cada carril: lo que siembres en las marcas las aleja',
-        '¡La última! La escolta de Nimda: pocos, pero los que más aguantan de todo el viaje',
+        '¡La última! Dale a Nimda cuando se asome: cada puerta que le cierras no vuelve a abrirse',
       ],
     },
   },
 
   boss: {
     /** Derrotado, en su barra: cada jefe a su manera. */
-    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!', chernobyl: '¡Enfriado!', codeRed: '¡Reiniciado!' },
+    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!', chernobyl: '¡Enfriado!', codeRed: '¡Reiniciado!', nimda: '¡Portazo!' },
     phase1: 'Fase 1',
     phase2: 'Fase 2: ¡enfadado!',
     health: (name: string) => `Vida de ${name}`,
@@ -551,6 +551,10 @@ export const es = {
     /** Code Red (T-089): la marea alta, en la que anda y saca oleadas, y la baja, en la que duerme (CE-04). */
     highTide: (enraged: boolean): string => (enraged ? 'Marea alta · fase 2' : 'Marea alta'),
     lowTide: 'Marea baja · duerme',
+    /** Nimda (T-094): asomado a una puerta, que es cuando se le puede dar; entre una y otra, y sin ninguna. */
+    atDoor: '¡Asomado!',
+    behindDoor: 'Cambia de puerta',
+    afoot: '¡Sin puertas! · a pie',
   },
 
   level: {
@@ -1013,10 +1017,11 @@ export const es = {
       melissa: '¡Melissa se fue volando!',
       chernobyl: '¡Chernobyl cruzó el jardín!',
       codeRed: '¡Code Red cruzó el jardín!',
+      nimda: '¡Nimda cruzó el jardín!',
     },
     /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), el 6 (T-065) y el 7 (T-080), Copycat y otras, y en el 8 (T-089), gusanos y Bricks: tropas. */
     text: (crossed: number, round: number | null, total: number, outbreak: string) => {
-      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed';
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda';
       const [one, many] = outbreak === 'brain' ? ['bicho', 'bichos'] : troops ? ['tropa', 'tropas'] : ['gusano', 'gusanos'];
       return `${crossed === 1 ? `1 ${one} cruzó` : `${crossed} ${many} cruzaron`} el jardín${round === null ? '' : ` en la ronda ${round} de ${total}`}.`;
     },
@@ -1029,6 +1034,7 @@ export const es = {
       melissa: 'Saltó de casilla en casilla y salió por la salida.',
       chernobyl: 'Lo fundió todo a su paso y cruzó el jardín.',
       codeRed: 'La marea lo cubrió todo y cruzó el jardín.',
+      nimda: 'Se quedó sin puertas, salió a pie y cruzó el jardín.',
     },
     hint: 'Cada disparadora solo defiende su carril: cubre los cinco.',
     bossHint: {
@@ -1040,6 +1046,7 @@ export const es = {
       melissa: 'En la pelea salta a cualquier carril: reparte tus defensas por los cinco y mira su sombra, que avisa de cada salto.',
       chernobyl: 'Mira qué casilla brilla al rojo y arranca o recoloca lo que haya antes de que llegue. La ballesta pasa a su guardia y le llega a él.',
       codeRed: 'Con la marea alta, minas de fuego para sus oleadas. Con la baja se duerme y el hielo vuelve a frenar: es el momento de pegarle.',
+      nimda: 'Pégale fuerte mientras se asoma: cada puerta cerrada son menos tropas. Y guarda muros y minas para cuando salga a pie.',
     },
     again: 'Jugar otra vez',
     greenhouse: 'Volver al Invernadero',
@@ -1070,6 +1077,7 @@ export const es = {
       melissa: '¡Devolviste a Melissa al remitente!',
       chernobyl: '¡Enfriaste a Chernobyl!',
       codeRed: '¡Reiniciaste a Code Red!',
+      nimda: '¡Le cerraste todas las puertas a Nimda!',
     },
     text: (rounds: number) => `Superaste las ${rounds} rondas y el jardín está a salvo.`,
     hint: {
@@ -1081,6 +1089,7 @@ export const es = {
       melissa: 'Melissa (1999) llegaba en un correo con un documento y se reenviaba sola a cincuenta contactos.',
       chernobyl: 'Chernobyl (1998), en realidad CIH, borraba el principio del disco duro y dejó muchos ordenadores sin volver a encender.',
       codeRed: 'Code Red (2001) entraba solo en los servidores web y vivía en la memoria: reiniciar lo limpiaba, hasta que volvía a entrar.',
+      nimda: 'Nimda (2001) tenía cinco caminos para entrar en un ordenador. Cerrar uno no bastaba: había que cerrarlos todos.',
     },
     again: 'Jugar otra vez',
     /** Tras vencer a un jefe se va al Invernadero (T-019). */
@@ -1430,6 +1439,7 @@ export const es = {
       melissa: '¡Melissa, devuelta al remitente!',
       chernobyl: '¡Chernobyl, enfriado!',
       codeRed: '¡Code Red, reiniciado!',
+      nimda: '¡Nimda, cerrado con llave!',
     },
     /** Un jefe que espera en el tablero despierta y empieza su pelea (T-056, MI-05; T-065, ML-10): sale en el centro del cesped. */
     statueWoke: { michelangelo: '¡Michelangelo despierta!', melissa: '¡Melissa suelta el escudo!' },
@@ -1473,6 +1483,9 @@ export const es = {
     /** Recolocar sobre una puerta abierta la cierra (T-093, PU-05); con una carta, ahi no se siembra. */
     shutDoorHere: 'Cerrar la puerta',
     doorShut: '¡Puerta cerrada!',
+    /** Las de Nimda, mientras pelea en ellas, no se cierran al recolocar: se empujan (T-094, regla 19). */
+    pushDoorHere: 'Empujar la puerta',
+    doorPushed: '¡Puerta empujada!',
     door: 'Hay una puerta',
     occupied: 'Casilla ocupada',
     iceBlocked: 'Hay algo en medio',
@@ -1623,6 +1636,23 @@ export const es = {
     /** Asomado a la derecha, en la ronda 4. */
     preparing: 'Hoy toca subir. Todos.',
     shouts: { escort: '¡Que suban los acorazados!' },
+  },
+
+  /** Lo que dice Nimda, el de las Mil Puertas (T-094). Habla como un portero. Nunca de su nombre al reves (NI-01). */
+  nimda: {
+    entrance: '¿Quién llama?',
+    /** Aguanta en una puerta y se va a otra. */
+    slip: 'Por aquí no... ¡por aquí!',
+    /** Le cierran una para siempre. */
+    slam: '¡Esa era de las buenas!',
+    /** Sin puertas: sale a pie. */
+    afoot: 'Muy bien. Saldré yo.',
+    die: 'Cerrad... al salir...',
+    escape: 'No se molesten, ya cierro yo.',
+    cheer: '¡Pasen, pasen!',
+    /** Asomado un momento, en la ronda 7. */
+    preparing: '¿Está abierto?',
+    shouts: { escort: '¡Que pase la escolta!' },
   },
 
   /** Ficha de informacion (T-010). */
@@ -1907,6 +1937,18 @@ export const es = {
         marked: 'De aquí saldrán tropas al empezar el ataque. Si siembras en su casilla, se abre más lejos; si no queda sitio en su carril, no se abre y llegan por la derecha.',
         open: 'Por aquí salen tropas hasta que acabe la ronda. Las semillas no le hacen nada, pero una planta o un artilugio que lleves encima con el invento Recolocar la cierra.',
       },
+      /** Las cinco de Nimda, en la ronda en la que pelea (T-094). */
+      boss: {
+        stats: {
+          opens: { label: 'Se abre', value: 'Cuando llegue Nimda', note: 'se irá asomando por una y por otra' },
+          closes: { label: 'Cerrarla', value: 'Dale a Nimda', note: 'cuando se asome por ella; se cierra para siempre' },
+          push: { label: 'Alejarla', value: 'Recoloca encima', note: 'se va a la primera casilla libre a su derecha' },
+        },
+        about: {
+          marked: 'Es una de las cinco puertas de Nimda. Si siembras en su casilla, se abre más lejos.',
+          open: 'Es una de las puertas de Nimda. Las que él no usa sueltan tropas. Se cierran una a una, a fuerza de darle cuando está asomado; cada vez que pierde una, las demás se abren más cerca.',
+        },
+      },
     },
     mine: {
       title: { fire: 'Mina de fuego', ice: 'Mina de hielo' },
@@ -1951,6 +1993,7 @@ export const es = {
         /** Jefe del brote 7 (T-080). */
         chernobyl: 'Chernobyl',
         codeRed: 'Code Red',
+        nimda: 'Nimda',
       },
       /** La copia que deja cada Copycat al caer (T-025, F-01). */
       cloneNames: { copycat: 'Copia de Copycat', copycatArmored: 'Copia acorazada', copycatSpitter: 'Copia escupidora' },
@@ -1984,6 +2027,7 @@ export const es = {
         /** Chernobyl, el Fundidor (T-080). */
         smelter: (outbreak: number) => `El Fundidor · jefe del brote ${outbreak}`,
         redTide: (outbreak: number) => `La Marea Roja · jefe del brote ${outbreak}`,
+        thousandDoors: (outbreak: number) => `El de las Mil Puertas · jefe del brote ${outbreak}`,
       },
       about: {
         worm: 'Avanza por su carril y muerde lo primero que encuentra hasta destruirlo.',
@@ -2023,6 +2067,9 @@ export const es = {
         /** Code Red, la Marea Roja (T-089): el ciclo, el hielo en la bajamar y como se le responde. */
         codeRed:
           'Va y viene con la marea. Cuando está alta, anda, muerde lo que lo para y llena los cinco carriles de tropas rápidas a las que el hielo no frena: aguanta con minas de fuego, que no se te junten. Un segundo antes de cambiar, tiembla. Cuando baja, se duerme en su charco, a sus tropas se les va el color y la prisa, y el hielo vuelve a frenar a todos: es el momento de pegarle y de gastar las minas de hielo. Por debajo de la mitad de su vida, la marea alta dura más y trae más acorazados. Si cruza el jardín, se pierde la partida.',
+        /** Nimda, el de las Mil Puertas (T-094): como se cierran sus puertas y que a pie se le puede parar. */
+        nimda:
+          'Se asoma por una de sus cinco puertas, y ahí es cuando le puedes dar; al rato se va a otra. Medio segundo antes, su puerta tiembla y se le ven los ojos. Mientras tanto, por las demás salen tropas. Si le quitas bastante vida, la puerta por la que asoma se cierra para siempre, y las que quedan se abren un poco más cerca. Sin puertas, sale a pie: anda, muerde y un muro lo para. Si cruza el jardín, se pierde la partida.',
         /** Melissa (T-065), tras su escudo o en la pelea. */
         melissa: (shielded: boolean): string =>
           shielded

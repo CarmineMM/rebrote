@@ -2,7 +2,7 @@
  * Combate como simulacion pura por pasos (ADR-0008). `stepCombat` avanza la partida un trozo de tiempo
  * y cuenta lo que paso; la escena solo pinta el estado y anima los eventos. Todo en casillas y milisegundos.
  */
-import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, ENEMY_LEVELS, ENEMY_POWER, HOP, ICE, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
+import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, ENEMY_LEVELS, ENEMY_POWER, HOP, ICE, MICHELANGELO, MINE, MORRIS, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
 import type { Cell } from './board';
 import type { MatchState, Mine, Sown } from './match';
 import { fireRateMultiplier, impactMultiplier, plantMaxHp, type MineElement, type Shooter } from './plants';
@@ -12,13 +12,15 @@ import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from '
 import { seedDamage, takeCover } from './cover';
 import { rollWheels, wearCaltrops } from './devices';
 import { meltIce } from './powers';
-import { hasOverload, outbreakScript, overloadFullAt, type OutbreakId } from './outbreaks';
+import { hasOverload, outbreakScript, type OutbreakId } from './outbreaks';
+import { nextOverload, overloadFill, overloadHaste } from './overload';
 import { stepFlight } from './melissaFight';
 import { awakeStatue, isAsleep, isFlying, sleepsOnBoard, SLEEPERS, type SleeperKind, type Statue } from './sleepers';
 import { cutRound, emptyStatue } from './statueTopple';
 import { startRetreat, stepRetreat, type Retreat } from './morrisRetreat';
 import { isSmelterEnraged, marchGuard, newSmelter, smelts, stepSmelter, type Guard, type Smelter } from './smelter';
 import { isEbbing, isTideEnraged, tideHaste } from './tide';
+import { isAfoot, isAtDoor, isBehindDoor, type DoorFight } from './doorFight';
 import { troopVariant } from './variants';
 import { applyEffect, immunitiesOf, type StatusEffect } from './immunity';
 import { bulletEffect, mineBlast, type Burn, type BulletEffect, type Slow } from './infusion';
@@ -26,17 +28,18 @@ import { bulletEffect, mineBlast, type Burn, type BulletEffect, type Slow } from
 export { bulletEffect, mineBlast, refreshBurn, refreshSlow, type Burn, type BulletEffect, type Slow } from './infusion';
 
 export { hopLanding, isShield, waveReach } from './lanePath';
+export { nextOverload, overloadCount, overloadFill, overloadHaste } from './overload';
 export { isAsleep, type Statue } from './sleepers';
 
 export type EnemyKind = keyof typeof ENEMIES;
 
 /**
- * Jefes (T-008, T-026, T-039, T-042, T-056, T-065, T-080 y T-089): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
+ * Jefes (T-008, T-026, T-039, T-042, T-056, T-065, T-080, T-089 y T-094): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
  * jardin se pierde la partida y, al caer, caen con ellos todos los demas, sin copias, y sus versos en vuelo se deshacen.
  */
-export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed';
+export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda';
 
-export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed'];
+export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed', 'nimda'];
 
 /** ¿Es el jefe de un brote? */
 export function isBoss(kind: EnemyKind): kind is BossKind {
@@ -148,6 +151,8 @@ export interface Enemy {
   readonly smelter: Smelter | null;
   /** Un Brick de la guardia de Chernobyl (T-080, CH-05): va a su paso, delante de el, y no muerde. Null en los demas. */
   readonly guard: Guard | null;
+  /** Nimda (T-094): su pelea en las puertas, desde que sale. Null en los demas. */
+  readonly doorFight: DoorFight | null;
 }
 
 export interface Bullet {
@@ -394,7 +399,7 @@ export function newEnemy(
   // Un jefe que espera en el tablero y sale sin pasar por dormido (en pruebas, o si su ronda llega sin el) sale ya despierto.
   const statue = sleepsOnBoard(kind) ? awakeStatue(kind, enemyMaxHp(kind), 0, { lane, col: Math.max(0, Math.min(BOARD.columns - 1, Math.floor(x))) }) : null;
   const smelter = smelts(kind) ? newSmelter(lane, x) : null;
-  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null };
+  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null, doorFight: null };
 }
 
 /** ¿Avanza a saltos (T-038, `HOP.kinds`)? El Skipper y Brain (T-039). */
@@ -480,11 +485,11 @@ export function isBuried(enemy: Pick<Enemy, 'retreat'>): boolean {
 }
 
 /**
- * Fuera de alcance: en el aire (`isAirborne`) o bajo tierra (`isBuried`). No le dan las balas, no lo detectan ni le alcanzan
- * las minas ni la granada, las plantas no le apuntan y el muro de hielo no lo mueve.
+ * Fuera de alcance: en el aire (`isAirborne`), bajo tierra (`isBuried`) o entre puerta y puerta (`isBehindDoor`, T-094). No le dan
+ * las balas, no lo detectan ni le alcanzan las minas ni la granada, las plantas no le apuntan y el muro de hielo no lo mueve.
  */
-export function isOutOfReach(enemy: Pick<Enemy, 'jump' | 'hop' | 'retreat'> & { readonly statue?: Statue | null }): boolean {
-  return isAirborne(enemy) || isBuried(enemy);
+export function isOutOfReach(enemy: Pick<Enemy, 'jump' | 'hop' | 'retreat'> & { readonly statue?: Statue | null; readonly doorFight?: DoorFight | null }): boolean {
+  return isAirborne(enemy) || isBuried(enemy) || isBehindDoor(enemy);
 }
 
 /**
@@ -515,12 +520,12 @@ export function statueSleepHp(kind: SleeperKind = 'michelangelo'): number {
 
 /**
  * Fase 2 de un jefe. Creeper (T-008): con la mitad de la vida o menos salta mas a menudo, avisa menos y deja mas copias.
- * Brain (T-039, BR-06): con la mitad o menos descansa menos entre saltos.
+ * Brain (T-039, BR-06): con la mitad o menos descansa menos entre saltos. Nimda (T-094), a pie, sin puertas.
  */
-export function isEnraged(enemy: Pick<Enemy, 'kind' | 'hp' | 'level' | 'clone'>): boolean {
+export function isEnraged(enemy: Pick<Enemy, 'kind' | 'hp' | 'level' | 'clone'> & { readonly doorFight?: DoorFight | null }): boolean {
   if (enemy.kind === 'creeper') return hpFraction(enemy) <= CREEPER.enragedBelow;
   if (enemy.kind === 'brain') return hpFraction(enemy) <= BRAIN.enragedBelow;
-  return isSmelterEnraged(enemy) || isTideEnraged(enemy);
+  return isSmelterEnraged(enemy) || isTideEnraged(enemy) || isAfoot(enemy);
 }
 
 /** Umbrales de salto (`CREEPER.jumpAt`) que ya cruzo con la vida que le queda. */
@@ -545,35 +550,6 @@ export function hasTarget(enemies: readonly Enemy[], cell: Cell, attacking = tru
 /** Ya pisa el cesped: las plantas le pueden disparar (y el escupidor y el juglar pueden pararse a atacar). */
 export function onLawn(enemy: Enemy): boolean {
   return enemyFront(enemy) <= BOARD.columns;
-}
-
-/**
- * Lo que llena la barra de sobrecarga (T-042, MR-05): los enemigos vivos que pisan el cesped, tambien las copias y los ocultos.
- * El jefe no cuenta. Los que esperan fuera por el tope (`CROWD`) tampoco: aun no estan.
- */
-export function overloadCount(enemies: readonly Enemy[]): number {
-  return enemies.filter((e) => e.hp > 0 && !isBoss(e.kind) && onLawn(e)).length;
-}
-
-/** Lo llena que esta la barra de sobrecarga (T-042), de 0 a 1: llena con el umbral de su brote (`overloadFullAt`). Siempre 0 en un brote sin ella. */
-export function overloadFill(state: Pick<MatchState, 'outbreak' | 'enemies'>): number {
-  return Math.min(1, overloadCount(state.enemies) / overloadFullAt(state.outbreak));
-}
-
-/**
- * ¿Esta encendida la sobrecarga tras un paso con la barra en `fill`? Se enciende al llenarse y, encendida, se apaga al bajar
- * de `OVERLOAD.offBelow` (MR-04: con ese margen no parpadea).
- */
-export function nextOverload(active: boolean, fill: number): boolean {
-  return active ? fill >= OVERLOAD.offBelow : fill >= 1;
-}
-
-/**
- * Lo que la sobrecarga (T-042) multiplica lo que avanza un enemigo de `kind`: `OVERLOAD.haste` si esta encendida (MR-03), salvo
- * al jefe (MR-05); si no, 1. Se suma a su acelerado (`Enemy.haste`) multiplicando, y el hielo lo frena sobre eso.
- */
-export function overloadHaste(overload: boolean, kind: EnemyKind): number {
-  return overload && !isBoss(kind) ? OVERLOAD.haste : 1;
 }
 
 /**
@@ -647,7 +623,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   for (const enemy of state.enemies) {
     const stats = ENEMIES[enemy.kind];
     const e: Mutable<Enemy> = { ...enemy };
-    if (e.burn) {
+    // Entre puerta y puerta (Nimda, T-094) la quemadura se para, y sigue al volver a asomarse.
+    if (e.burn && !isBehindDoor(e)) {
       // Solo arde el tiempo que le queda a la quemadura, aunque el paso sea mas largo.
       e.hp -= (e.burn.dps * Math.min(dtMs, e.burn.ms)) / 1000;
       e.burn = e.burn.ms > dtMs ? { ...e.burn, ms: e.burn.ms - dtMs } : null;
@@ -662,8 +639,9 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     if (e.slow) e.slow = e.slow.ms > dtMs ? { ...e.slow, ms: e.slow.ms - dtMs } : null;
     const attackClockMs = ICE.slowsAttacks ? walkMs : dtMs;
     // Dormido (T-056, T-065): ni anda ni ataca. Solo salta, al empezar el ataque de cada ronda (`stepRound`). Melissa despierta
-    // vuela a saltos (ML-10): si sale del jardin por la izquierda, se pierde la partida. Code Red, con la marea baja, duerme (T-089).
-    if (isAsleep(e) || e.statue?.flight || isEbbing(e, state.round.tide)) {
+    // vuela a saltos (ML-10): si sale del jardin por la izquierda, se pierde la partida. Code Red, con la marea baja, duerme (T-089). Nimda, mientras
+    // le quedan puertas, ni anda ni muerde (T-094): donde esta lo lleva `stepDoorFight`.
+    if (isAsleep(e) || e.statue?.flight || isEbbing(e, state.round.tide) || isAtDoor(e)) {
       e.attackMs = null;
       if (e.statue?.flight && stepFlight(e, dtMs, walkMs, plants, events, random)) {
         lives = 0;

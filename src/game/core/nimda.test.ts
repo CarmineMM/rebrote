@@ -10,14 +10,14 @@ import { bossFirstSeenRound, bossRoundIndex, carriedFeatures, isBossPreparing, n
 import { troopVariant } from './variants';
 
 /**
- * El brote 9, el de Nimda, en preparacion (T-092; NI-02, NI-03 y NI-05 cerradas por Carmine el 23 dic 2026): existe y se juega en
- * desarrollo, pero el jugador no lo ve hasta que T-094 traiga al jefe. Las doce tropas de los brotes 1 a 7, del nivel 5 al 8, y sus
- * puertas en el cesped (T-093, PU-01); la regla de las puertas, en `doors.test.ts`.
+ * El brote 9, el de Nimda (T-092; NI-02, NI-03 y NI-05 cerradas por Carmine el 23 dic 2026), con su jefe desde T-094. Las doce tropas de
+ * los brotes 1 a 7, del nivel 5 al 8, y sus puertas en el cesped (T-093, PU-01). La regla de las puertas, en `doors.test.ts`; la pelea
+ * del jefe, en `doorFight.test.ts`.
  */
 
 const NIMDA = 'nimda' as const;
 const HOLE_X = BOARD.columns + 0.75;
-const BEFORE = OUTBREAKS.map((outbreak) => outbreak.id).filter((id) => id !== NIMDA);
+const BEFORE = OUTBREAKS.map((outbreak) => outbreak.id).slice(0, outbreakNumber(NIMDA) - 1);
 const rounds = outbreakScript(NIMDA).rounds;
 const LAST = rounds.length - 1;
 /** La tabla de rondas de `docs/specs/14-brote-9-nimda.md`: tropas, las que van por puertas, cuantas puertas y su columna, contando desde 1. */
@@ -29,7 +29,7 @@ const TABLE = [
   [29, 12, 3, 6],
   [32, 16, 4, 5],
   [39, 25, 5, 5],
-  [10, 0, 0, null],
+  [10, 0, 5, 7],
 ] as const;
 /** Las doce tropas de los brotes 1 a 7. */
 const TROOPS: EnemyKind[] = [
@@ -37,22 +37,28 @@ const TROOPS: EnemyKind[] = [
 ];
 
 const kindsIn = (round: number) => new Set(rounds[round].groups.map((group) => group.kind));
-const total = (round: number) => rounds[round].groups.reduce((sum, group) => sum + group.lanes.length, 0);
+const total = (round: number) => rounds[round].groups.reduce((sum, group) => sum + (group.kind === NIMDA ? 0 : group.lanes.length), 0);
 
-describe('brote 9 en preparacion (T-092)', () => {
-  it('es el noveno de la lista, sin jefe todavia, y se pide en desarrollo con ?brote=9', () => {
+describe('brote 9 con su jefe (T-092 y T-094)', () => {
+  it('es el noveno de la lista, con Nimda de jefe (T-094), y se pide en desarrollo con ?brote=9', () => {
     expect(outbreakNumber(NIMDA)).toBe(9);
-    expect(outbreakScript(NIMDA).boss).toBeNull();
-    expect(isOutbreakReady(NIMDA)).toBe(false);
+    expect(outbreakScript(NIMDA).boss).toBe(NIMDA);
+    expect(isOutbreakReady(NIMDA)).toBe(true);
     expect(outbreakFromParam('9')).toBe(NIMDA);
     expect(outbreakFromParam(NIMDA)).toBe(NIMDA);
     expect(outbreakFromParam('10')).toBeNull();
   });
 
-  it('en la ruta sale por llegar, detras de Code Red, y el aviso de beta no cambia', () => {
-    expect(isOutbreakOpen(NIMDA, BEFORE)).toBe(false);
-    expect(routeStops(BEFORE).slice(-3)).toEqual([{ kind: 'outbreak', id: 'codeRed', standing: 'defeated', current: false }, { kind: 'soon', number: 9 }, { kind: 'final' }]);
-    expect(lastOutbreak()).toBe('codeRed');
+  it('se abre en la ruta al vencer a Code Red, y no antes; el aviso de beta pasa a salir tras vencerlo a el', () => {
+    expect(isOutbreakOpen(NIMDA, BEFORE.filter((id) => id !== 'codeRed'))).toBe(false);
+    expect(isOutbreakOpen(NIMDA, BEFORE)).toBe(true);
+    expect(routeStops(BEFORE).slice(-4)).toEqual([
+      { kind: 'outbreak', id: 'codeRed', standing: 'defeated', current: false },
+      { kind: 'outbreak', id: NIMDA, standing: 'open', current: true },
+      { kind: 'soon', number: 10 },
+      { kind: 'final' },
+    ]);
+    expect(lastOutbreak()).toBe(NIMDA);
   });
 
   it('empieza con 700 monedas, en el viaje, y trae todo lo de los anteriores, sin nada nuevo', () => {
@@ -68,7 +74,7 @@ describe('brote 9 en preparacion (T-092)', () => {
     for (const id of BEFORE) expect(carriedFeatures(id, [...BEFORE, NIMDA]), id).toEqual(carriedFeatures(id, BEFORE));
   });
 
-  it('al acabar su ultima ronda se gana, como un brote en preparacion', () => {
+  it('al acabar su ultima ronda se gana', () => {
     const prep = createMatch(5000, LAST, NIMDA);
     const attacking = stepRound(prep, prep.round.prepMs, HOLE_X, () => 0).state;
     const empty = { ...attacking, enemies: [], round: { ...attacking.round, released: rounds[LAST].groups.length, waiting: [] } };
@@ -84,7 +90,7 @@ describe('sus rondas (NI-02)', () => {
 
   it('las puertas de la spec, cada vez mas cerca, y una tropa por puerta en cada oleada (T-093, PU-01)', () => {
     TABLE.forEach(([, byDoor, doors, column], round) => {
-      expect(rounds[round].doors, `puertas de la ronda ${round + 1}`).toEqual(column === null ? undefined : { count: doors, col: column - 1 });
+      expect(rounds[round].doors, `puertas de la ronda ${round + 1}`).toEqual({ count: doors, col: column - 1, ...(round === LAST ? { byBoss: true } : {}) });
       const groups = rounds[round].groups.filter((group) => group.via === 'door');
       expect(groups.reduce((sum, group) => sum + group.lanes.length, 0), `ronda ${round + 1}`).toBe(byDoor);
       for (const group of groups) expect(group.lanes).toHaveLength(doors);
@@ -97,7 +103,7 @@ describe('sus rondas (NI-02)', () => {
   });
 
   it('es una despedida: salen las doce tropas, todas con el color de Nimda, y en la 7, ocho tipos', () => {
-    const shown = new Set(rounds.flatMap((round) => round.groups.map((group) => group.kind)));
+    const shown = new Set(rounds.flatMap((round) => round.groups.map((group) => group.kind)).filter((kind) => kind !== NIMDA));
     expect([...shown].sort()).toEqual([...TROOPS].sort());
     for (const kind of TROOPS) expect(troopVariant(kind, NIMDA), kind).toBe(NIMDA);
     expect(kindsIn(6).size).toBe(8);
@@ -133,10 +139,11 @@ describe('sus rondas (NI-02)', () => {
     for (let i = 1; i < rounds.length; i++) expect(roundThreat(NIMDA, i), `ronda ${i + 1}`).toBeGreaterThan(roundThreat(NIMDA, i - 1));
   });
 
-  it('Nimda se asoma en la 7, aunque su combate no este todavia', () => {
+  it('Nimda se asoma en la 7 y pelea en la 8, tras su escolta', () => {
     expect(bossFirstSeenRound(NIMDA)).toBe(6);
-    expect(bossRoundIndex(NIMDA)).toBeNull();
-    rounds.forEach((_, i) => expect(isBossPreparing(createMatch(0, i, NIMDA)), `ronda ${i + 1}`).toBe(i === 6));
+    expect(bossRoundIndex(NIMDA)).toBe(LAST);
+    rounds.forEach((_, i) => expect(isBossPreparing(createMatch(0, i, NIMDA)), `ronda ${i + 1}`).toBe(false));
+    expect(rounds[LAST].groups[rounds[LAST].groups.length - 1].kind).toBe(NIMDA);
   });
 });
 
@@ -149,7 +156,8 @@ describe('sus niveles (NI-03 y NI-05)', () => {
   it('la escolta: ocho acorazados y dos Copycat, los diez del 9', () => {
     const count = (kind: EnemyKind) => rounds[LAST].groups.reduce((sum, group) => sum + (group.kind === kind ? group.lanes.length : 0), 0);
     expect([count('armored'), count('copycat'), total(LAST)]).toEqual([8, 2, 10]);
-    expect(rounds[LAST].groups.every((group) => group.level === 9)).toBe(true);
+    expect(rounds[LAST].groups.every((group) => group.level === 9 || group.kind === NIMDA)).toBe(true);
+    expect(rounds[LAST].groups[0].shout).toBe('escort');
   });
 
   it('las copias de los Copycat son del 2 al 4 en todas las rondas, tambien las de la escolta', () => {

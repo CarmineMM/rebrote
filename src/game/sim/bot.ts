@@ -683,10 +683,11 @@ export function simulate(
 /**
  * Vuelve a jugar el combate final de `result` desde que empezo su ataque, con el mismo tablero y el mismo bot (T-065): las tropas
  * salen igual en cada repeticion (`ROUND_SEED`) y solo cambian los dados del combate (`seed`), que en el brote 6 son sobre todo
- * los vuelos de Melissa. Null si la partida no llego al combate final.
+ * los vuelos de Melissa. En el 9, las puertas de Nimda son dados de la ronda: con `roundSeed` cambian tambien. Null si la partida no
+ * llego al combate final.
  */
-export function replayBossFight(result: SimResult, style: BotStyle, seed: number): SimResult | null {
-  return result.bossState && playOn(result.bossState, style, seeded(ROUND_SEED), seeded(seed));
+export function replayBossFight(result: SimResult, style: BotStyle, seed: number, roundSeed = ROUND_SEED): SimResult | null {
+  return result.bossState && playOn(result.bossState, style, seeded(roundSeed), seeded(seed));
 }
 
 /** Semilla de las rondas al repetir un combate final: las mismas tropas por los mismos carriles en cada repeticion. */

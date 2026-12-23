@@ -13,7 +13,8 @@ import type { Cell } from '../../core/board';
 import { doorCell } from '../../core/doors';
 import { crossbowAt, iceAt, mineAt, plantAt, sownAt, wallAt, type MatchState } from '../../core/match';
 import { outbreakScript } from '../../core/outbreaks';
-import { infuseFeature, isBossPreparing, isUnlocked, levelCap } from '../../core/rounds';
+import { doorOmen } from '../../core/doorFight';
+import { infuseFeature, isBossPreparing, isUnlocked, levelCap, roundScript } from '../../core/rounds';
 import { isEbbing, isLowTide, tideHaste } from '../../core/tide';
 import { troopVariant } from '../../core/variants';
 import { caltropsAt } from '../../core/devices';
@@ -46,13 +47,13 @@ export function groundTarget(match: MatchState, cell: Cell | null): InfoTarget |
 }
 
 /**
- * El jefe que se prepara a la derecha del tablero (T-008 y los demas, `isBossPreparing`) tal como saldra: con su vida llena, su
+ * El jefe que se prepara a la derecha del tablero (T-008 y los demas, `isBossPreparing`) o se asoma por una puerta (Nimda, `doorOmen`) tal como saldra: con su vida llena, su
  * variante y sin nivel propio, como lo saca el guion (`spawnEnemy`). Null si no hay ninguno preparandose. Aun no esta en la
  * partida: su id no es de nadie y su carril, el del centro, solo sirve para la ficha.
  */
 export function preparingBoss(match: MatchState): Enemy | null {
   const boss = outbreakScript(match.outbreak).boss;
-  if (!boss || !isBossPreparing(match)) return null;
+  if (!boss || !(isBossPreparing(match) || doorOmen(match))) return null;
   return newEnemy(-1, boss, Math.floor(BOARD.lanes / 2), BOARD.columns, enemyMaxHp(boss), 1, 1, troopVariant(boss, match.outbreak));
 }
 
@@ -96,7 +97,7 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
     const { cell } = target;
     const door = match.round.doors.find((d) => d.lane === cell.lane && doorCell(match, d)?.col === cell.col);
     if (!door) return null;
-    data = doorInfo(cell, door.stage === 'open');
+    data = doorInfo(cell, door.stage === 'open', roundScript(match.outbreak, match.round.index).doors?.byBoss === true);
     subject = { kind: 'door', open: door.stage === 'open' };
   } else if (target.kind === 'ice') {
     const block = iceAt(match, target.cell);

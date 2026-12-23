@@ -13,7 +13,8 @@
  * marca donde se enfurece y donde se pone al rojo vivo (T-085), y dice si esta fundiendo o brilla el metal que escupio (y entonces
  * late), si forja un Brick o, al rojo vivo, cuanto acelera (y se pone mas roja). La de Code Red (T-089), agua granate con espuma, lleva
  * debajo la marea: un canal de olas que se vacia mientras esta alta y se vuelve a llenar mientras esta baja (`TideGauge`), y late justo
- * antes de cambiar. Lo que pierde se ve primero
+ * antes de cambiar. La de Nimda (T-094), un portero con sus llaves, lleva debajo sus cinco puertas, cada una bajo el tramo de vida que cuesta
+ * cerrarla, que se van tachando de derecha a izquierda, y al final unas huellas: lo que le queda a pie (`DoorRow`). Lo que pierde se ve primero
  * en claro y luego se va; derrotado, lo dice cada uno a su manera. React solo pinta: la vida vive en core y llega por
  * EventBus.
  */
@@ -41,8 +42,29 @@ function TideGauge({ tide }: { readonly tide: NonNullable<BossInfo['tide']> }) {
   );
 }
 
+/**
+ * Las cinco puertas de Nimda (T-094), sin numeros: cada una bajo su tramo de vida, de derecha a izquierda, como se vacia la barra. Las que
+ * perdio, tachadas con dos tablas; por la que se asoma, encendida. A la izquierda, el tramo que le queda a pie, con dos huellas.
+ */
+function DoorRow({ doors }: { readonly doors: NonNullable<BossInfo['doors']> }) {
+  const { stage, closed, at } = doors;
+  const place = (from: number, to: number) => ({ left: `${to * 100}%`, width: `${(from - to) * 100}%` });
+  return (
+    <div className="boss-doors" aria-hidden="true">
+      {at.map((to, i) => (
+        <span key={to} className={`boss-door${i < closed ? ' is-shut' : i === closed && stage === 'peek' ? ' is-lit' : ''}`} style={place(i === 0 ? 1 : at[i - 1], to)}>
+          <i />
+        </span>
+      ))}
+      <span className={`boss-door is-afoot${stage === 'afoot' ? ' is-lit' : ''}`} style={place(at[at.length - 1], 0)}>
+        <i />
+      </span>
+    </div>
+  );
+}
+
 export function BossBar({ boss }: BossBarProps) {
-  const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue, smelter, tide } = boss;
+  const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue, smelter, tide, doors } = boss;
   const fraction = Math.max(0, Math.min(1, hp / maxHp));
   const down = hp <= 0;
   const reciting = poem?.warning ?? false;
@@ -64,7 +86,9 @@ export function BossBar({ boss }: BossBarProps) {
     (!down && statue?.flying === true ? ' is-flying' : '') +
     (!down && (smelter?.melting === true || smelter?.spitting === true) ? ' is-melting' : '') +
     (!down && smelter?.rush ? ' is-red-hot' : '') +
-    (!down && tide ? ` is-${tide.stage}-tide${tide.turning ? ' is-turning' : ''}` : '');
+    (!down && tide ? ` is-${tide.stage}-tide${tide.turning ? ' is-turning' : ''}` : '') +
+    // Nimda (T-094): entre puerta y puerta la barra se apaga: no se le puede dar.
+    (!down && doors ? ` is-door-${doors.stage}` : '');
   const t = useText();
   // Michelangelo (T-056): dormido se recupera; despierto, si muerde sin pararse, lo dice como Morris.
   // Melissa (T-065): tras su escudo se recupera; en la pelea, a saltos o en el aire.
@@ -104,6 +128,12 @@ export function BossBar({ boss }: BossBarProps) {
                   : brood.rush !== null
                     ? t.boss.rushing(formatPercent(brood.rush - 1))
                     : t.boss.brood(formatSeconds(brood.everyMs))
+            : doors
+              ? doors.stage === 'peek'
+                ? t.boss.atDoor
+                : doors.stage === 'away'
+                  ? t.boss.behindDoor
+                  : t.boss.afoot
             : tide
               ? tide.stage === 'low'
                 ? t.boss.lowTide
@@ -153,6 +183,7 @@ export function BossBar({ boss }: BossBarProps) {
           ))}
         </div>
         {tide && !down && <TideGauge tide={tide} />}
+        {doors && <DoorRow doors={doors} />}
         {poem && !down && (
           <div className="boss-verses" aria-hidden="true">
             {Array.from({ length: poem.every }, (_, i) => (

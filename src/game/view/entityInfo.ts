@@ -255,10 +255,14 @@ export function caltropsInfo(patch: Caltrops, cell: Cell): EntityInfoData {
   };
 }
 
-/** Ficha de una puerta en el cesped (T-093), en `cell`: marcada, como alejarla; abierta, como cerrarla. No tiene vida ni nivel. */
-export function doorInfo(cell: Cell, open: boolean): EntityInfoData {
+/**
+ * Ficha de una puerta en el cesped (T-093), en `cell`: marcada, como alejarla; abierta, como cerrarla. No tiene vida ni nivel. `ofBoss`: una de
+ * las de Nimda en su pelea (T-094), que se cierra dandole a el y no al recolocar.
+ */
+export function doorInfo(cell: Cell, open: boolean, ofBoss = false): EntityInfoData {
   const t = text().info;
-  const { opens, push, closes, shut } = t.door.stats;
+  const { opens, push, closes, shut } = ofBoss ? { ...t.door.boss.stats, shut: t.door.boss.stats.push } : t.door.stats;
+  const about = ofBoss ? t.door.boss.about : t.door.about;
   return {
     id: `puerta:${cell.lane}:${cell.col}`,
     tone: 'door',
@@ -268,7 +272,7 @@ export function doorInfo(cell: Cell, open: boolean): EntityInfoData {
     hp: null,
     stats: open ? [closes, shut] : [opens, push],
     tags: [],
-    about: open ? t.door.about.open : t.door.about.marked,
+    about: open ? about.open : about.marked,
     lore: null,
   };
 }
@@ -316,6 +320,7 @@ function bossSubtitle(enemy: Enemy): string {
   if (enemy.kind === 'melissa') return subtitle.messenger(number);
   if (enemy.kind === 'chernobyl') return subtitle.smelter(number);
   if (enemy.kind === 'codeRed') return subtitle.redTide(number);
+  if (enemy.kind === 'nimda') return subtitle.thousandDoors(number);
   return isEnraged(enemy) ? subtitle.bossEnraged(number) : subtitle.boss(number);
 }
 

@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.33.0 | 23 dic 2026 | T-094 | Llega Nimda, el de las Mil Puertas, y el brote 9 se abre en la ruta. Se asoma por una de sus cinco puertas y solo ahí se le puede dar; si se le quita bastante vida, esa puerta se cierra para siempre y las demás se abren más cerca. Sin puertas, sale a pie. Es el jefe más difícil hasta ahora, y perder contra él da 500 semillas la primera vez y 800 la segunda. Las partidas a medias de antes no se cargan. |
 | 0.32.3 | 23 dic 2026 | T-093 | Puertas en el césped en el brote 9 (`?brote=9`, aún en preparación): se marcan en la preparación y en el ataque salen tropas por ellas, en mitad del tablero. Sembrar en la marca las aleja y recolocar encima las cierra. Las partidas a medias de antes no se cargan. |
 | 0.32.2 | 23 dic 2026 | T-092 | El brote 9, Nimda, en preparación (`?brote=9`): 8 rondas con las doce tropas de los brotes 1 a 7, por última vez, en tinta negra y del nivel 5 al 9. Aún sin puertas ni jefe, y no está en la ruta. |
 | 0.32.1 | 23 dic 2026 | T-090 | Boxer y Ada notan que la torre está cada vez más cerca: dos comentarios nuevos en el brote 7 y cuatro en el 8. El de la ronda 1 del 8 da una pista: a esas tropas, mejor fuego que hielo. |

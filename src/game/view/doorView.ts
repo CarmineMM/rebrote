@@ -3,7 +3,7 @@
  *
  * En la preparacion, la casilla marcada con la puerta transparente encima; al empezar el ataque se levanta, y un segundo antes de la
  * primera tropa la hoja se abre y suelta su luz. Sale del estado (`DoorPose`), asi que una partida cargada a medias se ve igual;
- * `DoorStage` la mueve.
+ * `DoorStage` la mueve. Las de Nimda (T-094) tiemblan antes de que se asome (`knock`) y se cierran para siempre con dos tablas (`boardUp`).
  *
  * Va detras de quien sale: apoya hacia media casilla, y las tropas y las plantas, un poco mas adelante. La trampilla (PU-06, b) va en el
  * suelo, aplastada por la perspectiva, y solo su tapa se levanta. El brillo que late, solo con `quality.glows`: en Bajo quedan la
@@ -36,6 +36,13 @@ export const DOOR_LOOK = {
   /** El destello al salir alguien y el temblor de la hoja, en pixeles de diseno. */
   flashMs: 420,
   shake: 5,
+  /** Tiembla entera cuando Nimda va a asomarse: en pixeles de diseno y cada cuanto va y viene. */
+  rattle: { by: 4, beatMs: 14 },
+  /**
+   * Al perderla Nimda: cuando da el portazo (el ya esta dentro), cuando cae cada tabla, lo que se ven y lo que tardan en caerse. `y`, el
+   * centro de las tablas sobre el umbral, en pixeles de diseno.
+   */
+  boards: { slamAt: 120, at: [430, 640], punchMs: 110, holdMs: 1_300, y: 62 },
 } as const;
 
 /** Como esta una puerta: marcada (`marked`), levantada y cerrada (`raised`) o abierta de par en par (`ajar`). */
@@ -60,11 +67,14 @@ export class DoorView {
   private readonly swing: Pulse = { v: 0 };
   private readonly flash: Pulse = { v: 0 };
   private readonly shake: Pulse = { v: 0 };
+  private readonly rattle: Pulse = { v: 0 };
   /** Columnas que le faltan para llegar a su casilla, al empujarla. */
   private readonly slide: Pulse = { v: 0 };
   private cell: Cell;
   private pose: DoorPose;
   private leaving = false;
+  /** Las tablas de `boardUp`. */
+  private readonly planks: Phaser.GameObjects.Image[] = [];
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -144,6 +154,80 @@ export class DoorView {
     this.tween(this.shake, 0, DOOR_LOOK.flashMs, 'Quad.Out');
   }
 
+  /** Nimda se va a asomar por ella (T-094): tiembla entera durante `ms`, cada vez mas. */
+  knock(ms: number): void {
+    this.scene.tweens.killTweensOf(this.rattle);
+    this.rattle.v = 0.4;
+    this.scene.tweens.add({ targets: this.rattle, v: 1, duration: ms, ease: 'Quad.In', onComplete: () => (this.rattle.v = 0) });
+  }
+
+  /**
+   * Nimda la pierde para siempre (T-094): portazo, dos tablas cruzadas a martillazos y, tras un respiro, se hunde con ellas y se destruye
+   * sola. La casilla queda libre desde el portazo.
+   */
+  boardUp(): void {
+    if (this.leaving) return;
+    this.leaving = true;
+    for (const pulse of [this.grow, this.rise, this.swing, this.rattle]) this.scene.tweens.killTweensOf(pulse);
+    this.rattle.v = 0;
+    this.rise.v = 1;
+    const { slamAt, at, holdMs } = DOOR_LOOK.boards;
+    this.scene.tweens.add({ targets: this.swing, v: 0, delay: slamAt, duration: DOOR_LOOK.slamMs, ease: 'Quad.In', onUpdate: () => this.render(), onComplete: () => this.thud(1.6) });
+    at.forEach((delay, i) => this.scene.time.delayedCall(delay, () => this.nail(i === 1)));
+    this.scene.time.delayedCall(at[1] + holdMs, () => this.fall());
+  }
+
+  /** El golpe del portazo: tierra, un anillo en el suelo y un temblor. */
+  private thud(size: number): void {
+    const at = this.center();
+    const width = this.cellWidth();
+    this.fx.dirt(at.x, at.y, 8);
+    this.fx.groundRing(at.x, at.y, width * size, width * size * 0.46, LILAC, DEPTH.highlight + 1);
+    this.shudder();
+  }
+
+  private shudder(): void {
+    this.scene.tweens.killTweensOf(this.shake);
+    this.shake.v = 1;
+    this.scene.tweens.add({ targets: this.shake, v: 0, duration: DOOR_LOOK.sinkMs, onUpdate: () => this.render(), onComplete: () => this.render() });
+  }
+
+  /** Clava una tabla: cae grande sobre la puerta y se queda. */
+  private nail(flip: boolean): void {
+    const { punchMs, y } = DOOR_LOOK.boards;
+    const foot = this.foot();
+    const unit = (this.cellWidth() / DOOR_LOOK.unitsPerCell) * this.size;
+    const art = unit * artInv();
+    const plank = this.scene.add
+      .image(foot.x, foot.y - y * unit, DOOR_TEX.plank)
+      .setFlipX(flip)
+      .setScale(art * 1.7)
+      .setAlpha(0)
+      .setDepth(this.depth() + 0.35 + this.planks.length * 0.05);
+    this.planks.push(plank);
+    this.scene.tweens.add({
+      targets: plank,
+      scale: art,
+      alpha: 1,
+      duration: punchMs,
+      ease: 'Quad.In',
+      onComplete: () => {
+        this.fx.sparkles(plank.x, plank.y, 4);
+        this.shudder();
+      },
+    });
+  }
+
+  /** Las tablas se sueltan solas, una hacia cada lado, y la puerta se hunde. */
+  private fall(): void {
+    const unit = this.cellWidth() / DOOR_LOOK.unitsPerCell;
+    this.planks.forEach((plank, i) => {
+      const side = i === 0 ? -1 : 1;
+      this.scene.tweens.add({ targets: plank, x: plank.x + side * 26 * unit, y: plank.y + 52 * unit, angle: side * 50, alpha: 0, duration: 380, ease: 'Quad.In' });
+    });
+    this.scene.tweens.add({ targets: this.rise, v: 0, delay: 180, duration: DOOR_LOOK.sinkMs, ease: 'Back.In', onUpdate: () => this.render(), onComplete: () => this.destroy() });
+  }
+
   private burst(size: number): void {
     const at = this.center();
     const width = this.cellWidth();
@@ -173,12 +257,7 @@ export class DoorView {
   }
 
   private slammed(): void {
-    const at = this.center();
-    const width = this.cellWidth();
-    this.fx.dirt(at.x, at.y, 8);
-    this.fx.groundRing(at.x, at.y, width * 1.3, width * 0.6, LILAC, DEPTH.highlight + 1);
-    this.shake.v = 1;
-    this.scene.tweens.add({ targets: this.shake, v: 0, duration: DOOR_LOOK.sinkMs, onUpdate: () => this.render() });
+    this.thud(1.3);
     this.scene.tweens.add({ targets: this.rise, v: 0, delay: 160, duration: DOOR_LOOK.sinkMs, ease: 'Back.In', onUpdate: () => this.render(), onComplete: () => this.destroy() });
   }
 
@@ -198,6 +277,12 @@ export class DoorView {
   /** Su casilla. */
   at(): Cell {
     return this.cell;
+  }
+
+  /** Lo alto de la puerta, en pantalla: de ahi sale lo que dice quien esta detras. */
+  top(): { x: number; y: number } {
+    const foot = this.foot();
+    return { x: foot.x, y: foot.y - (DOOR_SIZE.stand.footY / DOOR_LOOK.unitsPerCell) * this.size * this.cellWidth() };
   }
 
   /** Lo que pisa, en pantalla: para saber que tapa a que al tocar. */
@@ -242,14 +327,17 @@ export class DoorView {
     const solid = marked ? DOOR_LOOK.ghost.min + (DOOR_LOOK.ghost.max - DOOR_LOOK.ghost.min) * beat : 1;
     const height = marked ? shown : Math.max(0, rise.v);
     const alpha = solid * Math.min(1, height * 1.4);
-    const jitter = Math.sin(this.scene.time.now / 18) * DOOR_LOOK.shake * this.shake.v * unit;
+    const now = this.scene.time.now;
+    const jitter = Math.sin(now / 18) * DOOR_LOOK.shake * this.shake.v * unit;
+    // Antes de asomarse Nimda (T-094) tiembla entera, marco incluido.
+    const rattle = Math.sin(now / DOOR_LOOK.rattle.beatMs) * DOOR_LOOK.rattle.by * this.rattle.v * unit;
     const hinge = DOOR_HINGE[this.design];
     const art = unit * artInv();
     const depth = this.depth();
     if (hinge.standing) {
-      this.inside.setPosition(foot.x, foot.y).setScale(art, art * height).setDepth(depth);
-      this.frame.setPosition(foot.x, foot.y).setScale(art, art * height).setDepth(depth + 0.2);
-      const at = foot.x + (hinge.x - 0.5) * DOOR_SIZE.stand.width * unit + jitter;
+      this.inside.setPosition(foot.x + rattle, foot.y).setScale(art, art * height).setDepth(depth);
+      this.frame.setPosition(foot.x + rattle, foot.y).setScale(art, art * height).setDepth(depth + 0.2);
+      const at = foot.x + (hinge.x - 0.5) * DOOR_SIZE.stand.width * unit + jitter + rattle;
       const wide = 1 + (hinge.open - 1) * swing.v;
       // Cerrada, dentro del marco; abierta, por delante, al otro lado de la bisagra.
       this.leaf.setPosition(at, foot.y).setScale(art * wide, art * height).setDepth(depth + (swing.v > 0.5 ? 0.3 : 0.1));
@@ -289,7 +377,7 @@ export class DoorView {
   }
 
   destroy(): void {
-    this.scene.tweens.killTweensOf([this.grow, this.rise, this.swing, this.flash, this.shake, this.slide]);
-    for (const image of [this.mark, this.spill, this.inside, this.leaf, this.frame, this.halo]) image?.destroy();
+    this.scene.tweens.killTweensOf([this.grow, this.rise, this.swing, this.flash, this.shake, this.rattle, this.slide]);
+    for (const image of [this.mark, this.spill, this.inside, this.leaf, this.frame, this.halo, ...this.planks]) image?.destroy();
   }
 }

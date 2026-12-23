@@ -11,6 +11,8 @@
  * - **Cerrada:** si su carril no tenia sitio o si se recoloca una planta encima (PU-05, `shutDoor`). Entonces sus tropas salen por la
  *   derecha. Al acabar la ronda se van todas: la siguiente empieza sin ninguna.
  *
+ * Las de Nimda (T-094) son las mismas, pero las abre, las cierra y las acerca su pelea (`doorFight.ts`).
+ *
  * Su enganche con las rondas esta en `stepRound`; quien no deja sembrar, en `cardPlay` y en los inventos.
  */
 import { BOARD, DOORS } from '../config/balance';
@@ -24,6 +26,8 @@ import { statueBlocks } from './statue';
 export interface DoorPlan {
   readonly count: number;
   readonly col: number;
+  /** Las abre el jefe al salir (Nimda, T-094): hasta entonces siguen marcadas, tambien durante el ataque. */
+  readonly byBoss?: true;
 }
 
 export type DoorStage = 'marked' | 'open' | 'shut';
@@ -31,7 +35,7 @@ export type DoorStage = 'marked' | 'open' | 'shut';
 /** Una puerta de la ronda en curso. Se guarda con la partida. Nunca hay dos en el mismo carril. */
 export interface Door {
   readonly lane: number;
-  /** Marcada, la columna que pide el guion; abierta o cerrada, la suya. */
+  /** Marcada, la columna que pide el guion; abierta o cerrada, la suya. En las de Nimda, `BOARD.columns` es el agujero de la derecha. */
   readonly col: number;
   readonly stage: DoorStage;
 }
@@ -64,6 +68,15 @@ function isTaken(state: DoorBoard, cell: Cell): boolean {
   return state.caltrops.some((patch) => patch.lane === cell.lane && patch.col === cell.col);
 }
 
+/** La primera casilla libre del carril desde `col` hacia la derecha, o null si no hay. */
+function firstFree(state: DoorBoard, lane: number, col: number): Cell | null {
+  for (let c = col; c < BOARD.columns; c++) {
+    const cell = { lane, col: c };
+    if (!isTaken(state, cell)) return cell;
+  }
+  return null;
+}
+
 /**
  * La casilla de una puerta: marcada, la primera libre desde su columna hacia la derecha (PU-02); abierta, la suya. Null si esta
  * cerrada o si en su carril ya no queda sitio.
@@ -71,11 +84,7 @@ function isTaken(state: DoorBoard, cell: Cell): boolean {
 export function doorCell(state: DoorBoard, door: Door): Cell | null {
   if (door.stage === 'shut') return null;
   if (door.stage === 'open') return { lane: door.lane, col: door.col };
-  for (let col = door.col; col < BOARD.columns; col++) {
-    const cell = { lane: door.lane, col };
-    if (!isTaken(state, cell)) return cell;
-  }
-  return null;
+  return firstFree(state, door.lane, door.col);
 }
 
 /** Las casillas de las puertas de la partida, marcadas o abiertas, sin las que no tienen. */
@@ -102,6 +111,19 @@ export function shutDoor(doors: readonly Door[], cell: Cell): readonly Door[] {
   return doors.map((door) => (door.lane === cell.lane ? { ...door, stage: 'shut' } : door));
 }
 
+/**
+ * Las puertas de Nimda (T-094), abiertas desde la columna `col`: cada una, en la primera libre hacia la derecha (PU-02) o, si su carril no
+ * tiene sitio, en el agujero. Las cerradas se quedan cerradas.
+ */
+export function reopenDoors(state: DoorBoard, doors: readonly Door[], col: number): Door[] {
+  return doors.map((door) => (door.stage === 'shut' ? door : { ...door, stage: 'open', col: firstFree(state, door.lane, col)?.col ?? BOARD.columns }));
+}
+
+/** Recolocar sobre una puerta de Nimda (regla 19), con la planta ya en `cell`: no la cierra, la empuja a la primera libre a su derecha. */
+export function pushDoor(state: DoorBoard, doors: readonly Door[], cell: Cell): readonly Door[] {
+  return doors.map((door) => (door.stage === 'open' && door.lane === cell.lane && door.col === cell.col ? reopenDoors(state, [door], cell.col)[0] : door));
+}
+
 /** La casilla por la que sale una tropa de la puerta del carril `lane`, o null si no esta abierta: sale por la derecha. */
 export function doorExit(doors: readonly Door[], lane: number): Cell | null {
   const door = doors.find((d) => d.lane === lane && d.stage === 'open');
@@ -125,13 +147,13 @@ export function doorsOpenAt(groups: readonly RoundGroup[]): number | null {
   return first ? Math.max(0, first.atMs - DOORS.openLeadMs) : null;
 }
 
-/** ¿Es una lista de puertas de la partida guardada? Una por carril, en una casilla del tablero. */
+/** ¿Es una lista de puertas de la partida guardada? Una por carril, en una casilla del tablero o en el agujero de la derecha. */
 export function isDoorList(value: unknown): value is Door[] {
   if (!Array.isArray(value) || new Set(value.map((door) => door?.lane)).size !== value.length) return false;
   return value.every((door) => {
     if (typeof door !== 'object' || door === null) return false;
     const { lane, col, stage } = door as Door;
-    const inside = Number.isInteger(lane) && lane >= 0 && lane < BOARD.lanes && Number.isInteger(col) && col >= 0 && col < BOARD.columns;
+    const inside = Number.isInteger(lane) && lane >= 0 && lane < BOARD.lanes && Number.isInteger(col) && col >= 0 && (col < BOARD.columns || (col === BOARD.columns && stage !== 'marked'));
     return inside && (stage === 'marked' || stage === 'open' || stage === 'shut');
   });
 }

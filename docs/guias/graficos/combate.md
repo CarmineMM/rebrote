@@ -101,6 +101,13 @@ El rasgo del brote 9: por ellas salen tropas en mitad del tablero. Las lleva `Do
 - **La luz:** pintada en el suelo en todos los niveles; el halo que late y el destello, solo con `quality.glows`.
 - **Otra propuesta** (`DOOR_DESIGN` en `doorArt.ts`) cambia el tablero y la foto de la ficha a la vez.
 
+### La pelea de Nimda en ellas (T-094)
+- **Reparto:** él es `NimdaView` (figura en `nimdaFigure.ts`, arte en `nimdaArt.ts`); las puertas, las tablas y el temblor de la cámara los lleva `DoorStage` con los eventos de `doorFight.ts`.
+- **Si se asoma, está dentro o va a pie sale del estado** (`Enemy.doorFight`): una partida cargada a medias se ve igual. De los eventos salen lo que dice, el temblor de la puerta (`DoorView.knock`) y las tablas (`DoorView.boardUp`).
+- **Asomado se recorta con el marco:** lo que queda dentro de la puerta no se ve por fuera. Apoya a 0,58 del carril, por delante de la puerta y por detrás de lo que sale de ella.
+- **El de la ronda 7 es la misma vista** con un enemigo que no está en la partida (`omenEnemy`): lo pinta y lo quita `DoorStage`, no `BossOmen`.
+- **Las tablas van en madera clara con borde de tinta** para que se lean sobre la puerta casi negra, en Bajo también. Se van solas a los 2 s; la casilla queda libre desde el portazo.
+
 ## Listas de comprobación
 
 ### Enemigo nuevo
@@ -136,7 +143,7 @@ Ejemplo: las once tropas de los brotes 1 a 3 en el brote 4 (Morris).
 - [ ] Su tipo en `BossKind` y `BOSS_KINDS` (`combat.ts`): así no tiene nivel, si cruza se pierde y al caer cae todo, sin copias. Su vista, en `createEnemyView`, y la de cuando se prepara (con `setProgress`, `zap`, `command`, `leapTo` y `vanish`), en `createBossOmen` (`bossView.ts`); si dice frases, en un `BossBubble` con su estilo, y su grito a la escolta en `bossShouts`.
 - [ ] Sus textos por jefe: `victory.title` y `victory.hint`, `defeat.bossTitle`, `bossText` y `bossHint`, `board.bossDown` y `boss.caught` (sin ellos no compila), y su barra (`BossInfo`, `.boss-bar.is-<jefe>`, `.round-info.is-boss-<jefe>`).
 - [ ] Lo que cuenta Boxer del virus de verdad, en `story.lore.<brote>` de `es.ts` y `en.ts`: `line`, una línea que avisa de que llega (sale con la escena en pausa, antes de que el jefe entre); `card`, lo completo para su ficha. Sin ellos no compila. No hace falta tocar componentes ni `stories.ts`: la viñeta (`lore:<brote>`) y su título ("El Creeper de verdad") salen solos.
-- [ ] Su guion pone al jefe a prepararse (`bossPreparing`) en la ronda en que debe hablar Boxer; si no, habla en la del combate. La ronda del combate no lo lleva nunca, o seguiría asomado mientras pelea (test en `rounds.test.ts`, T-089).
+- [ ] Su guion pone al jefe a prepararse (`bossPreparing`) en la ronda en que debe hablar Boxer; si no, habla en la del combate. La ronda del combate no lo lleva nunca, o seguiría asomado mientras pelea (test en `rounds.test.ts`, T-089). Si no se prepara a la derecha (Nimda, T-094, que se asoma por sus puertas), `isBossPreparing` lo deja fuera y su etapa lo pinta con la vista de siempre.
 - [ ] Probado: la viñeta a 1600 × 900 y a 568 × 320, y su ficha con lo de Boxer al pie.
 - [ ] Sus propuestas de aspecto en `/proposals/jefes.html` (T-026), junto a los demás jefes.
 - [ ] En el catálogo `/catalog/jefes.html` (T-040, ADR-0023): sus acciones (`BOSS_ACTIONS` y `DEMO` en `bossLabScenes.ts`) y su entrada en `BOSS_NUMBERS` y `ENRAGES` (`src/dev/catalog/bosses.tsx`; si falta, no compila). Probado: su ficha en sus fases, los grupos de su ronda y sus números.

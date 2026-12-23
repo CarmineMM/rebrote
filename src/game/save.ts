@@ -22,6 +22,7 @@ import { isRunners } from './core/runners';
 import { boltCapacity } from './core/gadgets';
 import { chargesAt, isLevelOf, isPowerId } from './core/powers';
 import { isCaltropsList, isWheelList } from './core/devices';
+import { fightsAtDoors, isDoorFight } from './core/doorFight';
 import { isDoorList } from './core/doors';
 import { isFeature } from './core/rounds';
 import { sleepsOnBoard } from './core/sleepers';
@@ -70,9 +71,10 @@ export const SAVE_KEY = 'partida';
  * La 33 (T-088), los efectos que ya se vio que no le hacen nada a cada enemigo (`Enemy.resisted`).
  * La 34 (T-089), Code Red: la marea de su ronda (`RoundState.tide`); el brote 8 deja de estar en preparacion: con ella se descartan
  * tambien las del brote 8 sin jefe. La 35 (T-093), las puertas en el cesped (`RoundState.doors`) y si lo que espera fuera sale por
- * una (`Waiting.door`).
+ * una (`Waiting.door`). La 36 (T-094), Nimda: su pelea en las puertas (`Enemy.doorFight`); el brote 9 deja de estar en preparacion: con
+ * ella se descartan tambien las del brote 9 sin jefe.
  */
-export const SAVE_VERSION = 35;
+export const SAVE_VERSION = 36;
 
 export interface SavedGame {
   readonly version: number;
@@ -301,6 +303,8 @@ function isEnemy(value: unknown): value is Enemy {
     isNullOr(value.retreat, isRetreat) &&
     isNullOr(value.statue, isStatue) &&
     (value.statue === null) === !sleepsOnBoard(value.kind) &&
+    isNullOr(value.doorFight, isDoorFight) &&
+    (value.doorFight === null) === !fightsAtDoors(value.kind as Enemy['kind']) &&
     isNullOr(value.smelter, isSmelter) &&
     (value.smelter === null) === !smelts(value.kind as Enemy['kind']) &&
     isNullOr(value.guard, isGuard)

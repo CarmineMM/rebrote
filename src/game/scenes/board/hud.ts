@@ -3,8 +3,9 @@
  * (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`). Funciones puras, sin Phaser y con test: la
  * escena las llama en cada fotograma y solo avisa por el `EventBus` si cambia lo que dan.
  */
-import { BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, MORRIS, OVERLOAD } from '../../config/balance';
-import { enemyFullHp, isBoss, isBuried, isEnraged, isHidden, overloadFill, poemWarning } from '../../core/combat';
+import { BOARD, BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, MORRIS, OVERLOAD } from '../../config/balance';
+import { enemyFullHp, isBoss, isBuried, isEnraged, isHidden, overloadFill, poemWarning, type Enemy } from '../../core/combat';
+import { doorCloseHp } from '../../core/doorFight';
 import { immunitiesOf } from '../../core/immunity';
 import { isRetreating } from '../../core/morrisRetreat';
 import type { MatchState } from '../../core/match';
@@ -48,6 +49,9 @@ export function roundInfo(match: MatchState): RoundInfo {
   return info;
 }
 
+/** A que fraccion de su vida se le cierra a Nimda cada una de sus puertas (T-094), de la primera a la ultima. */
+const closesAt = (boss: Enemy): number[] => Array.from({ length: BOARD.lanes }, (_, i) => doorCloseHp(boss, i + 1) / enemyFullHp(boss));
+
 /**
  * La barra del jefe para el HUD; la escena avisa solo si cambia: de Creeper (T-008), su fase y sus umbrales de salto; de Elk Cloner
  * (T-026), los versos que lleva hacia el poema entero y si lo esta anunciando; de Brain (T-039), si esta oculto y donde
@@ -67,7 +71,8 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
       maxHp: enemyFullHp(boss),
       enraged: isEnraged(boss),
       // Creeper marca donde salta; Brain (T-039) y Chernobyl (T-080), donde entran en su fase 2 (Chernobyl, tambien donde se pone
-      // al rojo vivo, T-085) y Code Red (T-089), donde se enfurece; Morris (T-051), donde se retira.
+      // al rojo vivo, T-085) y Code Red (T-089), donde se enfurece; Morris (T-051), donde se retira;
+      // Nimda (T-094), donde se le cierra cada puerta.
       jumpAt:
         kind === 'creeper'
           ? [...CREEPER.jumpAt]
@@ -79,7 +84,9 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
                 ? [CODE_RED.enragedBelow]
               : kind === 'morris'
                 ? [MORRIS.retreat.below]
-                : [],
+                : boss.doorFight
+                  ? closesAt(boss)
+                  : [],
       poem: boss.recital ? { sung: Math.min(boss.recital.sung, ELK_CLONER.poemEvery), every: ELK_CLONER.poemEvery, warning: poemWarning(boss) !== null } : null,
       // Michelangelo (T-056): dormido (se recupera) o despierto, y si muerde sin pararse.
       // Melissa (T-065): tras su escudo, a saltos o en el aire.
@@ -91,6 +98,10 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
         : null,
       // Code Red (T-089): la marea y lo que le queda.
       tide: match.round.tide ? tideGauge(match.round.tide) : null,
+      // Nimda (T-094): sus cinco puertas, cada una donde se cierra, y si esta asomado, entre una y otra o a pie.
+      doors: boss.doorFight
+        ? { stage: boss.doorFight.stage, closed: boss.doorFight.closed, at: closesAt(boss) }
+        : null,
       // Morris (T-042): cada cuanto suelta ahora un gusano (MR-07), en decimas de segundo para no avisar al HUD en cada
       // fotograma, si muerde algo sin pararse (MR-06) y su retirada (T-051).
       brood:

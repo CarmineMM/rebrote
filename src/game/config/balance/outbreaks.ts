@@ -165,8 +165,10 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
   },
   {
     id: 'nimda',
-    // T-092: en preparacion hasta que T-094 traiga a Nimda, el de las Mil Puertas.
-    boss: null,
+    // T-094: Nimda, el de las Mil Puertas (estuvo en preparacion, `boss: null`, desde T-092).
+    boss: 'nimda',
+    // NI-11 (Carmine, 23 dic 2026): como Michelangelo y Melissa, mas que los 300 de siempre las dos primeras derrotas.
+    defeatGifts: [500, 800],
     // Como los brotes 6 a 8, el saldo minimo.
     startingBalance: STARTING_BALANCE_FLOOR.coins,
     rounds: NIMDA_ROUNDS,

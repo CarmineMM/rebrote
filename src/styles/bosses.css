@@ -354,6 +354,76 @@
 /* En un movil en horizontal la barra ya tapa parte del tablero: sin la fila de notas (el rotulo dice cuantos versos faltan). */
 @media (max-height: 560px) { .boss-verses { display: none; } .boss-tide { height: 6px; } .boss-tide-buoy { width: 10px; height: 10px; margin: -5px 0 0 -5px; } }
 
+/* ---------- Nimda (T-094): tinta morada y laton, con la gorra del portero. Debajo, sus cinco puertas y sus huellas ---------- */
+.round-info.is-boss-nimda .round-seed.is-boss {
+  border-radius: 6px 6px 1px 1px; background: radial-gradient(circle at 75% 60%, #e0b04a 0 1.4px, transparent 1.6px), linear-gradient(180deg, #54437c, #1f1733); border-color: #120b20;
+}
+.round-info.is-boss-nimda .round-seed.is-boss.is-current { background: linear-gradient(180deg, #fffdf2, #b79cf0 70%); border-color: #3a2466; box-shadow: 0 0 6px rgba(183, 156, 240, 0.85); }
+.round-info.is-boss-nimda .round-seed.is-boss.is-done { background: radial-gradient(circle at 35% 30%, #fff6c0, #ffd23f 55%, #d1920f); border-color: #6b4505; box-shadow: none; }
+.boss-bar.is-nimda {
+  --boss-edge: #b79cf0; --boss-light: #efe2ff; --boss-mid: #a77df5; --boss-dark: #54437c;
+  background: linear-gradient(180deg, rgba(44, 31, 74, 0.95), rgba(21, 14, 38, 0.95));
+  transition: border-color 0.3s;
+}
+.boss-bar.is-nimda .boss-label strong { color: #fff0b8; text-shadow: 0 2px 0 #120b20; }
+.boss-bar.is-nimda .boss-phase { color: #d9c6ff; font-weight: 800; }
+/* Entre puerta y puerta no se le puede dar: la vida se apaga. */
+.boss-bar.is-nimda.is-door-away { --boss-edge: #6b5a94; }
+.boss-bar.is-nimda.is-door-away .boss-fill { filter: saturate(0.35) brightness(0.75); box-shadow: none; }
+.boss-bar.is-nimda.is-door-away .boss-phase { color: #a596c9; }
+/* A pie: del morado al laton, su ultimo tramo. */
+.boss-bar.is-nimda.is-enraged { --boss-edge: #e0b04a; --boss-light: #fff0b8; --boss-mid: #e0b04a; --boss-dark: #8a5f1c; animation: boss-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.boss-bar.is-nimda.is-enraged .boss-phase { color: #ffe08a; }
+/* Cada puerta va bajo el tramo de vida que cuesta cerrarla (`DoorRow`). */
+.boss-doors { position: relative; height: 20px; margin: 0 2px; }
+.boss-door { position: absolute; bottom: 0; height: 100%; display: grid; place-items: end center; }
+.boss-door i {
+  position: relative; display: block; width: 14px; height: 19px; border-radius: 7px 7px 1px 1px; border: 2px solid #120b20;
+  background: radial-gradient(circle at 74% 60%, #e0b04a 0 1.5px, transparent 1.8px), linear-gradient(180deg, #7d69ac, #43345f);
+  box-shadow: 0 0 0 1px rgba(183, 156, 240, 0.55); transition: background 0.2s, box-shadow 0.2s;
+}
+/* Por la que se asoma: abierta, con su luz. */
+.boss-door.is-lit i { background: linear-gradient(180deg, #ffffff, #d9c6ff 60%, #a77df5); box-shadow: 0 0 0 1px #efe2ff, 0 0 10px #b79cf0; animation: boss-door-lit 0.6s ease-in-out infinite alternate; }
+/* La que perdio: apagada y tachada con dos tablas. */
+.boss-door.is-shut i { background: linear-gradient(180deg, #4d416b, #2f2548); box-shadow: 0 0 0 1px rgba(183, 156, 240, 0.4); }
+.boss-door.is-shut i::before, .boss-door.is-shut i::after {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 22px; height: 4px; margin: -3px 0 0 -12px; border-radius: 1px; border: 1px solid #120b20;
+  background: linear-gradient(180deg, #ecbd7d, #a86d35); transform: rotate(38deg); animation: boss-plank 0.22s 0.12s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+.boss-door.is-shut i::after { transform: rotate(-38deg); animation-delay: 0.3s; }
+@keyframes boss-plank { from { opacity: 0; scale: 2.2; } }
+@keyframes boss-door-lit { to { box-shadow: 0 0 0 1px #ffffff, 0 0 16px #cdb4ff; } }
+/* El tramo a pie: dos huellas de zapato, que se encienden cuando sale. */
+.boss-door.is-afoot i {
+  width: 22px; height: 15px; border: 0; border-radius: 0; box-shadow: none; opacity: 0.6;
+  background:
+    radial-gradient(ellipse 5px 3.2px at 6px 4px, #e0b04a 96%, transparent) 0 0 / 100% 100% no-repeat, radial-gradient(ellipse 2.4px 2px at 14px 4px, #e0b04a 90%, transparent) 0 0 / 100% 100% no-repeat,
+    radial-gradient(ellipse 5px 3.2px at 11px 11px, #e0b04a 96%, transparent) 0 0 / 100% 100% no-repeat, radial-gradient(ellipse 2.4px 2px at 19px 11px, #e0b04a 90%, transparent) 0 0 / 100% 100% no-repeat;
+}
+.boss-door.is-afoot.is-lit i { opacity: 1; box-shadow: none; filter: drop-shadow(0 0 4px #ffd23f); animation: boss-steps 0.5s ease-in-out infinite alternate; }
+@keyframes boss-steps { from { transform: translateX(1.5px); } to { transform: translateX(-1.5px); } }
+.app.is-paused .boss-door.is-lit i { animation-play-state: paused; }
+/* Cara en miniatura: cabeza de tinta con gorra de plato, dos ojos y el bigote. */
+.boss-bar.is-nimda .boss-face { width: 32px; height: 30px; border-radius: 48% 48% 46% 46%; border-color: #120b20;
+  background:
+    radial-gradient(ellipse 6.5px 2.8px at 9px 20.5px, #f3edff 92%, transparent) no-repeat, radial-gradient(ellipse 6.5px 2.8px at 19px 20.5px, #f3edff 92%, transparent) no-repeat,
+    radial-gradient(circle 2px at 3.5px 18.5px, #f3edff 90%, transparent) no-repeat, radial-gradient(circle 2px at 24.5px 18.5px, #f3edff 90%, transparent) no-repeat,
+    radial-gradient(circle at 36% 40%, #6a5899, #33274f 60%, #1f1733);
+}
+.boss-bar.is-nimda .boss-face::before {
+  inset: -6px auto auto 1px; width: 26px; height: 12px; border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, transparent 0 7px, #e0b04a 7px 10px, #120b20 10px), linear-gradient(180deg, #7b4bd0, #4a2b8a);
+}
+.boss-bar.is-nimda .boss-face::after {
+  top: 11px; left: 7px; width: 5px; height: 6px; border-radius: 50%; background: #ffffff; box-shadow: 10px 0 0 #ffffff;
+  animation: boss-blink 3s steps(1) infinite;
+}
+@media (max-height: 560px) {
+  .boss-doors { height: 14px; }
+  .boss-door i { width: 10px; height: 13px; border-width: 1.5px; }
+  .boss-door.is-shut i::before, .boss-door.is-shut i::after { width: 16px; height: 3px; margin: -2px 0 0 -9px; }
+}
+
 /* ---------- Sobrecarga (T-042): medidor de memoria de una maquina de 1988, bajo la ronda, en el brote 4 ---------- */
 .overload-bar {
   --overload-color: #39ff88;

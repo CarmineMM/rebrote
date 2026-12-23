@@ -236,7 +236,7 @@ describe('la partida guardada (regla 8)', () => {
 
   it('una lista que no puede ser se descarta', () => {
     expect(isDoorList([])).toBe(true);
-    for (const bad of [null, [null], [{ lane: 5, col: 4, stage: 'open' }], [{ lane: 0, col: 9, stage: 'open' }], [{ lane: 0, col: 4, stage: 'x' }], [{ lane: 0, col: 4, stage: 'open' }, { lane: 0, col: 5, stage: 'open' }]]) {
+    for (const bad of [null, [null], [{ lane: 5, col: 4, stage: 'open' }], [{ lane: 0, col: 10, stage: 'open' }], [{ lane: 0, col: 9, stage: 'marked' }], [{ lane: 0, col: 4, stage: 'x' }], [{ lane: 0, col: 4, stage: 'open' }, { lane: 0, col: 5, stage: 'open' }]]) {
       expect(isDoorList(bad)).toBe(false);
     }
   });

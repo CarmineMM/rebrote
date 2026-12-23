@@ -133,6 +133,15 @@ export type SfxId =
   | 'doorOpen'
   | 'doorUse'
   | 'doorClose'
+  // Nimda, el de las Mil Puertas (T-094): llama desde dentro, se asoma, se va a otra puerta, la pierde para siempre (el portazo y las
+  // dos tablas), sale a pie, habla y cae
+  | 'nimdaKnock'
+  | 'nimdaPeek'
+  | 'nimdaSlip'
+  | 'nimdaSlam'
+  | 'nimdaAfoot'
+  | 'nimdaTalk'
+  | 'nimdaDefeated'
   // Poderes (T-021): recolocar; la granada que se lanza, cae y explota; el muro de hielo que brota, lo que le da, el bloque
   // que se rompe y el que se derrite
   | 'relocate'
@@ -365,6 +374,14 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   doorOpen: world(0.6, 2, 110, 0.8),
   doorUse: world(0.32, 2, 130, 1.5),
   doorClose: world(0.65, 2, 110, 0.8),
+  // Nimda cambia de puerta cada diez segundos: el aviso se tiene que oir entre los disparos y el portazo es el premio, lo mas fuerte.
+  nimdaKnock: world(0.65, 1, 300, 0.6),
+  nimdaPeek: world(0.55, 1, 300, 0.6),
+  nimdaSlip: world(0.45, 1, 300, 0.8),
+  nimdaSlam: world(0.95, 1, 0, 0.3),
+  nimdaAfoot: world(0.8, 1, 0, 0),
+  nimdaTalk: world(0.42, 1, 300, 0.5),
+  nimdaDefeated: world(0.9, 1, 0, 0),
   relocate: world(0.75, 1, 0, 0.5),
   grenadeThrow: world(0.6, 1, 0, 0.8),
   grenadeLand: world(0.6, 1, 0, 0.5),

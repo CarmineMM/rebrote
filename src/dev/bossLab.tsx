@@ -24,6 +24,7 @@ import { STATUE_DESIGN, STATUE_DESIGNS } from '../game/view/michelangeloArt';
 import { MELISSA_DESIGN, MELISSA_DESIGNS } from '../game/view/melissaArt';
 import { CHERNOBYL_DESIGN, CHERNOBYL_DESIGNS } from '../game/view/chernobylArt';
 import { CODE_RED_DESIGN, CODE_RED_DESIGNS } from '../game/view/codeRedArt';
+import { NIMDA_DESIGN, NIMDA_DESIGNS } from '../game/view/nimdaArt';
 import { viewFor } from '../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
 import { BOSS_LAB_SCENES, type BossLookShow } from './bossLabKit';
@@ -37,7 +38,7 @@ function BossLab() {
   const game = useRef<Phaser.Game | null>(null);
   const [quality, setQuality] = useState<QualityLevel>('high');
   const [zoom, setZoom] = useState(false);
-  const [show, setShow] = useState<BossLookShow>('codeRed');
+  const [show, setShow] = useState<BossLookShow>('nimda');
   const restart = (next: Partial<{ zoom: boolean; show: BossLookShow }>) =>
     game.current?.scene.getScene(BOSS_LAB_SCENES.looks)?.scene.restart({ quality, zoom, show, ...next });
 
@@ -84,6 +85,7 @@ function BossLab() {
             }}
             title="Qué jefes"
           >
+            <option value="nimda">Nimda (brote 9)</option>
             <option value="codeRed">Code Red (brote 8)</option>
             <option value="chernobyl">Chernobyl (brote 7)</option>
             <option value="melissa">Melissa (brote 6)</option>
@@ -114,6 +116,24 @@ function BossLab() {
       <div className="lab-stage" ref={host} />
       <footer className="lab-notes">
         {/* Solo las notas de lo que se ve: con todas, la escena se quedaba sin sitio. */}
+        {show === 'nimda' && (
+          <>
+            {NIMDA_DESIGNS.map((option) => (
+              <p key={option.id}>
+                <b>
+                  Nimda {option.letter} · {option.name}
+                  {option.id === NIMDA_DESIGN ? ' (en el juego)' : ''}.
+                </b>{' '}
+                {option.about}
+              </p>
+            ))}
+            <p className="lab-ask">
+              NI-10 (T-094): ¿qué aspecto tiene Nimda, el de las Mil Puertas? Carmine eligió la A, el portero (23 dic 2026). Los tres llevan la tinta de sus tropas y de sus puertas: casi negro con brillo morado,
+              luz lila y latón. Hacen a la vez lo mismo: asomarse, encajar golpes, irse a la otra puerta (los ojos avisan), perderla de un portazo y salir a pie. El
+              juego usa la que diga `NIMDA_DESIGN` en `src/game/view/nimdaArt.ts` y las otras se quedan como referencia.
+            </p>
+          </>
+        )}
         {show === 'codeRed' && (
           <>
             {CODE_RED_DESIGNS.map((option) => (

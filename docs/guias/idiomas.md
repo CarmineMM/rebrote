@@ -60,9 +60,10 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Reclutado por Melissa (T-063; desde T-065 su nombre sale de `info.enemy.names`, como el de los demás jefes) | Recruited by Melissa |
   | Reclutado por Chernobyl (T-078; mientras su brote está en preparación, su nombre sale de `outbreak.comingBoss`) | Recruited by Chernobyl |
   | Reclutado por Code Red (T-087; desde T-089 su nombre sale de `info.enemy.names`, como el de los demás jefes) | Recruited by Code Red |
-  | Reclutado por Nimda (T-092; hasta T-094, su nombre sale de `outbreak.comingBoss`) | Recruited by Nimda |
+  | Reclutado por Nimda (T-092; desde T-094 su nombre sale de `info.enemy.names`, como el de los demás jefes) | Recruited by Nimda |
   | Code Red, la Marea Roja; marea alta, marea baja (T-089) | Code Red, the Red Tide; high tide, low tide |
-  | Puerta; se abrirá aquí, abierta; cerrar la puerta (T-093) | Door; it will open here, open; shut the door |
+  | Puerta; se abrirá aquí, abierta; cerrar la puerta (T-093); empujar la puerta (T-094) | Door; it will open here, open; shut the door; push the door away |
+  | Nimda, el de las Mil Puertas; asomado, cambia de puerta, a pie (T-094). Habla de usted, como un portero muy educado, y nunca se dice que su nombre es "admin" al revés (NI-01). En inglés es *it*, como los demás jefes | Nimda of the Thousand Doors; leaning out, switching doors, on foot |
   | Inmune; inmune a la ralentización, a la quemadura (T-088) | Immune; immune to slowing, to burning |
   | Moneda | Coin |
   | Semillas (T-020) | Seeds |

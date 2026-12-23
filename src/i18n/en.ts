@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: { nimda: 'Nimda' },
+    comingBoss: {},
   },
 
   title: {
@@ -405,13 +405,13 @@ export const en: Dictionary = {
         'Three doors and the Skipper, which jumps over whatever you put up front: only a shield stops it',
         'Four doors, closer still. Down the lane that is left, a Brick with troops taking cover behind it',
         'Nimda is getting ready! A door in every lane: whatever you plant on the marks pushes them away',
-        "The last one! Nimda's escort: just a few, but the toughest of the whole journey",
+        'The last one! Hit Nimda while it peeks out: every door you close on it stays closed',
       ],
     },
   },
 
   boss: {
-    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!', melissa: 'Returned!', chernobyl: 'Cooled!', codeRed: 'Rebooted!' },
+    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!', melissa: 'Returned!', chernobyl: 'Cooled!', codeRed: 'Rebooted!', nimda: 'Slammed!' },
     phase1: 'Phase 1',
     phase2: 'Phase 2: angry!',
     health: (name) => `${name}'s health`,
@@ -436,6 +436,9 @@ export const en: Dictionary = {
     redHot: (percent) => `Red-hot! · +${percent}`,
     highTide: (enraged) => (enraged ? 'High tide · phase 2' : 'High tide'),
     lowTide: 'Low tide · asleep',
+    atDoor: 'Leaning out!',
+    behindDoor: 'Switching doors',
+    afoot: 'No doors left! · on foot',
   },
 
   level: {
@@ -781,9 +784,10 @@ export const en: Dictionary = {
       melissa: 'Melissa flew away!',
       chernobyl: 'Chernobyl crossed the garden!',
       codeRed: 'Code Red crossed the garden!',
+      nimda: 'Nimda crossed the garden!',
     },
     text: (crossed, round, total, outbreak) => {
-      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed';
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda';
       const [one, many] = outbreak === 'brain' ? ['bug', 'bugs'] : troops ? ['troop', 'troops'] : ['worm', 'worms'];
       return `${crossed === 1 ? `1 ${one}` : `${crossed} ${many}`} crossed the garden${round === null ? '' : ` in round ${round} of ${total}`}.`;
     },
@@ -796,6 +800,7 @@ export const en: Dictionary = {
       melissa: 'She hopped from tile to tile and flew out through the exit.',
       chernobyl: 'It melted everything in its path and crossed the garden.',
       codeRed: 'The tide covered everything and it crossed the garden.',
+      nimda: 'It ran out of doors, came out on foot and crossed the garden.',
     },
     hint: 'Each shooter only guards its own lane: cover all five.',
     bossHint: {
@@ -807,6 +812,7 @@ export const en: Dictionary = {
       melissa: 'In the fight she hops to any lane: spread your defenses across all five and watch her shadow, which warns of every hop.',
       chernobyl: 'Watch for the red-hot tile and uproot or replant what is there before it arrives. The crossbow gets past its guard to hit it.',
       codeRed: "At high tide, use fire mines on its waves. At low tide it falls asleep and ice slows everyone again: that's the time to hit it.",
+      nimda: 'Hit it hard while it peeks out: every closed door means fewer troops. And save walls and mines for when it comes out on foot.',
     },
     again: 'Play again',
     greenhouse: 'Back to the greenhouse',
@@ -831,6 +837,7 @@ export const en: Dictionary = {
       melissa: 'You returned Melissa to sender!',
       chernobyl: 'You cooled Chernobyl down!',
       codeRed: 'You rebooted Code Red!',
+      nimda: 'You closed every door on Nimda!',
     },
     text: (rounds) => `You beat all ${rounds} rounds and the garden is safe.`,
     hint: {
@@ -842,6 +849,7 @@ export const en: Dictionary = {
       melissa: 'Melissa (1999) arrived in an email with a document and forwarded itself to fifty contacts.',
       chernobyl: 'Chernobyl (1998), really called CIH, wiped the start of the hard drive and left many computers unable to start again.',
       codeRed: 'Code Red (2001) got into web servers all by itself and lived in memory: a reboot cleaned it out, until it got back in.',
+      nimda: "Nimda (2001) had five ways into a computer. Closing one wasn't enough: you had to close them all.",
     },
     again: 'Play again',
     greenhouse: 'Back to the greenhouse',
@@ -1096,7 +1104,7 @@ export const en: Dictionary = {
     roundCleared: (round) => `Round ${round} cleared!`,
     seedsEarned: (amount, count) => `+${count === 1 ? '1 seed' : `${amount} seeds`}`,
     openingBonus: (amount) => `Opening bonus! +${amount}`,
-    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!', melissa: 'Melissa, returned to sender!', chernobyl: 'Chernobyl cooled down!', codeRed: 'Code Red rebooted!' },
+    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!', melissa: 'Melissa, returned to sender!', chernobyl: 'Chernobyl cooled down!', codeRed: 'Code Red rebooted!', nimda: 'Nimda, locked out!' },
     statueWoke: { michelangelo: 'Michelangelo wakes up!', melissa: 'Melissa drops her shield!' },
     speedBonus: (coins) => `Speed bonus! +${coins}`,
     overload: 'Overload!',
@@ -1128,6 +1136,8 @@ export const en: Dictionary = {
     repaired: 'Tile repaired!',
     shutDoorHere: 'Shut the door',
     doorShut: 'Door shut!',
+    pushDoorHere: 'Push the door away',
+    doorPushed: 'Door pushed away!',
     door: 'There is a door',
     occupied: 'Tile taken',
     iceBlocked: 'Something is in the way',
@@ -1221,6 +1231,18 @@ export const en: Dictionary = {
     cheer: 'Full tide!',
     preparing: 'Today we rise. All of us.',
     shouts: { escort: 'Armored worms, up you come!' },
+  },
+
+  nimda: {
+    entrance: "Who's there?",
+    slip: 'Not this one... this one!',
+    slam: 'That was one of the good ones!',
+    afoot: "Very well. I'll come out myself.",
+    die: 'Close the door... on your way out...',
+    escape: "Don't trouble yourselves, I'll lock up.",
+    cheer: 'Come in, come in!',
+    preparing: 'Is it open?',
+    shouts: { escort: 'Let the escort through!' },
   },
 
   info: {
@@ -1454,6 +1476,17 @@ export const en: Dictionary = {
         marked: 'Troops will come out of here when the attack starts. Plant on its tile and it opens farther away; if its lane has no room left, it does not open and they come from the right.',
         open: 'Troops come out of here until the round ends. Seeds do nothing to it, but a plant or a contraption moved onto it with the Replant invention shuts it.',
       },
+      boss: {
+        stats: {
+          opens: { label: 'Opens', value: 'When Nimda arrives', note: 'it will lean out of one door, then another' },
+          closes: { label: 'Shut it', value: 'Hit Nimda', note: 'while it leans out of this one; it shuts for good' },
+          push: { label: 'Push it away', value: 'Replant on it', note: 'it moves to the first free tile on its right' },
+        },
+        about: {
+          marked: 'One of Nimda’s five doors. Plant on its tile and it opens farther away.',
+          open: 'One of Nimda’s doors. The ones it is not using let troops out. They shut one by one, by hitting it while it leans out; each time it loses one, the rest open closer.',
+        },
+      },
     },
     mine: {
       title: { fire: 'Fire mine', ice: 'Ice mine' },
@@ -1487,6 +1520,7 @@ export const en: Dictionary = {
         melissa: 'Melissa',
         chernobyl: 'Chernobyl',
         codeRed: 'Code Red',
+        nimda: 'Nimda',
       },
       cloneNames: { copycat: 'Copycat copy', copycatArmored: 'Armored copy', copycatSpitter: 'Spitter copy' },
       subtitle: {
@@ -1513,6 +1547,7 @@ export const en: Dictionary = {
         messenger: (outbreak) => `The Messenger · outbreak ${outbreak} boss`,
         smelter: (outbreak) => `The Smelter · outbreak ${outbreak} boss`,
         redTide: (outbreak) => `The Red Tide · outbreak ${outbreak} boss`,
+        thousandDoors: (outbreak) => `Of the Thousand Doors · outbreak ${outbreak} boss`,
       },
       about: {
         worm: 'Crawls along its lane and bites the first thing it finds until it is destroyed.',
@@ -1549,6 +1584,8 @@ export const en: Dictionary = {
           'Painfully slow, it marches behind its guard of Bricks, which stop your seeds; if one falls, it forges another. When the front of the line touches something planted, they all stop and it melts it. Every tile it steps into stays molten until the end of the game: whatever was there is lost and nothing can be planted there again, unless you repair it with Replant. It keeps switching lanes, and the next tile glows red-hot before it arrives: uproot or replant in time. The crossbow gets past its guard to hit it. If it crosses the garden, you lose the game.',
         codeRed:
           "It comes and goes with the tide. At high tide it walks, bites whatever stops it and fills all five lanes with fast troops that ice can't slow: hold on with fire mines and don't let them pile up. A second before the tide changes, it shivers. At low tide it falls asleep in its puddle, its troops lose their color and their rush, and ice slows everyone again: that's the time to hit it and to spend your ice mines. Below half its health, high tide lasts longer and brings more armored worms. If it crosses the garden, you lose the game.",
+        nimda:
+          'It peeks out of one of its five doors, and that is when you can hit it; after a while it moves to another. Half a second before, that door shakes and you can see its eyes. Meanwhile, troops come out of the others. Take enough health off it and the door it is peeking out of closes for good, and the ones left open a little closer. With no doors left, it comes out on foot: it walks, it bites and a wall stops it. If it crosses the garden, you lose the game.',
         melissa: (shielded) =>
           shielded
             ? "A mail-carrier bee behind her shield: she doesn't walk or attack, but she blocks her lane to your shots (not to bolts) and mines can't see her. Every attack starts with her horn and one troop per lane, slowly. Every new round she flies to another lane, to a free tile if there is one: her shadow warns you."
