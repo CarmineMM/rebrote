@@ -19,7 +19,7 @@ De menos a más daño, mezclando dos cosas: lo que le hizo a los equipos y lo qu
 | 7 | CIH (Chernobyl) | 1998 | Borraba el disco y podía dejar la placa inservible | Chernobyl, el Fundidor |
 | 8 | Code Red | 2001 | Gusano de servidores web | Code Red, la Marea Roja |
 | 9 | Nimda | 2001 | Gusano que entraba por varias vías a la vez | Nimda, el de las Mil Puertas |
-| 10 | Sasser | 2004 | Gusano que reiniciaba los equipos una y otra vez | Sasser, el Apagón |
+| 10 | Sasser | 2004 | Gusano que reiniciaba los equipos una y otra vez | Sasser, el Reinicio |
 | 11 | Blaster | 2003 | Gusano con cuenta atrás de apagado y ataque a distancia | Blaster, el Francotirador |
 | 12 | SQL Slammer | 2003 | Gusano diminuto y rapidísimo | Slammer, el Relámpago |
 | 13 | ILOVEYOU | 2000 | Gusano de correo disfrazado de carta de amor | Loveletter, la Rompecorazones |
@@ -86,7 +86,7 @@ Desde el brote 10 hay tropas nuevas; de las de antes solo vuelve el Brick. En el
 
 | Brote | Jefe | Estado | Qué aporta |
 |---|---|---|---|
-| 10 | Sasser, el Apagón | En preparación desde T-099 (0.33.7; `15-brote-10-sasser.md`): 8 rondas y 700 monedas al empezar, presentado por Ada, con sus reinicios (T-100, 0.33.10) y sin jefe todavía (T-101 y T-102). El escenario, la música y el tramo de la ruta ya están (T-097, 0.33.8). Las tropas de la ciudad, con su color, del nivel 1 al 3, la escolta en el 4 y el Brick cuatro por encima (decidido) | La ciudad, las tropas nuevas y el reinicio: lo que cae mientras Sasser cuenta se levanta. Al vencerlo se destapa el Tirachinas en la mesa de investigación |
+| 10 | Sasser, el Reinicio | En el juego desde T-101 (`15-brote-10-sasser.md`): 8 rondas (T-099, 0.33.7) y 700 monedas al empezar, presentado por Ada, con sus reinicios (T-100, 0.33.10) y su jefe. Falta la llegada (T-102). El escenario, la música y el tramo de la ruta ya están (T-097, 0.33.8). Las tropas de la ciudad, con su color, del nivel 1 al 3, la escolta en el 4 y el Brick cuatro por encima (decidido) | La ciudad, las tropas nuevas y el reinicio: lo que cae mientras Sasser cuenta se levanta. Al vencerlo se destapa el Tirachinas en la mesa de investigación |
 
 ## Lo desbloqueado vale hacia atrás (norma, decidida el 22 nov 2026)
 

@@ -66,6 +66,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Puerta; se abrirá aquí, abierta; cerrar la puerta (T-093); empujar la puerta (T-094) | Door; it will open here, open; shut the door; push the door away |
   | Reinicio; Sasser cuenta; se levantará; ya se levantó: no volverá (T-100). En inglés, las tropas son *it* y "tumbar" es *knock down* | Reboot; Sasser is counting; will get back up; got up once: it won't again |
   | Nimda, el de las Mil Puertas; asomado, cambia de puerta, a pie (T-094). Habla de usted, como un portero muy educado, y nunca se dice que su nombre es "admin" al revés (NI-01). En inglés es *it*, como los demás jefes | Nimda of the Thousand Doors; leaning out, switching doors, on foot |
+  | Sasser, el Reinicio; se prepara para contar, ¡cuenta!, ¡cancelado!, aturdido (T-101). Habla de "ustedes", con la calma de un aviso del sistema. No se cuenta quién lo hizo, su país ni a quién afectó (SS-01) | Sasser, the Reboot; getting ready to count, counting!, canceled!, stunned |
   | Inmune; inmune a la ralentización, a la quemadura (T-088) | Immune; immune to slowing, to burning |
   | Moneda | Coin |
   | Semillas (T-020) | Seeds |
@@ -103,7 +104,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 - **Cómo habla cada uno (T-103, Carmine).** Un español que se entienda igual en Vigo, en Caracas y en México: ningún texto usa jergas de un país, ni de España ni de América. A cada personaje lo distinguen su acento y su forma de decir las cosas, no las palabras de un sitio. Al jugador se le habla de tú.
   - **Boxer:** español latino neutro. A varios les habla de "ustedes" ("No se muevan"), también en tours, avisos y el Refugio, y para lo que acaba de pasar usa el pasado simple ("Llegamos", no "Hemos llegado"). Hay test (`src/ui/story/neutralSpanish.test.ts`).
   - **Patty y Ada:** español de España, con "vosotros" ("Mirad: la puerta está abierta").
-  - **Jefes:** cada uno con lo suyo. Nimda, siempre de usted y de "ustedes"; Morris y Michelangelo, de "vosotros" (Carmine, 23 dic 2026).
+  - **Jefes:** cada uno con lo suyo. Nimda, siempre de usted y de "ustedes"; Sasser, de "ustedes"; Morris y Michelangelo, de "vosotros" (Carmine, 23 dic 2026).
 
   | Se evita | En su lugar |
   |---|---|
