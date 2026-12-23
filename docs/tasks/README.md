@@ -7,6 +7,8 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
 | T-101 | [Jefe] Sasser, el Apagón: cancelar el reinicio | Pendiente | L | T-099, T-100 | SS-06 a SS-10 |
 | T-102 | [Historia] La llegada a la ciudad: las ventanas con luz | Pendiente | S/M | T-097, T-101 | LL-01 y LL-02 |
+| T-103 | [Textos] Español neutro: sin jergas, y Boxer con "ustedes" | Pendiente | S | Ninguna | TX-02 |
+| T-104 | [Audio] Voces en la primera cinemática: Boxer narra la rebelión | Pendiente | M/L | Ninguna | VZ-08, solo para llevarla a `main` |
 
 ## Estados
 
@@ -44,6 +46,8 @@ Hecho (23 dic 2026): el brote 9, Nimda, el final del viaje. Diseño y simulació
 Pendiente (23 dic 2026): el brote 10, Sasser, el primero de la ciudad. Diseño y simulación en `../specs/15-brote-10-sasser.md`. T-091 (0.33.2) dejó elegidas las tropas: hormiga con chapa, escarabajo con tapa, araña con surtidor y, para el brote 11, mantis farola, y T-098 (0.33.5) metió las tres primeras en el juego: Capper, Lid y Sprayer. T-099 (0.33.7) dejó el brote en preparación: sus 8 rondas se juegan con `?brote=10`. Sus sonidos son los recomendados hasta que Carmine los oiga. T-097 (0.33.8) abrió el tercer acto: la ciudad al amanecer, su suelo, su música y su tramo en la ruta; la pista, «Gloom Horizon», la eligió Carmine de oído (0.33.12), y «Darkling» para sus jefes. T-100 (0.33.10) trajo el reinicio: lo que cae mientras Sasser cuenta se levanta; él sale provisional, a contraluz. Orden de lo que queda: T-101 (el jefe) y T-102 (la llegada). Los niveles de las tropas (SS-03) los cerró Carmine: del 1 al 3, y la escolta en el 4.
 
 Plan (22 y 23 dic 2026): los brotes 10 a 26, con la ciudad, las tropas nuevas, las voladoras, la derrota obligada del brote 12, la noche, el Tirachinas y los jefes humanoides, en `../specs/13-la-ciudad-y-el-final.md`. Lo siguiente que hay que diseñar es el Tirachinas y el brote 11, Blaster.
+
+Pendiente (23 dic 2026): la voz de Boxer. T-104 pone voz a la cinemática de la rebelión, con las que eligió Carmine: una diseñada, latina, en español, y Achird en inglés. T-103 deja el español neutro y a Boxer con "ustedes". No dependen una de otra: T-103 no toca las frases ya grabadas.
 
 Al cerrar una task se sube la versión del juego (ADR-0017). Mientras el juego esté en desarrollo, ninguna task migra datos guardados (ADR-0014).
 

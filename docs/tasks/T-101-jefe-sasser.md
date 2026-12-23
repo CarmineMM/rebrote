@@ -57,7 +57,7 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 - [ ] Durante la cuenta, su barra enseña cuánto falta para cancelar, sin leer números.
 - [ ] Cancelar se nota: las luces revientan, un golpe seco y se queda bizco.
-- [ ] Frases: al entrar, "Guardad lo que estéis haciendo."; al contar, "Se apagará en ocho..."; al reiniciar, "¿Por dónde íbamos?"; al cancelarlo, "¡Eh! ¡Que no había terminado!"; al caer, "Buenas... noches..."
+- [ ] Frases: al entrar, "Guarden lo que estén haciendo."; al contar, "Se apagará en ocho..."; al reiniciar, "¿Por dónde íbamos?"; al cancelarlo, "¡Eh! ¡Que no había terminado!"; al caer, "Buenas... noches..."
 - [ ] Su ficha dice que se puede cancelar y que lo que cae mientras cuenta se levanta.
 - [ ] Sonidos con alternativas (regla 10).
 

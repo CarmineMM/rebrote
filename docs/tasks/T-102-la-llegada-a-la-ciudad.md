@@ -41,8 +41,8 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 | # | Quién (cara) | Español | Inglés |
 |---|---|---|---|
 | 1 | Patty (contenta) | "Mirad esas ventanas. La luz es amarilla." | "Look at those windows. The light is yellow." |
-| 2 | Boxer (normal) | "Amarilla es de bombilla. Ahí vive gente." | "Yellow means a light bulb. There are people living there." |
-| 3 | Ada (dudosa) | "Y llevan años con las cortinas echadas. ¿De qué se esconden, [nombre]?" | "And they've kept the curtains shut for years. What are they hiding from, [name]?" |
+| 2 | Boxer (normal) | "Esa luz no es de ella. Ahí vive gente." | "That light isn't hers. There are people living there." |
+| 3 | Ada (dudosa) | "Y llevan años con las cortinas cerradas. ¿De qué se esconden, [nombre]?" | "And they've kept the curtains shut for years. What are they hiding from, [name]?" |
 
 ### Comentarios
 
@@ -57,7 +57,7 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 | # | Quién (cara) | Español | Inglés |
 |---|---|---|---|
 | 1 | Patty (contenta) | "¡Se encienden! ¡Una calle entera!" | "They're lighting up! A whole street!" |
-| 2 | Boxer (normal) | "Ya saben que alguien ha venido a por ellos." | "Now they know someone's come for them." |
+| 2 | Boxer (normal) | "Ya saben que alguien vino por ellos." | "Now they know someone's come for them." |
 | 3 | Ada (con prisa) | "No son los únicos. Ahí arriba, en la azotea. Algo ha brillado." | "They're not the only ones. Up there, on the roof. Something glinted." |
 
 ## 5. Criterios de aceptación
