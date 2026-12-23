@@ -1,6 +1,6 @@
 # [Brote] Brote 10, Sasser, en preparación: las primeras calles
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.33.7)
 - **Prioridad:** Media
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** T-094 (el brote 9 cerrado) y T-098 (las tropas de la ciudad)
@@ -33,6 +33,8 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 ## 4. Decisiones pendientes
 
+Cerradas por Carmine el 23 dic 2026, todas con la recomendación.
+
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | SS-01 | Qué no se cuenta | Quién lo hizo, su país ni a quién afectó | Aceptarla | Carmine |
@@ -45,26 +47,26 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 ### Rondas
 
-- [ ] `?brote=10` abre el brote 10 con las monedas y las rondas de SS-02. En la ruta sale en preparación, detrás de Nimda.
-- [ ] En el guion salen las tropas de la tabla de la spec 15, con un margen de un 10 % en las cantidades.
-- [ ] En la ronda 1 solo sale la común; en la 2 llega la acorazada; en la 3, la que dispara; en la 4, el Brick.
-- [ ] Los niveles son los de SS-03. El Brick lleva cuatro más que la tropa de más nivel de su ronda.
-- [ ] Todo llega por la derecha y ninguna ronda acelera a las tropas.
-- [ ] No sale ninguna otra tropa de los brotes 1 a 9.
+- [x] `?brote=10` abre el brote 10 con las monedas y las rondas de SS-02. En la ruta sale en preparación, detrás de Nimda.
+- [x] En el guion salen las tropas de la tabla de la spec 15, con un margen de un 10 % en las cantidades.
+- [x] En la ronda 1 solo sale la común; en la 2 llega la acorazada; en la 3, la que dispara; en la 4, el Brick.
+- [x] Los niveles son los de SS-03. El Brick lleva cuatro más que la tropa de más nivel de su ronda.
+- [x] Todo llega por la derecha y ninguna ronda acelera a las tropas.
+- [x] No sale ninguna otra tropa de los brotes 1 a 9.
 
 ### Se cuenta
 
-- [ ] Los ocho avisos en `round.notices.sasser`. El de la ronda 1: "Bichos de ciudad. No te fíes del nivel 1: pegan como los de nivel 5 de ayer".
-- [ ] `story.lore.sasser`. Propuesta: "¡Ojo, que viene Sasser! En 2004 no hacía falta abrir nada: entraba solo, contaba 60 segundos y te reiniciaba el equipo. Y al encenderlo, otra vez."
+- [x] Los ocho avisos en `round.notices.sasser`. El de la ronda 1: "Bichos de ciudad. No te fíes del nivel 1: pegan como los de nivel 5 de ayer".
+- [x] `story.lore.sasser`. Propuesta: "¡Ojo, que viene Sasser! En 2004 no hacía falta abrir nada: entraba solo, contaba 60 segundos y te reiniciaba el equipo. Y al encenderlo, otra vez."
 
 ### Calidad
 
-- [ ] Números en `balance`, PROVISIONAL (regla 2).
-- [ ] Bloque de simulación con nivel base 5, 6, 7 y 8. Sin jefe ni reinicios, referencia: con nivel base 5, 9 de 10 o más.
-- [ ] Textos en español e inglés (regla 6).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Números en `balance`, PROVISIONAL (regla 2).
+- [x] Bloque de simulación con nivel base 5, 6, 7 y 8. Sin jefe ni reinicios, referencia: con nivel base 5, 9 de 10 o más.
+- [x] Textos en español e inglés (regla 6).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -83,3 +85,13 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 1. `?brote=10&nivelbase=6` y jugar las 8 rondas.
 2. Tocar una tropa de cada tipo y leer su nivel.
 3. Con un perfil que venció a Nimda, mirar la ruta: el brote 10, por llegar.
+
+## 9. Qué se hizo y qué queda
+
+- **El guion** (`sasserRounds.ts`): las 8 rondas de la spec. La 7 lleva 49 tropas y la 8, 26, una menos que en el diseño, dentro del margen, para que el nivel base 5 gane 9 de cada 10. El reparto por tipos y la simulación, en la spec 15.
+- **El nivel del Brick** se calcula solo: cuatro más que el más alto de la tabla de su ronda.
+- **Sasser se prepara en las rondas 5 a 7** (`bossPreparing`), y ahí sale lo de Boxer. Sin jefe no se pinta a nadie a la derecha.
+- **Visto** en el juego sin GPU: la ronda 1 con su aviso y sus 700 monedas, las cuatro tropas en el tablero, la viñeta de Boxer y la ruta con Nimda vencido, donde el 10 sale "Próximamente". Los niveles y las fichas de la ronda 6, leídos con las reglas del juego.
+- **Queda para el QA de Carmine:** jugar las 8 rondas seguidas y ver si la común en fila cansa.
+- **Para T-100:** el aviso de la ronda 5 se cambia por el del reinicio.
+- **Para T-101:** el jefe entra en la ronda 8 a los 10 s, entre la escolta y los refuerzos. Falta su grito al mandarla (`shout`) y quitar a Sasser de `outbreak.comingBoss`.

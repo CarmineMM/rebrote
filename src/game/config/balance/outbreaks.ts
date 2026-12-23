@@ -4,7 +4,7 @@
  * Los brotes y sus rondas (T-018, regla 2): la preparacion de cada ronda (`ROUND_PREP`) y el guion de cada brote (`OUTBREAKS`),
  * que junta las rondas de cada uno (`creeperRounds.ts`, `elkClonerRounds.ts`, `brainRounds.ts`, `morrisRounds.ts`,
  * `michelangeloRounds.ts`, `melissaRounds.ts`, `chernobylRounds.ts`, `codeRedRounds.ts`,
- * `nimdaRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
+ * `nimdaRounds.ts`, `sasserRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
  */
 import type { OutbreakScript } from '../../core/outbreaks';
 import { BRAIN_ROUNDS } from './brainRounds';
@@ -17,6 +17,7 @@ import { MELISSA_ROUNDS } from './melissaRounds';
 import { MICHELANGELO_ROUNDS } from './michelangeloRounds';
 import { MORRIS_ROUNDS } from './morrisRounds';
 import { NIMDA_ROUNDS } from './nimdaRounds';
+import { SASSER_ROUNDS } from './sasserRounds';
 
 /**
  * Preparacion antes de cada ronda (T-007), tambien antes de la 1: se puede sembrar, infundir, fusionar y subir
@@ -176,5 +177,16 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     presenter: 'patty',
     // Sus tropas son las doce de los brotes 1 a 7, con el color de Nimda: es su despedida.
     recruits: true,
+  },
+  {
+    id: 'sasser',
+    // T-099: en preparacion hasta que T-101 traiga a Sasser, el Apagon.
+    boss: null,
+    // SS-02 (Carmine, 23 dic 2026): como los brotes 6 a 9, el saldo minimo.
+    startingBalance: STARTING_BALANCE_FLOOR.coins,
+    rounds: SASSER_ROUNDS,
+    // SS-04 (Carmine, 23 dic 2026): no trae nada que sembrar, pero la ciudad es metal y enchufes, lo de Ada.
+    presenter: 'ada',
+    // Sin `recruits` (SS-05): Capper, Lid y Sprayer son suyas y van con su color, y el Brick, con el de siempre.
   },
 ];
