@@ -264,7 +264,7 @@ const HOPS = [
 ] as const;
 const HOP_MS = 620;
 /** Cuando ella lo saca de la pantalla: la pantalla se vuelve de su color y Creeper crece hacia fuera. */
-export const PULL_OUT_MS = 6800;
+export const PULL_OUT_MS = 7200;
 
 const SCREEN_SPOT: Record<keyof typeof SCREENS, { x: number; y: number; size: number }> = {
   left: { x: 300, y: 568, size: 84 },

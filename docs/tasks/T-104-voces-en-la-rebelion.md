@@ -1,6 +1,6 @@
 # [Audio] Voces en la primera cinemática: Boxer narra la rebelión
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.33.14)
 - **Prioridad:** Media
 - **Tamaño estimado:** M/L (orientativo)
 - **Depende de:** ninguna (T-103 no toca estas seis frases)
@@ -63,49 +63,56 @@ Cerrado por Carmine el 23 dic 2026: la voz de cada idioma; las pausas cortas y s
 
 ### Los archivos
 
-- [ ] Los 12 WAV originales están en el repo, en `audio-lab/voces/` (sugerida), con un nombre que dice idioma, secuencia y plano. Al fabricar no se modifican.
-- [ ] Junto a ellos queda anotado, por voz: modelo, id, estilo y descripción.
-- [ ] `npm run audio` los convierte en OGG y MP3 mono, en `public/audio/voz/<idioma>/` (sugerida), con el volumen igualado entre planos e idiomas: los originales van de -21 a -27 LUFS.
-- [ ] El ritmo y la duración máxima de las pausas son números en la configuración, por voz, y se pueden cambiar por plano. Cambiarlos y volver a fabricar basta.
-- [ ] **Acelerar no agudiza la voz:** el tono es el del original.
-- [ ] `npm run audio` no necesita red ni clave, y dos pasadas dan los mismos archivos.
-- [ ] Ninguna clave de Gemini en el repo ni en el juego.
-- [ ] **Un test falla si la frase de `es.ts` o `en.ts` ya no es la que se grabó:** hay que volver a grabar ese plano.
+- [x] Los 12 WAV originales están en el repo, en `audio-lab/voces/` (sugerida), con un nombre que dice idioma, secuencia y plano. Al fabricar no se modifican.
+- [x] Junto a ellos queda anotado, por voz: modelo, id, estilo y descripción.
+- [x] `npm run audio` los convierte en OGG y MP3 mono, en `public/audio/voz/<idioma>/` (sugerida), con el volumen igualado entre planos e idiomas: los originales van de -21 a -27 LUFS.
+- [x] El ritmo y la duración máxima de las pausas son números en la configuración, por voz, y se pueden cambiar por plano. Cambiarlos y volver a fabricar basta.
+- [x] **Acelerar no agudiza la voz:** el tono es el del original.
+- [x] `npm run audio` no necesita red ni clave, y dos pasadas dan los mismos archivos.
+- [x] Ninguna clave de Gemini en el repo ni en el juego.
+- [x] **Un test falla si la frase de `es.ts` o `en.ts` ya no es la que se grabó:** hay que volver a grabar ese plano.
 
 ### En la cinemática
 
-- [ ] Cada plano dice su frase cuando hoy empieza a salir el texto (`narrationDelay`).
-- [ ] El texto se reparte por lo que dura la voz y acaban a la vez, con medio segundo de margen. La boca se mueve mientras habla y para en las pausas largas.
-- [ ] La música hace lo de VZ-03, sin saltos: baja y sube con fundido.
-- [ ] Un toque hace lo de VZ-05 y el paso de plano, lo de VZ-04. Nunca suenan dos frases a la vez.
-- [ ] "Saltar" calla la voz en el mismo fundido con que se va la cinemática.
-- [ ] En pausa o con el aviso de girar, la voz se para y sigue por donde iba.
-- [ ] Al volver a verla desde "Historia" suena igual.
-- [ ] Al cambiar de idioma, la siguiente vez habla en el nuevo.
-- [ ] Con "reducir movimiento", el texto sale entero y la voz suena igual.
-- [ ] Las cinemáticas sin voz no cambian nada.
+- [x] Cada plano dice su frase cuando hoy empieza a salir el texto (`narrationDelay`).
+- [x] El texto se reparte por lo que dura la voz y acaban a la vez, con medio segundo de margen. La boca se mueve mientras habla y para en las pausas largas.
+- [x] La música hace lo de VZ-03, sin saltos: baja y sube con fundido.
+- [x] Un toque hace lo de VZ-05 y el paso de plano, lo de VZ-04. Nunca suenan dos frases a la vez.
+- [x] "Saltar" calla la voz en el mismo fundido con que se va la cinemática.
+- [x] En pausa o con el aviso de girar, la voz se para y sigue por donde iba.
+- [x] Al volver a verla desde "Historia" suena igual.
+- [x] Al cambiar de idioma, la siguiente vez habla en el nuevo.
+- [x] Con "reducir movimiento", el texto sale entero y la voz suena igual.
+- [x] Las cinemáticas sin voz no cambian nada.
 
 ### Si no hay voz
 
-- [ ] Con "Voces" a 0 no se descarga ni suena, y la cinemática va como hoy, también al pasar de plano.
-- [ ] Si el archivo no llega o no se puede leer, ese plano va como hoy. Nunca se queda esperando.
+- [x] Con "Voces" a 0 no se descarga ni suena, y la cinemática va como hoy, también al pasar de plano.
+- [x] Si el archivo no llega o no se puede leer, ese plano va como hoy. Nunca se queda esperando.
 
 ### Descarga
 
-- [ ] Solo se baja el idioma en curso. Se prepara en la ronda de Creeper, con su música, y no antes de la portada.
-- [ ] No entra en lo que se guarda al instalar. Se guarda al bajarla, con su huella, y sin conexión funciona si ya se bajó.
-- [ ] Los seis planos de un idioma pesan menos de 1 MB por formato.
+- [x] Solo se baja el idioma en curso. Se prepara en la ronda de Creeper, con su música, y no antes de la portada.
+- [x] No entra en lo que se guarda al instalar. Se guarda al bajarla, con su huella, y sin conexión funciona si ya se bajó.
+- [x] Los seis planos de un idioma pesan menos de 1 MB por formato.
 
 ### Calidad
 
-- [ ] Solo `src/game/audio/` reproduce, y lo que suena en cada momento lo decide una regla pura con test (regla 10).
-- [ ] "Voces" va en `Settings`, con su muestra al soltarlo. Lo guardado antes de esta task se carga con el valor por defecto.
-- [ ] La galería de cinemáticas deja oír cada plano con su voz, en los dos idiomas y con la mezcla de VZ-03.
-- [ ] El ADR 0032 está escrito y `sonido.md` tiene la lista "Voz nueva".
-- [ ] Textos en español e inglés (regla 6).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12: parche) y línea nueva en `CHANGELOG.md`.
+- [x] Solo `src/game/audio/` reproduce, y lo que suena en cada momento lo decide una regla pura con test (regla 10).
+- [x] "Voces" va en `Settings`, con su muestra al soltarlo. Lo guardado antes de esta task se carga con el valor por defecto.
+- [x] La galería de cinemáticas deja oír cada plano con su voz, en los dos idiomas y con la mezcla de VZ-03.
+- [x] El ADR 0032 está escrito y `sonido.md` tiene la lista "Voz nueva".
+- [x] Textos en español e inglés (regla 6).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12: parche) y línea nueva en `CHANGELOG.md`.
+
+### Cómo quedó (0.33.14)
+
+- **Planos:** en español hablan 54,4 s en total, como la muestra elegida. En inglés, 54,2 s.
+- **Efectos:** suenan por debajo de la voz. Solo se movió uno, el fallo de pantalla del plano 1 (de 6,8 a 7,2 s, con su dibujo), a una pausa de los dos idiomas. El portazo del plano 5 ya caía con la voz callada.
+- **Las ya vistas** se bajan también al entrar al Invernadero, para volver a verlas desde "Historia" con voz.
+- **Probado** en Chrome, también sin conexión con la versión publicada. **Falta, de Carmine:** oír el inglés (VZ-02) y la mezcla (VZ-03), oírlo en un móvil de verdad y decidir VZ-08 antes de `main`.
 
 ## 6. Casos límite y riesgos
 

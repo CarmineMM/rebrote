@@ -13,7 +13,7 @@ import { CAST } from '../../game/view/characters/cast';
 import type { CharacterDesign, CharacterId, Expression } from '../../game/view/characters/design';
 import { portraitUrl } from '../../game/view/characters/portraitImage';
 import { reducedMotion } from '../../game/reducedMotion';
-import { glyphs, typedLength } from './typewriter';
+import { glyphs, revealTimes, shownAt, typedLength } from './typewriter';
 
 /** Ritmo de la boca al hablar y del parpadeo, en ms: el mismo en las viñetas y fuera de ellas. */
 export const FACE = {
@@ -79,6 +79,18 @@ export function Cameo({ speaker, expression, open = false, blink = false, classN
   );
 }
 
+/** La voz grabada de una frase (T-104, `useNarration`): el texto y la boca van con ella. */
+export interface SpeechVoice {
+  /** Cuando sale cada letra, en ms desde que empieza a hablar. */
+  readonly times: readonly number[];
+  /** Empieza a hablar. Devuelve si puede; si no, la frase sale a su ritmo de siempre. */
+  begin(): boolean;
+  /** Lo que lleva hablando, en ms, o null si se corto. `dt` es lo que paso desde la ultima vez. */
+  at(dt: number): number | null;
+  /** Si a los `ms` esta diciendo algo: en las pausas largas la boca se cierra. */
+  speaking(ms: number): boolean;
+}
+
 interface SpeechOptions {
   speaker: CharacterId;
   /** Lo que dice. Al cambiar (o al cambiar `replay`), lo vuelve a decir desde el principio. Vacio: callado. */
@@ -90,6 +102,8 @@ interface SpeechOptions {
    * bajito (`keystrokeCue`), como en los tours. Sin el, callado.
    */
   sound?: 'voice' | 'keys';
+  /** Su voz grabada, si la tiene. */
+  voice?: SpeechVoice | null;
   /** Tapado (la pausa, el aviso de girar): ni habla ni parpadea, y sigue donde iba al destaparse. */
   paused?: boolean;
   /** Cambia para que vuelva a decir el mismo texto. */
@@ -99,9 +113,10 @@ interface SpeechOptions {
 /**
  * Un personaje diciendo una frase fuera de las viñetas (T-032): la frase sale al ritmo de las viñetas (`typewriter.ts`),
  * con la boca moviendose y, si se pide, su voz o un teclado; parpadea cada pocos segundos. Devuelve cuantas letras se ven, si ya la
- * dijo entera y la cara del momento. Con movimiento reducido, la frase sale entera.
+ * dijo entera y la cara del momento. Con movimiento reducido, la frase sale entera. Con una voz grabada (T-104), las letras y
+ * la boca la siguen, tambien si el texto ya salio entero.
  */
-export function useSpeech({ speaker, text, delayMs = 0, sound, paused = false, replay }: SpeechOptions) {
+export function useSpeech({ speaker, text, delayMs = 0, sound, paused = false, replay, voice = null }: SpeechOptions) {
   const total = glyphs(text).length;
   /** Frase en curso: las letras de otra no cuentan (asi no asoma entera un fotograma al cambiar). */
   const key = `${replay ?? ''}:${text}`;
@@ -111,7 +126,7 @@ export function useSpeech({ speaker, text, delayMs = 0, sound, paused = false, r
   const [open, setOpen] = useState(false);
   const [blink, setBlink] = useState(false);
   /** De que frase es, lo que lleva (negativo mientras espera), lo que lleva en pantalla, las letras que van y el ultimo fotograma. */
-  const clock = useRef({ key, step: -delayMs, life: 0, typed: typed, last: null as number | null });
+  const clock = useRef({ key, step: -delayMs, life: 0, typed: typed, voiced: null as boolean | null, last: null as number | null });
 
   // Cada frase empieza de cero.
   useEffect(() => {
@@ -120,6 +135,7 @@ export function useSpeech({ speaker, text, delayMs = 0, sound, paused = false, r
     c.key = key;
     c.step = -delayMs;
     c.typed = start();
+    c.voiced = null;
     setProgress({ key, typed: c.typed });
     setOpen(false);
     // `delayMs` solo cuenta al empezar una frase.
@@ -135,7 +151,15 @@ export function useSpeech({ speaker, text, delayMs = 0, sound, paused = false, r
       c.last = now;
       c.life += dt;
       c.step += dt;
-      const shown = c.step < 0 ? c.typed : Math.max(c.typed, typedLength(text, c.step));
+      if (voice && c.step >= 0) c.voiced ??= voice.begin();
+      const at = voice && c.voiced ? voice.at(dt) : null;
+      if (c.voiced && at === null) {
+        // Se quedo sin voz a medias: sigue a su ritmo desde la letra en que iba.
+        c.voiced = false;
+        c.step = revealTimes(text)[c.typed] ?? c.step;
+      }
+      const reached = voice && at !== null ? shownAt(voice.times, at) : typedLength(text, c.step);
+      const shown = c.step < 0 ? c.typed : Math.max(c.typed, reached);
       if (shown !== c.typed) {
         if (sound) {
           const cue = sound === 'voice' ? voiceCue(speaker, text, c.typed, shown) : keystrokeCue(text, c.typed, shown);
@@ -144,8 +168,8 @@ export function useSpeech({ speaker, text, delayMs = 0, sound, paused = false, r
         c.typed = shown;
         setProgress({ key: c.key, typed: shown });
       }
-      const talking = c.step >= 0 && c.typed < total && SPEAKING.test(chars[c.typed - 1] ?? '');
-      setOpen(talking && Math.floor(c.step / FACE.mouthMs) % 2 === 0);
+      const talking = voice && at !== null ? voice.speaking(at) : c.step >= 0 && c.typed < total && SPEAKING.test(chars[c.typed - 1] ?? '');
+      setOpen(talking && Math.floor((at ?? c.step) / FACE.mouthMs) % 2 === 0);
       setBlink(c.life % FACE.blinkEveryMs > FACE.blinkEveryMs - FACE.blinkMs);
       frame = requestAnimationFrame(tick);
     };
@@ -154,9 +178,9 @@ export function useSpeech({ speaker, text, delayMs = 0, sound, paused = false, r
       cancelAnimationFrame(frame);
       clock.current.last = null;
     };
-  }, [paused, text, total, speaker, sound]);
+  }, [paused, text, total, speaker, sound, voice]);
 
-  /** La dice entera de golpe, sin voz. */
+  /** La dice entera de golpe. La voz grabada, si la hay, sigue hasta acabar. */
   const finish = useCallback(() => {
     const c = clock.current;
     c.typed = total;

@@ -5,6 +5,7 @@
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { music } from './game/audio/music';
+import { narration } from './game/audio/narration';
 import { sfx } from './game/audio/sfx';
 import { pwaInstall } from './pwa/install';
 import { pwaUpdate } from './pwa/update';
@@ -14,6 +15,8 @@ import './styles.css';
 sfx.install();
 // Musica de fondo (T-015): por el mismo contexto, y se descarga despues de los efectos.
 music.install();
+// Voces de las cinematicas (T-104): por el mismo contexto; se descargan cuando van a hacer falta.
+narration.install();
 
 // Instalable y sin conexion (T-029): el aviso de instalar llega al cargar, antes que React; el service worker, solo en el build.
 pwaInstall.listen();

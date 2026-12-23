@@ -35,7 +35,7 @@ export const MANIFEST: Partial<ManifestOptions> = {
  * Lo que se guarda al instalar para jugar sin conexion: el juego entero y los efectos de sonido (V-05: pesan poco).
  * Solo los de la carpeta `audio/`, sin subcarpetas: la musica (T-015) va en `audio/musica/`, en los dos formatos, y no se
  * guarda al instalar; la baja el juego despues de la portada, solo en el formato que usa el navegador (`MUSIC_CACHE`,
- * U-05). Las paginas de desarrollo (`tests/sonidos.html`, `proposals/disparadoras.html`...) no estan: el build no las publica.
+ * U-05). Las voces (T-104), en `audio/voz/`, tampoco: se bajan cuando van a hacer falta (`NARRATION_CACHE`). Las paginas de desarrollo (`tests/sonidos.html`, `proposals/disparadoras.html`...) no estan: el build no las publica.
  */
 export const PRECACHE_GLOBS = ['**/*.{js,css,html,ico,png,svg,webmanifest}', 'audio/*.{ogg,mp3}'];
 
@@ -47,6 +47,15 @@ export const MUSIC_CACHE = 'rebrote-musica';
 
 /** Direcciones de la musica para el service worker: `audio/musica/<pista>.<ogg|mp3>`, con su huella (`?v=`). */
 export const MUSIC_URL_PATTERN = /\/audio\/musica\/[^/?]+\.(?:ogg|mp3)(?:\?.*)?$/;
+
+/**
+ * Cache de las voces de las cinematicas (T-104): la llena el motor de voz (`src/game/audio/narration.ts`) cuando las baja,
+ * solo las del idioma del juego. Aparte de la musica, que borra de la suya lo que no es una pista.
+ */
+export const NARRATION_CACHE = 'rebrote-voces';
+
+/** Direcciones de las voces para el service worker: `audio/voz/<idioma>/<secuencia>-<paso>.<ogg|mp3>`, con su huella. */
+export const NARRATION_URL_PATTERN = /\/audio\/voz\/[^/?]+\/[^/?]+\.(?:ogg|mp3)(?:\?.*)?$/;
 
 /** Archivo mas grande que se guarda: Phaser solo pasa de 1 MB y no se puede partir mas. */
 export const PRECACHE_MAX_BYTES = 4 * 1024 * 1024;

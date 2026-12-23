@@ -62,6 +62,15 @@ Detalle y porqué en el ADR-0013. El arte se pinta con código; el sonido sale d
 | Cinemática de la salida del refugio (T-057): cada cosa que cae en la carretilla, la puerta que se abre y el rótulo que se planta en la página. Sus ojos en la torre se encienden con los cables de la rebelión (`cineCharge`) y se pasa página al salir (`cinePage`) | `cineClink`, `cineDoorOpen`, `cineStamp` |
 | Cinemática de la torre vacía (T-096): las hojas que salen volando del cajón, cada trazo con que Boxer tacha la torre y cada barrio de la ciudad que vuelve a tener luz. La puerta (`cineDoorOpen`), la carcasa que gira (`cinePrint`) y falla (`cineGlitch`), la hoja a la que se da la vuelta (`cinePage`) y el rótulo (`cineStamp`) suenan con lo que ya había. Alternativas de cada uno en `/tests/sonidos.html`, para elegir de oído | `cinePapers`, `cineCross`, `cineLights` |
 
+### Voces de las cinemáticas (T-104, ADR-0032)
+
+Hoy habla Boxer en la rebelión, en español y en inglés. Solo hablan las cinemáticas.
+
+- **Motor y reglas.** `src/game/audio/narration.ts` reproduce y `narrationCues.ts` decide. La cinemática lo usa con `useNarration` (`src/ui/story/useNarration.ts`), y `useSpeech` lleva el texto y la boca al paso de la voz.
+- **Números.** En `src/game/config/narration.ts`: el ritmo de cada voz (`NARRATION_VOICES`, que pide volver a fabricar) y la mezcla (`NARRATION`, que no): la música entre frases (`musicBetween`) y mientras habla (`musicSpeaking`), sus fundidos y lo que espera antes de pasar de plano (`holdMs`).
+- **Para oírlas.** `/proposals/cinematica.html?vista=planos&sonido=1`: cada plano con su voz, la música y los efectos como en el juego, en los dos idiomas. El navegador pide un clic antes de sonar.
+- **Un sonido de un plano** no debe tapar una palabra: suena por debajo de la voz o cae en una pausa de los dos idiomas (están en `narrationLines.ts`; cuentan desde que empieza a hablar, `narrationDelay`).
+
 ## Listas de comprobación
 
 ### Sonido nuevo (T-014, ADR-0013)
@@ -79,3 +88,13 @@ Detalle y porqué en el ADR-0013. El arte se pinta con código; el sonido sale d
 - [ ] La elegida, en `MUSIC_TRACKS` (crédito y `loopSeconds`) y en su tramo de `MUSIC_STAGES`; su original, fuera de `.gitignore`. Pesa menos de 2,5 MB (un test lo comprueba).
 - [ ] Créditos: sale con su título, autor y licencia, y su ambiente en `credits.musicFor` de `src/i18n/`.
 - [ ] Si solo cambia cómo se fabrican los archivos (no la obra ni el bucle), se sube `MUSIC.fileVersion`: así quien la tiene guardada sin conexión la vuelve a bajar.
+
+### Voz nueva (T-104, ADR-0032)
+- [ ] La frase es definitiva en español y en inglés, y no dice el nombre del jugador. Cambiarla después obliga a grabarla otra vez.
+- [ ] La voz la elige Carmine de oído. Ninguna clave entra en el repositorio.
+- [ ] Sus originales en `audio-lab/voces/`, como `<idioma>-<secuencia>-<plano>-<paso>.wav`, y su voz, modelo, estilo y descripción en el `README.md` de esa carpeta.
+- [ ] Su entrada en `NARRATION_MANIFEST` (`scripts/audio/narrationManifest.ts`), con la frase letra a letra y todos los planos de la secuencia. Un personaje nuevo, también en `NARRATION_VOICES`.
+- [ ] `npm run audio`, que escribe `narrationLines.ts`. Si al recortar se pierde una pausa hecha a propósito, ese plano lleva su propio `maxPauseMs` en `lines`.
+- [ ] Oída en la galería en los dos idiomas: la mezcla, y que ningún sonido del plano tape una palabra. La cámara dura más que la voz.
+- [ ] Créditos: de quién es la voz y, si está hecha con IA, que lo diga.
+- [ ] Si cambia cómo se fabrican los archivos sin cambiar el ritmo, se sube `NARRATION.fileVersion`.

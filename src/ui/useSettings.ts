@@ -1,11 +1,13 @@
 /**
- * Los ajustes del aparato (`Settings`, `useSettings`): calidad grafica, fps, pantalla completa, idioma (el del navegador
- * al principio), volumen de efectos y de musica y ayuda; se guardan en `rebrote.ajustes`, fuera del perfil (regla 13).
+ * Los ajustes del aparato (`Settings`, `useSettings`): calidad grafica, fps, pantalla completa, idioma, volumenes y ayuda.
+ * El idioma es al principio el del navegador; los volumenes, los de efectos, musica y voces. Se guardan en
+ * `rebrote.ajustes`, fuera del perfil (regla 13).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { parseVolume } from '../game/audio/voices';
 import { AUDIO } from '../game/config/audio';
 import { MUSIC } from '../game/config/music';
+import { NARRATION } from '../game/config/narration';
 import { EventBus, GameEvents } from '../game/EventBus';
 import { detectLanguage, parseLanguage, setLanguage, type Language } from '../i18n';
 import {
@@ -30,6 +32,8 @@ export interface Settings {
   sfxVolume: number;
   /** Volumen de la musica (T-015), de 0 a 100. Con 0 no se descarga ni suena ninguna pista. Lo guardado antes no lo trae. */
   musicVolume: number;
+  /** Volumen de las voces de las cinematicas (T-104), de 0 a 100. Con 0 no se descargan ni suenan. Lo guardado antes no lo trae. */
+  voiceVolume: number;
 }
 
 /** Idiomas preferidos del navegador, del mas al menos preferido. */
@@ -46,6 +50,7 @@ const defaults = (): Settings => ({
   help: true,
   sfxVolume: AUDIO.defaultSfxVolume,
   musicVolume: MUSIC.defaultVolume,
+  voiceVolume: NARRATION.defaultVolume,
 });
 const STORAGE_KEY = 'rebrote.ajustes';
 /** Segundos que se ignoran tras crear el juego (carga de texturas) y segundos que se miden despues. */
@@ -64,6 +69,7 @@ function load(): Settings {
       help: data.help !== false,
       sfxVolume: parseVolume(data.sfxVolume),
       musicVolume: parseVolume(data.musicVolume, MUSIC.defaultVolume),
+      voiceVolume: parseVolume(data.voiceVolume, NARRATION.defaultVolume),
     };
   } catch {
     return defaults();

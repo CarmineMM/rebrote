@@ -13,7 +13,6 @@ import { upgradesFromParam } from './game/core/workshop';
 import { matchJobs, refugeCountFromParam } from './game/core/refuge';
 import { isGreenhouseOpen } from './game/core/route';
 import { NORMAL_SPEED, nextSpeed, type GameSpeed } from './game/core/speed';
-import { reachedAct } from './game/core/acts';
 // Cartas de la bandeja, en orden (la ballesta de Ada, T-064, la quinta): solo se ven las que la ronda ya desbloqueo (T-007).
 import { CARDS } from './game/core/rounds';
 import type { GameScreen } from './game/createGame';
@@ -63,7 +62,7 @@ import { useNeedsLandscape } from './ui/useLandscapeOnly';
 import { useUpdateWhenIdle } from './ui/usePwa';
 import { sfx } from './game/audio/sfx';
 import { useButtonSounds } from './ui/useButtonSounds';
-import { useMusic } from './ui/useMusic';
+import { useStorySound } from './ui/useStorySound';
 import { useSettings } from './ui/useSettings';
 import { useText } from './ui/useText';
 import { VictoryScreen } from './ui/VictoryScreen';
@@ -71,11 +70,10 @@ import { CoinHint } from './ui/tour/CoinHint';
 import { TourOverlay } from './ui/tour/TourOverlay';
 import { useTours } from './ui/tour/useTours';
 import { BoardRemarks } from './ui/story/BoardRemarks';
-import { isSpoken, nameAfterStory, storiesAt, storyMusicOf, type StoryId } from './ui/story/stories';
+import { isSpoken, nameAfterStory, type StoryId } from './ui/story/stories';
 import { CinematicOverlay } from './ui/story/CinematicOverlay';
 import { cinematicOf } from './game/view/cinematic/cinematics';
 import type { CinematicCutouts } from './game/view/portrait';
-import { STORY_MUSIC, type MusicTrackId } from './game/config/music';
 import { StoryOverlay } from './ui/story/StoryOverlay';
 import { useStory } from './ui/story/useStory';
 import { BetaNotice } from './ui/beta/BetaNotice';
@@ -266,35 +264,19 @@ export function App() {
   const needsLandscape = useNeedsLandscape();
   /** La historia esta tapada por la pausa o por el aviso de girar: no avanza (y su musica baja). */
   const storyCovered = (onBoard && paused && !over) || needsLandscape;
-  // La musica de la historia (T-049, MC-09): la heroica suena con la cinematica de la rebelion y las viñetas que la siguen
-  // y, en la victoria, hasta salir del tablero; en el Invernadero vuelve la del menu. Se prepara en la ronda del jefe, o al
-  // entrar al Invernadero, si lo que va a salir la lleva.
-  const storyTrack = story.story ? (STORY_MUSIC[story.story] ?? null) : null;
-  const [storyTheme, setStoryTheme] = useState<MusicTrackId | null>(null);
-  useEffect(() => {
-    if (storyTrack) setStoryTheme(storyTrack);
-    else if (!onBoard) setStoryTheme(null);
-  }, [storyTrack, onBoard]);
-  const themeTrack = storyTrack ?? (onBoard && over ? storyTheme : null);
-  const inBossRound = round !== null && round.bossRound !== null && round.number >= round.bossRound;
-  const storyAhead = onBoard
-    ? inBossRound && round
-      ? storyMusicOf(storiesAt({ kind: 'victory', outbreak: round.outbreak }, progress.story))
-      : null
-    : screen === 'title' && inGreenhouse
-      ? storyMusicOf(storiesAt({ kind: 'greenhouse', defeated: progress.defeated, playing: saved?.match.outbreak ?? null }, progress.story))
-      : null;
-  // Musica de fondo (T-015): la del menu, la de ronda o la del jefe; baja en pausa, con una viñeta y al acabar. En la
-  // portada se prepara la de ronda del acto al que ha llegado el jugador (T-055).
-  useMusic({
+  // Musica de fondo (T-015): la del menu, la de ronda, la del jefe o la de la historia; baja en pausa, con una viñeta y al
+  // acabar. Y las voces de las cinematicas (T-104).
+  useStorySound({
     screen,
+    inGreenhouse,
     round,
-    halted: halted || storyOn,
-    over: onBoard && over,
-    volume: settings.musicVolume,
-    story: themeTrack ? { track: themeTrack, covered: storyCovered } : null,
-    storyAhead,
-    act: reachedAct(progress.defeated),
+    halted,
+    over,
+    story: story.story,
+    covered: storyCovered,
+    progress,
+    playing: saved?.match.outbreak ?? null,
+    settings,
   });
   // Tours de ayuda (T-013): esperan debajo de cualquier cosa que tape el juego.
   const tours = useTours({ player: playerList.active, onBoard, round, help: settings.help, covered: halted || needsLandscape, over });

@@ -19,7 +19,9 @@
 import { MUSIC, MUSIC_TRACKS, MUSIC_TRACK_IDS, type MusicTrackId } from '../config/music';
 import { MUSIC_CACHE } from '../../pwa/manifest';
 import type { MusicCue } from './musicCues';
-import { allMusicPaths, musicPath, staleMusic } from './musicUrls';
+import { allMusicPaths, musicPath } from './musicUrls';
+import { narrationMix, type NarrationMood } from './narrationCues';
+import { OfflineFiles, decodeBytes as decode } from './offlineFiles';
 import { sfx } from './sfx';
 import { volumeGain, type AudioFormat } from './voices';
 
@@ -37,7 +39,10 @@ class MusicEngine {
   private volumeNode: GainNode | null = null;
   /** Pausa y partida acabada (`MusicCue.level`). */
   private levelNode: GainNode | null = null;
-  private readonly downloads = new Map<string, Promise<ArrayBuffer | null>>();
+  /** Una cinematica con voz (T-104): sube entre frases y baja mientras hablan. */
+  private narrationNode: GainNode | null = null;
+  private mood: NarrationMood = 'off';
+  private readonly files = new OfflineFiles(MUSIC_CACHE);
   private readonly buffers = new Map<MusicTrackId, AudioBuffer>();
   private readonly decodes = new Map<MusicTrackId, Promise<AudioBuffer | null>>();
   private readonly voices = new Set<Voice>();
@@ -48,7 +53,6 @@ class MusicEngine {
   private idle = false;
   /** Ya se bajo (o se esta bajando) toda la musica para jugar sin conexion. */
   private kept = false;
-  private cachePromise: Promise<Cache | null> | null = null;
 
   /** Se llama una vez al arrancar, despues de `sfx.install()`. */
   install(): void {
@@ -85,6 +89,14 @@ class MusicEngine {
     }
   }
 
+  /** Hay alguien hablando en una cinematica, esta entre dos frases o no hay voz (T-104, `narrationMix`). */
+  narrate(mood: NarrationMood): void {
+    if (mood === this.mood) return;
+    this.mood = mood;
+    const { level, ms } = narrationMix(mood);
+    if (this.ctx && this.narrationNode) this.narrationNode.gain.setTargetAtTime(level, this.ctx.currentTime, ms / 1000);
+  }
+
   /** La pista que suena (o esta entrando) ahora, para la pagina de prueba y los tests en el navegador. */
   get playing(): MusicTrackId | null {
     for (const voice of this.voices) if (!voice.leaving) return voice.track;
@@ -95,9 +107,11 @@ class MusicEngine {
     this.ctx = ctx;
     this.volumeNode = ctx.createGain();
     this.levelNode = ctx.createGain();
-    this.levelNode.connect(this.volumeNode).connect(output);
+    this.narrationNode = ctx.createGain();
+    this.levelNode.connect(this.narrationNode).connect(this.volumeNode).connect(output);
     this.volumeNode.gain.value = this.volumeTarget();
     this.levelNode.gain.value = this.cue.level;
+    this.narrationNode.gain.value = narrationMix(this.mood).level;
     this.update();
   }
 
@@ -217,41 +231,7 @@ class MusicEngine {
   }
 
   private download(track: MusicTrackId, format: AudioFormat): Promise<ArrayBuffer | null> {
-    const url = musicUrl(track, format);
-    let pending = this.downloads.get(url);
-    if (!pending) {
-      pending = this.fetchMusic(url);
-      this.downloads.set(url, pending);
-      // Si fallo (sin red), la proxima vez se vuelve a intentar.
-      void pending.then((bytes) => bytes || this.downloads.delete(url));
-    }
-    return pending;
-  }
-
-  /** Cache de musica, solo en la version publicada (con service worker); null en desarrollo o sin cache. */
-  private cache(): Promise<Cache | null> {
-    if (!this.cachePromise) {
-      const usable = import.meta.env.PROD && typeof caches !== 'undefined' && 'serviceWorker' in navigator;
-      this.cachePromise = usable ? caches.open(MUSIC_CACHE).catch(() => null) : Promise.resolve(null);
-    }
-    return this.cachePromise;
-  }
-
-  /** Lo guardado si lo hay; si no, de la red, y se guarda para jugar sin conexion. */
-  private async fetchMusic(url: string): Promise<ArrayBuffer | null> {
-    const cache = await this.cache();
-    if (cache) {
-      const hit = await cache.match(url).catch(() => undefined);
-      if (hit) return hit.arrayBuffer().catch(() => null);
-    }
-    try {
-      const response = await fetch(url);
-      if (!response.ok) return null;
-      if (cache) await cache.put(url, response.clone()).catch(() => undefined);
-      return await response.arrayBuffer();
-    } catch {
-      return null;
-    }
+    return this.files.bytes(musicPath(track, format));
   }
 
   /**
@@ -260,33 +240,13 @@ class MusicEngine {
    */
   private async keepOffline(): Promise<void> {
     if (this.kept || this.volume <= 0) return;
-    const cache = await this.cache();
-    if (!cache || this.kept) return;
+    if (!(await this.files.keeps()) || this.kept) return;
     this.kept = true;
     for (const track of MUSIC_TRACK_IDS) {
       if (!(await this.download(track, sfx.audioFormat))) this.kept = false;
     }
-    const keep = [...allMusicPaths('ogg'), ...allMusicPaths('mp3')].map((path) => absolute(`${import.meta.env.BASE_URL}${path}`));
-    const cached = (await cache.keys().catch(() => [])).map((request) => request.url);
-    for (const url of staleMusic(cached, keep)) await cache.delete(url).catch(() => false);
+    await this.files.prune([...allMusicPaths('ogg'), ...allMusicPaths('mp3')]);
   }
-}
-
-const absolute = (url: string) => new URL(url, window.location.href).href;
-
-async function decode(ctx: AudioContext, bytes: ArrayBuffer | null): Promise<AudioBuffer | null> {
-  if (!bytes) return null;
-  try {
-    // decodeAudioData se queda con el buffer: se le pasa una copia para poder volver a decodificarla mas tarde.
-    return await ctx.decodeAudioData(bytes.slice(0));
-  } catch {
-    return null;
-  }
-}
-
-/** Direccion de una pista de `public/audio/musica/`, respetando la base de Vite y con su huella. */
-export function musicUrl(track: MusicTrackId, format: AudioFormat): string {
-  return `${import.meta.env.BASE_URL}${musicPath(track, format)}`;
 }
 
 export const music = new MusicEngine();
