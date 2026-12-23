@@ -26,7 +26,7 @@ La documentación va por capas (T-059, ADR-0029): se lee el índice y, de cada c
 3. `specs/02-brote-1-creeper.md`
 4. `specs/03-ruta-de-brotes.md`
 5. `specs/04-historia.md`
-6. `specs/05-brote-2-elk-cloner.md`, `specs/06-brote-3-brain.md`, `specs/07-brote-4-morris.md`, `specs/08-brote-5-michelangelo.md`, `specs/09-brote-6-melissa.md`, `specs/11-brote-7-chernobyl.md`, `specs/12-brote-8-code-red.md`, `specs/14-brote-9-nimda.md` y `specs/15-brote-10-sasser.md` (los tres últimos, diseñados, sin empezar); el plan de los brotes 10 a 26, en `specs/13-la-ciudad-y-el-final.md`
+6. `specs/05-brote-2-elk-cloner.md`, `specs/06-brote-3-brain.md`, `specs/07-brote-4-morris.md`, `specs/08-brote-5-michelangelo.md`, `specs/09-brote-6-melissa.md`, `specs/11-brote-7-chernobyl.md`, `specs/12-brote-8-code-red.md`, `specs/14-brote-9-nimda.md` y `specs/15-brote-10-sasser.md` (el 9, en preparación; el 10, diseñado, sin empezar); el plan de los brotes 10 a 26, en `specs/13-la-ciudad-y-el-final.md`
 7. `specs/10-taller-y-refugio.md`: lo que se gana y se mejora fuera de la partida con Ada (engranajes, Taller y, en diseño, el Refugio)
 8. `tasks/README.md`
 9. `guias/graficos.md` y `guias/graficos/`

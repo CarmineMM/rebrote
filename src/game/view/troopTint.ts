@@ -14,14 +14,15 @@
  * O rayas (`veins.pattern: 'stripes'`, T-063: la miel de Melissa): bandas anchas y horizontales, como las de una abeja
  * (`beeStripe`). O planchas (`veins.pattern: 'plates'`, T-078: el hierro de Chernobyl): juntas de chapa al tresbolillo, con
  * un remache a cada lado de cada junta (`ironPlate`). O espuma (`veins.pattern: 'foam'`, T-087: la marea de Code Red): crestas
- * claras y onduladas, como las de una ola (`foamCrest`).
+ * claras y onduladas, como las de una ola (`foamCrest`). O verdin (`veins.pattern: 'patina'`, T-092: el cobre viejo de Nimda):
+ * manchas que se juntan y chorrean hacia abajo (`verdigris`).
  *
  * Contiene el tinte de cada brote que recluta (`VARIANT_TINTS`), las propuestas de cada brote (`TROOP_TINTS`,
  * `tintsFor`: Sombra, Pizarra y Fotocopia para Morris; Marmol blanco, Piedra gris y Marmol rosado para Michelangelo,
  * T-053; Miel, Papel de sobre y Tinta para Melissa, T-063; Hierro, Oxido y Ceniza para Chernobyl, T-078; Granate, ya decidido,
- * para Code Red, T-087), como se tine un pixel (`tintRgb`), las vetas de marmol, las rayas, las planchas y la espuma (`veins`,
- * `marbleVein`, `beeStripe`, `ironPlate`, `foamCrest`,
- * `tintRgbAt`, en unidades de arte para que no cambien con el nivel grafico) y la clave de la textura tenida (`variantKey`). La textura la pinta
+ * para Code Red, T-087; Cobre viejo, Papel sepia y Tinta negra para Nimda, T-092), como se tine un pixel (`tintRgb`), las vetas
+ * de marmol, las rayas, las planchas, la espuma y el verdin (`veins`, `marbleVein`, `beeStripe`, `ironPlate`, `foamCrest`,
+ * `verdigris`, `tintRgbAt`, en unidades de arte para que no cambien con el nivel grafico) y la clave de la textura tenida (`variantKey`). La textura la pinta
  * `variantTexture` de `textures.ts` la primera vez que se pide, a partir de la de siempre.
  */
 import type { OutbreakId } from '../core/outbreaks';
@@ -45,15 +46,15 @@ export interface TroopTint {
   readonly strength: number;
   /** Luz que se le quita (negativo) o se le da (positivo) a lo que tiene color, de -1 a 1: oscurece o aclara la tropa entera. */
   readonly light: number;
-  /** Vetas de mármol (T-053), rayas (T-063), planchas (T-078) o espuma (T-087), si las lleva: su color y cuánto se ven (0 a 1) en un píxel con todo el color. */
+  /** Vetas de mármol (T-053), rayas (T-063), planchas (T-078), espuma (T-087) o verdín (T-092), si las lleva: su color y cuánto se ven (0 a 1) en un píxel con todo el color. */
   readonly veins?: TintVeins;
 }
 
 /**
  * Dibujo que se pinta encima del tinte: vetas de mármol (`marbleVein`, el de siempre), rayas de abeja (`beeStripe`), planchas
- * de hierro con remaches (`ironPlate`) o crestas de espuma (`foamCrest`).
+ * de hierro con remaches (`ironPlate`), crestas de espuma (`foamCrest`) o manchas de verdín (`verdigris`).
  */
-export type TintPattern = 'marble' | 'stripes' | 'plates' | 'foam';
+export type TintPattern = 'marble' | 'stripes' | 'plates' | 'foam' | 'patina';
 
 export interface TintVeins {
   readonly color: string;
@@ -84,6 +85,10 @@ export interface TintVeins {
  *
  * La de Code Red (T-087, CR-04) es una sola, porque Carmine la decidió sin galería: granate vino con cresta clara, como espuma.
  * El rojo del nombre no vale, que es del quemado: es un vino oscuro y tirando a morado, y la espuma, lo que se lee de lejos.
+ *
+ * Las de Nimda (T-092, NI-04): el de las Mil Puertas. Vuelven las doce tropas, así que ninguna puede dejar igual a nadie. El
+ * cobre, más rosado que el de verdad: naranja se confundía con la Miel de Melissa y con el quemado. Su verdín es un azul verdoso
+ * apagado, lejos del verde neón de los virus (`keepNeon`) y del de las plantas.
  */
 export const TROOP_TINTS = [
   {
@@ -223,6 +228,37 @@ export const TROOP_TINTS = [
     light: -0.18,
     veins: { color: '#f6dfe0', strength: 0.78, pattern: 'foam' },
   },
+  {
+    id: 'copper',
+    recruiter: 'nimda',
+    letter: 'A',
+    name: 'Cobre viejo',
+    idea: 'El cobre de un picaporte antiguo, gastado y con manchas de verdín: las tropas del que abre todas las puertas. El verdín es lo que se lee de lejos y lo que lo separa de la Miel, del Granate y del quemado. Es apagado a propósito, para que no se confunda con el verde neón de los virus.',
+    ramp: ['#21100f', '#a9635c', '#f7d9cf'],
+    strength: 0.94,
+    light: -0.06,
+    veins: { color: '#6fae9f', strength: 0.85, pattern: 'patina' },
+  },
+  {
+    id: 'sepia',
+    recruiter: 'nimda',
+    letter: 'B',
+    name: 'Papel sepia',
+    idea: 'El papel viejo de los archivos de la torre, tostado y mate. Es una pista de la cinemática, donde todo está impreso, pero es la más sosa y se acerca al Mármol blanco de Michelangelo.',
+    ramp: ['#3a2814', '#b08d5a', '#f3e2bd'],
+    strength: 0.94,
+    light: -0.04,
+  },
+  {
+    id: 'blackInk',
+    recruiter: 'nimda',
+    letter: 'C',
+    name: 'Tinta negra',
+    idea: 'Tinta de imprenta, casi negra y con brillo morado. Es la que más cambia a todas y se ve muy bien sobre el césped, pero a oscuras se pierde el dibujo de cada una, cuesta más distinguirlas entre ellas y recuerda a la Sombra de Morris.',
+    ramp: ['#07050d', '#1f1830', '#b79cf0'],
+    strength: 0.96,
+    light: -0.2,
+  },
 ] as const satisfies readonly TroopTint[];
 
 export type TroopTintId = (typeof TROOP_TINTS)[number]['id'];
@@ -239,6 +275,8 @@ export const VARIANT_TINTS: Partial<Record<OutbreakId, TroopTintId>> = {
   chernobyl: 'iron',
   // CR-04: decidido por Carmine el 23 dic 2026, granate vino con cresta clara.
   codeRed: 'garnet',
+  // NI-04: elegido por Carmine el 23 dic 2026 (C, Tinta negra) en `/proposals/variantes.html`.
+  nimda: 'blackInk',
 };
 
 /** Las propuestas de tinte para el brote `recruiter`, en orden (A, B, C). */
@@ -412,16 +450,29 @@ export function foamCrest(x: number, y: number): number {
   return below <= FOAM.crest ? 1 : 0.6 * clamp01(1 - (below - FOAM.crest) / FOAM.fade);
 }
 
+/** Medidas del verdín, en unidades de arte: lo ancha y lo alta que es una mancha, desde dónde hay y lo suave de su borde. */
+const PATINA = { width: 11, height: 17, from: 0.56, edge: 0.1 } as const;
+
+/**
+ * Cuánto verdín hay en el punto (x, y) de una textura, en unidades de arte, de 0 a 1 (T-092): manchas sueltas de borde
+ * irregular, más altas que anchas, como si chorrearan. Siempre lo mismo en el mismo punto: no bailan al andar.
+ */
+export function verdigris(x: number, y: number): number {
+  const blot = 0.75 * smoothNoise(x / PATINA.width, y / PATINA.height) + 0.25 * smoothNoise((x * 3) / PATINA.width, (y * 2) / PATINA.height);
+  return clamp01((blot - PATINA.from) / PATINA.edge);
+}
+
 /** Cuánto dibujo hay en (x, y) según el patrón del tinte. */
 function patternAt(pattern: TintPattern, x: number, y: number): number {
   if (pattern === 'stripes') return beeStripe(x, y);
   if (pattern === 'plates') return ironPlate(x, y);
   if (pattern === 'foam') return foamCrest(x, y);
+  if (pattern === 'patina') return verdigris(x, y);
   return marbleVein(x, y);
 }
 
 /**
- * Un píxel teñido con su dibujo (T-053, T-063, T-078, T-087): el tinte (`tintRgb`) y, encima, la veta, la raya, la junta o la espuma del punto,
+ * Un píxel teñido con su dibujo (T-053, T-063, T-078, T-087, T-092): el tinte (`tintRgb`) y, encima, la veta, la raya, la junta, la espuma o el verdín del punto,
  * solo sobre lo que tenía color.
  */
 export function tintRgbAt(rgb: Rgb, tint: PreparedTint, x: number, y: number): Rgb {

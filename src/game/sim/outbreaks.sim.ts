@@ -3,7 +3,7 @@
  * varias veces con cada bot (con azar fijo, asi que repetirla da lo mismo) y saca una tabla. Lo que dio esta en
  * `docs/specs/05-brote-2-elk-cloner.md`. Lo que comprueba es lo que pide la task: sin escudos se pierde el brote 2 casi
  * siempre; usandolos bien, se gana unas 4 de 10 (0.30.10). Desde T-035 (curva compuesta y tope 5), usarlos bien es con disparadoras de
- * 3 canones, o con 2 y algo de nivel base comprado. El brote 8, en `codeRed.sim.ts`.
+ * 3 canones, o con 2 y algo de nivel base comprado. El brote 8, en `codeRed.sim.ts`, y el 9, en `nimda.sim.ts`.
  */
 import { describe, expect, it } from 'vitest';
 import { spawnEnemy, stepCombat } from '../core/combat';

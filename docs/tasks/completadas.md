@@ -93,6 +93,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-088 | [Mecánica] Inmunidad a efectos: tropas a las que el hielo no frena | Completada (23 dic 2026, 0.31.11) | S/M | T-087 | Ninguna (IE-01 a IE-05 cerradas) |
 | T-089 | [Jefe] Code Red, la Marea Roja: pleamar y bajamar | Completada (23 dic 2026, 0.32.0) | L | T-087, T-088 | Ninguna (CE-01 a CE-07 cerradas) |
 | T-090 | [Historia] Se acerca la torre: Boxer y Ada en los brotes 7 y 8 | Completada (23 dic 2026, 0.32.1) | S | T-087 para lo del brote 8 | Ninguna (HV-01 a HV-03 cerradas) |
+| T-092 | [Brote] Brote 9, Nimda, en preparación: la despedida de las tropas de siempre | Completada (23 dic 2026, 0.32.2) | M | T-089 | Ninguna (NI-02 a NI-05 cerradas) |
 
 ## Orden en que se hicieron
 

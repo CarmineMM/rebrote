@@ -49,7 +49,7 @@ describe('brote 8 con su jefe (T-087 y T-089)', () => {
     expect(isOutbreakReady(CODE_RED)).toBe(true);
     expect(outbreakFromParam('8')).toBe(CODE_RED);
     expect(outbreakFromParam(CODE_RED)).toBe(CODE_RED);
-    expect(outbreakFromParam('9')).toBeNull();
+    expect(outbreakFromParam('9')).toBe('nimda');
   });
 
   it('se abre en la ruta al vencer a Chernobyl, y no antes', () => {

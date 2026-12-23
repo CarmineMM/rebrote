@@ -43,9 +43,9 @@ export const es = {
      * T-026; Brain, el del brote 3, con T-039; Morris, el del brote 4, con T-042; Michelangelo, el del brote 5, con T-056
      * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063). Chernobyl, el del brote 7,
      * llego con T-080 (estuvo aqui desde T-078). Code Red, el del brote 8, llego con T-089 (estuvo
-     * aqui desde T-087). Ahora no hay ninguno por llegar.
+     * aqui desde T-087). Nimda, el del brote 9, esta aqui desde T-092 hasta que llegue con T-094.
      */
-    comingBoss: {} as Partial<Record<string, string>>,
+    comingBoss: { nimda: 'Nimda' } as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -502,6 +502,17 @@ export const es = {
         '¡La marea sube! Oleadas triples y aún más rápidas: guarda las minas para cuando se llene la barra',
         '¡La última! Aguanta la marea alta y pega en la baja: Code Red se duerme y el hielo frena',
       ],
+      // T-092: el brote 9 en preparacion, sin puertas (los avisos que hablan de ellas llegan con T-093) ni jefe (T-094).
+      nimda: [
+        'Vuelven los gusanos y los Copycat, reclutados por Nimda y más fuertes que nunca',
+        'Escupidores y acorazados a la vez: un escudo delante para unos y minas de fuego para otros',
+        'Vuelve el Minstrel entre los acorazados: un escudo en cada carril para sus versos',
+        'Vuelven los Lurker, ocultos entre los demás: las minas y el hielo los descubren',
+        'Vuelve el Skipper: salta por encima de todo y solo lo para un escudo',
+        'Un Brick por el centro, con tropas a cubierto detrás: la ballesta y el fuego les llegan',
+        '¡Nimda se prepara! Llegan por los cinco carriles a la vez, y algunas son las más fuertes hasta ahora',
+        '¡La última! La escolta de Nimda: pocos, pero los que más aguantan de todo el viaje',
+      ],
     },
   },
 
@@ -845,6 +856,11 @@ export const es = {
       codeRed: {
         line: '¡Ojo, que viene Code Red! En 2001 infectó más de 300.000 servidores en menos de un día. Y ni siquiera tocaba el disco.',
         card: 'Code Red (2001) fue un gusano: entraba solo en los servidores web, sin que nadie abriera nada. Un día de julio infectó más de 300.000 en menos de catorce horas. Vivía por calendario: del 1 al 19 de cada mes se copiaba, después atacaban todos a la vez y a final de mes se dormía. No guardaba nada en el disco, solo vivía en la memoria: reiniciar el equipo lo limpiaba, aunque podía volver a entrar.',
+      },
+      // T-092: el brote 9. Sale en la ronda 7. Sin contar que su nombre es "admin" al reves, que se descubre en T-096, ni la fecha (NI-01).
+      nimda: {
+        line: '¡Ojo, que viene Nimda! En 2001 no entraba por una puerta: entraba por cinco. Y una se la había dejado abierta un pariente de Code Red.',
+        card: 'Nimda (2001) fue un gusano que no elegía por dónde entrar: tenía cinco caminos. Llegaba en un correo, por las carpetas compartidas de la red, al visitar una web infectada, por los fallos de los servidores web y por las puertas traseras que habían dejado abiertas otros gusanos, como un pariente de Code Red. Cerrar una sola no servía de mucho: había que cerrarlas todas.',
       },
     },
     lines: {

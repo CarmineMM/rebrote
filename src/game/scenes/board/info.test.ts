@@ -120,6 +120,23 @@ describe('la ficha de informacion (T-010, T-059)', () => {
     expect(tags(low, 1)).toContain(t.ebbing);
   });
 
+  it('un brote en preparacion con el jefe asomado (T-092, Nimda): sin jefe no hay a quien pintar ni ficha, y nada se rompe', () => {
+    const match = createMatch(0, 6, 'nimda');
+    expect(isBossPreparing(match)).toBe(true);
+    expect(preparingBoss(match)).toBeNull();
+    expect(infoOf(match, { kind: 'omen' })).toBeNull();
+  });
+
+  it('las tropas del brote 9 (T-092): cada una conserva su nombre, la ficha dice "Reclutado por Nimda" y la foto sale teñida', () => {
+    for (const kind of new Set(OUTBREAKS.find(({ id }) => id === 'nimda')?.rounds.flatMap((round) => round.groups.map((group) => group.kind)))) {
+      const match = spawnEnemy(createMatch(0, 6, 'nimda'), kind, 2, 5, undefined, 1, 8, troopVariant(kind, 'nimda'));
+      const info = infoOf(match, { kind: 'enemy', id: match.enemies[0].id });
+      expect(info?.data.title, kind).toContain(text().info.enemy.names[kind]);
+      expect((info?.data.tags ?? []).map((tag) => tag.text), kind).toContain('Reclutado por Nimda');
+      expect(info?.subject, kind).toMatchObject({ enemy: kind, variant: 'nimda', level: 8 });
+    }
+  });
+
   it('las tropas del brote 8 (T-087): la ficha dice que las recluto Code Red y cuanto van aceleradas, y la foto sale teñida', () => {
     for (const kind of ['worm', 'armored', 'brick'] as const) {
       const match = spawnEnemy(createMatch(0, 6, 'codeRed'), kind, 2, 8, undefined, roundHaste('codeRed', 6), 5, troopVariant(kind, 'codeRed'));

@@ -138,7 +138,8 @@ describe('brote 2 abierto (T-026: ya tiene a su jefe)', () => {
     expect(outbreakFromParam('6')).toBe('melissa');
     expect(outbreakFromParam('7')).toBe('chernobyl');
     expect(outbreakFromParam('8')).toBe('codeRed');
-    expect(outbreakFromParam('9')).toBeNull();
+    expect(outbreakFromParam('9')).toBe('nimda');
+    expect(outbreakFromParam('10')).toBeNull();
     expect(outbreakFromParam('0')).toBeNull();
     expect(outbreakFromParam('')).toBeNull();
     expect(outbreakFromParam(null)).toBeNull();
