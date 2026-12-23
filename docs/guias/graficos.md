@@ -27,7 +27,7 @@ La numeración de antes se mantiene en los títulos, porque las tasks y los ADR 
 |---|---|
 | 1. Principios; 3. Coordenadas y perspectiva; 4. Pantalla completa; 9. Capas; 10. Cómo se pinta el arte (el estilo y la escala de arte); 11. Cómo se anima; 12. Niveles gráficos; 13. Rendimiento | `base.md` |
 | 2. Dónde está cada cosa | `../mapa.md`, generado; lo que no es código, en `desarrollo.md` |
-| 5. Combate en pantalla; de la 7, los enemigos (quemado, acorazado, escupidor, tropas del brote 2, Creeper, nivel, aura, acelerado, frenado) y las puertas en el césped (T-093) | `combate.md` |
+| 5. Combate en pantalla; de la 7, los enemigos (quemado, acorazado, escupidor, tropas del brote 2, Creeper, nivel, aura, acelerado, frenado) las puertas en el césped (T-093) y el reinicio (T-100) | `combate.md` |
 | 6. Arrastrar y fusionar; 7. Cartas, minas e infundir, con Poderes y la ballesta de Ada; 8. Subir de nivel y ficha; de la 10, la paleta de referencia; 17. Icono del juego | `plantas.md` |
 | De la 10, el suelo del tablero y el escenario por acto | `escenario.md` |
 | 14. Menú de inicio y portada; 15. Tours de ayuda | `menus.md` |

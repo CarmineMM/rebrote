@@ -375,7 +375,7 @@ export class BoardScene extends Phaser.Scene {
     this.syncOmen(false);
     // T-056 y T-065: el jefe que espera en el tablero y su casilla marcada (si se carga en la preparacion, ya esta).
     this.sleepers = SleeperStage.create(this, this.fx, () => this.wormViews, this.match);
-    this.bossStages = BossStages.create(this, this.fx, () => this.wormViews, this.match, (enemy) => this.addWormView(enemy, true));
+    this.bossStages = BossStages.create(this, this.fx, () => this.wormViews, this.match, (enemy, emerge = true) => this.addWormView(enemy, emerge));
     this.devices = DeviceStage.create(this, this.fx, this.match);
 
     this.bindPointer();

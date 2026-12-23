@@ -24,6 +24,7 @@ import { cityPieces } from './cityTroops/cityPortrait';
 import { CITY_LOOK } from './cityTroops/cityTroopView';
 import { isCityKind } from './cityTroops/kinds';
 import { doorPieces } from './doorPortrait';
+import { fallenPieces } from './rebootPortrait';
 import { MEDAL, MEDAL_SPROUT, showsMedal, showsSprout } from './levelMedal';
 import { SHOOTER } from './shooterShape';
 import { FLOOR } from './boardFloor';
@@ -93,6 +94,8 @@ export type PortraitSubject =
   | { readonly kind: 'grenade' }
   /** Los ingenios de Ada (T-081), la rueda dentada y tres estrellas de los abrojos; y una puerta en el cesped (T-093). */
   | { readonly kind: 'gearWheel' } | { readonly kind: 'caltrops' } | { readonly kind: 'door'; readonly open: boolean }
+  /** La silueta de una tropa que cayo durante la cuenta de Sasser (T-100). */
+  | { readonly kind: 'fallen'; readonly enemy: EnemyKind }
   | {
       readonly kind: 'enemy';
       readonly enemy: EnemyKind;
@@ -370,7 +373,7 @@ function paintBackdrop(ctx: CanvasRenderingContext2D, subject: PortraitSubject, 
 
 /** Halo detras de lo fotografiado: el de su elemento, el de la planta o el de los enemigos. El muro, el del escudo. */
 function haloOf(subject: PortraitSubject): string {
-  if (subject.kind === 'enemy' || subject.kind === 'door') return BACKDROP.halo.enemy;
+  if (subject.kind === 'enemy' || subject.kind === 'door' || subject.kind === 'fallen') return BACKDROP.halo.enemy;
   if (subject.kind === 'wall' || subject.kind === 'crossbow' || subject.kind === 'gearWheel' || subject.kind === 'caltrops') return BACKDROP.halo.shield;
   if (subject.kind === 'ice') return BACKDROP.halo.ice;
   if (subject.kind === 'grenade') return BACKDROP.halo.fire;
@@ -379,7 +382,7 @@ function haloOf(subject: PortraitSubject): string {
 }
 
 /** Piezas de lo fotografiado, en unidades de su textura con los pies en (0, 0). Luego se escalan y centran. */
-function piecesFor(subject: PortraitSubject): Piece[] {
+export function piecesFor(subject: PortraitSubject): Piece[] {
   if (subject.kind === 'shooter') {
     const { width, height, footX, footY } = SHOOTER_SIZE;
     // Jardincito de los niveles con premio: lo de detras antes que la planta y lo de delante despues.
@@ -439,6 +442,7 @@ function piecesFor(subject: PortraitSubject): Piece[] {
   const star = (x: number, y: number, flipX: boolean): Piece => ({ key: caltropTexture(), x, y, scale: 1, ox: 0.5, oy: CALTROP_SIZE.footY / CALTROP_SIZE.height, width: CALTROP_SIZE.width, height: CALTROP_SIZE.height, flipX });
   if (subject.kind === 'caltrops') return [star(-30, -14, true), star(34, -8, false), star(0, 6, false)];
   if (subject.kind === 'door') return doorPieces(subject.open);
+  if (subject.kind === 'fallen') return fallenPieces(subject.enemy);
   if (subject.enemy === 'brain') return brainPieces();
   if (subject.enemy === 'morris') return morrisPieces();
   if (subject.enemy === 'michelangelo') return statuePieces(subject.awake === true);
@@ -777,7 +781,7 @@ function paintGroundShadow(ctx: CanvasRenderingContext2D, pieces: readonly Piece
   ctx.fill();
 }
 
-function drawPiece(ctx: CanvasRenderingContext2D, scene: Phaser.Scene, piece: Piece): void {
+export function drawPiece(ctx: CanvasRenderingContext2D, scene: Phaser.Scene, piece: Piece): void {
   if (!scene.textures.exists(piece.key)) return;
   const image = scene.textures.get(piece.key).getSourceImage() as CanvasImageSource;
   const w = piece.width * piece.scale;

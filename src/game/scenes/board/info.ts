@@ -18,7 +18,7 @@ import { infuseFeature, isBossPreparing, isUnlocked, levelCap, roundScript } fro
 import { isEbbing, isLowTide, tideHaste } from '../../core/tide';
 import { troopVariant } from '../../core/variants';
 import { caltropsAt } from '../../core/devices';
-import { caltropsInfo, crossbowInfo, doorInfo, enemyInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
+import { caltropsInfo, crossbowInfo, doorInfo, enemyInfo, fallenInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
 import { hasUpgrades } from '../../core/workshop';
 import { crossbowLook } from '../../view/crossbowArt';
 import type { PortraitSubject } from '../../view/portrait';
@@ -59,7 +59,7 @@ export function preparingBoss(match: MatchState): Enemy | null {
 
 /**
  * La ficha de `target` con el estado de ahora, o null si ya no esta (un enemigo que cayo, una mina que exploto, el jefe que
- * ya salto al cesped).
+ * ya salto al cesped, una silueta que se levanto).
  */
 export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInfoData; subject: PortraitSubject } | null {
   let data: EntityInfoData;
@@ -72,6 +72,12 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
     const haste = tideHaste(enemy, tide);
     data = enemyInfo({ ...enemy, haste }, match.overload, coveredIds(match.enemies).has(enemy.id), immunitiesOf(match), isEbbing(enemy, tide));
     subject = { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: haste > 1, clone: enemy.clone, variant: isLowTide(tide) ? null : enemy.variant, awake: enemy.statue?.awake };
+  } else if (target.kind === 'fallen') {
+    const { reboot } = match.round;
+    const silhouette = reboot?.fallen.find(({ id }) => id === target.id);
+    if (!reboot || !silhouette) return null;
+    data = fallenInfo(silhouette, reboot.ms);
+    subject = { kind: 'fallen', enemy: silhouette.kind };
   } else if (target.kind === 'plant') {
     const plant = plantAt(match, target.cell);
     if (!plant) return null;

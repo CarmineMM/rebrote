@@ -14,6 +14,7 @@ import { doorCells, doorExit, doorsOpenAt, drawDoors, groupLanes, openDoors, typ
 import { enterByDoors, fightsAtDoors, stepDoorFight, type DoorFightEvent } from './doorFight';
 import { isGadgetKind } from './gadgets';
 import type { ElementType } from './plants';
+import { awaitsReboot, stepReboot, type Reboot, type RebootEvent } from './reboot';
 import { researchLevelCap } from './research';
 import { rollRunners } from './runners';
 import { creditRound } from './seeds';
@@ -142,6 +143,8 @@ export interface RoundScript {
   readonly presenter?: Presenter;
   /** Las puertas que se abren en el cesped (T-093): cuantas y en que columna. Sin ellas, todo sale por la derecha. */
   readonly doors?: DoorPlan;
+  /** Cuando empieza a contar Sasser (T-100), en milisegundos desde que empieza el ataque. Sin ellas, no hay reinicios. */
+  readonly reboots?: readonly number[];
   readonly groups: readonly RoundGroup[];
 }
 
@@ -194,6 +197,8 @@ export interface RoundState {
   readonly landing: Cell | null;
   /** Las puertas de la ronda (T-093): marcadas desde la preparacion y abiertas en el ataque. Vacio en una ronda sin ellas. */
   readonly doors: readonly Door[];
+  /** La cuenta de Sasser en marcha (T-100) y las siluetas de quienes cayeron en ella; null si no esta contando. */
+  readonly reboot: Reboot | null;
 }
 
 /** Lo que paso con las rondas durante un paso. La vista lo anima; el estado ya esta cambiado. */
@@ -231,7 +236,9 @@ export type RoundEvent =
   /** Las puertas en el cesped (T-093): marcarse, levantarse, abrirse, salir alguien y cerrarse (`doors.ts`). */
   | DoorEvent
   /** La pelea de Nimda en sus puertas (T-094, `doorFight.ts`). */
-  | DoorFightEvent;
+  | DoorFightEvent
+  /** El reinicio (T-100, `reboot.ts`): Sasser empieza a contar y, a cero, se levantan los que cayeron. */
+  | RebootEvent;
 
 export interface RoundStep {
   readonly state: MatchState;
@@ -245,7 +252,7 @@ export function createRound(outbreak: OutbreakId, index = 0): RoundState {
   if (!Number.isInteger(index) || index < 0 || index >= roundCount(outbreak)) {
     throw new Error(`Ronda invalida: ${index} del brote ${outbreak}`);
   }
-  return { index, phase: 'prep', prepMs: ROUND_PREP.durationMs, elapsedMs: 0, released: 0, waiting: [], brood: null, tide: null, landing: null, doors: [] };
+  return { index, phase: 'prep', prepMs: ROUND_PREP.durationMs, elapsedMs: 0, released: 0, waiting: [], brood: null, tide: null, landing: null, doors: [], reboot: null };
 }
 
 export function roundScript(outbreak: OutbreakId, index: number): RoundScript {
@@ -728,10 +735,14 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   for (const { kind, lane } of fight.troops) {
     if (current.enemies.length < CROWD.max) release({ kind, lane, level: rollLevel(), haste, door: true });
   }
+  // El reinicio de Sasser (T-100): corre su cuenta y, a cero, se levantan las siluetas.
+  const rebooting = stepReboot({ ...current, round }, script.reboots ?? [], before, elapsedMs, spawnX);
+  [current, round] = [rebooting.state, rebooting.state.round];
+  events.push(...rebooting.events);
   round = { ...round, elapsedMs, released, waiting, brood, tide };
 
-  // La estatua dormida (T-056) no cuenta: se queda en el tablero de una ronda a la siguiente.
-  if (released === groups.length && current.enemies.every(isAsleep) && waiting.length === 0) {
+  // La estatua dormida (T-056) no cuenta: se queda en el tablero de una ronda a la siguiente. Las siluetas (T-100), si: faltan por levantarse.
+  if (released === groups.length && current.enemies.every(isAsleep) && waiting.length === 0 && !awaitsReboot(round)) {
     const standing = doorCells({ ...current, round });
     if (standing.length > 0) events.push({ type: 'doorsClosed', cells: standing });
     if (round.index + 1 < roundCount(outbreak)) {
@@ -745,7 +756,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       events.push({ type: 'roundStarted', index: round.index });
     } else {
       events.push({ type: 'roundCleared', index: round.index, seeds: 0, bonus: 0 });
-      round = { ...round, phase: 'won', brood: null, tide: null, doors: [] };
+      round = { ...round, phase: 'won', brood: null, tide: null, doors: [], reboot: null };
       events.push({ type: 'won' });
     }
     // T-042: la sobrecarga no pasa a la preparacion siguiente.

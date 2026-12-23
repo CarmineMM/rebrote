@@ -520,13 +520,13 @@ export const es = {
         '¡Nimda se prepara! Una puerta en cada carril: lo que siembres en las marcas las aleja',
         '¡La última! Dale a Nimda cuando se asome: cada puerta que le cierras no vuelve a abrirse',
       ],
-      // T-099: el brote 10 en preparacion, sin reinicios (el aviso de la ronda 5 cambia con T-100) ni jefe (T-101).
+      // T-099: el brote 10 en preparacion, sin jefe (T-101). El de la ronda 5 cuenta el reinicio (T-100).
       sasser: [
         'Bichos de ciudad. No te fíes del nivel 1: pegan como los de nivel 5 de ayer',
         'Llega Lid, con su tapa a la espalda. No para las semillas, pero aguanta mucho: fuego y tres cañones',
         'Llega Sprayer, y dispara gasolina desde lejos: un escudo delante para sus chorros',
         'Vuelve el Brick, por el centro, con bichos de ciudad a cubierto detrás: la ballesta y el fuego les llegan',
-        '¡Sasser se prepara! Los Capper vienen en fila por los cinco carriles: no dejes ninguno sin defensa',
+        'Mientras Sasser cuenta, lo que tumbes se levantará. Guarda lo gordo para cuando vuelva la luz',
         'Dos Bricks a la vez: la ballesta, en sus carriles, y las minas, para quien venga detrás',
         '¡La oleada más grande! Tres Bricks, uno por el centro y dos por fuera: guarda algo para los últimos',
         '¡La última! La escolta de Sasser: sus Lid son los que más aguantan, y detrás llegan refuerzos',
@@ -1494,6 +1494,9 @@ export const es = {
     },
     /** Un jefe que espera en el tablero despierta y empieza su pelea (T-056, MI-05; T-065, ML-10): sale en el centro del cesped. */
     statueWoke: { michelangelo: '¡Michelangelo despierta!', melissa: '¡Melissa suelta el escudo!' },
+    /** El reinicio (T-100): Sasser enciende sus farolillos y, al apagarse el ultimo, se levanta lo que cayo. */
+    rebootCounting: '¡Sasser cuenta!',
+    rebooted: '¡Reinicio!',
     /** Bajo "¡Ronda N superada!" si acabo al tumbar a Michelangelo (T-061) o a Melissa (T-065): las monedas que pago. */
     speedBonus: (coins: number) => `¡Premio por rapidez! +${coins}`,
     /** La sobrecarga (T-042) se enciende sobre el tablero. */
@@ -1928,6 +1931,8 @@ export const es = {
       recruited: (boss: string) => `Reclutado por ${boss}`,
       /** A cubierto detras de un Brick (T-079): las semillas le dan antes al Brick. */
       inCover: 'A cubierto tras un Brick',
+      /** Ya se levanto con un reinicio (T-100): si cae, es la ultima vez. */
+      risen: 'Ya se levantó: no volverá',
       /** Chernobyl (T-080) fundiendo lo que tiene delante, y los Bricks de su guardia. */
       smelting: '¡Fundiendo!',
       guard: 'Guardia de Chernobyl',
@@ -1975,6 +1980,16 @@ export const es = {
       title: 'Abrojos',
       subtitle: 'Ingenio de Ada: se gastan',
       about: 'Estrellas de chapa en el suelo: no paran a nadie, pero pinchan a quien camina por encima. Nadie los muerde y ahí no se siembra mientras estén. Lo que va por el aire o bajo tierra no los pisa.',
+    },
+    /** La silueta de una tropa que cayo mientras Sasser contaba (T-100). El titulo es el nombre de la tropa. */
+    fallen: {
+      subtitle: 'Se levantará',
+      stats: {
+        rises: { label: 'Se levanta', value: (seconds: string) => `En ${seconds}`, note: 'donde cayó y con toda la vida' },
+        sow: { label: 'Mientras tanto', value: 'Siembra encima', note: 'una mina le estallará; con otra cosa, se levanta más a la derecha' },
+        reward: { label: 'Recompensa', value: 'Ya cobrada', note: 'la segunda vez no da monedas' },
+      },
+      about: 'Cayó mientras Sasser contaba. Cuando se apague la última luz, se pondrá de pie. Solo puede hacerlo una vez: si vuelve a caer, cae para siempre.',
     },
     /** Una puerta en el cesped (T-093): marcada en la preparacion, o abierta. */
     door: {

@@ -299,6 +299,11 @@ export class CityTroopView implements EnemyView {
     return { x: this.holder.x + x * this.holder.scaleX, y: this.holder.y + y * this.holder.scaleY };
   }
 
+  getUp(): void {
+    this.rise.v = 0;
+    this.scene.tweens.add({ targets: this.rise, v: 1, duration: 520, ease: 'Back.Out' });
+  }
+
   chomp(): void {
     this.pulse(this.lunge, 320);
   }

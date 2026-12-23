@@ -332,6 +332,11 @@ export class BrickView implements EnemyView {
   }
 
   /** Muerde empujando con el escudo. */
+  getUp(): void {
+    this.rise.v = 0;
+    this.scene.tweens.add({ targets: this.rise, v: 1, duration: 560, ease: 'Back.Out' });
+  }
+
   chomp(): void {
     this.pulse(this.lunge, 320);
   }

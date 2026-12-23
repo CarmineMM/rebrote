@@ -423,9 +423,9 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     alternatives: [rpg('chop', { rate: 0.75 }), impact('footstep_snow_004', { rate: 0.75 })],
   },
   lidHit: {
-    about: 'Semilla normal que da a Lid (T-098): hierro macizo y sordo, sin el hueco del escudo del Brick (tres variantes)',
-    pick: [0, 1, 2].map((i) => impact(`impactMetal_medium_00${i}`, { rate: 0.85, lengthMs: 320, fadeOutMs: 200, lowpassHz: 5000 })),
-    alternatives: [impact('impactMetal_heavy_000', { lengthMs: 320, fadeOutMs: 200 }), impact('impactMining_000', { rate: 1.1 })],
+    about: 'Semilla normal que da a Lid (T-098): un golpe de pico en el hierro, macizo, sin el hueco del escudo del Brick (elegido por Carmine, 23 dic 2026)',
+    pick: impact('impactMining_000', { rate: 1.1 }),
+    alternatives: [impact('impactMetal_heavy_000', { lengthMs: 320, fadeOutMs: 200 }), impact('impactMetal_medium_000', { rate: 0.85, lengthMs: 320, fadeOutMs: 200, lowpassHz: 5000 })],
   },
   lidFall: {
     about: 'Cae Lid (T-098): su tapa de alcantarilla da en el suelo de canto, rueda y se tumba bailando',
@@ -761,10 +761,10 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   tideFall: {
-    about: 'Baja la marea (T-089): el agua que se retira, sorda, y un tono grave que cae (elegido por Carmine, 23 dic 2026)',
-    pick: [scifi('thrusterFire_000', { startMs: 200, lengthMs: 1200, fadeInMs: 40, fadeOutMs: 900, lowpassHz: 1800 }), digital('phaserDown2', { rate: 0.7, lengthMs: 700, fadeOutMs: 400, gainDb: -14, lowpassHz: 1600 })],
+    about: 'Baja la marea (T-089): el agua que se retira y un bostezo de burbujas que cae (elegido por Carmine, 23 dic 2026, tras probar el agua sorda)',
+    pick: [sfxr('ebb'), sfxr('voiceBubble', { rate: 0.6, delayMs: 420, gainDb: -8 }), sfxr('voiceBubble', { rate: 0.48, delayMs: 640, gainDb: -10 })],
     alternatives: [
-      [sfxr('ebb'), sfxr('voiceBubble', { rate: 0.6, delayMs: 420, gainDb: -8 }), sfxr('voiceBubble', { rate: 0.48, delayMs: 640, gainDb: -10 })],
+      [scifi('thrusterFire_000', { startMs: 200, lengthMs: 1200, fadeInMs: 40, fadeOutMs: 900, lowpassHz: 1800 }), digital('phaserDown2', { rate: 0.7, lengthMs: 700, fadeOutMs: 400, gainDb: -14, lowpassHz: 1600 })],
       [sfxr('surf', { rate: 0.85, lowpassHz: 1700, gainDb: -2 }), sfxr('womp', { rate: 0.8, delayMs: 300, gainDb: -12 })],
     ],
   },
@@ -832,6 +832,35 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [rpg('doorClose_1'), impact('impactPlank_medium_002', { delayMs: 40, gainDb: -6 })],
     alternatives: [rpg('doorClose_3'), [rpg('doorClose_4'), rpg('metalLatch', { delayMs: 160, gainDb: -5 })]],
   },
+  rebootTick: {
+    about: 'Un segundo de la cuenta de Sasser (T-100): el tic de un reloj viejo y el soplido que apaga un farolillo',
+    pick: [ui('tick_002', { rate: 0.7 }), impact('impactWood_light_001', { rate: 1.3, gainDb: -6 }), rpg('cloth3', { rate: 1.5, delayMs: 40, lengthMs: 170, fadeOutMs: 120, gainDb: -10 })],
+    alternatives: [
+      [ui('switch_002', { rate: 0.8 }), ui('glass_002', { rate: 0.6, delayMs: 20, lengthMs: 220, fadeOutMs: 160, gainDb: -12 })],
+      [impact('impactBell_heavy_002', { rate: 1.8, lengthMs: 260, fadeOutMs: 200, gainDb: -8 }), ui('tick_001', { rate: 0.8 })],
+    ],
+  },
+  rebootDark: {
+    about: 'Se va la luz (T-100): un golpe grave y sordo, algo que se encoge y, al volver la luz, se abre. Dura lo que el fundido, un segundo (elegido por Carmine, 23 dic 2026)',
+    pick: [scifi('lowFrequency_explosion_000', { rate: 0.8, lengthMs: 600, fadeOutMs: 460, gainDb: -6, lowpassHz: 600 }), ui('minimize_006', { rate: 0.6, gainDb: -6 }), ui('maximize_006', { rate: 0.6, delayMs: 480, gainDb: -10 })],
+    alternatives: [
+      [ui('switch_004', { rate: 0.6 }), digital('lowDown', { rate: 0.6, gainDb: -7, lowpassHz: 1400 }), scifi('forceField_000', { rate: 1.1, delayMs: 420, lengthMs: 520, fadeInMs: 240, fadeOutMs: 240, gainDb: -13 })],
+      [
+        ui('switch_004', { rate: 0.6 }),
+        scifi('spaceEngineLow_002', { rate: 0.8, lengthMs: 520, fadeOutMs: 420, gainDb: -6, lowpassHz: 900 }),
+        digital('phaserDown3', { rate: 0.55, lengthMs: 460, fadeOutMs: 260, gainDb: -11, lowpassHz: 1600 }),
+        scifi('forceField_001', { rate: 0.9, delayMs: 420, lengthMs: 560, fadeInMs: 260, fadeOutMs: 260, gainDb: -12 }),
+      ],
+    ],
+  },
+  rebootRise: {
+    about: 'Una tropa se levanta tras el reinicio (T-100): un muelle corto y dos notas que suben, como un aparato que arranca',
+    pick: [sfxr('boing', { rate: 1.15, gainDb: -4 }), digital('twoTone1', { rate: 0.8, delayMs: 60, lengthMs: 300, fadeOutMs: 160, gainDb: -10, lowpassHz: 2600 })],
+    alternatives: [
+      [rpg('cloth1', { rate: 0.9, lengthMs: 260, fadeOutMs: 120 }), digital('powerUp7', { rate: 0.8, lengthMs: 380, fadeOutMs: 200, gainDb: -10, lowpassHz: 2400 })],
+      [ui('drop_002', { rate: 0.7 }), ui('maximize_003', { rate: 0.8, delayMs: 60, gainDb: -6 })],
+    ],
+  },
   nimdaKnock: {
     about: 'Nimda va a asomarse (T-094): tres toques secos desde dentro, «toc, toc, toc», medio segundo antes',
     pick: [impact('impactWood_medium_002', { rate: 0.85 }), impact('impactWood_medium_002', { rate: 0.85, delayMs: 140, gainDb: -1 }), impact('impactWood_medium_001', { rate: 0.8, delayMs: 280 })],
@@ -876,14 +905,14 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   nimdaAfoot: {
-    about: 'Nimda se queda sin puertas y sale a pie (T-094): la puerta que se abre, un bote y el golpe sordo al caer al suelo (elegido por Carmine, 23 dic 2026)',
-    pick: [rpg('doorOpen_1', { rate: 0.85 }), sfxr('boing', { delayMs: 160, gainDb: -8 }), impact('impactSoft_heavy_001', { delayMs: 480, rate: 0.8 })],
+    about: 'Nimda se queda sin puertas y sale a pie (T-094): el manojo de llaves al suelo y muchos zapatitos que echan a andar (elegido por Carmine, 23 dic 2026, tras probar la puerta y el bote)',
+    pick: [
+      rpg('handleCoins2', { rate: 0.8 }),
+      impact('impactMetal_medium_001', { rate: 0.8, delayMs: 140, gainDb: -10 }),
+      ...[0, 1, 2, 3, 4, 5].map((i) => impact(`footstep_wood_00${i % 5}`, { rate: 1.25, delayMs: 420 + i * 85, gainDb: -4 })),
+    ],
     alternatives: [
-      [
-        rpg('handleCoins2', { rate: 0.8 }),
-        impact('impactMetal_medium_001', { rate: 0.8, delayMs: 140, gainDb: -10 }),
-        ...[0, 1, 2, 3, 4, 5].map((i) => impact(`footstep_wood_00${i % 5}`, { rate: 1.25, delayMs: 420 + i * 85, gainDb: -4 })),
-      ],
+      [rpg('doorOpen_1', { rate: 0.85 }), sfxr('boing', { delayMs: 160, gainDb: -8 }), impact('impactSoft_heavy_001', { delayMs: 480, rate: 0.8 })],
       [impact('impactBell_heavy_000', { rate: 0.7, lengthMs: 900, fadeOutMs: 500, gainDb: -6 }), ...[0, 1, 2, 3].map((i) => impact(`footstep_wood_00${i}`, { rate: 1.1, delayMs: 260 + i * 110 }))],
     ],
   },

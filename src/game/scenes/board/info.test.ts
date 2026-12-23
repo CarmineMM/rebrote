@@ -6,6 +6,7 @@ import { isOutbreakReady, roundCount, type OutbreakId } from '../../core/outbrea
 import { doorCells } from '../../core/doors';
 import { isBossPreparing, roundHaste, stepRound } from '../../core/rounds';
 import { newTide } from '../../core/tide';
+import type { Silhouette } from '../../core/reboot';
 import { troopVariant } from '../../core/variants';
 import { text } from '../../../i18n';
 import { relocateTexts } from './cellTexts';
@@ -29,6 +30,29 @@ describe('la ficha de informacion (T-010, T-059)', () => {
     const match = playCard(createMatch(1000), 'shooter', { lane: 1, col: 2 });
     const info = infoOf(match, { kind: 'plant', cell: { lane: 1, col: 2 } });
     expect(info?.subject).toMatchObject({ kind: 'shooter', cannons: 1, element: null, level: 1 });
+  });
+
+  it('la silueta de quien se levantara con el reinicio (T-100): cuando, que hacer y por que no paga; al levantarse, ya no esta', () => {
+    const base = createMatch(0, 4, 'sasser');
+    const silhouette: Silhouette = { id: 31, kind: 'lid', lane: 2, x: 5.3, level: 2, haste: 1, variant: null };
+    const match = { ...base, round: { ...base.round, phase: 'attack' as const, reboot: { ms: 4_300, fallen: [silhouette] } } };
+    const t = text().info;
+    const info = infoOf(match, { kind: 'fallen', id: 31 });
+    expect(info?.subject).toEqual({ kind: 'fallen', enemy: 'lid' });
+    expect(info?.data).toMatchObject({ tone: 'fallen', title: t.enemy.names.lid, subtitle: t.fallen.subtitle, hp: null, about: t.fallen.about });
+    expect(info?.data.stats[0].value).toBe(t.fallen.stats.rises.value('5 s'));
+    expect(infoOf(match, { kind: 'fallen', id: 32 })).toBeNull();
+    expect(infoOf(base, { kind: 'fallen', id: 31 })).toBeNull();
+  });
+
+  it('quien ya se levanto lo dice en su ficha, y que no vuelve a pagar', () => {
+    const match = spawnEnemy(createMatch(0, 4, 'sasser'), 'capper', 0, 8);
+    const [enemy] = match.enemies;
+    const t = text().info;
+    const card = (risen: boolean) => infoOf({ ...match, enemies: [{ ...enemy, risen }] }, { kind: 'enemy', id: enemy.id })?.data;
+    expect(card(false)?.tags.map((tag) => tag.text)).not.toContain(t.tags.risen);
+    expect(card(true)?.tags.map((tag) => tag.text)).toContain(t.tags.risen);
+    expect(card(true)?.stats).toContainEqual(t.fallen.stats.reward);
   });
 
   it('un enemigo: su foto con su tipo y su nivel', () => {

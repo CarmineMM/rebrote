@@ -12,6 +12,7 @@ import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from '
 import { seedDamage, takeCover } from './cover';
 import { rollWheels, wearCaltrops } from './devices';
 import { meltIce } from './powers';
+import { laySilhouettes } from './reboot';
 import { hasOverload, outbreakScript, type OutbreakId } from './outbreaks';
 import { nextOverload, overloadFill, overloadHaste } from './overload';
 import { stepFlight } from './melissaFight';
@@ -153,6 +154,8 @@ export interface Enemy {
   readonly guard: Guard | null;
   /** Nimda (T-094): su pelea en las puertas, desde que sale. Null en los demas. */
   readonly doorFight: DoorFight | null;
+  /** Ya se levanto en un reinicio de Sasser (T-100): la siguiente vez que caiga es para siempre y no paga. */
+  readonly risen: boolean;
 }
 
 export interface Bullet {
@@ -271,8 +274,9 @@ export function leavesClone(enemy: Pick<Enemy, 'kind' | 'clone'>): boolean {
   return !enemy.clone && (CLONE.kinds as readonly EnemyKind[]).includes(enemy.kind);
 }
 
-/** Moneda que da al caer (T-009, P-03): la de su tipo, o la de una copia (T-025). */
-export function enemyReward(enemy: Pick<Enemy, 'kind' | 'clone'>): number {
+/** Moneda que da al caer (T-009, P-03): la de su tipo, o la de una copia (T-025). Quien ya se levanto en un reinicio (T-100, RE-03), nada. */
+export function enemyReward(enemy: Pick<Enemy, 'kind' | 'clone'> & { readonly risen?: boolean }): number {
+  if (enemy.risen) return 0;
   return enemy.clone ? CLONE.reward : ENEMIES[enemy.kind].reward;
 }
 
@@ -283,7 +287,7 @@ export function isDefeated(state: MatchState): boolean {
 
 /** Evento de un enemigo que se quedo sin vida. */
 function killed(e: Enemy): CombatEvent {
-  return { type: 'enemyKilled', enemyId: e.id, kind: e.kind, clone: e.clone, at: { x: e.x, y: e.lane + 0.5 } };
+  return { type: 'enemyKilled', enemyId: e.id, kind: e.kind, clone: e.clone, risen: e.risen, at: { x: e.x, y: e.lane + 0.5 } };
 }
 
 /**
@@ -401,7 +405,7 @@ export function newEnemy(
   // Un jefe que espera en el tablero y sale sin pasar por dormido (en pruebas, o si su ronda llega sin el) sale ya despierto.
   const statue = sleepsOnBoard(kind) ? awakeStatue(kind, enemyMaxHp(kind), 0, { lane, col: Math.max(0, Math.min(BOARD.columns - 1, Math.floor(x))) }) : null;
   const smelter = smelts(kind) ? newSmelter(lane, x) : null;
-  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null, doorFight: null };
+  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null, doorFight: null, risen: false };
 }
 
 /** ¿Avanza a saltos (T-038, `HOP.kinds`)? El Skipper y Brain (T-039). */
@@ -590,6 +594,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   let bossDown = false;
   /** Copiones que cayeron en este paso (T-025): dejan su copia al final, si el jefe no cayo con ellos. */
   const fallen: Enemy[] = [];
+  /** Todos los que cayeron en este paso: con Sasser contando, dejan su silueta (T-100). */
+  const down: Enemy[] = [];
   /** A quien alcanzo la explosion de una mina o de la granada, y lo que lo descubre (Brain, T-039, BR-04). */
   const blasted = new Map<number, number>();
   const immuneTo = immunitiesOf(state);
@@ -614,6 +620,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     events.push(killed(e));
     if (isBoss(e.kind)) bossDown = true;
     if (mayClone && leavesClone(e)) fallen.push(e);
+    down.push({ ...e });
   };
 
   // Enemigos: arden si tienen una quemadura, y atacan o avanzan, mas despacio si estan ralentizados. Los que muerden
@@ -968,7 +975,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     }),
   );
 
-  const round = toppled ? cutRound(state) : state.round;
+  const round = toppled ? cutRound(state) : laySilhouettes(state.round, down);
   return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, spits: [...spits, ...launched], verses: flying, grenades, wheels, caltrops, overload, nextId, round };
 }
 

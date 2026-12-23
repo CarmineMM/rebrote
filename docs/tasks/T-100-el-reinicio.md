@@ -1,6 +1,6 @@
 # [Mecánica] El reinicio: lo que cae mientras cuenta se levanta
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.33.10)
 - **Prioridad:** Media
 - **Tamaño estimado:** M/L (orientativo)
 - **Depende de:** T-099
@@ -35,6 +35,8 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 ## 4. Decisiones pendientes
 
+Cerradas por Carmine el 23 dic 2026, todas con la recomendación. El aspecto de Sasser (SS-10) sigue en T-101: aquí se le ve provisional, a contraluz, con sus ocho farolillos y sin cara.
+
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | RE-01 | ¿Qué vuelve? | a) Solo lo que cae durante la cuenta, donde cayó. b) Todas, a donde estaban hace 8 s | a): b) ayuda al jugador (con nivel base 6 pasa del 79 al 93 % de victorias) | Carmine |
@@ -47,38 +49,38 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 ### Regla
 
-- [ ] A la hora del guion empieza la cuenta de RE-04. Si no hay ninguna tropa en el tablero, ese reinicio no sale.
-- [ ] Una tropa que cae durante la cuenta da sus monedas y deja una silueta en su sitio.
-- [ ] Al llegar a cero, cada silueta se levanta en su carril y su sitio, con su nivel, toda la vida y sin fuego ni hielo.
-- [ ] La que ya se levantó una vez cae para siempre: no deja silueta ni paga.
-- [ ] Las que siguen de pie no cambian: ni sitio, ni vida, ni lo que ya llevaban encima.
-- [ ] No dejan silueta los jefes, las copias ni quien cruzó el jardín. La vida perdida no vuelve.
-- [ ] Lo sembrado, las monedas, los inventos y los ingenios gastados no cambian.
-- [ ] Sembrar encima de una silueta hace lo de RE-05.
-- [ ] La ronda no acaba mientras queden siluetas. Si la cuenta termina sin ninguna, no pasa nada más.
-- [ ] Una partida guardada a mitad de la cuenta sigue igual al cargarla: sube `SAVE_VERSION` (regla 8).
-- [ ] En los brotes 1 a 9 no cambia nada.
+- [x] A la hora del guion empieza la cuenta de RE-04. Si no hay ninguna tropa en el tablero, ese reinicio no sale.
+- [x] Una tropa que cae durante la cuenta da sus monedas y deja una silueta en su sitio.
+- [x] Al llegar a cero, cada silueta se levanta en su carril y su sitio, con su nivel, toda la vida y sin fuego ni hielo.
+- [x] La que ya se levantó una vez cae para siempre: no deja silueta ni paga.
+- [x] Las que siguen de pie no cambian: ni sitio, ni vida, ni lo que ya llevaban encima.
+- [x] No dejan silueta los jefes, las copias ni quien cruzó el jardín. La vida perdida no vuelve.
+- [x] Lo sembrado, las monedas, los inventos y los ingenios gastados no cambian.
+- [x] Sembrar encima de una silueta hace lo de RE-05.
+- [x] La ronda no acaba mientras queden siluetas. Si la cuenta termina sin ninguna, no pasa nada más.
+- [x] Una partida guardada a mitad de la cuenta sigue igual al cargarla: sube `SAVE_VERSION` (regla 8).
+- [x] En los brotes 1 a 9 no cambia nada.
 
 ### Se ve, se oye y se cuenta
 
-- [ ] Sasser asoma por la derecha con ocho luces y se apaga una por segundo. No recibe daño.
-- [ ] La silueta se distingue de una tropa, de una mina, de la casilla al rojo de Chernobyl y de la marca de Nimda. En gráficos Bajo, también.
-- [ ] En el último segundo tiemblan.
-- [ ] El apagón es un solo fundido a oscuro y de vuelta, de un segundo en total, sin parpadeos ni destellos. El tablero no deja de verse y se puede seguir sembrando. Con "reducir movimiento", solo baja la luz.
-- [ ] Las que se levantan llevan una señal hasta que caen: ya no volverán.
-- [ ] Sonidos con alternativas (regla 10): cada segundo de la cuenta, el apagón y levantarse.
-- [ ] El aviso de la ronda 5: "Mientras Sasser cuenta, lo que tumbes se levantará. Guarda lo gordo para cuando vuelva la luz".
-- [ ] Al tocar una silueta, su ficha lo explica.
+- [x] Sasser asoma por la derecha con ocho luces y se apaga una por segundo. No recibe daño.
+- [x] La silueta se distingue de una tropa, de una mina, de la casilla al rojo de Chernobyl y de la marca de Nimda. En gráficos Bajo, también.
+- [x] En el último segundo tiemblan.
+- [x] El apagón es un solo fundido a oscuro y de vuelta, de un segundo en total, sin parpadeos ni destellos. El tablero no deja de verse y se puede seguir sembrando. Con "reducir movimiento", solo baja la luz.
+- [x] Las que se levantan llevan una señal hasta que caen: ya no volverán.
+- [x] Sonidos con alternativas (regla 10): cada segundo de la cuenta, el apagón y levantarse.
+- [x] El aviso de la ronda 5: "Mientras Sasser cuenta, lo que tumbes se levantará. Guarda lo gordo para cuando vuelva la luz".
+- [x] Al tocar una silueta, su ficha lo explica.
 
 ### Calidad
 
-- [ ] La regla, en un archivo propio de `core`, pura y con test. Horas y duración, en `balance`, PROVISIONAL.
-- [ ] El bot guarda las granadas durante la cuenta en uno de sus estilos.
-- [ ] Simulación con nivel base 5, 6, 7 y 8, comparada con T-099 sin reinicios. Tiene que notarse: con nivel base 5, al menos 3 victorias menos de cada 10 contando al jefe.
-- [ ] Textos en español e inglés (regla 6): "reinicio", *reboot*.
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] La regla, en un archivo propio de `core`, pura y con test. Horas y duración, en `balance`, PROVISIONAL.
+- [x] El bot guarda las granadas durante la cuenta en uno de sus estilos.
+- [x] Simulación con nivel base 5, 6, 7 y 8, comparada con T-099 sin reinicios. Tiene que notarse: con nivel base 5, al menos 3 victorias menos de cada 10 contando al jefe.
+- [x] Textos en español e inglés (regla 6): "reinicio", *reboot*.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -103,3 +105,14 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 3. Sembrar una mina y un muro encima de dos siluetas.
 4. Guardar y cargar a mitad de la cuenta.
 5. Enseñárselo a alguien sin explicárselo y preguntarle qué ha pasado.
+
+## 9. Qué se hizo y qué queda
+
+- **La regla** (`src/game/core/reboot.ts`, con test): la cuenta vive en `RoundState.reboot` y las horas, en `RoundScript.reboots`: ronda 5, a los 35 s; rondas 6 y 7, a los 20 y a los 45. `SAVE_VERSION` pasa a 38, así que las partidas a medias de antes no se cargan.
+- **La mina de debajo** no salta con la silueta: le estalla 0,3 s después de levantarse (`REBOOT.mineFuseMs`), para que se vea a quién.
+- **Se ve** (`RebootStage`, `rebootView.ts`, `rebootArt.ts`): Sasser provisional, a contraluz y sin cara; las siluetas, hechas con las piezas de la foto de cada tropa; el apagón y el aro de quien ya se levantó. Detalle en `docs/guias/graficos/combate.md` (7d).
+- **Simulación** (spec 15): con nivel base 5, de 95 a 64 victorias de 96, 3,2 menos de cada 10 y aún sin jefe. Guardar la granada gana 83 de 96; tirarla en cuanto se puede, 73. Con nivel base 6, 7 y 8 no se pierde ninguna.
+- **Visto** en el juego, sin errores en la consola: a 1600 × 900 en Ultra, Alto y Bajo, a 812 × 375 y a 568 × 320; una mina y un muro sobre dos siluetas, la ficha en los dos idiomas, guardar y cargar a mitad de la cuenta, con "reducir movimiento" y una ronda 5 entera a ×2.
+- **La mina no tumba sola:** quita 200 y un Capper de nivel 2 tiene unos 970 de vida. RE-05 decía que sería la mejor jugada del brote; hoy lo es la granada guardada. No se ha tocado: lo decide Carmine.
+- **Queda para el QA de Carmine:** `rebootDark` ya lo eligió de oído (0.33.11). Queda enseñárselo a alguien sin explicárselo.
+- **Para T-101:** la cuenta del jefe es la misma (`newReboot`, `stepReboot`). Al cancelarla o al vencerlo hay que dejar `round.reboot` en null, para que no se levante nadie. Su aspecto (SS-10) sustituye a `paintSasserShade`, y el sitio está en `REBOOT_LOOK.shade`.

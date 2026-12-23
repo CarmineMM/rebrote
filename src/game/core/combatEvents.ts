@@ -41,9 +41,9 @@ export type CombatEvent =
   /**
    * Un enemigo se quedo sin vida. Al caer un jefe (T-008, T-026) caen tambien los demas: sus copias se desconectan.
    * `kind` dice cuanta moneda da (`ENEMIES[kind].reward`, T-009); una copia (`clone`, T-025) da `CLONE.reward`
-   * (`enemyReward`).
+   * (`enemyReward`). `risen`, si ya se habia levantado en un reinicio (T-100): no da nada.
    */
-  | { readonly type: 'enemyKilled'; readonly enemyId: number; readonly kind: EnemyKind; readonly clone: boolean; readonly at: BoardPoint }
+  | { readonly type: 'enemyKilled'; readonly enemyId: number; readonly kind: EnemyKind; readonly clone: boolean; readonly risen?: boolean; readonly at: BoardPoint }
   /** Un copion cayo y dejo su copia (T-025, F-01), ya en el estado, donde estaba el. Va despues de su `enemyKilled`. */
   | { readonly type: 'cloned'; readonly parentId: number; readonly clone: Enemy }
   /** El juglar toma aire (T-025, F-04): se hincha y suelta su verso dentro de `ENEMIES.minstrel.warnMs`. */

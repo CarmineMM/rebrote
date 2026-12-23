@@ -3,7 +3,7 @@
  * los numeros de las reglas de core. Sin Phaser: la escena le anade la foto (`portrait.ts`) y la manda a React. Los
  * textos salen del idioma en curso (`src/i18n/`, T-011).
  *
- * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo`, `caltropsInfo` (T-081), `doorInfo` (T-093) y `enemyInfo`; los numeros salen en el formato del idioma
+ * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo`, `caltropsInfo` (T-081), `doorInfo` (T-093), `fallenInfo` (T-100) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
 import { BOARD, BRAIN, BRICK, CALTROPS, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
@@ -32,6 +32,7 @@ import {
 } from '../core/combat';
 import type { StatusEffect } from '../core/immunity';
 import { isRetreating } from '../core/morrisRetreat';
+import type { Silhouette } from '../core/reboot';
 import { meltDps } from '../core/smelter';
 import { boltDamage, crossbowStats, gadgetMaxHp, type Crossbow } from '../core/gadgets';
 import { NO_UPGRADES, hasUpgrades, upgradeLevel, upgradeStep, type Upgrades } from '../core/workshop';
@@ -277,6 +278,24 @@ export function doorInfo(cell: Cell, open: boolean, ofBoss = false): EntityInfoD
   };
 }
 
+/** Ficha de la silueta de una tropa (T-100), a la que le faltan `ms` para levantarse: cuando, que hacer con ella y por que no paga dos veces. */
+export function fallenInfo({ id, kind, level }: Silhouette, ms: number): EntityInfoData {
+  const t = text().info;
+  const { rises, sow, reward } = t.fallen.stats;
+  return {
+    id: `silueta:${id}`,
+    tone: 'fallen',
+    title: t.enemy.names[kind],
+    subtitle: t.fallen.subtitle,
+    level: { value: level, medalTier: showsMedal(level) ? medalTier(level) : null, note: null },
+    hp: null,
+    stats: [{ ...rises, value: rises.value(formatSeconds(Math.ceil(ms / 1000) * 1000)) }, sow, reward],
+    tags: [],
+    about: t.fallen.about,
+    lore: null,
+  };
+}
+
 /** Como funciona cada enemigo, en el idioma en curso. Una copia (T-025) cuenta de donde sale y lo que tiene de su copion. */
 function enemyAbout(enemy: Enemy, iceWorks: boolean): string {
   const about = text().info.enemy.about;
@@ -436,7 +455,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
     if (!isAsleep(enemy)) rows.push({ label: t.stats.onDefeat, value: t.stats.youWin });
   } else {
     if (leavesClone(enemy)) rows.push({ label: t.stats.onDefeat, value: t.stats.leavesClone });
-    rows.push({ label: t.stats.reward, value: t.stats.rewardValue(enemyReward(enemy)) });
+    rows.push(enemy.risen ? t.fallen.stats.reward : { label: t.stats.reward, value: t.stats.rewardValue(enemyReward(enemy)) });
   }
 
   const tags: InfoTag[] = [];
@@ -446,6 +465,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   // Tropas del brote 3 (T-038): si esta oculta, y el Skipper, si esta en el aire o a punto de saltar.
   if (enemy.revealMs !== null) tags.push(isHidden(enemy) ? { text: t.tags.hidden, tone: 'calm' } : { text: t.tags.revealed, tone: 'alert' });
   if (covered) tags.push({ text: t.tags.inCover, tone: 'calm' });
+  if (enemy.risen) tags.push({ text: t.tags.risen, tone: 'calm' });
   // Chernobyl (T-080) fundiendo, y los Bricks de su guardia.
   if (enemy.guard) tags.push({ text: t.tags.guard, tone: 'calm' });
   if (enemy.smelter?.melting) tags.push({ text: t.tags.smelting, tone: 'fire' });

@@ -16,6 +16,8 @@
 .info-card.tone-shield { --tone: #e0b070; --tone-light: #f6e3bc; --tone-bg: #5c3e22; --tone-bg-dark: #33210f; --tone-glow: rgba(224, 176, 112, 0.32); }
 /* Una puerta en el cesped (T-093): la tinta y la luz lila de Nimda. */
 .info-card.tone-door { --tone: #b79cf0; --tone-light: #efe4ff; --tone-bg: #33274f; --tone-bg-dark: #17112a; --tone-glow: rgba(183, 156, 240, 0.34); }
+/* La silueta de una tropa que se levantara con el reinicio (T-100): la noche y el ambar de los farolillos de Sasser. */
+.info-card.tone-fallen { --tone: #ffc24d; --tone-light: #ffe9bd; --tone-bg: #33284a; --tone-bg-dark: #16122a; --tone-glow: rgba(255, 194, 77, 0.32); }
 /* Muro de hielo del poder (T-021): mas palido y frio que la mina de hielo. */
 .info-card.tone-iceWall { --tone: #bfe8ff; --tone-light: #f0fbff; --tone-bg: #2a5674; --tone-bg-dark: #142c3e; --tone-glow: rgba(191, 232, 255, 0.34); }
 .info-card.tone-caltrops { --tone: #c6d2de; --tone-light: #f1f5fa; --tone-bg: #3c4a5a; --tone-bg-dark: #1e2731; --tone-glow: rgba(198, 210, 222, 0.32); }

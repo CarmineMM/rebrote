@@ -2,7 +2,7 @@
  * Guion del brote 10, Sasser (T-099): sus 8 rondas, las primeras calles de la ciudad, con Capper, Lid, Sprayer y el Brick. Lo junta
  * `OUTBREAKS` (`outbreaks.ts`).
  *
- * Todavia sin reinicios (T-100) ni jefe (T-101). OJO: el nivel del Brick no sale de la tabla de la ronda: va siempre
+ * Los reinicios de las rondas 5 a 7 (T-100) son la hora a la que Sasser empieza a contar (`reboots`). Todavia sin jefe (T-101). OJO: el nivel del Brick no sale de la tabla de la ronda: va siempre
  * `BRICK_ABOVE` por encima de la tropa de mas nivel, porque el nivel 1 de la ciudad vale lo que el 5 de antes (T-098) y el es de antes.
  */
 import type { EnemyKind } from '../../core/combat';
@@ -90,7 +90,7 @@ export const SASSER_ROUNDS: readonly RoundScript[] = [
     { atMs: 54_000, kind: 'lid', lanes: INNER },
     { atMs: 59_000, kind: 'capper', lanes: ALL },
   ]),
-  // Sasser se asoma y Boxer cuenta quien fue (`story.lore.sasser`): 25 Capper, 6 Lid y 6 Sprayer. Aqui ira el primer reinicio (T-100).
+  // Sasser se asoma y Boxer cuenta quien fue (`story.lore.sasser`): 25 Capper, 6 Lid y 6 Sprayer. El primer reinicio (T-100).
   street(
     { 2: 2, 3: 1 },
     [
@@ -106,9 +106,9 @@ export const SASSER_ROUNDS: readonly RoundScript[] = [
       { atMs: 55_000, kind: 'sprayer', lanes: SIDES },
       { atMs: 60_000, kind: 'capper', lanes: ALL },
     ],
-    { bossPreparing: true },
+    { bossPreparing: true, reboots: [35_000] },
   ),
-  // Dos Bricks, con tropas detras: 22 Capper, 8 Lid, 8 Sprayer y los Bricks.
+  // Dos Bricks, con tropas detras: 22 Capper, 8 Lid, 8 Sprayer y los Bricks. Dos reinicios.
   street(
     { 2: 1, 3: 1 },
     [
@@ -125,9 +125,9 @@ export const SASSER_ROUNDS: readonly RoundScript[] = [
       { atMs: 53_000, kind: 'lid', lanes: CENTER },
       { atMs: 58_000, kind: 'capper', lanes: ALL },
     ],
-    { bossPreparing: true },
+    { bossPreparing: true, reboots: [20_000, 45_000] },
   ),
-  // La oleada grande, con tres Bricks: 30 Capper, 8 Lid, 8 Sprayer y los Bricks.
+  // La oleada grande, con tres Bricks: 30 Capper, 8 Lid, 8 Sprayer y los Bricks. Dos reinicios.
   street(
     { 3: 1 },
     [
@@ -146,7 +146,7 @@ export const SASSER_ROUNDS: readonly RoundScript[] = [
       { atMs: 57_000, kind: 'lid', lanes: INNER },
       { atMs: 62_000, kind: 'capper', lanes: ALL },
     ],
-    { bossPreparing: true },
+    { bossPreparing: true, reboots: [20_000, 45_000] },
   ),
   // La escolta y los refuerzos: 15 Capper, 5 Lid de nivel 4 y 6 Sprayer. Entre la escolta y lo demas entrara Sasser (T-101).
   street({ 3: 1 }, [

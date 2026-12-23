@@ -429,8 +429,9 @@ export interface PowerInfo {
 
 /** Color de la ficha de informacion (T-010): el de la planta, su elemento o el enemigo. */
 export type InfoTone =
-  // Una puerta en el cesped (T-093)
+  // Una puerta en el cesped (T-093) y la silueta de quien se levantara con el reinicio (T-100)
   | 'door'
+  | 'fallen'
   | 'plant'
   | 'fire'
   | 'ice'

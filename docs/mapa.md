@@ -133,6 +133,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `playerName.ts`: El nombre que elige el jugador (T-033): Boxer se lo pregunta tras vencer a Creeper y se guarda en su perfil (T-034, `profiles.ts`).
 - `profiles.ts`: Perfiles de jugador (T-034, ADR-0018): varios jugadores en el mismo navegador sin que se pisen.
 - `progress.ts`: Progreso permanente (T-017, ADR-0014): lo que el jugador no pierde al acabar una partida.
+- `reducedMotion.ts`: ¿Ha pedido el jugador menos movimiento en su aparato (`prefers-reduced-motion`)? `reducedMotion` lo dice en cada momento: lo leen los menus de React y los efectos del tablero que tiemblan u oscurecen (el reinicio, T-100).
 - `save.ts`: Partida guardada (T-011, ADR-0010).
 - `storage.ts`: Almacenamiento del navegador (T-011, T-017, T-034).
 
@@ -204,6 +205,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `overload.ts`: La sobrecarga (T-042): lo que llena su barra, cuando se enciende y se apaga y lo que acelera.
 - `plants.ts`: Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`, `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus canones.
 - `powers.ts`: Poderes (T-021, ADR-0020): habilidades de un uso que se lanzan desde el panel izquierdo.
+- `reboot.ts`: El reinicio, el rasgo del brote 10 (T-100): lo que cae mientras Sasser cuenta se levanta al llegar a cero.
 - `refuge.ts`: El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que trabajan.
 - `replayReward.ts`: Lo que da volver a ganar un brote ya vencido (0.30.24).
 - `research.ts`: Investigaciones (T-083): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero, pagado una vez con semillas y para siempre.
@@ -240,6 +242,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `look.ts`: Aspecto y ritmo del tablero (`LOOK`), atajos de desarrollo (`DEBUG`) y prueba de rendimiento (`STRESS`).
 - `plantPanel.ts`: Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`): la disparadora con su nivel y lo que cuesta subirla, el muro que se puede arrancar (T-046) o la ballesta de Ada, que no sube y se desmonta.
 - `powerAim.ts`: Lo que se ve al apuntar un poder que se lanza a una casilla (T-021; separado de `BoardScene.ts` en T-081): la granada, con su alcance y la granada fantasma, y el muro de hielo, con sus casillas y sus bloques fantasma.
+- `rebootStage.ts`: El reinicio en la escena del tablero (T-100): `RebootStage` lleva la cuenta de Sasser del estado a la pantalla.
 - `sleepers.ts`: El jefe que espera en el tablero, en la escena del tablero (T-065, antes en `BoardScene.ts`): Michelangelo (T-056) o Melissa.
 - `smelterStage.ts`: Chernobyl en la escena del tablero (T-080): pinta la escoria y la casilla que brilla, y anima en su vista lo que cuentan sus eventos.
 - `state.ts`: Piezas del estado de la escena del tablero: claves de casilla, pulsar, arrastrar, recolocar y lo que abre una ficha.
@@ -255,7 +258,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `doorBot.ts`: Lo que hacen los bots con las puertas en el cesped (T-093): no sembrar donde hay una abierta y, el que las empuja, alejarlas.
 - `nimda.sim.ts`: Simulacion del brote 9, Nimda, con sus puertas en el cesped (T-093) y su jefe (T-094), con bots: `npm run sim`.
 - `outbreaks.sim.ts`: Simulacion de los brotes con bots (T-026): no va con `npm test`, sino con `npm run sim`, porque tarda.
-- `sasser.sim.ts`: Simulacion del brote 10, Sasser, en preparacion (T-099), con bots: `npm run sim`.
+- `rebootBot.ts`: Lo que hace el bot con la granada (T-100), con `grenade` en su estilo (`bot.ts`): la partida trae una (`GRENADE_LOADOUT`), y la lanza en la ultima ronda con reinicios, la mas dura, cuando Sasser cuenta, a la casilla donde pilla a mas.
+- `sasser.sim.ts`: Simulacion del brote 10, Sasser, en preparacion (T-099 y T-100), con bots: `npm run sim`.
 - `smelterBot.ts`: Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda.
 - `tideBot.ts`: Lo que sabe el bot de la simulacion contra Code Red, la Marea Roja (T-089): guardar una mina de hielo para la bajamar, que es cuando el hielo frena, y sembrarla donde alcance a mas tropas.
 
@@ -338,6 +342,10 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `powerArt.ts`: Arte de los poderes (T-021), sin Phaser: lo pintan las texturas (`textures.ts`), la foto de la ficha y los dibujos de los tours.
 - `quality.ts`: Ajustes graficos (ADR-0006).
 - `random.ts`: Aleatorio con semilla para el arte (ADR-0004): el decorado y el suelo salen igual en cada partida y en cada equipo.
+- `rebootArt.ts`: Arte del reinicio (T-100), sin Phaser: la sombra de Sasser con sus farolillos, el simbolo de "en espera" y el aro de quien ya se levanto.
+- `rebootPortrait.ts`: La foto de una silueta del reinicio (T-100) para su ficha: `fallenPieces` da sus piezas a `portrait.ts`, la tropa tumbada con el simbolo de "en espera" encima.
+- `rebootTextures.ts`: Texturas del reinicio (T-100): la sombra de Sasser, sus farolillos, el simbolo de "en espera", el aro de quien ya se levanto y la silueta tumbada de cada tropa.
+- `rebootView.ts`: El reinicio en pantalla (T-100): la sombra de Sasser con sus farolillos (`SasserShade`), la silueta de quien cae mientras cuenta (`FallenView`), la senal de quien ya se levanto (`RisenMark`) y el apagon (`Blackout`).
 - `refuge.ts`: Refugio del Invernadero en la escena (T-036): `createRefuge` monta las capas y animaciones del decorado de noche (estrellas, nubes, lluvia de bits, el gusano que pasa por fuera) con los niveles graficos.
 - `refugeArt.ts`: El refugio del Invernadero (T-036, LP-01): el invernadero atrincherado de noche.
 - `resistArt.ts`: Arte de la inmunidad (T-088, IE-04): el copo que se parte contra una tropa a la que el hielo no frena, en dos mitades con el borde roto en zigzag.

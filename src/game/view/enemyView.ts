@@ -19,6 +19,8 @@ export interface EnemyView {
    * subir, le vuelven. Sin `animate`, sin destello. Solo lo tienen las tropas que ese brote recluta.
    */
   ebb?(low: boolean, animate: boolean): void;
+  /** Se pone de pie donde cayo (el reinicio, T-100): crece del suelo sin tierra ni brillos, que ya lo tapa el apagon. */
+  getUp?(): void;
   chomp(): void;
   spat(): void;
   /** De donde sale su disparo, en pantalla: el Sprayer (T-098), de su pistola. Quien no lo dice, de la boca de siempre. */
