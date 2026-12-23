@@ -61,7 +61,7 @@ export const AI_HEIGHT = 626;
 export const AI_EYES = { y: -578, dx: 12.5, rx: 7.6, ry: 2.9 } as const;
 
 /** Lado derecho del cuerpo sin los brazos, de la nuca al bajo del vestido (lo izquierdo es su reflejo). */
-const TORSO: readonly Pt[] = [
+export const TORSO: readonly Pt[] = [
   { x: 11, y: -538 },
   { x: 13, y: -517 },
   { x: 34, y: -509 },
@@ -84,7 +84,7 @@ const TORSO: readonly Pt[] = [
 ];
 
 /** La cabeza, lado derecho, de la coronilla a la barbilla. */
-const HEAD: readonly Pt[] = [
+export const HEAD: readonly Pt[] = [
   { x: 0, y: -626 },
   { x: 21, y: -620 },
   { x: 31, y: -601 },
@@ -95,12 +95,12 @@ const HEAD: readonly Pt[] = [
 ];
 
 /** Un brazo: su linea central (del hombro a la mano) y lo ancho que es en cada punto. */
-interface Limb {
+export interface Limb {
   readonly line: readonly Pt[];
   readonly widths: readonly number[];
 }
 
-const ARM_DOWN: Limb = {
+export const ARM_DOWN: Limb = {
   line: [
     { x: 77, y: -484 },
     { x: 84, y: -436 },
@@ -126,7 +126,7 @@ const ARM_REACH: Limb = {
 };
 
 /** Traza un brazo con sus anchos: los dos bordes alrededor de su linea central, redondeado en la punta. */
-function limbPath(ctx: Ctx, limb: Limb): void {
+export function limbPath(ctx: Ctx, limb: Limb): void {
   const { line, widths } = limb;
   const left: Pt[] = [];
   const right: Pt[] = [];
@@ -147,7 +147,7 @@ function limbPath(ctx: Ctx, limb: Limb): void {
   smoothPath(ctx, [...left, end, ...right.reverse()], true, 0.9);
 }
 
-const flip = (limb: Limb): Limb => ({ line: limb.line.map((p) => ({ x: -p.x, y: p.y })), widths: limb.widths });
+export const flip = (limb: Limb): Limb => ({ line: limb.line.map((p) => ({ x: -p.x, y: p.y })), widths: limb.widths });
 
 /** Como es cada propuesta: brazos, la masa del pelo (lado derecho, de la coronilla al suelo) y sus cables. */
 interface AiShape {
@@ -172,7 +172,7 @@ interface AiShape {
 }
 
 /** La masa de pelo recto por la espalda, que se estrecha en un haz hasta el suelo. */
-const STRAIGHT_BACK: readonly Pt[] = [
+export const STRAIGHT_BACK: readonly Pt[] = [
   { x: 0, y: -629 },
   { x: 25, y: -622 },
   { x: 37, y: -602 },
@@ -189,7 +189,7 @@ const STRAIGHT_BACK: readonly Pt[] = [
   { x: 21, y: 4 },
 ];
 
-const STRAIGHT_FRONT: readonly Pt[] = [
+export const STRAIGHT_FRONT: readonly Pt[] = [
   { x: 0, y: -630 },
   { x: 27, y: -624 },
   { x: 40, y: -604 },

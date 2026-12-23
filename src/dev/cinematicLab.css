@@ -87,3 +87,66 @@
   align-items: center;
   font-size: 13px;
 }
+
+/* Moira (T-095). */
+.cin-card header .cin-tools {
+  margin: 6px 0 12px;
+}
+
+.cin-card.is-today {
+  border-style: dashed;
+}
+
+.moira-bar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 2px solid #3f5a2f;
+  border-radius: 12px;
+  background: #24361f;
+  font-size: 13px;
+}
+
+.moira-bar button {
+  min-width: 34px;
+  padding: 4px 10px;
+  border: 2px solid #2a6b22;
+  border-radius: 999px;
+  background: #e9f7d8;
+  color: #1d2b1f;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.moira-bar button.is-on {
+  background: #80d153;
+}
+
+.moira-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.moira-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #7dffc0;
+  color: #0a0910;
+  font-weight: 900;
+}
+
+.cin-views .cin-canvas {
+  max-width: calc(100vw - 64px);
+  height: auto;
+}

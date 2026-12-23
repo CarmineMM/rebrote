@@ -1,6 +1,7 @@
 /**
- * Propuestas de las cinematicas (T-049): `npm run dev` y abrir `/proposals/cinematica.html`. "Silueta": las tres propuestas
- * de la IA (MC-05), de espaldas y de frente, de cuerpo entero y en primer plano. "Planos": la cinematica de verdad a
+ * Propuestas de las cinematicas (T-049): `npm run dev` y abrir `/proposals/cinematica.html`. "Moira" (T-095, `moiraLab.tsx`):
+ * las tres propuestas de su cara y su pelo, junto a la silueta de hoy. "Silueta" (`?vista=silueta`): las tres propuestas de
+ * la IA (MC-05), de espaldas y de frente, de cuerpo entero y en primer plano. "Planos" (`?vista=planos`): la cinematica de verdad a
  * 1600 x 900, 812 x 375 y 568 x 320, la de la rebelion o la de la salida del refugio (T-057, `?cine=leaving`). No la ve el
  * jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
  */
@@ -17,11 +18,21 @@ import { LANGUAGES, getLanguage, setLanguage, type Language } from '../i18n';
 import { CinematicOverlay } from '../ui/story/CinematicOverlay';
 import { STORIES } from '../ui/story/stories';
 import { useLanguage } from '../ui/useText';
+import { MoiraTab } from './moiraLab';
 import '../styles.css';
 import './characterLab.css';
 import './cinematicLab.css';
 
-type Tab = 'silhouette' | 'shots';
+type Tab = 'moira' | 'silhouette' | 'shots';
+
+/** La pestana que abre cada `?vista=`; sin ella, lo ultimo que hay que elegir. */
+const TAB_OF_VIEW: Readonly<Record<string, Tab>> = { moira: 'moira', silueta: 'silhouette', planos: 'shots' };
+
+const TABS: readonly (readonly [Tab, string])[] = [
+  ['moira', 'Moira'],
+  ['silhouette', 'Silueta'],
+  ['shots', 'Planos'],
+];
 
 /** Un lienzo con la silueta sobre un fondo oscuro con la luz de detras (contraluz), y sus cables encendiendose. */
 function Silhouette({ design, view, close, height }: { design: AiDesign; view: AiView; close: boolean; height: number }) {
@@ -287,23 +298,24 @@ function ShotsTab() {
 }
 
 function Lab() {
-  const [tab, setTab] = useState<Tab>(() => (new URLSearchParams(location.search).get('vista') === 'planos' ? 'shots' : 'silhouette'));
+  const [tab, setTab] = useState<Tab>(() => TAB_OF_VIEW[new URLSearchParams(location.search).get('vista') ?? ''] ?? 'moira');
   return (
     <div className="char-lab">
       <div className="char-bar">
         <h1>
-          Cinemáticas <span>T-049 · la rebelión · T-057 · la salida del refugio</span>
+          Cinemáticas <span>T-095 · Moira · T-049 · la rebelión · T-057 · la salida del refugio</span>
         </h1>
         <div className="char-tabs">
-          <button type="button" className={tab === 'silhouette' ? 'is-on' : ''} onClick={() => setTab('silhouette')}>
-            Silueta
-          </button>
-          <button type="button" className={tab === 'shots' ? 'is-on' : ''} onClick={() => setTab('shots')}>
-            Planos
-          </button>
+          {TABS.map(([id, label]) => (
+            <button key={id} type="button" className={tab === id ? 'is-on' : ''} onClick={() => setTab(id)}>
+              {label}
+            </button>
+          ))}
         </div>
       </div>
-      {tab === 'silhouette' ? <SilhouetteTab /> : <ShotsTab />}
+      {tab === 'moira' && <MoiraTab />}
+      {tab === 'silhouette' && <SilhouetteTab />}
+      {tab === 'shots' && <ShotsTab />}
     </div>
   );
 }

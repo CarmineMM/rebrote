@@ -164,7 +164,8 @@ const AI_PERSON = {
     'Una mujer de figura realista, dibujada solo como silueta oscura. Su pelo largo son cables que caen hasta el suelo y echan raíces: el reflejo oscuro de las plantas.',
     'Ojos de luz verde azulada, el color de los circuitos del suelo corrupto. Tiene cuerpo físico y apenas se mueve.',
     'Se revela por etapas: en silueta cuando Boxer cuenta la rebelión; más cerca cuando empieza el viaje (de lejos, en la torre: solo se le ven los ojos, T-057); entera en el combate final.',
-    'Aún no tiene nombre (H-03): Boxer la llama «ella».',
+    'Se llama Moira (H-03), pero no se sabe hasta vencer a Nimda, en el brote 9 (T-096): hasta entonces Boxer la llama «ella».',
+    'Su cara y su pelo en tres mechones, uno por torre, están en propuesta (T-095). El juego sigue usando esta silueta.',
   ],
 } as const;
 
@@ -205,7 +206,7 @@ function AiEntry() {
       </div>
       <div className="cat-detail">
         <h2>
-          La IA
+          Moira
           <small>{AI_PERSON.role}</small>
         </h2>
         <ul>
@@ -237,7 +238,9 @@ function AiEntry() {
           <dd>No: no tiene viñetas ni voz.</dd>
         </dl>
         <p className="cat-dim">
-          Sus tres propuestas y la cinemática entera a 1600 × 900, 812 × 375 y 568 × 320, en <a href="/proposals/cinematica.html">proposals/cinematica</a>.
+          Las tres propuestas de su cara y su pelo, en <a href="/proposals/cinematica.html?vista=moira">proposals/cinematica → Moira</a>; las de su silueta, en{' '}
+          <a href="/proposals/cinematica.html?vista=silueta">Silueta</a>, y las cinemáticas enteras a 1600 × 900, 812 × 375 y 568 × 320, en{' '}
+          <a href="/proposals/cinematica.html?vista=planos">Planos</a>.
         </p>
       </div>
     </article>
