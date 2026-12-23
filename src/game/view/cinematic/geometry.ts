@@ -95,12 +95,23 @@ export function vertical(ctx: Ctx, top: number, bottom: number, colors: readonly
   return gradient;
 }
 
+/**
+ * El mismo color (`#rrggbb`, `rgb()` o `rgba()`), del todo transparente. Un degradado que se desvanece acaba en este y no en
+ * negro transparente: el lienzo mezcla tambien el color por el camino, y sobre un fondo claro el borde saldria gris.
+ */
+export function fadedOut(color: string): string {
+  const hex = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color);
+  const parts = hex ? hex.slice(1).map((part) => parseInt(part, 16)) : /^rgba?\(([^)]+)\)$/.exec(color)?.[1].split(',').slice(0, 3).map(Number);
+  if (!parts || parts.length < 3 || parts.some(Number.isNaN)) throw new Error(`Color sin leer: ${color}`);
+  return `rgba(${parts.join(', ')}, 0)`;
+}
+
 /** Halo redondo que se desvanece hacia fuera. */
 export function glow(ctx: Ctx, x: number, y: number, radius: number, color: string, alpha = 1): void {
   if (radius <= 0 || alpha <= 0) return;
   const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
   gradient.addColorStop(0, color);
-  gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  gradient.addColorStop(1, fadedOut(color));
   ctx.save();
   ctx.globalAlpha *= alpha;
   ctx.fillStyle = gradient;
