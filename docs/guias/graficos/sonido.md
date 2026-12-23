@@ -37,6 +37,7 @@ Detalle y porqué en el ADR-0013. El arte se pinta con código; el sonido sale d
 | `shot` (uno por planta) y `hit` | `shot`, `shotFire`, `shotIce`; `hit`, `hitFire`, `hitIce` y `hitArmor` (semilla normal en un acorazado) |
 | `resisted` (T-088): el hielo que no frena, la primera vez de cada enemigo | `resist`, como mucho uno cada 450 ms |
 | `bite`, `spat`, `spitHit`, `plantDestroyed` | `bite`, `spit`, `spitHit`, `plantDestroyed` |
+| Tropas de la ciudad (T-098): el mordisco de Capper y el de Lid, la semilla normal que da en la tapa de Lid, el chorro del Sprayer y cuando da, y la caída de cada una. En un escudo o en el muro de hielo suena lo de siempre. Dos alternativas de cada uno en `/tests/sonidos.html`, para elegir de oído | `capperBite`, `lidBite`, `lidHit`, `sprayerShot`, `sprayerHit`, `capperFall`, `lidFall` y `sprayerFall`, en vez de los de los gusanos (`citySfx`, en `cues.ts`) |
 | `enemyKilled`, `enemyEscaped` | `enemyKilled` (más bajo que el disparo), `enemyEscaped`; el Creeper, `creeperDefeated`; Elk Cloner, `elkClonerDefeated` |
 | Mina armada y cada segundo de su cuenta; `mineExploded` | `mineTick`; `fireExplosion` o `iceExplosion` |
 | `jumpWarned`, `jumped`, `landed`, bocadillo de Creeper, fase 2 | `creeperWarn`, `creeperTakeoff`, `creeperLand`, `creeperTalk`, `creeperRage` |

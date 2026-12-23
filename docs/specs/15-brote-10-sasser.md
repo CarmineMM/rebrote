@@ -132,4 +132,4 @@ En una copia aparte del repo, en 0.31.9, con las tropas nuevas como nivel 5 por 
 
 ## Decisiones
 
-SS-01 a SS-05 en T-099, RE-01 a RE-05 en T-100, SS-06 a SS-10 en T-101, CT-01 a CT-03 en T-098, TA-02 a TA-06 en T-097, LL-01 y LL-02 en T-102.
+SS-01 a SS-05 en T-099, RE-01 a RE-05 en T-100, SS-06 a SS-10 en T-101, CT-01 a CT-03 en T-098 (cerradas el 23 dic 2026), TA-02 a TA-06 en T-097, LL-01 y LL-02 en T-102.

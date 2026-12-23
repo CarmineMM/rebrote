@@ -2,7 +2,7 @@
  * Catalogo de tropas (T-040, ADR-0023): `npm run dev` y abrir `/catalog/tropas.html`. Cada brote con las tropas que saca
  * su guion (`roster.ts`): arriba, andando sobre el tablero con la vista del juego en tres de sus niveles; debajo, en lista,
  * su ficha del juego y una tabla con lo que tiene en cada nivel con que sale. Una tropa nueva sale sola en cuanto esta en
- * el guion de un brote. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin
+ * el guion de un brote; hasta entonces va en "Sin brote" (T-098). No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin
  * `src/i18n/` (salvo la ficha, que es la del juego).
  */
 import * as Phaser from 'phaser';
@@ -16,7 +16,7 @@ import { viewFor } from '../../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../../game/view/quality';
 import { setLanguage, text } from '../../i18n';
 import { CatalogBar, EntityCard, Medal, enemyCard, num, sampleEnemy, usePhotoScene } from './kit';
-import { allRosters, spanText, type RosterOutbreak, type RosterTroop } from './roster';
+import { allRosters, spanText, waitingTroops, type RosterOutbreak, type RosterTroop } from './roster';
 import { TROOP_ACTIONS, TROOP_STAGE, TroopStageScene, stageLevels, type TroopAction, type TroopStageRow } from './troopStage';
 import '../../styles.css';
 import './catalog.css';
@@ -46,11 +46,11 @@ function growth(kind: EnemyKind, level: number): string {
   return `+${num((enemyMaxHp(kind, level) / enemyMaxHp(kind, level - 1) - 1) * 100, 1)} %`;
 }
 
-function TroopEntry({ troop, outbreak, scene }: { troop: RosterTroop; outbreak: OutbreakId; scene: Phaser.Scene | null }) {
+function TroopEntry({ troop, outbreak, scene }: { troop: RosterTroop; outbreak: OutbreakId | null; scene: Phaser.Scene | null }) {
   const [level, setLevel] = useState(troop.levels[0] ?? 1);
   const [clone, setClone] = useState(false);
   // T-041: una tropa que vuelve en otro brote sale con su variante de color, en el escenario y en su ficha.
-  const variant = troopVariant(troop.kind, outbreak);
+  const variant = outbreak && troopVariant(troop.kind, outbreak);
   const card = useMemo(() => enemyCard(scene, sampleEnemy(troop.kind, level, { clone, variant })), [scene, troop.kind, level, clone, variant]);
   const { label, intervalMs } = attackOf(troop.kind);
   const copies = leavesClone({ kind: troop.kind, clone: false });
@@ -60,7 +60,7 @@ function TroopEntry({ troop, outbreak, scene }: { troop: RosterTroop; outbreak: 
       <EntityCard info={card} />
       <div className="cat-detail">
         <h3>
-          Cuándo sale <small>{num(troop.count)} en todo el brote (una por carril de cada grupo)</small>
+          Cuándo sale <small>{outbreak ? `${num(troop.count)} en todo el brote (una por carril de cada grupo)` : 'aún no está en el guion de ningún brote'}</small>
         </h3>
         {variant && (
           <p className="cat-variant">
@@ -147,44 +147,66 @@ function OutbreakSection({ roster, scene }: { roster: RosterOutbreak; scene: Pha
   );
 }
 
+/** Las que ya estan en el juego y esperan su brote (T-098, CT-03). Sin ninguna, el apartado no sale. */
+function WaitingSection({ troops, scene }: { troops: readonly RosterTroop[]; scene: Phaser.Scene | null }) {
+  return (
+    <section className="cat-outbreak" id={WAITING}>
+      <h2>
+        Sin brote
+        <small>ya están en el juego, pero ningún guion las saca todavía; los niveles son de muestra</small>
+      </h2>
+      {troops.map((troop) => (
+        <TroopEntry key={troop.kind} troop={troop} outbreak={null} scene={scene} />
+      ))}
+    </section>
+  );
+}
+
+const WAITING = 'sin-brote';
+
 /** Un trozo del escenario: las tropas de un brote que caben en sus carriles. */
 interface StagePage {
   readonly key: string;
   readonly label: string;
-  readonly roster: RosterOutbreak;
+  /** Null: las que aun no tienen brote. */
+  readonly outbreak: OutbreakId | null;
   readonly troops: readonly RosterTroop[];
 }
 
 /**
  * Los trozos del escenario: uno por brote o, si un brote saca mas tropas que carriles hay (el brote 4 recluta las once de los
- * anteriores, T-041), uno por cada `BOARD.lanes` tropas, en el orden en que salen.
+ * anteriores, T-041), uno por cada `BOARD.lanes` tropas, en el orden en que salen. Al final, las que aun no tienen brote.
  */
-function stagePages(rosters: readonly RosterOutbreak[]): StagePage[] {
+function stagePages(rosters: readonly RosterOutbreak[], waiting: readonly RosterTroop[]): StagePage[] {
   const names = text().info.enemy.names;
-  return rosters.flatMap((roster) => {
-    const title = `Brote ${roster.number}${roster.boss ? ` · ${names[roster.boss]}` : ''}`;
-    const pages = Math.max(1, Math.ceil(roster.troops.length / BOARD.lanes));
+  const pagesOf = (outbreak: OutbreakId | null, title: string, troops: readonly RosterTroop[]): StagePage[] => {
+    const pages = Math.max(1, Math.ceil(troops.length / BOARD.lanes));
     return Array.from({ length: pages }, (_, page) => ({
-      key: `${roster.id}:${page}`,
+      key: `${outbreak ?? WAITING}:${page}`,
       label: pages === 1 ? title : `${title} (${page + 1}/${pages})`,
-      roster,
-      troops: roster.troops.slice(page * BOARD.lanes, (page + 1) * BOARD.lanes),
+      outbreak,
+      troops: troops.slice(page * BOARD.lanes, (page + 1) * BOARD.lanes),
     }));
-  });
+  };
+  return [
+    ...rosters.flatMap((roster) => pagesOf(roster.id, `Brote ${roster.number}${roster.boss ? ` · ${names[roster.boss]}` : ''}`, roster.troops)),
+    ...(waiting.length > 0 ? pagesOf(null, 'Sin brote', waiting) : []),
+  ];
 }
 
 function TroopCatalog() {
   const rosters = useMemo(() => allRosters(), []);
+  const waiting = useMemo(() => waitingTroops(rosters), [rosters]);
   const scene = usePhotoScene();
   const host = useRef<HTMLDivElement>(null);
   const game = useRef<Phaser.Game | null>(null);
   const [quality, setQuality] = useState<QualityLevel>('high');
   // Lo que ensena el escenario: un brote o, si tiene mas tropas que carriles (el brote 4, T-041), un trozo de ellas.
-  const stages = useMemo(() => stagePages(rosters), [rosters]);
+  const stages = useMemo(() => stagePages(rosters, waiting), [rosters, waiting]);
   const [shown, setShown] = useState(stages[0].key);
   const rowsOf = (key: string): TroopStageRow[] => {
     const stage = stages.find((s) => s.key === key) ?? stages[0];
-    return stage.troops.map((t) => ({ kind: t.kind, cells: stageLevels(t.levels).map((level) => ({ level, variant: troopVariant(t.kind, stage.roster.id) })) }));
+    return stage.troops.map((t) => ({ kind: t.kind, cells: stageLevels(t.levels).map((level) => ({ level, variant: stage.outbreak && troopVariant(t.kind, stage.outbreak) })) }));
   };
 
   // El escenario se crea con su nivel grafico; cambiarlo lo vuelve a crear, como en el juego.
@@ -262,10 +284,12 @@ function TroopCatalog() {
               Brote {r.number}: {r.troops.map((t) => names[t.kind]).join(', ')}
             </a>
           ))}
+          {waiting.length > 0 && <a href={`#${WAITING}`}>Sin brote: {waiting.map((t) => names[t.kind]).join(', ')}</a>}
         </nav>
         {rosters.map((roster) => (
           <OutbreakSection key={roster.id} roster={roster} scene={scene} />
         ))}
+        {waiting.length > 0 && <WaitingSection troops={waiting} scene={scene} />}
       </main>
     </div>
   );

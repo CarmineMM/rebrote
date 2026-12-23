@@ -115,18 +115,18 @@ Ejemplos: el acorazado y el escupidor de T-007, en `wormView.ts` (`KIND_LOOK`).
 - [ ] Forma y color propios que se lean de un vistazo, con cara simpática aunque sea un virus.
 - [ ] Su pintor en un `*Art.ts` sin Phaser y su textura registrada en `textures.ts`, con origen en los pies y sombra.
 - [ ] Animaciones de entrada (sale del agujero de su carril, `SCENERY.holeX`), avance, mordisco, golpe recibido (destello o retroceso) y muerte (encoge y suelta partículas).
-- [ ] Sus reglas están en `stepCombat` con su evento y su test; la vista, en un módulo como `wormView.ts`, sigue al estado en `sync` y anima cada evento (sección 5). Si no es un gusano (un bicho, como los del brote 3), en `bugView.ts`, con su montaje en `bugArt.ts`, y lo crea `createEnemyView`.
+- [ ] Sus reglas están en `stepCombat` con su evento y su test; la vista, en un módulo como `wormView.ts`, sigue al estado en `sync` y anima cada evento (sección 5). Si no es un gusano (un bicho, como los del brote 3), en `bugView.ts`, con su montaje en `bugArt.ts`, y lo crea `createEnemyView`. Las tropas de la ciudad (T-098) tienen su carpeta, `cityTroops/`: qué dibujo es cada una, en `kinds.ts`; su vista, `CityTroopView`; su disparo, `citySpitView.ts`, que sale de donde diga `muzzle()`.
 - [ ] Se mueve en coordenadas de tablero y se pinta con `toScreen`, `cellWidthAt` y `entityDepth`.
 - [ ] Tiene su `reward` en `ENEMIES`, y al morir la escena llama a `rewardKill(punto, tipo)`.
 - [ ] Con nivel (T-009): de nivel 2 en adelante lleva la medallita en la nuca y no le tapa la cara; desde el 5, el aura de su tramo (T-030), que sale sola si usa `WormView`.
 - [ ] Su vida y su daño salen de `enemyMaxHp` y `enemyDamage`, que ya llevan la fuerza de todos (T-010) y la curva de nivel (T-035): nada de usar `ENEMIES[tipo].hp` como vida real.
-- [ ] Tiene ficha (T-010): nombre, subtítulo y cómo funciona en `entityInfo.ts`, su tono en `InfoTone` y en `.info-card.tone-*` de `src/styles/info.css`, y su caja de doble clic (`contains`) le cubre cabeza y cuerpo. La foto sale sola de su `KIND_LOOK` (desde T-025).
+- [ ] Tiene ficha (T-010): nombre, subtítulo y cómo funciona en `entityInfo.ts`, su tono en `InfoTone` y en `.info-card.tone-*` de `src/styles/info.css`, y su caja de doble clic (`contains`) le cubre cabeza y cuerpo. La foto sale sola de su `KIND_LOOK` (desde T-025); la de las tropas de la ciudad, de `cityPieces`.
 - [ ] Si ataca de una forma nueva (`attack` en `ENEMIES`, como el verso del Minstrel de T-025): su rama en `stepCombat`, su texto en la ficha y su reposo en `engagedX` (portada).
 - [ ] Partículas según el nivel gráfico; probado en Bajo y en Ultra.
 - [ ] Se mueve con el reloj y los tweens de la escena: con el menú de pausa abierto se queda quieto.
 - [ ] Suena: sus ataques y su muerte siguen la lista "Sonido nuevo" (si muerde o escupe como los de ahora, ya suena).
 - [ ] Su dibujo sale de texturas (no de un `Graphics` dibujado en la vista): así se puede teñir si otro brote la recluta (T-041, ADR-0024). Si la vista elige sus texturas, las pide con `variantTexture` (como `BugView`) o con `variantLook` (como `WormView`), y la foto de la ficha marca sus piezas como propias (`own`).
-- [ ] Sale en el catálogo `/catalog/tropas.html` (T-040, ADR-0023) en cuanto está en el guion de un brote (si no sale en ninguno, falla `roster.test.ts`): probado ahí andando en sus tres niveles, con cada botón, y su ficha y su tabla por nivel. Si tiene propuestas de diseño, van en una página de `proposals/`.
+- [ ] Sale en el catálogo `/catalog/tropas.html` (T-040, ADR-0023) en cuanto está en el guion de un brote; mientras no salga en ninguno, en "Sin brote" (T-098), y `roster.test.ts` dice cuáles se espera ahí: probado ahí andando en sus tres niveles, con cada botón, y su ficha y su tabla por nivel. Si tiene propuestas de diseño, van en una página de `proposals/`.
 
 ### Tropa que vuelve en otro brote (T-041, ADR-0024)
 Ejemplo: las once tropas de los brotes 1 a 3 en el brote 4 (Morris).

@@ -72,9 +72,9 @@ export const SAVE_KEY = 'partida';
  * La 34 (T-089), Code Red: la marea de su ronda (`RoundState.tide`); el brote 8 deja de estar en preparacion: con ella se descartan
  * tambien las del brote 8 sin jefe. La 35 (T-093), las puertas en el cesped (`RoundState.doors`) y si lo que espera fuera sale por
  * una (`Waiting.door`). La 36 (T-094), Nimda: su pelea en las puertas (`Enemy.doorFight`); el brote 9 deja de estar en preparacion: con
- * ella se descartan tambien las del brote 9 sin jefe.
+ * ella se descartan tambien las del brote 9 sin jefe. La 37 (T-098), quien dispara cada escupitajo (`Spit.by`).
  */
-export const SAVE_VERSION = 36;
+export const SAVE_VERSION = 37;
 
 export interface SavedGame {
   readonly version: number;
@@ -317,6 +317,8 @@ const isBulletEffect = (value: unknown): boolean =>
 const isProjectile = (value: unknown): value is Data =>
   isRecord(value) && isInt(value.id, 0) && isLane(value.lane) && isNumber(value.x) && isNumber(value.damage);
 
+const isEnemyKind = (value: unknown): boolean => typeof value === 'string' && Object.hasOwn(ENEMIES, value);
+
 /** Virote de la ballesta (T-064): su carril, su punta y los que ya atraveso, nunca mas de los que puede. */
 const isBolt = (value: unknown): boolean =>
   isRecord(value) &&
@@ -420,9 +422,9 @@ export function isMatchState(value: unknown): value is MatchState {
     Array.isArray(bolts) &&
     bolts.every(isBolt) &&
     Array.isArray(spits) &&
-    spits.every(isProjectile) &&
+    spits.every((spit) => isProjectile(spit) && isEnemyKind(spit.by)) &&
     Array.isArray(verses) &&
-    verses.every((verse) => isProjectile(verse) && typeof verse.by === 'string' && Object.hasOwn(ENEMIES, verse.by) && typeof verse.poem === 'boolean') &&
+    verses.every((verse) => isProjectile(verse) && isEnemyKind(verse.by) && typeof verse.poem === 'boolean') &&
     Array.isArray(grenades) &&
     grenades.every(isGrenade) &&
     isWheelList(value.wheels) &&

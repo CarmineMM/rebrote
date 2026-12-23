@@ -68,6 +68,20 @@ Decisiones MT-01 a MT-05 cerradas el 23 nov 2026 con la recomendación. Desde el
 - El brote 8 (T-087) recluta el gusano, el acorazado y el Brick, nada más. Su tinte es Granate (CR-04, decidido por Carmine el 23 dic 2026): granate vino con crestas claras, como espuma. Es la primera vez que vuelve el Brick, y su plancha también se tiñe.
 - El brote 9 (T-092) recluta las doce tropas de los brotes 1 a 7: es su despedida, porque en el 10 empiezan las de la ciudad. Su tinte es Tinta negra (NI-04, elegido por Carmine el 23 dic 2026): tinta de imprenta, casi negra y con brillo morado.
 
+### Tropas de la ciudad (T-098)
+Decisiones CT-01 a CT-03 cerradas por Carmine el 23 dic 2026; su aspecto y sus nombres, en T-091. Son para el brote 10 y los siguientes (`../13-la-ciudad-y-el-final.md`): están en el juego, pero ningún guion las saca hasta T-099. Los valores están como PROVISIONAL en `ENEMIES` de `balance.ts`.
+- **Su nivel 1 vale lo que el 5 de las de antes,** con números redondos en su propia base, sin multiplicador escondido: la ficha enseña lo que hay. Suben de nivel con la misma curva que las demás.
+
+| Tropa | Se juega como | Vida base | Daño base | Con la fuerza de todos |
+|---|---|---|---|---|
+| Capper, hormiga con una chapa de botella | Gusano | 530 | 265 | 583 y 291,5 |
+| Lid, escarabajo con una tapa de alcantarilla | Gusano acorazado | 2120 | 265 | 2332 y 291,5 |
+| Sprayer, araña con un surtidor de gasolina | Gusano escupidor, a 2,6 casillas | 740 | 130 | 814 y 143 |
+
+- **Lo demás, igual que su equivalente:** velocidad, ritmo, alcance y monedas. También se ponen a cubierto detrás de un Brick y todo les hace efecto: fuego, hielo, minas, granada, muro de hielo, rueda, abrojos y ballesta.
+- **La tapa de Lid no es un escudo:** la lleva a la espalda, así que las semillas le hacen el daño entero. Se abolla al perder vida.
+- **Se ve y se oye:** el chorro del Sprayer sale de la boca de su manguera, y al caer cada una pierde lo suyo (la chapa, la tapa, el surtidor). Las tres tienen sonidos propios.
+
 ### Nivel de los enemigos (T-009; curva de T-035; escala de 0.31.5)
 Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-035); la escala, por Carmine el 21 dic 2026.
 - Cada enemigo sale con un nivel, que multiplica su vida y su daño (mordisco, escupitajo o verso). La velocidad y la cadencia no cambian. Encima va la fuerza de T-010 (abajo).

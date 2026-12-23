@@ -1,7 +1,5 @@
 /**
- * Registro de todas las texturas del juego (`TEX`, `registerTextures`, `artInv`, `variantTexture`).
- *
- * Registro de todas las texturas del juego (`TEX`, `registerTextures`, T-002; T-059): cada pieza se pinta una vez al
+ * Registro de todas las texturas del juego (`TEX`, `registerTextures`, T-002; T-059). Cada pieza se pinta una vez al
  * crear la escena, a la resolucion del nivel grafico (`artInv`, `artInvOf`), con las variantes de color de las tropas que
  * vuelven (`variantTexture`, T-041) y el terreno del escenario que toque (`registerLand`, T-054).
  *
@@ -169,6 +167,8 @@ import { registerStatueTextures } from './sleeperTextures';
 import { registerBrickTextures } from './brickTextures';
 import { registerResistTextures } from './resistArt';
 import { registerBossTextures } from './bossTextures';
+import { registerCityTextures } from './cityTroops/textures';
+import { GAME_CITY_DESIGNS } from './cityTroops/kinds';
 
 /**
  * Arte hecho por codigo (ADR-0004): todo se pinta con Canvas 2D una sola vez al arrancar
@@ -791,6 +791,7 @@ export function registerTextures(scene: Phaser.Scene, scale = 1, look: CrossbowL
   registerStatueTextures(scene);
   registerBrickTextures(scene);
   registerBossTextures(scene);
+  registerCityTextures(scene, GAME_CITY_DESIGNS);
 }
 
 // ---------------------------------------------------------------------------

@@ -401,6 +401,63 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [0, 1, 2].map((i) => impact(`impactPlate_medium_00${i}`, { rate: 1.1 })),
     alternatives: [impact('impactMetal_medium_000'), rpg('metalPot1', { rate: 1.2, gainDb: -2 })],
   },
+  capperBite: {
+    about: 'Mordisco de Capper (T-098): crujido rápido de mandíbulas con un toque de su chapa (tres variantes)',
+    pick: [0, 1, 2].map((i) => [impact(`footstep_snow_00${i}`, { rate: 1.25 }), impact(`impactTin_medium_00${i}`, { rate: 1.7, gainDb: -14 })]),
+    alternatives: [[rpg('chop', { rate: 1.3 }), impact('impactTin_medium_003', { rate: 1.8, gainDb: -12 })], impact('footstep_snow_003', { rate: 1.3 })],
+  },
+  capperFall: {
+    about: 'Cae Capper (T-098): el pop de siempre y su chapa de botella que tintinea en el suelo hasta pararse (dos variantes)',
+    pick: [1, 2].map((i) => [
+      sfxr('pixelPop', { gainDb: -5 }),
+      ...[60, 190, 280, 345, 390].map((delayMs, n) => impact(`impactTin_medium_00${i}`, { rate: 1.8 + n * 0.05, delayMs, lengthMs: 160, fadeOutMs: 110, gainDb: -2 - n * 3 })),
+    ]),
+    alternatives: [
+      [sfxr('pixelPop', { gainDb: -5 }), rpg('handleCoins2', { rate: 1.3, delayMs: 60, lengthMs: 380, fadeOutMs: 200, gainDb: -3 })],
+      [sfxr('pixelPop'), ui('glass_003', { rate: 1.5, delayMs: 80, gainDb: -10 })],
+    ],
+  },
+  lidBite: {
+    about: 'Mordisco de Lid (T-098): el crujido, más gordo y grave (tres variantes)',
+    pick: [0, 1, 2].map((i) => [impact(`footstep_snow_00${i}`, { rate: 0.8 }), impact(`impactPunch_medium_00${i}`, { rate: 0.9, gainDb: -10 })]),
+    alternatives: [rpg('chop', { rate: 0.75 }), impact('footstep_snow_004', { rate: 0.75 })],
+  },
+  lidHit: {
+    about: 'Semilla normal que da a Lid (T-098): hierro macizo y sordo, sin el hueco del escudo del Brick (tres variantes)',
+    pick: [0, 1, 2].map((i) => impact(`impactMetal_medium_00${i}`, { rate: 0.85, lengthMs: 320, fadeOutMs: 200, lowpassHz: 5000 })),
+    alternatives: [impact('impactMetal_heavy_000', { lengthMs: 320, fadeOutMs: 200 }), impact('impactMining_000', { rate: 1.1 })],
+  },
+  lidFall: {
+    about: 'Cae Lid (T-098): su tapa de alcantarilla da en el suelo de canto, rueda y se tumba bailando',
+    pick: [
+      impact('impactPlate_heavy_001', { delayMs: 110, rate: 0.85 }),
+      impact('footstep_concrete_001', { delayMs: 300, rate: 0.55, gainDb: -8 }),
+      impact('footstep_concrete_002', { delayMs: 480, rate: 0.6, gainDb: -8 }),
+      ...[690, 800, 885, 950, 1000].map((delayMs, n) => impact('impactMetal_medium_003', { delayMs, rate: 0.75 + n * 0.05, lengthMs: 220, fadeOutMs: 140, gainDb: -3 - n * 3 })),
+    ],
+    alternatives: [
+      [impact('impactMetal_heavy_002', { delayMs: 110, rate: 0.7 }), impact('impactPlate_medium_003', { delayMs: 690, rate: 0.7, gainDb: -4 })],
+      [impact('impactBell_heavy_002', { delayMs: 110, rate: 0.8, lengthMs: 700, fadeOutMs: 450 }), impact('impactPlate_heavy_003', { delayMs: 690, gainDb: -6 })],
+    ],
+  },
+  sprayerShot: {
+    about: 'Dispara Sprayer (T-098): el gatillo de la pistola y un chorro a presión',
+    pick: [rpg('metalClick', { rate: 1.4, gainDb: -8 }), hiss(200, 200, -3), ui('drop_002', { delayMs: 40, rate: 1.4, gainDb: -6 })],
+    alternatives: [[rpg('metalLatch', { rate: 1.5, gainDb: -8 }), sfxr('spit', { rate: 1.3 })], [hiss(200, 240, 0), sfxr('blorp', { rate: 1.6, gainDb: -8 })]],
+  },
+  sprayerHit: {
+    about: 'La gasolina da en una planta (T-098): salpicadura fina con un siseo',
+    pick: [scifi('slime_001', { rate: 1.35, lengthMs: 300, fadeOutMs: 170 }), sfxr('fizz', { delayMs: 40, gainDb: -12 })],
+    alternatives: [ui('drop_002', { rate: 1.1 }), [impact('impactSoft_medium_003', { gainDb: -4 }), hiss(200, 180, -8)]],
+  },
+  sprayerFall: {
+    about: 'Cae Sprayer (T-098): el pop, y su surtidor sale volando, bota y suelta lo que le quedaba',
+    pick: [sfxr('pixelPop', { gainDb: -5 }), hiss(200, 260, -8), rpg('metalPot2', { delayMs: 300, rate: 1.1, lengthMs: 350, fadeOutMs: 220, gainDb: -3 }), rpg('metalPot3', { delayMs: 520, rate: 1.3, lengthMs: 250, fadeOutMs: 160, gainDb: -9 })],
+    alternatives: [
+      [sfxr('pixelPop', { gainDb: -5 }), impact('impactTin_medium_004', { delayMs: 280, rate: 0.8 }), impact('impactTin_medium_002', { delayMs: 480, rate: 0.95, gainDb: -7 })],
+      [sfxr('pixelPop', { gainDb: -5 }), sfxr('gurgle', { delayMs: 80, gainDb: -6 })],
+    ],
+  },
   brickFall: {
     about: 'El Brick cae (T-079): su escudo se va de bruces contra el suelo con un estruendo de chapa',
     pick: [

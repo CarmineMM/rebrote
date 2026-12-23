@@ -26,7 +26,7 @@ import type { Effects } from './effects';
 import { MineView, type MineLook } from './mineView';
 import { PlantView } from './plantView';
 import { SHOOTER, type ShooterDesign } from './shooterShape';
-import { SpitView } from './spitView';
+import { createSpitView, type SpitSprite } from './spitView';
 import { WormView, type EnemyView } from './wormView';
 
 /** Aspecto y ritmo de la portada. No son numeros de balance: los del combate salen de `balance.ts`. */
@@ -122,7 +122,7 @@ export class TitleCover {
   private readonly plantViews = new Map<string, PlantView>();
   private readonly mineViews = new Map<string, MineView>();
   private readonly bulletViews = new Map<number, BulletView>();
-  private readonly spitViews = new Map<number, SpitView>();
+  private readonly spitViews = new Map<number, SpitSprite>();
   /** La primera frase de portada es la de entrada, que ya dice al salir: se empieza por la segunda. */
   private taunts = 1;
   /**
@@ -369,7 +369,7 @@ export class TitleCover {
         break;
       case 'spat':
         this.enemyViews.get(event.enemyId)?.spat();
-        this.spitViews.set(event.spit.id, new SpitView(this.scene, this.fx, event.spit, true));
+        this.spitViews.set(event.spit.id, createSpitView(this.scene, this.fx, event.spit, true, this.enemyViews.get(event.enemyId)?.muzzle?.()));
         break;
       case 'spitHit':
         this.spitViews.get(event.spitId)?.impact();

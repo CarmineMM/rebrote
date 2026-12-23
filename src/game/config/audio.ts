@@ -66,6 +66,15 @@ export type SfxId =
   | 'brickStep'
   | 'brickBlock'
   | 'brickFall'
+  // Las tropas de la ciudad (T-098): la chapa de Capper, la tapa de Lid y el surtidor de Sprayer
+  | 'capperBite'
+  | 'capperFall'
+  | 'lidBite'
+  | 'lidHit'
+  | 'lidFall'
+  | 'sprayerShot'
+  | 'sprayerHit'
+  | 'sprayerFall'
   // La inmunidad (T-088): el hielo que se parte contra una tropa a la que no frena
   | 'resist'
   // Elk Cloner (T-026): su voz en el bocadillo, el aviso del poema entero, el poema y su derrota
@@ -310,6 +319,15 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   brickStep: world(0.42, 2, 180, 1.2, 3),
   brickBlock: world(0.3, 3, 70, 1.5, 3),
   brickFall: world(0.8, 2, 150, 0.6),
+  // La Capper sale a decenas: como el gusano, bajo y con pocas voces.
+  capperBite: world(0.42, 2, 120, 1, 3),
+  capperFall: world(0.3, 2, 90, 1.5, 2),
+  lidBite: world(0.45, 2, 120, 1, 3),
+  lidHit: world(0.32, 2, 80, 1.5, 3),
+  lidFall: world(0.6, 2, 150, 0.8),
+  sprayerShot: world(0.42, 2, 100, 1),
+  sprayerHit: world(0.42, 2, 100, 1),
+  sprayerFall: world(0.42, 2, 120, 1),
   // Una vez por enemigo, pero en una oleada llegan muchos juntos: una sola voz, sin rafaga y con medio segundo entre dos.
   resist: world(0.4, 1, 450, 1, 1, 0),
   elkClonerTalk: world(0.45, 1, 300, 0.5, 1, 0),

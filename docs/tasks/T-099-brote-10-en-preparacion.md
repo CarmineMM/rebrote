@@ -16,6 +16,7 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 - Los brotes están en `OUTBREAKS` (`src/game/config/balance/outbreaks.ts`) y sus identificadores en `OutbreakId` (`src/game/core/outbreaks.ts:23`). Con `boss: null` está en preparación y se juega con `?brote=10`.
 - `recruits` dice que las tropas son reutilizadas y pide un tinte. Las de este brote son suyas: va sin él.
 - El nivel de una ronda es `RoundScript.levels`; el de un grupo suelto, `RoundGroup.level`. El Brick lo necesita: va cuatro por encima de las demás.
+- Las tropas ya están en el juego desde T-098 (0.33.5): `capper`, `lid` y `sprayer` en `ENEMIES`. En el catálogo esperan en "Sin brote"; al sacarlas en este guion pasan solas a él y `roster.test.ts` deja de esperarlas ahí.
 - `enemyLevels.test.ts` falla si se añade una tabla nueva a `ENEMY_LEVELS`.
 
 ## 2. Objetivos

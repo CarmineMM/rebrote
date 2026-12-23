@@ -1,6 +1,6 @@
 # [Tropas] Las tropas de la ciudad en el juego: la común, la acorazada y la que dispara
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.33.5)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-091 (elegir su aspecto y su nombre)
@@ -17,7 +17,7 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 - Las tropas son las claves de `ENEMIES` (`src/game/config/balance/enemies.ts:148`): `EnemyKind` sale de ahí. Varias comparten números (`copycat: WORM`).
 - El nivel 5 multiplica la base por 5,29 (`enemyLevelFactor`, `src/game/core/combat.ts:289`), y luego va la fuerza de todos, 1,1.
-- **Una tropa nueva se pintaría como gusano sin avisar en su sitio:** `WormKind` (`src/game/view/wormView.ts:32`) es "todas menos las de la lista". Hay que sacarlas de ahí y darles su vista, como `BugView` o `BrickView`.
+- **Una tropa nueva no compila sin su vista:** `WormKind` (`src/game/view/wormView.ts:32`) es "todas menos las de la lista" y `KIND_LOOK` pide un aspecto para cada una (al escribir la task se creía que saldría pintada de gusano sin avisar). Hay que sacarlas de ahí y darles su vista, como `BugView` o `BrickView`.
 - Quien se cubre tras un Brick lo dice con la postura (`enemyView.ts`): las nuevas también tienen que agacharse.
 - Sus nombres y su ficha están en `src/i18n/`.
 
@@ -33,47 +33,47 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 **No incluye:** la de larga distancia (brote 11); la voladora (12); tintes por brote (desde el 13); el guion del brote 10 (T-099).
 
-## 4. Decisiones pendientes
+## 4. Decisiones
 
 Cerrado por Carmine: reglas reutilizadas y nivel 1 igual al 5 de las de antes (22 dic 2026); la familia es del sitio, no del virus (LC-05), y el Brick va cuatro niveles por encima (LC-03), aceptadas el 23 dic 2026.
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| CT-01 | Sus números | Común: 529 de vida, 265 de daño. Acorazada: 2117 y 265. La que dispara: 741 y 132, a 2,6 casillas. Velocidad, ritmo y monedas, los de las viejas | Así, PROVISIONAL | Carmine |
-| CT-02 | ¿Suenan distinto? | a) Sonidos propios al morder, disparar y caer. b) Los de las viejas | a), al menos la acorazada: metal de tapa | Carmine |
-| CT-03 | ¿Salen en el catálogo antes de verlas? | a) Como las demás: según la regla que ya sigue el catálogo. b) Ocultas hasta el brote 10 | a) | Carmine |
+| CT-01 | Sus números | **Cerrada, PROVISIONAL:** redondos en vez de exactos (529, 2117, 741 y 132). Capper, 530 de vida y 265 de daño; Lid, 2120 y 265; Sprayer, 740 y 130, a 2,6 casillas. Velocidad, ritmo y monedas, los de las viejas | Cerrada | **Carmine (23 dic 2026)** |
+| CT-02 | ¿Suenan distinto? | **Cerrada:** a) sonidos propios para las tres | Cerrada | **Carmine (23 dic 2026)** |
+| CT-03 | ¿Salen en el catálogo antes de verlas? | **Cerrada:** sí, en un apartado nuevo, "Sin brote" (el catálogo solo enseñaba las que están en un guion). Pasan solas a su brote cuando T-099 las saque | Cerrada | **Carmine (23 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
 ### Regla
 
-- [ ] La vida y el daño de cada una en el nivel 1 son los de su equivalente vieja en el 5, con un margen del 1 %. Hay un test.
-- [ ] Suben de nivel con la misma curva que las demás.
-- [ ] Andan, muerden, disparan y se cubren tras el Brick como su equivalente.
-- [ ] La acorazada no tiene escudo: las semillas le hacen el daño entero.
-- [ ] Todo lo que ya existe les hace efecto: fuego, hielo, minas, granada, muro de hielo, rueda, abrojos y ballesta.
-- [ ] Las tropas de los brotes 1 a 9 no cambian.
+- [x] La vida y el daño de cada una en el nivel 1 son los de su equivalente vieja en el 5, con un margen del 2 % (eran un 1 %; el redondeo de CT-01 deja el daño del Sprayer un 1,7 % por debajo). Hay un test.
+- [x] Suben de nivel con la misma curva que las demás.
+- [x] Andan, muerden, disparan y se cubren tras el Brick como su equivalente.
+- [x] La acorazada no tiene escudo: las semillas le hacen el daño entero.
+- [x] Todo lo que ya existe les hace efecto: fuego, hielo, minas, granada, muro de hielo, rueda, abrojos y ballesta.
+- [x] Las tropas de los brotes 1 a 9 no cambian.
 
 ### Se ve y se cuenta
 
-- [ ] Son las elegidas en T-091, con todos sus gestos.
-- [ ] Nivel, aura, quemado, frenado y a cubierto se leen en las tres.
-- [ ] Al tocarlas, su ficha dice qué hacen y sus números.
-- [ ] Con 40 en pantalla el juego va igual de fluido que con 40 gusanos, en el móvil de referencia.
-- [ ] Salen en el catálogo (regla 16).
+- [x] Son las elegidas en T-091, con todos sus gestos.
+- [x] Nivel, aura, quemado, frenado y a cubierto se leen en las tres.
+- [x] Al tocarlas, su ficha dice qué hacen y sus números.
+- [x] Con 40 en pantalla el juego va igual de fluido que con 40 gusanos. Medido en el portátil (sección 9); en el móvil de referencia no se ha medido: queda para el QA de Carmine.
+- [x] Salen en el catálogo (regla 16).
 
 ### Calidad
 
-- [ ] Números en `balance`, PROVISIONAL (regla 2).
-- [ ] El arte, en archivos nuevos: `bugArt.ts` no puede crecer.
-- [ ] Textos en español e inglés (regla 6).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Números en `balance`, PROVISIONAL (regla 2).
+- [x] El arte, en archivos nuevos: `bugArt.ts` no puede crecer.
+- [x] Textos en español e inglés (regla 6).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
-- **Redondeos:** 100 × 5,29 da 529. Que la ficha no enseñe decimales.
+- **Redondeos:** la vida es redonda en la base y la ficha la enseña sin decimales; el daño lleva uno con la fuerza de todos (291,5), como el de las demás.
 - **El jugador ve "nivel 1" y se confía.** Es lo que pidió Carmine, pero una de estas de nivel 1 pega como el nivel 5 de ayer. El aviso de la ronda 1 lo dice (T-099).
 - **La que dispara y las minas:** se para a más distancia de la que detecta una mina, como el escupidor.
 
@@ -81,12 +81,13 @@ Cerrado por Carmine: reglas reutilizadas y nivel 1 igual al 5 de las de antes (2
 
 | Tropa | Nivel | Vida con la fuerza de todos |
 |---|---|---|
-| Común | 1 | 582, como un gusano de nivel 5 |
-| Común | 3 | 1458 |
-| Acorazada | 1 | 2328, como un acorazado de nivel 5 |
-| Acorazada | 4 | 8188 |
+| Común (Capper) | 1 | 583, como un gusano de nivel 5 (582) |
+| Común (Capper) | 3 | 1460 |
+| Acorazada (Lid) | 1 | 2332, como un acorazado de nivel 5 (2328) |
+| Acorazada (Lid) | 4 | 8201 |
+| La que dispara (Sprayer) | 1 | 814, como un escupidor de nivel 5 (815) |
 
-- **Error a evitar:** que una tropa nueva salga pintada como un gusano porque su vista no se registró.
+- **Error a evitar:** que una tropa nueva salga pintada como un gusano.
 
 ## 8. Cómo probarlo (QA)
 
@@ -94,3 +95,12 @@ Cerrado por Carmine: reglas reutilizadas y nivel 1 igual al 5 de las de antes (2
 2. Comparar la ficha de la común de nivel 1 con la del gusano de nivel 5.
 3. Ponerlas detrás de un Brick, quemarlas y frenarlas.
 4. Jugar una ronda del brote 4: todo igual.
+
+## 9. Qué se hizo y qué queda
+
+- **Reglas.** Ninguna nueva: atacan, se cubren y sufren efectos como su equivalente. `cityTroops.test.ts` juega partidas gemelas, la misma escena con la vieja y con la nueva, y las compara paso a paso.
+- **El disparo del Sprayer** sale de la boca de su manguera. Para pintarlo, la partida guarda quién disparó (`Spit.by`): `SAVE_VERSION` sube a 37 y las partidas a medias de antes no se cargan.
+- **Rendimiento** (escenas E8 y E9 de la prueba, 40 gusanos y 40 Capper; Chrome sin ventana, 3 pasadas de 8 s): 60 fps las dos en la RTX 4060 a 1920 × 1080 (Bajo y Ultra) y en la gráfica integrada Intel a 812 × 375 (Bajo y Medio), con las mismas llamadas de dibujo y ninguna textura subida mientras se mide. El Capper gasta algo más de JavaScript por fotograma: en la Intel, 1,8 ms frente a 1,3 en Bajo y 1,9 frente a 1,5 en Medio, donde el 1 % más lento baja de 53 a 47,5 fps.
+- **Visto** en el catálogo (niveles 1, 5 y 10, cada botón), en una partida del brote 9 en Ultra (detrás de un Brick, quemadas, frenadas, disparando) y en las fichas, en español e inglés, a 1600 × 900, 812 × 375 y 568 × 320 en Bajo. La primera ronda del brote 4 sale como siempre.
+- **Queda para el QA de Carmine:** oír los ocho sonidos en `/tests/sonidos.html` (con dos alternativas cada uno; puestos los recomendados) y la fluidez en un móvil de verdad.
+- **Para T-099:** al sacarlas en el guion del brote 10, `roster.test.ts` deja de esperarlas en "Sin brote".

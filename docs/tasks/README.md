@@ -6,7 +6,6 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
 | T-097 | [Historia] El tercer acto: la ciudad que se recupera, desde el brote 10 | Pendiente | M | T-099 | TA-02 a TA-06 |
-| T-098 | [Tropas] Las tropas de la ciudad en el juego: la común, la acorazada y la que dispara | Pendiente | L | T-091 | CT-01 a CT-03 |
 | T-099 | [Brote] Brote 10, Sasser, en preparación: las primeras calles | Pendiente | M | T-094, T-098 | SS-01 a SS-05 |
 | T-100 | [Mecánica] El reinicio: lo que cae mientras cuenta se levanta | Pendiente | M/L | T-099 | RE-01 a RE-05 |
 | T-101 | [Jefe] Sasser, el Apagón: cancelar el reinicio | Pendiente | L | T-099, T-100 | SS-06 a SS-10 |
@@ -45,7 +44,7 @@ Hecho (23 dic 2026): el brote 8, Code Red, la Marea Roja. Diseño y simulaciones
 
 Hecho (23 dic 2026): el brote 9, Nimda, el final del viaje. Diseño y simulación en `../specs/14-brote-9-nimda.md`. T-092 (0.32.2) trajo sus 8 rondas, T-093 (0.32.3), las puertas, y T-094 (0.33.0), el jefe. T-095 (0.33.1) dejó elegida la cara de Moira. T-096 (0.33.3) trajo la historia: la llegada a la torre y la cinemática que cierra el viaje. Los sonidos del jefe y los de la cinemática son los recomendados hasta que Carmine los oiga.
 
-Pendiente (23 dic 2026): el brote 10, Sasser, el primero de la ciudad. Diseño y simulación en `../specs/15-brote-10-sasser.md`. T-091 (0.33.2) dejó elegidas las tropas: hormiga con chapa, escarabajo con tapa, araña con surtidor y, para el brote 11, mantis farola. Orden: T-098 (meterlas en el juego), T-099 (el brote en preparación), T-097 (la ciudad), T-100 (el reinicio), T-101 (el jefe) y T-102 (la llegada). Lo primero que hay que decidir son los niveles de las tropas, SS-03.
+Pendiente (23 dic 2026): el brote 10, Sasser, el primero de la ciudad. Diseño y simulación en `../specs/15-brote-10-sasser.md`. T-091 (0.33.2) dejó elegidas las tropas: hormiga con chapa, escarabajo con tapa, araña con surtidor y, para el brote 11, mantis farola, y T-098 (0.33.5) metió las tres primeras en el juego: Capper, Lid y Sprayer, aún sin brote que las saque. Sus sonidos son los recomendados hasta que Carmine los oiga. Orden de lo que queda: T-099 (el brote en preparación), T-097 (la ciudad), T-100 (el reinicio), T-101 (el jefe) y T-102 (la llegada). Lo primero que hay que decidir son los niveles de las tropas, SS-03.
 
 Plan (22 y 23 dic 2026): los brotes 10 a 26, con la ciudad, las tropas nuevas, las voladoras, la derrota obligada del brote 12, la noche, el Tirachinas y los jefes humanoides, en `../specs/13-la-ciudad-y-el-final.md`. Lo siguiente que hay que diseñar es el Tirachinas y el brote 11, Blaster.
 

@@ -7,7 +7,7 @@
  */
 import { BRICK_STEPS, CHERNOBYL_STEPS, MELT_CRACKLE, type SfxId } from '../config/audio';
 import { BOARD } from '../config/balance';
-import { isBoss, isShield, type BulletEffect, type CombatEvent } from '../core/combat';
+import { isBoss, isShield, type BulletEffect, type CombatEvent, type EnemyKind } from '../core/combat';
 import { shieldsSeeds } from '../core/cover';
 import type { MatchState } from '../core/match';
 import { isMilestoneLevel, type ElementType } from '../core/plants';
@@ -22,6 +22,25 @@ import type { PlayerAction } from '../EventBus';
 import type { CharacterId } from '../view/characters/design';
 import type { CinematicBeat, Transition } from '../view/cinematic/shots';
 import { panAt } from './voices';
+
+/** Lo que suena de cada tropa de la ciudad (T-098, CT-02) en vez de lo de siempre. */
+interface CitySfx {
+  readonly bite?: SfxId;
+  /** Una semilla sin elemento que le da. */
+  readonly hit?: SfxId;
+  readonly shot?: SfxId;
+  /** Su disparo, al dar. */
+  readonly splash?: SfxId;
+  readonly fall: SfxId;
+}
+
+const CITY_SFX: Partial<Record<EnemyKind, CitySfx>> = {
+  capper: { bite: 'capperBite', fall: 'capperFall' },
+  lid: { bite: 'lidBite', hit: 'lidHit', fall: 'lidFall' },
+  sprayer: { shot: 'sprayerShot', splash: 'sprayerHit', fall: 'sprayerFall' },
+};
+
+const citySfx = (kind: EnemyKind | undefined): CitySfx | undefined => (kind ? CITY_SFX[kind] : undefined);
 
 /** Un sonido que pedir: el efecto y de donde viene en el tablero (paneo estereo, de -1 a 1). */
 export interface SfxCue {
@@ -67,6 +86,8 @@ const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grena
  *   que se rompe a mordiscos suena a madera que se parte, como el muro.
  * - El Brick (T-079): la semilla que para su escudo suena a chapa, sea del elemento que sea, y al caer suena su escudo de
  *   bruces. Sus pisadas, aparte (`brickSteps`).
+ * - Las tropas de la ciudad (T-098) suenan a su objeto (`CITY_SFX`): la chapa de Capper, la tapa de Lid (que tambien suena a
+ *   hierro al darle una semilla normal, como un acorazado) y el surtidor de Sprayer, al disparar, al dar y al caer.
  * - La inmunidad (T-088): la primera semilla o mina de hielo que resiste cada enemigo suena a hielo que rebota y se parte.
  * - Chernobyl (T-080): un siseo de metal al rojo al empezar a fundir y el crujido con siseo de enfriarse de la casilla que
  *   queda fundida (lo que se perdia en ella suena aparte, con su `plantDestroyed`), desde su columna; el yunque al forjar un
@@ -106,20 +127,21 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         const kind = enemies.get(event.enemyId)?.kind;
         // La estatua de Michelangelo (T-056) es marmol: suena duro, como un acorazado.
         const armored = kind === 'armored' || kind === 'copycatArmored' || kind === 'lurkerArmored' || kind === 'michelangelo';
-        cues.push(at(event.shielded ? 'brickBlock' : element === null && armored ? 'hitArmor' : HIT_OF[element ?? 'none'], event.at.x));
+        const metal = armored ? 'hitArmor' : citySfx(kind)?.hit;
+        cues.push(at(event.shielded ? 'brickBlock' : (element === null && metal) || HIT_OF[element ?? 'none'], event.at.x));
         break;
       }
       case 'resisted':
         cues.push(at('resist', event.at.x));
         break;
       case 'bite':
-        cues.push(at(hitOn(event.cell, 'bite'), event.cell.col + 0.5));
+        cues.push(at(hitOn(event.cell, citySfx(enemies.get(event.enemyId)?.kind)?.bite ?? 'bite'), event.cell.col + 0.5));
         break;
       case 'spat':
-        cues.push(at('spit', event.spit.x));
+        cues.push(at(citySfx(event.spit.by)?.shot ?? 'spit', event.spit.x));
         break;
       case 'spitHit':
-        cues.push(at(hitOn(event.cell, 'spitHit'), event.cell.col + 0.5));
+        cues.push(at(hitOn(event.cell, citySfx(before.spits.find((spit) => spit.id === event.spitId)?.by)?.splash ?? 'spitHit'), event.cell.col + 0.5));
         break;
       case 'plantDestroyed': {
         const kind = sownKind(event.cell);
@@ -152,7 +174,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         else if (event.kind === 'chernobyl') cues.push(at('chernobylDefeated', event.at.x));
         else if (event.kind === 'codeRed') cues.push(at('codeRedDefeated', event.at.x));
         else if (event.kind === 'nimda') cues.push(at('nimdaDefeated', event.at.x));
-        else if (!bossDown && !blasted.has(event.enemyId)) cues.push(at(shieldsSeeds(event.kind) ? 'brickFall' : 'enemyKilled', event.at.x));
+        else if (!bossDown && !blasted.has(event.enemyId)) cues.push(at(shieldsSeeds(event.kind) ? 'brickFall' : (citySfx(event.kind)?.fall ?? 'enemyKilled'), event.at.x));
         break;
       case 'enemyEscaped':
         cues.push(at('enemyEscaped', 0));

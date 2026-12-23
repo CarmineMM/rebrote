@@ -1,7 +1,7 @@
 /**
  * Las once propuestas de las tropas de la ciudad juntas (T-091), por tropa y en el orden de sus letras (`CITY_TROOPS`), con el
- * nombre de cada una (TC-06). Las ensena la galeria `/proposals/bichos.html`; el juego aun no las usa: las
- * elegidas (`chosen`) entran con T-098 y, la que dispara de lejos, con el brote 11.
+ * nombre de cada una (TC-06). Las ensena la galeria `/proposals/bichos.html`. De las elegidas (`chosen`), el juego
+ * usa las tres primeras (`kinds.ts`, T-098); la que dispara de lejos entra con el brote 11.
  */
 import { ARMORED_DESIGNS } from './armoredArt';
 import { COMMON_DESIGNS } from './commonArt';
