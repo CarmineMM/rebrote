@@ -114,5 +114,5 @@ Cerradas por Carmine el 23 dic 2026, todas con la recomendación. El aspecto de 
 - **Simulación** (spec 15): con nivel base 5, de 95 a 64 victorias de 96, 3,2 menos de cada 10 y aún sin jefe. Guardar la granada gana 83 de 96; tirarla en cuanto se puede, 73. Con nivel base 6, 7 y 8 no se pierde ninguna.
 - **Visto** en el juego, sin errores en la consola: a 1600 × 900 en Ultra, Alto y Bajo, a 812 × 375 y a 568 × 320; una mina y un muro sobre dos siluetas, la ficha en los dos idiomas, guardar y cargar a mitad de la cuenta, con "reducir movimiento" y una ronda 5 entera a ×2.
 - **La mina no tumba sola:** quita 200 y un Capper de nivel 2 tiene unos 970 de vida. RE-05 decía que sería la mejor jugada del brote; hoy lo es la granada guardada. No se ha tocado: lo decide Carmine.
-- **Queda para el QA de Carmine:** elegir de oído los tres sonidos en `/tests/sonidos.html` ("El reinicio de Sasser") y enseñárselo a alguien sin explicárselo.
+- **Queda para el QA de Carmine:** `rebootDark` ya lo eligió de oído (0.33.11). Queda enseñárselo a alguien sin explicárselo.
 - **Para T-101:** la cuenta del jefe es la misma (`newReboot`, `stepReboot`). Al cancelarla o al vencerlo hay que dejar `round.reboot` en null, para que no se levante nadie. Su aspecto (SS-10) sustituye a `paintSasserShade`, y el sitio está en `REBOOT_LOOK.shade`.

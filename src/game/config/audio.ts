@@ -327,7 +327,7 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   capperBite: world(0.42, 2, 120, 1, 3),
   capperFall: world(0.3, 2, 90, 1.5, 2),
   lidBite: world(0.45, 2, 120, 1, 3),
-  lidHit: world(0.32, 2, 80, 1.5, 3),
+  lidHit: world(0.32, 2, 80, 1.5),
   lidFall: world(0.6, 2, 150, 0.8),
   sprayerShot: world(0.42, 2, 100, 1),
   sprayerHit: world(0.42, 2, 100, 1),

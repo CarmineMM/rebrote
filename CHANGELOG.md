@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.33.11 | 23 dic 2026 | — | Cuatro sonidos elegidos de oído por Carmine: el golpe en la tapa de Lid, de pico; el apagón de Sasser, un golpe grave que se encoge y se abre; y vuelven los primeros de la bajamar de Code Red, con burbujas, y de Nimda a pie, con llaves y zapatitos. |
 | 0.33.10 | 23 dic 2026 | T-100 | El reinicio, en el brote 10 (`?brote=10`, rondas 5 a 7): Sasser asoma a contraluz, enciende ocho farolillos y se apaga uno por segundo. Lo que cae mientras cuenta deja su silueta y, a cero, se va la luz un segundo y se levanta con toda la vida, una sola vez y sin volver a pagar. Se puede sembrar encima. Las partidas a medias de antes no se cargan. |
 | 0.33.9 | 23 dic 2026 | — | La velocidad y la pausa ya no se salen de la pantalla con cuatro o cinco cartas en tabletas y portátiles (1024 × 768, 1280 × 720, 1366 × 768): las cartas encogen lo justo y la ronda baja a una segunda fila cuando no cabe, también con la barra del jefe. La línea "Aquí el hielo no frena" va debajo de esa fila. |
 | 0.33.8 | 23 dic 2026 | T-097 | El tercer acto, la ciudad que se recupera: desde el brote 10 se juega al amanecer, sobre asfalto roto con raíces y con su propia música de ronda. En la ruta, la torre se queda junto a Nimda, apagada al vencerlo, y se abre la puerta "Camino de la ciudad"; al fondo, las otras dos torres. La portada enseña la ciudad en cuanto cae Nimda. |

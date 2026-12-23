@@ -1887,7 +1887,7 @@
     },
     {
       "id": "lidHit",
-      "about": "Semilla normal que da a Lid (T-098): hierro macizo y sordo, sin el hueco del escudo del Brick (tres variantes)",
+      "about": "Semilla normal que da a Lid (T-098): un golpe de pico en el hierro, macizo, sin el hueco del escudo del Brick (elegido por Carmine, 23 dic 2026)",
       "spec": {
         "bus": "world",
         "volume": 0.32,
@@ -1895,23 +1895,13 @@
         "minGapMs": 80,
         "burst": 2,
         "pitchJitter": 1.5,
-        "variants": 3
+        "variants": 1
       },
       "pick": [
         {
-          "url": "audio/lidHit-1",
-          "source": "Kenney Impact Sounds: `impactMetal_medium_000.ogg` (recortado 0-320 ms, velocidad 0.85, sin agudos por encima de 5000 Hz)",
-          "seconds": 0.316
-        },
-        {
-          "url": "audio/lidHit-2",
-          "source": "Kenney Impact Sounds: `impactMetal_medium_001.ogg` (recortado 0-320 ms, velocidad 0.85, sin agudos por encima de 5000 Hz)",
-          "seconds": 0.165
-        },
-        {
-          "url": "audio/lidHit-3",
-          "source": "Kenney Impact Sounds: `impactMetal_medium_002.ogg` (recortado 0-320 ms, velocidad 0.85, sin agudos por encima de 5000 Hz)",
-          "seconds": 0.137
+          "url": "audio/lidHit",
+          "source": "Kenney Impact Sounds: `impactMining_000.ogg` (velocidad 1.1)",
+          "seconds": 0.721
         }
       ],
       "alternatives": [
@@ -1923,8 +1913,8 @@
         },
         {
           "url": "audio-lab/candidatos/lidHit/2",
-          "source": "Kenney Impact Sounds: `impactMining_000.ogg` (velocidad 1.1)",
-          "seconds": 0.721,
+          "source": "Kenney Impact Sounds: `impactMetal_medium_000.ogg` (recortado 0-320 ms, velocidad 0.85, sin agudos por encima de 5000 Hz)",
+          "seconds": 0.316,
           "recipes": []
         }
       ]
@@ -3745,7 +3735,7 @@
     },
     {
       "id": "tideFall",
-      "about": "Baja la marea (T-089): el agua que se retira, sorda, y un tono grave que cae (elegido por Carmine, 23 dic 2026)",
+      "about": "Baja la marea (T-089): el agua que se retira y un bostezo de burbujas que cae (elegido por Carmine, 23 dic 2026, tras probar el agua sorda)",
       "spec": {
         "bus": "world",
         "volume": 0.7,
@@ -3758,29 +3748,16 @@
       "pick": [
         {
           "url": "audio/tideFall",
-          "source": "Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 200-1400 ms, sin agudos por encima de 1800 Hz) + Kenney Digital Audio: `phaserDown2.ogg` (recortado 0-700 ms, velocidad 0.7, sin agudos por encima de 1600 Hz, -14 dB)",
-          "seconds": 1.18
+          "source": "jsfxr: receta `ebb` + jsfxr: receta `voiceBubble` (velocidad 0.6, -8 dB, +420 ms) + jsfxr: receta `voiceBubble` (velocidad 0.48, -10 dB, +640 ms)",
+          "seconds": 1.161
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/tideFall/1",
-          "source": "jsfxr: receta `ebb` + jsfxr: receta `voiceBubble` (velocidad 0.6, -8 dB, +420 ms) + jsfxr: receta `voiceBubble` (velocidad 0.48, -10 dB, +640 ms)",
-          "seconds": 1.161,
-          "recipes": [
-            {
-              "name": "ebb",
-              "code": "8LRswF1ChR8xogd2MdZeL3yLJkcGnxgdBTPDVQb2V5HwF7Ty87Sd2qfYm5Svm7fkAy5HiuurBdMD9hvW7CwChwr4vWrkGjLSpu7dtHr1QD4RGmJBZq5wFa2K1"
-            },
-            {
-              "name": "voiceBubble",
-              "code": "57uBnWV6nyhNotSYWGYFEsAXQwKr1sDd526QL5jz4o3h16bKC8qskH4BJTmQy9jgkgHegTsEHQUZiLAGaGK8gresxCDRf1hAz2UqEX32UdaeeE4EQ22y1VGST"
-            },
-            {
-              "name": "voiceBubble",
-              "code": "57uBnWV6nyhNotSYWGYFEsAXQwKr1sDd526QL5jz4o3h16bKC8qskH4BJTmQy9jgkgHegTsEHQUZiLAGaGK8gresxCDRf1hAz2UqEX32UdaeeE4EQ22y1VGST"
-            }
-          ]
+          "source": "Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 200-1400 ms, sin agudos por encima de 1800 Hz) + Kenney Digital Audio: `phaserDown2.ogg` (recortado 0-700 ms, velocidad 0.7, sin agudos por encima de 1600 Hz, -14 dB)",
+          "seconds": 1.18,
+          "recipes": []
         },
         {
           "url": "audio-lab/candidatos/tideFall/2",
@@ -4166,7 +4143,7 @@
     },
     {
       "id": "rebootDark",
-      "about": "Se va la luz (T-100): un aparato que se apaga y se queda sin fuerza, y vuelve a arrancar. Dura lo que el fundido, un segundo",
+      "about": "Se va la luz (T-100): un golpe grave y sordo, algo que se encoge y, al volver la luz, se abre. Dura lo que el fundido, un segundo (elegido por Carmine, 23 dic 2026)",
       "spec": {
         "bus": "world",
         "volume": 0.75,
@@ -4179,8 +4156,8 @@
       "pick": [
         {
           "url": "audio/rebootDark",
-          "source": "Kenney Interface Sounds: `switch_004.ogg` (velocidad 0.6) + Kenney Sci-Fi Sounds: `spaceEngineLow_002.ogg` (recortado 0-520 ms, velocidad 0.8, sin agudos por encima de 900 Hz, -6 dB) + Kenney Digital Audio: `phaserDown3.ogg` (recortado 0-460 ms, velocidad 0.55, sin agudos por encima de 1600 Hz, -11 dB) + Kenney Sci-Fi Sounds: `forceField_001.ogg` (recortado 0-560 ms, velocidad 0.9, -12 dB, +420 ms)",
-          "seconds": 0.999
+          "source": "Kenney Sci-Fi Sounds: `lowFrequency_explosion_000.ogg` (recortado 0-600 ms, velocidad 0.8, sin agudos por encima de 600 Hz, -6 dB) + Kenney Interface Sounds: `minimize_006.ogg` (velocidad 0.6, -6 dB) + Kenney Interface Sounds: `maximize_006.ogg` (velocidad 0.6, -10 dB, +480 ms)",
+          "seconds": 1.086
         }
       ],
       "alternatives": [
@@ -4192,8 +4169,8 @@
         },
         {
           "url": "audio-lab/candidatos/rebootDark/2",
-          "source": "Kenney Sci-Fi Sounds: `lowFrequency_explosion_000.ogg` (recortado 0-600 ms, velocidad 0.8, sin agudos por encima de 600 Hz, -6 dB) + Kenney Interface Sounds: `minimize_006.ogg` (velocidad 0.6, -6 dB) + Kenney Interface Sounds: `maximize_006.ogg` (velocidad 0.6, -10 dB, +480 ms)",
-          "seconds": 1.086,
+          "source": "Kenney Interface Sounds: `switch_004.ogg` (velocidad 0.6) + Kenney Sci-Fi Sounds: `spaceEngineLow_002.ogg` (recortado 0-520 ms, velocidad 0.8, sin agudos por encima de 900 Hz, -6 dB) + Kenney Digital Audio: `phaserDown3.ogg` (recortado 0-460 ms, velocidad 0.55, sin agudos por encima de 1600 Hz, -11 dB) + Kenney Sci-Fi Sounds: `forceField_001.ogg` (recortado 0-560 ms, velocidad 0.9, -12 dB, +420 ms)",
+          "seconds": 0.999,
           "recipes": []
         }
       ]
@@ -4370,7 +4347,7 @@
     },
     {
       "id": "nimdaAfoot",
-      "about": "Nimda se queda sin puertas y sale a pie (T-094): la puerta que se abre, un bote y el golpe sordo al caer al suelo (elegido por Carmine, 23 dic 2026)",
+      "about": "Nimda se queda sin puertas y sale a pie (T-094): el manojo de llaves al suelo y muchos zapatitos que echan a andar (elegido por Carmine, 23 dic 2026, tras probar la puerta y el bote)",
       "spec": {
         "bus": "world",
         "volume": 0.8,
@@ -4383,16 +4360,21 @@
       "pick": [
         {
           "url": "audio/nimdaAfoot",
-          "source": "Kenney RPG Audio: `doorOpen_1.ogg` (velocidad 0.85) + jsfxr: receta `boing` (-8 dB, +160 ms) + Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (velocidad 0.8, +480 ms)",
-          "seconds": 1.191
+          "source": "Kenney RPG Audio: `handleCoins2.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactMetal_medium_001.ogg` (velocidad 0.8, -10 dB, +140 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (velocidad 1.25, -4 dB, +420 ms) + Kenney Impact Sounds: `footstep_wood_001.ogg` (velocidad 1.25, -4 dB, +505 ms) + Kenney Impact Sounds: `footstep_wood_002.ogg` (velocidad 1.25, -4 dB, +590 ms) + Kenney Impact Sounds: `footstep_wood_003.ogg` (velocidad 1.25, -4 dB, +675 ms) + Kenney Impact Sounds: `footstep_wood_004.ogg` (velocidad 1.25, -4 dB, +760 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (velocidad 1.25, -4 dB, +845 ms)",
+          "seconds": 1.018
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/nimdaAfoot/1",
-          "source": "Kenney RPG Audio: `handleCoins2.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactMetal_medium_001.ogg` (velocidad 0.8, -10 dB, +140 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (velocidad 1.25, -4 dB, +420 ms) + Kenney Impact Sounds: `footstep_wood_001.ogg` (velocidad 1.25, -4 dB, +505 ms) + Kenney Impact Sounds: `footstep_wood_002.ogg` (velocidad 1.25, -4 dB, +590 ms) + Kenney Impact Sounds: `footstep_wood_003.ogg` (velocidad 1.25, -4 dB, +675 ms) + Kenney Impact Sounds: `footstep_wood_004.ogg` (velocidad 1.25, -4 dB, +760 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (velocidad 1.25, -4 dB, +845 ms)",
-          "seconds": 1.018,
-          "recipes": []
+          "source": "Kenney RPG Audio: `doorOpen_1.ogg` (velocidad 0.85) + jsfxr: receta `boing` (-8 dB, +160 ms) + Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (velocidad 0.8, +480 ms)",
+          "seconds": 1.191,
+          "recipes": [
+            {
+              "name": "boing",
+              "code": "57uBnWgpsMuHdwQQgKWeB2kU48CzjvzZudqJpztTqimnhTjGiQK1fpLdp687MqDzGSJHZLYh34aTaxuqeso8mSNEd9poaY5qcFmnNUjzYLcjrHXKGwp2j34B1"
+            }
+          ]
         },
         {
           "url": "audio-lab/candidatos/nimdaAfoot/2",

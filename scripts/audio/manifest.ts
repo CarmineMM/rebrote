@@ -423,9 +423,9 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     alternatives: [rpg('chop', { rate: 0.75 }), impact('footstep_snow_004', { rate: 0.75 })],
   },
   lidHit: {
-    about: 'Semilla normal que da a Lid (T-098): hierro macizo y sordo, sin el hueco del escudo del Brick (tres variantes)',
-    pick: [0, 1, 2].map((i) => impact(`impactMetal_medium_00${i}`, { rate: 0.85, lengthMs: 320, fadeOutMs: 200, lowpassHz: 5000 })),
-    alternatives: [impact('impactMetal_heavy_000', { lengthMs: 320, fadeOutMs: 200 }), impact('impactMining_000', { rate: 1.1 })],
+    about: 'Semilla normal que da a Lid (T-098): un golpe de pico en el hierro, macizo, sin el hueco del escudo del Brick (elegido por Carmine, 23 dic 2026)',
+    pick: impact('impactMining_000', { rate: 1.1 }),
+    alternatives: [impact('impactMetal_heavy_000', { lengthMs: 320, fadeOutMs: 200 }), impact('impactMetal_medium_000', { rate: 0.85, lengthMs: 320, fadeOutMs: 200, lowpassHz: 5000 })],
   },
   lidFall: {
     about: 'Cae Lid (T-098): su tapa de alcantarilla da en el suelo de canto, rueda y se tumba bailando',
@@ -761,10 +761,10 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   tideFall: {
-    about: 'Baja la marea (T-089): el agua que se retira, sorda, y un tono grave que cae (elegido por Carmine, 23 dic 2026)',
-    pick: [scifi('thrusterFire_000', { startMs: 200, lengthMs: 1200, fadeInMs: 40, fadeOutMs: 900, lowpassHz: 1800 }), digital('phaserDown2', { rate: 0.7, lengthMs: 700, fadeOutMs: 400, gainDb: -14, lowpassHz: 1600 })],
+    about: 'Baja la marea (T-089): el agua que se retira y un bostezo de burbujas que cae (elegido por Carmine, 23 dic 2026, tras probar el agua sorda)',
+    pick: [sfxr('ebb'), sfxr('voiceBubble', { rate: 0.6, delayMs: 420, gainDb: -8 }), sfxr('voiceBubble', { rate: 0.48, delayMs: 640, gainDb: -10 })],
     alternatives: [
-      [sfxr('ebb'), sfxr('voiceBubble', { rate: 0.6, delayMs: 420, gainDb: -8 }), sfxr('voiceBubble', { rate: 0.48, delayMs: 640, gainDb: -10 })],
+      [scifi('thrusterFire_000', { startMs: 200, lengthMs: 1200, fadeInMs: 40, fadeOutMs: 900, lowpassHz: 1800 }), digital('phaserDown2', { rate: 0.7, lengthMs: 700, fadeOutMs: 400, gainDb: -14, lowpassHz: 1600 })],
       [sfxr('surf', { rate: 0.85, lowpassHz: 1700, gainDb: -2 }), sfxr('womp', { rate: 0.8, delayMs: 300, gainDb: -12 })],
     ],
   },
@@ -841,16 +841,16 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   rebootDark: {
-    about: 'Se va la luz (T-100): un aparato que se apaga y se queda sin fuerza, y vuelve a arrancar. Dura lo que el fundido, un segundo',
-    pick: [
-      ui('switch_004', { rate: 0.6 }),
-      scifi('spaceEngineLow_002', { rate: 0.8, lengthMs: 520, fadeOutMs: 420, gainDb: -6, lowpassHz: 900 }),
-      digital('phaserDown3', { rate: 0.55, lengthMs: 460, fadeOutMs: 260, gainDb: -11, lowpassHz: 1600 }),
-      scifi('forceField_001', { rate: 0.9, delayMs: 420, lengthMs: 560, fadeInMs: 260, fadeOutMs: 260, gainDb: -12 }),
-    ],
+    about: 'Se va la luz (T-100): un golpe grave y sordo, algo que se encoge y, al volver la luz, se abre. Dura lo que el fundido, un segundo (elegido por Carmine, 23 dic 2026)',
+    pick: [scifi('lowFrequency_explosion_000', { rate: 0.8, lengthMs: 600, fadeOutMs: 460, gainDb: -6, lowpassHz: 600 }), ui('minimize_006', { rate: 0.6, gainDb: -6 }), ui('maximize_006', { rate: 0.6, delayMs: 480, gainDb: -10 })],
     alternatives: [
       [ui('switch_004', { rate: 0.6 }), digital('lowDown', { rate: 0.6, gainDb: -7, lowpassHz: 1400 }), scifi('forceField_000', { rate: 1.1, delayMs: 420, lengthMs: 520, fadeInMs: 240, fadeOutMs: 240, gainDb: -13 })],
-      [scifi('lowFrequency_explosion_000', { rate: 0.8, lengthMs: 600, fadeOutMs: 460, gainDb: -6, lowpassHz: 600 }), ui('minimize_006', { rate: 0.6, gainDb: -6 }), ui('maximize_006', { rate: 0.6, delayMs: 480, gainDb: -10 })],
+      [
+        ui('switch_004', { rate: 0.6 }),
+        scifi('spaceEngineLow_002', { rate: 0.8, lengthMs: 520, fadeOutMs: 420, gainDb: -6, lowpassHz: 900 }),
+        digital('phaserDown3', { rate: 0.55, lengthMs: 460, fadeOutMs: 260, gainDb: -11, lowpassHz: 1600 }),
+        scifi('forceField_001', { rate: 0.9, delayMs: 420, lengthMs: 560, fadeInMs: 260, fadeOutMs: 260, gainDb: -12 }),
+      ],
     ],
   },
   rebootRise: {
@@ -905,14 +905,14 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   nimdaAfoot: {
-    about: 'Nimda se queda sin puertas y sale a pie (T-094): la puerta que se abre, un bote y el golpe sordo al caer al suelo (elegido por Carmine, 23 dic 2026)',
-    pick: [rpg('doorOpen_1', { rate: 0.85 }), sfxr('boing', { delayMs: 160, gainDb: -8 }), impact('impactSoft_heavy_001', { delayMs: 480, rate: 0.8 })],
+    about: 'Nimda se queda sin puertas y sale a pie (T-094): el manojo de llaves al suelo y muchos zapatitos que echan a andar (elegido por Carmine, 23 dic 2026, tras probar la puerta y el bote)',
+    pick: [
+      rpg('handleCoins2', { rate: 0.8 }),
+      impact('impactMetal_medium_001', { rate: 0.8, delayMs: 140, gainDb: -10 }),
+      ...[0, 1, 2, 3, 4, 5].map((i) => impact(`footstep_wood_00${i % 5}`, { rate: 1.25, delayMs: 420 + i * 85, gainDb: -4 })),
+    ],
     alternatives: [
-      [
-        rpg('handleCoins2', { rate: 0.8 }),
-        impact('impactMetal_medium_001', { rate: 0.8, delayMs: 140, gainDb: -10 }),
-        ...[0, 1, 2, 3, 4, 5].map((i) => impact(`footstep_wood_00${i % 5}`, { rate: 1.25, delayMs: 420 + i * 85, gainDb: -4 })),
-      ],
+      [rpg('doorOpen_1', { rate: 0.85 }), sfxr('boing', { delayMs: 160, gainDb: -8 }), impact('impactSoft_heavy_001', { delayMs: 480, rate: 0.8 })],
       [impact('impactBell_heavy_000', { rate: 0.7, lengthMs: 900, fadeOutMs: 500, gainDb: -6 }), ...[0, 1, 2, 3].map((i) => impact(`footstep_wood_00${i}`, { rate: 1.1, delayMs: 260 + i * 110 }))],
     ],
   },
