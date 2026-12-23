@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { MUSIC, MUSIC_TRACKS, MUSIC_TRACK_IDS } from '../config/music';
 import { MUSIC_URL_PATTERN } from '../../pwa/manifest';
-import { allMusicPaths, musicFileKey, musicPath, staleMusic } from './musicUrls';
+import { allMusicPaths, musicFileKey, musicPath } from './musicUrls';
+import { staleUrls } from './offlineFiles';
 
 describe('direcciones de la musica para jugar sin conexion (T-015, U-05)', () => {
   it('cada pista lleva su huella, distinta de las demas y siempre la misma', () => {
@@ -27,7 +28,7 @@ describe('direcciones de la musica para jugar sin conexion (T-015, U-05)', () =>
 
   it('lo guardado de otra huella sobra; lo de ahora, no', () => {
     const now = 'https://x/audio/musica/round.ogg?v=nueva';
-    expect(staleMusic([now, 'https://x/audio/musica/round.ogg?v=vieja', 'https://x/audio/musica/round.ogg'], [now])).toEqual([
+    expect(staleUrls([now, 'https://x/audio/musica/round.ogg?v=vieja', 'https://x/audio/musica/round.ogg'], [now])).toEqual([
       'https://x/audio/musica/round.ogg?v=vieja',
       'https://x/audio/musica/round.ogg',
     ]);

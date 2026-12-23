@@ -336,6 +336,8 @@ export const es = {
     sfxVolumeHelp: 'Disparos, monedas, explosiones y botones.',
     musicVolume: 'Música',
     musicVolumeHelp: 'De fondo, en los menús, las rondas y los jefes.',
+    voiceVolume: 'Voces',
+    voiceVolumeHelp: 'Quien narra las cinemáticas.',
     screen: 'Pantalla',
     fullscreen: 'Pantalla completa',
     fullscreenHelp: 'Oculta las barras del navegador.',
@@ -2225,6 +2227,9 @@ export const es = {
     musicTitle: (title: string) => `«${title}»`,
     musicBy: (author: string) => `de ${author}`,
     musicFor: { menu: 'menús', round: 'rondas', boss: 'jefes', heroic: 'historia', journey: 'rondas del viaje', city: 'rondas de la ciudad', cityBoss: 'jefes de la ciudad' },
+    /** Voces grabadas de las cinematicas (T-104). */
+    boxerVoice: 'Voz de Boxer',
+    boxerVoiceValue: 'Generada con IA (Gemini)',
     tech: 'Hecho con',
     thanks: '¡Gracias por jugar!',
     legal:

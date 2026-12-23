@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
-import { MANIFEST, MUSIC_CACHE, MUSIC_URL_PATTERN, PRECACHE_GLOBS, PRECACHE_MAX_BYTES } from './src/pwa/manifest.ts';
+import { MANIFEST, MUSIC_CACHE, MUSIC_URL_PATTERN, NARRATION_CACHE, NARRATION_URL_PATTERN, PRECACHE_GLOBS, PRECACHE_MAX_BYTES } from './src/pwa/manifest.ts';
 
 export default defineConfig({
   plugins: [
@@ -27,6 +27,12 @@ export default defineConfig({
             urlPattern: MUSIC_URL_PATTERN,
             handler: 'CacheFirst',
             options: { cacheName: MUSIC_CACHE, cacheableResponse: { statuses: [200] } },
+          },
+          // Las voces de las cinematicas (T-104), igual: las baja el juego cuando van a hacer falta.
+          {
+            urlPattern: NARRATION_URL_PATTERN,
+            handler: 'CacheFirst',
+            options: { cacheName: NARRATION_CACHE, cacheableResponse: { statuses: [200] } },
           },
         ],
       },

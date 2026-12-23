@@ -1,11 +1,12 @@
 /**
- * Ajustes del jugador (ADR-0006, ADR-0007, T-011, T-013, T-014 y T-015): idioma, volumen de efectos y de musica,
+ * Ajustes del jugador (ADR-0006, ADR-0007, T-011, T-013, T-014, T-015 y T-104): idioma, volumen de efectos, de musica y de voces,
  * pantalla completa, calidad grafica, tours de ayuda y FPS. Los mismos en el menu de inicio ("Opciones") y en el de pausa
  * ("Ajustes"). En Opciones van primero los del jugador (su nombre, T-033), que no son del aparato.
  *
  * `SettingsPanel` incluye el idioma; `LanguagePicker` es el selector.
  */
 import type { CSSProperties, ReactNode, RefObject } from 'react';
+import { narration } from '../game/audio/narration';
 import { sfx } from '../game/audio/sfx';
 import { LANGUAGES, LANGUAGE_NAMES, formatPercent, type Language } from '../i18n';
 import { QUALITY_LEVELS, type QualityLevel, type QualitySetting } from '../game/view/quality';
@@ -61,13 +62,19 @@ export function SettingsPanel({ titleId, firstButton, title, backLabel, settings
 
       <section className="settings-section">
         <h3>{t.settings.sound}</h3>
-        <VolumeSlider label={t.settings.sfxVolume} help={t.settings.sfxVolumeHelp} value={settings.sfxVolume} onChange={(sfxVolume) => onChange({ sfxVolume })} />
+        <VolumeSlider label={t.settings.sfxVolume} help={t.settings.sfxVolumeHelp} value={settings.sfxVolume} onChange={(sfxVolume) => onChange({ sfxVolume })} sample={() => sfx.preview('coin')} />
         <VolumeSlider
           label={t.settings.musicVolume}
           help={t.settings.musicVolumeHelp}
           value={settings.musicVolume}
           onChange={(musicVolume) => onChange({ musicVolume })}
-          silent
+        />
+        <VolumeSlider
+          label={t.settings.voiceVolume}
+          help={t.settings.voiceVolumeHelp}
+          value={settings.voiceVolume}
+          onChange={(voiceVolume) => onChange({ voiceVolume })}
+          sample={() => void narration.sample(settings.language)}
         />
       </section>
 
@@ -146,17 +153,16 @@ interface VolumeSliderProps {
   /** De 0 a 100. */
   value: number;
   onChange: (value: number) => void;
-  /** Sin muestra al soltarlo: la musica (T-015) ya suena de fondo y se oye cambiar. */
-  silent?: boolean;
+  /** Suena al soltarlo, con el volumen nuevo. La musica (T-015) no la lleva: ya suena de fondo y se oye cambiar. */
+  sample?: () => void;
 }
 
 /**
- * Volumen de 0 a 100 (T-014). Al soltarlo suena una muestra con el volumen nuevo, por el canal de los menus: se oye
- * tambien con el juego en pausa. El de la musica no la lleva: se oye la propia musica.
+ * Volumen de 0 a 100 (T-014). Al soltarlo suena una muestra con el volumen nuevo, que se oye tambien con el juego en
+ * pausa: una moneda o, en las voces (T-104), la primera frase de Boxer. El de la musica no la lleva.
  */
-function VolumeSlider({ label, help, value, onChange, silent = false }: VolumeSliderProps) {
+function VolumeSlider({ label, help, value, onChange, sample }: VolumeSliderProps) {
   const shown = formatPercent(value / 100);
-  const preview = silent ? undefined : () => sfx.preview('coin');
   return (
     <label className="volume">
       <span className="volume-text">
@@ -174,8 +180,8 @@ function VolumeSlider({ label, help, value, onChange, silent = false }: VolumeSl
           aria-valuetext={shown}
           style={{ '--fill': `${value}%` } as CSSProperties}
           onChange={(e) => onChange(Number(e.target.value))}
-          onPointerUp={preview}
-          onKeyUp={preview}
+          onPointerUp={sample}
+          onKeyUp={sample}
         />
         <output className="volume-value">{shown}</output>
       </span>

@@ -6,9 +6,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## scripts/audio/
 
-- `build.ts`: Fabrica los efectos de sonido (T-014, ADR-0013) y la musica de fondo (T-015, `music.ts`): `npm run audio`.
+- `build.ts`: Fabrica los efectos de sonido (T-014, ADR-0013), la musica de fondo (T-015, `music.ts`) y las voces (T-104, `narration.ts`): `npm run audio`.
 - `manifest.ts`: Fuente de cada efecto de sonido (`MANIFEST`, T-014) y de cada pista de musica (`MUSIC_MANIFEST`, T-015): de donde sale, la elegida y sus alternativas.
 - `music.ts`: Fabrica la musica de fondo (T-015) dentro de `npm run audio` (`build.ts` llama a `buildMusic`).
+- `narration.ts`: Fabrica las voces de las cinematicas (T-104) dentro de `npm run audio` (`build.ts` llama a `buildNarration`).
+- `narrationManifest.ts`: El guion grabado de las voces (T-104, ADR-0032): que frase dice cada original de `audio-lab/voces/`, y quien.
 - `sfxr.ts`: Recetas de jsfxr (T-014, S-01): lo digital de los virus y de Creeper.
 
 ## scripts/icons/
@@ -146,6 +148,9 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `music.ts`: El unico que reproduce la musica de fondo (T-015).
 - `musicCues.ts`: Que musica suena en cada momento (T-015), sin Web Audio: asi se prueba con Vitest.
 - `musicUrls.ts`: Direcciones de la musica (T-015, U-05), sin Web Audio ni navegador: asi se prueban con Vitest.
+- `narration.ts`: El unico que reproduce las voces grabadas de las cinematicas (T-104, ADR-0032).
+- `narrationCues.ts`: Las reglas de las voces grabadas de las cinematicas (T-104, ADR-0032), sin Web Audio: que frase hay, cuando habla y cuando calla, cuando pasa de plano, como baja la musica y que se prepara.
+- `offlineFiles.ts`: Descarga los archivos de audio grandes (la musica, T-015, y las voces, T-104) y los guarda para jugar sin conexion.
 - `sfx.ts`: El unico que reproduce sonidos (T-014, ADR-0013).
 - `voices.ts`: Lo que decide si un efecto suena y como (T-014, ADR-0013), sin Web Audio: asi se prueba con Vitest.
 
@@ -154,6 +159,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `audio.ts`: Efectos de sonido (T-014, ADR-0013): cada efecto, su volumen y cuanto puede repetirse.
 - `balance.ts`: Todos los numeros de balance (regla 2): este archivo y su carpeta `balance/`, un archivo por tema (T-059).
 - `music.ts`: Musica de fondo (T-015): las pistas, sus creditos y como se mezclan.
+- `narration.ts`: Voces grabadas de las cinematicas (T-104, ADR-0032): el ritmo de cada voz y como se mezclan con la musica.
+- `narrationLines.ts`: Lo que dura y donde calla cada voz grabada (T-104).
 - `support.ts`: Apoyar el proyecto (T-044, BT-01 y BT-02): a donde llevan los botones del aviso de beta.
 
 ## src/game/config/balance/
@@ -552,7 +559,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `RouteScenery.tsx`: Decorado de la ruta de brotes (T-019, T-058): el suelo de cada tramo, la valla del refugio, la puerta entre tramos y los rotulos.
 - `SeedIcon.tsx`: Icono de las semillas (T-020): una semilla parda con un brote verde.
 - `SeedsEarned.tsx`: Semillas de la partida (T-020, `SeedsEarned`): lo cobrado y de donde sale, en la victoria y en la derrota, con el saldo nuevo.
-- `SettingsPanel.tsx`: Ajustes del jugador (ADR-0006, ADR-0007, T-011, T-013, T-014 y T-015): idioma, volumen de efectos y de musica, pantalla completa, calidad grafica, tours de ayuda y FPS.
+- `SettingsPanel.tsx`: Ajustes del jugador (ADR-0006, ADR-0007, T-011, T-013, T-014, T-015 y T-104): idioma, volumen de efectos, de musica y de voces, pantalla completa, calidad grafica, tours de ayuda y FPS.
 - `ShopIcon.tsx`: Icono del Laboratorio de Patty (T-036; antes, el puesto de la tienda de T-022): un tarro de la despensa con su tapa de corcho y un brote que brilla dentro.
 - `SpeedButton.tsx`: Velocidad del juego (T-048, VJ-03): un boton redondo junto a la pausa que pasa a la velocidad siguiente y ensena siempre la de ahora ("×1", "×1,5", "×2").
 - `TitleScreen.tsx`: Menu de inicio (T-011): el titulo (`TitleScreen`, con `TitleLogo`) y el menu (`TitleMenu`) con Continuar, Invernadero, Opciones, Creditos, jugadores y la ayuda para instalar, segun lo guardado y el progreso del jugador activo.
@@ -573,8 +580,9 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `useLandscapeOnly.ts`: Pantalla tactil en vertical (ADR-0011): un movil o una tableta de pie.
 - `useMusic.ts`: Musica de fondo (T-015): le cuenta al motor donde esta el jugador.
 - `usePwa.ts`: El juego instalable en React (T-029, ADR-0021): `useInstallOffer` dice que boton de instalar toca y `useUpdateWhenIdle` aplica una version nueva cuando el jugador esta en la portada y sin escribir.
-- `useSettings.ts`: Los ajustes del aparato (`Settings`, `useSettings`): calidad grafica, fps, pantalla completa, idioma (el del navegador al principio), volumen de efectos y de musica y ayuda; se guardan en `rebrote.ajustes`, fuera del perfil (regla 13).
+- `useSettings.ts`: Los ajustes del aparato (`Settings`, `useSettings`): calidad grafica, fps, pantalla completa, idioma, volumenes y ayuda.
 - `useSnugText.ts`: Ajusta un texto de varias lineas a su linea mas larga, para que su tarjeta no deje un hueco a la derecha.
+- `useStorySound.ts`: La musica de fondo y las voces de las cinematicas (T-015, T-049, T-104), segun donde esta el jugador: le pasa a cada motor lo que debe sonar y lo que conviene preparar.
 - `useText.ts`: Los hooks del idioma en curso (T-011): `useLanguage` y `useText`, que dan el diccionario de `src/i18n/` y vuelven a pintar el componente al cambiar de idioma.
 
 ## src/ui/beta/
@@ -611,7 +619,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/ui/story/
 
 - `BoardRemarks.tsx`: Lo que se dice en el tablero sin parar el juego (`BoardRemarks`): los comentarios de la historia (T-043, `useRemark`), el regalo de los recaderos del Refugio (T-077, `useRunnerGift`) y la ayuda de Boxer contra Brain (`useBoxerHelp`).
-- `CinematicOverlay.tsx`: La cinematica en pantalla (T-049, `CinematicOverlay`): el lienzo, el titulo de la escena y la franja con la narracion de Boxer, con el texto letra a letra (`captionParts`).
+- `CinematicOverlay.tsx`: La cinematica en pantalla (T-049, `CinematicOverlay`): el lienzo, el titulo de la escena y la franja con la narracion de Boxer, con el texto letra a letra (`captionParts`) o al paso de su voz grabada (`useNarration`, T-104).
 - `GiftBubble.tsx`: Un regalo de monedas en pantalla (`GiftBubble`): el de los recaderos del Refugio (T-077), que traen Patty o Ada en la preparacion, y la ayuda de Boxer contra Brain (`core/boxerHelp.ts`), en pleno ataque.
 - `Portrait.tsx`: Los personajes en la interfaz (T-031, T-032): los fotogramas del retrato, la cara que habla y parpadea, y el retrato pequeno y redondo (`Cameo`) que sale en los tours, en los avisos de desbloqueo y en la ficha del jefe.
 - `RemarkBubble.tsx`: Comentario de la historia en pantalla (T-043, HG-01, `RemarkBubble`): el retrato redondo de quien habla en una esquina de abajo y un bocadillo pequeno con su frase, letra a letra y con su voz.
@@ -621,6 +629,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `stories.ts`: Las vinetas de la historia (T-031, ADR-0019): que secuencias hay, quien dice cada vineta y con que cara, y cuando sale cada secuencia.
 - `typewriter.ts`: Ritmo del texto de las viñetas (T-031, Y-07): sale letra a letra, con una pausa tras cada signo que corta la frase, y un toque lo completa de golpe.
 - `useBoardGift.ts`: Pone en el tablero los regalos de monedas que esperan en la partida (`useBoardGift`): el de los recaderos del Refugio en la preparacion (T-077, `useRunnerGift`) y la ayuda de Boxer contra Brain en pleno ataque (`useBoxerHelp`).
+- `useNarration.ts`: La voz grabada de un plano de una cinematica (T-104, ADR-0032): se la pide al motor cuando toca hablar, la para con la pausa, la corta al pasar de plano y baja la musica mientras habla.
 - `useRemark.ts`: Pone los comentarios de la historia en la preparacion de las rondas (T-043, `useRemark`): elige el que toca con `remarkAt`, lo apunta como visto al verse y lo retira al cerrarlo, acabarlo o empezar el ataque.
 - `useStory.ts`: Pone en marcha las vinetas de la historia (T-031, ADR-0019).
 

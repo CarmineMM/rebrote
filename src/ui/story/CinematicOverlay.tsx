@@ -1,6 +1,6 @@
 /**
  * La cinematica en pantalla (T-049, `CinematicOverlay`): el lienzo, el titulo de la escena y la franja con la narracion
- * de Boxer, con el texto letra a letra (`captionParts`).
+ * de Boxer, con el texto letra a letra (`captionParts`) o al paso de su voz grabada (`useNarration`, T-104).
  *
  * Pinta con `CinematicRenderer` (`render.ts`).
  */
@@ -20,16 +20,18 @@ import {
   autoAdvanceAt,
   beatsBetween,
   narrationDelay,
+  shotActionMs,
   startsScene,
   transitionInto,
   type Transition,
 } from '../../game/view/cinematic/shots';
 import { QUALITY_PROFILES, type QualityLevel } from '../../game/view/quality';
 import { NO_AUTO_FULLSCREEN } from '../useFullscreen';
-import { useText } from '../useText';
+import { useLanguage, useText } from '../useText';
 import { Cameo, SpokenText, reducedMotion, toneStyle, useSpeech } from './Portrait';
 import { cardText, isSpoken, stepText, type StoryId, type StoryStep } from './stories';
 import { typingDuration } from './typewriter';
+import { useNarration } from './useNarration';
 
 interface CinematicOverlayProps {
   story: StoryId;
@@ -50,6 +52,8 @@ interface CinematicOverlayProps {
   hidden?: boolean;
   /** Empieza el primer plano a estos ms, sin su transicion: la galeria lo usa para revisar un momento concreto. */
   startAt?: number;
+  /** Sin voz (T-104): la galeria enseña varias copias a la vez y solo habla una. */
+  mute?: boolean;
   onNext: () => void;
   onSkip: () => void;
 }
@@ -129,15 +133,17 @@ interface Clock {
 /**
  * Una cinematica de la historia (T-049, ADR-0027): planos de motion comic a pantalla completa que pinta un lienzo
  * (`CinematicRenderer`), con la narracion de quien habla en una franja abajo (MC-07): su retrato redondo, su nombre y el
- * texto letra a letra, sin voz: solo suena la musica. Cada paso de la secuencia es un plano; como en las viñetas (MC-06), un
+ * texto letra a letra. Si la secuencia tiene voces grabadas (T-104), se oye a quien narra: el texto y la boca van con la
+ * voz, y el plano pasa solo cuando se calla. Cada paso de la secuencia es un plano; como en las viñetas (MC-06), un
  * toque, un clic, Espacio o Intro completa el texto y el siguiente pasa de plano, mientras el plano sigue moviendose. Si la
  * cinematica avanza sola (`autoAdvance`, T-057), ademas pasa de plano sin tocar nada cuando ha dado tiempo a leerlo. Un
  * paso de rotulo (T-057) no lo dice nadie: su texto sale grande sobre el plano, como el rotulo de un tebeo, y la franja va
  * sin retrato. Un paso que si dice alguien puede llevar un rotulo detras (`card`, T-096): sale cuando ya lo ha dicho. "Saltar" (o Esc) la cierra entera. Con movimiento reducido, los planos salen quietos y solo cambian con
  * fundidos.
  */
-export function CinematicOverlay({ story, step, index, count, cinematic, name, quality, art, ai = AI_DESIGN, hidden = false, startAt = 0, onNext, onSkip }: CinematicOverlayProps) {
+export function CinematicOverlay({ story, step, index, count, cinematic, name, quality, art, ai = AI_DESIGN, hidden = false, startAt = 0, mute = false, onNext, onSkip }: CinematicOverlayProps) {
   const t = useText();
+  const language = useLanguage();
   const titleId = useId();
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -151,14 +157,19 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
   /** Quien lo dice; null en un rotulo, que no lo dice nadie (su texto no sale en la franja). */
   const spoken = isSpoken(step) ? step : null;
   const card = cardText(t, story, step);
-  // Sin voz: el narrador solo pone la cara (`speaker` no suena aqui). Un rotulo no se "dice": sale entero.
+  const narrated = useNarration({ story, step: step.id, language, text: spoken ? text : '', hidden, leaving, leaveMs: LEAVE_MS, mute });
+  // Sin voz grabada, el narrador solo pone la cara (`speaker` no suena aqui). Un rotulo no se "dice": sale entero.
   const speech = useSpeech({
     speaker: spoken?.speaker ?? 'boxer',
     text: spoken ? text : '',
     delayMs: narrationDelay(cinematic, index),
     paused: hidden || leaving,
     replay: `${story}:${step.id}`,
+    voice: narrated.voice,
   });
+  /** El bucle de dibujo lee la voz del plano en curso sin volver a empezar. */
+  const narration = useRef(narrated);
+  narration.current = narrated;
   const last = index + 1 >= count;
   /** A los cuantos ms del plano pasa solo al siguiente, o null si espera un toque (T-057). */
   const autoAt = autoAdvanceAt(cinematic, index, spoken ? typingDuration(text) : 0);
@@ -255,7 +266,10 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
       setCaption(showCaption && scene ? scene : null);
       setTitled(shot?.caption !== undefined && (env.current.look.still || c.t >= shot.caption.at));
       const auto = autoNext.current;
-      if (auto.at !== null && auto.index === c.index && c.t >= auto.at && auto.fired !== c.index && !leaving) {
+      narration.current.mix();
+      // Con voz, manda cuando se calla (VZ-04); sin ella, lo que diga la cinematica.
+      const goes = narration.current.advances(c.t, shot ? shotActionMs(shot) : 0) ?? (auto.at !== null && c.t >= auto.at);
+      if (goes && auto.index === c.index && auto.fired !== c.index && !leaving) {
         auto.fired = c.index;
         goOn.current();
       }
