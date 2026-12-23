@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: {},
+    comingBoss: { sasser: 'Sasser' },
   },
 
   title: {
@@ -407,6 +407,16 @@ export const en: Dictionary = {
         'Nimda is getting ready! A door in every lane: whatever you plant on the marks pushes them away',
         'The last one! Hit Nimda while it peeks out: every door you close on it stays closed',
       ],
+      sasser: [
+        "City bugs. Don't let level 1 fool you: they hit like yesterday's level 5s",
+        "Here comes Lid, with a cover on its back. It doesn't stop seeds, but it can take a lot: fire and three barrels",
+        'Here comes Sprayer, shooting gasoline from afar: a shield up front stops its squirts',
+        'The Brick is back, down the middle, with city bugs taking cover behind it: the crossbow and fire still reach them',
+        'Sasser is getting ready! The Cappers come in a row down all five lanes: leave none undefended',
+        'Two Bricks at once: the crossbow in their lanes, and mines for whoever comes behind',
+        'The biggest wave! Three Bricks, one down the middle and two on the outside: save something for the last ones',
+        "The last one! Sasser's escort: its Lids are the toughest yet, and reinforcements are right behind",
+      ],
     },
   },
 
@@ -671,6 +681,10 @@ export const en: Dictionary = {
       nimda: {
         line: "Watch out, Nimda's coming! In 2001 it didn't get in through one door: it used five. And a relative of Code Red had left one of them open.",
         card: "Nimda (2001) was a worm that didn't choose how to get in: it had five ways. It arrived in an email, through shared network folders, from visiting an infected website, through flaws in web servers, and through the back doors other worms had left open, like a relative of Code Red. Closing just one didn't help much: you had to close them all.",
+      },
+      sasser: {
+        line: "Watch out, Sasser's coming! In 2004 it got in all by itself, counted down 60 seconds and restarted your computer. And when it came back on, again.",
+        card: 'Sasser (2004) was a worm that got in through the network all by itself, without anyone opening anything: all it took was a computer that was on and not up to date. Once inside, it made a piece of the system fail, and the computer warned that it was about to shut down: it counted down 60 seconds and restarted. When it came back on, it started all over again. Anyone quick enough could stop it by typing a command before the countdown ended.',
       },
     },
     lines: {

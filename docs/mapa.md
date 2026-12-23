@@ -172,6 +172,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `plants.ts`: Numeros de las plantas (T-059, regla 2): disparadora, escudo, fusionar, subir de nivel, minas, fuego y hielo.
 - `powers.ts`: Numeros de los inventos (T-021, T-059, regla 2; en el codigo, poderes): cuantos se llevan, sus niveles, recolocar, granada y muro de hielo.
 - `refuge.ts`: Numeros del Refugio (T-075, regla 2): cuantos supervivientes trae Ada, el sitio y lo que cuesta ampliarlo, los puestos de cada oficio, cuantos supervivientes abren cada oficio y lo que da el semillero.
+- `sasserRounds.ts`: Guion del brote 10, Sasser (T-099): sus 8 rondas, las primeras calles de la ciudad, con Capper, Lid, Sprayer y el Brick.
 - `shop.ts`: Numeros del Laboratorio de Patty (T-022, T-023, T-059, regla 2; en el codigo, tienda): lo que cuesta fabricar y mejorar inventos, el nivel base de la disparadora y las investigaciones de la mesa de Patty y Ada (T-083).
 - `workshop.ts`: Numeros de los engranajes y del Taller de Ada (T-073, regla 2): la moneda permanente de los artilugios, cuanto da cada brote y lo que cuesta y da cada paso de las mejoras de la ballesta.
 
@@ -254,6 +255,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `doorBot.ts`: Lo que hacen los bots con las puertas en el cesped (T-093): no sembrar donde hay una abierta y, el que las empuja, alejarlas.
 - `nimda.sim.ts`: Simulacion del brote 9, Nimda, con sus puertas en el cesped (T-093) y su jefe (T-094), con bots: `npm run sim`.
 - `outbreaks.sim.ts`: Simulacion de los brotes con bots (T-026): no va con `npm test`, sino con `npm run sim`, porque tarda.
+- `sasser.sim.ts`: Simulacion del brote 10, Sasser, en preparacion (T-099), con bots: `npm run sim`.
 - `smelterBot.ts`: Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda.
 - `tideBot.ts`: Lo que sabe el bot de la simulacion contra Code Red, la Marea Roja (T-089): guardar una mina de hielo para la bajamar, que es cuando el hielo frena, y sembrarla donde alcance a mas tropas.
 

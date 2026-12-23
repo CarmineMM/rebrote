@@ -46,7 +46,7 @@ describe('brote 9 con su jefe (T-092 y T-094)', () => {
     expect(isOutbreakReady(NIMDA)).toBe(true);
     expect(outbreakFromParam('9')).toBe(NIMDA);
     expect(outbreakFromParam(NIMDA)).toBe(NIMDA);
-    expect(outbreakFromParam('10')).toBeNull();
+    expect(outbreakFromParam('10')).toBe('sasser');
   });
 
   it('se abre en la ruta al vencer a Code Red, y no antes; el aviso de beta pasa a salir tras vencerlo a el', () => {

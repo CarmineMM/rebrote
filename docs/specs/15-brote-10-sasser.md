@@ -2,7 +2,7 @@
 
 Diseño del 23 dic 2026. Abre la tercera parte, "La ciudad": sitio nuevo, tropas nuevas y un jefe que reinicia la pelea. Lo construyen T-097 a T-102. Lo marcado "propuesta" está por aprobar; los números son un punto de partida.
 
-**Estado:** diseñado, sin empezar.
+**Estado:** en preparación desde T-099 (0.33.7): sus 8 rondas se juegan con `?brote=10`, sin reinicios ni jefe.
 
 ## Idea
 
@@ -61,11 +61,11 @@ La primera idea era rebobinar: todas las tropas, vivas y caídas, volvían a don
 
 ## Tropas y niveles
 
-Las de T-091: la común, la acorazada, la que dispara de cerca y el Brick. La de larga distancia la estrena Blaster. Color de nacimiento, sin tinte.
+Las de T-091: la común, la acorazada, la que dispara de cerca y el Brick. La de larga distancia la estrena Blaster. Color de nacimiento, sin tinte (SS-05, cerrada). El brote lo presenta Ada (SS-04, cerrada).
 
 El nivel 1 de estas vale lo que el 5 de las de antes. El Brick va cuatro niveles por encima (LC-03).
 
-**Niveles (SS-03, propuesta; la regla 14 pide preguntarlos).** Con el brote 9 en los niveles 5 a 9, si Sasser empezara y acabara en el 1 sería un paseo. Propuesta: empezar en el 1, para conocerlas, y acabar en el 3, con la escolta en el 4.
+**Niveles (SS-03, cerrada por Carmine el 23 dic 2026).** Con el brote 9 en los niveles 5 a 9, si Sasser empezara y acabara en el 1 sería un paseo. Empieza en el 1, para conocerlas, y acaba en el 3, con la escolta en el 4.
 
 | Nivel de la ciudad | Multiplica la vida vieja por | Se parece al nivel viejo |
 |---|---|---|
@@ -75,7 +75,7 @@ El nivel 1 de estas vale lo que el 5 de las de antes. El Brick va cuatro niveles
 | 4 | 18,6 | 8 a 9 |
 | 5 | 28 | 9 a 10 |
 
-## Rondas (propuesta, SS-02)
+## Rondas (SS-02, cerrada por Carmine el 23 dic 2026)
 
 8 rondas y 700 monedas al empezar. Todo llega por la derecha.
 
@@ -87,8 +87,23 @@ El nivel 1 de estas vale lo que el 5 de las de antes. El Brick va cuatro niveles
 | 4 | Un Brick, y todas juntas | 34 | 2 | |
 | 5 | **Sasser asoma.** El primer reinicio | 37 | 2 y 3 | 1, a los 35 s |
 | 6 | Dos Bricks y dos reinicios | 40 | 2 y 3 | 2, a los 20 y a los 45 s |
-| 7 | La oleada grande, con tres Bricks | 50 | 3 | 2, a los 20 y a los 45 s |
-| 8 | Escolta, refuerzos y Sasser | 27 | 3; acorazadas, 4 | Los suyos |
+| 7 | La oleada grande, con tres Bricks | 49 | 3 | 2, a los 20 y a los 45 s |
+| 8 | Escolta, refuerzos y Sasser | 26 | 3; acorazadas, 4 | Los suyos |
+
+**Cuántas de cada (T-099, `sasserRounds.ts`):**
+
+| Ronda | Capper | Lid | Sprayer | Brick |
+|---|---|---|---|---|
+| 1 | 17 | | | |
+| 2 | 17 | 6 | | |
+| 3 | 17 | 4 | 6 | |
+| 4 | 20 | 6 | 7 | 1 |
+| 5 | 25 | 6 | 6 | |
+| 6 | 22 | 8 | 8 | 2 |
+| 7 | 30 | 8 | 8 | 3 |
+| 8 | 15 | 5 | 6 | |
+
+La 7 y la 8 tenían 50 y 27 en el diseño. Se quitó un Lid de cada una porque, con nivel base 5, los bots ganaban 86 de 96, y la task pide 9 de cada 10.
 
 ## El jefe: Sasser, el Apagón (propuesta, T-101)
 
@@ -117,6 +132,19 @@ En una copia aparte del repo, en 0.31.9, con las tropas nuevas como nivel 5 por 
 - **Subiendo los niveles hasta el 4,** el nivel base 6 baja al 43 % y el 7 al 93 %.
 - **Lo que no mide:** cancelar. El bot no apunta al jefe, así que cancela de rebote y, si se le quita esa opción, gana lo mismo. Si vale la pena cancelar solo se sabrá jugando.
 
+## Simulación del suelo (T-099, 0.33.7)
+
+El guion del juego, sin reinicios ni jefe (`src/game/sim/sasser.sim.ts`): es con lo que se compara T-100. El bot de siempre, 24 partidas por caso y el guion movido hasta un segundo.
+
+| Nivel base | Ganadas | Vidas al acabar | Duración |
+|---|---|---|---|
+| 5 | 24 de 24 | 3 | 13 min |
+| 6 | 24 de 24 | 3 | 11,6 min |
+| 7 | 24 de 24 | 3 | 11,2 min |
+| 8 | 24 de 24 | 3 | 11,1 min |
+
+Con el nivel base 5 y otras cuatro tandas de azar, 94 de 96: las dos derrotas, en la ronda 8.
+
 ## Historia
 
 - **Al empezar:** las viñetas de la llegada a la ciudad. Hay ventanas con luz amarilla: queda gente (T-102).
@@ -132,4 +160,4 @@ En una copia aparte del repo, en 0.31.9, con las tropas nuevas como nivel 5 por 
 
 ## Decisiones
 
-SS-01 a SS-05 en T-099, RE-01 a RE-05 en T-100, SS-06 a SS-10 en T-101, CT-01 a CT-03 en T-098 (cerradas el 23 dic 2026), TA-02 a TA-06 en T-097, LL-01 y LL-02 en T-102.
+SS-01 a SS-05 en T-099 (cerradas el 23 dic 2026), RE-01 a RE-05 en T-100, SS-06 a SS-10 en T-101, CT-01 a CT-03 en T-098 (cerradas el 23 dic 2026), TA-02 a TA-06 en T-097, LL-01 y LL-02 en T-102.

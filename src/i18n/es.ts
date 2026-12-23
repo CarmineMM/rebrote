@@ -43,9 +43,10 @@ export const es = {
      * T-026; Brain, el del brote 3, con T-039; Morris, el del brote 4, con T-042; Michelangelo, el del brote 5, con T-056
      * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063). Chernobyl, el del brote 7,
      * llego con T-080 (estuvo aqui desde T-078). Code Red, el del brote 8, llego con T-089 (estuvo
-     * aqui desde T-087). Nimda, el del brote 9, estuvo aqui de T-092 a T-094.
+     * aqui desde T-087). Nimda, el del brote 9, estuvo aqui de T-092 a T-094. Sasser, el del brote 10, esta aqui desde
+     * T-099 hasta que llegue con T-101.
      */
-    comingBoss: {} as Partial<Record<string, string>>,
+    comingBoss: { sasser: 'Sasser' } as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -513,6 +514,17 @@ export const es = {
         '¡Nimda se prepara! Una puerta en cada carril: lo que siembres en las marcas las aleja',
         '¡La última! Dale a Nimda cuando se asome: cada puerta que le cierras no vuelve a abrirse',
       ],
+      // T-099: el brote 10 en preparacion, sin reinicios (el aviso de la ronda 5 cambia con T-100) ni jefe (T-101).
+      sasser: [
+        'Bichos de ciudad. No te fíes del nivel 1: pegan como los de nivel 5 de ayer',
+        'Llega Lid, con su tapa a la espalda. No para las semillas, pero aguanta mucho: fuego y tres cañones',
+        'Llega Sprayer, y dispara gasolina desde lejos: un escudo delante para sus chorros',
+        'Vuelve el Brick, por el centro, con bichos de ciudad a cubierto detrás: la ballesta y el fuego les llegan',
+        '¡Sasser se prepara! Los Capper vienen en fila por los cinco carriles: no dejes ninguno sin defensa',
+        'Dos Bricks a la vez: la ballesta, en sus carriles, y las minas, para quien venga detrás',
+        '¡La oleada más grande! Tres Bricks, uno por el centro y dos por fuera: guarda algo para los últimos',
+        '¡La última! La escolta de Sasser: sus Lid son los que más aguantan, y detrás llegan refuerzos',
+      ],
     },
   },
 
@@ -868,6 +880,11 @@ export const es = {
       nimda: {
         line: '¡Ojo, que viene Nimda! En 2001 no entraba por una puerta: entraba por cinco. Y una se la había dejado abierta un pariente de Code Red.',
         card: 'Nimda (2001) fue un gusano que no elegía por dónde entrar: tenía cinco caminos. Llegaba en un correo, por las carpetas compartidas de la red, al visitar una web infectada, por los fallos de los servidores web y por las puertas traseras que habían dejado abiertas otros gusanos, como un pariente de Code Red. Cerrar una sola no servía de mucho: había que cerrarlas todas.',
+      },
+      // T-099: el brote 10. Sale en la ronda 5. Sin contar quien lo hizo, su pais ni a quien afecto (SS-01).
+      sasser: {
+        line: '¡Ojo, que viene Sasser! En 2004 no hacía falta abrir nada: entraba solo, contaba 60 segundos y te reiniciaba el equipo. Y al encenderlo, otra vez.',
+        card: 'Sasser (2004) fue un gusano que entraba solo por la red, sin que nadie abriera nada: bastaba con tener el equipo encendido y sin actualizar. Al entrar hacía fallar una pieza del sistema, y el equipo avisaba de que se iba a apagar: contaba 60 segundos y se reiniciaba. Al volver a encender, vuelta a empezar. Quien se daba prisa podía pararlo escribiendo una orden antes de que acabara la cuenta.',
       },
     },
     lines: {
