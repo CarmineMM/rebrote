@@ -41,6 +41,7 @@ const NAMES: Record<MusicTrackId, string> = {
   heroic: 'Historia (heroica)',
   journey: 'Ronda del viaje',
   city: 'Ronda de la ciudad',
+  cityBoss: 'Jefe de la ciudad',
 };
 
 /** Donde suena cada pista en el juego, para pedirsela al motor con la regla de verdad (`musicFor`). */
@@ -51,6 +52,7 @@ const SITUATIONS: Record<MusicTrackId, Pick<MusicSituation, 'screen' | 'round' |
   heroic: { screen: 'board', round: { outbreak: 'creeper', number: 10, bossRound: 10 }, story: { track: 'heroic', covered: false } },
   journey: { screen: 'board', round: { outbreak: 'michelangelo', number: 3, bossRound: 10 } },
   city: { screen: 'board', round: { outbreak: 'sasser', number: 3, bossRound: 8 } },
+  cityBoss: { screen: 'board', round: { outbreak: 'sasser', number: 8, bossRound: 8 } },
 };
 const CHOICES_KEY = 'rebrote.musica.elecciones';
 /** Cuanto antes del final empieza "Empalme": se oyen esos segundos, la vuelta y lo que sigue. */

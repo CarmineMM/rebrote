@@ -98,7 +98,7 @@ Cerrado por Carmine: la ciudad va del 10 al 19 (TA-01, 22 dic 2026) y cambia de 
 - **El suelo** es el asfalto con raíces (`floors/asphalt.ts`), claro y cálido para que Lid y el Brick, de color pizarra, destaquen. Los remiendos son oscuros: uno claro se confundía con el resalte de sembrar.
 - **La luz** va en el paisaje (`LandscapeDesign.sky`): el amanecer de la ciudad, sin tocar el cielo de los brotes 1 a 9. Servirá para la lluvia y la noche.
 - **La ruta** corta en la torre del acto que toca. Con Nimda sin vencer ya no sale ni "Próximamente": antes, el lugar del brote 10 contaba que había algo detrás.
-- **La música** es la recomendada, «Urban Battle», mientras Carmine no elija de oído en `/tests/musica.html`.
+- **La música** fue «Urban Battle», la recomendada, hasta la 0.33.12: Carmine eligió de oído «Gloom Horizon», y «Darkling» para los jefes de la ciudad.
 
 **Comprobado (23 dic 2026, Chrome sin ventana en la RTX 4060):**
 

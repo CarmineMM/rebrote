@@ -2174,7 +2174,7 @@ export const es = {
     music: 'Música',
     musicTitle: (title: string) => `«${title}»`,
     musicBy: (author: string) => `de ${author}`,
-    musicFor: { menu: 'menús', round: 'rondas', boss: 'jefes', heroic: 'historia', journey: 'rondas del viaje', city: 'rondas de la ciudad' },
+    musicFor: { menu: 'menús', round: 'rondas', boss: 'jefes', heroic: 'historia', journey: 'rondas del viaje', city: 'rondas de la ciudad', cityBoss: 'jefes de la ciudad' },
     tech: 'Hecho con',
     thanks: '¡Gracias por jugar!',
     legal:

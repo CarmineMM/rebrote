@@ -11,10 +11,10 @@ import type { ActId } from '../core/acts';
 
 /**
  * Las pistas: una por ambiente del primer acto (menu, ronda y jefe), la heroica de la historia (T-049), que suena con la
- * cinematica de la rebelion, la de ronda del viaje, el segundo acto (T-055), y la de ronda de la ciudad, el tercero
- * (T-097). Un acto nuevo puede traer las suyas.
+ * cinematica de la rebelion, la de ronda del viaje, el segundo acto (T-055), y las de la ciudad, el tercero (T-097),
+ * de ronda y de jefe. Un acto nuevo puede traer las suyas.
  */
-export type MusicTrackId = 'menu' | 'round' | 'boss' | 'heroic' | 'journey' | 'city';
+export type MusicTrackId = 'menu' | 'round' | 'boss' | 'heroic' | 'journey' | 'city' | 'cityBoss';
 
 /** Licencias que se aceptan (U-01): sin "compartir igual" ni "no comercial", para poder monetizar. */
 export type MusicLicense = 'CC0 1.0' | 'CC BY 3.0' | 'CC BY 4.0';
@@ -89,14 +89,22 @@ export const MUSIC_TRACKS: Readonly<Record<MusicTrackId, MusicTrack>> = {
     volume: 0.85,
     loopSeconds: 128,
   },
-  // T-097 (TA-03): la de ronda de la ciudad. La recomendada mientras Carmine no elija otra de oido en /tests/musica.html.
+  // Las de la ciudad destruida, en las rondas y con sus jefes: sin esperanza y de suspense, elegidas de oido por Carmine (23 dic 2026).
   city: {
-    title: 'Urban Battle',
-    author: 'mintodog',
-    license: 'CC0 1.0',
-    url: 'https://opengameart.org/content/urban-battle',
+    title: 'Gloom Horizon',
+    author: 'Kevin MacLeod (incompetech.com)',
+    license: 'CC BY 4.0',
+    url: 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100813',
     volume: 0.85,
-    loopSeconds: 78.222222,
+    loopSeconds: 76.8,
+  },
+  cityBoss: {
+    title: 'Darkling',
+    author: 'Kevin MacLeod (incompetech.com)',
+    license: 'CC BY 4.0',
+    url: 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700050',
+    volume: 0.85,
+    loopSeconds: 82.285714,
   },
 };
 
@@ -112,13 +120,13 @@ export interface MusicStage {
  * Musica de cada acto (T-054, ES5-02: que brotes son de cada acto lo dice `ACTS`). La defensa del refugio: los cuatro
  * primeros brotes (Creeper, Elk Cloner, Brain y Morris) comparten la musica de ronda y la del jefe. Tras el cuarto, la
  * historia pasa al ataque y cambia el escenario: el viaje, desde el brote 5 (Michelangelo), con su musica de ronda, mas
- * heroica (T-055); sus jefes suenan con la de siempre (MV-02). La ciudad, desde el brote 10 (Sasser), tiene tambien la suya
- * de ronda y la del jefe de siempre (T-097, TA-03). Un acto nuevo no compila sin su entrada aqui.
+ * heroica (T-055); sus jefes suenan con la de siempre (MV-02). La ciudad, desde el brote 10 (Sasser), tiene las suyas
+ * de ronda (T-097, TA-03) y de jefe. Un acto nuevo no compila sin su entrada aqui.
  */
 export const MUSIC_STAGES: Readonly<Record<ActId, MusicStage>> = {
   defense: { round: 'round', boss: 'boss' },
   journey: { round: 'journey', boss: 'boss' },
-  city: { round: 'city', boss: 'boss' },
+  city: { round: 'city', boss: 'cityBoss' },
 };
 
 /**

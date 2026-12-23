@@ -135,9 +135,10 @@ describe('la musica de la ciudad (T-097)', () => {
     expect(musicFor(board({ outbreak: 'nimda', number: 3, bossRound: 10 })).track).toBe('journey');
   });
 
-  it('el jefe suena con la de siempre (TA-03), y se prepara una ronda antes', () => {
-    expect(musicFor(board(sasser(8)))).toMatchObject({ track: 'boss', next: null });
-    expect(musicFor(board(sasser(8 - MUSIC.prepareBossRounds)))).toMatchObject({ track: 'city', next: 'boss' });
+  it('sus jefes tienen su propia musica, que se prepara una ronda antes; los del viaje siguen con la de siempre', () => {
+    expect(musicFor(board(sasser(8)))).toMatchObject({ track: 'cityBoss', next: null });
+    expect(musicFor(board(sasser(8 - MUSIC.prepareBossRounds)))).toMatchObject({ track: 'city', next: 'cityBoss' });
+    expect(musicFor(board({ outbreak: 'nimda', number: 10, bossRound: 10 })).track).toBe('boss');
   });
 
   it('en la portada se prepara la de la ciudad si el jugador ya ha llegado; rejugar un brote de antes suena como antes', () => {
