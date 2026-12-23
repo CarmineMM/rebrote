@@ -7,7 +7,7 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
 | T-096 | [Historia] La torre vacía: la llegada en el brote 9 y la cinemática que cierra el viaje | Pendiente | L | T-094, T-095 | Ninguna (H-20 y TV-01 a TV-07 cerradas) |
 | T-097 | [Historia] El tercer acto: la ciudad que se recupera, desde el brote 10 | Pendiente | M | T-099 | TA-02 a TA-06 |
-| T-098 | [Tropas] Las tropas de la ciudad en el juego: la común, la acorazada y la que dispara | Pendiente | L | T-091 | TC-06 y CT-01 a CT-03 |
+| T-098 | [Tropas] Las tropas de la ciudad en el juego: la común, la acorazada y la que dispara | Pendiente | L | T-091 | CT-01 a CT-03 |
 | T-099 | [Brote] Brote 10, Sasser, en preparación: las primeras calles | Pendiente | M | T-094, T-098 | SS-01 a SS-05 |
 | T-100 | [Mecánica] El reinicio: lo que cae mientras cuenta se levanta | Pendiente | M/L | T-099 | RE-01 a RE-05 |
 | T-101 | [Jefe] Sasser, el Apagón: cancelar el reinicio | Pendiente | L | T-099, T-100 | SS-06 a SS-10 |

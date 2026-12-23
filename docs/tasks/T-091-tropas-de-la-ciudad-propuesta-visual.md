@@ -48,7 +48,7 @@ Cerrado por Carmine el 22 dic 2026: tropas nuevas para la ciudad; reglas reutili
 | TC-03 | La acorazada | **Cerrada (23 dic 2026):** a), la tapa a la espalda, de caparazón. Opciones: a) El escarabajo B con la tapa **a la espalda, de caparazón**. b) Con la tapa **delante, de canto**, como en la propuesta | Cerrada | **Carmine (23 dic 2026)** |
 | TC-04 | La que dispara | **Cerrada (23 dic 2026):** c), la araña con surtidor. Opciones: a) **Escarabajo bombardero con un bote de espray** de abdomen; los de verdad disparan un chorro. b) **Chinche con un extintor**. c) **Araña con un surtidor de gasolina** | Cerrada | **Carmine (23 dic 2026)** |
 | TC-05 | La que dispara de lejos | **Cerrada (23 dic 2026):** a), la mantis farola. Opciones: a) **Mantis farola:** alta y quieta, apunta con un haz de luz antes de disparar. b) **Saltamontes con antena** de televisión como ballesta. c) **Caracol con una cámara de tráfico** | Cerrada | **Carmine (23 dic 2026)** |
-| TC-06 | Nombres. En inglés en los dos idiomas, como Copycat o Brick | Común, *Capper*; acorazada, *Lid*; la que dispara, *Sprayer*; la de lejos, *Spotter*. **Sigue abierta: pasa a T-098**, que es donde se usan | Los propuestos, tras comprobar que suenan bien | Carmine |
+| TC-06 | Nombres. En inglés en los dos idiomas, como Copycat o Brick | **Cerrada (23 dic 2026):** *Capper* (la común), *Lid* (la acorazada), *Sprayer* (la que dispara) y *Spotter* (la que dispara de lejos) | Cerrada | **Carmine (23 dic 2026)** |
 
 ## 5. Criterios de aceptación
 

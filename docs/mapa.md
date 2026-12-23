@@ -401,7 +401,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/game/view/cityTroops/
 
 - `armoredArt.ts`: Las dos propuestas de la acorazada de la ciudad (T-091, TC-03), sin Phaser.
-- `catalog.ts`: Las once propuestas de las tropas de la ciudad juntas (T-091), por tropa y en el orden de sus letras (`CITY_TROOPS`), con el nombre que se propone para cada una (TC-06).
+- `catalog.ts`: Las once propuestas de las tropas de la ciudad juntas (T-091), por tropa y en el orden de sus letras (`CITY_TROOPS`), con el nombre de cada una (TC-06).
 - `cityShotView.ts`: Lo que disparan las tropas de la ciudad (T-091) y como avisan.
 - `cityTroopView.ts`: Vista de las tropas de la ciudad (T-091), para cualquiera de sus propuestas.
 - `commonArt.ts`: Las tres propuestas de la tropa comun de la ciudad (T-091, TC-02), sin Phaser: la hormiga con una chapa de botella de casco, la cucaracha con un vaso de carton encima y el pececillo de plata con escamas de monedas.
