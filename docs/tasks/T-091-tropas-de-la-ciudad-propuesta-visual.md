@@ -1,6 +1,6 @@
 # [Arte] Las tropas de la ciudad: propuesta visual
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.33.2)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** ninguna. No corre prisa: el brote 10 va detrás del 8 y el 9
@@ -37,41 +37,43 @@ Hoy (comprobado el 22 dic 2026, en 0.31.9):
 
 ## 4. Decisiones pendientes
 
+Con la galería delante, Carmine eligió el 23 dic 2026 la hormiga, la tapa a la espalda, la araña y la mantis: es `chosen`, en `src/game/view/cityTroops/catalog.ts`.
+
 Cerrado por Carmine el 22 dic 2026: tropas nuevas para la ciudad; reglas reutilizadas; la acorazada es la B del Brick en pequeño; ni ocultas ni saltadoras; el Brick de siempre las acompaña.
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | TC-01 | ¿Una tropa que dispara o dos? | **Cerrada (23 dic 2026):** a) dos, la de corta distancia, desde el brote 10, y la de larga, que estrena Blaster en el 11 | Cerrada | **Carmine (23 dic 2026)** |
-| TC-02 | La común | a) **Hormiga con chapa de botella** de casco, en fila. b) **Cucaracha con un vaso de cartón** encima. c) **Pececillo de plata** con escamas de monedas | a): es la que más se repite, y una hormiga en fila se entiende sola | Carmine |
-| TC-03 | La acorazada | a) El escarabajo B con la tapa **a la espalda, de caparazón**. b) Con la tapa **delante, de canto**, como en la propuesta | a): con la tapa delante parece un Brick pequeño, y el jugador esperará que las semillas reboten y que los demás se cubran detrás | Carmine |
-| TC-04 | La que dispara | a) **Escarabajo bombardero con un bote de espray** de abdomen; los de verdad disparan un chorro. b) **Chinche con un extintor**. c) **Araña con un surtidor de gasolina** | a) | Carmine |
-| TC-05 | La que dispara de lejos | a) **Mantis farola:** alta y quieta, apunta con un haz de luz antes de disparar. b) **Saltamontes con antena** de televisión como ballesta. c) **Caracol con una cámara de tráfico** | a): el haz avisa a quién apunta y se ve de noche | Carmine |
-| TC-06 | Nombres. En inglés en los dos idiomas, como Copycat o Brick | Común, *Capper*; acorazada, *Lid*; la que dispara, *Sprayer*; la de lejos, *Spotter* | Los propuestos, tras comprobar que suenan bien | Carmine |
+| TC-02 | La común | **Cerrada (23 dic 2026):** a), la hormiga con chapa. Opciones: a) **Hormiga con chapa de botella** de casco, en fila. b) **Cucaracha con un vaso de cartón** encima. c) **Pececillo de plata** con escamas de monedas | Cerrada | **Carmine (23 dic 2026)** |
+| TC-03 | La acorazada | **Cerrada (23 dic 2026):** a), la tapa a la espalda, de caparazón. Opciones: a) El escarabajo B con la tapa **a la espalda, de caparazón**. b) Con la tapa **delante, de canto**, como en la propuesta | Cerrada | **Carmine (23 dic 2026)** |
+| TC-04 | La que dispara | **Cerrada (23 dic 2026):** c), la araña con surtidor. Opciones: a) **Escarabajo bombardero con un bote de espray** de abdomen; los de verdad disparan un chorro. b) **Chinche con un extintor**. c) **Araña con un surtidor de gasolina** | Cerrada | **Carmine (23 dic 2026)** |
+| TC-05 | La que dispara de lejos | **Cerrada (23 dic 2026):** a), la mantis farola. Opciones: a) **Mantis farola:** alta y quieta, apunta con un haz de luz antes de disparar. b) **Saltamontes con antena** de televisión como ballesta. c) **Caracol con una cámara de tráfico** | Cerrada | **Carmine (23 dic 2026)** |
+| TC-06 | Nombres. En inglés en los dos idiomas, como Copycat o Brick | Común, *Capper*; acorazada, *Lid*; la que dispara, *Sprayer*; la de lejos, *Spotter*. **Sigue abierta: pasa a T-098**, que es donde se usan | Los propuestos, tras comprobar que suenan bien | Carmine |
 
 ## 5. Criterios de aceptación
 
 ### Las propuestas
 
-- [ ] Las once propuestas (TC-02 a TC-05) se ven animadas: andar, atacar, recibir un golpe y caer.
-- [ ] Todas llevan un objeto de la calle, reconocible, sin marcas ni letras.
-- [ ] La acorazada se ve al lado del Brick del juego en sus dos versiones, y mide alrededor de dos tercios.
-- [ ] Ninguna usa el naranja o el rojo del quemado, el azul del frenado ni el morado del oculto como color principal.
-- [ ] La medallita de nivel, el aura, las llamas y la escarcha se leen encima de todas.
+- [x] Las once propuestas (TC-02 a TC-05) se ven animadas: andar, atacar, recibir un golpe y caer.
+- [x] Todas llevan un objeto de la calle, reconocible, sin marcas ni letras.
+- [x] La acorazada se ve al lado del Brick del juego en sus dos versiones, y mide alrededor de dos tercios.
+- [x] Ninguna usa el naranja o el rojo del quemado, el azul del frenado ni el morado del oculto como color principal.
+- [x] La medallita de nivel, el aura, las llamas y la escarcha se leen encima de todas.
 
 ### La galería
 
-- [ ] Vitrina: una fila por tropa, con sus propuestas y su letra.
-- [ ] Silueta: las mismas en negro, junto al gusano, el Lurker, el Copycat y el Brick.
-- [ ] Tablero: una oleada de cada familia sobre la ciudad (`CITY_LANDSCAPE`), con plantas de verdad, también en el móvil pequeño.
-- [ ] Las tres luces de la ciudad (LC-02) si salen baratas; si no, solo de día y de noche.
-- [ ] La galería sigue fuera del build.
+- [x] Vitrina: una fila por tropa, con sus propuestas y su letra.
+- [x] Silueta: las mismas en negro, junto al gusano, el Lurker, el Copycat y el Brick.
+- [x] Tablero: una oleada de cada familia sobre la ciudad (`CITY_LANDSCAPE`), con plantas de verdad, también en el móvil pequeño.
+- [x] Las tres luces de la ciudad (LC-02) si salen baratas; si no, solo de día y de noche.
+- [x] La galería sigue fuera del build.
 
 ### Calidad
 
-- [ ] El arte nuevo va en archivos nuevos, sin Phaser, con las utilidades de `bugArt.ts`. Ninguno pasa de 800 líneas (regla 18).
-- [ ] `npm test` y `npm run build` pasan y `npm run mapa` está pasado.
-- [ ] El juego es idéntico al de antes.
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] El arte nuevo va en archivos nuevos, sin Phaser, con las utilidades de `bugArt.ts`. Ninguno pasa de 800 líneas (regla 18).
+- [x] `npm test` y `npm run build` pasan y `npm run mapa` está pasado.
+- [x] El juego es idéntico al de antes.
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 

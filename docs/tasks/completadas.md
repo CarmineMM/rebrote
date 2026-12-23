@@ -97,6 +97,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-093 | [Mecánica] Puertas en el césped: tropas que no llegan por la derecha | Completada (23 dic 2026, 0.32.3) | M/L | T-092 | Ninguna (PU-01 a PU-06 cerradas) |
 | T-094 | [Jefe] Nimda, el de las Mil Puertas: cinco puertas y a cerrarlas | Completada (23 dic 2026, 0.33.0) | L | T-092, T-093 | Ninguna (NI-01 y NI-06 a NI-11 cerradas) |
 | T-095 | [Arte] Moira: propuesta visual de su cara y su pelo | Completada (23 dic 2026, 0.33.1) | M | Ninguna | Ninguna (MO-01 a MO-04 cerradas) |
+| T-091 | [Arte] Las tropas de la ciudad: propuesta visual | Completada (23 dic 2026, 0.33.2) | L | Ninguna | TC-01 a TC-05 cerradas; TC-06, los nombres, pasa a T-098 |
 
 ## Orden en que se hicieron
 

@@ -90,7 +90,7 @@ Del 11 en adelante, por simular. **El techo está cerca:** el 5 ya vale lo que u
 
 Hasta ahora, "si el virus no es un gusano, sus tropas tampoco lo son". En la ciudad las mismas tropas sirven a gusanos, troyanos y un ransomware. Propuesta: desde el brote 10 la familia es del sitio (los bichos de la ciudad), y cada jefe las tiñe de su color como ya se hace (`recruits`, ADR-0024). Los brotes 10 a 12 las sacan con su color de nacimiento.
 
-El aspecto se propone en T-091.
+El aspecto lo eligió Carmine en T-091 (23 dic 2026): la común, una hormiga con una chapa de botella; la acorazada, un escarabajo con una tapa de alcantarilla a la espalda; la que dispara, una araña con un surtidor de gasolina; la que dispara de lejos, una mantis farola.
 
 ## Lo que recibe el jugador, y cuándo
 

@@ -1,0 +1,23 @@
+/* Notas de las tropas de la ciudad (T-091) en la galeria de bichos: una columna por tropa, con su propio desplazamiento para no
+   encoger el lienzo. */
+.city-notes {
+  max-height: 15vh;
+  overflow-y: auto;
+}
+
+.city-notes section {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+}
+
+/* Al mirar una fila de cerca solo queda su tropa: las propuestas, una al lado de otra. */
+.city-notes section:only-of-type {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 3px 18px;
+}
+
+.city-notes section:only-of-type > b {
+  grid-column: 1 / -1;
+}

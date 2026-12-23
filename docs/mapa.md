@@ -53,6 +53,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `characterLab.tsx`: Galeria de personajes (T-031): `npm run dev` y abrir `/proposals/personajes.html`.
 - `cinematicLab.css`: Propuestas de la cinematica (T-049): solo en desarrollo.
 - `cinematicLab.tsx`: Propuestas de las cinematicas (T-049): `npm run dev` y abrir `/proposals/cinematica.html`.
+- `cityLab.css`: Notas de las tropas de la ciudad (T-091) en la galeria de bichos: una columna por tropa, con su propio desplazamiento para no encoger el lienzo.
+- `cityLabBoard.ts`: Las tropas de la ciudad en el tablero (T-091), en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
+- `cityLabKit.ts`: Lo que comparten las escenas de las tropas de la ciudad (T-091) en la galeria `/proposals/bichos.html`.
+- `cityLabPanel.tsx`: Los mandos y las notas de las tropas de la ciudad (T-091) en la galeria `/proposals/bichos.html`.
+- `cityLabScenes.ts`: Vitrina y silueta de las tropas de la ciudad (T-091) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
 - `deviceLabStage.ts`: Lo que pinta la galeria de artilugios para los ingenios de Ada (T-081, IG-09): las dos propuestas de la rueda dentada y las dos de los abrojos, con los pintores del juego (`deviceArt.ts`), cada una en su vitrina y en un carril del tablero.
 - `doorLabScenes.ts`: Escena de las puertas en el cesped (T-093, PU-06) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
 - `floorLab.tsx`: Galeria de los suelos del tablero (T-050, fase 1): `npm run dev` y abrir `/proposals/suelo.html`.
@@ -392,6 +397,19 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `refugeArt.ts`: Arte de la escena 2 de la rebelion, "El refugio" (T-049): la ciudad que se apaga, la gente que baja a los refugios y el laboratorio donde brota la primera disparadora.
 - `render.ts`: Reproductor de cinematicas (`CinematicRenderer`, T-049, ADR-0027): junta las capas de cada plano en un lienzo de Canvas 2D con camara, paralaje, pose y transiciones; lo usan React (`CinematicOverlay`) y la galeria.
 - `shots.ts`: Cinematicas (T-049, ADR-0027): motion comic de planos a pantalla completa hechos de capas recortadas que se mueven cada una por su cuenta.
+
+## src/game/view/cityTroops/
+
+- `armoredArt.ts`: Las dos propuestas de la acorazada de la ciudad (T-091, TC-03), sin Phaser.
+- `catalog.ts`: Las once propuestas de las tropas de la ciudad juntas (T-091), por tropa y en el orden de sus letras (`CITY_TROOPS`), con el nombre que se propone para cada una (TC-06).
+- `cityShotView.ts`: Lo que disparan las tropas de la ciudad (T-091) y como avisan.
+- `cityTroopView.ts`: Vista de las tropas de la ciudad (T-091), para cualquiera de sus propuestas.
+- `commonArt.ts`: Las tres propuestas de la tropa comun de la ciudad (T-091, TC-02), sin Phaser: la hormiga con una chapa de botella de casco, la cucaracha con un vaso de carton encima y el pececillo de plata con escamas de monedas.
+- `design.ts`: Que es una propuesta de tropa de la ciudad (T-091), sin Phaser: sus piezas, su montaje y como se mueve (`CityTroopDesign`).
+- `kit.ts`: Lo que comparten los pintores de las tropas de la ciudad (T-091), sin Phaser: la cara (ojos grandes, mejillas y la boca de cada humor), antenas, bultos con su contorno y los metales de los objetos de la calle.
+- `spotterArt.ts`: Las tres propuestas de la que dispara de lejos (T-091, TC-05), sin Phaser: la mantis farola, el saltamontes con una antena de television por ballesta y el caracol con una camara de trafico.
+- `sprayerArt.ts`: Las tres propuestas de la que dispara (T-091, TC-04), sin Phaser: el escarabajo bombardero con un bote de espray de abdomen, la chinche con un extintor y la arana con un surtidor de gasolina.
+- `textures.ts`: Texturas de las tropas de la ciudad (T-091): las piezas de cada propuesta, sus disparos y el haz de la farola (`CITY_TEX`).
 
 ## src/game/view/floors/
 
