@@ -29,7 +29,8 @@ export const REBELLION: Cinematic = {
         { at: 1500, beat: 'hop' },
         { at: 3600, beat: 'hop' },
         { at: 5600, beat: 'hop' },
-        { at: 6800, beat: 'glitch' },
+        // En la pausa de Boxer tras "de una maquina a otra" (T-104), en los dos idiomas.
+        { at: 7200, beat: 'glitch' },
       ],
     },
     // 1.2 · Ella, de espaldas ante la pared de pantallas: los cables de su pelo se encienden uno a uno.

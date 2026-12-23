@@ -3,11 +3,19 @@
  * las tres propuestas de su cara y su pelo, junto a la silueta de hoy. "Silueta" (`?vista=silueta`): las tres propuestas de
  * la IA (MC-05), de espaldas y de frente, de cuerpo entero y en primer plano. "Planos" (`?vista=planos`): las cinematicas de
  * verdad a 1600 x 900, 812 x 375 y 568 x 320, la que diga `?cine=`: `rebellion`, `leaving` (la salida del refugio, T-057) o
- * `emptyTower` (la torre vacia, T-096). No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en
+ * `emptyTower` (la torre vacia, T-096), y con su sonido (`?sonido=1`): la voz de cada plano en los dos idiomas, con la musica
+ * y los efectos mezclados como en el juego (T-104). No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en
  * espanol sin `src/i18n/`.
  */
 import * as Phaser from 'phaser';
 import { useEffect, useRef, useState } from 'react';
+import { music } from '../game/audio/music';
+import { narration } from '../game/audio/narration';
+import { hasNarration, narrationNeed } from '../game/audio/narrationCues';
+import { sfx } from '../game/audio/sfx';
+import { AUDIO } from '../game/config/audio';
+import { MUSIC, STORY_MUSIC } from '../game/config/music';
+import { NARRATION } from '../game/config/narration';
 import { createRoot } from 'react-dom/client';
 import { AI_DESIGN, AI_DESIGNS, AI_HEIGHT, aiDesignById, paintAiEyes, paintLitStrand, type AiDesign, type AiView } from '../game/view/cinematic/aiArt';
 import { glow, vertical } from '../game/view/cinematic/geometry';
@@ -163,7 +171,7 @@ const FRAMES = [
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 
 /** Un marco del tamano de una pantalla con la cinematica de verdad, escalado para caber en la pagina. */
-function Frame({ cine, width, height, label, art, quality, ai, start, show, at }: { cine: CinematicId; width: number; height: number; label: string; art: CinematicCutouts | null; quality: QualityLevel; ai: AiDesign; start: number; show: number; at: number }) {
+function Frame({ cine, width, height, label, art, quality, ai, start, show, at, mute }: { cine: CinematicId; width: number; height: number; label: string; art: CinematicCutouts | null; quality: QualityLevel; ai: AiDesign; start: number; show: number; at: number; mute: boolean }) {
   const steps = STORIES[cine];
   const [index, setIndex] = useState(start);
   const [run, setRun] = useState(0);
@@ -188,6 +196,7 @@ function Frame({ cine, width, height, label, art, quality, ai, start, show, at }
             art={art}
             ai={ai}
             startAt={run <= 1 ? at : 0}
+            mute={mute}
             onNext={() => {
               if (index + 1 < steps.length) setIndex(index + 1);
               else {
@@ -209,6 +218,22 @@ function Frame({ cine, width, height, label, art, quality, ai, start, show, at }
   );
 }
 
+/** La voz, la musica y los efectos de la cinematica, con los volumenes de fabrica, o todo callado. */
+function useLabSound(cine: CinematicId, language: Language, on: boolean): void {
+  useEffect(() => {
+    sfx.install();
+    music.install();
+    narration.install();
+  }, []);
+  useEffect(() => {
+    sfx.setVolume(on ? AUDIO.defaultSfxVolume : 0);
+    music.setVolume(on ? MUSIC.defaultVolume : 0);
+    narration.setVolume(on ? NARRATION.defaultVolume : 0);
+  }, [on]);
+  useEffect(() => music.request({ track: STORY_MUSIC[cine] ?? null, next: null, level: 1 }), [cine]);
+  useEffect(() => narration.request(narrationNeed({ playing: cine, ahead: [], replayable: [] }, language)), [cine, language]);
+}
+
 function ShotsTab() {
   const params = new URLSearchParams(location.search);
   const art = useCutouts();
@@ -220,8 +245,14 @@ function ShotsTab() {
     const asked = params.get('cine');
     return asked !== null && asked in CINEMATICS ? (asked as CinematicId) : 'rebellion';
   });
+  const [sound, setSound] = useState(params.get('sonido') === '1');
+  /** Cambia para volver a ver (y oir) el plano elegido desde el principio. */
+  const [take, setTake] = useState(0);
+  useLabSound(cine, language, sound);
   const only = params.get('tam');
-  const frames = only ? FRAMES.filter((f) => String(f.width) === only) : FRAMES;
+  const sizes = only ? FRAMES.filter((f) => String(f.width) === only) : FRAMES;
+  // Con sonido, un solo tamano: tres copias sonarian a la vez.
+  const frames = sound ? sizes.slice(0, 1) : sizes;
   return (
     <div className="cin-rows">
       <div className="cin-tools">
@@ -279,14 +310,28 @@ function ShotsTab() {
             ))}
           </select>
         </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={sound}
+            onChange={(e) => {
+              setSound(e.target.checked);
+              setTake((n) => n + 1);
+            }}
+          />{' '}
+          Con sonido
+        </label>
+        <button type="button" onClick={() => setTake((n) => n + 1)}>
+          Repetir el plano
+        </button>
         <span className="cin-note">
-          Un toque sigue; «Saltar» vuelve al principio. La de la salida también sigue sola. El sonido y la música se oyen en el juego, no aquí.
+          Un toque sigue; «Saltar» vuelve al principio. La de la salida también sigue sola. {hasNarration(cine, language) ? 'Con sonido se oye la voz de cada plano, con la música y los efectos como en el juego.' : 'Esta no tiene voces en este idioma: con sonido se oyen la música y los efectos.'}
         </span>
       </div>
       <div className="cin-frames">
         {frames.map((frame) => (
           <Frame
-            key={`${cine}:${frame.width}`}
+            key={`${cine}:${frame.width}:${take}`}
             cine={cine}
             {...frame}
             art={art}
@@ -294,6 +339,7 @@ function ShotsTab() {
             ai={aiDesignById(aiId)}
             start={start}
             at={Number(params.get('t') ?? 0)}
+            mute={!sound}
             show={only ? 1 : frame.width === 1600 ? 0.6 : 1}
           />
         ))}

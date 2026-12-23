@@ -92,7 +92,7 @@ async function main(): Promise<void> {
   Object.defineProperty(window, 'localStorage', {
     configurable: true,
     value: memoryStorage({
-      'rebrote.ajustes': JSON.stringify({ quality, showFps: false, fullscreen: false, language: 'es', help: false, sfxVolume: 0, musicVolume: 0 }),
+      'rebrote.ajustes': JSON.stringify({ quality, showFps: false, fullscreen: false, language: 'es', help: false, sfxVolume: 0, musicVolume: 0, voiceVolume: 0 }),
     }),
   });
   const seed = Number(params.get('semilla') ?? '1');

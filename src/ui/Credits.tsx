@@ -1,6 +1,6 @@
 /**
  * Creditos (T-011, I-09): autor, desarrollo con Claude (con su logo), estetica inspirada en Plants vs. Zombies, la
- * musica (T-015: titulo, autor y licencia de cada pista) y los creditos tecnicos con el aviso de marca. Van en el panel
+ * musica (T-015: titulo, autor y licencia de cada pista), la voz de Boxer (T-104) y los creditos tecnicos con el aviso de marca. Van en el panel
  * de la derecha del menu de inicio.
  */
 import type { RefObject } from 'react';
@@ -89,6 +89,10 @@ export function Credits({ titleId, firstButton, onBack }: CreditsProps) {
           </dd>
         </div>
         <div className="credits-row" style={{ animationDelay: '0.4s' }}>
+          <dt>{c.boxerVoice}</dt>
+          <dd>{c.boxerVoiceValue}</dd>
+        </div>
+        <div className="credits-row" style={{ animationDelay: '0.47s' }}>
           <dt>{c.tech}</dt>
           <dd>{TECH}</dd>
         </div>

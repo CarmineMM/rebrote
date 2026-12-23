@@ -25,12 +25,3 @@ export function musicPath(track: MusicTrackId, format: AudioFormat): string {
 export function allMusicPaths(format: AudioFormat): string[] {
   return MUSIC_TRACK_IDS.map((track) => musicPath(track, format));
 }
-
-/**
- * Lo guardado que sobra: direcciones de la cache de musica que no son ninguna de las de ahora (una pista que cambio, otra
- * huella, el otro formato). `keep` son direcciones completas.
- */
-export function staleMusic(cached: readonly string[], keep: readonly string[]): string[] {
-  const wanted = new Set(keep);
-  return cached.filter((url) => !wanted.has(url));
-}
