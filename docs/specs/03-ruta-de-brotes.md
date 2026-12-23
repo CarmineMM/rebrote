@@ -70,7 +70,7 @@ Desde el brote 5 el jugador está fuera del refugio (decidido el 9 dic 2026). El
 | 6 | Melissa, la Mensajera | Con su jefe desde T-065 (0.21.0): se abre en la ruta al vencer a Michelangelo, y el aviso de beta sale ahora al vencerla a ella. Diseñado el 13 dic 2026 (T-062 a T-065, `09-brote-6-melissa.md`): 8 rondas, 700 monedas al empezar y la ballesta de Ada; el tope de nivel sigue en 5 hasta que Carmine decida B6-05 con la simulación | Antes del brote, al caer Michelangelo, llega Ada, la inventora, con el primer artilugio: la ballesta, cuyo virote atraviesa la fila de enemigos. El jefe espera tras su escudo desde la ronda 1, se acerca posándose en otro carril al azar cada ronda (y una columna en las rondas pares), tumbarla acaba la ronda (como Michelangelo desde T-061) y abre cada ataque con una corneta y una tropa por carril, despacio. La pelea final, a saltos por el tablero |
 | 7 | Chernobyl, el Fundidor | Con su jefe desde T-080 (0.28.0): se abre en la ruta al vencer a Melissa, y el aviso de beta sale ahora al vencerlo a él. Diseñado el 15 dic 2026 (T-078 a T-080, `11-brote-7-chernobyl.md`): 8 rondas y 700 monedas al empezar, presentado por Ada; vuelven los tres Copycat y el Skipper, en Hierro, de nivel 4 y 5, y el tope de nivel sube al 10 con la investigación de T-083 | Llega el Brick, la primera tropa nueva desde el brote 3: muy lento, con escudo y muchísima vida, y las demás tropas se ponen a cubierto detrás de él (T-079). El jefe entra en la última ronda tras su guardia de Bricks y deja fundidas las casillas que pisa (T-080) |
 | 8 | Code Red, la Marea Roja | Diseñado el 22 dic 2026, sin empezar (T-087 a T-090, `12-brote-8-code-red.md`): gusanos, acorazados y Bricks, todos de nivel 5 (decidido), y la sobrecarga del brote 4 | La inmunidad a la ralentización (T-088): el hielo no frena. El jefe se asoma en la ronda 4 y acelera a sus tropas, más en las dos últimas |
-| 9 | Nimda, el de las Mil Puertas | Diseñado el 23 dic 2026, sin empezar (T-092 a T-096, `14-brote-9-nimda.md`): 8 rondas con las tropas de los brotes 1 a 7, por última vez. Cierra el segundo acto | Nada nuevo para sembrar ni montar (decidido). Puertas que se abren en mitad del césped, cada ronda más cerca, y un jefe al que se vence cerrándole las cinco. Al caer, la cinemática de la torre vacía |
+| 9 | Nimda, el de las Mil Puertas | Diseñado el 23 dic 2026, sin empezar (T-092 a T-096, `14-brote-9-nimda.md`): 8 rondas con las tropas de los brotes 1 a 7, por última vez, del nivel 5 al 8 y la escolta al 9 (decidido). Cierra el segundo acto | Nada nuevo para sembrar ni montar (decidido). Puertas que se abren en mitad del césped, cada ronda más cerca, y un jefe al que se vence cerrándole las cinco. Al caer, la cinemática de la torre vacía |
 
 **Saldo inicial desde el brote 6 (decidido por Carmine el 13 dic 2026).** El brote 6 empieza con 700 monedas, cien más que los brotes 4 y 5, sin explicarlo en la historia: es para dar más margen al jugador. Primero fueron 1200; Carmine lo bajó a 700 al empezar T-063. Desde el brote 6, ningún brote empieza con menos de 700 (el 7 empieza también con 700, B7-03): es la regla de inicio desde aquí (`STARTING_BALANCE_FLOOR` en `src/game/config/balance/outbreaks.ts`, vigilada por un test).
 
@@ -78,11 +78,15 @@ Desde el brote 5 el jugador está fuera del refugio (decidido el 9 dic 2026). El
 
 | Tramo | Brotes | Escenario |
 |---|---|---|
-| La ciudad, el arco más largo | 10 a 19 | "La ciudad que se recupera" (TT-002) |
+| La ciudad, el arco más largo | 10 a 19 | "La ciudad que se recupera" (T-097) |
 | La tercera torre | 20 a 23 | Por decidir |
 | El final | 24 y 25, los dos guardias, y Moira | Por diseñar |
 
 Desde el brote 10 hay tropas nuevas; de las de antes solo vuelve el Brick. En el 12 llegan las voladoras y se pierde la primera vez, sí o sí. Desde el 19, los jefes son humanoides. El plan entero, con lo decidido y lo propuesto, en `13-la-ciudad-y-el-final.md`.
+
+| Brote | Jefe | Estado | Qué aporta |
+|---|---|---|---|
+| 10 | Sasser, el Apagón | Diseñado el 23 dic 2026, sin empezar (T-097 a T-102, `15-brote-10-sasser.md`): 8 rondas con las tropas de la ciudad. Sus niveles, por decidir (SS-03) | La ciudad, las tropas nuevas y el reinicio: lo que cae mientras Sasser cuenta se levanta. Al vencerlo se destapa el Tirachinas en la mesa de investigación |
 
 ## Lo desbloqueado vale hacia atrás (norma, decidida el 22 nov 2026)
 

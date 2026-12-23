@@ -1,14 +1,14 @@
 # De la ciudad al final: brotes 10 a 26
 
-Plan general del 22 dic 2026, ampliado el 23 con lo que decidió Carmine y lo que falta por aprobar. No es el diseño de cada brote: cada uno tendrá su spec cuando le toque. Nada de esto se construye todavía, salvo la propuesta visual de las tropas nuevas (T-091).
+Plan general del 22 dic 2026, ampliado el 23 con lo que decidió Carmine y lo que falta por aprobar. No es el diseño de cada brote: cada uno tendrá su spec cuando le toque. De aquí ya han salido la propuesta visual de las tropas (T-091) y el brote 10 (`15-brote-10-sasser.md`, T-097 a T-102).
 
-Lo marcado "Decidido" lo dijo Carmine. Lo marcado "Propuesta" está por aprobar.
+Lo marcado "Decidido" lo dijo Carmine. Las propuestas las aceptó en bloque el 23 dic 2026 ("lo demás, tus propuestas me gustan"), menos LC-04, que hay que rehacer. Son la dirección, no el detalle: cada una se afina al diseñar su brote.
 
 ## Los tramos (decidido)
 
 | Tramo | Brotes | Dónde | Cierra |
 |---|---|---|---|
-| La ciudad | 10 a 19, el arco más largo | "La ciudad que se recupera" (TT-002) | CryptoLocker (19) y la segunda torre |
+| La ciudad | 10 a 19, el arco más largo | "La ciudad que se recupera" (T-097) | CryptoLocker (19) y la segunda torre |
 | La tercera torre | 20 a 23 | Por decidir. Propuesta: "El cementerio de máquinas" (LC-01) | Stuxnet (23) |
 | El final | 24, 25 y la IA | Por diseñar: no hay ningún escenario dibujado | Moira |
 
@@ -72,9 +72,19 @@ Simulación del 22 dic 2026 en una copia aparte del repo, en 0.31.9: el guion de
 | 4 a 5 | 0 % | 0 % | 100 % | 100 % |
 | 5 a 6 | 0 % | 0 % | 0 % | 100 % |
 
-**Y las semillas no dan para tanto.** Subir el nivel base del 5 al 8 cuesta 54.100, y al 10, 169.200. Jugando los diez brotes de la ciudad una vez cada uno, con 4 supervivientes en el semillero, salen unas 41.500 (estimado): se llega al nivel base 7 y no al 8.
+**Y las semillas no dan para tanto.** El brote 9, con los niveles que decidió Carmine, ya pide nivel base 6 (24.500 semillas en total). Jugando los diez brotes de la ciudad una vez cada uno, con 4 supervivientes en el semillero, salen unas 41.500 más (estimado). Son 66.000 en total: se roza el 8, que pide 68.300.
 
-Recomendación: nivel 1 en los brotes 10 y 11, 2 del 12 al 14, 3 del 15 al 17 y 4 solo en el 18 y el 19. Para la tercera torre hará falta más: otra investigación, más semillas o las dos.
+**Reabierta el 23 dic 2026.** La primera recomendación (nivel 1 en los brotes 10 y 11, y el 4 solo al final) se pensó con el brote 9 entero en el nivel 5. Con el 9 en los niveles 5 a 9, la ciudad empezaría siendo un paseo. Propuesta nueva:
+
+| Brotes | Niveles | Nivel base que pide, aprox. |
+|---|---|---|
+| 10 | 1 a 3, escolta al 4 (SS-03, simulado) | 6 |
+| 11 | 2 y 3 | 6 a 7 |
+| 12 a 14 | 3 y 4 | 7 |
+| 15 a 17 | 4 | 7 a 8 |
+| 18 y 19 | 4 y 5 | 8 |
+
+Del 11 en adelante, por simular. **El techo está cerca:** el 5 ya vale lo que un nivel 9 a 10 de los de antes. Diez brotes no se pueden sostener subiendo niveles: la dificultad la tienen que poner las mecánicas (el reinicio, las voladoras, la noche). Para la tercera torre hará falta más: otra investigación, más semillas o las dos.
 
 ### Una familia por acto, no por virus (LC-05)
 
@@ -103,7 +113,7 @@ Lo que hay que resolver al diseñarla, con el brote 10:
 
 | # | Problema | Propuesta |
 |---|---|---|
-| LC-12 | **Si nadie lo dice, mucha gente no la verá.** Es la pieza más importante de la segunda mitad | Sin viñetas ni aviso, pero con un "¡Nuevo!" en la mesa de investigación, como el del Refugio, hasta que se abra |
+| LC-12 | **Si nadie lo dice, mucha gente no la verá.** Es la pieza más importante de la segunda mitad | En la mesa ya hay una ficha a oscuras (IN-07, T-083): al vencer a Sasser se destapa. Sin viñetas ni aviso, pero con un "¡Nuevo!" en la mesa de investigación, como el del Refugio, hasta que se abra |
 | LC-13 | **Si reemplaza a la disparadora, ¿qué pasa con lo invertido?** Subir el nivel base al 10 cuesta 183.400 semillas | Que el nivel base valga para las dos. Las mejoras propias del Tirachinas van aparte |
 | LC-14 | **Reemplazar del todo mata decisiones:** infundir, fusionar y colocar giran alrededor de la disparadora | Que la supere a media y larga distancia y siga sin dar a lo pegado: la disparadora se queda delante. Que la jubile el jugador, no la regla |
 
@@ -266,7 +276,7 @@ Diez brotes necesitan un hilo. El que mejor paga lo ya sembrado es Boxer, que se
 
 ## Lo que falta
 
-- **El brote 10, Sasser:** su spec y sus tasks. Es lo siguiente. Trae las tropas nuevas, la ciudad (TT-002) y el Tirachinas al vencerlo.
+- **El Tirachinas y el brote 11, Blaster:** sus specs y sus tasks. Es lo siguiente. El brote 10 ya está diseñado (`15-brote-10-sasser.md`).
 - **El escenario del final** (Carmine: se piensa más adelante).
 - **La economía** de los brotes 20 a 26.
 
@@ -274,18 +284,18 @@ Diez brotes necesitan un hilo. El que mejor paga lo ya sembrado es Boxer, que se
 
 | # | Pregunta | Recomendación | Decide |
 |---|---|---|---|
-| LC-01 | ¿Dónde está la tercera torre? | El cementerio de máquinas, ya dibujado (T-054, B) | Carmine |
+| LC-01 | ¿Dónde está la tercera torre? | **Cerrada (23 dic 2026):** el cementerio de máquinas, ya dibujado (T-054, B) | **Carmine (23 dic 2026)** |
 | LC-02 | ¿La ciudad cambia de luz? | **Cerrada en lo grueso (23 dic 2026):** sí, y la noche trae mecánica propia | Carmine |
-| LC-03 | ¿El Brick sube un nivel por cada uno de las demás? | Sí, aunque quede un 16 a 21 % por debajo | Carmine |
-| LC-04 | ¿Hasta qué nivel suben las nuevas en la ciudad? | Hasta el 4 | Carmine |
-| LC-05 | ¿La familia de tropas es del sitio? | Sí, desde el brote 10 | Carmine |
-| LC-06 | ¿El arma del brote 11 es el Tirachinas? | **Cerrada (23 dic 2026):** sí, sin presentación: se descubre en la mesa de investigación. Falta confirmar que ahí se empiezan a elegir 5 cartas | Carmine |
-| LC-07 | ¿Los jefes humanos se ven fabricados? | Sí | Carmine |
-| LC-08 | El hilo de la ciudad y el secreto de Boxer (H-15) | **Cerrado lo de Boxer (23 dic 2026).** El resto, como en la tabla | Carmine |
-| LC-09 a LC-11 | La noche, el foco de Ada y el fuego que alumbra | Como arriba | Carmine |
-| LC-12 a LC-14 | El Tirachinas: que se encuentre, el nivel base y hasta dónde reemplaza | Como arriba | Carmine |
-| LC-15 | ¿Una sexta carta desde el brote 16? | Sí, con una investigación | Carmine |
-| SL-01 y SL-03 a SL-05 | Las voladoras, la antiaérea y el paraguas | Como arriba | Carmine |
+| LC-03 | ¿El Brick sube un nivel por cada uno de las demás? | **Cerrada (23 dic 2026):** sí, aunque quede un 16 a 21 % por debajo | **Carmine (23 dic 2026)** |
+| LC-04 | ¿Hasta qué nivel suben las nuevas en la ciudad? | **Reabierta (23 dic 2026)** al subir el brote 9: del 1 al 5, como en la tabla. Se pregunta en cada brote (regla 14) | Carmine |
+| LC-05 | ¿La familia de tropas es del sitio? | **Cerrada (23 dic 2026):** sí, desde el brote 10 | **Carmine (23 dic 2026)** |
+| LC-06 | ¿El arma del brote 11 es el Tirachinas? | **Cerrada (23 dic 2026):** sí, sin presentación: se descubre en la mesa de investigación. Ahí se empiezan a elegir 5 cartas | **Carmine (23 dic 2026)** |
+| LC-07 | ¿Los jefes humanos se ven fabricados? | **Cerrada (23 dic 2026):** sí | **Carmine (23 dic 2026)** |
+| LC-08 | El hilo de la ciudad y el secreto de Boxer (H-15) | **Cerrada (23 dic 2026):** como en la tabla | **Carmine (23 dic 2026)** |
+| LC-09 a LC-11 | La noche, el foco de Ada y el fuego que alumbra | **Cerradas (23 dic 2026):** como arriba, con el foco que se gira | **Carmine (23 dic 2026)** |
+| LC-12 a LC-14 | El Tirachinas: que se encuentre, el nivel base y hasta dónde reemplaza | **Cerradas (23 dic 2026):** como arriba | **Carmine (23 dic 2026)** |
+| LC-15 | ¿Una sexta carta desde el brote 16? | **Cerrada (23 dic 2026):** sí, con una investigación | **Carmine (23 dic 2026)** |
+| SL-01 y SL-03 a SL-05 | Las voladoras, la antiaérea y el paraguas | **Cerradas (23 dic 2026):** como arriba | **Carmine (23 dic 2026)** |
 | SL-02 | ¿Quién alcanza a las voladoras? | **Cerrada (23 dic 2026):** la antiaérea y un poder nuevo; la granada y la rueda, no | Carmine |
-| SL-10 y SL-11 | Qué poder es, cuándo llega y si el Tirachinas les da | La traca de Ada, desde que se vence al 11; el Tirachinas, no | Carmine |
-| SL-06 a SL-09 | La derrota obligada | Como arriba | Carmine |
+| SL-10 y SL-11 | Qué poder es, cuándo llega y si el Tirachinas les da | **Cerradas (23 dic 2026):** la traca de Ada, desde que se vence al 11; el Tirachinas, no | **Carmine (23 dic 2026)** |
+| SL-06 a SL-09 | La derrota obligada | **Cerradas (23 dic 2026):** como arriba | **Carmine (23 dic 2026)** |

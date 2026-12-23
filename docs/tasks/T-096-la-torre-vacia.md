@@ -4,7 +4,7 @@
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo; casi todo es dibujo)
 - **Depende de:** T-094 y T-095. Lo de T-090 debería estar antes, para que la llegada venga preparada
-- **Bloquea a:** TT-002
+- **Bloquea a:** T-097
 - **Origen:** tentativa TT-001, revisada el 23 dic 2026; guion en `docs/specs/04-historia.md` ("La torre vacía")
 
 ## 1. Contexto
@@ -32,7 +32,7 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 **Incluye:** las viñetas de la llegada al empezar el brote 9; tres comentarios durante el brote; la cinemática al vencer a Nimda, con su arte, su música y sus sonidos; volver a verlas desde "Historia"; `04-historia.md` y el ADR-0027 al día.
 
-**No incluye:** el escenario de la ciudad, su música y su tramo en la ruta (TT-002); el encargo a CryptoLocker (brote 11); contar qué sabe Boxer (brote 19).
+**No incluye:** el escenario de la ciudad, su música y su tramo en la ruta (T-097); el encargo a CryptoLocker (brote 11); contar qué sabe Boxer (brote 19).
 
 ## 4. Decisiones pendientes
 
@@ -40,12 +40,12 @@ Cerrado por Carmine: la llegada a la torre y la duda de Ada; los documentos; el 
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| TV-01 | Si no está en la torre, ¿a quién vieron en la ventana? | a) A uno de sus cuerpos, vacío: imprime los que quiere. b) Era ella y se fue por las raíces | a): deja claro que no se la vence rompiendo un cuerpo | Carmine |
-| TV-02 | ¿Habla ella? | a) No: solo aparece su nombre en un papel. b) Una frase | a): su primera frase es la del encargo, tras el brote 11 | Carmine |
-| TV-03 | El guion y los planos de abajo | Aceptar o cambiar | Aceptar | Carmine |
-| TV-06 | La música | a) La del viaje, que cierra el acto que abrió. b) La heroica. c) Una nueva, más oscura | a) | Carmine |
-| TV-07 | ¿Cambia algo si la ciudad aún no está en el juego? | a) El rótulo sale igual y después, el aviso de beta. b) Se espera a TT-002 | a): es un buen final mientras tanto | Carmine |
-| H-20 | Qué guarda cada torre | En `04-historia.md`: comunicaciones, datos, y proceso y fábrica | Así. En la cinemática solo se nombran las torres, sin decir qué guardan | Carmine |
+| TV-01 | Si no está en la torre, ¿a quién vieron en la ventana? | **Cerrada (23 dic 2026):** a) a uno de sus cuerpos, vacío: imprime los que quiere | Cerrada | **Carmine (23 dic 2026)** |
+| TV-02 | ¿Habla ella? | **Cerrada (23 dic 2026):** a) no: solo aparece su nombre en un papel. Su primera frase es la del encargo, tras el brote 11 | Cerrada | **Carmine (23 dic 2026)** |
+| TV-03 | El guion y los planos de abajo | **Cerrada (23 dic 2026):** aceptados | Cerrada | **Carmine (23 dic 2026)** |
+| TV-06 | La música | **Cerrada (23 dic 2026):** a) la del viaje, que cierra el acto que abrió | Cerrada | **Carmine (23 dic 2026)** |
+| TV-07 | ¿Cambia algo si la ciudad aún no está en el juego? | **Cerrada (23 dic 2026):** a) el rótulo sale igual y después, el aviso de beta | Cerrada | **Carmine (23 dic 2026)** |
+| H-20 | Qué guarda cada torre | **Cerrada (23 dic 2026):** comunicaciones, datos, y proceso y fábrica (`04-historia.md`). En la cinemática solo se nombran las torres, sin decir qué guardan | Cerrada | **Carmine (23 dic 2026)** |
 
 ### Viñetas de la llegada (ronda 1, antes de todo)
 
@@ -114,7 +114,7 @@ Dos escenas: "La torre" (*The tower*), planos 1 a 3, y "Los planos" (*The plans*
 - **Que cuente demasiado de golpe:** no está, son tres, tiene nombre y nos vamos. Si se atropella, el plano 2 se junta con el 1.
 - **ADMIN no funciona igual en todos los idiomas,** pero en español y en inglés sí. Anotarlo en `docs/guias/idiomas.md` por si llega un tercero.
 - **Quien salte la cinemática** no se entera del nombre. A partir del brote 10, Boxer la llama Moira: que la primera vez se entienda solo.
-- **La portada** no cambia hasta TT-002: sigue siendo el campo.
+- **La portada** no cambia hasta T-097: sigue siendo el campo.
 
 ## 7. Objetivo final con ejemplos
 

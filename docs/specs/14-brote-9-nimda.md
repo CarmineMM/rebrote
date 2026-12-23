@@ -1,6 +1,6 @@
 # Brote 9: Nimda
 
-Diseño del 23 dic 2026. Es el final de la segunda parte, "El viaje": llegan a la torre. Carmine decidió que no trae nada nuevo para sembrar ni montar y que se cierra con una cinemática. Lo que lo sostiene es el sitio: puertas que se abren en mitad del tablero. Lo construyen T-092 a T-096. Lo marcado "propuesta" está por aprobar; los números son un punto de partida.
+Diseño del 23 dic 2026. Es el final de la segunda parte, "El viaje": llegan a la torre. Carmine decidió que no trae nada nuevo para sembrar ni montar y que se cierra con una cinemática. Lo que lo sostiene es el sitio: puertas que se abren en mitad del tablero. Lo construyen T-092 a T-096. Carmine aprobó el 23 dic 2026 las puertas, el jefe y la historia, y subió los niveles de las tropas. Faltan por elegir los dibujos; los números son un punto de partida.
 
 **Estado:** diseñado, sin empezar.
 
@@ -21,34 +21,36 @@ Nimda fue el gusano que no eligió. Los de antes entraban por un sitio; este, po
 - **No destripar la cinemática.** "Nimda" es "admin" al revés, y eso se descubre al final (T-096). Ni Boxer ni la ficha del jefe lo cuentan antes.
 - Salió una semana después de un atentado y hubo rumores que los unían. No se menciona la fecha exacta ni aquello.
 
-## Las puertas (propuesta, T-093)
+## Las puertas (T-093)
 
 - **Se marcan en la preparación,** como la casilla de la estatua de Michelangelo: el jugador ve dónde se abrirán y puede prepararse.
 - **Se abren al empezar el ataque** y se cierran al acabar la ronda.
-- **Cada ronda, más cerca:** columna 7 en las rondas 1 y 2, 6 en la 3, 5 en la 4 y la 5, y 4 en la 6 y la 7 (contando desde la salida). El carril, al azar.
+- **Cada pocas rondas, más cerca:** columna 7 en las rondas 1 a 3, 6 en la 4 y la 5, y 5 en la 6 y la 7 (la 1 es la más cercana al jardín). El carril, al azar.
 - **Sembrar delante las empuja.** Si en su casilla hay algo, la puerta se abre en la primera libre hacia la derecha. No destruye nada. Es la respuesta del jugador: gastar monedas en adelantar una planta o un muro para ganar distancia.
 - Por el agujero de la derecha sigue viniendo gente.
 
 ## Tropas
 
-Las de los brotes 1 a 7, todas de nivel 5, con su propio color (`recruits`). Nivel 5 y no más a propósito: el nivel 1 de las tropas de la ciudad vale lo mismo, y si aquí llegaran al 6 el brote 10 parecería más fácil.
+Las de los brotes 1 a 7, con su propio color (`recruits`).
 
-## Rondas (propuesta, NI-02 y NI-03)
+**Niveles (decidido por Carmine el 23 dic 2026):** del 5 al 8, y 9 para la escolta del jefe, para que la batalla sea dura. Van subiendo a lo largo del brote. A cambio salen menos tropas que en el primer borrador y las puertas se abren una columna más lejos: con las cantidades de antes, el nivel base 6 perdía siempre y el 7 ganaba, como mucho, una de cada tres.
+
+## Rondas (NI-02 y NI-03)
 
 8 rondas y 700 monedas al empezar.
 
-| Ronda | Lo que enseña | Tropas | Por puertas | Puertas y columna |
-|---|---|---|---|---|
-| 1 | Una puerta, con gusanos y Copycat | 15 | 4 | 1, en la 7 |
-| 2 | Escupidores que salen ya cerca. Acorazados por la derecha | 24 | 8 | 2, en la 7 |
-| 3 | Minstrel por la derecha mientras se mira a las puertas | 42 | 12 | 2, en la 6 |
-| 4 | Los Lurker llegan ocultos por la derecha; las puertas distraen | 41 | 23 | 3, en la 5 |
-| 5 | El Skipper salta por encima de lo adelantado | 58 | 24 | 3, en la 5 |
-| 6 | Un Brick por la derecha tapa su carril; puertas en los otros cuatro | 64 | 32 | 4, en la 4 |
-| 7 | **Nimda se asoma.** Las cinco puertas a la vez | 78 | 50 | 5, en la 4 |
-| 8 | Escolta y Nimda | 10 | las suyas | 5, desde la 6 |
+| Ronda | Lo que enseña | Tropas | Nivel | Por puertas | Puertas y columna |
+|---|---|---|---|---|---|
+| 1 | Una puerta, con gusanos y Copycat | 15 | 5 | 4 | 1, en la 7 |
+| 2 | Escupidores que salen ya cerca. Acorazados por la derecha | 24 | 5 | 8 | 2, en la 7 |
+| 3 | Minstrel por la derecha mientras se mira a las puertas | 28 | 5 y algún 6 | 8 | 2, en la 7 |
+| 4 | Los Lurker llegan ocultos por la derecha; las puertas distraen | 27 | 5 y 6 | 15 | 3, en la 6 |
+| 5 | El Skipper salta por encima de lo adelantado | 29 | 5, 6 y algún 7 | 12 | 3, en la 6 |
+| 6 | Un Brick por la derecha tapa su carril; puertas en los otros cuatro | 32 | 5 a 7 | 16 | 4, en la 5 |
+| 7 | **Nimda se asoma.** Las cinco puertas a la vez | 39 | 5 a 8 | 25 | 5, en la 5 |
+| 8 | Escolta y Nimda | 10 | **9**; las que sueltan sus puertas, 5 a 8 | las suyas | 5, desde la 7 |
 
-## El jefe: Nimda, el de las Mil Puertas (propuesta, T-094)
+## El jefe: Nimda, el de las Mil Puertas (T-094)
 
 **Cinco puertas, una por carril, y hay que cerrarlas una a una.**
 
@@ -64,19 +66,25 @@ Las de los brotes 1 a 7, todas de nivel 5, con su propio color (`recruits`). Niv
 
 En una copia aparte del repo, en 0.31.9, con las puertas y un prototipo del jefe. El bot de siempre: área, muros y 3 cañones, sin ballestas, inventos ni ingenios. 24 partidas por caso, con carriles y tiempos al azar.
 
+**Con los niveles de Carmine (del 5 al 8, escolta al 9):**
+
 | Nivel base | Ganadas | Dónde cae | Combate final |
 |---|---|---|---|
-| 4 | 0 % | Rondas 2 a 6 | |
-| 5 | 79 % | Con el jefe | 103 s |
-| 6 | 100 % | | 60 s |
-| 8 | 100 % | | 37 s |
+| 5 | 0 % | Con el jefe, las 24 | |
+| 6 | 75 % | Con el jefe | 113 s |
+| 7 | 100 % | | 51 s |
+| 8 | 100 % | | 38 s |
 
-Lo que enseña:
+- **Es el primer brote que pide nivel base 6.** Subir del 5 al 6 cuesta 10.300 semillas. Quien llegue con el 5 jugará siete rondas y caerá siempre en la última: hay que probar que no parezca un muro (NI-11).
+- **Lo que decide es la escolta y lo que sueltan las puertas del jefe,** no las siete rondas de antes.
+- **Con las cantidades y las columnas del borrador anterior** y estos niveles, el 6 perdía siempre y el 7 ganaba entre 0 y 5 de 14, según el reparto. Por eso se han recortado.
+
+**El primer borrador, con todas en el nivel 5:** nivel base 4, 0 %; 5, 79 % (103 s de combate); 6, 100 %. Lo que enseñó sigue valiendo:
 
 - **Las puertas son la dificultad, no la cantidad.** El mismo guion, sin puertas y con las mismas tropas saliendo por la derecha, se gana con nivel base 4 en 14 de 14 partidas. Con puertas, en ninguna.
-- **Lo que manda es la columna.** Con las puertas en la 5 o más lejos, el nivel base 5 no pierde nunca. Pegadas a las plantas desde la ronda 1, gana 1 de 14.
+- **Lo que manda es la columna.** Pegadas a las plantas desde la ronda 1, el nivel base 5 ganaba 1 de 14. Una columna más lejos cambia más que quitar tropas.
 - **20.000 de vida es poco para un jefe a estas alturas:** duraba 39 s con nivel base 5. Con 45.000, 103.
-- **El ritmo de las puertas del jefe es la perilla fina:** una tropa cada 2 s por puerta, 79 %; cada 1,5 s y una columna más cerca, 0 %.
+- **El ritmo de las puertas del jefe es la perilla fina.** Con los niveles nuevos y nivel base 6: una tropa por puerta cada 2,3 s y las puertas pegadas, del 7 al 14 %; cada 2,8 s y una columna más lejos, 75 %.
 
 Límites: el bot no adelanta plantas para empujar puertas, que es justo lo que hará una persona, y no usa ballestas. Es una guía para empezar.
 
@@ -95,4 +103,4 @@ Límites: el bot no adelanta plantas para empujar puertas, que es justo lo que h
 
 ## Decisiones
 
-NI-02 a NI-05 en T-092, PU-01 a PU-06 en T-093, NI-01 y NI-06 a NI-10 en T-094, MO-01 a MO-04 en T-095, TV-01 a TV-07 en T-096.
+Abiertas: NI-04 en T-092, PU-06 en T-093, NI-10 y NI-11 en T-094 y MO-01 a MO-04 en T-095. El resto de NI, las PU y las TV están cerradas (23 dic 2026).

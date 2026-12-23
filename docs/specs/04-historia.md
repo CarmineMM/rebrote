@@ -97,7 +97,7 @@ Decidido por Carmine: tras el brote 6, Ada les dice que van en serio y que puede
 | Defensa | Los cuatro primeros jefes atacan el refugio: Creeper, Elk Cloner, Brain y Morris | El mismo |
 | El giro | Tras el cuarto, Boxer decide que ya tienen lo necesario y propone ir a atacar | |
 | El viaje | Los jefes 5 a 9 se combaten yendo hacia la torre. Al vencer al 9 descubren que ella no está ahí: está repartida (decidido el 22 dic 2026) | Afuera: el campo abierto con la placa reconquistada (T-054), hasta el brote 9 |
-| La ciudad | Brotes 10 a 19, el arco más largo, a por la segunda torre (decidido el 22 dic 2026). Plan en `13-la-ciudad-y-el-final.md` | "La ciudad que se recupera", la propuesta A de T-054 (TT-002) |
+| La ciudad | Brotes 10 a 19, el arco más largo, a por la segunda torre (decidido el 22 dic 2026). Plan en `13-la-ciudad-y-el-final.md` | "La ciudad que se recupera", la propuesta A de T-054 (T-097) |
 | La tercera torre | Brotes 20 a 23 (decidido el 22 dic 2026) | Propuesta: "El cementerio de máquinas", la propuesta B de T-054 |
 | Final | Sus dos guardias, Industroyer (24) y Triton (25), y Moira. Cae la IA y termina la persecución. La gente sale de los refugios | Por diseñar |
 
@@ -311,15 +311,15 @@ Decidido por Carmine el 22 dic 2026:
 - La cinemática acaba mandándolos a la ciudad, a por el segundo centro.
 - Hasta el brote 9 no cambia el escenario, aunque hayan llegado a la torre.
 
-Lo que sigue es propuesta, hasta que Carmine lo apruebe.
+Lo que sigue lo aprobó Carmine el 23 dic 2026, menos los comentarios de T-090, que siguen como propuesta (HV-01).
 
 ### Se acerca la torre (propuesta, T-090)
 
 Seis comentarios de una línea, sin parar el juego: brote 7, rondas 4 y 6; brote 8, rondas 1, 2, 5 y 7. El guion, en `../tasks/T-090-se-acerca-la-torre.md` (HV-01). El de la ronda 1 del brote 8 es también una pista: el hielo no frena.
 
-### Los tres centros (en parte decidido, H-20)
+### Los tres centros (decidido, H-20)
 
-Decidido (22 dic 2026): son tres torres, la del camino, la de la ciudad y una tercera. Qué guarda cada una sigue siendo propuesta.
+Decidido (22 y 23 dic 2026): son tres torres, la del camino, la de la ciudad y una tercera, y cada una guarda lo que dice la tabla.
 
 Carmine propuso un centro de procesamiento, uno de datos y un tercero. Encajan con lo que ya hay dibujado y contado si la torre es el que faltaba:
 
@@ -337,10 +337,10 @@ Las raíces de su pelo unen los tres. Es la idea anotada de "cortarle las raíce
 
 Las Moiras eran tres hermanas de la mitología griega: Cloto hila el hilo de la vida, Láquesis lo mide y Átropos lo corta. Tres torres, y los cables de su pelo son los hilos. Se escribe igual en los dos idiomas.
 
-- Cada torre lleva el nombre de una (propuesta): Cloto, la del camino; Láquesis, la de la ciudad; Átropos, la tercera.
+- Cada torre lleva el nombre de una: Cloto, la del camino; Láquesis, la de la ciudad; Átropos, la tercera.
 - Se descartaron Atenea (empieza como Ada y es muy usado para una IA), Aracne, Perséfone, Raíz, Medusa, Gaia y Hades.
 
-### La torre vacía (propuesta, T-096)
+### La torre vacía (T-096)
 
 Viñetas al empezar el brote 9:
 
@@ -352,7 +352,7 @@ Viñetas al empezar el brote 9:
 
 La 3 presenta a Nimda, el de las Mil Puertas. Durante el brote hay tres comentarios más y, en la ronda 7, Boxer cuenta quién fue; ni él ni la ficha dicen que es "admin" al revés. Todo, con su versión en inglés, en `../tasks/T-096-la-torre-vacia.md`.
 
-Cinemática al vencerlo. Carmine decidió el 22 dic 2026 que descubren documentos; el guion es propuesta:
+Cinemática al vencerlo. Carmine decidió el 22 dic 2026 que descubren documentos y el 23 aceptó este guion:
 
 | Plano | Imagen | Quién | Texto |
 |---|---|---|---|
@@ -369,6 +369,10 @@ Notas:
 - **El plano 1 explica el de la salida del refugio** (SA-02): lo que vieron en la ventana era uno de sus cuerpos.
 - **El plano 5 es la primera vez que se le ve la cara,** en un boceto. Boxer reconoce el nombre y no dice nada: estuvo en el equipo que la creó (H-15), y no se sabrá hasta el brote 19.
 - **El 6 es el contrario del 2.1 de la rebelión:** allí la ciudad se apagaba y se volvía verde.
+
+### La llegada a la ciudad (propuesta, T-102)
+
+Tres viñetas al empezar el brote 10: hay ventanas con luz amarilla y las cortinas echadas, así que queda gente, y se esconde de algo. Al vencer a Sasser se enciende una calle entera, y Ada ve brillar algo en una azotea: es Blaster, sin nombrarlo. El guion, en `../tasks/T-102-la-llegada-a-la-ciudad.md` (LL-01).
 
 ### El encargo: "Mientras tanto..." (decidido en lo grueso el 22 dic 2026)
 
@@ -399,4 +403,4 @@ En el brote 12 se pierde la primera vez, sí o sí. Boxer manda retirarse y Ada 
 | H-17 | Si salen del refugio, ¿qué es el Invernadero en el segundo acto? | Cerrada (15 dic 2026): la casa a la que vuelven entre brotes. Desde el brote 6 recibe a los supervivientes que escondía Ada y crece: el Refugio (`10-taller-y-refugio.md`) | Carmine |
 | H-18 | ¿De dónde sale Ada? Su taller, por qué está fuera de un refugio, su familia | Cerrada en parte (15 dic 2026): su taller era su refugio y en él escondía a gente (H-19). De su familia no se cuenta nada | Carmine |
 | H-19 | ¿Qué cambia cuando Ada dice que confía en ellos, tras el brote 6? | Cerrada (15 dic 2026): cuenta que no estaba sola, que en su taller escondía a gente, y la manda al Invernadero. Guion en `10-taller-y-refugio.md` ("Parte 2"); lo construye T-075 | Carmine |
-| H-20 | ¿Qué es cada centro de la IA? | Cerrada en parte (22 dic 2026): son tres torres; la primera, la del camino; la segunda, la de la ciudad; la tercera, en los brotes 20 a 23. Abierto qué guarda cada una. Recomendación: comunicaciones, datos, y proceso y fábrica | Carmine |
+| H-20 | ¿Qué es cada centro de la IA? | Cerrada (22 y 23 dic 2026): son tres torres. La del camino, comunicaciones; la de la ciudad, datos; la tercera, en los brotes 20 a 23, proceso y fábrica | Carmine |

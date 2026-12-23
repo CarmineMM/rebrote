@@ -16,7 +16,7 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 - Los jefes van en `BossKind` (`src/game/core/combat.ts`), con sus números en `ENEMIES` y `src/game/config/balance/bosses.ts`. Los de los brotes 5 a 7 tienen sus reglas en archivos propios (`statue.ts`, `melissaFight.ts`, `smelter.ts`).
 - Un jefe puede estar fuera de alcance: `isOutOfReach` (`combat.ts:488`) ya cubre a quien va por el aire o bajo tierra. Entre puerta y puerta, Nimda es otro caso.
 - Melissa cambia de carril a saltos en su pelea final. Es el jefe con el que más se puede confundir.
-- Un prototipo con 20.000 de vida duró 39 s con nivel base 5: la curva de las disparadoras creció mucho en 0.30.21. Con 45.000, 103 s.
+- Un prototipo con 20.000 de vida duró 39 s con nivel base 5: la curva de las disparadoras creció mucho en 0.30.21. Con 45.000, 103 s; con las tropas de los niveles 5 a 9 y nivel base 6, 113 s.
 
 ## 2. Objetivos
 
@@ -29,18 +29,19 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 **Incluye:** sus reglas en `core` con test; sus números; el guion de la ronda 8; tres propuestas de aspecto; su barra con las cinco puertas; su ficha y sus frases; cómo se asoma en la ronda 7; sonidos; el catálogo; el bot y la simulación; el brote abierto en la ruta; las docs.
 
-**No incluye:** las viñetas, los comentarios y la cinemática (T-096); la ciudad (TT-002).
+**No incluye:** las viñetas, los comentarios y la cinemática (T-096); la ciudad (T-097).
 
 ## 4. Decisiones pendientes
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| NI-01 | Qué no se cuenta | Que es "admin" al revés (lo descubre la cinemática), la fecha exacta y los rumores de entonces | Aceptarla | Carmine |
-| NI-06 | Su nombre | a) "Nimda, el de las Mil Puertas" (*Nimda of the Thousand Doors*). b) Otro | a), el de la lista | Carmine |
-| NI-07 | Cómo pelea | a) Cinco puertas que se cierran una a una, y al final sale a pie. b) Trilero: cinco puertas, se esconde en una y hay que adivinar cuál. c) Puertas al azar sin cerrarse | a): b) con plantas en los cinco carriles no obliga a decidir nada, y c) es Melissa | Carmine |
-| NI-08 | Sus números | 45.000 de vida (49.500 con la fuerza de todos). Cada puerta se cierra al quitarle 7.000; los últimos 10.000, a pie. 9 s asomado y 1,5 s entre puertas. Cada puerta abierta en la que no está suelta una tropa cada 2 s | Así, PROVISIONAL: en el prototipo, 19 de 24 con nivel base 5 | Carmine |
-| NI-09 | Por dónde y cómo acaba | Las puertas empiezan en la columna 6 y se acercan una con cada cierre, hasta la 4. A pie anda a 0,12 casillas/s y muerde como un acorazado de nivel 5 | Así, PROVISIONAL | Carmine |
+| NI-01 | Qué no se cuenta | **Cerrada (23 dic 2026):** que es "admin" al revés (lo descubre la cinemática), la fecha exacta y los rumores de entonces | Cerrada | **Carmine (23 dic 2026)** |
+| NI-06 | Su nombre | **Cerrada (23 dic 2026):** a) "Nimda, el de las Mil Puertas" (*Nimda of the Thousand Doors*) | Cerrada | **Carmine (23 dic 2026)** |
+| NI-07 | Cómo pelea | **Cerrada (23 dic 2026):** a) cinco puertas que se cierran una a una, y al final sale a pie | Cerrada | **Carmine (23 dic 2026)** |
+| NI-08 | Sus números | **Cerrada (23 dic 2026), PROVISIONAL:** 45.000 de vida (49.500 con la fuerza de todos). Cada puerta se cierra al quitarle 7.000; los últimos 10.000, a pie. 9 s asomado y 1,5 s entre puertas. Cada puerta abierta en la que no está suelta una tropa cada 2,8 s (eran 2 antes de subir los niveles), del nivel 5 al 8 | Cerrada | **Carmine (23 dic 2026)** |
+| NI-09 | Por dónde y cómo acaba | **Cerrada (23 dic 2026), PROVISIONAL:** las puertas empiezan en la columna 7 y se acercan una con cada cierre, hasta la 4. A pie anda a 0,12 casillas/s y muerde como un acorazado de nivel 5 | Cerrada | **Carmine (23 dic 2026)** |
 | NI-10 | Aspecto | Tres propuestas en `/proposals/jefes.html`: a) un ciempiés portero, con gorra, librea y un manojo de llaves, que se asoma de medio cuerpo; b) la puerta es él: una puerta con patas y mirilla; c) un gusano con cinco cabezas, una por carril | a): sin decirlo, un portero es quien administra la casa | Carmine |
+| NI-11 | ¿Regalo de consuelo más grande? Con nivel base 5 se pierde siempre con el jefe | a) El de los jefes duros: 500 semillas la primera derrota y 800 la segunda (`defeatGifts`), como Michelangelo y Melissa. b) El de siempre, 300 | a): subir al 6 cuesta 10.300 | Carmine |
 
 ## 5. Criterios de aceptación
 
@@ -50,9 +51,9 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 ### La pelea
 
-- [ ] En la ronda 8, tras su escolta, se abren cinco puertas, una por carril, con la regla de las casillas ocupadas de T-093.
+- [ ] En la ronda 8, tras su escolta (ocho acorazados y dos Copycat de nivel 9), se abren cinco puertas, una por carril, con la regla de las casillas ocupadas de T-093.
 - [ ] Se asoma por una al azar. Ahí le dan las semillas, los virotes, la quemadura, la granada y la rueda. Entre puerta y puerta está fuera de alcance.
-- [ ] Las demás puertas abiertas sueltan tropas de nivel 5 por turnos (NI-08), hasta el tope de 60.
+- [ ] Las demás puertas abiertas sueltan tropas del nivel 5 al 8 (NI-08), hasta el tope de 60.
 - [ ] A los 9 s se cambia a otra puerta abierta, nunca a la misma mientras haya más.
 - [ ] Al quitarle lo que marca NI-08 en una puerta, esa puerta se cierra para siempre: la casilla queda libre y por ese carril ya no salen tropas suyas. El daño que sobra pasa a la siguiente.
 - [ ] Lo que le quitan en una puerta sin llegar a cerrarla no se pierde: su vida baja igual y cuenta para el cierre siguiente.
@@ -75,7 +76,7 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 - [ ] Reglas en archivos nuevos de `core`, puras y con test; números en `balance`, PROVISIONAL. Sube `SAVE_VERSION`.
 - [ ] El brote 9 se abre en la ruta al vencer a Code Red y el aviso de beta pasa a salir tras vencerlo a él.
 - [ ] Catálogo: `BOSS_NUMBERS` y `ENRAGES` (regla 16).
-- [ ] Simulación con nivel base 4, 5, 6 y 8, con y sin ballestas. Objetivo: con nivel base 5, entre 5 y 8 de 10, y combate de 90 a 150 s. Si se sale, se avisa a Carmine.
+- [ ] Simulación con nivel base 5, 6, 7 y 8, con y sin ballestas. Objetivo: con nivel base 6, entre 6 y 8 de 10, y combate de 90 a 150 s; con el 7, 9 de 10 o más. Si se sale, se avisa a Carmine.
 - [ ] Textos en español e inglés (regla 6).
 - [ ] `npm test` y `npm run build` pasan.
 - [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
@@ -88,18 +89,19 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 - **Un golpe enorme** (granada de nivel 10 más tres cañones) puede cerrar dos puertas de golpe: que se cierren una tras otra, con su portazo.
 - **Un carril con todas sus casillas ocupadas:** su puerta se abre en el agujero de la derecha.
 - **Un carril sin defensa:** se asomará ahí 9 s gratis. Es el castigo por dejarlo vacío, pero no puede quedarse ahí siempre.
-- **Con nivel base 8 cae en 37 s.** Es buena recompensa por subir. No se le sube la vida sin límite.
+- **Con nivel base 8 cae en 38 s.** Es buena recompensa por subir. No se le sube la vida sin límite.
+- **Con nivel base 5, el bot no gana ni una de 24.** El bot no usa granada, rueda ni ballesta, ni empuja puertas: una persona tiene más. Si al probarlo sigue siendo imposible, la primera perilla es el nivel de la escolta.
 
 ## 7. Objetivo final con ejemplos
 
-- **Primera puerta:** se asoma en el carril 2, pierde 7.000 en 8 s, portazo. El carril 2 queda sin puerta y las otras cuatro se abren en la columna 5.
+- **Primera puerta:** se asoma en el carril 2, pierde 7.000 en 8 s, portazo. El carril 2 queda sin puerta y las otras cuatro se abren en la columna 6.
 - **No da tiempo:** se asoma en el carril 5, pierde 4.000 y se va. En la siguiente puerta basta con 3.000 para cerrarla.
 - **Sin puertas:** "Muy bien. Saldré yo." Con 10.000 de vida, desde la columna 4: unos 30 s hasta el jardín.
 - **Error a evitar:** que se asome dos veces seguidas por la misma puerta habiendo otras.
 
 ## 8. Cómo probarlo (QA)
 
-1. `?brote=9&nivelbase=5` y llegar a la ronda 7: verlo asomar.
+1. `?brote=9&nivelbase=6` y llegar a la ronda 7: verlo asomar.
 2. En la 8, cerrar una puerta y ver que su carril descansa.
 3. Dejarle un carril sin plantas.
 4. Llegar al final y dejar que cruce: se pierde.

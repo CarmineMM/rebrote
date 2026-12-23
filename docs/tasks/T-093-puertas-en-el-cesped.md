@@ -38,11 +38,11 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| PU-01 | ¿Dónde se abren? | a) Cada vez más cerca: columnas 7, 7, 6, 5, 5, 4 y 4, contando desde la salida; carril al azar. b) Siempre lejos. c) Detrás de las plantas | a): en la simulación, b) no aprieta a nadie y c) deja al nivel base 5 sin opciones | Carmine |
-| PU-02 | ¿Y si la casilla está ocupada? | a) Se abre en la primera libre hacia la derecha. b) Rompe lo que haya. c) Se atasca y no se abre | a): sembrar delante se vuelve una jugada. Con c), cinco muros anulan el brote | Carmine |
-| PU-03 | ¿Cuándo se sabe? | a) Desde que empieza la preparación. b) 3 s antes de abrirse | a) | Carmine |
-| PU-04 | ¿Se puede sembrar en la casilla marcada? | a) Sí, y así se empuja la puerta; la marca se mueve a la casilla nueva en el acto. b) No | a) | Carmine |
-| PU-05 | Con la puerta abierta, ¿qué hace recolocar? (regla 19) | a) Llevar una planta encima cierra esa puerta lo que queda de ronda; sus tropas salen por la derecha. b) No se puede | a): cumple la regla y le da al invento un uso brillante | Carmine |
+| PU-01 | ¿Dónde se abren? | **Cerrada (23 dic 2026):** a) cada vez más cerca, con el carril al azar. Al subir los niveles (NI-03) se alejan una columna: 7, 7, 7, 6, 6, 5 y 5 (la 1 es la más cercana al jardín), PROVISIONAL | Cerrada | **Carmine (23 dic 2026)** |
+| PU-02 | ¿Y si la casilla está ocupada? | **Cerrada (23 dic 2026):** a) se abre en la primera libre hacia la derecha. Sembrar delante se vuelve una jugada | Cerrada | **Carmine (23 dic 2026)** |
+| PU-03 | ¿Cuándo se sabe? | **Cerrada (23 dic 2026):** a) desde que empieza la preparación | Cerrada | **Carmine (23 dic 2026)** |
+| PU-04 | ¿Se puede sembrar en la casilla marcada? | **Cerrada (23 dic 2026):** a) sí, y así se empuja la puerta; la marca se mueve a la casilla nueva en el acto | Cerrada | **Carmine (23 dic 2026)** |
+| PU-05 | Con la puerta abierta, ¿qué hace recolocar? (regla 19) | **Cerrada (23 dic 2026):** a) llevar una planta encima cierra esa puerta lo que queda de ronda; sus tropas salen por la derecha | Cerrada | **Carmine (23 dic 2026)** |
 | PU-06 | Cómo son | Tres propuestas en `/proposals/bichos.html`: a) una puerta de pie, bajita, con su marco y luz dentro; b) una trampilla en el suelo; c) una puerta de coche oxidada | a): se lee de lejos y es lo que dice el nombre del jefe. No puede tapar la casilla del carril de arriba | Carmine |
 
 ## 5. Criterios de aceptación
@@ -73,7 +73,7 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 - [ ] La regla, en un archivo propio de `core`, pura y con test. Columnas y cantidades, en el guion.
 - [ ] El bot adelanta algo para empujar puertas en uno de sus estilos.
-- [ ] Simulación con nivel base 4, 5, 6 y 8, comparada con T-092 sin puertas. Objetivo sin jefe: con nivel base 5, 9 de 10 o más; la derrota tiene que llegar con el jefe.
+- [ ] Simulación con nivel base 5, 6, 7 y 8, comparada con T-092 sin puertas. Objetivo: con nivel base 5 se llega a la ronda 8 en 9 de cada 10; la derrota tiene que llegar con el jefe.
 - [ ] Textos en español e inglés (regla 6): "puerta", *door*.
 - [ ] `npm test` y `npm run build` pasan.
 - [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
@@ -92,13 +92,13 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 ## 7. Objetivo final con ejemplos
 
 - **Ronda 1:** marca en la columna 7 del carril 3. El jugador no hace nada: se abre ahí y salen cuatro Copycat.
-- **Ronda 6, con un muro en la casilla marcada:** la marca salta a la columna 5 en cuanto se siembra.
+- **Ronda 6, con un muro en la casilla marcada:** la marca salta de la columna 5 a la 6 en cuanto se siembra.
 - **Ronda 6, con el carril lleno hasta el borde:** no hay puerta y sus tropas llegan por la derecha.
 - **Error a evitar:** una puerta que se abre encima de una planta y la borra.
 
 ## 8. Cómo probarlo (QA)
 
-1. `?brote=9&nivelbase=5`: ver la marca, no tocarla y mirar qué sale.
+1. `?brote=9&nivelbase=6`: ver la marca, no tocarla y mirar qué sale.
 2. En la ronda 2, sembrar encima de una marca.
 3. En el ataque, recolocar una planta sobre una puerta abierta.
 4. Guardar y cargar en la preparación y en el ataque.

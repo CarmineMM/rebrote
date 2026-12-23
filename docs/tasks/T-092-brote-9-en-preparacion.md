@@ -32,14 +32,14 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 ## 4. Decisiones pendientes
 
-Cerrado por Carmine (22 y 23 dic 2026): el brote 9 no trae nada nuevo para sembrar ni montar; mismo escenario del viaje; acaba con la cinemática.
+Cerrado por Carmine (22 y 23 dic 2026): los niveles, del 5 al 8 y 9 para la escolta; el brote 9 no trae nada nuevo para sembrar ni montar; mismo escenario del viaje; acaba con la cinemática.
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| NI-02 | ¿Cuántas rondas? | a) 8, como los brotes 6 a 8. b) 7 | a) | Carmine |
-| NI-03 | ¿Qué nivel llevan las tropas? (regla 14) | a) Todas de nivel 5, como en el brote 8. b) De nivel 5 y 6 | a): el nivel 1 de las de la ciudad vale lo que el 5 de estas; con b), el brote 10 parecería más fácil que el 9 | Carmine |
+| NI-02 | ¿Cuántas rondas? | **Cerrada (23 dic 2026):** a) 8, como los brotes 6 a 8 | Cerrada | **Carmine (23 dic 2026)** |
+| NI-03 | ¿Qué nivel llevan las tropas? (regla 14) | **Cerrada (23 dic 2026):** del 5 al 8, y 9 para la escolta del jefe, "para que la batalla sea dura". El reparto por rondas, en la spec 14; el peso de cada nivel, PROVISIONAL: ronda 1 y 2, todas 5; 3, dos del 5 por cada 6; 4, mitad y mitad; 5, dos del 5 y dos del 6 por cada 7; 6, dos del 6 por cada 5 y cada 7; 7, dos del 5 y dos del 6 por cada 7 y cada 8 | Cerrada | **Carmine (23 dic 2026)** |
 | NI-04 | El color | Tres propuestas en `/proposals/variantes.html`: a) cobre viejo con verdín, como un picaporte antiguo; b) papel sepia; c) tinta, casi negro con brillo morado | a), comprobando que el verdín no se confunda con el verde neón de los virus | Carmine |
-| NI-05 | El nivel de las copias de los Copycat | a) Del 2 al 4 (`from2to4`), como en el brote 7. b) Del 5 | a) | Carmine |
+| NI-05 | El nivel de las copias de los Copycat | **Cerrada (23 dic 2026):** a) del 2 al 4 (`from2to4`), como en el brote 7 | Cerrada | **Carmine (23 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
@@ -47,6 +47,7 @@ Cerrado por Carmine (22 y 23 dic 2026): el brote 9 no trae nada nuevo para sembr
 
 - [ ] `?brote=9` abre el brote 9 con 700 monedas y las rondas de NI-02. En la ruta sale en preparación, detrás de Code Red.
 - [ ] En el guion salen las tropas de la tabla de la spec 14, con un margen de un 10 % en las cantidades.
+- [ ] Los niveles son los de NI-03: ninguna pasa del 8 en las rondas 1 a 7 y las diez de la escolta son del 9 (`RoundGroup.level`).
 - [ ] Todas llevan el color de NI-04 y su nombre de siempre; la ficha dice "Reclutado por Nimda".
 - [ ] Ninguna ronda acelera a las tropas.
 - [ ] En la ronda 6, el Brick llega por un carril sin puerta.
@@ -59,7 +60,7 @@ Cerrado por Carmine (22 y 23 dic 2026): el brote 9 no trae nada nuevo para sembr
 ### Calidad
 
 - [ ] Números en `balance`, PROVISIONAL (regla 2).
-- [ ] Bloque de simulación con nivel base 4, 5, 6 y 8. Sin puertas tiene que salir fácil: es la línea de base para medir T-093.
+- [ ] Bloque de simulación con nivel base 4 a 8. Sin puertas tiene que salir fácil (en el borrador, 9 de 14 con nivel base 4 y todas con el 5): es la línea de base para medir T-093.
 - [ ] Textos en español e inglés (regla 6).
 - [ ] `npm test` y `npm run build` pasan.
 - [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
@@ -69,16 +70,18 @@ Cerrado por Carmine (22 y 23 dic 2026): el brote 9 no trae nada nuevo para sembr
 
 - **Doce tipos de tropa en el mismo brote** cargan más texturas teñidas que nunca (`troopPretint.ts`). Mirar lo que tarda en cargar en un móvil.
 - **El Minstrel, los Lurker y el Skipper con el mismo color:** comprobar que se distinguen entre ellos.
+- **Una tropa de nivel 8 suelta en la ronda 7** aguanta tres veces lo que una de nivel 5. Que la medallita se vea desde lejos.
 - **Rejugar los brotes 1 a 8 con el 9 vencido:** nada cambia; este brote no desbloquea nada.
 
 ## 7. Objetivo final con ejemplos
 
-- **Ronda 1:** 15 tropas entre gusanos y Copycat, color cobre.
-- **Ronda 7:** 78 tropas de ocho tipos.
+- **Ronda 1:** 15 tropas entre gusanos y Copycat, color cobre, de nivel 5.
+- **Ronda 7:** 39 tropas de ocho tipos, del nivel 5 al 8.
+- **Ronda 8:** ocho acorazados y dos Copycat de nivel 9.
 - **Error a evitar:** un Lurker que no se distingue de un gusano por el color.
 
 ## 8. Cómo probarlo (QA)
 
-1. `?brote=9&nivelbase=5` y jugar las 8 rondas.
+1. `?brote=9&nivelbase=6` y jugar las 8 rondas.
 2. Tocar una tropa de cada tipo y leer su ficha.
 3. `/proposals/variantes.html`, comparar los tres colores con las tropas quemadas y frenadas.

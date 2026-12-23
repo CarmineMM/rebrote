@@ -4,7 +4,7 @@
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** ninguna. No corre prisa: el brote 10 va detrás del 8 y el 9
-- **Bloquea a:** el brote 10 en preparación, sin task todavía
+- **Bloquea a:** T-098 (las tropas en el juego)
 - **Origen:** conversación de diseño del 22 dic 2026; plan en `docs/specs/13-la-ciudad-y-el-final.md`
 
 ## 1. Contexto
@@ -33,7 +33,7 @@ Hoy (comprobado el 22 dic 2026, en 0.31.9):
 
 **Incluye:** tres propuestas de cada una de las tres tropas nuevas y dos de la acorazada; cada una con su andar, su ataque, su golpe y su caída; pestañas nuevas en `/proposals/bichos.html`; una escena con todas juntas sobre la ciudad; propuestas de nombre; `docs/guias/desarrollo.md` al día.
 
-**No incluye:** meterlas en `ENEMIES`, sus números y sus reglas (van con el brote 10); la voladora (brote 12); las variantes de color; sonidos; el escenario de la ciudad en el juego (TT-002).
+**No incluye:** meterlas en `ENEMIES`, sus números y sus reglas (T-098); la voladora (brote 12); las variantes de color; sonidos; el escenario de la ciudad en el juego (T-097).
 
 ## 4. Decisiones pendientes
 

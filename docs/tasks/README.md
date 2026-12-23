@@ -9,12 +9,18 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | T-088 | [Mecánica] Inmunidad a efectos: tropas a las que el hielo no frena | Pendiente | S/M | T-087 | IE-01 a IE-05 |
 | T-089 | [Jefe] Code Red, la Marea Roja: pleamar y bajamar | Pendiente | L | T-087, T-088 | CE-01, CE-02 y CE-04 a CE-07 |
 | T-090 | [Historia] Se acerca la torre: Boxer y Ada en los brotes 7 y 8 | Pendiente | S | T-087 para lo del brote 8 | HV-01 a HV-03 |
-| T-091 | [Arte] Las tropas de la ciudad: propuesta visual | Pendiente | L | Ninguna; antes del brote 10 | TC-02 a TC-06 |
-| T-092 | [Brote] Brote 9, Nimda, en preparación: la despedida de las tropas de siempre | Pendiente | M | T-089 | NI-02 a NI-05 |
-| T-093 | [Mecánica] Puertas en el césped: tropas que no llegan por la derecha | Pendiente | M/L | T-092 | PU-01 a PU-06 |
-| T-094 | [Jefe] Nimda, el de las Mil Puertas: cinco puertas y a cerrarlas | Pendiente | L | T-092, T-093 | NI-01 y NI-06 a NI-10 |
+| T-091 | [Arte] Las tropas de la ciudad: propuesta visual | Pendiente | L | Ninguna; antes de T-098 | TC-02 a TC-06 (se eligen en su galería) |
+| T-092 | [Brote] Brote 9, Nimda, en preparación: la despedida de las tropas de siempre | Pendiente | M | T-089 | NI-04 (se elige en la galería) |
+| T-093 | [Mecánica] Puertas en el césped: tropas que no llegan por la derecha | Pendiente | M/L | T-092 | PU-06 (se elige en la galería) |
+| T-094 | [Jefe] Nimda, el de las Mil Puertas: cinco puertas y a cerrarlas | Pendiente | L | T-092, T-093 | NI-10 (se elige en la galería) y NI-11 |
 | T-095 | [Arte] Moira: propuesta visual de su cara y su pelo | Pendiente | M | Ninguna; antes de T-096 | MO-01 a MO-04 |
-| T-096 | [Historia] La torre vacía: la llegada en el brote 9 y la cinemática que cierra el viaje | Pendiente | L | T-094, T-095 | H-20, TV-01 a TV-03, TV-06 y TV-07 |
+| T-096 | [Historia] La torre vacía: la llegada en el brote 9 y la cinemática que cierra el viaje | Pendiente | L | T-094, T-095 | Ninguna (H-20 y TV-01 a TV-07 cerradas) |
+| T-097 | [Historia] El tercer acto: la ciudad que se recupera, desde el brote 10 | Pendiente | M | T-099 | TA-02 a TA-06 |
+| T-098 | [Tropas] Las tropas de la ciudad en el juego: la común, la acorazada y la que dispara | Pendiente | L | T-091 | CT-01 a CT-03 |
+| T-099 | [Brote] Brote 10, Sasser, en preparación: las primeras calles | Pendiente | M | T-094, T-098 | SS-01 a SS-05 |
+| T-100 | [Mecánica] El reinicio: lo que cae mientras cuenta se levanta | Pendiente | M/L | T-099 | RE-01 a RE-05 |
+| T-101 | [Jefe] Sasser, el Apagón: cancelar el reinicio | Pendiente | L | T-099, T-100 | SS-06 a SS-10 |
+| T-102 | [Historia] La llegada a la ciudad: las ventanas con luz | Pendiente | S/M | T-097, T-101 | LL-01 y LL-02 |
 
 ## Estados
 
@@ -47,9 +53,11 @@ Hecho (16 dic 2026): el brote 7, Chernobyl, el Fundidor, ya se juega entero. Dis
 
 Pendiente (22 dic 2026): el brote 8, Code Red, la Marea Roja. Diseño y simulación del borrador en `../specs/12-brote-8-code-red.md`. Orden: T-087 (el brote en preparación, con la sobrecarga y la aceleración), T-088 (la inmunidad a la ralentización), T-089 (el jefe) y T-090 (los comentarios de Boxer y Ada; los del brote 7 se pueden hacer ya). Las decisiones de T-087 están todas cerradas: se puede empezar.
 
-Pendiente (23 dic 2026): el brote 9, Nimda, y el final del viaje. Diseño y simulación en `../specs/14-brote-9-nimda.md`. Orden: T-092 (el brote en preparación), T-093 (las puertas), T-094 (el jefe) y T-096 (la llegada a la torre y la cinemática). T-095, la cara de Moira, se puede hacer cuando se quiera, pero antes de T-096.
+Pendiente (23 dic 2026): el brote 9, Nimda, y el final del viaje. Diseño y simulación en `../specs/14-brote-9-nimda.md`. Orden: T-092 (el brote en preparación), T-093 (las puertas), T-094 (el jefe) y T-096 (la llegada a la torre y la cinemática). T-095, la cara de Moira, se puede hacer cuando se quiera, pero antes de T-096. El 23 dic 2026 Carmine cerró las reglas, los niveles (del 5 al 8 y 9 para la escolta) y el guion; quedan los dibujos y NI-11.
 
-Plan (22 y 23 dic 2026): los brotes 10 a 26, con la ciudad, las tropas nuevas, las voladoras, la derrota obligada del brote 12, la noche, el Tirachinas y los jefes humanoides, en `../specs/13-la-ciudad-y-el-final.md`. De ahí solo sale una task por ahora, T-091. El tercer acto está como tentativa, TT-002. Lo siguiente que hay que diseñar es el brote 10, Sasser.
+Pendiente (23 dic 2026): el brote 10, Sasser, el primero de la ciudad. Diseño y simulación en `../specs/15-brote-10-sasser.md`. Orden: T-091 (elegir las tropas), T-098 (meterlas en el juego), T-099 (el brote en preparación), T-097 (la ciudad), T-100 (el reinicio), T-101 (el jefe) y T-102 (la llegada). Lo primero que hay que decidir son los niveles de las tropas, SS-03.
+
+Plan (22 y 23 dic 2026): los brotes 10 a 26, con la ciudad, las tropas nuevas, las voladoras, la derrota obligada del brote 12, la noche, el Tirachinas y los jefes humanoides, en `../specs/13-la-ciudad-y-el-final.md`. Lo siguiente que hay que diseñar es el Tirachinas y el brote 11, Blaster.
 
 Al cerrar una task se sube la versión del juego (ADR-0017). Mientras el juego esté en desarrollo, ninguna task migra datos guardados (ADR-0014).
 
