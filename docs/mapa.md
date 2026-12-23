@@ -383,6 +383,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `aiArt.ts`: La IA (T-049, `docs/specs/04-historia.md`): una mujer de figura realista y proporciones humanas, dibujada solo como silueta oscura.
 - `art.ts`: Lo que comparten los pintores de las capas de una cinematica (T-049).
 - `cinematics.ts`: Todas las cinematicas (T-049, ADR-0027) y los pintores de sus capas.
+- `emptyPlansArt.ts`: Arte de la escena 2 de la torre vacia, "Los planos" (T-096): el plano de las tres torres que Boxer tacha (plano 4), la hoja que al darle la vuelta dice un nombre (plano 5) y la ciudad donde se apaga el verde y vuelven las luces (plano 6).
+- `emptyTower.ts`: La cinematica de la torre vacia (T-096, guion en `docs/tasks/T-096-la-torre-vacia.md`): cierra el segundo acto al vencer a Nimda por primera vez.
+- `emptyTowerArt.ts`: Arte de la escena 1 de la torre vacia, "La torre" (T-096): ella de espaldas ante el ventanal (plano 1), la carcasa hueca a la que Ada da la vuelta (plano 2) y los cajones de los que salen volando sus papeles (plano 3).
+- `emptyTowerCast.ts`: Ada de espaldas para los planos de la torre vacia (T-096): el peto con los tirantes cruzados, la camiseta de rayas y los dos moños con sus lapices.
+- `emptyTowerKit.ts`: Piezas que comparten los planos de la torre vacia (T-096): el ventanal con forma de ojo, la pared de cajones, el farol, una hoja suelta con sus garabatos, el brazo que un busto alarga y los tres de espaldas.
 - `geometry.ts`: Utilidades de dibujo de la cinematica (T-049): puntos, curvas suaves que pasan por una lista de puntos, trozos de una linea quebrada y numeros al azar con semilla.
 - `herArt.ts`: Arte de la escena 1 de la rebelion, "Ella" (T-049): la sala de ordenadores de 1971 (plano 1.1), la pared de pantallas con la IA de espaldas (1.2) y su fabrica, con ella de frente a contraluz (1.3).
 - `leaving.ts`: La cinematica de la salida del refugio (T-057, guion en `docs/tasks/T-057-cinematica-salida.md`): abre el segundo acto al empezar el brote 5 por primera vez.

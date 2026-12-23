@@ -64,6 +64,18 @@ La segunda cinemática, la salida del refugio al empezar el brote 5, no cambió 
 
 Además, las cinemáticas y sus pintores se juntan en `cinematics.ts` (`CINEMATICS`, `CINEMATIC_ART`, `cinematicOf`), y una capa puede usar el pintor de otra cinemática o de un decorado del juego que ya sea Canvas 2D sin Phaser (la sala del Invernadero, la torre, la hierba del campo). La escena recorta también la estatua de Michelangelo (`cinematicCutouts`).
 
+## Ampliación (T-096, 23 dic 2026)
+
+La tercera cinemática, la torre vacía al vencer a Nimda, añadió cinco cosas al reproductor. Las otras dos no cambian: todo es opcional.
+
+- **Un rótulo detrás de una frase.** Un paso que dice alguien puede llevar `card` (la clave de otro texto de su secuencia): cuando ya lo ha dicho, el rótulo se planta en su plano a los `caption.at` ms. Hasta ahora un rótulo era un plano sin narrador; aquí la frase de Patty y "Tercera parte: la ciudad" comparten imagen. `cardOf` y `cardText` dicen qué rótulo lleva un paso, y `autoAdvanceAt` espera a lo que acabe más tarde.
+- **Dar la vuelta a algo.** Una capa puede girar sobre su eje vertical (`turn`: 1, de frente; 0, de canto): dos capas, la de detrás y la de delante, y cada una hace medio giro. Así se le da la vuelta a la carcasa y a la hoja de NIMDA. Con movimiento reducido no gira: una se funde en la otra a la misma hora, porque lo que había detrás es parte de lo que se cuenta.
+- **Enseñar antes de decir** (`sayAt`). La narración de un plano puede empezar más tarde, para no contar lo que aún no se ha visto.
+- **Un plano que se queda más** (`holdMs` del plano), en vez del de toda la tabla, si hay más que mirar cuando el texto ya salió.
+- **Bustos con otra cara** (`busts`). La tabla dice qué bustos hay que tener listos (`ada:doubtful`, `boxer:normal`); si no dice nada, los de Boxer y Patty contentos, como antes.
+
+Los personajes siguen sin moverse por partes. Un brazo que llega a algo (Ada al cajón, Patty a la hoja, Boxer al plano) es una pieza pintada aparte, junto a su busto.
+
 ## Cuándo se revisa
 
 Si una cinemática necesita que los personajes se muevan por partes (brazos, bocas en el plano, no solo en la franja), si alguna tiene que ir dentro del tablero (sin parar el juego) o si el coste de las capas vivas no deja ir fluido un móvil de verdad.

@@ -152,6 +152,32 @@ describe('se acerca la torre (T-090)', () => {
   });
 });
 
+describe('en la torre (T-096)', () => {
+  it('Patty, Ada y Boxer en las rondas 3, 5 y 6 del brote 9, antes de lo que cuenta Boxer de Nimda en la 7', () => {
+    expect((REMARKS.nimda ?? []).map(({ round, speaker, expression }) => [round + 1, speaker, expression])).toEqual([
+      [3, 'patty', 'happy'],
+      [5, 'ada', 'doubtful'],
+      [6, 'boxer', 'normal'],
+    ]);
+    expect(bossFirstSeenRound('nimda')).toBe(6);
+    expect(remarkAt(at(6, 'prep', 'nimda'), [])).toBeNull();
+  });
+
+  it('dicen lo del guion en los dos idiomas', () => {
+    const say = (language: 'es' | 'en') => (REMARKS.nimda ?? []).map((remark) => remarkText(text(language), 'nimda', remark, null));
+    expect(say('es')).toEqual([
+      'Si siembras delante, la puerta se abre más lejos. ¡Haz sitio!',
+      'Demasiadas puertas para alguien que no quiere visitas.',
+      'Está todo demasiado tranquilo ahí arriba.',
+    ]);
+    expect(say('en')).toEqual([
+      'Plant in front and the door opens further away. Make some room!',
+      'That’s a lot of doors for someone who doesn’t want visitors.',
+      'It’s far too quiet up there.',
+    ]);
+  });
+});
+
 describe('los textos de los comentarios (T-043)', () => {
   it.each(LANGUAGES)('%s: cada uno tiene su texto, corto', (language) => {
     const t = text(language);

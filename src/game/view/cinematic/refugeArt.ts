@@ -7,12 +7,12 @@
  * brota la primera disparadora entre Patty y Boxer (2.3). Pintores de Canvas 2D sin Phaser, en coordenadas del diseno.
  */
 import { AI_COLORS } from './aiArt';
-import { type ArtEnv, type CinematicArt, drawCutout, sec } from './art';
+import { type ArtEnv, type BustId, type CinematicArt, drawCutout, sec } from './art';
 import { type Ctx, clamp, glow, lerp, roundRect, seeded, vertical } from './geometry';
 import { live, painted } from './herArt';
 import { FULL_BOX, ease } from './shots';
 
-const WARM = { light: '#ffe3a1', mid: '#ffc46b', deep: '#f0953a' } as const;
+export const WARM = { light: '#ffe3a1', mid: '#ffc46b', deep: '#f0953a' } as const;
 const GROUND = 640;
 
 // --- Plano 2.1: la ciudad se apaga ------------------------------------------------------------------------------------
@@ -121,7 +121,7 @@ function drawTowerEye(ctx: Ctx, t: number, env: ArtEnv): void {
   }
 }
 
-interface Building {
+export interface Building {
   readonly x: number;
   readonly w: number;
   readonly top: number;
@@ -142,8 +142,8 @@ function skyline(seed: number, from: number, to: number, base: number, min: numb
   return out;
 }
 
-const FAR_CITY = skyline(17, FULL_BOX.x, FULL_BOX.x + FULL_BOX.w, GROUND, 110, 290, [70, 150]);
-const NEAR_CITY = [
+export const FAR_CITY = skyline(17, FULL_BOX.x, FULL_BOX.x + FULL_BOX.w, GROUND, 110, 290, [70, 150]);
+export const NEAR_CITY = [
   ...skyline(29, FULL_BOX.x, 260, 760, 330, 520, [130, 210]),
   ...skyline(31, 1360, FULL_BOX.x + FULL_BOX.w, 760, 330, 520, [130, 210]),
 ];
@@ -900,10 +900,10 @@ const BLINK = { everyMs: 3400, ms: 150 } as const;
  * Un busto de siempre (`CAST`), recortado y parpadeando cada poco: centrado en `x`, apoyado en `bottom` y a `scale` de su
  * retrato. Lo usan tambien los planos de la salida del refugio (T-057). Mientras no llegue su retrato, nada.
  */
-export function paintBust(ctx: Ctx, t: number, env: ArtEnv, character: 'patty' | 'boxer', x: number, bottom: number, scale: number, flip = false): void {
+export function paintBust(ctx: Ctx, t: number, env: ArtEnv, character: BustId, x: number, bottom: number, scale: number, flip = false): void {
   const frames = env.images.busts[character];
   if (!frames) return;
-  const offset = character === 'boxer' ? 1700 : 0;
+  const offset = character.startsWith('boxer') ? 1700 : character.startsWith('ada') ? 900 : 0;
   const blink = !env.look.still && (t + offset) % BLINK.everyMs > BLINK.everyMs - BLINK.ms;
   const w = BUST.w * scale;
   const h = BUST.h * scale;

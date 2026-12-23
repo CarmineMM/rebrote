@@ -936,6 +936,28 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: rpg('bookPlace1'),
     alternatives: [rpg('bookPlace2'), impact('impactPunch_medium_000')],
   },
+  // Cinematica de la torre vacia (T-096). Las elegidas, por lo que dicen sus nombres; la ultima palabra es de Carmine, de oido.
+  cinePapers: {
+    about: 'Cinemática de la torre vacía (T-096): Ada tira de un cajón y las hojas salen volando',
+    pick: [impact('impactWood_light_001', { gainDb: -4 }), rpg('bookFlip1', { delayMs: 140 }), rpg('bookFlip3', { delayMs: 420, rate: 1.1, gainDb: -3 }), rpg('bookFlip2', { delayMs: 700, rate: 0.92, gainDb: -5 })],
+    alternatives: [
+      [rpg('doorOpen_2', { lengthMs: 260, fadeOutMs: 120, gainDb: -6 }), rpg('cloth1', { delayMs: 180 }), rpg('bookFlip2', { delayMs: 380, gainDb: -2 })],
+      [rpg('bookOpen'), rpg('bookFlip3', { delayMs: 260 }), rpg('cloth4', { delayMs: 480, gainDb: -4 })],
+    ],
+  },
+  cineCross: {
+    about: 'Cinemática de la torre vacía (T-096): Boxer tacha la primera torre del plano, un trazo (suena una vez por trazo)',
+    pick: ui('scratch_002', { rate: 0.8, lowpassHz: 6000 }),
+    alternatives: [ui('scratch_005', { rate: 0.9, lengthMs: 420, fadeOutMs: 160 }), rpg('knifeSlice', { rate: 0.75, gainDb: -3, lowpassHz: 4500 })],
+  },
+  cineLights: {
+    about: 'Cinemática de la torre vacía (T-096): un barrio deja de obedecerla: se apaga lo verde y vuelve una luz amarilla',
+    pick: [ui('switch_005', { rate: 0.7 }), digital('lowDown', { rate: 1.3, gainDb: -14, lengthMs: 400, fadeOutMs: 200 }), ui('glass_002', { rate: 0.7, delayMs: 420, gainDb: -7 })],
+    alternatives: [
+      [ui('switch_002', { rate: 0.75 }), sfxr('voiceLow', { delayMs: 300, gainDb: -10 }), ui('glass_004', { rate: 0.8, delayMs: 380, gainDb: -8 })],
+      [impact('impactGeneric_light_001', { rate: 0.7 }), ui('maximize_002', { rate: 0.8, delayMs: 320, gainDb: -8 })],
+    ],
+  },
   voiceBoxer: {
     about: 'Boxer habla en una viñeta (T-031): un pluc grave por cada pocas letras',
     pick: ui('pluck_001', { rate: 0.78, fadeOutMs: 40 }),

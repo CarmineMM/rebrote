@@ -2,7 +2,7 @@
 
 Diseño del 23 dic 2026. Es el final de la segunda parte, "El viaje": llegan a la torre. Carmine decidió que no trae nada nuevo para sembrar ni montar y que se cierra con una cinemática. Lo que lo sostiene es el sitio: puertas que se abren en mitad del tablero. Lo construyen T-092 a T-096. Carmine aprobó el 23 dic 2026 las puertas, el jefe y la historia, y subió los niveles de las tropas. Los números son un punto de partida.
 
-**Estado:** en el juego desde T-094 (0.33.0), que trajo al jefe y abrió el brote en la ruta al vencer a Code Red. Falta la historia (T-096).
+**Estado:** en el juego desde T-094 (0.33.0), que trajo al jefe y abrió el brote en la ruta al vencer a Code Red, y completo desde T-096 (0.33.3), que trajo la historia: la llegada, los comentarios y la cinemática.
 
 ## Idea
 

@@ -5,7 +5,6 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
-| T-096 | [Historia] La torre vacía: la llegada en el brote 9 y la cinemática que cierra el viaje | Pendiente | L | T-094, T-095 | Ninguna (H-20 y TV-01 a TV-07 cerradas) |
 | T-097 | [Historia] El tercer acto: la ciudad que se recupera, desde el brote 10 | Pendiente | M | T-099 | TA-02 a TA-06 |
 | T-098 | [Tropas] Las tropas de la ciudad en el juego: la común, la acorazada y la que dispara | Pendiente | L | T-091 | CT-01 a CT-03 |
 | T-099 | [Brote] Brote 10, Sasser, en preparación: las primeras calles | Pendiente | M | T-094, T-098 | SS-01 a SS-05 |
@@ -44,7 +43,7 @@ Hecho (16 dic 2026): el brote 7, Chernobyl, el Fundidor, ya se juega entero. Dis
 
 Hecho (23 dic 2026): el brote 8, Code Red, la Marea Roja. Diseño y simulaciones en `../specs/12-brote-8-code-red.md`. T-087 (0.31.10) trajo sus 8 rondas, T-088 (0.31.11) hizo a sus tropas inmunes a la ralentización, T-089 (0.32.0) trajo al jefe y abrió el brote en la ruta y T-090 (0.32.1), los comentarios de Boxer y Ada camino de la torre. Los sonidos del jefe son los recomendados hasta que Carmine los oiga.
 
-Casi hecho (23 dic 2026): el brote 9, Nimda, ya se juega entero y está en la ruta. Diseño y simulación en `../specs/14-brote-9-nimda.md`. T-092 (0.32.2) trajo sus 8 rondas, T-093 (0.32.3), las puertas, y T-094 (0.33.0), el jefe. T-095 (0.33.1) dejó elegida la cara de Moira. Falta el final del viaje: T-096 (la llegada a la torre y la cinemática). Los sonidos del jefe son los recomendados hasta que Carmine los oiga.
+Hecho (23 dic 2026): el brote 9, Nimda, el final del viaje. Diseño y simulación en `../specs/14-brote-9-nimda.md`. T-092 (0.32.2) trajo sus 8 rondas, T-093 (0.32.3), las puertas, y T-094 (0.33.0), el jefe. T-095 (0.33.1) dejó elegida la cara de Moira. T-096 (0.33.3) trajo la historia: la llegada a la torre y la cinemática que cierra el viaje. Los sonidos del jefe y los de la cinemática son los recomendados hasta que Carmine los oiga.
 
 Pendiente (23 dic 2026): el brote 10, Sasser, el primero de la ciudad. Diseño y simulación en `../specs/15-brote-10-sasser.md`. T-091 (0.33.2) dejó elegidas las tropas: hormiga con chapa, escarabajo con tapa, araña con surtidor y, para el brote 11, mantis farola. Orden: T-098 (meterlas en el juego), T-099 (el brote en preparación), T-097 (la ciudad), T-100 (el reinicio), T-101 (el jefe) y T-102 (la llegada). Lo primero que hay que decidir son los niveles de las tropas, SS-03.
 

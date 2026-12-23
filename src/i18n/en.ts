@@ -609,7 +609,7 @@ export const en: Dictionary = {
     hint: 'Tap to continue',
     stepOf: (step, count) => `Scene ${step} of ${count}`,
     cinematic: {
-      scenes: { her: 'Her', refuge: 'The refuge', dawn: 'Before dawn', outside: 'Outside' },
+      scenes: { her: 'Her', refuge: 'The refuge', dawn: 'Before dawn', outside: 'Outside', tower: 'The tower', plans: 'The plans' },
       shotOf: (shot, count) => `Shot ${shot} of ${count}`,
       screen: {
         creeper: ["I'M THE CREEPER :", 'CATCH ME IF YOU CAN!'],
@@ -631,6 +631,8 @@ export const en: Dictionary = {
       leaving: 'Leaving the refuge',
       michelangeloDown: 'Ada',
       adaTrusts: 'Ada trusts you',
+      towerArrival: "We're here",
+      emptyTower: 'The empty tower',
     },
     loreTitle: (boss) => `The real ${boss}`,
     lore: {
@@ -730,6 +732,20 @@ export const en: Dictionary = {
         hands: 'More hands. We could use them.',
         sendThem: "Then I'll send them over. Find them something to do: they get bored fast.",
       },
+      towerArrival: {
+        arrived: "We're here. This is the tower. The main AI should be in here.",
+        tooEasy: "I don't think it's that easy. Look: the door's open.",
+        whichOne: 'Which one? There are hundreds.',
+      },
+      emptyTower: {
+        there: "There she is. Don't move.",
+        hollow: "It's empty. It's a spare body.",
+        paper: 'Paper. She prints everything. Even her plans.',
+        plan: "Three towers. She's split between all three. While one still stands, there's no one to beat.",
+        name: 'Admin: Moira. So you do have a name.',
+        city: "The next one's right there. In the city.",
+        title: 'Part three: the city',
+      },
     },
     remarks: {
       morris: {
@@ -758,6 +774,11 @@ export const en: Dictionary = {
         hum: 'You can hear the tower now. It hums like an old fridge.',
         sheKnows: 'If she’s up there, she already knows we’re coming.',
         knock: 'Let her. After this one, we knock on her door.',
+      },
+      nimda: {
+        makeRoom: 'Plant in front and the door opens further away. Make some room!',
+        noVisitors: 'That’s a lot of doors for someone who doesn’t want visitors.',
+        tooQuiet: 'It’s far too quiet up there.',
       },
     },
     closeRemark: 'Close the comment',

@@ -8,6 +8,8 @@
  * cubre pantallas mas anchas o mas altas que 16:9 (regla 4 de `CLAUDE.md`) y lo que se mueve la camara.
  */
 
+import type { BustId } from './art';
+
 export const STAGE = { width: 1600, height: 900 } as const;
 
 /** Lo que se pinta de mas alrededor del diseno, por cada lado: de 4:3 a mas de 21:9, con la camara movida. */
@@ -18,16 +20,20 @@ export const FULL_BOX = { x: -OVERSCAN.x, y: -OVERSCAN.y, w: STAGE.width + 2 * O
 
 export type Ease = 'linear' | 'in' | 'out' | 'inOut' | 'back';
 
-/** Como esta una capa: desplazada, escalada y girada sobre su centro, y su opacidad. */
+/**
+ * Como esta una capa: desplazada, escalada y girada sobre su centro, y su opacidad. `turn` es lo que se ve de ella al darle la
+ * vuelta sobre su eje vertical, como a una hoja: 1, de frente; 0, de canto (T-096).
+ */
 export interface LayerPose {
   readonly x: number;
   readonly y: number;
   readonly scale: number;
   readonly rotate: number;
   readonly alpha: number;
+  readonly turn: number;
 }
 
-export const REST_POSE: LayerPose = { x: 0, y: 0, scale: 1, rotate: 0, alpha: 1 };
+export const REST_POSE: LayerPose = { x: 0, y: 0, scale: 1, rotate: 0, alpha: 1, turn: 1 };
 
 /** Un cambio de la pose de una capa: empieza en `at` (ms desde que entra el plano) y dura `ms`. */
 export interface Tween {
@@ -84,7 +90,8 @@ export interface CameraMove {
 /**
  * Lo que suena en un momento del plano: la regla de `cinematicCue` (`cues.ts`) dice que efecto. Los de la salida del
  * refugio (T-057): una maceta que cae en la carretilla (`clink`), la puerta que se abre (`doorOpen`) y el rotulo que se
- * planta en la pagina (`stamp`).
+ * planta en la pagina (`stamp`). Los de la torre vacia (T-096): el cajon del que salen volando las hojas (`papers`), cada
+ * trazo de la tachadura (`cross`), la hoja a la que se da la vuelta (`turn`) y un barrio que deja de obedecerla (`lights`).
  */
 export type CinematicBeat =
   | 'type'
@@ -100,7 +107,11 @@ export type CinematicBeat =
   | 'shot'
   | 'clink'
   | 'doorOpen'
-  | 'stamp';
+  | 'stamp'
+  | 'papers'
+  | 'cross'
+  | 'turn'
+  | 'lights';
 
 export interface Shot {
   /** El paso de la secuencia que narra (`STORIES.<cinematica>`): su texto es el de ese paso. */
@@ -112,10 +123,15 @@ export interface Shot {
   readonly layers: readonly LayerSpec[];
   readonly beats: readonly { readonly at: number; readonly beat: CinematicBeat }[];
   /**
-   * El plano de un rotulo (T-057): su paso de la secuencia no lo dice nadie (`CaptionStep`) y su texto sale grande sobre el
-   * plano a los `at` ms, como el rotulo de un tebeo.
+   * El plano de un rotulo: a los `at` ms sale grande sobre el plano, como el de un tebeo. Su paso de la secuencia no lo dice
+   * nadie (`CaptionStep`, T-057) o lleva el rotulo detras de lo que dice (`SpokenStep.card`, T-096): entonces, `at` va
+   * despues de la frase.
    */
   readonly caption?: { readonly at: number };
+  /** A los cuantos ms empieza la narracion, si el plano tiene que enseñar algo antes de que lo digan (T-096). */
+  readonly sayAt?: number;
+  /** Si avanza sola, lo que se queda este plano con el texto ya entero, en vez de `AutoAdvance.holdMs`: si hay mas que mirar. */
+  readonly holdMs?: number;
 }
 
 /**
@@ -133,12 +149,15 @@ export interface Cinematic {
   readonly scenes: readonly string[];
   readonly shots: readonly Shot[];
   readonly autoAdvance?: AutoAdvance;
+  /** Los bustos que salen en sus planos (`paintBust`), si no son los de siempre: Boxer y Patty, contentos. */
+  readonly busts?: readonly BustId[];
 }
 
-/** Lo que espera la narracion a empezar en cada plano: en el primero, a que se abra la cinematica; luego, a la transicion. */
+/** Lo que espera la narracion a empezar en cada plano: en el primero, a que se abra la cinematica; luego, a la transicion (si no dice otra cosa, `Shot.sayAt`). */
 export const NARRATION_DELAY_MS = { first: 900, next: 450 } as const;
 
-export const narrationDelay = (index: number): number => (index === 0 ? NARRATION_DELAY_MS.first : NARRATION_DELAY_MS.next);
+export const narrationDelay = (cinematic: Cinematic, index: number): number =>
+  cinematic.shots[index]?.sayAt ?? (index === 0 ? NARRATION_DELAY_MS.first : NARRATION_DELAY_MS.next);
 
 /**
  * A los cuantos ms de entrar el plano `index` pasa solo al siguiente (o se acaba, si es el ultimo), o null si espera un
@@ -149,8 +168,10 @@ export function autoAdvanceAt(cinematic: Cinematic, index: number, typingMs: num
   const pace = cinematic.autoAdvance;
   const shot = cinematic.shots[index];
   if (!pace || !shot) return null;
-  if (shot.caption) return shot.caption.at + pace.captionMs;
-  return narrationDelay(index) + typingMs + pace.holdMs;
+  const read = narrationDelay(cinematic, index) + typingMs + (shot.holdMs ?? pace.holdMs);
+  if (!shot.caption) return read;
+  const card = shot.caption.at + pace.captionMs;
+  return typingMs > 0 ? Math.max(read, card) : card;
 }
 
 /** Como se pasa de un plano a otro: el primero sale de negro, dentro de una escena se funden y entre escenas se pasa pagina. */
@@ -185,11 +206,25 @@ const mixPose = (a: LayerPose, b: LayerPose, t: number): LayerPose => ({
   scale: a.scale + (b.scale - a.scale) * t,
   rotate: a.rotate + (b.rotate - a.rotate) * t,
   alpha: a.alpha + (b.alpha - a.alpha) * t,
+  turn: a.turn + (b.turn - a.turn) * t,
 });
+
+/** Lo que se ve de una capa que se da la vuelta a los `t` ms: 1, de frente; 0, de canto o del otro lado. */
+function turnAt(layer: LayerSpec, t: number): number {
+  let turn = REST_POSE.turn;
+  for (const tween of layer.tweens ?? []) {
+    if (tween.to.turn === undefined) continue;
+    const from = tween.from?.turn ?? turn;
+    turn = from + (tween.to.turn - from) * ease(tween.ease ?? 'inOut', (t - tween.at) / tween.ms);
+    if (t <= tween.at + tween.ms) break;
+  }
+  return turn;
+}
 
 /**
  * La pose de una capa a los `t` ms de entrar su plano. Con `still` (movimiento reducido) se queda en su pose final y sin
- * vaiven: el plano sale quieto y solo cambia con fundidos.
+ * vaiven: el plano sale quieto y solo cambia con fundidos. Lo que se da la vuelta (`turn`) no gira, pero si cambia a su
+ * hora, fundido: lo que habia por detras es parte de lo que se cuenta (T-096).
  */
 export function poseAt(layer: LayerSpec, t: number, still = false): LayerPose {
   const now = still ? Number.POSITIVE_INFINITY : t;
@@ -203,8 +238,9 @@ export function poseAt(layer: LayerSpec, t: number, still = false): LayerPose {
     const end = { ...start, ...tween.to };
     pose = mixPose(start, end, ease(tween.ease ?? 'inOut', (now - tween.at) / tween.ms));
   }
+  if (still) return { ...pose, turn: 1, alpha: pose.alpha * turnAt(layer, t) };
   const sway = layer.sway;
-  if (!sway || still) return pose;
+  if (!sway) return pose;
   const angle = (t / sway.periodMs + (sway.phase ?? 0)) * Math.PI * 2;
   const wave = Math.sin(angle);
   return {

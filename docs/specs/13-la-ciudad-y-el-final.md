@@ -201,7 +201,7 @@ Plantas contra Zombies tiene niveles de niebla y una planta farol, Plantern, que
 
 ### Al vencer al brote 9: los planos (decidido)
 
-Descubren documentos que enseñan cómo está repartida la IA y deciden que la siguiente parada es la ciudad. Episodio nuevo y escenario nuevo. Guion en `04-historia.md` ("La torre vacía") y T-096.
+Descubren documentos que enseñan cómo está repartida la IA y deciden que la siguiente parada es la ciudad. Episodio nuevo y escenario nuevo. Guion en `04-historia.md` ("La torre vacía"). En el juego desde T-096 (0.33.3).
 
 ### Al vencer al brote 11: el encargo (decidido en lo grueso)
 
