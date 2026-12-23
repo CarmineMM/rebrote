@@ -3305,6 +3305,342 @@
       ]
     },
     {
+      "id": "tideWarn",
+      "about": "La marea va a cambiar (T-089): un gorgoteo que sube, un segundo antes",
+      "spec": {
+        "bus": "world",
+        "volume": 0.5,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.3,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/tideWarn",
+          "source": "jsfxr: receta `gurgle` + Kenney Interface Sounds: `drop_003.ogg` (velocidad 0.6, -6 dB, +260 ms)",
+          "seconds": 0.574
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/tideWarn/1",
+          "source": "Kenney Interface Sounds: `drop_002.ogg` (velocidad 0.55) + Kenney Interface Sounds: `drop_003.ogg` (velocidad 0.6, +160 ms) + Kenney Interface Sounds: `drop_002.ogg` (velocidad 0.75, +320 ms)",
+          "seconds": 0.571,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/tideWarn/2",
+          "source": "jsfxr: receta `voiceBubble` (velocidad 0.7) + jsfxr: receta `voiceBubble` (velocidad 0.8, +170 ms) + jsfxr: receta `voiceBubble` (velocidad 0.95, +340 ms) + jsfxr: receta `surf` (recortado 0-600 ms, -14 dB)",
+          "seconds": 0.598,
+          "recipes": [
+            {
+              "name": "voiceBubble",
+              "code": "57uBnWV6nyhNotSYWGYFEsAXQwKr1sDd526QL5jz4o3h16bKC8qskH4BJTmQy9jgkgHegTsEHQUZiLAGaGK8gresxCDRf1hAz2UqEX32UdaeeE4EQ22y1VGST"
+            },
+            {
+              "name": "voiceBubble",
+              "code": "57uBnWV6nyhNotSYWGYFEsAXQwKr1sDd526QL5jz4o3h16bKC8qskH4BJTmQy9jgkgHegTsEHQUZiLAGaGK8gresxCDRf1hAz2UqEX32UdaeeE4EQ22y1VGST"
+            },
+            {
+              "name": "voiceBubble",
+              "code": "57uBnWV6nyhNotSYWGYFEsAXQwKr1sDd526QL5jz4o3h16bKC8qskH4BJTmQy9jgkgHegTsEHQUZiLAGaGK8gresxCDRf1hAz2UqEX32UdaeeE4EQ22y1VGST"
+            },
+            {
+              "name": "surf",
+              "code": "7fqG4GjqePUXTbD87PTEbMHbZ9bDBFnsEssEr6fBfSqnCcc3GtmR3zMVEZaQHggYmWhQdFeqMf6xVgG4B7EBab9gMZy12GUk8Gn2yNakKD6rSXBYYyx5sddNo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tideRise",
+      "about": "Sube la marea (T-089): una ola que rompe, con un golpe grave de agua debajo",
+      "spec": {
+        "bus": "world",
+        "volume": 0.8,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.3,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/tideRise",
+          "source": "jsfxr: receta `surf` + Kenney Sci-Fi Sounds: `lowFrequency_explosion_000.ogg` (recortado 0-900 ms, velocidad 0.8, sin agudos por encima de 900 Hz, -7 dB, +180 ms) + jsfxr: receta `blorp` (velocidad 0.8, -10 dB, +260 ms)",
+          "seconds": 1.473
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/tideRise/1",
+          "source": "Kenney Sci-Fi Sounds: `thrusterFire_002.ogg` (recortado 100-1400 ms, sin agudos por encima de 2400 Hz) + Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (velocidad 0.5, sin agudos por encima de 1200 Hz, -3 dB, +420 ms)",
+          "seconds": 1.551,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/tideRise/2",
+          "source": "jsfxr: receta `inhale` (velocidad 0.6, sin agudos por encima de 2600 Hz) + jsfxr: receta `surf` (velocidad 1.25, +260 ms) + jsfxr: receta `hornBrass` (velocidad 0.5, sin agudos por encima de 1400 Hz, -12 dB, +200 ms)",
+          "seconds": 1.437,
+          "recipes": [
+            {
+              "name": "inhale",
+              "code": "7vYG4aBE9jJVf8bGuRqjWiUJXFnu8ntQSt5wCdp9QgJVP7S7D8AJTzSHPs793jbcvzibESRd4zQ513qw7LfPLLpet2ZFFEJQpqhZMbuRPP8LGFVtU1LRTcTxB"
+            },
+            {
+              "name": "surf",
+              "code": "7fqG4GjqePUXTbD87PTEbMHbZ9bDBFnsEssEr6fBfSqnCcc3GtmR3zMVEZaQHggYmWhQdFeqMf6xVgG4B7EBab9gMZy12GUk8Gn2yNakKD6rSXBYYyx5sddNo"
+            },
+            {
+              "name": "hornBrass",
+              "code": "39WTxMWNnYNHNtRNDi2Reb8vwk1kHLm15WgjfzHuwSzPVrqbNXf1CqDfPUywVcmhqFZmR6quVQ6zNRbkiXN4R142XC5xsLQiLXmj5K8AerRYcRREVsaSRuAnB"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tideFall",
+      "about": "Baja la marea (T-089): el agua que se retira y un bostezo de burbujas que cae",
+      "spec": {
+        "bus": "world",
+        "volume": 0.7,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.3,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/tideFall",
+          "source": "jsfxr: receta `ebb` + jsfxr: receta `voiceBubble` (velocidad 0.6, -8 dB, +420 ms) + jsfxr: receta `voiceBubble` (velocidad 0.48, -10 dB, +640 ms)",
+          "seconds": 1.161
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/tideFall/1",
+          "source": "Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 200-1400 ms, sin agudos por encima de 1800 Hz) + Kenney Digital Audio: `phaserDown2.ogg` (recortado 0-700 ms, velocidad 0.7, sin agudos por encima de 1600 Hz, -14 dB)",
+          "seconds": 1.18,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/tideFall/2",
+          "source": "jsfxr: receta `surf` (velocidad 0.85, sin agudos por encima de 1700 Hz, -2 dB) + jsfxr: receta `womp` (velocidad 0.8, -12 dB, +300 ms)",
+          "seconds": 1.728,
+          "recipes": [
+            {
+              "name": "surf",
+              "code": "7fqG4GjqePUXTbD87PTEbMHbZ9bDBFnsEssEr6fBfSqnCcc3GtmR3zMVEZaQHggYmWhQdFeqMf6xVgG4B7EBab9gMZy12GUk8Gn2yNakKD6rSXBYYyx5sddNo"
+            },
+            {
+              "name": "womp",
+              "code": "34T6PkuZgh5KamNXFEVS5cckD5Ekg5QmMKVxSdNQVXi7VZ4uCe94gUt3rgm83zLtwGTNr2eQ4LejsorTv8qdQhLJD9RVaHVaCy9Z71KFJe7DPyVazjrrCyPMH"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tideWave",
+      "about": "Code Red saca una oleada (T-089): un chapoteo corto, bajito, que se repite toda la pleamar",
+      "spec": {
+        "bus": "world",
+        "volume": 0.38,
+        "maxVoices": 1,
+        "minGapMs": 800,
+        "burst": 0,
+        "pitchJitter": 1.2,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/tideWave",
+          "source": "jsfxr: receta `surf` (velocidad 2.1, sin agudos por encima de 3200 Hz) + jsfxr: receta `blorp` (velocidad 1.15, -7 dB, +60 ms)",
+          "seconds": 0.7
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/tideWave/1",
+          "source": "Kenney Sci-Fi Sounds: `slime_000.ogg` (velocidad 0.8, sin agudos por encima de 2600 Hz) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 200-520 ms, -10 dB)",
+          "seconds": 0.624,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/tideWave/2",
+          "source": "Kenney Impact Sounds: `impactSoft_medium_001.ogg` (velocidad 0.6) + jsfxr: receta `ebb` (velocidad 2, -5 dB)",
+          "seconds": 0.567,
+          "recipes": [
+            {
+              "name": "ebb",
+              "code": "8LRswF1ChR8xogd2MdZeL3yLJkcGnxgdBTPDVQb2V5HwF7Ty87Sd2qfYm5Svm7fkAy5HiuurBdMD9hvW7CwChwr4vWrkGjLSpu7dtHr1QD4RGmJBZq5wFa2K1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codeRedRage",
+      "about": "Code Red se enfurece (T-089, CE-06): un rugido de agua que se le viene encima a todo",
+      "spec": {
+        "bus": "world",
+        "volume": 0.85,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/codeRedRage",
+          "source": "jsfxr: receta `rage` (velocidad 0.6, sin agudos por encima de 2200 Hz, -3 dB) + jsfxr: receta `surf` (velocidad 0.8, +80 ms) + Kenney Sci-Fi Sounds: `lowFrequency_explosion_001.ogg` (recortado 0-1100 ms, velocidad 0.7, -5 dB)",
+          "seconds": 1.922
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/codeRedRage/1",
+          "source": "jsfxr: receta `alarmLow` (velocidad 0.8, sin agudos por encima de 2000 Hz, -8 dB) + jsfxr: receta `surf` (velocidad 0.9, +120 ms)",
+          "seconds": 1.757,
+          "recipes": [
+            {
+              "name": "alarmLow",
+              "code": "4i1ZtnHXo6Sa1uYRzt7kfA43Fq6m64GeJjn3JU6TZk8MbmPfApWmtgVTP2qxjcQdzuZbWZBSGghJkURJvJ57B32ZLiebNavxRnUbQkZYc773UEoBjqTNW8Q6T"
+            },
+            {
+              "name": "surf",
+              "code": "7fqG4GjqePUXTbD87PTEbMHbZ9bDBFnsEssEr6fBfSqnCcc3GtmR3zMVEZaQHggYmWhQdFeqMf6xVgG4B7EBab9gMZy12GUk8Gn2yNakKD6rSXBYYyx5sddNo"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/codeRedRage/2",
+          "source": "jsfxr: receta `furnace` (velocidad 0.85) + jsfxr: receta `blorp` (velocidad 0.6, -4 dB, +200 ms) + jsfxr: receta `ebb` (velocidad 0.8, -6 dB, +380 ms)",
+          "seconds": 1.801,
+          "recipes": [
+            {
+              "name": "furnace",
+              "code": "8R28ockhmvKvwntSsjYqXp1NpDrwmYkJkyVH1b3eAAhs7krkhTYFNXf91auC6t5oLQsMiwqTncUbDtdDz5zZ7qJCmT2SUdtv85hoYKzr9Gmj8U6BFQBY5H4R5"
+            },
+            {
+              "name": "blorp",
+              "code": "11111mqnbfpRtowKzrRpCopGyBNmVgKHF5A8hrXKwZSAxhxXoHByv9kUZv6pcpzevMdVxSGFNuGBdhVYRpgiVjexK7kUzkynxShwwQW28PtXX3kFUsXEhoD"
+            },
+            {
+              "name": "ebb",
+              "code": "8LRswF1ChR8xogd2MdZeL3yLJkcGnxgdBTPDVQb2V5HwF7Ty87Sd2qfYm5Svm7fkAy5HiuurBdMD9hvW7CwChwr4vWrkGjLSpu7dtHr1QD4RGmJBZq5wFa2K1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codeRedTalk",
+      "about": "Code Red habla en su bocadillo (T-089): dos burbujas graves, como bajo el agua",
+      "spec": {
+        "bus": "world",
+        "volume": 0.45,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 0,
+        "pitchJitter": 0.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/codeRedTalk",
+          "source": "jsfxr: receta `voiceBubble` (velocidad 0.85) + jsfxr: receta `voiceBubble` (velocidad 0.7, -2 dB, +130 ms)",
+          "seconds": 0.209
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/codeRedTalk/1",
+          "source": "jsfxr: receta `voiceLow` (velocidad 0.75, sin agudos por encima de 900 Hz) + jsfxr: receta `voiceLow` (velocidad 0.65, sin agudos por encima de 900 Hz, -2 dB, +140 ms) + Kenney Interface Sounds: `drop_003.ogg` (velocidad 0.7, -8 dB, +60 ms)",
+          "seconds": 0.329,
+          "recipes": [
+            {
+              "name": "voiceLow",
+              "code": "11111FbzaGaWTV8VtE5LKhXvj5aeRc3J1ZqttyvUp8zDixnk73LSA8AMXHoTCTQsSi6t15w7cFpRDDvoGqP62GuLZ3Af98FDbUGeHYdnwy2dDG4VH8LJqWfZ"
+            },
+            {
+              "name": "voiceLow",
+              "code": "11111FbzaGaWTV8VtE5LKhXvj5aeRc3J1ZqttyvUp8zDixnk73LSA8AMXHoTCTQsSi6t15w7cFpRDDvoGqP62GuLZ3Af98FDbUGeHYdnwy2dDG4VH8LJqWfZ"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/codeRedTalk/2",
+          "source": "jsfxr: receta `blorp` (velocidad 1.2) + jsfxr: receta `blorp` (velocidad 1, -3 dB, +150 ms)",
+          "seconds": 0.255,
+          "recipes": [
+            {
+              "name": "blorp",
+              "code": "11111mqnbfpRtowKzrRpCopGyBNmVgKHF5A8hrXKwZSAxhxXoHByv9kUZv6pcpzevMdVxSGFNuGBdhVYRpgiVjexK7kUzkynxShwwQW28PtXX3kFUsXEhoD"
+            },
+            {
+              "name": "blorp",
+              "code": "11111mqnbfpRtowKzrRpCopGyBNmVgKHF5A8hrXKwZSAxhxXoHByv9kUZv6pcpzevMdVxSGFNuGBdhVYRpgiVjexK7kUzkynxShwwQW28PtXX3kFUsXEhoD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codeRedDefeated",
+      "about": "Cae Code Red (T-089): la ola se desploma, el agua se va y un apagon que baja, como un equipo al reiniciarse",
+      "spec": {
+        "bus": "world",
+        "volume": 0.9,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/codeRedDefeated",
+          "source": "Kenney Impact Sounds: `impactSoft_heavy_002.ogg` (velocidad 0.5, sin agudos por encima de 1600 Hz) + jsfxr: receta `ebb` (velocidad 0.8, +120 ms) + jsfxr: receta `powerDown` (velocidad 1.1, -8 dB, +260 ms) + Kenney Digital Audio: `threeTone1.ogg` (-12 dB, +1150 ms)",
+          "seconds": 1.725
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/codeRedDefeated/1",
+          "source": "Kenney Digital Audio: `phaserDown3.ogg` (-4 dB) + jsfxr: receta `surf` (+150 ms) + jsfxr: receta `voiceBubble` (velocidad 0.5, -8 dB, +900 ms)",
+          "seconds": 1.566,
+          "recipes": [
+            {
+              "name": "surf",
+              "code": "7fqG4GjqePUXTbD87PTEbMHbZ9bDBFnsEssEr6fBfSqnCcc3GtmR3zMVEZaQHggYmWhQdFeqMf6xVgG4B7EBab9gMZy12GUk8Gn2yNakKD6rSXBYYyx5sddNo"
+            },
+            {
+              "name": "voiceBubble",
+              "code": "57uBnWV6nyhNotSYWGYFEsAXQwKr1sDd526QL5jz4o3h16bKC8qskH4BJTmQy9jgkgHegTsEHQUZiLAGaGK8gresxCDRf1hAz2UqEX32UdaeeE4EQ22y1VGST"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/codeRedDefeated/2",
+          "source": "Kenney Sci-Fi Sounds: `explosionCrunch_001.ogg` (velocidad 0.8, sin agudos por encima de 2400 Hz, -5 dB) + jsfxr: receta `ebb` (velocidad 0.7, +200 ms)",
+          "seconds": 1.87,
+          "recipes": [
+            {
+              "name": "ebb",
+              "code": "8LRswF1ChR8xogd2MdZeL3yLJkcGnxgdBTPDVQb2V5HwF7Ty87Sd2qfYm5Svm7fkAy5HiuurBdMD9hvW7CwChwr4vWrkGjLSpu7dtHr1QD4RGmJBZq5wFa2K1"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "relocate",
       "about": "Recolocar una disparadora (T-021): sale de la tierra con un tirón y se vuelve a plantar con un bloop",
       "spec": {

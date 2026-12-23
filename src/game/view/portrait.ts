@@ -20,6 +20,7 @@ import { BRICK_TEX } from './brickTextures';
 import { BRICK_LOOK } from './brickView';
 import { CHERNOBYL_DESIGN, CHERNOBYL_RIGS, CHERNOBYL_SIZE, hasLegs } from './chernobylArt';
 import { CHERNOBYL_TEX } from './chernobylTextures';
+import { codeRedPieces } from './codeRedPortrait';
 import { MEDAL, MEDAL_SPROUT, showsMedal, showsSprout } from './levelMedal';
 import { SHOOTER } from './shooterShape';
 import { FLOOR } from './boardFloor';
@@ -127,7 +128,7 @@ const BACKDROP = {
 } as const;
 
 /** Una pieza a pintar: textura, centro (o punto de origen) en unidades de la foto, escala y origen relativo. */
-interface Piece {
+export interface Piece {
   key: string;
   x: number;
   y: number;
@@ -441,6 +442,7 @@ function piecesFor(subject: PortraitSubject): Piece[] {
   if (subject.enemy === 'melissa') return melissaPieces(subject.awake === true);
   if (subject.enemy === 'brick') return brickPieces(subject);
   if (subject.enemy === 'chernobyl') return chernobylPieces();
+  if (subject.enemy === 'codeRed') return codeRedPieces(subject.enraged);
   return isBugKind(subject.enemy) ? bugPieces(subject, subject.enemy) : wormPieces(subject, subject.enemy);
 }
 

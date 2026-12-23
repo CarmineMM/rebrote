@@ -1,9 +1,9 @@
 /**
- * Guion PROVISIONAL del brote 8, Code Red (T-087): sus 8 rondas, la marea, con las oleadas que la forman (`tide`). Lo junta
+ * Guion del brote 8, Code Red (T-087; la ronda 8, con el jefe, T-089): sus 8 rondas, la marea, con las oleadas que la forman (`tide`). Lo junta
  * `OUTBREAKS` (`outbreaks.ts`).
  *
- * OJO al traer al jefe (T-089): lo que sale sin decir su velocidad lleva la de su ronda (`RoundScript.haste`). El grupo de Code
- * Red tiene que llevar la suya (`haste`), o saldria con el +45 % de la ronda 8.
+ * OJO: lo que sale sin decir su velocidad lleva la de su ronda (`RoundScript.haste`). El grupo de Code Red lleva la suya (`haste:
+ * 1`, T-089): sin ella saldria con el +45 % de la ronda 8.
  */
 import type { EnemyKind } from '../../core/combat';
 import type { RoundGroup, RoundScript } from '../../core/rounds';
@@ -168,20 +168,17 @@ export const CODE_RED_ROUNDS: readonly RoundScript[] = [
     ]),
   },
   {
-    // La ultima: por ahora, la escolta sola (68 gusanos, 20 acorazados y dos Bricks). Code Red llega con T-089.
+    // La ultima: 15 gusanos, dos Bricks y su grito con cinco acorazados. A los 16 s entra Code Red, a su paso (`haste: 1`): lo demas
+    // lo saca el con la marea (T-089, `CODE_RED`).
     unlocks: [],
-    bossPreparing: true,
     haste: HASTE.highTide,
-    groups: tide([
-      { atMs: 4_000, kind: 'worm', lanes: ALL, times: 3, everyMs: 1_500 },
-      { atMs: 7_000, kind: 'brick', lanes: INNER },
-      { atMs: 12_000, kind: 'armored', lanes: ALL },
-      { atMs: 16_000, kind: 'worm', lanes: ALL, times: 3, everyMs: 1_500 },
-      { atMs: 25_000, kind: 'armored', lanes: ALL },
-      { atMs: 28_000, kind: 'worm', lanes: ALL, times: 3, everyMs: 1_500 },
-      { atMs: 37_000, kind: 'armored', lanes: ALL, times: 2, everyMs: 3_000 },
-      { atMs: 41_000, kind: 'worm', lanes: ALL, times: 4, everyMs: 1_500 },
-      { atMs: 49_000, kind: 'worm', lanes: CENTER },
-    ]),
+    groups: [
+      ...tide([
+        { atMs: 4_000, kind: 'worm', lanes: ALL, times: 3, everyMs: 1_500 },
+        { atMs: 7_000, kind: 'brick', lanes: INNER },
+      ]),
+      { atMs: 12_000, kind: 'armored', lanes: ALL, level: LEVEL, shout: 'escort' },
+      { atMs: 16_000, kind: 'codeRed', lanes: [2], haste: 1 },
+    ],
   },
 ];

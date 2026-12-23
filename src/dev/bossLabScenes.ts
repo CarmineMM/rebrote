@@ -7,7 +7,7 @@
  * espanol sin `src/i18n/` (salvo lo que dicen los jefes, que es lo del juego).
  */
 import * as Phaser from 'phaser';
-import { BRAIN, CHERNOBYL, CREEPER, ELK_CLONER, ENEMIES, MELISSA, VERSE } from '../game/config/balance';
+import { BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, ENEMIES, MELISSA, VERSE } from '../game/config/balance';
 import { enemyMaxHp, hopGait, statueSleepHp, type BossKind, type Enemy, type Verse } from '../game/core/combat';
 import { advanceRetreat, isRetreating } from '../game/core/morrisRetreat';
 import { createWall } from '../game/core/match';
@@ -18,6 +18,9 @@ import { BRAIN_DESIGN, type BrainDesign } from '../game/view/brainArt';
 import { BrainOmen, BrainView } from '../game/view/brainView';
 import type { Cell } from '../game/core/board';
 import { ChernobylView } from '../game/view/chernobylView';
+import { CodeRedView } from '../game/view/codeRedView';
+import { TideShore } from '../game/view/tideView';
+import { newTide } from '../game/core/tide';
 import { SpitPuddle } from '../game/view/moltenSpitView';
 import { SlagField } from '../game/view/slagView';
 import { CreeperView, OMEN_LEAP_MS } from '../game/view/creeperView';
@@ -100,6 +103,10 @@ export class BossMovesScene extends Phaser.Scene {
   /** Chernobyl (T-085, CH-11): el metal que escupio y aun no funde, y su charco. */
   private spit: { cell: Cell; ms: number } | null = null;
   private puddle: SpitPuddle | null = null;
+  /** Code Red (T-089): la orilla y si la marea esta baja; el cambio llega un segundo despues de su aviso. */
+  private shore: TideShore | null = null;
+  private ebbed = false;
+  private turning = false;
 
   constructor() {
     super(BOSS_LAB_SCENES.moves);
@@ -128,6 +135,9 @@ export class BossMovesScene extends Phaser.Scene {
     this.hotCell = null;
     this.spit = null;
     this.puddle = null;
+    this.shore = null;
+    this.ebbed = false;
+    this.turning = false;
   }
 
   create(): void {
@@ -147,6 +157,7 @@ export class BossMovesScene extends Phaser.Scene {
       this.slagField = new SlagField(this, fx);
       this.puddle = new SpitPuddle(this, fx);
     }
+    if (this.kind === 'codeRed') this.shore = new TideShore(this, fx);
     this.spawnBoss(true);
   }
 
@@ -184,7 +195,7 @@ export class BossMovesScene extends Phaser.Scene {
         }
         break;
       case 'bite':
-        this.biteMs = ENEMIES[this.kind].firstBiteMs;
+        if (!(view instanceof CodeRedView && this.ebbed)) this.biteMs = ENEMIES[this.kind].firstBiteMs;
         break;
       case 'hit':
         view.hit();
@@ -229,8 +240,13 @@ export class BossMovesScene extends Phaser.Scene {
           break;
         }
         const full = enemyMaxHp(enemy.kind);
-        const below = enemy.kind === 'brain' ? BRAIN.enragedBelow : CREEPER.enragedBelow;
-        this.enemy = { ...enemy, hp: enemy.hp > full * below ? full * 0.4 : full };
+        const below = enemy.kind === 'brain' ? BRAIN.enragedBelow : enemy.kind === 'codeRed' ? CODE_RED.enragedBelow : CREEPER.enragedBelow;
+        const raging = enemy.hp > full * below;
+        this.enemy = { ...enemy, hp: raging ? full * 0.4 : full };
+        if (raging && view instanceof CodeRedView) {
+          view.enraged();
+          this.cameras.main.shake(360, 0.006);
+        }
         break;
       }
       case 'brood':
@@ -347,6 +363,25 @@ export class BossMovesScene extends Phaser.Scene {
           this.cameras.main.shake(200, 0.003);
         }
         break;
+      case 'tide':
+        // Code Red (CE-04): avisa un segundo antes y cambia la marea. Con ella baja duerme en su sitio.
+        if (view instanceof CodeRedView && !this.turning) {
+          this.turning = true;
+          view.warned();
+          this.shore?.warn();
+          this.time.delayedCall(CODE_RED.warnMs, () => {
+            this.turning = false;
+            this.ebbed = !this.ebbed;
+            if (this.view instanceof CodeRedView) this.view.turn(this.ebbed ? 'low' : 'high');
+          });
+        }
+        break;
+      case 'wave':
+        if (view instanceof CodeRedView && !this.ebbed) {
+          view.called();
+          this.shore?.surge();
+        }
+        break;
       case 'overload':
         if (view instanceof MorrisView) {
           this.overload = !this.overload;
@@ -370,6 +405,11 @@ export class BossMovesScene extends Phaser.Scene {
         if (view instanceof ChernobylView) {
           const { entrance, melt, forge, escape, cheer, preparing, spit, rush } = text().chernobyl;
           const lines = [entrance, melt, forge, escape, cheer, preparing, spit, rush];
+          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
+        }
+        if (view instanceof CodeRedView) {
+          const { entrance, highTide, sleep, rage, escape, cheer, preparing } = text().codeRed;
+          const lines = [entrance, highTide, sleep, rage, escape, cheer, preparing];
           view.taunt(lines[Math.floor(Math.random() * lines.length)]);
         }
         if (view instanceof MelissaView) {
@@ -406,11 +446,12 @@ export class BossMovesScene extends Phaser.Scene {
     this.stepSpit(delta);
     this.slagField?.sync(this.slag, this.hotCell, true, this.spit?.cell ?? null);
     this.puddle?.sync(this.spit ? { cell: this.spit.cell, left: this.spit.ms / CHERNOBYL.spit.warnMs } : null);
+    this.shore?.sync({ ...newTide(), stage: this.ebbed ? 'low' : 'high' }, true);
     const enemy = this.enemy;
     if (!enemy || !this.view) return;
     let next: Enemy = enemy;
-    // La estatua dormida (T-056) no anda.
-    const still = enemy.statue !== null && !enemy.statue.awake;
+    // La estatua dormida (T-056) no anda, ni Code Red con la marea baja (T-089).
+    const still = (enemy.statue !== null && !enemy.statue.awake) || (enemy.kind === 'codeRed' && this.ebbed);
     // Al rojo vivo (T-085), Chernobyl anda mas deprisa.
     const pace = enemy.haste * (enemy.smelter?.rushing ? CHERNOBYL.rush.pace : 1);
     if (this.walking && !still && !enemy.jump && !isRetreating(enemy) && next.recital?.poemMs == null) this.stride += (ENEMIES[enemy.kind].speed * pace * delta) / 1000;
@@ -599,6 +640,7 @@ export class BossMovesScene extends Phaser.Scene {
     this.view = bossView(this, this.fx, this.enemy, this.hub, this.design, emerge, delayMs, this.morrisDesign);
     // La estatua (T-056) no sale por el agujero: cae del cielo en su casilla, como en la ronda 1; Melissa (T-065) llega volando.
     this.mark?.sync(null);
+    if (this.view instanceof CodeRedView) this.view.setTide(this.ebbed);
     if (emerge && (this.view instanceof MichelangeloView || this.view instanceof MelissaView)) this.view.appear();
   }
 
@@ -636,7 +678,9 @@ export class BossMovesScene extends Phaser.Scene {
     this.tweens.add({ targets: progress, v: 1, duration: 7000, onUpdate: () => omen.setProgress(progress.v) });
     for (let i = 0; i < 4; i++) this.time.delayedCall(1500 + i * 1100, () => omen.zap(i % 5));
     const shout =
-      this.kind === 'chernobyl'
+      this.kind === 'codeRed'
+        ? text().codeRed.shouts.escort
+        : this.kind === 'chernobyl'
         ? text().chernobyl.shouts.escort
         : this.kind === 'morris'
         ? text().morris.shouts.escort

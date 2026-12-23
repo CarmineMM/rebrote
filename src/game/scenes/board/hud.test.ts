@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { CODE_RED } from '../../config/balance';
 import { spawnEnemy } from '../../core/combat';
 import { createMatch } from '../../core/match';
 import { roundCount } from '../../core/outbreaks';
 import { bossRoundIndex } from '../../core/rounds';
-import { bossInfo, overloadInfo, powersInfo, roundInfo } from './hud';
+import { newTide } from '../../core/tide';
+import { TIDE_STEPS, bossInfo, overloadInfo, powersInfo, roundInfo } from './hud';
 
 describe('lo que la escena cuenta al HUD (T-059)', () => {
   it('la ronda de una partida nueva: la 1, en preparacion, con su total y la del jefe', () => {
@@ -28,6 +30,28 @@ describe('lo que la escena cuenta al HUD (T-059)', () => {
     const after = createMatch();
     expect(bossInfo(after, info, false)?.hp).toBe(0);
     expect(bossInfo(after, info, true)).toEqual(info);
+  });
+
+  it('Code Red (T-089): la marea de su barra se vacia y se llena a saltos, late justo antes de cambiar y marca donde se enfurece', () => {
+    const start = spawnEnemy(createMatch(0, 7, 'codeRed'), 'codeRed', 2, 8);
+    const at = (left: number, stage: 'high' | 'low' = 'high') => {
+      const tide = { ...newTide(), stage, ms: newTide().stageMs * left };
+      return bossInfo({ ...start, round: { ...start.round, tide } }, null, false)?.tide;
+    };
+    expect(at(1)).toMatchObject({ stage: 'high', left: 1, turning: false, stepMs: newTide().stageMs / TIDE_STEPS });
+    expect(at(0.5)?.left).toBe(0.5);
+    // Entre salto y salto no cambia nada: el HUD no se avisa en cada fotograma.
+    expect(at(0.499)).toEqual(at(0.46));
+    expect(at(CODE_RED.warnMs / newTide().stageMs)?.turning).toBe(true);
+    expect(at(1, 'low')?.stage).toBe('low');
+    expect(bossInfo(start, null, false)?.jumpAt).toEqual([CODE_RED.enragedBelow]);
+    expect(bossInfo(spawnEnemy(createMatch(), 'creeper', 2, 8), null, false)?.tide).toBeNull();
+  });
+
+  it('con la marea baja nadie es inmune: el HUD no tacha el hielo (T-089)', () => {
+    const start = createMatch(0, 7, 'codeRed');
+    expect(roundInfo(start).immune).toContain('slow');
+    expect(roundInfo({ ...start, round: { ...start.round, tide: { ...newTide(), stage: 'low' } } }).immune).toEqual([]);
   });
 
   it('la sobrecarga solo tiene barra en el brote de Morris', () => {

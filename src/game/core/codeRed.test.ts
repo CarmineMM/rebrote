@@ -9,9 +9,9 @@ import { bossFirstSeenRound, bossRoundIndex, isBossPreparing, newFeaturesAt, rou
 import { troopVariant } from './variants';
 
 /**
- * El brote 8, el de Code Red, en preparacion (T-087; CR-01 a CR-05 cerradas por Carmine el 23 dic 2026): existe y se juega en
- * desarrollo, pero el jugador no lo ve hasta que T-089 traiga al jefe. Gusanos, acorazados y Bricks de nivel 5, con la
- * sobrecarga del brote 4 a otro umbral y el jefe asomado, acelerando, desde la ronda 4.
+ * El brote 8, el de Code Red (T-087; CR-01 a CR-05 cerradas por Carmine el 23 dic 2026). Gusanos, acorazados y Bricks de nivel 5,
+ * con la sobrecarga del brote 4 a otro umbral y el jefe asomado, acelerando, desde la ronda 4. Desde T-089 tiene a su jefe y es el
+ * ultimo de la ruta. Las reglas del jefe, en `tide.test.ts`.
  */
 
 const CODE_RED = 'codeRed' as const;
@@ -28,7 +28,8 @@ const TABLE = [
   [75, 8, 2],
   [96, 24, 3],
   [117, 36, 4],
-  [68, 20, 2],
+  // Lo que sale antes que el jefe (T-089): lo demas lo trae la marea.
+  [15, 5, 2],
 ] as const;
 
 const count = (round: number, kind: EnemyKind) => rounds[round].groups.reduce((sum, group) => sum + (group.kind === kind ? group.lanes.length : 0), 0);
@@ -41,21 +42,29 @@ function crowd(outbreak: OutbreakId, index: number, n: number, haste = 1): Match
   return state;
 }
 
-describe('brote 8 en preparacion (T-087)', () => {
-  it('es el octavo de la lista, sin jefe todavia, y se pide en desarrollo con ?brote=8', () => {
+describe('brote 8 con su jefe (T-087 y T-089)', () => {
+  it('es el octavo de la lista, con Code Red de jefe (T-089), y se pide en desarrollo con ?brote=8', () => {
     expect(outbreakNumber(CODE_RED)).toBe(8);
-    expect(outbreakScript(CODE_RED).boss).toBeNull();
-    expect(isOutbreakReady(CODE_RED)).toBe(false);
+    expect(outbreakScript(CODE_RED).boss).toBe('codeRed');
+    expect(isOutbreakReady(CODE_RED)).toBe(true);
     expect(outbreakFromParam('8')).toBe(CODE_RED);
     expect(outbreakFromParam(CODE_RED)).toBe(CODE_RED);
     expect(outbreakFromParam('9')).toBeNull();
   });
 
-  it('en la ruta sale por llegar, detras de Chernobyl, y el aviso de beta no cambia', () => {
-    expect(isOutbreakOpen(CODE_RED, BEFORE)).toBe(false);
-    const stops = routeStops(BEFORE);
-    expect(stops.findIndex((stop) => stop.kind === 'soon' && stop.number === 8)).toBe(stops.findIndex((stop) => stop.kind === 'outbreak' && stop.id === 'chernobyl') + 1);
-    expect(lastOutbreak()).toBe('chernobyl');
+  it('se abre en la ruta al vencer a Chernobyl, y no antes', () => {
+    expect(isOutbreakOpen(CODE_RED, BEFORE.filter((id) => id !== 'chernobyl'))).toBe(false);
+    expect(isOutbreakOpen(CODE_RED, BEFORE)).toBe(true);
+    expect(routeStops(BEFORE).slice(-4)).toEqual([
+      { kind: 'outbreak', id: 'chernobyl', standing: 'defeated', current: false },
+      { kind: 'outbreak', id: CODE_RED, standing: 'open', current: true },
+      { kind: 'soon', number: 9 },
+      { kind: 'final' },
+    ]);
+  });
+
+  it('el aviso de beta pasa a salir tras vencerlo: es el ultimo brote', () => {
+    expect(lastOutbreak()).toBe(CODE_RED);
   });
 
   it('empieza con 700 monedas y trae todo lo de los anteriores, sin nada nuevo', () => {
@@ -64,14 +73,6 @@ describe('brote 8 en preparacion (T-087)', () => {
     expect(belowStartingFloor()).toEqual([]);
     expect(unlockedAt(CODE_RED, 0)).toEqual(unlockedAt('chernobyl', roundCount('chernobyl') - 1));
     for (let i = 0; i < roundCount(CODE_RED); i++) expect(newFeaturesAt(CODE_RED, i), `ronda ${i + 1}`).toEqual([]);
-  });
-
-  it('al acabar su ultima ronda se gana, como un brote en preparacion', () => {
-    const last = roundCount(CODE_RED) - 1;
-    const prep = createMatch(5000, last, CODE_RED);
-    const attacking = stepRound(prep, prep.round.prepMs, HOLE_X, () => 0).state;
-    const empty = { ...attacking, enemies: [], round: { ...attacking.round, released: rounds[last].groups.length, waiting: [] } };
-    expect(stepRound(empty, 16, HOLE_X, () => 0).events).toContainEqual({ type: 'won' });
   });
 });
 
@@ -86,7 +87,7 @@ describe('sus rondas (CR-01)', () => {
   });
 
   it('solo gusanos, acorazados y Bricks, de nivel 5 y con el color de Code Red', () => {
-    for (const group of rounds.flatMap((round) => round.groups)) {
+    for (const group of rounds.flatMap((round) => round.groups).filter(({ kind }) => kind !== CODE_RED)) {
       expect(RECRUITED).toContain(group.kind);
       expect(group.level).toBe(5);
     }
@@ -113,13 +114,13 @@ describe('sus rondas (CR-01)', () => {
 describe('Code Red se asoma (CR-02)', () => {
   it('las rondas 1 a 3 van a velocidad normal; de la 4 a la 6, +25 %, y la 7 y la 8, +45 %', () => {
     expect(rounds.map((_, i) => roundHaste(CODE_RED, i))).toEqual([1, 1, 1, 1.25, 1.25, 1.25, 1.45, 1.45]);
-    // Ningun grupo dice otra: el del jefe la tendra que decir (T-089).
-    expect(rounds.flatMap((round) => round.groups).every((group) => group.haste === undefined)).toBe(true);
+    // Solo el jefe dice otra, la suya: anda a su paso (T-089).
+    expect(rounds.flatMap((round) => round.groups).filter((group) => group.haste !== undefined)).toEqual([expect.objectContaining({ kind: 'codeRed', haste: 1 })]);
   });
 
-  it('se asoma desde la ronda 4, aunque su combate no este todavia', () => {
+  it('se asoma desde la ronda 4 y pelea en la 8', () => {
     expect(bossFirstSeenRound(CODE_RED)).toBe(3);
-    expect(bossRoundIndex(CODE_RED)).toBeNull();
+    expect(bossRoundIndex(CODE_RED)).toBe(7);
     rounds.forEach((_, i) => expect(isBossPreparing(createMatch(0, i, CODE_RED)), `ronda ${i + 1}`).toBe(i >= 3));
   });
 });

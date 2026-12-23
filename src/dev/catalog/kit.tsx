@@ -6,7 +6,7 @@
  */
 import * as Phaser from 'phaser';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { BOARD, BRAIN, CHERNOBYL, CREEPER, MORRIS } from '../../game/config/balance';
+import { BOARD, BRAIN, CHERNOBYL, CODE_RED, CREEPER, MORRIS } from '../../game/config/balance';
 import { enemyMaxHp, isEnraged, jumpsCrossed, spawnEnemy, statueSleepHp, type Enemy, type EnemyKind } from '../../game/core/combat';
 import { immunitiesOf } from '../../game/core/immunity';
 import { createMatch } from '../../game/core/match';
@@ -113,6 +113,8 @@ export function sampleEnemy(kind: EnemyKind, level: number, { clone = false, enr
   }
   // Chernobyl (T-080): enfurecido por debajo de la mitad de su vida (CH-06).
   if (enraged && enemy.smelter) enemy = { ...enemy, hp: enemyMaxHp(kind, level) * CHERNOBYL.enragedBelow * 0.98, smelter: { ...enemy.smelter, enraged: true } };
+  // Code Red (T-089): enfurecido por debajo de la mitad de su vida (CE-06).
+  if (enraged && kind === 'codeRed') enemy = { ...enemy, hp: enemyMaxHp(kind, level) * CODE_RED.enragedBelow * 0.98 };
   return enemy;
 }
 

@@ -6,7 +6,7 @@
  * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo`, `caltropsInfo` (T-081) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BOARD, BRAIN, BRICK, CALTROPS, CHERNOBYL, CLONE, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
+import { BOARD, BRAIN, BRICK, CALTROPS, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -36,6 +36,7 @@ import { meltDps } from '../core/smelter';
 import { boltDamage, crossbowStats, gadgetMaxHp, type Crossbow } from '../core/gadgets';
 import { NO_UPGRADES, hasUpgrades, upgradeLevel, upgradeStep, type Upgrades } from '../core/workshop';
 import { isFlying } from '../core/sleepers';
+import { hasTide, tideCrossMs } from '../core/tide';
 import type { IceBlock, Mine, Plant, Wall } from '../core/match';
 import type { Caltrops } from '../core/devices';
 import { FIRST_OUTBREAK, outbreakNumber, outbreakOfBoss, outbreakScript, type OutbreakId } from '../core/outbreaks';
@@ -273,6 +274,12 @@ function enemyAbout(enemy: Enemy, iceWorks: boolean): string {
   return about[kind];
 }
 
+/** Segundos que tarda en cruzar el jardin a `speed`; Code Red (T-089), con lo que duerme en cada marea baja. */
+function crossSeconds(enemy: Enemy, speed: number): number {
+  const seconds = BOARD.columns / speed;
+  return hasTide(enemy.kind) ? tideCrossMs(seconds * 1000, isEnraged(enemy)) / 1000 : seconds;
+}
+
 /** Nombre del enemigo: el de su tipo o, si es una copia (T-025), el de la copia de su copion. */
 function enemyName(enemy: Enemy): string {
   const { names, cloneNames } = text().info.enemy;
@@ -290,6 +297,7 @@ function bossSubtitle(enemy: Enemy): string {
   if (enemy.kind === 'michelangelo') return subtitle.patient(number);
   if (enemy.kind === 'melissa') return subtitle.messenger(number);
   if (enemy.kind === 'chernobyl') return subtitle.smelter(number);
+  if (enemy.kind === 'codeRed') return subtitle.redTide(number);
   return isEnraged(enemy) ? subtitle.bossEnraged(number) : subtitle.boss(number);
 }
 
@@ -298,9 +306,9 @@ function bossSubtitle(enemy: Enemy): string {
  * copiones (T-025) dicen que dejan copia; el juglar, su verso y si toma aire. Elk Cloner (T-026), su mordisco, su verso,
  * su poema entero y cuantos versos le faltan para el. Con la sobrecarga encendida (T-042, `overload`), lo que le acelera.
  * El Brick (T-079), su escudo, que cubre a las demas y con que se le responde; `covered`, la que va a cubierto tras el.
- * `immuneTo` (T-088), los efectos que en su partida no le hacen nada.
+ * `immuneTo` (T-088), los efectos que en su partida no le hacen nada. `ebbing` (T-089), Code Red dormido con la marea baja.
  */
-export function enemyInfo(enemy: Enemy, overload = false, covered = false, immuneTo: readonly StatusEffect[] = []): EntityInfoData {
+export function enemyInfo(enemy: Enemy, overload = false, covered = false, immuneTo: readonly StatusEffect[] = [], ebbing = false): EntityInfoData {
   const t = text().info;
   const stats = ENEMIES[enemy.kind];
   const boss = isBoss(enemy.kind);
@@ -369,6 +377,15 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
     rows.push({ label: t.stats.metal, value: t.stats.metalValue(formatSeconds(spit.everyMs)), note: t.stats.metalNote(spit.ahead.join('–'), formatSeconds(spit.warnMs)) });
     rows.push({ label: t.stats.rush, value: t.stats.rushValue(formatPercent(rush.pace - 1)), note: t.stats.rushNote(formatPercent(rush.below)) });
   }
+  // Code Red (T-089): la marea alta y la baja, con lo que duran en su fase (CE-04 y CE-06).
+  if (enemy.kind === 'codeRed') {
+    const mood = isEnraged(enemy) ? 'enraged' : 'calm';
+    const waves = CODE_RED.waves[mood];
+    const armored = waves.filter((kind) => kind === 'armored').length;
+    const wavesNote = t.stats.highTideNote(formatSeconds(CODE_RED.waveEveryMs[mood]), armored, waves.length);
+    rows.push({ label: t.stats.highTide, value: t.stats.highTideValue(formatSeconds(CODE_RED.highMs[mood])), note: wavesNote });
+    rows.push({ label: t.stats.lowTide, value: t.stats.lowTideValue(formatSeconds(CODE_RED.lowMs[mood])), note: t.stats.lowTideNote });
+  }
   if (enemy.kind === 'brick') {
     rows.push({ label: t.stats.brickShield, value: t.stats.brickShieldValue(formatPercent(BRICK.seedShare)), note: t.stats.brickShieldNote(!immuneTo.includes('slow')) });
     rows.push({ label: t.stats.cover, value: t.stats.coverValue, note: t.stats.coverNote });
@@ -379,7 +396,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   if (enemy.hop) rows.push({ label: t.stats.hop, value: t.stats.hopValue(formatNumber(gait.length)), note: t.stats.hopNote(formatSeconds(gait.restMs)) });
   const speed = stats.speed * enemy.haste;
   // La estatua dormida (T-056) no anda: salta una casilla en cada ronda (ya lo dice arriba).
-  if (!isAsleep(enemy) && enemy.kind !== 'melissa') rows.push({ label: t.stats.speed, value: t.stats.speedValue(formatNumber(speed, 2)), note: t.stats.crosses(Math.round(BOARD.columns / speed)) });
+  if (!isAsleep(enemy) && enemy.kind !== 'melissa') rows.push({ label: t.stats.speed, value: t.stats.speedValue(formatNumber(speed, 2)), note: t.stats.crosses(Math.round(crossSeconds(enemy, speed))) });
   // Lurker (T-038): a que distancia lo ven las plantas. A Brain (T-039), solo lo descubren el escudo, las minas y la granada.
   if (enemy.kind === 'brain') rows.push({ label: t.stats.revealedBy, value: t.stats.revealedByValue, note: t.stats.revealedByNote });
   else if (enemy.revealMs !== null) rows.push({ label: t.stats.seen, value: t.stats.seenValue(formatNumber(STEALTH.revealRadius)), note: t.stats.seenNote });
@@ -412,6 +429,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   if (enemy.hop?.stage === 'air') tags.push({ text: t.tags.airborne, tone: 'alert' });
   else if (enemy.hop && enemy.attackMs === null && enemy.hop.ms <= gait.crouchMs) tags.push({ text: t.tags.crouching, tone: 'alert' });
   if (boss && isEnraged(enemy)) tags.push({ text: t.tags.enraged, tone: 'alert' });
+  if (ebbing) tags.push({ text: t.tags.ebbing, tone: 'calm' });
   // Michelangelo (T-056): dormido no se le puede vencer; despierto, si.
   // Melissa (T-065): tras su escudo, o sin el; en el aire no le dan las balas.
   if (enemy.kind === 'melissa' && enemy.statue) {

@@ -14,6 +14,11 @@ export interface EnemyView {
    * (`coveredIds`), como la posicion; quien no se agacha no lo tiene.
    */
   cover?(on: boolean): void;
+  /**
+   * La marea de Code Red (T-089): al bajar (`low`), a la tropa se le va el color de su brote y las rayas de lo que la acelera; al
+   * subir, le vuelven. Sin `animate`, sin destello. Solo lo tienen las tropas que ese brote recluta.
+   */
+  ebb?(low: boolean, animate: boolean): void;
   chomp(): void;
   spat(): void;
   /** El juglar toma aire (T-025, F-04): el aviso de su verso. */

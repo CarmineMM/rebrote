@@ -14,6 +14,7 @@ import { isMilestoneLevel, type ElementType } from '../core/plants';
 import type { RoundEvent } from '../core/rounds';
 import { meltDps, smelts } from '../core/smelter';
 import { sleeperOf } from '../core/statue';
+import { hasTide } from '../core/tide';
 import { hasPowerBonus, type PowerId } from '../core/powers';
 import type { PlayerAction } from '../EventBus';
 import type { CharacterId } from '../view/characters/design';
@@ -147,6 +148,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         else if (event.kind === 'michelangelo') cues.push(at('michelangeloDefeated', event.at.x));
         else if (event.kind === 'melissa') cues.push(at('melissaDefeated', event.at.x));
         else if (event.kind === 'chernobyl') cues.push(at('chernobylDefeated', event.at.x));
+        else if (event.kind === 'codeRed') cues.push(at('codeRedDefeated', event.at.x));
         else if (!bossDown && !blasted.has(event.enemyId)) cues.push(at(shieldsSeeds(event.kind) ? 'brickFall' : 'enemyKilled', event.at.x));
         break;
       case 'enemyEscaped':
@@ -278,10 +280,18 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
  *
  * Melissa (T-065), en su brote (lo dice `before`): un zumbido al marcar su sombra, su golpe blando al posarse y, al soltar el
  * escudo, el del escudo que se vacia. Su corneta (ML-08) suena con su grito, `mail`, entera aunque el juego vaya mas deprisa.
+ *
+ * Code Red (T-089), desde donde esta: el gorgoteo del aviso, la ola que sube o el agua que se va, el chapoteo de cada oleada y su
+ * rugido. La primera oleada de una pleamar sale con ella: suena solo la ola grande.
  */
 export function roundCues(events: readonly RoundEvent[], rounds: number, before?: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
   const melissa = before !== undefined && sleeperOf(before.outbreak) === 'melissa';
+  const turned = events.some((event) => event.type === 'tideTurned');
+  const tideAt = (id: SfxId): SfxCue => {
+    const boss = before?.enemies.find((enemy) => hasTide(enemy.kind));
+    return boss ? at(id, boss.x) : at(id, BOARD.columns);
+  };
   for (const event of events) {
     if (event.type === 'attackStarted') cues.push(centered('attackStarted'));
     else if (event.type === 'roundCleared' && event.index + 1 < rounds) cues.push(centered('roundCleared'));
@@ -298,7 +308,12 @@ export function roundCues(events: readonly RoundEvent[], rounds: number, before?
         const kind = before?.plants[event.crushed.lane]?.[event.crushed.col]?.kind;
         cues.push(at(kind === 'wall' ? 'wallBreak' : kind === 'ice' ? 'iceBreak' : 'plantDestroyed', event.crushed.col + 0.5));
       }
-    } else if (event.type === 'statueWoke') {
+    } else if (event.type === 'tideWarned') cues.push(tideAt('tideWarn'));
+    else if (event.type === 'tideTurned') cues.push(tideAt(event.stage === 'high' ? 'tideRise' : 'tideFall'));
+    else if (event.type === 'tideWave') {
+      if (!turned) cues.push(tideAt('tideWave'));
+    } else if (event.type === 'tideEnraged') cues.push(tideAt('codeRedRage'));
+    else if (event.type === 'statueWoke') {
       const statue = before?.enemies.find((enemy) => enemy.id === event.enemyId);
       const id = melissa ? 'melissaShield' : 'statueWake';
       cues.push(statue ? at(id, statue.x) : centered(id));

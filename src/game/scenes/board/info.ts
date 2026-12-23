@@ -12,6 +12,7 @@ import { immunitiesOf } from '../../core/immunity';
 import { crossbowAt, iceAt, mineAt, plantAt, wallAt, type MatchState } from '../../core/match';
 import { outbreakScript } from '../../core/outbreaks';
 import { infuseFeature, isBossPreparing, isUnlocked, levelCap } from '../../core/rounds';
+import { isEbbing, isLowTide, tideHaste } from '../../core/tide';
 import { troopVariant } from '../../core/variants';
 import { caltropsAt } from '../../core/devices';
 import { caltropsInfo, crossbowInfo, enemyInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
@@ -56,8 +57,11 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
   if (target.kind === 'enemy' || target.kind === 'omen') {
     const enemy = target.kind === 'omen' ? preparingBoss(match) : match.enemies.find((e) => e.id === target.id);
     if (!enemy) return null;
-    data = enemyInfo(enemy, match.overload, coveredIds(match.enemies).has(enemy.id), immunitiesOf(match));
-    subject = { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: enemy.haste > 1, clone: enemy.clone, variant: enemy.variant, awake: enemy.statue?.awake };
+    // Con la marea de Code Red baja (T-089), ni va acelerado ni lleva su color: la ficha lo cuenta como se ve.
+    const { tide } = match.round;
+    const haste = tideHaste(enemy, tide);
+    data = enemyInfo({ ...enemy, haste }, match.overload, coveredIds(match.enemies).has(enemy.id), immunitiesOf(match), isEbbing(enemy, tide));
+    subject = { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: haste > 1, clone: enemy.clone, variant: isLowTide(tide) ? null : enemy.variant, awake: enemy.statue?.awake };
   } else if (target.kind === 'plant') {
     const plant = plantAt(match, target.cell);
     if (!plant) return null;

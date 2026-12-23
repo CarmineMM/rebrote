@@ -23,13 +23,14 @@ import { entityDepth, perspective } from './layout';
 import { FEET_SIZE, FLAME_SIZE, FROST_SIZE, HAT_SIZE, RUFF_SIZE, TEX, WORM_SIZE, artInv, medalTexture, variantTexture } from './textures';
 import type { TroopTint } from './troopTint';
 import type { OutbreakId } from '../core/outbreaks';
+import { TIDE_FLASH, ebbTextures } from './tideTint';
 import { WormAura, type AuraHost } from './wormAura';
 import { auraTier } from './wormAuraArt';
 import type { BugKind } from './bugView';
 import type { EnemyView } from './enemyView';
 
 /** Los que se pintan como gusanos: todos menos los bichos del brote 3 (T-038), el Brick (T-079, `BrickView`) y los jefes con vista propia. */
-export type WormKind = Exclude<EnemyKind, BugKind | 'brick' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl'>;
+export type WormKind = Exclude<EnemyKind, BugKind | 'brick' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed'>;
 
 /**
  * Aspecto del gusano. Las medidas locales son pixeles de diseno con 160 por casilla, como la disparadora.
@@ -394,7 +395,8 @@ export class WormView implements EnemyView {
   private phase = 0;
   /** 1 mientras avanza, 0 mientras muerde; se suaviza para que el cuerpo no salte al pararse. */
   private walk = 1;
-  private readonly look: KindLook;
+  private look: KindLook;
+  private readonly looks: { readonly high: KindLook; readonly low: KindLook };
   /** Su postura: la del gusano o, Elk Cloner (T-026), la suya. */
   private readonly pose: WormPose;
   /** Adornos pegados a sus anillos (T-026). */
@@ -448,7 +450,8 @@ export class WormView implements EnemyView {
     tint: TroopTint | null = null,
   ) {
     // Variante de color (T-041): la tropa reclutada por otro brote, con su tinte. Lo demas (medallita, aura, llamas), igual.
-    this.look = variantLook(scene, look, enemy.variant, tint);
+    this.looks = { high: variantLook(scene, look, enemy.variant, tint), low: look };
+    this.look = this.looks.high;
     this.pose = this.look.pose ?? WORM_POSE;
     this.clone = enemy.clone;
     this.size = this.look.size * (1 + (enemy.level - 1) * WORM_LOOK.growthPerLevel) * (enemy.clone ? CLONE.size : 1);
@@ -514,8 +517,7 @@ export class WormView implements EnemyView {
         .setAngle(f.angle)
         .setVisible(false),
     );
-    // De la cola a la cabeza: cada anillo (con su placa) tapa al de atras y la cabeza va encima de todo, con el casco,
-    // la escarcha y las llamas.
+    // De la cola a la cabeza: cada anillo (con su placa) tapa al de atras; encima, la cabeza, la escarcha y las llamas.
     const armor = this.armor;
     const body = this.segments.flatMap((segment, i) => (armor ? [segment, armor.plates[i]] : [segment]));
     const trimsOf = (behind: boolean) => this.trims.filter((_, i) => (this.look.trims ?? [])[i].behind === behind);
@@ -552,15 +554,19 @@ export class WormView implements EnemyView {
     this.sync(enemy);
   }
 
-  /**
-   * Coloca y pone en postura al gusano segun el estado. Se llama en cada fotograma mientras vive. El cuerpo ondula segun
-   * lo que avanza; `stride` suma lo que "anda" sin moverse de su sitio, como en una cinta (portada del menu, T-011).
-   */
   /** La sobrecarga (T-042) encendida o apagada: con ella, las rayas del acelerado aunque su ronda no lo acelere. */
   rush(on: boolean): void {
-    this.streak.setVisible(this.hasted || on);
+    this.streak.setVisible((this.hasted && this.look === this.looks.high) || on);
   }
 
+  /** La marea de Code Red (T-089): al bajar pierde el color de su brote y las rayas de su ronda; al subir los recupera. */
+  ebb(low: boolean, animate: boolean): void {
+    this.look = low ? this.looks.low : this.looks.high;
+    ebbTextures(this.bodyParts(), low);
+    if (animate) this.flash(TIDE_FLASH.color, TIDE_FLASH.ms);
+  }
+
+  /** Coloca y pone en postura al gusano en cada fotograma; `stride`, lo que "anda" sin moverse de su sitio (portada, T-011). */
   sync(enemy: Enemy, stride = 0): void {
     const stats = ENEMIES[enemy.kind];
     // El carril solo cambia al saltar (Creeper): entonces cambian tambien el tamano, la profundidad y el suelo.
@@ -1100,10 +1106,7 @@ export class WormView implements EnemyView {
     return [this.head, ...this.segments, ...armor, ...extras];
   }
 
-  /**
-   * Lo que el aura (T-030) sabe del cuerpo: sus pies y su profundidad. La de una copia (T-025) va a su tamano: el aura mide
-   * en anchos de casilla.
-   */
+  /** Lo que el aura (T-030) sabe del cuerpo: sus pies y su profundidad. La de una copia (T-025) va a su tamano. */
   private auraHost(): AuraHost {
     if (!this.clone) return this;
     return {

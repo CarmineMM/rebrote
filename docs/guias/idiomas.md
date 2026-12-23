@@ -59,7 +59,8 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Reclutado por Michelangelo (T-053; desde T-056 su nombre sale de `info.enemy.names`, como el de los demás jefes) | Recruited by Michelangelo |
   | Reclutado por Melissa (T-063; desde T-065 su nombre sale de `info.enemy.names`, como el de los demás jefes) | Recruited by Melissa |
   | Reclutado por Chernobyl (T-078; mientras su brote está en preparación, su nombre sale de `outbreak.comingBoss`) | Recruited by Chernobyl |
-  | Reclutado por Code Red (T-087; hasta T-089, su nombre sale de `outbreak.comingBoss`) | Recruited by Code Red |
+  | Reclutado por Code Red (T-087; desde T-089 su nombre sale de `info.enemy.names`, como el de los demás jefes) | Recruited by Code Red |
+  | Code Red, la Marea Roja; marea alta, marea baja (T-089) | Code Red, the Red Tide; high tide, low tide |
   | Inmune; inmune a la ralentización, a la quemadura (T-088) | Immune; immune to slowing, to burning |
   | Moneda | Coin |
   | Semillas (T-020) | Seeds |
@@ -95,6 +96,8 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 - **Ada (T-062).** Unos 15 años: lista, directa, un poco mandona y con humor. Habla de vosotros a Boxer, Patty y el jugador ("you lot" en inglés), y a la IA la llama "ella" ("she"), como los demás.
 - **El aviso de beta (T-044)** dice que viene más, nunca cuándo: sin fechas ni promesas. Sus textos están en `beta` de `src/i18n/`; el asunto del correo de "Comentarios" va en el idioma del jugador y lleva la versión del juego.
 - Un texto en inglés puede ser más largo: hay que comprobar que cabe donde va (cartas de tamaño fijo, botones del menú, rótulos del tablero) en los dos idiomas.
+
+- **Nada "recomendado" (Carmine, 23 dic 2026):** al jugador no se le dice qué nivel, planta o mejora se recomienda para un brote. El nivel con el que se espera que llegue es un dato interno, para las simulaciones y las specs.
 
 ## 5. Lista de comprobación
 

@@ -680,6 +680,78 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [sfxr('blorp', { rate: 0.85 }), sfxr('spit', { rate: 0.6, delayMs: 60, gainDb: -6 }), sfxr('fizz', { delayMs: 230, gainDb: -6 }), sfxr('sizzle', { delayMs: 300, gainDb: -10 })],
     ],
   },
+  tideWarn: {
+    about: 'La marea va a cambiar (T-089): un gorgoteo que sube, un segundo antes',
+    pick: [sfxr('gurgle'), ui('drop_003', { rate: 0.6, delayMs: 260, gainDb: -6 })],
+    alternatives: [
+      [ui('drop_002', { rate: 0.55 }), ui('drop_003', { rate: 0.6, delayMs: 160 }), ui('drop_002', { rate: 0.75, delayMs: 320 })],
+      [sfxr('voiceBubble', { rate: 0.7 }), sfxr('voiceBubble', { rate: 0.8, delayMs: 170 }), sfxr('voiceBubble', { rate: 0.95, delayMs: 340 }), sfxr('surf', { gainDb: -14, lengthMs: 600, fadeOutMs: 300 })],
+    ],
+  },
+  tideRise: {
+    about: 'Sube la marea (T-089): una ola que rompe, con un golpe grave de agua debajo',
+    pick: [
+      sfxr('surf'),
+      scifi('lowFrequency_explosion_000', { rate: 0.8, lengthMs: 900, fadeInMs: 80, fadeOutMs: 500, delayMs: 180, gainDb: -7, lowpassHz: 900 }),
+      sfxr('blorp', { rate: 0.8, delayMs: 260, gainDb: -10 }),
+    ],
+    alternatives: [
+      [
+        scifi('thrusterFire_002', { startMs: 100, lengthMs: 1300, fadeInMs: 420, fadeOutMs: 700, lowpassHz: 2400 }),
+        impact('impactSoft_heavy_001', { rate: 0.5, delayMs: 420, gainDb: -3, lowpassHz: 1200 }),
+      ],
+      [sfxr('inhale', { rate: 0.6, lowpassHz: 2600 }), sfxr('surf', { rate: 1.25, delayMs: 260 }), sfxr('hornBrass', { rate: 0.5, delayMs: 200, gainDb: -12, lowpassHz: 1400 })],
+    ],
+  },
+  tideFall: {
+    about: 'Baja la marea (T-089): el agua que se retira y un bostezo de burbujas que cae',
+    pick: [sfxr('ebb'), sfxr('voiceBubble', { rate: 0.6, delayMs: 420, gainDb: -8 }), sfxr('voiceBubble', { rate: 0.48, delayMs: 640, gainDb: -10 })],
+    alternatives: [
+      [scifi('thrusterFire_000', { startMs: 200, lengthMs: 1200, fadeInMs: 40, fadeOutMs: 900, lowpassHz: 1800 }), digital('phaserDown2', { rate: 0.7, lengthMs: 700, fadeOutMs: 400, gainDb: -14, lowpassHz: 1600 })],
+      [sfxr('surf', { rate: 0.85, lowpassHz: 1700, gainDb: -2 }), sfxr('womp', { rate: 0.8, delayMs: 300, gainDb: -12 })],
+    ],
+  },
+  tideWave: {
+    about: 'Code Red saca una oleada (T-089): un chapoteo corto, bajito, que se repite toda la pleamar',
+    pick: [sfxr('surf', { rate: 2.1, lowpassHz: 3200 }), sfxr('blorp', { rate: 1.15, delayMs: 60, gainDb: -7 })],
+    alternatives: [
+      [scifi('slime_000', { rate: 0.8, lowpassHz: 2600 }), hiss(200, 320, -10)],
+      [impact('impactSoft_medium_001', { rate: 0.6 }), sfxr('ebb', { rate: 2, gainDb: -5 })],
+    ],
+  },
+  codeRedRage: {
+    about: 'Code Red se enfurece (T-089, CE-06): un rugido de agua que se le viene encima a todo',
+    pick: [
+      sfxr('rage', { rate: 0.6, lowpassHz: 2200, gainDb: -3 }),
+      sfxr('surf', { rate: 0.8, delayMs: 80 }),
+      scifi('lowFrequency_explosion_001', { rate: 0.7, lengthMs: 1100, fadeInMs: 60, fadeOutMs: 600, gainDb: -5 }),
+    ],
+    alternatives: [
+      [sfxr('alarmLow', { rate: 0.8, gainDb: -8, lowpassHz: 2000 }), sfxr('surf', { rate: 0.9, delayMs: 120 })],
+      [sfxr('furnace', { rate: 0.85 }), sfxr('blorp', { rate: 0.6, delayMs: 200, gainDb: -4 }), sfxr('ebb', { rate: 0.8, delayMs: 380, gainDb: -6 })],
+    ],
+  },
+  codeRedTalk: {
+    about: 'Code Red habla en su bocadillo (T-089): dos burbujas graves, como bajo el agua',
+    pick: [sfxr('voiceBubble', { rate: 0.85 }), sfxr('voiceBubble', { rate: 0.7, delayMs: 130, gainDb: -2 })],
+    alternatives: [
+      [sfxr('voiceLow', { rate: 0.75, lowpassHz: 900 }), sfxr('voiceLow', { rate: 0.65, delayMs: 140, gainDb: -2, lowpassHz: 900 }), ui('drop_003', { rate: 0.7, delayMs: 60, gainDb: -8 })],
+      [sfxr('blorp', { rate: 1.2 }), sfxr('blorp', { rate: 1, delayMs: 150, gainDb: -3 })],
+    ],
+  },
+  codeRedDefeated: {
+    about: 'Cae Code Red (T-089): la ola se desploma, el agua se va y un apagon que baja, como un equipo al reiniciarse',
+    pick: [
+      impact('impactSoft_heavy_002', { rate: 0.5, lowpassHz: 1600 }),
+      sfxr('ebb', { rate: 0.8, delayMs: 120 }),
+      sfxr('powerDown', { rate: 1.1, delayMs: 260, gainDb: -8 }),
+      digital('threeTone1', { delayMs: 1150, gainDb: -12 }),
+    ],
+    alternatives: [
+      [digital('phaserDown3', { gainDb: -4 }), sfxr('surf', { delayMs: 150 }), sfxr('voiceBubble', { rate: 0.5, delayMs: 900, gainDb: -8 })],
+      [scifi('explosionCrunch_001', { rate: 0.8, gainDb: -5, lowpassHz: 2400 }), sfxr('ebb', { rate: 0.7, delayMs: 200 })],
+    ],
+  },
   overloadOn: {
     about: 'Se enciende la sobrecarga (T-042): la alarma de una maquina sin recursos, que sube',
     // Elegido de oido por Carmine (23 nov 2026).

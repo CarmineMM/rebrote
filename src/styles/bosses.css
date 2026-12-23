@@ -290,8 +290,69 @@
   top: 12px; left: 6px; width: 6px; height: 4px; border-radius: 0 0 50% 50%; background: #ffd23f; box-shadow: 10px 0 0 #ffd23f, 0 0 6px #ff7a1a;
   animation: boss-blink 3.6s steps(1) infinite;
 }
+/* ---------- Code Red (T-089): agua granate con cresta de espuma; con la marea baja, palida y quieta. Debajo, la marea ---------- */
+.round-info.is-boss-codeRed .round-seed.is-boss {
+  border-radius: 50% 50% 4px 4px; background: linear-gradient(180deg, #fdeff0 28%, #c8607f 30%, #7c2245); border-color: #3d0d24;
+}
+.round-info.is-boss-codeRed .round-seed.is-boss.is-current { background: linear-gradient(180deg, #ffffff 30%, #ff9ab8 34%, #a8325c); border-color: #3d0d24; box-shadow: 0 0 6px rgba(253, 217, 226, 0.8); }
+.round-info.is-boss-codeRed .round-seed.is-boss.is-done { background: radial-gradient(circle at 35% 30%, #fff6c0, #ffd23f 55%, #d1920f); border-color: #6b4505; box-shadow: none; }
+.boss-bar.is-codeRed {
+  --boss-edge: #f3a6bd; --boss-light: #fdeff0; --boss-mid: #d0708f; --boss-dark: #7c2245;
+  --tide-water: #c8607f; --tide-foam: #fdeff0;
+  background: linear-gradient(180deg, rgba(74, 22, 48, 0.95), rgba(36, 9, 22, 0.95));
+  transition: border-color 0.5s, box-shadow 0.5s, background 0.5s;
+}
+.boss-bar.is-codeRed .boss-label strong { color: #fdeff0; text-shadow: 0 2px 0 #3d0d24; }
+.boss-bar.is-codeRed .boss-phase { color: #ffc4d4; font-weight: 800; }
+.boss-bar.is-codeRed.is-enraged { --boss-edge: #ff86a8; --boss-mid: #e05580; --boss-dark: #6d1238; --tide-water: #e05580; }
+/* Baja: duerme. La barra se queda palida y quieta, tambien enfurecido: es el momento de pegarle. */
+.boss-bar.is-codeRed.is-low-tide {
+  --boss-edge: #bcd3de; --tide-water: #9db9c8; --tide-foam: #f2fafd;
+  background: linear-gradient(180deg, rgba(52, 58, 72, 0.95), rgba(26, 29, 40, 0.95));
+  animation: boss-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.boss-bar.is-codeRed.is-low-tide .boss-phase { color: #d6ebf5; }
+/* El canal de la marea: el agua llega hasta donde le queda (`TideGauge`); se mueve seguido entre salto y salto. Es mas fino que la
+   vida y lleva olas: no se confunde con el medidor a bloques de la sobrecarga. */
+.boss-tide { position: relative; height: 9px; margin-top: 1px; border-radius: 999px; background: rgba(253, 239, 240, 0.12); }
+.boss-tide-water {
+  position: absolute; inset: 0 auto 0 0; width: var(--tide); border-radius: inherit; overflow: hidden; background: var(--tide-water);
+  transition: width var(--tide-step) linear, background-color 0.5s;
+}
+.boss-tide-water::before {
+  content: ''; position: absolute; inset: -5px 0 auto -18px; height: 9px;
+  background: radial-gradient(circle at 9px 0, var(--tide-foam) 6.5px, transparent 7px) 0 0 / 18px 9px repeat-x; opacity: 0.9;
+  animation: tide-lap 1.6s linear infinite;
+}
+.boss-bar.is-low-tide .boss-tide-water::before { animation-duration: 4.5s; }
+@keyframes tide-lap { to { transform: translateX(18px); } }
+/* La boya: una bolita de espuma en el borde del agua. */
+.boss-tide-buoy {
+  position: absolute; top: 50%; left: var(--tide); width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, var(--tide-foam) 45%, var(--tide-water)); border: 2px solid #3d0d24;
+  transition: left var(--tide-step) linear;
+}
+/* A punto de cambiar (el segundo del aviso): la boya y el rotulo laten. */
+.boss-bar.is-turning .boss-tide-buoy { animation: tide-turn 0.28s ease-in-out infinite alternate; }
+.boss-bar.is-codeRed.is-turning .boss-phase { animation: boss-chew 0.28s ease-in-out infinite alternate; }
+@keyframes tide-turn { from { transform: scale(1); } to { transform: scale(1.45); box-shadow: 0 0 10px var(--tide-foam); } }
+.app.is-paused .boss-tide-water, .app.is-paused .boss-tide-buoy, .app.is-paused .boss-tide-water::before { animation-play-state: paused; transition: none; }
+/* Cara en miniatura: una gota granate con cresta de espuma y dos ojos; con la marea baja, cerrados. */
+.boss-bar.is-codeRed .boss-face {
+  width: 32px; height: 30px; border-radius: 50% 50% 42% 42%; border-color: #3d0d24;
+  background: radial-gradient(circle at 38% 40%, #d0708f, #a84470 55%, #7c2245);
+}
+.boss-bar.is-codeRed .boss-face::before {
+  inset: -6px auto auto 2px; width: 24px; height: 11px; border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(circle at 6px 7px, #fdeff0 5px, transparent 5.5px), radial-gradient(circle at 13px 5px, #ffffff 5px, transparent 5.5px), radial-gradient(circle at 20px 7px, #fdeff0 4px, transparent 4.5px);
+}
+.boss-bar.is-codeRed .boss-face::after {
+  top: 13px; left: 7px; width: 5px; height: 6px; border-radius: 50%; background: #2a0716; box-shadow: 10px 0 0 #2a0716;
+  animation: boss-blink 3.4s steps(1) infinite;
+}
+.boss-bar.is-codeRed.is-low-tide .boss-face::after { height: 2px; top: 16px; border-radius: 0 0 3px 3px; animation: none; }
 /* En un movil en horizontal la barra ya tapa parte del tablero: sin la fila de notas (el rotulo dice cuantos versos faltan). */
-@media (max-height: 560px) { .boss-verses { display: none; } }
+@media (max-height: 560px) { .boss-verses { display: none; } .boss-tide { height: 6px; } .boss-tide-buoy { width: 10px; height: 10px; margin: -5px 0 0 -5px; } }
 
 /* ---------- Sobrecarga (T-042): medidor de memoria de una maquina de 1988, bajo la ronda, en el brote 4 ---------- */
 .overload-bar {

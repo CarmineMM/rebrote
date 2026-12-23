@@ -18,6 +18,7 @@ import {
   levelCapAt,
   levelCapRaisedAfter,
   roundHaste,
+  roundScript,
   roundUnlocks,
   startAttack,
   unlockPresenter,
@@ -43,7 +44,7 @@ const atRound = (index: number, balance = 1000) => createMatch(balance, index);
 /** Ronda `index` ya en su ataque, a `elapsedMs` del principio. */
 const attacking = (index: number, elapsedMs = 0, released = 0): MatchState => ({
   ...atRound(index),
-  round: { index, phase: 'attack', prepMs: 0, elapsedMs, released, waiting: [], brood: null, landing: null },
+  round: { index, phase: 'attack', prepMs: 0, elapsedMs, released, waiting: [], brood: null, tide: null, landing: null },
 });
 
 const withPlantAt = (state: MatchState, cell: Cell): MatchState => ({
@@ -196,6 +197,19 @@ describe('guion de las rondas (datos)', () => {
   });
 });
 
+describe('el jefe asomado y el jefe en su pelea (T-089)', () => {
+  it('en ningun brote sigue asomado a la derecha cuando ya ha salido al tablero', () => {
+    for (const { id, boss } of OUTBREAKS) {
+      const index = bossRoundIndex(id);
+      if (!boss || index === null) continue;
+      expect(roundScript(id, index).bossPreparing ?? false, id).toBe(false);
+      const start = createMatch(0, index, id);
+      const released = roundScript(id, index).groups.length;
+      expect(isBossPreparing({ ...start, round: { ...start.round, phase: 'attack', released } }), id).toBe(false);
+    }
+  });
+});
+
 describe('desbloqueo', () => {
   it('lo de cada ronda se suma a lo de las anteriores', () => {
     expect([...unlockedAt(OUTBREAK_1, 0)]).toEqual(['shooter']);
@@ -279,7 +293,7 @@ describe('desbloqueo', () => {
 describe('preparacion', () => {
   it('la partida empieza en la preparacion de la ronda 1', () => {
     const match = createMatch();
-    expect(match.round).toEqual({ index: 0, phase: 'prep', prepMs: PREP, elapsedMs: 0, released: 0, waiting: [], brood: null, landing: null });
+    expect(match.round).toEqual({ index: 0, phase: 'prep', prepMs: PREP, elapsedMs: 0, released: 0, waiting: [], brood: null, tide: null, landing: null });
     expect(match.spits).toEqual([]);
   });
 
@@ -466,7 +480,7 @@ describe('Creeper se prepara (T-008)', () => {
   });
 
   it('al ganar ya no se le ve', () => {
-    const won: MatchState = { ...atRound(5), round: { index: 5, phase: 'won', prepMs: 0, elapsedMs: 0, released: 1, waiting: [], brood: null, landing: null } };
+    const won: MatchState = { ...atRound(5), round: { index: 5, phase: 'won', prepMs: 0, elapsedMs: 0, released: 1, waiting: [], brood: null, tide: null, landing: null } };
     expect(isBossPreparing(won)).toBe(false);
   });
 });

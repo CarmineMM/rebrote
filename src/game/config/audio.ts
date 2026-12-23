@@ -119,6 +119,15 @@ export type SfxId =
   // Chernobyl mas duro (T-085): la gota de metal fundido que escupe enfurecido (la casilla que funde al caer suena como la que
   // funde al entrar, `chernobylSlag`, y al ponerse al rojo vivo vuelve a rugir su horno, `chernobylRage`)
   | 'chernobylSpit'
+  // Code Red, la Marea Roja (T-089): el aviso de que la marea va a cambiar, la pleamar y la bajamar, cada oleada que saca, el
+  // rugido de la marea al enfurecerse, su voz de burbujas y su derrota
+  | 'tideWarn'
+  | 'tideRise'
+  | 'tideFall'
+  | 'tideWave'
+  | 'codeRedRage'
+  | 'codeRedTalk'
+  | 'codeRedDefeated'
   // Poderes (T-021): recolocar; la granada que se lanza, cae y explota; el muro de hielo que brota, lo que le da, el bloque
   // que se rompe y el que se derrite
   | 'relocate'
@@ -337,6 +346,14 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   chernobylDefeated: world(0.9, 1, 0, 0),
   // Escupe una vez cada 9 s, solo enfurecido (T-085): de una voz, que se oiga por encima de la pelea.
   chernobylSpit: world(0.6, 1, 0, 0.6),
+  // Code Red (T-089): la marea cambia cada 5 a 20 s y se tiene que oir; la oleada, cada 2 a 3,5 s, va baja y con algo de variacion.
+  tideWarn: world(0.5, 1, 0, 0.3),
+  tideRise: world(0.8, 1, 0, 0.3),
+  tideFall: world(0.7, 1, 0, 0.3),
+  tideWave: world(0.38, 1, 800, 1.2, 1, 0),
+  codeRedRage: world(0.85, 1, 0, 0),
+  codeRedTalk: world(0.45, 1, 300, 0.5, 1, 0),
+  codeRedDefeated: world(0.9, 1, 0, 0),
   relocate: world(0.75, 1, 0, 0.5),
   grenadeThrow: world(0.6, 1, 0, 0.8),
   grenadeLand: world(0.6, 1, 0, 0.5),

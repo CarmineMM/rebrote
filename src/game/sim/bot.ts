@@ -36,6 +36,8 @@
  * Los ingenios de Ada (T-081, `deviceBot.ts`): con `devices`, la partida trae la rueda dentada y los abrojos, y antes que nada
  * los usa en el ataque si merece la pena.
  *
+ * Contra Code Red (T-089, `tideBot.ts`): con `ebbIce`, guarda una mina de hielo para cada bajamar.
+ *
  * Contra Chernobyl (T-080, `smelterBot.ts`): ninguno siembra, monta, infunde ni sube de nivel en una casilla fundida ni en
  * las que va a fundir (las de su camino desde la que brilla hasta el), y con lo que tiene en la casilla que brilla decide a
  * ultima hora si lo arranca o deja que lo funda, segun le convenga (`glowUproot`).
@@ -58,6 +60,7 @@ import { NO_UPGRADES, type Upgrades } from '../core/workshop';
 import { NO_JOBS } from '../core/refuge';
 import { NO_RESEARCH, type ResearchId } from '../core/research';
 import { clearedGlowing, glowUproot, smelterBlocks } from './smelterBot';
+import { ebbIce, iceSavings } from './tideBot';
 import { DEVICE_LOADOUT, caltropsMove, wheelMove } from './deviceBot';
 
 export interface BotStyle {
@@ -102,6 +105,8 @@ export interface BotStyle {
    * la primera y hielo en la segunda, y solo con todas sus columnas ya montadas.
    */
   readonly elements?: readonly [CardId, CardId];
+  /** Brote 8 (T-089): contra Code Red, guarda una mina de hielo para cada bajamar (`tideBot.ts`). */
+  readonly ebbIce?: boolean;
 }
 
 /**
@@ -543,9 +548,10 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
   const saving = style.shields === 'poem' && shieldsReady && isBossRound(state.outbreak, state.round.index) ? 5 * 150 : 0;
   // El de las minas guarda en el combate contra Brain para unas cuantas (T-039).
   const mining = style.mines && isBossRound(state.outbreak, state.round.index) ? 4 * 75 : 0;
-  const reserve = style.shields === 'always' && shieldsReady ? 150 : saving + mining;
+  const reserve = (style.shields === 'always' && shieldsReady ? 150 : saving + mining) + (style.ebbIce ? iceSavings(state) : 0);
   const moves: Move[] = [
     ...(style.devices ? [wheelMove, caltropsMove] : []),
+    ...(style.ebbIce ? [(match: MatchState) => ebbIce(match, ownWallColumn(style) + 1)] : []),
     glowUproot,
     dodgeStatue(style),
     statueDoor(style),

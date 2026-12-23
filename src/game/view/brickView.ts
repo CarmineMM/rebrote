@@ -18,6 +18,7 @@ import type { Effects } from './effects';
 import type { EnemyView } from './enemyView';
 import { SCENERY, entityDepth, perspective } from './layout';
 import { FLAME_SIZE, FROST_SIZE, TEX, artInv, medalTexture, variantTexture } from './textures';
+import { TIDE_FLASH, ebbTextures } from './tideTint';
 import type { TroopTint } from './troopTint';
 import { WormAura } from './wormAura';
 import { auraTier } from './wormAuraArt';
@@ -101,6 +102,8 @@ export class BrickView implements EnemyView {
   private readonly design: BrickDesign;
   /** La textura de una pieza con el color del brote que lo recluto (T-041, T-087); en el suyo, la de siempre. */
   private readonly tex: (key: string) => string;
+  /** Sin ese color, con la marea de Code Red baja (T-089). */
+  private ebbed = false;
   private readonly size: number;
   private readonly offset: number;
   private phase = 0;
@@ -141,7 +144,7 @@ export class BrickView implements EnemyView {
     tint: TroopTint | null = null,
   ) {
     this.design = design;
-    this.tex = (key) => variantTexture(scene, key, enemy.variant, tint);
+    this.tex = (key) => (this.ebbed ? key : variantTexture(scene, key, enemy.variant, tint));
     this.rig = BRICK_RIGS[design];
     this.offset = stepOffset(enemy.id);
     this.size = BRICK_LOOK.size * (1 + (enemy.level - 1) * BRICK_LOOK.growthPerLevel);
@@ -232,7 +235,14 @@ export class BrickView implements EnemyView {
 
   /** La sobrecarga (T-042) encendida o apagada: con ella, las rayas del acelerado aunque su ronda no lo acelere. */
   rush(on: boolean): void {
-    this.streak.setVisible(this.hasted || on);
+    this.streak.setVisible((this.hasted && !this.ebbed) || on);
+  }
+
+  /** La marea de Code Red (T-089): al bajar pierde el color de su brote y las rayas de su ronda; al subir los recupera. */
+  ebb(low: boolean, animate: boolean): void {
+    this.ebbed = low;
+    ebbTextures(this.parts(), low);
+    if (animate) this.flash(TIDE_FLASH.color, TIDE_FLASH.ms);
   }
 
   /**

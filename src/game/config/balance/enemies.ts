@@ -384,6 +384,27 @@ export const ENEMIES = {
     halfLength: 0.6,
   },
   /**
+   * Code Red, la Marea Roja (T-089; CE-01 a CE-06 cerradas por Carmine el 23 dic 2026), jefe del brote 8. Entra en la ultima ronda
+   * tras su escolta y anda recto; lo para lo que toca, y lo muerde. Va y viene con la marea (`CODE_RED`): en la pleamar anda y saca
+   * sus oleadas, y en la bajamar duerme. No tiene nivel: de `ENEMY_POWER` solo le toca la fuerza de todos. Si cruza el jardin, se
+   * pierde la partida; al caer se gana: no da moneda. PROVISIONAL (docs/specs/12-brote-8-code-red.md).
+   */
+  codeRed: {
+    reward: 0,
+    /** CE-05: 45 000; 49 500 con la fuerza de todos. PROVISIONAL. */
+    hp: 45_000,
+    /** CE-05: casillas por segundo, y solo en la pleamar. */
+    speed: 0.07,
+    attack: 'bite',
+    /** CE-05: muerde como un acorazado de nivel 5 (50 por 5,29), 291 con la fuerza de todos. Lo vigila un test. */
+    biteDamage: 264.6,
+    biteIntervalMs: 1000,
+    firstBiteMs: 600,
+    /** Grande, y con la boca pegada a lo que muerde: su hocico queda por delante del de sus tropas, como el de Brain. */
+    reach: 0.85,
+    halfLength: 0.7,
+  },
+  /**
    * El Brick (T-079, BK-01 a BK-06), la tropa del brote 7: lentisimo, durisimo y con un escudo delante que para la mitad de
    * las semillas (`BRICK`). Muerde lo sembrado como las demas, despacio. Las tropas que lo alcanzan se ponen a cubierto detras
    * (`COVER`). No se oculta, no salta y no deja copia (BK-06). PROVISIONAL (docs/specs/11-brote-7-chernobyl.md).

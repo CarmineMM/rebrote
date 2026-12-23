@@ -91,6 +91,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-086 | [Rondas] Brotes 2 y 3 en 7 rondas, con 150 monedas más al empezar | Completada (17 dic 2026, 0.29.2; primera versión en 0.29.1) | S | Ninguna | RD-01 (qué ronda se quita: la 5) a confirmar por Carmine |
 | T-087 | [Brote] Brote 8, Code Red, en preparación: la marea y la aceleración desde la ronda 4 | Completada (23 dic 2026, 0.31.10) | M | Ninguna | Ninguna (CR-01 a CR-05 cerradas) |
 | T-088 | [Mecánica] Inmunidad a efectos: tropas a las que el hielo no frena | Completada (23 dic 2026, 0.31.11) | S/M | T-087 | Ninguna (IE-01 a IE-05 cerradas) |
+| T-089 | [Jefe] Code Red, la Marea Roja: pleamar y bajamar | Completada (23 dic 2026, 0.32.0) | L | T-087, T-088 | Ninguna (CE-01 a CE-07 cerradas) |
 
 ## Orden en que se hicieron
 

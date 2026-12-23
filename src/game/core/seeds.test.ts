@@ -433,12 +433,12 @@ describe('semillas: el regalo de consuelo de los demas jefes (T-068)', () => {
     return { ...match, lives: 0, round: { ...match.round, phase: 'attack', released }, seeds: { ...match.seeds, rounds: index, earned: 200 } };
   }
   const kept = Math.floor((200 * SEEDS.defeatPercent) / 100);
-  // Un brote en preparacion (sin jefe) no tiene pelea final: no puede dar el regalo. El 7 lo tiene desde T-080.
+  // Un brote en preparacion (sin jefe) no tiene pelea final: no puede dar el regalo. El 7 lo tiene desde T-080 y el 8, desde T-089.
   const withGift = OUTBREAKS.filter((outbreak) => outbreak.boss !== null && outbreak.defeatGifts === undefined).map((outbreak) => outbreak.id);
 
   it('300 semillas, la primera vez', () => {
     expect(SEEDS.firstDefeatGift).toBe(300);
-    expect(withGift).toEqual(['elkCloner', 'brain', 'morris', 'chernobyl']);
+    expect(withGift).toEqual(['elkCloner', 'brain', 'morris', 'chernobyl', 'codeRed']);
     for (const outbreak of withGift) {
       expect(inFinalFight(lostToBoss(outbreak))).toBe(true);
       expect(settleSeeds(lostToBoss(outbreak), HIGH, { giftsGiven: 0 }).seeds.payout).toMatchObject({ giftSeeds: 300, total: kept + 300 });
