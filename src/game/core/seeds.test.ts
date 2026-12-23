@@ -459,7 +459,9 @@ describe('semillas: el regalo de consuelo de los demas jefes (T-068)', () => {
     expect(settleSeeds(lostToBoss(FIRST_OUTBREAK), HIGH, { giftsGiven: 0 }).seeds.payout).toMatchObject({ giftSeeds: 0, total: kept });
   });
 
-  it('Michelangelo y Melissa (T-072) siguen con su regla: sin los 300 de los demas', () => {
+  it('Michelangelo, Melissa (T-072) y Nimda (T-094, NI-11) llevan los suyos: 500 y 800, sin los 300 de los demas', () => {
+    for (const id of ['michelangelo', 'melissa', 'nimda']) expect(OUTBREAKS.find((outbreak) => outbreak.id === id)?.defeatGifts, id).toEqual([500, 800]);
+    expect(settleSeeds(lostToBoss('nimda'), HIGH, { giftsGiven: 1 }).seeds.payout?.giftSeeds).toBe(800);
     expect(settleSeeds(lostToBoss('michelangelo'), HIGH, { giftsGiven: 0 }).seeds.payout?.giftSeeds).toBe(500);
     expect(settleSeeds(lostToBoss('melissa'), HIGH, { giftsGiven: 0 }).seeds.payout?.giftSeeds).toBe(500);
   });

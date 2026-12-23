@@ -205,6 +205,10 @@ export const RECIPES = {
     about: 'Burbuja redonda y grave que sube: una silaba de Code Red en su bocadillo (T-089)',
     params: { wave_type: 2, p_env_sustain: 0.07, p_env_punch: 0.3, p_env_decay: 0.14, p_base_freq: 0.24, p_freq_ramp: 0.22, p_vib_strength: 0.2, p_vib_speed: 0.6, p_lpf_freq: 0.7 },
   },
+  voicePorter: {
+    about: 'Bip corto, nasal y estirado, que cae al final: una silaba de Nimda, el portero, en su bocadillo (T-094)',
+    params: { wave_type: 0, p_env_sustain: 0.06, p_env_punch: 0.15, p_env_decay: 0.1, p_base_freq: 0.31, p_freq_ramp: -0.03, p_duty: 0.78, p_duty_ramp: 0.1, p_vib_strength: 0.12, p_vib_speed: 0.45, p_lpf_freq: 0.45, p_lpf_resonance: 0.4, p_hpf_freq: 0.08 },
+  },
 } satisfies Record<string, SfxrRecipe>;
 
 export type RecipeName = keyof typeof RECIPES;

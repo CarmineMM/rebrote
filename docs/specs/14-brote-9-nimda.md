@@ -1,8 +1,8 @@
 # Brote 9: Nimda
 
-Diseño del 23 dic 2026. Es el final de la segunda parte, "El viaje": llegan a la torre. Carmine decidió que no trae nada nuevo para sembrar ni montar y que se cierra con una cinemática. Lo que lo sostiene es el sitio: puertas que se abren en mitad del tablero. Lo construyen T-092 a T-096. Carmine aprobó el 23 dic 2026 las puertas, el jefe y la historia, y subió los niveles de las tropas. Faltan por elegir los dibujos; los números son un punto de partida.
+Diseño del 23 dic 2026. Es el final de la segunda parte, "El viaje": llegan a la torre. Carmine decidió que no trae nada nuevo para sembrar ni montar y que se cierra con una cinemática. Lo que lo sostiene es el sitio: puertas que se abren en mitad del tablero. Lo construyen T-092 a T-096. Carmine aprobó el 23 dic 2026 las puertas, el jefe y la historia, y subió los niveles de las tropas. Los números son un punto de partida.
 
-**Estado:** en preparación desde T-092 (0.32.2): sus 8 rondas, con sus puertas desde T-093 y sin jefe, se juegan con `?brote=9`. Faltan el jefe (T-094) y la historia (T-096).
+**Estado:** en el juego desde T-094 (0.33.0), que trajo al jefe y abrió el brote en la ruta al vencer a Code Red. Falta la historia (T-096).
 
 ## Idea
 
@@ -104,7 +104,34 @@ El guion del juego con sus puertas, todavía sin jefe. 24 partidas por caso. Dos
 - Con cada puerta cerrada, las que quedan se abren una columna más cerca.
 - Sin puertas, sale. A pie, enfadado y hacia el jardín. Si cruza, se pierde.
 
+**Sus números (NI-08 y NI-09, PROVISIONAL).** 55.000 de vida, 60.500 con la fuerza de todos. Cada puerta cuesta 8.600 (9.460) y los últimos 12.000 (13.200) son a pie. Las puertas en las que no está sueltan una tropa cada 2,8 s, del nivel 5 al 8, por turnos: Copycat, escupidor, Copycat, acorazado. Las reglas enteras, en `mecanicas/jefes.md`.
+
+**Más difícil que los demás (Carmine, 23 dic 2026).** Es el jefe que cierra la segunda parte: con nivel base 6 se tiene que ganar un 40 %. El objetivo de antes era de 6 a 8 de cada 10, con 45.000 de vida, 7.000 por puerta y 10.000 a pie.
+
+**Cómo es (NI-10):** un ciempiés portero, con gorra, librea, guantes blancos y las llaves de todas las puertas. Sin decirlo, un portero es quien administra la casa. En la ronda 7 se asoma un momento por una puerta y luego por otra.
+
 **En qué se distingue.** Melissa también cambia de carril, pero al azar y sin fin. Aquí cada golpe deja una marca en el tablero: el jugador ve cuántas puertas quedan sin mirar la barra.
+
+## Simulación con el jefe (T-094, 23 dic 2026)
+
+El guion del juego entero, con los números de ahora. Cuatro bots y 24 partidas por caso (`npm run sim`, `nimda.sim.ts`). Todos llegan a la ronda 8 en todas; lo que se pierde, se pierde en la pelea.
+
+| Bot | Base 5 | Base 6 | Base 7 | Base 8 |
+|---|---|---|---|---|
+| El de siempre (muros, 3 cañones, minas) | 0 | 18 | 24 | 24 |
+| El que empuja puertas | 0 | 9 | 23 | 24 |
+| Con ballestas sin mejorar | 0 | 10 | 22 | 22 |
+| Con ballestas y 3 mejoras del virote | 0 | 9 | 22 | 24 |
+| **Los cuatro** | **0 de 96** | **46 de 96 (48 %)** | **91 de 96 (95 %)** | **94 de 96 (98 %)** |
+| Pelea ganada | | 93 a 104 s | 64 a 69 s | 48 a 53 s |
+
+- **El 40 % del nivel base 6 sale de una muestra mayor:** 256 peleas repetidas (64 por bot, solo la ronda 8) dan un 39 % con estos números. Las 96 partidas de la tabla dan 48 %, con un margen de unos 10 puntos arriba o abajo.
+- **Cómo se ajustó,** con esa misma muestra y nivel base 6: 54.000 de vida, 42 %; 55.000, 39 % (la elegida); 56.000, 36 %.
+- **Qué sueltan las puertas pesa más que la vida:** sin ningún acorazado, el nivel base 6 ganaba casi siempre; con uno de cada cuatro, 4 de cada 10.
+- **El salto entre niveles es brusco:** nada con el 5 y casi todo con el 7. Con el 5, cuando pierden, al jefe le queda entre el 70 y el 79 % de la vida. Por eso el regalo de consuelo es el grande (NI-11).
+- **Las ballestas no ayudan al bot en esta pelea:** gana menos con ellas. No está medido por qué; lo más probable es que el virote atraviese a menos gente, porque las tropas salen repartidas por los carriles.
+
+Límites: los bots no usan la granada, la rueda ni recolocar, y no cambian de plan según la puerta en la que esté. Falta la mano de una persona.
 
 ## Simulación del borrador (23 dic 2026)
 
@@ -147,4 +174,4 @@ Límites: el bot no adelanta plantas para empujar puertas, que es justo lo que h
 
 ## Decisiones
 
-Abiertas: NI-10 y NI-11 en T-094 y MO-01 a MO-04 en T-095. El resto de NI, las PU y las TV están cerradas (23 dic 2026).
+Abiertas: MO-01 a MO-04 en T-095. Todas las NI, las PU y las TV están cerradas (23 dic 2026).

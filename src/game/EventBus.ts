@@ -5,6 +5,7 @@
 import * as Phaser from 'phaser';
 import type { BossKind } from './core/combat';
 import type { CardId, MatchState } from './core/match';
+import type { DoorFight } from './core/doorFight';
 import type { StatusEffect } from './core/immunity';
 import type { OutbreakId } from './core/outbreaks';
 import type { ElementType } from './core/plants';
@@ -353,6 +354,11 @@ export interface BossInfo {
    * salto, para que la barra lo llene seguido, y si esta a punto de cambiar (`CODE_RED.warnMs`). Null si el jefe no tiene marea.
    */
   tide: { stage: TideStage; left: number; stepMs: number; turning: boolean } | null;
+  /**
+   * Nimda (T-094): donde esta (asomado, entre puerta y puerta o a pie), cuantas puertas perdio ya para siempre y donde cae cada una en su
+   * barra, de la primera a la ultima (la fraccion de vida a la que se cierra). Null si el jefe no pelea desde sus puertas.
+   */
+  doors: { stage: DoorFight['stage']; closed: number; at: readonly number[] } | null;
 }
 
 /**
@@ -459,6 +465,7 @@ export type InfoTone =
   | 'chernobyl'
   // Code Red (T-089): el rosa de su espuma sobre granate.
   | 'codeRed'
+  | 'nimda'
   // Muro de hielo del poder (T-021).
   | 'iceWall'
   // Los abrojos de Ada (T-081): la chapa de sus estrellas.

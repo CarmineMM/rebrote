@@ -775,6 +775,83 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [rpg('doorClose_1'), impact('impactPlank_medium_002', { delayMs: 40, gainDb: -6 })],
     alternatives: [rpg('doorClose_3'), [rpg('doorClose_4'), rpg('metalLatch', { delayMs: 160, gainDb: -5 })]],
   },
+  nimdaKnock: {
+    about: 'Nimda va a asomarse (T-094): tres toques secos desde dentro, «toc, toc, toc», medio segundo antes',
+    pick: [impact('impactWood_medium_002', { rate: 0.85 }), impact('impactWood_medium_002', { rate: 0.85, delayMs: 140, gainDb: -1 }), impact('impactWood_medium_001', { rate: 0.8, delayMs: 280 })],
+    alternatives: [
+      [rpg('metalLatch', { rate: 0.75 }), rpg('metalLatch', { rate: 0.85, delayMs: 150 }), impact('impactWood_light_000', { rate: 0.7, delayMs: 300 })],
+      [impact('impactPlank_medium_001', { rate: 0.9 }), impact('impactPlank_medium_003', { rate: 0.9, delayMs: 190 }), rpg('handleCoins2', { delayMs: 120, lengthMs: 320, fadeOutMs: 160, gainDb: -8 })],
+    ],
+  },
+  nimdaPeek: {
+    about: 'Nimda se asoma (T-094): la puerta que cruje y el timbre de un portal, «din»',
+    pick: [rpg('doorOpen_2', { gainDb: -3 }), impact('impactBell_heavy_002', { rate: 1.5, delayMs: 90, lengthMs: 620, fadeOutMs: 420, gainDb: -9 })],
+    alternatives: [
+      [rpg('creak2', { lengthMs: 480, fadeOutMs: 200 }), rpg('handleCoins', { delayMs: 180, lengthMs: 420, fadeOutMs: 200, gainDb: -6 })],
+      [rpg('cloth3', { lengthMs: 260, fadeOutMs: 120 }), ui('glass_002', { rate: 0.75, delayMs: 70, gainDb: -6 }), ui('glass_002', { rate: 0.6, delayMs: 230, gainDb: -8 })],
+    ],
+  },
+  nimdaSlip: {
+    about: 'Nimda aguantó y se va a otra puerta (T-094): se mete deprisa, con un tintineo de llaves',
+    pick: [rpg('cloth1', { rate: 1.2, lengthMs: 240, fadeOutMs: 100 }), rpg('handleCoins', { rate: 1.15, delayMs: 60, lengthMs: 460, fadeOutMs: 220, gainDb: -4 })],
+    alternatives: [
+      [rpg('doorClose_4', { rate: 1.1, gainDb: -5 }), rpg('handleCoins2', { delayMs: 120, lengthMs: 380, fadeOutMs: 180, gainDb: -7 })],
+      [digital('phaserDown2', { rate: 1.6, lengthMs: 260, fadeOutMs: 140, gainDb: -12, lowpassHz: 2200 }), rpg('cloth2', { lengthMs: 220, fadeOutMs: 100 })],
+    ],
+  },
+  nimdaSlam: {
+    about: 'Se cierra para siempre una puerta de Nimda (T-094): la hoja que cruje, un portazo gordo y dos martillazos en las tablas',
+    // A la vez que se ve (`DOOR_LOOK.boards`): portazo a los 270 ms y tablas a los 540 y 750. El crujido suena desde el principio (su
+    // `startMs` salta su propio silencio): sin nada ahi, el recorte del silencio lo adelantaria todo.
+    pick: [
+      rpg('creak1', { startMs: 160, rate: 0.9, lengthMs: 200, fadeOutMs: 60, gainDb: -3 }),
+      rpg('doorClose_2', { delayMs: 250, rate: 0.85 }),
+      impact('impactWood_heavy_000', { delayMs: 268, rate: 0.7 }),
+      scifi('lowFrequency_explosion_000', { delayMs: 268, rate: 1.1, lengthMs: 420, fadeOutMs: 300, gainDb: -10, lowpassHz: 700 }),
+      impact('impactPlank_medium_000', { delayMs: 540, gainDb: -2 }),
+      impact('impactMetal_light_002', { delayMs: 545, gainDb: -12 }),
+      impact('impactPlank_medium_003', { delayMs: 750, gainDb: -1 }),
+      impact('impactMetal_light_002', { delayMs: 755, rate: 0.94, gainDb: -11 }),
+    ],
+    alternatives: [
+      [rpg('creak2', { startMs: 20, rate: 0.9, lengthMs: 160, fadeOutMs: 60, gainDb: -3 }), rpg('doorClose_3', { delayMs: 250, rate: 0.8 }), impact('impactPunch_heavy_001', { delayMs: 268, rate: 0.7, gainDb: -3 }), impact('impactWood_medium_000', { delayMs: 540 }), impact('impactWood_medium_000', { delayMs: 750, rate: 0.92 })],
+      [rpg('creak3', { startMs: 60, rate: 0.9, lengthMs: 160, fadeOutMs: 60, gainDb: -8 }), rpg('doorClose_1', { delayMs: 255, rate: 0.75 }), rpg('metalLatch', { delayMs: 485, rate: 0.7 }), rpg('metalLatch', { delayMs: 685, rate: 0.6 })],
+    ],
+  },
+  nimdaAfoot: {
+    about: 'Nimda se queda sin puertas y sale a pie (T-094): el manojo de llaves al suelo y muchos zapatitos que echan a andar',
+    pick: [
+      rpg('handleCoins2', { rate: 0.8 }),
+      impact('impactMetal_medium_001', { rate: 0.8, delayMs: 140, gainDb: -10 }),
+      ...[0, 1, 2, 3, 4, 5].map((i) => impact(`footstep_wood_00${i % 5}`, { rate: 1.25, delayMs: 420 + i * 85, gainDb: -4 })),
+    ],
+    alternatives: [
+      [rpg('doorOpen_1', { rate: 0.85 }), sfxr('boing', { delayMs: 160, gainDb: -8 }), impact('impactSoft_heavy_001', { delayMs: 480, rate: 0.8 })],
+      [impact('impactBell_heavy_000', { rate: 0.7, lengthMs: 900, fadeOutMs: 500, gainDb: -6 }), ...[0, 1, 2, 3].map((i) => impact(`footstep_wood_00${i}`, { rate: 1.1, delayMs: 260 + i * 110 }))],
+    ],
+  },
+  nimdaTalk: {
+    about: 'Nimda habla en su bocadillo (T-094): tres sílabas de portero, nasales y muy educadas',
+    pick: [sfxr('voicePorter'), sfxr('voicePorter', { rate: 1.12, delayMs: 110 }), sfxr('voicePorter', { rate: 0.86, delayMs: 230, gainDb: -2 })],
+    alternatives: [
+      [sfxr('voicePorter', { rate: 0.9 }), sfxr('voicePorter', { rate: 0.75, delayMs: 140 }), rpg('handleCoins', { delayMs: 100, lengthMs: 300, fadeOutMs: 160, gainDb: -12 })],
+      [sfxr('voiceLow', { rate: 1.3 }), sfxr('voiceLow', { rate: 1.45, delayMs: 110 }), sfxr('voiceLow', { rate: 1.1, delayMs: 220, gainDb: -2 })],
+    ],
+  },
+  nimdaDefeated: {
+    about: 'Cae Nimda (T-094): el último portazo, la llave que da dos vueltas y las llaves que ruedan por el suelo',
+    pick: [
+      rpg('doorClose_2', { rate: 0.7 }),
+      impact('impactWood_heavy_000', { rate: 0.6, delayMs: 20 }),
+      rpg('metalLatch', { rate: 0.8, delayMs: 560 }),
+      rpg('metalLatch', { rate: 0.7, delayMs: 820 }),
+      rpg('handleCoins2', { rate: 0.85, delayMs: 1180, gainDb: -3 }),
+    ],
+    alternatives: [
+      [sfxr('powerDown', { rate: 1.2, gainDb: -8 }), rpg('doorClose_3', { rate: 0.75, delayMs: 700 }), rpg('handleCoins', { rate: 0.9, delayMs: 1100 })],
+      [rpg('creak3', { rate: 0.8 }), rpg('doorClose_1', { rate: 0.7, delayMs: 620 }), impact('impactBell_heavy_001', { rate: 0.8, delayMs: 700, lengthMs: 1100, fadeOutMs: 700, gainDb: -8 })],
+    ],
+  },
   overloadOn: {
     about: 'Se enciende la sobrecarga (T-042): la alarma de una maquina sin recursos, que sube',
     // Elegido de oido por Carmine (23 nov 2026).

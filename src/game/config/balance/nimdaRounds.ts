@@ -1,6 +1,6 @@
 /**
  * Guion del brote 9, Nimda (T-092): sus 8 rondas, la despedida de las tropas de los brotes 1 a 7, con sus puertas en el cesped
- * (T-093) y todavia sin jefe. Lo junta `OUTBREAKS` (`outbreaks.ts`).
+ * (T-093) y el combate contra Nimda en la ultima (T-094). Lo junta `OUTBREAKS` (`outbreaks.ts`).
  *
  * OJO: cada ronda se escribe en dos partes (`NIMDA_PLAN`): `doors`, cuantas puertas, en que columna y lo que sueltan, una tropa por
  * puerta en cada oleada, y `right`, lo que sale siempre por la derecha. El carril de cada puerta es al azar (PU-01).
@@ -8,6 +8,7 @@
 import type { EnemyKind } from '../../core/combat';
 import type { DoorPlan } from '../../core/doors';
 import type { LevelTable, RoundGroup, RoundScript } from '../../core/rounds';
+import { NIMDA } from './bosses';
 import { ENEMY_LEVELS } from './enemies';
 import { ALL_LANES as ALL } from './match';
 
@@ -207,8 +208,9 @@ export const NIMDA_PLAN: readonly NimdaRound[] = [
     ],
   },
   {
-    // La escolta de Nimda: ocho acorazados y dos Copycat, de nivel 9 (`ESCORT_LEVEL`). Sus puertas las abrira el (T-094).
-    doors: { count: 0, col: FAR, waves: [] },
+    // La escolta de Nimda: ocho acorazados y dos Copycat, de nivel 9 (`ESCORT_LEVEL`). Luego entra el y abre sus cinco puertas, marcadas
+    // desde la preparacion (T-094, `BOSS_AT_MS`): lo demas lo sueltan ellas (`NIMDA`).
+    doors: { count: 5, col: NIMDA.columns[0], byBoss: true, waves: [] },
     right: [
       { atMs: 4_000, kind: 'armored', lanes: ALL },
       { atMs: 12_000, kind: 'copycat', lanes: SIDES },
@@ -218,7 +220,7 @@ export const NIMDA_PLAN: readonly NimdaRound[] = [
 ];
 
 /**
- * Con que pesos sale cada nivel en las rondas 1 a 7 (NI-03, Carmine, 23 dic 2026): del 5 al 8, subiendo a lo largo del brote. No
+ * Con que pesos sale cada nivel en cada ronda (NI-03, Carmine, 23 dic 2026): del 5 al 8, subiendo a lo largo del brote. No
  * estan en `ENEMY_LEVELS.tables`, que son las que tenian equivalente antes de 0.31.5. PROVISIONAL.
  */
 const LEVELS: readonly LevelTable[] = [
@@ -229,10 +231,13 @@ const LEVELS: readonly LevelTable[] = [
   { 5: 2, 6: 2, 7: 1 },
   { 5: 1, 6: 2, 7: 1 },
   { 5: 2, 6: 2, 7: 1, 8: 1 },
+  // La del jefe: lo que sueltan sus puertas (NI-08), como en la 7. Su escolta tiene el suyo.
+  { 5: 2, 6: 2, 7: 1, 8: 1 },
 ];
 
-/** La escolta del jefe, en la ultima ronda (NI-03). */
+/** La escolta del jefe, en la ultima ronda (NI-03), y cuando entra el. El carril que pone el guion no cuenta: es una puerta al azar. */
 const ESCORT_LEVEL = 9;
+const BOSS_AT_MS = 24_000;
 
 /** Los grupos de una ronda, los de las puertas (una tropa por cada una) y los de la derecha, en el orden en que salen. */
 function groupsOf({ doors, right }: NimdaRound, level?: number): RoundGroup[] {
@@ -245,16 +250,16 @@ function groupsOf({ doors, right }: NimdaRound, level?: number): RoundGroup[] {
 /**
  * Las rondas del brote 9 para `OUTBREAKS`. Ninguna acelera a sus tropas. Las copias de los Copycat son del 2 al 4 en todas (NI-05,
  * Carmine, 23 dic 2026): sin tabla heredarian el nivel de quien las deja, hasta el 9. El jefe se asoma en la 7; la del combate no
- * lleva `bossPreparing`.
+ * lleva `bossPreparing`, y en ella grita al mandar a su escolta.
  */
 export const NIMDA_ROUNDS: readonly RoundScript[] = NIMDA_PLAN.map((plan, index) => {
   const last = index === NIMDA_PLAN.length - 1;
   return {
     unlocks: [],
     copyLevels: ENEMY_LEVELS.copyTables.from2to4,
-    ...(last ? {} : { levels: LEVELS[index] }),
+    levels: LEVELS[index],
     ...(index === NIMDA_PLAN.length - 2 ? { bossPreparing: true } : {}),
-    ...(plan.doors.count > 0 ? { doors: { count: plan.doors.count, col: plan.doors.col } } : {}),
-    groups: groupsOf(plan, last ? ESCORT_LEVEL : undefined),
+    ...(plan.doors.count > 0 ? { doors: { count: plan.doors.count, col: plan.doors.col, ...(plan.doors.byBoss ? { byBoss: true as const } : {}) } } : {}),
+    groups: last ? [...groupsOf(plan, ESCORT_LEVEL).map((group, i) => (i === 0 ? { ...group, shout: 'escort' as const } : group)), { atMs: BOSS_AT_MS, kind: 'nimda', lanes: [2] }] : groupsOf(plan),
   };
 });

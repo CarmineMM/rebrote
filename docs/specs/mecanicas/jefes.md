@@ -1,6 +1,6 @@
 # Mecánicas: jefes
 
-Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa, Chernobyl y Code Red.
+Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa, Chernobyl, Code Red y Nimda.
 
 ### Regla: los jefes que avanzan por el tablero dejan sitio (T-061)
 Decidida por Carmine el 13 dic 2026 (MT-05). Un jefe que está en el tablero antes de su pelea y se acerca a la salida ronda a ronda, como la estatua de Michelangelo, deja siempre al jugador **al menos las tres primeras columnas** (las de la salida) libres para sembrar delante de él cuando empieza la pelea. Con dos no bastaba para defenderse. El número está en `BOSS_FREE_COLUMNS` (`balance.ts`) y un test lo comprueba para todo jefe que duerme en el tablero (`statueTopple.test.ts`), hoy Michelangelo y Melissa. Un jefe nuevo de esta clase se diseña desde ahí: dónde aparece y cuántas rondas avanza.
@@ -132,3 +132,20 @@ Decisiones CE-01 a CE-07 cerradas por Carmine el 22 y el 23 dic 2026. Resumen, r
 - **No bloquea casillas,** así que la regla de recolocar no le toca.
 - **Su aspecto (CE-07):** en el juego, la ola. Las otras dos propuestas, el faro y la caracola, en `/proposals/jefes.html`.
 - Los valores están como PROVISIONAL en `ENEMIES.codeRed` y `CODE_RED` de `balance.ts`.
+
+### Jefe: Nimda, el de las Mil Puertas (T-094)
+Decisiones NI-01 a NI-11 cerradas por Carmine el 23 dic 2026. Resumen, rondas y simulación en `../14-brote-9-nimda.md`. Sus reglas, en `src/game/core/doorFight.ts`; lo de la escena, en `src/game/scenes/board/doorStage.ts`.
+- **No se prepara a la derecha.** En la ronda 7 se asoma un momento por una puerta y luego por otra, dos veces en el ataque (`doorOmen`, `NIMDA.omen`): no es un enemigo, así que no recibe daño ni estorba. Su ficha se abre mientras se le ve. Si su puerta se cerró al recolocar, esa vez no sale.
+- **Entra en la 8, a los 24 s,** tras su escolta (ocho acorazados y dos Copycat de nivel 9). Sus cinco puertas, una por carril, se marcan desde la preparación en la columna 7 y siguen marcadas hasta que llega; sembrar en una marca la aleja, como siempre. El carril sin sitio abre la suya en el agujero de la derecha.
+- **Se asoma por una al azar** y aguanta 9 s. Solo entonces le dan las semillas, los virotes, la quemadura, la granada, las minas y la rueda. Después, 1,5 s fuera de alcance y se asoma por otra, nunca la misma mientras queden más. El hielo no alarga esos 9 s, y el fuego se le para entre puertas y sigue al volver.
+- **Cada puerta cuesta lo mismo** (`NIMDA.doorHp`). Al quitárselo, se cierra para siempre: la casilla queda libre y por ese carril ya no salen tropas suyas. Lo que se le quita sin llegar a cerrarla cuenta para la siguiente, y lo que sobra, también. Un golpe que vale por dos cierra la segunda 0,4 s después de asomarse.
+- **Con cada cierre, las demás se abren una columna más cerca,** de la 7 a la 4 (NI-09).
+- **Las puertas en las que no está sueltan tropas,** por turnos: a cada una le toca cada 2,8 s, del nivel 5 al 8, una de cada cuatro un acorazado y las demás Copycat y escupidores, hasta el tope de 60.
+- **Sin puertas, sale a pie** por la última: anda a 0,12 casillas por segundo y muerde como un acorazado de nivel 5. Un muro lo para y el hielo lo frena. Si cruza el jardín, se pierde la partida. Al caer, cae todo con él.
+- **Recolocar encima no la cierra, la empuja** a la primera casilla libre a su derecha (regla 19, `pushDoor`). El rótulo dice "Empujar la puerta".
+- **Regalo de consuelo (NI-11):** 500 semillas la primera derrota y 800 la segunda, como Michelangelo y Melissa.
+- **Se ve y se oye:** medio segundo antes de asomarse, la puerta tiembla, llama desde dentro y se le ven los ojos. Al cerrarse una, portazo, dos tablas cruzadas a martillazos y un respiro; las tablas se sueltan solas. Su barra lleva debajo las cinco puertas, cada una bajo el tramo de vida que cuesta cerrarla, que se tachan de derecha a izquierda, y dos huellas para el tramo a pie; la puerta en la que está se enciende y, entre una y otra, la barra se apaga. Sonidos en `docs/guias/graficos/sonido.md`.
+- **La pelea se guarda con la partida** (`Enemy.doorFight` y las puertas de la ronda): al cargar sigue donde estaba.
+- **Su aspecto (NI-10):** el ciempiés portero, con su gorra y sus llaves. Las otras dos propuestas, la puerta con patas y el gusano de cinco cabezas, en `/proposals/jefes.html`.
+- **Lo que no se cuenta (NI-01):** que su nombre es "admin" al revés, la fecha exacta y los rumores de entonces.
+- Los valores están como PROVISIONAL en `ENEMIES.nimda` y `NIMDA` de `balance`.

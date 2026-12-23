@@ -81,6 +81,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `logoLab.css`: Propuestas del logo: solo en desarrollo.
 - `logoLab.tsx`: Propuestas del logo: `npm run dev` y abrir `/proposals/logo.html`.
 - `musicLab.tsx`: Pagina de prueba de la musica (T-015, U-02): `npm run dev` y abrir `/tests/musica.html`.
+- `nimdaLooks.ts`: Las propuestas de Nimda, el de las Mil Puertas (T-094, NI-10), en la galeria `/proposals/jefes.html`: `NimdaLooks`.
+- `nimdaMoves.ts`: La pelea de Nimda en la escena "Movimientos" del catalogo de jefes (T-094): `NimdaMoves` lleva sus cinco puertas con las reglas de verdad (`stepDoorFight`) y con lo que las pinta en la partida (`DoorStage`), sin partida alrededor.
 - `refugeMock.css`: El Refugio de mentira de las maquetas del Invernadero nuevo (T-074): lona verde oliva con remiendos y costuras, la gente en sus camas y los cuatro oficios, cada uno en su remiendo de lona clara.
 - `refugeMock.tsx`: El Refugio de mentira de las maquetas del Invernadero nuevo (T-074): 5 supervivientes, sitio para 8, dos oficios abiertos (el semillero, con su cesto por recoger, y los exploradores) y dos cerrados, con los numeros de la spec.
 - `sceneryLab.tsx`: Galeria de los escenarios (T-054, fase 1): `npm run dev` y abrir `/proposals/escenario.html`.
@@ -146,7 +148,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/config/balance/
 
-- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
+- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
 - `chernobylRounds.ts`: Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, con el Brick (T-079) y el jefe (T-080).
 - `codeRedRounds.ts`: Guion del brote 8, Code Red (T-087; la ronda 8, con el jefe, T-089): sus 8 rondas, la marea, con las oleadas que la forman (`tide`).
@@ -159,7 +161,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `melissaRounds.ts`: Guion PROVISIONAL del brote 6, Melissa (T-063 y T-065): sus 8 rondas, grupo a grupo, con el envio masivo al empezar cada ataque y, en la ultima, su escolta y la pelea a saltos.
 - `michelangeloRounds.ts`: Guion del brote 5, Michelangelo (T-053, T-056): sus rondas, grupo a grupo.
 - `morrisRounds.ts`: Guion del brote 4, Morris (T-041, T-042, T-051): sus rondas, grupo a grupo.
-- `nimdaRounds.ts`: Guion del brote 9, Nimda (T-092): sus 8 rondas, la despedida de las tropas de los brotes 1 a 7, con sus puertas en el cesped (T-093) y todavia sin jefe.
+- `nimdaRounds.ts`: Guion del brote 9, Nimda (T-092): sus 8 rondas, la despedida de las tropas de los brotes 1 a 7, con sus puertas en el cesped (T-093) y el combate contra Nimda en la ultima (T-094).
 - `outbreaks.ts`: Los brotes y la preparacion de sus rondas (T-018, regla 2): `OUTBREAKS` y `ROUND_PREP`, y las puertas en el cesped (`DOORS`).
 - `plants.ts`: Numeros de las plantas (T-059, regla 2): disparadora, escudo, fusionar, subir de nivel, minas, fuego y hielo.
 - `powers.ts`: Numeros de los inventos (T-021, T-059, regla 2; en el codigo, poderes): cuantos se llevan, sus niveles, recolocar, granada y muro de hielo.
@@ -177,6 +179,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `combatEvents.ts`: Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo anime y suene (`cues.ts`).
 - `cover.ts`: El escudo del Brick y la columna (T-079; BK-03 a BK-06 cerradas por Carmine el 16 dic 2026 con la recomendacion).
 - `devices.ts`: Los ingenios de Ada (T-081): la rueda dentada y los abrojos, especiales de un uso que se lanzan desde el panel izquierdo como los inventos de Patty (`powers.ts`), pero de madera, cuerda y metal.
+- `doorFight.ts`: La pelea de Nimda, el de las Mil Puertas, jefe del brote 9 (T-094): cinco puertas, una por carril, que se cierran una a una, y al final sale a pie.
 - `doors.ts`: Las puertas en el cesped, el rasgo del brote 9 (T-093): donde se marcan, donde se abren, quien sale por ellas y como se cierran.
 - `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
 - `finds.ts`: Lo que se encuentra fuera al ganar un brote (T-076): supervivientes y, con los exploradores del Refugio, mas semillas.
@@ -191,6 +194,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `melissaFight.ts`: La pelea a saltos de Melissa, la Mensajera (T-065, ML-10, Carmine, 13 dic 2026).
 - `morrisRetreat.ts`: La retirada de Morris (T-051, RT-01 a RT-07): al quedarle poca vida se da la vuelta, retrocede, cambia de carril bajo tierra y sale curado y con prisa.
 - `outbreaks.ts`: Brotes (T-018, ADR-0015): cada campana que acaba en un jefe ("Brote 1: Creeper").
+- `overload.ts`: La sobrecarga (T-042): lo que llena su barra, cuando se enciende y se apaga y lo que acelera.
 - `plants.ts`: Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`, `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus canones.
 - `powers.ts`: Poderes (T-021, ADR-0020): habilidades de un uso que se lanzan desde el panel izquierdo.
 - `refuge.ts`: El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que trabajan.
@@ -242,7 +246,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `codeRed.sim.ts`: Simulacion del brote 8, Code Red, la Marea Roja (T-087, T-088 y T-089), con bots: `npm run sim`.
 - `deviceBot.ts`: Lo que hace el bot de la simulacion con los ingenios de Ada (T-081), con `devices` en su estilo (`bot.ts`): la partida trae la rueda dentada y los abrojos, y los usa como un jugador que sabe lo que hace, solo en el ataque.
 - `doorBot.ts`: Lo que hacen los bots con las puertas en el cesped (T-093): no sembrar donde hay una abierta y, el que las empuja, alejarlas.
-- `nimda.sim.ts`: Simulacion del brote 9, Nimda, con sus puertas en el cesped (T-093) y todavia sin jefe, con bots: `npm run sim`.
+- `nimda.sim.ts`: Simulacion del brote 9, Nimda, con sus puertas en el cesped (T-093) y su jefe (T-094), con bots: `npm run sim`.
 - `outbreaks.sim.ts`: Simulacion de los brotes con bots (T-026): no va con `npm test`, sino con `npm run sim`, porque tarda.
 - `smelterBot.ts`: Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda.
 - `tideBot.ts`: Lo que sabe el bot de la simulacion contra Code Red, la Marea Roja (T-089): guardar una mina de hielo para la bajamar, que es cuando el hielo frena, y sembrarla donde alcance a mas tropas.
@@ -289,7 +293,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `deviceView.ts`: Los ingenios de Ada en el tablero (T-081): la rueda dentada que rueda por su carril (`GearWheelView`) y los abrojos de una casilla (`CaltropsView`).
 - `doorArt.ts`: Arte de las puertas en el cesped (T-093, PU-06), sin Phaser: tres propuestas (`DOOR_DESIGNS`), la casilla marcada y la luz del suelo.
 - `doorPortrait.ts`: La foto de una puerta en el cesped (T-093) para su ficha: `doorPieces` da sus piezas a `portrait.ts`, cerrada si solo esta marcada o abierta con su luz, con la propuesta del juego (`DOOR_DESIGN`).
-- `doorTextures.ts`: Texturas de las puertas en el cesped (T-093): las piezas de cada propuesta (`doorArt.ts`), la casilla marcada y la luz del suelo.
+- `doorTextures.ts`: Texturas de las puertas en el cesped (T-093): las piezas de cada propuesta (`doorArt.ts`), la casilla marcada, la luz del suelo y la tabla con la que se clava una de Nimda (T-094).
 - `doorView.ts`: Una puerta en el cesped, en pantalla (T-093): su marca, levantarse del suelo, abrirse, soltar a alguien y el portazo final.
 - `effects.ts`: Efectos de respuesta compartidos por la escena y las vistas de plantas, gusanos y balas: rafagas de particulas, anillos, destellos y textos flotantes.
 - `elkClonerArt.ts`: Arte de Elk Cloner, el Poeta (T-026), sin Phaser: cabeza de disquete con sus caras (`paintElkHead`, `ElkMood`), cuentas, gorguera, pies, cornamenta con pluma, tinta del poema (`POEM_INK`), pergamino y pluma.
@@ -314,6 +318,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `moltenSpitView.ts`: El metal fundido que escupe Chernobyl enfurecido (T-085, CH-11), en pantalla: el pegote en vuelo y el charco que burbujea.
 - `morrisArt.ts`: Arte de Morris, el Imparable (T-042), jefe del brote 4, sin Phaser: lo registra `textures.ts` y lo colocan `morrisView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
 - `morrisView.ts`: Morris, el Imparable (T-042), jefe del brote 4.
+- `nimdaArt.ts`: Arte de Nimda, el de las Mil Puertas (T-094), jefe del brote 9, sin Phaser: las tres propuestas de NI-10 (`NIMDA_DESIGNS`).
+- `nimdaFigure.ts`: El cuerpo de Nimda en pantalla (T-094): monta sus piezas (`nimdaArt.ts`) en un contenedor y las pone en postura.
+- `nimdaPortrait.ts`: La foto de Nimda (T-094) para la ficha, la ruta y el catalogo: `nimdaPieces` da sus piezas en reposo y a pie, entero, con la propuesta del juego (`NIMDA_DESIGN`), a `portrait.ts`.
+- `nimdaTextures.ts`: Texturas de Nimda, el de las Mil Puertas (T-094): las piezas del jefe (`nimdaArt.ts`).
+- `nimdaView.ts`: Vista de Nimda, el de las Mil Puertas (T-094): `NimdaView`, que cumple `EnemyView`.
 - `perspective.ts`: Camara inclinada del tablero (ADR-0005): `createPerspective` y sus `toScreen`, `toBoard` y `cellWidthAt`, que pasan entre el tablero (casillas) y la pantalla (`ScreenPoint`, `BoardQuad`).
 - `plantArt.ts`: Pintores de las plantas y lo que sueltan, sin Phaser: medallitas, minas, llamas, moneda, semillas y escarcha.
 - `plantView.ts`: Disparadora en pantalla (`PlantView`, `PLANT_LOOK`, `plantPlacement`, `barrelMuzzle`): brota, respira, dispara, la muerden, se marchita y muere, y reacciona al arrastre, la fusion y la infusion.

@@ -8,7 +8,7 @@
 import * as Phaser from 'phaser';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, ENEMIES, MELISSA, MICHELANGELO, MORRIS, OUTBREAKS } from '../../game/config/balance';
+import { BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, ENEMIES, MELISSA, MICHELANGELO, MORRIS, NIMDA, OUTBREAKS } from '../../game/config/balance';
 import { enemyMaxHp, isBoss, statueSleepHp, type BossKind } from '../../game/core/combat';
 import { BRAIN_DESIGN } from '../../game/view/brainArt';
 import { MORRIS_DESIGN } from '../../game/view/morrisArt';
@@ -34,17 +34,18 @@ const BOSS_NUMBERS: Record<BossKind, { readonly name: string; readonly values: o
   melissa: { name: 'MELISSA', values: MELISSA },
   chernobyl: { name: 'CHERNOBYL', values: CHERNOBYL },
   codeRed: { name: 'CODE_RED', values: CODE_RED },
+  nimda: { name: 'NIMDA', values: NIMDA },
 };
 
 /**
  * Los que tienen fase 2 (cara roja, mas rapidos; Morris, ya retirado y con prisa, T-051; Michelangelo, despierto, T-056;
  * Melissa, sin escudo, T-065; Chernobyl, que serpentea en cada columna y forja antes, T-080; Code Red, con la marea alta mas larga y mas
- * acorazados, T-089): se ensena su ficha en las dos.
+ * acorazados, T-089; Nimda, sin puertas y a pie, T-094): se ensena su ficha en las dos.
  */
-const ENRAGES: Record<BossKind, boolean> = { creeper: true, elkCloner: false, brain: true, morris: true, michelangelo: true, melissa: true, chernobyl: true, codeRed: true };
+const ENRAGES: Record<BossKind, boolean> = { creeper: true, elkCloner: false, brain: true, morris: true, michelangelo: true, melissa: true, chernobyl: true, codeRed: true, nimda: true };
 
 /** Lo que dice la casilla de su fase 2: Michelangelo (T-056) no se enfada, despierta; Melissa (T-065) suelta el escudo. */
-const ENRAGE_LABEL: Partial<Record<BossKind, string>> = { michelangelo: 'Verlo despierto', melissa: 'Verla sin escudo' };
+const ENRAGE_LABEL: Partial<Record<BossKind, string>> = { michelangelo: 'Verlo despierto', melissa: 'Verla sin escudo', nimda: 'Verlo a pie' };
 
 /** Un valor de `balance.ts` en una linea: numeros con su separador, listas separadas por comas y objetos por partes. */
 function flatten(values: object, prefix = ''): Array<[string, string]> {

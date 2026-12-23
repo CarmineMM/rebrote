@@ -11,6 +11,7 @@ import { enemyPower, isAsleep, isBoss, isDefeated, rollEnemyLevel, sneaks, spawn
 import type { CardId, MatchState } from './match';
 import { outbreakIndex, outbreakScript, outbreaksBefore, roundCount, type OutbreakId } from './outbreaks';
 import { doorCells, doorExit, doorsOpenAt, drawDoors, groupLanes, openDoors, type Door, type DoorEvent, type DoorPlan } from './doors';
+import { enterByDoors, fightsAtDoors, stepDoorFight, type DoorFightEvent } from './doorFight';
 import { isGadgetKind } from './gadgets';
 import type { ElementType } from './plants';
 import { researchLevelCap } from './research';
@@ -228,7 +229,9 @@ export type RoundEvent =
   /** La marea de Code Red (T-089): sus oleadas, sus avisos y sus cambios (`tide.ts`). */
   | TideEvent
   /** Las puertas en el cesped (T-093): marcarse, levantarse, abrirse, salir alguien y cerrarse (`doors.ts`). */
-  | DoorEvent;
+  | DoorEvent
+  /** La pelea de Nimda en sus puertas (T-094, `doorFight.ts`). */
+  | DoorFightEvent;
 
 export interface RoundStep {
   readonly state: MatchState;
@@ -466,7 +469,9 @@ export function bossFirstSeenRound(outbreak: OutbreakId): number | null {
 export function isBossPreparing(state: MatchState): boolean {
   const { round, outbreak } = state;
   // La estatua de Michelangelo (T-056) ya esta en el tablero: no hay nadie preparandose a la derecha.
-  if (round.phase === 'won' || hasStatue(outbreak)) return false;
+  // Nimda (T-094) no espera ahi: en la ronda de antes se asoma por las puertas del cesped (`doorOmen`).
+  const { boss } = outbreakScript(outbreak);
+  if (round.phase === 'won' || hasStatue(outbreak) || (boss && fightsAtDoors(boss))) return false;
   const script = roundScript(outbreak, round.index);
   if (script.bossPreparing) return true;
   const bossGroup = bossGroupIndex(outbreak, script);
@@ -597,8 +602,9 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       if (!landed.from) spawned.push(landed.statue);
       events.push({ type: 'statueLanded', enemyId: landed.statue.id, from: landed.from, to: round.landing, crushed: landed.crushed ? round.landing : null });
     }
-    round = { ...round, phase: 'attack', prepMs: 0, elapsedMs: 0, landing: null, doors: openDoors(current, round.doors) };
-    if (round.doors.length > 0) events.push({ type: 'doorsRaised', cells: doorCells({ ...current, round }) });
+    // Las de Nimda (T-094) siguen marcadas hasta que sale el.
+    round = { ...round, phase: 'attack', prepMs: 0, elapsedMs: 0, landing: null, doors: plan?.byBoss ? round.doors : openDoors(current, round.doors) };
+    if (round.doors.length > 0 && !plan?.byBoss) events.push({ type: 'doorsRaised', cells: doorCells({ ...current, round }) });
   }
 
   const { outbreak } = state;
@@ -615,6 +621,8 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   /** La marea de Code Red (T-089), con su reloj, que corre como el de los gusanos de Morris. */
   let tide = round.tide;
   let tideMs = dt;
+  /** Lo que corre la pelea de Nimda (T-094). */
+  let fightMs = dt;
   const waiting = [...round.waiting];
   const index = round.index;
   /**
@@ -631,6 +639,14 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
         current = spawnEnemy(current, next.kind, next.lane, statueColumnAt(next.kind, index) + 0.5);
         spawned.push(current.enemies[current.enemies.length - 1]);
       }
+      return;
+    }
+    // Nimda (T-094) no sale por la derecha: abre sus puertas y se asoma por una.
+    if (fightsAtDoors(next.kind)) {
+      current = enterByDoors({ ...current, round }, random);
+      round = { ...round, doors: current.round.doors };
+      spawned.push(current.enemies[current.enemies.length - 1]);
+      events.push({ type: 'doorsOpened', cells: doorCells({ ...current, round }) });
       return;
     }
     if (!isBoss(next.kind) && current.enemies.length >= CROWD.max) {
@@ -683,6 +699,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       tide = newTide();
       tideMs = elapsedMs - group.atMs;
     }
+    if (fightsAtDoors(group.kind)) fightMs = elapsedMs - group.atMs;
     released++;
   }
   // Los gusanos de Morris (MR-07): mientras vive, uno cada poco por turnos en los cinco carriles, con los niveles de la ronda.
@@ -703,6 +720,13 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       if (event.type !== 'tideWave') continue;
       for (let lane = 0; lane < BOARD.lanes; lane++) release({ kind: event.kind, lane, level: CODE_RED.level, haste, door: false });
     }
+  }
+  // La pelea de Nimda (T-094): sus puertas sueltan una tropa cada poco. La que no cabe no sale: no espera fuera.
+  const fight = stepDoorFight({ ...current, round }, Math.min(dt, fightMs), random);
+  [current, round] = [fight.state, { ...round, doors: fight.state.round.doors }];
+  events.push(...fight.events);
+  for (const { kind, lane } of fight.troops) {
+    if (current.enemies.length < CROWD.max) release({ kind, lane, level: rollLevel(), haste, door: true });
   }
   round = { ...round, elapsedMs, released, waiting, brood, tide };
 

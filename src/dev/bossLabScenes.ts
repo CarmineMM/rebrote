@@ -10,6 +10,7 @@ import * as Phaser from 'phaser';
 import { BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, ENEMIES, MELISSA, VERSE } from '../game/config/balance';
 import { enemyMaxHp, hopGait, statueSleepHp, type BossKind, type Enemy, type Verse } from '../game/core/combat';
 import { advanceRetreat, isRetreating } from '../game/core/morrisRetreat';
+import { isAtDoor } from '../game/core/doorFight';
 import { createWall } from '../game/core/match';
 import { createShooter } from '../game/core/plants';
 import type { Ambience } from '../game/view/ambience';
@@ -32,6 +33,7 @@ import { MELISSA_LOOK, MelissaView, melissaMarkLook } from '../game/view/melissa
 import { MichelangeloView, STATUE_LOOK } from '../game/view/michelangeloView';
 import { MORRIS_DESIGN, type MorrisDesign } from '../game/view/morrisArt';
 import { MorrisOmen, MorrisView } from '../game/view/morrisView';
+import { NimdaView } from '../game/view/nimdaView';
 import { PlantView } from '../game/view/plantView';
 import { QUALITY_PROFILES, type QualityProfile } from '../game/view/quality';
 import { SleeperMark } from '../game/view/sleeperMark';
@@ -39,6 +41,7 @@ import { VerseView } from '../game/view/verseView';
 import { WallView } from '../game/view/wallView';
 import { WORM_LOOK } from '../game/view/wormView';
 import { text } from '../i18n';
+import { NimdaMoves } from './nimdaMoves';
 import { BOSS_LAB_SCENES, DEMO, bossView, hopInPlace, makeBoss, prepare, type BossAction, type BossLabData, type LabBossView } from './bossLabKit';
 
 export { BOSS_ACTIONS, BOSS_LAB_SCENES, type BossAction } from './bossLabKit';
@@ -107,6 +110,8 @@ export class BossMovesScene extends Phaser.Scene {
   private shore: TideShore | null = null;
   private ebbed = false;
   private turning = false;
+  /** Nimda (T-094): sus puertas y su pelea, con las reglas del juego. */
+  private nimda: NimdaMoves | null = null;
 
   constructor() {
     super(BOSS_LAB_SCENES.moves);
@@ -138,6 +143,7 @@ export class BossMovesScene extends Phaser.Scene {
     this.shore = null;
     this.ebbed = false;
     this.turning = false;
+    this.nimda = null;
   }
 
   create(): void {
@@ -158,6 +164,7 @@ export class BossMovesScene extends Phaser.Scene {
       this.puddle = new SpitPuddle(this, fx);
     }
     if (this.kind === 'codeRed') this.shore = new TideShore(this, fx);
+    if (this.kind === 'nimda') this.nimda = new NimdaMoves(this, fx, () => this.view, { lanes: STAGE.wallLanes, col: STAGE.wallCol });
     this.spawnBoss(true);
   }
 
@@ -194,8 +201,13 @@ export class BossMovesScene extends Phaser.Scene {
           else view.concealed();
         }
         break;
+      case 'slip':
+      case 'slam':
+      case 'afoot':
+        if (this.nimda) this.enemy = this.nimda.act(action, enemy);
+        break;
       case 'bite':
-        if (!(view instanceof CodeRedView && this.ebbed)) this.biteMs = ENEMIES[this.kind].firstBiteMs;
+        if (!(view instanceof CodeRedView && this.ebbed) && !isAtDoor(enemy)) this.biteMs = ENEMIES[this.kind].firstBiteMs;
         break;
       case 'hit':
         view.hit();
@@ -412,6 +424,11 @@ export class BossMovesScene extends Phaser.Scene {
           const lines = [entrance, highTide, sleep, rage, escape, cheer, preparing];
           view.taunt(lines[Math.floor(Math.random() * lines.length)]);
         }
+        if (view instanceof NimdaView) {
+          const { entrance, slip, slam, afoot, escape, cheer, preparing } = text().nimda;
+          const lines = [entrance, slip, slam, afoot, escape, cheer, preparing];
+          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
+        }
         if (view instanceof MelissaView) {
           const { land, toppled, wake, escape, cheer, shouts } = text().melissa;
           const lines = [land, toppled, wake, escape, cheer, shouts.mail];
@@ -448,10 +465,13 @@ export class BossMovesScene extends Phaser.Scene {
     this.puddle?.sync(this.spit ? { cell: this.spit.cell, left: this.spit.ms / CHERNOBYL.spit.warnMs } : null);
     this.shore?.sync({ ...newTide(), stage: this.ebbed ? 'low' : 'high' }, true);
     const enemy = this.enemy;
-    if (!enemy || !this.view) return;
-    let next: Enemy = enemy;
-    // La estatua dormida (T-056) no anda, ni Code Red con la marea baja (T-089).
-    const still = (enemy.statue !== null && !enemy.statue.awake) || (enemy.kind === 'codeRed' && this.ebbed);
+    if (!enemy || !this.view) {
+      this.nimda?.idle(delta);
+      return;
+    }
+    let next: Enemy = this.nimda?.step(enemy, delta) ?? enemy;
+    // La estatua dormida (T-056) no anda, ni Code Red con la marea baja (T-089), ni Nimda en sus puertas (T-094).
+    const still = (enemy.statue !== null && !enemy.statue.awake) || (enemy.kind === 'codeRed' && this.ebbed) || isAtDoor(enemy);
     // Al rojo vivo (T-085), Chernobyl anda mas deprisa.
     const pace = enemy.haste * (enemy.smelter?.rushing ? CHERNOBYL.rush.pace : 1);
     if (this.walking && !still && !enemy.jump && !isRetreating(enemy) && next.recital?.poemMs == null) this.stride += (ENEMIES[enemy.kind].speed * pace * delta) / 1000;
@@ -646,6 +666,7 @@ export class BossMovesScene extends Phaser.Scene {
 
   /** El jefe de la galeria en `x`: Brain, descubierto y quieto hasta que se le pida saltar. */
   private labBoss(x: number): Enemy {
+    if (this.nimda) return this.nimda.enter();
     const boss = makeBoss(this.kind, STAGE.lane, x);
     if (boss.kind !== 'brain' || !boss.hop) return boss;
     return { ...boss, revealMs: Infinity, hop: { ...boss.hop, ms: this.bouncing ? boss.hop.ms : Infinity } };
@@ -655,6 +676,7 @@ export class BossMovesScene extends Phaser.Scene {
     this.enemy = null;
     this.view = null;
     this.biteMs = null;
+    this.nimda?.leave();
   }
 
   /**
@@ -666,6 +688,10 @@ export class BossMovesScene extends Phaser.Scene {
     if (this.view) {
       this.view.die();
       this.dropBoss();
+    }
+    if (this.nimda) {
+      this.nimda.omen(() => this.spawnBoss(true));
+      return;
     }
     const omen =
       this.kind === 'brain'

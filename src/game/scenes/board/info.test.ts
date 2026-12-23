@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { spawnEnemy } from '../../core/combat';
+import { isBoss, spawnEnemy } from '../../core/combat';
 import { createMatch, playCard } from '../../core/match';
-import { OUTBREAKS } from '../../config/balance';
+import { NIMDA, OUTBREAKS } from '../../config/balance';
 import { isOutbreakReady, roundCount, type OutbreakId } from '../../core/outbreaks';
 import { doorCells } from '../../core/doors';
 import { isBossPreparing, roundHaste, stepRound } from '../../core/rounds';
@@ -57,6 +57,11 @@ describe('la ficha de informacion (T-010, T-059)', () => {
     expect(after?.subject).toEqual({ kind: 'door', open: true });
     expect(after?.data.stats).toContainEqual(t.stats.shut);
     expect(relocateTexts(open, cell)).toEqual({ here: text().board.shutDoorHere, done: text().board.doorShut });
+    // Con Nimda en sus puertas (T-094), recolocar encima no la cierra: la empuja.
+    const fight = spawnEnemy(open, 'nimda', 2, 6);
+    const away = { stage: 'away' as const, ms: 1, stageMs: 1, closed: 0, troopMs: 0, turns: 0 };
+    const held = { ...fight, enemies: fight.enemies.map((enemy) => ({ ...enemy, doorFight: away })) };
+    expect(relocateTexts(held, cell)).toEqual({ here: text().board.pushDoorHere, done: text().board.doorPushed });
   });
 
   it('en la casilla tocada, lo sembrado; vacia, nada (T-093, antes en la escena)', () => {
@@ -152,15 +157,33 @@ describe('la ficha de informacion (T-010, T-059)', () => {
     expect(tags(low, 1)).toContain(t.ebbing);
   });
 
-  it('un brote en preparacion con el jefe asomado (T-092, Nimda): sin jefe no hay a quien pintar ni ficha, y nada se rompe', () => {
-    const match = createMatch(0, 6, 'nimda');
-    expect(isBossPreparing(match)).toBe(true);
-    expect(preparingBoss(match)).toBeNull();
-    expect(infoOf(match, { kind: 'omen' })).toBeNull();
+  it('Nimda (T-094) no se prepara a la derecha: tiene ficha solo mientras se asoma por una puerta en la ronda 7', () => {
+    const seven = createMatch(0, 6, 'nimda');
+    expect(isBossPreparing(seven)).toBe(false);
+    expect(preparingBoss(seven)).toBeNull();
+    expect(infoOf(seven, { kind: 'omen' })).toBeNull();
+    const [show] = NIMDA.omen.shows;
+    const doors = Array.from({ length: 5 }, (_, lane) => ({ lane, col: 4, stage: 'open' as const }));
+    const peeking = { ...seven, round: { ...seven.round, phase: 'attack' as const, elapsedMs: show.atMs + 100, doors } };
+    const card = infoOf(peeking, { kind: 'omen' });
+    expect(card?.subject).toMatchObject({ kind: 'enemy', enemy: 'nimda', enraged: false });
+    expect(card?.data.title).toBe(text().info.enemy.names.nimda);
+    expect(infoOf({ ...peeking, round: { ...peeking.round, elapsedMs: show.atMs + NIMDA.omen.peekMs + 1 } }, { kind: 'omen' })).toBeNull();
+  });
+
+  it('las puertas de Nimda, en la ronda en la que pelea (T-094): se cierran dandole a el, y recolocar encima solo las aleja', () => {
+    const t = text().info.door.boss;
+    const cell = { lane: 1, col: 6 };
+    const last = createMatch(0, 7, 'nimda');
+    const at = (stage: 'marked' | 'open') => infoOf({ ...last, round: { ...last.round, doors: [{ ...cell, stage }] } }, { kind: 'door', cell });
+    expect(at('marked')?.data.stats).toEqual([t.stats.opens, t.stats.push]);
+    expect(at('marked')?.data.about).toBe(t.about.marked);
+    expect(at('open')?.data.stats).toEqual([t.stats.closes, t.stats.push]);
+    expect(at('open')?.data.about).toBe(t.about.open);
   });
 
   it('las tropas del brote 9 (T-092): cada una conserva su nombre, la ficha dice "Reclutado por Nimda" y la foto sale teñida', () => {
-    for (const kind of new Set(OUTBREAKS.find(({ id }) => id === 'nimda')?.rounds.flatMap((round) => round.groups.map((group) => group.kind)))) {
+    for (const kind of new Set(OUTBREAKS.find(({ id }) => id === 'nimda')?.rounds.flatMap((round) => round.groups.map((group) => group.kind)).filter((kind) => !isBoss(kind)))) {
       const match = spawnEnemy(createMatch(0, 6, 'nimda'), kind, 2, 5, undefined, 1, 8, troopVariant(kind, 'nimda'));
       const info = infoOf(match, { kind: 'enemy', id: match.enemies[0].id });
       expect(info?.data.title, kind).toContain(text().info.enemy.names[kind]);

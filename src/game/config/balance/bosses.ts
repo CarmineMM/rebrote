@@ -1,8 +1,49 @@
 /**
- * Numeros de los jefes (T-059, regla 2): Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
+ * Numeros de los jefes (T-059, regla 2): Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
  *
  * La vida y el ataque de cada jefe como enemigo estan en `ENEMIES` (`enemies.ts`).
  */
+
+/**
+ * Lo propio de Nimda, el de las Mil Puertas (T-094; NI-07 a NI-09 cerradas por Carmine el 23 dic 2026), jefe del brote 9: su pelea en las
+ * cinco puertas (`src/game/core/doorFight.ts`). El original entraba por cinco vias a la vez.
+ * - Se asoma por una puerta `peekMs` y se va a otra, con `awayMs` entre medias, fuera de alcance.
+ * - Cada `doorHp` que pierde, su puerta se cierra para siempre y las que quedan se abren mas cerca (`columns`). Lo que le queda tras
+ *   cerrarlas todas (12 000 de 55 000) lo pelea a pie.
+ * - Las demas puertas abiertas sueltan una tropa cada `troopEveryMs`, con los niveles de su ronda (del 5 al 8).
+ * PROVISIONAL: se ajusta con `npm run sim`.
+ */
+export const NIMDA = {
+  /** NI-08: lo que hay que quitarle para cerrar cada puerta, sin la fuerza de todos (con ella, 9 460). */
+  doorHp: 8_600,
+  /** NI-08: lo que aguanta asomado y lo que tarda en salir por otra. */
+  peekMs: 9_000,
+  awayMs: 1_500,
+  /** Lo que se adelantan el temblor y sus ojos a que se asome. */
+  warnMs: 500,
+  /** Lo que se le ve, como poco, en una puerta que ya tenia perdida al llegar: un golpe enorme cierra dos, una tras otra. */
+  slamMs: 400,
+  /** NI-09: la columna de las puertas (desde 0) segun las que lleva cerradas: de la 7 a la 4, contando desde el jardin. */
+  columns: [6, 5, 4, 3, 3],
+  /** NI-08: cada puerta abierta en la que no esta suelta una tropa cada tanto. Van por turnos, repartidas en ese tiempo. */
+  troopEveryMs: 2_800,
+  troopLanes: [2, 0, 3, 1, 4],
+  /**
+   * Que suelta cada turno, la perilla fina del combate: con un acorazado de cada cuatro, los bots de nivel base 6 ganan 4 de 10; sin
+   * ninguno, casi todas. Cuantas son no puede ser multiplo de los carriles, o a cada carril le tocaria siempre la misma. PROVISIONAL.
+   */
+  troops: ['copycat', 'spitter', 'copycat', 'armored'],
+  /** Donde se asoma en la ronda 7, sin pelear: cuando y por el carril de que puerta, y lo que se le ve. */
+  omen: {
+    peekMs: 2_600,
+    shows: [
+      { atMs: 9_000, lane: 3 },
+      { atMs: 13_500, lane: 1 },
+      { atMs: 35_000, lane: 2 },
+      { atMs: 39_500, lane: 4 },
+    ],
+  },
+} as const;
 
 /**
  * Lo propio de Code Red, la Marea Roja (T-089; CE-03 a CE-06 cerradas por Carmine el 22 y el 23 dic 2026), jefe del brote 8: su

@@ -11,6 +11,7 @@ import { isBoss, isShield, type BulletEffect, type CombatEvent } from '../core/c
 import { shieldsSeeds } from '../core/cover';
 import type { MatchState } from '../core/match';
 import { isMilestoneLevel, type ElementType } from '../core/plants';
+import type { DoorFightEvent } from '../core/doorFight';
 import type { Door } from '../core/doors';
 import type { RoundEvent } from '../core/rounds';
 import { meltDps, smelts } from '../core/smelter';
@@ -150,6 +151,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         else if (event.kind === 'melissa') cues.push(at('melissaDefeated', event.at.x));
         else if (event.kind === 'chernobyl') cues.push(at('chernobylDefeated', event.at.x));
         else if (event.kind === 'codeRed') cues.push(at('codeRedDefeated', event.at.x));
+        else if (event.kind === 'nimda') cues.push(at('nimdaDefeated', event.at.x));
         else if (!bossDown && !blasted.has(event.enemyId)) cues.push(at(shieldsSeeds(event.kind) ? 'brickFall' : 'enemyKilled', event.at.x));
         break;
       case 'enemyEscaped':
@@ -269,6 +271,17 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
   return cues;
 }
 
+/** Lo que suena con cada momento de la pelea de Nimda (T-094). Las puertas que se mueven no suenan aparte: van con el portazo. */
+const DOOR_FIGHT_SFX = {
+  doorKnocked: 'nimdaKnock',
+  bossPeeked: 'nimdaPeek',
+  bossSlipped: 'nimdaSlip',
+  doorSlammed: 'nimdaSlam',
+  bossAfoot: 'nimdaAfoot',
+} as const satisfies Partial<Record<DoorFightEvent['type'], SfxId>>;
+
+const isDoorFightCue = (event: RoundEvent): event is Extract<DoorFightEvent, { type: keyof typeof DOOR_FIGHT_SFX }> => event.type in DOOR_FIGHT_SFX;
+
 /**
  * Lo que suena con las rondas: el inicio del ataque, la ronda superada y cada gusano que suelta Morris (T-042). Tras la
  * ultima ronda del brote (`rounds` son las suyas, T-018) suena la victoria, que la pone la escena con su celebracion. El grito
@@ -286,6 +299,8 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
  * rugido. La primera oleada de una pleamar sale con ella: suena solo la ola grande.
  * Las puertas en el cesped (T-093), cada una desde su columna: los dos toques de la marca, abrirse, salir alguien y el portazo. Que se
  * levanten va con la llamada del ataque, que ya suena.
+ * La pelea de Nimda en ellas (T-094): llama antes de asomarse, se asoma, se va a otra, pierde una (el portazo, y no el de siempre) y sale a
+ * pie. Que las demas se muevan ya va con el portazo.
  */
 export function roundCues(events: readonly RoundEvent[], rounds: number, before?: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
@@ -320,6 +335,7 @@ export function roundCues(events: readonly RoundEvent[], rounds: number, before?
       const id = event.type === 'doorsMarked' ? 'doorMark' : event.type === 'doorsOpened' ? 'doorOpen' : 'doorClose';
       for (const cell of event.cells) cues.push(at(id, cell.col + 0.5));
     } else if (event.type === 'doorUsed') cues.push(at('doorUse', event.cell.col + 0.5));
+    else if (isDoorFightCue(event)) cues.push(at(DOOR_FIGHT_SFX[event.type], event.cell.col + 0.5));
     else if (event.type === 'statueWoke') {
       const statue = before?.enemies.find((enemy) => enemy.id === event.enemyId);
       const id = melissa ? 'melissaShield' : 'statueWake';

@@ -405,6 +405,28 @@ export const ENEMIES = {
     halfLength: 0.7,
   },
   /**
+   * Nimda, el de las Mil Puertas (T-094), jefe del brote 9. Se asoma por sus puertas y, sin ninguna, anda (`NIMDA` en `bosses.ts`,
+   * `doorFight.ts`).
+   */
+  nimda: {
+    reward: 0,
+    /**
+     * NI-08: 55 000; 60 500 con la fuerza de todos. Eran 45 000: subio para que sea mas dificil, 4 de cada 10 ganadas con nivel base 6
+     * (Carmine, 23 dic 2026). PROVISIONAL.
+     */
+    hp: 55_000,
+    /** NI-09: casillas por segundo, y solo a pie. PROVISIONAL. */
+    speed: 0.12,
+    attack: 'bite',
+    /** NI-09: muerde como un acorazado de nivel 5 (50 por 5,29), 291 con la fuerza de todos. Lo vigila un test. */
+    biteDamage: 264.6,
+    biteIntervalMs: 1000,
+    firstBiteMs: 600,
+    reach: 0.85,
+    /** Asomado en el agujero de la derecha, su hocico ya pisa el cesped: se le puede dar. Lo vigila un test. */
+    halfLength: 0.6,
+  },
+  /**
    * El Brick (T-079, BK-01 a BK-06), la tropa del brote 7: lentisimo, durisimo y con un escudo delante que para la mitad de
    * las semillas (`BRICK`). Muerde lo sembrado como las demas, despacio. Las tropas que lo alcanzan se ponen a cubierto detras
    * (`COVER`). No se oculta, no salta y no deja copia (BK-06). PROVISIONAL (docs/specs/11-brote-7-chernobyl.md).

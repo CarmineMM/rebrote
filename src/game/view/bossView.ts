@@ -20,6 +20,7 @@ import { ChernobylOmen } from './chernobylOmen';
 import { ChernobylView } from './chernobylView';
 import { CodeRedOmen } from './codeRedOmen';
 import { CodeRedView } from './codeRedView';
+import { NimdaView } from './nimdaView';
 import type { TroopTint } from './troopTint';
 import { text } from '../../i18n';
 
@@ -49,7 +50,7 @@ export interface BossOmen {
 }
 
 /**
- * El jefe que se prepara de cada brote. Michelangelo (T-056) y Melissa (T-065) no se preparan a la derecha: ya estan en el
+ * El jefe que se prepara de cada brote. Nimda (T-094) se asoma por sus puertas (`DoorStage`); Michelangelo (T-056) y Melissa (T-065) ya estan en el
  * tablero (`isBossPreparing` nunca lo pide); si se pidiera, saldria el de Creeper.
  */
 export function createBossOmen(boss: BossKind, scene: Phaser.Scene, fx: Effects, progress: number, appear: boolean): BossOmen {
@@ -79,6 +80,8 @@ export function createEnemyView(scene: Phaser.Scene, fx: Effects, enemy: Enemy, 
   if (enemy.kind === 'chernobyl') return new ChernobylView(scene, fx, enemy, emerge, emergeDelayMs);
   // Code Red (T-089): la Marea Roja; la marea se la dice `TideStage`.
   if (enemy.kind === 'codeRed') return new CodeRedView(scene, fx, enemy, emerge, emergeDelayMs);
+  // Nimda (T-094): asomado a sus puertas y, sin ellas, a pie. Las puertas las pinta `DoorStage`.
+  if (enemy.kind === 'nimda') return new NimdaView(scene, fx, enemy, emerge, emergeDelayMs);
   // `tint`: otro tinte que el de la variante de la tropa (T-041), solo para la galeria `/proposals/variantes.html`.
   if (isBugKind(enemy.kind)) return new BugView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
   return new WormView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
@@ -94,5 +97,6 @@ export function bossShouts(boss: BossKind): Partial<Record<BossShout, string>> {
   if (boss === 'michelangelo') return text().michelangelo.shouts;
   if (boss === 'chernobyl') return text().chernobyl.shouts;
   if (boss === 'codeRed') return text().codeRed.shouts;
+  if (boss === 'nimda') return text().nimda.shouts;
   return boss === 'brain' ? text().brain.shouts : boss === 'elkCloner' ? text().elkCloner.shouts : text().creeper.shouts;
 }

@@ -5,10 +5,12 @@
 import type * as Phaser from 'phaser';
 import { registerChernobylTextures } from './chernobylTextures';
 import { registerCodeRedTextures } from './codeRedTextures';
+import { registerNimdaTextures } from './nimdaTextures';
 import { registerMelissaTextures } from './sleeperTextures';
 
 export function registerBossTextures(scene: Phaser.Scene): void {
   registerMelissaTextures(scene);
   registerChernobylTextures(scene);
   registerCodeRedTextures(scene);
+  registerNimdaTextures(scene);
 }

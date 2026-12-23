@@ -3777,6 +3777,276 @@
       ]
     },
     {
+      "id": "nimdaKnock",
+      "about": "Nimda va a asomarse (T-094): tres toques secos desde dentro, «toc, toc, toc», medio segundo antes",
+      "spec": {
+        "bus": "world",
+        "volume": 0.65,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 2,
+        "pitchJitter": 0.6,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/nimdaKnock",
+          "source": "Kenney Impact Sounds: `impactWood_medium_002.ogg` (velocidad 0.85) + Kenney Impact Sounds: `impactWood_medium_002.ogg` (velocidad 0.85, -1 dB, +140 ms) + Kenney Impact Sounds: `impactWood_medium_001.ogg` (velocidad 0.8, +280 ms)",
+          "seconds": 0.692
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/nimdaKnock/1",
+          "source": "Kenney RPG Audio: `metalLatch.ogg` (velocidad 0.75) + Kenney RPG Audio: `metalLatch.ogg` (velocidad 0.85, +150 ms) + Kenney Impact Sounds: `impactWood_light_000.ogg` (velocidad 0.7, +300 ms)",
+          "seconds": 0.675,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/nimdaKnock/2",
+          "source": "Kenney Impact Sounds: `impactPlank_medium_001.ogg` (velocidad 0.9) + Kenney Impact Sounds: `impactPlank_medium_003.ogg` (velocidad 0.9, +190 ms) + Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-320 ms, -8 dB, +120 ms)",
+          "seconds": 0.673,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "nimdaPeek",
+      "about": "Nimda se asoma (T-094): la puerta que cruje y el timbre de un portal, «din»",
+      "spec": {
+        "bus": "world",
+        "volume": 0.55,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 2,
+        "pitchJitter": 0.6,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/nimdaPeek",
+          "source": "Kenney RPG Audio: `doorOpen_2.ogg` (-3 dB) + Kenney Impact Sounds: `impactBell_heavy_002.ogg` (recortado 0-620 ms, velocidad 1.5, -9 dB, +90 ms)",
+          "seconds": 1.413
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/nimdaPeek/1",
+          "source": "Kenney RPG Audio: `creak2.ogg` (recortado 0-480 ms) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-420 ms, -6 dB, +180 ms)",
+          "seconds": 0.519,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/nimdaPeek/2",
+          "source": "Kenney RPG Audio: `cloth3.ogg` (recortado 0-260 ms) + Kenney Interface Sounds: `glass_002.ogg` (velocidad 0.75, -6 dB, +70 ms) + Kenney Interface Sounds: `glass_002.ogg` (velocidad 0.6, -8 dB, +230 ms)",
+          "seconds": 0.434,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "nimdaSlip",
+      "about": "Nimda aguantó y se va a otra puerta (T-094): se mete deprisa, con un tintineo de llaves",
+      "spec": {
+        "bus": "world",
+        "volume": 0.45,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 2,
+        "pitchJitter": 0.8,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/nimdaSlip",
+          "source": "Kenney RPG Audio: `cloth1.ogg` (recortado 0-240 ms, velocidad 1.2) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-460 ms, velocidad 1.15, -4 dB, +60 ms)",
+          "seconds": 0.353
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/nimdaSlip/1",
+          "source": "Kenney RPG Audio: `doorClose_4.ogg` (velocidad 1.1, -5 dB) + Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-380 ms, -7 dB, +120 ms)",
+          "seconds": 0.587,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/nimdaSlip/2",
+          "source": "Kenney Digital Audio: `phaserDown2.ogg` (recortado 0-260 ms, velocidad 1.6, sin agudos por encima de 2200 Hz, -12 dB) + Kenney RPG Audio: `cloth2.ogg` (recortado 0-220 ms)",
+          "seconds": 0.182,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "nimdaSlam",
+      "about": "Se cierra para siempre una puerta de Nimda (T-094): la hoja que cruje, un portazo gordo y dos martillazos en las tablas",
+      "spec": {
+        "bus": "world",
+        "volume": 0.95,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.3,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/nimdaSlam",
+          "source": "Kenney RPG Audio: `creak1.ogg` (recortado 160-360 ms, velocidad 0.9, -3 dB) + Kenney RPG Audio: `doorClose_2.ogg` (velocidad 0.85, +250 ms) + Kenney Impact Sounds: `impactWood_heavy_000.ogg` (velocidad 0.7, +268 ms) + Kenney Sci-Fi Sounds: `lowFrequency_explosion_000.ogg` (recortado 0-420 ms, velocidad 1.1, sin agudos por encima de 700 Hz, -10 dB, +268 ms) + Kenney Impact Sounds: `impactPlank_medium_000.ogg` (-2 dB, +540 ms) + Kenney Impact Sounds: `impactMetal_light_002.ogg` (-12 dB, +545 ms) + Kenney Impact Sounds: `impactPlank_medium_003.ogg` (-1 dB, +750 ms) + Kenney Impact Sounds: `impactMetal_light_002.ogg` (velocidad 0.94, -11 dB, +755 ms)",
+          "seconds": 1.185
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/nimdaSlam/1",
+          "source": "Kenney RPG Audio: `creak2.ogg` (recortado 20-180 ms, velocidad 0.9, -3 dB) + Kenney RPG Audio: `doorClose_3.ogg` (velocidad 0.8, +250 ms) + Kenney Impact Sounds: `impactPunch_heavy_001.ogg` (velocidad 0.7, -3 dB, +268 ms) + Kenney Impact Sounds: `impactWood_medium_000.ogg` (+540 ms) + Kenney Impact Sounds: `impactWood_medium_000.ogg` (velocidad 0.92, +750 ms)",
+          "seconds": 1.221,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/nimdaSlam/2",
+          "source": "Kenney RPG Audio: `creak3.ogg` (recortado 60-220 ms, velocidad 0.9, -8 dB) + Kenney RPG Audio: `doorClose_1.ogg` (velocidad 0.75, +255 ms) + Kenney RPG Audio: `metalLatch.ogg` (velocidad 0.7, +485 ms) + Kenney RPG Audio: `metalLatch.ogg` (velocidad 0.6, +685 ms)",
+          "seconds": 1.175,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "nimdaAfoot",
+      "about": "Nimda se queda sin puertas y sale a pie (T-094): el manojo de llaves al suelo y muchos zapatitos que echan a andar",
+      "spec": {
+        "bus": "world",
+        "volume": 0.8,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/nimdaAfoot",
+          "source": "Kenney RPG Audio: `handleCoins2.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactMetal_medium_001.ogg` (velocidad 0.8, -10 dB, +140 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (velocidad 1.25, -4 dB, +420 ms) + Kenney Impact Sounds: `footstep_wood_001.ogg` (velocidad 1.25, -4 dB, +505 ms) + Kenney Impact Sounds: `footstep_wood_002.ogg` (velocidad 1.25, -4 dB, +590 ms) + Kenney Impact Sounds: `footstep_wood_003.ogg` (velocidad 1.25, -4 dB, +675 ms) + Kenney Impact Sounds: `footstep_wood_004.ogg` (velocidad 1.25, -4 dB, +760 ms) + Kenney Impact Sounds: `footstep_wood_000.ogg` (velocidad 1.25, -4 dB, +845 ms)",
+          "seconds": 1.018
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/nimdaAfoot/1",
+          "source": "Kenney RPG Audio: `doorOpen_1.ogg` (velocidad 0.85) + jsfxr: receta `boing` (-8 dB, +160 ms) + Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (velocidad 0.8, +480 ms)",
+          "seconds": 1.191,
+          "recipes": [
+            {
+              "name": "boing",
+              "code": "57uBnWgpsMuHdwQQgKWeB2kU48CzjvzZudqJpztTqimnhTjGiQK1fpLdp687MqDzGSJHZLYh34aTaxuqeso8mSNEd9poaY5qcFmnNUjzYLcjrHXKGwp2j34B1"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/nimdaAfoot/2",
+          "source": "Kenney Impact Sounds: `impactBell_heavy_000.ogg` (recortado 0-900 ms, velocidad 0.7, -6 dB) + Kenney Impact Sounds: `footstep_wood_000.ogg` (velocidad 1.1, +260 ms) + Kenney Impact Sounds: `footstep_wood_001.ogg` (velocidad 1.1, +370 ms) + Kenney Impact Sounds: `footstep_wood_002.ogg` (velocidad 1.1, +480 ms) + Kenney Impact Sounds: `footstep_wood_003.ogg` (velocidad 1.1, +590 ms)",
+          "seconds": 1.21,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "nimdaTalk",
+      "about": "Nimda habla en su bocadillo (T-094): tres sílabas de portero, nasales y muy educadas",
+      "spec": {
+        "bus": "world",
+        "volume": 0.42,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 2,
+        "pitchJitter": 0.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/nimdaTalk",
+          "source": "jsfxr: receta `voicePorter` + jsfxr: receta `voicePorter` (velocidad 1.12, +110 ms) + jsfxr: receta `voicePorter` (velocidad 0.86, -2 dB, +230 ms)",
+          "seconds": 0.266
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/nimdaTalk/1",
+          "source": "jsfxr: receta `voicePorter` (velocidad 0.9) + jsfxr: receta `voicePorter` (velocidad 0.75, +140 ms) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-300 ms, -12 dB, +100 ms)",
+          "seconds": 0.38,
+          "recipes": [
+            {
+              "name": "voicePorter",
+              "code": "11111BFZ5ucCw3uGNpCf4THijddeS2Ud8zZsWJmMenjBABqbEFvUpgXz3iZD5WYBonfWoGmJ5VLedjjqDFH3K2FLLwJ4cdFbf63PFyq9Jep15rJM9NjMqAa3"
+            },
+            {
+              "name": "voicePorter",
+              "code": "11111BFZ5ucCw3uGNpCf4THijddeS2Ud8zZsWJmMenjBABqbEFvUpgXz3iZD5WYBonfWoGmJ5VLedjjqDFH3K2FLLwJ4cdFbf63PFyq9Jep15rJM9NjMqAa3"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/nimdaTalk/2",
+          "source": "jsfxr: receta `voiceLow` (velocidad 1.3) + jsfxr: receta `voiceLow` (velocidad 1.45, +110 ms) + jsfxr: receta `voiceLow` (velocidad 1.1, -2 dB, +220 ms)",
+          "seconds": 0.242,
+          "recipes": [
+            {
+              "name": "voiceLow",
+              "code": "11111FbzaGaWTV8VtE5LKhXvj5aeRc3J1ZqttyvUp8zDixnk73LSA8AMXHoTCTQsSi6t15w7cFpRDDvoGqP62GuLZ3Af98FDbUGeHYdnwy2dDG4VH8LJqWfZ"
+            },
+            {
+              "name": "voiceLow",
+              "code": "11111FbzaGaWTV8VtE5LKhXvj5aeRc3J1ZqttyvUp8zDixnk73LSA8AMXHoTCTQsSi6t15w7cFpRDDvoGqP62GuLZ3Af98FDbUGeHYdnwy2dDG4VH8LJqWfZ"
+            },
+            {
+              "name": "voiceLow",
+              "code": "11111FbzaGaWTV8VtE5LKhXvj5aeRc3J1ZqttyvUp8zDixnk73LSA8AMXHoTCTQsSi6t15w7cFpRDDvoGqP62GuLZ3Af98FDbUGeHYdnwy2dDG4VH8LJqWfZ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nimdaDefeated",
+      "about": "Cae Nimda (T-094): el último portazo, la llave que da dos vueltas y las llaves que ruedan por el suelo",
+      "spec": {
+        "bus": "world",
+        "volume": 0.9,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/nimdaDefeated",
+          "source": "Kenney RPG Audio: `doorClose_2.ogg` (velocidad 0.7) + Kenney Impact Sounds: `impactWood_heavy_000.ogg` (velocidad 0.6, +20 ms) + Kenney RPG Audio: `metalLatch.ogg` (velocidad 0.8, +560 ms) + Kenney RPG Audio: `metalLatch.ogg` (velocidad 0.7, +820 ms) + Kenney RPG Audio: `handleCoins2.ogg` (velocidad 0.85, -3 dB, +1180 ms)",
+          "seconds": 1.547
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/nimdaDefeated/1",
+          "source": "jsfxr: receta `powerDown` (velocidad 1.2, -8 dB) + Kenney RPG Audio: `doorClose_3.ogg` (velocidad 0.75, +700 ms) + Kenney RPG Audio: `handleCoins.ogg` (velocidad 0.9, +1100 ms)",
+          "seconds": 2.002,
+          "recipes": [
+            {
+              "name": "powerDown",
+              "code": "11111Fc13SdX6aXTZbZ5RD9BTDuZmocvi5NhcTFyZM5MxbBzYnRhp6aGcP5RsBLnbktMNBTmEnyB3Wat5ruouqjqh31ZfVJ67VUxRkiE5qfYrgo78nWiK56F"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/nimdaDefeated/2",
+          "source": "Kenney RPG Audio: `creak3.ogg` (velocidad 0.8) + Kenney RPG Audio: `doorClose_1.ogg` (velocidad 0.7, +620 ms) + Kenney Impact Sounds: `impactBell_heavy_001.ogg` (recortado 0-1100 ms, velocidad 0.8, -8 dB, +700 ms)",
+          "seconds": 1.969,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "relocate",
       "about": "Recolocar una disparadora (T-021): sale de la tierra con un tirón y se vuelve a plantar con un bloop",
       "spec": {

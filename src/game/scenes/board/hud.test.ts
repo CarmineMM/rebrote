@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CODE_RED } from '../../config/balance';
+import { BOARD, CODE_RED, ENEMIES, NIMDA } from '../../config/balance';
 import { spawnEnemy } from '../../core/combat';
 import { createMatch } from '../../core/match';
 import { roundCount } from '../../core/outbreaks';
@@ -46,6 +46,25 @@ describe('lo que la escena cuenta al HUD (T-059)', () => {
     expect(at(1, 'low')?.stage).toBe('low');
     expect(bossInfo(start, null, false)?.jumpAt).toEqual([CODE_RED.enragedBelow]);
     expect(bossInfo(spawnEnemy(createMatch(), 'creeper', 2, 8), null, false)?.tide).toBeNull();
+  });
+
+  it('Nimda (T-094): sus cinco puertas, cada una donde se cierra, las que perdio y si esta asomado, entre una y otra o a pie', () => {
+    const start = spawnEnemy(createMatch(0, 7, 'nimda'), 'nimda', 2, 6.5);
+    const bar = (stage: 'away' | 'peek' | 'afoot', closed: number) => {
+      const doorFight = { stage, ms: 700, stageMs: 1_500, closed, troopMs: 0, turns: 0 };
+      return bossInfo({ ...start, enemies: start.enemies.map((enemy) => ({ ...enemy, doorFight })) }, null, false);
+    };
+    const doors = bar('peek', 2)?.doors;
+    expect(doors).toMatchObject({ stage: 'peek', closed: 2 });
+    expect(doors?.at).toHaveLength(BOARD.lanes);
+    // Todas cuestan lo mismo, y lo que queda despues de la quinta es el tramo a pie.
+    const width = NIMDA.doorHp / ENEMIES.nimda.hp;
+    doors?.at.forEach((at, i) => expect(at).toBeCloseTo(1 - width * (i + 1), 5));
+    expect(doors?.at[BOARD.lanes - 1]).toBeGreaterThan(0.1);
+    // Las mismas marcas en su barra de vida, y a pie esta en su fase 2.
+    expect(bar('away', 0)?.jumpAt).toEqual(doors?.at);
+    expect([bar('away', 0)?.enraged, bar('afoot', 5)?.enraged]).toEqual([false, true]);
+    expect(bossInfo(spawnEnemy(createMatch(), 'creeper', 2, 8), null, false)?.doors).toBeNull();
   });
 
   it('con la marea baja nadie es inmune: el HUD no tacha el hielo (T-089)', () => {

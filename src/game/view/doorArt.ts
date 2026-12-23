@@ -53,6 +53,8 @@ export const DOOR_DESIGN: DoorDesign = 'door';
 export const DOOR_SIZE = {
   stand: { width: 160, height: 150, footY: 140 },
   flat: { width: 180, height: 180 },
+  /** Una de las dos tablas cruzadas con las que se clava una puerta de Nimda (T-094): la otra es esta, del reves. */
+  plank: { width: 170, height: 110 },
 } as const;
 
 /** Como gira la hoja de cada una: por donde (de 0 a 1 de su lienzo), si es de pie, y su escala abierta (negativa: al otro lado). */
@@ -450,4 +452,38 @@ export function paintDoorSpill(ctx: Ctx): void {
   g.addColorStop(1, 'rgba(150, 100, 255, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, width, height);
+}
+
+/** Una tabla clavada en diagonal, de abajo a la izquierda a arriba a la derecha, con sus clavos (T-094). Centrada en su lienzo. */
+export function paintDoorPlank(ctx: Ctx): void {
+  const { width, height } = DOOR_SIZE.plank;
+  ctx.save();
+  ctx.translate(width / 2, height / 2);
+  ctx.rotate(-0.46);
+  const wood = ctx.createLinearGradient(0, -14, 0, 14);
+  wood.addColorStop(0, '#e9b877');
+  wood.addColorStop(0.55, '#c98d4b');
+  wood.addColorStop(1, '#97602b');
+  // Los cantos, serrados a mano: ninguno recto.
+  ctx.beginPath();
+  ctx.moveTo(-74, -12);
+  ctx.lineTo(70, -14);
+  ctx.lineTo(75, -3);
+  ctx.lineTo(71, 13);
+  ctx.lineTo(-71, 14);
+  ctx.lineTo(-76, 3);
+  ctx.closePath();
+  outlined(ctx, wood, 5);
+  // La veta y un nudo.
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(94, 54, 18, 0.55)';
+  for (const [x0, y0, x1, y1] of [[-60, -4, -12, -6], [12, -5, 56, -4], [-52, 6, 8, 7], [24, 6, 60, 5]] as const) {
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.quadraticCurveTo((x0 + x1) / 2, y0 - 3, x1, y1);
+    ctx.stroke();
+  }
+  ellipse(ctx, 34, 1, 6, 3.5, 'rgba(94, 54, 18, 0.6)');
+  for (const x of [-58, 58]) knob(ctx, x, 0, 6);
+  ctx.restore();
 }

@@ -17,7 +17,7 @@ import { troopVariant } from './variants';
 const CODE_RED = 'codeRed' as const;
 const HOLE_X = BOARD.columns + 0.75;
 const RECRUITED: EnemyKind[] = ['worm', 'armored', 'brick'];
-const BEFORE = OUTBREAKS.map((outbreak) => outbreak.id).filter((id) => id !== CODE_RED);
+const BEFORE = OUTBREAKS.map((outbreak) => outbreak.id).slice(0, outbreakNumber(CODE_RED) - 1);
 const rounds = outbreakScript(CODE_RED).rounds;
 /** La tabla de rondas de `docs/specs/12-brote-8-code-red.md`: gusanos, acorazados y Bricks. */
 const TABLE = [
@@ -58,13 +58,13 @@ describe('brote 8 con su jefe (T-087 y T-089)', () => {
     expect(routeStops(BEFORE).slice(-4)).toEqual([
       { kind: 'outbreak', id: 'chernobyl', standing: 'defeated', current: false },
       { kind: 'outbreak', id: CODE_RED, standing: 'open', current: true },
-      { kind: 'soon', number: 9 },
+      { kind: 'outbreak', id: 'nimda', standing: 'locked', current: false },
       { kind: 'final' },
     ]);
   });
 
-  it('el aviso de beta pasa a salir tras vencerlo: es el ultimo brote', () => {
-    expect(lastOutbreak()).toBe(CODE_RED);
+  it('el aviso de beta ya no sale al vencerlo: desde T-094 el ultimo brote es el de Nimda', () => {
+    expect(lastOutbreak()).toBe('nimda');
   });
 
   it('empieza con 700 monedas y trae todo lo de los anteriores, sin nada nuevo', () => {
