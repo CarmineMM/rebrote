@@ -948,10 +948,19 @@ export const es = {
         bolts: 'Las balas chocan con su escudo. Mis virotes, no.',
         bossy: 'Me gusta tenerla cerca. Aunque sea un poco mandona.',
       },
-      // T-079: Patty ve llegar el primer Brick en la ronda 1 y Ada da la pista en la 3.
+      // T-079: Patty ve llegar el primer Brick en la ronda 1 y Ada da la pista en la 3. T-090: la torre, cada vez mas cerca.
       chernobyl: {
         door: 'Eso no es un gusano. Es una puerta con patas.',
         plate: 'Las semillas rebotan en la plancha. Un virote, no.',
+        thumb: '¿Veis la torre? Hace nada la tapaba con el pulgar. Hoy ya no.',
+        cables: 'Cada vez hay más cables por el suelo. Y todos van hacia allí.',
+      },
+      // T-090: Ada avisa del hielo en la ronda 1 y, con Boxer, sigue notando la torre. En la 4 no hay: es la viñeta de Code Red.
+      codeRed: {
+        noShiver: 'A estos el hielo ni les hace tiritar. Yo probaría con fuego.',
+        hum: 'Ya se oye la torre. Zumba como una nevera vieja.',
+        sheKnows: 'Si ella está ahí arriba, ya sabe que venimos.',
+        knock: 'Que lo sepa. Después de este, llamamos a su puerta.',
       },
     },
     /** Para cerrar un comentario antes de tiempo (lectores de pantalla). */

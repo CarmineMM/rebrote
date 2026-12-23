@@ -1,6 +1,6 @@
 # [Historia] Se acerca la torre: Boxer y Ada en los brotes 7 y 8
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.32.1)
 - **Prioridad:** Baja
 - **Tamaño estimado:** S (orientativo)
 - **Depende de:** lo del brote 7, ninguna; lo del brote 8, T-087
@@ -32,7 +32,11 @@ Hoy (comprobado el 22 dic 2026, en 0.31.9):
 
 ## 4. Decisiones pendientes
 
-Cerrado por Carmine el 22 dic 2026: Boxer y Ada lo cuentan en los brotes 7 y 8; el escenario no cambia.
+Ninguna. Cerrado por Carmine el 22 dic 2026: Boxer y Ada lo cuentan en los brotes 7 y 8; el escenario no cambia. El 23 dic 2026 cerró HV-01 a HV-03:
+
+- **HV-01:** el guion de abajo, con la frase de la ronda 1 del brote 8 retocada. Decía "Les das con hielo y ni tiritan", pero sale en la preparación, cuando aún no se ha dado con hielo a nadie.
+- **HV-02:** a). A quien ya venció al brote 7 le salen una vez al rejugarlo, sin hacer nada.
+- **HV-03:** a). La torre no crece: sin cambios de escenario.
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
@@ -40,31 +44,31 @@ Cerrado por Carmine el 22 dic 2026: Boxer y Ada lo cuentan en los brotes 7 y 8; 
 | HV-02 | Quien ya venció al brote 7 | a) Le salen al rejugarlo, sin hacer nada. b) No le salen | a): es lo que ya hace el juego | Carmine |
 | HV-03 | ¿La torre se ve más grande en el campo a cada brote? | a) No: sin cambios de escenario. b) Un poco más grande en el 7, el 8 y el 9 | a), como pidió Carmine. b) sería lo primero que añadir si las frases se quedan cortas | Carmine |
 
-### Guion propuesto
+### Guion (HV-01)
 
 | Brote | Ronda | Quién (cara) | Español | Inglés |
 |---|---|---|---|---|
 | 7 | 4 | Boxer (normal) | "¿Veis la torre? Hace nada la tapaba con el pulgar. Hoy ya no." | "See the tower? Not long ago I could hide it behind my thumb. Not today." |
 | 7 | 6 | Ada (dudosa) | "Cada vez hay más cables por el suelo. Y todos van hacia allí." | "More and more cables on the ground. And they all lead there." |
-| 8 | 1 | Ada (dudosa) | "Les das con hielo y ni tiritan. Yo probaría con fuego." | "You hit them with ice and they don't even shiver. I'd try fire." |
+| 8 | 1 | Ada (dudosa) | "A estos el hielo ni les hace tiritar. Yo probaría con fuego." | "Ice won't even make these shiver. I'd try fire." |
 | 8 | 2 | Boxer (normal) | "Ya se oye la torre. Zumba como una nevera vieja." | "You can hear the tower now. It hums like an old fridge." |
 | 8 | 5 | Ada (normal) | "Si ella está ahí arriba, ya sabe que venimos." | "If she's up there, she already knows we're coming." |
 | 8 | 7 | Boxer (contento) | "Que lo sepa. Después de este, llamamos a su puerta." | "Let her. After this one, we knock on her door." |
 
 ## 5. Criterios de aceptación
 
-- [ ] Los seis comentarios salen en su ronda, con su cara y su voz, la primera vez.
-- [ ] Ninguno coincide con una viñeta: el brote 8 no tiene comentario en la ronda 4.
-- [ ] El de la ronda 1 del brote 8 espera a que se cierre lo que tenga encima (el aviso de ronda, un tour).
-- [ ] Todos caben en el bocadillo en el móvil pequeño, en los dos idiomas.
-- [ ] A la IA se la llama "ella" (MC-12): que se llama Moira se descubre al vencer al brote 9.
-- [ ] `04-historia.md` dice qué se hizo.
+- [x] Los seis comentarios salen en su ronda, con su cara y su voz, la primera vez.
+- [x] Ninguno coincide con una viñeta: el brote 8 no tiene comentario en la ronda 4.
+- [x] El de la ronda 1 del brote 8 espera a que se cierre lo que tenga encima (el aviso de ronda, un tour). Comprobado con la pausa; con un tour o una viñeta es la misma regla (`remarkFate`). El aviso de ronda no lo tapa: va arriba y el comentario sale debajo sin tocarlo, como todos.
+- [x] Todos caben en el bocadillo en el móvil pequeño, en los dos idiomas.
+- [x] A la IA se la llama "ella" (MC-12): que se llama Moira se descubre al vencer al brote 9.
+- [x] `04-historia.md` dice qué se hizo.
 
 ### Calidad
 
-- [ ] Textos en español e inglés (regla 6), en español de España ("vosotros").
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Textos en español e inglés (regla 6), en español de España ("vosotros").
+- [x] `npm test` y `npm run build` pasan.
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
