@@ -2,7 +2,12 @@
  * Galeria de las tropas que son bichos: `npm run dev` y abrir `/proposals/bichos.html`. Tres propuestas para los Lurker y tres
  * para el Skipper del brote 3 (T-038, LK-01), con la vista del juego (`BugView`): "Aspecto" las pone lado a lado; "Tablero"
  * las suelta con las reglas de verdad. Desde T-079, las tres del Brick del brote 7 (BK-02, `brickLabScenes.ts`): "Brick" y
- * "Brick en el tablero". Desde T-093, las tres puertas en el cesped del brote 9 (PU-06, `doorLabScenes.ts`): "Puertas". No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
+ * "Brick en el tablero". Desde T-093, las tres puertas en el cesped del brote 9 (PU-06, `doorLabScenes.ts`): "Puertas". Desde T-091,
+ * las once propuestas de las tropas de la ciudad (`cityLabScenes.ts` y `cityLabBoard.ts`; mandos y notas en
+ * `cityLabPanel.tsx`): "Ciudad: vitrina", "silueta" y "tablero". No la ve el jugador (`npm run build` no la incluye), asi que
+ * sus textos van en espanol sin `src/i18n/`.
+ *
+ * En la direccion: `?ver=` (ciudad, silueta, oleada, puertas), `&calidad=`, `&pantalla=` y, en la ciudad, `&luz=`.
  *
  * Botones para morder, golpe, hielo, fuego, ocultar y caer. `BugView` acepta otras propuestas (`BugDesigns`); `BrickView`, otra
  * propuesta del Brick.
@@ -14,19 +19,29 @@ import { LURKER_DESIGN, LURKER_DESIGNS, SKIPPER_DESIGN, SKIPPER_DESIGNS, type Lu
 import { viewFor } from '../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
 import { BRICK_DESIGN, BRICK_DESIGNS } from '../game/view/brickArt';
+import type { CityRole } from '../game/view/cityTroops/design';
 import { DOOR_DESIGN, DOOR_DESIGNS } from '../game/view/doorArt';
 import { BRICK_ACTIONS, BRICK_LAB_SCENES, BrickBoardScene, BrickLooksScene, type BrickAction } from './brickLabScenes';
 import { DOOR_ACTIONS, DOOR_LAB_SCENE, DoorLabScene, type DoorAction } from './doorLabScenes';
 import { BUG_ACTIONS, BUG_LAB_SCENES, BugBoardScene, BugLooksScene, type BugAction } from './bugLabScenes';
+import { CityBoardScene } from './cityLabBoard';
+import { CITY_LAB_DEFAULTS, CITY_LAB_SCENES, CITY_LIGHTS, type CityLabOptions } from './cityLabKit';
+import { CityLabActions, CityLabNotes, CityLabTools, isCityTab } from './cityLabPanel';
+import { CityShowScene, CitySilhouetteScene } from './cityLabScenes';
 import './shooterLab.css';
+import './graftLab.css';
+import './cityLab.css';
 
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 
-/** Todas las escenas de la galeria: las de los bichos del brote 3, las del Brick (T-079) y la de las puertas (T-093). */
-const SCENES = { ...BUG_LAB_SCENES, ...BRICK_LAB_SCENES, doors: DOOR_LAB_SCENE } as const;
+/** Todas las escenas de la galeria: las de los bichos del brote 3, las del Brick (T-079), la de las puertas (T-093) y las de la ciudad (T-091). */
+const SCENES = { ...CITY_LAB_SCENES, ...BUG_LAB_SCENES, ...BRICK_LAB_SCENES, doors: DOOR_LAB_SCENE } as const;
 type BugLabView = keyof typeof SCENES;
 
 const TABS: ReadonlyArray<readonly [BugLabView, string]> = [
+  ['cityShow', 'Ciudad: vitrina'],
+  ['citySilhouette', 'Ciudad: silueta'],
+  ['cityBoard', 'Ciudad: tablero'],
   ['looks', 'Aspecto'],
   ['board', 'Tablero'],
   ['brick', 'Brick'],
@@ -34,11 +49,29 @@ const TABS: ReadonlyArray<readonly [BugLabView, string]> = [
   ['doors', 'Puertas'],
 ];
 
+/** La pestana de cada `?ver=`. Sin nada, la ultima que se anadio. */
+const LINKS: Readonly<Record<string, BugLabView>> = { ciudad: 'cityShow', silueta: 'citySilhouette', oleada: 'cityBoard', puertas: 'doors', aspecto: 'looks', brick: 'brick' };
+
+type ScreenId = 'fit' | 'phone' | 'small';
+const SCREENS: Readonly<Record<ScreenId, { label: string; size: { width: number; height: number } | null }>> = {
+  fit: { label: 'Toda la ventana', size: null },
+  phone: { label: 'Móvil 812 × 375', size: { width: 812, height: 375 } },
+  small: { label: 'Móvil 568 × 320', size: { width: 568, height: 320 } },
+};
+
+const query = new URLSearchParams(window.location.search);
+const firstQuality = QUALITY_LEVELS.find((level) => level === query.get('calidad')) ?? 'high';
+const firstScreen = (Object.keys(SCREENS) as ScreenId[]).find((id) => id === query.get('pantalla')) ?? 'fit';
+const firstCity: CityLabOptions = { ...CITY_LAB_DEFAULTS, light: CITY_LIGHTS.find(([id]) => id === query.get('luz'))?.[0] ?? CITY_LAB_DEFAULTS.light };
+
 function BugLab() {
   const host = useRef<HTMLDivElement>(null);
   const game = useRef<Phaser.Game | null>(null);
-  const [view, setView] = useState<BugLabView>(() => (new URLSearchParams(window.location.search).get('ver') === 'puertas' ? 'doors' : 'looks'));
-  const [quality, setQuality] = useState<QualityLevel>('high');
+  const [view, setView] = useState<BugLabView>(LINKS[query.get('ver') ?? ''] ?? 'cityShow');
+  const [quality, setQuality] = useState<QualityLevel>(firstQuality);
+  const [screen, setScreen] = useState<ScreenId>(firstScreen);
+  const [city, setCity] = useState<CityLabOptions>(firstCity);
+  const [cityRow, setCityRow] = useState<CityRole | null>(null);
   const [lurker, setLurker] = useState<LurkerDesign>(LURKER_DESIGN);
 
   // El juego se crea con su nivel grafico; cambiarlo lo vuelve a crear, como en el juego.
@@ -58,6 +91,9 @@ function BugLab() {
       render: { powerPreference: 'high-performance' },
       audio: { noAudio: true },
     });
+    created.scene.add(CITY_LAB_SCENES.cityShow, CityShowScene, view === 'cityShow', { quality, city });
+    created.scene.add(CITY_LAB_SCENES.citySilhouette, CitySilhouetteScene, view === 'citySilhouette', { quality, city });
+    created.scene.add(CITY_LAB_SCENES.cityBoard, CityBoardScene, view === 'cityBoard', { quality, city });
     created.scene.add(BUG_LAB_SCENES.looks, BugLooksScene, view === 'looks', { quality });
     created.scene.add(BUG_LAB_SCENES.board, BugBoardScene, view === 'board', { quality, lurker });
     created.scene.add(BRICK_LAB_SCENES.brick, BrickLooksScene, view === 'brick', { quality });
@@ -69,15 +105,23 @@ function BugLab() {
       created.destroy(true);
       game.current = null;
     };
-    // Solo al cambiar la calidad: lo demas cambia de escena sin recrear el juego.
-  }, [quality]);
+    // Solo al cambiar la calidad o la pantalla: lo demas cambia de escena sin recrear el juego.
+  }, [quality, screen]);
 
-  const start = (next: BugLabView, data: { lurker?: LurkerDesign } = {}) => {
+  const start = (next: BugLabView, data: { lurker?: LurkerDesign; city?: CityLabOptions } = {}) => {
     const g = game.current;
     if (!g) return;
     for (const key of Object.values(SCENES)) if (g.scene.isActive(key)) g.scene.stop(key);
-    g.scene.start(SCENES[next], { quality, lurker, ...data });
+    g.scene.start(SCENES[next], { quality, lurker, city, ...data });
   };
+
+  const cityShow = () => game.current?.scene.getScene(CITY_LAB_SCENES.cityShow) as CityShowScene | undefined;
+  const changeCity = (patch: Partial<CityLabOptions>) => {
+    const next = { ...city, ...patch };
+    setCity(next);
+    start(view, { city: next });
+  };
+  const phone = SCREENS[screen].size;
 
   const act = (action: BugAction) => {
     const scene = game.current?.scene.getScene(BUG_LAB_SCENES.looks) as BugLooksScene | undefined;
@@ -93,7 +137,7 @@ function BugLab() {
     <div className="lab">
       <header className="lab-bar">
         <h1>
-          Bichos <span>Lurker y Skipper (brote 3), el Brick (brote 7) y las puertas (brote 9), solo desarrollo</span>
+          Bichos <span>las tropas de la ciudad (T-091), Lurker y Skipper (brote 3), el Brick (brote 7) y las puertas (brote 9), solo desarrollo</span>
         </h1>
         <nav className="lab-tabs">
           {TABS.map(([id, name]) => (
@@ -110,6 +154,18 @@ function BugLab() {
           ))}
         </nav>
         <div className="lab-tools">
+          {isCityTab(view) && (
+            <CityLabTools
+              view={view}
+              options={city}
+              row={cityRow}
+              onChange={changeCity}
+              onRow={(next) => {
+                setCityRow(next);
+                cityShow()?.showRow(next);
+              }}
+            />
+          )}
           {view === 'board' && (
             <select
               value={lurker}
@@ -127,6 +183,13 @@ function BugLab() {
               ))}
             </select>
           )}
+          <select value={screen} onChange={(event) => setScreen(event.target.value as ScreenId)} title="Pantalla">
+            {(Object.keys(SCREENS) as ScreenId[]).map((id) => (
+              <option key={id} value={id}>
+                {SCREENS[id].label}
+              </option>
+            ))}
+          </select>
           <select value={quality} onChange={(event) => setQuality(event.target.value as QualityLevel)} title="Nivel gráfico">
             {QUALITY_LEVELS.map((q) => (
               <option key={q} value={q}>
@@ -135,6 +198,7 @@ function BugLab() {
             ))}
           </select>
         </div>
+        {view === 'cityShow' && <CityLabActions onAct={(action) => cityShow()?.act(action)} onPlay={() => cityShow()?.play()} />}
         {view === 'looks' && (
           <div className="lab-actions">
             {BUG_ACTIONS.map(([id, name]) => (
@@ -163,9 +227,13 @@ function BugLab() {
           </div>
         )}
       </header>
-      <div className="lab-stage" ref={host} />
-      {/* Las notas de la pestana que se ve: todas juntas encogian el lienzo. */}
-      {view === 'doors' ? (
+      <div className={`graft-stage-frame${phone ? ' is-phone' : ''}`}>
+        <div key={screen} className="lab-stage" ref={host} style={phone ? { width: phone.width, height: phone.height } : undefined} />
+      </div>
+      {/* Las notas de la pestana que se ve: todas juntas encogian el lienzo. En la silueta darian pistas. */}
+      {view === 'citySilhouette' || (isCityTab(view) && phone) ? null : view === 'cityShow' || view === 'cityBoard' ? (
+        <CityLabNotes row={view === 'cityShow' ? cityRow : null} />
+      ) : view === 'doors' ? (
         <footer className="lab-notes">
           <p>
             <b>Puertas en el césped</b> (brote 9, T-093): se marcan en la preparación, se levantan al empezar el ataque y se abren un segundo antes de la primera tropa.
