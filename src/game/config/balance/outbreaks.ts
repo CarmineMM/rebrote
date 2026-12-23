@@ -191,8 +191,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
   },
   {
     id: 'sasser',
-    // T-099: en preparacion hasta que T-101 traiga a Sasser, el Apagon.
-    boss: null,
+    // T-101: Sasser, el Reinicio (estuvo en preparacion, `boss: null`, desde T-099).
+    boss: 'sasser',
     // SS-02 (Carmine, 23 dic 2026): como los brotes 6 a 9, el saldo minimo.
     startingBalance: STARTING_BALANCE_FLOOR.coins,
     rounds: SASSER_ROUNDS,

@@ -6,7 +6,7 @@
  * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo`, `caltropsInfo` (T-081), `doorInfo` (T-093), `fallenInfo` (T-100) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BOARD, BRAIN, BRICK, CALTROPS, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
+import { BOARD, BRAIN, BRICK, CALTROPS, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -33,6 +33,7 @@ import {
 import type { StatusEffect } from '../core/immunity';
 import { isRetreating } from '../core/morrisRetreat';
 import type { Silhouette } from '../core/reboot';
+import { cancelCost, fightsByRebooting, rebootCrossMs, rebootPauseMs, type RebootFight } from '../core/rebootFight';
 import { meltDps } from '../core/smelter';
 import { boltDamage, crossbowStats, gadgetMaxHp, type Crossbow } from '../core/gadgets';
 import { NO_UPGRADES, hasUpgrades, upgradeLevel, upgradeStep, type Upgrades } from '../core/workshop';
@@ -315,9 +316,10 @@ function enemyAbout(enemy: Enemy, iceWorks: boolean): string {
   return about[kind];
 }
 
-/** Segundos que tarda en cruzar el jardin a `speed`; Code Red (T-089), con lo que duerme en cada marea baja. */
+/** Segundos que tarda en cruzar el jardin a `speed`; Code Red (T-089), con lo que duerme en cada marea baja, y Sasser (T-101), con sus cuentas. */
 function crossSeconds(enemy: Enemy, speed: number): number {
   const seconds = BOARD.columns / speed;
+  if (fightsByRebooting(enemy.kind)) return rebootCrossMs(seconds * 1000, isEnraged(enemy)) / 1000;
   return hasTide(enemy.kind) ? tideCrossMs(seconds * 1000, isEnraged(enemy)) / 1000 : seconds;
 }
 
@@ -340,6 +342,7 @@ function bossSubtitle(enemy: Enemy): string {
   if (enemy.kind === 'chernobyl') return subtitle.smelter(number);
   if (enemy.kind === 'codeRed') return subtitle.redTide(number);
   if (enemy.kind === 'nimda') return subtitle.thousandDoors(number);
+  if (enemy.kind === 'sasser') return subtitle.reboot(number);
   return isEnraged(enemy) ? subtitle.bossEnraged(number) : subtitle.boss(number);
 }
 
@@ -349,8 +352,9 @@ function bossSubtitle(enemy: Enemy): string {
  * su poema entero y cuantos versos le faltan para el. Con la sobrecarga encendida (T-042, `overload`), lo que le acelera.
  * El Brick (T-079), su escudo, que cubre a las demas y con que se le responde; `covered`, la que va a cubierto tras el.
  * `immuneTo` (T-088), los efectos que en su partida no le hacen nada. `ebbing` (T-089), Code Red dormido con la marea baja.
+ * `fight` (T-101), la pelea de Sasser: lo que cuesta cancelarle la cuenta ahora, y si esta contando o aturdido.
  */
-export function enemyInfo(enemy: Enemy, overload = false, covered = false, immuneTo: readonly StatusEffect[] = [], ebbing = false): EntityInfoData {
+export function enemyInfo(enemy: Enemy, overload = false, covered = false, immuneTo: readonly StatusEffect[] = [], ebbing = false, fight: RebootFight | null = null): EntityInfoData {
   const t = text().info;
   const stats = ENEMIES[enemy.kind];
   const boss = isBoss(enemy.kind);
@@ -428,6 +432,12 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
     rows.push({ label: t.stats.highTide, value: t.stats.highTideValue(formatSeconds(CODE_RED.highMs[mood])), note: wavesNote });
     rows.push({ label: t.stats.lowTide, value: t.stats.lowTideValue(formatSeconds(CODE_RED.lowMs[mood])), note: t.stats.lowTideNote });
   }
+  // Sasser (T-101): cada cuanto cuenta y como se le cancela (SS-08 y SS-09).
+  if (enemy.kind === 'sasser') {
+    rows.push({ label: t.stats.count, value: t.stats.countValue(formatSeconds(rebootPauseMs(isEnraged(enemy)))), note: t.stats.countNote(formatSeconds(REBOOT.countMs)) });
+    const { moreHp, stunMs } = SASSER.cancel;
+    rows.push({ label: t.stats.cancel, value: t.stats.cancelValue(formatNumber(cancelCost(fight?.cancels ?? 0))), note: t.stats.cancelNote(formatNumber(moreHp), formatSeconds(stunMs)) });
+  }
   if (enemy.kind === 'brick') {
     rows.push({ label: t.stats.brickShield, value: t.stats.brickShieldValue(formatPercent(BRICK.seedShare)), note: t.stats.brickShieldNote(!immuneTo.includes('slow')) });
     rows.push({ label: t.stats.cover, value: t.stats.coverValue, note: t.stats.coverNote });
@@ -473,6 +483,8 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   else if (enemy.hop && enemy.attackMs === null && enemy.hop.ms <= gait.crouchMs) tags.push({ text: t.tags.crouching, tone: 'alert' });
   if (boss && isEnraged(enemy)) tags.push({ text: t.tags.enraged, tone: 'alert' });
   if (ebbing) tags.push({ text: t.tags.ebbing, tone: 'calm' });
+  if (fightsByRebooting(enemy.kind) && fight?.stage === 'count') tags.push({ text: t.tags.counting, tone: 'alert' });
+  if (fightsByRebooting(enemy.kind) && fight?.stage === 'stun') tags.push({ text: t.tags.stunned, tone: 'calm' });
   // Michelangelo (T-056): dormido no se le puede vencer; despierto, si.
   // Melissa (T-065): tras su escudo, o sin el; en el aire no le dan las balas.
   if (enemy.kind === 'melissa' && enemy.statue) {

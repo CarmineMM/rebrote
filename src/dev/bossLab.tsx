@@ -1,5 +1,5 @@
 /**
- * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Code Red (T-089, CE-07); tambien las de Chernobyl (T-080,
+ * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Sasser (T-101, SS-10); tambien las de Nimda (T-094, NI-10), Code Red (T-089, CE-07) tambien las de Chernobyl (T-080,
  * CH-02, `CHERNOBYL_DESIGNS`), una por carril andando, que funden lo de delante, forjan un Brick, se enfurecen y se calman cada
  * poco, con Creeper al lado. "Melissa (brote 6)" pone las tres de Melissa (T-065, ML-01, `MELISSA_DESIGNS`), una por carril tras
  * su escudo, que tocan la corneta, vacian el escudo, lo sueltan y lo recogen. "Michelangelo (brote 5)" pone las tres de Michelangelo
@@ -25,6 +25,7 @@ import { MELISSA_DESIGN, MELISSA_DESIGNS } from '../game/view/melissaArt';
 import { CHERNOBYL_DESIGN, CHERNOBYL_DESIGNS } from '../game/view/chernobylArt';
 import { CODE_RED_DESIGN, CODE_RED_DESIGNS } from '../game/view/codeRedArt';
 import { NIMDA_DESIGN, NIMDA_DESIGNS } from '../game/view/nimdaArt';
+import { SASSER_DESIGN, SASSER_DESIGNS } from '../game/view/sasserArt';
 import { viewFor } from '../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
 import { BOSS_LAB_SCENES, type BossLookShow } from './bossLabKit';
@@ -38,7 +39,7 @@ function BossLab() {
   const game = useRef<Phaser.Game | null>(null);
   const [quality, setQuality] = useState<QualityLevel>('high');
   const [zoom, setZoom] = useState(false);
-  const [show, setShow] = useState<BossLookShow>('nimda');
+  const [show, setShow] = useState<BossLookShow>('sasser');
   const restart = (next: Partial<{ zoom: boolean; show: BossLookShow }>) =>
     game.current?.scene.getScene(BOSS_LAB_SCENES.looks)?.scene.restart({ quality, zoom, show, ...next });
 
@@ -85,6 +86,7 @@ function BossLab() {
             }}
             title="Qué jefes"
           >
+            <option value="sasser">Sasser (brote 10)</option>
             <option value="nimda">Nimda (brote 9)</option>
             <option value="codeRed">Code Red (brote 8)</option>
             <option value="chernobyl">Chernobyl (brote 7)</option>
@@ -116,6 +118,25 @@ function BossLab() {
       <div className="lab-stage" ref={host} />
       <footer className="lab-notes">
         {/* Solo las notas de lo que se ve: con todas, la escena se quedaba sin sitio. */}
+        {show === 'sasser' && (
+          <>
+            {SASSER_DESIGNS.map((option) => (
+              <p key={option.id}>
+                <b>
+                  Sasser {option.letter} · {option.name}
+                  {option.id === SASSER_DESIGN ? ' (en el juego)' : ''}.
+                </b>{' '}
+                {option.about}
+              </p>
+            ))}
+            <p className="lab-ask">
+              SS-10 (T-101): ¿qué aspecto tiene Sasser, el Reinicio? Los tres son un gusano de noche con ocho luces ámbar, que se encienden al pararse a contar y se
+              apagan una por segundo. Hacen a la vez lo mismo: andar, morder, contar hasta que se lo cancelan (las luces revientan y se quedan bizcos), contar otra vez
+              hasta el final y enfurecerse. El juego usa la que diga `SASSER_DESIGN` en `src/game/view/sasserArt.ts` (de momento, la A, los farolillos) y las otras se
+              quedan como referencia. Su pelea de verdad está en la partida (`?brote=10`, ronda 8).
+            </p>
+          </>
+        )}
         {show === 'nimda' && (
           <>
             {NIMDA_DESIGNS.map((option) => (

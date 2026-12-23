@@ -43,10 +43,10 @@ export const es = {
      * T-026; Brain, el del brote 3, con T-039; Morris, el del brote 4, con T-042; Michelangelo, el del brote 5, con T-056
      * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063). Chernobyl, el del brote 7,
      * llego con T-080 (estuvo aqui desde T-078). Code Red, el del brote 8, llego con T-089 (estuvo
-     * aqui desde T-087). Nimda, el del brote 9, estuvo aqui de T-092 a T-094. Sasser, el del brote 10, esta aqui desde
-     * T-099 hasta que llegue con T-101.
+     * aqui desde T-087). Nimda, el del brote 9, estuvo aqui de T-092 a T-094. Sasser, el del brote 10, estuvo
+     * aqui de T-099 a T-101.
      */
-    comingBoss: { sasser: 'Sasser' } as Partial<Record<string, string>>,
+    comingBoss: {} as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -520,7 +520,7 @@ export const es = {
         '¡Nimda se prepara! Una puerta en cada carril: lo que siembres en las marcas las aleja',
         '¡La última! Dale a Nimda cuando se asome: cada puerta que le cierras no vuelve a abrirse',
       ],
-      // T-099: el brote 10 en preparacion, sin jefe (T-101). El de la ronda 5 cuenta el reinicio (T-100).
+      // El de la ronda 5 cuenta el reinicio (T-100) y el de la 8, como se cancela (T-101).
       sasser: [
         'Bichos de ciudad. No te fíes del nivel 1: pegan como los de nivel 5 de ayer',
         'Llega Lid, con su tapa a la espalda. No para las semillas, pero aguanta mucho: fuego y tres cañones',
@@ -529,14 +529,14 @@ export const es = {
         'Mientras Sasser cuenta, lo que tumbes se levantará. Guarda lo gordo para cuando vuelva la luz',
         'Dos Bricks a la vez: la ballesta, en sus carriles, y las minas, para quien venga detrás',
         '¡La oleada más grande! Tres Bricks, uno por el centro y dos por fuera: guarda algo para los últimos',
-        '¡La última! La escolta de Sasser: sus Lid son los que más aguantan, y detrás llegan refuerzos',
+        '¡La última! Cuando Sasser se pare a contar, pégale con todo: con bastante daño se cancela el reinicio',
       ],
     },
   },
 
   boss: {
     /** Derrotado, en su barra: cada jefe a su manera. */
-    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!', chernobyl: '¡Enfriado!', codeRed: '¡Reiniciado!', nimda: '¡Portazo!' },
+    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!', chernobyl: '¡Enfriado!', codeRed: '¡Reiniciado!', nimda: '¡Portazo!', sasser: '¡Apagado!' },
     phase1: 'Fase 1',
     phase2: 'Fase 2: ¡furioso!',
     health: (name: string) => `Vida de ${name}`,
@@ -573,6 +573,12 @@ export const es = {
     atDoor: '¡Asomado!',
     behindDoor: 'Cambia de puerta',
     afoot: '¡Sin puertas! · a pie',
+    /** Sasser (T-101): entre una cuenta y otra; contando, con lo que falta para cancelarlo en su medidor, y aturdido. */
+    charging: (enraged: boolean): string => (enraged ? 'Cuenta más seguido · fase 2' : 'Se prepara para contar'),
+    counting: '¡Cuenta! Pégale para cancelar',
+    stunned: '¡Cancelado! Está aturdido',
+    /** El medidor que se llena con el dano que recibe mientras cuenta. */
+    cancelMeter: 'Lo que falta para cancelar el reinicio',
   },
 
   level: {
@@ -1069,10 +1075,11 @@ export const es = {
       chernobyl: '¡Chernobyl cruzó el jardín!',
       codeRed: '¡Code Red cruzó el jardín!',
       nimda: '¡Nimda cruzó el jardín!',
+      sasser: '¡Sasser cruzó el jardín!',
     },
-    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), el 6 (T-065) y el 7 (T-080), Copycat y otras, y en el 8 (T-089), gusanos y Bricks: tropas. */
+    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), el 6 (T-065) y el 7 (T-080), Copycat y otras; en el 8 (T-089), gusanos y Bricks, y en el 10 (T-099), las de la ciudad: tropas. */
     text: (crossed: number, round: number | null, total: number, outbreak: string) => {
-      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda';
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda' || outbreak === 'sasser';
       const [one, many] = outbreak === 'brain' ? ['bicho', 'bichos'] : troops ? ['tropa', 'tropas'] : ['gusano', 'gusanos'];
       return `${crossed === 1 ? `1 ${one} cruzó` : `${crossed} ${many} cruzaron`} el jardín${round === null ? '' : ` en la ronda ${round} de ${total}`}.`;
     },
@@ -1086,6 +1093,7 @@ export const es = {
       chernobyl: 'Lo fundió todo a su paso y cruzó el jardín.',
       codeRed: 'La marea lo cubrió todo y cruzó el jardín.',
       nimda: 'Se quedó sin puertas, salió a pie y cruzó el jardín.',
+      sasser: 'Reinició la pelea las veces que quiso y cruzó el jardín.',
     },
     hint: 'Cada disparadora solo defiende su carril: cubre los cinco.',
     bossHint: {
@@ -1098,6 +1106,7 @@ export const es = {
       chernobyl: 'Mira qué casilla brilla al rojo y arranca o recoloca lo que haya antes de que llegue. La ballesta pasa a su guardia y le llega a él.',
       codeRed: 'Con la marea alta, minas de fuego para sus oleadas. Con la baja se duerme y el hielo vuelve a frenar: es el momento de pegarle.',
       nimda: 'Pégale fuerte mientras se asoma: cada puerta cerrada son menos tropas. Y guarda muros y minas para cuando salga a pie.',
+      sasser: 'Mientras cuenta está parado: guarda la granada para ese momento y pégale con todo. Con bastante daño, se cancela el reinicio.',
     },
     again: 'Jugar otra vez',
     greenhouse: 'Volver al Invernadero',
@@ -1129,6 +1138,7 @@ export const es = {
       chernobyl: '¡Enfriaste a Chernobyl!',
       codeRed: '¡Reiniciaste a Code Red!',
       nimda: '¡Le cerraste todas las puertas a Nimda!',
+      sasser: '¡Apagaste a Sasser!',
     },
     text: (rounds: number) => `Superaste las ${rounds} rondas y el jardín está a salvo.`,
     hint: {
@@ -1141,6 +1151,7 @@ export const es = {
       chernobyl: 'Chernobyl (1998), en realidad CIH, borraba el principio del disco duro y dejó muchos equipos sin volver a encender.',
       codeRed: 'Code Red (2001) entraba solo en los servidores web y vivía en la memoria: reiniciar lo limpiaba, hasta que volvía a entrar.',
       nimda: 'Nimda (2001) tenía cinco caminos para entrar en un equipo. Cerrar uno no bastaba: había que cerrarlos todos.',
+      sasser: 'Sasser (2004) entraba solo por la red y reiniciaba el equipo una y otra vez, siempre con su cuenta atrás.',
     },
     again: 'Jugar otra vez',
     /** Tras vencer a un jefe se va al Invernadero (T-019). */
@@ -1491,12 +1502,15 @@ export const es = {
       chernobyl: '¡Chernobyl, enfriado!',
       codeRed: '¡Code Red, reiniciado!',
       nimda: '¡Nimda, cerrado con llave!',
+      sasser: '¡Sasser, apagado!',
     },
     /** Un jefe que espera en el tablero despierta y empieza su pelea (T-056, MI-05; T-065, ML-10): sale en el centro del cesped. */
     statueWoke: { michelangelo: '¡Michelangelo despierta!', melissa: '¡Melissa suelta el escudo!' },
     /** El reinicio (T-100): Sasser enciende sus farolillos y, al apagarse el ultimo, se levanta lo que cayo. */
     rebootCounting: '¡Sasser cuenta!',
     rebooted: '¡Reinicio!',
+    /** Le hicieron bastante dano mientras contaba (T-101): no hay reinicio. */
+    rebootCancelled: '¡Cancelado!',
     /** Bajo "¡Ronda N superada!" si acabo al tumbar a Michelangelo (T-061) o a Melissa (T-065): las monedas que pago. */
     speedBonus: (coins: number) => `¡Premio por rapidez! +${coins}`,
     /** La sobrecarga (T-042) se enciende sobre el tablero. */
@@ -1709,6 +1723,26 @@ export const es = {
     shouts: { escort: '¡Que pase la escolta!' },
   },
 
+  /**
+   * Lo que dice Sasser, el Reinicio (T-101). Habla como quien apaga la oficina, a todos a la vez. Los ocho de su cuenta son los
+   * farolillos de `LANTERNS` (`rebootView.ts`), y en ningun sitio se copia el aviso del virus de verdad.
+   */
+  sasser: {
+    entrance: 'Guarden lo que estén haciendo.',
+    /** Se para y enciende sus luces. */
+    count: 'Se apagará en ocho...',
+    /** Nadie lo cancelo: vuelve la luz y se levanta lo que cayo. */
+    reboot: '¿Por dónde íbamos?',
+    /** Se lo cancelan a golpes. */
+    cancelled: '¡Eh! ¡Que no había terminado!',
+    die: 'Buenas... noches...',
+    escape: 'Listo. Ya está reiniciado.',
+    cheer: '¿Probaron a apagar y encender?',
+    /** Asomado a la derecha, desde la ronda 5. */
+    preparing: 'Les queda un ratito.',
+    shouts: { escort: '¡Las tapas, delante!' },
+  },
+
   /** Ficha de informacion (T-010). */
   info: {
     close: 'Cerrar la ficha',
@@ -1882,6 +1916,13 @@ export const es = {
       lowTide: 'Marea baja',
       lowTideValue: (time: string) => `${time}: se duerme`,
       lowTideNote: 'ni anda ni muerde ni saca nada; nadie va acelerado y el hielo frena a todos, también a él',
+      /** Sasser (T-101): cada cuanto cuenta (SS-08) y lo que cuesta cancelarlo ahora, con lo que se gana (SS-09). */
+      count: 'Reinicio',
+      countValue: (every: string) => `Uno cada ${every}`,
+      countNote: (time: string) => `se para y cuenta ${time}; al acabar, se levantan las tropas que cayeron mientras contaba`,
+      cancel: 'Cancelarlo',
+      cancelValue: (damage: string) => `${damage} de daño mientras cuenta`,
+      cancelNote: (more: string, stun: string) => `las siluetas se deshacen y él se queda aturdido ${stun}; la próxima vez pide ${more} más`,
     },
     tags: {
       waiting: 'Esperando a un enemigo',
@@ -1920,6 +1961,9 @@ export const es = {
       asleep: 'Dormido: no se le puede vencer',
       /** Code Red con la marea baja (T-089): dormido, pero se le hace dano como siempre. */
       ebbing: 'Dormido: pégale ahora',
+      /** Sasser (T-101) contando, que es cuando se le puede cancelar, y aturdido. */
+      counting: '¡Cuenta! Pégale para cancelar',
+      stunned: 'Aturdido',
       awake: '¡Despierto!',
       /** Melissa (T-065): tras su escudo no se la puede vencer; en la pelea, si. */
       shielded: 'Tras su escudo: no se la puede vencer',
@@ -2067,6 +2111,7 @@ export const es = {
         chernobyl: 'Chernobyl',
         codeRed: 'Code Red',
         nimda: 'Nimda',
+        sasser: 'Sasser',
       },
       /** La copia que deja cada Copycat al caer (T-025, F-01). */
       cloneNames: { copycat: 'Copia de Copycat', copycatArmored: 'Copia acorazada', copycatSpitter: 'Copia escupidora' },
@@ -2104,6 +2149,8 @@ export const es = {
         smelter: (outbreak: number) => `El Fundidor · jefe del brote ${outbreak}`,
         redTide: (outbreak: number) => `La Marea Roja · jefe del brote ${outbreak}`,
         thousandDoors: (outbreak: number) => `El de las Mil Puertas · jefe del brote ${outbreak}`,
+        /** Sasser, el Reinicio (T-101, SS-06). */
+        reboot: (outbreak: number) => `El Reinicio · jefe del brote ${outbreak}`,
       },
       about: {
         worm: 'Avanza por su carril y muerde lo primero que encuentra hasta destruirlo.',
@@ -2149,6 +2196,9 @@ export const es = {
         /** Nimda, el de las Mil Puertas (T-094): como se cierran sus puertas y que a pie se le puede parar. */
         nimda:
           'Se asoma por una de sus cinco puertas, y ahí es cuando le puedes dar; al rato se va a otra. Medio segundo antes, su puerta tiembla y se le ven los ojos. Mientras tanto, por las demás salen tropas. Si le quitas bastante vida, la puerta por la que asoma se cierra para siempre, y las que quedan se abren un poco más cerca. Sin puertas, sale a pie: anda, muerde y un muro lo para. Si cruza el jardín, se pierde la partida.',
+        /** Sasser, el Reinicio (T-101): la cuenta, lo que se levanta y como se cancela. */
+        sasser:
+          'Anda, muerde lo que lo para y, cada poco, se detiene y enciende sus luces, que se apagan una a una. Si llega al final, reinicia: se levantan las tropas que cayeron mientras contaba, una sola vez cada una. Se puede cancelar: si le haces bastante daño mientras cuenta, las luces revientan, las siluetas se deshacen y se queda aturdido, y cada vez cuesta un poco más. Con poca vida cuenta más seguido. El hielo lo frena al andar, pero no alarga la cuenta. Si cruza el jardín, se pierde la partida.',
         /** Melissa (T-065), tras su escudo o en la pelea. */
         melissa: (shielded: boolean): string =>
           shielded

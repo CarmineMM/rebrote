@@ -2,18 +2,19 @@
  * Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso
  * y reproduce lo que devuelve. Aqui se decide tambien lo que no suena, para que no sature (S-06).
  *
- * Con test. Funciones: `combatCues`, `roundCues`, `doorSlams`, `rebootTicks`, `mineTicks`, `grenadeTicks`, `brickSteps`, `chernobylSteps`, `meltCrackles`
+ * Con test. Funciones: `combatCues`, `roundCues`, `doorSlams`, `rebootTicks`, `rebootRage`, `mineTicks`, `grenadeTicks`, `brickSteps`, `chernobylSteps`, `meltCrackles`
  * y `actionCue` (lo que hace el jugador).
  */
 import { BRICK_STEPS, CHERNOBYL_STEPS, MELT_CRACKLE, type SfxId } from '../config/audio';
 import { BOARD } from '../config/balance';
-import { isBoss, isShield, type BulletEffect, type CombatEvent, type EnemyKind } from '../core/combat';
+import { isBoss, isShield, type BulletEffect, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
 import { shieldsSeeds } from '../core/cover';
 import type { MatchState } from '../core/match';
 import { isMilestoneLevel, type ElementType } from '../core/plants';
 import type { DoorFightEvent } from '../core/doorFight';
 import type { Door } from '../core/doors';
 import { isDark, rebootLights, type Reboot } from '../core/reboot';
+import { fightsByRebooting, isRebootEnraged } from '../core/rebootFight';
 import type { RoundEvent } from '../core/rounds';
 import { meltDps, smelts } from '../core/smelter';
 import { sleeperOf } from '../core/statue';
@@ -175,6 +176,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         else if (event.kind === 'chernobyl') cues.push(at('chernobylDefeated', event.at.x));
         else if (event.kind === 'codeRed') cues.push(at('codeRedDefeated', event.at.x));
         else if (event.kind === 'nimda') cues.push(at('nimdaDefeated', event.at.x));
+        else if (event.kind === 'sasser') cues.push(at('sasserDefeated', event.at.x));
         else if (!bossDown && !blasted.has(event.enemyId)) cues.push(at(shieldsSeeds(event.kind) ? 'brickFall' : (citySfx(event.kind)?.fall ?? 'enemyKilled'), event.at.x));
         break;
       case 'enemyEscaped':
@@ -324,15 +326,15 @@ const isDoorFightCue = (event: RoundEvent): event is Extract<DoorFightEvent, { t
  * levanten va con la llamada del ataque, que ya suena.
  * La pelea de Nimda en ellas (T-094): llama antes de asomarse, se asoma, se va a otra, pierde una (el portazo, y no el de siempre) y sale a
  * pie. Que las demas se muevan ya va con el portazo.
+ * La de Sasser (T-101), desde donde esta: enciende las luces para contar y, si se lo cancelan, el golpe seco. En las rondas de antes, donde
+ * solo se asoma, la cuenta suena con sus tics.
  */
 export function roundCues(events: readonly RoundEvent[], rounds: number, before?: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
   const melissa = before !== undefined && sleeperOf(before.outbreak) === 'melissa';
   const turned = events.some((event) => event.type === 'tideTurned');
-  const tideAt = (id: SfxId): SfxCue => {
-    const boss = before?.enemies.find((enemy) => hasTide(enemy.kind));
-    return boss ? at(id, boss.x) : at(id, BOARD.columns);
-  };
+  const from = (id: SfxId, who: (kind: EnemyKind) => boolean): SfxCue => at(id, before?.enemies.find((enemy) => who(enemy.kind))?.x ?? BOARD.columns);
+  const tideAt = (id: SfxId): SfxCue => from(id, hasTide);
   for (const event of events) {
     if (event.type === 'attackStarted') cues.push(centered('attackStarted'));
     else if (event.type === 'roundCleared' && event.index + 1 < rounds) cues.push(centered('roundCleared'));
@@ -361,6 +363,9 @@ export function roundCues(events: readonly RoundEvent[], rounds: number, before?
     else if (isDoorFightCue(event)) cues.push(at(DOOR_FIGHT_SFX[event.type], event.cell.col + 0.5));
     // El reinicio (T-100): cada uno se levanta desde su columna; la cuenta y el apagon salen del estado (`rebootTicks`).
     else if (event.type === 'rebooted') event.risen.forEach(({ enemy }) => cues.push(at('rebootRise', enemy.x)));
+    else if (event.type === 'rebootStarted') {
+      if (before?.round.rebootFight) cues.push(from('sasserCount', fightsByRebooting));
+    } else if (event.type === 'rebootCancelled') cues.push(from('sasserCancel', fightsByRebooting));
     else if (event.type === 'statueWoke') {
       const statue = before?.enemies.find((enemy) => enemy.id === event.enemyId);
       const id = melissa ? 'melissaShield' : 'statueWake';
@@ -380,13 +385,18 @@ export function doorSlams(before: readonly Door[], after: readonly Door[]): SfxC
 
 /**
  * La cuenta de Sasser (T-100), por la derecha: un tic al empezar y otro con cada farolillo que se apaga, y la luz que se va justo antes del
- * cero, si hay alguien que levantar. Sale del estado, como lo que se ve.
+ * cero, si hay alguien que levantar. Sale del estado, como lo que se ve. En su pelea (T-101) suena desde donde esta, `x`.
  */
-export function rebootTicks(before: Reboot | null, after: Reboot | null): SfxCue[] {
+export function rebootTicks(before: Reboot | null, after: Reboot | null, x: number = BOARD.columns): SfxCue[] {
   const cues: SfxCue[] = [];
-  if (after && (!before || rebootLights(before) > rebootLights(after))) cues.push(at('rebootTick', BOARD.columns));
+  if (after && (!before || rebootLights(before) > rebootLights(after))) cues.push(at('rebootTick', x));
   if (isDark(after) && !isDark(before)) cues.push(centered('rebootDark'));
   return cues;
+}
+
+/** Sasser se enfurece (T-101): desde ahora cuenta mas seguido. Sale del estado: `before` es el del paso anterior, o null si acaba de verse. */
+export function rebootRage(before: Enemy | null, after: Enemy | null): SfxCue[] {
+  return before && after && !isRebootEnraged(before) && isRebootEnraged(after) ? [at('sasserRage', after.x)] : [];
 }
 
 /**

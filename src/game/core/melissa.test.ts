@@ -40,8 +40,8 @@ describe('brote 6 con su jefa (T-063 y T-065)', () => {
     ]);
   });
 
-  it('el aviso de beta ya no sale al vencerla: desde T-094 el ultimo brote es el de Nimda', () => {
-    expect(lastOutbreak()).toBe('nimda');
+  it('el aviso de beta ya no sale al vencerla: desde T-101 el ultimo brote es el de Sasser', () => {
+    expect(lastOutbreak()).toBe('sasser');
   });
 
   it('se juega afuera, en el viaje: su escenario y su musica', () => {

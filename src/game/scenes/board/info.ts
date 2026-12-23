@@ -70,7 +70,7 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
     // Con la marea de Code Red baja (T-089), ni va acelerado ni lleva su color: la ficha lo cuenta como se ve.
     const { tide } = match.round;
     const haste = tideHaste(enemy, tide);
-    data = enemyInfo({ ...enemy, haste }, match.overload, coveredIds(match.enemies).has(enemy.id), immunitiesOf(match), isEbbing(enemy, tide));
+    data = enemyInfo({ ...enemy, haste }, match.overload, coveredIds(match.enemies).has(enemy.id), immunitiesOf(match), isEbbing(enemy, tide), match.round.rebootFight);
     subject = { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: haste > 1, clone: enemy.clone, variant: isLowTide(tide) ? null : enemy.variant, awake: enemy.statue?.awake };
   } else if (target.kind === 'fallen') {
     const { reboot } = match.round;

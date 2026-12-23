@@ -1,5 +1,5 @@
 /**
- * Texturas del reinicio (T-100): la sombra de Sasser, sus farolillos, el simbolo de "en espera", el aro de quien ya se levanto y la silueta
+ * Texturas del reinicio (T-100): el simbolo de "en espera", el aro de quien ya se levanto y la silueta
  * tumbada de cada tropa. Las pinta la escena al crearse, solo en un brote con reinicios (`RebootStage`).
  *
  * La silueta (`fallenTexture`) sale de las piezas de la foto de la tropa (`piecesFor`), aplastadas y rellenas de un solo color, con su
@@ -8,15 +8,13 @@
 import type * as Phaser from 'phaser';
 import type { EnemyKind } from '../core/combat';
 import { drawPiece, piecesFor } from './portrait';
-import { FALLEN, REBOOT_INK, REBOOT_SIZE, paintLantern, paintRisenRing, paintSasserShade, paintStandby } from './rebootArt';
+import { FALLEN, REBOOT_INK, REBOOT_SIZE, paintRisenRing, paintStandby } from './rebootArt';
 import { REBOOT_TEX } from './rebootPortrait';
 import { paintArt } from './textures';
 
 /** Llamar despues de registrar las de las tropas, de las que salen las siluetas. */
 export function registerRebootTextures(scene: Phaser.Scene, kinds: readonly EnemyKind[]): void {
-  const { shade, lantern, standby, ring, fallen } = REBOOT_SIZE;
-  paintArt(scene, REBOOT_TEX.shade, shade.width, shade.height, paintSasserShade);
-  for (const lit of [true, false]) paintArt(scene, REBOOT_TEX.lantern(lit), lantern.width, lantern.height, (ctx) => paintLantern(ctx, lit));
+  const { standby, ring, fallen } = REBOOT_SIZE;
   for (const spent of [true, false]) paintArt(scene, REBOOT_TEX.standby(spent), standby.width, standby.height, (ctx) => paintStandby(ctx, spent));
   paintArt(scene, REBOOT_TEX.ring, ring.width, ring.height, paintRisenRing);
   for (const kind of new Set(kinds)) paintArt(scene, REBOOT_TEX.fallen(kind), fallen.width, fallen.height, (ctx) => paintFallen(scene, ctx, kind));

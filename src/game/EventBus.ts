@@ -10,6 +10,7 @@ import type { StatusEffect } from './core/immunity';
 import type { OutbreakId } from './core/outbreaks';
 import type { ElementType } from './core/plants';
 import type { CarriedPower, PowerBlocker, PowerId } from './core/powers';
+import type { RebootFightStage } from './core/rebootFight';
 import type { RoundPhase } from './core/rounds';
 import type { RunnerGift } from './core/runners';
 import type { SeedPayout } from './core/seeds';
@@ -359,6 +360,11 @@ export interface BossInfo {
    * barra, de la primera a la ultima (la fraccion de vida a la que se cierra). Null si el jefe no pelea desde sus puertas.
    */
   doors: { stage: DoorFight['stage']; closed: number; at: readonly number[] } | null;
+  /**
+   * Sasser (T-101): si anda, cuenta o esta aturdido, y contando, lo que lleva cancelado el reinicio (de 0 a 1, a saltos: `CANCEL_STEPS` de
+   * `hud.ts`; fuera de la cuenta, 0). Null si el jefe no reinicia.
+   */
+  reboot: { stage: RebootFightStage; cancel: number } | null;
 }
 
 /**
@@ -471,6 +477,8 @@ export type InfoTone =
   // Code Red (T-089): el rosa de su espuma sobre granate.
   | 'codeRed'
   | 'nimda'
+  // Sasser (T-101): el ambar de sus farolillos sobre la noche.
+  | 'sasser'
   // Muro de hielo del poder (T-021).
   | 'iceWall'
   // Los abrojos de Ada (T-081): la chapa de sus estrellas.

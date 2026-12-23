@@ -861,6 +861,66 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [ui('drop_002', { rate: 0.7 }), ui('maximize_003', { rate: 0.8, delayMs: 60, gainDb: -6 })],
     ],
   },
+  sasserCount: {
+    about: 'Sasser se planta y enciende sus ocho luces (T-101): un interruptor gordo y un zumbido que sube. Suena con el primer tic, así que va por debajo',
+    pick: [
+      ui('switch_004', { rate: 0.6 }),
+      scifi('forceField_001', { rate: 0.9, delayMs: 40, lengthMs: 900, fadeInMs: 160, fadeOutMs: 460, gainDb: -7, lowpassHz: 2600 }),
+      digital('powerUp7', { rate: 0.55, delayMs: 60, lengthMs: 700, fadeOutMs: 360, gainDb: -12, lowpassHz: 1800 }),
+    ],
+    alternatives: [
+      [ui('switch_002', { rate: 0.5 }), ...[0, 1, 2, 3].map((i) => ui('glass_002', { rate: 0.7 + i * 0.09, delayMs: 80 + i * 90, gainDb: -9 }))],
+      [impact('impactPlate_heavy_001', { rate: 0.7, gainDb: -4 }), scifi('spaceEngineLow_002', { rate: 1.1, delayMs: 60, lengthMs: 800, fadeInMs: 120, fadeOutMs: 420, gainDb: -8, lowpassHz: 1400 })],
+    ],
+  },
+  sasserCancel: {
+    about: 'Le cancelan la cuenta a Sasser (T-101): un golpe seco, las bombillas que revientan y algo que se desinfla',
+    pick: [
+      impact('impactPunch_heavy_001', { rate: 0.8 }),
+      impact('impactGlass_heavy_002', { delayMs: 30, gainDb: -1 }),
+      impact('impactGlass_medium_001', { rate: 1.15, delayMs: 130, gainDb: -4 }),
+      impact('impactGlass_light_003', { rate: 1.2, delayMs: 220, gainDb: -6 }),
+      sfxr('womp', { delayMs: 300, gainDb: -8 }),
+    ],
+    alternatives: [
+      [impact('impactPlate_heavy_002', { rate: 0.8 }), impact('impactGlass_heavy_000', { delayMs: 20 }), sfxr('powerDown', { rate: 1.7, delayMs: 160, gainDb: -9 })],
+      [scifi('explosionCrunch_000', { rate: 1.1, lengthMs: 420, fadeOutMs: 260, gainDb: -5 }), impact('impactGlass_medium_003', { delayMs: 60 }), ui('error_004', { rate: 0.8, delayMs: 240, gainDb: -8 })],
+    ],
+  },
+  sasserRage: {
+    about: 'Sasser se enfurece (T-101): el zumbido de un transformador y un gruñido; desde ahora cuenta más seguido',
+    pick: [
+      sfxr('rage', { rate: 0.75, gainDb: -4, lowpassHz: 2400 }),
+      scifi('spaceEngineLow_002', { rate: 0.9, lengthMs: 1000, fadeInMs: 60, fadeOutMs: 560, gainDb: -5, lowpassHz: 1200 }),
+      ui('switch_004', { rate: 0.55, delayMs: 60 }),
+    ],
+    alternatives: [
+      [sfxr('alarmLow', { rate: 0.9, gainDb: -9, lowpassHz: 1800 }), ui('switch_004', { rate: 0.5 }), ui('switch_004', { rate: 0.6, delayMs: 180 })],
+      [sfxr('furnace', { rate: 1.1, gainDb: -3 }), impact('impactBell_heavy_001', { rate: 0.6, delayMs: 80, lengthMs: 900, fadeOutMs: 560, gainDb: -8 })],
+    ],
+  },
+  sasserTalk: {
+    about: 'Sasser habla en su bocadillo (T-101): tres sílabas graves que bajan, tranquilas, de quien da las buenas noches',
+    pick: [sfxr('voiceLow', { rate: 1.2, lowpassHz: 1800 }), sfxr('voiceLow', { rate: 1, delayMs: 140, gainDb: -1, lowpassHz: 1500 }), sfxr('voiceLow', { rate: 0.8, delayMs: 300, gainDb: -3, lowpassHz: 1200 })],
+    alternatives: [
+      [sfxr('voicePorter', { rate: 0.7, lowpassHz: 1600 }), sfxr('voicePorter', { rate: 0.58, delayMs: 170, gainDb: -2, lowpassHz: 1300 })],
+      [sfxr('voiceLow', { rate: 1.05 }), sfxr('voiceLow', { rate: 0.85, delayMs: 170, gainDb: -2 }), ui('tick_002', { rate: 0.7, delayMs: 60, gainDb: -8 })],
+    ],
+  },
+  sasserDefeated: {
+    about: 'Cae Sasser (T-101): se le apagan las luces una a una, un bostezo que baja y se echa a dormir',
+    // A la vez que se ve (`SasserView.die`): una luz cada 120 ms.
+    pick: [
+      impact('impactPunch_heavy_002', { rate: 0.7, gainDb: -2 }),
+      ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => ui('glass_002', { rate: 1 - i * 0.07, delayMs: 120 + i * 120, gainDb: -8 })),
+      sfxr('powerDown', { rate: 0.75, delayMs: 260, gainDb: -7, lowpassHz: 1800 }),
+      impact('impactSoft_heavy_001', { rate: 0.6, delayMs: 1240, gainDb: -3 }),
+    ],
+    alternatives: [
+      [impact('impactGlass_heavy_001', { gainDb: -3 }), digital('phaserDown3', { rate: 0.5, delayMs: 160, gainDb: -8, lowpassHz: 1800 }), sfxr('voiceLow', { rate: 0.6, delayMs: 900, gainDb: -4, lowpassHz: 900 })],
+      [ui('switch_004', { rate: 0.5 }), sfxr('womp', { rate: 0.7, delayMs: 160, gainDb: -4 }), ...[0, 1, 2].map((i) => impact('impactBell_heavy_002', { rate: 1.3 - i * 0.22, delayMs: 520 + i * 260, lengthMs: 420, fadeOutMs: 300, gainDb: -10 }))],
+    ],
+  },
   nimdaKnock: {
     about: 'Nimda va a asomarse (T-094): tres toques secos desde dentro, «toc, toc, toc», medio segundo antes',
     pick: [impact('impactWood_medium_002', { rate: 0.85 }), impact('impactWood_medium_002', { rate: 0.85, delayMs: 140, gainDb: -1 }), impact('impactWood_medium_001', { rate: 0.8, delayMs: 280 })],

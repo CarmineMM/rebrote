@@ -1,6 +1,6 @@
 /**
  * La escena "Aspecto" de las propuestas de los jefes (`/proposals/jefes.html`), separada de `bossLabScenes.ts` en T-065. Pone
- * las de Nimda (T-094, en `nimdaLooks.ts`), Code Red (T-089), Chernobyl (T-080), Melissa (T-065), Michelangelo (T-056), Morris (T-042) o los jefes de antes sobre el tablero de verdad y con las vistas del
+ * las de Sasser (T-101, en `sasserLooks.ts`), Nimda (T-094, en `nimdaLooks.ts`), Code Red (T-089), Chernobyl (T-080), Melissa (T-065), Michelangelo (T-056), Morris (T-042) o los jefes de antes sobre el tablero de verdad y con las vistas del
  * juego, cada una haciendo lo suyo cada poco para compararlas. Solo con `npm run dev`; sus textos van en espanol sin `src/i18n/`.
  */
 import * as Phaser from 'phaser';
@@ -24,6 +24,7 @@ import { MorrisView } from '../game/view/morrisView';
 import { QUALITY_PROFILES, type QualityProfile } from '../game/view/quality';
 import { text } from '../i18n';
 import { NIMDA_LOOKS, NimdaLooks } from './nimdaLooks';
+import { SASSER_LOOKS, SasserLooks } from './sasserLooks';
 import { BOSS_LAB_SCENES, LABEL_STYLE, bossView, hopInPlace, makeBoss, prepare, type BossLabData, type BossLookShow, type LabBossView } from './bossLabKit';
 
 /**
@@ -76,8 +77,9 @@ const CODE_RED_CYCLE = ['wave', 'low', 'high', 'bite', 'rage', 'calm'] as const;
 export class BossLooksScene extends Phaser.Scene {
   private quality: QualityProfile = QUALITY_PROFILES.high;
   private zoom = false;
-  private show: BossLookShow = 'nimda';
-  private nimda: NimdaLooks | null = null;
+  private show: BossLookShow = 'sasser';
+  /** Las galerias con archivo propio (Sasser y Nimda): se mueven solas. */
+  private own: SasserLooks | NimdaLooks | null = null;
   private ambience?: Ambience;
   private walkers: Array<{ enemy: Enemy; view: LabBossView; stride: number; anchor: number }> = [];
   private veilMs = 0;
@@ -90,8 +92,8 @@ export class BossLooksScene extends Phaser.Scene {
   init(data: Partial<BossLabData & { show: BossLookShow }>): void {
     this.quality = QUALITY_PROFILES[data.quality ?? 'high'];
     this.zoom = data.zoom ?? false;
-    this.show = data.show ?? 'nimda';
-    this.nimda = null;
+    this.show = data.show ?? 'sasser';
+    this.own = null;
     this.walkers = [];
     this.veilMs = 0;
     this.broodMs = 0;
@@ -113,11 +115,11 @@ export class BossLooksScene extends Phaser.Scene {
   private codeRedStep = 0;
 
   create(): void {
-    if (this.show === 'nimda') {
-      const focus = perspective.toScreen({ x: NIMDA_LOOKS.x, y: 2.2 });
+    if (this.show === 'sasser' || this.show === 'nimda') {
+      const focus = perspective.toScreen({ x: this.show === 'sasser' ? SASSER_LOOKS.spots[0].x + 1.6 : NIMDA_LOOKS.x, y: 2.2 });
       const { ambience, fx } = prepare(this, this.quality, this.zoom ? { ...focus, factor: 1.3 } : null);
       this.ambience = ambience;
-      this.nimda = new NimdaLooks(this, fx, this.quality.renderScale);
+      this.own = this.show === 'sasser' ? new SasserLooks(this, fx, this.quality.renderScale) : new NimdaLooks(this, fx, this.quality.renderScale);
       return;
     }
     if (this.show === 'codeRed') {
@@ -413,7 +415,7 @@ export class BossLooksScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     this.ambience?.update(delta);
-    this.nimda?.update(delta);
+    this.own?.update(delta);
     // Los de Chernobyl hacen a la vez lo siguiente de su ciclo cada poco.
     if (this.show === 'chernobyl') {
       this.chernobylMs += delta;

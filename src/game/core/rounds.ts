@@ -14,7 +14,8 @@ import { doorCells, doorExit, doorsOpenAt, drawDoors, groupLanes, openDoors, typ
 import { enterByDoors, fightsAtDoors, stepDoorFight, type DoorFightEvent } from './doorFight';
 import { isGadgetKind } from './gadgets';
 import type { ElementType } from './plants';
-import { awaitsReboot, stepReboot, type Reboot, type RebootEvent } from './reboot';
+import { awaitsReboot, stepReboot, type Reboot } from './reboot';
+import { fightsByRebooting, newRebootFight, stepRebootFight, type RebootFight, type RebootFightEvent } from './rebootFight';
 import { researchLevelCap } from './research';
 import { rollRunners } from './runners';
 import { creditRound } from './seeds';
@@ -199,6 +200,8 @@ export interface RoundState {
   readonly doors: readonly Door[];
   /** La cuenta de Sasser en marcha (T-100) y las siluetas de quienes cayeron en ella; null si no esta contando. */
   readonly reboot: Reboot | null;
+  /** La pelea de Sasser (T-101), desde que sale en el combate final hasta que cae; null antes y en las demas rondas. */
+  readonly rebootFight: RebootFight | null;
 }
 
 /** Lo que paso con las rondas durante un paso. La vista lo anima; el estado ya esta cambiado. */
@@ -237,8 +240,8 @@ export type RoundEvent =
   | DoorEvent
   /** La pelea de Nimda en sus puertas (T-094, `doorFight.ts`). */
   | DoorFightEvent
-  /** El reinicio (T-100, `reboot.ts`): Sasser empieza a contar y, a cero, se levantan los que cayeron. */
-  | RebootEvent;
+  /** El reinicio (T-100, `reboot.ts`): Sasser empieza a contar y, a cero, se levantan los que cayeron. En su pelea (T-101), se le cancela. */
+  | RebootFightEvent;
 
 export interface RoundStep {
   readonly state: MatchState;
@@ -252,7 +255,7 @@ export function createRound(outbreak: OutbreakId, index = 0): RoundState {
   if (!Number.isInteger(index) || index < 0 || index >= roundCount(outbreak)) {
     throw new Error(`Ronda invalida: ${index} del brote ${outbreak}`);
   }
-  return { index, phase: 'prep', prepMs: ROUND_PREP.durationMs, elapsedMs: 0, released: 0, waiting: [], brood: null, tide: null, landing: null, doors: [], reboot: null };
+  return { index, phase: 'prep', prepMs: ROUND_PREP.durationMs, elapsedMs: 0, released: 0, waiting: [], brood: null, tide: null, landing: null, doors: [], reboot: null, rebootFight: null };
 }
 
 export function roundScript(outbreak: OutbreakId, index: number): RoundScript {
@@ -628,7 +631,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   /** La marea de Code Red (T-089), con su reloj, que corre como el de los gusanos de Morris. */
   let tide = round.tide;
   let tideMs = dt;
-  /** Lo que corre la pelea de Nimda (T-094). */
+  /** Lo que corre la pelea de Nimda (T-094) o la de Sasser (T-101). */
   let fightMs = dt;
   const waiting = [...round.waiting];
   const index = round.index;
@@ -669,12 +672,13 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
     if (exit) events.push({ type: 'doorUsed', cell: exit, enemyId: current.enemies[count].id });
   };
   // T-026: en la ronda del jefe, cuando el jefe ya salio y cayo, los grupos que faltan (sus refuerzos) ya no salen, ni lo que
-  // esperaba fuera (T-042), ni mas gusanos de Morris ni mas marea de Code Red.
+  // esperaba fuera (T-042), ni mas gusanos de Morris ni mas marea de Code Red. Con Sasser (T-101) se va su cuenta: nadie se levanta.
   if (bossFallen(outbreak, script, released, current.enemies)) {
     released = groups.length;
     waiting.length = 0;
     brood = null;
     tide = null;
+    round = { ...round, reboot: null, rebootFight: null };
   }
   // T-065 (ML-08): un grito que se adelanta a su grupo (la corneta de Melissa) suena en cuanto llega su hora, aunque el grupo aun
   // no salga. Los de la escolta suenan al salir su grupo, abajo.
@@ -706,7 +710,8 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       tide = newTide();
       tideMs = elapsedMs - group.atMs;
     }
-    if (fightsAtDoors(group.kind)) fightMs = elapsedMs - group.atMs;
+    if (fightsByRebooting(group.kind)) round = { ...round, rebootFight: newRebootFight() };
+    if (fightsAtDoors(group.kind) || fightsByRebooting(group.kind)) fightMs = elapsedMs - group.atMs;
     released++;
   }
   // Los gusanos de Morris (MR-07): mientras vive, uno cada poco por turnos en los cinco carriles, con los niveles de la ronda.
@@ -735,8 +740,8 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   for (const { kind, lane } of fight.troops) {
     if (current.enemies.length < CROWD.max) release({ kind, lane, level: rollLevel(), haste, door: true });
   }
-  // El reinicio de Sasser (T-100): corre su cuenta y, a cero, se levantan las siluetas.
-  const rebooting = stepReboot({ ...current, round }, script.reboots ?? [], before, elapsedMs, spawnX);
+  // El reinicio de Sasser (T-100): corre su cuenta y, a cero, se levantan las siluetas. En su combate (T-101), la lleva su pelea.
+  const rebooting = round.rebootFight ? stepRebootFight({ ...current, round }, Math.min(dt, fightMs), spawnX) : stepReboot({ ...current, round }, script.reboots ?? [], before, elapsedMs, spawnX);
   [current, round] = [rebooting.state, rebooting.state.round];
   events.push(...rebooting.events);
   round = { ...round, elapsedMs, released, waiting, brood, tide };
@@ -756,7 +761,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       events.push({ type: 'roundStarted', index: round.index });
     } else {
       events.push({ type: 'roundCleared', index: round.index, seeds: 0, bonus: 0 });
-      round = { ...round, phase: 'won', brood: null, tide: null, doors: [], reboot: null };
+      round = { ...round, phase: 'won', brood: null, tide: null, doors: [], reboot: null, rebootFight: null };
       events.push({ type: 'won' });
     }
     // T-042: la sobrecarga no pasa a la preparacion siguiente.

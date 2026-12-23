@@ -63,8 +63,8 @@ describe('brote 8 con su jefe (T-087 y T-089)', () => {
     ]);
   });
 
-  it('el aviso de beta ya no sale al vencerlo: desde T-094 el ultimo brote es el de Nimda', () => {
-    expect(lastOutbreak()).toBe('nimda');
+  it('el aviso de beta ya no sale al vencerlo: desde T-101 el ultimo brote es el de Sasser', () => {
+    expect(lastOutbreak()).toBe('sasser');
   });
 
   it('empieza con 700 monedas y trae todo lo de los anteriores, sin nada nuevo', () => {

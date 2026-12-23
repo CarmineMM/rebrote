@@ -16,6 +16,7 @@ import { isOutbreakId, roundCount, type OutbreakId } from './core/outbreaks';
 import { isBaseLevel } from './core/baseLevel';
 import { isUpgrades } from './core/workshop';
 import { isReboot } from './core/reboot';
+import { isRebootFight } from './core/rebootFight';
 import { isResearchList } from './core/research';
 import { isJobs } from './core/refuge';
 import { isBoxerHelp } from './core/boxerHelp';
@@ -75,8 +76,10 @@ export const SAVE_KEY = 'partida';
  * una (`Waiting.door`). La 36 (T-094), Nimda: su pelea en las puertas (`Enemy.doorFight`); el brote 9 deja de estar en preparacion: con
  * ella se descartan tambien las del brote 9 sin jefe. La 37 (T-098), quien dispara cada escupitajo (`Spit.by`).
  * La 38 (T-100), el reinicio: la cuenta de Sasser con sus siluetas (`RoundState.reboot`) y quien ya se levanto una vez (`Enemy.risen`).
+ * La 39 (T-101), la pelea de Sasser (`RoundState.rebootFight`); el brote 10 deja de estar en preparacion: con ella se descartan tambien
+ * las del brote 10 sin jefe.
  */
-export const SAVE_VERSION = 38;
+export const SAVE_VERSION = 39;
 
 export interface SavedGame {
   readonly version: number;
@@ -403,7 +406,8 @@ function isRound(value: unknown, outbreak: OutbreakId): boolean {
     isNullOr(value.tide, isTide) &&
     isNullOr(value.landing, isCell) &&
     isDoorList(value.doors) &&
-    isNullOr(value.reboot, isReboot)
+    isNullOr(value.reboot, isReboot) &&
+    isNullOr(value.rebootFight, (fight) => isRebootFight(fight, value.reboot !== null))
   );
 }
 

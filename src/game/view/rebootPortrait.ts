@@ -7,8 +7,6 @@ import type { Piece } from './portrait';
 import { REBOOT_SIZE } from './rebootArt';
 
 export const REBOOT_TEX = {
-  shade: 'reboot-sasser-shade',
-  lantern: (lit: boolean) => `reboot-lantern-${lit ? 'lit' : 'out'}`,
   standby: (spent: boolean) => `reboot-standby${spent ? '-spent' : ''}`,
   ring: 'reboot-risen-ring',
   fallen: (kind: EnemyKind) => `reboot-fallen-${kind}`,

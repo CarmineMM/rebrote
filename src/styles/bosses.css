@@ -424,6 +424,61 @@
   .boss-door.is-shut i::before, .boss-door.is-shut i::after { width: 16px; height: 3px; margin: -2px 0 0 -9px; }
 }
 
+/* ---------- Sasser (T-101): la noche y el ambar de sus farolillos. Debajo, lo que falta para cancelarle la cuenta ---------- */
+.round-info.is-boss-sasser .round-seed.is-boss {
+  border-radius: 50%; background: radial-gradient(circle at 50% 45%, #6b6780, #2b2740 70%); border-color: #140e2b;
+}
+.round-info.is-boss-sasser .round-seed.is-boss.is-current { background: radial-gradient(circle at 45% 38%, #fffbea, #ffc24d 55%, #d98a1f); border-color: #4a2d08; box-shadow: 0 0 7px rgba(255, 194, 77, 0.9); }
+.round-info.is-boss-sasser .round-seed.is-boss.is-done { background: radial-gradient(circle at 35% 30%, #fff6c0, #ffd23f 55%, #d1920f); border-color: #6b4505; box-shadow: none; }
+.boss-bar.is-sasser {
+  --boss-edge: #8f7fd6; --boss-light: #e9e4ff; --boss-mid: #8f7fd6; --boss-dark: #46367f; --lamp: #ffc24d;
+  background: linear-gradient(180deg, rgba(43, 33, 86, 0.95), rgba(20, 14, 43, 0.95));
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.boss-bar.is-sasser .boss-label strong { color: #fff0c8; text-shadow: 0 2px 0 #140e2b; }
+.boss-bar.is-sasser .boss-phase { color: #cfc4ff; font-weight: 800; }
+.boss-bar.is-sasser.is-enraged { --boss-edge: #a98bff; --boss-mid: #a06ff0; --boss-dark: #4e2a8f; animation: boss-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+/* Cuenta: se enciende entera. Es el momento de pegarle. */
+.boss-bar.is-sasser.is-reboot-count { --boss-edge: var(--lamp); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 20px rgba(255, 194, 77, 0.55); }
+.boss-bar.is-sasser.is-reboot-count .boss-phase { color: #ffe09a; }
+/* Aturdido: las luces, reventadas. */
+.boss-bar.is-sasser.is-reboot-stun { --boss-edge: #fff0c8; }
+.boss-bar.is-sasser.is-reboot-stun .boss-phase { color: #fff0c8; }
+/* El medidor: un canal que solo se enciende mientras cuenta, con el simbolo de encender al final. */
+.boss-cancel {
+  position: relative; height: 10px; margin: 2px 9px 0 0; border-radius: 999px; border: 2px solid #140e2b; background: rgba(207, 196, 255, 0.14);
+  opacity: 0.45; transition: opacity 0.25s;
+}
+.boss-cancel-fill {
+  position: absolute; inset: 0 auto 0 0; width: var(--cancel); border-radius: inherit;
+  background: linear-gradient(180deg, #fffbea, var(--lamp) 55%, #d98a1f); transition: width 0.16s ease-out;
+}
+.boss-cancel-off {
+  position: absolute; top: 50%; right: -11px; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; border: 2px solid #140e2b;
+  background: linear-gradient(#2b2156, #2b2156) 50% 3px / 2.5px 6px no-repeat, radial-gradient(circle, transparent 3px, #2b2156 3.4px 5px, transparent 5.4px), #8d84b8;
+}
+.boss-bar.is-reboot-count .boss-cancel, .boss-bar.is-reboot-stun .boss-cancel { opacity: 1; }
+.boss-bar.is-reboot-count .boss-cancel-off { background-color: var(--lamp); animation: boss-lamp 0.5s ease-in-out infinite alternate; }
+.boss-bar.is-reboot-stun .boss-cancel { animation: boss-cancelled 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.boss-bar.is-reboot-stun .boss-cancel-off { background-color: #6b6780; }
+@keyframes boss-lamp { to { box-shadow: 0 0 10px #ffd98a; transform: scale(1.14); } }
+@keyframes boss-cancelled { 30% { transform: scale(1.03, 1.7); filter: brightness(1.7); } }
+.app.is-paused .boss-cancel-off { animation-play-state: paused; }
+/* Cara en miniatura: el gusano de noche con su gorro de dormir y la borla encendida. */
+.boss-bar.is-sasser .boss-face { width: 32px; height: 30px; border-radius: 50%; border-color: #140e2b; background: radial-gradient(circle at 36% 38%, #a194ee, #5f4ea6 55%, #332670); }
+.boss-bar.is-sasser .boss-face::before {
+  inset: -6px auto auto -4px; width: 34px; height: 15px; border-radius: 60% 60% 6px 6px;
+  background:
+    radial-gradient(circle at 4px 11px, var(--lamp) 3.2px, #140e2b 3.6px 4.6px, transparent 5px), linear-gradient(180deg, transparent 0 9.5px, #e9ecff 9.5px 14px, transparent 14px),
+    linear-gradient(100deg, transparent 5px, #8fa4f0 5.5px, #4a5cc0 80%, transparent 81%);
+}
+.boss-bar.is-sasser .boss-face::after {
+  top: 13px; left: 7px; width: 5px; height: 6px; border-radius: 50%; background: #ffffff; box-shadow: 10px 0 0 #ffffff;
+  animation: boss-blink 3.4s steps(1) infinite;
+}
+.boss-bar.is-sasser.is-reboot-count .boss-face::after { background: var(--lamp); box-shadow: 10px 0 0 var(--lamp), 0 0 6px var(--lamp); animation: none; }
+@media (max-height: 560px) { .boss-cancel { height: 8px; } .boss-cancel-off { width: 14px; height: 14px; margin-top: -7px; right: -9px; } }
+
 /* ---------- Sobrecarga (T-042): medidor de memoria de una maquina de 1988, bajo la ronda, en el brote 4 ---------- */
 .overload-bar {
   --overload-color: #39ff88;

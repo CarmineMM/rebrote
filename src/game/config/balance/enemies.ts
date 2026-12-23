@@ -439,6 +439,25 @@ export const ENEMIES = {
     halfLength: 0.6,
   },
   /**
+   * Sasser, el Reinicio (T-101; SS-06 a SS-08 cerradas por Carmine el 23 dic 2026), jefe del brote 10. Entra en la ultima ronda tras su
+   * escolta y anda recto; lo para lo que toca, y lo muerde. Cada poco se para y cuenta (`SASSER` en `bosses.ts`, `rebootFight.ts`). Si cruza
+   * el jardin, se pierde la partida. PROVISIONAL (docs/specs/15-brote-10-sasser.md).
+   */
+  sasser: {
+    reward: 0,
+    /** SS-08: 45 000; 49 500 con la fuerza de todos. */
+    hp: 45_000,
+    /** SS-08: casillas por segundo, y solo entre cuenta y cuenta. */
+    speed: 0.05,
+    attack: 'bite',
+    /** SS-08: muerde como un Lid de nivel 1. Lo vigila un test. */
+    biteDamage: 265,
+    biteIntervalMs: 1000,
+    firstBiteMs: 600,
+    reach: 0.85,
+    halfLength: 0.7,
+  },
+  /**
    * El Brick (T-079, BK-01 a BK-06), la tropa del brote 7: lentisimo, durisimo y con un escudo delante que para la mitad de
    * las semillas (`BRICK`). Muerde lo sembrado como las demas, despacio. Las tropas que lo alcanzan se ponen a cubierto detras
    * (`COVER`). No se oculta, no salta y no deja copia (BK-06). PROVISIONAL (docs/specs/11-brote-7-chernobyl.md).
