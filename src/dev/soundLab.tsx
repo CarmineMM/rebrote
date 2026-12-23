@@ -16,6 +16,7 @@ import { BOARD } from '../game/config/balance';
 import { spawnEnemy, stepCombat, type CombatEvent } from '../game/core/combat';
 import { createMatch, createPlant } from '../game/core/match';
 import { createShooter } from '../game/core/plants';
+import { chosenIndex, currentChoices, withChoice, type Choices } from './soundChoices';
 import './soundLab.css';
 
 interface CatalogFile {
@@ -82,13 +83,13 @@ function groups(): Array<{ title: string; ids: SfxId[] }> {
   return rest.length > 0 ? [...GROUPS, { title: 'Otros', ids: rest }] : GROUPS;
 }
 
-const CHOICES_KEY = 'rebrote.sonidos.elecciones';
-
-/** Eleccion de cada efecto: 0 el elegido, 1 en adelante una alternativa. */
-type Choices = Partial<Record<SfxId, number>>;
+const CHOICES_KEY = 'rebrote.sonidos.elegidos';
+/** La clave de antes: guardaba el numero de la alternativa, que ya no se sabe a que sonido apuntaba. Se borra. */
+const OLD_CHOICES_KEY = 'rebrote.sonidos.elecciones';
 
 function loadChoices(): Choices {
   try {
+    localStorage.removeItem(OLD_CHOICES_KEY);
     return JSON.parse(localStorage.getItem(CHOICES_KEY) ?? '{}') as Choices;
   } catch {
     return {};
@@ -111,7 +112,10 @@ function SoundLab() {
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}audio-lab/candidatos/catalogo.json`)
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error('sin catalogo'))))
-      .then((data: { sounds: CatalogSound[] }) => setCatalog(data.sounds))
+      .then((data: { sounds: CatalogSound[] }) => {
+        setCatalog(data.sounds);
+        setChoices((current) => currentChoices(current, data.sounds));
+      })
       .catch(() => setMissing(true));
     const timer = window.setInterval(() => {
       setReady(sfx.ready);
@@ -177,15 +181,15 @@ function SoundLab() {
     });
   };
 
-  const choose = (id: SfxId, index: number) => setChoices((current) => ({ ...current, [id]: index }));
+  const choose = (id: SfxId, index: number) => {
+    const sound = byId.get(id);
+    if (sound) setChoices((current) => withChoice(current, sound, index));
+  };
 
   const summary = () =>
-    SFX_IDS.filter((id) => (choices[id] ?? 0) !== 0)
-      .map((id) => {
-        const sound = byId.get(id);
-        const index = choices[id] ?? 0;
-        return `${id}: alternativa ${index} (${sound?.alternatives[index - 1]?.source ?? '?'})`;
-      })
+    SFX_IDS.map((id) => ({ id, index: chosenIndex(choices, byId.get(id)) }))
+      .filter(({ index }) => index > 0)
+      .map(({ id, index }) => `${id}: alternativa ${index} (${choices[id]})`)
       .join('\n') || 'Me quedo con todos los elegidos.';
 
   const copy = async () => {
@@ -238,7 +242,7 @@ function SoundLab() {
           {group.ids.map((id) => {
             const spec = SFX[id];
             const sound = byId.get(id);
-            const chosen = choices[id] ?? 0;
+            const chosen = chosenIndex(choices, sound);
             return (
               <article key={id} className="lab-sound">
                 <div className="lab-title">

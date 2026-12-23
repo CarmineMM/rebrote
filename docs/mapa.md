@@ -96,6 +96,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `shooterLab.css`: Galeria de propuestas de la disparadora (T-016): solo en desarrollo.
 - `shooterLab.tsx`: Galeria de propuestas de la disparadora (T-016, fase 1): `npm run dev` y abrir `/proposals/disparadoras.html`.
 - `shooterLabScenes.ts`: Escenas de la galeria de propuestas de la disparadora (T-016, fase 1): solo con `npm run dev`, en `/proposals/disparadoras.html`.
+- `soundChoices.ts`: Las elecciones de la pagina de sonidos (`soundLab.tsx`): con que alternativa de cada efecto se queda Carmine.
 - `soundLab.css`: Pagina de prueba de los sonidos (T-014): solo en desarrollo.
 - `soundLab.tsx`: Pagina de prueba de los efectos de sonido (T-014, S-02): `npm run dev` y abrir `/tests/sonidos.html`.
 - `variantLab.tsx`: Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02; T-063, B6-02; T-078, B7-02; T-087, CR-04; T-092, NI-04): `npm run dev` y abrir `/proposals/variantes.html`.
