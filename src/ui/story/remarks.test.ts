@@ -135,10 +135,10 @@ describe('se acerca la torre (T-090)', () => {
   it('dicen lo del guion en los dos idiomas', () => {
     const say = (language: 'es' | 'en', outbreak: OutbreakId) =>
       (REMARKS[outbreak] ?? []).filter((remark) => outbreak !== 'chernobyl' || remark.round > 2).map((remark) => remarkText(text(language), outbreak, remark, null));
-    expect(say('es', 'chernobyl')).toEqual(['¿Veis la torre? Hace nada la tapaba con el pulgar. Hoy ya no.', 'Cada vez hay más cables por el suelo. Y todos van hacia allí.']);
+    expect(say('es', 'chernobyl')).toEqual(['¿Ven la torre? Hace poco la tapaba con el pulgar. Hoy ya no.', 'Cada vez hay más cables por el suelo. Y todos van hacia allí.']);
     expect(say('es', 'codeRed')).toEqual([
       'A estos el hielo ni les hace tiritar. Yo probaría con fuego.',
-      'Ya se oye la torre. Zumba como una nevera vieja.',
+      'Ya se oye la torre. Zumba como un motor viejo.',
       'Si ella está ahí arriba, ya sabe que venimos.',
       'Que lo sepa. Después de este, llamamos a su puerta.',
     ]);

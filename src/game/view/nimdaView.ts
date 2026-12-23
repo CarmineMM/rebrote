@@ -280,7 +280,7 @@ export class NimdaView implements EnemyView {
     this.frosted();
   }
 
-  /** Derrotado: "Cerrad... al salir...". Da una vuelta sobre si mismo, se encoge y solo quedan unas llaves que brillan. */
+  /** Derrotado: "Cierren... al salir...". Da una vuelta sobre si mismo, se encoge y solo quedan unas llaves que brillan. */
   die(): void {
     this.say(text().nimda.die, 3000, true);
     this.stop();

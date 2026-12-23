@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.33.13 | 23 dic 2026 | T-103 | Español neutro: ningún texto usa jergas de un país ("equipo" por "ordenador", "¡furioso!" por "¡enfadado!") y Boxer habla siempre de "ustedes". Patty y Ada siguen con su español de España. Dos tests avisan si vuelve a colarse. |
 | 0.33.12 | 23 dic 2026 | — | Música nueva para la ciudad destruida, elegida de oído por Carmine: «Gloom Horizon», lúgubre, en las rondas desde el brote 10, y «Darkling», de suspense, para sus jefes, que ya no suenan como los de siempre. Las dos, de Kevin MacLeod. |
 | 0.33.11 | 23 dic 2026 | — | Cuatro sonidos elegidos de oído por Carmine: el golpe en la tapa de Lid, de pico; el apagón de Sasser, un golpe grave que se encoge y se abre; y vuelven los primeros de la bajamar de Code Red, con burbujas, y de Nimda a pie, con llaves y zapatitos. |
 | 0.33.10 | 23 dic 2026 | T-100 | El reinicio, en el brote 10 (`?brote=10`, rondas 5 a 7): Sasser asoma a contraluz, enciende ocho farolillos y se apaga uno por segundo. Lo que cae mientras cuenta deja su silueta y, a cero, se va la luz un segundo y se levanta con toda la vida, una sola vez y sin volver a pagar. Se puede sembrar encima. Las partidas a medias de antes no se cargan. |

@@ -1,6 +1,6 @@
 # [Textos] Español neutro: sin jergas, y Boxer con "ustedes"
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.33.13)
 - **Prioridad:** Media
 - **Tamaño estimado:** S (orientativo)
 - **Depende de:** ninguna
@@ -38,7 +38,9 @@ Cerrado por Carmine el 23 dic 2026: Boxer, en español latino neutro; sin jergas
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | TX-01 | ¿Patty y Ada siguen con "vosotros"? | **Cerrada (23 dic 2026):** a) sí: va con su acento de España, y es forma de hablar, no jerga | Cerrada | **Carmine (23 dic 2026)** |
-| TX-02 | Las frases de las tablas | Aceptar o cambiar | Aceptar | Carmine |
+| TX-02 | Las frases de las tablas | **Cerrada (23 dic 2026):** aceptadas todas | Cerrada | **Carmine (23 dic 2026)** |
+| TX-03 | "Vosotros" en tres jefes, visto en el repaso | **Cerrada (23 dic 2026):** solo cambia Nimda, que ya hablaba de "ustedes": "Cierren... al salir...". Morris ("contaros") y Michelangelo ("¡cantad!") se quedan | Cerrada | **Carmine (23 dic 2026)** |
+| TX-04 | Dos frases más del repaso | **Cerrada (23 dic 2026):** el título de la llegada a la torre pasa a "Llegamos", y Ada dice "madera, cuerda y resortes" | Cerrada | **Carmine (23 dic 2026)** |
 
 ### Boxer
 
@@ -80,25 +82,25 @@ Cerrado por Carmine el 23 dic 2026: Boxer, en español latino neutro; sin jergas
 
 ### Textos
 
-- [ ] Las frases de las tablas están cambiadas según TX-02.
-- [ ] Las frases con "vosotros" de Patty y Ada siguen como estaban (TX-01).
-- [ ] Ninguna frase de Boxer lleva "vosotros", "os" ni sus verbos, tampoco en tours, avisos y el Refugio.
-- [ ] Ningún personaje usa jergas de un país, ni de España ni de América.
-- [ ] Las seis frases de la rebelión siguen letra por letra como estaban.
-- [ ] Todo cabe donde iba: comentarios de 80 caracteres como mucho, y la franja y las viñetas a 568 × 320.
-- [ ] Elk Cloner sigue rimando.
+- [x] Las frases de las tablas están cambiadas según TX-02.
+- [x] Las frases con "vosotros" de Patty y Ada siguen como estaban (TX-01).
+- [x] Ninguna frase de Boxer lleva "vosotros", "os" ni sus verbos, tampoco en tours, avisos y el Refugio.
+- [x] Ningún personaje usa jergas de un país, ni de España ni de América.
+- [x] Las seis frases de la rebelión siguen letra por letra como estaban.
+- [x] Todo cabe donde iba: comentarios de 80 caracteres como mucho, y la franja y las viñetas a 568 × 320.
+- [x] Elk Cloner sigue rimando.
 
 ### Que no vuelva
 
-- [ ] Un test falla si una frase de Boxer lleva formas de "vosotros". Mira quién habla en `STORIES` y `REMARKS`.
-- [ ] Un test falla si sale en `es.ts` una palabra de una lista corta: "coger" y sus formas, "pillar" y sus formas, "ordenador", "guay", "mola". "Recoger", "vale para" y "vale más" no cuentan.
-- [ ] `docs/guias/idiomas.md` dice cómo habla cada uno y qué palabras se evitan, con su alternativa.
+- [x] Un test falla si una frase de Boxer lleva formas de "vosotros". Mira quién habla en `STORIES` y `REMARKS`.
+- [x] Un test falla si sale en `es.ts` una palabra de una lista corta: "coger" y sus formas, "pillar" y sus formas, "ordenador", "guay", "mola". "Recoger", "vale para" y "vale más" no cuentan.
+- [x] `docs/guias/idiomas.md` dice cómo habla cada uno y qué palabras se evitan, con su alternativa.
 
 ### Calidad
 
-- [ ] `04-historia.md` lleva los guiones nuevos.
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Versión subida (regla 12: parche) y línea nueva en `CHANGELOG.md`.
+- [x] `04-historia.md` lleva los guiones nuevos.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Versión subida (regla 12: parche) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 

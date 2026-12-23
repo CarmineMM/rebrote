@@ -196,8 +196,8 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
 
   it('Boxer llama al jugador por su nombre al proponer salir; sin nombre, la frase se lee igual', () => {
     const [pots] = STORIES.morrisDown;
-    expect(stepText(text('es'), 'morrisDown', pots, 'Carmine')).toContain('¡Coge las macetas, Carmine, que nos vamos de excursión!');
-    expect(stepText(text('es'), 'morrisDown', pots, null)).toContain('¡Coge las macetas, que nos vamos de excursión!');
+    expect(stepText(text('es'), 'morrisDown', pots, 'Carmine')).toContain('¡Agarra las macetas, Carmine, que nos vamos de excursión!');
+    expect(stepText(text('es'), 'morrisDown', pots, null)).toContain('¡Agarra las macetas, que nos vamos de excursión!');
     expect(stepText(text('en'), 'morrisDown', pots, 'Carmine')).toContain('Grab the flowerpots, Carmine, ');
     expect(stepText(text('en'), 'morrisDown', pots, null)).toContain('Grab the flowerpots, we');
   });

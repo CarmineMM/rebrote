@@ -154,7 +154,7 @@ describe('ficha de un enemigo', () => {
     expect(stat(info, 'Recompensa')).toBeUndefined();
     const angry = enemyInfo({ ...boss, hp: 1000, jumpsUsed: CREEPER.jumpAt.length });
     expect(angry.subtitle).toBe('Jefe del brote 1 · fase 2');
-    expect(angry.tags[0]).toEqual({ text: '¡Enfadado!', tone: 'alert' });
+    expect(angry.tags[0]).toEqual({ text: '¡Furioso!', tone: 'alert' });
     expect(stat(angry, 'Próximo salto')?.value).toBe('Ya no salta más');
   });
 

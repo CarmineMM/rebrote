@@ -81,7 +81,7 @@ Aceptado por Carmine el 15 dic 2026:
 
 - **Qué significa que confíe.** Ada ya viaja con ellos y ya les dio la ballesta, así que la frase abre algo más: **no estaba sola.** En su taller escondía a gente, y no pensaba contárselo a dos desconocidos. Eso contesta a H-18 (de dónde sale Ada) sin hablar de su familia.
 - **Adónde va esa gente:** al Invernadero. El camino hasta allí ya está limpio: lo acaban de limpiar ellos al vencer a Michelangelo y a Melissa. Eso contesta a H-17: el Invernadero es la casa a la que vuelven entre brotes, y desde aquí crece.
-- **Guion** (viñetas al vencer a Melissa por primera vez; el juego está en español de España, así que "ustedes" pasa a "vosotros"):
+- **Guion** (viñetas al vencer a Melissa por primera vez; Ada habla español de España, así que "ustedes" pasa a "vosotros"):
 
 | # | Quién (cara) | Frase |
 |---|---|---|
@@ -89,7 +89,7 @@ Aceptado por Carmine el 15 dic 2026:
 | 2 | Ada (dudosa) | "Creo que puedo confiar en vosotros. Hay algo que no os conté." |
 | 3 | Ada (normal) | "No estaba sola en el taller. Escondo a gente. Poca, y cansada de esconderse." |
 | 4 | Patty (contenta) | "En el Invernadero hay sitio. Y el camino hasta allí ya está limpio." |
-| 5 | Boxer (normal) | "Más manos. Falta nos hacen." |
+| 5 | Boxer (normal) | "Más manos. Nos hacen falta." |
 | 6 | Ada (contenta) | "Entonces os los mando. Buscadles algo que hacer, que se aburren enseguida." |
 
 - Después se abre **el Refugio** en el Invernadero, con los 3 primeros supervivientes.
