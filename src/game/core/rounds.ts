@@ -10,6 +10,7 @@ import type { Cell } from './board';
 import { enemyPower, isAsleep, isBoss, isDefeated, rollEnemyLevel, sneaks, spawnEnemy, type Enemy, type EnemyKind } from './combat';
 import type { CardId, MatchState } from './match';
 import { outbreakIndex, outbreakScript, outbreaksBefore, roundCount, type OutbreakId } from './outbreaks';
+import { doorCells, doorExit, doorsOpenAt, drawDoors, groupLanes, openDoors, type Door, type DoorEvent, type DoorPlan } from './doors';
 import { isGadgetKind } from './gadgets';
 import type { ElementType } from './plants';
 import { researchLevelCap } from './research';
@@ -89,6 +90,11 @@ export interface RoundGroup {
   readonly atMs: number;
   readonly kind: EnemyKind;
   readonly lanes: readonly number[];
+  /**
+   * Por donde sale (T-093). Sin el, por el agujero de sus carriles. `'door'`, por las puertas de la ronda: `lanes` dice cuales, desde
+   * la 0. `'gap'`, por los carriles que se quedaron sin puerta (`groupLanes`).
+   */
+  readonly via?: 'door' | 'gap';
   /** Nivel fijo de sus enemigos (T-009: la escolta de Creeper). Sin el, al azar con los pesos de la ronda. */
   readonly level?: number;
   /** Velocidad de sus enemigos respecto a la normal, en vez de la de la ronda (T-009: la escolta va al paso de Creeper). */
@@ -133,6 +139,8 @@ export interface RoundScript {
    * ronda del brote 2 que trae algo que no es una planta ni una pieza que haya creado Patty.
    */
   readonly presenter?: Presenter;
+  /** Las puertas que se abren en el cesped (T-093): cuantas y en que columna. Sin ellas, todo sale por la derecha. */
+  readonly doors?: DoorPlan;
   readonly groups: readonly RoundGroup[];
 }
 
@@ -141,13 +149,15 @@ export type RoundPhase = 'prep' | 'attack' | 'won';
 
 /**
  * Un enemigo que tenia que salir cuando ya no cabia (T-042, MR-10: `CROWD.max` a la vez): espera fuera, en orden, y sale por
- * el agujero de su carril en cuanto hay sitio, con el nivel y el paso que le tocaron.
+ * el agujero de su carril en cuanto hay sitio, con el nivel y el paso que le tocaron; si era de una puerta (`door`, T-093), por
+ * ella o, si ya se cerro, por la derecha.
  */
 export interface Waiting {
   readonly kind: EnemyKind;
   readonly lane: number;
   readonly level: number;
   readonly haste: number;
+  readonly door: boolean;
 }
 
 /**
@@ -181,6 +191,8 @@ export interface RoundState {
    * preparacion y se ve marcada mientras dura (`chooseLanding`). Null en los demas brotes, en el ataque y si ya esta despierta.
    */
   readonly landing: Cell | null;
+  /** Las puertas de la ronda (T-093): marcadas desde la preparacion y abiertas en el ataque. Vacio en una ronda sin ellas. */
+  readonly doors: readonly Door[];
 }
 
 /** Lo que paso con las rondas durante un paso. La vista lo anima; el estado ya esta cambiado. */
@@ -214,7 +226,9 @@ export type RoundEvent =
   /** Empieza la preparacion y se agrieta la casilla `cell`, a la que saltara la estatua al empezar el ataque (T-056, MI-06). */
   | { readonly type: 'landingMarked'; readonly cell: Cell }
   /** La marea de Code Red (T-089): sus oleadas, sus avisos y sus cambios (`tide.ts`). */
-  | TideEvent;
+  | TideEvent
+  /** Las puertas en el cesped (T-093): marcarse, levantarse, abrirse, salir alguien y cerrarse (`doors.ts`). */
+  | DoorEvent;
 
 export interface RoundStep {
   readonly state: MatchState;
@@ -228,7 +242,7 @@ export function createRound(outbreak: OutbreakId, index = 0): RoundState {
   if (!Number.isInteger(index) || index < 0 || index >= roundCount(outbreak)) {
     throw new Error(`Ronda invalida: ${index} del brote ${outbreak}`);
   }
-  return { index, phase: 'prep', prepMs: ROUND_PREP.durationMs, elapsedMs: 0, released: 0, waiting: [], brood: null, tide: null, landing: null };
+  return { index, phase: 'prep', prepMs: ROUND_PREP.durationMs, elapsedMs: 0, released: 0, waiting: [], brood: null, tide: null, landing: null, doors: [] };
 }
 
 export function roundScript(outbreak: OutbreakId, index: number): RoundScript {
@@ -566,6 +580,12 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       round = { ...round, landing: chooseLanding(state, round.index, random) };
       if (round.landing) events.push({ type: 'landingMarked', cell: round.landing });
     }
+    // T-093: las puertas de la ronda se marcan a la vez. Su casilla sale del tablero de cada momento (`doorCell`).
+    const plan = roundScript(state.outbreak, round.index).doors;
+    if (plan && round.doors.length === 0) {
+      round = { ...round, doors: drawDoors(plan, random) };
+      events.push({ type: 'doorsMarked', cells: doorCells({ ...state, round }) });
+    }
     const prepMs = round.prepMs - dt;
     if (prepMs > 0) return { state: { ...state, round: { ...round, prepMs } }, spawned, events };
     dt = -prepMs;
@@ -577,7 +597,8 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       if (!landed.from) spawned.push(landed.statue);
       events.push({ type: 'statueLanded', enemyId: landed.statue.id, from: landed.from, to: round.landing, crushed: landed.crushed ? round.landing : null });
     }
-    round = { ...round, phase: 'attack', prepMs: 0, elapsedMs: 0, landing: null };
+    round = { ...round, phase: 'attack', prepMs: 0, elapsedMs: 0, landing: null, doors: openDoors(current, round.doors) };
+    if (round.doors.length > 0) events.push({ type: 'doorsRaised', cells: doorCells({ ...current, round }) });
   }
 
   const { outbreak } = state;
@@ -597,7 +618,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   const waiting = [...round.waiting];
   const index = round.index;
   /**
-   * Sale por el agujero de su carril si cabe (T-042, `CROWD`); si no, espera fuera. El jefe sale siempre. Michelangelo (T-056)
+   * Sale por el agujero de su carril, o por su puerta (T-093), si cabe (T-042, `CROWD`); si no, espera fuera. El jefe sale siempre. Michelangelo (T-056)
    * no sale: la estatua despierta donde esta (MI-05); solo si no estuviera, aparece ya despierta donde le tocaria.
    */
   const release = (next: Waiting) => {
@@ -618,8 +639,11 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
     }
     // Chernobyl (T-080) sale con su guardia de Bricks delante (CH-05): el primero de la fila, por el agujero.
     const count = current.enemies.length;
-    current = smelts(next.kind) ? spawnSmelter(current, next.lane, spawnX) : spawnEnemy(current, next.kind, next.lane, spawnX, undefined, next.haste, next.level);
+    const exit = next.door ? doorExit(round.doors, next.lane) : null;
+    const x = exit ? exit.col + 0.5 : spawnX;
+    current = smelts(next.kind) ? spawnSmelter(current, next.lane, spawnX) : spawnEnemy(current, next.kind, next.lane, x, undefined, next.haste, next.level);
     spawned.push(...current.enemies.slice(count));
+    if (exit) events.push({ type: 'doorUsed', cell: exit, enemyId: current.enemies[count].id });
   };
   // T-026: en la ronda del jefe, cuando el jefe ya salio y cayo, los grupos que faltan (sus refuerzos) ya no salen, ni lo que
   // esperaba fuera (T-042), ni mas gusanos de Morris ni mas marea de Code Red.
@@ -635,6 +659,9 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
     const at = group.shout ? group.atMs - shoutLeadMs(group.shout) : null;
     if (group.shout && at !== null && at < group.atMs && at > before && at <= elapsedMs) events.push({ type: 'shout', shout: group.shout });
   }
+  // T-093: las puertas se abren de par en par un poco antes de su primera tropa.
+  const opensAt = round.doors.length > 0 ? doorsOpenAt(groups) : null;
+  if (opensAt !== null && opensAt > before && opensAt <= elapsedMs) events.push({ type: 'doorsOpened', cells: doorCells({ ...current, round }) });
   // Lo que esperaba fuera sale antes que lo nuevo, en orden, mientras quepa. Con la marea baja (T-089) no sale nadie.
   while (waiting.length > 0 && current.enemies.length < CROWD.max && !isLowTide(tide)) {
     const next = waiting.shift() as Waiting;
@@ -643,9 +670,9 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   while (released < groups.length && groups[released].atMs <= elapsedMs) {
     const group = groups[released];
     if (group.shout && shoutLeadMs(group.shout) === 0) events.push({ type: 'shout', shout: group.shout });
-    for (const lane of group.lanes) {
+    for (const lane of groupLanes(group, round.doors)) {
       const level = group.level ?? rollLevel();
-      release({ kind: group.kind, lane, level, haste: group.haste ?? haste });
+      release({ kind: group.kind, lane, level, haste: group.haste ?? haste, door: group.via === 'door' });
     }
     // T-042: Morris empieza a soltar gusanos en cuanto sale. Lo que tarda el primero cuenta desde su hora en el guion.
     if (broods(group.kind)) {
@@ -664,7 +691,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
     brood = step.brood;
     for (const lane of step.lanes) {
       events.push({ type: 'brooded', lane });
-      release({ kind: MORRIS.brood.kind, lane, level: rollLevel(), haste });
+      release({ kind: MORRIS.brood.kind, lane, level: rollLevel(), haste, door: false });
     }
   }
   // La marea de Code Red (T-089): en la pleamar, una oleada cada poco por los cinco carriles, acelerada como la ronda.
@@ -674,13 +701,15 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
     for (const event of step.events) {
       events.push(event);
       if (event.type !== 'tideWave') continue;
-      for (let lane = 0; lane < BOARD.lanes; lane++) release({ kind: event.kind, lane, level: CODE_RED.level, haste });
+      for (let lane = 0; lane < BOARD.lanes; lane++) release({ kind: event.kind, lane, level: CODE_RED.level, haste, door: false });
     }
   }
   round = { ...round, elapsedMs, released, waiting, brood, tide };
 
   // La estatua dormida (T-056) no cuenta: se queda en el tablero de una ronda a la siguiente.
   if (released === groups.length && current.enemies.every(isAsleep) && waiting.length === 0) {
+    const standing = doorCells({ ...current, round });
+    if (standing.length > 0) events.push({ type: 'doorsClosed', cells: standing });
     if (round.index + 1 < roundCount(outbreak)) {
       // T-020: la ronda superada suma sus semillas a la partida; la ultima no, que da las del jefe al cobrar.
       const credit = creditRound(current, random);
@@ -692,7 +721,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       events.push({ type: 'roundStarted', index: round.index });
     } else {
       events.push({ type: 'roundCleared', index: round.index, seeds: 0, bonus: 0 });
-      round = { ...round, phase: 'won', brood: null, tide: null };
+      round = { ...round, phase: 'won', brood: null, tide: null, doors: [] };
       events.push({ type: 'won' });
     }
     // T-042: la sobrecarga no pasa a la preparacion siguiente.

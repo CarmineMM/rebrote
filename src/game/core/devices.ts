@@ -14,6 +14,7 @@ import { isOnBoard, type Cell } from './board';
 import { isAsleep, isOutOfReach, onLawn, type CombatEvent, type Enemy } from './combat';
 import type { MatchState } from './match';
 import { iceWallCells, powerBlocker, powerLevel, spend, tieredSum, type PowerBlocker } from './powers';
+import { isDoorOpen } from './doors';
 import { isMolten } from './smelter';
 import { statueBlocks } from './statue';
 
@@ -129,13 +130,14 @@ export function caltropsCells(cell: Cell): Cell[] {
 
 /**
  * Por que no se pueden tirar los abrojos apuntando a una casilla: lo del poder, fuera del tablero, una casilla fundida o
- * alguna ocupada (lo sembrado, el jefe que espera en el tablero u otros abrojos). Los enemigos no estorban: caen a sus pies.
+ * alguna ocupada (lo sembrado, el jefe que espera en el tablero, una puerta abierta u otros abrojos). Los enemigos no estorban:
+ * caen a sus pies.
  */
 export type CaltropsBlocker = PowerBlocker | 'off-board' | 'occupied' | 'molten';
 
-/** ¿Hay algo en la casilla que no deje tirar abrojos? Lo sembrado, el jefe que espera u otros abrojos. */
+/** ¿Hay algo en la casilla que no deje tirar abrojos? Lo sembrado, el jefe que espera, una puerta abierta (T-093) u otros abrojos. */
 export function caltropsTaken(state: MatchState, cell: Cell): boolean {
-  return state.plants[cell.lane][cell.col] !== null || statueBlocks(state, cell) || caltropsAt(state, cell) !== null;
+  return state.plants[cell.lane][cell.col] !== null || statueBlocks(state, cell) || isDoorOpen(state, cell) || caltropsAt(state, cell) !== null;
 }
 
 export function caltropsBlocker(state: MatchState, cell: Cell): CaltropsBlocker | null {

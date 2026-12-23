@@ -1,5 +1,5 @@
 /**
- * Los brotes y la preparacion de sus rondas (T-018, regla 2): `OUTBREAKS` y `ROUND_PREP`.
+ * Los brotes y la preparacion de sus rondas (T-018, regla 2): `OUTBREAKS` y `ROUND_PREP`, y las puertas en el cesped (`DOORS`).
  *
  * Los brotes y sus rondas (T-018, regla 2): la preparacion de cada ronda (`ROUND_PREP`) y el guion de cada brote (`OUTBREAKS`),
  * que junta las rondas de cada uno (`creeperRounds.ts`, `elkClonerRounds.ts`, `brainRounds.ts`, `morrisRounds.ts`,
@@ -24,6 +24,11 @@ import { NIMDA_ROUNDS } from './nimdaRounds';
  */
 export const ROUND_PREP = {
   durationMs: 20_000,
+} as const;
+
+/** Puertas en el cesped (T-093): lo que se adelantan a su primera tropa al abrirse de par en par. Cuantas y donde, en el guion. */
+export const DOORS = {
+  openLeadMs: 1_000,
 } as const;
 
 /**

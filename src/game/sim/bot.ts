@@ -62,6 +62,8 @@ import { NO_RESEARCH, type ResearchId } from '../core/research';
 import { clearedGlowing, glowUproot, smelterBlocks } from './smelterBot';
 import { ebbIce, iceSavings } from './tideBot';
 import { DEVICE_LOADOUT, caltropsMove, wheelMove } from './deviceBot';
+import { isDoorOpen } from '../core/doors';
+import { pushDoors, savesForDoors } from './doorBot';
 
 export interface BotStyle {
   readonly name: string;
@@ -107,15 +109,17 @@ export interface BotStyle {
   readonly elements?: readonly [CardId, CardId];
   /** Brote 8 (T-089): contra Code Red, guarda una mina de hielo para cada bajamar (`tideBot.ts`). */
   readonly ebbIce?: boolean;
+  /** Brote 9 (T-093): en la preparacion, una mina en la casilla marcada de cada puerta, para que se abra mas lejos (`doorBot.ts`). */
+  readonly pushDoors?: boolean;
 }
 
 /**
  * ¿Deja libre la casilla? La de la estatua dormida, siempre (ahi no se siembra); la fundida por Chernobyl y las que va a fundir
- * (T-080, `smelterBlocks`); con `statue: 'dodge'`, tambien la marcada, a la que saltara (T-056) o, en la pelea de Melissa, la
+ * (T-080, `smelterBlocks`); la de una puerta abierta (T-093); con `statue: 'dodge'`, tambien la marcada, a la que saltara (T-056) o, en la pelea de Melissa, la
  * de su sombra (T-065).
  */
 function keepsFree(state: MatchState, style: BotStyle, at: Cell): boolean {
-  if (statueBlocks(state, at) || smelterBlocks(state, at)) return true;
+  if (statueBlocks(state, at) || smelterBlocks(state, at) || isDoorOpen(state, at)) return true;
   const landing = marked(state);
   return style.statue === 'dodge' && landing !== null && landing.lane === at.lane && landing.col === at.col;
 }
@@ -552,6 +556,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
   const moves: Move[] = [
     ...(style.devices ? [wheelMove, caltropsMove] : []),
     ...(style.ebbIce ? [(match: MatchState) => ebbIce(match, ownWallColumn(style) + 1)] : []),
+    ...(style.pushDoors ? [(match: MatchState) => pushDoors(match, style.cannons)] : []),
     glowUproot,
     dodgeStatue(style),
     statueDoor(style),
@@ -563,6 +568,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
     ...(style.areaEarly ? [areaMines(style)] : []),
     ...(shieldsReady ? [hiddenDoor(style)] : []),
     ...(style.elements ? [infuseFront(style)] : []),
+    ...(style.pushDoors ? [(match: MatchState) => savesForDoors(match, style.cannons)] : []),
     build(style),
     infuseFront(style),
     ...(shieldsReady ? [allWalls(style)] : []),

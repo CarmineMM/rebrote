@@ -14,6 +14,7 @@
 | Sobrecarga | El rasgo del brote 4 (T-042), que vuelve en el 8 con su propio umbral (T-087): una barra que se llena con los enemigos vivos en el césped y, llena, acelera a todos menos al jefe |
 | Inmunidad | Lo que un elemento no les deja a los enemigos de un brote (T-088): en el 8, el hielo no los frena. El daño les llega igual. El jugador lee "Inmune"; en inglés, *Immune* |
 | Marea; pleamar y bajamar | El ritmo de la pelea de Code Red (T-089). Alta: anda y saca oleadas. Baja: duerme, nadie va acelerado y el hielo frena a todos. El jugador lee "Marea alta" y "Marea baja"; en inglés, *High tide* y *Low tide* |
+| Puerta; marcada, abierta | El rasgo del brote 9 (T-093): por ella salen tropas en mitad del césped. Marcada, en la preparación: sembrar en su casilla la aleja. Abierta, en el ataque: ahí no se siembra, y recolocar encima la cierra. En inglés, *door*; en el código, `doors` y el bloqueo `'door'` |
 | Muro | El escudo sembrado solo (T-024) |
 | Arrancar | Quitar del tablero una disparadora o un muro y recuperar la mitad de lo gastado en ella (T-046). En inglés, *Uproot*; en el código, `uproot`. No es recolocar: arrancar la quita y devuelve moneda |
 | Invento | Habilidad de un uso que se lanza desde el panel izquierdo: recolocar, granada y muro de hielo (T-021). Los fabrica Patty en su laboratorio. Hasta T-036 se llamaba "poder": en el código sigue siendo `power` |
@@ -94,7 +95,7 @@ Desde T-059 las reglas están partidas por tema en `mecanicas/`. Toda task lee e
 
 | Tema | Archivo |
 |---|---|
-| Brotes (T-018) y rondas (T-007, T-008, T-009) | `mecanicas/brotes-y-rondas.md` |
+| Brotes (T-018), rondas (T-007, T-008, T-009) y puertas en el césped (T-093) | `mecanicas/brotes-y-rondas.md` |
 | Enemigos, tropas de los brotes 2 y 3, tropas reutilizadas, nivel y fuerza de los enemigos, sobrecarga, inmunidad | `mecanicas/enemigos.md` |
 | Jefes: Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa, Chernobyl (la casilla fundida) y Code Red (la marea); las reglas de los que avanzan por el tablero (T-061) y de los que esperan en él (T-065) | `mecanicas/jefes.md` |
 | Infundir, escudo, inventos, fuego, hielo, fusionar, arrancar, nivel y ficha de información | `mecanicas/plantas.md` |

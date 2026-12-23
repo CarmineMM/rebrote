@@ -21,6 +21,7 @@ import { BRICK_LOOK } from './brickView';
 import { CHERNOBYL_DESIGN, CHERNOBYL_RIGS, CHERNOBYL_SIZE, hasLegs } from './chernobylArt';
 import { CHERNOBYL_TEX } from './chernobylTextures';
 import { codeRedPieces } from './codeRedPortrait';
+import { doorPieces } from './doorPortrait';
 import { MEDAL, MEDAL_SPROUT, showsMedal, showsSprout } from './levelMedal';
 import { SHOOTER } from './shooterShape';
 import { FLOOR } from './boardFloor';
@@ -89,8 +90,8 @@ export type PortraitSubject =
   /** Bloque del muro de hielo del poder (T-021), con su desgaste; y la granada encendida, para los dibujos de su tour. */
   | { readonly kind: 'ice'; readonly wear: IceWear }
   | { readonly kind: 'grenade' }
-  /** Los ingenios de Ada (T-081): la rueda dentada y tres estrellas de los abrojos. */
-  | { readonly kind: 'gearWheel' } | { readonly kind: 'caltrops' }
+  /** Los ingenios de Ada (T-081), la rueda dentada y tres estrellas de los abrojos; y una puerta en el cesped (T-093). */
+  | { readonly kind: 'gearWheel' } | { readonly kind: 'caltrops' } | { readonly kind: 'door'; readonly open: boolean }
   | {
       readonly kind: 'enemy';
       readonly enemy: EnemyKind;
@@ -368,7 +369,7 @@ function paintBackdrop(ctx: CanvasRenderingContext2D, subject: PortraitSubject, 
 
 /** Halo detras de lo fotografiado: el de su elemento, el de la planta o el de los enemigos. El muro, el del escudo. */
 function haloOf(subject: PortraitSubject): string {
-  if (subject.kind === 'enemy') return BACKDROP.halo.enemy;
+  if (subject.kind === 'enemy' || subject.kind === 'door') return BACKDROP.halo.enemy;
   if (subject.kind === 'wall' || subject.kind === 'crossbow' || subject.kind === 'gearWheel' || subject.kind === 'caltrops') return BACKDROP.halo.shield;
   if (subject.kind === 'ice') return BACKDROP.halo.ice;
   if (subject.kind === 'grenade') return BACKDROP.halo.fire;
@@ -436,6 +437,7 @@ function piecesFor(subject: PortraitSubject): Piece[] {
   if (subject.kind === 'gearWheel') return [{ key: wheelTexture(), x: 0, y: 0, scale: 1, ox: 0.5, oy: (wh / 2 + radius) / wh, width: ww, height: wh }];
   const star = (x: number, y: number, flipX: boolean): Piece => ({ key: caltropTexture(), x, y, scale: 1, ox: 0.5, oy: CALTROP_SIZE.footY / CALTROP_SIZE.height, width: CALTROP_SIZE.width, height: CALTROP_SIZE.height, flipX });
   if (subject.kind === 'caltrops') return [star(-30, -14, true), star(34, -8, false), star(0, 6, false)];
+  if (subject.kind === 'door') return doorPieces(subject.open);
   if (subject.enemy === 'brain') return brainPieces();
   if (subject.enemy === 'morris') return morrisPieces();
   if (subject.enemy === 'michelangelo') return statuePieces(subject.awake === true);

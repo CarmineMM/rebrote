@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.32.3 | 23 dic 2026 | T-093 | Puertas en el césped en el brote 9 (`?brote=9`, aún en preparación): se marcan en la preparación y en el ataque salen tropas por ellas, en mitad del tablero. Sembrar en la marca las aleja y recolocar encima las cierra. Las partidas a medias de antes no se cargan. |
 | 0.32.2 | 23 dic 2026 | T-092 | El brote 9, Nimda, en preparación (`?brote=9`): 8 rondas con las doce tropas de los brotes 1 a 7, por última vez, en tinta negra y del nivel 5 al 9. Aún sin puertas ni jefe, y no está en la ruta. |
 | 0.32.1 | 23 dic 2026 | T-090 | Boxer y Ada notan que la torre está cada vez más cerca: dos comentarios nuevos en el brote 7 y cuatro en el 8. El de la ronda 1 del 8 da una pista: a esas tropas, mejor fuego que hielo. |
 | 0.32.0 | 23 dic 2026 | T-089 | Llega Code Red, la Marea Roja, y el brote 8 se abre en la ruta. Con la marea alta anda y llena los cinco carriles de tropas; con la baja se duerme, nadie va acelerado y el hielo vuelve a frenar. Se asoma desde la ronda 4 y su barra enseña cuánto falta para que cambie la marea. Las partidas a medias de antes no se cargan. |

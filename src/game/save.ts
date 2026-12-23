@@ -22,6 +22,7 @@ import { isRunners } from './core/runners';
 import { boltCapacity } from './core/gadgets';
 import { chargesAt, isLevelOf, isPowerId } from './core/powers';
 import { isCaltropsList, isWheelList } from './core/devices';
+import { isDoorList } from './core/doors';
 import { isFeature } from './core/rounds';
 import { sleepsOnBoard } from './core/sleepers';
 import { smelts, type Guard, type Smelter } from './core/smelter';
@@ -68,9 +69,10 @@ export const SAVE_KEY = 'partida';
  * La 32 (0.31.5) no cambia la forma: los niveles de los enemigos cambian de escala, y los de una guardada de antes serian mas fuertes.
  * La 33 (T-088), los efectos que ya se vio que no le hacen nada a cada enemigo (`Enemy.resisted`).
  * La 34 (T-089), Code Red: la marea de su ronda (`RoundState.tide`); el brote 8 deja de estar en preparacion: con ella se descartan
- * tambien las del brote 8 sin jefe.
+ * tambien las del brote 8 sin jefe. La 35 (T-093), las puertas en el cesped (`RoundState.doors`) y si lo que espera fuera sale por
+ * una (`Waiting.door`).
  */
-export const SAVE_VERSION = 34;
+export const SAVE_VERSION = 35;
 
 export interface SavedGame {
   readonly version: number;
@@ -359,7 +361,8 @@ const isWaiting = (value: unknown): boolean =>
   isLane(value.lane) &&
   isInt(value.level, 1) &&
   isNumber(value.haste) &&
-  value.haste > 0;
+  value.haste > 0 &&
+  typeof value.door === 'boolean';
 
 /** Los gusanos de Morris (T-042): lo que lleva fuera, lo que falta para el siguiente y cuantos lleva. */
 const isBrood = (value: unknown): boolean => isRecord(value) && isNumber(value.sinceMs) && value.sinceMs >= 0 && isNumber(value.nextMs) && isInt(value.count, 0);
@@ -389,7 +392,8 @@ function isRound(value: unknown, outbreak: OutbreakId): boolean {
     value.waiting.every(isWaiting) &&
     isNullOr(value.brood, isBrood) &&
     isNullOr(value.tide, isTide) &&
-    isNullOr(value.landing, isCell)
+    isNullOr(value.landing, isCell) &&
+    isDoorList(value.doors)
   );
 }
 

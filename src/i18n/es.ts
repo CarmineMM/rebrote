@@ -502,15 +502,15 @@ export const es = {
         '¡La marea sube! Oleadas triples y aún más rápidas: guarda las minas para cuando se llene la barra',
         '¡La última! Aguanta la marea alta y pega en la baja: Code Red se duerme y el hielo frena',
       ],
-      // T-092: el brote 9 en preparacion, sin puertas (los avisos que hablan de ellas llegan con T-093) ni jefe (T-094).
+      // T-093: las puertas en el cesped, el rasgo del brote 9. La ronda 8, en preparacion, aun sin jefe (T-094).
       nimda: [
-        'Vuelven los gusanos y los Copycat, reclutados por Nimda y más fuertes que nunca',
-        'Escupidores y acorazados a la vez: un escudo delante para unos y minas de fuego para otros',
-        'Vuelve el Minstrel entre los acorazados: un escudo en cada carril para sus versos',
-        'Vuelven los Lurker, ocultos entre los demás: las minas y el hielo los descubren',
-        'Vuelve el Skipper: salta por encima de todo y solo lo para un escudo',
-        'Un Brick por el centro, con tropas a cubierto detrás: la ballesta y el fuego les llegan',
-        '¡Nimda se prepara! Llegan por los cinco carriles a la vez, y algunas son las más fuertes hasta ahora',
+        'Se va a abrir una puerta en el césped: mira la marca. Si siembras ahí, se abre más lejos',
+        'Por dos puertas salen escupidores, y por la derecha, acorazados: escudos para unos y minas de fuego para otros',
+        'Vuelve el Minstrel, por la derecha, mientras miras a las puertas: un escudo en cada carril para sus versos',
+        'Tres puertas, y más cerca. Por la derecha, los Lurker llegan ocultos: las minas y el hielo los descubren',
+        'Tres puertas y el Skipper, que salta por encima de lo que adelantes: solo lo para un escudo',
+        'Cuatro puertas, aún más cerca. Por el carril que queda, un Brick con tropas a cubierto detrás',
+        '¡Nimda se prepara! Una puerta en cada carril: lo que siembres en las marcas las aleja',
         '¡La última! La escolta de Nimda: pocos, pero los que más aguantan de todo el viaje',
       ],
     },
@@ -1470,6 +1470,10 @@ export const es = {
     /** Recolocar en una casilla fundida la repara (0.31.4). */
     repairHere: 'Reparar y recolocar',
     repaired: '¡Casilla reparada!',
+    /** Recolocar sobre una puerta abierta la cierra (T-093, PU-05); con una carta, ahi no se siembra. */
+    shutDoorHere: 'Cerrar la puerta',
+    doorShut: '¡Puerta cerrada!',
+    door: 'Hay una puerta',
     occupied: 'Casilla ocupada',
     iceBlocked: 'Hay algo en medio',
     /** Una casilla fundida por Chernobyl (T-080, CH-07): ahi no se siembra, no se monta ni cabe el muro de hielo; recolocar la repara. */
@@ -1887,6 +1891,22 @@ export const es = {
       title: 'Abrojos',
       subtitle: 'Ingenio de Ada: se gastan',
       about: 'Estrellas de chapa en el suelo: no paran a nadie, pero pinchan a quien camina por encima. Nadie los muerde y ahí no se siembra mientras estén. Lo que va por el aire o bajo tierra no los pisa.',
+    },
+    /** Una puerta en el cesped (T-093): marcada en la preparacion, o abierta. */
+    door: {
+      title: 'Puerta',
+      marked: 'Se abrirá aquí',
+      open: 'Abierta',
+      stats: {
+        opens: { label: 'Se abre', value: 'Al atacar', note: 'por ella salen tropas en mitad del césped' },
+        push: { label: 'Alejarla', value: 'Siembra aquí', note: 'se va a la primera casilla libre a su derecha' },
+        closes: { label: 'Se cierra', value: 'Al acabar la ronda', note: 'mientras, aquí no se siembra' },
+        shut: { label: 'Cerrarla', value: 'Recoloca encima', note: 'lo que falte por salir llegará por la derecha' },
+      },
+      about: {
+        marked: 'De aquí saldrán tropas al empezar el ataque. Si siembras en su casilla, se abre más lejos; si no queda sitio en su carril, no se abre y llegan por la derecha.',
+        open: 'Por aquí salen tropas hasta que acabe la ronda. Las semillas no le hacen nada, pero una planta o un artilugio que lleves encima con el invento Recolocar la cierra.',
+      },
     },
     mine: {
       title: { fire: 'Mina de fuego', ice: 'Mina de hielo' },

@@ -54,6 +54,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `cinematicLab.css`: Propuestas de la cinematica (T-049): solo en desarrollo.
 - `cinematicLab.tsx`: Propuestas de las cinematicas (T-049): `npm run dev` y abrir `/proposals/cinematica.html`.
 - `deviceLabStage.ts`: Lo que pinta la galeria de artilugios para los ingenios de Ada (T-081, IG-09): las dos propuestas de la rueda dentada y las dos de los abrojos, con los pintores del juego (`deviceArt.ts`), cada una en su vitrina y en un carril del tablero.
+- `doorLabScenes.ts`: Escena de las puertas en el cesped (T-093, PU-06) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
 - `floorLab.tsx`: Galeria de los suelos del tablero (T-050, fase 1): `npm run dev` y abrir `/proposals/suelo.html`.
 - `floorLabScene.ts`: Escena de la galeria de los suelos del tablero (T-050, fase 1): solo con `npm run dev`, en `/proposals/suelo.html`.
 - `gadgetLab.css`: Galeria de artilugios (T-064): solo en desarrollo.
@@ -158,8 +159,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `melissaRounds.ts`: Guion PROVISIONAL del brote 6, Melissa (T-063 y T-065): sus 8 rondas, grupo a grupo, con el envio masivo al empezar cada ataque y, en la ultima, su escolta y la pelea a saltos.
 - `michelangeloRounds.ts`: Guion del brote 5, Michelangelo (T-053, T-056): sus rondas, grupo a grupo.
 - `morrisRounds.ts`: Guion del brote 4, Morris (T-041, T-042, T-051): sus rondas, grupo a grupo.
-- `nimdaRounds.ts`: Guion del brote 9, Nimda (T-092): sus 8 rondas, la despedida de las tropas de los brotes 1 a 7, todavia sin puertas ni jefe.
-- `outbreaks.ts`: Los brotes y la preparacion de sus rondas (T-018, regla 2): `OUTBREAKS` y `ROUND_PREP`.
+- `nimdaRounds.ts`: Guion del brote 9, Nimda (T-092): sus 8 rondas, la despedida de las tropas de los brotes 1 a 7, con sus puertas en el cesped (T-093) y todavia sin jefe.
+- `outbreaks.ts`: Los brotes y la preparacion de sus rondas (T-018, regla 2): `OUTBREAKS` y `ROUND_PREP`, y las puertas en el cesped (`DOORS`).
 - `plants.ts`: Numeros de las plantas (T-059, regla 2): disparadora, escudo, fusionar, subir de nivel, minas, fuego y hielo.
 - `powers.ts`: Numeros de los inventos (T-021, T-059, regla 2; en el codigo, poderes): cuantos se llevan, sus niveles, recolocar, granada y muro de hielo.
 - `refuge.ts`: Numeros del Refugio (T-075, regla 2): cuantos supervivientes trae Ada, el sitio y lo que cuesta ampliarlo, los puestos de cada oficio, cuantos supervivientes abren cada oficio y lo que da el semillero.
@@ -176,6 +177,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `combatEvents.ts`: Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo anime y suene (`cues.ts`).
 - `cover.ts`: El escudo del Brick y la columna (T-079; BK-03 a BK-06 cerradas por Carmine el 16 dic 2026 con la recomendacion).
 - `devices.ts`: Los ingenios de Ada (T-081): la rueda dentada y los abrojos, especiales de un uso que se lanzan desde el panel izquierdo como los inventos de Patty (`powers.ts`), pero de madera, cuerda y metal.
+- `doors.ts`: Las puertas en el cesped, el rasgo del brote 9 (T-093): donde se marcan, donde se abren, quien sale por ellas y como se cierran.
 - `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
 - `finds.ts`: Lo que se encuentra fuera al ganar un brote (T-076): supervivientes y, con los exploradores del Refugio, mas semillas.
 - `friendsHelp.ts`: La ayuda de Patty y Boxer (0.30.3): quien pierde `FRIENDS_HELP.losses` veces seguidas el mismo brote, sin haberlo vencido nunca, recibe de ellos semillas y, con el Taller de Ada abierto, engranajes.
@@ -217,9 +219,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/scenes/board/
 
-- `bossStages.ts`: Los jefes que ponen algo suyo en el tablero (T-089): `BossStages` junta la escoria de Chernobyl (`SmelterStage`) y la marea de Code Red (`TideStage`) para que la escena les pase el estado y los eventos en un solo sitio.
+- `bossStages.ts`: Los jefes que ponen algo suyo en el tablero (T-089): `BossStages` los junta para que la escena les pase el estado y los eventos.
+- `cellTexts.ts`: Lo que dice una casilla especial, fundida o con una puerta abierta, al apuntarla (T-080, T-093).
 - `coins.ts`: Monedas del tablero (`CoinDrops`, T-010, T-013): la del suelo que se recoge, la que vuela sola al saldo y su pista.
 - `deviceStage.ts`: Los ingenios de Ada en la escena del tablero (T-081): apuntarlos, usarlos y llevar sus vistas.
+- `doorStage.ts`: Las puertas en el cesped en la escena del tablero (T-093): `DoorStage` las lleva del estado a la pantalla, una vista por carril.
 - `hud.ts`: Lo que la escena del tablero cuenta al HUD (T-059, antes en `BoardScene.ts`): la ronda (`roundInfo`), la barra del jefe (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`).
 - `info.ts`: Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
 - `look.ts`: Aspecto y ritmo del tablero (`LOOK`), atajos de desarrollo (`DEBUG`) y prueba de rendimiento (`STRESS`).
@@ -237,7 +241,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `bot.ts`: Bots para simular un brote entero (T-026) sin pantalla: juegan con las reglas de `core` como lo haria un jugador que sabe lo que hace, para ajustar el guion y comprobar que el escudo importa.
 - `codeRed.sim.ts`: Simulacion del brote 8, Code Red, la Marea Roja (T-087, T-088 y T-089), con bots: `npm run sim`.
 - `deviceBot.ts`: Lo que hace el bot de la simulacion con los ingenios de Ada (T-081), con `devices` en su estilo (`bot.ts`): la partida trae la rueda dentada y los abrojos, y los usa como un jugador que sabe lo que hace, solo en el ataque.
-- `nimda.sim.ts`: Simulacion del brote 9, Nimda, en preparacion (T-092), con bots: `npm run sim`.
+- `doorBot.ts`: Lo que hacen los bots con las puertas en el cesped (T-093): no sembrar donde hay una abierta y, el que las empuja, alejarlas.
+- `nimda.sim.ts`: Simulacion del brote 9, Nimda, con sus puertas en el cesped (T-093) y todavia sin jefe, con bots: `npm run sim`.
 - `outbreaks.sim.ts`: Simulacion de los brotes con bots (T-026): no va con `npm test`, sino con `npm run sim`, porque tarda.
 - `smelterBot.ts`: Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda.
 - `tideBot.ts`: Lo que sabe el bot de la simulacion contra Code Red, la Marea Roja (T-089): guardar una mina de hielo para la bajamar, que es cuando el hielo frena, y sembrarla donde alcance a mas tropas.
@@ -282,6 +287,10 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `crossbowView.ts`: Ballesta de Ada en pantalla (T-064, `CrossbowView`): se monta de un golpe de tablas, tensa la cuerda a saltos durante la recarga, retrocede al soltarla, la muerden, se desmonta, se recoloca y se rompe en astillas.
 - `deviceArt.ts`: Arte de los ingenios de Ada (T-081): la rueda dentada y una estrella de los abrojos, pintados con Canvas 2D sin Phaser, en medidas de diseño.
 - `deviceView.ts`: Los ingenios de Ada en el tablero (T-081): la rueda dentada que rueda por su carril (`GearWheelView`) y los abrojos de una casilla (`CaltropsView`).
+- `doorArt.ts`: Arte de las puertas en el cesped (T-093, PU-06), sin Phaser: tres propuestas (`DOOR_DESIGNS`), la casilla marcada y la luz del suelo.
+- `doorPortrait.ts`: La foto de una puerta en el cesped (T-093) para su ficha: `doorPieces` da sus piezas a `portrait.ts`, cerrada si solo esta marcada o abierta con su luz, con la propuesta del juego (`DOOR_DESIGN`).
+- `doorTextures.ts`: Texturas de las puertas en el cesped (T-093): las piezas de cada propuesta (`doorArt.ts`), la casilla marcada y la luz del suelo.
+- `doorView.ts`: Una puerta en el cesped, en pantalla (T-093): su marca, levantarse del suelo, abrirse, soltar a alguien y el portazo final.
 - `effects.ts`: Efectos de respuesta compartidos por la escena y las vistas de plantas, gusanos y balas: rafagas de particulas, anillos, destellos y textos flotantes.
 - `elkClonerArt.ts`: Arte de Elk Cloner, el Poeta (T-026), sin Phaser: cabeza de disquete con sus caras (`paintElkHead`, `ElkMood`), cuentas, gorguera, pies, cornamenta con pluma, tinta del poema (`POEM_INK`), pergamino y pluma.
 - `elkClonerView.ts`: Elk Cloner, el Poeta (T-026), jefe del brote 2.

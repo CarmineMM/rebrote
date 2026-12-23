@@ -3,7 +3,7 @@
  * los numeros de las reglas de core. Sin Phaser: la escena le anade la foto (`portrait.ts`) y la manda a React. Los
  * textos salen del idioma en curso (`src/i18n/`, T-011).
  *
- * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo`, `caltropsInfo` (T-081) y `enemyInfo`; los numeros salen en el formato del idioma
+ * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo`, `caltropsInfo` (T-081), `doorInfo` (T-093) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
 import { BOARD, BRAIN, BRICK, CALTROPS, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, SHIELD, STEALTH } from '../config/balance';
@@ -251,6 +251,24 @@ export function caltropsInfo(patch: Caltrops, cell: Cell): EntityInfoData {
     stats,
     tags: patch.ms <= CALTROPS.durationMs * 0.3 ? [{ text: t.tags.wearing, tone: 'calm' }] : [],
     about: t.caltrops.about,
+    lore: null,
+  };
+}
+
+/** Ficha de una puerta en el cesped (T-093), en `cell`: marcada, como alejarla; abierta, como cerrarla. No tiene vida ni nivel. */
+export function doorInfo(cell: Cell, open: boolean): EntityInfoData {
+  const t = text().info;
+  const { opens, push, closes, shut } = t.door.stats;
+  return {
+    id: `puerta:${cell.lane}:${cell.col}`,
+    tone: 'door',
+    title: t.door.title,
+    subtitle: open ? t.door.open : t.door.marked,
+    level: null,
+    hp: null,
+    stats: open ? [closes, shut] : [opens, push],
+    tags: [],
+    about: open ? t.door.about.open : t.door.about.marked,
     lore: null,
   };
 }

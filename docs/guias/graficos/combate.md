@@ -91,6 +91,16 @@ Las referencias a "sección N" son a la numeración de antes de partir la guía 
 - **Gusano frenado (T-005).** Mientras `enemy.slow` existe: cristales de escarcha en la nuca y la cola, el cuerpo tira a azul frío (tinte multiplicado `WORM_LOOK.chillTint`) y cada 0,9 s tirita y suelta un copo. Ondula más despacio sin código extra, porque ondula según lo que avanza. Si muere frenado (y no ardía), queda congelado y se rompe en esquirlas.
   - Quemado y frenado a la vez: se ven las llamas y la escarcha (no se tapan: llamas en la coronilla y el lomo, escarcha en la nuca y la cola), con el cuerpo azul.
 
+## 7c. Las puertas en el césped (T-093)
+
+El rasgo del brote 9: por ellas salen tropas en mitad del tablero. Las lleva `DoorStage` (`scenes/board/doorStage.ts`, dentro de `BossStages`), una `DoorView` por carril; las texturas (`doorTextures.ts`) solo se pintan en un brote que las tiene.
+
+- **Todo sale del estado** (`DoorPose`: marcada, levantada o abierta), no de los eventos: la marca se desliza sola al sembrar o arrancar, y una partida cargada a medias sale ya como estaba. Del evento solo sale el destello de cada tropa que cruza (`doorUsed`).
+- **La marca** es un marco de tiza lila con borde de tinta y el ojo de una cerradura, con la puerta transparente encima: se lee en el césped claro, en el suelo oscuro del brote 9 y en Bajo, sin brillos.
+- **No tapa el carril de atrás:** va al 90 % de su tamaño (`DOOR_LOOK.standing`) y apoya a 0,56 del carril, por detrás de las plantas (0,62) y de quien sale (0,64).
+- **La luz:** pintada en el suelo en todos los niveles; el halo que late y el destello, solo con `quality.glows`.
+- **Otra propuesta** (`DOOR_DESIGN` en `doorArt.ts`) cambia el tablero y la foto de la ficha a la vez.
+
 ## Listas de comprobación
 
 ### Enemigo nuevo

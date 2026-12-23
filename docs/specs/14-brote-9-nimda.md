@@ -2,7 +2,7 @@
 
 Diseño del 23 dic 2026. Es el final de la segunda parte, "El viaje": llegan a la torre. Carmine decidió que no trae nada nuevo para sembrar ni montar y que se cierra con una cinemática. Lo que lo sostiene es el sitio: puertas que se abren en mitad del tablero. Lo construyen T-092 a T-096. Carmine aprobó el 23 dic 2026 las puertas, el jefe y la historia, y subió los niveles de las tropas. Faltan por elegir los dibujos; los números son un punto de partida.
 
-**Estado:** en preparación desde T-092 (0.32.2): sus 8 rondas, sin puertas ni jefe, se juegan con `?brote=9`. Faltan las puertas (T-093), el jefe (T-094) y la historia (T-096).
+**Estado:** en preparación desde T-092 (0.32.2): sus 8 rondas, con sus puertas desde T-093 y sin jefe, se juegan con `?brote=9`. Faltan el jefe (T-094) y la historia (T-096).
 
 ## Idea
 
@@ -27,7 +27,12 @@ Nimda fue el gusano que no eligió. Los de antes entraban por un sitio; este, po
 - **Se abren al empezar el ataque** y se cierran al acabar la ronda.
 - **Cada pocas rondas, más cerca:** columna 7 en las rondas 1 a 3, 6 en la 4 y la 5, y 5 en la 6 y la 7 (la 1 es la más cercana al jardín). El carril, al azar.
 - **Sembrar delante las empuja.** Si en su casilla hay algo, la puerta se abre en la primera libre hacia la derecha. No destruye nada. Es la respuesta del jugador: gastar monedas en adelantar una planta o un muro para ganar distancia.
-- Por el agujero de la derecha sigue viniendo gente.
+- **Recolocar encima la cierra** lo que queda de ronda (PU-05): lo que le falte por soltar llega por la derecha.
+- Por el agujero de la derecha sigue viniendo gente. Los Lurker, los Skipper, el Minstrel y el Brick salen siempre por ahí.
+
+Las reglas enteras, en `mecanicas/brotes-y-rondas.md` ("Puertas en el césped").
+
+**Cómo son (PU-06, cerrada por Carmine el 23 dic 2026):** la A, la puerta de pie. Se eligió entre tres propuestas en `/proposals/bichos.html`, pestaña "Puertas". A, una puerta de pie, bajita, de tablas y con arco de piedra; B, una trampilla con su escalera; C, una puerta de coche oxidada. Las tres, en la tinta de Nimda y con la misma luz lila. La casilla marcada es común: un marco de tiza lila con el ojo de una cerradura. La del juego la dice `DOOR_DESIGN` en `src/game/view/doorArt.ts`.
 
 ## Tropas
 
@@ -66,6 +71,28 @@ La línea de base para medir T-093 (`npm run sim`, `nimda.sim.ts`): el guion del
 
 - **Sin puertas es fácil, como se esperaba:** con el nivel base 5 no se pierde ni una vida. Lo que T-093 suba de aquí será de las puertas.
 - **Con el 4 cuesta desde la ronda 6,** por los niveles 6 y 7. Con todas en el 5, el borrador ganaba siempre con ese nivel base.
+
+## Simulación con puertas (T-093, 23 dic 2026)
+
+El guion del juego con sus puertas, todavía sin jefe. 24 partidas por caso. Dos bots: el de siempre, el mismo que en la tabla de arriba, y uno que, con su primera columna ya montada, siembra en la preparación una mina de fuego en la casilla marcada para alejar la puerta.
+
+| Bot | Nivel base | Ganadas | Llegan a la 8 | Duración media | Vidas al acabar |
+|---|---|---|---|---|---|
+| El de siempre | 4 | 0 de 24 | 2 | 7,6 min | 0 |
+| El de siempre | 5 | 24 de 24 | 24 | 11,6 min | 2,9 |
+| El de siempre | 6 | 24 de 24 | 24 | 11,3 min | 3 |
+| El de siempre | 7 | 24 de 24 | 24 | 11 min | 3 |
+| El de siempre | 8 | 24 de 24 | 24 | 10,7 min | 3 |
+| El que empuja | 4 | 0 de 24 | 0 | 7,2 min | 0 |
+| El que empuja | 5 | 24 de 24 | 24 | 11,7 min | 2,8 |
+| El que empuja | 6 | 24 de 24 | 24 | 11,2 min | 3 |
+| El que empuja | 7 | 24 de 24 | 24 | 10,8 min | 3 |
+| El que empuja | 8 | 24 de 24 | 24 | 10,6 min | 3 |
+
+- **Objetivo cumplido:** con el nivel base 5 llegan a la ronda 8 todas (se pedían 9 de cada 10). La derrota tendrá que ponerla el jefe.
+- **Las puertas se notan con el 4:** de 9 ganadas a ninguna. Cae pronto, en la 2 y la 3 (11 de 24), cuando los escupidores salen ya cerca y aún no hay defensa, y en la 5 y la 6.
+- **Con el 5 y más apenas se notan:** unas décimas de vida y medio minuto más. Si en la mano parecen flojas, la perilla es la columna, no la cantidad.
+- **Empujarlas no le sirve al bot,** que tiene una defensa hecha de antemano y gasta en minas lo que le falta para ella: con el 4 llega algo menos lejos. No dice cuánto le vale a una persona, que elige cuándo.
 
 ## El jefe: Nimda, el de las Mil Puertas (T-094)
 
@@ -120,4 +147,4 @@ Límites: el bot no adelanta plantas para empujar puertas, que es justo lo que h
 
 ## Decisiones
 
-Abiertas: PU-06 en T-093, NI-10 y NI-11 en T-094 y MO-01 a MO-04 en T-095. El resto de NI, las PU y las TV están cerradas (23 dic 2026).
+Abiertas: NI-10 y NI-11 en T-094 y MO-01 a MO-04 en T-095. El resto de NI, las PU y las TV están cerradas (23 dic 2026).

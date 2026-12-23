@@ -752,6 +752,29 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [scifi('explosionCrunch_001', { rate: 0.8, gainDb: -5, lowpassHz: 2400 }), sfxr('ebb', { rate: 0.7, delayMs: 200 })],
     ],
   },
+  doorMark: {
+    about: 'Se marca una puerta en el césped (T-093): dos toques en la madera, «toc, toc»',
+    pick: [impact('impactWood_light_002', { rate: 0.8 }), impact('impactWood_light_002', { rate: 0.76, delayMs: 170, gainDb: -2 })],
+    alternatives: [
+      [rpg('metalLatch', { rate: 0.8 }), ui('glass_002', { rate: 0.7, delayMs: 90, gainDb: -10 })],
+      [impact('footstep_wood_002', { rate: 0.7 }), impact('footstep_wood_004', { rate: 0.7, delayMs: 190, gainDb: -2 })],
+    ],
+  },
+  doorOpen: {
+    about: 'Se abre una puerta de par en par (T-093): el pestillo, la hoja que cruje y un brillo de la luz que sale',
+    pick: [rpg('doorOpen_1'), scifi('forceField_001', { rate: 1.3, lengthMs: 500, fadeInMs: 120, fadeOutMs: 300, delayMs: 140, gainDb: -13 })],
+    alternatives: [rpg('doorOpen_2'), [rpg('metalLatch'), rpg('creak1', { delayMs: 90 })]],
+  },
+  doorUse: {
+    about: 'Sale alguien por una puerta (T-093): un roce corto y una pisada en el umbral; se repite, así que va bajito',
+    pick: [rpg('cloth4', { lengthMs: 260, fadeOutMs: 120 }), impact('footstep_wood_001', { delayMs: 90, gainDb: -4 })],
+    alternatives: [[rpg('cloth2', { lengthMs: 240, fadeOutMs: 120 }), ui('glass_002', { rate: 0.8, delayMs: 60, gainDb: -12 })], impact('footstep_wood_003')],
+  },
+  doorClose: {
+    about: 'Se cierra una puerta, al acabar la ronda o al recolocar encima (T-093): portazo de madera',
+    pick: [rpg('doorClose_1'), impact('impactPlank_medium_002', { delayMs: 40, gainDb: -6 })],
+    alternatives: [rpg('doorClose_3'), [rpg('doorClose_4'), rpg('metalLatch', { delayMs: 160, gainDb: -5 })]],
+  },
   overloadOn: {
     about: 'Se enciende la sobrecarga (T-042): la alarma de una maquina sin recursos, que sube',
     // Elegido de oido por Carmine (23 nov 2026).

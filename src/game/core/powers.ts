@@ -19,6 +19,7 @@ import { BOARD, DEVICES, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } fro
 import { isMilestone, milestonesReached } from './levels';
 import { isOnBoard, type Cell } from './board';
 import { enemyHalfLength, isAsleep, isOutOfReach, type CombatEvent, type Enemy, type Grenade } from './combat';
+import { isDoorOpen, shutDoor } from './doors';
 import { isMolten, isUnderSmelter, repairCell } from './smelter';
 import { statueBlocks } from './statue';
 import { gadgetMaxHp, isFiringPiece, type Crossbow } from './gadgets';
@@ -266,6 +267,7 @@ export function relocateBlocker(state: MatchState, from: Cell, to: Cell): Reloca
   // solo no vale la que el pisa ahora, que volveria a fundir en el acto.
   if (isMolten(state, to) && isUnderSmelter(state, to)) return 'molten';
   // La estatua dormida de Michelangelo (T-056) ocupa su casilla con el cuerpo: no es un sitio bloqueado.
+  // Una puerta abierta (T-093, PU-05) tampoco estorba: recolocar encima la cierra.
   // Mientras hay abrojos de Ada (T-081), ahi no se lleva nada.
   return sownIn(state, to) || statueBlocks(state, to) || hasCaltrops(state, to) ? 'occupied' : null;
 }
@@ -293,7 +295,8 @@ export function relocatedHp(plant: Plant | Crossbow, level: number): number {
 /**
  * Lleva la disparadora (o la ballesta, T-064) de `from` a la casilla vacia `to` tal como estaba: nivel, elemento, canones y
  * recarga, pero con la vida entera (0.30.15). Gasta una carga. Si `to` estaba fundida, la repara y se queda reparada aunque
- * luego se quite la planta (0.31.4). Lo que la mordia sigue avanzando (ya no tiene nada delante).
+ * luego se quite la planta (0.31.4). Si habia una puerta abierta, la cierra lo que queda de ronda (T-093, PU-05). Lo que la mordia
+ * sigue avanzando (ya no tiene nada delante).
  */
 export function relocatePlant(state: MatchState, from: Cell, to: Cell): MatchState {
   const blocker = relocateBlocker(state, from, to);
@@ -304,7 +307,7 @@ export function relocatePlant(state: MatchState, from: Cell, to: Cell): MatchSta
     [from, null],
     [to, hp === plant.hp ? plant : { ...plant, hp }],
   ]);
-  return spend({ ...moved, slag: repairCell(state.slag, to) }, 'relocate');
+  return spend({ ...moved, slag: repairCell(state.slag, to), round: { ...state.round, doors: shutDoor(state.round.doors, to) } }, 'relocate');
 }
 
 // ---------------------------------------------------------------------------
@@ -369,7 +372,7 @@ export function iceWallBlocker(state: MatchState, cell: Cell): IceWallBlocker | 
   if (cells.length === 0) return 'off-board';
   // En la casilla fundida por Chernobyl (T-080, CH-07) no cabe.
   if (cells.some((c) => isMolten(state, c))) return 'molten';
-  return cells.some((c) => sownIn(state, c) || statueBlocks(state, c) || hasCaltrops(state, c)) ? 'occupied' : null;
+  return cells.some((c) => sownIn(state, c) || statueBlocks(state, c) || isDoorOpen(state, c) || hasCaltrops(state, c)) ? 'occupied' : null;
 }
 
 /** Un enemigo que estaba dentro de una casilla del muro y sale de ella: de donde a donde (centro, en casillas). */

@@ -3,11 +3,13 @@ import { spawnEnemy } from '../../core/combat';
 import { createMatch, playCard } from '../../core/match';
 import { OUTBREAKS } from '../../config/balance';
 import { isOutbreakReady, roundCount, type OutbreakId } from '../../core/outbreaks';
-import { isBossPreparing, roundHaste } from '../../core/rounds';
+import { doorCells } from '../../core/doors';
+import { isBossPreparing, roundHaste, stepRound } from '../../core/rounds';
 import { newTide } from '../../core/tide';
 import { troopVariant } from '../../core/variants';
 import { text } from '../../../i18n';
-import { infoOf, preparingBoss } from './info';
+import { relocateTexts } from './cellTexts';
+import { groundTarget, infoOf, preparingBoss } from './info';
 
 /** La primera ronda en que el jefe de `outbreak` se prepara a la derecha (en su preparacion), o -1 si nunca. */
 function firstPreparing(outbreak: OutbreakId): number {
@@ -34,6 +36,36 @@ describe('la ficha de informacion (T-010, T-059)', () => {
     const enemy = match.enemies[0];
     const info = infoOf(match, { kind: 'enemy', id: enemy.id });
     expect(info?.subject).toMatchObject({ kind: 'enemy', enemy: 'worm', level: enemy.level });
+  });
+
+  it('una puerta en el cesped (T-093): marcada dice como alejarla; abierta, como cerrarla; si se movio, ya no hay ficha ahi', () => {
+    const t = text().info.door;
+    const marked = stepRound(createMatch(5000, 0, 'nimda'), 16, 9.75, () => 0).state;
+    const [cell] = doorCells(marked);
+    const before = infoOf(marked, { kind: 'door', cell });
+    expect(before?.subject).toEqual({ kind: 'door', open: false });
+    expect(before?.data).toMatchObject({ tone: 'door', title: t.title, subtitle: t.marked, hp: null, level: null, about: t.about.marked });
+    expect(before?.data.stats).toContainEqual(t.stats.push);
+    expect(relocateTexts(marked, cell).here).toBe(text().board.relocateHere);
+
+    const pushed = playCard(marked, 'fire', cell);
+    expect(infoOf(pushed, { kind: 'door', cell })).toBeNull();
+    expect(infoOf(pushed, { kind: 'door', cell: { ...cell, col: cell.col + 1 } })).not.toBeNull();
+
+    const open = stepRound(marked, marked.round.prepMs + 16, 9.75, () => 0).state;
+    const after = infoOf(open, { kind: 'door', cell });
+    expect(after?.subject).toEqual({ kind: 'door', open: true });
+    expect(after?.data.stats).toContainEqual(t.stats.shut);
+    expect(relocateTexts(open, cell)).toEqual({ here: text().board.shutDoorHere, done: text().board.doorShut });
+  });
+
+  it('en la casilla tocada, lo sembrado; vacia, nada (T-093, antes en la escena)', () => {
+    const cell = { lane: 1, col: 2 };
+    const match = playCard(playCard(createMatch(1000, 5), 'shooter', cell), 'fire', { lane: 2, col: 2 });
+    expect(groundTarget(match, cell)).toEqual({ kind: 'plant', cell });
+    expect(groundTarget(match, { lane: 2, col: 2 })).toEqual({ kind: 'mine', cell: { lane: 2, col: 2 } });
+    expect(groundTarget(match, { lane: 3, col: 3 })).toBeNull();
+    expect(groundTarget(match, null)).toBeNull();
   });
 
   it('en el brote 8 la tropa dice que es inmune, y la disparadora y la mina de hielo, que no frenan (T-088)', () => {

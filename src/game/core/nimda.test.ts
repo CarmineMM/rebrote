@@ -11,8 +11,8 @@ import { troopVariant } from './variants';
 
 /**
  * El brote 9, el de Nimda, en preparacion (T-092; NI-02, NI-03 y NI-05 cerradas por Carmine el 23 dic 2026): existe y se juega en
- * desarrollo, pero el jugador no lo ve hasta que T-094 traiga al jefe. Las doce tropas de los brotes 1 a 7, del nivel 5 al 8, y
- * todavia sin puertas (T-093).
+ * desarrollo, pero el jugador no lo ve hasta que T-094 traiga al jefe. Las doce tropas de los brotes 1 a 7, del nivel 5 al 8, y sus
+ * puertas en el cesped (T-093, PU-01); la regla de las puertas, en `doors.test.ts`.
  */
 
 const NIMDA = 'nimda' as const;
@@ -20,16 +20,16 @@ const HOLE_X = BOARD.columns + 0.75;
 const BEFORE = OUTBREAKS.map((outbreak) => outbreak.id).filter((id) => id !== NIMDA);
 const rounds = outbreakScript(NIMDA).rounds;
 const LAST = rounds.length - 1;
-/** La tabla de rondas de `docs/specs/14-brote-9-nimda.md`: tropas, las que van por puertas y cuantas puertas. */
+/** La tabla de rondas de `docs/specs/14-brote-9-nimda.md`: tropas, las que van por puertas, cuantas puertas y su columna, contando desde 1. */
 const TABLE = [
-  [15, 4, 1],
-  [24, 8, 2],
-  [28, 8, 2],
-  [27, 15, 3],
-  [29, 12, 3],
-  [32, 16, 4],
-  [39, 25, 5],
-  [10, 0, 0],
+  [15, 4, 1, 7],
+  [24, 8, 2, 7],
+  [28, 8, 2, 7],
+  [27, 15, 3, 6],
+  [29, 12, 3, 6],
+  [32, 16, 4, 5],
+  [39, 25, 5, 5],
+  [10, 0, 0, null],
 ] as const;
 /** Las doce tropas de los brotes 1 a 7. */
 const TROOPS: EnemyKind[] = [
@@ -82,12 +82,18 @@ describe('sus rondas (NI-02)', () => {
     TABLE.forEach(([troops], round) => expect(Math.abs(total(round) - troops), `ronda ${round + 1}: ${total(round)}`).toBeLessThanOrEqual(troops * 0.1));
   });
 
-  it('lo que saldra por puertas va aparte: una tropa por puerta en cada oleada, con las puertas de la spec (T-093)', () => {
-    TABLE.forEach(([, byDoor, doors], round) => {
-      const plan = NIMDA_PLAN[round].doors;
-      expect(new Set(plan.lanes).size, `puertas de la ronda ${round + 1}`).toBe(doors);
-      expect(plan.lanes.length * plan.waves.length, `ronda ${round + 1}`).toBe(byDoor);
+  it('las puertas de la spec, cada vez mas cerca, y una tropa por puerta en cada oleada (T-093, PU-01)', () => {
+    TABLE.forEach(([, byDoor, doors, column], round) => {
+      expect(rounds[round].doors, `puertas de la ronda ${round + 1}`).toEqual(column === null ? undefined : { count: doors, col: column - 1 });
+      const groups = rounds[round].groups.filter((group) => group.via === 'door');
+      expect(groups.reduce((sum, group) => sum + group.lanes.length, 0), `ronda ${round + 1}`).toBe(byDoor);
+      for (const group of groups) expect(group.lanes).toHaveLength(doors);
     });
+  });
+
+  it('por las puertas nunca salen los Skipper, los Lurker, el Minstrel, los acorazados ni el Brick', () => {
+    const byDoor = new Set(rounds.flatMap((round) => round.groups.filter((group) => group.via === 'door').map((group) => group.kind)));
+    expect([...byDoor].sort()).toEqual(['copycat', 'copycatSpitter', 'spitter', 'worm']);
   });
 
   it('es una despedida: salen las doce tropas, todas con el color de Nimda, y en la 7, ocho tipos', () => {
@@ -111,9 +117,9 @@ describe('sus rondas (NI-02)', () => {
     const bricks = rounds.flatMap((round, index) => round.groups.filter((group) => group.kind === 'brick').map((group) => ({ index, group })));
     expect(bricks).toHaveLength(1);
     expect(bricks[0].index).toBe(5);
-    const [lane] = bricks[0].group.lanes;
-    expect(NIMDA_PLAN[5].doors.lanes).not.toContain(lane);
-    expect(rounds[5].groups.filter((group) => group.atMs > bricks[0].group.atMs && group.lanes.includes(lane)).length).toBeGreaterThanOrEqual(3);
+    expect(rounds[5].doors?.count).toBe(BOARD.lanes - 1);
+    expect(bricks[0].group).toMatchObject({ via: 'gap', lanes: [0] });
+    expect(rounds[5].groups.filter((group) => group.atMs > bricks[0].group.atMs && group.via === 'gap').length).toBeGreaterThanOrEqual(3);
   });
 
   it('ninguna ronda acelera a las tropas', () => {

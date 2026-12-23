@@ -2,20 +2,22 @@
  * Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
  *
  * `infoOf` saca los datos de las reglas (`view/entityInfo.ts`) y lo que tiene que salir en la foto (`PortraitSubject`);
- * `frontmost` (T-064) elige lo de mas delante bajo el punto, y `preparingBoss`, el jefe que se prepara a la derecha tal como
+ * `frontmost` (T-064) elige lo de mas delante bajo el punto; `groundTarget`, lo que hay en la casilla, y `preparingBoss`, el jefe que se prepara a la derecha tal como
  * saldra. Puro, sin Phaser: la escena compone la foto con sus texturas y lo manda a React.
  */
 import { BOARD, SHIELD } from '../../config/balance';
 import { enemyMaxHp, isEnraged, newEnemy, type Enemy } from '../../core/combat';
 import { coveredIds } from '../../core/cover';
 import { immunitiesOf } from '../../core/immunity';
-import { crossbowAt, iceAt, mineAt, plantAt, wallAt, type MatchState } from '../../core/match';
+import type { Cell } from '../../core/board';
+import { doorCell } from '../../core/doors';
+import { crossbowAt, iceAt, mineAt, plantAt, sownAt, wallAt, type MatchState } from '../../core/match';
 import { outbreakScript } from '../../core/outbreaks';
 import { infuseFeature, isBossPreparing, isUnlocked, levelCap } from '../../core/rounds';
 import { isEbbing, isLowTide, tideHaste } from '../../core/tide';
 import { troopVariant } from '../../core/variants';
 import { caltropsAt } from '../../core/devices';
-import { caltropsInfo, crossbowInfo, enemyInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
+import { caltropsInfo, crossbowInfo, doorInfo, enemyInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
 import { hasUpgrades } from '../../core/workshop';
 import { crossbowLook } from '../../view/crossbowArt';
 import type { PortraitSubject } from '../../view/portrait';
@@ -34,6 +36,13 @@ export function frontmost(hits: readonly Touched[]): InfoTarget | null {
   let best: Touched | null = null;
   for (const hit of hits) if (!best || hit.footY > best.footY) best = hit;
   return best?.target ?? null;
+}
+
+/** Lo que tiene ficha en la casilla `cell`: lo sembrado o, si esta vacia, los abrojos de Ada (T-081). Null si no hay nada. */
+export function groundTarget(match: MatchState, cell: Cell | null): InfoTarget | null {
+  const sown = cell && sownAt(match, cell);
+  if (cell && sown) return { kind: sown.kind === 'shooter' ? 'plant' : sown.kind, cell };
+  return cell && caltropsAt(match, cell) ? { kind: 'caltrops', cell } : null;
 }
 
 /**
@@ -83,6 +92,12 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
     if (!patch) return null;
     data = caltropsInfo(patch, target.cell);
     subject = { kind: 'caltrops' };
+  } else if (target.kind === 'door') {
+    const { cell } = target;
+    const door = match.round.doors.find((d) => d.lane === cell.lane && doorCell(match, d)?.col === cell.col);
+    if (!door) return null;
+    data = doorInfo(cell, door.stage === 'open');
+    subject = { kind: 'door', open: door.stage === 'open' };
   } else if (target.kind === 'ice') {
     const block = iceAt(match, target.cell);
     if (!block) return null;

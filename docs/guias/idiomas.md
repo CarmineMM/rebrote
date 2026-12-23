@@ -62,6 +62,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Reclutado por Code Red (T-087; desde T-089 su nombre sale de `info.enemy.names`, como el de los demás jefes) | Recruited by Code Red |
   | Reclutado por Nimda (T-092; hasta T-094, su nombre sale de `outbreak.comingBoss`) | Recruited by Nimda |
   | Code Red, la Marea Roja; marea alta, marea baja (T-089) | Code Red, the Red Tide; high tide, low tide |
+  | Puerta; se abrirá aquí, abierta; cerrar la puerta (T-093) | Door; it will open here, open; shut the door |
   | Inmune; inmune a la ralentización, a la quemadura (T-088) | Immune; immune to slowing, to burning |
   | Moneda | Coin |
   | Semillas (T-020) | Seeds |
