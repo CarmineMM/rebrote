@@ -1749,6 +1749,347 @@
       ]
     },
     {
+      "id": "capperBite",
+      "about": "Mordisco de Capper (T-098): crujido rápido de mandíbulas con un toque de su chapa (tres variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.42,
+        "maxVoices": 2,
+        "minGapMs": 120,
+        "burst": 2,
+        "pitchJitter": 1,
+        "variants": 3
+      },
+      "pick": [
+        {
+          "url": "audio/capperBite-1",
+          "source": "Kenney Impact Sounds: `footstep_snow_000.ogg` (velocidad 1.25) + Kenney Impact Sounds: `impactTin_medium_000.ogg` (velocidad 1.7, -14 dB)",
+          "seconds": 0.297
+        },
+        {
+          "url": "audio/capperBite-2",
+          "source": "Kenney Impact Sounds: `footstep_snow_001.ogg` (velocidad 1.25) + Kenney Impact Sounds: `impactTin_medium_001.ogg` (velocidad 1.7, -14 dB)",
+          "seconds": 0.297
+        },
+        {
+          "url": "audio/capperBite-3",
+          "source": "Kenney Impact Sounds: `footstep_snow_002.ogg` (velocidad 1.25) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (velocidad 1.7, -14 dB)",
+          "seconds": 0.297
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/capperBite/1",
+          "source": "Kenney RPG Audio: `chop.ogg` (velocidad 1.3) + Kenney Impact Sounds: `impactTin_medium_003.ogg` (velocidad 1.8, -12 dB)",
+          "seconds": 0.201,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/capperBite/2",
+          "source": "Kenney Impact Sounds: `footstep_snow_003.ogg` (velocidad 1.3)",
+          "seconds": 0.286,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "capperFall",
+      "about": "Cae Capper (T-098): el pop de siempre y su chapa de botella que tintinea en el suelo hasta pararse (dos variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.3,
+        "maxVoices": 2,
+        "minGapMs": 90,
+        "burst": 2,
+        "pitchJitter": 1.5,
+        "variants": 2
+      },
+      "pick": [
+        {
+          "url": "audio/capperFall-1",
+          "source": "jsfxr: receta `pixelPop` (-5 dB) + Kenney Impact Sounds: `impactTin_medium_001.ogg` (recortado 0-160 ms, velocidad 1.8, -2 dB, +60 ms) + Kenney Impact Sounds: `impactTin_medium_001.ogg` (recortado 0-160 ms, velocidad 1.85, -5 dB, +190 ms) + Kenney Impact Sounds: `impactTin_medium_001.ogg` (recortado 0-160 ms, velocidad 1.9000000000000001, -8 dB, +280 ms) + Kenney Impact Sounds: `impactTin_medium_001.ogg` (recortado 0-160 ms, velocidad 1.9500000000000002, -11 dB, +345 ms) + Kenney Impact Sounds: `impactTin_medium_001.ogg` (recortado 0-160 ms, velocidad 2, -14 dB, +390 ms)",
+          "seconds": 0.45
+        },
+        {
+          "url": "audio/capperFall-2",
+          "source": "jsfxr: receta `pixelPop` (-5 dB) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (recortado 0-160 ms, velocidad 1.8, -2 dB, +60 ms) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (recortado 0-160 ms, velocidad 1.85, -5 dB, +190 ms) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (recortado 0-160 ms, velocidad 1.9000000000000001, -8 dB, +280 ms) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (recortado 0-160 ms, velocidad 1.9500000000000002, -11 dB, +345 ms) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (recortado 0-160 ms, velocidad 2, -14 dB, +390 ms)",
+          "seconds": 0.455
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/capperFall/1",
+          "source": "jsfxr: receta `pixelPop` (-5 dB) + Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-380 ms, velocidad 1.3, -3 dB, +60 ms)",
+          "seconds": 0.277,
+          "recipes": [
+            {
+              "name": "pixelPop",
+              "code": "11111BFZ5ubeaLKrbyeLhTNmAys76iHMQEJ5xMU8QWT3SMRZzG9N1mZN1hN3ef1KJy2YStPNmioMSGaKogbYGQ93H6wctYjbySCfbEGxJYKmBvddVAWVVN3R"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/capperFall/2",
+          "source": "jsfxr: receta `pixelPop` + Kenney Interface Sounds: `glass_003.ogg` (velocidad 1.5, -10 dB, +80 ms)",
+          "seconds": 0.161,
+          "recipes": [
+            {
+              "name": "pixelPop",
+              "code": "11111BFZ5ubeaLKrbyeLhTNmAys76iHMQEJ5xMU8QWT3SMRZzG9N1mZN1hN3ef1KJy2YStPNmioMSGaKogbYGQ93H6wctYjbySCfbEGxJYKmBvddVAWVVN3R"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lidBite",
+      "about": "Mordisco de Lid (T-098): el crujido, más gordo y grave (tres variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.45,
+        "maxVoices": 2,
+        "minGapMs": 120,
+        "burst": 2,
+        "pitchJitter": 1,
+        "variants": 3
+      },
+      "pick": [
+        {
+          "url": "audio/lidBite-1",
+          "source": "Kenney Impact Sounds: `footstep_snow_000.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactPunch_medium_000.ogg` (velocidad 0.9, -10 dB)",
+          "seconds": 0.457
+        },
+        {
+          "url": "audio/lidBite-2",
+          "source": "Kenney Impact Sounds: `footstep_snow_001.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactPunch_medium_001.ogg` (velocidad 0.9, -10 dB)",
+          "seconds": 0.464
+        },
+        {
+          "url": "audio/lidBite-3",
+          "source": "Kenney Impact Sounds: `footstep_snow_002.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactPunch_medium_002.ogg` (velocidad 0.9, -10 dB)",
+          "seconds": 0.461
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/lidBite/1",
+          "source": "Kenney RPG Audio: `chop.ogg` (velocidad 0.75)",
+          "seconds": 0.348,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/lidBite/2",
+          "source": "Kenney Impact Sounds: `footstep_snow_004.ogg` (velocidad 0.75)",
+          "seconds": 0.495,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "lidHit",
+      "about": "Semilla normal que da a Lid (T-098): hierro macizo y sordo, sin el hueco del escudo del Brick (tres variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.32,
+        "maxVoices": 2,
+        "minGapMs": 80,
+        "burst": 2,
+        "pitchJitter": 1.5,
+        "variants": 3
+      },
+      "pick": [
+        {
+          "url": "audio/lidHit-1",
+          "source": "Kenney Impact Sounds: `impactMetal_medium_000.ogg` (recortado 0-320 ms, velocidad 0.85, sin agudos por encima de 5000 Hz)",
+          "seconds": 0.316
+        },
+        {
+          "url": "audio/lidHit-2",
+          "source": "Kenney Impact Sounds: `impactMetal_medium_001.ogg` (recortado 0-320 ms, velocidad 0.85, sin agudos por encima de 5000 Hz)",
+          "seconds": 0.165
+        },
+        {
+          "url": "audio/lidHit-3",
+          "source": "Kenney Impact Sounds: `impactMetal_medium_002.ogg` (recortado 0-320 ms, velocidad 0.85, sin agudos por encima de 5000 Hz)",
+          "seconds": 0.137
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/lidHit/1",
+          "source": "Kenney Impact Sounds: `impactMetal_heavy_000.ogg` (recortado 0-320 ms)",
+          "seconds": 0.165,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/lidHit/2",
+          "source": "Kenney Impact Sounds: `impactMining_000.ogg` (velocidad 1.1)",
+          "seconds": 0.721,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "lidFall",
+      "about": "Cae Lid (T-098): su tapa de alcantarilla da en el suelo de canto, rueda y se tumba bailando",
+      "spec": {
+        "bus": "world",
+        "volume": 0.6,
+        "maxVoices": 2,
+        "minGapMs": 150,
+        "burst": 2,
+        "pitchJitter": 0.8,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/lidFall",
+          "source": "Kenney Impact Sounds: `impactPlate_heavy_001.ogg` (velocidad 0.85, +110 ms) + Kenney Impact Sounds: `footstep_concrete_001.ogg` (velocidad 0.55, -8 dB, +300 ms) + Kenney Impact Sounds: `footstep_concrete_002.ogg` (velocidad 0.6, -8 dB, +480 ms) + Kenney Impact Sounds: `impactMetal_medium_003.ogg` (recortado 0-220 ms, velocidad 0.75, -3 dB, +690 ms) + Kenney Impact Sounds: `impactMetal_medium_003.ogg` (recortado 0-220 ms, velocidad 0.8, -6 dB, +800 ms) + Kenney Impact Sounds: `impactMetal_medium_003.ogg` (recortado 0-220 ms, velocidad 0.85, -9 dB, +885 ms) + Kenney Impact Sounds: `impactMetal_medium_003.ogg` (recortado 0-220 ms, velocidad 0.9, -12 dB, +950 ms) + Kenney Impact Sounds: `impactMetal_medium_003.ogg` (recortado 0-220 ms, velocidad 0.95, -15 dB, +1000 ms)",
+          "seconds": 1.031
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/lidFall/1",
+          "source": "Kenney Impact Sounds: `impactMetal_heavy_002.ogg` (velocidad 0.7, +110 ms) + Kenney Impact Sounds: `impactPlate_medium_003.ogg` (velocidad 0.7, -4 dB, +690 ms)",
+          "seconds": 1.394,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/lidFall/2",
+          "source": "Kenney Impact Sounds: `impactBell_heavy_002.ogg` (recortado 0-700 ms, velocidad 0.8, +110 ms) + Kenney Impact Sounds: `impactPlate_heavy_003.ogg` (-6 dB, +690 ms)",
+          "seconds": 0.924,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "sprayerShot",
+      "about": "Dispara Sprayer (T-098): el gatillo de la pistola y un chorro a presión",
+      "spec": {
+        "bus": "world",
+        "volume": 0.42,
+        "maxVoices": 2,
+        "minGapMs": 100,
+        "burst": 2,
+        "pitchJitter": 1,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/sprayerShot",
+          "source": "Kenney RPG Audio: `metalClick.ogg` (velocidad 1.4, -8 dB) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 200-400 ms, -3 dB) + Kenney Interface Sounds: `drop_002.ogg` (velocidad 1.4, -6 dB, +40 ms)",
+          "seconds": 0.26
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/sprayerShot/1",
+          "source": "Kenney RPG Audio: `metalLatch.ogg` (velocidad 1.5, -8 dB) + jsfxr: receta `spit` (velocidad 1.3)",
+          "seconds": 0.135,
+          "recipes": [
+            {
+              "name": "spit",
+              "code": "7BMHBGAc8o7hqpxpjq6RL1FGMWx2W8h6f9jmT3i5Mo6ferVE7CxcPWAEuWfxPjEQ4ghmvSXmnHxoDsKUAaaqZtm5vEdygJkEcsWnwyKhPJ4MqHtnzQTsavg9V"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/sprayerShot/2",
+          "source": "Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 200-440 ms) + jsfxr: receta `blorp` (velocidad 1.6, -8 dB)",
+          "seconds": 0.237,
+          "recipes": [
+            {
+              "name": "blorp",
+              "code": "11111mqnbfpRtowKzrRpCopGyBNmVgKHF5A8hrXKwZSAxhxXoHByv9kUZv6pcpzevMdVxSGFNuGBdhVYRpgiVjexK7kUzkynxShwwQW28PtXX3kFUsXEhoD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sprayerHit",
+      "about": "La gasolina da en una planta (T-098): salpicadura fina con un siseo",
+      "spec": {
+        "bus": "world",
+        "volume": 0.42,
+        "maxVoices": 2,
+        "minGapMs": 100,
+        "burst": 2,
+        "pitchJitter": 1,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/sprayerHit",
+          "source": "Kenney Sci-Fi Sounds: `slime_001.ogg` (recortado 0-300 ms, velocidad 1.35) + jsfxr: receta `fizz` (-12 dB, +40 ms)",
+          "seconds": 0.218
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/sprayerHit/1",
+          "source": "Kenney Interface Sounds: `drop_002.ogg` (velocidad 1.1)",
+          "seconds": 0.171,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/sprayerHit/2",
+          "source": "Kenney Impact Sounds: `impactSoft_medium_003.ogg` (-4 dB) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 200-380 ms, -8 dB)",
+          "seconds": 0.175,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "sprayerFall",
+      "about": "Cae Sprayer (T-098): el pop, y su surtidor sale volando, bota y suelta lo que le quedaba",
+      "spec": {
+        "bus": "world",
+        "volume": 0.42,
+        "maxVoices": 2,
+        "minGapMs": 120,
+        "burst": 2,
+        "pitchJitter": 1,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/sprayerFall",
+          "source": "jsfxr: receta `pixelPop` (-5 dB) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 200-460 ms, -8 dB) + Kenney RPG Audio: `metalPot2.ogg` (recortado 0-350 ms, velocidad 1.1, -3 dB, +300 ms) + Kenney RPG Audio: `metalPot3.ogg` (recortado 0-250 ms, velocidad 1.3, -9 dB, +520 ms)",
+          "seconds": 0.709
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/sprayerFall/1",
+          "source": "jsfxr: receta `pixelPop` (-5 dB) + Kenney Impact Sounds: `impactTin_medium_004.ogg` (velocidad 0.8, +280 ms) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (velocidad 0.95, -7 dB, +480 ms)",
+          "seconds": 0.618,
+          "recipes": [
+            {
+              "name": "pixelPop",
+              "code": "11111BFZ5ubeaLKrbyeLhTNmAys76iHMQEJ5xMU8QWT3SMRZzG9N1mZN1hN3ef1KJy2YStPNmioMSGaKogbYGQ93H6wctYjbySCfbEGxJYKmBvddVAWVVN3R"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/sprayerFall/2",
+          "source": "jsfxr: receta `pixelPop` (-5 dB) + jsfxr: receta `gurgle` (-6 dB, +80 ms)",
+          "seconds": 0.544,
+          "recipes": [
+            {
+              "name": "pixelPop",
+              "code": "11111BFZ5ubeaLKrbyeLhTNmAys76iHMQEJ5xMU8QWT3SMRZzG9N1mZN1hN3ef1KJy2YStPNmioMSGaKogbYGQ93H6wctYjbySCfbEGxJYKmBvddVAWVVN3R"
+            },
+            {
+              "name": "gurgle",
+              "code": "57uBnWavmEajVTY6hmCMGkBLDoVseK1Ehdtuf3UETXH2dnqxT3BPTq12t5foKfxnvVrRzZFZHioL36ZvSCcC96jhStAKz4JFmHcguBHoR2h5TAfDHbQ49juJf"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "resist",
       "about": "El hielo no frena a una tropa inmune (T-088): un toc de cristal que rebota y se parte",
       "spec": {

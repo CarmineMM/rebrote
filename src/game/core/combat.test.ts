@@ -353,7 +353,7 @@ describe('simulacion', () => {
     state = {
       ...state,
       bullets: [{ id: 50, lane: 2, x: 3.5, damage: 20, effect: null }],
-      spits: [{ id: 51, lane: 4, x: 4, damage: ENEMIES.spitter.spitDamage }],
+      spits: [{ id: 51, lane: 4, x: 4, damage: ENEMIES.spitter.spitDamage, by: 'spitter' }],
     };
     const frozen = deepFreeze(structuredClone(state));
     expect(() => run(frozen, 3000)).not.toThrow();
@@ -851,10 +851,10 @@ describe('gusano escupidor (T-007)', () => {
 
   it('un escupitajo cuya planta ya no esta sigue hasta lo siguiente o sale del tablero', () => {
     const plants = withPlant(createMatch(), { lane, col: 1 });
-    const flying: MatchState = { ...plants, spits: [{ id: 50, lane, x: 6, damage: spitter.spitDamage }] };
+    const flying: MatchState = { ...plants, spits: [{ id: 50, lane, x: 6, damage: spitter.spitDamage, by: 'spitter' }] };
     const hit = runUntil(flying, 'spitHit', 10_000, 10);
     expect(hit.event).toEqual({ type: 'spitHit', spitId: 50, cell: { lane, col: 1 } });
-    const empty: MatchState = { ...createMatch(), spits: [{ id: 51, lane, x: 1, damage: spitter.spitDamage }] };
+    const empty: MatchState = { ...createMatch(), spits: [{ id: 51, lane, x: 1, damage: spitter.spitDamage, by: 'spitter' }] };
     const gone = runUntil(empty, 'spitGone', 10_000, 10);
     expect(gone.event).toEqual({ type: 'spitGone', spitId: 51 });
     expect(gone.state.spits).toHaveLength(0);

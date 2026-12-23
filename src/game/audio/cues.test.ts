@@ -86,7 +86,7 @@ describe('combatCues', () => {
     const creeper = state.enemies[0].id;
     const events: CombatEvent[] = [
       { type: 'bite', enemyId: 3, cell: { lane: 0, col: 1 } },
-      { type: 'spat', enemyId: 4, spit: { id: 5, lane: 0, x: 6, damage: 1 } },
+      { type: 'spat', enemyId: 4, spit: { id: 5, lane: 0, x: 6, damage: 1, by: 'spitter' } },
       { type: 'spitHit', spitId: 5, cell: { lane: 0, col: 2 } },
       { type: 'spitGone', spitId: 6 },
       { type: 'bulletGone', bulletId: 9 },

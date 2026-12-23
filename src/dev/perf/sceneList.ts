@@ -23,6 +23,8 @@ export const PERF_SCENES: readonly PerfSceneDef[] = [
   { id: 'E6', name: 'E1 a velocidad ×2' },
   { id: 'E7a', name: 'Portada', menu: 'cover' },
   { id: 'E7b', name: 'Refugio del Invernadero', menu: 'greenhouse' },
+  { id: 'E8', name: '40 gusanos (la pareja de E9)' },
+  { id: 'E9', name: '40 Capper: las tropas de la ciudad (T-098)' },
 ];
 
 export const perfScene = (id: string): PerfSceneDef => PERF_SCENES.find((scene) => scene.id === id) ?? PERF_SCENES[0];

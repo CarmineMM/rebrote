@@ -20,6 +20,9 @@ import { CHERNOBYL_DESIGN, CHERNOBYL_RIGS, CHERNOBYL_SIZE, hasLegs } from './che
 import { CHERNOBYL_TEX } from './chernobylTextures';
 import { codeRedPieces } from './codeRedPortrait';
 import { nimdaPieces } from './nimdaPortrait';
+import { cityPieces } from './cityTroops/cityPortrait';
+import { CITY_LOOK } from './cityTroops/cityTroopView';
+import { isCityKind } from './cityTroops/kinds';
 import { doorPieces } from './doorPortrait';
 import { MEDAL, MEDAL_SPROUT, showsMedal, showsSprout } from './levelMedal';
 import { SHOOTER } from './shooterShape';
@@ -444,6 +447,7 @@ function piecesFor(subject: PortraitSubject): Piece[] {
   if (subject.enemy === 'chernobyl') return chernobylPieces();
   if (subject.enemy === 'codeRed') return codeRedPieces(subject.enraged);
   if (subject.enemy === 'nimda') return nimdaPieces(subject.enraged);
+  if (isCityKind(subject.enemy)) return [...enemyBackdrop(subject, CITY_LOOK.streak), ...cityPieces(subject.enemy, subject.level)];
   return isBugKind(subject.enemy) ? bugPieces(subject, subject.enemy) : wormPieces(subject, subject.enemy);
 }
 
@@ -779,21 +783,10 @@ function drawPiece(ctx: CanvasRenderingContext2D, scene: Phaser.Scene, piece: Pi
   const w = piece.width * piece.scale;
   const h = piece.height * piece.scale;
   ctx.globalAlpha = piece.alpha ?? 1;
-  if (piece.angle) {
-    ctx.save();
-    ctx.translate(piece.x, piece.y);
-    ctx.rotate((piece.angle * Math.PI) / 180);
-    ctx.drawImage(image, -piece.ox * w, -piece.oy * h, w, h);
-    ctx.restore();
-    return;
-  }
-  if (!piece.flipX) {
-    ctx.drawImage(image, piece.x - piece.ox * w, piece.y - piece.oy * h, w, h);
-    return;
-  }
   ctx.save();
-  ctx.translate(piece.x, 0);
-  ctx.scale(-1, 1);
-  ctx.drawImage(image, -piece.ox * w, piece.y - piece.oy * h, w, h);
+  ctx.translate(piece.x, piece.y);
+  if (piece.angle) ctx.rotate((piece.angle * Math.PI) / 180);
+  if (piece.flipX) ctx.scale(-1, 1);
+  ctx.drawImage(image, -piece.ox * w, -piece.oy * h, w, h);
   ctx.restore();
 }

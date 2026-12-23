@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { OUTBREAKS } from '../../game/config/balance';
 import { BOSS_KINDS } from '../../game/core/combat';
-import { allRosters, bossesInOrder, outbreakRoster, spanText, TROOP_KINDS } from './roster';
+import { allRosters, bossesInOrder, outbreakRoster, spanText, TROOP_KINDS, waitingTroops } from './roster';
 
 describe('catalogo de unidades (T-040)', () => {
-  it('cada tropa sale en algun brote: si no, el catalogo no la ensena', () => {
-    const shown = new Set(allRosters().flatMap((roster) => roster.troops.map((troop) => troop.kind)));
-    expect(TROOP_KINDS.filter((kind) => !shown.has(kind))).toEqual([]);
+  it('cada tropa sale una vez en el catalogo: en su brote o, si aun no tiene, en "Sin brote"', () => {
+    const placed = new Set(allRosters().flatMap((roster) => roster.troops.map((troop) => troop.kind)));
+    const waiting = waitingTroops().map((troop) => troop.kind);
+    expect([...placed, ...waiting].sort()).toEqual([...TROOP_KINDS].sort());
+  });
+
+  it('sin brote, solo las que lo esperan: las de la ciudad, hasta el guion del brote 10 (T-099)', () => {
+    expect(waitingTroops().map((troop) => troop.kind)).toEqual(['capper', 'lid', 'sprayer']);
   });
 
   it('cada jefe sale una vez, en el orden de sus brotes', () => {

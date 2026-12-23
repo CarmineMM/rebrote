@@ -61,6 +61,18 @@ const SPITTER = {
 } as const;
 
 /**
+ * Las tropas de la ciudad (T-098, desde el brote 10): las reglas del gusano, el acorazado y el escupidor con base propia. Carmine
+ * decidio el 22 dic 2026 que su nivel 1 valga lo que el 5 de aquellas, que multiplica por 5,29, y el 23 (CT-01) que sean numeros
+ * redondos. Asi la ficha ensena la verdad y no hay un multiplicador escondido; suben de nivel con la curva de todas. Velocidad,
+ * ritmo, alcance y monedas, los de su equivalente. PROVISIONAL.
+ */
+const CITY = {
+  capper: { ...WORM, hp: 530, biteDamage: 265 },
+  lid: { ...ARMORED, hp: 2120, biteDamage: 265 },
+  sprayer: { ...SPITTER, hp: 740, spitDamage: 130 },
+} as const;
+
+/**
  * Salto del Skipper (T-038; LK-05 a LK-07 cerradas por Carmine el 22 nov 2026 con la recomendacion). Avanza a saltos de
  * `length` casillas por encima de plantas y minas, con `restMs` en tierra entre uno y otro; en el ultimo `crouchMs` del
  * descanso se agacha: el aviso de que va a saltar. En el aire (`airMs`) no le dan las balas ni las minas. Un escudo en su
@@ -447,6 +459,14 @@ export const ENEMIES = {
     /** Del centro al escudo: ahi le dan las semillas. */
     halfLength: 0.5,
   },
+  /**
+   * Tropas de la ciudad (T-098), con sus numeros en `CITY`: Capper, la comun, una hormiga con una chapa de gorra; Lid, la
+   * acorazada, un escarabajo con una tapa de alcantarilla a la espalda, que no es un escudo (las semillas le quitan todo); y
+   * Sprayer, la que dispara, una arana con un surtidor.
+   */
+  capper: CITY.capper,
+  lid: CITY.lid,
+  sprayer: CITY.sprayer,
 } as const;
 
 /**

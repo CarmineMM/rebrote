@@ -98,6 +98,20 @@ const stress: Setup = async (rig, ms) => {
   return rig.measure(ms);
 };
 
+/** Cuarenta de `kind` frente a veinte disparadoras: la misma escena para comparar lo que cuesta pintar una tropa u otra. */
+const forty =
+  (kind: EnemyKind): Setup =>
+  async (rig, ms) => {
+    const board = need(rig);
+    freezePrep(board);
+    sowShooters(board);
+    spawnTroops(board, [kind], 40, { fromX: STRESS.fromX, gap: STRESS.gap, level: 1, hpFactor: STRESS.hpFactor });
+    await rig.wait(SETTLE_MS);
+    const stats = await rig.measure(ms);
+    rig.note(`${board.match.enemies.length} enemigos al acabar`);
+    return stats;
+  };
+
 export const SETUPS: Record<string, Setup> = {
   E1: stress,
 
@@ -167,4 +181,7 @@ export const SETUPS: Record<string, Setup> = {
 
   E7a: async (rig, ms) => rig.measure(ms),
   E7b: async (rig, ms) => rig.measure(ms),
+
+  E8: forty('worm'),
+  E9: forty('capper'),
 };

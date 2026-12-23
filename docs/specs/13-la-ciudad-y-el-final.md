@@ -36,13 +36,13 @@ La propuesta de `04-historia.md` (comunicaciones, datos, proceso y fábrica) sig
 
 ### Los números de partida
 
-El nivel 5 multiplica por 5,29 la base (5,82 con la fuerza de todos). La base nueva es la vieja por 5,29:
+El nivel 5 multiplica por 5,29 la base (5,82 con la fuerza de todos). La base nueva es la vieja por 5,29, redondeada por Carmine el 23 dic 2026 (CT-01, en el juego desde T-098):
 
 | Tropa | Sale de | Vida base | Daño base | Con la fuerza de todos |
 |---|---|---|---|---|
-| Común | Gusano | 529 | 265 | 582 de vida |
-| Acorazada | Gusano acorazado | 2117 | 265 | 2328 |
-| La que dispara | Escupidor | 741 | 132 | 815 |
+| Común (Capper) | Gusano | 530 | 265 | 583 de vida |
+| Acorazada (Lid) | Gusano acorazado | 2120 | 265 | 2332 |
+| La que dispara (Sprayer) | Escupidor | 740 | 130 | 814 |
 | Brick, nivel 5 | El mismo Brick | 1000 | 20 | 5822 |
 
 Velocidad y moneda, las de siempre. Son base propia de cada tropa nueva en `ENEMIES`, no un multiplicador escondido: la ficha enseña la verdad.

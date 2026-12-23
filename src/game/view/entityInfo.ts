@@ -282,7 +282,7 @@ function enemyAbout(enemy: Enemy, iceWorks: boolean): string {
   const about = text().info.enemy.about;
   if (enemy.clone) return about.clone(formatPercent(CLONE.hp), formatPercent(CLONE.damage));
   const { kind } = enemy;
-  if (kind === 'spitter' || kind === 'copycatSpitter' || kind === 'minstrel') return about[kind](formatNumber(ENEMIES[kind].range));
+  if (kind === 'spitter' || kind === 'copycatSpitter' || kind === 'minstrel' || kind === 'sprayer') return about[kind](formatNumber(ENEMIES[kind].range));
   if (kind === 'elkCloner') return about.elkCloner(ELK_CLONER.poemEvery);
   // Tropas del brote 3 (T-038): a que distancia las ven las plantas y, el Skipper, cuanto salta.
   const seen = formatNumber(STEALTH.revealRadius);
@@ -338,7 +338,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   const damage = formatNumber(enemyDamage(enemy));
   const rows: InfoStat[] = [];
   if (stats.attack === 'spit') {
-    rows.push({ label: t.stats.spit, value: damage, note: t.stats.spitNote(formatSeconds(stats.spitIntervalMs), formatNumber(stats.range)) });
+    rows.push({ label: enemy.kind === 'sprayer' ? t.stats.jet : t.stats.spit, value: damage, note: t.stats.spitNote(formatSeconds(stats.spitIntervalMs), formatNumber(stats.range)) });
   } else if (stats.attack === 'verse') {
     rows.push({ label: t.stats.verse, value: damage, note: t.stats.verseNote(formatSeconds(stats.verseIntervalMs), formatNumber(stats.range)) });
   } else {
@@ -466,7 +466,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   else if (poemWarning(enemy) !== null) tags.push({ text: t.tags.poem, tone: 'alert' });
   else if (enemy.attackMs !== null && stats.attack === 'verse') {
     tags.push({ text: enemy.attackMs <= stats.warnMs ? t.tags.inhaling : t.tags.reciting, tone: 'alert' });
-  } else if (enemy.attackMs !== null) tags.push({ text: stats.attack === 'spit' ? t.tags.spitting : t.tags.biting, tone: 'alert' });
+  } else if (enemy.attackMs !== null) tags.push({ text: enemy.kind === 'sprayer' ? t.tags.squirting : stats.attack === 'spit' ? t.tags.spitting : t.tags.biting, tone: 'alert' });
   if (enemy.burn) tags.push({ text: t.tags.burning(formatNumber(enemy.burn.dps)), tone: 'fire' });
   if (enemy.slow) tags.push({ text: t.tags.slowed(formatPercent(enemy.slow.amount)), tone: 'ice' });
   if (enemy.haste > 1) tags.push({ text: t.tags.hasted(formatPercent(enemy.haste - 1)), tone: 'haste' });

@@ -453,6 +453,10 @@ export type InfoTone =
   | 'skipper'
   // El Brick (T-079): el hierro de su plancha.
   | 'brick'
+  // Tropas de la ciudad (T-098): el color de cada bicho.
+  | 'capper'
+  | 'lid'
+  | 'sprayer'
   // Brain, jefe del brote 3 (T-039).
   | 'brain'
   // Morris, jefe del brote 4 (T-042).

@@ -2,7 +2,7 @@
  * Quien sale en cada brote (T-040), sacado del guion de verdad (`OUTBREAKS` de `balance.ts`): las tropas de sus rondas, con
  * los niveles con que pueden salir en cada una, y su jefe con su escolta. Lo usan los catalogos de desarrollo
  * (`/catalog/tropas.html` y `/catalog/jefes.html`): una tropa o un jefe nuevo sale en ellos en cuanto esta en un guion.
- * Puro y sin Phaser.
+ * Las que aun no estan en ninguno van aparte (`waitingTroops`, T-098). Puro y sin Phaser.
  */
 import { ENEMIES, OUTBREAKS } from '../../game/config/balance';
 import { BOSS_KINDS, isBoss, type BossKind, type EnemyKind } from '../../game/core/combat';
@@ -118,6 +118,18 @@ export function outbreakRoster(id: OutbreakId): RosterOutbreak {
 export function allRosters(): RosterOutbreak[] {
   return OUTBREAKS.map((outbreak) => outbreakRoster(outbreak.id));
 }
+
+/**
+ * Las tropas que ya estan en el juego pero aun no salen en el guion de ningun brote (T-098, CT-03): el catalogo las ensena en su
+ * apartado, "Sin brote", y pasan solas al de su brote en cuanto su guion las saca. Sin guion que diga sus niveles, los de muestra.
+ */
+export function waitingTroops(rosters: readonly RosterOutbreak[] = allRosters()): RosterTroop[] {
+  const placed = new Set(rosters.flatMap((roster) => roster.troops.map((troop) => troop.kind)));
+  return TROOP_KINDS.filter((kind) => !placed.has(kind)).map((kind) => ({ kind, appearances: [], levels: WAITING_LEVELS, count: 0 }));
+}
+
+/** Los niveles que ensena el catalogo de una tropa sin brote. */
+const WAITING_LEVELS: readonly number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 /** Los jefes en el orden de sus brotes; los que aun no tienen brote, al final. */
 export function bossesInOrder(): BossKind[] {

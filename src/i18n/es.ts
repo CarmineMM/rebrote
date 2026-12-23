@@ -1718,6 +1718,8 @@ export const es = {
       reaches: (cells: string) => `alcanza ${cells} casillas`,
       damageEach: (damage: string) => `${damage} a cada enemigo`,
       spit: 'Escupitajo',
+      /** El disparo del Sprayer (T-098). */
+      jet: 'Chorro',
       spitNote: (time: string, cells: string) => `cada ${time}, a ${cells} casillas`,
       /** Minstrel (T-025): lo que quita su verso a cada cosa que cruza. */
       verse: 'Verso',
@@ -1861,6 +1863,7 @@ export const es = {
       enraged: '¡Enfadado!',
       jumping: 'Saltando de carril',
       spitting: 'Escupiendo',
+      squirting: 'Disparando',
       biting: 'Mordiendo',
       /** Minstrel (T-025): parado a su distancia, y tomando aire antes del verso (F-04). */
       reciting: 'Recitando',
@@ -2010,6 +2013,10 @@ export const es = {
         skipper: 'Skipper',
         /** Tropa del brote 7 (T-079). */
         brick: 'Brick',
+        /** Tropas de la ciudad (T-098, TC-06). */
+        capper: 'Capper',
+        lid: 'Lid',
+        sprayer: 'Sprayer',
         /** Jefe del brote 3 (T-039). */
         brain: 'Brain',
         /** Jefe del brote 4 (T-042). */
@@ -2038,6 +2045,9 @@ export const es = {
         lurkerArmored: 'Con placas de sectores',
         skipper: 'Salta por encima de todo',
         brick: 'Detrás de su plancha',
+        capper: 'Con una chapa por gorra',
+        lid: 'Con una tapa de alcantarilla',
+        sprayer: 'Dispara gasolina desde lejos',
         clone: 'Pequeña y débil',
         boss: (outbreak: number) => `Jefe del brote ${outbreak}`,
         bossEnraged: (outbreak: number) => `Jefe del brote ${outbreak} · fase 2`,
@@ -2080,6 +2090,9 @@ export const es = {
           `Avanza a saltos de ${cells} casillas por encima de plantas y minas y solo lo para un escudo, al que muerde. En el aire no le dan las balas: hay que pillarlo en tierra.`,
         brick: (share: string, iceWorks: boolean) =>
           `Lentísimo y durísimo, avanza detrás de una plancha de hierro: las semillas le hacen el ${share} de su daño, aunque ${iceWorks ? 'el fuego y el hielo que llevan le llegan enteros' : 'el fuego que llevan le llega entero'}. Las demás tropas que lo alcanzan se ponen a cubierto detrás. Se le responde con la ballesta, que lo atraviesa y llega a los de detrás, con el fuego, las minas y la granada.`,
+        capper: 'Avanza por su carril y muerde lo primero que encuentra hasta destruirlo. Es de la ciudad: en el nivel 1 ya tiene la fuerza de un gusano de nivel 5.',
+        lid: 'Como Capper, con cuatro veces su vida y más despacio. Lleva la tapa a la espalda, así que no para las semillas: le hacen todo su daño. Se abolla al perder vida.',
+        sprayer: (cells: string) => `Se para a ${cells} casillas de lo primero sembrado y le dispara gasolina con su surtidor. Puede reventar una mina antes de que explote.`,
         brain: (cells: string) =>
           `Avanza oculto, a saltos de ${cells} casillas por encima de plantas y minas, y las plantas no le apuntan. Solo lo para un escudo: cae delante, se descubre y lo muerde. Una mina o la granada que estalla a su lado también lo descubre un rato. Si cruza el jardín, se pierde la partida.`,
         morris:

@@ -47,7 +47,7 @@ Nada de esto entra en el build: Vite solo empaqueta `index.html` (regla 16). El 
 
 Lo que hay en el juego tal como lo ve el jugador. Código en `src/dev/catalog/`.
 
-- `/catalog/tropas.html`: las tropas de cada brote andando en el tablero en tres de sus niveles, con su ficha y una tabla por nivel (vida, ataque, daño por segundo y, los Copycat, su copia). Salen solas en cuanto están en el guion de un brote (`roster.ts`; escenario en `troopStage.ts`).
+- `/catalog/tropas.html`: las tropas de cada brote andando en el tablero en tres de sus niveles, con su ficha y una tabla por nivel (vida, ataque, daño por segundo y, los Copycat, su copia). Salen solas en cuanto están en el guion de un brote; las que aún no salen en ninguno, al final, en "Sin brote", con niveles de muestra (T-098) (`roster.ts`; escenario en `troopStage.ts`).
 - `/catalog/jefes.html`: cada jefe con un botón por cada cosa que hace en su combate, su ficha en sus dos fases, los grupos de su ronda y sus números de `balance.ts`. Un jefe necesita su entrada en `BOSS_NUMBERS` y `ENRAGES` (`src/dev/catalog/bosses.tsx`). Usa la escena "Movimientos" de la galería de jefes (`BossMovesScene`).
 - `/catalog/personajes.html`: Boxer, Patty y Ada (T-062) con sus expresiones, quiénes son y cuándo salen, y Moira, la IA, en silueta (T-049). Un personaje necesita su entrada en `PEOPLE` (`characters.tsx`).
 
@@ -90,6 +90,7 @@ Cada galería compara las opciones de una decisión de diseño. La elegida es la
 | E5 | 60 gusanos de nivel 20 con aura |
 | E6 | E1 a velocidad ×2 |
 | E7a, E7b | La portada y el refugio del Invernadero |
+| E8, E9 | 40 gusanos y 40 Capper frente a las mismas 20 disparadoras: lo que cuesta pintar una tropa de la ciudad (T-098) |
 
 - **Qué mide.** En tiempo real (`performance.now()`, no el reloj del juego): fps medianos, el fotograma mediano, el del percentil 95 y el del 99, los fps del 1 % más lento, los fotogramas de más de 33 ms, llamadas de dibujo, ms de JavaScript por fotograma, objetos y tweens vivos, y las texturas subidas y shaders compilados mientras se mide (en mitad de un ataque deberían ser 0). Tres pasadas de 8 s y la mediana.
 - **Dirección.** `?escenas=E1,E3&calidades=ultra,low&pasadas=3&s=8`; `&auto=1` empieza sola. `&comparar=quieto` alterna en cada pasada la base y un experimento (los de `perfGame.ts`, en `pruebas.md`) y dice si la diferencia pasa el ruido; `&captura=1` guarda el lienzo al acabar cada medida, sin HUD.

@@ -25,7 +25,10 @@ const SHOT_LOOK: Record<CityShot, { size: number; arc: number; spin: number; tra
   photo: { size: 0.36, arc: 0.12, spin: 260, trail: null, ring: 0xffffff },
 };
 
-const LOOK = { flightHeight: 0.34, trailMs: 60 } as const;
+const LOOK = { trailMs: 60 } as const;
+
+/** Por donde vuela: apoya en el carril como quien dispara y va a esta altura del suelo, en casillas. */
+export const CITY_SHOT_FLIGHT = { footY: 0.64, height: 0.34 } as const;
 
 export class CityShotView {
   private readonly image: Phaser.GameObjects.Image;
@@ -44,7 +47,7 @@ export class CityShotView {
     private readonly fromX: number,
     private readonly toX: number,
   ) {
-    this.footY = lane + 0.64;
+    this.footY = lane + CITY_SHOT_FLIGHT.footY;
     this.cellWidth = perspective.cellWidthAt({ x: fromX, y: this.footY });
     const depth = entityDepth(perspective.toScreen({ x: fromX, y: this.footY }).y) + 0.5;
     this.shadow = scene.add
@@ -66,8 +69,9 @@ export class CityShotView {
     const t = Phaser.Math.Clamp((this.fromX - x) / Math.max(0.01, this.fromX - this.toX), 0, 1);
     const ground = perspective.toScreen({ x, y: this.footY });
     const end = perspective.toScreen({ x: this.toX, y: this.footY });
-    const y = Phaser.Math.Linear(this.from.y, end.y - LOOK.flightHeight * this.cellWidth, t) - Math.sin(t * Math.PI) * look.arc * this.cellWidth;
-    const px = Phaser.Math.Linear(this.from.x, end.x, t);
+    const y = Phaser.Math.Linear(this.from.y, end.y - CITY_SHOT_FLIGHT.height * this.cellWidth, t) - Math.sin(t * Math.PI) * look.arc * this.cellWidth;
+    // Pasado su blanco (lo quitaron mientras volaba), sigue recto con la casilla.
+    const px = t < 1 ? Phaser.Math.Linear(this.from.x, end.x, t) : ground.x;
     const before = { x: this.image.x, y: this.image.y };
     this.image.setPosition(px, y);
     if (look.spin) this.image.setAngle(-t * look.spin);
@@ -96,6 +100,11 @@ export class CityShotView {
     if (this.shot === 'rod') this.fx.scrap(x, y, 3);
     this.shadow.destroy();
     this.scene.tweens.add({ targets: this.image, scaleX: this.image.scaleX * 1.7, scaleY: this.image.scaleY * 0.5, alpha: 0, duration: 150, onComplete: () => this.image.destroy() });
+  }
+
+  /** Sale del tablero sin dar a nada: se desvanece. */
+  vanish(): void {
+    this.scene.tweens.add({ targets: [this.image, this.shadow], x: `-=${this.cellWidth * 0.2}`, alpha: 0, duration: 200, onComplete: () => this.destroy() });
   }
 
   destroy(): void {

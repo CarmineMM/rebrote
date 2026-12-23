@@ -68,8 +68,8 @@ export interface CityLabData {
   city: CityLabOptions;
 }
 
-/** Con que reglas se mueve cada tropa mientras no tiene las suyas: las del gusano, el acorazado y el escupidor. */
-export const STAND_IN: Readonly<Record<CityRole, EnemyKind>> = { common: 'worm', armored: 'armored', sprayer: 'spitter', spotter: 'spitter' };
+/** Con que reglas se mueve cada tropa: las suyas (T-098) o, la que dispara de lejos, que aun no las tiene, las del escupidor. */
+export const STAND_IN: Readonly<Record<CityRole, EnemyKind>> = { common: 'capper', armored: 'lid', sprayer: 'sprayer', spotter: 'spitter' };
 
 const CITY_SCENERY: Scenery = { id: 'lab-city', landscape: CITY_LANDSCAPE, floor: RECLAIMED_FLOOR, grid: 'hinted' };
 

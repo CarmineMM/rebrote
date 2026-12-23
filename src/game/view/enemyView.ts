@@ -1,6 +1,6 @@
 /**
  * Lo que la escena le pide a la vista de cualquier enemigo (`EnemyView`): la cumplen el gusano (`WormView`, que envuelve
- * `CreeperView`), los bichos (`BugView`), el Brick (`BrickView`) y cada jefe. Separado de `wormView.ts` en T-079.
+ * `CreeperView`), los bichos (`BugView`), el Brick (`BrickView`), las tropas de la ciudad (`CityTroopView`) y cada jefe. Separado de `wormView.ts` en T-079.
  */
 import type { Enemy } from '../core/combat';
 
@@ -21,6 +21,8 @@ export interface EnemyView {
   ebb?(low: boolean, animate: boolean): void;
   chomp(): void;
   spat(): void;
+  /** De donde sale su disparo, en pantalla: el Sprayer (T-098), de su pistola. Quien no lo dice, de la boca de siempre. */
+  muzzle?(): { x: number; y: number };
   /** El juglar toma aire (T-025, F-04): el aviso de su verso. */
   inhale(): void;
   /** El juglar suelta su verso (T-025). */

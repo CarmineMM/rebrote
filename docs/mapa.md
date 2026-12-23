@@ -304,7 +304,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `effects.ts`: Efectos de respuesta compartidos por la escena y las vistas de plantas, gusanos y balas: rafagas de particulas, anillos, destellos y textos flotantes.
 - `elkClonerArt.ts`: Arte de Elk Cloner, el Poeta (T-026), sin Phaser: cabeza de disquete con sus caras (`paintElkHead`, `ElkMood`), cuentas, gorguera, pies, cornamenta con pluma, tinta del poema (`POEM_INK`), pergamino y pluma.
 - `elkClonerView.ts`: Elk Cloner, el Poeta (T-026), jefe del brote 2.
-- `enemyView.ts`: Lo que la escena le pide a la vista de cualquier enemigo (`EnemyView`): la cumplen el gusano (`WormView`, que envuelve `CreeperView`), los bichos (`BugView`), el Brick (`BrickView`) y cada jefe.
+- `enemyView.ts`: Lo que la escena le pide a la vista de cualquier enemigo (`EnemyView`): la cumplen el gusano (`WormView`, que envuelve `CreeperView`), los bichos (`BugView`), el Brick (`BrickView`), las tropas de la ciudad (`CityTroopView`) y cada jefe.
 - `entityInfo.ts`: Ficha de informacion (T-010): nombre, nivel, vida, datos y como funciona una disparadora, una mina o un enemigo, con los numeros de las reglas de core.
 - `fusionDragView.ts`: Aspecto del arrastre para fusionar (T-006) o para infundir con una mina (T-009) o un muro (T-024) sembrados.
 - `gardenArt.ts`: Jardincito de los niveles con premio (T-027), sin Phaser y con test: tramo segun el nivel (`gardenTier`), donde va cada trozo (`gardenSpots`) y su pintor (`paintGardenPiece`).
@@ -349,7 +349,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `sleeperMark.ts`: La casilla marcada de un jefe que espera en el tablero (T-056 y T-065): a la que saltara Michelangelo (MI-06, el suelo agrietado) o a la que volara Melissa (ML-03 y ML-10, su sombra).
 - `sleeperTextures.ts`: Texturas de los jefes que esperan en el tablero (T-056 y T-065): Michelangelo, la estatua (`michelangeloArt.ts`), y Melissa, la Mensajera (`melissaArt.ts`).
 - `spitView.ts`: Escupitajo del escupidor en vuelo (T-007): una gota de moco que sale bombeada de su boca y vuela a la izquierda por su carril, girando un poco, con una sombrita en el suelo.
-- `textures.ts`: Registro de todas las texturas del juego (`TEX`, `registerTextures`, `artInv`, `variantTexture`).
+- `textures.ts`: Registro de todas las texturas del juego (`TEX`, `registerTextures`, T-002; T-059).
 - `tideArt.ts`: Arte de la marea de Code Red en el cesped (T-089), sin Phaser: un trozo de orilla (`paintShore`), la lengua de agua granate con su borde de espuma, uno por carril.
 - `tideTint.ts`: El color de las tropas con la marea de Code Red (T-089, CE-03): al bajar se les va el granate del brote (`troopTint.ts`) y se ven como en el suyo; al subir les vuelve.
 - `tideView.ts`: La marea de Code Red en el cesped (T-089): `TideShore`.
@@ -407,10 +407,13 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 - `armoredArt.ts`: Las dos propuestas de la acorazada de la ciudad (T-091, TC-03), sin Phaser.
 - `catalog.ts`: Las once propuestas de las tropas de la ciudad juntas (T-091), por tropa y en el orden de sus letras (`CITY_TROOPS`), con el nombre de cada una (TC-06).
+- `cityPortrait.ts`: La foto de las tropas de la ciudad (T-098) para la ficha y el catalogo: `cityPieces` da a `portrait.ts` las piezas de una en reposo, en el orden en que las monta `CityTroopView`, con su medallita.
 - `cityShotView.ts`: Lo que disparan las tropas de la ciudad (T-091) y como avisan.
+- `citySpitView.ts`: El disparo de una tropa de la ciudad en el tablero (T-098, el del Sprayer): `CitySpitView` lleva el estado (`Spit`) al proyectil de su propuesta (`CityShotView`).
 - `cityTroopView.ts`: Vista de las tropas de la ciudad (T-091), para cualquiera de sus propuestas.
 - `commonArt.ts`: Las tres propuestas de la tropa comun de la ciudad (T-091, TC-02), sin Phaser: la hormiga con una chapa de botella de casco, la cucaracha con un vaso de carton encima y el pececillo de plata con escamas de monedas.
 - `design.ts`: Que es una propuesta de tropa de la ciudad (T-091), sin Phaser: sus piezas, su montaje y como se mueve (`CityTroopDesign`).
+- `kinds.ts`: Que propuesta de T-091 es cada tropa de la ciudad que ya esta en el juego (`CITY_KIND_DESIGN`, T-098): Capper, Lid y Sprayer, las que eligio Carmine el 23 dic 2026.
 - `kit.ts`: Lo que comparten los pintores de las tropas de la ciudad (T-091), sin Phaser: la cara (ojos grandes, mejillas y la boca de cada humor), antenas, bultos con su contorno y los metales de los objetos de la calle.
 - `spotterArt.ts`: Las tres propuestas de la que dispara de lejos (T-091, TC-05), sin Phaser: la mantis farola, el saltamontes con una antena de television por ballesta y el caracol con una camara de trafico.
 - `sprayerArt.ts`: Las tres propuestas de la que dispara (T-091, TC-04), sin Phaser: el escarabajo bombardero con un bote de espray de abdomen, la chinche con un extintor y la arana con un surtidor de gasolina.

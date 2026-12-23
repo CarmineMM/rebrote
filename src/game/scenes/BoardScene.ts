@@ -125,7 +125,7 @@ import { PlantView, plantPlacement } from '../view/plantView';
 import { cinematicCutouts, portraitUrl } from '../view/portrait';
 import { sceneryOf } from '../view/scenery';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../view/quality';
-import { SpitView } from '../view/spitView';
+import { createSpitView, type SpitSprite } from '../view/spitView';
 import { VerseView } from '../view/verseView';
 import {
   CROSSBOW_SIZE,
@@ -227,7 +227,7 @@ export class BoardScene extends Phaser.Scene {
   /** La ballesta de Ada (T-064), por casilla, y sus virotes en vuelo, por id. */
   private crossbowViews = new Map<string, CrossbowView>();
   private boltViews = new Map<number, BoltView>();
-  private spitViews = new Map<number, SpitView>();
+  private spitViews = new Map<number, SpitSprite>();
   /** Versos de los juglares en vuelo (T-025). */
   private verseViews = new Map<number, VerseView>();
   /** Granadas del poder en vuelo o contando (T-021), por id. */
@@ -499,7 +499,7 @@ export class BoardScene extends Phaser.Scene {
     this.match.enemies.forEach((enemy) => this.addWormView(enemy, false));
     this.match.bullets.forEach((bullet) => this.bulletViews.set(bullet.id, new BulletView(this, this.fx, bullet, false)));
     this.match.bolts.forEach((bolt) => this.boltViews.set(bolt.id, new BoltView(this, this.fx, bolt, false, this.match.upgrades)));
-    this.match.spits.forEach((spit) => this.spitViews.set(spit.id, new SpitView(this, this.fx, spit, false)));
+    this.match.spits.forEach((spit) => this.spitViews.set(spit.id, createSpitView(this, this.fx, spit, false)));
     this.match.verses.forEach((verse) => this.verseViews.set(verse.id, new VerseView(this, this.fx, verse, false)));
   }
 
@@ -1039,7 +1039,7 @@ export class BoardScene extends Phaser.Scene {
         break;
       case 'spat':
         this.wormViews.get(event.enemyId)?.spat();
-        this.spitViews.set(event.spit.id, new SpitView(this, this.fx, event.spit, true));
+        this.spitViews.set(event.spit.id, createSpitView(this, this.fx, event.spit, true, this.wormViews.get(event.enemyId)?.muzzle?.()));
         break;
       case 'spitHit':
         this.spitViews.get(event.spitId)?.impact();

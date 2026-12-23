@@ -175,6 +175,8 @@ export interface Spit {
   /** En casillas. Avanza hacia la izquierda, hacia x = 0. */
   readonly x: number;
   readonly damage: number;
+  /** Quien lo dispara: el del Sprayer (T-098) se ve y suena distinto. */
+  readonly by: EnemyKind;
 }
 
 /**
@@ -719,7 +721,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
         e.attackMs = (e.attackMs ?? stats.firstSpitMs) - attackClockMs;
         if (e.attackMs <= 0) {
           e.attackMs += stats.spitIntervalMs;
-          const spit: Spit = { id: nextId++, lane: e.lane, x: e.x, damage: enemyDamage(e) };
+          const spit: Spit = { id: nextId++, lane: e.lane, x: e.x, damage: enemyDamage(e), by: e.kind };
           launched.push(spit);
           events.push({ type: 'spat', enemyId: e.id, spit });
         }

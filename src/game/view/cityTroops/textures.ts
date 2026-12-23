@@ -1,7 +1,7 @@
 /**
  * Texturas de las tropas de la ciudad (T-091): las piezas de cada propuesta, sus disparos y el haz de la farola
  * (`CITY_TEX`). El bicho y su objeto van en claves distintas (`cityBugKeys`, `cityGearKeys`): un tinte puede tratarlos por
- * separado. Solo las pide la galeria `/proposals/bichos.html`; llamar despues de `registerTextures`, que fija la resolucion.
+ * separado. `registerTextures` pinta las del juego (`GAME_CITY_DESIGNS`, T-098) y la galeria `/proposals/bichos.html`, las demas despues.
  */
 import type * as Phaser from 'phaser';
 import { circle, ellipse, type Ctx } from '../canvasKit';
@@ -164,7 +164,7 @@ function paintFocus(ctx: Ctx, size: number): void {
   }
 }
 
-/** Pinta las propuestas `designs`, sus disparos y sus avisos. */
+/** Pinta las propuestas `designs`, lo que disparan y, si apuntan de lejos, sus avisos. */
 export function registerCityTextures(scene: Phaser.Scene, designs: readonly CityTroopDesign[]): void {
   const piece = (key: string, size: { width: number; height: number; cx: number; cy: number }, paint: (ctx: Ctx) => void) =>
     paintArt(scene, key, size.width, size.height, (ctx) => {
@@ -179,10 +179,11 @@ export function registerCityTextures(scene: Phaser.Scene, designs: readonly City
     if (tool) piece(CITY_TEX.tool(id), tool, tool.paint);
     if (leg) piece(CITY_TEX.leg(id), leg, leg.paint);
   }
-  for (const shot of Object.keys(SHOT_PAINTERS) as CityShot[]) {
+  for (const shot of new Set(designs.flatMap((design) => design.shot ?? []))) {
     const half = CITY_SHOT_SIZE / 2;
     piece(CITY_TEX.shot(shot), { width: CITY_SHOT_SIZE, height: CITY_SHOT_SIZE, cx: half, cy: half }, SHOT_PAINTERS[shot]);
   }
+  if (!designs.some((design) => design.aim)) return;
   paintArt(scene, CITY_TEX.beam, CITY_BEAM_SIZE.width, CITY_BEAM_SIZE.height, paintBeam);
   paintArt(scene, CITY_TEX.focus, CITY_FOCUS_SIZE, CITY_FOCUS_SIZE, paintFocus);
 }

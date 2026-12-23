@@ -380,7 +380,7 @@ export class FloorLabScene extends Phaser.Scene {
     const foe = this.foes.find((f) => f.role === 'spit');
     if (!foe) return;
     foe.view.spat();
-    const spit = { id: ++this.seq, lane: foe.enemy.lane, x: foe.enemy.x - 0.25, damage: 0 };
+    const spit = { id: ++this.seq, lane: foe.enemy.lane, x: foe.enemy.x - 0.25, damage: 0, by: foe.enemy.kind };
     const view = new SpitView(this, this.fx, spit, true);
     const target = MINES.find((mine) => mine.cell.lane === spit.lane);
     this.flights.push({

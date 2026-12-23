@@ -6,6 +6,8 @@
 import * as Phaser from 'phaser';
 import { ENEMIES } from '../config/balance';
 import type { Spit } from '../core/combat';
+import { CitySpitView } from './cityTroops/citySpitView';
+import { CITY_KIND_DESIGN, isCityKind } from './cityTroops/kinds';
 import type { Effects } from './effects';
 import { entityDepth, perspective } from './layout';
 import { SPIT_SIZE, TEX, artInv } from './textures';
@@ -27,7 +29,20 @@ const SPIT_LOOK = {
   ring: 0x39ff88,
 } as const;
 
-export class SpitView {
+/** Lo que la escena le pide a un disparo en vuelo: el escupitajo o el de una tropa de la ciudad (T-098). */
+export interface SpitSprite {
+  sync(spit: Spit): void;
+  impact(): void;
+  vanish(): void;
+}
+
+/** La vista de un disparo, segun quien lo suelta. `fresh`: acaba de salir, de `muzzle` si su tropa dice donde tiene la boca. */
+export function createSpitView(scene: Phaser.Scene, fx: Effects, spit: Spit, fresh: boolean, muzzle?: { x: number; y: number }): SpitSprite {
+  const shot = isCityKind(spit.by) ? CITY_KIND_DESIGN[spit.by].shot : undefined;
+  return shot ? new CitySpitView(scene, fx, spit, shot, muzzle ?? null) : new SpitView(scene, fx, spit, fresh);
+}
+
+export class SpitView implements SpitSprite {
   private readonly blob: Phaser.GameObjects.Image;
   private readonly shadow: Phaser.GameObjects.Image;
   private readonly footY: number;
