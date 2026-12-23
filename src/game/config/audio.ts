@@ -144,6 +144,10 @@ export type SfxId =
   | 'doorClose'
   // Nimda, el de las Mil Puertas (T-094): llama desde dentro, se asoma, se va a otra puerta, la pierde para siempre (el portazo y las
   // dos tablas), sale a pie, habla y cae
+  // El reinicio (T-100): cada segundo de la cuenta, el apagon y levantarse.
+  | 'rebootTick'
+  | 'rebootDark'
+  | 'rebootRise'
   | 'nimdaKnock'
   | 'nimdaPeek'
   | 'nimdaSlip'
@@ -396,6 +400,11 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   doorOpen: world(0.6, 2, 110, 0.8),
   doorUse: world(0.32, 2, 130, 1.5),
   doorClose: world(0.65, 2, 110, 0.8),
+  // El reinicio (T-100): el tic suena ocho veces seguidas, hasta dos veces por ronda, entre disparos: bajo y siempre igual. El apagon, una
+  // vez. Pueden levantarse muchas a la vez: tres voces escalonadas.
+  rebootTick: world(0.5, 1, 300, 0.2, 1, 0),
+  rebootDark: world(0.75, 1, 600, 0, 1, 0),
+  rebootRise: world(0.5, 3, 90, 1.5),
   // Nimda cambia de puerta cada diez segundos: el aviso se tiene que oir entre los disparos y el portazo es el premio, lo mas fuerte.
   nimdaKnock: world(0.65, 1, 300, 0.6),
   nimdaPeek: world(0.55, 1, 300, 0.6),

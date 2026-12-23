@@ -2,7 +2,7 @@
  * Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso
  * y reproduce lo que devuelve. Aqui se decide tambien lo que no suena, para que no sature (S-06).
  *
- * Con test. Funciones: `combatCues`, `roundCues`, `doorSlams`, `mineTicks`, `grenadeTicks`, `brickSteps`, `chernobylSteps`, `meltCrackles`
+ * Con test. Funciones: `combatCues`, `roundCues`, `doorSlams`, `rebootTicks`, `mineTicks`, `grenadeTicks`, `brickSteps`, `chernobylSteps`, `meltCrackles`
  * y `actionCue` (lo que hace el jugador).
  */
 import { BRICK_STEPS, CHERNOBYL_STEPS, MELT_CRACKLE, type SfxId } from '../config/audio';
@@ -13,6 +13,7 @@ import type { MatchState } from '../core/match';
 import { isMilestoneLevel, type ElementType } from '../core/plants';
 import type { DoorFightEvent } from '../core/doorFight';
 import type { Door } from '../core/doors';
+import { isDark, rebootLights, type Reboot } from '../core/reboot';
 import type { RoundEvent } from '../core/rounds';
 import { meltDps, smelts } from '../core/smelter';
 import { sleeperOf } from '../core/statue';
@@ -358,6 +359,8 @@ export function roundCues(events: readonly RoundEvent[], rounds: number, before?
       for (const cell of event.cells) cues.push(at(id, cell.col + 0.5));
     } else if (event.type === 'doorUsed') cues.push(at('doorUse', event.cell.col + 0.5));
     else if (isDoorFightCue(event)) cues.push(at(DOOR_FIGHT_SFX[event.type], event.cell.col + 0.5));
+    // El reinicio (T-100): cada uno se levanta desde su columna; la cuenta y el apagon salen del estado (`rebootTicks`).
+    else if (event.type === 'rebooted') event.risen.forEach(({ enemy }) => cues.push(at('rebootRise', enemy.x)));
     else if (event.type === 'statueWoke') {
       const statue = before?.enemies.find((enemy) => enemy.id === event.enemyId);
       const id = melissa ? 'melissaShield' : 'statueWake';
@@ -373,6 +376,17 @@ export function roundCues(events: readonly RoundEvent[], rounds: number, before?
  */
 export function doorSlams(before: readonly Door[], after: readonly Door[]): SfxCue[] {
   return after.filter((door) => door.stage === 'shut' && before.some((was) => was.lane === door.lane && was.stage === 'open')).map((door) => at('doorClose', door.col + 0.5));
+}
+
+/**
+ * La cuenta de Sasser (T-100), por la derecha: un tic al empezar y otro con cada farolillo que se apaga, y la luz que se va justo antes del
+ * cero, si hay alguien que levantar. Sale del estado, como lo que se ve.
+ */
+export function rebootTicks(before: Reboot | null, after: Reboot | null): SfxCue[] {
+  const cues: SfxCue[] = [];
+  if (after && (!before || rebootLights(before) > rebootLights(after))) cues.push(at('rebootTick', BOARD.columns));
+  if (isDark(after) && !isDark(before)) cues.push(centered('rebootDark'));
+  return cues;
 }
 
 /**

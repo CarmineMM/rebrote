@@ -2,7 +2,7 @@
 
 Diseño del 23 dic 2026. Abre la tercera parte, "La ciudad": sitio nuevo, tropas nuevas y un jefe que reinicia la pelea. Lo construyen T-097 a T-102. Lo marcado "propuesta" está por aprobar; los números son un punto de partida.
 
-**Estado:** en preparación desde T-099 (0.33.7): sus 8 rondas se juegan con `?brote=10`, sin reinicios ni jefe.
+**Estado:** en preparación desde T-099 (0.33.7): sus 8 rondas se juegan con `?brote=10`. Los reinicios, desde T-100 (0.33.10). Falta el jefe (T-101).
 
 ## Idea
 
@@ -24,12 +24,14 @@ Las tres cosas están en el brote: la cuenta, volver a empezar y poder cancelarl
 |---|---|
 | La ciudad: escenario, música y tramo de la ruta. Hecho (0.33.8) | T-097 |
 | Las tropas de la ciudad, las de corta distancia y el Brick | T-098 |
-| El reinicio | T-100 |
+| El reinicio. Hecho (0.33.10) | T-100 |
 | Al vencerlo se destapa la ficha oscura de la mesa de investigación: el Tirachinas | Su propia spec, con el brote 11 |
 
 Nada nuevo para sembrar en este brote. Con sitio, tropas y mecánica nuevos ya son bastantes cosas de golpe.
 
-## El reinicio (propuesta, T-100)
+## El reinicio (T-100)
+
+En el juego desde la 0.33.10, con RE-01 a RE-05 cerradas por Carmine el 23 dic 2026. Las reglas, en `mecanicas/brotes-y-rondas.md` ("El reinicio").
 
 - **La cuenta** dura 8 s y se ve: Sasser asoma por la derecha con ocho luces en el lomo y se apaga una cada segundo.
 - **Quien cae durante la cuenta** da sus monedas y deja su silueta en el suelo.
@@ -145,6 +147,22 @@ El guion del juego, sin reinicios ni jefe (`src/game/sim/sasser.sim.ts`): es con
 
 Con el nivel base 5 y otras cuatro tandas de azar, 94 de 96: las dos derrotas, en la ronda 8.
 
+## Simulación con reinicios (T-100, 0.33.10)
+
+El mismo guion y el mismo bot ("con área y 3 cañones"), con los reinicios de las rondas 5 a 7 y todavía sin jefe. Con el nivel base 5, 96 partidas por caso; con los demás, 24 (el 6 con reinicios, 96).
+
+| Nivel base | Sin reinicios | Con reinicios | Duración |
+|---|---|---|---|
+| 5 | 95 de 96 | **64 de 96** | de 12,8 a 13 min |
+| 6 | 24 de 24 | 96 de 96 | de 11,6 a 12,1 min |
+| 7 | 24 de 24 | 24 de 24 | de 11,2 a 11,5 min |
+| 8 | 24 de 24 | 24 de 24 | de 11,1 a 11,2 min |
+
+- **Se nota donde tiene que notarse:** con nivel base 5 se pierden 3,2 partidas más de cada 10, antes de contar al jefe. La task pedía 3 contándolo a él.
+- **Guardar lo gordo compensa.** Con nivel base 5 y una granada de nivel 5, tirarla en cuanto pilla a un grupo gana 73 de 96; guardarla hasta que se levantan, 83 de 96. Es lo que dice el aviso de la ronda 5.
+- **Con nivel base 6 aún no cuesta ninguna partida.** Lo que lo ponga entre 8 y 10 de cada 10 tiene que ser el jefe (T-101).
+- **La mina no tumba sola.** La de fuego quita 200, y un Capper de nivel 2 tiene unos 970 de vida (el de nivel 3, unos 1460). Ayuda, pero la mejor jugada del brote es la granada guardada. Si Carmine quiere que lo sea la mina, hay que darle más fuerza contra quien se levanta.
+
 ## Historia
 
 - **Al empezar:** las viñetas de la llegada a la ciudad. Hay ventanas con luz amarilla: queda gente (T-102).
@@ -160,4 +178,4 @@ Con el nivel base 5 y otras cuatro tandas de azar, 94 de 96: las dos derrotas, e
 
 ## Decisiones
 
-SS-01 a SS-05 en T-099 (cerradas el 23 dic 2026), RE-01 a RE-05 en T-100, SS-06 a SS-10 en T-101, CT-01 a CT-03 en T-098 (cerradas el 23 dic 2026), TA-02 a TA-06 en T-097, LL-01 y LL-02 en T-102.
+SS-01 a SS-05 en T-099 (cerradas el 23 dic 2026), RE-01 a RE-05 en T-100 (cerradas el 23 dic 2026), SS-06 a SS-10 en T-101, CT-01 a CT-03 en T-098 (cerradas el 23 dic 2026), TA-02 a TA-06 en T-097, LL-01 y LL-02 en T-102.

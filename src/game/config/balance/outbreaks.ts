@@ -33,6 +33,17 @@ export const DOORS = {
 } as const;
 
 /**
+ * El reinicio (T-100): lo que dura la cuenta de Sasser (RE-04, Carmine, 23 dic 2026; una luz de su lomo por segundo), lo que se adelanta el
+ * apagon al cero (asi se levantan con todo a oscuras; no cambia nada de la partida) y la mecha de la mina que tiene encima a quien se levanta. Menos que el primer mordisco de un Capper (450 ms): si no, la rompe antes de que estalle. A que
+ * horas cuenta, en el guion (`RoundScript.reboots`). PROVISIONAL.
+ */
+export const REBOOT = {
+  countMs: 8_000,
+  darkMs: 400,
+  mineFuseMs: 300,
+} as const;
+
+/**
  * Saldo inicial minimo (T-063, B6-03; Carmine, 13 dic 2026): desde el brote `from` (el 6, Melissa), ningun brote empieza con
  * menos de `coins`. Un test lo vigila (`belowStartingFloor` en `src/game/core/outbreaks.ts`).
  */

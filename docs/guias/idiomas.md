@@ -63,6 +63,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Reclutado por Nimda (T-092; desde T-094 su nombre sale de `info.enemy.names`, como el de los demás jefes) | Recruited by Nimda |
   | Code Red, la Marea Roja; marea alta, marea baja (T-089) | Code Red, the Red Tide; high tide, low tide |
   | Puerta; se abrirá aquí, abierta; cerrar la puerta (T-093); empujar la puerta (T-094) | Door; it will open here, open; shut the door; push the door away |
+  | Reinicio; Sasser cuenta; se levantará; ya se levantó: no volverá (T-100). En inglés, las tropas son *it* y "tumbar" es *knock down* | Reboot; Sasser is counting; will get back up; got up once: it won't again |
   | Nimda, el de las Mil Puertas; asomado, cambia de puerta, a pie (T-094). Habla de usted, como un portero muy educado, y nunca se dice que su nombre es "admin" al revés (NI-01). En inglés es *it*, como los demás jefes | Nimda of the Thousand Doors; leaning out, switching doors, on foot |
   | Inmune; inmune a la ralentización, a la quemadura (T-088) | Immune; immune to slowing, to burning |
   | Moneda | Coin |

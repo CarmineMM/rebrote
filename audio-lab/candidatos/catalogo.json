@@ -4131,6 +4131,108 @@
       ]
     },
     {
+      "id": "rebootTick",
+      "about": "Un segundo de la cuenta de Sasser (T-100): el tic de un reloj viejo y el soplido que apaga un farolillo",
+      "spec": {
+        "bus": "world",
+        "volume": 0.5,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 0,
+        "pitchJitter": 0.2,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/rebootTick",
+          "source": "Kenney Interface Sounds: `tick_002.ogg` (velocidad 0.7) + Kenney Impact Sounds: `impactWood_light_001.ogg` (velocidad 1.3, -6 dB) + Kenney RPG Audio: `cloth3.ogg` (recortado 0-170 ms, velocidad 1.5, -10 dB, +40 ms)",
+          "seconds": 0.202
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/rebootTick/1",
+          "source": "Kenney Interface Sounds: `switch_002.ogg` (velocidad 0.8) + Kenney Interface Sounds: `glass_002.ogg` (recortado 0-220 ms, velocidad 0.6, -12 dB, +20 ms)",
+          "seconds": 0.177,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/rebootTick/2",
+          "source": "Kenney Impact Sounds: `impactBell_heavy_002.ogg` (recortado 0-260 ms, velocidad 1.8, -8 dB) + Kenney Interface Sounds: `tick_001.ogg` (velocidad 0.8)",
+          "seconds": 0.144,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "rebootDark",
+      "about": "Se va la luz (T-100): un aparato que se apaga y se queda sin fuerza, y vuelve a arrancar. Dura lo que el fundido, un segundo",
+      "spec": {
+        "bus": "world",
+        "volume": 0.75,
+        "maxVoices": 1,
+        "minGapMs": 600,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/rebootDark",
+          "source": "Kenney Interface Sounds: `switch_004.ogg` (velocidad 0.6) + Kenney Sci-Fi Sounds: `spaceEngineLow_002.ogg` (recortado 0-520 ms, velocidad 0.8, sin agudos por encima de 900 Hz, -6 dB) + Kenney Digital Audio: `phaserDown3.ogg` (recortado 0-460 ms, velocidad 0.55, sin agudos por encima de 1600 Hz, -11 dB) + Kenney Sci-Fi Sounds: `forceField_001.ogg` (recortado 0-560 ms, velocidad 0.9, -12 dB, +420 ms)",
+          "seconds": 0.999
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/rebootDark/1",
+          "source": "Kenney Interface Sounds: `switch_004.ogg` (velocidad 0.6) + Kenney Digital Audio: `lowDown.ogg` (velocidad 0.6, sin agudos por encima de 1400 Hz, -7 dB) + Kenney Sci-Fi Sounds: `forceField_000.ogg` (recortado 0-520 ms, velocidad 1.1, -13 dB, +420 ms)",
+          "seconds": 1.28,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/rebootDark/2",
+          "source": "Kenney Sci-Fi Sounds: `lowFrequency_explosion_000.ogg` (recortado 0-600 ms, velocidad 0.8, sin agudos por encima de 600 Hz, -6 dB) + Kenney Interface Sounds: `minimize_006.ogg` (velocidad 0.6, -6 dB) + Kenney Interface Sounds: `maximize_006.ogg` (velocidad 0.6, -10 dB, +480 ms)",
+          "seconds": 1.086,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "rebootRise",
+      "about": "Una tropa se levanta tras el reinicio (T-100): un muelle corto y dos notas que suben, como un aparato que arranca",
+      "spec": {
+        "bus": "world",
+        "volume": 0.5,
+        "maxVoices": 3,
+        "minGapMs": 90,
+        "burst": 2,
+        "pitchJitter": 1.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/rebootRise",
+          "source": "jsfxr: receta `boing` (velocidad 1.15, -4 dB) + Kenney Digital Audio: `twoTone1.ogg` (recortado 0-300 ms, velocidad 0.8, sin agudos por encima de 2600 Hz, -10 dB, +60 ms)",
+          "seconds": 0.355
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/rebootRise/1",
+          "source": "Kenney RPG Audio: `cloth1.ogg` (recortado 0-260 ms, velocidad 0.9) + Kenney Digital Audio: `powerUp7.ogg` (recortado 0-380 ms, velocidad 0.8, sin agudos por encima de 2400 Hz, -10 dB)",
+          "seconds": 0.424,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/rebootRise/2",
+          "source": "Kenney Interface Sounds: `drop_002.ogg` (velocidad 0.7) + Kenney Interface Sounds: `maximize_003.ogg` (velocidad 0.8, -6 dB, +60 ms)",
+          "seconds": 0.325,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "nimdaKnock",
       "about": "Nimda va a asomarse (T-094): tres toques secos desde dentro, «toc, toc, toc», medio segundo antes",
       "spec": {

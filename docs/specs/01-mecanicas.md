@@ -15,6 +15,7 @@
 | Inmunidad | Lo que un elemento no les deja a los enemigos de un brote (T-088): en el 8, el hielo no los frena. El daño les llega igual. El jugador lee "Inmune"; en inglés, *Immune* |
 | Marea; pleamar y bajamar | El ritmo de la pelea de Code Red (T-089). Alta: anda y saca oleadas. Baja: duerme, nadie va acelerado y el hielo frena a todos. El jugador lee "Marea alta" y "Marea baja"; en inglés, *High tide* y *Low tide* |
 | Puerta; marcada, abierta | El rasgo del brote 9 (T-093): por ella salen tropas en mitad del césped. Marcada, en la preparación: sembrar en su casilla la aleja. Abierta, en el ataque: ahí no se siembra, y recolocar encima la cierra (las de Nimda, su jefe, se empujan y se cierran dándole a él, T-094). En inglés, *door*; en el código, `doors` y el bloqueo `'door'` |
+| Reinicio; cuenta, silueta | El rasgo del brote 10 (T-100): lo que cae durante los ocho segundos que Sasser cuenta deja su silueta en el suelo y, a cero, se levanta con toda la vida, una sola vez. En inglés, *Reboot*; en el código, `reboot` y `Silhouette`. Un enemigo vencido "cae"; el que vuelve "se levanta", nunca "resucita" |
 | Muro | El escudo sembrado solo (T-024) |
 | Arrancar | Quitar del tablero una disparadora o un muro y recuperar la mitad de lo gastado en ella (T-046). En inglés, *Uproot*; en el código, `uproot`. No es recolocar: arrancar la quita y devuelve moneda |
 | Invento | Habilidad de un uso que se lanza desde el panel izquierdo: recolocar, granada y muro de hielo (T-021). Los fabrica Patty en su laboratorio. Hasta T-036 se llamaba "poder": en el código sigue siendo `power` |
@@ -95,7 +96,7 @@ Desde T-059 las reglas están partidas por tema en `mecanicas/`. Toda task lee e
 
 | Tema | Archivo |
 |---|---|
-| Brotes (T-018), rondas (T-007, T-008, T-009) y puertas en el césped (T-093) | `mecanicas/brotes-y-rondas.md` |
+| Brotes (T-018), rondas (T-007, T-008, T-009), puertas en el césped (T-093) y el reinicio (T-100) | `mecanicas/brotes-y-rondas.md` |
 | Enemigos, tropas de los brotes 2 y 3, tropas reutilizadas, nivel y fuerza de los enemigos, sobrecarga, inmunidad | `mecanicas/enemigos.md` |
 | Jefes: Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa, Chernobyl (la casilla fundida), Code Red (la marea) y Nimda (sus cinco puertas); las reglas de los que avanzan por el tablero (T-061) y de los que esperan en él (T-065) | `mecanicas/jefes.md` |
 | Infundir, escudo, inventos, fuego, hielo, fusionar, arrancar, nivel y ficha de información | `mecanicas/plantas.md` |

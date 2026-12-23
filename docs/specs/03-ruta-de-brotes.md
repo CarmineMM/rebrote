@@ -86,7 +86,7 @@ Desde el brote 10 hay tropas nuevas; de las de antes solo vuelve el Brick. En el
 
 | Brote | Jefe | Estado | Qué aporta |
 |---|---|---|---|
-| 10 | Sasser, el Apagón | En preparación desde T-099 (0.33.7; `15-brote-10-sasser.md`): 8 rondas y 700 monedas al empezar, presentado por Ada, sin reinicios ni jefe todavía (T-100 a T-102). El escenario, la música y el tramo de la ruta ya están (T-097, 0.33.8). Las tropas de la ciudad, con su color, del nivel 1 al 3, la escolta en el 4 y el Brick cuatro por encima (decidido) | La ciudad, las tropas nuevas y el reinicio: lo que cae mientras Sasser cuenta se levanta. Al vencerlo se destapa el Tirachinas en la mesa de investigación |
+| 10 | Sasser, el Apagón | En preparación desde T-099 (0.33.7; `15-brote-10-sasser.md`): 8 rondas y 700 monedas al empezar, presentado por Ada, con sus reinicios (T-100, 0.33.10) y sin jefe todavía (T-101 y T-102). El escenario, la música y el tramo de la ruta ya están (T-097, 0.33.8). Las tropas de la ciudad, con su color, del nivel 1 al 3, la escolta en el 4 y el Brick cuatro por encima (decidido) | La ciudad, las tropas nuevas y el reinicio: lo que cae mientras Sasser cuenta se levanta. Al vencerlo se destapa el Tirachinas en la mesa de investigación |
 
 ## Lo desbloqueado vale hacia atrás (norma, decidida el 22 nov 2026)
 

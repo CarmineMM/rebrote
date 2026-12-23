@@ -1,7 +1,7 @@
 /**
  * Los jefes que ponen algo suyo en el tablero (T-089): `BossStages` los junta para que la escena les pase el estado y los eventos.
  * Son la escoria de Chernobyl (`SmelterStage`), la marea de Code Red (`TideStage`) y las puertas de Nimda, con su pelea (`DoorStage`,
- * T-093 y T-094). Los que duermen en el tablero (Michelangelo y Melissa) van aparte, en `sleepers.ts`.
+ * T-093 y T-094), y la cuenta de Sasser (`RebootStage`, T-100). Los que duermen en el tablero (Michelangelo y Melissa) van aparte, en `sleepers.ts`.
  */
 import type * as Phaser from 'phaser';
 import type { CombatEvent, Enemy } from '../../core/combat';
@@ -11,6 +11,7 @@ import type { Effects } from '../../view/effects';
 import type { EnemyView } from '../../view/enemyView';
 import { DoorStage } from './doorStage';
 import type { Touched } from './info';
+import { RebootStage } from './rebootStage';
 import { SmelterStage } from './smelterStage';
 import { TideStage } from './tideStage';
 
@@ -19,17 +20,30 @@ export class BossStages {
     private readonly smelter: SmelterStage,
     private readonly tide: TideStage,
     private readonly doors: DoorStage,
+    private readonly reboot: RebootStage,
   ) {}
 
   /** Siempre: lo suyo solo sale con cada jefe, pero no cuesta nada si no esta. Al cargar en mitad de la pelea, sale ya puesto. */
-  static create(scene: Phaser.Scene, fx: Effects, views: () => ReadonlyMap<number, EnemyView>, match: MatchState, spawn: (enemy: Enemy) => void): BossStages {
-    return new BossStages(SmelterStage.create(scene, fx, views, match, spawn), new TideStage(scene, fx, views, match), new DoorStage(scene, fx, views, match));
+  static create(
+    scene: Phaser.Scene,
+    fx: Effects,
+    views: () => ReadonlyMap<number, EnemyView>,
+    match: MatchState,
+    spawn: (enemy: Enemy, emerge?: boolean) => void,
+  ): BossStages {
+    return new BossStages(
+      SmelterStage.create(scene, fx, views, match, spawn),
+      new TideStage(scene, fx, views, match),
+      new DoorStage(scene, fx, views, match),
+      new RebootStage(scene, fx, views, match, spawn),
+    );
   }
 
   sync(match: MatchState): void {
     this.smelter.sync(match);
     this.tide.sync(match);
     this.doors.sync(match);
+    this.reboot.sync(match);
   }
 
   /** Anima un evento del combate si es de uno de ellos. */
@@ -39,11 +53,11 @@ export class BossStages {
 
   /** Anima un evento de la ronda si es de uno de ellos. */
   roundEvent(event: RoundEvent): boolean {
-    return this.tide.roundEvent(event) || this.doors.roundEvent(event);
+    return this.tide.roundEvent(event) || this.doors.roundEvent(event) || this.reboot.roundEvent(event);
   }
 
-  /** Lo suyo que tiene ficha bajo un punto de la pantalla: las puertas y Nimda cuando se asoma en la ronda 7. */
+  /** Lo suyo que tiene ficha bajo un punto de la pantalla: las puertas, Nimda cuando se asoma en la ronda 7 y las siluetas. */
   touched(x: number, y: number): Touched[] {
-    return this.doors.touched(x, y);
+    return [...this.doors.touched(x, y), ...this.reboot.touched(x, y)];
   }
 }

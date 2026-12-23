@@ -15,6 +15,7 @@ import type { MatchState, Sown } from './core/match';
 import { isOutbreakId, roundCount, type OutbreakId } from './core/outbreaks';
 import { isBaseLevel } from './core/baseLevel';
 import { isUpgrades } from './core/workshop';
+import { isReboot } from './core/reboot';
 import { isResearchList } from './core/research';
 import { isJobs } from './core/refuge';
 import { isBoxerHelp } from './core/boxerHelp';
@@ -73,8 +74,9 @@ export const SAVE_KEY = 'partida';
  * tambien las del brote 8 sin jefe. La 35 (T-093), las puertas en el cesped (`RoundState.doors`) y si lo que espera fuera sale por
  * una (`Waiting.door`). La 36 (T-094), Nimda: su pelea en las puertas (`Enemy.doorFight`); el brote 9 deja de estar en preparacion: con
  * ella se descartan tambien las del brote 9 sin jefe. La 37 (T-098), quien dispara cada escupitajo (`Spit.by`).
+ * La 38 (T-100), el reinicio: la cuenta de Sasser con sus siluetas (`RoundState.reboot`) y quien ya se levanto una vez (`Enemy.risen`).
  */
-export const SAVE_VERSION = 37;
+export const SAVE_VERSION = 38;
 
 export interface SavedGame {
   readonly version: number;
@@ -307,7 +309,8 @@ function isEnemy(value: unknown): value is Enemy {
     (value.doorFight === null) === !fightsAtDoors(value.kind as Enemy['kind']) &&
     isNullOr(value.smelter, isSmelter) &&
     (value.smelter === null) === !smelts(value.kind as Enemy['kind']) &&
-    isNullOr(value.guard, isGuard)
+    isNullOr(value.guard, isGuard) &&
+    typeof value.risen === 'boolean'
   );
 }
 
@@ -399,7 +402,8 @@ function isRound(value: unknown, outbreak: OutbreakId): boolean {
     isNullOr(value.brood, isBrood) &&
     isNullOr(value.tide, isTide) &&
     isNullOr(value.landing, isCell) &&
-    isDoorList(value.doors)
+    isDoorList(value.doors) &&
+    isNullOr(value.reboot, isReboot)
   );
 }
 

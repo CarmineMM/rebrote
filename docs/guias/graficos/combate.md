@@ -108,6 +108,17 @@ El rasgo del brote 9: por ellas salen tropas en mitad del tablero. Las lleva `Do
 - **El de la ronda 7 es la misma vista** con un enemigo que no está en la partida (`omenEnemy`): lo pinta y lo quita `DoorStage`, no `BossOmen`.
 - **Las tablas van en madera clara con borde de tinta** para que se lean sobre la puerta casi negra, en Bajo también. Se van solas a los 2 s; la casilla queda libre desde el portazo.
 
+## 7d. El reinicio (T-100)
+
+El rasgo del brote 10: lo que cae mientras Sasser cuenta se levanta. Lo lleva `RebootStage` (`scenes/board/rebootStage.ts`, dentro de `BossStages`); las vistas están en `rebootView.ts`, el dibujo en `rebootArt.ts` y las texturas en `rebootTextures.ts`, que solo se pintan en un brote que lo tiene.
+
+- **Todo sale del estado** (`RoundState.reboot` y `Enemy.risen`): los farolillos encendidos, las siluetas, el temblor del último segundo y la señal de quien ya se levantó. Una partida cargada a mitad de la cuenta se ve igual. De los eventos salen los dos rótulos, el apagón y cómo se ponen de pie (`EnemyView.getUp`).
+- **La silueta** es la propia tropa tumbada, en tinta y con borde ámbar (`REBOOT_INK`), con la señal de encendido encima. Se compone con las piezas de su foto (`piecesFor`): una tropa nueva la tiene sin dibujar nada. No se parece a la mina (color y cara), al suelo al rojo de Chernobyl (la casilla entera) ni a la tiza lila de Nimda.
+- **La señal de quien ya se levantó** es un aro ámbar a trozos en el suelo, con la señal de encendido tachada delante.
+- **Sasser es provisional:** una sombra a contraluz con ocho farolillos y sin cara (`paintSasserShade`), al fondo a la derecha y por detrás de todas las tropas. T-101 pone el suyo (SS-10). Los ocho farolillos tienen que caber en 16:9 y verse bajo el letrero de la ronda en 568 × 320.
+- **El apagón** (`Blackout`) es un solo fundido, a oscuro y de vuelta, de un segundo, y no llega a negro. Con "reducir movimiento" (`reducedMotion`) baja menos la luz y no tiembla nada. Nunca un parpadeo ni un destello.
+- **Los brillos** de los farolillos, solo con `quality.glows`: encendido y apagado se distinguen por el color en todos los niveles.
+
 ## Listas de comprobación
 
 ### Enemigo nuevo

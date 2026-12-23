@@ -64,6 +64,7 @@ import { ebbIce, iceSavings } from './tideBot';
 import { DEVICE_LOADOUT, caltropsMove, wheelMove } from './deviceBot';
 import { isDoorOpen } from '../core/doors';
 import { pushDoors, savesForDoors } from './doorBot';
+import { GRENADE_LOADOUT, grenadeMove } from './rebootBot';
 
 export interface BotStyle {
   readonly name: string;
@@ -111,6 +112,8 @@ export interface BotStyle {
   readonly ebbIce?: boolean;
   /** Brote 9 (T-093): en la preparacion, una mina en la casilla marcada de cada puerta, para que se abra mas lejos (`doorBot.ts`). */
   readonly pushDoors?: boolean;
+  /** Brote 10 (T-100): trae la granada y la lanza mientras Sasser cuenta o la guarda para cuando se levanten (`rebootBot.ts`). */
+  readonly grenade?: 'now' | 'save';
 }
 
 /**
@@ -555,6 +558,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
   const reserve = (style.shields === 'always' && shieldsReady ? 150 : saving + mining) + (style.ebbIce ? iceSavings(state) : 0);
   const moves: Move[] = [
     ...(style.devices ? [wheelMove, caltropsMove] : []),
+    (match) => (style.grenade ? grenadeMove(match, style.grenade) : null),
     ...(style.ebbIce ? [(match: MatchState) => ebbIce(match, ownWallColumn(style) + 1)] : []),
     ...(style.pushDoors ? [(match: MatchState) => pushDoors(match, style.cannons)] : []),
     glowUproot,
@@ -676,7 +680,7 @@ export function simulate(
 ): SimResult {
   const random = seeded(seed);
   const carried: Feature[] = style.crossbows ? ['crossbow'] : [];
-  const loadout = style.devices ? DEVICE_LOADOUT : undefined;
+  const loadout = style.devices ? DEVICE_LOADOUT : style.grenade && GRENADE_LOADOUT;
   return playOn(createMatch(undefined, 0, outbreak, false, loadout, baseLevel, carried, upgrades, NO_JOBS, research), style, random, random);
 }
 

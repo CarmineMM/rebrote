@@ -832,6 +832,35 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [rpg('doorClose_1'), impact('impactPlank_medium_002', { delayMs: 40, gainDb: -6 })],
     alternatives: [rpg('doorClose_3'), [rpg('doorClose_4'), rpg('metalLatch', { delayMs: 160, gainDb: -5 })]],
   },
+  rebootTick: {
+    about: 'Un segundo de la cuenta de Sasser (T-100): el tic de un reloj viejo y el soplido que apaga un farolillo',
+    pick: [ui('tick_002', { rate: 0.7 }), impact('impactWood_light_001', { rate: 1.3, gainDb: -6 }), rpg('cloth3', { rate: 1.5, delayMs: 40, lengthMs: 170, fadeOutMs: 120, gainDb: -10 })],
+    alternatives: [
+      [ui('switch_002', { rate: 0.8 }), ui('glass_002', { rate: 0.6, delayMs: 20, lengthMs: 220, fadeOutMs: 160, gainDb: -12 })],
+      [impact('impactBell_heavy_002', { rate: 1.8, lengthMs: 260, fadeOutMs: 200, gainDb: -8 }), ui('tick_001', { rate: 0.8 })],
+    ],
+  },
+  rebootDark: {
+    about: 'Se va la luz (T-100): un aparato que se apaga y se queda sin fuerza, y vuelve a arrancar. Dura lo que el fundido, un segundo',
+    pick: [
+      ui('switch_004', { rate: 0.6 }),
+      scifi('spaceEngineLow_002', { rate: 0.8, lengthMs: 520, fadeOutMs: 420, gainDb: -6, lowpassHz: 900 }),
+      digital('phaserDown3', { rate: 0.55, lengthMs: 460, fadeOutMs: 260, gainDb: -11, lowpassHz: 1600 }),
+      scifi('forceField_001', { rate: 0.9, delayMs: 420, lengthMs: 560, fadeInMs: 260, fadeOutMs: 260, gainDb: -12 }),
+    ],
+    alternatives: [
+      [ui('switch_004', { rate: 0.6 }), digital('lowDown', { rate: 0.6, gainDb: -7, lowpassHz: 1400 }), scifi('forceField_000', { rate: 1.1, delayMs: 420, lengthMs: 520, fadeInMs: 240, fadeOutMs: 240, gainDb: -13 })],
+      [scifi('lowFrequency_explosion_000', { rate: 0.8, lengthMs: 600, fadeOutMs: 460, gainDb: -6, lowpassHz: 600 }), ui('minimize_006', { rate: 0.6, gainDb: -6 }), ui('maximize_006', { rate: 0.6, delayMs: 480, gainDb: -10 })],
+    ],
+  },
+  rebootRise: {
+    about: 'Una tropa se levanta tras el reinicio (T-100): un muelle corto y dos notas que suben, como un aparato que arranca',
+    pick: [sfxr('boing', { rate: 1.15, gainDb: -4 }), digital('twoTone1', { rate: 0.8, delayMs: 60, lengthMs: 300, fadeOutMs: 160, gainDb: -10, lowpassHz: 2600 })],
+    alternatives: [
+      [rpg('cloth1', { rate: 0.9, lengthMs: 260, fadeOutMs: 120 }), digital('powerUp7', { rate: 0.8, lengthMs: 380, fadeOutMs: 200, gainDb: -10, lowpassHz: 2400 })],
+      [ui('drop_002', { rate: 0.7 }), ui('maximize_003', { rate: 0.8, delayMs: 60, gainDb: -6 })],
+    ],
+  },
   nimdaKnock: {
     about: 'Nimda va a asomarse (T-094): tres toques secos desde dentro, «toc, toc, toc», medio segundo antes',
     pick: [impact('impactWood_medium_002', { rate: 0.85 }), impact('impactWood_medium_002', { rate: 0.85, delayMs: 140, gainDb: -1 }), impact('impactWood_medium_001', { rate: 0.8, delayMs: 280 })],

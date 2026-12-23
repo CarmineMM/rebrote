@@ -12,6 +12,7 @@ import { sfx } from '../../game/audio/sfx';
 import { CAST } from '../../game/view/characters/cast';
 import type { CharacterDesign, CharacterId, Expression } from '../../game/view/characters/design';
 import { portraitUrl } from '../../game/view/characters/portraitImage';
+import { reducedMotion } from '../../game/reducedMotion';
 import { glyphs, typedLength } from './typewriter';
 
 /** Ritmo de la boca al hablar y del parpadeo, en ms: el mismo en las viñetas y fuera de ellas. */
@@ -24,7 +25,7 @@ export const FACE = {
 /** Letras y numeros: con ellos se mueve la boca; con espacios y signos, no. */
 export const SPEAKING = /[\p{L}\p{N}]/u;
 
-export const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+export { reducedMotion };
 
 /** Los colores del personaje como variables de CSS: la placa con su nombre, el borde del bocadillo y el aro del retrato. */
 export function toneStyle(design: CharacterDesign): CSSProperties {
