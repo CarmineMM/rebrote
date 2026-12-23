@@ -21,7 +21,7 @@ export const es = {
   /** Aviso de girar la pantalla en un movil o tableta en vertical (ADR-0011). */
   rotate: {
     title: 'Gira la pantalla',
-    body: 'Rebrote se juega en horizontal. Pon el móvil o la tableta de lado para jugar.',
+    body: 'Rebrote se juega en horizontal. Pon el teléfono o la tableta de lado para jugar.',
     paused: 'Tu partida te espera en pausa.',
   },
 
@@ -470,7 +470,7 @@ export const es = {
       ],
       // T-056: el guion del brote 5 (T-053 trajo uno provisional de 3 rondas). La 1 presenta la estatua en una linea.
       michelangelo: [
-        'Una estatua dormida en medio del campo: en cada ronda salta una casilla y aplasta lo que pille. ¡Mira dónde se agrieta el suelo!',
+        'Una estatua dormida en medio del campo: en cada ronda salta una casilla y aplasta lo que encuentre. ¡Mira dónde se agrieta el suelo!',
         'Vuelven el Minstrel y los Lurker ocultos. La estatua tapa su carril: lo que viene detrás no recibe tus balas',
         'Vuelve el Skipper: una puerta en cada carril, también delante de la estatua',
         '¡Michelangelo se prepara! Despertará al final de la ronda que viene: prepara el carril donde caiga',
@@ -538,7 +538,7 @@ export const es = {
     /** Derrotado, en su barra: cada jefe a su manera. */
     caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!', chernobyl: '¡Enfriado!', codeRed: '¡Reiniciado!', nimda: '¡Portazo!' },
     phase1: 'Fase 1',
-    phase2: 'Fase 2: ¡enfadado!',
+    phase2: 'Fase 2: ¡furioso!',
     health: (name: string) => `Vida de ${name}`,
     /** Elk Cloner (T-026): cuantos versos le faltan para el poema entero, y mientras lo anuncia. */
     poemIn: (verses: number) => (verses <= 1 ? 'Poema al próximo verso' : `Poema en ${verses} versos`),
@@ -626,7 +626,7 @@ export const es = {
     presenters: {
       boxer: ['Toma, esto te va a hacer falta.', 'Otra cosa para tu caja de herramientas.', '¡Esto no les va a gustar nada!'],
       patty: ['¡He creado algo nuevo!', '¡He creado algo nuevo! Recién brotado.', '¡He creado algo nuevo! Trátalo con cariño.'],
-      ada: ['¡Recién salido del taller!', 'Ni un chip: madera, cuerda y muelles.', '¡Lo he montado yo! Trátalo bien.'],
+      ada: ['¡Recién salido del taller!', 'Ni un chip: madera, cuerda y resortes.', '¡Lo he montado yo! Trátalo bien.'],
     },
     /**
      * Frase propia de quien presenta una cosa que no es nueva del todo, en vez de la que toca de `presenters` (T-037): el
@@ -722,7 +722,7 @@ export const es = {
         // T-067: el tablero del brote 2 empieza vacio.
         sow: 'Primero, siembra una disparadora',
         pick: 'Toca una disparadora',
-        up: 'Dale a «Subir»: más fuerte y más rápida',
+        up: 'Toca «Subir»: más fuerte y más rápida',
       },
       fireMine: {
         sow: 'Siembra fuego en el césped',
@@ -832,7 +832,7 @@ export const es = {
       // T-075: al caer Melissa, Ada confia en ellos y manda al Invernadero a la gente que escondia.
       adaTrusts: 'Ada confía',
       // T-096: la llegada a la torre, al empezar el brote 9, y la cinematica que cierra el viaje, al caer Nimda.
-      towerArrival: 'Hemos llegado',
+      towerArrival: 'Llegamos',
       emptyTower: 'La torre vacía',
     },
     /** Titulo de lo que cuenta Boxer de cada jefe (T-032), para volver a verlo. */
@@ -845,7 +845,7 @@ export const es = {
     lore: {
       creeper: {
         line: '¡Ojo, que viene Creeper, el primer gusano informático! Al de verdad lo paró Reaper, el primer antivirus. ¡Hoy el Reaper eres tú!',
-        card: 'Creeper (1971) fue el primer gusano informático: un experimento que saltaba de un ordenador a otro por ARPANET, la red de la que nació internet. No rompía nada: solo escribía «I’M THE CREEPER: CATCH ME IF YOU CAN!». Para atraparlo se programó Reaper, el primer antivirus.',
+        card: 'Creeper (1971) fue el primer gusano informático: un experimento que saltaba de un equipo a otro por ARPANET, la red de la que nació internet. No rompía nada: solo escribía «I’M THE CREEPER: CATCH ME IF YOU CAN!». Para atraparlo se programó Reaper, el primer antivirus.',
       },
       // T-026: sale en la ronda 5 del brote 2 (la 6 hasta T-086), cuando Elk Cloner empieza a prepararse.
       elkCloner: {
@@ -874,8 +874,8 @@ export const es = {
       },
       // T-078: el brote 7. Sale cuando Chernobyl se prepare (T-080). Su apodo se cuenta sin hablar del accidente (CH-01).
       chernobyl: {
-        line: '¡Ojo, que viene Chernobyl! En 1998 borraba el principio del disco, y a más de un ordenador lo dejó sin volver a encender.',
-        card: 'Chernobyl (1998) se llamaba en realidad CIH, y lo escribió un estudiante en Taiwán. Se escondía en los huecos que los programas tienen por dentro, así que no los hacía más grandes y costaba verlo. Esperaba al 26 de abril, y por esa fecha lo apodaron Chernobyl. Ese día borraba el principio del disco duro e intentaba reescribir la memoria de arranque de la placa: muchos ordenadores no volvieron a encender.',
+        line: '¡Ojo, que viene Chernobyl! En 1998 borraba el principio del disco, y a más de un equipo lo dejó sin volver a encender.',
+        card: 'Chernobyl (1998) se llamaba en realidad CIH, y lo escribió un estudiante en Taiwán. Se escondía en los huecos que los programas tienen por dentro, así que no los hacía más grandes y costaba verlo. Esperaba al 26 de abril, y por esa fecha lo apodaron Chernobyl. Ese día borraba el principio del disco duro e intentaba reescribir la memoria de arranque de la placa: muchos equipos no volvieron a encender.',
       },
       // T-087: el brote 8. Sale en la ronda 4, la primera con el jefe asomado. Sin marca, pais ni victima (CE-01).
       codeRed: {
@@ -910,9 +910,9 @@ export const es = {
         plants: 'Patty vio lo que a nadie se le había ocurrido: lo que está vivo no lleva chip. Con su biología y lo que yo sé de virus, hicimos estas plantas. Solo piden agua, sol… y alguien que les diga dónde disparar.',
       },
       creeperDown: {
-        name: 'Por cierto, con las prisas no te pregunté. ¿Cómo te llamas?',
+        name: 'Por cierto, con tanta prisa no te pregunté. ¿Cómo te llamas?',
         onward: (name: string | null) =>
-          `Pues esto no ha terminado${name ? `, ${name}` : ''}. Ha empezado por el más viejo y el más torpe. Los siguientes serán peores. Ven, te enseño el Invernadero.`,
+          `Pues esto no ha terminado${name ? `, ${name}` : ''}. Empezó por el más viejo y el más torpe. Los siguientes serán peores. Ven, te enseño el Invernadero.`,
       },
       pattyGreenhouse: {
         hello: (name: string | null) =>
@@ -930,7 +930,7 @@ export const es = {
       },
       morrisDown: {
         pots: (name: string | null) =>
-          `Llevamos demasiado tiempo regando y esperando. ¡Coge las macetas${name ? `, ${name}` : ''}, que nos vamos de excursión!`,
+          `Llevamos demasiado tiempo regando y esperando. ¡Agarra las macetas${name ? `, ${name}` : ''}, que nos vamos de excursión!`,
         convinced: 'Está bien. Me habéis convencido los dos.',
         journey: 'Nos espera un largo viaje.',
       },
@@ -967,12 +967,12 @@ export const es = {
         trust: 'Creo que puedo confiar en vosotros. Hay algo que no os conté.',
         hiding: 'No estaba sola en el taller. Escondo a gente. Poca, y cansada de esconderse.',
         room: 'En el Invernadero hay sitio. Y el camino hasta allí ya está limpio.',
-        hands: 'Más manos. Falta nos hacen.',
+        hands: 'Más manos. Nos hacen falta.',
         sendThem: 'Entonces os los mando. Buscadles algo que hacer, que se aburren enseguida.',
       },
       /** Al empezar el brote 9 (T-096): llegan a la torre y Ada duda. "¿Cuál de ellas?" presenta a Nimda sin nombrarlo. */
       towerArrival: {
-        arrived: 'Hemos llegado. Esta es la torre. Aquí debería estar la IA principal.',
+        arrived: 'Llegamos. Esta es la torre. Aquí debería estar la IA principal.',
         tooEasy: 'No creo que sea tan fácil. Mirad: la puerta está abierta.',
         whichOne: '¿Cuál de ellas? Hay cientos.',
       },
@@ -981,7 +981,7 @@ export const es = {
        * texto anterior lo dice, ni que Nimda es "admin" al reves (un test lo vigila). `title` es el rotulo del ultimo plano.
        */
       emptyTower: {
-        there: 'Ahí está. No os mováis.',
+        there: 'Ahí está. No se muevan.',
         hollow: 'Está vacía. Es un cuerpo de repuesto.',
         paper: 'Papel. Lo imprime todo. Hasta sus planes.',
         plan: 'Tres torres. Está repartida entre las tres. Mientras quede una en pie, no hay a quién vencer.',
@@ -997,12 +997,12 @@ export const es = {
      */
     remarks: {
       morris: {
-        untouched: 'Bien. Ni se han acercado.',
+        untouched: 'Bien. Ni se acercaron.',
         tooGood: 'Oye, esto se te da bien. Demasiado bien para seguir escondidos.',
         noIdeas: 'No le des ideas, Boxer. El refugio es todo lo que tenemos.',
-        maybe: 'Vale. Puede que tengas algo de razón.',
+        maybe: 'Está bien. Puede que tengas algo de razón.',
         promise: 'Si paramos a este, hablamos. Te lo prometo.',
-        lastOne: 'Que sea el último que nos pilla esperando.',
+        lastOne: 'Que sea el último que nos encuentra esperando.',
       },
       // T-057: el primero del viaje, en la ronda 2 del brote 5 (en la 1 esta la cinematica).
       michelangelo: {
@@ -1017,13 +1017,13 @@ export const es = {
       chernobyl: {
         door: 'Eso no es un gusano. Es una puerta con patas.',
         plate: 'Las semillas rebotan en la plancha. Un virote, no.',
-        thumb: '¿Veis la torre? Hace nada la tapaba con el pulgar. Hoy ya no.',
+        thumb: '¿Ven la torre? Hace poco la tapaba con el pulgar. Hoy ya no.',
         cables: 'Cada vez hay más cables por el suelo. Y todos van hacia allí.',
       },
       // T-090: Ada avisa del hielo en la ronda 1 y, con Boxer, sigue notando la torre. En la 4 no hay: es la viñeta de Code Red.
       codeRed: {
         noShiver: 'A estos el hielo ni les hace tiritar. Yo probaría con fuego.',
-        hum: 'Ya se oye la torre. Zumba como una nevera vieja.',
+        hum: 'Ya se oye la torre. Zumba como un motor viejo.',
         sheKnows: 'Si ella está ahí arriba, ya sabe que venimos.',
         knock: 'Que lo sepa. Después de este, llamamos a su puerta.',
       },
@@ -1138,9 +1138,9 @@ export const es = {
       morris: 'Morris (1988) fue el primer gran gusano de internet: se copiaba una y otra vez hasta dejar las máquinas sin recursos.',
       michelangelo: 'Michelangelo (1992) dormía todo el año en los disquetes y despertaba cada 6 de marzo para borrar el disco duro.',
       melissa: 'Melissa (1999) llegaba en un correo con un documento y se reenviaba sola a cincuenta contactos.',
-      chernobyl: 'Chernobyl (1998), en realidad CIH, borraba el principio del disco duro y dejó muchos ordenadores sin volver a encender.',
+      chernobyl: 'Chernobyl (1998), en realidad CIH, borraba el principio del disco duro y dejó muchos equipos sin volver a encender.',
       codeRed: 'Code Red (2001) entraba solo en los servidores web y vivía en la memoria: reiniciar lo limpiaba, hasta que volvía a entrar.',
-      nimda: 'Nimda (2001) tenía cinco caminos para entrar en un ordenador. Cerrar uno no bastaba: había que cerrarlos todos.',
+      nimda: 'Nimda (2001) tenía cinco caminos para entrar en un equipo. Cerrar uno no bastaba: había que cerrarlos todos.',
     },
     again: 'Jugar otra vez',
     /** Tras vencer a un jefe se va al Invernadero (T-019). */
@@ -1265,7 +1265,7 @@ export const es = {
       hint: (max: number) => `De un uso, como los inventos: antes de cada brote eliges hasta ${max} entre unos y otros.`,
       about: {
         gearWheel: 'Ada la echa a rodar por el carril que elijas: pasa por encima de los enemigos y no toca tus plantas.',
-        caltrops: 'Estrellas de chapa que se tiran en tres casillas: pinchan a quien camina por encima.',
+        caltrops: 'Estrellas de metal que se tiran en tres casillas: pinchan a quien camina por encima.',
       },
       stats: {
         gearWheel: (damage: number) => `${damage} de daño a cada enemigo que cruza`,
@@ -1568,7 +1568,7 @@ export const es = {
   elkCloner: {
     entrance: 'Soy Elk Cloner, el Poeta: ¡tu jardín será mi libreta!',
     /** Una de cada tantas veces que suelta un verso por su carril. */
-    verses: ['¡De disquete en disquete, mi verso se mete!', '¡Me copio y me recopio, y el jardín ya es propio!', '¡Rima, rima, que te pillo encima!', '¡Verso va, verso viene!'],
+    verses: ['¡De disquete en disquete, mi verso se mete!', '¡Me copio y me recopio, y el jardín ya es propio!', '¡Rima, rima, que me tienes encima!', '¡Verso va, verso viene!'],
     /** Al anunciar el poema entero (L-03), por turnos. */
     poem: [
       'Silencio en la sala: ¡mi poema se instala!',
@@ -1701,7 +1701,7 @@ export const es = {
     slam: '¡Esa era de las buenas!',
     /** Sin puertas: sale a pie. */
     afoot: 'Muy bien. Saldré yo.',
-    die: 'Cerrad... al salir...',
+    die: 'Cierren... al salir...',
     escape: 'No se molesten, ya cierro yo.',
     cheer: '¡Pasen, pasen!',
     /** Asomado un momento, en la ronda 7. */
@@ -1886,7 +1886,7 @@ export const es = {
     tags: {
       waiting: 'Esperando a un enemigo',
       explodesIn: (time: string) => `¡Explota en ${time}!`,
-      enraged: '¡Enfadado!',
+      enraged: '¡Furioso!',
       jumping: 'Saltando de carril',
       spitting: 'Escupiendo',
       squirting: 'Disparando',
@@ -1979,7 +1979,7 @@ export const es = {
     caltrops: {
       title: 'Abrojos',
       subtitle: 'Ingenio de Ada: se gastan',
-      about: 'Estrellas de chapa en el suelo: no paran a nadie, pero pinchan a quien camina por encima. Nadie los muerde y ahí no se siembra mientras estén. Lo que va por el aire o bajo tierra no los pisa.',
+      about: 'Estrellas de metal en el suelo: no paran a nadie, pero pinchan a quien camina por encima. Nadie los muerde y ahí no se siembra mientras estén. Lo que va por el aire o bajo tierra no los pisa.',
     },
     /** La silueta de una tropa que cayo mientras Sasser contaba (T-100). El titulo es el nombre de la tropa. */
     fallen: {
@@ -2083,7 +2083,7 @@ export const es = {
         lurkerArmored: 'Con placas de sectores',
         skipper: 'Salta por encima de todo',
         brick: 'Detrás de su plancha',
-        capper: 'Con una chapa por gorra',
+        capper: 'Con una tapa de botella por gorra',
         lid: 'Con una tapa de alcantarilla',
         sprayer: 'Dispara gasolina desde lejos',
         clone: 'Pequeña y débil',
@@ -2125,7 +2125,7 @@ export const es = {
         lurkerArmored: (cells: string) =>
           `Llega oculto como el Lurker y las plantas lo ven a ${cells} casillas. Tiene cuatro veces su vida y va más lento. Se le caen las placas al perder vida.`,
         skipper: (cells: string) =>
-          `Avanza a saltos de ${cells} casillas por encima de plantas y minas y solo lo para un escudo, al que muerde. En el aire no le dan las balas: hay que pillarlo en tierra.`,
+          `Avanza a saltos de ${cells} casillas por encima de plantas y minas y solo lo para un escudo, al que muerde. En el aire no le dan las balas: hay que atraparlo en tierra.`,
         brick: (share: string, iceWorks: boolean) =>
           `Lentísimo y durísimo, avanza detrás de una plancha de hierro: las semillas le hacen el ${share} de su daño, aunque ${iceWorks ? 'el fuego y el hielo que llevan le llegan enteros' : 'el fuego que llevan le llega entero'}. Las demás tropas que lo alcanzan se ponen a cubierto detrás. Se le responde con la ballesta, que lo atraviesa y llega a los de detrás, con el fuego, las minas y la granada.`,
         capper: 'Avanza por su carril y muerde lo primero que encuentra hasta destruirlo. Es de la ciudad: en el nivel 1 ya tiene la fuerza de un gusano de nivel 5.',

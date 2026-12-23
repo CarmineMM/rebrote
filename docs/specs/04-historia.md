@@ -28,6 +28,7 @@ Aventura de dibujos animados: hay peligro y hay prisa, pero no se ve morir a nad
 
 ### Boxer, el mentor (decidido)
 - Hombre de complexión normal. Aspecto (T-031, Y-01, decidido): un informático moderno de pelo oscuro peinado con raya, barba completa con bigote y gafas de pasta negras; sudadera negra con cremallera y un portátil lleno de pegatinas. Ya no se le fija la edad en unos 50: aparenta treinta y tantos.
+- Habla un español latino neutro, de "ustedes" y sin jergas de ningún país (T-103).
 - Era informático. Por eso sabe tanto de la IA y de los virus, y sabe cómo combatirlos.
 - Rescata al jugador y le enseña a luchar.
 - Es la voz de los tours de ayuda: cada cosa nueva la enseña él (T-032, VT-01), con su cara, su nombre y su voz en el bocadillo.
@@ -38,6 +39,7 @@ Aventura de dibujos animados: hay peligro y hay prisa, pero no se ve morir a nad
 
 ### Patty, la botánica (decidido)
 - Cuida el Invernadero.
+- Habla español de España, de "vosotros" y sin jergas, como Ada (T-103).
 - Creó las plantas que disparan, con biología y con la ayuda de Boxer.
 - Sigue creando: cuando el jugador avanza, llega con un "He creado algo nuevo" y aparecen plantas nuevas. Desde el brote 2, presenta en el aviso de desbloqueo cada planta o pieza nueva; Boxer enseña a usarla en el tour (T-032, VT-03).
 - Vive en el Invernadero: asoma junto al menú y a veces dice algo al entrar, o si se la toca (T-032, VT-05).
@@ -53,7 +55,7 @@ Propuesta: es la cara de la tienda (T-022) y de las mejoras (T-023).
 - **Por qué artilugios:** la IA controla todo lo que lleva un chip; lo vivo no lo lleva, y una ballesta de madera, cuerda y muelles tampoco. Ada llegó a la misma idea que Patty por otro camino.
 - **Decidido (IN-03):** viaja con ellos desde el brote 6 y comenta en el viaje.
 - **Hecho en T-062 (13 dic 2026, 0.19.0):** su guion de entrada ("Llega Ada", más abajo); su dibujo en `CAST` (`ada.ts`, con las piezas comunes en `adaKit.ts`), la a), el peto, elegida por Carmine; su color, azul de taller; su voz, `voiceAda` (el pluc agudo, elegido de oído por Carmine); `ada` en `Presenter` para los artilugios (IN-04), aunque aún no presenta ninguno; y su ficha en el catálogo de personajes.
-- Sus frases al presentar un artilugio (`unlock.presenters.ada`): "¡Recién salido del taller!", "Ni un chip: madera, cuerda y muelles." y "¡Lo he montado yo! Trátalo bien.".
+- Sus frases al presentar un artilugio (`unlock.presenters.ada`): "¡Recién salido del taller!", "Ni un chip: madera, cuerda y resortes." y "¡Lo he montado yo! Trátalo bien.".
 - No se toma como modelo ningún personaje de otra obra. Es menor: tono de dibujos animados, nunca en peligro real en pantalla.
 
 ### Moira, la IA y jefe final (aspecto decidido el 25 nov 2026; nombre, el 22 dic 2026)
@@ -125,7 +127,7 @@ En la preparación de la ronda 5 (desde T-082; la 7 hasta entonces y la 8 hasta 
 
 > BOXER: ¡Ojo, que viene Creeper, el primer gusano informático! Al de verdad lo paró Reaper, el primer antivirus. ¡Hoy el Reaper eres tú!
 
-En su ficha, completo: Creeper (1971) fue el primer gusano informático, un experimento que saltaba de un ordenador a otro por ARPANET, la red de la que nació internet. No rompía nada: solo escribía "I'M THE CREEPER: CATCH ME IF YOU CAN!". Para atraparlo se programó Reaper, el primer antivirus.
+En su ficha, completo: Creeper (1971) fue el primer gusano informático, un experimento que saltaba de un equipo a otro por ARPANET, la red de la que nació internet. No rompía nada: solo escribía "I'M THE CREEPER: CATCH ME IF YOU CAN!". Para atraparlo se programó Reaper, el primer antivirus.
 
 ### Después de vencer a Creeper (aprobado por Carmine el 21 nov 2026; ampliado con la cinemática de T-049 el 25 nov 2026)
 
@@ -149,8 +151,8 @@ Primero, la **cinemática de la rebelión** (T-049, ADR-0027): un motion comic d
 
 Después, las viñetas de siempre:
 
-4. BOXER: "Por cierto, con las prisas no te pregunté. ¿Cómo te llamas?" (el jugador escribe su nombre)
-5. BOXER: "Pues esto no ha terminado, [nombre]. Ha empezado por el más viejo y el más torpe. Los siguientes serán peores. Ven, te enseño el Invernadero."
+4. BOXER: "Por cierto, con tanta prisa no te pregunté. ¿Cómo te llamas?" (el jugador escribe su nombre)
+5. BOXER: "Pues esto no ha terminado, [nombre]. Empezó por el más viejo y el más torpe. Los siguientes serán peores. Ven, te enseño el Invernadero."
 
 Al llegar al Invernadero:
 
@@ -193,24 +195,24 @@ El borrador se usó como estaba (decidido: "el guion vale como punto de partida"
 |---|---|---|---|
 | 1 | Viñeta | Boxer | "Otra vez gusanos. Pero mira cuántos." |
 | 1 | Viñeta | Patty | "Te he dejado preparado más de lo habitual. Lo vas a necesitar." |
-| 2 | Comentario | Boxer | "Bien. Ni se han acercado." |
+| 2 | Comentario | Boxer | "Bien. Ni se acercaron." |
 | 3 | Comentario | Boxer | "Oye, esto se te da bien. Demasiado bien para seguir escondidos." |
 | 4 | Comentario | Patty | "No le des ideas, Boxer. El refugio es todo lo que tenemos." |
 | 5 | Viñeta | Boxer | "Piénsalo, Patty. Tres jefes, y ninguno ha pasado." |
 | 5 | Viñeta | Patty | "¿Y si salimos y perdemos el jardín?" |
 | 5 | Viñeta | Boxer | "¿Y si nos quedamos y un día sí pasan?" |
-| 6 | Comentario | Patty | "Vale. Puede que tengas algo de razón." |
+| 6 | Comentario | Patty | "Está bien. Puede que tengas algo de razón." |
 | 7 | Viñeta (la del virus real, ya existe) | Boxer | Lo que fue el Morris de verdad |
 | 8 | Comentario | Patty | "Si paramos a este, hablamos. Te lo prometo." |
-| 9 | Comentario | Boxer | "Que sea el último que nos pilla esperando." |
-| Final | Viñeta | Boxer | "Llevamos demasiado tiempo regando y esperando. ¡Coge las macetas, [nombre], que nos vamos de excursión!" |
+| 9 | Comentario | Boxer | "Que sea el último que nos encuentra esperando." |
+| Final | Viñeta | Boxer | "Llevamos demasiado tiempo regando y esperando. ¡Agarra las macetas, [nombre], que nos vamos de excursión!" |
 | Final | Viñeta | Patty | "Está bien. Me habéis convencido los dos." |
 | Final | Viñeta | Patty | "Nos espera un largo viaje." |
 
 Notas:
 - La frase de Patty de la ronda 1 explica por qué el brote empieza con el doble de moneda.
 - La última frase es la que decidió Carmine. Las demás son el borrador, usado tal cual.
-- En inglés, "Nos espera un largo viaje" es "We have a long journey ahead." y "¡Coge las macetas, [nombre], que nos vamos de excursión!", "Grab the flowerpots, [name], we're going on a field trip!". Sin nombre, la frase va sin él.
+- En inglés, "Nos espera un largo viaje" es "We have a long journey ahead." y "¡Agarra las macetas, [nombre], que nos vamos de excursión!", "Grab the flowerpots, [name], we're going on a field trip!". Sin nombre, la frase va sin él.
 - Títulos para volver a verlas en el Invernadero: "Más que nunca" (apertura), "¿Y si salimos?" (mitad) y "Un largo viaje" (final). Entre la de mitad y la del final, "El Morris de verdad".
 - Frases de Boxer que quedaron sin usar, por si sirven: "¡Se acabó esconderse! Desde hoy, los que atacan somos nosotros." y "Ahora le toca a ella tener miedo."
 
@@ -249,7 +251,7 @@ Notas:
 
 ### Llega Ada (T-062, hecho el 13 dic 2026)
 
-Guion aceptado por Carmine el 13 dic 2026 (IN-05). Viñetas al vencer a Michelangelo por primera vez (`STORY_AFTER_BOSS.michelangelo`, `michelangeloDown` en `src/ui/story/stories.ts`), antes del aviso de beta mientras el brote 5 sea el último (IN-06). Las frases de Ada y la de Patty salen de lo que pidió Carmine; el "oigan" de su idea pasa a "vosotros", porque el juego está escrito en español de España.
+Guion aceptado por Carmine el 13 dic 2026 (IN-05). Viñetas al vencer a Michelangelo por primera vez (`STORY_AFTER_BOSS.michelangelo`, `michelangeloDown` en `src/ui/story/stories.ts`), antes del aviso de beta mientras el brote 5 sea el último (IN-06). Las frases de Ada y la de Patty salen de lo que pidió Carmine; el "oigan" de su idea pasa a "vosotros", porque Ada habla español de España (T-103, TX-01).
 
 | # | Quién (cara) | Frase |
 |---|---|---|
@@ -290,7 +292,7 @@ Guion aceptado por Carmine el 15 dic 2026 (spec 10, parte 2). Viñetas al vencer
 | 2 | Ada (dudosa) | "Creo que puedo confiar en vosotros. Hay algo que no os conté." |
 | 3 | Ada (normal) | "No estaba sola en el taller. Escondo a gente. Poca, y cansada de esconderse." |
 | 4 | Patty (contenta) | "En el Invernadero hay sitio. Y el camino hasta allí ya está limpio." |
-| 5 | Boxer (normal) | "Más manos. Falta nos hacen." |
+| 5 | Boxer (normal) | "Más manos. Nos hacen falta." |
 | 6 | Ada (contenta) | "Entonces os los mando. Buscadles algo que hacer, que se aburren enseguida." |
 
 Notas:
@@ -305,7 +307,7 @@ Notas:
 
 Decidido por Carmine el 22 dic 2026:
 - En los brotes 7 y 8, Boxer y Ada dicen que están llegando a donde está la IA.
-- El brote 9 es el fin de la segunda parte, "El viaje". Al llegar: "Hemos llegado a la torre. Aquí debería estar la IA principal." Ada duda: "No creo que sea tan fácil."
+- El brote 9 es el fin de la segunda parte, "El viaje". Al llegar: "Llegamos a la torre. Aquí debería estar la IA principal." Ada duda: "No creo que sea tan fácil."
 - Al vencer al brote 9, una cinemática: encuentran documentos que enseñan cómo está repartida la IA, que hay que destruir sus centros para poder enfrentarse a ella, y cómo se llama: Moira.
 - El brote 9 no trae nada más: el paraguas de Ada pasa al 12 y elegir cartas, a más adelante.
 - La cinemática acaba mandándolos a la ciudad, a por el segundo centro.
@@ -319,10 +321,10 @@ Seis comentarios de una línea (`REMARKS`), sin parar el juego y solo la primera
 
 | Brote | Ronda | Quién (cara) | Español | Inglés |
 |---|---|---|---|---|
-| 7 | 4 (`story.remarks.chernobyl.thumb`) | Boxer (normal) | "¿Veis la torre? Hace nada la tapaba con el pulgar. Hoy ya no." | "See the tower? Not long ago I could hide it behind my thumb. Not today." |
+| 7 | 4 (`story.remarks.chernobyl.thumb`) | Boxer (normal) | "¿Ven la torre? Hace poco la tapaba con el pulgar. Hoy ya no." | "See the tower? Not long ago I could hide it behind my thumb. Not today." |
 | 7 | 6 (`cables`) | Ada (dudosa) | "Cada vez hay más cables por el suelo. Y todos van hacia allí." | "More and more cables on the ground. And they all lead there." |
 | 8 | 1 (`story.remarks.codeRed.noShiver`) | Ada (dudosa) | "A estos el hielo ni les hace tiritar. Yo probaría con fuego." | "Ice won't even make these shiver. I'd try fire." |
-| 8 | 2 (`hum`) | Boxer (normal) | "Ya se oye la torre. Zumba como una nevera vieja." | "You can hear the tower now. It hums like an old fridge." |
+| 8 | 2 (`hum`) | Boxer (normal) | "Ya se oye la torre. Zumba como un motor viejo." | "You can hear the tower now. It hums like an old fridge." |
 | 8 | 5 (`sheKnows`) | Ada (normal) | "Si ella está ahí arriba, ya sabe que venimos." | "If she's up there, she already knows we're coming." |
 | 8 | 7 (`knock`) | Boxer (contento) | "Que lo sepa. Después de este, llamamos a su puerta." | "Let her. After this one, we knock on her door." |
 
@@ -359,7 +361,7 @@ En el juego desde el 23 dic 2026. Viñetas al empezar el brote 9:
 
 | # | Quién (cara) | Frase |
 |---|---|---|
-| 1 | Boxer (normal) | "Hemos llegado. Esta es la torre. Aquí debería estar la IA principal." |
+| 1 | Boxer (normal) | "Llegamos. Esta es la torre. Aquí debería estar la IA principal." |
 | 2 | Ada (dudosa) | "No creo que sea tan fácil. Mirad: la puerta está abierta." |
 | 3 | Patty (dudosa) | "¿Cuál de ellas? Hay cientos." |
 
@@ -369,7 +371,7 @@ Cinemática al vencerlo. Carmine decidió el 22 dic 2026 que descubren documento
 
 | Plano | Imagen | Quién | Texto |
 |---|---|---|---|
-| 1 | Lo alto de la torre. Contra el ventanal, de espaldas, la silueta que vieron al salir del refugio | Boxer | "Ahí está. No os mováis." |
+| 1 | Lo alto de la torre. Contra el ventanal, de espaldas, la silueta que vieron al salir del refugio | Boxer | "Ahí está. No se muevan." |
 | 2 | Ada le da la vuelta: es una carcasa hueca, con los cables sueltos por dentro y los ojos apagados | Ada | "Está vacía. Es un cuerpo de repuesto." |
 | 3 | Detrás, cajones hasta el techo llenos de papel. Ada tira de uno y las hojas vuelan | Ada | "Papel. Lo imprime todo. Hasta sus planes." |
 | 4 | Los tres de rodillas, con un farol, sobre un plano enorme: tres torres unidas por raíces. Boxer tacha la primera | Boxer | "Tres torres. Está repartida entre las tres. Mientras quede una en pie, no hay a quién vencer." |

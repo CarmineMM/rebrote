@@ -233,7 +233,7 @@ Desde T-078 el guion es provisional (`chernobylRounds.ts`): las tropas que vuelv
 - **Ronda 3, comentario de Ada** (T-079): "Las semillas rebotan en la plancha. Un virote, no."
 - **El aviso de ronda** (T-079) presenta al Brick en la 1 ("¡Llega el Brick! Tus semillas rebotan en su plancha y los virotes la atraviesan…") y cuenta la columna en las siguientes.
 - **El aviso de ronda** (T-080) dice en la 7 que Chernobyl se prepara y en la 8: "¡La última! Chernobyl funde lo que toca: mira qué casilla brilla al rojo y arranca a tiempo".
-- **Ronda 7:** Boxer cuenta quién fue (`story.lore.chernobyl`, escrito en T-078): "¡Ojo, que viene Chernobyl! En 1998 borraba el principio del disco, y a más de un ordenador lo dejó sin volver a encender." No borraba el disco entero, sino su principio: con eso bastaba para perderlo todo. Su ficha cuenta lo de "El original", con el apodo "por esa fecha" y sin hablar del accidente.
+- **Ronda 7:** Boxer cuenta quién fue (`story.lore.chernobyl`, escrito en T-078): "¡Ojo, que viene Chernobyl! En 1998 borraba el principio del disco, y a más de un equipo lo dejó sin volver a encender." No borraba el disco entero, sino su principio: con eso bastaba para perderlo todo. Su ficha cuenta lo de "El original", con el apodo "por esa fecha" y sin hablar del accidente.
 - **Al vencerlo:** sin viñetas de momento; llegan 2 supervivientes y, si sigue siendo el último brote, el aviso de beta.
 
 ## Riesgos de diseño

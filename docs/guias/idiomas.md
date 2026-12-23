@@ -10,6 +10,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 | `src/i18n/en.ts` | Los mismos textos en inglés, con las mismas claves (si falta o sobra una, `npm run build` falla) |
 | `src/i18n/index.ts` | Idioma en curso (`getLanguage`, `setLanguage`), textos (`text()`), formatos de número, porcentaje, segundos y fecha, e idioma del navegador (`detectLanguage`) |
 | `src/ui/useText.ts` | `useText()` y `useLanguage()` para React: el componente se vuelve a pintar al cambiar de idioma |
+| `src/ui/story/neutralSpanish.test.ts` | Boxer sin "vosotros" y ningún texto en español con las jergas de la lista (T-103) |
 | `src/i18n/i18n.test.ts` | Mismas claves en los dos, un aviso por ronda de cada brote, ninguna función que devuelva "undefined", ningún "mundo" y los formatos |
 
 ## 2. Cómo se usa
@@ -99,6 +100,25 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 - **La torre vacía (T-096).** El rótulo del tercer acto es "Tercera parte: la ciudad" / "Part three: the city". La IA se llama Moira en todos los idiomas, y ningún texto anterior a esa cinemática la nombra ni cuenta que Nimda es "admin" al revés (hay test en `stories.test.ts`): hasta entonces es "ella" / "she".
 - **ADMIN no vale en todos los idiomas.** La hoja de esa cinemática está dibujada: por detrás pone NIMDA y al darle la vuelta, ADMIN, que se entiende en español ("administradora") y en inglés ("admin"). Si llega un idioma donde "admin" no se entienda, el dibujo no cambia (es el nombre del virus): lo tiene que aclarar la frase de Patty (`story.lines.emptyTower.name`).
 - **Quién habla (T-032).** Las frases de los tours las dice Boxer: de tú, con prisa y algo de gracia, pero cortas e igual de claras. Lo que presenta un desbloqueo lo dice Boxer en el brote 1 y Patty desde el brote 2 (`unlock.presenters`: Patty siempre empieza por "¡He creado algo nuevo!"); los artilugios, Ada (T-062), orgullosa de que están hechos a mano y sin chips. Patty en el Invernadero (`greenhouse.patty`): frases cortas que puedan salir en cualquier momento, sin contar nada del juego. Quien lleva cada sitio del Invernadero (`greenhouse.hosts`, T-074): primero, para qué sirve el sitio, dicho por Ada o Boxer en primera persona ("Aquí afinamos la ballesta…"); Patty, en cambio, habla siempre como el personaje (sus plantas, sus ideas, su Laboratorio) y nunca de cómo funciona el juego (Carmine, 16 dic 2026); en el Refugio, mientras está por llegar, lo que pasará cuando lleguen.
+- **Cómo habla cada uno (T-103, Carmine).** Un español que se entienda igual en Vigo, en Caracas y en México: ningún texto usa jergas de un país, ni de España ni de América. A cada personaje lo distinguen su acento y su forma de decir las cosas, no las palabras de un sitio. Al jugador se le habla de tú.
+  - **Boxer:** español latino neutro. A varios les habla de "ustedes" ("No se muevan"), también en tours, avisos y el Refugio, y para lo que acaba de pasar usa el pasado simple ("Llegamos", no "Hemos llegado"). Hay test (`src/ui/story/neutralSpanish.test.ts`).
+  - **Patty y Ada:** español de España, con "vosotros" ("Mirad: la puerta está abierta").
+  - **Jefes:** cada uno con lo suyo. Nimda, siempre de usted y de "ustedes"; Morris y Michelangelo, de "vosotros" (Carmine, 23 dic 2026).
+
+  | Se evita | En su lugar |
+  |---|---|
+  | coger (con test) | agarrar, tomar; "recoger" sí vale |
+  | pillar (con test) | atrapar, encontrar, alcanzar |
+  | ordenador (con test) | equipo |
+  | guay, mola (con test) | genial, me gusta |
+  | "Vale." para decir que sí | "Está bien." ("vale para" y "vale más" sí) |
+  | móvil | teléfono |
+  | enfadado | furioso |
+  | chapa | metal; la de una botella, tapa de botella |
+  | muelle (la pieza) | resorte |
+  | nevera | otra comparación: cambia en cada país |
+  | "Dale a" un botón | "Toca" |
+
 - **Ada (T-062).** Unos 15 años: lista, directa, un poco mandona y con humor. Habla de vosotros a Boxer, Patty y el jugador ("you lot" en inglés), y a la IA la llama "ella" ("she"), como los demás.
 - **El aviso de beta (T-044)** dice que viene más, nunca cuándo: sin fechas ni promesas. Sus textos están en `beta` de `src/i18n/`; el asunto del correo de "Comentarios" va en el idioma del jugador y lleva la versión del juego.
 - Un texto en inglés puede ser más largo: hay que comprobar que cabe donde va (cartas de tamaño fijo, botones del menú, rótulos del tablero) en los dos idiomas.
@@ -113,6 +133,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 - [ ] En escenas y vistas se lee con `text()` al usarlo; en React, con `useText()`.
 - [ ] Cabe en su sitio en los dos idiomas, también en el HUD compacto (860 y 568 px de ancho).
 - [ ] Si se pinta en una textura, se lee en su pintor (los `*Art.ts` que registra `textures.ts`) (el juego se recrea al cambiar de idioma y la vuelve a pintar).
+- [ ] En español no lleva palabras de un solo país y, si lo dice Boxer, va de "ustedes" (T-103, "Cómo habla cada uno").
 
 ### Ronda nueva
 - [ ] Su aviso de una línea está en `round.notices.<brote>` (el `id` de su brote), en su posición, en los dos idiomas (el test comprueba que hay uno por ronda de cada brote).
