@@ -167,6 +167,9 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `cineClink` | Kenney Impact Sounds: `impactPlate_light_001.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `cineDoorOpen` | Kenney RPG Audio: `doorOpen_1.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `cineStamp` | Kenney RPG Audio: `bookPlace1.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
+| `cinePapers` | Kenney Impact Sounds: `impactWood_light_001.ogg` (-4 dB) + Kenney RPG Audio: `bookFlip1.ogg` (+140 ms) + Kenney RPG Audio: `bookFlip3.ogg` (velocidad 1.1, -3 dB, +420 ms) + Kenney RPG Audio: `bookFlip2.ogg` (velocidad 0.92, -5 dB, +700 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `cineCross` | Kenney Interface Sounds: `scratch_002.ogg` (velocidad 0.8, sin agudos por encima de 6000 Hz) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `cineLights` | Kenney Interface Sounds: `switch_005.ogg` (velocidad 0.7) + Kenney Digital Audio: `lowDown.ogg` (recortado 0-400 ms, velocidad 1.3, -14 dB) + Kenney Interface Sounds: `glass_002.ogg` (velocidad 0.7, -7 dB, +420 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `button` | Kenney Interface Sounds: `select_001.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `purchase` | Kenney RPG Audio: `handleCoins.ogg` (recortado 0-520 ms, -2 dB) + Kenney Interface Sounds: `confirmation_002.ogg` (+160 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `powerUpgrade` | Kenney Interface Sounds: `maximize_008.ogg` + Kenney RPG Audio: `handleCoins2.ogg` (-8 dB) | CC0 1.0 (Kenney, www.kenney.nl) |

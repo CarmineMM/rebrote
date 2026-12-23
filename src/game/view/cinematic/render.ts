@@ -189,7 +189,7 @@ export class CinematicRenderer {
       const art = this.art[layer.art];
       if (!art || layerHidden(layer, env.look)) continue;
       const pose = poseAt(layer, t, still);
-      if (pose.alpha <= 0) continue;
+      if (pose.alpha <= 0 || pose.turn <= 0) continue;
       let image: HTMLCanvasElement | undefined;
       if (art.kind === 'paint') {
         image = this.layers.get(this.key(index, layer, env, resolution));
@@ -208,7 +208,7 @@ export class CinematicRenderer {
       const pivot = art.kind === 'paint' ? { x: art.box.x + art.box.w / 2, y: art.box.y + art.box.h / 2 } : center;
       ctx.translate(pivot.x + pose.x, pivot.y + pose.y);
       if (pose.rotate) ctx.rotate(pose.rotate);
-      if (pose.scale !== 1) ctx.scale(pose.scale, pose.scale);
+      if (pose.scale !== 1 || pose.turn !== 1) ctx.scale(pose.scale * pose.turn, pose.scale);
       ctx.translate(-pivot.x, -pivot.y);
       ctx.globalAlpha = clamp(pose.alpha);
       if (art.kind === 'paint' && image) ctx.drawImage(image, art.box.x, art.box.y, art.box.w, art.box.h);

@@ -114,9 +114,9 @@ describe('la musica del viaje (T-055)', () => {
     expect(MUSIC_TRACKS.journey.license).toMatch(/^CC/);
   });
 
-  it('la estrena la cinematica de la salida del refugio (MV-03, T-057), que abre el acto', () => {
+  it('la estrena la cinematica de la salida del refugio (MV-03, T-057), que abre el acto, y vuelve en la que lo cierra (T-096)', () => {
     expect(STORY_MUSIC.leaving).toBe('journey');
-    expect(Object.entries(STORY_MUSIC).filter(([, track]) => track === 'journey')).toEqual([['leaving', 'journey']]);
+    expect(Object.entries(STORY_MUSIC).filter(([, track]) => track === 'journey').map(([story]) => story)).toEqual(['leaving', 'emptyTower']);
   });
 
   it('con la cinematica en la ronda 1 del brote 5 suena a volumen normal y, al acabar, sigue la misma como musica de ronda', () => {
@@ -148,7 +148,7 @@ describe('la musica de la historia (T-049)', () => {
   });
 
   it('la heroica es de la cinematica de la rebelion y de las viñetas que la siguen, y tiene sus creditos', () => {
-    expect(STORY_MUSIC).toEqual({ rebellion: 'heroic', creeperDown: 'heroic', leaving: 'journey' });
+    expect(STORY_MUSIC).toEqual({ rebellion: 'heroic', creeperDown: 'heroic', leaving: 'journey', emptyTower: 'journey' });
     expect(MUSIC_TRACK_IDS).toContain('heroic');
     expect(MUSIC_TRACKS.heroic.license).toMatch(/^CC/);
   });

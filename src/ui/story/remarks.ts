@@ -29,7 +29,8 @@ export interface Remark {
  * de que afuera no hay que confiarse (T-057), en la ronda 2 porque la 1 la abre la cinematica de la salida. El brote 6, Ada
  * y Patty sobre Melissa (T-065). El brote 7, el Brick (T-079): Patty lo ve llegar en la ronda 1 y Ada da la pista en la 3.
  * Y se acerca la torre (T-090): Boxer y Ada lo van notando al final del 7 y durante el 8, cuya ronda 4 es de la viñeta de
- * Boxer sobre Code Red. La de la ronda 1 del 8 es ademas una pista: el hielo no frena.
+ * Boxer sobre Code Red. La de la ronda 1 del 8 es ademas una pista: el hielo no frena. El brote 9, ya en la torre (T-096):
+ * Patty da la pista de las puertas en la ronda 3 y Ada y Boxer se huelen que alli no hay nadie; en la 7 habla Boxer de Nimda.
  */
 export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> = {
   morris: [
@@ -57,6 +58,11 @@ export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> =
     { id: 'hum', round: 1, speaker: 'boxer', expression: 'normal' },
     { id: 'sheKnows', round: 4, speaker: 'ada', expression: 'normal' },
     { id: 'knock', round: 6, speaker: 'boxer', expression: 'happy' },
+  ],
+  nimda: [
+    { id: 'makeRoom', round: 2, speaker: 'patty', expression: 'happy' },
+    { id: 'noVisitors', round: 4, speaker: 'ada', expression: 'doubtful' },
+    { id: 'tooQuiet', round: 5, speaker: 'boxer', expression: 'normal' },
   ],
 };
 

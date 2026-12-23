@@ -50,6 +50,7 @@ const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
   { title: 'Refugio (T-075)', ids: ['survivorsArrive', 'survivorMove', 'basketCollect', 'refugeExpand'] },
   { title: 'Taller de Ada (T-073)', ids: ['gears', 'workshopUpgrade'] },
   { title: 'La ballesta de Ada (T-064)', ids: ['setUp', 'crossbowShot', 'boltHit', 'boltPierce', 'dismantle'] },
+  { title: 'Cinemática de la torre vacía (T-096)', ids: ['cinePapers', 'cineCross', 'cineLights'] },
   { title: 'Cinemática de la salida (T-057)', ids: ['cineClink', 'cineDoorOpen', 'cineStamp'] },
   { title: 'Michelangelo (T-056)', ids: ['michelangeloTalk', 'statueMark', 'statueLand', 'statueRefill', 'statueWake', 'michelangeloDefeated'] },
   { title: 'Melissa (T-065)', ids: ['melissaHorn', 'melissaTalk', 'melissaMark', 'melissaLand', 'melissaShield', 'melissaTakeoff', 'melissaDefeated'] },

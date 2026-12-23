@@ -201,6 +201,10 @@ export type SfxId =
   | 'cineClink'
   | 'cineDoorOpen'
   | 'cineStamp'
+  // Cinematica de la torre vacia (T-096): los papeles que salen volando, la tachadura del plano y las luces de la ciudad
+  | 'cinePapers'
+  | 'cineCross'
+  | 'cineLights'
   // Menus
   | 'button';
 
@@ -415,6 +419,9 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   cineClink: ui(0.45, 2, 120),
   cineDoorOpen: ui(0.7),
   cineStamp: ui(0.6),
+  cinePapers: ui(0.6),
+  cineCross: ui(0.6, 2, 120),
+  cineLights: ui(0.5, 2, 200),
   button: ui(0.45, 2, 40),
   purchase: ui(0.65, 1, 120),
   powerUpgrade: ui(0.6, 1, 120),

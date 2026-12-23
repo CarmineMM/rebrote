@@ -600,8 +600,9 @@ export function keystrokeCue(text: string, from: number, to: number): SfxCue | n
 
 /**
  * Lo que suena en cada momento de una cinematica (T-049): los suyos (pasar pagina, el fallo de la pantalla, los cables,
- * la impresora, el apagon y la puerta) y, para lo que ya tiene sonido en el juego, el de siempre: el teclado de los
- * tours, el salto de los bichos, sembrar, subir de nivel y el disparo.
+ * la impresora, el apagon y la puerta; en la torre vacia, T-096, los papeles, la tachadura y las luces) y, para lo que ya
+ * tiene sonido en el juego, el de siempre: el teclado de los tours, el salto de los bichos, sembrar, subir de nivel y el
+ * disparo. La hoja a la que se da la vuelta suena a pasar pagina.
  */
 export function cinematicCue(beat: CinematicBeat): SfxCue {
   return centered(CINEMATIC_SOUNDS[beat]);
@@ -622,6 +623,10 @@ const CINEMATIC_SOUNDS: Readonly<Record<CinematicBeat, SfxId>> = {
   clink: 'cineClink',
   doorOpen: 'cineDoorOpen',
   stamp: 'cineStamp',
+  papers: 'cinePapers',
+  cross: 'cineCross',
+  turn: 'cinePage',
+  lights: 'cineLights',
 };
 
 /** Al entrar en un plano: pasar pagina al cambiar de escena; entre planos de la misma escena, nada. */

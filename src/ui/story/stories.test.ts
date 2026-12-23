@@ -14,6 +14,8 @@ import {
   STORY_ORDER,
   STORY_PROMPTS,
   asksName,
+  cardOf,
+  cardText,
   isCinematic,
   isSpoken,
   loreOutbreak,
@@ -139,7 +141,7 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
 
   it('Boxer cuenta quien fue Nimda en la ronda 7 (T-092), sin decir que su nombre es "admin" al reves (NI-01)', () => {
     const at = (round: number, seen: string[] = []) => storiesAt({ kind: 'match', outbreak: 'nimda', round, phase: 'prep' }, seen);
-    expect([0, 1, 2, 3, 4, 5].flatMap((round) => at(round))).toEqual([]);
+    expect([1, 2, 3, 4, 5].flatMap((round) => at(round))).toEqual([]);
     expect(at(6)).toEqual(['lore:nimda']);
     expect(at(6, ['lore:nimda'])).toEqual([]);
     for (const language of LANGUAGES) {
@@ -153,8 +155,13 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
     // Despues, lo del brote 5: la salida del refugio (T-057), en la ronda 1, lo que cuenta Boxer de Michelangelo (T-056), en
     // la 4, y la llegada de Ada al vencerlo (T-062). Y lo que cuenta de Melissa en la ronda 7 del brote 6 (T-065).
     // Al final, lo que sale al vencer a Melissa (T-075) y lo que cuenta Boxer de Chernobyl en la ronda 7 del brote 7 (T-080).
-    // Y lo de Code Red, en la ronda 4 del brote 8 (T-087), y lo de Nimda, en la 7 del 9 (T-092).
-    expect(order.slice(-12)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'leaving', 'lore:michelangelo', 'michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'lore:nimda']);
+    // Y lo de Code Red, en la ronda 4 del brote 8 (T-087). En el 9, la llegada a la torre (T-096), lo que cuenta de Nimda en la
+    // ronda 7 (T-092) y, al vencerlo, la torre vacia (T-096).
+    expect(order.slice(order.indexOf('morrisOpening'))).toEqual([
+      ...['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown'],
+      ...['leaving', 'lore:michelangelo', 'michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed'],
+      ...['towerArrival', 'lore:nimda', 'emptyTower'],
+    ]);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
   });
@@ -286,8 +293,8 @@ describe('el texto sale letra a letra (T-031, Y-07)', () => {
 });
 
 describe('la cinematica de la rebelion (T-049)', () => {
-  it('es una secuencia propia, una de las dos cinematicas, y va justo antes de las viñetas del nombre', () => {
-    expect(CINEMATIC_STORIES).toEqual(['rebellion', 'leaving']);
+  it('es una secuencia propia, una de las tres cinematicas, y va justo antes de las viñetas del nombre', () => {
+    expect(CINEMATIC_STORIES).toEqual(['rebellion', 'leaving', 'emptyTower']);
     expect(isCinematic('rebellion')).toBe(true);
     expect(isCinematic('creeperDown')).toBe(false);
     expect(STORY_AFTER_BOSS.creeper).toEqual(['rebellion', 'creeperDown']);
@@ -416,8 +423,9 @@ describe('llega Ada al caer Michelangelo (T-062)', () => {
 
   it('se vuelven a ver desde el Invernadero, al final del brote 5, con su titulo', () => {
     // Tras ellas, solo lo del brote 6, lo que cuenta Boxer de Melissa (T-065) y "Ada confia" (T-075), y lo que cuenta de
-    // Chernobyl (T-080), de Code Red (T-087) y de Nimda (T-092).
-    expect(STORY_ORDER.slice(-6)).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'lore:nimda']);
+    // Chernobyl (T-080), de Code Red (T-087) y lo del brote 9 (T-092, T-096).
+    const after = STORY_ORDER.slice(STORY_ORDER.indexOf('michelangeloDown'));
+    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower']);
     expect(STORY_ORDER.indexOf('michelangeloDown')).toBeGreaterThan(STORY_ORDER.indexOf('lore:michelangelo'));
     expect(replayableStories([...before, 'michelangeloDown'])).toContain('michelangeloDown');
     expect(storyTitle(text('es'), 'michelangeloDown')).toBe('Ada');
@@ -511,5 +519,83 @@ describe('Ada confia al caer Melissa (T-075)', () => {
 
   it('se vuelven a ver desde el Invernadero, al final, con su titulo', () => {
     expect(replayableStories([...before, 'adaTrusts']).at(-1)).toBe('adaTrusts');
+  });
+});
+
+describe('la llegada a la torre y la torre vacia (T-096)', () => {
+  const won = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed'];
+  const before = ['opening', 'rebellion', 'creeperDown', 'pattyGreenhouse', 'morrisDown', 'leaving', 'michelangeloDown', 'adaTrusts'];
+  const match = (round: number, phase: 'prep' | 'attack') => ({ kind: 'match', outbreak: 'nimda', round, phase }) as const;
+
+  it('la llegada sale al empezar el brote 9 por primera vez: tres viñetas, Boxer, Ada y Patty', () => {
+    expect(storiesAt(match(0, 'prep'), before)).toEqual(['towerArrival']);
+    expect(storiesAt(match(0, 'prep'), [...before, 'towerArrival'])).toEqual([]);
+    expect(storiesAt(match(0, 'attack'), before)).toEqual([]);
+    expect(isCinematic('towerArrival')).toBe(false);
+    expect(STORIES.towerArrival.map((step) => step.speaker)).toEqual(['boxer', 'ada', 'patty']);
+  });
+
+  it('la cinematica sale antes de la victoria la primera vez que cae Nimda; repetir el brote, nada', () => {
+    expect(isCinematic('emptyTower')).toBe(true);
+    expect(storiesAt({ kind: 'victory', outbreak: 'nimda' }, [...before, 'towerArrival', 'lore:nimda'])).toEqual(['emptyTower']);
+    expect(storiesAt({ kind: 'victory', outbreak: 'nimda' }, [...before, 'emptyTower'])).toEqual([]);
+  });
+
+  it('quien vencio a Nimda antes de que existiera la ve una vez al entrar al Invernadero', () => {
+    expect(storiesAt({ kind: 'greenhouse', defeated: [...won, 'nimda'] }, before)).toEqual(['emptyTower']);
+    expect(storiesAt({ kind: 'greenhouse', defeated: [...won, 'nimda'] }, [...before, 'emptyTower'])).toEqual([]);
+    expect(storiesAt({ kind: 'greenhouse', defeated: won }, before)).toEqual([]);
+  });
+
+  it('el aviso de beta, con el brote 9 el ultimo, espera a que acabe', () => {
+    expect(OUTBREAKS.at(-1)?.id).toBe('nimda');
+    expect(betaNoticeDue({ kind: 'victory', outbreak: 'nimda' }, [...won, 'nimda'], null)).toBe(true);
+    expect(betaNoticeShows(true, true, true)).toBe(false);
+    expect(betaNoticeShows(true, false, true)).toBe(true);
+  });
+
+  it('las dos se vuelven a ver desde "Historia", en su sitio, con su titulo', () => {
+    const seen = replayableStories([...before, 'emptyTower', 'lore:nimda', 'towerArrival']);
+    expect(seen.slice(-3)).toEqual(['towerArrival', 'lore:nimda', 'emptyTower']);
+    for (const language of LANGUAGES) for (const id of ['towerArrival', 'emptyTower'] as const) expect(storyTitle(text(language), id).length).toBeGreaterThan(5);
+  });
+
+  it('seis planos con quien los dice; el ultimo lleva ademas el rotulo de la tercera parte, y los demas ninguno', () => {
+    expect(STORIES.emptyTower.map((step) => step.speaker)).toEqual(['boxer', 'ada', 'ada', 'boxer', 'patty', 'patty']);
+    expect(STORIES.emptyTower.map(cardOf)).toEqual([null, null, null, null, null, 'title']);
+    const last = STORIES.emptyTower[5];
+    expect(cardText(text('es'), 'emptyTower', last)).toBe('Tercera parte: la ciudad');
+    expect(cardText(text('en'), 'emptyTower', last)).toBe('Part three: the city');
+    expect(stepText(text('es'), 'emptyTower', last, null)).toBe('La siguiente está ahí. En la ciudad.');
+    // El de la salida, que no lo dice nadie, sigue siendo su paso entero.
+    expect(cardText(text('es'), 'leaving', STORIES.leaving[4])).toBe('Segunda parte: el viaje');
+  });
+
+  it('es la musica del viaje la que lo cierra', () => {
+    expect(storyMusicOf(['emptyTower'])).toBe('journey');
+    expect(storyMusicOf(['towerArrival'])).toBeNull();
+  });
+});
+
+describe('como se llama la IA (T-096, NI-01)', () => {
+  /** Todos los textos de un idioma, con su clave: los fijos y los que devuelven las funciones que no piden nada raro. */
+  function lines(node: unknown, path: string): [string, string][] {
+    if (typeof node === 'string') return [[path, node]];
+    if (Array.isArray(node)) return node.flatMap((item, i) => lines(item, `${path}[${i}]`));
+    if (typeof node === 'function') return [[path, node.toString()]];
+    if (node && typeof node === 'object') return Object.entries(node).flatMap(([key, value]) => lines(value, path ? `${path}.${key}` : key));
+    return [];
+  }
+
+  it.each(LANGUAGES)('%s: "Moira" y "admin" solo se leen en la hoja del nombre, en la torre vacia', (language) => {
+    const all = lines(text(language), '');
+    expect(all.length).toBeGreaterThan(500);
+    const named = all.filter(([, line]) => /moira|admin/i.test(line)).map(([path]) => path);
+    expect(named).toEqual(['story.lines.emptyTower.name']);
+    expect(all.find(([path]) => path === named[0])?.[1]).toContain('Moira');
+  });
+
+  it.each(LANGUAGES)('%s: ningun texto cuenta el truco: que Nimda es "admin" al reves', (language) => {
+    for (const [path, line] of lines(text(language), '')) if (/nimda/i.test(line)) expect(line, path).not.toMatch(/al rev[eé]s|backwards|reversed|espejo|mirror/i);
   });
 });

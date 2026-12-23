@@ -1,6 +1,6 @@
 # [Historia] La torre vacía: la llegada en el brote 9 y la cinemática que cierra el viaje
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.33.3)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo; casi todo es dibujo)
 - **Depende de:** T-094 y T-095. Lo de T-090 debería estar antes, para que la llegada venga preparada
@@ -82,31 +82,31 @@ Dos escenas: "La torre" (*The tower*), planos 1 a 3, y "Los planos" (*The plans*
 
 ### Cuándo sale
 
-- [ ] Al empezar el brote 9 por primera vez salen las tres viñetas, antes de cualquier aviso y de las marcas de las puertas.
-- [ ] Los tres comentarios salen en su ronda, sin parar el juego, la primera vez.
-- [ ] Al vencer a Nimda por primera vez sale la cinemática, antes de la victoria. Después, el aviso de beta mientras el brote 9 sea el último.
-- [ ] Vistas una vez, no vuelven a salir solas. Se vuelven a ver desde "Historia", en su sitio.
-- [ ] Rejugando el brote 9 ya vencido, solo la victoria.
+- [x] Al empezar el brote 9 por primera vez salen las tres viñetas, antes de cualquier aviso y de las marcas de las puertas.
+- [x] Los tres comentarios salen en su ronda, sin parar el juego, la primera vez.
+- [x] Al vencer a Nimda por primera vez sale la cinemática, antes de la victoria. Después, el aviso de beta mientras el brote 9 sea el último.
+- [x] Vistas una vez, no vuelven a salir solas. Se vuelven a ver desde "Historia", en su sitio.
+- [x] Rejugando el brote 9 ya vencido, solo la victoria.
 
 ### La cinemática
 
-- [ ] Seis planos, avanza sola y dura menos de 40 s en los dos idiomas. "Saltar", siempre a la vista.
-- [ ] El plano 1 es la misma silueta que se ve en `leaving`; el 2 explica que es una carcasa.
-- [ ] En el 4 se entienden las tres torres sin leer nada: tres dibujos, unas raíces y una tachadura.
-- [ ] En el 5, el papel girado se lee ADMIN en los dos idiomas, y el boceto es el de T-095.
-- [ ] En el 5 se nota que Boxer reconoce el nombre. Nadie lo comenta.
-- [ ] El 6 es el contrario del plano 2.1 de la rebelión, con la misma ciudad.
-- [ ] Se ve a 1600 × 900, 812 × 375 y 568 × 320, en calidad baja y con "reducir movimiento".
+- [x] Seis planos, avanza sola y dura menos de 40 s en los dos idiomas. "Saltar", siempre a la vista.
+- [x] El plano 1 es la misma silueta que se ve en `leaving`; el 2 explica que es una carcasa.
+- [x] En el 4 se entienden las tres torres sin leer nada: tres dibujos, unas raíces y una tachadura.
+- [x] En el 5, el papel girado se lee ADMIN en los dos idiomas, y el boceto es el de T-095.
+- [x] En el 5 se nota que Boxer reconoce el nombre. Nadie lo comenta.
+- [x] El 6 es el contrario del plano 2.1 de la rebelión, con la misma ciudad.
+- [x] Se ve a 1600 × 900, 812 × 375 y 568 × 320, en calidad baja y con "reducir movimiento".
 
 ### Calidad
 
-- [ ] La tabla de planos es pura y con test, como `LEAVING`. El arte nuevo, en su archivo.
-- [ ] Sonidos con alternativas (regla 10): los papeles, la tachadura y las luces.
-- [ ] Textos en español e inglés (regla 6). El nombre, Moira, igual en los dos.
-- [ ] En ningún texto anterior del juego sale "Moira" ni que Nimda es "admin" al revés (hay test o una búsqueda en `src/i18n/`).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] La tabla de planos es pura y con test, como `LEAVING`. El arte nuevo, en su archivo.
+- [x] Sonidos con alternativas (regla 10): los papeles, la tachadura y las luces.
+- [x] Textos en español e inglés (regla 6). El nombre, Moira, igual en los dos.
+- [x] En ningún texto anterior del juego sale "Moira" ni que Nimda es "admin" al revés (hay test o una búsqueda en `src/i18n/`).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 

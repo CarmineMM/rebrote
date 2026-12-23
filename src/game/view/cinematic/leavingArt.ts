@@ -1008,7 +1008,7 @@ export function travelAlong(t: number, still = false): number {
 }
 
 /** Una persona de espaldas, pequena: piernas que andan, cuerpo, brazos y la cabeza (pelo). En (0, 0), sus pies. */
-function drawWalkerBack(ctx: Ctx, who: 'boxer' | 'patty', step: number): void {
+export function drawWalkerBack(ctx: Ctx, who: 'boxer' | 'patty', step: number): void {
   const look =
     who === 'boxer'
       ? { legs: '#2d3a52', body: ['#2a2a30', '#18181c'], hair: '#2b2420', skin: '#d9a77e', height: 1 }

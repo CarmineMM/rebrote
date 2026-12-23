@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.33.3 | 23 dic 2026 | T-096 | La historia del brote 9: la llegada a la torre, tres comentarios durante el brote y, al vencer a Nimda, la cinemática "La torre vacía", que cierra el viaje. Se vuelve a ver desde "Historia". |
 | 0.33.2 | 23 dic 2026 | T-091 | Elegido el aspecto de las tropas de la ciudad, para el brote 10: una hormiga con una chapa de botella, un escarabajo con una tapa de alcantarilla a la espalda y una araña con un surtidor; para el 11, una mantis farola. Se ven en `/proposals/bichos.html`; en el juego aún no cambia nada. |
 | 0.33.1 | 23 dic 2026 | T-095 | Elegido el aspecto de Moira, la IA, para las próximas cinemáticas: tres mechones sueltos, uno por torre, la cara dibujada con luz, mangas de vestido antiguo y manos en punta. Se ve en `/proposals/cinematica.html`; en el juego aún no cambia nada. |
 | 0.33.0 | 23 dic 2026 | T-094 | Llega Nimda, el de las Mil Puertas, y el brote 9 se abre en la ruta. Se asoma por una de sus cinco puertas y solo ahí se le puede dar; si se le quita bastante vida, esa puerta se cierra para siempre y las demás se abren más cerca. Sin puertas, sale a pie. Es el jefe más difícil hasta ahora, y perder contra él da 500 semillas la primera vez y 800 la segunda. Las partidas a medias de antes no se cargan. |

@@ -1,6 +1,6 @@
 # Historia y personajes
 
-Notas de la historia. Última revisión: 23 dic 2026 (el guion del brote 9 y el secreto de Boxer; antes, 22 dic, Moira y el final del viaje). El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), y la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1). Lo lejano queda aquí anotado, sin tasks.
+Notas de la historia. Última revisión: 23 dic 2026 (el guion del brote 9 y el secreto de Boxer; antes, 22 dic, Moira y el final del viaje). El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1), y la llegada a la torre con la cinemática que lo cierra (T-096, 0.33.3). Lo lejano queda aquí anotado, sin tasks.
 
 Lo marcado como "Decidido" lo dijo Carmine. Lo marcado como "Propuesta" es una idea por aprobar.
 
@@ -353,9 +353,9 @@ Las Moiras eran tres hermanas de la mitología griega: Cloto hila el hilo de la 
 - Cada torre lleva el nombre de una: Cloto, la del camino; Láquesis, la de la ciudad; Átropos, la tercera.
 - Se descartaron Atenea (empieza como Ada y es muy usado para una IA), Aracne, Perséfone, Raíz, Medusa, Gaia y Hades.
 
-### La torre vacía (T-096)
+### La torre vacía (T-096, 0.33.3)
 
-Viñetas al empezar el brote 9:
+En el juego desde el 23 dic 2026. Viñetas al empezar el brote 9:
 
 | # | Quién (cara) | Frase |
 |---|---|---|
@@ -381,7 +381,8 @@ Notas:
 - **El papel tiene su lógica:** es lo que hacen sus fábricas, imprimir. Y no lleva chip, así que Ada puede tocarlo.
 - **El plano 1 explica el de la salida del refugio** (SA-02): lo que vieron en la ventana era uno de sus cuerpos.
 - **El plano 5 es la primera vez que se le ve la cara,** en un boceto. Boxer reconoce el nombre y no dice nada: estuvo en el equipo que la creó (H-15), y no se sabrá hasta el brote 19.
-- **El 6 es el contrario del 2.1 de la rebelión:** allí la ciudad se apagaba y se volvía verde.
+- **El 6 es el contrario del 2.1 de la rebelión:** allí la ciudad se apagaba y se volvía verde. Es la misma, con sus mismos edificios. Los barrios cercanos a la torre de la ciudad siguen en verde: esa aún está en pie.
+- **El rótulo va detrás de la frase de Patty,** en el mismo plano, con la ciudad ya despierta.
 
 ### La llegada a la ciudad (propuesta, T-102)
 

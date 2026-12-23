@@ -2,7 +2,7 @@
  * Lo que comparten los pintores de las capas de una cinematica (T-049). Una capa se pinta una vez en su caja y luego solo
  * se mueve (`PaintedArt`), o se pinta en cada fotograma con el tiempo del plano (`LiveArt`). Sin Phaser ni DOM.
  */
-import type { CharacterId } from '../characters/design';
+import type { CharacterId, Expression } from '../characters/design';
 import type { AiDesign } from './aiArt';
 import type { Ctx } from './geometry';
 
@@ -18,6 +18,15 @@ export interface CinematicLook {
   readonly still: boolean;
 }
 
+/** Un busto de un plano: el personaje, contento, o con otra cara (T-096: `boxer:doubtful`). */
+export type BustId = CharacterId | `${CharacterId}:${Expression}`;
+
+/** Quien es un busto y con que cara. */
+export function bustPose(id: BustId): { readonly character: CharacterId; readonly expression: Expression } {
+  const [character, expression] = id.split(':') as [CharacterId, Expression?];
+  return { character, expression: expression ?? 'happy' };
+}
+
 /** Un retrato de personaje con los ojos abiertos y cerrados (para parpadear). */
 export interface BustFrames {
   readonly open: CanvasImageSource;
@@ -27,8 +36,8 @@ export interface BustFrames {
 /**
  * Las imagenes que no se pintan aqui. Creeper, el gusano, la disparadora y la estatua dormida de Michelangelo (T-057) son
  * entidades del juego: los recorta la escena de Phaser con sus texturas (`cinematicCutouts`, regla 3 de `CLAUDE.md`). Las
- * versiones en verde son las mismas tenidas de fosforo, para las pantallas. Los bustos de Boxer y Patty son sus retratos
- * de siempre (`CAST`). Mientras no lleguen, la capa que los usa no los pinta.
+ * versiones en verde son las mismas tenidas de fosforo, para las pantallas. Los bustos de Boxer, Patty y Ada son sus
+ * retratos de siempre (`CAST`). Mientras no lleguen, la capa que los usa no los pinta.
  */
 export interface CinematicImages {
   readonly creeper: CanvasImageSource | null;
@@ -37,7 +46,7 @@ export interface CinematicImages {
   readonly statue: CanvasImageSource | null;
   readonly creeperGreen: CanvasImageSource | null;
   readonly wormGreen: CanvasImageSource | null;
-  readonly busts: Readonly<Partial<Record<CharacterId, BustFrames>>>;
+  readonly busts: Readonly<Partial<Record<BustId, BustFrames>>>;
 }
 
 export const NO_IMAGES: CinematicImages = { creeper: null, worm: null, shooter: null, statue: null, creeperGreen: null, wormGreen: null, busts: {} };

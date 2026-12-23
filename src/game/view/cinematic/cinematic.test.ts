@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SFX } from '../../config/audio';
 import { cinematicCue, cinematicTransitionCue } from '../../audio/cues';
 import { LANGUAGES, text } from '../../../i18n';
-import { CINEMATIC_STORIES, STORIES, isSpoken, stepText } from '../../../ui/story/stories';
+import { CINEMATIC_STORIES, STORIES, cardOf, isSpoken, stepText } from '../../../ui/story/stories';
 import { typingDuration } from '../../../ui/story/typewriter';
 import { AI_DESIGN, AI_DESIGNS, AI_HEIGHT } from './aiArt';
 import { CINEMATIC_ART, CINEMATICS, cinematicOf } from './cinematics';
@@ -37,6 +37,7 @@ import {
   beatsBetween,
   cameraAt,
   ease,
+  narrationDelay,
   parallax,
   poseAt,
   shotActionMs,
@@ -45,6 +46,7 @@ import {
   type Cinematic,
   type CinematicBeat,
   type LayerSpec,
+  type Shot,
 } from './shots';
 
 const ALL = Object.entries(CINEMATICS) as [keyof typeof CINEMATICS, Cinematic][];
@@ -128,8 +130,8 @@ describe('las cinematicas (T-049, T-057): la tabla', () => {
     }
   });
 
-  it.each(ALL)('%s: un plano lleva rotulo si y solo si su paso no lo dice nadie', (id, cinematic) => {
-    cinematic.shots.forEach((shot, i) => expect(shot.caption !== undefined, shot.id).toBe(!isSpoken(STORIES[id][i])));
+  it.each(ALL)('%s: un plano lleva rotulo si y solo si su paso lo tiene: no lo dice nadie o lo lleva detras', (id, cinematic) => {
+    cinematic.shots.forEach((shot, i) => expect(shot.caption !== undefined, shot.id).toBe(cardOf(STORIES[id][i]) !== null));
   });
 
   it('la rebelion espera un toque para pasar de plano (MC-06); la salida avanza sola (T-057)', () => {
@@ -137,6 +139,36 @@ describe('las cinematicas (T-049, T-057): la tabla', () => {
     expect(autoAdvanceAt(LEAVING, 1, 2000)).toBe(NARRATION_DELAY_MS.next + 2000 + (LEAVING.autoAdvance?.holdMs ?? 0));
     expect(autoAdvanceAt(LEAVING, 0, 2000)).toBe(NARRATION_DELAY_MS.first + 2000 + (LEAVING.autoAdvance?.holdMs ?? 0));
     expect(autoAdvanceAt(LEAVING, 4, 0)).toBe(700 + (LEAVING.autoAdvance?.captionMs ?? 0));
+  });
+});
+
+describe('un plano con mas que enseñar (T-096)', () => {
+  const layers: LayerSpec[] = [];
+  const camera = { from: { x: 0, y: 0, zoom: 1 }, to: { x: 0, y: 0, zoom: 1 }, ms: 1000 };
+  const shot = (extra: Partial<Shot>): Shot => ({ id: 'x', scene: 0, camera, layers, beats: [], ...extra });
+  const one = (extra: Partial<Shot>): Cinematic => ({ scenes: ['a'], autoAdvance: { holdMs: 3000, captionMs: 3800 }, shots: [shot({}), shot(extra)] });
+
+  it('la frase espera a que se vea lo que nombra (`sayAt`), y el plano se queda lo que diga (`holdMs`)', () => {
+    expect(narrationDelay(one({}), 1)).toBe(NARRATION_DELAY_MS.next);
+    expect(narrationDelay(one({ sayAt: 2000 }), 1)).toBe(2000);
+    expect(autoAdvanceAt(one({ sayAt: 2000 }), 1, 1000)).toBe(6000);
+    expect(autoAdvanceAt(one({ sayAt: 2000, holdMs: 3500 }), 1, 1000)).toBe(6500);
+  });
+
+  it('con una frase y un rotulo detras, pasa cuando ha dado tiempo a leer lo ultimo que salio', () => {
+    expect(autoAdvanceAt(one({ caption: { at: 4000 } }), 1, 1000)).toBe(7800);
+    expect(autoAdvanceAt(one({ caption: { at: 1000 } }), 1, 5000)).toBe(NARRATION_DELAY_MS.next + 8000);
+    expect(autoAdvanceAt(one({ caption: { at: 700 } }), 1, 0)).toBe(4500);
+  });
+
+  it('lo que se da la vuelta se estrecha hasta quedar de canto; con movimiento reducido no gira: se funde a su hora', () => {
+    const back: LayerSpec = { id: 'b', art: 'x', depth: 0, tweens: [{ at: 1000, ms: 400, from: { turn: 1 }, to: { turn: 0 }, ease: 'linear' }] };
+    const front: LayerSpec = { id: 'f', art: 'x', depth: 0, tweens: [{ at: 1400, ms: 400, from: { turn: 0 }, to: { turn: 1 }, ease: 'linear' }] };
+    expect([900, 1200, 1500].map((t) => poseAt(back, t).turn)).toEqual([1, 0.5, 0]);
+    expect([1300, 1600, 1900].map((t) => poseAt(front, t).turn)).toEqual([0, 0.5, 1]);
+    for (const t of [0, 1200, 1600, 3000]) expect([poseAt(back, t, true).turn, poseAt(front, t, true).turn]).toEqual([1, 1]);
+    expect([900, 1200, 1500].map((t) => poseAt(back, t, true).alpha)).toEqual([1, 0.5, 0]);
+    expect([1300, 1600, 1900].map((t) => poseAt(front, t, true).alpha)).toEqual([0, 0.5, 1]);
   });
 });
 
@@ -368,8 +400,8 @@ describe('como se pinta (T-049, ADR-0027)', () => {
   });
 });
 
-describe('lo que suena (T-049, T-057, regla 10)', () => {
-  const beats: CinematicBeat[] = ['type', 'hop', 'glitch', 'charge', 'print', 'roll', 'powerDown', 'door', 'sprout', 'pop', 'shot', 'clink', 'doorOpen', 'stamp'];
+describe('lo que suena (T-049, T-057, T-096, regla 10)', () => {
+  const beats: CinematicBeat[] = ['type', 'hop', 'glitch', 'charge', 'print', 'roll', 'powerDown', 'door', 'sprout', 'pop', 'shot', 'clink', 'doorOpen', 'stamp', 'papers', 'cross', 'turn', 'lights'];
 
   it('cada momento tiene su efecto, centrado y con su entrada en SFX', () => {
     for (const beat of beats) {
@@ -382,6 +414,7 @@ describe('lo que suena (T-049, T-057, regla 10)', () => {
     expect(cinematicCue('clink').id).toBe('cineClink');
     expect(cinematicCue('doorOpen').id).toBe('cineDoorOpen');
     expect(cinematicCue('stamp').id).toBe('cineStamp');
+    expect(['papers', 'cross', 'turn', 'lights'].map((beat) => cinematicCue(beat as CinematicBeat).id)).toEqual(['cinePapers', 'cineCross', 'cinePage', 'cineLights']);
   });
 
   it('al cambiar de escena se pasa pagina; entre planos de una escena no suena nada', () => {
@@ -391,6 +424,6 @@ describe('lo que suena (T-049, T-057, regla 10)', () => {
   });
 
   it('sus efectos van por el canal de los menus: el juego esta en pausa detras', () => {
-    for (const id of ['cinePage', 'cineGlitch', 'cineCharge', 'cinePrint', 'cinePowerDown', 'cineDoor', 'cineClink', 'cineDoorOpen', 'cineStamp'] as const) expect(SFX[id].bus).toBe('ui');
+    for (const id of ['cinePage', 'cineGlitch', 'cineCharge', 'cinePrint', 'cinePowerDown', 'cineDoor', 'cineClink', 'cineDoorOpen', 'cineStamp', 'cinePapers', 'cineCross', 'cineLights'] as const) expect(SFX[id].bus).toBe('ui');
   });
 });

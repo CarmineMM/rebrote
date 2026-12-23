@@ -778,10 +778,10 @@ export const es = {
     /**
      * Cinematicas (T-049): el titulo de cada escena, que sale arriba al entrar en ella como el rotulo de un tebeo, y los
      * puntos de los planos (lectores de pantalla). Las de la rebelion, "Ella" y "El refugio"; las de la salida del refugio
-     * (T-057), "Antes del alba" y "Afuera".
+     * (T-057), "Antes del alba" y "Afuera"; las de la torre vacia (T-096), "La torre" y "Los planos".
      */
     cinematic: {
-      scenes: { her: 'Ella', refuge: 'El refugio', dawn: 'Antes del alba', outside: 'Afuera' },
+      scenes: { her: 'Ella', refuge: 'El refugio', dawn: 'Antes del alba', outside: 'Afuera', tower: 'La torre', plans: 'Los planos' },
       shotOf: (shot: number, count: number) => `Plano ${shot} de ${count}`,
       /**
        * Lo que se lee en las pantallas de 1971 (plano 1.1). Es una cita: el mensaje de verdad de Creeper y la red de
@@ -813,6 +813,9 @@ export const es = {
       michelangeloDown: 'Ada',
       // T-075: al caer Melissa, Ada confia en ellos y manda al Invernadero a la gente que escondia.
       adaTrusts: 'Ada confía',
+      // T-096: la llegada a la torre, al empezar el brote 9, y la cinematica que cierra el viaje, al caer Nimda.
+      towerArrival: 'Hemos llegado',
+      emptyTower: 'La torre vacía',
     },
     /** Titulo de lo que cuenta Boxer de cada jefe (T-032), para volver a verlo. */
     loreTitle: (boss: string) => `El ${boss} de verdad`,
@@ -944,6 +947,25 @@ export const es = {
         hands: 'Más manos. Falta nos hacen.',
         sendThem: 'Entonces os los mando. Buscadles algo que hacer, que se aburren enseguida.',
       },
+      /** Al empezar el brote 9 (T-096): llegan a la torre y Ada duda. "¿Cuál de ellas?" presenta a Nimda sin nombrarlo. */
+      towerArrival: {
+        arrived: 'Hemos llegado. Esta es la torre. Aquí debería estar la IA principal.',
+        tooEasy: 'No creo que sea tan fácil. Mirad: la puerta está abierta.',
+        whichOne: '¿Cuál de ellas? Hay cientos.',
+      },
+      /**
+       * La cinematica de la torre vacia (T-096), al caer Nimda. En `name` se dice por primera vez como se llama la IA: ningun
+       * texto anterior lo dice, ni que Nimda es "admin" al reves (un test lo vigila). `title` es el rotulo del ultimo plano.
+       */
+      emptyTower: {
+        there: 'Ahí está. No os mováis.',
+        hollow: 'Está vacía. Es un cuerpo de repuesto.',
+        paper: 'Papel. Lo imprime todo. Hasta sus planes.',
+        plan: 'Tres torres. Está repartida entre las tres. Mientras quede una en pie, no hay a quién vencer.',
+        name: 'Administradora: Moira. Así que tienes nombre.',
+        city: 'La siguiente está ahí. En la ciudad.',
+        title: 'Tercera parte: la ciudad',
+      },
     },
     /**
      * Comentarios de una línea (T-043): un personaje en la preparación de una ronda, sin parar el juego, en un bocadillo
@@ -981,6 +1003,12 @@ export const es = {
         hum: 'Ya se oye la torre. Zumba como una nevera vieja.',
         sheKnows: 'Si ella está ahí arriba, ya sabe que venimos.',
         knock: 'Que lo sepa. Después de este, llamamos a su puerta.',
+      },
+      // T-096: en la torre, durante el brote 9. El de Patty es tambien una pista de las puertas.
+      nimda: {
+        makeRoom: 'Si siembras delante, la puerta se abre más lejos. ¡Haz sitio!',
+        noVisitors: 'Demasiadas puertas para alguien que no quiere visitas.',
+        tooQuiet: 'Está todo demasiado tranquilo ahí arriba.',
       },
     },
     /** Para cerrar un comentario antes de tiempo (lectores de pantalla). */

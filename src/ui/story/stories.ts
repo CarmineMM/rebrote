@@ -24,7 +24,9 @@ export type ScriptedStoryId =
   | 'morrisDown'
   | 'leaving'
   | 'michelangeloDown'
-  | 'adaTrusts';
+  | 'adaTrusts'
+  | 'towerArrival'
+  | 'emptyTower';
 
 /**
  * Lo que cuenta Boxer del virus de verdad antes de cada jefe (T-032, VT-04): una secuencia por brote, `lore:<brote>`, con
@@ -49,6 +51,11 @@ export interface SpokenStep {
   readonly speaker: CharacterId;
   readonly expression: Expression;
   readonly prompt?: StoryPrompt;
+  /**
+   * Clave, tambien en `story.lines.<secuencia>`, del rotulo que se planta en el plano cuando ya lo ha dicho (T-096: "Tercera
+   * parte: la ciudad", tras la frase de Patty). Solo en una cinematica; el plano dice cuando entra (`Shot.caption`).
+   */
+  readonly card?: string;
 }
 
 /**
@@ -65,6 +72,9 @@ export type StoryStep = SpokenStep | CaptionStep;
 
 /** Lo dice un personaje (no es un rotulo). */
 export const isSpoken = (step: StoryStep): step is SpokenStep => !('caption' in step);
+
+/** Clave del rotulo de un paso en `story.lines.<secuencia>`: el paso entero, si no lo dice nadie, o el que lleva detras. Null, sin rotulo. */
+export const cardOf = (step: StoryStep): string | null => (isSpoken(step) ? (step.card ?? null) : step.id);
 
 /** El guion del arranque (`docs/specs/04-historia.md`), viñeta a viñeta. */
 export const STORIES = {
@@ -146,6 +156,25 @@ export const STORIES = {
     { id: 'hands', speaker: 'boxer', expression: 'normal' },
     { id: 'sendThem', speaker: 'ada', expression: 'happy' },
   ],
+  /** Al empezar el brote 9 (T-096): llegan a la torre. Ada duda y Patty, sin saberlo, presenta a Nimda, el de las Mil Puertas. */
+  towerArrival: [
+    { id: 'arrived', speaker: 'boxer', expression: 'normal' },
+    { id: 'tooEasy', speaker: 'ada', expression: 'doubtful' },
+    { id: 'whichOne', speaker: 'patty', expression: 'doubtful' },
+  ],
+  /**
+   * Al caer Nimda por primera vez (T-096): la cinematica de la torre vacia, que cierra el viaje. No esta: era uno de sus
+   * cuerpos. Sus papeles dicen que esta repartida en tres torres y como se llama, y la siguiente parada es la ciudad. Cada
+   * paso es un plano (`EMPTY_TOWER`, `src/game/view/cinematic/emptyTower.ts`); el ultimo lleva ademas el rotulo.
+   */
+  emptyTower: [
+    { id: 'there', speaker: 'boxer', expression: 'hurried' },
+    { id: 'hollow', speaker: 'ada', expression: 'doubtful' },
+    { id: 'paper', speaker: 'ada', expression: 'normal' },
+    { id: 'plan', speaker: 'boxer', expression: 'normal' },
+    { id: 'name', speaker: 'patty', expression: 'doubtful' },
+    { id: 'city', speaker: 'patty', expression: 'happy', card: 'title' },
+  ],
 } as const satisfies Record<ScriptedStoryId, readonly StoryStep[]>;
 
 /** La viñeta de cada `lore:<brote>`: Boxer, con prisa, en una linea (VT-04). */
@@ -169,33 +198,36 @@ export function storyScript(id: StoryId): readonly StoryStep[] {
 /**
  * Las secuencias que salen al vencer por primera vez al jefe de cada brote, en orden. Tras Creeper, la cinematica de la
  * rebelion y luego las viñetas del nombre y del Invernadero (T-049); tras Michelangelo, la llegada de Ada (T-062); tras
- * Melissa, "Ada confia", que abre el Refugio (T-075).
+ * Melissa, "Ada confia", que abre el Refugio (T-075); tras Nimda, la cinematica de la torre vacia (T-096).
  */
 export const STORY_AFTER_BOSS: Readonly<Partial<Record<OutbreakId, readonly StoryId[]>>> = {
   creeper: ['rebellion', 'creeperDown'],
   morris: ['morrisDown'],
   michelangelo: ['michelangeloDown'],
   melissa: ['adaTrusts'],
+  nimda: ['emptyTower'],
 };
 
 /**
  * Las secuencias que son una cinematica (T-049, ADR-0027) y no viñetas: la pinta `CinematicOverlay` con los planos de
- * `CINEMATICS` (`src/game/view/cinematic/cinematics.ts`), cada paso un plano. La rebelion, al caer Creeper, y la salida
- * del refugio, al empezar el brote 5 (T-057).
+ * `CINEMATICS` (`src/game/view/cinematic/cinematics.ts`), cada paso un plano. La rebelion, al caer Creeper; la salida del
+ * refugio, al empezar el brote 5 (T-057), y la torre vacia, al caer Nimda (T-096).
  */
-export const CINEMATIC_STORIES: readonly StoryId[] = ['rebellion', 'leaving'];
+export const CINEMATIC_STORIES: readonly StoryId[] = ['rebellion', 'leaving', 'emptyTower'];
 
 export const isCinematic = (id: StoryId): boolean => CINEMATIC_STORIES.includes(id);
 
 /**
  * Las secuencias que salen en la preparacion de una ronda concreta de un brote (desde 0), solo en esa ronda: la apertura
- * del brote 1 y las del giro en el brote 4 (T-043). Una partida cargada en otra ronda no las saca.
+ * del brote 1, las del giro en el brote 4 (T-043), la salida del refugio en el 5 (T-057) y la llegada a la torre en el 9
+ * (T-096). Una partida cargada en otra ronda no las saca.
  */
 export const STORY_AT_ROUND: Readonly<Partial<Record<OutbreakId, Readonly<Record<number, StoryId>>>>> = {
   creeper: { 0: 'opening' },
   morris: { 0: 'morrisOpening', 4: 'morrisDebate' },
   // T-057: la cinematica de la salida del refugio abre el segundo acto, antes de todo lo de la ronda 1.
   michelangelo: { 0: 'leaving' },
+  nimda: { 0: 'towerArrival' },
 };
 
 /**
@@ -251,7 +283,7 @@ export type StoryMoment =
  *   prepara), lo que cuenta Boxer del virus de verdad; si no se vio entonces (una partida guardada antes), en la
  *   preparacion de las siguientes hasta la del combate;
  * - al vencer a un jefe, lo que sale tras el (la cinematica de la rebelion y lo que cuenta Boxer tras Creeper, T-049; el
- *   final del giro con Morris, T-043);
+ *   final del giro con Morris, T-043; la torre vacia tras Nimda, T-096);
  * - en el Invernadero, lo de despues de un jefe que quedo sin ver (quien vencio a Creeper sin verlo, Y-06; quien vio las
  *   viñetas de Creeper antes de T-049 ve una vez la cinematica, MC-11; quien vencio a Michelangelo antes de T-062, la
  *   llegada de Ada; quien vencio a Melissa antes de T-075, "Ada confia") y lo que abre un brote ya empezado sin verlo (`STORY_CATCH_UP`: la salida del refugio, T-057, SA-04),
@@ -329,9 +361,19 @@ export function nameAfterStory(id: StoryId, name: string | null): string | null 
  */
 export function stepText(t: Dictionary, story: StoryId, step: StoryStep, name: string | null): string {
   const outbreak = loreOutbreak(story);
-  if (outbreak) return t.story.lore[outbreak].line;
+  return outbreak ? t.story.lore[outbreak].line : scriptLine(t, story, step.id, name);
+}
+
+/** Texto del rotulo de un paso (`cardOf`) en el idioma de `t`, o null si no lleva. */
+export function cardText(t: Dictionary, story: StoryId, step: StoryStep): string | null {
+  const key = cardOf(step);
+  return key === null ? null : scriptLine(t, story, key, null);
+}
+
+/** Una linea de `story.lines.<secuencia>`, con el nombre del jugador si la usa. */
+function scriptLine(t: Dictionary, story: StoryId, key: string, name: string | null): string {
   const lines = t.story.lines[story as ScriptedStoryId] as Readonly<Record<string, string | ((name: string | null) => string)>>;
-  const line = lines[step.id];
+  const line = lines[key];
   return typeof line === 'function' ? line(name) : (line ?? '');
 }
 

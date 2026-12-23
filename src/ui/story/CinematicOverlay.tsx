@@ -11,7 +11,7 @@ import type { CinematicCutouts } from '../../game/view/portrait';
 import { CAST } from '../../game/view/characters/cast';
 import { portraitUrl } from '../../game/view/characters/portraitImage';
 import { AI_DESIGN, type AiDesign } from '../../game/view/cinematic/aiArt';
-import { type ArtEnv, type CinematicImages, NO_IMAGES } from '../../game/view/cinematic/art';
+import { type ArtEnv, type BustId, type CinematicImages, NO_IMAGES, bustPose } from '../../game/view/cinematic/art';
 import { CinematicRenderer, layerResolution, stageFit, tintedImage } from '../../game/view/cinematic/render';
 import {
   type Cinematic,
@@ -28,7 +28,7 @@ import { QUALITY_PROFILES, type QualityLevel } from '../../game/view/quality';
 import { NO_AUTO_FULLSCREEN } from '../useFullscreen';
 import { useText } from '../useText';
 import { Cameo, SpokenText, reducedMotion, toneStyle, useSpeech } from './Portrait';
-import { isSpoken, stepText, type StoryId, type StoryStep } from './stories';
+import { cardText, isSpoken, stepText, type StoryId, type StoryStep } from './stories';
 import { typingDuration } from './typewriter';
 
 interface CinematicOverlayProps {
@@ -67,26 +67,29 @@ function loadImage(url: string): Promise<HTMLImageElement | null> {
   });
 }
 
+/** Los bustos de una cinematica que no dice cuales (`Cinematic.busts`). */
+const USUAL_BUSTS: readonly BustId[] = ['boxer', 'patty'];
+
 /**
  * Las imagenes que usan las cinematicas: los recortes de la escena (y sus versiones en el verde de las pantallas) y los
- * bustos de Boxer y Patty, con los ojos abiertos y cerrados.
+ * bustos que salen en sus planos, con los ojos abiertos y cerrados.
  */
-function useCinematicImages(art: CinematicCutouts | null): CinematicImages {
+function useCinematicImages(art: CinematicCutouts | null, busts: readonly BustId[] = USUAL_BUSTS): CinematicImages {
   const [images, setImages] = useState<CinematicImages>(NO_IMAGES);
   useEffect(() => {
     let alive = true;
-    const bust = (id: 'boxer' | 'patty') =>
-      Promise.all([false, true].map((blink) => loadImage(portraitUrl(CAST[id], { expression: 'happy', blink, open: false })))).then(([open, blink]) =>
-        open && blink ? { open, blink } : null,
-      );
+    const bust = async (id: BustId) => {
+      const { character, expression } = bustPose(id);
+      const [open, blink] = await Promise.all([false, true].map((closed) => loadImage(portraitUrl(CAST[character], { expression, blink: closed, open: false }))));
+      return open && blink ? ([[id, { open, blink }]] as const) : [];
+    };
     void Promise.all([
       loadImage(art?.creeper ?? ''),
       loadImage(art?.worm ?? ''),
       loadImage(art?.shooter ?? ''),
       loadImage(art?.statue ?? ''),
-      bust('boxer'),
-      bust('patty'),
-    ]).then(([creeper, worm, shooter, statue, boxer, patty]) => {
+      Promise.all(busts.map(bust)),
+    ]).then(([creeper, worm, shooter, statue, cast]) => {
       if (!alive) return;
       setImages({
         creeper,
@@ -95,13 +98,13 @@ function useCinematicImages(art: CinematicCutouts | null): CinematicImages {
         statue,
         creeperGreen: creeper ? tintedImage(creeper, '#2fd07a') : null,
         wormGreen: worm ? tintedImage(worm, '#2fd07a') : null,
-        busts: { ...(boxer ? { boxer } : {}), ...(patty ? { patty } : {}) },
+        busts: Object.fromEntries(cast.flat()),
       });
     });
     return () => {
       alive = false;
     };
-  }, [art]);
+  }, [art, busts]);
   return images;
 }
 
@@ -130,7 +133,7 @@ interface Clock {
  * toque, un clic, Espacio o Intro completa el texto y el siguiente pasa de plano, mientras el plano sigue moviendose. Si la
  * cinematica avanza sola (`autoAdvance`, T-057), ademas pasa de plano sin tocar nada cuando ha dado tiempo a leerlo. Un
  * paso de rotulo (T-057) no lo dice nadie: su texto sale grande sobre el plano, como el rotulo de un tebeo, y la franja va
- * sin retrato. "Saltar" (o Esc) la cierra entera. Con movimiento reducido, los planos salen quietos y solo cambian con
+ * sin retrato. Un paso que si dice alguien puede llevar un rotulo detras (`card`, T-096): sale cuando ya lo ha dicho. "Saltar" (o Esc) la cierra entera. Con movimiento reducido, los planos salen quietos y solo cambian con
  * fundidos.
  */
 export function CinematicOverlay({ story, step, index, count, cinematic, name, quality, art, ai = AI_DESIGN, hidden = false, startAt = 0, onNext, onSkip }: CinematicOverlayProps) {
@@ -141,17 +144,18 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
   const nextButton = useRef<HTMLButtonElement>(null);
   const [leaving, setLeaving] = useState(false);
   const [caption, setCaption] = useState<string | null>(null);
-  /** El rotulo del plano ya entro (un paso de rotulo, T-057). */
+  /** El rotulo del plano ya entro (T-057). */
   const [titled, setTitled] = useState(false);
-  const images = useCinematicImages(art);
+  const images = useCinematicImages(art, cinematic.busts);
   const text = stepText(t, story, step, name);
   /** Quien lo dice; null en un rotulo, que no lo dice nadie (su texto no sale en la franja). */
   const spoken = isSpoken(step) ? step : null;
+  const card = cardText(t, story, step);
   // Sin voz: el narrador solo pone la cara (`speaker` no suena aqui). Un rotulo no se "dice": sale entero.
   const speech = useSpeech({
     speaker: spoken?.speaker ?? 'boxer',
     text: spoken ? text : '',
-    delayMs: narrationDelay(index),
+    delayMs: narrationDelay(cinematic, index),
     paused: hidden || leaving,
     replay: `${story}:${step.id}`,
   });
@@ -279,16 +283,22 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
     [leaving],
   );
 
-  /** Un toque: completa el texto si aun sale; si ya salio, el plano siguiente (o se acaba). */
+  /** Un toque: completa el texto si aun sale; si ya salio, trae el rotulo que falte o pasa al plano siguiente (o se acaba). */
   const advance = useCallback(() => {
     if (leaving || hidden) return;
     if (!speech.done) {
       speech.finish();
       return;
     }
+    // Lo ha dicho y su rotulo aun no ha salido (T-096): el toque lo trae, para que nadie se lo pase sin verlo.
+    const cardAt = cinematic.shots[index]?.caption?.at;
+    if (spoken && cardAt !== undefined && !titled) {
+      clock.current.t = Math.max(clock.current.t, cardAt - 1);
+      return;
+    }
     if (last) leave(onNext);
     else onNext();
-  }, [leaving, hidden, speech, last, leave, onNext]);
+  }, [leaving, hidden, speech, spoken, titled, cinematic, index, last, leave, onNext]);
 
   const skip = useCallback(() => leave(onSkip), [leave, onSkip]);
 
@@ -349,9 +359,9 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
           {scenes[caption] ?? caption}
         </p>
       )}
-      {!spoken && (
-        <p id={titleId} key={step.id} className={`cinematic-card${titled ? ' is-in' : ''}`}>
-          {captionParts(text).map((part, i, parts) => (
+      {card !== null && (
+        <p id={spoken ? undefined : titleId} key={step.id} className={`cinematic-card${titled ? ' is-in' : ''}`}>
+          {captionParts(card).map((part, i, parts) => (
             <span key={i} className={parts.length > 1 && i === 0 ? 'cinematic-card-kicker' : 'cinematic-card-title'}>
               {part}
             </span>

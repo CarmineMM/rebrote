@@ -1,9 +1,10 @@
 /**
  * Propuestas de las cinematicas (T-049): `npm run dev` y abrir `/proposals/cinematica.html`. "Moira" (T-095, `moiraLab.tsx`):
  * las tres propuestas de su cara y su pelo, junto a la silueta de hoy. "Silueta" (`?vista=silueta`): las tres propuestas de
- * la IA (MC-05), de espaldas y de frente, de cuerpo entero y en primer plano. "Planos" (`?vista=planos`): la cinematica de verdad a
- * 1600 x 900, 812 x 375 y 568 x 320, la de la rebelion o la de la salida del refugio (T-057, `?cine=leaving`). No la ve el
- * jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
+ * la IA (MC-05), de espaldas y de frente, de cuerpo entero y en primer plano. "Planos" (`?vista=planos`): las cinematicas de
+ * verdad a 1600 x 900, 812 x 375 y 568 x 320, la que diga `?cine=`: `rebellion`, `leaving` (la salida del refugio, T-057) o
+ * `emptyTower` (la torre vacia, T-096). No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en
+ * espanol sin `src/i18n/`.
  */
 import * as Phaser from 'phaser';
 import { useEffect, useRef, useState } from 'react';
@@ -215,7 +216,10 @@ function ShotsTab() {
   const [quality, setQuality] = useState<QualityLevel>((params.get('calidad') as QualityLevel) ?? 'high');
   const [aiId, setAiId] = useState(params.get('ia') ?? AI_DESIGN.id);
   const [start, setStart] = useState(Number(params.get('plano') ?? 1) - 1);
-  const [cine, setCine] = useState<CinematicId>(params.get('cine') === 'leaving' ? 'leaving' : 'rebellion');
+  const [cine, setCine] = useState<CinematicId>(() => {
+    const asked = params.get('cine');
+    return asked !== null && asked in CINEMATICS ? (asked as CinematicId) : 'rebellion';
+  });
   const only = params.get('tam');
   const frames = only ? FRAMES.filter((f) => String(f.width) === only) : FRAMES;
   return (
@@ -232,6 +236,7 @@ function ShotsTab() {
           >
             <option value="rebellion">La rebelión (T-049)</option>
             <option value="leaving">La salida del refugio (T-057)</option>
+            <option value="emptyTower">La torre vacía (T-096)</option>
           </select>
         </label>
         <label>
