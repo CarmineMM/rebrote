@@ -44,7 +44,7 @@ const atRound = (index: number, balance = 1000) => createMatch(balance, index);
 /** Ronda `index` ya en su ataque, a `elapsedMs` del principio. */
 const attacking = (index: number, elapsedMs = 0, released = 0): MatchState => ({
   ...atRound(index),
-  round: { index, phase: 'attack', prepMs: 0, elapsedMs, released, waiting: [], brood: null, tide: null, landing: null },
+  round: { index, phase: 'attack', prepMs: 0, elapsedMs, released, waiting: [], brood: null, tide: null, landing: null, doors: [] },
 });
 
 const withPlantAt = (state: MatchState, cell: Cell): MatchState => ({
@@ -294,7 +294,7 @@ describe('desbloqueo', () => {
 describe('preparacion', () => {
   it('la partida empieza en la preparacion de la ronda 1', () => {
     const match = createMatch();
-    expect(match.round).toEqual({ index: 0, phase: 'prep', prepMs: PREP, elapsedMs: 0, released: 0, waiting: [], brood: null, tide: null, landing: null });
+    expect(match.round).toEqual({ index: 0, phase: 'prep', prepMs: PREP, elapsedMs: 0, released: 0, waiting: [], brood: null, tide: null, landing: null, doors: [] });
     expect(match.spits).toEqual([]);
   });
 
@@ -481,7 +481,7 @@ describe('Creeper se prepara (T-008)', () => {
   });
 
   it('al ganar ya no se le ve', () => {
-    const won: MatchState = { ...atRound(5), round: { index: 5, phase: 'won', prepMs: 0, elapsedMs: 0, released: 1, waiting: [], brood: null, tide: null, landing: null } };
+    const won: MatchState = { ...atRound(5), round: { index: 5, phase: 'won', prepMs: 0, elapsedMs: 0, released: 1, waiting: [], brood: null, tide: null, landing: null, doors: [] } };
     expect(isBossPreparing(won)).toBe(false);
   });
 });

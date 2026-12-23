@@ -1,28 +1,41 @@
 /**
- * Guion del brote 9, Nimda (T-092): sus 8 rondas, la despedida de las tropas de los brotes 1 a 7, todavia sin puertas ni jefe. Lo
- * junta `OUTBREAKS` (`outbreaks.ts`).
+ * Guion del brote 9, Nimda (T-092): sus 8 rondas, la despedida de las tropas de los brotes 1 a 7, con sus puertas en el cesped
+ * (T-093) y todavia sin jefe. Lo junta `OUTBREAKS` (`outbreaks.ts`).
  *
- * OJO: cada ronda se escribe en dos partes (`NIMDA_PLAN`): `doors`, lo que saldra por las puertas del cesped, con una tropa por
- * puerta en cada oleada, y `right`, lo que sale siempre por la derecha. Hasta T-093 no hay puertas y todo sale por la derecha.
+ * OJO: cada ronda se escribe en dos partes (`NIMDA_PLAN`): `doors`, cuantas puertas, en que columna y lo que sueltan, una tropa por
+ * puerta en cada oleada, y `right`, lo que sale siempre por la derecha. El carril de cada puerta es al azar (PU-01).
  */
 import type { EnemyKind } from '../../core/combat';
+import type { DoorPlan } from '../../core/doors';
 import type { LevelTable, RoundGroup, RoundScript } from '../../core/rounds';
 import { ENEMY_LEVELS } from './enemies';
 import { ALL_LANES as ALL } from './match';
 
-/** Una oleada: `kind` por los carriles `lanes` a los `atMs`. */
+/** Una oleada por la derecha: `kind` por los carriles `lanes` a los `atMs` o, con `via: 'gap'`, por los que no tienen puerta. */
 interface Wave {
   readonly atMs: number;
   readonly kind: EnemyKind;
   readonly lanes: readonly number[];
+  readonly via?: 'gap';
 }
 
-/** Una ronda del brote 9: quien saldra por las puertas y quien por la derecha. */
+/** Una ronda del brote 9: quien sale por las puertas y quien por la derecha. */
 export interface NimdaRound {
-  /** Las puertas de la ronda: sus carriles (T-093 los elegira al azar) y lo que sueltan, una tropa por puerta en cada oleada. */
-  readonly doors: { readonly lanes: readonly number[]; readonly waves: ReadonlyArray<Omit<Wave, 'lanes'>> };
+  /** Las puertas de la ronda: cuantas, su columna (desde 0) y lo que sueltan, una tropa por puerta en cada oleada. */
+  readonly doors: DoorPlan & { readonly waves: ReadonlyArray<Pick<Wave, 'atMs' | 'kind'>> };
   readonly right: readonly Wave[];
 }
+
+/**
+ * La columna de las puertas (PU-01, Carmine, 23 dic 2026), cada vez mas cerca: la 7, la 6 y la 5 contando desde el jardin.
+ * PROVISIONAL.
+ */
+const FAR = 6;
+const MIDDLE = 5;
+const NEAR = 4;
+
+/** Por el unico carril sin puerta, sea el que sea. */
+const GAP = { lanes: [0], via: 'gap' } as const;
 
 const CENTER = [1, 2, 3] as const;
 const SIDES = [0, 4] as const;
@@ -38,7 +51,8 @@ export const NIMDA_PLAN: readonly NimdaRound[] = [
   {
     // Gusanos y Copycat: 15, 4 por una puerta.
     doors: {
-      lanes: [2],
+      count: 1,
+      col: FAR,
       waves: [
         { atMs: 8_000, kind: 'worm' },
         { atMs: 20_000, kind: 'copycat' },
@@ -57,7 +71,8 @@ export const NIMDA_PLAN: readonly NimdaRound[] = [
   {
     // Escupidores por las puertas y acorazados por la derecha: 24, 8 por dos puertas.
     doors: {
-      lanes: INNER,
+      count: 2,
+      col: FAR,
       waves: [
         { atMs: 8_000, kind: 'spitter' },
         { atMs: 20_000, kind: 'spitter' },
@@ -79,7 +94,8 @@ export const NIMDA_PLAN: readonly NimdaRound[] = [
   {
     // El Minstrel por la derecha mientras se mira a las puertas: 28, 8 por dos puertas.
     doors: {
-      lanes: SIDES,
+      count: 2,
+      col: FAR,
       waves: [
         { atMs: 8_000, kind: 'copycat' },
         { atMs: 21_000, kind: 'spitter' },
@@ -102,7 +118,8 @@ export const NIMDA_PLAN: readonly NimdaRound[] = [
   {
     // Los Lurker llegan ocultos por la derecha, y las puertas distraen: 27, 15 por tres puertas.
     doors: {
-      lanes: ODD,
+      count: 3,
+      col: MIDDLE,
       waves: [
         { atMs: 6_000, kind: 'worm' },
         { atMs: 17_000, kind: 'copycat' },
@@ -123,7 +140,8 @@ export const NIMDA_PLAN: readonly NimdaRound[] = [
   {
     // El Skipper salta por encima de lo adelantado: 29, 12 por tres puertas.
     doors: {
-      lanes: CENTER,
+      count: 3,
+      col: MIDDLE,
       waves: [
         { atMs: 8_000, kind: 'copycat' },
         { atMs: 21_000, kind: 'worm' },
@@ -143,9 +161,10 @@ export const NIMDA_PLAN: readonly NimdaRound[] = [
     ],
   },
   {
-    // Un Brick por la derecha tapa el unico carril sin puerta, con tropas a cubierto detras: 32, 16 por las otras cuatro.
+    // Un Brick por la derecha tapa el unico carril sin puerta, con tropas a cubierto detras: 32, 16 por las otras cuatro puertas.
     doors: {
-      lanes: [0, 1, 3, 4],
+      count: 4,
+      col: NEAR,
       waves: [
         { atMs: 8_000, kind: 'worm' },
         { atMs: 21_000, kind: 'spitter' },
@@ -154,21 +173,22 @@ export const NIMDA_PLAN: readonly NimdaRound[] = [
       ],
     },
     right: [
-      { atMs: 4_000, kind: 'brick', lanes: [2] },
+      { atMs: 4_000, kind: 'brick', ...GAP },
       { atMs: 12_000, kind: 'lurkerSpitter', lanes: INNER },
-      { atMs: 14_000, kind: 'copycatSpitter', lanes: [2] },
-      { atMs: 20_000, kind: 'armored', lanes: [2] },
+      { atMs: 14_000, kind: 'copycatSpitter', ...GAP },
+      { atMs: 20_000, kind: 'armored', ...GAP },
       { atMs: 27_000, kind: 'skipper', lanes: SIDES },
-      { atMs: 32_000, kind: 'copycatSpitter', lanes: [2] },
+      { atMs: 32_000, kind: 'copycatSpitter', ...GAP },
       { atMs: 41_000, kind: 'copycatArmored', lanes: INNER },
-      { atMs: 46_000, kind: 'minstrel', lanes: [2] },
+      { atMs: 46_000, kind: 'minstrel', ...GAP },
       { atMs: 54_000, kind: 'lurkerArmored', lanes: ALL },
     ],
   },
   {
     // Nimda se asoma y Boxer cuenta quien fue (`story.lore.nimda`). Las cinco puertas a la vez: 39, 25 por ellas, de ocho tipos.
     doors: {
-      lanes: ALL,
+      count: 5,
+      col: NEAR,
       waves: [
         { atMs: 6_000, kind: 'copycat' },
         { atMs: 17_000, kind: 'worm' },
@@ -188,7 +208,7 @@ export const NIMDA_PLAN: readonly NimdaRound[] = [
   },
   {
     // La escolta de Nimda: ocho acorazados y dos Copycat, de nivel 9 (`ESCORT_LEVEL`). Sus puertas las abrira el (T-094).
-    doors: { lanes: [], waves: [] },
+    doors: { count: 0, col: FAR, waves: [] },
     right: [
       { atMs: 4_000, kind: 'armored', lanes: ALL },
       { atMs: 12_000, kind: 'copycat', lanes: SIDES },
@@ -214,9 +234,10 @@ const LEVELS: readonly LevelTable[] = [
 /** La escolta del jefe, en la ultima ronda (NI-03). */
 const ESCORT_LEVEL = 9;
 
-/** Los grupos de una ronda, los de las puertas y los de la derecha, en el orden en que salen. */
+/** Los grupos de una ronda, los de las puertas (una tropa por cada una) y los de la derecha, en el orden en que salen. */
 function groupsOf({ doors, right }: NimdaRound, level?: number): RoundGroup[] {
-  return [...doors.waves.map((wave) => ({ ...wave, lanes: doors.lanes })), ...right]
+  const each = Array.from({ length: doors.count }, (_, door) => door);
+  return [...doors.waves.map((wave) => ({ ...wave, lanes: each, via: 'door' as const })), ...right]
     .map((group) => (level === undefined ? group : { ...group, level }))
     .sort((a, b) => a.atMs - b.atMs);
 }
@@ -233,6 +254,7 @@ export const NIMDA_ROUNDS: readonly RoundScript[] = NIMDA_PLAN.map((plan, index)
     copyLevels: ENEMY_LEVELS.copyTables.from2to4,
     ...(last ? {} : { levels: LEVELS[index] }),
     ...(index === NIMDA_PLAN.length - 2 ? { bossPreparing: true } : {}),
+    ...(plan.doors.count > 0 ? { doors: { count: plan.doors.count, col: plan.doors.col } } : {}),
     groups: groupsOf(plan, last ? ESCORT_LEVEL : undefined),
   };
 });

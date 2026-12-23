@@ -209,7 +209,7 @@ describe('tope de enemigos a la vez (MR-10)', () => {
     const first = roundScript(MORRIS_ID, 0).groups[0];
     expect(step.spawned).toEqual([]);
     expect(step.state.enemies.length).toBe(CROWD.max);
-    expect(step.state.round.waiting).toEqual(first.lanes.map((lane) => ({ kind: 'worm', lane, level: expect.any(Number), haste: 1 })));
+    expect(step.state.round.waiting).toEqual(first.lanes.map((lane) => ({ kind: 'worm', lane, level: expect.any(Number), haste: 1, door: false })));
   });
 
   it('sale en cuanto hay sitio, antes que lo nuevo', () => {

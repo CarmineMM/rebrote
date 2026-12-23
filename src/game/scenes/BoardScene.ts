@@ -150,15 +150,14 @@ import { pretintOutbreak } from '../view/troopPretint';
 import { warmBatchShaders } from '../view/shaderWarmup';
 import { CoinDrops } from './board/coins';
 import { tourArtOf, tourBoardOf } from './board/tourBoard';
-import { frontmost, infoOf, type Touched } from './board/info';
+import { frontmost, groundTarget, infoOf, type Touched } from './board/info';
 import { plantPanelOf } from './board/plantPanel';
 import { bossInfo, overloadInfo, powersInfo, roundInfo } from './board/hud';
 import { DEBUG, LOOK } from './board/look';
 import { stressMatch } from './board/stress';
 import { BossStages } from './board/bossStages';
-import { moltenLabelAt, relocateTexts } from './board/smelterStage';
+import { relocateTexts, showBlocked } from './board/cellTexts';
 import { DeviceStage } from './board/deviceStage';
-import { caltropsAt } from '../core/devices';
 import { immunitiesOf } from '../core/immunity';
 import { showResisted } from '../view/resistView';
 import { aimGrenade, aimIceWall } from './board/powerAim';
@@ -1507,9 +1506,8 @@ export class BoardScene extends Phaser.Scene {
     const plant = play.action === 'infuse' ? plantAt(this.match, cell) : null;
     const view = plant ? this.plantViews.get(cellKey(cell)) : undefined;
     if (!plant || !view) {
-      // Una casilla fundida (T-080) no se siembra, y lo dice.
-      if (play.blocker === 'molten') this.cardLabel.show(`molten:${cellKey(cell)}`, [{ text: text().board.molten, tone: 'blocked' }], ...moltenLabelAt(cell));
-      else this.cardLabel.hide();
+      // En una casilla fundida (T-080) o con una puerta abierta (T-093) no se siembra, y lo dice.
+      showBlocked(this.cardLabel, play.blocker, cell);
       this.emitPreview(null);
       return;
     }
@@ -2273,10 +2271,9 @@ export class BoardScene extends Phaser.Scene {
     sown('ice', this.iceViews);
     for (const [id, view] of this.wormViews) if (view.contains(x, y)) hits.push({ target: { kind: 'enemy', id }, footY: view.ground().y });
     if (this.omen?.contains(x, y)) hits.push({ target: { kind: 'omen' }, footY: perspective.toScreen(OMEN_SPOT).y });
-    const cell = this.cellAtScreen(x, y);
-    const under = cell ? sownAt(this.match, cell) : null;
-    // En una casilla vacia con abrojos de Ada (T-081), su ficha.
-    return frontmost(hits) ?? (cell && under ? { kind: under.kind === 'shooter' ? 'plant' : under.kind, cell } : cell && caltropsAt(this.match, cell) ? { kind: 'caltrops', cell } : null);
+    // Las puertas en el cesped (T-093), marcadas o abiertas.
+    hits.push(...(this.bossStages?.touched(x, y) ?? []));
+    return frontmost(hits) ?? groundTarget(this.match, this.cellAtScreen(x, y));
   }
 
   /** Arma la ficha de lo inspeccionado con el estado de ahora (`infoOf`) y se la manda a React, que pausa el juego. */

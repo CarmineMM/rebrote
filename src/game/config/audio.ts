@@ -128,6 +128,11 @@ export type SfxId =
   | 'codeRedRage'
   | 'codeRedTalk'
   | 'codeRedDefeated'
+  // Las puertas en el cesped de Nimda (T-093): la marca de la preparacion, abrirse de par en par, salir alguien y cerrarse
+  | 'doorMark'
+  | 'doorOpen'
+  | 'doorUse'
+  | 'doorClose'
   // Poderes (T-021): recolocar; la granada que se lanza, cae y explota; el muro de hielo que brota, lo que le da, el bloque
   // que se rompe y el que se derrite
   | 'relocate'
@@ -354,6 +359,12 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   codeRedRage: world(0.85, 1, 0, 0),
   codeRedTalk: world(0.45, 1, 300, 0.5, 1, 0),
   codeRedDefeated: world(0.9, 1, 0, 0),
+  // Las puertas (T-093): hasta cinco a la vez, asi que pocas voces y escalonadas. Sale alguien por ellas hasta 25 veces por ronda:
+  // bajo, corto y con variacion de tono.
+  doorMark: world(0.55, 2, 130, 0.8),
+  doorOpen: world(0.6, 2, 110, 0.8),
+  doorUse: world(0.32, 2, 130, 1.5),
+  doorClose: world(0.65, 2, 110, 0.8),
   relocate: world(0.75, 1, 0, 0.5),
   grenadeThrow: world(0.6, 1, 0, 0.8),
   grenadeLand: world(0.6, 1, 0, 0.5),

@@ -5,6 +5,7 @@
  */
 import type * as Phaser from 'phaser';
 import { cellCenter, type Cell } from '../../core/board';
+import { isDoorOpen } from '../../core/doors';
 import { sownAt, type MatchState } from '../../core/match';
 import { grenadeAt, grenadeBlocker, iceWallBlocker, iceWallCellsIn, powerLevel } from '../../core/powers';
 import { isMolten } from '../../core/smelter';
@@ -48,8 +49,8 @@ export function aimGrenade(marks: AimMarks, match: MatchState, cell: Cell): void
 export function aimIceWall(marks: AimMarks, match: MatchState, cell: Cell): void {
   const cells = iceWallCellsIn(match, cell);
   const blocker = iceWallBlocker(match, cell);
-  // Lo que no deja: lo sembrado, la casilla fundida (T-080) o los abrojos de Ada (T-081).
-  const taken = (c: Cell) => sownAt(match, c) !== null || isMolten(match, c) || match.caltrops.some((p) => p.lane === c.lane && p.col === c.col);
+  // Lo que no deja: lo sembrado, la casilla fundida (T-080), una puerta abierta (T-093) o los abrojos de Ada (T-081).
+  const taken = (c: Cell) => sownAt(match, c) !== null || isMolten(match, c) || isDoorOpen(match, c) || match.caltrops.some((p) => p.lane === c.lane && p.col === c.col);
   cells.forEach((c, i) => {
     drawCell(marks.highlight, c, taken(c) ? LOOK.highlightBlocked : LOOK.powerColors.iceWall, 0.25, 4);
     const ghost = marks.iceGhosts[i];

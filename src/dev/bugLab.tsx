@@ -2,7 +2,7 @@
  * Galeria de las tropas que son bichos: `npm run dev` y abrir `/proposals/bichos.html`. Tres propuestas para los Lurker y tres
  * para el Skipper del brote 3 (T-038, LK-01), con la vista del juego (`BugView`): "Aspecto" las pone lado a lado; "Tablero"
  * las suelta con las reglas de verdad. Desde T-079, las tres del Brick del brote 7 (BK-02, `brickLabScenes.ts`): "Brick" y
- * "Brick en el tablero". No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
+ * "Brick en el tablero". Desde T-093, las tres puertas en el cesped del brote 9 (PU-06, `doorLabScenes.ts`): "Puertas". No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
  *
  * Botones para morder, golpe, hielo, fuego, ocultar y caer. `BugView` acepta otras propuestas (`BugDesigns`); `BrickView`, otra
  * propuesta del Brick.
@@ -14,14 +14,16 @@ import { LURKER_DESIGN, LURKER_DESIGNS, SKIPPER_DESIGN, SKIPPER_DESIGNS, type Lu
 import { viewFor } from '../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
 import { BRICK_DESIGN, BRICK_DESIGNS } from '../game/view/brickArt';
+import { DOOR_DESIGN, DOOR_DESIGNS } from '../game/view/doorArt';
 import { BRICK_ACTIONS, BRICK_LAB_SCENES, BrickBoardScene, BrickLooksScene, type BrickAction } from './brickLabScenes';
+import { DOOR_ACTIONS, DOOR_LAB_SCENE, DoorLabScene, type DoorAction } from './doorLabScenes';
 import { BUG_ACTIONS, BUG_LAB_SCENES, BugBoardScene, BugLooksScene, type BugAction } from './bugLabScenes';
 import './shooterLab.css';
 
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 
-/** Todas las escenas de la galeria: las de los bichos del brote 3 y las del Brick (T-079). */
-const SCENES = { ...BUG_LAB_SCENES, ...BRICK_LAB_SCENES } as const;
+/** Todas las escenas de la galeria: las de los bichos del brote 3, las del Brick (T-079) y la de las puertas (T-093). */
+const SCENES = { ...BUG_LAB_SCENES, ...BRICK_LAB_SCENES, doors: DOOR_LAB_SCENE } as const;
 type BugLabView = keyof typeof SCENES;
 
 const TABS: ReadonlyArray<readonly [BugLabView, string]> = [
@@ -29,12 +31,13 @@ const TABS: ReadonlyArray<readonly [BugLabView, string]> = [
   ['board', 'Tablero'],
   ['brick', 'Brick'],
   ['brickBoard', 'Brick en el tablero'],
+  ['doors', 'Puertas'],
 ];
 
 function BugLab() {
   const host = useRef<HTMLDivElement>(null);
   const game = useRef<Phaser.Game | null>(null);
-  const [view, setView] = useState<BugLabView>('looks');
+  const [view, setView] = useState<BugLabView>(() => (new URLSearchParams(window.location.search).get('ver') === 'puertas' ? 'doors' : 'looks'));
   const [quality, setQuality] = useState<QualityLevel>('high');
   const [lurker, setLurker] = useState<LurkerDesign>(LURKER_DESIGN);
 
@@ -59,6 +62,7 @@ function BugLab() {
     created.scene.add(BUG_LAB_SCENES.board, BugBoardScene, view === 'board', { quality, lurker });
     created.scene.add(BRICK_LAB_SCENES.brick, BrickLooksScene, view === 'brick', { quality });
     created.scene.add(BRICK_LAB_SCENES.brickBoard, BrickBoardScene, view === 'brickBoard', { quality });
+    created.scene.add(DOOR_LAB_SCENE, DoorLabScene, view === 'doors', { quality });
     game.current = created;
     (window as unknown as { __bugLab?: Phaser.Game }).__bugLab = created;
     return () => {
@@ -83,12 +87,13 @@ function BugLab() {
     const scene = game.current?.scene.getScene(BRICK_LAB_SCENES.brick) as BrickLooksScene | undefined;
     scene?.act(action);
   };
+  const actDoors = (action: DoorAction) => (game.current?.scene.getScene(DOOR_LAB_SCENE) as DoorLabScene | undefined)?.act(action);
 
   return (
     <div className="lab">
       <header className="lab-bar">
         <h1>
-          Bichos <span>Lurker y Skipper (brote 3) y el Brick (brote 7), solo desarrollo</span>
+          Bichos <span>Lurker y Skipper (brote 3), el Brick (brote 7) y las puertas (brote 9), solo desarrollo</span>
         </h1>
         <nav className="lab-tabs">
           {TABS.map(([id, name]) => (
@@ -148,10 +153,35 @@ function BugLab() {
             ))}
           </div>
         )}
+        {view === 'doors' && (
+          <div className="lab-actions">
+            {DOOR_ACTIONS.map(([id, name]) => (
+              <button key={id} onClick={() => actDoors(id)}>
+                {name}
+              </button>
+            ))}
+          </div>
+        )}
       </header>
       <div className="lab-stage" ref={host} />
       {/* Las notas de la pestana que se ve: todas juntas encogian el lienzo. */}
-      {view === 'brick' || view === 'brickBoard' ? (
+      {view === 'doors' ? (
+        <footer className="lab-notes">
+          <p>
+            <b>Puertas en el césped</b> (brote 9, T-093): se marcan en la preparación, se levantan al empezar el ataque y se abren un segundo antes de la primera tropa.
+          </p>
+          {DOOR_DESIGNS.map((option) => (
+            <p key={option.id}>
+              <b>
+                {option.letter} · {option.name}
+                {option.id === DOOR_DESIGN ? ' (la del juego)' : ''}.
+              </b>{' '}
+              {option.about}
+            </p>
+          ))}
+          <p className="lab-ask">PU-06: Carmine eligió la A. La casilla marcada es la misma en las tres. Lo cambia `DOOR_DESIGN` en `src/game/view/doorArt.ts`.</p>
+        </footer>
+      ) : view === 'brick' || view === 'brickBoard' ? (
         <footer className="lab-notes">
           <p>
             <b>Brick</b> (brote 7, T-079: lento, con escudo, y las demás tropas se ponen a cubierto detrás):

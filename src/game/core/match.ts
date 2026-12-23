@@ -35,6 +35,7 @@ import { loadoutSlots, type CarriedPower, type PowerSlot } from './powers';
 import { createRound, infuseFeature, isUnlocked, levelCap, levelCapRaisedAfter, sowFeature, type Feature, type RoundState } from './rounds';
 import { newMatchSeeds, type MatchSeeds } from './seeds';
 import { isMolten } from './smelter';
+import { isDoorOpen } from './doors';
 import { caltropsAt, type Caltrops, type GearWheel } from './devices';
 import { statueBlocks } from './statue';
 
@@ -369,10 +370,10 @@ export function infusedPlant(plant: Plant, element: ElementType): Plant {
 
 /**
  * Por que no se puede jugar una carta en una casilla: fuera del tablero, lo que haria aun no esta desbloqueado
- * en esta ronda (T-007), casilla ocupada (para sembrar, o una mina para infundir), disparadora que ya tiene
+ * en esta ronda (T-007), casilla ocupada (para sembrar, o una mina para infundir), fundida o con una puerta abierta, disparadora que ya tiene
  * elemento, o saldo que no alcanza.
  */
-export type PlayBlocker = 'off-board' | 'locked' | 'occupied' | 'molten' | 'has-element' | 'insufficient-funds';
+export type PlayBlocker = 'off-board' | 'locked' | 'occupied' | 'molten' | 'door' | 'has-element' | 'insufficient-funds';
 
 /** Lo que pasaria al soltar una carta en una casilla. */
 export interface CardPlay {
@@ -399,6 +400,8 @@ export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay 
   if (statueBlocks(state, cell)) return sow('occupied');
   // Chernobyl (T-080, CH-07): en la casilla fundida no se siembra ni se monta nada.
   if (isMolten(state, cell)) return sow('molten');
+  // Una puerta abierta en el cesped (T-093) ocupa la suya. Marcada, no: sembrar ahi la empuja (PU-04).
+  if (isDoorOpen(state, cell)) return sow('door');
   // Mientras hay abrojos de Ada (T-081), ahi tampoco.
   if (caltropsAt(state, cell)) return sow('occupied');
   const sown = sownAt(state, cell);

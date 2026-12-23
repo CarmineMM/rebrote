@@ -11,6 +11,7 @@ Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el comba
   - Al destruir su objetivo vuelve a avanzar hasta tener otro a tiro.
   - Ralentizado, escupe más despacio en la misma proporción en que avanza más despacio.
 - Los valores están como PROVISIONAL en `ENEMIES` de `balance.ts`.
+- **Por dónde salen:** por el agujero de su carril, a la derecha. En el brote 9, algunas por las puertas que se abren en el césped (T-093, `brotes-y-rondas.md`): nacen en el centro de esa casilla y desde ahí son como las demás.
 
 ### Tropas del brote 2 (T-025)
 Decisiones F-01 a F-06 cerradas el 22 nov 2026 con la recomendación. Los valores están como PROVISIONAL en `ENEMIES`, `CLONE` y `VERSE` de `balance.ts`.

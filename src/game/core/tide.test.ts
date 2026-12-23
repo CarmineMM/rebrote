@@ -197,7 +197,7 @@ describe('bajamar (CE-03)', () => {
   });
 
   it('no saca oleadas, y lo que esperaba fuera por el tope sigue fuera hasta que sube', () => {
-    const waiting = [{ kind: 'worm', lane: 0, level: 5, haste: 1.45 }] as const;
+    const waiting = [{ kind: 'worm', lane: 0, level: 5, haste: 1.45, door: false }] as const;
     const state = fight(LOW);
     const { state: low, events } = run({ ...state, round: { ...state.round, waiting } }, 5_900);
     expect(events.filter((event) => event.type === 'tideWave')).toEqual([]);

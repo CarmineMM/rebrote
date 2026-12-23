@@ -1,6 +1,6 @@
 # [Mecánica] Puertas en el césped: tropas que no llegan por la derecha
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.32.3)
 - **Prioridad:** Media
 - **Tamaño estimado:** M/L (orientativo)
 - **Depende de:** T-092
@@ -43,41 +43,41 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 | PU-03 | ¿Cuándo se sabe? | **Cerrada (23 dic 2026):** a) desde que empieza la preparación | Cerrada | **Carmine (23 dic 2026)** |
 | PU-04 | ¿Se puede sembrar en la casilla marcada? | **Cerrada (23 dic 2026):** a) sí, y así se empuja la puerta; la marca se mueve a la casilla nueva en el acto | Cerrada | **Carmine (23 dic 2026)** |
 | PU-05 | Con la puerta abierta, ¿qué hace recolocar? (regla 19) | **Cerrada (23 dic 2026):** a) llevar una planta encima cierra esa puerta lo que queda de ronda; sus tropas salen por la derecha | Cerrada | **Carmine (23 dic 2026)** |
-| PU-06 | Cómo son | Tres propuestas en `/proposals/bichos.html`: a) una puerta de pie, bajita, con su marco y luz dentro; b) una trampilla en el suelo; c) una puerta de coche oxidada | a): se lee de lejos y es lo que dice el nombre del jefe. No puede tapar la casilla del carril de arriba | Carmine |
+| PU-06 | Cómo son | Tres propuestas en `/proposals/bichos.html`: a) una puerta de pie, bajita, con su marco y luz dentro; b) una trampilla en el suelo; c) una puerta de coche oxidada | a): se lee de lejos y es lo que dice el nombre del jefe. No puede tapar la casilla del carril de arriba. **Cerrada (Carmine, 23 dic 2026): la A**, la puerta de pie | Carmine |
 
 ## 5. Criterios de aceptación
 
 ### Regla
 
-- [ ] Al empezar la preparación se marcan las puertas de esa ronda: tantas y en la columna que diga el guion, en carriles distintos al azar.
-- [ ] Si la casilla está ocupada (planta, muro, mina o artilugio), la marca va a la primera libre a su derecha en el mismo carril. Al sembrar o arrancar en la preparación, se recalcula.
-- [ ] Si no queda ninguna libre en el carril, esas tropas salen por el agujero de la derecha.
-- [ ] Al empezar el ataque se abren. Las tropas de sus grupos salen por ellas, en el centro de la casilla, y siguen su camino como las demás.
-- [ ] Mientras está abierta, en su casilla no se siembra, no se monta, y no caben el muro de hielo ni los abrojos. La granada sí.
-- [ ] Al acabar la ronda se cierran y la casilla queda libre.
-- [ ] Recolocar encima hace lo de PU-05, con su test (regla 19).
-- [ ] Lo que espera por el tope de 60 sale después por su puerta, o por la derecha si ya se cerró.
-- [ ] Una partida guardada con puertas marcadas o abiertas sigue igual al cargarla: sube `SAVE_VERSION` (regla 8).
-- [ ] En los brotes 1 a 8 no cambia nada.
+- [x] Al empezar la preparación se marcan las puertas de esa ronda: tantas y en la columna que diga el guion, en carriles distintos al azar.
+- [x] Si la casilla está ocupada (planta, muro, mina o artilugio), la marca va a la primera libre a su derecha en el mismo carril. Al sembrar o arrancar en la preparación, se recalcula.
+- [x] Si no queda ninguna libre en el carril, esas tropas salen por el agujero de la derecha.
+- [x] Al empezar el ataque se abren. Las tropas de sus grupos salen por ellas, en el centro de la casilla, y siguen su camino como las demás.
+- [x] Mientras está abierta, en su casilla no se siembra, no se monta, y no caben el muro de hielo ni los abrojos. La granada sí.
+- [x] Al acabar la ronda se cierran y la casilla queda libre.
+- [x] Recolocar encima hace lo de PU-05, con su test (regla 19).
+- [x] Lo que espera por el tope de 60 sale después por su puerta, o por la derecha si ya se cerró.
+- [x] Una partida guardada con puertas marcadas o abiertas sigue igual al cargarla: sube `SAVE_VERSION` (regla 8).
+- [x] En los brotes 1 a 8 no cambia nada.
 
 ### Se ve, se oye y se cuenta
 
-- [ ] La marca se ve desde el principio de la preparación y no se confunde con la de Michelangelo ni con la casilla al rojo de Chernobyl.
-- [ ] Un segundo antes de la primera tropa, la puerta se abre y sale luz.
-- [ ] Al tocarla, su ficha dice qué es y que sembrar delante la aleja.
-- [ ] Sonidos con alternativas (regla 10): marcarse, abrirse, salir alguien y cerrarse.
-- [ ] El aviso de la ronda 1 lo cuenta en una frase: "Se va a abrir una puerta en el césped: mira la marca. Si siembras ahí, se abre más lejos".
-- [ ] En gráficos Bajo se siguen viendo la marca y la puerta.
+- [x] La marca se ve desde el principio de la preparación y no se confunde con la de Michelangelo ni con la casilla al rojo de Chernobyl.
+- [x] Un segundo antes de la primera tropa, la puerta se abre y sale luz.
+- [x] Al tocarla, su ficha dice qué es y que sembrar delante la aleja. *(Con doble clic o doble toque, como todas las fichas; abierta, dice cómo cerrarla.)*
+- [x] Sonidos con alternativas (regla 10): marcarse, abrirse, salir alguien y cerrarse. *(Dos alternativas de cada uno en `/tests/sonidos.html`, para elegir de oído. El juego lleva la primera de cada uno; Carmine los escucha después del cierre.)*
+- [x] El aviso de la ronda 1 lo cuenta en una frase: "Se va a abrir una puerta en el césped: mira la marca. Si siembras ahí, se abre más lejos".
+- [x] En gráficos Bajo se siguen viendo la marca y la puerta.
 
 ### Calidad
 
-- [ ] La regla, en un archivo propio de `core`, pura y con test. Columnas y cantidades, en el guion.
-- [ ] El bot adelanta algo para empujar puertas en uno de sus estilos.
-- [ ] Simulación con nivel base 5, 6, 7 y 8, comparada con T-092 sin puertas. Objetivo: con nivel base 5 se llega a la ronda 8 en 9 de cada 10; la derrota tiene que llegar con el jefe.
-- [ ] Textos en español e inglés (regla 6): "puerta", *door*.
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] La regla, en un archivo propio de `core`, pura y con test. Columnas y cantidades, en el guion.
+- [x] El bot adelanta algo para empujar puertas en uno de sus estilos. *(`pushDoors`: una mina de fuego en la marca.)*
+- [x] Simulación con nivel base 5, 6, 7 y 8, comparada con T-092 sin puertas. Objetivo: con nivel base 5 se llega a la ronda 8 en 9 de cada 10; la derrota tiene que llegar con el jefe. *(Llegan 24 de 24; tabla en la spec 14.)*
+- [x] Textos en español e inglés (regla 6): "puerta", *door*.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 

@@ -3641,6 +3641,142 @@
       ]
     },
     {
+      "id": "doorMark",
+      "about": "Se marca una puerta en el césped (T-093): dos toques en la madera, «toc, toc»",
+      "spec": {
+        "bus": "world",
+        "volume": 0.55,
+        "maxVoices": 2,
+        "minGapMs": 130,
+        "burst": 2,
+        "pitchJitter": 0.8,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/doorMark",
+          "source": "Kenney Impact Sounds: `impactWood_light_002.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactWood_light_002.ogg` (velocidad 0.76, -2 dB, +170 ms)",
+          "seconds": 0.516
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/doorMark/1",
+          "source": "Kenney RPG Audio: `metalLatch.ogg` (velocidad 0.8) + Kenney Interface Sounds: `glass_002.ogg` (velocidad 0.7, -10 dB, +90 ms)",
+          "seconds": 0.298,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/doorMark/2",
+          "source": "Kenney Impact Sounds: `footstep_wood_002.ogg` (velocidad 0.7) + Kenney Impact Sounds: `footstep_wood_004.ogg` (velocidad 0.7, -2 dB, +190 ms)",
+          "seconds": 0.54,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "doorOpen",
+      "about": "Se abre una puerta de par en par (T-093): el pestillo, la hoja que cruje y un brillo de la luz que sale",
+      "spec": {
+        "bus": "world",
+        "volume": 0.6,
+        "maxVoices": 2,
+        "minGapMs": 110,
+        "burst": 2,
+        "pitchJitter": 0.8,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/doorOpen",
+          "source": "Kenney RPG Audio: `doorOpen_1.ogg` + Kenney Sci-Fi Sounds: `forceField_001.ogg` (recortado 0-500 ms, velocidad 1.3, -13 dB, +140 ms)",
+          "seconds": 0.919
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/doorOpen/1",
+          "source": "Kenney RPG Audio: `doorOpen_2.ogg`",
+          "seconds": 1.413,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/doorOpen/2",
+          "source": "Kenney RPG Audio: `metalLatch.ogg` + Kenney RPG Audio: `creak1.ogg` (+90 ms)",
+          "seconds": 0.728,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "doorUse",
+      "about": "Sale alguien por una puerta (T-093): un roce corto y una pisada en el umbral; se repite, así que va bajito",
+      "spec": {
+        "bus": "world",
+        "volume": 0.32,
+        "maxVoices": 2,
+        "minGapMs": 130,
+        "burst": 2,
+        "pitchJitter": 1.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/doorUse",
+          "source": "Kenney RPG Audio: `cloth4.ogg` (recortado 0-260 ms) + Kenney Impact Sounds: `footstep_wood_001.ogg` (-4 dB, +90 ms)",
+          "seconds": 0.339
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/doorUse/1",
+          "source": "Kenney RPG Audio: `cloth2.ogg` (recortado 0-240 ms) + Kenney Interface Sounds: `glass_002.ogg` (velocidad 0.8, -12 dB, +60 ms)",
+          "seconds": 0.195,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/doorUse/2",
+          "source": "Kenney Impact Sounds: `footstep_wood_003.ogg`",
+          "seconds": 0.249,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "doorClose",
+      "about": "Se cierra una puerta, al acabar la ronda o al recolocar encima (T-093): portazo de madera",
+      "spec": {
+        "bus": "world",
+        "volume": 0.65,
+        "maxVoices": 2,
+        "minGapMs": 110,
+        "burst": 2,
+        "pitchJitter": 0.8,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/doorClose",
+          "source": "Kenney RPG Audio: `doorClose_1.ogg` + Kenney Impact Sounds: `impactPlank_medium_002.ogg` (-6 dB, +40 ms)",
+          "seconds": 0.631
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/doorClose/1",
+          "source": "Kenney RPG Audio: `doorClose_3.ogg`",
+          "seconds": 0.714,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/doorClose/2",
+          "source": "Kenney RPG Audio: `doorClose_4.ogg` + Kenney RPG Audio: `metalLatch.ogg` (-5 dB, +160 ms)",
+          "seconds": 0.595,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "relocate",
       "about": "Recolocar una disparadora (T-021): sale de la tierra con un tirón y se vuelve a plantar con un bloop",
       "spec": {

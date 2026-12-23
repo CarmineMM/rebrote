@@ -2,7 +2,7 @@
  * Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso
  * y reproduce lo que devuelve. Aqui se decide tambien lo que no suena, para que no sature (S-06).
  *
- * Con test. Funciones: `combatCues`, `roundCues`, `mineTicks`, `grenadeTicks`, `brickSteps`, `chernobylSteps`, `meltCrackles`
+ * Con test. Funciones: `combatCues`, `roundCues`, `doorSlams`, `mineTicks`, `grenadeTicks`, `brickSteps`, `chernobylSteps`, `meltCrackles`
  * y `actionCue` (lo que hace el jugador).
  */
 import { BRICK_STEPS, CHERNOBYL_STEPS, MELT_CRACKLE, type SfxId } from '../config/audio';
@@ -11,6 +11,7 @@ import { isBoss, isShield, type BulletEffect, type CombatEvent } from '../core/c
 import { shieldsSeeds } from '../core/cover';
 import type { MatchState } from '../core/match';
 import { isMilestoneLevel, type ElementType } from '../core/plants';
+import type { Door } from '../core/doors';
 import type { RoundEvent } from '../core/rounds';
 import { meltDps, smelts } from '../core/smelter';
 import { sleeperOf } from '../core/statue';
@@ -283,6 +284,8 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
  *
  * Code Red (T-089), desde donde esta: el gorgoteo del aviso, la ola que sube o el agua que se va, el chapoteo de cada oleada y su
  * rugido. La primera oleada de una pleamar sale con ella: suena solo la ola grande.
+ * Las puertas en el cesped (T-093), cada una desde su columna: los dos toques de la marca, abrirse, salir alguien y el portazo. Que se
+ * levanten va con la llamada del ataque, que ya suena.
  */
 export function roundCues(events: readonly RoundEvent[], rounds: number, before?: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
@@ -313,6 +316,10 @@ export function roundCues(events: readonly RoundEvent[], rounds: number, before?
     else if (event.type === 'tideWave') {
       if (!turned) cues.push(tideAt('tideWave'));
     } else if (event.type === 'tideEnraged') cues.push(tideAt('codeRedRage'));
+    else if (event.type === 'doorsMarked' || event.type === 'doorsOpened' || event.type === 'doorsClosed') {
+      const id = event.type === 'doorsMarked' ? 'doorMark' : event.type === 'doorsOpened' ? 'doorOpen' : 'doorClose';
+      for (const cell of event.cells) cues.push(at(id, cell.col + 0.5));
+    } else if (event.type === 'doorUsed') cues.push(at('doorUse', event.cell.col + 0.5));
     else if (event.type === 'statueWoke') {
       const statue = before?.enemies.find((enemy) => enemy.id === event.enemyId);
       const id = melissa ? 'melissaShield' : 'statueWake';
@@ -320,6 +327,14 @@ export function roundCues(events: readonly RoundEvent[], rounds: number, before?
     }
   }
   return cues;
+}
+
+/**
+ * El portazo de una puerta que se cierra a mitad de ronda porque le recolocaron una planta encima (T-093, PU-05). Sale del estado: es la
+ * misma puerta, antes abierta y ahora cerrada. Las del final de la ronda ya se van con `doorsClosed`.
+ */
+export function doorSlams(before: readonly Door[], after: readonly Door[]): SfxCue[] {
+  return after.filter((door) => door.stage === 'shut' && before.some((was) => was.lane === door.lane && was.stage === 'open')).map((door) => at('doorClose', door.col + 0.5));
 }
 
 /**

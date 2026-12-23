@@ -48,7 +48,7 @@ describe('cuando la tumba (MT-02)', () => {
 describe('lo que paga (MT-01)', () => {
   it('lo que faltaba por salir: lo que espera fuera y los grupos del guion que no salieron, uno por carril', () => {
     const base = attacking(1, 10);
-    const state = { ...base, round: { ...base.round, waiting: [{ kind: 'minstrel' as const, lane: 2, level: 5, haste: 1 }] } };
+    const state = { ...base, round: { ...base.round, waiting: [{ kind: 'minstrel' as const, lane: 2, level: 5, haste: 1, door: false }] } };
     const kinds = pendingKinds(state);
     // Ronda 2: faltan los Copycat de los cinco carriles, dos Lurker acorazados y tres Lurker.
     expect(kinds).toEqual(['minstrel', 'copycat', 'copycat', 'copycat', 'copycat', 'copycat', 'lurkerArmored', 'lurkerArmored', 'lurker', 'lurker', 'lurker']);
