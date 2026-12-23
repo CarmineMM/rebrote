@@ -281,6 +281,7 @@ export const en: Dictionary = {
       shieldInfuse: 'Shield: on an empty tile, a sturdy wall that blocks shots; on a shooter, it infuses it (one shield per barrel)',
       crossbow: 'Crossbow: set it up on an empty tile; its bolt pierces the row',
     },
+    iceNoSlow: "Ice doesn't slow anyone here",
     noFunds: 'Not enough coins',
     coins: 'Coins',
     lives: (lives, max) => `Lives: ${lives} of ${max}`,
@@ -387,7 +388,7 @@ export const en: Dictionary = {
         'The last one! Chernobyl melts what it touches: watch for the red-hot tile and uproot in time',
       ],
       codeRed: [
-        "The overload bar is back, and it fills up sooner this time: don't let them pile up on the lawn",
+        "Ice doesn't slow anyone here. Overload is back, and it fills up sooner: don't let them pile up",
         'The armored worms are back, recruited by Code Red: fire and three barrels for the tough ones',
         'A Brick down the middle, with worms taking cover behind it: the crossbow and fire still reach them',
         'Code Red is peeking in! From now on everyone moves faster, in waves down all five lanes',
@@ -1070,6 +1071,7 @@ export const en: Dictionary = {
     statueWoke: { michelangelo: 'Michelangelo wakes up!', melissa: 'Melissa drops her shield!' },
     speedBonus: (coins) => `Speed bonus! +${coins}`,
     overload: 'Overload!',
+    immune: 'Immune',
     poem: 'The whole poem!',
     gardenSafe: 'Garden saved!',
     bossEscaped: 'It got away!',
@@ -1197,6 +1199,8 @@ export const en: Dictionary = {
       slowBy: (percent) => `By ${percent}`,
       burnUpTo: (amount) => `Up to ${amount} per second`,
       slowUpTo: (percent) => `Up to ${percent}`,
+      slowNone: 'Not here',
+      slowNoneNote: 'the troops in this outbreak are immune',
       buildsUp: (seeds, each, time) => `${each} per seed, up to ${seeds} seeds; lasts ${time}`,
       range: 'Range',
       rangeValue: 'Its lane, straight ahead',
@@ -1288,7 +1292,8 @@ export const en: Dictionary = {
       piercesValue: (count) => `A third to the next ${count}`,
       brickShield: 'Shield',
       brickShieldValue: (share) => `Seeds deal ${share}`,
-      brickShieldNote: 'bolts, burns, mines, the grenade and ice hit it in full',
+      brickShieldNote: (iceWorks) =>
+        iceWorks ? 'bolts, burns, mines, the grenade and ice hit it in full' : 'bolts, burns, mines and the grenade hit it in full',
       cover: 'Cover',
       coverValue: 'Other troops, behind it',
       coverNote: 'those that catch up in its lane walk behind it at its pace: your seeds hit it first',
@@ -1326,6 +1331,7 @@ export const en: Dictionary = {
       poem: 'Announcing the whole poem!',
       burning: (amount) => `Burning: −${amount} per second`,
       slowed: (percent) => `Slowed by ${percent}`,
+      immune: { burn: 'Immune to burning', slow: 'Immune to slowing' },
       hasted: (percent) => `Sped up +${percent}`,
       overloaded: (percent) => `Overload: +${percent}`,
       cracked: 'Cracked',
@@ -1357,6 +1363,7 @@ export const en: Dictionary = {
         plain: 'Shoots seeds at the enemies ahead of it in its lane.',
         fire: 'Its seeds burn, each one hotter: the enemy keeps losing health for a while after the hit.',
         ice: 'Its seeds slow, each one more: the enemy moves and bites more slowly.',
+        iceNoSlow: (less) => `Its seeds don't slow in this outbreak: the troops are immune. They still deal damage, ${less} less than normal ones.`,
         shield: 'Shoots like a normal one and lasts twice as long. Enemy shots stop at it: they never reach the ones behind.',
       },
     },
@@ -1389,6 +1396,7 @@ export const en: Dictionary = {
         fire: (countdown) => `When an enemy comes close, it counts ${countdown} and explodes: it damages everyone around, in the next lanes too.`,
         ice: (countdown) =>
           `When an enemy comes close, it counts ${countdown} and explodes: it greatly slows everyone around, in the next lanes too. It does no damage.`,
+        iceNoSlow: (countdown) => `When an enemy comes close, it counts ${countdown} and explodes. It slows no one in this outbreak: the troops are immune. It does no damage.`,
       },
     },
     enemy: {
@@ -1459,8 +1467,8 @@ export const en: Dictionary = {
           `Arrives hidden like the Lurker, and plants spot it at ${cells} tiles. It has four times its health and is slower. Its plates fall off as it loses health.`,
         skipper: (cells) =>
           `Hops ${cells} tiles at a time over plants and mines, and only a shield stops it, which it then bites. Shots miss it in the air: catch it on the ground.`,
-        brick: (share) =>
-          `Very slow and very tough, it walks behind an iron plate: seeds deal only ${share} of their damage, though the fire and ice they carry hit it in full. Other troops that catch up take cover behind it. Counter it with the crossbow, which pierces it and reaches the ones behind, or with fire, mines and the grenade.`,
+        brick: (share, iceWorks) =>
+          `Very slow and very tough, it walks behind an iron plate: seeds deal only ${share} of their damage, though the ${iceWorks ? 'fire and ice they carry hit' : 'fire they carry hits'} it in full. Other troops that catch up take cover behind it. Counter it with the crossbow, which pierces it and reaches the ones behind, or with fire, mines and the grenade.`,
         brain: (cells) =>
           `Moves hidden, hopping ${cells} tiles at a time over plants and mines, and plants don't aim at it. Only a shield stops it: it lands in front, shows itself and bites it. A mine or the grenade going off next to it also gives it away for a while. If it crosses the garden, you lose the game.`,
         morris:

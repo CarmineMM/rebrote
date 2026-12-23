@@ -365,6 +365,8 @@ export const es = {
       /** La ballesta (T-064): el primer artilugio de Ada. Se monta (BA-03), no se siembra. */
       crossbow: 'Ballesta: móntala en una casilla vacía; su virote atraviesa la fila',
     },
+    /** El hielo en un brote inmune a la ralentizacion (T-088, IE-05): bajo la carta mientras esta cogida, y al final de su ayuda. */
+    iceNoSlow: 'Aquí el hielo no frena',
     noFunds: 'Saldo insuficiente',
     coins: 'Monedas',
     lives: (lives: number, max: number) => `Vidas: ${lives} de ${max}`,
@@ -490,7 +492,7 @@ export const es = {
       ],
       // T-087: el guion PROVISIONAL del brote 8, la marea; el jefe llega con T-089.
       codeRed: [
-        'Vuelve la barra de sobrecarga, y esta vez se llena antes: que no se te junten en el césped',
+        'Aquí el hielo no frena a nadie. Vuelve la sobrecarga, y se llena antes: que no se te junten',
         'Vuelven los acorazados, reclutados por Code Red: fuego y tres cañones para los que aguantan',
         'Un Brick por el centro, con gusanos a cubierto detrás: la ballesta y el fuego les llegan',
         '¡Code Red se asoma! Desde ahora todos van más rápido, y en oleadas por los cinco carriles',
@@ -1400,6 +1402,8 @@ export const es = {
     speedBonus: (coins: number) => `¡Premio por rapidez! +${coins}`,
     /** La sobrecarga (T-042) se enciende sobre el tablero. */
     overload: '¡Sobrecarga!',
+    /** La primera vez que un enemigo resiste un efecto (T-088, IE-04), sobre el. */
+    immune: 'Inmune',
     /** Elk Cloner anuncia el poema entero (T-026, L-03). */
     poem: '¡Poema entero!',
     gardenSafe: '¡Jardín a salvo!',
@@ -1587,6 +1591,9 @@ export const es = {
       /** Lo que quema o frena una disparadora infundida, que llega por partes (T-084). */
       burnUpTo: (amount: string) => `Hasta ${amount} por segundo`,
       slowUpTo: (percent: string) => `Hasta un ${percent}`,
+      /** En un brote inmune a la ralentizacion (T-088): lo que frenan la disparadora y la mina de hielo. */
+      slowNone: 'Aquí, nada',
+      slowNoneNote: 'las tropas de este brote son inmunes',
       buildsUp: (seeds: number, each: string, time: string) => `${each} por semilla, hasta ${seeds} semillas; dura ${time}`,
       range: 'Alcance',
       rangeValue: 'Su carril, hacia delante',
@@ -1697,7 +1704,9 @@ export const es = {
       /** El Brick (T-079, BK-05): lo que para su escudo, las tropas que se ponen a cubierto detras y como se le responde. */
       brickShield: 'Escudo',
       brickShieldValue: (share: string) => `Las semillas le hacen el ${share}`,
-      brickShieldNote: 'el virote, la quemadura, las minas, la granada y el hielo le llegan enteros',
+      /** Con un brote inmune a la ralentizacion (T-088) no se habla del hielo. */
+      brickShieldNote: (iceWorks: boolean): string =>
+        iceWorks ? 'el virote, la quemadura, las minas, la granada y el hielo le llegan enteros' : 'el virote, la quemadura, las minas y la granada le llegan enteros',
       cover: 'A cubierto',
       coverValue: 'Las demás tropas, detrás',
       coverNote: 'las que lo alcanzan en su carril van tras él, a su paso: tus semillas le dan antes a él',
@@ -1739,6 +1748,8 @@ export const es = {
       poem: '¡Anuncia el poema entero!',
       burning: (amount: string) => `Quemado: −${amount} por segundo`,
       slowed: (percent: string) => `Frenado un ${percent}`,
+      /** Efectos que no le hacen nada en este brote (T-088). */
+      immune: { burn: 'Inmune a la quemadura', slow: 'Inmune a la ralentización' },
       hasted: (percent: string) => `Acelerado +${percent}`,
       /** La sobrecarga encendida (T-042) acelera a todos menos al jefe. */
       overloaded: (percent: string) => `Sobrecarga: +${percent}`,
@@ -1783,6 +1794,8 @@ export const es = {
         plain: 'Dispara semillas a los enemigos de su carril que tiene delante.',
         fire: 'Sus semillas queman, y cada una más: el enemigo sigue perdiendo vida un rato después del impacto.',
         ice: 'Sus semillas frenan, y cada una más: el enemigo avanza y muerde más despacio.',
+        /** La de hielo en un brote inmune a la ralentizacion (T-088). */
+        iceNoSlow: (less: string) => `En este brote sus semillas no frenan: las tropas son inmunes. Hacen daño igual, un ${less} menos que las normales.`,
         shield: 'Dispara como una normal y aguanta el doble. Los disparos enemigos se quedan en ella: no llegan a las de detrás.',
       },
     },
@@ -1822,6 +1835,8 @@ export const es = {
           `Cuando un enemigo se acerca, cuenta ${countdown} y explota: daña a todos los de alrededor, también en los carriles de al lado.`,
         ice: (countdown: string) =>
           `Cuando un enemigo se acerca, cuenta ${countdown} y explota: frena mucho a todos los de alrededor, también en los carriles de al lado. No hace daño.`,
+        /** La de hielo en un brote inmune a la ralentizacion (T-088). */
+        iceNoSlow: (countdown: string) => `Cuando un enemigo se acerca, cuenta ${countdown} y explota. En este brote no frena a nadie: las tropas son inmunes. No hace daño.`,
       },
     },
     enemy: {
@@ -1908,8 +1923,8 @@ export const es = {
           `Llega oculto como el Lurker y las plantas lo ven a ${cells} casillas. Tiene cuatro veces su vida y va más lento. Se le caen las placas al perder vida.`,
         skipper: (cells: string) =>
           `Avanza a saltos de ${cells} casillas por encima de plantas y minas y solo lo para un escudo, al que muerde. En el aire no le dan las balas: hay que pillarlo en tierra.`,
-        brick: (share: string) =>
-          `Lentísimo y durísimo, avanza detrás de una plancha de hierro: las semillas le hacen el ${share} de su daño, aunque el fuego y el hielo que llevan le llegan enteros. Las demás tropas que lo alcanzan se ponen a cubierto detrás. Se le responde con la ballesta, que lo atraviesa y llega a los de detrás, con el fuego, las minas y la granada.`,
+        brick: (share: string, iceWorks: boolean) =>
+          `Lentísimo y durísimo, avanza detrás de una plancha de hierro: las semillas le hacen el ${share} de su daño, aunque ${iceWorks ? 'el fuego y el hielo que llevan le llegan enteros' : 'el fuego que llevan le llega entero'}. Las demás tropas que lo alcanzan se ponen a cubierto detrás. Se le responde con la ballesta, que lo atraviesa y llega a los de detrás, con el fuego, las minas y la granada.`,
         brain: (cells: string) =>
           `Avanza oculto, a saltos de ${cells} casillas por encima de plantas y minas, y las plantas no le apuntan. Solo lo para un escudo: cae delante, se descubre y lo muerde. Una mina o la granada que estalla a su lado también lo descubre un rato. Si cruza el jardín, se pierde la partida.`,
         morris:

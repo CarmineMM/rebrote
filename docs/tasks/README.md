@@ -5,7 +5,6 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
-| T-088 | [Mecánica] Inmunidad a efectos: tropas a las que el hielo no frena | Pendiente | S/M | T-087 | IE-01 a IE-05 |
 | T-089 | [Jefe] Code Red, la Marea Roja: pleamar y bajamar | Pendiente | L | T-087, T-088 | CE-01, CE-02 y CE-04 a CE-07 |
 | T-090 | [Historia] Se acerca la torre: Boxer y Ada en los brotes 7 y 8 | Pendiente | S | T-087 para lo del brote 8 | HV-01 a HV-03 |
 | T-091 | [Arte] Las tropas de la ciudad: propuesta visual | Pendiente | L | Ninguna; antes de T-098 | TC-02 a TC-06 (se eligen en su galería) |
@@ -50,7 +49,7 @@ Hecho (16 y 17 dic 2026), ajustes de balance: T-082 (el brote 1 en 6 rondas, 0.2
 
 Hecho (16 dic 2026): el brote 7, Chernobyl, el Fundidor, ya se juega entero. Diseño en `../specs/11-brote-7-chernobyl.md`, con la simulación de T-080. Lo hicieron T-078 (el brote en preparación, 0.25.2), T-079 (el Brick, la tropa nueva, y ponerse a cubierto, 0.26.0) y T-080 (el jefe, 0.28.0). Queda en manos de Carmine el dibujo del Brick (BK-02), hoy la a), en su galería; el de Chernobyl (CH-02) lo eligió: el escarabajo.
 
-A medias (23 dic 2026): el brote 8, Code Red, la Marea Roja. Diseño y simulaciones en `../specs/12-brote-8-code-red.md`. T-087 (0.31.10) lo dejó en preparación: sus 8 rondas se juegan con `?brote=8`, sin jefe. Orden de lo que falta: T-088 (la inmunidad a la ralentización), T-089 (el jefe) y T-090 (los comentarios de Boxer y Ada; los del brote 7 se pueden hacer ya). Antes de T-088 hay que cerrar IE-01 a IE-05.
+A medias (23 dic 2026): el brote 8, Code Red, la Marea Roja. Diseño y simulaciones en `../specs/12-brote-8-code-red.md`. T-087 (0.31.10) lo dejó en preparación: sus 8 rondas se juegan con `?brote=8`, sin jefe. T-088 (0.31.11) hizo a sus tropas inmunes a la ralentización. Orden de lo que falta: T-089 (el jefe) y T-090 (los comentarios de Boxer y Ada; los del brote 7 se pueden hacer ya). Antes de T-089 hay que cerrar CE-01, CE-02 y CE-04 a CE-07.
 
 Pendiente (23 dic 2026): el brote 9, Nimda, y el final del viaje. Diseño y simulación en `../specs/14-brote-9-nimda.md`. Orden: T-092 (el brote en preparación), T-093 (las puertas), T-094 (el jefe) y T-096 (la llegada a la torre y la cinemática). T-095, la cara de Moira, se puede hacer cuando se quiera, pero antes de T-096. El 23 dic 2026 Carmine cerró las reglas, los niveles (del 5 al 8 y 9 para la escolta) y el guion; quedan los dibujos y NI-11.
 

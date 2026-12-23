@@ -5,6 +5,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { CardId } from './game/core/match';
+import { immunitiesOf } from './game/core/immunity';
 import { FIRST_OUTBREAK, outbreakFromParam, type OutbreakId } from './game/core/outbreaks';
 import { baseLevelFromParam } from './game/core/baseLevel';
 import { powersFromParam, type PowerId } from './game/core/powers';
@@ -648,6 +649,7 @@ export function App() {
                   selected={selected === id}
                   preview={id !== 'shooter' && preview?.card === id ? preview : null}
                   canInfuse={round?.infusable.some((element) => element === id) ?? false}
+                  noSlow={round !== null && immunitiesOf(round).includes('slow')}
                 />
               </span>
             ))}

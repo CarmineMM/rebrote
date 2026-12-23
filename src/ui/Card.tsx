@@ -4,6 +4,8 @@
  * jugar, tambien (T-045). React solo avisa a Phaser por EventBus.
  * Una carta de elemento sobre una disparadora de N canones muestra lo que costaria infundirla ("x3 = 225"),
  * en rojo si no alcanza (D-04).
+ * En un brote inmune a la ralentizacion (T-088, IE-05), la de hielo lleva un copo tachado en la esquina y, mientras esta cogida,
+ * una linea debajo: "Aqui el hielo no frena".
  */
 import { useId, type PointerEvent as ReactPointerEvent } from 'react';
 import { canAfford, cardCost, type CardId } from '../game/core/match';
@@ -20,13 +22,15 @@ interface CardProps {
   preview?: CardPreview | null;
   /** Si el elemento ya se puede infundir en esta ronda (T-007): el fuego se siembra solo una ronda antes. */
   canInfuse?: boolean;
+  /** El hielo no frena en este brote (T-088): solo cambia la carta de hielo. */
+  noSlow?: boolean;
 }
 
 const toPagePoint = (event: PointerEvent): PagePoint => ({ pageX: event.pageX, pageY: event.pageY });
 const inside = (box: DOMRect, event: PointerEvent) =>
   event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
 
-export function Card({ card, label, balance, selected, preview = null, canInfuse = false }: CardProps) {
+export function Card({ card, label, balance, selected, preview = null, canInfuse = false, noSlow = false }: CardProps) {
   const cost = cardCost(card);
   const disabled = balance === null || !canAfford(balance, cost);
   const multiplied = preview !== null && preview.multiplier > 1;
@@ -34,6 +38,8 @@ export function Card({ card, label, balance, selected, preview = null, canInfuse
   const shownCost = multiplied ? `×${preview.multiplier} =\u00a0${preview.cost}` : String(cost);
   const short = preview !== null && !preview.affordable;
   const t = useText();
+  const useless = noSlow && card === 'ice';
+  const help = useless ? `${cardTitle(t, card, canInfuse)}. ${t.hud.iceNoSlow}` : cardTitle(t, card, canInfuse);
 
   function onPointerDown(event: ReactPointerEvent<HTMLButtonElement>) {
     // Una carta sin moneda no se elige, pero si es la elegida se puede soltar.
@@ -72,13 +78,13 @@ export function Card({ card, label, balance, selected, preview = null, canInfuse
     window.addEventListener('pointercancel', onCancel);
   }
 
-  return (
+  const button = (
     <button
       type="button"
       className={`card card-${card}`}
       aria-pressed={selected}
       aria-disabled={disabled}
-      title={disabled ? t.hud.noFunds : cardTitle(t, card, canInfuse)}
+      title={disabled ? t.hud.noFunds : help}
       onPointerDown={onPointerDown}
     >
       <CardIcon card={card} />
@@ -87,7 +93,30 @@ export function Card({ card, label, balance, selected, preview = null, canInfuse
       <span key={shownCost} className={`card-cost${multiplied ? ' is-multiplied' : ''}${short ? ' is-short' : ''}`}>
         {shownCost}
       </span>
+      {useless && <NoSlowMark />}
     </button>
+  );
+  if (!useless) return button;
+  return (
+    <>
+      {button}
+      {selected && (
+        <p className="card-note" role="status">
+          {t.hud.iceNoSlow}
+        </p>
+      )}
+    </>
+  );
+}
+
+/** Copo tachado (T-088, IE-05): en la esquina de la carta de hielo cuando en el brote no frena a nadie. */
+function NoSlowMark() {
+  return (
+    <svg className="card-no-slow" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10.5" fill="#24384a" stroke="#ff6b6b" strokeWidth="2.4" />
+      <path d="M12 5.4v13.2M6.3 8.7l11.4 6.6M17.7 8.7 6.3 15.3" stroke="#e6f6ff" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M4.8 19.2 19.2 4.8" stroke="#ff6b6b" strokeWidth="2.8" strokeLinecap="round" />
+    </svg>
   );
 }
 

@@ -2,7 +2,7 @@
 
 Diseño del 22 dic 2026. Carmine pidió reutilizar la sobrecarga del brote 4, estrenar la inmunidad a efectos (aquí, a la ralentización), usar solo gusanos, acorazados y Bricks, todos de nivel 5, y que el jefe se asome a la derecha desde la ronda 4 acelerando a sus tropas, un 50 % más en las dos últimas. Lo construyen T-087 a T-090. Lo marcado "propuesta" está por aprobar; los números son un punto de partida y se ajustan con `npm run sim`.
 
-**Estado:** en preparación desde T-087 (0.31.10): sus 8 rondas, sin jefe, se juegan con `?brote=8`. Faltan la inmunidad (T-088), el jefe (T-089) y los comentarios (T-090).
+**Estado:** en preparación desde T-087 (0.31.10): sus 8 rondas, sin jefe, se juegan con `?brote=8`. Desde T-088 (0.31.11), sus tropas son inmunes a la ralentización. Faltan el jefe (T-089) y los comentarios (T-090).
 
 ## Idea
 
@@ -115,6 +115,22 @@ Con el guion que está en el juego (`npm run sim`, bloque "brote 8: Code Red, la
 - **La entrada es suave:** con nivel base 4 se pasan siempre las rondas 1 a 4. Con el 5, la barra no pasa del 41 % en la ronda 1.
 - **Las oleadas van más juntas que en la primera versión del guion.** Con las mismas tropas más repartidas, la sobrecarga casi no salía con nivel base 5 (1, 4 y 21 % en las rondas 5, 6 y 7). Importa más cuánto se juntan que cuántas son.
 - **Los brotes 1 a 7 dan lo mismo que antes** en la simulación: el umbral por brote no los toca.
+
+## Simulación de la inmunidad (T-088, 23 dic 2026)
+
+Bloque "brote 8: hielo contra fuego" de `npm run sim`: el mismo bot, que aquí infunde todo fuego o todo hielo en sus dos primeras columnas en cuanto cada planta tiene sus 3 cañones. 20 partidas por caso, sin jefe.
+
+| Nivel base | Todo fuego | Todo hielo, tropas inmunes | Todo hielo, si el hielo frenara |
+|---|---|---|---|
+| 4 | 0 de 20 | 0 de 20 | 0 de 20 |
+| 5 | 20 de 20 (2,9 vidas) | 12 de 20 (1,8 vidas) | 7 de 20 (1 vida) |
+| 6 | 20 de 20 | 20 de 20 | 20 de 20 |
+
+- **Con nivel base 5, el fuego gana al hielo con claridad.** Es lo que cuenta el brote: aquí la respuesta es daño. Con el 6 o más da igual lo que se infunda.
+- **La inmunidad no hace el brote más difícil para el bot.** Sin ella gana menos partidas, no más, aunque con 20 por caso 12 contra 7 no basta para asegurarlo. Una explicación posible, sin comprobar: las tropas frenadas pasan más rato en el césped y la barra de sobrecarga se llena antes.
+- **Matiza el borrador,** que daba 16 de 16 y 15 de 16 al bot de hielo: allí no se dice cuándo infundía. El bot de siempre infunde al final, con todas sus columnas montadas, y así fuego y hielo salen casi iguales.
+- **Las cifras de T-087 no cambian** con la inmunidad puesta.
+- Límites: el bot usa minas de fuego en todos los casos, y no usa ballestas, granada ni muro de hielo.
 
 ## El jefe: Code Red, la Marea Roja (propuesta, T-089)
 

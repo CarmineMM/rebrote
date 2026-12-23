@@ -35,6 +35,7 @@ Detalle y porqué en el ADR-0013. El arte se pinta con código; el sonido sale d
 | Escudo (T-024): sembrar el muro, infundir escudo, un mordisco o un escupitajo que da a un escudo, el muro que se rompe | `sowWall`, `infuseShield`, `wallHit` (en vez de `bite` o `spitHit`), `wallBreak` (en vez de `plantDestroyed`). La de escudo dispara y da como una normal |
 | Tropas del brote 2 (T-025): el Minstrel toma aire y recita, su verso pasa por algo, un Copycat deja su copia | `minstrelInhale`, `verse`, `verseHit` (`wallHit` en el escudo que lo para), `clone`. La semilla normal que da a un Copycat acorazado suena a metal (`hitArmor`), como en el acorazado |
 | `shot` (uno por planta) y `hit` | `shot`, `shotFire`, `shotIce`; `hit`, `hitFire`, `hitIce` y `hitArmor` (semilla normal en un acorazado) |
+| `resisted` (T-088): el hielo que no frena, la primera vez de cada enemigo | `resist`, como mucho uno cada 450 ms |
 | `bite`, `spat`, `spitHit`, `plantDestroyed` | `bite`, `spit`, `spitHit`, `plantDestroyed` |
 | `enemyKilled`, `enemyEscaped` | `enemyKilled` (más bajo que el disparo), `enemyEscaped`; el Creeper, `creeperDefeated`; Elk Cloner, `elkClonerDefeated` |
 | Mina armada y cada segundo de su cuenta; `mineExploded` | `mineTick`; `fireExplosion` o `iceExplosion` |

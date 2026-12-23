@@ -8,6 +8,7 @@ import * as Phaser from 'phaser';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { BOARD, BRAIN, CHERNOBYL, CREEPER, MORRIS } from '../../game/config/balance';
 import { enemyMaxHp, isEnraged, jumpsCrossed, spawnEnemy, statueSleepHp, type Enemy, type EnemyKind } from '../../game/core/combat';
+import { immunitiesOf } from '../../game/core/immunity';
 import { createMatch } from '../../game/core/match';
 import type { OutbreakId } from '../../game/core/outbreaks';
 import type { EntityInfo } from '../../game/EventBus';
@@ -120,7 +121,8 @@ export function enemyCard(scene: Phaser.Scene | null, enemy: Enemy): EntityInfo 
   const photo = scene
     ? portraitUrl(scene, { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: enemy.haste > 1, clone: enemy.clone, variant: enemy.variant, awake: enemy.statue?.awake })
     : '';
-  return { ...enemyInfo(enemy), portrait: photo };
+  // Una tropa reclutada lleva lo de su brote: tambien a que es inmune (T-088).
+  return { ...enemyInfo(enemy, false, false, enemy.variant ? immunitiesOf({ outbreak: enemy.variant }) : []), portrait: photo };
 }
 
 /** La ficha del juego tal cual (`InfoPanel`), pero quieta en la pagina: sin velo detras ni boton de cerrar. */

@@ -13,6 +13,7 @@ import * as Phaser from 'phaser';
 import { BOARD, ENEMIES, HOP } from '../../game/config/balance';
 import { spawnEnemy, type Enemy, type EnemyKind } from '../../game/core/combat';
 import { shieldsSeeds } from '../../game/core/cover';
+import { immunitiesOf } from '../../game/core/immunity';
 import { createMatch } from '../../game/core/match';
 import type { OutbreakId } from '../../game/core/outbreaks';
 import { applyPostFx, fitCamera } from '../../game/scenes/sceneKit';
@@ -21,6 +22,7 @@ import { createEnemyView } from '../../game/view/bossView';
 import { Effects } from '../../game/view/effects';
 import { DEPTH, perspective } from '../../game/view/layout';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../../game/view/quality';
+import { showResisted } from '../../game/view/resistView';
 import { registerTextures } from '../../game/view/textures';
 import { tintById, type TroopTintId } from '../../game/view/troopTint';
 import type { EnemyView } from '../../game/view/wormView';
@@ -236,6 +238,11 @@ export class TroopStageScene extends Phaser.Scene {
           view.hit(shieldsSeeds(enemy.kind));
           break;
         case 'freeze':
+          // En un brote inmune a la ralentizacion (T-088), el copo se parte y no la frena.
+          if (walker.cell.variant && immunitiesOf({ outbreak: walker.cell.variant }).includes('slow')) {
+            showResisted(this, this.fx as Effects, { type: 'resisted', enemyId: enemy.id, effect: 'slow', at: { x: enemy.x, y: enemy.lane + 0.5 } });
+            break;
+          }
           walker.enemy = { ...enemy, slow: { amount: 0.7, ms: 4000 } };
           view.frosted();
           break;

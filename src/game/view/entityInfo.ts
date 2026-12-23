@@ -30,6 +30,7 @@ import {
   verseDamage,
   type Enemy,
 } from '../core/combat';
+import type { StatusEffect } from '../core/immunity';
 import { isRetreating } from '../core/morrisRetreat';
 import { meltDps } from '../core/smelter';
 import { boltDamage, crossbowStats, gadgetMaxHp, type Crossbow } from '../core/gadgets';
@@ -58,9 +59,10 @@ function hpOf(current: number, max: number): EntityInfo['hp'] {
 
 /**
  * Ficha de la disparadora de `cell`. `levelCap` es el tope de nivel de la ronda, o null si aun no se puede subir de
- * nivel (no se dice). `baseLevel`, el de su partida (T-023): si se compro, una pastilla lo dice.
+ * nivel (no se dice). `baseLevel`, el de su partida (T-023): si se compro, una pastilla lo dice. `immuneTo`, a que son inmunes
+ * los enemigos de su partida (T-088): si es a la ralentizacion, la de hielo dice que aqui no frena.
  */
-export function shooterInfo(plant: Plant, cell: Cell, levelCap: number | null, baseLevel = 1): EntityInfoData {
+export function shooterInfo(plant: Plant, cell: Cell, levelCap: number | null, baseLevel = 1, immuneTo: readonly StatusEffect[] = []): EntityInfoData {
   const t = text().info;
   const { shooter } = plant;
   const { element, cannons, level } = shooter;
@@ -76,11 +78,14 @@ export function shooterInfo(plant: Plant, cell: Cell, levelCap: number | null, b
     { label: t.stats.dps, value: formatNumber((shot * 1000) / intervalMs) },
   ];
   const effect = bulletEffect(shooter);
+  const noSlow = element === 'ice' && immuneTo.includes('slow');
   // Lo entero, que llega por partes: una por semilla (T-084).
   if (effect?.element === 'fire') {
     const { dps, ms } = effect.burn;
     const note = t.stats.buildsUp(FIRE.burnStacks, formatNumber(dps / FIRE.burnStacks), formatSeconds(ms));
     stats.push({ label: t.stats.burn, value: t.stats.burnUpTo(formatNumber(dps)), note });
+  } else if (noSlow) {
+    stats.push({ label: t.stats.slows, value: t.stats.slowNone, note: t.stats.slowNoneNote });
   } else if (effect?.element === 'ice') {
     const { amount, ms } = effect.slow;
     const note = t.stats.buildsUp(ICE.bulletSlowStacks, formatPercent(amount / ICE.bulletSlowStacks), formatSeconds(ms));
@@ -98,20 +103,23 @@ export function shooterInfo(plant: Plant, cell: Cell, levelCap: number | null, b
     hp: hpOf(plant.hp, plantMaxHp(shooter)),
     stats,
     tags: baseLevel > 1 ? [{ text: t.shooter.baseLevel(baseLevel), tone: 'nursery' }] : [],
-    about: t.shooter.about[element ?? 'plain'],
+    about: noSlow ? t.shooter.about.iceNoSlow(formatPercent(1 - ICE.damageMultiplier)) : t.shooter.about[element ?? 'plain'],
     lore: null,
   };
 }
 
-/** Ficha de la mina de `cell`. */
-export function mineInfo(mine: Mine, cell: Cell): EntityInfoData {
+/** Ficha de la mina de `cell`. `immuneTo`, como en `shooterInfo` (T-088). */
+export function mineInfo(mine: Mine, cell: Cell, immuneTo: readonly StatusEffect[] = []): EntityInfoData {
   const t = text().info;
   const blast = mineBlast(mine.element);
   const stats: InfoStat[] = [
     { label: t.stats.detects, value: t.stats.detectsValue(formatNumber(MINE.detectRadius)) },
     { label: t.stats.explodes, value: t.stats.explodesValue(formatSeconds(MINE.countdownMs)), note: t.stats.reaches(formatNumber(MINE.blastRadius)) },
   ];
-  if (blast.slow) {
+  const noSlow = blast.slow !== null && immuneTo.includes('slow');
+  if (noSlow) {
+    stats.push({ label: t.stats.slows, value: t.stats.slowNone, note: t.stats.slowNoneNote });
+  } else if (blast.slow) {
     stats.push({ label: t.stats.slows, value: t.stats.slowBy(formatPercent(blast.slow.amount)), note: t.stats.during(formatSeconds(blast.slow.ms)) });
   } else {
     stats.push({ label: t.stats.damage, value: t.stats.damageEach(formatNumber(blast.damage)) });
@@ -127,7 +135,7 @@ export function mineInfo(mine: Mine, cell: Cell): EntityInfoData {
     hp: hpOf(mine.hp, MINE.hp),
     stats,
     tags,
-    about: t.mine.about[mine.element](formatSeconds(MINE.countdownMs)),
+    about: t.mine.about[noSlow ? 'iceNoSlow' : mine.element](formatSeconds(MINE.countdownMs)),
     lore: null,
   };
 }
@@ -247,7 +255,7 @@ export function caltropsInfo(patch: Caltrops, cell: Cell): EntityInfoData {
 }
 
 /** Como funciona cada enemigo, en el idioma en curso. Una copia (T-025) cuenta de donde sale y lo que tiene de su copion. */
-function enemyAbout(enemy: Enemy): string {
+function enemyAbout(enemy: Enemy, iceWorks: boolean): string {
   const about = text().info.enemy.about;
   if (enemy.clone) return about.clone(formatPercent(CLONE.hp), formatPercent(CLONE.damage));
   const { kind } = enemy;
@@ -258,7 +266,7 @@ function enemyAbout(enemy: Enemy): string {
   if (kind === 'lurker' || kind === 'lurkerArmored') return about[kind](seen);
   if (kind === 'lurkerSpitter') return about.lurkerSpitter(seen, formatNumber(ENEMIES.lurkerSpitter.range));
   if (kind === 'skipper') return about.skipper(formatNumber(HOP.length));
-  if (kind === 'brick') return about.brick(formatPercent(BRICK.seedShare));
+  if (kind === 'brick') return about.brick(formatPercent(BRICK.seedShare), iceWorks);
   if (kind === 'brain') return about.brain(formatNumber(BRAIN.hopLength));
   if (kind === 'michelangelo') return about.michelangelo(isAsleep(enemy));
   if (kind === 'melissa') return about.melissa(isAsleep(enemy));
@@ -290,8 +298,9 @@ function bossSubtitle(enemy: Enemy): string {
  * copiones (T-025) dicen que dejan copia; el juglar, su verso y si toma aire. Elk Cloner (T-026), su mordisco, su verso,
  * su poema entero y cuantos versos le faltan para el. Con la sobrecarga encendida (T-042, `overload`), lo que le acelera.
  * El Brick (T-079), su escudo, que cubre a las demas y con que se le responde; `covered`, la que va a cubierto tras el.
+ * `immuneTo` (T-088), los efectos que en su partida no le hacen nada.
  */
-export function enemyInfo(enemy: Enemy, overload = false, covered = false): EntityInfoData {
+export function enemyInfo(enemy: Enemy, overload = false, covered = false, immuneTo: readonly StatusEffect[] = []): EntityInfoData {
   const t = text().info;
   const stats = ENEMIES[enemy.kind];
   const boss = isBoss(enemy.kind);
@@ -361,7 +370,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false): Enti
     rows.push({ label: t.stats.rush, value: t.stats.rushValue(formatPercent(rush.pace - 1)), note: t.stats.rushNote(formatPercent(rush.below)) });
   }
   if (enemy.kind === 'brick') {
-    rows.push({ label: t.stats.brickShield, value: t.stats.brickShieldValue(formatPercent(BRICK.seedShare)), note: t.stats.brickShieldNote });
+    rows.push({ label: t.stats.brickShield, value: t.stats.brickShieldValue(formatPercent(BRICK.seedShare)), note: t.stats.brickShieldNote(!immuneTo.includes('slow')) });
     rows.push({ label: t.stats.cover, value: t.stats.coverValue, note: t.stats.coverNote });
     rows.push({ label: t.stats.counter, value: t.stats.counterValue, note: t.stats.counterNote });
   }
@@ -393,6 +402,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false): Enti
   const tags: InfoTag[] = [];
   // Una tropa que vuelve en otro brote (T-041, MT-02): su nombre es el de siempre y la pastilla dice quien la recluto.
   if (enemy.variant) tags.push({ text: t.tags.recruited(recruiterName(enemy.variant)), tone: 'recruit' });
+  for (const effect of immuneTo) tags.push({ text: t.tags.immune[effect], tone: 'calm' });
   // Tropas del brote 3 (T-038): si esta oculta, y el Skipper, si esta en el aire o a punto de saltar.
   if (enemy.revealMs !== null) tags.push(isHidden(enemy) ? { text: t.tags.hidden, tone: 'calm' } : { text: t.tags.revealed, tone: 'alert' });
   if (covered) tags.push({ text: t.tags.inCover, tone: 'calm' });
@@ -438,7 +448,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false): Enti
     hp: hpOf(enemy.hp, enemyFullHp(enemy)),
     stats: rows,
     tags,
-    about: enemyAbout(enemy),
+    about: enemyAbout(enemy, !immuneTo.includes('slow')),
     lore: bossLore(enemy.kind),
   };
 }

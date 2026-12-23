@@ -153,5 +153,7 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     // Vuelve la sobrecarga, con su umbral (CR-03, Carmine, 23 dic 2026): con los 24 de Morris, quien llega con nivel base 5
     // casi nunca la ve encendida. PROVISIONAL.
     overload: { fullAt: 14 },
+    // Lo nuevo del brote (T-088, IE-01, Carmine, 23 dic 2026): el hielo no frena a nadie, desde la ronda 1.
+    immuneTo: ['slow'],
   },
 ];

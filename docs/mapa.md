@@ -180,6 +180,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `friendsHelp.ts`: La ayuda de Patty y Boxer (0.30.3): quien pierde `FRIENDS_HELP.losses` veces seguidas el mismo brote, sin haberlo vencido nunca, recibe de ellos semillas y, con el Taller de Ada abierto, engranajes.
 - `gadgets.ts`: Los artilugios (T-064, ADR-0030): lo que Ada fabrica sin un solo chip y se monta en una casilla, como se siembra una planta.
 - `gears.ts`: Engranajes (T-073, ADR-0031): la moneda permanente de los artilugios de Ada, aparte de las semillas.
+- `immunity.ts`: Inmunidad a efectos (T-088): lo que el fuego y el hielo no les hacen a los enemigos de un brote.
 - `infusion.ts`: Lo que dejan el fuego y el hielo al dar a un enemigo (T-004, T-005): la quemadura y la ralentizacion de cada semilla infundida y de cada mina, y como se suman al llegar (T-084: por partes, hasta la entera).
 - `lanePath.ts`: Lo sembrado en el camino de un carril (T-024): escudos, ondas, saltos, escupitajos y mordiscos.
 - `levels.ts`: Regla de los niveles (T-035): todo lo que tiene nivel (disparadoras, enemigos, poderes y el nivel base) da premio cada `LEVEL_MILESTONES.every` niveles.
@@ -299,6 +300,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `random.ts`: Aleatorio con semilla para el arte (ADR-0004): el decorado y el suelo salen igual en cada partida y en cada equipo.
 - `refuge.ts`: Refugio del Invernadero en la escena (T-036): `createRefuge` monta las capas y animaciones del decorado de noche (estrellas, nubes, lluvia de bits, el gusano que pasa por fuera) con los niveles graficos.
 - `refugeArt.ts`: El refugio del Invernadero (T-036, LP-01): el invernadero atrincherado de noche.
+- `resistArt.ts`: Arte de la inmunidad (T-088, IE-04): el copo que se parte contra una tropa a la que el hielo no frena, en dos mitades con el borde roto en zigzag.
+- `resistView.ts`: La inmunidad en pantalla (T-088, IE-04): la primera vez que un enemigo resiste un efecto (evento `resisted`), un copo sale contra el, se parte en dos y las mitades caen, y sube la palabra "Inmune".
 - `scenery.ts`: Escenario (T-054): donde se juega un brote.
 - `sceneryArt.ts`: Pintores del escenario de siempre, sin Phaser: cielo, sol, nubes, pajaros, copa del arbol, hojas, matas y flores.
 - `shaderWarmup.ts`: Compila en la carga los shaders del lote de imagenes de Phaser para cada numero de texturas (T-060, C2).

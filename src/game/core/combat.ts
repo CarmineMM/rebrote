@@ -19,7 +19,8 @@ import { cutRound, emptyStatue } from './statueTopple';
 import { startRetreat, stepRetreat, type Retreat } from './morrisRetreat';
 import { isSmelterEnraged, marchGuard, newSmelter, smelts, stepSmelter, type Guard, type Smelter } from './smelter';
 import { troopVariant } from './variants';
-import { bulletEffect, mineBlast, refreshBurn, refreshSlow, type Burn, type BulletEffect, type Slow } from './infusion';
+import { applyEffect, immunitiesOf, type StatusEffect } from './immunity';
+import { bulletEffect, mineBlast, type Burn, type BulletEffect, type Slow } from './infusion';
 
 export { bulletEffect, mineBlast, refreshBurn, refreshSlow, type Burn, type BulletEffect, type Slow } from './infusion';
 
@@ -102,6 +103,8 @@ export interface Enemy {
   readonly burn: Burn | null;
   /** Ralentizacion activa, o null si va a su velocidad. Convive con la quemadura. */
   readonly slow: Slow | null;
+  /** Efectos a los que ya se vio que es inmune (T-088, `applyEffect`): cada uno se cuenta una vez por enemigo. */
+  readonly resisted: readonly StatusEffect[];
   /**
    * Velocidad respecto a la de su tipo: mas de 1 si lo acelero Creeper (T-008, rondas 8 y 9 y sus copias), o Morris tras su
    * retirada (T-051, `MORRIS.retreat.rush`).
@@ -225,12 +228,6 @@ type Mutable<T> = { -readonly [K in keyof T]: T[K] };
  */
 export function bulletDamage(shooter: Shooter): number {
   return (SHOOTER.damage * impactMultiplier(shooter)) / shooter.cannons;
-}
-
-/** Aplica a un enemigo lo que deja una bala infundida al impactar. */
-function applyBulletEffect(enemy: Mutable<Enemy>, effect: BulletEffect | null): void {
-  if (effect?.element === 'fire') enemy.burn = refreshBurn(enemy.burn, effect.burn);
-  else if (effect?.element === 'ice') enemy.slow = refreshSlow(enemy.slow, effect.slow, ICE.bulletSlowStacks);
 }
 
 /** Tiempo entre disparos: el base de la disparadora, mas corto con cada nivel. */
@@ -396,7 +393,7 @@ export function newEnemy(
   // Un jefe que espera en el tablero y sale sin pasar por dormido (en pruebas, o si su ronda llega sin el) sale ya despierto.
   const statue = sleepsOnBoard(kind) ? awakeStatue(kind, enemyMaxHp(kind), 0, { lane, col: Math.max(0, Math.min(BOARD.columns - 1, Math.floor(x))) }) : null;
   const smelter = smelts(kind) ? newSmelter(lane, x) : null;
-  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null };
+  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null };
 }
 
 /** ¿Avanza a saltos (T-038, `HOP.kinds`)? El Skipper y Brain (T-039). */
@@ -616,6 +613,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   const fallen: Enemy[] = [];
   /** A quien alcanzo la explosion de una mina o de la granada, y lo que lo descubre (Brain, T-039, BR-04). */
   const blasted = new Map<number, number>();
+  const immuneTo = immunitiesOf(state);
   /** Un jefe dormido en el tablero se vacio: vuelve lleno y paga (MI-03, ML-05); antes de la ronda final lo tumba (T-061). */
   let toppled = false;
   const refill = (e: Mutable<Enemy>) => {
@@ -865,7 +863,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
         return;
       }
       lane[col] = null;
-      explode(sown, cell, enemies, events, fall, blasted);
+      explode(sown, cell, enemies, events, fall, blasted, immuneTo);
     }),
   );
 
@@ -900,7 +898,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       // El escudo del Brick (T-079, BK-05) para la mitad del golpe; lo que deja la semilla le llega entero.
       const damage = seedDamage(target, bullet.damage);
       target.hp -= damage;
-      applyBulletEffect(target, bullet.effect);
+      applyEffect(target, bullet.effect, ICE.bulletSlowStacks, immuneTo, events);
       events.push({ type: 'hit', bulletId: bullet.id, enemyId: target.id, damage, shielded: damage < bullet.damage, at: { x: Math.max(from, enemyFront(target)), y: bullet.lane + 0.5 } });
       if (target.hp <= 0) fall(target);
     } else if (to > BOARD.columns) {
@@ -1057,6 +1055,7 @@ function explode(
   events: CombatEvent[],
   fall: (e: Enemy, mayClone: boolean) => void,
   blasted: Map<number, number>,
+  immuneTo: readonly StatusEffect[],
 ): void {
   const hit = enemies.filter((e) => e.hp > 0 && !isOutOfReach(e) && distanceToCell(e, cell) <= MINE.blastRadius);
   const { damage, slow } = mineBlast(mine.element);
@@ -1065,7 +1064,7 @@ function explode(
   for (const e of hit) {
     markBlasted(blasted, e, blastRevealMs(mine.element));
     e.hp -= damage;
-    if (slow) e.slow = refreshSlow(e.slow, slow);
+    if (slow) applyEffect(e, { element: 'ice', slow }, 1, immuneTo, events);
     if (e.hp > 0) continue;
     const mayClone = leavesClone(e) && clones < CLONE.maxPerBlast;
     if (mayClone) clones++;

@@ -672,3 +672,41 @@ describe('brote 8: Code Red, la marea (T-087)', () => {
     });
   }
 });
+
+/**
+ * Hielo contra fuego en el brote 8 (T-088): el mismo bot con las dos columnas de fuego o las dos de hielo, con la inmunidad del
+ * brote y sin ella (como si el hielo frenara). Se anota, no se exige ganar. Lo que da esta en `docs/specs/12-brote-8-code-red.md`.
+ */
+describe('brote 8: hielo contra fuego (T-088)', () => {
+  /** Juega con la inmunidad del brote 8 quitada. */
+  function withoutImmunity<T>(run: () => T): T {
+    const script = outbreakScript('codeRed') as { immuneTo?: OutbreakScript['immuneTo'] };
+    const { immuneTo } = script;
+    script.immuneTo = [];
+    try {
+      return run();
+    } finally {
+      script.immuneTo = immuneTo;
+    }
+  }
+  for (const element of ['fire', 'ice'] as const) {
+    for (const immune of [true, false]) {
+      for (const baseLevel of [4, 5, 6]) {
+        it(`${element}, ${immune ? 'inmunes' : 'sin inmunidad'}, nivel base ${baseLevel} (se anota)`, () => {
+          const style: BotStyle = { ...AREA_STRONG, name: `todo ${element}`, elements: [element, element] };
+          const research: readonly ResearchId[] = baseLevel > 5 ? ['level10'] : [];
+          const all = () =>
+            Array.from({ length: TIDE_RUNS }, (_, i) => shuffledTide(4000 + i, () => simulate('codeRed', style, 1000 + i, baseLevel, NO_UPGRADES, research)));
+          const results = immune ? all() : withoutImmunity(all);
+          const wins = results.filter((r) => r.outcome === 'won').length;
+          const mean = (list: readonly number[]) => list.reduce((a, b) => a + b, 0) / list.length;
+          console.log(
+            `codeRed · ${style.name} · ${immune ? 'inmunes' : 'sin inmunidad'} · nivel base ${baseLevel}: ${wins} de ${results.length} ganadas · ` +
+              `${Math.round(mean(results.map((r) => r.lives)) * 10) / 10} vidas de media · ronda ${Math.round(mean(results.map((r) => r.round)) * 10) / 10} de media · ${minutes(mean(results.map((r) => r.timeMs)))} min`,
+          );
+          expect(results.every((r) => r.outcome !== 'timeout')).toBe(true);
+        });
+      }
+    }
+  }
+});

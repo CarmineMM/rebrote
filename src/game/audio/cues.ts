@@ -64,6 +64,7 @@ const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grena
  *   que se rompe a mordiscos suena a madera que se parte, como el muro.
  * - El Brick (T-079): la semilla que para su escudo suena a chapa, sea del elemento que sea, y al caer suena su escudo de
  *   bruces. Sus pisadas, aparte (`brickSteps`).
+ * - La inmunidad (T-088): la primera semilla o mina de hielo que resiste cada enemigo suena a hielo que rebota y se parte.
  * - Chernobyl (T-080): un siseo de metal al rojo al empezar a fundir y el crujido con siseo de enfriarse de la casilla que
  *   queda fundida (lo que se perdia en ella suena aparte, con su `plantDestroyed`), desde su columna; el yunque al forjar un
  *   Brick de su guardia, el rugido del horno al enfurecerse y su derrota, desde donde esta. Sus pisadas y el crepitar
@@ -105,6 +106,9 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         cues.push(at(event.shielded ? 'brickBlock' : element === null && armored ? 'hitArmor' : HIT_OF[element ?? 'none'], event.at.x));
         break;
       }
+      case 'resisted':
+        cues.push(at('resist', event.at.x));
+        break;
       case 'bite':
         cues.push(at(hitOn(event.cell, 'bite'), event.cell.col + 0.5));
         break;

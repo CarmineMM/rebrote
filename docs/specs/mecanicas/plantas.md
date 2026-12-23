@@ -73,6 +73,7 @@ Decisiones O-01 a O-11 cerradas el 22 nov 2026 (O-04 a O-06 cambiadas por Carmin
 - **Un enemigo frenado** avanza y muerde más despacio, en la misma proporción.
 - **Nunca baja:** si lo que ya frena es más fuerte que lo que trae lo que llega, sigue como estaba: una semilla no acorta ni alarga lo que frena una mina. Si no, sube (la mina, de golpe; la semilla, su tercio) y la duración empieza entera.
 - Un enemigo puede ir quemado y frenado a la vez: los dos efectos conviven.
+- **En el brote 8 no frena a nadie (T-088):** sus enemigos son inmunes. La semilla sigue haciendo su daño y la mina estalla sin efecto; el muro de hielo para como siempre. Regla en `enemigos.md` ("Inmunidad a efectos").
 - Los valores están como PROVISIONAL en `ICE` de `balance.ts`.
 
 ### Fusionar

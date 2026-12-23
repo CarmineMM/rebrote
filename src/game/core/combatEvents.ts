@@ -5,6 +5,7 @@
 import type { BoardPoint, Cell } from './board';
 import type { Bullet, Enemy, EnemyKind, Spit, Verse } from './combat';
 import type { Bolt } from './gadgets';
+import type { StatusEffect } from './immunity';
 import type { MineElement } from './plants';
 
 /** Lo que paso durante un paso. La vista lo anima; la regla ya esta aplicada en el estado. */
@@ -16,6 +17,11 @@ export type CombatEvent =
    * del golpe: la vista la hace rebotar.
    */
   | { readonly type: 'hit'; readonly bulletId: number; readonly enemyId: number; readonly damage: number; readonly shielded: boolean; readonly at: BoardPoint }
+  /**
+   * Un enemigo resiste por primera vez un efecto al que es inmune (T-088): una semilla o una mina no lo quema o no lo frena. Una vez
+   * por enemigo y efecto (`Enemy.resisted`); el dano le llega igual, con su `hit`. `at`, el centro de su cuerpo.
+   */
+  | { readonly type: 'resisted'; readonly enemyId: number; readonly effect: StatusEffect; readonly at: BoardPoint }
   | { readonly type: 'bulletGone'; readonly bulletId: number }
   /** La ballesta (T-064) dispara un virote; ya en `MatchState.bolts`. */
   | { readonly type: 'boltShot'; readonly cell: Cell; readonly bolt: Bolt }

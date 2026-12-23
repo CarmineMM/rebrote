@@ -413,6 +413,14 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [rpg('metalPot3', { rate: 0.6 }), impact('impactPlate_heavy_004', { delayMs: 90, rate: 0.8 })],
     ],
   },
+  resist: {
+    about: 'El hielo no frena a una tropa inmune (T-088): un toc de cristal que rebota y se parte',
+    pick: [impact('impactGlass_light_002', { rate: 1.25 }), impact('impactPlate_light_001', { rate: 1.5, gainDb: -12 }), ui('glass_002', { delayMs: 70, rate: 1.3, gainDb: -8 })],
+    alternatives: [
+      [impact('impactGlass_medium_003', { rate: 1.3, lengthMs: 320, fadeOutMs: 160 }), impact('impactTin_medium_001', { gainDb: -14 })],
+      [ui('glass_006', { rate: 0.75 }), impact('impactGlass_light_004', { delayMs: 60, gainDb: -4 })],
+    ],
+  },
   elkClonerTalk: {
     about: 'Elk Cloner suelta una rima en su bocadillo de pergamino (T-026): dos pitidos de Apple II',
     pick: sfxr('chirp'),

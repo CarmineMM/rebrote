@@ -8,6 +8,7 @@
 import { BOARD, SHIELD } from '../../config/balance';
 import { enemyMaxHp, isEnraged, newEnemy, type Enemy } from '../../core/combat';
 import { coveredIds } from '../../core/cover';
+import { immunitiesOf } from '../../core/immunity';
 import { crossbowAt, iceAt, mineAt, plantAt, wallAt, type MatchState } from '../../core/match';
 import { outbreakScript } from '../../core/outbreaks';
 import { infuseFeature, isBossPreparing, isUnlocked, levelCap } from '../../core/rounds';
@@ -55,12 +56,12 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
   if (target.kind === 'enemy' || target.kind === 'omen') {
     const enemy = target.kind === 'omen' ? preparingBoss(match) : match.enemies.find((e) => e.id === target.id);
     if (!enemy) return null;
-    data = enemyInfo(enemy, match.overload, coveredIds(match.enemies).has(enemy.id));
+    data = enemyInfo(enemy, match.overload, coveredIds(match.enemies).has(enemy.id), immunitiesOf(match));
     subject = { kind: 'enemy', enemy: enemy.kind, level: enemy.level, enraged: isEnraged(enemy), hasted: enemy.haste > 1, clone: enemy.clone, variant: enemy.variant, awake: enemy.statue?.awake };
   } else if (target.kind === 'plant') {
     const plant = plantAt(match, target.cell);
     if (!plant) return null;
-    data = shooterInfo(plant, target.cell, isUnlocked(match, 'levelUp') ? levelCap(match) : null, match.baseLevel);
+    data = shooterInfo(plant, target.cell, isUnlocked(match, 'levelUp') ? levelCap(match) : null, match.baseLevel, immunitiesOf(match));
     const { cannons, element, level } = plant.shooter;
     subject = { kind: 'shooter', cannons, element, level, baseLevel: match.baseLevel };
   } else if (target.kind === 'wall') {
@@ -86,7 +87,7 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
   } else {
     const mine = mineAt(match, target.cell);
     if (!mine) return null;
-    data = mineInfo(mine, target.cell);
+    data = mineInfo(mine, target.cell, immunitiesOf(match));
     subject = { kind: 'mine', element: mine.element, armed: mine.fuseMs !== null };
   }
   return { data, subject };

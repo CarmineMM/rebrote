@@ -167,6 +167,7 @@ import {
 } from './morrisArt';
 import { registerMelissaTextures, registerStatueTextures } from './sleeperTextures';
 import { registerBrickTextures } from './brickTextures';
+import { registerResistTextures } from './resistArt';
 import { registerChernobylTextures } from './chernobylTextures';
 
 /**
@@ -705,6 +706,7 @@ export function registerTextures(scene: Phaser.Scene, scale = 1, look: CrossbowL
   // Poderes (T-021): la granada y los bloques del muro de hielo; los ingenios de Ada (T-081), en `deviceArt.ts`.
   for (const lit of [false, true]) paint(lit ? TEX.grenade.lit : TEX.grenade.idle, GRENADE_SIZE.width, GRENADE_SIZE.height, (ctx) => paintGrenade(ctx, lit));
   registerDeviceTextures(paint);
+  registerResistTextures(paint);
   paint(TEX.aril, ARIL_SIZE.width, ARIL_SIZE.height, paintAril);
   for (const wear of ICE_WEARS) paint(iceBlockTexture(wear), ICE_BLOCK_SIZE.width, ICE_BLOCK_SIZE.height, (ctx) => paintIceBlock(ctx, wear));
   for (const element of Object.keys(TEX.mine) as MineElement[]) {
@@ -718,9 +720,7 @@ export function registerTextures(scene: Phaser.Scene, scale = 1, look: CrossbowL
   for (let tier = 1; tier <= GARDEN_TIERS; tier++) {
     for (const part of GARDEN_PARTS) paint(levelGardenTexture(tier, part), GARDEN.width, GARDEN.height, (ctx) => paintGardenPiece(ctx, tier, part));
   }
-  paint(TEX.seed, SEED_SIZE.width, SEED_SIZE.height, paintSeed);
-  paint(TEX.fireSeed, SEED_SIZE.width, SEED_SIZE.height, paintFireSeed);
-  paint(TEX.iceSeed, SEED_SIZE.width, SEED_SIZE.height, paintIceSeed);
+  for (const [key, seed] of [[TEX.seed, paintSeed], [TEX.fireSeed, paintFireSeed], [TEX.iceSeed, paintIceSeed]] as const) paint(key, SEED_SIZE.width, SEED_SIZE.height, seed);
   const { head, segment } = WORM_SIZE;
   paint(TEX.wormHead, head.width, head.height, (ctx) => paintWormHead(ctx, 'idle', WORM_PALETTES.worm));
   paint(TEX.wormHeadBite, head.width, head.height, (ctx) => paintWormHead(ctx, 'bite', WORM_PALETTES.worm));

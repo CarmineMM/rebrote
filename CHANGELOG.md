@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.31.11 | 23 dic 2026 | T-088 | A las tropas del brote 8 el hielo no las frena: un copo se rompe contra ellas y dice "Inmune", la carta de hielo lleva un copo tachado y las fichas lo cuentan. El muro de hielo sigue parando. |
 | 0.31.10 | 23 dic 2026 | T-087 | El brote 8, Code Red, en preparación (`?brote=8`): 8 rondas de gusanos, acorazados y Bricks de nivel 5, en granate. Vuelve la sobrecarga, que aquí se llena con 14 enemigos, y sus tropas corren más desde la ronda 4. Aún no está en la ruta. |
 | 0.31.9 | 22 dic 2026 | — | El semillero da 95 semillas por superviviente y ronda superada (antes, 115). El banco del taller da 3 engranajes por superviviente y ronda superada (antes, 1 por cada 3 rondas), y en su caja caben 200 (antes, 20). |
 | 0.31.8 | 21 dic 2026 | — | Investigar "Disparadoras hasta el nivel 10" cuesta 5000 semillas (antes, 3000). Quien ya la tiene no paga nada. |

@@ -9,6 +9,7 @@
  */
 import { BOARD, CROSSBOW, ENEMIES, LIMITS, LIVES } from './config/balance';
 import type { Burn, Enemy, Hop, Jump, Recital, Slow, Statue } from './core/combat';
+import { isStatusEffect } from './core/immunity';
 import type { Retreat } from './core/morrisRetreat';
 import type { MatchState, Sown } from './core/match';
 import { isOutbreakId, roundCount, type OutbreakId } from './core/outbreaks';
@@ -64,8 +65,9 @@ export const SAVE_KEY = 'partida';
  * La 30 (0.30.24), si el brote ya se habia vuelto a ganar (`MatchSeeds.replayed`).
  * La 31 (0.31.0), los niveles de los ingenios: el de su hueco en el panel y lo que pinchan los abrojos (`Caltrops.dps`).
  * La 32 (0.31.5) no cambia la forma: los niveles de los enemigos cambian de escala, y los de una guardada de antes serian mas fuertes.
+ * La 33 (T-088), los efectos que ya se vio que no le hacen nada a cada enemigo (`Enemy.resisted`).
  */
-export const SAVE_VERSION = 32;
+export const SAVE_VERSION = 33;
 
 export interface SavedGame {
   readonly version: number;
@@ -279,6 +281,8 @@ function isEnemy(value: unknown): value is Enemy {
     isNullOr(value.attackMs, isNumber) &&
     isNullOr(value.burn, isBurn) &&
     isNullOr(value.slow, isSlow) &&
+    Array.isArray(value.resisted) &&
+    value.resisted.every(isStatusEffect) &&
     isNumber(value.haste) &&
     value.haste > 0 &&
     isInt(value.level, 1) &&

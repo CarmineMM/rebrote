@@ -35,6 +35,37 @@ describe('la ficha de informacion (T-010, T-059)', () => {
     expect(info?.subject).toMatchObject({ kind: 'enemy', enemy: 'worm', level: enemy.level });
   });
 
+  it('en el brote 8 la tropa dice que es inmune, y la disparadora y la mina de hielo, que no frenan (T-088)', () => {
+    const t = text().info;
+    const iced = (outbreak: OutbreakId) => {
+      const plantCell = { lane: 1, col: 2 };
+      const mineCell = { lane: 2, col: 3 };
+      const start = spawnEnemy(createMatch(5000, 0, outbreak), 'worm', 0, 8);
+      const match = playCard(playCard(playCard(start, 'shooter', plantCell), 'ice', plantCell), 'ice', mineCell);
+      const data = [infoOf(match, { kind: 'enemy', id: match.enemies[0].id }), infoOf(match, { kind: 'plant', cell: plantCell }), infoOf(match, { kind: 'mine', cell: mineCell })];
+      return data.map((info) => info?.data);
+    };
+    const [enemy, plant, mine] = iced('codeRed');
+    expect(enemy?.tags.map((tag) => tag.text)).toContain(t.tags.immune.slow);
+    for (const data of [plant, mine]) expect(data?.stats).toContainEqual({ label: t.stats.slows, value: t.stats.slowNone, note: t.stats.slowNoneNote });
+    expect(plant?.about).not.toBe(t.shooter.about.ice);
+
+    const [before, plantBefore, mineBefore] = iced('chernobyl');
+    expect(before?.tags.map((tag) => tag.text)).not.toContain(t.tags.immune.slow);
+    for (const data of [plantBefore, mineBefore]) expect(data?.stats.find((stat) => stat.label === t.stats.slows)?.value).not.toBe(t.stats.slowNone);
+    expect(plantBefore?.about).toBe(t.shooter.about.ice);
+  });
+
+  it('la ficha del Brick solo dice que el hielo le llega entero donde el hielo frena (T-088)', () => {
+    const iced = (outbreak: OutbreakId) => {
+      const match = spawnEnemy(createMatch(0, 0, outbreak), 'brick', 0, 8);
+      const data = infoOf(match, { kind: 'enemy', id: match.enemies[0].id })?.data;
+      return /hielo/.test(`${data?.about} ${data?.stats.map((stat) => stat.note).join(' ')}`);
+    };
+    expect(iced('chernobyl')).toBe(true);
+    expect(iced('codeRed')).toBe(false);
+  });
+
   it('el jefe que se prepara a la derecha tiene ficha antes de salir: entero, sin nivel propio y con lo que cuenta Boxer', () => {
     const preparing = OUTBREAKS.filter((outbreak) => isOutbreakReady(outbreak.id) && outbreak.boss && firstPreparing(outbreak.id) >= 0);
     expect(preparing.map((outbreak) => outbreak.boss)).toEqual(expect.arrayContaining(['creeper', 'elkCloner', 'brain', 'morris', 'chernobyl']));

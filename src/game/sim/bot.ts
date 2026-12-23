@@ -97,6 +97,11 @@ export interface BotStyle {
   readonly crossbows?: boolean;
   /** Los ingenios de Ada (T-081): la partida trae la rueda y los abrojos y los usa en el ataque (`deviceBot.ts`). */
   readonly devices?: boolean;
+  /**
+   * El elemento de la primera y la segunda columna (T-088), que infunde en cuanto cada planta tiene sus canones. Sin el, fuego en
+   * la primera y hielo en la segunda, y solo con todas sus columnas ya montadas.
+   */
+  readonly elements?: readonly [CardId, CardId];
 }
 
 /**
@@ -434,12 +439,13 @@ function build(style: BotStyle): Move {
   };
 }
 
-/** Fuego en la primera columna y hielo en la segunda, cuando ya tienen sus canones. */
+/** Fuego en la primera columna y hielo en la segunda (o lo que diga `elements`), cuando ya tienen sus canones. */
 function infuseFront(style: BotStyle): Move {
   return (state) => {
+  const [first, second] = style.elements ?? ['fire', 'ice'];
   const plan: Array<[number, CardId]> = [
-    [0, 'fire'],
-    [1, 'ice'],
+    [0, first],
+    [1, second],
   ];
   for (const [col, card] of plan) {
     for (let lane = 0; lane < BOARD.lanes; lane++) {
@@ -550,6 +556,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
     crossbowRow(style),
     ...(style.areaEarly ? [areaMines(style)] : []),
     ...(shieldsReady ? [hiddenDoor(style)] : []),
+    ...(style.elements ? [infuseFront(style)] : []),
     build(style),
     infuseFront(style),
     ...(shieldsReady ? [allWalls(style)] : []),

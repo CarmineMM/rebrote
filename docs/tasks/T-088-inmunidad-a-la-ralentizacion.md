@@ -1,6 +1,6 @@
 # [Mecánica] Inmunidad a efectos: tropas a las que el hielo no frena
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.31.11)
 - **Prioridad:** Media
 - **Tamaño estimado:** S/M (orientativo)
 - **Depende de:** T-087
@@ -34,9 +34,9 @@ Hoy (comprobado el 22 dic 2026, en 0.31.9):
 
 **No incluye:** que el jefe la pierda en la bajamar (T-089); inmunidad a la quemadura (solo se deja preparada); que una tropa suelta sea inmune y las demás no; cambiar los números del hielo.
 
-## 4. Decisiones pendientes
+## 4. Decisiones (cerradas)
 
-Cerrado por Carmine el 22 dic 2026: en el brote 8 las tropas son inmunes a la ralentización.
+Cerrado por Carmine el 22 dic 2026: en el brote 8 las tropas son inmunes a la ralentización. El 23 dic 2026 cerró las cinco con la recomendación, la a); en IE-04, "la primera vez de cada tropa" es una vez por enemigo.
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
@@ -50,32 +50,32 @@ Cerrado por Carmine el 22 dic 2026: en el brote 8 las tropas son inmunes a la ra
 
 ### Regla
 
-- [ ] En el brote 8, una semilla de hielo hace su daño y no frena; la quemadura funciona igual.
-- [ ] Una mina de hielo estalla, deja la casilla libre y no frena a nadie (IE-02).
-- [ ] El muro de hielo se porta como en los demás brotes (IE-03).
-- [ ] Las tropas inmunes muerden y avanzan a su paso entero con cualquier cantidad de hielo.
-- [ ] En los brotes 1 a 7 no cambia nada, también al rejugarlos con el 8 vencido (regla 15; hay test).
-- [ ] Un brote dice a qué es inmune con una lista de efectos. Un test prueba la regla con la quemadura, aunque ningún brote la use.
+- [x] En el brote 8, una semilla de hielo hace su daño y no frena; la quemadura funciona igual.
+- [x] Una mina de hielo estalla, deja la casilla libre y no frena a nadie (IE-02).
+- [x] El muro de hielo se porta como en los demás brotes (IE-03).
+- [x] Las tropas inmunes muerden y avanzan a su paso entero con cualquier cantidad de hielo.
+- [x] En los brotes 1 a 7 no cambia nada, también al rejugarlos con el 8 vencido (regla 15; hay test).
+- [x] Un brote dice a qué es inmune con una lista de efectos. Un test prueba la regla con la quemadura, aunque ningún brote la use.
 
 ### Se ve, se oye y se cuenta
 
-- [ ] La primera semilla de hielo que da a cada tropa enseña lo de IE-04. No se repite en cada impacto.
-- [ ] El tinte azul del frenado no sale nunca en una tropa inmune.
-- [ ] La carta de hielo lleva la marca de IE-05 solo en brotes con esa inmunidad.
-- [ ] La ficha del enemigo dice "Inmune a la ralentización". La de la disparadora y la mina de hielo, que en este brote no frenan.
-- [ ] El aviso de la ronda 1 lo cuenta junto a la barra, en una frase cada cosa.
-- [ ] Un sonido corto de rebote, con alternativas en el laboratorio (regla 10), que no suena más de una vez cada pocas décimas aunque den veinte semillas.
-- [ ] Respeta los niveles gráficos: en Bajo queda la palabra, sin trozos de copo.
+- [x] La primera semilla de hielo que da a cada tropa enseña lo de IE-04. No se repite en cada impacto.
+- [x] El tinte azul del frenado no sale nunca en una tropa inmune.
+- [x] La carta de hielo lleva la marca de IE-05 solo en brotes con esa inmunidad.
+- [x] La ficha del enemigo dice "Inmune a la ralentización". La de la disparadora y la mina de hielo, que en este brote no frenan.
+- [x] El aviso de la ronda 1 lo cuenta junto a la barra, en una frase cada cosa.
+- [x] Un sonido corto de rebote, con alternativas en el laboratorio (regla 10), que no suena más de una vez cada pocas décimas aunque den veinte semillas.
+- [x] Respeta los niveles gráficos: en Bajo queda la palabra, sin trozos de copo.
 
 ### Calidad
 
-- [ ] La regla va en un archivo propio de `core`, pura y con test. `combat.ts` no crece.
-- [ ] Si cambia la forma de la partida guardada, sube `SAVE_VERSION` (regla 8).
-- [ ] La simulación compara un bot de hielo y uno de fuego en el brote 8.
-- [ ] Textos en español e inglés (regla 6): "Inmune", *Immune*.
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] La regla va en un archivo propio de `core`, pura y con test. `combat.ts` no crece.
+- [x] Si cambia la forma de la partida guardada, sube `SAVE_VERSION` (regla 8).
+- [x] La simulación compara un bot de hielo y uno de fuego en el brote 8.
+- [x] Textos en español e inglés (regla 6): "Inmune", *Immune*.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -101,3 +101,12 @@ Cerrado por Carmine el 22 dic 2026: en el brote 8 las tropas son inmunes a la ra
 4. Lanzar el muro de hielo.
 5. Tocar un gusano y leer su ficha.
 6. `?brote=1`: el hielo frena como siempre.
+
+## 9. Cómo quedó
+
+- **Regla** en `src/game/core/immunity.ts`: `immunitiesOf` dice a qué es inmune la partida y `applyEffect` es el único camino por el que la quemadura y la ralentización llegan a un enemigo. `Enemy.resisted` apunta lo ya enseñado; `SAVE_VERSION` 33.
+- **Vista:** `resistArt.ts` y `resistView.ts`. Se ve también en el catálogo de tropas, con el botón "Hielo" en el brote 8.
+- **La ficha del Brick** no nombra el hielo en este brote: decía que le llegaba entero.
+- **En pantalla compacta,** la línea de la carta baja por debajo de "Empieza en" y espera a que se vaya el aviso de la ronda.
+- **Simulación** en la spec 12: con nivel base 5, todo fuego gana 20 de 20 y todo hielo, 12 de 20.
+- **Queda en manos de Carmine** elegir de oído el sonido `resist`, con sus alternativas en `/tests/sonidos.html`.

@@ -158,6 +158,8 @@ import { stressMatch } from './board/stress';
 import { SmelterStage, moltenLabelAt, relocateTexts } from './board/smelterStage';
 import { DeviceStage } from './board/deviceStage';
 import { caltropsAt } from '../core/devices';
+import { immunitiesOf } from '../core/immunity';
+import { showResisted } from '../view/resistView';
 import { aimGrenade, aimIceWall } from './board/powerAim';
 import { SleeperStage } from './board/sleepers';
 import { cellKey, infoKey, keyCell, sameCell, type InfoTarget, type PlantDrag, type PlantPress, type Relocation, type SownInfoKind } from './board/state';
@@ -1000,7 +1002,7 @@ export class BoardScene extends Phaser.Scene {
   /** La regla ya esta aplicada en el estado; aqui solo se anima. */
   private showEvent(event: CombatEvent): void {
     // Lo de Chernobyl (T-080) lo anima `SmelterStage`, que saca tambien el Brick que forja; lo de los ingenios (T-081), `DeviceStage`.
-    if (this.smelter?.combatEvent(event) || this.devices?.combatEvent(event)) return;
+    if (this.smelter?.combatEvent(event) || this.devices?.combatEvent(event) || showResisted(this, this.fx, event)) return;
     switch (event.type) {
       case 'shot': {
         const plant = this.plantViews.get(cellKey(event.cell));
@@ -1107,14 +1109,10 @@ export class BoardScene extends Phaser.Scene {
         this.mineViews.get(key)?.explode();
         this.mineViews.delete(key);
         this.plantLostDuringDrag(event.cell);
-        // La de fuego sacude a los alcanzados; la de hielo los deja tiesos y tiritando, con un temblor mas corto.
-        if (event.element === 'fire') {
-          event.enemyIds.forEach((id) => this.wormViews.get(id)?.blasted());
-          this.cameras.main.shake(180, 0.0035);
-        } else {
-          event.enemyIds.forEach((id) => this.wormViews.get(id)?.frosted());
-          this.cameras.main.shake(120, 0.002);
-        }
+        // La de fuego sacude a los alcanzados; la de hielo los deja tiesos y tiritando (T-088: a los inmunes, nada), con un temblor mas corto.
+        const fire = event.element === 'fire';
+        if (fire || !immunitiesOf(this.match).includes('slow')) event.enemyIds.forEach((id) => this.wormViews.get(id)?.[fire ? 'blasted' : 'frosted']());
+        this.cameras.main.shake(fire ? 180 : 120, fire ? 0.0035 : 0.002);
         this.refreshHighlight();
         break;
       }

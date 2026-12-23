@@ -1,6 +1,6 @@
 # Mecánicas: enemigos
 
-Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Las tropas, su nivel, su fuerza y la sobrecarga del brote 4.
+Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Las tropas, su nivel, su fuerza, la sobrecarga (brotes 4 y 8) y la inmunidad a efectos (brote 8).
 
 ### Enemigos (T-007)
 - **Gusano acorazado (desde la ronda 3, T-009):** muerde como el gusano, con cuatro veces su vida y más lento.
@@ -47,7 +47,7 @@ Decisiones LK-02 a LK-09 cerradas por Carmine el 22 nov 2026 con la recomendaci�
 ### El Brick y la columna (T-079)
 Decisiones BK-01 y BK-03 a BK-06 cerradas por Carmine el 16 dic 2026 con la recomendación; BK-02 (su aspecto), en la galería `/proposals/bichos.html`. La tropa nueva del brote 7, la primera desde el brote 3. Los valores están como PROVISIONAL en `ENEMIES.brick`, `BRICK` y `COVER` de `balance.ts`; las reglas, en `src/game/core/cover.ts`. Diseño del brote en `11-brote-7-chernobyl.md`.
 - **El Brick (BK-01):** un bicho lentísimo que camina detrás de una plancha de hierro. 1000 de vida, 0,08 casillas/s (unos 2 minutos en cruzar el jardín), 20 de mordisco por segundo y 40 monedas, en el nivel 1. En el brote 7 sale siempre en el nivel 4 (3868 de vida). Muerde lo sembrado como un gusano. No se oculta, no salta y no deja copia (BK-06).
-- **Su escudo (BK-05):** va delante, así que las semillas, que siempre le llegan de frente, le quitan la mitad de su daño (`BRICK.seedShare`). Lo que deja la semilla le llega entero: la de fuego lo quema y la de hielo lo frena como a cualquiera. El virote, la quemadura, las minas, la granada y el muro de hielo no miran el escudo. El escudo no se rompe ni se le quita.
+- **Su escudo (BK-05):** va delante, así que las semillas, que siempre le llegan de frente, le quitan la mitad de su daño (`BRICK.seedShare`). Lo que deja la semilla le llega entero: la de fuego lo quema y la de hielo lo frena como a cualquiera (en el brote 8, el hielo no: es inmune, T-088). El virote, la quemadura, las minas, la granada y el muro de hielo no miran el escudo. El escudo no se rompe ni se le quita.
 - **Ponerse a cubierto (BK-03):** toda tropa que camina y alcanza a un Brick en su carril se queda detrás, pegada a él y a su paso, sin adelantarlo: la columna. Caben varias en fila, cada una detrás de la anterior, y otro Brick que lo alcance se queda detrás del primero. Las copias de los Copycat también, y la que nace donde cayó una que iba a cubierto ya nace en la fila. No se ponen a cubierto el Skipper, que le salta por encima, ni los jefes. La que aún no lo ha alcanzado va a su paso; la que va frenada por el hielo se queda atrás y lo alcanza luego.
 - **Lo primero es el escudo:** mientras el Brick va delante, las semillas le dan a él. El virote le da entero y un tercio a cada una de las 3 siguientes, como a cualquier fila.
 - **Con el Brick mordiendo (BK-04):** las de detrás se paran también, a cubierto; ninguna lo adelanta. El escupidor que va en la fila escupe por encima del escudo si tiene a tiro lo sembrado.
@@ -126,3 +126,13 @@ Decisiones MR-02 a MR-05 cerradas por Carmine el 23 nov 2026 con la recomendaci�
 - **Se ve y se oye:** una barra bajo la ronda (verde, ámbar y roja, con una marca en el 60 %); encendida dice "¡Sobrecarga!", se pone roja y late, y los enemigos llevan las rayas del acelerado. Suena una alarma al encenderse y un respiro al apagarse. Debajo, durante la ronda 1 y unos segundos la primera vez que se llena, una línea: "Si la barra se llena, todos corren más. ¡Limpia el césped!". La ficha de un enemigo acelerado por ella lo dice.
 - Solo la tienen los brotes 4 y 8: en los demás, la barra no sale y no cambia nada.
 - Los valores están como PROVISIONAL en `OVERLOAD` de `balance.ts`; el umbral de cada brote, en `OUTBREAKS`.
+
+### Inmunidad a efectos (T-088)
+Decisiones IE-01 a IE-05 cerradas por Carmine el 23 dic 2026 con la recomendación. Lo nuevo del brote 8. Diseño y simulación en `../12-brote-8-code-red.md`.
+- **Qué es:** un brote dice en su guion a qué efectos son inmunes sus enemigos (`immuneTo` en `OUTBREAKS`, una lista: `slow`, la ralentización, y `burn`, la quemadura). Hoy solo la usa el 8, con `slow`; la quemadura está preparada y probada con test, pero ningún brote la usa.
+- **Quién (IE-01):** todos los enemigos del brote, desde la ronda 1. Se pregunta a la partida (`immunitiesOf`, `src/game/core/immunity.ts`), no a la tropa, para que un jefe pueda quitarla un rato (T-089).
+- **Qué cambia:** la semilla de hielo hace su daño y no frena; la mina de hielo se puede sembrar, estalla, deja la casilla libre y no frena a nadie (IE-02). La quemadura funciona igual.
+- **El muro de hielo sigue parando (IE-03):** es una pared, no un efecto.
+- **Se ve y se oye (IE-04):** la primera vez que cada enemigo lo resiste, un copo se rompe contra él, sale la palabra "Inmune" y suena un rebote corto. No se repite con ese enemigo (`Enemy.resisted`). El tinte azul del frenado no sale nunca.
+- **La carta de hielo avisa (IE-05):** un copo tachado en la esquina durante todo el brote y, con ella cogida, la línea "Aquí el hielo no frena". También lo dicen el aviso de la ronda 1 y las fichas del enemigo, de la disparadora de hielo y de la mina de hielo.
+- **Los brotes 1 a 7 no cambian,** tampoco al rejugarlos con el 8 vencido.

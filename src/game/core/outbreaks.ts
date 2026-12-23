@@ -11,6 +11,7 @@
  */
 import { OUTBREAKS, STARTING_BALANCE_FLOOR } from '../config/balance';
 import type { BossKind, EnemyKind } from './combat';
+import type { StatusEffect } from './immunity';
 import type { Presenter, RoundScript } from './rounds';
 
 /**
@@ -55,6 +56,11 @@ export interface OutbreakScript {
    * el cesped con los que la barra se llena.
    */
   readonly overload?: { readonly fullAt: number };
+  /**
+   * Efectos que no les hacen nada a sus enemigos (T-088, `immunity.ts`): el dano les llega, lo que deja encima no. El 8, a la
+   * ralentizacion, todos y desde la ronda 1 (IE-01). Sin decirlo, a ninguno.
+   */
+  readonly immuneTo?: readonly StatusEffect[];
   /**
    * Premio de estreno (T-047, R9-05): al superar la ronda 1 suma, ademas de lo de la ronda, este % del tope de una ronda,
    * con su azar (`creditRound`). Cuenta como lo de las rondas. Solo el brote 1, que perdio su ronda de repaso: 100, el doble.

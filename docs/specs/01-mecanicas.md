@@ -12,6 +12,7 @@
 | Variante de color | El color con que vuelve una tropa de un brote anterior en el brote que la recluta (T-041): "las tropas de Morris". No es la variante de una disparadora |
 | Reclutar | Lo que hace un brote que saca tropas de los anteriores en vez de traer las suyas (T-041). La ficha dice "Reclutado por Morris" |
 | Sobrecarga | El rasgo del brote 4 (T-042), que vuelve en el 8 con su propio umbral (T-087): una barra que se llena con los enemigos vivos en el césped y, llena, acelera a todos menos al jefe |
+| Inmunidad | Lo que un elemento no les deja a los enemigos de un brote (T-088): en el 8, el hielo no los frena. El daño les llega igual. El jugador lee "Inmune"; en inglés, *Immune* |
 | Muro | El escudo sembrado solo (T-024) |
 | Arrancar | Quitar del tablero una disparadora o un muro y recuperar la mitad de lo gastado en ella (T-046). En inglés, *Uproot*; en el código, `uproot`. No es recolocar: arrancar la quita y devuelve moneda |
 | Invento | Habilidad de un uso que se lanza desde el panel izquierdo: recolocar, granada y muro de hielo (T-021). Los fabrica Patty en su laboratorio. Hasta T-036 se llamaba "poder": en el código sigue siendo `power` |
@@ -93,7 +94,7 @@ Desde T-059 las reglas están partidas por tema en `mecanicas/`. Toda task lee e
 | Tema | Archivo |
 |---|---|
 | Brotes (T-018) y rondas (T-007, T-008, T-009) | `mecanicas/brotes-y-rondas.md` |
-| Enemigos, tropas de los brotes 2 y 3, tropas reutilizadas, nivel y fuerza de los enemigos, sobrecarga | `mecanicas/enemigos.md` |
+| Enemigos, tropas de los brotes 2 y 3, tropas reutilizadas, nivel y fuerza de los enemigos, sobrecarga, inmunidad | `mecanicas/enemigos.md` |
 | Jefes: Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa y Chernobyl (la casilla fundida); las reglas de los que avanzan por el tablero (T-061) y de los que esperan en él (T-065) | `mecanicas/jefes.md` |
 | Infundir, escudo, inventos, fuego, hielo, fusionar, arrancar, nivel y ficha de información | `mecanicas/plantas.md` |
 | Artilugios de Ada: la ballesta (T-064) y sus mejoras (T-073); los ingenios de Ada, la rueda dentada y los abrojos (T-081) | `mecanicas/artilugios.md` |

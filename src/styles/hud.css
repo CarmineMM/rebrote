@@ -261,6 +261,26 @@
 @keyframes flake-spin { to { transform: rotate(360deg); } }
 @keyframes flake-twinkle { from { opacity: 0.85; } to { opacity: 1; } }
 
+/* El hielo que aqui no frena (T-088, IE-05): el copo tachado en la esquina y, con la carta cogida, su linea bajo la bandeja. */
+.card-ice { position: relative; }
+.card-no-slow { position: absolute; top: 2px; right: 2px; width: 19px; height: 19px; }
+.card-slot:has(> .card-note) { position: relative; }
+.card-note {
+  position: absolute; top: calc(100% + 16px); left: 50%; z-index: 1; margin: 0; padding: 4px 11px; border-radius: 10px; transform: translateX(-50%);
+  background: rgba(27, 48, 32, 0.92); border: 1.5px solid rgba(143, 216, 255, 0.55);
+  font-size: 0.8rem; font-weight: 700; color: #f1f7ea; white-space: nowrap; pointer-events: none;
+  animation: card-note-in 0.22s ease-out both;
+}
+@keyframes card-note-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translateX(-50%); } }
+@media (max-width: 860px), (max-height: 560px) {
+  .card-no-slow { top: 1px; right: 1px; width: 14px; height: 14px; }
+  .card-note { top: calc(100% + 9px); padding: 3px 8px; font-size: 0.72rem; }
+  /* En la preparacion, "Empieza en..." baja justo debajo de la bandeja: la linea va debajo de el. Y mientras dura el aviso de la
+     ronda, que cae ahi mismo, espera. */
+  .hud:has(.round-countdown) .card-note { top: calc(100% + 60px); }
+  .hud:has(.round-notice) .card-note { visibility: hidden; }
+}
+
 /* Carta de escudo (T-024): borde y fondo de corteza, y una placa con gorro de musgo que se planta firme sobre el
    montoncito y de vez en cuando se encoge como quien aguanta un golpe. */
 .card-shield { border-color: #d6a45e; background: linear-gradient(180deg, #6b4a2a 0%, #3f2a16 100%); box-shadow: 0 4px 0 #24170b, 0 6px 12px rgba(0, 0, 0, 0.3); }

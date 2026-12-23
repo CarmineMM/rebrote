@@ -16,6 +16,7 @@ Las referencias a "sección N" son a la numeración de antes de partir la guía 
 |---|---|
 | `shot` | La planta retrocede y se aplasta un instante. Fogonazo en la boca del cañón y la semilla nace ahí. Una planta de N cañones manda N eventos a la vez, uno por cañón (`cannon`, 0 es el de arriba), con fogonazos algo más pequeños |
 | `hit` | La semilla revienta en jugo con un anillo lima pequeño (la de fuego, en brasas con un anillo naranja; la de hielo, en copitos con un anillo azul). El gusano destella en blanco, retrocede y pone cara de "ay" |
+| `resisted` (T-088) | Un copo que se parte en dos contra el enemigo y la palabra "Inmune" (`showResisted`, `view/resistView.ts`), una vez por enemigo. En Bajo, solo la palabra. El enemigo no se tiñe de azul ni se queda tieso con la mina |
 | `bulletGone` | La semilla se apaga mientras sigue un poco |
 | `bite` | El gusano se echa atrás con la boca abierta y se lanza. La planta se encoge, destella, suelta hojas y amarillea según la vida que le queda. La mina se aplasta y destella |
 | `plantDestroyed` | La planta se aplasta contra el suelo con hojas y tierra. La mina se hunde y su mecha se apaga con un hilo de humo: no explota |
@@ -138,4 +139,5 @@ Ejemplo: las once tropas de los brotes 1 a 3 en el brote 4 (Morris).
 - [ ] Lo que se puede calcular del estado no se guarda (lo llena que está la barra); lo demás va en `MatchState` y sube `SAVE_VERSION`.
 - [ ] Si cambia lo que avanzan los enemigos, por su paso (`pace` en `substep`), multiplicando con el acelerado y el hielo.
 - [ ] Se ve en el HUD (React, por `EventBus`: `OverloadBar`) y en el tablero (las rayas del acelerado y un rótulo), se oye (lista "Sonido nuevo") y se explica en una línea la primera vez (su aviso de ronda y la línea bajo la barra).
+- [ ] Si le quita algo a una carta (la inmunidad, T-088), la carta lo dice antes de gastarla: una marca en la esquina y una línea con ella cogida, que no pise "Empieza en" ni el aviso de ronda en compacto.
 - [ ] Probado a 1600 × 900, 812 × 375 y 568 × 320: no tapa la bandeja ni la barra del jefe.

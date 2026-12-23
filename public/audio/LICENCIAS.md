@@ -69,6 +69,7 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `brickBlock-2` | Kenney Impact Sounds: `impactPlate_medium_001.ogg` (velocidad 1.1) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `brickBlock-3` | Kenney Impact Sounds: `impactPlate_medium_002.ogg` (velocidad 1.1) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `brickFall` | Kenney Impact Sounds: `impactPlate_heavy_002.ogg` (velocidad 0.7) + Kenney Impact Sounds: `footstep_concrete_003.ogg` (velocidad 0.6, -6 dB, +40 ms) + Kenney Impact Sounds: `impactMetal_heavy_001.ogg` (velocidad 0.8, -4 dB, +120 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `resist` | Kenney Impact Sounds: `impactGlass_light_002.ogg` (velocidad 1.25) + Kenney Impact Sounds: `impactPlate_light_001.ogg` (velocidad 1.5, -12 dB) + Kenney Interface Sounds: `glass_002.ogg` (velocidad 1.3, -8 dB, +70 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `elkClonerTalk` | jsfxr: receta `chirp` | propio, generado con jsfxr (dominio público) |
 | `poemWarn` | jsfxr: receta `swell` + Kenney Music Jingles: `jingles_SAX07.ogg` (velocidad 0.8, -6 dB) | CC0 1.0 (Kenney, www.kenney.nl) + propio, generado con jsfxr (dominio público) |
 | `poem` | Kenney Music Jingles: `jingles_PIZZI16.ogg` + Kenney Impact Sounds: `impactBell_heavy_000.ogg` (-8 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
