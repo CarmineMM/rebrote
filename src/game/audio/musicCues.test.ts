@@ -126,6 +126,31 @@ describe('la musica del viaje (T-055)', () => {
   });
 });
 
+describe('la musica de la ciudad (T-097)', () => {
+  const sasser = (number: number): MusicRound => ({ outbreak: 'sasser', number, bossRound: 8 });
+
+  it('desde el brote 10 las rondas suenan con la de la ciudad; el 9, el ultimo del viaje, con la del viaje', () => {
+    expect(musicFor(board(sasser(1))).track).toBe('city');
+    expect(musicFor(board(sasser(7))).track).toBe('city');
+    expect(musicFor(board({ outbreak: 'nimda', number: 3, bossRound: 10 })).track).toBe('journey');
+  });
+
+  it('el jefe suena con la de siempre (TA-03), y se prepara una ronda antes', () => {
+    expect(musicFor(board(sasser(8)))).toMatchObject({ track: 'boss', next: null });
+    expect(musicFor(board(sasser(8 - MUSIC.prepareBossRounds)))).toMatchObject({ track: 'city', next: 'boss' });
+  });
+
+  it('en la portada se prepara la de la ciudad si el jugador ya ha llegado; rejugar un brote de antes suena como antes', () => {
+    expect(musicFor({ screen: 'title', round: null, halted: false, over: false, act: 'city' })).toEqual({ track: 'menu', next: 'city', level: 1 });
+    expect(musicFor(board({ outbreak: 'michelangelo', number: 3, bossRound: 10 }, { act: 'city' })).track).toBe('journey');
+  });
+
+  it('es otra pista, no la del viaje, y tiene su credito', () => {
+    expect(new Set(MUSIC_TRACK_IDS.map((id) => MUSIC_TRACKS[id].title)).size).toBe(MUSIC_TRACK_IDS.length);
+    expect(MUSIC_TRACKS.city.license).toMatch(/^CC/);
+  });
+});
+
 describe('la musica de la historia (T-049)', () => {
   const heroic = (covered = false) => ({ track: 'heroic' as const, covered });
 

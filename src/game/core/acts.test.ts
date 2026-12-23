@@ -1,12 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import { OUTBREAKS } from '../config/balance';
-import { ACTS, actOf, reachedAct, type Act } from './acts';
+import { ACTS, AI_TOWERS, actOf, reachedAct, type Act } from './acts';
 import { outbreakIndex } from './outbreaks';
 
 describe('actos de la historia (T-054, ES5-02)', () => {
   it('los cuatro primeros brotes son la defensa y el quinto empieza el viaje', () => {
     expect(['creeper', 'elkCloner', 'brain', 'morris'].map((id) => actOf(id as never))).toEqual(['defense', 'defense', 'defense', 'defense']);
     expect(actOf('michelangelo')).toBe('journey');
+  });
+
+  it('el viaje llega hasta Nimda y el decimo brote empieza la ciudad (T-097)', () => {
+    for (const id of ['michelangelo', 'melissa', 'chernobyl', 'codeRed', 'nimda'] as const) expect(actOf(id)).toBe('journey');
+    expect(actOf('sasser')).toBe('city');
+  });
+
+  it('el viaje y la ciudad acaban en una torre; la defensa, no (T-097)', () => {
+    expect(ACTS.filter((act) => act.tower).map((act) => act.id)).toEqual(['journey', 'city']);
+    expect(ACTS.filter((act) => act.tower).length).toBeLessThanOrEqual(AI_TOWERS);
   });
 
   it('los actos van en el orden de los brotes y empiezan en el primero', () => {
@@ -29,6 +39,12 @@ describe('actos de la historia (T-054, ES5-02)', () => {
     expect(reachedAct(['creeper', 'elkCloner', 'brain'])).toBe('defense');
     expect(reachedAct(['creeper', 'elkCloner', 'brain', 'morris'])).toBe('journey');
     expect(reachedAct(['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo'])).toBe('journey');
+  });
+
+  it('un jugador llega a la ciudad al vencer a Nimda, aunque el brote 10 aun no se pueda jugar (T-097)', () => {
+    const journey = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed'];
+    expect(reachedAct(journey)).toBe('journey');
+    expect(reachedAct([...journey, 'nimda'])).toBe('city');
   });
 
   it('cuenta el brote mas lejano vencido, aunque falten anteriores, y no se pasa del ultimo', () => {

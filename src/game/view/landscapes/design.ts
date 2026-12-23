@@ -7,7 +7,8 @@
  * delante, con el suelo del tablero (`FloorDesign`) en medio. Sin Phaser: lo usan las texturas, la galeria de propuestas
  * (`/proposals/escenario.html`) y los tests. Lo que se mueve encima lo pone `ambience.ts` segun `life`.
  *
- * El cielo es el mismo para todos (`TEX.sky`, hasta `SKY_HEIGHT`): el paisaje tiene que cubrir lo que queda por debajo.
+ * El cielo llega hasta `SKY_HEIGHT` y el paisaje tiene que cubrir lo que queda por debajo. Es el de siempre (`TEX.sky`) salvo
+ * que el paisaje traiga su luz (`sky`, T-097: el amanecer de la ciudad).
  */
 import type { Ctx } from '../canvasKit';
 import type { FloorDesign, FloorGrid } from '../floors/design';
@@ -17,8 +18,22 @@ export interface LandscapeDesign {
   readonly id: string;
   /** Pinta el terreno entero en coordenadas del mundo, con el suelo `floor` y sus columnas como diga `grid` (SU-03). */
   paintLand(ctx: Ctx, floor: FloorDesign, grid: FloorGrid): void;
+  /** La luz del cielo, si no es la del dia de siempre (T-097). */
+  readonly sky?: LandscapeSky;
   /** Lo que `ambience.ts` anima encima del terreno. */
   readonly life: LandscapeLife;
+}
+
+/** Los cinco colores del degradado del cielo, de arriba abajo (`paintSky`). */
+export type SkyStops = readonly [string, string, string, string, string];
+
+/** La luz de un paisaje (T-097): los colores de su cielo, donde esta el sol y como tine las nubes. Colores, 0xrrggbb. */
+export interface LandscapeSky {
+  /** Clave corta: va en el nombre de la textura del cielo (`registerSky`). */
+  readonly id: string;
+  readonly stops: SkyStops;
+  readonly sun: { readonly x: number; readonly y: number; readonly tint: number; readonly halo: number };
+  readonly cloudTint: number;
 }
 
 /** Una luz que parpadea en el paisaje, en coordenadas de pantalla (del diseno de 1600 x 900). */

@@ -9,7 +9,7 @@ import { ENEMIES } from '../game/config/balance';
 import { createAmbience } from '../game/view/ambience';
 import { RECLAIMED_FLOOR } from '../game/view/floors/reclaimed';
 import { LANDSCAPE_DESIGNS } from '../game/view/landscapes/catalog';
-import { GARDEN_SCENERY, type Scenery } from '../game/view/scenery';
+import { CITY_SCENERY, GARDEN_SCENERY, type Scenery } from '../game/view/scenery';
 import { FloorLabScene, type FloorLabData, type FoeSpot } from './floorLabScene';
 
 export const SCENERY_LAB = 'scenery-lab';
@@ -38,6 +38,7 @@ const HOME_TROOPS: readonly FoeSpot[] = TROOPS.map(({ variant: _variant, ...spot
 export function labScenery(landscapeId: string, grid: Scenery['grid']): Scenery {
   const landscape = LANDSCAPE_DESIGNS.find((l) => l.id === landscapeId) ?? LANDSCAPE_DESIGNS[0];
   if (landscape.id === GARDEN_SCENERY.landscape.id) return GARDEN_SCENERY;
+  if (landscape.id === CITY_SCENERY.landscape.id) return { ...CITY_SCENERY, grid };
   return { id: `lab-${landscape.id}`, landscape, floor: RECLAIMED_FLOOR, grid };
 }
 

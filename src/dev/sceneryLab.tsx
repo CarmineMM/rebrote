@@ -1,8 +1,9 @@
 /**
  * Galeria de los escenarios (T-054, fase 1): `npm run dev` y abrir `/proposals/escenario.html`. El tablero del brote 5 (la
  * placa reconquistada de T-050, con plantas, minas, muro, las tropas de Michelangelo con su tinte y botones para los
- * efectos) con cada propuesta del paisaje de alrededor: A, la ciudad que se recupera; B, el cementerio de maquinas; C, el
- * campo abierto. Y el jardin de siempre, para comparar. A 1600 x 900, 812 x 375 y 568 x 320, en cada nivel grafico y en
+ * efectos) con cada propuesta del paisaje de alrededor: A, la ciudad que se recupera (la del juego desde el brote 10, con
+ * su asfalto y su amanecer, T-097); B, el cementerio de maquinas; C, el campo abierto (brotes 5 a 9). Y el jardin de
+ * siempre, para comparar. A 1600 x 900, 812 x 375 y 568 x 320, en cada nivel grafico y en
  * miniatura. No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en espanol sin `src/i18n/`.
  *
  * En la direccion: `?paisaje=city` (o `scrapyard`, `field`, `garden`), `&columnas=shown`, `&tam=812` (o `568`, `1600`) y
@@ -15,7 +16,7 @@ import { FLOOR_GRIDS, type FloorGrid } from '../game/view/floors/design';
 import { LANDSCAPE_DESIGNS, LANDSCAPE_NAMES } from '../game/view/landscapes/catalog';
 import { viewFor } from '../game/view/layout';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
-import { OUTSIDE_SCENERY } from '../game/view/scenery';
+import { CITY_SCENERY, OUTSIDE_SCENERY } from '../game/view/scenery';
 import { setLanguage } from '../i18n';
 import { FLOOR_EFFECTS, type FloorMarks } from './floorLabScene';
 import { SCENERY_LAB, SceneryLabScene, type SceneryLabData } from './sceneryLabScene';
@@ -160,7 +161,7 @@ function SceneryLab() {
           {LANDSCAPE_DESIGNS.map((design) => (
             <button key={design.id} className={design.id === landscape ? 'is-on' : ''} onClick={() => show({ landscape: design.id })}>
               {LANDSCAPE_NAMES[design.id].letter} · {LANDSCAPE_NAMES[design.id].name}
-              {design.id === OUTSIDE_SCENERY.landscape.id ? ' (en el juego)' : ''}
+              {design.id === OUTSIDE_SCENERY.landscape.id || design.id === CITY_SCENERY.landscape.id ? ' (en el juego)' : ''}
             </button>
           ))}
         </nav>

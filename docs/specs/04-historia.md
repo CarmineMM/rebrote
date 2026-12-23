@@ -97,7 +97,7 @@ Decidido por Carmine: tras el brote 6, Ada les dice que van en serio y que puede
 | Defensa | Los cuatro primeros jefes atacan el refugio: Creeper, Elk Cloner, Brain y Morris | El mismo |
 | El giro | Tras el cuarto, Boxer decide que ya tienen lo necesario y propone ir a atacar | |
 | El viaje | Los jefes 5 a 9 se combaten yendo hacia la torre. Al vencer al 9 descubren que ella no está ahí: está repartida (decidido el 22 dic 2026) | Afuera: el campo abierto con la placa reconquistada (T-054), hasta el brote 9 |
-| La ciudad | Brotes 10 a 19, el arco más largo, a por la segunda torre (decidido el 22 dic 2026). Plan en `13-la-ciudad-y-el-final.md` | "La ciudad que se recupera", la propuesta A de T-054 (T-097) |
+| La ciudad | Brotes 10 a 19, el arco más largo, a por la segunda torre (decidido el 22 dic 2026). Plan en `13-la-ciudad-y-el-final.md` | "La ciudad que se recupera", la propuesta A de T-054, en el juego desde T-097 (0.33.8) |
 | La tercera torre | Brotes 20 a 23 (decidido el 22 dic 2026) | Propuesta: "El cementerio de máquinas", la propuesta B de T-054 |
 | Final | Sus dos guardias, Industroyer (24) y Triton (25), y Moira. Cae la IA y termina la persecución. La gente sale de los refugios | Por diseñar |
 

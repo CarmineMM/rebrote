@@ -110,14 +110,14 @@ describe('brote 2 abierto (T-026: ya tiene a su jefe)', () => {
       { kind: 'outbreak', id: 'creeper', standing: 'defeated', current: false },
       { kind: 'outbreak', id: BROTE2, standing: 'open', current: true },
       { kind: 'outbreak', id: BROTE3, standing: 'locked', current: false },
-      { kind: 'final' },
+      { kind: 'final', act: 'journey', towers: 1 },
     ]);
     expect(routeStops(['creeper', BROTE2])).toEqual([
       { kind: 'outbreak', id: 'creeper', standing: 'defeated', current: false },
       { kind: 'outbreak', id: BROTE2, standing: 'defeated', current: false },
       { kind: 'outbreak', id: BROTE3, standing: 'open', current: true },
       { kind: 'outbreak', id: 'morris', standing: 'locked', current: false },
-      { kind: 'final' },
+      { kind: 'final', act: 'journey', towers: 1 },
     ]);
   });
 

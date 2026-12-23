@@ -50,6 +50,7 @@ Condiciones previas:
 - La partida guardada no cambia de forma (`SAVE_VERSION` sigue en 2) ni el progreso (`PROGRESS_VERSION` sigue en 1).
 - **Añadir un brote** no toca la ruta: sale de `OUTBREAKS` y del progreso. El jefe nuevo sale en su lugar con su recorte; si su jefe no se puede recortar con `portrait.ts` (otra forma de cuerpo), se añade allí.
 - Cuando exista el último jefe como brote, el lugar "destino final" pasará a ser ese brote: se cambia `routeStops`.
+- Desde T-097 el destino final es la torre del acto en curso y, vencida, un lugar más del camino (`Act.tower`; ADR-0028, "Historial").
 - La tienda (T-022) y las plantas (T-023) ocupan sus botones con candado del Invernadero. Como el Invernadero solo se ve con Creeper vencido, la tienda no necesita decir que se abre al vencerlo.
 - El Invernadero tiene su terreno, pero comparte el resto del escenario de la portada (cielo, ciudad, árbol, bancal). Un escenario del todo propio, o uno por brote para el tablero, es otra task.
 - El terreno del Invernadero ocupa en memoria lo mismo que el del juego (en Ultra, una textura grande más) desde la primera vez que se entra.

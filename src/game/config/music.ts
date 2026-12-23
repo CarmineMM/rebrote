@@ -11,9 +11,10 @@ import type { ActId } from '../core/acts';
 
 /**
  * Las pistas: una por ambiente del primer acto (menu, ronda y jefe), la heroica de la historia (T-049), que suena con la
- * cinematica de la rebelion, y la de ronda del viaje, el segundo acto (T-055). Un acto nuevo puede traer las suyas.
+ * cinematica de la rebelion, la de ronda del viaje, el segundo acto (T-055), y la de ronda de la ciudad, el tercero
+ * (T-097). Un acto nuevo puede traer las suyas.
  */
-export type MusicTrackId = 'menu' | 'round' | 'boss' | 'heroic' | 'journey';
+export type MusicTrackId = 'menu' | 'round' | 'boss' | 'heroic' | 'journey' | 'city';
 
 /** Licencias que se aceptan (U-01): sin "compartir igual" ni "no comercial", para poder monetizar. */
 export type MusicLicense = 'CC0 1.0' | 'CC BY 3.0' | 'CC BY 4.0';
@@ -88,6 +89,15 @@ export const MUSIC_TRACKS: Readonly<Record<MusicTrackId, MusicTrack>> = {
     volume: 0.85,
     loopSeconds: 128,
   },
+  // T-097 (TA-03): la de ronda de la ciudad. La recomendada mientras Carmine no elija otra de oido en /tests/musica.html.
+  city: {
+    title: 'Urban Battle',
+    author: 'mintodog',
+    license: 'CC0 1.0',
+    url: 'https://opengameart.org/content/urban-battle',
+    volume: 0.85,
+    loopSeconds: 78.222222,
+  },
 };
 
 export const MUSIC_TRACK_IDS = Object.keys(MUSIC_TRACKS) as MusicTrackId[];
@@ -102,11 +112,13 @@ export interface MusicStage {
  * Musica de cada acto (T-054, ES5-02: que brotes son de cada acto lo dice `ACTS`). La defensa del refugio: los cuatro
  * primeros brotes (Creeper, Elk Cloner, Brain y Morris) comparten la musica de ronda y la del jefe. Tras el cuarto, la
  * historia pasa al ataque y cambia el escenario: el viaje, desde el brote 5 (Michelangelo), con su musica de ronda, mas
- * heroica (T-055); sus jefes suenan con la de siempre (MV-02). Un acto nuevo no compila sin su entrada aqui.
+ * heroica (T-055); sus jefes suenan con la de siempre (MV-02). La ciudad, desde el brote 10 (Sasser), tiene tambien la suya
+ * de ronda y la del jefe de siempre (T-097, TA-03). Un acto nuevo no compila sin su entrada aqui.
  */
 export const MUSIC_STAGES: Readonly<Record<ActId, MusicStage>> = {
   defense: { round: 'round', boss: 'boss' },
   journey: { round: 'journey', boss: 'boss' },
+  city: { round: 'city', boss: 'boss' },
 };
 
 /**

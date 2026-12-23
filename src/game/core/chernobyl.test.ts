@@ -42,7 +42,7 @@ describe('brote 7 con su jefe (T-078 y T-080)', () => {
       { kind: 'outbreak', id: CHERNOBYL, standing: 'open', current: true },
       // Tras el, el brote 8 en sombra (T-089).
       { kind: 'outbreak', id: 'codeRed', standing: 'locked', current: false },
-      { kind: 'final' },
+      { kind: 'final', act: 'journey', towers: 1 },
     ]);
   });
 

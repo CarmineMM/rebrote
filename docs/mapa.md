@@ -346,6 +346,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `sceneryArt.ts`: Pintores del escenario de siempre, sin Phaser: cielo, sol, nubes, pajaros, copa del arbol, hojas, matas y flores.
 - `shaderWarmup.ts`: Compila en la carga los shaders del lote de imagenes de Phaser para cada numero de texturas (T-060, C2).
 - `shooterShape.ts`: Forma de la disparadora que usa el juego (T-016).
+- `skyTexture.ts`: El cielo de un escenario (T-097): el del dia de siempre (`TEX.sky`) o el de la luz que traiga su paisaje (`LandscapeSky`), como el amanecer de la ciudad.
 - `slagArt.ts`: Arte de lo que deja Chernobyl en el suelo (T-080), sin Phaser: la escoria, la casilla al rojo, las gotas y el calor.
 - `slagView.ts`: Lo que Chernobyl deja en el suelo (T-080), en pantalla: `SlagField` pinta la escoria de cada casilla fundida (CH-07) y la casilla siguiente de su camino, que brilla al rojo (CH-04).
 - `sleeperMark.ts`: La casilla marcada de un jefe que espera en el tablero (T-056 y T-065): a la que saltara Michelangelo (MI-06, el suelo agrietado) o a la que volara Melissa (ML-03 y ML-10, su sombra).
@@ -423,6 +424,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/view/floors/
 
+- `asphalt.ts`: Suelo de la ciudad (T-097, TA-02): el asfalto roto con raices de los brotes 10 en adelante.
 - `beds.ts`: Propuesta A de T-050: bancales del huerto.
 - `catalog.ts`: Todos los suelos del tablero (T-050): el de siempre y las propuestas.
 - `design.ts`: Suelo del tablero (T-050): lo que se pinta en las 5 x 9 casillas donde se siembra, dentro de la textura fija del terreno (`TEX.land`, que pinta `paintLand` una sola vez).
@@ -439,8 +441,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/view/landscapes/
 
-- `catalog.ts`: Todos los paisajes (T-054): el jardin del refugio y las propuestas de afuera.
-- `city.ts`: Propuesta A de T-054: la ciudad que se recupera.
+- `catalog.ts`: Todos los paisajes (T-054): el jardin del refugio, los de afuera y la propuesta que no se eligio.
+- `city.ts`: La ciudad que se recupera, el paisaje del tercer acto (T-097, desde el brote 10), al amanecer (LC-02).
 - `design.ts`: Que es un paisaje (`LandscapeDesign`, T-054): todo lo que rodea al tablero en la textura del terreno, con su pintor y lo que se mueve encima (`life`).
 - `field.ts`: Propuesta C de T-054: el campo abierto.
 - `garden.ts`: El jardin del refugio (`GARDEN_LANDSCAPE`, T-054): el paisaje de siempre, el del primer acto, con los pintores de `landKit.ts`; sale igual que el terreno de antes.
@@ -526,6 +528,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `ResearchTable.tsx`: La mesa de investigacion de Patty y Ada (T-083, `ResearchTable`): lo que investigan, cada cosa en una hoja del cuaderno de Patty clavada sobre un plano de Ada, con lo que da, "Investigar" y su precio en semillas.
 - `RotateNotice.tsx`: Aviso de girar la pantalla (ADR-0011).
 - `RoundHud.tsx`: Ronda en curso (T-007): "Ronda N de 10" con una semillita por ronda (las superadas, verdes; la actual late; la del jefe, una pantallita).
+- `RouteCity.tsx`: La ciudad en la ruta de brotes (T-097): lo que se ve en su tramo (los edificios tras el horizonte y los adornos de su calle), la barrera que la separa del viaje, con su puerta, y las torres de la IA.
 - `RouteMap.tsx`: Mapa de la ruta de brotes del Invernadero (T-019, `RouteMap`): los lugares vencidos, abiertos y por llegar con el jefe de cada brote, el detalle del elegido con sus botones de jugar y reanudar, y la torre de la IA al final.
 - `RouteScenery.tsx`: Decorado de la ruta de brotes (T-019, T-058): el suelo de cada tramo, la valla del refugio, la puerta entre tramos y los rotulos.
 - `SeedIcon.tsx`: Icono de las semillas (T-020): una semilla parda con un brote verde.

@@ -6,9 +6,12 @@
  * - El Invernadero aparece al vencer a Creeper, el jefe del primer brote (R-01): un jugador nuevo va directo a jugar.
  * - La ruta ensena los brotes vencidos, los que se pueden jugar, el siguiente en sombra y el destino final a lo lejos
  *   (R-03): no compromete un numero de brotes.
+ *
+ * El destino es la torre del acto (T-097): hasta vencerla, la ruta acaba en ella y no dice que detras haya algo mas.
+ * Vencida, se queda apagada junto a su ultimo brote y el final pasa a ser las torres que quedan.
  */
 import { OUTBREAKS } from '../config/balance';
-import { ACTS, actOf, reachedAct, type Act, type ActId } from './acts';
+import { ACTS, AI_TOWERS, actOf, reachedAct, type Act, type ActId } from './acts';
 import { FIRST_OUTBREAK, isOutbreakOpen, isOutbreakReady, roundCount, type OutbreakId } from './outbreaks';
 import { levelCapAt, unlockedAt, type Feature } from './rounds';
 
@@ -29,8 +32,13 @@ export type RouteStop =
    * ensena el aviso de beta y los botones para apoyar el proyecto (T-044).
    */
   | { readonly kind: 'soon'; readonly number: number }
-  /** El destino final, a lo lejos: el jefe que recrea a todos los anteriores, aun sin nombre. */
-  | { readonly kind: 'final' };
+  /** La torre de un acto ya pasado, apagada: un lugar del camino, junto al ultimo brote de `act` (T-097). */
+  | { readonly kind: 'tower'; readonly act: ActId }
+  /**
+   * El destino final, a lo lejos, en el tramo de `act`. `towers` son las torres que se ven: una sola mientras no se venza la
+   * primera (la ruta no dice que haya mas) y, despues, las que le quedan a la IA (TA-04).
+   */
+  | { readonly kind: 'final'; readonly act: ActId; readonly towers: number };
 
 /** El Invernadero se abre al vencer al jefe del primer brote (R-01). `defeated` son los brotes vencidos del progreso. */
 export function isGreenhouseOpen(defeated: readonly string[]): boolean {
@@ -105,14 +113,22 @@ export function reachedEnd(defeated: readonly string[]): boolean {
  * siguientes no se ensenan) o, si ya no queda ninguno en el juego, uno por llegar ("Proximamente"); y al final, el
  * destino final. Un brote en preparacion (T-024, sin jefe aun) cuenta como uno que aun no esta en el juego. Nunca esta
  * vacia: el primer brote siempre esta abierto o vencido.
+ *
+ * Con la torre de un acto sin vencer, nada de los actos de detras sale, ni en sombra ni por llegar: seria contar antes de
+ * tiempo que la torre no era el final (T-097).
  */
-export function routeStops(defeated: readonly string[]): RouteStop[] {
+export function routeStops(defeated: readonly string[], acts: readonly Act[] = ACTS): RouteStop[] {
+  const actIndex = (id: ActId) => acts.findIndex((act) => act.id === id);
+  const reached = actIndex(reachedAct(defeated, acts));
+  const ending = acts.findIndex((act, index) => act.tower && index >= reached);
+  const last = ending < 0 ? acts.length - 1 : ending;
   const current = currentOutbreak(defeated);
   const stops: RouteStop[] = [];
   let shadowed = false;
   let number = 1;
   // Un brote en preparacion corta la ruta: es el que viene, aunque ya tenga rondas (y aunque se venciera en desarrollo).
   for (const id of readyOutbreaks()) {
+    if (actIndex(actOf(id, acts)) > last) break;
     number++;
     const standing = outbreakStanding(id, defeated);
     stops.push({ kind: 'outbreak', id, standing, current: id === current });
@@ -121,8 +137,15 @@ export function routeStops(defeated: readonly string[]): RouteStop[] {
       break;
     }
   }
-  if (!shadowed) stops.push({ kind: 'soon', number });
-  stops.push({ kind: 'final' });
+  const soon: RouteStop = { kind: 'soon', number };
+  if (!shadowed && actIndex(stopAct(soon, acts)) <= last) stops.push(soon);
+  const down = acts.slice(0, reached).filter((act) => act.tower);
+  stops.push({ kind: 'final', act: acts[last].id, towers: down.length > 0 ? AI_TOWERS - down.length : 1 });
+  // Cada torre vencida, justo antes del primer lugar de los actos de detras.
+  for (const { id } of down) {
+    const next = stops.findIndex((stop) => actIndex(stopAct(stop, acts)) > actIndex(id));
+    stops.splice(next < 0 ? stops.length - 1 : next, 0, { kind: 'tower', act: id });
+  }
   return stops;
 }
 
@@ -144,11 +167,12 @@ export interface RouteStretch {
 
 /**
  * Acto de un lugar de la ruta: el de su brote. El lugar por llegar, el del brote que tendra su numero (uno en preparacion
- * ya esta en la lista) o, si aun no existe, el ultimo acto, igual que el destino final.
+ * ya esta en la lista) o, si aun no existe, el ultimo acto. Las torres, el suyo.
  */
 export function stopAct(stop: RouteStop, acts: readonly Act[] = ACTS): ActId {
   if (stop.kind === 'outbreak') return actOf(stop.id, acts);
-  const coming = stop.kind === 'soon' ? OUTBREAKS[stop.number - 1] : undefined;
+  if (stop.kind !== 'soon') return stop.act;
+  const coming = OUTBREAKS[stop.number - 1];
   return coming ? actOf(coming.id, acts) : acts[acts.length - 1].id;
 }
 

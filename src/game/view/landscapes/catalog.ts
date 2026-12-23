@@ -1,5 +1,5 @@
 /**
- * Todos los paisajes (T-054): el jardin del refugio y las propuestas de afuera. Solo lo usan la galeria de desarrollo
+ * Todos los paisajes (T-054): el jardin del refugio, los de afuera y la propuesta que no se eligio. Solo lo usan la galeria de desarrollo
  * (`/proposals/escenario.html`) y los tests: el juego importa solo los suyos (`SCENERY_OF_ACT` en `scenery.ts`), asi que los
  * demas no entran en `npm run build`.
  */
@@ -21,7 +21,7 @@ export const LANDSCAPE_NAMES: Record<string, { letter: string; name: string; ide
   city: {
     letter: 'A',
     name: 'La ciudad que se recupera',
-    idea: 'A los lados, calles de asfalto roto con raíces que lo levantan y un semáforo torcido que aún parpadea; al fondo, la ciudad apagada con alguna ventana verde y hiedra por las fachadas. A la derecha, el suelo corrupto de siempre.',
+    idea: 'El de los brotes 10 en adelante (T-097), al amanecer: a los lados, calles de asfalto roto con raíces que lo levantan y un semáforo torcido que aún parpadea; al fondo, la ciudad apagada con alguna ventana verde y hiedra por las fachadas. A la derecha, el suelo corrupto de siempre.',
   },
   scrapyard: {
     letter: 'B',

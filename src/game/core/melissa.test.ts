@@ -36,7 +36,7 @@ describe('brote 6 con su jefa (T-063 y T-065)', () => {
       { kind: 'outbreak', id: 'michelangelo', standing: 'defeated', current: false },
       { kind: 'outbreak', id: MELISSA, standing: 'open', current: true },
       { kind: 'outbreak', id: 'chernobyl', standing: 'locked', current: false },
-      { kind: 'final' },
+      { kind: 'final', act: 'journey', towers: 1 },
     ]);
   });
 

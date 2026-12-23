@@ -4,7 +4,8 @@
  * `src/game/view/scenery.ts`), la portada y los tramos de la ruta de brotes (`routeStretches`, T-058).
  *
  * - La defensa: los cuatro primeros brotes (Creeper, Elk Cloner, Brain y Morris) defienden el jardin del refugio.
- * - El viaje: desde el brote 5 (Michelangelo), afuera, camino de la IA.
+ * - El viaje: del brote 5 (Michelangelo) al 9 (Nimda), afuera, hasta la primera torre de la IA.
+ * - La ciudad: desde el brote 10 (Sasser), a por la segunda torre (T-097).
  *
  * Cada acto empieza en un brote (`from`) y llega hasta el siguiente acto. El ultimo no tiene fin: un brote nuevo que se
  * anada al final de `OUTBREAKS` es del ultimo acto sin tocar nada mas. Un acto nuevo es una entrada mas aqui (con su
@@ -16,17 +17,26 @@
 import { OUTBREAKS } from '../config/balance';
 import { outbreakIndex, type OutbreakId } from './outbreaks';
 
-export type ActId = 'defense' | 'journey';
+export type ActId = 'defense' | 'journey' | 'city';
 
 export interface Act {
   readonly id: ActId;
   /** Primer brote del acto. */
   readonly from: OutbreakId;
+  /**
+   * El acto acaba en una torre de la IA (T-097): es el final de la ruta hasta que el jugador pasa al acto siguiente, y lo de
+   * detras no se ensena. Vencida, se queda apagada en su sitio.
+   */
+  readonly tower?: boolean;
 }
+
+/** Torres que tiene la IA en toda la historia (`docs/specs/13-la-ciudad-y-el-final.md`). */
+export const AI_TOWERS = 3;
 
 export const ACTS: readonly Act[] = [
   { id: 'defense', from: 'creeper' },
-  { id: 'journey', from: 'michelangelo' },
+  { id: 'journey', from: 'michelangelo', tower: true },
+  { id: 'city', from: 'sasser', tower: true },
 ];
 
 /** Acto de un brote: el ultimo que empieza en el o antes. */
@@ -40,7 +50,8 @@ export function actOf(outbreak: OutbreakId, acts: readonly Act[] = ACTS): ActId 
 /**
  * Hasta que acto ha llegado un jugador con estos jefes vencidos (ES5-03, a): el del brote que viene despues del ultimo
  * vencido, en el orden de `OUTBREAKS` (o el del ultimo brote, si los vencio todos). Sin nada vencido, el primero. Asi, con
- * Morris vencido ya esta en el viaje, aunque el brote 5 aun no se pueda jugar: en la historia salen al vencerlo.
+ * Morris vencido ya esta en el viaje, aunque el brote 5 aun no se pueda jugar: en la historia salen al vencerlo. Y con Nimda
+ * vencido, en la ciudad.
  */
 export function reachedAct(defeated: readonly string[], acts: readonly Act[] = ACTS): ActId {
   let furthest = -1;

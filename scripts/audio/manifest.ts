@@ -1473,4 +1473,46 @@ export const MUSIC_MANIFEST: Readonly<Record<MusicTrackId, MusicEntry>> = {
       },
     ],
   },
+  city: {
+    about:
+      'Rondas de la ciudad (T-097, desde el brote 10): percusión y calle, con más empuje que el viaje y sin perder la broma, para que se note que se ha llegado a otro sitio',
+    // Candidatas bajadas el 23 dic 2026 (TA-03), elegidas por lo que dicen sus fichas, sin oirlas. Los bucles de las de
+    // Incompetech se buscaron por parecido entre compases (cromas cada 23 ms) con el tempo de su ficha; en los dos la onda
+    // coincide en el empalme (0,95 de 1). La ultima palabra es de Carmine, de oido.
+    pick: {
+      file: 'urban-battle.ogg',
+      title: 'Urban Battle',
+      author: 'mintodog',
+      license: 'CC0 1.0',
+      url: oga('urban-battle'),
+      about:
+        'Combate en la calle, a 135 BPM, del autor de la del menú. 44 compases justos (1:18): el archivo entero es el bucle. Va al mismo volumen de principio a fin, sin tramos tranquilos',
+    },
+    alternatives: [
+      {
+        file: 'freddys-menagerie.mp3',
+        title: "Freddy's Menagerie",
+        author: KEVIN,
+        license: 'CC BY 4.0',
+        url: incompetech('USUAN1100579'),
+        about:
+          'Marimba, percusión y guitarras, a 134 BPM: la marimba de la ronda del refugio, más gamberra. No es un bucle: se recortan 64 compases (1:55), con un tramo que baja hacia la mitad',
+        loopStart: 12.313433,
+        loopEnd: 126.940299,
+        seamMs: 300,
+      },
+      {
+        file: 'aurea-carmina.mp3',
+        title: 'Aurea Carmina',
+        author: KEVIN,
+        license: 'CC BY 4.0',
+        url: incompetech('USUAN1400006'),
+        about:
+          'Guitarra, percusión, cuerdas, metales y bajo, a 115 BPM: la más épica y la más lenta de las tres. No es un bucle: se recortan 56 compases (1:57), con dos tramos tranquilos',
+        loopStart: 77.73913,
+        loopEnd: 194.608696,
+        seamMs: 300,
+      },
+    ],
+  },
 };

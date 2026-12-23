@@ -541,9 +541,9 @@ export const artInv = (): number => 1 / artScale;
 /** Igual que `artInv` pero para una textura concreta: las muy grandes (cielo, terreno) pueden ir a menos resolucion. */
 export const artInvOf = (key: string): number => 1 / (textureScales.get(key) ?? artScale);
 
-/** Pinta una textura una sola vez a la resolucion del nivel grafico: para los pintores de otros archivos (`sleeperTextures.ts`). */
-export function paintArt(scene: Phaser.Scene, key: string, width: number, height: number, painter: Painter): void {
-  paintTexture(scene, artScale, key, width, height, painter);
+/** Pinta una textura una sola vez a la resolucion del nivel grafico, sin pasar de `maxScale`: para los pintores de otros archivos. */
+export function paintArt(scene: Phaser.Scene, key: string, width: number, height: number, painter: Painter, maxScale = Infinity): void {
+  paintTexture(scene, Math.min(artScale, maxScale), key, width, height, painter);
 }
 
 /** Pinta una textura una sola vez, a la resolucion `scale` (sin pasar de `MAX_TEXTURE_SIZE`). */

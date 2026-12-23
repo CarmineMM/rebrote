@@ -7,6 +7,7 @@
  * Pintan con Canvas 2D en medidas de diseno; `textures.ts` los registra como texturas.
  */
 import { type Ctx, circle, ellipse, leafShape, smallFlower } from './canvasKit';
+import type { SkyStops } from './landscapes/design';
 import { SKY_HEIGHT } from './landscapes/landKit';
 import { VIEW, WORLD } from './layout';
 import { pick, seededRandom } from './random';
@@ -21,16 +22,19 @@ const CANOPY_SHIFT = { x: CANOPY.anchorX - 70, y: CANOPY.anchorY - 340 } as cons
 // ---------------------------------------------------------------------------
 // Cielo
 
-export function paintSky(ctx: Ctx): void {
+/** El cielo del dia de siempre. Otro paisaje puede traer el suyo (`LandscapeSky`, T-097). */
+const DAY_SKY: SkyStops = ['#2a80d2', '#3d9be3', '#79c4f1', '#c8ebfb', '#eaf8ff'];
+
+export function paintSky(ctx: Ctx, stops: SkyStops = DAY_SKY): void {
   const height = SKY_HEIGHT - WORLD.top;
   // Degradado anclado al mundo: por encima del diseno el azul se hace mas profundo.
   const at = (y: number) => (y - WORLD.top) / (VIEW.height - WORLD.top);
   const sky = ctx.createLinearGradient(0, WORLD.top, 0, VIEW.height);
-  sky.addColorStop(0, '#2a80d2');
-  sky.addColorStop(at(0), '#3d9be3');
-  sky.addColorStop(at(252), '#79c4f1');
-  sky.addColorStop(at(396), '#c8ebfb');
-  sky.addColorStop(1, '#eaf8ff');
+  sky.addColorStop(0, stops[0]);
+  sky.addColorStop(at(0), stops[1]);
+  sky.addColorStop(at(252), stops[2]);
+  sky.addColorStop(at(396), stops[3]);
+  sky.addColorStop(1, stops[4]);
   ctx.fillStyle = sky;
   ctx.fillRect(WORLD.left, WORLD.top, WORLD.width, height);
 

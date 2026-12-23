@@ -27,11 +27,17 @@ const ALL = [...outbreaks];
 
 afterEach(() => outbreaks.splice(0, outbreaks.length, ...ALL));
 
-/** La ruta en corto: "alpha:defeated", "beta:open*" (el que toca), "soon:4", "final". */
+/** Un solo acto sin torre: los del juego (`ACTS`) empiezan en brotes que aqui no existen. Los tramos van en su `describe`. */
+const ONE_ACT: readonly Act[] = [{ id: 'defense', from: ALPHA }];
+const stopsOf = (defeated: readonly string[], acts: readonly Act[] = ONE_ACT) => routeStops(defeated, acts);
+
+/** La ruta en corto: "alpha:defeated", "beta:open*" (el que toca), "soon:4", "tower:journey" (apagada), "final" (con sus torres si son varias). */
 function sketch(stops: readonly RouteStop[]): string[] {
   return stops.map((stop) => {
     if (stop.kind === 'outbreak') return `${stop.id}:${stop.standing}${stop.current ? '*' : ''}`;
-    return stop.kind === 'soon' ? `soon:${stop.number}` : 'final';
+    if (stop.kind === 'tower') return `tower:${stop.act}`;
+    if (stop.kind === 'final') return stop.towers > 1 ? `final x${stop.towers}` : 'final';
+    return `soon:${stop.number}`;
   });
 }
 
@@ -91,42 +97,42 @@ describe('estado de cada brote (T-019)', () => {
 
 describe('ruta de brotes (T-019, R-03)', () => {
   it('sin nada vencido: el primero destaca, el segundo en sombra, el tercero no se ensena, y el final a lo lejos', () => {
-    expect(sketch(routeStops([]))).toEqual(['alpha:open*', 'beta:locked', 'final']);
+    expect(sketch(stopsOf([]))).toEqual(['alpha:open*', 'beta:locked', 'final']);
   });
 
   it('con el primero vencido: superado, el segundo destaca y el tercero en sombra', () => {
-    expect(sketch(routeStops(['alpha']))).toEqual(['alpha:defeated', 'beta:open*', 'gamma:locked', 'final']);
+    expect(sketch(stopsOf(['alpha']))).toEqual(['alpha:defeated', 'beta:open*', 'gamma:locked', 'final']);
   });
 
   it('con todos vencidos, el siguiente aun no existe: un lugar "Proximamente" con su numero', () => {
-    expect(sketch(routeStops(['alpha', 'beta', 'gamma']))).toEqual(['alpha:defeated', 'beta:defeated', 'gamma:defeated', 'soon:4', 'final']);
+    expect(sketch(stopsOf(['alpha', 'beta', 'gamma']))).toEqual(['alpha:defeated', 'beta:defeated', 'gamma:defeated', 'soon:4', 'final']);
   });
 
   it('va en el orden de la lista, no en el orden en que se vencieron', () => {
-    expect(sketch(routeStops(['beta', 'alpha']))).toEqual(['alpha:defeated', 'beta:defeated', 'gamma:open*', 'soon:4', 'final']);
+    expect(sketch(stopsOf(['beta', 'alpha']))).toEqual(['alpha:defeated', 'beta:defeated', 'gamma:open*', 'soon:4', 'final']);
   });
 
   it('un brote vencido de una version mas nueva no ensena nada raro', () => {
-    expect(sketch(routeStops(['delta', 'alpha']))).toEqual(['alpha:defeated', 'beta:open*', 'gamma:locked', 'final']);
+    expect(sketch(stopsOf(['delta', 'alpha']))).toEqual(['alpha:defeated', 'beta:open*', 'gamma:locked', 'final']);
   });
 
   it('solo destaca un lugar, aunque haya otro abierto mas adelante (progreso con huecos)', () => {
-    const stops = sketch(routeStops(['beta']));
+    const stops = sketch(stopsOf(['beta']));
     expect(stops).toEqual(['alpha:open*', 'beta:defeated', 'gamma:open', 'soon:4', 'final']);
   });
 
   it('con un solo brote en el juego (como hoy) la ruta tiene sus tres lugares y no parece rota', () => {
     outbreaks.splice(1);
-    expect(sketch(routeStops([]))).toEqual(['alpha:open*', 'soon:2', 'final']);
-    expect(sketch(routeStops(['alpha']))).toEqual(['alpha:defeated', 'soon:2', 'final']);
+    expect(sketch(stopsOf([]))).toEqual(['alpha:open*', 'soon:2', 'final']);
+    expect(sketch(stopsOf(['alpha']))).toEqual(['alpha:defeated', 'soon:2', 'final']);
     expect(currentOutbreak(['alpha'])).toBeNull();
   });
 
   it('nunca esta vacia y siempre acaba en el destino final', () => {
     for (const defeated of [[], ['alpha'], ['alpha', 'beta'], ['alpha', 'beta', 'gamma'], ['x']]) {
-      const stops = routeStops(defeated);
+      const stops = stopsOf(defeated);
       expect(stops[0]).toMatchObject({ kind: 'outbreak', id: ALPHA });
-      expect(stops.at(-1)).toEqual({ kind: 'final' });
+      expect(stops.at(-1)).toMatchObject({ kind: 'final', towers: 1 });
       expect(stops.filter((stop) => stop.kind === 'outbreak' && stop.current).length).toBeLessThanOrEqual(1);
     }
   });
@@ -150,7 +156,7 @@ describe('el ultimo brote del juego: el final de la beta (T-044)', () => {
     expect(readyOutbreaks()).toEqual([ALPHA, BETA]);
     expect(lastOutbreak()).toBe(BETA);
     expect(reachedEnd(['alpha', 'beta'])).toBe(true);
-    expect(sketch(routeStops(['alpha', 'beta']))).toEqual(['alpha:defeated', 'beta:defeated', 'soon:3', 'final']);
+    expect(sketch(stopsOf(['alpha', 'beta']))).toEqual(['alpha:defeated', 'beta:defeated', 'soon:3', 'final']);
   });
 
   it('con un solo brote, el final es el primero', () => {
@@ -174,7 +180,7 @@ describe('tramos de la ruta: el refugio, la puerta y el viaje (T-058)', () => {
     { id: 'journey', from: GAMMA },
   ];
   const stretches = (defeated: string[]) =>
-    routeStretches(routeStops(defeated), defeated, ACTS_OF_TEST).map(({ act, first, last, reached }) => `${act}:${first}-${last}${reached ? '' : ' cerrado'}`);
+    routeStretches(stopsOf(defeated, ACTS_OF_TEST), defeated, ACTS_OF_TEST).map(({ act, first, last, reached }) => `${act}:${first}-${last}${reached ? '' : ' cerrado'}`);
 
   it('los brotes de dentro quedan en el tramo del refugio y el destino final, fuera', () => {
     expect(stretches([])).toEqual(['defense:0-1', 'journey:2-2 cerrado']);
@@ -190,7 +196,7 @@ describe('tramos de la ruta: el refugio, la puerta y el viaje (T-058)', () => {
 
   it('mientras el primer brote de afuera esta en preparacion, el lugar por llegar queda fuera de la valla', () => {
     outbreaks.splice(2, 1, { id: 'gamma', boss: null, startingBalance: 250, rounds: [{ unlocks: [], groups: [] }] });
-    const stops = routeStops(['alpha', 'beta']);
+    const stops = stopsOf(['alpha', 'beta'], ACTS_OF_TEST);
     expect(sketch(stops)).toEqual(['alpha:defeated', 'beta:defeated', 'soon:3', 'final']);
     expect(stopAct(stops[2], ACTS_OF_TEST)).toBe('journey');
     expect(stretches(['alpha', 'beta'])).toEqual(['defense:0-1', 'journey:2-3']);
@@ -198,8 +204,47 @@ describe('tramos de la ruta: el refugio, la puerta y el viaje (T-058)', () => {
 
   it('el lugar por llegar de un brote que aun no existe y el destino final son del ultimo acto', () => {
     expect(stopAct({ kind: 'soon', number: 9 }, ACTS_OF_TEST)).toBe('journey');
-    expect(stopAct({ kind: 'final' }, ACTS_OF_TEST)).toBe('journey');
+    expect(stopAct(stopsOf([], ACTS_OF_TEST).at(-1)!, ACTS_OF_TEST)).toBe('journey');
     // Con un solo acto, todo es un tramo y no hay puerta.
-    expect(routeStretches(routeStops(['alpha']), ['alpha'], [{ id: 'defense', from: ALPHA }])).toHaveLength(1);
+    expect(routeStretches(stopsOf(['alpha']), ['alpha'], ONE_ACT)).toHaveLength(1);
+  });
+});
+
+describe('la torre del acto y lo que hay detras (T-097)', () => {
+  // Como el juego, en corto: el refugio (alpha), el viaje con su torre (beta) y la ciudad con la suya (gamma).
+  const TOWERS: readonly Act[] = [
+    { id: 'defense', from: ALPHA },
+    { id: 'journey', from: BETA, tower: true },
+    { id: 'city', from: GAMMA, tower: true },
+  ];
+  const route = (defeated: string[]) => sketch(stopsOf(defeated, TOWERS));
+  const stretches = (defeated: string[]) =>
+    routeStretches(stopsOf(defeated, TOWERS), defeated, TOWERS).map(({ act, first, last, reached }) => `${act}:${first}-${last}${reached ? '' : ' cerrado'}`);
+
+  it('sin vencer la torre, la ruta acaba en ella: nada dice que detras haya otro acto', () => {
+    expect(route([])).toEqual(['alpha:open*', 'beta:locked', 'final']);
+    // El jefe de la torre, por vencer: ni el siguiente en sombra, ni "Proximamente", ni otra puerta.
+    expect(route(['alpha'])).toEqual(['alpha:defeated', 'beta:open*', 'final']);
+    expect(stretches(['alpha'])).toEqual(['defense:0-0', 'journey:1-2']);
+  });
+
+  it('tampoco lo dice con el brote de detras en preparacion', () => {
+    outbreaks.splice(2, 1, { id: 'gamma', boss: null, startingBalance: 250, rounds: [{ unlocks: [], groups: [] }] });
+    expect(route(['alpha'])).toEqual(['alpha:defeated', 'beta:open*', 'final']);
+    expect(route(['alpha', 'beta'])).toEqual(['alpha:defeated', 'beta:defeated', 'tower:journey', 'soon:3', 'final x2']);
+  });
+
+  it('vencida, se queda junto a su ultimo brote, se abre la puerta del acto siguiente y al final estan las otras dos', () => {
+    expect(route(['alpha', 'beta'])).toEqual(['alpha:defeated', 'beta:defeated', 'tower:journey', 'gamma:open*', 'soon:4', 'final x2']);
+    expect(stretches(['alpha', 'beta'])).toEqual(['defense:0-0', 'journey:1-2', 'city:3-5']);
+  });
+
+  it('con todo vencido, la torre apagada sigue en su sitio', () => {
+    expect(route(['alpha', 'beta', 'gamma'])).toEqual(['alpha:defeated', 'beta:defeated', 'tower:journey', 'gamma:defeated', 'soon:4', 'final x2']);
+  });
+
+  it('una torre no se puede elegir como lugar para jugar: va aparte de los brotes', () => {
+    const tower = stopsOf(['alpha', 'beta'], TOWERS).find((stop) => stop.kind === 'tower');
+    expect(tower).toEqual({ kind: 'tower', act: 'journey' });
   });
 });

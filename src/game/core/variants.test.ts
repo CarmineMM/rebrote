@@ -133,7 +133,7 @@ describe('brote 4 (T-041; abierto con su jefe en T-042)', () => {
       { kind: 'outbreak', id: MORRIS, standing: 'defeated', current: false },
       { kind: 'outbreak', id: 'michelangelo', standing: 'open', current: true },
       { kind: 'outbreak', id: 'melissa', standing: 'locked', current: false },
-      { kind: 'final' },
+      { kind: 'final', act: 'journey', towers: 1 },
     ]);
   });
 

@@ -14,6 +14,7 @@ import type { SaveSummary } from '../game/save';
 import { SupportButtons, SupportStatus, useSupport } from './beta/SupportButtons';
 import { bossName, outbreakTitle } from './outbreakName';
 import { layoutRoute, routeSegment, type RouteBox, type RoutePoint } from './routeLayout';
+import { FallenSpire, FinalSpire } from './RouteCity';
 import { RouteActs, RouteGate, RouteGround } from './RouteScenery';
 import { NO_AUTO_FULLSCREEN } from './useFullscreen';
 import { useDragScroll } from './useDragScroll';
@@ -139,7 +140,9 @@ export function RouteMap({ progress, summary, art, onPlay, onResume, onClose }: 
 
   // Hasta donde llega el suelo sano: pasado el que toca o, si no hay, el ultimo vencido.
   const lastDefeated = stops.reduce((last, stop, i) => (stop.kind === 'outbreak' && stop.standing === 'defeated' ? i : last), -1);
-  const frontier = Math.max(stops.findIndex((stop) => stop.kind === 'outbreak' && stop.current), lastDefeated);
+  // Una torre vencida tambien es camino recorrido (T-097), aunque detras aun no haya nada que jugar.
+  const lastTower = stops.reduce((last, stop, i) => (stop.kind === 'tower' ? i : last), -1);
+  const frontier = Math.max(stops.findIndex((stop) => stop.kind === 'outbreak' && stop.current), lastDefeated, lastTower);
   // El nombre de un lugar no pasa de la mitad del camino hasta el de al lado.
   const captionMax = layout.points.length > 1 ? layout.points[1].x - layout.points[0].x - 10 : 180;
   const healedX = frontier >= 0 && layout.points[frontier] ? layout.points[frontier].x + layout.points[frontier].size * 0.75 : 0;
@@ -165,7 +168,8 @@ export function RouteMap({ progress, summary, art, onPlay, onResume, onClose }: 
               <svg className="route-path" width={layout.width} height={layout.height} aria-hidden="true">
                 {layout.points.slice(1).map((point, i) => {
                   const to = stops[i + 1];
-                  const tone = to.kind === 'final' ? 'is-far' : to.kind === 'outbreak' && isPlayable(to.standing) ? 'is-walked' : 'is-ahead';
+                  const walked = to.kind === 'tower' || (to.kind === 'outbreak' && isPlayable(to.standing));
+                  const tone = to.kind === 'final' ? 'is-far' : walked ? 'is-walked' : 'is-ahead';
                   const d = routeSegment(layout.points[i], point);
                   return (
                     <g key={i} className={`route-segment ${tone}`} style={{ '--path': `${layout.points[i].size * 0.3}px` } as CSSProperties}>
@@ -182,7 +186,7 @@ export function RouteMap({ progress, summary, art, onPlay, onResume, onClose }: 
               <ol className="route-stops">
                 {stops.map((stop, i) => (
                   <StopView
-                    key={stop.kind === 'outbreak' ? stop.id : stop.kind}
+                    key={stop.kind === 'outbreak' ? stop.id : stop.kind === 'tower' ? `tower-${stop.act}` : stop.kind}
                     stop={stop}
                     point={layout.points[i]}
                     art={art}
@@ -265,14 +269,30 @@ function StopView({ stop, point, art, selected, saved, buttons, onChoose }: Stop
     );
   }
 
+  if (stop.kind === 'tower') {
+    // La torre vencida: un lugar del camino que ya no se juega (T-097).
+    return (
+      <li className="route-stop is-tower" style={style}>
+        <div className="route-stop-body" role="img" aria-label={`${t.route.tower} · ${t.route.towerDown}`} title={t.route.towerDown}>
+          <span className="route-ring">
+            <FallenSpire />
+          </span>
+          <Caption kicker={t.route.towerDown} name={t.route.tower} />
+        </div>
+      </li>
+    );
+  }
+
   if (stop.kind === 'final') {
+    // La primera torre, el destino hasta vencerla; despues, las que quedan (T-097).
+    const [hint, name] = stop.towers > 1 ? [t.route.towersHint, t.route.towersLeft(stop.towers)] : [t.route.finalHint, t.route.final];
     return (
       <li className="route-stop is-final" style={style}>
-        <div className="route-stop-body" role="img" aria-label={`${t.route.final} · ${t.route.finalHint}`} title={t.route.finalHint}>
+        <div className="route-stop-body" role="img" aria-label={`${name} · ${hint}`} title={hint}>
           <span className="route-ring">
-            <FinalSpire />
+            <FinalSpire towers={stop.towers} />
           </span>
-          <Caption kicker={t.route.finalHint} name={t.route.final} />
+          <Caption kicker={hint} name={name} />
         </div>
       </li>
     );
@@ -430,23 +450,5 @@ function SoonDetail({ reached }: { reached: boolean }) {
       </div>
       <SupportButtons support={support} className="route-detail-actions" />
     </div>
-  );
-}
-
-/**
- * El destino final, a lo lejos: una torre oscura sobre suelo corrupto con un ojo neon que parpadea y bits que flotan.
- * Es el lugar, no el jefe (aun sin disenar ni nombrar, H-03).
- */
-function FinalSpire() {
-  return (
-    <svg className="route-spire" viewBox="0 0 64 64" aria-hidden="true">
-      <path className="route-spire-hill" d="M-2 66 C8 50 56 50 66 66 Z" />
-      <path className="route-spire-body" d="M26 56 L28.5 24 L32 10 L35.5 24 L38 56 Z" />
-      <path className="route-spire-arm" d="M21 42 H43 M23.5 32 H40.5" />
-      <circle className="route-spire-eye" cx="32" cy="22" r="3.2" />
-      <rect className="route-spire-bit is-a" x="12" y="26" width="4" height="4" />
-      <rect className="route-spire-bit is-b" x="47" y="16" width="3" height="3" />
-      <rect className="route-spire-bit is-c" x="45" y="36" width="5" height="5" />
-    </svg>
   );
 }

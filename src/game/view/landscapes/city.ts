@@ -1,5 +1,6 @@
 /**
- * Propuesta A de T-054: la ciudad que se recupera. Al fondo, la ciudad apagada: edificios sin luz con alguna ventana verde
+ * La ciudad que se recupera, el paisaje del tercer acto (T-097, desde el brote 10), al amanecer (LC-02). Fue la propuesta A
+ * de T-054. Al fondo, la ciudad apagada: edificios sin luz con alguna ventana verde
  * (plantas que asoman) y hiedra trepando por las fachadas; los de la derecha, corruptos. Detras del tablero, la acera con
  * su bordillo roto; a la izquierda, una calle de asfalto agrietado que las raices levantan, con su paso de cebra y un
  * semaforo torcido que aun parpadea en ambar. A la derecha, el suelo corrupto de siempre.
@@ -8,7 +9,8 @@ import { P, boardRect, cwAt } from '../boardCanvas';
 import { type Ctx, circle, ellipse } from '../canvasKit';
 import { SCENERY, WORLD } from '../layout';
 import { between, pick, seededRandom } from '../random';
-import type { LandscapeDesign, LandscapeLight } from './design';
+import type { LandscapeDesign, LandscapeLight, LandscapeSky } from './design';
+import { LAND_TOP } from './landKit';
 import { backY, corruptX, grassAlongBack, grassClump, paintOutside, vine, type OutsideParts } from './outsideKit';
 
 interface Tower {
@@ -21,14 +23,15 @@ interface Tower {
 }
 
 /** Los edificios, de atras adelante: una fila lejana y palida y otra cerca y oscura. */
-const SKYLINE: Tower[] = (() => {
+export const CITY_SKYLINE: readonly Tower[] = (() => {
   const rand = seededRandom(1205);
   const list: Tower[] = [];
   for (const far of [true, false]) {
     let x = WORLD.left - 20;
     while (x < WORLD.right) {
       const width = far ? between(rand, 26, 56) : between(rand, 40, 84);
-      const height = far ? between(rand, 40, 150) : between(rand, 50, 190) * (rand() > 0.8 ? 1.45 : 1);
+      // Ninguno pasa de `LAND_TOP` (la textura del terreno empieza ahi: saldria cortado) ni tapa el cielo.
+      const height = far ? between(rand, 34, 108) : between(rand, 44, 104) * (rand() > 0.8 ? 1.28 : 1);
       const base = far ? 372 : 392;
       list.push({ x, width, top: base - height, base, far, glitch: x > 1180 && rand() > 0.4 });
       x += width + (far ? between(rand, 2, 18) : between(rand, 16, 70));
@@ -94,11 +97,11 @@ function paintBuilding(ctx: Ctx, rand: () => number, b: Tower): void {
 function background(ctx: Ctx, rand: () => number): void {
   // Neblina de la calle lejana, bajo los edificios: cubre lo que el cielo no llega a tapar.
   const haze = ctx.createLinearGradient(0, 340, 0, 400);
-  haze.addColorStop(0, '#b9c3d1');
-  haze.addColorStop(1, '#949eae');
+  haze.addColorStop(0, '#e8cfc0');
+  haze.addColorStop(1, '#a89c9c');
   ctx.fillStyle = haze;
   ctx.fillRect(WORLD.left, 346, WORLD.width, WORLD.bottom - 346);
-  for (const b of SKYLINE) {
+  for (const b of CITY_SKYLINE) {
     paintBuilding(ctx, rand, b);
     // Entre los edificios cercanos, arboles que han crecido en la calle.
     if (!b.far && !b.glitch) {
@@ -110,6 +113,15 @@ function background(ctx: Ctx, rand: () => number): void {
       }
     }
   }
+  // La luz del amanecer sobre las fachadas: calida, mas fuerte abajo, donde el sol asoma (solo lo ya pintado).
+  ctx.save();
+  ctx.globalCompositeOperation = 'source-atop';
+  const glow = ctx.createLinearGradient(0, LAND_TOP, 0, 400);
+  glow.addColorStop(0, 'rgba(255, 176, 120, 0.12)');
+  glow.addColorStop(1, 'rgba(255, 190, 140, 0.36)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(WORLD.left, LAND_TOP, WORLD.width, 400 - LAND_TOP);
+  ctx.restore();
 }
 
 function backLine(ctx: Ctx, rand: () => number): void {
@@ -295,8 +307,17 @@ const PARTS: OutsideParts = { seed: 1207, background, ground: ['#8c8e93', '#6e70
 
 const LIGHTS: LandscapeLight[] = [{ x: AMBER.x, y: AMBER.y, color: 0xffcf4a, glow: 0xffb020, radius: 5.5 }];
 
+/** El amanecer de los brotes 10 a 12 (LC-02): el sol, bajo, asoma entre los edificios. La lluvia y la noche llegan despues. */
+const DAWN: LandscapeSky = {
+  id: 'dawn',
+  stops: ['#4a74b8', '#6f9ad0', '#f3c3a6', '#ffe0b0', '#fff0d2'],
+  sun: { x: 1040, y: 236, tint: 0xffe2b0, halo: 0xffc48a },
+  cloudTint: 0xffe3d2,
+};
+
 export const CITY_LANDSCAPE: LandscapeDesign = {
   id: 'city',
+  sky: DAWN,
   paintLand(ctx, floor, grid) {
     paintOutside(ctx, PARTS, floor, grid);
   },
