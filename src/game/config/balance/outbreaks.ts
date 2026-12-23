@@ -3,7 +3,8 @@
  *
  * Los brotes y sus rondas (T-018, regla 2): la preparacion de cada ronda (`ROUND_PREP`) y el guion de cada brote (`OUTBREAKS`),
  * que junta las rondas de cada uno (`creeperRounds.ts`, `elkClonerRounds.ts`, `brainRounds.ts`, `morrisRounds.ts`,
- * `michelangeloRounds.ts`, `melissaRounds.ts`, `chernobylRounds.ts`, `codeRedRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
+ * `michelangeloRounds.ts`, `melissaRounds.ts`, `chernobylRounds.ts`, `codeRedRounds.ts`,
+ * `nimdaRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
  */
 import type { OutbreakScript } from '../../core/outbreaks';
 import { BRAIN_ROUNDS } from './brainRounds';
@@ -15,6 +16,7 @@ import { OVERLOAD } from './enemies';
 import { MELISSA_ROUNDS } from './melissaRounds';
 import { MICHELANGELO_ROUNDS } from './michelangeloRounds';
 import { MORRIS_ROUNDS } from './morrisRounds';
+import { NIMDA_ROUNDS } from './nimdaRounds';
 
 /**
  * Preparacion antes de cada ronda (T-007), tambien antes de la 1: se puede sembrar, infundir, fusionar y subir
@@ -155,5 +157,17 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     overload: { fullAt: 14 },
     // Lo nuevo del brote (T-088, IE-01, Carmine, 23 dic 2026): el hielo no frena a nadie, desde la ronda 1.
     immuneTo: ['slow'],
+  },
+  {
+    id: 'nimda',
+    // T-092: en preparacion hasta que T-094 traiga a Nimda, el de las Mil Puertas.
+    boss: null,
+    // Como los brotes 6 a 8, el saldo minimo.
+    startingBalance: STARTING_BALANCE_FLOOR.coins,
+    rounds: NIMDA_ROUNDS,
+    // No trae nada que sembrar ni montar (Carmine, 23 dic 2026): si algo lo presentara, seria Patty.
+    presenter: 'patty',
+    // Sus tropas son las doce de los brotes 1 a 7, con el color de Nimda: es su despedida.
+    recruits: true,
   },
 ];

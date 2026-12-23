@@ -1,0 +1,162 @@
+import { describe, expect, it } from 'vitest';
+import { BOARD, OUTBREAKS, STARTING_BALANCE_FLOOR } from '../config/balance';
+import { NIMDA_PLAN } from '../config/balance/nimdaRounds';
+import { actOf } from './acts';
+import { stepCombat, type EnemyKind } from './combat';
+import { createMatch, type MatchState } from './match';
+import { belowStartingFloor, isOutbreakOpen, isOutbreakReady, outbreakFromParam, outbreakNumber, outbreakScript, roundCount } from './outbreaks';
+import { lastOutbreak, routeStops } from './route';
+import { bossFirstSeenRound, bossRoundIndex, carriedFeatures, isBossPreparing, newFeaturesAt, roundHaste, roundThreat, stepRound, unlockedAt } from './rounds';
+import { troopVariant } from './variants';
+
+/**
+ * El brote 9, el de Nimda, en preparacion (T-092; NI-02, NI-03 y NI-05 cerradas por Carmine el 23 dic 2026): existe y se juega en
+ * desarrollo, pero el jugador no lo ve hasta que T-094 traiga al jefe. Las doce tropas de los brotes 1 a 7, del nivel 5 al 8, y
+ * todavia sin puertas (T-093).
+ */
+
+const NIMDA = 'nimda' as const;
+const HOLE_X = BOARD.columns + 0.75;
+const BEFORE = OUTBREAKS.map((outbreak) => outbreak.id).filter((id) => id !== NIMDA);
+const rounds = outbreakScript(NIMDA).rounds;
+const LAST = rounds.length - 1;
+/** La tabla de rondas de `docs/specs/14-brote-9-nimda.md`: tropas, las que van por puertas y cuantas puertas. */
+const TABLE = [
+  [15, 4, 1],
+  [24, 8, 2],
+  [28, 8, 2],
+  [27, 15, 3],
+  [29, 12, 3],
+  [32, 16, 4],
+  [39, 25, 5],
+  [10, 0, 0],
+] as const;
+/** Las doce tropas de los brotes 1 a 7. */
+const TROOPS: EnemyKind[] = [
+  'worm', 'armored', 'spitter', 'copycat', 'copycatArmored', 'copycatSpitter', 'minstrel', 'lurker', 'lurkerArmored', 'lurkerSpitter', 'skipper', 'brick',
+];
+
+const kindsIn = (round: number) => new Set(rounds[round].groups.map((group) => group.kind));
+const total = (round: number) => rounds[round].groups.reduce((sum, group) => sum + group.lanes.length, 0);
+
+describe('brote 9 en preparacion (T-092)', () => {
+  it('es el noveno de la lista, sin jefe todavia, y se pide en desarrollo con ?brote=9', () => {
+    expect(outbreakNumber(NIMDA)).toBe(9);
+    expect(outbreakScript(NIMDA).boss).toBeNull();
+    expect(isOutbreakReady(NIMDA)).toBe(false);
+    expect(outbreakFromParam('9')).toBe(NIMDA);
+    expect(outbreakFromParam(NIMDA)).toBe(NIMDA);
+    expect(outbreakFromParam('10')).toBeNull();
+  });
+
+  it('en la ruta sale por llegar, detras de Code Red, y el aviso de beta no cambia', () => {
+    expect(isOutbreakOpen(NIMDA, BEFORE)).toBe(false);
+    expect(routeStops(BEFORE).slice(-3)).toEqual([{ kind: 'outbreak', id: 'codeRed', standing: 'defeated', current: false }, { kind: 'soon', number: 9 }, { kind: 'final' }]);
+    expect(lastOutbreak()).toBe('codeRed');
+  });
+
+  it('empieza con 700 monedas, en el viaje, y trae todo lo de los anteriores, sin nada nuevo', () => {
+    expect(createMatch(undefined, 0, NIMDA).balance).toBe(700);
+    expect(STARTING_BALANCE_FLOOR.coins).toBe(700);
+    expect(belowStartingFloor()).toEqual([]);
+    expect(actOf(NIMDA)).toBe('journey');
+    expect(unlockedAt(NIMDA, 0)).toEqual(unlockedAt('codeRed', roundCount('codeRed') - 1));
+    for (let i = 0; i < roundCount(NIMDA); i++) expect(newFeaturesAt(NIMDA, i), `ronda ${i + 1}`).toEqual([]);
+  });
+
+  it('con el 9 vencido, rejugar los brotes 1 a 8 trae lo mismo que sin el', () => {
+    for (const id of BEFORE) expect(carriedFeatures(id, [...BEFORE, NIMDA]), id).toEqual(carriedFeatures(id, BEFORE));
+  });
+
+  it('al acabar su ultima ronda se gana, como un brote en preparacion', () => {
+    const prep = createMatch(5000, LAST, NIMDA);
+    const attacking = stepRound(prep, prep.round.prepMs, HOLE_X, () => 0).state;
+    const empty = { ...attacking, enemies: [], round: { ...attacking.round, released: rounds[LAST].groups.length, waiting: [] } };
+    expect(stepRound(empty, 16, HOLE_X, () => 0).events).toContainEqual({ type: 'won' });
+  });
+});
+
+describe('sus rondas (NI-02)', () => {
+  it('son 8, con las cantidades de la spec y un margen de un 10 %', () => {
+    expect(rounds).toHaveLength(8);
+    TABLE.forEach(([troops], round) => expect(Math.abs(total(round) - troops), `ronda ${round + 1}: ${total(round)}`).toBeLessThanOrEqual(troops * 0.1));
+  });
+
+  it('lo que saldra por puertas va aparte: una tropa por puerta en cada oleada, con las puertas de la spec (T-093)', () => {
+    TABLE.forEach(([, byDoor, doors], round) => {
+      const plan = NIMDA_PLAN[round].doors;
+      expect(new Set(plan.lanes).size, `puertas de la ronda ${round + 1}`).toBe(doors);
+      expect(plan.lanes.length * plan.waves.length, `ronda ${round + 1}`).toBe(byDoor);
+    });
+  });
+
+  it('es una despedida: salen las doce tropas, todas con el color de Nimda, y en la 7, ocho tipos', () => {
+    const shown = new Set(rounds.flatMap((round) => round.groups.map((group) => group.kind)));
+    expect([...shown].sort()).toEqual([...TROOPS].sort());
+    for (const kind of TROOPS) expect(troopVariant(kind, NIMDA), kind).toBe(NIMDA);
+    expect(kindsIn(6).size).toBe(8);
+  });
+
+  it('cada ronda ensena lo suyo', () => {
+    expect([...kindsIn(0)].sort()).toEqual(['copycat', 'worm']);
+    expect(NIMDA_PLAN[1].doors.waves.every((wave) => wave.kind === 'spitter')).toBe(true);
+    const fromRight = (round: number) => NIMDA_PLAN[round].right.map((wave) => wave.kind);
+    expect(fromRight(1)).toContain('armored');
+    expect(fromRight(2)).toContain('minstrel');
+    for (const kind of ['lurker', 'lurkerArmored', 'lurkerSpitter']) expect(fromRight(3)).toContain(kind);
+    expect(fromRight(4)).toContain('skipper');
+  });
+
+  it('en la ronda 6 el unico Brick llega por el carril sin puerta, con tropas detras', () => {
+    const bricks = rounds.flatMap((round, index) => round.groups.filter((group) => group.kind === 'brick').map((group) => ({ index, group })));
+    expect(bricks).toHaveLength(1);
+    expect(bricks[0].index).toBe(5);
+    const [lane] = bricks[0].group.lanes;
+    expect(NIMDA_PLAN[5].doors.lanes).not.toContain(lane);
+    expect(rounds[5].groups.filter((group) => group.atMs > bricks[0].group.atMs && group.lanes.includes(lane)).length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('ninguna ronda acelera a las tropas', () => {
+    rounds.forEach((round, i) => {
+      expect(roundHaste(NIMDA, i), `ronda ${i + 1}`).toBe(1);
+      expect(round.groups.every((group) => group.haste === undefined)).toBe(true);
+    });
+  });
+
+  it('cada ronda aprieta mas que la anterior', () => {
+    for (let i = 1; i < rounds.length; i++) expect(roundThreat(NIMDA, i), `ronda ${i + 1}`).toBeGreaterThan(roundThreat(NIMDA, i - 1));
+  });
+
+  it('Nimda se asoma en la 7, aunque su combate no este todavia', () => {
+    expect(bossFirstSeenRound(NIMDA)).toBe(6);
+    expect(bossRoundIndex(NIMDA)).toBeNull();
+    rounds.forEach((_, i) => expect(isBossPreparing(createMatch(0, i, NIMDA)), `ronda ${i + 1}`).toBe(i === 6));
+  });
+});
+
+describe('sus niveles (NI-03 y NI-05)', () => {
+  it('del 5 al 8 en las rondas 1 a 7, con los pesos decididos', () => {
+    expect(rounds.slice(0, LAST).map((round) => round.levels)).toEqual([{ 5: 1 }, { 5: 1 }, { 5: 2, 6: 1 }, { 5: 1, 6: 1 }, { 5: 2, 6: 2, 7: 1 }, { 5: 1, 6: 2, 7: 1 }, { 5: 2, 6: 2, 7: 1, 8: 1 }]);
+    for (const round of rounds.slice(0, LAST)) expect(round.groups.every((group) => group.level === undefined)).toBe(true);
+  });
+
+  it('la escolta: ocho acorazados y dos Copycat, los diez del 9', () => {
+    const count = (kind: EnemyKind) => rounds[LAST].groups.reduce((sum, group) => sum + (group.kind === kind ? group.lanes.length : 0), 0);
+    expect([count('armored'), count('copycat'), total(LAST)]).toEqual([8, 2, 10]);
+    expect(rounds[LAST].groups.every((group) => group.level === 9)).toBe(true);
+  });
+
+  it('las copias de los Copycat son del 2 al 4 en todas las rondas, tambien las de la escolta', () => {
+    for (const round of rounds) expect(Object.keys(round.copyLevels ?? {}).map(Number)).toEqual([2, 3, 4]);
+    // Una de la escolta, del 9, cae y deja una copia del 2 al 4.
+    let state: MatchState = createMatch(0, LAST, NIMDA);
+    state = stepRound(state, state.round.prepMs, HOLE_X, () => 0).state;
+    state = stepRound(state, 12_000, HOLE_X, () => 0).state;
+    const parent = state.enemies.find((enemy) => enemy.kind === 'copycat');
+    expect(parent).toMatchObject({ level: 9, variant: NIMDA });
+    state = { ...state, enemies: state.enemies.map((enemy) => (enemy === parent ? { ...enemy, x: 5, hp: 1, burn: { dps: 1_000, ms: 1_000 } } : enemy)) };
+    for (let i = 0; i < 20; i++) state = stepCombat(state, 50, () => 0.99).state;
+    const copy = state.enemies.find((enemy) => enemy.clone);
+    expect(copy).toMatchObject({ kind: 'copycat', level: 4, variant: NIMDA });
+  });
+});

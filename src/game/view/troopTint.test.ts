@@ -18,6 +18,7 @@ import {
   tintsFor,
   variantKey,
   variantTint,
+  verdigris,
   type Rgb,
   type TroopTint,
 } from './troopTint';
@@ -56,6 +57,7 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
     expect(tintsFor('melissa').map((t) => t.id)).toEqual(['honey', 'envelope', 'ink']);
     expect(tintsFor('chernobyl').map((t) => t.id)).toEqual(['iron', 'rust', 'ash']);
     expect(tintsFor('codeRed').map((t) => t.id)).toEqual(['garnet']);
+    expect(tintsFor('nimda').map((t) => t.id)).toEqual(['copper', 'sepia', 'blackInk']);
   });
 
   it('el tinte de cada brote es una de sus propuestas', () => {
@@ -125,6 +127,30 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
     expect(h).toBeGreaterThan(320);
     expect(h).toBeLessThan(345);
     expect(l).toBeLessThan(0.4);
+  });
+
+  it('las tropas de Nimda (NI-04) no se confunden con las de Michelangelo, Melissa, Chernobyl ni Code Red, ni su gusano con el de Morris', () => {
+    const ink = prepareTint(variantTint('nimda') as TroopTint);
+    expect(variantTint('nimda')?.id).toBe('blackInk');
+    for (const other of ['morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed'] as const) {
+      const tint = prepareTint(variantTint(other) as TroopTint);
+      for (const [kind, hex] of Object.entries(BODIES)) {
+        // La Sombra de Morris conserva algo del color de cada tropa: se mide el gusano, como con Code Red.
+        if (other === 'morris' && kind !== 'worm') continue;
+        const body = hexToRgb(hex);
+        expect(distance(tintRgb(body, ink), tintRgb(body, tint)), `${other} ${kind}`).toBeGreaterThan(70);
+      }
+    }
+  });
+
+  it('la tinta es casi negra y tira a morado, no al azul del frenado (NI-04)', () => {
+    const ink = prepareTint(variantTint('nimda') as TroopTint);
+    for (const [kind, hex] of Object.entries(BODIES)) {
+      const [h, , l] = rgbToHsl(tintRgb(hexToRgb(hex), ink));
+      expect(l, kind).toBeLessThan(0.2);
+      expect(h, kind).toBeGreaterThan(235);
+      expect(h, kind).toBeLessThan(290);
+    }
   });
 
   it('la textura teñida lleva la variante en su clave', () => {
@@ -278,6 +304,34 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
       const [x, y] = points.find(([px, py]) => foamCrest(px, py) === 1) as readonly [number, number];
       expect(lightness(tintRgbAt(body, garnet, x, y))).toBeGreaterThan(lightness(tintRgb(body, garnet)) + 0.3);
       for (const hex of ['#ffffff', '#000000', '#808080', '#39ff88']) expect(tintRgbAt(hexToRgb(hex), garnet, x, y)).toEqual(hexToRgb(hex));
+    });
+  });
+
+  describe('verdin (T-092)', () => {
+    const copper = prepareTint(tintsFor('nimda')[0]);
+    const points = Array.from({ length: 10_000 }, (_, i) => [i % 100, Math.floor(i / 100)] as const);
+
+    it('son manchas: entre una decima parte y un tercio de la textura, entre 0 y 1', () => {
+      const values = points.map(([x, y]) => verdigris(x, y));
+      const stained = values.filter((v) => v > 0.5).length / values.length;
+      expect(stained).toBeGreaterThan(0.1);
+      expect(stained).toBeLessThan(0.34);
+      expect(Math.min(...values)).toBeGreaterThanOrEqual(0);
+      expect(Math.max(...values)).toBe(1);
+    });
+
+    it('no se confunde con el verde neon de los virus: azulado y apagado', () => {
+      const [h, s, l] = rgbToHsl(copper.veins?.color as Rgb);
+      expect(keepNeon(h, s, l)).toBe(false);
+      expect(h).toBeGreaterThan(160);
+      expect(s).toBeLessThan(0.35);
+    });
+
+    it('mancha lo que tiene color y no toca los ojos, el acero ni las luces de virus', () => {
+      const [x, y] = points.find(([px, py]) => verdigris(px, py) === 1) as readonly [number, number];
+      const [h] = rgbToHsl(tintRgbAt(hexToRgb(BODIES.worm), copper, x, y));
+      expect(h).toBeGreaterThan(140);
+      for (const hex of ['#ffffff', '#000000', '#808080', '#39ff88']) expect(tintRgbAt(hexToRgb(hex), copper, x, y)).toEqual(hexToRgb(hex));
     });
   });
 

@@ -1,6 +1,6 @@
 # [Brote] Brote 9, Nimda, en preparación: la despedida de las tropas de siempre
 
-- **Estado:** Pendiente
+- **Estado:** Completada (23 dic 2026, 0.32.2)
 - **Prioridad:** Media
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** T-089 (el brote 8 cerrado)
@@ -38,33 +38,33 @@ Cerrado por Carmine (22 y 23 dic 2026): los niveles, del 5 al 8 y 9 para la esco
 |---|---|---|---|---|
 | NI-02 | ¿Cuántas rondas? | **Cerrada (23 dic 2026):** a) 8, como los brotes 6 a 8 | Cerrada | **Carmine (23 dic 2026)** |
 | NI-03 | ¿Qué nivel llevan las tropas? (regla 14) | **Cerrada (23 dic 2026):** del 5 al 8, y 9 para la escolta del jefe, "para que la batalla sea dura". El reparto por rondas, en la spec 14; el peso de cada nivel, PROVISIONAL: ronda 1 y 2, todas 5; 3, dos del 5 por cada 6; 4, mitad y mitad; 5, dos del 5 y dos del 6 por cada 7; 6, dos del 6 por cada 5 y cada 7; 7, dos del 5 y dos del 6 por cada 7 y cada 8 | Cerrada | **Carmine (23 dic 2026)** |
-| NI-04 | El color | Tres propuestas en `/proposals/variantes.html`: a) cobre viejo con verdín, como un picaporte antiguo; b) papel sepia; c) tinta, casi negro con brillo morado | a), comprobando que el verdín no se confunda con el verde neón de los virus | Carmine |
-| NI-05 | El nivel de las copias de los Copycat | **Cerrada (23 dic 2026):** a) del 2 al 4 (`from2to4`), como en el brote 7 | Cerrada | **Carmine (23 dic 2026)** |
+| NI-04 | El color | **Cerrada (23 dic 2026):** c) tinta, casi negro con brillo morado. Se descartaron a) cobre viejo con verdín y b) papel sepia | Era la a) | **Carmine (23 dic 2026)** |
+| NI-05 | El nivel de las copias de los Copycat | **Cerrada (23 dic 2026):** a) del 2 al 4 (`copyTables.from2to4`). En el brote 7 heredan el nivel de quien las deja | Cerrada | **Carmine (23 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
 ### Rondas
 
-- [ ] `?brote=9` abre el brote 9 con 700 monedas y las rondas de NI-02. En la ruta sale en preparación, detrás de Code Red.
-- [ ] En el guion salen las tropas de la tabla de la spec 14, con un margen de un 10 % en las cantidades.
-- [ ] Los niveles son los de NI-03: ninguna pasa del 8 en las rondas 1 a 7 y las diez de la escolta son del 9 (`RoundGroup.level`).
-- [ ] Todas llevan el color de NI-04 y su nombre de siempre; la ficha dice "Reclutado por Nimda".
-- [ ] Ninguna ronda acelera a las tropas.
-- [ ] En la ronda 6, el Brick llega por un carril sin puerta.
+- [x] `?brote=9` abre el brote 9 con 700 monedas y las rondas de NI-02. En la ruta sale en preparación, detrás de Code Red.
+- [x] En el guion salen las tropas de la tabla de la spec 14, con un margen de un 10 % en las cantidades.
+- [x] Los niveles son los de NI-03: ninguna pasa del 8 en las rondas 1 a 7 y las diez de la escolta son del 9 (`RoundGroup.level`).
+- [x] Todas llevan el color de NI-04 y su nombre de siempre; la ficha dice "Reclutado por Nimda".
+- [x] Ninguna ronda acelera a las tropas.
+- [x] En la ronda 6, el Brick llega por un carril sin puerta.
 
 ### Se cuenta
 
-- [ ] Los ocho avisos en `round.notices.nimda`. Los que hablan de puertas se escriben en T-093.
-- [ ] `story.lore.nimda`. Propuesta de frase: "¡Ojo, que viene Nimda! En 2001 no entraba por una puerta: entraba por cinco. Y una se la había dejado abierta un pariente de Code Red." Sin decir que es "admin" al revés (NI-01).
+- [x] Los ocho avisos en `round.notices.nimda`. Los que hablan de puertas se escriben en T-093.
+- [x] `story.lore.nimda`. Propuesta de frase: "¡Ojo, que viene Nimda! En 2001 no entraba por una puerta: entraba por cinco. Y una se la había dejado abierta un pariente de Code Red." Sin decir que es "admin" al revés (NI-01).
 
 ### Calidad
 
-- [ ] Números en `balance`, PROVISIONAL (regla 2).
-- [ ] Bloque de simulación con nivel base 4 a 8. Sin puertas tiene que salir fácil (en el borrador, 9 de 14 con nivel base 4 y todas con el 5): es la línea de base para medir T-093.
-- [ ] Textos en español e inglés (regla 6).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Números en `balance`, PROVISIONAL (regla 2).
+- [x] Bloque de simulación con nivel base 4 a 8. Sin puertas tiene que salir fácil (en el borrador, 9 de 14 con nivel base 4 y todas con el 5): es la línea de base para medir T-093.
+- [x] Textos en español e inglés (regla 6).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -75,7 +75,7 @@ Cerrado por Carmine (22 y 23 dic 2026): los niveles, del 5 al 8 y 9 para la esco
 
 ## 7. Objetivo final con ejemplos
 
-- **Ronda 1:** 15 tropas entre gusanos y Copycat, color cobre, de nivel 5.
+- **Ronda 1:** 15 tropas entre gusanos y Copycat, color tinta, de nivel 5.
 - **Ronda 7:** 39 tropas de ocho tipos, del nivel 5 al 8.
 - **Ronda 8:** ocho acorazados y dos Copycat de nivel 9.
 - **Error a evitar:** un Lurker que no se distingue de un gusano por el color.

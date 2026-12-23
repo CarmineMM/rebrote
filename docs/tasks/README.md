@@ -6,7 +6,6 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
 | T-091 | [Arte] Las tropas de la ciudad: propuesta visual | Pendiente | L | Ninguna; antes de T-098 | TC-02 a TC-06 (se eligen en su galería) |
-| T-092 | [Brote] Brote 9, Nimda, en preparación: la despedida de las tropas de siempre | Pendiente | M | T-089 | NI-04 (se elige en la galería) |
 | T-093 | [Mecánica] Puertas en el césped: tropas que no llegan por la derecha | Pendiente | M/L | T-092 | PU-06 (se elige en la galería) |
 | T-094 | [Jefe] Nimda, el de las Mil Puertas: cinco puertas y a cerrarlas | Pendiente | L | T-092, T-093 | NI-10 (se elige en la galería) y NI-11 |
 | T-095 | [Arte] Moira: propuesta visual de su cara y su pelo | Pendiente | M | Ninguna; antes de T-096 | MO-01 a MO-04 |
@@ -49,7 +48,7 @@ Hecho (16 dic 2026): el brote 7, Chernobyl, el Fundidor, ya se juega entero. Dis
 
 Hecho (23 dic 2026): el brote 8, Code Red, la Marea Roja. Diseño y simulaciones en `../specs/12-brote-8-code-red.md`. T-087 (0.31.10) trajo sus 8 rondas, T-088 (0.31.11) hizo a sus tropas inmunes a la ralentización, T-089 (0.32.0) trajo al jefe y abrió el brote en la ruta y T-090 (0.32.1), los comentarios de Boxer y Ada camino de la torre. Los sonidos del jefe son los recomendados hasta que Carmine los oiga.
 
-Pendiente (23 dic 2026): el brote 9, Nimda, y el final del viaje. Diseño y simulación en `../specs/14-brote-9-nimda.md`. Orden: T-092 (el brote en preparación), T-093 (las puertas), T-094 (el jefe) y T-096 (la llegada a la torre y la cinemática). T-095, la cara de Moira, se puede hacer cuando se quiera, pero antes de T-096. El 23 dic 2026 Carmine cerró las reglas, los niveles (del 5 al 8 y 9 para la escolta) y el guion; quedan los dibujos y NI-11.
+Pendiente (23 dic 2026): el brote 9, Nimda, y el final del viaje. Diseño y simulación en `../specs/14-brote-9-nimda.md`. T-092 (0.32.2) lo dejó en preparación: sus 8 rondas se juegan con `?brote=9`. Orden de lo que falta: T-093 (las puertas), T-094 (el jefe) y T-096 (la llegada a la torre y la cinemática). T-095, la cara de Moira, se puede hacer cuando se quiera, pero antes de T-096. El 23 dic 2026 Carmine cerró las reglas, los niveles (del 5 al 8 y 9 para la escolta) y el guion; quedan los dibujos y NI-11.
 
 Pendiente (23 dic 2026): el brote 10, Sasser, el primero de la ciudad. Diseño y simulación en `../specs/15-brote-10-sasser.md`. Orden: T-091 (elegir las tropas), T-098 (meterlas en el juego), T-099 (el brote en preparación), T-097 (la ciudad), T-100 (el reinicio), T-101 (el jefe) y T-102 (la llegada). Lo primero que hay que decidir son los niveles de las tropas, SS-03.
 

@@ -137,13 +137,24 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
     expect(at(4, ['lore:codeRed'])).toEqual([]);
   });
 
+  it('Boxer cuenta quien fue Nimda en la ronda 7 (T-092), sin decir que su nombre es "admin" al reves (NI-01)', () => {
+    const at = (round: number, seen: string[] = []) => storiesAt({ kind: 'match', outbreak: 'nimda', round, phase: 'prep' }, seen);
+    expect([0, 1, 2, 3, 4, 5].flatMap((round) => at(round))).toEqual([]);
+    expect(at(6)).toEqual(['lore:nimda']);
+    expect(at(6, ['lore:nimda'])).toEqual([]);
+    for (const language of LANGUAGES) {
+      const { line, card } = text(language).story.lore.nimda;
+      expect(`${line} ${card}`.toLowerCase(), language).not.toMatch(/admin|al rev[eé]s|backwards|septiembre|september/);
+    }
+  });
+
   it('se vuelven a ver en el orden de la historia, despues de las del brote 3', () => {
     const order = [...STORY_ORDER];
     // Despues, lo del brote 5: la salida del refugio (T-057), en la ronda 1, lo que cuenta Boxer de Michelangelo (T-056), en
     // la 4, y la llegada de Ada al vencerlo (T-062). Y lo que cuenta de Melissa en la ronda 7 del brote 6 (T-065).
     // Al final, lo que sale al vencer a Melissa (T-075) y lo que cuenta Boxer de Chernobyl en la ronda 7 del brote 7 (T-080).
-    // Y lo de Code Red, en la ronda 4 del brote 8 (T-087).
-    expect(order.slice(-11)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'leaving', 'lore:michelangelo', 'michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed']);
+    // Y lo de Code Red, en la ronda 4 del brote 8 (T-087), y lo de Nimda, en la 7 del 9 (T-092).
+    expect(order.slice(-12)).toEqual(['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown', 'leaving', 'lore:michelangelo', 'michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'lore:nimda']);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
   });
@@ -405,8 +416,8 @@ describe('llega Ada al caer Michelangelo (T-062)', () => {
 
   it('se vuelven a ver desde el Invernadero, al final del brote 5, con su titulo', () => {
     // Tras ellas, solo lo del brote 6, lo que cuenta Boxer de Melissa (T-065) y "Ada confia" (T-075), y lo que cuenta de
-    // Chernobyl (T-080) y de Code Red (T-087).
-    expect(STORY_ORDER.slice(-5)).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed']);
+    // Chernobyl (T-080), de Code Red (T-087) y de Nimda (T-092).
+    expect(STORY_ORDER.slice(-6)).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'lore:nimda']);
     expect(STORY_ORDER.indexOf('michelangeloDown')).toBeGreaterThan(STORY_ORDER.indexOf('lore:michelangelo'));
     expect(replayableStories([...before, 'michelangeloDown'])).toContain('michelangeloDown');
     expect(storyTitle(text('es'), 'michelangeloDown')).toBe('Ada');

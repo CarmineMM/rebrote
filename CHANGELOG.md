@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.32.2 | 23 dic 2026 | T-092 | El brote 9, Nimda, en preparación (`?brote=9`): 8 rondas con las doce tropas de los brotes 1 a 7, por última vez, en tinta negra y del nivel 5 al 9. Aún sin puertas ni jefe, y no está en la ruta. |
 | 0.32.1 | 23 dic 2026 | T-090 | Boxer y Ada notan que la torre está cada vez más cerca: dos comentarios nuevos en el brote 7 y cuatro en el 8. El de la ronda 1 del 8 da una pista: a esas tropas, mejor fuego que hielo. |
 | 0.32.0 | 23 dic 2026 | T-089 | Llega Code Red, la Marea Roja, y el brote 8 se abre en la ruta. Con la marea alta anda y llena los cinco carriles de tropas; con la baja se duerme, nadie va acelerado y el hielo vuelve a frenar. Se asoma desde la ronda 4 y su barra enseña cuánto falta para que cambie la marea. Las partidas a medias de antes no se cargan. |
 | 0.31.11 | 23 dic 2026 | T-088 | A las tropas del brote 8 el hielo no las frena: un copo se rompe contra ellas y dice "Inmune", la carta de hielo lleva un copo tachado y las fichas lo cuentan. El muro de hielo sigue parando. |

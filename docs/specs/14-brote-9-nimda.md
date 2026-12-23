@@ -2,7 +2,7 @@
 
 Diseño del 23 dic 2026. Es el final de la segunda parte, "El viaje": llegan a la torre. Carmine decidió que no trae nada nuevo para sembrar ni montar y que se cierra con una cinemática. Lo que lo sostiene es el sitio: puertas que se abren en mitad del tablero. Lo construyen T-092 a T-096. Carmine aprobó el 23 dic 2026 las puertas, el jefe y la historia, y subió los niveles de las tropas. Faltan por elegir los dibujos; los números son un punto de partida.
 
-**Estado:** diseñado, sin empezar.
+**Estado:** en preparación desde T-092 (0.32.2): sus 8 rondas, sin puertas ni jefe, se juegan con `?brote=9`. Faltan las puertas (T-093), el jefe (T-094) y la historia (T-096).
 
 ## Idea
 
@@ -31,7 +31,7 @@ Nimda fue el gusano que no eligió. Los de antes entraban por un sitio; este, po
 
 ## Tropas
 
-Las de los brotes 1 a 7, con su propio color (`recruits`).
+Las de los brotes 1 a 7, con su propio color (`recruits`): Tinta negra (NI-04, elegido por Carmine el 23 dic 2026).
 
 **Niveles (decidido por Carmine el 23 dic 2026):** del 5 al 8, y 9 para la escolta del jefe, para que la batalla sea dura. Van subiendo a lo largo del brote. A cambio salen menos tropas que en el primer borrador y las puertas se abren una columna más lejos: con las cantidades de antes, el nivel base 6 perdía siempre y el 7 ganaba, como mucho, una de cada tres.
 
@@ -49,6 +49,23 @@ Las de los brotes 1 a 7, con su propio color (`recruits`).
 | 6 | Un Brick por la derecha tapa su carril; puertas en los otros cuatro | 32 | 5 a 7 | 16 | 4, en la 5 |
 | 7 | **Nimda se asoma.** Las cinco puertas a la vez | 39 | 5 a 8 | 25 | 5, en la 5 |
 | 8 | Escolta y Nimda | 10 | **9**; las que sueltan sus puertas, 5 a 8 | las suyas | 5, desde la 7 |
+
+Son las cantidades del juego (`NIMDA_PLAN`, T-092). Quién sale en cada una, en el mismo archivo: cada ronda dice por separado lo de las puertas y lo de la derecha. Las copias de los Copycat son del 2 al 4 (NI-05).
+
+## Simulación sin puertas (T-092, 23 dic 2026)
+
+La línea de base para medir T-093 (`npm run sim`, `nimda.sim.ts`): el guion del juego, con todo saliendo por la derecha y sin jefe. El bot de siempre, 24 partidas por caso, con los carriles y los tiempos movidos un poco.
+
+| Nivel base | Ganadas | Dónde cae | Duración media | Vidas al acabar |
+|---|---|---|---|---|
+| 4 | 9 de 24 | 6 en la ronda 6, 7 en la 7 y 2 en la 8 | 11,9 min | 0,9 |
+| 5 | 24 de 24 | | 11,2 min | 3 |
+| 6 | 24 de 24 | | 10,8 min | 3 |
+| 7 | 24 de 24 | | 10,7 min | 3 |
+| 8 | 24 de 24 | | 10,6 min | 3 |
+
+- **Sin puertas es fácil, como se esperaba:** con el nivel base 5 no se pierde ni una vida. Lo que T-093 suba de aquí será de las puertas.
+- **Con el 4 cuesta desde la ronda 6,** por los niveles 6 y 7. Con todas en el 5, el borrador ganaba siempre con ese nivel base.
 
 ## El jefe: Nimda, el de las Mil Puertas (T-094)
 
@@ -103,4 +120,4 @@ Límites: el bot no adelanta plantas para empujar puertas, que es justo lo que h
 
 ## Decisiones
 
-Abiertas: NI-04 en T-092, PU-06 en T-093, NI-10 y NI-11 en T-094 y MO-01 a MO-04 en T-095. El resto de NI, las PU y las TV están cerradas (23 dic 2026).
+Abiertas: PU-06 en T-093, NI-10 y NI-11 en T-094 y MO-01 a MO-04 en T-095. El resto de NI, las PU y las TV están cerradas (23 dic 2026).

@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: {},
+    comingBoss: { nimda: 'Nimda' },
   },
 
   title: {
@@ -397,6 +397,16 @@ export const en: Dictionary = {
         'The tide is rising! Triple waves, faster still: save your mines for when the bar fills up',
         'The last one! Hold on at high tide and strike at low tide: Code Red sleeps and ice slows',
       ],
+      nimda: [
+        'The worms and Copycats are back, recruited by Nimda and stronger than ever',
+        'Spitters and armored worms together: a shield up front for some, fire mines for the others',
+        'The Minstrel is back among the armored worms: a shield in every lane stops its verses',
+        'The Lurkers are back, hidden among the rest: mines and ice reveal them',
+        'The Skipper is back: it jumps over everything and only a shield stops it',
+        'A Brick down the middle, with troops taking cover behind it: the crossbow and fire still reach them',
+        'Nimda is getting ready! They come down all five lanes at once, and some are the strongest yet',
+        "The last one! Nimda's escort: just a few, but the toughest of the whole journey",
+      ],
     },
   },
 
@@ -652,6 +662,10 @@ export const en: Dictionary = {
       codeRed: {
         line: "Watch out, Code Red's coming! In 2001 it infected more than 300,000 servers in less than a day. And it never even touched the disk.",
         card: 'Code Red (2001) was a worm: it got into web servers all by itself, without anyone opening anything. One day in July it infected more than 300,000 of them in under fourteen hours. It lived by the calendar: from the 1st to the 19th of each month it copied itself, then they all attacked at once, and at the end of the month it went to sleep. It saved nothing to the disk and lived only in memory: restarting the computer cleaned it, though it could get back in.',
+      },
+      nimda: {
+        line: "Watch out, Nimda's coming! In 2001 it didn't get in through one door: it used five. And a relative of Code Red had left one of them open.",
+        card: "Nimda (2001) was a worm that didn't choose how to get in: it had five ways. It arrived in an email, through shared network folders, from visiting an infected website, through flaws in web servers, and through the back doors other worms had left open, like a relative of Code Red. Closing just one didn't help much: you had to close them all.",
       },
     },
     lines: {

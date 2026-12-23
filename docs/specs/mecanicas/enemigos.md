@@ -65,6 +65,7 @@ Decisiones MT-01 a MT-05 cerradas el 23 nov 2026 con la recomendación. Desde el
 - El brote 4 recluta las once tropas de los brotes 1 a 3, también el Minstrel. Su tinte, a elegir en `/proposals/variantes.html`: el juego usa Sombra (cada tropa conserva su color, más hondo y oscuro) mientras Carmine no elija otro.
 - El brote 7 (T-078) recluta los tres Copycat y el Skipper (B7-01), sin el Minstrel ni los Lurker. Su tinte es Hierro (B7-02, elegido por Carmine el 16 dic 2026): acero gris azulado con planchas y remaches, de la misma chapa que el escudo del Brick (T-079).
 - El brote 8 (T-087) recluta el gusano, el acorazado y el Brick, nada más. Su tinte es Granate (CR-04, decidido por Carmine el 23 dic 2026): granate vino con crestas claras, como espuma. Es la primera vez que vuelve el Brick, y su plancha también se tiñe.
+- El brote 9 (T-092) recluta las doce tropas de los brotes 1 a 7: es su despedida, porque en el 10 empiezan las de la ciudad. Su tinte es Tinta negra (NI-04, elegido por Carmine el 23 dic 2026): tinta de imprenta, casi negra y con brillo morado.
 
 ### Nivel de los enemigos (T-009; curva de T-035; escala de 0.31.5)
 Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-035); la escala, por Carmine el 21 dic 2026.
@@ -90,6 +91,7 @@ Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-0
 - **Brote 5 (T-056, MI-11) y rondas 1 a 4 del 6:** ninguna tropa baja del nivel 2 y, de ahí, sube ronda a ronda: `from2to3` (60 y 40 %; antes, del 4 al 6) en la ronda 1 del brote 5, `from2to4` (38, 54 y 8 %; antes, del 4 al 7) en la 2, y `from2to4Strong` (21, 50 y 29 %; antes, del 4 al 8) en la 3; luego, `high`. El brote 6 usa `from2to4` en las rondas 1 y 2 y `from2to4Strong` en la 3 y la 4.
 - **Brote 7 (Carmine, 16 y 21 dic 2026):** todas las tropas son de nivel 4 o 5 (`from4to5`, 66 y 34 %), la fuerza que tenían del 8 al 10. El Brick, siempre el 4. La escolta de Chernobyl, el 5. Entre 0.30.20 (19 dic) y 0.31.5 llevó los niveles del brote 6; Carmine eligió volver a subirlo con las dos medidas delante (`../11-brote-7-chernobyl.md`, "Simulación (0.31.5)").
 - **Brote 8 (Carmine, 22 dic 2026):** todas las tropas son de nivel 5 desde la ronda 1, con el nivel fijo en cada grupo del guion, sin tabla.
+- **Brote 9 (NI-03, Carmine, 23 dic 2026):** del 5 al 8, subiendo a lo largo del brote, y la escolta del jefe, el 9. Pesos por ronda: 1 y 2, todas del 5; 3, dos del 5 por cada 6; 4, mitad 5 y mitad 6; 5, dos del 5 y dos del 6 por cada 7; 6, dos del 6 por cada 5 y cada 7; 7, dos del 5 y dos del 6 por cada 7 y cada 8. Las tablas van en su guion (`nimdaRounds.ts`). Las copias de los Copycat, del 2 al 4 en todas las rondas (`copyTables.from2to4`, NI-05).
 - No tienen nivel los jefes.
 - **Simulación de la escala (0.31.5, 21 dic 2026):** unas 90 partidas por brote con el mismo bot y las mismas semillas, con los niveles de antes y con los nuevos, y con las disparadoras de antes de 0.30.21. Misma ronda media, misma duración y mismo combate final (2 s de diferencia como mucho).
 
