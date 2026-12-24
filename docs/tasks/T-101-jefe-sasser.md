@@ -1,6 +1,6 @@
 # [Jefe] Sasser, el Reinicio: cancelar la cuenta
 
-- **Estado:** En curso (23 dic 2026): hecho y probado; falta que Carmine elija el aspecto (SS-10)
+- **Estado:** Completada (24 dic 2026, 0.34.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-099 y T-100
@@ -32,7 +32,7 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 ## 4. Decisiones
 
-SS-06 a SS-09, cerradas por Carmine el 23 dic 2026. **SS-10 sigue abierta:** el juego lleva la recomendada, la a).
+Cerradas por Carmine: SS-06 a SS-09, el 23 dic 2026, y SS-10, el 24.
 
 | # | Pregunta | Opciones | Recomendación | Decisión |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ SS-06 a SS-09, cerradas por Carmine el 23 dic 2026. **SS-10 sigue abierta:** el 
 | SS-07 | Cómo pelea | a) Anda, se para, cuenta 8 s y reinicia; se cancela haciéndole daño. b) Igual, sin poder cancelarlo. c) Apaga plantas | a): b) solo se aguanta, y c) es Blaster | **a)** |
 | SS-08 | Sus números | 45.000 de vida (49.500 con la fuerza de todos), 0,05 casillas/s, muerde como una acorazada de nivel 1. Una cuenta cada 18 s; por debajo de un tercio de la vida, cada 12. Entra a los 10 s de la ronda | Así, PROVISIONAL: 90 s de combate con nivel base 6 | **Los de la task** |
 | SS-09 | Cuánto cuesta cancelar y qué se gana | 3000 de vida la primera vez y 1000 más cada una. Se gana que las siluetas se deshagan y 4 s de aturdimiento | Así, PROVISIONAL. Es lo que menos se puede medir sin jugar | **3000 y 1000 más cada vez** |
-| SS-10 | Aspecto | Tres propuestas en `/proposals/jefes.html`: a) un gusano de luz con ocho farolillos en el lomo, que se apagan uno a uno; b) un gusano que lleva una farola a cuestas, como un caracol; c) un gusano cable, con enchufe en la cola y un interruptor en la cabeza | a): la cuenta es su propio cuerpo y se lee sin mirar arriba | Pendiente |
+| SS-10 | Aspecto | Tres propuestas en `/proposals/jefes.html`: a) un gusano de luz con ocho farolillos en el lomo, que se apagan uno a uno; b) un gusano que lleva una farola a cuestas, como un caracol; c) un gusano cable, con enchufe en la cola y un interruptor en la cabeza | a): la cuenta es su propio cuerpo y se lee sin mirar arriba | **a)** |
 
 ## 5. Criterios de aceptación
 
@@ -72,7 +72,7 @@ SS-06 a SS-09, cerradas por Carmine el 23 dic 2026. **SS-10 sigue abierta:** el 
 - [x] Textos en español e inglés (regla 6).
 - [x] `npm test` y `npm run build` pasan.
 - [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12: un brote y su jefe, versión menor) y línea nueva en `CHANGELOG.md`.
+- [x] Versión subida (regla 12: un brote y su jefe, versión menor) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -104,7 +104,7 @@ SS-06 a SS-09, cerradas por Carmine el 23 dic 2026. **SS-10 sigue abierta:** el 
 - **Números:** `ENEMIES.sasser` y `SASSER`, PROVISIONAL. La ronda 8 lo saca a los 10 s por el carril del centro.
 - **Vista:** `SasserView`, `SasserFigure`, `sasserRig.ts` y `sasserArt.ts`. La sombra provisional de T-100 se quitó: asomado es él (`SasserOmen`).
 - **Barra:** un medidor ámbar debajo de la vida, que se llena al pegarle mientras cuenta.
-- **Sonidos:** cinco, con dos alternativas cada uno en `/tests/sonidos.html`. Son los recomendados hasta que Carmine los oiga.
+- **Sonidos:** cinco, con dos alternativas cada uno en `/tests/sonidos.html`. Se quedan los recomendados: Carmine los oyó y le gustan (24 dic 2026).
 - **Ruta:** el brote 10 se abre al vencer a Nimda y el aviso de beta sale tras vencer a Sasser.
 - **Simulación** (tabla en la spec 15): con nivel base 6, 24 de 24 y 91 s de pelea. Con el 5, 16 de 24: 6,7 de cada 10, algo por encima de lo pedido. Con el 7 y el 8, 24 de 24 en 55 y 36 s.
 - **Cancelar por casualidad** (sección 6): el bot cancela unas dos cuentas por pelea sin buscarlo. Subir el precio a 4000, 5000 o 6000 no cambia las victorias, así que se queda en 3000 hasta jugarlo.

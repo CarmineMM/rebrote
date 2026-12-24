@@ -57,7 +57,7 @@ export const SASSER_DESIGNS: readonly SasserProposal[] = [
   },
 ];
 
-/** La que usa el juego hasta que Carmine elija en la galeria (SS-10): los farolillos, la recomendada. */
+/** La que usa el juego (SS-10, elegida por Carmine el 24 dic 2026): los farolillos. */
 export const SASSER_DESIGN: SasserDesign = 'lanterns';
 
 /**
