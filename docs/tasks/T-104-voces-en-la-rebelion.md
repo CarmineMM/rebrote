@@ -121,6 +121,7 @@ A Carmine le sonaba plana la voz diseñada, y eligió de oído Achird, la misma 
 - **Ritmo:** como se grabó, sin recortar pausas. Son 73,2 s en total.
 - **Texto:** cada punto o dos puntos espera a su pausa, porque esta voz cambia de ritmo dentro de la frase.
 - **Planos:** el fallo de pantalla del plano 1 pasa a 9,2 s y el portazo del 5 a 7,45 s, en pausas de los dos idiomas. La cámara del plano 6 dura 17 s.
+- **Visto bueno de Carmine (24 dic 2026)** a las voces y a la mezcla (VZ-02, VZ-03). Solo queda VZ-08, antes de `main`.
 
 ## 6. Casos límite y riesgos
 
