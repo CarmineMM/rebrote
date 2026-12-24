@@ -23,12 +23,14 @@ import { ChernobylView } from './chernobylView';
 import { CodeRedOmen } from './codeRedOmen';
 import { CodeRedView } from './codeRedView';
 import { NimdaView } from './nimdaView';
+import { SasserOmen } from './sasserOmen';
+import { SasserView } from './sasserView';
 import type { TroopTint } from './troopTint';
 import { text } from '../../i18n';
 
 /**
  * Lo que la escena le pide al jefe que se prepara a la derecha (T-008, T-026, T-039 y T-042): `CreeperOmen`, `ElkClonerOmen`,
- * `BrainOmen`, `MorrisOmen`, `ChernobylOmen` (T-080) o `CodeRedOmen` (T-089). Se ve en las rondas que lo dicen (`bossPreparing`) y en la del combate hasta que sale.
+ * `BrainOmen`, `MorrisOmen`, `ChernobylOmen` (T-080), `CodeRedOmen` (T-089) o `SasserOmen` (T-101). Se ve en las rondas que lo dicen (`bossPreparing`) y en la del combate hasta que sale.
  */
 export interface BossOmen {
   /** Lo que lleva preparado (0 a 1): la barra de Creeper, el poema de Elk Cloner, los sectores que marca Brain, las maquinas que cuenta Morris. */
@@ -60,6 +62,7 @@ export function createBossOmen(boss: BossKind, scene: Phaser.Scene, fx: Effects,
   if (boss === 'morris') return new MorrisOmen(scene, fx, progress, appear);
   if (boss === 'chernobyl') return new ChernobylOmen(scene, fx, progress, appear);
   if (boss === 'codeRed') return new CodeRedOmen(scene, fx, progress, appear);
+  if (boss === 'sasser') return new SasserOmen(scene, fx, progress, appear);
   return boss === 'elkCloner' ? new ElkClonerOmen(scene, fx, progress, appear) : new CreeperOmen(scene, fx, progress, appear);
 }
 
@@ -86,6 +89,8 @@ export function createEnemyView(scene: Phaser.Scene, fx: Effects, enemy: Enemy, 
   if (enemy.kind === 'codeRed') return new CodeRedView(scene, fx, enemy, emerge, emergeDelayMs);
   // Nimda (T-094): asomado a sus puertas y, sin ellas, a pie. Las puertas las pinta `DoorStage`.
   if (enemy.kind === 'nimda') return new NimdaView(scene, fx, enemy, emerge, emergeDelayMs);
+  // Sasser (T-101): el Reinicio; su cuenta se la dice `RebootStage`.
+  if (enemy.kind === 'sasser') return new SasserView(scene, fx, enemy, emerge, emergeDelayMs);
   // `tint`: otro tinte que el de la variante de la tropa (T-041), solo para la galeria `/proposals/variantes.html`.
   if (isBugKind(enemy.kind)) return new BugView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
   return new WormView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
@@ -102,5 +107,6 @@ export function bossShouts(boss: BossKind): Partial<Record<BossShout, string>> {
   if (boss === 'chernobyl') return text().chernobyl.shouts;
   if (boss === 'codeRed') return text().codeRed.shouts;
   if (boss === 'nimda') return text().nimda.shouts;
+  if (boss === 'sasser') return text().sasser.shouts;
   return boss === 'brain' ? text().brain.shouts : boss === 'elkCloner' ? text().elkCloner.shouts : text().creeper.shouts;
 }

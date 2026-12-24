@@ -93,6 +93,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `nimdaMoves.ts`: La pelea de Nimda en la escena "Movimientos" del catalogo de jefes (T-094): `NimdaMoves` lleva sus cinco puertas con las reglas de verdad (`stepDoorFight`) y con lo que las pinta en la partida (`DoorStage`), sin partida alrededor.
 - `refugeMock.css`: El Refugio de mentira de las maquetas del Invernadero nuevo (T-074): lona verde oliva con remiendos y costuras, la gente en sus camas y los cuatro oficios, cada uno en su remiendo de lona clara.
 - `refugeMock.tsx`: El Refugio de mentira de las maquetas del Invernadero nuevo (T-074): 5 supervivientes, sitio para 8, dos oficios abiertos (el semillero, con su cesto por recoger, y los exploradores) y dos cerrados, con los numeros de la spec.
+- `sasserLooks.ts`: Las propuestas de Sasser, el Reinicio (T-101, SS-10), en la galeria `/proposals/jefes.html`: `SasserLooks`.
+- `sasserMoves.ts`: La pelea de Sasser en la escena "Movimientos" del catalogo de jefes (T-101): `SasserMoves` lleva su cuenta con las reglas de verdad (`stepRebootFight`) y con lo que la pinta en la partida (`RebootStage`), sin partida alrededor.
 - `sceneryLab.tsx`: Galeria de los escenarios (T-054, fase 1): `npm run dev` y abrir `/proposals/escenario.html`.
 - `sceneryLabScene.ts`: Escena de la galeria de los escenarios (T-054, fase 1): solo con `npm run dev`, en `/proposals/escenario.html`.
 - `shooterLab.css`: Galeria de propuestas de la disparadora (T-016): solo en desarrollo.
@@ -163,7 +165,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/config/balance/
 
-- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
+- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Sasser, Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
 - `chernobylRounds.ts`: Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, con el Brick (T-079) y el jefe (T-080).
 - `codeRedRounds.ts`: Guion del brote 8, Code Red (T-087; la ronda 8, con el jefe, T-089): sus 8 rondas, la marea, con las oleadas que la forman (`tide`).
@@ -214,6 +216,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `plants.ts`: Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`, `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus canones.
 - `powers.ts`: Poderes (T-021, ADR-0020): habilidades de un uso que se lanzan desde el panel izquierdo.
 - `reboot.ts`: El reinicio, el rasgo del brote 10 (T-100): lo que cae mientras Sasser cuenta se levanta al llegar a cero.
+- `rebootFight.ts`: La pelea de Sasser, el Reinicio, jefe del brote 10 (T-101): anda, se para a contar y reinicia, y se le puede cancelar la cuenta.
 - `refuge.ts`: El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que trabajan.
 - `replayReward.ts`: Lo que da volver a ganar un brote ya vencido (0.30.24).
 - `research.ts`: Investigaciones (T-083): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero, pagado una vez con semillas y para siempre.
@@ -266,8 +269,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `doorBot.ts`: Lo que hacen los bots con las puertas en el cesped (T-093): no sembrar donde hay una abierta y, el que las empuja, alejarlas.
 - `nimda.sim.ts`: Simulacion del brote 9, Nimda, con sus puertas en el cesped (T-093) y su jefe (T-094), con bots: `npm run sim`.
 - `outbreaks.sim.ts`: Simulacion de los brotes con bots (T-026): no va con `npm test`, sino con `npm run sim`, porque tarda.
-- `rebootBot.ts`: Lo que hace el bot con la granada (T-100), con `grenade` en su estilo (`bot.ts`): la partida trae una (`GRENADE_LOADOUT`), y la lanza en la ultima ronda con reinicios, la mas dura, cuando Sasser cuenta, a la casilla donde pilla a mas.
-- `sasser.sim.ts`: Simulacion del brote 10, Sasser, en preparacion (T-099 y T-100), con bots: `npm run sim`.
+- `rebootBot.ts`: Lo que hace el bot con la granada (T-100), con `grenade` en su estilo (`bot.ts`): la partida trae una (`GRENADE_LOADOUT`), y la lanza cuando Sasser cuenta, a la casilla donde pilla a mas.
+- `sasser.sim.ts`: Simulacion del brote 10, Sasser, el Reinicio (T-099 a T-101), con bots: `npm run sim`.
 - `smelterBot.ts`: Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda.
 - `tideBot.ts`: Lo que sabe el bot de la simulacion contra Code Red, la Marea Roja (T-089): guardar una mina de hielo para la bajamar, que es cuando el hielo frena, y sembrarla donde alcance a mas tropas.
 
@@ -279,7 +282,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `boardMarks.ts`: Marcas sobre el tablero que comparten las cartas (sembrar, infundir) y el arrastre para fusionar: casillas, areas y el rotulo que cuenta que pasara al soltar.
 - `boltView.ts`: Virote de la ballesta en vuelo (T-064, `BoltView`): cruza su carril y deja un destello en cada enemigo que atraviesa.
 - `bossBubble.ts`: Bocadillo de un jefe con lo que dice: sale con un salto, sigue a su cabeza y se va solo.
-- `bossTextures.ts`: Registra las texturas de los ultimos jefes (T-089): Melissa, Chernobyl y Code Red, cada uno con la propuesta del juego.
+- `bossTextures.ts`: Registra las texturas de los ultimos jefes (T-089): Melissa, Chernobyl, Code Red, Nimda y Sasser, cada uno con la propuesta del juego.
 - `bossView.ts`: Lo comun de los jefes (T-026): la vista de cada enemigo y la de su jefe si lo es (`createEnemyView`), el jefe que se prepara de cada brote (`createBossOmen`, `BossOmen`) y lo que grita cada uno al mandar a su escolta (`bossShouts`).
 - `brainArt.ts`: Arte de Brain, el Cerebro (T-039), jefe del brote 3, sin Phaser: lo registra `textures.ts` y lo colocan `brainView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
 - `brainView.ts`: Brain, el Cerebro (T-039), jefe del brote 3.
@@ -350,14 +353,21 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `powerArt.ts`: Arte de los poderes (T-021), sin Phaser: lo pintan las texturas (`textures.ts`), la foto de la ficha y los dibujos de los tours.
 - `quality.ts`: Ajustes graficos (ADR-0006).
 - `random.ts`: Aleatorio con semilla para el arte (ADR-0004): el decorado y el suelo salen igual en cada partida y en cada equipo.
-- `rebootArt.ts`: Arte del reinicio (T-100), sin Phaser: la sombra de Sasser con sus farolillos, el simbolo de "en espera" y el aro de quien ya se levanto.
+- `rebootArt.ts`: Arte del reinicio (T-100), sin Phaser: el simbolo de "en espera" de cada silueta y el aro de quien ya se levanto.
 - `rebootPortrait.ts`: La foto de una silueta del reinicio (T-100) para su ficha: `fallenPieces` da sus piezas a `portrait.ts`, la tropa tumbada con el simbolo de "en espera" encima.
-- `rebootTextures.ts`: Texturas del reinicio (T-100): la sombra de Sasser, sus farolillos, el simbolo de "en espera", el aro de quien ya se levanto y la silueta tumbada de cada tropa.
-- `rebootView.ts`: El reinicio en pantalla (T-100): la sombra de Sasser con sus farolillos (`SasserShade`), la silueta de quien cae mientras cuenta (`FallenView`), la senal de quien ya se levanto (`RisenMark`) y el apagon (`Blackout`).
+- `rebootTextures.ts`: Texturas del reinicio (T-100): el simbolo de "en espera", el aro de quien ya se levanto y la silueta tumbada de cada tropa.
+- `rebootView.ts`: El reinicio en pantalla (T-100): la silueta de quien cae mientras Sasser cuenta (`FallenView`), la senal de quien ya se levanto (`RisenMark`) y el apagon (`Blackout`).
 - `refuge.ts`: Refugio del Invernadero en la escena (T-036): `createRefuge` monta las capas y animaciones del decorado de noche (estrellas, nubes, lluvia de bits, el gusano que pasa por fuera) con los niveles graficos.
 - `refugeArt.ts`: El refugio del Invernadero (T-036, LP-01): el invernadero atrincherado de noche.
 - `resistArt.ts`: Arte de la inmunidad (T-088, IE-04): el copo que se parte contra una tropa a la que el hielo no frena, en dos mitades con el borde roto en zigzag.
 - `resistView.ts`: La inmunidad en pantalla (T-088, IE-04): la primera vez que un enemigo resiste un efecto (evento `resisted`), un copo sale contra el, se parte en dos y las mitades caen, y sube la palabra "Inmune".
+- `sasserArt.ts`: Arte de Sasser, el Reinicio (T-101), jefe del brote 10, sin Phaser: los pintores de sus piezas en las tres propuestas de SS-10.
+- `sasserFigure.ts`: El cuerpo de Sasser en pantalla (T-101): monta sus piezas y las pone en postura en cada fotograma.
+- `sasserOmen.ts`: Sasser asomado a la derecha del jardin (T-101): `SasserOmen`, el `BossOmen` de su brote.
+- `sasserPortrait.ts`: La foto de Sasser (T-101) para la ficha, la ruta y el catalogo: `sasserPieces` da sus piezas a `portrait.ts`, con la propuesta del juego (`SASSER_DESIGN`).
+- `sasserRig.ts`: Como se monta Sasser (T-101), sin Phaser: por donde va su cuerpo al andar y al contar (`spineAt`), y donde van su cabeza, sus ocho luces y lo que lleva detras en cada propuesta (`SASSER_RIGS`).
+- `sasserTextures.ts`: Texturas de Sasser (T-101): las piezas del jefe (`sasserArt.ts`).
+- `sasserView.ts`: Vista de Sasser, el Reinicio (T-101): `SasserView`, que cumple `EnemyView`.
 - `scenery.ts`: Escenario (T-054): donde se juega un brote.
 - `sceneryArt.ts`: Pintores del escenario de siempre, sin Phaser: cielo, sol, nubes, pajaros, copa del arbol, hojas, matas y flores.
 - `shaderWarmup.ts`: Compila en la carga los shaders del lote de imagenes de Phaser para cada numero de texturas (T-060, C2).

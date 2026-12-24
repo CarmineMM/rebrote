@@ -2,7 +2,7 @@
 
 Diseño del 23 dic 2026. Abre la tercera parte, "La ciudad": sitio nuevo, tropas nuevas y un jefe que reinicia la pelea. Lo construyen T-097 a T-102. Lo marcado "propuesta" está por aprobar; los números son un punto de partida.
 
-**Estado:** en preparación desde T-099 (0.33.7): sus 8 rondas se juegan con `?brote=10`. Los reinicios, desde T-100 (0.33.10). Falta el jefe (T-101).
+**Estado:** T-099 (0.33.7) trajo sus 8 rondas, T-100 (0.33.10), los reinicios, y T-101 (0.34.0), el jefe, con el que el brote se abre en la ruta al vencer a Nimda. Falta la llegada a la ciudad (T-102).
 
 ## Idea
 
@@ -107,9 +107,11 @@ El nivel 1 de estas vale lo que el 5 de las de antes. El Brick va cuatro niveles
 
 La 7 y la 8 tenían 50 y 27 en el diseño. Se quitó un Lid de cada una porque, con nivel base 5, los bots ganaban 86 de 96, y la task pide 9 de cada 10.
 
-## El jefe: Sasser, el Apagón (propuesta, T-101)
+## El jefe: Sasser, el Reinicio (T-101)
 
-- Entra tras su escolta y anda muy despacio hacia el jardín.
+SS-06 a SS-10, cerradas por Carmine el 23 y el 24 dic 2026. Su aspecto (SS-10), el gusano de luz con ocho farolillos. Las reglas, en `mecanicas/jefes.md`.
+
+- Entra tras su escolta, a los 10 s, y anda muy despacio hacia el jardín.
 - Cada 18 s se para, enciende sus ocho luces y empieza la cuenta.
 - **Se puede cancelar.** Si durante la cuenta le quitan 3000 de vida, el reinicio falla: las siluetas se deshacen y él se queda aturdido 4 s. Cada cancelación pide 1000 más que la anterior.
 - Por debajo de un tercio de la vida, la pausa entre cuentas baja a 12 s.
@@ -160,8 +162,29 @@ El mismo guion y el mismo bot ("con área y 3 cañones"), con los reinicios de l
 
 - **Se nota donde tiene que notarse:** con nivel base 5 se pierden 3,2 partidas más de cada 10, antes de contar al jefe. La task pedía 3 contándolo a él.
 - **Guardar lo gordo compensa.** Con nivel base 5 y una granada de nivel 5, tirarla en cuanto pilla a un grupo gana 73 de 96; guardarla hasta que se levantan, 83 de 96. Es lo que dice el aviso de la ronda 5.
-- **Con nivel base 6 aún no cuesta ninguna partida.** Lo que lo ponga entre 8 y 10 de cada 10 tiene que ser el jefe (T-101).
+- **Con nivel base 6 aún no cuesta ninguna partida.** Con el jefe tampoco (T-101, abajo).
 - **La mina no tumba sola.** La de fuego quita 200, y un Capper de nivel 2 tiene unos 970 de vida (el de nivel 3, unos 1460). Ayuda, pero la mejor jugada del brote es la granada guardada. Si Carmine quiere que lo sea la mina, hay que darle más fuerza contra quien se levanta.
+
+## Simulación con el jefe (T-101)
+
+El brote entero (`src/game/sim/sasser.sim.ts`), con el mismo bot y 24 partidas por caso. El bot no apunta a Sasser: lo que cancela, lo cancela de rebote. La segunda fila de cada nivel lleva además una granada de nivel 5 que solo tira si con ella cancela.
+
+| Nivel base | Granada | Ganadas | Pelea ganada | Cuentas canceladas y cumplidas |
+|---|---|---|---|---|
+| 5 | No | 16 de 24 | 137 s | 1,7 y 1,5 |
+| 5 | Para cancelar | 16 de 24 | 131 s | 1,6 y 1,5 |
+| 6 | No | 24 de 24 | 91 s | 1,8 y 0,9 |
+| 6 | Para cancelar | 24 de 24 | 81 s | 1,8 y 0,3 |
+| 7 | No | 24 de 24 | 55 s | 2 y 0 |
+| 7 | Para cancelar | 24 de 24 | 52 s | 2 y 0 |
+| 8 | No | 24 de 24 | 36 s | 1 y 0 |
+| 8 | Para cancelar | 24 de 24 | 33 s | 1 y 0 |
+
+- **Con nivel base 6 cumple:** 10 de 10 y 91 s; la task pedía de 8 a 10, y de 60 a 150 s.
+- **Con el 5 sale algo más fácil de lo pedido:** 6,7 de cada 10, y se pedían de 3 a 6. Ninguna se pierde porque él cruce: caen antes de la pelea o ante su escolta.
+- **Con el 7 y el 8 la pelea es corta.** Se deja así: la task no quiere subirle la vida sin límite.
+- **La granada para cancelar acorta la pelea, no gana partidas.** Con nivel base 6 deja pasar 0,3 cuentas en vez de 0,9 y ahorra 10 s. Donde sí gana partidas es en la ronda 7, guardada hasta que se levantan: 22 de 24 con nivel base 5.
+- **Subir el precio no cambia quién gana.** Con 4000, 5000 y 6000 la primera vez, las victorias son las mismas en los niveles 5, 6 y 7. Con 5000, el nivel base 5 cancela 0,7 en vez de 1,7; con 6000, el 6 cancela 1 en vez de 1,8. Se queda en 3000 hasta jugarlo.
 
 ## Historia
 
@@ -178,4 +201,4 @@ El mismo guion y el mismo bot ("con área y 3 cañones"), con los reinicios de l
 
 ## Decisiones
 
-SS-01 a SS-05 en T-099 (cerradas el 23 dic 2026), RE-01 a RE-05 en T-100 (cerradas el 23 dic 2026), SS-06 a SS-10 en T-101, CT-01 a CT-03 en T-098 (cerradas el 23 dic 2026), TA-02 a TA-06 en T-097, LL-01 y LL-02 en T-102.
+SS-01 a SS-05 en T-099 (cerradas el 23 dic 2026), RE-01 a RE-05 en T-100 (cerradas el 23 dic 2026), SS-06 a SS-10 en T-101 (cerradas el 23 y el 24 dic 2026), CT-01 a CT-03 en T-098 (cerradas el 23 dic 2026), TA-02 a TA-06 en T-097, LL-01 y LL-02 en T-102.

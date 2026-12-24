@@ -2,7 +2,8 @@
  * Guion del brote 10, Sasser (T-099): sus 8 rondas, las primeras calles de la ciudad, con Capper, Lid, Sprayer y el Brick. Lo junta
  * `OUTBREAKS` (`outbreaks.ts`).
  *
- * Los reinicios de las rondas 5 a 7 (T-100) son la hora a la que Sasser empieza a contar (`reboots`). Todavia sin jefe (T-101). OJO: el nivel del Brick no sale de la tabla de la ronda: va siempre
+ * Los reinicios de las rondas 5 a 7 (T-100) son la hora a la que Sasser empieza a contar (`reboots`). En la 8 entra el (T-101), y sus
+ * cuentas las lleva su pelea (`rebootFight.ts`). OJO: el nivel del Brick no sale de la tabla de la ronda: va siempre
  * `BRICK_ABOVE` por encima de la tropa de mas nivel, porque el nivel 1 de la ciudad vale lo que el 5 de antes (T-098) y el es de antes.
  */
 import type { EnemyKind } from '../../core/combat';
@@ -15,6 +16,8 @@ interface Wave {
   readonly kind: EnemyKind;
   readonly lanes: readonly number[];
   readonly level?: number;
+  /** Lo que grita Sasser al sacarla: solo su escolta. */
+  readonly shout?: 'escort';
 }
 
 /** Lo que el Brick va por encima de la tropa de mas nivel de su ronda (LC-03, SS-03). */
@@ -148,10 +151,11 @@ export const SASSER_ROUNDS: readonly RoundScript[] = [
     ],
     { bossPreparing: true, reboots: [20_000, 45_000] },
   ),
-  // La escolta y los refuerzos: 15 Capper, 5 Lid de nivel 4 y 6 Sprayer. Entre la escolta y lo demas entrara Sasser (T-101).
+  // La escolta, Sasser por el centro (T-101, SS-08) y los refuerzos: 15 Capper, 5 Lid de nivel 4 y 6 Sprayer.
   street({ 3: 1 }, [
-    { atMs: 4_000, kind: 'capper', lanes: ALL },
+    { atMs: 4_000, kind: 'capper', lanes: ALL, shout: 'escort' },
     { atMs: 6_000, kind: 'lid', lanes: CENTER, level: ESCORT_LEVEL },
+    { atMs: 10_000, kind: 'sasser', lanes: [2] },
     { atMs: 20_000, kind: 'capper', lanes: ALL },
     { atMs: 28_000, kind: 'sprayer', lanes: INNER },
     { atMs: 35_000, kind: 'lid', lanes: [2], level: ESCORT_LEVEL },

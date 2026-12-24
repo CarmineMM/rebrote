@@ -13,6 +13,7 @@ import { seedDamage, takeCover } from './cover';
 import { rollWheels, wearCaltrops } from './devices';
 import { meltIce } from './powers';
 import { laySilhouettes } from './reboot';
+import { isHalted, isRebootEnraged } from './rebootFight';
 import { hasOverload, outbreakScript, type OutbreakId } from './outbreaks';
 import { nextOverload, overloadFill, overloadHaste } from './overload';
 import { stepFlight } from './melissaFight';
@@ -38,9 +39,9 @@ export type EnemyKind = keyof typeof ENEMIES;
  * Jefes (T-008, T-026, T-039, T-042, T-056, T-065, T-080, T-089 y T-094): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
  * jardin se pierde la partida y, al caer, caen con ellos todos los demas, sin copias, y sus versos en vuelo se deshacen.
  */
-export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda';
+export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser';
 
-export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed', 'nimda'];
+export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed', 'nimda', 'sasser'];
 
 /** ¿Es el jefe de un brote? */
 export function isBoss(kind: EnemyKind): kind is BossKind {
@@ -526,12 +527,13 @@ export function statueSleepHp(kind: SleeperKind = 'michelangelo'): number {
 
 /**
  * Fase 2 de un jefe. Creeper (T-008): con la mitad de la vida o menos salta mas a menudo, avisa menos y deja mas copias.
- * Brain (T-039, BR-06): con la mitad o menos descansa menos entre saltos. Nimda (T-094), a pie, sin puertas.
+ * Brain (T-039, BR-06): con la mitad o menos descansa menos entre saltos. Nimda (T-094), a pie, sin puertas. Sasser (T-101), con un tercio
+ * o menos, cuenta mas a menudo.
  */
 export function isEnraged(enemy: Pick<Enemy, 'kind' | 'hp' | 'level' | 'clone'> & { readonly doorFight?: DoorFight | null }): boolean {
   if (enemy.kind === 'creeper') return hpFraction(enemy) <= CREEPER.enragedBelow;
   if (enemy.kind === 'brain') return hpFraction(enemy) <= BRAIN.enragedBelow;
-  return isSmelterEnraged(enemy) || isTideEnraged(enemy) || isAfoot(enemy);
+  return isSmelterEnraged(enemy) || isTideEnraged(enemy) || isAfoot(enemy) || isRebootEnraged(enemy);
 }
 
 /** Umbrales de salto (`CREEPER.jumpAt`) que ya cruzo con la vida que le queda. */
@@ -649,8 +651,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     const attackClockMs = ICE.slowsAttacks ? walkMs : dtMs;
     // Dormido (T-056, T-065): ni anda ni ataca. Solo salta, al empezar el ataque de cada ronda (`stepRound`). Melissa despierta
     // vuela a saltos (ML-10): si sale del jardin por la izquierda, se pierde la partida. Code Red, con la marea baja, duerme (T-089). Nimda, mientras
-    // le quedan puertas, ni anda ni muerde (T-094): donde esta lo lleva `stepDoorFight`.
-    if (isAsleep(e) || e.statue?.flight || isEbbing(e, state.round.tide) || isAtDoor(e)) {
+    // le quedan puertas, ni anda ni muerde (T-094): donde esta lo lleva `stepDoorFight`. Sasser, mientras cuenta y aturdido, tampoco (T-101).
+    if (isAsleep(e) || e.statue?.flight || isEbbing(e, state.round.tide) || isAtDoor(e) || isHalted(e, state.round.rebootFight)) {
       e.attackMs = null;
       if (e.statue?.flight && stepFlight(e, dtMs, walkMs, plants, events, random)) {
         lives = 0;

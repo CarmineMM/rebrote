@@ -43,15 +43,13 @@
  * ultima hora si lo arranca o deja que lo funda, segun le convenga (`glowUproot`).
  */
 import { claimBoxerHelp, stepBoxerHelp } from '../core/boxerHelp';
-import { BOARD, COSTS, LIMITS } from '../config/balance';
+import { BOARD, COSTS, LIMITS, MINE } from '../config/balance';
 import type { Cell } from '../core/board';
 import { enemyMaxHp, enemyReach, enemyReward, hops, isAirborne, isDefeated, isHidden, isOutOfReach, isShield, onLawn, overloadFill, poemWarning, stepCombat, type Enemy } from '../core/combat';
-import { MINE } from '../config/balance';
 import { stepIncome } from '../core/economy';
-import { cardPlay, earn, fusionBlocker, fusePlants, levelUpOffer, levelUpPlant, playCard, plantAt, sownAt, uprootRefund, uprootSown, type CardId, type MatchState } from '../core/match';
+import { cardPlay, createMatch, earn, fusionBlocker, fusePlants, levelUpOffer, levelUpPlant, playCard, plantAt, sownAt, uprootRefund, uprootSown, type CardId, type MatchState } from '../core/match';
 import { outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
-import { createMatch } from '../core/match';
-import { isBossRound, isUnlocked, isWon, roundScript, stepRound, type Feature } from '../core/rounds';
+import { isBossRound, isUnlocked, isWon, roundScript, stepRound, type Feature, type RoundEvent } from '../core/rounds';
 import { hopTarget } from '../core/melissaFight';
 import { shieldsSeeds } from '../core/cover';
 import { isAsleep } from '../core/sleepers';
@@ -113,7 +111,9 @@ export interface BotStyle {
   /** Brote 9 (T-093): en la preparacion, una mina en la casilla marcada de cada puerta, para que se abra mas lejos (`doorBot.ts`). */
   readonly pushDoors?: boolean;
   /** Brote 10 (T-100): trae la granada y la lanza mientras Sasser cuenta o la guarda para cuando se levanten (`rebootBot.ts`). */
-  readonly grenade?: 'now' | 'save';
+  readonly grenade?: 'now' | 'save' | 'cancel';
+  /** Mira lo que pasa en las rondas: la simulacion de Sasser cuenta asi sus reinicios (T-101). */
+  readonly watch?: (event: RoundEvent) => void;
 }
 
 /**
@@ -738,6 +738,7 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
     // BR-05: el de las minas llega al combate final sin escudos en el carril de Brain.
     if (style.mines && round.events.some((event) => event.type === 'roundStarted' && event.index === bossRound)) state = clearShields(state, bossLane(state));
     for (const event of round.events) {
+      style.watch?.(event);
       if (event.type === 'attackStarted') attackStart = time;
       if (event.type === 'roundCleared') attackMs.push(time - attackStart);
       if (event.type === 'attackStarted' && event.index === bossRound) [bossStart, bossState] = [time, state];

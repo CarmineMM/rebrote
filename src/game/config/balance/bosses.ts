@@ -1,8 +1,23 @@
 /**
- * Numeros de los jefes (T-059, regla 2): Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
+ * Numeros de los jefes (T-059, regla 2): Sasser, Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
  *
  * La vida y el ataque de cada jefe como enemigo estan en `ENEMIES` (`enemies.ts`).
  */
+
+/**
+ * Lo propio de Sasser, el Reinicio (T-101; SS-07 a SS-09 cerradas por Carmine el 23 dic 2026), jefe del brote 10: cada cuanto cuenta y lo
+ * que cuesta cancelarle la cuenta (`src/game/core/rebootFight.ts`). La cuenta es la de las rondas 5 a 7 (`REBOOT`).
+ * - Anda `pauseMs` y se para a contar. Con `enragedBelow` de su vida o menos, la pausa es mas corta, desde la siguiente.
+ * - Se le cancela quitandole `cancel.hp` de vida mientras cuenta, y `cancel.moreHp` mas por cada una que ya se le cancelo. Es vida
+ *   de verdad, sin la fuerza de todos: lo que se le ve bajar.
+ * - Cancelado, se queda aturdido `cancel.stunMs`: ni anda, ni muerde, ni corre la pausa.
+ * PROVISIONAL: se ajusta con `npm run sim` y jugando.
+ */
+export const SASSER = {
+  pauseMs: { calm: 18_000, enraged: 12_000 },
+  enragedBelow: 1 / 3,
+  cancel: { hp: 3_000, moreHp: 1_000, stunMs: 4_000 },
+} as const;
 
 /**
  * Lo propio de Nimda, el de las Mil Puertas (T-094; NI-07 a NI-09 cerradas por Carmine el 23 dic 2026), jefe del brote 9: su pelea en las

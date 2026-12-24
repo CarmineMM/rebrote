@@ -3,7 +3,7 @@
  * (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`). Funciones puras, sin Phaser y con test: la
  * escena las llama en cada fotograma y solo avisa por el `EventBus` si cambia lo que dan.
  */
-import { BOARD, BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, MORRIS, OVERLOAD } from '../../config/balance';
+import { BOARD, BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, MORRIS, OVERLOAD, SASSER } from '../../config/balance';
 import { enemyFullHp, isBoss, isBuried, isEnraged, isHidden, overloadFill, poemWarning, type Enemy } from '../../core/combat';
 import { doorCloseHp } from '../../core/doorFight';
 import { immunitiesOf } from '../../core/immunity';
@@ -12,6 +12,7 @@ import type { MatchState } from '../../core/match';
 import { isFlying } from '../../core/sleepers';
 import { hasOverload, roundCount } from '../../core/outbreaks';
 import { powerBlocker } from '../../core/powers';
+import { cancelProgress } from '../../core/rebootFight';
 import { availableCards, bossRoundIndex, broodEveryMs, infusableElements } from '../../core/rounds';
 import type { Tide } from '../../core/tide';
 import type { BossInfo, OverloadInfo, PowerInfo, RoundInfo } from '../../EventBus';
@@ -19,6 +20,9 @@ import { text } from '../../../i18n';
 
 /** En cuantos saltos cuenta la barra lo que le queda a la marea (T-089): asi el HUD no se avisa en cada fotograma. */
 export const TIDE_STEPS = 20;
+
+/** En cuantos saltos cuenta la barra lo que falta para cancelarle la cuenta a Sasser (T-101). */
+export const CANCEL_STEPS = 24;
 
 /** La marea para la barra del jefe: lo que le queda, redondeado hacia arriba al salto. */
 export function tideGauge(tide: Tide): NonNullable<BossInfo['tide']> {
@@ -72,7 +76,7 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
       enraged: isEnraged(boss),
       // Creeper marca donde salta; Brain (T-039) y Chernobyl (T-080), donde entran en su fase 2 (Chernobyl, tambien donde se pone
       // al rojo vivo, T-085) y Code Red (T-089), donde se enfurece; Morris (T-051), donde se retira;
-      // Nimda (T-094), donde se le cierra cada puerta.
+      // Nimda (T-094), donde se le cierra cada puerta, y Sasser (T-101), desde donde cuenta mas seguido.
       jumpAt:
         kind === 'creeper'
           ? [...CREEPER.jumpAt]
@@ -82,6 +86,8 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
               ? [CHERNOBYL.enragedBelow, CHERNOBYL.rush.below]
               : kind === 'codeRed'
                 ? [CODE_RED.enragedBelow]
+              : kind === 'sasser'
+                ? [SASSER.enragedBelow]
               : kind === 'morris'
                 ? [MORRIS.retreat.below]
                 : boss.doorFight
@@ -101,6 +107,10 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
       // Nimda (T-094): sus cinco puertas, cada una donde se cierra, y si esta asomado, entre una y otra o a pie.
       doors: boss.doorFight
         ? { stage: boss.doorFight.stage, closed: boss.doorFight.closed, at: closesAt(boss) }
+        : null,
+      // Sasser (T-101): su cuenta y lo que lleva cancelada, redondeado hacia abajo: llena solo cuando se cancela.
+      reboot: match.round.rebootFight
+        ? { stage: match.round.rebootFight.stage, cancel: Math.floor((cancelProgress(match.round.rebootFight, boss.hp) ?? 0) * CANCEL_STEPS) / CANCEL_STEPS }
         : null,
       // Morris (T-042): cada cuanto suelta ahora un gusano (MR-07), en decimas de segundo para no avisar al HUD en cada
       // fotograma, si muerde algo sin pararse (MR-06) y su retirada (T-051).

@@ -148,6 +148,12 @@ export type SfxId =
   | 'rebootTick'
   | 'rebootDark'
   | 'rebootRise'
+  // Sasser, el Reinicio (T-101): se planta y enciende sus luces, le cancelan la cuenta (el golpe seco), se enfurece, habla y cae
+  | 'sasserCount'
+  | 'sasserCancel'
+  | 'sasserRage'
+  | 'sasserTalk'
+  | 'sasserDefeated'
   | 'nimdaKnock'
   | 'nimdaPeek'
   | 'nimdaSlip'
@@ -405,6 +411,12 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   rebootTick: world(0.5, 1, 300, 0.2, 1, 0),
   rebootDark: world(0.75, 1, 600, 0, 1, 0),
   rebootRise: world(0.5, 3, 90, 1.5),
+  // Cancelar es el premio de la pelea: lo mas fuerte de Sasser. Encender las luces va con el primer tic, y no lo tapa.
+  sasserCount: world(0.6, 1, 300, 0.4),
+  sasserCancel: world(0.95, 1, 0, 0.3),
+  sasserRage: world(0.75, 1, 0, 0),
+  sasserTalk: world(0.45, 1, 300, 0.5, 1, 0),
+  sasserDefeated: world(0.9, 1, 0, 0),
   // Nimda cambia de puerta cada diez segundos: el aviso se tiene que oir entre los disparos y el portazo es el premio, lo mas fuerte.
   nimdaKnock: world(0.65, 1, 300, 0.6),
   nimdaPeek: world(0.55, 1, 300, 0.6),

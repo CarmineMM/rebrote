@@ -1,6 +1,6 @@
 # Mecánicas: jefes
 
-Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa, Chernobyl, Code Red y Nimda.
+Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa, Chernobyl, Code Red, Nimda y Sasser.
 
 ### Regla: los jefes que avanzan por el tablero dejan sitio (T-061)
 Decidida por Carmine el 13 dic 2026 (MT-05). Un jefe que está en el tablero antes de su pelea y se acerca a la salida ronda a ronda, como la estatua de Michelangelo, deja siempre al jugador **al menos las tres primeras columnas** (las de la salida) libres para sembrar delante de él cuando empieza la pelea. Con dos no bastaba para defenderse. El número está en `BOSS_FREE_COLUMNS` (`balance.ts`) y un test lo comprueba para todo jefe que duerme en el tablero (`statueTopple.test.ts`), hoy Michelangelo y Melissa. Un jefe nuevo de esta clase se diseña desde ahí: dónde aparece y cuántas rondas avanza.
@@ -149,3 +149,19 @@ Decisiones NI-01 a NI-11 cerradas por Carmine el 23 dic 2026. Resumen, rondas y 
 - **Su aspecto (NI-10):** el ciempiés portero, con su gorra y sus llaves. Las otras dos propuestas, la puerta con patas y el gusano de cinco cabezas, en `/proposals/jefes.html`.
 - **Lo que no se cuenta (NI-01):** que su nombre es "admin" al revés, la fecha exacta y los rumores de entonces.
 - Los valores están como PROVISIONAL en `ENEMIES.nimda` y `NIMDA` de `balance`.
+
+### Jefe: Sasser, el Reinicio (T-101)
+Decisiones SS-06 a SS-10 cerradas por Carmine el 23 y el 24 dic 2026. Resumen, rondas y simulación en `../15-brote-10-sasser.md`. Sus reglas, en `src/game/core/rebootFight.ts`; lo de la escena, en `src/game/scenes/board/rebootStage.ts`.
+- **Se asoma desde la ronda 5** y cuenta a las horas del guion (ver "El reinicio", en `brotes-y-rondas.md`). Entra en la 8, a los 10 s, por el carril del centro y tras su escolta.
+- **Anda y muerde** como los demás jefes que avanzan: 45.000 de vida (49.500 con la fuerza de todos), 0,05 casillas por segundo y el mordisco de un Lid de nivel 1. Un muro lo para, el hielo lo frena y el muro de hielo lo saca de su casilla. Si cruza el jardín, se pierde la partida.
+- **Cada 18 s se para y cuenta (SS-07, SS-08):** los ocho segundos de siempre, haya o no tropas en el tablero. Mientras, ni anda ni muerde. Con un tercio de la vida o menos cuenta cada 12 s, desde la siguiente pausa. El hielo no alarga ni acorta la cuenta ni la pausa.
+- **Se cancela haciéndole daño (SS-09):** 3000 de vida mientras cuenta, vengan de donde vengan (semillas, virotes, quemadura, granada, minas o ingenios). Las siluetas se deshacen, no hay apagón y se queda aturdido 4 s. Cada cancelación pide 1000 más que la anterior. Lo que se le quita fuera de la cuenta no vale.
+- **Si nadie lo cancela,** se levantan las siluetas y vuelve a andar. Él no recupera vida.
+- **La siguiente cuenta espera su pausa entera,** tanto tras un reinicio como tras el aturdimiento.
+- **Al caer, cae todo con él** y no se levanta nadie, aunque sea a mitad de una cuenta.
+- **Regalo de consuelo:** el de casi todos, 300 semillas la primera derrota.
+- **Se ve y se oye:** al contar se yergue con sus ocho farolillos encendidos, que se apagan uno por segundo. Al cancelarlo revientan, y se queda tumbado, bizco y con estrellas. Su barra lleva debajo un medidor ámbar que se llena con lo que le falta para cancelar, sin números. Sonidos en `docs/guias/graficos/sonido.md`.
+- **La pelea se guarda con la partida** (`RoundState.rebootFight`): a mitad de la cuenta o aturdido, al cargar sigue donde estaba.
+- **No bloquea casillas,** así que la regla de recolocar no le toca.
+- **Su aspecto (SS-10):** el gusano de luz con gorro de dormir. Las otras dos propuestas, el gusano con la farola a cuestas y el gusano cable, en `/proposals/jefes.html`. Se cambia en `SASSER_DESIGN` (`sasserArt.ts`).
+- Los valores están como PROVISIONAL en `ENEMIES.sasser` y `SASSER` de `balance`.

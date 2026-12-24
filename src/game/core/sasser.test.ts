@@ -8,15 +8,16 @@ import { bossFirstSeenRound, bossRoundIndex, carriedFeatures, newFeaturesAt, rou
 import { troopVariant } from './variants';
 
 /**
- * El brote 10, el de Sasser, en preparacion (T-099; SS-01 a SS-05 cerradas por Carmine el 23 dic 2026): existe y se juega en
- * desarrollo, pero el jugador no lo ve hasta que T-101 traiga al jefe. Las tropas de la ciudad, del nivel 1 al 3, sin reinicios (T-100).
+ * El brote 10, el de Sasser, el Reinicio (T-099, con SS-01 a SS-05 cerradas por Carmine el 23 dic 2026; T-101, con su jefe): el primero de
+ * la ciudad, abierto en la ruta tras Nimda. Las tropas de la ciudad, del nivel 1 al 3. Los reinicios, en `reboot.test.ts`; su pelea, en
+ * `rebootFight.test.ts`.
  */
 const SASSER = 'sasser' as const;
 const HOLE_X = BOARD.columns + 0.75;
 const BEFORE = OUTBREAKS.map((outbreak) => outbreak.id).filter((id) => id !== SASSER);
 const rounds = outbreakScript(SASSER).rounds;
 const LAST = rounds.length - 1;
-/** La tabla de `docs/specs/15-brote-10-sasser.md`: tropas, niveles y Bricks de cada ronda. */
+/** La tabla de `docs/specs/15-brote-10-sasser.md`: tropas (sin contar a Sasser), niveles y Bricks de cada ronda. */
 const TABLE = [
   { troops: 17, levels: [1], bricks: 0 },
   { troops: 23, levels: [1, 2], bricks: 0 },
@@ -28,29 +29,36 @@ const TABLE = [
   { troops: 26, levels: [3], bricks: 0 },
 ] as const;
 
-const count = (round: number, kind?: EnemyKind) => rounds[round].groups.reduce((sum, group) => sum + (kind === undefined || group.kind === kind ? group.lanes.length : 0), 0);
+const count = (round: number, kind?: EnemyKind) => rounds[round].groups.reduce((sum, group) => sum + ((kind === undefined ? group.kind !== SASSER : group.kind === kind) ? group.lanes.length : 0), 0);
 const firstRoundOf = (kind: EnemyKind) => rounds.findIndex((round) => round.groups.some((group) => group.kind === kind));
 const levelsOf = (round: number) => Object.keys(rounds[round].levels ?? {}).map(Number);
 
-describe('brote 10 en preparacion (T-099)', () => {
-  it('es el decimo de la lista, sin jefe todavia, y se pide en desarrollo con ?brote=10', () => {
+describe('brote 10 con su jefe (T-099 y T-101)', () => {
+  it('es el decimo de la lista, con Sasser de jefe, y se pide en desarrollo con ?brote=10', () => {
     expect(outbreakNumber(SASSER)).toBe(10);
-    expect(outbreakScript(SASSER).boss).toBeNull();
-    expect(isOutbreakReady(SASSER)).toBe(false);
+    expect(outbreakScript(SASSER).boss).toBe(SASSER);
+    expect(isOutbreakReady(SASSER)).toBe(true);
     expect(outbreakFromParam('10')).toBe(SASSER);
     expect(outbreakFromParam(SASSER)).toBe(SASSER);
   });
 
-  it('en la ruta sale por llegar, detras de Nimda y de la torre apagada (T-097), y el aviso de beta sigue saliendo al vencer a Nimda', () => {
-    expect(isOutbreakOpen(SASSER, BEFORE)).toBe(false);
-    expect(routeStops(BEFORE).slice(-4)).toEqual([
+  it('se abre en la ruta al vencer a Nimda, tras la torre apagada (T-097), y no antes; el aviso de beta pasa a salir tras vencerlo a el', () => {
+    expect(isOutbreakOpen(SASSER, BEFORE.filter((id) => id !== 'nimda'))).toBe(false);
+    expect(isOutbreakOpen(SASSER, BEFORE)).toBe(true);
+    expect(routeStops(BEFORE).slice(-5)).toEqual([
       { kind: 'outbreak', id: 'nimda', standing: 'defeated', current: false },
       { kind: 'tower', act: 'journey' },
-      { kind: 'soon', number: 10 },
+      { kind: 'outbreak', id: SASSER, standing: 'open', current: true },
+      { kind: 'soon', number: 11 },
       { kind: 'final', act: 'city', towers: 2 },
     ]);
-    expect(lastOutbreak()).toBe('nimda');
-    expect(reachedEnd(BEFORE)).toBe(true);
+    expect(routeStops([...BEFORE, SASSER]).slice(-3)).toEqual([
+      { kind: 'outbreak', id: SASSER, standing: 'defeated', current: false },
+      { kind: 'soon', number: 11 },
+      { kind: 'final', act: 'city', towers: 2 },
+    ]);
+    expect(lastOutbreak()).toBe(SASSER);
+    expect([reachedEnd(BEFORE), reachedEnd([...BEFORE, SASSER])]).toEqual([false, true]);
   });
 
   it('empieza con 700 monedas, lo presenta Ada y trae todo lo de los anteriores, sin nada nuevo', () => {
@@ -66,10 +74,10 @@ describe('brote 10 en preparacion (T-099)', () => {
     for (const id of BEFORE) expect(carriedFeatures(id, [...BEFORE, SASSER]), id).toEqual(carriedFeatures(id, BEFORE));
   });
 
-  it('al acabar su ultima ronda se gana, como un brote en preparacion', () => {
+  it('su ultima ronda se gana sin el jefe en el tablero, aunque falten refuerzos', () => {
     const prep = createMatch(5000, LAST, SASSER);
     const attacking = stepRound(prep, prep.round.prepMs, HOLE_X, () => 0).state;
-    const empty = { ...attacking, enemies: [], round: { ...attacking.round, released: rounds[LAST].groups.length, waiting: [] } };
+    const empty = { ...attacking, enemies: [], round: { ...attacking.round, released: rounds[LAST].groups.findIndex((group) => group.kind === SASSER) + 1, waiting: [] } };
     expect(stepRound(empty, 16, HOLE_X, () => 0).events).toContainEqual({ type: 'won' });
   });
 });
@@ -86,7 +94,7 @@ describe('sus rondas (SS-02)', () => {
   });
 
   it('no sale ninguna otra, y todas van con su color, sin tinte (SS-05)', () => {
-    const kinds = new Set(rounds.flatMap((round) => round.groups.map((group) => group.kind)));
+    const kinds = new Set(rounds.flatMap((round) => round.groups.map((group) => group.kind)).filter((kind) => kind !== SASSER));
     expect([...kinds].sort()).toEqual(['brick', 'capper', 'lid', 'sprayer']);
     for (const kind of kinds) expect(troopVariant(kind, SASSER), kind).toBeNull();
   });
@@ -110,9 +118,9 @@ describe('sus rondas (SS-02)', () => {
     for (let i = 1; i < LAST; i++) expect(roundThreat(SASSER, i), `ronda ${i + 1}`).toBeGreaterThan(roundThreat(SASSER, i - 1));
   });
 
-  it('Sasser se asoma en la 5, la 6 y la 7, aunque su combate no este todavia', () => {
+  it('Sasser se asoma en la 5, la 6 y la 7, y pelea en la 8', () => {
     expect(bossFirstSeenRound(SASSER)).toBe(4);
-    expect(bossRoundIndex(SASSER)).toBeNull();
+    expect(bossRoundIndex(SASSER)).toBe(LAST);
     expect(rounds.map((round) => round.bossPreparing ?? false)).toEqual([false, false, false, false, true, true, true, false]);
   });
 });

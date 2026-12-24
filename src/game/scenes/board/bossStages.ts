@@ -1,12 +1,13 @@
 /**
  * Los jefes que ponen algo suyo en el tablero (T-089): `BossStages` los junta para que la escena les pase el estado y los eventos.
  * Son la escoria de Chernobyl (`SmelterStage`), la marea de Code Red (`TideStage`) y las puertas de Nimda, con su pelea (`DoorStage`,
- * T-093 y T-094), y la cuenta de Sasser (`RebootStage`, T-100). Los que duermen en el tablero (Michelangelo y Melissa) van aparte, en `sleepers.ts`.
+ * T-093 y T-094), y la cuenta de Sasser, con su pelea (`RebootStage`, T-100 y T-101). Los que duermen en el tablero (Michelangelo y Melissa) van aparte, en `sleepers.ts`.
  */
 import type * as Phaser from 'phaser';
 import type { CombatEvent, Enemy } from '../../core/combat';
 import type { MatchState } from '../../core/match';
 import type { RoundEvent } from '../../core/rounds';
+import type { BossOmen } from '../../view/bossView';
 import type { Effects } from '../../view/effects';
 import type { EnemyView } from '../../view/enemyView';
 import { DoorStage } from './doorStage';
@@ -30,12 +31,14 @@ export class BossStages {
     views: () => ReadonlyMap<number, EnemyView>,
     match: MatchState,
     spawn: (enemy: Enemy, emerge?: boolean) => void,
+    /** El jefe que se asoma a la derecha: Sasser enciende ahi sus luces antes de su pelea. */
+    omen: () => BossOmen | null,
   ): BossStages {
     return new BossStages(
       SmelterStage.create(scene, fx, views, match, spawn),
       new TideStage(scene, fx, views, match),
       new DoorStage(scene, fx, views, match),
-      new RebootStage(scene, fx, views, match, spawn),
+      new RebootStage(scene, fx, views, match, spawn, omen),
     );
   }
 

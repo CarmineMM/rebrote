@@ -115,9 +115,16 @@ El rasgo del brote 10: lo que cae mientras Sasser cuenta se levanta. Lo lleva `R
 - **Todo sale del estado** (`RoundState.reboot` y `Enemy.risen`): los farolillos encendidos, las siluetas, el temblor del último segundo y la señal de quien ya se levantó. Una partida cargada a mitad de la cuenta se ve igual. De los eventos salen los dos rótulos, el apagón y cómo se ponen de pie (`EnemyView.getUp`).
 - **La silueta** es la propia tropa tumbada, en tinta y con borde ámbar (`REBOOT_INK`), con la señal de encendido encima. Se compone con las piezas de su foto (`piecesFor`): una tropa nueva la tiene sin dibujar nada. No se parece a la mina (color y cara), al suelo al rojo de Chernobyl (la casilla entera) ni a la tiza lila de Nimda.
 - **La señal de quien ya se levantó** es un aro ámbar a trozos en el suelo, con la señal de encendido tachada delante.
-- **Sasser es provisional:** una sombra a contraluz con ocho farolillos y sin cara (`paintSasserShade`), al fondo a la derecha y por detrás de todas las tropas. T-101 pone el suyo (SS-10). Los ocho farolillos tienen que caber en 16:9 y verse bajo el letrero de la ronda en 568 × 320.
+- **Sasser asomado** (rondas 5 a 7 y la preparación de la 8) es `SasserOmen`, al fondo a la derecha y por detrás de todas las tropas, con la misma figura que en la pelea. Los ocho farolillos tienen que caber en 16:9 y verse bajo el letrero de la ronda en 568 × 320.
 - **El apagón** (`Blackout`) es un solo fundido, a oscuro y de vuelta, de un segundo, y no llega a negro. Con "reducir movimiento" (`reducedMotion`) baja menos la luz y no tiembla nada. Nunca un parpadeo ni un destello.
 - **Los brillos** de los farolillos, solo con `quality.glows`: encendido y apagado se distinguen por el color en todos los niveles.
+
+### La pelea de Sasser (T-101)
+- **Reparto:** él es `SasserView`, su cuerpo en pantalla `SasserFigure`, dónde va cada pieza `sasserRig.ts` (sin Phaser, con test), el arte `sasserArt.ts` y las texturas `sasserTextures.ts`. `RebootStage` le dice en qué está (`setFight`) y lleva las siluetas y el apagón.
+- **La postura cuenta la pelea:** anda estirado, se yergue para contar y se tumba aturdido. Sale del estado (`RoundState.rebootFight`), así que una partida cargada a medias se ve igual; de los eventos salen lo que dice, las chispas y los rótulos.
+- **Los farolillos son la cuenta y no se tapan:** el pico de su bocadillo sube por encima de la luz más alta (`bubbleAt`).
+- **Cancelar:** revientan las luces encendidas, un destello, las siluetas se deshacen (`FallenView.crumble`) y, si se estaba yendo la luz, vuelve (`Blackout.lift`).
+- **Su barra** (`BossBar`, `.is-reboot-*`): el medidor ámbar va por pasos (`CANCEL_STEPS`), para no mandar un aviso a React con cada semilla.
 
 ## Listas de comprobación
 

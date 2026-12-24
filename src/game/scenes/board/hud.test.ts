@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { BOARD, CODE_RED, ENEMIES, NIMDA } from '../../config/balance';
+import { BOARD, CODE_RED, ENEMIES, NIMDA, SASSER } from '../../config/balance';
 import { spawnEnemy } from '../../core/combat';
 import { createMatch } from '../../core/match';
 import { roundCount } from '../../core/outbreaks';
 import { bossRoundIndex } from '../../core/rounds';
 import { newTide } from '../../core/tide';
-import { TIDE_STEPS, bossInfo, overloadInfo, powersInfo, roundInfo } from './hud';
+import { CANCEL_STEPS, TIDE_STEPS, bossInfo, overloadInfo, powersInfo, roundInfo } from './hud';
 
 describe('lo que la escena cuenta al HUD (T-059)', () => {
   it('la ronda de una partida nueva: la 1, en preparacion, con su total y la del jefe', () => {
@@ -65,6 +65,26 @@ describe('lo que la escena cuenta al HUD (T-059)', () => {
     expect(bar('away', 0)?.jumpAt).toEqual(doors?.at);
     expect([bar('away', 0)?.enraged, bar('afoot', 5)?.enraged]).toEqual([false, true]);
     expect(bossInfo(spawnEnemy(createMatch(), 'creeper', 2, 8), null, false)?.doors).toBeNull();
+  });
+
+  it('Sasser (T-101): si anda, cuenta o esta aturdido, y lo que lleva cancelada la cuenta, a saltos y solo mientras cuenta', () => {
+    const start = spawnEnemy(createMatch(0, 7, 'sasser'), 'sasser', 2, 8);
+    const full = start.enemies[0].hp;
+    const bar = (stage: 'walk' | 'count' | 'stun', lost: number, cancels = 0) => {
+      const rebootFight = { stage, ms: stage === 'count' ? 0 : 900, hpAtCount: stage === 'count' ? full : 0, cancels };
+      return bossInfo({ ...start, enemies: start.enemies.map((enemy) => ({ ...enemy, hp: full - lost })), round: { ...start.round, rebootFight } }, null, false);
+    };
+    const { hp, moreHp } = SASSER.cancel;
+    expect(bar('count', hp / 2)?.reboot).toEqual({ stage: 'count', cancel: 0.5 });
+    // Entre salto y salto no cambia nada, y no se llena hasta que se cancela de verdad.
+    expect(bar('count', hp / 2 + 1)?.reboot).toEqual(bar('count', hp / 2)?.reboot);
+    expect(bar('count', hp - 1)?.reboot?.cancel).toBe((CANCEL_STEPS - 1) / CANCEL_STEPS);
+    // Cada cancelada encarece la siguiente: el mismo golpe llena menos.
+    expect(bar('count', hp, moreHp > 0 ? 1 : 0)?.reboot?.cancel).toBeLessThan(1);
+    expect(bar('walk', hp)?.reboot).toEqual({ stage: 'walk', cancel: 0 });
+    expect(bar('stun', hp)?.reboot).toEqual({ stage: 'stun', cancel: 0 });
+    expect(bar('walk', 0)?.jumpAt).toEqual([SASSER.enragedBelow]);
+    expect(bossInfo(spawnEnemy(createMatch(), 'creeper', 2, 8), null, false)?.reboot).toBeNull();
   });
 
   it('con la marea baja nadie es inmune: el HUD no tacha el hielo (T-089)', () => {

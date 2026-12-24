@@ -14,7 +14,9 @@
  * late), si forja un Brick o, al rojo vivo, cuanto acelera (y se pone mas roja). La de Code Red (T-089), agua granate con espuma, lleva
  * debajo la marea: un canal de olas que se vacia mientras esta alta y se vuelve a llenar mientras esta baja (`TideGauge`), y late justo
  * antes de cambiar. La de Nimda (T-094), un portero con sus llaves, lleva debajo sus cinco puertas, cada una bajo el tramo de vida que cuesta
- * cerrarla, que se van tachando de derecha a izquierda, y al final unas huellas: lo que le queda a pie (`DoorRow`). Lo que pierde se ve primero
+ * cerrarla, que se van tachando de derecha a izquierda, y al final unas huellas: lo que le queda a pie (`DoorRow`). La de Sasser (T-101), la noche con un
+ * farolillo, lleva debajo lo que falta para cancelarle el reinicio (`CancelMeter`): solo se enciende y se llena mientras cuenta, y marca donde
+ * empieza a contar mas seguido. Lo que pierde se ve primero
  * en claro y luego se va; derrotado, lo dice cada uno a su manera. React solo pinta: la vida vive en core y llega por
  * EventBus.
  */
@@ -63,8 +65,26 @@ function DoorRow({ doors }: { readonly doors: NonNullable<BossInfo['doors']> }) 
   );
 }
 
+/**
+ * Lo que falta para cancelarle el reinicio a Sasser (T-101), sin numeros: se llena con el dano que recibe mientras cuenta y acaba en su boton
+ * de encender. Entre cuentas esta apagado: pegarle entonces no cancela nada.
+ */
+function CancelMeter({ reboot, label }: { readonly reboot: NonNullable<BossInfo['reboot']>; readonly label: string }) {
+  const { stage, cancel } = reboot;
+  // Aturdido se queda lleno: se le acaba de cancelar.
+  const fill = stage === 'stun' ? 1 : cancel;
+  const percent = Math.round(fill * 100);
+  const live = stage === 'count' ? { role: 'meter', 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': percent } : { 'aria-hidden': true };
+  return (
+    <div className="boss-cancel" style={{ '--cancel': `${percent}%` } as CSSProperties} {...live}>
+      <span className="boss-cancel-fill" />
+      <span className="boss-cancel-off" />
+    </div>
+  );
+}
+
 export function BossBar({ boss }: BossBarProps) {
-  const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue, smelter, tide, doors } = boss;
+  const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue, smelter, tide, doors, reboot } = boss;
   const fraction = Math.max(0, Math.min(1, hp / maxHp));
   const down = hp <= 0;
   const reciting = poem?.warning ?? false;
@@ -88,7 +108,9 @@ export function BossBar({ boss }: BossBarProps) {
     (!down && smelter?.rush ? ' is-red-hot' : '') +
     (!down && tide ? ` is-${tide.stage}-tide${tide.turning ? ' is-turning' : ''}` : '') +
     // Nimda (T-094): entre puerta y puerta la barra se apaga: no se le puede dar.
-    (!down && doors ? ` is-door-${doors.stage}` : '');
+    (!down && doors ? ` is-door-${doors.stage}` : '') +
+    // Sasser (T-101): contando, sus luces laten; aturdido, se apagan.
+    (!down && reboot ? ` is-reboot-${reboot.stage}` : '');
   const t = useText();
   // Michelangelo (T-056): dormido se recupera; despierto, si muerde sin pararse, lo dice como Morris.
   // Melissa (T-065): tras su escudo se recupera; en la pelea, a saltos o en el aire.
@@ -134,6 +156,12 @@ export function BossBar({ boss }: BossBarProps) {
                 : doors.stage === 'away'
                   ? t.boss.behindDoor
                   : t.boss.afoot
+            : reboot
+              ? reboot.stage === 'count'
+                ? t.boss.counting
+                : reboot.stage === 'stun'
+                  ? t.boss.stunned
+                  : t.boss.charging(enraged)
             : tide
               ? tide.stage === 'low'
                 ? t.boss.lowTide
@@ -184,6 +212,7 @@ export function BossBar({ boss }: BossBarProps) {
         </div>
         {tide && !down && <TideGauge tide={tide} />}
         {doors && <DoorRow doors={doors} />}
+        {reboot && !down && <CancelMeter reboot={reboot} label={t.boss.cancelMeter} />}
         {poem && !down && (
           <div className="boss-verses" aria-hidden="true">
             {Array.from({ length: poem.every }, (_, i) => (
