@@ -3,47 +3,23 @@
  * de T-054. Al fondo, la ciudad apagada: edificios sin luz con alguna ventana verde
  * (plantas que asoman) y hiedra trepando por las fachadas; los de la derecha, corruptos. Detras del tablero, la acera con
  * su bordillo roto; a la izquierda, una calle de asfalto agrietado que las raices levantan, con su paso de cebra y un
- * semaforo torcido que aun parpadea en ambar. A la derecha, el suelo corrupto de siempre.
+ * semaforo torcido que aun parpadea en ambar. A la derecha, el suelo corrupto de siempre. Encima, las ventanas con luz
+ * amarilla (T-102, `cityWindows.ts`): unas pocas al llegar y una calle entera desde que cae Sasser.
  */
 import { P, boardRect, cwAt } from '../boardCanvas';
 import { type Ctx, circle, ellipse } from '../canvasKit';
 import { SCENERY, WORLD } from '../layout';
-import { between, pick, seededRandom } from '../random';
+import { between, pick } from '../random';
+import { CITY_SKYLINE, WINDOW_GRID, type Building } from './cityBuildings';
+import { cityHomes } from './cityWindows';
 import type { LandscapeDesign, LandscapeLight, LandscapeSky } from './design';
 import { LAND_TOP } from './landKit';
 import { backY, corruptX, grassAlongBack, grassClump, paintOutside, vine, type OutsideParts } from './outsideKit';
 
-interface Tower {
-  x: number;
-  width: number;
-  top: number;
-  base: number;
-  far: boolean;
-  glitch: boolean;
-}
-
-/** Los edificios, de atras adelante: una fila lejana y palida y otra cerca y oscura. */
-export const CITY_SKYLINE: readonly Tower[] = (() => {
-  const rand = seededRandom(1205);
-  const list: Tower[] = [];
-  for (const far of [true, false]) {
-    let x = WORLD.left - 20;
-    while (x < WORLD.right) {
-      const width = far ? between(rand, 26, 56) : between(rand, 40, 84);
-      // Ninguno pasa de `LAND_TOP` (la textura del terreno empieza ahi: saldria cortado) ni tapa el cielo.
-      const height = far ? between(rand, 34, 108) : between(rand, 44, 104) * (rand() > 0.8 ? 1.28 : 1);
-      const base = far ? 372 : 392;
-      list.push({ x, width, top: base - height, base, far, glitch: x > 1180 && rand() > 0.4 });
-      x += width + (far ? between(rand, 2, 18) : between(rand, 16, 70));
-    }
-  }
-  return list;
-})();
-
 const WALL = { far: ['#a5afc2', '#98a3b7'], near: ['#66718a', '#56607a'] } as const;
 const GREEN = ['#6fbf5a', '#86cf6a', '#5aa846'] as const;
 
-function paintBuilding(ctx: Ctx, rand: () => number, b: Tower): void {
+function paintBuilding(ctx: Ctx, rand: () => number, b: Building): void {
   const [light, dark] = b.far ? WALL.far : WALL.near;
   const g = ctx.createLinearGradient(b.x, 0, b.x + b.width, 0);
   g.addColorStop(0, light);
@@ -54,13 +30,11 @@ function paintBuilding(ctx: Ctx, rand: () => number, b: Tower): void {
   ctx.fillStyle = dark;
   ctx.fillRect(b.x - 2, b.top - 3, b.width + 4, 4);
   // Ventanas apagadas; alguna, verde: una planta que asoma.
-  const step = b.far ? 9 : 13;
-  for (let wy = b.top + 8; wy < b.base - 14; wy += step) {
-    for (let wx = b.x + 5; wx < b.x + b.width - 7; wx += step - 2) {
+  const { step, width: w, height: h } = b.far ? WINDOW_GRID.far : WINDOW_GRID.near;
+  for (let wy = b.top + WINDOW_GRID.top; wy < b.base - WINDOW_GRID.bottom; wy += step) {
+    for (let wx = b.x + WINDOW_GRID.left; wx < b.x + b.width - WINDOW_GRID.right; wx += step - 2) {
       const r = rand();
       if (r < 0.35) continue;
-      const w = b.far ? 4 : 6;
-      const h = b.far ? 5 : 8;
       if (r > 0.93 && !b.glitch) {
         ctx.fillStyle = '#3a4a3a';
         ctx.fillRect(wx, wy, w, h);
@@ -326,6 +300,7 @@ export const CITY_LANDSCAPE: LandscapeDesign = {
     flowers: false,
     lights: LIGHTS,
     tower: null,
+    homes: cityHomes(CITY_SKYLINE),
     grass: grassAlongBack(91, 0xd8f0c0, [
       [-300, 600],
       [40, 700],

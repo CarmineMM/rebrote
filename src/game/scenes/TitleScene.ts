@@ -13,7 +13,7 @@ import { createGreenhousePlan, type GreenhousePlanView } from '../view/greenhous
 import { bossCutouts, cinematicCutouts, nurseryPortraits, workshopPortrait } from '../view/portrait';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../view/quality';
 import { createRefuge } from '../view/refuge';
-import { coverScenery, type Scenery } from '../view/scenery';
+import { coverScenery, streetAwake, type Scenery } from '../view/scenery';
 import { warmBatchShaders } from '../view/shaderWarmup';
 import { registerRefugeTextures, registerTextures } from '../view/textures';
 import { TitleCover } from '../view/titleCover';
@@ -64,6 +64,8 @@ export class TitleScene extends Phaser.Scene {
   private cover: TitleCover | null = null;
   /** El escenario de la portada (T-054): el del acto al que llego el jugador activo. */
   private scenery: Scenery | null = null;
+  /** La calle de la ciudad de la portada esta encendida (T-102). */
+  private awake = false;
   /** En el Invernadero, el plano con sus sitios (T-074). */
   private plan: GreenhousePlanView | null = null;
   private readonly fps = new FpsMeter();
@@ -103,8 +105,10 @@ export class TitleScene extends Phaser.Scene {
     } else {
       // El escenario hasta el que llego el jugador activo (ES5-03): el perfil se lee aqui, antes de pintar nada, asi que
       // la portada nunca ensena uno y luego otro. El jardin con Morris sin vencer; afuera, despues.
-      this.scenery = coverScenery(playerProgress.read().defeated);
-      this.ambience = createAmbience(this, this.quality, { scenery: this.scenery });
+      const { defeated } = playerProgress.read();
+      this.scenery = coverScenery(defeated);
+      this.awake = streetAwake(defeated);
+      this.ambience = createAmbience(this, this.quality, { scenery: this.scenery, awake: this.awake });
       this.cover = new TitleCover(this, new Effects(this, this.quality));
     }
     applyPostFx(this, this.quality);
@@ -169,7 +173,8 @@ export class TitleScene extends Phaser.Scene {
     // no hace falta: cambiar de jugador vuelve a la portada, y esa vuelta ya lee el perfil nuevo.
     const onPlayer = () => {
       if (this.place !== 'cover' || this.leaving || !this.scenery) return;
-      if (coverScenery(playerProgress.read().defeated).id !== this.scenery.id) moveTo('cover');
+      const { defeated } = playerProgress.read();
+      if (coverScenery(defeated).id !== this.scenery.id || streetAwake(defeated) !== this.awake) moveTo('cover');
     };
     EventBus.on(GameEvents.playerChanged, onPlayer);
     const unbind = () => {

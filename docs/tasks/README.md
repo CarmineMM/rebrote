@@ -5,7 +5,6 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
-| T-102 | [Historia] La llegada a la ciudad: las ventanas con luz | Pendiente | S/M | T-097, T-101 | LL-01 y LL-02 |
 
 ## Estados
 
@@ -40,7 +39,7 @@ Hecho (23 dic 2026): el brote 8, Code Red, la Marea Roja. Diseño y simulaciones
 
 Hecho (23 dic 2026): el brote 9, Nimda, el final del viaje. Diseño y simulación en `../specs/14-brote-9-nimda.md`. T-092 (0.32.2) trajo sus 8 rondas, T-093 (0.32.3), las puertas, y T-094 (0.33.0), el jefe. T-095 (0.33.1) dejó elegida la cara de Moira. T-096 (0.33.3) trajo la historia: la llegada a la torre y la cinemática que cierra el viaje. Los sonidos del jefe y los de la cinemática son los recomendados hasta que Carmine los oiga.
 
-Pendiente (23 dic 2026): el brote 10, Sasser, el primero de la ciudad. Diseño y simulación en `../specs/15-brote-10-sasser.md`. T-091 (0.33.2) dejó elegidas las tropas: hormiga con chapa, escarabajo con tapa, araña con surtidor y, para el brote 11, mantis farola, y T-098 (0.33.5) metió las tres primeras en el juego: Capper, Lid y Sprayer. T-099 (0.33.7) dejó el brote en preparación: sus 8 rondas se juegan con `?brote=10`. Sus sonidos son los recomendados hasta que Carmine los oiga. T-097 (0.33.8) abrió el tercer acto: la ciudad al amanecer, su suelo, su música y su tramo en la ruta; la pista, «Gloom Horizon», la eligió Carmine de oído (0.33.12), y «Darkling» para sus jefes. T-100 (0.33.10) trajo el reinicio: lo que cae mientras Sasser cuenta se levanta; T-101 (0.34.0) trajo al jefe y abrió el brote en la ruta. Queda T-102 (la llegada). Los niveles de las tropas (SS-03) los cerró Carmine: del 1 al 3, y la escolta en el 4.
+Hecho (24 dic 2026): el brote 10, Sasser, el primero de la ciudad. Diseño y simulación en `../specs/15-brote-10-sasser.md`. T-091 (0.33.2) dejó elegidas las tropas: hormiga con chapa, escarabajo con tapa, araña con surtidor y, para el brote 11, mantis farola, y T-098 (0.33.5) metió las tres primeras en el juego: Capper, Lid y Sprayer. T-099 (0.33.7) dejó el brote en preparación: sus 8 rondas se juegan con `?brote=10`. Sus sonidos son los recomendados hasta que Carmine los oiga. T-097 (0.33.8) abrió el tercer acto: la ciudad al amanecer, su suelo, su música y su tramo en la ruta; la pista, «Gloom Horizon», la eligió Carmine de oído (0.33.12), y «Darkling» para sus jefes. T-100 (0.33.10) trajo el reinicio: lo que cae mientras Sasser cuenta se levanta; T-101 (0.34.0) trajo al jefe y abrió el brote en la ruta. T-102 (0.34.2) trajo la llegada: las viñetas, tres comentarios, las ventanas con luz y la calle que se enciende al vencerlo. Los niveles de las tropas (SS-03) los cerró Carmine: del 1 al 3, y la escolta en el 4.
 
 Plan (22 y 23 dic 2026): los brotes 10 a 26, con la ciudad, las tropas nuevas, las voladoras, la derrota obligada del brote 12, la noche, el Tirachinas y los jefes humanoides, en `../specs/13-la-ciudad-y-el-final.md`. Lo siguiente que hay que diseñar es el Tirachinas y el brote 11, Blaster.
 

@@ -328,6 +328,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `greenhouseArt.ts`: El plano del Invernadero (T-074, IV-03): donde esta cada sitio (el Laboratorio de Patty, el Taller de Ada, el Refugio y la mesa de investigacion, T-083) y los pintores de Canvas 2D, sin Phaser, de sus muebles.
 - `greenhousePlan.ts`: El plano del Invernadero en la escena (T-074, IV-03): monta sobre el refugio de noche los muebles de cada sitio, los bustos de Patty y Ada, sus tarros, la lata del vivero y la ballesta, y hace el viaje de la camara al ir a un sitio.
 - `grenadeView.ts`: Granada del poder en pantalla (T-021, `GrenadeView`, `GRENADE_LOOK`): sale de detras de las plantas y vuela en curva girando, cae y bota, enciende la mecha con cuenta atras, parpadeo y alcance en el suelo, y explota con granos y llamas.
+- `homes.ts`: Las ventanas con luz de un paisaje (T-102, `LandscapeHomes`): las habitadas, con la cortina echada, que alguna se abre un poco y se vuelve a cerrar, y la calle, que se enciende edificio a edificio.
 - `iceWallView.ts`: Bloque del muro de hielo en pantalla (T-021, `IceBlockView`, `ICE_LOOK`): brota del suelo, respira y destella, lo muerden, se gasta, gotea y se derrite en un charquito o se rompe en esquirlas.
 - `layout.ts`: Diseno de la vista y del mundo: `VIEW` (1600 x 900), `WORLD` con decorado extra (`BLEED`), la vista segun la pantalla (`viewFor`), el cesped (`LAWN`), las franjas del decorado (`SCENERY`) y las capas (`DEPTH`).
 - `levelGarden.ts`: Jardincito de los niveles con premio en pantalla (T-027, `LevelGarden`): brota, se mece, destella en el tramo 4, se oscurece y se transparenta con su planta y se encoge al irse.
@@ -469,6 +470,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 - `catalog.ts`: Todos los paisajes (T-054): el jardin del refugio, los de afuera y la propuesta que no se eligio.
 - `city.ts`: La ciudad que se recupera, el paisaje del tercer acto (T-097, desde el brote 10), al amanecer (LC-02).
+- `cityBuildings.ts`: Los edificios de la ciudad (T-097), sin Phaser: donde esta cada uno y como se reparten sus ventanas.
+- `cityWindows.ts`: Las ventanas con luz de la ciudad (T-102, LL-02), sin Phaser: donde estan y de que color.
 - `design.ts`: Que es un paisaje (`LandscapeDesign`, T-054): todo lo que rodea al tablero en la textura del terreno, con su pintor y lo que se mueve encima (`life`).
 - `field.ts`: Propuesta C de T-054: el campo abierto.
 - `garden.ts`: El jardin del refugio (`GARDEN_LANDSCAPE`, T-054): el paisaje de siempre, el del primer acto, con los pintores de `landKit.ts`; sale igual que el terreno de antes.

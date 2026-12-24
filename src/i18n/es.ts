@@ -842,6 +842,9 @@ export const es = {
       // T-096: la llegada a la torre, al empezar el brote 9, y la cinematica que cierra el viaje, al caer Nimda.
       towerArrival: 'Llegamos',
       emptyTower: 'La torre vacía',
+      // T-102: la llegada a la ciudad, al empezar el brote 10, y lo que se ve al caer Sasser.
+      cityArrival: 'Luz en las ventanas',
+      cityLights: 'Una calle entera',
     },
     /** Titulo de lo que cuenta Boxer de cada jefe (T-032), para volver a verlo. */
     loreTitle: (boss: string) => `El ${boss} de verdad`,
@@ -997,6 +1000,18 @@ export const es = {
         city: 'La siguiente está ahí. En la ciudad.',
         title: 'Tercera parte: la ciudad',
       },
+      /** Al empezar el brote 10 (T-102): queda gente en la ciudad. De qué se esconden no se contesta hasta los brotes 14 y 15. */
+      cityArrival: {
+        windows: 'Mirad esas ventanas. La luz es amarilla.',
+        people: 'Esa luz no es de ella. Ahí vive gente.',
+        hiding: (name: string | null) => `Y llevan años con las cortinas cerradas. ¿De qué se esconden${name ? `, ${name}` : ''}?`,
+      },
+      /** Al caer Sasser (T-102). Lo que brilla es Blaster, el jefe del brote 11: su nombre no se dice (un test lo vigila). */
+      cityLights: {
+        street: '¡Se encienden! ¡Una calle entera!',
+        someoneCame: 'Ya saben que alguien vino por ellos.',
+        glint: 'No son los únicos. Ahí arriba, en la azotea. Algo ha brillado.',
+      },
     },
     /**
      * Comentarios de una línea (T-043): un personaje en la preparación de una ronda, sin parar el juego, en un bocadillo
@@ -1040,6 +1055,12 @@ export const es = {
         makeRoom: 'Si siembras delante, la puerta se abre más lejos. ¡Haz sitio!',
         noVisitors: 'Demasiadas puertas para alguien que no quiere visitas.',
         tooQuiet: 'Está todo demasiado tranquilo ahí arriba.',
+      },
+      // T-102: en la ciudad, durante el brote 10. El de Patty da la jugada de la mina, tras el primer reinicio (ronda 5).
+      sasser: {
+        wearing: 'Llevan la calle puesta. Tienen mejor gusto que ella.',
+        mine: 'Cuando uno deje su silueta, siémbrale una mina debajo.',
+        count: 'Que cuente lo que quiera. Moira ni sabe que estamos aquí.',
       },
     },
     /** Para cerrar un comentario antes de tiempo (lectores de pantalla). */

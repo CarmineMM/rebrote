@@ -6,12 +6,13 @@ import { ASPHALT_FLOOR } from './floors/asphalt';
 import { FLOOR_GRIDS } from './floors/design';
 import { RECLAIMED_FLOOR } from './floors/reclaimed';
 import { LANDSCAPE_DESIGNS, LANDSCAPE_NAMES } from './landscapes/catalog';
-import { CITY_LANDSCAPE, CITY_SKYLINE } from './landscapes/city';
+import { CITY_LANDSCAPE } from './landscapes/city';
+import { CITY_SKYLINE } from './landscapes/cityBuildings';
 import { FIELD_LANDSCAPE } from './landscapes/field';
 import { GARDEN_LANDSCAPE } from './landscapes/garden';
 import { LAND_TOP, SKY_HEIGHT } from './landscapes/landKit';
 import { WORLD } from './layout';
-import { CITY_SCENERY, GARDEN_SCENERY, OUTSIDE_SCENERY, SCENERY_OF_ACT, coverScenery, sceneryOf } from './scenery';
+import { CITY_SCENERY, GARDEN_SCENERY, OUTSIDE_SCENERY, SCENERY_OF_ACT, coverScenery, sceneryOf, streetAwake } from './scenery';
 
 /** Un lienzo de mentira: acepta todo y no pinta nada (los tests corren sin canvas). */
 function fakeCtx(): Ctx {
@@ -122,6 +123,32 @@ describe('paisajes (T-054)', () => {
 
   it('los edificios de la ciudad caben en la textura del terreno: ni salen cortados ni tapan el cielo de las voladoras (T-097)', () => {
     for (const tower of CITY_SKYLINE) expect(tower.top - 3).toBeGreaterThanOrEqual(LAND_TOP);
+  });
+
+  it('las ventanas con luz (T-102) solo estan en la ciudad: unas pocas con cortina, alguna que se mueve, y una calle entera', () => {
+    for (const { id, life } of LANDSCAPE_DESIGNS) expect(!!life.homes, id).toBe(id === CITY_LANDSCAPE.id);
+    const { lived, street } = CITY_LANDSCAPE.life.homes!;
+    expect(lived.length).toBeGreaterThanOrEqual(4);
+    expect(lived.length).toBeLessThanOrEqual(6);
+    expect(lived.filter((window) => window.stirs).length).toBeGreaterThan(0);
+    expect(street.length).toBeGreaterThanOrEqual(6);
+    for (const windows of street) expect(windows.length).toBeGreaterThan(1);
+  });
+
+  it('cada ventana con luz cae dentro de un edificio cercano, sin fallos de pantalla, y por encima de la acera', () => {
+    const { lived, street } = CITY_LANDSCAPE.life.homes!;
+    const near = CITY_SKYLINE.filter((b) => !b.far && !b.glitch);
+    for (const w of [...lived, ...street.flat()]) {
+      expect(w.x).toBeGreaterThan(0);
+      expect(w.y + w.height).toBeLessThan(360);
+      expect(near.some((b) => w.x >= b.x && w.x + w.width <= b.x + b.width && w.y >= b.top)).toBe(true);
+    }
+  });
+
+  it('la calle se enciende al vencer a Sasser, no antes, y se queda encendida', () => {
+    expect(streetAwake([])).toBe(false);
+    expect(streetAwake(['creeper', 'nimda'])).toBe(false);
+    expect(streetAwake(['creeper', 'nimda', 'sasser'])).toBe(true);
   });
 
   it('el arbol del refugio solo esta en el jardin', () => {
