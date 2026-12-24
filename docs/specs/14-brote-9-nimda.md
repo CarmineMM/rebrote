@@ -104,9 +104,9 @@ El guion del juego con sus puertas, todavía sin jefe. 24 partidas por caso. Dos
 - Con cada puerta cerrada, las que quedan se abren una columna más cerca.
 - Sin puertas, sale. A pie, enfadado y hacia el jardín. Si cruza, se pierde.
 
-**Sus números (NI-08 y NI-09, PROVISIONAL).** 55.000 de vida, 60.500 con la fuerza de todos. Cada puerta cuesta 8.600 (9.460) y los últimos 12.000 (13.200) son a pie. Las puertas en las que no está sueltan una tropa cada 2,8 s, del nivel 5 al 8, por turnos: Copycat, escupidor, Copycat, acorazado. Las reglas enteras, en `mecanicas/jefes.md`.
+**Sus números (NI-08 y NI-09, PROVISIONAL).** 44.000 de vida, 48.400 con la fuerza de todos (0.35.1; antes, 55.000). Cada puerta cuesta 6.880 (7.568) y los últimos 9.600 (10.560) son a pie. Las puertas en las que no está sueltan una tropa cada 2,8 s, del nivel 5 al 8, por turnos: Copycat, escupidor, Copycat, acorazado. Las reglas enteras, en `mecanicas/jefes.md`.
 
-**Más difícil que los demás (Carmine, 23 dic 2026).** Es el jefe que cierra la segunda parte: con nivel base 6 se tiene que ganar un 40 %. El objetivo de antes era de 6 a 8 de cada 10, con 45.000 de vida, 7.000 por puerta y 10.000 a pie.
+**Más difícil que los demás (Carmine, 23 dic 2026).** Es el jefe que cierra la segunda parte: con nivel base 6 se tiene que ganar un 40 %. El objetivo de antes era de 6 a 8 de cada 10, con 45.000 de vida, 7.000 por puerta y 10.000 a pie. Desde 0.35.1 es más fácil: ver "Un 20 % más fácil".
 
 **Cómo es (NI-10):** un ciempiés portero, con gorra, librea, guantes blancos y las llaves de todas las puertas. Sin decirlo, un portero es quien administra la casa. En la ronda 7 se asoma un momento por una puerta y luego por otra.
 
@@ -114,7 +114,7 @@ El guion del juego con sus puertas, todavía sin jefe. 24 partidas por caso. Dos
 
 ## Simulación con el jefe (T-094, 23 dic 2026)
 
-El guion del juego entero, con los números de ahora. Cuatro bots y 24 partidas por caso (`npm run sim`, `nimda.sim.ts`). Todos llegan a la ronda 8 en todas; lo que se pierde, se pierde en la pelea.
+El guion del juego entero, con los números de T-094 (55.000 de vida). Cuatro bots y 24 partidas por caso (`npm run sim`, `nimda.sim.ts`). Todos llegan a la ronda 8 en todas; lo que se pierde, se pierde en la pelea.
 
 | Bot | Base 5 | Base 6 | Base 7 | Base 8 |
 |---|---|---|---|---|
@@ -132,6 +132,33 @@ El guion del juego entero, con los números de ahora. Cuatro bots y 24 partidas 
 - **Las ballestas no ayudan al bot en esta pelea:** gana menos con ellas. No está medido por qué; lo más probable es que el virote atraviese a menos gente, porque las tropas salen repartidas por los carriles.
 
 Límites: los bots no usan la granada, la rueda ni recolocar, y no cambian de plan según la puerta en la que esté. Falta la mano de una persona.
+
+## Un 20 % más fácil (0.35.1, 24 dic 2026)
+
+Carmine encontró la última oleada demasiado difícil y pidió bajarla alrededor de un 20 %, solo ahí. Nimda tiene un 20 % menos de vida, igual en cada puerta que a pie. Las rondas 1 a 7, la escolta y lo que sueltan las puertas no cambian.
+
+Se eligió repitiendo solo la pelea, 384 veces por caso (96 por bot, con otros dados cada vez) y nivel base 6:
+
+| Cambio | Ganadas | Pelea ganada |
+|---|---|---|
+| Ninguno | 44 % | 98 s |
+| Vida, 10 % menos | 57 % | 90 s |
+| **Vida, 20 % menos (la elegida)** | **56 %** | **80 s** |
+| Puertas un 25 % más lentas | 73 % | 95 s |
+| Las dos: vida, 20 % menos, y puertas un 25 % más lentas | 85 % | 77 s |
+
+Con `npm run sim`, partidas enteras, 24 por bot:
+
+| Bot | Base 5 | Base 6 | Base 7 | Base 8 |
+|---|---|---|---|---|
+| El de siempre | 0 | 17 | 22 | 24 |
+| El que empuja puertas | 0 | 11 | 22 | 24 |
+| Con ballestas sin mejorar | 0 | 17 | 21 | 24 |
+| Con ballestas y 3 mejoras del virote | 0 | 11 | 22 | 24 |
+| **Los cuatro** | **0 de 96** | **56 de 96 (58 %)** | **87 de 96 (91 %)** | **96 de 96** |
+
+- **Con nivel base 5 los bots siguen sin ganar.** Con la vida un 20 % menor y las puertas un 25 % más lentas, ganan el 9 % de las peleas.
+- **Si sigue siendo difícil,** la siguiente perilla es cada cuánto sueltan tropa las puertas (`NIMDA.troopEveryMs`): pesa más que la vida.
 
 ## Simulación del borrador (23 dic 2026)
 

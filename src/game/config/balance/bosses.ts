@@ -24,13 +24,13 @@ export const SASSER = {
  * cinco puertas (`src/game/core/doorFight.ts`). El original entraba por cinco vias a la vez.
  * - Se asoma por una puerta `peekMs` y se va a otra, con `awayMs` entre medias, fuera de alcance.
  * - Cada `doorHp` que pierde, su puerta se cierra para siempre y las que quedan se abren mas cerca (`columns`). Lo que le queda tras
- *   cerrarlas todas (12 000 de 55 000) lo pelea a pie.
+ *   cerrarlas todas (9 600 de 44 000) lo pelea a pie.
  * - Las demas puertas abiertas sueltan una tropa cada `troopEveryMs`, con los niveles de su ronda (del 5 al 8).
  * PROVISIONAL: se ajusta con `npm run sim`.
  */
 export const NIMDA = {
-  /** NI-08: lo que hay que quitarle para cerrar cada puerta, sin la fuerza de todos (con ella, 9 460). */
-  doorHp: 8_600,
+  /** NI-08: lo que hay que quitarle para cerrar cada puerta, sin la fuerza de todos (con ella, 7 568). 0.35.1: un 20 % menos, como su vida. */
+  doorHp: 6_880,
   /** NI-08: lo que aguanta asomado y lo que tarda en salir por otra. */
   peekMs: 9_000,
   awayMs: 1_500,
@@ -44,7 +44,7 @@ export const NIMDA = {
   troopEveryMs: 2_800,
   troopLanes: [2, 0, 3, 1, 4],
   /**
-   * Que suelta cada turno, la perilla fina del combate: con un acorazado de cada cuatro, los bots de nivel base 6 ganan 4 de 10; sin
+   * Que suelta cada turno, la perilla fina del combate: con un acorazado de cada cuatro, los bots de nivel base 6 ganaban 4 de 10 (algo mas de la mitad desde 0.35.1, con menos vida); sin
    * ninguno, casi todas. Cuantas son no puede ser multiplo de los carriles, o a cada carril le tocaria siempre la misma. PROVISIONAL.
    */
   troops: ['copycat', 'spitter', 'copycat', 'armored'],

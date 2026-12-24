@@ -95,11 +95,11 @@ function closeDoors(state: MatchState, count: number): MatchState {
 }
 
 describe('sus numeros (NI-08 y NI-09)', () => {
-  it('60 500 de vida con la fuerza de todos: 9 460 por puerta y los ultimos 13 200, a pie', () => {
-    expect(FULL).toBeCloseTo(60_500);
-    expect(DOOR).toBeCloseTo(9_460);
+  it('48 400 de vida con la fuerza de todos: 7 568 por puerta y los ultimos 10 560, a pie (0.35.1)', () => {
+    expect(FULL).toBeCloseTo(48_400);
+    expect(DOOR).toBeCloseTo(7_568);
     const e = boss(fight());
-    expect([1, 2, 3, 4, 5].map((n) => Math.round(doorCloseHp(e, n)))).toEqual([51_040, 41_580, 32_120, 22_660, 13_200]);
+    expect([1, 2, 3, 4, 5].map((n) => Math.round(doorCloseHp(e, n)))).toEqual([40_832, 33_264, 25_696, 18_128, 10_560]);
   });
 
   it('muerde como un acorazado de nivel 5 y anda a 0,12 casillas por segundo', () => {
@@ -324,7 +324,7 @@ describe('sus tropas (NI-08)', () => {
 });
 
 describe('a pie (NI-09)', () => {
-  it('sin puertas sale por la ultima, desde donde estaba, con sus 13 200 de vida', () => {
+  it('sin puertas sale por la ultima, desde donde estaba, con sus 10 560 de vida', () => {
     const four = closeDoors(fight(), 4);
     const peek = clock(four, NIMDA.awayMs + 1_000).state;
     const { state, events } = clock(hurt(peek, boss(peek).hp - doorCloseHp(boss(peek), 5)), 50);
@@ -332,7 +332,7 @@ describe('a pie (NI-09)', () => {
     expect(open(state)).toEqual([]);
     expect(isAfoot(boss(state)) && isEnraged(boss(state)) && !isOutOfReach(boss(state))).toBe(true);
     expect(boss(state)).toMatchObject({ x: 3.5, lane: boss(peek).lane });
-    expect(boss(state).hp).toBeCloseTo(13_200);
+    expect(boss(state).hp).toBeCloseTo(10_560);
     expect(holdsDoors(state)).toBe(false);
   });
 

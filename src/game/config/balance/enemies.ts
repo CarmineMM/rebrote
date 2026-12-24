@@ -423,10 +423,10 @@ export const ENEMIES = {
   nimda: {
     reward: 0,
     /**
-     * NI-08: 55 000; 60 500 con la fuerza de todos. Eran 45 000: subio para que sea mas dificil, 4 de cada 10 ganadas con nivel base 6
-     * (Carmine, 23 dic 2026). PROVISIONAL.
+     * NI-08: 44 000; 48 400 con la fuerza de todos. 0.35.1 (Carmine, 24 dic 2026): un 20 % menos que en T-094 (55 000), porque la ultima
+     * oleada era demasiado dificil. PROVISIONAL (docs/specs/14-brote-9-nimda.md).
      */
-    hp: 55_000,
+    hp: 44_000,
     /** NI-09: casillas por segundo, y solo a pie. PROVISIONAL. */
     speed: 0.12,
     attack: 'bite',

@@ -13,6 +13,7 @@ Decisiones B-01 a B-04 cerradas el 21 nov 2026 con la recomendación. Cómo se h
 - **Cada brote empieza de cero (B-02):** tablero vacío, todas las vidas y el saldo inicial del brote. No pasan plantas ni monedas de un brote a otro.
 - **Saldo mínimo desde el brote 6 (B6-03, Carmine, 13 dic 2026):** desde el brote 6, ningún brote empieza con menos de 700 monedas (`STARTING_BALANCE_FLOOR`, con su test). El 6 empieza justo con 700, y el 7 (B7-03), el 8 (T-087), el 9 (T-092) y el 10 (T-099) también.
 - **El jefe se nombra siempre (B-03):** "Brote 2: Elk Cloner" desde el principio, también antes de llegar a él.
+- **Dificultad de los brotes 2, 3 y 4 (norma, Carmine, 24 dic 2026):** la decide solo él, caso por caso. Ninguna regla ni objetivo general de dificultad los cambia (regla 21 de `CLAUDE.md`).
 - **En orden (B-04):** para entrar en un brote hay que haber vencido al jefe del anterior; el primero siempre se puede jugar. Hasta la ruta de brotes (T-019), "Nueva partida" empieza el brote 1 y "Jugar otra vez" repite el mismo brote desde su ronda 1.
 
 ### Rondas (T-007, ampliadas en T-008 y T-009)
