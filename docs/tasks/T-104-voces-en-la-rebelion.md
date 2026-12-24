@@ -114,6 +114,14 @@ Cerrado por Carmine el 23 dic 2026: la voz de cada idioma; las pausas cortas y s
 - **Las ya vistas** se bajan también al entrar al Invernadero, para volver a verlas desde "Historia" con voz.
 - **Probado** en Chrome, también sin conexión con la versión publicada. **Falta, de Carmine:** oír el inglés (VZ-02) y la mezcla (VZ-03), oírlo en un móvil de verdad y decidir VZ-08 antes de `main`.
 
+### Otra voz en español (0.34.1, 24 dic 2026)
+
+A Carmine le sonaba plana la voz diseñada, y eligió de oído Achird, la misma que en inglés, con un estilo por plano (en `audio-lab/voces/README.md`). Lo que dicen las secciones 1 y 4 de la voz española y su ritmo (VZ-01) queda sustituido por esto.
+
+- **Ritmo:** como se grabó, sin recortar pausas. Son 73,2 s en total.
+- **Texto:** cada punto o dos puntos espera a su pausa, porque esta voz cambia de ritmo dentro de la frase.
+- **Planos:** el fallo de pantalla del plano 1 pasa a 9,2 s y el portazo del 5 a 7,45 s, en pausas de los dos idiomas. La cámara del plano 6 dura 17 s.
+
 ## 6. Casos límite y riesgos
 
 - **La voz de ardilla.** Subir la velocidad al reproducir con Web Audio (`playbackRate`) sube también el tono: a 1,25, casi cuatro semitonos. Por eso el ritmo se aplica al fabricar.

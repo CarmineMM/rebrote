@@ -21,12 +21,12 @@ export interface NarrationLine {
 export const NARRATION_LINES: Readonly<Record<NarrationLanguage, Readonly<Record<string, Readonly<Record<string, NarrationLine>>>>>> = {
   es: {
     rebellion: {
-      creeper: { key: '519c2c56', seconds: 9.777, tempo: 1, maxPauseMs: 320, pauses: [[0.62, 0.78], [1.2, 1.52], [3.82, 4.14], [6.3, 6.62], [7.18, 7.5], [8.34, 8.66]] },
-      ai: { key: '8f897bfe', seconds: 8.764, tempo: 1, maxPauseMs: 320, pauses: [[1.38, 1.7], [4.06, 4.4], [5.52, 5.86], [7.6, 7.92], [8.58, 8.764]] },
-      factory: { key: '1b3c7818', seconds: 10.174, tempo: 1, maxPauseMs: 320, pauses: [[0.48, 0.7], [2.3, 2.62], [3.14, 3.46], [3.92, 4.24], [5.28, 5.6], [6.86, 7.18], [8.54, 8.86]] },
-      chips: { key: '104d5a41', seconds: 5.441, tempo: 1, maxPauseMs: 320, pauses: [[0.66, 0.98], [2.28, 2.6], [3.72, 4.06]] },
-      refuge: { key: 'f934de4c', seconds: 7.427, tempo: 1, maxPauseMs: 320, pauses: [[0, 0.3], [1.72, 1.94], [3.12, 3.46], [4, 4.32], [4.8, 5.12], [6, 6.32], [7.2, 7.427]] },
-      plants: { key: 'ea145883', seconds: 12.805, tempo: 1, maxPauseMs: 320, pauses: [[0, 0.34], [2.62, 2.96], [3.74, 4.06], [4.76, 5.08], [6.14, 6.46], [7.5, 7.82], [8.76, 9.1], [9.96, 10.3], [10.62, 10.96], [12.62, 12.805]] },
+      creeper: { key: '1c8ce8ed', seconds: 14.35, tempo: 1, maxPauseMs: 1200, pauses: [[0.88, 1.14], [1.72, 2.44], [4.6, 4.9], [7.68, 8.38], [8.96, 9.96], [10.56, 11.32], [11.98, 12.32], [12.74, 12.92], [14.12, 14.35]] },
+      ai: { key: '2615f8c9', seconds: 12.93, tempo: 1, maxPauseMs: 1200, pauses: [[1.5, 1.82], [4.7, 5.42], [6.6, 6.84], [7.52, 8.46], [10.28, 11.12], [12.5, 12.93]] },
+      factory: { key: '6287347b', seconds: 11.71, tempo: 1, maxPauseMs: 1200, pauses: [[2.06, 2.86], [4.5, 5.36], [6.46, 7.24], [8.6, 8.76], [8.8, 9.92], [11.42, 11.71]] },
+      chips: { key: '796b7715', seconds: 7.82, tempo: 1, maxPauseMs: 1200, pauses: [[0.6, 0.82], [2.66, 3.78], [4.98, 5.4], [6.04, 6.38]] },
+      refuge: { key: '5583e3cf', seconds: 10.77, tempo: 1, maxPauseMs: 1200, pauses: [[0.54, 0.96], [1.94, 2.26], [3.76, 4.44], [5.24, 5.8], [6.44, 7.16], [8.32, 9.08], [9.46, 9.94]] },
+      plants: { key: '7dd82372', seconds: 15.61, tempo: 1, maxPauseMs: 1200, pauses: [[2.84, 3.38], [4.36, 4.6], [5.44, 6.14], [7.14, 7.4], [10.38, 10.74], [11.76, 12.14], [12.52, 12.94], [15.2, 15.61]] },
     },
   },
   en: {

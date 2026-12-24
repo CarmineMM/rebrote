@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.34.1 | 24 dic 2026 | T-104 | Boxer cambia de voz en español en la cinemática de la rebelión: es la misma que en inglés, con más dramatismo y una intención para cada plano. El texto espera a la voz en cada punto. |
 | 0.34.0 | 24 dic 2026 | T-101 | Sasser, el Reinicio, el jefe del brote 10, que ya se abre en la ruta al vencer a Nimda. Se para a contar con sus ocho farolillos y, si nadie lo impide, se levanta lo que cayó mientras contaba. Con bastante daño durante la cuenta se cancela y se queda aturdido. Las partidas a medias de antes no se cargan. |
 | 0.33.14 | 23 dic 2026 | T-104 | Boxer narra con su voz la cinemática de la rebelión, en español y en inglés: el texto y la boca le siguen el paso, la música baja mientras habla y el plano pasa solo cuando se calla. En Sonido hay un control nuevo, "Voces"; a 0, la cinemática va como antes. |
 | 0.33.13 | 23 dic 2026 | T-103 | Español neutro: ningún texto usa jergas de un país ("equipo" por "ordenador", "¡furioso!" por "¡enfadado!") y Boxer habla siempre de "ustedes". Patty y Ada siguen con su español de España. Dos tests avisan si vuelve a colarse. |

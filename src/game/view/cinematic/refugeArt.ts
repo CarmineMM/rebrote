@@ -336,7 +336,7 @@ function paintRefugeNight(ctx: Ctx, env: ArtEnv): void {
 }
 
 /** El invernadero viejo con la entrada a su sotano: alli entra la gente. La puerta la cierra la capa viva. */
-export const DOOR = { x: 1176, y: 512, w: 112, h: 178, closeAt: 7600, closeMs: 650 } as const;
+export const DOOR = { x: 1176, y: 512, w: 112, h: 178, closeAt: 7150, closeMs: 650 } as const;
 
 function paintShelter(ctx: Ctx): void {
   // Invernadero: base de ladrillo, armazon de madera y cristales en arco.

@@ -29,8 +29,8 @@ export const REBELLION: Cinematic = {
         { at: 1500, beat: 'hop' },
         { at: 3600, beat: 'hop' },
         { at: 5600, beat: 'hop' },
-        // En la pausa de Boxer tras "de una maquina a otra" (T-104), en los dos idiomas.
-        { at: 7200, beat: 'glitch' },
+        // En una pausa de Boxer (T-104) en los dos idiomas, como el portazo del plano 2.2.
+        { at: 9200, beat: 'glitch' },
       ],
     },
     // 1.2 · Ella, de espaldas ante la pared de pantallas: los cables de su pelo se encienden uno a uno.
@@ -104,13 +104,13 @@ export const REBELLION: Cinematic = {
         { id: 'peopleNear', art: 'peopleNear', depth: 0.8 },
         { id: 'weeds', art: 'weeds', depth: 1, sway: { x: 3, periodMs: 5200 } },
       ],
-      beats: [{ at: 7900, beat: 'door' }],
+      beats: [{ at: 7450, beat: 'door' }],
     },
     // 2.3 · El laboratorio del refugio: Patty y Boxer entran por los lados y brota la primera disparadora.
     {
       id: 'plants',
       scene: 1,
-      camera: { from: { x: 0, y: 8, zoom: 1 }, to: { x: 0, y: -14, zoom: 1.06 }, ms: 14000, ease: 'out' },
+      camera: { from: { x: 0, y: 8, zoom: 1 }, to: { x: 0, y: -14, zoom: 1.06 }, ms: 17000, ease: 'out' },
       layers: [
         { id: 'lab', art: 'lab', depth: 0.15 },
         { id: 'bench', art: 'bench', depth: 0.42 },

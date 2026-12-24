@@ -22,9 +22,12 @@ export interface NarrationVoice extends NarrationPace {
   readonly lines?: Readonly<Record<string, Partial<NarrationPace>>>;
 }
 
-/** El ritmo de cada voz, por idioma y personaje. Elegido de oido por Carmine (VZ-01 y VZ-02): pausas cortas, sin acelerar. */
+/**
+ * El ritmo de cada voz, por idioma y personaje, elegido de oido por Carmine y sin acelerar. La espanola (24 dic 2026) va como
+ * se grabo: ninguna de sus pausas llega al tope, porque recortarlas la hacia sonar con prisa. La inglesa, con pausas cortas (VZ-02).
+ */
 export const NARRATION_VOICES: Readonly<Record<NarrationLanguage, Readonly<Record<string, NarrationVoice>>>> = {
-  es: { boxer: { tempo: 1, maxPauseMs: 320 } },
+  es: { boxer: { tempo: 1, maxPauseMs: 1200 } },
   en: { boxer: { tempo: 1, maxPauseMs: 320 } },
 };
 

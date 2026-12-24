@@ -63,6 +63,13 @@ describe('el texto al paso de la voz (T-104)', () => {
     expect(shownAt(times, 0)).toBeLessThanOrEqual(1);
   });
 
+  it('cada fin de frase espera a su pausa: el texto no se adelanta a la voz', () => {
+    // Primera frase dicha despacio: sin atarla a su pausa, el texto ya iria por la segunda.
+    const line = { key: '', seconds: 4, tempo: 1, maxPauseMs: 320, pauses: [[2, 2.5]] as const };
+    const times = voicedTimes('Hola a ti. Y ahora, todo lo demas.', line);
+    expect(shownAt(times, 2200)).toBe('Hola a ti.'.length);
+  });
+
   it('en una pausa el texto espera, y un ano escrito en cifras tarda lo que se tarda en decirlo', () => {
     const line = { key: '', seconds: 3, tempo: 1, maxPauseMs: 320, pauses: [[1, 2]] as const };
     const times = voicedTimes('abcdefgh', line);

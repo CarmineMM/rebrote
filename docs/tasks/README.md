@@ -44,7 +44,7 @@ Pendiente (23 dic 2026): el brote 10, Sasser, el primero de la ciudad. Diseño y
 
 Plan (22 y 23 dic 2026): los brotes 10 a 26, con la ciudad, las tropas nuevas, las voladoras, la derrota obligada del brote 12, la noche, el Tirachinas y los jefes humanoides, en `../specs/13-la-ciudad-y-el-final.md`. Lo siguiente que hay que diseñar es el Tirachinas y el brote 11, Blaster.
 
-Hecho (23 dic 2026): la voz de Boxer. T-104 (0.33.14) puso voz a la cinemática de la rebelión, con las que eligió Carmine: una diseñada, latina, en español, y Achird en inglés. Falta que Carmine confirme de oído el ritmo del inglés (VZ-02) y la mezcla con la música (VZ-03) y que, **antes de llevarlo a `main`,** lea los términos de Gemini y decida (VZ-08). T-103 (0.33.13) ya dejó el español neutro y a Boxer con "ustedes", sin tocar las frases ya grabadas.
+Hecho (23 dic 2026): la voz de Boxer. T-104 (0.33.14) puso voz a la cinemática de la rebelión, y desde la 0.34.1 (24 dic 2026) es Achird en los dos idiomas, elegida por Carmine; la española, con más dramatismo. Falta que Carmine confirme de oído el ritmo del inglés (VZ-02) y la mezcla con la música (VZ-03) y que, **antes de llevarlo a `main`,** lea los términos de Gemini y decida (VZ-08). T-103 (0.33.13) ya dejó el español neutro y a Boxer con "ustedes", sin tocar las frases ya grabadas.
 
 Al cerrar una task se sube la versión del juego (ADR-0017). Mientras el juego esté en desarrollo, ninguna task migra datos guardados (ADR-0014).
 
