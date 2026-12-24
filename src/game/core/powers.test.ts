@@ -24,7 +24,7 @@ import {
   powerLevel,
   powerMilestones,
   powersFromParam,
-  hasPowerBonus,
+  isPowerMilestone,
   relocateAt,
   relocateBlocker,
   relocatePlant,
@@ -473,11 +473,9 @@ describe('niveles de los poderes (T-022, T-01)', () => {
     expect(iceWallBlocker(second, { lane: 2, col: 7 })).toBe('no-charges');
   });
 
-  it('recolocar: una carga por nivel, del 1 al 10, y siempre cura del todo (0.30.15)', () => {
-    for (let level = 1; level <= POWER_LEVELS.max; level++) expect(relocateAt(level)).toEqual({ charges: level, heal: 1 });
-    // Sin nada especial en el 5 y el 10 (0.30.16); la granada y el muro, si.
-    expect([5, 10].map((level) => hasPowerBonus('relocate', level))).toEqual([false, false]);
-    for (const id of ['grenade', 'iceWall'] as const) expect([4, 5, 9, 10].map((level) => hasPowerBonus(id, level))).toEqual([false, true, false, true]);
+  it('recolocar: una carga por nivel, del 1 al 10, y siempre cura del todo (0.30.15); el impulso, en el 5 y el 10 (T-105)', () => {
+    for (let level = 1; level <= POWER_LEVELS.max; level++) expect(relocateAt(level)).toMatchObject({ charges: level, heal: 1 });
+    expect([4, 5, 9, 10].map(isPowerMilestone)).toEqual([false, true, false, true]);
     expect(createMatch(0, 0, 'creeper', false, [{ id: 'relocate', level: 5 }]).powers).toEqual([{ id: 'relocate', level: 5, charges: 5 }]);
   });
 

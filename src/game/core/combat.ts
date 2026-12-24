@@ -12,6 +12,7 @@ import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from '
 import { seedDamage, takeCover } from './cover';
 import { rollWheels, wearCaltrops } from './devices';
 import { meltIce } from './powers';
+import { boostedDamage, boostedRate, wearBoost } from './boost';
 import { laySilhouettes } from './reboot';
 import { isHalted, isRebootEnraged } from './rebootFight';
 import { hasOverload, outbreakScript, type OutbreakId } from './outbreaks';
@@ -902,7 +903,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   for (const bolt of state.bolts) {
     const to = boltReach(bolt, dtMs);
     const lane = enemies.filter((e) => e.lane === bolt.lane && e.hp > 0 && !isOutOfReach(e));
-    const pierced = boltPierces(bolt, lane.map((e) => ({ id: e.id, front: enemyFront(e), x: e.x })), to, crossbow.damage);
+    const pierced = boltPierces(bolt, lane.map((e) => ({ id: e.id, front: enemyFront(e), x: e.x })), to, crossbow.damage * (bolt.power ?? 1));
     for (const { id, damage, order } of pierced) {
       const target = lane.find((e) => e.id === id) as Mutable<Enemy>;
       target.hp -= damage;
@@ -958,22 +959,24 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
         if (!hasTarget(alive, cell, state.round.phase === 'attack')) {
           reloadMs = 0;
         } else if (plant.kind === 'crossbow') {
-          const bolt = createBolt(nextId++, cell);
+          const bolt = createBolt(nextId++, cell, boostedDamage(plant));
           bolts.push(bolt);
           events.push({ type: 'boltShot', cell, bolt });
-          reloadMs = (plant.reloadMs > 0 ? reloadMs : 0) + crossbow.fireIntervalMs;
+          reloadMs = (plant.reloadMs > 0 ? reloadMs : 0) + crossbow.fireIntervalMs / boostedRate(plant);
         } else {
-          const damage = bulletDamage(plant.shooter);
-          const effect = bulletEffect(plant.shooter);
+          const damage = bulletDamage(plant.shooter) * boostedDamage(plant);
+          const effect = bulletEffect(plant.shooter, boostedDamage(plant));
           for (let cannon = 0; cannon < plant.shooter.cannons; cannon++) {
             const bullet: Bullet = { id: nextId++, lane: laneIndex, x: col + 0.5, damage, effect };
             bullets.push(bullet);
             events.push({ type: 'shot', cell, bullet, cannon });
           }
-          reloadMs = (plant.reloadMs > 0 ? reloadMs : 0) + fireIntervalMs(plant.shooter);
+          reloadMs = (plant.reloadMs > 0 ? reloadMs : 0) + fireIntervalMs(plant.shooter) / boostedRate(plant);
         }
       }
-      if (reloadMs !== plant.reloadMs) lane[col] = { ...plant, reloadMs };
+      // El impulso de recolocar (T-105) solo se gasta durante el ataque.
+      const worn = state.round.phase === 'attack' ? wearBoost(plant, dtMs) : plant;
+      if (reloadMs !== plant.reloadMs || worn !== plant) lane[col] = { ...worn, reloadMs };
     }),
   );
 

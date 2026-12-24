@@ -10,7 +10,7 @@
  * (`coins.ts`).
  */
 import * as Phaser from 'phaser';
-import { actionCue, brickSteps, chernobylSteps, combatCues, grenadeTicks, meltCrackles, mineTicks, roundCues } from '../audio/cues';
+import { actionBonusCue, actionCue, brickSteps, chernobylSteps, combatCues, grenadeTicks, meltCrackles, mineTicks, roundCues } from '../audio/cues';
 import { sfx } from '../audio/sfx';
 import { BOARD, LIMITS, MINE, SHIELD } from '../config/balance';
 import { cellAt, cellCenter, type BoardPoint, type Cell } from '../core/board';
@@ -50,7 +50,7 @@ import {
   type Plant,
   type Wall,
 } from '../core/match';
-import type { Crossbow } from '../core/gadgets';
+import { isFiringPiece, type Crossbow } from '../core/gadgets';
 import type { Upgrades } from '../core/workshop';
 import {
   ICE_WALL_MAX_SPAN,
@@ -157,6 +157,7 @@ import { DEBUG, LOOK } from './board/look';
 import { stressMatch } from './board/stress';
 import { BossStages } from './board/bossStages';
 import { relocateTexts, showBlocked } from './board/cellTexts';
+import { BoostStage, showHealed, showInfused } from './board/boostStage';
 import { DeviceStage } from './board/deviceStage';
 import { immunitiesOf } from '../core/immunity';
 import { showResisted } from '../view/resistView';
@@ -213,6 +214,7 @@ export class BoardScene extends Phaser.Scene {
   private bossStages: BossStages | null = null;
   /** Los ingenios de Ada (T-081): la rueda dentada y los abrojos. */
   private devices: DeviceStage | null = null;
+  private boosts: BoostStage | null = null;
   /** La partida se perdio porque el Creeper cruzo el jardin (T-008). */
   private lostToBoss = false;
   /** Ultima barra del jefe enviada al HUD, para avisar solo cuando cambia. */
@@ -377,6 +379,7 @@ export class BoardScene extends Phaser.Scene {
     this.sleepers = SleeperStage.create(this, this.fx, () => this.wormViews, this.match);
     this.bossStages = BossStages.create(this, this.fx, () => this.wormViews, this.match, (enemy, emerge = true) => this.addWormView(enemy, emerge), () => this.omen);
     this.devices = DeviceStage.create(this, this.fx, this.match);
+    this.boosts = new BoostStage(this, this.fx, this.match);
 
     this.bindPointer();
     this.bindHud();
@@ -848,6 +851,7 @@ export class BoardScene extends Phaser.Scene {
     this.sleepers?.sync(this.match);
     this.bossStages?.sync(this.match);
     this.devices?.sync(this.match);
+    this.boosts?.sync(this.match);
     this.syncOmen(true);
     this.emitRound();
     this.emitBoss();
@@ -1573,11 +1577,13 @@ export class BoardScene extends Phaser.Scene {
       return;
     }
     const { action } = cardPlay(this.match, card, cell);
+    const before = plantAt(this.match, cell);
     this.match = playCard(this.match, card, cell);
     const element = cardElement(card);
     const sown = sownAt(this.match, cell);
-    if (action === 'infuse' && element) {
-      this.plantViews.get(cellKey(cell))?.infuse(element);
+    let healed = false;
+    if (action === 'infuse' && element && before) {
+      healed = showInfused(this, this.fx, this.plantViews.get(cellKey(cell)), this.match, cell, before, element);
     } else if (sown?.kind === 'mine') {
       this.addMineView(cell, sown, true);
     } else if (sown?.kind === 'wall') {
@@ -1589,7 +1595,7 @@ export class BoardScene extends Phaser.Scene {
     }
     this.select(null);
     this.emitBalance();
-    this.emitAction(action === 'infuse' && element ? { type: 'infuse', element, dragged: false } : { type: 'sow', card }, cell);
+    this.emitAction(action === 'infuse' && element ? { type: 'infuse', element, dragged: false, healed } : { type: 'sow', card }, cell);
   }
 
   // -------------------------------------------------------------------------
@@ -1829,6 +1835,7 @@ export class BoardScene extends Phaser.Scene {
     }
 
     // La regla se aplica en el acto; la animacion acompana.
+    const plain = fusedPlant(plantAt(this.match, drag.from) as Plant, plantAt(this.match, to) as Plant);
     this.match = fusePlants(this.match, drag.from, to);
     const fused = plantAt(this.match, to) as Plant;
     const fromView = this.plantViews.get(cellKey(drag.from));
@@ -1842,7 +1849,8 @@ export class BoardScene extends Phaser.Scene {
     toView.fuse(fused.shooter.cannons, fused.hp / plantMaxHp(fused.shooter), fused.shooter.level);
     this.fx.floatText(text().board.fused, foot.x, foot.y - cellWidth * 1.05, LOOK.fusedText);
     this.refreshHighlight();
-    this.emitAction({ type: 'fuse' }, to);
+    showHealed(this, this.fx, to, fused.hp - plain.hp);
+    this.emitAction({ type: 'fuse', healed: fused.hp > plain.hp }, to);
   }
 
   /**
@@ -1857,6 +1865,7 @@ export class BoardScene extends Phaser.Scene {
       this.returnDrag(drag);
       return;
     }
+    const before = plantAt(this.match, to) as Plant;
     this.match = infuseWithElement(this.match, drag.from, to);
     const fromKey = cellKey(drag.from);
     this.mineViews.get(fromKey)?.consume();
@@ -1864,15 +1873,12 @@ export class BoardScene extends Phaser.Scene {
     this.wallViews.get(fromKey)?.consume();
     this.wallViews.delete(fromKey);
     const toView = this.plantViews.get(cellKey(to));
-    if (toView) {
-      drag.view.dropInto(toView.foot(), plantPlacement(to).cellWidth);
-      toView.infuse(element);
-    } else {
-      drag.view.poof();
-    }
+    if (toView) drag.view.dropInto(toView.foot(), plantPlacement(to).cellWidth);
+    else drag.view.poof();
+    const healed = showInfused(this, this.fx, toView, this.match, to, before, element);
     this.emitBalance();
     this.refreshHighlight();
-    this.emitAction({ type: 'infuse', element, dragged: true }, to);
+    this.emitAction({ type: 'infuse', element, dragged: true, healed }, to);
   }
 
   /** Corta el arrastre sin fusionar: la planta vuelve a su casilla. */
@@ -2193,18 +2199,12 @@ export class BoardScene extends Phaser.Scene {
     this.fx.groundRing(screen.x, screen.y, cellWidth, cellWidth * 0.32, LOOK.powerColors.relocate, entityDepth(screen.y) - 0.4, 380, 0.85);
     this.fx.leaves(screen.x, screen.y - cellWidth * 0.4, 6);
     this.fx.floatText(relocateTexts(before, to).done, screen.x, screen.y - cellWidth * 1.05, LOOK.fusedText);
-    // Con nivel, llega curada (T-022): lo que gano sube un poco despues, en verde, con unos destellos.
-    const healed = Math.round((moved?.hp ?? 0) - (sownAt(before, r.from)?.hp ?? moved?.hp ?? 0));
-    if (healed > 0) {
-      this.time.delayedCall(LOOK.healTextDelayMs, () => {
-        this.fx.floatText(text().board.healed(healed), screen.x, screen.y - cellWidth * 0.72, LOOK.healText);
-        this.fx.sparkles(screen.x, screen.y - cellWidth * 0.45, 6);
-      });
-    }
+    // Llega curada (T-022): lo que gano sube un poco despues, en verde.
+    showHealed(this, this.fx, to, (moved?.hp ?? 0) - (sownAt(before, r.from)?.hp ?? 0));
     this.cancelPower();
     this.emitPowers();
     this.refreshHighlight();
-    this.emitAction({ type: 'power', power: 'relocate' }, to);
+    this.emitAction({ type: 'power', power: 'relocate', boosted: isFiringPiece(moved) && moved.boost !== undefined }, to);
   }
 
   /** Suelta la disparadora de la mano sin recolocarla: vuelve volando a su casilla. El poder sigue elegido. */
@@ -2401,6 +2401,8 @@ export class BoardScene extends Phaser.Scene {
     EventBus.emit(GameEvents.playerAction, action);
     const cue = cell ? actionCue(action, cell.col + 0.5) : null;
     if (cue) sfx.play(cue.id, cue.pan);
+    const bonus = cell ? actionBonusCue(action, cell.col + 0.5) : null;
+    if (bonus) this.time.delayedCall(LOOK.healTextDelayMs, () => sfx.playCues([bonus]));
   }
 
   // -------------------------------------------------------------------------

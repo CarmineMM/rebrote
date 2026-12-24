@@ -7,11 +7,11 @@
  * Cada boton lleva su dibujo en SVG (`PowerIcon`, T-021).
  */
 import { useId, type PointerEvent as ReactPointerEvent } from 'react';
-import { CALTROPS, GRENADE } from '../game/config/balance';
-import { caltropsDps, wheelDamage } from '../game/core/devices';
-import { iceWallAt, type PowerId } from '../game/core/powers';
+import { GRENADE } from '../game/config/balance';
+import { caltropsDps, caltropsDurationMs, wheelDamage } from '../game/core/devices';
+import { iceWallAt, relocateAt, type PowerId } from '../game/core/powers';
 import { EventBus, GameEvents, type PagePoint, type PowerInfo } from '../game/EventBus';
-import { formatSeconds } from '../i18n';
+import { formatPercent, formatSeconds, type Dictionary } from '../i18n';
 import { useText } from './useText';
 
 interface PowerPanelProps {
@@ -34,6 +34,13 @@ export function PowerPanel({ powers, selected }: PowerPanelProps) {
   );
 }
 
+/** El impulso que da recolocar en el nivel `level` (T-105), con los numeros de sus reglas; null si aun no da. */
+export function boostText(t: Dictionary, level: number): string | null {
+  const { boost } = relocateAt(level);
+  if (!boost) return null;
+  return t.shop.stats.boost(formatPercent(boost.fireRate), boost.damage > 0 ? formatPercent(boost.damage) : null, formatSeconds(boost.ms));
+}
+
 function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean }) {
   const t = useText();
   const { id, level, charges, blocker } = power;
@@ -48,8 +55,8 @@ function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean 
         : id === 'gearWheel'
           ? help.gearWheel(wheelDamage(level))
           : id === 'caltrops'
-            ? help.caltrops(caltropsDps(level), formatSeconds(CALTROPS.durationMs))
-            : help.relocate;
+            ? help.caltrops(caltropsDps(level), formatSeconds(caltropsDurationMs(level)))
+            : help.relocate(boostText(t, level));
   const state = waiting ? t.hud.powers.attackOnly : !usable ? t.hud.powers.noCharges : t.hud.powers.charges(charges);
   // Con nivel (T-022), tambien lo dice la ayuda y una pastilla verde abajo.
   const levelText = level > 1 ? t.hud.powers.level(level) : null;

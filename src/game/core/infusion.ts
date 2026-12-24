@@ -28,11 +28,12 @@ export type BulletEffect = { readonly element: 'fire'; readonly burn: Burn } | {
  * Lo que deja cada bala al impactar segun el elemento de la planta, entero: al enemigo le llega por partes, una por
  * impacto (`refreshBurn`, `refreshSlow`, T-084). Cuenta cada impacto, no los canones (Carmine, 16 dic 2026): la quemadura
  * crece con el nivel de la planta y no con sus canones, y la de hielo frena siempre hasta `ICE.bulletSlow`. Una de 3
- * canones llega antes, con sus tres semillas, pero no mas lejos.
+ * canones llega antes, con sus tres semillas, pero no mas lejos. `power`, lo que multiplica el dano el impulso de
+ * recolocar (T-105): tambien quema mas; no frena mas.
  */
-export function bulletEffect(shooter: Shooter): BulletEffect | null {
+export function bulletEffect(shooter: Shooter, power = 1): BulletEffect | null {
   if (shooter.element === 'fire') {
-    return { element: 'fire', burn: { dps: FIRE.burnDps * (1 + levelBonus(shooter.level).damage), ms: FIRE.burnMs } };
+    return { element: 'fire', burn: { dps: FIRE.burnDps * (1 + levelBonus(shooter.level).damage) * power, ms: FIRE.burnMs } };
   }
   if (shooter.element === 'ice') return { element: 'ice', slow: { amount: ICE.bulletSlow, ms: ICE.bulletSlowMs } };
   return null;

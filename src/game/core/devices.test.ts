@@ -8,6 +8,7 @@ import {
   caltropsBlocker,
   caltropsCells,
   caltropsDps,
+  caltropsDurationMs,
   caltropsWear,
   launchWheel,
   scatterCaltrops,
@@ -89,8 +90,10 @@ describe('los niveles de los ingenios (0.31.0, Carmine, 19 dic 2026)', () => {
 
   it('cada nivel suma un 45 % del dano de nivel 1 y el 5, un 95 %, como la granada: igual en los dos', () => {
     const levels = [1, 2, 3, 4, 5];
-    expect(levels.map(wheelDamage)).toEqual([375, 544, 713, 881, 1238]);
+    expect(levels.map(wheelDamage)).toEqual([675, 979, 1283, 1586, 2228]);
     expect(levels.map(caltropsDps)).toEqual([40, 58, 76, 94, 132]);
+    // Lo que duran los abrojos crece igual (T-105).
+    expect(levels.map(caltropsDurationMs)).toEqual([65_000, 94_000, 124_000, 153_000, 215_000]);
     // Pasado el maximo no crecen mas.
     expect(wheelDamage(6)).toBe(wheelDamage(5));
   });
@@ -110,7 +113,7 @@ describe('los niveles de los ingenios (0.31.0, Carmine, 19 dic 2026)', () => {
   it('la rueda y los abrojos hacen lo de su nivel', () => {
     const state = attacking(createMatch(undefined, 0, 'melissa', false, carrying(5)));
     const hit = run(launchWheel(spawnEnemy(state, 'copycat', 2, 4.5, 2000), 2), CROSSING_MS);
-    expect(ofType(hit.events, 'wheelHit').map((h) => h.damage)).toEqual([1238]);
+    expect(ofType(hit.events, 'wheelHit').map((h) => h.damage)).toEqual([2228]);
     const pricked = spawnEnemy(scatterCaltrops(state, { lane: 2, col: 6 }).state, 'worm', 2, 7.2, 5000);
     const worm = byId(run(pricked, 12_000).state, pricked.enemies[0].id) as Enemy;
     expect(5000 - worm.hp).toBeCloseTo(132 / ENEMIES.worm.speed, 0);
@@ -135,19 +138,19 @@ describe('la rueda dentada (IG-06)', () => {
     expect(wheelBlocker(attacking(), 5)).toBe('off-board');
   });
 
-  it('recorre el carril entero y a cada enemigo que cruza le quita lo suyo, una vez (seis Copycat de 600: 375 cada uno)', () => {
-    expect(GEAR_WHEEL.damage).toBe(375);
+  it('recorre el carril entero y a cada enemigo que cruza le quita lo suyo, una vez (seis Copycat de 900: 675 cada uno)', () => {
+    expect(GEAR_WHEEL.damage).toBe(675);
     let state = attacking();
-    for (const x of [2.5, 3.5, 4.5, 5.5, 6.5, 7.5]) state = spawnEnemy(state, 'copycat', 2, x, 600);
-    state = spawnEnemy(state, 'copycat', 1, 4.5, 600);
+    for (const x of [2.5, 3.5, 4.5, 5.5, 6.5, 7.5]) state = spawnEnemy(state, 'copycat', 2, x, 900);
+    state = spawnEnemy(state, 'copycat', 1, 4.5, 900);
     const ids = state.enemies.map((e) => e.id);
     const { state: after, events } = run(launchWheel(state, 2), CROSSING_MS);
     const hits = ofType(events, 'wheelHit');
     expect(hits.map((h) => h.enemyId).sort()).toEqual(ids.slice(0, 6).sort());
     expect(hits.every((h) => h.damage === GEAR_WHEEL.damage)).toBe(true);
-    for (const id of ids.slice(0, 6)) expect(byId(after, id)?.hp).toBe(600 - GEAR_WHEEL.damage);
+    for (const id of ids.slice(0, 6)) expect(byId(after, id)?.hp).toBe(900 - GEAR_WHEEL.damage);
     // El de otro carril, nada.
-    expect(byId(after, ids[6])?.hp).toBe(600);
+    expect(byId(after, ids[6])?.hp).toBe(900);
     expect(ofType(events, 'wheelGone')).toHaveLength(1);
     expect(after.wheels).toEqual([]);
   });
@@ -241,7 +244,7 @@ describe('los abrojos (IG-07)', () => {
     expect(caltropsBlocker(put(attacking(), { lane: 3, col: 6 }, createPlant()), at)).toBe('occupied');
     expect(caltropsBlocker({ ...attacking(), slag: [{ lane: 1, col: 6 }] }, at)).toBe('molten');
     expect(caltropsBlocker(spawnEnemy(attacking(), 'worm', 2, 6.5), at)).toBeNull();
-    const twice = { ...attacking(), caltrops: [{ lane: 3, col: 6, dps: CALTROPS.dps, ms: 1000 }] };
+    const twice = { ...attacking(), caltrops: [{ lane: 3, col: 6, dps: CALTROPS.dps, ms: 1000, fullMs: 1000 }] };
     expect(caltropsBlocker(twice, at)).toBe('occupied');
   });
 
@@ -286,7 +289,7 @@ describe('los abrojos (IG-07)', () => {
     expect(byId(after, buried.id)?.hp).toBe(1000);
   });
 
-  it('se gastan a los 45 s y dejan la casilla libre', () => {
+  it('se gastan a los 65 s y dejan la casilla libre', () => {
     const state = scatterCaltrops(attacking(), at).state;
     expect(caltropsWear(state.caltrops[0])).toBe(1);
     const half = run(state, CALTROPS.durationMs / 2).state;

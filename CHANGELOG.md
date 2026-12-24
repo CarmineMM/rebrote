@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.35.0 | 24 dic 2026 | T-105 | Dos investigaciones pasivas en la mesa de Patty y Ada, de dos niveles: fusionar cura e infundir cura (el 50 % y el 100 %). Recolocar impulsa lo que dispara: un 40 % más de cadencia desde su nivel 5 y, en el 10, también un 80 % más de daño, durante 60 s de ataque. La rueda dentada hace 675 de daño y los abrojos duran 65 s, y las dos cosas crecen con el nivel. Las partidas a medias de antes no se cargan. |
 | 0.34.2 | 24 dic 2026 | T-102 | La llegada a la ciudad: al fondo hay ventanas con luz amarilla y la cortina echada, y alguna se mueve. Viñetas al empezar el brote 10 y al vencer a Sasser, cuando se enciende una calle entera que ya no se apaga, y tres comentarios durante el brote. |
 | 0.34.1 | 24 dic 2026 | T-104 | Boxer cambia de voz en español en la cinemática de la rebelión: es la misma que en inglés, con más dramatismo y una intención para cada plano. El texto espera a la voz en cada punto. |
 | 0.34.0 | 24 dic 2026 | T-101 | Sasser, el Reinicio, el jefe del brote 10, que ya se abre en la ruta al vencer a Nimda. Se para a contar con sus ocho farolillos y, si nadie lo impide, se levanta lo que cayó mientras contaba. Con bastante daño durante la cuenta se cancela y se queda aturdido. Las partidas a medias de antes no se cargan. |

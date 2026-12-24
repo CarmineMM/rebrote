@@ -29,7 +29,7 @@ export const POWERS = {
 /**
  * Niveles de los poderes (T-022, T-01 decidida por Carmine el 22 nov 2026): cada poder comprado empieza en el nivel 1 y
  * se mejora en la tienda hasta `max`. Cada nivel suma lo suyo (`RELOCATE`, `GRENADE`, `ICE_WALL`) y los niveles con premio
- * (`LEVEL_MILESTONES`, como los de las plantas: el 5 y el 10) suman mas y dan un salto: una carga mas de recolocar, mas
+ * (`LEVEL_MILESTONES`, como los de las plantas: el 5 y el 10) suman mas y dan un salto: el impulso de recolocar, mas
  * alcance de la granada y una casilla mas de muro.
  */
 export const POWER_LEVELS = {
@@ -39,12 +39,21 @@ export const POWER_LEVELS = {
 /**
  * Recolocar (0.30.15, decidido por Carmine el 18 dic 2026): cada nivel trae `chargesPerLevel` cargas mas por partida (una por
  * nivel: 10 en el 10) y, en todos, lo que se mueve (una disparadora o un artilugio) llega curado del todo (`heal`). Antes, una
- * carga mas en el 5 y otra en el 10, y un 5 % de cura por nivel.
+ * carga mas en el 5 y otra en el 10, y un 5 % de cura por nivel. Desde T-105 (Carmine, 24 dic 2026), en los niveles con premio
+ * lo que se mueve llega ademas impulsado (`boost`): dispara un 40 % mas seguido desde el 5 y, en el 10, tambien pega un 80 % mas.
  */
 export const RELOCATE = {
   chargesPerLevel: 1,
   /** Parte de su vida entera que se cura lo que se mueve. */
   heal: 1,
+  /** El impulso: lo que dura, solo contando el ataque, y lo que da con cada nivel con premio (5 y 10), en fracciones de mas. */
+  boost: {
+    ms: 60_000,
+    tiers: [
+      { fireRate: 0.4, damage: 0 },
+      { fireRate: 0.4, damage: 0.8 },
+    ],
+  },
 } as const;
 
 /**

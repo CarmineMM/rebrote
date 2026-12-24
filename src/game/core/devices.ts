@@ -6,7 +6,7 @@
  * - **La rueda dentada** (IG-01, IG-06): nace en el camino de la izquierda del carril elegido y lo recorre entero hacia la
  *   derecha. A cada enemigo que cruza en el suelo le hace su dano, una vez; no frena, no empuja y no toca lo sembrado.
  * - **Los abrojos** (IG-02, IG-07): tres casillas vacias de una columna, como el muro de hielo. Quitan vida por segundo a quien
- *   camina por encima, sin pararlo; nadie los muerde, ahi no se siembra mientras estan y se gastan a los `CALTROPS.durationMs`.
+ *   camina por encima, sin pararlo; nadie los muerde, ahi no se siembra mientras estan y se gastan con el tiempo (`caltropsDurationMs`).
  * Ninguno toca a lo que va por el aire o bajo tierra (IG-05); a los ocultos y a los jefes, si.
  */
 import { BOARD, CALTROPS, DEVICES, GEAR_WHEEL } from '../config/balance';
@@ -38,6 +38,8 @@ export interface Caltrops {
   readonly dps: number;
   /** Lo que les queda antes de gastarse. */
   readonly ms: number;
+  /** Lo que duran enteros, lo del nivel con que se tiraron (T-105). */
+  readonly fullMs: number;
 }
 
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
@@ -45,8 +47,8 @@ type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 // ---------------------------------------------------------------------------
 // Niveles (0.31.0)
 
-/** Lo que multiplica el nivel `level` el dano de un ingenio: los dos crecen igual (`DEVICES.damagePerLevel`), como la granada. */
-const deviceGrowth = (level: number): number => 1 + tieredSum(Math.min(level, DEVICES.maxLevel), DEVICES.damagePerLevel);
+/** Lo que multiplica el nivel `level` lo de un ingenio: los dos crecen igual (`DEVICES.growthPerLevel`), como la granada. */
+const deviceGrowth = (level: number): number => 1 + tieredSum(Math.min(level, DEVICES.maxLevel), DEVICES.growthPerLevel);
 
 /** Lo que quita la rueda dentada de nivel `level` a cada enemigo que cruza (entero). */
 export function wheelDamage(level: number): number {
@@ -56,6 +58,11 @@ export function wheelDamage(level: number): number {
 /** Lo que quitan por segundo los abrojos de nivel `level` a quien los pisa (entero). */
 export function caltropsDps(level: number): number {
   return Math.round(CALTROPS.dps * deviceGrowth(level));
+}
+
+/** Lo que duran los abrojos de nivel `level`, en segundos enteros (T-105): crece como su dano. */
+export function caltropsDurationMs(level: number): number {
+  return Math.round((CALTROPS.durationMs * deviceGrowth(level)) / 1000) * 1000;
 }
 
 // ---------------------------------------------------------------------------
@@ -160,8 +167,10 @@ export function scatterCaltrops(state: MatchState, cell: Cell): CaltropsScattere
   const blocker = caltropsBlocker(state, cell);
   if (blocker) throw new Error(`No se pueden tirar los abrojos: ${blocker}`);
   const cells = caltropsCells(cell);
-  const dps = caltropsDps(powerLevel(state, 'caltrops'));
-  const added = cells.map((c): Caltrops => ({ lane: c.lane, col: c.col, dps, ms: CALTROPS.durationMs }));
+  const level = powerLevel(state, 'caltrops');
+  const dps = caltropsDps(level);
+  const fullMs = caltropsDurationMs(level);
+  const added = cells.map((c): Caltrops => ({ lane: c.lane, col: c.col, dps, ms: fullMs, fullMs }));
   return { state: spend({ ...state, caltrops: [...state.caltrops, ...added] }, 'caltrops'), cells };
 }
 
@@ -208,8 +217,8 @@ export function wearCaltrops(
 }
 
 /** Lo que les queda a los abrojos, de 1 (recien tirados) a 0 (gastados): la vista los va desgastando con ello. */
-export function caltropsWear(patch: Pick<Caltrops, 'ms'>): number {
-  return Math.max(0, Math.min(1, patch.ms / CALTROPS.durationMs));
+export function caltropsWear(patch: Pick<Caltrops, 'ms' | 'fullMs'>): number {
+  return Math.max(0, Math.min(1, patch.ms / patch.fullMs));
 }
 
 /** ¿Es una lista de abrojos de la partida guardada? Cada uno en una casilla del tablero, sin repetir, con su tiempo. */
@@ -221,8 +230,8 @@ export function isCaltropsList(value: unknown): value is Caltrops[] {
     const key = `${(c as Cell).lane},${(c as Cell).col}`;
     if (seen.has(key)) return false;
     seen.add(key);
-    const { dps, ms } = c as Caltrops;
-    return typeof dps === 'number' && dps > 0 && typeof ms === 'number' && ms > 0 && ms <= CALTROPS.durationMs;
+    const { dps, ms, fullMs } = c as Caltrops;
+    return typeof dps === 'number' && dps > 0 && typeof ms === 'number' && ms > 0 && typeof fullMs === 'number' && ms <= fullMs;
   });
 }
 

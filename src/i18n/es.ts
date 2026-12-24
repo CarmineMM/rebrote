@@ -402,7 +402,8 @@ export const es = {
       /** Los inventos de Patty y, desde T-081, los ingenios de Ada. */
       names: { relocate: 'Recolocar', grenade: 'Granada', iceWall: 'Muro de hielo', gearWheel: 'Rueda dentada', caltrops: 'Abrojos' },
       help: {
-        relocate: 'Recolocar: lleva una disparadora o un artilugio a otra casilla, con la vida llena',
+        /** `boost` (T-105): lo que da el impulso y lo que dura; null antes del nivel 5. */
+        relocate: (boost: string | null) => `Recolocar: lleva una disparadora o un artilugio a otra casilla, con la vida llena${boost ? `, e impulsa lo que dispara: ${boost}` : ''}`,
         grenade: (countdown: string) => `Granada: lánzala a una casilla; explota a los ${countdown} y daña a todos los de alrededor`,
         iceWall: (blocks: number, time: string) => `Muro de hielo: ${blocks} bloques que cortan el paso durante ${time}`,
         gearWheel: (damage: number) => `Rueda dentada: Ada la echa a rodar por un carril y quita ${damage} a cada enemigo que cruza`,
@@ -1202,7 +1203,10 @@ export const es = {
     },
     /** Lo que hace en un nivel. */
     stats: {
-      relocate: (charges: number, heal: string | null) => `${charges === 1 ? '1 uso' : `${charges} usos`} por partida${heal ? ` · cura el ${heal}` : ''}`,
+      relocate: (charges: number, heal: string | null, boost: string | null) =>
+        `${charges === 1 ? '1 uso' : `${charges} usos`} por partida${heal ? ` · cura el ${heal}` : ''}${boost ? ` · ${boost}` : ''}`,
+      /** El impulso de recolocar (T-105): cadencia y, en el 10, daño, y lo que dura. */
+      boost: (rate: string, damage: string | null, time: string) => `cadencia +${rate}${damage ? ` y daño +${damage}` : ''} durante ${time}`,
       grenade: (damage: number, radius: string, charges: number) => `Daño ${damage} · alcance ${radius} · ${charges === 1 ? '1\u00a0uso' : `${charges}\u00a0usos`}`,
       iceWall: (blocks: number, hp: number, time: string, charges: number) => `${blocks} bloques de ${hp} de vida · ${time} · ${charges === 1 ? '1\u00a0uso' : `${charges}\u00a0usos`}`,
     },
@@ -1254,6 +1258,20 @@ export const es = {
       name: 'Disparadoras hasta el nivel 10',
       about: 'Con lo aprendido de Melissa, tus disparadoras crecen más: en todas las partidas suben hasta el nivel 10, y su nivel base del vivero, también.',
       effect: (from: number, to: number) => `Tope de nivel: del ${from} al ${to}`,
+    },
+    /** Las pasivas (T-105): no se equipan; investigadas, valen siempre. Tienen dos niveles. */
+    passive: 'Pasiva',
+    healing: {
+      fuse: {
+        name: 'Fusionar ahora cura',
+        about: 'Al fusionar dos disparadoras, la que queda recupera vida. No hace falta equiparla: vale en todas tus partidas.',
+      },
+      infuse: {
+        name: 'Infundir ahora cura',
+        about: 'Al infundir una disparadora con fuego, hielo o escudo, recupera vida. No hace falta equiparla: vale en todas tus partidas.',
+      },
+      effect: (percent: string) => `Cura el ${percent} de su vida`,
+      leveled: (level: number) => `¡Nivel ${level}!`,
     },
     /** Lo que aun no se puede ensenar: una ficha a oscuras, sin dibujo. */
     mystery: {
@@ -1564,6 +1582,8 @@ export const es = {
     infuseWallPlus: (extra: string) => `Infundir: muro + ${extra}`,
     /** Poderes (T-021). */
     relocated: '¡Recolocada!',
+    /** Llega impulsada (T-105): nivel 5 o más del invento. */
+    boosted: '¡Impulsada!',
     /** Lo que cura recolocar con nivel (T-022). */
     healed: (hp: number) => `+${hp}`,
     pickShooter: 'Elige una disparadora',
@@ -1778,7 +1798,7 @@ export const es = {
       seeds: (count: number, each: string) => `${count} semillas de ${each}`,
       rate: 'Cadencia',
       every: (time: string) => `Cada ${time}`,
-      shotsPerSecond: (shots: string) => `${shots} disparos por segundo`,
+      shotsPerSecond: (shots: string) => `${shots} ${shots === '1' ? 'disparo' : 'disparos'} por segundo`,
       dps: 'Daño por segundo',
       burn: 'Quemadura',
       perSecond: (amount: string) => `${amount} por segundo`,
@@ -1965,6 +1985,8 @@ export const es = {
       /** Efectos que no le hacen nada en este brote (T-088). */
       immune: { burn: 'Inmune a la quemadura', slow: 'Inmune a la ralentización' },
       hasted: (percent: string) => `Acelerado +${percent}`,
+      /** El impulso de recolocar (T-105): su tiempo solo corre en el ataque. */
+      boosted: (rate: string, damage: string | null, time: string) => `Impulso: cadencia +${rate}${damage ? `, daño +${damage}` : ''} (${time} de ataque)`,
       /** La sobrecarga encendida (T-042) acelera a todos menos al jefe. */
       overloaded: (percent: string) => `Sobrecarga: +${percent}`,
       /** Desgaste del muro (T-024). */

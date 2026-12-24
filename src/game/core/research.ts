@@ -1,7 +1,7 @@
 /**
  * Investigaciones (T-083): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero, pagado una vez con
  * semillas y para siempre. Hoy, `level10`: las disparadoras suben hasta el nivel 10 en todas las partidas y el vivero pasa
- * del nivel base 5.
+ * del nivel base 5. Desde T-105, tambien las pasivas (`HEALING_RESEARCH`): fusionar e infundir curan, en dos niveles, sin equipar nada.
  *
  * La mesa se abre con el Taller, al vencer a Melissa (`RESEARCH`), y cada investigacion pide su brote vencido (`after`).
  * Las reglas son puras, como las de la tienda (`shop.ts`): reciben lo que tiene el jugador y devuelven lo nuevo, o lo mismo
@@ -34,12 +34,14 @@ export function isResearched(research: readonly ResearchId[], id: ResearchId): b
   return research.includes(id);
 }
 
-/** Por que no se puede investigar `id`: ya esta, su brote aun no se vencio o faltan semillas. */
+/** Por que no se puede investigar `id`: ya esta, su brote aun no se vencio, le falta su nivel anterior (`needs`) o faltan semillas. */
 export type ResearchBlocker = 'done' | 'locked' | 'seeds';
 
 export function researchBlocker(wallet: ResearchWallet, id: ResearchId): ResearchBlocker | null {
   if (isResearched(wallet.research, id)) return 'done';
-  if (!wallet.defeated.includes(RESEARCH[id].after)) return 'locked';
+  const step = RESEARCH[id];
+  if (!wallet.defeated.includes(step.after)) return 'locked';
+  if ('needs' in step && !isResearched(wallet.research, step.needs)) return 'locked';
   return wallet.seeds < RESEARCH[id].price ? 'seeds' : null;
 }
 
@@ -55,6 +57,30 @@ export function doResearch<W extends ResearchWallet>(wallet: W, id: ResearchId):
  */
 export function researchLevelCap(research: readonly ResearchId[]): number {
   return isResearched(research, 'level10') ? RESEARCH.level10.levelCap : 0;
+}
+
+/** Lo que cura con una investigacion pasiva (T-105). */
+export type HealingAct = 'fuse' | 'infuse';
+
+type HealingId = Exclude<ResearchId, 'level10'>;
+
+/** Los niveles de cada pasiva, en orden. */
+export const HEALING_RESEARCH: Readonly<Record<HealingAct, readonly HealingId[]>> = {
+  fuse: ['fuseHeal1', 'fuseHeal2'],
+  infuse: ['infuseHeal1', 'infuseHeal2'],
+};
+
+/** Nivel de la pasiva `act`: 0 sin investigar. */
+export function healingLevel(research: readonly ResearchId[], act: HealingAct): number {
+  const steps = HEALING_RESEARCH[act];
+  const missing = steps.findIndex((id) => !isResearched(research, id));
+  return missing < 0 ? steps.length : missing;
+}
+
+/** Lo que cura `act` con lo investigado, en fraccion de la vida entera de la planta que queda. 0 sin investigar. */
+export function healingOf(research: readonly ResearchId[], act: HealingAct): number {
+  const level = healingLevel(research, act);
+  return level === 0 ? 0 : RESEARCH[HEALING_RESEARCH[act][level - 1]].heal;
 }
 
 /** ¿Es una lista de investigaciones que existe? Sin repetidas. */

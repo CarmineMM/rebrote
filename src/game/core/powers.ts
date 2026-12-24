@@ -16,6 +16,7 @@
  * en `devices.ts`; aqui, lo comun: que se llevan, sus cargas y cuando se pueden usar.
  */
 import { BOARD, DEVICES, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } from '../config/balance';
+import { boostAt, type Boost } from './boost';
 import { isMilestone, milestonesReached } from './levels';
 import { isOnBoard, type Cell } from './board';
 import { enemyHalfLength, isAsleep, isOutOfReach, type CombatEvent, type Enemy, type Grenade } from './combat';
@@ -91,14 +92,6 @@ export function isPowerMilestone(level: number): boolean {
   return isMilestone(level) && level <= POWER_LEVELS.max;
 }
 
-/**
- * ¿Se celebra como premio llegar con el invento `id` al nivel `level`? Los de `isPowerMilestone`, menos en recolocar (0.30.16,
- * decidido por Carmine el 18 dic 2026): da un uso mas en cada nivel y nada especial en el 5 y el 10. El precio es el mismo.
- */
-export function hasPowerBonus(id: PowerId, level: number): boolean {
-  return id !== 'relocate' && isPowerMilestone(level);
-}
-
 /** Cuantos niveles con premio alcanzo un poder de nivel `level`: 0 antes del 5, 1 del 5 al 9 y 2 en el 10. */
 export function powerMilestones(level: number): number {
   return milestonesReached(Math.min(level, POWER_LEVELS.max));
@@ -115,9 +108,12 @@ export function tieredSum(level: number, rates: readonly number[]): number {
   return sum;
 }
 
-/** Recolocar en el nivel `level`: cargas por partida, una mas por nivel, y lo que cura a lo que se mueve, en fraccion de su vida entera. */
-export function relocateAt(level: number): { charges: number; heal: number } {
-  return { charges: POWERS.chargesPerMatch + (level - 1) * RELOCATE.chargesPerLevel, heal: RELOCATE.heal };
+/**
+ * Recolocar en el nivel `level`: cargas por partida, una mas por nivel, lo que cura a lo que se mueve, en fraccion de su vida
+ * entera, y el impulso con que llega (T-105): null antes del nivel 5.
+ */
+export function relocateAt(level: number): { charges: number; heal: number; boost: Boost | null } {
+  return { charges: POWERS.chargesPerMatch + (level - 1) * RELOCATE.chargesPerLevel, heal: RELOCATE.heal, boost: boostAt(powerMilestones(level)) };
 }
 
 /** La granada en el nivel `level`: el dano a cada enemigo alcanzado (entero) y el alcance, en casillas. */
@@ -295,7 +291,8 @@ export function relocatedHp(plant: Plant | Crossbow, level: number): number {
 
 /**
  * Lleva la disparadora (o la ballesta, T-064) de `from` a la casilla vacia `to` tal como estaba: nivel, elemento, canones y
- * recarga, pero con la vida entera (0.30.15). Gasta una carga. Si `to` estaba fundida, la repara y se queda reparada aunque
+ * recarga, pero con la vida entera (0.30.15) y, desde el nivel 5 del invento, impulsada (T-105; si ya lo iba, el impulso
+ * vuelve a empezar). Gasta una carga. Si `to` estaba fundida, la repara y se queda reparada aunque
  * luego se quite la planta (0.31.4). Si habia una puerta abierta, la cierra lo que queda de ronda (T-093, PU-05); si es de
  * Nimda, la empuja a la primera casilla libre a su derecha (T-094). Lo que la mordia sigue avanzando (ya no tiene nada delante).
  */
@@ -303,10 +300,12 @@ export function relocatePlant(state: MatchState, from: Cell, to: Cell): MatchSta
   const blocker = relocateBlocker(state, from, to);
   if (blocker) throw new Error(`No se puede recolocar: ${blocker}`);
   const plant = sownIn(state, from) as Plant | Crossbow;
-  const hp = relocatedHp(plant, powerLevel(state, 'relocate'));
+  const level = powerLevel(state, 'relocate');
+  const { boost } = relocateAt(level);
+  const hp = relocatedHp(plant, level);
   const moved = withSown(state, [
     [from, null],
-    [to, hp === plant.hp ? plant : { ...plant, hp }],
+    [to, { ...plant, hp, ...(boost ? { boost } : {}) }],
   ]);
   const repaired = { ...moved, slag: repairCell(state.slag, to) };
   const doors = holdsDoors(state) ? pushDoor(repaired, state.round.doors, to) : shutDoor(state.round.doors, to);

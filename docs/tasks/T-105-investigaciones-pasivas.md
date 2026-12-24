@@ -1,6 +1,6 @@
 # [Invernadero] Investigaciones pasivas: fusionar e infundir curan, y Recolocar impulsa
 
-- **Estado:** En curso
+- **Estado:** Completada (24 dic 2026, 0.35.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** T-083 (la mesa de investigación), T-081 (los ingenios de Ada)
@@ -44,20 +44,20 @@ Hoy (comprobado el 24 dic 2026, en 0.34.2):
 
 ### Regla
 
-- [ ] Cada investigación tiene dos niveles, el 2 pide el 1, se pagan 10.000 y 15.000 semillas y dos clics seguidos no cobran dos veces.
-- [ ] Fusionar e infundir (con la carta, una mina o un muro) curan el 50 % o el 100 % de la vida entera de la planta que queda, sin pasarse.
-- [ ] Recolocar en el nivel 5 da +40 % de cadencia durante 60 s de ataque; en el 10, además +80 % de daño. Vale para disparadoras y ballestas.
-- [ ] La rueda hace 675, 979, 1283, 1586 y 2228; los abrojos duran 65, 94, 124, 153 y 215 s.
-- [ ] El impulso va en la partida guardada (`SAVE_VERSION` 40).
+- [x] Cada investigación tiene dos niveles, el 2 pide el 1, se pagan 10.000 y 15.000 semillas y dos clics seguidos no cobran dos veces.
+- [x] Fusionar e infundir (con la carta, una mina o un muro) curan el 50 % o el 100 % de la vida entera de la planta que queda, sin pasarse.
+- [x] Recolocar en el nivel 5 da +40 % de cadencia durante 60 s de ataque; en el 10, además +80 % de daño. Vale para disparadoras y ballestas.
+- [x] La rueda hace 675, 979, 1283, 1586 y 2228; los abrojos duran 65, 94, 124, 153 y 215 s.
+- [x] El impulso va en la partida guardada (`SAVE_VERSION` 40).
 
 ### Aspecto y sonido
 
-- [ ] Las dos hojas en la mesa, con su dibujo, sus dos niveles y su precio, a 1600 × 900, 812 × 375 y 568 × 320.
-- [ ] Lo que se cura sube en verde; lo impulsado se ve mientras dura y su ficha lo dice.
-- [ ] Curar al fusionar o infundir y el impulso tienen su sonido.
+- [x] Las dos hojas en la mesa, con su dibujo, sus dos niveles y su precio, a 1600 × 900, 812 × 375 y 568 × 320.
+- [x] Lo que se cura sube en verde; lo impulsado se ve mientras dura y su ficha lo dice.
+- [x] Curar al fusionar o infundir y el impulso tienen su sonido.
 
 ### Calidad
 
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.

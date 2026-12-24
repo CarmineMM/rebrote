@@ -326,11 +326,11 @@ export class PlantView {
   /**
    * Infundida con un elemento (T-004): las llamas (fuego), la escarcha (hielo) o las astillas de corteza y unas hojas
    * (escudo, T-024) suben por la planta, que se aplasta, destella, cambia a la textura de su variante y rebota. Como al
-   * fusionarse, va sobre la figura.
+   * fusionarse, va sobre la figura. `hpRatio`, la vida con que queda, que la pasiva de infundir puede curar (T-105).
    */
-  infuse(element: ElementType): void {
+  infuse(element: ElementType, hpRatio?: number): void {
     this.element = element;
-    this.morph();
+    this.morph(hpRatio);
     const w = this.cellWidth;
     const depth = this.holder.depth + 0.7;
     const middle = { x: this.base.x, y: this.base.y - w * 0.5 };

@@ -26,7 +26,8 @@ import {
 import { NO_BASE_LEVEL, isBaseLevel } from './baseLevel';
 import { NO_UPGRADES, isUpgrades, type Upgrades } from './workshop';
 import { NO_JOBS, isJobs, type Jobs } from './refuge';
-import { NO_RESEARCH, isResearchList, type ResearchId } from './research';
+import { NO_RESEARCH, healingOf, isResearchList, type ResearchId } from './research';
+import { longestBoost, type Boost } from './boost';
 import type { BoxerHelp } from './boxerHelp';
 import { NO_RUNNERS, type Runners } from './runners';
 import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
@@ -58,6 +59,8 @@ export interface Plant {
    * se recupera en parte al arrancarla (`uprootRefund`); recolocarla no lo cambia.
    */
   readonly spent: number;
+  /** El impulso de recolocar con nivel (T-105), mientras dura. */
+  readonly boost?: Boost;
 }
 
 /**
@@ -356,16 +359,22 @@ export function createSownElement(element: ElementType): Mine | Wall {
   return isMineElement(element) ? createMine(element) : createWall();
 }
 
+/** La vida `hp` mas lo que se cura, `heal` en fraccion de la entera (`maxHp`), sin pasarse de ella. */
+function healedHp(hp: number, maxHp: number, heal: number): number {
+  return heal > 0 ? Math.min(maxHp, hp + maxHp * heal) : hp;
+}
+
 /**
  * La disparadora infundida con `element`. Conserva su nivel y su recarga. Si su vida maxima cambia (el escudo la dobla,
  * T-024), conserva la proporcion de vida que tenia: una a media vida queda a media vida. El fuego y el hielo no cambian
  * la vida. Lo gastado en ella (T-046) sube un elemento por canon (`infusionCost`), con la carta o arrastrando una mina o un
- * muro: lo arrastrado costo un elemento al sembrarlo y se pagan los que faltan.
+ * muro: lo arrastrado costo un elemento al sembrarlo y se pagan los que faltan. `heal`, lo que cura ademas la pasiva
+ * investigada (T-105, `healingOf`), en fraccion de su vida entera nueva.
  */
-export function infusedPlant(plant: Plant, element: ElementType): Plant {
+export function infusedPlant(plant: Plant, element: ElementType, heal = 0): Plant {
   const shooter = infuse(plant.shooter, element);
   const hp = (plant.hp * plantMaxHp(shooter)) / plantMaxHp(plant.shooter);
-  return { ...plant, shooter, hp, spent: plant.spent + infusionCost(plant.shooter, element) };
+  return { ...plant, shooter, hp: healedHp(hp, plantMaxHp(shooter), heal), spent: plant.spent + infusionCost(plant.shooter, element) };
 }
 
 /**
@@ -447,7 +456,7 @@ export function playCard(state: MatchState, card: CardId, cell: Cell): MatchStat
   const element = cardElement(card);
   let placed: Sown;
   if (play.action === 'infuse' && element) {
-    placed = infusedPlant(plantAt(state, cell) as Plant, element);
+    placed = infusedPlant(plantAt(state, cell) as Plant, element, healingOf(state.research, 'infuse'));
   } else {
     placed = element ? createSownElement(element) : card === 'crossbow' ? createCrossbow() : createPlant(createShooter(state.baseLevel));
   }
@@ -540,7 +549,7 @@ export function infuseWithElement(state: MatchState, from: Cell, to: Cell): Matc
     throw new Error(`No se puede infundir con lo arrastrado: ${play.blocker}`);
   }
   const { element } = elementAt(state, from) as { element: ElementType };
-  const infused = infusedPlant(plantAt(state, to) as Plant, element);
+  const infused = infusedPlant(plantAt(state, to) as Plant, element, healingOf(state.research, 'infuse'));
   const plants = state.plants.map((lane, laneIndex) =>
     lane.map((sown, col) => {
       if (laneIndex === from.lane && col === from.col) return null;
@@ -585,18 +594,21 @@ export function fusionTargets(state: MatchState, from: Cell): Cell[] {
  * Planta que queda al soltar `source` sobre `target`: suma canones y se queda con el nivel mas bajo (`fuse`).
  * La vida es la suma de la vida actual de las dos (D-02); si el balance cambia la vida maxima de las fusionadas,
  * se conserva la proporcion. Conserva la recarga del destino, que no se mueve de su casilla. Lo gastado es lo de las dos
- * (T-046, AR-02), aunque se quede con el nivel mas bajo.
+ * (T-046, AR-02), aunque se quede con el nivel mas bajo. `heal`, lo que cura ademas la pasiva investigada (T-105,
+ * `healingOf`), en fraccion de su vida entera. Si alguna iba impulsada por recolocar, sigue el impulso que mas dure.
  */
-export function fusedPlant(source: Plant, target: Plant): Plant {
+export function fusedPlant(source: Plant, target: Plant, heal = 0): Plant {
   const shooter = fuse(source.shooter, target.shooter);
   const maxHp = plantMaxHp(shooter);
   const hpRatio = (source.hp + target.hp) / (plantMaxHp(source.shooter) + plantMaxHp(target.shooter));
+  const boost = longestBoost(source, target);
   return {
     kind: 'shooter',
     shooter,
-    hp: Math.min(maxHp, Math.round(maxHp * hpRatio)),
+    hp: healedHp(Math.min(maxHp, Math.round(maxHp * hpRatio)), maxHp, heal),
     reloadMs: target.reloadMs,
     spent: source.spent + target.spent,
+    ...(boost ? { boost } : {}),
   };
 }
 
@@ -606,7 +618,7 @@ export function fusePlants(state: MatchState, from: Cell, to: Cell): MatchState 
   if (blocker) {
     throw new Error(`No se puede fusionar: ${blocker}`);
   }
-  const result = fusedPlant(plantAt(state, from) as Plant, plantAt(state, to) as Plant);
+  const result = fusedPlant(plantAt(state, from) as Plant, plantAt(state, to) as Plant, healingOf(state.research, 'fuse'));
   const plants = state.plants.map((lane, laneIndex) =>
     lane.map((sown, col) => {
       if (laneIndex === from.lane && col === from.col) return null;

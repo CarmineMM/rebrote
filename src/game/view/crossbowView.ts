@@ -10,6 +10,7 @@
 import * as Phaser from 'phaser';
 import { CROSSBOW } from '../config/balance';
 import type { Cell } from '../core/board';
+import { boostedRate } from '../core/boost';
 import { crossbowStats, type Crossbow } from '../core/gadgets';
 import { NO_UPGRADES, type Upgrades } from '../core/workshop';
 import { CROSSBOW_DRAW_FRAMES, crossbowLook, type CrossbowLook } from './crossbowArt';
@@ -139,7 +140,7 @@ export class CrossbowView {
   /** Sigue a la ballesta del estado: la cuerda que se tensa con la recarga y el tinte de lo gastada que esta. */
   sync(crossbow: Crossbow | null): void {
     if (!crossbow || !this.holder.active) return;
-    const { frame, loaded } = crossbowPose(crossbow.reloadMs, this.intervalMs);
+    const { frame, loaded } = crossbowPose(crossbow.reloadMs, this.intervalMs / boostedRate(crossbow));
     const pose = `${frame}:${loaded}`;
     if (pose !== this.pose) {
       // Cada salto de la cuerda (la manivela que da otra vuelta) se nota con un tiron pequeno; al cargar, algo mas.

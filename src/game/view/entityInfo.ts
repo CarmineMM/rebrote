@@ -6,7 +6,7 @@
  * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo`, `caltropsInfo` (T-081), `doorInfo` (T-093), `fallenInfo` (T-100) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BOARD, BRAIN, BRICK, CALTROPS, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SHIELD, STEALTH } from '../config/balance';
+import { BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -35,6 +35,7 @@ import { isRetreating } from '../core/morrisRetreat';
 import type { Silhouette } from '../core/reboot';
 import { cancelCost, fightsByRebooting, rebootCrossMs, rebootPauseMs, type RebootFight } from '../core/rebootFight';
 import { meltDps } from '../core/smelter';
+import { boostedDamage, boostedRate, type Boosted } from '../core/boost';
 import { boltDamage, crossbowStats, gadgetMaxHp, type Crossbow } from '../core/gadgets';
 import { NO_UPGRADES, hasUpgrades, upgradeLevel, upgradeStep, type Upgrades } from '../core/workshop';
 import { isFlying } from '../core/sleepers';
@@ -60,6 +61,13 @@ function hpOf(current: number, max: number): EntityInfo['hp'] {
   return { current: Math.min(full, Math.max(0, Math.ceil(current))), max: full };
 }
 
+/** La pastilla del impulso de recolocar (T-105): lo que da y lo que le queda, contando solo el ataque. Ninguna sin el. */
+function boostTags({ boost }: Boosted): InfoTag[] {
+  if (!boost) return [];
+  const damage = boost.damage > 0 ? formatPercent(boost.damage) : null;
+  return [{ text: text().info.tags.boosted(formatPercent(boost.fireRate), damage, formatSeconds(Math.ceil(boost.ms / 1000) * 1000)), tone: 'nursery' }];
+}
+
 /**
  * Ficha de la disparadora de `cell`. `levelCap` es el tope de nivel de la ronda, o null si aun no se puede subir de
  * nivel (no se dice). `baseLevel`, el de su partida (T-023): si se compro, una pastilla lo dice. `immuneTo`, a que son inmunes
@@ -69,18 +77,20 @@ export function shooterInfo(plant: Plant, cell: Cell, levelCap: number | null, b
   const t = text().info;
   const { shooter } = plant;
   const { element, cannons, level } = shooter;
-  const shot = bulletDamage(shooter) * cannons;
-  const intervalMs = fireIntervalMs(shooter);
+  // Con el impulso de recolocar (T-105), los numeros de ahora mismo.
+  const power = boostedDamage(plant);
+  const shot = bulletDamage(shooter) * power * cannons;
+  const intervalMs = fireIntervalMs(shooter) / boostedRate(plant);
   const stats: InfoStat[] = [
     {
       label: t.stats.damage,
       value: t.stats.perShot(formatNumber(shot)),
-      note: cannons > 1 ? t.stats.seeds(cannons, formatNumber(bulletDamage(shooter))) : undefined,
+      note: cannons > 1 ? t.stats.seeds(cannons, formatNumber(bulletDamage(shooter) * power)) : undefined,
     },
     { label: t.stats.rate, value: t.stats.every(formatSeconds(intervalMs)), note: t.stats.shotsPerSecond(formatNumber(1000 / intervalMs, 2)) },
     { label: t.stats.dps, value: formatNumber((shot * 1000) / intervalMs) },
   ];
-  const effect = bulletEffect(shooter);
+  const effect = bulletEffect(shooter, power);
   const noSlow = element === 'ice' && immuneTo.includes('slow');
   // Lo entero, que llega por partes: una por semilla (T-084).
   if (effect?.element === 'fire') {
@@ -105,7 +115,7 @@ export function shooterInfo(plant: Plant, cell: Cell, levelCap: number | null, b
     level: { value: level, medalTier: showsMedal(level) ? medalTier(level) : null, note: levelCap === null ? null : t.shooter.cap(levelCap) },
     hp: hpOf(plant.hp, plantMaxHp(shooter)),
     stats,
-    tags: baseLevel > 1 ? [{ text: t.shooter.baseLevel(baseLevel), tone: 'nursery' }] : [],
+    tags: [...boostTags(plant), ...(baseLevel > 1 ? [{ text: t.shooter.baseLevel(baseLevel), tone: 'nursery' } as const] : [])],
     about: noSlow ? t.shooter.about.iceNoSlow(formatPercent(1 - ICE.damageMultiplier)) : t.shooter.about[element ?? 'plain'],
     lore: null,
   };
@@ -177,7 +187,9 @@ export function wallInfo(wall: Wall, cell: Cell, canInfuse: boolean): EntityInfo
  */
 export function crossbowInfo(crossbow: Crossbow, cell: Cell, upgrades: Upgrades = NO_UPGRADES): EntityInfoData {
   const t = text().info;
-  const { damage, fireIntervalMs } = crossbowStats(upgrades);
+  const base = crossbowStats(upgrades);
+  const damage = base.damage * boostedDamage(crossbow);
+  const fireIntervalMs = base.fireIntervalMs / boostedRate(crossbow);
   const stats: InfoStat[] = [
     { label: t.stats.damage, value: t.stats.toFirst(formatNumber(damage)) },
     { label: t.stats.pierces, value: t.stats.piercesValue(CROSSBOW.pierce), note: t.stats.damageEach(formatNumber(boltDamage(1, damage))) },
@@ -193,7 +205,7 @@ export function crossbowInfo(crossbow: Crossbow, cell: Cell, upgrades: Upgrades 
     level: null,
     hp: hpOf(crossbow.hp, gadgetMaxHp(crossbow)),
     stats,
-    tags: [{ text: levels, tone: hasUpgrades(upgrades) ? 'nursery' : 'calm' }],
+    tags: [...boostTags(crossbow), { text: levels, tone: hasUpgrades(upgrades) ? 'nursery' : 'calm' }],
     about: t.crossbow.about,
     lore: null,
   };
@@ -251,7 +263,7 @@ export function caltropsInfo(patch: Caltrops, cell: Cell): EntityInfoData {
     level: null,
     hp: null,
     stats,
-    tags: patch.ms <= CALTROPS.durationMs * 0.3 ? [{ text: t.tags.wearing, tone: 'calm' }] : [],
+    tags: patch.ms <= patch.fullMs * 0.3 ? [{ text: t.tags.wearing, tone: 'calm' }] : [],
     about: t.caltrops.about,
     lore: null,
   };

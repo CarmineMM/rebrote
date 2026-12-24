@@ -8,8 +8,8 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { buildCue, workshopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
 import { boltDamage } from '../game/core/gadgets';
-import { CALTROPS, DEVICES, POWERS } from '../game/config/balance';
-import { caltropsDps, wheelDamage } from '../game/core/devices';
+import { DEVICES, POWERS } from '../game/config/balance';
+import { caltropsDps, caltropsDurationMs, wheelDamage } from '../game/core/devices';
 import { DEVICE_IDS, type DeviceId } from '../game/core/powers';
 import {
   buildBlocker,
@@ -80,7 +80,7 @@ interface AdaWorkshopProps {
 /** Lo que hace el ingenio `id` en el nivel `level`, en una linea, con los numeros de sus reglas (T-081). */
 export function deviceStats(t: Dictionary, id: DeviceId, level: number): string {
   const stats = t.workshop.devices.stats;
-  return id === 'gearWheel' ? stats.gearWheel(wheelDamage(level)) : stats.caltrops(caltropsDps(level), formatSeconds(CALTROPS.durationMs));
+  return id === 'gearWheel' ? stats.gearWheel(wheelDamage(level)) : stats.caltrops(caltropsDps(level), formatSeconds(caltropsDurationMs(level)));
 }
 
 /**

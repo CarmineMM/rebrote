@@ -164,6 +164,9 @@ export type SfxId =
   // Poderes (T-021): recolocar; la granada que se lanza, cae y explota; el muro de hielo que brota, lo que le da, el bloque
   // que se rompe y el que se derrite
   | 'relocate'
+  // Lo que curan las pasivas al fusionar o infundir y el impulso de recolocar (T-105)
+  | 'plantHeal'
+  | 'plantBoost'
   | 'grenadeThrow'
   | 'grenadeLand'
   | 'grenadeBoom'
@@ -426,6 +429,8 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   nimdaTalk: world(0.42, 1, 300, 0.5),
   nimdaDefeated: world(0.9, 1, 0, 0),
   relocate: world(0.75, 1, 0, 0.5),
+  plantHeal: world(0.55, 2, 60, 0.5),
+  plantBoost: world(0.6, 1, 0, 0.4),
   grenadeThrow: world(0.6, 1, 0, 0.8),
   grenadeLand: world(0.6, 1, 0, 0.5),
   grenadeBoom: world(0.95, 1, 0, 0.5),

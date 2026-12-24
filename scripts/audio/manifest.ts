@@ -253,6 +253,16 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [impact('footstep_grass_002', { lengthMs: 240, fadeOutMs: 150, gainDb: -3 }), ui('drop_002', { delayMs: 140 })],
     alternatives: [[ui('pluck_002', { rate: 1.25 }), ui('drop_003', { delayMs: 110 })], ui('maximize_004')],
   },
+  plantHeal: {
+    about: 'Fusionar o infundir cura con la pasiva de la mesa (T-105): dos notas claras que suben, como un brote que revive',
+    pick: [ui('confirmation_002', { rate: 1.2, gainDb: -3 }), ui('drop_003', { delayMs: 90, rate: 1.3, gainDb: -6 })],
+    alternatives: [[ui('maximize_006', { rate: 1.2 }), impact('footstep_grass_003', { gainDb: -8 })], digital('powerUp2', { gainDb: -4 })],
+  },
+  plantBoost: {
+    about: 'Lo recolocado llega impulsado (T-105): un acelerón corto que sube y se queda arriba',
+    pick: [digital('phaserUp5', { gainDb: -5 }), ui('maximize_004', { delayMs: 120, rate: 1.15, gainDb: -2 })],
+    alternatives: [digital('powerUp7', { gainDb: -4 }), [sfxr('jumpUp', { gainDb: -8 }), ui('confirmation_003', { delayMs: 120 })]],
+  },
   grenadeThrow: {
     about: 'Lanzar la granada (T-021): un zas de alguien que la tira y un silbido que sube',
     pick: [rpg('cloth3', { rate: 1.15 }), sfxr('jumpUp', { gainDb: -10, delayMs: 60 })],
