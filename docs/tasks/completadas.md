@@ -104,7 +104,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-091 | [Arte] Las tropas de la ciudad: propuesta visual | Completada (23 dic 2026, 0.33.2) | L | Ninguna | Ninguna (TC-01 a TC-06 cerradas) |
 | T-100 | [Mecánica] El reinicio: lo que cae mientras cuenta se levanta | Completada (23 dic 2026, 0.33.10) | M/L | T-099 | Ninguna (RE-01 a RE-05 cerradas) |
 | T-103 | [Textos] Español neutro: sin jergas, y Boxer con "ustedes" | Completada (23 dic 2026, 0.33.13) | S | Ninguna | Ninguna (TX-01 a TX-04 cerradas) |
-| T-104 | [Audio] Voces en la primera cinemática: Boxer narra la rebelión | Completada (23 dic 2026, 0.33.14) | M/L | Ninguna | VZ-08, solo para llevarla a `main` |
+| T-104 | [Audio] Voces en la primera cinemática: Boxer narra la rebelión | Completada (23 dic 2026, 0.33.14) | M/L | Ninguna | Ninguna (VZ-08 cerrada el 24 dic 2026) |
 | T-101 | [Jefe] Sasser, el Reinicio: cancelar la cuenta | Completada (24 dic 2026, 0.34.0) | L | T-099, T-100 | Ninguna (SS-06 a SS-10 cerradas) |
 | T-102 | [Historia] La llegada a la ciudad: las ventanas con luz | Completada (24 dic 2026, 0.34.2) | S/M | T-097, T-101 | Ninguna (LL-01 y LL-02 cerradas) |
 

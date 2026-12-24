@@ -43,7 +43,7 @@ Voces grabadas, elegidas de oído por Carmine y fabricadas con `npm run audio`. 
 - Corregir una frase ya grabada cuesta una grabación. Las frases con el nombre del jugador no se pueden grabar.
 - Cada idioma de una cinemática de un minuto pesa entre 450 y 600 KB por formato.
 - Los sonidos de los planos van a horas fijas y las voces duran distinto en cada idioma: al poner voz hay que comprobar los dos.
-- **Antes de llevar las voces a `main`,** Carmine lee los términos de Gemini y decide si se pueden publicar (VZ-08).
+- **Las voces se publican en `main`** (VZ-08, decidido por Carmine el 24 dic 2026).
 
 ## Cuándo se revisa
 

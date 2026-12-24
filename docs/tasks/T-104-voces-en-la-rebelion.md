@@ -57,7 +57,7 @@ Cerrado por Carmine el 23 dic 2026: la voz de cada idioma; las pausas cortas y s
 | VZ-05 | ¿Qué hace un toque a media frase? | **Cerrada (23 dic 2026):** a) el primero completa el texto y la voz sigue; el segundo pasa de plano y la corta con un fundido corto | Cerrada | **Carmine (23 dic 2026)** |
 | VZ-06 | El volumen | **Cerrada (23 dic 2026):** a) un control propio, "Voces", en Sonido | Cerrada | **Carmine (23 dic 2026)** |
 | VZ-07 | ¿Cómo se cuenta en los créditos? | **Cerrada (23 dic 2026):** a) "Voz de Boxer: generada con IA (Gemini)" | Cerrada | **Carmine (23 dic 2026)** |
-| VZ-08 | ¿Se puede publicar? | Los términos de Gemini vetan usar el servicio en aplicaciones dirigidas a menores de 18 o a las que sea probable que accedan. No está claro que un audio ya grabado cuente | Se hace en `develop`. Antes de llevarlo a `main`, Carmine lee los términos y decide | Carmine |
+| VZ-08 | ¿Se puede publicar? | Los términos de Gemini vetan usar el servicio en aplicaciones dirigidas a menores de 18 o a las que sea probable que accedan. No está claro que un audio ya grabado cuente | **Cerrada (24 dic 2026):** se publica en `main` con las voces | **Carmine (24 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
@@ -121,7 +121,7 @@ A Carmine le sonaba plana la voz diseñada, y eligió de oído Achird, la misma 
 - **Ritmo:** como se grabó, sin recortar pausas. Son 73,2 s en total.
 - **Texto:** cada punto o dos puntos espera a su pausa, porque esta voz cambia de ritmo dentro de la frase.
 - **Planos:** el fallo de pantalla del plano 1 pasa a 9,2 s y el portazo del 5 a 7,45 s, en pausas de los dos idiomas. La cámara del plano 6 dura 17 s.
-- **Visto bueno de Carmine (24 dic 2026)** a las voces y a la mezcla (VZ-02, VZ-03). Solo queda VZ-08, antes de `main`.
+- **Visto bueno de Carmine (24 dic 2026)** a las voces y a la mezcla (VZ-02, VZ-03). VZ-08, cerrada el mismo día: se publica en `main` con las voces.
 
 ## 6. Casos límite y riesgos
 
