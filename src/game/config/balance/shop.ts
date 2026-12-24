@@ -40,7 +40,14 @@ export const BASE_LEVEL = {
  * que se abre con el Taller al vencer a Melissa. Se pagan con semillas una sola vez y valen para todas las partidas.
  * `level10`: el tope de nivel de las disparadoras sube a `levelCap` en todos los brotes, tambien al rejugar los de antes,
  * y el vivero puede pasar del nivel base 5. Cuesta 5000 desde 0.31.8 (Carmine; antes, 3000). Sustituye a B7-05. PROVISIONAL.
+ *
+ * Las pasivas (T-105, Carmine, 24 dic 2026): fusionar (`fuseHeal`) e infundir (`infuseHeal`) curan a la planta que queda una
+ * parte de su vida entera (`heal`). Dos niveles cada una, y cada nivel es una investigacion: el 2 pide el 1 (`needs`).
  */
 export const RESEARCH = {
   level10: { price: 5000, after: 'melissa', levelCap: 10 },
+  fuseHeal1: { price: 10_000, after: 'melissa', heal: 0.5 },
+  fuseHeal2: { price: 15_000, after: 'melissa', heal: 1, needs: 'fuseHeal1' },
+  infuseHeal1: { price: 10_000, after: 'melissa', heal: 0.5 },
+  infuseHeal2: { price: 15_000, after: 'melissa', heal: 1, needs: 'infuseHeal1' },
 } as const;

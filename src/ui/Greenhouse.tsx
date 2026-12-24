@@ -29,7 +29,7 @@ import { PlanSpots } from './greenhouse/PlanSpots';
 import { RefugeSoon, SiteVisit } from './greenhouse/SiteVisit';
 import { RefugePanel } from './refuge/RefugePanel';
 import { hasNews, isBasketFull, isBoxFull } from '../game/core/refuge';
-import { researchBlocker } from '../game/core/research';
+import { RESEARCH_IDS, researchBlocker } from '../game/core/research';
 import { outbreakTitle } from './outbreakName';
 import { PattyLab } from './PattyLab';
 import { PowerIcon } from './PowerPanel';
@@ -145,7 +145,7 @@ export function Greenhouse({
       ? (['workshop'] as const)
       : []),
     ...(refuge && (refuge.basket > 0 || refuge.box > 0 || newcomers) ? (['refuge'] as const) : []),
-    ...(workshop && researchBlocker(progress, 'level10') === null ? (['research'] as const) : []),
+    ...(workshop && RESEARCH_IDS.some((id) => researchBlocker(progress, id) === null) ? (['research'] as const) : []),
   ];
   const refugeNews = newcomers ? t.refuge.newcomers : refuge && refuge.basket === 0 && refuge.box > 0 ? t.refuge.readyBox : null;
   const newsLabels: Partial<Record<GreenhouseSite, string>> = refugeNews ? { refuge: refugeNews } : {};

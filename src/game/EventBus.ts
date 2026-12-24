@@ -17,7 +17,7 @@ import type { SeedPayout } from './core/seeds';
 import type { TideStage } from './core/tide';
 import type { Upgrades } from './core/workshop';
 import type { Jobs } from './core/refuge';
-import type { ResearchId } from './core/research';
+import type { HealingAct, ResearchId } from './core/research';
 import type { GreenhouseSite } from './view/greenhouseArt';
 
 /** Canal unico entre React (interfaz) y Phaser (juego). */
@@ -181,6 +181,10 @@ export const GameEvents = {
    * sus texturas, recortada sobre transparente. La manda la portada al pedirsela (`workshopArtRequested`).
    */
   workshopArt: 'workshop-art',
+  /** React -> Phaser. Sin payload. La mesa de investigacion pide las fotos de sus hojas (T-105): al abrirse y al arrancar la escena. */
+  researchArtRequested: 'research-art-requested',
+  /** Phaser -> React. Payload: ResearchArt. Las fotos de las pasivas de la mesa, recortadas sobre transparente. La manda la portada. */
+  researchArt: 'research-art',
   /**
    * React -> Phaser. Payload: GreenhouseVisit. Ir a un sitio del Invernadero (T-074, IV-03) o volver al plano (`site`
    * null): la camara de la escena se acerca a el o se aleja.
@@ -624,6 +628,9 @@ export type RouteArt = Readonly<Partial<Record<OutbreakId, string>>>;
 /** Foto de la disparadora recien sembrada (data URL) por nivel base, del 1 al maximo (T-023; ver `nurseryArt`). */
 export type NurseryArt = Readonly<Record<number, string>>;
 
+/** Foto (data URL) de la planta que queda con cada pasiva de la mesa (T-105): una fusionada y una infundida. */
+export type ResearchArt = Readonly<Record<HealingAct, string>>;
+
 /** Ir a un sitio del Invernadero o volver al plano (T-074; ver `greenhouseVisit`). */
 export interface GreenhouseVisit {
   readonly site: GreenhouseSite | null;
@@ -641,11 +648,11 @@ export interface GreenhouseLook {
 export type PlayerAction =
   | { type: 'sow'; card: CardId }
   /** `dragged`: infundio arrastrando una mina o un muro (T-024) sembrados, no con la carta. */
-  | { type: 'infuse'; element: ElementType; dragged: boolean }
+  | { type: 'infuse'; element: ElementType; dragged: boolean; /** Ademas la curo: la pasiva de la mesa (T-105). */ healed?: boolean }
   | { type: 'pick' }
   /** `level`: el nivel al que llega (en los que dan premio suena distinto). */
   | { type: 'levelUp'; level: number }
-  | { type: 'fuse' }
+  | { type: 'fuse'; /** Ademas la curo (T-105). */ healed?: boolean }
   /** Arranco una disparadora o un muro (T-046). */
   | { type: 'uproot' }
   /** Desmonto un artilugio (T-064): la ballesta. */
@@ -653,7 +660,7 @@ export type PlayerAction =
   /** Tomo un poder del panel (T-021). */
   | { type: 'powerPicked'; power: PowerId }
   /** Uso un poder (T-021): recoloco una disparadora, lanzo la granada o puso el muro de hielo. */
-  | { type: 'power'; power: PowerId };
+  | { type: 'power'; power: PowerId; /** Lo recolocado llego impulsado (T-105). */ boosted?: boolean };
 
 /** Moneda en el suelo que ya se puede recoger (T-013): donde esta en la pagina y cuanto mide. */
 export interface DroppedCoin {

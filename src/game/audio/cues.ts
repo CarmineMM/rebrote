@@ -3,7 +3,7 @@
  * y reproduce lo que devuelve. Aqui se decide tambien lo que no suena, para que no sature (S-06).
  *
  * Con test. Funciones: `combatCues`, `roundCues`, `doorSlams`, `rebootTicks`, `rebootRage`, `mineTicks`, `grenadeTicks`, `brickSteps`, `chernobylSteps`, `meltCrackles`
- * y `actionCue` (lo que hace el jugador).
+ * `actionCue` (lo que hace el jugador) y `actionBonusCue` (lo que cura o impulsa, T-105).
  */
 import { BRICK_STEPS, CHERNOBYL_STEPS, MELT_CRACKLE, type SfxId } from '../config/audio';
 import { BOARD } from '../config/balance';
@@ -19,7 +19,7 @@ import type { RoundEvent } from '../core/rounds';
 import { meltDps, smelts } from '../core/smelter';
 import { sleeperOf } from '../core/statue';
 import { hasTide } from '../core/tide';
-import { hasPowerBonus, type PowerId } from '../core/powers';
+import { isPowerMilestone, type PowerId } from '../core/powers';
 import type { PlayerAction } from '../EventBus';
 import type { CharacterId } from '../view/characters/design';
 import type { CinematicBeat, Transition } from '../view/cinematic/shots';
@@ -516,6 +516,15 @@ export function actionCue(action: PlayerAction, x: number): SfxCue | null {
   }
 }
 
+/**
+ * Lo que suena ademas, un poco despues, si lo que hizo el jugador cura o impulsa (T-105): el brillo de la pasiva al fusionar o
+ * infundir, o el aceleron de recolocar con nivel. Null si no.
+ */
+export function actionBonusCue(action: PlayerAction, x: number): SfxCue | null {
+  if ((action.type === 'fuse' || action.type === 'infuse') && action.healed) return at('plantHeal', x);
+  return action.type === 'power' && action.boosted ? at('plantBoost', x) : null;
+}
+
 /** Lo que hizo el jugador en la tienda (T-022): comprar un poder o subirlo a un nivel. */
 export type ShopAction =
   | { readonly type: 'buy' }
@@ -527,7 +536,7 @@ export type ShopAction =
 
 /**
  * Lo que suena en la tienda (T-022): comprar, un tintineo con ta-da; mejorar, un arpegio que sube; llegar a un nivel con
- * premio (5 y 10; recolocar no tiene), el "¡ya lo tienes!" de los desbloqueos, como en las plantas. Subir el nivel base de la disparadora
+ * premio (5 y 10), el "¡ya lo tienes!" de los desbloqueos, como en las plantas. Subir el nivel base de la disparadora
  * (T-023) suena como mejorar un poder, y llegar al 5, el nivel con premio de las plantas, como un desbloqueo. Lo que no se
  * pudo hacer no suena.
  */
@@ -535,7 +544,7 @@ export function shopCue(action: ShopAction): SfxCue {
   if (action.type === 'buy') return centered('purchase');
   if (action.type === 'research') return centered('unlock');
   if (action.type === 'baseLevel') return centered(isMilestoneLevel(action.level) ? 'unlock' : 'powerUpgrade');
-  return centered(hasPowerBonus(action.id, action.level) ? 'unlock' : 'powerUpgrade');
+  return centered(isPowerMilestone(action.level) ? 'unlock' : 'powerUpgrade');
 }
 
 /**

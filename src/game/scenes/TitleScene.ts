@@ -11,6 +11,7 @@ import { createAmbience, type Ambience } from '../view/ambience';
 import { Effects } from '../view/effects';
 import { createGreenhousePlan, type GreenhousePlanView } from '../view/greenhousePlan';
 import { bossCutouts, cinematicCutouts, nurseryPortraits, workshopPortrait } from '../view/portrait';
+import { researchPortraits } from '../view/researchPortrait';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../view/quality';
 import { createRefuge } from '../view/refuge';
 import { coverScenery, streetAwake, type Scenery } from '../view/scenery';
@@ -150,6 +151,9 @@ export class TitleScene extends Phaser.Scene {
     // La ballesta del Taller de Ada con las mejoras del jugador (T-073): se pide al abrirlo y tras cada mejora.
     const onWorkshopArt = () => EventBus.emit(GameEvents.workshopArt, workshopPortrait(this, playerProgress.read().upgrades));
     EventBus.on(GameEvents.workshopArtRequested, onWorkshopArt);
+    // Las plantas de las pasivas de la mesa de investigacion (T-105): se piden al abrirla.
+    const onResearchArt = () => EventBus.emit(GameEvents.researchArt, researchPortraits(this));
+    EventBus.on(GameEvents.researchArtRequested, onResearchArt);
     // Ir a un sitio del Invernadero o volver (T-074), y lo del jugador que se ve en el plano tras fabricar o mejorar.
     const onVisit = ({ site, motion }: GreenhouseVisit) => this.plan?.visit(site, motion);
     const onLook = ({ baseLevel, upgrades }: GreenhouseLook) => this.plan?.refresh(baseLevel, upgrades);
@@ -181,6 +185,7 @@ export class TitleScene extends Phaser.Scene {
       EventBus.off(GameEvents.matchRequested, onMatch);
       EventBus.off(GameEvents.stateRequested, onStateRequested);
       EventBus.off(GameEvents.workshopArtRequested, onWorkshopArt);
+      EventBus.off(GameEvents.researchArtRequested, onResearchArt);
       EventBus.off(GameEvents.greenhouseVisit, onVisit);
       EventBus.off(GameEvents.greenhouseLook, onLook);
       EventBus.off(GameEvents.menuPlaceChanged, onPlace);

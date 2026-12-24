@@ -37,19 +37,20 @@
 
 /* Una hoja del cuaderno de Patty: papel de cuadricula crema, clavada con una chincheta roja y algo torcida. */
 .rtable-sheet {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 18px 16px 14px;
-  border-radius: 3px; color: #2b2418; text-align: center;
+  position: relative; display: flex; align-items: center; gap: 14px; min-width: 0; padding: 18px 16px 14px;
+  border-radius: 3px; color: #2b2418; text-align: left;
   background:
     repeating-linear-gradient(0deg, rgba(90, 130, 190, 0.18) 0 1px, transparent 1px 18px),
     linear-gradient(180deg, #fffaf0, #f1e6cc);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4); rotate: calc((var(--i, 0) - 0.5) * 2.4deg);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4); rotate: -1.1deg;
   animation: pop-in 0.4s calc(0.25s + var(--i, 0) * 0.1s) cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
+.rtable-sheet:nth-child(even) { rotate: 1.1deg; }
 .rtable-sheet::before {
   content: ''; position: absolute; top: -7px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #ffb0a0, #d8432c 60%, #7a1a0c); box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45);
 }
-.rtable-art { position: relative; display: grid; place-items: center; width: 132px; height: 132px; }
+.rtable-art { position: relative; flex: none; display: grid; place-items: center; width: 116px; height: 116px; }
 .rtable-photo { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.3)); }
 /* El 10 de la disparadora crecida, a lapiz en un circulo. */
 .rtable-badge {
@@ -63,23 +64,31 @@
   background: rgba(240, 255, 230, 0.8); animation: rtable-stamp 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both;
 }
 @keyframes rtable-stamp { from { opacity: 0; transform: scale(1.8); } }
-.rtable-text { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+.rtable-text { display: flex; flex: 1; flex-direction: column; align-items: stretch; align-self: stretch; gap: 6px; min-width: 0; }
 .rtable-name { margin: 0; font-size: 1.12rem; font-weight: 900; line-height: 1.15; color: #2b2418; }
 .rtable-about { margin: 0; font-size: 0.8rem; line-height: 1.32; color: #4a3d28; }
 .rtable-effect { margin: 0; font-size: 0.86rem; font-weight: 900; color: #2f6e24; }
+.rtable-effect.is-next { font-size: 0.8rem; color: #7a5a1c; }
+/* Las pasivas (T-105): una cruz verde maciza en vez del numero, "Pasiva" en una pastilla y sus dos hojitas de nivel. */
+.rtable-badge.is-heal { color: #f4ffe9; font-size: 1.7rem; line-height: 1; background: radial-gradient(circle at 35% 30%, #7fd35f, #2f8a2a 75%); }
+.rtable-passive {
+  display: inline-block; padding: 1px 8px; border-radius: 99px; vertical-align: 2px; white-space: nowrap;
+  color: #24548a; font-size: 0.66rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; background: rgba(60, 116, 179, 0.18);
+}
 .rtable-sheet .shop-buy { width: 100%; margin-top: auto; }
 .rtable-sheet .shop-cheer { top: 40px; z-index: 2; }
 
 /* Lo que aun no se puede ensenar: la hoja tapada con una tela oscura, sin dibujo ni silueta. */
-.rtable-sheet.is-mystery { justify-content: center; color: #e8e2f2; background: linear-gradient(180deg, #2c2638, #17131f); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.05); }
+.rtable-sheet.is-mystery { color: #e8e2f2; background: linear-gradient(180deg, #2c2638, #17131f); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.05); }
 .rtable-sheet.is-mystery::before { background: radial-gradient(circle at 35% 35%, #d8d0e8, #8a80a0 60%, #3a3448); }
 .rtable-cloth {
-  width: 110px; height: 110px; border-radius: 40% 46% 34% 38%;
+  width: 100px; height: 100px; border-radius: 40% 46% 34% 38%;
   background:
     linear-gradient(115deg, transparent 0 30%, rgba(255, 255, 255, 0.05) 30% 34%, transparent 34% 58%, rgba(255, 255, 255, 0.04) 58% 62%, transparent 62%),
     radial-gradient(ellipse at 40% 30%, #3a3248, #120f18 75%);
   box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.55), 0 6px 10px rgba(0, 0, 0, 0.4);
 }
+.rtable-sheet.is-mystery .rtable-text { justify-content: center; }
 .rtable-sheet.is-mystery .rtable-name { color: #d8d0e8; letter-spacing: 0.06em; }
 .rtable-sheet.is-mystery .rtable-about { color: rgba(232, 226, 242, 0.75); }
 
@@ -90,19 +99,27 @@
   .rtable { padding: 10px 14px 12px; }
   .rtable-hint { margin-bottom: 8px; font-size: 0.74rem; }
   .rtable-list { gap: 14px; }
-  .rtable-sheet { flex-direction: row; align-items: center; gap: 10px; padding: 12px 10px 10px; text-align: left; }
-  .rtable-text { align-items: stretch; }
-  .rtable-art { flex: none; width: 76px; height: 76px; }
+  .rtable-sheet { gap: 10px; padding: 12px 10px 10px; }
+  .rtable-art { width: 76px; height: 76px; }
   .rtable-cloth { width: 64px; height: 64px; }
   .rtable-badge { width: 28px; height: 28px; font-size: 0.9rem; border-width: 2px; }
+  .rtable-badge.is-heal { font-size: 1.2rem; }
+  .rtable-passive { font-size: 0.56rem; }
   .rtable-stamp { font-size: 0.7rem; padding: 1px 6px; bottom: 2px; }
   .rtable-name { font-size: 0.92rem; }
   .rtable-about { font-size: 0.7rem; }
-  .rtable-effect { font-size: 0.74rem; }
+  .rtable-effect, .rtable-effect.is-next { font-size: 0.74rem; }
   .rtable-sheet .shop-buy { padding: 6px 10px; font-size: 0.86rem; }
 }
 @media (max-height: 420px) {
   .rtable-about { display: none; }
+}
+/* El movil mas pequeno (568 x 320): el dibujo cede sitio para que el precio no se salga del boton. */
+@media (max-width: 700px) {
+  .rtable-art { width: 56px; height: 56px; }
+  .rtable-sheet { gap: 8px; padding-inline: 8px; }
+  .rtable-sheet .shop-buy { gap: 4px; padding: 5px 8px; font-size: 0.78rem; }
+  .rtable-sheet .shop-price .seed-icon { width: 14px; height: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rtable-stamp { animation: none; }

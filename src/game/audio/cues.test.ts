@@ -10,7 +10,7 @@ import { FIRST_OUTBREAK, roundCount } from '../core/outbreaks';
 import { createIceBlock } from '../core/powers';
 import { stepRound, type RoundEvent } from '../core/rounds';
 import { landStatue, wakeStatue } from '../core/statue';
-import { KEY_EVERY, VOICE_EVERY, actionCue, buildCue, combatCues, findsCues, gearsCue, keystrokeCue, mineTicks, refugeCue, roundCues, runnersCue, shopCue, voiceCue, workshopCue } from './cues';
+import { KEY_EVERY, VOICE_EVERY, actionBonusCue, actionCue, buildCue, combatCues, findsCues, gearsCue, keystrokeCue, mineTicks, refugeCue, roundCues, runnersCue, shopCue, voiceCue, workshopCue } from './cues';
 import { panAt } from './voices';
 
 const ids = (cues: ReadonlyArray<{ id: string }>) => cues.map((cue) => cue.id);
@@ -318,7 +318,7 @@ describe('shopCue (T-022)', () => {
     expect(shopCue({ type: 'upgrade', id: 'grenade', level: 9 }).id).toBe('powerUpgrade');
     for (const level of [5, 10]) expect(shopCue({ type: 'upgrade', id: 'grenade', level }).id).toBe('unlock');
     // Recolocar no tiene premios (0.30.16).
-    for (const level of [5, 10]) expect(shopCue({ type: 'upgrade', id: 'relocate', level }).id).toBe('powerUpgrade');
+    for (const level of [5, 10]) expect(shopCue({ type: 'upgrade', id: 'relocate', level }).id).toBe('unlock');
   });
 
   it('subir el nivel base (T-023) suena a mejora, y llegar al 5, el premio de las plantas, a desbloqueo', () => {
@@ -751,5 +751,15 @@ describe('los ingenios de Ada (T-081)', () => {
 
   it('fabricar uno en el Taller suena como mejorar', () => {
     expect(buildCue()).toEqual({ id: 'workshopUpgrade', pan: 0 });
+  });
+});
+
+describe('lo que suena de mas con una accion (T-105)', () => {
+  it('curar al fusionar o infundir y recolocar impulsada; sin eso, nada', () => {
+    expect(actionBonusCue({ type: 'fuse', healed: true }, 3)?.id).toBe('plantHeal');
+    expect(actionBonusCue({ type: 'infuse', element: 'fire', dragged: false, healed: true }, 3)?.id).toBe('plantHeal');
+    expect(actionBonusCue({ type: 'power', power: 'relocate', boosted: true }, 3)?.id).toBe('plantBoost');
+    expect(actionBonusCue({ type: 'fuse', healed: false }, 3)).toBeNull();
+    expect(actionBonusCue({ type: 'power', power: 'grenade' }, 3)).toBeNull();
   });
 });

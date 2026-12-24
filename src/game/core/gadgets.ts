@@ -7,6 +7,7 @@
  */
 import { BOARD, CROSSBOW } from '../config/balance';
 import type { Cell } from './board';
+import type { Boost } from './boost';
 import type { Plant } from './match';
 import { upgradeStep, upgradeValue, type Upgrades } from './workshop';
 
@@ -32,6 +33,8 @@ export interface Crossbow {
   readonly hp: number;
   /** Milisegundos hasta que puede volver a disparar; 0 si esta lista. */
   readonly reloadMs: number;
+  /** El impulso de recolocar con nivel (T-105), mientras dura. */
+  readonly boost?: Boost;
 }
 
 /** Un artilugio montado. Hoy, solo la ballesta. */
@@ -82,11 +85,13 @@ export interface Bolt {
   readonly x: number;
   /** Enemigos que ya atraveso, en el orden en que los toco: el primero se llevo el dano entero (BA-01). */
   readonly hits: readonly number[];
+  /** Por cuanto se multiplica su dano si lo disparo una ballesta impulsada (T-105). Sin decir, 1. */
+  readonly power?: number;
 }
 
-/** El virote que dispara la ballesta de `cell`: nace en el centro de su casilla, sin haber tocado a nadie. */
-export function createBolt(id: number, cell: Cell): Bolt {
-  return { id, lane: cell.lane, x: cell.col + 0.5, hits: [] };
+/** El virote que dispara la ballesta de `cell`: nace en el centro de su casilla, sin haber tocado a nadie. `power`, el dano de su impulso (T-105). */
+export function createBolt(id: number, cell: Cell, power = 1): Bolt {
+  return { id, lane: cell.lane, x: cell.col + 0.5, hits: [], ...(power === 1 ? {} : { power }) };
 }
 
 /**

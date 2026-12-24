@@ -192,6 +192,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `acts.ts`: Actos de la historia (T-054, ES5-02; `04-historia.md`): tramos seguidos de brotes que comparten escenario y musica.
 - `baseLevel.ts`: Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026): una mejora permanente que se compra con semillas en el Invernadero, del 1 al `BASE_LEVEL.max`.
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
+- `boost.ts`: El impulso de recolocar (T-105, Carmine, 24 dic 2026): lo que se recoloca con el invento en el nivel 5 o mas dispara mas seguido un rato y, en el 10, tambien pega mas (`RELOCATE.boost`).
 - `boxerHelp.ts`: La ayuda de Boxer contra Brain (pedida por Carmine el 17 dic 2026): una vez por partida, Boxer regala monedas.
 - `combat.ts`: Combate como simulacion pura por pasos (ADR-0008).
 - `combatEvents.ts`: Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo anime y suene (`cues.ts`).
@@ -243,6 +244,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/scenes/board/
 
+- `boostStage.ts`: El impulso de recolocar y lo que se cura, en la escena del tablero (T-105).
 - `bossStages.ts`: Los jefes que ponen algo suyo en el tablero (T-089): `BossStages` los junta para que la escena les pase el estado y los eventos.
 - `cellTexts.ts`: Lo que dice una casilla especial, fundida o con una puerta abierta, al apuntarla (T-080, T-093).
 - `coins.ts`: Monedas del tablero (`CoinDrops`, T-010, T-013): la del suelo que se recoge, la que vuela sola al saldo y su pista.
@@ -360,6 +362,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `rebootView.ts`: El reinicio en pantalla (T-100): la silueta de quien cae mientras Sasser cuenta (`FallenView`), la senal de quien ya se levanto (`RisenMark`) y el apagon (`Blackout`).
 - `refuge.ts`: Refugio del Invernadero en la escena (T-036): `createRefuge` monta las capas y animaciones del decorado de noche (estrellas, nubes, lluvia de bits, el gusano que pasa por fuera) con los niveles graficos.
 - `refugeArt.ts`: El refugio del Invernadero (T-036, LP-01): el invernadero atrincherado de noche.
+- `researchPortrait.ts`: Las fotos de las hojas pasivas de la mesa de investigacion (T-105, `researchPortraits`): la planta que queda al fusionar (dos canones) y al infundir (de fuego), recortadas sobre transparente con las texturas del juego.
 - `resistArt.ts`: Arte de la inmunidad (T-088, IE-04): el copo que se parte contra una tropa a la que el hielo no frena, en dos mitades con el borde roto en zigzag.
 - `resistView.ts`: La inmunidad en pantalla (T-088, IE-04): la primera vez que un enemigo resiste un efecto (evento `resisted`), un copo sale contra el, se parte en dos y las mitades caen, y sube la palabra "Inmune".
 - `sasserArt.ts`: Arte de Sasser, el Reinicio (T-101), jefe del brote 10, sin Phaser: los pintores de sus piezas en las tres propuestas de SS-10.
@@ -554,6 +557,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `PauseMenu.tsx`: Menu de pausa (ADR-0007): el juego queda congelado detras y desde aqui se llega a los ajustes o se sale al menu de inicio (T-011), con la partida guardada.
 - `Players.tsx`: Jugadores del aparato (T-034, ADR-0018): quien juega y la pantalla de jugadores con su avatar y la confirmacion de borrar (`PlayerChip`, `PlayersPanel`, `PlayerAvatar`, `RemovePlayer`, `PlayerNameSetting`).
 - `PowerPanel.tsx`: Panel izquierdo de los poderes (T-021): un boton por poder, con su dibujo y sus cargas.
+- `ResearchHealing.tsx`: Las hojas de las investigaciones pasivas en la mesa de Patty y Ada (T-105, `HealingSheet`): fusionar cura e infundir cura.
 - `ResearchTable.tsx`: La mesa de investigacion de Patty y Ada (T-083, `ResearchTable`): lo que investigan, cada cosa en una hoja del cuaderno de Patty clavada sobre un plano de Ada, con lo que da, "Investigar" y su precio en semillas.
 - `RotateNotice.tsx`: Aviso de girar la pantalla (ADR-0011).
 - `RoundHud.tsx`: Ronda en curso (T-007): "Ronda N de 10" con una semillita por ronda (las superadas, verdes; la actual late; la del jefe, una pantallita).

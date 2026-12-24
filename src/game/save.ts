@@ -21,6 +21,7 @@ import { isResearchList } from './core/research';
 import { isJobs } from './core/refuge';
 import { isBoxerHelp } from './core/boxerHelp';
 import { isRunners } from './core/runners';
+import { isBoost } from './core/boost';
 import { boltCapacity } from './core/gadgets';
 import { chargesAt, isLevelOf, isPowerId } from './core/powers';
 import { isCaltropsList, isWheelList } from './core/devices';
@@ -77,9 +78,10 @@ export const SAVE_KEY = 'partida';
  * ella se descartan tambien las del brote 9 sin jefe. La 37 (T-098), quien dispara cada escupitajo (`Spit.by`).
  * La 38 (T-100), el reinicio: la cuenta de Sasser con sus siluetas (`RoundState.reboot`) y quien ya se levanto una vez (`Enemy.risen`).
  * La 39 (T-101), la pelea de Sasser (`RoundState.rebootFight`); el brote 10 deja de estar en preparacion: con ella se descartan tambien
- * las del brote 10 sin jefe.
+ * las del brote 10 sin jefe. La 40 (T-105), el impulso de recolocar en disparadoras y ballestas (`Plant.boost`, `Crossbow.boost`) y en
+ * sus virotes (`Bolt.power`), y lo que duran enteros los abrojos (`Caltrops.fullMs`).
  */
-export const SAVE_VERSION = 39;
+export const SAVE_VERSION = 40;
 
 export interface SavedGame {
   readonly version: number;
@@ -274,6 +276,7 @@ function isSown(value: unknown): value is Sown {
   if (value.kind === 'mine') return isMineElement(value.element) && isNullOr(value.fuseMs, isNumber);
   if (value.kind === 'wall') return true;
   // La ballesta (T-064): su vida, que no pasa de la entera, y su recarga.
+  if (value.boost !== undefined && !isBoost(value.boost)) return false;
   if (value.kind === 'crossbow') return value.hp <= CROSSBOW.hp && isNumber(value.reloadMs);
   if (value.kind === 'ice') return isNumber(value.ms) && value.ms > 0 && isNumber(value.maxHp) && value.maxHp >= value.hp;
   if (value.kind !== 'shooter' || !isNumber(value.reloadMs) || !isInt(value.spent, 0) || !isRecord(value.shooter)) return false;
@@ -333,6 +336,7 @@ const isBolt = (value: unknown): boolean =>
   isNumber(value.x) &&
   Array.isArray(value.hits) &&
   value.hits.length < boltCapacity() &&
+  (value.power === undefined || isNumber(value.power)) &&
   value.hits.every((id) => isInt(id, 0));
 
 /** Granada del poder (T-021): su casilla, lo que le queda de vuelo y de mecha. */

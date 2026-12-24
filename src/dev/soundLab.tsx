@@ -60,6 +60,7 @@ const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
   { title: 'Melissa (T-065)', ids: ['melissaHorn', 'melissaTalk', 'melissaMark', 'melissaLand', 'melissaShield', 'melissaTakeoff', 'melissaDefeated'] },
   { title: 'Retirada de Morris (T-051)', ids: ['morrisFlee', 'morrisBurrow', 'morrisSurface', 'morrisHeal'] },
   { title: 'Cinemática de la rebelión (T-049)', ids: ['cinePage', 'cineGlitch', 'cineCharge', 'cinePrint', 'cinePowerDown', 'cineDoor'] },
+  { title: 'Curar al fusionar o infundir, e impulso de recolocar (T-105)', ids: ['plantHeal', 'plantBoost'] },
   { title: 'Arrancar (T-046)', ids: ['uproot'] },
   { title: 'Morris y la sobrecarga (T-042)', ids: ['morrisTalk', 'morrisBrood', 'morrisDefeated', 'overloadOn', 'overloadOff'] },
   { title: 'Brain (T-039)', ids: ['brainTalk', 'brainHop', 'brainLand', 'brainDefeated'] },

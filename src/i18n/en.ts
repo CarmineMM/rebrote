@@ -306,7 +306,7 @@ export const en: Dictionary = {
       label: 'Gadgets',
       names: { relocate: 'Replant', grenade: 'Grenade', iceWall: 'Ice wall', gearWheel: 'Cogwheel', caltrops: 'Caltrops' },
       help: {
-        relocate: 'Replant: move a shooter or a contraption to another tile, at full health',
+        relocate: (boost) => `Replant: move a shooter or a contraption to another tile, at full health${boost ? `, and boost whatever shoots: ${boost}` : ''}`,
         grenade: (countdown) => `Grenade: throw it at a tile; it explodes after ${countdown} and hurts everything around`,
         iceWall: (blocks, time) => `Ice wall: ${blocks} blocks that cut off the way for ${time}`,
         gearWheel: (damage) => `Cogwheel: Ada rolls it down a lane and it deals ${damage} to every enemy it crosses`,
@@ -935,7 +935,8 @@ export const en: Dictionary = {
       iceWall: 'Ice blocks that cut off the way for a while.',
     },
     stats: {
-      relocate: (charges, heal) => `${charges === 1 ? '1 use' : `${charges} uses`} per match${heal ? ` · heals ${heal}` : ''}`,
+      relocate: (charges, heal, boost) => `${charges === 1 ? '1 use' : `${charges} uses`} per match${heal ? ` · heals ${heal}` : ''}${boost ? ` · ${boost}` : ''}`,
+      boost: (rate, damage, time) => `fire rate +${rate}${damage ? ` and damage +${damage}` : ''} for ${time}`,
       grenade: (damage, radius, charges) => `Damage ${damage} · reach ${radius} · ${charges === 1 ? '1\u00a0use' : `${charges}\u00a0uses`}`,
       iceWall: (blocks, hp, time, charges) => `${blocks} blocks with ${hp} health · ${time} · ${charges === 1 ? '1\u00a0use' : `${charges}\u00a0uses`}`,
     },
@@ -976,6 +977,19 @@ export const en: Dictionary = {
       name: 'Shooters up to level 10',
       about: 'With what they learned from Melissa, your shooters grow further: in every match they level up to 10, and so does their base level in the nursery.',
       effect: (from, to) => `Level cap: from ${from} to ${to}`,
+    },
+    passive: 'Passive',
+    healing: {
+      fuse: {
+        name: 'Fusing heals',
+        about: 'When you fuse two shooters, the one that stays recovers health. No need to equip it: it works in every match you play.',
+      },
+      infuse: {
+        name: 'Infusing heals',
+        about: 'When you infuse a shooter with fire, ice or shield, it recovers health. No need to equip it: it works in every match you play.',
+      },
+      effect: (percent) => `Heals ${percent} of its health`,
+      leveled: (level) => `Level ${level}!`,
     },
     mystery: {
       name: 'Something new',
@@ -1199,6 +1213,7 @@ export const en: Dictionary = {
     infuseWithWall: 'Infuse with the wall',
     infuseWallPlus: (extra) => `Infuse: wall + ${extra}`,
     relocated: 'Replanted!',
+    boosted: 'Boosted!',
     healed: (hp) => `+${hp}`,
     pickShooter: 'Pick a shooter',
     relocateHere: 'Replant here',
@@ -1338,7 +1353,7 @@ export const en: Dictionary = {
       seeds: (count, each) => `${count} seeds of ${each}`,
       rate: 'Fire rate',
       every: (time) => `Every ${time}`,
-      shotsPerSecond: (shots) => `${shots} shots per second`,
+      shotsPerSecond: (shots) => `${shots} ${shots === '1' ? 'shot' : 'shots'} per second`,
       dps: 'Damage per second',
       burn: 'Burn',
       perSecond: (amount) => `${amount} per second`,
@@ -1495,6 +1510,7 @@ export const en: Dictionary = {
       slowed: (percent) => `Slowed by ${percent}`,
       immune: { burn: 'Immune to burning', slow: 'Immune to slowing' },
       hasted: (percent) => `Sped up +${percent}`,
+      boosted: (rate, damage, time) => `Boost: fire rate +${rate}${damage ? `, damage +${damage}` : ''} (${time} of attack)`,
       overloaded: (percent) => `Overload: +${percent}`,
       cracked: 'Cracked',
       crumbling: 'About to break!',

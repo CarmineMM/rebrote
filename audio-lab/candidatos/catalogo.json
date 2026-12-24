@@ -4727,6 +4727,79 @@
       ]
     },
     {
+      "id": "plantHeal",
+      "about": "Fusionar o infundir cura con la pasiva de la mesa (T-105): dos notas claras que suben, como un brote que revive",
+      "spec": {
+        "bus": "world",
+        "volume": 0.55,
+        "maxVoices": 2,
+        "minGapMs": 60,
+        "burst": 2,
+        "pitchJitter": 0.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/plantHeal",
+          "source": "Kenney Interface Sounds: `confirmation_002.ogg` (velocidad 1.2, -3 dB) + Kenney Interface Sounds: `drop_003.ogg` (velocidad 1.3, -6 dB, +90 ms)",
+          "seconds": 0.437
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/plantHeal/1",
+          "source": "Kenney Interface Sounds: `maximize_006.ogg` (velocidad 1.2) + Kenney Impact Sounds: `footstep_grass_003.ogg` (-8 dB)",
+          "seconds": 0.64,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/plantHeal/2",
+          "source": "Kenney Digital Audio: `powerUp2.ogg` (-4 dB)",
+          "seconds": 0.178,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "plantBoost",
+      "about": "Lo recolocado llega impulsado (T-105): un acelerón corto que sube y se queda arriba",
+      "spec": {
+        "bus": "world",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/plantBoost",
+          "source": "Kenney Digital Audio: `phaserUp5.ogg` (-5 dB) + Kenney Interface Sounds: `maximize_004.ogg` (velocidad 1.15, -2 dB, +120 ms)",
+          "seconds": 0.392
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/plantBoost/1",
+          "source": "Kenney Digital Audio: `powerUp7.ogg` (-4 dB)",
+          "seconds": 0.281,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/plantBoost/2",
+          "source": "jsfxr: receta `jumpUp` (-8 dB) + Kenney Interface Sounds: `confirmation_003.ogg` (+120 ms)",
+          "seconds": 0.437,
+          "recipes": [
+            {
+              "name": "jumpUp",
+              "code": "1111111UE2QmoXVboXukT1QL2fZNrqfaKQawBFiCtQ3W3sZG2R8nLcHTJ9vEKX7i9L4gjfxDLno2dqetn3vxpwk71NZmtcZQxwpNkpVv1KxP5YbPmoP6MB5"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "grenadeThrow",
       "about": "Lanzar la granada (T-021): un zas de alguien que la tira y un silbido que sube",
       "spec": {

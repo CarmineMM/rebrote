@@ -57,12 +57,13 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 2026 con la recomendación. Reglas en `src/game/core/devices.ts`; los valores, como PROVISIONAL en `GEAR_WHEEL`, `CALTROPS` y `DEVICES` (`src/game/config/balance/devices.ts`). Diseño en `../10-taller-y-refugio.md` ("Parte 4").
 - **Qué son (IG-03):** especiales de un uso de Ada, de madera, cuerda y metal, como los inventos de Patty pero suyos. No son artilugios: no se montan en una casilla. En el juego se dicen "ingenios" (*devices*).
 - **Se fabrican en el Taller de Ada** con engranajes, una vez y para siempre, desde que se vence a Melissa (el Taller se abre entonces). Debajo de las mejoras de la ballesta, cada uno en su chapa: dibujo, nombre, qué hace, sus números y "Fabricar" con su precio; fabricado, sus niveles y "Mejorar". No se devuelven y dos clics seguidos no cobran dos veces. Recién fabricado va a lo que se lleva si cabe, como un invento.
-- **Niveles (0.31.0, Carmine, 19 dic 2026; hasta entonces, sin niveles, IG-08):** del 1 al 5, los dos igual. Se fabrican en el 1 y se mejoran en el Taller con engranajes. Cada nivel suma un 45 % del daño de nivel 1 y el 5, un 95 %, sumando como la granada (`DEVICES.damagePerLevel`, `wheelDamage` y `caltropsDps`). Solo sube el daño: siguen trayendo 1 carga por partida, con el mismo alcance y la misma duración. Los precios de cada nivel son PROVISIONAL: los de los pasos 2 a 5 de la ballesta, 280 engranajes cada ingenio. El Taller enseña los niveles en ruedecitas, lo que da el siguiente y "Mejorar"; en el nivel 5, "Al máximo".
+- **Niveles (0.31.0, Carmine, 19 dic 2026; hasta entonces, sin niveles, IG-08):** del 1 al 5, los dos igual. Se fabrican en el 1 y se mejoran en el Taller con engranajes. Cada nivel suma un 45 % del daño de nivel 1 y el 5, un 95 %, sumando como la granada (`DEVICES.growthPerLevel`, `wheelDamage` y `caltropsDps`). Desde T-105 (Carmine, 24 dic 2026), lo que duran los abrojos crece con la misma proporción (`caltropsDurationMs`, al segundo). Lo demás no cambia: siguen trayendo 1 carga por partida, con el mismo alcance. Los precios de cada nivel son PROVISIONAL: los de los pasos 2 a 5 de la ballesta, 280 engranajes cada ingenio. El Taller enseña los niveles en ruedecitas, lo que da el siguiente y "Mejorar"; en el nivel 5, "Al máximo".
 
 | Nivel | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Rueda dentada, daño a cada enemigo | 375 | 544 | 713 | 881 | 1238 |
+| Rueda dentada, daño a cada enemigo | 675 | 979 | 1283 | 1586 | 2228 |
 | Abrojos, daño por segundo | 40 | 58 | 76 | 94 | 132 |
+| Abrojos, lo que duran | 65 s | 94 s | 124 s | 153 s | 215 s |
 | Precio de subir a él, en engranajes | — | 30 | 50 | 80 | 120 |
 
 - **Se llevan como los inventos (IG-04):** los 2 huecos de siempre, a elegir entre inventos e ingenios antes del brote; lo elegido se recuerda. Van en el mismo panel izquierdo, después de los inventos, y se lanzan igual (tocar y tocar, o arrastrar). Solo en el ataque, como la granada y el muro.
@@ -71,9 +72,9 @@ Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 20
 | Dato en el nivel 1 (IG-06, IG-07) | Rueda dentada | Abrojos | Para comparar |
 |---|---|---|---|
 | Precio | 40 engranajes | 30 engranajes | Una mejora de la ballesta, de 15 a 120 |
-| Daño | 375 a cada enemigo que cruza, una vez (0.30.19, decidido por Carmine el 19 dic 2026; antes, 150) | 40 por segundo a quien los pisa | Granada: 600 en su alcance |
+| Daño | 675 a cada enemigo que cruza, una vez (T-105, decidido por Carmine el 24 dic 2026; antes, 375 desde 0.30.19 y 150) | 40 por segundo a quien los pisa | Granada: 600 en su alcance |
 | Alcance | Su carril entero, a 4 casillas/s | Tres casillas de una columna | Muro de hielo: tres casillas, 45 s |
-| Dura | Lo que tarda en cruzar (unos 2,5 s) | 45 s | |
+| Dura | Lo que tarda en cruzar (unos 2,5 s) | 65 s (T-105, decidido por Carmine el 24 dic 2026; antes, 45 s) | |
 
 - **La rueda dentada (IG-01, IG-06):** se apunta a cualquier casilla y rueda por su carril. Ada la echa a rodar desde el camino de la izquierda; recorre el carril entero hacia la derecha y sale del jardín. A cada enemigo que cruza en el suelo le quita su daño, una vez, cuando su borde de delante pasa por el centro del enemigo. No frena, no empuja ni para a nadie, y pasa por encima de lo sembrado sin hacerle nada. Nunca sale sola: solo la lanza el jugador.
   - **La copia de un Copycat** que cae bajo la rueda nace detrás de ella: no se lleva otro golpe.
@@ -82,7 +83,7 @@ Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 20
 - **Los abrojos (IG-02, IG-07):** se tiran como el muro de hielo, apuntando a una casilla: la suya y las de arriba y abajo (en el carril de arriba o el de abajo se meten dentro del tablero). Las tres tienen que estar libres de lo sembrado, del jefe que espera en el tablero, de otros abrojos y de la escoria de Chernobyl; los enemigos no estorban: caen a sus pies.
   - A cada enemigo cuyo centro está en una de sus casillas, en el suelo y despierto, le quitan 40 por segundo en el nivel 1, sin pararlo ni frenarlo: una tropa normal (0,25 casillas/s) se lleva unos 160 al cruzar; un Brick (0,08), unos 500, entero, porque su escudo va delante, no debajo.
   - Nadie los muerde ni se para delante. Mientras están, en sus casillas no se siembra, no se monta, no se recoloca ni cabe el muro de hielo.
-  - Se gastan a los 45 s y dejan la casilla libre. Si Chernobyl funde su casilla, se funden con ella.
+  - Se gastan a los 65 s en el nivel 1 (hasta 215 s en el 5) y dejan la casilla libre. Si Chernobyl funde su casilla, se funden con ella.
   - Tienen ficha (doble clic): cuánto pinchan, cuándo se gastan y, al final, "¡Gastándose!". No tienen vida.
 - **Viajan hacia atrás** (regla 15): fabricados, se llevan a cualquier brote, también a los de antes de Melissa.
 - **Sonido:** echar a rodar la rueda (`wheelRoll`), cada golpe (`wheelHit`), tirar los abrojos (`caltropsDrop`) y cada enemigo que empieza a pisarlos (`caltropsStep`); fabricarlos en el Taller suena como mejorar (`buildCue`).
