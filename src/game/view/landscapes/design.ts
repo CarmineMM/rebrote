@@ -65,6 +65,26 @@ export interface LandscapeGrass {
   readonly tint: number;
 }
 
+/** Una ventana con luz, en coordenadas de pantalla: su esquina de arriba a la izquierda, su tamano y su color (0xrrggbb). */
+export interface LandscapeWindow {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  readonly color: number;
+}
+
+/** Una ventana habitada: con la cortina echada, que en algunas se mueve (`stirs`). */
+export interface LandscapeCurtainWindow extends LandscapeWindow {
+  readonly stirs: boolean;
+}
+
+/** Las ventanas con luz de un paisaje (T-102): las habitadas, siempre, y las de la calle que se enciende, por edificios. */
+export interface LandscapeHomes {
+  readonly lived: readonly LandscapeCurtainWindow[];
+  readonly street: ReadonlyArray<readonly LandscapeWindow[]>;
+}
+
 export interface LandscapeLife {
   /** El arbol del refugio, a la izquierda: su copa que se mece y las hojas que caen. */
   readonly tree: boolean;
@@ -74,6 +94,8 @@ export interface LandscapeLife {
   readonly lights: readonly LandscapeLight[];
   /** La torre de la IA a lo lejos, con su ojo que late; null si no se ve. */
   readonly tower: LandscapeTower | null;
+  /** Ventanas con luz de gente que vive ahi (T-102, solo la ciudad). */
+  readonly homes?: LandscapeHomes;
   /** Hierba alta que se mece (pintada con las matas de siempre, `TEX.tufts`). */
   readonly grass: readonly LandscapeGrass[];
 }

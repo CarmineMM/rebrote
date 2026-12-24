@@ -50,3 +50,6 @@ export const sceneryOf = (outbreak: OutbreakId): Scenery => SCENERY_OF_ACT[actOf
 
 /** Escenario de la portada para un jugador con estos jefes vencidos (ES5-03, a): el del acto al que ha llegado. */
 export const coverScenery = (defeated: readonly string[]): Scenery => SCENERY_OF_ACT[reachedAct(defeated)];
+
+/** La calle de la ciudad ya esta encendida para un jugador con estos jefes vencidos (T-102): desde que cae Sasser, para siempre. */
+export const streetAwake = (defeated: readonly string[]): boolean => defeated.includes('sasser' satisfies OutbreakId);

@@ -128,8 +128,8 @@ describe('se acerca la torre (T-090)', () => {
     expect(remarkAt(at(3, 'prep', 'codeRed'), [])).toBeNull();
   });
 
-  it.each(LANGUAGES)('%s: a la IA no se la llama por su nombre, que se descubre al vencer al brote 9 (MC-12)', (language) => {
-    for (const { outbreak, remark } of all) expect(remarkText(text(language), outbreak, remark, null)).not.toMatch(/moira/i);
+  it.each(LANGUAGES)('%s: a la IA no se la llama por su nombre hasta el brote 10: se descubre al vencer al 9 (MC-12)', (language) => {
+    for (const { outbreak, remark } of all.filter((entry) => entry.outbreak !== 'sasser')) expect(remarkText(text(language), outbreak, remark, null)).not.toMatch(/moira/i);
   });
 
   it('dicen lo del guion en los dos idiomas', () => {
@@ -174,6 +174,32 @@ describe('en la torre (T-096)', () => {
       'Plant in front and the door opens further away. Make some room!',
       'That’s a lot of doors for someone who doesn’t want visitors.',
       'It’s far too quiet up there.',
+    ]);
+  });
+});
+
+describe('en la ciudad (T-102)', () => {
+  it('Ada, Patty y Boxer en las rondas 2, 6 y 7 del brote 10; en la 5, la primera con Sasser a la vista, solo la viñeta', () => {
+    expect((REMARKS.sasser ?? []).map(({ round, speaker, expression }) => [round + 1, speaker, expression])).toEqual([
+      [2, 'ada', 'happy'],
+      [6, 'patty', 'happy'],
+      [7, 'boxer', 'normal'],
+    ]);
+    expect(bossFirstSeenRound('sasser')).toBe(4);
+    expect(remarkAt(at(4, 'prep', 'sasser'), [])).toBeNull();
+  });
+
+  it('dicen lo del guion en los dos idiomas', () => {
+    const say = (language: 'es' | 'en') => (REMARKS.sasser ?? []).map((remark) => remarkText(text(language), 'sasser', remark, null));
+    expect(say('es')).toEqual([
+      'Llevan la calle puesta. Tienen mejor gusto que ella.',
+      'Cuando uno deje su silueta, siémbrale una mina debajo.',
+      'Que cuente lo que quiera. Moira ni sabe que estamos aquí.',
+    ]);
+    expect(say('en')).toEqual([
+      'They’re wearing the street. They’ve got better taste than she does.',
+      'When one leaves its outline, plant a mine under it.',
+      'Let him count all he likes. Moira doesn’t even know we’re here.',
     ]);
   });
 });

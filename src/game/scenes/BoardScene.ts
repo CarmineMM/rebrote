@@ -123,7 +123,7 @@ import { MineView, mineAreaColor, mineScale } from '../view/mineView';
 import { WallView, wallScale } from '../view/wallView';
 import { PlantView, plantPlacement } from '../view/plantView';
 import { cinematicCutouts, portraitUrl } from '../view/portrait';
-import { sceneryOf } from '../view/scenery';
+import { sceneryOf, streetAwake } from '../view/scenery';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../view/quality';
 import { createSpitView, type SpitSprite } from '../view/spitView';
 import { VerseView } from '../view/verseView';
@@ -366,7 +366,7 @@ export class BoardScene extends Phaser.Scene {
     // Salir al menu o empezar otra partida: lo que sonaba en el jardin se calla (T-014).
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.stopWorld());
     // El escenario de su brote (T-054): el jardin del refugio en la defensa y afuera en el viaje. Su terreno se pinta aqui.
-    this.ambience = createAmbience(this, this.quality, { scenery: sceneryOf(this.match.outbreak) });
+    this.ambience = createAmbience(this, this.quality, { scenery: sceneryOf(this.match.outbreak), awake: streetAwake(playerProgress.read().defeated) });
     applyPostFx(this, this.quality);
     this.createCursorFeedback();
     this.fx = new Effects(this, this.quality);
@@ -1367,6 +1367,7 @@ export class BoardScene extends Phaser.Scene {
     this.won = true;
     // El jefe del brote queda vencido para siempre (T-017) y se cobran las semillas (T-020); despues se borra la guardada.
     const seeds = this.settle();
+    if (streetAwake([this.match.outbreak])) this.ambience.wakeStreet();
     this.cancelDrag();
     this.cancelPower();
     this.press = null;

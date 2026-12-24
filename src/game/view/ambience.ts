@@ -3,12 +3,13 @@
  * polen, hojas, mariposas, flores, luces de la ciudad y el suelo corrupto que late.
  * Cuanto se pinta depende del nivel grafico (ADR-0006). Es solo decorado: no toca reglas ni estado.
  *
- * Tambien lo que pide el paisaje (copa del arbol, luces, torre del ojo, matas de hierba). Su opcion `scenery` elige el
+ * Tambien lo que pide el paisaje (copa del arbol, luces, torre del ojo, ventanas con gente, matas de hierba). Su opcion `scenery` elige el
  * escenario (T-054) y `land`, otra textura del terreno ya pintada (las galerias).
  */
 import * as Phaser from 'phaser';
 import { BOARD } from '../config/balance';
 import { DEPTH, SCENERY, VIEW, WORLD, entityDepth, perspective } from './layout';
+import { addHomes } from './homes';
 import type { LandscapeGrass, LandscapeLight, LandscapeSky, LandscapeTower } from './landscapes/design';
 import type { QualityProfile } from './quality';
 import { GARDEN_SCENERY, type Scenery } from './scenery';
@@ -17,6 +18,8 @@ import { CANOPY, CORRUPTION_GLOW_AREA, LAND_TOP, TEX, TOWER_LOOK, artInv, artInv
 
 export interface Ambience {
   update(deltaMs: number): void;
+  /** Enciende la calle del paisaje, si tiene una apagada (T-102: al caer Sasser). */
+  wakeStreet(): void;
 }
 
 interface Drifter {
@@ -62,6 +65,8 @@ export interface AmbienceOptions {
    * pone la del suelo que ensena (`registerFloorLand`).
    */
   land?: string;
+  /** La calle del paisaje ya esta encendida (T-102, `streetAwake`). Sin decirlo, apagada. */
+  awake?: boolean;
 }
 
 export function createAmbience(scene: Phaser.Scene, quality: QualityProfile, options: AmbienceOptions = {}): Ambience {
@@ -79,6 +84,7 @@ export function createAmbience(scene: Phaser.Scene, quality: QualityProfile, opt
   scene.add.image(WORLD.left, LAND_TOP, land).setOrigin(0).setScale(artInvOf(land)).setDepth(DEPTH.land);
   if (life.tree) addCanopy(scene);
   addLights(scene, quality, life.lights);
+  const wakeStreet = life.homes ? addHomes(scene, quality, life.homes, options.awake ?? false) : () => undefined;
   addCorruption(scene, quality);
   if (quality.cloudShadows) drifters.push(addCloudShadow(scene));
   if (quality.wind) addWind(scene);
@@ -94,6 +100,7 @@ export function createAmbience(scene: Phaser.Scene, quality: QualityProfile, opt
   addForeground(scene, quality);
 
   return {
+    wakeStreet,
     update(deltaMs: number) {
       const step = deltaMs / 1000;
       for (const d of drifters) {

@@ -2,7 +2,7 @@
 
 Diseño del 23 dic 2026. Abre la tercera parte, "La ciudad": sitio nuevo, tropas nuevas y un jefe que reinicia la pelea. Lo construyen T-097 a T-102. Lo marcado "propuesta" está por aprobar; los números son un punto de partida.
 
-**Estado:** T-099 (0.33.7) trajo sus 8 rondas, T-100 (0.33.10), los reinicios, y T-101 (0.34.0), el jefe, con el que el brote se abre en la ruta al vencer a Nimda. Falta la llegada a la ciudad (T-102).
+**Estado:** completo desde la 0.34.2. T-099 (0.33.7) trajo sus 8 rondas, T-100 (0.33.10), los reinicios, T-101 (0.34.0), el jefe, con el que el brote se abre en la ruta al vencer a Nimda, y T-102 (0.34.2), la llegada a la ciudad.
 
 ## Idea
 
@@ -201,4 +201,4 @@ El brote entero (`src/game/sim/sasser.sim.ts`), con el mismo bot y 24 partidas p
 
 ## Decisiones
 
-SS-01 a SS-05 en T-099 (cerradas el 23 dic 2026), RE-01 a RE-05 en T-100 (cerradas el 23 dic 2026), SS-06 a SS-10 en T-101 (cerradas el 23 y el 24 dic 2026), CT-01 a CT-03 en T-098 (cerradas el 23 dic 2026), TA-02 a TA-06 en T-097, LL-01 y LL-02 en T-102.
+SS-01 a SS-05 en T-099 (cerradas el 23 dic 2026), RE-01 a RE-05 en T-100 (cerradas el 23 dic 2026), SS-06 a SS-10 en T-101 (cerradas el 23 y el 24 dic 2026), CT-01 a CT-03 en T-098 (cerradas el 23 dic 2026), TA-02 a TA-06 en T-097, LL-01 y LL-02 en T-102 (cerradas el 24 dic 2026).

@@ -26,7 +26,9 @@ export type ScriptedStoryId =
   | 'michelangeloDown'
   | 'adaTrusts'
   | 'towerArrival'
-  | 'emptyTower';
+  | 'emptyTower'
+  | 'cityArrival'
+  | 'cityLights';
 
 /**
  * Lo que cuenta Boxer del virus de verdad antes de cada jefe (T-032, VT-04): una secuencia por brote, `lore:<brote>`, con
@@ -175,6 +177,24 @@ export const STORIES = {
     { id: 'name', speaker: 'patty', expression: 'doubtful' },
     { id: 'city', speaker: 'patty', expression: 'happy', card: 'title' },
   ],
+  /**
+   * Al empezar el brote 10 (T-102): llegan a la ciudad y hay ventanas con luz amarilla, que se ven al fondo del tablero
+   * (`CITY_WINDOWS`). Queda gente, y se esconde de algo: la pregunta de Ada se queda abierta hasta los brotes 14 y 15.
+   */
+  cityArrival: [
+    { id: 'windows', speaker: 'patty', expression: 'happy' },
+    { id: 'people', speaker: 'boxer', expression: 'normal' },
+    { id: 'hiding', speaker: 'ada', expression: 'doubtful' },
+  ],
+  /**
+   * Al caer Sasser por primera vez (T-102): se enciende una calle entera y algo brilla en una azotea. Es Blaster, el jefe del
+   * brote 11: ni se le nombra ni se dice que es.
+   */
+  cityLights: [
+    { id: 'street', speaker: 'patty', expression: 'happy' },
+    { id: 'someoneCame', speaker: 'boxer', expression: 'normal' },
+    { id: 'glint', speaker: 'ada', expression: 'hurried' },
+  ],
 } as const satisfies Record<ScriptedStoryId, readonly StoryStep[]>;
 
 /** La viñeta de cada `lore:<brote>`: Boxer, con prisa, en una linea (VT-04). */
@@ -198,7 +218,8 @@ export function storyScript(id: StoryId): readonly StoryStep[] {
 /**
  * Las secuencias que salen al vencer por primera vez al jefe de cada brote, en orden. Tras Creeper, la cinematica de la
  * rebelion y luego las viñetas del nombre y del Invernadero (T-049); tras Michelangelo, la llegada de Ada (T-062); tras
- * Melissa, "Ada confia", que abre el Refugio (T-075); tras Nimda, la cinematica de la torre vacia (T-096).
+ * Melissa, "Ada confia", que abre el Refugio (T-075); tras Nimda, la cinematica de la torre vacia (T-096); tras Sasser, la
+ * calle que se enciende (T-102).
  */
 export const STORY_AFTER_BOSS: Readonly<Partial<Record<OutbreakId, readonly StoryId[]>>> = {
   creeper: ['rebellion', 'creeperDown'],
@@ -206,6 +227,7 @@ export const STORY_AFTER_BOSS: Readonly<Partial<Record<OutbreakId, readonly Stor
   michelangelo: ['michelangeloDown'],
   melissa: ['adaTrusts'],
   nimda: ['emptyTower'],
+  sasser: ['cityLights'],
 };
 
 /**
@@ -219,8 +241,8 @@ export const isCinematic = (id: StoryId): boolean => CINEMATIC_STORIES.includes(
 
 /**
  * Las secuencias que salen en la preparacion de una ronda concreta de un brote (desde 0), solo en esa ronda: la apertura
- * del brote 1, las del giro en el brote 4 (T-043), la salida del refugio en el 5 (T-057) y la llegada a la torre en el 9
- * (T-096). Una partida cargada en otra ronda no las saca.
+ * del brote 1, las del giro en el brote 4 (T-043), la salida del refugio en el 5 (T-057), la llegada a la torre en el 9
+ * (T-096) y la llegada a la ciudad en el 10 (T-102). Una partida cargada en otra ronda no las saca.
  */
 export const STORY_AT_ROUND: Readonly<Partial<Record<OutbreakId, Readonly<Record<number, StoryId>>>>> = {
   creeper: { 0: 'opening' },
@@ -228,6 +250,7 @@ export const STORY_AT_ROUND: Readonly<Partial<Record<OutbreakId, Readonly<Record
   // T-057: la cinematica de la salida del refugio abre el segundo acto, antes de todo lo de la ronda 1.
   michelangelo: { 0: 'leaving' },
   nimda: { 0: 'towerArrival' },
+  sasser: { 0: 'cityArrival' },
 };
 
 /**
@@ -283,7 +306,7 @@ export type StoryMoment =
  *   prepara), lo que cuenta Boxer del virus de verdad; si no se vio entonces (una partida guardada antes), en la
  *   preparacion de las siguientes hasta la del combate;
  * - al vencer a un jefe, lo que sale tras el (la cinematica de la rebelion y lo que cuenta Boxer tras Creeper, T-049; el
- *   final del giro con Morris, T-043; la torre vacia tras Nimda, T-096);
+ *   final del giro con Morris, T-043; la torre vacia tras Nimda, T-096; la calle encendida tras Sasser, T-102);
  * - en el Invernadero, lo de despues de un jefe que quedo sin ver (quien vencio a Creeper sin verlo, Y-06; quien vio las
  *   viñetas de Creeper antes de T-049 ve una vez la cinematica, MC-11; quien vencio a Michelangelo antes de T-062, la
  *   llegada de Ada; quien vencio a Melissa antes de T-075, "Ada confia") y lo que abre un brote ya empezado sin verlo (`STORY_CATCH_UP`: la salida del refugio, T-057, SA-04),

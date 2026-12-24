@@ -153,7 +153,7 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
 
   it('Boxer cuenta quien fue Sasser en la ronda 5 (T-099), sin decir quien lo hizo, su pais ni a quien afecto (SS-01)', () => {
     const at = (round: number, seen: string[] = []) => storiesAt({ kind: 'match', outbreak: 'sasser', round, phase: 'prep' }, seen);
-    expect([0, 1, 2, 3].flatMap((round) => at(round))).toEqual([]);
+    expect([1, 2, 3].flatMap((round) => at(round))).toEqual([]);
     expect(at(4)).toEqual(['lore:sasser']);
     expect(at(5, ['lore:sasser'])).toEqual([]);
     for (const language of LANGUAGES) {
@@ -173,8 +173,8 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
       ...['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown'],
       ...['leaving', 'lore:michelangelo', 'michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed'],
       ...['towerArrival', 'lore:nimda', 'emptyTower'],
-      // Y lo que cuenta de Sasser, en la ronda 5 del 10 (T-099).
-      'lore:sasser',
+      // En el 10, la llegada a la ciudad (T-102), lo que cuenta de Sasser en la ronda 5 (T-099) y la calle que se enciende.
+      ...['cityArrival', 'lore:sasser', 'cityLights'],
     ]);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
@@ -437,9 +437,9 @@ describe('llega Ada al caer Michelangelo (T-062)', () => {
 
   it('se vuelven a ver desde el Invernadero, al final del brote 5, con su titulo', () => {
     // Tras ellas, solo lo del brote 6, lo que cuenta Boxer de Melissa (T-065) y "Ada confia" (T-075), y lo que cuenta de
-    // Chernobyl (T-080), de Code Red (T-087) y lo del brote 9 (T-092, T-096), y lo de Sasser (T-099).
+    // Chernobyl (T-080), de Code Red (T-087) lo del brote 9 (T-092, T-096) y lo del 10 (T-099, T-102).
     const after = STORY_ORDER.slice(STORY_ORDER.indexOf('michelangeloDown'));
-    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower', 'lore:sasser']);
+    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower', 'cityArrival', 'lore:sasser', 'cityLights']);
     expect(STORY_ORDER.indexOf('michelangeloDown')).toBeGreaterThan(STORY_ORDER.indexOf('lore:michelangelo'));
     expect(replayableStories([...before, 'michelangeloDown'])).toContain('michelangeloDown');
     expect(storyTitle(text('es'), 'michelangeloDown')).toBe('Ada');
@@ -592,6 +592,63 @@ describe('la llegada a la torre y la torre vacia (T-096)', () => {
   });
 });
 
+describe('la llegada a la ciudad y la calle que se enciende (T-102)', () => {
+  const won = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed', 'nimda'];
+  const before = ['opening', 'rebellion', 'creeperDown', 'pattyGreenhouse', 'morrisDown', 'leaving', 'michelangeloDown', 'adaTrusts', 'towerArrival', 'emptyTower'];
+  const match = (round: number, phase: 'prep' | 'attack') => ({ kind: 'match', outbreak: 'sasser', round, phase }) as const;
+  const say = (language: 'es' | 'en', id: 'cityArrival' | 'cityLights', name: string | null) => STORIES[id].map((step) => stepText(text(language), id, step, name));
+
+  it('la llegada sale una vez, al empezar el brote 10: Patty, Boxer y Ada', () => {
+    expect(storiesAt(match(0, 'prep'), before)).toEqual(['cityArrival']);
+    expect(storiesAt(match(0, 'prep'), [...before, 'cityArrival'])).toEqual([]);
+    expect(storiesAt(match(0, 'attack'), before)).toEqual([]);
+    expect(storiesAt(match(1, 'prep'), before)).toEqual([]);
+    expect(STORIES.cityArrival.map((step) => step.speaker)).toEqual(['patty', 'boxer', 'ada']);
+  });
+
+  it('las del final salen al vencer a Sasser por primera vez, antes del aviso de beta', () => {
+    const victory = { kind: 'victory', outbreak: 'sasser' } as const;
+    expect(storiesAt(victory, before)).toEqual(['cityLights']);
+    expect(storiesAt(victory, [...before, 'cityLights'])).toEqual([]);
+    expect(STORIES.cityLights.map((step) => step.speaker)).toEqual(['patty', 'boxer', 'ada']);
+    expect(betaNoticeDue(victory, [...won, 'sasser'], null)).toBe(true);
+    // Con una viñeta delante, el aviso espera.
+    expect(betaNoticeShows(true, true, true)).toBe(false);
+  });
+
+  it('quien vencio a Sasser antes de que existieran las ve una vez al entrar al Invernadero; la llegada, no', () => {
+    expect(storiesAt({ kind: 'greenhouse', defeated: [...won, 'sasser'] }, before)).toEqual(['cityLights']);
+    expect(storiesAt({ kind: 'greenhouse', defeated: [...won, 'sasser'] }, [...before, 'cityLights'])).toEqual([]);
+    expect(storiesAt({ kind: 'greenhouse', defeated: won }, before)).toEqual([]);
+  });
+
+  it('las dos se vuelven a ver desde "Historia", alrededor de lo que cuenta Boxer de Sasser, con su titulo', () => {
+    expect(replayableStories([...before, 'cityLights', 'lore:sasser', 'cityArrival']).slice(-3)).toEqual(['cityArrival', 'lore:sasser', 'cityLights']);
+    expect(['cityArrival', 'cityLights'].map((id) => storyTitle(text('es'), id as 'cityArrival'))).toEqual(['Luz en las ventanas', 'Una calle entera']);
+    expect(['cityArrival', 'cityLights'].map((id) => storyTitle(text('en'), id as 'cityArrival'))).toEqual(['Light in the windows', 'A whole street']);
+  });
+
+  it('dicen lo del guion; Ada llama al jugador por su nombre y, sin el, la frase se lee bien', () => {
+    expect(say('es', 'cityArrival', 'Ana')).toEqual([
+      'Mirad esas ventanas. La luz es amarilla.',
+      'Esa luz no es de ella. Ahí vive gente.',
+      'Y llevan años con las cortinas cerradas. ¿De qué se esconden, Ana?',
+    ]);
+    expect(say('es', 'cityArrival', null)[2]).toBe('Y llevan años con las cortinas cerradas. ¿De qué se esconden?');
+    expect(say('en', 'cityArrival', 'Ana')[2]).toBe("And they've kept the curtains shut for years. What are they hiding from, Ana?");
+    expect(say('en', 'cityArrival', null)[2]).toBe("And they've kept the curtains shut for years. What are they hiding from?");
+    expect(say('es', 'cityLights', null)).toEqual([
+      '¡Se encienden! ¡Una calle entera!',
+      'Ya saben que alguien vino por ellos.',
+      'No son los únicos. Ahí arriba, en la azotea. Algo ha brillado.',
+    ]);
+  });
+
+  it.each(LANGUAGES)('%s: no se dice quien brilla en la azotea: a Blaster no se le nombra', (language) => {
+    for (const id of ['cityArrival', 'cityLights'] as const) for (const line of [storyTitle(text(language), id), ...say(language, id, null)]) expect(line).not.toMatch(/blaster/i);
+  });
+});
+
 describe('como se llama la IA (T-096, NI-01)', () => {
   /** Todos los textos de un idioma, con su clave: los fijos y los que devuelven las funciones que no piden nada raro. */
   function lines(node: unknown, path: string): [string, string][] {
@@ -602,11 +659,11 @@ describe('como se llama la IA (T-096, NI-01)', () => {
     return [];
   }
 
-  it.each(LANGUAGES)('%s: "Moira" y "admin" solo se leen en la hoja del nombre, en la torre vacia', (language) => {
+  it.each(LANGUAGES)('%s: "Moira" y "admin" no se leen antes de la hoja del nombre, en la torre vacia; despues, Boxer la llama asi (T-102)', (language) => {
     const all = lines(text(language), '');
     expect(all.length).toBeGreaterThan(500);
     const named = all.filter(([, line]) => /moira|admin/i.test(line)).map(([path]) => path);
-    expect(named).toEqual(['story.lines.emptyTower.name']);
+    expect(named).toEqual(['story.lines.emptyTower.name', 'story.remarks.sasser.count']);
     expect(all.find(([path]) => path === named[0])?.[1]).toContain('Moira');
   });
 

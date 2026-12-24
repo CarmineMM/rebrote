@@ -653,6 +653,8 @@ export const en: Dictionary = {
       adaTrusts: 'Ada trusts you',
       towerArrival: "We're here",
       emptyTower: 'The empty tower',
+      cityArrival: 'Light in the windows',
+      cityLights: 'A whole street',
     },
     loreTitle: (boss) => `The real ${boss}`,
     lore: {
@@ -770,6 +772,16 @@ export const en: Dictionary = {
         city: "The next one's right there. In the city.",
         title: 'Part three: the city',
       },
+      cityArrival: {
+        windows: 'Look at those windows. The light is yellow.',
+        people: "That light isn't hers. There are people living there.",
+        hiding: (name) => `And they've kept the curtains shut for years. What are they hiding from${name ? `, ${name}` : ''}?`,
+      },
+      cityLights: {
+        street: "They're lighting up! A whole street!",
+        someoneCame: "Now they know someone's come for them.",
+        glint: "They're not the only ones. Up there, on the roof. Something glinted.",
+      },
     },
     remarks: {
       morris: {
@@ -803,6 +815,11 @@ export const en: Dictionary = {
         makeRoom: 'Plant in front and the door opens further away. Make some room!',
         noVisitors: 'That’s a lot of doors for someone who doesn’t want visitors.',
         tooQuiet: 'It’s far too quiet up there.',
+      },
+      sasser: {
+        wearing: 'They’re wearing the street. They’ve got better taste than she does.',
+        mine: 'When one leaves its outline, plant a mine under it.',
+        count: 'Let him count all he likes. Moira doesn’t even know we’re here.',
       },
     },
     closeRemark: 'Close the comment',

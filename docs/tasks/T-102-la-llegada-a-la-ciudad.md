@@ -1,6 +1,6 @@
 # [Historia] La llegada a la ciudad: las ventanas con luz
 
-- **Estado:** Pendiente
+- **Estado:** Completada (24 dic 2026, 0.34.2)
 - **Prioridad:** Media
 - **Tamaño estimado:** S/M (orientativo)
 - **Depende de:** T-097 y T-101
@@ -25,7 +25,7 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 ## 3. Alcance
 
-**Incluye:** las viñetas de la llegada, tres comentarios y las viñetas tras vencer a Sasser; volver a verlas desde "Historia"; `04-historia.md` al día.
+**Incluye:** las viñetas de la llegada, tres comentarios y las viñetas tras vencer a Sasser; las ventanas con luz al fondo de la ciudad y la calle que se enciende (LL-02, añadido el 24 dic 2026: el escenario no tenía ninguna ventana amarilla); volver a verlas desde "Historia"; `04-historia.md` al día.
 
 **No incluye:** una cinemática; enseñar a la gente de la ciudad; el encargo a CryptoLocker (brote 11); presentar el Tirachinas (se descubre solo, decidido).
 
@@ -33,8 +33,8 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| LL-01 | El guion de abajo | Aceptar o cambiar | Aceptar | Carmine |
-| LL-02 | ¿Se ve a alguien en las ventanas? | a) No: solo luz, y una cortina que se mueve. b) Siluetas de gente | a): hasta el 14 no salen a ayudar, y la duda tira más | Carmine |
+| LL-01 | El guion de abajo | **Cerrada (24 dic 2026):** aceptado, con otra frase en la ronda 6: el comentario sale en la preparación, cuando aún no hay ninguna silueta a la vista | Cerrada | **Carmine (24 dic 2026)** |
+| LL-02 | ¿Se ve a alguien en las ventanas? | **Cerrada (24 dic 2026):** a) no: unas pocas ventanas amarillas al fondo desde la ronda 1, con la cortina echada, y alguna se mueve. Al vencer a Sasser se enciende una calle entera, y se queda encendida | Cerrada | **Carmine (24 dic 2026)** |
 
 ### Viñetas de la llegada (ronda 1, antes de todo)
 
@@ -49,7 +49,7 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 | Ronda | Quién (cara) | Español | Inglés |
 |---|---|---|---|
 | 2 | Ada (contenta) | "Llevan la calle puesta. Tienen mejor gusto que ella." | "They're wearing the street. They've got better taste than she does." |
-| 6 | Patty (contenta) | "¿Ves la silueta? Siémbrale una mina debajo." | "See the outline? Plant a mine under it." |
+| 6 | Patty (contenta) | "Cuando uno deje su silueta, siémbrale una mina debajo." | "When one leaves its outline, plant a mine under it." |
 | 7 | Boxer (normal) | "Que cuente lo que quiera. Moira ni sabe que estamos aquí." | "Let him count all he likes. Moira doesn't even know we're here." |
 
 ### Viñetas al vencer a Sasser
@@ -62,15 +62,17 @@ Hoy (comprobado el 23 dic 2026, en 0.31.9):
 
 ## 5. Criterios de aceptación
 
-- [ ] La llegada sale una vez, al empezar el brote 10, antes de los avisos de la ronda 1.
-- [ ] Los tres comentarios salen en la preparación de su ronda, una vez cada uno, sin parar el juego.
-- [ ] Las del final salen al vencer a Sasser por primera vez, antes del aviso de beta.
-- [ ] Todas se vuelven a ver desde "Historia", dentro del brote 10. Títulos propuestos: "Luz en las ventanas" y "Una calle entera".
-- [ ] Sin nombre de jugador, la frase 3 de la llegada se lee bien.
-- [ ] Textos en español e inglés (regla 6).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] La llegada sale una vez, al empezar el brote 10, antes de los avisos de la ronda 1.
+- [x] Los tres comentarios salen en la preparación de su ronda, una vez cada uno, sin parar el juego.
+- [x] Las del final salen al vencer a Sasser por primera vez, antes del aviso de beta.
+- [x] Todas se vuelven a ver desde "Historia", dentro del brote 10. Títulos propuestos: "Luz en las ventanas" y "Una calle entera".
+- [x] Sin nombre de jugador, la frase 3 de la llegada se lee bien.
+- [x] Desde la ronda 1 se ven unas pocas ventanas amarillas con la cortina echada, y alguna se mueve; no se ve a nadie (LL-02).
+- [x] Al caer Sasser se enciende una calle entera antes de que salgan las viñetas, y sigue encendida al rejugar y en la portada (LL-02).
+- [x] Textos en español e inglés (regla 6).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 

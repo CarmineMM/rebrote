@@ -69,7 +69,7 @@ describe('Boxer habla de "ustedes" (T-103)', () => {
 
   it('las reconoce: Patty y Ada, de España, siguen con ellas (TX-01)', () => {
     const paths = (speaker: CharacterId) => storyLines(speaker).filter(([, line]) => vosotros(line).length > 0).map(([path]) => path);
-    expect(paths('patty')).toEqual(['lines.morrisDown.convinced']);
+    expect(paths('patty')).toEqual(['lines.morrisDown.convinced', 'lines.cityArrival.windows']);
     expect(paths('ada')).toEqual([
       'lines.michelangeloDown.dangerous',
       'lines.michelangeloDown.joining',

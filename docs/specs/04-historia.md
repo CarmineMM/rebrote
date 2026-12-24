@@ -1,6 +1,6 @@
 # Historia y personajes
 
-Notas de la historia. Última revisión: 23 dic 2026 (el guion del brote 9 y el secreto de Boxer; antes, 22 dic, Moira y el final del viaje). El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1), y la llegada a la torre con la cinemática que lo cierra (T-096, 0.33.3). Lo lejano queda aquí anotado, sin tasks.
+Notas de la historia. Última revisión: 24 dic 2026 (la llegada a la ciudad; antes, 23 dic, el guion del brote 9 y el secreto de Boxer; 22 dic, Moira y el final del viaje). El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1), la llegada a la torre con la cinemática que lo cierra (T-096, 0.33.3) y la llegada a la ciudad (T-102, 0.34.2). Lo lejano queda aquí anotado, sin tasks.
 
 Lo marcado como "Decidido" lo dijo Carmine. Lo marcado como "Propuesta" es una idea por aprobar.
 
@@ -386,9 +386,32 @@ Notas:
 - **El 6 es el contrario del 2.1 de la rebelión:** allí la ciudad se apagaba y se volvía verde. Es la misma, con sus mismos edificios. Los barrios cercanos a la torre de la ciudad siguen en verde: esa aún está en pie.
 - **El rótulo va detrás de la frase de Patty,** en el mismo plano, con la ciudad ya despierta.
 
-### La llegada a la ciudad (propuesta, T-102)
+### La llegada a la ciudad (T-102, 0.34.2)
 
-Tres viñetas al empezar el brote 10: hay ventanas con luz amarilla y las cortinas echadas, así que queda gente, y se esconde de algo. Al vencer a Sasser se enciende una calle entera, y Ada ve brillar algo en una azotea: es Blaster, sin nombrarlo. El guion, en `../tasks/T-102-la-llegada-a-la-ciudad.md` (LL-01).
+Guion aprobado por Carmine el 24 dic 2026 (LL-01). Todo, con su versión en inglés, en `../tasks/T-102-la-llegada-a-la-ciudad.md`.
+
+**Al empezar el brote 10** ("Luz en las ventanas"):
+
+| # | Quién (cara) | Texto |
+|---|---|---|
+| 1 | Patty (contenta) | "Mirad esas ventanas. La luz es amarilla." |
+| 2 | Boxer (normal) | "Esa luz no es de ella. Ahí vive gente." |
+| 3 | Ada (dudosa) | "Y llevan años con las cortinas cerradas. ¿De qué se esconden, [nombre]?" |
+
+**Durante el brote,** tres comentarios: Ada en la ronda 2 ("Llevan la calle puesta. Tienen mejor gusto que ella."), Patty en la 6 ("Cuando uno deje su silueta, siémbrale una mina debajo.") y Boxer en la 7 ("Que cuente lo que quiera. Moira ni sabe que estamos aquí."). En la 5, Boxer cuenta quién fue Sasser.
+
+**Al vencer a Sasser** ("Una calle entera"):
+
+| # | Quién (cara) | Texto |
+|---|---|---|
+| 1 | Patty (contenta) | "¡Se encienden! ¡Una calle entera!" |
+| 2 | Boxer (normal) | "Ya saben que alguien vino por ellos." |
+| 3 | Ada (con prisa) | "No son los únicos. Ahí arriba, en la azotea. Algo ha brillado." |
+
+- **Se ve en el tablero (LL-02):** desde la ronda 1, unas pocas ventanas amarillas al fondo, con la cortina echada; alguna se mueve, pero no se ve a nadie. Al caer Sasser se enciende una calle entera, y se queda encendida.
+- **De qué se esconden** se contesta en los brotes 14 y 15, cuando ayudan.
+- **Lo que brilla es Blaster,** el jefe del brote 11: no se le nombra.
+- **Quien venció a Sasser antes de la 0.34.2** ve las del final una vez al entrar al Invernadero.
 
 ### El encargo: "Mientras tanto..." (decidido en lo grueso el 22 dic 2026)
 

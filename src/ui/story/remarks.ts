@@ -31,6 +31,9 @@ export interface Remark {
  * Y se acerca la torre (T-090): Boxer y Ada lo van notando al final del 7 y durante el 8, cuya ronda 4 es de la viñeta de
  * Boxer sobre Code Red. La de la ronda 1 del 8 es ademas una pista: el hielo no frena. El brote 9, ya en la torre (T-096):
  * Patty da la pista de las puertas en la ronda 3 y Ada y Boxer se huelen que alli no hay nadie; en la 7 habla Boxer de Nimda.
+ * El brote 10, en la ciudad (T-102): Ada se rie de lo que llevan puesto las tropas, Patty da la jugada de la mina tras el
+ * primer reinicio (en la preparacion no queda ninguna silueta: por eso habla de cuando la dejen) y Boxer dice "Moira" por
+ * primera vez en un comentario; en la 5 habla Boxer de Sasser.
  */
 export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> = {
   morris: [
@@ -63,6 +66,11 @@ export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> =
     { id: 'makeRoom', round: 2, speaker: 'patty', expression: 'happy' },
     { id: 'noVisitors', round: 4, speaker: 'ada', expression: 'doubtful' },
     { id: 'tooQuiet', round: 5, speaker: 'boxer', expression: 'normal' },
+  ],
+  sasser: [
+    { id: 'wearing', round: 1, speaker: 'ada', expression: 'happy' },
+    { id: 'mine', round: 5, speaker: 'patty', expression: 'happy' },
+    { id: 'count', round: 6, speaker: 'boxer', expression: 'normal' },
   ],
 };
 
