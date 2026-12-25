@@ -1,13 +1,13 @@
 /**
- * Una hoja de la mesa de Patty y Ada (`ResearchSheet`, T-083, T-105, T-106): una linea de investigacion (`RESEARCH_STEPS`).
+ * Una hoja de la mesa de Patty y Ada (`ResearchSheet`, T-083, T-105 a T-107): una linea de investigacion (`RESEARCH_STEPS`).
  * Lleva su dibujo, sus niveles en hojitas, lo que da ahora, lo que dara el siguiente e "Investigar" con su precio en semillas
- * y, A toda marcha, tambien en engranajes. Si el siguiente nivel pide vencer a un jefe, lo dice en vez del boton.
+ * y, algunas, tambien en engranajes. Si el siguiente nivel pide vencer a un jefe, lo dice en vez del boton.
  *
  * Las reglas son de `core/research.ts`; las fotos de las plantas las compone la escena al pedirselas (`useResearchArt`).
  */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { BASE_LEVEL, RESEARCH } from '../game/config/balance';
-import { RESEARCH_STEPS, healingOf, researchBlocker, researchGears, researchLevel, researchLevelCap, startingCoins, type ResearchId, type ResearchTrack } from '../game/core/research';
+import { RESEARCH_STEPS, carryLimit, healingOf, researchBlocker, researchGears, researchLevel, researchLevelCap, startingCoins, type ResearchId, type ResearchTrack } from '../game/core/research';
 import { EventBus, GameEvents, type NurseryArt, type ResearchArt } from '../game/EventBus';
 import type { Progress } from '../game/progress';
 import { formatPercent, type Dictionary } from '../i18n';
@@ -47,6 +47,7 @@ function effectAt(t: Dictionary, track: ResearchTrack, level: number): string {
   const steps = RESEARCH_STEPS[track].slice(0, level);
   if (track === 'shooters') return t.research.shooters.effect(capAt(level - 1), researchLevelCap(steps));
   if (track === 'coins') return t.research.coins.effect(startingCoins(steps));
+  if (track === 'backpack') return t.research.backpack.effect(carryLimit(steps));
   return track === 'throttle' ? throttleText(t, level) : t.research.heals(formatPercent(healingOf(steps, track)));
 }
 
@@ -58,6 +59,34 @@ function CoinsPile() {
         <span key={i} className="coin" />
       ))}
     </span>
+  );
+}
+
+/** La mochila de llevar mas (T-107): de lona verde, con su bolsillo, y una granada, un cubito de hielo y una rueda que asoman. */
+function Backpack() {
+  const line = { stroke: '#3b2a16', strokeWidth: 2.4, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
+  return (
+    <svg className="rtable-backpack" viewBox="0 0 100 100" focusable="false">
+      <g {...line}>
+        <path d="M38 24 Q38 8 50 8 Q62 8 62 24" fill="none" strokeWidth={5} />
+        <circle cx={33} cy={26} r={11} fill="#d8432c" />
+        <path d="M27 17 L31 11 L34 16 L39 12 L39 19" fill="#e8603f" />
+        <circle cx={30} cy={23} r={2.6} fill="#ffb0a0" stroke="none" />
+        <rect x={41} y={14} width={19} height={20} rx={4} fill="#a9e2fb" />
+        <path d="M45 19 L51 19" stroke="#ffffff" strokeWidth={3} />
+        <circle cx={69} cy={26} r={11} fill="#d9a441" strokeDasharray="5 3" strokeWidth={4} />
+        <circle cx={69} cy={26} r={8.5} fill="#e9bd62" strokeWidth={1.6} />
+        <circle cx={69} cy={26} r={2.8} fill="#3b2a16" stroke="none" />
+        <path d="M22 50 Q10 54 13 78 Q14 84 22 83 Z" fill="#8a5a2c" />
+        <path d="M78 50 Q90 54 87 78 Q86 84 78 83 Z" fill="#8a5a2c" />
+        <path d="M22 46 Q22 32 36 32 L64 32 Q78 32 78 46 L80 84 Q80 93 71 93 L29 93 Q20 93 20 84 Z" fill="#5fa347" />
+        <path d="M22 46 Q22 32 36 32 L64 32 Q78 32 78 46 L78 50 Q50 64 22 50 Z" fill="#7cc25c" />
+        <rect x={32} y={66} width={36} height={20} rx={6} fill="#4d8c39" />
+        <path d="M32 73 L68 73" strokeWidth={2} />
+        <path d="M46 52 L46 62 L54 62 L54 52" fill="#d9a441" />
+        <path d="M30 39 Q36 36 44 37" fill="none" stroke="#c4ee9f" strokeWidth={3} />
+      </g>
+    </svg>
   );
 }
 
@@ -79,7 +108,7 @@ export function ResearchSheet({ track, index, progress, nursery, photos, cheer, 
   const level = researchLevel(progress.research, track);
   const next = steps[level] ?? null;
   const name = researchName(t, track, level);
-  const passive = track === 'fuse' || track === 'infuse' || track === 'coins';
+  const passive = track !== 'shooters' && track !== 'throttle';
   const blocker = next ? researchBlocker(progress, next) : null;
   const gears = next ? researchGears(next) : 0;
 
@@ -87,7 +116,10 @@ export function ResearchSheet({ track, index, progress, nursery, photos, cheer, 
   let badge: ReactNode = null;
   if (track === 'coins') art = <CoinsPile />;
   else if (track === 'throttle') art = <PowerIcon power="fullThrottle" />;
-  else {
+  else if (track === 'backpack') {
+    art = <Backpack />;
+    badge = <span className="rtable-badge">{carryLimit(steps.slice(0, level + 1))}</span>;
+  } else {
     const cap = capAt(Math.min(level + 1, steps.length));
     const src = track === 'shooters' ? nursery?.[cap] : photos?.[track];
     art = src && <img className="rtable-photo" src={src} alt="" width={200} height={200} draggable={false} />;

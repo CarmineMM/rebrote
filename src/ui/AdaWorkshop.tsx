@@ -8,9 +8,10 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { buildCue, workshopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
 import { boltDamage } from '../game/core/gadgets';
-import { DEVICES, POWERS } from '../game/config/balance';
+import { DEVICES } from '../game/config/balance';
 import { caltropsDps, caltropsDurationMs, wheelDamage } from '../game/core/devices';
 import { DEVICE_IDS, type DeviceId } from '../game/core/powers';
+import { carryLimit } from '../game/core/research';
 import {
   buildBlocker,
   devicePrice,
@@ -135,7 +136,7 @@ export function AdaWorkshop({ progress, onUpgrade, onBuild, onUpgradeDevice }: A
         </ul>
       </div>
       <h3 className="plab-group wshop-group">{t.workshop.devices.title}</h3>
-      <p className="plab-hint wshop-devices-hint">{t.workshop.devices.hint(POWERS.maxCarried)}</p>
+      <p className="plab-hint wshop-devices-hint">{t.workshop.devices.hint(carryLimit(progress.research))}</p>
       <ul className="wshop-devices">
         {DEVICE_IDS.map((id, i) => (
           <DeviceOffer key={id} id={id} index={i + 2} progress={progress} cheer={cheer?.id === id ? cheer : null} onAct={() => actDevice(id)} />

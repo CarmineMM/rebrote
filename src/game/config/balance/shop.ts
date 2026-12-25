@@ -37,8 +37,12 @@ export const BASE_LEVEL = {
   roundTo: 100,
 } as const;
 
-/** Lo que comparten los niveles de las monedas de inicio (T-106): cada uno cuesta lo mismo y estan desde que se abre la mesa. */
+/**
+ * Lo que comparten los niveles de las monedas de inicio (T-106): cada uno cuesta lo mismo y estan desde que se abre la mesa. Del 5
+ * en adelante (T-107, Carmine, 25 dic 2026) piden ademas engranajes, los que valen sus 10.000 semillas.
+ */
 const COINS_STEP = { price: 10_000, after: 'melissa' } as const;
+const LATE_COINS_STEP = { ...COINS_STEP, gears: 300 } as const;
 
 /** Lo que comparten los niveles de A toda marcha (T-106): estan desde que se abre la mesa. */
 const THROTTLE_STEP = { after: 'melissa' } as const;
@@ -60,6 +64,9 @@ const THROTTLE_STEP = { after: 'melissa' } as const;
  * A toda marcha (T-106, Carmine, 25 dic 2026): el poder, que se lleva al brote como un invento (`FULL_THROTTLE`, lo que da). Cada
  * nivel cuesta 10.000 semillas y 300 engranajes mas que el anterior: 150.000 y 4500 los cinco. Los engranajes salen de lo que
  * da el Refugio por el mismo trabajo: 95 semillas o 3 engranajes por superviviente y ronda, 10.000 por unos 316.
+ *
+ * La mochila (T-107, Carmine, 25 dic 2026), otra pasiva: `carry`, cuantos inventos, ingenios y A toda marcha se llevan al brote,
+ * en vez de los `POWERS.maxCarried`.
  */
 export const RESEARCH = {
   level10: { price: 5000, after: 'melissa', levelCap: 10 },
@@ -72,12 +79,14 @@ export const RESEARCH = {
   startCoins2: { ...COINS_STEP, coins: 200, needs: 'startCoins1' },
   startCoins3: { ...COINS_STEP, coins: 300, needs: 'startCoins2' },
   startCoins4: { ...COINS_STEP, coins: 400, needs: 'startCoins3' },
-  startCoins5: { ...COINS_STEP, coins: 500, needs: 'startCoins4' },
-  startCoins6: { ...COINS_STEP, coins: 600, needs: 'startCoins5' },
-  startCoins7: { ...COINS_STEP, coins: 700, needs: 'startCoins6' },
-  startCoins8: { ...COINS_STEP, coins: 800, needs: 'startCoins7' },
-  startCoins9: { ...COINS_STEP, coins: 900, needs: 'startCoins8' },
-  startCoins10: { ...COINS_STEP, coins: 1000, needs: 'startCoins9' },
+  startCoins5: { ...LATE_COINS_STEP, coins: 500, needs: 'startCoins4' },
+  startCoins6: { ...LATE_COINS_STEP, coins: 600, needs: 'startCoins5' },
+  startCoins7: { ...LATE_COINS_STEP, coins: 700, needs: 'startCoins6' },
+  startCoins8: { ...LATE_COINS_STEP, coins: 800, needs: 'startCoins7' },
+  startCoins9: { ...LATE_COINS_STEP, coins: 900, needs: 'startCoins8' },
+  startCoins10: { ...LATE_COINS_STEP, coins: 1000, needs: 'startCoins9' },
+  backpack1: { price: 8000, after: 'melissa', carry: 3 },
+  backpack2: { price: 20_000, gears: 900, after: 'melissa', carry: 4, needs: 'backpack1' },
   fullThrottle1: { ...THROTTLE_STEP, price: 10_000, gears: 300 },
   fullThrottle2: { ...THROTTLE_STEP, price: 20_000, gears: 600, needs: 'fullThrottle1' },
   fullThrottle3: { ...THROTTLE_STEP, price: 30_000, gears: 900, needs: 'fullThrottle2' },

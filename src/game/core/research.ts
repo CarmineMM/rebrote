@@ -3,13 +3,14 @@
  * semillas (y engranajes, si los pide) y para siempre. Van por lineas (`RESEARCH_STEPS`), cada nivel una investigacion:
  * - `shooters`: las disparadoras y el vivero suben hasta el nivel 10 y, desde el tercer acto, el 15 (T-106).
  * - `fuse` e `infuse` (T-105) y `coins` (T-106), las pasivas: fusionar e infundir curan, y se empieza con mas monedas.
+ * - `backpack` (T-107), otra pasiva: se llevan mas inventos e ingenios a cada brote.
  * - `throttle` (T-106): A toda marcha, el poder, que se lleva al brote como un invento (`throttle.ts`).
  *
  * La mesa se abre con el Taller, al vencer a Melissa (`RESEARCH`), y cada investigacion pide su brote vencido (`after`).
  * Las reglas son puras, como las de la tienda (`shop.ts`): reciben lo que tiene el jugador y devuelven lo nuevo, o lo mismo
  * si no se puede (dos clics seguidos nunca cobran dos veces).
  */
-import { RESEARCH } from '../config/balance';
+import { POWERS, RESEARCH } from '../config/balance';
 
 export type ResearchId = keyof typeof RESEARCH;
 
@@ -37,7 +38,7 @@ export function isResearched(research: readonly ResearchId[], id: ResearchId): b
   return research.includes(id);
 }
 
-/** Engranajes que pide `id`, ademas de las semillas (T-106): solo A toda marcha. */
+/** Engranajes que pide `id`, ademas de las semillas: A toda marcha (T-106), la mochila de 4 y las monedas de inicio desde el nivel 5 (T-107). */
 export function researchGears(id: ResearchId): number {
   const step = RESEARCH[id];
   return 'gears' in step ? step.gears : 0;
@@ -81,6 +82,7 @@ export const RESEARCH_STEPS = {
     'startCoins9',
     'startCoins10',
   ],
+  backpack: ['backpack1', 'backpack2'],
   throttle: ['fullThrottle1', 'fullThrottle2', 'fullThrottle3', 'fullThrottle4', 'fullThrottle5'],
 } as const satisfies Record<string, readonly ResearchId[]>;
 
@@ -121,6 +123,12 @@ export function healingOf(research: readonly ResearchId[], act: HealingAct): num
 export function startingCoins(research: readonly ResearchId[]): number {
   const level = researchLevel(research, 'coins');
   return level === 0 ? 0 : RESEARCH[RESEARCH_STEPS.coins[level - 1]].coins;
+}
+
+/** Cuantos se llevan a un brote, entre inventos, ingenios y A toda marcha (O-02): 2 y, con la mochila (T-107), 3 o 4. */
+export function carryLimit(research: readonly ResearchId[]): number {
+  const level = researchLevel(research, 'backpack');
+  return level === 0 ? POWERS.maxCarried : RESEARCH[RESEARCH_STEPS.backpack[level - 1]].carry;
 }
 
 /** ¿Es una lista de investigaciones que existe? Sin repetidas. */

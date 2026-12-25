@@ -15,6 +15,7 @@ import {
   isResearched,
   nextResearch,
   researchBlocker,
+  carryLimit,
   researchGears,
   researchLevel,
   researchLevelCap,
@@ -167,6 +168,25 @@ describe('las lineas de la mesa (T-106, Carmine, 25 dic 2026)', () => {
       const balance = (research: readonly ResearchId[]) => createMatch(undefined, 0, outbreak, false, undefined, 1, [], undefined, undefined, research).balance;
       expect([balance([]), balance(steps.slice(0, 1)), balance(steps)]).toEqual([start, start + 100, start + 1000]);
     }
+  });
+
+  it('las monedas de inicio piden ademas engranajes del nivel 5 en adelante, los que valen sus semillas (T-107)', () => {
+    expect(RESEARCH_STEPS.coins.map(researchGears)).toEqual([0, 0, 0, 0, 300, 300, 300, 300, 300, 300]);
+    // La misma equivalencia que A toda marcha: 10.000 semillas, 300 engranajes.
+    expect(researchGears('startCoins5') / RESEARCH.startCoins5.price).toBe(researchGears('fullThrottle1') / RESEARCH.fullThrottle1.price);
+    const four = { ...wallet(10_000, ['melissa'], 299), research: RESEARCH_STEPS.coins.slice(0, 4) };
+    expect(researchBlocker(four, 'startCoins5')).toBe('gears');
+    expect(doResearch({ ...four, gears: 300 }, 'startCoins5')).toMatchObject({ seeds: 0, gears: 0 });
+  });
+
+  it('la mochila: 3 por 8000 semillas y 4 por 20.000 y 900 engranajes, desde que se abre la mesa (T-107)', () => {
+    expect([[], ['backpack1'], ['backpack1', 'backpack2'], ['backpack2']].map((done) => carryLimit(done as ResearchId[]))).toEqual([2, 3, 4, 2]);
+    expect(researchBlocker(wallet(8000, []), 'backpack1')).toBe('locked');
+    const one = doResearch(wallet(28_000, ['melissa'], 900), 'backpack1');
+    expect(one).toMatchObject({ seeds: 20_000, gears: 900, research: ['backpack1'] });
+    expect(researchBlocker(wallet(20_000, ['melissa'], 900), 'backpack2')).toBe('locked');
+    expect(researchBlocker({ ...one, gears: 899 }, 'backpack2')).toBe('gears');
+    expect(doResearch(one, 'backpack2')).toMatchObject({ seeds: 0, gears: 0, research: ['backpack1', 'backpack2'] });
   });
 
   it('A toda marcha: el nivel n cuesta 10.000 n semillas y 300 n engranajes, y se pagan los dos', () => {

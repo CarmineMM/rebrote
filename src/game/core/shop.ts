@@ -6,7 +6,7 @@
  * - **Mejorarlo** sube su nivel hasta `POWER_LEVELS.max` (lo que da cada nivel esta en `powers.ts`). Subir al nivel N cuesta
  *   `SHOP.upgradePerLevel` x N, y el doble en los niveles con premio.
  * - **Nada se devuelve** (T-03) y nada se compra dos veces.
- * - **Lo que se lleva** al siguiente brote (T-04) se elige antes de empezarlo, como mucho `POWERS.maxCarried` (O-02). Se
+ * - **Lo que se lleva** al siguiente brote (T-04) se elige antes de empezarlo, como mucho 2 (O-02) o, con la mochila, 4 (`carryLimit`, T-107). Se
  *   recuerda para el siguiente; un poder recien comprado entra solo si cabe. Desde T-081 (IG-04) se elige entre los inventos
  *   y los ingenios de Ada que se tienen (`Wallet.devices`, que se fabrican en su Taller: `workshop.ts`), y desde T-106,
  *   tambien A toda marcha, si se investigo en la mesa (`Wallet.research`).
@@ -14,7 +14,7 @@
  * Las reglas son puras: reciben lo que tiene el jugador (`Wallet`, parte de su progreso) y devuelven lo nuevo. Si algo no se
  * puede, devuelven lo mismo: dos clics seguidos nunca cobran dos veces ni dejan el saldo en negativo.
  */
-import { POWER_LEVELS, POWERS, SHOP } from '../config/balance';
+import { POWER_LEVELS, SHOP } from '../config/balance';
 import {
   INVENTION_IDS,
   POWER_IDS,
@@ -28,7 +28,7 @@ import {
   type InventionId,
   type PowerId,
 } from './powers';
-import { doResearch, researchLevel, type ResearchId, type ResearchWallet } from './research';
+import { carryLimit, doResearch, researchLevel, type ResearchId, type ResearchWallet } from './research';
 import { isGreenhouseOpen } from './route';
 
 /** Ingenios fabricados y su nivel, del 1 al `DEVICES.maxLevel` (0.31.0). */
@@ -46,7 +46,7 @@ export interface Wallet {
   readonly research: readonly ResearchId[];
   /**
    * Los que se llevan al siguiente brote, inventos e ingenios, en el orden del panel: solo los que se tiene y como mucho
-   * `POWERS.maxCarried`.
+   * los que caben (`carryLimit`).
    */
   readonly carried: readonly PowerId[];
 }
@@ -125,7 +125,7 @@ export const inPanelOrder = (ids: readonly PowerId[]): PowerId[] => POWER_IDS.fi
 export function buyPower<W extends Wallet>(wallet: W, id: InventionId): W {
   const price = nextPowerPrice(wallet);
   if (buyBlocker(wallet, id) !== null || price === null) return wallet;
-  const carried = wallet.carried.length < POWERS.maxCarried ? inPanelOrder([...wallet.carried, id]) : wallet.carried;
+  const carried = wallet.carried.length < carryLimit(wallet.research) ? inPanelOrder([...wallet.carried, id]) : wallet.carried;
   return { ...wallet, seeds: wallet.seeds - price, powers: { ...wallet.powers, [id]: 1 }, carried };
 }
 
@@ -142,7 +142,7 @@ export type CarryBlocker = 'not-owned' | 'full';
 export function carryBlocker(wallet: Wallet, id: PowerId): CarryBlocker | null {
   if (ownedLevel(wallet, id) === null) return 'not-owned';
   if (wallet.carried.includes(id)) return null;
-  return wallet.carried.length >= POWERS.maxCarried ? 'full' : null;
+  return wallet.carried.length >= carryLimit(wallet.research) ? 'full' : null;
 }
 
 /** Lleva o deja el poder `id` en el siguiente brote. Lo que no se puede llevar (no lo tiene o no cabe) devuelve lo mismo. */
@@ -195,9 +195,9 @@ export function sanitizeOwned(value: unknown): Partial<Record<InventionId, numbe
 
 /**
  * Los que se llevan, de lo guardado: solo los que se tienen (inventos, ingenios, T-081, o A toda marcha, T-106), sin repetir,
- * en el orden del panel y como mucho el maximo.
+ * en el orden del panel y como mucho los que caben con lo investigado.
  */
 export function sanitizeCarried(value: unknown, owned: Omit<Wallet, 'seeds' | 'carried'>): PowerId[] {
   const listed: unknown[] = Array.isArray(value) ? value : [];
-  return inPanelOrder(listed.filter((id): id is PowerId => isPowerId(id) && ownedLevel(owned, id) !== null)).slice(0, POWERS.maxCarried);
+  return inPanelOrder(listed.filter((id): id is PowerId => isPowerId(id) && ownedLevel(owned, id) !== null)).slice(0, carryLimit(owned.research));
 }

@@ -14,6 +14,8 @@ Pasivas e impulso (T-105): las investigaciones que curan en `research.ts` (`HEAL
 
 A toda marcha y lo demás de T-106: las reglas del poder en `throttle.ts` (`fullThrottleAt`, `throttleBlocker`, `goFullThrottle`, `wearThrottle`, `isThrottle`), con sus valores en `FULL_THROTTLE` (`balance/powers.ts`); la cadencia y el daño se suman a los del impulso en `boost.ts` (`boostedRate`, `boostedDamage`) y el tiempo lo gasta `stepCombat` (`MatchState.throttle`, `SAVE_VERSION` 41). Su nivel sale de lo investigado (`Wallet.research`, `shop.ts`). Cada hoja de la mesa es una línea de `RESEARCH_STEPS` (`research.ts`). El vivero cambia de curva en el 6 (`BASE_LEVEL.later`). El daño de la rueda y los abrojos, en compuesto, en `devices.ts`; el del virote, en `WORKSHOP.bolt`.
 
+Mochila más grande (T-107): cuántos se llevan lo dice `carryLimit` (`research.ts`), con `POWERS.maxCarried` sin investigar y `carry` de `RESEARCH` después; lo usan `carryBlocker`, `buyPower`, `sanitizeCarried` (`shop.ts`) y `buildDevice` (`workshop.ts`). La forma de lo guardado no cambia.
+
 Nivel base (T-023): comprarlo y sus precios en `baseLevel.ts` (`nextBaseStep`, `baseLevelBlocker`, `buyBaseLevel`), con los valores en `BASE_LEVEL` de `balance.ts`; la partida lo lleva en `MatchState.baseLevel` y `playCard` siembra la disparadora en ese nivel.
 
 Saldo, siembra, infusión y ocupación de casillas están en `src/game/core/match.ts`: qué pasa al soltar una carta en una casilla lo dice `cardPlay` y lo aplica `playCard`. Una casilla puede tener una disparadora o una mina (`Sown`); la recompensa por enemigo y la moneda soltada, en `src/game/core/economy.ts`. Los valores están en `ECONOMY` de `balance.ts`.

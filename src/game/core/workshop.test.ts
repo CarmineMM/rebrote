@@ -156,7 +156,7 @@ describe('Taller de Ada: lo guardado', () => {
 });
 
 describe('Taller de Ada: los ingenios (T-081)', () => {
-  const devices = (gears: number, owned: DeviceWallet['devices'] = {}, carried: DeviceWallet['carried'] = []): DeviceWallet => ({ gears, devices: owned, carried });
+  const devices = (gears: number, owned: DeviceWallet['devices'] = {}, carried: DeviceWallet['carried'] = []) => ({ gears, devices: owned, carried, research: [] as DeviceWallet['research'] });
 
   it('cuestan lo suyo en engranajes (IG-06, IG-07)', () => {
     expect(devicePrice('gearWheel')).toBe(GEAR_WHEEL.price);
@@ -166,15 +166,16 @@ describe('Taller de Ada: los ingenios (T-081)', () => {
   it('se fabrican una vez y no se devuelven; sin engranajes, no', () => {
     expect(buildBlocker(devices(CALTROPS.price - 1), 'caltrops')).toBe('gears');
     const built = buildDevice(devices(100), 'caltrops');
-    expect(built).toEqual({ gears: 100 - CALTROPS.price, devices: { caltrops: 1 }, carried: ['caltrops'] });
+    expect(built).toEqual({ gears: 100 - CALTROPS.price, devices: { caltrops: 1 }, carried: ['caltrops'], research: [] });
     expect(buildBlocker(built, 'caltrops')).toBe('owned');
     expect(buildDevice(built, 'caltrops')).toBe(built);
   });
 
-  it('van a lo que se lleva solo si cabe (POWERS.maxCarried)', () => {
+  it('van a lo que se lleva solo si cabe (`carryLimit`)', () => {
     const full = devices(100, {}, ['grenade', 'iceWall']);
     expect(buildDevice(full, 'gearWheel').carried).toEqual(['grenade', 'iceWall']);
     expect(buildDevice(devices(100, {}, ['grenade']), 'gearWheel').carried).toEqual(['grenade', 'gearWheel']);
+    expect(buildDevice({ ...full, research: ['backpack1'] }, 'gearWheel').carried).toEqual(['grenade', 'iceWall', 'gearWheel']);
   });
 
   it('se mejoran hasta el nivel 5: cada nivel cuesta lo que su paso de la ballesta (0.31.0)', () => {
@@ -182,7 +183,7 @@ describe('Taller de Ada: los ingenios (T-081)', () => {
     let wallet = devices(300, { caltrops: 1 });
     expect(nextDeviceLevel(wallet, 'caltrops')).toEqual({ level: 2, cost: 30 });
     for (let level = 2; level <= 5; level++) wallet = upgradeDevice(wallet, 'caltrops');
-    expect(wallet).toEqual({ gears: 300 - 280, devices: { caltrops: 5 }, carried: [] });
+    expect(wallet).toEqual({ gears: 300 - 280, devices: { caltrops: 5 }, carried: [], research: [] });
     expect(deviceUpgradeBlocker(wallet, 'caltrops')).toBe('max-level');
     expect(upgradeDevice(wallet, 'caltrops')).toBe(wallet);
   });

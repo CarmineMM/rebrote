@@ -208,13 +208,13 @@ export const NIMDA_PLAN: readonly NimdaRound[] = [
     ],
   },
   {
-    // La escolta de Nimda: ocho acorazados y dos Copycat, de nivel 9 (`ESCORT_LEVEL`). Luego entra el y abre sus cinco puertas, marcadas
+    // La escolta de Nimda: siete acorazados y dos Copycat (T-107; antes, ocho), de nivel 9 (`ESCORT_LEVEL`). Luego entra el y abre sus cinco puertas, marcadas
     // desde la preparacion (T-094, `BOSS_AT_MS`): lo demas lo sueltan ellas (`NIMDA`).
     doors: { count: 5, col: NIMDA.columns[0], byBoss: true, waves: [] },
     right: [
       { atMs: 4_000, kind: 'armored', lanes: ALL },
       { atMs: 12_000, kind: 'copycat', lanes: SIDES },
-      { atMs: 18_000, kind: 'armored', lanes: CENTER },
+      { atMs: 18_000, kind: 'armored', lanes: INNER },
     ],
   },
 ];

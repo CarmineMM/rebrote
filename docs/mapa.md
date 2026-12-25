@@ -563,7 +563,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `PauseMenu.tsx`: Menu de pausa (ADR-0007): el juego queda congelado detras y desde aqui se llega a los ajustes o se sale al menu de inicio (T-011), con la partida guardada.
 - `Players.tsx`: Jugadores del aparato (T-034, ADR-0018): quien juega y la pantalla de jugadores con su avatar y la confirmacion de borrar (`PlayerChip`, `PlayersPanel`, `PlayerAvatar`, `RemovePlayer`, `PlayerNameSetting`).
 - `PowerPanel.tsx`: Panel izquierdo de los poderes (T-021): un boton por poder, con su dibujo y sus cargas.
-- `ResearchSheet.tsx`: Una hoja de la mesa de Patty y Ada (`ResearchSheet`, T-083, T-105, T-106): una linea de investigacion (`RESEARCH_STEPS`).
+- `ResearchSheet.tsx`: Una hoja de la mesa de Patty y Ada (`ResearchSheet`, T-083, T-105 a T-107): una linea de investigacion (`RESEARCH_STEPS`).
 - `ResearchTable.tsx`: La mesa de investigacion de Patty y Ada (T-083, `ResearchTable`): lo que investigan, cada linea en una hoja del cuaderno de Patty clavada sobre un plano de Ada (`ResearchSheet`).
 - `RotateNotice.tsx`: Aviso de girar la pantalla (ADR-0011).
 - `RoundHud.tsx`: Ronda en curso (T-007): "Ronda N de 10" con una semillita por ronda (las superadas, verdes; la actual late; la del jefe, una pantallita).

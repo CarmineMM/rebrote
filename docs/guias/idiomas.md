@@ -86,6 +86,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Pasiva; impulso, impulsada (T-105) | Passive; boost, boosted |
   | A toda marcha (T-106) | Full Throttle |
   | Monedas de inicio (T-106) | Starting coins |
+  | Mochila más grande (T-107) | Bigger backpack |
   | Curar al fusionar, curar al infundir (T-106) | Heal on fusing, heal on infusing |
   | Cuerda y virote (las mejoras de la ballesta, T-073) | String and bolt |
   | Refugio; supervivientes; sitio; oficio, puesto; descansar, "de camino" (T-075) | Refuge; survivors; room; job, spot; resting, "on the way" |

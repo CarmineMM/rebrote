@@ -1001,6 +1001,11 @@ export const en: Dictionary = {
       about: 'You start every match with more coins to plant with. No need to equip it: it works in every outbreak.',
       effect: (coins) => `+${coins} coins at the start`,
     },
+    backpack: {
+      name: 'Bigger backpack',
+      about: 'You take more gadgets and devices to every outbreak. No need to equip it: it works in every match you play.',
+      effect: (max) => `Up to ${max} per outbreak`,
+    },
     throttle: {
       about: 'Everything that shoots, crossbows included, hits harder and fires faster. You take it to the outbreak like a gadget: one use per match.',
       effect: (damage, rate, time) => `Damage +${damage} and fire rate +${rate} for ${time}`,

@@ -12,9 +12,10 @@
  * y para siempre y se llevan al brote como los inventos (`Wallet.carried`, IG-04). Desde 0.31.0 tienen niveles, del 1 al
  * `DEVICES.maxLevel`, que se pagan aqui tambien con engranajes (`upgradeDevice`).
  */
-import { CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, POWERS, WORKSHOP } from '../config/balance';
+import { CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, WORKSHOP } from '../config/balance';
 import type { GadgetKind } from './gadgets';
 import { DEVICE_IDS, isLevelOf, type DeviceId, type PowerId } from './powers';
+import { carryLimit, type ResearchId } from './research';
 import { inPanelOrder, type Devices } from './shop';
 
 /** Las mejoras que hay: la cuerda y el virote de la ballesta. */
@@ -118,6 +119,8 @@ export interface DeviceWallet {
   readonly gears: number;
   readonly devices: Devices;
   readonly carried: readonly PowerId[];
+  /** Lo investigado en la mesa: de ahi sale cuantos se llevan (`carryLimit`, T-107). */
+  readonly research: readonly ResearchId[];
 }
 
 /** Lo que cuesta fabricar el ingenio `id`, en engranajes (IG-06, IG-07). */
@@ -139,7 +142,7 @@ export function buildBlocker(wallet: DeviceWallet, id: DeviceId): BuildBlocker |
  */
 export function buildDevice<W extends DeviceWallet>(wallet: W, id: DeviceId): W {
   if (buildBlocker(wallet, id) !== null) return wallet;
-  const carried = wallet.carried.length < POWERS.maxCarried ? inPanelOrder([...wallet.carried, id]) : wallet.carried;
+  const carried = wallet.carried.length < carryLimit(wallet.research) ? inPanelOrder([...wallet.carried, id]) : wallet.carried;
   return { ...wallet, gears: wallet.gears - devicePrice(id), devices: { ...wallet.devices, [id]: 1 }, carried };
 }
 

@@ -6,9 +6,9 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { shopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
-import { POWER_LEVELS, POWERS } from '../game/config/balance';
+import { POWER_LEVELS } from '../game/config/balance';
 import { baseLevelBlocker, baseLevelReach, nextBaseStep } from '../game/core/baseLevel';
-import { isResearchTableOpen } from '../game/core/research';
+import { carryLimit, isResearchTableOpen } from '../game/core/research';
 import { isMilestoneLevel, levelBonus, levelStepBonus } from '../game/core/plants';
 import { INVENTION_IDS, chargesAt, grenadeAt, iceWallAt, isPowerMilestone, relocateAt, type InventionId, type PowerId } from '../game/core/powers';
 import { buyBlocker, nextPowerPrice, nextUpgrade, ownedLevel, upgradeBlocker } from '../game/core/shop';
@@ -116,7 +116,7 @@ export function PattyLab({ progress, art, onBuy, onUpgrade, onBuyBaseLevel }: Pa
   return (
     <section className="plab" aria-label={t.shop.title}>
       <h2 className="plab-title">{t.shop.title}</h2>
-      <p className="plab-hint">{t.shop.hint(POWERS.maxCarried)}</p>
+      <p className="plab-hint">{t.shop.hint(carryLimit(progress.research))}</p>
       <h3 className="plab-group">{t.hud.powers.label}</h3>
       <ul className="plab-shelf">
         {INVENTION_IDS.map((id, i) => (

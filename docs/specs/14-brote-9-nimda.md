@@ -53,7 +53,7 @@ Las de los brotes 1 a 7, con su propio color (`recruits`): Tinta negra (NI-04, e
 | 5 | El Skipper salta por encima de lo adelantado | 29 | 5, 6 y algún 7 | 12 | 3, en la 6 |
 | 6 | Un Brick por la derecha tapa su carril; puertas en los otros cuatro | 32 | 5 a 7 | 16 | 4, en la 5 |
 | 7 | **Nimda se asoma.** Las cinco puertas a la vez | 39 | 5 a 8 | 25 | 5, en la 5 |
-| 8 | Escolta y Nimda | 10 | **9**; las que sueltan sus puertas, 5 a 8 | las suyas | 5, desde la 7 |
+| 8 | Escolta y Nimda | 9 (10 hasta T-107) | **9**; las que sueltan sus puertas, 5 a 8 | las suyas | 5, desde la 7 |
 
 Son las cantidades del juego (`NIMDA_PLAN`, T-092). Quién sale en cada una, en el mismo archivo: cada ronda dice por separado lo de las puertas y lo de la derecha. Las copias de los Copycat son del 2 al 4 (NI-05).
 
@@ -104,9 +104,9 @@ El guion del juego con sus puertas, todavía sin jefe. 24 partidas por caso. Dos
 - Con cada puerta cerrada, las que quedan se abren una columna más cerca.
 - Sin puertas, sale. A pie, enfadado y hacia el jardín. Si cruza, se pierde.
 
-**Sus números (NI-08 y NI-09, PROVISIONAL).** 44.000 de vida, 48.400 con la fuerza de todos (0.35.1; antes, 55.000). Cada puerta cuesta 6.880 (7.568) y los últimos 9.600 (10.560) son a pie. Las puertas en las que no está sueltan una tropa cada 2,8 s, del nivel 5 al 8, por turnos: Copycat, escupidor, Copycat, acorazado. Las reglas enteras, en `mecanicas/jefes.md`.
+**Sus números (NI-08 y NI-09, PROVISIONAL).** 44.000 de vida, 48.400 con la fuerza de todos (0.35.1; antes, 55.000). Cada puerta cuesta 6.880 (7.568) y los últimos 9.600 (10.560) son a pie. Las puertas en las que no está sueltan una tropa cada 3,11 s (T-107; antes, 2,8 s), del nivel 5 al 8, por turnos: Copycat, escupidor, Copycat, acorazado. Las reglas enteras, en `mecanicas/jefes.md`.
 
-**Más difícil que los demás (Carmine, 23 dic 2026).** Es el jefe que cierra la segunda parte: con nivel base 6 se tiene que ganar un 40 %. El objetivo de antes era de 6 a 8 de cada 10, con 45.000 de vida, 7.000 por puerta y 10.000 a pie. Desde 0.35.1 es más fácil: ver "Un 20 % más fácil".
+**Más difícil que los demás (Carmine, 23 dic 2026).** Es el jefe que cierra la segunda parte: con nivel base 6 se tiene que ganar un 40 %. El objetivo de antes era de 6 a 8 de cada 10, con 45.000 de vida, 7.000 por puerta y 10.000 a pie. Desde 0.35.1 es más fácil: ver "Un 20 % más fácil" y "Un 10 % menos de tropas".
 
 **Cómo es (NI-10):** un ciempiés portero, con gorra, librea, guantes blancos y las llaves de todas las puertas. Sin decirlo, un portero es quien administra la casa. En la ronda 7 se asoma un momento por una puerta y luego por otra.
 
@@ -159,6 +159,31 @@ Con `npm run sim`, partidas enteras, 24 por bot:
 
 - **Con nivel base 5 los bots siguen sin ganar.** Con la vida un 20 % menor y las puertas un 25 % más lentas, ganan el 9 % de las peleas.
 - **Si sigue siendo difícil,** la siguiente perilla es cada cuánto sueltan tropa las puertas (`NIMDA.troopEveryMs`): pesa más que la vida.
+
+## Un 10 % menos de tropas (T-107, 25 dic 2026)
+
+Carmine encontró que en la última ronda salían muchas y pidió un 10 % menos. Se quita en las dos cosas que traen tropas: la escolta, de 10 a 9 (un acorazado menos), y las puertas, que sueltan una cada 3,11 s en vez de 2,8 s. La vida de Nimda y las rondas 1 a 7 no cambian.
+
+La pelea sola, 384 veces por caso (96 por bot), nivel base 6:
+
+| Cambio | Ganadas |
+|---|---|
+| Ninguno | 45 % |
+| Solo la escolta | 46 % |
+| Solo las puertas | 67 % |
+| **Las dos (lo elegido)** | **66 %** |
+
+Con `npm run sim`, partidas enteras, 24 por bot:
+
+| Bot | Base 5 | Base 6 | Base 7 | Base 8 |
+|---|---|---|---|---|
+| El de siempre | 4 | 21 | 24 | 24 |
+| El que empuja puertas | 0 | 14 | 22 | 24 |
+| Con ballestas sin mejorar | 0 | 14 | 23 | 24 |
+| Con ballestas y 3 mejoras del virote | 0 | 20 | 24 | 24 |
+| **Los cuatro** | **4 de 96** | **69 de 96 (72 %)** | **93 de 96 (97 %)** | **96 de 96** |
+
+Justo antes del cambio, los cuatro ganaban 0, 57 (59 %), 85 (89 %) y 96.
 
 ## Simulación del borrador (23 dic 2026)
 
