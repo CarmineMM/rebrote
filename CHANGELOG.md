@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.37.1 | 25 dic 2026 | — | Texto nuevo para Monedas de inicio en la mesa de investigación. |
 | 0.37.0 | 25 dic 2026 | T-107 | Mochila más grande, una investigación para llevar 3 y luego 4 inventos e ingenios a cada brote. Las monedas de inicio piden también engranajes desde el nivel 5. En la última ronda de Nimda salen un 10 % menos de tropas. |
 | 0.36.0 | 25 dic 2026 | T-106 | A toda marcha, un poder que se investiga con semillas y engranajes: durante un rato, todo lo que dispara pega más y dispara más seguido. Monedas de inicio, una pasiva de diez niveles (hasta 1000). Las disparadoras y el vivero llegan al 15 desde el tercer acto, y el vivero cuesta menos desde el 6. "Curar al fusionar" y "Curar al infundir" estrenan nombre, y su nivel 2 pide a Nimda vencido. La ballesta, la rueda dentada y los abrojos crecen mucho más con cada nivel. Las partidas a medias de antes no se cargan. |
 | 0.35.1 | 24 dic 2026 | — | La última oleada de Nimda, más fácil: el jefe tiene un 20 % menos de vida, igual en cada puerta que a pie. El resto del brote 9 no cambia. |

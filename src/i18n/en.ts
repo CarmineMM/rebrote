@@ -998,8 +998,8 @@ export const en: Dictionary = {
     heals: (percent) => `Heals ${percent} of its health`,
     coins: {
       name: 'Starting coins',
-      about: 'You start every match with more coins to plant with. No need to equip it: it works in every outbreak.',
-      effect: (coins) => `+${coins} coins at the start`,
+      about: 'Patty saves some coins for you before every outbreak, so you can plant more right from the start.',
+      effect: (coins) => `You start with ${coins} more coins`,
     },
     backpack: {
       name: 'Bigger backpack',

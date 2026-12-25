@@ -1286,8 +1286,8 @@ export const es = {
     /** Monedas de inicio (T-106): diez niveles. */
     coins: {
       name: 'Monedas de inicio',
-      about: 'Empiezas cada partida con más monedas para sembrar. No hace falta equiparla: vale en todos los brotes.',
-      effect: (coins: number) => `+${coins} monedas al empezar`,
+      about: 'Patty te guarda unas monedas para cada brote. Así siembras más desde el primer momento.',
+      effect: (coins: number) => `Empiezas con ${coins} monedas más`,
     },
     /** La mochila (T-107): cuantos inventos, ingenios y A toda marcha se llevan. */
     backpack: {
