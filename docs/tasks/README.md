@@ -5,6 +5,7 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
+| T-106 | [Invernadero] A toda marcha, monedas de inicio, disparadoras hasta el 15 y el daño de lo de Ada | En curso | L | T-105 | Ninguna (AM-01 a AM-08 cerradas) |
 
 ## Estados
 
