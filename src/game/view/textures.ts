@@ -34,20 +34,10 @@ import type { Ctx } from './canvasKit';
 import { SHOOTER, type ShooterCannons, type ShooterDesign, type ShooterVariant } from './shooterShape';
 import { SHOOTER_CANNONS, SHOOTER_VARIANTS } from './shooters/design';
 import { WALL_SIZE, WALL_WEARS, paintWall, type WallWear } from './wallArt';
-import {
-  BOLT_SIZE,
-  CROSSBOW_DESIGN,
-  CROSSBOW_DRAW_FRAMES,
-  CROSSBOW_SIZE,
-  PIERCE_FLASH_SIZE,
-  PLAIN_LOOK,
-  paintBolt,
-  paintCrossbow,
-  paintPierceFlash,
-  type CrossbowDesign,
-  type CrossbowLook,
-} from './crossbowArt';
+import { BOLT_SIZE, CROSSBOW_DESIGN, CROSSBOW_DRAW_FRAMES, CROSSBOW_SIZE, PIERCE_FLASH_SIZE, PLAIN_LOOK, paintBolt, paintCrossbow, paintPierceFlash } from './crossbowArt';
+import type { CrossbowDesign, CrossbowLook } from './crossbowArt';
 import { registerDeviceTextures } from './deviceArt';
+import { registerThrottleTextures } from './throttleArt';
 import { ARIL_SIZE, GRENADE_SIZE, ICE_BLOCK_SIZE, ICE_WEARS, paintAril, paintGrenade, paintIceBlock, type IceWear } from './powerArt';
 import { FLOPPY_SIZE, HAT_SIZE, NOTE_SIZE, VERSE_SIZE, paintFloppy, paintMinstrelHat, paintNote, paintVerse } from './troopArt';
 import { tintPixels, variantKey, variantTint, type TroopTint } from './troopTint';
@@ -703,9 +693,11 @@ export function registerTextures(scene: Phaser.Scene, scale = 1, look: CrossbowL
   for (const wear of WALL_WEARS) paint(wallTexture(wear), WALL_SIZE.width, WALL_SIZE.height, (ctx) => paintWall(ctx, wear));
   paint(TEX.barkChip, 20, 16, paintBarkChip);
   registerCrossbowTextures(scene, [CROSSBOW_DESIGN], look);
-  // Poderes (T-021): la granada y los bloques del muro de hielo; los ingenios de Ada (T-081), en `deviceArt.ts`.
+  // Poderes (T-021): la granada y los bloques del muro de hielo; los ingenios de Ada (T-081), en `deviceArt.ts`, y el aura de
+  // A toda marcha (T-106), en `throttleArt.ts`.
   for (const lit of [false, true]) paint(lit ? TEX.grenade.lit : TEX.grenade.idle, GRENADE_SIZE.width, GRENADE_SIZE.height, (ctx) => paintGrenade(ctx, lit));
   registerDeviceTextures(paint);
+  registerThrottleTextures(paint);
   registerResistTextures(paint);
   paint(TEX.aril, ARIL_SIZE.width, ARIL_SIZE.height, paintAril);
   for (const wear of ICE_WEARS) paint(iceBlockTexture(wear), ICE_BLOCK_SIZE.width, ICE_BLOCK_SIZE.height, (ctx) => paintIceBlock(ctx, wear));

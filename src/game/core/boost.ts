@@ -31,14 +31,17 @@ export function boostAt(milestones: number): Boost | null {
   return { ms: RELOCATE.boost.ms, ...RELOCATE.boost.tiers[Math.min(milestones, last) - 1] };
 }
 
-/** Por cuanto se multiplica la cadencia de `piece`: 1 sin impulso. */
-export function boostedRate(piece: Boosted): number {
-  return 1 + (piece.boost?.fireRate ?? 0);
+/** Lo que da A toda marcha a todo lo que dispara (T-106, `throttle.ts`), o null si no esta en marcha. */
+type Garden = Pick<Boost, 'fireRate' | 'damage'> | null;
+
+/** Por cuanto se multiplica la cadencia de `piece`: 1 sin impulso. Lo de A toda marcha (`garden`) se suma, no multiplica. */
+export function boostedRate(piece: Boosted, garden: Garden = null): number {
+  return 1 + (piece.boost?.fireRate ?? 0) + (garden?.fireRate ?? 0);
 }
 
-/** Por cuanto se multiplica el dano de `piece`: 1 sin impulso. */
-export function boostedDamage(piece: Boosted): number {
-  return 1 + (piece.boost?.damage ?? 0);
+/** Por cuanto se multiplica el dano de `piece`: 1 sin impulso. Lo de A toda marcha (`garden`) se suma, no multiplica. */
+export function boostedDamage(piece: Boosted, garden: Garden = null): number {
+  return 1 + (piece.boost?.damage ?? 0) + (garden?.damage ?? 0);
 }
 
 /** `piece` tras `dtMs` de ataque: su impulso dura menos o, si se acaba, ya no lo lleva. Sin impulso, la misma. */

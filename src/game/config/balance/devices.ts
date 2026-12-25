@@ -43,15 +43,19 @@ export const CALTROPS = {
 
 /**
  * Los ingenios (T-081): cuantas cargas trae cada uno a una partida y, desde 0.31.0 (Carmine, 19 dic 2026), sus niveles, los
- * mismos en los dos. Se fabrican en el 1 y se mejoran con engranajes en el Taller hasta `maxLevel`. Cada nivel suma una parte
- * de lo de nivel 1 (`growthPerLevel`), como la granada: la rueda, 675, 979, 1283, 1586 y 2228 de dano; los abrojos, 40, 58, 76,
- * 94 y 132 por segundo y, desde T-105, tambien lo que duran: 65, 94, 124, 153 y 215 s. Las cargas y el alcance no cambian con el nivel.
+ * mismos en los dos. Se fabrican en el 1 y se mejoran con engranajes en el Taller hasta `maxLevel`. Desde T-106 (Carmine, 25 dic
+ * 2026) el dano crece sobre el del nivel anterior, como el de las plantas y el virote: la rueda, 675, 1215, 2187, 3937 y 11.022;
+ * los abrojos, 40, 72, 130, 233 y 653 por segundo (antes, un 45 % y un 95 % de lo de nivel 1: 2228 y 132 en el 5). Lo que duran
+ * los abrojos (T-105) si suma siempre una parte de lo de nivel 1: 65, 94, 124, 153 y 215 s. Las cargas y el alcance no cambian.
  */
 export const DEVICES = {
   chargesPerMatch: 1,
   maxLevel: 5,
-  /** Dano (y duracion de los abrojos) que suma cada nivel, en fraccion de lo de nivel 1, segun los premios alcanzados: un 45 % hasta el 4 y un 95 % en el 5. */
-  growthPerLevel: [0.45, 0.95],
+  /** Lo que crece el dano en cada nivel, sobre el del anterior, y en el nivel con premio (el 5). */
+  damagePerLevel: 0.8,
+  damagePerMilestone: 1.8,
+  /** Lo que suma a la duracion de los abrojos cada nivel, en fraccion de la de nivel 1, segun los premios alcanzados. */
+  durationPerLevel: [0.45, 0.95],
   /** Lo que cuesta subir al nivel 2, 3, 4 y 5, en engranajes: lo que los pasos 2 a 5 de la ballesta (280 cada ingenio). PROVISIONAL. */
   levelPrices: [30, 50, 80, 120],
 } as const;

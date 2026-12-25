@@ -11,6 +11,7 @@ import { GRENADE } from '../game/config/balance';
 import { caltropsDps, caltropsDurationMs, wheelDamage } from '../game/core/devices';
 import { iceWallAt, relocateAt, type PowerId } from '../game/core/powers';
 import { EventBus, GameEvents, type PagePoint, type PowerInfo } from '../game/EventBus';
+import { fullThrottleAt } from '../game/core/throttle';
 import { formatPercent, formatSeconds, type Dictionary } from '../i18n';
 import { useText } from './useText';
 
@@ -41,9 +42,16 @@ export function boostText(t: Dictionary, level: number): string | null {
   return t.shop.stats.boost(formatPercent(boost.fireRate), boost.damage > 0 ? formatPercent(boost.damage) : null, formatSeconds(boost.ms));
 }
 
+/** Lo que da A toda marcha en el nivel `level` (T-106): dano y cadencia de mas, y lo que dura. */
+export function throttleText(t: Dictionary, level: number): string {
+  const { damage, fireRate, ms } = fullThrottleAt(level);
+  // Con espacio duro: en la hoja estrecha de la mesa, el numero no se separa de su signo.
+  return t.research.throttle.effect(formatPercent(damage), formatPercent(fireRate), formatSeconds(ms)).replace(/(\d) (%|s)/g, '$1\u00a0$2');
+}
+
 function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean }) {
   const t = useText();
-  const { id, level, charges, blocker } = power;
+  const { id, level, charges, blocker, secondsLeft } = power;
   const usable = blocker === null;
   const waiting = blocker === 'attack-only';
   const help = t.hud.powers.help;
@@ -56,8 +64,12 @@ function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean 
           ? help.gearWheel(wheelDamage(level))
           : id === 'caltrops'
             ? help.caltrops(caltropsDps(level), formatSeconds(caltropsDurationMs(level)))
-            : help.relocate(boostText(t, level));
-  const state = waiting ? t.hud.powers.attackOnly : !usable ? t.hud.powers.noCharges : t.hud.powers.charges(charges);
+            : id === 'fullThrottle'
+              ? help.fullThrottle(throttleText(t, level))
+              : help.relocate(boostText(t, level));
+  // En marcha (A toda marcha, T-106): el boton brilla y cuenta los segundos que quedan, en lugar de las cargas.
+  const running = secondsLeft !== null;
+  const state = running ? t.hud.powers.running(secondsLeft) : waiting ? t.hud.powers.attackOnly : !usable ? t.hud.powers.noCharges : t.hud.powers.charges(charges);
   // Con nivel (T-022), tambien lo dice la ayuda y una pastilla verde abajo.
   const levelText = level > 1 ? t.hud.powers.level(level) : null;
   const title = [about, levelText, state].filter(Boolean).join(' · ');
@@ -99,7 +111,7 @@ function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean 
   return (
     <button
       type="button"
-      className={`power power-${id}${waiting ? ' is-waiting' : ''}`}
+      className={`power power-${id}${running ? ' is-running' : waiting ? ' is-waiting' : ''}`}
       aria-pressed={selected}
       aria-disabled={!usable}
       aria-label={`${t.hud.powers.names[id]}${levelText ? ` (${levelText})` : ''}: ${state}`}
@@ -109,10 +121,10 @@ function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean 
     >
       <PowerIcon power={id} />
       {/* La clave cambia con las cargas: el numero salta al gastarse. */}
-      <span key={charges} className={`power-charges${charges === 0 ? ' is-empty' : ''}`} aria-hidden="true">
-        {charges}
+      <span key={running ? 'running' : charges} className={`power-charges${running ? ' is-time' : charges === 0 ? ' is-empty' : ''}`} aria-hidden="true">
+        {running ? secondsLeft : charges}
       </span>
-      {waiting && <span className="power-wait" aria-hidden="true" />}
+      {waiting && !running && <span className="power-wait" aria-hidden="true" />}
       {level > 1 && (
         <span className="power-level" aria-hidden="true">
           {level}
@@ -126,14 +138,45 @@ function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean 
  * Dibujo de cada poder (T-021), en SVG con los colores de su arte del tablero (`powerArt.ts`): un brote que salta de un
  * monton de tierra a otro (recolocar), la granada con su corona, su anilla y la mecha encendida, y tres bloques de hielo
  * apilados (el muro). Los ingenios de Ada (T-081, `deviceArt.ts`): el engranaje de laton con su lazo coral y tres estrellas
- * de chapa en el suelo. Tambien en los dibujos de los tours y en el Taller de Ada.
+ * de chapa en el suelo. A toda marcha (T-106): un girasol de luz con dos flechas que suben. Tambien en los dibujos de los tours y en el Taller de Ada.
  */
 export function PowerIcon({ power }: { power: PowerId }) {
   if (power === 'grenade') return <GrenadeIcon />;
   if (power === 'iceWall') return <IceWallIcon />;
   if (power === 'gearWheel') return <GearWheelIcon />;
   if (power === 'caltrops') return <CaltropsIcon />;
+  if (power === 'fullThrottle') return <FullThrottleIcon />;
   return <RelocateIcon />;
+}
+
+function FullThrottleIcon() {
+  const petal = `${useId()}-petal`;
+  const heart = `${useId()}-heart`;
+  const outline = '#8a4200';
+  return (
+    <svg className="power-icon" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+      <defs>
+        <linearGradient id={petal} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff3a8" />
+          <stop offset="1" stopColor="#ffa01f" />
+        </linearGradient>
+        <radialGradient id={heart} cx="0.4" cy="0.35" r="0.8">
+          <stop offset="0" stopColor="#8fe06a" />
+          <stop offset="1" stopColor="#2f8a2a" />
+        </radialGradient>
+      </defs>
+      {Array.from({ length: 12 }, (_, i) => (
+        <path key={i} d="M20 1.6 Q24.4 7 20 12.4 Q15.6 7 20 1.6 Z" fill={`url(#${petal})`} stroke={outline} strokeWidth="1.1" strokeLinejoin="round" transform={`rotate(${i * 30} 20 20)`} />
+      ))}
+      <circle cx="20" cy="20" r="10.4" fill={`url(#${heart})`} stroke="#174d14" strokeWidth="1.5" />
+      {[0, 6].map((dy) => (
+        <path key={dy} d={`M14.6 ${20.4 + dy} L20 ${14.6 + dy} L25.4 ${20.4 + dy}`} fill="none" stroke="#174d14" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round" />
+      ))}
+      {[0, 6].map((dy) => (
+        <path key={dy} d={`M14.6 ${20.4 + dy} L20 ${14.6 + dy} L25.4 ${20.4 + dy}`} fill="none" stroke="#fffbe0" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      ))}
+    </svg>
+  );
 }
 
 /** Puntos de un engranaje de `teeth` dientes alrededor de (20, 20), de la raiz `root` a la punta `tip`, para un `<polygon>`. */

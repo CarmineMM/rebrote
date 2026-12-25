@@ -309,6 +309,22 @@ export function TourPicture({ id, art }: TourPictureProps) {
         </>
       );
       break;
+    // A toda marcha (T-106): el girasol de luz se enciende detras de la disparadora, que dispara el doble.
+    case 'fullThrottle':
+      scene = (
+        <>
+          <span className="pic-lane" />
+          <span className="pic-throttle">
+            <PowerIcon power="fullThrottle" />
+          </span>
+          {plant('pic-left')}
+          <span className="pic-seed is-rushed" />
+          <span className="pic-seed is-b is-rushed" />
+          <span className="pic-seed is-c is-rushed" />
+          {worm('pic-right pic-flinch')}
+        </>
+      );
+      break;
   }
 
   return (

@@ -4,19 +4,21 @@
  * nivel (N-01 a): es una planta de ese nivel a todos los efectos, con su premio y su jardincito si llega al 5 (N-05), y
  * subirla en la partida cuesta lo que cuesta desde su nivel (N-06 a). El tope de nivel de cada ronda no cambia. Pasar
  * del `BASE_LEVEL.open` pide la investigacion `level10` (T-083), que sube el tope de todas las rondas al 10.
+ Y pasar
+ * del 10, `level15` (T-106), hasta el 15.
  *
  * Las reglas son puras, como las de la tienda (`shop.ts`): reciben lo que tiene el jugador y devuelven lo nuevo, o lo
  * mismo si no se puede (dos clics seguidos nunca cobran dos veces).
  */
 import { BASE_LEVEL } from '../config/balance';
-import { isResearched, type ResearchId } from './research';
+import { researchLevelCap, type ResearchId } from './research';
 
 /** Lo que mira y cambia la mejora: las semillas, el nivel base y lo investigado. Es parte del progreso permanente (`Progress`). */
 export interface BaseLevelWallet {
   readonly seeds: number;
   /** Nivel con el que nacen las disparadoras: entero del 1 al `BASE_LEVEL.max`. */
   readonly baseLevel: number;
-  /** Lo investigado en la mesa (T-083): con `level10`, el nivel base pasa del `BASE_LEVEL.open`. */
+  /** Lo investigado en la mesa (T-083): con `level10`, el nivel base pasa del `BASE_LEVEL.open`; con `level15`, del 10. */
   readonly research: readonly ResearchId[];
 }
 
@@ -30,17 +32,20 @@ export function isBaseLevel(value: unknown): value is number {
 
 /**
  * Lo que cuesta subir el nivel base a `level` (del 2 al maximo): el paso al 2, `BASE_LEVEL.first`, y cada siguiente un
- * `growthPercent` % mas, redondeado a `roundTo` (T-083).
+ * `growthPercent` % mas, redondeado a `roundTo` (T-083). Los de mas alla del `open` empiezan y crecen con lo suyo
+ * (`BASE_LEVEL.later`, T-106).
  */
 export function baseLevelCost(level: number): number {
   if (!Number.isInteger(level) || level < 2 || level > BASE_LEVEL.max) throw new Error(`No hay paso de nivel base al ${level}`);
-  const raw = BASE_LEVEL.first * (1 + BASE_LEVEL.growthPercent / 100) ** (level - 2);
+  const { first, growthPercent } = level > BASE_LEVEL.open ? BASE_LEVEL.later : BASE_LEVEL;
+  const steps = level > BASE_LEVEL.open ? level - BASE_LEVEL.open - 1 : level - 2;
+  const raw = first * (1 + growthPercent / 100) ** steps;
   return Math.round(raw / BASE_LEVEL.roundTo) * BASE_LEVEL.roundTo;
 }
 
-/** Hasta que nivel base se puede subir con lo investigado: `BASE_LEVEL.open` sin `level10` y el maximo con ella (T-083). */
+/** Hasta que nivel base se puede subir con lo investigado: `BASE_LEVEL.open` sin nada, y el tope que da la mesa con ella (T-083, T-106). */
 export function baseLevelReach(research: readonly ResearchId[]): number {
-  return isResearched(research, 'level10') ? BASE_LEVEL.max : BASE_LEVEL.open;
+  return Math.max(BASE_LEVEL.open, researchLevelCap(research));
 }
 
 /** El siguiente paso: su nivel y su precio. Null en el maximo ("Maximo"); el que pide investigar, tambien sale. */

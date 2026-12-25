@@ -4,6 +4,8 @@
  * que le queda y chispas que suben; dorado si solo da cadencia y naranja si tambien da dano. Al llegar, un fogonazo y
  * "¡Impulsada!"; al acabarse, se apaga. `showHealed` sube en verde lo que cura recolocar, fusionar o infundir.
  *
+ * Lleva tambien A toda marcha (T-106, `ThrottleStage`), que da lo mismo a todo el jardin: `aim`, `use` y su parte de `sync`.
+ *
  * No decide nada: las reglas son de `core/boost.ts` y `core/match.ts`.
  */
 import * as Phaser from 'phaser';
@@ -18,7 +20,9 @@ import { entityDepth } from '../../view/layout';
 import { plantPlacement, type PlantView } from '../../view/plantView';
 import { TEX } from '../../view/textures';
 import { LOOK } from './look';
+import type { BoardLabel } from '../../view/boardMarks';
 import { cellKey, keyCell } from './state';
+import { ThrottleStage } from './throttleStage';
 
 /** Aspecto del impulso. Medidas en anchos de casilla. */
 const BOOST_LOOK = {
@@ -147,17 +151,30 @@ class BoostAura {
 
 export class BoostStage {
   private readonly auras = new Map<string, BoostAura>();
+  private readonly throttle: ThrottleStage;
 
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly fx: Effects,
     match: MatchState,
   ) {
+    this.throttle = new ThrottleStage(scene, fx, match);
     this.sync(match, false);
+  }
+
+  /** A toda marcha: lo que pasara al tocar `cell` con ella elegida. */
+  aim(match: MatchState, cell: Cell, highlight: Phaser.GameObjects.Graphics, label: BoardLabel): void {
+    this.throttle.aim(match, cell, highlight, label);
+  }
+
+  /** A toda marcha: la partida con ella en marcha, o null si no se pudo. */
+  use(match: MatchState): MatchState | null {
+    return this.throttle.use(match);
   }
 
   /** En cada fotograma: lo impulsado se ve y su arco se vacia; lo que ya no lo esta, se apaga. */
   sync(match: MatchState, arriving = true): void {
+    this.throttle.sync(match);
     const lit = new Set<string>();
     match.plants.forEach((row, lane) =>
       row.forEach((sown, col) => {

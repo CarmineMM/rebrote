@@ -23,31 +23,64 @@ export const SHOP = {
  * (T-083, Carmine, 16 dic 2026).
  *
  * Precios (T-083, Carmine, 16 dic 2026): el paso al 2 cuesta `first` y cada siguiente, `growthPercent` % mas, redondeado a
- * `roundTo`. Antes iban 1500, 3000, 5500 y 10.000, cada paso un 88 % mas que el anterior de media; Carmine bajo esa tasa
- * un 30 %, al 62 %, para que subir las plantas no cueste tanto y siga siendo algo dificil: 1500, 2400, 3900 y 6400 hasta
- * el 5 (14.200, antes 20.000) y 10.300, 16.700, 27.100, 43.900 y 71.200 del 6 al 10. PROVISIONAL.
+ * `roundTo`: 1500, 2400, 3900 y 6400 hasta el 5 (14.200). Desde T-106 (Carmine, 25 dic 2026), al abrir el nivel 15, los de
+ * mas alla del `open` van aparte y mas suaves (`later`): 8000 al 6 y cada siguiente un 25 % mas, 19.500 al 10 (79.800 desde el
+ * 1; antes, 183.400) y 24.400, 30.500, 38.100, 47.700 y 59.600 del 11 al 15 (280.100 en total). PROVISIONAL.
  */
 export const BASE_LEVEL = {
-  max: 10,
+  max: 15,
   open: 5,
   first: 1500,
   growthPercent: 62,
+  /** Lo mismo del `open + 1` en adelante. */
+  later: { first: 8000, growthPercent: 25 },
   roundTo: 100,
 } as const;
 
+/** Lo que comparten los niveles de las monedas de inicio (T-106): cada uno cuesta lo mismo y estan desde que se abre la mesa. */
+const COINS_STEP = { price: 10_000, after: 'melissa' } as const;
+
+/** Lo que comparten los niveles de A toda marcha (T-106): estan desde que se abre la mesa. */
+const THROTTLE_STEP = { after: 'melissa' } as const;
+
 /**
  * Investigaciones (T-083, Carmine, 16 dic 2026): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero,
- * que se abre con el Taller al vencer a Melissa. Se pagan con semillas una sola vez y valen para todas las partidas.
+ * que se abre con el Taller al vencer a Melissa. Se pagan una sola vez, con semillas (y engranajes las que llevan `gears`), y
+ * valen para todas las partidas. Cada nivel es una investigacion: pide el anterior (`needs`) y el jefe de `after` vencido.
  * `level10`: el tope de nivel de las disparadoras sube a `levelCap` en todos los brotes, tambien al rejugar los de antes,
- * y el vivero puede pasar del nivel base 5. Cuesta 5000 desde 0.31.8 (Carmine; antes, 3000). Sustituye a B7-05. PROVISIONAL.
+ * y el vivero puede pasar del nivel base 5. Cuesta 5000 desde 0.31.8 (Carmine; antes, 3000). Sustituye a B7-05. `level15`
+ * (T-106, Carmine, 25 dic 2026), lo mismo hasta el 15, desde el tercer acto: vencer a Nimda, el ultimo del viaje. PROVISIONAL.
  *
  * Las pasivas (T-105, Carmine, 24 dic 2026): fusionar (`fuseHeal`) e infundir (`infuseHeal`) curan a la planta que queda una
- * parte de su vida entera (`heal`). Dos niveles cada una, y cada nivel es una investigacion: el 2 pide el 1 (`needs`).
+ * parte de su vida entera (`heal`). El nivel 2, desde el tercer acto (T-106).
+ *
+ * Monedas de inicio (T-106, Carmine, 25 dic 2026), otra pasiva: `coins`, lo que suma en total cada nivel al saldo con el que
+ * empieza cualquier brote, de 100 a 1000.
+ *
+ * A toda marcha (T-106, Carmine, 25 dic 2026): el poder, que se lleva al brote como un invento (`FULL_THROTTLE`, lo que da). Cada
+ * nivel cuesta 10.000 semillas y 300 engranajes mas que el anterior: 150.000 y 4500 los cinco. Los engranajes salen de lo que
+ * da el Refugio por el mismo trabajo: 95 semillas o 3 engranajes por superviviente y ronda, 10.000 por unos 316.
  */
 export const RESEARCH = {
   level10: { price: 5000, after: 'melissa', levelCap: 10 },
+  level15: { price: 15_000, after: 'nimda', levelCap: 15, needs: 'level10' },
   fuseHeal1: { price: 10_000, after: 'melissa', heal: 0.5 },
-  fuseHeal2: { price: 15_000, after: 'melissa', heal: 1, needs: 'fuseHeal1' },
+  fuseHeal2: { price: 15_000, after: 'nimda', heal: 1, needs: 'fuseHeal1' },
   infuseHeal1: { price: 10_000, after: 'melissa', heal: 0.5 },
-  infuseHeal2: { price: 15_000, after: 'melissa', heal: 1, needs: 'infuseHeal1' },
+  infuseHeal2: { price: 15_000, after: 'nimda', heal: 1, needs: 'infuseHeal1' },
+  startCoins1: { ...COINS_STEP, coins: 100 },
+  startCoins2: { ...COINS_STEP, coins: 200, needs: 'startCoins1' },
+  startCoins3: { ...COINS_STEP, coins: 300, needs: 'startCoins2' },
+  startCoins4: { ...COINS_STEP, coins: 400, needs: 'startCoins3' },
+  startCoins5: { ...COINS_STEP, coins: 500, needs: 'startCoins4' },
+  startCoins6: { ...COINS_STEP, coins: 600, needs: 'startCoins5' },
+  startCoins7: { ...COINS_STEP, coins: 700, needs: 'startCoins6' },
+  startCoins8: { ...COINS_STEP, coins: 800, needs: 'startCoins7' },
+  startCoins9: { ...COINS_STEP, coins: 900, needs: 'startCoins8' },
+  startCoins10: { ...COINS_STEP, coins: 1000, needs: 'startCoins9' },
+  fullThrottle1: { ...THROTTLE_STEP, price: 10_000, gears: 300 },
+  fullThrottle2: { ...THROTTLE_STEP, price: 20_000, gears: 600, needs: 'fullThrottle1' },
+  fullThrottle3: { ...THROTTLE_STEP, price: 30_000, gears: 900, needs: 'fullThrottle2' },
+  fullThrottle4: { ...THROTTLE_STEP, price: 40_000, gears: 1200, needs: 'fullThrottle3' },
+  fullThrottle5: { ...THROTTLE_STEP, price: 50_000, gears: 1500, needs: 'fullThrottle4' },
 } as const;

@@ -17,7 +17,7 @@ import {
   recordMatchEnd,
   recordStory,
 } from './progress';
-import { BASE_LEVEL, GEAR_WHEEL, REFUGE, RESEARCH, SEEDS } from './config/balance';
+import { BASE_LEVEL, GEAR_WHEEL, REFUGE, SEEDS } from './config/balance';
 import { carriedLoadout } from './core/shop';
 import { REFUGE_STORY, openRefuge } from './core/refuge';
 import { clearSave, readSave, writeSave } from './save';
@@ -402,7 +402,7 @@ describe('progreso permanente: el nivel base de la disparadora (T-023)', () => {
   });
 
   it('un nivel base roto cuenta como el 1, sin perder lo demas', () => {
-    const raw = JSON.stringify({ version: PROGRESS_VERSION, defeated: ['creeper'], replayed: [], story: [], seeds: 50, powers: {}, carried: [], baseLevel: 11 });
+    const raw = JSON.stringify({ version: PROGRESS_VERSION, defeated: ['creeper'], replayed: [], story: [], seeds: 50, powers: {}, carried: [], baseLevel: 16 });
     expect(decodeProgress(raw)).toMatchObject({ defeated: ['creeper'], seeds: 50, baseLevel: 1 });
   });
 
@@ -419,39 +419,6 @@ describe('progreso permanente: el nivel base de la disparadora (T-023)', () => {
     writeSave(createMatch(), null, store);
     keeperOn(store).buyBaseLevel();
     expect(readSave(store)?.match.baseLevel).toBe(1);
-  });
-});
-
-describe('progreso permanente: la mesa de investigacion (T-083)', () => {
-  const store = (seeds: number, defeated: readonly string[]) => memoryStore({ [PROGRESS_KEY]: encodeProgress({ ...emptyProgress(), defeated, seeds }) });
-
-  it('un progreso de la version 10 (antes de las investigaciones) se descarta (ADR-0014)', () => {
-    expect(PROGRESS_VERSION).toBeGreaterThanOrEqual(11);
-    expect(decodeProgress(JSON.stringify({ ...emptyProgress(), version: 10 }))).toBeNull();
-  });
-
-  it('investigar descuenta su precio, queda guardado y dos clics seguidos cobran una vez', () => {
-    const saved = store(RESEARCH.level10.price + 40, ['melissa']);
-    const keeper = keeperOn(saved);
-    expect(keeper.doResearch('level10').changed).toBe(true);
-    expect(keeper.doResearch('level10').changed).toBe(false);
-    expect(keeperOn(saved).read()).toMatchObject({ seeds: 40, research: ['level10'] });
-    expect(hasProgress({ ...emptyProgress(), research: ['level10'] })).toBe(true);
-  });
-
-  it('sin vencer a Melissa no se investiga, aunque sobren semillas', () => {
-    const keeper = keeperOn(store(99_999, ['creeper']));
-    expect(keeper.doResearch('level10').changed).toBe(false);
-    expect(keeper.read().research).toEqual([]);
-  });
-
-  it('con `level10`, el vivero pasa del 5', () => {
-    const saved = memoryStore({ [PROGRESS_KEY]: encodeProgress({ ...emptyProgress(), defeated: ['melissa'], seeds: 999_999, baseLevel: 5 }) });
-    const keeper = keeperOn(saved);
-    expect(keeper.buyBaseLevel().changed).toBe(false);
-    keeper.doResearch('level10');
-    expect(keeper.buyBaseLevel().changed).toBe(true);
-    expect(keeper.read().baseLevel).toBe(6);
   });
 });
 

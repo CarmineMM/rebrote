@@ -400,7 +400,7 @@ export const es = {
     powers: {
       label: 'Inventos',
       /** Los inventos de Patty y, desde T-081, los ingenios de Ada. */
-      names: { relocate: 'Recolocar', grenade: 'Granada', iceWall: 'Muro de hielo', gearWheel: 'Rueda dentada', caltrops: 'Abrojos' },
+      names: { relocate: 'Recolocar', grenade: 'Granada', iceWall: 'Muro de hielo', gearWheel: 'Rueda dentada', caltrops: 'Abrojos', fullThrottle: 'A toda marcha' },
       help: {
         /** `boost` (T-105): lo que da el impulso y lo que dura; null antes del nivel 5. */
         relocate: (boost: string | null) => `Recolocar: lleva una disparadora o un artilugio a otra casilla, con la vida llena${boost ? `, e impulsa lo que dispara: ${boost}` : ''}`,
@@ -408,11 +408,15 @@ export const es = {
         iceWall: (blocks: number, time: string) => `Muro de hielo: ${blocks} bloques que cortan el paso durante ${time}`,
         gearWheel: (damage: number) => `Rueda dentada: Ada la echa a rodar por un carril y quita ${damage} a cada enemigo que cruza`,
         caltrops: (dps: number, time: string) => `Abrojos: tres casillas de pinchos que quitan ${dps} por segundo a quien los pisa durante ${time}`,
+        /** `effect` (T-106): lo de `research.throttle.effect`, con lo de su nivel. */
+        fullThrottle: (effect: string) => `A toda marcha, para todo lo que dispara, también las ballestas. ${effect}`,
       },
       /** El nivel del poder (T-022), en la pastilla de su boton y en su ayuda. */
       level: (level: number) => `Nivel ${level}`,
       charges: (count: number) => (count === 1 ? '1 carga' : `${count} cargas`),
       noCharges: 'Ya lo usaste en esta partida',
+      /** A toda marcha mientras dura (T-106): segundos de ataque que le quedan. */
+      running: (seconds: number) => `En marcha: ${seconds === 1 ? 'queda 1 segundo' : `quedan ${seconds} segundos`} de ataque`,
       attackOnly: 'Se usa en el ataque',
     },
   },
@@ -708,6 +712,7 @@ export const es = {
       iceWall: 'Muro de hielo',
       gearWheel: 'Rueda dentada',
       caltrops: 'Abrojos',
+      fullThrottle: 'A toda marcha',
     },
     next: 'Siguiente',
     done: '¡Entendido!',
@@ -784,6 +789,10 @@ export const es = {
       },
       caltrops: {
         scatter: 'En el ataque: pinchan a quien los pisa',
+      },
+      // T-106: A toda marcha, el poder que se investiga.
+      fullThrottle: {
+        go: 'En el ataque: ¡todas pegan y disparan más!',
       },
     },
     /** Pista de la moneda en el suelo (G-08). */
@@ -1254,24 +1263,36 @@ export const es = {
     cheer: '¡Investigado!',
     /** El rotulo de la mesa en el plano cuando hay algo que ya se puede investigar. */
     ready: 'Hay algo que investigar',
-    level10: {
-      name: 'Disparadoras hasta el nivel 10',
-      about: 'Con lo aprendido de Melissa, tus disparadoras crecen más: en todas las partidas suben hasta el nivel 10, y su nivel base del vivero, también.',
+    /** Lo que aun no se puede investigar: falta vencer a un jefe. */
+    locked: (boss: string) => `Se abre al vencer a ${boss}`,
+    leveled: (level: number) => `¡Nivel ${level}!`,
+    /** `cap`: el tope al que llega, 10 o 15 (T-106). */
+    shooters: {
+      name: (cap: number) => `Disparadoras hasta el nivel ${cap}`,
+      about: 'Tus disparadoras crecen más: el tope sube en todas tus partidas, y su nivel base del vivero, también.',
       effect: (from: number, to: number) => `Tope de nivel: del ${from} al ${to}`,
     },
-    /** Las pasivas (T-105): no se equipan; investigadas, valen siempre. Tienen dos niveles. */
+    /** Las pasivas (T-105): no se equipan; investigadas, valen siempre. */
     passive: 'Pasiva',
-    healing: {
-      fuse: {
-        name: 'Fusionar ahora cura',
-        about: 'Al fusionar dos disparadoras, la que queda recupera vida. No hace falta equiparla: vale en todas tus partidas.',
-      },
-      infuse: {
-        name: 'Infundir ahora cura',
-        about: 'Al infundir una disparadora con fuego, hielo o escudo, recupera vida. No hace falta equiparla: vale en todas tus partidas.',
-      },
-      effect: (percent: string) => `Cura el ${percent} de su vida`,
-      leveled: (level: number) => `¡Nivel ${level}!`,
+    fuse: {
+      name: 'Curar al fusionar',
+      about: 'Al fusionar dos disparadoras, la que queda recupera vida. No hace falta equiparla: vale en todas tus partidas.',
+    },
+    infuse: {
+      name: 'Curar al infundir',
+      about: 'Al infundir una disparadora con fuego, hielo o escudo, recupera vida. No hace falta equiparla: vale en todas tus partidas.',
+    },
+    heals: (percent: string) => `Cura el ${percent} de su vida`,
+    /** Monedas de inicio (T-106): diez niveles. */
+    coins: {
+      name: 'Monedas de inicio',
+      about: 'Empiezas cada partida con más monedas para sembrar. No hace falta equiparla: vale en todos los brotes.',
+      effect: (coins: number) => `+${coins} monedas al empezar`,
+    },
+    /** A toda marcha (T-106): el poder que se investiga con semillas y engranajes. Su nombre, en `hud.powers.names`. */
+    throttle: {
+      about: 'Todo lo que dispara, ballestas incluidas, pega más y dispara más seguido. Se lleva al brote como un invento: un uso por partida.',
+      effect: (damage: string, rate: string, time: string) => `Daño +${damage} y cadencia +${rate} durante ${time}`,
     },
     /** Lo que aun no se puede ensenar: una ficha a oscuras, sin dibujo. */
     mystery: {
@@ -1584,6 +1605,9 @@ export const es = {
     relocated: '¡Recolocada!',
     /** Llega impulsada (T-105): nivel 5 o más del invento. */
     boosted: '¡Impulsada!',
+    /** A toda marcha (T-106): al usarla, y si no hay nada que dispare. */
+    fullThrottle: '¡A toda marcha!',
+    nothingShoots: 'No hay nada que dispare',
     /** Lo que cura recolocar con nivel (T-022). */
     healed: (hp: number) => `+${hp}`,
     pickShooter: 'Elige una disparadora',
@@ -1987,6 +2011,8 @@ export const es = {
       hasted: (percent: string) => `Acelerado +${percent}`,
       /** El impulso de recolocar (T-105): su tiempo solo corre en el ataque. */
       boosted: (rate: string, damage: string | null, time: string) => `Impulso: cadencia +${rate}${damage ? `, daño +${damage}` : ''} (${time} de ataque)`,
+      /** A toda marcha (T-106), igual: solo corre en el ataque. */
+      throttled: (rate: string, damage: string, time: string) => `A toda marcha: cadencia +${rate}, daño +${damage} (${time} de ataque)`,
       /** La sobrecarga encendida (T-042) acelera a todos menos al jefe. */
       overloaded: (percent: string) => `Sobrecarga: +${percent}`,
       /** Desgaste del muro (T-024). */

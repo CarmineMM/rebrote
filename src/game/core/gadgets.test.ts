@@ -338,7 +338,7 @@ describe('con las mejoras del Taller de Ada (T-073)', () => {
   it('el virote pega mas: entero al primero y un tercio de lo nuevo a los de detras', () => {
     const state = worms(flying(attacking(upgraded({ bolt: 5 })), 3), [4, 4.6, 5.2, 5.8]);
     const hits = boltHits(run(state, 1000).events);
-    expect(hits.map((h) => h.damage)).toEqual([420, 420 / 3, 420 / 3, 420 / 3]);
+    expect(hits.map((h) => h.damage)).toEqual([1470, 490, 490, 490]);
   });
 
   it('no cambian lo que cuesta ni su vida (EN-04), y la partida guardada las lleva', () => {

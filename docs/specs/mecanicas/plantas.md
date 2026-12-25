@@ -11,7 +11,7 @@ Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el comba
 - Infundir no cambia el nivel ni la recarga de la planta. El fuego y el hielo tampoco cambian la vida; el escudo la dobla y conserva la proporción que tenía: una a media vida queda a media vida (T-024).
 - **Con una mina sembrada (T-009, P-12):** una mina que aún espera (no cuenta) se puede arrastrar sobre una disparadora sin elemento para infundirla con su elemento. La mina deja su casilla y cuenta como un elemento: en una de N cañones se pagan los N − 1 que faltan ("Infundir: mina + ×2 = 150"); en una de un cañón es gratis. Si la mina se arma mientras se arrastra, vuelve a su casilla.
 - **Con un muro (T-024):** igual que con una mina: el muro deja su casilla y cuenta como un escudo ("Infundir: muro + ×2 = 300"). Se puede arrastrar aunque esté mordido; la vida que le faltaba no pasa a la planta, que se infunde como con la carta.
-- **Cura con la pasiva (T-105):** investigada "Infundir ahora cura" en la mesa de Patty y Ada, la planta gana al infundirla, de cualquiera de las tres formas, el 50 % (nivel 1) o el 100 % (nivel 2) de su vida entera ya infundida, sin pasarse. Sin investigar, no cura.
+- **Cura con la pasiva (T-105):** investigada "Curar al infundir" en la mesa de Patty y Ada, la planta gana al infundirla, de cualquiera de las tres formas, el 50 % (nivel 1) o el 100 % (nivel 2) de su vida entera ya infundida, sin pasarse. Sin investigar, no cura.
 
 ### Escudo (T-024)
 Decisiones E-01 a E-06 cerradas el 21 nov 2026 (E-01 a E-04 y E-06 con la recomendación; E-05, con los valores de Carmine). Los valores están como PROVISIONAL en `SHIELD` y `COSTS.shield` de `balance.ts`.
@@ -47,6 +47,16 @@ Decisiones O-01 a O-11 cerradas el 22 nov 2026 (O-04 a O-06 cambiadas por Carmin
   - **Se derrite a los 45 s** (0.30.19, decidido por Carmine el 19 dic 2026; antes, 35 s), a los 60 s desde el nivel 5 y a los 120 s en el 10 (0.30.13, decidido por Carmine el 18 dic 2026; antes, 30 s en todos), también si llega a la preparación. En sus últimos 3 s gotea, encoge y parpadea.
   - **Un enemigo dentro de una de sus casillas** (su centro cae en ella) sale con el cuerpo entero por el lado más cercano: hacia atrás si no pasó la mitad (y se para a morder el hielo) o hacia delante si la pasó (y sigue su camino), salvo que justo detrás del muro, en su carril, haya una disparadora: entonces también hacia atrás, para no soltarlo encima de ella (pedido por Carmine el 23 nov 2026). Una mina o un muro detrás no cuentan. Uno en el aire (Creeper saltando) no se mueve.
   - No se arrastra ni se infunde. Tiene ficha: no ataca, para lo de detrás y cuándo se derrite.
+- **A toda marcha (T-106, decidida por Carmine el 25 dic 2026):** se investiga en la mesa de Patty y Ada en vez de fabricarse (precios en `interfaz-y-progreso.md`) y se lleva como un invento, en uno de los dos huecos. Trae 1 carga por partida en todos sus niveles y solo se usa en el ataque. Durante un rato, todo lo que dispara (disparadoras y ballestas, también lo que se siembra o se monta mientras dura) pega más, con la quemadura del fuego incluida, y dispara más seguido.
+  - **No apunta a una casilla:** se toca el poder y luego el tablero, donde sea; al apuntar se marcan todas las que disparan. Sin ninguna, dice "No hay nada que dispare" y no gasta la carga.
+  - **Su tiempo solo corre en el ataque,** como el impulso: lo que sobra al acabar una ronda sigue en la siguiente. Va en la partida guardada. Se suma al impulso de Recolocar (los porcentajes, no uno sobre otro). Granadas, minas, muros e ingenios no cambian.
+  - **Se ve** en un aura a los pies de cada una, más vistosa con cada nivel, y en la cuenta atrás de su botón; la ficha dice cuánto da y cuánto queda.
+
+  | Nivel de A toda marcha | 1 | 2 | 3 | 4 | 5 |
+  |---|---|---|---|---|---|
+  | Ataque | +70 % | +140 % | +210 % | +280 % | +350 % |
+  | Cadencia | +20 % | +40 % | +60 % | +80 % | +100 % |
+  | Dura (segundos de ataque) | 20 | 35 | 50 | 65 | 80 |
 - **Jefes (O-06):** igual que a todos: el muro es solo un muro y la granada, solo una explosión.
 - **Tours:** uno por poder. Salen en la primera preparación en que se lleva el poder y la ronda no trae otro tour por ver: con los poderes de prueba, un jugador nuevo los ve en la ronda 5 del brote 1 (la 7 hasta T-082); en el brote 2, en la 1. Recolocar se prueba de verdad; la granada y el muro se enseñan con su dibujo y "Siguiente", porque en la preparación no se pueden usar.
 - Las rondas se equilibran sin contar con los poderes.
@@ -85,7 +95,7 @@ Decisiones O-01 a O-11 cerradas el 22 nov 2026 (O-04 a O-06 cambiadas por Carmin
 - La planta resultante queda con el nivel más bajo de las dos. Si los niveles son distintos, se avisa antes de soltar ("Quedará en nivel 7").
 - Qué gana el jugador: ahorra casillas y obtiene más ataque que la suma de las partes.
 - **Cuánto (D-02, cerrada el 19 nov 2026):** cada disparo de una fusionada hace 2,2 veces el daño de una de un cañón si tiene 2 cañones y 3,5 veces si tiene 3. Dispara una bala por cañón, a la vez, y ese daño se reparte entre ellas. Su vida máxima es la suma de las partes (2 y 3 veces la de una disparadora). Los valores se ajustan jugando.
-- **Plantas dañadas:** la vida al fusionar es la suma de la vida actual de las dos. Con la pasiva "Fusionar ahora cura" (T-105), además, el 50 % (nivel 1) o el 100 % (nivel 2) de la vida entera de la fusionada, sin pasarse.
+- **Plantas dañadas:** la vida al fusionar es la suma de la vida actual de las dos. Con la pasiva "Curar al fusionar" (T-105), además, el 50 % (nivel 1) o el 100 % (nivel 2) de la vida entera de la fusionada, sin pasarse.
 - La fusionada conserva el ritmo de disparo de la planta de destino, que no se mueve de su casilla.
 - No se puede deshacer una fusión ni mover una planta a una casilla vacía (eso lo hace el invento de recolocar). Arrancar una fusionada (T-046) la quita entera.
 

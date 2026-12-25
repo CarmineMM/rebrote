@@ -36,6 +36,7 @@ import type { Silhouette } from '../core/reboot';
 import { cancelCost, fightsByRebooting, rebootCrossMs, rebootPauseMs, type RebootFight } from '../core/rebootFight';
 import { meltDps } from '../core/smelter';
 import { boostedDamage, boostedRate, type Boosted } from '../core/boost';
+import type { Throttle } from '../core/throttle';
 import { boltDamage, crossbowStats, gadgetMaxHp, type Crossbow } from '../core/gadgets';
 import { NO_UPGRADES, hasUpgrades, upgradeLevel, upgradeStep, type Upgrades } from '../core/workshop';
 import { isFlying } from '../core/sleepers';
@@ -68,19 +69,33 @@ function boostTags({ boost }: Boosted): InfoTag[] {
   return [{ text: text().info.tags.boosted(formatPercent(boost.fireRate), damage, formatSeconds(Math.ceil(boost.ms / 1000) * 1000)), tone: 'nursery' }];
 }
 
+/** Lo que da A toda marcha a todo lo que dispara (T-106) y lo que le queda. Nada sin ella. */
+function throttleTags(throttle: Throttle | null): InfoTag[] {
+  if (!throttle) return [];
+  const left = formatSeconds(Math.ceil(throttle.ms / 1000) * 1000);
+  return [{ text: text().info.tags.throttled(formatPercent(throttle.fireRate), formatPercent(throttle.damage), left), tone: 'nursery' }];
+}
+
 /**
  * Ficha de la disparadora de `cell`. `levelCap` es el tope de nivel de la ronda, o null si aun no se puede subir de
  * nivel (no se dice). `baseLevel`, el de su partida (T-023): si se compro, una pastilla lo dice. `immuneTo`, a que son inmunes
  * los enemigos de su partida (T-088): si es a la ralentizacion, la de hielo dice que aqui no frena.
  */
-export function shooterInfo(plant: Plant, cell: Cell, levelCap: number | null, baseLevel = 1, immuneTo: readonly StatusEffect[] = []): EntityInfoData {
+export function shooterInfo(
+  plant: Plant,
+  cell: Cell,
+  levelCap: number | null,
+  baseLevel = 1,
+  immuneTo: readonly StatusEffect[] = [],
+  throttle: Throttle | null = null,
+): EntityInfoData {
   const t = text().info;
   const { shooter } = plant;
   const { element, cannons, level } = shooter;
-  // Con el impulso de recolocar (T-105), los numeros de ahora mismo.
-  const power = boostedDamage(plant);
+  // Con el impulso de recolocar (T-105) y A toda marcha (T-106), los numeros de ahora mismo.
+  const power = boostedDamage(plant, throttle);
   const shot = bulletDamage(shooter) * power * cannons;
-  const intervalMs = fireIntervalMs(shooter) / boostedRate(plant);
+  const intervalMs = fireIntervalMs(shooter) / boostedRate(plant, throttle);
   const stats: InfoStat[] = [
     {
       label: t.stats.damage,
@@ -115,7 +130,7 @@ export function shooterInfo(plant: Plant, cell: Cell, levelCap: number | null, b
     level: { value: level, medalTier: showsMedal(level) ? medalTier(level) : null, note: levelCap === null ? null : t.shooter.cap(levelCap) },
     hp: hpOf(plant.hp, plantMaxHp(shooter)),
     stats,
-    tags: [...boostTags(plant), ...(baseLevel > 1 ? [{ text: t.shooter.baseLevel(baseLevel), tone: 'nursery' } as const] : [])],
+    tags: [...boostTags(plant), ...throttleTags(throttle), ...(baseLevel > 1 ? [{ text: t.shooter.baseLevel(baseLevel), tone: 'nursery' } as const] : [])],
     about: noSlow ? t.shooter.about.iceNoSlow(formatPercent(1 - ICE.damageMultiplier)) : t.shooter.about[element ?? 'plain'],
     lore: null,
   };
@@ -185,11 +200,11 @@ export function wallInfo(wall: Wall, cell: Cell, canInfuse: boolean): EntityInfo
  * cadencia y su alcance, con las mejoras del Taller de la partida (T-073), y el nivel de su
  * cuerda y su virote ("Cuerda nivel 3 · Virote nivel 2", 0.31.6).
  */
-export function crossbowInfo(crossbow: Crossbow, cell: Cell, upgrades: Upgrades = NO_UPGRADES): EntityInfoData {
+export function crossbowInfo(crossbow: Crossbow, cell: Cell, upgrades: Upgrades = NO_UPGRADES, throttle: Throttle | null = null): EntityInfoData {
   const t = text().info;
   const base = crossbowStats(upgrades);
-  const damage = base.damage * boostedDamage(crossbow);
-  const fireIntervalMs = base.fireIntervalMs / boostedRate(crossbow);
+  const damage = base.damage * boostedDamage(crossbow, throttle);
+  const fireIntervalMs = base.fireIntervalMs / boostedRate(crossbow, throttle);
   const stats: InfoStat[] = [
     { label: t.stats.damage, value: t.stats.toFirst(formatNumber(damage)) },
     { label: t.stats.pierces, value: t.stats.piercesValue(CROSSBOW.pierce), note: t.stats.damageEach(formatNumber(boltDamage(1, damage))) },
@@ -205,7 +220,7 @@ export function crossbowInfo(crossbow: Crossbow, cell: Cell, upgrades: Upgrades 
     level: null,
     hp: hpOf(crossbow.hp, gadgetMaxHp(crossbow)),
     stats,
-    tags: [...boostTags(crossbow), { text: levels, tone: hasUpgrades(upgrades) ? 'nursery' : 'calm' }],
+    tags: [...boostTags(crossbow), ...throttleTags(throttle), { text: levels, tone: hasUpgrades(upgrades) ? 'nursery' : 'calm' }],
     about: t.crossbow.about,
     lore: null,
   };

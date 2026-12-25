@@ -263,6 +263,29 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: [digital('phaserUp5', { gainDb: -5 }), ui('maximize_004', { delayMs: 120, rate: 1.15, gainDb: -2 })],
     alternatives: [digital('powerUp7', { gainDb: -4 }), [sfxr('jumpUp', { gainDb: -8 }), ui('confirmation_003', { delayMs: 120 })]],
   },
+  throttleStart: {
+    about: 'A toda marcha (T-106): un motor que arranca y sube, y un brillo que se queda arriba',
+    pick: [scifi('spaceEngineSmall_000', { lengthMs: 1100, fadeInMs: 60, fadeOutMs: 600, rate: 1.25, gainDb: -3 }), digital('powerUp3', { gainDb: -6 }), ui('maximize_006', { delayMs: 260, gainDb: -4 })],
+    alternatives: [
+      [scifi('forceField_002', { rate: 0.85 }), digital('phaserUp6', { gainDb: -7 }), ui('confirmation_002', { delayMs: 320, gainDb: -3 })],
+      [digital('powerUp8', { gainDb: -2 }), impact('impactBell_heavy_001', { delayMs: 200, gainDb: -10 })],
+    ],
+  },
+  throttleHum: {
+    about: 'A toda marcha, mientras dura (T-106): ronroneo grave y suave de motor; se repite cada 2 s, uno encima del final de otro',
+    pick: scifi('spaceEngineSmall_002', { startMs: 800, lengthMs: 2600, fadeInMs: 600, fadeOutMs: 600, lowpassHz: 1400 }),
+    alternatives: [
+      // Mas de campo de energia, sin motor.
+      [scifi('spaceEngine_003', { startMs: 600, lengthMs: 2600, fadeInMs: 600, fadeOutMs: 600, lowpassHz: 900 }), ui('glass_004', { delayMs: 300, gainDb: -16, lowpassHz: 3000 })],
+      // Mas grave y mas discreto.
+      scifi('spaceEngineLow_002', { startMs: 800, lengthMs: 2600, fadeInMs: 600, fadeOutMs: 600 }),
+    ],
+  },
+  throttleEnd: {
+    about: 'Se acaba A toda marcha (T-106): el motor que baja y se para',
+    pick: [scifi('spaceEngineSmall_002', { startMs: 800, lengthMs: 700, fadeOutMs: 600, rate: 0.8, gainDb: -4 }), ui('minimize_006', { rate: 0.85, gainDb: -3 })],
+    alternatives: [digital('phaserDown2', { rate: 0.8, gainDb: -6, lowpassHz: 2500 }), ui('minimize_004', { rate: 0.8 })],
+  },
   grenadeThrow: {
     about: 'Lanzar la granada (T-021): un zas de alguien que la tira y un silbido que sube',
     pick: [rpg('cloth3', { rate: 1.15 }), sfxr('jumpUp', { gainDb: -10, delayMs: 60 })],

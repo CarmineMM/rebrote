@@ -153,6 +153,9 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `relocate` | Kenney Impact Sounds: `footstep_grass_002.ogg` (recortado 0-240 ms, -3 dB) + Kenney Interface Sounds: `drop_002.ogg` (+140 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `plantHeal` | Kenney Interface Sounds: `confirmation_002.ogg` (velocidad 1.2, -3 dB) + Kenney Interface Sounds: `drop_003.ogg` (velocidad 1.3, -6 dB, +90 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `plantBoost` | Kenney Digital Audio: `phaserUp5.ogg` (-5 dB) + Kenney Interface Sounds: `maximize_004.ogg` (velocidad 1.15, -2 dB, +120 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `throttleStart` | Kenney Sci-Fi Sounds: `spaceEngineSmall_000.ogg` (recortado 0-1100 ms, velocidad 1.25, -3 dB) + Kenney Digital Audio: `powerUp3.ogg` (-6 dB) + Kenney Interface Sounds: `maximize_006.ogg` (-4 dB, +260 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `throttleHum` | Kenney Sci-Fi Sounds: `spaceEngineSmall_002.ogg` (recortado 800-3400 ms, sin agudos por encima de 1400 Hz) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `throttleEnd` | Kenney Sci-Fi Sounds: `spaceEngineSmall_002.ogg` (recortado 800-1500 ms, velocidad 0.8, -4 dB) + Kenney Interface Sounds: `minimize_006.ogg` (velocidad 0.85, -3 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `grenadeThrow` | Kenney RPG Audio: `cloth3.ogg` (velocidad 1.15) + jsfxr: receta `jumpUp` (-10 dB, +60 ms) | CC0 1.0 (Kenney, www.kenney.nl) + propio, generado con jsfxr (dominio público) |
 | `grenadeLand` | Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (-2 dB) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 120-540 ms, -7 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `grenadeBoom` | Kenney Sci-Fi Sounds: `explosionCrunch_003.ogg` + Kenney Sci-Fi Sounds: `lowFrequency_explosion_000.ogg` (recortado 0-1000 ms, -2 dB) + Kenney Sci-Fi Sounds: `slime_001.ogg` (-9 dB, +70 ms) | CC0 1.0 (Kenney, www.kenney.nl) |

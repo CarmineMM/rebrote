@@ -43,26 +43,26 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 | Mejora | Sin mejorar | Paso 1 | Paso 2 | Paso 3 | Paso 4 | Paso 5 |
 |---|---|---|---|---|---|---|
 | Cuerda (recarga) | 4,0 s | 3,6 s | 3,2 s | 2,8 s | 2,3 s | 1,8 s |
-| Virote (daño al primero) | 50 | 73 | 105 | 152 | 221 | 420 |
+| Virote (daño al primero) | 50 | 90 | 162 | 292 | 525 | 1470 |
 
-- **Lo que sube el virote** (0.30.22, decidido por Carmine el 19 dic 2026): cada paso, un 45 % sobre el anterior, y el 5, un 90 %, en compuesto como las disparadoras (antes, 15 más por paso, hasta 125). La cadencia no cambia.
+- **Lo que sube el virote** (T-106, decidido por Carmine el 25 dic 2026): cada paso, un 80 % sobre el anterior, y el 5, un 180 %, en compuesto como las disparadoras (antes, un 45 % y un 90 %, hasta 420, desde 0.30.22; y 15 más por paso, hasta 125, al principio). La cadencia no cambia.
 - **Precio de cada paso** (EN-05): 15, 30, 50, 80 y 120 engranajes, igual en las dos; 590 todo el Taller.
-- **Los de detrás** siguen llevándose un tercio del daño del virote (con el virote entero, 140), y sigue atravesando a 3. Montarla cuesta lo mismo y tiene la misma vida.
+- **Los de detrás** siguen llevándose un tercio del daño del virote (con el virote entero, 490), y sigue atravesando a 3. Montarla cuesta lo mismo y tiene la misma vida.
 - **Se copian a la partida al empezarla** (EN-09), también al rejugar brotes anteriores (regla 15). Con el Taller cerrado, la ballesta es la de siempre.
 - **Se nota en la ballesta** (EN-07), en el tablero y en la foto de su ficha: la cuerda es más gruesa y pasa de crema a coral, trenzada desde el paso 2 y con remates de latón en el 5; la punta del virote crece, con aletas desde el paso 2, de latón a cobre (pasos 3 y 4) y a oro (5), con un lazo coral desde el 4 y un brillo en el 5. La cuerda se tensa durante toda la recarga, sea de 4 s o de 1,8 s.
 - **Su panel y su ficha** dicen "Cuerda nivel 3 · Virote nivel 2" y los números de verdad (daño, lo que atraviesa y cadencia). Sin mejorar, las dos van en el nivel 1. Hasta 0.31.6 decían "Cuerda 2 de 5", que parecía que tuviera varias cuerdas o varios disparos (Carmine, 21 dic 2026).
-- **Con todo comprado** hace 233,3 de daño por segundo contra un enemigo y 466,7 con la fila llena: entre una disparadora de nivel 5 (61,2) y una de nivel 10 (447,3), y la alcanza con la fila llena. **En la simulación** (16 dic 2026, con los números de antes) acorta los combates finales hasta un tercio y en el brote 6 pasa de 0 a 3 victorias de 10 con el bot que monta ballestas. Detalle en `../10-taller-y-refugio.md` ("Simulación (T-073)").
+- **Con todo comprado** hace 816,7 de daño por segundo contra un enemigo y 1633 con la fila llena (T-106; antes, 233,3 y 466,7): entre una disparadora de nivel 10 (447,3) y una de nivel 15 (3176). La simulación, en `../10-taller-y-refugio.md`.
 
 ### Los ingenios de Ada (T-081)
 Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 2026 con la recomendación. Reglas en `src/game/core/devices.ts`; los valores, como PROVISIONAL en `GEAR_WHEEL`, `CALTROPS` y `DEVICES` (`src/game/config/balance/devices.ts`). Diseño en `../10-taller-y-refugio.md` ("Parte 4").
 - **Qué son (IG-03):** especiales de un uso de Ada, de madera, cuerda y metal, como los inventos de Patty pero suyos. No son artilugios: no se montan en una casilla. En el juego se dicen "ingenios" (*devices*).
 - **Se fabrican en el Taller de Ada** con engranajes, una vez y para siempre, desde que se vence a Melissa (el Taller se abre entonces). Debajo de las mejoras de la ballesta, cada uno en su chapa: dibujo, nombre, qué hace, sus números y "Fabricar" con su precio; fabricado, sus niveles y "Mejorar". No se devuelven y dos clics seguidos no cobran dos veces. Recién fabricado va a lo que se lleva si cabe, como un invento.
-- **Niveles (0.31.0, Carmine, 19 dic 2026; hasta entonces, sin niveles, IG-08):** del 1 al 5, los dos igual. Se fabrican en el 1 y se mejoran en el Taller con engranajes. Cada nivel suma un 45 % del daño de nivel 1 y el 5, un 95 %, sumando como la granada (`DEVICES.growthPerLevel`, `wheelDamage` y `caltropsDps`). Desde T-105 (Carmine, 24 dic 2026), lo que duran los abrojos crece con la misma proporción (`caltropsDurationMs`, al segundo). Lo demás no cambia: siguen trayendo 1 carga por partida, con el mismo alcance. Los precios de cada nivel son PROVISIONAL: los de los pasos 2 a 5 de la ballesta, 280 engranajes cada ingenio. El Taller enseña los niveles en ruedecitas, lo que da el siguiente y "Mejorar"; en el nivel 5, "Al máximo".
+- **Niveles (0.31.0, Carmine, 19 dic 2026; hasta entonces, sin niveles, IG-08):** del 1 al 5, los dos igual. Se fabrican en el 1 y se mejoran en el Taller con engranajes. Desde T-106 (Carmine, 25 dic 2026), el daño de cada nivel es un 80 % más que el del anterior y el del 5, un 180 % más, en compuesto como el virote (`DEVICES.damagePerLevel` y `damagePerMilestone`, `wheelDamage` y `caltropsDps`); antes, un 45 % del de nivel 1 y un 95 %, sumando. Lo que duran los abrojos sigue como en T-105: un 45 % de lo del nivel 1 por nivel y un 95 % en el 5, sumando (`durationPerLevel`, `caltropsDurationMs`, al segundo). Lo demás no cambia: siguen trayendo 1 carga por partida, con el mismo alcance. Los precios de cada nivel son PROVISIONAL: los de los pasos 2 a 5 de la ballesta, 280 engranajes cada ingenio. El Taller enseña los niveles en ruedecitas, lo que da el siguiente y "Mejorar"; en el nivel 5, "Al máximo".
 
 | Nivel | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Rueda dentada, daño a cada enemigo | 675 | 979 | 1283 | 1586 | 2228 |
-| Abrojos, daño por segundo | 40 | 58 | 76 | 94 | 132 |
+| Rueda dentada, daño a cada enemigo | 675 | 1215 | 2187 | 3937 | 11.022 |
+| Abrojos, daño por segundo | 40 | 72 | 130 | 233 | 653 |
 | Abrojos, lo que duran | 65 s | 94 s | 124 s | 153 s | 215 s |
 | Precio de subir a él, en engranajes | — | 30 | 50 | 80 | 120 |
 
@@ -88,4 +88,4 @@ Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 20
 - **Viajan hacia atrás** (regla 15): fabricados, se llevan a cualquier brote, también a los de antes de Melissa.
 - **Sonido:** echar a rodar la rueda (`wheelRoll`), cada golpe (`wheelHit`), tirar los abrojos (`caltropsDrop`) y cada enemigo que empieza a pisarlos (`caltropsStep`); fabricarlos en el Taller suena como mejorar (`buildCue`).
 - **Tours:** uno por ingenio (`gearWheel` y `caltrops`), en la primera preparación en que se llevan, como los inventos: el carril o las tres casillas, el gesto y "Siguiente", porque en la preparación no se pueden usar.
-- **En la simulación** (17 dic 2026, `npm run sim`, "los ingenios de Ada en los brotes 1 a 7"): el bot de referencia de cada brote, sin y con los dos (rueda al carril con 4 o más enemigos o al del jefe; abrojos delante de un Brick o de un grupo de 5). Sin ingenios todo da lo mismo que antes. Con ellos casi nada cambia (brotes 1, 3, 5 y 6 iguales; el 2, de 1 a 0 victorias de 10), salvo Morris (de 0 a 4 de 10, con nivel base 3) y Chernobyl (sigue en 0 de 10, pero aguanta de 8,5 a 13,8 min de media). Si los abrojos resultan la respuesta a todo lo lento, se baja su daño por segundo.
+- **En la simulación** (17 dic 2026, `npm run sim`, "los ingenios de Ada en los brotes 1 a 7"): el bot de referencia de cada brote, sin y con los dos (rueda al carril con 4 o más enemigos o al del jefe; abrojos delante de un Brick o de un grupo de 5), en el nivel 1. El 25 dic 2026 (0.36.0) ayudan un poco: Creeper, de 8 a 10 de 10; Elk Cloner, de 7 a 9; los demás, igual. Lo que hacen en el nivel 5 no lo mide la simulación. Si los abrojos resultan la respuesta a todo lo lento, se baja su daño por segundo.

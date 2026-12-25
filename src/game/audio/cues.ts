@@ -2,10 +2,10 @@
  * Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso
  * y reproduce lo que devuelve. Aqui se decide tambien lo que no suena, para que no sature (S-06).
  *
- * Con test. Funciones: `combatCues`, `roundCues`, `doorSlams`, `rebootTicks`, `rebootRage`, `mineTicks`, `grenadeTicks`, `brickSteps`, `chernobylSteps`, `meltCrackles`
+ * Con test. Funciones: `combatCues`, `roundCues`, `doorSlams`, `rebootTicks`, `rebootRage`, `mineTicks`, `grenadeTicks`, `brickSteps`, `chernobylSteps`, `meltCrackles`, `throttleCues`,
  * `actionCue` (lo que hace el jugador) y `actionBonusCue` (lo que cura o impulsa, T-105).
  */
-import { BRICK_STEPS, CHERNOBYL_STEPS, MELT_CRACKLE, type SfxId } from '../config/audio';
+import { BRICK_STEPS, CHERNOBYL_STEPS, MELT_CRACKLE, THROTTLE_HUM, type SfxId } from '../config/audio';
 import { BOARD } from '../config/balance';
 import { isBoss, isShield, type BulletEffect, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
 import { shieldsSeeds } from '../core/cover';
@@ -18,6 +18,7 @@ import { fightsByRebooting, isRebootEnraged } from '../core/rebootFight';
 import type { RoundEvent } from '../core/rounds';
 import { meltDps, smelts } from '../core/smelter';
 import { sleeperOf } from '../core/statue';
+import type { Throttle } from '../core/throttle';
 import { hasTide } from '../core/tide';
 import { isPowerMilestone, type PowerId } from '../core/powers';
 import type { PlayerAction } from '../EventBus';
@@ -59,7 +60,7 @@ const SHOT_OF: Record<SeedSound, SfxId> = { none: 'shot', fire: 'shotFire', ice:
 const HIT_OF: Record<SeedSound, SfxId> = { none: 'hit', fire: 'hitFire', ice: 'hitIce' };
 const INFUSE_OF: Record<ElementType, SfxId> = { fire: 'infuseFire', ice: 'infuseIce', shield: 'infuseShield' };
 /** Usar cada poder (T-021): recolocar, lanzar la granada y poner el muro de hielo; los ingenios (T-081), echar a rodar la rueda y tirar los abrojos. */
-const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grenadeThrow', iceWall: 'iceWallRise', gearWheel: 'wheelRoll', caltrops: 'caltropsDrop' };
+const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grenadeThrow', iceWall: 'iceWallRise', gearWheel: 'wheelRoll', caltrops: 'caltropsDrop', fullThrottle: 'throttleStart' };
 
 /**
  * Lo que suena con los eventos de un paso del combate. `before` es el estado de antes del paso: ahi siguen las balas que
@@ -470,6 +471,20 @@ export function meltCrackles(before: MatchState, after: MatchState): SfxCue[] {
     if (Math.floor(from.hp / chunk) > Math.floor(to.hp / chunk)) cues.push(at('chernobylCrackle', cell.col + 0.5));
   }
   return cues;
+}
+
+/**
+ * Lo que suena mientras dura A toda marcha (T-106): su ronroneo, uno cada `THROTTLE_HUM.everyMs` de su tiempo (cada uno
+ * empieza antes de que se apague el anterior, y suena seguido), y al acabarse, el motor que se para. Sale del estado: en la
+ * preparacion y en pausa, que no gastan, se calla.
+ */
+export function throttleCues(before: MatchState, after: MatchState): SfxCue[] {
+  const [was, now] = [before.throttle, after.throttle];
+  if (!was) return [];
+  const middle = BOARD.columns / 2;
+  if (!now) return [at('throttleEnd', middle)];
+  const hums = ({ ms, fullMs }: Throttle) => Math.ceil((fullMs - ms) / THROTTLE_HUM.everyMs);
+  return hums(now) > hums(was) && now.ms > THROTTLE_HUM.quietMs ? [at('throttleHum', middle)] : [];
 }
 
 /**

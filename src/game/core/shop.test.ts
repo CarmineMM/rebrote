@@ -27,7 +27,7 @@ import {
  * orden), se mejoran hasta el nivel 10 y nada se devuelve. Antes del brote se eligen hasta dos.
  */
 
-const wallet = (seeds: number, powers: Wallet['powers'] = {}, carried: Wallet['carried'] = [], devices: Wallet['devices'] = {}): Wallet => ({ seeds, powers, carried, devices });
+const wallet = (seeds: number, powers: Wallet['powers'] = {}, carried: Wallet['carried'] = [], devices: Wallet['devices'] = {}): Wallet => ({ seeds, powers, carried, devices, research: [] });
 
 describe('abrir la tienda', () => {
   it('se abre al vencer a Creeper, como el Invernadero', () => {
@@ -158,6 +158,19 @@ describe('lo que se lleva, con los ingenios de Ada (T-081, IG-04)', () => {
     expect(two.carried).toEqual(['grenade', 'caltrops']);
     expect(carryBlocker(two, 'gearWheel')).toBe('full');
     expect(carryBlocker(wallet(0), 'gearWheel')).toBe('not-owned');
+  });
+
+  it('A toda marcha se elige como los demas en cuanto se investiga, con el nivel de la mesa, y va el ultimo (T-106)', () => {
+    const owned: Wallet = { ...wallet(0, { grenade: 1 }), research: ['fullThrottle1', 'fullThrottle2'] };
+    expect(ownedLevel(wallet(0), 'fullThrottle')).toBeNull();
+    expect(ownedLevel(owned, 'fullThrottle')).toBe(2);
+    expect(carriable(owned)).toEqual(['grenade', 'fullThrottle']);
+    const both = toggleCarried(toggleCarried(owned, 'fullThrottle'), 'grenade');
+    expect(carriedLoadout(both)).toEqual([
+      { id: 'grenade', level: 1 },
+      { id: 'fullThrottle', level: 2 },
+    ]);
+    expect(nextPowerPrice(owned)).toBe(nextPowerPrice(wallet(0, { grenade: 1 })));
   });
 
   it('un ingenio no cuenta para el precio del siguiente invento ni se fabrica con semillas', () => {

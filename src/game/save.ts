@@ -22,6 +22,7 @@ import { isJobs } from './core/refuge';
 import { isBoxerHelp } from './core/boxerHelp';
 import { isRunners } from './core/runners';
 import { isBoost } from './core/boost';
+import { isThrottle } from './core/throttle';
 import { boltCapacity } from './core/gadgets';
 import { chargesAt, isLevelOf, isPowerId } from './core/powers';
 import { isCaltropsList, isWheelList } from './core/devices';
@@ -79,9 +80,10 @@ export const SAVE_KEY = 'partida';
  * La 38 (T-100), el reinicio: la cuenta de Sasser con sus siluetas (`RoundState.reboot`) y quien ya se levanto una vez (`Enemy.risen`).
  * La 39 (T-101), la pelea de Sasser (`RoundState.rebootFight`); el brote 10 deja de estar en preparacion: con ella se descartan tambien
  * las del brote 10 sin jefe. La 40 (T-105), el impulso de recolocar en disparadoras y ballestas (`Plant.boost`, `Crossbow.boost`) y en
- * sus virotes (`Bolt.power`), y lo que duran enteros los abrojos (`Caltrops.fullMs`).
+ * sus virotes (`Bolt.power`), y lo que duran enteros los abrojos (`Caltrops.fullMs`). La 41 (T-106), A toda marcha en marcha
+ * (`MatchState.throttle`) y su hueco en el panel.
  */
-export const SAVE_VERSION = 40;
+export const SAVE_VERSION = 41;
 
 export interface SavedGame {
   readonly version: number;
@@ -441,6 +443,7 @@ export function isMatchState(value: unknown): value is MatchState {
     grenades.every(isGrenade) &&
     isWheelList(value.wheels) &&
     isCaltropsList(value.caltrops) &&
+    isNullOr(value.throttle, isThrottle) &&
     isPowers(value.powers) &&
     isBaseLevel(value.baseLevel) &&
     isUpgrades(value.upgrades) &&

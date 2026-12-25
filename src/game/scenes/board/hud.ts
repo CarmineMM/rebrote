@@ -11,7 +11,7 @@ import { isRetreating } from '../../core/morrisRetreat';
 import type { MatchState } from '../../core/match';
 import { isFlying } from '../../core/sleepers';
 import { hasOverload, roundCount } from '../../core/outbreaks';
-import { powerBlocker } from '../../core/powers';
+import { powerBlocker, type PowerId } from '../../core/powers';
 import { cancelProgress } from '../../core/rebootFight';
 import { availableCards, bossRoundIndex, broodEveryMs, infusableElements } from '../../core/rounds';
 import type { Tide } from '../../core/tide';
@@ -143,6 +143,14 @@ export function overloadInfo(match: MatchState): OverloadInfo | null {
 
 /** Los inventos de la partida para el panel izquierdo (T-021): nivel, cargas y por que no se pueden usar ahora. */
 export function powersInfo(match: MatchState): PowerInfo[] {
-  const info: PowerInfo[] = match.powers.map((slot) => ({ id: slot.id, level: slot.level, charges: slot.charges, blocker: powerBlocker(match, slot.id) }));
+  // Lo que le queda a A toda marcha (T-106), en segundos enteros: asi solo se avisa a React cuando cambia el numero.
+  const left = (id: PowerId) => (id === 'fullThrottle' && match.throttle ? Math.ceil(match.throttle.ms / 1000) : null);
+  const info: PowerInfo[] = match.powers.map((slot) => ({
+    id: slot.id,
+    level: slot.level,
+    charges: slot.charges,
+    blocker: powerBlocker(match, slot.id),
+    secondsLeft: left(slot.id),
+  }));
   return info;
 }

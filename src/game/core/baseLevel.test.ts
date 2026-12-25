@@ -22,11 +22,12 @@ import { upgradeCost } from './shop';
 
 /**
  * Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026 con la recomendacion): se compra en el
- * Invernadero, del 1 al 5 y, con la investigacion `level10` (T-083), hasta el 10. Toda disparadora sembrada en una partida
+ * Invernadero, del 1 al 5 y, con la investigacion `level10` (T-083), hasta el 10; con `level15` (T-106), hasta el 15. Toda disparadora sembrada en una partida
  * nueva nace en ese nivel.
  */
 
 const LEVEL10: readonly ResearchId[] = ['level10'];
+const LEVEL15: readonly ResearchId[] = ['level10', 'level15'];
 const wallet = (seeds: number, baseLevel = NO_BASE_LEVEL, research: readonly ResearchId[] = []): BaseLevelWallet => ({ seeds, baseLevel, research });
 
 describe('comprar el nivel base', () => {
@@ -55,18 +56,26 @@ describe('comprar el nivel base', () => {
     expect(buyBaseLevel(top)).toBe(top);
   });
 
-  it('con la investigacion sube hasta el 10, y en el 10 dice "Maximo" y no cobra', () => {
+  it('con `level10` sube hasta el 10, y el paso al 11 pide `level15` (T-106)', () => {
     expect(baseLevelReach(LEVEL10)).toBe(10);
     expect(baseLevelBlocker(wallet(1_000_000, 5, LEVEL10))).toBeNull();
-    const top = wallet(1_000_000, BASE_LEVEL.max, LEVEL10);
-    expect(BASE_LEVEL.max).toBe(10);
+    const ten = wallet(1_000_000, 10, LEVEL10);
+    expect(baseLevelBlocker(ten)).toBe('research');
+    expect(buyBaseLevel(ten)).toBe(ten);
+    expect(baseLevelBlocker({ ...ten, research: LEVEL15 })).toBeNull();
+  });
+
+  it('con `level15` sube hasta el 15, y ahi dice "Maximo" y no cobra', () => {
+    expect(baseLevelReach(LEVEL15)).toBe(15);
+    const top = wallet(1_000_000, BASE_LEVEL.max, LEVEL15);
+    expect(BASE_LEVEL.max).toBe(15);
     expect(nextBaseStep(top)).toBeNull();
     expect(baseLevelBlocker(top)).toBe('max-level');
     expect(buyBaseLevel(top)).toBe(top);
   });
 
-  it('del 1 al 10 se puede subir paso a paso, y dos compras seguidas cobran dos pasos distintos', () => {
-    let w = wallet(baseLevelTotal(), NO_BASE_LEVEL, LEVEL10);
+  it('del 1 al 15 se puede subir paso a paso, y dos compras seguidas cobran dos pasos distintos', () => {
+    let w = wallet(baseLevelTotal(), NO_BASE_LEVEL, LEVEL15);
     for (let level = 2; level <= BASE_LEVEL.max; level++) {
       w = buyBaseLevel(w);
       expect(w.baseLevel).toBe(level);
@@ -74,12 +83,14 @@ describe('comprar el nivel base', () => {
     expect(w.seeds).toBe(0);
   });
 
-  it('cada paso cuesta un 62 % mas que el anterior, redondeado a 100 (T-083: la tasa de antes, un 88 %, bajada un 30 %)', () => {
+  it('hasta el 5, cada paso cuesta un 62 % mas; desde el 6, que cuesta 8000, un 25 % mas (T-106, Carmine), redondeado a 100', () => {
     const prices = Array.from({ length: BASE_LEVEL.max - 1 }, (_, i) => baseLevelCost(i + 2));
-    expect(prices).toEqual([1500, 2400, 3900, 6400, 10_300, 16_700, 27_100, 43_900, 71_200]);
-    for (let i = 1; i < prices.length; i++) expect(prices[i] / prices[i - 1]).toBeCloseTo(1.62, 1);
+    expect(prices).toEqual([1500, 2400, 3900, 6400, 8000, 10_000, 12_500, 15_600, 19_500, 24_400, 30_500, 38_100, 47_700, 59_600]);
+    for (let i = 1; i < prices.length; i++) expect(prices[i]).toBeGreaterThan(prices[i - 1]);
+    for (let i = 5; i < prices.length; i++) expect(prices[i] / prices[i - 1]).toBeCloseTo(1.25, 1);
     expect(baseLevelTotal(5)).toBe(14_200);
-    expect(baseLevelTotal()).toBe(183_400);
+    expect(baseLevelTotal(10)).toBe(79_800);
+    expect(baseLevelTotal()).toBe(280_100);
     expect(() => baseLevelCost(1)).toThrow();
     expect(() => baseLevelCost(BASE_LEVEL.max + 1)).toThrow();
   });
@@ -97,7 +108,7 @@ describe('comprar el nivel base', () => {
 
   it('lo guardado que no es un nivel base cuenta como el 1', () => {
     expect(isBaseLevel(3)).toBe(true);
-    for (const bad of [0, 11, 2.5, '3', null, undefined]) {
+    for (const bad of [0, 16, 2.5, '3', null, undefined]) {
       expect(isBaseLevel(bad)).toBe(false);
       expect(sanitizeBaseLevel(bad)).toBe(NO_BASE_LEVEL);
     }
@@ -113,8 +124,9 @@ describe('el nivel base en la partida', () => {
     createMatch(balance, roundCount(outbreak) - 1, outbreak, false, undefined, baseLevel);
 
   it('nunca pasa del tope de nivel de ninguna ronda: la planta no nace por encima del tope', () => {
-    // Sin investigar llega al 5, el tope de las rondas; con `level10`, al 10, que es el tope de todas (T-083).
-    expect(researchLevelCap(LEVEL10)).toBe(BASE_LEVEL.max);
+    // Sin investigar llega al 5, el tope de las rondas; con lo de la mesa, al suyo, que es el tope de todas (T-083).
+    for (const research of [LEVEL10, LEVEL15]) expect(baseLevelReach(research)).toBe(researchLevelCap(research));
+    expect(researchLevelCap(LEVEL15)).toBe(BASE_LEVEL.max);
     for (const outbreak of OUTBREAKS) {
       for (let round = 0; round < outbreak.rounds.length; round++) expect(levelCapAt(outbreak.id, round)).toBeGreaterThanOrEqual(BASE_LEVEL.open);
     }
@@ -122,7 +134,7 @@ describe('el nivel base en la partida', () => {
 
   it('una partida sin decir nada es de nivel base 1, y uno que no existe no se acepta', () => {
     expect(createMatch().baseLevel).toBe(NO_BASE_LEVEL);
-    expect(() => createMatch(undefined, 0, undefined, false, undefined, 11)).toThrow();
+    expect(() => createMatch(undefined, 0, undefined, false, undefined, 16)).toThrow();
   });
 
   it('toda disparadora sembrada nace en el nivel base, tambien en la ronda 1, y sembrar cuesta lo mismo', () => {
@@ -175,6 +187,6 @@ describe('en desarrollo: ?nivelbase=', () => {
     expect(baseLevelFromParam(' 2 ')).toBe(2);
     expect(baseLevelFromParam(null)).toBeNull();
     expect(baseLevelFromParam('8')).toBe(8);
-    for (const bad of ['', '0', '11', 'cinco', '2.5']) expect(baseLevelFromParam(bad)).toBeNull();
+    for (const bad of ['', '0', '16', 'cinco', '2.5']) expect(baseLevelFromParam(bad)).toBeNull();
   });
 });

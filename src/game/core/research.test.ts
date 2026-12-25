@@ -1,21 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { RESEARCH, SHOOTER } from '../config/balance';
+import { OUTBREAKS, RESEARCH, SHOOTER } from '../config/balance';
+import { ACTS } from './acts';
 import type { Cell } from './board';
 import { cardPlay, createMatch, createMine, createPlant, createWall, fusePlants, infuseWithElement, levelUpOffer, levelUpPlant, playCard, plantAt, type Plant, type Sown } from './match';
-import { roundCount } from './outbreaks';
+import { outbreakScript, roundCount } from './outbreaks';
 import { plantMaxHp } from './plants';
 import {
-  HEALING_RESEARCH,
   RESEARCH_IDS,
+  RESEARCH_STEPS,
   doResearch,
-  healingLevel,
   healingOf,
   isResearchList,
   isResearchTableOpen,
   isResearched,
+  nextResearch,
   researchBlocker,
+  researchGears,
+  researchLevel,
   researchLevelCap,
   sanitizeResearch,
+  startingCoins,
   type ResearchId,
   type ResearchWallet,
 } from './research';
@@ -23,10 +27,13 @@ import { levelCap, matchUnlocks, roundUnlocks } from './rounds';
 
 /**
  * Investigaciones (T-083, Carmine, 16 dic 2026): la mesa de Patty y Ada se abre al vencer a Melissa, y `level10` sube el
- * tope de nivel de las disparadoras al 10 en todos los brotes por 5000 semillas.
+ * tope de nivel de las disparadoras al 10 en todos los brotes por 5000 semillas. Desde T-106 va por lineas: `level15`, las
+ * monedas de inicio y A toda marcha (que pide tambien engranajes).
  */
 
-const wallet = (seeds: number, defeated: readonly string[] = ['melissa']): ResearchWallet => ({ seeds, defeated, research: [] });
+const wallet = (seeds: number, defeated: readonly string[] = ['melissa'], gears = 0): ResearchWallet => ({ seeds, gears, defeated, research: [] });
+/** Con el tercer acto abierto. */
+const CITY = ['melissa', 'nimda'];
 const at = { lane: 2, col: 3 };
 
 describe('investigar en la mesa', () => {
@@ -37,13 +44,12 @@ describe('investigar en la mesa', () => {
   });
 
   it('`level10` cuesta 5000 semillas y sube el tope al 10 (Carmine)', () => {
-    expect(RESEARCH_IDS).toEqual(['level10', 'fuseHeal1', 'fuseHeal2', 'infuseHeal1', 'infuseHeal2']);
     expect(RESEARCH.level10).toEqual({ price: 5000, after: 'melissa', levelCap: 10 });
   });
 
   it('investigar descuenta el precio y lo apunta; dos veces no cobra dos', () => {
     const done = doResearch(wallet(5200), 'level10');
-    expect(done).toEqual({ seeds: 200, defeated: ['melissa'], research: ['level10'] });
+    expect(done).toEqual({ seeds: 200, gears: 0, defeated: ['melissa'], research: ['level10'] });
     expect(isResearched(done.research, 'level10')).toBe(true);
     expect(researchBlocker(done, 'level10')).toBe('done');
     expect(doResearch(done, 'level10')).toBe(done);
@@ -76,21 +82,23 @@ describe('las pasivas: fusionar e infundir curan (T-105, Carmine, 24 dic 2026)',
   };
   const from = { lane: 0, col: 0 };
 
-  it('dos niveles cada una, de 10.000 y 15.000 semillas, desde que se abre la mesa', () => {
+  it('dos niveles cada una, de 10.000 y 15.000 semillas: el 1, con la mesa; el 2, desde el tercer acto (T-106)', () => {
     for (const act of ['fuse', 'infuse'] as const) {
-      expect(HEALING_RESEARCH[act].map((id) => RESEARCH[id].price)).toEqual([10_000, 15_000]);
-      expect(HEALING_RESEARCH[act].map((id) => RESEARCH[id].heal)).toEqual([0.5, 1]);
-      expect(HEALING_RESEARCH[act].every((id) => RESEARCH[id].after === RESEARCH.level10.after)).toBe(true);
+      expect(RESEARCH_STEPS[act].map((id) => RESEARCH[id].price)).toEqual([10_000, 15_000]);
+      expect(RESEARCH_STEPS[act].map((id) => RESEARCH[id].heal)).toEqual([0.5, 1]);
+      expect(RESEARCH_STEPS[act].map((id) => RESEARCH[id].after)).toEqual([RESEARCH.level10.after, RESEARCH.level15.after]);
     }
   });
 
   it('el nivel 2 pide el 1; cada pasiva va por su lado', () => {
-    const rich = wallet(30_000);
+    const rich = wallet(30_000, CITY);
     expect(researchBlocker(rich, 'fuseHeal2')).toBe('locked');
     expect(doResearch(rich, 'fuseHeal2')).toBe(rich);
     const one = doResearch(rich, 'fuseHeal1');
     expect(one).toMatchObject({ seeds: 20_000, research: ['fuseHeal1'] });
-    expect([healingLevel(one.research, 'fuse'), healingLevel(one.research, 'infuse')]).toEqual([1, 0]);
+    expect([researchLevel(one.research, 'fuse'), researchLevel(one.research, 'infuse')]).toEqual([1, 0]);
+    // Con el 1 y semillas, pero sin Nimda vencida, espera.
+    expect(researchBlocker({ ...one, defeated: ['melissa'] }, 'fuseHeal2')).toBe('locked');
     expect(researchBlocker(one, 'infuseHeal2')).toBe('locked');
     const two = doResearch(one, 'fuseHeal2');
     expect(two).toMatchObject({ seeds: 5000, research: ['fuseHeal1', 'fuseHeal2'] });
@@ -121,6 +129,59 @@ describe('las pasivas: fusionar e infundir curan (T-105, Carmine, 24 dic 2026)',
   });
 });
 
+describe('las lineas de la mesa (T-106, Carmine, 25 dic 2026)', () => {
+  it('cada investigacion esta en una linea, y cada una pide la anterior de la suya', () => {
+    const lines: ReadonlyArray<readonly ResearchId[]> = Object.values(RESEARCH_STEPS);
+    expect(lines.flat().sort()).toEqual([...RESEARCH_IDS].sort());
+    for (const line of lines) {
+      line.forEach((id, i) => {
+        const step = RESEARCH[id];
+        expect('needs' in step ? step.needs : undefined).toBe(line[i - 1]);
+      });
+    }
+  });
+
+  it('lo del tercer acto se abre al vencer al ultimo jefe del segundo', () => {
+    const city = ACTS.find((act) => act.id === 'city')!;
+    const first = OUTBREAKS.findIndex((outbreak) => outbreak.id === city.from);
+    expect(RESEARCH.level15.after).toBe(OUTBREAKS[first - 1].id);
+  });
+
+  it('`level15` cuesta 15.000 semillas, pide `level10` y el tercer acto, y sube el tope al 15', () => {
+    const rich = { ...wallet(15_000), research: ['level10'] as const };
+    expect(researchBlocker(rich, 'level15')).toBe('locked');
+    expect(researchBlocker(wallet(15_000, CITY), 'level15')).toBe('locked');
+    const done = doResearch({ ...rich, defeated: CITY }, 'level15');
+    expect(done).toMatchObject({ seeds: 0, research: ['level10', 'level15'] });
+    expect(researchLevelCap(done.research)).toBe(15);
+    expect([nextResearch([], 'shooters'), nextResearch(['level10'], 'shooters'), nextResearch(done.research, 'shooters')]).toEqual(['level10', 'level15', null]);
+  });
+
+  it('las monedas de inicio: diez niveles de 10.000 semillas, de 100 en 100 hasta 1000, en cualquier brote', () => {
+    const steps = RESEARCH_STEPS.coins;
+    expect(steps.map((id) => RESEARCH[id].price)).toEqual(steps.map(() => 10_000));
+    expect(steps.map((_, i) => startingCoins(steps.slice(0, i + 1)))).toEqual([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]);
+    expect(startingCoins([])).toBe(0);
+    for (const outbreak of ['creeper', 'melissa', 'sasser'] as const) {
+      const start = outbreakScript(outbreak).startingBalance;
+      const balance = (research: readonly ResearchId[]) => createMatch(undefined, 0, outbreak, false, undefined, 1, [], undefined, undefined, research).balance;
+      expect([balance([]), balance(steps.slice(0, 1)), balance(steps)]).toEqual([start, start + 100, start + 1000]);
+    }
+  });
+
+  it('A toda marcha: el nivel n cuesta 10.000 n semillas y 300 n engranajes, y se pagan los dos', () => {
+    const steps = RESEARCH_STEPS.throttle;
+    expect(steps.map((id) => RESEARCH[id].price)).toEqual([10_000, 20_000, 30_000, 40_000, 50_000]);
+    expect(steps.map(researchGears)).toEqual([300, 600, 900, 1200, 1500]);
+    expect(researchGears('level10')).toBe(0);
+    expect(researchBlocker(wallet(9999, ['melissa'], 300), 'fullThrottle1')).toBe('seeds');
+    const short = wallet(10_000, ['melissa'], 299);
+    expect(researchBlocker(short, 'fullThrottle1')).toBe('gears');
+    expect(doResearch(short, 'fullThrottle1')).toBe(short);
+    expect(doResearch(wallet(10_500, ['melissa'], 320), 'fullThrottle1')).toMatchObject({ seeds: 500, gears: 20, research: ['fullThrottle1'] });
+  });
+});
+
 describe('`level10` en la partida', () => {
   it('sin investigar, el tope sigue en el 5; con ella, en el 10 en todos los brotes y todas las rondas', () => {
     expect(researchLevelCap([])).toBe(0);
@@ -144,6 +205,15 @@ describe('`level10` en la partida', () => {
     }
     expect(levelUpOffer(match, at)).toMatchObject({ level: 10, cap: 10, cost: null, capRaisedAt: null, blocker: 'max-level' });
     expect(cardPlay(match, 'shooter', { lane: 0, col: 0 }).cost).toBeGreaterThan(0);
+  });
+
+  it('con `level15`, sube hasta el 15 en todos los brotes y una puede nacer en el (T-106)', () => {
+    const research: readonly ResearchId[] = ['level10', 'level15'];
+    for (const outbreak of ['creeper', 'melissa', 'sasser'] as const) {
+      expect(levelCap(createMatch(undefined, 0, outbreak, true, undefined, 1, [], undefined, undefined, research))).toBe(15);
+    }
+    const match = playCard(createMatch(1000, 0, 'creeper', true, undefined, 15, [], undefined, undefined, research), 'shooter', at);
+    expect(plantAt(match, at)?.shooter.level).toBe(15);
   });
 
   it('nace con su nivel base del 6 al 10', () => {

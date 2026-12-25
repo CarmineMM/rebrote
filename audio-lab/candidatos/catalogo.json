@@ -4800,6 +4800,108 @@
       ]
     },
     {
+      "id": "throttleStart",
+      "about": "A toda marcha (T-106): un motor que arranca y sube, y un brillo que se queda arriba",
+      "spec": {
+        "bus": "world",
+        "volume": 0.7,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/throttleStart",
+          "source": "Kenney Sci-Fi Sounds: `spaceEngineSmall_000.ogg` (recortado 0-1100 ms, velocidad 1.25, -3 dB) + Kenney Digital Audio: `powerUp3.ogg` (-6 dB) + Kenney Interface Sounds: `maximize_006.ogg` (-4 dB, +260 ms)",
+          "seconds": 0.993
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/throttleStart/1",
+          "source": "Kenney Sci-Fi Sounds: `forceField_002.ogg` (velocidad 0.85) + Kenney Digital Audio: `phaserUp6.ogg` (-7 dB) + Kenney Interface Sounds: `confirmation_002.ogg` (-3 dB, +320 ms)",
+          "seconds": 0.966,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/throttleStart/2",
+          "source": "Kenney Digital Audio: `powerUp8.ogg` (-2 dB) + Kenney Impact Sounds: `impactBell_heavy_001.ogg` (-10 dB, +200 ms)",
+          "seconds": 1.437,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "throttleHum",
+      "about": "A toda marcha, mientras dura (T-106): ronroneo grave y suave de motor; se repite cada 2 s, uno encima del final de otro",
+      "spec": {
+        "bus": "world",
+        "volume": 0.2,
+        "maxVoices": 2,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/throttleHum",
+          "source": "Kenney Sci-Fi Sounds: `spaceEngineSmall_002.ogg` (recortado 800-3400 ms, sin agudos por encima de 1400 Hz)",
+          "seconds": 2.6
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/throttleHum/1",
+          "source": "Kenney Sci-Fi Sounds: `spaceEngine_003.ogg` (recortado 600-3200 ms, sin agudos por encima de 900 Hz) + Kenney Interface Sounds: `glass_004.ogg` (sin agudos por encima de 3000 Hz, -16 dB, +300 ms)",
+          "seconds": 2.587,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/throttleHum/2",
+          "source": "Kenney Sci-Fi Sounds: `spaceEngineLow_002.ogg` (recortado 800-3400 ms)",
+          "seconds": 2.593,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "throttleEnd",
+      "about": "Se acaba A toda marcha (T-106): el motor que baja y se para",
+      "spec": {
+        "bus": "world",
+        "volume": 0.5,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/throttleEnd",
+          "source": "Kenney Sci-Fi Sounds: `spaceEngineSmall_002.ogg` (recortado 800-1500 ms, velocidad 0.8, -4 dB) + Kenney Interface Sounds: `minimize_006.ogg` (velocidad 0.85, -3 dB)",
+          "seconds": 0.881
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/throttleEnd/1",
+          "source": "Kenney Digital Audio: `phaserDown2.ogg` (velocidad 0.8, sin agudos por encima de 2500 Hz, -6 dB)",
+          "seconds": 0.313,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/throttleEnd/2",
+          "source": "Kenney Interface Sounds: `minimize_004.ogg` (velocidad 0.8)",
+          "seconds": 0.497,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "grenadeThrow",
       "about": "Lanzar la granada (T-021): un zas de alguien que la tira y un silbido que sube",
       "spec": {

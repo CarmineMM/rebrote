@@ -69,13 +69,26 @@
 .rtable-about { margin: 0; font-size: 0.8rem; line-height: 1.32; color: #4a3d28; }
 .rtable-effect { margin: 0; font-size: 0.86rem; font-weight: 900; color: #2f6e24; }
 .rtable-effect.is-next { font-size: 0.8rem; color: #7a5a1c; }
-/* Las pasivas (T-105): una cruz verde maciza en vez del numero, "Pasiva" en una pastilla y sus dos hojitas de nivel. */
+/* Lo que se abre al vencer a un jefe (T-106): en el sitio del boton, a lapiz. */
+.rtable-locked { display: flex; align-items: center; justify-content: center; gap: 8px; margin: auto 0 0; padding: 8px 10px; border: 2px dashed rgba(90, 72, 40, 0.45); border-radius: 12px; font-size: 0.82rem; font-weight: 800; color: #6b5a3a; }
+.rtable-locked .lock-icon { flex: none; }
+/* Las monedas de inicio: cinco apiladas. A toda marcha: su dibujo, con un resplandor de sol detras. */
+.rtable-coins { position: relative; display: block; width: 88px; height: 84px; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.3)); }
+.rtable-coins .coin { position: absolute; box-sizing: border-box; width: 38px; height: 38px; }
+.rtable-coins .coin:nth-child(1) { left: 2px; bottom: 0; }
+.rtable-coins .coin:nth-child(2) { left: 26px; bottom: 4px; }
+.rtable-coins .coin:nth-child(3) { right: 0; bottom: 0; }
+.rtable-coins .coin:nth-child(4) { left: 13px; bottom: 25px; }
+.rtable-coins .coin:nth-child(5) { left: 38px; bottom: 28px; }
+.rtable-art .power-icon { width: 92px; height: 92px; filter: drop-shadow(0 0 12px rgba(255, 190, 60, 0.75)); }
+/* Las pasivas (T-105): una cruz verde maciza en vez del numero, "Pasiva" en una pastilla. Diez hojitas, las monedas de inicio. */
 .rtable-badge.is-heal { color: #f4ffe9; font-size: 1.7rem; line-height: 1; background: radial-gradient(circle at 35% 30%, #7fd35f, #2f8a2a 75%); }
 .rtable-passive {
   display: inline-block; padding: 1px 8px; border-radius: 99px; vertical-align: 2px; white-space: nowrap;
   color: #24548a; font-size: 0.66rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; background: rgba(60, 116, 179, 0.18);
 }
 .rtable-sheet .shop-buy { width: 100%; margin-top: auto; }
+.rtable-sheet .shop-price .gear-icon { width: 18px; height: 18px; }
 .rtable-sheet .shop-cheer { top: 40px; z-index: 2; }
 
 /* Lo que aun no se puede ensenar: la hoja tapada con una tela oscura, sin dibujo ni silueta. */
@@ -104,6 +117,9 @@
   .rtable-cloth { width: 64px; height: 64px; }
   .rtable-badge { width: 28px; height: 28px; font-size: 0.9rem; border-width: 2px; }
   .rtable-badge.is-heal { font-size: 1.2rem; }
+  .rtable-art .power-icon { width: 60px; height: 60px; }
+  .rtable-coins { zoom: 0.72; }
+  .rtable-locked { padding: 5px 8px; font-size: 0.72rem; }
   .rtable-passive { font-size: 0.56rem; }
   .rtable-stamp { font-size: 0.7rem; padding: 1px 6px; bottom: 2px; }
   .rtable-name { font-size: 0.92rem; }
@@ -117,9 +133,11 @@
 /* El movil mas pequeno (568 x 320): el dibujo cede sitio para que el precio no se salga del boton. */
 @media (max-width: 700px) {
   .rtable-art { width: 56px; height: 56px; }
+  .rtable-art .power-icon { width: 46px; height: 46px; }
+  .rtable-coins { zoom: 0.58; }
   .rtable-sheet { gap: 8px; padding-inline: 8px; }
   .rtable-sheet .shop-buy { gap: 4px; padding: 5px 8px; font-size: 0.78rem; }
-  .rtable-sheet .shop-price .seed-icon { width: 14px; height: 14px; }
+  .rtable-sheet .shop-price .seed-icon, .rtable-sheet .shop-price .gear-icon { width: 14px; height: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rtable-stamp { animation: none; }

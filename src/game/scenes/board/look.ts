@@ -36,7 +36,7 @@ export const LOOK = {
    * disparadora que se puede recolocar (dorada, como la seleccionada). El muro fantasma, mas transparente que la planta.
    */
   /** Los ingenios de Ada (T-081): el laton de la rueda y la chapa de los abrojos. */
-  powerColors: { grenade: 0xff6a5a, iceWall: 0x9fe0ff, relocate: 0xffe36b, gearWheel: 0xffc23a, caltrops: 0xdfe6ee },
+  powerColors: { grenade: 0xff6a5a, iceWall: 0x9fe0ff, relocate: 0xffe36b, gearWheel: 0xffc23a, caltrops: 0xdfe6ee, fullThrottle: 0xffc93d },
   iceGhostAlpha: 0.45,
   /** La explosion de la granada sacude la camara algo mas que la mina. */
   grenadeShake: { ms: 240, intensity: 0.0055 },

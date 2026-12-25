@@ -6,7 +6,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { shopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
-import { BASE_LEVEL, POWER_LEVELS, POWERS } from '../game/config/balance';
+import { POWER_LEVELS, POWERS } from '../game/config/balance';
 import { baseLevelBlocker, baseLevelReach, nextBaseStep } from '../game/core/baseLevel';
 import { isResearchTableOpen } from '../game/core/research';
 import { isMilestoneLevel, levelBonus, levelStepBonus } from '../game/core/plants';
@@ -132,7 +132,8 @@ export function PattyLab({ progress, art, onBuy, onUpgrade, onBuyBaseLevel }: Pa
 /**
  * Boton de fabricar o mejorar, con su precio: en semillas (el Laboratorio) o en engranajes (el Taller de Ada, T-073). Sin
  * bastante, gris piedra y el precio en rojo (`blocker` 'seeds' o 'gears'); con todo, solo `maxedText` ('max-level' o
- * 'max-step'). No suena: lo que se hace suena con lo suyo.
+ * 'max-step'). `gears`: ademas de las semillas, pide engranajes (A toda marcha, T-106), y cada precio sale en rojo por lo suyo.
+ * No suena: lo que se hace suena con lo suyo.
  */
 export function BuyButton({
   name,
@@ -142,6 +143,7 @@ export function BuyButton({
   maxedText,
   onClick,
   currency = 'seeds',
+  gears: extra,
 }: {
   name: string;
   action: string;
@@ -150,16 +152,19 @@ export function BuyButton({
   maxedText: string;
   onClick: () => void;
   currency?: 'seeds' | 'gears';
+  gears?: { readonly price: number; readonly short: boolean };
 }) {
   const t = useText();
   const language = useLanguage();
   const short = blocker === 'seeds' || blocker === 'gears';
   const maxed = blocker === 'max-level' || blocker === 'max-step';
   const gears = currency === 'gears';
-  const shortText = gears ? t.workshop.noGears : t.shop.noSeeds;
+  const shortText = blocker === 'gears' ? t.workshop.noGears : t.shop.noSeeds;
   const icon: ReactNode = gears ? <GearIcon /> : <SeedIcon />;
   const priceText = price === null ? '' : formatAmount(price, language);
-  const priceLabel = price === null ? '' : gears ? t.workshop.price(priceText, price) : t.shop.price(priceText, price);
+  const extraText = extra ? formatAmount(extra.price, language) : '';
+  const mainLabel = price === null ? '' : gears ? t.workshop.price(priceText, price) : t.shop.price(priceText, price);
+  const priceLabel = extra ? `${mainLabel}, ${t.workshop.price(extraText, extra.price)}` : mainLabel;
   const label = maxed ? `${name}: ${maxedText}` : `${action} ${name}: ${priceLabel}${short ? ` (${shortText})` : ''}`;
   return (
     <button
@@ -177,8 +182,15 @@ export function BuyButton({
       ) : (
         <>
           <span className="shop-buy-action">{action}</span>
-          <span className={`shop-price${short ? ' is-short' : ''}`} aria-hidden="true">
-            {icon} {priceText}
+          <span className="shop-prices" aria-hidden="true">
+            <span className={`shop-price${short && !(extra && blocker === 'gears') ? ' is-short' : ''}`}>
+              {icon} {priceText}
+            </span>
+            {extra && (
+              <span className={`shop-price${extra.short ? ' is-short' : ''}`}>
+                <GearIcon /> {extraText}
+              </span>
+            )}
           </span>
         </>
       )}
@@ -243,8 +255,8 @@ function PowerOffer({ id, index, progress, cheer, onAct }: PowerOfferProps) {
 }
 
 /**
- * El vivero: la disparadora en su lata y su nivel base (T-023). Llega al 5 y, con la investigacion `level10` (T-083), al 10:
- * las hojitas son las de hasta donde llega. En el 5 sin investigar, "Maximo" o, con la mesa ya en el Invernadero, "Maximo por
+ * El vivero: la disparadora en su lata y su nivel base (T-023). Llega al 5 y, con lo investigado en la mesa, al 10 (T-083) y al
+ * 15 (T-106): las hojitas son las de hasta donde llega. En ese tope sin investigar mas, "Maximo" o, con la mesa ya en el Invernadero, "Maximo por
  * ahora" y donde se sigue.
  */
 function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: NurseryArt | null; cheer: Cheer | null; onAct: () => void }) {
@@ -286,7 +298,7 @@ function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: 
             {isMilestoneLevel(next.level) && <span className="shop-bonus"> {t.plantShop.milestone}</span>}
           </p>
         )}
-        {tableOpen && <p className="plab-next">{t.plantShop.needsResearch(BASE_LEVEL.open)}</p>}
+        {tableOpen && <p className="plab-next">{t.plantShop.needsResearch(reach)}</p>}
         <BuyButton
           name={name}
           action={t.shop.upgrade}
