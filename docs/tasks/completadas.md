@@ -109,6 +109,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-102 | [Historia] La llegada a la ciudad: las ventanas con luz | Completada (24 dic 2026, 0.34.2) | S/M | T-097, T-101 | Ninguna (LL-01 y LL-02 cerradas) |
 | T-105 | [Invernadero] Investigaciones pasivas: fusionar e infundir curan, y Recolocar impulsa | Completada (24 dic 2026, 0.35.0) | M | T-083, T-081 | Ninguna (IP-01 a IP-05 cerradas) |
 | T-106 | [Invernadero] A toda marcha, monedas de inicio, disparadoras hasta el 15 y el daño de lo de Ada | Completada (25 dic 2026, 0.36.0) | L | T-105 | Ninguna (AM-01 a AM-09 cerradas) |
+| T-107 | [Invernadero] Mochila para 3 y 4 inventos, engranajes en las monedas de inicio y menos tropas con Nimda | Completada (25 dic 2026, 0.37.0) | S | T-106, T-094 | Ninguna (MO-01 a MO-03 cerradas) |
 
 ## Orden en que se hicieron
 

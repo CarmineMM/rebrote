@@ -14,6 +14,7 @@ import {
   opensShop,
   ownedLevel,
   ownedPowers,
+  sanitizeCarried,
   shopTotal,
   toggleCarried,
   upgradeBlocker,
@@ -24,7 +25,7 @@ import {
 
 /**
  * Tienda (T-022; T-01 a T-04 decididas el 22 nov 2026): los poderes se compran para siempre (1000, 1500 y 2000 segun el
- * orden), se mejoran hasta el nivel 10 y nada se devuelve. Antes del brote se eligen hasta dos.
+ * orden), se mejoran hasta el nivel 10 y nada se devuelve. Antes del brote se eligen hasta dos, o cuatro con la mochila (T-107).
  */
 
 const wallet = (seeds: number, powers: Wallet['powers'] = {}, carried: Wallet['carried'] = [], devices: Wallet['devices'] = {}): Wallet => ({ seeds, powers, carried, devices, research: [] });
@@ -131,6 +132,19 @@ describe('lo que se lleva al brote (T-04, O-02)', () => {
     expect(toggleCarried(two, 'iceWall')).toBe(two);
     expect(toggleCarried(two, 'grenade').carried).toEqual(['relocate']);
     expect(POWERS.maxCarried).toBe(2);
+  });
+
+  it('con la mochila caben 3 y 4, y lo guardado se queda en los que caben (T-107)', () => {
+    const owned: Wallet = { ...wallet(0, { relocate: 1, grenade: 1, iceWall: 1 }, ['relocate', 'grenade'], { gearWheel: 1, caltrops: 1 }), research: ['backpack1'] };
+    const three = toggleCarried(owned, 'iceWall');
+    expect(three.carried).toEqual(['relocate', 'grenade', 'iceWall']);
+    expect(carryBlocker(three, 'gearWheel')).toBe('full');
+    const four = toggleCarried({ ...three, research: ['backpack1', 'backpack2'] }, 'gearWheel');
+    expect(four.carried).toEqual(['relocate', 'grenade', 'iceWall', 'gearWheel']);
+    expect(carryBlocker(four, 'caltrops')).toBe('full');
+    expect(carriedLoadout(four)).toHaveLength(4);
+    expect(sanitizeCarried(four.carried, four)).toEqual(four.carried);
+    expect(sanitizeCarried(four.carried, { ...four, research: [] })).toEqual(['relocate', 'grenade']);
   });
 
   it('lo que no se tiene no se lleva', () => {

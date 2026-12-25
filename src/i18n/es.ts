@@ -1289,6 +1289,12 @@ export const es = {
       about: 'Empiezas cada partida con más monedas para sembrar. No hace falta equiparla: vale en todos los brotes.',
       effect: (coins: number) => `+${coins} monedas al empezar`,
     },
+    /** La mochila (T-107): cuantos inventos, ingenios y A toda marcha se llevan. */
+    backpack: {
+      name: 'Mochila más grande',
+      about: 'Llevas más inventos e ingenios a cada brote. No hace falta equiparla: vale en todas tus partidas.',
+      effect: (max: number) => `Hasta ${max} por brote`,
+    },
     /** A toda marcha (T-106): el poder que se investiga con semillas y engranajes. Su nombre, en `hud.powers.names`. */
     throttle: {
       about: 'Todo lo que dispara, ballestas incluidas, pega más y dispara más seguido. Se lleva al brote como un invento: un uso por partida.',

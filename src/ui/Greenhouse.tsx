@@ -9,7 +9,6 @@
  * del vivero); React no pinta entidades del juego.
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { POWERS } from '../game/config/balance';
 import { EventBus, GameEvents, type NurseryArt, type RouteArt } from '../game/EventBus';
 import type { OutbreakId } from '../game/core/outbreaks';
 import { DEVICE_IDS, type PowerId } from '../game/core/powers';
@@ -29,7 +28,7 @@ import { PlanSpots } from './greenhouse/PlanSpots';
 import { RefugeSoon, SiteVisit } from './greenhouse/SiteVisit';
 import { RefugePanel } from './refuge/RefugePanel';
 import { hasNews, isBasketFull, isBoxFull } from '../game/core/refuge';
-import { RESEARCH_IDS, researchBlocker } from '../game/core/research';
+import { RESEARCH_IDS, carryLimit, researchBlocker } from '../game/core/research';
 import { outbreakTitle } from './outbreakName';
 import { PattyLab } from './PattyLab';
 import { PowerIcon } from './PowerPanel';
@@ -426,7 +425,7 @@ interface LoadoutProps {
  */
 function Loadout({ outbreak, progress, titleId, firstButton, onToggle, onPlay, onBack }: LoadoutProps) {
   const t = useText();
-  const max = POWERS.maxCarried;
+  const max = carryLimit(progress.research);
   const chosen = progress.carried.length;
   return (
     <>

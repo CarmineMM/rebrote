@@ -114,6 +114,13 @@ describe('partida guardada (T-011)', () => {
     expect(decodeSave(JSON.stringify({ ...good, pendingUnlock: { round: 'x' } }))?.pendingUnlock).toBeNull();
   });
 
+  it('con la mochila, los cuatro que se llevan (T-107) vuelven con sus cargas', () => {
+    const loadout = (['relocate', 'grenade', 'gearWheel', 'fullThrottle'] as const).map((id) => ({ id, level: 1 }));
+    const match = createMatch(undefined, 0, OUTBREAK, false, loadout, 1, [], undefined, undefined, ['fullThrottle1', 'backpack1', 'backpack2']);
+    expect(match.powers).toHaveLength(4);
+    expect(decodeSave(encodeSave(match, null, 0))?.match).toEqual(match);
+  });
+
   it('guarda las semillas que llevan las rondas, sin cobrar, y si el brote ya estaba vencido (T-020)', () => {
     const match: MatchState = { ...createMatch(undefined, 3, OUTBREAK, true), seeds: { replay: true, replayed: true, rounds: 3, earned: 31, payout: null } };
     expect(decodeSave(encodeSave(match, null, 0))?.match.seeds).toEqual({ replay: true, replayed: true, rounds: 3, earned: 31, payout: null });

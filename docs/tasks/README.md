@@ -5,7 +5,6 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
-| T-107 | [Invernadero] Mochila para 3 y 4 inventos, engranajes en las monedas de inicio y menos tropas con Nimda | En curso | S | T-106, T-094 | Ninguna (MO-01 a MO-03 cerradas) |
 
 ## Estados
 

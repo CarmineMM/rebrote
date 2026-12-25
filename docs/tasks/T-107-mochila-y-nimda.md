@@ -1,6 +1,6 @@
 # [Invernadero] Mochila para 3 y 4 inventos, engranajes en las monedas de inicio y menos tropas con Nimda
 
-- **Estado:** En curso
+- **Estado:** Completada (25 dic 2026, 0.37.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** S (orientativo)
 - **Depende de:** T-106 (la mesa por líneas), T-094 (Nimda)
@@ -35,10 +35,10 @@ Decidido al hacerla: se llama "Mochila más grande" (*Bigger backpack*), es pasi
 
 ## 5. Criterios de aceptación
 
-- [ ] Sin investigar se llevan 2; con el nivel 1, 3; con el 2, 4. El 2 pide el 1, y si faltan semillas o engranajes no se cobra nada.
-- [ ] La elección antes del brote, el Laboratorio y el Taller dicen el máximo de verdad.
-- [ ] Una partida con 4 se guarda y se carga.
-- [ ] El panel de la partida con 4 y la elección con todo fabricado caben a 1600 × 900, 812 × 375 y 568 × 320.
-- [ ] Monedas de inicio: del 1 al 4, 10.000 semillas; del 5 al 10, 10.000 semillas y 300 engranajes.
-- [ ] Última ronda de Nimda: 9 de escolta y una tropa por puerta cada 3,11 s; simulación antes y después anotada.
-- [ ] `npm test` y `npm run build` pasan; versión subida y línea en `CHANGELOG.md`.
+- [x] Sin investigar se llevan 2; con el nivel 1, 3; con el 2, 4. El 2 pide el 1, y si faltan semillas o engranajes no se cobra nada.
+- [x] La elección antes del brote, el Laboratorio y el Taller dicen el máximo de verdad.
+- [x] Una partida con 4 se guarda y se carga.
+- [x] El panel de la partida con 4 y la elección con todo fabricado caben a 1600 × 900, 812 × 375 y 568 × 320.
+- [x] Monedas de inicio: del 1 al 4, 10.000 semillas; del 5 al 10, 10.000 semillas y 300 engranajes.
+- [x] Última ronda de Nimda: 9 de escolta y una tropa por puerta cada 3,11 s; simulación antes y después anotada.
+- [x] `npm test` y `npm run build` pasan; versión subida y línea en `CHANGELOG.md`.

@@ -80,6 +80,9 @@
 .rtable-coins .coin:nth-child(3) { right: 0; bottom: 0; }
 .rtable-coins .coin:nth-child(4) { left: 13px; bottom: 25px; }
 .rtable-coins .coin:nth-child(5) { left: 38px; bottom: 28px; }
+/* La mochila (T-107): se mueve un poco, llena. */
+.rtable-backpack { justify-self: start; width: 86%; height: 86%; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.3)); transform-origin: 50% 95%; animation: rtable-backpack 3.4s ease-in-out infinite; }
+@keyframes rtable-backpack { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
 .rtable-art .power-icon { width: 92px; height: 92px; filter: drop-shadow(0 0 12px rgba(255, 190, 60, 0.75)); }
 /* Las pasivas (T-105): una cruz verde maciza en vez del numero, "Pasiva" en una pastilla. Diez hojitas, las monedas de inicio. */
 .rtable-badge.is-heal { color: #f4ffe9; font-size: 1.7rem; line-height: 1; background: radial-gradient(circle at 35% 30%, #7fd35f, #2f8a2a 75%); }
@@ -140,5 +143,5 @@
   .rtable-sheet .shop-price .seed-icon, .rtable-sheet .shop-price .gear-icon { width: 14px; height: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rtable-stamp { animation: none; }
+  .rtable-stamp, .rtable-backpack { animation: none; }
 }

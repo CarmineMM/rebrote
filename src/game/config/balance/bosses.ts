@@ -40,8 +40,11 @@ export const NIMDA = {
   slamMs: 400,
   /** NI-09: la columna de las puertas (desde 0) segun las que lleva cerradas: de la 7 a la 4, contando desde el jardin. */
   columns: [6, 5, 4, 3, 3],
-  /** NI-08: cada puerta abierta en la que no esta suelta una tropa cada tanto. Van por turnos, repartidas en ese tiempo. */
-  troopEveryMs: 2_800,
+  /**
+   * NI-08: cada puerta abierta en la que no esta suelta una tropa cada tanto. Van por turnos, repartidas en ese tiempo. T-107 (Carmine,
+   * 25 dic 2026): un 10 % menos de tropas; antes, cada 2,8 s.
+   */
+  troopEveryMs: 3_110,
   troopLanes: [2, 0, 3, 1, 4],
   /**
    * Que suelta cada turno, la perilla fina del combate: con un acorazado de cada cuatro, los bots de nivel base 6 ganaban 4 de 10 (algo mas de la mitad desde 0.35.1, con menos vida); sin

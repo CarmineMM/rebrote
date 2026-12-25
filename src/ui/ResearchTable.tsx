@@ -1,7 +1,7 @@
 /**
  * La mesa de investigacion de Patty y Ada (T-083, `ResearchTable`): lo que investigan, cada linea en una hoja del cuaderno de
- * Patty clavada sobre un plano de Ada (`ResearchSheet`). Estan las disparadoras, A toda marcha (T-106) y las pasivas: las monedas
- * de inicio (T-106) y las que curan (T-105). Al lado, tapada con una tela oscura y sin dibujo ni silueta, la ficha de lo que aun
+ * Patty clavada sobre un plano de Ada (`ResearchSheet`). Estan las disparadoras, A toda marcha (T-106) y las pasivas: la mochila
+ * (T-107), las monedas de inicio (T-106) y las que curan (T-105). Al lado, tapada con una tela oscura y sin dibujo ni silueta, la ficha de lo que aun
  * no pueden ensenar (la planta nueva, que llegara con su task).
  *
  * Al investigar suena lo suyo (`shopCue`) y salta "¡Investigado!" o el nivel sobre la hoja. Las reglas son de
@@ -26,7 +26,7 @@ interface ResearchTableProps {
 }
 
 /** Las hojas, en el orden de la mesa. */
-const SHEETS: readonly ResearchTrack[] = ['shooters', 'throttle', 'coins', 'fuse', 'infuse'];
+const SHEETS: readonly ResearchTrack[] = ['shooters', 'throttle', 'backpack', 'coins', 'fuse', 'infuse'];
 
 export function ResearchTable({ progress, art, onResearch }: ResearchTableProps) {
   const t = useText();

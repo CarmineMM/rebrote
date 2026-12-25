@@ -2,7 +2,7 @@
  * Simulacion del brote 9, Nimda, con sus puertas en el cesped (T-093) y su jefe (T-094), con bots: `npm run sim`. Lo que da, y lo que
  * daba sin puertas y sin jefe, esta en `docs/specs/14-brote-9-nimda.md`. Los grupos de la derecha salen siempre igual, asi que cada
  * partida mueve un poco el guion (`shuffled`); el carril de las puertas ya es al azar. Se anota, no se exige ganar: el objetivo de T-094
- * es que, con nivel base 6, los bots ganen unas 4 de cada 10 (Carmine, 23 dic 2026: es el jefe que cierra la segunda parte; desde 0.35.1, algo mas de la mitad) tras una pelea
+ * es que, con nivel base 6, los bots ganen unas 4 de cada 10 (Carmine, 23 dic 2026: es el jefe que cierra la segunda parte; desde 0.35.1, algo mas de la mitad, y desde T-107, unas 7) tras una pelea
  * de 90 a 150 s, y con el 7, 9 o mas.
  */
 import { describe, expect, it } from 'vitest';

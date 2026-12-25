@@ -66,7 +66,7 @@ Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 20
 | Abrojos, lo que duran | 65 s | 94 s | 124 s | 153 s | 215 s |
 | Precio de subir a él, en engranajes | — | 30 | 50 | 80 | 120 |
 
-- **Se llevan como los inventos (IG-04):** los 2 huecos de siempre, a elegir entre inventos e ingenios antes del brote; lo elegido se recuerda. Van en el mismo panel izquierdo, después de los inventos, y se lanzan igual (tocar y tocar, o arrastrar). Solo en el ataque, como la granada y el muro.
+- **Se llevan como los inventos (IG-04):** los huecos de siempre (2 y, con la mochila, 3 o 4, T-107), a elegir entre inventos e ingenios antes del brote; lo elegido se recuerda. Van en el mismo panel izquierdo, después de los inventos, y se lanzan igual (tocar y tocar, o arrastrar). Solo en el ataque, como la granada y el muro.
 - **A quién no afectan (IG-05):** a lo que va por el aire (Creeper o Melissa en pleno salto, el Skipper y Brain saltando) ni bajo tierra (Morris). A los ocultos, sí (y les quita el sigilo como cualquier daño, salvo a Brain). A los jefes, como a todos (O-06).
 
 | Dato en el nivel 1 (IG-06, IG-07) | Rueda dentada | Abrojos | Para comparar |

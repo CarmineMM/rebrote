@@ -6,7 +6,7 @@
 /**
  * Poderes (T-021, O-01 a O-11 decididas el 22 nov 2026): habilidades de un uso que se lanzan desde el panel izquierdo. Se
  * compran una vez en la tienda (T-022) y traen `chargesPerMatch` cargas a cada partida (O-01, b), y mas con sus
- * niveles (`levelsPerCharge`; recolocar, `RELOCATE`). Se llevan `maxCarried` (O-02), elegidos antes de empezar el brote (T-04). En la preparacion solo
+ * niveles (`levelsPerCharge`; recolocar, `RELOCATE`). Se llevan `maxCarried` (O-02), y hasta 4 con la mochila de la mesa (T-107, `RESEARCH`), elegidos antes de empezar el brote (T-04). En la preparacion solo
  * se recoloca (O-07). Afectan a los jefes igual que a los demas (O-06). PROVISIONAL.
  */
 export const POWERS = {
@@ -17,7 +17,7 @@ export const POWERS = {
    * el 3, 3 desde el 6 y 4 desde el 9, y asi con los niveles que vengan. Recolocar, una por nivel (`RELOCATE`).
    */
   levelsPerCharge: 3,
-  /** Cuantos se llevan a una partida (O-02). */
+  /** Cuantos se llevan a una partida (O-02) sin investigar la mochila (`carryLimit`, en `research.ts`). */
   maxCarried: 2,
   /**
    * Si se puede usar en la preparacion (O-07): solo recolocar; la granada y el muro, en el ataque. Los ingenios de Ada

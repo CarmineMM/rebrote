@@ -190,6 +190,8 @@
   .power-charges { min-width: 18px; height: 18px; right: -6px; bottom: -6px; font-size: 0.7rem; }
   .power-wait { width: 16px; height: 16px; left: -5px; top: -5px; }
   .power-level { min-width: 15px; height: 15px; left: -5px; bottom: -5px; font-size: 0.58rem; padding: 0 3px; }
+  /* Con cuatro (la mochila, T-107), mas juntos y un poco mas abajo: no rozan la cuenta atras de la ronda. */
+  .power-panel:has(> :nth-child(4)) { gap: 4px; margin-top: 9px; }
 }
 
 /* ---------- Carta ---------- */

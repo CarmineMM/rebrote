@@ -283,12 +283,12 @@ describe('cerrar puertas (NI-07 a NI-09)', () => {
 });
 
 describe('sus tropas (NI-08)', () => {
-  it('cada puerta en la que no esta suelta una cada 2,8 s, por turnos; la suya, ninguna', () => {
-    const { loosed } = clock(peeking(), 8_400);
+  it('cada puerta en la que no esta suelta una cada 3,11 s, por turnos; la suya, ninguna', () => {
+    const { loosed } = clock(peeking(), 3 * NIMDA.troopEveryMs, () => 0, 10);
     const count = (lane: number) => loosed.filter((troop) => troop.lane === lane).length;
     expect([0, 1, 2, 3, 4].map(count)).toEqual([0, 3, 3, 3, 3]);
     const times = loosed.filter((troop) => troop.lane === 3).map((troop) => troop.at);
-    expect(times.map((at, i) => (i ? at - times[i - 1] : 2_800))).toEqual([2_800, 2_800, 2_800]);
+    expect(times.map((at, i) => (i ? at - times[i - 1] : 3_110))).toEqual([3_110, 3_110, 3_110]);
   });
 
   it('por un carril cerrado ya no sale nadie, y con una sola puerta tampoco', () => {
@@ -317,7 +317,7 @@ describe('sus tropas (NI-08)', () => {
   it('con el tope de 60 no sale ninguna, y tampoco se quedan esperando fuera', () => {
     let state = peeking();
     while (state.enemies.length < CROWD.max) state = spawnEnemy(state, 'worm', 1, 8.5);
-    const step = stepRound(state, 2_800, HOLE_X, () => 0);
+    const step = stepRound(state, NIMDA.troopEveryMs, HOLE_X, () => 0);
     expect(step.spawned).toEqual([]);
     expect(step.state.round.waiting).toEqual([]);
   });

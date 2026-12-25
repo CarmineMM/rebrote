@@ -29,7 +29,7 @@ const TABLE = [
   [29, 12, 3, 6],
   [32, 16, 4, 5],
   [39, 25, 5, 5],
-  [10, 0, 5, 7],
+  [9, 0, 5, 7],
 ] as const;
 /** Las doce tropas de los brotes 1 a 7. */
 const TROOPS: EnemyKind[] = [
@@ -153,9 +153,9 @@ describe('sus niveles (NI-03 y NI-05)', () => {
     for (const round of rounds.slice(0, LAST)) expect(round.groups.every((group) => group.level === undefined)).toBe(true);
   });
 
-  it('la escolta: ocho acorazados y dos Copycat, los diez del 9', () => {
+  it('la escolta: siete acorazados y dos Copycat, los nueve del 9 (T-107)', () => {
     const count = (kind: EnemyKind) => rounds[LAST].groups.reduce((sum, group) => sum + (group.kind === kind ? group.lanes.length : 0), 0);
-    expect([count('armored'), count('copycat'), total(LAST)]).toEqual([8, 2, 10]);
+    expect([count('armored'), count('copycat'), total(LAST)]).toEqual([7, 2, 9]);
     expect(rounds[LAST].groups.every((group) => group.level === 9 || group.kind === NIMDA)).toBe(true);
     expect(rounds[LAST].groups[0].shout).toBe('escort');
   });
