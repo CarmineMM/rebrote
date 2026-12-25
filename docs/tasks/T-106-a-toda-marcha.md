@@ -1,6 +1,6 @@
 # [Invernadero] A toda marcha, monedas de inicio, disparadoras hasta el 15 y el daño de lo de Ada
 
-- **Estado:** En curso
+- **Estado:** Completada (25 dic 2026, 0.36.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-105 (las investigaciones pasivas), T-083 (la mesa), T-081 (los ingenios), T-073 (la ballesta)
@@ -43,7 +43,7 @@ Hoy (comprobado el 25 dic 2026, en 0.35.1):
 | AM-06 | Disparadoras hasta el nivel 15 | **Cerrada (25 dic 2026):** 15.000 semillas, desde el tercer acto (Nimda vencido), con el nivel 10 ya investigado | Cerrada | Carmine |
 | AM-07 | Precios del vivero | **Cerrada (25 dic 2026):** a) del 1 al 5 igual y desde el 6 (8000), un 25 % más cada paso; b) igual hasta el 10 y luego un 15 % más; c) igual y luego 75.000 fijos. Carmine: a) | Cerrada | Carmine |
 | AM-08 | Daño de la ballesta, la rueda y los abrojos | **Cerrada (25 dic 2026):** a) +60 % y +150 % en el último; b) +80 % y +180 %; c) +45 % y +95 %, siempre sobre el nivel anterior. Carmine: b) | Cerrada | Carmine |
-| AM-09 | ¿Qué aura llevan las que disparan mientras dura? (pedido de Carmine del 25 dic 2026: que se vea sobre las plantas, más ostentosa con cada nivel y distinta de la de los enemigos) | a) girasol de luz; b) remolino de pétalos; c) engranajes de savia. En `/proposals/marcha.html` | a) girasol de luz | **Pendiente: Carmine.** Mientras tanto, el juego pinta a) |
+| AM-09 | ¿Qué aura llevan las que disparan mientras dura? (pedido de Carmine del 25 dic 2026: que se vea sobre las plantas, más ostentosa con cada nivel y distinta de la de los enemigos) | **Cerrada (25 dic 2026):** a) girasol de luz; b) remolino de pétalos; c) engranajes de savia, en `/proposals/marcha.html`. Carmine: a) | Cerrada | Carmine |
 
 Decidido al hacerla, por seguir lo que ya hay: A toda marcha se lleva al brote como un invento (ocupa uno de los dos huecos), trae una carga por partida y solo se usa en el ataque; su tiempo solo corre en el ataque, como el impulso de Recolocar (IP-03), y los dos se suman. Lo que duran los abrojos no cambia.
 
@@ -63,10 +63,10 @@ Decidido al hacerla, por seguir lo que ya hay: A toda marcha se lleva al brote c
 
 - [x] Las hojas de la mesa, a 1600 × 900, 812 × 375 y 568 × 320.
 - [x] A toda marcha se ve en todo lo que dispara mientras dura, su ficha lo dice, y tiene su sonido (también mientras dura), su icono y su tour.
-- [ ] El aura es la que elija Carmine (AM-09).
+- [x] El aura es la que eligió Carmine: el girasol de luz (AM-09).
 
 ### Calidad
 
 - [x] `npm test` y `npm run build` pasan.
 - [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.

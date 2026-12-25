@@ -1,6 +1,6 @@
 /**
- * Galeria del aura de A toda marcha (T-106): `npm run dev` y abrir `/proposals/marcha.html`. Tres propuestas para que Carmine
- * elija, con los cinco niveles del poder. No la ve el jugador (`npm run build` no la incluye): textos en espanol, sin `src/i18n/`.
+ * Galeria del aura de A toda marcha (T-106): `npm run dev` y abrir `/proposals/marcha.html`. Las tres propuestas, con
+ * los cinco niveles del poder; Carmine eligio el girasol de luz (AM-09). No la ve el jugador (`npm run build` no la incluye): textos en espanol, sin `src/i18n/`.
  *
  * En la direccion: `?ver=tablero&aura=gears&nivel=5&calidad=ultra` la abre asi.
  */

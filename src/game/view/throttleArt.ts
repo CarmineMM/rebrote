@@ -3,7 +3,7 @@
  * la anima `throttleAura.ts`. Crece con el nivel del poder (del 1 al 5): mas piezas, mas grandes y mas vivas.
  *
  * No se parece a la de las tropas (T-030, velos de luz del color de su medallita que suben por detras): cambia la forma, el
- * sitio y el color. Tres propuestas para que Carmine elija (`/proposals/marcha.html`); el juego pinta `THROTTLE_DESIGN`:
+ * sitio y el color. El juego pinta `THROTTLE_DESIGN`; las otras dos propuestas siguen en `/proposals/marcha.html`:
  * - `sunflower`, girasol de luz: una corona de petalos de sol que gira detras de la planta; con el nivel, otra corona al reves
  *   y rayos largos.
  * - `petals`, remolino de petalos: petalos rosas que dan vueltas a la planta, por delante y por detras; con el nivel, mas
@@ -18,7 +18,7 @@ import { circle, leafShape, type Ctx } from './canvasKit';
 export type ThrottleDesign = 'sunflower' | 'petals' | 'gears';
 export const THROTTLE_DESIGNS: readonly ThrottleDesign[] = ['sunflower', 'petals', 'gears'];
 
-/** La del juego: la recomendada, mientras Carmine no elija otra. */
+/** La del juego: el girasol de luz (AM-09, Carmine, 25 dic 2026). */
 export const THROTTLE_DESIGN: ThrottleDesign = 'sunflower';
 
 /** Niveles del poder: cada lista de medidas lleva una entrada por nivel. */
