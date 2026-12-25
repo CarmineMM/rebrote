@@ -12,6 +12,7 @@
 import { BOARD, CALTROPS, DEVICES, GEAR_WHEEL } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
 import { isAsleep, isOutOfReach, onLawn, type CombatEvent, type Enemy } from './combat';
+import { compoundGrowth } from './levels';
 import type { MatchState } from './match';
 import { iceWallCells, powerBlocker, powerLevel, spend, tieredSum, type PowerBlocker } from './powers';
 import { isDoorOpen } from './doors';
@@ -47,22 +48,23 @@ type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 // ---------------------------------------------------------------------------
 // Niveles (0.31.0)
 
-/** Lo que multiplica el nivel `level` lo de un ingenio: los dos crecen igual (`DEVICES.growthPerLevel`), como la granada. */
-const deviceGrowth = (level: number): number => 1 + tieredSum(Math.min(level, DEVICES.maxLevel), DEVICES.growthPerLevel);
+/** Lo que multiplica el nivel `level` el dano de un ingenio (T-106): los dos crecen igual, sobre el nivel anterior, como las plantas. */
+const damageGrowth = (level: number): number => compoundGrowth(Math.min(level, DEVICES.maxLevel), DEVICES.damagePerLevel, DEVICES.damagePerMilestone);
 
 /** Lo que quita la rueda dentada de nivel `level` a cada enemigo que cruza (entero). */
 export function wheelDamage(level: number): number {
-  return Math.round(GEAR_WHEEL.damage * deviceGrowth(level));
+  return Math.round(GEAR_WHEEL.damage * damageGrowth(level));
 }
 
 /** Lo que quitan por segundo los abrojos de nivel `level` a quien los pisa (entero). */
 export function caltropsDps(level: number): number {
-  return Math.round(CALTROPS.dps * deviceGrowth(level));
+  return Math.round(CALTROPS.dps * damageGrowth(level));
 }
 
-/** Lo que duran los abrojos de nivel `level`, en segundos enteros (T-105): crece como su dano. */
+/** Lo que duran los abrojos de nivel `level`, en segundos enteros (T-105): cada nivel suma una parte de lo de nivel 1. */
 export function caltropsDurationMs(level: number): number {
-  return Math.round((CALTROPS.durationMs * deviceGrowth(level)) / 1000) * 1000;
+  const growth = 1 + tieredSum(Math.min(level, DEVICES.maxLevel), DEVICES.durationPerLevel);
+  return Math.round((CALTROPS.durationMs * growth) / 1000) * 1000;
 }
 
 // ---------------------------------------------------------------------------

@@ -10,7 +10,7 @@
  * (`coins.ts`).
  */
 import * as Phaser from 'phaser';
-import { actionBonusCue, actionCue, brickSteps, chernobylSteps, combatCues, grenadeTicks, meltCrackles, mineTicks, roundCues } from '../audio/cues';
+import { actionBonusCue, actionCue, brickSteps, chernobylSteps, combatCues, grenadeTicks, meltCrackles, mineTicks, roundCues, throttleCues } from '../audio/cues';
 import { sfx } from '../audio/sfx';
 import { BOARD, LIMITS, MINE, SHIELD } from '../config/balance';
 import { cellAt, cellCenter, type BoardPoint, type Cell } from '../core/board';
@@ -814,7 +814,7 @@ export class BoardScene extends Phaser.Scene {
     this.match = state;
     events.forEach((event) => this.showEvent(event));
     // Lo que suena (T-014) lo deciden las reglas de `cues.ts`: un disparo por planta, sin repetir lo que ya suena.
-    sfx.playCues([...combatCues(events, before), ...mineTicks(before, this.match), ...grenadeTicks(before, this.match), ...brickSteps(before, this.match), ...chernobylSteps(before, this.match), ...meltCrackles(before, this.match)]);
+    sfx.playCues([...combatCues(events, before), ...mineTicks(before, this.match), ...grenadeTicks(before, this.match), ...brickSteps(before, this.match), ...chernobylSteps(before, this.match), ...meltCrackles(before, this.match), ...throttleCues(before, this.match)]);
 
     // Los que van a cubierto detras de un Brick (T-079) se pintan agachados.
     const covered = coveredIds(this.match.enemies);
@@ -2031,7 +2031,7 @@ export class BoardScene extends Phaser.Scene {
    * Con un poder elegido, lo que pasara al tocar la casilla bajo el puntero:
    * - Granada: la casilla y su alcance en el suelo (mayor que el de la mina) y la granada fantasma. Puede caer junto a una planta.
    * - Muro de hielo: sus tres casillas en azul helado con los bloques fantasma; las ocupadas, en rojo, y "Hay algo en medio".
-   * - Los ingenios de Ada (T-081): el carril de la rueda o las tres casillas de los abrojos (`DeviceStage.aim`).
+   * - Los ingenios de Ada (T-081, `DeviceStage.aim`): el carril de la rueda o las tres casillas de los abrojos. A toda marcha (T-106, `BoostStage.aim`): todo lo que dispara.
    * - Recolocar: la disparadora bajo el puntero en dorado (con una en la mano, lo marca su vista).
    */
   private refreshPowerHighlight(): void {
@@ -2047,6 +2047,7 @@ export class BoardScene extends Phaser.Scene {
     if (this.power === 'grenade') aimGrenade(marks, this.match, cell);
     else if (this.power === 'iceWall') aimIceWall(marks, this.match, cell);
     else if (isDeviceId(this.power)) this.devices?.aim(this.match, this.power, cell, this.highlight, this.cardLabel);
+    else if (this.power === 'fullThrottle') this.boosts?.aim(this.match, cell, this.highlight, this.cardLabel);
     else {
       if (relocateSourceBlocker(this.match, cell) !== null) {
         this.highlight.setVisible(false);
@@ -2057,21 +2058,20 @@ export class BoardScene extends Phaser.Scene {
     this.highlight.setVisible(true);
   }
 
-  /** El poder elegido que se lanza a una casilla: la granada, el muro de hielo o un ingenio de Ada (T-081). */
+  /** El poder elegido que se lanza a una casilla: la granada, el muro de hielo, un ingenio de Ada (T-081) o A toda marcha (T-106). */
   private tryAimed(cell: Cell): void {
     if (this.power === 'grenade') this.tryGrenade(cell);
     else if (this.power === 'iceWall') this.tryIceWall(cell);
-    else if (this.power && isDeviceId(this.power)) this.tryDevice(this.power, cell);
+    else if (this.power && this.power !== 'relocate') this.tryDevice(this.power, cell);
   }
 
-  /** Usa el ingenio `id` apuntando a `cell` si se puede (`DeviceStage.use`): la rueda echa a rodar o caen los abrojos. */
-  private tryDevice(id: DeviceId, cell: Cell): void {
-    const used = this.defeated || this.won ? null : this.devices?.use(this.match, id, cell);
+  /** Usa el ingenio `id` apuntando a `cell` si se puede (`DeviceStage.use`): la rueda echa a rodar o caen los abrojos. O A toda marcha, que no apunta. La rueda suena desde donde sale, a la izquierda; lo demas, donde se toca. */
+  private tryDevice(id: DeviceId | 'fullThrottle', cell: Cell): void {
+    const used = this.defeated || this.won ? null : id === 'fullThrottle' ? this.boosts?.use(this.match) : this.devices?.use(this.match, id, cell);
     if (!used) return;
     this.match = used;
     this.cancelPower();
     this.emitPowers();
-    // La rueda suena desde donde sale, a la izquierda; los abrojos, donde caen.
     this.emitAction({ type: 'power', power: id }, id === 'gearWheel' ? { lane: cell.lane, col: 0 } : cell);
   }
 

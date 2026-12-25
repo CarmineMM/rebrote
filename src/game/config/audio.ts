@@ -167,6 +167,10 @@ export type SfxId =
   // Lo que curan las pasivas al fusionar o infundir y el impulso de recolocar (T-105)
   | 'plantHeal'
   | 'plantBoost'
+  // A toda marcha (T-106): al usarla, su ronroneo mientras dura y al acabarse
+  | 'throttleStart'
+  | 'throttleHum'
+  | 'throttleEnd'
   | 'grenadeThrow'
   | 'grenadeLand'
   | 'grenadeBoom'
@@ -431,6 +435,10 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   relocate: world(0.75, 1, 0, 0.5),
   plantHeal: world(0.55, 2, 60, 0.5),
   plantBoost: world(0.6, 1, 0, 0.4),
+  throttleStart: world(0.7, 1, 0, 0),
+  // Suena debajo de toda la pelea y seguido (cada uno pisa el final del anterior): muy bajo y sin variar el tono, para que no se noten las uniones.
+  throttleHum: world(0.2, 2, 0, 0),
+  throttleEnd: world(0.5, 1, 0, 0),
   grenadeThrow: world(0.6, 1, 0, 0.8),
   grenadeLand: world(0.6, 1, 0, 0.5),
   grenadeBoom: world(0.95, 1, 0, 0.5),
@@ -538,3 +546,9 @@ export const CHERNOBYL_STEPS = { perCell: 15 } as const;
  * fundir (`chernobylMelt`), no el crepitar.
  */
 export const MELT_CRACKLE = { everyMs: 1600 } as const;
+
+/**
+ * Ronroneo de A toda marcha (T-106, `throttleCues`): uno cada `everyMs` de su tiempo. El sonido dura mas (unos 2,6 s, con sus
+ * fundidos), asi que cada uno pisa el final del anterior y suena seguido. Con `quietMs` o menos por delante ya no empieza otro.
+ */
+export const THROTTLE_HUM = { everyMs: 2000, quietMs: 900 } as const;

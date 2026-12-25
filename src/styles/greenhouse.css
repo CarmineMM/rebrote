@@ -34,6 +34,8 @@
 /* Apagado: gris piedra, sin el dorado; el precio, si faltan semillas, en rojo (que no lo apague ningun filtro). */
 .shop-buy.is-off { background: linear-gradient(180deg, #ddd6c4, #b9b09a); border-color: #7d745e; color: #4f4838; box-shadow: 0 4px 0 #5e5646; cursor: not-allowed; }
 .shop-buy.is-off:hover, .shop-buy.is-off:active { transform: none; filter: none; box-shadow: 0 4px 0 #5e5646; }
+/* Con dos precios (T-106, semillas y engranajes), uno debajo de otro, con los numeros en columna. */
+.shop-prices { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.15; }
 .shop-price { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .shop-price .seed-icon { width: 18px; height: 18px; }
 .shop-price.is-short { color: #d0121f; }

@@ -1,6 +1,6 @@
 /**
  * Numeros de los inventos (T-021, T-059, regla 2; en el codigo, poderes): cuantos se llevan, sus niveles, recolocar,
- * granada y muro de hielo.
+ * granada, muro de hielo y A toda marcha (T-106).
  */
 
 /**
@@ -21,9 +21,9 @@ export const POWERS = {
   maxCarried: 2,
   /**
    * Si se puede usar en la preparacion (O-07): solo recolocar; la granada y el muro, en el ataque. Los ingenios de Ada
-   * (T-081), la rueda dentada y los abrojos, tambien solo en el ataque.
+   * (T-081), la rueda dentada y los abrojos, y A toda marcha (T-106), tambien solo en el ataque.
    */
-  usableInPrep: { relocate: true, grenade: false, iceWall: false, gearWheel: false, caltrops: false },
+  usableInPrep: { relocate: true, grenade: false, iceWall: false, gearWheel: false, caltrops: false, fullThrottle: false },
 } as const;
 
 /**
@@ -111,4 +111,20 @@ export const ICE_WALL = {
   hpPerLevel: [0.45, 0.5, 0.6],
   /** Casillas que suman los niveles 5 y 10 (T-01: 4 desde el 5 y 5 en el 10). */
   spanPerMilestone: 1,
+} as const;
+
+/**
+ * A toda marcha (T-106, Carmine, 25 dic 2026): el poder que se investiga en la mesa de Patty y Ada (`RESEARCH`, sus precios).
+ * Durante un rato, todo lo que dispara en el jardin, disparadoras y artilugios, tambien lo que se siembre mientras dura, pega
+ * mas y dispara mas seguido. Cada nivel suma lo mismo que el 1 en dano y cadencia (fracciones de mas): un 70 % y un 20 % en
+ * el 1, y un 350 % y un 100 % en el 5, nueve veces el dano por segundo. Su tiempo, solo contando el ataque, sube `msPerLevel`
+ * por nivel: 20, 35, 50, 65 y 80 s. Se suma al impulso de recolocar, no lo multiplica. PROVISIONAL.
+ */
+export const FULL_THROTTLE = {
+  chargesPerMatch: 1,
+  maxLevel: 5,
+  damagePerLevel: 0.7,
+  fireRatePerLevel: 0.2,
+  ms: 20_000,
+  msPerLevel: 15_000,
 } as const;

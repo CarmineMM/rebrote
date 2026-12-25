@@ -88,11 +88,11 @@ describe('los niveles de los ingenios (0.31.0, Carmine, 19 dic 2026)', () => {
     { id: 'caltrops', level },
   ];
 
-  it('cada nivel suma un 45 % del dano de nivel 1 y el 5, un 95 %, como la granada: igual en los dos', () => {
+  it('el dano sube un 80 % sobre el nivel anterior y un 180 % en el 5 (T-106, Carmine): igual en los dos', () => {
     const levels = [1, 2, 3, 4, 5];
-    expect(levels.map(wheelDamage)).toEqual([675, 979, 1283, 1586, 2228]);
-    expect(levels.map(caltropsDps)).toEqual([40, 58, 76, 94, 132]);
-    // Lo que duran los abrojos crece igual (T-105).
+    expect(levels.map(wheelDamage)).toEqual([675, 1215, 2187, 3937, 11_022]);
+    expect(levels.map(caltropsDps)).toEqual([40, 72, 130, 233, 653]);
+    // Lo que duran los abrojos no crece con el dano: cada nivel suma un 45 % de lo de nivel 1, y el 5, un 95 % (T-105).
     expect(levels.map(caltropsDurationMs)).toEqual([65_000, 94_000, 124_000, 153_000, 215_000]);
     // Pasado el maximo no crecen mas.
     expect(wheelDamage(6)).toBe(wheelDamage(5));
@@ -112,11 +112,11 @@ describe('los niveles de los ingenios (0.31.0, Carmine, 19 dic 2026)', () => {
 
   it('la rueda y los abrojos hacen lo de su nivel', () => {
     const state = attacking(createMatch(undefined, 0, 'melissa', false, carrying(5)));
-    const hit = run(launchWheel(spawnEnemy(state, 'copycat', 2, 4.5, 2000), 2), CROSSING_MS);
-    expect(ofType(hit.events, 'wheelHit').map((h) => h.damage)).toEqual([2228]);
+    const hit = run(launchWheel(spawnEnemy(state, 'copycat', 2, 4.5, 20_000), 2), CROSSING_MS);
+    expect(ofType(hit.events, 'wheelHit').map((h) => h.damage)).toEqual([11_022]);
     const pricked = spawnEnemy(scatterCaltrops(state, { lane: 2, col: 6 }).state, 'worm', 2, 7.2, 5000);
     const worm = byId(run(pricked, 12_000).state, pricked.enemies[0].id) as Enemy;
-    expect(5000 - worm.hp).toBeCloseTo(132 / ENEMIES.worm.speed, 0);
+    expect(5000 - worm.hp).toBeCloseTo(653 / ENEMIES.worm.speed, 0);
   });
 
   it('en la partida guardada, ninguno pasa de su maximo', () => {

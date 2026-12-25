@@ -16,8 +16,8 @@ import { createMatch } from '../game/core/match';
 import type { OutbreakId } from '../game/core/outbreaks';
 import type { DeviceId, InventionId, PowerId } from '../game/core/powers';
 import { currentOutbreak } from '../game/core/route';
-import { doResearch, type ResearchId } from '../game/core/research';
-import { buyPower, toggleCarried, upgradePower } from '../game/core/shop';
+import { type ResearchId } from '../game/core/research';
+import { buyPower, investigate, toggleCarried, upgradePower } from '../game/core/shop';
 import { buildDevice, buyUpgrade, upgradeDevice, type UpgradeId, type Upgrades } from '../game/core/workshop';
 import { addPost, collectBasket, collectBox, growRoom, moveSurvivor, seeRefuge, sendAway, type FarewellGift, type Place, type Spot, type TradeId } from '../game/core/refuge';
 import { EventBus, GameEvents, type NurseryArt } from '../game/EventBus';
@@ -137,7 +137,7 @@ export function useMockLab(setup: MockSetup): { progress: Progress; lab: LabActi
       buyUpgrade: (id: UpgradeId) => apply((p) => buyUpgrade(p, id)),
       buildDevice: (id: DeviceId) => apply((p) => buildDevice(p, id)),
       upgradeDevice: (id: DeviceId) => apply((p) => upgradeDevice(p, id)),
-      doResearch: (id: ResearchId) => apply((p) => doResearch(p, id)),
+      doResearch: (id: ResearchId) => apply((p) => investigate(p, id)),
       // El Refugio de verdad (T-075); las maquetas ensenan el de mentira (`refugeMock.tsx`).
       growRoom: () => apply((p) => growRoom(p)),
       addPost: (id: TradeId) => apply((p) => addPost(p, id)),

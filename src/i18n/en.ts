@@ -304,17 +304,19 @@ export const en: Dictionary = {
     },
     powers: {
       label: 'Gadgets',
-      names: { relocate: 'Replant', grenade: 'Grenade', iceWall: 'Ice wall', gearWheel: 'Cogwheel', caltrops: 'Caltrops' },
+      names: { relocate: 'Replant', grenade: 'Grenade', iceWall: 'Ice wall', gearWheel: 'Cogwheel', caltrops: 'Caltrops', fullThrottle: 'Full Throttle' },
       help: {
         relocate: (boost) => `Replant: move a shooter or a contraption to another tile, at full health${boost ? `, and boost whatever shoots: ${boost}` : ''}`,
         grenade: (countdown) => `Grenade: throw it at a tile; it explodes after ${countdown} and hurts everything around`,
         iceWall: (blocks, time) => `Ice wall: ${blocks} blocks that cut off the way for ${time}`,
         gearWheel: (damage) => `Cogwheel: Ada rolls it down a lane and it deals ${damage} to every enemy it crosses`,
         caltrops: (dps, time) => `Caltrops: three tiles of spikes that deal ${dps} per second to whoever steps on them for ${time}`,
+        fullThrottle: (effect) => `Full Throttle, for everything that shoots, crossbows too. ${effect}`,
       },
       level: (level) => `Level ${level}`,
       charges: (count) => (count === 1 ? '1 charge' : `${count} charges`),
       noCharges: 'Already used this match',
+      running: (seconds) => `Running: ${seconds === 1 ? '1 second' : `${seconds} seconds`} of attack left`,
       attackOnly: 'Used during the attack',
     },
   },
@@ -550,6 +552,7 @@ export const en: Dictionary = {
       iceWall: 'Ice wall',
       gearWheel: 'Cogwheel',
       caltrops: 'Caltrops',
+      fullThrottle: 'Full Throttle',
     },
     next: 'Next',
     done: 'Got it!',
@@ -616,6 +619,9 @@ export const en: Dictionary = {
       },
       caltrops: {
         scatter: 'In the attack: they prick whoever steps on them',
+      },
+      fullThrottle: {
+        go: 'In the attack: they all hit harder and faster!',
       },
     },
     coin: 'Tap it! It is worth more',
@@ -973,23 +979,31 @@ export const en: Dictionary = {
     done: 'Researched',
     cheer: 'Researched!',
     ready: 'Something to research',
-    level10: {
-      name: 'Shooters up to level 10',
-      about: 'With what they learned from Melissa, your shooters grow further: in every match they level up to 10, and so does their base level in the nursery.',
+    locked: (boss) => `Opens when you defeat ${boss}`,
+    leveled: (level) => `Level ${level}!`,
+    shooters: {
+      name: (cap) => `Shooters up to level ${cap}`,
+      about: 'Your shooters grow further: the level cap goes up in every match you play, and so does their base level in the nursery.',
       effect: (from, to) => `Level cap: from ${from} to ${to}`,
     },
     passive: 'Passive',
-    healing: {
-      fuse: {
-        name: 'Fusing heals',
-        about: 'When you fuse two shooters, the one that stays recovers health. No need to equip it: it works in every match you play.',
-      },
-      infuse: {
-        name: 'Infusing heals',
-        about: 'When you infuse a shooter with fire, ice or shield, it recovers health. No need to equip it: it works in every match you play.',
-      },
-      effect: (percent) => `Heals ${percent} of its health`,
-      leveled: (level) => `Level ${level}!`,
+    fuse: {
+      name: 'Heal on fusing',
+      about: 'When you fuse two shooters, the one that stays recovers health. No need to equip it: it works in every match you play.',
+    },
+    infuse: {
+      name: 'Heal on infusing',
+      about: 'When you infuse a shooter with fire, ice or shield, it recovers health. No need to equip it: it works in every match you play.',
+    },
+    heals: (percent) => `Heals ${percent} of its health`,
+    coins: {
+      name: 'Starting coins',
+      about: 'You start every match with more coins to plant with. No need to equip it: it works in every outbreak.',
+      effect: (coins) => `+${coins} coins at the start`,
+    },
+    throttle: {
+      about: 'Everything that shoots, crossbows included, hits harder and fires faster. You take it to the outbreak like a gadget: one use per match.',
+      effect: (damage, rate, time) => `Damage +${damage} and fire rate +${rate} for ${time}`,
     },
     mystery: {
       name: 'Something new',
@@ -1214,6 +1228,8 @@ export const en: Dictionary = {
     infuseWallPlus: (extra) => `Infuse: wall + ${extra}`,
     relocated: 'Replanted!',
     boosted: 'Boosted!',
+    fullThrottle: 'Full throttle!',
+    nothingShoots: 'Nothing here can shoot',
     healed: (hp) => `+${hp}`,
     pickShooter: 'Pick a shooter',
     relocateHere: 'Replant here',
@@ -1511,6 +1527,7 @@ export const en: Dictionary = {
       immune: { burn: 'Immune to burning', slow: 'Immune to slowing' },
       hasted: (percent) => `Sped up +${percent}`,
       boosted: (rate, damage, time) => `Boost: fire rate +${rate}${damage ? `, damage +${damage}` : ''} (${time} of attack)`,
+      throttled: (rate, damage, time) => `Full Throttle: fire rate +${rate}, damage +${damage} (${time} of attack)`,
       overloaded: (percent) => `Overload: +${percent}`,
       cracked: 'Cracked',
       crumbling: 'About to break!',

@@ -5,6 +5,7 @@ import { createMatch, createMine, createPlant } from '../core/match';
 import { createShooter, type Shooter } from '../core/plants';
 import { setLanguage } from '../../i18n';
 import { createCrossbow } from '../core/gadgets';
+import { fullThrottleAt } from '../core/throttle';
 import { caltropsInfo, crossbowInfo, enemyInfo, formatNumber, mineInfo, shooterInfo, wallInfo } from './entityInfo';
 
 const cell = { lane: 2, col: 3 };
@@ -43,6 +44,18 @@ describe('ficha de una disparadora', () => {
 
   it('antes de poder subir de nivel no dice el tope', () => {
     expect(shooterInfo(createPlant(), cell, null).level?.note).toBeNull();
+  });
+
+  it('a toda marcha (T-106), los numeros de ahora mismo y lo que le queda, tambien en la ballesta', () => {
+    const throttle = { ...fullThrottleAt(5), ms: 41_300 };
+    const dps = (info: ReturnType<typeof shooterInfo>) => Number(stat(info, 'Daño por segundo')?.value.replace(',', '.'));
+    const [calm, rushed] = [shooterInfo(createPlant(), cell, 5), shooterInfo(createPlant(), cell, 5, 1, [], throttle)];
+    // Pega 4,5 veces y dispara el doble de seguido.
+    expect(dps(rushed) / dps(calm)).toBeCloseTo(9, 1);
+    const tag = { text: 'A toda marcha: cadencia +100 %, daño +350 % (42 s de ataque)', tone: 'nursery' };
+    expect(rushed.tags).toContainEqual(tag);
+    expect(calm.tags).not.toContainEqual(tag);
+    expect(crossbowInfo(createCrossbow(), cell, undefined, throttle).tags).toContainEqual(tag);
   });
 
   it('una fusionada de fuego de nivel 5: dano del disparo entero, semillas, quemadura y medallita de plata', () => {
@@ -109,8 +122,8 @@ describe('escudo (T-024)', () => {
   it('la ballesta con mejoras del Taller (T-073): sus numeros de verdad y el nivel de cada una (0.31.6)', () => {
     const info = crossbowInfo(createCrossbow(), cell, { cord: 2, bolt: 5 });
     expect(info.level).toBeNull();
-    expect(stat(info, 'Daño')?.value).toBe('420 al primero');
-    expect(stat(info, 'Atraviesa')?.note).toBe(`${formatNumber(420 / 3)} a cada enemigo`);
+    expect(stat(info, 'Daño')?.value).toBe('1470 al primero');
+    expect(stat(info, 'Atraviesa')?.note).toBe(`${formatNumber(1470 / 3)} a cada enemigo`);
     expect(stat(info, 'Cadencia')?.value).toMatch(/3,2/);
     expect(info.tags).toEqual([{ text: 'Cuerda nivel 3 · Virote nivel 6', tone: 'nursery' }]);
   });

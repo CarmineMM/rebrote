@@ -103,6 +103,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `soundChoices.ts`: Las elecciones de la pagina de sonidos (`soundLab.tsx`): con que alternativa de cada efecto se queda Carmine.
 - `soundLab.css`: Pagina de prueba de los sonidos (T-014): solo en desarrollo.
 - `soundLab.tsx`: Pagina de prueba de los efectos de sonido (T-014, S-02): `npm run dev` y abrir `/tests/sonidos.html`.
+- `throttleLab.tsx`: Galeria del aura de A toda marcha (T-106): `npm run dev` y abrir `/proposals/marcha.html`.
+- `throttleLabScenes.ts`: Escenas de la galeria del aura de A toda marcha (T-106): solo con `npm run dev`, en `/proposals/marcha.html`.
 - `variantLab.tsx`: Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02; T-063, B6-02; T-078, B7-02; T-087, CR-04; T-092, NI-04): `npm run dev` y abrir `/proposals/variantes.html`.
 - `wormFlair.ts`: Propuestas de adorno para los tramos de nivel de los gusanos (5, 10, 15 y 20), como el jardincito de las disparadoras (T-027): algo que se vea de un vistazo sin tocar el dibujo del gusano, del acorazado ni del escupidor.
 - `wormLab.tsx`: Galeria de adornos de nivel de los gusanos: `npm run dev` y abrir `/proposals/gusanos.html`.
@@ -181,7 +183,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `nimdaRounds.ts`: Guion del brote 9, Nimda (T-092): sus 8 rondas, la despedida de las tropas de los brotes 1 a 7, con sus puertas en el cesped (T-093) y el combate contra Nimda en la ultima (T-094).
 - `outbreaks.ts`: Los brotes y la preparacion de sus rondas (T-018, regla 2): `OUTBREAKS` y `ROUND_PREP`, y las puertas en el cesped (`DOORS`).
 - `plants.ts`: Numeros de las plantas (T-059, regla 2): disparadora, escudo, fusionar, subir de nivel, minas, fuego y hielo.
-- `powers.ts`: Numeros de los inventos (T-021, T-059, regla 2; en el codigo, poderes): cuantos se llevan, sus niveles, recolocar, granada y muro de hielo.
+- `powers.ts`: Numeros de los inventos (T-021, T-059, regla 2; en el codigo, poderes): cuantos se llevan, sus niveles, recolocar, granada, muro de hielo y A toda marcha (T-106).
 - `refuge.ts`: Numeros del Refugio (T-075, regla 2): cuantos supervivientes trae Ada, el sitio y lo que cuesta ampliarlo, los puestos de cada oficio, cuantos supervivientes abren cada oficio y lo que da el semillero.
 - `sasserRounds.ts`: Guion del brote 10, Sasser (T-099): sus 8 rondas, las primeras calles de la ciudad, con Capper, Lid, Sprayer y el Brick.
 - `shop.ts`: Numeros del Laboratorio de Patty (T-022, T-023, T-059, regla 2; en el codigo, tienda): lo que cuesta fabricar y mejorar inventos, el nivel base de la disparadora y las investigaciones de la mesa de Patty y Ada (T-083).
@@ -220,7 +222,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `rebootFight.ts`: La pelea de Sasser, el Reinicio, jefe del brote 10 (T-101): anda, se para a contar y reinicia, y se le puede cancelar la cuenta.
 - `refuge.ts`: El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que trabajan.
 - `replayReward.ts`: Lo que da volver a ganar un brote ya vencido (0.30.24).
-- `research.ts`: Investigaciones (T-083): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero, pagado una vez con semillas y para siempre.
+- `research.ts`: Investigaciones (T-083): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero, pagado una vez con semillas (y engranajes, si los pide) y para siempre.
 - `rounds.ts`: Rondas con guion (T-007).
 - `route.ts`: Ruta de brotes e Invernadero (T-019, ADR-0016): que brotes ve el jugador fuera de la partida y cual le toca.
 - `runners.ts`: Los recaderos del Refugio (T-077): en la preparacion de una ronda, quiza vuelven con monedas y Patty o Ada asoman a decirlo.
@@ -231,6 +233,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `speed.ts`: Velocidad del juego (T-048, ADR-0008).
 - `statue.ts`: Las reglas de ronda de los jefes que esperan en el tablero desde la ronda 1, puras (T-056: la estatua de Michelangelo; T-065: Melissa tras su escudo).
 - `statueTopple.ts`: Lo que pasa cuando un jefe dormido en el tablero se vacia (T-056, MI-03: la estatua de Michelangelo; T-065, ML-05: el escudo de Melissa): vuelve lleno, con un poco mas por cada pieza que dispara, y paga.
+- `throttle.ts`: A toda marcha (T-106, Carmine, 25 dic 2026): el poder que se investiga en la mesa de Patty y Ada (`RESEARCH`, cinco niveles, semillas y engranajes) y se lleva al brote como un invento.
 - `tide.ts`: La marea de Code Red, la Marea Roja, jefe del brote 8 (T-089): cuando sube, cuando baja, las oleadas que trae y lo que apaga al bajar.
 - `variants.ts`: Tropas que vuelven en otro brote (T-041).
 - `workshop.ts`: El Taller de Ada (T-073, ADR-0031): las mejoras de los artilugios, que se pagan con engranajes (`gears.ts`) y valen para siempre.
@@ -260,6 +263,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `smelterStage.ts`: Chernobyl en la escena del tablero (T-080): pinta la escoria y la casilla que brilla, y anima en su vista lo que cuentan sus eventos.
 - `state.ts`: Piezas del estado de la escena del tablero: claves de casilla, pulsar, arrastrar, recolocar y lo que abre una ficha.
 - `stress.ts`: La prueba de rendimiento en desarrollo (tecla H, T-002), sin Phaser: siembra gratis las primeras columnas y suelta muchos gusanos con mucha vida (`STRESS`).
+- `throttleStage.ts`: A toda marcha en la escena del tablero (T-106): apuntarla, usarla y llevar sus auras.
 - `tideStage.ts`: Code Red en la escena del tablero (T-089): `TideStage` lleva la marea del estado a la pantalla.
 - `tourBoard.ts`: Lo que un tour de ayuda senala en el tablero, pasado a la pagina (`tourBoardOf`), y sus dibujos (`tourArtOf`).
 
@@ -383,6 +387,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `sleeperTextures.ts`: Texturas de los jefes que esperan en el tablero (T-056 y T-065): Michelangelo, la estatua (`michelangeloArt.ts`), y Melissa, la Mensajera (`melissaArt.ts`).
 - `spitView.ts`: Escupitajo del escupidor en vuelo (T-007): una gota de moco que sale bombeada de su boca y vuela a la izquierda por su carril, girando un poco, con una sombrita en el suelo.
 - `textures.ts`: Registro de todas las texturas del juego (`TEX`, `registerTextures`, T-002; T-059).
+- `throttleArt.ts`: Arte del aura de A toda marcha (T-106): lo que llevan a la vista todas las que disparan mientras dura el poder, sin Phaser; la anima `throttleAura.ts`.
+- `throttleAura.ts`: Aura de A toda marcha en pantalla (`ThrottleAura`, T-106): la lleva cada disparadora y cada ballesta mientras dura el poder.
 - `tideArt.ts`: Arte de la marea de Code Red en el cesped (T-089), sin Phaser: un trozo de orilla (`paintShore`), la lengua de agua granate con su borde de espuma, uno por carril.
 - `tideTint.ts`: El color de las tropas con la marea de Code Red (T-089, CE-03): al bajar se les va el granate del brote (`troopTint.ts`) y se ven como en el suyo; al subir les vuelve.
 - `tideView.ts`: La marea de Code Red en el cesped (T-089): `TideShore`.
@@ -557,8 +563,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `PauseMenu.tsx`: Menu de pausa (ADR-0007): el juego queda congelado detras y desde aqui se llega a los ajustes o se sale al menu de inicio (T-011), con la partida guardada.
 - `Players.tsx`: Jugadores del aparato (T-034, ADR-0018): quien juega y la pantalla de jugadores con su avatar y la confirmacion de borrar (`PlayerChip`, `PlayersPanel`, `PlayerAvatar`, `RemovePlayer`, `PlayerNameSetting`).
 - `PowerPanel.tsx`: Panel izquierdo de los poderes (T-021): un boton por poder, con su dibujo y sus cargas.
-- `ResearchHealing.tsx`: Las hojas de las investigaciones pasivas en la mesa de Patty y Ada (T-105, `HealingSheet`): fusionar cura e infundir cura.
-- `ResearchTable.tsx`: La mesa de investigacion de Patty y Ada (T-083, `ResearchTable`): lo que investigan, cada cosa en una hoja del cuaderno de Patty clavada sobre un plano de Ada, con lo que da, "Investigar" y su precio en semillas.
+- `ResearchSheet.tsx`: Una hoja de la mesa de Patty y Ada (`ResearchSheet`, T-083, T-105, T-106): una linea de investigacion (`RESEARCH_STEPS`).
+- `ResearchTable.tsx`: La mesa de investigacion de Patty y Ada (T-083, `ResearchTable`): lo que investigan, cada linea en una hoja del cuaderno de Patty clavada sobre un plano de Ada (`ResearchSheet`).
 - `RotateNotice.tsx`: Aviso de girar la pantalla (ADR-0011).
 - `RoundHud.tsx`: Ronda en curso (T-007): "Ronda N de 10" con una semillita por ronda (las superadas, verdes; la actual late; la del jefe, una pantallita).
 - `RouteCity.tsx`: La ciudad en la ruta de brotes (T-097): lo que se ve en su tramo (los edificios tras el horizonte y los adornos de su calle), la barrera que la separa del viaje, con su puerta, y las torres de la IA.

@@ -44,15 +44,16 @@ Cuánto pega (daño por segundo):
 |---|---|---|
 | Sin mejorar | 12,5 | 25 |
 | Solo la cuerda entera | 27,8 | 55,6 |
-| Solo el virote entero | 105 | 210 |
-| Las dos en el paso 3 | 54,3 | 108,6 |
-| Las dos enteras | 233,3 | 466,7 |
+| Solo el virote entero | 367,5 | 735 |
+| Las dos en el paso 3 | 104,3 | 208,6 |
+| Las dos enteras | 816,7 | 1633 |
 | Para comparar: disparadora de nivel 5 | 61,2 | 61,2 |
 | Para comparar: disparadora de nivel 10 | 447,3 | 447,3 |
+| Para comparar: disparadora de nivel 15 (T-106) | 3176 | 3176 |
 
-Con todo comprado pega la mitad que una disparadora de nivel 10 contra un enemigo solo y la alcanza con la fila llena (números de 0.30.21 y 0.30.22, Carmine, 19 dic 2026; al diseñarla la igualaba contra uno y la doblaba con la fila).
+Con todo comprado pega casi el doble que una disparadora de nivel 10 contra un enemigo solo, y la cuarta parte que una de nivel 15 (T-106, Carmine, 25 dic 2026: el virote sube un 80 % por paso y un 180 % en el último; antes, un 45 % y un 90 %, 233,3 con todo).
 
-**Ojo:** mientras las plantas sigan topadas en el nivel 5, una ballesta con todo comprado pega 3,8 veces lo que una disparadora al máximo, y 7,6 veces con la fila llena, por 150 monedas y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 590 engranajes, y hoy un brote repetido da 5. Si se nota demasiado antes de que las plantas lleguen al 10, se suben los precios de los pasos 4 y 5, no se tocan los números.
+**Ojo:** con las plantas topadas en el nivel 5, una ballesta con todo comprado pega 13 veces lo que una disparadora al máximo, y 27 veces con la fila llena, por 150 monedas y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 590 engranajes, y un brote repetido da 5. Si se nota demasiado, se suben los precios de los pasos 4 y 5, no se tocan los números.
 
 ### Simulación (T-073)
 
@@ -72,6 +73,19 @@ Lo que dice:
 - **En el brote 6 ayuda de verdad:** el bot que monta ballestas pierde siempre sin mejoras (ya pasaba en T-065: las ballestas le quitan sitio y monedas a las disparadoras) y con todo gana 3 de 10, con casi una vida de media.
 - **El brote 5 no cambia:** este bot pierde igual con o sin mejoras (también sin ballestas, T-064); la estatua no se vacía antes de forma que se note.
 - **No hace falta subir los precios** de los pasos 4 y 5 por ahora (sección 6 de la task): ningún brote se rompe.
+
+**Con el virote de T-106 (25 dic 2026, 0.36.0),** el mismo bloque. Los brotes también han cambiado desde diciembre, así que se compara cada fila consigo misma:
+
+| Brote (bot, nivel base) | Sin mejoras | Las dos en el paso 3 | Las dos al máximo |
+|---|---|---|---|
+| 1, Creeper (sin escudos, 1) | 9 de 10 · 10,2 min · jefe 61 s | 10 de 10 · 9,7 min · jefe 34 s | 10 de 10 · 9,3 min · jefe 10 s |
+| 2, Elk Cloner (escudos y 3 cañones, 1) | 0 de 10 · 14,2 min · jefe 106 s | 10 de 10 · 13,3 min · jefe 70 s | 10 de 10 · 12,3 min · jefe 19 s |
+| 3, Brain (escudos y 3 cañones, 3) | 3 de 10 · 12,5 min · jefe 38 s | 1 de 10 · 12,5 min · jefe 40 s | 3 de 10 · 12,5 min · jefe 38 s |
+| 4, Morris (área y 3 cañones, 3) | 10 de 10 · 16,4 min · jefe 80 s | 10 de 10 · 15,8 min · jefe 53 s | 10 de 10 · 15,3 min · jefe 26 s |
+| 5, Michelangelo (esquivando la casilla, 3) | 0 de 10 · 8,4 min · jefe 117 s | 5 de 10 · 7,5 min · jefe 120 s | 9 de 10 · 7,0 min · jefe 105 s |
+| 6, Melissa (esquivando casilla y sombra, 3) | 10 de 10 · 10,6 min · jefe 90 s | 10 de 10 · 9,8 min · jefe 86 s | 10 de 10 · 8,2 min · jefe 80 s |
+
+Ahora la ballesta entera decide peleas: al rejugar, Creeper cae en 10 s, Elk Cloner en 19 y Morris en 26, y Michelangelo pasa de 0 a 9 de 10. Las rondas siguen casi igual de largas.
 
 ## Parte 2: Ada confía (historia; T-075)
 

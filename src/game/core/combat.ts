@@ -11,6 +11,7 @@ import { boltPierces, boltReach, createBolt, crossbowStats, gadgetMaxHp, movedBo
 import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from './lanePath';
 import { seedDamage, takeCover } from './cover';
 import { rollWheels, wearCaltrops } from './devices';
+import { wearThrottle } from './throttle';
 import { meltIce } from './powers';
 import { boostedDamage, boostedRate, wearBoost } from './boost';
 import { laySilhouettes } from './reboot';
@@ -959,19 +960,19 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
         if (!hasTarget(alive, cell, state.round.phase === 'attack')) {
           reloadMs = 0;
         } else if (plant.kind === 'crossbow') {
-          const bolt = createBolt(nextId++, cell, boostedDamage(plant));
+          const bolt = createBolt(nextId++, cell, boostedDamage(plant, state.throttle));
           bolts.push(bolt);
           events.push({ type: 'boltShot', cell, bolt });
-          reloadMs = (plant.reloadMs > 0 ? reloadMs : 0) + crossbow.fireIntervalMs / boostedRate(plant);
+          reloadMs = (plant.reloadMs > 0 ? reloadMs : 0) + crossbow.fireIntervalMs / boostedRate(plant, state.throttle);
         } else {
-          const damage = bulletDamage(plant.shooter) * boostedDamage(plant);
-          const effect = bulletEffect(plant.shooter, boostedDamage(plant));
+          const damage = bulletDamage(plant.shooter) * boostedDamage(plant, state.throttle);
+          const effect = bulletEffect(plant.shooter, boostedDamage(plant, state.throttle));
           for (let cannon = 0; cannon < plant.shooter.cannons; cannon++) {
             const bullet: Bullet = { id: nextId++, lane: laneIndex, x: col + 0.5, damage, effect };
             bullets.push(bullet);
             events.push({ type: 'shot', cell, bullet, cannon });
           }
-          reloadMs = (plant.reloadMs > 0 ? reloadMs : 0) + fireIntervalMs(plant.shooter) / boostedRate(plant);
+          reloadMs = (plant.reloadMs > 0 ? reloadMs : 0) + fireIntervalMs(plant.shooter) / boostedRate(plant, state.throttle);
         }
       }
       // El impulso de recolocar (T-105) solo se gasta durante el ataque.
@@ -981,7 +982,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   );
 
   const round = toppled ? cutRound(state) : laySilhouettes(state.round, down);
-  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, spits: [...spits, ...launched], verses: flying, grenades, wheels, caltrops, overload, nextId, round };
+  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, spits: [...spits, ...launched], verses: flying, grenades, wheels, caltrops, throttle: wearThrottle(state, dtMs), overload, nextId, round };
 }
 
 /**

@@ -435,6 +435,8 @@ export interface PowerInfo {
   level: number;
   charges: number;
   blocker: PowerBlocker | null;
+  /** En marcha (A toda marcha, T-106): los segundos de ataque que le quedan. Null si no. */
+  secondsLeft: number | null;
 }
 
 /** Color de la ficha de informacion (T-010): el de la planta, su elemento o el enemigo. */

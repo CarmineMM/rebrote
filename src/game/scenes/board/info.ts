@@ -81,7 +81,7 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
   } else if (target.kind === 'plant') {
     const plant = plantAt(match, target.cell);
     if (!plant) return null;
-    data = shooterInfo(plant, target.cell, isUnlocked(match, 'levelUp') ? levelCap(match) : null, match.baseLevel, immunitiesOf(match));
+    data = shooterInfo(plant, target.cell, isUnlocked(match, 'levelUp') ? levelCap(match) : null, match.baseLevel, immunitiesOf(match), match.throttle);
     const { cannons, element, level } = plant.shooter;
     subject = { kind: 'shooter', cannons, element, level, baseLevel: match.baseLevel };
   } else if (target.kind === 'wall') {
@@ -92,7 +92,7 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
   } else if (target.kind === 'crossbow') {
     const crossbow = crossbowAt(match, target.cell);
     if (!crossbow) return null;
-    data = crossbowInfo(crossbow, target.cell, match.upgrades);
+    data = crossbowInfo(crossbow, target.cell, match.upgrades, match.throttle);
     subject = hasUpgrades(match.upgrades) ? { kind: 'crossbow', look: crossbowLook(match.upgrades) } : { kind: 'crossbow' };
   } else if (target.kind === 'caltrops') {
     const patch = caltropsAt(match, target.cell);

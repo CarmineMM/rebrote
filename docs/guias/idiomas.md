@@ -84,6 +84,9 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Engranajes; Taller de Ada; mejorar, mejora, paso, "Al máximo" (T-073) | Gears; Ada's Workshop; upgrade, upgrade, step, "Maxed out" |
   | Investigaciones (el rótulo de la mesa); investigar, investigado (T-083: nunca "comprar") | Research; research, researched |
   | Pasiva; impulso, impulsada (T-105) | Passive; boost, boosted |
+  | A toda marcha (T-106) | Full Throttle |
+  | Monedas de inicio (T-106) | Starting coins |
+  | Curar al fusionar, curar al infundir (T-106) | Heal on fusing, heal on infusing |
   | Cuerda y virote (las mejoras de la ballesta, T-073) | String and bolt |
   | Refugio; supervivientes; sitio; oficio, puesto; descansar, "de camino" (T-075) | Refuge; survivors; room; job, spot; resting, "on the way" |
   | Semillero, cesto, recoger; exploradores, banco del taller, recaderos (los oficios, T-075) | Seedbed, basket, collect; scouts, workbench, runners |

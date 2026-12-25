@@ -26,7 +26,8 @@ import {
 import { NO_BASE_LEVEL, isBaseLevel } from './baseLevel';
 import { NO_UPGRADES, isUpgrades, type Upgrades } from './workshop';
 import { NO_JOBS, isJobs, type Jobs } from './refuge';
-import { NO_RESEARCH, healingOf, isResearchList, type ResearchId } from './research';
+import { NO_RESEARCH, healingOf, isResearchList, startingCoins, type ResearchId } from './research';
+import type { Throttle } from './throttle';
 import { longestBoost, type Boost } from './boost';
 import type { BoxerHelp } from './boxerHelp';
 import { NO_RUNNERS, type Runners } from './runners';
@@ -138,6 +139,8 @@ export interface MatchState {
    * monta ni se recoloca mientras estan.
    */
   readonly caltrops: readonly Caltrops[];
+  /** A toda marcha (T-106): lo que da a todo lo que dispara y lo que le queda. Null si no esta en marcha. */
+  readonly throttle: Throttle | null;
   /** Poderes que lleva la partida, en el orden del panel, con sus cargas (T-021). Vacio: sin panel. */
   readonly powers: readonly PowerSlot[];
   /**
@@ -199,7 +202,7 @@ export interface MatchState {
 
 /**
  * Partida nueva del brote `outbreak`, en la preparacion de la ronda `roundIndex` (desde 0) con el tablero vacio y, si no
- * se dice otro, el saldo inicial del brote (T-018, B-02: no se trae nada de otro brote). El juego siempre empieza en la
+ * se dice otro, el saldo inicial del brote (T-018, B-02: no se trae nada de otro brote) y las monedas de inicio investigadas (T-106). El juego siempre empieza en la
  * primera ronda; empezar en otra sirve para probar lo que desbloquean las siguientes. `replay` dice si su jefe ya estaba
  * vencido: entonces las semillas dan menos (T-020, C-03). `loadout`, los poderes que trae (T-021) con su nivel (T-022),
  * que salen de la tienda y se eligen antes del brote; sin el, ninguno. `baseLevel`, el nivel con el que nacen sus
@@ -225,7 +228,7 @@ export function createMatch(
   if (!isUpgrades(upgrades)) throw new Error(`Mejoras invalidas: ${JSON.stringify(upgrades)}`);
   if (!isJobs(jobs)) throw new Error(`Reparto invalido: ${JSON.stringify(jobs)}`);
   if (!isResearchList(research)) throw new Error(`Investigaciones invalidas: ${JSON.stringify(research)}`);
-  const start = balance ?? outbreakScript(outbreak).startingBalance;
+  const start = balance ?? outbreakScript(outbreak).startingBalance + startingCoins(research);
   assertWholeAmount(start);
   const plants = Array.from({ length: BOARD.lanes }, () => Array.from({ length: BOARD.columns }, (): Sown | null => null));
   return {
@@ -242,6 +245,7 @@ export function createMatch(
     grenades: [],
     wheels: [],
     caltrops: [],
+    throttle: null,
     powers: loadoutSlots(loadout),
     baseLevel,
     upgrades: { ...upgrades },

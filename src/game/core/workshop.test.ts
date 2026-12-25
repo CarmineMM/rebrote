@@ -46,11 +46,11 @@ describe('Taller de Ada: las mejoras de la ballesta (EN-03, EN-04)', () => {
     expect(CROSSBOW.fireIntervalMs).toBe(4000);
   });
 
-  it('el virote sube el dano de 50 a 420 en 5 pasos: un 45 % sobre el anterior y un 90 % en el 5 (0.30.22)', () => {
+  it('el virote sube el dano de 50 a 1470 en 5 pasos: un 80 % sobre el anterior y un 180 % en el 5 (T-106, Carmine)', () => {
     expect(upgradeSteps('bolt')).toBe(5);
-    expect([0, 1, 2, 3, 4, 5].map((step) => upgradeValue('bolt', step))).toEqual([CROSSBOW.damage, 73, 105, 152, 221, 420]);
+    expect([0, 1, 2, 3, 4, 5].map((step) => upgradeValue('bolt', step))).toEqual([CROSSBOW.damage, 90, 162, 292, 525, 1470]);
     expect(CROSSBOW.damage).toBe(50);
-    expect(WORKSHOP.bolt).toEqual([1, 2, 3, 4, 5].map((step) => Math.round(50 * 1.45 ** Math.min(step, 4) * (step === 5 ? 1.9 : 1))));
+    expect(WORKSHOP.bolt).toEqual([1, 2, 3, 4, 5].map((step) => Math.round(50 * 1.8 ** Math.min(step, 4) * (step === 5 ? 2.8 : 1))));
   });
 
   it('cada lista de pasos va con su lista de precios', () => {
@@ -114,13 +114,13 @@ describe('Taller de Ada: lo que da en la partida (EN-04, EN-09)', () => {
 
   it('cada mejora cambia lo suyo, sola', () => {
     expect(crossbowStats({ cord: 3 })).toEqual({ fireIntervalMs: 2800, damage: CROSSBOW.damage });
-    expect(crossbowStats({ bolt: 3 })).toEqual({ fireIntervalMs: CROSSBOW.fireIntervalMs, damage: 152 });
-    expect(crossbowStats({ cord: 5, bolt: 5 })).toEqual({ fireIntervalMs: 1800, damage: 420 });
+    expect(crossbowStats({ bolt: 3 })).toEqual({ fireIntervalMs: CROSSBOW.fireIntervalMs, damage: 292 });
+    expect(crossbowStats({ cord: 5, bolt: 5 })).toEqual({ fireIntervalMs: 1800, damage: 1470 });
   });
 
   it('el virote sigue atravesando con un tercio de su dano a los de detras (EN-04)', () => {
-    expect(boltDamage(0, 420)).toBe(420);
-    expect(boltDamage(1, 420)).toBeCloseTo(140);
+    expect(boltDamage(0, 1470)).toBe(1470);
+    expect(boltDamage(1, 1470)).toBeCloseTo(490);
     expect(boltDamage(3, 105)).toBeCloseTo(35);
   });
 });

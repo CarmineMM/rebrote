@@ -218,6 +218,8 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     // T-081: los ingenios de Ada, con lo que miden.
     gearWheel: { roll: 41 },
     caltrops: { scatter: 38 },
+    // T-106: A toda marcha, con lo que mide.
+    fullThrottle: { go: 42 },
   },
   en: {
     basics: { sow: 30, lane: 45, coins: 47, lives: 46, info: 38, go: 21 },
@@ -235,6 +237,7 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     iceWall: { place: 42 },
     gearWheel: { roll: 39 },
     caltrops: { scatter: 47 },
+    fullThrottle: { go: 46 },
   },
 };
 

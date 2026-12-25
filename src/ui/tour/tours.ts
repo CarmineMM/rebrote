@@ -27,7 +27,8 @@ export type TourId =
   | 'grenade'
   | 'iceWall'
   | 'gearWheel'
-  | 'caltrops';
+  | 'caltrops'
+  | 'fullThrottle';
 
 /**
  * Quien da los tours (T-032): Boxer, en todos. Lo nuevo de los brotes siguientes lo presenta Patty en el aviso (VT-03),
@@ -67,6 +68,8 @@ export const TOUR_OF_POWER: Record<PowerId, TourId> = {
   // T-081: los ingenios de Ada, como los inventos.
   gearWheel: 'gearWheel',
   caltrops: 'caltrops',
+  // T-106: el poder que se investiga.
+  fullThrottle: 'fullThrottle',
 };
 
 /** Piezas del HUD que un tour puede senalar: llevan `data-tour` con este nombre. */
@@ -87,7 +90,8 @@ export type HudTarget =
   | 'power-grenade'
   | 'power-iceWall'
   | 'power-gearWheel'
-  | 'power-caltrops';
+  | 'power-caltrops'
+  | 'power-fullThrottle';
 
 /** Algo que senalar: una pieza del HUD, una elipse del tablero o un contorno del tablero. */
 export type Target = { hud: HudTarget } | { spot: TourSpotId } | { area: TourAreaId };
@@ -147,7 +151,8 @@ export type PictureId =
   | 'grenade'
   | 'iceWall'
   | 'gearWheel'
-  | 'caltrops';
+  | 'caltrops'
+  | 'fullThrottle';
 
 export interface TourStep {
   /** Clave de su frase en `tour.steps.<tour>` de `src/i18n/`. */
@@ -330,6 +335,16 @@ export const TOURS: Record<TourId, readonly TourStep[]> = {
       gesture: { kind: 'drag', from: hud('power-caltrops'), to: spot('caltropsCells') },
       doneWhen: null,
       picture: 'caltrops',
+    },
+  ],
+  // T-106: A toda marcha, tambien solo en el ataque. No apunta: vale soltarla en cualquier sitio del jardin.
+  fullThrottle: [
+    {
+      id: 'go',
+      spots: [hud('power-fullThrottle'), spot('shooter')],
+      gesture: { kind: 'drag', from: hud('power-fullThrottle'), to: spot('shooter') },
+      doneWhen: null,
+      picture: 'fullThrottle',
     },
   ],
 };

@@ -13,9 +13,10 @@
  *
  * Desde T-081 el panel lleva tambien los ingenios de Ada (`DeviceId`: la rueda dentada y los abrojos), que se fabrican con
  * engranajes, tienen niveles (0.31.0) y comparten con los inventos los huecos de lo que se lleva (IG-04). Sus reglas estan
- * en `devices.ts`; aqui, lo comun: que se llevan, sus cargas y cuando se pueden usar.
+ * en `devices.ts`; aqui, lo comun: que se llevan, sus cargas y cuando se pueden usar. Y desde T-106, A toda marcha
+ * (`ResearchedId`), que se investiga en la mesa; sus reglas, en `throttle.ts`.
  */
-import { BOARD, DEVICES, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } from '../config/balance';
+import { BOARD, DEVICES, FULL_THROTTLE, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } from '../config/balance';
 import { boostAt, type Boost } from './boost';
 import { isMilestone, milestonesReached } from './levels';
 import { isOnBoard, type Cell } from './board';
@@ -34,8 +35,11 @@ export type InventionId = 'relocate' | 'grenade' | 'iceWall';
 /** Los ingenios de Ada (T-081): se fabrican con engranajes en su Taller y, desde 0.31.0, tienen niveles (`DEVICES.maxLevel`). */
 export type DeviceId = 'gearWheel' | 'caltrops';
 
-/** Lo que se lanza desde el panel izquierdo: un invento o un ingenio. */
-export type PowerId = InventionId | DeviceId;
+/** El que se investiga en la mesa de Patty y Ada (T-106), con semillas y engranajes: A toda marcha (`throttle.ts`). */
+export type ResearchedId = 'fullThrottle';
+
+/** Lo que se lanza desde el panel izquierdo: un invento, un ingenio o A toda marcha. */
+export type PowerId = InventionId | DeviceId | ResearchedId;
 
 /** Los inventos, en el orden del panel y del Laboratorio. */
 export const INVENTION_IDS: readonly InventionId[] = ['relocate', 'grenade', 'iceWall'];
@@ -43,8 +47,8 @@ export const INVENTION_IDS: readonly InventionId[] = ['relocate', 'grenade', 'ic
 /** Los ingenios, en el orden del panel y del Taller. */
 export const DEVICE_IDS: readonly DeviceId[] = ['gearWheel', 'caltrops'];
 
-/** Todos, en el orden del panel: primero los inventos y luego los ingenios. */
-export const POWER_IDS: readonly PowerId[] = [...INVENTION_IDS, ...DEVICE_IDS];
+/** Todos, en el orden del panel: primero los inventos, luego los ingenios y, al final, A toda marcha. */
+export const POWER_IDS: readonly PowerId[] = [...INVENTION_IDS, ...DEVICE_IDS, 'fullThrottle'];
 
 export function isDeviceId(value: unknown): value is DeviceId {
   return typeof value === 'string' && (DEVICE_IDS as readonly string[]).includes(value);
@@ -74,8 +78,9 @@ export function isPowerLevel(value: unknown): value is number {
   return Number.isInteger(value) && (value as number) >= 1 && (value as number) <= POWER_LEVELS.max;
 }
 
-/** Hasta que nivel llega `id`: un invento, al `POWER_LEVELS.max`; un ingenio (0.31.0), al `DEVICES.maxLevel`. */
+/** Hasta que nivel llega `id`: un invento, al `POWER_LEVELS.max`; un ingenio (0.31.0), al `DEVICES.maxLevel`; A toda marcha, al suyo. */
 export function maxLevelOf(id: PowerId): number {
+  if (id === 'fullThrottle') return FULL_THROTTLE.maxLevel;
   return isDeviceId(id) ? DEVICES.maxLevel : POWER_LEVELS.max;
 }
 
@@ -136,9 +141,10 @@ export function iceWallAt(level: number): { hp: number; span: number; durationMs
 /**
  * Cargas con las que el poder `id` de nivel `level` empieza cada partida (O-01, b): recolocar, una por nivel; la granada
  * y el muro de hielo, una mas cada `POWERS.levelsPerCharge` niveles (0.30.12). Un ingenio, las suyas, iguales en
- * todos sus niveles (T-081).
+ * todos sus niveles (T-081), como A toda marcha (T-106).
  */
 export function chargesAt(id: PowerId, level: number): number {
+  if (id === 'fullThrottle') return FULL_THROTTLE.chargesPerMatch;
   if (isDeviceId(id)) return DEVICES.chargesPerMatch;
   if (id === 'relocate') return relocateAt(level).charges;
   return POWERS.chargesPerMatch + Math.floor(level / POWERS.levelsPerCharge);
@@ -164,7 +170,7 @@ export function loadoutSlots(loadout: readonly CarriedPower[] = []): PowerSlot[]
 }
 
 /**
- * Poderes de la direccion, en desarrollo (`?poderes=granada,muro:10`; los ingenios, `rueda` y `abrojos`): asi se prueba una partida con otros poderes, con
+ * Poderes de la direccion, en desarrollo (`?poderes=granada,muro:10`; los ingenios, `rueda` y `abrojos`; A toda marcha, `marcha`): asi se prueba una partida con otros poderes, con
  * otro nivel (tras dos puntos; sin el, el 1) o sin ninguno (`?poderes=` vacio). Null si no viene: la partida trae los
  * elegidos antes del brote. Lo que no se entiende se ignora; un nivel que no existe cuenta como el 1.
  */
@@ -181,6 +187,8 @@ const PARAM_NAMES: Readonly<Record<string, PowerId>> = {
   gearwheel: 'gearWheel',
   abrojos: 'caltrops',
   caltrops: 'caltrops',
+  marcha: 'fullThrottle',
+  throttle: 'fullThrottle',
 };
 
 export function powersFromParam(param: string | null): CarriedPower[] | null {

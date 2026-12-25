@@ -8,7 +8,8 @@
  * - **Nada se devuelve** (T-03) y nada se compra dos veces.
  * - **Lo que se lleva** al siguiente brote (T-04) se elige antes de empezarlo, como mucho `POWERS.maxCarried` (O-02). Se
  *   recuerda para el siguiente; un poder recien comprado entra solo si cabe. Desde T-081 (IG-04) se elige entre los inventos
- *   y los ingenios de Ada que se tienen (`Wallet.devices`, que se fabrican en su Taller: `workshop.ts`).
+ *   y los ingenios de Ada que se tienen (`Wallet.devices`, que se fabrican en su Taller: `workshop.ts`), y desde T-106,
+ *   tambien A toda marcha, si se investigo en la mesa (`Wallet.research`).
  *
  * Las reglas son puras: reciben lo que tiene el jugador (`Wallet`, parte de su progreso) y devuelven lo nuevo. Si algo no se
  * puede, devuelven lo mismo: dos clics seguidos nunca cobran dos veces ni dejan el saldo en negativo.
@@ -27,6 +28,7 @@ import {
   type InventionId,
   type PowerId,
 } from './powers';
+import { doResearch, researchLevel, type ResearchId, type ResearchWallet } from './research';
 import { isGreenhouseOpen } from './route';
 
 /** Ingenios fabricados y su nivel, del 1 al `DEVICES.maxLevel` (0.31.0). */
@@ -40,6 +42,8 @@ export interface Wallet {
   readonly powers: Readonly<Partial<Record<InventionId, number>>>;
   /** Ingenios de Ada fabricados en su Taller (T-081) y su nivel (0.31.0). El que no esta, no se tiene. */
   readonly devices: Devices;
+  /** Lo investigado en la mesa (T-083): de ahi sale el nivel de A toda marcha (T-106). */
+  readonly research: readonly ResearchId[];
   /**
    * Los que se llevan al siguiente brote, inventos e ingenios, en el orden del panel: solo los que se tiene y como mucho
    * `POWERS.maxCarried`.
@@ -60,8 +64,9 @@ export function opensShop(outbreak: string, replay: boolean): boolean {
   return !replay && isShopOpen([outbreak]);
 }
 
-/** Nivel del poder `id` del jugador, o null si no lo tiene: un invento o un ingenio (T-081). */
-export function ownedLevel(wallet: Wallet, id: PowerId): number | null {
+/** Nivel del poder `id` del jugador, o null si no lo tiene: un invento, un ingenio (T-081) o A toda marcha (T-106). */
+export function ownedLevel(wallet: Omit<Wallet, 'seeds' | 'carried'>, id: PowerId): number | null {
+  if (id === 'fullThrottle') return researchLevel(wallet.research, 'throttle') || null;
   const level = isDeviceId(id) ? wallet.devices[id] : wallet.powers[id];
   return level === undefined ? null : level;
 }
@@ -147,6 +152,16 @@ export function toggleCarried<W extends Wallet>(wallet: W, id: PowerId): W {
   return { ...wallet, carried: inPanelOrder([...wallet.carried, id]) };
 }
 
+/**
+ * Investiga `id` en la mesa (`doResearch`). Si es el primer nivel de A toda marcha (T-106) y cabe, va directo a lo que se lleva
+ * al siguiente brote, como un invento recien fabricado. Si no se puede, devuelve lo mismo.
+ */
+export function investigate<W extends Wallet & ResearchWallet>(wallet: W, id: ResearchId): W {
+  const next = doResearch(wallet, id);
+  if (next === wallet || ownedLevel(wallet, 'fullThrottle') !== null || carryBlocker(next, 'fullThrottle') !== null) return next;
+  return { ...next, carried: inPanelOrder([...next.carried, 'fullThrottle']) };
+}
+
 /** Lo que trae una partida nueva: los poderes elegidos que tiene, con su nivel, en el orden del panel. */
 export function carriedLoadout(wallet: Wallet): CarriedPower[] {
   return inPanelOrder(wallet.carried).flatMap((id) => {
@@ -179,11 +194,10 @@ export function sanitizeOwned(value: unknown): Partial<Record<InventionId, numbe
 }
 
 /**
- * Los que se llevan, de lo guardado: solo los que se tienen (inventos de `owned` o ingenios de `devices`, T-081), sin
- * repetir, en el orden del panel y como mucho el maximo.
+ * Los que se llevan, de lo guardado: solo los que se tienen (inventos, ingenios, T-081, o A toda marcha, T-106), sin repetir,
+ * en el orden del panel y como mucho el maximo.
  */
-export function sanitizeCarried(value: unknown, owned: Partial<Record<InventionId, number>>, devices: Devices = {}): PowerId[] {
+export function sanitizeCarried(value: unknown, owned: Omit<Wallet, 'seeds' | 'carried'>): PowerId[] {
   const listed: unknown[] = Array.isArray(value) ? value : [];
-  const has = (id: PowerId) => (isDeviceId(id) ? devices[id] : owned[id]) !== undefined;
-  return inPanelOrder(listed.filter((id): id is PowerId => isPowerId(id) && has(id))).slice(0, POWERS.maxCarried);
+  return inPanelOrder(listed.filter((id): id is PowerId => isPowerId(id) && ownedLevel(owned, id) !== null)).slice(0, POWERS.maxCarried);
 }
