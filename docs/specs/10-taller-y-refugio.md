@@ -32,7 +32,7 @@ Cómo queda:
 | Mejora | Sin mejorar | Paso 1 | Paso 2 | Paso 3 | Paso 4 | Paso 5 | Precio de cada paso |
 |---|---|---|---|---|---|---|---|
 | Cuerda (recarga) | 4,0 s | 3,6 s | 3,2 s | 2,8 s | 2,3 s | 1,8 s | 15, 30, 50, 80 y 120 engranajes |
-| Virote (daño al primero; 0.30.22) | 50 | 73 | 105 | 152 | 221 | 420 | 15, 30, 50, 80 y 120 engranajes |
+| Virote (daño al primero; 0.30.22) | 50 | 73 | 105 | 152 | 221 | 420 | 15, 30, 50, 200 y 450 engranajes (0.37.6; antes, 80 y 120 los dos últimos) |
 
 - Los de detrás siguen llevándose un tercio del daño del virote, y sigue atravesando a 3.
 - **Se cuenta en niveles (0.31.6, Carmine, 21 dic 2026):** nivel 1 sin mejorar y uno más por paso, hasta el 6. Su ficha dice "Cuerda nivel 3 · Virote nivel 2". No lleva medallita ni el premio de cada 5 niveles (regla 14). Hasta entonces se contaba en pasos (EN-08).
@@ -53,7 +53,7 @@ Cuánto pega (daño por segundo):
 
 Con todo comprado pega casi el doble que una disparadora de nivel 10 contra un enemigo solo, y la cuarta parte que una de nivel 15 (T-106, Carmine, 25 dic 2026: el virote sube un 80 % por paso y un 180 % en el último; antes, un 45 % y un 90 %, 233,3 con todo).
 
-**Ojo:** con las plantas topadas en el nivel 5, una ballesta con todo comprado pega 13 veces lo que una disparadora al máximo, y 27 veces con la fila llena, por 150 monedas y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 590 engranajes, y un brote repetido da 5. Si se nota demasiado, se suben los precios de los pasos 4 y 5, no se tocan los números.
+**Ojo:** con las plantas topadas en el nivel 5, una ballesta con todo comprado pega 13 veces lo que una disparadora al máximo, y 27 veces con la fila llena, por 150 monedas y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 1040 engranajes. Si se nota demasiado, se suben los precios de los pasos 4 y 5, no se tocan los números; es lo que se hizo con el virote en la 0.37.6 (Carmine, 26 dic 2026: 200 y 450 engranajes; antes, 80 y 120, y 590 todo).
 
 ### Simulación (T-073)
 

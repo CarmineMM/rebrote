@@ -46,7 +46,7 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 | Virote (daño al primero) | 50 | 90 | 162 | 292 | 525 | 1470 |
 
 - **Lo que sube el virote** (T-106, decidido por Carmine el 25 dic 2026): cada paso, un 80 % sobre el anterior, y el 5, un 180 %, en compuesto como las disparadoras (antes, un 45 % y un 90 %, hasta 420, desde 0.30.22; y 15 más por paso, hasta 125, al principio). La cadencia no cambia.
-- **Precio de cada paso** (EN-05): 15, 30, 50, 80 y 120 engranajes, igual en las dos; 590 todo el Taller.
+- **Precio de cada paso** (EN-05): 15, 30 y 50 engranajes los tres primeros, igual en las dos. Los dos últimos, 80 y 120 en la cuerda y 200 y 450 en el virote (0.37.6, Carmine, 26 dic 2026; antes, 80 y 120 también). 1040 todo el Taller.
 - **Los de detrás** siguen llevándose un tercio del daño del virote (con el virote entero, 490), y sigue atravesando a 3. Montarla cuesta lo mismo y tiene la misma vida.
 - **Se copian a la partida al empezarla** (EN-09), también al rejugar brotes anteriores (regla 15). Con el Taller cerrado, la ballesta es la de siempre.
 - **Se nota en la ballesta** (EN-07), en el tablero y en la foto de su ficha: la cuerda es más gruesa y pasa de crema a coral, trenzada desde el paso 2 y con remates de latón en el 5; la punta del virote crece, con aletas desde el paso 2, de latón a cobre (pasos 3 y 4) y a oro (5), con un lazo coral desde el 4 y un brillo en el 5. La cuerda se tensa durante toda la recarga, sea de 4 s o de 1,8 s.
