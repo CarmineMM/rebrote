@@ -68,3 +68,23 @@ describe('progreso permanente: la mesa de investigacion (T-083)', () => {
     expect(decodeProgress(raw)).toMatchObject({ carried: [] });
   });
 });
+
+describe('progreso permanente: el Tirachinas (T-113)', () => {
+  const start = (extra: Record<string, unknown>) => memoryStore({ [PROGRESS_KEY]: JSON.stringify({ ...emptyProgress(), version: PROGRESS_VERSION, defeated: ['melissa', 'nimda', 'sasser'], ...extra }) });
+
+  it('hacerlo y mejorarlo se cobra una vez por clic y se guarda, sin subir la version del progreso', () => {
+    const saved = start({ seeds: 9000, gears: 210 });
+    const keeper = keeperOn(saved);
+    expect(keeper.buySlingshotUpgrade('fork').changed).toBe(false);
+    expect([keeper.doResearch('slingshot').changed, keeper.doResearch('slingshot').changed]).toEqual([true, false]);
+    expect([keeper.buySlingshotUpgrade('fork').changed, keeper.buySlingshotUpgrade('fork').changed]).toEqual([true, false]);
+    expect(keeper.buySlingshotUpgrade('vine').changed).toBe(true);
+    expect(keeperOn(saved).read()).toMatchObject({ seeds: 0, gears: 0, research: ['slingshot'], upgrades: { fork: 1, vine: 1 } });
+    expect(PROGRESS_VERSION).toBe(15);
+  });
+
+  it('un guardado con sus mejoras y sin la pieza las pierde; las de la ballesta se quedan', () => {
+    expect(keeperOn(start({ upgrades: { cord: 2, fork: 3 } })).read().upgrades).toEqual({ cord: 2 });
+    expect(keeperOn(start({ upgrades: { cord: 2, fork: 3 }, research: ['slingshot'] })).read().upgrades).toEqual({ cord: 2, fork: 3 });
+  });
+});

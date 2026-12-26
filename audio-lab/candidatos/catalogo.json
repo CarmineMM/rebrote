@@ -6845,6 +6845,114 @@
       ]
     },
     {
+      "id": "clothFall",
+      "about": "La tela que tapa el Tirachinas en la mesa de investigacion (T-113): se suelta de una esquina, cae y se queda en un monton blando",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.75,
+        "maxVoices": 1,
+        "minGapMs": 500,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/clothFall",
+          "source": "Kenney RPG Audio: `cloth1.ogg` (recortado 0-420 ms) + Kenney RPG Audio: `cloth3.ogg` (recortado 0-460 ms, -2 dB, +260 ms) + Kenney Impact Sounds: `footstep_carpet_002.ogg` (recortado 0-260 ms, -2 dB, +640 ms)",
+          "seconds": 0.751
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/clothFall/1",
+          "source": "Kenney RPG Audio: `clothBelt.ogg` (recortado 0-500 ms) + Kenney Impact Sounds: `impactSoft_medium_001.ogg` (-8 dB, +560 ms)",
+          "seconds": 0.74,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/clothFall/2",
+          "source": "Kenney RPG Audio: `cloth4.ogg` (recortado 0-700 ms, velocidad 0.75) + Kenney RPG Audio: `dropLeather.ogg` (-6 dB, +600 ms)",
+          "seconds": 0.881,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/clothFall/3",
+          "source": "Kenney RPG Audio: `cloth2.ogg` (recortado 0-600 ms, velocidad 0.8) + Kenney Music Jingles: `jingles_PIZZI02.ogg` (-9 dB, +620 ms)",
+          "seconds": 1.523,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "forkUpgrade",
+      "about": "Mejorar la horquilla del Tirachinas (T-113): Ada clava una abrazadera de latón en la madera y suena un arpegio que sube",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 120,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/forkUpgrade",
+          "source": "Kenney Impact Sounds: `impactWood_light_002.ogg` (-3 dB) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (-3 dB, +110 ms) + Kenney Interface Sounds: `maximize_006.ogg` (-3 dB, +240 ms)",
+          "seconds": 0.607
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/forkUpgrade/1",
+          "source": "Kenney RPG Audio: `metalClick.ogg` + Kenney RPG Audio: `metalLatch.ogg` (-2 dB, +120 ms) + Kenney Interface Sounds: `confirmation_003.ogg` (-3 dB, +260 ms)",
+          "seconds": 0.575,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/forkUpgrade/2",
+          "source": "Kenney Impact Sounds: `impactPlate_light_001.ogg` (-3 dB) + Kenney Impact Sounds: `impactPlate_light_003.ogg` (velocidad 1.15, -4 dB, +140 ms) + Kenney Interface Sounds: `maximize_004.ogg` (-3 dB, +270 ms)",
+          "seconds": 0.687,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "vineUpgrade",
+      "about": "Mejorar la liana del Tirachinas (T-113): otra vuelta que se enrolla y se aprieta, dos hojas que brotan y un arpegio que sube",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.6,
+        "maxVoices": 1,
+        "minGapMs": 120,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/vineUpgrade",
+          "source": "Kenney RPG Audio: `cloth2.ogg` (recortado 0-260 ms, -2 dB) + Kenney Interface Sounds: `pluck_001.ogg` (velocidad 0.9, -5 dB, +170 ms) + Kenney Interface Sounds: `pluck_002.ogg` (velocidad 1.15, -5 dB, +260 ms) + Kenney Interface Sounds: `maximize_004.ogg` (-4 dB, +340 ms)",
+          "seconds": 0.716
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/vineUpgrade/1",
+          "source": "Kenney Impact Sounds: `footstep_grass_002.ogg` (recortado 0-240 ms) + Kenney Interface Sounds: `confirmation_001.ogg` (-3 dB, +180 ms)",
+          "seconds": 0.467,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/vineUpgrade/2",
+          "source": "Kenney RPG Audio: `handleSmallLeather2.ogg` (recortado 0-320 ms) + Kenney Music Jingles: `jingles_PIZZI00.ogg` (-6 dB, +200 ms)",
+          "seconds": 0.63,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "survivorsArrive",
       "about": "Llegan supervivientes al Refugio (T-075): la puerta que se abre y una cancioncilla de bienvenida",
       "spec": {

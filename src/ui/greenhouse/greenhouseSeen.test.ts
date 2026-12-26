@@ -7,6 +7,7 @@ import {
   growthNoticeDue,
   parseGreenhouseSeen,
   readGreenhouseSeen,
+  unveilDue,
   withVisit,
   writeGreenhouseSeen,
 } from './greenhouseSeen';
@@ -20,7 +21,7 @@ function memoryStore() {
 describe('el aviso de que el Invernadero ha crecido (T-074)', () => {
   it('sale con Melissa vencida mientras no se haya visto', () => {
     expect(growthNoticeDue(true, NOTHING_SEEN)).toBe(true);
-    expect(growthNoticeDue(true, { grew: true, visited: [] })).toBe(false);
+    expect(growthNoticeDue(true, { ...NOTHING_SEEN, grew: true })).toBe(false);
   });
 
   it('no sale antes de vencer a Melissa (IV-02: no hay sitios nuevos)', () => {
@@ -53,10 +54,34 @@ describe('los sitios nuevos del Invernadero (T-074)', () => {
   });
 });
 
+describe('la tela del Tirachinas en la mesa (T-113)', () => {
+  const visited = withVisit(withVisit(withVisit(NOTHING_SEEN, 'workshop'), 'refuge'), 'research');
+
+  it('al vencer a Sasser, la mesa vuelve a ser nueva hasta que se entra, y la tela cae una vez', () => {
+    expect(freshSites(true, visited, false)).toEqual([]);
+    expect(freshSites(true, visited, true)).toEqual(['research']);
+    expect(unveilDue(true, visited)).toBe(true);
+    const seen = withVisit(visited, 'research', true);
+    expect(freshSites(true, seen, true)).toEqual([]);
+    expect(unveilDue(true, seen)).toBe(false);
+    expect(withVisit(seen, 'research', true)).toBe(seen);
+  });
+
+  it('tambien para quien ya lo habia vencido antes de T-113', () => {
+    const before = parseGreenhouseSeen(JSON.stringify({ grew: true, visited: ['workshop', 'refuge', 'research'] }));
+    expect(freshSites(true, before, true)).toEqual(['research']);
+  });
+
+  it('entrar antes de vencerlo, o ir a otro sitio, no la destapa', () => {
+    expect(withVisit(visited, 'research', false).unveiled).toBe(false);
+    expect(withVisit(visited, 'workshop', true)).toBe(visited);
+  });
+});
+
 describe('lo visto del Invernadero, en el perfil (ADR-0018)', () => {
   it('se guarda en su hueco y se lee igual', () => {
     const store = memoryStore();
-    const seen = { grew: true, visited: ['workshop'] as const };
+    const seen = { grew: true, visited: ['workshop'] as const, unveiled: true };
     writeGreenhouseSeen(seen, store);
     expect(store.items.has(GREENHOUSE_SLOT)).toBe(true);
     expect(readGreenhouseSeen(store)).toEqual(seen);
@@ -65,11 +90,11 @@ describe('lo visto del Invernadero, en el perfil (ADR-0018)', () => {
   it('sin nada guardado, o con algo que no se entiende, cuenta como no visto', () => {
     expect(readGreenhouseSeen(memoryStore())).toEqual(NOTHING_SEEN);
     expect(parseGreenhouseSeen('no es json')).toEqual(NOTHING_SEEN);
-    expect(parseGreenhouseSeen('{"grew":"si","visited":["lab","nada",3,"refuge"]}')).toEqual({ grew: false, visited: ['refuge'] });
+    expect(parseGreenhouseSeen('{"grew":"si","visited":["lab","nada",3,"refuge"]}')).toEqual({ grew: false, visited: ['refuge'], unveiled: false });
   });
 
   it('lo que escribe se vuelve a leer igual', () => {
-    const seen = { grew: true, visited: ['refuge', 'workshop'] as const };
-    expect(parseGreenhouseSeen(encodeGreenhouseSeen(seen))).toEqual({ grew: true, visited: ['workshop', 'refuge'] });
+    const seen = { grew: true, visited: ['refuge', 'workshop'] as const, unveiled: false };
+    expect(parseGreenhouseSeen(encodeGreenhouseSeen(seen))).toEqual({ grew: true, visited: ['workshop', 'refuge'], unveiled: false });
   });
 });

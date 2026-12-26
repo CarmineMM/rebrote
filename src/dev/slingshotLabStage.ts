@@ -9,7 +9,9 @@ import { SLINGSHOT } from '../game/config/balance';
 import type { ElementType } from '../game/core/plants';
 import { SHOOTER } from '../game/view/shooterShape';
 import {
+  DRAWN_FRAME,
   POD_SIZE,
+  SLINGSHOT_DESIGN,
   SLINGSHOT_DESIGNS,
   SLINGSHOT_FRAMES,
   SLINGSHOT_MOUNTS,
@@ -158,6 +160,22 @@ export function drawSlingshotStrip(ctx: Ctx, art: SlingshotLabArt, design: Sling
 }
 
 const LANE_WORMS = [5.2, 5.9, 7.6] as const;
+
+/** Las mejoras (T-113), quietas: arriba, la horquilla del nivel 1 al 6; en medio, la liana; abajo, las dos a la vez. */
+export function drawSlingshotUpgrades(ctx: Ctx, width: number, height: number): void {
+  const cellW = width / 6;
+  const rowH = height / 3;
+  const scale = Math.min((rowH - 6) / SLINGSHOT_SIZE.height, (cellW - 4) / SLINGSHOT_SIZE.width);
+  for (let step = 0; step < 6; step++) {
+    [{ fork: step, vine: 0 }, { fork: 0, vine: step }, { fork: step, vine: step }].forEach((look, row) => {
+      ctx.save();
+      ctx.translate(step * cellW + cellW / 2 - SLINGSHOT_SIZE.footX * scale, (row + 1) * rowH - 4 - SLINGSHOT_SIZE.footY * scale);
+      ctx.scale(scale, scale);
+      paintSlingshot(ctx, SLINGSHOT_DESIGN, SLINGSHOT_FRAMES[DRAWN_FRAME], null, look);
+      ctx.restore();
+    });
+  }
+}
 
 /** Un carril a `cell` px por casilla: el Tirachinas, un muro, una disparadora y tres gusanos. El de mas atras queda fuera de la zona. */
 export function drawSlingshotLane(ctx: Ctx, art: SlingshotLabArt, lab: LabArt, design: SlingshotDesign, cell: number, height: number, top: number, t: number, element: ElementType | null): void {

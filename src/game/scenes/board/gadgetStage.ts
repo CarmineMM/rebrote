@@ -24,14 +24,14 @@ import { PodView } from '../../view/podView';
 import { registerSlingshotTextures } from '../../view/slingshotTextures';
 import { SlingshotView, carriedSlingshot, type SlingshotNow } from '../../view/slingshotView';
 import { CROSSBOW_SIZE } from '../../view/textures';
-import { SLINGSHOT_SIZE } from '../../view/slingshotArt';
+import { SLINGSHOT_SIZE, slingshotLook } from '../../view/slingshotArt';
 import { cellKey, keyCell } from './state';
 
 type AnyGadgetView = CrossbowView | SlingshotView;
 
 /** Un artilugio en la mano (para montarlo o recolocarlo), con las mejoras de la partida y lo que lleve infundido. */
 export function carriedGadget(kind: GadgetKind, upgrades: Upgrades, element: ElementType | null = null): CarriedLook {
-  return kind === 'slingshot' ? carriedSlingshot(element) : carriedCrossbow(upgrades);
+  return kind === 'slingshot' ? carriedSlingshot(element, upgrades) : carriedCrossbow(upgrades);
 }
 
 /** Por donde pisa a lo ancho la textura de un artilugio en la mano, en fraccion de ella. */
@@ -53,7 +53,7 @@ export class GadgetStage {
     private readonly struck: (enemyId: number) => void,
   ) {
     // Se pintan ya, no en mitad del ataque (T-060), y solo si la partida puede llevarlo.
-    if (isUnlocked(match, 'slingshot')) registerSlingshotTextures(scene);
+    if (isUnlocked(match, 'slingshot')) registerSlingshotTextures(scene, slingshotLook(match.upgrades));
     match.plants.forEach((row, lane) =>
       row.forEach((sown, col) => {
         if (isGadget(sown)) this.add(match, { lane, col }, sown, false);
@@ -71,7 +71,7 @@ export class GadgetStage {
   add(match: MatchState, cell: Cell, gadget: Gadget, sprout: boolean): void {
     const view =
       gadget.kind === 'slingshot'
-        ? new SlingshotView(this.scene, this.fx, cell, gadget, sprout, this.now(match, cell, gadget))
+        ? new SlingshotView(this.scene, this.fx, cell, gadget, sprout, this.now(match, cell, gadget), match.upgrades)
         : new CrossbowView(this.scene, this.fx, cell, gadget, sprout, match.upgrades);
     this.views.set(cellKey(cell), view);
   }

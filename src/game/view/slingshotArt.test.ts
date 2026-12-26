@@ -4,8 +4,10 @@ import type { Ctx } from './canvasKit';
 import {
   DRAWN_FRAME,
   HUSK_SIZE,
+  PLAIN_SLINGSHOT,
   POD_SIZE,
   SLACK_FRAME,
+  SLINGSHOT_DESIGN,
   SLINGSHOT_DESIGNS,
   SLINGSHOT_FRAMES,
   SLINGSHOT_MOUNTS,
@@ -19,7 +21,10 @@ import {
   podHeight,
   podVariant,
   slingshotFrame,
+  slingshotLook,
 } from './slingshotArt';
+import { FORK_STEPS, VINE_STEPS } from './slingshotUpgradeArt';
+import { upgradeSteps } from '../core/workshop';
 
 /** Pinta con el lienzo que escribe SVG (T-028) y devuelve el dibujo y lo que ocupa. */
 function paint(painter: (ctx: Ctx) => void) {
@@ -107,6 +112,45 @@ describe('arte del Tirachinas (T-111)', () => {
       expect(leaves.length).toBeGreaterThanOrEqual(2);
       expect(new Set(leaves.map((spot) => leafSway(spot, 1))).size).toBe(leaves.length);
       for (const spot of leaves) for (let t = 0; t < 10; t += 0.25) expect(Math.abs(leafSway(spot, t))).toBeLessThan(0.25);
+    }
+  });
+});
+
+describe('sus mejoras se notan en la pieza (T-113)', () => {
+  const STEPS = [0, 1, 2, 3, 4, 5];
+  const drawn = (fork: number, vine: number, pose = SLINGSHOT_FRAMES[DRAWN_FRAME], element: (typeof ELEMENTS)[number] = null) => paint((ctx) => paintSlingshot(ctx, SLINGSHOT_DESIGN, pose, element, { fork, vine }));
+
+  it('hay un estilo por paso de cada mejora, del 0 al ultimo', () => {
+    expect(FORK_STEPS).toHaveLength(upgradeSteps('fork') + 1);
+    expect(VINE_STEPS).toHaveLength(upgradeSteps('vine') + 1);
+  });
+
+  it('las compradas dicen como se ve; recien hecho, el de siempre', () => {
+    expect(slingshotLook({})).toEqual(PLAIN_SLINGSHOT);
+    expect(slingshotLook({ cord: 5, fork: 2, vine: 4 })).toEqual({ fork: 2, vine: 4 });
+    expect(drawn(0, 0).svg).toBe(paint((ctx) => paintSlingshot(ctx, SLINGSHOT_DESIGN, SLINGSHOT_FRAMES[DRAWN_FRAME])).svg);
+  });
+
+  it('cada paso se ve distinto del anterior, y la liana gana vueltas y hojas', () => {
+    expect(new Set(STEPS.map((step) => drawn(step, 0).svg)).size).toBe(STEPS.length);
+    expect(new Set(STEPS.map((step) => drawn(0, step).svg)).size).toBe(STEPS.length);
+    expect(VINE_STEPS.map(({ leaves }) => leaves)).toEqual([0, 1, 2, 3, 4, 5]);
+    VINE_STEPS.slice(1).forEach((step, i) => expect(step.near + step.far + step.trunk).toBeGreaterThanOrEqual(VINE_STEPS[i].near + VINE_STEPS[i].far + VINE_STEPS[i].trunk));
+  });
+
+  it('con cualquier mejora, fotograma y elemento cabe en su textura', () => {
+    for (const fork of STEPS) {
+      for (const vine of STEPS) {
+        for (const pose of SLINGSHOT_FRAMES) {
+          for (const element of ELEMENTS) {
+            const { box } = drawn(fork, vine, pose, element);
+            const where = `horquilla ${fork}, liana ${vine}, ${pose.draw}, ${element}`;
+            expect(Math.min(box.x0, box.y0), where).toBeGreaterThanOrEqual(0);
+            expect(box.x1, where).toBeLessThanOrEqual(SLINGSHOT_SIZE.width);
+            expect(box.y1, where).toBeLessThanOrEqual(SLINGSHOT_SIZE.height);
+          }
+        }
+      }
     }
   });
 });

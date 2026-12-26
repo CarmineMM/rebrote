@@ -150,8 +150,8 @@ export function AdaWorkshop({ progress, onUpgrade, onMaxed, onBuild, onUpgradeDe
   );
 }
 
-/** Los pasos de una mejora, o los niveles de un ingenio, en ruedecitas: los que tiene, de acero azulado; los que faltan, en sombra. */
-function StepCogs({ step, max, label }: { step: number; max: number; label: string }) {
+/** Los pasos de una mejora, tambien los de la horquilla del Tirachinas (T-113), o los niveles de un ingenio, en ruedecitas: los que tiene, de acero azulado; los que faltan, en sombra. */
+export function StepCogs({ step, max, label }: { step: number; max: number; label: string }) {
   return (
     <p className="wshop-steps" aria-label={label} title={label}>
       {Array.from({ length: max }, (_, i) => (

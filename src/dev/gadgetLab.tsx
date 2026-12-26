@@ -28,7 +28,7 @@ import {
 import { CALTROP_DESIGNS, WHEEL_DESIGNS, type CaltropDesign, type WheelDesign } from '../game/view/deviceArt';
 import { CALTROP_PROPOSALS, WHEEL_PROPOSALS, createDeviceArt, drawCaltropsField, drawWheelLane, drawWheelShowcase, type DeviceArt } from './deviceLabStage';
 import { SLINGSHOT_DESIGNS, type SlingshotDesign } from '../game/view/slingshotArt';
-import { SLINGSHOT_PROPOSALS, createSlingshotArt, drawSlingshotBoard, drawSlingshotShowcase, drawSlingshotStrip, type SlingshotLabArt } from './slingshotLabStage';
+import { SLINGSHOT_PROPOSALS, createSlingshotArt, drawSlingshotBoard, drawSlingshotShowcase, drawSlingshotStrip, drawSlingshotUpgrades, type SlingshotLabArt } from './slingshotLabStage';
 import './shooterLab.css';
 import './gadgetLab.css';
 
@@ -194,6 +194,7 @@ function GadgetLab() {
   const boardPaint = useRef<Painter>((ctx, art, w, h, t, s) => drawBoard(ctx, art, BOARD_CELL, w, h, t, s)).current;
   const smallPaint = useRef<Painter>((ctx, art, w, h, t, s) => drawBoard(ctx, art, SMALL_CELL, w, h, t, s, false)).current;
   const slingBoard = useRef<Painter>((ctx, art, w, h, t) => drawSlingshotBoard(ctx, slingshots(), art, BOARD_CELL, w, h, t)).current;
+  const slingUpgrades = useRef<Painter>((ctx, _art, w, h) => drawSlingshotUpgrades(ctx, w, h)).current;
   const slingSmall = useRef<Painter>((ctx, art, w, h, t) => drawSlingshotBoard(ctx, slingshots(), art, SMALL_CELL, w, h, t)).current;
   const silhouettePaint = useRef<Painter>((ctx, art, w, h) => drawSilhouettes(ctx, art, w, h)).current;
   const projectilePaint = useRef<Painter>((ctx, art, w, h, t) => drawProjectiles(ctx, art, w, h, t)).current;
@@ -231,6 +232,10 @@ function GadgetLab() {
             {SLINGSHOT_DESIGNS.map((design) => (
               <SlingshotCard key={design} design={design} register={register} />
             ))}
+          </div>
+          <p className="gl-hint">Sus mejoras (T-113), del nivel 1 al 6: arriba, la horquilla; en medio, la liana; abajo, las dos.</p>
+          <div className="gl-row" id="tirachinas-mejoras">
+            <LabCanvas width={1080} height={580} paint={slingUpgrades} register={register} />
           </div>
           <p className="gl-hint">En el tablero, a 120 px por casilla y a {SMALL_CELL} (568 × 320). De arriba abajo: a, b y c.</p>
           <div className="gl-row">

@@ -9,11 +9,12 @@ import * as Phaser from 'phaser';
 import type { Cell } from '../core/board';
 import type { ElementType } from '../core/plants';
 import { slingshotMaxHp, type Slingshot } from '../core/slingshot';
+import type { Upgrades } from '../core/workshop';
 import type { Effects } from './effects';
 import type { CarriedLook } from './fusionDragView';
 import { GadgetView } from './gadgetView';
 import { infuseBurst } from './infuseBurst';
-import { DRAWN_FRAME, SLACK_FRAME, SLINGSHOT_DESIGN, SLINGSHOT_MOUNTS, SLINGSHOT_SIZE, SWAY_LEAF, leafSway, slingshotFrame, type LeafSpot } from './slingshotArt';
+import { DRAWN_FRAME, SLACK_FRAME, SLINGSHOT_DESIGN, SLINGSHOT_MOUNTS, SLINGSHOT_SIZE, SWAY_LEAF, leafSway, slingshotFrame, slingshotLook, type LeafSpot, type SlingshotLook } from './slingshotArt';
 import { slingshotTexture, swayLeafTexture } from './slingshotTextures';
 import { artInv } from './textures';
 
@@ -34,8 +35,8 @@ export function slingshotScale(cellWidth: number): number {
 }
 
 /** En la mano, para montarlo desde su carta o recolocarlo: estirado y con la vaina, como espera a lanzar. */
-export function carriedSlingshot(element: ElementType | null = null): CarriedLook {
-  return { texture: slingshotTexture(DRAWN_FRAME, element), footY: ORIGIN.y, scaleFor: slingshotScale };
+export function carriedSlingshot(element: ElementType | null, upgrades: Upgrades): CarriedLook {
+  return { texture: slingshotTexture(DRAWN_FRAME, element, slingshotLook(upgrades)), footY: ORIGIN.y, scaleFor: slingshotScale };
 }
 
 /** Lo que cambia como se ve sin ser del Tirachinas. */
@@ -50,12 +51,16 @@ export class SlingshotView extends GadgetView {
   readonly kind = 'slingshot';
   private readonly leaves: ReadonlyArray<{ readonly spot: LeafSpot; readonly image: Phaser.GameObjects.Image }>;
   private element: ElementType | null;
+  /** Las mejoras de su partida (T-113): no cambian en ella. */
+  private readonly look: SlingshotLook;
   private frame = -1;
   private aura?: Phaser.Time.TimerEvent;
 
-  constructor(scene: Phaser.Scene, fx: Effects, cell: Cell, sling: Slingshot, sprout: boolean, now: SlingshotNow) {
-    super(scene, fx, cell, (cellWidth) => ({ texture: slingshotTexture(0, sling.element), origin: ORIGIN, scale: slingshotScale(cellWidth) }), sprout);
+  constructor(scene: Phaser.Scene, fx: Effects, cell: Cell, sling: Slingshot, sprout: boolean, now: SlingshotNow, upgrades: Upgrades) {
+    const look = slingshotLook(upgrades);
+    super(scene, fx, cell, (cellWidth) => ({ texture: slingshotTexture(0, sling.element, look), origin: ORIGIN, scale: slingshotScale(cellWidth) }), sprout);
     this.element = sling.element;
+    this.look = look;
     const scale = slingshotScale(this.cellWidth);
     const unit = scale / artInv();
     // Las hojas sueltas, por detras de la horquilla: cada una gira sobre su tallo.
@@ -127,7 +132,7 @@ export class SlingshotView extends GadgetView {
 
   private show(frame: number): void {
     this.frame = frame;
-    this.body.setTexture(slingshotTexture(frame, this.element));
+    this.body.setTexture(slingshotTexture(frame, this.element, this.look));
   }
 
   /** El de fuego suelta brasas y el de hielo, copos, por donde cuelga la liana. */

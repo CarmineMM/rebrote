@@ -187,8 +187,11 @@ export const en: Dictionary = {
         "We research together here. We argue a lot: that's how ideas come.",
         "Patty brings plants, I bring bolts. We'll tell you if we find more.",
         'An idea is like a seed: you have to wait for it to sprout.',
-        "There's something else under the cloth… We can't show you yet.",
       ],
+      researchLast: {
+        covered: "There's something else under the cloth… We can't show you yet.",
+        revealed: 'What works, we write down. What goes wrong, we write down too.',
+      },
       refugeSoon: [
         'The survivors Ada is sending will sleep here.',
         "They're on their way. The beds are already made.",
@@ -1078,6 +1081,21 @@ export const en: Dictionary = {
     mystery: {
       name: 'Something new',
       text: "Patty and Ada are working on it. They'll tell you when it's ready.",
+    },
+    slingshot: {
+      about: "The fork is Ada's; the vine, Patty's. It lobs pods over everything, shields included, and they burst on a whole group. The higher the base level of your nursery, the harder it hits.",
+      limit: "It can't reach what's right next to it.",
+      stats: (damage, seconds) => `${damage} damage per pod · one every ${seconds}`,
+      names: { fork: 'Fork', vine: 'Vine' },
+      now: {
+        fork: (damage) => `${damage} damage per pod`,
+        vine: (seconds) => `One pod every ${seconds}`,
+      },
+      next: {
+        fork: (from, to) => `From ${from} to ${to} damage`,
+        vine: (from, to) => `From ${from} to ${to}`,
+      },
+      ready: 'Something to upgrade',
     },
   },
 

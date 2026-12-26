@@ -18,7 +18,8 @@ import type { DeviceId, InventionId, PowerId } from '../game/core/powers';
 import { currentOutbreak } from '../game/core/route';
 import { type ResearchId } from '../game/core/research';
 import { buyPower, investigate, toggleCarried, upgradePower } from '../game/core/shop';
-import { buildDevice, buyUpgrade, upgradeDevice, type WorkshopUpgradeId, type Upgrades } from '../game/core/workshop';
+import { buildDevice, buyUpgrade, upgradeDevice, type SlingshotUpgradeId, type WorkshopUpgradeId, type Upgrades } from '../game/core/workshop';
+import { buySlingshotUpgrade } from '../game/core/slingshotUpgrades';
 import { addPost, collectBasket, collectBox, growRoom, moveSurvivor, seeRefuge, sendAway, type FarewellGift, type Place, type Spot, type TradeId } from '../game/core/refuge';
 import { EventBus, GameEvents, type NurseryArt } from '../game/EventBus';
 import { emptyProgress, type Progress } from '../game/progress';
@@ -138,6 +139,7 @@ export function useMockLab(setup: MockSetup): { progress: Progress; lab: LabActi
       buildDevice: (id: DeviceId) => apply((p) => buildDevice(p, id)),
       upgradeDevice: (id: DeviceId) => apply((p) => upgradeDevice(p, id)),
       doResearch: (id: ResearchId) => apply((p) => investigate(p, id)),
+      upgradeSlingshot: (id: SlingshotUpgradeId) => apply((p) => buySlingshotUpgrade(p, id)),
       // El Refugio de verdad (T-075); las maquetas ensenan el de mentira (`refugeMock.tsx`).
       growRoom: () => apply((p) => growRoom(p)),
       addPost: (id: TradeId) => apply((p) => addPost(p, id)),

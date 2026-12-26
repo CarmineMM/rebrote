@@ -4,12 +4,14 @@
  *
  * Sin Phaser. Cada una pinta su base (`base`), la horquilla entera (`fork`), otra vez su punta de delante (`near`, para que la liana
  * de detras le pase por detras) y donde se agarra la liana (`grips`), y dice donde le salen hojas sueltas (`leaves`), que se mueven solas. La
+ * Con `look`, la rama ensena sus mejoras (T-113, `slingshotUpgradeArt.ts`); las otras dos, que no se eligieron, no. La
  * liana, la bolsa y la vaina son comunes y estan en `slingshotKit.ts`; el orden lo pone `paintSlingshot`.
  */
 import { BRASS, BRASS_LINE, CROSSBOW_COLORS, circle, curveTube, fillStroke, litFill, paintLashing, paintNail, paintPlank, paintRivet, paintTuckedPencil, roundRectPath, sideFill, type Point, type Tone } from './crossbowKit';
 import { STEEL, STEEL_LINE, gearPath } from './characters/adaKit';
 import type { ShooterColors } from './shooters/kit';
 import { FORK, GROUND, paintTendril, paintVineWrap, type Ctx, type SlingshotRig } from './slingshotKit';
+import { armCurve, forkStep, paintArmBrass, paintTrunkBrass, paintVineGrips, type SlingshotLook } from './slingshotUpgradeArt';
 
 /** a) rama en su caja de herramientas; b) tubería de latón sobre un trípode; c) dos llaves inglesas cruzadas. */
 export type SlingshotDesign = 'branch' | 'pipe' | 'wrenches';
@@ -27,9 +29,9 @@ export interface SlingshotMount {
   /** La liana va trenzada (b) o sola. */
   readonly braided: boolean;
   base(ctx: Ctx, colors: ShooterColors): void;
-  fork(ctx: Ctx, rig: SlingshotRig): void;
-  near(ctx: Ctx, rig: SlingshotRig): void;
-  grips(ctx: Ctx, rig: SlingshotRig, colors: ShooterColors): void;
+  fork(ctx: Ctx, rig: SlingshotRig, look: SlingshotLook): void;
+  near(ctx: Ctx, rig: SlingshotRig, look: SlingshotLook): void;
+  grips(ctx: Ctx, rig: SlingshotRig, colors: ShooterColors, look: SlingshotLook): void;
 }
 
 // ---------------------------------------------------------------------------
@@ -42,11 +44,11 @@ const CUT: Tone = { fill: ['#fff3d2', '#f3d49c', '#d6a860'], line: '#3e220a' };
 
 const TOOLBOX = { left: 38, right: 134, top: 134 } as const;
 
-/** Un brazo de rama de la horquilla a `tip`, con su punta cortada y su veta. */
-function paintBranchArm(ctx: Ctx, tip: Point, side: -1 | 1): void {
+/** Un brazo de rama de la horquilla a `tip`, con su punta cortada y su veta, y los refuerzos del paso `fork` de su mejora. */
+function paintBranchArm(ctx: Ctx, tip: Point, side: -1 | 1, fork: number): void {
   const { crotch } = FORK;
-  const via = { x: tip.x + side * 5, y: crotch.y - 18 };
-  curveTube(ctx, { x: crotch.x, y: crotch.y + 8 }, via, tip, 21, 14);
+  const [foot, via] = armCurve(tip, side);
+  curveTube(ctx, foot, via, tip, 21, 14);
   fillStroke(ctx, sideFill(ctx, { x: tip.x - 11, y: tip.y }, { x: tip.x + 11, y: tip.y + 4 }, BARK), BARK.line, 3);
   ctx.beginPath();
   ctx.moveTo(crotch.x + side * 4, crotch.y - 5);
@@ -54,7 +56,9 @@ function paintBranchArm(ctx: Ctx, tip: Point, side: -1 | 1): void {
   ctx.strokeStyle = CROSSBOW_COLORS.grain;
   ctx.lineWidth = 1.6;
   ctx.stroke();
-  // Punta cortada.
+  // Punta cortada; con la mejora, forrada de latón.
+  paintArmBrass(ctx, tip, side, fork);
+  if (forkStep(fork).caps) return;
   ctx.beginPath();
   ctx.ellipse(tip.x, tip.y, 8.2, 5, 0, 0, Math.PI * 2);
   fillStroke(ctx, litFill(ctx, tip.x, tip.y, 9, CUT), CUT.line, 2.4);
@@ -106,10 +110,10 @@ const branch: SlingshotMount = {
   base(ctx) {
     paintToolbox(ctx);
   },
-  fork(ctx, rig) {
+  fork(ctx, rig, { fork }) {
     const { crotch } = FORK;
-    paintBranchArm(ctx, rig.far, 1);
-    paintBranchArm(ctx, rig.near, -1);
+    paintBranchArm(ctx, rig.far, 1, fork);
+    paintBranchArm(ctx, rig.near, -1, fork);
     // Tronco: baja hasta dentro de la caja, con un nudo, y se ensancha arriba para tapar la junta de los dos brazos.
     const trunk = () => {
       ctx.beginPath();
@@ -136,15 +140,13 @@ const branch: SlingshotMount = {
     // Un taco de Ada que la sujeta a la caja.
     paintNail(ctx, 81, 131, 2);
     paintNail(ctx, 98, 131, 2);
+    paintTrunkBrass(ctx, fork);
   },
-  near(ctx, rig) {
-    paintBranchArm(ctx, rig.near, -1);
+  near(ctx, rig, { fork }) {
+    paintBranchArm(ctx, rig.near, -1, fork);
   },
-  grips(ctx, rig, colors) {
-    paintVineWrap(ctx, rig.near.x - 1.5, rig.near.y + 15, 18, 0.05, 3, colors);
-    paintVineWrap(ctx, rig.far.x + 1.5, rig.far.y + 15, 18, 0.05, 2, colors);
-    paintVineWrap(ctx, 90, 119, 26, -0.1, 2, colors);
-    paintTendril(ctx, 100, 121, 22, 1, colors);
+  grips(ctx, rig, colors, { vine }) {
+    paintVineGrips(ctx, rig, colors, vine);
   },
 };
 

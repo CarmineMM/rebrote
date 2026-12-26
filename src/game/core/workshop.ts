@@ -1,7 +1,7 @@
 /**
  * El Taller de Ada (T-073, ADR-0031): las mejoras de los artilugios, que se pagan con engranajes (`gears.ts`) y valen para
  * siempre. Las dos de la ballesta: la cuerda (recarga) y el virote (dano), de 5 pasos cada una (EN-03 a EN-05). Y las del Tirachinas
- * (T-111), la horquilla (dano) y la liana (recarga), que la partida ya entiende y se compran desde T-113.
+ * (T-111), la horquilla (dano) y la liana (recarga), que se compran en su hoja de la mesa de investigacion (`slingshotUpgrades.ts`, T-113).
  *
  * El jugador las ve como niveles, del 1 al 6 (`upgradeLevel`, 0.31.6), sin medallita ni premio de cada 5 (regla 14); aqui son pasos. Se copian a
  * la partida al empezarla (EN-09, `MatchState.upgrades`), como el nivel base. Las reglas son puras, como las del nivel base
@@ -22,8 +22,11 @@ import { inPanelOrder, type Devices } from './shop';
 /** Las que vende hoy el Taller, con engranajes: la cuerda y el virote de la ballesta. */
 export type WorkshopUpgradeId = 'cord' | 'bolt';
 
-/** Las mejoras que hay: las del Taller y la horquilla y la liana del Tirachinas (T-111), que aun no se compran (T-113). */
-export type UpgradeId = WorkshopUpgradeId | 'fork' | 'vine';
+/** Las del Tirachinas (T-111), la horquilla y la liana: se compran en la mesa de investigacion (T-113, `slingshotUpgrades.ts`). */
+export type SlingshotUpgradeId = 'fork' | 'vine';
+
+/** Las mejoras que hay. */
+export type UpgradeId = WorkshopUpgradeId | SlingshotUpgradeId;
 
 /** De que artilugio es cada mejora, en el orden del Taller. Sin una, no compila. */
 const UPGRADE_GADGET: Record<UpgradeId, GadgetKind> = { cord: 'crossbow', bolt: 'crossbow', fork: 'slingshot', vine: 'slingshot' };

@@ -207,6 +207,10 @@ export type SfxId =
   // Taller de Ada (T-073): cobrar engranajes en la victoria y mejorar un artilugio
   | 'gears'
   | 'workshopUpgrade'
+  // El Tirachinas en la mesa de investigacion (T-113): la tela que cae y mejorar la horquilla o la liana
+  | 'clothFall'
+  | 'forkUpgrade'
+  | 'vineUpgrade'
   // Refugio (T-075): llegan supervivientes, mover a uno de oficio, recoger el cesto y ampliar (el sitio o un puesto)
   | 'survivorsArrive'
   | 'survivorMove'
@@ -513,6 +517,10 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   powerUpgrade: ui(0.6, 1, 120),
   gears: ui(0.6, 1, 200),
   workshopUpgrade: ui(0.6, 1, 120),
+  // El Tirachinas en la mesa (T-113)
+  clothFall: ui(0.75, 1, 500),
+  forkUpgrade: ui(0.6, 1, 120),
+  vineUpgrade: ui(0.6, 1, 120),
   survivorsArrive: ui(0.65, 1, 400),
   survivorMove: ui(0.5, 2, 60),
   basketCollect: ui(0.6, 1, 150),

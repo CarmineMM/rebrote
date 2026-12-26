@@ -185,7 +185,7 @@ export const GameEvents = {
   workshopArt: 'workshop-art',
   /** React -> Phaser. Sin payload. La mesa de investigacion pide las fotos de sus hojas (T-105): al abrirse y al arrancar la escena. */
   researchArtRequested: 'research-art-requested',
-  /** Phaser -> React. Payload: ResearchArt. Las fotos de las pasivas de la mesa, recortadas sobre transparente. La manda la portada. */
+  /** Phaser -> React. Payload: ResearchArt. Las fotos de las pasivas de la mesa y del Tirachinas, recortadas sobre transparente. La manda la portada. */
   researchArt: 'research-art',
   /**
    * React -> Phaser. Payload: GreenhouseVisit. Ir a un sitio del Invernadero (T-074, IV-03) o volver al plano (`site`
@@ -236,7 +236,7 @@ export interface MatchRequest {
   baseLevel?: number;
   /** Mejoras del Taller de Ada de la partida nueva (T-073): las compradas; sin ellas, ninguna. En desarrollo, `?taller=`. */
   upgrades?: Upgrades;
-  /** Lleva el Tirachinas (T-111). Hasta que se investigue (T-113), solo en desarrollo, con `?tirachinas=`. */
+  /** Lleva el Tirachinas (T-111): lo tiene quien lo hizo en la mesa de investigacion (T-113). En desarrollo, `?tirachinas=`. */
   slingshot?: boolean;
   /** Las cartas que lleva la partida nueva (T-112, `matchCards`); sin ellas, todas. Una que se continua lleva las suyas. */
   cards?: readonly CardId[];
@@ -648,8 +648,8 @@ export type RouteArt = Readonly<Partial<Record<OutbreakId, string>>>;
 /** Foto de la disparadora recien sembrada (data URL) por nivel base, del 1 al maximo (T-023; ver `nurseryArt`). */
 export type NurseryArt = Readonly<Record<number, string>>;
 
-/** Foto (data URL) de la planta que queda con cada pasiva de la mesa (T-105): una fusionada y una infundida. */
-export type ResearchArt = Readonly<Record<HealingAct, string>>;
+/** Foto (data URL) de la planta que queda con cada pasiva de la mesa (T-105), una fusionada y una infundida, y del Tirachinas con sus mejoras (T-113). */
+export type ResearchArt = Readonly<Record<HealingAct | 'slingshot', string>>;
 
 /** Ir a un sitio del Invernadero o volver al plano (T-074; ver `greenhouseVisit`). */
 export interface GreenhouseVisit {

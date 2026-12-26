@@ -57,11 +57,11 @@ export function slingshotRig(draw: number): SlingshotRig {
 
 // --- La liana
 
-/** Un tramo de liana de `from` a `to`: verde, con contorno y vetas en espiral; floja (`draw` 0) cuelga y estirada adelgaza. Con sus hojitas. */
-export function paintStrand(ctx: Ctx, from: Point, to: Point, draw: number, colors: ShooterColors, braided = false): void {
+/** Un tramo de liana de `from` a `to`: verde, con contorno y vetas en espiral; floja (`draw` 0) cuelga y estirada adelgaza. Con sus hojitas. `thick`, lo que engorda con su mejora (T-113). */
+export function paintStrand(ctx: Ctx, from: Point, to: Point, draw: number, colors: ShooterColors, braided = false, thick = 0): void {
   const sag = (1 - draw) * 13;
   const via = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 + sag };
-  const width = 5.6 - draw * 1.2;
+  const width = 5.6 - draw * 1.2 + thick;
   const at = (t: number): Point => {
     const u = 1 - t;
     return { x: u * u * from.x + 2 * u * t * via.x + t * t * to.x, y: u * u * from.y + 2 * u * t * via.y + t * t * to.y };

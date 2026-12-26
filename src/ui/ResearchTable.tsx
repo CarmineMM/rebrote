@@ -1,8 +1,8 @@
 /**
  * La mesa de investigacion de Patty y Ada (T-083, `ResearchTable`): lo que investigan, cada linea en una hoja del cuaderno de
  * Patty clavada sobre un plano de Ada (`ResearchSheet`). Estan las disparadoras, A toda marcha (T-106) y las pasivas: la mochila
- * (T-107), las monedas de inicio (T-106) y las que curan (T-105). Al lado, tapada con una tela oscura y sin dibujo ni silueta, la ficha de lo que aun
- * no pueden ensenar (la planta nueva, que llegara con su task).
+ * (T-107), las monedas de inicio (T-106) y las que curan (T-105). La ultima, hasta vencer a Sasser, es una ficha tapada con una tela oscura, sin
+ * dibujo ni silueta; despues, la del Tirachinas (`SlingshotSheet`, T-113).
  *
  * Al investigar suena lo suyo (`shopCue`) y salta "¡Investigado!" o el nivel sobre la hoja. Las reglas son de
  * `core/research.ts`; lo guarda el progreso. Las fotos de las plantas las compone la escena (React no pinta entidades del juego).
@@ -10,11 +10,14 @@
 import { useState, type CSSProperties } from 'react';
 import { shopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
-import { researchBlocker, researchLevel, type ResearchId, type ResearchTrack } from '../game/core/research';
+import { researchBlocker, researchLevel, type ResearchId } from '../game/core/research';
+import { SLINGSHOT_UPGRADE_IDS, isSlingshotRevealed } from '../game/core/slingshotUpgrades';
+import { upgradeStep, type SlingshotUpgradeId } from '../game/core/workshop';
 import type { NurseryArt } from '../game/EventBus';
 import type { Progress } from '../game/progress';
 import type { Cheer } from './PattyLab';
-import { ResearchSheet, useResearchArt } from './ResearchSheet';
+import { ResearchSheet, useResearchArt, type SheetTrack } from './ResearchSheet';
+import { SlingshotSheet } from './SlingshotSheet';
 import { useText } from './useText';
 
 interface ResearchTableProps {
@@ -23,16 +26,20 @@ interface ResearchTableProps {
   art: NurseryArt | null;
   /** Investiga `id`; true si se pudo (con lo que cuesta, su brote vencido y sin tenerlo). */
   onResearch: (id: ResearchId) => boolean;
+  /** Un paso mas de la horquilla o de la liana del Tirachinas (T-113); true si se pudo. */
+  onUpgradeSlingshot: (id: SlingshotUpgradeId) => boolean;
+  /** Primera entrada con Sasser vencido (T-113): la tela de la ultima ficha cae. */
+  unveil: boolean;
 }
 
 /** Las hojas, en el orden de la mesa. */
-const SHEETS: readonly ResearchTrack[] = ['shooters', 'throttle', 'backpack', 'coins', 'fuse', 'infuse'];
+const SHEETS: readonly SheetTrack[] = ['shooters', 'throttle', 'backpack', 'coins', 'fuse', 'infuse'];
 
-export function ResearchTable({ progress, art, onResearch }: ResearchTableProps) {
+export function ResearchTable({ progress, art, onResearch, onUpgradeSlingshot, unveil }: ResearchTableProps) {
   const t = useText();
-  const [cheer, setCheer] = useState<Cheer<ResearchTrack> | null>(null);
-  const photos = useResearchArt();
-  const act = (id: ResearchId, track: ResearchTrack) => {
+  const [cheer, setCheer] = useState<Cheer<SheetTrack> | null>(null);
+  const photos = useResearchArt(SLINGSHOT_UPGRADE_IDS.map((id) => upgradeStep(progress.upgrades, id)).join(','));
+  const act = (id: ResearchId, track: SheetTrack) => {
     if (researchBlocker(progress, id) !== null || !onResearch(id)) return;
     sfx.play(shopCue({ type: 'research' }).id);
     const text = track === 'shooters' ? t.research.cheer : t.research.leveled(researchLevel(progress.research, track) + 1);
@@ -55,15 +62,19 @@ export function ResearchTable({ progress, art, onResearch }: ResearchTableProps)
             onAct={(id) => act(id, track)}
           />
         ))}
-        <li className="rtable-sheet is-mystery" style={{ '--i': SHEETS.length } as CSSProperties}>
-          <div className="rtable-art" aria-hidden="true">
-            <span className="rtable-cloth" />
-          </div>
-          <div className="rtable-text">
-            <h3 className="rtable-name">{t.research.mystery.name}</h3>
-            <p className="rtable-about">{t.research.mystery.text}</p>
-          </div>
-        </li>
+        {isSlingshotRevealed(progress.defeated) ? (
+          <SlingshotSheet index={SHEETS.length} progress={progress} photo={photos?.slingshot ?? null} unveil={unveil} onResearch={onResearch} onUpgrade={onUpgradeSlingshot} />
+        ) : (
+          <li className="rtable-sheet is-mystery" style={{ '--i': SHEETS.length } as CSSProperties}>
+            <div className="rtable-art" aria-hidden="true">
+              <span className="rtable-cloth" />
+            </div>
+            <div className="rtable-text">
+              <h3 className="rtable-name">{t.research.mystery.name}</h3>
+              <p className="rtable-about">{t.research.mystery.text}</p>
+            </div>
+          </li>
+        )}
       </ul>
     </section>
   );

@@ -4,6 +4,8 @@
  *
  * La vaina de fuego o de hielo suena, ademas, como la semilla de su elemento al dar. Dormido, o con todo lo que ve pegado, la liana no se
  * estira y no cruje.
+ *
+ * Tambien lo de su hoja en la mesa de investigacion (T-113), que pide React: la tela que cae (`unveilCue`) y cada mejora (`slingshotUpgradeCue`).
  */
 import { SLING_CREAK_AT, type SfxId } from '../config/audio';
 import { BOARD } from '../config/balance';
@@ -13,6 +15,7 @@ import type { MatchState } from '../core/match';
 import { isNapping } from '../core/nap';
 import { isCrowded } from '../core/pods';
 import { slingshotStats } from '../core/slingshot';
+import type { SlingshotUpgradeId } from '../core/workshop';
 import type { SfxCue } from './cues';
 import { panAt } from './voices';
 
@@ -38,4 +41,18 @@ export function slingCreaks(before: MatchState, after: MatchState): SfxCue[] {
     }),
   );
   return cues;
+}
+
+/** La tela de la mesa que se suelta y cae (T-113), la primera vez que se entra con Sasser vencido. */
+export function unveilCue(): SfxCue {
+  return { id: 'clothFall', pan: 0 };
+}
+
+/**
+ * Mejorarlo hasta el paso `step` de `steps` (T-113): la horquilla, el latón de Ada; la liana, la de Patty que se enrolla. El ultimo, "Al
+ * maximo", como un desbloqueo, igual que en el Taller. Lo que no se pudo hacer no suena.
+ */
+export function slingshotUpgradeCue(id: SlingshotUpgradeId, step: number, steps: number): SfxCue {
+  if (step >= steps) return { id: 'unlock', pan: 0 };
+  return { id: id === 'fork' ? 'forkUpgrade' : 'vineUpgrade', pan: 0 };
 }

@@ -184,7 +184,7 @@ export interface BoardSceneData extends Partial<Pick<MatchState, 'jobs' | 'resea
   baseLevel?: number;
   /** Mejoras del Taller de Ada de la partida nueva (T-073): las compradas; sin ellas, ninguna. Una que se continua lleva las suyas. */
   upgrades?: Upgrades;
-  /** La partida nueva lleva el Tirachinas (T-111): por ahora, solo en desarrollo. Una que se continua dice si lo lleva. */
+  /** La partida nueva lleva el Tirachinas (T-111): el jugador lo hizo en la mesa (T-113). Una que se continua dice si lo lleva. */
   slingshot?: boolean;
 }
 

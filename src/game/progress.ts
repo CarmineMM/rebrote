@@ -45,7 +45,8 @@ import {
 import { NO_RESEARCH, sanitizeResearch, type ResearchId, type ResearchWallet } from './core/research';
 import { addSeeds, settleSeeds, type SeedPayout } from './core/seeds';
 import { buyPower, investigate, sanitizeCarried, sanitizeOwned, toggleCarried, upgradePower, type Devices, type Wallet } from './core/shop';
-import { NO_UPGRADES, buildDevice, buyUpgrade, hasUpgrades, sanitizeDevices, sanitizeUpgrades, upgradeDevice, type WorkshopUpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
+import { buySlingshotUpgrade, withoutOrphans } from './core/slingshotUpgrades';
+import { NO_UPGRADES, buildDevice, buyUpgrade, hasUpgrades, sanitizeDevices, sanitizeUpgrades, upgradeDevice, type SlingshotUpgradeId, type WorkshopUpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
 import { profiles } from './profiles';
 import type { SaveStore } from './storage';
 
@@ -129,7 +130,7 @@ export interface Progress extends Wallet, WorkshopWallet, RefugeWallet, Research
   readonly helped: readonly string[];
   /** Engranajes (T-073): lo cobrado al vencer brotes con el Taller abierto, menos lo gastado en el. Entero, de 0 a `GEARS.maxBalance`. */
   readonly gears: number;
-  /** Pasos comprados de cada mejora del Taller de Ada (T-073); la que no sale, sin comprar. Se copian a cada partida nueva. */
+  /** Pasos comprados de cada mejora del Taller de Ada (T-073) y del Tirachinas (T-113); la que no sale, sin comprar. Se copian a cada partida nueva. */
   readonly upgrades: Upgrades;
   /**
    * El Refugio (T-075): null hasta acabar (o saltar) las viñetas de "Ada confia" (`REFUGE_STORY`), que lo abren con los
@@ -318,7 +319,7 @@ function sanitize(data: Record<string, unknown>): Progress {
     losses: giftCounts(data.losses),
     helped: names(data.helped),
     gears: sanitizeGears(data.gears),
-    upgrades: sanitizeUpgrades(data.upgrades),
+    upgrades: withoutOrphans(sanitizeUpgrades(data.upgrades), research),
     refuge: sanitizeRefuge(data.refuge),
   };
 }
@@ -454,6 +455,11 @@ export class ProgressKeeper {
   /** Taller de Ada (T-073): un paso mas de la mejora `id`, pagado con engranajes, con las mismas garantias que la tienda. */
   buyUpgrade(id: WorkshopUpgradeId): ShopResult {
     return this.attempt((progress) => buyUpgrade(progress, id));
+  }
+
+  /** Mesa de investigacion (T-113): un paso mas de la horquilla (engranajes) o de la liana (semillas) del Tirachinas, con las mismas garantias. */
+  buySlingshotUpgrade(id: SlingshotUpgradeId): ShopResult {
+    return this.attempt((progress) => buySlingshotUpgrade(progress, id));
   }
 
   /** Taller de Ada (T-081): fabrica el ingenio `id` con engranajes, con las mismas garantias que la tienda. */

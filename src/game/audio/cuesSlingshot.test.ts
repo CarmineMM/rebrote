@@ -6,7 +6,7 @@ import { createMatch, type MatchState } from '../core/match';
 import { createSlingshot, slingshotStats, type Slingshot } from '../core/slingshot';
 import { NO_UPGRADES } from '../core/workshop';
 import { actionCue, combatCues, type SfxCue } from './cues';
-import { slingCreaks } from './cuesSlingshot';
+import { slingCreaks, slingshotUpgradeCue, unveilCue } from './cuesSlingshot';
 
 const ids = (cues: readonly SfxCue[]) => cues.map((cue) => cue.id);
 const cell = { lane: 2, col: 1 };
@@ -57,5 +57,15 @@ describe('el Tirachinas (T-111)', () => {
   it('tensar es lo mas bajo: se repite en cada recarga', () => {
     expect(SFX.slingStretch.volume).toBeLessThan(SFX.slingRelease.volume);
     expect(SFX.slingRelease.volume).toBeLessThan(SFX.podBurst.volume);
+  });
+
+  it('en la mesa (T-113) cada mejora suena a quien la hace, y el ultimo paso, a desbloqueo', () => {
+    expect([1, 4].map((step) => slingshotUpgradeCue('fork', step, 5).id)).toEqual(['forkUpgrade', 'forkUpgrade']);
+    expect([1, 4].map((step) => slingshotUpgradeCue('vine', step, 5).id)).toEqual(['vineUpgrade', 'vineUpgrade']);
+    expect([slingshotUpgradeCue('fork', 5, 5).id, slingshotUpgradeCue('vine', 5, 5).id]).toEqual(['unlock', 'unlock']);
+  });
+
+  it('la tela y las mejoras son del menu: suenan con el tablero en pausa', () => {
+    for (const id of [unveilCue().id, 'forkUpgrade', 'vineUpgrade'] as const) expect(SFX[id].bus).toBe('ui');
   });
 });

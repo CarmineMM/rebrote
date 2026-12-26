@@ -67,6 +67,9 @@ const THROTTLE_STEP = { after: 'melissa' } as const;
  *
  * La mochila (T-107, Carmine, 25 dic 2026), otra pasiva: `carry`, cuantos inventos, ingenios y A toda marcha se llevan al brote,
  * en vez de los `POWERS.maxCarried`.
+ *
+ * El Tirachinas (T-113, TI-06, Carmine, 26 dic 2026): hacerlo. Estaba tapado en la mesa desde T-083 y se destapa al vencer a Sasser. Sus
+ * mejoras, en `SLINGSHOT_UPGRADES` (`workshop.ts`).
  */
 export const RESEARCH = {
   level10: { price: 5000, after: 'melissa', levelCap: 10 },
@@ -92,4 +95,5 @@ export const RESEARCH = {
   fullThrottle3: { ...THROTTLE_STEP, price: 30_000, gears: 900, needs: 'fullThrottle2' },
   fullThrottle4: { ...THROTTLE_STEP, price: 40_000, gears: 1200, needs: 'fullThrottle3' },
   fullThrottle5: { ...THROTTLE_STEP, price: 50_000, gears: 1500, needs: 'fullThrottle4' },
+  slingshot: { price: 6000, gears: 150, after: 'sasser' },
 } as const;

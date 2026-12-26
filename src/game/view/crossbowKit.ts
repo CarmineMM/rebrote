@@ -76,7 +76,7 @@ export const CORD_STYLES = [
 /** Cobre: la punta del virote en los pasos 3 y 4 de su mejora (T-073). */
 const COPPER: Tone = { fill: ['#ffe0c2', '#de8a50', '#8c4620'], line: '#4a1e08' };
 /** Oro viejo: el virote entero en el paso 5. */
-const GOLD: Tone = { fill: ['#fffbe0', '#ffd23f', '#c78a0c'], line: '#6a4206' };
+export const GOLD: Tone = { fill: ['#fffbe0', '#ffd23f', '#c78a0c'], line: '#6a4206' };
 /** Marfil con el borde dorado: las plumas del virote de oro. */
 export const IVORY: Tone = { fill: ['#ffffff', '#fff1c4', '#e8b84a'], line: '#6a4206' };
 
