@@ -86,6 +86,16 @@ Con T-082 (16 dic 2026), el brote pasa de 9 rondas a 6. `npm run sim`, el mismo 
 
 Todas las derrotas son contra Creeper; cuando gana, el bot no pierde vidas. Con 3 rondas menos llega al jefe con menos monedas y menos plantas, y la escolta y las copias de nivel 10 pesaban más que su vida: bajarla a 2000 solo daba 7 de 10; empezar con 550 monedas, 8; la escolta de nivel 5, 8; escolta y copias de nivel 5, 10 de 10. Carmine eligió las copias de nivel 5 y la escolta en el 10: 8 de 10 (B6-03).
 
+Con 0.37.4 (26 dic 2026), Creeper tiene un 15 % menos de vida: de 2800 a 2380 de base. Lo pidió Carmine porque a los jugadores nuevos les costaba bastante. Su escolta, sus copias, sus golpes y las demás rondas no cambian. `npm run sim`, el mismo bot y el mismo azar, 10 partidas:
+
+| Nivel base | Con 2800 | Con 2380 |
+|---|---|---|
+| 1 (sin comprar) | 8 de 10 · combate final 62 s | 9 de 10 · 57 s |
+| 3 | 10 de 10 · 39 s | 10 de 10 · 37 s |
+| 5 | 10 de 10 · 22 s | 10 de 10 · 18 s |
+
+El bot ya sabe jugar: estos números no miden a alguien que empieza.
+
 ## Jefe: Creeper
 
 **El original (1971).** Programa experimental que se movía de una máquina a otra por ARPANET y mostraba un mensaje retando a que lo atraparan. Se considera el primer gusano.
@@ -95,7 +105,7 @@ Todas las derrotas son contra Creeper; cuando gana, el bot no pierde vidas. Con 
 - **Se prepara (ronda 5 desde T-082; la 7 y la 8 hasta entonces, y la 8 y la 9 hasta T-047):** se le ve enroscado sobre el suelo corrupto, a la derecha, con "CARGANDO" en su pantalla y una barra que se llena. Acelera a los gusanos: cada uno que sale recibe un chispazo suyo.
 - **Sale (ronda 6 desde T-082; la 9 hasta entonces y la 10 hasta T-047):** primero grita "¡ADELANTE, MIS ACORAZADOS!" y manda a su escolta, un acorazado de nivel 10 por carril a su paso (T-009; nivel 10 desde T-010). Luego salta al agujero del carril del centro y dice "SOY CREEPER: ¡ATRÁPAME SI PUEDES!", como el original.
 - **Salto de carril (J-01, J-02):** al perder cada 20 % de vida se agacha, marca el carril de destino durante 1 s y salta a él. El destino es al azar, nunca su carril. En el aire no le dan las balas ni las minas.
-- **Copias (J-03):** al despegar deja un gusano acelerado en el carril que abandona. Las copias son de nivel 5 desde T-082 (de nivel 10 desde T-009) y en la fase 2 pueden ser acorazados o escupidores. Muerde 117,5, lo que un gusano de nivel 10 en T-009; con la fuerza de T-010, 129,25. Tiene 2800 de vida de base, 3080 con la fuerza (T-082, B6-04; antes 4000 y 4400). Su escolta sigue de nivel 10 y sus copias bajan al 5 (B6-03). Desde 0.31.5, en la escala nueva y con la misma fuerza: la escolta, nivel 5; las copias, 2 o 3.
+- **Copias (J-03):** al despegar deja un gusano acelerado en el carril que abandona. Las copias son de nivel 5 desde T-082 (de nivel 10 desde T-009) y en la fase 2 pueden ser acorazados o escupidores. Muerde 117,5, lo que un gusano de nivel 10 en T-009; con la fuerza de T-010, 129,25. Tiene 2380 de vida de base, 2618 con la fuerza (0.37.4; 2800 y 3080 desde T-082, B6-04; antes 4000 y 4400). Su escolta sigue de nivel 10 y sus copias bajan al 5 (B6-03). Desde 0.31.5, en la escala nueva y con la misma fuerza: la escolta, nivel 5; las copias, 2 o 3.
 - **Aterrizaje (J-05):** golpea a lo primero sembrado que tiene delante.
 - **Fase 2 (J-04):** por debajo del 50 % la pantalla se le pone roja, se enfada y salta cada 10 %, avisa solo 0,6 s y deja dos copias.
 - **Fin:** si cruza el borde izquierdo se pierde la partida. Al derrotarlo sus copias se desconectan y el brote 1 está superado: queda vencido para siempre en el progreso permanente (T-017) y abre el brote 2 (T-018, B-04).

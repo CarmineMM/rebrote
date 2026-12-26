@@ -189,8 +189,11 @@ export const ENEMIES = {
    */
   creeper: {
     reward: 0,
-    /** T-082 (B6-04): el 70 % de los 4000 de antes, para que el brote 1 se gane con facilidad. PROVISIONAL. */
-    hp: 2800,
+    /**
+     * 0.37.4 (Carmine, 26 dic 2026): un 15 % menos que los 2800 de T-082 (B6-04; 4000 hasta entonces), porque a los jugadores nuevos les
+     * costaba bastante. Con la fuerza de todos, 2618. PROVISIONAL (docs/specs/02-brote-1-creeper.md).
+     */
+    hp: 2380,
     /** Casillas por segundo. PROVISIONAL. */
     speed: 0.2,
     attack: 'bite',

@@ -198,8 +198,8 @@ describe('mas duro (T-009 y T-010)', () => {
     const creeper = creeperOf(withCreeper());
     expect(creeper.level).toBe(1);
     expect(enemyPower(1)).toBe(ENEMY_POWER.base);
-    // T-082 (B6-04): 2800 de vida (4000 hasta entonces), con el 10 %.
-    expect(bossHp).toBeCloseTo(3080, 9);
+    // 0.37.4: 2380 de vida (2800 desde T-082, B6-04), con el 10 %.
+    expect(bossHp).toBeCloseTo(2618, 9);
     expect(creeper.hp).toBe(bossHp);
     // Los 117,5 de T-009 (lo que mordia un gusano de nivel 10) con el 10 %.
     expect(enemyDamage(creeper)).toBeCloseTo(117.5 * 1.1, 9);

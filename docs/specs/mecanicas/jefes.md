@@ -18,7 +18,7 @@ Decidida por Carmine el 21 dic 2026. Si un jefe deja casillas del tablero bloque
 ### Jefe: Creeper (T-008)
 Decisiones J-01 a J-05 cerradas el 20 nov 2026.
 - Muerde como el gusano, con mucha más vida. Es más grande: le dan antes y se para más lejos a morder.
-- **No tiene nivel (T-009, P-07):** muerde 117,5 (lo que mordía en T-009 un gusano de nivel 10). De la fuerza de T-010 solo le toca el 10 % de todos (A-08): 3080 de vida (2800 de base desde T-082, B6-04; antes 4000, 4400 con la fuerza), mordisco de 129,25 y golpe al aterrizar de 165.
+- **No tiene nivel (T-009, P-07):** muerde 117,5 (lo que mordía en T-009 un gusano de nivel 10). De la fuerza de T-010 solo le toca el 10 % de todos (A-08): 2618 de vida (2380 de base desde 0.37.4, un 15 % menos, por Carmine, para los jugadores nuevos; 2800, 3080 con la fuerza, desde T-082, B6-04; antes 4000 y 4400), mordisco de 129,25 y golpe al aterrizar de 165.
 - **Escolta (T-009, P-10):** al empezar el ataque de la ronda 6 (la de su combate; la 9 hasta T-082), Creeper grita "¡ADELANTE, MIS ACORAZADOS!" y sale un acorazado de nivel 5 (el 10 de T-010, A-10, en la escala de 0.31.5) por cada carril, acelerado a su paso. Él sale 3,5 s después por el carril del centro, detrás de ellos.
 - **Salto de carril:** cada vez que su vida baja de un umbral (80 % y 60 % en la fase 1; 50, 40, 30, 20 y 10 % en la fase 2) salta a un carril al azar que no es el suyo.
   - **Aviso (J-01):** primero se agacha en su carril durante 1 s (0,6 s en la fase 2) con el destino marcado. Mientras avisa no avanza ni muerde, pero le siguen dando.
