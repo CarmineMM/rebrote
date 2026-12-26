@@ -1,6 +1,6 @@
 # [Arte] Suelo del tablero: adiós al césped a cuadros
 
-- **Estado:** En espera (26 nov 2026; el 27 nov Carmine vuelve al césped a cuadros de siempre, ver SU-02): el suelo nuevo estuvo en el juego (en `main`); faltan las comprobaciones de "Falta para cerrar la task" (sección 9). Excepción pedida por Carmine: se une a `main` sin cerrarla ni subir la versión
+- **Estado:** Descartada (Carmine, 26 dic 2026): el jardín se queda con el césped a cuadros de siempre (SU-02) y no se hacen la prueba de la captura ni el QA que faltaban. Lo hecho sigue en el código: la pieza `FloorDesign`, la placa reconquistada, que se usa desde el brote 5 (T-054), y la galería `/proposals/suelo.html`
 - **Prioridad:** Alta
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** ninguna
