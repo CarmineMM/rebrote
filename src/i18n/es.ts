@@ -545,10 +545,10 @@ export const es = {
         '¡La oleada más grande! Tres Bricks, uno por el centro y dos por fuera: guarda algo para los últimos',
         '¡La última! Cuando Sasser se pare a contar, pégale con todo: con bastante daño se cancela el reinicio',
       ],
-      // El brote 11 (T-109). Los de las rondas 6 a 8 cuentan el disparo de Blaster, como se para y como se despierta lo que duerme (T-110).
+      // El brote 11 (T-109). El de la ronda 2 presenta a Spotter: que hacer con su linea de luz lo dice Ada (T-114). Los de las rondas 6 a 8 cuentan el disparo de Blaster, como se para y como se despierta lo que duerme (T-110).
       blaster: [
         'Las calles de arriba. Se oye algo en las azoteas',
-        'Esa línea de luz es un aviso. Pon un muro delante',
+        '¡Llega Spotter! Dispara desde muy lejos, a lo mejor del carril',
         'Sprayer dispara a lo primero que ve; Spotter, a lo mejor del carril. Un muro delante para a los dos',
         'Uno se esconde detrás del Brick. Y desde ahí llega',
         '¡Blaster se prepara! Los Capper vienen en fila y las líneas de luz, entre medias: ten muros en los cinco carriles',
@@ -889,6 +889,8 @@ export const es = {
       // T-102: la llegada a la ciudad, al empezar el brote 10, y lo que se ve al caer Sasser.
       cityArrival: 'Luz en las ventanas',
       cityLights: 'Una calle entera',
+      // T-114: lo que encuentran al caer Blaster.
+      rooftopPhotos: 'Fotos en la azotea',
     },
     /** Titulo de lo que cuenta Boxer de cada jefe (T-032), para volver a verlo. */
     loreTitle: (boss: string) => `El ${boss} de verdad`,
@@ -1061,6 +1063,12 @@ export const es = {
         someoneCame: 'Ya saben que alguien vino por ellos.',
         glint: 'No son los únicos. Ahí arriba, en la azotea. Algo ha brillado.',
       },
+      /** Al caer Blaster (T-114). Las fotos se ven con la primera. Boxer se equivoca: Moira ya lo sabe (T-115). */
+      rooftopPhotos: {
+        photos: 'Mirad lo que tenía aquí arriba. Son fotos. De nosotros.',
+        sentTo: '¿Y a quién se las mandaba?',
+        inTime: 'A nadie, todavía. Llegamos a tiempo.',
+      },
     },
     /**
      * Comentarios de una línea (T-043): un personaje en la preparación de una ronda, sin parar el juego, en un bocadillo
@@ -1111,6 +1119,17 @@ export const es = {
         mine: 'Cuando uno deje su silueta, siémbrale una mina debajo.',
         count: 'Que cuente lo que quiera. Moira ni sabe que estamos aquí.',
       },
+      // T-114: el brote 11. Ada dice la regla del brote (el muro ante la linea de luz) y Patty, que la mejor planta es el cebo.
+      blaster: {
+        rooftops: 'Hay alguien en las azoteas. No se queden mucho rato quietos.',
+        lightLine: 'Si veis una línea de luz, está apuntando. ¡Poned un muro delante!',
+        brave: '¿Detrás del Brick? Qué valiente.',
+        bait: 'Siempre va a por la mejor. ¡Entonces sabemos por dónde va a salir!',
+      },
+    },
+    /** Lo que se enseña en una viñeta, dicho para los lectores de pantalla (T-114). */
+    props: {
+      rooftopPhotos: 'Cuatro fotos: Boxer, Patty, Ada y una planta con una mirilla roja encima',
     },
     /** Para cerrar un comentario antes de tiempo (lectores de pantalla). */
     closeRemark: 'Cerrar el comentario',

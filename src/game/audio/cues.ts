@@ -722,6 +722,11 @@ const CINEMATIC_SOUNDS: Readonly<Record<CinematicBeat, SfxId>> = {
   lights: 'cineLights',
 };
 
+/** Al sacar las fotos que se enseñan en una viñeta (T-114): papel, el mismo que al pasar pagina. */
+export function storyPropCue(): SfxCue {
+  return centered('cinePage');
+}
+
 /** Al entrar en un plano: pasar pagina al cambiar de escena; entre planos de la misma escena, nada. */
 export function cinematicTransitionCue(transition: Transition): SfxCue | null {
   return transition === 'page' ? centered('cinePage') : null;

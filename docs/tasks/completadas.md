@@ -120,6 +120,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 T-001, T-002, T-006, T-004, T-005, T-003, T-007, T-008, T-009, T-010, T-011, T-012, T-013. Después, T-014 a T-034; luego T-015 (música), T-035 (curva de niveles), T-036 (Invernadero refugio), T-037 (escudo en dos pasos), T-038 (tropas del brote 3) T-039 (Brain y las 8 rondas del brote 3), T-040 (catálogo de unidades), T-041 (tropas reutilizadas), T-042 (Morris y la sobrecarga), T-043 (el giro, la historia del brote 4), T-044 (el aviso de beta), T-045 (soltar la carta en el móvil), T-046 (arrancar plantas, 23 nov 2026) T-047 (el brote 1 en 9 rondas, 24 nov 2026) T-048 (la velocidad del juego, 24 nov 2026) T-049 (la cinemática de la rebelión, 25 nov 2026), T-051 (la retirada de Morris, 28 nov 2026) y T-052 (Morris da más semillas, 9 dic 2026), la última.
 
 El brote 5 (planeado el 9 dic 2026), Michelangelo, el primero del segundo acto. Orden sugerido: T-053 (el brote en preparación), T-055 (la música, no depende de nada), T-054 (el escenario de afuera, con galería primero), T-056 (el jefe), T-058 (la ruta; hecha el 11 dic 2026, 0.18.2) y T-057 (la cinemática, al final porque usa el escenario, la música y la estatua; hecha el 11 dic 2026, 0.18.1). Su diseño está en `../specs/08-brote-5-michelangelo.md`.
+| T-114 | [Historia] Alguien nos vigila | Completada (26 dic 2026, 0.39.3) | S | T-110 | Ninguna (BL-12 y BL-13 cerradas) |
 
 ## Punto de control
 

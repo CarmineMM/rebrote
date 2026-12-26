@@ -28,7 +28,8 @@ export type ScriptedStoryId =
   | 'towerArrival'
   | 'emptyTower'
   | 'cityArrival'
-  | 'cityLights';
+  | 'cityLights'
+  | 'rooftopPhotos';
 
 /**
  * Lo que cuenta Boxer del virus de verdad antes de cada jefe (T-032, VT-04): una secuencia por brote, `lore:<brote>`, con
@@ -46,6 +47,9 @@ export type StoryId = ScriptedStoryId | LoreStoryId;
  */
 export type StoryPrompt = 'name';
 
+/** Algo que se enseña encima del bocadillo mientras se habla (T-114): las fotos que encuentran en la azotea de Blaster. */
+export type StoryProp = 'rooftopPhotos';
+
 /** Una viñeta (o un plano de una cinematica) que dice un personaje. */
 export interface SpokenStep {
   /** Clave de su texto en `story.lines.<secuencia>`. */
@@ -53,6 +57,8 @@ export interface SpokenStep {
   readonly speaker: CharacterId;
   readonly expression: Expression;
   readonly prompt?: StoryPrompt;
+  /** Lo que se enseña mientras lo dice. Solo en una viñeta, no en una cinematica. */
+  readonly prop?: StoryProp;
   /**
    * Clave, tambien en `story.lines.<secuencia>`, del rotulo que se planta en el plano cuando ya lo ha dicho (T-096: "Tercera
    * parte: la ciudad", tras la frase de Patty). Solo en una cinematica; el plano dice cuando entra (`Shot.caption`).
@@ -195,6 +201,15 @@ export const STORIES = {
     { id: 'someoneCame', speaker: 'boxer', expression: 'normal' },
     { id: 'glint', speaker: 'ada', expression: 'hurried' },
   ],
+  /**
+   * Al caer Blaster por primera vez (T-114): en su azotea hay fotos de los tres, y se ven mientras habla Ada. Boxer
+   * cree que no llegaron a nadie y se equivoca: lo cuenta la cinematica de despues (T-115).
+   */
+  rooftopPhotos: [
+    { id: 'photos', speaker: 'ada', expression: 'doubtful', prop: 'rooftopPhotos' },
+    { id: 'sentTo', speaker: 'patty', expression: 'doubtful' },
+    { id: 'inTime', speaker: 'boxer', expression: 'normal' },
+  ],
 } as const satisfies Record<ScriptedStoryId, readonly StoryStep[]>;
 
 /** La viñeta de cada `lore:<brote>`: Boxer, con prisa, en una linea (VT-04). */
@@ -219,7 +234,7 @@ export function storyScript(id: StoryId): readonly StoryStep[] {
  * Las secuencias que salen al vencer por primera vez al jefe de cada brote, en orden. Tras Creeper, la cinematica de la
  * rebelion y luego las viñetas del nombre y del Invernadero (T-049); tras Michelangelo, la llegada de Ada (T-062); tras
  * Melissa, "Ada confia", que abre el Refugio (T-075); tras Nimda, la cinematica de la torre vacia (T-096); tras Sasser, la
- * calle que se enciende (T-102).
+ * calle que se enciende (T-102); tras Blaster, las fotos de la azotea (T-114).
  */
 export const STORY_AFTER_BOSS: Readonly<Partial<Record<OutbreakId, readonly StoryId[]>>> = {
   creeper: ['rebellion', 'creeperDown'],
@@ -228,6 +243,7 @@ export const STORY_AFTER_BOSS: Readonly<Partial<Record<OutbreakId, readonly Stor
   melissa: ['adaTrusts'],
   nimda: ['emptyTower'],
   sasser: ['cityLights'],
+  blaster: ['rooftopPhotos'],
 };
 
 /**
@@ -306,7 +322,7 @@ export type StoryMoment =
  *   prepara), lo que cuenta Boxer del virus de verdad; si no se vio entonces (una partida guardada antes), en la
  *   preparacion de las siguientes hasta la del combate;
  * - al vencer a un jefe, lo que sale tras el (la cinematica de la rebelion y lo que cuenta Boxer tras Creeper, T-049; el
- *   final del giro con Morris, T-043; la torre vacia tras Nimda, T-096; la calle encendida tras Sasser, T-102);
+ *   final del giro con Morris, T-043; la torre vacia tras Nimda, T-096; la calle encendida tras Sasser, T-102; las fotos tras Blaster, T-114);
  * - en el Invernadero, lo de despues de un jefe que quedo sin ver (quien vencio a Creeper sin verlo, Y-06; quien vio las
  *   viñetas de Creeper antes de T-049 ve una vez la cinematica, MC-11; quien vencio a Michelangelo antes de T-062, la
  *   llegada de Ada; quien vencio a Melissa antes de T-075, "Ada confia") y lo que abre un brote ya empezado sin verlo (`STORY_CATCH_UP`: la salida del refugio, T-057, SA-04),

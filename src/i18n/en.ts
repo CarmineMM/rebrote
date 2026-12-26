@@ -432,7 +432,7 @@ export const en: Dictionary = {
       ],
       blaster: [
         'The upper streets. Something is moving on the rooftops',
-        'That line of light is a warning. Put a wall in front',
+        'Here comes Spotter! It shoots from far away, at the best thing in the lane',
         'Sprayer shoots the first thing it sees; Spotter, the best thing in the lane. A wall up front stops them both',
         'One is hiding behind the Brick. And it can reach you from there',
         'Blaster is getting ready! The Cappers come in rows, with lines of light in between: keep walls in all five lanes',
@@ -686,6 +686,7 @@ export const en: Dictionary = {
       emptyTower: 'The empty tower',
       cityArrival: 'Light in the windows',
       cityLights: 'A whole street',
+      rooftopPhotos: 'Photos on the roof',
     },
     loreTitle: (boss) => `The real ${boss}`,
     lore: {
@@ -817,6 +818,11 @@ export const en: Dictionary = {
         someoneCame: "Now they know someone's come for them.",
         glint: "They're not the only ones. Up there, on the roof. Something glinted.",
       },
+      rooftopPhotos: {
+        photos: "Look what he had up here. They're photos. Of us.",
+        sentTo: 'And who was he sending them to?',
+        inTime: 'No one, not yet. We got here in time.',
+      },
     },
     remarks: {
       morris: {
@@ -856,6 +862,15 @@ export const en: Dictionary = {
         mine: 'When one leaves its outline, plant a mine under it.',
         count: 'Let him count all he likes. Moira doesn’t even know we’re here.',
       },
+      blaster: {
+        rooftops: 'There’s someone on the rooftops. Don’t stay still for too long.',
+        lightLine: 'If you see a line of light, it’s aiming. Put a wall in front!',
+        brave: 'Behind the Brick? How brave.',
+        bait: 'He always goes for the best one. Then we know where he’ll show up!',
+      },
+    },
+    props: {
+      rooftopPhotos: 'Four photos: Boxer, Patty, Ada and a plant with red crosshairs over it',
     },
     closeRemark: 'Close the comment',
     runners: {

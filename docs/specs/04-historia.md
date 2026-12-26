@@ -1,6 +1,6 @@
 # Historia y personajes
 
-Notas de la historia. Última revisión: 24 dic 2026 (la llegada a la ciudad; antes, 23 dic, el guion del brote 9 y el secreto de Boxer; 22 dic, Moira y el final del viaje). El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1), la llegada a la torre con la cinemática que lo cierra (T-096, 0.33.3) y la llegada a la ciudad (T-102, 0.34.2). Lo lejano queda aquí anotado, sin tasks.
+Notas de la historia. Última revisión: 26 dic 2026 (las fotos de la azotea; antes, 24 dic, la llegada a la ciudad; 23 dic, el guion del brote 9 y el secreto de Boxer; 22 dic, Moira y el final del viaje). El arranque ya está hecho (T-031 a T-033), Boxer y Patty ya están en el juego (T-032), el giro también (T-043, 0.16.1), la cinemática de la rebelión, con la primera aparición de la IA (T-049, 0.17.5), la de la salida del refugio, que abre el segundo acto (T-057, 0.18.1), la llegada a la torre con la cinemática que lo cierra (T-096, 0.33.3) y la llegada a la ciudad (T-102, 0.34.2). Lo lejano queda aquí anotado, sin tasks.
 
 Lo marcado como "Decidido" lo dijo Carmine. Lo marcado como "Propuesta" es una idea por aprobar.
 
@@ -413,9 +413,21 @@ Guion aprobado por Carmine el 24 dic 2026 (LL-01). Todo, con su versión en ingl
 - **Lo que brilla es Blaster,** el jefe del brote 11: no se le nombra.
 - **Quien venció a Sasser antes de la 0.34.2** ve las del final una vez al entrar al Invernadero.
 
-### Alguien nos vigila (propuesta, T-114)
+### Alguien nos vigila (T-114, 0.39.3)
 
-El brote 11, Blaster. Cuatro comentarios: Boxer en la ronda 1 (hay alguien en las azoteas), Ada en la 2 (la línea de luz), Patty en la 4 y en la 7 (siempre va a por la mejor planta). En la 5, Boxer cuenta quién fue Blaster. Al vencerlo encuentran en la azotea dibujos de ellos tres, y Boxer cree que no llegaron a nadie. Guion en `../tasks/T-114-alguien-nos-vigila.md`.
+Guion aprobado por Carmine el 26 dic 2026 (BL-12 y BL-13). El brote 11, Blaster. Cuatro comentarios: Boxer en la ronda 1 (hay alguien en las azoteas), Ada en la 2 (la línea de luz), Patty en la 4 y en la 7 (siempre va a por la mejor planta). En la 5, Boxer cuenta quién fue Blaster. Al vencerlo encuentran en la azotea fotos de ellos tres, y Boxer cree que no llegaron a nadie. Todo, con su versión en inglés, en `../tasks/T-114-alguien-nos-vigila.md`.
+
+**Al vencer a Blaster** ("Fotos en la azotea"):
+
+| # | Quién (cara) | Texto |
+|---|---|---|
+| 1 | Ada (dudosa), con las fotos a la vista | "Mirad lo que tenía aquí arriba. Son fotos. De nosotros." |
+| 2 | Patty (dudosa) | "¿Y a quién se las mandaba?" |
+| 3 | Boxer (normal) | "A nadie, todavía. Llegamos a tiempo." |
+
+- **Las fotos** son cuatro instantáneas: ellos tres, sin saberlo, y la mejor planta con una mirilla a lápiz rojo. La mirilla nunca va sobre ellos.
+- **Boxer se equivoca,** como en la ronda 7 del brote 10: Moira ya lo sabe (T-115).
+- **Quien venció a Blaster antes de la 0.39.3** las ve una vez al entrar al Invernadero.
 
 ### El encargo: "Mientras tanto..." (decidido en lo grueso el 22 dic 2026)
 

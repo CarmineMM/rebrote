@@ -187,7 +187,7 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
       // En el 10, la llegada a la ciudad (T-102), lo que cuenta de Sasser en la ronda 5 (T-099) y la calle que se enciende.
       ...['cityArrival', 'lore:sasser', 'cityLights'],
       // Y lo que cuenta de Blaster, en la ronda 5 del 11 (T-109).
-      'lore:blaster',
+      'lore:blaster', 'rooftopPhotos',
     ]);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
@@ -452,7 +452,7 @@ describe('llega Ada al caer Michelangelo (T-062)', () => {
     // Tras ellas, solo lo del brote 6, lo que cuenta Boxer de Melissa (T-065) y "Ada confia" (T-075), y lo que cuenta de
     // Chernobyl (T-080), de Code Red (T-087) lo del brote 9 (T-092, T-096) y lo del 10 (T-099, T-102), y lo de Blaster (T-109).
     const after = STORY_ORDER.slice(STORY_ORDER.indexOf('michelangeloDown'));
-    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower', 'cityArrival', 'lore:sasser', 'cityLights', 'lore:blaster']);
+    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower', 'cityArrival', 'lore:sasser', 'cityLights', 'lore:blaster', 'rooftopPhotos']);
     expect(STORY_ORDER.indexOf('michelangeloDown')).toBeGreaterThan(STORY_ORDER.indexOf('lore:michelangelo'));
     expect(replayableStories([...before, 'michelangeloDown'])).toContain('michelangeloDown');
     expect(storyTitle(text('es'), 'michelangeloDown')).toBe('Ada');
@@ -657,6 +657,46 @@ describe('la llegada a la ciudad y la calle que se enciende (T-102)', () => {
 
   it.each(LANGUAGES)('%s: no se dice quien brilla en la azotea: a Blaster no se le nombra', (language) => {
     for (const id of ['cityArrival', 'cityLights'] as const) for (const line of [storyTitle(text(language), id), ...say(language, id, null)]) expect(line).not.toMatch(/blaster/i);
+  });
+});
+
+describe('las fotos de la azotea (T-114)', () => {
+  const won = [...OUTBREAKS].map(({ id }) => id).filter((id) => id !== 'blaster');
+  const before = STORY_ORDER.filter((id) => id !== 'rooftopPhotos');
+  const say = (language: 'es' | 'en') => STORIES.rooftopPhotos.map((step) => stepText(text(language), 'rooftopPhotos', step, null));
+
+  it('salen al vencer a Blaster por primera vez: Ada, Patty y Boxer', () => {
+    const victory = { kind: 'victory', outbreak: 'blaster' } as const;
+    expect(storiesAt(victory, before)).toEqual(['rooftopPhotos']);
+    expect(storiesAt(victory, [...before, 'rooftopPhotos'])).toEqual([]);
+    expect(STORIES.rooftopPhotos.map((step) => [step.speaker, step.expression])).toEqual([
+      ['ada', 'doubtful'],
+      ['patty', 'doubtful'],
+      ['boxer', 'normal'],
+    ]);
+  });
+
+  it('quien lo vencio antes de que existieran las ve una vez al entrar al Invernadero', () => {
+    expect(storiesAt({ kind: 'greenhouse', defeated: [...won, 'blaster'] }, before)).toEqual(['rooftopPhotos']);
+    expect(storiesAt({ kind: 'greenhouse', defeated: [...won, 'blaster'] }, [...before, 'rooftopPhotos'])).toEqual([]);
+    expect(storiesAt({ kind: 'greenhouse', defeated: won }, before)).toEqual([]);
+  });
+
+  it('se vuelven a ver desde "Historia", detras de lo que cuenta Boxer de Blaster', () => {
+    expect(replayableStories([...before, 'rooftopPhotos']).slice(-2)).toEqual(['lore:blaster', 'rooftopPhotos']);
+    expect(storyTitle(text('es'), 'rooftopPhotos')).toBe('Fotos en la azotea');
+    expect(storyTitle(text('en'), 'rooftopPhotos')).toBe('Photos on the roof');
+  });
+
+  it('dicen lo del guion, y las fotos se enseñan solo con la primera', () => {
+    expect(say('es')).toEqual(['Mirad lo que tenía aquí arriba. Son fotos. De nosotros.', '¿Y a quién se las mandaba?', 'A nadie, todavía. Llegamos a tiempo.']);
+    expect(say('en')).toEqual(["Look what he had up here. They're photos. Of us.", 'And who was he sending them to?', 'No one, not yet. We got here in time.']);
+    expect(STORIES.rooftopPhotos.map((step) => ('prop' in step ? step.prop : null))).toEqual(['rooftopPhotos', null, null]);
+  });
+
+  it.each(LANGUAGES)('%s: ni ellas ni los comentarios del brote nombran a CryptoLocker ni el Tirachinas', (language) => {
+    const lines = [...say(language), storyTitle(text(language), 'rooftopPhotos'), ...Object.values(text(language).story.remarks.blaster)];
+    for (const line of lines) expect(line).not.toMatch(/crypto|tirachinas|slingshot/i);
   });
 });
 

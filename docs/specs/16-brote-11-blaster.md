@@ -2,7 +2,7 @@
 
 Diseño del 26 dic 2026. Un francotirador que no baja al jardín y duerme tu mejor planta. Lo construyen T-108 a T-110, y la historia, T-114 y T-115. Lo marcado "propuesta" está por aprobar; todos los números son PROVISIONAL.
 
-**Estado:** T-108 (0.37.2) trajo a Spotter, T-109 (0.37.5), sus 8 rondas, y T-110 (0.38.0), a Blaster, que abre el brote en la ruta. Falta la historia (T-114 y T-115). Las reglas como están en el juego, en `mecanicas/jefes.md` y `mecanicas/plantas.md`.
+**Estado:** T-108 (0.37.2) trajo a Spotter, T-109 (0.37.5), sus 8 rondas, y T-110 (0.38.0), a Blaster, que abre el brote en la ruta. T-114 (0.39.3), los comentarios y las fotos de la azotea. Falta la cinemática del encargo (T-115). Las reglas como están en el juego, en `mecanicas/jefes.md` y `mecanicas/plantas.md`.
 
 ## Idea
 
@@ -186,7 +186,7 @@ El juego de verdad (`src/game/sim/blaster.sim.ts`), con el bot de siempre, que s
 
 ## Historia
 
-Guion en T-114. En resumen: en la ronda 1, Boxer nota que los vigilan; en la 2, Ada dice la regla del brote; en la 5, Boxer cuenta quién fue Blaster; en la 7, Patty cae en la cuenta de que la mejor planta decide por dónde sale. Al vencerlo encuentran sus dibujos, y después, la primera escena sin ellos: "Mientras tanto..." (T-115).
+Guion en T-114. En resumen: en la ronda 1, Boxer nota que los vigilan; en la 2, Ada dice la regla del brote; en la 5, Boxer cuenta quién fue Blaster; en la 7, Patty cae en la cuenta de que la mejor planta decide por dónde sale. Al vencerlo encuentran sus fotos, y después, la primera escena sin ellos: "Mientras tanto..." (T-115).
 
 ## Riesgos de diseño
 
@@ -198,4 +198,4 @@ Guion en T-114. En resumen: en la ronda 1, Boxer nota que los vigilan; en la 2, 
 
 ## Decisiones
 
-BL-01 a BL-04 en T-109, BL-05 a BL-11 en T-110, SP-01 a SP-03 en T-108, BL-12 y BL-13 en T-114, EG-01 a EG-03 en T-115. Cerradas por Carmine el 26 dic 2026: BL-01 a BL-11.
+BL-01 a BL-04 en T-109, BL-05 a BL-11 en T-110, SP-01 a SP-03 en T-108, BL-12 y BL-13 en T-114, EG-01 a EG-03 en T-115. Cerradas por Carmine el 26 dic 2026: BL-01 a BL-13.
