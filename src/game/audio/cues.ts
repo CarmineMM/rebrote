@@ -20,6 +20,7 @@ import { meltDps, smelts } from '../core/smelter';
 import { sleeperOf } from '../core/statue';
 import type { Throttle } from '../core/throttle';
 import { hasTide } from '../core/tide';
+import { isRoofCue, roofCues } from './cuesBlaster';
 import { isPowerMilestone, type PowerId } from '../core/powers';
 import type { PlayerAction } from '../EventBus';
 import type { CharacterId } from '../view/characters/design';
@@ -188,6 +189,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         else if (event.kind === 'codeRed') cues.push(at('codeRedDefeated', event.at.x));
         else if (event.kind === 'nimda') cues.push(at('nimdaDefeated', event.at.x));
         else if (event.kind === 'sasser') cues.push(at('sasserDefeated', event.at.x));
+        else if (event.kind === 'blaster') cues.push(at('blasterDefeated', event.at.x));
         else if (!bossDown && !blasted.has(event.enemyId)) cues.push(at(shieldsSeeds(event.kind) ? 'brickFall' : (citySfx(event.kind)?.fall ?? 'enemyKilled'), event.at.x));
         break;
       case 'enemyEscaped':
@@ -339,6 +341,7 @@ const isDoorFightCue = (event: RoundEvent): event is Extract<DoorFightEvent, { t
  * pie. Que las demas se muevan ya va con el portazo.
  * La de Sasser (T-101), desde donde esta: enciende las luces para contar y, si se lo cancelan, el golpe seco. En las rondas de antes, donde
  * solo se asoma, la cuenta suena con sus tics.
+ * La de Blaster en las azoteas (T-110), en `cuesBlaster.ts`.
  */
 export function roundCues(events: readonly RoundEvent[], rounds: number, before?: MatchState): SfxCue[] {
   const cues: SfxCue[] = [];
@@ -371,6 +374,7 @@ export function roundCues(events: readonly RoundEvent[], rounds: number, before?
       const id = event.type === 'doorsMarked' ? 'doorMark' : event.type === 'doorsOpened' ? 'doorOpen' : 'doorClose';
       for (const cell of event.cells) cues.push(at(id, cell.col + 0.5));
     } else if (event.type === 'doorUsed') cues.push(at('doorUse', event.cell.col + 0.5));
+    else if (isRoofCue(event)) cues.push(...roofCues(event, before));
     else if (isDoorFightCue(event)) cues.push(at(DOOR_FIGHT_SFX[event.type], event.cell.col + 0.5));
     // El reinicio (T-100): cada uno se levanta desde su columna; la cuenta y el apagon salen del estado (`rebootTicks`).
     else if (event.type === 'rebooted') event.risen.forEach(({ enemy }) => cues.push(at('rebootRise', enemy.x)));

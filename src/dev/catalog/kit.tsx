@@ -6,7 +6,7 @@
  */
 import * as Phaser from 'phaser';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { BOARD, BRAIN, CHERNOBYL, CODE_RED, CREEPER, MORRIS, SASSER } from '../../game/config/balance';
+import { BLASTER, BOARD, BRAIN, CHERNOBYL, CODE_RED, CREEPER, MORRIS, SASSER } from '../../game/config/balance';
 import { enemyMaxHp, isEnraged, jumpsCrossed, spawnEnemy, statueSleepHp, type Enemy, type EnemyKind } from '../../game/core/combat';
 import { doorCloseHp } from '../../game/core/doorFight';
 import { immunitiesOf } from '../../game/core/immunity';
@@ -118,6 +118,8 @@ export function sampleEnemy(kind: EnemyKind, level: number, { clone = false, enr
   if (enraged && kind === 'codeRed') enemy = { ...enemy, hp: enemyMaxHp(kind, level) * CODE_RED.enragedBelow * 0.98 };
   // Sasser (T-101): con un tercio de su vida cuenta mas seguido (SS-08).
   if (enraged && kind === 'sasser') enemy = { ...enemy, hp: enemyMaxHp(kind, level) * SASSER.enragedBelow * 0.98 };
+  // Blaster (T-110): con un tercio de su vida apunta a dos.
+  if (enraged && kind === 'blaster') enemy = { ...enemy, hp: enemyMaxHp(kind, level) * BLASTER.enragedBelow * 0.98 };
   // Nimda (T-094): asomado a su primera puerta o, "a pie", sin ninguna y con lo que le queda de vida.
   if (kind === 'nimda') {
     const fight = { ms: 0, stageMs: 0, troopMs: 0, turns: 0 };

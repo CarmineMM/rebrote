@@ -26,6 +26,8 @@ import { startRetreat, stepRetreat, type Retreat } from './morrisRetreat';
 import { isSmelterEnraged, marchGuard, newSmelter, smelts, stepSmelter, type Guard, type Smelter } from './smelter';
 import { isEbbing, isTideEnraged, tideHaste } from './tide';
 import { isAfoot, isAtDoor, isBehindDoor, type DoorFight } from './doorFight';
+import { isBehindRoof, isRoofEnraged, type RoofFight } from './roofFight';
+import { isNapping, wearNap } from './nap';
 import { troopVariant } from './variants';
 import { applyEffect, immunitiesOf, type StatusEffect } from './immunity';
 import { bulletEffect, mineBlast, type Burn, type BulletEffect, type Slow } from './infusion';
@@ -39,12 +41,12 @@ export { isAsleep, type Statue } from './sleepers';
 export type EnemyKind = keyof typeof ENEMIES;
 
 /**
- * Jefes (T-008, T-026, T-039, T-042, T-056, T-065, T-080, T-089 y T-094): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
+ * Jefes (T-008, T-026, T-039, T-042, T-056, T-065, T-080, T-089, T-094, T-101 y T-110): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
  * jardin se pierde la partida y, al caer, caen con ellos todos los demas, sin copias, y sus versos en vuelo se deshacen.
  */
-export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser';
+export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser' | 'blaster';
 
-export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed', 'nimda', 'sasser'];
+export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed', 'nimda', 'sasser', 'blaster'];
 
 /** ¿Es el jefe de un brote? */
 export function isBoss(kind: EnemyKind): kind is BossKind {
@@ -160,6 +162,8 @@ export interface Enemy {
   readonly guard: Guard | null;
   /** Nimda (T-094): su pelea en las puertas, desde que sale. Null en los demas. */
   readonly doorFight: DoorFight | null;
+  /** Blaster (T-110): su turno en las azoteas, desde que sale. Null en los demas. */
+  readonly roof: RoofFight | null;
   /** Ya se levanto en un reinicio de Sasser (T-100): la siguiente vez que caiga es para siempre y no paga. */
   readonly risen: boolean;
 }
@@ -411,7 +415,7 @@ export function newEnemy(
   // Un jefe que espera en el tablero y sale sin pasar por dormido (en pruebas, o si su ronda llega sin el) sale ya despierto.
   const statue = sleepsOnBoard(kind) ? awakeStatue(kind, enemyMaxHp(kind), 0, { lane, col: Math.max(0, Math.min(BOARD.columns - 1, Math.floor(x))) }) : null;
   const smelter = smelts(kind) ? newSmelter(lane, x) : null;
-  return { id, kind, lane, x, hp, attackMs: null, aim: null, burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null, doorFight: null, risen: false };
+  return { id, kind, lane, x, hp, attackMs: null, aim: null, burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null, doorFight: null, roof: null, risen: false };
 }
 
 /** ¿Avanza a saltos (T-038, `HOP.kinds`)? El Skipper y Brain (T-039). */
@@ -497,11 +501,11 @@ export function isBuried(enemy: Pick<Enemy, 'retreat'>): boolean {
 }
 
 /**
- * Fuera de alcance: en el aire (`isAirborne`), bajo tierra (`isBuried`) o entre puerta y puerta (`isBehindDoor`, T-094). No le dan
+ * Fuera de alcance: en el aire (`isAirborne`), bajo tierra (`isBuried`), entre puerta y puerta (T-094) o tras una azotea (T-110). No le dan
  * las balas, no lo detectan ni le alcanzan las minas ni la granada, las plantas no le apuntan y el muro de hielo no lo mueve.
  */
-export function isOutOfReach(enemy: Pick<Enemy, 'jump' | 'hop' | 'retreat'> & { readonly statue?: Statue | null; readonly doorFight?: DoorFight | null }): boolean {
-  return isAirborne(enemy) || isBuried(enemy) || isBehindDoor(enemy);
+export function isOutOfReach(enemy: Pick<Enemy, 'jump' | 'hop' | 'retreat'> & { readonly statue?: Statue | null; readonly doorFight?: DoorFight | null; readonly roof?: RoofFight | null }): boolean {
+  return isAirborne(enemy) || isBuried(enemy) || isBehindDoor(enemy) || isBehindRoof(enemy);
 }
 
 /**
@@ -533,12 +537,12 @@ export function statueSleepHp(kind: SleeperKind = 'michelangelo'): number {
 /**
  * Fase 2 de un jefe. Creeper (T-008): con la mitad de la vida o menos salta mas a menudo, avisa menos y deja mas copias.
  * Brain (T-039, BR-06): con la mitad o menos descansa menos entre saltos. Nimda (T-094), a pie, sin puertas. Sasser (T-101), con un tercio
- * o menos, cuenta mas a menudo.
+ * o menos, cuenta mas a menudo. Blaster (T-110), igual, apunta a dos.
  */
 export function isEnraged(enemy: Pick<Enemy, 'kind' | 'hp' | 'level' | 'clone'> & { readonly doorFight?: DoorFight | null }): boolean {
   if (enemy.kind === 'creeper') return hpFraction(enemy) <= CREEPER.enragedBelow;
   if (enemy.kind === 'brain') return hpFraction(enemy) <= BRAIN.enragedBelow;
-  return isSmelterEnraged(enemy) || isTideEnraged(enemy) || isAfoot(enemy) || isRebootEnraged(enemy);
+  return isSmelterEnraged(enemy) || isTideEnraged(enemy) || isAfoot(enemy) || isRebootEnraged(enemy) || isRoofEnraged(enemy);
 }
 
 /** Umbrales de salto (`CREEPER.jumpAt`) que ya cruzo con la vida que le queda. */
@@ -639,8 +643,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   for (const enemy of state.enemies) {
     const stats = ENEMIES[enemy.kind];
     const e: Mutable<Enemy> = { ...enemy };
-    // Entre puerta y puerta (Nimda, T-094) la quemadura se para, y sigue al volver a asomarse.
-    if (e.burn && !isBehindDoor(e)) {
+    // Entre puerta y puerta (Nimda, T-094) y tras la cornisa (Blaster, T-110) la quemadura se para, y sigue al volver a asomarse.
+    if (e.burn && !isBehindDoor(e) && !isBehindRoof(e)) {
       // Solo arde el tiempo que le queda a la quemadura, aunque el paso sea mas largo.
       e.hp -= (e.burn.dps * Math.min(dtMs, e.burn.ms)) / 1000;
       e.burn = e.burn.ms > dtMs ? { ...e.burn, ms: e.burn.ms - dtMs } : null;
@@ -656,8 +660,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     const attackClockMs = ICE.slowsAttacks ? walkMs : dtMs;
     // Dormido (T-056, T-065): ni anda ni ataca. Solo salta, al empezar el ataque de cada ronda (`stepRound`). Melissa despierta
     // vuela a saltos (ML-10): si sale del jardin por la izquierda, se pierde la partida. Code Red, con la marea baja, duerme (T-089). Nimda, mientras
-    // le quedan puertas, ni anda ni muerde (T-094): donde esta lo lleva `stepDoorFight`. Sasser, mientras cuenta y aturdido, tampoco (T-101).
-    if (isAsleep(e) || e.statue?.flight || isEbbing(e, state.round.tide) || isAtDoor(e) || isHalted(e, state.round.rebootFight)) {
+    // le quedan puertas, ni anda ni muerde (T-094): donde esta lo lleva `stepDoorFight`. Sasser, mientras cuenta y aturdido, tampoco (T-101). Blaster, nunca (T-110).
+    if (isAsleep(e) || e.statue?.flight || isEbbing(e, state.round.tide) || isAtDoor(e) || e.roof || isHalted(e, state.round.rebootFight)) {
       e.attackMs = null;
       if (e.statue?.flight && stepFlight(e, dtMs, walkMs, plants, events, random)) {
         lives = 0;
@@ -963,6 +967,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   plants.forEach((lane, laneIndex) =>
     lane.forEach((plant, col) => {
       if (plant?.kind !== 'shooter' && plant?.kind !== 'crossbow') return;
+      // Dormida por Blaster (T-110): ni dispara ni recarga, pero su impulso se sigue gastando.
+      if (isNapping(plant)) return void (lane[col] = wearBoost(wearNap(plant, dtMs), dtMs));
       const cell = { lane: laneIndex, col };
       let reloadMs = plant.reloadMs - dtMs;
       if (reloadMs <= 0) {

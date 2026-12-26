@@ -52,6 +52,8 @@
 .info-card.tone-nimda { --tone: #b79cf0; --tone-light: #efe2ff; --tone-bg: #2c1f4a; --tone-bg-dark: #150e26; --tone-glow: rgba(183, 156, 240, 0.34); }
 /* Sasser (T-101): el ambar de sus farolillos sobre la noche. */
 .info-card.tone-sasser { --tone: #ffc24d; --tone-light: #fff0c8; --tone-bg: #3a2f6b; --tone-bg-dark: #191336; --tone-glow: rgba(255, 194, 77, 0.34); }
+/* Blaster (T-110): el rojo de su linea de luz sobre el azul de la noche. */
+.info-card.tone-blaster { --tone: #ff8a5c; --tone-light: #ffe3d2; --tone-bg: #24346f; --tone-bg-dark: #111a3f; --tone-glow: rgba(255, 138, 92, 0.32); }
 .info-card.tone-melissa { --tone: #ffd23f; --tone-light: #fff6c0; --tone-bg: #4a3214; --tone-bg-dark: #2a1a08; --tone-glow: rgba(255, 210, 63, 0.32); }
 
 /* La foto: una polaroid algo torcida con un trozo de cinta, que cae en su sitio. */

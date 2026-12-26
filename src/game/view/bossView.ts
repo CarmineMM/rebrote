@@ -7,6 +7,7 @@ import type { BoardPoint } from '../core/board';
 import type { BossKind, Enemy } from '../core/combat';
 import type { BossShout } from '../core/rounds';
 import { CreeperOmen, CreeperView } from './creeperView';
+import { BlasterView, postOf } from './blasterView';
 import type { Effects } from './effects';
 import { ElkClonerOmen, ElkClonerView } from './elkClonerView';
 import { BugView, isBugKind } from './bugView';
@@ -91,6 +92,8 @@ export function createEnemyView(scene: Phaser.Scene, fx: Effects, enemy: Enemy, 
   if (enemy.kind === 'nimda') return new NimdaView(scene, fx, enemy, emerge, emergeDelayMs);
   // Sasser (T-101): el Reinicio; su cuenta se la dice `RebootStage`.
   if (enemy.kind === 'sasser') return new SasserView(scene, fx, enemy, emerge, emergeDelayMs);
+  // Blaster (T-110): asomado a la azotea de su carril. Las azoteas las pinta `RoofStage`.
+  if (enemy.kind === 'blaster') return new BlasterView(scene, fx, postOf(enemy));
   // `tint`: otro tinte que el de la variante de la tropa (T-041), solo para la galeria `/proposals/variantes.html`.
   if (isBugKind(enemy.kind)) return new BugView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
   return new WormView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
@@ -108,5 +111,6 @@ export function bossShouts(boss: BossKind): Partial<Record<BossShout, string>> {
   if (boss === 'codeRed') return text().codeRed.shouts;
   if (boss === 'nimda') return text().nimda.shouts;
   if (boss === 'sasser') return text().sasser.shouts;
+  if (boss === 'blaster') return text().blaster.shouts;
   return boss === 'brain' ? text().brain.shouts : boss === 'elkCloner' ? text().elkCloner.shouts : text().creeper.shouts;
 }

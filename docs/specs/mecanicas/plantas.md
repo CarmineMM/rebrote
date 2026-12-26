@@ -137,6 +137,14 @@ Decisiones AR-01 a AR-10 cerradas por Carmine el 23 nov 2026, todas con la recom
 - Al fusionar, la planta se queda con el nivel más bajo de las dos (ver "Fusionar").
 - Los valores están como PROVISIONAL en `LEVELING` de `balance.ts`; qué niveles dan premio, en `LEVEL_MILESTONES`.
 
+### Dormida (T-110, BL-07)
+Lo que hace el disparo de Blaster, el jefe del brote 11. Las reglas, en `src/game/core/nap.ts`; en el código es `nap`, porque `isAsleep` es de los jefes que esperan en el tablero.
+- **Se duerme lo que dispara:** una disparadora o una ballesta. Ni los muros ni las minas.
+- **Dura 10 s de ataque** (`BLASTER.napMs`). Al empezar la ronda siguiente está despierta. Otro disparo vuelve a empezar la cuenta.
+- **Dormida ni dispara ni recarga.** Se la puede morder, arrancar, subir de nivel y recolocar. El impulso de recolocar y A toda marcha se siguen gastando.
+- **La despiertan** fusionarla, infundirla, recolocarla y subirla de nivel (Carmine, 26 dic 2026). Al caer Blaster, se despiertan todas.
+- **Se ve:** los ojos cerrados, la cabeza caída y una burbuja con un anillo que se vacía con lo que le queda; la ballesta, con la cuerda floja. Su panel y su ficha dicen "Dormida" y los segundos.
+
 ### Ficha de información (T-010)
 - Doble clic (o doble toque) sobre una disparadora, una mina o un enemigo, sin carta elegida: el juego queda en pausa y sale su ficha. Se cierra con su botón, con Esc o haciendo clic fuera, y el juego sigue.
 - **El jefe que se prepara a la derecha (0.30.5):** Creeper, Elk Cloner, Brain, Morris y Chernobyl, mientras esperan fuera del césped, también tienen ficha: la del jefe tal como saldrá (sin nivel propio, con la vida llena y sus datos) y, al pie, lo que cuenta Boxer. Vale tocar su figura o lo que tiene al lado (el pergamino de Elk Cloner, el mapa de sectores de Brain, la tablilla de Morris). Al saltar al agujero ya es un enemigo más. Michelangelo y Melissa no se preparan a la derecha: esperan en el tablero y su ficha es la de siempre. Es el mismo gesto: no lleva tour ni sonido nuevos.

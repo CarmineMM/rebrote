@@ -482,6 +482,24 @@ export const ENEMIES = {
     halfLength: 0.7,
   },
   /**
+   * Blaster, el Francotirador (T-110; BL-05 y BL-11 cerradas por Carmine el 26 dic 2026), jefe del brote 11. No baja de las azoteas: ni
+   * anda, ni muerde, ni cruza (`BLASTER` en `bosses.ts`, `roofFight.ts`). PROVISIONAL (docs/specs/16-brote-11-blaster.md).
+   */
+  blaster: {
+    reward: 0,
+    /** BL-11: 36 000; 39 600 con la fuerza de todos. */
+    hp: 36_000,
+    /** No anda ni muerde: estos no se usan. */
+    speed: 0,
+    attack: 'bite',
+    biteDamage: 0,
+    biteIntervalMs: 1000,
+    firstBiteMs: 600,
+    reach: 0.85,
+    /** Asomado, su hocico ya pisa el cesped: se le puede dar. Lo vigila un test. */
+    halfLength: 0.6,
+  },
+  /**
    * El Brick (T-079, BK-01 a BK-06), la tropa del brote 7: lentisimo, durisimo y con un escudo delante que para la mitad de
    * las semillas (`BRICK`). Muerde lo sembrado como las demas, despacio. Las tropas que lo alcanzan se ponen a cubierto detras
    * (`COVER`). No se oculta, no salta y no deja copia (BK-06). PROVISIONAL (docs/specs/11-brote-7-chernobyl.md).

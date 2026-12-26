@@ -1,8 +1,9 @@
 /**
- * Registra las texturas de los ultimos jefes (T-089): Melissa, Chernobyl, Code Red, Nimda y Sasser, cada uno con la propuesta del juego. Lo llama
+ * Registra las texturas de los ultimos jefes (T-089): Melissa, Chernobyl, Code Red, Nimda, Sasser y Blaster, cada uno con la propuesta del juego. Lo llama
  * `registerTextures` (`textures.ts`); separado para que aquel no pase de 800 lineas.
  */
 import type * as Phaser from 'phaser';
+import { registerBlasterTextures } from './blasterTextures';
 import { registerChernobylTextures } from './chernobylTextures';
 import { registerCodeRedTextures } from './codeRedTextures';
 import { registerNimdaTextures } from './nimdaTextures';
@@ -15,4 +16,5 @@ export function registerBossTextures(scene: Phaser.Scene): void {
   registerCodeRedTextures(scene);
   registerNimdaTextures(scene);
   registerSasserTextures(scene);
+  registerBlasterTextures(scene);
 }

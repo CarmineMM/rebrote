@@ -574,10 +574,10 @@ describe('la llegada a la torre y la torre vacia (T-096)', () => {
     expect(storiesAt({ kind: 'greenhouse', defeated: won }, before)).toEqual([]);
   });
 
-  it('el aviso de beta ya no sale con ella: el ultimo brote terminado es el 10 (T-101; el 11, en preparacion, no cuenta: T-109), y tras vencer a Sasser sale, cuando no haya nada delante', () => {
-    expect(lastOutbreak()).toBe('sasser');
+  it('el aviso de beta ya no sale con ella: el ultimo brote terminado es el 11 (T-110), y tras vencer a Blaster sale, cuando no haya nada delante', () => {
+    expect(lastOutbreak()).toBe('blaster');
     expect(betaNoticeDue({ kind: 'victory', outbreak: 'nimda' }, [...won, 'nimda'], null)).toBe(false);
-    expect(betaNoticeDue({ kind: 'victory', outbreak: 'sasser' }, [...won, 'nimda', 'sasser'], null)).toBe(true);
+    expect(betaNoticeDue({ kind: 'victory', outbreak: 'blaster' }, [...won, 'nimda', 'sasser', 'blaster'], null)).toBe(true);
     expect(betaNoticeShows(true, true, true)).toBe(false);
     expect(betaNoticeShows(true, false, true)).toBe(true);
   });
@@ -619,14 +619,12 @@ describe('la llegada a la ciudad y la calle que se enciende (T-102)', () => {
     expect(STORIES.cityArrival.map((step) => step.speaker)).toEqual(['patty', 'boxer', 'ada']);
   });
 
-  it('las del final salen al vencer a Sasser por primera vez, antes del aviso de beta', () => {
+  it('las del final salen al vencer a Sasser por primera vez; el aviso de beta ya no va detras (T-110)', () => {
     const victory = { kind: 'victory', outbreak: 'sasser' } as const;
     expect(storiesAt(victory, before)).toEqual(['cityLights']);
     expect(storiesAt(victory, [...before, 'cityLights'])).toEqual([]);
     expect(STORIES.cityLights.map((step) => step.speaker)).toEqual(['patty', 'boxer', 'ada']);
-    expect(betaNoticeDue(victory, [...won, 'sasser'], null)).toBe(true);
-    // Con una viñeta delante, el aviso espera.
-    expect(betaNoticeShows(true, true, true)).toBe(false);
+    expect(betaNoticeDue(victory, [...won, 'sasser'], null)).toBe(false);
   });
 
   it('quien vencio a Sasser antes de que existieran las ve una vez al entrar al Invernadero; la llegada, no', () => {

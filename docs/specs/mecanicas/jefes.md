@@ -1,6 +1,6 @@
 # Mecánicas: jefes
 
-Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa, Chernobyl, Code Red, Nimda y Sasser.
+Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa, Chernobyl, Code Red, Nimda, Sasser y Blaster.
 
 ### Regla: los jefes que avanzan por el tablero dejan sitio (T-061)
 Decidida por Carmine el 13 dic 2026 (MT-05). Un jefe que está en el tablero antes de su pelea y se acerca a la salida ronda a ronda, como la estatua de Michelangelo, deja siempre al jugador **al menos las tres primeras columnas** (las de la salida) libres para sembrar delante de él cuando empieza la pelea. Con dos no bastaba para defenderse. El número está en `BOSS_FREE_COLUMNS` (`balance.ts`) y un test lo comprueba para todo jefe que duerme en el tablero (`statueTopple.test.ts`), hoy Michelangelo y Melissa. Un jefe nuevo de esta clase se diseña desde ahí: dónde aparece y cuántas rondas avanza.
@@ -166,3 +166,23 @@ Decisiones SS-06 a SS-10 cerradas por Carmine el 23 y el 24 dic 2026. Resumen, r
 - **No bloquea casillas,** así que la regla de recolocar no le toca.
 - **Su aspecto (SS-10):** el gusano de luz con gorro de dormir. Las otras dos propuestas, el gusano con la farola a cuestas y el gusano cable, en `/proposals/jefes.html`. Se cambia en `SASSER_DESIGN` (`sasserArt.ts`).
 - Los valores están como PROVISIONAL en `ENEMIES.sasser` y `SASSER` de `balance`.
+
+### Jefe: Blaster, el Francotirador (T-110)
+Decisiones BL-05 a BL-08, BL-10 y BL-11 cerradas por Carmine el 26 dic 2026. Resumen, rondas y simulación en `../16-brote-11-blaster.md`. Sus reglas, en `src/game/core/roofFight.ts`; lo de la escena, en `src/game/scenes/board/roofStage.ts`.
+- **No baja al jardín:** ni anda, ni muerde, ni cruza. Hay una azotea por carril, a la derecha del césped. Se pierde por las vidas, con lo que cruzan los suyos.
+- **Entra en la ronda 8,** a los 12 s y tras su escolta, escondido.
+- **Su turno dura 8 s:** 3 escondido, 4 apuntando y 1 más a la vista. Medio segundo antes de asomarse brilla el catalejo en la azotea que toca, y ahí ya eligió blanco.
+- **Apunta a la pieza que más daño hace por segundo de todo el jardín,** con la cuenta de Spotter (`firePower`). Los impulsos de un rato no cuentan. No repite carril mientras haya otro con algo despierto que dispare. Sin nada que dispare, se asoma al azar y tira al aire.
+- **El disparo va a la casilla, no a la planta:** si está vacía al disparar, falla. Pasa por encima de todo hasta el primer escudo. Un muro o un bloque del muro de hielo lo paran y se rompen (BL-06); una disparadora con escudo lo para y se duerme ella.
+- **Si acierta,** la pieza se duerme (ver "Dormida", en `plantas.md`) y por ese carril entra una escuadra, un Lid y dos Capper (BL-08), con los niveles de la ronda.
+- **Solo se le puede dar mientras se asoma,** y desde su carril: semillas, virotes, quemadura, granada, rueda y minas. Para las reglas ocupa la última casilla; lo que tenga delante lo tapa. Escondido no le llega nada y su quemadura se para. El hielo no cambia sus tiempos y el muro de hielo no lo mueve.
+- **Vida:** 36.000 (39.600 con la fuerza de todos). Con un tercio o menos apunta a dos piezas de dos carriles y se le ve en el de la que más vale.
+- **Refuerzos:** uno cada 8 s, por turnos entre los carriles, de nivel 3 y 4 (dos Capper, un Sprayer y un Lid de cada cuatro), hasta el tope de 60.
+- **Antes de su pelea:** desde la ronda 5 pasea de azotea en azotea. En la 6 dispara una vez, a los 30 s, y en la 7 dos, a los 25 y a los 50 (BL-10, `RoundScript.roofShots`): duerme de verdad, pero no entra escuadra ni se le puede dar.
+- **Al caer, caen todos** y se despiertan las plantas.
+- **Regalo de consuelo:** 300 semillas la primera derrota. Perder con él en pie cuenta como perder contra él.
+- **Su barra** dice si está escondido o a la vista, y debajo lleva una línea por cada blanco, que se llena hasta el disparo.
+- **La pelea se guarda con la partida** (`Enemy.roof`; el disparo de las rondas 6 y 7, en `RoundState.roof`).
+- **No bloquea casillas,** así que la regla de recolocar no le toca.
+- **Su aspecto (BL-09, por elegir):** de momento, el gusano enroscado en una chimenea, con su catalejo y su antena. Las otras dos, el del depósito de agua y el deshollinador, en `/proposals/jefes.html`. Se cambia en `BLASTER_DESIGN` (`blasterArt.ts`), y con él, sus azoteas.
+- Los valores están como PROVISIONAL en `ENEMIES.blaster` y `BLASTER` de `balance`.

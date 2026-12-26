@@ -35,6 +35,8 @@ export interface Crossbow {
   readonly reloadMs: number;
   /** El impulso de recolocar con nivel (T-105), mientras dura. */
   readonly boost?: Boost;
+  /** Dormida por Blaster (T-110, `nap.ts`): lo que le queda. */
+  readonly napMs?: number;
 }
 
 /** Un artilugio montado. Hoy, solo la ballesta. */

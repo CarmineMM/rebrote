@@ -22,6 +22,7 @@ import { isMilestone, milestonesReached } from './levels';
 import { isOnBoard, type Cell } from './board';
 import { enemyHalfLength, isAsleep, isOutOfReach, type CombatEvent, type Enemy, type Grenade } from './combat';
 import { holdsDoors } from './doorFight';
+import { awake } from './nap';
 import { isDoorOpen, pushDoor, shutDoor } from './doors';
 import { isMolten, isUnderSmelter, repairCell } from './smelter';
 import { statueBlocks } from './statue';
@@ -300,7 +301,7 @@ export function relocatedHp(plant: Plant | Crossbow, level: number): number {
 /**
  * Lleva la disparadora (o la ballesta, T-064) de `from` a la casilla vacia `to` tal como estaba: nivel, elemento, canones y
  * recarga, pero con la vida entera (0.30.15) y, desde el nivel 5 del invento, impulsada (T-105; si ya lo iba, el impulso
- * vuelve a empezar). Gasta una carga. Si `to` estaba fundida, la repara y se queda reparada aunque
+ * vuelve a empezar). Gasta una carga. Si dormia (T-110), se despierta. Si `to` estaba fundida, la repara y se queda reparada aunque
  * luego se quite la planta (0.31.4). Si habia una puerta abierta, la cierra lo que queda de ronda (T-093, PU-05); si es de
  * Nimda, la empuja a la primera casilla libre a su derecha (T-094). Lo que la mordia sigue avanzando (ya no tiene nada delante).
  */
@@ -313,7 +314,7 @@ export function relocatePlant(state: MatchState, from: Cell, to: Cell): MatchSta
   const hp = relocatedHp(plant, level);
   const moved = withSown(state, [
     [from, null],
-    [to, { ...plant, hp, ...(boost ? { boost } : {}) }],
+    [to, { ...awake(plant), hp, ...(boost ? { boost } : {}) }],
   ]);
   const repaired = { ...moved, slag: repairCell(state.slag, to) };
   const doors = holdsDoors(state) ? pushDoor(repaired, state.round.doors, to) : shutDoor(state.round.doors, to);
@@ -401,8 +402,8 @@ export interface IcePush {
  * no esta dentro.
  */
 export function icePushOf(state: MatchState, enemy: Enemy, cell: Cell): number | null {
-  // La estatua dormida (T-056) es marmol: no se mueve (y su casilla no admite el muro, `iceWallBlocker`).
-  if (enemy.lane !== cell.lane || enemy.hp <= 0 || isOutOfReach(enemy) || isAsleep(enemy)) return null;
+  // La estatua dormida (T-056) es marmol: no se mueve (y su casilla no admite el muro, `iceWallBlocker`). Blaster (T-110) esta en su azotea.
+  if (enemy.lane !== cell.lane || enemy.hp <= 0 || isOutOfReach(enemy) || isAsleep(enemy) || enemy.roof) return null;
   if (enemy.x < cell.col || enemy.x >= cell.col + 1) return null;
   const half = enemyHalfLength(enemy);
   const back = cell.col + 1 + half;

@@ -152,7 +152,7 @@ import { CoinDrops } from './board/coins';
 import { tourArtOf, tourBoardOf } from './board/tourBoard';
 import { frontmost, groundTarget, infoOf, type Touched } from './board/info';
 import { plantPanelOf } from './board/plantPanel';
-import { bossInfo, overloadInfo, powersInfo, roundInfo } from './board/hud';
+import { bossInfo, lostToBossOf, overloadInfo, powersInfo, roundInfo } from './board/hud';
 import { DEBUG, LOOK } from './board/look';
 import { stressMatch } from './board/stress';
 import { BossStages } from './board/bossStages';
@@ -377,7 +377,7 @@ export class BoardScene extends Phaser.Scene {
     this.syncOmen(false);
     // T-056 y T-065: el jefe que espera en el tablero y su casilla marcada (si se carga en la preparacion, ya esta).
     this.sleepers = SleeperStage.create(this, this.fx, () => this.wormViews, this.match);
-    this.bossStages = BossStages.create(this, this.fx, () => this.wormViews, this.match, (enemy, emerge = true) => this.addWormView(enemy, emerge), () => this.omen, (cell) => this.sownHurt(cell));
+    this.bossStages = BossStages.create(this, this.fx, () => this.wormViews, this.match, (enemy, emerge = true) => this.addWormView(enemy, emerge), () => this.omen, (cell) => this.sownHurt(cell), (cell) => this.plantViews.get(cellKey(cell)) ?? this.crossbowViews.get(cellKey(cell)), (cell) => this.showEvent({ type: 'plantDestroyed', cell }));
     this.devices = DeviceStage.create(this, this.fx, this.match);
     this.boosts = new BoostStage(this, this.fx, this.match);
 
@@ -1016,7 +1016,7 @@ export class BoardScene extends Phaser.Scene {
         break;
       }
       case 'hit':
-        this.bulletViews.get(event.bulletId)?.impact(event.shielded);
+        this.bulletViews.get(event.bulletId)?.impact(event.shielded, this.wormViews.get(event.enemyId)?.reach?.());
         this.bulletViews.delete(event.bulletId);
         this.wormViews.get(event.enemyId)?.hit(event.shielded);
         break;
@@ -1358,7 +1358,7 @@ export class BoardScene extends Phaser.Scene {
     const seeds = this.settle();
     // Una partida perdida que se recrea (al cambiar la calidad) no vuelve a sonar.
     if (delayMs > 0) sfx.play('defeat');
-    const loss: LossInfo = { byBoss: this.lostToBoss, seeds };
+    const loss: LossInfo = { byBoss: lostToBossOf(this.match, this.lostToBoss), seeds };
     this.time.delayedCall(delayMs, () => EventBus.emit(GameEvents.matchLost, loss));
   }
 

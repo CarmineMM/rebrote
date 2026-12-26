@@ -14,7 +14,7 @@ import { isAtDoor } from '../game/core/doorFight';
 import { createWall } from '../game/core/match';
 import { createShooter } from '../game/core/plants';
 import type { Ambience } from '../game/view/ambience';
-import { BossOmen, createBossOmen } from '../game/view/bossView';
+import { BossOmen, bossShouts, createBossOmen } from '../game/view/bossView';
 import { BRAIN_DESIGN, type BrainDesign } from '../game/view/brainArt';
 import { BrainOmen, BrainView } from '../game/view/brainView';
 import type { Cell } from '../game/core/board';
@@ -35,6 +35,7 @@ import { MORRIS_DESIGN, type MorrisDesign } from '../game/view/morrisArt';
 import { MorrisOmen, MorrisView } from '../game/view/morrisView';
 import { NimdaView } from '../game/view/nimdaView';
 import { PlantView } from '../game/view/plantView';
+import { BlasterView } from '../game/view/blasterView';
 import { SasserView } from '../game/view/sasserView';
 import { QUALITY_PROFILES, type QualityProfile } from '../game/view/quality';
 import { SleeperMark } from '../game/view/sleeperMark';
@@ -43,6 +44,7 @@ import { WallView } from '../game/view/wallView';
 import { WORM_LOOK } from '../game/view/wormView';
 import { text } from '../i18n';
 import { NimdaMoves } from './nimdaMoves';
+import { BlasterMoves } from './blasterMoves';
 import { SasserMoves } from './sasserMoves';
 import { BOSS_LAB_SCENES, DEMO, bossView, hopInPlace, makeBoss, prepare, type BossAction, type BossLabData, type LabBossView } from './bossLabKit';
 
@@ -116,6 +118,8 @@ export class BossMovesScene extends Phaser.Scene {
   private nimda: NimdaMoves | null = null;
   /** Sasser (T-101): su cuenta, con las reglas del juego. */
   private sasser: SasserMoves | null = null;
+  /** Blaster (T-110): sus azoteas, con las reglas del juego. */
+  private blaster: BlasterMoves | null = null;
 
   constructor() {
     super(BOSS_LAB_SCENES.moves);
@@ -149,6 +153,7 @@ export class BossMovesScene extends Phaser.Scene {
     this.turning = false;
     this.nimda = null;
     this.sasser = null;
+    this.blaster = null;
   }
 
   create(): void {
@@ -171,6 +176,10 @@ export class BossMovesScene extends Phaser.Scene {
     if (this.kind === 'codeRed') this.shore = new TideShore(this, fx);
     if (this.kind === 'nimda') this.nimda = new NimdaMoves(this, fx, () => this.view, { lanes: STAGE.wallLanes, col: STAGE.wallCol });
     if (this.kind === 'sasser') this.sasser = new SasserMoves(this, fx, () => this.view, () => this.omen);
+    if (this.kind === 'blaster') {
+      const growWall = (lane: number) => new WallView(this, fx, { lane, col: STAGE.wallCol }, createWall(), true);
+      this.blaster = new BlasterMoves(this, fx, () => this.view, { shooters: this.shooters, shooterKey: ({ lane, col }) => lane * 10 + col, walls: this.walls, wallCol: STAGE.wallCol, growWall });
+    }
     this.spawnBoss(true);
   }
 
@@ -216,6 +225,11 @@ export class BossMovesScene extends Phaser.Scene {
       case 'cancel':
         if (this.sasser) this.enemy = this.sasser.act(action, enemy);
         break;
+      case 'peek':
+      case 'snipe':
+      case 'roof':
+        if (this.blaster) this.enemy = this.blaster.act(action, enemy);
+        break;
       case 'bite':
         if (!(view instanceof CodeRedView && this.ebbed) && !isAtDoor(enemy) && !this.sasser?.halted(enemy)) this.biteMs = ENEMIES[this.kind].firstBiteMs;
         break;
@@ -251,8 +265,8 @@ export class BossMovesScene extends Phaser.Scene {
         }
         break;
       case 'rage': {
-        if (this.sasser) {
-          this.enemy = this.sasser.act(action, enemy);
+        if (this.sasser ?? this.blaster) {
+          this.enemy = (this.sasser ?? this.blaster)!.act(action, enemy);
           break;
         }
         // Chernobyl (CH-06) se enfurece una vez y no vuelve atras en la partida; aqui, para repetirlo, si.
@@ -443,6 +457,11 @@ export class BossMovesScene extends Phaser.Scene {
           const lines = [entrance, slip, slam, afoot, escape, cheer, preparing];
           view.taunt(lines[Math.floor(Math.random() * lines.length)]);
         }
+        if (view instanceof BlasterView) {
+          const { entrance, nap, miss, rage, escape, cheer, preparing } = text().blaster;
+          const lines = [entrance, nap, miss, rage, escape, cheer, preparing];
+          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
+        }
         if (view instanceof SasserView) {
           const { entrance, count, reboot, cancelled, escape, cheer, preparing } = text().sasser;
           const lines = [entrance, count, reboot, cancelled, escape, cheer, preparing];
@@ -487,9 +506,10 @@ export class BossMovesScene extends Phaser.Scene {
     if (!enemy || !this.view) {
       this.nimda?.idle(delta);
       this.sasser?.idle();
+      this.blaster?.idle(delta);
       return;
     }
-    let next: Enemy = this.nimda?.step(enemy, delta) ?? this.sasser?.step(enemy, delta) ?? enemy;
+    let next: Enemy = this.nimda?.step(enemy, delta) ?? this.sasser?.step(enemy, delta) ?? this.blaster?.step(enemy, delta) ?? enemy;
     // La estatua dormida (T-056) no anda, ni Code Red con la marea baja (T-089), ni Nimda en sus puertas (T-094), ni Sasser contando (T-101).
     const still = (enemy.statue !== null && !enemy.statue.awake) || (enemy.kind === 'codeRed' && this.ebbed) || isAtDoor(enemy) || !!this.sasser?.halted(enemy);
     // Al rojo vivo (T-085), Chernobyl anda mas deprisa.
@@ -688,6 +708,7 @@ export class BossMovesScene extends Phaser.Scene {
   /** El jefe de la galeria en `x`: Brain, descubierto y quieto hasta que se le pida saltar. */
   private labBoss(x: number): Enemy {
     if (this.nimda) return this.nimda.enter();
+    if (this.blaster) return this.blaster.enter();
     const boss = makeBoss(this.kind, STAGE.lane, x);
     if (boss.kind !== 'brain' || !boss.hop) return boss;
     return { ...boss, revealMs: Infinity, hop: { ...boss.hop, ms: this.bouncing ? boss.hop.ms : Infinity } };
@@ -699,6 +720,7 @@ export class BossMovesScene extends Phaser.Scene {
     this.biteMs = null;
     this.nimda?.leave();
     this.sasser?.reset(false);
+    this.blaster?.leave();
   }
 
   /**
@@ -711,8 +733,9 @@ export class BossMovesScene extends Phaser.Scene {
       this.view.die();
       this.dropBoss();
     }
-    if (this.nimda) {
-      this.nimda.omen(() => this.spawnBoss(true));
+    const peeks = this.nimda ?? this.blaster;
+    if (peeks) {
+      peeks.omen(() => this.spawnBoss(true));
       return;
     }
     const omen =
@@ -725,20 +748,7 @@ export class BossMovesScene extends Phaser.Scene {
     const progress = { v: 0 };
     this.tweens.add({ targets: progress, v: 1, duration: 7000, onUpdate: () => omen.setProgress(progress.v) });
     for (let i = 0; i < 4; i++) this.time.delayedCall(1500 + i * 1100, () => omen.zap(i % 5));
-    const shout =
-      this.kind === 'sasser'
-        ? text().sasser.shouts.escort
-        : this.kind === 'codeRed'
-        ? text().codeRed.shouts.escort
-        : this.kind === 'chernobyl'
-        ? text().chernobyl.shouts.escort
-        : this.kind === 'morris'
-        ? text().morris.shouts.escort
-        : this.kind === 'brain'
-          ? text().brain.shouts.escort
-          : this.kind === 'elkCloner'
-            ? text().elkCloner.shouts.escort
-            : text().creeper.shouts.escort;
+    const shout = bossShouts(this.kind).escort ?? '';
     this.time.delayedCall(6200, () => omen.command(shout));
     this.time.delayedCall(9000, () => {
       omen.leapTo({ x: SCENERY.holeX, y: STAGE.lane + WORM_LOOK.footY });

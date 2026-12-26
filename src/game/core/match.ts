@@ -29,6 +29,7 @@ import { NO_JOBS, isJobs, type Jobs } from './refuge';
 import { NO_RESEARCH, healingOf, isResearchList, startingCoins, type ResearchId } from './research';
 import type { Throttle } from './throttle';
 import { longestBoost, type Boost } from './boost';
+import { awake } from './nap';
 import type { BoxerHelp } from './boxerHelp';
 import { NO_RUNNERS, type Runners } from './runners';
 import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
@@ -62,6 +63,8 @@ export interface Plant {
   readonly spent: number;
   /** El impulso de recolocar con nivel (T-105), mientras dura. */
   readonly boost?: Boost;
+  /** Dormida por Blaster (T-110, `nap.ts`): lo que le queda. */
+  readonly napMs?: number;
 }
 
 /**
@@ -373,12 +376,12 @@ function healedHp(hp: number, maxHp: number, heal: number): number {
  * T-024), conserva la proporcion de vida que tenia: una a media vida queda a media vida. El fuego y el hielo no cambian
  * la vida. Lo gastado en ella (T-046) sube un elemento por canon (`infusionCost`), con la carta o arrastrando una mina o un
  * muro: lo arrastrado costo un elemento al sembrarlo y se pagan los que faltan. `heal`, lo que cura ademas la pasiva
- * investigada (T-105, `healingOf`), en fraccion de su vida entera nueva.
+ * investigada (T-105, `healingOf`), en fraccion de su vida entera nueva. Si dormia (T-110), se despierta.
  */
 export function infusedPlant(plant: Plant, element: ElementType, heal = 0): Plant {
   const shooter = infuse(plant.shooter, element);
   const hp = (plant.hp * plantMaxHp(shooter)) / plantMaxHp(plant.shooter);
-  return { ...plant, shooter, hp: healedHp(hp, plantMaxHp(shooter), heal), spent: plant.spent + infusionCost(plant.shooter, element) };
+  return { ...awake(plant), shooter, hp: healedHp(hp, plantMaxHp(shooter), heal), spent: plant.spent + infusionCost(plant.shooter, element) };
 }
 
 /**
@@ -600,6 +603,7 @@ export function fusionTargets(state: MatchState, from: Cell): Cell[] {
  * se conserva la proporcion. Conserva la recarga del destino, que no se mueve de su casilla. Lo gastado es lo de las dos
  * (T-046, AR-02), aunque se quede con el nivel mas bajo. `heal`, lo que cura ademas la pasiva investigada (T-105,
  * `healingOf`), en fraccion de su vida entera. Si alguna iba impulsada por recolocar, sigue el impulso que mas dure.
+ * Queda despierta (T-110).
  */
 export function fusedPlant(source: Plant, target: Plant, heal = 0): Plant {
   const shooter = fuse(source.shooter, target.shooter);
@@ -686,7 +690,7 @@ export function levelUpPlant(state: MatchState, cell: Cell): MatchState {
   const plant = plantAt(state, cell) as Plant;
   const shooter = levelUp(plant.shooter);
   const leveled: Plant = {
-    ...plant,
+    ...awake(plant),
     shooter,
     hp: (plant.hp * plantMaxHp(shooter)) / plantMaxHp(plant.shooter),
     spent: plant.spent + offer.cost,

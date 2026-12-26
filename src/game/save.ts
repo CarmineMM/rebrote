@@ -22,6 +22,8 @@ import { isJobs } from './core/refuge';
 import { isBoxerHelp } from './core/boxerHelp';
 import { isRunners } from './core/runners';
 import { isBoost } from './core/boost';
+import { isNap } from './core/nap';
+import { fightsFromRoofs, isPerch, isRoofFight } from './core/roofFight';
 import { isThrottle } from './core/throttle';
 import { boltCapacity } from './core/gadgets';
 import { chargesAt, isLevelOf, isPowerId } from './core/powers';
@@ -81,9 +83,11 @@ export const SAVE_KEY = 'partida';
  * La 39 (T-101), la pelea de Sasser (`RoundState.rebootFight`); el brote 10 deja de estar en preparacion: con ella se descartan tambien
  * las del brote 10 sin jefe. La 40 (T-105), el impulso de recolocar en disparadoras y ballestas (`Plant.boost`, `Crossbow.boost`) y en
  * sus virotes (`Bolt.power`), y lo que duran enteros los abrojos (`Caltrops.fullMs`). La 41 (T-106), A toda marcha en marcha
- * (`MatchState.throttle`) y su hueco en el panel. La 42 (T-108), la casilla a la que apunta Spotter (`Enemy.aim`).
+ * (`MatchState.throttle`) y su hueco en el panel. La 42 (T-108), la casilla a la que apunta Spotter (`Enemy.aim`). La 43 (T-110), Blaster:
+ * su turno en las azoteas (`Enemy.roof`; antes de su combate, `RoundState.roof`) y lo que duerme (`Plant.napMs`, `Crossbow.napMs`); el
+ * brote 11 deja de estar en preparacion: con ella se descartan tambien las del brote 11 sin jefe.
  */
-export const SAVE_VERSION = 42;
+export const SAVE_VERSION = 43;
 
 export interface SavedGame {
   readonly version: number;
@@ -279,6 +283,7 @@ function isSown(value: unknown): value is Sown {
   if (value.kind === 'wall') return true;
   // La ballesta (T-064): su vida, que no pasa de la entera, y su recarga.
   if (value.boost !== undefined && !isBoost(value.boost)) return false;
+  if (value.napMs !== undefined && !isNap(value.napMs)) return false;
   if (value.kind === 'crossbow') return value.hp <= CROSSBOW.hp && isNumber(value.reloadMs);
   if (value.kind === 'ice') return isNumber(value.ms) && value.ms > 0 && isNumber(value.maxHp) && value.maxHp >= value.hp;
   if (value.kind !== 'shooter' || !isNumber(value.reloadMs) || !isInt(value.spent, 0) || !isRecord(value.shooter)) return false;
@@ -316,6 +321,8 @@ function isEnemy(value: unknown): value is Enemy {
     (value.statue === null) === !sleepsOnBoard(value.kind) &&
     isNullOr(value.doorFight, isDoorFight) &&
     (value.doorFight === null) === !fightsAtDoors(value.kind as Enemy['kind']) &&
+    isNullOr(value.roof, isRoofFight) &&
+    (value.roof === null) === !fightsFromRoofs(value.kind as Enemy['kind']) &&
     isNullOr(value.smelter, isSmelter) &&
     (value.smelter === null) === !smelts(value.kind as Enemy['kind']) &&
     isNullOr(value.guard, isGuard) &&
@@ -414,7 +421,8 @@ function isRound(value: unknown, outbreak: OutbreakId): boolean {
     isNullOr(value.landing, isCell) &&
     isDoorList(value.doors) &&
     isNullOr(value.reboot, isReboot) &&
-    isNullOr(value.rebootFight, (fight) => isRebootFight(fight, value.reboot !== null))
+    isNullOr(value.rebootFight, (fight) => isRebootFight(fight, value.reboot !== null)) &&
+    isNullOr(value.roof, isPerch)
   );
 }
 

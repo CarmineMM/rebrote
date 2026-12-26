@@ -16,6 +16,9 @@ const BULLET_LOOK = {
   size: 1.2,
 } as const;
 
+/** Lo que tarda una semilla en llegar del borde del cesped a la azotea de Blaster (T-110). */
+const REACH_MS = 130;
+
 /** El rebote de la semilla en el escudo del Brick (T-079): hacia atras y arriba (en casillas), cuanto gira y cuanto dura. */
 const SEED_BOUNCE = { dx: 0.42, dy: 0.3, spin: -300, ms: 380 } as const;
 
@@ -82,7 +85,13 @@ export class BulletView {
    * hielo, en unos copos con un anillo azul claro. La que para el escudo del Brick (`shielded`, T-079) no revienta: rebota
    * hacia atras girando, con un anillo de metal; lo que deja (brasas o copos) sale igual, porque le llega entero.
    */
-  impact(shielded = false): void {
+  impact(shielded = false, reach?: { x: number; y: number }): void {
+    if (reach) {
+      // Blaster (T-110): las reglas acaban en el borde del cesped, pero se le ve en su azotea; la semilla sigue hasta el.
+      this.scene.tweens.killTweensOf(this.seed);
+      this.scene.tweens.add({ targets: this.seed, x: reach.x, y: reach.y, duration: REACH_MS, onComplete: () => this.impact(shielded) });
+      return;
+    }
     const { x, y } = this.seed;
     // Pocas particulas: una fusionada dispara tres semillas a la vez y taparian al gusano.
     if (this.element === 'fire') this.fx.embers(x, y, 5);

@@ -1,11 +1,12 @@
 /**
  * Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`): la disparadora con su nivel y lo
  * que cuesta subirla, el muro que se puede arrancar (T-046) o la ballesta de Ada, que no sube y se desmonta. Con mejoras
- * del Taller (T-073), la ballesta dice sus pasos. Lo pinta React (`LevelPanel`); aqui se arma con las reglas de core y los
+ * del Taller (T-073), la ballesta dice sus pasos; dormida por Blaster (T-110), lo que le queda. Lo pinta React (`LevelPanel`); aqui se arma con las reglas de core y los
  * puntos de la pagina donde se apoya.
  */
 import type { Cell } from '../../core/board';
-import { crossbowAt, levelUpOffer, plantAt, uprootRefund, wallAt, type MatchState } from '../../core/match';
+import { crossbowAt, levelUpOffer, plantAt, sownAt, uprootRefund, wallAt, type MatchState } from '../../core/match';
+import { napLeft } from '../../core/nap';
 import { isUnlocked } from '../../core/rounds';
 import { upgradeLevel, upgradeStep } from '../../core/workshop';
 import type { PagePoint, PlantPanel } from '../../EventBus';
@@ -29,6 +30,7 @@ export function plantPanelOf(match: MatchState, cell: Cell, foot: ScreenPoint, t
   if (!open) return null;
   const { cellWidth } = plantPlacement(cell);
   const level = plant?.shooter.level ?? 1;
+  const napMs = napLeft(sownAt(match, cell));
   return {
     id: cellKey(cell),
     subject: plant ? 'shooter' : crossbow ? 'crossbow' : 'wall',
@@ -43,6 +45,7 @@ export function plantPanelOf(match: MatchState, cell: Cell, foot: ScreenPoint, t
     },
     uproot,
     upgradeLevels: crossbow ? { cord: upgradeLevel(upgradeStep(match.upgrades, 'cord')), bolt: upgradeLevel(upgradeStep(match.upgrades, 'bolt')) } : null,
+    napSeconds: napMs > 0 ? Math.ceil(napMs / 1000) : null,
     above: toPage(foot.x, foot.y - cellWidth * LOOK.panelAbove),
     below: toPage(foot.x, foot.y + cellWidth * LOOK.panelBelow),
     right: toPage(foot.x + cellWidth * LOOK.panelSide.x, foot.y - cellWidth * LOOK.panelSide.y),

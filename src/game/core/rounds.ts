@@ -13,10 +13,12 @@ import { outbreakIndex, outbreakScript, outbreaksBefore, roundCount, type Outbre
 import { doorCells, doorExit, doorsOpenAt, drawDoors, groupLanes, openDoors, type Door, type DoorEvent, type DoorPlan } from './doors';
 import { enterByDoors, fightsAtDoors, stepDoorFight, type DoorFightEvent } from './doorFight';
 import { isGadgetKind } from './gadgets';
+import { wakeAll } from './nap';
 import type { ElementType } from './plants';
 import { awaitsReboot, stepReboot, type Reboot } from './reboot';
 import { fightsByRebooting, newRebootFight, stepRebootFight, type RebootFight, type RebootFightEvent } from './rebootFight';
 import { researchLevelCap } from './research';
+import { enterRoof, fightsFromRoofs, stepRoof, type Perch, type RoofEvent } from './roofFight';
 import { rollRunners } from './runners';
 import { creditRound } from './seeds';
 import { smelts, spawnSmelter } from './smelter';
@@ -146,6 +148,8 @@ export interface RoundScript {
   readonly doors?: DoorPlan;
   /** Cuando empieza a contar Sasser (T-100), en milisegundos desde que empieza el ataque. Sin ellas, no hay reinicios. */
   readonly reboots?: readonly number[];
+  /** Cuando se asoma Blaster a disparar antes de su combate (T-110), en milisegundos desde que empieza el ataque. */
+  readonly roofShots?: readonly number[];
   readonly groups: readonly RoundGroup[];
 }
 
@@ -202,6 +206,8 @@ export interface RoundState {
   readonly reboot: Reboot | null;
   /** La pelea de Sasser (T-101), desde que sale en el combate final hasta que cae; null antes y en las demas rondas. */
   readonly rebootFight: RebootFight | null;
+  /** El disparo de Blaster en una ronda antes de su combate (T-110, `roofShots`): el que viene o el que esta en marcha. En su combate, null: va en el. */
+  readonly roof: Perch | null;
 }
 
 /** Lo que paso con las rondas durante un paso. La vista lo anima; el estado ya esta cambiado. */
@@ -241,7 +247,9 @@ export type RoundEvent =
   /** La pelea de Nimda en sus puertas (T-094, `doorFight.ts`). */
   | DoorFightEvent
   /** El reinicio (T-100, `reboot.ts`): Sasser empieza a contar y, a cero, se levantan los que cayeron. En su pelea (T-101), se le cancela. */
-  | RebootFightEvent;
+  | RebootFightEvent
+  /** Blaster en las azoteas (T-110, `roofFight.ts`): asomarse, apuntar, disparar y esconderse. */
+  | RoofEvent;
 
 export interface RoundStep {
   readonly state: MatchState;
@@ -255,7 +263,7 @@ export function createRound(outbreak: OutbreakId, index = 0): RoundState {
   if (!Number.isInteger(index) || index < 0 || index >= roundCount(outbreak)) {
     throw new Error(`Ronda invalida: ${index} del brote ${outbreak}`);
   }
-  return { index, phase: 'prep', prepMs: ROUND_PREP.durationMs, elapsedMs: 0, released: 0, waiting: [], brood: null, tide: null, landing: null, doors: [], reboot: null, rebootFight: null };
+  return { index, phase: 'prep', prepMs: ROUND_PREP.durationMs, elapsedMs: 0, released: 0, waiting: [], brood: null, tide: null, landing: null, doors: [], reboot: null, rebootFight: null, roof: null };
 }
 
 export function roundScript(outbreak: OutbreakId, index: number): RoundScript {
@@ -479,9 +487,9 @@ export function bossFirstSeenRound(outbreak: OutbreakId): number | null {
 export function isBossPreparing(state: MatchState): boolean {
   const { round, outbreak } = state;
   // La estatua de Michelangelo (T-056) ya esta en el tablero: no hay nadie preparandose a la derecha.
-  // Nimda (T-094) no espera ahi: en la ronda de antes se asoma por las puertas del cesped (`doorOmen`).
+  // Nimda (T-094) no espera ahi: en la ronda de antes se asoma por las puertas del cesped (`doorOmen`). Blaster (T-110), por las azoteas (`roofStroll`).
   const { boss } = outbreakScript(outbreak);
-  if (round.phase === 'won' || hasStatue(outbreak) || (boss && fightsAtDoors(boss))) return false;
+  if (round.phase === 'won' || hasStatue(outbreak) || (boss && (fightsAtDoors(boss) || fightsFromRoofs(boss)))) return false;
   const script = roundScript(outbreak, round.index);
   if (script.bossPreparing) return true;
   const bossGroup = bossGroupIndex(outbreak, script);
@@ -631,7 +639,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   /** La marea de Code Red (T-089), con su reloj, que corre como el de los gusanos de Morris. */
   let tide = round.tide;
   let tideMs = dt;
-  /** Lo que corre la pelea de Nimda (T-094) o la de Sasser (T-101). */
+  /** Lo que corre la pelea de Nimda (T-094), la de Sasser (T-101) o la de Blaster (T-110). */
   let fightMs = dt;
   const waiting = [...round.waiting];
   const index = round.index;
@@ -659,6 +667,12 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       events.push({ type: 'doorsOpened', cells: doorCells({ ...current, round }) });
       return;
     }
+    // Blaster (T-110) tampoco: sale escondido en las azoteas.
+    if (fightsFromRoofs(next.kind)) {
+      current = enterRoof(current);
+      spawned.push(current.enemies[current.enemies.length - 1]);
+      return;
+    }
     if (!isBoss(next.kind) && current.enemies.length >= CROWD.max) {
       waiting.push(next);
       return;
@@ -672,13 +686,15 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
     if (exit) events.push({ type: 'doorUsed', cell: exit, enemyId: current.enemies[count].id });
   };
   // T-026: en la ronda del jefe, cuando el jefe ya salio y cayo, los grupos que faltan (sus refuerzos) ya no salen, ni lo que
-  // esperaba fuera (T-042), ni mas gusanos de Morris ni mas marea de Code Red. Con Sasser (T-101) se va su cuenta: nadie se levanta.
+  // esperaba fuera (T-042), ni mas gusanos de Morris ni mas marea de Code Red. Con Sasser (T-101) se va su cuenta: nadie se levanta. Sin
+  // Blaster (T-110) se despiertan las plantas.
   if (bossFallen(outbreak, script, released, current.enemies)) {
     released = groups.length;
     waiting.length = 0;
     brood = null;
     tide = null;
     round = { ...round, reboot: null, rebootFight: null };
+    current = wakeAll(current);
   }
   // T-065 (ML-08): un grito que se adelanta a su grupo (la corneta de Melissa) suena en cuanto llega su hora, aunque el grupo aun
   // no salga. Los de la escolta suenan al salir su grupo, abajo.
@@ -711,7 +727,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       tideMs = elapsedMs - group.atMs;
     }
     if (fightsByRebooting(group.kind)) round = { ...round, rebootFight: newRebootFight() };
-    if (fightsAtDoors(group.kind) || fightsByRebooting(group.kind)) fightMs = elapsedMs - group.atMs;
+    if (fightsAtDoors(group.kind) || fightsByRebooting(group.kind) || fightsFromRoofs(group.kind)) fightMs = elapsedMs - group.atMs;
     released++;
   }
   // Los gusanos de Morris (MR-07): mientras vive, uno cada poco por turnos en los cinco carriles, con los niveles de la ronda.
@@ -744,6 +760,12 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   const rebooting = round.rebootFight ? stepRebootFight({ ...current, round }, Math.min(dt, fightMs), spawnX) : stepReboot({ ...current, round }, script.reboots ?? [], before, elapsedMs, spawnX);
   [current, round] = [rebooting.state, rebooting.state.round];
   events.push(...rebooting.events);
+  // Blaster (T-110): su turno en las azoteas. La escuadra que no cabe espera fuera; el refuerzo que no cabe no sale.
+  const roofs = stepRoof({ ...current, round }, Math.min(dt, fightMs), script.roofShots ?? [], elapsedMs, random);
+  [current, round] = [roofs.state, roofs.state.round];
+  events.push(...roofs.events);
+  for (const { kind, lane } of roofs.squad) release({ kind, lane, level: rollLevel(), haste, door: false });
+  for (const { kind, lane } of roofs.troops) if (current.enemies.length < CROWD.max) release({ kind, lane, level: rollLevel(), haste, door: false });
   round = { ...round, elapsedMs, released, waiting, brood, tide };
 
   // La estatua dormida (T-056) no cuenta: se queda en el tablero de una ronda a la siguiente. Las siluetas (T-100), si: faltan por levantarse.
@@ -756,12 +778,13 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       current = credit.state;
       events.push({ type: 'roundCleared', index: round.index, seeds: credit.seeds, bonus: credit.bonus });
       round = createRound(outbreak, round.index + 1);
+      current = wakeAll(current);
       // T-077: al empezar la preparacion, quiza vuelven los recaderos del Refugio (sin ellos no se gasta azar).
       current = rollRunners(current, round.index, random);
       events.push({ type: 'roundStarted', index: round.index });
     } else {
       events.push({ type: 'roundCleared', index: round.index, seeds: 0, bonus: 0 });
-      round = { ...round, phase: 'won', brood: null, tide: null, doors: [], reboot: null, rebootFight: null };
+      round = { ...round, phase: 'won', brood: null, tide: null, doors: [], reboot: null, rebootFight: null, roof: null };
       events.push({ type: 'won' });
     }
     // T-042: la sobrecarga no pasa a la preparacion siguiente.

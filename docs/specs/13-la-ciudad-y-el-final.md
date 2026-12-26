@@ -86,7 +86,7 @@ Simulación del 22 dic 2026 en una copia aparte del repo, en 0.31.9: el guion de
 | 15 a 17 | 4 | 7 a 8 |
 | 18 y 19 | 4 y 5 | 8 |
 
-Del 12 en adelante, por simular. En el 11, con nivel base 6 se ganan 32 de 60 y con el 7, todas (`16-brote-11-blaster.md`). **El techo está cerca:** el 5 ya vale lo que un nivel 9 a 10 de los de antes. Diez brotes no se pueden sostener subiendo niveles: la dificultad la tienen que poner las mecánicas (el reinicio, las voladoras, la noche). Para la tercera torre hará falta más: otra investigación, más semillas o las dos.
+Del 12 en adelante, por simular. En el 11, con nivel base 6 se ganan 42 de 100 y con el 7, todas (`16-brote-11-blaster.md`). **El techo está cerca:** el 5 ya vale lo que un nivel 9 a 10 de los de antes. Diez brotes no se pueden sostener subiendo niveles: la dificultad la tienen que poner las mecánicas (el reinicio, las voladoras, la noche). Para la tercera torre hará falta más: otra investigación, más semillas o las dos.
 
 ### Una familia por acto, no por virus (LC-05)
 

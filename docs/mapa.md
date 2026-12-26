@@ -44,6 +44,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/dev/
 
 - `LivePortrait.tsx`: Retrato animado de un personaje (T-031): parpadea y, si habla, abre y cierra la boca.
+- `blasterLooks.ts`: Las propuestas de Blaster, el Francotirador (T-110, BL-09), en la galeria `/proposals/jefes.html`: `BlasterLooks`.
+- `blasterMoves.ts`: La pelea de Blaster en la escena "Movimientos" del catalogo de jefes (T-110).
 - `bossLab.tsx`: Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`.
 - `bossLabKit.ts`: Lo comun de las dos escenas de los jefes, la de las propuestas (`bossLooksScene.ts`) y la del catalogo (`bossLabScenes.ts`).
 - `bossLabScenes.ts`: La escena "Movimientos" del catalogo de jefes (`/catalog/jefes.html`, T-040): un jefe sobre el tablero de verdad, con algo sembrado delante y un boton por cada cosa que hace.
@@ -147,6 +149,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/game/audio/
 
 - `cues.ts`: Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso y reproduce lo que devuelve.
+- `cuesBlaster.ts`: Lo que suena con la pelea de Blaster (T-110), sin Phaser ni Web Audio.
 - `music.ts`: El unico que reproduce la musica de fondo (T-015).
 - `musicCues.ts`: Que musica suena en cada momento (T-015), sin Web Audio: asi se prueba con Vitest.
 - `musicUrls.ts`: Direcciones de la musica (T-015, U-05), sin Web Audio ni navegador: asi se prueban con Vitest.
@@ -168,7 +171,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/game/config/balance/
 
 - `blasterRounds.ts`: Guion del brote 11, Blaster (T-109): sus 8 rondas, las calles de arriba, con las tropas de la ciudad y Spotter.
-- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Sasser, Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
+- `bosses.ts`: Numeros de los jefes (T-059, regla 2): Blaster, Sasser, Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
 - `chernobylRounds.ts`: Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, con el Brick (T-079) y el jefe (T-080).
 - `cityRounds.ts`: Lo comun de los guiones de la ciudad (T-099, T-109): como se escribe una ronda (`street`), los carriles de cada oleada y lo que el Brick va por encima de las demas.
@@ -216,6 +219,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `match.ts`: Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`), `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`).
 - `melissaFight.ts`: La pelea a saltos de Melissa, la Mensajera (T-065, ML-10, Carmine, 13 dic 2026).
 - `morrisRetreat.ts`: La retirada de Morris (T-051, RT-01 a RT-07): al quedarle poca vida se da la vuelta, retrocede, cambia de carril bajo tierra y sale curado y con prisa.
+- `nap.ts`: Dormir lo que dispara (T-110): el disparo de Blaster (`roofFight.ts`) duerme una disparadora o una ballesta `BLASTER.napMs`.
 - `outbreaks.ts`: Brotes (T-018, ADR-0015): cada campana que acaba en un jefe ("Brote 1: Creeper").
 - `overload.ts`: La sobrecarga (T-042): lo que llena su barra, cuando se enciende y se apaga y lo que acelera.
 - `plants.ts`: Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`, `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus canones.
@@ -225,6 +229,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `refuge.ts`: El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que trabajan.
 - `replayReward.ts`: Lo que da volver a ganar un brote ya vencido (0.30.24).
 - `research.ts`: Investigaciones (T-083): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero, pagado una vez con semillas (y engranajes, si los pide) y para siempre.
+- `roofFight.ts`: La pelea de Blaster, el Francotirador, jefe del brote 11 (T-110): el duelo de azoteas.
 - `rounds.ts`: Rondas con guion (T-007).
 - `route.ts`: Ruta de brotes e Invernadero (T-019, ADR-0016): que brotes ve el jugador fuera de la partida y cual le toca.
 - `runners.ts`: Los recaderos del Refugio (T-077): en la preparacion de una ronda, quiza vuelven con monedas y Patty o Ada asoman a decirlo.
@@ -259,9 +264,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `hud.ts`: Lo que la escena del tablero cuenta al HUD (T-059, antes en `BoardScene.ts`): la ronda (`roundInfo`), la barra del jefe (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`).
 - `info.ts`: Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
 - `look.ts`: Aspecto y ritmo del tablero (`LOOK`), atajos de desarrollo (`DEBUG`) y prueba de rendimiento (`STRESS`).
+- `napStage.ts`: Lo que duerme, en la escena del tablero (T-110): `NapStage` lo lleva del estado (`napLeft`, `core/nap.ts`) a la pantalla, tambien al cargar la partida: su burbuja (`NapView`) y la postura de la planta o de la ballesta.
 - `plantPanel.ts`: Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`): la disparadora con su nivel y lo que cuesta subirla, el muro que se puede arrancar (T-046) o la ballesta de Ada, que no sube y se desmonta.
 - `powerAim.ts`: Lo que se ve al apuntar un poder que se lanza a una casilla (T-021; separado de `BoardScene.ts` en T-081): la granada, con su alcance y la granada fantasma, y el muro de hielo, con sus casillas y sus bloques fantasma.
 - `rebootStage.ts`: El reinicio en la escena del tablero (T-100): `RebootStage` lleva la cuenta de Sasser del estado a la pantalla.
+- `roofStage.ts`: Las azoteas de Blaster en la escena del tablero (T-110).
 - `sleepers.ts`: El jefe que espera en el tablero, en la escena del tablero (T-065, antes en `BoardScene.ts`): Michelangelo (T-056) o Melissa.
 - `smelterStage.ts`: Chernobyl en la escena del tablero (T-080): pinta la escoria y la casilla que brilla, y anima en su vista lo que cuentan sus eventos.
 - `snipeStage.ts`: Los que apuntan de lejos, en la escena del tablero (T-108): `SnipeStage` lleva la linea de luz (`AimLineView`) de cada Spotter que apunta, desde el estado (`Enemy.aim`), tambien al cargar la partida, y anima su disparo.
@@ -273,7 +280,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/sim/
 
-- `blaster.sim.ts`: Simulacion del brote 11, Blaster, en preparacion (T-109), con bots: `npm run sim`.
+- `blaster.sim.ts`: Simulacion del brote 11, Blaster, el Francotirador (T-109 y T-110), con bots: `npm run sim`.
 - `bot.ts`: Bots para simular un brote entero (T-026) sin pantalla: juegan con las reglas de `core` como lo haria un jugador que sabe lo que hace, para ajustar el guion y comprobar que el escudo importa.
 - `codeRed.sim.ts`: Simulacion del brote 8, Code Red, la Marea Roja (T-087, T-088 y T-089), con bots: `npm run sim`.
 - `deviceBot.ts`: Lo que hace el bot de la simulacion con los ingenios de Ada (T-081), con `devices` en su estilo (`bot.ts`): la partida trae la rueda dentada y los abrojos, y los usa como un jugador que sabe lo que hace, solo en el ataque.
@@ -281,7 +288,9 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `nimda.sim.ts`: Simulacion del brote 9, Nimda, con sus puertas en el cesped (T-093) y su jefe (T-094), con bots: `npm run sim`.
 - `outbreaks.sim.ts`: Simulacion de los brotes con bots (T-026): no va con `npm test`, sino con `npm run sim`, porque tarda.
 - `rebootBot.ts`: Lo que hace el bot con la granada (T-100), con `grenade` en su estilo (`bot.ts`): la partida trae una (`GRENADE_LOADOUT`), y la lanza cuando Sasser cuenta, a la casilla donde pilla a mas.
+- `roofBot.ts`: Lo que hace el bot contra Blaster (T-110), con `answersRoof` en su estilo (`bot.ts`): al ver la linea de luz, un muro delante de su blanco, si no hay ya un escudo que la pare.
 - `sasser.sim.ts`: Simulacion del brote 10, Sasser, el Reinicio (T-099 a T-101), con bots: `npm run sim`.
+- `seeded.ts`: El azar con semilla de las simulaciones: con el, cada partida de los bots se puede repetir.
 - `smelterBot.ts`: Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda.
 - `tideBot.ts`: Lo que sabe el bot de la simulacion contra Code Red, la Marea Roja (T-089): guardar una mina de hielo para la bajamar, que es cuando el hielo frena, y sembrarla donde alcance a mas tropas.
 
@@ -290,12 +299,17 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `aimLineArt.ts`: Dibujos de la linea de luz con que se apunta de lejos (T-108), sin Phaser: el trazo, que la vista estira de la farola a la casilla, la mirilla del suelo y el aro que se cierra sobre ella (`AIM_TEX`, `registerAimTextures`).
 - `aimLineView.ts`: La linea de luz de quien apunta de lejos (T-108), en pantalla: `AimLineView` tiende una linea fina de su farola a la casilla que apunta, con una mirilla en el suelo y un aro que se cierra sobre ella hasta que dispara.
 - `ambience.ts`: Todo lo que se mueve en el escenario (ADR-0004): sol, nubes, pajaros, arbol, viento sobre el cesped, polen, hojas, mariposas, flores, luces de la ciudad y el suelo corrupto que late.
+- `blasterArt.ts`: Arte de Blaster, el Francotirador (T-110), jefe del brote 11, sin Phaser: las tres propuestas de BL-09 (`BLASTER_DESIGNS`).
+- `blasterFigure.ts`: El cuerpo de Blaster en pantalla (T-110): monta sus piezas (`blasterArt.ts`) en un contenedor y las pone en postura.
+- `blasterPortrait.ts`: La foto de Blaster (T-110) para la ficha, la ruta y el catalogo: `blasterPieces` da sus piezas a `portrait.ts`, con la propuesta del juego (`BLASTER_DESIGN`).
+- `blasterTextures.ts`: Texturas de Blaster, el Francotirador (T-110): sus piezas (`blasterArt.ts`) y su trozo de azotea (`roofArt.ts`).
+- `blasterView.ts`: Vista de Blaster, el Francotirador (T-110): `BlasterView`, que cumple `EnemyView`.
 - `boardCanvas.ts`: Pintar con Canvas 2D en coordenadas de tablero (ADR-0005): el terreno (`textures.ts`) y los suelos del tablero (`floors/`) dibujan en casillas y aqui se pasan a la camara inclinada.
 - `boardFloor.ts`: Que suelo del tablero usa el juego (`FLOOR`, T-050: el cesped a cuadros de siempre) y cuanto dibuja las columnas (`FLOOR_GRID`, SU-03).
 - `boardMarks.ts`: Marcas sobre el tablero que comparten las cartas (sembrar, infundir) y el arrastre para fusionar: casillas, areas y el rotulo que cuenta que pasara al soltar.
 - `boltView.ts`: Virote de la ballesta en vuelo (T-064, `BoltView`): cruza su carril y deja un destello en cada enemigo que atraviesa.
 - `bossBubble.ts`: Bocadillo de un jefe con lo que dice: sale con un salto, sigue a su cabeza y se va solo.
-- `bossTextures.ts`: Registra las texturas de los ultimos jefes (T-089): Melissa, Chernobyl, Code Red, Nimda y Sasser, cada uno con la propuesta del juego.
+- `bossTextures.ts`: Registra las texturas de los ultimos jefes (T-089): Melissa, Chernobyl, Code Red, Nimda, Sasser y Blaster, cada uno con la propuesta del juego.
 - `bossView.ts`: Lo comun de los jefes (T-026): la vista de cada enemigo y la de su jefe si lo es (`createEnemyView`), el jefe que se prepara de cada brote (`createBossOmen`, `BossOmen`) y lo que grita cada uno al mandar a su escolta (`bossShouts`).
 - `brainArt.ts`: Arte de Brain, el Cerebro (T-039), jefe del brote 3, sin Phaser: lo registra `textures.ts` y lo colocan `brainView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
 - `brainView.ts`: Brain, el Cerebro (T-039), jefe del brote 3.
@@ -355,6 +369,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `moltenSpitView.ts`: El metal fundido que escupe Chernobyl enfurecido (T-085, CH-11), en pantalla: el pegote en vuelo y el charco que burbujea.
 - `morrisArt.ts`: Arte de Morris, el Imparable (T-042), jefe del brote 4, sin Phaser: lo registra `textures.ts` y lo colocan `morrisView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
 - `morrisView.ts`: Morris, el Imparable (T-042), jefe del brote 4.
+- `napArt.ts`: Arte de lo que duerme Blaster (T-110), sin Phaser: el parpado que cierra el ojo de la disparadora, uno por variante (`paintNapLid`), y la burbuja del sueno, con su luna (`paintNapBubble`).
+- `napView.ts`: Lo que duerme Blaster, en pantalla (T-110): `NapView`, la burbuja que flota sobre lo dormido, con un anillo que se vacia con lo que le queda.
 - `nimdaArt.ts`: Arte de Nimda, el de las Mil Puertas (T-094), jefe del brote 9, sin Phaser: las tres propuestas de NI-10 (`NIMDA_DESIGNS`).
 - `nimdaFigure.ts`: El cuerpo de Nimda en pantalla (T-094): monta sus piezas (`nimdaArt.ts`) en un contenedor y las pone en postura.
 - `nimdaPortrait.ts`: La foto de Nimda (T-094) para la ficha, la ruta y el catalogo: `nimdaPieces` da sus piezas en reposo y a pie, entero, con la propuesta del juego (`NIMDA_DESIGN`), a `portrait.ts`.
@@ -376,6 +392,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `researchPortrait.ts`: Las fotos de las hojas pasivas de la mesa de investigacion (T-105, `researchPortraits`): la planta que queda al fusionar (dos canones) y al infundir (de fuego), recortadas sobre transparente con las texturas del juego.
 - `resistArt.ts`: Arte de la inmunidad (T-088, IE-04): el copo que se parte contra una tropa a la que el hielo no frena, en dos mitades con el borde roto en zigzag.
 - `resistView.ts`: La inmunidad en pantalla (T-088, IE-04): la primera vez que un enemigo resiste un efecto (evento `resisted`), un copo sale contra el, se parte en dos y las mitades caen, y sube la palabra "Inmune".
+- `roofArt.ts`: Los trozos de azotea en los que se asoma Blaster (T-110), sin Phaser: uno por propuesta de BL-09 (`BlasterDesign`).
+- `roofView.ts`: Una azotea de las de Blaster, en pantalla (T-110): `RoofView`, el trozo de tejado de un carril, con sus capas (`roofArt.ts`), y donde va (`roofFoot`, `ROOF_LOOK`).
 - `sasserArt.ts`: Arte de Sasser, el Reinicio (T-101), jefe del brote 10, sin Phaser: los pintores de sus piezas en las tres propuestas de SS-10.
 - `sasserFigure.ts`: El cuerpo de Sasser en pantalla (T-101): monta sus piezas y las pone en postura en cada fotograma.
 - `sasserOmen.ts`: Sasser asomado a la derecha del jardin (T-101): `SasserOmen`, el `BossOmen` de su brote.

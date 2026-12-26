@@ -76,6 +76,7 @@ export class CrossbowView {
   private readonly intervalMs: number;
   private pose = '';
   private lifted = false;
+  private asleep = false;
   private flashTimer?: Phaser.Time.TimerEvent;
   private restTint = 0xffffff;
 
@@ -140,7 +141,8 @@ export class CrossbowView {
   /** Sigue a la ballesta del estado: la cuerda que se tensa con la recarga y el tinte de lo gastada que esta. */
   sync(crossbow: Crossbow | null): void {
     if (!crossbow || !this.holder.active) return;
-    const { frame, loaded } = crossbowPose(crossbow.reloadMs, this.intervalMs / boostedRate(crossbow));
+    // Dormida (T-110): la cuerda, floja.
+    const { frame, loaded } = this.asleep ? { frame: 0, loaded: false } : crossbowPose(crossbow.reloadMs, this.intervalMs / boostedRate(crossbow));
     const pose = `${frame}:${loaded}`;
     if (pose !== this.pose) {
       // Cada salto de la cuerda (la manivela que da otra vuelta) se nota con un tiron pequeno; al cargar, algo mas.
@@ -188,6 +190,14 @@ export class CrossbowView {
     this.lifted = lifted;
     this.scene.tweens.add({ targets: this.holder, alpha: lifted ? PLANT_LOOK.liftedAlpha : 1, duration: lifted ? 120 : 160 });
     if (!lifted) this.pulse(this.squash, 320);
+  }
+
+  /** Dormida por Blaster (T-110): se vence hacia delante con la cuerda floja; al despertar, se endereza. */
+  setAsleep(asleep: boolean): void {
+    if (this.asleep === asleep || !this.holder.active) return;
+    this.asleep = asleep;
+    const pose = asleep ? { angle: 7, scaleY: 0.92, duration: 480, ease: 'Bounce.Out' } : { angle: 0, scaleY: 1, duration: 360, ease: 'Back.Out' };
+    this.scene.tweens.add({ targets: this.figure, ...pose });
   }
 
   /** Seleccionada: un saltito corto, como el muro. */
