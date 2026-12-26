@@ -224,7 +224,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `match.ts`: Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`), `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`).
 - `melissaFight.ts`: La pelea a saltos de Melissa, la Mensajera (T-065, ML-10, Carmine, 13 dic 2026).
 - `morrisRetreat.ts`: La retirada de Morris (T-051, RT-01 a RT-07): al quedarle poca vida se da la vuelta, retrocede, cambia de carril bajo tierra y sale curado y con prisa.
-- `nap.ts`: Dormir lo que dispara (T-110): el disparo de Blaster (`roofFight.ts`) duerme lo que dispara (disparadora, ballesta o Tirachinas) `BLASTER.napMs`.
+- `nap.ts`: Dormir lo que dispara (T-110): el disparo de Blaster (`roofFight.ts`) duerme lo que dispara (disparadora, ballesta o Tirachinas) lo que diga `napLength`.
 - `outbreaks.ts`: Brotes (T-018, ADR-0015): cada campana que acaba en un jefe ("Brote 1: Creeper").
 - `overload.ts`: La sobrecarga (T-042): lo que llena su barra, cuando se enciende y se apaga y lo que acelera.
 - `plants.ts`: Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`, `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus canones.

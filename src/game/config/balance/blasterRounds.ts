@@ -135,11 +135,14 @@ export const BLASTER_ROUNDS: readonly RoundScript[] = [
     ],
     { bossPreparing: true, roofShots: [25_000, 50_000] },
   ),
-  // La escolta, toda de nivel 5: 5 Capper, 3 Lid y 2 Spotter. Tras ella, Blaster, y la tabla de la ronda es la de sus refuerzos.
+  // Nada mas empezar, tres Bricks (de nivel 8, como en la 6 y la 7). La escolta, toda de nivel 5: 5 Capper, 3 Lid y 2 Spotter. Tras ella, Blaster, y al rato, otros
+  // cuatro Bricks, si sigue en pie. La tabla de la ronda es la de sus refuerzos.
   street({ 3: 1, 4: 1 }, [
+    { atMs: 1_000, kind: 'brick', lanes: CENTER },
     { atMs: 4_000, kind: 'capper', lanes: ALL, level: ESCORT_LEVEL, shout: 'escort' },
     { atMs: 6_000, kind: 'lid', lanes: CENTER, level: ESCORT_LEVEL },
     { atMs: 10_000, kind: 'spotter', lanes: INNER, level: ESCORT_LEVEL },
     { atMs: BOSS_AT_MS, kind: 'blaster', lanes: [2] },
+    { atMs: 40_000, kind: 'brick', lanes: OUTER },
   ]),
 ];

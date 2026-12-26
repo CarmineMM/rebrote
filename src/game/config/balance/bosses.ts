@@ -8,7 +8,7 @@
  * Lo propio de Blaster, el Francotirador (T-110; BL-05 a BL-11 cerradas por Carmine el 26 dic 2026), jefe del brote 11: su turno en las
  * azoteas (`src/game/core/roofFight.ts`). El original disparaba peticiones, todos los equipos a la vez, contra el sitio del arreglo.
  * - Escondido `hiddenMs`, apunta `aimMs` y, tras disparar, sigue a la vista `spentMs`. Solo se le puede dar asomado: 5 de cada 8 s.
- * - Lo que acierta duerme `napMs` (`nap.ts`) y por ese carril entra una escuadra (`squad`).
+ * - Lo que acierta duerme `napMs`, o `finalNapMs` en su combate (`nap.ts`), y por ese carril entra una escuadra (`squad`).
  * - Mientras vive, un refuerzo cada `troopEveryMs`, por turnos entre los carriles, con los niveles de su ronda (3 y 4).
  * - Con `enragedBelow` de su vida o menos apunta a dos piezas de dos carriles.
  * PROVISIONAL: se ajusta con `npm run sim` y jugando, con el nivel base 7 como referencia (BL-11).
@@ -23,6 +23,8 @@ export const BLASTER = {
   glintMs: 500,
   /** FINAL (Carmine, 27 dic 2026): 20 s. No se retoca al ajustar lo demas, que sigue PROVISIONAL. */
   napMs: 20_000,
+  /** En su combate, la ronda final, duerme mas (Carmine, 27 dic 2026). */
+  finalNapMs: 30_000,
   enragedBelow: 1 / 3,
   /** BL-08: lo que entra por el carril de cada pieza que duerme. */
   squad: ['lid', 'capper', 'capper'],

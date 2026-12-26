@@ -6,7 +6,7 @@ import { enemyFront, enemyMaxHp, hasTarget, isBoss, isEnraged, isOutOfReach, onL
 import { launchWheel } from './devices';
 import { createCrossbow } from './gadgets';
 import { createMatch, createMine, createPlant, createWall, fusePlants, sownAt, type MatchState, type Sown } from './match';
-import { isNapping, napped } from './nap';
+import { isNapping, napLeft, napped } from './nap';
 import { createShooter, type ElementType } from './plants';
 import { placeIceWall, relocatePlant, throwGrenade } from './powers';
 import { enterRoof, isPerch, isRoofFight, pickTargets, roofAimProgress, roofStroll, type RoofEvent, type RoofFight } from './roofFight';
@@ -125,7 +125,7 @@ describe('a quien apunta', () => {
     expect(pick(fighting([1, 0, asleep], [4, 0, shooter()]), 4).targets).toEqual([at(4, 0)]);
     const state = fighting([1, 0, { ...asleep, napMs: 100 }], [4, 0, napped(createPlant())]);
     expect(pick(state).targets).toEqual([at(1, 0)]);
-    expect(sownAt(shoot(round(state, BLASTER.hiddenMs).state).state, at(1, 0))).toMatchObject({ napMs: BLASTER.napMs });
+    expect(sownAt(shoot(round(state, BLASTER.hiddenMs).state).state, at(1, 0))).toMatchObject({ napMs: BLASTER.finalNapMs });
   });
 
   it('sin nada que dispare, se asoma por un carril al azar y dispara al aire', () => {
@@ -167,7 +167,7 @@ describe('el disparo', () => {
     const swapped = relocatePlant(relocatePlant({ ...aiming([1, 0, shooter(5)], [4, 0, shooter()]), powers: [{ id: 'relocate', level: 2, charges: 2 }] }, at(1, 0), at(3, 0)), at(4, 0), at(1, 0));
     expect(isNapping(sownAt(shoot(swapped).state, at(1, 0)))).toBe(true);
     const fused = shoot(fusePlants(aiming([1, 0, shooter(5)], [4, 0, shooter()]), at(4, 0), at(1, 0)));
-    expect(sownAt(fused.state, at(1, 0))).toMatchObject({ shooter: { cannons: 2 }, napMs: BLASTER.napMs });
+    expect(sownAt(fused.state, at(1, 0))).toMatchObject({ shooter: { cannons: 2 }, napMs: BLASTER.finalNapMs });
   });
 
   it('si duerme a alguien entra por ese carril una escuadra, un Lid y dos Capper, con los niveles de la ronda (BL-08)', () => {
@@ -299,6 +299,10 @@ describe('antes de su pelea (BL-10)', () => {
   it('duerme de verdad, pero no entra escuadra ni hay a quien darle', () => {
     const { state, spawned, fired: hits } = shots(5);
     expect(hits[0].event).toMatchObject({ shots: [{ hit: 'napped' }], squads: [] });
+    // Antes de su combate duerme menos que en el.
+    const left = Math.max(...state.plants.flat().map(napLeft));
+    expect(left).toBeGreaterThan(0);
+    expect(left).toBeLessThanOrEqual(BLASTER.napMs);
     expect(spawned).toEqual([]);
     expect(state.enemies.map((enemy) => enemy.kind)).toEqual(['lid']);
     expect(state.round.roof).toBeNull();

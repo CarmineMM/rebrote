@@ -528,9 +528,9 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   // Blaster (T-110): ni anda ni muerde. Su disparo y como se para (BL-05 y BL-06), cuando se le puede dar, el hueco que abre (BL-08) y como
   // se despierta lo que duerme (BL-07).
   if (fightsFromRoofs(enemy.kind)) {
-    const { hiddenMs, aimMs, spentMs, napMs } = BLASTER;
+    const { hiddenMs, aimMs, spentMs, finalNapMs } = BLASTER;
     rows.length = 0;
-    rows.push({ label: t.stats.beam, value: t.stats.roofShotValue(formatSeconds(napMs)), note: t.stats.roofShotNote(isRoofEnraged(enemy), formatSeconds(hiddenMs + aimMs + spentMs)) });
+    rows.push({ label: t.stats.beam, value: t.stats.roofShotValue(formatSeconds(finalNapMs)), note: t.stats.roofShotNote(isRoofEnraged(enemy), formatSeconds(hiddenMs + aimMs + spentMs)) });
     rows.push({ label: t.stats.aim, value: t.stats.aimValue(formatSeconds(aimMs)), note: t.stats.roofAimNote });
     rows.push({ label: t.stats.counter, value: t.stats.beamCounterValue, note: t.stats.roofCounterNote });
     rows.push({ label: t.stats.exposed, value: t.stats.exposedValue(formatSeconds(aimMs + spentMs)), note: t.stats.exposedNote });

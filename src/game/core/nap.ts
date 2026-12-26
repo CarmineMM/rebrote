@@ -1,5 +1,5 @@
 /**
- * Dormir lo que dispara (T-110): el disparo de Blaster (`roofFight.ts`) duerme lo que dispara (disparadora, ballesta o Tirachinas) `BLASTER.napMs`. Dormida ni
+ * Dormir lo que dispara (T-110): el disparo de Blaster (`roofFight.ts`) duerme lo que dispara (disparadora, ballesta o Tirachinas) lo que diga `napLength`. Dormida ni
  * dispara ni recarga; por lo demas esta como siempre: se la puede morder, arrancar, mejorar y mover. En el codigo es `nap`: `isAsleep` es
  * otra cosa, el jefe que espera en el tablero (`sleepers.ts`).
  *
@@ -31,9 +31,14 @@ export function isNapping(sown: Sown | null | undefined): boolean {
   return napLeft(sown) > 0;
 }
 
+/** Lo que duerme ahora un disparo: en el combate de Blaster, mas que en las rondas en que se prepara. */
+export function napLength({ enemies }: Pick<MatchState, 'enemies'>): number {
+  return enemies.some((enemy) => enemy.roof) ? BLASTER.finalNapMs : BLASTER.napMs;
+}
+
 /** `piece`, recien dormida: si ya dormia, su tiempo vuelve a empezar. */
-export function napped<T extends Nappable>(piece: T): T {
-  return { ...piece, napMs: BLASTER.napMs };
+export function napped<T extends Nappable>(piece: T, ms: number = BLASTER.napMs): T {
+  return { ...piece, napMs: ms };
 }
 
 /** `piece`, despierta. Si ya lo estaba, la misma. */
@@ -57,5 +62,5 @@ export function wakeAll(state: MatchState): MatchState {
 
 /** ¿Es lo que le queda dormida a una pieza de la partida guardada? */
 export function isNap(value: unknown): value is number {
-  return typeof value === 'number' && value > 0 && value <= BLASTER.napMs;
+  return typeof value === 'number' && value > 0 && value <= BLASTER.finalNapMs;
 }

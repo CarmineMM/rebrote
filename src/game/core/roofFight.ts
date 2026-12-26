@@ -22,7 +22,7 @@ import { BLASTER, BOARD, ROUND_PREP } from '../config/balance';
 import type { Cell } from './board';
 import { hpFraction, spawnEnemy, type Enemy, type EnemyKind } from './combat';
 import type { MatchState, Sown } from './match';
-import { canNap, isNapping, napped } from './nap';
+import { canNap, isNapping, napLength, napped } from './nap';
 import { outbreakScript } from './outbreaks';
 import { firePower, snipeEnd } from './snipe';
 
@@ -139,8 +139,8 @@ export function pickTargets(
   return { lane: first.lane, targets: second ? [first, second] : [first] };
 }
 
-/** Dispara a `targets`: que queda en el tablero y en que acabo cada disparo. */
-function fire(plants: MatchState['plants'], targets: readonly Cell[]): { readonly plants: MatchState['plants']; readonly shots: readonly RoofShot[] } {
+/** Dispara a `targets` y duerme `napMs`: que queda en el tablero y en que acabo cada disparo. */
+function fire(plants: MatchState['plants'], targets: readonly Cell[], napMs: number): { readonly plants: MatchState['plants']; readonly shots: readonly RoofShot[] } {
   const next = plants.map((lane) => [...lane]);
   const shots = targets.map((target): RoofShot => {
     const lane = next[target.lane];
@@ -148,7 +148,7 @@ function fire(plants: MatchState['plants'], targets: readonly Cell[]): { readonl
     const cell = { lane: target.lane, col };
     const sown: Sown | null = lane[col];
     if (canNap(sown)) {
-      lane[col] = napped(sown);
+      lane[col] = napped(sown, napMs);
       return { target, cell, hit: 'napped' };
     }
     if (sown?.kind !== 'wall' && sown?.kind !== 'ice') return { target, cell, hit: 'missed' };
@@ -191,7 +191,7 @@ function stepPerch<P extends Perch>(
       now = staged(now, 'aiming', BLASTER.aimMs);
       events.push({ type: 'roofAimed', lane: now.lane, targets: now.targets, aimMs: BLASTER.aimMs });
     } else if (now.stage === 'aiming') {
-      const { plants, shots } = fire(current.plants, now.targets);
+      const { plants, shots } = fire(current.plants, now.targets, napLength(current));
       current = { ...current, plants };
       events.push({ type: 'roofFired', lane: now.lane, shots, squads: squad ? shots.filter(({ hit }) => hit === 'napped').map(({ cell }) => cell.lane) : [] });
       now = staged(now, 'spent', BLASTER.spentMs);

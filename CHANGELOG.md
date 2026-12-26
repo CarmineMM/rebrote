@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.41.2 | 27 dic 2026 | — | La ronda final de Blaster es más dura: su disparo duerme 30 s, empieza con tres Bricks y a los 40 s salen otros cuatro. |
 | 0.41.1 | 27 dic 2026 | — | El disparo de Blaster duerme 20 s (antes, 10). Es el valor final. |
 | 0.41.0 | 26 dic 2026 | T-113 | El Tirachinas ya se consigue. Al vencer a Sasser, la mesa de investigación vuelve a decir "¡Nuevo!" y, al entrar, cae la tela que lo tapaba. Se hace con 6000 semillas y 150 engranajes, y en su hoja se mejoran la horquilla (con engranajes) y la liana (con semillas), del nivel 1 al 6: se nota en su daño, en su recarga y en su dibujo. Hecho, su carta sale para elegir en cualquier brote. Con sonidos nuevos para la tela y las mejoras. |
 | 0.40.1 | 26 dic 2026 | T-115 | El encargo: al vencer a Blaster, detrás de las fotos, una cinemática sin los protagonistas. En la tercera torre, a Moira se le apaga un mechón, habla por primera vez y manda a alguien con un manojo de llaves averiguar quién destruyó la primera. Sin música, con un zumbido grave que se calla al final. |

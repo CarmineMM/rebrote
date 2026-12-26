@@ -28,7 +28,7 @@ const TABLE = [
   { troops: [20, 4, 5, 5, 0], levels: [3] },
   { troops: [21, 4, 3, 5, 1], levels: [3, 4] },
   { troops: [21, 4, 2, 6, 2], levels: [3, 4] },
-  { troops: [5, 3, 0, 2, 0], levels: [3, 4] },
+  { troops: [5, 3, 0, 2, 7], levels: [3, 4] },
 ] as const;
 
 const count = (round: number, kind: EnemyKind) => rounds[round].groups.reduce((sum, group) => sum + (group.kind === kind ? group.lanes.length : 0), 0);
@@ -136,9 +136,18 @@ describe('sus niveles (BL-02)', () => {
     TABLE.forEach(({ levels }, round) => expect(levelsOf(round), `ronda ${round + 1}`).toEqual(levels));
   });
 
-  it('el Brick, cuatro por encima de la tropa de mas nivel de su ronda: 6 en la 4 y 8 en la 6 y la 7', () => {
+  it('el Brick, cuatro por encima de la tropa de mas nivel de su ronda: 6 en la 4 y 8 de la 6 en adelante', () => {
     const bricks = rounds.flatMap((round, i) => round.groups.filter((group) => group.kind === 'brick').map((group) => [i + 1, group.level]));
-    expect(bricks).toEqual([[4, 6], [6, 8], [7, 8], [7, 8]]);
+    expect(bricks).toEqual([[4, 6], [6, 8], [7, 8], [7, 8], [8, 8], [8, 8]]);
+  });
+
+  it('en la final, tres Bricks nada mas empezar y otros cuatro con Blaster ya fuera', () => {
+    const { groups } = rounds[LAST];
+    const bricks = groups.filter((group) => group.kind === 'brick');
+    expect(bricks.map((group) => group.lanes.length)).toEqual([3, 4]);
+    expect(groups[0]).toBe(bricks[0]);
+    expect(bricks[0].atMs).toBeLessThanOrEqual(1_000);
+    expect(groups.indexOf(bricks[1])).toBeGreaterThan(groups.findIndex((group) => group.kind === BLASTER));
   });
 
   it('el 5 solo lo lleva la escolta, entera, en la ultima ronda', () => {

@@ -4,7 +4,6 @@
  * floja, de `CrossbowView` (`setAsleep`). No decide nada: lo dormido sale del estado (`core/nap.ts`).
  */
 import * as Phaser from 'phaser';
-import { BLASTER } from '../config/balance';
 import type { Cell } from '../core/board';
 import { reducedMotion } from '../reducedMotion';
 import type { Effects } from './effects';
@@ -67,12 +66,12 @@ export class NapView {
     }
   }
 
-  /** En cada fotograma: flota y el anillo baja a lo que le queda (ms). Solo se vuelve a pintar cuando se nota. */
-  sync(leftMs: number): void {
+  /** En cada fotograma: flota y el anillo baja a lo que le queda, de `totalMs`. Solo se vuelve a pintar cuando se nota. */
+  sync(leftMs: number, totalMs: number): void {
     if (this.gone) return;
     const { ring, float } = NAP_LOOK;
     if (!this.still) this.holder.setY(this.y + Math.sin(this.scene.time.now / float.ms) * float.y * this.cellWidth);
-    const step = Math.ceil((leftMs / BLASTER.napMs) * ring.steps);
+    const step = Math.ceil((leftMs / totalMs) * ring.steps);
     if (step === this.step) return;
     this.step = step;
     const w = this.cellWidth;

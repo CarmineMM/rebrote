@@ -107,6 +107,6 @@ describe('guardada', () => {
   it('sigue dormida lo mismo; un tiempo que no existe no se carga', () => {
     const state = fighting([AT, wearNap(napped(plant()), 1_234)]);
     expect(decodeSave(encodeSave(state, null, 1))?.match).toEqual(state);
-    for (const napMs of [0, -1, BLASTER.napMs + 1, 'x']) expect(decodeSave(encodeSave(fighting([AT, { ...plant(), napMs } as Sown]), null, 1)), String(napMs)).toBeNull();
+    for (const napMs of [0, -1, BLASTER.finalNapMs + 1, 'x']) expect(decodeSave(encodeSave(fighting([AT, { ...plant(), napMs } as Sown]), null, 1)), String(napMs)).toBeNull();
   });
 });

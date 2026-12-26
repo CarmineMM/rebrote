@@ -18,7 +18,10 @@ interface Wave {
   readonly shout?: 'escort';
 }
 
-/** Lo que el Brick va por encima de la tropa de mas nivel de su ronda (LC-03, SS-03, BL-02). */
+/**
+ * Lo que el Brick va por encima de la tropa de mas nivel de su ronda (LC-03, SS-03, BL-02). Desde el brote 12, ademas, nunca baja del
+ * nivel 10 (Carmine, 27 dic 2026; `docs/specs/mecanicas/enemigos.md`).
+ */
 const BRICK_ABOVE = 4;
 
 export const CENTER = [1, 2, 3] as const;

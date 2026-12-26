@@ -30,7 +30,7 @@ describe('la ficha de Blaster', () => {
 
   it('dice lo que duerme, lo que apunta, cuanto se le puede dar y con que se despierta; nada de andar ni de morder', () => {
     const text = said(card('aiming'));
-    for (const ms of [BLASTER.napMs, BLASTER.aimMs, BLASTER.aimMs + BLASTER.spentMs]) expect(text).toContain(`${ms / 1000} s`);
+    for (const ms of [BLASTER.finalNapMs, BLASTER.aimMs, BLASTER.aimMs + BLASTER.spentMs]) expect(text).toContain(`${ms / 1000} s`);
     for (const word of ['muro', 'Fusiona', 'sube de nivel']) expect(text).toContain(word);
     expect(text).not.toMatch(/casillas\/s|Mordisco/);
   });

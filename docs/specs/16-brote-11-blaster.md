@@ -39,14 +39,14 @@ El disparo va a su blanco por encima de las demás plantas. Solo lo para un escu
 |---|---|---|
 | A quién apunta | A la planta que más vale de su carril | A la que más vale de todo el jardín |
 | Aviso | 2 s de línea de luz | 4 s de línea de luz |
-| Qué hace | Daño | Duerme 20 s |
+| Qué hace | Daño | Duerme 20 s; en la ronda final, 30 s |
 | Si hay un muro | Le quita vida | Lo rompe |
 
 "La que más vale" es la que más daño hace por segundo, con su nivel, sus cañones y sus mejoras. Cuentan la disparadora, la ballesta y el Tirachinas. La cuenta (`firePower`) y quién para el disparo (`snipeEnd`) están en `src/game/core/snipe.ts` desde T-108, para los dos.
 
 ## Tropas y niveles (BL-02)
 
-**Decidido por Carmine (26 dic 2026):** las tropas de la ciudad van del nivel 1 al 5, y el 5 solo sale en la escolta final. El Brick sigue cuatro niveles por encima (LC-03).
+**Decidido por Carmine (26 dic 2026):** las tropas de la ciudad van del nivel 1 al 5, y el 5 solo sale en la escolta final. El Brick sigue cuatro niveles por encima (LC-03). Desde el brote siguiente, ningún Brick baja del 10 (Carmine, 27 dic 2026).
 
 Las de la ciudad que ya existen (Capper, Lid, Sprayer y el Brick) y una nueva, Spotter. Con su color, sin tinte.
 
@@ -63,7 +63,7 @@ Las de la ciudad que ya existen (Capper, Lid, Sprayer y el Brick) y una nueva, S
 | 5 | **Blaster se asoma.** Boxer cuenta quién fue | 20 | 4 | 5 | 5 | | 3 |
 | 6 | Su primer disparo, a los 30 s | 21 | 4 | 3 | 5 | 1 | 3 y 4; el Brick, 8 |
 | 7 | La oleada grande. Dos disparos, a los 25 y a los 50 s | 21 | 4 | 2 | 6 | 2 | 3 y 4; los Bricks, 8 |
-| 8 | Escolta, Blaster y refuerzos | 5 | 3 | | 2 | | La escolta, 5; el resto, 3 y 4 |
+| 8 | Tres Bricks nada más empezar, escolta, Blaster, refuerzos y, a los 40 s, otros cuatro Bricks | 5 | 3 | | 2 | 7 | La escolta, 5; los Bricks, 8; el resto, 3 y 4 |
 
 - **Pesos de los niveles:** ronda 2, dos partes de nivel 1 y una de 2; ronda 3, una y dos; ronda 6, tres partes de nivel 3 y una de 4; ronda 7, dos y una; ronda 8, mitad y mitad.
 - **Los disparos de las rondas 6 y 7** son los del jefe: apunta 4 s y duerme. Ahí no se le puede hacer daño y no llega escuadra. Sirven para aprender antes de la pelea.
@@ -82,7 +82,7 @@ El turno entero dura 8 s:
 - **Nunca dos veces seguidas el mismo carril,** mientras haya otro con algo que dispare. No repite planta y se mueve.
 - **Apunta a la casilla, no a la planta.** Si cuando dispara ya no hay nada, falla. Recolocar o fusionar la planta con otra es esquivar.
 - **El muro que para el disparo se rompe.** Si aguantara, bastaría con un muro por carril para que el jefe no hiciera nada. Cada disparo cuesta un muro (150) o una siesta.
-- **Dormida:** no dispara. Se la puede seguir mordiendo. Se despierta a los 20 s, o antes si se la fusiona, se la infunde, se la recoloca o se la sube de nivel (BL-07).
+- **Dormida:** no dispara. Se la puede seguir mordiendo. Se despierta a los 20 s (30 s en la ronda final), o antes si se la fusiona, se la infunde, se la recoloca o se la sube de nivel (BL-07).
 - **Enfurecido** (un tercio de la vida o menos): dos líneas a la vez, a dos carriles.
 - **Refuerzos:** mientras siga en pie sale una tropa cada 8 s, por turnos entre los cinco carriles (iban a ser cada 3 s; ver "Simulación con Blaster"). Él no puede cruzar, así que sin refuerzos la pelea no se podría perder.
 
@@ -157,7 +157,22 @@ La referencia del diseño era unas 7 de cada 10. Si T-110 la deja demasiado dura
 
 El juego de verdad (`src/game/sim/blaster.sim.ts`), con el bot de siempre, que siembra un muro delante cuando ve la línea.
 
-**Con la siesta de 20 s (0.41.1, 27 dic 2026, valor final de Carmine),** lo que hay en el juego:
+**Con la ronda final más dura (0.41.2, 27 dic 2026, Carmine),** lo que hay en el juego: siesta de 30 s en la final y siete Bricks de nivel 8, tres nada más empezar y cuatro a los 40 s.
+
+| Nivel base | Ganadas | Combate final |
+|---|---|---|
+| 5 | 0 de 60 | |
+| 6 | 0 de 60 | |
+| 7 (la referencia) | 26 de 60 | 130 s |
+| 8 | 60 de 60 | 87 s |
+| 10 | 60 de 60 | 15 s |
+
+- **Pesan los Bricks, no la siesta:** con 30 s y sin ellos, el 7 gana 24 de 24.
+- **Por qué no van en el nivel 10:** con él, el 7 no gana ninguna de 60 y el 8, una. Uno de nivel 10 tiene 36.508 de vida, y las semillas le hacen la mitad. Tampoco basta con retrasar los cuatro últimos a los 70 o a los 100 s.
+- **El bot juega peor que una persona:** no usa inventos ni A toda marcha y no despierta plantas a propósito.
+- Fallan dos casos de la simulación: el del 7, que pide 9 de cada 10, y el del 6, que pide que responder a la línea ayude.
+
+**Con la siesta de 20 s (0.41.1, 27 dic 2026, valor final de Carmine),** antes de esos Bricks:
 
 | Nivel base | Ganadas | Combate final |
 |---|---|---|

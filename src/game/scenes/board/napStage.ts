@@ -5,7 +5,7 @@
 import type * as Phaser from 'phaser';
 import type { Cell } from '../../core/board';
 import type { MatchState } from '../../core/match';
-import { napLeft } from '../../core/nap';
+import { napLeft, napLength } from '../../core/nap';
 import type { Effects } from '../../view/effects';
 import { NapView, registerNapTextures } from '../../view/napView';
 import { cellKey } from './state';
@@ -29,6 +29,7 @@ export class NapStage {
 
   /** En cada fotograma. La postura se pide siempre: la vista puede ser otra (recolocada, fusionada). */
   sync(match: MatchState, animate = true): void {
+    const total = napLength(match);
     match.plants.forEach((row, lane) =>
       row.forEach((sown, col) => {
         const cell = { lane, col };
@@ -43,7 +44,7 @@ export class NapStage {
         }
         const view = nap ?? new NapView(this.scene, this.fx, cell, animate);
         this.naps.set(key, view);
-        view.sync(left);
+        view.sync(left, total);
       }),
     );
   }

@@ -170,7 +170,7 @@ Decisiones SS-06 a SS-10 cerradas por Carmine el 23 y el 24 dic 2026. Resumen, r
 ### Jefe: Blaster, el Francotirador (T-110)
 Decisiones BL-05 a BL-11 cerradas por Carmine el 26 dic 2026. Resumen, rondas y simulación en `../16-brote-11-blaster.md`. Sus reglas, en `src/game/core/roofFight.ts`; lo de la escena, en `src/game/scenes/board/roofStage.ts`.
 - **No baja al jardín:** ni anda, ni muerde, ni cruza. Hay una azotea por carril, a la derecha del césped. Se pierde por las vidas, con lo que cruzan los suyos.
-- **Entra en la ronda 8,** a los 12 s y tras su escolta, escondido.
+- **Entra en la ronda 8,** a los 12 s y tras su escolta, escondido. La ronda empieza con tres Bricks de nivel 8 y a los 40 s salen otros cuatro, si sigue en pie.
 - **Su turno dura 8 s:** 3 escondido, 4 apuntando y 1 más a la vista. Medio segundo antes de asomarse brilla el catalejo en la azotea que toca, y ahí ya eligió blanco.
 - **Apunta a la pieza que más daño hace por segundo de todo el jardín,** con la cuenta de Spotter (`firePower`). Los impulsos de un rato no cuentan. No repite carril mientras haya otro con algo despierto que dispare. Sin nada que dispare, se asoma al azar y tira al aire.
 - **El disparo va a la casilla, no a la planta:** si está vacía al disparar, falla. Pasa por encima de todo hasta el primer escudo. Un muro o un bloque del muro de hielo lo paran y se rompen (BL-06); una disparadora con escudo lo para y se duerme ella.
