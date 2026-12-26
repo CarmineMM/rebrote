@@ -16,8 +16,11 @@ import { BuyButton, CheerText, LevelLeaves, type Cheer } from './PattyLab';
 import { PowerIcon, throttleText } from './PowerPanel';
 import { useText } from './useText';
 
-/** Las fotos de las hojas: se piden al abrir la mesa y al arrancar la escena. */
-export function useResearchArt(): ResearchArt | null {
+/** Las lineas que van en una hoja de estas: la del Tirachinas tiene la suya (`SlingshotSheet`, T-113). */
+export type SheetTrack = Exclude<ResearchTrack, 'slingshot'>;
+
+/** Las fotos de las hojas: se piden al abrir la mesa, al arrancar la escena y al cambiar `look`, lo mejorado del Tirachinas (T-113). */
+export function useResearchArt(look: string): ResearchArt | null {
   const [art, setArt] = useState<ResearchArt | null>(null);
   useEffect(() => {
     const ask = () => EventBus.emit(GameEvents.researchArtRequested);
@@ -28,7 +31,7 @@ export function useResearchArt(): ResearchArt | null {
       EventBus.off(GameEvents.researchArt, setArt);
       EventBus.off(GameEvents.sceneReady, ask);
     };
-  }, []);
+  }, [look]);
   return art;
 }
 
@@ -36,14 +39,14 @@ export function useResearchArt(): ResearchArt | null {
 const capAt = (level: number): number => (level === 0 ? BASE_LEVEL.open : RESEARCH[RESEARCH_STEPS.shooters[level - 1]].levelCap);
 
 /** Como se llama la linea `track`. La de las disparadoras, por el tope del siguiente nivel o, con todos, el que ya tiene. */
-export function researchName(t: Dictionary, track: ResearchTrack, level: number): string {
+export function researchName(t: Dictionary, track: SheetTrack, level: number): string {
   if (track === 'throttle') return t.hud.powers.names.fullThrottle;
   if (track === 'shooters') return t.research.shooters.name(capAt(Math.min(level + 1, RESEARCH_STEPS.shooters.length)));
   return t.research[track].name;
 }
 
 /** Lo que da la linea `track` en el nivel `level` (del 1 en adelante), con los numeros de sus reglas. */
-function effectAt(t: Dictionary, track: ResearchTrack, level: number): string {
+function effectAt(t: Dictionary, track: SheetTrack, level: number): string {
   const steps = RESEARCH_STEPS[track].slice(0, level);
   if (track === 'shooters') return t.research.shooters.effect(capAt(level - 1), researchLevelCap(steps));
   if (track === 'coins') return t.research.coins.effect(startingCoins(steps));
@@ -91,13 +94,13 @@ function Backpack() {
 }
 
 interface ResearchSheetProps {
-  track: ResearchTrack;
+  track: SheetTrack;
   index: number;
   progress: Progress;
   /** La disparadora de cada nivel base y las fotos de las pasivas; null hasta que las manda la escena. */
   nursery: NurseryArt | null;
   photos: ResearchArt | null;
-  cheer: Cheer<ResearchTrack> | null;
+  cheer: Cheer<SheetTrack> | null;
   /** Investiga el siguiente nivel, `id`. */
   onAct: (id: ResearchId) => void;
 }

@@ -14,9 +14,11 @@ import { circle, fillStroke, litFill, type Tone } from './crossbowKit';
 import { BARK_SCALES, SHOOTER_COLORS } from './shooters/kit';
 import { SLINGSHOT_DESIGNS, SLINGSHOT_MOUNTS, type LeafSpot, type SlingshotDesign } from './slingshotDesigns';
 import { POD_RADIUS, POD_SIZE, SLINGSHOT_SIZE, paintLeaf, paintPodBody, paintPouch, paintStrand, podVariant, slingshotRig, vineColors, type Ctx, type PodVariant, type SlingshotPose } from './slingshotKit';
+import { PLAIN_SLINGSHOT, vineStep, type SlingshotLook } from './slingshotUpgradeArt';
 import { paintBarkScale, type BarkScale } from './wallArt';
 
 export { HUSK_SIZE, POD_SIZE, SLINGSHOT_SIZE, paintHusk, podVariant, type PodVariant, type SlingshotPose } from './slingshotKit';
+export { PLAIN_SLINGSHOT, slingshotLook, type SlingshotLook } from './slingshotUpgradeArt';
 export { SLINGSHOT_DESIGNS, SLINGSHOT_MOUNTS, type LeafSpot, type SlingshotDesign };
 
 /** La propuesta que usa el juego: la a), la rama en su caja de herramientas, elegida por Carmine (TI-05). La galeria pinta las tres. */
@@ -80,9 +82,11 @@ function paintBarkPlate(ctx: Ctx): void {
   circle(ctx, PLATE.x - 2, PLATE.y - 28, 2, 'rgba(255, 255, 255, 0.6)');
 }
 
-/** Pinta el Tirachinas en medidas de diseño (`SLINGSHOT_SIZE`), sin sus hojas sueltas: la base, la horquilla, la liana estirada `pose.draw` y su vaina. */
-export function paintSlingshot(ctx: Ctx, design: SlingshotDesign, pose: SlingshotPose, element: ElementType | null = null): void {
+/** Pinta el Tirachinas en medidas de diseño (`SLINGSHOT_SIZE`), sin sus hojas sueltas: la base, la horquilla, la liana estirada `pose.draw` y su vaina, con las mejoras `look` (T-113). */
+export function paintSlingshot(ctx: Ctx, design: SlingshotDesign, pose: SlingshotPose, element: ElementType | null = null, look: SlingshotLook = PLAIN_SLINGSHOT): void {
   const mount = SLINGSHOT_MOUNTS[design];
+  const { thick } = vineStep(look.vine);
+  const braided = mount.braided || vineStep(look.vine).braided;
   const rig = slingshotRig(pose.draw);
   const colors = vineColors(element);
   const middle = { x: (rig.near.x + rig.far.x) / 2, y: (rig.near.y + rig.far.y) / 2 };
@@ -92,9 +96,9 @@ export function paintSlingshot(ctx: Ctx, design: SlingshotDesign, pose: Slingsho
   ctx.lineJoin = 'round';
   // Por este orden: la horquilla, la liana de la punta de detras, la de delante encima, la bolsa con su vaina y la liana que falta.
   mount.base(ctx, colors);
-  mount.fork(ctx, rig);
+  mount.fork(ctx, rig, look);
   const grip = { near: { x: rig.near.x, y: rig.near.y + 13 }, far: { x: rig.far.x, y: rig.far.y + 13 } };
-  paintStrand(ctx, grip.far, rig.pouch, rig.draw, colors, mount.braided);
+  paintStrand(ctx, grip.far, rig.pouch, rig.draw, colors, braided, thick);
   // Solo de medio brazo para arriba: lo de abajo ya esta en la horquilla, con su tronco.
   ctx.save();
   ctx.beginPath();
@@ -104,15 +108,15 @@ export function paintSlingshot(ctx: Ctx, design: SlingshotDesign, pose: Slingsho
   ctx.lineTo(0, NEAR_CUT);
   ctx.closePath();
   ctx.clip();
-  mount.near(ctx, rig);
+  mount.near(ctx, rig, look);
   ctx.restore();
   paintPouch(ctx, rig.pouch, aim, colors, true);
   if (pose.pod > 0) paintPodBody(ctx, rig.pouch.x + 1, rig.pouch.y, podVariant(element), aim, pose.pod);
   paintPouch(ctx, rig.pouch, aim, colors, false);
   // Por el borde de delante de la bolsa, para no tapar la vaina.
   const seat = { x: rig.pouch.x + Math.cos(aim) * 4 - Math.sin(aim) * POD_RADIUS, y: rig.pouch.y + Math.sin(aim) * 4 + Math.cos(aim) * POD_RADIUS };
-  paintStrand(ctx, grip.near, seat, rig.draw, colors, mount.braided);
-  mount.grips(ctx, rig, colors);
+  paintStrand(ctx, grip.near, seat, rig.draw, colors, braided, thick);
+  mount.grips(ctx, rig, colors, look);
   if (element === 'shield') paintBarkPlate(ctx);
   ctx.restore();
 }

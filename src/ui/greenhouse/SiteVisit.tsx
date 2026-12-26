@@ -10,6 +10,7 @@
  * aleja. Tambien el Refugio por llegar (`RefugeSoon`), hasta que lleguen los supervivientes (T-075: al ver "Ada confia").
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { isSlingshotRevealed } from '../../game/core/slingshotUpgrades';
 import type { Progress } from '../../game/progress';
 import { CAST } from '../../game/view/characters/cast';
 import type { CharacterId } from '../../game/view/characters/design';
@@ -31,15 +32,15 @@ export interface HostAside {
  * La frase de quien lleva el sitio: cual va, como va saliendo y `say` para pasar a la siguiente. Lo que tenga que decir en el momento
  * (`aside`) corta lo que decia; tocarlo sigue con sus frases.
  */
-function useHostLine(site: GreenhouseSite, name: string | null, paused: boolean, refugeOpen: boolean, aside: HostAside | null) {
+function useHostLine(site: GreenhouseSite, name: string | null, paused: boolean, refugeOpen: boolean, revealed: boolean, aside: HostAside | null) {
   const t = useText();
-  const count = hostLines(t, site, refugeOpen).length;
+  const count = hostLines(t, site, refugeOpen, revealed).length;
   const [talk, setTalk] = useState({ line: 0, times: 0, heard: 0 });
   const asideKey = aside?.key ?? 0;
   const onAside = aside !== null && asideKey > talk.heard;
   const times = talk.times + asideKey;
   const who = onAside ? HOST_OF[site] : speakerOf(site, talk.line);
-  const text = onAside ? aside.text : hostLine(t, site, talk.line, name, refugeOpen);
+  const text = onAside ? aside.text : hostLine(t, site, talk.line, name, refugeOpen, revealed);
   const speech = useSpeech({
     speaker: who,
     text,
@@ -115,7 +116,7 @@ interface SiteVisitProps {
 export function SiteVisit({ site, progress, gears, name, quiet, aside = null, leaving, onClose, children }: SiteVisitProps) {
   const t = useText();
   const back = useRef<HTMLButtonElement>(null);
-  const host = useHostLine(site, name, quiet, progress.refuge !== null, aside);
+  const host = useHostLine(site, name, quiet, progress.refuge !== null, isSlingshotRevealed(progress.defeated), aside);
   const hostName = t.story.names[host.who];
   const partner = PARTNER_OF[site];
   const label = t.greenhouse.sites[site];

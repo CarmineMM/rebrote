@@ -153,8 +153,8 @@ export class TitleScene extends Phaser.Scene {
     // La ballesta del Taller de Ada con las mejoras del jugador (T-073): se pide al abrirlo y tras cada mejora.
     const onWorkshopArt = () => EventBus.emit(GameEvents.workshopArt, workshopPortrait(this, playerProgress.read().upgrades));
     EventBus.on(GameEvents.workshopArtRequested, onWorkshopArt);
-    // Las plantas de las pasivas de la mesa de investigacion (T-105): se piden al abrirla.
-    const onResearchArt = () => EventBus.emit(GameEvents.researchArt, researchPortraits(this));
+    // Las plantas de las pasivas de la mesa de investigacion (T-105) y el Tirachinas (T-113): se piden al abrirla y al mejorarlo.
+    const onResearchArt = () => EventBus.emit(GameEvents.researchArt, researchPortraits(this, playerProgress.read().upgrades));
     EventBus.on(GameEvents.researchArtRequested, onResearchArt);
     // Ir a un sitio del Invernadero o volver (T-074), y lo del jugador que se ve en el plano tras fabricar o mejorar.
     const onVisit = ({ site, motion }: GreenhouseVisit) => this.plan?.visit(site, motion);

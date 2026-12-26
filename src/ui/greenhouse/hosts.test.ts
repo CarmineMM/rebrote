@@ -14,7 +14,18 @@ describe('quien lleva cada sitio del Invernadero (T-074, IV-03)', () => {
     expect([0, 1, 2, 3].map((i) => speakerOf('research', i))).toEqual(['patty', 'ada', 'patty', 'ada']);
     expect([0, 1, 2].map((i) => speakerOf('workshop', i))).toEqual(['ada', 'ada', 'ada']);
     // Un numero par de frases: al dar la vuelta, vuelve a empezar Patty.
-    for (const language of LANGUAGES) expect(hostLines(text(language), 'research').length % 2).toBe(0);
+    for (const language of LANGUAGES) for (const revealed of [false, true]) expect(hostLines(text(language), 'research', false, revealed).length % 2).toBe(0);
+  });
+
+  it.each(LANGUAGES)('%s: lo de "algo mas tapado en la mesa" deja de salir con Sasser vencido (T-113)', (language) => {
+    const t = text(language);
+    const { covered, revealed } = t.greenhouse.hosts.researchLast;
+    expect(hostLines(t, 'research')).toContain(covered);
+    expect(hostLines(t, 'research', false, true)).not.toContain(covered);
+    expect(hostLines(t, 'research', false, true)).toContain(revealed);
+    // Nadie anuncia el Tirachinas (LC-12): se descubre.
+    expect(revealed).not.toContain(t.hud.cardNames.slingshot);
+    expect(revealed.length).toBeLessThanOrEqual(70);
   });
 
   it.each(LANGUAGES)('%s: cada uno tiene varias frases cortas, y la que usa el nombre se lee bien sin el', (language) => {

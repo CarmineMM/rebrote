@@ -46,10 +46,20 @@ export const WORKSHOP = {
    */
   bolt: [90, 162, 292, 525, 1470],
   /**
-   * El Tirachinas (T-111; se compran desde T-113, que pone sus precios). La horquilla: dano de la vaina a su blanco con el nivel base 1
+   * El Tirachinas (T-111; se compran en su hoja de la mesa, T-113: `SLINGSHOT_UPGRADES`). La horquilla: dano de la vaina a su blanco con el nivel base 1
    * (sin mejorar, 150). Con todo, 150 de dano por segundo en el nivel base 1 y 725 en el 6, sin contar la zona.
    */
   fork: [172, 195, 225, 255, 300],
   /** La liana: tiempo entre vainas, en ms (sin mejorar, 3200). */
   vine: [2900, 2700, 2500, 2300, 2000],
+} as const;
+
+/**
+ * Lo que cuesta cada paso de las dos mejoras del Tirachinas (T-113, TI-07, decidida por Carmine el 26 dic 2026) y en que se paga: la
+ * horquilla, que es de Ada, con engranajes (850 toda), y la liana, que es de Patty, con semillas (45.000 toda). Lo que da cada paso esta en
+ * `WORKSHOP.fork` y `WORKSHOP.vine`. PROVISIONAL.
+ */
+export const SLINGSHOT_UPGRADES = {
+  fork: { currency: 'gears', prices: [60, 100, 150, 220, 320] },
+  vine: { currency: 'seeds', prices: [3000, 5000, 8000, 12_000, 17_000] },
 } as const;

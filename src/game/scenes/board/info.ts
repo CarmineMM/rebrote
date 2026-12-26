@@ -22,6 +22,7 @@ import { caltropsAt } from '../../core/devices';
 import { caltropsInfo, crossbowInfo, doorInfo, enemyInfo, fallenInfo, iceInfo, mineInfo, shooterInfo, slingshotInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
 import { hasUpgrades } from '../../core/workshop';
 import { crossbowLook } from '../../view/crossbowArt';
+import { slingshotLook } from '../../view/slingshotArt';
 import type { PortraitSubject } from '../../view/portrait';
 import { iceWear } from '../../view/powerArt';
 import { wallWear } from '../../view/wallArt';
@@ -100,7 +101,7 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
     const sling = slingshotAt(match, target.cell);
     if (!sling) return null;
     data = slingshotInfo(sling, target.cell, match.upgrades, immunitiesOf(match), match.throttle);
-    subject = { kind: 'slingshot', element: sling.element };
+    subject = { kind: 'slingshot', element: sling.element, look: slingshotLook(match.upgrades) };
   } else if (target.kind === 'caltrops') {
     const patch = caltropsAt(match, target.cell);
     if (!patch) return null;

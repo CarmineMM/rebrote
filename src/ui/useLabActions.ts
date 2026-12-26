@@ -3,13 +3,13 @@
  * mejorar inventos, llevarlos o dejarlos y subir el nivel base (T-022, T-023); mejorar los artilugios (T-073) y fabricar y
  * mejorar los ingenios (T-081); ampliar el
  * sitio, montar puestos, mover a la gente y recoger el cesto (T-075); ver lo nuevo y enviar a alguien a otro refugio
- * (T-076); investigar en la mesa de Patty y Ada (T-083). Cada accion lee y escribe el progreso del jugador en
+ * (T-076); investigar en la mesa de Patty y Ada (T-083) y mejorar alli el Tirachinas (T-113). Cada accion lee y escribe el progreso del jugador en
  * el acto (dos clics seguidos nunca cobran dos veces) y se lo pasa a quien lo ensena.
  */
 import { useMemo } from 'react';
 import type { DeviceId, InventionId, PowerId } from '../game/core/powers';
 import type { ResearchId } from '../game/core/research';
-import type { WorkshopUpgradeId } from '../game/core/workshop';
+import type { SlingshotUpgradeId, WorkshopUpgradeId } from '../game/core/workshop';
 import { playerProgress, type Progress, type ShopResult } from '../game/progress';
 import type { RefugeActions } from './refuge/RefugePanel';
 
@@ -30,6 +30,8 @@ export interface LabActions extends RefugeActions {
   readonly upgradeDevice: (id: DeviceId) => boolean;
   /** Mesa de investigacion (T-083): investiga `id` con semillas; true si se pudo. */
   readonly doResearch: (id: ResearchId) => boolean;
+  /** Mesa de investigacion (T-113): un paso mas de la horquilla o de la liana del Tirachinas; true si se pudo. */
+  readonly upgradeSlingshot: (id: SlingshotUpgradeId) => boolean;
 }
 
 /** Las acciones, que dejan el progreso nuevo en `setProgress`. Lo que no se pudo no cambia nada. */
@@ -48,6 +50,7 @@ export function useLabActions(setProgress: (progress: Progress) => void): LabAct
       buildDevice: (id) => apply(playerProgress.buildDevice(id)),
       upgradeDevice: (id) => apply(playerProgress.upgradeDevice(id)),
       doResearch: (id) => apply(playerProgress.doResearch(id)),
+      upgradeSlingshot: (id) => apply(playerProgress.buySlingshotUpgrade(id)),
       growRoom: () => apply(playerProgress.growRoom()),
       addPost: (id) => apply(playerProgress.addPost(id)),
       moveSurvivor: (from, to) => apply(playerProgress.moveSurvivor(from, to)),

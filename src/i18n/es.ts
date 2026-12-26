@@ -264,8 +264,12 @@ export const es = {
         'Aquí investigamos juntas. Discutimos mucho: así salen buenas ideas.',
         'Patty pone las plantas y yo los tornillos. Si sale algo, te avisamos.',
         'Una idea es como una semilla: hay que esperar a que brote.',
-        'Hay algo más tapado en la mesa… Aún no te lo podemos enseñar.',
       ],
+      /** La ultima de la mesa: lo de la ficha tapada hasta vencer a Sasser y, despues, otra que no cuenta lo que hay (T-113, LC-12). */
+      researchLast: {
+        covered: 'Hay algo más tapado en la mesa… Aún no te lo podemos enseñar.',
+        revealed: 'Lo que sale bien, lo apuntamos. Lo que sale mal, también.',
+      },
       /** Boxer en el Refugio, mientras los supervivientes no llegan (antes de ver "Ada confía"). */
       refugeSoon: [
         'Aquí dormirán los supervivientes que manda Ada.',
@@ -1405,6 +1409,24 @@ export const es = {
     mystery: {
       name: 'Algo nuevo',
       text: 'Patty y Ada están en ello. Cuando lo tengan, te avisarán.',
+    },
+    /** El Tirachinas (T-113): se destapa al vencer a Sasser, se hace aqui y en su hoja se mejora. Su nombre, en `hud.cardNames`. */
+    slingshot: {
+      about: 'La horquilla es de Ada; la liana, de Patty. Lanza vainas por encima de todo, escudos incluidos, y revientan en zona. Pega más cuanto más alto sea el nivel base de tu vivero.',
+      limit: 'No alcanza a lo que tiene pegado.',
+      stats: (damage: string, seconds: string) => `${damage} de daño por vaina · una cada ${seconds}`,
+      names: { fork: 'Horquilla', vine: 'Liana' },
+      now: {
+        fork: (damage: string) => `${damage} de daño por vaina`,
+        vine: (seconds: string) => `Una vaina cada ${seconds}`,
+      },
+      /** El siguiente nivel: de lo de ahora a lo que dara. */
+      next: {
+        fork: (from: string, to: string) => `De ${from} a ${to} de daño`,
+        vine: (from: string, to: string) => `De ${from} a ${to}`,
+      },
+      /** El rotulo de la mesa en el plano cuando no hay nada que investigar, pero si algo que mejorar. */
+      ready: 'Hay algo que mejorar',
     },
   },
 

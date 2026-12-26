@@ -1383,6 +1383,31 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [ui('switch_003'), ui('switch_006', { delayMs: 90 }), ui('maximize_002', { delayMs: 180 })],
     ],
   },
+  clothFall: {
+    about: 'La tela que tapa el Tirachinas en la mesa de investigacion (T-113): se suelta de una esquina, cae y se queda en un monton blando',
+    pick: [rpg('cloth1', { lengthMs: 420, fadeOutMs: 160 }), rpg('cloth3', { delayMs: 260, lengthMs: 460, fadeOutMs: 200, gainDb: -2 }), impact('footstep_carpet_002', { delayMs: 640, lengthMs: 260, fadeOutMs: 140, gainDb: -2 })],
+    alternatives: [
+      [rpg('clothBelt', { lengthMs: 500, fadeOutMs: 220 }), impact('impactSoft_medium_001', { delayMs: 560, gainDb: -8 })],
+      [rpg('cloth4', { rate: 0.75, lengthMs: 700, fadeOutMs: 260 }), rpg('dropLeather', { delayMs: 600, gainDb: -6 })],
+      [rpg('cloth2', { rate: 0.8, lengthMs: 600, fadeOutMs: 240 }), jingle('jingles_PIZZI02', { delayMs: 620, gainDb: -9 })],
+    ],
+  },
+  forkUpgrade: {
+    about: 'Mejorar la horquilla del Tirachinas (T-113): Ada clava una abrazadera de latón en la madera y suena un arpegio que sube',
+    pick: [impact('impactWood_light_002', { gainDb: -3 }), impact('impactMetal_light_001', { delayMs: 110, gainDb: -3 }), ui('maximize_006', { delayMs: 240, gainDb: -3 })],
+    alternatives: [
+      [rpg('metalClick'), rpg('metalLatch', { delayMs: 120, gainDb: -2 }), ui('confirmation_003', { delayMs: 260, gainDb: -3 })],
+      [impact('impactPlate_light_001', { gainDb: -3 }), impact('impactPlate_light_003', { delayMs: 140, rate: 1.15, gainDb: -4 }), ui('maximize_004', { delayMs: 270, gainDb: -3 })],
+    ],
+  },
+  vineUpgrade: {
+    about: 'Mejorar la liana del Tirachinas (T-113): otra vuelta que se enrolla y se aprieta, dos hojas que brotan y un arpegio que sube',
+    pick: [rpg('cloth2', { lengthMs: 260, fadeOutMs: 120, gainDb: -2 }), ui('pluck_001', { delayMs: 170, rate: 0.9, gainDb: -5 }), ui('pluck_002', { delayMs: 260, rate: 1.15, gainDb: -5 }), ui('maximize_004', { delayMs: 340, gainDb: -4 })],
+    alternatives: [
+      [impact('footstep_grass_002', { lengthMs: 240, fadeOutMs: 120 }), ui('confirmation_001', { delayMs: 180, gainDb: -3 })],
+      [rpg('handleSmallLeather2', { lengthMs: 320, fadeOutMs: 150 }), jingle('jingles_PIZZI00', { delayMs: 200, gainDb: -6 })],
+    ],
+  },
   survivorsArrive: {
     about: 'Llegan supervivientes al Refugio (T-075): la puerta que se abre y una cancioncilla de bienvenida',
     // Elegido de oido por Carmine (16 dic 2026).

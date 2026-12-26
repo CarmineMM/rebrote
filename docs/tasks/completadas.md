@@ -117,6 +117,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-112 | [Invernadero] Elegir las cartas antes del brote | Completada (26 dic 2026, 0.40.0) | M | T-111 | Ninguna (EC-01 a EC-06 cerradas) |
 | T-114 | [Historia] Alguien nos vigila | Completada (26 dic 2026, 0.39.3) | S | T-110 | Ninguna (BL-12 y BL-13 cerradas) |
 | T-115 | [Historia] El encargo: la cinemática "Mientras tanto..." | Completada (26 dic 2026, 0.40.1) | L | T-114 | Ninguna (EG-01 a EG-03 cerradas) |
+| T-113 | [Invernadero] El Tirachinas en la mesa de investigación: hacerlo y mejorarlo | Completada (26 dic 2026, 0.41.0) | M | T-111 y T-112 | Ninguna (TI-06 a TI-09 cerradas) |
 
 ## Orden en que se hicieron
 

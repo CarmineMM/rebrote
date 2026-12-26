@@ -26,13 +26,14 @@ import { formatSavedAt } from '../i18n';
 import { AdaWorkshop } from './AdaWorkshop';
 import { GearBalance } from './GearsEarned';
 import { GrowthNotice } from './greenhouse/GrowthNotice';
-import { freshSites, growthNoticeDue, readGreenhouseSeen, withVisit, writeGreenhouseSeen } from './greenhouse/greenhouseSeen';
+import { freshSites, growthNoticeDue, readGreenhouseSeen, unveilDue, withVisit, writeGreenhouseSeen } from './greenhouse/greenhouseSeen';
 import { Loadout } from './greenhouse/Loadout';
 import { PlanSpots } from './greenhouse/PlanSpots';
 import { RefugeSoon, SiteVisit } from './greenhouse/SiteVisit';
 import { RefugePanel } from './refuge/RefugePanel';
 import { hasNews, isBasketFull, isBoxFull } from '../game/core/refuge';
 import { RESEARCH_IDS, researchBlocker } from '../game/core/research';
+import { canImproveSlingshot, isSlingshotRevealed } from '../game/core/slingshotUpgrades';
 import { outbreakTitle } from './outbreakName';
 import { PattyLab } from './PattyLab';
 import { ResearchTable } from './ResearchTable';
@@ -147,23 +148,26 @@ export function Greenhouse({
   const sites = greenhouseSites(workshop);
   const { refuge } = progress;
   // Un punto dorado si hay algo que hacer dentro: una mejora o un ingenio (T-081) que ya se puede pagar, semillas en el cesto (T-075), engranajes
-  // en la caja (T-077), alguien que ha llegado de fuera y aun no se ha visto (T-076) o algo que ya se puede investigar (T-083).
+  // en la caja (T-077), alguien que ha llegado de fuera y aun no se ha visto (T-076) o algo que ya se puede investigar (T-083)
+  // o, del Tirachinas, mejorar (T-113).
+  const canResearch = RESEARCH_IDS.some((id) => researchBlocker(progress, id) === null);
   const newcomers = refuge !== null && hasNews(refuge);
   const news: readonly GreenhouseSite[] = [
     ...(workshop && (WORKSHOP_UPGRADE_IDS.some((id) => upgradeBlocker(progress, id) === null) || DEVICE_IDS.some((id) => canImproveDevice(progress, id)))
       ? (['workshop'] as const)
       : []),
     ...(refuge && (refuge.basket > 0 || refuge.box > 0 || newcomers) ? (['refuge'] as const) : []),
-    ...(workshop && RESEARCH_IDS.some((id) => researchBlocker(progress, id) === null) ? (['research'] as const) : []),
+    ...(workshop && (canResearch || canImproveSlingshot(progress)) ? (['research'] as const) : []),
   ];
   const refugeNews = newcomers ? t.refuge.newcomers : refuge && refuge.basket === 0 && refuge.box > 0 ? t.refuge.readyBox : null;
-  const newsLabels: Partial<Record<GreenhouseSite, string>> = refugeNews ? { refuge: refugeNews } : {};
+  const newsLabels: Partial<Record<GreenhouseSite, string>> = { ...(refugeNews ? { refuge: refugeNews } : {}), ...(canResearch ? {} : { research: t.research.slingshot.ready }) };
   // Con el cesto o la caja llenos, ya no guardan nada: se avisa en el plano (T-075, T-077).
   const full = refuge && isBasketFull(refuge) ? t.refuge.fullBasket : refuge && isBoxFull(refuge) ? t.refuge.fullBox : null;
   const alerts: Partial<Record<GreenhouseSite, string>> = full ? { refuge: full } : {};
 
   // Lo visto del Invernadero nuevo (T-074): el aviso de que ha crecido y los sitios nuevos ya visitados.
   const [seen, setSeen] = useState(readGreenhouseSeen);
+  const revealed = isSlingshotRevealed(progress.defeated);
   const notice = growthNoticeDue(workshop, seen) && !quiet;
   const remember = useCallback((next: typeof seen) => {
     writeGreenhouseSeen(next);
@@ -174,8 +178,8 @@ export function Greenhouse({
     firstButton.current?.focus({ preventScroll: true });
   }, [remember, seen]);
 
-  // El sitio al que se ha ido, si se esta volviendo y el boton del plano que lo abrio (el foco vuelve a el).
-  const [visit, setVisit] = useState<{ site: GreenhouseSite; leaving: boolean } | null>(null);
+  // El sitio al que se ha ido, si en el cae la tela del Tirachinas (T-113), si se esta volviendo y el boton del plano que lo abrio (el foco vuelve a el).
+  const [visit, setVisit] = useState<{ site: GreenhouseSite; unveil: boolean; leaving: boolean } | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   // La ultima mejora llevada al maximo en esta visita (0.37.8): Ada cuenta por que montar la ballesta cuesta ahora mas.
   const [maxed, setMaxed] = useState<{ key: number; id: WorkshopUpgradeId } | null>(null);
@@ -184,9 +188,9 @@ export function Greenhouse({
     window.clearTimeout(leaveTimer.current);
     opener.current = button;
     setView(MAIN);
-    setVisit({ site, leaving: false });
+    setVisit({ site, unveil: site === 'research' && unveilDue(revealed, seen), leaving: false });
     setMaxed(null);
-    const next = withVisit(growthNoticeDue(workshop, seen) ? { ...seen, grew: true } : seen, site);
+    const next = withVisit(growthNoticeDue(workshop, seen) ? { ...seen, grew: true } : seen, site, revealed);
     if (next !== seen) remember(next);
     EventBus.emit(GameEvents.greenhouseVisit, { site, motion: !reducedMotion() });
   };
@@ -259,7 +263,7 @@ export function Greenhouse({
     ) : site === 'workshop' ? (
       <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} onMaxed={(id) => setMaxed((now) => ({ key: (now?.key ?? 0) + 1, id }))} onBuild={lab.buildDevice} onUpgradeDevice={lab.upgradeDevice} />
     ) : site === 'research' ? (
-      <ResearchTable progress={progress} art={nurseryArt} onResearch={lab.doResearch} />
+      <ResearchTable progress={progress} art={nurseryArt} onResearch={lab.doResearch} onUpgradeSlingshot={lab.upgradeSlingshot} unveil={visit?.unveil ?? false} />
     ) : refuge ? (
       <RefugePanel progress={progress} refuge={refuge} actions={lab} />
     ) : (
@@ -270,7 +274,7 @@ export function Greenhouse({
     <>
       <PlanSpots
         sites={sites}
-        fresh={freshSites(workshop, seen)}
+        fresh={freshSites(workshop, seen, revealed)}
         news={news}
         newsLabels={newsLabels}
         alerts={alerts}

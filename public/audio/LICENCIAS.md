@@ -222,6 +222,9 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `powerUpgrade` | Kenney Interface Sounds: `maximize_008.ogg` + Kenney RPG Audio: `handleCoins2.ogg` (-8 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `gears` | Kenney RPG Audio: `handleCoins2.ogg` (recortado 0-520 ms, velocidad 0.8) + Kenney Impact Sounds: `impactPlate_light_002.ogg` (-6 dB, +90 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `workshopUpgrade` | Kenney RPG Audio: `metalLatch.ogg` + Kenney Interface Sounds: `maximize_006.ogg` (-2 dB, +120 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `clothFall` | Kenney RPG Audio: `cloth1.ogg` (recortado 0-420 ms) + Kenney RPG Audio: `cloth3.ogg` (recortado 0-460 ms, -2 dB, +260 ms) + Kenney Impact Sounds: `footstep_carpet_002.ogg` (recortado 0-260 ms, -2 dB, +640 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `forkUpgrade` | Kenney Impact Sounds: `impactWood_light_002.ogg` (-3 dB) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (-3 dB, +110 ms) + Kenney Interface Sounds: `maximize_006.ogg` (-3 dB, +240 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `vineUpgrade` | Kenney RPG Audio: `cloth2.ogg` (recortado 0-260 ms, -2 dB) + Kenney Interface Sounds: `pluck_001.ogg` (velocidad 0.9, -5 dB, +170 ms) + Kenney Interface Sounds: `pluck_002.ogg` (velocidad 1.15, -5 dB, +260 ms) + Kenney Interface Sounds: `maximize_004.ogg` (-4 dB, +340 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `survivorsArrive` | Kenney RPG Audio: `doorOpen_1.ogg` (-6 dB) + Kenney Music Jingles: `jingles_STEEL03.ogg` (-3 dB, +260 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `survivorMove` | Kenney RPG Audio: `cloth2.ogg` (recortado 0-220 ms, -2 dB) + Kenney Interface Sounds: `drop_002.ogg` (-6 dB, +70 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `basketCollect` | Kenney RPG Audio: `dropLeather.ogg` + Kenney Interface Sounds: `confirmation_001.ogg` (-2 dB, +120 ms) | CC0 1.0 (Kenney, www.kenney.nl) |

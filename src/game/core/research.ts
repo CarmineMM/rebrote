@@ -5,6 +5,7 @@
  * - `fuse` e `infuse` (T-105) y `coins` (T-106), las pasivas: fusionar e infundir curan, y se empieza con mas monedas.
  * - `backpack` (T-107), otra pasiva: se llevan mas inventos e ingenios a cada brote.
  * - `throttle` (T-106): A toda marcha, el poder, que se lleva al brote como un invento (`throttle.ts`).
+ * - `slingshot` (T-113): hacer el Tirachinas, tapado hasta vencer a Sasser. Sus mejoras van aparte (`slingshotUpgrades.ts`).
  *
  * La mesa se abre con el Taller, al vencer a Melissa (`RESEARCH`), y cada investigacion pide su brote vencido (`after`).
  * Las reglas son puras, como las de la tienda (`shop.ts`): reciben lo que tiene el jugador y devuelven lo nuevo, o lo mismo
@@ -84,6 +85,7 @@ export const RESEARCH_STEPS = {
   ],
   backpack: ['backpack1', 'backpack2'],
   throttle: ['fullThrottle1', 'fullThrottle2', 'fullThrottle3', 'fullThrottle4', 'fullThrottle5'],
+  slingshot: ['slingshot'],
 } as const satisfies Record<string, readonly ResearchId[]>;
 
 export type ResearchTrack = keyof typeof RESEARCH_STEPS;

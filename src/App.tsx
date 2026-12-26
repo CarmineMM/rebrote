@@ -12,6 +12,7 @@ import { carriedLoadout } from './game/core/shop';
 import { upgradesFromParam } from './game/core/workshop';
 import { matchJobs, refugeCountFromParam } from './game/core/refuge';
 import { isGreenhouseOpen, ownedSoFar } from './game/core/route';
+import { ownsSlingshot } from './game/core/slingshotUpgrades';
 import { NORMAL_SPEED, nextSpeed, type GameSpeed } from './game/core/speed';
 // Cartas de la bandeja, en orden (la ballesta de Ada, T-064, la quinta): solo se ven las que la ronda ya desbloqueo (T-007).
 import { CARDS, ownedCards } from './game/core/cards';
@@ -103,13 +104,15 @@ const DEV_BASE_LEVEL = import.meta.env.DEV ? baseLevelFromParam(new URLSearchPar
 const DEV_UPGRADES = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('taller')) : null;
 
 /**
- * Solo en desarrollo (T-111): con `?tirachinas=2,3`, las partidas nuevas llevan el Tirachinas, que aun no se consigue (T-113), con esos pasos
+ * Solo en desarrollo (T-111): con `?tirachinas=2,3`, las partidas nuevas llevan el Tirachinas aunque el jugador no lo tenga, con esos pasos
  * de la horquilla y de la liana; `?tirachinas=0,0`, sin mejorar.
  */
 const DEV_SLINGSHOT = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('tirachinas'), 'slingshot') : null;
 
-/** Las cartas que tiene el jugador (T-112). El Tirachinas, solo en desarrollo hasta T-113. */
-const cardsOf = (defeated: readonly string[]) => ownedCards(ownedSoFar(defeated).features, DEV_SLINGSHOT !== null);
+/** ¿Tiene el Tirachinas? Hecho en la mesa de investigacion (T-113) o, en desarrollo, con `?tirachinas=`. */
+const hasSlingshot = (progress: Progress) => DEV_SLINGSHOT !== null || ownsSlingshot(progress.research);
+/** Las cartas que tiene el jugador (T-112). */
+const cardsOf = (progress: Progress) => ownedCards(ownedSoFar(progress.defeated).features, hasSlingshot(progress));
 
 /** Solo en desarrollo (T-077): con `?refugio=11`, el Refugio del jugador tiene como poco 11 supervivientes (`devRefuge`). */
 const DEV_REFUGE = import.meta.env.DEV ? refugeCountFromParam(new URLSearchParams(window.location.search).get('refugio')) : null;
@@ -433,7 +436,7 @@ export function App() {
       const progress = playerProgress.read();
       const fresh = request.resume
         ? request
-        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel, upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT }, slingshot: DEV_SLINGSHOT !== null, cards: newMatchCards(cardsOf(progress.defeated)), jobs: matchJobs(progress.refuge), research: progress.research };
+        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel, upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT }, slingshot: hasSlingshot(progress), cards: newMatchCards(cardsOf(progress)), jobs: matchJobs(progress.refuge), research: progress.research };
       EventBus.emit(GameEvents.matchRequested, fresh);
       if (settings.fullscreen) fullscreen.enter();
     },
@@ -601,7 +604,7 @@ export function App() {
               onResume={loadGame}
               onPlay={playOutbreak}
               lab={lab}
-              cards={cardsOf(progress.defeated)}
+              cards={cardsOf(progress)}
               cardTour={tours.menu}
               onReplay={story.replay}
               onBack={() => setPlace('cover')}

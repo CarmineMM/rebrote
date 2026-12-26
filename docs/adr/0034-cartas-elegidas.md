@@ -41,7 +41,7 @@ El juego ya está publicado, y cambiar la forma de `Progress` borra el progreso 
 - `SAVE_VERSION` pasa a 45: las partidas a medias de antes se descartan (ADR-0014). `PROGRESS_VERSION` sigue en 15.
 - Una carta nueva se añade a `CARDS`, a `CARD_OF_FEATURE` y a `round.cardWords`. Si sus avisos de ronda la nombran de otra forma, esas palabras van también ahí: el test de `noticeCards` falla si un idioma la nombra y el otro no.
 - Quien rejuega un brote ya vencido lo empieza con todas sus cartas, también las que ese brote enseñaba más tarde.
-- Hasta que se consiga el Tirachinas (T-113) nadie tiene 6 cartas: el panel solo se ve en desarrollo, con `?tirachinas=`.
+- El panel sale en cuanto el jugador hace el Tirachinas en la mesa de investigación (T-113), que es la sexta carta.
 
 ## Cuándo se revisa
 

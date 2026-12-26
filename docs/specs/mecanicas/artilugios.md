@@ -55,7 +55,7 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 - **Con todo comprado** hace 816,7 de daño por segundo contra un enemigo y 1633 con la fila llena (T-106; antes, 233,3 y 466,7): entre una disparadora de nivel 10 (447,3) y una de nivel 15 (3176). La simulación, en `../10-taller-y-refugio.md`.
 
 ### El Tirachinas (T-111)
-La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por Carmine el 26 dic 2026; su aspecto es el de la rama clavada en la caja de herramientas (TI-05). Reglas en `src/game/core/slingshot.ts` y `pods.ts`; los valores, como PROVISIONAL en `SLINGSHOT` (`src/game/config/balance/gadgets.ts`). Diseño en `../17-tirachinas.md`. **Aún no lo consigue ningún jugador** (T-113): solo se lleva con `?tirachinas=` en desarrollo.
+La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por Carmine el 26 dic 2026; su aspecto es el de la rama clavada en la caja de herramientas (TI-05). Reglas en `src/game/core/slingshot.ts` y `pods.ts`; los valores, como PROVISIONAL en `SLINGSHOT` (`src/game/config/balance/gadgets.ts`). Diseño en `../17-tirachinas.md`. Se hace en la mesa de investigación desde que se vence a Sasser (T-113).
 - **Lanza una vaina en arco** al primer enemigo de su carril que esté a 2 casillas o más, a la vista y en el césped. Pasa por encima de todo: del escudo del Brick, de la estatua y de lo propio.
 - **No alcanza a lo que tiene pegado.** Lo que está a menos de 2 casillas no cuenta: salta al siguiente, y si no hay otro, espera con la liana floja. La distancia solo cuenta al apuntar.
 - **La vaina sigue a su blanco** los 0,9 s que vuela. Si cae, salta, se entierra o se esconde antes, revienta donde estaba.
@@ -72,6 +72,16 @@ La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por
 | Daño de la vaina con nivel base 1 | 150 | Semilla 20, virote 50 |
 | Recarga | 3,2 s | Disparadora 1,4 s, ballesta 4 s |
 
+**Hacerlo y mejorarlo (T-113, TI-06 a TI-09, Carmine, 26 dic 2026).** En su hoja de la mesa (`interfaz-y-progreso.md`): hacerlo cuesta 6000 semillas y 150 engranajes. Hecho, su carta sale para elegir antes de cualquier brote, también al rejugar los de antes. Sus dos mejoras tienen seis niveles, se compran en cualquier orden y se copian a la partida al empezarla. Reglas en `src/game/core/slingshotUpgrades.ts`; precios, PROVISIONAL, en `RESEARCH.slingshot` y `SLINGSHOT_UPGRADES`.
+
+| Nivel | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Horquilla: daño con nivel base 1 | 150 | 172 | 195 | 225 | 255 | 300 |
+| Precio, en engranajes (850) | | 60 | 100 | 150 | 220 | 320 |
+| Liana: recarga | 3,2 s | 2,9 s | 2,7 s | 2,5 s | 2,3 s | 2,0 s |
+| Precio, en semillas (45.000) | | 3000 | 5000 | 8000 | 12.000 | 17.000 |
+
+- **Se notan en la pieza:** la horquilla gana refuerzos de latón y la liana, vueltas, hojas y, al máximo, flores.
 - **Tour** (`slingshot`): en la primera preparación en que se lleva, montarlo detrás de algo y ver desde dónde alcanza. Sin el aviso "¡YA LO TIENES!".
 - **Sonido:** montarlo (`slingSetUp`), la liana que se tensa, una vez por recarga y bajo (`slingStretch`), soltarla (`slingRelease`) y la vaina que revienta (`podBurst`, más la semilla de su elemento). Desmontarlo y romperse, como la ballesta.
 - **En la simulación:** `../17-tirachinas.md`.
