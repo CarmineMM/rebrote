@@ -16,6 +16,7 @@ import type { SfxCue } from './cues';
 import { VoiceGate, jitteredVolume, pickFormat, pickVariant, pitchRate, volumeGain, type AudioFormat } from './voices';
 
 interface Voice {
+  readonly id: SfxId;
   readonly source: AudioBufferSourceNode;
   readonly gain: GainNode;
   readonly bus: SfxBus;
@@ -136,7 +137,7 @@ class SfxEngine {
       last = panner;
     }
     last.connect(output);
-    const voice: Voice = { source, gain, bus };
+    const voice: Voice = { id, source, gain, bus };
     this.voices.add(voice);
     source.onended = () => {
       this.voices.delete(voice);
@@ -158,6 +159,12 @@ class SfxEngine {
   setVolume(volume: number): void {
     this.volume = volume;
     this.applyVolume();
+  }
+
+  /** Calla un efecto que aun suena, con un fundido de `ms`: el zumbido de una cinematica (T-115), al saltarla o taparla. */
+  hush(id: SfxId, ms: number = AUDIO.fadeMs): void {
+    this.gate.forget(id);
+    this.fadeVoices((voice) => voice.id === id, ms);
   }
 
   /** El juego entra o sale de la pausa: lo que suena en el jardin se calla con un fundido y no suena nada nuevo. */
@@ -285,12 +292,16 @@ class SfxEngine {
 
   /** Calla con un fundido corto todo lo que suena en un canal. */
   private silence(bus: SfxBus): void {
-    const ctx = this.ctx;
     this.gate.clear(bus);
+    this.fadeVoices((voice) => voice.bus === bus, AUDIO.fadeMs);
+  }
+
+  private fadeVoices(which: (voice: Voice) => boolean, ms: number): void {
+    const ctx = this.ctx;
     if (!ctx) return;
-    const end = ctx.currentTime + AUDIO.fadeMs / 1000;
+    const end = ctx.currentTime + ms / 1000;
     for (const voice of this.voices) {
-      if (voice.bus !== bus) continue;
+      if (!which(voice)) continue;
       voice.gain.gain.cancelScheduledValues(ctx.currentTime);
       voice.gain.gain.setValueAtTime(voice.gain.gain.value, ctx.currentTime);
       voice.gain.gain.linearRampToValueAtTime(0, end);

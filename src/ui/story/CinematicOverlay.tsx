@@ -1,10 +1,11 @@
 /**
  * La cinematica en pantalla (T-049, `CinematicOverlay`): el lienzo, el titulo de la escena y la franja con la narracion
- * de Boxer, con el texto letra a letra (`captionParts`) o al paso de su voz grabada (`useNarration`, T-104).
+ * de quien habla, con el texto letra a letra (`captionParts`) o al paso de su voz grabada (`useNarration`, T-104).
  *
  * Pinta con `CinematicRenderer` (`render.ts`).
  */
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { HUM, humStep } from '../../game/audio/cinematicHum';
 import { cinematicCue, cinematicTransitionCue } from '../../game/audio/cues';
 import { sfx } from '../../game/audio/sfx';
 import type { CinematicCutouts } from '../../game/view/portrait';
@@ -29,7 +30,7 @@ import { QUALITY_PROFILES, type QualityLevel } from '../../game/view/quality';
 import { NO_AUTO_FULLSCREEN } from '../useFullscreen';
 import { useLanguage, useText } from '../useText';
 import { Cameo, SpokenText, reducedMotion, toneStyle, useSpeech } from './Portrait';
-import { cardText, isSpoken, stepText, type StoryId, type StoryStep } from './stories';
+import { cardText, isFaceless, isSaid, isSpoken, stepText, type StoryId, type StoryStep } from './stories';
 import { typingDuration } from './typewriter';
 import { useNarration } from './useNarration';
 
@@ -138,8 +139,10 @@ interface Clock {
  * toque, un clic, Espacio o Intro completa el texto y el siguiente pasa de plano, mientras el plano sigue moviendose. Si la
  * cinematica avanza sola (`autoAdvance`, T-057), ademas pasa de plano sin tocar nada cuando ha dado tiempo a leerlo. Un
  * paso de rotulo (T-057) no lo dice nadie: su texto sale grande sobre el plano, como el rotulo de un tebeo, y la franja va
- * sin retrato. Un paso que si dice alguien puede llevar un rotulo detras (`card`, T-096): sale cuando ya lo ha dicho. "Saltar" (o Esc) la cierra entera. Con movimiento reducido, los planos salen quietos y solo cambian con
- * fundidos.
+ * sin retrato. Un paso que si dice alguien puede llevar un rotulo detras (`card`, T-096): sale cuando ya lo ha dicho. Quien
+ * habla sin que se le vea la cara (`FacelessStep`, T-115) lleva su placa y no su retrato, y un plano en el que nadie dice nada
+ * (`SilentStep`) deja la franja vacia. "Saltar" (o Esc) la cierra entera. Con movimiento reducido, los planos salen quietos y
+ * solo cambian con fundidos.
  */
 export function CinematicOverlay({ story, step, index, count, cinematic, name, quality, art, ai = AI_DESIGN, hidden = false, startAt = 0, mute = false, onNext, onSkip }: CinematicOverlayProps) {
   const t = useText();
@@ -154,14 +157,17 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
   const [titled, setTitled] = useState(false);
   const images = useCinematicImages(art, cinematic.busts);
   const text = stepText(t, story, step, name);
-  /** Quien lo dice; null en un rotulo, que no lo dice nadie (su texto no sale en la franja). */
+  /** Quien lo dice, si tiene retrato; `faceless`, si no (T-115). Los dos null en un rotulo o en un plano mudo. */
   const spoken = isSpoken(step) ? step : null;
+  const faceless = isFaceless(step) ? step.faceless : null;
+  /** Lo que se dice en la franja; vacio si no lo dice nadie. */
+  const line = isSaid(step) ? text : '';
   const card = cardText(t, story, step);
-  const narrated = useNarration({ story, step: step.id, language, text: spoken ? text : '', hidden, leaving, leaveMs: LEAVE_MS, mute });
+  const narrated = useNarration({ story, step: step.id, language, text: line, hidden, leaving, leaveMs: LEAVE_MS, mute });
   // Sin voz grabada, el narrador solo pone la cara (`speaker` no suena aqui). Un rotulo no se "dice": sale entero.
   const speech = useSpeech({
     speaker: spoken?.speaker ?? 'boxer',
-    text: spoken ? text : '',
+    text: line,
     delayMs: narrationDelay(cinematic, index),
     paused: hidden || leaving,
     replay: `${story}:${step.id}`,
@@ -172,7 +178,7 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
   narration.current = narrated;
   const last = index + 1 >= count;
   /** A los cuantos ms del plano pasa solo al siguiente, o null si espera un toque (T-057). */
-  const autoAt = autoAdvanceAt(cinematic, index, spoken ? typingDuration(text) : 0);
+  const autoAt = autoAdvanceAt(cinematic, index, line ? typingDuration(line) : 0);
 
   const renderer = useRef<CinematicRenderer | null>(null);
   if (!renderer.current) renderer.current = new CinematicRenderer(cinematic);
@@ -239,6 +245,19 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
     // `resolution` y `env` se leen en el momento.
   }, [index, ai, quality]);
 
+  /** Cuando empezo la ultima vuelta del zumbido (T-115), en el reloj de `requestAnimationFrame`, o null si no suena. */
+  const hum = useRef<number | null>(null);
+  const hushHum = useCallback((ms: number) => {
+    if (hum.current === null) return;
+    hum.current = null;
+    sfx.hush('cineHum', ms);
+  }, []);
+  // Tapada, saltada o quitada de golpe, el zumbido no se queda sonando.
+  useEffect(() => {
+    if (hidden || leaving) hushHum(HUM.cutMs);
+  }, [hidden, leaving, hushHum]);
+  useEffect(() => () => hushHum(HUM.cutMs), [hushHum]);
+
   // El reloj y el dibujo: avanza solo a la vista; suena lo que toca en cada momento del plano.
   useEffect(() => {
     if (hidden) return;
@@ -260,6 +279,12 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
           const cue = cinematicCue(beat);
           sfx.play(cue.id, cue.pan);
         }
+        // En tiempo de verdad y no en el del plano, que en un equipo lento va por detras de lo que suena.
+        const turn = humStep(shot.hum === true, hum.current === null ? null : now - hum.current);
+        if (turn === 'start') {
+          hum.current = now;
+          sfx.play('cineHum');
+        } else if (turn === 'stop') hushHum(HUM.leaveMs);
       }
       const showCaption = startsScene(cinematic, c.index) && c.t < SCENE_TITLE_MS;
       const scene = shot ? cinematic.scenes[shot.scene] : null;
@@ -285,7 +310,7 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
       cancelAnimationFrame(frame);
       clock.current.last = null;
     };
-  }, [hidden, leaving, cinematic, fit]);
+  }, [hidden, leaving, cinematic, fit, hushHum]);
 
   const leave = useCallback(
     (then: () => void) => {
@@ -306,13 +331,13 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
     }
     // Lo ha dicho y su rotulo aun no ha salido (T-096): el toque lo trae, para que nadie se lo pase sin verlo.
     const cardAt = cinematic.shots[index]?.caption?.at;
-    if (spoken && cardAt !== undefined && !titled) {
+    if (line && cardAt !== undefined && !titled) {
       clock.current.t = Math.max(clock.current.t, cardAt - 1);
       return;
     }
     if (last) leave(onNext);
     else onNext();
-  }, [leaving, hidden, speech, spoken, titled, cinematic, index, last, leave, onNext]);
+  }, [leaving, hidden, speech, line, titled, cinematic, index, last, leave, onNext]);
 
   const skip = useCallback(() => leave(onSkip), [leave, onSkip]);
 
@@ -357,11 +382,12 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
   return (
     <div
       ref={host}
-      className={`cinematic is-${spoken?.speaker ?? 'caption'}${leaving ? ' is-leaving' : ''}${hidden ? ' is-hidden' : ''}`}
+      className={`cinematic is-${spoken?.speaker ?? faceless ?? 'caption'}${leaving ? ' is-leaving' : ''}${hidden ? ' is-hidden' : ''}`}
       style={spoken ? toneStyle(CAST[spoken.speaker]) : undefined}
       role="dialog"
       aria-modal="true"
-      aria-labelledby={titleId}
+      aria-labelledby={line || card !== null ? titleId : undefined}
+      aria-label={line || card !== null ? undefined : t.story.cinematic.shotOf(index + 1, count)}
       onClick={(event) => {
         if (!(event.target instanceof HTMLElement && event.target.closest('button'))) advance();
       }}
@@ -374,7 +400,7 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
         </p>
       )}
       {card !== null && (
-        <p id={spoken ? undefined : titleId} key={step.id} className={`cinematic-card${titled ? ' is-in' : ''}`}>
+        <p id={line ? undefined : titleId} key={step.id} className={`cinematic-card${cinematic.shots[index]?.caption?.centered ? ' is-centered' : ''}${titled ? ' is-in' : ''}`}>
           {captionParts(card).map((part, i, parts) => (
             <span key={i} className={parts.length > 1 && i === 0 ? 'cinematic-card-kicker' : 'cinematic-card-title'}>
               {part}
@@ -382,19 +408,17 @@ export function CinematicOverlay({ story, step, index, count, cinematic, name, q
           ))}
         </p>
       )}
-      <div className={`cinematic-strip${spoken ? '' : ' is-bare'}`}>
-        {spoken && (
-          <>
-            <Cameo speaker={spoken.speaker} expression={spoken.expression} open={speech.open} blink={speech.blink} className="cinematic-cameo" />
-            <div className="cinematic-say">
-              <p id={titleId} className="cinematic-name">
-                {t.story.names[spoken.speaker]}
-              </p>
-              <p className="cinematic-text">
-                <SpokenText text={text} typed={speech.typed} />
-              </p>
-            </div>
-          </>
+      <div className={`cinematic-strip${spoken ? '' : line ? ' is-faceless' : ' is-bare'}`}>
+        {spoken && <Cameo speaker={spoken.speaker} expression={spoken.expression} open={speech.open} blink={speech.blink} className="cinematic-cameo" />}
+        {line && (
+          <div className="cinematic-say">
+            <p id={titleId} className="cinematic-name">
+              {spoken ? t.story.names[spoken.speaker] : faceless && t.story.faceless[faceless]}
+            </p>
+            <p className="cinematic-text">
+              <SpokenText text={line} typed={speech.typed} />
+            </p>
+          </div>
         )}
         <div className="cinematic-foot">
           <span className="cinematic-dots" role="img" aria-label={t.story.cinematic.shotOf(index + 1, count)}>

@@ -207,11 +207,11 @@ Plantas contra Zombies tiene niveles de niebla y una planta farol, Plantern, que
 
 Descubren documentos que enseñan cómo está repartida la IA y deciden que la siguiente parada es la ciudad. Episodio nuevo y escenario nuevo. Guion en `04-historia.md` ("La torre vacía"). En el juego desde T-096 (0.33.3).
 
-### Al vencer al brote 11: el encargo (decidido en lo grueso)
+### Al vencer al brote 11: el encargo (decidido)
 
 La IA le dice a CryptoLocker que alguien ha destruido su primera base y que averigüe quién. A CryptoLocker no se le ve. Industroyer y Triton salen a los lados de ella.
 
-Propuesta de guion. Es la primera escena sin los protagonistas y la primera vez que ella habla:
+Guion aprobado el 26 dic 2026 y en el juego desde T-115 (0.40.1); cómo quedó, en `04-historia.md` ("El encargo"). Es la primera escena sin los protagonistas y la primera vez que ella habla:
 
 | Plano | Imagen | Quién | Texto |
 |---|---|---|---|
@@ -255,7 +255,7 @@ Propuestas de aspecto. Cada animal sale de lo que hacía el virus de verdad:
 
 Decidido: se llama Moira. Mujer, con el pelo larguísimo como hoy. Se concreta un poco más la cara, con un hilo de luz fino en la mejilla, como una costura (MO-03, 23 dic 2026), que es también la marca de los cuerpos que imprime. El pelo, suelto en tres mechones hasta el suelo, uno por torre (MO-01); la cara, solo con rasgos de luz (MO-02); el vestido, con mangas abullonadas antiguas, y las manos estrechas, de dedos largos acabados en punta (MO-04). Se ve en `/proposals/cinematica.html` (T-095). Propuesta:
 
-- **El pelo, en tres mechones:** Cloto, Láquesis y Átropos, uno por torre. Cuando cae una torre, su mechón se apaga. Es el marcador de la historia sin escribir nada.
+- **El pelo, en tres mechones:** Cloto, Láquesis y Átropos, uno por torre. Cuando cae una torre, su mechón se apaga. Es el marcador de la historia sin escribir nada. El primero ya lo está: de espaldas, el de la izquierda (T-115).
 - **La cara, por etapas:** un boceto en los documentos del brote 9, media cara en la cinemática del 11, entera en el final. Serena, adulta, sin rasgos de máquina salvo los ojos y un hilo de luz fino, como una costura.
 - **Las manos:** siempre con un hilo entre los dedos.
 - **Para el combate final:** en el mito, la tercera hermana corta el hilo. Aquí se lo corta el jugador. Encaja con "cortarle las raíces".

@@ -30,9 +30,10 @@ export interface MusicSituation {
   readonly over: boolean;
   /**
    * Una secuencia de la historia con musica propia (`STORY_MUSIC`, T-049): la que se ve o, en la victoria, la ultima que se
-   * vio. Manda sobre todo lo demas y suena a volumen normal, salvo tapada (la pausa o el aviso de girar). Sin decir, ninguna.
+   * vio. Manda sobre todo lo demas y suena a volumen normal, salvo tapada (la pausa o el aviso de girar). Con la pista a null,
+   * la secuencia va en silencio (T-115). Sin decir, ninguna.
    */
-  readonly story?: { readonly track: MusicTrackId; readonly covered: boolean } | null;
+  readonly story?: { readonly track: MusicTrackId | null; readonly covered: boolean } | null;
   /** La musica de una secuencia que puede salir pronto (la cinematica al vencer al jefe): se prepara. Sin decir, ninguna. */
   readonly storyAhead?: MusicTrackId | null;
   /**
@@ -71,10 +72,12 @@ const isBossRound = (round: MusicRound) => round.bossRound !== null && round.num
  * - Pausa, aviso, ficha o viñeta: baja a `MUSIC.haltedLevel`. Partida acabada: a `MUSIC.overLevel`.
  * - Una secuencia de la historia con musica propia (T-049): la suya, a volumen normal (baja solo tapada), y en la victoria
  *   sigue hasta salir del tablero. La de la que puede salir al vencer al jefe se prepara en su ronda, y en la portada en vez
- *   de la de ronda.
+ *   de la de ronda. Una que va en silencio (T-115) calla la que sonaba, que vuelve al acabar.
  */
 export function musicFor(situation: MusicSituation, current: MusicTrackId | null = null): MusicCue {
   const { story, storyAhead = null } = situation;
+  // En silencio, la que sonaba sigue preparada: vuelve en cuanto acaba.
+  if (story && story.track === null) return { track: null, next: musicFor({ ...situation, story: null }, current).track, level: 1 };
   if (story) return { track: story.track, next: null, level: story.covered ? MUSIC.haltedLevel : 1 };
   const level = Math.min(situation.halted ? MUSIC.haltedLevel : 1, situation.over ? MUSIC.overLevel : 1);
   if (situation.screen === 'title') {

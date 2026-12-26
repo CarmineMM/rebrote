@@ -174,7 +174,7 @@ describe('la musica de la historia (T-049)', () => {
   });
 
   it('la heroica es de la cinematica de la rebelion y de las viñetas que la siguen, y tiene sus creditos', () => {
-    expect(STORY_MUSIC).toEqual({ rebellion: 'heroic', creeperDown: 'heroic', leaving: 'journey', emptyTower: 'journey' });
+    expect(STORY_MUSIC).toEqual({ rebellion: 'heroic', creeperDown: 'heroic', leaving: 'journey', emptyTower: 'journey', errand: null });
     expect(MUSIC_TRACK_IDS).toContain('heroic');
     expect(MUSIC_TRACKS.heroic.license).toMatch(/^CC/);
   });

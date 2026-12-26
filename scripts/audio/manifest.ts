@@ -1283,6 +1283,52 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [impact('impactGeneric_light_001', { rate: 0.7 }), ui('maximize_002', { rate: 0.8, delayMs: 320, gainDb: -8 })],
     ],
   },
+  // Cinematica del encargo (T-115). Las elegidas, por sus medidas y lo que dicen sus nombres; la ultima palabra es de Carmine, de oido.
+  cineThread: {
+    about: 'Cinemática del encargo (T-115): uno de los tres mechones de Moira parpadea dos veces y se apaga',
+    pick: [ui('switch_005', { rate: 0.8, gainDb: -8 }), ui('glitch_003', { rate: 0.8, delayMs: 320, gainDb: -12 }), digital('lowDown', { rate: 0.8, delayMs: 640, gainDb: -3, fadeOutMs: 250 })],
+    alternatives: [
+      [ui('pluck_001', { rate: 0.45, echoMs: 180 }), digital('phaserDown2', { rate: 0.8, delayMs: 520, gainDb: -10, fadeOutMs: 200 })],
+      [ui('glitch_001', { rate: 0.8, gainDb: -8 }), ui('minimize_006', { rate: 0.55, delayMs: 420, fadeOutMs: 200 })],
+    ],
+  },
+  cineKeys: {
+    about: 'Cinemática del encargo (T-115): un manojo de llaves se mece y tintinea',
+    pick: [
+      rpg('handleCoins'),
+      impact('impactMetal_light_000', { rate: 1.5, delayMs: 70, gainDb: -10 }),
+      impact('impactMetal_light_003', { rate: 1.7, delayMs: 240, gainDb: -11 }),
+      impact('impactMetal_light_001', { rate: 1.6, delayMs: 450, gainDb: -13 }),
+      impact('impactMetal_light_004', { rate: 1.8, delayMs: 720, gainDb: -16 }),
+    ],
+    alternatives: [
+      [rpg('beltHandle2'), rpg('handleCoins2', { delayMs: 180 }), rpg('beltHandle1', { delayMs: 480, gainDb: -6 })],
+      [rpg('handleCoins', { rate: 0.82 }), rpg('metalLatch', { delayMs: 260, gainDb: -14 }), rpg('handleCoins2', { rate: 0.9, delayMs: 620 })],
+    ],
+  },
+  cineFist: {
+    about: 'Cinemática del encargo (T-115): un guante de cuero se cierra de golpe sobre las llaves',
+    pick: [rpg('handleCoins2', { gainDb: 3 }), rpg('handleSmallLeather', { delayMs: 60, gainDb: 6 }), rpg('dropLeather', { rate: 0.85, delayMs: 220 }), impact('impactMetal_light_002', { rate: 1.3, delayMs: 230, gainDb: -10 })],
+    alternatives: [
+      [rpg('cloth1', { rate: 0.9 }), impact('impactSoft_heavy_000', { delayMs: 220, gainDb: -3 }), rpg('handleCoins2', { delayMs: 200, gainDb: 4 })],
+      [rpg('clothBelt', { gainDb: 4 }), impact('impactPunch_medium_000', { delayMs: 220, gainDb: -4 }), rpg('metalClick', { delayMs: 230, gainDb: 2 })],
+    ],
+  },
+  // Cada vuelta dura unos 6,5 s y la siguiente entra a los 4,6 (`HUM`): los fundidos de una y otra se cruzan.
+  cineHum: {
+    about: 'Cinemática del encargo (T-115): el zumbido grave de la tercera torre, por debajo de todo; se repite hasta el último plano',
+    pick: [
+      scifi('spaceEngineLow_001', { rate: 0.72, lengthMs: 4680, fadeInMs: 1900, fadeOutMs: 1900, lowpassHz: 420 }),
+      scifi('engineCircular_002', { rate: 0.72, lengthMs: 4680, fadeInMs: 1900, fadeOutMs: 1900, lowpassHz: 900, gainDb: -10 }),
+    ],
+    alternatives: [
+      scifi('spaceEngineLarge_000', { rate: 0.72, lengthMs: 4680, fadeInMs: 1900, fadeOutMs: 1900, lowpassHz: 520 }),
+      [
+        scifi('spaceEngineLow_003', { rate: 0.72, lengthMs: 4680, fadeInMs: 1900, fadeOutMs: 1900, lowpassHz: 500 }),
+        scifi('computerNoise_003', { rate: 0.72, lengthMs: 4680, fadeInMs: 1900, fadeOutMs: 1900, lowpassHz: 700, gainDb: -14 }),
+      ],
+    ],
+  },
   voiceBoxer: {
     about: 'Boxer habla en una viñeta (T-031): un pluc grave por cada pocas letras',
     pick: ui('pluck_001', { rate: 0.78, fadeOutMs: 40 }),

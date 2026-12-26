@@ -92,6 +92,8 @@ export interface CameraMove {
  * refugio (T-057): una maceta que cae en la carretilla (`clink`), la puerta que se abre (`doorOpen`) y el rotulo que se
  * planta en la pagina (`stamp`). Los de la torre vacia (T-096): el cajon del que salen volando las hojas (`papers`), cada
  * trazo de la tachadura (`cross`), la hoja a la que se da la vuelta (`turn`) y un barrio que deja de obedecerla (`lights`).
+ * Los del encargo (T-115): el mechon que se apaga (`thread`), las llaves que cuelgan (`keys`) y el puño que las encierra
+ * (`fist`).
  */
 export type CinematicBeat =
   | 'type'
@@ -111,7 +113,10 @@ export type CinematicBeat =
   | 'papers'
   | 'cross'
   | 'turn'
-  | 'lights';
+  | 'lights'
+  | 'thread'
+  | 'keys'
+  | 'fist';
 
 export interface Shot {
   /** El paso de la secuencia que narra (`STORIES.<cinematica>`): su texto es el de ese paso. */
@@ -125,13 +130,18 @@ export interface Shot {
   /**
    * El plano de un rotulo: a los `at` ms sale grande sobre el plano, como el de un tebeo. Su paso de la secuencia no lo dice
    * nadie (`CaptionStep`, T-057) o lleva el rotulo detras de lo que dice (`SpokenStep.card`, T-096): entonces, `at` va
-   * despues de la frase.
+   * despues de la frase. `centered`: en medio de la pantalla y no arriba, para un plano sin dibujo que tapar (T-115).
    */
-  readonly caption?: { readonly at: number };
+  readonly caption?: { readonly at: number; readonly centered?: boolean };
   /** A los cuantos ms empieza la narracion, si el plano tiene que enseñar algo antes de que lo digan (T-096). */
   readonly sayAt?: number;
-  /** Si avanza sola, lo que se queda este plano con el texto ya entero, en vez de `AutoAdvance.holdMs`: si hay mas que mirar. */
+  /**
+   * Si avanza sola, lo que se queda este plano con el texto ya entero, en vez de `AutoAdvance.holdMs`: si hay mas que mirar. En
+   * un plano en el que nadie dice nada (`SilentStep`, T-115), lo que dura.
+   */
   readonly holdMs?: number;
+  /** De fondo suena el zumbido grave de las maquinas (T-115): mientras dure y de un plano a otro que tambien lo lleve. */
+  readonly hum?: boolean;
 }
 
 /**
@@ -145,8 +155,8 @@ export interface AutoAdvance {
 }
 
 export interface Cinematic {
-  /** Clave de cada escena, para su titulo (`story.cinematic.scenes` de `src/i18n/`). */
-  readonly scenes: readonly string[];
+  /** Clave de cada escena, para su titulo (`story.cinematic.scenes` de `src/i18n/`), o null si entra sin titulo (T-115). */
+  readonly scenes: readonly (string | null)[];
   readonly shots: readonly Shot[];
   readonly autoAdvance?: AutoAdvance;
   /** Los bustos que salen en sus planos (`paintBust`), si no son los de siempre: Boxer y Patty, contentos. */

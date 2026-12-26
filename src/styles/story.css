@@ -148,6 +148,8 @@
   font-size: clamp(1.2rem, 8cqh, 3.8rem); font-weight: 900; letter-spacing: 0.05em; line-height: 1.12; text-align: center; text-transform: uppercase; text-wrap: balance;
   box-shadow: 0.14em 0.14em 0 rgba(0, 0, 0, 0.55); transform: translateX(-50%) rotate(-2deg); opacity: 0; pointer-events: none;
 }
+/* Sobre negro, sin dibujo que tapar (T-115, "Mientras tanto..."): en medio. */
+.cinematic-card.is-centered { top: calc(45cqh - 0.92em); left: 50%; width: max-content; }
 .cinematic-card.is-in { opacity: 1; animation: cinematic-card 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
 .cinematic-card-kicker, .cinematic-card-title { display: block; }
 .cinematic-card-kicker { font-size: 0.5em; letter-spacing: 0.14em; color: #7a5a2c; }
@@ -158,6 +160,12 @@
 /* Sin narrador, la franja solo lleva los puntos, "Saltar" y "Seguir", y deja ver el plano. */
 .cinematic-strip.is-bare { grid-template-columns: 1fr; padding-top: clamp(10px, 3cqh, 28px); background: linear-gradient(180deg, rgba(4, 6, 10, 0) 0%, rgba(4, 6, 10, 0.55) 100%); }
 .cinematic-strip.is-bare .cinematic-foot { grid-column: 1; }
+/* Quien habla sin que se le vea la cara (T-115): sin retrato, con su placa. La de Moira, del verde de sus cables; la de quien
+   no se nombra, gris. */
+.cinematic-strip.is-faceless { grid-template-columns: 1fr; }
+.cinematic-strip.is-faceless .cinematic-foot { grid-column: 1; }
+.cinematic.is-moira { --tone-light: #7dffc0; --tone-mid: #1f7a5c; --tone-dark: #0f3d30; }
+.cinematic.is-unknown { --tone-light: #b9c0cc; --tone-mid: #59606e; --tone-dark: #2b303a; }
 .cinematic-strip {
   position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto;
   column-gap: clamp(8px, 1.8cqw, 22px); align-items: center;

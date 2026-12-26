@@ -29,7 +29,8 @@ export type ScriptedStoryId =
   | 'emptyTower'
   | 'cityArrival'
   | 'cityLights'
-  | 'rooftopPhotos';
+  | 'rooftopPhotos'
+  | 'errand';
 
 /**
  * Lo que cuenta Boxer del virus de verdad antes de cada jefe (T-032, VT-04): una secuencia por brote, `lore:<brote>`, con
@@ -76,13 +77,40 @@ export interface CaptionStep {
   readonly caption: true;
 }
 
-export type StoryStep = SpokenStep | CaptionStep;
+/**
+ * Quien habla sin que se le vea la cara (T-115): Moira, con su nombre, y alguien a quien ni se ve ni se nombra. Su placa, en
+ * `story.faceless` de `src/i18n/`.
+ */
+export type FacelessId = 'moira' | 'unknown';
 
-/** Lo dice un personaje (no es un rotulo). */
-export const isSpoken = (step: StoryStep): step is SpokenStep => !('caption' in step);
+/** Un plano que dice alguien sin retrato (T-115): solo en una cinematica. La franja lleva su placa y su frase. */
+export interface FacelessStep {
+  readonly id: string;
+  readonly faceless: FacelessId;
+}
+
+/** Un plano en el que nadie dice nada y no hay nada que leer (T-115): solo en una cinematica. No lleva texto en `src/i18n/`. */
+export interface SilentStep {
+  readonly id: string;
+  readonly silent: true;
+}
+
+export type StoryStep = SpokenStep | FacelessStep | CaptionStep | SilentStep;
+
+/** Lo dice un personaje con retrato: Boxer, Patty o Ada. */
+export const isSpoken = (step: StoryStep): step is SpokenStep => 'speaker' in step;
+
+/** Lo dice alguien sin retrato (T-115). */
+export const isFaceless = (step: StoryStep): step is FacelessStep => 'faceless' in step;
+
+/** Lo dice alguien, con retrato o sin el: su texto sale en la franja. */
+export const isSaid = (step: StoryStep): step is SpokenStep | FacelessStep => isSpoken(step) || isFaceless(step);
 
 /** Clave del rotulo de un paso en `story.lines.<secuencia>`: el paso entero, si no lo dice nadie, o el que lleva detras. Null, sin rotulo. */
-export const cardOf = (step: StoryStep): string | null => (isSpoken(step) ? (step.card ?? null) : step.id);
+export function cardOf(step: StoryStep): string | null {
+  if (isSpoken(step)) return step.card ?? null;
+  return 'caption' in step ? step.id : null;
+}
 
 /** El guion del arranque (`docs/specs/04-historia.md`), viñeta a viñeta. */
 export const STORIES = {
@@ -210,6 +238,20 @@ export const STORIES = {
     { id: 'sentTo', speaker: 'patty', expression: 'doubtful' },
     { id: 'inTime', speaker: 'boxer', expression: 'normal' },
   ],
+  /**
+   * Detras de las fotos (T-115): "Mientras tanto...". La primera escena sin los protagonistas y la primera vez que habla
+   * Moira: manda a CryptoLocker averiguar quien destruyo su torre. A el ni se le ve ni se le nombra, y a sus dos guardias
+   * (los jefes de los brotes 24 y 25) solo se les ve la silueta. Cada paso es un plano (`ERRAND`,
+   * `src/game/view/cinematic/errand.ts`).
+   */
+  errand: [
+    { id: 'meanwhile', caption: true },
+    { id: 'thread', faceless: 'moira' },
+    { id: 'guards', silent: true },
+    { id: 'keys', faceless: 'moira' },
+    { id: 'fist', faceless: 'unknown' },
+    { id: 'eye', faceless: 'moira' },
+  ],
 } as const satisfies Record<ScriptedStoryId, readonly StoryStep[]>;
 
 /** La viñeta de cada `lore:<brote>`: Boxer, con prisa, en una linea (VT-04). */
@@ -234,7 +276,7 @@ export function storyScript(id: StoryId): readonly StoryStep[] {
  * Las secuencias que salen al vencer por primera vez al jefe de cada brote, en orden. Tras Creeper, la cinematica de la
  * rebelion y luego las viñetas del nombre y del Invernadero (T-049); tras Michelangelo, la llegada de Ada (T-062); tras
  * Melissa, "Ada confia", que abre el Refugio (T-075); tras Nimda, la cinematica de la torre vacia (T-096); tras Sasser, la
- * calle que se enciende (T-102); tras Blaster, las fotos de la azotea (T-114).
+ * calle que se enciende (T-102); tras Blaster, las fotos de la azotea (T-114) y la cinematica del encargo (T-115).
  */
 export const STORY_AFTER_BOSS: Readonly<Partial<Record<OutbreakId, readonly StoryId[]>>> = {
   creeper: ['rebellion', 'creeperDown'],
@@ -243,15 +285,15 @@ export const STORY_AFTER_BOSS: Readonly<Partial<Record<OutbreakId, readonly Stor
   melissa: ['adaTrusts'],
   nimda: ['emptyTower'],
   sasser: ['cityLights'],
-  blaster: ['rooftopPhotos'],
+  blaster: ['rooftopPhotos', 'errand'],
 };
 
 /**
  * Las secuencias que son una cinematica (T-049, ADR-0027) y no viñetas: la pinta `CinematicOverlay` con los planos de
  * `CINEMATICS` (`src/game/view/cinematic/cinematics.ts`), cada paso un plano. La rebelion, al caer Creeper; la salida del
- * refugio, al empezar el brote 5 (T-057), y la torre vacia, al caer Nimda (T-096).
+ * refugio, al empezar el brote 5 (T-057); la torre vacia, al caer Nimda (T-096), y el encargo, al caer Blaster (T-115).
  */
-export const CINEMATIC_STORIES: readonly StoryId[] = ['rebellion', 'leaving', 'emptyTower'];
+export const CINEMATIC_STORIES: readonly StoryId[] = ['rebellion', 'leaving', 'emptyTower', 'errand'];
 
 export const isCinematic = (id: StoryId): boolean => CINEMATIC_STORIES.includes(id);
 
@@ -322,7 +364,7 @@ export type StoryMoment =
  *   prepara), lo que cuenta Boxer del virus de verdad; si no se vio entonces (una partida guardada antes), en la
  *   preparacion de las siguientes hasta la del combate;
  * - al vencer a un jefe, lo que sale tras el (la cinematica de la rebelion y lo que cuenta Boxer tras Creeper, T-049; el
- *   final del giro con Morris, T-043; la torre vacia tras Nimda, T-096; la calle encendida tras Sasser, T-102; las fotos tras Blaster, T-114);
+ *   final del giro con Morris, T-043; la torre vacia tras Nimda, T-096; la calle encendida tras Sasser, T-102; las fotos y el encargo tras Blaster, T-114 y T-115);
  * - en el Invernadero, lo de despues de un jefe que quedo sin ver (quien vencio a Creeper sin verlo, Y-06; quien vio las
  *   viñetas de Creeper antes de T-049 ve una vez la cinematica, MC-11; quien vencio a Michelangelo antes de T-062, la
  *   llegada de Ada; quien vencio a Melissa antes de T-075, "Ada confia") y lo que abre un brote ya empezado sin verlo (`STORY_CATCH_UP`: la salida del refugio, T-057, SA-04),
@@ -355,7 +397,7 @@ export function storiesAt(moment: StoryMoment, seen: readonly string[]): StoryId
 }
 
 /**
- * La musica propia de la primera de estas secuencias que la tenga (`STORY_MUSIC`, T-049), o null. Con lo que saldria al
+ * La musica propia de la primera de estas secuencias que la tenga (`STORY_MUSIC`, T-049; una en silencio no cuenta), o null. Con lo que saldria al
  * vencer al jefe o al entrar al Invernadero, dice que pista preparar por adelantado.
  */
 export function storyMusicOf(ids: readonly StoryId[]): MusicTrackId | null {
