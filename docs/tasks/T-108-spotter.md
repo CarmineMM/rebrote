@@ -100,3 +100,4 @@ Cerrado por Carmine: aspecto y nombre (TC-05 y TC-06, 23 dic 2026), y SP-01 a SP
 - La regla está en `src/game/core/snipe.ts`: `firePower` y `snipeEnd` sirven tal cual para Blaster; `snipeTarget` mira un carril, y Blaster mirará los cinco con la misma cuenta.
 - El disparo es instantáneo: es luz, así que no hay proyectil en la partida guardada.
 - El paso 2 del QA (la ronda 2 de `?brote=11`) queda para T-109. Aquí se probó con partidas puestas a mano: cinco apuntando a la vez en Bajo y en Ultra, un muro sembrado a mitad de apuntar, un fallo, guardar y cargar, en gris y en 568 × 320.
+- Los sonidos los eligió Carmine de oído el 26 dic 2026 (0.37.3): `spotterAim` y `spotterShot` pasan a su primera alternativa; `spotterHit` y `spotterFall` se quedan como estaban.

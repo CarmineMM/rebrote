@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.37.3 | 26 dic 2026 | — | Tres sonidos elegidos de oído por Carmine: Spotter al apuntar, dos tonos que suben a la vez, y al disparar, un láser corto; y cancelar la cuenta de Sasser, un golpe de chapa y algo que se queda sin fuerza. |
 | 0.37.2 | 26 dic 2026 | T-108 | La cuarta tropa de la ciudad, Spotter, ya está en el juego, con sus reglas, su ficha y sus sonidos: elige lo que más daño hace de su carril, lo alumbra 2 s con una línea de luz y dispara por encima de las demás plantas. Un muro delante lo para. Aún no sale en ningún brote (será la del 11); se ve en el catálogo. Las partidas a medias de antes no se cargan. |
 | 0.37.1 | 25 dic 2026 | — | Texto nuevo para Monedas de inicio en la mesa de investigación. |
 | 0.37.0 | 25 dic 2026 | T-107 | Mochila más grande, una investigación para llevar 3 y luego 4 inventos e ingenios a cada brote. Las monedas de inicio piden también engranajes desde el nivel 5. En la última ronda de Nimda salen un 10 % menos de tropas. |

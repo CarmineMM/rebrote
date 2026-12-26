@@ -2081,7 +2081,7 @@
     },
     {
       "id": "spotterAim",
-      "about": "Spotter apunta (T-108): el clic de su farola y un tono limpio que sube mientras tiende la línea de luz. Es el aviso para poner un escudo",
+      "about": "Spotter apunta (T-108): el clic de su farola y dos tonos limpios que suben a la vez, casi los dos segundos que tarda. Es el aviso para poner un escudo (elegido por Carmine, 26 dic 2026)",
       "spec": {
         "bus": "world",
         "volume": 0.5,
@@ -2094,20 +2094,16 @@
       "pick": [
         {
           "url": "audio/spotterAim",
-          "source": "Kenney Interface Sounds: `switch_002.ogg` (-6 dB) + jsfxr: receta `lampRise` (+40 ms)",
-          "seconds": 1.427
+          "source": "Kenney Interface Sounds: `switch_006.ogg` (-6 dB) + jsfxr: receta `lampRise` (velocidad 0.75, +40 ms) + jsfxr: receta `lampRise` (velocidad 1.125, -8 dB, +40 ms)",
+          "seconds": 1.89
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/spotterAim/1",
-          "source": "Kenney Interface Sounds: `switch_006.ogg` (-6 dB) + jsfxr: receta `lampRise` (velocidad 0.75, +40 ms) + jsfxr: receta `lampRise` (velocidad 1.125, -8 dB, +40 ms)",
-          "seconds": 1.89,
+          "source": "Kenney Interface Sounds: `switch_002.ogg` (-6 dB) + jsfxr: receta `lampRise` (+40 ms)",
+          "seconds": 1.427,
           "recipes": [
-            {
-              "name": "lampRise",
-              "code": "6mTfHYLsVe3r3L7zsAD3TtExdMoBZ8iq9jSdXWVtQtLihA3H7RyvD7AyLKaMv9MUspavUppLUaix8iFvybpRdxcGisXGKr2ZE2wYBkq4C17n1UeutRvHoxWF9"
-            },
             {
               "name": "lampRise",
               "code": "6mTfHYLsVe3r3L7zsAD3TtExdMoBZ8iq9jSdXWVtQtLihA3H7RyvD7AyLKaMv9MUspavUppLUaix8iFvybpRdxcGisXGKr2ZE2wYBkq4C17n1UeutRvHoxWF9"
@@ -2124,7 +2120,7 @@
     },
     {
       "id": "spotterShot",
-      "about": "Dispara Spotter (T-108): un fogonazo de luz, seco y corto",
+      "about": "Dispara Spotter (T-108): un láser corto y el clic de la farola (elegido por Carmine, 26 dic 2026)",
       "spec": {
         "bus": "world",
         "volume": 0.5,
@@ -2137,15 +2133,15 @@
       "pick": [
         {
           "url": "audio/spotterShot",
-          "source": "Kenney Sci-Fi Sounds: `laserSmall_002.ogg` (recortado 0-260 ms, velocidad 0.8) + Kenney Interface Sounds: `glass_002.ogg` (-8 dB)",
-          "seconds": 0.32
+          "source": "Kenney Digital Audio: `laser4.ogg` (recortado 0-260 ms, velocidad 0.8) + Kenney Interface Sounds: `switch_002.ogg` (-6 dB)",
+          "seconds": 0.323
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/spotterShot/1",
-          "source": "Kenney Digital Audio: `laser4.ogg` (recortado 0-260 ms, velocidad 0.8) + Kenney Interface Sounds: `switch_002.ogg` (-6 dB)",
-          "seconds": 0.323,
+          "source": "Kenney Sci-Fi Sounds: `laserSmall_002.ogg` (recortado 0-260 ms, velocidad 0.8) + Kenney Interface Sounds: `glass_002.ogg` (-8 dB)",
+          "seconds": 0.32,
           "recipes": []
         },
         {
@@ -4405,7 +4401,7 @@
     },
     {
       "id": "sasserCancel",
-      "about": "Le cancelan la cuenta a Sasser (T-101): un golpe seco, las bombillas que revientan y algo que se desinfla",
+      "about": "Le cancelan la cuenta a Sasser (T-101): un golpe de chapa, las bombillas que revientan y algo que se queda sin fuerza (elegido por Carmine, 26 dic 2026)",
       "spec": {
         "bus": "world",
         "volume": 0.95,
@@ -4418,19 +4414,19 @@
       "pick": [
         {
           "url": "audio/sasserCancel",
-          "source": "Kenney Impact Sounds: `impactPunch_heavy_001.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactGlass_heavy_002.ogg` (-1 dB, +30 ms) + Kenney Impact Sounds: `impactGlass_medium_001.ogg` (velocidad 1.15, -4 dB, +130 ms) + Kenney Impact Sounds: `impactGlass_light_003.ogg` (velocidad 1.2, -6 dB, +220 ms) + jsfxr: receta `womp` (-8 dB, +300 ms)",
-          "seconds": 0.707
+          "source": "Kenney Impact Sounds: `impactPlate_heavy_002.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactGlass_heavy_000.ogg` (+20 ms) + jsfxr: receta `powerDown` (velocidad 1.7, -9 dB, +160 ms)",
+          "seconds": 0.703
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/sasserCancel/1",
-          "source": "Kenney Impact Sounds: `impactPlate_heavy_002.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactGlass_heavy_000.ogg` (+20 ms) + jsfxr: receta `powerDown` (velocidad 1.7, -9 dB, +160 ms)",
-          "seconds": 0.703,
+          "source": "Kenney Impact Sounds: `impactPunch_heavy_001.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactGlass_heavy_002.ogg` (-1 dB, +30 ms) + Kenney Impact Sounds: `impactGlass_medium_001.ogg` (velocidad 1.15, -4 dB, +130 ms) + Kenney Impact Sounds: `impactGlass_light_003.ogg` (velocidad 1.2, -6 dB, +220 ms) + jsfxr: receta `womp` (-8 dB, +300 ms)",
+          "seconds": 0.707,
           "recipes": [
             {
-              "name": "powerDown",
-              "code": "11111Fc13SdX6aXTZbZ5RD9BTDuZmocvi5NhcTFyZM5MxbBzYnRhp6aGcP5RsBLnbktMNBTmEnyB3Wat5ruouqjqh31ZfVJ67VUxRkiE5qfYrgo78nWiK56F"
+              "name": "womp",
+              "code": "34T6PkuZgh5KamNXFEVS5cckD5Ekg5QmMKVxSdNQVXi7VZ4uCe94gUt3rgm83zLtwGTNr2eQ4LejsorTv8qdQhLJD9RVaHVaCy9Z71KFJe7DPyVazjrrCyPMH"
             }
           ]
         },

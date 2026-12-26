@@ -492,18 +492,18 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   spotterAim: {
-    about: 'Spotter apunta (T-108): el clic de su farola y un tono limpio que sube mientras tiende la línea de luz. Es el aviso para poner un escudo',
-    pick: [ui('switch_002', { gainDb: -6 }), sfxr('lampRise', { delayMs: 40 })],
+    about: 'Spotter apunta (T-108): el clic de su farola y dos tonos limpios que suben a la vez, casi los dos segundos que tarda. Es el aviso para poner un escudo (elegido por Carmine, 26 dic 2026)',
+    pick: [ui('switch_006', { gainDb: -6 }), sfxr('lampRise', { delayMs: 40, rate: 0.75 }), sfxr('lampRise', { delayMs: 40, rate: 1.125, gainDb: -8 })],
     alternatives: [
-      [ui('switch_006', { gainDb: -6 }), sfxr('lampRise', { delayMs: 40, rate: 0.75 }), sfxr('lampRise', { delayMs: 40, rate: 1.125, gainDb: -8 })],
+      [ui('switch_002', { gainDb: -6 }), sfxr('lampRise', { delayMs: 40 })],
       [ui('switch_002', { gainDb: -6 }), digital('phaserUp6', { delayMs: 60, rate: 0.55, gainDb: -3 })],
     ],
   },
   spotterShot: {
-    about: 'Dispara Spotter (T-108): un fogonazo de luz, seco y corto',
-    pick: [scifi('laserSmall_002', { rate: 0.8, lengthMs: 260, fadeOutMs: 160 }), ui('glass_002', { gainDb: -8 })],
+    about: 'Dispara Spotter (T-108): un láser corto y el clic de la farola (elegido por Carmine, 26 dic 2026)',
+    pick: [digital('laser4', { rate: 0.8, lengthMs: 260, fadeOutMs: 150 }), ui('switch_002', { gainDb: -6 })],
     alternatives: [
-      [digital('laser4', { rate: 0.8, lengthMs: 260, fadeOutMs: 150 }), ui('switch_002', { gainDb: -6 })],
+      [scifi('laserSmall_002', { rate: 0.8, lengthMs: 260, fadeOutMs: 160 }), ui('glass_002', { gainDb: -8 })],
       [ui('glass_006', { rate: 0.9 }), scifi('laserRetro_001', { rate: 0.7, lengthMs: 260, fadeOutMs: 160, gainDb: -8 })],
     ],
   },
@@ -936,16 +936,16 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   sasserCancel: {
-    about: 'Le cancelan la cuenta a Sasser (T-101): un golpe seco, las bombillas que revientan y algo que se desinfla',
-    pick: [
-      impact('impactPunch_heavy_001', { rate: 0.8 }),
-      impact('impactGlass_heavy_002', { delayMs: 30, gainDb: -1 }),
-      impact('impactGlass_medium_001', { rate: 1.15, delayMs: 130, gainDb: -4 }),
-      impact('impactGlass_light_003', { rate: 1.2, delayMs: 220, gainDb: -6 }),
-      sfxr('womp', { delayMs: 300, gainDb: -8 }),
-    ],
+    about: 'Le cancelan la cuenta a Sasser (T-101): un golpe de chapa, las bombillas que revientan y algo que se queda sin fuerza (elegido por Carmine, 26 dic 2026)',
+    pick: [impact('impactPlate_heavy_002', { rate: 0.8 }), impact('impactGlass_heavy_000', { delayMs: 20 }), sfxr('powerDown', { rate: 1.7, delayMs: 160, gainDb: -9 })],
     alternatives: [
-      [impact('impactPlate_heavy_002', { rate: 0.8 }), impact('impactGlass_heavy_000', { delayMs: 20 }), sfxr('powerDown', { rate: 1.7, delayMs: 160, gainDb: -9 })],
+      [
+        impact('impactPunch_heavy_001', { rate: 0.8 }),
+        impact('impactGlass_heavy_002', { delayMs: 30, gainDb: -1 }),
+        impact('impactGlass_medium_001', { rate: 1.15, delayMs: 130, gainDb: -4 }),
+        impact('impactGlass_light_003', { rate: 1.2, delayMs: 220, gainDb: -6 }),
+        sfxr('womp', { delayMs: 300, gainDb: -8 }),
+      ],
       [scifi('explosionCrunch_000', { rate: 1.1, lengthMs: 420, fadeOutMs: 260, gainDb: -5 }), impact('impactGlass_medium_003', { delayMs: 60 }), ui('error_004', { rate: 0.8, delayMs: 240, gainDb: -8 })],
     ],
   },
