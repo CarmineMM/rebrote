@@ -1,6 +1,6 @@
-# [Historia] Alguien nos vigila: los comentarios y los dibujos de Blaster
+# [Historia] Alguien nos vigila: los comentarios y las fotos de Blaster
 
-- **Estado:** Pendiente
+- **Estado:** Completada (26 dic 2026, 0.39.3)
 - **Prioridad:** Media
 - **Tamaño estimado:** S (orientativo)
 - **Depende de:** T-110
@@ -24,16 +24,16 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 
 ## 3. Alcance
 
-**Incluye:** cuatro comentarios, las viñetas al vencer a Blaster, volver a verlas desde "Historia" y `04-historia.md` al día.
+**Incluye:** cuatro comentarios, las viñetas al vencer a Blaster con las fotos a la vista, volver a verlas desde "Historia" y `04-historia.md` al día.
 
 **No incluye:** la cinemática (T-115); viñetas al empezar el brote.
 
-## 4. Decisiones pendientes
+## 4. Decisiones
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| BL-12 | El guion de abajo | Aceptar o cambiar | Aceptar | Carmine |
-| BL-13 | ¿Qué encuentran en la azotea? | a) Dibujos de ellos tres, hechos a mano. b) Fotos. c) Una radio encendida | a): Moira lo quiere todo en papel, y un dibujo inquieta más | Carmine |
+| BL-12 | El guion de abajo | **Cerrada (26 dic 2026):** aceptado. El aviso de la ronda 2 decía casi lo mismo que Ada: ahora presenta a Spotter, y la regla del muro la dice ella | Cerrada | **Carmine (26 dic 2026)** |
+| BL-13 | ¿Qué encuentran en la azotea? | **Cerrada (26 dic 2026):** fotos de ellos tres. Primero se eligieron dibujos a mano y, al verlos en pantalla, Carmine prefirió fotografías. Se ven en la primera viñeta, encima del bocadillo: cuatro instantáneas, los tres y la planta | Cerrada | **Carmine (26 dic 2026)** |
 
 ### Comentarios
 
@@ -48,28 +48,28 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 
 | # | Quién (cara) | Español | Inglés |
 |---|---|---|---|
-| 1 | Ada (dudosa) | "Mirad lo que tenía aquí arriba. Son dibujos. De nosotros." | "Look what he had up here. They're drawings. Of us." |
-| 2 | Patty (dudosa) | "¿Y a quién se los mandaba?" | "And who was he sending them to?" |
+| 1 | Ada (dudosa) | "Mirad lo que tenía aquí arriba. Son fotos. De nosotros." | "Look what he had up here. They're photos. Of us." |
+| 2 | Patty (dudosa) | "¿Y a quién se las mandaba?" | "And who was he sending them to?" |
 | 3 | Boxer (normal) | "A nadie, todavía. Llegamos a tiempo." | "No one, not yet. We got here in time." |
 
 La siguiente imagen es la cinemática: Moira ya lo sabe. Boxer se equivoca, como en la ronda 7 del brote anterior ("Moira ni sabe que estamos aquí").
 
 ## 5. Criterios de aceptación
 
-- [ ] Los cuatro comentarios salen en la preparación de su ronda, una vez cada uno, sin parar el juego. En la 5 habla Boxer de Blaster.
-- [ ] Las viñetas salen al vencer a Blaster por primera vez, antes de la cinemática cuando exista (T-115) y del aviso de beta.
-- [ ] Se vuelven a ver desde "Historia", dentro del brote 11. Título propuesto: "Dibujos en la azotea" (*Drawings on the roof*).
-- [ ] Quien venció a Blaster antes de esta task las ve una vez al entrar en el Invernadero.
-- [ ] Ninguna frase nombra a CryptoLocker ni el Tirachinas.
-- [ ] El test del español neutro pasa.
-- [ ] Textos en español e inglés (regla 6).
-- [ ] `npm test` y `npm run build` pasan; `npm run mapa` si hay archivos nuevos (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Los cuatro comentarios salen en la preparación de su ronda, una vez cada uno, sin parar el juego. En la 5 habla Boxer de Blaster.
+- [x] Las viñetas salen al vencer a Blaster por primera vez, antes de la cinemática cuando exista (T-115) y del aviso de beta.
+- [x] Se vuelven a ver desde "Historia", dentro del brote 11. Título: "Fotos en la azotea" (*Photos on the roof*).
+- [x] Quien venció a Blaster antes de esta task las ve una vez al entrar en el Invernadero.
+- [x] Ninguna frase nombra a CryptoLocker ni el Tirachinas.
+- [x] El test del español neutro pasa.
+- [x] Textos en español e inglés (regla 6).
+- [x] `npm test` y `npm run build` pasan; `npm run mapa` si hay archivos nuevos (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
 - **El comentario de la 2 y el aviso de la ronda** dicen casi lo mismo. Si cansa, el aviso se queda con el nombre de la tropa y el comentario, con la regla.
-- **Los dibujos** no pueden parecer amenazas a una persona real: tres caricaturas de los personajes, con una mirilla a lápiz en la planta, no en ellos.
+- **Las fotos** no pueden parecer amenazas a una persona real: son los personajes del juego, y la mirilla a lápiz rojo va en la planta, no en ellos.
 
 ## 7. Objetivo final con ejemplos
 

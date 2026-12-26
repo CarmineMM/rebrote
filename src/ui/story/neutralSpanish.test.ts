@@ -77,6 +77,8 @@ describe('Boxer habla de "ustedes" (T-103)', () => {
       'lines.adaTrusts.trust',
       'lines.adaTrusts.sendThem',
       'lines.towerArrival.tooEasy',
+      'lines.rooftopPhotos.photos',
+      'remarks.blaster.lightLine',
     ]);
     expect(vosotros('No os mováis. Salís, cerrad, buscadles, moveos y contaros.')).toEqual(['os', 'mováis', 'salís', 'cerrad', 'buscadles', 'moveos', 'contaros']);
   });

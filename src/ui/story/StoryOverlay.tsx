@@ -7,18 +7,21 @@
  *
  * En la vineta que pregunta el nombre (T-033), al acabar el texto sale el campo: se confirma con "¡Listo!" o con Intro
  * (apagado mientras no haya nombre) o se elige "Prefiero no decirlo", y la vineta siguiente ya le llama asi.
+ *
+ * Una vineta puede ensenar algo (`prop`, T-114): sale de un salto encima del bocadillo mientras se dice.
  */
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { sfx } from '../../game/audio/sfx';
-import { voiceCue } from '../../game/audio/cues';
+import { storyPropCue, voiceCue } from '../../game/audio/cues';
 import { NICKNAME, cleanName, isValidName } from '../../game/playerName';
 import { CAST } from '../../game/view/characters/cast';
 import type { CharacterDesign, CharacterId } from '../../game/view/characters/design';
+import { rooftopPhotosUrl } from '../../game/view/characters/rooftopPhotos';
 import { NameField } from '../NameField';
 import { NO_AUTO_FULLSCREEN } from '../useFullscreen';
 import { useText } from '../useText';
 import { FACE, PortraitFrames, SPEAKING, reducedMotion, toneStyle } from './Portrait';
-import { stepText, type SpokenStep, type StoryId } from './stories';
+import { stepText, type SpokenStep, type StoryId, type StoryProp } from './stories';
 import { glyphs, typedLength } from './typewriter';
 
 interface StoryOverlayProps {
@@ -48,6 +51,9 @@ interface StoryOverlayProps {
 
 /** Lo que tarda en irse la viñeta al acabar la secuencia o saltarla, en ms. La boca y el parpadeo van al ritmo de `FACE`. */
 const LOOK = { leaveMs: 220 } as const;
+
+/** La imagen de cada cosa que se enseña en una viñeta. */
+const PROP_IMAGE: Readonly<Record<StoryProp, () => string>> = { rooftopPhotos: rooftopPhotosUrl };
 
 export function StoryOverlay({ story, step, index, count, name, onAnswer, initialName = '', hidden = false, cast = CAST, onNext, onSkip }: StoryOverlayProps) {
   const t = useText();
@@ -120,6 +126,15 @@ export function StoryOverlay({ story, step, index, count, name, onAnswer, initia
       clock.current.last = null;
     };
   }, [hidden, leaving, text, total, step.speaker, show]);
+
+  // Lo que se enseña suena al salir, una vez: tapada por la pausa, espera a destaparse.
+  const propHeard = useRef<string | null>(null);
+  useEffect(() => {
+    if (hidden || !step.prop || propHeard.current === stepKey) return;
+    propHeard.current = stepKey;
+    const cue = storyPropCue();
+    sfx.play(cue.id, cue.pan);
+  }, [hidden, step.prop, stepKey]);
 
   // El boton de seguir tiene el foco: Espacio e Intro funcionan desde el principio. Si pregunta el nombre, el campo.
   useEffect(() => {
@@ -217,6 +232,7 @@ export function StoryOverlay({ story, step, index, count, name, onAnswer, initia
           </div>
         </div>
         <div key={`${story}:${step.id}`} className="story-bubble">
+          {step.prop && <img className="story-prop" src={PROP_IMAGE[step.prop]()} alt={t.story.props[step.prop]} draggable={false} />}
           <p id={titleId} className="story-name">
             {t.story.names[step.speaker]}
           </p>

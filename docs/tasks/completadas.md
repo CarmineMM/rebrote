@@ -115,6 +115,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-110 | [Brote] El jefe del brote 11: Blaster, el duelo de azoteas | Completada (26 dic 2026, 0.38.0) | L | T-108, T-109 | Ninguna (BL-05 a BL-11 cerradas) |
 | T-111 | [Artilugios] El Tirachinas: la regla, la carta y el aspecto | Completada (26 dic 2026, 0.39.0) | L | Ninguna | Ninguna (TI-01 a TI-05 cerradas) |
 | T-112 | [Invernadero] Elegir las cartas antes del brote | Completada (26 dic 2026, 0.40.0) | M | T-111 | Ninguna (EC-01 a EC-06 cerradas) |
+| T-114 | [Historia] Alguien nos vigila | Completada (26 dic 2026, 0.39.3) | S | T-110 | Ninguna (BL-12 y BL-13 cerradas) |
 
 ## Orden en que se hicieron
 

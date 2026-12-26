@@ -70,6 +70,13 @@
   background: #f8f2de; border-left: 3px solid var(--tone-dark); border-bottom: 3px solid var(--tone-dark);
   transform: rotate(45deg) skew(12deg, 12deg); border-bottom-left-radius: 4px;
 }
+/* Lo que se enseña mientras se habla (T-114): las fotos, encima del bocadillo, sin tapar el nombre. */
+.story-prop {
+  position: absolute; right: clamp(6px, 4cqw, 60px); bottom: calc(100% + clamp(4px, 1.6cqh, 16px)); width: min(84%, 108cqh); height: auto;
+  transform-origin: 50% 100%; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.5)); pointer-events: none;
+  animation: prop-in 0.5s 0.18s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+@keyframes prop-in { from { opacity: 0; transform: translateY(30%) rotate(-6deg) scale(0.7); } }
 .story-name {
   position: absolute; top: 0; left: clamp(12px, 2.6cqh, 26px); margin: 0; transform: translateY(-58%);
   padding: 0.12em 0.85em 0.18em; border-radius: 999px; border: 2px solid var(--tone-dark);
@@ -189,7 +196,7 @@
   .cinematic-caption { border-width: 2px; box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.55); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cinematic, .cinematic-caption, .cinematic-card.is-in { animation-duration: 0.01s; }
+  .cinematic, .cinematic-caption, .cinematic-card.is-in, .story-prop { animation-duration: 0.01s; animation-delay: 0s; }
 }
 
 /* Boxer pregunta el nombre (T-033): el campo y "¡Listo!" dentro del bocadillo cuando el texto ya salio entero, y
@@ -215,7 +222,7 @@
 /* Muy poco alto: el teclado en pantalla abierto en un movil en horizontal (T-033). Sin busto, el bocadillo a lo ancho y
    apretado, para que se vea lo que se escribe y "¡Listo!" justo encima del teclado. */
 @container (max-height: 260px) {
-  .story-portrait { display: none; }
+  .story-portrait, .story-prop { display: none; }
   .story-stage { padding: 0 max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left)); }
   .story-bubble { width: min(780px, 100%); margin-bottom: 6px; padding: 13px 12px 3px; border-radius: 14px; }
   .story-bubble::before { display: none; }

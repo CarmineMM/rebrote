@@ -460,6 +460,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `kit.ts`: Piezas que comparten los personajes (T-031): cara, orejas, cuello, hombros, ojos, cejas, nariz, boca, mejillas, gafas, manos y gotas de sudor.
 - `patty.ts`: Patty (T-031, Y-02): la botanica que creo las plantas.
 - `portraitImage.ts`: Retrato de un personaje como imagen (T-031, ADR-0019): el pintor dibuja en un lienzo aparte y React solo ensena la imagen, como la foto de la ficha (`portrait.ts`).
+- `rooftopPhotos.ts`: Las fotos que encuentran en la azotea de Blaster (T-114, BL-13).
 
 ## src/game/view/cinematic/
 
