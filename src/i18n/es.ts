@@ -440,6 +440,21 @@ export const es = {
     go: '¡Que vengan!',
     goBoss: '¡Que venga!',
     /** Aviso de una linea de cada ronda de cada brote (T-018), en orden: uno por ronda de su guion en `OUTBREAKS`. */
+    /**
+     * Con que palabras nombran los avisos de abajo lo de cada carta (T-112): lo que nombra una que la partida no lleva se quita
+     * del aviso (`noticeWithout`). Separadas con `|`. `mine` es de fuego o de hielo; `not`, lo que se escribe igual y no es de una carta.
+     */
+    cardWords: {
+      shooter: 'disparadora|disparadoras|tres cañones',
+      fire: 'fuego',
+      ice: 'hielo',
+      // La "puerta en cada carril" del Skipper es un escudo; las de Nimda, no.
+      shield: 'escudo|escudos|muro|muros|puerta en cada carril',
+      crossbow: 'ballesta|ballestas|virote|virotes',
+      slingshot: 'Tirachinas',
+      mine: 'mina|minas',
+      not: 'su escudo|suelta el escudo y salta|puerta en cada carril: lo que',
+    },
     notices: {
       // T-082: el brote 1 en 6 rondas, con las dos minas en la 2.
       creeper: [
@@ -742,6 +757,7 @@ export const es = {
       gearWheel: 'Rueda dentada',
       caltrops: 'Abrojos',
       fullThrottle: 'A toda marcha',
+      cards: 'Tus cartas',
     },
     next: 'Siguiente',
     done: '¡Entendido!',
@@ -827,6 +843,12 @@ export const es = {
       // T-106: A toda marcha, el poder que se investiga.
       fullThrottle: {
         go: 'En el ataque: ¡todas pegan y disparan más!',
+      },
+      // T-112: elegir las cartas, en el panel de antes del brote.
+      cards: {
+        out: 'No caben todas: toca una para dejarla',
+        in: 'Ahora toca otra: ocupa su sitio',
+        free: 'Lleva las que quieras y cambia cuando quieras',
       },
     },
     /** Pista de la moneda en el suelo (G-08). */
@@ -1566,6 +1588,13 @@ export const es = {
     title: 'Inventos del brote',
     /** Con algun ingenio de Ada (T-081), que tambien se elige aqui. */
     titleWithDevices: 'Inventos e ingenios',
+    /** Con mas cartas de las que caben (T-112), el panel las elige tambien y cada parte lleva su titulo. */
+    titleWithCards: 'Qué te llevas',
+    cards: 'Cartas',
+    /** Lo que se oye de cada carta con un lector de pantalla: su nombre y su precio en la partida. */
+    cardPrice: (cost: number) => `${cost} monedas`,
+    cardsFull: (max: number) => `Ya llevas ${max} cartas: deja otra antes`,
+    noCards: 'Elige al menos una carta',
     hint: (max: number) => `Elige hasta ${max}. Traen sus cargas a la partida.`,
     count: (chosen: number, max: number) => `Llevas ${chosen} de ${max}`,
     full: (max: number) => `Ya llevas ${max}: deja otro antes`,

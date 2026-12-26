@@ -2,7 +2,7 @@
 
 Diseño del 26 dic 2026, a partir de lo que decidió Carmine el 15 y el 23 dic 2026. La pieza de esta fase: una horquilla de Ada con una liana de Patty que lanza vainas por encima de los escudos. Lo construyen T-111 a T-113. Todos los números son PROVISIONAL.
 
-**Estado:** hecha la pieza (T-111, 0.39.0), con el aspecto de la rama en la caja de herramientas (TI-05). Solo se lleva en desarrollo. Quedan elegir las cartas (T-112) y conseguirlo (T-113).
+**Estado:** hecha la pieza (T-111, 0.39.0), con el aspecto de la rama en la caja de herramientas (TI-05). Ya se eligen las cartas (T-112, 0.40.0). Solo se lleva en desarrollo: queda conseguirlo (T-113).
 
 ## Lo decidido
 
@@ -114,11 +114,13 @@ En la copia de la spec 16, contra el brote 11 con nivel base 6 y 60 partidas por
 
 ## Elegir las cartas (T-112)
 
-Hasta hoy hay 5 cartas y se llevan todas. Con el Tirachinas son 6 y caben 5; desde el brote 12, 8. Antes de empezar un brote, el jugador elige.
+Hecho en la 0.40.0; cómo quedó, en `mecanicas/interfaz-y-progreso.md` y en la ADR-0034. Hasta el Tirachinas hay 5 cartas y se llevan todas. Con él son 6 y caben 5; desde el brote 12, 8. Antes de empezar un brote, el jugador elige.
 
 - **Libertad total** (EC-01, Carmine, 26 dic 2026): de 1 a 5 cartas, las que quiera. Ninguna es obligatoria, tampoco la disparadora.
 - **En el panel que ya existe,** el de los inventos ("Poderes del brote", `Loadout`), encima de ellos.
-- **Se recuerda lo elegido.**
+- **Se recuerda lo elegido,** en su propio hueco del perfil (EC-03), y vale en todos los brotes, también al rejugar los ya vencidos (EC-04).
+- **La primera vez** salen marcadas las 5 de siempre y el Tirachinas dice "¡Nuevo!". Un tour enseña a quitar una carta y a poner otra (EC-05).
+- **Al rejugar un brote con su jefe vencido,** todo lo que enseña está desde la ronda 1 (EC-06).
 - **Lo que no se lleva no está:** sin la carta de fuego no hay mina de fuego ni se infunde fuego.
 - **No se aconseja nada.** "Nada recomendado" (`guias/idiomas.md`): el panel no dice qué carta conviene en cada brote.
 
@@ -131,4 +133,4 @@ Hasta hoy hay 5 cartas y se llevan todas. Con el Tirachinas son 6 y caben 5; des
 
 ## Decisiones
 
-TI-01 a TI-05 en T-111, EC-01 a EC-05 en T-112, TI-06 a TI-09 en T-113.
+TI-01 a TI-05 en T-111, EC-01 a EC-06 en T-112, TI-06 a TI-09 en T-113.

@@ -139,6 +139,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/game/
 
 - `EventBus.ts`: Canal unico entre React y Phaser: el `EventBus`, los nombres de sus eventos (`GameEvents`) y los datos que viajan por el (partida, cartas, paneles, rondas, jefes, fichas, tours, ruta, derrota y victoria).
+- `cardChoice.ts`: Las cartas que el jugador eligio para sus brotes (T-112, EC-03): va en el hueco `cartas` de su perfil (ADR-0018), como los tours vistos.
 - `createGame.ts`: Crea el juego de Phaser a pantalla completa (`createGame`, T-011) con sus dos escenas, la portada y el tablero, y lo gobierna desde fuera: `setGameAsleep` y `snapshotMatch`.
 - `playerName.ts`: El nombre que elige el jugador (T-033): Boxer se lo pregunta tras vencer a Creeper y se guarda en su perfil (T-034, `profiles.ts`).
 - `profiles.ts`: Perfiles de jugador (T-034, ADR-0018): varios jugadores en el mismo navegador sin que se pisen.
@@ -203,6 +204,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
 - `boost.ts`: El impulso de recolocar (T-105, Carmine, 24 dic 2026): lo que se recoloca con el invento en el nivel 5 o mas dispara mas seguido un rato y, en el 10, tambien pega mas (`RELOCATE.boost`).
 - `boxerHelp.ts`: La ayuda de Boxer contra Brain (pedida por Carmine el 17 dic 2026): una vez por partida, Boxer regala monedas.
+- `cards.ts`: Las cartas que se llevan a un brote (T-112, ADR-0034): cuales hay, cuales tiene el jugador, cuales elige y que deja hacer la partida sin una de ellas.
 - `combat.ts`: Combate como simulacion pura por pasos (ADR-0008).
 - `combatEvents.ts`: Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo anime y suene (`cues.ts`).
 - `cover.ts`: El escudo del Brick y la columna (T-079; BK-03 a BK-06 cerradas por Carmine el 16 dic 2026 con la recomendacion).
@@ -270,6 +272,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `info.ts`: Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
 - `look.ts`: Aspecto y ritmo del tablero (`LOOK`), atajos de desarrollo (`DEBUG`) y prueba de rendimiento (`STRESS`).
 - `napStage.ts`: Lo que duerme, en la escena del tablero (T-110): `NapStage` lo lleva del estado (`napLeft`, `core/nap.ts`) a la pantalla, tambien al cargar la partida: su burbuja (`NapView`) y la postura de la planta o de la ballesta.
+- `noticeCards.ts`: El aviso de la ronda sin lo que pide una carta que la partida no lleva (T-112): el jugador eligio dejarla y el juego no se la recuerda.
 - `plantPanel.ts`: Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`): la disparadora con su nivel y lo que cuesta subirla, el muro que se puede arrancar (T-046) o un artilugio (T-064, T-111), que no sube y se desmonta.
 - `powerAim.ts`: Lo que se ve al apuntar un poder que se lanza a una casilla (T-021; separado de `BoardScene.ts` en T-081): la granada, con su alcance y la granada fantasma, y el muro de hielo, con sus casillas y sus bloques fantasma.
 - `rebootStage.ts`: El reinicio en la escena del tablero (T-100): `RebootStage` lleva la cuenta de Sasser del estado a la pantalla.
@@ -652,6 +655,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/ui/greenhouse/
 
 - `GrowthNotice.tsx`: El aviso de que el Invernadero ha crecido (T-074): la primera vez que se entra con Melissa vencida, una nota dice que Ada ha montado su taller y que al Refugio llegaran los supervivientes, mientras los sitios nuevos laten en el plano.
+- `Loadout.tsx`: Lo que se lleva a un brote (`Loadout`), en el menu del Invernadero antes de empezarlo: los inventos y los ingenios (T-022, T-081) y, con mas cartas de las que caben, tambien las cartas (T-112).
 - `PlanSpots.tsx`: Los sitios del plano del Invernadero que se tocan (T-074, IV-03): un boton por sitio, del tamano de su caja en el mundo y en el mismo encuadre que la camara de la escena, con su rotulo colgado encima.
 - `SiteVisit.tsx`: Lo que sale al ir a un sitio del Invernadero (T-074, IV-03): la barra de arriba, el panel del sitio y quien lo lleva.
 - `greenhouseSeen.ts`: Lo visto del Invernadero nuevo (T-074): el aviso de que el Invernadero ha crecido, que sale una vez por jugador al entrar con Melissa vencida, y los sitios nuevos en los que ya entro, que dejan de decir "¡Nuevo!".

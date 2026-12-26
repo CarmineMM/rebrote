@@ -238,6 +238,8 @@ export interface MatchRequest {
   upgrades?: Upgrades;
   /** Lleva el Tirachinas (T-111). Hasta que se investigue (T-113), solo en desarrollo, con `?tirachinas=`. */
   slingshot?: boolean;
+  /** Las cartas que lleva la partida nueva (T-112, `matchCards`); sin ellas, todas. Una que se continua lleva las suyas. */
+  cards?: readonly CardId[];
   /** Reparto del Refugio de la partida nueva (T-075): el de ahora; sin el, nadie trabaja. */
   jobs?: Jobs;
   /** Lo investigado en la mesa para la partida nueva (T-083): lo de ahora; sin ello, nada. */

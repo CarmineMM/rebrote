@@ -57,7 +57,7 @@ export function useRemark({ player, onBoard, round, over, covered }: UseRemarkOp
     const key = `${outbreak}:${roundNumber}`;
     if (key === roundSeen.current) return;
     roundSeen.current = key;
-    const remark = phase ? remarkAt({ outbreak, round: roundNumber - 1, phase }, playerProgress.read().story) : null;
+    const remark = phase ? remarkAt({ outbreak, round: roundNumber - 1, phase }, playerProgress.read().story, round?.cards) : null;
     setCurrent(remark ? { outbreak, remark, shown: false, leaving: false } : null);
     // Solo cuenta el cambio de ronda: la fase se lee en ese momento.
   }, [onBoard, outbreak, roundNumber]);

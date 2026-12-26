@@ -82,5 +82,6 @@ Detalle y porqué en el ADR-0027. Un motion comic: planos dibujados a pantalla c
 
 ### Comentario nuevo (T-043)
 - [ ] Su entrada en `REMARKS` (`src/ui/story/remarks.ts`): su brote, la ronda (desde 0), quién lo dice y con qué cara. Uno por ronda y nunca en la de una viñeta (el test lo comprueba). Ningún componente cambia.
+- [ ] Si habla de jugar una carta, `cards` con esa carta (T-112): si no se lleva, el comentario no sale y queda para otra vez.
 - [ ] Su frase en `story.remarks.<brote>.<frase>` en los dos idiomas (lista "Comentario nuevo" de la guía de idiomas).
 - [ ] Probado a 812 × 375 y 568 × 320: cabe en la esquina sin llegar al aviso de ronda.

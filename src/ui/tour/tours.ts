@@ -29,7 +29,9 @@ export type TourId =
   | 'iceWall'
   | 'gearWheel'
   | 'caltrops'
-  | 'fullThrottle';
+  | 'fullThrottle'
+  // T-112: elegir las cartas, en el panel de antes del brote y no en el tablero.
+  | 'cards';
 
 /**
  * Quien da los tours (T-032): Boxer, en todos. Lo nuevo de los brotes siguientes lo presenta Patty en el aviso (VT-03),
@@ -95,7 +97,11 @@ export type HudTarget =
   | 'power-iceWall'
   | 'power-gearWheel'
   | 'power-caltrops'
-  | 'power-fullThrottle';
+  | 'power-fullThrottle'
+  // El panel de antes del brote (T-112): la carta de ejemplo que se deja, la que entra y el boton de jugar.
+  | 'loadout-out'
+  | 'loadout-in'
+  | 'loadout-play';
 
 /** Algo que senalar: una pieza del HUD, una elipse del tablero o un contorno del tablero. */
 export type Target = { hud: HudTarget } | { spot: TourSpotId } | { area: TourAreaId };
@@ -127,7 +133,10 @@ export type TourCue =
   | 'attack'
   // T-021: tomar recolocar del panel y recolocar una disparadora.
   | 'pickRelocate'
-  | 'relocate';
+  | 'relocate'
+  // T-112: dejar una carta y poner otra. Lo dice el panel, no la escena.
+  | 'cardOut'
+  | 'cardIn';
 
 /** Dibujo animado del bocadillo (`TourPicture`). */
 export type PictureId =
@@ -160,7 +169,10 @@ export type PictureId =
   | 'iceWall'
   | 'gearWheel'
   | 'caltrops'
-  | 'fullThrottle';
+  | 'fullThrottle'
+  | 'cardOut'
+  | 'cardIn'
+  | 'cardsFree';
 
 export interface TourStep {
   /** Clave de su frase en `tour.steps.<tour>` de `src/i18n/`. */
@@ -367,7 +379,44 @@ export const TOURS: Record<TourId, readonly TourStep[]> = {
       picture: 'fullThrottle',
     },
   ],
+  // T-112 (EC-05): dejar una carta y poner otra, de verdad, con la disparadora y la nueva de ejemplo. Vale cualquiera, y al
+  // acabar se queda lo que el jugador haya puesto.
+  cards: [
+    { id: 'out', spots: [hud('loadout-out')], gesture: { kind: 'tap', at: hud('loadout-out') }, doneWhen: 'cardOut', picture: 'cardOut' },
+    { id: 'in', spots: [hud('loadout-in')], gesture: { kind: 'tap', at: hud('loadout-in') }, doneWhen: 'cardIn', picture: 'cardIn' },
+    { id: 'free', spots: [hud('loadout-play')], gesture: null, doneWhen: null, picture: 'cardsFree' },
+  ],
 };
+
+/**
+ * Las cartas que pide cada tour (T-112). Sin alguna en la bandeja no sale, y queda para la primera vez que se lleven todas:
+ * asi ningun paso pide algo que el jugador dejo.
+ */
+export const TOUR_CARDS: Record<TourId, readonly CardId[]> = {
+  basics: ['shooter'],
+  levelUp: ['shooter'],
+  fireMine: ['fire'],
+  iceMine: ['ice'],
+  infuse: ['shooter', 'fire'],
+  fuse: ['shooter'],
+  shield: ['shield'],
+  shieldInfuse: ['shooter', 'shield'],
+  uproot: ['shooter'],
+  crossbow: ['crossbow'],
+  slingshot: ['slingshot'],
+  relocate: ['shooter'],
+  grenade: [],
+  iceWall: [],
+  gearWheel: [],
+  caltrops: [],
+  fullThrottle: [],
+  cards: [],
+};
+
+/** Los tours que se pueden dar con las cartas de la bandeja. */
+export function toursWithCards(tours: readonly TourId[], cards: readonly CardId[]): TourId[] {
+  return tours.filter((tour) => TOUR_CARDS[tour].every((card) => cards.includes(card)));
+}
 
 /** Tours de los poderes que lleva la partida (T-021), en el orden del panel. */
 export function toursOfPowers(powers: readonly PowerId[]): TourId[] {

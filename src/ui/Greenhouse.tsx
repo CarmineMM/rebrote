@@ -3,17 +3,19 @@
  * el Invernadero entero con sus sitios, y aqui van los botones de cada sitio (`PlanSpots`), el menu pequeno de la esquina,
  * lo que sale al ir a un sitio (`SiteVisit`: el Laboratorio de Patty, el Taller de Ada, el Refugio o la mesa de
  * investigacion de T-083, con quien lo lleva),
- * el aviso de que ha crecido (`GrowthNotice`), la ruta (`RouteMap`) y la eleccion de lo que se lleva (`Loadout`).
+ * el aviso de que ha crecido (`GrowthNotice`), la ruta (`RouteMap`) y la eleccion de lo que se lleva (`greenhouse/Loadout.tsx`).
  *
  * Recibe el progreso permanente, la partida guardada y las imagenes recortadas por la escena (jefes de la ruta y plantas
  * del vivero); React no pinta entidades del juego.
  */
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { EventBus, GameEvents, type NurseryArt, type RouteArt } from '../game/EventBus';
 import type { OutbreakId } from '../game/core/outbreaks';
-import { DEVICE_IDS, type PowerId } from '../game/core/powers';
+import { DEVICE_IDS } from '../game/core/powers';
 import { currentOutbreak, routeStops } from '../game/core/route';
-import { carriable, carryBlocker, ownedLevel } from '../game/core/shop';
+import { choosesCards } from '../game/core/cards';
+import type { CardId } from '../game/core/match';
+import { carriable } from '../game/core/shop';
 import { isWorkshopOpen } from '../game/core/gears';
 import { canImproveDevice, upgradeBlocker, WORKSHOP_UPGRADE_IDS, type WorkshopUpgradeId } from '../game/core/workshop';
 import { crossbowCost } from '../game/core/gadgets';
@@ -25,20 +27,21 @@ import { AdaWorkshop } from './AdaWorkshop';
 import { GearBalance } from './GearsEarned';
 import { GrowthNotice } from './greenhouse/GrowthNotice';
 import { freshSites, growthNoticeDue, readGreenhouseSeen, withVisit, writeGreenhouseSeen } from './greenhouse/greenhouseSeen';
+import { Loadout } from './greenhouse/Loadout';
 import { PlanSpots } from './greenhouse/PlanSpots';
 import { RefugeSoon, SiteVisit } from './greenhouse/SiteVisit';
 import { RefugePanel } from './refuge/RefugePanel';
 import { hasNews, isBasketFull, isBoxFull } from '../game/core/refuge';
-import { RESEARCH_IDS, carryLimit, researchBlocker } from '../game/core/research';
+import { RESEARCH_IDS, researchBlocker } from '../game/core/research';
 import { outbreakTitle } from './outbreakName';
 import { PattyLab } from './PattyLab';
-import { PowerIcon } from './PowerPanel';
 import { ResearchTable } from './ResearchTable';
 import { RouteMap } from './RouteMap';
 import { SeedBalance } from './SeedsEarned';
 import { reducedMotion } from './story/Portrait';
 import { replayableStories, storyTitle, type StoryId } from './story/stories';
 import type { LabActions } from './useLabActions';
+import type { MenuTour } from './tour/useTours';
 import { NO_AUTO_FULLSCREEN } from './useFullscreen';
 import { useLanguage, useText } from './useText';
 
@@ -62,6 +65,10 @@ interface GreenhouseProps {
    * llevar o dejar un invento, el vivero y las mejoras de los artilugios.
    */
   lab: LabActions;
+  /** Las cartas que tiene (T-112): con mas de las que caben, elige las que lleva antes de cada brote. */
+  cards: readonly CardId[];
+  /** El tour que ensena a elegirlas. */
+  cardTour: MenuTour;
   /** Vuelve a ver una secuencia de la historia ya vista (T-031, Y-05). */
   onReplay: (story: StoryId) => void;
   /** Vuelve a la portada. */
@@ -105,7 +112,7 @@ function LockedButton({ label, detail }: { label: string; detail: string }) {
  *
  * El menu, pequeno y arriba a la derecha: las semillas (T-020; y los engranajes con el Taller abierto), reanudar la
  * partida a medias, jugar el siguiente brote y, en una fila, la ruta, la historia vista (T-031) y la portada. Empezar un
- * brote con una partida a medias pide confirmacion, y quien tiene inventos elige antes los que lleva (T-04), en el menu.
+ * brote con una partida a medias pide confirmacion, y quien tiene inventos o mas de 5 cartas elige antes lo que lleva (T-04, T-112), en el menu.
  * Esc vuelve atras: del aviso, de un sitio, de la confirmacion o de la historia al plano, y del plano a la portada.
  */
 export function Greenhouse({
@@ -116,6 +123,8 @@ export function Greenhouse({
   onResume,
   onPlay,
   lab,
+  cards,
+  cardTour,
   onReplay,
   onBack,
   quiet,
@@ -234,8 +243,8 @@ export function Greenhouse({
     return () => window.removeEventListener('keydown', onKey);
   }, [view, onBack, quiet, notice, closeNotice, visit, goBack]);
 
-  /** Ya confirmado (o sin partida a medias): con inventos fabricados, antes se eligen los que se llevan (T-04). */
-  const play = (outbreak: OutbreakId) => (owned.length > 0 ? setView({ name: 'loadout', outbreak }) : onPlay(outbreak));
+  /** Ya confirmado (o sin partida a medias): con inventos fabricados (T-04) o mas cartas de las que caben (T-112), antes se elige. */
+  const play = (outbreak: OutbreakId) => (owned.length > 0 || choosesCards(cards) ? setView({ name: 'loadout', outbreak }) : onPlay(outbreak));
   /** Empezar un brote: con una partida a medias, antes se confirma. */
   const start = (outbreak: OutbreakId) => (summary ? setView({ name: 'confirm', outbreak }) : play(outbreak));
 
@@ -270,9 +279,10 @@ export function Greenhouse({
         onOpen={openSite}
       />
       <nav
-        className={`title-panel pause-card greenhouse-panel${visit ? ' is-away' : ''}`}
+        className={`title-panel pause-card greenhouse-panel${visit ? ' is-away' : ''}${view.name === 'loadout' && choosesCards(cards) ? ' is-packing' : ''}`}
         aria-labelledby={titleId}
         inert={visit !== null}
+        data-tour-avoid="panel"
         {...{ [NO_AUTO_FULLSCREEN]: '' }}
       >
         {view.name === 'main' && (
@@ -393,6 +403,8 @@ export function Greenhouse({
           <Loadout
             outbreak={view.outbreak}
             progress={progress}
+            cards={cards}
+            tour={cardTour}
             titleId={titleId}
             firstButton={firstButton}
             onToggle={lab.toggleCarried}
@@ -417,77 +429,6 @@ export function Greenhouse({
           {panel(visit.site)}
         </SiteVisit>
       )}
-    </>
-  );
-}
-
-interface LoadoutProps {
-  outbreak: OutbreakId;
-  progress: Progress;
-  titleId: string;
-  firstButton: RefObject<HTMLButtonElement | null>;
-  onToggle: (id: PowerId) => void;
-  onPlay: () => void;
-  onBack: () => void;
-}
-
-/**
- * Antes de empezar un brote (T-022, T-04): los inventos fabricados y, desde T-081, los ingenios de Ada, cada uno un interruptor con su dibujo, su nombre y su
- * nivel, y cuantos lleva de los que caben (O-02). Lo elegido se guarda y la proxima vez sale igual. Con el maximo
- * elegido, los demas se ven apagados y dicen que hay que dejar otro antes. "¡A jugar!" empieza el brote con lo elegido
- * (o sin poderes).
- */
-function Loadout({ outbreak, progress, titleId, firstButton, onToggle, onPlay, onBack }: LoadoutProps) {
-  const t = useText();
-  const max = carryLimit(progress.research);
-  const chosen = progress.carried.length;
-  return (
-    <>
-      <div className="settings-header">
-        <button type="button" className="btn btn-ghost" onClick={onBack} aria-label={t.common.back} title={t.common.back}>
-          <span aria-hidden="true">←</span>
-        </button>
-        <h2 id={titleId} className="pause-title is-small">
-          {Object.keys(progress.devices).length > 0 ? t.loadout.titleWithDevices : t.loadout.title}
-        </h2>
-      </div>
-      <p className="pause-kicker">{outbreakTitle(t, outbreak)}</p>
-      <p className="loadout-hint">{t.loadout.hint(max)}</p>
-      <ul className="loadout-list">
-        {carriable(progress).map((id) => {
-          const on = progress.carried.includes(id);
-          const full = carryBlocker(progress, id) === 'full';
-          const level = ownedLevel(progress, id) ?? 1;
-          return (
-            <li key={id}>
-              <button
-                type="button"
-                className={`loadout-power power-${id}${on ? ' is-on' : ''}${full ? ' is-full' : ''}`}
-                aria-pressed={on}
-                aria-disabled={full}
-                title={full ? t.loadout.full(max) : undefined}
-                onClick={() => !full && onToggle(id)}
-              >
-                <PowerIcon power={id} />
-                <span className="loadout-name">{t.hud.powers.names[id]}</span>
-                <span className="loadout-level">{t.hud.powers.level(level)}</span>
-                <span className="loadout-check" aria-hidden="true" />
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="loadout-count" aria-live="polite">
-        {t.loadout.count(chosen, max)}
-      </p>
-      <div className="pause-actions">
-        <button ref={firstButton} type="button" className="btn btn-primary has-detail" onClick={onPlay}>
-          <span className="btn-line">
-            <span aria-hidden="true">▶</span> {t.loadout.play}
-          </span>
-          {chosen === 0 && <small className="btn-detail">{t.loadout.none}</small>}
-        </button>
-      </div>
     </>
   );
 }

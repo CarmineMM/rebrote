@@ -5,12 +5,13 @@
  * la ficha o el ataque) o con "Siguiente". El tour cuenta como visto al acabarlo, al saltarlo o si empieza el ataque.
  * Tambien lleva la pista de la moneda en el suelo, que sale en mitad del juego sin parar nada. Los tours vistos son del
  * jugador activo: al cambiar de jugador se leen los suyos. Los del Tirachinas (T-111) y los poderes (T-021) salen en la primera preparacion en
- * que se llevan y la ronda no trae otro por ver: asi no se juntan con lo basico de la ronda 1.
+ * que se llevan y la ronda no trae otro por ver: asi no se juntan con lo basico de la ronda 1. Ninguno pide una carta que la
+ * partida no lleva (T-112, `toursWithCards`). Fuera de la partida, el de elegir las cartas: lo abre su panel (`menu`).
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EventBus, GameEvents, type CoinGone, type DroppedCoin, type PlayerAction, type RoundInfo, type TourArt, type TourBoard } from '../../game/EventBus';
 import { hintDone, hintPending, hintShown, markTourDone, readTourProgress, writeTourProgress } from './tourProgress';
-import { TOURS, cueOf, toursOfKit, toursOfRound, type TourCue, type TourId } from './tours';
+import { TOURS, cueOf, toursOfKit, toursOfRound, toursWithCards, type TourCue, type TourId } from './tours';
 
 interface UseToursOptions {
   /** Jugador activo (T-034): cada uno tiene sus tours vistos. Solo cambia en la portada. */
@@ -25,6 +26,17 @@ interface UseToursOptions {
   over: boolean;
 }
 
+/** Un tour de un menu (T-112): el panel lo abre al salir, lo cierra al irse y dice lo que hace el jugador. */
+export interface MenuTour {
+  /** Sale este tour si no se vio y la ayuda esta encendida; null, el panel se cerro. */
+  readonly open: (tour: TourId | null) => void;
+  readonly cue: (done: TourCue) => void;
+  /** Se va del panel hacia el juego: el que este en pantalla cuenta como visto. */
+  readonly finish: () => void;
+  /** Hay un tour en pantalla. */
+  readonly on: boolean;
+}
+
 /** Lo que dura la celebracion de un paso hecho antes de pasar al siguiente. */
 const CHEER_MS = 900;
 
@@ -36,6 +48,8 @@ export function useTours({ player, onBoard, round, help, covered, over }: UseTou
   const loaded = useRef(progress);
   /** Tours de la ronda en curso, si se entro en ella por su preparacion. */
   const [queue, setQueue] = useState<TourId[]>([]);
+  /** El tour del menu abierto (T-112), fuera de la partida. */
+  const [menuTour, setMenuTour] = useState<TourId | null>(null);
   const [stepIndex, setStepIndex] = useState(0);
   const [cheer, setCheer] = useState(false);
   const [board, setBoard] = useState<TourBoard | null>(null);
@@ -80,16 +94,17 @@ export function useTours({ player, onBoard, round, help, covered, over }: UseTou
     const seen = `${outbreak}:${roundNumber}`;
     if (seen === roundSeen.current) return;
     roundSeen.current = seen;
-    const ofRound = phase === 'prep' ? toursOfRound(outbreak, roundNumber - 1) : [];
+    const cards = kitRef.current?.cards ?? [];
+    const ofRound = phase === 'prep' ? toursWithCards(toursOfRound(outbreak, roundNumber - 1), cards) : [];
     const roundPending = ofRound.some((id) => !progressRef.current.done.includes(id));
-    setQueue(phase !== 'prep' ? [] : roundPending ? ofRound : toursOfKit(kitRef.current?.cards ?? [], kitRef.current?.powers ?? []));
+    setQueue(phase !== 'prep' ? [] : roundPending ? ofRound : toursWithCards(toursOfKit(cards, kitRef.current?.powers ?? []), cards));
     setStepIndex(0);
     setCheer(false);
     // Solo cuenta el cambio de ronda: la fase se lee en ese momento.
   }, [onBoard, outbreak, roundNumber]);
 
-  const tour: TourId | null =
-    help && onBoard && !over && phase === 'prep' ? (queue.find((id) => !progress.done.includes(id)) ?? null) : null;
+  const onOffer = onBoard ? (!over && phase === 'prep' ? queue : []) : menuTour ? [menuTour] : [];
+  const tour: TourId | null = help ? (onOffer.find((id) => !progress.done.includes(id)) ?? null) : null;
   const steps = tour ? TOURS[tour] : [];
   const step = steps[Math.min(stepIndex, steps.length - 1)] ?? null;
   const visible = tour !== null && step !== null && !covered;
@@ -132,8 +147,16 @@ export function useTours({ player, onBoard, round, help, covered, over }: UseTou
     window.setTimeout(() => latest.current.next(), CHEER_MS);
   }, []);
 
+  const openMenuTour = useCallback((id: TourId | null) => {
+    setMenuTour(id);
+    setStepIndex(0);
+    setCheer(false);
+    shown.current = null;
+  }, []);
+  const menu: MenuTour = useMemo(() => ({ open: openMenuTour, cue, finish: skip, on: tour !== null }), [openMenuTour, cue, skip, tour]);
+
   // Con tour, la preparacion no descuenta. Una escena que arranca (cambio de calidad o de idioma) lo vuelve a saber.
-  const hold = tour !== null;
+  const hold = onBoard && tour !== null;
   const holdRef = useRef(hold);
   holdRef.current = hold;
   useEffect(() => {
@@ -207,6 +230,7 @@ export function useTours({ player, onBoard, round, help, covered, over }: UseTou
     art,
     next,
     skip,
+    menu,
     hintCoin: coinShown,
   };
 }

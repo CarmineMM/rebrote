@@ -280,6 +280,47 @@
 }
 .loadout-count { margin: 10px 0; text-align: center; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #9fd88a; }
 
+/*
+ * Con cartas que elegir (T-112): el panel se ensancha y lleva dos partes, las cartas encima y los inventos debajo, en fichas de
+ * tres por fila, con su cuenta al lado del titulo. Una carta puesta se ve encendida; una que no cabe, apagada.
+ */
+.is-greenhouse .title-panel.greenhouse-panel.is-packing { width: min(430px, 46vw); }
+.loadout-part { margin-top: 12px; }
+.loadout-part + .pause-actions, .loadout-part ~ .pause-actions { margin-top: 14px; }
+.loadout-part-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 6px; font-size: 0.95rem; font-weight: 900; color: #ffe9bd; }
+.loadout-part-count { font-size: 0.75rem; font-weight: 800; text-align: right; color: #9fd88a; }
+.loadout-part-count.is-refused { color: #ffb3a1; animation: loadout-refused 0.36s ease-in-out; }
+@keyframes loadout-refused { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 60% { transform: translateX(4px); } }
+.loadout-cards, .is-packing .loadout-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.loadout-card {
+  position: relative; width: 100%; height: 100%; display: grid; justify-items: center; gap: 2px; padding: 8px 4px 6px;
+  border-radius: 14px; border: 2px solid rgba(255, 200, 120, 0.28); background: rgba(20, 10, 4, 0.45); color: #f1f7ea;
+  font: inherit; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+.loadout-card:hover { transform: translateY(-1px); }
+.loadout-card .card-icon { --card-icon-zoom: 1.1; }
+.loadout-card:not(.is-on) .card-icon { filter: saturate(0.55) brightness(0.8); }
+.loadout-card.is-on { border-color: #6cbf4f; background: linear-gradient(180deg, #3d6b3f 0%, #2a4a2c 100%); }
+.loadout-card.is-full { opacity: 0.55; cursor: not-allowed; }
+.loadout-card.is-full:hover { transform: none; }
+.loadout-price { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; color: #ffe066; }
+.loadout-card .loadout-check, .is-packing .loadout-power .loadout-check { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; }
+.loadout-card.is-on .loadout-check { background: #ffd23f; border-color: #8a5a10; animation: power-charge 0.35s ease-out; }
+.loadout-card.is-on .loadout-check::after {
+  content: ''; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px;
+  border: solid #3a2400; border-width: 0 3px 3px 0; rotate: 40deg;
+}
+.loadout-card.is-on .loadout-check::after, .is-packing .loadout-power.is-on .loadout-check::after { left: 4px; top: 1px; width: 4px; height: 8px; border-width: 0 2.5px 2.5px 0; }
+.loadout-fresh {
+  position: absolute; top: -8px; left: -5px; padding: 1px 6px; border-radius: 999px; rotate: -7deg; pointer-events: none;
+  font-size: 0.66rem; font-weight: 900; color: #3a2400; background: linear-gradient(180deg, #fff1a8, #ffd23f); border: 2px solid #8a5a10;
+  animation: site-fresh 1.6s ease-in-out infinite;
+}
+.is-packing .loadout-power { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1px; padding: 6px 4px 5px; font-size: 0.8rem; }
+.is-packing .loadout-power .loadout-name, .loadout-card .loadout-name { max-width: 100%; text-align: center; }
+.is-packing .loadout-power .loadout-level { font-size: 0.68rem; }
+
 /* El aviso de la victoria la primera vez que cae Creeper (T-022). */
 .victory-shop {
   display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 8px 12px; border-radius: 14px; text-align: left;
@@ -318,6 +359,47 @@
   .loadout-level { display: none; }
   .loadout-check { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-width: 1.5px; }
   .loadout-power.is-on .loadout-check::after { left: 3px; top: 0; width: 3px; height: 7px; border-width: 0 2px 2px 0; }
+}
+/* Con cartas que elegir (T-112), en un movil en horizontal: cada ficha en una linea (dibujo, nombre y precio) para que quepan las dos partes. */
+@media (max-width: 860px), (max-height: 560px) {
+  .is-greenhouse .title-panel.greenhouse-panel.is-packing { width: min(420px, 58vw); }
+  .loadout-part { margin-top: 6px; }
+  .loadout-part-title { margin-bottom: 4px; font-size: 0.8rem; }
+  .loadout-part-count { font-size: 0.68rem; }
+  .loadout-part ~ .pause-actions { margin-top: 8px; }
+  .loadout-cards, .is-packing .loadout-list { gap: 5px; }
+  .loadout-card { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; justify-items: start; align-items: center; gap: 0 4px; padding: 3px 4px; border-radius: 10px; font-size: 0.7rem; line-height: 1.15; }
+  .loadout-card .card-icon { --card-icon-zoom: 0.72; }
+  .loadout-card .loadout-name { text-align: left; }
+  .loadout-price { font-size: 0.66rem; gap: 3px; }
+  .loadout-price .coin-small { width: 10px; height: 10px; border-width: 1.5px; }
+  .loadout-card .loadout-check, .is-packing .loadout-power .loadout-check { top: auto; bottom: 3px; right: 3px; width: 13px; height: 13px; border-width: 1.5px; }
+  .loadout-card.is-on .loadout-check::after, .is-packing .loadout-power.is-on .loadout-check::after { left: 3px; top: 0; width: 3px; height: 6px; border-width: 0 2px 2px 0; }
+  .loadout-fresh { top: -7px; left: -4px; font-size: 0.56rem; padding: 0 4px; border-width: 1.5px; }
+  .is-packing .loadout-power { grid-template-columns: auto minmax(0, 1fr); justify-items: start; gap: 4px; padding: 3px 4px; border-radius: 10px; font-size: 0.7rem; }
+  .is-packing .loadout-power .power-icon { width: 24px; height: 24px; }
+  .is-packing .loadout-power .loadout-name { text-align: left; }
+  .is-packing .loadout-power .loadout-level { display: none; }
+  /* Un nombre largo ("Rueda dentada") va en dos lineas, no cortado. */
+  .is-packing .loadout-power .loadout-name { white-space: normal; line-height: 1.05; padding-right: 14px; }
+}
+/* En un movil en horizontal, la cabecera mas baja y el panel algo mas ancho: las dos partes y el boton caben sin desplazar. */
+@media (max-height: 420px) {
+  .is-packing .settings-header { margin-bottom: 4px; gap: 8px; }
+  .is-greenhouse .greenhouse-panel.is-packing .settings-header .btn { width: 32px; height: 28px; min-height: 0; padding: 0; font-size: 0.8rem; border-radius: 9px; }
+  .is-packing .pause-title.is-small { font-size: 1.05rem; }
+  .is-packing .loadout-part { margin-top: 4px; }
+  .is-packing .loadout-part ~ .pause-actions { margin-top: 6px; }
+}
+@media (max-width: 640px) {
+  .is-greenhouse .title-panel.greenhouse-panel.is-packing { width: 62vw; }
+  .loadout-card, .is-packing .loadout-power { gap: 0 3px; padding: 3px; font-size: 0.64rem; }
+  .loadout-card .card-icon { --card-icon-zoom: 0.6; }
+  .is-packing .loadout-power .power-icon { width: 22px; height: 22px; }
+}
+/* Con movimiento reducido, nada late ni se sacude. */
+@media (prefers-reduced-motion: reduce) {
+  .loadout-fresh, .loadout-part-count.is-refused, .loadout-card.is-on .loadout-check { animation: none; }
 }
 @media (max-height: 360px) {
   .victory-shop { padding: 3px 10px; }

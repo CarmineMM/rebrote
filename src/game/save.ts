@@ -8,6 +8,7 @@
  * Sin almacen, se usa el del jugador activo (`profiles.store()`).
  */
 import { BOARD, CROSSBOW, ENEMIES, LIMITS, LIVES, SLINGSHOT } from './config/balance';
+import { isMatchCards } from './core/cards';
 import type { Burn, Enemy, Hop, Jump, Recital, Slow, Statue } from './core/combat';
 import { isStatusEffect } from './core/immunity';
 import type { Retreat } from './core/morrisRetreat';
@@ -89,8 +90,9 @@ export const SAVE_KEY = 'partida';
  * su turno en las azoteas (`Enemy.roof`; antes de su combate, `RoundState.roof`) y lo que duerme (`Plant.napMs`, `Crossbow.napMs`); el
  * brote 11 deja de estar en preparacion: con ella se descartan tambien las del brote 11 sin jefe. La 44 (T-111), el Tirachinas montado
  * (`Slingshot` en `MatchState.plants`), sus vainas en vuelo (`MatchState.pods`) y sus mejoras (`Upgrades.fork`, `Upgrades.vine`).
+ * La 45 (T-112), las cartas que lleva la partida (`MatchState.cards`).
  */
-export const SAVE_VERSION = 44;
+export const SAVE_VERSION = 45;
 
 export interface SavedGame {
   readonly version: number;
@@ -472,6 +474,7 @@ export function isMatchState(value: unknown): value is MatchState {
     isBoxerHelp(value.boxerHelp) &&
     Array.isArray(value.carried) &&
     value.carried.every(isFeature) &&
+    isMatchCards(value.cards) &&
     isRound(value.round, value.outbreak) &&
     isNumber(value.incomeMs) &&
     isMatchSeeds(value.seeds, value.outbreak) &&

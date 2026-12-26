@@ -4,8 +4,9 @@
  * (calidad, volumen, idioma, ayuda) son del aparato y no van en el perfil (PF-03).
  *
  * Lo guardado: la lista en `rebrote.perfiles` y lo de cada perfil en `rebrote.perfil.<id>.<hueco>` (`progreso`,
- * `partida`, `tours`, `beta`, el aviso de beta visto, T-044, e `invernadero`, lo visto del Invernadero nuevo, T-074). Cada modulo lee y escribe su hueco en el almacen del perfil activo (`profiles.store()`) sin saber
- * de perfiles. Todo dato permanente nuevo va en un hueco del perfil (o dentro de `Progress`), nunca suelto.
+ * `partida`, `tours`, `beta`, el aviso de beta visto, T-044, `invernadero`, lo visto del Invernadero nuevo, T-074, y `cartas`,
+ * las que elige para sus brotes, T-112). Cada modulo lee y escribe su hueco en el almacen del perfil activo
+ * (`profiles.store()`) sin saber de perfiles. Todo dato permanente nuevo va en un hueco del perfil (o dentro de `Progress`), nunca suelto.
  *
  * Perfiles locales no son cuentas: no se sincronizan ni se protegen. Lo que si dejan listo, pensando en enlazarlos algun
  * dia con una cuenta, es un identificador que no cambia y la fecha de su ultimo guardado.

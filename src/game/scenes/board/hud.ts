@@ -5,6 +5,7 @@
  */
 import { BLASTER, BOARD, BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, MORRIS, OVERLOAD, SASSER } from '../../config/balance';
 import { enemyFullHp, isBoss, isBuried, isEnraged, isHidden, overloadFill, poemWarning, type Enemy } from '../../core/combat';
+import { leftBehind } from '../../core/cards';
 import { doorCloseHp } from '../../core/doorFight';
 import { immunitiesOf } from '../../core/immunity';
 import { isRetreating } from '../../core/morrisRetreat';
@@ -18,6 +19,7 @@ import { availableCards, bossRoundIndex, broodEveryMs, infusableElements } from 
 import type { Tide } from '../../core/tide';
 import type { BossInfo, OverloadInfo, PowerInfo, RoundInfo } from '../../EventBus';
 import { text } from '../../../i18n';
+import { noticeWithout } from './noticeCards';
 
 /** En cuantos saltos cuenta la barra lo que le queda a la marea (T-089): asi el HUD no se avisa en cada fotograma. */
 export const TIDE_STEPS = 20;
@@ -51,7 +53,7 @@ export function roundInfo(match: MatchState): RoundInfo {
     upgrades: match.upgrades,
     infusable: infusableElements(match),
     immune: immunitiesOf(match),
-    notice: text().round.notices[outbreak]?.[round.index] ?? '',
+    notice: noticeWithout(text().round.notices[outbreak]?.[round.index] ?? '', leftBehind(match.cards), text().round.cardWords),
     seeds: match.seeds.earned,
     powers: match.powers.map((slot) => slot.id),
     runnerGift: match.runners.pending,
