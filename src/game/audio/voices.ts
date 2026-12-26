@@ -57,6 +57,12 @@ export class VoiceGate {
     for (const id of this.ends.keys()) if (this.specs[id].bus === bus) this.ends.delete(id);
   }
 
+  /** Se callaron de golpe todas las de un efecto (`sfx.hush`): ya no cuentan. */
+  forget(id: SfxId): void {
+    this.ends.delete(id);
+    this.lastStart.delete(id);
+  }
+
   private busVoices(bus: SfxBus, at: number): number {
     let count = 0;
     for (const id of this.ends.keys()) if (this.specs[id].bus === bus) count += this.voices(id, at);

@@ -150,6 +150,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/audio/
 
+- `cinematicHum.ts`: El zumbido grave de fondo de una cinematica sin musica (T-115): cada cuanto toca otra vuelta y cuanto tarda en irse.
 - `cues.ts`: Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso y reproduce lo que devuelve.
 - `cuesBlaster.ts`: Lo que suena con la pelea de Blaster (T-110), sin Phaser ni Web Audio.
 - `cuesSlingshot.ts`: Lo que suena con el Tirachinas (T-111), sin Phaser ni Web Audio: `podCues`, al lanzar una vaina y al reventar, lo pide `combatCues` (`cues.ts`), y `slingCreaks`, la liana que se tensa, la escena, porque sale del estado.
@@ -472,6 +473,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `emptyTowerArt.ts`: Arte de la escena 1 de la torre vacia, "La torre" (T-096): ella de espaldas ante el ventanal (plano 1), la carcasa hueca a la que Ada da la vuelta (plano 2) y los cajones de los que salen volando sus papeles (plano 3).
 - `emptyTowerCast.ts`: Ada de espaldas para los planos de la torre vacia (T-096): el peto con los tirantes cruzados, la camiseta de rayas y los dos moños con sus lapices.
 - `emptyTowerKit.ts`: Piezas que comparten los planos de la torre vacia (T-096): el ventanal con forma de ojo, la pared de cajones, el farol, una hoja suelta con sus garabatos, el brazo que un busto alarga y los tres de espaldas.
+- `errand.ts`: La cinematica del encargo (T-115, guion en `docs/tasks/T-115-el-encargo.md`): sale al vencer a Blaster por primera vez, detras de las fotos de la azotea.
+- `errandArt.ts`: Arte de los planos abiertos del encargo (T-115): el negro del rotulo (1) y lo alto de la tercera torre, con Moira de espaldas y su mechon que se apaga (2) y sus dos guardias en silueta (3).
+- `errandCloseArt.ts`: Arte de los primeros planos del encargo (T-115): la mano con el manojo de llaves que cuelga (plano 4), el puño que se cierra sobre ellas (plano 5) y media cara de Moira con el ojo que se le enciende (plano 6).
+- `errandGuards.ts`: Los dos guardias de Moira en silueta (T-115): uno con una pertiga larga de apagar faroles y otro con un tridente.
+- `errandHand.ts`: La mano enguantada y el manojo de llaves del encargo (T-115).
 - `geometry.ts`: Utilidades de dibujo de la cinematica (T-049): puntos, curvas suaves que pasan por una lista de puntos, trozos de una linea quebrada y numeros al azar con semilla.
 - `herArt.ts`: Arte de la escena 1 de la rebelion, "Ella" (T-049): la sala de ordenadores de 1971 (plano 1.1), la pared de pantallas con la IA de espaldas (1.2) y su fabrica, con ella de frente a contraluz (1.3).
 - `leaving.ts`: La cinematica de la salida del refugio (T-057, guion en `docs/tasks/T-057-cinematica-salida.md`): abre el segundo acto al empezar el brote 5 por primera vez.
@@ -679,7 +685,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/ui/story/
 
 - `BoardRemarks.tsx`: Lo que se dice en el tablero sin parar el juego (`BoardRemarks`): los comentarios de la historia (T-043, `useRemark`), el regalo de los recaderos del Refugio (T-077, `useRunnerGift`) y la ayuda de Boxer contra Brain (`useBoxerHelp`).
-- `CinematicOverlay.tsx`: La cinematica en pantalla (T-049, `CinematicOverlay`): el lienzo, el titulo de la escena y la franja con la narracion de Boxer, con el texto letra a letra (`captionParts`) o al paso de su voz grabada (`useNarration`, T-104).
+- `CinematicOverlay.tsx`: La cinematica en pantalla (T-049, `CinematicOverlay`): el lienzo, el titulo de la escena y la franja con la narracion de quien habla, con el texto letra a letra (`captionParts`) o al paso de su voz grabada (`useNarration`, T-104).
 - `GiftBubble.tsx`: Un regalo de monedas en pantalla (`GiftBubble`): el de los recaderos del Refugio (T-077), que traen Patty o Ada en la preparacion, y la ayuda de Boxer contra Brain (`core/boxerHelp.ts`), en pleno ataque.
 - `Portrait.tsx`: Los personajes en la interfaz (T-031, T-032): los fotogramas del retrato, la cara que habla y parpadea, y el retrato pequeno y redondo (`Cameo`) que sale en los tours, en los avisos de desbloqueo y en la ficha del jefe.
 - `RemarkBubble.tsx`: Comentario de la historia en pantalla (T-043, HG-01, `RemarkBubble`): el retrato redondo de quien habla en una esquina de abajo y un bocadillo pequeno con su frase, letra a letra y con su voz.

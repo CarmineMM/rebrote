@@ -674,12 +674,13 @@ export const en: Dictionary = {
   story: {
     label: 'Story',
     names: { boxer: 'Boxer', patty: 'Patty', ada: 'Ada' },
+    faceless: { moira: 'Moira', unknown: '???' },
     skip: 'Skip',
     next: 'Next',
     hint: 'Tap to continue',
     stepOf: (step, count) => `Scene ${step} of ${count}`,
     cinematic: {
-      scenes: { her: 'Her', refuge: 'The refuge', dawn: 'Before dawn', outside: 'Outside', tower: 'The tower', plans: 'The plans' },
+      scenes: { her: 'Her', refuge: 'The refuge', dawn: 'Before dawn', outside: 'Outside', tower: 'The tower', plans: 'The plans', thirdTower: 'The third tower' },
       shotOf: (shot, count) => `Shot ${shot} of ${count}`,
       screen: {
         creeper: ["I'M THE CREEPER :", 'CATCH ME IF YOU CAN!'],
@@ -706,6 +707,7 @@ export const en: Dictionary = {
       cityArrival: 'Light in the windows',
       cityLights: 'A whole street',
       rooftopPhotos: 'Photos on the roof',
+      errand: 'The errand',
     },
     loreTitle: (boss) => `The real ${boss}`,
     lore: {
@@ -841,6 +843,13 @@ export const en: Dictionary = {
         photos: "Look what he had up here. They're photos. Of us.",
         sentTo: 'And who was he sending them to?',
         inTime: 'No one, not yet. We got here in time.',
+      },
+      errand: {
+        meanwhile: 'Meanwhile...',
+        thread: "I've lost a thread.",
+        keys: 'Someone has destroyed my first tower. Find out who.',
+        fist: 'And when I find them?',
+        eye: 'Lock every door they have.',
       },
     },
     remarks: {

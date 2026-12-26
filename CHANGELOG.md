@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.40.1 | 26 dic 2026 | T-115 | El encargo: al vencer a Blaster, detrás de las fotos, una cinemática sin los protagonistas. En la tercera torre, a Moira se le apaga un mechón, habla por primera vez y manda a alguien con un manojo de llaves averiguar quién destruyó la primera. Sin música, con un zumbido grave que se calla al final. |
 | 0.40.0 | 26 dic 2026 | T-112 | Con 6 cartas o más, antes de cada brote se elige cuáles llevar, de 1 a 5 y sin ninguna obligatoria, en el mismo panel que los inventos y con un tour que enseña a quitar y a poner. Se recuerdan, y ningún tour, aviso ni comentario pide una que no se lleva. Hasta que se consiga el Tirachinas solo se ve en desarrollo (`?tirachinas=0,0`). Además, al rejugar un brote con su jefe ya vencido, todo lo que enseña está desde la ronda 1. |
 | 0.39.3 | 26 dic 2026 | T-114 | Alguien nos vigila: cuatro comentarios de Boxer, Ada y Patty durante el brote 11 y, al vencer a Blaster, las fotos que les hacía desde la azotea, que se ven en la viñeta. El aviso de la ronda 2 presenta a Spotter. |
 | 0.39.2 | 26 dic 2026 | — | El Tirachinas suena distinto al soltar la liana: un muelle que salta y un golpe de madera. |

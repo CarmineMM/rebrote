@@ -171,6 +171,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 - [ ] Cada texto cabe en la franja a 568 × 320 en cuatro líneas como mucho: dos o tres frases.
 - [ ] Los títulos de sus escenas, en `story.cinematic.scenes`, cortos: salen como el rótulo de un tebeo.
 - [ ] Un rótulo (un plano que no dice nadie, T-057, o el que sale detrás de una frase, `card`, T-096) va en `story.lines` como los demás planos y es corto, como el título de un tebeo. Si lleva «: », lo de antes sale pequeño encima y lo de después, grande: «Segunda parte: el viaje» / «Part two: the journey».
+- [ ] Si habla alguien sin retrato (T-115), su placa va en `story.faceless`; un plano mudo (`silent`) no lleva texto en `story.lines`.
 - [ ] Lo que sale escrito dentro del dibujo (el mensaje de Creeper en la pantalla de 1971) es una cita y no se traduce. Lo que no es texto no pasa por `src/i18n/` (las zetas de la estatua dormida son un dibujo).
 
 ### Comentario nuevo (T-043)

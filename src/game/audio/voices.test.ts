@@ -30,6 +30,16 @@ describe('VoiceGate', () => {
     expect(gate.allows('bite', 1001)).toBe(true);
   });
 
+  it('si se callan de golpe las de un efecto, puede volver a sonar enseguida (T-115)', () => {
+    const gate = new VoiceGate(specs({ shot: { maxVoices: 1, minGapMs: 500 }, hit: { maxVoices: 1, minGapMs: 500 } }));
+    gate.started('shot', 0, 900);
+    gate.started('hit', 0, 900);
+    expect(gate.allows('shot', 100)).toBe(false);
+    gate.forget('shot');
+    expect(gate.allows('shot', 100)).toBe(true);
+    expect(gate.allows('hit', 100)).toBe(false);
+  });
+
   it('limita las voces del jardin entre todos los efectos, pero no las de los menus', () => {
     const gate = new VoiceGate(specs({ shot: { maxVoices: 10, minGapMs: 0 }, hit: { maxVoices: 10, minGapMs: 0 } }), 3);
     gate.started('shot', 0, 500);

@@ -1,6 +1,6 @@
 # [Historia] El encargo: la cinemática "Mientras tanto..."
 
-- **Estado:** Pendiente
+- **Estado:** Completada (26 dic 2026, 0.40.1)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo; casi todo es dibujo)
 - **Depende de:** T-114
@@ -31,11 +31,13 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 
 **No incluye:** el aspecto entero de CryptoLocker, Industroyer y Triton (se diseñan en sus brotes); sus voces.
 
-## 4. Decisiones pendientes
+## 4. Decisiones
 
-| # | Pregunta | Opciones | Recomendación | Decide |
+Cerradas por Carmine el 26 dic 2026, las tres con la recomendación. Además: nadie lleva retrato. Moira habla con su placa y él, con «???»; en `STORIES` su paso es `faceless`.
+
+| # | Pregunta | Opciones | Elegida | Decide |
 |---|---|---|---|---|
-| EG-01 | El guion y los planos de abajo | Aceptar o cambiar | Aceptar | Carmine |
+| EG-01 | El guion y los planos de abajo | Aceptar o cambiar | Aceptar, tal cual | Carmine |
 | EG-02 | ¿Con voces? | a) No, por ahora. b) Sí, Moira y CryptoLocker | a): la voz de Moira la va a oír el jugador hasta el final. Merece su propia prueba, como la de Boxer | Carmine |
 | EG-03 | La música | a) Casi nada: un zumbido grave y las llaves, hasta el último plano. b) La de los jefes de la ciudad, «Darkling» | a): nadie grita en esta escena | Carmine |
 
@@ -56,28 +58,28 @@ Título para volver a verla: "El encargo" (*The errand*).
 
 ### Cuándo sale
 
-- [ ] Al vencer a Blaster por primera vez, después de las viñetas de T-114 y antes de la victoria. Luego, el aviso de beta mientras el 11 sea el último brote.
-- [ ] Vista una vez, no vuelve a salir sola. Se vuelve a ver desde "Historia", en el brote 11.
-- [ ] Quien ya venció a Blaster la ve una vez al entrar en el Invernadero.
+- [x] Al vencer a Blaster por primera vez, después de las viñetas de T-114 y antes de la victoria. Luego, el aviso de beta mientras el 11 sea el último brote.
+- [x] Vista una vez, no vuelve a salir sola. Se vuelve a ver desde "Historia", en el brote 11.
+- [x] Quien ya venció a Blaster la ve una vez al entrar en el Invernadero.
 
 ### La escena
 
-- [ ] Seis planos, avanza sola y dura menos de 40 s en los dos idiomas. "Saltar", siempre a la vista.
-- [ ] En el plano 2 se cuentan tres mechones y se nota cuál está apagado, sin leer nada.
-- [ ] En el 3, las dos siluetas se distinguen por el tridente, la pértiga y la postura. Nadie las nombra.
-- [ ] A CryptoLocker no se le ve la cara, ni el cuerpo, ni sale su nombre.
-- [ ] En el 6 se ve media cara, con los rasgos de MO-02 y la costura de luz de MO-03.
-- [ ] El ojo se enciende una vez, sin destello.
-- [ ] Se ve a 1600 × 900, 812 × 375 y 568 × 320, en calidad baja y con "reducir movimiento".
+- [x] Seis planos, avanza sola y dura menos de 40 s en los dos idiomas. "Saltar", siempre a la vista.
+- [x] En el plano 2 se cuentan tres mechones y se nota cuál está apagado, sin leer nada.
+- [x] En el 3, las dos siluetas se distinguen por el tridente, la pértiga y la postura. Nadie las nombra.
+- [x] A CryptoLocker no se le ve la cara, ni el cuerpo, ni sale su nombre.
+- [x] En el 6 se ve media cara, con los rasgos de MO-02 y la costura de luz de MO-03.
+- [x] El ojo se enciende una vez, sin destello.
+- [x] Se ve a 1600 × 900, 812 × 375 y 568 × 320, en calidad baja y con "reducir movimiento".
 
 ### Calidad
 
-- [ ] La tabla de planos es pura y con test. El arte nuevo, en su archivo.
-- [ ] Sonidos con alternativas (regla 10): el hilo que se apaga, las llaves y el puño.
-- [ ] Textos en español e inglés (regla 6).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] La tabla de planos es pura y con test. El arte nuevo, en su archivo.
+- [x] Sonidos con alternativas (regla 10): el hilo que se apaga, las llaves y el puño.
+- [x] Textos en español e inglés (regla 6).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -95,3 +97,13 @@ Título para volver a verla: "El encargo" (*The errand*).
 1. Vencer a Blaster con un perfil nuevo: viñetas, cinemática, victoria y aviso de beta, en ese orden.
 2. Saltarla a la mitad y volver a verla desde "Historia".
 3. Verla en inglés y en 568 × 320.
+
+## 9. Cómo quedó (0.40.1)
+
+- **Tabla y arte.** `errand.ts` (`ERRAND`), con los planos abiertos en `errandArt.ts`, los primeros planos en `errandCloseArt.ts`, los guardias en `errandGuards.ts` y la mano y las llaves en `errandHand.ts`. Sin tocar nada dura unos 31 s en los dos idiomas.
+- **El mechón apagado es el primero** (`LOCKS_NOW`): de espaldas, el de la izquierda; de frente, el de la derecha de la imagen. Es el que se ve en el plano 6.
+- **Los guardias** solo fijan la postura, el abrigo o la chaqueta y lo que llevan en la mano. Ni cara ni tocado: la chistera y el casco de sus propuestas siguen por decidir.
+- **La escena se llama "La tercera torre"** (*The third tower*), en el rótulo de arriba a la izquierda. No estaba en el guion: lo piden todas las escenas menos la del negro.
+- **Sin música.** `STORY_MUSIC` admite `null`: la del jefe se va y, al acabar, vuelve la que tocara. El zumbido (`cineHum`) lo pide cada plano con `hum` y se calla al entrar el último.
+- **El orden al vencer:** fotos, cinemática, aviso de beta y victoria. El aviso ya salía antes del resumen de la victoria.
+- **Falta oírlo.** Los cuatro sonidos se eligieron por sus medidas; cada uno tiene dos alternativas en `/tests/sonidos.html`.

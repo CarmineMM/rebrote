@@ -6675,6 +6675,142 @@
       ]
     },
     {
+      "id": "cineThread",
+      "about": "Cinemática del encargo (T-115): uno de los tres mechones de Moira parpadea dos veces y se apaga",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.55,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/cineThread",
+          "source": "Kenney Interface Sounds: `switch_005.ogg` (velocidad 0.8, -8 dB) + Kenney Interface Sounds: `glitch_003.ogg` (velocidad 0.8, -12 dB, +320 ms) + Kenney Digital Audio: `lowDown.ogg` (velocidad 0.8, -3 dB, +640 ms)",
+          "seconds": 1.529
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/cineThread/1",
+          "source": "Kenney Interface Sounds: `pluck_001.ogg` (velocidad 0.45, eco de 180 ms) + Kenney Digital Audio: `phaserDown2.ogg` (velocidad 0.8, -10 dB, +520 ms)",
+          "seconds": 0.883,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/cineThread/2",
+          "source": "Kenney Interface Sounds: `glitch_001.ogg` (velocidad 0.8, -8 dB) + Kenney Interface Sounds: `minimize_006.ogg` (velocidad 0.55, +420 ms)",
+          "seconds": 1.108,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "cineKeys",
+      "about": "Cinemática del encargo (T-115): un manojo de llaves se mece y tintinea",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.5,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/cineKeys",
+          "source": "Kenney RPG Audio: `handleCoins.ogg` + Kenney Impact Sounds: `impactMetal_light_000.ogg` (velocidad 1.5, -10 dB, +70 ms) + Kenney Impact Sounds: `impactMetal_light_003.ogg` (velocidad 1.7, -11 dB, +240 ms) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (velocidad 1.6, -13 dB, +450 ms) + Kenney Impact Sounds: `impactMetal_light_004.ogg` (velocidad 1.8, -16 dB, +720 ms)",
+          "seconds": 0.723
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/cineKeys/1",
+          "source": "Kenney RPG Audio: `beltHandle2.ogg` + Kenney RPG Audio: `handleCoins2.ogg` (+180 ms) + Kenney RPG Audio: `beltHandle1.ogg` (-6 dB, +480 ms)",
+          "seconds": 0.691,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/cineKeys/2",
+          "source": "Kenney RPG Audio: `handleCoins.ogg` (velocidad 0.82) + Kenney RPG Audio: `metalLatch.ogg` (-14 dB, +260 ms) + Kenney RPG Audio: `handleCoins2.ogg` (velocidad 0.9, +620 ms)",
+          "seconds": 0.929,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "cineFist",
+      "about": "Cinemática del encargo (T-115): un guante de cuero se cierra de golpe sobre las llaves",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.65,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/cineFist",
+          "source": "Kenney RPG Audio: `handleCoins2.ogg` (3 dB) + Kenney RPG Audio: `handleSmallLeather.ogg` (6 dB, +60 ms) + Kenney RPG Audio: `dropLeather.ogg` (velocidad 0.85, +220 ms) + Kenney Impact Sounds: `impactMetal_light_002.ogg` (velocidad 1.3, -10 dB, +230 ms)",
+          "seconds": 0.597
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/cineFist/1",
+          "source": "Kenney RPG Audio: `cloth1.ogg` (velocidad 0.9) + Kenney Impact Sounds: `impactSoft_heavy_000.ogg` (-3 dB, +220 ms) + Kenney RPG Audio: `handleCoins2.ogg` (4 dB, +200 ms)",
+          "seconds": 0.703,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/cineFist/2",
+          "source": "Kenney RPG Audio: `clothBelt.ogg` (4 dB) + Kenney Impact Sounds: `impactPunch_medium_000.ogg` (-4 dB, +220 ms) + Kenney RPG Audio: `metalClick.ogg` (2 dB, +230 ms)",
+          "seconds": 0.723,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "cineHum",
+      "about": "Cinemática del encargo (T-115): el zumbido grave de la tercera torre, por debajo de todo; se repite hasta el último plano",
+      "spec": {
+        "bus": "ui",
+        "volume": 0.3,
+        "maxVoices": 2,
+        "minGapMs": 1000,
+        "burst": 0,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/cineHum",
+          "source": "Kenney Sci-Fi Sounds: `spaceEngineLow_001.ogg` (recortado 0-4680 ms, velocidad 0.72, sin agudos por encima de 420 Hz) + Kenney Sci-Fi Sounds: `engineCircular_002.ogg` (recortado 0-4680 ms, velocidad 0.72, sin agudos por encima de 900 Hz, -10 dB)",
+          "seconds": 6.49
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/cineHum/1",
+          "source": "Kenney Sci-Fi Sounds: `spaceEngineLarge_000.ogg` (recortado 0-4680 ms, velocidad 0.72, sin agudos por encima de 520 Hz)",
+          "seconds": 6.483,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/cineHum/2",
+          "source": "Kenney Sci-Fi Sounds: `spaceEngineLow_003.ogg` (recortado 0-4680 ms, velocidad 0.72, sin agudos por encima de 500 Hz) + Kenney Sci-Fi Sounds: `computerNoise_003.ogg` (recortado 0-4680 ms, velocidad 0.72, sin agudos por encima de 700 Hz, -14 dB)",
+          "seconds": 6.485,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "button",
       "about": "Botón de un menú",
       "spec": {

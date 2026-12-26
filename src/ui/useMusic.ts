@@ -19,8 +19,8 @@ interface MusicOptions {
   over: boolean;
   /** Volumen de musica del jugador, de 0 a 100. */
   volume: number;
-  /** Musica propia de la historia en pantalla (T-049) y si esta tapada; null si ninguna. */
-  story?: { track: MusicTrackId; covered: boolean } | null;
+  /** Musica propia de la historia en pantalla (T-049; con la pista a null, en silencio, T-115) y si esta tapada; null si ninguna. */
+  story?: { track: MusicTrackId | null; covered: boolean } | null;
   /** Musica de una secuencia que puede salir pronto: se prepara. */
   storyAhead?: MusicTrackId | null;
   /** Acto al que ha llegado el jugador (T-055): en la portada se prepara su musica de ronda. */
@@ -33,12 +33,13 @@ export function useMusic({ screen, round, halted, over, volume, story = null, st
   const outbreak = round?.outbreak ?? null;
   const number = round?.number ?? null;
   const bossRound = round?.bossRound ?? null;
+  const hasStory = story !== null;
   const storyTrack = story?.track ?? null;
   const storyCovered = story?.covered ?? false;
   useEffect(() => {
     const now = outbreak !== null && number !== null ? { outbreak, number, bossRound } : null;
-    const cue = musicFor({ screen, round: now, halted, over, story: storyTrack ? { track: storyTrack, covered: storyCovered } : null, storyAhead, act }, current.current);
+    const cue = musicFor({ screen, round: now, halted, over, story: hasStory ? { track: storyTrack, covered: storyCovered } : null, storyAhead, act }, current.current);
     current.current = cue.track;
     music.request(cue);
-  }, [screen, outbreak, number, bossRound, halted, over, storyTrack, storyCovered, storyAhead, act]);
+  }, [screen, outbreak, number, bossRound, halted, over, hasStory, storyTrack, storyCovered, storyAhead, act]);
 }

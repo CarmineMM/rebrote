@@ -179,7 +179,7 @@ function partPath(ctx: Ctx, limb: Limb): void {
 }
 
 /** Dos circulos unidos por sus tangentes: un antebrazo en escorzo, que no se dobla ni saca picos por corto que quede. */
-function capsulePath(ctx: Ctx, a: Pt, ra: number, b: Pt, rb: number): void {
+export function capsulePath(ctx: Ctx, a: Pt, ra: number, b: Pt, rb: number): void {
   const along = Math.atan2(b.y - a.y, b.x - a.x);
   const far = Math.max(Math.hypot(b.x - a.x, b.y - a.y), Math.abs(ra - rb) + 0.01);
   const open = Math.acos((ra - rb) / far);

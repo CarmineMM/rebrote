@@ -76,6 +76,15 @@ La tercera cinemática, la torre vacía al vencer a Nimda, añadió cinco cosas 
 
 Los personajes siguen sin moverse por partes. Un brazo que llega a algo (Ada al cajón, Patty a la hoja, Boxer al plano) es una pieza pintada aparte, junto a su busto.
 
+## Ampliación (T-115, 26 dic 2026)
+
+La cuarta cinemática, el encargo al vencer a Blaster, es la primera sin los protagonistas. Añadió cuatro cosas, también opcionales:
+
+- **Hablar sin retrato.** `StoryStep` tiene dos pasos más, solo para cinemáticas: `FacelessStep` (Moira, o alguien a quien no se nombra: placa y texto, sin `Cameo`) y `SilentStep` (un plano en el que nadie dice nada y que no lleva texto en `src/i18n/`). `isSpoken` sigue siendo de los personajes con retrato; `isSaid` vale para los dos.
+- **Una escena sin título** (`null` en `scenes`) y un rótulo en medio de la pantalla (`caption.centered`), para un plano en negro.
+- **Silencio.** Una secuencia puede pedir que no suene música (`STORY_MUSIC` con `null`).
+- **Un fondo que suena** (`hum` en el plano). No es un bucle: son vueltas fundidas que se cruzan, contadas en tiempo real, y `sfx.hush` las calla.
+
 ## Cuándo se revisa
 
 Si una cinemática necesita que los personajes se muevan por partes (brazos, bocas en el plano, no solo en la franja), si alguna tiene que ir dentro del tablero (sin parar el juego) o si el coste de las capas vivas no deja ir fluido un móvil de verdad.
