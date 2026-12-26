@@ -158,6 +158,7 @@ import { registerBrickTextures } from './brickTextures';
 import { registerResistTextures } from './resistArt';
 import { registerBossTextures } from './bossTextures';
 import { registerCityTextures } from './cityTroops/textures';
+import { registerAimTextures } from './aimLineArt';
 import { GAME_CITY_DESIGNS } from './cityTroops/kinds';
 
 /**
@@ -784,6 +785,7 @@ export function registerTextures(scene: Phaser.Scene, scale = 1, look: CrossbowL
   registerBrickTextures(scene);
   registerBossTextures(scene);
   registerCityTextures(scene, GAME_CITY_DESIGNS);
+  registerAimTextures(scene);
 }
 
 // ---------------------------------------------------------------------------

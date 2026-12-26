@@ -5,7 +5,8 @@
  * Escenario del catalogo de tropas (`/catalog/tropas.html`, T-040): las tropas de un brote, una por carril, con la vista del
  * juego (`createEnemyView`, la misma que usa el tablero) en tres de sus niveles, para ver la medallita y el aura de cada
  * tramo, y con su variante de color si vuelven en otro brote (T-041). Andan sin moverse de su sitio (el Skipper salta en el
- * suyo) y hacen lo que se les pida. Sin reglas de combate: lo que dura (el hielo, el fuego, el ataque) se lleva aqui a mano.
+ * suyo; Spotter apunta y dispara al suelo que tiene delante) y hacen lo que se les pida. Sin reglas de combate: lo que dura
+ * (el hielo, el fuego, el ataque) se lleva aqui a mano.
  * Lo usa tambien la galeria de las variantes (`/proposals/variantes.html`, T-041), con una columna por tinte. No la ve el
  * jugador: sus textos van en espanol.
  */
@@ -13,11 +14,13 @@ import * as Phaser from 'phaser';
 import { BOARD, ENEMIES, HOP } from '../../game/config/balance';
 import { spawnEnemy, type Enemy, type EnemyKind } from '../../game/core/combat';
 import { shieldsSeeds } from '../../game/core/cover';
+import { aimProgress } from '../../game/core/snipe';
 import { immunitiesOf } from '../../game/core/immunity';
 import { createMatch } from '../../game/core/match';
 import type { OutbreakId } from '../../game/core/outbreaks';
 import { applyPostFx, fitCamera } from '../../game/scenes/sceneKit';
 import { createAmbience, type Ambience } from '../../game/view/ambience';
+import { AimLineView } from '../../game/view/aimLineView';
 import { createEnemyView } from '../../game/view/bossView';
 import { Effects } from '../../game/view/effects';
 import { DEPTH, perspective } from '../../game/view/layout';
@@ -73,6 +76,8 @@ interface Walker {
   anchor: number;
   stride: number;
   attackMs: number | null;
+  /** La linea de luz de Spotter (T-108) mientras apunta. */
+  aimLine: AimLineView | null;
   respawnMs: number | null;
 }
 
@@ -150,7 +155,7 @@ export class TroopStageScene extends Phaser.Scene {
     const state = spawnEnemy(createMatch(), kind, lane, x, undefined, 1, cell.level, cell.variant);
     const enemy = this.dress(state.enemies[state.enemies.length - 1]);
     const view = createEnemyView(this, this.fx as Effects, enemy, true, delayMs, cell.tint ? tintById(cell.tint) : null);
-    return { enemy, cell, view, anchor: x, stride: 0, attackMs: null, respawnMs: null };
+    return { enemy, cell, view, anchor: x, stride: 0, attackMs: null, aimLine: null, respawnMs: null };
   }
 
   /** Los que llegan ocultos (Lurker), ocultos o descubiertos segun el boton. */
@@ -169,7 +174,15 @@ export class TroopStageScene extends Phaser.Scene {
       }
       walker.enemy = this.dress(this.tick(walker, delta));
       walker.view.sync(walker.enemy, walker.stride);
+      this.syncAim(walker);
     }
+  }
+
+  /** La linea de luz de Spotter: de su farola a la casilla que apunta. */
+  private syncAim({ enemy, view, aimLine }: Walker): void {
+    const stats = ENEMIES[enemy.kind];
+    const from = view.muzzle?.();
+    if (aimLine && enemy.aim && from && stats.attack === 'snipe') aimLine.sync(aimProgress(enemy, stats.aimMs), from, enemy.aim, false);
   }
 
   private tick(walker: Walker, delta: number): Enemy {
@@ -183,6 +196,13 @@ export class TroopStageScene extends Phaser.Scene {
         walker.attackMs = null;
         if (stats.attack === 'spit') walker.view.spat();
         else if (stats.attack === 'verse') walker.view.sang();
+        else if (stats.attack === 'snipe') {
+          const from = walker.view.muzzle?.();
+          if (from && enemy.aim) walker.aimLine?.fire(from, enemy.aim, false, false);
+          walker.aimLine = null;
+          enemy = { ...enemy, aim: null };
+          walker.view.spat();
+        }
         else walker.view.chomp();
       }
     }
@@ -230,6 +250,13 @@ export class TroopStageScene extends Phaser.Scene {
       const stats = ENEMIES[enemy.kind];
       switch (action) {
         case 'attack':
+          if (stats.attack === 'snipe') {
+            // Dos casillas por delante: caben en el escenario las de las tres columnas.
+            walker.enemy = { ...enemy, aim: { lane: enemy.lane, col: Math.max(0, Math.floor(walker.anchor) - 2) } };
+            walker.aimLine ??= new AimLineView(this, this.fx as Effects, true);
+            walker.attackMs = stats.aimMs;
+            break;
+          }
           if (stats.attack === 'verse') view.inhale();
           walker.attackMs = stats.attack === 'bite' ? stats.firstBiteMs : stats.attack === 'verse' ? stats.warnMs : 650;
           break;
@@ -251,6 +278,7 @@ export class TroopStageScene extends Phaser.Scene {
           break;
         case 'die':
           view.die();
+          walker.aimLine?.release();
           walker.respawnMs = 1400;
           break;
       }

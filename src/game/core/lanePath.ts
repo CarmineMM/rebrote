@@ -1,7 +1,8 @@
 /**
  * Lo sembrado en el camino de un carril (T-024): escudos, ondas, saltos, escupitajos y mordiscos. Sacado de combat.ts en T-064:
  * que es escudo (`isShield`), a que alcanza una onda que cruza por encima de las plantas (`waveReach`), donde cae lo que salta
- * (`hopLanding`), que recibe un escupitajo (`firstSownInPath`) y que tiene delante quien muerde (`bittenColumn`).
+ * (`hopLanding`), que recibe un escupitajo (`firstSownInPath`) y que tiene delante quien muerde (`bittenColumn`) o ataca de
+ * lejos (`rangedColumn`).
  */
 import type { Sown } from './match';
 
@@ -56,6 +57,19 @@ export function firstSownInPath(lane: ReadonlyArray<Sown | null>, from: number, 
   for (let col = lane.length - 1; col >= 0; col--) {
     const center = col + 0.5;
     if (lane[col] && center <= from && center >= to) return col;
+  }
+  return null;
+}
+
+/**
+ * Columna de lo sembrado (planta, mina o muro) ante la que se para quien ataca de lejos (el escupidor, T-007, el juglar, T-025, y
+ * Spotter, T-108): lo primero que tiene delante, a `range` casillas o menos de su centro. Null si no hay nada a su distancia.
+ */
+export function rangedColumn(lane: ReadonlyArray<Sown | null>, x: number, range: number): number | null {
+  for (let col = lane.length - 1; col >= 0; col--) {
+    const gap = x - (col + 0.5);
+    if (!lane[col] || gap < 0) continue;
+    return gap <= range ? col : null;
   }
   return null;
 }

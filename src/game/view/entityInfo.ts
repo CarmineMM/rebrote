@@ -330,6 +330,7 @@ function enemyAbout(enemy: Enemy, iceWorks: boolean): string {
   if (enemy.clone) return about.clone(formatPercent(CLONE.hp), formatPercent(CLONE.damage));
   const { kind } = enemy;
   if (kind === 'spitter' || kind === 'copycatSpitter' || kind === 'minstrel' || kind === 'sprayer') return about[kind](formatNumber(ENEMIES[kind].range));
+  if (kind === 'spotter') return about.spotter(formatNumber(ENEMIES.spotter.range), formatSeconds(ENEMIES.spotter.aimMs));
   if (kind === 'elkCloner') return about.elkCloner(ELK_CLONER.poemEvery);
   // Tropas del brote 3 (T-038): a que distancia las ven las plantas y, el Skipper, cuanto salta.
   const seen = formatNumber(STEALTH.revealRadius);
@@ -391,6 +392,11 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
     rows.push({ label: enemy.kind === 'sprayer' ? t.stats.jet : t.stats.spit, value: damage, note: t.stats.spitNote(formatSeconds(stats.spitIntervalMs), formatNumber(stats.range)) });
   } else if (stats.attack === 'verse') {
     rows.push({ label: t.stats.verse, value: damage, note: t.stats.verseNote(formatSeconds(stats.verseIntervalMs), formatNumber(stats.range)) });
+  } else if (stats.attack === 'snipe') {
+    // Spotter (T-108): lo que quita, lo que apunta antes y que lo para.
+    rows.push({ label: t.stats.beam, value: damage, note: t.stats.spitNote(formatSeconds(stats.shotIntervalMs), formatNumber(stats.range)) });
+    rows.push({ label: t.stats.aim, value: t.stats.aimValue(formatSeconds(stats.aimMs)), note: t.stats.aimNote });
+    rows.push({ label: t.stats.counter, value: t.stats.beamCounterValue, note: t.stats.beamCounterNote });
   } else {
     rows.push({ label: t.stats.bite, value: damage, note: t.stats.biteNote(formatSeconds(stats.biteIntervalMs)) });
   }
@@ -525,7 +531,8 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   else if (poemWarning(enemy) !== null) tags.push({ text: t.tags.poem, tone: 'alert' });
   else if (enemy.attackMs !== null && stats.attack === 'verse') {
     tags.push({ text: enemy.attackMs <= stats.warnMs ? t.tags.inhaling : t.tags.reciting, tone: 'alert' });
-  } else if (enemy.attackMs !== null) tags.push({ text: enemy.kind === 'sprayer' ? t.tags.squirting : stats.attack === 'spit' ? t.tags.spitting : t.tags.biting, tone: 'alert' });
+  } else if (enemy.attackMs !== null && stats.attack === 'snipe') tags.push({ text: enemy.aim ? t.tags.aiming : t.tags.seeking, tone: 'alert' });
+  else if (enemy.attackMs !== null) tags.push({ text: enemy.kind === 'sprayer' ? t.tags.squirting : stats.attack === 'spit' ? t.tags.spitting : t.tags.biting, tone: 'alert' });
   if (enemy.burn) tags.push({ text: t.tags.burning(formatNumber(enemy.burn.dps)), tone: 'fire' });
   if (enemy.slow) tags.push({ text: t.tags.slowed(formatPercent(enemy.slow.amount)), tone: 'ice' });
   if (enemy.haste > 1) tags.push({ text: t.tags.hasted(formatPercent(enemy.haste - 1)), tone: 'haste' });

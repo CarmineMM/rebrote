@@ -81,9 +81,9 @@ export const SAVE_KEY = 'partida';
  * La 39 (T-101), la pelea de Sasser (`RoundState.rebootFight`); el brote 10 deja de estar en preparacion: con ella se descartan tambien
  * las del brote 10 sin jefe. La 40 (T-105), el impulso de recolocar en disparadoras y ballestas (`Plant.boost`, `Crossbow.boost`) y en
  * sus virotes (`Bolt.power`), y lo que duran enteros los abrojos (`Caltrops.fullMs`). La 41 (T-106), A toda marcha en marcha
- * (`MatchState.throttle`) y su hueco en el panel.
+ * (`MatchState.throttle`) y su hueco en el panel. La 42 (T-108), la casilla a la que apunta Spotter (`Enemy.aim`).
  */
-export const SAVE_VERSION = 41;
+export const SAVE_VERSION = 42;
 
 export interface SavedGame {
   readonly version: number;
@@ -296,6 +296,7 @@ function isEnemy(value: unknown): value is Enemy {
     isNumber(value.x) &&
     isNumber(value.hp) &&
     isNullOr(value.attackMs, isNumber) &&
+    isNullOr(value.aim, isCell) &&
     isNullOr(value.burn, isBurn) &&
     isNullOr(value.slow, isSlow) &&
     Array.isArray(value.resisted) &&

@@ -9,6 +9,7 @@
 import * as Phaser from 'phaser';
 import { ENEMIES } from '../../config/balance';
 import { hpFraction, type Enemy } from '../../core/combat';
+import { aimProgress } from '../../core/snipe';
 import type { Effects } from '../effects';
 import type { EnemyView } from '../enemyView';
 import { entityDepth, perspective } from '../layout';
@@ -191,8 +192,8 @@ export class CityTroopView implements EnemyView {
   }
 
   /**
-   * Carga del disparo de 0 a 1, para quien no la lleva en el estado: la que dispara de lejos aun no tiene reglas (las tendra
-   * con Blaster, el brote 11) y la mueve la galeria. Las demas la sacan de `Enemy.attackMs`.
+   * Carga del disparo de 0 a 1, para quien no la lleva en el estado: la que dispara de lejos en la galeria. En el juego, todas la
+   * sacan de `Enemy.attackMs`; Spotter (T-108), solo mientras apunta (`Enemy.aim`).
    */
   aimAt(charge: number): void {
     this.charge = charge;
@@ -215,7 +216,7 @@ export class CityTroopView implements EnemyView {
     const { gait } = design;
     this.phase = (enemy.x - stride) * gait.perCell * Math.PI * 2 + this.offset;
     const chargeMs = stats.attack === 'bite' ? stats.firstBiteMs : CITY_LOOK.chargeMs;
-    const own = enemy.attackMs === null ? 0 : Phaser.Math.Clamp(1 - enemy.attackMs / chargeMs, 0, 1);
+    const own = stats.attack === 'snipe' ? aimProgress(enemy, stats.aimMs) : enemy.attackMs === null ? 0 : Phaser.Math.Clamp(1 - enemy.attackMs / chargeMs, 0, 1);
     const windup = Math.max(own, this.charge);
     const lean = windup * windup;
     const shoots = design.shot !== undefined;

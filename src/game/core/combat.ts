@@ -8,8 +8,9 @@ import type { MatchState, Mine, Sown } from './match';
 import { fireRateMultiplier, impactMultiplier, plantMaxHp, type MineElement, type Shooter } from './plants';
 import { compoundGrowth } from './levels';
 import { boltPierces, boltReach, createBolt, crossbowStats, gadgetMaxHp, movedBolt, type Bolt } from './gadgets';
-import { bittenColumn, firstSownInPath, hopLanding, isShield, waveReach } from './lanePath';
+import { bittenColumn, firstSownInPath, hopLanding, isShield, rangedColumn, waveReach } from './lanePath';
 import { seedDamage, takeCover } from './cover';
+import { stepSnipe } from './snipe';
 import { rollWheels, wearCaltrops } from './devices';
 import { wearThrottle } from './throttle';
 import { meltIce } from './powers';
@@ -107,6 +108,8 @@ export interface Enemy {
    * mordisco o escupitajo. Null si avanza.
    */
   readonly attackMs: number | null;
+  /** La casilla a la que apunta Spotter (T-108), fija hasta que dispara (`snipe.ts`). Null si no apunta, y en los demas. */
+  readonly aim: Cell | null;
   /** Quemadura activa, o null si no arde. */
   readonly burn: Burn | null;
   /** Ralentizacion activa, o null si va a su velocidad. Convive con la quemadura. */
@@ -324,13 +327,13 @@ export function enemyMaxHp(kind: EnemyKind, level = 1, clone = false): number {
 }
 
 /**
- * Dano de cada mordisco (los que muerden, tambien los jefes), escupitajo (el escupidor) o verso (el juglar, T-025), con
- * su fuerza. Una copia (T-025) quita `CLONE.damage` de lo de su tipo y nivel. De Elk Cloner (T-026), su mordisco: sus
+ * Dano de cada mordisco (los que muerden, tambien los jefes), escupitajo (el escupidor), verso (el juglar, T-025) o disparo
+ * (Spotter, T-108), con su fuerza. Una copia (T-025) quita `CLONE.damage` de lo de su tipo y nivel. De Elk Cloner (T-026), su mordisco: sus
  * versos, en `verseDamage`, y su poema, en `poemDamage`.
  */
 export function enemyDamage(enemy: Pick<Enemy, 'kind' | 'level'> & { readonly clone?: boolean }): number {
   const stats = ENEMIES[enemy.kind];
-  const base = stats.attack === 'spit' ? stats.spitDamage : stats.attack === 'verse' ? stats.verseDamage : stats.biteDamage;
+  const base = stats.attack === 'spit' ? stats.spitDamage : stats.attack === 'verse' ? stats.verseDamage : stats.attack === 'snipe' ? stats.shotDamage : stats.biteDamage;
   return base * enemyPower(powerLevel(enemy.kind, enemy.level)) * (enemy.clone ? CLONE.damage : 1);
 }
 
@@ -408,7 +411,7 @@ export function newEnemy(
   // Un jefe que espera en el tablero y sale sin pasar por dormido (en pruebas, o si su ronda llega sin el) sale ya despierto.
   const statue = sleepsOnBoard(kind) ? awakeStatue(kind, enemyMaxHp(kind), 0, { lane, col: Math.max(0, Math.min(BOARD.columns - 1, Math.floor(x))) }) : null;
   const smelter = smelts(kind) ? newSmelter(lane, x) : null;
-  return { id, kind, lane, x, hp, attackMs: null, burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null, doorFight: null, risen: false };
+  return { id, kind, lane, x, hp, attackMs: null, aim: null, burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null, doorFight: null, risen: false };
 }
 
 /** ¿Avanza a saltos (T-038, `HOP.kinds`)? El Skipper y Brain (T-039). */
@@ -727,7 +730,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       continue;
     }
     if (stats.attack === 'spit') {
-      const col = rangedColumn(lane, e, stats.range);
+      const col = onLawn(e) ? rangedColumn(lane, e.x, stats.range) : null;
       if (col !== null) {
         e.attackMs = (e.attackMs ?? stats.firstSpitMs) - attackClockMs;
         if (e.attackMs <= 0) {
@@ -741,7 +744,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       }
     } else if (stats.attack === 'verse') {
       // Juglar (T-025): se para a su distancia de lo primero sembrado, toma aire (el aviso, F-04) y suelta su verso.
-      const col = rangedColumn(lane, e, stats.range);
+      const col = onLawn(e) ? rangedColumn(lane, e.x, stats.range) : null;
       if (col !== null) {
         const before = e.attackMs ?? stats.firstVerseMs;
         e.attackMs = before - attackClockMs;
@@ -752,6 +755,12 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
           sung.push(verse);
           events.push({ type: 'sang', enemyId: e.id, verse });
         }
+        enemies.push(e);
+        continue;
+      }
+    } else if (stats.attack === 'snipe') {
+      // Spotter (T-108): se para lejos, apunta a la casilla de lo que mas vale y dispara por encima de lo demas.
+      if (stepSnipe(e, stats, plants, attackClockMs, state.upgrades, events)) {
         enemies.push(e);
         continue;
       }
@@ -1212,21 +1221,6 @@ export function damageSown(plants: Array<Array<Sown | null>>, cell: Cell, damage
     plants[cell.lane][cell.col] = null;
     events.push({ type: 'plantDestroyed', cell });
   }
-}
-
-/**
- * Columna de lo sembrado (planta, mina o muro) a la que ataca desde lejos el escupidor (T-007) o el juglar (T-025): lo
- * primero que tiene delante en su carril, a `range` casillas o menos de su centro. Null si no hay nada a su alcance o aun
- * no pisa el cesped.
- */
-function rangedColumn(lane: ReadonlyArray<Sown | null>, enemy: Enemy, range: number): number | null {
-  if (!onLawn(enemy)) return null;
-  for (let col = lane.length - 1; col >= 0; col--) {
-    const gap = enemy.x - (col + 0.5);
-    if (!lane[col] || gap < 0) continue;
-    return gap <= range ? col : null;
-  }
-  return null;
 }
 
 /**

@@ -128,7 +128,7 @@ export function CityLabNotes({ row }: { row: CityRole | null }) {
       })}
       <p className="lab-ask">
         Carmine eligió el 23 dic 2026 la hormiga, la tapa a la espalda, la araña y la mantis farola (`chosen` en `src/game/view/cityTroops/catalog.ts`); las otras se quedan como referencia. Los
-        nombres también están cerrados (TC-06). Entran en el juego con T-098 y, la que dispara de lejos, con Blaster (brote 11).
+        nombres también están cerrados (TC-06). Entraron en el juego con T-098 y, la que dispara de lejos, con T-108 (Spotter).
       </p>
     </footer>
   );

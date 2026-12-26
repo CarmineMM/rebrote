@@ -208,7 +208,7 @@ function shieldAllowed(state: MatchState, style: BotStyle, lane: number): boolea
  * salta por encima (el Skipper, T-038); y lo que llega oculto (los Lurker, T-038), que se descubre a 4 casillas del muro y se
  * para a morderlo, a tiro de todas.
  */
-const RANGED = new Set<Enemy['kind']>(['spitter', 'copycatSpitter', 'minstrel', 'elkCloner', 'lurker', 'lurkerSpitter', 'lurkerArmored', 'skipper', 'sprayer']);
+const RANGED = new Set<Enemy['kind']>(['spitter', 'copycatSpitter', 'minstrel', 'elkCloner', 'lurker', 'lurkerSpitter', 'lurkerArmored', 'skipper', 'sprayer', 'spotter']);
 
 const cell = (lane: number, col: number): Cell => ({ lane, col });
 

@@ -1,6 +1,6 @@
 # [Tropas] Spotter: la que dispara de lejos y su línea de luz
 
-- **Estado:** Pendiente
+- **Estado:** Completada (26 dic 2026, 0.37.2)
 - **Prioridad:** Media
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** ninguna
@@ -33,7 +33,7 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 
 ## 4. Decisiones pendientes
 
-Cerrado por Carmine: aspecto y nombre (TC-05 y TC-06, 23 dic 2026).
+Cerrado por Carmine: aspecto y nombre (TC-05 y TC-06, 23 dic 2026), y SP-01 a SP-03, las tres con la recomendación (26 dic 2026).
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
@@ -45,35 +45,35 @@ Cerrado por Carmine: aspecto y nombre (TC-05 y TC-06, 23 dic 2026).
 
 ### Regla
 
-- [ ] En cuanto pisa el césped y tiene algo sembrado a su distancia, se para. Con un muro en la columna 5, eso es casi en el borde derecho.
-- [ ] Apunta a la planta de su carril que más daño hace por segundo, con su nivel, sus cañones y sus mejoras. Cuentan las disparadoras y las ballestas (y el Tirachinas, cuando llegue). Si empatan, a la más adelantada.
-- [ ] Si en su carril no hay nada que dispare, apunta a lo primero sembrado.
-- [ ] A los 2 s dispara a la casilla, no a la planta. Si ya no hay nada, falla.
-- [ ] El disparo pasa por encima de lo que haya en medio. Lo para el primer escudo: un muro, un bloque del muro de hielo o una disparadora con escudo, que se lleva el daño.
-- [ ] El hielo le alarga lo que tarda en apuntar, como a las demás sus ataques.
-- [ ] Se pone a cubierto detrás de un Brick, como las demás.
-- [ ] Sube de nivel con la misma curva que todas.
-- [ ] Todo lo que ya existe le hace efecto: fuego, hielo, minas, granada, muro de hielo, rueda, abrojos y ballesta.
+- [x] En cuanto pisa el césped y tiene algo sembrado a su distancia, se para. Con un muro en la columna 5, eso es casi en el borde derecho.
+- [x] Apunta a la planta de su carril que más daño hace por segundo, con su nivel, sus cañones y sus mejoras. Cuentan las disparadoras y las ballestas (y el Tirachinas, cuando llegue). Si empatan, a la más adelantada.
+- [x] Si en su carril no hay nada que dispare, apunta a lo primero sembrado.
+- [x] A los 2 s dispara a la casilla, no a la planta. Si ya no hay nada, falla.
+- [x] El disparo pasa por encima de lo que haya en medio. Lo para el primer escudo: un muro, un bloque del muro de hielo o una disparadora con escudo, que se lleva el daño.
+- [x] El hielo le alarga lo que tarda en apuntar, como a las demás sus ataques.
+- [x] Se pone a cubierto detrás de un Brick, como las demás.
+- [x] Sube de nivel con la misma curva que todas.
+- [x] Todo lo que ya existe le hace efecto: fuego, hielo, minas, granada, muro de hielo, rueda, abrojos y ballesta.
 
 ### Se ve y se oye
 
-- [ ] Mientras apunta, una línea fina de luz va de su farola a la casilla, con una mirilla en el suelo. Sin parpadeo.
-- [ ] Se entiende sin color: por la línea, la mirilla y un sonido que sube.
-- [ ] Si un escudo la tapa, la línea acaba en él: se ve antes de que dispare que ya no llega.
-- [ ] Con cinco apuntando a la vez se sigue viendo el tablero.
-- [ ] Su ficha dice qué hace, sus números y "Un muro delante lo para".
-- [ ] Sale en el catálogo, en "Sin brote" hasta T-109 (regla 16).
+- [x] Mientras apunta, una línea fina de luz va de su farola a la casilla, con una mirilla en el suelo. Sin parpadeo.
+- [x] Se entiende sin color: por la línea, la mirilla y un sonido que sube.
+- [x] Si un escudo la tapa, la línea acaba en él: se ve antes de que dispare que ya no llega.
+- [x] Con cinco apuntando a la vez se sigue viendo el tablero.
+- [x] Su ficha dice qué hace, sus números y "Un muro delante lo para".
+- [x] Sale en el catálogo, en "Sin brote" hasta T-109 (regla 16).
 
 ### Calidad
 
-- [ ] Números en `balance`, PROVISIONAL (regla 2).
-- [ ] La regla del disparo (elegir blanco y quién lo para) sirve tal cual para Blaster.
-- [ ] Apuntando a mitad, al guardar y cargar sigue donde estaba; `SAVE_VERSION` sube si hace falta (regla 8).
-- [ ] El bot la trata como a las que disparan (`RANGED`, `src/game/sim/bot.ts`).
-- [ ] Textos en español e inglés (regla 6). Sonidos con alternativas (regla 10).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Números en `balance`, PROVISIONAL (regla 2).
+- [x] La regla del disparo (elegir blanco y quién lo para) sirve tal cual para Blaster.
+- [x] Apuntando a mitad, al guardar y cargar sigue donde estaba; `SAVE_VERSION` sube si hace falta (regla 8).
+- [x] El bot la trata como a las que disparan (`RANGED`, `src/game/sim/bot.ts`).
+- [x] Textos en español e inglés (regla 6). Sonidos con alternativas (regla 10).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -94,3 +94,9 @@ Cerrado por Carmine: aspecto y nombre (TC-05 y TC-06, 23 dic 2026).
 1. En `/catalog/tropas.html`, en "Sin brote", ver a Spotter andar, apuntar, disparar, recibir un golpe y caer.
 2. Con T-109, jugar la ronda 2 de `?brote=11`: poner un muro cuando sale la línea y ver que acaba en él.
 3. Repetir en gris (sin color en la pantalla) y en 568 × 320.
+
+## 9. Cómo quedó
+
+- La regla está en `src/game/core/snipe.ts`: `firePower` y `snipeEnd` sirven tal cual para Blaster; `snipeTarget` mira un carril, y Blaster mirará los cinco con la misma cuenta.
+- El disparo es instantáneo: es luz, así que no hay proyectil en la partida guardada.
+- El paso 2 del QA (la ronda 2 de `?brote=11`) queda para T-109. Aquí se probó con partidas puestas a mano: cinco apuntando a la vez en Bajo y en Ultra, un muro sembrado a mitad de apuntar, un fallo, guardar y cargar, en gris y en 568 × 320.

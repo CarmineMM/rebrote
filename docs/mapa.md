@@ -230,6 +230,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `shop.ts`: Tienda (T-022; T-01 a T-04 decididas por Carmine el 22 nov 2026): donde se gastan las semillas (T-020).
 - `sleepers.ts`: Los jefes que esperan en el tablero desde la ronda 1 de su brote (T-056, T-061 y T-065): la estatua de Michelangelo y Melissa tras su escudo.
 - `smelter.ts`: Las reglas de Chernobyl, el Fundidor, jefe del brote 7 (T-080): su camino, su fila con la guardia, lo que funde y la escoria.
+- `snipe.ts`: El disparo que elige blanco (T-108): a que casilla apunta, quien lo para y el paso de Spotter, que apunta y dispara.
 - `speed.ts`: Velocidad del juego (T-048, ADR-0008).
 - `statue.ts`: Las reglas de ronda de los jefes que esperan en el tablero desde la ronda 1, puras (T-056: la estatua de Michelangelo; T-065: Melissa tras su escudo).
 - `statueTopple.ts`: Lo que pasa cuando un jefe dormido en el tablero se vacia (T-056, MI-03: la estatua de Michelangelo; T-065, ML-05: el escudo de Melissa): vuelve lleno, con un poco mas por cada pieza que dispara, y paga.
@@ -261,6 +262,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `rebootStage.ts`: El reinicio en la escena del tablero (T-100): `RebootStage` lleva la cuenta de Sasser del estado a la pantalla.
 - `sleepers.ts`: El jefe que espera en el tablero, en la escena del tablero (T-065, antes en `BoardScene.ts`): Michelangelo (T-056) o Melissa.
 - `smelterStage.ts`: Chernobyl en la escena del tablero (T-080): pinta la escoria y la casilla que brilla, y anima en su vista lo que cuentan sus eventos.
+- `snipeStage.ts`: Los que apuntan de lejos, en la escena del tablero (T-108): `SnipeStage` lleva la linea de luz (`AimLineView`) de cada Spotter que apunta, desde el estado (`Enemy.aim`), tambien al cargar la partida, y anima su disparo.
 - `state.ts`: Piezas del estado de la escena del tablero: claves de casilla, pulsar, arrastrar, recolocar y lo que abre una ficha.
 - `stress.ts`: La prueba de rendimiento en desarrollo (tecla H, T-002), sin Phaser: siembra gratis las primeras columnas y suelta muchos gusanos con mucha vida (`STRESS`).
 - `throttleStage.ts`: A toda marcha en la escena del tablero (T-106): apuntarla, usarla y llevar sus auras.
@@ -282,6 +284,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/view/
 
+- `aimLineArt.ts`: Dibujos de la linea de luz con que se apunta de lejos (T-108), sin Phaser: el trazo, que la vista estira de la farola a la casilla, la mirilla del suelo y el aro que se cierra sobre ella (`AIM_TEX`, `registerAimTextures`).
+- `aimLineView.ts`: La linea de luz de quien apunta de lejos (T-108), en pantalla: `AimLineView` tiende una linea fina de su farola a la casilla que apunta, con una mirilla en el suelo y un aro que se cierra sobre ella hasta que dispara.
 - `ambience.ts`: Todo lo que se mueve en el escenario (ADR-0004): sol, nubes, pajaros, arbol, viento sobre el cesped, polen, hojas, mariposas, flores, luces de la ciudad y el suelo corrupto que late.
 - `boardCanvas.ts`: Pintar con Canvas 2D en coordenadas de tablero (ADR-0005): el terreno (`textures.ts`) y los suelos del tablero (`floors/`) dibujan en casillas y aqui se pasan a la camara inclinada.
 - `boardFloor.ts`: Que suelo del tablero usa el juego (`FLOOR`, T-050: el cesped a cuadros de siempre) y cuanto dibuja las columnas (`FLOOR_GRID`, SU-03).
@@ -452,7 +456,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `cityTroopView.ts`: Vista de las tropas de la ciudad (T-091), para cualquiera de sus propuestas.
 - `commonArt.ts`: Las tres propuestas de la tropa comun de la ciudad (T-091, TC-02), sin Phaser: la hormiga con una chapa de botella de casco, la cucaracha con un vaso de carton encima y el pececillo de plata con escamas de monedas.
 - `design.ts`: Que es una propuesta de tropa de la ciudad (T-091), sin Phaser: sus piezas, su montaje y como se mueve (`CityTroopDesign`).
-- `kinds.ts`: Que propuesta de T-091 es cada tropa de la ciudad que ya esta en el juego (`CITY_KIND_DESIGN`, T-098): Capper, Lid y Sprayer, las que eligio Carmine el 23 dic 2026.
+- `kinds.ts`: Que propuesta de T-091 es cada tropa de la ciudad que ya esta en el juego (`CITY_KIND_DESIGN`): Capper, Lid y Sprayer (T-098) y Spotter, la que dispara de lejos (T-108), las que eligio Carmine el 23 dic 2026.
 - `kit.ts`: Lo que comparten los pintores de las tropas de la ciudad (T-091), sin Phaser: la cara (ojos grandes, mejillas y la boca de cada humor), antenas, bultos con su contorno y los metales de los objetos de la calle.
 - `spotterArt.ts`: Las tres propuestas de la que dispara de lejos (T-091, TC-05), sin Phaser: la mantis farola, el saltamontes con una antena de television por ballesta y el caracol con una camara de trafico.
 - `sprayerArt.ts`: Las tres propuestas de la que dispara (T-091, TC-04), sin Phaser: el escarabajo bombardero con un bote de espray de abdomen, la chinche con un extintor y la arana con un surtidor de gasolina.

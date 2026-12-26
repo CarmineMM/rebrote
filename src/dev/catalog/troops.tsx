@@ -24,12 +24,13 @@ import './catalog.css';
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 
 interface AttackStats {
-  readonly attack: 'bite' | 'spit' | 'verse' | 'recite';
+  readonly attack: 'bite' | 'spit' | 'verse' | 'recite' | 'snipe';
   readonly speed: number;
   readonly reward: number;
   readonly biteIntervalMs?: number;
   readonly spitIntervalMs?: number;
   readonly verseIntervalMs?: number;
+  readonly shotIntervalMs?: number;
 }
 
 /** Como ataca cada tropa, para la cabecera de la tabla, y cada cuanto. */
@@ -37,6 +38,7 @@ function attackOf(kind: EnemyKind): { label: string; intervalMs: number } {
   const stats = ENEMIES[kind] as unknown as AttackStats;
   if (stats.attack === 'spit') return { label: 'Escupitajo', intervalMs: stats.spitIntervalMs ?? 1000 };
   if (stats.attack === 'verse') return { label: 'Verso', intervalMs: stats.verseIntervalMs ?? 1000 };
+  if (stats.attack === 'snipe') return { label: 'Disparo', intervalMs: stats.shotIntervalMs ?? 1000 };
   return { label: 'Mordisco', intervalMs: stats.biteIntervalMs ?? 1000 };
 }
 

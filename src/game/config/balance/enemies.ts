@@ -70,6 +70,27 @@ const CITY = {
   capper: { ...WORM, hp: 530, biteDamage: 265 },
   lid: { ...ARMORED, hp: 2120, biteDamage: 265 },
   sprayer: { ...SPITTER, hp: 740, spitDamage: 130 },
+  /**
+   * Spotter (T-108; SP-01 y SP-02, Carmine, 26 dic 2026), la unica sin equivalente: se para a `range` casillas de lo primero
+   * sembrado, apunta `aimMs` a la casilla de lo que mas vale de su carril y dispara por encima de lo demas, hasta el primer escudo
+   * (`core/snipe.ts`). Su dano es la perilla mas delicada: con 240, el nivel base 6 no ganaba ninguna partida del brote 11.
+   */
+  spotter: {
+    reward: 25,
+    hp: 620,
+    /** Casillas por segundo. */
+    speed: 0.25,
+    attack: 'snipe',
+    /** De centro a centro, a lo que se para. */
+    range: 5.6,
+    /** Lo que quita su disparo: 143 en el nivel 1, con la fuerza de todos. */
+    shotDamage: 130,
+    /** De un disparo al siguiente; los ultimos `aimMs`, apuntando. */
+    shotIntervalMs: 5500,
+    /** Lo que apunta antes de cada disparo, tambien del primero: el aviso para poner un escudo delante. */
+    aimMs: 2000,
+    halfLength: 0.4,
+  },
 } as const;
 
 /**
@@ -480,12 +501,13 @@ export const ENEMIES = {
   },
   /**
    * Tropas de la ciudad (T-098), con sus numeros en `CITY`: Capper, la comun, una hormiga con una chapa de gorra; Lid, la
-   * acorazada, un escarabajo con una tapa de alcantarilla a la espalda, que no es un escudo (las semillas le quitan todo); y
-   * Sprayer, la que dispara, una arana con un surtidor.
+   * acorazada, un escarabajo con una tapa de alcantarilla a la espalda, que no es un escudo (las semillas le quitan todo);
+   * Sprayer, la que dispara, una arana con un surtidor; y Spotter (T-108), una mantis farola que dispara de lejos.
    */
   capper: CITY.capper,
   lid: CITY.lid,
   sprayer: CITY.sprayer,
+  spotter: CITY.spotter,
 } as const;
 
 /**

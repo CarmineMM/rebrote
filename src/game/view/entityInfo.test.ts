@@ -381,3 +381,21 @@ describe('ficha de los abrojos de Ada (T-081)', () => {
     expect(caltropsInfo({ ...cell, dps: CALTROPS.dps, ms: 2000, fullMs: CALTROPS.durationMs }, cell).tags).toHaveLength(1);
   });
 });
+
+describe('ficha de Spotter (T-108)', () => {
+  it('dice que hace, sus numeros y que un muro delante lo para', () => {
+    const info = enemyInfo(enemy('spotter'));
+    expect(info).toMatchObject({ title: 'Spotter', tone: 'spotter', hp: { current: 682, max: 682 }, tags: [] });
+    expect(stat(info, 'Disparo')).toEqual({ label: 'Disparo', value: '143', note: 'cada 5,5 s, a 5,6 casillas' });
+    expect(stat(info, 'Antes apunta')?.value).toBe('Durante 2 s');
+    expect(stat(info, 'Se le responde')?.value).toBe('Un muro delante lo para');
+    expect(stat(info, 'Recompensa')?.value).toBe('25 monedas');
+    expect(info.about).toContain('5,6 casillas');
+  });
+
+  it('la pastilla dice si apunta o si espera para volver a apuntar', () => {
+    const still = { ...enemy('spotter'), attackMs: 1500 };
+    expect(enemyInfo({ ...still, aim: cell }).tags).toEqual([{ text: 'Apuntando', tone: 'alert' }]);
+    expect(enemyInfo(still).tags).toEqual([{ text: 'Buscando blanco', tone: 'alert' }]);
+  });
+});

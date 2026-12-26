@@ -36,6 +36,13 @@ export type CombatEvent =
   | { readonly type: 'spitHit'; readonly spitId: number; readonly cell: Cell }
   /** Un escupitajo salio del tablero por la izquierda sin dar a nada. */
   | { readonly type: 'spitGone'; readonly spitId: number }
+  /** Spotter (T-108) empieza a apuntar a `target`: dispara ahi dentro de `aimMs`, aunque lo que hay se mueva. */
+  | { readonly type: 'aimed'; readonly enemyId: number; readonly target: Cell; readonly aimMs: number }
+  /**
+   * Spotter disparo a `target`. `cell`, donde acabo: ahi, o en el primer escudo del camino (`blocked`). `hit`, si habia algo a lo
+   * que dar: le quito vida, y si lo destruyo sigue `plantDestroyed`.
+   */
+  | { readonly type: 'sniped'; readonly enemyId: number; readonly target: Cell; readonly cell: Cell; readonly hit: boolean; readonly blocked: boolean }
   /** Una disparadora o una mina se quedo sin vida (a mordiscos o a escupitajos). Una mina destruida asi no explota. */
   | { readonly type: 'plantDestroyed'; readonly cell: Cell }
   /**

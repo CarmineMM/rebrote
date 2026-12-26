@@ -22,7 +22,7 @@ De ahí sale el jefe: **todos apuntando a lo que más vale.** La cuenta atrás n
 
 | Qué | Dónde |
 |---|---|
-| Spotter, la mantis farola: apunta con una línea de luz y dispara de lejos | T-108 |
+| Spotter, la mantis farola: apunta con una línea de luz y dispara de lejos | T-108 (hecha, 0.37.2; reglas en `mecanicas/enemigos.md`) |
 | Las 8 rondas | T-109 |
 | Blaster y las plantas dormidas | T-110 |
 | La historia del brote y la cinemática del encargo a CryptoLocker | T-114 y T-115 |
@@ -42,7 +42,7 @@ El disparo va a su blanco por encima de las demás plantas. Solo lo para un escu
 | Qué hace | Daño | Duerme 10 s |
 | Si hay un muro | Le quita vida | Lo rompe |
 
-"La que más vale" es la que más daño hace por segundo, con su nivel, sus cañones y sus mejoras. Cuentan la disparadora, la ballesta y el Tirachinas.
+"La que más vale" es la que más daño hace por segundo, con su nivel, sus cañones y sus mejoras. Cuentan la disparadora, la ballesta y el Tirachinas. La cuenta (`firePower`) y quién para el disparo (`snipeEnd`) están en `src/game/core/snipe.ts` desde T-108, para los dos.
 
 ## Tropas y niveles (BL-02)
 

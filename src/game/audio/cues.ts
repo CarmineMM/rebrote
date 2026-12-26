@@ -26,7 +26,7 @@ import type { CharacterId } from '../view/characters/design';
 import type { CinematicBeat, Transition } from '../view/cinematic/shots';
 import { panAt } from './voices';
 
-/** Lo que suena de cada tropa de la ciudad (T-098, CT-02) en vez de lo de siempre. */
+/** Lo que suena de cada tropa de la ciudad (T-098, CT-02, y Spotter, T-108) en vez de lo de siempre. */
 interface CitySfx {
   readonly bite?: SfxId;
   /** Una semilla sin elemento que le da. */
@@ -41,6 +41,7 @@ const CITY_SFX: Partial<Record<EnemyKind, CitySfx>> = {
   capper: { bite: 'capperBite', fall: 'capperFall' },
   lid: { bite: 'lidBite', hit: 'lidHit', fall: 'lidFall' },
   sprayer: { shot: 'sprayerShot', splash: 'sprayerHit', fall: 'sprayerFall' },
+  spotter: { fall: 'spotterFall' },
 };
 
 const citySfx = (kind: EnemyKind | undefined): CitySfx | undefined => (kind ? CITY_SFX[kind] : undefined);
@@ -91,6 +92,8 @@ const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grena
  *   bruces. Sus pisadas, aparte (`brickSteps`).
  * - Las tropas de la ciudad (T-098) suenan a su objeto (`CITY_SFX`): la chapa de Capper, la tapa de Lid (que tambien suena a
  *   hierro al darle una semilla normal, como un acorazado) y el surtidor de Sprayer, al disparar, al dar y al caer.
+ * - Spotter (T-108): su farola sube mientras apunta (el aviso) y dispara, las dos desde donde esta; el golpe, desde la casilla
+ *   donde acaba el disparo, a luz en una planta y a madera o a cristal en un escudo. Si falla, solo se oye el disparo.
  * - La inmunidad (T-088): la primera semilla o mina de hielo que resiste cada enemigo suena a hielo que rebota y se parte.
  * - Chernobyl (T-080): un siseo de metal al rojo al empezar a fundir y el crujido con siseo de enfriarse de la casilla que
  *   queda fundida (lo que se perdia en ella suena aparte, con su `plantDestroyed`), desde su columna; el yunque al forjar un
@@ -145,6 +148,13 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         break;
       case 'spitHit':
         cues.push(at(hitOn(event.cell, citySfx(before.spits.find((spit) => spit.id === event.spitId)?.by)?.splash ?? 'spitHit'), event.cell.col + 0.5));
+        break;
+      case 'aimed':
+        cues.push(at('spotterAim', enemies.get(event.enemyId)?.x ?? BOARD.columns));
+        break;
+      case 'sniped':
+        cues.push(at('spotterShot', enemies.get(event.enemyId)?.x ?? BOARD.columns));
+        if (event.hit) cues.push(at(hitOn(event.cell, 'spotterHit'), event.cell.col + 0.5));
         break;
       case 'plantDestroyed': {
         const kind = sownKind(event.cell);

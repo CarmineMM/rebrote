@@ -110,6 +110,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-105 | [Invernadero] Investigaciones pasivas: fusionar e infundir curan, y Recolocar impulsa | Completada (24 dic 2026, 0.35.0) | M | T-083, T-081 | Ninguna (IP-01 a IP-05 cerradas) |
 | T-106 | [Invernadero] A toda marcha, monedas de inicio, disparadoras hasta el 15 y el daño de lo de Ada | Completada (25 dic 2026, 0.36.0) | L | T-105 | Ninguna (AM-01 a AM-09 cerradas) |
 | T-107 | [Invernadero] Mochila para 3 y 4 inventos, engranajes en las monedas de inicio y menos tropas con Nimda | Completada (25 dic 2026, 0.37.0) | S | T-106, T-094 | Ninguna (MO-01 a MO-03 cerradas) |
+| T-108 | [Tropas] Spotter: la que dispara de lejos y su línea de luz | Completada (26 dic 2026, 0.37.2) | M | Ninguna | Ninguna (SP-01 a SP-03 cerradas) |
 
 ## Orden en que se hicieron
 

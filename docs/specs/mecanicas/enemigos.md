@@ -82,6 +82,22 @@ Decisiones CT-01 a CT-03 cerradas por Carmine el 23 dic 2026; su aspecto y sus n
 - **La tapa de Lid no es un escudo:** la lleva a la espalda, así que las semillas le hacen el daño entero. Se abolla al perder vida.
 - **Se ve y se oye:** el chorro del Sprayer sale de la boca de su manguera, y al caer cada una pierde lo suyo (la chapa, la tapa, el surtidor). Las tres tienen sonidos propios.
 
+### Spotter, la que dispara de lejos (T-108)
+Decisiones SP-01 a SP-03 cerradas por Carmine el 26 dic 2026; su aspecto (una mantis con una farola) y su nombre, en T-091. Es la cuarta tropa de la ciudad y enseña la regla del brote 11: **si ves la línea de luz, pon un escudo delante.** Todavía no sale en ningún brote (T-109). Sus números están como PROVISIONAL en `ENEMIES` (`CITY.spotter`).
+
+| Vida base | Daño base | Con la fuerza de todos | Velocidad | Se para a | Apunta | Dispara cada | Monedas |
+|---|---|---|---|---|---|---|---|
+| 620 | 130 | 682 y 143 | 0,25 casillas/s | 5,6 casillas | 2 s | 5,5 s | 25 |
+
+- **Se para** en cuanto pisa el césped y tiene algo sembrado a su distancia, y empieza a apuntar. Con un muro en la columna 5, eso es casi en el borde derecho. Si se queda sin nada a esa distancia, sigue andando.
+- **A quién apunta (SP-01):** a lo que más daño hace por segundo de su carril, esté a la distancia que esté. Es la misma cuenta que la ficha: el nivel, los cañones y el elemento de la disparadora, y las mejoras de la ballesta. No cuentan los impulsos de un rato (recolocar, A toda marcha). Si empatan, a lo más adelantado; si nada dispara, a lo primero sembrado, también una mina, que destruye sin que explote.
+- **Dispara a la casilla, no a la planta:** el blanco no cambia mientras apunta. Si al disparar está vacía (se fusionó, se recolocó o se arrancó), falla.
+- **El disparo es de luz:** llega al momento y pasa por encima de lo que haya en medio. Lo para el primer escudo, que se lleva el daño: un muro, un bloque del muro de hielo o una disparadora con escudo. La estatua de Michelangelo y el escudo de Melissa no lo paran.
+- **Lo que apunta, lo dispara,** aunque su carril se quede vacío. Si cae antes, no hay disparo. El hielo le alarga lo que tarda en apuntar.
+- **Lo demás, como todas:** la misma curva de nivel, a cubierto detrás de un Brick, y todo le hace efecto.
+- **Se ve y se oye:** una línea fina de luz va de su farola a la casilla, con una mirilla en el suelo y un aro que se cierra; no parpadea. Si un escudo la tapa, la línea acaba en él antes del disparo. Al apuntar suena un tono que sube.
+- **Dónde está:** la regla, en `src/game/core/snipe.ts`; el blanco va en la partida (`Enemy.aim`, `SAVE_VERSION` 42), así que cargar a mitad de apuntar sigue donde estaba.
+
 ### Nivel de los enemigos (T-009; curva de T-035; escala de 0.31.5)
 Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-035); la escala, por Carmine el 21 dic 2026.
 - Cada enemigo sale con un nivel, que multiplica su vida y su daño (mordisco, escupitajo o verso). La velocidad y la cadencia no cambian. Encima va la fuerza de T-010 (abajo).

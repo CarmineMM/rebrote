@@ -35,6 +35,7 @@ interface CatalogSound {
 
 /** Los grupos de la pagina, con lo ultimo arriba. Un efecto que no este en ninguno sale en "Otros" (`groups`). */
 const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
+  { title: 'Spotter, la que dispara de lejos (T-108)', ids: ['spotterAim', 'spotterShot', 'spotterHit', 'spotterFall'] },
   { title: 'Sasser, el Reinicio (T-101)', ids: ['sasserCount', 'sasserCancel', 'sasserRage', 'sasserTalk', 'sasserDefeated'] },
   { title: 'El reinicio de Sasser (T-100)', ids: ['rebootTick', 'rebootDark', 'rebootRise'] },
   { title: 'Las tropas de la ciudad (T-098)', ids: ['capperBite', 'capperFall', 'lidBite', 'lidHit', 'lidFall', 'sprayerShot', 'sprayerHit', 'sprayerFall'] },
