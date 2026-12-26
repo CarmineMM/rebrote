@@ -7,7 +7,7 @@
  */
 import { BOARD } from '../config/balance';
 import type { Cell } from '../core/board';
-import { cardPlay, crossbowAt, elementDragBlocker, elementInfusionTargets, fusionTargets, mineAt, plantAt, sownAt, wallAt, type MatchState } from '../core/match';
+import { cardPlay, crossbowAt, elementDragBlocker, elementInfusionTargets, fusionTargets, mineAt, plantAt, slingshotAt, sownAt, wallAt, type MatchState } from '../core/match';
 import type { ElementType, MineElement } from '../core/plants';
 import { iceWallCellsIn, relocateTargets } from '../core/powers';
 import { caltropsCells, caltropsTaken } from '../core/devices';
@@ -46,6 +46,10 @@ export interface TourCells {
   iceWallCell: Cell | null;
   /** Una ballesta montada (T-064): la primera de izquierda a derecha, para senalarla con su carril. */
   crossbow: Cell | null;
+  /** Casilla libre para un Tirachinas (T-111): con algo sembrado delante, en su carril, cuanto mas atras mejor; sin nada, la de atras del centro. */
+  slingshotCell: Cell | null;
+  /** Un Tirachinas montado, para senalarlo con su carril. */
+  slingshot: Cell | null;
   /** Donde echar a rodar la rueda dentada (T-081): la primera casilla del carril del centro; la rueda recorre el carril entero. */
   wheelCell: Cell;
   /** Donde tirar los abrojos (T-081): como el muro de hielo, una casilla con sus tres casillas libres, algo adelantada. */
@@ -124,6 +128,8 @@ export function tourCells(state: MatchState): TourCells {
     }
   }
 
+  const sheltered = (cell: Cell) => free(cell) && LEFT_TO_RIGHT.some((col) => col > cell.col && !free({ lane: cell.lane, col }));
+
   return {
     sowCell: firstCell(LEFT_TO_RIGHT, free),
     mineCell,
@@ -140,6 +146,8 @@ export function tourCells(state: MatchState): TourCells {
     grenadeCell: firstCell(POWER_COLUMNS, () => true) as Cell,
     iceWallCell: firstCell(POWER_COLUMNS, (cell) => iceWallCellsIn(state, cell).every(free)),
     crossbow: firstCell(LEFT_TO_RIGHT, (cell) => crossbowAt(state, cell) !== null),
+    slingshotCell: firstCell(LEFT_TO_RIGHT, sheltered) ?? firstCell(LEFT_TO_RIGHT, free),
+    slingshot: firstCell(LEFT_TO_RIGHT, (cell) => slingshotAt(state, cell) !== null),
     wheelCell: { lane: lanesFromCenter()[0], col: 0 },
     caltropsCell: firstCell(POWER_COLUMNS, (cell) => caltropsCells(cell).every((c) => !caltropsTaken(state, c))),
   };

@@ -18,7 +18,7 @@ import {
   readTourProgress,
   writeTourProgress,
 } from './tourProgress';
-import { TOURS, TOUR_GUIDE, TOUR_OF_FEATURE, TOUR_OF_POWER, cueOf, hudTargetsOf, placeStep, toursOfPowers, toursOfRound, type Box, type TourId } from './tours';
+import { TOURS, TOUR_GUIDE, TOUR_OF_FEATURE, TOUR_OF_POWER, cueOf, hudTargetsOf, placeStep, toursOfKit, toursOfPowers, toursOfRound, type Box, type TourId } from './tours';
 import { POWER_IDS } from '../../game/core/powers';
 
 const box = (left: number, top: number, width: number, height: number): Box => ({ left, top, width, height });
@@ -34,6 +34,12 @@ describe('tours de ayuda (T-013)', () => {
     const tours = (index: number) => toursOfRound(FIRST_OUTBREAK, index);
     expect([0, 1, 2, 3].map(tours)).toEqual([['basics'], ['fireMine', 'iceMine'], ['infuse'], ['fuse']]);
     for (let i = 4; i < roundCount(FIRST_OUTBREAK); i++) expect(tours(i)).toEqual([]);
+  });
+
+  it('T-111: el Tirachinas trae su tour cuando se lleva, antes que los poderes; sin el, no', () => {
+    expect(toursOfKit(['shooter', 'fire', 'slingshot'], ['grenade'])).toEqual(['slingshot', 'grenade']);
+    expect(toursOfKit(['shooter', 'fire', 'crossbow'], ['grenade'])).toEqual(['grenade']);
+    expect(cueOf({ type: 'sow', card: 'slingshot' })).toBe('setUpSlingshot');
   });
 
   it('cada paso tiene su frase en los dos idiomas', () => {
@@ -211,6 +217,8 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     uproot: { pick: 35, pull: 45 },
     // T-064: la ballesta, con lo que mide.
     crossbow: { setUp: 39, pierce: 33 },
+    // T-111: el Tirachinas, con lo que mide.
+    slingshot: { setUp: 34, lob: 47 },
     // T-021: los poderes, con lo que miden.
     relocate: { pick: 32, move: 38 },
     grenade: { throw: 41 },
@@ -232,6 +240,7 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     shieldInfuse: { card: 32, wall: 38 },
     uproot: { pick: 33, pull: 36 },
     crossbow: { setUp: 34, pierce: 34 },
+    slingshot: { setUp: 37, lob: 51 },
     relocate: { pick: 26, move: 33 },
     grenade: { throw: 37 },
     iceWall: { place: 42 },

@@ -9,7 +9,8 @@
  * - `bosses.ts`: lo propio de cada jefe (Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper).
  * - `outbreaks.ts`: preparacion de las rondas y guion de cada brote; las rondas, en `<jefe>Rounds.ts`.
  * - `powers.ts`: los inventos. `shop.ts`: el Laboratorio de Patty y el nivel base.
- * - `gadgets.ts`: los artilugios de Ada (T-064): la ballesta. `workshop.ts`: los engranajes y el Taller de Ada (T-073).
+ * - `gadgets.ts`: los artilugios de Ada (T-064): la ballesta y el Tirachinas (T-111).
+ * - `workshop.ts`: los engranajes y el Taller de Ada (T-073).
  * - `refuge.ts`: el Refugio (T-075): supervivientes, sitio, puestos, oficios y semillero; desde T-076, encontrar gente,
  *   los exploradores y el regalo de quien se va a otro refugio.
  * - `devices.ts`: los ingenios de Ada (T-081): la rueda dentada y los abrojos.

@@ -250,6 +250,36 @@ export function TourPicture({ id, art }: TourPictureProps) {
         </>
       );
       break;
+    // T-111: la carta del Tirachinas vuela y se monta detras de una disparadora.
+    case 'slingshotSetUp':
+      scene = (
+        <>
+          {card('slingshot', 'pic-fly is-behind')}
+          <span className="pic-mound is-behind" />
+          <span className="pic-art pic-behind pic-pop is-slingshot">
+            <CardIcon card="slingshot" />
+          </span>
+          {plant('pic-ahead')}
+        </>
+      );
+      break;
+    // La vaina pasa por encima del muro y del gusano pegado a el y revienta en los dos de detras.
+    case 'slingshotLob':
+      scene = (
+        <>
+          <span className="pic-art pic-sling-left is-slingshot">
+            <CardIcon card="slingshot" />
+          </span>
+          {pic('wall', 'pic-sling-wall', <CardIcon card="shield" />)}
+          {worm('is-lobbed pic-lob-a')}
+          {worm('is-lobbed pic-lob-b')}
+          <span className="pic-pod-x">
+            <span className="pic-pod" />
+          </span>
+          <span className="pic-pod-burst" />
+        </>
+      );
+      break;
     // Poderes (T-021). Recolocar: la disparadora salta en curva de su monton de tierra a otro y brota alli.
     case 'relocate':
       scene = (

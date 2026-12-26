@@ -18,7 +18,7 @@ import type { DeviceId, InventionId, PowerId } from '../game/core/powers';
 import { currentOutbreak } from '../game/core/route';
 import { type ResearchId } from '../game/core/research';
 import { buyPower, investigate, toggleCarried, upgradePower } from '../game/core/shop';
-import { buildDevice, buyUpgrade, upgradeDevice, type UpgradeId, type Upgrades } from '../game/core/workshop';
+import { buildDevice, buyUpgrade, upgradeDevice, type WorkshopUpgradeId, type Upgrades } from '../game/core/workshop';
 import { addPost, collectBasket, collectBox, growRoom, moveSurvivor, seeRefuge, sendAway, type FarewellGift, type Place, type Spot, type TradeId } from '../game/core/refuge';
 import { EventBus, GameEvents, type NurseryArt } from '../game/EventBus';
 import { emptyProgress, type Progress } from '../game/progress';
@@ -134,7 +134,7 @@ export function useMockLab(setup: MockSetup): { progress: Progress; lab: LabActi
       upgradePower: (id: InventionId) => apply((p) => upgradePower(p, id)),
       buyBaseLevel: () => apply((p) => buyBaseLevel(p)),
       toggleCarried: (id: PowerId) => void apply((p) => toggleCarried(p, id)),
-      buyUpgrade: (id: UpgradeId) => apply((p) => buyUpgrade(p, id)),
+      buyUpgrade: (id: WorkshopUpgradeId) => apply((p) => buyUpgrade(p, id)),
       buildDevice: (id: DeviceId) => apply((p) => buildDevice(p, id)),
       upgradeDevice: (id: DeviceId) => apply((p) => upgradeDevice(p, id)),
       doResearch: (id: ResearchId) => apply((p) => investigate(p, id)),

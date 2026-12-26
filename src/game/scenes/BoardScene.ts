@@ -11,6 +11,7 @@
  */
 import * as Phaser from 'phaser';
 import { actionBonusCue, actionCue, brickSteps, chernobylSteps, combatCues, grenadeTicks, meltCrackles, mineTicks, roundCues, throttleCues } from '../audio/cues';
+import { slingCreaks } from '../audio/cuesSlingshot';
 import { sfx } from '../audio/sfx';
 import { BOARD, LIMITS, MINE, SHIELD } from '../config/balance';
 import { cellAt, cellCenter, type BoardPoint, type Cell } from '../core/board';
@@ -22,7 +23,6 @@ import {
   cardPlay,
   cardTap,
   createMatch,
-  crossbowAt,
   earn,
   fusePlants,
   fusedPlant,
@@ -44,13 +44,16 @@ import {
   sownElement,
   sownMaxHp,
   wallAt,
+  infusableAt,
+  infusedElement,
   type CardId,
+  type Infusable,
   type MatchState,
   type Mine,
   type Plant,
   type Wall,
 } from '../core/match';
-import { isFiringPiece, type Crossbow } from '../core/gadgets';
+import { isFiringPiece, isGadget, isGadgetKind } from '../core/gadgets';
 import type { Upgrades } from '../core/workshop';
 import {
   ICE_WALL_MAX_SPAN,
@@ -106,13 +109,12 @@ import type { TitleSceneData } from './TitleScene';
 import { createAmbience, type Ambience } from '../view/ambience';
 import { BoardLabel, drawArea, drawCell, type LabelLine } from '../view/boardMarks';
 import { BulletView } from '../view/bulletView';
-import { BoltView } from '../view/boltView';
 import { bossShouts, createBossOmen, createEnemyView, type BossOmen } from '../view/bossView';
 import { BrainView } from '../view/brainView';
 import { MorrisView } from '../view/morrisView';
 import { BugView } from '../view/bugView';
 import { CreeperView, OMEN_LEAP_MS, OMEN_SPOT, bossLoadProgress } from '../view/creeperView';
-import { CrossbowView, carriedCrossbow, crossbowLook } from '../view/crossbowView';
+import { crossbowLook } from '../view/crossbowArt';
 import { ElkClonerView } from '../view/elkClonerView';
 import { Effects, type FloatTextOptions } from '../view/effects';
 import { DRAG_LOOK, FusionDragView, carriedMine, carriedShooter, carriedWall, dragGround } from '../view/fusionDragView';
@@ -128,7 +130,6 @@ import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../vie
 import { createSpitView, type SpitSprite } from '../view/spitView';
 import { VerseView } from '../view/verseView';
 import {
-  CROSSBOW_SIZE,
   ICE_BLOCK_SIZE,
   MINE_SIZE,
   SHOOTER_SIZE,
@@ -159,6 +160,7 @@ import { BossStages } from './board/bossStages';
 import { relocateTexts, showBlocked } from './board/cellTexts';
 import { BoostStage, showHealed, showInfused } from './board/boostStage';
 import { DeviceStage } from './board/deviceStage';
+import { GadgetStage, carriedGadget, gadgetFootX } from './board/gadgetStage';
 import { immunitiesOf } from '../core/immunity';
 import { showResisted } from '../view/resistView';
 import { aimGrenade, aimIceWall } from './board/powerAim';
@@ -182,6 +184,8 @@ export interface BoardSceneData extends Partial<Pick<MatchState, 'jobs' | 'resea
   baseLevel?: number;
   /** Mejoras del Taller de Ada de la partida nueva (T-073): las compradas; sin ellas, ninguna. Una que se continua lleva las suyas. */
   upgrades?: Upgrades;
+  /** La partida nueva lleva el Tirachinas (T-111): por ahora, solo en desarrollo. Una que se continua dice si lo lleva. */
+  slingshot?: boolean;
 }
 
 /**
@@ -226,9 +230,8 @@ export class BoardScene extends Phaser.Scene {
   private mineViews = new Map<string, MineView>();
   /** Muros (T-024): el escudo sembrado solo. */
   private wallViews = new Map<string, WallView>();
-  /** La ballesta de Ada (T-064), por casilla, y sus virotes en vuelo, por id. */
-  private crossbowViews = new Map<string, CrossbowView>();
-  private boltViews = new Map<number, BoltView>();
+  /** Los artilugios (T-064, T-111) y lo que lanzan. */
+  private gadgets!: GadgetStage;
   private spitViews = new Map<number, SpitSprite>();
   /** Versos de los juglares en vuelo (T-025). */
   private verseViews = new Map<number, VerseView>();
@@ -245,7 +248,7 @@ export class BoardScene extends Phaser.Scene {
   /** Ultimo panel de poderes enviado al HUD, para avisar solo cuando cambia. */
   private powersKey = '';
   /** Lo que trae la partida nueva del Invernadero: poderes (T-021), nivel base (T-023), mejoras del Taller (T-073) y reparto (T-075). */
-  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'jobs' | 'research'> = {};
+  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'slingshot' | 'jobs' | 'research'> = {};
   /** Siguiente copion que suelta la tecla K en desarrollo (T-025). */
   private debugCopycat = 0;
   /** Que Lurker suelta la tecla L la proxima vez (T-038). */
@@ -305,7 +308,7 @@ export class BoardScene extends Phaser.Scene {
     this.outbreak = data.outbreak ?? FIRST_OUTBREAK;
     this.restoredUnlock = data.pendingUnlock ?? null;
     this.wantPaused = data.paused ?? false;
-    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, jobs: data.jobs, research: data.research };
+    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, slingshot: data.slingshot, jobs: data.jobs, research: data.research };
     this.created = false;
   }
 
@@ -318,7 +321,7 @@ export class BoardScene extends Phaser.Scene {
     } else {
       const progress = playerProgress.read();
       const replay = isOutbreakDefeated(progress, this.outbreak);
-      const carried = carriedFeatures(this.outbreak, progress.defeated);
+      const carried = [...carriedFeatures(this.outbreak, progress.defeated), ...(this.kit.slingshot ? (['slingshot'] as const) : [])];
       this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades, this.kit.jobs, this.kit.research, progress.replayed.includes(this.outbreak));
     }
     this.selected = null;
@@ -338,8 +341,6 @@ export class BoardScene extends Phaser.Scene {
     this.bulletViews = new Map();
     this.mineViews = new Map();
     this.wallViews = new Map();
-    this.crossbowViews = new Map();
-    this.boltViews = new Map();
     this.spitViews = new Map();
     this.verseViews = new Map();
     this.grenadeViews = new Map();
@@ -377,7 +378,7 @@ export class BoardScene extends Phaser.Scene {
     this.syncOmen(false);
     // T-056 y T-065: el jefe que espera en el tablero y su casilla marcada (si se carga en la preparacion, ya esta).
     this.sleepers = SleeperStage.create(this, this.fx, () => this.wormViews, this.match);
-    this.bossStages = BossStages.create(this, this.fx, () => this.wormViews, this.match, (enemy, emerge = true) => this.addWormView(enemy, emerge), () => this.omen, (cell) => this.sownHurt(cell), (cell) => this.plantViews.get(cellKey(cell)) ?? this.crossbowViews.get(cellKey(cell)), (cell) => this.showEvent({ type: 'plantDestroyed', cell }));
+    this.bossStages = BossStages.create(this, this.fx, () => this.wormViews, this.match, (enemy, emerge = true) => this.addWormView(enemy, emerge), () => this.omen, (cell) => this.sownHurt(cell), (cell) => this.firingView(cell), (cell) => this.showEvent({ type: 'plantDestroyed', cell }));
     this.devices = DeviceStage.create(this, this.fx, this.match);
     this.boosts = new BoostStage(this, this.fx, this.match);
 
@@ -494,14 +495,13 @@ export class BoardScene extends Phaser.Scene {
         if (sown?.kind === 'shooter') this.addPlantView({ lane: laneIndex, col }, sown, false);
         if (sown?.kind === 'mine') this.addMineView({ lane: laneIndex, col }, sown, false);
         if (sown?.kind === 'wall') this.addWallView({ lane: laneIndex, col }, sown, false);
-        if (sown?.kind === 'crossbow') this.addCrossbowView({ lane: laneIndex, col }, sown, false);
         if (sown?.kind === 'ice') this.iceViews.set(cellKey({ lane: laneIndex, col }), new IceBlockView(this, this.fx, { lane: laneIndex, col }, sown, false));
       }),
     );
     this.match.grenades.forEach((grenade) => this.grenadeViews.set(grenade.id, new GrenadeView(this, this.fx, grenade, false)));
     this.match.enemies.forEach((enemy) => this.addWormView(enemy, false));
     this.match.bullets.forEach((bullet) => this.bulletViews.set(bullet.id, new BulletView(this, this.fx, bullet, false)));
-    this.match.bolts.forEach((bolt) => this.boltViews.set(bolt.id, new BoltView(this, this.fx, bolt, false, this.match.upgrades)));
+    this.gadgets = new GadgetStage(this, this.fx, this.match, (id) => this.wormViews.get(id)?.hit());
     this.match.spits.forEach((spit) => this.spitViews.set(spit.id, createSpitView(this, this.fx, spit, false)));
     this.match.verses.forEach((verse) => this.verseViews.set(verse.id, new VerseView(this, this.fx, verse, false)));
   }
@@ -614,7 +614,7 @@ export class BoardScene extends Phaser.Scene {
         // puede arrancar (T-046, AR-08): su panel solo trae "Arrancar".
         const pickable =
           press.kind === 'plant'
-            ? (this.canPickPlants() && plantAt(this.match, press.cell) !== null) || crossbowAt(this.match, press.cell) !== null
+            ? (this.canPickPlants() && plantAt(this.match, press.cell) !== null) || isGadget(sownAt(this.match, press.cell))
             : this.canPickWalls() && wallAt(this.match, press.cell) !== null;
         if (inside && pickable) this.pickPlant(sameCell(this.picked, press.cell) ? null : press.cell);
       }
@@ -680,7 +680,7 @@ export class BoardScene extends Phaser.Scene {
     const onSpeed = (speed: unknown) => (this.speed = validSpeed(speed));
     // Partida nueva desde cero, del mismo brote: no continua la anterior (sin `resume`) y arranca sin pausa. Repite su reparto (T-075).
     const onRestart = () =>
-      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, jobs: this.match.jobs, research: this.match.research } satisfies BoardSceneData);
+      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, slingshot: isUnlocked(this.match, 'slingshot'), jobs: this.match.jobs, research: this.match.research } satisfies BoardSceneData);
     // T-011: se guarda al ocultar o cerrar la pestana, y al salir al menu de inicio, que pasa a la portada.
     const onSave = () => this.saveGame();
     // T-019: la escena de portada arranca ya en el sitio al que se vuelve (la portada o, desde la victoria, el Invernadero).
@@ -814,7 +814,7 @@ export class BoardScene extends Phaser.Scene {
     this.match = state;
     events.forEach((event) => this.showEvent(event));
     // Lo que suena (T-014) lo deciden las reglas de `cues.ts`: un disparo por planta, sin repetir lo que ya suena.
-    sfx.playCues([...combatCues(events, before), ...mineTicks(before, this.match), ...grenadeTicks(before, this.match), ...brickSteps(before, this.match), ...chernobylSteps(before, this.match), ...meltCrackles(before, this.match), ...throttleCues(before, this.match)]);
+    sfx.playCues([...combatCues(events, before), ...mineTicks(before, this.match), ...grenadeTicks(before, this.match), ...brickSteps(before, this.match), ...chernobylSteps(before, this.match), ...meltCrackles(before, this.match), ...throttleCues(before, this.match), ...slingCreaks(before, this.match)]);
 
     // Los que van a cubierto detras de un Brick (T-079) se pintan agachados.
     const covered = coveredIds(this.match.enemies);
@@ -826,8 +826,7 @@ export class BoardScene extends Phaser.Scene {
       view?.rush?.(this.match.overload);
     }
     for (const bullet of this.match.bullets) this.bulletViews.get(bullet.id)?.sync(bullet);
-    for (const bolt of this.match.bolts) this.boltViews.get(bolt.id)?.sync(bolt);
-    this.crossbowViews.forEach((view, key) => view.sync(crossbowAt(this.match, keyCell(key))));
+    this.gadgets.sync(this.match);
     for (const spit of this.match.spits) this.spitViews.get(spit.id)?.sync(spit);
     for (const verse of this.match.verses) this.verseViews.get(verse.id)?.sync(verse);
     this.mineViews.forEach((view, key) => {
@@ -955,6 +954,8 @@ export class BoardScene extends Phaser.Scene {
         continue;
       }
       const { feature } = unlock;
+      // El Tirachinas (T-111) no se presenta: se investiga. Lo ensena su tour.
+      if (feature === 'slingshot') continue;
       const id = feature === 'fireInfuse' || feature === 'iceInfuse' ? 'infuse' : feature;
       if (!items.some((item) => item.id === id)) items.push({ id });
     }
@@ -1006,8 +1007,8 @@ export class BoardScene extends Phaser.Scene {
 
   /** La regla ya esta aplicada en el estado; aqui solo se anima. */
   private showEvent(event: CombatEvent): void {
-    // Lo de Chernobyl (T-080), con el Brick que forja, y el disparo de Spotter (T-108) los anima `BossStages`; los ingenios (T-081), `DeviceStage`.
-    if (this.bossStages?.combatEvent(event) || this.devices?.combatEvent(event) || showResisted(this, this.fx, event)) return;
+    // Lo de Chernobyl (T-080), con el Brick que forja, y el disparo de Spotter (T-108) los anima `BossStages`; los ingenios (T-081), `DeviceStage`, y lo que lanzan los artilugios, `GadgetStage`.
+    if (this.gadgets.combatEvent(event, this.match) || this.bossStages?.combatEvent(event) || this.devices?.combatEvent(event) || showResisted(this, this.fx, event)) return;
     switch (event.type) {
       case 'shot': {
         const plant = this.plantViews.get(cellKey(event.cell));
@@ -1023,19 +1024,6 @@ export class BoardScene extends Phaser.Scene {
       case 'bulletGone':
         this.bulletViews.get(event.bulletId)?.vanish();
         this.bulletViews.delete(event.bulletId);
-        break;
-      // La ballesta de Ada (T-064): suelta la cuerda, el virote deja un destello en cada uno que atraviesa y se apaga.
-      case 'boltShot':
-        this.crossbowViews.get(cellKey(event.cell))?.shoot();
-        this.boltViews.set(event.bolt.id, new BoltView(this, this.fx, event.bolt, true, this.match.upgrades));
-        break;
-      case 'boltHit':
-        this.boltViews.get(event.boltId)?.pierce(event.at, event.order);
-        this.wormViews.get(event.enemyId)?.hit();
-        break;
-      case 'boltGone':
-        this.boltViews.get(event.boltId)?.vanish();
-        this.boltViews.delete(event.boltId);
         break;
       case 'bite':
         this.wormViews.get(event.enemyId)?.chomp();
@@ -1087,8 +1075,7 @@ export class BoardScene extends Phaser.Scene {
         this.mineViews.delete(key);
         this.wallViews.get(key)?.die();
         this.wallViews.delete(key);
-        this.crossbowViews.get(key)?.die();
-        this.crossbowViews.delete(key);
+        this.gadgets.remove(event.cell, 'die');
         // Un bloque del muro de hielo (T-021) roto a mordiscos o a disparos.
         this.iceViews.get(key)?.die();
         this.iceViews.delete(key);
@@ -1305,7 +1292,7 @@ export class BoardScene extends Phaser.Scene {
     this.plantViews.get(cellKey(cell))?.bitten(sown ? sown.hp / sownMaxHp(sown) : 0);
     this.mineViews.get(cellKey(cell))?.bitten();
     this.wallViews.get(cellKey(cell))?.bitten();
-    this.crossbowViews.get(cellKey(cell))?.bitten();
+    this.gadgets.at(cell)?.bitten();
     this.iceViews.get(cellKey(cell))?.bitten();
   }
 
@@ -1327,8 +1314,15 @@ export class BoardScene extends Phaser.Scene {
     this.wallViews.set(cellKey(cell), new WallView(this, this.fx, cell, wall, sprout));
   }
 
-  private addCrossbowView(cell: Cell, crossbow: Crossbow, sprout: boolean): void {
-    this.crossbowViews.set(cellKey(cell), new CrossbowView(this, this.fx, cell, crossbow, sprout, this.match.upgrades));
+  /** La vista de lo que dispara en `cell`: una disparadora o un artilugio. */
+  private firingView(cell: Cell) {
+    return this.plantViews.get(cellKey(cell)) ?? this.gadgets.at(cell);
+  }
+
+  /** La de lo que se infunde: una disparadora o el Tirachinas (T-111). */
+  private infusableView(cell: Cell) {
+    const gadget = this.gadgets.at(cell);
+    return this.plantViews.get(cellKey(cell)) ?? (gadget?.kind === 'slingshot' ? gadget : undefined);
   }
 
   /** Un gusano se colo: aviso en el camino y un temblor corto. React quita el corazon. */
@@ -1508,9 +1502,9 @@ export class BoardScene extends Phaser.Scene {
       this.ghost.setVisible(false);
     }
 
-    const plant = play.action === 'infuse' ? plantAt(this.match, cell) : null;
-    const view = plant ? this.plantViews.get(cellKey(cell)) : undefined;
-    if (!plant || !view) {
+    const piece = play.action === 'infuse' ? infusableAt(this.match, cell) : null;
+    const view = piece ? this.infusableView(cell) : undefined;
+    if (!piece || !view) {
       // En una casilla fundida (T-080) o con una puerta abierta (T-093) no se siembra, y lo dice.
       showBlocked(this.cardLabel, play.blocker, cell);
       this.emitPreview(null);
@@ -1523,7 +1517,7 @@ export class BoardScene extends Phaser.Scene {
       play.blocker === 'locked'
         ? [{ text: unlocksAt === null ? labels.infuseLater : labels.infuseFrom(unlocksAt + 1), tone: 'blocked' }]
         : play.blocker === 'has-element'
-          ? [{ text: labels.hasElement[plant.shooter.element ?? 'fire'], tone: 'blocked' }]
+          ? [{ text: labels.hasElement[infusedElement(piece) ?? 'fire'], tone: 'blocked' }]
           : play.blocker === 'insufficient-funds'
             ? [
                 { text: labels.infuse(price), tone: 'blocked' },
@@ -1544,9 +1538,9 @@ export class BoardScene extends Phaser.Scene {
   private showGhost(cell: Cell, card: CardId): void {
     const { screen, scale, cellWidth } = plantPlacement(cell);
     const element = cardElement(card);
-    if (card === 'crossbow') {
-      const look = carriedCrossbow(this.match.upgrades);
-      this.ghost.setTexture(look.texture).setOrigin(CROSSBOW_SIZE.footX / CROSSBOW_SIZE.width, look.footY).setScale(look.scaleFor(cellWidth));
+    if (isGadgetKind(card)) {
+      const look = carriedGadget(card, this.match.upgrades);
+      this.ghost.setTexture(look.texture).setOrigin(gadgetFootX(card), look.footY).setScale(look.scaleFor(cellWidth));
     } else if (element === 'shield') {
       this.ghost.setTexture(wallTexture(0)).setOrigin(WALL_SIZE.footX / WALL_SIZE.width, WALL_SIZE.footY / WALL_SIZE.height).setScale(wallScale(cellWidth));
     } else if (element) {
@@ -1577,19 +1571,19 @@ export class BoardScene extends Phaser.Scene {
       return;
     }
     const { action } = cardPlay(this.match, card, cell);
-    const before = plantAt(this.match, cell);
+    const before = infusableAt(this.match, cell);
     this.match = playCard(this.match, card, cell);
     const element = cardElement(card);
     const sown = sownAt(this.match, cell);
     let healed = false;
     if (action === 'infuse' && element && before) {
-      healed = showInfused(this, this.fx, this.plantViews.get(cellKey(cell)), this.match, cell, before, element);
+      healed = showInfused(this, this.fx, this.infusableView(cell), this.match, cell, before, element);
     } else if (sown?.kind === 'mine') {
       this.addMineView(cell, sown, true);
     } else if (sown?.kind === 'wall') {
       this.addWallView(cell, sown, true);
-    } else if (sown?.kind === 'crossbow') {
-      this.addCrossbowView(cell, sown, true);
+    } else if (isGadget(sown)) {
+      this.gadgets.add(this.match, cell, sown, true);
     } else if (sown?.kind === 'shooter') {
       this.addPlantView(cell, sown, true);
     }
@@ -1661,7 +1655,7 @@ export class BoardScene extends Phaser.Scene {
   private plantCellAtScreen(x: number, y: number): Cell | null {
     let best: string | null = null;
     let bestFootY = -Infinity;
-    for (const [key, view] of [...this.plantViews, ...this.crossbowViews]) {
+    for (const [key, view] of [...this.plantViews, ...this.gadgets.views]) {
       const footY = view.foot().y;
       if (footY > bestFootY && view.contains(x, y)) {
         best = key;
@@ -1670,7 +1664,7 @@ export class BoardScene extends Phaser.Scene {
     }
     if (best) return keyCell(best);
     const cell = this.cellAtScreen(x, y);
-    return cell && (plantAt(this.match, cell) || crossbowAt(this.match, cell)) ? cell : null;
+    return cell && isFiringPiece(sownAt(this.match, cell)) ? cell : null;
   }
 
   private setCursor(cursor: string): void {
@@ -1752,7 +1746,7 @@ export class BoardScene extends Phaser.Scene {
     const drag = this.drag;
     if (!drag) return;
     const to = drag.over;
-    const toView = to ? this.plantViews.get(cellKey(to)) : undefined;
+    const toView = to ? (drag.kind === 'element' ? this.infusableView(to) : this.plantViews.get(cellKey(to))) : undefined;
     if (!to || !toView) {
       // Casilla vacia o fuera del tablero: soltar ahi no hace nada.
       drag.view.hover(null, null);
@@ -1787,7 +1781,7 @@ export class BoardScene extends Phaser.Scene {
    */
   private refreshElementDragHover(drag: PlantDrag, to: Cell, labelAt: { x: number; y: number }): void {
     const play = elementInfusion(this.match, drag.from, to);
-    const plant = plantAt(this.match, to);
+    const piece = infusableAt(this.match, to);
     const extra = play.multiplier > 1 ? `×${play.multiplier} = ${play.cost}` : `${play.cost}`;
     const labels = text().board;
     const wall = wallAt(this.match, drag.from) !== null;
@@ -1802,7 +1796,7 @@ export class BoardScene extends Phaser.Scene {
       const reason = unlocksAt === null ? labels.infuseLater : labels.infuseFrom(unlocksAt + 1);
       drag.view.hover(to, 'blocked', [{ text: reason, tone: 'blocked' }], labelAt);
     } else if (play.blocker === 'has-element') {
-      drag.view.hover(to, 'blocked', [{ text: labels.hasElement[plant?.shooter.element ?? 'fire'], tone: 'blocked' }], labelAt);
+      drag.view.hover(to, 'blocked', [{ text: labels.hasElement[(piece && infusedElement(piece)) ?? 'fire'], tone: 'blocked' }], labelAt);
     } else if (play.blocker === 'insufficient-funds') {
       drag.view.hover(
         to,
@@ -1865,14 +1859,14 @@ export class BoardScene extends Phaser.Scene {
       this.returnDrag(drag);
       return;
     }
-    const before = plantAt(this.match, to) as Plant;
+    const before = infusableAt(this.match, to) as Infusable;
     this.match = infuseWithElement(this.match, drag.from, to);
     const fromKey = cellKey(drag.from);
     this.mineViews.get(fromKey)?.consume();
     this.mineViews.delete(fromKey);
     this.wallViews.get(fromKey)?.consume();
     this.wallViews.delete(fromKey);
-    const toView = this.plantViews.get(cellKey(to));
+    const toView = this.infusableView(to);
     if (toView) drag.view.dropInto(toView.foot(), plantPlacement(to).cellWidth);
     else drag.view.poof();
     const healed = showInfused(this, this.fx, toView, this.match, to, before, element);
@@ -2108,13 +2102,13 @@ export class BoardScene extends Phaser.Scene {
    * el toque en su destino.
    */
   private startRelocation(cell: Cell, at: { x: number; y: number }, pointerId: number | null): void {
-    const plant = plantAt(this.match, cell);
-    const view = this.plantViews.get(cellKey(cell)) ?? this.crossbowViews.get(cellKey(cell));
-    if (!view || relocateSourceBlocker(this.match, cell) !== null) return;
+    const piece = sownAt(this.match, cell);
+    const view = this.firingView(cell);
+    if (!view || !isFiringPiece(piece) || relocateSourceBlocker(this.match, cell) !== null) return;
     const { cellWidth } = plantPlacement(cell);
     const foot = view.foot();
     const grab = pointerId === null ? { x: 0, y: 0 } : { x: (foot.x - at.x) / cellWidth, y: (foot.y - at.y) / cellWidth };
-    const carried = new FusionDragView(this, this.fx, plant ? carriedShooter(plant.shooter) : carriedCrossbow(this.match.upgrades), foot, cellWidth);
+    const carried = new FusionDragView(this, this.fx, piece.kind === 'shooter' ? carriedShooter(piece.shooter) : carriedGadget(piece.kind, this.match.upgrades, piece.kind === 'slingshot' ? piece.element : null), foot, cellWidth);
     view.setLifted(true);
     this.relocation = { from: cell, view: carried, grab, cellWidth, over: null, pointerId, press: { ...at }, dragging: false };
     this.highlight.setVisible(false);
@@ -2187,18 +2181,17 @@ export class BoardScene extends Phaser.Scene {
     const before = this.match;
     this.match = relocatePlant(this.match, r.from, to);
     const fromKey = cellKey(r.from);
-    const fromView = this.plantViews.get(fromKey) ?? this.crossbowViews.get(fromKey);
+    this.plantViews.get(fromKey)?.uproot();
     this.plantViews.delete(fromKey);
-    this.crossbowViews.delete(fromKey);
-    fromView?.uproot();
+    this.gadgets.remove(r.from, 'uproot');
     const moved = sownAt(this.match, to);
     const { screen, cellWidth } = plantPlacement(to);
     r.view.dropInto(screen, cellWidth);
-    if (moved?.kind === 'crossbow') this.addCrossbowView(to, moved, true);
+    if (isGadget(moved)) this.gadgets.add(this.match, to, moved, true);
     else if (moved?.kind === 'shooter') this.addPlantView(to, moved, true);
     this.fx.groundRing(screen.x, screen.y, cellWidth, cellWidth * 0.32, LOOK.powerColors.relocate, entityDepth(screen.y) - 0.4, 380, 0.85);
     this.fx.leaves(screen.x, screen.y - cellWidth * 0.4, 6);
-    this.fx.floatText(relocateTexts(before, to).done, screen.x, screen.y - cellWidth * 1.05, LOOK.fusedText);
+    this.fx.floatText(relocateTexts(before, to, moved?.kind === 'slingshot').done, screen.x, screen.y - cellWidth * 1.05, LOOK.fusedText);
     // Llega curada (T-022): lo que gano sube un poco despues, en verde.
     showHealed(this, this.fx, to, (moved?.hp ?? 0) - (sownAt(before, r.from)?.hp ?? 0));
     this.cancelPower();
@@ -2213,15 +2206,14 @@ export class BoardScene extends Phaser.Scene {
     if (!r) return;
     this.relocation = null;
     this.setCursor('default');
-    const key = cellKey(r.from);
-    const view = this.plantViews.get(key) ?? this.crossbowViews.get(key);
+    const view = this.firingView(r.from);
     if (!view) {
       r.view.poof();
       return;
     }
     r.view.returnTo(view.foot(), plantPlacement(r.from).cellWidth, () => {
       // Si mientras volvia se murio o se volvio a coger, no hay nada que devolver.
-      if ((this.plantViews.get(key) ?? this.crossbowViews.get(key)) === view && !sameCell(this.relocation?.from ?? null, r.from)) view.setLifted(false);
+      if (this.firingView(r.from) === view && !sameCell(this.relocation?.from ?? null, r.from)) view.setLifted(false);
     });
   }
 
@@ -2268,7 +2260,7 @@ export class BoardScene extends Phaser.Scene {
     sown('plant', this.plantViews);
     sown('mine', this.mineViews);
     sown('wall', this.wallViews);
-    sown('crossbow', this.crossbowViews);
+    hits.push(...this.gadgets.touched(x, y));
     sown('ice', this.iceViews);
     for (const [id, view] of this.wormViews) if (view.contains(x, y)) hits.push({ target: { kind: 'enemy', id }, footY: view.ground().y });
     if (this.omen?.contains(x, y)) hits.push({ target: { kind: 'omen' }, footY: perspective.toScreen(OMEN_SPOT).y });
@@ -2299,7 +2291,7 @@ export class BoardScene extends Phaser.Scene {
       drawCell(this.pickedMark, cell, LOOK.pickedColor, 0.22, 4);
       this.plantViews.get(cellKey(cell))?.beckon();
       this.wallViews.get(cellKey(cell))?.beckon();
-      this.crossbowViews.get(cellKey(cell))?.beckon();
+      this.gadgets.at(cell)?.beckon();
     }
     this.emitPlantPanel();
     if (cell) this.emitAction({ type: 'pick' });
@@ -2327,16 +2319,15 @@ export class BoardScene extends Phaser.Scene {
     if (this.defeated || this.won || !cell) return;
     const refund = uprootRefund(this.match, cell);
     if (refund === null) return;
-    // La ballesta (T-064) no se arranca: se desmonta, con su sonido; la regla es la misma (BA-04).
-    const gadget = crossbowAt(this.match, cell) !== null;
+    // Un artilugio (T-064) no se arranca: se desmonta, con su sonido; la regla es la misma (BA-04).
+    const gadget = isGadget(sownAt(this.match, cell));
     this.match = uprootSown(this.match, cell);
     const key = cellKey(cell);
     this.plantViews.get(key)?.pullOut();
     this.plantViews.delete(key);
     this.wallViews.get(key)?.pullOut();
     this.wallViews.delete(key);
-    this.crossbowViews.get(key)?.pullOut();
-    this.crossbowViews.delete(key);
+    this.gadgets.remove(cell, 'pullOut');
     this.pickPlant(null);
     this.balanceGained();
     this.coinsFrom(refund, { x: cell.col + 0.5, y: cell.lane + 0.5 }, LOOK.uprootCoinDelayMs);
@@ -2347,7 +2338,7 @@ export class BoardScene extends Phaser.Scene {
   private emitPlantPanel(): void {
     const cell = this.picked;
     const key = cell ? cellKey(cell) : '';
-    const view = this.plantViews.get(key) ?? this.wallViews.get(key) ?? this.crossbowViews.get(key);
+    const view = this.plantViews.get(key) ?? this.wallViews.get(key) ?? (cell ? this.gadgets.at(cell) : undefined);
     const panel = cell && view ? plantPanelOf(this.match, cell, view.foot(), (x, y) => this.worldToPage(x, y)) : null;
     const shown = panel ? JSON.stringify(panel) : '';
     if (shown === this.panelKey) return;

@@ -7,6 +7,7 @@ import type { Bullet, Enemy, EnemyKind, Spit, Verse } from './combat';
 import type { Bolt } from './gadgets';
 import type { StatusEffect } from './immunity';
 import type { MineElement } from './plants';
+import type { Pod, PodHit } from './pods';
 
 /** Lo que paso durante un paso. La vista lo anima; la regla ya esta aplicada en el estado. */
 export type CombatEvent =
@@ -29,6 +30,10 @@ export type CombatEvent =
   | { readonly type: 'boltHit'; readonly boltId: number; readonly enemyId: number; readonly damage: number; readonly order: number; readonly at: BoardPoint }
   /** El virote desaparece: atraveso a todos los que podia o salio del tablero. */
   | { readonly type: 'boltGone'; readonly boltId: number }
+  /** El Tirachinas (T-111) lanza una vaina; ya en `MatchState.pods`. */
+  | { readonly type: 'podLaunched'; readonly cell: Cell; readonly pod: Pod }
+  /** La vaina revienta en `at`. `hits`, a quien alcanzo y lo que le quito, su blanco el primero; vacio si ahi ya no habia nadie. */
+  | { readonly type: 'podBurst'; readonly podId: number; readonly at: BoardPoint; readonly element: MineElement | null; readonly hits: readonly PodHit[] }
   | { readonly type: 'bite'; readonly enemyId: number; readonly cell: Cell }
   /** Un escupidor escupe (T-007): el escupitajo nace en su centro. */
   | { readonly type: 'spat'; readonly enemyId: number; readonly spit: Spit }

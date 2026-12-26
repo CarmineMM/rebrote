@@ -7,7 +7,7 @@
  * Lo que no se pierde al acabar la partida (jefes vencidos) va aparte, en `progress.ts` (T-017, ADR-0014).
  * Sin almacen, se usa el del jugador activo (`profiles.store()`).
  */
-import { BOARD, CROSSBOW, ENEMIES, LIMITS, LIVES } from './config/balance';
+import { BOARD, CROSSBOW, ENEMIES, LIMITS, LIVES, SLINGSHOT } from './config/balance';
 import type { Burn, Enemy, Hop, Jump, Recital, Slow, Statue } from './core/combat';
 import { isStatusEffect } from './core/immunity';
 import type { Retreat } from './core/morrisRetreat';
@@ -26,11 +26,13 @@ import { isNap } from './core/nap';
 import { fightsFromRoofs, isPerch, isRoofFight } from './core/roofFight';
 import { isThrottle } from './core/throttle';
 import { boltCapacity } from './core/gadgets';
+import { slingshotMaxHp } from './core/slingshot';
 import { chargesAt, isLevelOf, isPowerId } from './core/powers';
 import { isCaltropsList, isWheelList } from './core/devices';
 import { fightsAtDoors, isDoorFight } from './core/doorFight';
 import { isDoorList } from './core/doors';
 import { isFeature } from './core/rounds';
+import type { ElementType } from './core/plants';
 import { sleepsOnBoard } from './core/sleepers';
 import { smelts, type Guard, type Smelter } from './core/smelter';
 import type { Tide } from './core/tide';
@@ -85,9 +87,10 @@ export const SAVE_KEY = 'partida';
  * sus virotes (`Bolt.power`), y lo que duran enteros los abrojos (`Caltrops.fullMs`). La 41 (T-106), A toda marcha en marcha
  * (`MatchState.throttle`) y su hueco en el panel. La 42 (T-108), la casilla a la que apunta Spotter (`Enemy.aim`). La 43 (T-110), Blaster:
  * su turno en las azoteas (`Enemy.roof`; antes de su combate, `RoundState.roof`) y lo que duerme (`Plant.napMs`, `Crossbow.napMs`); el
- * brote 11 deja de estar en preparacion: con ella se descartan tambien las del brote 11 sin jefe.
+ * brote 11 deja de estar en preparacion: con ella se descartan tambien las del brote 11 sin jefe. La 44 (T-111), el Tirachinas montado
+ * (`Slingshot` en `MatchState.plants`), sus vainas en vuelo (`MatchState.pods`) y sus mejoras (`Upgrades.fork`, `Upgrades.vine`).
  */
-export const SAVE_VERSION = 43;
+export const SAVE_VERSION = 44;
 
 export interface SavedGame {
   readonly version: number;
@@ -281,10 +284,11 @@ function isSown(value: unknown): value is Sown {
   if (!isRecord(value) || !isNumber(value.hp) || value.hp <= 0) return false;
   if (value.kind === 'mine') return isMineElement(value.element) && isNullOr(value.fuseMs, isNumber);
   if (value.kind === 'wall') return true;
-  // La ballesta (T-064): su vida, que no pasa de la entera, y su recarga.
   if (value.boost !== undefined && !isBoost(value.boost)) return false;
   if (value.napMs !== undefined && !isNap(value.napMs)) return false;
+  // La ballesta (T-064) y el Tirachinas (T-111): su vida, que no pasa de la entera, y su recarga. El segundo, ademas, su nivel y su elemento.
   if (value.kind === 'crossbow') return value.hp <= CROSSBOW.hp && isNumber(value.reloadMs);
+  if (value.kind === 'slingshot') return isBaseLevel(value.level) && isNullOr(value.element, isElement) && value.hp <= slingshotMaxHp({ element: value.element as ElementType | null }) && isNumber(value.reloadMs);
   if (value.kind === 'ice') return isNumber(value.ms) && value.ms > 0 && isNumber(value.maxHp) && value.maxHp >= value.hp;
   if (value.kind !== 'shooter' || !isNumber(value.reloadMs) || !isInt(value.spent, 0) || !isRecord(value.shooter)) return false;
   const { shooter } = value;
@@ -348,6 +352,10 @@ const isBolt = (value: unknown): boolean =>
   value.hits.length < boltCapacity() &&
   (value.power === undefined || isNumber(value.power)) &&
   value.hits.every((id) => isInt(id, 0));
+
+/** Vaina del Tirachinas (T-111): de donde salio, donde cae, a quien sigue y lo que le queda de vuelo. */
+const isPod = (value: unknown): boolean =>
+  isProjectile(value) && isNumber(value.from) && isNullOr(value.target, (id) => isInt(id, 0)) && isNumber(value.ms) && value.ms > 0 && value.ms <= SLINGSHOT.flightMs && isNullOr(value.effect, isBulletEffect);
 
 /** Granada del poder (T-021): su casilla, lo que le queda de vuelo y de mecha. */
 const isGrenade = (value: unknown): boolean =>
@@ -428,7 +436,7 @@ function isRound(value: unknown, outbreak: OutbreakId): boolean {
 
 export function isMatchState(value: unknown): value is MatchState {
   if (!isRecord(value)) return false;
-  const { plants, enemies, bullets, bolts, spits, verses, grenades } = value;
+  const { plants, enemies, bullets, bolts, pods, spits, verses, grenades } = value;
   return (
     isOutbreakId(value.outbreak) &&
     isInt(value.balance, 0) &&
@@ -444,6 +452,8 @@ export function isMatchState(value: unknown): value is MatchState {
     bullets.every((bullet) => isProjectile(bullet) && isNullOr(bullet.effect, isBulletEffect)) &&
     Array.isArray(bolts) &&
     bolts.every(isBolt) &&
+    Array.isArray(pods) &&
+    pods.every(isPod) &&
     Array.isArray(spits) &&
     spits.every((spit) => isProjectile(spit) && isEnemyKind(spit.by)) &&
     Array.isArray(verses) &&

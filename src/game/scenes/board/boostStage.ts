@@ -1,6 +1,6 @@
 /**
  * El impulso de recolocar y lo que se cura, en la escena del tablero (T-105). `BoostStage` pinta desde el estado lo impulsado
- * (`Plant.boost`, `Crossbow.boost`), tambien al recrear la escena: un halo a los pies, un arco en el suelo que se vacia con lo
+ * (`FiringPiece.boost`), tambien al recrear la escena: un halo a los pies, un arco en el suelo que se vacia con lo
  * que le queda y chispas que suben; dorado si solo da cadencia y naranja si tambien da dano. Al llegar, un fogonazo y
  * "¡Impulsada!"; al acabarse, se apaga. `showHealed` sube en verde lo que cura recolocar, fusionar o infundir.
  *
@@ -12,12 +12,13 @@ import * as Phaser from 'phaser';
 import { RELOCATE } from '../../config/balance';
 import type { Cell } from '../../core/board';
 import type { Boost } from '../../core/boost';
-import { infusedPlant, plantAt, type MatchState, type Plant } from '../../core/match';
-import { plantMaxHp, type ElementType } from '../../core/plants';
+import { isFiringPiece } from '../../core/gadgets';
+import { infusableAt, infusedPiece, sownMaxHp, type Infusable, type MatchState } from '../../core/match';
+import type { ElementType } from '../../core/plants';
 import { text } from '../../../i18n';
 import type { Effects } from '../../view/effects';
 import { entityDepth } from '../../view/layout';
-import { plantPlacement, type PlantView } from '../../view/plantView';
+import { plantPlacement } from '../../view/plantView';
 import { TEX } from '../../view/textures';
 import { LOOK } from './look';
 import type { BoardLabel } from '../../view/boardMarks';
@@ -51,15 +52,20 @@ export function showHealed(scene: Phaser.Scene, fx: Effects, cell: Cell, hp: num
   });
 }
 
+/** La vista de lo que se infunde: la disparadora o el Tirachinas (T-111). `hpRatio`, la vida con que queda. */
+export interface InfusableView {
+  infuse(element: ElementType, hpRatio: number): void;
+}
+
 /**
- * La planta de `cell`, que era `before`, recien infundida con `element` en `match`: su animacion y, con la pasiva de la mesa,
+ * La pieza de `cell`, que era `before`, recien infundida con `element` en `match`: su animacion y, con la pasiva de la mesa,
  * lo que se curo. Dice si se curo algo, para que suene.
  */
-export function showInfused(scene: Phaser.Scene, fx: Effects, view: PlantView | undefined, match: MatchState, cell: Cell, before: Plant, element: ElementType): boolean {
-  const after = plantAt(match, cell);
+export function showInfused(scene: Phaser.Scene, fx: Effects, view: InfusableView | undefined, match: MatchState, cell: Cell, before: Infusable, element: ElementType): boolean {
+  const after = infusableAt(match, cell);
   if (!after) return false;
-  const healed = after.hp - infusedPlant(before, element).hp;
-  view?.infuse(element, after.hp / plantMaxHp(after.shooter));
+  const healed = after.hp - infusedPiece(before, element).hp;
+  view?.infuse(element, after.hp / sownMaxHp(after));
   showHealed(scene, fx, cell, healed);
   return healed > 0;
 }
@@ -80,6 +86,8 @@ class BoostAura {
     cell: Cell,
     boost: Boost,
     arriving: boolean,
+    /** Es el Tirachinas (T-111): el rotulo, en masculino. */
+    private readonly he: boolean,
   ) {
     const { screen, cellWidth } = plantPlacement(cell);
     this.at = screen;
@@ -141,7 +149,7 @@ class BoostAura {
     this.halo.setScale(0);
     this.scene.tweens.add({ targets: this.halo, displayWidth: w * BOOST_LOOK.halo.width, displayHeight: w * BOOST_LOOK.halo.height, duration: 420, ease: 'Back.Out' });
     this.scene.time.delayedCall(BOOST_LOOK.textDelayMs, () => {
-      this.fx.floatText(text().board.boosted, x, y - w * 1.05, BOOST_LOOK.text);
+      this.fx.floatText(text().board.boosted(this.he), x, y - w * 1.05, BOOST_LOOK.text);
       this.fx.groundRing(x, y, w * 1.3, w * 0.42, this.tint, depth - 0.4, 460, 0.9);
       this.fx.glow(x, y - w * 0.45, w * 1.2, this.tint, depth + 0.7, 380);
       this.fx.sparkles(x, y - w * 0.45, 8);
@@ -178,13 +186,13 @@ export class BoostStage {
     const lit = new Set<string>();
     match.plants.forEach((row, lane) =>
       row.forEach((sown, col) => {
-        const boost = sown && (sown.kind === 'shooter' || sown.kind === 'crossbow') ? sown.boost : undefined;
+        const boost = isFiringPiece(sown) ? sown.boost : undefined;
         if (!boost) return;
         const key = cellKey({ lane, col });
         lit.add(key);
         const aura = this.auras.get(key);
         if (aura) aura.sync(boost);
-        else this.auras.set(key, new BoostAura(this.scene, this.fx, keyCell(key), boost, arriving));
+        else this.auras.set(key, new BoostAura(this.scene, this.fx, keyCell(key), boost, arriving, sown?.kind === 'slingshot'));
       }),
     );
     for (const [key, aura] of this.auras) {

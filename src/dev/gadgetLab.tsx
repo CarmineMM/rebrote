@@ -1,7 +1,7 @@
 /**
  * Galeria de artilugios (T-064): `npm run dev` y abrir `/proposals/artilugios.html`. Las tres propuestas de la ballesta de Ada
- * (BA-09) y, desde T-081, las de sus ingenios (IG-09): dos ruedas dentadas y dos abrojos (`deviceLabStage.ts`), para que
- * Carmine elija.
+ * (BA-09), desde T-081 las de sus ingenios (IG-09): dos ruedas dentadas y dos abrojos (`deviceLabStage.ts`) y, desde T-111, las tres del
+ * Tirachinas (TI-05, `slingshotLabStage.ts`).
  *
  * No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en español sin `src/i18n/`. Es Canvas 2D con
  * `requestAnimationFrame`, sin Phaser: los pintores son los del juego (`crossbowArt.ts`) y la cuerda se ve con los mismos
@@ -27,6 +27,8 @@ import {
 } from './gadgetLabStage';
 import { CALTROP_DESIGNS, WHEEL_DESIGNS, type CaltropDesign, type WheelDesign } from '../game/view/deviceArt';
 import { CALTROP_PROPOSALS, WHEEL_PROPOSALS, createDeviceArt, drawCaltropsField, drawWheelLane, drawWheelShowcase, type DeviceArt } from './deviceLabStage';
+import { SLINGSHOT_DESIGNS, type SlingshotDesign } from '../game/view/slingshotArt';
+import { SLINGSHOT_PROPOSALS, createSlingshotArt, drawSlingshotBoard, drawSlingshotShowcase, drawSlingshotStrip, type SlingshotLabArt } from './slingshotLabStage';
 import './shooterLab.css';
 import './gadgetLab.css';
 
@@ -70,6 +72,27 @@ type Registered = (art: LabArt, t: number, smooth: boolean) => void;
 /** Lo de los ingenios (T-081) se pinta una vez, aparte de lo de la ballesta. */
 let deviceArt: DeviceArt | null = null;
 const devices = (): DeviceArt => (deviceArt ??= createDeviceArt());
+
+/** Lo del Tirachinas (T-111), tambien aparte. */
+let slingshotArt: SlingshotLabArt | null = null;
+const slingshots = (): SlingshotLabArt => (slingshotArt ??= createSlingshotArt());
+
+/** Una propuesta del Tirachinas (TI-05): su vitrina lanzando, con otro elemento en cada recarga, y sus fotogramas quietos. */
+function SlingshotCard({ design, register }: { design: SlingshotDesign; register: (painter: Registered) => () => void }) {
+  const p = SLINGSHOT_PROPOSALS[design];
+  const showcase = useRef<Painter>((ctx, _art, w, h, t) => drawSlingshotShowcase(ctx, slingshots(), design, w, h, t)).current;
+  const strip = useRef<Painter>((ctx, _art, w, h, t) => drawSlingshotStrip(ctx, slingshots(), design, w, h, t)).current;
+  return (
+    <article className="gl-card">
+      <h3>
+        <span className="gl-letter">{p.letter}</span> {p.name}
+      </h3>
+      <LabCanvas width={380} height={290} paint={showcase} register={register} />
+      <p>{p.about}</p>
+      <LabCanvas width={380} height={170} paint={strip} register={register} />
+    </article>
+  );
+}
 
 /** Una propuesta de la rueda (IG-09): su vitrina, girando, y un carril con una disparadora y tres gusanos. */
 function WheelCard({ design, register }: { design: WheelDesign; register: (painter: Registered) => () => void }) {
@@ -170,6 +193,8 @@ function GadgetLab() {
   const small = boardSize(SMALL_CELL, CROSSBOW_DESIGNS.length);
   const boardPaint = useRef<Painter>((ctx, art, w, h, t, s) => drawBoard(ctx, art, BOARD_CELL, w, h, t, s)).current;
   const smallPaint = useRef<Painter>((ctx, art, w, h, t, s) => drawBoard(ctx, art, SMALL_CELL, w, h, t, s, false)).current;
+  const slingBoard = useRef<Painter>((ctx, art, w, h, t) => drawSlingshotBoard(ctx, slingshots(), art, BOARD_CELL, w, h, t)).current;
+  const slingSmall = useRef<Painter>((ctx, art, w, h, t) => drawSlingshotBoard(ctx, slingshots(), art, SMALL_CELL, w, h, t)).current;
   const silhouettePaint = useRef<Painter>((ctx, art, w, h) => drawSilhouettes(ctx, art, w, h)).current;
   const projectilePaint = useRef<Painter>((ctx, art, w, h, t) => drawProjectiles(ctx, art, w, h, t)).current;
 
@@ -177,7 +202,7 @@ function GadgetLab() {
     <div className="lab gl-page">
       <header className="lab-bar">
         <h1>
-          Artilugios <span>la ballesta de Ada (T-064, BA-09) y sus ingenios (T-081, IG-09), solo desarrollo</span>
+          Artilugios <span>el Tirachinas (T-111, TI-05), la ballesta de Ada (T-064, BA-09) y sus ingenios (T-081, IG-09), solo desarrollo</span>
         </h1>
         <div className="lab-tools">
           <button className={paused ? 'is-on' : ''} onClick={() => setPaused(!paused)}>
@@ -195,8 +220,27 @@ function GadgetLab() {
       </header>
 
       <main className="gl-main">
+        <section id="tirachinas">
+          <h2>El Tirachinas de Ada y Patty (T-111, TI-05): elegida la a)</h2>
+          <p className="gl-hint">
+            Lanza una vaina en arco cada 3,2 s. Al soltar, la liana queda floja; mientras recarga le crece otra vaina y se estira. En cada recarga de la
+            vitrina cambia de elemento: normal, fuego, hielo y escudo. Abajo, quietos, sus fotogramas (el sexto, cuando no puede lanzar porque lo tienen
+            pegado) y los tres elementos.
+          </p>
+          <div className="gl-cards">
+            {SLINGSHOT_DESIGNS.map((design) => (
+              <SlingshotCard key={design} design={design} register={register} />
+            ))}
+          </div>
+          <p className="gl-hint">En el tablero, a 120 px por casilla y a {SMALL_CELL} (568 × 320). De arriba abajo: a, b y c.</p>
+          <div className="gl-row">
+            <LabCanvas width={BOARD_CELL * 9} height={BOARD_CELL * 3.2} paint={slingBoard} register={register} />
+            <LabCanvas width={SMALL_CELL * 9} height={SMALL_CELL * 3.2} paint={slingSmall} register={register} />
+          </div>
+        </section>
+
         <section>
-          <h2>Vitrina</h2>
+          <h2>Vitrina de la ballesta</h2>
           <p className="gl-hint">
             Recarga de {String(SHOW.reload).replace('.', ',')} s: la cuerda se tensa a saltos con los fotogramas del juego (abajo, quietos), el virote
             cae en la canal al acabar y al disparar la cuerda vuelve de golpe.
@@ -267,6 +311,7 @@ function GadgetLab() {
       </main>
 
       <footer className="lab-notes">
+        <p className="lab-ask">TI-05 (T-111): Carmine eligió la a), la rama en la caja (26 dic 2026); las otras se quedan aquí de referencia (`SLINGSHOT_DESIGN` en `slingshotArt.ts`).</p>
         <p className="lab-ask">
           BA-09: Carmine eligió la a), el trípode (14 dic 2026), que va al juego con sus fotogramas de la cuerda; las otras se quedan aquí de referencia.
         </p>

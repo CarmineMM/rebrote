@@ -1,7 +1,7 @@
 /**
  * Panel de nivel de la planta seleccionada (T-003, `LevelPanel`): su medallita y nivel, lo que suma ese nivel, el boton
- * para subir con su precio ("x3 = 225" con varios canones) y, desde T-046, el de arrancar, que pide un segundo toque. La
- * ballesta de Ada (T-064) dice el nivel de su cuerda y su virote y se desmonta con el mismo boton.
+ * para subir con su precio ("x3 = 225" con varios canones) y, desde T-046, el de arrancar, que pide un segundo toque. Los
+ * artilugios (T-064, T-111) dicen el nivel de sus dos mejoras y se desmontan con el mismo boton.
  * Flota junto a la planta (`levelPanelPlace.ts`).
  *
  * Si el siguiente nivel da premio (5, 10, 15 y 20), lo anuncia en dorado con lo que suma. Dormida por Blaster (T-110), dice lo que le
@@ -89,8 +89,8 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
     '--arrow': `${place?.arrow ?? 0}px`,
   } as CSSProperties;
   const wall = panel.subject === 'wall';
-  // La ballesta de Ada (T-064): no sube de nivel (de momento) y se desmonta en vez de arrancarse (BA-04).
-  const gadget = panel.subject === 'crossbow';
+  // Un artilugio (T-064, T-111): no sube de nivel y se desmonta en vez de arrancarse (BA-04).
+  const gadget = panel.subject === 'crossbow' || panel.subject === 'slingshot' ? panel.subject : null;
   const remove = gadget
     ? { label: t.level.dismantle, ask: t.level.dismantleConfirm, again: t.level.dismantleAgain, title: t.level.dismantleTitle }
     : { label: t.level.uproot, ask: t.level.uprootConfirm, again: t.level.uprootAgain, title: t.level.uprootTitle };
@@ -101,13 +101,13 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
       className={`level-panel is-${place?.side ?? 'above'}${levelUp ? '' : ' is-uproot-only'}`}
       style={style}
       role="group"
-      aria-label={wall ? t.level.wallAria : gadget ? t.level.crossbow : t.level.aria(level)}
+      aria-label={wall ? t.level.wallAria : gadget ? t.level[gadget] : t.level.aria(level)}
     >
       <div className="level-panel-title">
         {wall || gadget ? (
           <>
-            <CardIcon card={gadget ? 'crossbow' : 'shield'} />
-            <span>{gadget ? t.level.crossbow : t.level.wall}</span>
+            <CardIcon card={gadget ?? 'shield'} />
+            <span>{gadget ? t.level[gadget] : t.level.wall}</span>
           </>
         ) : (
           <>
@@ -122,9 +122,9 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
           </>
         )}
       </div>
-      {panel.napSeconds !== null && <p className="level-panel-nap">{t.level.napping(panel.napSeconds, levelUp?.affordable === true && levelUp.cost !== null)}</p>}
+      {panel.napSeconds !== null && <p className="level-panel-nap">{t.level.napping(panel.napSeconds, levelUp?.affordable === true && levelUp.cost !== null, gadget === 'slingshot')}</p>}
       {levelUp && <LevelUpPart level={level} levelUp={levelUp} />}
-      {panel.upgradeLevels && <p className="level-panel-stats">{t.info.crossbow.levels(panel.upgradeLevels.cord, panel.upgradeLevels.bolt)}</p>}
+      {gadget && panel.upgradeLevels && <p className="level-panel-stats">{t.info[gadget].levels(...panel.upgradeLevels)}</p>}
       {uproot !== null && (
         <button
           type="button"
@@ -219,7 +219,7 @@ function LevelUpPart({ level, levelUp }: { level: number; levelUp: LevelUpPanel 
   );
 }
 
-/** Dibujo del boton de desmontar la ballesta (T-064): una llave inglesa de laton que se afloja girando. */
+/** Dibujo del boton de desmontar un artilugio (T-064): una llave inglesa de laton que se afloja girando. */
 function DismantleIcon() {
   return (
     <svg className="uproot-icon" viewBox="0 0 24 24" aria-hidden="true">

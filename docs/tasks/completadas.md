@@ -113,6 +113,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-108 | [Tropas] Spotter: la que dispara de lejos y su línea de luz | Completada (26 dic 2026, 0.37.2) | M | Ninguna | Ninguna (SP-01 a SP-03 cerradas) |
 | T-109 | [Brote] Brote 11, Blaster, en preparación: sus ocho rondas | Completada (26 dic 2026, 0.37.5) | M | T-108 | Ninguna (BL-01 a BL-04 cerradas) |
 | T-110 | [Brote] El jefe del brote 11: Blaster, el duelo de azoteas | Completada (26 dic 2026, 0.38.0) | L | T-108, T-109 | Ninguna (BL-05 a BL-11 cerradas) |
+| T-111 | [Artilugios] El Tirachinas: la regla, la carta y el aspecto | Completada (26 dic 2026, 0.39.0) | L | Ninguna | Ninguna (TI-01 a TI-05 cerradas) |
 
 ## Orden en que se hicieron
 

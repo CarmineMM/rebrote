@@ -7,7 +7,8 @@ import type { Cell } from './board';
 import type { MatchState, Mine, Sown } from './match';
 import { fireRateMultiplier, impactMultiplier, plantMaxHp, type MineElement, type Shooter } from './plants';
 import { compoundGrowth } from './levels';
-import { boltPierces, boltReach, createBolt, crossbowStats, gadgetMaxHp, movedBolt, type Bolt } from './gadgets';
+import { boltPierces, boltReach, createBolt, crossbowStats, gadgetMaxHp, isGadget, movedBolt, type Bolt } from './gadgets';
+import { flyPods, launchPods } from './pods';
 import { bittenColumn, firstSownInPath, hopLanding, isShield, rangedColumn, waveReach } from './lanePath';
 import { seedDamage, takeCover } from './cover';
 import { stepSnipe } from './snipe';
@@ -362,7 +363,7 @@ export function poemDamage(): number {
 function sownFullHp(sown: Sown): number {
   if (sown.kind === 'shooter') return plantMaxHp(sown.shooter);
   if (sown.kind === 'ice') return sown.maxHp;
-  if (sown.kind === 'crossbow') return gadgetMaxHp(sown);
+  if (isGadget(sown)) return gadgetMaxHp(sown);
   return sown.kind === 'mine' ? MINE.hp : SHIELD.wallHp;
 }
 
@@ -928,6 +929,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     if (moved) bolts.push(moved);
     else events.push({ type: 'boltGone', boltId: bolt.id });
   }
+  // Vainas del Tirachinas (T-111): siguen a su blanco y revientan al caer, en una zona de su carril.
+  const pods = flyPods(state.pods, dtMs, enemies, fall, immuneTo, events);
   // Sin su jefe (T-008, T-026), sus copias y los demas se desconectan: la partida esta ganada. Nadie deja copia, y los
   // versos en vuelo se deshacen. Igual al tumbar la estatua dormida (T-061): la ronda se acaba y ella sigue ahi.
   let flying: Verse[] = [...verses, ...sung];
@@ -996,8 +999,9 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     }),
   );
 
+  pods.push(...launchPods(state, plants, alive, dtMs, newId, events));
   const round = toppled ? cutRound(state) : laySilhouettes(state.round, down);
-  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, spits: [...spits, ...launched], verses: flying, grenades, wheels, caltrops, throttle: wearThrottle(state, dtMs), overload, nextId, round };
+  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, pods, spits: [...spits, ...launched], verses: flying, grenades, wheels, caltrops, throttle: wearThrottle(state, dtMs), overload, nextId, round };
 }
 
 /**

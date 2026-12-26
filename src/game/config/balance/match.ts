@@ -1,7 +1,7 @@
 /**
  * Numeros de la partida (T-059, regla 2): tablero, nivel y premios, costes, arrancar, moneda, velocidad, vidas y semillas.
  */
-import { CROSSBOW } from './gadgets';
+import { CROSSBOW, SLINGSHOT } from './gadgets';
 
 /** Tamano del tablero en casillas. Donde y como se pinta en pantalla vive en src/game/view/layout.ts. */
 export const BOARD = {
@@ -32,6 +32,8 @@ export const COSTS = {
   shield: 150,
   /** Ballesta (T-064, BA-02): montarla. Su numero esta con los demas de la ballesta (`CROSSBOW`). */
   crossbow: CROSSBOW.cost,
+  /** El Tirachinas (T-111, TI-01): montarlo. Infundirlo cuesta lo suyo (`SLINGSHOT.infuseCost`), no el precio del elemento. */
+  slingshot: SLINGSHOT.cost,
 } as const;
 
 /**

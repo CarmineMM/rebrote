@@ -25,11 +25,11 @@ export function showBlocked(label: BoardLabel, blocker: PlayBlocker | null, cell
   label.show(`${blocker}:${cellKey(cell)}`, [{ text: text().board[blocker], tone: 'blocked' }], at.x, at.y - cellWidth * 0.7, cellWidth);
 }
 
-/** Lo que se dice al recolocar en `to`: con la disparadora encima y al soltarla. Repara la casilla fundida (0.31.4) y cierra la puerta (PU-05); las de Nimda, en su pelea, las empuja (T-094). */
-export function relocateTexts(match: MatchState, to: Cell): { here: string; done: string } {
+/** Lo que se dice al recolocar en `to`: con la disparadora encima y al soltarla. `he`, si es el Tirachinas (T-111). Repara la casilla fundida (0.31.4) y cierra la puerta (PU-05); las de Nimda, en su pelea, las empuja (T-094). */
+export function relocateTexts(match: MatchState, to: Cell, he = false): { here: string; done: string } {
   const { board } = text();
   if (isMolten(match, to)) return { here: board.repairHere, done: board.repaired };
   if (isDoorOpen(match, to) && holdsDoors(match)) return { here: board.pushDoorHere, done: board.doorPushed };
   if (isDoorOpen(match, to)) return { here: board.shutDoorHere, done: board.doorShut };
-  return { here: board.relocateHere, done: board.relocated };
+  return { here: board.relocateHere, done: board.relocated(he) };
 }

@@ -45,7 +45,9 @@ export type Feature =
   // Arrancar una disparadora o un muro (T-046), en la ronda 4 del brote 3.
   | 'uproot'
   // Montar la ballesta (T-064), el primer artilugio de Ada, en la ronda 1 del brote 6 (BA-10).
-  | 'crossbow';
+  | 'crossbow'
+  // Montar el Tirachinas (T-111). No lo desbloquea ninguna ronda: se investiga (T-113) y viene en `MatchState.carried`.
+  | 'slingshot';
 
 /** Todas las `Feature`, para comprobar las que trae una partida guardada (`MatchState.carried`). Sin una, no compila. */
 const FEATURE_SET: Record<Feature, true> = {
@@ -60,6 +62,7 @@ const FEATURE_SET: Record<Feature, true> = {
   shieldInfuse: true,
   uproot: true,
   crossbow: true,
+  slingshot: true,
 };
 
 export function isFeature(value: unknown): value is Feature {
@@ -426,9 +429,9 @@ export function infuseFeature(element: ElementType): Feature {
 
 /**
  * Cartas de la bandeja, en orden. La del escudo (T-024) va detras de las plantas: llega en el brote 2. La de la ballesta
- * (T-064, BA-06), la quinta, al final: es un artilugio.
+ * (T-064, BA-06), la quinta, y la del Tirachinas (T-111), la sexta.
  */
-export const CARDS: readonly CardId[] = ['shooter', 'fire', 'ice', 'shield', 'crossbow'];
+export const CARDS: readonly CardId[] = ['shooter', 'fire', 'ice', 'shield', 'crossbow', 'slingshot'];
 
 /** Cartas de la bandeja: las que ya se pueden jugar de alguna forma (sembrar, montar o infundir). Las bloqueadas no se ven. */
 export function availableCards(state: MatchState): CardId[] {

@@ -192,6 +192,43 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [rpg('creak1', { lengthMs: 400, fadeOutMs: 220, gainDb: -6 }), rpg('handleCoins', { delayMs: 180, lengthMs: 450, fadeOutMs: 220, gainDb: -6 })],
     ],
   },
+  slingSetUp: {
+    about: 'Montar el Tirachinas (T-111): la horquilla que se clava y la liana que se enrolla',
+    pick: [impact('impactWood_heavy_001', { gainDb: -3 }), rpg('cloth2', { delayMs: 110, lengthMs: 260, fadeOutMs: 140, gainDb: -5 }), ui('pluck_001', { delayMs: 260, rate: 0.7, lowpassHz: 2400, gainDb: -9 })],
+    alternatives: [
+      [impact('impactPlank_medium_003'), impact('footstep_grass_001', { delayMs: 80, lengthMs: 260, fadeOutMs: 150, gainDb: -5 })],
+      [impact('impactWood_medium_001', { gainDb: -2 }), rpg('handleSmallLeather', { delayMs: 100, lengthMs: 320, fadeOutMs: 160, gainDb: -4 })],
+      [impact('impactSoft_heavy_002', { gainDb: -3 }), impact('impactWood_light_004', { delayMs: 120, gainDb: -4 }), ui('pluck_002', { delayMs: 240, rate: 0.6, lowpassHz: 2200, gainDb: -8 })],
+    ],
+  },
+  slingStretch: {
+    about: 'La liana del Tirachinas que se tensa (T-111): un crujido corto y blando; se repite en cada recarga',
+    pick: rpg('creak3', { lengthMs: 420, fadeInMs: 40, fadeOutMs: 220, rate: 1.25, lowpassHz: 2600 }),
+    alternatives: [
+      rpg('handleSmallLeather2', { lengthMs: 380, fadeInMs: 30, fadeOutMs: 200, lowpassHz: 2800 }),
+      rpg('beltHandle1', { lengthMs: 360, fadeInMs: 30, fadeOutMs: 200, rate: 0.85, lowpassHz: 2600 }),
+    ],
+  },
+  slingRelease: {
+    about: 'El Tirachinas suelta la vaina (T-111): la goma que se dispara y el aire que corta',
+    pick: [ui('pluck_002', { rate: 0.62, lowpassHz: 2600 }), rpg('cloth4', { delayMs: 25, lengthMs: 200, fadeOutMs: 130, rate: 1.3, gainDb: -6 })],
+    alternatives: [
+      [sfxr('boing', { gainDb: -4, lowpassHz: 2600 }), impact('impactWood_light_003', { gainDb: -8 })],
+      [ui('pluck_001', { rate: 0.75, lowpassHz: 2800 }), rpg('knifeSlice2', { delayMs: 30, lengthMs: 200, fadeOutMs: 120, gainDb: -12, lowpassHz: 3000 })],
+    ],
+  },
+  podBurst: {
+    about: 'La vaina revienta en zona (T-111): la cascara que se abre de golpe y las semillas que saltan (tres variantes)',
+    pick: [
+      [impact('impactPunch_medium_001', { lowpassHz: 2600 }), impact('impactWood_light_000', { delayMs: 15, gainDb: -6 }), impact('footstep_grass_000', { delayMs: 40, lengthMs: 260, fadeOutMs: 160, gainDb: -7 })],
+      [impact('impactPunch_medium_003', { lowpassHz: 2600 }), impact('impactWood_light_002', { delayMs: 15, gainDb: -6 }), impact('footstep_grass_002', { delayMs: 40, lengthMs: 260, fadeOutMs: 160, gainDb: -7 })],
+      [impact('impactPunch_medium_004', { lowpassHz: 2600 }), impact('impactWood_light_004', { delayMs: 15, gainDb: -6 }), impact('footstep_grass_004', { delayMs: 40, lengthMs: 260, fadeOutMs: 160, gainDb: -7 })],
+    ],
+    alternatives: [
+      [ui('drop_003', { rate: 0.7 }), impact('impactSoft_heavy_003', { gainDb: -4 })],
+      [impact('impactSoft_heavy_000'), impact('footstep_snow_001', { delayMs: 30, lengthMs: 260, fadeOutMs: 150, gainDb: -5 })],
+    ],
+  },
   plantDestroyed: {
     about: 'Una planta o una mina se rompen a mordiscos: golpe sordo y hojas',
     // Elegido de oido por Carmine (21 nov 2026).
@@ -1043,19 +1080,23 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   blasterDefeated: {
-    about: 'Cae Blaster (T-110): el catalejo que se cierra de golpe, un silbido que baja y sus trastos rodando por el tejado',
+    about: 'Cae Blaster (T-110): el cristal del catalejo que se rompe, algo que se desinfla y un cacharro que cae por el tejado (elegido por Carmine, 26 dic 2026)',
     // A la vez que se ve (`BlasterView.die`): se tambalea y, a 1,7 s, resbala detras de la azotea.
     pick: [
-      impact('impactPunch_heavy_002', { rate: 0.75, gainDb: -2 }),
-      rpg('metalLatch', { rate: 0.7, delayMs: 120 }),
-      sfxr('powerDown', { rate: 0.9, delayMs: 260, gainDb: -7, lowpassHz: 2200 }),
-      rpg('metalPot1', { rate: 0.9, delayMs: 1500, gainDb: -3 }),
-      impact('impactMetal_medium_001', { rate: 0.9, delayMs: 1720, gainDb: -6 }),
-      impact('impactMetal_light_002', { rate: 0.8, delayMs: 1900, gainDb: -7 }),
-      impact('impactSoft_heavy_001', { rate: 0.7, delayMs: 2060, gainDb: -3 }),
+      impact('impactGlass_heavy_001', { gainDb: -3 }),
+      sfxr('womp', { rate: 0.8, delayMs: 200, gainDb: -5 }),
+      rpg('metalPot3', { rate: 0.8, delayMs: 1500, gainDb: -2 }),
     ],
     alternatives: [
-      [impact('impactGlass_heavy_001', { gainDb: -3 }), sfxr('womp', { rate: 0.8, delayMs: 200, gainDb: -5 }), rpg('metalPot3', { rate: 0.8, delayMs: 1500, gainDb: -2 })],
+      [
+        impact('impactPunch_heavy_002', { rate: 0.75, gainDb: -2 }),
+        rpg('metalLatch', { rate: 0.7, delayMs: 120 }),
+        sfxr('powerDown', { rate: 0.9, delayMs: 260, gainDb: -7, lowpassHz: 2200 }),
+        rpg('metalPot1', { rate: 0.9, delayMs: 1500, gainDb: -3 }),
+        impact('impactMetal_medium_001', { rate: 0.9, delayMs: 1720, gainDb: -6 }),
+        impact('impactMetal_light_002', { rate: 0.8, delayMs: 1900, gainDb: -7 }),
+        impact('impactSoft_heavy_001', { rate: 0.7, delayMs: 2060, gainDb: -3 }),
+      ],
       [sfxr('boing', { rate: 0.7, gainDb: -6 }), digital('phaserDown3', { rate: 0.6, delayMs: 180, gainDb: -8, lowpassHz: 2000 }), impact('impactPlate_heavy_001', { rate: 0.8, delayMs: 1600, gainDb: -4 })],
     ],
   },

@@ -192,6 +192,7 @@
   .seed-tray { --cards: 3; --card-w: min(141px, calc((100vw - 450px) / var(--cards) - 8px)); }
   .seed-tray:has(> .card-slot:nth-child(4)) { --cards: 4; }
   .seed-tray:has(> .card-slot:nth-child(5)) { --cards: 5; }
+  .seed-tray:has(> .card-slot:nth-child(6)) { --cards: 6; }
   .card-slot { container-type: inline-size; width: var(--card-w); }
   /* La linea del hielo, debajo de la segunda fila (la ronda), como arriba. */
   .seed-tray { z-index: 1; }
@@ -200,6 +201,7 @@
   @container (max-width: 132px) {
     .card-label { display: none; }
     .card-cost { grid-row: 1 / span 2; grid-column: 2; white-space: normal; text-align: center; }
+    .card-patty-leaf { right: auto; bottom: auto; left: 4px; top: 4px; width: 12px; height: 12px; }
   }
   @container (max-width: 100px) {
     .card { --card-icon-zoom: 0.7; column-gap: 4px; padding: 3px 5px 3px 4px; }
@@ -215,6 +217,8 @@
  */
 @media (max-width: 860px), (max-height: 560px) {
   .card-label { display: none; }
+  /* La hoja de Patty, sobre el dibujo: en su esquina tapaba el precio (T-111). */
+  .card-patty-leaf { right: auto; bottom: auto; left: 3px; top: 3px; width: 10px; height: 10px; }
   /* Un 8 % mas pequena que hasta el 16 dic 2026 (Carmine: en el movil se veia muy grande). */
   .seed-tray { --card-w: 75px; --card-h: 39px; --card-icon-zoom: 0.7; gap: 5px; padding: 5px; border-radius: 16px; }
   .card { column-gap: 4px; padding: 3px 5px 3px 4px; border-radius: 11px; }
@@ -238,6 +242,13 @@
   .unlock-title { font-size: 2rem; margin-bottom: 10px; }
   .unlock-item { padding: 8px 10px; }
   .unlock-text small { font-size: 0.8rem; }
+}
+/* Seis cartas (T-111, el Tirachinas): entre la tableta y el portatil, y en el movil grande, la pausa se salia por la derecha. */
+@media (min-width: 1251px) and (max-width: 1360px) and (min-height: 561px) {
+  .seed-tray:has(> .card-slot:nth-child(6)) { --card-w: calc((100vw - 450px) / 6 - 8px); }
+}
+@media (max-width: 860px) {
+  .seed-tray:has(> .card-slot:nth-child(6)) { --card-w: 69px; --card-icon-zoom: 0.63; }
 }
 @media (max-width: 600px) {
   /* zoom y no transform: la carta elegida anima el transform del icono. */
@@ -263,6 +274,10 @@
   .seed-tray:has(> .card-slot:nth-child(5)) { --card-w: 52px; --card-icon-zoom: 0.5; gap: 3px; padding: 4px; }
   .seed-tray:has(> .card-slot:nth-child(5)) .card { column-gap: 2px; padding: 3px 3px 3px 2px; }
   .seed-tray:has(> .card-slot:nth-child(5)) .card-cost { font-size: 0.72rem; }
+  /* Seis cartas (T-111, el Tirachinas): solo hasta que se elijan cinco (T-112). */
+  .seed-tray:has(> .card-slot:nth-child(6)) { --card-w: 43px; --card-icon-zoom: 0.42; gap: 2px; padding: 3px; }
+  .seed-tray:has(> .card-slot:nth-child(6)) .card { column-gap: 1px; padding: 2px 2px 2px 1px; }
+  .seed-tray:has(> .card-slot:nth-child(6)) .card-cost { font-size: 0.62rem; }
 }
 /* Pantalla pequena (movil en horizontal): la ronda dice solo en cual se esta ("Ronda 3 de 10"), sin la fila de semillitas. */
 @media (max-width: 860px), (max-height: 560px) {

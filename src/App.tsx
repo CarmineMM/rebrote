@@ -101,6 +101,12 @@ const DEV_BASE_LEVEL = import.meta.env.DEV ? baseLevelFromParam(new URLSearchPar
 /** Solo en desarrollo (T-073): con `?taller=3,5`, las ballestas de las partidas nuevas llevan esos pasos de la cuerda y del virote. */
 const DEV_UPGRADES = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('taller')) : null;
 
+/**
+ * Solo en desarrollo (T-111): con `?tirachinas=2,3`, las partidas nuevas llevan el Tirachinas, que aun no se consigue (T-113), con esos pasos
+ * de la horquilla y de la liana; `?tirachinas=0,0`, sin mejorar.
+ */
+const DEV_SLINGSHOT = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('tirachinas'), 'slingshot') : null;
+
 /** Solo en desarrollo (T-077): con `?refugio=11`, el Refugio del jugador tiene como poco 11 supervivientes (`devRefuge`). */
 const DEV_REFUGE = import.meta.env.DEV ? refugeCountFromParam(new URLSearchParams(window.location.search).get('refugio')) : null;
 
@@ -423,7 +429,7 @@ export function App() {
       const progress = playerProgress.read();
       const fresh = request.resume
         ? request
-        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel, upgrades: DEV_UPGRADES ?? progress.upgrades, jobs: matchJobs(progress.refuge), research: progress.research };
+        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel, upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT }, slingshot: DEV_SLINGSHOT !== null, jobs: matchJobs(progress.refuge), research: progress.research };
       EventBus.emit(GameEvents.matchRequested, fresh);
       if (settings.fullscreen) fullscreen.enter();
     },

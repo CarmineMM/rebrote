@@ -152,4 +152,21 @@ describe('lo que senala un tour de ayuda (T-013)', () => {
       expect(tourCells(state).sowCell).toEqual({ lane: 2, col: 1 });
     });
   });
+
+  describe('el Tirachinas (T-111)', () => {
+    /** Una partida que lo lleva, con saldo de sobra. */
+    const slingshotMatch = () => earn(createMatch(undefined, 0, 'creeper', false, undefined, undefined, ['slingshot']), 10_000);
+
+    it('se monta detras de algo, si puede ser atras del todo; sin nada sembrado, en la casilla de atras del centro', () => {
+      expect(tourCells(slingshotMatch()).slingshotCell).toEqual({ lane: 2, col: 0 });
+      const state = sow(slingshotMatch(), 'shooter', { lane: 3, col: 4 });
+      expect(tourCells(state).slingshotCell).toEqual({ lane: 3, col: 0 });
+      expect(tourCells(state).slingshot).toBeNull();
+    });
+
+    it('montado, se senala el', () => {
+      const state = sow(sow(slingshotMatch(), 'shooter', { lane: 2, col: 4 }), 'slingshot', { lane: 2, col: 1 });
+      expect(tourCells(state).slingshot).toEqual({ lane: 2, col: 1 });
+    });
+  });
 });

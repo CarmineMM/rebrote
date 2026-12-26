@@ -4,13 +4,13 @@
  * hay tour, la escena no descuenta la preparacion (`tourHold`). Un paso se completa al hacerlo de verdad (`playerAction`,
  * la ficha o el ataque) o con "Siguiente". El tour cuenta como visto al acabarlo, al saltarlo o si empieza el ataque.
  * Tambien lleva la pista de la moneda en el suelo, que sale en mitad del juego sin parar nada. Los tours vistos son del
- * jugador activo: al cambiar de jugador se leen los suyos. Los de los poderes (T-021) salen en la primera preparacion en
+ * jugador activo: al cambiar de jugador se leen los suyos. Los del Tirachinas (T-111) y los poderes (T-021) salen en la primera preparacion en
  * que se llevan y la ronda no trae otro por ver: asi no se juntan con lo basico de la ronda 1.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { EventBus, GameEvents, type CoinGone, type DroppedCoin, type PlayerAction, type RoundInfo, type TourArt, type TourBoard } from '../../game/EventBus';
 import { hintDone, hintPending, hintShown, markTourDone, readTourProgress, writeTourProgress } from './tourProgress';
-import { TOURS, cueOf, toursOfPowers, toursOfRound, type TourCue, type TourId } from './tours';
+import { TOURS, cueOf, toursOfKit, toursOfRound, type TourCue, type TourId } from './tours';
 
 interface UseToursOptions {
   /** Jugador activo (T-034): cada uno tiene sus tours vistos. Solo cambia en la portada. */
@@ -64,9 +64,9 @@ export function useTours({ player, onBoard, round, help, covered, over }: UseTou
   const roundNumber = round?.number ?? null;
   const outbreak = round?.outbreak ?? null;
   const phase = round?.phase ?? null;
-  /** Poderes de la partida (T-021) y tours vistos, leidos al cambiar de ronda. */
-  const powersRef = useRef(round?.powers ?? []);
-  powersRef.current = round?.powers ?? [];
+  /** Cartas y poderes de la partida (T-021) y tours vistos, leidos al cambiar de ronda. */
+  const kitRef = useRef<Pick<RoundInfo, 'cards' | 'powers'> | null>(round);
+  kitRef.current = round;
   const progressRef = useRef(progress);
   progressRef.current = progress;
 
@@ -82,7 +82,7 @@ export function useTours({ player, onBoard, round, help, covered, over }: UseTou
     roundSeen.current = seen;
     const ofRound = phase === 'prep' ? toursOfRound(outbreak, roundNumber - 1) : [];
     const roundPending = ofRound.some((id) => !progressRef.current.done.includes(id));
-    setQueue(phase !== 'prep' ? [] : roundPending ? ofRound : toursOfPowers(powersRef.current));
+    setQueue(phase !== 'prep' ? [] : roundPending ? ofRound : toursOfKit(kitRef.current?.cards ?? [], kitRef.current?.powers ?? []));
     setStepIndex(0);
     setCheer(false);
     // Solo cuenta el cambio de ronda: la fase se lee en ese momento.

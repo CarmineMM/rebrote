@@ -9,9 +9,10 @@
  */
 import { useId, type PointerEvent as ReactPointerEvent } from 'react';
 import { canAfford, cardCost, type CardId } from '../game/core/match';
-import { NO_UPGRADES, UPGRADE_IDS, setUpExtra, upgradeStep, type Upgrades } from '../game/core/workshop';
+import { NO_UPGRADES, WORKSHOP_UPGRADE_IDS, setUpExtra, upgradeStep, type Upgrades } from '../game/core/workshop';
 import { EventBus, GameEvents, type CardPreview, type PagePoint } from '../game/EventBus';
 import type { Dictionary } from '../i18n';
+import { PattyLeaf, SlingshotIcon } from './SlingshotIcon';
 import { useText } from './useText';
 
 interface CardProps {
@@ -35,7 +36,7 @@ const inside = (box: DOMRect, event: PointerEvent) =>
 
 export function Card({ card, label, balance, selected, preview = null, canInfuse = false, upgrades = NO_UPGRADES, noSlow = false }: CardProps) {
   const cost = cardCost(card, upgrades);
-  const maxed = card === 'crossbow' ? UPGRADE_IDS.filter((id) => setUpExtra(id, upgradeStep(upgrades, id)) > 0) : [];
+  const maxed = card === 'crossbow' ? WORKSHOP_UPGRADE_IDS.filter((id) => setUpExtra(id, upgradeStep(upgrades, id)) > 0) : [];
   const disabled = balance === null || !canAfford(balance, cost);
   const multiplied = preview !== null && preview.multiplier > 1;
   // Espacio duro tras el "=": si en el HUD compacto no cabe en una linea, parte en "×3" y "= 225" (T-010).
@@ -98,6 +99,7 @@ export function Card({ card, label, balance, selected, preview = null, canInfuse
         {shownCost}
       </span>
       {useless && <NoSlowMark />}
+      {card === 'slingshot' && <PattyLeaf />}
     </button>
   );
   if (!useless) return button;
@@ -131,7 +133,7 @@ function NoSlowMark() {
 function cardTitle(t: Dictionary, card: CardId, canInfuse: boolean): string {
   const help = t.hud.cardHelp;
   if (card === 'shooter') return help.shooter;
-  if (card === 'crossbow') return help.crossbow;
+  if (card === 'crossbow' || card === 'slingshot') return help[card];
   if (card === 'shield') return canInfuse ? help.shieldInfuse : help.shield;
   if (card === 'fire') return canInfuse ? help.fireInfuse : help.fire;
   return canInfuse ? help.iceInfuse : help.ice;
@@ -139,14 +141,14 @@ function cardTitle(t: Dictionary, card: CardId, canInfuse: boolean): string {
 
 /**
  * Dibujo de la carta: la disparadora (un "Brote" en miniatura, en SVG, T-016), una llama o un copo sobre un montoncito
- * de tierra (en CSS), un escudo de corteza con musgo (SVG, T-024) o la ballesta de Ada (SVG, T-064). Tambien en el aviso de desbloqueo (T-009) y en los
+ * de tierra (en CSS), un escudo de corteza con musgo (SVG, T-024) o un artilugio (SVG, T-064 y T-111). Tambien en el aviso de desbloqueo (T-009) y en los
  * dibujos de los tours (T-013).
  */
 export function CardIcon({ card }: { card: CardId }) {
-  if (card === 'crossbow') {
+  if (card === 'crossbow' || card === 'slingshot') {
     return (
       <span className="card-icon" aria-hidden="true">
-        <CrossbowIcon />
+        {card === 'crossbow' ? <CrossbowIcon /> : <SlingshotIcon />}
       </span>
     );
   }

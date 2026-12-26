@@ -23,6 +23,7 @@ export type TourId =
   | 'shieldInfuse'
   | 'uproot'
   | 'crossbow'
+  | 'slingshot'
   | 'relocate'
   | 'grenade'
   | 'iceWall'
@@ -55,6 +56,8 @@ export const TOUR_OF_FEATURE: Record<Feature, TourId> = {
   uproot: 'uproot',
   // T-064: la ballesta de Ada, en la ronda 1 del brote 6. La presenta Ada; el tour lo da Boxer, como todos.
   crossbow: 'crossbow',
+  // T-111: el Tirachinas no lo trae ninguna ronda: sale en la primera preparacion en que se lleva (`toursOfKit`).
+  slingshot: 'slingshot',
 };
 
 /**
@@ -79,6 +82,7 @@ export type HudTarget =
   | 'card-ice'
   | 'card-shield'
   | 'card-crossbow'
+  | 'card-slingshot'
   | 'balance'
   | 'lives'
   | 'round-go'
@@ -117,6 +121,8 @@ export type TourCue =
   | 'uproot'
   // T-064: montar la ballesta.
   | 'setUpCrossbow'
+  // T-111: montar el Tirachinas.
+  | 'setUpSlingshot'
   | 'info'
   | 'attack'
   // T-021: tomar recolocar del panel y recolocar una disparadora.
@@ -147,6 +153,8 @@ export type PictureId =
   | 'uproot'
   | 'crossbowSetUp'
   | 'crossbowPierce'
+  | 'slingshotSetUp'
+  | 'slingshotLob'
   | 'relocate'
   | 'grenade'
   | 'iceWall'
@@ -288,6 +296,18 @@ export const TOURS: Record<TourId, readonly TourStep[]> = {
     },
     { id: 'pierce', spots: [area('crossbowLane'), spot('crossbow')], gesture: null, doneWhen: null, picture: 'crossbowPierce' },
   ],
+  // T-111: montar el Tirachinas detras de algo y ver que lanza por encima. El segundo paso senala su carril desde donde empieza a
+  // alcanzar: lo de antes, lo pegado, se queda fuera. Se pasa con "¡Entendido!".
+  slingshot: [
+    {
+      id: 'setUp',
+      spots: [hud('card-slingshot'), spot('slingshotCell')],
+      gesture: { kind: 'drag', from: hud('card-slingshot'), to: spot('slingshotCell'), carry: 'slingshot' },
+      doneWhen: 'setUpSlingshot',
+      picture: 'slingshotSetUp',
+    },
+    { id: 'lob', spots: [area('slingshotLane'), spot('slingshot')], gesture: null, doneWhen: null, picture: 'slingshotLob' },
+  ],
   // T-021: los poderes. Recolocar se puede en la preparacion y se prueba de verdad; la granada y el muro solo van en el
   // ataque (O-07), asi que su paso se pasa con "Siguiente".
   relocate: [
@@ -354,6 +374,11 @@ export function toursOfPowers(powers: readonly PowerId[]): TourId[] {
   return [...new Set(powers.map((power) => TOUR_OF_POWER[power]))];
 }
 
+/** Tours de lo que la partida lleva y no trae ninguna ronda: el Tirachinas (T-111), si su carta esta en la bandeja, y los poderes (T-021). */
+export function toursOfKit(cards: readonly CardId[], powers: readonly PowerId[]): TourId[] {
+  return [...(cards.includes('slingshot') ? [TOUR_OF_FEATURE.slingshot] : []), ...toursOfPowers(powers)];
+}
+
 /**
  * Tours de lo que desbloquea por primera vez la ronda `index` (desde 0) del brote, en orden y sin repetir. Lo que llego
  * desbloqueado de un brote anterior (T-018, B-01) no trae tour: ya se enseno alli.
@@ -373,6 +398,7 @@ export function cueOf(action: PlayerAction): TourCue | null {
     case 'sow':
       if (action.card === 'shield') return 'sowWall';
       if (action.card === 'crossbow') return 'setUpCrossbow';
+      if (action.card === 'slingshot') return 'setUpSlingshot';
       return action.card === 'shooter' ? 'sowShooter' : action.card === 'fire' ? 'sowFire' : 'sowIce';
     case 'infuse':
       // El escudo se da por infundido igual con la carta que arrastrando el muro (T-024).
@@ -386,7 +412,7 @@ export function cueOf(action: PlayerAction): TourCue | null {
       return 'fuse';
     case 'uproot':
       return 'uproot';
-    // Desmontar la ballesta (T-064) no lo pide ningun paso.
+    // Desmontar un artilugio (T-064) no lo pide ningun paso.
     case 'dismantle':
       return null;
     // T-021: los poderes. Tomar la granada o el muro no completa nada (sus pasos se pasan con "Siguiente").

@@ -15,7 +15,7 @@ import { DEVICE_IDS, type PowerId } from '../game/core/powers';
 import { currentOutbreak, routeStops } from '../game/core/route';
 import { carriable, carryBlocker, ownedLevel } from '../game/core/shop';
 import { isWorkshopOpen } from '../game/core/gears';
-import { canImproveDevice, upgradeBlocker, upgradesOf, type UpgradeId } from '../game/core/workshop';
+import { canImproveDevice, upgradeBlocker, WORKSHOP_UPGRADE_IDS, type WorkshopUpgradeId } from '../game/core/workshop';
 import { crossbowCost } from '../game/core/gadgets';
 import type { Progress } from '../game/progress';
 import { summarizeSave, type SavedGame } from '../game/save';
@@ -141,7 +141,7 @@ export function Greenhouse({
   // en la caja (T-077), alguien que ha llegado de fuera y aun no se ha visto (T-076) o algo que ya se puede investigar (T-083).
   const newcomers = refuge !== null && hasNews(refuge);
   const news: readonly GreenhouseSite[] = [
-    ...(workshop && (upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null) || DEVICE_IDS.some((id) => canImproveDevice(progress, id)))
+    ...(workshop && (WORKSHOP_UPGRADE_IDS.some((id) => upgradeBlocker(progress, id) === null) || DEVICE_IDS.some((id) => canImproveDevice(progress, id)))
       ? (['workshop'] as const)
       : []),
     ...(refuge && (refuge.basket > 0 || refuge.box > 0 || newcomers) ? (['refuge'] as const) : []),
@@ -169,7 +169,7 @@ export function Greenhouse({
   const [visit, setVisit] = useState<{ site: GreenhouseSite; leaving: boolean } | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   // La ultima mejora llevada al maximo en esta visita (0.37.8): Ada cuenta por que montar la ballesta cuesta ahora mas.
-  const [maxed, setMaxed] = useState<{ key: number; id: UpgradeId } | null>(null);
+  const [maxed, setMaxed] = useState<{ key: number; id: WorkshopUpgradeId } | null>(null);
   const leaveTimer = useRef(0);
   const openSite = (site: GreenhouseSite, button: HTMLButtonElement) => {
     window.clearTimeout(leaveTimer.current);

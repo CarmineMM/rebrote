@@ -1,21 +1,23 @@
 /**
  * Los artilugios (T-064, ADR-0030): lo que Ada fabrica sin un solo chip y se monta en una casilla, como se siembra una planta.
- * Tienen vida, los enemigos los atacan, se desmontan como se arranca una planta y se recolocan con el invento; no se infunden,
- * no se fusionan ni suben de nivel (de momento). El primero es la ballesta (`Crossbow`): dispara virotes (`Bolt`) que
+ * Tienen vida, los enemigos los atacan, se desmontan como se arranca una planta y se recolocan con el invento; no se fusionan ni
+ * suben de nivel. El primero es la ballesta (`Crossbow`), que no se infunde: dispara virotes (`Bolt`) que
  * atraviesan la fila de su carril, con todo su dano al primero y un tercio a los tres siguientes (`boltPierces`). Su dano y
- * su recarga dependen de las mejoras del Taller de Ada que lleva la partida (T-073, `crossbowStats` en `workshop.ts`).
+ * su recarga dependen de las mejoras del Taller de Ada que lleva la partida (T-073, `crossbowStats` en `workshop.ts`). El segundo es el
+ * Tirachinas (T-111), a medias con Patty, que si se infunde: lo suyo esta en `slingshot.ts` y `pods.ts`.
  */
 import { BOARD, CROSSBOW } from '../config/balance';
 import type { Cell } from './board';
 import type { Boost } from './boost';
 import type { Plant } from './match';
-import { UPGRADE_IDS, setUpExtra, upgradeStep, upgradeValue, type Upgrades } from './workshop';
+import { slingshotMaxHp, type Slingshot } from './slingshot';
+import { WORKSHOP_UPGRADE_IDS, setUpExtra, upgradeStep, upgradeValue, type Upgrades } from './workshop';
 
 /** Los artilugios que hay. Cada uno es una carta de la bandeja y lo que ocupa su casilla. */
-export type GadgetKind = 'crossbow';
+export type GadgetKind = 'crossbow' | 'slingshot';
 
 /** Todos los artilugios, en el orden de la bandeja (van detras de las plantas, BA-06). Sin uno, no compila. */
-const GADGET_SET: Record<GadgetKind, true> = { crossbow: true };
+const GADGET_SET: Record<GadgetKind, true> = { crossbow: true, slingshot: true };
 
 export const GADGET_KINDS = Object.keys(GADGET_SET) as readonly GadgetKind[];
 
@@ -39,8 +41,11 @@ export interface Crossbow {
   readonly napMs?: number;
 }
 
-/** Un artilugio montado. Hoy, solo la ballesta. */
-export type Gadget = Crossbow;
+/** Un artilugio montado: la ballesta o el Tirachinas. */
+export type Gadget = Crossbow | Slingshot;
+
+/** Lo que dispara: una disparadora o un artilugio. Todo lo que hay hoy en esta lista se puede dormir, impulsar y recolocar. */
+export type FiringPiece = Plant | Gadget;
 
 /** ¿Es un artilugio lo que ocupa la casilla? */
 export function isGadget(sown: { readonly kind: string } | null | undefined): sown is Gadget {
@@ -48,11 +53,11 @@ export function isGadget(sown: { readonly kind: string } | null | undefined): so
 }
 
 /**
- * ¿Es una pieza que dispara? La disparadora y la ballesta (BA-07): cuentan para lo que crece la estatua dormida al vaciarse,
+ * ¿Es una pieza que dispara? La disparadora y los artilugios (BA-07): cuentan para lo que crece la estatua dormida al vaciarse,
  * y el invento de recolocar las mueve.
  */
-export function isFiringPiece(sown: { readonly kind: string } | null | undefined): sown is Plant | Crossbow {
-  return sown?.kind === 'shooter' || sown?.kind === 'crossbow';
+export function isFiringPiece(sown: { readonly kind: string } | null | undefined): sown is FiringPiece {
+  return sown?.kind === 'shooter' || isGadget(sown);
 }
 
 /** Ballesta recien montada: vida llena y lista para disparar en cuanto tenga a quien. */
@@ -73,12 +78,12 @@ export function crossbowStats(upgrades: Upgrades): CrossbowStats {
 
 /** Lo que cuesta montar una ballesta con las mejoras `upgrades`: con el virote o la cuerda al maximo, mas (0.37.8, `setUpExtra`). */
 export function crossbowCost(upgrades: Upgrades): number {
-  return UPGRADE_IDS.reduce<number>((cost, id) => cost + setUpExtra(id, upgradeStep(upgrades, id)), CROSSBOW.cost);
+  return WORKSHOP_UPGRADE_IDS.reduce<number>((cost, id) => cost + setUpExtra(id, upgradeStep(upgrades, id)), CROSSBOW.cost);
 }
 
 /** Vida entera del artilugio. */
-export function gadgetMaxHp(_gadget: Gadget): number {
-  return CROSSBOW.hp;
+export function gadgetMaxHp(gadget: Gadget): number {
+  return gadget.kind === 'slingshot' ? slingshotMaxHp(gadget) : CROSSBOW.hp;
 }
 
 /**

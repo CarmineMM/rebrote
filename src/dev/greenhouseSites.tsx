@@ -8,7 +8,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { baseLevelBlocker } from '../game/core/baseLevel';
 import { INVENTION_IDS } from '../game/core/powers';
 import { buyBlocker, ownedLevel, ownedPowers, upgradeBlocker as powerBlocker } from '../game/core/shop';
-import { upgradeBlocker, upgradeStep, upgradeSteps, upgradesOf } from '../game/core/workshop';
+import { upgradeBlocker, upgradeStep, upgradeSteps, WORKSHOP_UPGRADE_IDS } from '../game/core/workshop';
 import type { Progress } from '../game/progress';
 import { CAST } from '../game/view/characters/cast';
 import { AdaWorkshop } from '../ui/AdaWorkshop';
@@ -44,7 +44,7 @@ export function useMockup(setup: MockSetup) {
 
 /** Si en el sitio hay algo que hacer ahora: mejorar algo en el Taller o recoger el cesto del Refugio. El Laboratorio, no avisa. */
 export function siteHasNews(site: Site, progress: Progress, basket: number): boolean {
-  if (site === 'workshop') return upgradesOf('crossbow').some((id) => upgradeBlocker(progress, id) === null);
+  if (site === 'workshop') return WORKSHOP_UPGRADE_IDS.some((id) => upgradeBlocker(progress, id) === null);
   if (site === 'refuge') return basket > 0;
   return false;
 }
@@ -84,7 +84,7 @@ export function siteSummary(site: Site, progress: Progress, basket: number): { l
     };
   }
   if (site === 'workshop') {
-    const [cord, bolt] = upgradesOf('crossbow').map((id) => `${upgradeStep(progress.upgrades, id)} de ${upgradeSteps(id)}`);
+    const [cord, bolt] = WORKSHOP_UPGRADE_IDS.map((id) => `${upgradeStep(progress.upgrades, id)} de ${upgradeSteps(id)}`);
     return { line: `Cuerda ${cord} · Virote ${bolt}`, todo: siteHasNews('workshop', progress, basket) ? 'Puedes mejorar la ballesta' : null };
   }
   const { people, todo } = refugeSummary(basket);
