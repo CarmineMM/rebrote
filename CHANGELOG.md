@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.37.7 | 26 dic 2026 | — | Sasser, el jefe del brote 10, tiene un 30 % más de vida para compensar lo despacio que anda. Su velocidad y el resto del brote no cambian. |
 | 0.37.6 | 26 dic 2026 | — | En el Taller de Ada, las dos últimas mejoras del virote de la ballesta cuestan más: 200 engranajes del nivel 4 al 5 (antes, 80) y 450 del 5 al 6 (antes, 120). La cuerda cuesta lo mismo, y lo ya mejorado se queda. |
 | 0.37.5 | 26 dic 2026 | T-109 | El brote 11, Blaster, en preparación (`?brote=11`): 8 rondas en las calles de arriba con las tropas de la ciudad, del nivel 1 al 4 y la escolta en el 5, y Spotter, la que dispara de lejos, desde la ronda 2. Boxer cuenta quién fue Blaster. Aún sin jefe, y no está en la ruta. |
 | 0.37.4 | 26 dic 2026 | — | Creeper, el primer jefe, más fácil para quien empieza: tiene un 15 % menos de vida. El resto del brote 1 no cambia. |

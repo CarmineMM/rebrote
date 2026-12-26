@@ -469,8 +469,8 @@ export const ENEMIES = {
    */
   sasser: {
     reward: 0,
-    /** SS-08: 45 000; 49 500 con la fuerza de todos. */
-    hp: 45_000,
+    /** 58 500 (0.37.7, Carmine, 26 dic 2026: un 30 % mas, porque anda muy lento; en SS-08, 45 000); 64 350 con la fuerza de todos. */
+    hp: 58_500,
     /** SS-08: casillas por segundo, y solo entre cuenta y cuenta. */
     speed: 0.05,
     attack: 'bite',
