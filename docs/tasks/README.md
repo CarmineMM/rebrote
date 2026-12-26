@@ -5,7 +5,7 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
-| T-111 | [Artilugios] El Tirachinas: la regla, la carta y el aspecto | Pendiente | L | Ninguna | TI-01 a TI-05 |
+| T-111 | [Artilugios] El Tirachinas: la regla, la carta y el aspecto | En curso | L | Ninguna | TI-05 (el aspecto) |
 | T-112 | [Invernadero] Elegir las cartas antes del brote | Pendiente | M | T-111 | EC-03 a EC-05 |
 | T-113 | [Invernadero] El Tirachinas en la mesa de investigación | Pendiente | M | T-111 y T-112 | TI-06 a TI-09 |
 | T-114 | [Historia] Alguien nos vigila | Pendiente | S | T-110 | BL-12 y BL-13 |

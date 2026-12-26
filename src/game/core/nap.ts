@@ -1,5 +1,5 @@
 /**
- * Dormir lo que dispara (T-110): el disparo de Blaster (`roofFight.ts`) duerme una disparadora o una ballesta `BLASTER.napMs`. Dormida ni
+ * Dormir lo que dispara (T-110): el disparo de Blaster (`roofFight.ts`) duerme lo que dispara (disparadora, ballesta o Tirachinas) `BLASTER.napMs`. Dormida ni
  * dispara ni recarga; por lo demas esta como siempre: se la puede morder, arrancar, mejorar y mover. En el codigo es `nap`: `isAsleep` es
  * otra cosa, el jefe que espera en el tablero (`sleepers.ts`).
  *
@@ -8,8 +8,8 @@
  * recolocar y A toda marcha se siguen gastando mientras duerme.
  */
 import { BLASTER } from '../config/balance';
-import type { Crossbow } from './gadgets';
-import type { MatchState, Plant, Sown } from './match';
+import { isFiringPiece, type FiringPiece } from './gadgets';
+import type { MatchState, Sown } from './match';
 
 /** Lo que se puede dormir: lo que dispara. */
 export interface Nappable {
@@ -17,9 +17,9 @@ export interface Nappable {
   readonly napMs?: number;
 }
 
-/** ¿Se puede dormir? Solo lo que dispara: una disparadora o una ballesta. */
-export function canNap(sown: Sown | null | undefined): sown is Plant | Crossbow {
-  return sown?.kind === 'shooter' || sown?.kind === 'crossbow';
+/** ¿Se puede dormir? Solo lo que dispara: una disparadora o un artilugio. */
+export function canNap(sown: Sown | null | undefined): sown is FiringPiece {
+  return isFiringPiece(sown);
 }
 
 /** Lo que le queda dormido a lo sembrado, en milisegundos; 0 si esta despierto o no se duerme. */

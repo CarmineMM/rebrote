@@ -1,30 +1,40 @@
 /**
  * El Taller de Ada (T-073, ADR-0031): las mejoras de los artilugios, que se pagan con engranajes (`gears.ts`) y valen para
- * siempre. Hoy, las dos de la ballesta: la cuerda (recarga) y el virote (dano), de 5 pasos cada una (EN-03 a EN-05).
+ * siempre. Las dos de la ballesta: la cuerda (recarga) y el virote (dano), de 5 pasos cada una (EN-03 a EN-05). Y las del Tirachinas
+ * (T-111), la horquilla (dano) y la liana (recarga), que la partida ya entiende y se compran desde T-113.
  *
  * El jugador las ve como niveles, del 1 al 6 (`upgradeLevel`, 0.31.6), sin medallita ni premio de cada 5 (regla 14); aqui son pasos. Se copian a
  * la partida al empezarla (EN-09, `MatchState.upgrades`), como el nivel base. Las reglas son puras, como las del nivel base
  * (`baseLevel.ts`): reciben lo que tiene el jugador y devuelven lo nuevo, o lo mismo si no se puede (dos clics seguidos
  * nunca cobran dos veces). Un artilugio nuevo trae sus mejoras anadiendolas a `UPGRADE_GADGET` y sus pasos a `WORKSHOP`;
- * lo que dan en la partida lo dice el artilugio (`crossbowStats`, `gadgets.ts`).
+ * lo que dan en la partida lo dice el artilugio (`crossbowStats`, `gadgets.ts`; `slingshotStats`, `slingshot.ts`).
  *
  * Desde T-081 el Taller fabrica tambien los ingenios de Ada (la rueda dentada y los abrojos): se pagan con engranajes una vez
  * y para siempre y se llevan al brote como los inventos (`Wallet.carried`, IG-04). Desde 0.31.0 tienen niveles, del 1 al
  * `DEVICES.maxLevel`, que se pagan aqui tambien con engranajes (`upgradeDevice`).
  */
-import { CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, WORKSHOP } from '../config/balance';
+import { CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, SLINGSHOT, WORKSHOP } from '../config/balance';
 import type { GadgetKind } from './gadgets';
 import { DEVICE_IDS, isLevelOf, type DeviceId, type PowerId } from './powers';
 import { carryLimit, type ResearchId } from './research';
 import { inPanelOrder, type Devices } from './shop';
 
-/** Las mejoras que hay: la cuerda y el virote de la ballesta. */
-export type UpgradeId = 'cord' | 'bolt';
+/** Las que vende hoy el Taller, con engranajes: la cuerda y el virote de la ballesta. */
+export type WorkshopUpgradeId = 'cord' | 'bolt';
+
+/** Las mejoras que hay: las del Taller y la horquilla y la liana del Tirachinas (T-111), que aun no se compran (T-113). */
+export type UpgradeId = WorkshopUpgradeId | 'fork' | 'vine';
 
 /** De que artilugio es cada mejora, en el orden del Taller. Sin una, no compila. */
-const UPGRADE_GADGET: Record<UpgradeId, GadgetKind> = { cord: 'crossbow', bolt: 'crossbow' };
+const UPGRADE_GADGET: Record<UpgradeId, GadgetKind> = { cord: 'crossbow', bolt: 'crossbow', fork: 'slingshot', vine: 'slingshot' };
 
 export const UPGRADE_IDS = Object.keys(UPGRADE_GADGET) as readonly UpgradeId[];
+
+/** Las que vende hoy el Taller, en su orden. */
+export const WORKSHOP_UPGRADE_IDS = Object.keys(WORKSHOP.prices) as readonly WorkshopUpgradeId[];
+
+/** Lo que da cada mejora sin comprar nada. */
+const PLAIN_VALUE: Record<UpgradeId, number> = { cord: CROSSBOW.fireIntervalMs, bolt: CROSSBOW.damage, fork: SLINGSHOT.damage, vine: SLINGSHOT.fireIntervalMs };
 
 export function isUpgradeId(value: unknown): value is UpgradeId {
   return typeof value === 'string' && Object.hasOwn(UPGRADE_GADGET, value);
@@ -71,25 +81,25 @@ export function isUpgradeStep(id: UpgradeId, value: unknown): value is number {
 }
 
 /** Lo que encarece montar una ballesta llevar la mejora `id` en el paso `step` (0.37.8): solo el ultimo, en monedas de la partida. */
-export function setUpExtra(id: UpgradeId, step: number): number {
+export function setUpExtra(id: WorkshopUpgradeId, step: number): number {
   return step >= upgradeSteps(id) ? WORKSHOP.setUpExtra[id] : 0;
 }
 
 /** Lo que cuesta el paso `step` de la mejora `id` (del 1 al ultimo), en engranajes. */
-export function upgradeStepCost(id: UpgradeId, step: number): number {
+export function upgradeStepCost(id: WorkshopUpgradeId, step: number): number {
   const price = WORKSHOP.prices[id][step - 1];
   if (price === undefined) throw new Error(`No hay paso ${step} de la mejora ${id}`);
   return price;
 }
 
-/** Lo que da la mejora `id` en el paso `step`: la recarga en ms (la cuerda) o el dano al primero (el virote). En 0, la de siempre. */
+/** Lo que da la mejora `id` en el paso `step`: la recarga en ms (la cuerda, la liana) o el dano (el virote, al primero; la horquilla, al blanco con el nivel base 1). En 0, la de siempre. */
 export function upgradeValue(id: UpgradeId, step: number): number {
-  if (step <= 0) return id === 'cord' ? CROSSBOW.fireIntervalMs : CROSSBOW.damage;
+  if (step <= 0) return PLAIN_VALUE[id];
   return WORKSHOP[id][Math.min(step, upgradeSteps(id)) - 1];
 }
 
 /** El siguiente paso de la mejora `id`: su numero y su precio. Null con todos comprados ("Al maximo"). */
-export function nextUpgradeStep(wallet: WorkshopWallet, id: UpgradeId): { step: number; cost: number } | null {
+export function nextUpgradeStep(wallet: WorkshopWallet, id: WorkshopUpgradeId): { step: number; cost: number } | null {
   const step = upgradeStep(wallet.upgrades, id) + 1;
   return step > upgradeSteps(id) ? null : { step, cost: upgradeStepCost(id, step) };
 }
@@ -97,14 +107,14 @@ export function nextUpgradeStep(wallet: WorkshopWallet, id: UpgradeId): { step: 
 /** Por que no se puede comprar el siguiente paso: ya estan todos o faltan engranajes. */
 export type UpgradeBlocker = 'max-step' | 'gears';
 
-export function upgradeBlocker(wallet: WorkshopWallet, id: UpgradeId): UpgradeBlocker | null {
+export function upgradeBlocker(wallet: WorkshopWallet, id: WorkshopUpgradeId): UpgradeBlocker | null {
   const next = nextUpgradeStep(wallet, id);
   if (!next) return 'max-step';
   return wallet.gears < next.cost ? 'gears' : null;
 }
 
 /** Compra el siguiente paso de la mejora `id`: descuenta su precio y lo apunta. Si no se puede, devuelve lo mismo. */
-export function buyUpgrade<W extends WorkshopWallet>(wallet: W, id: UpgradeId): W {
+export function buyUpgrade<W extends WorkshopWallet>(wallet: W, id: WorkshopUpgradeId): W {
   const next = nextUpgradeStep(wallet, id);
   if (upgradeBlocker(wallet, id) !== null || !next) return wallet;
   return { ...wallet, gears: wallet.gears - next.cost, upgrades: { ...wallet.upgrades, [id]: next.step } };
@@ -112,7 +122,7 @@ export function buyUpgrade<W extends WorkshopWallet>(wallet: W, id: UpgradeId): 
 
 /** Lo que cuesta el Taller entero: todos los pasos de todas las mejoras (1040 con las dos de la ballesta). */
 export function workshopTotal(): number {
-  return UPGRADE_IDS.reduce((total, id) => total + WORKSHOP.prices[id].reduce((sum, price) => sum + price, 0), 0);
+  return WORKSHOP_UPGRADE_IDS.reduce((total, id) => total + WORKSHOP.prices[id].reduce((sum, price) => sum + price, 0), 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -193,9 +203,9 @@ export function sanitizeDevices(value: unknown): Devices {
   return Object.fromEntries(DEVICE_IDS.filter((id) => isLevelOf(id, saved[id])).map((id) => [id, saved[id]]));
 }
 
-/** ¿Hay algun paso comprado? */
-export function hasUpgrades(upgrades: Upgrades): boolean {
-  return UPGRADE_IDS.some((id) => upgradeStep(upgrades, id) > 0);
+/** ¿Hay algun paso comprado del artilugio `gadget`? */
+export function hasUpgrades(upgrades: Upgrades, gadget: GadgetKind = 'crossbow'): boolean {
+  return upgradesOf(gadget).some((id) => upgradeStep(upgrades, id) > 0);
 }
 
 /** ¿Son unas mejoras validas (para la partida guardada)? Solo mejoras que existen, con pasos que existen. */
@@ -215,12 +225,13 @@ export function sanitizeUpgrades(value: unknown): Upgrades {
 }
 
 /**
- * Solo en desarrollo (T-073): las mejoras de `?taller=C,V` en la direccion (pasos de la cuerda y del virote, de 0 a 5), o
- * null si no viene o no se entiende.
+ * Solo en desarrollo: las mejoras de `gadget` que dice la direccion, o null si no vienen o no se entienden. `?taller=C,V` (T-073), los
+ * pasos de la cuerda y del virote, de 0 a 5; `?tirachinas=H,L` (T-111), los de la horquilla y de la liana.
  */
-export function upgradesFromParam(param: string | null): Upgrades | null {
+export function upgradesFromParam(param: string | null, gadget: GadgetKind = 'crossbow'): Upgrades | null {
   if (param === null) return null;
+  const ids = upgradesOf(gadget);
   const steps = param.split(',').map((part) => Number(part.trim()));
-  if (steps.length !== UPGRADE_IDS.length || !steps.every((step, i) => isUpgradeStep(UPGRADE_IDS[i], step))) return null;
-  return sanitizeUpgrades(Object.fromEntries(UPGRADE_IDS.map((id, i) => [id, steps[i]])));
+  if (steps.length !== ids.length || !steps.every((step, i) => isUpgradeStep(ids[i], step))) return null;
+  return sanitizeUpgrades(Object.fromEntries(ids.map((id, i) => [id, steps[i]])));
 }

@@ -21,11 +21,15 @@ import { sleeperOf } from '../core/statue';
 import type { Throttle } from '../core/throttle';
 import { hasTide } from '../core/tide';
 import { isRoofCue, roofCues } from './cuesBlaster';
+import { podCues } from './cuesSlingshot';
 import { isPowerMilestone, type PowerId } from '../core/powers';
 import type { PlayerAction } from '../EventBus';
 import type { CharacterId } from '../view/characters/design';
 import type { CinematicBeat, Transition } from '../view/cinematic/shots';
 import { panAt } from './voices';
+
+/** Lo que se rompe a madera que se parte: el muro y los artilugios (T-064, T-111). */
+const WOODEN: ReadonlySet<string | undefined> = new Set(['wall', 'crossbow', 'slingshot']);
 
 /** Lo que suena de cada tropa de la ciudad (T-098, CT-02, y Spotter, T-108) en vez de lo de siempre. */
 interface CitySfx {
@@ -89,6 +93,7 @@ const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grena
  * - La ballesta de Ada (T-064) suena a cuerda al disparar. Su virote da un golpe seco al primero que toca y, a los que
  *   atraviesa despues, uno flojo que se escalona (`boltPierce`): cuatro de golpe no suenan como cuatro virotes. La ballesta
  *   que se rompe a mordiscos suena a madera que se parte, como el muro.
+ * - El Tirachinas (T-111) suena al soltar la vaina y al reventar (`podCues`); los que caen en su zona no suenan aparte.
  * - El Brick (T-079): la semilla que para su escudo suena a chapa, sea del elemento que sea, y al caer suena su escudo de
  *   bruces. Sus pisadas, aparte (`brickSteps`).
  * - Las tropas de la ciudad (T-098) suenan a su objeto (`CITY_SFX`): la chapa de Capper, la tapa de Lid (que tambien suena a
@@ -114,7 +119,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
   for (const bullet of before.bullets) bulletElement.set(bullet.id, bullet.effect?.element ?? null);
   for (const event of events) if (event.type === 'shot') bulletElement.set(event.bullet.id, event.bullet.effect?.element ?? null);
   const enemies = new Map(before.enemies.map((enemy) => [enemy.id, enemy]));
-  const blasted = new Set(events.flatMap((event) => (event.type === 'mineExploded' || event.type === 'grenadeExploded' ? event.enemyIds : [])));
+  const blasted = new Set(events.flatMap((event) => (event.type === 'mineExploded' || event.type === 'grenadeExploded' ? event.enemyIds : event.type === 'podBurst' ? event.hits.map((hit) => hit.enemyId) : [])));
   /** Cae un jefe o se tumba la estatua (T-061): los que caen con el no suenan aparte. */
   const bossDown = events.some((event) => (event.type === 'enemyKilled' && isBoss(event.kind)) || (event.type === 'statueRefilled' && event.toppled));
 
@@ -128,6 +133,10 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         break;
       case 'boltHit':
         cues.push(at(event.order === 0 ? 'boltHit' : 'boltPierce', event.at.x));
+        break;
+      case 'podLaunched':
+      case 'podBurst':
+        cues.push(...podCues(event));
         break;
       case 'hit': {
         const element = bulletElement.get(event.bulletId) ?? null;
@@ -159,7 +168,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         break;
       case 'plantDestroyed': {
         const kind = sownKind(event.cell);
-        cues.push(at(kind === 'wall' || kind === 'crossbow' ? 'wallBreak' : kind === 'ice' ? 'iceBreak' : 'plantDestroyed', event.cell.col + 0.5));
+        cues.push(at(WOODEN.has(kind) ? 'wallBreak' : kind === 'ice' ? 'iceBreak' : 'plantDestroyed', event.cell.col + 0.5));
         break;
       }
       case 'grenadeLanded':
@@ -363,7 +372,7 @@ export function roundCues(events: readonly RoundEvent[], rounds: number, before?
       cues.push(at(melissa ? 'melissaLand' : 'statueLand', x));
       if (event.crushed) {
         const kind = before?.plants[event.crushed.lane]?.[event.crushed.col]?.kind;
-        cues.push(at(kind === 'wall' ? 'wallBreak' : kind === 'ice' ? 'iceBreak' : 'plantDestroyed', event.crushed.col + 0.5));
+        cues.push(at(WOODEN.has(kind) ? 'wallBreak' : kind === 'ice' ? 'iceBreak' : 'plantDestroyed', event.crushed.col + 0.5));
       }
     } else if (event.type === 'tideWarned') cues.push(tideAt('tideWarn'));
     else if (event.type === 'tideTurned') cues.push(tideAt(event.stage === 'high' ? 'tideRise' : 'tideFall'));
@@ -519,13 +528,13 @@ export function grenadeTicks(before: MatchState, after: MatchState): SfxCue[] {
 }
 
 /**
- * Lo que suena cuando el jugador hace algo en el tablero: sembrar (o montar la ballesta, T-064), infundir, fusionar, subir
+ * Lo que suena cuando el jugador hace algo en el tablero: sembrar (o montar un artilugio, T-064), infundir, fusionar, subir
  * de nivel, arrancar (T-046), desmontar o usar un poder.
  */
 export function actionCue(action: PlayerAction, x: number): SfxCue | null {
   switch (action.type) {
     case 'sow':
-      return at(action.card === 'shield' ? 'sowWall' : action.card === 'crossbow' ? 'setUp' : 'sow', x);
+      return at(action.card === 'shield' ? 'sowWall' : action.card === 'crossbow' ? 'setUp' : action.card === 'slingshot' ? 'slingSetUp' : 'sow', x);
     case 'infuse':
       return at(INFUSE_OF[action.element], x);
     case 'fuse':

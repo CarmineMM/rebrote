@@ -280,7 +280,7 @@ export const en: Dictionary = {
 
   hud: {
     cards: 'Cards',
-    cardNames: { shooter: 'Shooter', fire: 'Fire', ice: 'Ice', shield: 'Shield', crossbow: 'Crossbow' },
+    cardNames: { shooter: 'Shooter', fire: 'Fire', ice: 'Ice', shield: 'Shield', crossbow: 'Crossbow', slingshot: 'Slingshot' },
     cardHelp: {
       shooter: 'Plant a shooter',
       fire: 'Fire: on an empty tile, a mine that explodes',
@@ -290,6 +290,7 @@ export const en: Dictionary = {
       shield: 'Shield: on an empty tile, a sturdy wall that blocks shots',
       shieldInfuse: 'Shield: on an empty tile, a sturdy wall that blocks shots; on a shooter, it infuses it (one shield per barrel)',
       crossbow: 'Crossbow: set it up on an empty tile; its bolt pierces the row',
+      slingshot: 'Slingshot: set it up behind something, on an empty tile; its pods fly over everything',
     },
     iceNoSlow: "Ice doesn't slow anyone here",
     noFunds: 'Not enough coins',
@@ -502,6 +503,7 @@ export const en: Dictionary = {
     wall: 'Wall',
     wallAria: 'Wall',
     crossbow: 'Crossbow',
+    slingshot: 'Slingshot',
     dismantle: 'Dismantle',
     dismantleConfirm: 'Dismantle?',
     dismantleTitle: (refund) => `Dismantle: get ${refund} back, half of what you spent`,
@@ -565,6 +567,7 @@ export const en: Dictionary = {
       shieldInfuse: 'Shield shooter',
       uproot: 'Uproot',
       crossbow: 'Crossbow',
+      slingshot: 'Slingshot',
       relocate: 'Replant',
       grenade: 'Grenade',
       iceWall: 'Ice wall',
@@ -621,6 +624,10 @@ export const en: Dictionary = {
       crossbow: {
         setUp: "Set up Ada's crossbow on the lawn!",
         pierce: 'Its bolt goes right through a row!',
+      },
+      slingshot: {
+        setUp: 'Set up the slingshot behind something',
+        lob: "It lobs over the top, but can't hit what's up close",
       },
       relocate: {
         pick: 'Tap “Replant”, on the left',
@@ -1262,8 +1269,8 @@ export const en: Dictionary = {
     infuseMinePlus: (extra) => `Infuse: mine + ${extra}`,
     infuseWithWall: 'Infuse with the wall',
     infuseWallPlus: (extra) => `Infuse: wall + ${extra}`,
-    relocated: 'Replanted!',
-    boosted: 'Boosted!',
+    relocated: () => 'Replanted!',
+    boosted: () => 'Boosted!',
     fullThrottle: 'Full throttle!',
     nothingShoots: 'Nothing here can shoot',
     healed: (hp) => `+${hp}`,
@@ -1524,6 +1531,13 @@ export const en: Dictionary = {
       toFirst: (damage) => `${damage} to the first`,
       pierces: 'Pierces',
       piercesValue: (count) => `A third to the next ${count}`,
+      zone: 'Blast',
+      zoneValue: (cells) => `${cells} tiles each way, in its lane`,
+      zoneNote: (damage) => `${damage} to each of the others`,
+      rangeFrom: (cells) => `Its lane, from ${cells} tiles away`,
+      tooClose: "Can't reach what's right next to it",
+      burnAll: (amount) => `${amount} per second to everyone in the blast`,
+      slowAll: (percent) => `${percent} for everyone in the blast`,
       brickShield: 'Shield',
       brickShieldValue: (share) => `Seeds deal ${share}`,
       brickShieldNote: (iceWorks) =>
@@ -1649,6 +1663,18 @@ export const en: Dictionary = {
       subtitle: "Ada's contraption",
       about: 'Shoots bolts down its lane: they go through the enemies lined up in a row.',
       levels: (cord, bolt) => `String level ${cord} · Bolt level ${bolt}`,
+    },
+    slingshot: {
+      title: { plain: 'Slingshot', fire: 'Fire slingshot', ice: 'Ice slingshot', shield: 'Shield slingshot' },
+      subtitle: "Ada and Patty's contraption",
+      about: {
+        plain: "Lobs pods over everything, shields included, and they burst on a whole group. Keep something in front of it: it can't touch what gets close.",
+        fire: "Its pods burn everyone they reach. Keep something in front of it: it can't touch what gets close.",
+        ice: "Its pods slow everyone they reach. Keep something in front of it: it can't touch what gets close.",
+        iceNoSlow: "Its pods don't slow in this outbreak: the troops are immune. They deal their usual damage.",
+        shield: 'Lasts twice as long, and enemy shots stop at it: they never reach what is behind. It lobs just as hard as without the shield.',
+      },
+      levels: (fork, vine) => `Fork level ${fork} · Vine level ${vine}`,
     },
     iceWall: {
       title: 'Ice wall',

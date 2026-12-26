@@ -1,13 +1,13 @@
 # Mecánicas: artilugios
 
-Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Los artilugios de Ada (T-062), la ballesta (T-064), sus mejoras del Taller de Ada (T-073) y los ingenios de Ada (T-081). Cómo se hacen en el código: ADR-0030 y, las mejoras, ADR-0031.
+Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Los artilugios de Ada (T-062), la ballesta (T-064), sus mejoras del Taller de Ada (T-073), el Tirachinas (T-111) y los ingenios de Ada (T-081). Cómo se hacen en el código: ADR-0030; el Tirachinas, ADR-0033, y las mejoras, ADR-0031.
 
 ### Artilugios (T-064)
 Decidido por Carmine el 13 dic 2026: lo que fabrica Ada no son plantas sino artilugios, de madera, cuerda, muelles y latón, sin un solo chip, para que la IA no los pueda tocar. Los presenta Ada en el aviso (T-062, IN-04) y los enseña Boxer en su tour.
 - **Se montan** en una casilla vacía, con el mismo gesto que se siembra una disparadora (arrastrar la carta, o tocar carta y casilla). No se montan donde no se siembra: casilla ocupada, la de la estatua de Michelangelo o fuera del césped.
 - **Su carta** va en la bandeja detrás de las plantas (BA-06), con un marco de madera y latón que la distingue.
 - **Como lo sembrado:** tienen vida; los enemigos los muerden, les escupen, les recitan y los aplastan como a todo lo demás.
-- **No se infunden, no se fusionan ni suben de nivel en la partida**, y el nivel base del vivero no les toca. Soltar fuego, hielo o escudo encima no hace nada y no cobra; otra carta de artilugio encima, tampoco. Su panel y su ficha dicen el nivel de cada mejora del Taller de Ada (T-073, 0.31.6).
+- **No se fusionan ni suben de nivel en la partida.** Tampoco se infunden ni les toca el nivel base del vivero, salvo al Tirachinas (abajo). Soltar fuego, hielo o escudo encima de una ballesta no hace nada y no cobra; otra carta de artilugio encima, tampoco. Su panel y su ficha dicen el nivel de cada mejora del Taller de Ada (T-073, 0.31.6).
 - **Se mejoran en el Taller de Ada** (T-073) con engranajes: cada artilugio trae sus mejoras, de 5 pasos, que el jugador ve como niveles del 1 al 6 (0.31.6). Las reglas del Taller, en `interfaz-y-progreso.md`.
 - **Se desmontan** (BA-04) con las reglas de arrancar (T-046): desde que arrancar está desbloqueado, el botón "Desmontar" de su panel, con dos toques, devuelve la mitad de lo que costó, redondeado hacia abajo, esté como esté de vida.
 - **Se recolocan** con el invento (BA-08), como una disparadora, y llegan con la vida llena en cualquier nivel del invento (0.30.15).
@@ -53,6 +53,28 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 - **Se nota en la ballesta** (EN-07), en el tablero y en la foto de su ficha: la cuerda es más gruesa y pasa de crema a coral, trenzada desde el paso 2, y en el 5 es roja del todo, con remates de latón (0.37.8); la punta del virote crece, con aletas desde el paso 2, de latón a cobre (pasos 3 y 4) y a oro (5), con un lazo coral desde el 4 y un brillo en el 5. En el 5 el virote entero es dorado, con plumas de marfil, y al volar deja la estela de oro (0.37.8). La carta de la ballesta y los dibujos del Taller toman los mismos colores. La cuerda se tensa durante toda la recarga, sea de 4 s o de 1,8 s.
 - **Su panel y su ficha** dicen "Cuerda nivel 3 · Virote nivel 2" y los números de verdad (daño, lo que atraviesa y cadencia). Sin mejorar, las dos van en el nivel 1. Hasta 0.31.6 decían "Cuerda 2 de 5", que parecía que tuviera varias cuerdas o varios disparos (Carmine, 21 dic 2026).
 - **Con todo comprado** hace 816,7 de daño por segundo contra un enemigo y 1633 con la fila llena (T-106; antes, 233,3 y 466,7): entre una disparadora de nivel 10 (447,3) y una de nivel 15 (3176). La simulación, en `../10-taller-y-refugio.md`.
+
+### El Tirachinas (T-111)
+La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-04 cerradas por Carmine el 26 dic 2026; el aspecto (TI-05), por elegir. Reglas en `src/game/core/slingshot.ts` y `pods.ts`; los valores, como PROVISIONAL en `SLINGSHOT` (`src/game/config/balance/gadgets.ts`). Diseño en `../17-tirachinas.md`. **Aún no lo consigue ningún jugador** (T-113): solo se lleva con `?tirachinas=` en desarrollo.
+- **Lanza una vaina en arco** al primer enemigo de su carril que esté a 2 casillas o más, a la vista y en el césped. Pasa por encima de todo: del escudo del Brick, de la estatua y de lo propio.
+- **No alcanza a lo que tiene pegado.** Lo que está a menos de 2 casillas no cuenta: salta al siguiente, y si no hay otro, espera con la liana floja. La distancia solo cuenta al apuntar.
+- **La vaina sigue a su blanco** los 0,9 s que vuela. Si cae, salta, se entierra o se esconde antes, revienta donde estaba.
+- **Revienta en una zona de su carril,** 0,9 casillas a cada lado: el blanco se lleva todo el daño y los demás, la mitad. A los otros carriles no les llega nada. Si perdió a su blanco, todo el daño va al más adelantado de la zona. Alcanza a los ocultos y a quien va a cubierto; no, a lo que está en el aire o bajo tierra. A Brain no lo descubre.
+- **A la estatua dormida y al escudo de Melissa,** solo si no hay nadie más en el carril y durante el ataque (TI-03).
+- **Nace en el nivel base** de la partida y su daño crece con él como el de la disparadora. No sube de nivel.
+- **Se infunde una vez** (TI-02) con la carta o arrastrando lo sembrado: 150 monedas con cualquier elemento; al arrastrar se paga lo que falta. **Fuego** y **hielo:** la vaina se abre en tres semillas y quema o frena a todos los de la zona, lo mismo que una disparadora de su nivel, entero y de una vez; el daño de la vaina no cambia. **Escudo:** el doble de vida y para lo que va a lo de detrás.
+- **Se desmonta** por la mitad de lo gastado, con la infusión, y se recoloca. Le valen el impulso y A toda marcha, cuenta para lo que crece la estatua (BA-07) y Blaster lo duerme: infundirlo o recolocarlo lo despierta.
+
+| Dato (TI-01) | Tirachinas | Para comparar |
+|---|---|---|
+| Precio | 200 | Disparadora 100, ballesta 150 |
+| Vida | 300; con escudo, 600 | Ballesta 300 |
+| Daño de la vaina con nivel base 1 | 150 | Semilla 20, virote 50 |
+| Recarga | 3,2 s | Disparadora 1,4 s, ballesta 4 s |
+
+- **Tour** (`slingshot`): en la primera preparación en que se lleva, montarlo detrás de algo y ver desde dónde alcanza. Sin el aviso "¡YA LO TIENES!".
+- **Sonido:** montarlo (`slingSetUp`), la liana que se tensa, una vez por recarga y bajo (`slingStretch`), soltarla (`slingRelease`) y la vaina que revienta (`podBurst`, más la semilla de su elemento). Desmontarlo y romperse, como la ballesta.
+- **En la simulación:** `../17-tirachinas.md`.
 
 ### Los ingenios de Ada (T-081)
 Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 2026 con la recomendación. Reglas en `src/game/core/devices.ts`; los valores, como PROVISIONAL en `GEAR_WHEEL`, `CALTROPS` y `DEVICES` (`src/game/config/balance/devices.ts`). Diseño en `../10-taller-y-refugio.md` ("Parte 4").

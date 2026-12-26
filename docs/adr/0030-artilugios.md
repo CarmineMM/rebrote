@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-13
+- **Modificada por:** ADR-0033 (el Tirachinas se infunde y nace en el nivel base)
 - **Modifica:** ADR-0008 (el combate trae un proyectil nuevo, el virote, con su paso propio) y ADR-0010 (la partida guardada lleva los artilugios montados y sus virotes)
 
 ## Contexto

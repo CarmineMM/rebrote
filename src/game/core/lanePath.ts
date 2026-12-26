@@ -7,7 +7,7 @@
 import type { Sown } from './match';
 
 /**
- * ¿Para lo sembrado lo que va por su carril hacia lo de detras (T-024)? El muro y la disparadora con escudo (E-02): ningun
+ * ¿Para lo sembrado lo que va por su carril hacia lo de detras (T-024)? El muro, la disparadora con escudo (E-02) y el Tirachinas con escudo (T-111): ningun
  * disparo enemigo ni salto pasa por encima de ellos, y lo que paran les quita vida (E-01). Las demas plantas y las minas,
  * no: el escupitajo da a lo primero que encuentra, pero los ataques que cruzan el carril por encima de las plantas (los
  * versos del juglar, T-025, y de Elk Cloner, T-026) atraviesan todo lo que no es escudo.
@@ -15,7 +15,8 @@ import type { Sown } from './match';
 export function isShield(sown: Sown | null | undefined): boolean {
   if (!sown) return false;
   // El muro de hielo del poder (T-021, O-11) es un muro: para lo de detras como el escudo.
-  return sown.kind === 'wall' || sown.kind === 'ice' || (sown.kind === 'shooter' && sown.shooter.element === 'shield');
+  if (sown.kind === 'shooter') return sown.shooter.element === 'shield';
+  return sown.kind === 'wall' || sown.kind === 'ice' || (sown.kind === 'slingshot' && sown.element === 'shield');
 }
 
 /**

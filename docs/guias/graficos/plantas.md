@@ -75,6 +75,13 @@ Las referencias a "sección N" son a la numeración de antes de partir la guía 
 - **El virote (`BoltView`).** Sale de la boca (`muzzle()`) a la altura de las balas, con su sombrita, más rápido que una semilla y con otra forma: asta de madera, punta de latón y plumas. En cada enemigo que atraviesa deja un destello de latón (más grande en el primero, con anillo y astillas); aditivo solo con `quality.glows`. Se apaga al gastarse o al salir del tablero.
 - **Panel y ficha.** Al seleccionarla, el panel dice el nivel de su cuerda y su virote y, con arrancar desbloqueado, "Desmontar" con una llave de latón en vez del brote (el mismo botón de dos toques). Al desmontarla se pliega y se va (`pullOut`); recolocada, sale con hojas como una planta (`uproot`) y en la mano es `carriedCrossbow`. La ficha va con su foto (`PortraitSubject` `crossbow`), el halo del escudo, su daño al primero, lo que atraviesa y "Artilugio de Ada".
 
+### El Tirachinas (T-111)
+- **De las dos** (ADR-0033): horquilla y caja de Ada, liana y hojas de Patty. Sin cara, y lo que lanza son vainas de cáscara dorada con costillas, nunca frutas ni una bola. Se pinta en `slingshotArt.ts` (tres diseños en `slingshotDesigns.ts`, medidas en `slingshotKit.ts`); el del juego es `SLINGSHOT_DESIGN`. Sus texturas (`slingshotTextures.ts`) solo se pintan si la partida lo lleva.
+- **Carta.** La sexta, con el marco de la ballesta y la hoja de Patty (`PattyLeaf`) en la esquina; donde la carta va sin nombre, la hoja pasa al dibujo para no tapar el precio. Con seis cartas, `info.css` las encoge a 1360 px o menos.
+- **En el tablero (`SlingshotView`).** La liana se estira en cinco fotogramas que salen de la recarga (`slingshotFrame`); las hojas se mecen aparte. Dormido o con todo pegado, floja. Al soltar, la horquilla se va hacia delante y vuelve cimbreándose. Se toca hasta media horquilla (`contains`): en una fila, las puntas tapan la base del de detrás.
+- **La vaina (`PodView`).** Sube y cae según lo que le queda de vuelo, con su sombra en el suelo y un cerco que se cierra donde va a dar. Al reventar, cáscaras y semillas, con brasas o copos si está infundida.
+- **Comparte con la ballesta** `GadgetView` (morder, recolocar, desmontar, dormir) y `GadgetStage`, que los monta en la escena.
+
 ## 8. Subir de nivel (T-003) y ficha de información (T-010)
 
 - **Las reglas son de core.** Lo que cuesta y si se puede (`levelUpOffer`) y la subida (`levelUpPlant`) están en `src/game/core/match.ts`; el costo y lo que suma cada nivel, en `plants.ts` (`levelUpCost`, `levelBonus`). La escena selecciona, cobra en el acto y anima.

@@ -26,8 +26,8 @@ import { awake } from './nap';
 import { isDoorOpen, pushDoor, shutDoor } from './doors';
 import { isMolten, isUnderSmelter, repairCell } from './smelter';
 import { statueBlocks } from './statue';
-import { gadgetMaxHp, isFiringPiece, type Crossbow } from './gadgets';
-import type { IceBlock, MatchState, Plant, Sown } from './match';
+import { gadgetMaxHp, isFiringPiece, type FiringPiece } from './gadgets';
+import type { IceBlock, MatchState, Sown } from './match';
 import { plantMaxHp } from './plants';
 
 /** Los inventos de Patty (T-021): se fabrican con semillas en su Laboratorio y tienen niveles (T-022). */
@@ -255,7 +255,7 @@ export type RelocateBlocker = PowerBlocker | 'off-board' | 'no-plant' | 'same-ce
 
 /**
  * Por que no se puede elegir la planta de `from` para recolocarla (o null si se puede): solo disparadoras (O-03) y, desde
- * T-064 (BA-08), la ballesta.
+ * T-064 (BA-08), los artilugios.
  */
 export function relocateSourceBlocker(state: MatchState, from: Cell): RelocateBlocker | null {
   const power = powerBlocker(state, 'relocate');
@@ -293,7 +293,7 @@ export function relocateTargets(state: MatchState, from: Cell): Cell[] {
  * Vida con la que llega a su casilla nueva la planta (o la ballesta, T-064) que se recoloca con el poder de nivel `level`
  * (T-022): la que tenia mas lo que cura, en fraccion de su vida entera, sin pasarse de ella. Desde 0.30.15, la entera.
  */
-export function relocatedHp(plant: Plant | Crossbow, level: number): number {
+export function relocatedHp(plant: FiringPiece, level: number): number {
   const full = plant.kind === 'shooter' ? plantMaxHp(plant.shooter) : gadgetMaxHp(plant);
   return Math.min(full, plant.hp + full * relocateAt(level).heal);
 }
@@ -308,7 +308,7 @@ export function relocatedHp(plant: Plant | Crossbow, level: number): number {
 export function relocatePlant(state: MatchState, from: Cell, to: Cell): MatchState {
   const blocker = relocateBlocker(state, from, to);
   if (blocker) throw new Error(`No se puede recolocar: ${blocker}`);
-  const plant = sownIn(state, from) as Plant | Crossbow;
+  const plant = sownIn(state, from) as FiringPiece;
   const level = powerLevel(state, 'relocate');
   const { boost } = relocateAt(level);
   const hp = relocatedHp(plant, level);

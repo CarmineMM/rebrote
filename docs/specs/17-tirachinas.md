@@ -2,7 +2,7 @@
 
 Diseño del 26 dic 2026, a partir de lo que decidió Carmine el 15 y el 23 dic 2026. La pieza de esta fase: una horquilla de Ada con una liana de Patty que lanza vainas por encima de los escudos. Lo construyen T-111 a T-113. Todos los números son PROVISIONAL.
 
-**Estado:** diseñado, sin empezar.
+**Estado:** hecha la pieza (T-111), que solo se lleva en desarrollo, a falta de elegir su aspecto (TI-05). Quedan elegir las cartas (T-112) y conseguirlo (T-113).
 
 ## Lo decidido
 
@@ -79,7 +79,29 @@ En la copia de la spec 16, contra el brote 11 con nivel base 6 y 60 partidas por
 - **En el brote 10 no lo revienta:** con nivel base 5, 43 de 60 recién hecho y 54 de 60 con todo, frente a 45 de 60 sin él.
 - **Comprado demasiado pronto, hunde la partida.** Si el bot ahorra para él desde la ronda 1, gana 4 de 60 y cae casi siempre en la 3. Es para cuando ya hay algo delante.
 
-**Lo que no se ha medido:** infundido, en los brotes 1 a 9 al rejugarlos, y con los niveles 11 a 15. Es parte de T-111.
+### Con la pieza hecha (T-111, 26 dic 2026)
+
+`npm run sim`, `src/game/sim/slingshot.sim.ts`: el bot de referencia de cada brote con sus 3 columnas de disparadoras o, en el sitio de la tercera y desde la ronda 4, ballestas o Tirachinas. 20 partidas por caso. Entre paréntesis, lo que dura la pelea ganada con el jefe.
+
+| Brote (nivel base) | Disparadoras | Ballesta sin mejorar | Ballesta entera | Tirachinas recién hecho | Un paso en cada mejora | Tirachinas entero |
+|---|---|---|---|---|---|---|
+| 1, Creeper (1) | 18 (55 s) | 18 (60 s) | 19 (61 s) | 19 (60 s) | 19 (60 s) | 19 (60 s) |
+| 2, Elk Cloner (1) | 13 (92 s) | 0 | 20 (19 s) | 19 (77 s) | 20 (71 s) | 20 (50 s) |
+| 3, Brain (3) | 20 (30 s) | 18 (41 s) | 20 (18 s) | 20 (34 s) | 20 (33 s) | 20 (28 s) |
+| 4, Morris (3) | 20 (72 s) | 20 (68 s) | 20 (28 s) | 20 (59 s) | 20 (56 s) | 20 (45 s) |
+| 5, Michelangelo (3) | 0 | 0 | 9 (66 s) | 5 (129 s) | 13 (129 s) | 15 (128 s) |
+| 6, Melissa (3) | 20 (86 s) | 18 (100 s) | 20 (58 s) | 20 (92 s) | 20 (92 s) | 20 (77 s) |
+| 7, Chernobyl (5) | 20 (92 s) | 20 (106 s) | 20 (69 s) | 20 (90 s) | 20 (91 s) | 20 (78 s) |
+| 8, Code Red (5) | 11 (136 s) | 0 | 20 (56 s) | 20 (116 s) | 20 (103 s) | 20 (66 s) |
+| 9, Nimda (6) | 17 (97 s) | 6 (143 s) | 20 (73 s) | 10 (111 s) | 15 (105 s) | 19 (93 s) |
+| 10, Sasser (5) | 15 (168 s) | 2 (233 s) | 11 (104 s) | 15 (164 s) | 14 (152 s) | 17 (85 s) |
+| 11, Blaster (6) | 6 (169 s) | 0 | 1 (163 s) | 12 (156 s) | 13 (168 s) | 17 (67 s) |
+
+- **La ballesta entera merece su hueco:** con las mismas victorias, tumba al jefe bastante antes que el Tirachinas entero en los brotes 2, 3, 4, 6 y 8 (Elk Cloner, 19 s frente a 50; Morris, 28 frente a 45), y algo antes en el 7. En Nimda gana parecido y más rápido. En Michelangelo, Sasser y Blaster gana más veces el Tirachinas (con 60 partidas, 49 frente a 33 en Michelangelo y 50 frente a 40 en Sasser). No se baja la zona.
+- **Recién hecho no siempre se queda en lo que sustituye.** Con 60 partidas: Code Red, 60 frente a 33 con disparadoras; Blaster, 38 frente a 25; Sasser, 47 frente a 42; Nimda, 36 frente a 50. **En Code Red y en Blaster, pues, recién hecho ya es mejor que la tercera columna de disparadoras,** y la task quería que no lo fuera: lo decide Carmine (precio o daño). En Blaster no coincide con lo medido antes en la copia (26 frente a 33), que era de antes de su jefe.
+- **Infundirlo apenas se nota.** Con todo e infundido con fuego, hielo o escudo gana casi lo mismo que sin infundir, y en Nimda algo menos (con 60 partidas, 40, 41 y 42 frente a 47): infundir los cinco son 750 monedas que el bot no gasta en otra cosa. Dos motivos probables, sin medir por separado: la quemadura es pequeña al lado del daño de la vaina, y el bot ya lleva fuego y hielo en las disparadoras de ese carril.
+
+**Lo que no se ha medido:** los niveles 11 a 15, y un jugador que infunda el Tirachinas en vez de sus disparadoras.
 
 ## Elegir las cartas (T-112)
 

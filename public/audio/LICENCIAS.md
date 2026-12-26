@@ -28,6 +28,12 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `boltHit` | Kenney Impact Sounds: `impactPlank_medium_000.ogg` (sin agudos por encima de 3000 Hz, -2 dB) + Kenney Impact Sounds: `impactPunch_medium_002.ogg` (-6 dB) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `boltPierce` | Kenney Impact Sounds: `impactSoft_medium_004.ogg` (sin agudos por encima de 2600 Hz) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `dismantle` | Kenney RPG Audio: `creak2.ogg` (recortado 0-320 ms, -4 dB) + Kenney Impact Sounds: `impactWood_light_003.ogg` (-4 dB, +90 ms) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-450 ms, -6 dB, +220 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `slingSetUp` | Kenney Impact Sounds: `impactWood_heavy_001.ogg` (-3 dB) + Kenney RPG Audio: `cloth2.ogg` (recortado 0-260 ms, -5 dB, +110 ms) + Kenney Interface Sounds: `pluck_001.ogg` (velocidad 0.7, sin agudos por encima de 2400 Hz, -9 dB, +260 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `slingStretch` | Kenney RPG Audio: `creak3.ogg` (recortado 0-420 ms, velocidad 1.25, sin agudos por encima de 2600 Hz) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `slingRelease` | Kenney Interface Sounds: `pluck_002.ogg` (velocidad 0.62, sin agudos por encima de 2600 Hz) + Kenney RPG Audio: `cloth4.ogg` (recortado 0-200 ms, velocidad 1.3, -6 dB, +25 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `podBurst-1` | Kenney Impact Sounds: `impactPunch_medium_001.ogg` (sin agudos por encima de 2600 Hz) + Kenney Impact Sounds: `impactWood_light_000.ogg` (-6 dB, +15 ms) + Kenney Impact Sounds: `footstep_grass_000.ogg` (recortado 0-260 ms, -7 dB, +40 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `podBurst-2` | Kenney Impact Sounds: `impactPunch_medium_003.ogg` (sin agudos por encima de 2600 Hz) + Kenney Impact Sounds: `impactWood_light_002.ogg` (-6 dB, +15 ms) + Kenney Impact Sounds: `footstep_grass_002.ogg` (recortado 0-260 ms, -7 dB, +40 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `podBurst-3` | Kenney Impact Sounds: `impactPunch_medium_004.ogg` (sin agudos por encima de 2600 Hz) + Kenney Impact Sounds: `impactWood_light_004.ogg` (-6 dB, +15 ms) + Kenney Impact Sounds: `footstep_grass_004.ogg` (recortado 0-260 ms, -7 dB, +40 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `plantDestroyed` | Kenney Impact Sounds: `impactPunch_medium_000.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `coin` | Kenney RPG Audio: `handleCoins2.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `hit-1` | Kenney Impact Sounds: `impactGeneric_light_000.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |

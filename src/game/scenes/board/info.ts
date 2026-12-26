@@ -11,7 +11,7 @@ import { coveredIds } from '../../core/cover';
 import { immunitiesOf } from '../../core/immunity';
 import type { Cell } from '../../core/board';
 import { doorCell } from '../../core/doors';
-import { crossbowAt, iceAt, mineAt, plantAt, sownAt, wallAt, type MatchState } from '../../core/match';
+import { crossbowAt, iceAt, mineAt, plantAt, slingshotAt, sownAt, wallAt, type MatchState } from '../../core/match';
 import { outbreakScript } from '../../core/outbreaks';
 import { doorOmen } from '../../core/doorFight';
 import { isOnRoofs } from '../../core/roofFight';
@@ -19,7 +19,7 @@ import { infuseFeature, isBossPreparing, isUnlocked, levelCap, roundScript } fro
 import { isEbbing, isLowTide, tideHaste } from '../../core/tide';
 import { troopVariant } from '../../core/variants';
 import { caltropsAt } from '../../core/devices';
-import { caltropsInfo, crossbowInfo, doorInfo, enemyInfo, fallenInfo, iceInfo, mineInfo, shooterInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
+import { caltropsInfo, crossbowInfo, doorInfo, enemyInfo, fallenInfo, iceInfo, mineInfo, shooterInfo, slingshotInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
 import { hasUpgrades } from '../../core/workshop';
 import { crossbowLook } from '../../view/crossbowArt';
 import type { PortraitSubject } from '../../view/portrait';
@@ -96,6 +96,11 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
     if (!crossbow) return null;
     data = crossbowInfo(crossbow, target.cell, match.upgrades, match.throttle);
     subject = hasUpgrades(match.upgrades) ? { kind: 'crossbow', look: crossbowLook(match.upgrades) } : { kind: 'crossbow' };
+  } else if (target.kind === 'slingshot') {
+    const sling = slingshotAt(match, target.cell);
+    if (!sling) return null;
+    data = slingshotInfo(sling, target.cell, match.upgrades, immunitiesOf(match), match.throttle);
+    subject = { kind: 'slingshot', element: sling.element };
   } else if (target.kind === 'caltrops') {
     const patch = caltropsAt(match, target.cell);
     if (!patch) return null;

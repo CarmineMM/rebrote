@@ -1,6 +1,6 @@
 # [Artilugios] El Tirachinas: la regla, la carta y el aspecto
 
-- **Estado:** Pendiente
+- **Estado:** En curso
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** ninguna
@@ -36,51 +36,57 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| TI-01 | Sus números | 200 monedas, 300 de vida, 150 de daño con nivel base 1, 3,2 s de recarga, 0,9 s de vuelo. No da a menos de 2 casillas. Zona de 0,9 casillas en su carril: el primero, todo; los demás, la mitad | Así, PROVISIONAL: recién hecho gana 26 de 60 donde las disparadoras ganan 33 | Carmine |
-| TI-02 | ¿Cuánto cuesta infundirlo y qué hace? | a) 150, el doble que una disparadora de un cañón: el fuego quema y el hielo frena a todos los de la zona, como una semilla de su nivel; el escudo le dobla la vida y para lo de detrás. b) 75 | a): alcanza a varios a la vez. No está simulado: se mide aquí | Carmine |
-| TI-03 | ¿Apunta a la estatua dormida de Michelangelo y al escudo de Melissa? | a) No, si detrás hay alguien: lanza por encima. Si no hay nadie más, sí. b) Como la ballesta, siempre | a): es lo suyo, pasar por encima | Carmine |
-| TI-04 | Su nombre en inglés | a) *Slingshot*. b) *Catapult* | a): b) suena a Plantas contra Zombies | Carmine |
+| TI-01 | Sus números | 200 monedas, 300 de vida, 150 de daño con nivel base 1, 3,2 s de recarga, 0,9 s de vuelo. No da a menos de 2 casillas. Zona de 0,9 casillas en su carril: el primero, todo; los demás, la mitad | **Cerrada (26 dic 2026):** así, PROVISIONAL | **Carmine (26 dic 2026)** |
+| TI-02 | ¿Cuánto cuesta infundirlo y qué hace? | a) 150, el doble que una disparadora de un cañón: el fuego quema y el hielo frena a todos los de la zona, como una semilla de su nivel; el escudo le dobla la vida y para lo de detrás. b) 75 | **Cerrada (26 dic 2026):** a), 150 con cualquier elemento; al arrastrar uno sembrado se paga lo que falta. Se mide en la simulación | **Carmine (26 dic 2026)** |
+| TI-03 | ¿Apunta a la estatua dormida de Michelangelo y al escudo de Melissa? | a) No, si detrás hay alguien: lanza por encima. Si no hay nadie más, sí. b) Como la ballesta, siempre | **Cerrada (26 dic 2026):** a) | **Carmine (26 dic 2026)** |
+| TI-04 | Su nombre en inglés | a) *Slingshot*. b) *Catapult* | **Cerrada (26 dic 2026):** a), *Slingshot*; en el código, `slingshot` | **Carmine (26 dic 2026)** |
 | TI-05 | Aspecto | Tres propuestas en `/proposals/artilugios.html`: a) una horquilla de rama clavada en una caja de herramientas, con la liana viva y hojas que se mueven; b) una horquilla de tubería de latón sobre un trípode, con la liana trenzada; c) dos llaves inglesas cruzadas, con la liana atada entre ellas | a): se ve que es de las dos. Ninguna, con cara; lo que lanza son vainas, nunca frutas ni verduras | Carmine |
 
 ## 5. Criterios de aceptación
 
 ### Montarlo
 
-- [ ] Su carta es la sexta, con marco de artilugio y una hoja que dice que también es de Patty. Se monta en una casilla vacía con el gesto de siempre y cuesta lo de TI-01.
-- [ ] Nace en el nivel base de la partida. No sube de nivel ni se fusiona: soltarle otro encima no hace nada ni cobra.
-- [ ] Se infunde una vez con fuego, hielo o escudo (TI-02), arrastrando la carta o un elemento sembrado, como una disparadora.
-- [ ] Se desmonta por la mitad de lo gastado, infusión incluida. Se recoloca con el invento.
+- [x] Su carta es la sexta, con marco de artilugio y una hoja que dice que también es de Patty. Se monta en una casilla vacía con el gesto de siempre y cuesta lo de TI-01.
+- [x] Nace en el nivel base de la partida. No sube de nivel ni se fusiona: soltarle otro encima no hace nada ni cobra.
+- [x] Se infunde una vez con fuego, hielo o escudo (TI-02), arrastrando la carta o un elemento sembrado, como una disparadora.
+- [x] Se desmonta por la mitad de lo gastado, infusión incluida. Se recoloca con el invento.
 
 ### Lanzar
 
-- [ ] Apunta al primer enemigo de su carril que esté a 2 casillas o más, a la vista y en el césped. Lo que esté más cerca no cuenta: salta al siguiente.
-- [ ] La vaina tarda 0,9 s y sigue a su blanco. Si cae antes, revienta donde estaba.
-- [ ] Al reventar, el blanco se lleva todo el daño y los demás de su carril a 0,9 casillas o menos, la mitad. A los otros carriles no llega.
-- [ ] Pasa por encima del Brick y le hace el daño entero. Alcanza a quien va a cubierto detrás si está en la zona.
-- [ ] No da a lo que está en el aire ni bajo tierra. A los ocultos no les apunta, pero la zona les da.
-- [ ] El daño crece con el nivel base igual que el de la disparadora.
-- [ ] A toda marcha y el impulso de recolocar le valen como a todo lo que dispara, y cuenta para lo que crece la estatua (BA-07).
-- [ ] Los enemigos lo atacan como a todo lo sembrado.
+- [x] Apunta al primer enemigo de su carril que esté a 2 casillas o más, a la vista y en el césped. Lo que esté más cerca no cuenta: salta al siguiente.
+- [x] La vaina tarda 0,9 s y sigue a su blanco. Si cae antes, revienta donde estaba.
+- [x] Al reventar, el blanco se lleva todo el daño y los demás de su carril a 0,9 casillas o menos, la mitad. A los otros carriles no llega.
+- [x] Pasa por encima del Brick y le hace el daño entero. Alcanza a quien va a cubierto detrás si está en la zona.
+- [x] No da a lo que está en el aire ni bajo tierra. A los ocultos no les apunta, pero la zona les da.
+- [x] El daño crece con el nivel base igual que el de la disparadora.
+- [x] A toda marcha y el impulso de recolocar le valen como a todo lo que dispara, y cuenta para lo que crece la estatua (BA-07).
+- [x] Los enemigos lo atacan como a todo lo sembrado.
 
 ### Se ve, se oye y se aprende
 
-- [ ] La liana se estira durante la recarga. La vaina se ve subir y caer, con su sombra en el suelo, que dice dónde va a dar.
-- [ ] Con un enemigo pegado y ninguno lejos, se ve que no puede: la liana no se estira.
-- [ ] Su ficha dice el daño, la recarga, la zona y "No alcanza a lo que tiene pegado".
-- [ ] Su tour (regla 9), en la primera preparación en que se lleva: ponerlo detrás de algo. Sin el aviso "¡YA LO TIENES!": no tiene presentación.
-- [ ] Sonidos con alternativas (regla 10): montar, tensar, soltar y reventar.
+- [x] La liana se estira durante la recarga. La vaina se ve subir y caer, con su sombra en el suelo, que dice dónde va a dar.
+- [x] Con un enemigo pegado y ninguno lejos, se ve que no puede: la liana no se estira.
+- [x] Su ficha dice el daño, la recarga, la zona y "No alcanza a lo que tiene pegado".
+- [x] Su tour (regla 9), en la primera preparación en que se lleva: ponerlo detrás de algo. Sin el aviso "¡YA LO TIENES!": no tiene presentación.
+- [x] Sonidos con alternativas (regla 10): montar, tensar, soltar y reventar.
 
 ### Calidad
 
-- [ ] La regla, en un archivo propio de `core`, con test. Números en `balance`, PROVISIONAL (regla 2).
-- [ ] ADR nuevo, o ADR-0030 al día (regla 7): un artilugio que se infunde y al que le toca el nivel base.
-- [ ] La partida guardada lleva los montados y las vainas en vuelo; sube `SAVE_VERSION` (regla 8).
-- [ ] El bot sabe usarlo. Simulación en los brotes 1 a 11 con y sin él, sin mejorar y con todo, y también infundido.
-- [ ] **Una ballesta entera sigue mereciendo su hueco** frente a un Tirachinas entero en al menos dos brotes. Si no, se baja la zona.
-- [ ] Textos en español e inglés (regla 6). Vocabulario en `01-mecanicas.md`.
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
+- [x] La regla, en un archivo propio de `core`, con test. Números en `balance`, PROVISIONAL (regla 2).
+- [x] ADR nuevo, o ADR-0030 al día (regla 7): un artilugio que se infunde y al que le toca el nivel base.
+- [x] La partida guardada lleva los montados y las vainas en vuelo; sube `SAVE_VERSION` (regla 8).
+- [x] El bot sabe usarlo. Simulación en los brotes 1 a 11 con y sin él, sin mejorar y con todo, y también infundido.
+- [x] **Una ballesta entera sigue mereciendo su hueco** frente a un Tirachinas entero en al menos dos brotes. Si no, se baja la zona.
+- [x] Textos en español e inglés (regla 6). Vocabulario en `01-mecanicas.md`.
+- [x] `npm test` y `npm run build` pasan.
+- [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
 - [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+
+### Lo que falta para cerrarla (26 dic 2026)
+
+- **TI-05, el aspecto:** el juego lleva la a) mientras Carmine no elija.
+- **Los sonidos,** por escuchar: van puestas las primeras alternativas (`/tests/sonidos.html`).
+- **Un objetivo que no se cumple del todo:** recién hecho ya gana a la tercera columna de disparadoras en Code Red y en Blaster (números en la spec 17). Si se cambia, lo decide Carmine.
 
 ## 6. Casos límite y riesgos
 

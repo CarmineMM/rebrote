@@ -9,6 +9,7 @@ import type { DoorFight } from './core/doorFight';
 import type { StatusEffect } from './core/immunity';
 import type { OutbreakId } from './core/outbreaks';
 import type { ElementType } from './core/plants';
+import type { GadgetKind } from './core/gadgets';
 import type { CarriedPower, PowerBlocker, PowerId } from './core/powers';
 import type { RebootFightStage } from './core/rebootFight';
 import type { PerchStage } from './core/roofFight';
@@ -235,6 +236,8 @@ export interface MatchRequest {
   baseLevel?: number;
   /** Mejoras del Taller de Ada de la partida nueva (T-073): las compradas; sin ellas, ninguna. En desarrollo, `?taller=`. */
   upgrades?: Upgrades;
+  /** Lleva el Tirachinas (T-111). Hasta que se investigue (T-113), solo en desarrollo, con `?tirachinas=`. */
+  slingshot?: boolean;
   /** Reparto del Refugio de la partida nueva (T-075): el de ahora; sin el, nadie trabaja. */
   jobs?: Jobs;
   /** Lo investigado en la mesa para la partida nueva (T-083): lo de ahora; sin ello, nada. */
@@ -273,9 +276,9 @@ export interface LevelUpPanel {
 export interface PlantPanel {
   /** Casilla de la planta ("carril:columna"): cambia al seleccionar otra. */
   id: string;
-  /** Disparadora, muro (T-024) o ballesta de Ada (T-064): esta no sube de nivel y se desmonta en vez de arrancarse. */
-  subject: 'shooter' | 'wall' | 'crossbow';
-  /** Nivel de la disparadora; 1 en un muro o una ballesta, que no tienen. */
+  /** Disparadora, muro (T-024) o un artilugio (T-064, T-111): estos no suben de nivel y se desmontan en vez de arrancarse. */
+  subject: 'shooter' | 'wall' | GadgetKind;
+  /** Nivel de la disparadora; 1 en un muro o un artilugio, que no suben. */
   level: number;
   /** Tramo de color de la medallita (cambia cada 5 niveles), para pintar la misma en el panel; null en nivel 1, que no lleva. */
   medalTier: number | null;
@@ -287,10 +290,10 @@ export interface PlantPanel {
   /** Lo que devuelve arrancarlo (T-046) o desmontarla, o null si en esta partida aun no se puede arrancar. */
   uproot: number | null;
   /**
-   * Ballesta: el nivel de su cuerda y su virote, que se mejoran en el Taller de Ada (T-073); 1 sin mejorar (0.31.6). Null en
+   * Artilugio: el nivel de sus dos mejoras (T-073), la cuerda y el virote o la horquilla y la liana; 1 sin mejorar (0.31.6). Null en
    * lo demas.
    */
-  upgradeLevels: { cord: number; bolt: number } | null;
+  upgradeLevels: readonly [number, number] | null;
   /** Dormida por Blaster (T-110): los segundos de ataque que le quedan, hacia arriba. Null si esta despierta. */
   napSeconds: number | null;
   /**
@@ -580,13 +583,16 @@ export type TourSpotId =
   | 'wheelCell'
   | 'caltropsCells'
   // La ballesta montada (T-064)
-  | 'crossbow';
+  | 'crossbow'
+  // El Tirachinas (T-111): donde montarlo, detras de algo, y el montado.
+  | 'slingshotCell'
+  | 'slingshot';
 
 /**
  * Zonas del tablero que un tour ilumina con su contorno (T-013): el carril de una disparadora, el de la ballesta (T-064), el
  * de la rueda dentada (T-081) y el borde por donde se cuelan.
  */
-export type TourAreaId = 'shooterLane' | 'crossbowLane' | 'wheelLane' | 'exit';
+export type TourAreaId = 'shooterLane' | 'crossbowLane' | 'slingshotLane' | 'wheelLane' | 'exit';
 
 /** Elipse en coordenadas de la pagina: centro y radios. */
 export interface TourSpot {

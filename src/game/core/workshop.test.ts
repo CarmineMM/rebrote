@@ -18,7 +18,7 @@ import {
   nextUpgradeStep,
   NO_UPGRADES,
   sanitizeUpgrades,
-  UPGRADE_IDS,
+  WORKSHOP_UPGRADE_IDS,
   upgradeBlocker,
   upgradesFromParam,
   upgradesOf,
@@ -38,7 +38,7 @@ const wallet = (gears: number, upgrades = NO_UPGRADES): WorkshopWallet => ({ gea
 describe('Taller de Ada: las mejoras de la ballesta (EN-03, EN-04)', () => {
   it('la ballesta tiene dos: la cuerda y el virote, en ese orden', () => {
     expect(upgradesOf('crossbow')).toEqual(['cord', 'bolt']);
-    expect(UPGRADE_IDS).toEqual(['cord', 'bolt']);
+    expect(WORKSHOP_UPGRADE_IDS).toEqual(['cord', 'bolt']);
   });
 
   it('la cuerda baja la recarga de 4 s a 1,8 s en 5 pasos', () => {
@@ -55,14 +55,14 @@ describe('Taller de Ada: las mejoras de la ballesta (EN-03, EN-04)', () => {
   });
 
   it('cada lista de pasos va con su lista de precios', () => {
-    for (const id of UPGRADE_IDS) expect(WORKSHOP[id]).toHaveLength(WORKSHOP.prices[id].length);
+    for (const id of WORKSHOP_UPGRADE_IDS) expect(WORKSHOP[id]).toHaveLength(WORKSHOP.prices[id].length);
   });
 });
 
 describe('Taller de Ada: los precios (EN-05)', () => {
   it('15, 30 y 50 engranajes los tres primeros pasos; los dos ultimos, 80 y 120 la cuerda y 200 y 450 el virote (0.37.6, Carmine): 1040 todo', () => {
     expect(WORKSHOP.prices).toEqual({ cord: [15, 30, 50, 80, 120], bolt: [15, 30, 50, 200, 450] });
-    for (const id of UPGRADE_IDS) {
+    for (const id of WORKSHOP_UPGRADE_IDS) {
       expect([0, 1, 2, 3, 4].map((step) => nextUpgradeStep(wallet(0, { [id]: step }), id)?.cost)).toEqual(WORKSHOP.prices[id]);
     }
     expect(workshopTotal()).toBe(1040);
@@ -90,7 +90,7 @@ describe('Taller de Ada: los precios (EN-05)', () => {
 
   it('comprar todo cuesta justo 1040 y deja las dos al maximo', () => {
     let current = wallet(workshopTotal());
-    for (const id of UPGRADE_IDS) for (let i = 0; i < upgradeSteps(id); i++) current = buyUpgrade(current, id);
+    for (const id of WORKSHOP_UPGRADE_IDS) for (let i = 0; i < upgradeSteps(id); i++) current = buyUpgrade(current, id);
     expect(current).toEqual(wallet(0, { cord: 5, bolt: 5 }));
   });
 

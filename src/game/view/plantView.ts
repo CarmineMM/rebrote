@@ -13,14 +13,14 @@ import type { CannonCount, ElementType, Shooter } from '../core/plants';
 import { reducedMotion } from '../reducedMotion';
 import type { ScreenPoint } from './perspective';
 import { type Effects, mixColor } from './effects';
+import { VARIANT_FX, infuseBurst } from './infuseBurst';
 import { entityDepth, perspective } from './layout';
 import { gardenTier } from './gardenArt';
 import { LevelGarden } from './levelGarden';
 import { NAP_SIZE, NAP_TEX } from './napArt';
 import { MEDAL_SPROUT, MEDAL_TIERS, medalTier, showsMedal, showsSprout } from './levelMedal';
 import { SHOOTER, type ShooterDesign } from './shooterShape';
-import { text } from '../../i18n';
-import { TEX, artInv, medalTexture, shooterTexture, shooterVariant, type ShooterVariant } from './textures';
+import { TEX, artInv, medalTexture, shooterTexture, shooterVariant } from './textures';
 
 /** Como se coloca y se ve la disparadora. Son medidas de aspecto, en anchos de casilla. */
 export const PLANT_LOOK = {
@@ -45,22 +45,6 @@ export const PLANT_LOOK = {
   /** Dormida por Blaster (T-110): cabeza caida hacia delante, mas ancha y mas baja, y respira despacio. */
   asleep: { angle: 8, scaleX: 1.05, scaleY: 0.92, breath: 0.035, ms: 1900 },
 } as const;
-
-/** Colores de los efectos de cada variante: fogonazo del canon y destellos al fusionarse o infundirse. */
-const VARIANT_FX: Record<ShooterVariant, { muzzle: number; muzzleGlow: number; burst: number; burstGlow: number }> = {
-  normal: { muzzle: 0xd6ff96, muzzleGlow: 0xc8ff8a, burst: 0xc8ff8a, burstGlow: 0xd6ff96 },
-  fire: { muzzle: 0xffc46b, muzzleGlow: 0xff9a3d, burst: 0xffa04d, burstGlow: 0xffd27a },
-  ice: { muzzle: 0xc8f0ff, muzzleGlow: 0x8fd8ff, burst: 0x8fd8ff, burstGlow: 0xd8f6ff },
-  // Escudo (T-024): dispara como una normal (fogonazo lima) y destella en ambar de corteza al fusionarse o infundirse.
-  shield: { muzzle: 0xd6ff96, muzzleGlow: 0xc8ff8a, burst: 0xf0c27a, burstGlow: 0xffe3b0 },
-};
-
-/** Colores del texto que salta al infundir cada elemento. El texto ("¡Fuego!"), en `board.infused` de `src/i18n/`. */
-const INFUSED_TEXT: Record<ElementType, { color: string; stroke: string }> = {
-  fire: { color: '#ffe3a0', stroke: '#8a2410' },
-  ice: { color: '#e6f7ff', stroke: '#1f5a8a' },
-  shield: { color: '#ffeccb', stroke: '#4a2c12' },
-};
 
 /** Boca de un canon respecto a los pies, en anchos de casilla: hacia delante (`x`) y hacia arriba (`up`). */
 export interface Muzzle {
@@ -357,29 +341,7 @@ export class PlantView {
   infuse(element: ElementType, hpRatio?: number): void {
     this.element = element;
     this.morph(hpRatio);
-    const w = this.cellWidth;
-    const depth = this.holder.depth + 0.7;
-    const middle = { x: this.base.x, y: this.base.y - w * 0.5 };
-    const colors = VARIANT_FX[shooterVariant(element)];
-    if (element === 'fire') {
-      this.fx.fire(this.base.x, this.base.y - w * 0.1, 14);
-      this.fx.fire(middle.x, middle.y, 8);
-      this.fx.embers(middle.x, middle.y, 12);
-    } else if (element === 'ice') {
-      this.fx.frost(this.base.x, this.base.y - w * 0.1, 12);
-      this.fx.frost(middle.x, middle.y, 8);
-      this.fx.mist(this.base.x, this.base.y - w * 0.2, 6);
-      this.fx.sparkles(middle.x, middle.y, 8);
-    } else {
-      this.fx.bark(this.base.x, this.base.y - w * 0.1, 10);
-      this.fx.bark(middle.x, middle.y, 6);
-      this.fx.leaves(middle.x, middle.y, 6);
-      this.fx.groundRing(this.base.x, this.base.y, w * 1.05, w * 0.34, colors.burst, this.holder.depth - 0.4, 480, 0.9);
-    }
-    this.fx.ring(middle.x, middle.y, w * 1.3, colors.burst, depth, 460, 0.9);
-    this.fx.glow(middle.x, middle.y, w * 1.5, colors.burstGlow, depth, 460);
-    const label = INFUSED_TEXT[element];
-    this.fx.floatText(text().board.infused[element], this.base.x, this.base.y - w * 1.05, label);
+    infuseBurst(this.fx, element, this.base, this.cellWidth, this.holder.depth);
     this.startAura();
   }
 

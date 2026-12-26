@@ -367,7 +367,7 @@ export const es = {
 
   hud: {
     cards: 'Cartas',
-    cardNames: { shooter: 'Disparadora', fire: 'Fuego', ice: 'Hielo', shield: 'Escudo', crossbow: 'Ballesta' },
+    cardNames: { shooter: 'Disparadora', fire: 'Fuego', ice: 'Hielo', shield: 'Escudo', crossbow: 'Ballesta', slingshot: 'Tirachinas' },
     cardHelp: {
       shooter: 'Sembrar disparadora',
       fire: 'Fuego: en una casilla vacía, mina que explota',
@@ -379,6 +379,8 @@ export const es = {
       shieldInfuse: 'Escudo: en una casilla vacía, muro que aguanta y para los disparos; sobre una disparadora, la infunde (un escudo por cañón)',
       /** La ballesta (T-064): el primer artilugio de Ada. Se monta (BA-03), no se siembra. */
       crossbow: 'Ballesta: móntala en una casilla vacía; su virote atraviesa la fila',
+      /** El Tirachinas (T-111): de Ada y de Patty. */
+      slingshot: 'Tirachinas: móntalo detrás de algo, en una casilla vacía; sus vainas pasan por encima de todo',
     },
     /** El hielo en un brote inmune a la ralentizacion (T-088, IE-05): bajo la carta mientras esta cogida, y al final de su ayuda. */
     iceNoSlow: 'Aquí el hielo no frena',
@@ -613,7 +615,9 @@ export const es = {
     level: (level: number) => `Nivel ${level}`,
     max: '(máximo)',
     /** Dormida por Blaster (T-110). `levelUp`: se puede subir ya, y eso la despierta (BL-07). */
-    napping: (seconds: number, levelUp: boolean): string => (levelUp ? `Dormida (${seconds} s): si la subes, despierta` : `Dormida: ${seconds} s de ataque`),
+    /** `he`, el Tirachinas (T-111); la disparadora y la ballesta, en femenino. */
+    napping: (seconds: number, levelUp: boolean, he: boolean): string =>
+      levelUp ? `Dormida (${seconds} s): si la subes, despierta` : `${he ? 'Dormido' : 'Dormida'}: ${seconds} s de ataque`,
     base: 'Daño y cadencia de base',
     /** Lo que da el nivel; la vida (T-035), solo si crece: en los niveles con premio. */
     bonus: (damage: string, rate: string, hp?: string) => `Daño +${damage} · Cadencia +${rate}${hp ? ` · Vida +${hp}` : ''}`,
@@ -643,6 +647,8 @@ export const es = {
      * que funciona como "Arrancar": "la mitad" es `UPROOT.refund`, como en `uprootTitle`.
      */
     crossbow: 'Ballesta',
+    /** El Tirachinas (T-111), igual: su horquilla y su liana. */
+    slingshot: 'Tirachinas',
     dismantle: 'Desmontar',
     dismantleConfirm: '¿Desmontar?',
     dismantleTitle: (refund: number) => `Desmontar: recuperas ${refund}, la mitad de lo gastado`,
@@ -729,6 +735,7 @@ export const es = {
       shieldInfuse: 'Disparadora con escudo',
       uproot: 'Arrancar',
       crossbow: 'Ballesta',
+      slingshot: 'Tirachinas',
       relocate: 'Recolocar',
       grenade: 'Granada',
       iceWall: 'Muro de hielo',
@@ -793,6 +800,11 @@ export const es = {
       crossbow: {
         setUp: '¡Monta la ballesta de Ada en el césped!',
         pierce: '¡Su virote los atraviesa en fila!',
+      },
+      // T-111: el Tirachinas de Ada y Patty, en la primera preparacion en que se lleva.
+      slingshot: {
+        setUp: 'Monta el Tirachinas detrás de algo',
+        lob: 'Lanza por encima, pero no a lo que tiene pegado',
       },
       // T-021: los poderes del panel izquierdo.
       relocate: {
@@ -1647,9 +1659,10 @@ export const es = {
     infuseWithWall: 'Infundir con el muro',
     infuseWallPlus: (extra: string) => `Infundir: muro + ${extra}`,
     /** Poderes (T-021). */
-    relocated: '¡Recolocada!',
+    /** `he`, el Tirachinas (T-111); la disparadora y la ballesta, en femenino. */
+    relocated: (he: boolean): string => (he ? '¡Recolocado!' : '¡Recolocada!'),
     /** Llega impulsada (T-105): nivel 5 o más del invento. */
-    boosted: '¡Impulsada!',
+    boosted: (he: boolean): string => (he ? '¡Impulsado!' : '¡Impulsada!'),
     /** A toda marcha (T-106): al usarla, y si no hay nada que dispare. */
     fullThrottle: '¡A toda marcha!',
     nothingShoots: 'No hay nada que dispare',
@@ -2013,6 +2026,14 @@ export const es = {
       toFirst: (damage: string) => `${damage} al primero`,
       pierces: 'Atraviesa',
       piercesValue: (count: number) => `Un tercio a los ${count} siguientes`,
+      /** El Tirachinas (T-111): su zona, lo que se llevan los demas y lo que no alcanza. */
+      zone: 'Zona',
+      zoneValue: (cells: string) => `${cells} casillas a cada lado, en su carril`,
+      zoneNote: (damage: string) => `${damage} a cada uno de los demás`,
+      rangeFrom: (cells: string) => `Su carril, desde ${cells} casillas`,
+      tooClose: 'No alcanza a lo que tiene pegado',
+      burnAll: (amount: string) => `${amount} por segundo a todos los de la zona`,
+      slowAll: (percent: string) => `Un ${percent} a todos los de la zona`,
       /** El Brick (T-079, BK-05): lo que para su escudo, las tropas que se ponen a cubierto detras y como se le responde. */
       brickShield: 'Escudo',
       brickShieldValue: (share: string) => `Las semillas le hacen el ${share}`,
@@ -2125,7 +2146,7 @@ export const es = {
       behindRoof: 'Escondido: no le llega nada',
       inSight: '¡A la vista!',
       /** Una disparadora o una ballesta dormida por el disparo de Blaster (T-110): su tiempo solo corre en el ataque. */
-      napping: (time: string) => `Dormida: despierta en ${time} de ataque`,
+      napping: (time: string, he: boolean): string => `${he ? 'Dormido' : 'Dormida'}: despierta en ${time} de ataque`,
       awake: '¡Despierto!',
       /** Melissa (T-065): tras su escudo no se la puede vencer; en la pelea, si. */
       shielded: 'Tras su escudo: no se la puede vencer',
@@ -2174,6 +2195,20 @@ export const es = {
       about: 'Dispara virotes por su carril: atraviesan a los enemigos que van en fila.',
       /** El nivel de sus dos mejoras (0.31.6): sin mejorar, 1. Tambien en su panel del tablero. */
       levels: (cord: number, bolt: number) => `Cuerda nivel ${cord} · Virote nivel ${bolt}`,
+    },
+    /** El Tirachinas (T-111): el artilugio que se infunde. */
+    slingshot: {
+      title: { plain: 'Tirachinas', fire: 'Tirachinas de fuego', ice: 'Tirachinas de hielo', shield: 'Tirachinas con escudo' },
+      subtitle: 'Artilugio de Ada y Patty',
+      about: {
+        plain: 'Lanza vainas por encima de todo, escudos incluidos, y revientan en zona. Ponle algo delante: lo que se le pega, no lo puede tocar.',
+        fire: 'Sus vainas queman a todos los que alcanzan. Ponle algo delante: lo que se le pega, no lo puede tocar.',
+        ice: 'Sus vainas frenan a todos los que alcanzan. Ponle algo delante: lo que se le pega, no lo puede tocar.',
+        /** El de hielo en un brote inmune a la ralentizacion (T-088). */
+        iceNoSlow: 'En este brote sus vainas no frenan: las tropas son inmunes. Hacen el daño de siempre.',
+        shield: 'Aguanta el doble y los disparos enemigos se quedan en él: no llegan a lo de detrás. Lanza lo mismo que sin escudo.',
+      },
+      levels: (fork: number, vine: number) => `Horquilla nivel ${fork} · Liana nivel ${vine}`,
     },
     /** Bloque del muro de hielo del poder (T-021). */
     iceWall: {

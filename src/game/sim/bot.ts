@@ -34,7 +34,7 @@
  * del carril, que la quemadura no mira el escudo (`columnAnswer`).
  *
  * Los ingenios de Ada (T-081, `deviceBot.ts`): con `devices`, la partida trae la rueda dentada y los abrojos, y antes que nada
- * los usa en el ataque si merece la pena.
+ * los usa en el ataque si merece la pena. Con `swap` (T-111, `slingshotBot.ts`), un artilugio por carril en vez de su ultima columna de disparadoras.
  *
  * Contra Code Red (T-089, `tideBot.ts`): con `ebbIce`, guarda una mina de hielo para cada bajamar.
  *
@@ -65,6 +65,7 @@ import { pushDoors, savesForDoors } from './doorBot';
 import { GRENADE_LOADOUT, grenadeMove } from './rebootBot';
 import { roofWall } from './roofBot';
 import { seeded } from './seeded';
+import { setUpColumn, type Swap } from './slingshotBot';
 
 export { seeded };
 
@@ -103,6 +104,8 @@ export interface BotStyle {
    * la usa aunque este desbloqueada.
    */
   readonly crossbows?: boolean;
+  /** Un artilugio por carril en el sitio de su ultima columna de disparadoras (T-111), que la partida trae desde la ronda 1. */
+  readonly swap?: Swap;
   /** Los ingenios de Ada (T-081): la partida trae la rueda y los abrojos y los usa en el ataque (`deviceBot.ts`). */
   readonly devices?: boolean;
   /**
@@ -435,7 +438,7 @@ function build(style: BotStyle): Move {
   return (state) => {
     const feeder = style.columns;
     const fuse = isUnlocked(state, 'fuse');
-    for (let col = 0; col < (fuse ? style.columns : style.columns + 1); col++) {
+    for (let col = 0; col < (fuse ? style.columns : style.columns + 1) - (style.swap ? 1 : 0); col++) {
       for (const lane of lanesByThreat(state)) {
         const at = cell(lane, col);
         const plant = plantAt(state, at);
@@ -581,6 +584,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
     ...(style.elements ? [infuseFront(style)] : []),
     ...(style.pushDoors ? [(match: MatchState) => savesForDoors(match, style.cannons)] : []),
     build(style),
+    (match) => (style.swap ? setUpColumn(match, style.swap, style.columns - 1, lanesByThreat(match), (at) => keepsFree(match, style, at)) : null),
     infuseFront(style),
     ...(shieldsReady ? [allWalls(style)] : []),
     ...(style.areaEarly ? [] : [areaMines(style)]),
@@ -675,7 +679,7 @@ export function simulate(
   research: readonly ResearchId[] = NO_RESEARCH,
 ): SimResult {
   const random = seeded(seed);
-  const carried: Feature[] = style.crossbows ? ['crossbow'] : [];
+  const carried: Feature[] = [...(style.crossbows ? (['crossbow'] as const) : []), ...(style.swap ? [style.swap.gadget] : [])];
   const loadout = style.devices ? DEVICE_LOADOUT : style.grenade && GRENADE_LOADOUT;
   return playOn(createMatch(undefined, 0, outbreak, false, loadout, baseLevel, carried, upgrades, NO_JOBS, research), style, random, random);
 }

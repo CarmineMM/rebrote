@@ -45,4 +45,11 @@ export const WORKSHOP = {
    * un 45 % y un 90 %, hasta 420; y hasta 0.30.22, 15 mas por paso, hasta 125).
    */
   bolt: [90, 162, 292, 525, 1470],
+  /**
+   * El Tirachinas (T-111; se compran desde T-113, que pone sus precios). La horquilla: dano de la vaina a su blanco con el nivel base 1
+   * (sin mejorar, 150). Con todo, 150 de dano por segundo en el nivel base 1 y 725 en el 6, sin contar la zona.
+   */
+  fork: [172, 195, 225, 255, 300],
+  /** La liana: tiempo entre vainas, en ms (sin mejorar, 3200). */
+  vine: [2900, 2700, 2500, 2300, 2000],
 } as const;

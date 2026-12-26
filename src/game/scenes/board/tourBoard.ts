@@ -6,7 +6,7 @@
  * bocadillos recortados de las texturas (`tourArtOf`). La escena los manda a React por el `EventBus` cuando cambian.
  */
 import type * as Phaser from 'phaser';
-import { BOARD, ICE_WALL, MINE } from '../../config/balance';
+import { BOARD, SLINGSHOT, ICE_WALL, MINE } from '../../config/balance';
 import { cellCenter, type Cell } from '../../core/board';
 import type { MatchState } from '../../core/match';
 import type { ElementType } from '../../core/plants';
@@ -108,6 +108,13 @@ export function tourBoardOf(match: MatchState, page: TourPage): TourBoard {
   if (cells.crossbow) {
     spots.crossbow = plantSpot(page, cells.crossbow);
     areas.crossbowLane = boardArea(page, cells.crossbow.col, BOARD.columns, cells.crossbow.lane, cells.crossbow.lane + 1);
+  }
+  // T-111: donde montar el Tirachinas, detras de algo, y el montado, con su carril desde donde empieza a alcanzar.
+  if (cells.slingshotCell) spots.slingshotCell = cellSpot(page, cells.slingshotCell);
+  if (cells.slingshot) {
+    const { lane, col } = cells.slingshot;
+    spots.slingshot = plantSpot(page, cells.slingshot);
+    areas.slingshotLane = boardArea(page, Math.min(BOARD.columns - 1, col + 0.5 + SLINGSHOT.minRange), BOARD.columns, lane, lane + 1);
   }
   areas.exit = boardArea(page, LOOK.tourSpot.exitFromX, 0, 0, BOARD.lanes);
   return { spots, areas };

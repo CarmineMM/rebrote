@@ -90,6 +90,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Mochila más grande (T-107) | Bigger backpack |
   | Curar al fusionar, curar al infundir (T-106) | Heal on fusing, heal on infusing |
   | Cuerda y virote (las mejoras de la ballesta, T-073) | String and bolt |
+  | Tirachinas; vaina; horquilla y liana (T-111) | Slingshot; pod; fork and vine |
   | Refugio; supervivientes; sitio; oficio, puesto; descansar, "de camino" (T-075) | Refuge; survivors; room; job, spot; resting, "on the way" |
   | Semillero, cesto, recoger; exploradores, banco del taller, recaderos (los oficios, T-075) | Seedbed, basket, collect; scouts, workbench, runners |
   | Enviar a otro refugio, regalo de despedida (T-076; nunca "vender" ni "despedir") | Send to another shelter, farewell gift (never "sell" or "fire") |

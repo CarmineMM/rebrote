@@ -32,7 +32,6 @@ import { SHOOTER } from './shooterShape';
 import { FLOOR } from './boardFloor';
 import type { FloorDesign } from './floors/design';
 import {
-  CROSSBOW_SIZE,
   FLOPPY_SIZE,
   GRENADE_SIZE,
   HAT_SIZE,
@@ -46,7 +45,6 @@ import {
   TEX,
   WALL_SIZE,
   WORM_SIZE,
-  crossbowTexture,
   iceBlockTexture,
   levelGardenTexture,
   medalTexture,
@@ -68,7 +66,8 @@ import { MORRIS_DESIGN, MORRIS_RIGS, MORRIS_SIZE } from './morrisArt';
 import { STATUE_DESIGN, STATUE_SIZE } from './michelangeloArt';
 import { MELISSA_DESIGN, MELISSA_RIG, MELISSA_SIZE } from './melissaArt';
 import { MELISSA_TEX, STATUE_TEX } from './sleeperTextures';
-import { CROSSBOW_DESIGN, CROSSBOW_DRAW_FRAMES, crossbowLook, type CrossbowLook } from './crossbowArt';
+import { CROSSBOW_DESIGN, crossbowLook } from './crossbowArt';
+import { gadgetPieces, isGadgetSubject, type GadgetSubject } from './gadgetPortrait';
 import { hasUpgrades, type Upgrades } from '../core/workshop';
 import { CALTROP_SIZE, GEAR_WHEEL_SIZE, caltropTexture, wheelTexture } from './deviceArt';
 
@@ -89,8 +88,7 @@ export type PortraitSubject =
   | { readonly kind: 'mine'; readonly element: MineElement; readonly armed: boolean }
   /** Muro (T-024), con su desgaste. */
   | { readonly kind: 'wall'; readonly wear: WallWear }
-  /** La ballesta de Ada (T-064): tensa y con el virote cargado; con las mejoras del Taller de su partida (T-073), si lleva. */
-  | { readonly kind: 'crossbow'; readonly look?: CrossbowLook }
+  | GadgetSubject
   /** Bloque del muro de hielo del poder (T-021), con su desgaste; y la granada encendida, para los dibujos de su tour. */
   | { readonly kind: 'ice'; readonly wear: IceWear }
   | { readonly kind: 'grenade' }
@@ -376,7 +374,7 @@ function paintBackdrop(ctx: CanvasRenderingContext2D, subject: PortraitSubject, 
 /** Halo detras de lo fotografiado: el de su elemento, el de la planta o el de los enemigos. El muro, el del escudo. */
 function haloOf(subject: PortraitSubject): string {
   if (subject.kind === 'enemy' || subject.kind === 'door' || subject.kind === 'fallen') return BACKDROP.halo.enemy;
-  if (subject.kind === 'wall' || subject.kind === 'crossbow' || subject.kind === 'gearWheel' || subject.kind === 'caltrops') return BACKDROP.halo.shield;
+  if (subject.kind === 'wall' || subject.kind === 'crossbow' || (subject.kind === 'slingshot' && !subject.element) || subject.kind === 'gearWheel' || subject.kind === 'caltrops') return BACKDROP.halo.shield;
   if (subject.kind === 'ice') return BACKDROP.halo.ice;
   if (subject.kind === 'grenade') return BACKDROP.halo.fire;
   const element: ElementType | null = subject.element;
@@ -427,10 +425,7 @@ export function piecesFor(subject: PortraitSubject): Piece[] {
     const { width, height, footX, footY } = WALL_SIZE;
     return [{ key: wallTexture(subject.wear), x: 0, y: 0, scale: 1, ox: footX / width, oy: footY / height, width, height }];
   }
-  if (subject.kind === 'crossbow') {
-    const { width, height, footX, footY } = CROSSBOW_SIZE;
-    return [{ key: crossbowTexture(CROSSBOW_DRAW_FRAMES.length - 1, true, subject.look), x: 0, y: 0, scale: 1, ox: footX / width, oy: footY / height, width, height }];
-  }
+  if (isGadgetSubject(subject)) return gadgetPieces(subject);
   if (subject.kind === 'ice') {
     const { width, height, footX, footY } = ICE_BLOCK_SIZE;
     return [{ key: iceBlockTexture(subject.wear), x: 0, y: 0, scale: 1, ox: footX / width, oy: footY / height, width, height }];

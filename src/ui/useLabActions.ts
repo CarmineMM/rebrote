@@ -9,7 +9,7 @@
 import { useMemo } from 'react';
 import type { DeviceId, InventionId, PowerId } from '../game/core/powers';
 import type { ResearchId } from '../game/core/research';
-import type { UpgradeId } from '../game/core/workshop';
+import type { WorkshopUpgradeId } from '../game/core/workshop';
 import { playerProgress, type Progress, type ShopResult } from '../game/progress';
 import type { RefugeActions } from './refuge/RefugePanel';
 
@@ -23,7 +23,7 @@ export interface LabActions extends RefugeActions {
   /** Llevar o dejar un invento o un ingenio en el siguiente brote (T-022, T-04, T-081). */
   readonly toggleCarried: (id: PowerId) => void;
   /** Taller de Ada (T-073): un paso mas de una mejora, pagado con engranajes; true si se pudo. */
-  readonly buyUpgrade: (id: UpgradeId) => boolean;
+  readonly buyUpgrade: (id: WorkshopUpgradeId) => boolean;
   /** Taller de Ada (T-081): fabrica el ingenio `id` con engranajes; true si se pudo. */
   readonly buildDevice: (id: DeviceId) => boolean;
   /** Taller de Ada (0.31.0): sube un nivel el ingenio `id` con engranajes; true si se pudo. */

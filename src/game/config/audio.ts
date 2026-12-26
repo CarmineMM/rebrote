@@ -31,6 +31,11 @@ export type SfxId =
   | 'boltHit'
   | 'boltPierce'
   | 'dismantle'
+  // El Tirachinas (T-111): montarlo, la liana que se tensa (bajo: una vez por recarga), la que se suelta y la vaina que revienta
+  | 'slingSetUp'
+  | 'slingStretch'
+  | 'slingRelease'
+  | 'podBurst'
   | 'plantDestroyed'
   | 'coin'
   // Combate
@@ -315,6 +320,10 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   // Los que atraviesa (T-064): flojos y escalonados, para que cuatro de golpe no suenen como cuatro virotes enteros.
   boltPierce: world(0.2, 3, 70, 1.5, 1, 3),
   dismantle: world(0.75, 2, 0, 0.4),
+  slingSetUp: world(0.75, 2, 60, 0.6),
+  slingStretch: world(0.16, 2, 160, 1.4),
+  slingRelease: world(0.38, 3, 70, 1.2),
+  podBurst: world(0.46, 3, 70, 1.2, 3),
   plantDestroyed: world(0.6, 2, 120, 1),
   coin: world(0.7, 3, 50, 0.6),
   hit: world(0.3, 3, 50, 1.5, 3),
@@ -577,3 +586,6 @@ export const MELT_CRACKLE = { everyMs: 1600 } as const;
  * fundidos), asi que cada uno pisa el final del anterior y suena seguido. Con `quietMs` o menos por delante ya no empieza otro.
  */
 export const THROTTLE_HUM = { everyMs: 2000, quietMs: 900 } as const;
+
+/** Por donde va la recarga del Tirachinas (T-111, `slingCreaks`), de 0 a 1, cuando se oye la liana: al empezar a estirarse de verdad. */
+export const SLING_CREAK_AT = 0.38;

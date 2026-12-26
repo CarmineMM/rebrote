@@ -3,10 +3,10 @@
  * los numeros de las reglas de core. Sin Phaser: la escena le anade la foto (`portrait.ts`) y la manda a React. Los
  * textos salen del idioma en curso (`src/i18n/`, T-011).
  *
- * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo`, `caltropsInfo` (T-081), `doorInfo` (T-093), `fallenInfo` (T-100) y `enemyInfo`; los numeros salen en el formato del idioma
+ * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `slingshotInfo` (T-111), `iceInfo`, `caltropsInfo` (T-081), `doorInfo` (T-093), `fallenInfo` (T-100) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BLASTER, BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SHIELD, STEALTH } from '../config/balance';
+import { BLASTER, BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SHIELD, SLINGSHOT, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -39,7 +39,8 @@ import { fightsFromRoofs, isRoofEnraged } from '../core/roofFight';
 import { meltDps } from '../core/smelter';
 import { boostedDamage, boostedRate, type Boosted } from '../core/boost';
 import type { Throttle } from '../core/throttle';
-import { boltDamage, crossbowStats, gadgetMaxHp, type Crossbow } from '../core/gadgets';
+import { boltDamage, crossbowStats, gadgetMaxHp, isGadget, type Crossbow } from '../core/gadgets';
+import { podEffect, slingshotMaxHp, slingshotStats, type Slingshot } from '../core/slingshot';
 import { NO_UPGRADES, hasUpgrades, upgradeLevel, upgradeStep, type Upgrades } from '../core/workshop';
 import { isFlying } from '../core/sleepers';
 import { hasTide, tideCrossMs } from '../core/tide';
@@ -64,10 +65,10 @@ function hpOf(current: number, max: number): EntityInfo['hp'] {
   return { current: Math.min(full, Math.max(0, Math.ceil(current))), max: full };
 }
 
-/** Dormida por Blaster (T-110): lo que le queda, en segundos enteros. */
-function napTags(piece: Plant | Crossbow): InfoTag[] {
+/** Lo dormido por Blaster (T-110): lo que le queda, en segundos enteros. */
+function napTags(piece: Plant | Crossbow | Slingshot): InfoTag[] {
   const ms = napLeft(piece);
-  return ms > 0 ? [{ text: text().info.tags.napping(formatSeconds(Math.ceil(ms / 1000) * 1000)), tone: 'alert' }] : [];
+  return ms > 0 ? [{ text: text().info.tags.napping(formatSeconds(Math.ceil(ms / 1000) * 1000), isGadget(piece) && piece.kind === 'slingshot'), tone: 'alert' }] : [];
 }
 
 /** La pastilla del impulso de recolocar (T-105): lo que da y lo que le queda, contando solo el ataque. Ninguna sin el. */
@@ -230,6 +231,50 @@ export function crossbowInfo(crossbow: Crossbow, cell: Cell, upgrades: Upgrades 
     stats,
     tags: [...napTags(crossbow), ...boostTags(crossbow), ...throttleTags(throttle), { text: levels, tone: hasUpgrades(upgrades) ? 'nursery' : 'calm' }],
     about: t.crossbow.about,
+    lore: null,
+  };
+}
+
+/**
+ * Ficha del Tirachinas (T-111): lo que quita la vaina a su blanco y a los demas de la zona, cada cuanto la lanza y que no alcanza a lo pegado, con
+ * las mejoras `upgrades`, su nivel base y lo que lleve infundido: cada vaina deja el efecto entero, sin ir por partes.
+ */
+export function slingshotInfo(sling: Slingshot, cell: Cell, upgrades: Upgrades = NO_UPGRADES, immuneTo: readonly StatusEffect[] = [], throttle: Throttle | null = null): EntityInfoData {
+  const t = text().info;
+  const { element, level } = sling;
+  const base = slingshotStats(level, upgrades);
+  const power = boostedDamage(sling, throttle);
+  const damage = base.damage * power;
+  const stats: InfoStat[] = [
+    { label: t.stats.damage, value: t.stats.toFirst(formatNumber(damage)) },
+    { label: t.stats.zone, value: t.stats.zoneValue(formatNumber(SLINGSHOT.blastRadius)), note: t.stats.zoneNote(formatNumber(damage * SLINGSHOT.splashShare)) },
+    { label: t.stats.rate, value: t.stats.every(formatSeconds(base.fireIntervalMs / boostedRate(sling, throttle))) },
+    { label: t.stats.range, value: t.stats.rangeFrom(formatNumber(SLINGSHOT.minRange)), note: t.stats.tooClose },
+  ];
+  const effect = podEffect(sling, power);
+  const noSlow = element === 'ice' && immuneTo.includes('slow');
+  if (effect?.element === 'fire') stats.push({ label: t.stats.burn, value: t.stats.burnAll(formatNumber(effect.burn.dps)), note: t.stats.during(formatSeconds(effect.burn.ms)) });
+  else if (noSlow) stats.push({ label: t.stats.slows, value: t.stats.slowNone, note: t.stats.slowNoneNote });
+  else if (effect?.element === 'ice') stats.push({ label: t.stats.slows, value: t.stats.slowAll(formatPercent(effect.slow.amount)), note: t.stats.during(formatSeconds(effect.slow.ms)) });
+  if (element === 'shield') stats.push({ label: t.stats.blocks, value: t.stats.blocksValue });
+  const levels = t.slingshot.levels(upgradeLevel(upgradeStep(upgrades, 'fork')), upgradeLevel(upgradeStep(upgrades, 'vine')));
+  const improved = upgradeStep(upgrades, 'fork') > 0 || upgradeStep(upgrades, 'vine') > 0;
+  return {
+    id: `tirachinas:${cell.lane}:${cell.col}`,
+    tone: element ?? 'shield',
+    title: t.slingshot.title[element ?? 'plain'],
+    subtitle: t.slingshot.subtitle,
+    level: null,
+    hp: hpOf(sling.hp, slingshotMaxHp(sling)),
+    stats,
+    tags: [
+      ...napTags(sling),
+      ...boostTags(sling),
+      ...throttleTags(throttle),
+      ...(level > 1 ? [{ text: t.shooter.baseLevel(level), tone: 'nursery' } as const] : []),
+      { text: levels, tone: improved ? 'nursery' : 'calm' },
+    ],
+    about: t.slingshot.about[noSlow ? 'iceNoSlow' : (element ?? 'plain')],
     lore: null,
   };
 }

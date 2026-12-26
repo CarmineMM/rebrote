@@ -24,8 +24,8 @@ import {
   upgradeLevel,
   upgradeSteps,
   upgradeValue,
-  upgradesOf,
-  type UpgradeId,
+  WORKSHOP_UPGRADE_IDS,
+  type WorkshopUpgradeId,
   type Upgrades,
 } from '../game/core/workshop';
 import { EventBus, GameEvents } from '../game/EventBus';
@@ -37,14 +37,14 @@ import { PowerIcon } from './PowerPanel';
 import { useText } from './useText';
 
 /** Lo que da la mejora `id` en el paso `step`, en una linea, con los numeros de sus reglas: la recarga o el dano. */
-export function upgradeStats(t: Dictionary, id: UpgradeId, step: number): string {
+export function upgradeStats(t: Dictionary, id: WorkshopUpgradeId, step: number): string {
   if (id === 'cord') return t.workshop.stats.cord(formatSeconds(upgradeValue('cord', step)));
   const damage = upgradeValue('bolt', step);
   return t.workshop.stats.bolt(formatNumber(damage), formatNumber(boltDamage(1, damage)));
 }
 
 /** Lo que cambia la mejora `id` del paso `from` al `to`: "De 2,3 s a 1,8 s" o "De 95 a 110 de daño". */
-export function upgradeChange(t: Dictionary, id: UpgradeId, from: number, to: number): string {
+export function upgradeChange(t: Dictionary, id: WorkshopUpgradeId, from: number, to: number): string {
   const [a, b] = [upgradeValue(id, from), upgradeValue(id, to)];
   return id === 'cord' ? t.workshop.next.cord(formatSeconds(a), formatSeconds(b)) : t.workshop.next.bolt(formatNumber(a), formatNumber(b));
 }
@@ -55,7 +55,7 @@ export function upgradeChange(t: Dictionary, id: UpgradeId, from: number, to: nu
  */
 function useWorkshopArt(upgrades: Upgrades): string | null {
   const [art, setArt] = useState<string | null>(null);
-  const steps = upgradesOf('crossbow').map((id) => upgradeStep(upgrades, id)).join(',');
+  const steps = WORKSHOP_UPGRADE_IDS.map((id) => upgradeStep(upgrades, id)).join(',');
   useEffect(() => {
     const ask = () => EventBus.emit(GameEvents.workshopArtRequested);
     EventBus.on(GameEvents.workshopArt, setArt);
@@ -72,9 +72,9 @@ function useWorkshopArt(upgrades: Upgrades): string | null {
 interface AdaWorkshopProps {
   progress: Progress;
   /** Un paso mas de la mejora `id`; true si se pudo (con los engranajes que hay y sin estar al maximo). */
-  onUpgrade: (id: UpgradeId) => boolean;
+  onUpgrade: (id: WorkshopUpgradeId) => boolean;
   /** Acaba de llevar la mejora `id` al ultimo nivel (0.37.8): Ada cuenta que montar la ballesta cuesta ahora mas. */
-  onMaxed: (id: UpgradeId) => void;
+  onMaxed: (id: WorkshopUpgradeId) => void;
   /** Fabrica el ingenio `id` (T-081); true si se pudo (con los engranajes que hay y sin tenerlo). */
   onBuild: (id: DeviceId) => boolean;
   /** Sube un nivel el ingenio `id` (0.31.0); true si se pudo (con los engranajes que hay y sin estar al maximo). */
@@ -97,10 +97,10 @@ export function deviceStats(t: Dictionary, id: DeviceId, level: number): string 
  */
 export function AdaWorkshop({ progress, onUpgrade, onMaxed, onBuild, onUpgradeDevice }: AdaWorkshopProps) {
   const t = useText();
-  const [cheer, setCheer] = useState<Cheer<UpgradeId | DeviceId> | null>(null);
+  const [cheer, setCheer] = useState<Cheer<WorkshopUpgradeId | DeviceId> | null>(null);
   const art = useWorkshopArt(progress.upgrades);
 
-  const act = (id: UpgradeId) => {
+  const act = (id: WorkshopUpgradeId) => {
     const next = nextUpgradeStep(progress, id);
     if (!next || upgradeBlocker(progress, id) !== null || !onUpgrade(id)) return;
     sfx.play(workshopCue(next.step, upgradeSteps(id)).id);
@@ -134,8 +134,8 @@ export function AdaWorkshop({ progress, onUpgrade, onMaxed, onBuild, onUpgradeDe
           <span className="wshop-tag">{t.workshop.gadget}</span>
         </div>
         <ul className="wshop-upgrades">
-          {upgradesOf('crossbow').map((id, i) => (
-            <UpgradeOffer key={id} id={id} index={i} progress={progress} cheer={cheer?.id === id ? (cheer as Cheer<UpgradeId>) : null} onAct={() => act(id)} />
+          {WORKSHOP_UPGRADE_IDS.map((id, i) => (
+            <UpgradeOffer key={id} id={id} index={i} progress={progress} cheer={cheer?.id === id ? (cheer as Cheer<WorkshopUpgradeId>) : null} onAct={() => act(id)} />
           ))}
         </ul>
       </div>
@@ -165,7 +165,7 @@ function StepCogs({ step, max, label }: { step: number; max: number; label: stri
 const ROPE = 'M18 23 A3 3 0 0 1 24 23 A6 5 0 0 1 12 23 A9 7.5 0 0 1 30 23 A12 10 0 0 1 6 23 C4 14 7 8 12 4';
 
 /** Dibujo de cada mejora: la cuerda, un rollo; el virote, su punta. Iconos del menu, no la ballesta del juego. */
-function UpgradeIcon({ id }: { id: UpgradeId }) {
+function UpgradeIcon({ id }: { id: WorkshopUpgradeId }) {
   if (id === 'cord') {
     return (
       <svg className="wshop-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
@@ -184,10 +184,10 @@ function UpgradeIcon({ id }: { id: UpgradeId }) {
 }
 
 interface UpgradeOfferProps {
-  id: UpgradeId;
+  id: WorkshopUpgradeId;
   index: number;
   progress: Progress;
-  cheer: Cheer<UpgradeId> | null;
+  cheer: Cheer<WorkshopUpgradeId> | null;
   onAct: () => void;
 }
 
@@ -195,7 +195,7 @@ interface UpgradeOfferProps {
  * El sobrecoste del ultimo nivel (0.37.8): antes de comprarlo, a cuanto pasara montar la ballesta; ya comprado, cuanto mas cuesta por el. En
  * los demas niveles no sale. Se queda tambien en el movil, donde lo que dara el siguiente nivel no cabe.
  */
-function SetUpExtra({ id, upgrades }: { id: UpgradeId; upgrades: Upgrades }) {
+function SetUpExtra({ id, upgrades }: { id: WorkshopUpgradeId; upgrades: Upgrades }) {
   const t = useText();
   const max = upgradeSteps(id);
   const step = upgradeStep(upgrades, id);
@@ -243,7 +243,7 @@ interface DeviceOfferProps {
   id: DeviceId;
   index: number;
   progress: Progress;
-  cheer: Cheer<UpgradeId | DeviceId> | null;
+  cheer: Cheer<WorkshopUpgradeId | DeviceId> | null;
   onAct: () => void;
 }
 

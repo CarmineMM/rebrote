@@ -1,14 +1,13 @@
 /**
  * Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`),
  * `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`). Desde T-064, tambien lo montado:
- * los artilugios (`Crossbow`, en `gadgets.ts`). Desde T-075, el reparto del Refugio con que empezo (`jobs`), y desde T-077,
+ * los artilugios (`Crossbow`, en `gadgets.ts`, y `Slingshot`, en `slingshot.ts`). Desde T-075, el reparto del Refugio con que empezo (`jobs`), y desde T-077,
  * lo que van dando sus recaderos (`runners`).
  */
-import { BOARD, COSTS, LIVES, MINE, SHIELD, UPROOT } from '../config/balance';
+import { BOARD, COSTS, LIVES, MINE, SHIELD, SLINGSHOT, UPROOT } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
 import type { Bullet, Enemy, Grenade, Spit, Verse } from './combat';
 import {
-  canInfuse,
   createShooter,
   fuse,
   fuseBlocker,
@@ -36,7 +35,9 @@ import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
 import { createCrossbow, crossbowCost, gadgetMaxHp, isGadgetKind, type Bolt, type Crossbow, type GadgetKind } from './gadgets';
 import { loadoutSlots, type CarriedPower, type PowerSlot } from './powers';
 import { createRound, infuseFeature, isUnlocked, levelCap, levelCapRaisedAfter, sowFeature, type Feature, type RoundState } from './rounds';
+import type { Pod } from './pods';
 import { newMatchSeeds, type MatchSeeds } from './seeds';
+import { createSlingshot, infusedSlingshot, slingshotSpent, type Slingshot } from './slingshot';
 import { isMolten } from './smelter';
 import { isDoorOpen } from './doors';
 import { caltropsAt, type Caltrops, type GearWheel } from './devices';
@@ -44,7 +45,7 @@ import { statueBlocks } from './statue';
 
 /**
  * Cartas que se pueden jugar desde el HUD: la disparadora, los elementos (fuego, hielo y, desde T-024, escudo) y los
- * artilugios (T-064: la ballesta), que se montan en una casilla vacia.
+ * artilugios (T-064, la ballesta; T-111, el Tirachinas), que se montan en una casilla vacia.
  */
 export type CardId = 'shooter' | ElementType | GadgetKind;
 
@@ -105,9 +106,9 @@ export interface IceBlock {
 
 /**
  * Lo que ocupa una casilla: una disparadora, una mina, un muro (T-024), un bloque de hielo (T-021) o un artilugio montado
- * (T-064, ADR-0030: la ballesta). Los enemigos muerden todo.
+ * (T-064, ADR-0030: la ballesta o el Tirachinas). Los enemigos muerden todo.
  */
-export type Sown = Plant | Mine | Wall | IceBlock | Crossbow;
+export type Sown = Plant | Mine | Wall | IceBlock | Crossbow | Slingshot;
 
 /**
  * Todo lo que forma una partida, incluido el combate. Al cambiar el nivel grafico el juego se recrea
@@ -129,6 +130,8 @@ export interface MatchState {
   readonly bullets: readonly Bullet[];
   /** Virotes de las ballestas en vuelo (T-064): atraviesan la fila de su carril. */
   readonly bolts: readonly Bolt[];
+  /** Vainas de los Tirachinas en vuelo (T-111): van por encima de todo hasta reventar. */
+  readonly pods: readonly Pod[];
   /** Escupitajos de los escupidores en vuelo (T-007). */
   readonly spits: readonly Spit[];
   /** Versos de los juglares en vuelo (T-025): ondas que cruzan el carril hasta el primer escudo. */
@@ -243,6 +246,7 @@ export function createMatch(
     enemies: [],
     bullets: [],
     bolts: [],
+    pods: [],
     spits: [],
     verses: [],
     grenades: [],
@@ -315,6 +319,35 @@ export function crossbowAt(state: MatchState, cell: Cell): Crossbow | null {
 }
 
 
+/** Tirachinas de la casilla (T-111), o null si no hay. */
+export function slingshotAt(state: MatchState, cell: Cell): Slingshot | null {
+  const sown = sownAt(state, cell);
+  return sown?.kind === 'slingshot' ? sown : null;
+}
+
+/** Lo que se infunde: una disparadora o el Tirachinas (T-111), el unico artilugio que si. */
+export type Infusable = Plant | Slingshot;
+
+/** Lo que se puede infundir de la casilla, o null si no hay (tenga ya elemento o no). */
+export function infusableAt(state: MatchState, cell: Cell): Infusable | null {
+  return plantAt(state, cell) ?? slingshotAt(state, cell);
+}
+
+/** El elemento que lleva infundido, o null. */
+export function infusedElement(piece: Infusable): ElementType | null {
+  return piece.kind === 'shooter' ? piece.shooter.element : piece.element;
+}
+
+/** Lo que cuesta infundirlo desde la carta: un elemento por canon o, el Tirachinas, su precio, sea cual sea el elemento (TI-02). */
+function pieceInfusionCost(piece: Infusable, element: ElementType): number {
+  return piece.kind === 'shooter' ? infusionCost(piece.shooter, element) : SLINGSHOT.infuseCost;
+}
+
+/** Lo que queda al infundirlo. `heal`, lo que cura la pasiva investigada (T-105). */
+export function infusedPiece(piece: Infusable, element: ElementType, heal = 0): Infusable {
+  return piece.kind === 'shooter' ? infusedPlant(piece, element, heal) : infusedSlingshot(piece, element, heal);
+}
+
 /**
  * Vida maxima de lo sembrado: la de la disparadora segun sus canones y su elemento, la de la mina, la del muro, la de un
  * bloque de hielo (T-021) o la de un artilugio (T-064).
@@ -330,6 +363,7 @@ export function sownMaxHp(sown: Sown): number {
     case 'ice':
       return sown.maxHp;
     case 'crossbow':
+    case 'slingshot':
       return gadgetMaxHp(sown);
   }
 }
@@ -393,11 +427,11 @@ export type PlayBlocker = 'off-board' | 'locked' | 'occupied' | 'molten' | 'door
 
 /** Lo que pasaria al soltar una carta en una casilla. */
 export interface CardPlay {
-  /** Sembrar en la casilla vacia, o infundir la disparadora (solo cartas de elemento). */
+  /** Sembrar en la casilla vacia, o infundir la disparadora o el Tirachinas (solo cartas de elemento). */
   readonly action: 'sow' | 'infuse';
   /** Lo que se cobra: el precio de la carta al sembrar, `infusionCost` al infundir. */
   readonly cost: number;
-  /** Por cuanto se multiplica el precio de la carta: 1 al sembrar, los canones al infundir (D-04: "x3 = 225"). */
+  /** Por cuanto se multiplica el precio de la carta: 1 al sembrar; al infundir, los canones (D-04: "x3 = 225") o lo que pida el Tirachinas (T-111). */
   readonly multiplier: number;
   /** Por que no se puede, o null si se puede. */
   readonly blocker: PlayBlocker | null;
@@ -407,7 +441,7 @@ export interface CardPlay {
  * Que pasa al soltar `card` en `cell`. La disparadora se siembra en una casilla vacia, y un artilugio (T-064) se monta en
  * una. Un elemento se siembra en una casilla vacia (mina, o muro el escudo) o se infunde en una disparadora sin elemento, y
  * cuesta un elemento por canon. Sembrar e infundir cada elemento se desbloquean por separado (T-007: el fuego solo llega
- * antes que infundirlo). Sobre un artilugio no se juega nada: ni se infunde ni se fusiona (BA-05).
+ * antes que infundirlo). Sobre la ballesta no se juega nada (BA-05); el Tirachinas (T-111) se infunde como una disparadora.
  */
 export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay {
   const sow = (blocker: PlayBlocker | null): CardPlay => ({ action: 'sow', cost: cardCost(card, state.upgrades), multiplier: 1, blocker });
@@ -426,17 +460,17 @@ export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay 
     return sow(canAfford(state.balance, cardCost(card, state.upgrades)) ? null : 'insufficient-funds');
   }
   const element = cardElement(card);
-  if (!element || sown.kind !== 'shooter') return sow('occupied');
-  const { shooter } = sown;
-  const cost = infusionCost(shooter, element);
+  const piece = infusableAt(state, cell);
+  if (!element || !piece) return sow('occupied');
+  const cost = pieceInfusionCost(piece, element);
   const blocker = !isUnlocked(state, infuseFeature(element))
     ? 'locked'
-    : !canInfuse(shooter)
+    : infusedElement(piece)
       ? 'has-element'
       : canAfford(state.balance, cost)
         ? null
         : 'insufficient-funds';
-  return { action: 'infuse', cost, multiplier: shooter.cannons, blocker };
+  return { action: 'infuse', cost, multiplier: cost / COSTS[element], blocker };
 }
 
 /** Lo que hace un toque (o soltar la carta arrastrada) con una carta elegida: jugarla o soltarla sin jugar. */
@@ -453,7 +487,7 @@ export function cardTap(state: MatchState, card: CardId, cell: Cell | null): Car
 
 /**
  * Juega la carta en la casilla (siembra, monta o infunde) y cobra su costo. La disparadora nace en el nivel base de la
- * partida (T-023) y cuesta lo mismo; al artilugio (T-064) no le toca. No modifica el estado recibido.
+ * partida (T-023) y cuesta lo mismo, igual que el Tirachinas (T-111); a la ballesta (T-064) no le toca. No modifica el estado recibido.
  */
 export function playCard(state: MatchState, card: CardId, cell: Cell): MatchState {
   const play = cardPlay(state, card, cell);
@@ -463,9 +497,13 @@ export function playCard(state: MatchState, card: CardId, cell: Cell): MatchStat
   const element = cardElement(card);
   let placed: Sown;
   if (play.action === 'infuse' && element) {
-    placed = infusedPlant(plantAt(state, cell) as Plant, element, healingOf(state.research, 'infuse'));
+    placed = infusedPiece(infusableAt(state, cell) as Infusable, element, healingOf(state.research, 'infuse'));
+  } else if (element) {
+    placed = createSownElement(element);
+  } else if (card === 'crossbow') {
+    placed = createCrossbow();
   } else {
-    placed = element ? createSownElement(element) : card === 'crossbow' ? createCrossbow() : createPlant(createShooter(state.baseLevel));
+    placed = card === 'slingshot' ? createSlingshot(state.baseLevel) : createPlant(createShooter(state.baseLevel));
   }
   const plants = state.plants.map((lane, laneIndex) =>
     laneIndex === cell.lane ? lane.map((sown, col) => (col === cell.col ? placed : sown)) : lane,
@@ -483,7 +521,7 @@ export type ElementInfusionBlocker = 'locked' | 'off-board' | 'no-element' | 'ar
 
 /** Lo que pasaria al soltar la mina o el muro de una casilla sobre la disparadora de otra. */
 export interface ElementInfusion {
-  /** Lo que se cobra: lo arrastrado cuenta como un elemento y se pagan los que faltan, uno por canon mas alla del primero. */
+  /** Lo que se cobra: lo arrastrado cuenta como un elemento y se paga lo que falta, uno por canon mas alla del primero o el resto del precio del Tirachinas. */
   readonly cost: number;
   /** Elementos que se pagan aparte de lo arrastrado: los canones menos uno. */
   readonly multiplier: number;
@@ -524,13 +562,13 @@ export function elementInfusion(state: MatchState, from: Cell, to: Cell): Elemen
   if (!isOnBoard(from) || !isOnBoard(to)) return result('off-board');
   const found = elementAt(state, from);
   if (!found) return result('no-element');
-  const plant = plantAt(state, to);
-  if (!plant) return result('no-plant');
-  const multiplier = plant.shooter.cannons - 1;
-  const cost = COSTS[found.element] * multiplier;
+  const piece = infusableAt(state, to);
+  if (!piece) return result('no-plant');
+  const cost = pieceInfusionCost(piece, found.element) - COSTS[found.element];
+  const multiplier = cost / COSTS[found.element];
   if (!isUnlocked(state, infuseFeature(found.element))) return result('locked', cost, multiplier);
   if (isArmed(found.sown)) return result('armed', cost, multiplier);
-  if (!canInfuse(plant.shooter)) return result('has-element', cost, multiplier);
+  if (infusedElement(piece)) return result('has-element', cost, multiplier);
   return result(canAfford(state.balance, cost) ? null : 'insufficient-funds', cost, multiplier);
 }
 
@@ -556,7 +594,7 @@ export function infuseWithElement(state: MatchState, from: Cell, to: Cell): Matc
     throw new Error(`No se puede infundir con lo arrastrado: ${play.blocker}`);
   }
   const { element } = elementAt(state, from) as { element: ElementType };
-  const infused = infusedPlant(plantAt(state, to) as Plant, element, healingOf(state.research, 'infuse'));
+  const infused = infusedPiece(infusableAt(state, to) as Infusable, element, healingOf(state.research, 'infuse'));
   const plants = state.plants.map((lane, laneIndex) =>
     lane.map((sown, col) => {
       if (laneIndex === from.lane && col === from.col) return null;
@@ -703,12 +741,13 @@ export function levelUpPlant(state: MatchState, cell: Cell): MatchState {
 
 /**
  * Moneda gastada en lo sembrado (T-046): lo de la disparadora (`Plant.spent`) o lo que cuesta un muro o una ballesta (T-064,
- * BA-04) con las mejoras de la partida, que no cambia en ella (AR-04). Null en lo que no se arranca: las minas, que se gastan solas o se arrastran para infundir,
+ * BA-04) con las mejoras de la partida, que no cambia en ella (AR-04), o un Tirachinas con su infusion (T-111). Null en lo que no se arranca: las minas, que se gastan solas o se arrastran para infundir,
  * y el muro de hielo del invento.
  */
 export function sownSpent(sown: Sown, upgrades: Upgrades): number | null {
   if (sown.kind === 'shooter') return sown.spent;
   if (sown.kind === 'crossbow') return crossbowCost(upgrades);
+  if (sown.kind === 'slingshot') return slingshotSpent(sown);
   return sown.kind === 'wall' ? COSTS.shield : null;
 }
 

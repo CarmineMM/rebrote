@@ -8,10 +8,11 @@
 import { SHOOTER, type ENEMIES } from '../config/balance';
 import { damageSown, enemyDamage, fireIntervalMs, onLawn, type Enemy } from './combat';
 import type { CombatEvent } from './combatEvents';
-import { crossbowStats } from './gadgets';
+import { crossbowStats, isGadget } from './gadgets';
 import { isShield, rangedColumn } from './lanePath';
 import type { Sown } from './match';
 import { impactMultiplier } from './plants';
+import { slingshotStats } from './slingshot';
 import type { Upgrades } from './workshop';
 
 type Lane = ReadonlyArray<Sown | null>;
@@ -21,12 +22,12 @@ type SnipeStats = Extract<(typeof ENEMIES)[keyof typeof ENEMIES], { attack: 'sni
 
 /**
  * Dano por segundo de lo sembrado, el mismo que dice su ficha: la disparadora, con su nivel, sus canones y su elemento; la
- * ballesta, con las mejoras del Taller. Sin impulsos pasajeros (recolocar, A toda marcha). 0 en lo que no dispara.
+ * ballesta, con las mejoras del Taller; el Tirachinas (T-111), con las suyas y su nivel, a su blanco. Sin impulsos pasajeros (recolocar, A toda marcha). 0 en lo que no dispara.
  */
 export function firePower(sown: Sown | null | undefined, upgrades: Upgrades): number {
   if (sown?.kind === 'shooter') return (SHOOTER.damage * impactMultiplier(sown.shooter) * 1000) / fireIntervalMs(sown.shooter);
-  if (sown?.kind !== 'crossbow') return 0;
-  const { damage, fireIntervalMs: everyMs } = crossbowStats(upgrades);
+  if (!isGadget(sown)) return 0;
+  const { damage, fireIntervalMs: everyMs } = sown.kind === 'slingshot' ? slingshotStats(sown.level, upgrades) : crossbowStats(upgrades);
   return (damage * 1000) / everyMs;
 }
 
