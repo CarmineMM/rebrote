@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.41.3 | 27 dic 2026 | — | En la ronda final de Blaster, uno de los Bricks es de nivel 9, y en la de Nimda salen dos de nivel 8. |
 | 0.41.2 | 27 dic 2026 | — | La ronda final de Blaster es más dura: su disparo duerme 30 s, empieza con tres Bricks y a los 40 s salen otros cuatro. |
 | 0.41.1 | 27 dic 2026 | — | El disparo de Blaster duerme 20 s (antes, 10). Es el valor final. |
 | 0.41.0 | 26 dic 2026 | T-113 | El Tirachinas ya se consigue. Al vencer a Sasser, la mesa de investigación vuelve a decir "¡Nuevo!" y, al entrar, cae la tela que lo tapaba. Se hace con 6000 semillas y 150 engranajes, y en su hoja se mejoran la horquilla (con engranajes) y la liana (con semillas), del nivel 1 al 6: se nota en su daño, en su recarga y en su dibujo. Hecho, su carta sale para elegir en cualquier brote. Con sonidos nuevos para la tela y las mejoras. |

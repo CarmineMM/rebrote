@@ -33,6 +33,6 @@ export const OUTER = [0, 1, 3, 4] as const;
 /** Una ronda: los pesos de sus niveles y sus oleadas, en orden, con cada Brick en su nivel. Ninguna acelera a sus tropas. */
 export function street(levels: LevelTable, waves: readonly Wave[], script: Partial<RoundScript> = {}): RoundScript {
   const brickLevel = Math.max(...Object.keys(levels).map(Number)) + BRICK_ABOVE;
-  const groups: RoundGroup[] = waves.map((wave) => (wave.kind === 'brick' ? { ...wave, level: brickLevel } : wave));
+  const groups: RoundGroup[] = waves.map((wave) => (wave.kind === 'brick' ? { ...wave, level: wave.level ?? brickLevel } : wave));
   return { unlocks: [], levels, groups, ...script };
 }

@@ -63,7 +63,7 @@ Las de la ciudad que ya existen (Capper, Lid, Sprayer y el Brick) y una nueva, S
 | 5 | **Blaster se asoma.** Boxer cuenta quién fue | 20 | 4 | 5 | 5 | | 3 |
 | 6 | Su primer disparo, a los 30 s | 21 | 4 | 3 | 5 | 1 | 3 y 4; el Brick, 8 |
 | 7 | La oleada grande. Dos disparos, a los 25 y a los 50 s | 21 | 4 | 2 | 6 | 2 | 3 y 4; los Bricks, 8 |
-| 8 | Tres Bricks nada más empezar, escolta, Blaster, refuerzos y, a los 40 s, otros cuatro Bricks | 5 | 3 | | 2 | 7 | La escolta, 5; los Bricks, 8; el resto, 3 y 4 |
+| 8 | Tres Bricks nada más empezar, escolta, Blaster, refuerzos y, a los 40 s, otros cuatro Bricks | 5 | 3 | | 2 | 7 | La escolta, 5; los Bricks, 8 y uno de 9; el resto, 3 y 4 |
 
 - **Pesos de los niveles:** ronda 2, dos partes de nivel 1 y una de 2; ronda 3, una y dos; ronda 6, tres partes de nivel 3 y una de 4; ronda 7, dos y una; ronda 8, mitad y mitad.
 - **Los disparos de las rondas 6 y 7** son los del jefe: apunta 4 s y duerme. Ahí no se le puede hacer daño y no llega escuadra. Sirven para aprender antes de la pelea.
@@ -157,14 +157,14 @@ La referencia del diseño era unas 7 de cada 10. Si T-110 la deja demasiado dura
 
 El juego de verdad (`src/game/sim/blaster.sim.ts`), con el bot de siempre, que siembra un muro delante cuando ve la línea.
 
-**Con la ronda final más dura (0.41.2, 27 dic 2026, Carmine),** lo que hay en el juego: siesta de 30 s en la final y siete Bricks de nivel 8, tres nada más empezar y cuatro a los 40 s.
+**Con la ronda final más dura (0.41.2 y 0.41.3, 27 dic 2026, Carmine),** lo que hay en el juego: siesta de 30 s en la final y siete Bricks, tres nada más empezar y cuatro a los 40 s. Son de nivel 8, menos el del centro de los tres primeros, que es de nivel 9 (0.41.3; con los siete en el 8 se ganaba lo mismo).
 
 | Nivel base | Ganadas | Combate final |
 |---|---|---|
 | 5 | 0 de 60 | |
 | 6 | 0 de 60 | |
-| 7 (la referencia) | 26 de 60 | 130 s |
-| 8 | 60 de 60 | 87 s |
+| 7 (la referencia) | 26 de 60 | 135 s |
+| 8 | 60 de 60 | 89 s |
 | 10 | 60 de 60 | 15 s |
 
 - **Pesan los Bricks, no la siesta:** con 30 s y sin ellos, el 7 gana 24 de 24.

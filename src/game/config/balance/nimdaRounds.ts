@@ -18,6 +18,8 @@ interface Wave {
   readonly kind: EnemyKind;
   readonly lanes: readonly number[];
   readonly via?: 'gap';
+  /** Ese nivel, en vez del de su ronda o del de la escolta. */
+  readonly level?: number;
 }
 
 /** Una ronda del brote 9: quien sale por las puertas y quien por la derecha. */
@@ -208,11 +210,12 @@ export const NIMDA_PLAN: readonly NimdaRound[] = [
     ],
   },
   {
-    // La escolta de Nimda: siete acorazados y dos Copycat (T-107; antes, ocho), de nivel 9 (`ESCORT_LEVEL`). Luego entra el y abre sus cinco puertas, marcadas
+    // La escolta de Nimda: siete acorazados y dos Copycat (T-107; antes, ocho), de nivel 9 (`ESCORT_LEVEL`), y dos Bricks de nivel 8 (Carmine, 27 dic 2026). Luego entra el y abre sus cinco puertas, marcadas
     // desde la preparacion (T-094, `BOSS_AT_MS`): lo demas lo sueltan ellas (`NIMDA`).
     doors: { count: 5, col: NIMDA.columns[0], byBoss: true, waves: [] },
     right: [
       { atMs: 4_000, kind: 'armored', lanes: ALL },
+      { atMs: 8_000, kind: 'brick', lanes: INNER, level: 8 },
       { atMs: 12_000, kind: 'copycat', lanes: SIDES },
       { atMs: 18_000, kind: 'armored', lanes: INNER },
     ],
@@ -243,7 +246,7 @@ const BOSS_AT_MS = 24_000;
 function groupsOf({ doors, right }: NimdaRound, level?: number): RoundGroup[] {
   const each = Array.from({ length: doors.count }, (_, door) => door);
   return [...doors.waves.map((wave) => ({ ...wave, lanes: each, via: 'door' as const })), ...right]
-    .map((group) => (level === undefined ? group : { ...group, level }))
+    .map((group) => (level === undefined ? group : { level, ...group }))
     .sort((a, b) => a.atMs - b.atMs);
 }
 

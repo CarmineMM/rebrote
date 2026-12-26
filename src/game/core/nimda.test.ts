@@ -29,7 +29,7 @@ const TABLE = [
   [29, 12, 3, 6],
   [32, 16, 4, 5],
   [39, 25, 5, 5],
-  [9, 0, 5, 7],
+  [11, 0, 5, 7],
 ] as const;
 /** Las doce tropas de los brotes 1 a 7. */
 const TROOPS: EnemyKind[] = [
@@ -119,10 +119,9 @@ describe('sus rondas (NI-02)', () => {
     expect(fromRight(4)).toContain('skipper');
   });
 
-  it('en la ronda 6 el unico Brick llega por el carril sin puerta, con tropas detras', () => {
+  it('en la ronda 6 su unico Brick llega por el carril sin puerta, con tropas detras', () => {
     const bricks = rounds.flatMap((round, index) => round.groups.filter((group) => group.kind === 'brick').map((group) => ({ index, group })));
-    expect(bricks).toHaveLength(1);
-    expect(bricks[0].index).toBe(5);
+    expect(bricks.map(({ index }) => index)).toEqual([5, LAST]);
     expect(rounds[5].doors?.count).toBe(BOARD.lanes - 1);
     expect(bricks[0].group).toMatchObject({ via: 'gap', lanes: [0] });
     expect(rounds[5].groups.filter((group) => group.atMs > bricks[0].group.atMs && group.via === 'gap').length).toBeGreaterThanOrEqual(3);
@@ -153,10 +152,10 @@ describe('sus niveles (NI-03 y NI-05)', () => {
     for (const round of rounds.slice(0, LAST)) expect(round.groups.every((group) => group.level === undefined)).toBe(true);
   });
 
-  it('la escolta: siete acorazados y dos Copycat, los nueve del 9 (T-107)', () => {
+  it('la escolta: siete acorazados y dos Copycat, los nueve del 9 (T-107), y dos Bricks del 8', () => {
     const count = (kind: EnemyKind) => rounds[LAST].groups.reduce((sum, group) => sum + (group.kind === kind ? group.lanes.length : 0), 0);
-    expect([count('armored'), count('copycat'), total(LAST)]).toEqual([7, 2, 9]);
-    expect(rounds[LAST].groups.every((group) => group.level === 9 || group.kind === NIMDA)).toBe(true);
+    expect([count('armored'), count('copycat'), count('brick'), total(LAST)]).toEqual([7, 2, 2, 11]);
+    expect(rounds[LAST].groups.every((group) => group.level === (group.kind === 'brick' ? 8 : 9) || group.kind === NIMDA)).toBe(true);
     expect(rounds[LAST].groups[0].shout).toBe('escort');
   });
 

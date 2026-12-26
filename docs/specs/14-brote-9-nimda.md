@@ -53,7 +53,7 @@ Las de los brotes 1 a 7, con su propio color (`recruits`): Tinta negra (NI-04, e
 | 5 | El Skipper salta por encima de lo adelantado | 29 | 5, 6 y algún 7 | 12 | 3, en la 6 |
 | 6 | Un Brick por la derecha tapa su carril; puertas en los otros cuatro | 32 | 5 a 7 | 16 | 4, en la 5 |
 | 7 | **Nimda se asoma.** Las cinco puertas a la vez | 39 | 5 a 8 | 25 | 5, en la 5 |
-| 8 | Escolta y Nimda | 9 (10 hasta T-107) | **9**; las que sueltan sus puertas, 5 a 8 | las suyas | 5, desde la 7 |
+| 8 | Escolta, dos Bricks y Nimda | 11 (9 hasta la 0.41.3) | **9**; los Bricks, 8; las que sueltan sus puertas, 5 a 8 | las suyas | 5, desde la 7 |
 
 Son las cantidades del juego (`NIMDA_PLAN`, T-092). Quién sale en cada una, en el mismo archivo: cada ronda dice por separado lo de las puertas y lo de la derecha. Las copias de los Copycat son del 2 al 4 (NI-05).
 
@@ -184,6 +184,20 @@ Con `npm run sim`, partidas enteras, 24 por bot:
 | **Los cuatro** | **4 de 96** | **69 de 96 (72 %)** | **93 de 96 (97 %)** | **96 de 96** |
 
 Justo antes del cambio, los cuatro ganaban 0, 57 (59 %), 85 (89 %) y 96.
+
+## Dos Bricks en la final (0.41.3, 27 dic 2026)
+
+Carmine pidió dos Bricks de nivel 8 en la última ronda. Salen a los 8 s por los carriles 2 y 4, y los dos acorazados de los 18 s van detrás. Con `npm run sim`, 24 partidas por bot:
+
+| Bot | Base 5 | Base 6 | Base 7 | Base 8 |
+|---|---|---|---|---|
+| El de siempre | 0 | 20 | 24 | 24 |
+| El que empuja puertas | 0 | 14 | 23 | 24 |
+| Con ballestas sin mejorar | 0 | 17 | 24 | 24 |
+| Con ballestas y 3 mejoras del virote | 0 | 13 | 24 | 24 |
+| **Los cuatro** | **0 de 96** | **64 de 96 (67 %)** | **95 de 96 (99 %)** | **96 de 96** |
+
+Con el 5 ya no se gana ninguna (antes, 4). Del 6 en adelante la diferencia entra en el margen de la muestra.
 
 ## Simulación del borrador (23 dic 2026)
 
