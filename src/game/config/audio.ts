@@ -248,6 +248,11 @@ export type SfxId =
   | 'cinePapers'
   | 'cineCross'
   | 'cineLights'
+  // Cinematica del encargo (T-115): el mechon que se apaga, las llaves, el puño que las encierra y el zumbido de fondo
+  | 'cineThread'
+  | 'cineKeys'
+  | 'cineFist'
+  | 'cineHum'
   // Menus
   | 'button';
 
@@ -508,6 +513,11 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   cinePapers: ui(0.6),
   cineCross: ui(0.6, 2, 120),
   cineLights: ui(0.5, 2, 200),
+  cineThread: ui(0.55),
+  cineKeys: ui(0.5),
+  cineFist: ui(0.65),
+  // Cada vuelta empieza antes de que acabe la anterior (`HUM`, `src/game/audio/cinematicHum.ts`): dos voces.
+  cineHum: ui(0.3, 2, 1000),
   button: ui(0.45, 2, 40),
   purchase: ui(0.65, 1, 120),
   powerUpgrade: ui(0.6, 1, 120),

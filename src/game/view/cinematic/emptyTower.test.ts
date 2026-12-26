@@ -30,7 +30,7 @@ describe('la cinematica de la torre vacia (T-096): la tabla', () => {
     expect(EMPTY_TOWER.scenes).toEqual(['tower', 'plans']);
     expect(EMPTY_TOWER.shots.map((shot) => shot.id)).toEqual(['there', 'hollow', 'paper', 'plan', 'name', 'city']);
     expect(EMPTY_TOWER.shots.map((_, i) => transitionInto(EMPTY_TOWER, i))).toEqual(['open', 'fade', 'fade', 'page', 'fade', 'fade']);
-    for (const language of LANGUAGES) for (const scene of EMPTY_TOWER.scenes) expect(text(language).story.cinematic.scenes).toHaveProperty(scene);
+    for (const language of LANGUAGES) for (const scene of EMPTY_TOWER.scenes) expect(text(language).story.cinematic.scenes).toHaveProperty(scene ?? 'sin titulo');
     expect(EMPTY_TOWER.shots.filter((_, i) => startsScene(EMPTY_TOWER, i))).toHaveLength(2);
   });
 

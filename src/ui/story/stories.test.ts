@@ -186,8 +186,8 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
       ...['towerArrival', 'lore:nimda', 'emptyTower'],
       // En el 10, la llegada a la ciudad (T-102), lo que cuenta de Sasser en la ronda 5 (T-099) y la calle que se enciende.
       ...['cityArrival', 'lore:sasser', 'cityLights'],
-      // Y lo que cuenta de Blaster, en la ronda 5 del 11 (T-109).
-      'lore:blaster', 'rooftopPhotos',
+      // Y lo que cuenta de Blaster, en la ronda 5 del 11 (T-109), y lo que sale al vencerlo (T-114, T-115).
+      'lore:blaster', 'rooftopPhotos', 'errand',
     ]);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
@@ -283,7 +283,8 @@ describe('los textos de las viñetas (T-031)', () => {
     const t = text(language);
     for (const id of STORY_ORDER) {
       expect(storyTitle(t, id)).toBeTruthy();
-      for (const step of storyScript(id)) expect(stepText(t, id, step, null).length, `${id}.${step.id}`).toBeGreaterThan(10);
+      // Un plano mudo no lleva nada que leer (T-115).
+      for (const step of storyScript(id)) if (!('silent' in step)) expect(stepText(t, id, step, null).length, `${id}.${step.id}`).toBeGreaterThan(10);
     }
   });
 
@@ -320,8 +321,8 @@ describe('el texto sale letra a letra (T-031, Y-07)', () => {
 });
 
 describe('la cinematica de la rebelion (T-049)', () => {
-  it('es una secuencia propia, una de las tres cinematicas, y va justo antes de las viñetas del nombre', () => {
-    expect(CINEMATIC_STORIES).toEqual(['rebellion', 'leaving', 'emptyTower']);
+  it('es una secuencia propia, una de las cuatro cinematicas, y va justo antes de las viñetas del nombre', () => {
+    expect(CINEMATIC_STORIES).toEqual(['rebellion', 'leaving', 'emptyTower', 'errand']);
     expect(isCinematic('rebellion')).toBe(true);
     expect(isCinematic('creeperDown')).toBe(false);
     expect(STORY_AFTER_BOSS.creeper).toEqual(['rebellion', 'creeperDown']);
@@ -452,7 +453,7 @@ describe('llega Ada al caer Michelangelo (T-062)', () => {
     // Tras ellas, solo lo del brote 6, lo que cuenta Boxer de Melissa (T-065) y "Ada confia" (T-075), y lo que cuenta de
     // Chernobyl (T-080), de Code Red (T-087) lo del brote 9 (T-092, T-096) y lo del 10 (T-099, T-102), y lo de Blaster (T-109).
     const after = STORY_ORDER.slice(STORY_ORDER.indexOf('michelangeloDown'));
-    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower', 'cityArrival', 'lore:sasser', 'cityLights', 'lore:blaster', 'rooftopPhotos']);
+    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower', 'cityArrival', 'lore:sasser', 'cityLights', 'lore:blaster', 'rooftopPhotos', 'errand']);
     expect(STORY_ORDER.indexOf('michelangeloDown')).toBeGreaterThan(STORY_ORDER.indexOf('lore:michelangelo'));
     expect(replayableStories([...before, 'michelangeloDown'])).toContain('michelangeloDown');
     expect(storyTitle(text('es'), 'michelangeloDown')).toBe('Ada');
@@ -662,6 +663,7 @@ describe('la llegada a la ciudad y la calle que se enciende (T-102)', () => {
 
 describe('las fotos de la azotea (T-114)', () => {
   const won = [...OUTBREAKS].map(({ id }) => id).filter((id) => id !== 'blaster');
+  // Lo que sale detras, el encargo, en `errand.test.ts`.
   const before = STORY_ORDER.filter((id) => id !== 'rooftopPhotos');
   const say = (language: 'es' | 'en') => STORIES.rooftopPhotos.map((step) => stepText(text(language), 'rooftopPhotos', step, null));
 
@@ -683,7 +685,7 @@ describe('las fotos de la azotea (T-114)', () => {
   });
 
   it('se vuelven a ver desde "Historia", detras de lo que cuenta Boxer de Blaster', () => {
-    expect(replayableStories([...before, 'rooftopPhotos']).slice(-2)).toEqual(['lore:blaster', 'rooftopPhotos']);
+    expect(replayableStories([...before, 'rooftopPhotos']).slice(-3)).toEqual(['lore:blaster', 'rooftopPhotos', 'errand']);
     expect(storyTitle(text('es'), 'rooftopPhotos')).toBe('Fotos en la azotea');
     expect(storyTitle(text('en'), 'rooftopPhotos')).toBe('Photos on the roof');
   });
@@ -710,12 +712,12 @@ describe('como se llama la IA (T-096, NI-01)', () => {
     return [];
   }
 
-  it.each(LANGUAGES)('%s: "Moira" y "admin" no se leen antes de la hoja del nombre, en la torre vacia; despues, Boxer la llama asi (T-102)', (language) => {
+  it.each(LANGUAGES)('%s: "Moira" y "admin" no se leen antes de la hoja del nombre, en la torre vacia; despues, Boxer la llama asi (T-102) y ella habla con su nombre (T-115)', (language) => {
     const all = lines(text(language), '');
     expect(all.length).toBeGreaterThan(500);
     const named = all.filter(([, line]) => /moira|admin/i.test(line)).map(([path]) => path);
-    expect(named).toEqual(['story.lines.emptyTower.name', 'story.remarks.sasser.count']);
-    expect(all.find(([path]) => path === named[0])?.[1]).toContain('Moira');
+    expect(named.sort()).toEqual(['story.faceless.moira', 'story.lines.emptyTower.name', 'story.remarks.sasser.count']);
+    expect(all.find(([path]) => path === 'story.lines.emptyTower.name')?.[1]).toContain('Moira');
   });
 
   it.each(LANGUAGES)('%s: ningun texto cuenta el truco: que Nimda es "admin" al reves', (language) => {

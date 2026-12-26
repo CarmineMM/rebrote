@@ -3,7 +3,7 @@
  * motor lo que debe sonar y lo que conviene preparar. Que suena lo deciden `musicFor` y `narrationNeed`.
  *
  * La musica de la historia (MC-09): la heroica suena con la cinematica de la rebelion y las viñetas que la siguen y, en la
- * victoria, hasta salir del tablero; en el Invernadero vuelve la del menu. Ella y las voces se preparan en la ronda del
+ * victoria, hasta salir del tablero; en el Invernadero vuelve la del menu. Una secuencia puede ir en silencio (T-115). Ella y las voces se preparan en la ronda del
  * jefe, o al entrar al Invernadero, si lo que va a salir las lleva.
  */
 import { useEffect, useState } from 'react';
@@ -41,13 +41,16 @@ const NONE: readonly StoryId[] = [];
 export function useStorySound({ screen, inGreenhouse, round, halted, over, story, covered, progress, playing, settings }: StorySoundOptions): void {
   const onBoard = screen === 'board';
   const greenhouse = screen === 'title' && inGreenhouse;
-  const track = story ? (STORY_MUSIC[story] ?? null) : null;
+  /** La pista de la secuencia en pantalla: null, en silencio; sin definir, no lleva la suya. */
+  const own = story ? STORY_MUSIC[story] : undefined;
+  const track = own ?? null;
   const [theme, setTheme] = useState<MusicTrackId | null>(null);
   useEffect(() => {
     if (track) setTheme(track);
     else if (!onBoard) setTheme(null);
   }, [track, onBoard]);
   const themeTrack = track ?? (onBoard && over ? theme : null);
+  const silent = own === null;
 
   const inBossRound = round !== null && round.bossRound !== null && round.number >= round.bossRound;
   let ahead = NONE;
@@ -60,7 +63,7 @@ export function useStorySound({ screen, inGreenhouse, round, halted, over, story
     halted: halted || story !== null,
     over: onBoard && over,
     volume: settings.musicVolume,
-    story: themeTrack ? { track: themeTrack, covered } : null,
+    story: silent ? { track: null, covered } : themeTrack ? { track: themeTrack, covered } : null,
     storyAhead: storyMusicOf(ahead),
     act: reachedAct(progress.defeated),
   });

@@ -134,10 +134,17 @@ export const MUSIC_STAGES: Readonly<Record<ActId, MusicStage>> = {
  * victoria sigue sonando hasta salir del tablero. La heroica, en la cinematica de la rebelion y en las viñetas del nombre
  * y del Invernadero que la siguen. La del viaje, en la cinematica de la salida del refugio, que estrena el tema del acto
  * (T-057, MV-03 y SA-03): al acabar, en el tablero, sigue la misma como musica de ronda. Tambien en la de la torre vacia
- * (T-096, TV-06), que cierra el acto que abrio. Las claves son `StoryId`
+ * (T-096, TV-06), que cierra el acto que abrio. Con `null`, la secuencia va en silencio: la del encargo (T-115, EG-03), en la
+ * que solo quedan un zumbido grave y las llaves; al acabar vuelve la que sonaba. Las claves son `StoryId`
  * (`src/ui/story/stories.ts`; un test lo comprueba).
  */
-export const STORY_MUSIC: Readonly<Partial<Record<string, MusicTrackId>>> = { rebellion: 'heroic', creeperDown: 'heroic', leaving: 'journey', emptyTower: 'journey' };
+export const STORY_MUSIC: Readonly<Partial<Record<string, MusicTrackId | null>>> = {
+  rebellion: 'heroic',
+  creeperDown: 'heroic',
+  leaving: 'journey',
+  emptyTower: 'journey',
+  errand: null,
+};
 
 /** Mezcla de la musica. */
 export const MUSIC = {

@@ -400,8 +400,8 @@ describe('como se pinta (T-049, ADR-0027)', () => {
   });
 });
 
-describe('lo que suena (T-049, T-057, T-096, regla 10)', () => {
-  const beats: CinematicBeat[] = ['type', 'hop', 'glitch', 'charge', 'print', 'roll', 'powerDown', 'door', 'sprout', 'pop', 'shot', 'clink', 'doorOpen', 'stamp', 'papers', 'cross', 'turn', 'lights'];
+describe('lo que suena (T-049, T-057, T-096, T-115, regla 10)', () => {
+  const beats: CinematicBeat[] = ['type', 'hop', 'glitch', 'charge', 'print', 'roll', 'powerDown', 'door', 'sprout', 'pop', 'shot', 'clink', 'doorOpen', 'stamp', 'papers', 'cross', 'turn', 'lights', 'thread', 'keys', 'fist'];
 
   it('cada momento tiene su efecto, centrado y con su entrada en SFX', () => {
     for (const beat of beats) {

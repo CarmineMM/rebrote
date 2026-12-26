@@ -37,7 +37,7 @@ const NEAR_Y = 360;
 const GREEN = ['#5ea83a', '#7cc24a', '#4c9234'] as const;
 
 /** Una pieza de chatarra en la cresta de un monton: monitor, caja, teclado o placa. */
-function junk(ctx: Ctx, rand: () => number, x: number, y: number, size: number, body: string, dark: string, detail: boolean): void {
+export function junk(ctx: Ctx, rand: () => number, x: number, y: number, size: number, body: string, dark: string, detail: boolean): void {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(between(rand, -0.5, 0.5));
@@ -77,7 +77,7 @@ function junk(ctx: Ctx, rand: () => number, x: number, y: number, size: number, 
 }
 
 /** Torre de antenas tumbada: dos largueros con su celosia y la luz roja en la punta (que parpadea, `life.lights`). */
-function fallenMast(ctx: Ctx, from: readonly [number, number], to: readonly [number, number], width: number, color: string): void {
+export function fallenMast(ctx: Ctx, from: readonly [number, number], to: readonly [number, number], width: number, color: string): void {
   const [x0, y0] = from;
   const [x1, y1] = to;
   const angle = Math.atan2(y1 - y0, x1 - x0);

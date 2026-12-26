@@ -862,6 +862,8 @@ export const es = {
   story: {
     label: 'Historia',
     names: { boxer: 'Boxer', patty: 'Patty', ada: 'Ada' },
+    /** La placa de quien habla sin retrato (T-115): Moira y alguien a quien aun no se nombra. */
+    faceless: { moira: 'Moira', unknown: '???' },
     skip: 'Saltar',
     next: 'Seguir',
     /** Pista bajo el bocadillo cuando el texto ya salio entero. */
@@ -873,7 +875,7 @@ export const es = {
      * (T-057), "Antes del alba" y "Afuera"; las de la torre vacia (T-096), "La torre" y "Los planos".
      */
     cinematic: {
-      scenes: { her: 'Ella', refuge: 'El refugio', dawn: 'Antes del alba', outside: 'Afuera', tower: 'La torre', plans: 'Los planos' },
+      scenes: { her: 'Ella', refuge: 'El refugio', dawn: 'Antes del alba', outside: 'Afuera', tower: 'La torre', plans: 'Los planos', thirdTower: 'La tercera torre' },
       shotOf: (shot: number, count: number) => `Plano ${shot} de ${count}`,
       /**
        * Lo que se lee en las pantallas de 1971 (plano 1.1). Es una cita: el mensaje de verdad de Creeper y la red de
@@ -913,6 +915,8 @@ export const es = {
       cityLights: 'Una calle entera',
       // T-114: lo que encuentran al caer Blaster.
       rooftopPhotos: 'Fotos en la azotea',
+      // T-115: la cinematica de despues.
+      errand: 'El encargo',
     },
     /** Titulo de lo que cuenta Boxer de cada jefe (T-032), para volver a verlo. */
     loreTitle: (boss: string) => `El ${boss} de verdad`,
@@ -1090,6 +1094,17 @@ export const es = {
         photos: 'Mirad lo que tenía aquí arriba. Son fotos. De nosotros.',
         sentTo: '¿Y a quién se las mandaba?',
         inTime: 'A nadie, todavía. Llegamos a tiempo.',
+      },
+      /**
+       * Detrás de las fotos (T-115): lo que pasa lejos de ellos. Hablan Moira y alguien a quien no se nombra (`fist`). El
+       * plano de los guardias no lleva texto.
+       */
+      errand: {
+        meanwhile: 'Mientras tanto...',
+        thread: 'He perdido un hilo.',
+        keys: 'Alguien ha destruido mi primera torre. Averigua quién.',
+        fist: '¿Y cuando lo encuentre?',
+        eye: 'Ciérrale todas las puertas.',
       },
     },
     /**

@@ -64,7 +64,8 @@ Propuesta: es la cara de la tienda (T-022) y de las mejoras (T-023).
 - **Su pelo largo son cables.** Cae hasta el suelo, se hunde en él y se ramifica como raíces. Es el reflejo oscuro de las plantas: ellas echan raíces en la tierra y ella en la red.
 - **Ojos de luz verde azulada,** del mismo color que los circuitos del suelo corrupto del tablero (`#7dffc0` y `#39e58c`, `paintCorruption` en `src/game/view/textures.ts`).
 - **Tiene cuerpo físico,** no es un holograma. Apenas se mueve: su quietud contrasta con todo lo demás.
-- **Se revela por etapas:** en silueta cuando Boxer cuenta la rebelión (T-049), más cerca cuando empieza el viaje (T-057, SA-02: de lejos, de pie en la torre, solo se le ven los ojos) y entera en el combate final.
+- **Un mechón por torre (MO-01).** El primero está apagado desde que cayó la primera torre, y es siempre el mismo: de espaldas, el de la izquierda; de frente, el de la derecha de la imagen (`LOCKS_NOW`, T-115).
+- **Se revela por etapas:** en silueta cuando Boxer cuenta la rebelión (T-049), más cerca cuando empieza el viaje (T-057, SA-02: de lejos, de pie en la torre, solo se le ven los ojos), media cara al vencer al brote 11 (T-115) y entera en el combate final.
 - Hasta el final del brote 9, Boxer la llama "ella" (T-049, MC-12). Después, Moira.
 - **Retoques por el nombre (22 dic 2026):** Carmine quiere mantener el pelo larguísimo y concretar un poco más la cara. Propuesta (tres mechones, uno por torre; un hilo siempre entre los dedos; la cara por etapas) en `13-la-ciudad-y-el-final.md`, "Moira".
 - No se toma como modelo ningún personaje de otra obra.
@@ -429,9 +430,24 @@ Guion aprobado por Carmine el 26 dic 2026 (BL-12 y BL-13). El brote 11, Blaster.
 - **Boxer se equivoca,** como en la ronda 7 del brote 10: Moira ya lo sabe (T-115).
 - **Quien venció a Blaster antes de la 0.39.3** las ve una vez al entrar al Invernadero.
 
-### El encargo: "Mientras tanto..." (decidido en lo grueso el 22 dic 2026)
+### El encargo: "Mientras tanto..." (T-115, 0.40.1)
 
-Cinemática al vencer al brote 11: Moira le cuenta a CryptoLocker que alguien ha destruido su primera torre y le manda averiguar quién. A él no se le ve; a los lados de ella están Industroyer y Triton. Guion propuesto en `13-la-ciudad-y-el-final.md`; planos y criterios, en `../tasks/T-115-el-encargo.md`.
+Guion aprobado por Carmine el 26 dic 2026 (EG-01 a EG-03). Cinemática al vencer a Blaster por primera vez, detrás de las fotos. La primera escena sin los protagonistas y la primera vez que habla Moira. Avanza sola.
+
+| Plano | Imagen | Quién | Texto |
+|---|---|---|---|
+| 1 | Negro, con la trama de un tebeo que casi no se ve | | "Mientras tanto..." |
+| 2 | La tercera torre. Moira de espaldas ante el ventanal; de sus tres mechones, el de la izquierda parpadea y se apaga | Moira | "He perdido un hilo." |
+| 3 | A sus lados, quietas, dos siluetas humanas: una delgada, con una pértiga larga de apagar faroles; otra ancha, con un tridente | | |
+| 4 | Una mano enguantada de la que cuelga un manojo de llaves | Moira | "Alguien ha destruido mi primera torre. Averigua quién." |
+| 5 | Las llaves en la palma, y el puño que se cierra | ??? | "¿Y cuando lo encuentre?" |
+| 6 | Media cara de Moira. Se le enciende un ojo | Moira | "Ciérrale todas las puertas." |
+
+- **Él es CryptoLocker,** el jefe del brote 19. Ni se le ve ni se le nombra: una mano y un manojo de llaves, y «???» en su placa.
+- **Los guardias son Industroyer y Triton** (brotes 24 y 25). Aquí solo se fijan su postura y lo que llevan en la mano.
+- **La tercera torre da al cementerio de máquinas** (LC-01): brasa y óxido, con las luces rojas de las antenas caídas. La primera tenía la luna.
+- **Nadie grita.** Sin música ni voces (EG-02 y EG-03): un zumbido grave que se calla cuando ella enciende el ojo.
+- **Quien venció a Blaster antes de la 0.40.1** la ve una vez al entrar al Invernadero.
 
 ### La derrota (decidido en lo grueso el 22 dic 2026)
 

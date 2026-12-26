@@ -2,8 +2,8 @@
  * Propuestas de las cinematicas (T-049): `npm run dev` y abrir `/proposals/cinematica.html`. "Moira" (T-095, `moiraLab.tsx`):
  * las tres propuestas de su cara y su pelo, junto a la silueta de hoy. "Silueta" (`?vista=silueta`): las tres propuestas de
  * la IA (MC-05), de espaldas y de frente, de cuerpo entero y en primer plano. "Planos" (`?vista=planos`): las cinematicas de
- * verdad a 1600 x 900, 812 x 375 y 568 x 320, la que diga `?cine=`: `rebellion`, `leaving` (la salida del refugio, T-057) o
- * `emptyTower` (la torre vacia, T-096), y con su sonido (`?sonido=1`): la voz de cada plano en los dos idiomas, con la musica
+ * verdad a 1600 x 900, 812 x 375 y 568 x 320, la que diga `?cine=`: `rebellion`, `leaving` (la salida del refugio, T-057),
+ * `emptyTower` (la torre vacia, T-096) o `errand` (el encargo, T-115), y con su sonido (`?sonido=1`): la voz de cada plano en los dos idiomas, con la musica
  * y los efectos mezclados como en el juego (T-104). No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en
  * espanol sin `src/i18n/`.
  */
@@ -268,6 +268,7 @@ function ShotsTab() {
             <option value="rebellion">La rebelión (T-049)</option>
             <option value="leaving">La salida del refugio (T-057)</option>
             <option value="emptyTower">La torre vacía (T-096)</option>
+            <option value="errand">El encargo (T-115)</option>
           </select>
         </label>
         <label>
