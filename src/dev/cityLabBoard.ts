@@ -4,7 +4,7 @@
  * (`stepCombat`): la comun se mueve como el gusano, la acorazada como el gusano acorazado y la que dispara como el escupidor.
  * Con ellas va un Brick, para comparar. La opcion "30 comunes" pinta la masa y ensena los fotogramas por segundo.
  *
- * La que dispara de lejos aun no tiene reglas (llegan con Blaster, el brote 11): aqui se queda en el fondo de su carril, avisa
+ * La que dispara de lejos no usa aqui sus reglas (las de Spotter, T-108): aqui se queda en el fondo de su carril, avisa
  * sobre la planta de delante y le dispara sin quitarle vida. No la ve el jugador.
  */
 import * as Phaser from 'phaser';

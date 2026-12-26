@@ -377,7 +377,7 @@ export class BoardScene extends Phaser.Scene {
     this.syncOmen(false);
     // T-056 y T-065: el jefe que espera en el tablero y su casilla marcada (si se carga en la preparacion, ya esta).
     this.sleepers = SleeperStage.create(this, this.fx, () => this.wormViews, this.match);
-    this.bossStages = BossStages.create(this, this.fx, () => this.wormViews, this.match, (enemy, emerge = true) => this.addWormView(enemy, emerge), () => this.omen);
+    this.bossStages = BossStages.create(this, this.fx, () => this.wormViews, this.match, (enemy, emerge = true) => this.addWormView(enemy, emerge), () => this.omen, (cell) => this.sownHurt(cell));
     this.devices = DeviceStage.create(this, this.fx, this.match);
     this.boosts = new BoostStage(this, this.fx, this.match);
 
@@ -1006,7 +1006,7 @@ export class BoardScene extends Phaser.Scene {
 
   /** La regla ya esta aplicada en el estado; aqui solo se anima. */
   private showEvent(event: CombatEvent): void {
-    // Lo de Chernobyl (T-080) lo anima `SmelterStage`, que saca tambien el Brick que forja; lo de los ingenios (T-081), `DeviceStage`.
+    // Lo de Chernobyl (T-080), con el Brick que forja, y el disparo de Spotter (T-108) los anima `BossStages`; los ingenios (T-081), `DeviceStage`.
     if (this.bossStages?.combatEvent(event) || this.devices?.combatEvent(event) || showResisted(this, this.fx, event)) return;
     switch (event.type) {
       case 'shot': {

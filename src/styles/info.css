@@ -38,10 +38,11 @@
 .info-card.tone-skipper { --tone: #ff8cc8; --tone-light: #ffe6f3; --tone-bg: #5c2244; --tone-bg-dark: #351126; --tone-glow: rgba(255, 140, 200, 0.32); }
 /* El Brick (T-079): el hierro de su plancha, gris azulado (B7-02). */
 .info-card.tone-brick { --tone: #a9bcd8; --tone-light: #eef3fa; --tone-bg: #2e3a52; --tone-bg-dark: #19202e; --tone-glow: rgba(169, 188, 216, 0.32); }
-/* Tropas de la ciudad (T-098): el melocoton de la hormiga, el verde azulado del escarabajo y el frambuesa de la arana. */
+/* Tropas de la ciudad (T-098): el melocoton de la hormiga, el verde azulado del escarabajo, el frambuesa de la arana y la luz de farola de la mantis (T-108). */
 .info-card.tone-capper { --tone: #e8a585; --tone-light: #ffe9dc; --tone-bg: #56342a; --tone-bg-dark: #2f1b15; --tone-glow: rgba(232, 165, 133, 0.32); }
 .info-card.tone-lid { --tone: #86c4cc; --tone-light: #e2f6f6; --tone-bg: #234652; --tone-bg-dark: #11262e; --tone-glow: rgba(134, 196, 204, 0.3); }
 .info-card.tone-sprayer { --tone: #e58aa4; --tone-light: #ffe2ea; --tone-bg: #57203a; --tone-bg-dark: #30101f; --tone-glow: rgba(229, 138, 164, 0.32); }
+.info-card.tone-spotter { --tone: #eddc8a; --tone-light: #fffbe0; --tone-bg: #4a4220; --tone-bg-dark: #28230f; --tone-glow: rgba(237, 220, 138, 0.32); }
 /* Brain (T-039): el rosa de su cerebro sobre el morado de la corrupcion. */
 .info-card.tone-brain { --tone: #ff97c4; --tone-light: #ffe0ec; --tone-bg: #3a1838; --tone-bg-dark: #1e0b1e; --tone-glow: rgba(255, 151, 196, 0.34); }
 .info-card.tone-michelangelo { --tone: #d8ff7a; --tone-light: #fbfaf6; --tone-bg: #3e3c44; --tone-bg-dark: #242228; --tone-glow: rgba(216, 255, 122, 0.3); }

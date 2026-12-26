@@ -121,6 +121,10 @@ export const RECIPES = {
     about: 'Dos pitidos que suben, como el altavoz de un Apple II: Elk Cloner habla (T-026)',
     params: { wave_type: 0, p_env_sustain: 0.2, p_env_punch: 0.15, p_env_decay: 0.28, p_base_freq: 0.42, p_arp_mod: 0.32, p_arp_speed: 0.62, p_duty: 0.4, p_lpf_freq: 0.7, p_hpf_freq: 0.05 },
   },
+  lampRise: {
+    about: 'Tono limpio que sube despacio durante segundo y medio: una farola que se carga (Spotter apunta)',
+    params: { wave_type: 2, p_env_attack: 0.4, p_env_sustain: 0.58, p_env_decay: 0.34, p_base_freq: 0.27, p_freq_ramp: 0.125, p_lpf_freq: 0.7 },
+  },
   swell: {
     about: 'Nota que se hincha despacio con vibrato y sube: Elk Cloner anuncia el poema entero (T-026)',
     params: { wave_type: 2, p_env_attack: 0.55, p_env_sustain: 0.42, p_env_decay: 0.3, p_base_freq: 0.28, p_freq_ramp: 0.06, p_vib_strength: 0.3, p_vib_speed: 0.45, p_lpf_freq: 0.6 },

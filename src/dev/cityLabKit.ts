@@ -65,7 +65,7 @@ export interface CityLabData {
   city: CityLabOptions;
 }
 
-/** Con que reglas se mueve cada tropa: las suyas (T-098) o, la que dispara de lejos, que aun no las tiene, las del escupidor. */
+/** Con que reglas se mueve cada tropa: las suyas (T-098) o, la que dispara de lejos, las del escupidor: aqui se ensenan sus tres propuestas, cada una con su aviso. */
 export const STAND_IN: Readonly<Record<CityRole, EnemyKind>> = { common: 'capper', armored: 'lid', sprayer: 'sprayer', spotter: 'spitter' };
 
 /** La ciudad con el cielo de siempre, sin amanecer: la que tinen la lluvia y la noche. */

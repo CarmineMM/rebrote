@@ -491,6 +491,35 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [sfxr('pixelPop', { gainDb: -5 }), sfxr('gurgle', { delayMs: 80, gainDb: -6 })],
     ],
   },
+  spotterAim: {
+    about: 'Spotter apunta (T-108): el clic de su farola y un tono limpio que sube mientras tiende la línea de luz. Es el aviso para poner un escudo',
+    pick: [ui('switch_002', { gainDb: -6 }), sfxr('lampRise', { delayMs: 40 })],
+    alternatives: [
+      [ui('switch_006', { gainDb: -6 }), sfxr('lampRise', { delayMs: 40, rate: 0.75 }), sfxr('lampRise', { delayMs: 40, rate: 1.125, gainDb: -8 })],
+      [ui('switch_002', { gainDb: -6 }), digital('phaserUp6', { delayMs: 60, rate: 0.55, gainDb: -3 })],
+    ],
+  },
+  spotterShot: {
+    about: 'Dispara Spotter (T-108): un fogonazo de luz, seco y corto',
+    pick: [scifi('laserSmall_002', { rate: 0.8, lengthMs: 260, fadeOutMs: 160 }), ui('glass_002', { gainDb: -8 })],
+    alternatives: [
+      [digital('laser4', { rate: 0.8, lengthMs: 260, fadeOutMs: 150 }), ui('switch_002', { gainDb: -6 })],
+      [ui('glass_006', { rate: 0.9 }), scifi('laserRetro_001', { rate: 0.7, lengthMs: 260, fadeOutMs: 160, gainDb: -8 })],
+    ],
+  },
+  spotterHit: {
+    about: 'La luz da en una planta (T-108): un golpe blando con un chisporroteo',
+    pick: [impact('impactSoft_medium_002'), sfxr('fizz', { delayMs: 30, gainDb: -10 })],
+    alternatives: [[impact('impactPunch_medium_001', { gainDb: -3 }), sfxr('fizz', { delayMs: 20, gainDb: -14 })], [impact('impactGlass_light_003', { rate: 0.8 }), impact('impactSoft_medium_000', { gainDb: -4 })]],
+  },
+  spotterFall: {
+    about: 'Cae Spotter (T-108): el pop, su farola da en el suelo como un poste y la bombilla se rompe',
+    pick: [sfxr('pixelPop', { gainDb: -5 }), impact('impactMetal_medium_001', { delayMs: 190, rate: 0.7, lengthMs: 420, fadeOutMs: 260, gainDb: -2 }), impact('impactGlass_medium_002', { delayMs: 250, rate: 1.2, gainDb: -8 })],
+    alternatives: [
+      [sfxr('pixelPop', { gainDb: -5 }), rpg('metalPot1', { delayMs: 190, rate: 0.75, lengthMs: 420, fadeOutMs: 260 }), impact('impactGlass_light_000', { delayMs: 260, gainDb: -8 })],
+      [sfxr('pixelPop', { gainDb: -5 }), impact('impactGlass_heavy_001', { delayMs: 190, lengthMs: 500, fadeOutMs: 300, gainDb: -3 })],
+    ],
+  },
   brickFall: {
     about: 'El Brick cae (T-079): su escudo se va de bruces contra el suelo con un estruendo de chapa',
     pick: [

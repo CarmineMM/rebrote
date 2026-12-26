@@ -1,9 +1,11 @@
 /**
  * Los jefes que ponen algo suyo en el tablero (T-089): `BossStages` los junta para que la escena les pase el estado y los eventos.
  * Son la escoria de Chernobyl (`SmelterStage`), la marea de Code Red (`TideStage`) y las puertas de Nimda, con su pelea (`DoorStage`,
- * T-093 y T-094), y la cuenta de Sasser, con su pelea (`RebootStage`, T-100 y T-101). Los que duermen en el tablero (Michelangelo y Melissa) van aparte, en `sleepers.ts`.
+ * T-093 y T-094), y la cuenta de Sasser, con su pelea (`RebootStage`, T-100 y T-101). Lleva tambien la linea de luz de los Spotter
+ * (`SnipeStage`, T-108), que usara Blaster. Los que duermen en el tablero (Michelangelo y Melissa) van aparte, en `sleepers.ts`.
  */
 import type * as Phaser from 'phaser';
+import type { Cell } from '../../core/board';
 import type { CombatEvent, Enemy } from '../../core/combat';
 import type { MatchState } from '../../core/match';
 import type { RoundEvent } from '../../core/rounds';
@@ -14,6 +16,7 @@ import { DoorStage } from './doorStage';
 import type { Touched } from './info';
 import { RebootStage } from './rebootStage';
 import { SmelterStage } from './smelterStage';
+import { SnipeStage } from './snipeStage';
 import { TideStage } from './tideStage';
 
 export class BossStages {
@@ -22,6 +25,7 @@ export class BossStages {
     private readonly tide: TideStage,
     private readonly doors: DoorStage,
     private readonly reboot: RebootStage,
+    private readonly snipe: SnipeStage,
   ) {}
 
   /** Siempre: lo suyo solo sale con cada jefe, pero no cuesta nada si no esta. Al cargar en mitad de la pelea, sale ya puesto. */
@@ -33,12 +37,15 @@ export class BossStages {
     spawn: (enemy: Enemy, emerge?: boolean) => void,
     /** El jefe que se asoma a la derecha: Sasser enciende ahi sus luces antes de su pelea. */
     omen: () => BossOmen | null,
+    /** Lo sembrado en una casilla se encoge por el golpe: el disparo de un Spotter. */
+    hurt: (cell: Cell) => void,
   ): BossStages {
     return new BossStages(
       SmelterStage.create(scene, fx, views, match, spawn),
       new TideStage(scene, fx, views, match),
       new DoorStage(scene, fx, views, match),
       new RebootStage(scene, fx, views, match, spawn, omen),
+      new SnipeStage(scene, fx, views, match, hurt),
     );
   }
 
@@ -47,11 +54,12 @@ export class BossStages {
     this.tide.sync(match);
     this.doors.sync(match);
     this.reboot.sync(match);
+    this.snipe.sync(match);
   }
 
   /** Anima un evento del combate si es de uno de ellos. */
   combatEvent(event: CombatEvent): boolean {
-    return this.smelter.combatEvent(event);
+    return this.smelter.combatEvent(event) || this.snipe.combatEvent(event);
   }
 
   /** Anima un evento de la ronda si es de uno de ellos. */

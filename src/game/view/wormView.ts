@@ -585,7 +585,7 @@ export class WormView implements EnemyView {
     if (walking) this.phase = this.phaseOffset - (enemy.x - stride) * WORM_LOOK.wavesPerCell * Math.PI * 2;
     // Se echa atras mientras espera el mordisco (o carga el escupitajo, o el juglar toma aire) y se lanza al atacar (ver
     // chomp, spat y sang).
-    const chargeMs = stats.attack === 'spit' ? WORM_LOOK.spitChargeMs : stats.attack === 'verse' ? stats.warnMs : stats.firstBiteMs;
+    const chargeMs = stats.attack === 'spit' ? WORM_LOOK.spitChargeMs : stats.attack === 'verse' ? stats.warnMs : 'firstBiteMs' in stats ? stats.firstBiteMs : WORM_LOOK.spitChargeMs;
     const windup = walking ? 0 : Phaser.Math.Clamp(1 - (enemy.attackMs ?? 0) / chargeMs, 0, 1);
     const lean = windup * windup;
     // El escupidor se yergue para escupir: la cabeza sube mas que al morder. El juglar, algo menos, y se hincha (F-04).

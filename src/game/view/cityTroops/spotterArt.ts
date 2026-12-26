@@ -1,6 +1,6 @@
 /**
  * Las tres propuestas de la que dispara de lejos (T-091, TC-05), sin Phaser: la mantis farola, el saltamontes con una antena
- * de television por ballesta y el caracol con una camara de trafico. La estrenara Blaster, el brote 11.
+ * de television por ballesta y el caracol con una camara de trafico. El juego usa la mantis: es Spotter (T-108), que estrena Blaster, el brote 11.
  *
  * Son altas o llevan algo alto, y estan quietas: se leen al fondo del tablero. Ninguna pasa de la altura del Brick y lo que
  * sube es estrecho, para no tapar el carril de arriba (`cityTroops.test.ts`). Cada una avisa a su manera (`CityAim`).

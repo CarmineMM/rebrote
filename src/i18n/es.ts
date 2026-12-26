@@ -1853,6 +1853,13 @@ export const es = {
       spit: 'Escupitajo',
       /** El disparo del Sprayer (T-098). */
       jet: 'Chorro',
+      /** Spotter (T-108): su disparo, lo que apunta antes y como se para. */
+      beam: 'Disparo',
+      aim: 'Antes apunta',
+      aimValue: (time: string) => `Durante ${time}`,
+      aimNote: 'a una casilla: si mueves lo que hay en ella, falla',
+      beamCounterValue: 'Un muro delante lo para',
+      beamCounterNote: 'también un bloque de hielo o una disparadora con escudo',
       spitNote: (time: string, cells: string) => `cada ${time}, a ${cells} casillas`,
       /** Minstrel (T-025): lo que quita su verso a cada cosa que cruza. */
       verse: 'Verso',
@@ -2004,6 +2011,9 @@ export const es = {
       jumping: 'Saltando de carril',
       spitting: 'Escupiendo',
       squirting: 'Disparando',
+      /** Spotter (T-108): con la linea de luz encendida y entre un disparo y el siguiente. */
+      aiming: 'Apuntando',
+      seeking: 'Buscando blanco',
       biting: 'Mordiendo',
       /** Minstrel (T-025): parado a su distancia, y tomando aire antes del verso (F-04). */
       reciting: 'Recitando',
@@ -2176,6 +2186,7 @@ export const es = {
         capper: 'Capper',
         lid: 'Lid',
         sprayer: 'Sprayer',
+        spotter: 'Spotter',
         /** Jefe del brote 3 (T-039). */
         brain: 'Brain',
         /** Jefe del brote 4 (T-042). */
@@ -2208,6 +2219,7 @@ export const es = {
         capper: 'Con una tapa de botella por gorra',
         lid: 'Con una tapa de alcantarilla',
         sprayer: 'Dispara gasolina desde lejos',
+        spotter: 'Elige blanco y dispara desde muy lejos',
         clone: 'Pequeña y débil',
         boss: (outbreak: number) => `Jefe del brote ${outbreak}`,
         bossEnraged: (outbreak: number) => `Jefe del brote ${outbreak} · fase 2`,
@@ -2255,6 +2267,8 @@ export const es = {
         capper: 'Avanza por su carril y muerde lo primero que encuentra hasta destruirlo. Es de la ciudad: en el nivel 1 ya tiene la fuerza de un gusano de nivel 5.',
         lid: 'Como Capper, con cuatro veces su vida y más despacio. Lleva la tapa a la espalda, así que no para las semillas: le hacen todo su daño. Se abolla al perder vida.',
         sprayer: (cells: string) => `Se para a ${cells} casillas de lo primero sembrado y le dispara gasolina con su surtidor. Puede reventar una mina antes de que explote.`,
+        spotter: (cells: string, time: string) =>
+          `Se para a ${cells} casillas de lo primero sembrado y alumbra la casilla de lo que más daño hace en su carril. Pasados ${time}, dispara ahí por encima de las demás plantas. Si ves su línea de luz, pon un escudo en medio.`,
         brain: (cells: string) =>
           `Avanza oculto, a saltos de ${cells} casillas por encima de plantas y minas, y las plantas no le apuntan. Solo lo para un escudo: cae delante, se descubre y lo muerde. Una mina o la granada que estalla a su lado también lo descubre un rato. Si cruza el jardín, se pierde la partida.`,
         morris:

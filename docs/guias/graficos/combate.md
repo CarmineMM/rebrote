@@ -126,6 +126,16 @@ El rasgo del brote 10: lo que cae mientras Sasser cuenta se levanta. Lo lleva `R
 - **Cancelar:** revientan las luces encendidas, un destello, las siluetas se deshacen (`FallenView.crumble`) y, si se estaba yendo la luz, vuelve (`Blackout.lift`).
 - **Su barra** (`BossBar`, `.is-reboot-*`): el medidor ámbar va por pasos (`CANCEL_STEPS`), para no mandar un aviso a React con cada semilla.
 
+## 7e. La línea de luz (T-108)
+
+El aviso de quien apunta de lejos: Spotter y, en T-110, Blaster. La lleva `SnipeStage` (`scenes/board/snipeStage.ts`, dentro de `BossStages`); la vista es `AimLineView` (`view/aimLineView.ts`) y el dibujo, `aimLineArt.ts`.
+
+- **Todo sale del estado** (`Enemy.aim` y `aimProgress`): la línea, la mirilla y lo que se ha cerrado el aro. Una partida cargada a mitad de apuntar se ve igual, con la línea ya tendida. De los eventos solo sale el disparo (`sniped`).
+- **Dónde acaba** lo dice `snipeEnd`, en cada fotograma: si se siembra un escudo en medio, la línea se acorta y la mirilla se corre a su casilla antes de que dispare.
+- **Sin parpadeo y sin depender del color:** es crema con el borde oscuro, engorda un poco según carga, y lo que queda lo cuenta el aro. Se lee en gris y sobre el césped, la calle y las plantas.
+- **Fina a propósito:** con cinco a la vez se tiene que ver el tablero. `thickness` la engorda para quien lo necesite (Blaster).
+- **Profundidad:** la línea, por encima de tropas y plantas y por debajo de las monedas; la mirilla y el aro, en el suelo.
+
 ## Listas de comprobación
 
 ### Enemigo nuevo

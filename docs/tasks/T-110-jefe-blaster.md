@@ -20,8 +20,9 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 - La pelea de cada jefe va en su archivo y se guarda con la partida: `doorFight.ts` (Nimda, con sus tropas por turnos) y `rebootFight.ts` (Sasser). Son el patrón.
 - Lo que dispara lo hace al final de `substep`, con `boostedDamage` y `boostedRate`. Un tiempo que corre solo en el ataque y va en la pieza ya existe: el impulso de recolocar (`wearBoost`, `src/game/core/boost.ts:48`).
 - `isAsleep` ya significa otra cosa: el jefe que espera en el tablero (`sleepers.ts`).
-- `combat.ts` mide 1363 líneas y su tope es 1371.
-- La partida guardada va por la versión 41 (`SAVE_VERSION`, `src/game/save.ts:86`).
+- `combat.ts` mide 1357 líneas y su tope es 1371.
+- **Ya hecho en T-108:** cuánto vale cada pieza (`firePower`) y quién para el disparo (`snipeEnd`), en `src/game/core/snipe.ts`; y la línea de luz con su mirilla (`AimLineView`, con `thickness` para hacerla más gorda), que la lleva `SnipeStage`.
+- La partida guardada va por la versión 42 desde T-108 (`SAVE_VERSION`, `src/game/save.ts`).
 
 ## 2. Objetivos
 

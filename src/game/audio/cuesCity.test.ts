@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { spawnEnemy, stepCombat, type CombatEvent, type EnemyKind } from '../core/combat';
 import { createMatch, createPlant, createWall, type MatchState, type Sown } from '../core/match';
 import { createShooter } from '../core/plants';
+import { BOARD } from '../config/balance';
 import { combatCues } from './cues';
+import { panAt } from './voices';
 
 /** Las tropas de la ciudad suenan a su objeto (T-098, CT-02, Carmine, 23 dic 2026). */
 const LANE = 1;
@@ -64,5 +66,22 @@ describe('las tropas de la ciudad suenan (T-098)', () => {
     expect(combatCues([boom, killed], state).map((cue) => cue.id)).toEqual(['fireExplosion']);
     expect([...heard(board('armored', 3.2, plant, 200), 20_000)].sort()).toEqual(['bite', 'enemyKilled', 'hitArmor', 'shot']);
     expect([...heard(board('spitter', 4.8, plant, 200), 20_000)].sort()).toEqual(['enemyKilled', 'hit', 'shot', 'spit', 'spitHit']);
+  });
+
+  it('Spotter: sube mientras apunta, dispara, da y cae con su farola (T-108)', () => {
+    const ids = heard(board('spotter', 7, plant, 200), 20_000);
+    expect([...ids].sort()).toEqual(['hit', 'shot', 'spotterAim', 'spotterFall', 'spotterHit', 'spotterShot']);
+  });
+
+  it('Spotter: el aviso suena al empezar, y el disparo, a los 2 s; en un muro suena la madera', () => {
+    const start = board('spotter', 7, { ...createWall(), hp: 1e6 });
+    expect([...heard(start, 1900)]).toEqual(['spotterAim']);
+    expect([...heard(start, 2100)].sort()).toEqual(['spotterAim', 'spotterShot', 'wallHit']);
+  });
+
+  it('Spotter: si falla, solo se oye el disparo, desde donde esta', () => {
+    const state = board('spotter', 7, plant);
+    const miss: CombatEvent = { type: 'sniped', enemyId: state.enemies[0].id, target: { lane: LANE, col: 0 }, cell: { lane: LANE, col: 0 }, hit: false, blocked: false };
+    expect(combatCues([miss], state)).toEqual([{ id: 'spotterShot', pan: expect.closeTo(panAt(7, BOARD.columns)) }]);
   });
 });

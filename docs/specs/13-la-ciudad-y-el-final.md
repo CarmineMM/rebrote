@@ -45,6 +45,8 @@ El nivel 5 multiplica por 5,29 la base (5,82 con la fuerza de todos). La base nu
 | La que dispara (Sprayer) | Escupidor | 740 | 130 | 814 |
 | Brick, nivel 5 | El mismo Brick | 1000 | 20 | 5822 |
 
+Spotter no sale de ninguna: sus números son suyos (620 de vida, 130 de daño; T-108, `mecanicas/enemigos.md`).
+
 Velocidad y moneda, las de siempre. Son base propia de cada tropa nueva en `ENEMIES`, no un multiplicador escondido: la ficha enseña la verdad.
 
 ### El Brick no sube al mismo ritmo (LC-03)
