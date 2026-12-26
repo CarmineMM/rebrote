@@ -1,6 +1,6 @@
 # [Invernadero] El Tirachinas en la mesa de investigación: hacerlo y mejorarlo
 
-- **Estado:** En curso. Hecha y probada en la rama `t-113-tirachinas-en-la-mesa`; falta que Carmine revise jugando el precio en la partida
+- **Estado:** Completada (26 dic 2026, 0.41.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** T-111 y T-112
@@ -42,7 +42,7 @@ Cerradas por Carmine el 26 dic 2026, todas con la recomendación. Los números s
 | TI-08 | ¿Dónde se mejora? | En su hoja de la mesa, las dos juntas |
 | TI-09 | ¿Y si nadie lo ve? | Solo el "¡Nuevo!". Un comentario de Ada en el brote 11 queda de repuesto si en las pruebas no entran |
 
-**A revisar aquí, su precio en la partida** (Carmine, 26 dic 2026): se queda en 250 monedas (0.39.1) y se vuelve a mirar cuando se pueda conseguir. Con 250, el bot con el Tirachinas entero gana 23 de 60 contra Blaster (54 a 200; 25 con disparadoras). Los números, en la spec 17.
+**Su precio en la partida:** se queda en 250 monedas (0.39.1), confirmado por Carmine al cerrar la task (26 dic 2026). Con 250, el bot con el Tirachinas entero gana 23 de 60 contra Blaster (54 a 200; 25 con disparadoras). Los números, en la spec 17.
 
 ## 5. Criterios de aceptación
 
@@ -71,13 +71,13 @@ Cerradas por Carmine el 26 dic 2026, todas con la recomendación. Los números s
 ### Calidad
 
 - [x] Números en `balance`, PROVISIONAL (regla 2). La regla, pura y con test.
-- [ ] El precio en la partida, revisado con Carmine tras probarlo jugando.
+- [x] El precio en la partida, revisado con Carmine: se queda en 250 (26 dic 2026).
 - [x] `PROGRESS_VERSION` no cambia: son entradas nuevas en lo que ya existe.
 - [x] La mesa, con una hoja que ocupa más, cabe en 812 × 375 y 568 × 320.
 - [x] Sonidos con alternativas (regla 10): la tela al caer y cada mejora. Textos en español e inglés (regla 6).
 - [x] `npm test` y `npm run build` pasan.
 - [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12: algo nuevo que hacer es versión menor) y línea nueva en `CHANGELOG.md`.
+- [x] Versión subida (regla 12: algo nuevo que hacer es versión menor) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
