@@ -64,18 +64,18 @@ describe('montarlo (T-111, TI-01)', () => {
     for (const { id } of OUTBREAKS) for (let i = 0; i < roundCount(id); i++) expect(roundUnlocks(id, i)).not.toContainEqual({ kind: 'feature', feature: 'slingshot' });
   });
 
-  it('se monta en una casilla vacia, cuesta 200 y nace en el nivel base de la partida', () => {
-    expect(cardPlay(match(), 'slingshot', cell)).toEqual({ action: 'sow', cost: 200, multiplier: 1, blocker: null });
-    expect(COSTS.slingshot).toBe(200);
+  it('se monta en una casilla vacia, cuesta 250 y nace en el nivel base de la partida', () => {
+    expect(cardPlay(match(), 'slingshot', cell)).toEqual({ action: 'sow', cost: 250, multiplier: 1, blocker: null });
+    expect(COSTS.slingshot).toBe(250);
     const state = playCard(match(5000, 6), 'slingshot', cell);
-    expect(state.balance).toBe(4800);
+    expect(state.balance).toBe(4750);
     expect(slingshotAt(state, cell)).toEqual({ kind: 'slingshot', level: 6, element: null, hp: SLINGSHOT.hp, reloadMs: 0 });
   });
 
   it('no se monta en una casilla ocupada, fuera del cesped ni sin moneda', () => {
     expect(cardPlay(put(match(), cell, createPlant()), 'slingshot', cell).blocker).toBe('occupied');
     expect(cardPlay(match(), 'slingshot', { lane: 2, col: 9 }).blocker).toBe('off-board');
-    expect(cardPlay(match(199), 'slingshot', cell).blocker).toBe('insufficient-funds');
+    expect(cardPlay(match(249), 'slingshot', cell).blocker).toBe('insufficient-funds');
   });
 
   it('no sube de nivel ni se fusiona: soltarle otro encima no hace nada ni cobra', () => {
@@ -154,12 +154,12 @@ describe('infundirlo (TI-02)', () => {
 describe('desmontarlo y recolocarlo', () => {
   it('desmontarlo devuelve la mitad de lo gastado, infusion incluida', () => {
     expect(UPROOT.refund).toBe(0.5);
-    expect(uprootRefund(mounted(), cell)).toBe(100);
-    expect(slingshotSpent({ element: 'fire' })).toBe(350);
+    expect(uprootRefund(mounted(), cell)).toBe(125);
+    expect(slingshotSpent({ element: 'fire' })).toBe(400);
     const state = mounted({ element: 'fire', hp: 10 });
-    expect(uprootRefund(state, cell)).toBe(175);
+    expect(uprootRefund(state, cell)).toBe(200);
     const after = uprootSown(state, cell);
-    expect(after.balance).toBe(state.balance + 175);
+    expect(after.balance).toBe(state.balance + 200);
     expect(slingshotAt(after, cell)).toBeNull();
   });
 

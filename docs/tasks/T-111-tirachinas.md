@@ -85,7 +85,7 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 ### Queda abierto (no impide cerrarla)
 
 - **Los sonidos,** por escuchar: van puestas las primeras alternativas (`/tests/sonidos.html`).
-- **Un objetivo que no se cumple del todo:** recién hecho ya gana a la tercera columna de disparadoras en Code Red y en Blaster (números en la spec 17). Si se cambia, lo decide Carmine.
+- **El precio:** recién hecho ganaba a la tercera columna de disparadoras en Code Red y en Blaster. Carmine lo subió de 200 a 250 monedas en 0.39.1 (26 dic 2026; números en la spec 17).
 
 ## 6. Casos límite y riesgos
 

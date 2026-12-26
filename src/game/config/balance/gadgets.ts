@@ -34,7 +34,7 @@ export const CROSSBOW = {
  */
 export const SLINGSHOT = {
   /** Lo que cuesta montarlo. Desmontarlo devuelve la mitad de lo gastado, con su infusion (`UPROOT.refund`). */
-  cost: 200,
+  cost: 250,
   /** Infundirlo, con cualquier elemento (TI-02): el doble que una disparadora de un canon, porque alcanza a varios a la vez. */
   infuseCost: 150,
   /** Vida, en cualquier nivel: la de la ballesta. La del escudo, por `SHIELD.hpMultiplier`. Aguanta poco: va detras de algo. */

@@ -67,7 +67,7 @@ La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por
 
 | Dato (TI-01) | Tirachinas | Para comparar |
 |---|---|---|
-| Precio | 200 | Disparadora 100, ballesta 150 |
+| Precio | 250 (0.39.1, Carmine, 26 dic 2026; antes, 200) | Disparadora 100, ballesta 150 |
 | Vida | 300; con escudo, 600 | Ballesta 300 |
 | Daño de la vaina con nivel base 1 | 150 | Semilla 20, virote 50 |
 | Recarga | 3,2 s | Disparadora 1,4 s, ballesta 4 s |
