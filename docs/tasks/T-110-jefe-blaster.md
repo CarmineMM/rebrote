@@ -1,6 +1,6 @@
 # [Brote] El jefe del brote 11: Blaster, el duelo de azoteas
 
-- **Estado:** En curso
+- **Estado:** Completada (26 dic 2026, 0.38.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-108 y T-109
@@ -45,7 +45,7 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 | BL-06 | ¿Qué pasa con el muro que para el disparo? | **Cerrada (26 dic 2026):** se rompe. Si aguantara, un muro por carril lo anularía para siempre | Cerrada | **Carmine (26 dic 2026)** |
 | BL-07 | ¿Qué despierta a una planta? | **Cerrada (26 dic 2026):** fusionarla, infundirla, recolocarla y también subirla de nivel | Cerrada | **Carmine (26 dic 2026)** |
 | BL-08 | ¿Entra una escuadra por el carril donde acierta? | **Cerrada (26 dic 2026):** sí, un Lid y dos Capper, solo si acierta. Sin ella, dormir no cambiaba nada: 39 de 60 con sueño y 39 de 60 sin él. Con ella, responder a la línea gana 33 de 60 y no responder, 18 | Cerrada | **Carmine (26 dic 2026)** |
-| BL-09 | Aspecto | Tres propuestas en `/proposals/jefes.html`: a) un gusano enroscado en una chimenea, con un catalejo de latón y una antena de televisión plegada por cañón; b) un gusano dentro de un depósito de agua de azotea, del que solo salen un ojo y un tubo; c) un gusano deshollinador, con el cepillo al hombro | a). En ninguna, un arma que exista | Carmine |
+| BL-09 | Aspecto | **Cerrada (26 dic 2026):** a), un gusano enroscado en una chimenea, con un catalejo de latón y una antena de televisión plegada por cañón. Las otras dos, el del depósito de agua y el deshollinador, se quedan en `/proposals/jefes.html` | Cerrada | **Carmine (26 dic 2026)** |
 | BL-10 | ¿Dispara antes de su ronda? | **Cerrada (26 dic 2026):** una vez en la ronda 6 y dos en la 7, sin escuadra y sin que se le pueda dar | Cerrada | **Carmine (26 dic 2026)** |
 | BL-11 | Sus números | **Cerrada (26 dic 2026):** los propuestos, con el nivel base 7 como referencia. 36.000 de vida (39.600 con la fuerza de todos). 3 s escondido, 4 s apuntando, 1 s más a la vista. Duerme 10 s. Enfurecido con un tercio de la vida, dos blancos. El refuerzo, de cada 3 s a cada 8 s por la simulación | Cerrada | **Carmine (26 dic 2026)** |
 
@@ -104,7 +104,7 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 - [x] Sonidos con alternativas (regla 10). Textos en español e inglés (regla 6).
 - [x] `npm test` y `npm run build` pasan.
 - [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12: un jefe nuevo es versión menor) y línea nueva en `CHANGELOG.md`.
+- [x] Versión subida (regla 12: un jefe nuevo es versión menor) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -141,5 +141,5 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 - **Simulación:** con nivel base 7, 60 de 60 y 77 s de combate; con el 6, 42 de 100 respondiendo a la línea y 26 de 100 sin responder; con el 5, ninguna.
 - **Visto** en Ultra con GPU: el paseo desde la 5; el disparo de la 6; la pelea entera, con el muro que se rompe, la escuadra, los dos blancos y su caída; la disparadora y la ballesta dormidas, con sus paneles; la ficha; la derrota; una partida reanudada a mitad de apuntar; el móvil a 812 × 375 y a 568 × 320, este en gris y con "reducir movimiento"; el catálogo y la galería.
 - **Corregido al verlo:** la burbuja de lo dormido tapaba la cara de la planta del carril de arriba y parecía suya. Ahora va junto al cañón.
-- **Falta:** elegir el aspecto (BL-09). Va puesta la a), la recomendada; cambiarla es `BLASTER_DESIGN`, en `blasterArt.ts`. Con eso se sube a la 0.38.0 y se une a `develop`.
+- **Su aspecto:** el de la chimenea (BL-09). Se cambia en `BLASTER_DESIGN`, en `blasterArt.ts`.
 - **Queda para el QA de Carmine:** jugar `?brote=11` con nivel base 7 y con 6, y elegir de oído los sonidos en `/tests/sonidos.html` (dos alternativas de cada uno).

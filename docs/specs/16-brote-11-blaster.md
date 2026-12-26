@@ -2,7 +2,7 @@
 
 Diseño del 26 dic 2026. Un francotirador que no baja al jardín y duerme tu mejor planta. Lo construyen T-108 a T-110, y la historia, T-114 y T-115. Lo marcado "propuesta" está por aprobar; todos los números son PROVISIONAL.
 
-**Estado:** T-108 (0.37.2) trajo a Spotter, T-109 (0.37.5), sus 8 rondas, y T-110, a Blaster, que abre el brote en la ruta. Falta elegir su aspecto (BL-09) y la historia (T-114 y T-115). Las reglas como están en el juego, en `mecanicas/jefes.md` y `mecanicas/plantas.md`.
+**Estado:** T-108 (0.37.2) trajo a Spotter, T-109 (0.37.5), sus 8 rondas, y T-110 (0.38.0), a Blaster, que abre el brote en la ruta. Falta la historia (T-114 y T-115). Las reglas como están en el juego, en `mecanicas/jefes.md` y `mecanicas/plantas.md`.
 
 ## Idea
 
@@ -194,8 +194,8 @@ Guion en T-114. En resumen: en la ronda 1, Boxer nota que los vigilan; en la 2, 
 - **Que la línea no se vea.** Tiene que leerse sin color: una línea, una mirilla en la casilla y un sonido que sube. Sin parpadeos ni destellos.
 - **Dormida no es congelada ni muerta.** Ojos cerrados, cabeza caída y una burbuja que se vacía con lo que le queda.
 - **Dos reglas de "dormido" con el mismo nombre.** En el código `isAsleep` es de los jefes que esperan en el tablero (Michelangelo, Melissa). Lo de las plantas necesita otro nombre.
-- **La edad recomendada.** Un francotirador con un fusil cambia el tono. Lo suyo es un trasto de azotea, nunca un arma que exista: así son las tres propuestas (BL-09).
+- **La edad recomendada.** Un francotirador con un fusil cambia el tono. Lo suyo es un trasto de azotea, nunca un arma que exista: el elegido, un catalejo y una antena de televisión (BL-09).
 
 ## Decisiones
 
-BL-01 a BL-04 en T-109, BL-05 a BL-11 en T-110, SP-01 a SP-03 en T-108, BL-12 y BL-13 en T-114, EG-01 a EG-03 en T-115. Cerradas por Carmine el 26 dic 2026: BL-01 a BL-08, BL-10 y BL-11. Abierta: el aspecto (BL-09).
+BL-01 a BL-04 en T-109, BL-05 a BL-11 en T-110, SP-01 a SP-03 en T-108, BL-12 y BL-13 en T-114, EG-01 a EG-03 en T-115. Cerradas por Carmine el 26 dic 2026: BL-01 a BL-11.

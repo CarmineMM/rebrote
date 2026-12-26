@@ -168,7 +168,7 @@ Decisiones SS-06 a SS-10 cerradas por Carmine el 23 y el 24 dic 2026. Resumen, r
 - Los valores están como PROVISIONAL en `ENEMIES.sasser` y `SASSER` de `balance`.
 
 ### Jefe: Blaster, el Francotirador (T-110)
-Decisiones BL-05 a BL-08, BL-10 y BL-11 cerradas por Carmine el 26 dic 2026. Resumen, rondas y simulación en `../16-brote-11-blaster.md`. Sus reglas, en `src/game/core/roofFight.ts`; lo de la escena, en `src/game/scenes/board/roofStage.ts`.
+Decisiones BL-05 a BL-11 cerradas por Carmine el 26 dic 2026. Resumen, rondas y simulación en `../16-brote-11-blaster.md`. Sus reglas, en `src/game/core/roofFight.ts`; lo de la escena, en `src/game/scenes/board/roofStage.ts`.
 - **No baja al jardín:** ni anda, ni muerde, ni cruza. Hay una azotea por carril, a la derecha del césped. Se pierde por las vidas, con lo que cruzan los suyos.
 - **Entra en la ronda 8,** a los 12 s y tras su escolta, escondido.
 - **Su turno dura 8 s:** 3 escondido, 4 apuntando y 1 más a la vista. Medio segundo antes de asomarse brilla el catalejo en la azotea que toca, y ahí ya eligió blanco.
@@ -184,5 +184,5 @@ Decisiones BL-05 a BL-08, BL-10 y BL-11 cerradas por Carmine el 26 dic 2026. Res
 - **Su barra** dice si está escondido o a la vista, y debajo lleva una línea por cada blanco, que se llena hasta el disparo.
 - **La pelea se guarda con la partida** (`Enemy.roof`; el disparo de las rondas 6 y 7, en `RoundState.roof`).
 - **No bloquea casillas,** así que la regla de recolocar no le toca.
-- **Su aspecto (BL-09, por elegir):** de momento, el gusano enroscado en una chimenea, con su catalejo y su antena. Las otras dos, el del depósito de agua y el deshollinador, en `/proposals/jefes.html`. Se cambia en `BLASTER_DESIGN` (`blasterArt.ts`), y con él, sus azoteas.
+- **Su aspecto (BL-09):** el gusano enroscado en una chimenea, con su catalejo y su antena. Las otras dos, el del depósito de agua y el deshollinador, en `/proposals/jefes.html`. Se cambia en `BLASTER_DESIGN` (`blasterArt.ts`), y con él, sus azoteas.
 - Los valores están como PROVISIONAL en `ENEMIES.blaster` y `BLASTER` de `balance`.

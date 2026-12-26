@@ -56,7 +56,7 @@ export const BLASTER_DESIGNS: readonly BlasterProposal[] = [
   },
 ];
 
-/** La que usa el juego. Provisional, la recomendada, hasta que Carmine elija (BL-09). */
+/** La que usa el juego: la chimenea, elegida por Carmine el 26 dic 2026 (BL-09). */
 export const BLASTER_DESIGN: BlasterDesign = 'chimney';
 
 interface Size {

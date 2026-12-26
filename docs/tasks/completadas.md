@@ -112,6 +112,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-107 | [Invernadero] Mochila para 3 y 4 inventos, engranajes en las monedas de inicio y menos tropas con Nimda | Completada (25 dic 2026, 0.37.0) | S | T-106, T-094 | Ninguna (MO-01 a MO-03 cerradas) |
 | T-108 | [Tropas] Spotter: la que dispara de lejos y su línea de luz | Completada (26 dic 2026, 0.37.2) | M | Ninguna | Ninguna (SP-01 a SP-03 cerradas) |
 | T-109 | [Brote] Brote 11, Blaster, en preparación: sus ocho rondas | Completada (26 dic 2026, 0.37.5) | M | T-108 | Ninguna (BL-01 a BL-04 cerradas) |
+| T-110 | [Brote] El jefe del brote 11: Blaster, el duelo de azoteas | Completada (26 dic 2026, 0.38.0) | L | T-108, T-109 | Ninguna (BL-05 a BL-11 cerradas) |
 
 ## Orden en que se hicieron
 

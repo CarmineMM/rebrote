@@ -135,7 +135,7 @@ function BossLab() {
               BL-09 (T-110): ¿qué aspecto tiene Blaster, el Francotirador? Los tres son el mismo gusano azul cobalto y ninguno lleva un arma de verdad: apuntan con trastos que se
               encuentran en un tejado. Hacen a la vez lo mismo: brilla el catalejo, se asoman, apuntan con la línea de luz, disparan, se quedan un momento a la vista, se
               esconden, encajan golpes y se enfurecen. En la partida hay una azotea como la elegida en cada carril, detrás de los agujeros. El juego usa la que diga
-              `BLASTER_DESIGN` en `src/game/view/blasterArt.ts` (de momento, la A, la recomendada).
+              `BLASTER_DESIGN` en `src/game/view/blasterArt.ts` (la A, elegida por Carmine).
             </p>
           </>
         )}
