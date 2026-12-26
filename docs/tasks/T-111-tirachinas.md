@@ -1,6 +1,6 @@
 # [Artilugios] El Tirachinas: la regla, la carta y el aspecto
 
-- **Estado:** En curso
+- **Estado:** Completada (26 dic 2026, 0.39.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** ninguna
@@ -40,7 +40,7 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 | TI-02 | ¿Cuánto cuesta infundirlo y qué hace? | a) 150, el doble que una disparadora de un cañón: el fuego quema y el hielo frena a todos los de la zona, como una semilla de su nivel; el escudo le dobla la vida y para lo de detrás. b) 75 | **Cerrada (26 dic 2026):** a), 150 con cualquier elemento; al arrastrar uno sembrado se paga lo que falta. Se mide en la simulación | **Carmine (26 dic 2026)** |
 | TI-03 | ¿Apunta a la estatua dormida de Michelangelo y al escudo de Melissa? | a) No, si detrás hay alguien: lanza por encima. Si no hay nadie más, sí. b) Como la ballesta, siempre | **Cerrada (26 dic 2026):** a) | **Carmine (26 dic 2026)** |
 | TI-04 | Su nombre en inglés | a) *Slingshot*. b) *Catapult* | **Cerrada (26 dic 2026):** a), *Slingshot*; en el código, `slingshot` | **Carmine (26 dic 2026)** |
-| TI-05 | Aspecto | Tres propuestas en `/proposals/artilugios.html`: a) una horquilla de rama clavada en una caja de herramientas, con la liana viva y hojas que se mueven; b) una horquilla de tubería de latón sobre un trípode, con la liana trenzada; c) dos llaves inglesas cruzadas, con la liana atada entre ellas | a): se ve que es de las dos. Ninguna, con cara; lo que lanza son vainas, nunca frutas ni verduras | Carmine |
+| TI-05 | Aspecto | Tres propuestas en `/proposals/artilugios.html`: a) una horquilla de rama clavada en una caja de herramientas, con la liana viva y hojas que se mueven; b) una horquilla de tubería de latón sobre un trípode, con la liana trenzada; c) dos llaves inglesas cruzadas, con la liana atada entre ellas | **Cerrada (26 dic 2026):** a), la rama en la caja. Las otras dos se quedan en la galería | **Carmine (26 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
@@ -80,11 +80,10 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 - [x] Textos en español e inglés (regla 6). Vocabulario en `01-mecanicas.md`.
 - [x] `npm test` y `npm run build` pasan.
 - [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
-### Lo que falta para cerrarla (26 dic 2026)
+### Queda abierto (no impide cerrarla)
 
-- **TI-05, el aspecto:** el juego lleva la a) mientras Carmine no elija.
 - **Los sonidos,** por escuchar: van puestas las primeras alternativas (`/tests/sonidos.html`).
 - **Un objetivo que no se cumple del todo:** recién hecho ya gana a la tercera columna de disparadoras en Code Red y en Blaster (números en la spec 17). Si se cambia, lo decide Carmine.
 

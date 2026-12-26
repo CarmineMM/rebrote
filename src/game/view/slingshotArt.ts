@@ -19,7 +19,7 @@ import { paintBarkScale, type BarkScale } from './wallArt';
 export { HUSK_SIZE, POD_SIZE, SLINGSHOT_SIZE, paintHusk, podVariant, type PodVariant, type SlingshotPose } from './slingshotKit';
 export { SLINGSHOT_DESIGNS, SLINGSHOT_MOUNTS, type LeafSpot, type SlingshotDesign };
 
-/** La propuesta que usa el juego: la a), la rama en su caja de herramientas, PROVISIONAL hasta que elija Carmine (TI-05). La galeria pinta las tres. */
+/** La propuesta que usa el juego: la a), la rama en su caja de herramientas, elegida por Carmine (TI-05). La galeria pinta las tres. */
 export const SLINGSHOT_DESIGN: SlingshotDesign = 'branch';
 
 /** Fotogramas que el juego pinta como texturas: de floja y vacia a estirada con la vaina madura y, al final, floja con la vaina madura. */

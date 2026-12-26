@@ -5,9 +5,8 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
-| T-111 | [Artilugios] El Tirachinas: la regla, la carta y el aspecto | En curso | L | Ninguna | TI-05 (el aspecto) |
-| T-112 | [Invernadero] Elegir las cartas antes del brote | Pendiente | M | T-111 | EC-03 a EC-05 |
-| T-113 | [Invernadero] El Tirachinas en la mesa de investigación | Pendiente | M | T-111 y T-112 | TI-06 a TI-09 |
+| T-112 | [Invernadero] Elegir las cartas antes del brote | Pendiente | M | Ninguna | EC-03 a EC-05 |
+| T-113 | [Invernadero] El Tirachinas en la mesa de investigación | Pendiente | M | T-112 | TI-06 a TI-09 |
 | T-114 | [Historia] Alguien nos vigila | Pendiente | S | T-110 | BL-12 y BL-13 |
 | T-115 | [Historia] El encargo: la cinemática "Mientras tanto..." | Pendiente | L | T-114 | EG-01 a EG-03 |
 
@@ -50,7 +49,7 @@ Plan (22 y 23 dic 2026): los brotes 10 a 26, con la ciudad, las tropas nuevas, l
 
 Hecho (23 dic 2026): la voz de Boxer. T-104 (0.33.14) puso voz a la cinemática de la rebelión, y desde la 0.34.1 (24 dic 2026) es Achird en los dos idiomas, elegida por Carmine; la española, con más dramatismo. Carmine dio el visto bueno a las voces y a la mezcla el 24 dic 2026. El mismo día decidió publicarlo en `main` con las voces (VZ-08). T-103 (0.33.13) ya dejó el español neutro y a Boxer con "ustedes", sin tocar las frases ya grabadas.
 
-Pendiente (26 dic 2026): el brote 11, Blaster, y el Tirachinas. Del brote ya están hechos su tropa nueva, Spotter (T-108, 0.37.2), sus 8 rondas (T-109, 0.37.5) y su jefe (T-110, 0.38.0): falta la historia (T-114 y T-115). Diseño y simulaciones en `../specs/16-brote-11-blaster.md` y `../specs/17-tirachinas.md`. Son dos hilos que no dependen uno del otro: el brote (T-108, T-109, T-110, T-114 y T-115) y la pieza (T-111, T-112 y T-113). Orden sugerido: el brote hasta T-110, la pieza entera y, al final, la historia. El Tirachinas no llega a los jugadores hasta T-113, cuando ya se pueden elegir las cartas. El paraguas es del brote 12.
+Pendiente (26 dic 2026): el brote 11, Blaster, y el Tirachinas. Del brote ya están hechos su tropa nueva, Spotter (T-108, 0.37.2), sus 8 rondas (T-109, 0.37.5) y su jefe (T-110, 0.38.0): falta la historia (T-114 y T-115). Del Tirachinas ya está la pieza (T-111, 0.39.0), solo en desarrollo: faltan elegir las cartas (T-112) y conseguirlo (T-113). Diseño y simulaciones en `../specs/16-brote-11-blaster.md` y `../specs/17-tirachinas.md`. Son dos hilos que no dependen uno del otro: el brote (T-108, T-109, T-110, T-114 y T-115) y la pieza (T-111, T-112 y T-113). Orden sugerido: el brote hasta T-110, la pieza entera y, al final, la historia. El Tirachinas no llega a los jugadores hasta T-113, cuando ya se pueden elegir las cartas. El paraguas es del brote 12.
 
 Al cerrar una task se sube la versión del juego (ADR-0017). Mientras el juego esté en desarrollo, ninguna task migra datos guardados (ADR-0014).
 

@@ -1,7 +1,7 @@
 /**
  * Galeria de artilugios (T-064): `npm run dev` y abrir `/proposals/artilugios.html`. Las tres propuestas de la ballesta de Ada
  * (BA-09), desde T-081 las de sus ingenios (IG-09): dos ruedas dentadas y dos abrojos (`deviceLabStage.ts`) y, desde T-111, las tres del
- * Tirachinas (TI-05, `slingshotLabStage.ts`), para que Carmine elija.
+ * Tirachinas (TI-05, `slingshotLabStage.ts`).
  *
  * No la ve el jugador (`npm run build` no la incluye), asi que sus textos van en español sin `src/i18n/`. Es Canvas 2D con
  * `requestAnimationFrame`, sin Phaser: los pintores son los del juego (`crossbowArt.ts`) y la cuerda se ve con los mismos
@@ -221,7 +221,7 @@ function GadgetLab() {
 
       <main className="gl-main">
         <section id="tirachinas">
-          <h2>El Tirachinas de Ada y Patty (T-111, TI-05): por elegir</h2>
+          <h2>El Tirachinas de Ada y Patty (T-111, TI-05): elegida la a)</h2>
           <p className="gl-hint">
             Lanza una vaina en arco cada 3,2 s. Al soltar, la liana queda floja; mientras recarga le crece otra vaina y se estira. En cada recarga de la
             vitrina cambia de elemento: normal, fuego, hielo y escudo. Abajo, quietos, sus fotogramas (el sexto, cuando no puede lanzar porque lo tienen
@@ -311,7 +311,7 @@ function GadgetLab() {
       </main>
 
       <footer className="lab-notes">
-        <p className="lab-ask">TI-05 (T-111): falta que Carmine elija el aspecto del Tirachinas. El juego usa la a) mientras tanto (`SLINGSHOT_DESIGN` en `slingshotArt.ts`).</p>
+        <p className="lab-ask">TI-05 (T-111): Carmine eligió la a), la rama en la caja (26 dic 2026); las otras se quedan aquí de referencia (`SLINGSHOT_DESIGN` en `slingshotArt.ts`).</p>
         <p className="lab-ask">
           BA-09: Carmine eligió la a), el trípode (14 dic 2026), que va al juego con sus fotogramas de la cuerda; las otras se quedan aquí de referencia.
         </p>

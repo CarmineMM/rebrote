@@ -55,7 +55,7 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 - **Con todo comprado** hace 816,7 de daño por segundo contra un enemigo y 1633 con la fila llena (T-106; antes, 233,3 y 466,7): entre una disparadora de nivel 10 (447,3) y una de nivel 15 (3176). La simulación, en `../10-taller-y-refugio.md`.
 
 ### El Tirachinas (T-111)
-La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-04 cerradas por Carmine el 26 dic 2026; el aspecto (TI-05), por elegir. Reglas en `src/game/core/slingshot.ts` y `pods.ts`; los valores, como PROVISIONAL en `SLINGSHOT` (`src/game/config/balance/gadgets.ts`). Diseño en `../17-tirachinas.md`. **Aún no lo consigue ningún jugador** (T-113): solo se lleva con `?tirachinas=` en desarrollo.
+La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por Carmine el 26 dic 2026; su aspecto es el de la rama clavada en la caja de herramientas (TI-05). Reglas en `src/game/core/slingshot.ts` y `pods.ts`; los valores, como PROVISIONAL en `SLINGSHOT` (`src/game/config/balance/gadgets.ts`). Diseño en `../17-tirachinas.md`. **Aún no lo consigue ningún jugador** (T-113): solo se lleva con `?tirachinas=` en desarrollo.
 - **Lanza una vaina en arco** al primer enemigo de su carril que esté a 2 casillas o más, a la vista y en el césped. Pasa por encima de todo: del escudo del Brick, de la estatua y de lo propio.
 - **No alcanza a lo que tiene pegado.** Lo que está a menos de 2 casillas no cuenta: salta al siguiente, y si no hay otro, espera con la liana floja. La distancia solo cuenta al apuntar.
 - **La vaina sigue a su blanco** los 0,9 s que vuela. Si cae, salta, se entierra o se esconde antes, revienta donde estaba.

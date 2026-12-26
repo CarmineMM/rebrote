@@ -2,7 +2,7 @@
 
 Diseño del 26 dic 2026, a partir de lo que decidió Carmine el 15 y el 23 dic 2026. La pieza de esta fase: una horquilla de Ada con una liana de Patty que lanza vainas por encima de los escudos. Lo construyen T-111 a T-113. Todos los números son PROVISIONAL.
 
-**Estado:** hecha la pieza (T-111), que solo se lleva en desarrollo, a falta de elegir su aspecto (TI-05). Quedan elegir las cartas (T-112) y conseguirlo (T-113).
+**Estado:** hecha la pieza (T-111, 0.39.0), con el aspecto de la rama en la caja de herramientas (TI-05). Solo se lleva en desarrollo. Quedan elegir las cartas (T-112) y conseguirlo (T-113).
 
 ## Lo decidido
 
