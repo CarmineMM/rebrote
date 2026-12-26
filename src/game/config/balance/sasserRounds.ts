@@ -3,41 +3,14 @@
  * `OUTBREAKS` (`outbreaks.ts`).
  *
  * Los reinicios de las rondas 5 a 7 (T-100) son la hora a la que Sasser empieza a contar (`reboots`). En la 8 entra el (T-101), y sus
- * cuentas las lleva su pelea (`rebootFight.ts`). OJO: el nivel del Brick no sale de la tabla de la ronda: va siempre
- * `BRICK_ABOVE` por encima de la tropa de mas nivel, porque el nivel 1 de la ciudad vale lo que el 5 de antes (T-098) y el es de antes.
+ * cuentas las lleva su pelea (`rebootFight.ts`). El nivel del Brick lo pone `street` (`cityRounds.ts`).
  */
-import type { EnemyKind } from '../../core/combat';
-import type { LevelTable, RoundGroup, RoundScript } from '../../core/rounds';
+import type { RoundScript } from '../../core/rounds';
+import { CENTER, INNER, ODD, OUTER, SIDES, street } from './cityRounds';
 import { ALL_LANES as ALL } from './match';
-
-/** Una oleada: `kind` por los carriles `lanes` a los `atMs`. Con `level`, ese nivel en vez del de la ronda. */
-interface Wave {
-  readonly atMs: number;
-  readonly kind: EnemyKind;
-  readonly lanes: readonly number[];
-  readonly level?: number;
-  /** Lo que grita Sasser al sacarla: solo su escolta. */
-  readonly shout?: 'escort';
-}
-
-/** Lo que el Brick va por encima de la tropa de mas nivel de su ronda (LC-03, SS-03). */
-const BRICK_ABOVE = 4;
 
 /** El nivel de los Lid de la escolta, en la ultima ronda (SS-03, Carmine, 23 dic 2026). */
 const ESCORT_LEVEL = 4;
-
-const CENTER = [1, 2, 3] as const;
-const SIDES = [0, 4] as const;
-const INNER = [1, 3] as const;
-const ODD = [0, 2, 4] as const;
-const OUTER = [0, 1, 3, 4] as const;
-
-/** Una ronda: los pesos de sus niveles y sus oleadas, en orden, con cada Brick en su nivel. Ninguna acelera a sus tropas. */
-function street(levels: LevelTable, waves: readonly Wave[], script: Partial<RoundScript> = {}): RoundScript {
-  const brickLevel = Math.max(...Object.keys(levels).map(Number)) + BRICK_ABOVE;
-  const groups: RoundGroup[] = waves.map((wave) => (wave.kind === 'brick' ? { ...wave, level: brickLevel } : wave));
-  return { unlocks: [], levels, groups, ...script };
-}
 
 /**
  * Las rondas del brote 10, el de Sasser (T-099; SS-02 y SS-03, Carmine, 23 dic 2026): 8, del nivel 1 al 3. Hasta la 4, una tropa nueva

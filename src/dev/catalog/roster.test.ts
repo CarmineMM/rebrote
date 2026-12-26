@@ -10,9 +10,10 @@ describe('catalogo de unidades (T-040)', () => {
     expect([...placed, ...waiting].sort()).toEqual([...TROOP_KINDS].sort());
   });
 
-  it('sin brote, solo las que lo esperan: Spotter (T-108), hasta que salga el brote 11 (T-109)', () => {
-    expect(waitingTroops().map((troop) => troop.kind)).toEqual(['spotter']);
+  it('sin brote, solo las que lo esperan: ninguna desde que Spotter sale en el brote 11 (T-109)', () => {
+    expect(waitingTroops()).toEqual([]);
     expect(outbreakRoster('sasser').troops.map((troop) => troop.kind).sort()).toEqual(['brick', 'capper', 'lid', 'sprayer']);
+    expect(outbreakRoster('blaster').troops.map((troop) => troop.kind).sort()).toEqual(['brick', 'capper', 'lid', 'spotter', 'sprayer']);
   });
 
   it('cada jefe sale una vez, en el orden de sus brotes', () => {

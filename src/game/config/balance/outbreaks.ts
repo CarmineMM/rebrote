@@ -4,9 +4,10 @@
  * Los brotes y sus rondas (T-018, regla 2): la preparacion de cada ronda (`ROUND_PREP`) y el guion de cada brote (`OUTBREAKS`),
  * que junta las rondas de cada uno (`creeperRounds.ts`, `elkClonerRounds.ts`, `brainRounds.ts`, `morrisRounds.ts`,
  * `michelangeloRounds.ts`, `melissaRounds.ts`, `chernobylRounds.ts`, `codeRedRounds.ts`,
- * `nimdaRounds.ts`, `sasserRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
+ * `nimdaRounds.ts`, `sasserRounds.ts`, `blasterRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
  */
 import type { OutbreakScript } from '../../core/outbreaks';
+import { BLASTER_ROUNDS } from './blasterRounds';
 import { BRAIN_ROUNDS } from './brainRounds';
 import { CHERNOBYL_ROUNDS } from './chernobylRounds';
 import { CODE_RED_ROUNDS } from './codeRedRounds';
@@ -199,5 +200,16 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     // SS-04 (Carmine, 23 dic 2026): no trae nada que sembrar, pero la ciudad es metal y enchufes, lo de Ada.
     presenter: 'ada',
     // Sin `recruits` (SS-05): Capper, Lid y Sprayer son suyas y van con su color, y el Brick, con el de siempre.
+  },
+  {
+    id: 'blaster',
+    // T-109: en preparacion hasta que T-110 traiga a Blaster, el Francotirador. Solo se juega con `?brote=11`.
+    boss: null,
+    // BL-03 (Carmine, 26 dic 2026): como los brotes 6 a 10, el saldo minimo.
+    startingBalance: STARTING_BALANCE_FLOOR.coins,
+    rounds: BLASTER_ROUNDS,
+    // BL-04 (Carmine, 26 dic 2026): como en el 10, Ada. No trae nada que sembrar.
+    presenter: 'ada',
+    // Sin `recruits`: las tropas de la ciudad van con su color, sin tinte.
   },
 ];

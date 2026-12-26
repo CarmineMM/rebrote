@@ -23,7 +23,7 @@ Comandos, atajos para probar y páginas que solo existen con `npm run dev`. Dón
 
 ## Atajos para probar (solo con `npm run dev`)
 
-- `?brote=N` en la dirección: "Nueva partida" empieza ese brote, también uno en preparación que la ruta aún no deja elegir (ADR-0015). Hoy no lo está ninguno.
+- `?brote=N` en la dirección: "Nueva partida" empieza ese brote, también uno en preparación que la ruta aún no deja elegir (ADR-0015). Hoy lo está el brote 11 (Blaster), desde T-109 y hasta T-110: `?brote=11`.
 - `?poderes=granada,muro:10`: las partidas nuevas traen esos inventos (`recolocar`, `granada`, `muro`) o ingenios de Ada (`rueda`, `abrojos`, T-081) o A toda marcha (`marcha`, T-106), con el nivel tras los dos puntos (sin él, el 1). Con `?poderes=`, ninguno. Sin el parámetro, los fabricados que el jugador eligió antes del brote (T-021, T-022).
 - `?nivelbase=5`: las disparadoras de las partidas nuevas nacen en ese nivel base, en vez del fabricado (T-023).
 - `?taller=3,5`: las ballestas de las partidas nuevas llevan esos pasos de la cuerda y del virote (de 0 a 5; el jugador ve un nivel más, del 1 al 6), en vez de los mejorados en el Taller de Ada (T-073).

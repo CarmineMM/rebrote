@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: {},
+    comingBoss: { blaster: 'Blaster' },
   },
 
   title: {
@@ -425,6 +425,16 @@ export const en: Dictionary = {
         'The biggest wave! Three Bricks, one down the middle and two on the outside: save something for the last ones',
         'The last one! When Sasser stops to count, hit it with everything: enough damage cancels the reboot',
       ],
+      blaster: [
+        'The upper streets. Something is moving on the rooftops',
+        'That line of light is a warning. Put a wall in front',
+        'Sprayer shoots the first thing it sees; Spotter, the best thing in the lane. A wall up front stops them both',
+        'One is hiding behind the Brick. And it can reach you from there',
+        'Blaster is getting ready! The Cappers come in rows, with lines of light in between: keep walls in all five lanes',
+        'Another Brick down the middle, with a Spotter taking cover behind it: the crossbow reaches them both',
+        'The biggest wave! Two Bricks down the middle, each with its own Spotter behind it: save some walls for the last ones',
+        "The last one! Blaster's escort: there are only a few, but they're the strongest. Have a wall ready in every lane",
+      ],
     },
   },
 
@@ -704,6 +714,10 @@ export const en: Dictionary = {
         line: "Watch out, Sasser's coming! In 2004 it got in all by itself, counted down 60 seconds and restarted your computer. And when it came back on, again.",
         card: 'Sasser (2004) was a worm that got in through the network all by itself, without anyone opening anything: all it took was a computer that was on and not up to date. Once inside, it made a piece of the system fail, and the computer warned that it was about to shut down: it counted down 60 seconds and restarted. When it came back on, it started all over again. Anyone quick enough could stop it by typing a command before the countdown ended.',
       },
+      blaster: {
+        line: "Look out, Blaster's coming! In 2003 it got in all by itself and warned you: this computer shuts down in one minute. And they all had the same order: fire at the site that handed out the fix. Always at whatever matters most.",
+        card: 'Blaster (2003) was a worm that got in through the network all by itself, without anyone opening anything: all it took was a computer that was on and not up to date. It often made a piece of the system fail, and the computer warned that it would shut down in one minute. It also carried an order with a date on it: from that day on, every infected computer had to fire requests at the same time at the site that handed out the fix. Since they were all aiming at the same address, taking the address away was enough to make the attack miss.',
+      },
     },
     lines: {
       opening: {
@@ -856,7 +870,7 @@ export const en: Dictionary = {
       sasser: 'Sasser crossed the garden!',
     },
     text: (crossed, round, total, outbreak) => {
-      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda' || outbreak === 'sasser';
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda' || outbreak === 'sasser' || outbreak === 'blaster';
       const [one, many] = outbreak === 'brain' ? ['bug', 'bugs'] : troops ? ['troop', 'troops'] : ['worm', 'worms'];
       return `${crossed === 1 ? `1 ${one}` : `${crossed} ${many}`} crossed the garden${round === null ? '' : ` in round ${round} of ${total}`}.`;
     },

@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.37.5 | 26 dic 2026 | T-109 | El brote 11, Blaster, en preparación (`?brote=11`): 8 rondas en las calles de arriba con las tropas de la ciudad, del nivel 1 al 4 y la escolta en el 5, y Spotter, la que dispara de lejos, desde la ronda 2. Boxer cuenta quién fue Blaster. Aún sin jefe, y no está en la ruta. |
 | 0.37.4 | 26 dic 2026 | — | Creeper, el primer jefe, más fácil para quien empieza: tiene un 15 % menos de vida. El resto del brote 1 no cambia. |
 | 0.37.3 | 26 dic 2026 | — | Tres sonidos elegidos de oído por Carmine: Spotter al apuntar, dos tonos que suben a la vez, y al disparar, un láser corto; y cancelar la cuenta de Sasser, un golpe de chapa y algo que se queda sin fuerza. |
 | 0.37.2 | 26 dic 2026 | T-108 | La cuarta tropa de la ciudad, Spotter, ya está en el juego, con sus reglas, su ficha y sus sonidos: elige lo que más daño hace de su carril, lo alumbra 2 s con una línea de luz y dispara por encima de las demás plantas. Un muro delante lo para. Aún no sale en ningún brote (será la del 11); se ve en el catálogo. Las partidas a medias de antes no se cargan. |

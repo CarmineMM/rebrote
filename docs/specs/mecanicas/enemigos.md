@@ -83,7 +83,7 @@ Decisiones CT-01 a CT-03 cerradas por Carmine el 23 dic 2026; su aspecto y sus n
 - **Se ve y se oye:** el chorro del Sprayer sale de la boca de su manguera, y al caer cada una pierde lo suyo (la chapa, la tapa, el surtidor). Las tres tienen sonidos propios.
 
 ### Spotter, la que dispara de lejos (T-108)
-Decisiones SP-01 a SP-03 cerradas por Carmine el 26 dic 2026; su aspecto (una mantis con una farola) y su nombre, en T-091. Es la cuarta tropa de la ciudad y enseña la regla del brote 11: **si ves la línea de luz, pon un escudo delante.** Todavía no sale en ningún brote (T-109). Sus números están como PROVISIONAL en `ENEMIES` (`CITY.spotter`).
+Decisiones SP-01 a SP-03 cerradas por Carmine el 26 dic 2026; su aspecto (una mantis con una farola) y su nombre, en T-091. Es la cuarta tropa de la ciudad y enseña la regla del brote 11: **si ves la línea de luz, pon un escudo delante.** Sale desde la ronda 2 del brote 11 (T-109). Sus números están como PROVISIONAL en `ENEMIES` (`CITY.spotter`).
 
 | Vida base | Daño base | Con la fuerza de todos | Velocidad | Se para a | Apunta | Dispara cada | Monedas |
 |---|---|---|---|---|---|---|---|
@@ -124,6 +124,7 @@ Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-0
 - **Brote 8 (Carmine, 22 dic 2026):** todas las tropas son de nivel 5 desde la ronda 1, con el nivel fijo en cada grupo del guion, sin tabla.
 - **Brote 9 (NI-03, Carmine, 23 dic 2026):** del 5 al 8, subiendo a lo largo del brote, y la escolta del jefe, el 9. Pesos por ronda: 1 y 2, todas del 5; 3, dos del 5 por cada 6; 4, mitad 5 y mitad 6; 5, dos del 5 y dos del 6 por cada 7; 6, dos del 6 por cada 5 y cada 7; 7, dos del 5 y dos del 6 por cada 7 y cada 8. Las tablas van en su guion (`nimdaRounds.ts`). Las copias de los Copycat, del 2 al 4 en todas las rondas (`copyTables.from2to4`, NI-05).
 - **Brote 10 (SS-03, Carmine, 23 dic 2026):** las tropas de la ciudad, del 1 al 3, y los Lid de la última ronda, el 4. Pesos por ronda: 1, todas del 1; 2, dos del 1 por cada 2; 3, mitad 1 y mitad 2; 4, todas del 2; 5, dos del 2 por cada 3; 6, mitad 2 y mitad 3; 7 y 8, todas del 3. El Brick va cuatro por encima de la tropa de más nivel de su ronda: 6 en la 4 y 7 en la 6 y la 7. Las tablas van en su guion (`sasserRounds.ts`).
+- **Brote 11 (BL-02, Carmine, 26 dic 2026):** las tropas de la ciudad, del 1 al 4, y el 5 solo en la escolta de la última ronda (5 Capper, 3 Lid y 2 Spotter). Pesos por ronda: 1, todas del 1; 2, dos del 1 por cada 2; 3, dos del 2 por cada 1; 4, todas del 2; 5, todas del 3; 6, tres del 3 por cada 4; 7, dos del 3 por cada 4; 8, mitad 3 y mitad 4 (los refuerzos, T-110). El Brick va cuatro por encima: 6 en la 4 y 8 en la 6 y la 7. Las tablas van en su guion (`blasterRounds.ts`).
 - No tienen nivel los jefes.
 - **Simulación de la escala (0.31.5, 21 dic 2026):** unas 90 partidas por brote con el mismo bot y las mismas semillas, con los niveles de antes y con los nuevos, y con las disparadoras de antes de 0.30.21. Misma ronda media, misma duración y mismo combate final (2 s de diferencia como mucho).
 

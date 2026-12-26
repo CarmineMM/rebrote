@@ -20,9 +20,10 @@ import type { Presenter, RoundScript } from './rounds';
  * T-037 hasta T-039. El 4, de Morris, lo estuvo desde T-041 hasta T-042, que trajo a su jefe y sus 9 rondas. El 5, de
  * Michelangelo, lo estuvo desde T-053 hasta T-056. El 6, de Melissa, lo estuvo desde T-063 hasta T-065. El 7, de Chernobyl,
  * lo estuvo desde T-078 hasta T-080. El 8, de Code Red, lo estuvo desde T-087 hasta T-089. El 9, de
- * Nimda, lo estuvo desde T-092 hasta T-094. El 10, de Sasser, lo estuvo desde T-099 hasta T-101.
+ * Nimda, lo estuvo desde T-092 hasta T-094. El 10, de Sasser, lo estuvo desde T-099 hasta T-101. El 11, de
+ * Blaster, lo esta desde T-109, hasta que T-110 traiga a su jefe.
  */
-export type OutbreakId = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser';
+export type OutbreakId = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser' | 'blaster';
 
 export interface OutbreakScript {
   /**

@@ -2,7 +2,7 @@
 
 Diseño del 26 dic 2026. Un francotirador que no baja al jardín y duerme tu mejor planta. Lo construyen T-108 a T-110, y la historia, T-114 y T-115. Lo marcado "propuesta" está por aprobar; todos los números son PROVISIONAL.
 
-**Estado:** diseñado, sin empezar.
+**Estado:** en preparación desde la 0.37.5. T-108 (0.37.2) trajo a Spotter y T-109, sus 8 rondas, que se juegan con `?brote=11`, sin jefe. Faltan Blaster (T-110) y la historia (T-114 y T-115).
 
 ## Idea
 
@@ -16,14 +16,14 @@ Blaster entraba solo por la red, y el equipo avisaba de que se iba a apagar en u
 
 De ahí sale el jefe: **todos apuntando a lo que más vale.** La cuenta atrás no se usa, porque ya es de Sasser.
 
-**Qué no se cuenta (BL-01, propuesta):** quién lo hizo, su país, a qué empresa apuntaba ni a quién afectó.
+**Qué no se cuenta (BL-01, cerrada por Carmine el 26 dic 2026):** quién lo hizo, su país, a qué empresa apuntaba ni a quién afectó.
 
 ## Lo que trae
 
 | Qué | Dónde |
 |---|---|
 | Spotter, la mantis farola: apunta con una línea de luz y dispara de lejos | T-108 (hecha, 0.37.2; reglas en `mecanicas/enemigos.md`) |
-| Las 8 rondas | T-109 |
+| Las 8 rondas | T-109 (hechas, 0.37.5) |
 | Blaster y las plantas dormidas | T-110 |
 | La historia del brote y la cinemática del encargo a CryptoLocker | T-114 y T-115 |
 
@@ -50,9 +50,9 @@ El disparo va a su blanco por encima de las demás plantas. Solo lo para un escu
 
 Las de la ciudad que ya existen (Capper, Lid, Sprayer y el Brick) y una nueva, Spotter. Con su color, sin tinte.
 
-## Rondas (BL-03, propuesta)
+## Rondas (BL-03, cerrada por Carmine el 26 dic 2026)
 
-8 rondas y 700 monedas al empezar. Todo llega por la derecha.
+8 rondas y 700 monedas al empezar. Todo llega por la derecha. Lo presenta Ada (BL-04, cerrada).
 
 | Ronda | Lo que enseña | Capper | Lid | Sprayer | Spotter | Brick | Niveles |
 |---|---|---|---|---|---|---|---|
@@ -128,6 +128,30 @@ En una copia aparte del repo, en 0.37.1, con un prototipo de Spotter, de Blaster
 - **Con nivel base 10 dura un suspiro.** Se probó que se agachara al perder un 20 % por asomada: pasa de 14 a 23 s y deja de disparar. No compensa.
 
 **Lo que no mide:** Recolocar para esquivar, usar la mejor planta como cebo, la granada guardada para cuando se asoma y las mejoras de la ballesta. Todo eso juega a favor del jugador.
+
+## Simulación del suelo (T-109, 0.37.5)
+
+El guion del juego, sin jefe ni sus disparos (`src/game/sim/blaster.sim.ts`): es con lo que se compara T-110. El bot de siempre, 60 partidas por caso y el guion movido hasta un segundo.
+
+| Nivel base | Pasan la ronda 7 | Ganan (sin jefe) | Dónde cae | Vidas al acabar |
+|---|---|---|---|---|
+| 5 | 0 de 60 | 0 de 60 | Rondas 6 (24) y 7 (36) | 0 |
+| 6 | 48 de 60 | 44 de 60 | Rondas 7 (12) y 8 (4) | 2,1 |
+| 7 | 60 de 60 | 60 de 60 | | 3 |
+| 8 | 60 de 60 | 60 de 60 | | 3 |
+
+**La forma de la ronda 7 pesa más que su ritmo.** Con las mismas tropas y nivel base 6:
+
+| Los dos Bricks | Pasan la ronda 7 |
+|---|---|
+| A la vez, por los carriles 2 y 4 | 29 de 60 |
+| Lo mismo, con las oleadas de la 7 un 15 % más separadas | 26 de 60 |
+| Uno tras otro, por carriles distintos (2 y 4) | 63 de 120 |
+| **Uno tras otro, los dos por el centro (la elegida)** | **93 de 120** |
+| A la vez, por los carriles de fuera | 108 de 120 |
+| A mitad de ronda | 60 de 60 |
+
+La referencia del diseño era unas 7 de cada 10. Si T-110 la deja demasiado dura o blanda, es la primera perilla.
 
 ## Historia
 
