@@ -1080,19 +1080,23 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   blasterDefeated: {
-    about: 'Cae Blaster (T-110): el catalejo que se cierra de golpe, un silbido que baja y sus trastos rodando por el tejado',
+    about: 'Cae Blaster (T-110): el cristal del catalejo que se rompe, algo que se desinfla y un cacharro que cae por el tejado (elegido por Carmine, 26 dic 2026)',
     // A la vez que se ve (`BlasterView.die`): se tambalea y, a 1,7 s, resbala detras de la azotea.
     pick: [
-      impact('impactPunch_heavy_002', { rate: 0.75, gainDb: -2 }),
-      rpg('metalLatch', { rate: 0.7, delayMs: 120 }),
-      sfxr('powerDown', { rate: 0.9, delayMs: 260, gainDb: -7, lowpassHz: 2200 }),
-      rpg('metalPot1', { rate: 0.9, delayMs: 1500, gainDb: -3 }),
-      impact('impactMetal_medium_001', { rate: 0.9, delayMs: 1720, gainDb: -6 }),
-      impact('impactMetal_light_002', { rate: 0.8, delayMs: 1900, gainDb: -7 }),
-      impact('impactSoft_heavy_001', { rate: 0.7, delayMs: 2060, gainDb: -3 }),
+      impact('impactGlass_heavy_001', { gainDb: -3 }),
+      sfxr('womp', { rate: 0.8, delayMs: 200, gainDb: -5 }),
+      rpg('metalPot3', { rate: 0.8, delayMs: 1500, gainDb: -2 }),
     ],
     alternatives: [
-      [impact('impactGlass_heavy_001', { gainDb: -3 }), sfxr('womp', { rate: 0.8, delayMs: 200, gainDb: -5 }), rpg('metalPot3', { rate: 0.8, delayMs: 1500, gainDb: -2 })],
+      [
+        impact('impactPunch_heavy_002', { rate: 0.75, gainDb: -2 }),
+        rpg('metalLatch', { rate: 0.7, delayMs: 120 }),
+        sfxr('powerDown', { rate: 0.9, delayMs: 260, gainDb: -7, lowpassHz: 2200 }),
+        rpg('metalPot1', { rate: 0.9, delayMs: 1500, gainDb: -3 }),
+        impact('impactMetal_medium_001', { rate: 0.9, delayMs: 1720, gainDb: -6 }),
+        impact('impactMetal_light_002', { rate: 0.8, delayMs: 1900, gainDb: -7 }),
+        impact('impactSoft_heavy_001', { rate: 0.7, delayMs: 2060, gainDb: -3 }),
+      ],
       [sfxr('boing', { rate: 0.7, gainDb: -6 }), digital('phaserDown3', { rate: 0.6, delayMs: 180, gainDb: -8, lowpassHz: 2000 }), impact('impactPlate_heavy_001', { rate: 0.8, delayMs: 1600, gainDb: -4 })],
     ],
   },
