@@ -18,7 +18,7 @@ import {
   readTourProgress,
   writeTourProgress,
 } from './tourProgress';
-import { TOURS, TOUR_GUIDE, TOUR_OF_FEATURE, TOUR_OF_POWER, cueOf, hudTargetsOf, placeStep, toursOfKit, toursOfPowers, toursOfRound, type Box, type TourId } from './tours';
+import { TOURS, TOUR_CARDS, TOUR_GUIDE, TOUR_OF_FEATURE, TOUR_OF_POWER, cueOf, hudTargetsOf, placeStep, toursOfKit, toursOfPowers, toursOfRound, toursWithCards, type Box, type TourId } from './tours';
 import { POWER_IDS } from '../../game/core/powers';
 
 const box = (left: number, top: number, width: number, height: number): Box => ({ left, top, width, height });
@@ -93,6 +93,22 @@ describe('tours de ayuda (T-013)', () => {
     // Con la carta o arrastrando un muro, el primer paso queda hecho; el del muro se ensena sin exigirlo.
     expect(TOURS.shieldInfuse.map((step) => step.doneWhen)).toEqual(['infuseShield', null]);
     expect(cueOf({ type: 'infuse', element: 'shield', dragged: true })).toBe('infuseShield');
+  });
+
+  it('T-112: ningun tour pide una carta que no se lleva; queda para cuando se lleve', () => {
+    expect(toursWithCards(toursOfRound(FIRST_OUTBREAK, 1), ['shooter', 'ice'])).toEqual(['iceMine']);
+    expect(toursWithCards(toursOfRound('brain', 4), ['shield'])).toEqual([]);
+    expect(toursWithCards(toursOfKit(['fire'], ['relocate', 'grenade']), ['fire'])).toEqual(['grenade']);
+    // Toda carta que un paso senala en la bandeja esta entre las que pide su tour.
+    for (const [tour, steps] of Object.entries(TOURS))
+      for (const step of steps)
+        for (const target of hudTargetsOf(step)) if (target.startsWith('card-')) expect(TOUR_CARDS[tour as TourId], `${tour}.${step.id}`).toContain(target.slice(5));
+  });
+
+  it('T-112: el tour de elegir cartas quita una y pone otra de verdad, y no lo trae ninguna ronda', () => {
+    expect(TOURS.cards.map((step) => step.doneWhen)).toEqual(['cardOut', 'cardIn', null]);
+    for (const outbreak of OUTBREAKS) outbreak.rounds.forEach((_, i) => expect(toursOfRound(outbreak.id, i)).not.toContain('cards'));
+    expect(parseTourProgress('{"done":["cards"]}').done).toEqual(['cards']);
   });
 
   it('un paso sin su objetivo en el tablero sale sin iluminarlo ni gesto (no se atasca)', () => {
@@ -198,6 +214,21 @@ describe('donde va el bocadillo (T-013)', () => {
     const place = placeBubble(size, [target], viewport, [hand]);
     expect(overlap({ ...place, ...size }, hand)).toBe(0);
   });
+
+  it('T-112: en un menu va a su lado, sin taparlo; si no cabe, no tapa lo que se ensena', () => {
+    const bubble = { width: 352, height: 135 };
+    const check = (viewport: { width: number; height: number }, panel: Box, list: Box, targets: readonly Box[]) =>
+      targets.map((target) => {
+        const place = placeBubble(bubble, [target], viewport, [panel, list], panel);
+        expect(overlap({ ...place, ...bubble }, target)).toBe(0);
+        return { panel: overlap({ ...place, ...bubble }, panel), list: overlap({ ...place, ...bubble }, list) };
+      });
+    const wide = check({ width: 1600, height: 900 }, box(1106, 27, 430, 621), box(1122, 155, 398, 205), [box(1122, 155, 127, 99), box(1393, 262, 127, 98), box(1122, 588, 398, 45)]);
+    expect(wide.every((covered) => covered.panel === 0)).toBe(true);
+    // En 568 x 320 no cabe al lado: al quitar y al poner, las cartas se siguen viendo todas.
+    const [out, put] = check({ width: 568, height: 320 }, box(216, 8, 340, 300), box(226, 82, 320, 77), [box(226, 82, 103, 36), box(443, 123, 103, 36)]);
+    expect([out.list, put.list]).toEqual([0, 0]);
+  });
 });
 
 /** Lo que media cada frase de los tours en T-013, en letras, con la cuenta atras de la mina ("2 s"). */
@@ -228,6 +259,8 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     caltrops: { scatter: 38 },
     // T-106: A toda marcha, con lo que mide.
     fullThrottle: { go: 42 },
+    // T-112: elegir las cartas, con lo que mide.
+    cards: { out: 38, in: 31, free: 45 },
   },
   en: {
     basics: { sow: 30, lane: 45, coins: 47, lives: 46, info: 38, go: 21 },
@@ -247,6 +280,7 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     gearWheel: { roll: 39 },
     caltrops: { scatter: 47 },
     fullThrottle: { go: 46 },
+    cards: { out: 39, in: 35, free: 40 },
   },
 };
 

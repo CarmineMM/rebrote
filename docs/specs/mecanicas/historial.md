@@ -16,6 +16,8 @@ A toda marcha y lo demás de T-106: las reglas del poder en `throttle.ts` (`full
 
 Mochila más grande (T-107): cuántos se llevan lo dice `carryLimit` (`research.ts`), con `POWERS.maxCarried` sin investigar y `carry` de `RESEARCH` después; lo usan `carryBlocker`, `buyPower`, `sanitizeCarried` (`shop.ts`) y `buildDevice` (`workshop.ts`). La forma de lo guardado no cambia.
 
+Elegir las cartas (T-112): las reglas en `src/game/core/cards.ts` (`CARDS`, `CARD_OF_FEATURE`, `withCards`, `ownedCards`, `choosesCards`, `chosenCards`, `toggleCard`, `freshCards`, `matchCards`), con tests en `cards.test.ts` y el tope en `LIMITS.maxCards`. Lo elegido lo lee y lo escribe `src/game/cardChoice.ts` (hueco `cartas`), y la partida lo lleva en `MatchState.cards` (`SAVE_VERSION` 45). `unlockedNow` (`rounds.ts`) filtra lo desbloqueado con ellas y, si el jefe ya estaba vencido (`seeds.replay`), mira la última ronda (EC-06). El aviso de la ronda sin las cartas que faltan, en `noticeWithout` (`src/game/scenes/board/noticeCards.ts`); los tours, en `toursWithCards`; los comentarios, en `Remark.cards`.
+
 Nivel base (T-023): comprarlo y sus precios en `baseLevel.ts` (`nextBaseStep`, `baseLevelBlocker`, `buyBaseLevel`), con los valores en `BASE_LEVEL` de `balance.ts`; la partida lo lleva en `MatchState.baseLevel` y `playCard` siembra la disparadora en ese nivel.
 
 Saldo, siembra, infusión y ocupación de casillas están en `src/game/core/match.ts`: qué pasa al soltar una carta en una casilla lo dice `cardPlay` y lo aplica `playCard`. Una casilla puede tener una disparadora o una mina (`Sown`); la recompensa por enemigo y la moneda soltada, en `src/game/core/economy.ts`. Los valores están en `ECONOMY` de `balance.ts`.

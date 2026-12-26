@@ -335,6 +335,16 @@ export const en: Dictionary = {
     seconds: 's',
     go: 'Bring them on!',
     goBoss: 'Bring it on!',
+    cardWords: {
+      shooter: 'shooter|shooters|three barrels',
+      fire: 'fire',
+      ice: 'ice',
+      shield: 'shield|shields|wall|walls|gate',
+      crossbow: 'crossbow|crossbows|bolt|bolts',
+      slingshot: 'Slingshot',
+      mine: 'mine|mines',
+      not: 'her shield',
+    },
     notices: {
       creeper: [
         'Plant shooters: each one guards its own lane',
@@ -574,6 +584,7 @@ export const en: Dictionary = {
       gearWheel: 'Cogwheel',
       caltrops: 'Caltrops',
       fullThrottle: 'Full Throttle',
+      cards: 'Your cards',
     },
     next: 'Next',
     done: 'Got it!',
@@ -647,6 +658,11 @@ export const en: Dictionary = {
       },
       fullThrottle: {
         go: 'In the attack: they all hit harder and faster!',
+      },
+      cards: {
+        out: "They don't all fit: tap one to leave it",
+        in: 'Now tap another: it takes its place',
+        free: 'Take the ones you like and swap any time',
       },
     },
     coin: 'Tap it! It is worth more',
@@ -1200,6 +1216,11 @@ export const en: Dictionary = {
   loadout: {
     title: 'Outbreak gadgets',
     titleWithDevices: 'Gadgets and devices',
+    titleWithCards: 'What to take',
+    cards: 'Cards',
+    cardPrice: (cost) => `${cost} coins`,
+    cardsFull: (max) => `You already have ${max} cards: drop one first`,
+    noCards: 'Pick at least one card',
     hint: (max) => `Pick up to ${max}. They bring their charges to the match.`,
     count: (chosen, max) => `${chosen} of ${max} picked`,
     full: (max) => `You already have ${max}: drop one first`,

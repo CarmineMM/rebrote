@@ -82,12 +82,16 @@ function measureHud(names: readonly HudTarget[]): Partial<Record<HudTarget, Box>
 /**
  * Lo que el bocadillo no debe tapar si puede: cada pieza del HUD (bandeja, ronda y su aviso, marcadores) y el panel de nivel.
  * Las piezas de la ronda se miden una a una: en el movil van sueltas por el HUD (`.round-info` sin caja propia).
+ * En un menu (T-112), lo que lleve `data-tour-avoid`: el panel y, dentro, su lista, que asi cuenta doble.
  */
 function measureObstacles(): Box[] {
   const hud = document.querySelector('.hud');
-  const elements = [...(hud ? hud.querySelectorAll(':scope > *, .round-info > *') : []), ...document.querySelectorAll('.level-panel')];
+  const elements = [...(hud ? hud.querySelectorAll(':scope > *, .round-info > *') : []), ...document.querySelectorAll('.level-panel, [data-tour-avoid]')];
   return elements.map(boxOf).filter((box): box is Box => box !== null);
 }
+
+/** El panel del menu donde esta lo que se ensena (T-112), para poner el bocadillo a su lado; null en el tablero. */
+const measurePanel = (): Box | null => boxOf(document.querySelector('[data-tour-avoid="panel"]'));
 
 const viewportNow = (): Size => ({ width: window.innerWidth, height: window.innerHeight });
 
@@ -111,6 +115,7 @@ export function TourOverlay({ tour, step, index, count, board, art, cheer, hideH
   const next = useRef<HTMLButtonElement>(null);
   const [hud, setHud] = useState<Partial<Record<HudTarget, Box>>>({});
   const [obstacles, setObstacles] = useState<Box[]>([]);
+  const [panel, setPanel] = useState<Box | null>(null);
   const [viewport, setViewport] = useState<Size>(viewportNow);
   const [place, setPlace] = useState<BubblePlace | null>(null);
   const last = index === count - 1;
@@ -126,12 +131,14 @@ export function TourOverlay({ tour, step, index, count, board, art, cheer, hideH
     const tick = () => {
       const boxes = measureHud(names);
       const blocking = measureObstacles();
+      const menu = measurePanel();
       const size = viewportNow();
-      const now = JSON.stringify([boxes, blocking, size]);
+      const now = JSON.stringify([boxes, blocking, menu, size]);
       if (now !== key) {
         key = now;
         setHud(boxes);
         setObstacles(blocking);
+        setPanel(menu);
         setViewport(size);
       }
       frame = requestAnimationFrame(tick);
@@ -147,7 +154,7 @@ export function TourOverlay({ tour, step, index, count, board, art, cheer, hideH
   else if (!frozen.current) frozen.current = live;
   const placed = frozen.current ?? live;
   const gesture = cheer || hideHand ? null : placed.gesture;
-  const shapeKey = JSON.stringify([placed, obstacles, viewport]);
+  const shapeKey = JSON.stringify([placed, obstacles, panel, viewport]);
 
   // El bocadillo se coloca antes de pintarse: junto a lo iluminado, sin taparlo ni ponerse sobre la mano. Boxer asoma por
   // arriba a la izquierda (T-032): cuenta como parte del bocadillo, asi tampoco tapa lo que se senala.
@@ -157,9 +164,9 @@ export function TourOverlay({ tour, step, index, count, board, art, cheer, hideH
     const outLeft = Math.max(0, -(guide.current?.offsetLeft ?? 0));
     const outTop = Math.max(0, -(guide.current?.offsetTop ?? 0));
     const size = { width: element.offsetWidth + outLeft, height: element.offsetHeight + outTop };
-    const spot = placeBubble(size, placed.shapes.map(shapeBox), viewport, [...gestureBoxes(placed.gesture), ...obstacles]);
+    const spot = placeBubble(size, placed.shapes.map(shapeBox), viewport, [...gestureBoxes(placed.gesture), ...obstacles], panel);
     setPlace({ left: spot.left + outLeft, top: spot.top + outTop });
-    // `shapeKey` resume lo que importa de `placed`, `obstacles` y `viewport`; `t`, el idioma (cambia lo que mide el bocadillo).
+    // `shapeKey` resume lo que importa de `placed`, `obstacles`, `panel` y `viewport`; `t`, el idioma (cambia lo que mide el bocadillo).
   }, [shapeKey, step.id, t]);
 
   // "Siguiente" toma el foco al cambiar de paso: Enter pasa. Sin desplazar la pagina.

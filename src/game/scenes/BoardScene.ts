@@ -168,7 +168,7 @@ import { SleeperStage } from './board/sleepers';
 import { cellKey, infoKey, keyCell, sameCell, type InfoTarget, type PlantDrag, type PlantPress, type Relocation, type SownInfoKind } from './board/state';
 
 /** Datos con los que arranca la escena (ver createGame); en una partida nueva, el reparto del Refugio (T-075) y lo investigado (T-083) de ahora. */
-export interface BoardSceneData extends Partial<Pick<MatchState, 'jobs' | 'research'>> {
+export interface BoardSceneData extends Partial<Pick<MatchState, 'jobs' | 'research' | 'cards'>> {
   quality: QualityLevel;
   /** Partida a continuar: al cambiar el nivel grafico o el idioma, que recrean el juego, o al cargar la guardada (T-011). */
   resume?: MatchState;
@@ -248,7 +248,7 @@ export class BoardScene extends Phaser.Scene {
   /** Ultimo panel de poderes enviado al HUD, para avisar solo cuando cambia. */
   private powersKey = '';
   /** Lo que trae la partida nueva del Invernadero: poderes (T-021), nivel base (T-023), mejoras del Taller (T-073) y reparto (T-075). */
-  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'slingshot' | 'jobs' | 'research'> = {};
+  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'slingshot' | 'jobs' | 'research' | 'cards'> = {};
   /** Siguiente copion que suelta la tecla K en desarrollo (T-025). */
   private debugCopycat = 0;
   /** Que Lurker suelta la tecla L la proxima vez (T-038). */
@@ -308,7 +308,7 @@ export class BoardScene extends Phaser.Scene {
     this.outbreak = data.outbreak ?? FIRST_OUTBREAK;
     this.restoredUnlock = data.pendingUnlock ?? null;
     this.wantPaused = data.paused ?? false;
-    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, slingshot: data.slingshot, jobs: data.jobs, research: data.research };
+    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, slingshot: data.slingshot, jobs: data.jobs, research: data.research, cards: data.cards };
     this.created = false;
   }
 
@@ -322,7 +322,7 @@ export class BoardScene extends Phaser.Scene {
       const progress = playerProgress.read();
       const replay = isOutbreakDefeated(progress, this.outbreak);
       const carried = [...carriedFeatures(this.outbreak, progress.defeated), ...(this.kit.slingshot ? (['slingshot'] as const) : [])];
-      this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades, this.kit.jobs, this.kit.research, progress.replayed.includes(this.outbreak));
+      this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades, this.kit.jobs, this.kit.research, progress.replayed.includes(this.outbreak), this.kit.cards);
     }
     this.selected = null;
     this.hoverCell = null;
@@ -678,9 +678,9 @@ export class BoardScene extends Phaser.Scene {
     const onPause = (paused: boolean) => this.applyPause(paused);
     const onTourHold = (hold: boolean) => this.setTourHold(hold);
     const onSpeed = (speed: unknown) => (this.speed = validSpeed(speed));
-    // Partida nueva desde cero, del mismo brote: no continua la anterior (sin `resume`) y arranca sin pausa. Repite su reparto (T-075).
+    // Partida nueva desde cero, del mismo brote: no continua la anterior (sin `resume`) y arranca sin pausa. Repite su reparto (T-075) y sus cartas (T-112).
     const onRestart = () =>
-      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, slingshot: isUnlocked(this.match, 'slingshot'), jobs: this.match.jobs, research: this.match.research } satisfies BoardSceneData);
+      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, slingshot: this.match.carried.includes('slingshot'), jobs: this.match.jobs, research: this.match.research, cards: this.match.cards } satisfies BoardSceneData);
     // T-011: se guarda al ocultar o cerrar la pestana, y al salir al menu de inicio, que pasa a la portada.
     const onSave = () => this.saveGame();
     // T-019: la escena de portada arranca ya en el sitio al que se vuelve (la portada o, desde la victoria, el Invernadero).

@@ -148,6 +148,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 
 ### Brote nuevo (T-018)
 - [ ] Sus avisos de ronda están en `round.notices.<brote>`, uno por ronda, en los dos idiomas.
+- [ ] Si un aviso nombra una carta con otra palabra, esa palabra está en `round.cardWords` (separadas con `|`, en los dos idiomas): sin la carta, esa frase no sale (T-112). Lo que quede tiene que entenderse solo.
 - [ ] Lo que cuenta Boxer de su jefe (T-032) está en `story.lore.<brote>` en los dos idiomas: `line`, una línea que avisa de que llega y dice qué fue el virus de verdad; `card`, lo completo para su ficha (el test comprueba que cada brote los tiene).
 - [ ] Su jefe tiene nombre en `info.enemy.names`: de ahí sale "Brote N: jefe" (`outbreak.title`, compuesto en `src/ui/outbreakName.ts` con `bossName`). No se escribe a mano. Si el brote está en preparación y su jefe aún no es un enemigo del juego (T-024), el nombre va en `outbreak.comingBoss.<brote>` hasta que lo sea.
 - [ ] Los textos que van con cada jefe (T-026) tienen el suyo, con su clave: `victory.title` y `victory.hint`, `defeat.bossTitle`, `bossText` y `bossHint`, `board.bossDown`, `boss.caught`, y lo que dice en su bocadillo (`creeper`, `elkCloner`), con su grito al mandar a la escolta en `shouts`.

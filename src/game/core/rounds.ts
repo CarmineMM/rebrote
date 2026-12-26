@@ -8,6 +8,7 @@
 import { BOARD, CLONE, CODE_RED, CROWD, ENEMIES, LIMITS, MELISSA, MORRIS, OUTBREAKS, ROUND_PREP, STEALTH } from '../config/balance';
 import type { Cell } from './board';
 import { enemyPower, isAsleep, isBoss, isDefeated, rollEnemyLevel, sneaks, spawnEnemy, type Enemy, type EnemyKind } from './combat';
+import { CARDS, withCards } from './cards';
 import type { CardId, MatchState } from './match';
 import { outbreakIndex, outbreakScript, outbreaksBefore, roundCount, type OutbreakId } from './outbreaks';
 import { doorCells, doorExit, doorsOpenAt, drawDoors, groupLanes, openDoors, type Door, type DoorEvent, type DoorPlan } from './doors';
@@ -296,9 +297,13 @@ export function unlockedAt(outbreak: OutbreakId, index: number, carried: readonl
   return new Set([...roundsUpTo(outbreak, index).flatMap((round) => round.unlocks), ...carried]);
 }
 
-/** Lo desbloqueado en la ronda en curso de la partida, con lo que trae de brotes posteriores (`MatchState.carried`). */
+/**
+ * Lo desbloqueado en la ronda en curso de la partida, con lo que trae de brotes posteriores (`MatchState.carried`) y solo de
+ * las cartas que lleva (T-112). Con el jefe del brote ya vencido no se vuelve a ganar nada: lo que ensena esta desde la ronda 1 (EC-06).
+ */
 function unlockedNow(state: MatchState): ReadonlySet<Feature> {
-  return unlockedAt(state.outbreak, state.round.index, state.carried);
+  const index = state.seeds.replay ? roundCount(state.outbreak) - 1 : state.round.index;
+  return withCards(unlockedAt(state.outbreak, index, state.carried), state.cards);
 }
 
 export function isUnlocked(state: MatchState, feature: Feature): boolean {
@@ -308,7 +313,7 @@ export function isUnlocked(state: MatchState, feature: Feature): boolean {
 /**
  * Lo que una partida del brote `outbreak` trae desbloqueado desde su ronda 1 por brotes posteriores ya vencidos (norma
  * ES-03, decidida el 22 nov 2026; T-037): lo que desbloquearon (con los de antes, B-01) y que ni este brote ni los
- * anteriores ensenan en ninguna de sus rondas. Lo que este brote ensena sigue llegando en su ronda, con su aviso y su tour.
+ * anteriores ensenan en ninguna de sus rondas. Lo que este brote ensena llega en su ronda, con su aviso y su tour, hasta que se vence a su jefe (EC-06).
  * Rejugar el brote 2 con el 3 vencido trae infundir el escudo; rejugar el 1 con el 2 vencido, el escudo entero. Cuenta lo
  * de los brotes vencidos (`defeated`, del progreso permanente), no lo que una partida a medias llego a desbloquear. El tope
  * de nivel no viaja hacia atras.
@@ -427,13 +432,7 @@ export function infuseFeature(element: ElementType): Feature {
   return element === 'fire' ? 'fireInfuse' : 'iceInfuse';
 }
 
-/**
- * Cartas de la bandeja, en orden. La del escudo (T-024) va detras de las plantas: llega en el brote 2. La de la ballesta
- * (T-064, BA-06), la quinta, y la del Tirachinas (T-111), la sexta.
- */
-export const CARDS: readonly CardId[] = ['shooter', 'fire', 'ice', 'shield', 'crossbow', 'slingshot'];
-
-/** Cartas de la bandeja: las que ya se pueden jugar de alguna forma (sembrar, montar o infundir). Las bloqueadas no se ven. */
+/** Cartas de la bandeja: de las que lleva la partida, las que ya se pueden jugar de alguna forma (sembrar, montar o infundir). Las bloqueadas no se ven. */
 export function availableCards(state: MatchState): CardId[] {
   const unlocked = unlockedNow(state);
   return CARDS.filter(

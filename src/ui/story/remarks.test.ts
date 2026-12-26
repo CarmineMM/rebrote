@@ -85,7 +85,7 @@ describe('el primer comentario del viaje (T-057)', () => {
 
 describe('Ada y Patty, sobre Melissa (T-065, ML-14)', () => {
   it('Ada en la preparacion de la ronda 2 del brote 6 y Patty en la de la 3', () => {
-    expect(remarkAt(at(1, 'prep', 'melissa'), [])).toEqual({ id: 'bolts', round: 1, speaker: 'ada', expression: 'happy' });
+    expect(remarkAt(at(1, 'prep', 'melissa'), [])).toEqual({ id: 'bolts', round: 1, speaker: 'ada', expression: 'happy', cards: ['crossbow'] });
     expect(remarkAt(at(2, 'prep', 'melissa'), [])).toEqual({ id: 'bossy', round: 2, speaker: 'patty', expression: 'happy' });
     expect(remarkAt(at(0, 'prep', 'melissa'), [])).toBeNull();
   });
@@ -100,7 +100,7 @@ describe('Ada y Patty, sobre Melissa (T-065, ML-14)', () => {
 describe('Patty y Ada, sobre el Brick (T-079)', () => {
   it('Patty en la preparacion de la ronda 1 del brote 7 y Ada en la de la 3', () => {
     expect(remarkAt(at(0, 'prep', 'chernobyl'), [])).toEqual({ id: 'door', round: 0, speaker: 'patty', expression: 'doubtful' });
-    expect(remarkAt(at(2, 'prep', 'chernobyl'), [])).toEqual({ id: 'plate', round: 2, speaker: 'ada', expression: 'happy' });
+    expect(remarkAt(at(2, 'prep', 'chernobyl'), [])).toEqual({ id: 'plate', round: 2, speaker: 'ada', expression: 'happy', cards: ['crossbow'] });
     expect(remarkAt(at(1, 'prep', 'chernobyl'), [])).toBeNull();
   });
 

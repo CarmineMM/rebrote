@@ -398,6 +398,20 @@
 .pic-pierce.is-c { left: 98px; animation-delay: 0.58s; }
 @keyframes pic-pierce { 0%, 20% { opacity: 0; transform: scale(0.3); } 24% { opacity: 1; transform: scale(1.2); } 36%, 100% { opacity: 0; transform: scale(0.8); } }
 
+/* Elegir las cartas (T-112): una bandeja de tres huecos. La primera carta sale volando, la nueva cae en su hueco y, al final, saltan por turnos. */
+.pic-tray { left: 4px; right: 4px; top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 5px 4px; border-radius: 11px; background: rgba(20, 44, 22, 0.55); }
+.pic-tray-slot { display: block; height: 32px; border-radius: 8px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4); }
+.pic-tray-slot .pic-card { position: relative; left: 0; top: 0; width: 100%; height: 100%; border-radius: 8px; }
+.pic-tray-slot .card-icon { zoom: 0.66; }
+.pic-tray-out { animation: pic-tray-out 2.8s ease-in-out infinite; }
+@keyframes pic-tray-out { 0%, 22% { opacity: 1; transform: none; } 32% { opacity: 1; transform: scale(0.88); } 40% { opacity: 1; transform: translateY(-8px) scale(1.04); } 62%, 88% { opacity: 0; transform: translateY(-34px) rotate(-14deg) scale(0.7); } 100% { opacity: 1; transform: none; } }
+.pic-tray-in { animation: pic-tray-in 2.8s ease-in-out infinite; }
+@keyframes pic-tray-in { 0%, 18% { opacity: 0; transform: translateY(-34px) rotate(12deg) scale(0.7); } 42% { opacity: 1; transform: translateY(2px) scale(1.06, 0.94); } 50%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+.pic-tray-hop { animation: pic-tray-hop 2.1s ease-in-out infinite; }
+.pic-tray-hop.is-b { animation-delay: 0.22s; }
+.pic-tray-hop.is-c { animation-delay: 0.44s; }
+@keyframes pic-tray-hop { 0%, 34%, 100% { transform: none; } 12% { transform: translateY(-8px) rotate(-3deg); } 24% { transform: translateY(1px) scale(1.04, 0.95); } }
+
 /* El Tirachinas (T-111): se monta detras de una disparadora; despues, su vaina sube por encima del muro y revienta en los dos gusanos de detras. */
 .pic-art.is-slingshot { width: 50px; height: 46px; bottom: 12px; display: grid; place-items: center; }
 .pic-art.is-slingshot .card-icon { zoom: 1.15; }

@@ -11,10 +11,11 @@ import { powersFromParam, type PowerId } from './game/core/powers';
 import { carriedLoadout } from './game/core/shop';
 import { upgradesFromParam } from './game/core/workshop';
 import { matchJobs, refugeCountFromParam } from './game/core/refuge';
-import { isGreenhouseOpen } from './game/core/route';
+import { isGreenhouseOpen, ownedSoFar } from './game/core/route';
 import { NORMAL_SPEED, nextSpeed, type GameSpeed } from './game/core/speed';
 // Cartas de la bandeja, en orden (la ballesta de Ada, T-064, la quinta): solo se ven las que la ronda ya desbloqueo (T-007).
-import { CARDS } from './game/core/rounds';
+import { CARDS, ownedCards } from './game/core/cards';
+import { newMatchCards } from './game/cardChoice';
 import type { GameScreen } from './game/createGame';
 import {
   EventBus,
@@ -106,6 +107,9 @@ const DEV_UPGRADES = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams
  * de la horquilla y de la liana; `?tirachinas=0,0`, sin mejorar.
  */
 const DEV_SLINGSHOT = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('tirachinas'), 'slingshot') : null;
+
+/** Las cartas que tiene el jugador (T-112). El Tirachinas, solo en desarrollo hasta T-113. */
+const cardsOf = (defeated: readonly string[]) => ownedCards(ownedSoFar(defeated).features, DEV_SLINGSHOT !== null);
 
 /** Solo en desarrollo (T-077): con `?refugio=11`, el Refugio del jugador tiene como poco 11 supervivientes (`devRefuge`). */
 const DEV_REFUGE = import.meta.env.DEV ? refugeCountFromParam(new URLSearchParams(window.location.search).get('refugio')) : null;
@@ -429,7 +433,7 @@ export function App() {
       const progress = playerProgress.read();
       const fresh = request.resume
         ? request
-        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel, upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT }, slingshot: DEV_SLINGSHOT !== null, jobs: matchJobs(progress.refuge), research: progress.research };
+        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel, upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT }, slingshot: DEV_SLINGSHOT !== null, cards: newMatchCards(cardsOf(progress.defeated)), jobs: matchJobs(progress.refuge), research: progress.research };
       EventBus.emit(GameEvents.matchRequested, fresh);
       if (settings.fullscreen) fullscreen.enter();
     },
@@ -597,6 +601,8 @@ export function App() {
               onResume={loadGame}
               onPlay={playOutbreak}
               lab={lab}
+              cards={cardsOf(progress.defeated)}
+              cardTour={tours.menu}
               onReplay={story.replay}
               onBack={() => setPlace('cover')}
               quiet={storyOn || betaOn || refugeOn}
@@ -626,7 +632,7 @@ export function App() {
       {onBoard && (
         <header ref={hudRef} className={`hud${hudTight ? ' is-tight' : ''}`} aria-hidden={halted || over} inert={storyOn}>
           <div className="seed-tray" aria-label={t.hud.cards} data-silent>
-            {CARDS.filter((id) => (round?.cards ?? ['shooter']).includes(id)).map((id) => (
+            {CARDS.filter((id) => round?.cards.includes(id)).map((id) => (
               // Cada carta nueva entra en la bandeja con un salto al desbloquearse.
               <span key={id} className="card-slot" data-tour={`card-${id}`}>
                 <Card

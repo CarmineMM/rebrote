@@ -3,6 +3,9 @@
  * sin meterse bajo `avoid` (la mano que hace el gesto, por ejemplo). Prueba alrededor de cada objetivo (debajo, encima,
  * a la derecha y a la izquierda) y de todos juntos, y en las esquinas de abajo; se queda con el que menos tapa y, entre
  * los que no tapan nada, con el mas cercano. Sin objetivos, en el centro, algo bajo.
+ *
+ * Si lo que se ensena esta en un menu (`panel`, T-112), prueba tambien a su izquierda, a la altura de cada objetivo, encima y
+ * debajo: asi el panel se ve entero si hay sitio y, en un movil, se tapa lo menos posible.
  */
 import type { Box } from './tours';
 
@@ -20,7 +23,7 @@ export interface BubblePlace {
 export const BUBBLE_MARGIN = 10;
 export const BUBBLE_GAP = 14;
 
-export function placeBubble(size: Size, targets: readonly Box[], viewport: Size, avoid: readonly Box[] = []): BubblePlace {
+export function placeBubble(size: Size, targets: readonly Box[], viewport: Size, avoid: readonly Box[] = [], panel: Box | null = null): BubblePlace {
   const clamp = (left: number, top: number): BubblePlace => ({
     left: Math.round(Math.max(BUBBLE_MARGIN, Math.min(left, viewport.width - size.width - BUBBLE_MARGIN))),
     top: Math.round(Math.max(BUBBLE_MARGIN, Math.min(top, viewport.height - size.height - BUBBLE_MARGIN))),
@@ -41,6 +44,14 @@ export function placeBubble(size: Size, targets: readonly Box[], viewport: Size,
       clamp(t.left + t.width + BUBBLE_GAP, cy - size.height / 2),
       clamp(t.left - BUBBLE_GAP - size.width, cy - size.height / 2),
     );
+    if (panel) {
+      const left = panel.left - BUBBLE_GAP - size.width;
+      candidates.push(
+        clamp(left, cy - size.height / 2),
+        clamp(left, t.top - BUBBLE_GAP - size.height),
+        clamp(left, t.top + t.height + BUBBLE_GAP),
+      );
+    }
   }
   const bottom = viewport.height - size.height - BUBBLE_MARGIN;
   candidates.push(

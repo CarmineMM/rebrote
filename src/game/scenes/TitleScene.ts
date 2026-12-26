@@ -132,6 +132,7 @@ export class TitleScene extends Phaser.Scene {
         baseLevel: request.baseLevel,
         upgrades: request.upgrades,
         slingshot: request.slingshot,
+        cards: request.cards,
         jobs: request.jobs,
         research: request.research,
         pendingUnlock: request.pendingUnlock ?? null,

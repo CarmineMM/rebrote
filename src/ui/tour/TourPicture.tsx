@@ -280,6 +280,18 @@ export function TourPicture({ id, art }: TourPictureProps) {
         </>
       );
       break;
+    // Elegir las cartas (T-112): la disparadora sale de la bandeja, el Tirachinas cae en su hueco y, al final, las tres saludan.
+    case 'cardOut':
+    case 'cardIn':
+    case 'cardsFree':
+      scene = (
+        <span className={`pic-tray is-${id}`}>
+          <span className="pic-tray-slot">{id === 'cardOut' ? card('shooter', 'pic-tray-out') : card('slingshot', id === 'cardIn' ? 'pic-tray-in' : 'pic-tray-hop')}</span>
+          <span className="pic-tray-slot">{card('fire', id === 'cardsFree' ? 'pic-tray-hop is-b' : '')}</span>
+          <span className="pic-tray-slot">{card('ice', id === 'cardsFree' ? 'pic-tray-hop is-c' : '')}</span>
+        </span>
+      );
+      break;
     // Poderes (T-021). Recolocar: la disparadora salta en curva de su monton de tierra a otro y brota alli.
     case 'relocate':
       scene = (

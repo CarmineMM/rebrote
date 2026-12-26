@@ -7,6 +7,8 @@
  *
  * Anadir los de otro brote es anadir datos aqui y sus textos: ningun componente cambia.
  */
+import { CARDS } from '../../game/core/cards';
+import type { CardId } from '../../game/core/match';
 import type { OutbreakId } from '../../game/core/outbreaks';
 import type { RoundPhase } from '../../game/core/rounds';
 import type { RunnerGift } from '../../game/core/runners';
@@ -21,6 +23,8 @@ export interface Remark {
   readonly round: number;
   readonly speaker: CharacterId;
   readonly expression: Expression;
+  /** Habla de jugar una de estas cartas (T-112): sin ninguna en la partida no sale, y queda para cuando se lleve. */
+  readonly cards?: readonly CardId[];
 }
 
 /**
@@ -47,17 +51,17 @@ export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> =
   michelangelo: [{ id: 'noWalls', round: 1, speaker: 'patty', expression: 'hurried' }],
   // El brote 6 (T-065, ML-14): Ada presume de virotes en la ronda 2 y Patty se rie de Melissa en la 3.
   melissa: [
-    { id: 'bolts', round: 1, speaker: 'ada', expression: 'happy' },
+    { id: 'bolts', round: 1, speaker: 'ada', expression: 'happy', cards: ['crossbow'] },
     { id: 'bossy', round: 2, speaker: 'patty', expression: 'happy' },
   ],
   chernobyl: [
     { id: 'door', round: 0, speaker: 'patty', expression: 'doubtful' },
-    { id: 'plate', round: 2, speaker: 'ada', expression: 'happy' },
+    { id: 'plate', round: 2, speaker: 'ada', expression: 'happy', cards: ['crossbow'] },
     { id: 'thumb', round: 3, speaker: 'boxer', expression: 'normal' },
     { id: 'cables', round: 5, speaker: 'ada', expression: 'doubtful' },
   ],
   codeRed: [
-    { id: 'noShiver', round: 0, speaker: 'ada', expression: 'doubtful' },
+    { id: 'noShiver', round: 0, speaker: 'ada', expression: 'doubtful', cards: ['fire'] },
     { id: 'hum', round: 1, speaker: 'boxer', expression: 'normal' },
     { id: 'sheKnows', round: 4, speaker: 'ada', expression: 'normal' },
     { id: 'knock', round: 6, speaker: 'boxer', expression: 'happy' },
@@ -69,7 +73,7 @@ export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> =
   ],
   sasser: [
     { id: 'wearing', round: 1, speaker: 'ada', expression: 'happy' },
-    { id: 'mine', round: 5, speaker: 'patty', expression: 'happy' },
+    { id: 'mine', round: 5, speaker: 'patty', expression: 'happy', cards: ['fire', 'ice'] },
     { id: 'count', round: 6, speaker: 'boxer', expression: 'normal' },
   ],
 };
@@ -86,11 +90,13 @@ export interface RemarkMoment {
 
 /**
  * El comentario que toca en este momento, o null: el de la ronda, solo en su preparacion y solo si no se vio (HG-02). Una
- * partida cargada en otra ronda no saca los de las rondas ya pasadas: cada uno solo sale en la suya.
+ * partida cargada en otra ronda no saca los de las rondas ya pasadas: cada uno solo sale en la suya. El que habla de una carta
+ * que no esta en la bandeja (`cards`), tampoco (T-112).
  */
-export function remarkAt(moment: RemarkMoment, seen: readonly string[]): Remark | null {
+export function remarkAt(moment: RemarkMoment, seen: readonly string[], cards: readonly CardId[] = CARDS): Remark | null {
   if (moment.phase !== 'prep') return null;
   const remark = REMARKS[moment.outbreak]?.find((candidate) => candidate.round === moment.round) ?? null;
+  if (remark?.cards && !remark.cards.some((card) => cards.includes(card))) return null;
   return remark && !seen.includes(remarkKey(moment.outbreak, remark)) ? remark : null;
 }
 

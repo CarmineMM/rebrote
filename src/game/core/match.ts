@@ -6,6 +6,7 @@
  */
 import { BOARD, COSTS, LIVES, MINE, SHIELD, SLINGSHOT, UPROOT } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
+import { CARDS } from './cards';
 import type { Bullet, Enemy, Grenade, Spit, Verse } from './combat';
 import {
   createShooter,
@@ -184,6 +185,8 @@ export interface MatchState {
    * `carriedFeatures`). Se decide al empezarla y no cambia, aunque se venza otro brote con ella a medias.
    */
   readonly carried: readonly Feature[];
+  /** Las cartas que lleva la partida (T-112, `matchCards`): sin una, no hay nada de lo suyo. No cambian aunque se elijan otras despues. */
+  readonly cards: readonly CardId[];
   /** Ronda en curso: preparacion o ataque, y que grupos del guion ya salieron (T-007). */
   readonly round: RoundState;
   /**
@@ -215,7 +218,7 @@ export interface MatchState {
  * disparadoras (T-023); sin el, el 1. `carried`, lo que trae desbloqueado de brotes posteriores ya vencidos (ES-03,
  * `carriedFeatures`); sin el, nada. `upgrades`, las mejoras del Taller de Ada para sus ballestas (T-073); sin ellas, ninguna.
  * `jobs`, el reparto del Refugio (T-075); sin el, nadie trabaja. `research`, lo investigado en la mesa (T-083); sin ello, nada.
- * `replayed`, si el brote ya se habia vuelto a ganar (0.30.24): desde el 5, da menos que la primera vez que se repite.
+ * `replayed`, si el brote ya se habia vuelto a ganar (0.30.24): desde el 5, da menos que la primera vez que se repite. `cards`, las que lleva (T-112); sin ellas, todas.
  */
 export function createMatch(
   balance?: number,
@@ -229,6 +232,7 @@ export function createMatch(
   jobs: Jobs = NO_JOBS,
   research: readonly ResearchId[] = NO_RESEARCH,
   replayed = false,
+  cards: readonly CardId[] = CARDS,
 ): MatchState {
   if (!isBaseLevel(baseLevel)) throw new Error(`Nivel base invalido: ${baseLevel}`);
   if (!isUpgrades(upgrades)) throw new Error(`Mejoras invalidas: ${JSON.stringify(upgrades)}`);
@@ -261,6 +265,7 @@ export function createMatch(
     runners: NO_RUNNERS,
     boxerHelp: 'none',
     carried: [...carried],
+    cards: [...cards],
     round: createRound(outbreak, roundIndex),
     incomeMs: 0,
     seeds: newMatchSeeds(replay, replayed),
@@ -317,7 +322,6 @@ export function crossbowAt(state: MatchState, cell: Cell): Crossbow | null {
   const sown = sownAt(state, cell);
   return sown?.kind === 'crossbow' ? sown : null;
 }
-
 
 /** Tirachinas de la casilla (T-111), o null si no hay. */
 export function slingshotAt(state: MatchState, cell: Cell): Slingshot | null {

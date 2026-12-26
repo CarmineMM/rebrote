@@ -215,9 +215,9 @@ describe('lo desbloqueado vale hacia atras (norma ES-03, T-037)', () => {
     const replay = createMatch(2000, 0, BROTE2, true, undefined, undefined, carried);
     expect(isUnlocked(replay, 'shieldInfuse')).toBe(true);
     expect(infusableElements(replay)).toEqual(['fire', 'ice', 'shield']);
-    // La carta sale ya para infundir; el muro sigue llegando en su ronda, con su aviso.
+    // Con Elk Cloner ya vencido, el muro esta desde la ronda 1: no se vuelve a ganar (T-112, EC-06).
     expect(availableCards(replay)).toContain('shield');
-    expect(cardPlay(replay, 'shield', { lane: 0, col: 0 }).blocker).toBe('locked');
+    expect(cardPlay(replay, 'shield', { lane: 0, col: 0 }).blocker).toBeNull();
     expect(cardPlay(put(replay, cell, createPlant()), 'shield', cell).blocker).toBeNull();
     expect(roundUnlocks(BROTE2, SHIELD_ROUND)).toEqual([{ kind: 'feature', feature: 'shield' }]);
   });
@@ -232,13 +232,12 @@ describe('lo desbloqueado vale hacia atras (norma ES-03, T-037)', () => {
     expect(carriedFeatures('creeper', ['creeper', BROTE2]).sort()).toEqual(['levelUp', 'shield']);
     expect(carriedFeatures('creeper', ['creeper', BROTE2, BROTE3]).sort()).toEqual(['levelUp', 'shield', 'shieldInfuse', 'uproot']);
     const replay = createMatch(2000, 0, 'creeper', true, undefined, undefined, ['shield']);
-    expect(availableCards(replay)).toEqual(['shooter', 'shield']);
     expect(cardPlay(replay, 'shield', cell).blocker).toBeNull();
-    // Lo que el brote 1 ensena sigue llegando en su ronda.
-    expect(isUnlocked(replay, 'fireMine')).toBe(false);
+    // Lo que el brote 1 ensena, tambien desde la ronda 1: Creeper ya esta vencido (T-112, EC-06).
+    expect(availableCards(replay)).toEqual(['shooter', 'fire', 'ice', 'shield']);
   });
 
-  it('lo que el propio brote ensena no se trae: llega en su ronda', () => {
+  it('lo que el propio brote ensena no se trae: llega en su ronda la primera vez', () => {
     expect(carriedFeatures(BROTE3, ['creeper', BROTE2, BROTE3])).toEqual([]);
     expect(unlockedAt(BROTE2, 0, carriedFeatures(BROTE2, ['creeper', BROTE2, BROTE3])).has('shield')).toBe(false);
   });

@@ -22,6 +22,8 @@ export const LIMITS = {
   maxCannons: 3,
   /** Tope absoluto de nivel de una disparadora. Cada ronda de un brote puede poner el suyo (`levelCap` en `OUTBREAKS`, T-009). */
   maxLevel: 20,
+  /** Cartas que caben en la bandeja de un brote (T-112, LC-06). Con mas, el jugador elige cuales lleva. */
+  maxCards: 5,
 } as const;
 
 export const COSTS = {
