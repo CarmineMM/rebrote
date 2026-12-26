@@ -1,6 +1,6 @@
 # [Tropas] Spotter: la que dispara de lejos y su línea de luz
 
-- **Estado:** Pendiente
+- **Estado:** En curso
 - **Prioridad:** Media
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** ninguna
@@ -33,7 +33,7 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 
 ## 4. Decisiones pendientes
 
-Cerrado por Carmine: aspecto y nombre (TC-05 y TC-06, 23 dic 2026).
+Cerrado por Carmine: aspecto y nombre (TC-05 y TC-06, 23 dic 2026), y SP-01 a SP-03, las tres con la recomendación (26 dic 2026).
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|

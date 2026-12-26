@@ -5,7 +5,7 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | En espera | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas); faltan la prueba de la captura y el QA en GPU y móvil |
-| T-108 | [Tropas] Spotter: la que dispara de lejos y su línea de luz | Pendiente | M | Ninguna | SP-01 a SP-03 |
+| T-108 | [Tropas] Spotter: la que dispara de lejos y su línea de luz | En curso | M | Ninguna | Ninguna (SP-01 a SP-03 cerradas) |
 | T-109 | [Brote] Brote 11, Blaster, en preparación | Pendiente | M | T-108 | BL-01, BL-03 y BL-04 |
 | T-110 | [Brote] El jefe del brote 11: Blaster, el duelo de azoteas | Pendiente | L | T-108 y T-109 | BL-06, BL-07 y BL-09 a BL-11 |
 | T-111 | [Artilugios] El Tirachinas: la regla, la carta y el aspecto | Pendiente | L | Ninguna | TI-01 a TI-05 |
