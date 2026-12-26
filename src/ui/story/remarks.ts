@@ -33,7 +33,8 @@ export interface Remark {
  * Patty da la pista de las puertas en la ronda 3 y Ada y Boxer se huelen que alli no hay nadie; en la 7 habla Boxer de Nimda.
  * El brote 10, en la ciudad (T-102): Ada se rie de lo que llevan puesto las tropas, Patty da la jugada de la mina tras el
  * primer reinicio (en la preparacion no queda ninguna silueta: por eso habla de cuando la dejen) y Boxer dice "Moira" por
- * primera vez en un comentario; en la 5 habla Boxer de Sasser.
+ * primera vez en un comentario; en la 5 habla Boxer de Sasser. El brote 11, Blaster (T-114): Boxer nota que los miran, Ada dice
+ * la regla del brote (la linea de luz y el muro) y Patty cae en que la mejor planta es el cebo; en la 5, Boxer cuenta quien fue.
  */
 export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> = {
   morris: [
@@ -71,6 +72,12 @@ export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> =
     { id: 'wearing', round: 1, speaker: 'ada', expression: 'happy' },
     { id: 'mine', round: 5, speaker: 'patty', expression: 'happy' },
     { id: 'count', round: 6, speaker: 'boxer', expression: 'normal' },
+  ],
+  blaster: [
+    { id: 'rooftops', round: 0, speaker: 'boxer', expression: 'normal' },
+    { id: 'lightLine', round: 1, speaker: 'ada', expression: 'doubtful' },
+    { id: 'brave', round: 3, speaker: 'patty', expression: 'doubtful' },
+    { id: 'bait', round: 6, speaker: 'patty', expression: 'happy' },
   ],
 };
 

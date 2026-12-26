@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.39.3 | 26 dic 2026 | T-114 | Alguien nos vigila: cuatro comentarios de Boxer, Ada y Patty durante el brote 11 y, al vencer a Blaster, las fotos que les hacía desde la azotea, que se ven en la viñeta. El aviso de la ronda 2 presenta a Spotter. |
 | 0.39.2 | 26 dic 2026 | — | El Tirachinas suena distinto al soltar la liana: un muelle que salta y un golpe de madera. |
 | 0.39.1 | 26 dic 2026 | — | Montar un Tirachinas cuesta 250 monedas (antes, 200), porque recién hecho ya ganaba a las disparadoras que sustituye. Sigue siendo solo de desarrollo. |
 | 0.39.0 | 26 dic 2026 | T-111 | El Tirachinas, en preparación (`?tirachinas=2,3`): la horquilla de Ada con la liana de Patty, clavada en su caja de herramientas. Lanza vainas en arco por encima de los escudos, que revientan en una zona de su carril, y no alcanza a lo que tiene pegado. Es el primer artilugio que se infunde y al que le toca el nivel base. Los jugadores aún no lo consiguen. Blaster suena distinto al caer. Las partidas a medias de antes no se cargan. |

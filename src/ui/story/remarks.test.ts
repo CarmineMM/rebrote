@@ -204,6 +204,35 @@ describe('en la ciudad (T-102)', () => {
   });
 });
 
+describe('alguien nos vigila (T-114)', () => {
+  it('Boxer, Ada y Patty en las rondas 1, 2, 4 y 7 del brote 11; en la 5, la primera con Blaster a la vista, solo la viñeta', () => {
+    expect((REMARKS.blaster ?? []).map(({ round, speaker, expression }) => [round + 1, speaker, expression])).toEqual([
+      [1, 'boxer', 'normal'],
+      [2, 'ada', 'doubtful'],
+      [4, 'patty', 'doubtful'],
+      [7, 'patty', 'happy'],
+    ]);
+    expect(bossFirstSeenRound('blaster')).toBe(4);
+    expect(remarkAt(at(4, 'prep', 'blaster'), [])).toBeNull();
+  });
+
+  it('dicen lo del guion en los dos idiomas', () => {
+    const say = (language: 'es' | 'en') => (REMARKS.blaster ?? []).map((remark) => remarkText(text(language), 'blaster', remark, null));
+    expect(say('es')).toEqual([
+      'Hay alguien en las azoteas. No se queden mucho rato quietos.',
+      'Si veis una línea de luz, está apuntando. ¡Poned un muro delante!',
+      '¿Detrás del Brick? Qué valiente.',
+      'Siempre va a por la mejor. ¡Entonces sabemos por dónde va a salir!',
+    ]);
+    expect(say('en')).toEqual([
+      'There’s someone on the rooftops. Don’t stay still for too long.',
+      'If you see a line of light, it’s aiming. Put a wall in front!',
+      'Behind the Brick? How brave.',
+      'He always goes for the best one. Then we know where he’ll show up!',
+    ]);
+  });
+});
+
 describe('los textos de los comentarios (T-043)', () => {
   it.each(LANGUAGES)('%s: cada uno tiene su texto, corto', (language) => {
     const t = text(language);
