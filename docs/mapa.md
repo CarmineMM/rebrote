@@ -243,6 +243,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `shop.ts`: Tienda (T-022; T-01 a T-04 decididas por Carmine el 22 nov 2026): donde se gastan las semillas (T-020).
 - `sleepers.ts`: Los jefes que esperan en el tablero desde la ronda 1 de su brote (T-056, T-061 y T-065): la estatua de Michelangelo y Melissa tras su escudo.
 - `slingshot.ts`: El Tirachinas (T-111, ADR-0033): la horquilla de Ada con la liana de Patty, el artilugio que se infunde y al que le toca el nivel base.
+- `slingshotUpgrades.ts`: Conseguir y mejorar el Tirachinas en la mesa de investigacion (T-113).
 - `smelter.ts`: Las reglas de Chernobyl, el Fundidor, jefe del brote 7 (T-080): su camino, su fila con la guardia, lo que funde y la escoria.
 - `snipe.ts`: El disparo que elige blanco (T-108): a que casilla apunta, quien lo para y el paso de Spotter, que apunta y dispara.
 - `speed.ts`: Velocidad del juego (T-048, ADR-0008).
@@ -404,7 +405,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `rebootView.ts`: El reinicio en pantalla (T-100): la silueta de quien cae mientras Sasser cuenta (`FallenView`), la senal de quien ya se levanto (`RisenMark`) y el apagon (`Blackout`).
 - `refuge.ts`: Refugio del Invernadero en la escena (T-036): `createRefuge` monta las capas y animaciones del decorado de noche (estrellas, nubes, lluvia de bits, el gusano que pasa por fuera) con los niveles graficos.
 - `refugeArt.ts`: El refugio del Invernadero (T-036, LP-01): el invernadero atrincherado de noche.
-- `researchPortrait.ts`: Las fotos de las hojas pasivas de la mesa de investigacion (T-105, `researchPortraits`): la planta que queda al fusionar (dos canones) y al infundir (de fuego), recortadas sobre transparente con las texturas del juego.
+- `researchPortrait.ts`: Las fotos de las hojas pasivas de la mesa de investigacion (T-105, `researchPortraits`) y la del Tirachinas.
 - `resistArt.ts`: Arte de la inmunidad (T-088, IE-04): el copo que se parte contra una tropa a la que el hielo no frena, en dos mitades con el borde roto en zigzag.
 - `resistView.ts`: La inmunidad en pantalla (T-088, IE-04): la primera vez que un enemigo resiste un efecto (evento `resisted`), un copo sale contra el, se parte en dos y las mitades caen, y sube la palabra "Inmune".
 - `roofArt.ts`: Los trozos de azotea en los que se asoma Blaster (T-110), sin Phaser: uno por propuesta de BL-09 (`BlasterDesign`).
@@ -429,6 +430,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `slingshotDesigns.ts`: Las tres monturas del Tirachinas que propone TI-05 (T-111): una rama clavada en una caja de herramientas, una horquilla de tubería de latón sobre un trípode y dos llaves inglesas cruzadas.
 - `slingshotKit.ts`: Piezas del Tirachinas (T-111): medidas, como se mueve la liana al estirarse, y la liana, la hoja que hace de bolsa y la vaina.
 - `slingshotTextures.ts`: Las texturas del Tirachinas (T-111): sus fotogramas con cada elemento, sus hojas sueltas, la vaina y sus cascos.
+- `slingshotUpgradeArt.ts`: Lo que se ve de las mejoras del Tirachinas en la pieza (T-113, `SlingshotLook`): la horquilla gana refuerzos de latón de Ada y la liana de Patty, vueltas y hojas, algo mas en cada paso (`FORK_STEPS`, `VINE_STEPS`).
 - `slingshotView.ts`: El Tirachinas en pantalla (T-111, `SlingshotView`): estira la liana mientras recarga y le crece la vaina en la bolsa, la suelta de golpe y, con todo lo que ve demasiado cerca, la deja floja.
 - `spitView.ts`: Escupitajo del escupidor en vuelo (T-007): una gota de moco que sale bombeada de su boca y vuela a la izquierda por su carril, girando un poco, con una sombrita en el suelo.
 - `textures.ts`: Registro de todas las texturas del juego (`TEX`, `registerTextures`, T-002; T-059).
@@ -582,7 +584,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `info.css`: Ficha de informacion (T-010, T-059): la foto a la izquierda y los datos a la derecha, con el tono de cada planta o enemigo.
 - `overlays.css`: Capas de la partida (T-059): pantalla de carga, panel de nivel de la planta, menu de pausa, semillas ganadas y aviso de lo desbloqueado.
 - `refuge.css`: El Refugio (T-075): la lona, las camas, los oficios con sus puestos, el cesto, "¡Refugio abierto!" y lo que guardo el semillero.
-- `research.css`: La mesa de investigacion de Patty y Ada (T-083): un plano azul de Ada con las hojas del cuaderno de Patty clavadas encima, y la ficha de lo que aun no se puede ensenar tapada con una tela oscura.
+- `research.css`: La mesa de investigacion de Patty y Ada (T-083): un plano azul de Ada con las hojas del cuaderno de Patty clavadas encima, y la ficha del Tirachinas (T-113), tapada con una tela oscura hasta vencer a Sasser.
 - `route.css`: Ruta de brotes (T-019, T-058, T-059): el mapa con el camino, sus lugares y la ficha del elegido.
 - `story.css`: Historia (T-031, T-043, T-049, T-059): personajes, vinetas, cinematicas, el nombre del jugador y los comentarios.
 - `title.css`: Menu de inicio (T-011, T-059): titulo, portada, panel del menu, opciones, creditos y jugadores (T-034).
@@ -626,6 +628,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `SettingsPanel.tsx`: Ajustes del jugador (ADR-0006, ADR-0007, T-011, T-013, T-014, T-015 y T-104): idioma, volumen de efectos, de musica y de voces, pantalla completa, calidad grafica, tours de ayuda y FPS.
 - `ShopIcon.tsx`: Icono del Laboratorio de Patty (T-036; antes, el puesto de la tienda de T-022): un tarro de la despensa con su tapa de corcho y un brote que brilla dentro.
 - `SlingshotIcon.tsx`: El Tirachinas en miniatura (T-111, `SlingshotIcon`) para su carta, su panel y los dibujos del tour, y la hoja de Patty (`PattyLeaf`) que lleva su carta en la esquina: es un artilugio de Ada, pero tambien de ella.
+- `SlingshotSheet.tsx`: La hoja del Tirachinas en la mesa de Patty y Ada (T-113, `SlingshotSheet`): ocupa el sitio de la ficha tapada desde que se vence a Sasser.
 - `SpeedButton.tsx`: Velocidad del juego (T-048, VJ-03): un boton redondo junto a la pausa que pasa a la velocidad siguiente y ensena siempre la de ahora ("×1", "×1,5", "×2").
 - `TitleScreen.tsx`: Menu de inicio (T-011): el titulo (`TitleScreen`, con `TitleLogo`) y el menu (`TitleMenu`) con Continuar, Invernadero, Opciones, Creditos, jugadores y la ayuda para instalar, segun lo guardado y el progreso del jugador activo.
 - `UnlockModal.tsx`: Aviso de lo desbloqueado al empezar una ronda (T-009, `UnlockModal`): "¡YA LO TIENES!" con una tarjeta por cosa nueva.
@@ -664,7 +667,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `Loadout.tsx`: Lo que se lleva a un brote (`Loadout`), en el menu del Invernadero antes de empezarlo: los inventos y los ingenios (T-022, T-081) y, con mas cartas de las que caben, tambien las cartas (T-112).
 - `PlanSpots.tsx`: Los sitios del plano del Invernadero que se tocan (T-074, IV-03): un boton por sitio, del tamano de su caja en el mundo y en el mismo encuadre que la camara de la escena, con su rotulo colgado encima.
 - `SiteVisit.tsx`: Lo que sale al ir a un sitio del Invernadero (T-074, IV-03): la barra de arriba, el panel del sitio y quien lo lleva.
-- `greenhouseSeen.ts`: Lo visto del Invernadero nuevo (T-074): el aviso de que el Invernadero ha crecido, que sale una vez por jugador al entrar con Melissa vencida, y los sitios nuevos en los que ya entro, que dejan de decir "¡Nuevo!".
+- `greenhouseSeen.ts`: Lo visto del Invernadero nuevo (T-074) por cada jugador.
 - `hosts.ts`: Quien lleva cada sitio del Invernadero (T-074, IV-03) y lo que dice al ir: Patty en el Laboratorio, Ada en el Taller, Boxer con los supervivientes y las dos en la mesa de investigacion (T-083), por turno.
 
 ## src/ui/logo/

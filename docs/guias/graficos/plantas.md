@@ -80,6 +80,7 @@ Las referencias a "sección N" son a la numeración de antes de partir la guía 
 - **Carta.** La sexta, con el marco de la ballesta y la hoja de Patty (`PattyLeaf`) en la esquina; donde la carta va sin nombre, la hoja pasa al dibujo para no tapar el precio. Con seis cartas, `info.css` las encoge a 1360 px o menos.
 - **En el tablero (`SlingshotView`).** La liana se estira en cinco fotogramas que salen de la recarga (`slingshotFrame`); las hojas se mecen aparte. Dormido o con todo pegado, floja. Al soltar, la horquilla se va hacia delante y vuelve cimbreándose. Se toca hasta media horquilla (`contains`): en una fila, las puntas tapan la base del de detrás.
 - **La vaina (`PodView`).** Sube y cae según lo que le queda de vuelo, con su sombra en el suelo y un cerco que se cierra donde va a dar. Al reventar, cáscaras y semillas, con brasas o copos si está infundida.
+- **Sus mejoras (T-113, `slingshotUpgradeArt.ts`).** Cada paso de la horquilla añade latón (`FORK_STEPS`) y cada paso de la liana, vueltas, hojas y al final flores (`VINE_STEPS`). Van en la textura (`SlingshotLook`), así que valen con cualquier elemento, y un test comprueba que toda combinación cabe.
 - **Comparte con la ballesta** `GadgetView` (morder, recolocar, desmontar, dormir) y `GadgetStage`, que los monta en la escena.
 
 ## 8. Subir de nivel (T-003) y ficha de información (T-010)

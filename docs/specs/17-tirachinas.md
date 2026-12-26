@@ -2,7 +2,7 @@
 
 Diseño del 26 dic 2026, a partir de lo que decidió Carmine el 15 y el 23 dic 2026. La pieza de esta fase: una horquilla de Ada con una liana de Patty que lanza vainas por encima de los escudos. Lo construyen T-111 a T-113. Todos los números son PROVISIONAL.
 
-**Estado:** hecha la pieza (T-111, 0.39.0), con el aspecto de la rama en la caja de herramientas (TI-05). Ya se eligen las cartas (T-112, 0.40.0). Solo se lleva en desarrollo: queda conseguirlo (T-113).
+**Estado:** hechas la pieza (T-111, 0.39.0), con el aspecto de la rama en la caja de herramientas (TI-05), y elegir las cartas (T-112, 0.40.0). Conseguirlo y mejorarlo en la mesa (T-113), hecho; falta que Carmine revise jugando las 250 monedas.
 
 ## Lo decidido
 
@@ -48,7 +48,7 @@ La disparadora, además, sube de nivel en la partida. El Tirachinas no: nace en 
 
 ## Las mejoras (T-113)
 
-Cinco pasos cada una, que el jugador ve como niveles del 1 al 6, igual que las de la ballesta.
+Precios cerrados por Carmine el 26 dic 2026 (TI-06 y TI-07), PROVISIONAL. Cinco pasos cada una, que el jugador ve como niveles del 1 al 6, igual que las de la ballesta.
 
 | | Sin mejorar | Paso 1 | Paso 2 | Paso 3 | Paso 4 | Paso 5 |
 |---|---|---|---|---|---|---|
