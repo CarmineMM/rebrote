@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { UPGRADE_IDS } from '../../game/core/workshop';
 import { GREENHOUSE_SITES } from '../../game/view/greenhouseArt';
 import { LANGUAGES, text } from '../../i18n';
 import { HOST_OF, PARTNER_OF, hostLine, hostLines, speakerOf } from './hosts';
@@ -28,6 +29,15 @@ describe('quien lleva cada sitio del Invernadero (T-074, IV-03)', () => {
           expect(hostLine(t, site, i, 'Carmine', open)).not.toContain('null');
         }
       }
+    }
+  });
+
+  it.each(LANGUAGES)('%s: con el virote o la cuerda al maximo, Ada dice en una frase corta lo que cuesta ahora la ballesta (0.37.8)', (language) => {
+    const { maxed } = text(language).greenhouse.hosts;
+    expect(Object.keys(maxed).sort()).toEqual([...UPGRADE_IDS].sort());
+    for (const id of UPGRADE_IDS) {
+      expect(maxed[id](300)).toContain('300');
+      expect(maxed[id](300).length, id).toBeLessThanOrEqual(70);
     }
   });
 

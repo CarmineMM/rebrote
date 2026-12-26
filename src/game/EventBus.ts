@@ -399,6 +399,8 @@ export interface RoundInfo {
   cards: CardId[];
   /** Los efectos que ahora no le hacen nada a los enemigos (T-088); con la marea de Code Red baja (T-089), ninguno. */
   immune: readonly StatusEffect[];
+  /** Las mejoras del Taller con que se juega: de ellas sale lo que cuesta la carta de la ballesta (`cardCost`, 0.37.8). */
+  upgrades: Upgrades;
   /** Elementos que ya se pueden infundir (el fuego se siembra solo una ronda antes de poder infundirlo). */
   infusable: ElementType[];
   /** Aviso de una linea con el concepto nuevo de la ronda. */

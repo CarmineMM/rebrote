@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, WORKSHOP } from '../config/balance';
-import { boltDamage, crossbowStats } from './gadgets';
+import { boltDamage, crossbowCost, crossbowStats } from './gadgets';
 import {
   buildBlocker,
   buildDevice,
@@ -11,6 +11,7 @@ import {
   nextDeviceLevel,
   upgradeDevice,
   sanitizeDevices,
+  setUpExtra,
   type DeviceWallet,
   hasUpgrades,
   isUpgrades,
@@ -103,6 +104,21 @@ describe('Taller de Ada: los precios (EN-05)', () => {
     const before = wallet(100, { bolt: 2 });
     buyUpgrade(before, 'bolt');
     expect(before).toEqual(wallet(100, { bolt: 2 }));
+  });
+});
+
+describe('Taller de Ada: el ultimo nivel encarece montar la ballesta (0.37.8, Carmine)', () => {
+  it('el virote, 100 monedas mas; la cuerda, 50; los niveles de antes, nada', () => {
+    expect([0, 1, 2, 3, 4, 5].map((step) => setUpExtra('bolt', step))).toEqual([0, 0, 0, 0, 0, 100]);
+    expect([0, 1, 2, 3, 4, 5].map((step) => setUpExtra('cord', step))).toEqual([0, 0, 0, 0, 0, 50]);
+  });
+
+  it('150 de siempre, 250 con el virote al maximo, 200 con la cuerda y 300 con las dos', () => {
+    expect(crossbowCost(NO_UPGRADES)).toBe(CROSSBOW.cost);
+    expect(crossbowCost({ cord: 4, bolt: 4 })).toBe(150);
+    expect(crossbowCost({ bolt: 5 })).toBe(250);
+    expect(crossbowCost({ cord: 5, bolt: 4 })).toBe(200);
+    expect(crossbowCost({ cord: 5, bolt: 5 })).toBe(300);
   });
 });
 

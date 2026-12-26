@@ -53,7 +53,7 @@ function sowShooters(board: BoardRig): void {
     for (let col = 0; col < STRESS.plantColumns; col++) {
       const cell = { lane, col };
       if (sownAt(board.match, cell)) continue;
-      board.match = playCard(earn(board.match, cardCost('shooter')), 'shooter', cell);
+      board.match = playCard(earn(board.match, cardCost('shooter', board.match.upgrades)), 'shooter', cell);
       board.addPlantView(cell, plantAt(board.match, cell) as Plant, true);
     }
   }
@@ -146,7 +146,7 @@ export const SETUPS: Record<string, Setup> = {
     freezePrep(board);
     const mines: Cell[] = [0, 1, 2, 3, 4].map((lane) => ({ lane, col: 5 })).concat([{ lane: 2, col: 6 }]);
     for (const cell of mines) {
-      board.match = playCard(earn(board.match, cardCost('fire')), 'fire', cell);
+      board.match = playCard(earn(board.match, cardCost('fire', board.match.upgrades)), 'fire', cell);
       board.addMineView(cell, mineAt(board.match, cell) as Mine, true);
     }
     await rig.wait(SETTLE_MS);

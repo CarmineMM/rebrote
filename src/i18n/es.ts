@@ -245,6 +245,11 @@ export const es = {
         'La cuerda la hace recargar antes, y el virote pega más fuerte.',
         'Cada brote que ganas me trae engranajes. ¡Tráeme muchos!',
       ],
+      /** Ada, nada mas llevar el virote o la cuerda al ultimo nivel (0.37.8): por que montar la ballesta cuesta mas. `cost`, lo que cuesta ahora. */
+      maxed: {
+        bolt: (cost: number) => `¡Virotes dorados! Salen caros: ahora la ballesta cuesta ${cost} monedas.`,
+        cord: (cost: number) => `¡Cuerda roja! Es la más cara: ahora la ballesta cuesta ${cost} monedas.`,
+      },
       /** Boxer en el Refugio (T-075, SV-02): lo explica la primera vez que se va y ayuda despues. */
       refuge: [
         'Aquí repartimos el trabajo. Toca a alguien para cambiarlo de sitio.',
@@ -1348,6 +1353,11 @@ export const es = {
     next: {
       cord: (from: string, to: string) => `De ${from} a ${to}`,
       bolt: (from: string, to: string) => `De ${from} a ${to} de daño`,
+    },
+    /** Lo que encarece montar la ballesta el ultimo nivel de una mejora (0.37.8): antes de comprarlo y ya comprado. En monedas de la partida. */
+    setUp: {
+      soon: (from: number, to: number) => `Ojo: montar la ballesta pasará de ${from} a ${to} monedas.`,
+      now: (extra: number) => `Montar la ballesta cuesta ${extra} monedas más.`,
     },
     upgrade: 'Mejorar',
     maxed: 'Al máximo',

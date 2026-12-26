@@ -15,7 +15,8 @@ import { DEVICE_IDS, type PowerId } from '../game/core/powers';
 import { currentOutbreak, routeStops } from '../game/core/route';
 import { carriable, carryBlocker, ownedLevel } from '../game/core/shop';
 import { isWorkshopOpen } from '../game/core/gears';
-import { canImproveDevice, upgradeBlocker, upgradesOf } from '../game/core/workshop';
+import { canImproveDevice, upgradeBlocker, upgradesOf, type UpgradeId } from '../game/core/workshop';
+import { crossbowCost } from '../game/core/gadgets';
 import type { Progress } from '../game/progress';
 import { summarizeSave, type SavedGame } from '../game/save';
 import { greenhouseSites, type GreenhouseSite } from '../game/view/greenhouseArt';
@@ -167,12 +168,15 @@ export function Greenhouse({
   // El sitio al que se ha ido, si se esta volviendo y el boton del plano que lo abrio (el foco vuelve a el).
   const [visit, setVisit] = useState<{ site: GreenhouseSite; leaving: boolean } | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
+  // La ultima mejora llevada al maximo en esta visita (0.37.8): Ada cuenta por que montar la ballesta cuesta ahora mas.
+  const [maxed, setMaxed] = useState<{ key: number; id: UpgradeId } | null>(null);
   const leaveTimer = useRef(0);
   const openSite = (site: GreenhouseSite, button: HTMLButtonElement) => {
     window.clearTimeout(leaveTimer.current);
     opener.current = button;
     setView(MAIN);
     setVisit({ site, leaving: false });
+    setMaxed(null);
     const next = withVisit(growthNoticeDue(workshop, seen) ? { ...seen, grew: true } : seen, site);
     if (next !== seen) remember(next);
     EventBus.emit(GameEvents.greenhouseVisit, { site, motion: !reducedMotion() });
@@ -244,7 +248,7 @@ export function Greenhouse({
     site === 'lab' ? (
       <PattyLab progress={progress} art={nurseryArt} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} />
     ) : site === 'workshop' ? (
-      <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} onBuild={lab.buildDevice} onUpgradeDevice={lab.upgradeDevice} />
+      <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} onMaxed={(id) => setMaxed((now) => ({ key: (now?.key ?? 0) + 1, id }))} onBuild={lab.buildDevice} onUpgradeDevice={lab.upgradeDevice} />
     ) : site === 'research' ? (
       <ResearchTable progress={progress} art={nurseryArt} onResearch={lab.doResearch} />
     ) : refuge ? (
@@ -399,7 +403,17 @@ export function Greenhouse({
       </nav>
       {notice && !visit && <GrowthNotice onClose={closeNotice} />}
       {visit && (
-        <SiteVisit key={visit.site} site={visit.site} progress={progress} gears={workshop} name={name} quiet={quiet} leaving={visit.leaving} onClose={goBack}>
+        <SiteVisit
+          key={visit.site}
+          site={visit.site}
+          progress={progress}
+          gears={workshop}
+          name={name}
+          quiet={quiet}
+          aside={maxed && { key: maxed.key, text: t.greenhouse.hosts.maxed[maxed.id](crossbowCost(progress.upgrades)) }}
+          leaving={visit.leaving}
+          onClose={goBack}
+        >
           {panel(visit.site)}
         </SiteVisit>
       )}

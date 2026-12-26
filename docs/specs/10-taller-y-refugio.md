@@ -53,7 +53,7 @@ Cuánto pega (daño por segundo):
 
 Con todo comprado pega casi el doble que una disparadora de nivel 10 contra un enemigo solo, y la cuarta parte que una de nivel 15 (T-106, Carmine, 25 dic 2026: el virote sube un 80 % por paso y un 180 % en el último; antes, un 45 % y un 90 %, 233,3 con todo).
 
-**Ojo:** con las plantas topadas en el nivel 5, una ballesta con todo comprado pega 13 veces lo que una disparadora al máximo, y 27 veces con la fila llena, por 150 monedas y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 1040 engranajes. Si se nota demasiado, se suben los precios de los pasos 4 y 5, no se tocan los números; es lo que se hizo con el virote en la 0.37.6 (Carmine, 26 dic 2026: 200 y 450 engranajes; antes, 80 y 120, y 590 todo).
+**Ojo:** con las plantas topadas en el nivel 5, una ballesta con todo comprado pega 13 veces lo que una disparadora al máximo, y 27 veces con la fila llena, por 300 monedas (0.37.8; antes, 150) y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 1040 engranajes, y con las dos al máximo montar cada una cuesta el doble. Si se nota demasiado, se suben los precios de los pasos 4 y 5, no se tocan los números; es lo que se hizo con el virote en la 0.37.6 (Carmine, 26 dic 2026: 200 y 450 engranajes; antes, 80 y 120, y 590 todo).
 
 ### Simulación (T-073)
 
@@ -86,6 +86,19 @@ Lo que dice:
 | 6, Melissa (esquivando casilla y sombra, 3) | 10 de 10 · 10,6 min · jefe 90 s | 10 de 10 · 9,8 min · jefe 86 s | 10 de 10 · 8,2 min · jefe 80 s |
 
 Ahora la ballesta entera decide peleas: al rejugar, Creeper cae en 10 s, Elk Cloner en 19 y Morris en 26, y Michelangelo pasa de 0 a 9 de 10. Las rondas siguen casi igual de largas.
+
+**Con la ballesta más cara al máximo (26 dic 2026, 0.37.8),** el mismo bloque con las dos al máximo, 300 monedas en vez de 150. Sin mejoras y en el paso 3 da lo mismo que antes. Los brotes 2, 3 y 5, con 40 partidas; el resto, con 10:
+
+| Brote (bot, nivel base) | A 150 monedas | A 300 monedas |
+|---|---|---|
+| 1, Creeper (1) | 10 de 10 · jefe 10 s | 9 de 10 · jefe 57 s |
+| 2, Elk Cloner (1) | 40 de 40 · jefe 19 s | 36 de 40 · jefe 43 s |
+| 3, Brain (3) | 11 de 40 · jefe 38 s | 37 de 40 · jefe 31 s |
+| 4, Morris (3) | 10 de 10 · jefe 26 s | 10 de 10 · jefe 28 s |
+| 5, Michelangelo (3) | 36 de 40 · jefe 107 s | 11 de 40 · jefe 122 s |
+| 6, Melissa (3) | 10 de 10 · jefe 80 s | 10 de 10 · jefe 84 s |
+
+El bot monta siempre una ballesta por carril en cuanto puede, cueste lo que cueste. En el brote 5, corto de monedas, eso lo deja con menos disparadoras y gana mucho menos; en el 3 le pasa al revés, porque gasta antes en disparadoras. Un jugador elige cuándo montarla.
 
 ## Parte 2: Ada confía (historia; T-075)
 

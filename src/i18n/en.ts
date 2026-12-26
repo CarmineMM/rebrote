@@ -171,6 +171,10 @@ export const en: Dictionary = {
         'The string makes it reload faster, and the bolt hits harder.',
         'Every outbreak you win brings me gears. Bring me lots!',
       ],
+      maxed: {
+        bolt: (cost) => `Golden bolts! They're pricey: the crossbow now costs ${cost} coins.`,
+        cord: (cost) => `Red string! It's my priciest: the crossbow now costs ${cost} coins.`,
+      },
       refuge: [
         'This is where we hand out the work. Tap someone to move them.',
         'The seedbed fills the basket each outbreak. Come collect it!',
@@ -1048,6 +1052,10 @@ export const en: Dictionary = {
     next: {
       cord: (from, to) => `From ${from} to ${to}`,
       bolt: (from, to) => `From ${from} to ${to} damage`,
+    },
+    setUp: {
+      soon: (from, to) => `Heads up: setting up the crossbow will go from ${from} to ${to} coins.`,
+      now: (extra) => `Setting up the crossbow costs ${extra} more coins.`,
     },
     upgrade: 'Upgrade',
     maxed: 'Maxed out',

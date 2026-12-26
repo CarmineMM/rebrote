@@ -21,23 +21,35 @@ import { useText } from '../useText';
 import { HOST_OF, HOST_TALK, PARTNER_OF, hostLine, hostLines, speakerOf } from './hosts';
 import { SiteSign } from './PlanSpots';
 
-/** La frase de quien lleva el sitio: cual va, como va saliendo y `say` para pasar a la siguiente. */
-function useHostLine(site: GreenhouseSite, name: string | null, paused: boolean, refugeOpen: boolean) {
+/** Algo que quien lleva el sitio dice en el momento, por lo que acaba de hacer el jugador (0.37.8). `key`, desde 1: cada vez, otra. */
+export interface HostAside {
+  readonly key: number;
+  readonly text: string;
+}
+
+/**
+ * La frase de quien lleva el sitio: cual va, como va saliendo y `say` para pasar a la siguiente. Lo que tenga que decir en el momento
+ * (`aside`) corta lo que decia; tocarlo sigue con sus frases.
+ */
+function useHostLine(site: GreenhouseSite, name: string | null, paused: boolean, refugeOpen: boolean, aside: HostAside | null) {
   const t = useText();
   const count = hostLines(t, site, refugeOpen).length;
-  const [talk, setTalk] = useState({ line: 0, times: 0 });
-  const who = speakerOf(site, talk.line);
-  const text = hostLine(t, site, talk.line, name, refugeOpen);
+  const [talk, setTalk] = useState({ line: 0, times: 0, heard: 0 });
+  const asideKey = aside?.key ?? 0;
+  const onAside = aside !== null && asideKey > talk.heard;
+  const times = talk.times + asideKey;
+  const who = onAside ? HOST_OF[site] : speakerOf(site, talk.line);
+  const text = onAside ? aside.text : hostLine(t, site, talk.line, name, refugeOpen);
   const speech = useSpeech({
     speaker: who,
     text,
     sound: 'voice',
-    delayMs: talk.times === 0 ? HOST_TALK.firstDelayMs : HOST_TALK.nextDelayMs,
+    delayMs: times === 0 ? HOST_TALK.firstDelayMs : HOST_TALK.nextDelayMs,
     paused,
-    replay: talk.times,
+    replay: times,
   });
-  const say = useCallback(() => setTalk((now) => ({ line: (now.line + 1) % count, times: now.times + 1 })), [count]);
-  return { who, text, speech, times: talk.times, say };
+  const say = useCallback(() => setTalk((now) => ({ line: (now.line + 1) % count, times: now.times + 1, heard: asideKey })), [count, asideKey]);
+  return { who, text, speech, times, say };
 }
 
 type HostLine = ReturnType<typeof useHostLine>;
@@ -91,6 +103,8 @@ interface SiteVisitProps {
   name: string | null;
   /** Hay una viñeta o un aviso encima: quien lleva el sitio espera a hablar. */
   quiet: boolean;
+  /** Lo que quien lleva el sitio dice por lo que acaba de hacer el jugador, o null. */
+  aside?: HostAside | null;
   /** Volviendo al plano: todo baja y se desvanece mientras la camara se aleja. */
   leaving: boolean;
   onClose: () => void;
@@ -98,10 +112,10 @@ interface SiteVisitProps {
 }
 
 /** Lo que sale al llegar a un sitio. Al llegar, el foco va a "volver"; al irse, vuelve al sitio que se toco en el plano. */
-export function SiteVisit({ site, progress, gears, name, quiet, leaving, onClose, children }: SiteVisitProps) {
+export function SiteVisit({ site, progress, gears, name, quiet, aside = null, leaving, onClose, children }: SiteVisitProps) {
   const t = useText();
   const back = useRef<HTMLButtonElement>(null);
-  const host = useHostLine(site, name, quiet, progress.refuge !== null);
+  const host = useHostLine(site, name, quiet, progress.refuge !== null, aside);
   const hostName = t.story.names[host.who];
   const partner = PARTNER_OF[site];
   const label = t.greenhouse.sites[site];

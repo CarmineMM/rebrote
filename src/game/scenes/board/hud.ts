@@ -42,6 +42,7 @@ export function roundInfo(match: MatchState): RoundInfo {
     phase: round.phase,
     prepSeconds: round.phase === 'prep' ? Math.ceil(round.prepMs / 1000) : null,
     cards: availableCards(match),
+    upgrades: match.upgrades,
     infusable: infusableElements(match),
     immune: immunitiesOf(match),
     notice: text().round.notices[outbreak]?.[round.index] ?? '',

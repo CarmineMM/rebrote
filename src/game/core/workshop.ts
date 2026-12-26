@@ -70,6 +70,11 @@ export function isUpgradeStep(id: UpgradeId, value: unknown): value is number {
   return Number.isInteger(value) && (value as number) >= 0 && (value as number) <= upgradeSteps(id);
 }
 
+/** Lo que encarece montar una ballesta llevar la mejora `id` en el paso `step` (0.37.8): solo el ultimo, en monedas de la partida. */
+export function setUpExtra(id: UpgradeId, step: number): number {
+  return step >= upgradeSteps(id) ? WORKSHOP.setUpExtra[id] : 0;
+}
+
 /** Lo que cuesta el paso `step` de la mejora `id` (del 1 al ultimo), en engranajes. */
 export function upgradeStepCost(id: UpgradeId, step: number): number {
   const price = WORKSHOP.prices[id][step - 1];

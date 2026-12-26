@@ -9,7 +9,7 @@
  * de nivel (de momento). Todo PROVISIONAL: se ajusta con `npm run sim`.
  */
 export const CROSSBOW = {
-  /** Lo que cuesta montarla. Desmontarla devuelve la mitad (`UPROOT.refund`): 75. */
+  /** Lo que cuesta montarla; con el virote o la cuerda al maximo, mas (`WORKSHOP.setUpExtra`). Desmontarla devuelve la mitad (`UPROOT.refund`): 75. */
   cost: 150,
   /** Vida: la de una disparadora de nivel 1. */
   hp: 300,

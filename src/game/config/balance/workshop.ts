@@ -32,6 +32,11 @@ export const GEARS = {
  */
 export const WORKSHOP = {
   prices: { cord: [15, 30, 50, 80, 120], bolt: [15, 30, 50, 200, 450] },
+  /**
+   * Lo que cuesta de mas montar una ballesta, en monedas de la partida, con cada mejora en su ultimo paso (0.37.8, Carmine, 26 dic 2026:
+   * los virotes dorados y la cuerda roja son mas caros). Se suman: con las dos, 150 mas (`crossbowCost`).
+   */
+  setUpExtra: { cord: 50, bolt: 100 },
   /** La cuerda: tiempo entre disparos de la ballesta, en ms (sin mejorar, 4000). */
   cord: [3600, 3200, 2800, 2300, 1800],
   /**

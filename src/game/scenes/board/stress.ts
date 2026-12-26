@@ -16,7 +16,7 @@ export function stressMatch(match: MatchState): { readonly match: MatchState; re
     for (let col = 0; col < STRESS.plantColumns; col++) {
       const cell = { lane, col };
       if (sownAt(state, cell)) continue;
-      state = playCard(earn(state, cardCost('shooter')), 'shooter', cell);
+      state = playCard(earn(state, cardCost('shooter', state.upgrades)), 'shooter', cell);
       sown.push(cell);
     }
   }
