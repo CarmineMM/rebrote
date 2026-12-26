@@ -82,9 +82,9 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 - [x] Cada archivo nuevo lleva su cabecera y `npm run mapa` está pasado; ninguno pasa de 800 líneas (regla 18).
 - [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
-### Queda abierto (no impide cerrarla)
+### Después de cerrarla
 
-- **Los sonidos,** por escuchar: van puestas las primeras alternativas (`/tests/sonidos.html`).
+- **Los sonidos:** cerrados por Carmine el 26 dic 2026. Al soltar la liana suena la alternativa 1 (0.39.2); montar, tensar y reventar se quedan como estaban.
 - **El precio:** recién hecho ganaba a la tercera columna de disparadoras en Code Red y en Blaster. Carmine lo subió de 200 a 250 monedas en 0.39.1 (26 dic 2026; números en la spec 17).
 
 ## 6. Casos límite y riesgos

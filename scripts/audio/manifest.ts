@@ -210,10 +210,10 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   slingRelease: {
-    about: 'El Tirachinas suelta la vaina (T-111): la goma que se dispara y el aire que corta',
-    pick: [ui('pluck_002', { rate: 0.62, lowpassHz: 2600 }), rpg('cloth4', { delayMs: 25, lengthMs: 200, fadeOutMs: 130, rate: 1.3, gainDb: -6 })],
+    about: 'El Tirachinas suelta la vaina (T-111): un muelle que salta y el golpe seco de la horquilla (elegido por Carmine, 26 dic 2026)',
+    pick: [sfxr('boing', { gainDb: -4, lowpassHz: 2600 }), impact('impactWood_light_003', { gainDb: -8 })],
     alternatives: [
-      [sfxr('boing', { gainDb: -4, lowpassHz: 2600 }), impact('impactWood_light_003', { gainDb: -8 })],
+      [ui('pluck_002', { rate: 0.62, lowpassHz: 2600 }), rpg('cloth4', { delayMs: 25, lengthMs: 200, fadeOutMs: 130, rate: 1.3, gainDb: -6 })],
       [ui('pluck_001', { rate: 0.75, lowpassHz: 2800 }), rpg('knifeSlice2', { delayMs: 30, lengthMs: 200, fadeOutMs: 120, gainDb: -12, lowpassHz: 3000 })],
     ],
   },
