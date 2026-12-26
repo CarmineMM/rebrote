@@ -44,9 +44,9 @@ export const es = {
      * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063). Chernobyl, el del brote 7,
      * llego con T-080 (estuvo aqui desde T-078). Code Red, el del brote 8, llego con T-089 (estuvo
      * aqui desde T-087). Nimda, el del brote 9, estuvo aqui de T-092 a T-094. Sasser, el del brote 10, estuvo
-     * aqui de T-099 a T-101.
+     * aqui de T-099 a T-101. Blaster, el del brote 11, esta aqui desde T-109 hasta que llegue con T-110.
      */
-    comingBoss: {} as Partial<Record<string, string>>,
+    comingBoss: { blaster: 'Blaster' } as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -538,6 +538,17 @@ export const es = {
         '¡La oleada más grande! Tres Bricks, uno por el centro y dos por fuera: guarda algo para los últimos',
         '¡La última! Cuando Sasser se pare a contar, pégale con todo: con bastante daño se cancela el reinicio',
       ],
+      // T-109: el brote 11 en preparacion, sin los disparos de Blaster (rondas 6 y 7) ni el (T-110).
+      blaster: [
+        'Las calles de arriba. Se oye algo en las azoteas',
+        'Esa línea de luz es un aviso. Pon un muro delante',
+        'Sprayer dispara a lo primero que ve; Spotter, a lo mejor del carril. Un muro delante para a los dos',
+        'Uno se esconde detrás del Brick. Y desde ahí llega',
+        '¡Blaster se prepara! Los Capper vienen en fila y las líneas de luz, entre medias: ten muros en los cinco carriles',
+        'Otro Brick por el centro, con un Spotter a cubierto detrás: la ballesta les llega a los dos',
+        '¡La oleada más grande! Dos Bricks por el centro, cada uno con su Spotter detrás: guarda muros para los últimos',
+        '¡La última! La escolta de Blaster: son pocos, pero son los más fuertes. Ten listo un muro en cada carril',
+      ],
     },
   },
 
@@ -913,6 +924,11 @@ export const es = {
         line: '¡Ojo, que viene Sasser! En 2004 no hacía falta abrir nada: entraba solo, contaba 60 segundos y te reiniciaba el equipo. Y al encenderlo, otra vez.',
         card: 'Sasser (2004) fue un gusano que entraba solo por la red, sin que nadie abriera nada: bastaba con tener el equipo encendido y sin actualizar. Al entrar hacía fallar una pieza del sistema, y el equipo avisaba de que se iba a apagar: contaba 60 segundos y se reiniciaba. Al volver a encender, vuelta a empezar. Quien se daba prisa podía pararlo escribiendo una orden antes de que acabara la cuenta.',
       },
+      // T-109: el brote 11. Sale en la ronda 5. Sin contar quien lo hizo, su pais, a que empresa apuntaba ni a quien afecto (BL-01).
+      blaster: {
+        line: '¡Cuidado, que viene Blaster! En 2003 entraba solo y te avisaba: el equipo se apaga en un minuto. Y todos tenían la misma orden: disparar contra el sitio que repartía el arreglo. Siempre a lo que más vale.',
+        card: 'Blaster (2003) fue un gusano que entraba solo por la red, sin que nadie abriera nada: bastaba con tener el equipo encendido y sin actualizar. Muchas veces hacía fallar una pieza del sistema, y el equipo avisaba de que se iba a apagar en un minuto. Además, llevaba una orden con fecha: desde ese día, todos los equipos infectados tenían que disparar peticiones a la vez contra el sitio que repartía el arreglo. Como todos apuntaban a la misma dirección, bastó con quitarla de ahí para que el ataque fallara.',
+      },
     },
     lines: {
       opening: {
@@ -1110,9 +1126,9 @@ export const es = {
       nimda: '¡Nimda cruzó el jardín!',
       sasser: '¡Sasser cruzó el jardín!',
     },
-    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), el 6 (T-065) y el 7 (T-080), Copycat y otras; en el 8 (T-089), gusanos y Bricks, y en el 10 (T-099), las de la ciudad: tropas. */
+    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), el 6 (T-065) y el 7 (T-080), Copycat y otras; en el 8 (T-089), gusanos y Bricks, y desde el 10 (T-099), las de la ciudad: tropas. */
     text: (crossed: number, round: number | null, total: number, outbreak: string) => {
-      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda' || outbreak === 'sasser';
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda' || outbreak === 'sasser' || outbreak === 'blaster';
       const [one, many] = outbreak === 'brain' ? ['bicho', 'bichos'] : troops ? ['tropa', 'tropas'] : ['gusano', 'gusanos'];
       return `${crossed === 1 ? `1 ${one} cruzó` : `${crossed} ${many} cruzaron`} el jardín${round === null ? '' : ` en la ronda ${round} de ${total}`}.`;
     },

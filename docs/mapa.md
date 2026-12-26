@@ -167,9 +167,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/config/balance/
 
+- `blasterRounds.ts`: Guion del brote 11, Blaster (T-109): sus 8 rondas, las calles de arriba, con las tropas de la ciudad y Spotter.
 - `bosses.ts`: Numeros de los jefes (T-059, regla 2): Sasser, Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
 - `chernobylRounds.ts`: Guion PROVISIONAL del brote 7, Chernobyl (T-078): sus 8 rondas, grupo a grupo, con el Brick (T-079) y el jefe (T-080).
+- `cityRounds.ts`: Lo comun de los guiones de la ciudad (T-099, T-109): como se escribe una ronda (`street`), los carriles de cada oleada y lo que el Brick va por encima de las demas.
 - `codeRedRounds.ts`: Guion del brote 8, Code Red (T-087; la ronda 8, con el jefe, T-089): sus 8 rondas, la marea, con las oleadas que la forman (`tide`).
 - `creeperRounds.ts`: Guion del brote 1, Creeper (T-007 a T-009, T-047): sus rondas, grupo a grupo.
 - `devices.ts`: Numeros de los ingenios de Ada (T-081, regla 2): la rueda dentada y los abrojos, especiales de un uso que se fabrican con engranajes en el Taller y se lanzan desde el panel izquierdo, como los inventos de Patty.
@@ -271,6 +273,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/sim/
 
+- `blaster.sim.ts`: Simulacion del brote 11, Blaster, en preparacion (T-109), con bots: `npm run sim`.
 - `bot.ts`: Bots para simular un brote entero (T-026) sin pantalla: juegan con las reglas de `core` como lo haria un jugador que sabe lo que hace, para ajustar el guion y comprobar que el escudo importa.
 - `codeRed.sim.ts`: Simulacion del brote 8, Code Red, la Marea Roja (T-087, T-088 y T-089), con bots: `npm run sim`.
 - `deviceBot.ts`: Lo que hace el bot de la simulacion con los ingenios de Ada (T-081), con `devices` en su estilo (`bot.ts`): la partida trae la rueda dentada y los abrojos, y los usa como un jugador que sabe lo que hace, solo en el ataque.

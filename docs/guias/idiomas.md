@@ -67,6 +67,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Reinicio; Sasser cuenta; se levantará; ya se levantó: no volverá (T-100). En inglés, las tropas son *it* y "tumbar" es *knock down* | Reboot; Sasser is counting; will get back up; got up once: it won't again |
   | Nimda, el de las Mil Puertas; asomado, cambia de puerta, a pie (T-094). Habla de usted, como un portero muy educado, y nunca se dice que su nombre es "admin" al revés (NI-01). En inglés es *it*, como los demás jefes | Nimda of the Thousand Doors; leaning out, switching doors, on foot |
   | Sasser, el Reinicio; se prepara para contar, ¡cuenta!, ¡cancelado!, aturdido (T-101). Habla de "ustedes", con la calma de un aviso del sistema. No se cuenta quién lo hizo, su país ni a quién afectó (SS-01) | Sasser, the Reboot; getting ready to count, counting!, canceled!, stunned |
+  | Blaster (T-109; mientras su brote está en preparación, su nombre sale de `outbreak.comingBoss`). No se cuenta quién lo hizo, su país, a qué empresa apuntaba ni a quién afectó (BL-01) | Blaster |
   | Inmune; inmune a la ralentización, a la quemadura (T-088) | Immune; immune to slowing, to burning |
   | Moneda | Coin |
   | Semillas (T-020) | Seeds |

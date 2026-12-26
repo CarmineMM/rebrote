@@ -162,6 +162,17 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
     }
   });
 
+  it('Boxer cuenta quien fue Blaster en la ronda 5 (T-109), sin decir quien lo hizo, su pais, a que empresa apuntaba ni a quien afecto (BL-01)', () => {
+    const at = (round: number, seen: string[] = []) => storiesAt({ kind: 'match', outbreak: 'blaster', round, phase: 'prep' }, seen);
+    expect([0, 1, 2, 3].flatMap((round) => at(round))).toEqual([]);
+    expect(at(4)).toEqual(['lore:blaster']);
+    expect(at(5, ['lore:blaster'])).toEqual([]);
+    for (const language of LANGUAGES) {
+      const { line, card } = text(language).story.lore.blaster;
+      expect(`${line} ${card}`.toLowerCase(), language).not.toMatch(/microsoft|windows|gates|parson|estudiante|student|ee\. ?uu|estados unidos|united states|american|minnesota|china|chino|chinese|ruman|romania|banco|bank|avi[oó]n|airline|hospital/);
+    }
+  });
+
   it('se vuelven a ver en el orden de la historia, despues de las del brote 3', () => {
     const order = [...STORY_ORDER];
     // Despues, lo del brote 5: la salida del refugio (T-057), en la ronda 1, lo que cuenta Boxer de Michelangelo (T-056), en
@@ -175,6 +186,8 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
       ...['towerArrival', 'lore:nimda', 'emptyTower'],
       // En el 10, la llegada a la ciudad (T-102), lo que cuenta de Sasser en la ronda 5 (T-099) y la calle que se enciende.
       ...['cityArrival', 'lore:sasser', 'cityLights'],
+      // Y lo que cuenta de Blaster, en la ronda 5 del 11 (T-109).
+      'lore:blaster',
     ]);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
@@ -437,9 +450,9 @@ describe('llega Ada al caer Michelangelo (T-062)', () => {
 
   it('se vuelven a ver desde el Invernadero, al final del brote 5, con su titulo', () => {
     // Tras ellas, solo lo del brote 6, lo que cuenta Boxer de Melissa (T-065) y "Ada confia" (T-075), y lo que cuenta de
-    // Chernobyl (T-080), de Code Red (T-087) lo del brote 9 (T-092, T-096) y lo del 10 (T-099, T-102).
+    // Chernobyl (T-080), de Code Red (T-087) lo del brote 9 (T-092, T-096) y lo del 10 (T-099, T-102), y lo de Blaster (T-109).
     const after = STORY_ORDER.slice(STORY_ORDER.indexOf('michelangeloDown'));
-    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower', 'cityArrival', 'lore:sasser', 'cityLights']);
+    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower', 'cityArrival', 'lore:sasser', 'cityLights', 'lore:blaster']);
     expect(STORY_ORDER.indexOf('michelangeloDown')).toBeGreaterThan(STORY_ORDER.indexOf('lore:michelangelo'));
     expect(replayableStories([...before, 'michelangeloDown'])).toContain('michelangeloDown');
     expect(storyTitle(text('es'), 'michelangeloDown')).toBe('Ada');
@@ -561,7 +574,7 @@ describe('la llegada a la torre y la torre vacia (T-096)', () => {
     expect(storiesAt({ kind: 'greenhouse', defeated: won }, before)).toEqual([]);
   });
 
-  it('el aviso de beta ya no sale con ella: el ultimo brote es el 10 (T-101), y tras vencer a Sasser sale, cuando no haya nada delante', () => {
+  it('el aviso de beta ya no sale con ella: el ultimo brote terminado es el 10 (T-101; el 11, en preparacion, no cuenta: T-109), y tras vencer a Sasser sale, cuando no haya nada delante', () => {
     expect(lastOutbreak()).toBe('sasser');
     expect(betaNoticeDue({ kind: 'victory', outbreak: 'nimda' }, [...won, 'nimda'], null)).toBe(false);
     expect(betaNoticeDue({ kind: 'victory', outbreak: 'sasser' }, [...won, 'nimda', 'sasser'], null)).toBe(true);

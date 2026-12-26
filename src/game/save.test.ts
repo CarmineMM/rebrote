@@ -104,7 +104,7 @@ describe('partida guardada (T-011)', () => {
     // Una ronda que ya no existe (el guion cambio).
     expect(decodeSave(JSON.stringify({ ...good, match: { ...good.match, round: { ...good.match.round, index: ROUND_COUNT } } }))).toBeNull();
     // Un brote que este juego no tiene (T-018), o sin brote en la version 2.
-    expect(decodeSave(JSON.stringify({ ...good, match: { ...good.match, outbreak: 'blaster' } }))).toBeNull();
+    expect(decodeSave(JSON.stringify({ ...good, match: { ...good.match, outbreak: 'ghost' } }))).toBeNull();
     const { outbreak: _outbreak, ...noOutbreak } = good.match;
     expect(decodeSave(JSON.stringify({ ...good, match: noOutbreak }))).toBeNull();
     // Un enemigo de un tipo que no existe.
