@@ -21,7 +21,8 @@ export const BLASTER = {
   spentMs: 1_000,
   /** Lo que se adelanta el brillo del catalejo a que se asome. Ahi elige blanco. */
   glintMs: 500,
-  napMs: 10_000,
+  /** FINAL (Carmine, 27 dic 2026): 20 s. No se retoca al ajustar lo demas, que sigue PROVISIONAL. */
+  napMs: 20_000,
   enragedBelow: 1 / 3,
   /** BL-08: lo que entra por el carril de cada pieza que duerme. */
   squad: ['lid', 'capper', 'capper'],

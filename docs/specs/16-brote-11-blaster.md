@@ -6,7 +6,7 @@ Diseño del 26 dic 2026. Un francotirador que no baja al jardín y duerme tu mej
 
 ## Idea
 
-Desde el brote 1, tener una planta mucho mejor que las demás solo tiene ventajas. Aquí tiene un precio: **Blaster se asoma en el carril de la que más vale y le dispara.** No la mata: la duerme diez segundos.
+Desde el brote 1, tener una planta mucho mejor que las demás solo tiene ventajas. Aquí tiene un precio: **Blaster se asoma en el carril de la que más vale y le dispara.** No la mata: la duerme veinte segundos.
 
 Así el jugador decide por dónde sale el jefe. La mejor planta es el cebo.
 
@@ -39,7 +39,7 @@ El disparo va a su blanco por encima de las demás plantas. Solo lo para un escu
 |---|---|---|
 | A quién apunta | A la planta que más vale de su carril | A la que más vale de todo el jardín |
 | Aviso | 2 s de línea de luz | 4 s de línea de luz |
-| Qué hace | Daño | Duerme 10 s |
+| Qué hace | Daño | Duerme 20 s |
 | Si hay un muro | Le quita vida | Lo rompe |
 
 "La que más vale" es la que más daño hace por segundo, con su nivel, sus cañones y sus mejoras. Cuentan la disparadora, la ballesta y el Tirachinas. La cuenta (`firePower`) y quién para el disparo (`snipeEnd`) están en `src/game/core/snipe.ts` desde T-108, para los dos.
@@ -70,7 +70,7 @@ Las de la ciudad que ya existen (Capper, Lid, Sprayer y el Brick) y una nueva, S
 
 ## El jefe: Blaster, el Francotirador (T-110)
 
-**Decidido por Carmine (26 dic 2026), la propuesta A, "El duelo de azoteas":** no baja nunca al jardín; se asoma en el carril de la planta más valiosa; apunta 4 s y, si acierta, la duerme 10 s; solo se le puede dar mientras se asoma; enfurecido, apunta a dos.
+**Decidido por Carmine (26 dic 2026), la propuesta A, "El duelo de azoteas":** no baja nunca al jardín; se asoma en el carril de la planta más valiosa; apunta 4 s y, si acierta, la duerme 10 s (20 s desde el 27 dic 2026, valor final de Carmine); solo se le puede dar mientras se asoma; enfurecido, apunta a dos.
 
 El turno entero dura 8 s:
 
@@ -82,7 +82,7 @@ El turno entero dura 8 s:
 - **Nunca dos veces seguidas el mismo carril,** mientras haya otro con algo que dispare. No repite planta y se mueve.
 - **Apunta a la casilla, no a la planta.** Si cuando dispara ya no hay nada, falla. Recolocar o fusionar la planta con otra es esquivar.
 - **El muro que para el disparo se rompe.** Si aguantara, bastaría con un muro por carril para que el jefe no hiciera nada. Cada disparo cuesta un muro (150) o una siesta.
-- **Dormida:** no dispara. Se la puede seguir mordiendo. Se despierta a los 10 s, o antes si se la fusiona, se la infunde, se la recoloca o se la sube de nivel (BL-07).
+- **Dormida:** no dispara. Se la puede seguir mordiendo. Se despierta a los 20 s, o antes si se la fusiona, se la infunde, se la recoloca o se la sube de nivel (BL-07).
 - **Enfurecido** (un tercio de la vida o menos): dos líneas a la vez, a dos carriles.
 - **Refuerzos:** mientras siga en pie sale una tropa cada 8 s, por turnos entre los cinco carriles (iban a ser cada 3 s; ver "Simulación con Blaster"). Él no puede cruzar, así que sin refuerzos la pelea no se podría perder.
 
@@ -156,6 +156,21 @@ La referencia del diseño era unas 7 de cada 10. Si T-110 la deja demasiado dura
 ## Simulación con Blaster (T-110)
 
 El juego de verdad (`src/game/sim/blaster.sim.ts`), con el bot de siempre, que siembra un muro delante cuando ve la línea.
+
+**Con la siesta de 20 s (0.41.1, 27 dic 2026, valor final de Carmine),** lo que hay en el juego:
+
+| Nivel base | Ganadas | Combate final |
+|---|---|---|
+| 5 | 0 de 60 | |
+| 6 | 19 de 100 | 113 s |
+| 6, sin responder nunca a la línea | 19 de 100 | 122 s |
+| 7 (la referencia, BL-11) | 60 de 60 | 69 s |
+| 8 | 60 de 60 | 50 s |
+| 10 | 60 de 60 | 15 s |
+
+Con el 7 o más no cambia nada. Con el 6 se gana menos de la mitad que antes, y al bot ya no le sirve responder a la línea: el caso de la simulación que lo pide falla (pendiente de que Carmine decida).
+
+**Con la de 10 s (T-110, hasta 0.41.0),** y también la tabla de los refuerzos de más abajo:
 
 | Nivel base | Ganadas | Combate final |
 |---|---|---|

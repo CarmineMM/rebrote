@@ -29,7 +29,7 @@ describe('una pieza dormida', () => {
     expect([isNapping(plant()), isNapping(createWall()), isNapping(null)]).toEqual([false, false, false]);
   });
 
-  it('ni dispara ni recarga, y a los 10 s de ataque se despierta y dispara', () => {
+  it('ni dispara ni recarga, y a los 20 s de ataque se despierta y dispara', () => {
     for (const piece of [plant(), createCrossbow()]) {
       let state = facing(fighting([AT, napped({ ...piece, reloadMs: 300 })]));
       let shots = 0;

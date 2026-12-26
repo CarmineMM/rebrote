@@ -140,7 +140,7 @@ Decisiones AR-01 a AR-10 cerradas por Carmine el 23 nov 2026, todas con la recom
 ### Dormida (T-110, BL-07)
 Lo que hace el disparo de Blaster, el jefe del brote 11. Las reglas, en `src/game/core/nap.ts`; en el código es `nap`, porque `isAsleep` es de los jefes que esperan en el tablero.
 - **Se duerme lo que dispara:** una disparadora, una ballesta o un Tirachinas. Ni los muros ni las minas.
-- **Dura 10 s de ataque** (`BLASTER.napMs`). Al empezar la ronda siguiente está despierta. Otro disparo vuelve a empezar la cuenta.
+- **Dura 20 s de ataque** (`BLASTER.napMs`; valor final, Carmine, 27 dic 2026). Al empezar la ronda siguiente está despierta. Otro disparo vuelve a empezar la cuenta.
 - **Dormida ni dispara ni recarga.** Se la puede morder, arrancar, subir de nivel y recolocar. El impulso de recolocar y A toda marcha se siguen gastando.
 - **La despiertan** fusionarla, infundirla, recolocarla y subirla de nivel (Carmine, 26 dic 2026). Al caer Blaster, se despiertan todas.
 - **Se ve:** los ojos cerrados, la cabeza caída y una burbuja con un anillo que se vacía con lo que le queda; la ballesta, con la cuerda floja. Su panel y su ficha dicen "Dormida" y los segundos.
