@@ -107,7 +107,7 @@ En la copia de la spec 16, contra el brote 11 con nivel base 6 y 60 partidas por
 | 10, Sasser | 42 | 47 | 39 | 50 | 48 |
 | 11, Blaster | 25 | 38 | 15 | 54 | 23 |
 
-- **En Blaster, a 250, ni entero gana más que las disparadoras** (23 frente a 25): el bot cae antes del jefe en 37 de 60, ahorrando para montarlos; si llega, lo tumba en 71 s en vez de 181. Puede que a un jugador que espere a tener algo delante se le note menos (sin medir). En Code Red el precio no cambia nada: ahí gana, probablemente, porque pasa por encima de lo que se cubre.
+- **En Blaster, a 250, ni entero gana más que las disparadoras** (23 frente a 25): el bot cae antes del jefe en 37 de 60, ahorrando para montarlos; si llega, lo tumba en 71 s en vez de 181. Puede que a un jugador que espere a tener algo delante se le note menos (sin medir). Carmine lo deja en 250 y se vuelve a mirar en T-113. En Code Red el precio no cambia nada: ahí gana, probablemente, porque pasa por encima de lo que se cubre.
 - **Infundirlo apenas se nota.** Con todo e infundido con fuego, hielo o escudo gana casi lo mismo que sin infundir (en Nimda, con 60 partidas, 41 con cualquiera frente a 43): infundir los cinco son 750 monedas que el bot no gasta en otra cosa. Dos motivos probables, sin medir por separado: la quemadura es pequeña al lado del daño de la vaina, y el bot ya lleva fuego y hielo en las disparadoras de ese carril.
 
 **Lo que no se ha medido:** los niveles 11 a 15, y un jugador que infunda el Tirachinas en vez de sus disparadoras.

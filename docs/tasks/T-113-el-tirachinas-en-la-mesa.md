@@ -40,6 +40,8 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 | TI-08 | ¿Dónde se mejora? | a) En su hoja de la mesa, las dos mejoras juntas. b) La horquilla en el Taller de Ada y la liana en el Laboratorio de Patty | a): partir una pieza en dos sitios obliga a ir y venir | Carmine |
 | TI-09 | ¿Y si nadie lo ve? | a) Solo el "¡Nuevo!". b) Además, un comentario de Ada en el brote 11 | a), como se decidió. b) queda de repuesto si en las pruebas no entran | Carmine |
 
+**A revisar aquí, su precio en la partida** (Carmine, 26 dic 2026): se queda en 250 monedas (0.39.1) y se vuelve a mirar cuando se pueda conseguir. Con 250, el bot con el Tirachinas entero gana 23 de 60 contra Blaster (54 a 200; 25 con disparadoras). Los números, en la spec 17.
+
 ## 5. Criterios de aceptación
 
 ### Descubrirlo
@@ -67,6 +69,7 @@ Hoy (comprobado el 26 dic 2026, en 0.37.1):
 ### Calidad
 
 - [ ] Números en `balance`, PROVISIONAL (regla 2). La regla, pura y con test.
+- [ ] El precio en la partida, revisado con Carmine tras probarlo jugando.
 - [ ] `PROGRESS_VERSION` no cambia: son entradas nuevas en lo que ya existe.
 - [ ] La mesa, con una hoja que ocupa más, cabe en 812 × 375 y 568 × 320.
 - [ ] Sonidos con alternativas (regla 10): la tela al caer y cada mejora. Textos en español e inglés (regla 6).
