@@ -79,12 +79,12 @@ Simulación del 22 dic 2026 en una copia aparte del repo, en 0.31.9: el guion de
 | Brotes | Niveles | Nivel base que pide, aprox. |
 |---|---|---|
 | 10 | 1 a 3, escolta al 4 (SS-03, simulado) | 6 |
-| 11 | 2 y 3 | 6 a 7 |
+| 11 | 1 a 4, escolta al 5 (BL-02, Carmine, 26 dic 2026, simulado) | 6 a 7 |
 | 12 a 14 | 3 y 4 | 7 |
 | 15 a 17 | 4 | 7 a 8 |
 | 18 y 19 | 4 y 5 | 8 |
 
-Del 11 en adelante, por simular. **El techo está cerca:** el 5 ya vale lo que un nivel 9 a 10 de los de antes. Diez brotes no se pueden sostener subiendo niveles: la dificultad la tienen que poner las mecánicas (el reinicio, las voladoras, la noche). Para la tercera torre hará falta más: otra investigación, más semillas o las dos.
+Del 12 en adelante, por simular. En el 11, con nivel base 6 se ganan 32 de 60 y con el 7, todas (`16-brote-11-blaster.md`). **El techo está cerca:** el 5 ya vale lo que un nivel 9 a 10 de los de antes. Diez brotes no se pueden sostener subiendo niveles: la dificultad la tienen que poner las mecánicas (el reinicio, las voladoras, la noche). Para la tercera torre hará falta más: otra investigación, más semillas o las dos.
 
 ### Una familia por acto, no por virus (LC-05)
 
@@ -99,12 +99,14 @@ Carmine movió piezas: el brote 9 solo trae la cinemática. Tal como queda:
 | Brote | Qué llega | Estado |
 |---|---|---|
 | 9 | Nada que sembrar. La cinemática | Decidido |
-| 11 | El Tirachinas, que se investiga tras vencer a Sasser (10). Con él son 6 cartas: aquí se empieza a elegir 5 | Decidido el 23 dic 2026; elegir aquí, propuesta |
+| 11 | El Tirachinas, que se investiga tras vencer a Sasser (10). Con él son 6 cartas: aquí se empieza a elegir 5 | Decidido el 23 dic 2026. Diseñado el 26 (`17-tirachinas.md`) |
 | 12 | Tras la derrota: la planta antiaérea y el paraguas | Decidido |
 | 12 o 13 | Un poder nuevo que da a tierra y aire | Decidido el 23 dic 2026; cuál y cuándo, por aprobar (SL-10) |
 | 16 | Lo que da luz | Decidido el 23 dic 2026; cuál y cuándo, por aprobar (LC-09 a LC-11) |
 
-### El Tirachinas (lo hablado hasta hoy)
+### El Tirachinas (lo hablado hasta el 23 dic 2026)
+
+El diseño, los números y la simulación, en `17-tirachinas.md` (26 dic 2026).
 
 - **15 dic 2026:** una horquilla de Ada con una liana de Patty que lanza vainas en arco. Caen sobre el primer enemigo de su carril, por encima de los escudos, y revientan en una zona pequeña. No dispara a lo que tiene pegado. Se infunde. No sube de nivel: se mejora por pasos, la horquilla con engranajes y la liana con semillas. Fabricarla cuesta las dos cosas. Mucho daño, y ningún brote la exige.
 - **23 dic 2026 (Carmine):** no tiene presentación. El jugador la descubre en la mesa de investigación. Es la que, en teoría, reemplazará a la disparadora, con muchas mejoras. Sustituye a "Patty dice que tiene una planta nueva" al vencer al brote 10.
@@ -114,7 +116,7 @@ Lo que hay que resolver al diseñarla, con el brote 10:
 | # | Problema | Propuesta |
 |---|---|---|
 | LC-12 | **Si nadie lo dice, mucha gente no la verá.** Es la pieza más importante de la segunda mitad | En la mesa ya hay una ficha a oscuras (IN-07, T-083): al vencer a Sasser se destapa. Sin viñetas ni aviso, pero con un "¡Nuevo!" en la mesa de investigación, como el del Refugio, hasta que se abra |
-| LC-13 | **Si reemplaza a la disparadora, ¿qué pasa con lo invertido?** Subir el nivel base al 10 cuesta 183.400 semillas | Que el nivel base valga para las dos. Las mejoras propias del Tirachinas van aparte |
+| LC-13 | **Si reemplaza a la disparadora, ¿qué pasa con lo invertido?** Subir el nivel base al 10 cuesta 79.800 semillas (183.400 antes de T-106) | Que el nivel base valga para las dos. Las mejoras propias del Tirachinas van aparte |
 | LC-14 | **Reemplazar del todo mata decisiones:** infundir, fusionar y colocar giran alrededor de la disparadora | Que la supere a media y larga distancia y siga sin dar a lo pegado: la disparadora se queda delante. Que la jubile el jugador, no la regla |
 
 ## Las voladoras (decidido en lo grueso)
@@ -142,7 +144,7 @@ Lo que hay que resolver al diseñarla, con el brote 10:
 - **Los poderes no gastan carta:** quien no lleve la antiaérea tiene una salida, y quien la lleve, un apoyo.
 - **Ojo con el número de cosas nuevas:** en el 12 ya llegan voladoras, antiaérea y paraguas. Propuesta: que se pueda fabricar desde que se vence al 11, sin presentarla, y que Ada la mencione tras la derrota.
 
-En el código, lo que está en el aire queda hoy fuera de todo (`isOutOfReach`, `src/game/core/combat.ts:488`): es la base para las voladoras, y la traca y la antiaérea serían las primeras en saltársela. De rebote darían también al Skipper en pleno salto.
+En el código, lo que está en el aire queda hoy fuera de todo (`isOutOfReach`, `src/game/core/combat.ts:500`): es la base para las voladoras, y la traca y la antiaérea serían las primeras en saltársela. De rebote darían también al Skipper en pleno salto.
 
 **Y el Tirachinas, ¿les da? (SL-11)** Recomendación: no. Si la pieza que va a reemplazar a la disparadora también alcanza el aire, la antiaérea no la llevaría nadie.
 
@@ -276,7 +278,7 @@ Diez brotes necesitan un hilo. El que mejor paga lo ya sembrado es Boxer, que se
 
 ## Lo que falta
 
-- **El Tirachinas y el brote 11, Blaster:** sus specs y sus tasks. Es lo siguiente. El brote 10 ya está diseñado (`15-brote-10-sasser.md`).
+- **El brote 12, Slammer:** las voladoras, la antiaérea, el paraguas, la traca y la derrota obligada. Es lo siguiente. El brote 11 y el Tirachinas ya están diseñados (`16-brote-11-blaster.md` y `17-tirachinas.md`, T-108 a T-115).
 - **El escenario del final** (Carmine: se piensa más adelante).
 - **La economía** de los brotes 20 a 26.
 
@@ -287,7 +289,7 @@ Diez brotes necesitan un hilo. El que mejor paga lo ya sembrado es Boxer, que se
 | LC-01 | ¿Dónde está la tercera torre? | **Cerrada (23 dic 2026):** el cementerio de máquinas, ya dibujado (T-054, B) | **Carmine (23 dic 2026)** |
 | LC-02 | ¿La ciudad cambia de luz? | **Cerrada en lo grueso (23 dic 2026):** sí, y la noche trae mecánica propia | Carmine |
 | LC-03 | ¿El Brick sube un nivel por cada uno de las demás? | **Cerrada (23 dic 2026):** sí, aunque quede un 16 a 21 % por debajo | **Carmine (23 dic 2026)** |
-| LC-04 | ¿Hasta qué nivel suben las nuevas en la ciudad? | **Reabierta (23 dic 2026)** al subir el brote 9: del 1 al 5, como en la tabla. Se pregunta en cada brote (regla 14) | Carmine |
+| LC-04 | ¿Hasta qué nivel suben las nuevas en la ciudad? | **Reabierta (23 dic 2026)** al subir el brote 9: del 1 al 5, como en la tabla. Se pregunta en cada brote (regla 14). El 11, cerrado el 26 dic 2026: del 1 al 5, y el 5 solo en la escolta final | Carmine |
 | LC-05 | ¿La familia de tropas es del sitio? | **Cerrada (23 dic 2026):** sí, desde el brote 10 | **Carmine (23 dic 2026)** |
 | LC-06 | ¿El arma del brote 11 es el Tirachinas? | **Cerrada (23 dic 2026):** sí, sin presentación: se descubre en la mesa de investigación. Ahí se empiezan a elegir 5 cartas | **Carmine (23 dic 2026)** |
 | LC-07 | ¿Los jefes humanos se ven fabricados? | **Cerrada (23 dic 2026):** sí | **Carmine (23 dic 2026)** |

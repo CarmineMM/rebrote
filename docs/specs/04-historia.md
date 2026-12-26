@@ -413,9 +413,13 @@ Guion aprobado por Carmine el 24 dic 2026 (LL-01). Todo, con su versión en ingl
 - **Lo que brilla es Blaster,** el jefe del brote 11: no se le nombra.
 - **Quien venció a Sasser antes de la 0.34.2** ve las del final una vez al entrar al Invernadero.
 
+### Alguien nos vigila (propuesta, T-114)
+
+El brote 11, Blaster. Cuatro comentarios: Boxer en la ronda 1 (hay alguien en las azoteas), Ada en la 2 (la línea de luz), Patty en la 4 y en la 7 (siempre va a por la mejor planta). En la 5, Boxer cuenta quién fue Blaster. Al vencerlo encuentran en la azotea dibujos de ellos tres, y Boxer cree que no llegaron a nadie. Guion en `../tasks/T-114-alguien-nos-vigila.md`.
+
 ### El encargo: "Mientras tanto..." (decidido en lo grueso el 22 dic 2026)
 
-Cinemática al vencer al brote 11: Moira le cuenta a CryptoLocker que alguien ha destruido su primera torre y le manda averiguar quién. A él no se le ve; a los lados de ella están Industroyer y Triton. Guion propuesto en `13-la-ciudad-y-el-final.md`.
+Cinemática al vencer al brote 11: Moira le cuenta a CryptoLocker que alguien ha destruido su primera torre y le manda averiguar quién. A él no se le ve; a los lados de ella están Industroyer y Triton. Guion propuesto en `13-la-ciudad-y-el-final.md`; planos y criterios, en `../tasks/T-115-el-encargo.md`.
 
 ### La derrota (decidido en lo grueso el 22 dic 2026)
 

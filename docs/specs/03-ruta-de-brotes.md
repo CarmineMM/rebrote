@@ -20,7 +20,7 @@ De menos a más daño, mezclando dos cosas: lo que le hizo a los equipos y lo qu
 | 8 | Code Red | 2001 | Gusano de servidores web | Code Red, la Marea Roja |
 | 9 | Nimda | 2001 | Gusano que entraba por varias vías a la vez | Nimda, el de las Mil Puertas |
 | 10 | Sasser | 2004 | Gusano que reiniciaba los equipos una y otra vez | Sasser, el Reinicio |
-| 11 | Blaster | 2003 | Gusano con cuenta atrás de apagado y ataque a distancia | Blaster, el Francotirador |
+| 11 | Blaster | 2003 | Gusano que mandaba a todos sus equipos disparar contra el mismo sitio | Blaster, el Francotirador |
 | 12 | SQL Slammer | 2003 | Gusano diminuto y rapidísimo | Slammer, el Relámpago |
 | 13 | ILOVEYOU | 2000 | Gusano de correo disfrazado de carta de amor | Loveletter, la Rompecorazones |
 | 14 | Sobig | 2003 | Gusano de correo masivo | Sobig, la Plaga |
@@ -87,6 +87,7 @@ Desde el brote 10 hay tropas nuevas; de las de antes solo vuelve el Brick. En el
 | Brote | Jefe | Estado | Qué aporta |
 |---|---|---|---|
 | 10 | Sasser, el Reinicio | En el juego desde T-101 (0.34.0; `15-brote-10-sasser.md`): 8 rondas (T-099, 0.33.7) y 700 monedas al empezar, presentado por Ada, con sus reinicios (T-100, 0.33.10) y su jefe, y la llegada a la ciudad (T-102, 0.34.2). El escenario, la música y el tramo de la ruta ya están (T-097, 0.33.8). Las tropas de la ciudad, con su color, del nivel 1 al 3, la escolta en el 4 y el Brick cuatro por encima (decidido) | La ciudad, las tropas nuevas y el reinicio: lo que cae mientras Sasser cuenta se levanta. Al vencerlo se destapa el Tirachinas en la mesa de investigación |
+| 11 | Blaster, el Francotirador | Diseñado el 26 dic 2026 (`16-brote-11-blaster.md`, T-108 a T-110, T-114 y T-115), sin empezar: 8 rondas y 700 monedas. Las tropas de la ciudad, del nivel 1 al 4, y la escolta final en el 5 (decidido). No baja al jardín: se asoma en el carril de la mejor planta y, si acierta, la duerme | Spotter, la que dispara de lejos, y las plantas dormidas. Al vencerlo, la cinemática "Mientras tanto..." |
 
 ## Lo desbloqueado vale hacia atrás (norma, decidida el 22 nov 2026)
 
@@ -103,12 +104,9 @@ Lo que el jugador desbloqueó en un brote vencido lo puede usar al rejugar los b
 
 Recomendación para los brotes que reutilicen: que cada uno junte tropas que nunca coincidieron (por ejemplo, Copycat con Skipper). Así el problema es nuevo aunque las piezas no lo sean.
 
-## Lo que se guarda para Blaster (brote 11)
+## Lo que se guardaba para Blaster (brote 11)
 
-Blaster iba a ser el brote 2 y ya tenía diseño. Se conserva para cuando llegue:
-- Es el jefe francotirador: ataca a larga distancia a la planta más valiosa.
-- Cuenta atrás: marca una planta y, al llegar a cero, la apaga un rato. El Blaster real forzaba un apagado con cuenta atrás de 60 segundos.
-- Sus tropas incluyen francotiradores que apuntan a la planta de más nivel del carril.
+Blaster iba a ser el brote 2. De aquel diseño, el 26 dic 2026 Carmine se quedó con el francotirador que apunta a la planta más valiosa y con las tropas que apuntan a la mejor de su carril. La cuenta atrás no: ya es de Sasser. El diseño de hoy, en `16-brote-11-blaster.md`.
 
 ## Avisos
 
@@ -118,9 +116,9 @@ Blaster iba a ser el brote 2 y ya tenía diseño. Se conserva para cuando llegue
   - **Brote 7, Chernobyl** (diseñado el 15 dic 2026: `11-brote-7-chernobyl.md`, T-078 a T-080): llega una tropa nueva, la primera desde el brote 3, el Brick: muy lento, con escudo, con muchísima vida y poco daño, y las demás tropas se ponen a cubierto detrás de él; pensado para darle uso a la ballesta. El jefe entra en la última ronda, muy lento, tras su guardia de Bricks, y deja fundidas las casillas que pisa: ahí no se vuelve a sembrar en esa pelea.
   - **Brote 8, Code Red** (en el juego desde T-089: `12-brote-8-code-red.md`, T-087 a T-090): la sobrecarga otra vez y, como novedad, tropas inmunes a la ralentización. Lo que iba a pasar aquí, que Patty subiera el tope de nivel de 5 a 10, lo hace desde T-083 una investigación abierta al vencer a Melissa.
   - **El paraguas, del brote 9 al 12** (cambiado por Carmine el 22 dic 2026): el artilugio nuevo de Ada, que dura para siempre. Se inventa tras la derrota obligada ante Slammer, junto con una disparadora solo para las tropas voladoras. Para lo que cae de arriba: lo que sueltan las voladoras y la gota de metal de Chernobyl. **Es una montura** (decidido por Carmine el 15 dic 2026): un artilugio que se monta encima de una planta o de la ballesta, sin ocupar casilla ni el hueco del elemento. Carmine lo quiere también como escudo; propuesta: que pare lo que llega por el aire (lo de la catapulta y lo que escupen), y no los mordiscos, que son cosa del escudo de Patty. Así Ada tiene tres familias: piezas (la ballesta), monturas (el paraguas) e ingenios (la rueda y los abrojos).
-  - **El Tirachinas, tras el brote 10** (cambiado por Carmine el 23 dic 2026): no tiene presentación, se descubre en la mesa de investigación, y es la pieza que en teoría reemplazará a la disparadora, con muchas mejoras. Hasta entonces: una híbrida de Ada y Patty (15 dic 2026), una horquilla con una liana elástica que lanza vainas en arco por encima de los escudos; se infunde, se mejora por pasos y ningún brote la exige. Lo que falta por resolver (que se encuentre, el nivel base y hasta dónde reemplaza), en `13-la-ciudad-y-el-final.md`, "El Tirachinas".
+  - **El Tirachinas, tras el brote 10** (cambiado por Carmine el 23 dic 2026): no tiene presentación, se descubre en la mesa de investigación, y es la pieza que en teoría reemplazará a la disparadora, con muchas mejoras. Hasta entonces: una híbrida de Ada y Patty (15 dic 2026), una horquilla con una liana elástica que lanza vainas en arco por encima de los escudos; se infunde, se mejora por pasos y ningún brote la exige. Lo que faltaba por resolver (que se encuentre, el nivel base y hasta dónde reemplaza) se cerró el 23 dic 2026. Diseño y simulación en `17-tirachinas.md` (T-111 a T-113).
   - **La noche, un poder para tierra y aire** (Carmine, 23 dic 2026): en `13-la-ciudad-y-el-final.md`.
-  - **Elegir qué se lleva** (decidido): el jugador solo puede llevar 5 cartas. Sin el paraguas en el brote 9, siguen siendo 5 hasta el Tirachinas. Propuesta (LC-06, `13-la-ciudad-y-el-final.md`): se empieza a elegir en el brote 11, con 6; desde el 12, con la antiaérea y el paraguas, son 8.
+  - **Elegir qué se lleva** (decidido): el jugador solo puede llevar 5 cartas. Sin el paraguas en el brote 9, siguen siendo 5 hasta el Tirachinas. Se empieza a elegir con el Tirachinas, que es la sexta (LC-06, T-112); desde el 12, con la antiaérea y el paraguas, son 8.
   - **Los ingenios de Ada** (una rueda dentada que recorre un carril y unos abrojos en el suelo), pagados con engranajes y disponibles tras el brote 6: en `10-taller-y-refugio.md`, parte 4, y T-081.
 - **El orden por peligro es discutible** en los puestos intermedios. Si al diseñar un brote conviene intercambiar dos vecinos, se intercambian.
 - Son nombres de sucesos históricos. Antes de monetizar, revisar el uso de nombres y no usar logotipos ni material de nadie.
