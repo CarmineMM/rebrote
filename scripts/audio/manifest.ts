@@ -983,6 +983,82 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [ui('switch_004', { rate: 0.5 }), sfxr('womp', { rate: 0.7, delayMs: 160, gainDb: -4 }), ...[0, 1, 2].map((i) => impact('impactBell_heavy_002', { rate: 1.3 - i * 0.22, delayMs: 520 + i * 260, lengthMs: 420, fadeOutMs: 300, gainDb: -10 }))],
     ],
   },
+  blasterGlint: {
+    about: 'Brilla el catalejo de Blaster medio segundo antes de asomarse (T-110): un destello de cristal y un roce de tela',
+    pick: [ui('glass_005', { rate: 1.15 }), ui('glass_006', { rate: 1.4, delayMs: 90, gainDb: -6 }), rpg('cloth2', { rate: 1.2, delayMs: 120, lengthMs: 260, fadeOutMs: 140, gainDb: -8 })],
+    alternatives: [
+      [impact('impactGlass_light_001', { rate: 1.3, gainDb: -3 }), ui('glass_002', { rate: 1.5, delayMs: 110, gainDb: -5 })],
+      [impact('impactBell_heavy_002', { rate: 2, lengthMs: 420, fadeOutMs: 300, gainDb: -6 }), rpg('cloth1', { rate: 1.1, delayMs: 60, lengthMs: 260, fadeOutMs: 140, gainDb: -6 })],
+    ],
+  },
+  blasterAim: {
+    about: 'Blaster apunta (T-110): el de Spotter, más grave y más largo. Despliega el trasto con tres clics y sube un tono doble durante los cuatro segundos que tarda',
+    pick: [
+      ui('switch_006', { rate: 0.8, gainDb: -4 }),
+      ui('switch_006', { rate: 0.9, delayMs: 110, gainDb: -5 }),
+      ui('switch_006', { rate: 1, delayMs: 220, gainDb: -6 }),
+      sfxr('lampRise', { delayMs: 240, rate: 0.42 }),
+      sfxr('lampRise', { delayMs: 240, rate: 0.63, gainDb: -7 }),
+    ],
+    alternatives: [
+      [rpg('metalLatch', { rate: 0.9, gainDb: -4 }), rpg('metalLatch', { rate: 1.05, delayMs: 140, gainDb: -5 }), sfxr('lampRise', { delayMs: 220, rate: 0.45 })],
+      [ui('switch_002', { rate: 0.7, gainDb: -4 }), digital('phaserUp6', { delayMs: 120, rate: 0.3, gainDb: -3, lowpassHz: 2400 })],
+    ],
+  },
+  blasterShot: {
+    about: 'Dispara Blaster (T-110): el láser de Spotter, más gordo, con un golpe grave detrás',
+    pick: [digital('laser4', { rate: 0.55, lengthMs: 420, fadeOutMs: 260 }), impact('impactPunch_heavy_001', { rate: 0.8, gainDb: -5 }), ui('switch_002', { rate: 0.8, gainDb: -6 })],
+    alternatives: [
+      [scifi('laserLarge_002', { rate: 0.9, lengthMs: 460, fadeOutMs: 300 }), impact('impactSoft_heavy_001', { rate: 0.8, gainDb: -4 })],
+      [scifi('laserRetro_001', { rate: 0.5, lengthMs: 420, fadeOutMs: 260, gainDb: -5 }), ui('glass_006', { rate: 0.7, gainDb: -3 })],
+    ],
+  },
+  blasterNap: {
+    about: 'Una planta se queda dormida (T-110): un golpe blando y tres notas de caja de música que bajan',
+    pick: [
+      impact('impactSoft_medium_002', { gainDb: -2 }),
+      ui('glass_002', { rate: 1, delayMs: 120, gainDb: -3 }),
+      ui('glass_002', { rate: 0.84, delayMs: 280, gainDb: -4 }),
+      ui('glass_002', { rate: 0.67, delayMs: 460, gainDb: -5 }),
+    ],
+    alternatives: [
+      [impact('impactSoft_medium_000', { gainDb: -2 }), sfxr('powerDown', { rate: 1.3, delayMs: 60, gainDb: -8, lowpassHz: 2000 })],
+      [sfxr('womp', { rate: 1.1, gainDb: -6, lowpassHz: 1800 }), impact('impactBell_heavy_002', { rate: 1.5, delayMs: 160, lengthMs: 460, fadeOutMs: 320, gainDb: -9 }), impact('impactBell_heavy_002', { rate: 1.12, delayMs: 380, lengthMs: 560, fadeOutMs: 420, gainDb: -10 })],
+    ],
+  },
+  blasterRage: {
+    about: 'Blaster se enfurece (T-110): un gruñido y dos clics de catalejo; desde ahora apunta a dos',
+    pick: [sfxr('rage', { rate: 0.95, gainDb: -4, lowpassHz: 2600 }), rpg('metalLatch', { rate: 0.85, delayMs: 260 }), rpg('metalLatch', { rate: 1.05, delayMs: 420 })],
+    alternatives: [
+      [sfxr('alarmLow', { rate: 1.1, gainDb: -9, lowpassHz: 2000 }), ui('switch_006', { rate: 0.8, delayMs: 80 }), ui('switch_006', { rate: 1, delayMs: 240 })],
+      [sfxr('voiceLow', { rate: 0.7 }), scifi('spaceEngineLow_002', { rate: 1.1, lengthMs: 800, fadeInMs: 60, fadeOutMs: 460, gainDb: -7, lowpassHz: 1300 })],
+    ],
+  },
+  blasterTalk: {
+    about: 'Blaster habla en su bocadillo (T-110): dos sílabas en voz baja, de quien no quiere que lo oigan',
+    pick: [sfxr('voicePorter', { rate: 0.8, lowpassHz: 1700 }), sfxr('voicePorter', { rate: 0.68, delayMs: 150, gainDb: -2, lowpassHz: 1400 })],
+    alternatives: [
+      [sfxr('voiceLow', { rate: 1.5, lowpassHz: 2000 }), sfxr('voiceLow', { rate: 1.3, delayMs: 120, gainDb: -2, lowpassHz: 1700 })],
+      [sfxr('voicePorter', { rate: 1, lowpassHz: 1500 }), sfxr('voicePorter', { rate: 0.9, delayMs: 120, gainDb: -2, lowpassHz: 1300 }), sfxr('voicePorter', { rate: 0.75, delayMs: 260, gainDb: -4, lowpassHz: 1100 })],
+    ],
+  },
+  blasterDefeated: {
+    about: 'Cae Blaster (T-110): el catalejo que se cierra de golpe, un silbido que baja y sus trastos rodando por el tejado',
+    // A la vez que se ve (`BlasterView.die`): se tambalea y, a 1,7 s, resbala detras de la azotea.
+    pick: [
+      impact('impactPunch_heavy_002', { rate: 0.75, gainDb: -2 }),
+      rpg('metalLatch', { rate: 0.7, delayMs: 120 }),
+      sfxr('powerDown', { rate: 0.9, delayMs: 260, gainDb: -7, lowpassHz: 2200 }),
+      rpg('metalPot1', { rate: 0.9, delayMs: 1500, gainDb: -3 }),
+      impact('impactMetal_medium_001', { rate: 0.9, delayMs: 1720, gainDb: -6 }),
+      impact('impactMetal_light_002', { rate: 0.8, delayMs: 1900, gainDb: -7 }),
+      impact('impactSoft_heavy_001', { rate: 0.7, delayMs: 2060, gainDb: -3 }),
+    ],
+    alternatives: [
+      [impact('impactGlass_heavy_001', { gainDb: -3 }), sfxr('womp', { rate: 0.8, delayMs: 200, gainDb: -5 }), rpg('metalPot3', { rate: 0.8, delayMs: 1500, gainDb: -2 })],
+      [sfxr('boing', { rate: 0.7, gainDb: -6 }), digital('phaserDown3', { rate: 0.6, delayMs: 180, gainDb: -8, lowpassHz: 2000 }), impact('impactPlate_heavy_001', { rate: 0.8, delayMs: 1600, gainDb: -4 })],
+    ],
+  },
   nimdaKnock: {
     about: 'Nimda va a asomarse (T-094): tres toques secos desde dentro, «toc, toc, toc», medio segundo antes',
     pick: [impact('impactWood_medium_002', { rate: 0.85 }), impact('impactWood_medium_002', { rate: 0.85, delayMs: 140, gainDb: -1 }), impact('impactWood_medium_001', { rate: 0.8, delayMs: 280 })],

@@ -44,9 +44,9 @@ export const es = {
      * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063). Chernobyl, el del brote 7,
      * llego con T-080 (estuvo aqui desde T-078). Code Red, el del brote 8, llego con T-089 (estuvo
      * aqui desde T-087). Nimda, el del brote 9, estuvo aqui de T-092 a T-094. Sasser, el del brote 10, estuvo
-     * aqui de T-099 a T-101. Blaster, el del brote 11, esta aqui desde T-109 hasta que llegue con T-110.
+     * aqui de T-099 a T-101. Blaster, el del brote 11, estuvo aqui con T-109, hasta T-110.
      */
-    comingBoss: { blaster: 'Blaster' } as Partial<Record<string, string>>,
+    comingBoss: {} as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -245,6 +245,11 @@ export const es = {
         'La cuerda la hace recargar antes, y el virote pega más fuerte.',
         'Cada brote que ganas me trae engranajes. ¡Tráeme muchos!',
       ],
+      /** Ada, nada mas llevar el virote o la cuerda al ultimo nivel (0.37.8): por que montar la ballesta cuesta mas. `cost`, lo que cuesta ahora. */
+      maxed: {
+        bolt: (cost: number) => `¡Virotes dorados! Salen caros: ahora la ballesta cuesta ${cost} monedas.`,
+        cord: (cost: number) => `¡Cuerda roja! Es la más cara: ahora la ballesta cuesta ${cost} monedas.`,
+      },
       /** Boxer en el Refugio (T-075, SV-02): lo explica la primera vez que se va y ayuda despues. */
       refuge: [
         'Aquí repartimos el trabajo. Toca a alguien para cambiarlo de sitio.',
@@ -538,23 +543,23 @@ export const es = {
         '¡La oleada más grande! Tres Bricks, uno por el centro y dos por fuera: guarda algo para los últimos',
         '¡La última! Cuando Sasser se pare a contar, pégale con todo: con bastante daño se cancela el reinicio',
       ],
-      // T-109: el brote 11 en preparacion, sin los disparos de Blaster (rondas 6 y 7) ni el (T-110).
+      // El brote 11 (T-109). Los de las rondas 6 a 8 cuentan el disparo de Blaster, como se para y como se despierta lo que duerme (T-110).
       blaster: [
         'Las calles de arriba. Se oye algo en las azoteas',
         'Esa línea de luz es un aviso. Pon un muro delante',
         'Sprayer dispara a lo primero que ve; Spotter, a lo mejor del carril. Un muro delante para a los dos',
         'Uno se esconde detrás del Brick. Y desde ahí llega',
         '¡Blaster se prepara! Los Capper vienen en fila y las líneas de luz, entre medias: ten muros en los cinco carriles',
-        'Otro Brick por el centro, con un Spotter a cubierto detrás: la ballesta les llega a los dos',
-        '¡La oleada más grande! Dos Bricks por el centro, cada uno con su Spotter detrás: guarda muros para los últimos',
-        '¡La última! La escolta de Blaster: son pocos, pero son los más fuertes. Ten listo un muro en cada carril',
+        'Blaster dispara desde las azoteas y duerme a tu mejor planta. Cuando veas su línea de luz, pon un muro delante',
+        '¡La oleada más grande! Y Blaster dispara dos veces. A una planta dormida la despiertas si la subes de nivel o la recolocas',
+        '¡La última! Pégale a Blaster mientras se asoma, desde su carril. Si duerme una planta, por ahí entran más tropas',
       ],
     },
   },
 
   boss: {
     /** Derrotado, en su barra: cada jefe a su manera. */
-    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!', chernobyl: '¡Enfriado!', codeRed: '¡Reiniciado!', nimda: '¡Portazo!', sasser: '¡Apagado!' },
+    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!', chernobyl: '¡Enfriado!', codeRed: '¡Reiniciado!', nimda: '¡Portazo!', sasser: '¡Apagado!', blaster: '¡Abajo!' },
     phase1: 'Fase 1',
     phase2: 'Fase 2: ¡furioso!',
     health: (name: string) => `Vida de ${name}`,
@@ -597,12 +602,18 @@ export const es = {
     stunned: '¡Cancelado! Está aturdido',
     /** El medidor que se llena con el dano que recibe mientras cuenta. */
     cancelMeter: 'Lo que falta para cancelar el reinicio',
+    /** Blaster (T-110): escondido no se le puede dar; asomado, apunta (a dos, en su fase 2) o acaba de disparar. */
+    behindRoof: (enraged: boolean): string => (enraged ? 'Escondido · fase 2' : 'Escondido'),
+    aiming: (enraged: boolean): string => (enraged ? '¡A la vista! Apunta a dos' : '¡A la vista! Está apuntando'),
+    inSight: '¡A la vista!',
   },
 
   level: {
     aria: (level: number) => `Disparadora de nivel ${level}`,
     level: (level: number) => `Nivel ${level}`,
     max: '(máximo)',
+    /** Dormida por Blaster (T-110). `levelUp`: se puede subir ya, y eso la despierta (BL-07). */
+    napping: (seconds: number, levelUp: boolean): string => (levelUp ? `Dormida (${seconds} s): si la subes, despierta` : `Dormida: ${seconds} s de ataque`),
     base: 'Daño y cadencia de base',
     /** Lo que da el nivel; la vida (T-035), solo si crece: en los niveles con premio. */
     bonus: (damage: string, rate: string, hp?: string) => `Daño +${damage} · Cadencia +${rate}${hp ? ` · Vida +${hp}` : ''}`,
@@ -1125,6 +1136,7 @@ export const es = {
       codeRed: '¡Code Red cruzó el jardín!',
       nimda: '¡Nimda cruzó el jardín!',
       sasser: '¡Sasser cruzó el jardín!',
+      blaster: '¡Blaster se quedó con las azoteas!',
     },
     /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), el 6 (T-065) y el 7 (T-080), Copycat y otras; en el 8 (T-089), gusanos y Bricks, y desde el 10 (T-099), las de la ciudad: tropas. */
     text: (crossed: number, round: number | null, total: number, outbreak: string) => {
@@ -1143,6 +1155,8 @@ export const es = {
       codeRed: 'La marea lo cubrió todo y cruzó el jardín.',
       nimda: 'Se quedó sin puertas, salió a pie y cruzó el jardín.',
       sasser: 'Reinició la pelea las veces que quiso y cruzó el jardín.',
+      // No cruza nunca (T-110): se pierde porque los suyos entran por donde duerme tus plantas.
+      blaster: 'Durmió a tus mejores plantas desde las azoteas y los suyos cruzaron el jardín.',
     },
     hint: 'Cada disparadora solo defiende su carril: cubre los cinco.',
     bossHint: {
@@ -1156,6 +1170,7 @@ export const es = {
       codeRed: 'Con la marea alta, minas de fuego para sus oleadas. Con la baja se duerme y el hielo vuelve a frenar: es el momento de pegarle.',
       nimda: 'Pégale fuerte mientras se asoma: cada puerta cerrada son menos tropas. Y guarda muros y minas para cuando salga a pie.',
       sasser: 'Mientras cuenta está parado: guarda la granada para ese momento y pégale con todo. Con bastante daño, se cancela el reinicio.',
+      blaster: 'Su línea de luz avisa: pon un muro delante de la planta a la que apunta. Si se duerme, súbela de nivel, infúndela o recolócala y despertará.',
     },
     again: 'Jugar otra vez',
     greenhouse: 'Volver al Invernadero',
@@ -1188,6 +1203,7 @@ export const es = {
       codeRed: '¡Reiniciaste a Code Red!',
       nimda: '¡Le cerraste todas las puertas a Nimda!',
       sasser: '¡Apagaste a Sasser!',
+      blaster: '¡Bajaste a Blaster de las azoteas!',
     },
     text: (rounds: number) => `Superaste las ${rounds} rondas y el jardín está a salvo.`,
     hint: {
@@ -1201,6 +1217,7 @@ export const es = {
       codeRed: 'Code Red (2001) entraba solo en los servidores web y vivía en la memoria: reiniciar lo limpiaba, hasta que volvía a entrar.',
       nimda: 'Nimda (2001) tenía cinco caminos para entrar en un equipo. Cerrar uno no bastaba: había que cerrarlos todos.',
       sasser: 'Sasser (2004) entraba solo por la red y reiniciaba el equipo una y otra vez, siempre con su cuenta atrás.',
+      blaster: 'Blaster (2003) mandó a todos sus equipos disparar contra la misma dirección. Bastó con quitarla de ahí para que fallaran.',
     },
     again: 'Jugar otra vez',
     /** Tras vencer a un jefe se va al Invernadero (T-019). */
@@ -1348,6 +1365,11 @@ export const es = {
     next: {
       cord: (from: string, to: string) => `De ${from} a ${to}`,
       bolt: (from: string, to: string) => `De ${from} a ${to} de daño`,
+    },
+    /** Lo que encarece montar la ballesta el ultimo nivel de una mejora (0.37.8): antes de comprarlo y ya comprado. En monedas de la partida. */
+    setUp: {
+      soon: (from: number, to: number) => `Ojo: montar la ballesta pasará de ${from} a ${to} monedas.`,
+      now: (extra: number) => `Montar la ballesta cuesta ${extra} monedas más.`,
     },
     upgrade: 'Mejorar',
     maxed: 'Al máximo',
@@ -1587,6 +1609,7 @@ export const es = {
       codeRed: '¡Code Red, reiniciado!',
       nimda: '¡Nimda, cerrado con llave!',
       sasser: '¡Sasser, apagado!',
+      blaster: '¡Blaster, abajo!',
     },
     /** Un jefe que espera en el tablero despierta y empieza su pelea (T-056, MI-05; T-065, ML-10): sale en el centro del cesped. */
     statueWoke: { michelangelo: '¡Michelangelo despierta!', melissa: '¡Melissa suelta el escudo!' },
@@ -1832,6 +1855,23 @@ export const es = {
     shouts: { escort: '¡Las tapas, delante!' },
   },
 
+  /** Lo que dice Blaster, el Francotirador (T-110). Habla en voz baja, como un vecino que lleva la tarde entera en la azotea. */
+  blaster: {
+    entrance: 'Desde aquí se ve todo.',
+    /** Duerme una planta. */
+    nap: 'Buenas noches.',
+    /** Le tapan el disparo o falla. */
+    miss: 'Eso no estaba ahí.',
+    /** Con un tercio de la vida: apunta a dos a la vez. */
+    rage: 'Pues ahora, de dos en dos.',
+    die: 'Demasiado... cerca...',
+    escape: 'Yo ya lo he visto todo.',
+    cheer: '¡Qué buenas vistas han quedado!',
+    /** Paseando por las azoteas, antes de su pelea. */
+    preparing: 'No se muevan. Bueno, ustedes no pueden.',
+    shouts: { escort: 'Bajen ustedes. Yo vigilo.' },
+  },
+
   /** Ficha de informacion (T-010). */
   info: {
     close: 'Cerrar la ficha',
@@ -2019,6 +2059,20 @@ export const es = {
       cancel: 'Cancelarlo',
       cancelValue: (damage: string) => `${damage} de daño mientras cuenta`,
       cancelNote: (more: string, stun: string) => `las siluetas se deshacen y él se queda aturdido ${stun}; la próxima vez pide ${more} más`,
+      /** Blaster (T-110): lo que hace su disparo (BL-05), el hueco que deja (BL-08), sus refuerzos y cuando se le puede dar. */
+      roofShotValue: (time: string) => `Duerme ${time} lo que dispara`,
+      roofShotNote: (two: boolean, every: string): string => `${two ? 'a tus dos mejores piezas, en carriles distintos' : 'a tu mejor pieza'}, cada ${every}`,
+      roofAimNote: 'con una línea de luz hasta su casilla: si mueves lo que hay en ella, falla',
+      roofCounterNote: 'pero se rompe; también vale un bloque de hielo',
+      wakes: 'Despertarla',
+      wakesValue: 'Fusiona, infunde, recoloca o sube de nivel',
+      wakesNote: 'cualquiera de las cuatro cosas la despierta al momento',
+      squad: 'Si acierta',
+      squadValue: 'Entran más tropas',
+      squadNote: 'por ese carril; además, mientras siga arriba, van saliendo refuerzos',
+      exposed: 'Se le puede dar',
+      exposedValue: (time: string) => `${time} por turno`,
+      exposedNote: 'mientras está asomado, y solo desde ese carril; escondido no le llega nada',
     },
     tags: {
       waiting: 'Esperando a un enemigo',
@@ -2067,6 +2121,11 @@ export const es = {
       /** Sasser (T-101) contando, que es cuando se le puede cancelar, y aturdido. */
       counting: '¡Cuenta! Pégale para cancelar',
       stunned: 'Aturdido',
+      /** Blaster (T-110) detras de la cornisa y asomado. */
+      behindRoof: 'Escondido: no le llega nada',
+      inSight: '¡A la vista!',
+      /** Una disparadora o una ballesta dormida por el disparo de Blaster (T-110): su tiempo solo corre en el ataque. */
+      napping: (time: string) => `Dormida: despierta en ${time} de ataque`,
       awake: '¡Despierto!',
       /** Melissa (T-065): tras su escudo no se la puede vencer; en la pelea, si. */
       shielded: 'Tras su escudo: no se la puede vencer',
@@ -2216,6 +2275,7 @@ export const es = {
         codeRed: 'Code Red',
         nimda: 'Nimda',
         sasser: 'Sasser',
+        blaster: 'Blaster',
       },
       /** La copia que deja cada Copycat al caer (T-025, F-01). */
       cloneNames: { copycat: 'Copia de Copycat', copycatArmored: 'Copia acorazada', copycatSpitter: 'Copia escupidora' },
@@ -2256,6 +2316,8 @@ export const es = {
         thousandDoors: (outbreak: number) => `El de las Mil Puertas · jefe del brote ${outbreak}`,
         /** Sasser, el Reinicio (T-101, SS-06). */
         reboot: (outbreak: number) => `El Reinicio · jefe del brote ${outbreak}`,
+        /** Blaster, el Francotirador (T-110). */
+        sniper: (outbreak: number) => `El Francotirador · jefe del brote ${outbreak}`,
       },
       about: {
         worm: 'Avanza por su carril y muerde lo primero que encuentra hasta destruirlo.',
@@ -2306,6 +2368,9 @@ export const es = {
         /** Sasser, el Reinicio (T-101): la cuenta, lo que se levanta y como se cancela. */
         sasser:
           'Anda, muerde lo que lo para y, cada poco, se detiene y enciende sus luces, que se apagan una a una. Si llega al final, reinicia: se levantan las tropas que cayeron mientras contaba, una sola vez cada una. Se puede cancelar: si le haces bastante daño mientras cuenta, las luces revientan, las siluetas se deshacen y se queda aturdido, y cada vez cuesta un poco más. Con poca vida cuenta más seguido. El hielo lo frena al andar, pero no alarga la cuenta. Si cruza el jardín, se pierde la partida.',
+        /** Blaster, el Francotirador (T-110): a que apunta, que lo para, el hueco que abre y cuando se le puede dar. */
+        blaster:
+          'No baja al jardín: va de azotea en azotea y dispara a lo que más daño hace. Medio segundo antes de asomarse, le brilla el catalejo. Mientras apunta, una línea de luz llega hasta su blanco, y ahí es cuando le puedes dar, desde el carril en el que está. Si acierta, tu planta se duerme y por ese carril entran más tropas. Un muro delante para el disparo, pero se rompe. Con poca vida apunta a dos a la vez. No cruza el jardín: lo hacen los suyos.',
         /** Melissa (T-065), tras su escudo o en la pelea. */
         melissa: (shielded: boolean): string =>
           shielded

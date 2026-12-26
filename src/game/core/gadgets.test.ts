@@ -5,6 +5,7 @@ import type { Cell } from './board';
 import { hasTarget, spawnEnemy, stepCombat, type CombatEvent, type Enemy } from './combat';
 import { boltPierces, createBolt, createCrossbow, isFiringPiece, isGadget, movedBolt, type Bolt } from './gadgets';
 import {
+  cardCost,
   cardPlay,
   cardTap,
   createMatch,
@@ -143,6 +144,17 @@ describe('desmontarla y recolocarla (BA-04, BA-08)', () => {
     const after = uprootSown(state, cell);
     expect(after.plants[cell.lane][cell.col]).toBeNull();
     expect(after.balance).toBe(state.balance + 75);
+  });
+
+  it('con el virote y la cuerda al maximo cuesta 300, y desmontarla devuelve 150 (0.37.8)', () => {
+    const rich = (balance: number) => ({ ...melissa(balance), upgrades: { cord: 5, bolt: 5 } });
+    expect(cardCost('crossbow', rich(0).upgrades)).toBe(300);
+    expect(cardCost('shooter', rich(0).upgrades)).toBe(COSTS.shooter);
+    expect(cardPlay(rich(299), 'crossbow', cell)).toEqual({ action: 'sow', cost: 300, multiplier: 1, blocker: 'insufficient-funds' });
+    const state = playCard(rich(300), 'crossbow', cell);
+    expect(state.balance).toBe(0);
+    expect(uprootRefund(state, cell)).toBe(150);
+    expect(uprootSown(state, cell).balance).toBe(150);
   });
 
   it('se recoloca con el invento con su recarga, y llega con la vida llena (0.30.15)', () => {

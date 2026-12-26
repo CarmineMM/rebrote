@@ -203,8 +203,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
   },
   {
     id: 'blaster',
-    // T-109: en preparacion hasta que T-110 traiga a Blaster, el Francotirador. Solo se juega con `?brote=11`.
-    boss: null,
+    // T-110: Blaster, el Francotirador (estuvo en preparacion, `boss: null`, desde T-109).
+    boss: 'blaster',
     // BL-03 (Carmine, 26 dic 2026): como los brotes 6 a 10, el saldo minimo.
     startingBalance: STARTING_BALANCE_FLOOR.coins,
     rounds: BLASTER_ROUNDS,

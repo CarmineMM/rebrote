@@ -9,6 +9,7 @@
  */
 import { useId, type PointerEvent as ReactPointerEvent } from 'react';
 import { canAfford, cardCost, type CardId } from '../game/core/match';
+import { NO_UPGRADES, UPGRADE_IDS, setUpExtra, upgradeStep, type Upgrades } from '../game/core/workshop';
 import { EventBus, GameEvents, type CardPreview, type PagePoint } from '../game/EventBus';
 import type { Dictionary } from '../i18n';
 import { useText } from './useText';
@@ -22,6 +23,8 @@ interface CardProps {
   preview?: CardPreview | null;
   /** Si el elemento ya se puede infundir en esta ronda (T-007): el fuego se siembra solo una ronda antes. */
   canInfuse?: boolean;
+  /** Las mejoras del Taller de la partida: con una al maximo (0.37.8) la ballesta cuesta mas y su dibujo cambia de color. */
+  upgrades?: Upgrades;
   /** El hielo no frena en este brote (T-088): solo cambia la carta de hielo. */
   noSlow?: boolean;
 }
@@ -30,8 +33,9 @@ const toPagePoint = (event: PointerEvent): PagePoint => ({ pageX: event.pageX, p
 const inside = (box: DOMRect, event: PointerEvent) =>
   event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
 
-export function Card({ card, label, balance, selected, preview = null, canInfuse = false, noSlow = false }: CardProps) {
-  const cost = cardCost(card);
+export function Card({ card, label, balance, selected, preview = null, canInfuse = false, upgrades = NO_UPGRADES, noSlow = false }: CardProps) {
+  const cost = cardCost(card, upgrades);
+  const maxed = card === 'crossbow' ? UPGRADE_IDS.filter((id) => setUpExtra(id, upgradeStep(upgrades, id)) > 0) : [];
   const disabled = balance === null || !canAfford(balance, cost);
   const multiplied = preview !== null && preview.multiplier > 1;
   // Espacio duro tras el "=": si en el HUD compacto no cabe en una linea, parte en "×3" y "= 225" (T-010).
@@ -81,7 +85,7 @@ export function Card({ card, label, balance, selected, preview = null, canInfuse
   const button = (
     <button
       type="button"
-      className={`card card-${card}`}
+      className={['card', `card-${card}`, ...maxed.map((id) => `is-max-${id}`)].join(' ')}
       aria-pressed={selected}
       aria-disabled={disabled}
       title={disabled ? t.hud.noFunds : help}
@@ -233,8 +237,8 @@ function CrossbowIcon() {
       <rect x="22" y="15.6" width="3" height="5.4" rx="1" fill="#ffd56a" stroke="#8a5a10" strokeWidth="0.9" />
       {/* Virote cargado: asta clara, plumas y punta de laton. */}
       <path d="M12 15 L35 15" stroke="#5a3a14" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M12 15 L35 15" stroke="#ecc890" strokeWidth="1.3" strokeLinecap="round" />
-      <path d="M11 12.4 L15 15 L11 17.6 Z" fill="#ff8a7a" stroke="#7a2a20" strokeWidth="0.8" strokeLinejoin="round" />
+      <path className="card-icon-crossbow-shaft" d="M12 15 L35 15" stroke="#ecc890" strokeWidth="1.3" strokeLinecap="round" />
+      <path className="card-icon-crossbow-fletch" d="M11 12.4 L15 15 L11 17.6 Z" fill="#ff8a7a" stroke="#7a2a20" strokeWidth="0.8" strokeLinejoin="round" />
       <path d="M34.5 12.6 L39 15 L34.5 17.4 Z" fill="#ffd56a" stroke="#8a5a10" strokeWidth="0.9" strokeLinejoin="round" />
       <ellipse cx="9" cy="17.6" rx="3" ry="1" fill="rgba(255, 255, 255, 0.4)" />
     </svg>

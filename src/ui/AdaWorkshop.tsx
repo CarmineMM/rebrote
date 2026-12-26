@@ -7,7 +7,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { buildCue, workshopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
-import { boltDamage } from '../game/core/gadgets';
+import { boltDamage, crossbowCost } from '../game/core/gadgets';
 import { DEVICES } from '../game/config/balance';
 import { caltropsDps, caltropsDurationMs, wheelDamage } from '../game/core/devices';
 import { DEVICE_IDS, type DeviceId } from '../game/core/powers';
@@ -18,6 +18,7 @@ import {
   deviceUpgradeBlocker,
   nextDeviceLevel,
   nextUpgradeStep,
+  setUpExtra,
   upgradeBlocker,
   upgradeStep,
   upgradeLevel,
@@ -72,6 +73,8 @@ interface AdaWorkshopProps {
   progress: Progress;
   /** Un paso mas de la mejora `id`; true si se pudo (con los engranajes que hay y sin estar al maximo). */
   onUpgrade: (id: UpgradeId) => boolean;
+  /** Acaba de llevar la mejora `id` al ultimo nivel (0.37.8): Ada cuenta que montar la ballesta cuesta ahora mas. */
+  onMaxed: (id: UpgradeId) => void;
   /** Fabrica el ingenio `id` (T-081); true si se pudo (con los engranajes que hay y sin tenerlo). */
   onBuild: (id: DeviceId) => boolean;
   /** Sube un nivel el ingenio `id` (0.31.0); true si se pudo (con los engranajes que hay y sin estar al maximo). */
@@ -92,7 +95,7 @@ export function deviceStats(t: Dictionary, id: DeviceId, level: number): string 
  * Debajo, los ingenios (T-081): cada uno con su dibujo, su chapa y "Fabricar"
  * con su precio en engranajes; fabricado, sus niveles (0.31.0) en ruedecitas y "Mejorar". Las reglas son de `core/workshop.ts`; lo guarda el progreso.
  */
-export function AdaWorkshop({ progress, onUpgrade, onBuild, onUpgradeDevice }: AdaWorkshopProps) {
+export function AdaWorkshop({ progress, onUpgrade, onMaxed, onBuild, onUpgradeDevice }: AdaWorkshopProps) {
   const t = useText();
   const [cheer, setCheer] = useState<Cheer<UpgradeId | DeviceId> | null>(null);
   const art = useWorkshopArt(progress.upgrades);
@@ -102,6 +105,7 @@ export function AdaWorkshop({ progress, onUpgrade, onBuild, onUpgradeDevice }: A
     if (!next || upgradeBlocker(progress, id) !== null || !onUpgrade(id)) return;
     sfx.play(workshopCue(next.step, upgradeSteps(id)).id);
     setCheer({ id, text: t.workshop.upgraded(upgradeLevel(next.step)), key: Date.now() });
+    if (next.step === upgradeSteps(id)) onMaxed(id);
   };
 
   const actDevice = (id: DeviceId) => {
@@ -187,6 +191,24 @@ interface UpgradeOfferProps {
   onAct: () => void;
 }
 
+/**
+ * El sobrecoste del ultimo nivel (0.37.8): antes de comprarlo, a cuanto pasara montar la ballesta; ya comprado, cuanto mas cuesta por el. En
+ * los demas niveles no sale. Se queda tambien en el movil, donde lo que dara el siguiente nivel no cabe.
+ */
+function SetUpExtra({ id, upgrades }: { id: UpgradeId; upgrades: Upgrades }) {
+  const t = useText();
+  const max = upgradeSteps(id);
+  const step = upgradeStep(upgrades, id);
+  if (step < max - 1) return null;
+  const line = step === max ? t.workshop.setUp.now(setUpExtra(id, max)) : t.workshop.setUp.soon(crossbowCost(upgrades), crossbowCost({ ...upgrades, [id]: max }));
+  return (
+    <p className={`wshop-extra${step === max ? ' is-paid' : ''}`}>
+      <span className="coin coin-small" aria-hidden="true" />
+      <span>{line}</span>
+    </p>
+  );
+}
+
 /** Una mejora: su dibujo y su chapa de latón con el boton. */
 function UpgradeOffer({ id, index, progress, cheer, onAct }: UpgradeOfferProps) {
   const t = useText();
@@ -195,7 +217,7 @@ function UpgradeOffer({ id, index, progress, cheer, onAct }: UpgradeOfferProps) 
   const next = nextUpgradeStep(progress, id);
   const name = t.workshop.names[id];
   return (
-    <li className={`wshop-offer upgrade-${id}${step > 0 ? ' is-owned' : ''}`} style={{ '--i': index } as CSSProperties}>
+    <li className={`wshop-offer upgrade-${id}${step > 0 ? ' is-owned' : ''}${step === max ? ' is-maxed' : ''}`} style={{ '--i': index } as CSSProperties}>
       <UpgradeIcon id={id} />
       <div className="wshop-plate">
         <div className="wshop-head">
@@ -209,6 +231,7 @@ function UpgradeOffer({ id, index, progress, cheer, onAct }: UpgradeOfferProps) 
             <strong>{t.workshop.level(upgradeLevel(next.step), upgradeLevel(max))}:</strong> {upgradeChange(t, id, step, next.step)}
           </p>
         )}
+        <SetUpExtra id={id} upgrades={progress.upgrades} />
         <BuyButton name={name} action={t.workshop.upgrade} price={next?.cost ?? null} blocker={upgradeBlocker(progress, id)} maxedText={t.workshop.maxed} onClick={onAct} currency="gears" />
       </div>
       <CheerText cheer={cheer} />

@@ -9,7 +9,7 @@ import { BOARD, CROSSBOW } from '../config/balance';
 import type { Cell } from './board';
 import type { Boost } from './boost';
 import type { Plant } from './match';
-import { upgradeStep, upgradeValue, type Upgrades } from './workshop';
+import { UPGRADE_IDS, setUpExtra, upgradeStep, upgradeValue, type Upgrades } from './workshop';
 
 /** Los artilugios que hay. Cada uno es una carta de la bandeja y lo que ocupa su casilla. */
 export type GadgetKind = 'crossbow';
@@ -25,8 +25,8 @@ export function isGadgetKind(value: unknown): value is GadgetKind {
 
 /**
  * La ballesta montada (T-064): dispara por su carril cuando tiene a quien, como una disparadora (`hasTarget`), cada
- * `CROSSBOW.fireIntervalMs` o lo que diga la cuerda del Taller (T-073). Su vida entera es `CROSSBOW.hp`. Siempre costo lo mismo (`COSTS.crossbow`): no lleva la cuenta
- * de lo gastado, como el muro.
+ * `CROSSBOW.fireIntervalMs` o lo que diga la cuerda del Taller (T-073). Su vida entera es `CROSSBOW.hp`. No lleva la cuenta de lo gastado,
+ * como el muro: en una partida todas cuestan lo mismo (`crossbowCost`).
  */
 export interface Crossbow {
   readonly kind: 'crossbow';
@@ -35,6 +35,8 @@ export interface Crossbow {
   readonly reloadMs: number;
   /** El impulso de recolocar con nivel (T-105), mientras dura. */
   readonly boost?: Boost;
+  /** Dormida por Blaster (T-110, `nap.ts`): lo que le queda. */
+  readonly napMs?: number;
 }
 
 /** Un artilugio montado. Hoy, solo la ballesta. */
@@ -67,6 +69,11 @@ export interface CrossbowStats {
 /** La ballesta de una partida con las mejoras `upgrades`: la cuerda da la recarga y el virote el dano. Sin ellas, `CROSSBOW`. */
 export function crossbowStats(upgrades: Upgrades): CrossbowStats {
   return { fireIntervalMs: upgradeValue('cord', upgradeStep(upgrades, 'cord')), damage: upgradeValue('bolt', upgradeStep(upgrades, 'bolt')) };
+}
+
+/** Lo que cuesta montar una ballesta con las mejoras `upgrades`: con el virote o la cuerda al maximo, mas (0.37.8, `setUpExtra`). */
+export function crossbowCost(upgrades: Upgrades): number {
+  return UPGRADE_IDS.reduce<number>((cost, id) => cost + setUpExtra(id, upgradeStep(upgrades, id)), CROSSBOW.cost);
 }
 
 /** Vida entera del artilugio. */

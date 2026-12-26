@@ -1,5 +1,5 @@
 /**
- * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Sasser (T-101, SS-10); tambien las de Nimda (T-094, NI-10), Code Red (T-089, CE-07) tambien las de Chernobyl (T-080,
+ * Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`. Abre con las tres propuestas de Blaster (T-110, BL-09); tambien las de Sasser (T-101, SS-10), Nimda (T-094, NI-10), Code Red (T-089, CE-07) tambien las de Chernobyl (T-080,
  * CH-02, `CHERNOBYL_DESIGNS`), una por carril andando, que funden lo de delante, forjan un Brick, se enfurecen y se calman cada
  * poco, con Creeper al lado. "Melissa (brote 6)" pone las tres de Melissa (T-065, ML-01, `MELISSA_DESIGNS`), una por carril tras
  * su escudo, que tocan la corneta, vacian el escudo, lo sueltan y lo recogen. "Michelangelo (brote 5)" pone las tres de Michelangelo
@@ -24,6 +24,7 @@ import { STATUE_DESIGN, STATUE_DESIGNS } from '../game/view/michelangeloArt';
 import { MELISSA_DESIGN, MELISSA_DESIGNS } from '../game/view/melissaArt';
 import { CHERNOBYL_DESIGN, CHERNOBYL_DESIGNS } from '../game/view/chernobylArt';
 import { CODE_RED_DESIGN, CODE_RED_DESIGNS } from '../game/view/codeRedArt';
+import { BLASTER_DESIGN, BLASTER_DESIGNS } from '../game/view/blasterArt';
 import { NIMDA_DESIGN, NIMDA_DESIGNS } from '../game/view/nimdaArt';
 import { SASSER_DESIGN, SASSER_DESIGNS } from '../game/view/sasserArt';
 import { viewFor } from '../game/view/layout';
@@ -39,7 +40,7 @@ function BossLab() {
   const game = useRef<Phaser.Game | null>(null);
   const [quality, setQuality] = useState<QualityLevel>('high');
   const [zoom, setZoom] = useState(false);
-  const [show, setShow] = useState<BossLookShow>('sasser');
+  const [show, setShow] = useState<BossLookShow>('blaster');
   const restart = (next: Partial<{ zoom: boolean; show: BossLookShow }>) =>
     game.current?.scene.getScene(BOSS_LAB_SCENES.looks)?.scene.restart({ quality, zoom, show, ...next });
 
@@ -86,6 +87,7 @@ function BossLab() {
             }}
             title="Qué jefes"
           >
+            <option value="blaster">Blaster (brote 11)</option>
             <option value="sasser">Sasser (brote 10)</option>
             <option value="nimda">Nimda (brote 9)</option>
             <option value="codeRed">Code Red (brote 8)</option>
@@ -118,6 +120,25 @@ function BossLab() {
       <div className="lab-stage" ref={host} />
       <footer className="lab-notes">
         {/* Solo las notas de lo que se ve: con todas, la escena se quedaba sin sitio. */}
+        {show === 'blaster' && (
+          <>
+            {BLASTER_DESIGNS.map((option) => (
+              <p key={option.id}>
+                <b>
+                  Blaster {option.letter} · {option.name}
+                  {option.id === BLASTER_DESIGN ? ' (en el juego)' : ''}.
+                </b>{' '}
+                {option.about}
+              </p>
+            ))}
+            <p className="lab-ask">
+              BL-09 (T-110): ¿qué aspecto tiene Blaster, el Francotirador? Los tres son el mismo gusano azul cobalto y ninguno lleva un arma de verdad: apuntan con trastos que se
+              encuentran en un tejado. Hacen a la vez lo mismo: brilla el catalejo, se asoman, apuntan con la línea de luz, disparan, se quedan un momento a la vista, se
+              esconden, encajan golpes y se enfurecen. En la partida hay una azotea como la elegida en cada carril, detrás de los agujeros. El juego usa la que diga
+              `BLASTER_DESIGN` en `src/game/view/blasterArt.ts` (la A, elegida por Carmine).
+            </p>
+          </>
+        )}
         {show === 'sasser' && (
           <>
             {SASSER_DESIGNS.map((option) => (

@@ -2,7 +2,7 @@
 
 Diseño del 26 dic 2026. Un francotirador que no baja al jardín y duerme tu mejor planta. Lo construyen T-108 a T-110, y la historia, T-114 y T-115. Lo marcado "propuesta" está por aprobar; todos los números son PROVISIONAL.
 
-**Estado:** en preparación desde la 0.37.5. T-108 (0.37.2) trajo a Spotter y T-109, sus 8 rondas, que se juegan con `?brote=11`, sin jefe. Faltan Blaster (T-110) y la historia (T-114 y T-115).
+**Estado:** T-108 (0.37.2) trajo a Spotter, T-109 (0.37.5), sus 8 rondas, y T-110 (0.38.0), a Blaster, que abre el brote en la ruta. Falta la historia (T-114 y T-115). Las reglas como están en el juego, en `mecanicas/jefes.md` y `mecanicas/plantas.md`.
 
 ## Idea
 
@@ -82,9 +82,9 @@ El turno entero dura 8 s:
 - **Nunca dos veces seguidas el mismo carril,** mientras haya otro con algo que dispare. No repite planta y se mueve.
 - **Apunta a la casilla, no a la planta.** Si cuando dispara ya no hay nada, falla. Recolocar o fusionar la planta con otra es esquivar.
 - **El muro que para el disparo se rompe.** Si aguantara, bastaría con un muro por carril para que el jefe no hiciera nada. Cada disparo cuesta un muro (150) o una siesta.
-- **Dormida:** no dispara. Se la puede seguir mordiendo. Se despierta a los 10 s, o antes si se la fusiona, se la infunde o se la recoloca.
+- **Dormida:** no dispara. Se la puede seguir mordiendo. Se despierta a los 10 s, o antes si se la fusiona, se la infunde, se la recoloca o se la sube de nivel (BL-07).
 - **Enfurecido** (un tercio de la vida o menos): dos líneas a la vez, a dos carriles.
-- **Refuerzos:** mientras siga en pie sale una tropa cada 3 s, por turnos entre los cinco carriles. Él no puede cruzar, así que sin refuerzos la pelea no se podría perder.
+- **Refuerzos:** mientras siga en pie sale una tropa cada 8 s, por turnos entre los cinco carriles (iban a ser cada 3 s; ver "Simulación con Blaster"). Él no puede cruzar, así que sin refuerzos la pelea no se podría perder.
 
 ### Lo que cambia respecto a la propuesta A: la escuadra (BL-08, decidida por Carmine el 26 dic 2026)
 
@@ -109,9 +109,9 @@ Con la escuadra, poner el muro a tiempo casi dobla las victorias. Sin ella daba 
 - **De Sasser:** él deshace lo que ya hiciste; Blaster te quita lo que estás usando.
 - **Es el primer jefe que no se puede perder porque cruce.** Se pierde por las vidas, como en una ronda.
 
-## Simulación (26 dic 2026)
+## Simulación del prototipo (26 dic 2026)
 
-En una copia aparte del repo, en 0.37.1, con un prototipo de Spotter, de Blaster y de los disparos de las rondas 6 y 7. El bot de los brotes 4 a 10: muros, 3 cañones y minas de fuego, y aquí, además, un muro delante cuando ve la línea y le llega la moneda. Sin ballestas, inventos, ingenios ni A toda marcha. 60 partidas por caso.
+Es la del diseño, con un refuerzo cada 3 s. La de lo que hay en el juego, en "Simulación con Blaster". En una copia aparte del repo, en 0.37.1, con un prototipo de Spotter, de Blaster y de los disparos de las rondas 6 y 7. El bot de los brotes 4 a 10: muros, 3 cañones y minas de fuego, y aquí, además, un muro delante cuando ve la línea y le llega la moneda. Sin ballestas, inventos, ingenios ni A toda marcha. 60 partidas por caso.
 
 | Nivel base | Ganadas | Dónde cae | Combate final | Disparos parados y acertados |
 |---|---|---|---|---|
@@ -153,6 +153,37 @@ El guion del juego, sin jefe ni sus disparos (`src/game/sim/blaster.sim.ts`): es
 
 La referencia del diseño era unas 7 de cada 10. Si T-110 la deja demasiado dura o blanda, es la primera perilla.
 
+## Simulación con Blaster (T-110)
+
+El juego de verdad (`src/game/sim/blaster.sim.ts`), con el bot de siempre, que siembra un muro delante cuando ve la línea.
+
+| Nivel base | Ganadas | Combate final |
+|---|---|---|
+| 5 | 0 de 60 | |
+| 6 | 42 de 100 | 170 s |
+| 6, sin responder nunca a la línea | 26 de 100 | 199 s |
+| 7 (la referencia, BL-11) | 60 de 60 | 77 s |
+| 8 | 60 de 60 | 52 s |
+| 10 | 60 de 60 | 15 s |
+
+**El ritmo de los refuerzos es la perilla.** Con nivel base 6, partidas ganadas de cada 100 (la primera fila, de 60):
+
+| Refuerzo | Respondiendo | Sin responder |
+|---|---|---|
+| Cada 3 s, con Lid | 15 de 60 | 9 de 60 |
+| Cada 3 s, solo Capper | 34 | 16 |
+| Cada 4,5 s, sin Lid | 36 | 25 |
+| Cada 6 s, con Lid | 35 | 17 |
+| Cada 6 s, sin Lid | 44 | 32 |
+| Cada 7 s, con Lid | 38 | 27 |
+| **Cada 8 s, con Lid (la elegida)** | **42** | **26** |
+| Cada 8 s, sin Lid | 45 | 36 |
+| Cada 8 s, con Lid y 30.000 de vida | 40 | 34 |
+| Cada 9 s, con Lid | 42 | 29 |
+
+- **El Lid hace que responder importe:** sin él se gana casi lo mismo sin poner un solo muro.
+- **La vida del jefe apenas cambia quién gana,** como en el prototipo.
+
 ## Historia
 
 Guion en T-114. En resumen: en la ronda 1, Boxer nota que los vigilan; en la 2, Ada dice la regla del brote; en la 5, Boxer cuenta quién fue Blaster; en la 7, Patty cae en la cuenta de que la mejor planta decide por dónde sale. Al vencerlo encuentran sus dibujos, y después, la primera escena sin ellos: "Mientras tanto..." (T-115).
@@ -163,8 +194,8 @@ Guion en T-114. En resumen: en la ronda 1, Boxer nota que los vigilan; en la 2, 
 - **Que la línea no se vea.** Tiene que leerse sin color: una línea, una mirilla en la casilla y un sonido que sube. Sin parpadeos ni destellos.
 - **Dormida no es congelada ni muerta.** Ojos cerrados, cabeza caída y una burbuja que se vacía con lo que le queda.
 - **Dos reglas de "dormido" con el mismo nombre.** En el código `isAsleep` es de los jefes que esperan en el tablero (Michelangelo, Melissa). Lo de las plantas necesita otro nombre.
-- **La edad recomendada.** Un francotirador con un fusil cambia el tono. Lo suyo es un trasto de azotea, nunca un arma que exista (BL-09).
+- **La edad recomendada.** Un francotirador con un fusil cambia el tono. Lo suyo es un trasto de azotea, nunca un arma que exista: el elegido, un catalejo y una antena de televisión (BL-09).
 
 ## Decisiones
 
-BL-01 a BL-04 en T-109, BL-05 a BL-11 en T-110, SP-01 a SP-03 en T-108, BL-12 y BL-13 en T-114, EG-01 a EG-03 en T-115. Cerradas por Carmine el 26 dic 2026: la propuesta A (BL-05), los niveles (BL-02) y la escuadra (BL-08).
+BL-01 a BL-04 en T-109, BL-05 a BL-11 en T-110, SP-01 a SP-03 en T-108, BL-12 y BL-13 en T-114, EG-01 a EG-03 en T-115. Cerradas por Carmine el 26 dic 2026: BL-01 a BL-11.

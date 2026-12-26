@@ -4,7 +4,8 @@
  * ballesta de Ada (T-064) dice el nivel de su cuerda y su virote y se desmonta con el mismo boton.
  * Flota junto a la planta (`levelPanelPlace.ts`).
  *
- * Si el siguiente nivel da premio (5, 10, 15 y 20), lo anuncia en dorado con lo que suma.
+ * Si el siguiente nivel da premio (5, 10, 15 y 20), lo anuncia en dorado con lo que suma. Dormida por Blaster (T-110), dice lo que le
+ * queda y que subirla de nivel la despierta.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { isMilestoneLevel, levelBonus, levelStepBonus } from '../game/core/plants';
@@ -121,6 +122,7 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
           </>
         )}
       </div>
+      {panel.napSeconds !== null && <p className="level-panel-nap">{t.level.napping(panel.napSeconds, levelUp?.affordable === true && levelUp.cost !== null)}</p>}
       {levelUp && <LevelUpPart level={level} levelUp={levelUp} />}
       {panel.upgradeLevels && <p className="level-panel-stats">{t.info.crossbow.levels(panel.upgradeLevels.cord, panel.upgradeLevels.bolt)}</p>}
       {uproot !== null && (

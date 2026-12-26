@@ -14,7 +14,7 @@ import { troopVariant } from './variants';
  */
 const SASSER = 'sasser' as const;
 const HOLE_X = BOARD.columns + 0.75;
-const BEFORE = OUTBREAKS.map((outbreak) => outbreak.id).filter((id) => id !== SASSER);
+const BEFORE = OUTBREAKS.map((outbreak) => outbreak.id).slice(0, OUTBREAKS.findIndex((outbreak) => outbreak.id === SASSER));
 const rounds = outbreakScript(SASSER).rounds;
 const LAST = rounds.length - 1;
 /** La tabla de `docs/specs/15-brote-10-sasser.md`: tropas (sin contar a Sasser), niveles y Bricks de cada ronda. */
@@ -42,23 +42,24 @@ describe('brote 10 con su jefe (T-099 y T-101)', () => {
     expect(outbreakFromParam(SASSER)).toBe(SASSER);
   });
 
-  it('se abre en la ruta al vencer a Nimda, tras la torre apagada (T-097), y no antes; el aviso de beta pasa a salir tras vencerlo a el', () => {
+  it('se abre en la ruta al vencer a Nimda, tras la torre apagada (T-097), y no antes; detras viene el de Blaster (T-110)', () => {
     expect(isOutbreakOpen(SASSER, BEFORE.filter((id) => id !== 'nimda'))).toBe(false);
     expect(isOutbreakOpen(SASSER, BEFORE)).toBe(true);
     expect(routeStops(BEFORE).slice(-5)).toEqual([
       { kind: 'outbreak', id: 'nimda', standing: 'defeated', current: false },
       { kind: 'tower', act: 'journey' },
       { kind: 'outbreak', id: SASSER, standing: 'open', current: true },
-      { kind: 'soon', number: 11 },
+      { kind: 'outbreak', id: 'blaster', standing: 'locked', current: false },
       { kind: 'final', act: 'city', towers: 2 },
     ]);
-    expect(routeStops([...BEFORE, SASSER]).slice(-3)).toEqual([
+    expect(routeStops([...BEFORE, SASSER]).slice(-4)).toEqual([
       { kind: 'outbreak', id: SASSER, standing: 'defeated', current: false },
-      { kind: 'soon', number: 11 },
+      { kind: 'outbreak', id: 'blaster', standing: 'open', current: true },
+      { kind: 'soon', number: 12 },
       { kind: 'final', act: 'city', towers: 2 },
     ]);
-    expect(lastOutbreak()).toBe(SASSER);
-    expect([reachedEnd(BEFORE), reachedEnd([...BEFORE, SASSER])]).toEqual([false, true]);
+    expect(lastOutbreak()).toBe('blaster');
+    expect(reachedEnd([...BEFORE, SASSER])).toBe(false);
   });
 
   it('empieza con 700 monedas, lo presenta Ada y trae todo lo de los anteriores, sin nada nuevo', () => {

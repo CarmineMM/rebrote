@@ -63,6 +63,10 @@ import { DEVICE_LOADOUT, caltropsMove, wheelMove } from './deviceBot';
 import { isDoorOpen } from '../core/doors';
 import { pushDoors, savesForDoors } from './doorBot';
 import { GRENADE_LOADOUT, grenadeMove } from './rebootBot';
+import { roofWall } from './roofBot';
+import { seeded } from './seeded';
+
+export { seeded };
 
 export interface BotStyle {
   readonly name: string;
@@ -112,6 +116,8 @@ export interface BotStyle {
   readonly pushDoors?: boolean;
   /** Brote 10 (T-100): trae la granada y la lanza mientras Sasser cuenta o la guarda para cuando se levanten (`rebootBot.ts`). */
   readonly grenade?: 'now' | 'save' | 'cancel';
+  /** Brote 11 (T-110): al ver la linea de luz de Blaster, un muro delante de su blanco (`roofBot.ts`). */
+  readonly answersRoof?: boolean;
   /** Mira lo que pasa en las rondas: la simulacion de Sasser cuenta asi sus reinicios (T-101). */
   readonly watch?: (event: RoundEvent) => void;
 }
@@ -561,6 +567,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
     (match) => (style.grenade ? grenadeMove(match, style.grenade) : null),
     ...(style.ebbIce ? [(match: MatchState) => ebbIce(match, ownWallColumn(style) + 1)] : []),
     ...(style.pushDoors ? [(match: MatchState) => pushDoors(match, style.cannons)] : []),
+    (match) => (style.answersRoof ? roofWall(match, ownWallColumn(style)) : null),
     glowUproot,
     dodgeStatue(style),
     statueDoor(style),
@@ -644,17 +651,6 @@ export interface SimResult {
   /** Brote 8 (T-087): de cada ronda jugada, los ms de ataque con la sobrecarga encendida y lo mas llena que estuvo la barra. */
   readonly overloadMs: readonly number[];
   readonly fullest: readonly number[];
-}
-
-/** Aleatorio con semilla (mulberry32): cada partida se puede repetir. */
-export function seeded(seed: number): () => number {
-  let s = seed | 0;
-  return () => {
-    s = (s + 0x6d2b79f5) | 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 /** Agujero por el que salen los enemigos (`SCENERY.holeX` de la vista, sin importarla). */

@@ -18,19 +18,25 @@ export const GEARS = {
   replayPercent: 20,
   /** Repetir un brote ya vencido nunca da menos. */
   replayMin: 1,
-  /** Saldo maximo: con 5 cifras sobra (todo el Taller de hoy cuesta 590). */
+  /** Saldo maximo: con 5 cifras sobra (todo el Taller de hoy cuesta 1040). */
   maxBalance: 99_999,
 } as const;
 
 /**
  * Las mejoras de la ballesta en el Taller de Ada (T-073, EN-03 a EN-05, decididas por Carmine el 15 dic 2026): dos,
  * independientes, de 5 pasos cada una. El jugador las ve como niveles, del 1 al 6 (0.31.6), pero no llevan medallita ni el premio de cada 5 niveles.
- * `prices[i]` es lo que cuesta el paso `i + 1`, igual en las dos (590 todo). En cada mejora, `steps[i]` es lo que da el paso
+ * `prices[id][i]` es lo que cuesta el paso `i + 1` de cada una: la cuerda, 295, y el virote, 745 (1040 todo). Los dos ultimos del virote,
+ * los que mas dan, cuestan mas que los de la cuerda (0.37.6, Carmine, 26 dic 2026: 200 y 450; antes, 80 y 120). En cada mejora, `steps[i]` es lo que da el paso
  * `i + 1`; sin mejorar vale lo de `CROSSBOW`. Con todo, 816,7 de dano por segundo contra uno y
- * 1633,3 con la fila llena (T-106; antes, 233,3 y 466,7). PROVISIONAL: si rompe los brotes 5 y 6, se suben los precios de los pasos 4 y 5.
+ * 1633,3 con la fila llena (T-106; antes, 233,3 y 466,7). PROVISIONAL.
  */
 export const WORKSHOP = {
-  prices: [15, 30, 50, 80, 120],
+  prices: { cord: [15, 30, 50, 80, 120], bolt: [15, 30, 50, 200, 450] },
+  /**
+   * Lo que cuesta de mas montar una ballesta, en monedas de la partida, con cada mejora en su ultimo paso (0.37.8, Carmine, 26 dic 2026:
+   * los virotes dorados y la cuerda roja son mas caros). Se suman: con las dos, 150 mas (`crossbowCost`).
+   */
+  setUpExtra: { cord: 50, bolt: 100 },
   /** La cuerda: tiempo entre disparos de la ballesta, en ms (sin mejorar, 4000). */
   cord: [3600, 3200, 2800, 2300, 1800],
   /**

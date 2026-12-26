@@ -10,11 +10,13 @@
 import * as Phaser from 'phaser';
 import type { Cell } from '../core/board';
 import type { CannonCount, ElementType, Shooter } from '../core/plants';
+import { reducedMotion } from '../reducedMotion';
 import type { ScreenPoint } from './perspective';
 import { type Effects, mixColor } from './effects';
 import { entityDepth, perspective } from './layout';
 import { gardenTier } from './gardenArt';
 import { LevelGarden } from './levelGarden';
+import { NAP_SIZE, NAP_TEX } from './napArt';
 import { MEDAL_SPROUT, MEDAL_TIERS, medalTier, showsMedal, showsSprout } from './levelMedal';
 import { SHOOTER, type ShooterDesign } from './shooterShape';
 import { text } from '../../i18n';
@@ -40,6 +42,8 @@ export const PLANT_LOOK = {
   flakeEveryMs: 1100,
   /** Al subir de nivel (T-003): destellos dorados. Al cambiar de color la medallita, un anillo mas de su color. */
   levelUpColor: 0xffe36b,
+  /** Dormida por Blaster (T-110): cabeza caida hacia delante, mas ancha y mas baja, y respira despacio. */
+  asleep: { angle: 8, scaleX: 1.05, scaleY: 0.92, breath: 0.035, ms: 1900 },
 } as const;
 
 /** Colores de los efectos de cada variante: fogonazo del canon y destellos al fusionarse o infundirse. */
@@ -129,6 +133,9 @@ export class PlantView {
   private aura?: Phaser.Time.TimerEvent;
   private dimmed = false;
   private lifted = false;
+  /** Dormida (T-110), con su parpado sobre el ojo. */
+  private asleep = false;
+  private lid?: Phaser.GameObjects.Image;
   private flashTimer?: Phaser.Time.TimerEvent;
   private liftTween?: Phaser.Tweens.Tween;
 
@@ -251,6 +258,25 @@ export class PlantView {
     this.medal?.setTint(this.medalTint());
     this.medalSprout?.setTint(this.medalTint());
     this.garden.setTint(this.medalTint());
+  }
+
+  /** Dormida por Blaster (T-110): cierra el ojo, se le cae la cabeza y respira despacio. Al despertar, se endereza de un estiron. */
+  setAsleep(asleep: boolean): void {
+    if (this.asleep === asleep || !this.holder.active) return;
+    this.asleep = asleep;
+    this.lid?.destroy();
+    this.lid = undefined;
+    const eye = asleep ? this.design.eye?.(this.cannons) : undefined;
+    if (eye) {
+      const at = this.textureOffset(eye);
+      this.lid = this.scene.add.image(at.x, at.y, NAP_TEX.lid(shooterVariant(this.element))).setScale(this.scale * (eye.rx / NAP_SIZE.lid.eyeRx)).setTint(this.restingTint());
+      this.figure.addAt(this.lid, 1);
+    }
+    this.scene.tweens.killTweensOf(this.figure);
+    this.figure.setAlpha(this.lifted ? PLANT_LOOK.liftedAlpha : 1);
+    const { angle, scaleX, scaleY } = PLANT_LOOK.asleep;
+    const pose = asleep ? { angle, scaleX, scaleY, duration: 520, ease: 'Bounce.Out' } : { angle: 0, scaleX: 1, scaleY: 1, duration: 420, ease: 'Back.Out' };
+    this.scene.tweens.add({ targets: this.figure, ...pose, onComplete: () => this.breathe() });
   }
 
   /**
@@ -529,6 +555,11 @@ export class PlantView {
   }
 
   private breathe(): void {
+    if (this.asleep) {
+      const { scaleX, scaleY, breath, ms } = PLANT_LOOK.asleep;
+      if (!reducedMotion()) this.scene.tweens.add({ targets: this.figure, scaleX: scaleX + breath, scaleY: scaleY - breath, duration: ms, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+      return;
+    }
     this.scene.tweens.add({
       targets: this.figure,
       scaleX: 1.03,

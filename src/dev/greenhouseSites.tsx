@@ -35,7 +35,7 @@ export function useMockup(setup: MockSetup) {
     site === 'lab' ? (
       <PattyLab progress={progress} art={nursery} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} />
     ) : site === 'workshop' ? (
-      <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} onBuild={lab.buildDevice} onUpgradeDevice={lab.upgradeDevice} />
+      <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} onMaxed={() => {}} onBuild={lab.buildDevice} onUpgradeDevice={lab.upgradeDevice} />
     ) : (
       <RefugePanel progress={progress} adjust={adjust} basket={basket} onCollect={() => setBasket(0)} />
     );

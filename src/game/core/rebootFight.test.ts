@@ -41,10 +41,10 @@ const counting = (boss: Partial<Enemy> = {}, cancels = 0): MatchState => round(f
 const withFallen = (state = counting()): MatchState => stepCombat(put(state, 'capper', 0, 5, dying()), 16).state;
 
 describe('Sasser (SS-06 a SS-08)', () => {
-  it('es un jefe: 45 000 de vida, 0,05 casillas por segundo y el mordisco de un Lid de nivel 1', () => {
+  it('es un jefe: 58 500 de vida (0.37.7, Carmine), 0,05 casillas por segundo y el mordisco de un Lid de nivel 1', () => {
     expect(isBoss('sasser')).toBe(true);
-    expect(ENEMIES.sasser).toMatchObject({ hp: 45_000, speed: 0.05, reward: 0 });
-    expect(FULL).toBeCloseTo(49_500);
+    expect(ENEMIES.sasser).toMatchObject({ hp: 58_500, speed: 0.05, reward: 0 });
+    expect(FULL).toBeCloseTo(64_350);
     expect(enemyDamage({ kind: 'sasser', level: 1 })).toBe(enemyDamage({ kind: 'lid', level: 1 }));
   });
 

@@ -70,10 +70,15 @@ export function isUpgradeStep(id: UpgradeId, value: unknown): value is number {
   return Number.isInteger(value) && (value as number) >= 0 && (value as number) <= upgradeSteps(id);
 }
 
-/** Lo que cuesta el paso `step` de cualquier mejora (del 1 al ultimo), en engranajes. */
-export function upgradeStepCost(step: number): number {
-  const price = WORKSHOP.prices[step - 1];
-  if (price === undefined) throw new Error(`No hay paso ${step} de mejora`);
+/** Lo que encarece montar una ballesta llevar la mejora `id` en el paso `step` (0.37.8): solo el ultimo, en monedas de la partida. */
+export function setUpExtra(id: UpgradeId, step: number): number {
+  return step >= upgradeSteps(id) ? WORKSHOP.setUpExtra[id] : 0;
+}
+
+/** Lo que cuesta el paso `step` de la mejora `id` (del 1 al ultimo), en engranajes. */
+export function upgradeStepCost(id: UpgradeId, step: number): number {
+  const price = WORKSHOP.prices[id][step - 1];
+  if (price === undefined) throw new Error(`No hay paso ${step} de la mejora ${id}`);
   return price;
 }
 
@@ -86,7 +91,7 @@ export function upgradeValue(id: UpgradeId, step: number): number {
 /** El siguiente paso de la mejora `id`: su numero y su precio. Null con todos comprados ("Al maximo"). */
 export function nextUpgradeStep(wallet: WorkshopWallet, id: UpgradeId): { step: number; cost: number } | null {
   const step = upgradeStep(wallet.upgrades, id) + 1;
-  return step > upgradeSteps(id) ? null : { step, cost: upgradeStepCost(step) };
+  return step > upgradeSteps(id) ? null : { step, cost: upgradeStepCost(id, step) };
 }
 
 /** Por que no se puede comprar el siguiente paso: ya estan todos o faltan engranajes. */
@@ -105,10 +110,9 @@ export function buyUpgrade<W extends WorkshopWallet>(wallet: W, id: UpgradeId): 
   return { ...wallet, gears: wallet.gears - next.cost, upgrades: { ...wallet.upgrades, [id]: next.step } };
 }
 
-/** Lo que cuesta el Taller entero: todos los pasos de todas las mejoras (590 con las dos de la ballesta). */
+/** Lo que cuesta el Taller entero: todos los pasos de todas las mejoras (1040 con las dos de la ballesta). */
 export function workshopTotal(): number {
-  const perUpgrade = WORKSHOP.prices.reduce((sum, price) => sum + price, 0);
-  return perUpgrade * UPGRADE_IDS.length;
+  return UPGRADE_IDS.reduce((total, id) => total + WORKSHOP.prices[id].reduce((sum, price) => sum + price, 0), 0);
 }
 
 // ---------------------------------------------------------------------------

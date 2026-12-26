@@ -167,6 +167,8 @@ El mismo guion y el mismo bot ("con área y 3 cañones"), con los reinicios de l
 
 ## Simulación con el jefe (T-101)
 
+Con sus 45.000 de vida de entonces. Desde la 0.37.7 tiene 58.500: la comparación, al final de esta sección.
+
 El brote entero (`src/game/sim/sasser.sim.ts`), con el mismo bot y 24 partidas por caso. El bot no apunta a Sasser: lo que cancela, lo cancela de rebote. La segunda fila de cada nivel lleva además una granada de nivel 5 que solo tira si con ella cancela.
 
 | Nivel base | Granada | Ganadas | Pelea ganada | Cuentas canceladas y cumplidas |
@@ -185,6 +187,17 @@ El brote entero (`src/game/sim/sasser.sim.ts`), con el mismo bot y 24 partidas p
 - **Con el 7 y el 8 la pelea es corta.** Se deja así: la task no quiere subirle la vida sin límite.
 - **La granada para cancelar acorta la pelea, no gana partidas.** Con nivel base 6 deja pasar 0,3 cuentas en vez de 0,9 y ahorra 10 s. Donde sí gana partidas es en la ronda 7, guardada hasta que se levantan: 22 de 24 con nivel base 5.
 - **Subir el precio no cambia quién gana.** Con 4000, 5000 y 6000 la primera vez, las victorias son las mismas en los niveles 5, 6 y 7. Con 5000, el nivel base 5 cancela 0,7 en vez de 1,7; con 6000, el 6 cancela 1 en vez de 1,8. Se queda en 3000 hasta jugarlo.
+
+**Un 30 % más de vida (0.37.7, Carmine, 26 dic 2026).** Anda muy despacio y se quiso compensar con vida: de 45.000 a 58.500 (64.350 con la fuerza de todos). La velocidad y lo demás no cambian. Las mismas partidas, sin inventos:
+
+| Nivel base | Ganadas, antes y ahora | Pelea ganada, antes y ahora | Cuentas canceladas, antes y ahora |
+|---|---|---|---|
+| 5 | 16 y 16 de 24 | 137 y 160 s | 1,7 y 2,2 |
+| 6 | 24 y 24 de 24 | 91 y 107 s | 1,8 y 2,8 |
+| 7 | 24 y 24 de 24 | 55 y 67 s | 2 y 2,3 |
+| 8 | 24 y 24 de 24 | 36 y 50 s | 1 y 2 |
+
+La pelea dura más y el jugador ve una cuenta más, pero no cambia quién gana: con nivel base 5 se pierde antes de la pelea o ante su escolta, no por la vida del jefe.
 
 ## Historia
 

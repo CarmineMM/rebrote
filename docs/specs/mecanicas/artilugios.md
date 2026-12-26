@@ -25,7 +25,7 @@ Decisiones BA-01 a BA-10 cerradas por Carmine el 13 dic 2026, con la recomendaci
 
 | Dato | Ballesta (BA-02) | Para comparar |
 |---|---|---|
-| Precio | 150 | Disparadora 100, escudo 150 |
+| Precio | 150; con el virote o la cuerda al máximo, más (abajo) | Disparadora 100, escudo 150 |
 | Vida | 300 | Disparadora de nivel 1: 300 |
 | Daño del virote | 50 al primero; 16,7 (un tercio) a cada uno de los 3 siguientes | Bala de nivel 1: 20; de nivel 5: 75,5 |
 | Recarga | 4 s (2,4 s hasta T-070) | Disparadora: 1,4 s (1,23 s en el nivel 5) |
@@ -46,10 +46,11 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 | Virote (daño al primero) | 50 | 90 | 162 | 292 | 525 | 1470 |
 
 - **Lo que sube el virote** (T-106, decidido por Carmine el 25 dic 2026): cada paso, un 80 % sobre el anterior, y el 5, un 180 %, en compuesto como las disparadoras (antes, un 45 % y un 90 %, hasta 420, desde 0.30.22; y 15 más por paso, hasta 125, al principio). La cadencia no cambia.
-- **Precio de cada paso** (EN-05): 15, 30, 50, 80 y 120 engranajes, igual en las dos; 590 todo el Taller.
-- **Los de detrás** siguen llevándose un tercio del daño del virote (con el virote entero, 490), y sigue atravesando a 3. Montarla cuesta lo mismo y tiene la misma vida.
+- **Precio de cada paso** (EN-05): 15, 30 y 50 engranajes los tres primeros, igual en las dos. Los dos últimos, 80 y 120 en la cuerda y 200 y 450 en el virote (0.37.6, Carmine, 26 dic 2026; antes, 80 y 120 también). 1040 todo el Taller.
+- **Los de detrás** siguen llevándose un tercio del daño del virote (con el virote entero, 490), y sigue atravesando a 3. Tiene la misma vida.
+- **Al máximo, montarla cuesta más** (0.37.8, Carmine, 26 dic 2026): con el virote en su último nivel, 100 monedas más (250), y con la cuerda en el suyo, 50 más (200); con las dos, 300. Los niveles de antes no la encarecen. Los números van en `WORKSHOP.setUpExtra` y el precio lo da `crossbowCost`; desmontarla devuelve la mitad de lo que costó. El Taller lo avisa en la chapa antes de comprar ese nivel ("pasará de 150 a 250 monedas") y Ada lo cuenta nada más comprarlo: esos virotes y esa cuerda son más caros.
 - **Se copian a la partida al empezarla** (EN-09), también al rejugar brotes anteriores (regla 15). Con el Taller cerrado, la ballesta es la de siempre.
-- **Se nota en la ballesta** (EN-07), en el tablero y en la foto de su ficha: la cuerda es más gruesa y pasa de crema a coral, trenzada desde el paso 2 y con remates de latón en el 5; la punta del virote crece, con aletas desde el paso 2, de latón a cobre (pasos 3 y 4) y a oro (5), con un lazo coral desde el 4 y un brillo en el 5. La cuerda se tensa durante toda la recarga, sea de 4 s o de 1,8 s.
+- **Se nota en la ballesta** (EN-07), en el tablero y en la foto de su ficha: la cuerda es más gruesa y pasa de crema a coral, trenzada desde el paso 2, y en el 5 es roja del todo, con remates de latón (0.37.8); la punta del virote crece, con aletas desde el paso 2, de latón a cobre (pasos 3 y 4) y a oro (5), con un lazo coral desde el 4 y un brillo en el 5. En el 5 el virote entero es dorado, con plumas de marfil, y al volar deja la estela de oro (0.37.8). La carta de la ballesta y los dibujos del Taller toman los mismos colores. La cuerda se tensa durante toda la recarga, sea de 4 s o de 1,8 s.
 - **Su panel y su ficha** dicen "Cuerda nivel 3 · Virote nivel 2" y los números de verdad (daño, lo que atraviesa y cadencia). Sin mejorar, las dos van en el nivel 1. Hasta 0.31.6 decían "Cuerda 2 de 5", que parecía que tuviera varias cuerdas o varios disparos (Carmine, 21 dic 2026).
 - **Con todo comprado** hace 816,7 de daño por segundo contra un enemigo y 1633 con la fila llena (T-106; antes, 233,3 y 466,7): entre una disparadora de nivel 10 (447,3) y una de nivel 15 (3176). La simulación, en `../10-taller-y-refugio.md`.
 

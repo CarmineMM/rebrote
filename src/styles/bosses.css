@@ -479,6 +479,45 @@
 .boss-bar.is-sasser.is-reboot-count .boss-face::after { background: var(--lamp); box-shadow: 10px 0 0 var(--lamp), 0 0 6px var(--lamp); animation: none; }
 @media (max-height: 560px) { .boss-cancel { height: 8px; } .boss-cancel-off { width: 14px; height: 14px; margin-top: -7px; right: -9px; } }
 
+/* ---------- Blaster (T-110): el tejado de noche y el azul de su piel. Debajo, su linea de luz mientras apunta ---------- */
+.round-info.is-boss-blaster .round-seed.is-boss {
+  border-radius: 50%; background: radial-gradient(circle at 50% 45%, #6f7896 0 26%, #2a3157 30% 58%, #6f7896 62%); border-color: #14183a;
+}
+.round-info.is-boss-blaster .round-seed.is-boss.is-current { background: radial-gradient(circle at 50% 45%, #fff3ea 0 20%, #ff5a3c 26% 46%, #24346f 50% 62%, #e0803a 66%); border-color: #14183a; box-shadow: 0 0 7px rgba(255, 90, 60, 0.85); }
+.round-info.is-boss-blaster .round-seed.is-boss.is-done { background: radial-gradient(circle at 35% 30%, #fff6c0, #ffd23f 55%, #d1920f); border-color: #6b4505; box-shadow: none; }
+.boss-bar.is-blaster {
+  --boss-edge: #5f7fe0; --boss-light: #dce7ff; --boss-mid: #4a74e6; --boss-dark: #213a94; --beam: #ff5a3c;
+  background: linear-gradient(180deg, rgba(36, 52, 111, 0.95), rgba(17, 26, 63, 0.95));
+  transition: border-color 0.3s, box-shadow 0.3s, filter 0.3s;
+}
+.boss-bar.is-blaster .boss-label strong { color: #ffe3d2; text-shadow: 0 2px 0 #14183a; }
+.boss-bar.is-blaster .boss-phase { color: #c6d6ff; font-weight: 800; }
+.boss-bar.is-blaster.is-enraged { --boss-edge: #ff8a5c; --boss-mid: #7a62e8; --boss-dark: #3a2a94; animation: boss-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+/* Escondido: se apaga. No le llega nada. */
+.boss-bar.is-blaster.is-roof-hidden { filter: saturate(0.4) brightness(0.8); }
+/* A la vista: es el momento de pegarle. */
+.boss-bar.is-blaster.is-roof-aiming, .boss-bar.is-blaster.is-roof-spent { --boss-edge: var(--beam); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 90, 60, 0.5); }
+.boss-bar.is-blaster.is-roof-aiming .boss-phase, .boss-bar.is-blaster.is-roof-spent .boss-phase { color: #ffc3ae; }
+.boss-aim { display: grid; gap: 2px; margin: 3px 0 0; }
+.boss-aim-wire { position: relative; height: 5px; border-radius: 999px; background: rgba(198, 214, 255, 0.16); overflow: hidden; }
+.boss-aim-wire.is-lit::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--beam), #ffd0a8); animation: boss-aim var(--aim) linear both;
+}
+@keyframes boss-aim { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.app.is-paused .boss-aim-wire::before { animation-play-state: paused; }
+/* Cara en miniatura: el gusano azul con su gorra y el catalejo de laton en un ojo. */
+.boss-bar.is-blaster .boss-face { width: 32px; height: 30px; border-radius: 50%; border-color: #14183a; background: radial-gradient(circle at 36% 38%, #a9c8ff, #4a74e6 55%, #213a94); }
+.boss-bar.is-blaster .boss-face::before {
+  inset: -6px auto auto -7px; width: 38px; height: 28px; border-radius: 0;
+  background:
+    radial-gradient(circle at 11px 21px, #aef0ff 2.6px, #14183a 3px 3.8px, #eab543 4.2px 6px, #14183a 6.4px 7px, transparent 7.4px),
+    radial-gradient(ellipse 14px 9px at 22px 10px, #e0803a 92%, #14183a 94% 99%, transparent), linear-gradient(#14183a, #14183a) 1px 9px / 16px 4px no-repeat;
+}
+.boss-bar.is-blaster .boss-face::after { top: 13px; left: 18px; width: 5px; height: 6px; border-radius: 50%; background: #ffffff; animation: boss-blink 3.8s steps(1) infinite; }
+.boss-bar.is-blaster.is-roof-hidden .boss-face::after { height: 2px; animation: none; }
+@media (max-height: 560px) { .boss-aim { margin-top: 2px; } .boss-aim-wire { height: 4px; } }
+
 /* ---------- Sobrecarga (T-042): medidor de memoria de una maquina de 1988, bajo la ronda, en el brote 4 ---------- */
 .overload-bar {
   --overload-color: #39ff88;

@@ -21,6 +21,7 @@ import { CHERNOBYL_TEX } from './chernobylTextures';
 import { codeRedPieces } from './codeRedPortrait';
 import { nimdaPieces } from './nimdaPortrait';
 import { sasserPieces } from './sasserPortrait';
+import { blasterPieces } from './blasterPortrait';
 import { cityPieces } from './cityTroops/cityPortrait';
 import { CITY_LOOK } from './cityTroops/cityTroopView';
 import { isCityKind } from './cityTroops/kinds';
@@ -453,6 +454,7 @@ export function piecesFor(subject: PortraitSubject): Piece[] {
   if (subject.enemy === 'codeRed') return codeRedPieces(subject.enraged);
   if (subject.enemy === 'nimda') return nimdaPieces(subject.enraged);
   if (subject.enemy === 'sasser') return sasserPieces(subject.enraged);
+  if (subject.enemy === 'blaster') return blasterPieces(subject.enraged);
   if (isCityKind(subject.enemy)) return [...enemyBackdrop(subject, CITY_LOOK.streak), ...cityPieces(subject.enemy, subject.level)];
   return isBugKind(subject.enemy) ? bugPieces(subject, subject.enemy) : wormPieces(subject, subject.enemy);
 }

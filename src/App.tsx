@@ -626,6 +626,7 @@ export function App() {
                 <Card
                   card={id}
                   label={t.hud.cardNames[id]}
+                  upgrades={round?.upgrades}
                   balance={balance}
                   selected={selected === id}
                   preview={id !== 'shooter' && preview?.card === id ? preview : null}

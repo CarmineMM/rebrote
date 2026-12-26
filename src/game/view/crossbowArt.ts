@@ -16,6 +16,7 @@
  */
 import {
   BOLT,
+  BOLT_TIPS,
   CROSSBOW_COLORS,
   CROSSBOW_SIZE,
   LATCH,
@@ -28,6 +29,7 @@ import {
   paintSlider,
   paintString,
   paintTiller,
+  stepStyle,
 } from './crossbowKit';
 import { CROSSBOW_DESIGNS, CROSSBOW_MOUNTS, type CrossbowDesign } from './crossbowDesigns';
 import { upgradeStep, type Upgrades } from '../core/workshop';
@@ -108,8 +110,10 @@ export function paintBolt(ctx: Ctx, _w: number, h: number, step = 0): void {
     [5, 6, 0.5],
   ] as const) {
     const g = ctx.createLinearGradient(from, 0, nockX + 2, 0);
-    g.addColorStop(0, 'rgba(255, 246, 220, 0)');
-    g.addColorStop(1, `rgba(255, 246, 220, ${alpha})`);
+    // Dorado (el ultimo paso, 0.37.8), deja la estela de oro.
+    const trail = stepStyle(BOLT_TIPS, step).gilded ? '255, 210, 63' : '255, 246, 220';
+    g.addColorStop(0, `rgba(${trail}, 0)`);
+    g.addColorStop(1, `rgba(${trail}, ${alpha})`);
     ctx.beginPath();
     ctx.moveTo(from + 2, cy + dy);
     ctx.lineTo(nockX + 2, cy + dy * 0.6);

@@ -16,7 +16,7 @@ import {
   paintCrossbow,
   paintPierceFlash,
 } from './crossbowArt';
-import { BOLT_TIPS, CORD_STYLES } from './crossbowKit';
+import { BOLT_TIPS, CORD_STYLES, CROSSBOW_COLORS, IVORY } from './crossbowKit';
 
 /** Pinta con el lienzo que escribe SVG (T-028): devuelve el dibujo y lo que ocupa, sin DOM. */
 function paint(painter: (ctx: Ctx) => void) {
@@ -147,6 +147,19 @@ describe('ballesta con las mejoras del Taller de Ada (T-073, EN-07)', () => {
     expect(new Set(STEPS.map((cord) => look({ cord, bolt: 0 }).svg)).size).toBe(STEPS.length);
     expect(new Set(STEPS.map((bolt) => look({ cord: 0, bolt }).svg)).size).toBe(STEPS.length);
     expect(new Set(STEPS.map((step) => paint((ctx) => paintBolt(ctx, BOLT_SIZE.width, BOLT_SIZE.height, step)).svg)).size).toBe(STEPS.length);
+  });
+
+  it('al maximo (0.37.8, Carmine), el virote entero es dorado y la cuerda, roja: ni madera ni coral', () => {
+    const bolts = STEPS.map((step) => paint((ctx) => paintBolt(ctx, BOLT_SIZE.width, BOLT_SIZE.height, step)).svg);
+    const wood = CROSSBOW_COLORS.paleWood.fill[1];
+    STEPS.forEach((step) => {
+      expect(bolts[step].includes(wood), `madera ${step}`).toBe(step < 5);
+      expect(bolts[step].includes(IVORY.fill[1]), `plumas de marfil ${step}`).toBe(step === 5);
+      expect(BOLT_TIPS[step].gilded).toBe(step === 5);
+    });
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(CORD_STYLES[5].color.slice(i, i + 2), 16));
+    expect(r).toBeGreaterThan(200);
+    expect(Math.max(g, b)).toBeLessThan(80);
   });
 
   it('cargada, con cualquier punta, llega justo a la boca', () => {

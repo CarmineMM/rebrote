@@ -29,10 +29,11 @@ import { NO_JOBS, isJobs, type Jobs } from './refuge';
 import { NO_RESEARCH, healingOf, isResearchList, startingCoins, type ResearchId } from './research';
 import type { Throttle } from './throttle';
 import { longestBoost, type Boost } from './boost';
+import { awake } from './nap';
 import type { BoxerHelp } from './boxerHelp';
 import { NO_RUNNERS, type Runners } from './runners';
 import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
-import { createCrossbow, gadgetMaxHp, isGadgetKind, type Bolt, type Crossbow, type GadgetKind } from './gadgets';
+import { createCrossbow, crossbowCost, gadgetMaxHp, isGadgetKind, type Bolt, type Crossbow, type GadgetKind } from './gadgets';
 import { loadoutSlots, type CarriedPower, type PowerSlot } from './powers';
 import { createRound, infuseFeature, isUnlocked, levelCap, levelCapRaisedAfter, sowFeature, type Feature, type RoundState } from './rounds';
 import { newMatchSeeds, type MatchSeeds } from './seeds';
@@ -62,6 +63,8 @@ export interface Plant {
   readonly spent: number;
   /** El impulso de recolocar con nivel (T-105), mientras dura. */
   readonly boost?: Boost;
+  /** Dormida por Blaster (T-110, `nap.ts`): lo que le queda. */
+  readonly napMs?: number;
 }
 
 /**
@@ -267,9 +270,9 @@ export function cardElement(card: CardId): ElementType | null {
   return card === 'shooter' || isGadgetKind(card) ? null : card;
 }
 
-/** Precio de la carta en el HUD: sembrarla en una casilla vacia, o infundir una disparadora de un canon. */
-export function cardCost(card: CardId): number {
-  return COSTS[card];
+/** Precio de la carta en el HUD: sembrarla en una casilla vacia, o infundir una disparadora de un canon. La ballesta, segun sus mejoras. */
+export function cardCost(card: CardId, upgrades: Upgrades): number {
+  return card === 'crossbow' ? crossbowCost(upgrades) : COSTS[card];
 }
 
 export function canAfford(balance: number, cost: number): boolean {
@@ -373,12 +376,12 @@ function healedHp(hp: number, maxHp: number, heal: number): number {
  * T-024), conserva la proporcion de vida que tenia: una a media vida queda a media vida. El fuego y el hielo no cambian
  * la vida. Lo gastado en ella (T-046) sube un elemento por canon (`infusionCost`), con la carta o arrastrando una mina o un
  * muro: lo arrastrado costo un elemento al sembrarlo y se pagan los que faltan. `heal`, lo que cura ademas la pasiva
- * investigada (T-105, `healingOf`), en fraccion de su vida entera nueva.
+ * investigada (T-105, `healingOf`), en fraccion de su vida entera nueva. Si dormia (T-110), se despierta.
  */
 export function infusedPlant(plant: Plant, element: ElementType, heal = 0): Plant {
   const shooter = infuse(plant.shooter, element);
   const hp = (plant.hp * plantMaxHp(shooter)) / plantMaxHp(plant.shooter);
-  return { ...plant, shooter, hp: healedHp(hp, plantMaxHp(shooter), heal), spent: plant.spent + infusionCost(plant.shooter, element) };
+  return { ...awake(plant), shooter, hp: healedHp(hp, plantMaxHp(shooter), heal), spent: plant.spent + infusionCost(plant.shooter, element) };
 }
 
 /**
@@ -407,7 +410,7 @@ export interface CardPlay {
  * antes que infundirlo). Sobre un artilugio no se juega nada: ni se infunde ni se fusiona (BA-05).
  */
 export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay {
-  const sow = (blocker: PlayBlocker | null): CardPlay => ({ action: 'sow', cost: cardCost(card), multiplier: 1, blocker });
+  const sow = (blocker: PlayBlocker | null): CardPlay => ({ action: 'sow', cost: cardCost(card, state.upgrades), multiplier: 1, blocker });
   if (!isOnBoard(cell)) return sow('off-board');
   // El jefe que espera en el tablero (la estatua de Michelangelo, T-056; Melissa, T-065) ocupa su casilla: ahi no se siembra.
   if (statueBlocks(state, cell)) return sow('occupied');
@@ -420,7 +423,7 @@ export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay 
   const sown = sownAt(state, cell);
   if (!sown) {
     if (!isUnlocked(state, sowFeature(card))) return sow('locked');
-    return sow(canAfford(state.balance, cardCost(card)) ? null : 'insufficient-funds');
+    return sow(canAfford(state.balance, cardCost(card, state.upgrades)) ? null : 'insufficient-funds');
   }
   const element = cardElement(card);
   if (!element || sown.kind !== 'shooter') return sow('occupied');
@@ -600,6 +603,7 @@ export function fusionTargets(state: MatchState, from: Cell): Cell[] {
  * se conserva la proporcion. Conserva la recarga del destino, que no se mueve de su casilla. Lo gastado es lo de las dos
  * (T-046, AR-02), aunque se quede con el nivel mas bajo. `heal`, lo que cura ademas la pasiva investigada (T-105,
  * `healingOf`), en fraccion de su vida entera. Si alguna iba impulsada por recolocar, sigue el impulso que mas dure.
+ * Queda despierta (T-110).
  */
 export function fusedPlant(source: Plant, target: Plant, heal = 0): Plant {
   const shooter = fuse(source.shooter, target.shooter);
@@ -686,7 +690,7 @@ export function levelUpPlant(state: MatchState, cell: Cell): MatchState {
   const plant = plantAt(state, cell) as Plant;
   const shooter = levelUp(plant.shooter);
   const leveled: Plant = {
-    ...plant,
+    ...awake(plant),
     shooter,
     hp: (plant.hp * plantMaxHp(shooter)) / plantMaxHp(plant.shooter),
     spent: plant.spent + offer.cost,
@@ -699,12 +703,12 @@ export function levelUpPlant(state: MatchState, cell: Cell): MatchState {
 
 /**
  * Moneda gastada en lo sembrado (T-046): lo de la disparadora (`Plant.spent`) o lo que cuesta un muro o una ballesta (T-064,
- * BA-04), que no cambia (AR-04). Null en lo que no se arranca: las minas, que se gastan solas o se arrastran para infundir,
+ * BA-04) con las mejoras de la partida, que no cambia en ella (AR-04). Null en lo que no se arranca: las minas, que se gastan solas o se arrastran para infundir,
  * y el muro de hielo del invento.
  */
-export function sownSpent(sown: Sown): number | null {
+export function sownSpent(sown: Sown, upgrades: Upgrades): number | null {
   if (sown.kind === 'shooter') return sown.spent;
-  if (sown.kind === 'crossbow') return COSTS.crossbow;
+  if (sown.kind === 'crossbow') return crossbowCost(upgrades);
   return sown.kind === 'wall' ? COSTS.shield : null;
 }
 
@@ -721,7 +725,7 @@ export function refundOf(spent: number): number {
 export function uprootRefund(state: MatchState, cell: Cell): number | null {
   if (!isUnlocked(state, 'uproot')) return null;
   const sown = sownAt(state, cell);
-  const spent = sown ? sownSpent(sown) : null;
+  const spent = sown ? sownSpent(sown, state.upgrades) : null;
   return spent === null ? null : refundOf(spent);
 }
 

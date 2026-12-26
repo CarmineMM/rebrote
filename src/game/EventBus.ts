@@ -11,6 +11,7 @@ import type { OutbreakId } from './core/outbreaks';
 import type { ElementType } from './core/plants';
 import type { CarriedPower, PowerBlocker, PowerId } from './core/powers';
 import type { RebootFightStage } from './core/rebootFight';
+import type { PerchStage } from './core/roofFight';
 import type { RoundPhase } from './core/rounds';
 import type { RunnerGift } from './core/runners';
 import type { SeedPayout } from './core/seeds';
@@ -290,6 +291,8 @@ export interface PlantPanel {
    * lo demas.
    */
   upgradeLevels: { cord: number; bolt: number } | null;
+  /** Dormida por Blaster (T-110): los segundos de ataque que le quedan, hacia arriba. Null si esta despierta. */
+  napSeconds: number | null;
   /**
    * Donde se apoya el panel: sobre la cabeza de la planta, o bajo sus pies si arriba no cabe; si tampoco (un movil en
    * horizontal, en las filas de abajo), a la altura de su cuerpo, a su derecha o a su izquierda.
@@ -310,7 +313,7 @@ export interface SeedSummary {
 }
 
 export interface LossInfo {
-  /** El Creeper cruzo el jardin (T-008): se pierde aunque queden vidas. */
+  /** Se perdio por el jefe: cruzo el jardin (T-008), y entonces se pierde aunque queden vidas, o es Blaster, que no cruza (T-110, `lostToBossOf`). */
   byBoss: boolean;
   seeds: SeedSummary;
 }
@@ -369,6 +372,8 @@ export interface BossInfo {
    * `hud.ts`; fuera de la cuenta, 0). Null si el jefe no reinicia.
    */
   reboot: { stage: RebootFightStage; cancel: number } | null;
+  /** Blaster (T-110): escondido, apuntando o recien disparado, y a cuantas piezas apunta. Null si el jefe no pelea desde las azoteas. */
+  roof: { stage: PerchStage; targets: number } | null;
 }
 
 /**
@@ -399,6 +404,8 @@ export interface RoundInfo {
   cards: CardId[];
   /** Los efectos que ahora no le hacen nada a los enemigos (T-088); con la marea de Code Red baja (T-089), ninguno. */
   immune: readonly StatusEffect[];
+  /** Las mejoras del Taller con que se juega: de ellas sale lo que cuesta la carta de la ballesta (`cardCost`, 0.37.8). */
+  upgrades: Upgrades;
   /** Elementos que ya se pueden infundir (el fuego se siembra solo una ronda antes de poder infundirlo). */
   infusable: ElementType[];
   /** Aviso de una linea con el concepto nuevo de la ronda. */
@@ -486,6 +493,8 @@ export type InfoTone =
   | 'nimda'
   // Sasser (T-101): el ambar de sus farolillos sobre la noche.
   | 'sasser'
+  // Blaster (T-110): el rojo de su linea de luz sobre la teja.
+  | 'blaster'
   // Muro de hielo del poder (T-021).
   | 'iceWall'
   // Los abrojos de Ada (T-081): la chapa de sus estrellas.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, WORKSHOP } from '../config/balance';
-import { boltDamage, crossbowStats } from './gadgets';
+import { boltDamage, crossbowCost, crossbowStats } from './gadgets';
 import {
   buildBlocker,
   buildDevice,
@@ -11,6 +11,7 @@ import {
   nextDeviceLevel,
   upgradeDevice,
   sanitizeDevices,
+  setUpExtra,
   type DeviceWallet,
   hasUpgrades,
   isUpgrades,
@@ -54,18 +55,17 @@ describe('Taller de Ada: las mejoras de la ballesta (EN-03, EN-04)', () => {
   });
 
   it('cada lista de pasos va con su lista de precios', () => {
-    expect(WORKSHOP.cord).toHaveLength(WORKSHOP.prices.length);
-    expect(WORKSHOP.bolt).toHaveLength(WORKSHOP.prices.length);
+    for (const id of UPGRADE_IDS) expect(WORKSHOP[id]).toHaveLength(WORKSHOP.prices[id].length);
   });
 });
 
 describe('Taller de Ada: los precios (EN-05)', () => {
-  it('15, 30, 50, 80 y 120 engranajes cada paso, igual en las dos: 590 todo el Taller', () => {
-    expect(WORKSHOP.prices).toEqual([15, 30, 50, 80, 120]);
+  it('15, 30 y 50 engranajes los tres primeros pasos; los dos ultimos, 80 y 120 la cuerda y 200 y 450 el virote (0.37.6, Carmine): 1040 todo', () => {
+    expect(WORKSHOP.prices).toEqual({ cord: [15, 30, 50, 80, 120], bolt: [15, 30, 50, 200, 450] });
     for (const id of UPGRADE_IDS) {
-      expect([0, 1, 2, 3, 4].map((step) => nextUpgradeStep(wallet(0, { [id]: step }), id)?.cost)).toEqual(WORKSHOP.prices);
+      expect([0, 1, 2, 3, 4].map((step) => nextUpgradeStep(wallet(0, { [id]: step }), id)?.cost)).toEqual(WORKSHOP.prices[id]);
     }
-    expect(workshopTotal()).toBe(590);
+    expect(workshopTotal()).toBe(1040);
   });
 
   it('mejorar cuesta el precio del siguiente paso y lo apunta', () => {
@@ -88,7 +88,7 @@ describe('Taller de Ada: los precios (EN-05)', () => {
     expect(upgradeBlocker(full, 'bolt')).toBeNull();
   });
 
-  it('comprar todo cuesta justo 590 y deja las dos al maximo', () => {
+  it('comprar todo cuesta justo 1040 y deja las dos al maximo', () => {
     let current = wallet(workshopTotal());
     for (const id of UPGRADE_IDS) for (let i = 0; i < upgradeSteps(id); i++) current = buyUpgrade(current, id);
     expect(current).toEqual(wallet(0, { cord: 5, bolt: 5 }));
@@ -104,6 +104,21 @@ describe('Taller de Ada: los precios (EN-05)', () => {
     const before = wallet(100, { bolt: 2 });
     buyUpgrade(before, 'bolt');
     expect(before).toEqual(wallet(100, { bolt: 2 }));
+  });
+});
+
+describe('Taller de Ada: el ultimo nivel encarece montar la ballesta (0.37.8, Carmine)', () => {
+  it('el virote, 100 monedas mas; la cuerda, 50; los niveles de antes, nada', () => {
+    expect([0, 1, 2, 3, 4, 5].map((step) => setUpExtra('bolt', step))).toEqual([0, 0, 0, 0, 0, 100]);
+    expect([0, 1, 2, 3, 4, 5].map((step) => setUpExtra('cord', step))).toEqual([0, 0, 0, 0, 0, 50]);
+  });
+
+  it('150 de siempre, 250 con el virote al maximo, 200 con la cuerda y 300 con las dos', () => {
+    expect(crossbowCost(NO_UPGRADES)).toBe(CROSSBOW.cost);
+    expect(crossbowCost({ cord: 4, bolt: 4 })).toBe(150);
+    expect(crossbowCost({ bolt: 5 })).toBe(250);
+    expect(crossbowCost({ cord: 5, bolt: 4 })).toBe(200);
+    expect(crossbowCost({ cord: 5, bolt: 5 })).toBe(300);
   });
 });
 
@@ -179,7 +194,7 @@ describe('Taller de Ada: los ingenios (T-081)', () => {
   });
 
   it('se mejoran hasta el nivel 5: cada nivel cuesta lo que su paso de la ballesta (0.31.0)', () => {
-    expect(DEVICES).toMatchObject({ maxLevel: 5, levelPrices: WORKSHOP.prices.slice(1) });
+    expect(DEVICES).toMatchObject({ maxLevel: 5, levelPrices: WORKSHOP.prices.cord.slice(1) });
     let wallet = devices(300, { caltrops: 1 });
     expect(nextDeviceLevel(wallet, 'caltrops')).toEqual({ level: 2, cost: 30 });
     for (let level = 2; level <= 5; level++) wallet = upgradeDevice(wallet, 'caltrops');

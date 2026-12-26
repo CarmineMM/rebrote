@@ -469,8 +469,8 @@ export const ENEMIES = {
    */
   sasser: {
     reward: 0,
-    /** SS-08: 45 000; 49 500 con la fuerza de todos. */
-    hp: 45_000,
+    /** 58 500 (0.37.7, Carmine, 26 dic 2026: un 30 % mas, porque anda muy lento; en SS-08, 45 000); 64 350 con la fuerza de todos. */
+    hp: 58_500,
     /** SS-08: casillas por segundo, y solo entre cuenta y cuenta. */
     speed: 0.05,
     attack: 'bite',
@@ -480,6 +480,24 @@ export const ENEMIES = {
     firstBiteMs: 600,
     reach: 0.85,
     halfLength: 0.7,
+  },
+  /**
+   * Blaster, el Francotirador (T-110; BL-05 y BL-11 cerradas por Carmine el 26 dic 2026), jefe del brote 11. No baja de las azoteas: ni
+   * anda, ni muerde, ni cruza (`BLASTER` en `bosses.ts`, `roofFight.ts`). PROVISIONAL (docs/specs/16-brote-11-blaster.md).
+   */
+  blaster: {
+    reward: 0,
+    /** BL-11: 36 000; 39 600 con la fuerza de todos. */
+    hp: 36_000,
+    /** No anda ni muerde: estos no se usan. */
+    speed: 0,
+    attack: 'bite',
+    biteDamage: 0,
+    biteIntervalMs: 1000,
+    firstBiteMs: 600,
+    reach: 0.85,
+    /** Asomado, su hocico ya pisa el cesped: se le puede dar. Lo vigila un test. */
+    halfLength: 0.6,
   },
   /**
    * El Brick (T-079, BK-01 a BK-06), la tropa del brote 7: lentisimo, durisimo y con un escudo delante que para la mitad de

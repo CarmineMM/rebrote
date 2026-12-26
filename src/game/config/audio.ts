@@ -158,6 +158,13 @@ export type SfxId =
   | 'sasserCancel'
   | 'sasserRage'
   | 'sasserTalk'
+  | 'blasterGlint'
+  | 'blasterAim'
+  | 'blasterShot'
+  | 'blasterNap'
+  | 'blasterRage'
+  | 'blasterTalk'
+  | 'blasterDefeated'
   | 'sasserDefeated'
   | 'nimdaKnock'
   | 'nimdaPeek'
@@ -434,6 +441,14 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   sasserRage: world(0.75, 1, 0, 0),
   sasserTalk: world(0.45, 1, 300, 0.5, 1, 0),
   sasserDefeated: world(0.9, 1, 0, 0),
+  // Blaster (T-110): dispara cada ocho segundos. Apuntar es el aviso y dormir, lo que hay que notar: los dos por encima del combate.
+  blasterGlint: world(0.45, 1, 300, 0.4),
+  blasterAim: world(0.65, 1, 300, 0.2, 1, 0),
+  blasterShot: world(0.75, 1, 200, 0.4),
+  blasterNap: world(0.7, 2, 140, 0.5),
+  blasterRage: world(0.75, 1, 0, 0),
+  blasterTalk: world(0.45, 1, 300, 0.5, 1, 0),
+  blasterDefeated: world(0.9, 1, 0, 0),
   // Nimda cambia de puerta cada diez segundos: el aviso se tiene que oir entre los disparos y el portazo es el premio, lo mas fuerte.
   nimdaKnock: world(0.65, 1, 300, 0.6),
   nimdaPeek: world(0.55, 1, 300, 0.6),

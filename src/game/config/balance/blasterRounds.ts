@@ -2,8 +2,8 @@
  * Guion del brote 11, Blaster (T-109): sus 8 rondas, las calles de arriba, con las tropas de la ciudad y Spotter. Lo junta `OUTBREAKS`
  * (`outbreaks.ts`).
  *
- * En preparacion: sin jefe. Sus disparos de las rondas 6 y 7, su entrada en la 8 y sus refuerzos llegan con T-110. El nivel del Brick
- * lo pone `street` (`cityRounds.ts`).
+ * Blaster (T-110) anda por las azoteas desde la 5, dispara una vez en la 6 y dos en la 7 (`roofShots`, BL-10) y sale en la 8. Sus
+ * escuadras y sus refuerzos los lleva su pelea (`roofFight.ts`). El nivel del Brick lo pone `street` (`cityRounds.ts`).
  */
 import type { RoundScript } from '../../core/rounds';
 import { CENTER, INNER, OUTER, SIDES, street } from './cityRounds';
@@ -11,6 +11,9 @@ import { ALL_LANES as ALL } from './match';
 
 /** El nivel de la escolta, en la ultima ronda: el unico sitio donde sale el 5 (BL-02, Carmine, 26 dic 2026). */
 const ESCORT_LEVEL = 5;
+
+/** Cuando sale Blaster en la ultima ronda, tras su escolta. */
+const BOSS_AT_MS = 12_000;
 
 /**
  * Las rondas del brote 11, el de Blaster (T-109; BL-02 y BL-03, Carmine, 26 dic 2026): 8, del nivel 1 al 4, y la escolta en el 5.
@@ -73,7 +76,7 @@ export const BLASTER_ROUNDS: readonly RoundScript[] = [
     { atMs: 54_000, kind: 'spotter', lanes: [2] },
     { atMs: 58_000, kind: 'capper', lanes: ALL },
   ]),
-  // Blaster se prepara y Boxer cuenta quien fue (`story.lore.blaster`): 20 Capper, 4 Lid, 5 Sprayer y 5 Spotter.
+  // Blaster ya anda por las azoteas y Boxer cuenta quien fue (`story.lore.blaster`): 20 Capper, 4 Lid, 5 Sprayer y 5 Spotter.
   street(
     { 3: 1 },
     [
@@ -92,7 +95,7 @@ export const BLASTER_ROUNDS: readonly RoundScript[] = [
     ],
     { bossPreparing: true },
   ),
-  // Otro Brick con su Spotter: 21 Capper, 4 Lid, 3 Sprayer, 5 Spotter y el Brick.
+  // Su primer disparo, a los 30 s. Otro Brick con su Spotter: 21 Capper, 4 Lid, 3 Sprayer, 5 Spotter y el Brick.
   street(
     { 3: 3, 4: 1 },
     [
@@ -109,9 +112,9 @@ export const BLASTER_ROUNDS: readonly RoundScript[] = [
       { atMs: 52_000, kind: 'spotter', lanes: SIDES },
       { atMs: 58_000, kind: 'capper', lanes: ALL },
     ],
-    { bossPreparing: true },
+    { bossPreparing: true, roofShots: [30_000] },
   ),
-  // La oleada grande, con dos Bricks por el centro, uno tras otro y cada uno con un Spotter detras: 21 Capper, 4 Lid, 2 Sprayer, 6
+  // Dos disparos, a los 25 y a los 50 s. La oleada grande, con dos Bricks por el centro, uno tras otro y cada uno con un Spotter detras: 21 Capper, 4 Lid, 2 Sprayer, 6
   // Spotter y los Bricks. A la vez y por carriles distintos, el nivel base 6 caia mucho mas (T-109, spec 16).
   street(
     { 3: 2, 4: 1 },
@@ -130,12 +133,13 @@ export const BLASTER_ROUNDS: readonly RoundScript[] = [
       { atMs: 53_000, kind: 'spotter', lanes: OUTER },
       { atMs: 59_000, kind: 'capper', lanes: ALL },
     ],
-    { bossPreparing: true },
+    { bossPreparing: true, roofShots: [25_000, 50_000] },
   ),
-  // La escolta, toda de nivel 5: 5 Capper, 3 Lid y 2 Spotter. La tabla de la ronda es la de los refuerzos de Blaster (T-110).
+  // La escolta, toda de nivel 5: 5 Capper, 3 Lid y 2 Spotter. Tras ella, Blaster, y la tabla de la ronda es la de sus refuerzos.
   street({ 3: 1, 4: 1 }, [
-    { atMs: 4_000, kind: 'capper', lanes: ALL, level: ESCORT_LEVEL },
+    { atMs: 4_000, kind: 'capper', lanes: ALL, level: ESCORT_LEVEL, shout: 'escort' },
     { atMs: 6_000, kind: 'lid', lanes: CENTER, level: ESCORT_LEVEL },
     { atMs: 10_000, kind: 'spotter', lanes: INNER, level: ESCORT_LEVEL },
+    { atMs: BOSS_AT_MS, kind: 'blaster', lanes: [2] },
   ]),
 ];

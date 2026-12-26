@@ -5,13 +5,13 @@ import { stepCombat, type EnemyKind } from './combat';
 import { coveredIds } from './cover';
 import { createMatch, type MatchState } from './match';
 import { belowStartingFloor, isOutbreakOpen, isOutbreakReady, outbreakFromParam, outbreakNumber, outbreakScript, roundCount } from './outbreaks';
-import { lastOutbreak, routeStops } from './route';
+import { lastOutbreak, reachedEnd, routeStops } from './route';
 import { bossFirstSeenRound, carriedFeatures, newFeaturesAt, roundHaste, roundThreat, stepRound, unlockedAt } from './rounds';
 import { troopVariant } from './variants';
 
 /**
- * El brote 11, el de Blaster, en preparacion (T-109, con BL-01 a BL-04 cerradas por Carmine el 26 dic 2026): sin jefe hasta T-110. Las
- * tropas de la ciudad, con Spotter, del nivel 1 al 4, y la escolta en el 5.
+ * El brote 11, el de Blaster: su guion (T-109, con BL-01 a BL-04 cerradas por Carmine el 26 dic 2026) y su sitio en la ruta, con su jefe
+ * desde T-110 (su pelea, en `roofFight.test.ts`). Las tropas de la ciudad, con Spotter, del nivel 1 al 4, y la escolta en el 5.
  */
 const BLASTER = 'blaster' as const;
 const HOLE_X = BOARD.columns + 0.75;
@@ -34,22 +34,25 @@ const TABLE = [
 const count = (round: number, kind: EnemyKind) => rounds[round].groups.reduce((sum, group) => sum + (group.kind === kind ? group.lanes.length : 0), 0);
 const levelsOf = (round: number) => Object.keys(rounds[round].levels ?? {}).map(Number);
 
-describe('brote 11 en preparacion (T-109)', () => {
-  it('es el undecimo de la lista, sin jefe, y se pide en desarrollo con ?brote=11', () => {
+describe('brote 11 con su jefe (T-109 y T-110)', () => {
+  it('es el undecimo de la lista, con Blaster de jefe, y se pide en desarrollo con ?brote=11', () => {
     expect(outbreakNumber(BLASTER)).toBe(11);
-    expect(outbreakScript(BLASTER).boss).toBeNull();
-    expect(isOutbreakReady(BLASTER)).toBe(false);
+    expect(outbreakScript(BLASTER).boss).toBe(BLASTER);
+    expect(isOutbreakReady(BLASTER)).toBe(true);
     expect([outbreakFromParam('11'), outbreakFromParam(BLASTER)]).toEqual([BLASTER, BLASTER]);
   });
 
-  it('en la ruta esta por llegar, detras de Sasser, y el final del juego sigue siendo el 10 (el aviso de beta no se mueve)', () => {
-    expect(isOutbreakOpen(BLASTER, BEFORE)).toBe(false);
-    expect(routeStops(BEFORE).slice(-3)).toEqual([
+  it('se abre en la ruta al vencer a Sasser, y no antes; el aviso de beta pasa a salir tras vencerlo a el', () => {
+    expect(isOutbreakOpen(BLASTER, BEFORE.filter((id) => id !== 'sasser'))).toBe(false);
+    expect(isOutbreakOpen(BLASTER, BEFORE)).toBe(true);
+    expect(routeStops(BEFORE).slice(-4)).toEqual([
       { kind: 'outbreak', id: 'sasser', standing: 'defeated', current: false },
-      { kind: 'soon', number: 11 },
+      { kind: 'outbreak', id: BLASTER, standing: 'open', current: true },
+      { kind: 'soon', number: 12 },
       { kind: 'final', act: 'city', towers: 2 },
     ]);
-    expect(lastOutbreak()).toBe('sasser');
+    expect(lastOutbreak()).toBe(BLASTER);
+    expect([reachedEnd(BEFORE), reachedEnd([...BEFORE, BLASTER])]).toEqual([false, true]);
   });
 
   it('empieza con 700 monedas, lo presenta Ada y trae todo lo de los anteriores, sin nada nuevo', () => {
@@ -64,11 +67,14 @@ describe('brote 11 en preparacion (T-109)', () => {
     for (const id of BEFORE) expect(carriedFeatures(id, [...BEFORE, BLASTER]), id).toEqual(carriedFeatures(id, BEFORE));
   });
 
-  it('sin jefe, la ultima ronda se gana al acabar con la escolta', () => {
+  it('la ultima ronda no se gana solo con la escolta: falta el, que sale detras', () => {
     const prep = createMatch(5000, LAST, BLASTER);
     const attacking = stepRound(prep, prep.round.prepMs, HOLE_X, () => 0).state;
     const empty = (released: number): MatchState => ({ ...attacking, enemies: [], round: { ...attacking.round, elapsedMs: 5_000, released, waiting: [] } });
     expect(stepRound(empty(1), 16, HOLE_X, () => 0).events).not.toContainEqual({ type: 'won' });
+    const escort = rounds[LAST].groups.findIndex((group) => group.kind === BLASTER);
+    expect(escort).toBeGreaterThan(0);
+    expect(stepRound(empty(escort), 16, HOLE_X, () => 0).events).not.toContainEqual({ type: 'won' });
     expect(stepRound(empty(rounds[LAST].groups.length), 16, HOLE_X, () => 0).events).toContainEqual({ type: 'won' });
   });
 });
@@ -79,7 +85,7 @@ describe('sus rondas (BL-03)', () => {
     TABLE.forEach(({ troops }, round) =>
       KINDS.forEach((kind, i) => expect(Math.abs(count(round, kind) - troops[i]), `ronda ${round + 1}, ${kind}: ${count(round, kind)}`).toBeLessThanOrEqual(troops[i] * 0.1)),
     );
-    const kinds = new Set(rounds.flatMap((round) => round.groups.map((group) => group.kind)));
+    const kinds = new Set(rounds.flatMap((round) => round.groups.map((group) => group.kind)).filter((kind) => kind !== BLASTER));
     expect([...kinds].sort()).toEqual([...KINDS].sort());
     for (const kind of kinds) expect(troopVariant(kind, BLASTER), kind).toBeNull();
   });
@@ -137,7 +143,7 @@ describe('sus niveles (BL-02)', () => {
 
   it('el 5 solo lo lleva la escolta, entera, en la ultima ronda', () => {
     rounds.forEach((round, i) => {
-      for (const group of round.groups) if (group.kind !== 'brick') expect(group.level, `ronda ${i + 1}, ${group.kind}`).toBe(i === LAST ? 5 : undefined);
+      for (const group of round.groups) if (group.kind !== 'brick' && group.kind !== BLASTER) expect(group.level, `ronda ${i + 1}, ${group.kind}`).toBe(i === LAST ? 5 : undefined);
     });
   });
 });

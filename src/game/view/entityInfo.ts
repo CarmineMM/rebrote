@@ -6,7 +6,7 @@
  * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `iceInfo`, `caltropsInfo` (T-081), `doorInfo` (T-093), `fallenInfo` (T-100) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SHIELD, STEALTH } from '../config/balance';
+import { BLASTER, BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SHIELD, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -34,6 +34,8 @@ import type { StatusEffect } from '../core/immunity';
 import { isRetreating } from '../core/morrisRetreat';
 import type { Silhouette } from '../core/reboot';
 import { cancelCost, fightsByRebooting, rebootCrossMs, rebootPauseMs, type RebootFight } from '../core/rebootFight';
+import { napLeft } from '../core/nap';
+import { fightsFromRoofs, isRoofEnraged } from '../core/roofFight';
 import { meltDps } from '../core/smelter';
 import { boostedDamage, boostedRate, type Boosted } from '../core/boost';
 import type { Throttle } from '../core/throttle';
@@ -60,6 +62,12 @@ export { formatNumber };
 function hpOf(current: number, max: number): EntityInfo['hp'] {
   const full = Math.round(max);
   return { current: Math.min(full, Math.max(0, Math.ceil(current))), max: full };
+}
+
+/** Dormida por Blaster (T-110): lo que le queda, en segundos enteros. */
+function napTags(piece: Plant | Crossbow): InfoTag[] {
+  const ms = napLeft(piece);
+  return ms > 0 ? [{ text: text().info.tags.napping(formatSeconds(Math.ceil(ms / 1000) * 1000)), tone: 'alert' }] : [];
 }
 
 /** La pastilla del impulso de recolocar (T-105): lo que da y lo que le queda, contando solo el ataque. Ninguna sin el. */
@@ -130,7 +138,7 @@ export function shooterInfo(
     level: { value: level, medalTier: showsMedal(level) ? medalTier(level) : null, note: levelCap === null ? null : t.shooter.cap(levelCap) },
     hp: hpOf(plant.hp, plantMaxHp(shooter)),
     stats,
-    tags: [...boostTags(plant), ...throttleTags(throttle), ...(baseLevel > 1 ? [{ text: t.shooter.baseLevel(baseLevel), tone: 'nursery' } as const] : [])],
+    tags: [...napTags(plant), ...boostTags(plant), ...throttleTags(throttle), ...(baseLevel > 1 ? [{ text: t.shooter.baseLevel(baseLevel), tone: 'nursery' } as const] : [])],
     about: noSlow ? t.shooter.about.iceNoSlow(formatPercent(1 - ICE.damageMultiplier)) : t.shooter.about[element ?? 'plain'],
     lore: null,
   };
@@ -220,7 +228,7 @@ export function crossbowInfo(crossbow: Crossbow, cell: Cell, upgrades: Upgrades 
     level: null,
     hp: hpOf(crossbow.hp, gadgetMaxHp(crossbow)),
     stats,
-    tags: [...boostTags(crossbow), ...throttleTags(throttle), { text: levels, tone: hasUpgrades(upgrades) ? 'nursery' : 'calm' }],
+    tags: [...napTags(crossbow), ...boostTags(crossbow), ...throttleTags(throttle), { text: levels, tone: hasUpgrades(upgrades) ? 'nursery' : 'calm' }],
     about: t.crossbow.about,
     lore: null,
   };
@@ -371,6 +379,7 @@ function bossSubtitle(enemy: Enemy): string {
   if (enemy.kind === 'codeRed') return subtitle.redTide(number);
   if (enemy.kind === 'nimda') return subtitle.thousandDoors(number);
   if (enemy.kind === 'sasser') return subtitle.reboot(number);
+  if (enemy.kind === 'blaster') return subtitle.sniper(number);
   return isEnraged(enemy) ? subtitle.bossEnraged(number) : subtitle.boss(number);
 }
 
@@ -471,6 +480,18 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
     const { moreHp, stunMs } = SASSER.cancel;
     rows.push({ label: t.stats.cancel, value: t.stats.cancelValue(formatNumber(cancelCost(fight?.cancels ?? 0))), note: t.stats.cancelNote(formatNumber(moreHp), formatSeconds(stunMs)) });
   }
+  // Blaster (T-110): ni anda ni muerde. Su disparo y como se para (BL-05 y BL-06), cuando se le puede dar, el hueco que abre (BL-08) y como
+  // se despierta lo que duerme (BL-07).
+  if (fightsFromRoofs(enemy.kind)) {
+    const { hiddenMs, aimMs, spentMs, napMs } = BLASTER;
+    rows.length = 0;
+    rows.push({ label: t.stats.beam, value: t.stats.roofShotValue(formatSeconds(napMs)), note: t.stats.roofShotNote(isRoofEnraged(enemy), formatSeconds(hiddenMs + aimMs + spentMs)) });
+    rows.push({ label: t.stats.aim, value: t.stats.aimValue(formatSeconds(aimMs)), note: t.stats.roofAimNote });
+    rows.push({ label: t.stats.counter, value: t.stats.beamCounterValue, note: t.stats.roofCounterNote });
+    rows.push({ label: t.stats.exposed, value: t.stats.exposedValue(formatSeconds(aimMs + spentMs)), note: t.stats.exposedNote });
+    rows.push({ label: t.stats.squad, value: t.stats.squadValue, note: t.stats.squadNote });
+    rows.push({ label: t.stats.wakes, value: t.stats.wakesValue, note: t.stats.wakesNote });
+  }
   if (enemy.kind === 'brick') {
     rows.push({ label: t.stats.brickShield, value: t.stats.brickShieldValue(formatPercent(BRICK.seedShare)), note: t.stats.brickShieldNote(!immuneTo.includes('slow')) });
     rows.push({ label: t.stats.cover, value: t.stats.coverValue, note: t.stats.coverNote });
@@ -480,8 +501,8 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   const gait = hopGait(enemy);
   if (enemy.hop) rows.push({ label: t.stats.hop, value: t.stats.hopValue(formatNumber(gait.length)), note: t.stats.hopNote(formatSeconds(gait.restMs)) });
   const speed = stats.speed * enemy.haste;
-  // La estatua dormida (T-056) no anda: salta una casilla en cada ronda (ya lo dice arriba).
-  if (!isAsleep(enemy) && enemy.kind !== 'melissa') rows.push({ label: t.stats.speed, value: t.stats.speedValue(formatNumber(speed, 2)), note: t.stats.crosses(Math.round(crossSeconds(enemy, speed))) });
+  // La estatua dormida (T-056) no anda: salta una casilla en cada ronda (ya lo dice arriba). Melissa vuela y Blaster (T-110) no se mueve de arriba.
+  if (!isAsleep(enemy) && enemy.kind !== 'melissa' && !fightsFromRoofs(enemy.kind)) rows.push({ label: t.stats.speed, value: t.stats.speedValue(formatNumber(speed, 2)), note: t.stats.crosses(Math.round(crossSeconds(enemy, speed))) });
   // Lurker (T-038): a que distancia lo ven las plantas. A Brain (T-039), solo lo descubren el escudo, las minas y la granada.
   if (enemy.kind === 'brain') rows.push({ label: t.stats.revealedBy, value: t.stats.revealedByValue, note: t.stats.revealedByNote });
   else if (enemy.revealMs !== null) rows.push({ label: t.stats.seen, value: t.stats.seenValue(formatNumber(STEALTH.revealRadius)), note: t.stats.seenNote });
@@ -518,6 +539,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   if (ebbing) tags.push({ text: t.tags.ebbing, tone: 'calm' });
   if (fightsByRebooting(enemy.kind) && fight?.stage === 'count') tags.push({ text: t.tags.counting, tone: 'alert' });
   if (fightsByRebooting(enemy.kind) && fight?.stage === 'stun') tags.push({ text: t.tags.stunned, tone: 'calm' });
+  if (enemy.roof) tags.push(enemy.roof.stage === 'hidden' ? { text: t.tags.behindRoof, tone: 'calm' } : { text: enemy.roof.stage === 'aiming' ? t.tags.aiming : t.tags.inSight, tone: 'alert' });
   // Michelangelo (T-056): dormido no se le puede vencer; despierto, si.
   // Melissa (T-065): tras su escudo, o sin el; en el aire no le dan las balas.
   if (enemy.kind === 'melissa' && enemy.statue) {

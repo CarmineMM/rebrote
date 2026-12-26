@@ -3,7 +3,7 @@
  * (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`). Funciones puras, sin Phaser y con test: la
  * escena las llama en cada fotograma y solo avisa por el `EventBus` si cambia lo que dan.
  */
-import { BOARD, BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, MORRIS, OVERLOAD, SASSER } from '../../config/balance';
+import { BLASTER, BOARD, BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, MORRIS, OVERLOAD, SASSER } from '../../config/balance';
 import { enemyFullHp, isBoss, isBuried, isEnraged, isHidden, overloadFill, poemWarning, type Enemy } from '../../core/combat';
 import { doorCloseHp } from '../../core/doorFight';
 import { immunitiesOf } from '../../core/immunity';
@@ -13,6 +13,7 @@ import { isFlying } from '../../core/sleepers';
 import { hasOverload, roundCount } from '../../core/outbreaks';
 import { powerBlocker, type PowerId } from '../../core/powers';
 import { cancelProgress } from '../../core/rebootFight';
+import { fightsFromRoofs } from '../../core/roofFight';
 import { availableCards, bossRoundIndex, broodEveryMs, infusableElements } from '../../core/rounds';
 import type { Tide } from '../../core/tide';
 import type { BossInfo, OverloadInfo, PowerInfo, RoundInfo } from '../../EventBus';
@@ -23,6 +24,11 @@ export const TIDE_STEPS = 20;
 
 /** En cuantos saltos cuenta la barra lo que falta para cancelarle la cuenta a Sasser (T-101). */
 export const CANCEL_STEPS = 24;
+
+/** ¿Se perdio por el jefe? Porque cruzo (`crossed`) o, si es Blaster (T-110), que no cruza nunca, porque los suyos cruzaron en su pelea. */
+export function lostToBossOf(match: MatchState, crossed: boolean): boolean {
+  return crossed || match.enemies.some((enemy) => fightsFromRoofs(enemy.kind));
+}
 
 /** La marea para la barra del jefe: lo que le queda, redondeado hacia arriba al salto. */
 export function tideGauge(tide: Tide): NonNullable<BossInfo['tide']> {
@@ -42,6 +48,7 @@ export function roundInfo(match: MatchState): RoundInfo {
     phase: round.phase,
     prepSeconds: round.phase === 'prep' ? Math.ceil(round.prepMs / 1000) : null,
     cards: availableCards(match),
+    upgrades: match.upgrades,
     infusable: infusableElements(match),
     immune: immunitiesOf(match),
     notice: text().round.notices[outbreak]?.[round.index] ?? '',
@@ -76,7 +83,8 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
       enraged: isEnraged(boss),
       // Creeper marca donde salta; Brain (T-039) y Chernobyl (T-080), donde entran en su fase 2 (Chernobyl, tambien donde se pone
       // al rojo vivo, T-085) y Code Red (T-089), donde se enfurece; Morris (T-051), donde se retira;
-      // Nimda (T-094), donde se le cierra cada puerta, y Sasser (T-101), desde donde cuenta mas seguido.
+      // Nimda (T-094), donde se le cierra cada puerta; Sasser (T-101), desde donde cuenta mas seguido, y Blaster (T-110), desde donde
+      // apunta a dos.
       jumpAt:
         kind === 'creeper'
           ? [...CREEPER.jumpAt]
@@ -88,6 +96,8 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
                 ? [CODE_RED.enragedBelow]
               : kind === 'sasser'
                 ? [SASSER.enragedBelow]
+              : kind === 'blaster'
+                ? [BLASTER.enragedBelow]
               : kind === 'morris'
                 ? [MORRIS.retreat.below]
                 : boss.doorFight
@@ -112,6 +122,8 @@ export function bossInfo(match: MatchState, lastBoss: BossInfo | null, lostToBos
       reboot: match.round.rebootFight
         ? { stage: match.round.rebootFight.stage, cancel: Math.floor((cancelProgress(match.round.rebootFight, boss.hp) ?? 0) * CANCEL_STEPS) / CANCEL_STEPS }
         : null,
+      // Blaster (T-110): escondido o a la vista.
+      roof: boss.roof ? { stage: boss.roof.stage, targets: boss.roof.targets.length } : null,
       // Morris (T-042): cada cuanto suelta ahora un gusano (MR-07), en decimas de segundo para no avisar al HUD en cada
       // fotograma, si muerde algo sin pararse (MR-06) y su retirada (T-051).
       brood:

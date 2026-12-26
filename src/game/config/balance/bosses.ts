@@ -1,8 +1,41 @@
 /**
- * Numeros de los jefes (T-059, regla 2): Sasser, Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
+ * Numeros de los jefes (T-059, regla 2): Blaster, Sasser, Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
  *
  * La vida y el ataque de cada jefe como enemigo estan en `ENEMIES` (`enemies.ts`).
  */
+
+/**
+ * Lo propio de Blaster, el Francotirador (T-110; BL-05 a BL-11 cerradas por Carmine el 26 dic 2026), jefe del brote 11: su turno en las
+ * azoteas (`src/game/core/roofFight.ts`). El original disparaba peticiones, todos los equipos a la vez, contra el sitio del arreglo.
+ * - Escondido `hiddenMs`, apunta `aimMs` y, tras disparar, sigue a la vista `spentMs`. Solo se le puede dar asomado: 5 de cada 8 s.
+ * - Lo que acierta duerme `napMs` (`nap.ts`) y por ese carril entra una escuadra (`squad`).
+ * - Mientras vive, un refuerzo cada `troopEveryMs`, por turnos entre los carriles, con los niveles de su ronda (3 y 4).
+ * - Con `enragedBelow` de su vida o menos apunta a dos piezas de dos carriles.
+ * PROVISIONAL: se ajusta con `npm run sim` y jugando, con el nivel base 7 como referencia (BL-11).
+ */
+export const BLASTER = {
+  /** Donde esta, para las reglas: en la ultima casilla del carril, un pelo por delante de lo que se siembre en ella, que asi le dispara. */
+  x: 8.75,
+  hiddenMs: 3_000,
+  aimMs: 4_000,
+  spentMs: 1_000,
+  /** Lo que se adelanta el brillo del catalejo a que se asome. Ahi elige blanco. */
+  glintMs: 500,
+  napMs: 10_000,
+  enragedBelow: 1 / 3,
+  /** BL-08: lo que entra por el carril de cada pieza que duerme. */
+  squad: ['lid', 'capper', 'capper'],
+  /**
+   * BL-11 pedia uno cada 3 s; con la escuadra de BL-08, el bot de nivel base 6 ganaba 15 de 60. Uno por turno suyo (8 s) lo deja en 4 de 10
+   * y, con el 7, en todas. Cuanto mas aprietan, mas pesa parar sus disparos: sin ningun Lid entre ellos casi daba igual.
+   */
+  troopEveryMs: 8_000,
+  troopLanes: [2, 0, 3, 1, 4],
+  /** Que refuerzo toca. Cuantos son no puede ser multiplo de los carriles, o a cada carril le tocaria siempre el mismo. */
+  troops: ['capper', 'sprayer', 'capper', 'lid'],
+  /** Antes de su pelea, sin apuntar: lo que se queda en cada azotea, en que orden y con cuanto tiempo se va a la de su disparo. */
+  stroll: { stayMs: 6_000, lanes: [1, 3, 0, 4, 2], leaveMs: 1_200 },
+} as const;
 
 /**
  * Lo propio de Sasser, el Reinicio (T-101; SS-07 a SS-09 cerradas por Carmine el 23 dic 2026), jefe del brote 10: cada cuanto cuenta y lo

@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: { blaster: 'Blaster' },
+    comingBoss: {},
   },
 
   title: {
@@ -171,6 +171,10 @@ export const en: Dictionary = {
         'The string makes it reload faster, and the bolt hits harder.',
         'Every outbreak you win brings me gears. Bring me lots!',
       ],
+      maxed: {
+        bolt: (cost) => `Golden bolts! They're pricey: the crossbow now costs ${cost} coins.`,
+        cord: (cost) => `Red string! It's my priciest: the crossbow now costs ${cost} coins.`,
+      },
       refuge: [
         'This is where we hand out the work. Tap someone to move them.',
         'The seedbed fills the basket each outbreak. Come collect it!',
@@ -431,15 +435,15 @@ export const en: Dictionary = {
         'Sprayer shoots the first thing it sees; Spotter, the best thing in the lane. A wall up front stops them both',
         'One is hiding behind the Brick. And it can reach you from there',
         'Blaster is getting ready! The Cappers come in rows, with lines of light in between: keep walls in all five lanes',
-        'Another Brick down the middle, with a Spotter taking cover behind it: the crossbow reaches them both',
-        'The biggest wave! Two Bricks down the middle, each with its own Spotter behind it: save some walls for the last ones',
-        "The last one! Blaster's escort: there are only a few, but they're the strongest. Have a wall ready in every lane",
+        'Blaster shoots from the rooftops and puts your best plant to sleep. When you see its line of light, put a wall in front',
+        'The biggest wave! And Blaster shoots twice. If a plant falls asleep, level it up or replant it and it wakes up',
+        "The last one! Hit Blaster while it leans out, from its lane. If it puts a plant to sleep, more troops come in down that lane",
       ],
     },
   },
 
   boss: {
-    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!', melissa: 'Returned!', chernobyl: 'Cooled!', codeRed: 'Rebooted!', nimda: 'Slammed!', sasser: 'Shut down!' },
+    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!', melissa: 'Returned!', chernobyl: 'Cooled!', codeRed: 'Rebooted!', nimda: 'Slammed!', sasser: 'Shut down!', blaster: 'Down!' },
     phase1: 'Phase 1',
     phase2: 'Phase 2: angry!',
     health: (name) => `${name}'s health`,
@@ -471,12 +475,16 @@ export const en: Dictionary = {
     counting: 'Counting! Hit it to cancel',
     stunned: "Canceled! It's stunned",
     cancelMeter: "What's left to cancel the reboot",
+    behindRoof: (enraged) => (enraged ? 'Hiding · phase 2' : 'Hiding'),
+    aiming: (enraged) => (enraged ? 'In sight! Aiming at two' : 'In sight! Taking aim'),
+    inSight: 'In sight!',
   },
 
   level: {
     aria: (level) => `Level ${level} shooter`,
     level: (level) => `Level ${level}`,
     max: '(max)',
+    napping: (seconds, levelUp) => (levelUp ? `Asleep (${seconds} s): level it up to wake it` : `Asleep: ${seconds} s of attack`),
     base: 'Base damage and fire rate',
     bonus: (damage, rate, hp) => `Damage +${damage} · Fire rate +${rate}${hp ? ` · Health +${hp}` : ''}`,
     capUntil: (cap, round) => `Cap ${cap}: rises in round ${round}`,
@@ -868,6 +876,7 @@ export const en: Dictionary = {
       codeRed: 'Code Red crossed the garden!',
       nimda: 'Nimda crossed the garden!',
       sasser: 'Sasser crossed the garden!',
+      blaster: 'Blaster kept the rooftops!',
     },
     text: (crossed, round, total, outbreak) => {
       const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda' || outbreak === 'sasser' || outbreak === 'blaster';
@@ -885,6 +894,7 @@ export const en: Dictionary = {
       codeRed: 'The tide covered everything and it crossed the garden.',
       nimda: 'It ran out of doors, came out on foot and crossed the garden.',
       sasser: 'It rebooted the fight as often as it liked and crossed the garden.',
+      blaster: 'It put your best plants to sleep from the rooftops and its troops crossed the garden.',
     },
     hint: 'Each shooter only guards its own lane: cover all five.',
     bossHint: {
@@ -898,6 +908,7 @@ export const en: Dictionary = {
       codeRed: "At high tide, use fire mines on its waves. At low tide it falls asleep and ice slows everyone again: that's the time to hit it.",
       nimda: 'Hit it hard while it peeks out: every closed door means fewer troops. And save walls and mines for when it comes out on foot.',
       sasser: 'It stands still while it counts: save your grenade for that moment and hit it with everything. Enough damage cancels the reboot.',
+      blaster: "Its line of light is a warning: put a wall in front of the plant it's aiming at. If a plant falls asleep, level it up, infuse it or replant it and it wakes up.",
     },
     again: 'Play again',
     greenhouse: 'Back to the greenhouse',
@@ -924,6 +935,7 @@ export const en: Dictionary = {
       codeRed: 'You rebooted Code Red!',
       nimda: 'You closed every door on Nimda!',
       sasser: 'You shut Sasser down!',
+      blaster: 'You brought Blaster down from the rooftops!',
     },
     text: (rounds) => `You beat all ${rounds} rounds and the garden is safe.`,
     hint: {
@@ -937,6 +949,7 @@ export const en: Dictionary = {
       codeRed: 'Code Red (2001) got into web servers all by itself and lived in memory: a reboot cleaned it out, until it got back in.',
       nimda: "Nimda (2001) had five ways into a computer. Closing one wasn't enough: you had to close them all.",
       sasser: 'Sasser (2004) got in through the network all by itself and restarted your computer over and over, always with a countdown.',
+      blaster: 'Blaster (2003) told all its computers to fire at the same address. Taking the address away was enough to make them miss.',
     },
     again: 'Play again',
     greenhouse: 'Back to the greenhouse',
@@ -1048,6 +1061,10 @@ export const en: Dictionary = {
     next: {
       cord: (from, to) => `From ${from} to ${to}`,
       bolt: (from, to) => `From ${from} to ${to} damage`,
+    },
+    setUp: {
+      soon: (from, to) => `Heads up: setting up the crossbow will go from ${from} to ${to} coins.`,
+      now: (extra) => `Setting up the crossbow costs ${extra} more coins.`,
     },
     upgrade: 'Upgrade',
     maxed: 'Maxed out',
@@ -1218,7 +1235,7 @@ export const en: Dictionary = {
     roundCleared: (round) => `Round ${round} cleared!`,
     seedsEarned: (amount, count) => `+${count === 1 ? '1 seed' : `${amount} seeds`}`,
     openingBonus: (amount) => `Opening bonus! +${amount}`,
-    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!', melissa: 'Melissa, returned to sender!', chernobyl: 'Chernobyl cooled down!', codeRed: 'Code Red rebooted!', nimda: 'Nimda, locked out!', sasser: 'Sasser shut down!' },
+    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!', melissa: 'Melissa, returned to sender!', chernobyl: 'Chernobyl cooled down!', codeRed: 'Code Red rebooted!', nimda: 'Nimda, locked out!', sasser: 'Sasser shut down!', blaster: 'Blaster is down!' },
     statueWoke: { michelangelo: 'Michelangelo wakes up!', melissa: 'Melissa drops her shield!' },
     rebootCounting: 'Sasser is counting!',
     rebooted: 'Reboot!',
@@ -1375,6 +1392,18 @@ export const en: Dictionary = {
     cheer: 'Have you tried turning it off and on again?',
     preparing: "You've got a little while left.",
     shouts: { escort: 'Lids, up front!' },
+  },
+
+  blaster: {
+    entrance: 'You can see everything from up here.',
+    nap: 'Night night.',
+    miss: "That wasn't there before.",
+    rage: 'Two at a time, then.',
+    die: 'Too... close...',
+    escape: "I've seen all there is to see.",
+    cheer: 'Now that is a view!',
+    preparing: "Nobody move. Well, you can't.",
+    shouts: { escort: "You go down. I'll keep watch." },
   },
 
   info: {
@@ -1535,6 +1564,19 @@ export const en: Dictionary = {
       cancel: 'Cancel it',
       cancelValue: (damage) => `${damage} damage while it counts`,
       cancelNote: (more, stun) => `the silhouettes fall apart and it's stunned for ${stun}; next time it takes ${more} more`,
+      roofShotValue: (time) => `Puts what it hits to sleep for ${time}`,
+      roofShotNote: (two, every) => `${two ? 'at your two best pieces, in different lanes' : 'at your best piece'}, every ${every}`,
+      roofAimNote: 'with a line of light on its tile: if you move what is on it, it misses',
+      roofCounterNote: 'but it breaks; an ice block works too',
+      wakes: 'Waking it up',
+      wakesValue: 'Fuse it, infuse it, replant it or level it up',
+      wakesNote: 'any of the four wakes it up right away',
+      squad: 'If it hits',
+      squadValue: 'More troops come in',
+      squadNote: 'down that lane; on top of that, reinforcements keep coming while it is up there',
+      exposed: 'You can hit it',
+      exposedValue: (time) => `${time} each turn`,
+      exposedNote: 'while it leans out, and only from that lane; nothing reaches it when it hides',
     },
     tags: {
       waiting: 'Waiting for an enemy',
@@ -1568,6 +1610,9 @@ export const en: Dictionary = {
       ebbing: 'Asleep: hit it now',
       counting: 'Counting! Hit it to cancel',
       stunned: 'Stunned',
+      behindRoof: 'Hiding: nothing reaches it',
+      inSight: 'In sight!',
+      napping: (time) => `Asleep: wakes up in ${time} of attack`,
       awake: 'Awake!',
       shielded: "Behind her shield: she can't be beaten",
       unshielded: 'No shield!',
@@ -1688,6 +1733,7 @@ export const en: Dictionary = {
         codeRed: 'Code Red',
         nimda: 'Nimda',
         sasser: 'Sasser',
+        blaster: 'Blaster',
       },
       cloneNames: { copycat: 'Copycat copy', copycatArmored: 'Armored copy', copycatSpitter: 'Spitter copy' },
       subtitle: {
@@ -1720,6 +1766,7 @@ export const en: Dictionary = {
         redTide: (outbreak) => `The Red Tide · outbreak ${outbreak} boss`,
         thousandDoors: (outbreak) => `Of the Thousand Doors · outbreak ${outbreak} boss`,
         reboot: (outbreak) => `The Reboot · outbreak ${outbreak} boss`,
+        sniper: (outbreak) => `The Sniper · outbreak ${outbreak} boss`,
       },
       about: {
         worm: 'Crawls along its lane and bites the first thing it finds until it is destroyed.',
@@ -1765,6 +1812,8 @@ export const en: Dictionary = {
           'It peeks out of one of its five doors, and that is when you can hit it; after a while it moves to another. Half a second before, that door shakes and you can see its eyes. Meanwhile, troops come out of the others. Take enough health off it and the door it is peeking out of closes for good, and the ones left open a little closer. With no doors left, it comes out on foot: it walks, it bites and a wall stops it. If it crosses the garden, you lose the game.',
         sasser:
           "It walks, bites whatever stops it and, every so often, stops and turns on its lights, which go out one by one. If it gets to the end, it reboots: the troops that fell while it was counting get back up, only once each. You can cancel it: deal enough damage while it counts and the lights burst, the silhouettes fall apart and it ends up stunned, though it takes a bit more every time. When its health is low, it counts more often. Ice slows its walk, but doesn't stretch the count. If it crosses the garden, you lose the game.",
+        blaster:
+          "It never comes down to the garden: it goes from rooftop to rooftop and shoots at whatever hits hardest. Half a second before it leans out, its spyglass glints. While it aims, a line of light reaches its target, and that is when you can hit it, from the lane it's in. If it hits, your plant falls asleep and more troops come in down that lane. A wall in front stops the shot, but it breaks. When its health is low, it aims at two at once. It doesn't cross the garden: its troops do.",
         melissa: (shielded) =>
           shielded
             ? "A mail-carrier bee behind her shield: she doesn't walk or attack, but she blocks her lane to your shots (not to bolts) and mines can't see her. Every attack starts with her horn and one troop per lane, slowly. Every new round she flies to another lane, to a free tile if there is one: her shadow warns you."

@@ -58,7 +58,7 @@ const SEED_OPTIONS = [2400, 0, 99_999] as const;
 const GEAR_OPTIONS = [
   { label: '25 (la primera victoria)', value: 25 },
   { label: '0', value: 0 },
-  { label: '590 (todo el Taller)', value: 590 },
+  { label: '1040 (todo el Taller)', value: 1040 },
 ] as const;
 
 function Gallery() {

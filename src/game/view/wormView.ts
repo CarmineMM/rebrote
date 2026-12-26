@@ -31,7 +31,7 @@ import type { CityKind } from './cityTroops/kinds';
 import type { EnemyView } from './enemyView';
 
 /** Los que se pintan como gusanos: todos menos los bichos del brote 3 (T-038), el Brick (T-079, `BrickView`), las tropas de la ciudad (T-098) y los jefes con vista propia. */
-export type WormKind = Exclude<EnemyKind, BugKind | CityKind | 'brick' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser'>;
+export type WormKind = Exclude<EnemyKind, BugKind | CityKind | 'brick' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser' | 'blaster'>;
 
 /**
  * Aspecto del gusano. Las medidas locales son pixeles de diseno con 160 por casilla, como la disparadora.

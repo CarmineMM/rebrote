@@ -61,8 +61,8 @@ export const BOLT = { length: CROSSBOW_SIZE.muzzleX - LATCH.x, shaft: 6, head: 1
 
 /**
  * La cuerda en cada paso de su mejora del Taller (T-073, EN-07; el 0, sin mejorar): cada vez mas gruesa y de crema a
- * coral, el color de Ada. Desde el paso 2 se ve trenzada (`twist`, las vueltas en otro tono) y en el 5 lleva remates de
- * latón en las puntas (`ferrules`). `line` y `core` son los grosores del contorno y del color.
+ * coral, el color de Ada. Desde el paso 2 se ve trenzada (`twist`, las vueltas en otro tono) y en el 5, el ultimo, es roja del todo
+ * (0.37.8, Carmine) y lleva remates de latón en las puntas (`ferrules`). `line` y `core` son los grosores del contorno y del color.
  */
 export const CORD_STYLES = [
   { line: 5, core: 2.4, color: '#fffaf0', twist: null, ferrules: false },
@@ -70,26 +70,29 @@ export const CORD_STYLES = [
   { line: 6.2, core: 3.5, color: '#ffdc8e', twist: 'rgba(168, 108, 36, 0.7)', ferrules: false },
   { line: 6.8, core: 4, color: '#ffbf74', twist: 'rgba(150, 76, 26, 0.7)', ferrules: false },
   { line: 7.4, core: 4.5, color: '#ff9a68', twist: 'rgba(138, 46, 22, 0.7)', ferrules: false },
-  { line: 8, core: 5, color: '#f2735a', twist: 'rgba(110, 24, 12, 0.75)', ferrules: true },
+  { line: 8.4, core: 5.6, color: '#ea1f2d', twist: 'rgba(96, 0, 14, 0.8)', ferrules: true },
 ] as const;
 
 /** Cobre: la punta del virote en los pasos 3 y 4 de su mejora (T-073). */
 const COPPER: Tone = { fill: ['#ffe0c2', '#de8a50', '#8c4620'], line: '#4a1e08' };
-/** Oro viejo: la punta del virote en el paso 5. */
+/** Oro viejo: el virote entero en el paso 5. */
 const GOLD: Tone = { fill: ['#fffbe0', '#ffd23f', '#c78a0c'], line: '#6a4206' };
+/** Marfil con el borde dorado: las plumas del virote de oro. */
+export const IVORY: Tone = { fill: ['#ffffff', '#fff1c4', '#e8b84a'], line: '#6a4206' };
 
 /**
  * La punta del virote en cada paso de su mejora del Taller (T-073, EN-07; el 0, sin mejorar): cada vez mas larga (`head`)
  * y ancha (`wide`, media anchura); desde el paso 2 con aletas hacia atras (`barbs`), de latón a cobre y a oro, y desde el 4
- * con un lazo coral detras (`ribbon`). En el 5, un brillo en la punta (`glint`).
+ * con un lazo coral detras (`ribbon`). En el 5, el ultimo, el virote entero es de oro (0.37.8, Carmine; `gilded`) y le brilla la punta
+ * (`glint`).
  */
 export const BOLT_TIPS = [
-  { head: BOLT.head, wide: 6, barbs: false, tone: CROSSBOW_COLORS.brass, ribbon: false, glint: false },
-  { head: 19, wide: 7, barbs: false, tone: CROSSBOW_COLORS.brass, ribbon: false, glint: false },
-  { head: 20, wide: 7.6, barbs: true, tone: CROSSBOW_COLORS.brass, ribbon: false, glint: false },
-  { head: 22, wide: 8.2, barbs: true, tone: COPPER, ribbon: false, glint: false },
-  { head: 23, wide: 8.8, barbs: true, tone: COPPER, ribbon: true, glint: false },
-  { head: 25, wide: 9.6, barbs: true, tone: GOLD, ribbon: true, glint: true },
+  { head: BOLT.head, wide: 6, barbs: false, tone: CROSSBOW_COLORS.brass, ribbon: false, glint: false, gilded: false },
+  { head: 19, wide: 7, barbs: false, tone: CROSSBOW_COLORS.brass, ribbon: false, glint: false, gilded: false },
+  { head: 20, wide: 7.6, barbs: true, tone: CROSSBOW_COLORS.brass, ribbon: false, glint: false, gilded: false },
+  { head: 22, wide: 8.2, barbs: true, tone: COPPER, ribbon: false, glint: false, gilded: false },
+  { head: 23, wide: 8.8, barbs: true, tone: COPPER, ribbon: true, glint: false, gilded: false },
+  { head: 25, wide: 9.6, barbs: true, tone: GOLD, ribbon: true, glint: true, gilded: true },
 ] as const;
 
 /** El estilo del paso `step` de una tabla de pasos: fuera de ella, el mas cercano. */
@@ -375,13 +378,13 @@ export function paintTiller(ctx: Ctx, backX: number = RAIL.backX): void {
 /**
  * Virote con la cola en `nockX` y su eje a la altura `y`: asta de madera clara, punta de latón en hoja, una atadura detras
  * de la punta y dos plumas coral con una raya clara. Nada que ver con la semilla redonda y verde de las disparadoras. `step`
- * es el paso de la mejora del virote (T-073): cambia la punta (`BOLT_TIPS`).
+ * es el paso de la mejora del virote (T-073): cambia la punta (`BOLT_TIPS`) y, en el ultimo, es dorado de punta a cola.
  */
 export function paintBoltBody(ctx: Ctx, nockX: number, y: number, step = 0): void {
   const { length, shaft } = BOLT;
-  const { head } = stepStyle(BOLT_TIPS, step);
+  const { head, gilded } = stepStyle(BOLT_TIPS, step);
   const tipX = nockX + length;
-  const fletch = CROSSBOW_COLORS.fletch;
+  const fletch = gilded ? IVORY : CROSSBOW_COLORS.fletch;
   // Plumas, arriba y abajo.
   for (const side of [-1, 1]) {
     ctx.beginPath();
@@ -394,13 +397,13 @@ export function paintBoltBody(ctx: Ctx, nockX: number, y: number, step = 0): voi
     ctx.beginPath();
     ctx.moveTo(nockX + 8, y + side * 3.6);
     ctx.lineTo(nockX + 6, y + side * 8.4);
-    ctx.strokeStyle = 'rgba(255, 246, 230, 0.9)';
+    ctx.strokeStyle = gilded ? 'rgba(199, 138, 12, 0.9)' : 'rgba(255, 246, 230, 0.9)';
     ctx.lineWidth = 1.6;
     ctx.lineCap = 'round';
     ctx.stroke();
   }
   // Asta.
-  const wood = CROSSBOW_COLORS.paleWood;
+  const wood = gilded ? GOLD : CROSSBOW_COLORS.paleWood;
   roundRectPath(ctx, nockX, y - shaft / 2, length - head + 3, shaft, shaft / 2);
   fillStroke(ctx, sideFill(ctx, { x: 0, y: y - shaft / 2 }, { x: 0, y: y + shaft / 2 }, wood), wood.line, 1.8);
   // Culo del virote, de latón, con su muesca.
