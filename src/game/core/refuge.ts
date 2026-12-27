@@ -122,9 +122,9 @@ export function tradePosts(refuge: Refuge, id: TradeId): number {
   return refuge.posts[id] ?? REFUGE.posts.start;
 }
 
-/** Mas puestos que puede tener un oficio (5). */
-export function maxPosts(): number {
-  return REFUGE.posts.start + REFUGE.posts.prices.length;
+/** Mas puestos que puede tener el oficio `id`: 5 o, los que producen, 6 (0.44.0). */
+export function maxPosts(id: TradeId): number {
+  return REFUGE.trades[id].posts;
 }
 
 /** Puestos libres del oficio `id`: ninguno si esta cerrado. */
@@ -276,11 +276,11 @@ export function growRoom<W extends RefugeWallet>(wallet: W): W {
   return { ...wallet, seeds: wallet.seeds - next.price, gears: wallet.gears - next.gears, refuge: admit({ ...wallet.refuge, room: next.room }) };
 }
 
-/** El siguiente puesto del oficio `id`: cual es (3.º, 4.º o 5.º) y lo que cuesta. Null con todos montados. */
+/** El siguiente puesto del oficio `id`: cual es (del 3.º en adelante) y lo que cuesta. Null con todos montados. */
 export function nextPost(refuge: Refuge, id: TradeId): { post: number; price: number } | null {
   const posts = tradePosts(refuge, id);
   const price = REFUGE.posts.prices[posts - REFUGE.posts.start];
-  return price === undefined ? null : { post: posts + 1, price };
+  return price === undefined || posts >= maxPosts(id) ? null : { post: posts + 1, price };
 }
 
 export function postBlocker(wallet: RefugeWallet, id: TradeId): RefugeBlocker | null {
@@ -466,7 +466,7 @@ function isRoom(value: unknown): value is number {
 
 /** ¿Es un reparto valido (para la partida guardada)? Solo oficios que existen, con gente de 0 a los puestos que puede tener. */
 export function isJobs(value: unknown): value is Jobs {
-  return isRecord(value) && Object.entries(value).every(([id, count]) => isTradeId(id) && isCount(count, maxPosts()));
+  return isRecord(value) && Object.entries(value).every(([id, count]) => isTradeId(id) && isCount(count, maxPosts(id)));
 }
 
 /**
@@ -483,7 +483,7 @@ export function sanitizeRefuge(value: unknown): Refuge | null {
   const waiting = isCount(value.waiting) ? value.waiting : 0;
   const posts: Partial<Record<TradeId, number>> = {};
   if (isRecord(value.posts)) {
-    for (const [id, count] of Object.entries(value.posts)) if (isTradeId(id) && isCount(count, maxPosts()) && count > REFUGE.posts.start) posts[id] = count;
+    for (const [id, count] of Object.entries(value.posts)) if (isTradeId(id) && isCount(count, maxPosts(id)) && count > REFUGE.posts.start) posts[id] = count;
   }
   const listed: unknown[] = Array.isArray(value.opened) ? value.opened : [];
   const opened = [...new Set(listed.filter(isTradeId))];

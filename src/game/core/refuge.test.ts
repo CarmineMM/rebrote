@@ -61,10 +61,12 @@ describe('Refugio: los oficios y sus numeros (RF-04, RF-08, RF-11)', () => {
     expect(TRADE_IDS.map(opensAt)).toEqual([3, 5, 8, 11]);
   });
 
-  it('cada oficio empieza con 2 puestos y llega a 5; el 3.º, el 4.º y el 5.º cuestan 10, 20 y 40 engranajes', () => {
+  it('cada oficio empieza con 2 puestos y llega a 5, o a 6 el semillero y el banco; del 3.º al 6.º cuestan 20, 40, 80 y 140 engranajes (0.44.0, Carmine)', () => {
     expect(REFUGE.posts.start).toBe(2);
-    expect(maxPosts()).toBe(5);
-    expect(REFUGE.posts.prices).toEqual([10, 20, 40]);
+    expect(TRADE_IDS.map(maxPosts)).toEqual([6, 5, 6, 5]);
+    expect(REFUGE.posts.prices).toEqual([20, 40, 80, 140]);
+    // Hay precio para todos los puestos que se pueden montar.
+    expect(REFUGE.posts.start + REFUGE.posts.prices.length).toBe(Math.max(...TRADE_IDS.map(maxPosts)));
   });
 
   it('el sitio pasa de 3 a 5, 8, 11, 15 y 20 por 880, 1760, 3300, 5500 y 8800 semillas (0.42.0, Carmine)', () => {
@@ -127,7 +129,7 @@ describe('Refugio: llegan los supervivientes de Ada (RF-03, SV-03)', () => {
 describe('Refugio: el reparto (RF-05)', () => {
   it('se mueve a uno del descanso a un oficio con puesto libre y de vuelta, gratis', () => {
     const refuge = openRefuge();
-    const montado = addPost(wallet(refuge, 0, 10), 'seedbed').refuge as Refuge;
+    const montado = addPost(wallet(refuge, 0, 20), 'seedbed').refuge as Refuge;
     const moved = moveSurvivor(montado, 'rest', 'seedbed');
     expect(workers(moved.jobs, 'seedbed')).toBe(3);
     expect(resting(moved)).toBe(0);
@@ -181,11 +183,10 @@ describe('Refugio: ampliar el sitio con semillas (RF-08)', () => {
     expect(growRoom(once)).toBe(once);
   });
 
-  it('llega a 20, los puestos de los cuatro oficios, y no pasa de ahi', () => {
+  it('llega a 20 y no pasa de ahi', () => {
     let current = wallet(openRefuge(), 99_999, 500);
     for (let i = 0; i < 5; i++) current = growRoom(current);
     expect(current.refuge?.room).toBe(20);
-    expect(maxPosts() * TRADE_IDS.length).toBe(20);
     expect(current.seeds).toBe(99_999 - 880 - 1760 - 3300 - 5500 - 8800);
     expect(current.gears).toBe(500 - 170 - 260);
     expect(nextRoom(current.refuge as Refuge)).toBeNull();
@@ -209,15 +210,20 @@ describe('Refugio: ampliar el sitio con semillas (RF-08)', () => {
 });
 
 describe('Refugio: montar puestos con engranajes (RF-08)', () => {
-  it('el 3.º cuesta 10, el 4.º 20 y el 5.º 40; despues, ninguno mas', () => {
-    let current = wallet(openRefuge(), 0, 100);
-    expect(nextPost(current.refuge as Refuge, 'seedbed')).toEqual({ post: 3, price: 10 });
-    current = addPost(current, 'seedbed');
-    expect(nextPost(current.refuge as Refuge, 'seedbed')).toEqual({ post: 4, price: 20 });
-    current = addPost(addPost(current, 'seedbed'), 'seedbed');
-    expect(tradePosts(current.refuge as Refuge, 'seedbed')).toBe(5);
-    expect(current.gears).toBe(30);
-    expect(nextPost(current.refuge as Refuge, 'seedbed')).toBeNull();
+  it('el 3.º cuesta 20, el 4.º 40, el 5.º 80 y, donde lo hay, el 6.º 140; despues, ninguno mas', () => {
+    let current = wallet(openRefuge(), 0, 300);
+    const paid: number[] = [];
+    for (let next = nextPost(current.refuge as Refuge, 'seedbed'); next; next = nextPost(current.refuge as Refuge, 'seedbed')) {
+      expect(next.post).toBe(3 + paid.length);
+      paid.push(next.price);
+      current = addPost(current, 'seedbed');
+    }
+    expect(paid).toEqual([20, 40, 80, 140]);
+    expect(tradePosts(current.refuge as Refuge, 'seedbed')).toBe(6);
+    expect(current.gears).toBe(20);
+    // Los exploradores se quedan en 5.
+    expect(nextPost({ ...openRefuge(), posts: { scouts: 4 } }, 'scouts')).toEqual({ post: 5, price: 80 });
+    expect(nextPost({ ...openRefuge(), posts: { scouts: 5 } }, 'scouts')).toBeNull();
     expect(postBlocker(current, 'seedbed')).toBe('max-step');
     expect(addPost(current, 'seedbed')).toBe(current);
   });
@@ -256,9 +262,9 @@ describe('Refugio: el semillero y su cesto (RF-11, SV-04)', () => {
     expect(fillBasket(filled, 42)).toBe(filled);
   });
 
-  it('en el cesto vacio cabe el brote mas largo con los cinco puestos ocupados', () => {
+  it('en el cesto vacio cabe el brote mas largo con los seis puestos ocupados', () => {
     const longest = Math.max(...OUTBREAKS.map((outbreak) => roundCount(outbreak.id))) - 1;
-    expect(seedbedYield({ seedbed: REFUGE.posts.start + REFUGE.posts.prices.length }, longest)).toBeLessThanOrEqual(REFUGE.seedbed.basket);
+    expect(seedbedYield({ seedbed: maxPosts('seedbed') }, longest)).toBeLessThanOrEqual(REFUGE.seedbed.basket);
   });
 
   it('lo que cabe entero no llena el cesto', () => {
@@ -285,10 +291,12 @@ describe('Refugio: el semillero y su cesto (RF-11, SV-04)', () => {
 });
 
 describe('Refugio: lo guardado', () => {
-  it('un reparto valido solo tiene oficios que existen con gente de 0 a 5', () => {
+  it('un reparto valido solo tiene oficios que existen con gente de 0 a sus puestos (5 o 6)', () => {
     expect(isJobs({})).toBe(true);
     expect(isJobs({ seedbed: 2, scouts: 0 })).toBe(true);
-    expect(isJobs({ seedbed: 6 })).toBe(false);
+    expect(isJobs({ seedbed: 6, bench: 6, scouts: 5 })).toBe(true);
+    expect(isJobs({ seedbed: 7 })).toBe(false);
+    expect(isJobs({ scouts: 6 })).toBe(false);
     expect(isJobs({ seedbed: 1.5 })).toBe(false);
     expect(isJobs({ farm: 1 })).toBe(false);
     expect(isJobs([])).toBe(false);
@@ -452,9 +460,9 @@ describe('Refugio: el banco del taller y su caja (T-077, RF-11)', () => {
     expect(benchYield({ bench: 3 }, -1)).toBe(0);
   });
 
-  it('en la caja vacia cabe el brote mas largo con los cinco puestos ocupados', () => {
+  it('en la caja vacia cabe el brote mas largo con los seis puestos ocupados', () => {
     const longest = Math.max(...OUTBREAKS.map((outbreak) => roundCount(outbreak.id))) - 1;
-    expect(benchYield({ bench: REFUGE.posts.start + REFUGE.posts.prices.length }, longest)).toBeLessThanOrEqual(REFUGE.bench.box);
+    expect(benchYield({ bench: maxPosts('bench') }, longest)).toBeLessThanOrEqual(REFUGE.bench.box);
   });
 
   it('la caja guarda hasta 200: llena, no suma mas', () => {

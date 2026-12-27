@@ -560,7 +560,7 @@ describe('progreso permanente: el Refugio (T-075)', () => {
   });
 
   it('ampliar, montar, mover y recoger leen lo guardado justo antes: dos clics no cobran dos veces', () => {
-    const store = storeWith({ seeds: 1000, gears: 15, refuge: { ...openRefuge(), basket: 63 } });
+    const store = storeWith({ seeds: 1000, gears: 25, refuge: { ...openRefuge(), basket: 63 } });
     const keeper = keeperOn(store);
     expect(keeper.growRoom().changed).toBe(true);
     expect(keeper.growRoom().changed).toBe(false);

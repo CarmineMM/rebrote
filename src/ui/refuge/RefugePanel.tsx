@@ -412,7 +412,7 @@ function TradeCard({ id, index, progress, refuge, marks, sending, cheer, onMove,
             action={t.refuge.addPost}
             price={nextPost(refuge, id)?.price ?? null}
             blocker={postBlocker(progress, id)}
-            maxedText={t.refuge.postsMaxed(maxPosts())}
+            maxedText={t.refuge.postsMaxed(maxPosts(id))}
             currency="gears"
             onClick={onPost}
           />
