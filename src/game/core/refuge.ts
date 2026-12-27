@@ -10,7 +10,7 @@
  * - Quien llega entra si cabe y va al primer oficio abierto con puesto libre; si no, descansa (SV-03). Quien no cabe espera
  *   "de camino" (`waiting`) y entra al ampliar el sitio.
  * - Los oficios se abren segun cuantos supervivientes hay (RF-04) y no se vuelven a cerrar.
- * - El sitio se amplia con semillas y los puestos se montan con engranajes (RF-08); los dos solo crecen.
+ * - El sitio se amplia con semillas (y engranajes, de 11 a 15 en adelante: 0.42.1) y los puestos se montan con engranajes (RF-08); los dos solo crecen.
  * - El reparto se cambia gratis cuando se quiera (RF-05); la partida se queda con el de cuando empezo (`MatchState.jobs`).
  * - El semillero y el banco del taller producen por rondas superadas, las mismas que dan semillas (RF-02, SV-04), al acabar
  *   la partida.
@@ -255,24 +255,25 @@ export function matchJobs(refuge: Refuge | null): Jobs {
 /** Por que no se puede ampliar o montar: el Refugio o el oficio cerrado, ya esta todo o faltan semillas o engranajes. */
 export type RefugeBlocker = 'closed' | 'max-step' | 'seeds' | 'gears';
 
-/** La siguiente ampliacion del sitio: a cuantos y lo que cuesta. Null con el sitio al maximo. */
-export function nextRoom(refuge: Refuge): { room: number; price: number } | null {
+/** La siguiente ampliacion del sitio: a cuantos y lo que cuesta, en semillas y engranajes. Null con el sitio al maximo. */
+export function nextRoom(refuge: Refuge): { room: number; price: number; gears: number } | null {
   const step = REFUGE.room.steps.find((candidate) => candidate.to > refuge.room);
-  return step ? { room: step.to, price: step.price } : null;
+  return step ? { room: step.to, price: step.price, gears: 'gears' in step ? step.gears : 0 } : null;
 }
 
 export function roomBlocker(wallet: RefugeWallet): RefugeBlocker | null {
   if (!wallet.refuge) return 'closed';
   const next = nextRoom(wallet.refuge);
   if (!next) return 'max-step';
-  return wallet.seeds < next.price ? 'seeds' : null;
+  if (wallet.seeds < next.price) return 'seeds';
+  return wallet.gears < next.gears ? 'gears' : null;
 }
 
-/** Amplia el sitio un paso, pagado con semillas; los que esperaban "de camino" entran. Si no se puede, lo mismo. */
+/** Amplia el sitio un paso, pagado con semillas y, los grandes, tambien engranajes; los que esperaban "de camino" entran. Si no se puede, lo mismo. */
 export function growRoom<W extends RefugeWallet>(wallet: W): W {
   const next = wallet.refuge ? nextRoom(wallet.refuge) : null;
   if (roomBlocker(wallet) !== null || !wallet.refuge || !next) return wallet;
-  return { ...wallet, seeds: wallet.seeds - next.price, refuge: admit({ ...wallet.refuge, room: next.room }) };
+  return { ...wallet, seeds: wallet.seeds - next.price, gears: wallet.gears - next.gears, refuge: admit({ ...wallet.refuge, room: next.room }) };
 }
 
 /** El siguiente puesto del oficio `id`: cual es (3.º, 4.º o 5.º) y lo que cuesta. Null con todos montados. */

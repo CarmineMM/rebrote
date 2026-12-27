@@ -1,7 +1,7 @@
 /**
  * Investigaciones (T-083): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero, pagado una vez con
  * semillas (y engranajes, si los pide) y para siempre. Van por lineas (`RESEARCH_STEPS`), cada nivel una investigacion:
- * - `shooters`: las disparadoras y el vivero suben hasta el nivel 10 y, desde el tercer acto, el 15 (T-106) y el 20 (0.42.0).
+ * - `shooters`: las disparadoras y el vivero suben hasta el nivel 10 y, desde el tercer acto, el 15 (T-106); el 20 (0.42.0), desde el brote 15.
  * - `fuse` e `infuse` (T-105) y `coins` (T-106), las pasivas: fusionar e infundir curan, y se empieza con mas monedas.
  * - `backpack` (T-107), otra pasiva: se llevan mas inventos e ingenios a cada brote.
  * - `throttle` (T-106): A toda marcha, el poder, que se lleva al brote como un invento (`throttle.ts`).
@@ -11,7 +11,8 @@
  * Las reglas son puras, como las de la tienda (`shop.ts`): reciben lo que tiene el jugador y devuelven lo nuevo, o lo mismo
  * si no se puede (dos clics seguidos nunca cobran dos veces).
  */
-import { POWERS, RESEARCH } from '../config/balance';
+import { OUTBREAKS, POWERS, RESEARCH } from '../config/balance';
+import type { OutbreakId } from './outbreaks';
 
 export type ResearchId = keyof typeof RESEARCH;
 
@@ -29,9 +30,24 @@ export interface ResearchWallet {
 /** Nada investigado: el de quien empieza. */
 export const NO_RESEARCH: readonly ResearchId[] = [];
 
+/**
+ * El brote que hay que vencer para poder investigar `id`: el suyo (`after`) o el que va en su numero (`afterNumber`, 0.42.1). Null si ese
+ * brote aun no esta en el juego: no se puede investigar.
+ */
+export function researchOpener(id: ResearchId, outbreaks: readonly { readonly id: OutbreakId }[] = OUTBREAKS): OutbreakId | null {
+  const step = RESEARCH[id];
+  return 'after' in step ? step.after : (outbreaks[step.afterNumber - 1]?.id ?? null);
+}
+
+/** ¿Se vencio ya el brote que abre `id`? */
+function isOpened(defeated: readonly string[], id: ResearchId): boolean {
+  const opener = researchOpener(id);
+  return opener !== null && defeated.includes(opener);
+}
+
 /** ¿Esta la mesa en el Invernadero? Con el Taller: Melissa ya vencida. */
 export function isResearchTableOpen(defeated: readonly string[]): boolean {
-  return RESEARCH_IDS.some((id) => defeated.includes(RESEARCH[id].after));
+  return RESEARCH_IDS.some((id) => isOpened(defeated, id));
 }
 
 /** ¿Ya se investigo `id`? */
@@ -46,7 +62,7 @@ export function researchGears(id: ResearchId): number {
 }
 
 /**
- * Por que no se puede investigar `id`: ya esta, le falta el nivel anterior (`needs`) o vencer a su jefe (`after`), o faltan
+ * Por que no se puede investigar `id`: ya esta, le falta el nivel anterior (`needs`) o vencer a su jefe (`researchOpener`), o faltan
  * semillas o, con ellas, engranajes.
  */
 export type ResearchBlocker = 'done' | 'locked' | 'seeds' | 'gears';
@@ -54,7 +70,7 @@ export type ResearchBlocker = 'done' | 'locked' | 'seeds' | 'gears';
 export function researchBlocker(wallet: ResearchWallet, id: ResearchId): ResearchBlocker | null {
   if (isResearched(wallet.research, id)) return 'done';
   const step = RESEARCH[id];
-  if (!wallet.defeated.includes(step.after)) return 'locked';
+  if (!isOpened(wallet.defeated, id)) return 'locked';
   if ('needs' in step && !isResearched(wallet.research, step.needs)) return 'locked';
   if (wallet.seeds < step.price) return 'seeds';
   return wallet.gears < researchGears(id) ? 'gears' : null;

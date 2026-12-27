@@ -189,7 +189,7 @@ Los oficios se abren según cuántos supervivientes hay:
 
 | Qué | Con qué | Precio |
 |---|---|---|
-| Sitio: de 3 a 5, a 8, a 11, a 15 y a 20 | Semillas | 880, 1760, 3300, 5500 y 8800 (0.42.0; antes, 800, 1600, 3000 y 5000 hasta 15) |
+| Sitio: de 3 a 5, a 8, a 11, a 15 y a 20 | Semillas y, los dos últimos, engranajes | 880, 1760, 3300, 5500 + 170 engranajes y 8800 + 260 engranajes (0.42.1; antes, 800, 1600, 3000 y 5000 hasta 15) |
 | Un puesto más en un oficio (del 3.º al 5.º) | Engranajes | 10, 20 y 40 |
 
 Al diseñarlo, el semillero con 4 supervivientes daba unas 84 semillas por brote de 8 rondas, un tercio de lo que da repetir el brote 6. Desde 0.31.2 (Carmine, 19 dic 2026) da 3220 (5600 desde 0.30.18).

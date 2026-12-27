@@ -7,7 +7,7 @@
  */
 import type { CSSProperties, ReactNode } from 'react';
 import { BASE_LEVEL, RESEARCH } from '../game/config/balance';
-import { RESEARCH_STEPS, carryLimit, healingOf, researchBlocker, researchGears, researchLevel, researchLevelCap, startingCoins, type ResearchId, type ResearchTrack } from '../game/core/research';
+import { RESEARCH_STEPS, carryLimit, healingOf, researchBlocker, researchGears, researchLevel, researchLevelCap, researchOpener, startingCoins, type ResearchId, type ResearchTrack } from '../game/core/research';
 import type { NurseryArt, ResearchArt } from '../game/EventBus';
 import type { Progress } from '../game/progress';
 import { formatPercent, type Dictionary } from '../i18n';
@@ -77,6 +77,14 @@ function Backpack() {
   );
 }
 
+/** Que hay que vencer para investigar `id`: su jefe o, si su brote aun no esta en el juego, el numero del brote. */
+function lockedText(t: Dictionary, id: ResearchId): string {
+  const opener = researchOpener(id);
+  const step = RESEARCH[id];
+  if (opener === null && 'afterNumber' in step) return t.research.lockedUntil(step.afterNumber);
+  return opener === null ? '' : t.research.locked(bossName(t, opener));
+}
+
 interface ResearchSheetProps {
   track: SheetTrack;
   index: number;
@@ -134,7 +142,7 @@ export function ResearchSheet({ track, index, progress, nursery, photos, cheer, 
         )}
         {next && blocker === 'locked' ? (
           <p className="rtable-locked">
-            <span className="lock-icon" aria-hidden="true" /> {t.research.locked(bossName(t, RESEARCH[next].after))}
+            <span className="lock-icon" aria-hidden="true" /> {lockedText(t, next)}
           </p>
         ) : (
           <BuyButton

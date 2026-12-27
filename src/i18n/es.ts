@@ -1373,6 +1373,8 @@ export const es = {
     ready: 'Hay algo que investigar',
     /** Lo que aun no se puede investigar: falta vencer a un jefe. */
     locked: (boss: string) => `Se abre al vencer a ${boss}`,
+    /** Lo mismo con un brote que aun no esta en el juego: por su numero (0.42.1). */
+    lockedUntil: (outbreak: number) => `Se abre al vencer el brote ${outbreak}`,
     leveled: (level: number) => `¡Nivel ${level}!`,
     /** `cap`: el tope al que llega: 10, 15 (T-106) o 20 (0.42.0). */
     shooters: {
@@ -1502,7 +1504,8 @@ export const es = {
     room: 'Sitio',
     roomAction: (room: number) => `Sitio para ${room}`,
     roomMaxed: 'Sitio al máximo',
-    roomBy: 'Patty hace sitio con semillas.',
+    /** Las ampliaciones grandes piden tambien engranajes (0.42.1). */
+    roomBy: (gears: boolean): string => (gears ? 'Patty hace sitio con semillas y engranajes.' : 'Patty hace sitio con semillas.'),
     roomGrown: (room: number) => `¡Sitio para ${room}!`,
     /** Los oficios (RF-04): su nombre y lo que hacen. */
     trades: {

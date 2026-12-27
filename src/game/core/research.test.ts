@@ -19,6 +19,7 @@ import {
   researchGears,
   researchLevel,
   researchLevelCap,
+  researchOpener,
   sanitizeResearch,
   startingCoins,
   type ResearchId,
@@ -146,7 +147,6 @@ describe('las lineas de la mesa (T-106, Carmine, 25 dic 2026)', () => {
     const city = ACTS.find((act) => act.id === 'city')!;
     const first = OUTBREAKS.findIndex((outbreak) => outbreak.id === city.from);
     expect(RESEARCH.level15.after).toBe(OUTBREAKS[first - 1].id);
-    expect(RESEARCH.level20.after).toBe(RESEARCH.level15.after);
   });
 
   it('`level15` cuesta 20.000 semillas (0.42.0; antes, 15.000), pide `level10` y el tercer acto, y sube el tope al 15', () => {
@@ -159,15 +159,23 @@ describe('las lineas de la mesa (T-106, Carmine, 25 dic 2026)', () => {
     expect([nextResearch([], 'shooters'), nextResearch(['level10'], 'shooters'), nextResearch(done.research, 'shooters')]).toEqual(['level10', 'level15', 'level20']);
   });
 
-  it('`level20` cuesta 40.000 semillas y 3000 engranajes, pide `level15` y sube el tope al 20 (0.42.0, Carmine)', () => {
-    expect(researchBlocker({ ...wallet(40_000, CITY, 3000), research: ['level10'] }, 'level20')).toBe('locked');
-    const ready = { ...wallet(40_000, CITY, 3000), research: ['level10', 'level15'] as const };
-    expect(researchBlocker({ ...ready, seeds: 39_999 }, 'level20')).toBe('seeds');
-    expect(researchBlocker({ ...ready, gears: 2999 }, 'level20')).toBe('gears');
-    const done = doResearch(ready, 'level20');
-    expect(done).toMatchObject({ seeds: 0, gears: 0, research: ['level10', 'level15', 'level20'] });
-    expect(researchLevelCap(done.research)).toBe(20);
-    expect(nextResearch(done.research, 'shooters')).toBeNull();
+  it('`level20` cuesta 40.000 semillas y 3000 engranajes y sube el tope al 20 (0.42.0, Carmine)', () => {
+    expect(RESEARCH.level20).toEqual({ price: 40_000, gears: 3000, afterNumber: 15, levelCap: 20, needs: 'level15' });
+    const all: readonly ResearchId[] = ['level10', 'level15', 'level20'];
+    expect(researchLevelCap(all)).toBe(20);
+    expect(nextResearch(all, 'shooters')).toBeNull();
+  });
+
+  it('`level20` se abre al vencer el brote 15, y mientras no exista no se puede investigar (0.42.1, Carmine)', () => {
+    const fifteen = Array.from({ length: 15 }, (_, i) => ({ id: OUTBREAKS[i % OUTBREAKS.length].id }));
+    expect(researchOpener('level20', fifteen.slice(0, 14))).toBeNull();
+    expect(researchOpener('level20', fifteen)).toBe(fifteen[14].id);
+    expect(researchOpener('level15')).toBe('nimda');
+    const rich = { ...wallet(1_000_000, OUTBREAKS.map(({ id }) => id), 10_000), research: ['level10', 'level15'] as const };
+    // Al llegar el brote 15 a `OUTBREAKS`, vencerlo lo abre.
+    expect(researchBlocker(rich, 'level20')).toBe(OUTBREAKS.length < 15 ? 'locked' : null);
+    expect(doResearch(rich, 'level20') === rich).toBe(OUTBREAKS.length < 15);
+    expect(researchBlocker({ ...rich, defeated: OUTBREAKS.slice(0, 14).map(({ id }) => id) }, 'level20')).toBe('locked');
   });
 
   it('las monedas de inicio: diez niveles de 10.000 semillas, de 100 en 100 hasta 1000, en cualquier brote', () => {

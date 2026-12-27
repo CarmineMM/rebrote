@@ -236,7 +236,7 @@ export function RefugePanel({ progress, refuge, actions }: RefugePanelProps) {
               <p className="plab-about" aria-live="polite">
                 {t.refuge.resting(free)} {refuge.waiting > 0 && t.refuge.waiting(refuge.waiting)}
               </p>
-              <p className="plab-about refuge-room-by">{t.refuge.roomBy}</p>
+              <p className="plab-about refuge-room-by">{t.refuge.roomBy((room?.gears ?? 0) > 0)}</p>
             </>
           )}
           <div className="refuge-home-actions">
@@ -245,6 +245,7 @@ export function RefugePanel({ progress, refuge, actions }: RefugePanelProps) {
                 name={t.refuge.room}
                 action={room ? t.refuge.roomAction(room.room) : t.refuge.room}
                 price={room?.price ?? null}
+                gears={room && room.gears > 0 ? { price: room.gears, short: progress.gears < room.gears } : undefined}
                 blocker={roomBlocker(progress)}
                 maxedText={t.refuge.roomMaxed}
                 onClick={grow}

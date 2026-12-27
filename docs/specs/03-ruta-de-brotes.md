@@ -39,6 +39,7 @@ De menos a más daño, mezclando dos cosas: lo que le hizo a los equipos y lo qu
 
 ## Decisiones de la ruta (21 nov 2026)
 
+- **El brote 15 (MyDoom) abre las disparadoras de nivel 20** (Carmine, 27 dic 2026): vencerlo permite investigarlas en la mesa. Ya está puesto por su número (`level20` en `RESEARCH`); al hacer el brote, comprobar que se abre.
 - **Ruta larga.** Se usan los 25 jefes de la lista, 26 con el final. La ruta corta de 10 brotes queda descartada.
 - **El orden de la lista es el orden de los brotes.** Blaster se queda en el puesto 11 (H-08 cerrada). El brote 2 es Elk Cloner.
 - **El escudo no espera a Blaster.** Sale en el brote 2 para no dejar al jugador sin progreso, así que Elk Cloner necesita una mecánica que lo justifique (T-026: sus versos y su poema entero, que solo para un escudo).

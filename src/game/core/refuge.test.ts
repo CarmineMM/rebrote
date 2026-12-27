@@ -168,7 +168,7 @@ describe('Refugio: el reparto (RF-05)', () => {
 describe('Refugio: ampliar el sitio con semillas (RF-08)', () => {
   it('de 3 a 5 cuesta 880; sin semillas bastantes no se puede', () => {
     const refuge = openRefuge();
-    expect(nextRoom(refuge)).toEqual({ room: 5, price: 880 });
+    expect(nextRoom(refuge)).toEqual({ room: 5, price: 880, gears: 0 });
     expect(roomBlocker(wallet(refuge, 879))).toBe('seeds');
     expect(growRoom(wallet(refuge, 879)).refuge).toBe(refuge);
     const grown = growRoom(wallet(refuge, 1000));
@@ -182,14 +182,25 @@ describe('Refugio: ampliar el sitio con semillas (RF-08)', () => {
   });
 
   it('llega a 20, los puestos de los cuatro oficios, y no pasa de ahi', () => {
-    let current = wallet(openRefuge(), 99_999);
+    let current = wallet(openRefuge(), 99_999, 500);
     for (let i = 0; i < 5; i++) current = growRoom(current);
     expect(current.refuge?.room).toBe(20);
     expect(maxPosts() * TRADE_IDS.length).toBe(20);
     expect(current.seeds).toBe(99_999 - 880 - 1760 - 3300 - 5500 - 8800);
+    expect(current.gears).toBe(500 - 170 - 260);
     expect(nextRoom(current.refuge as Refuge)).toBeNull();
     expect(roomBlocker(current)).toBe('max-step');
     expect(growRoom(current)).toBe(current);
+  });
+
+  it('de 11 a 15 en adelante pide ademas engranajes, el 3 % de sus semillas redondeado a 10 (0.42.1, Carmine)', () => {
+    const at = (room: number) => nextRoom({ ...openRefuge(), room });
+    expect([3, 5, 8, 11, 15].map((room) => at(room)?.gears)).toEqual([0, 0, 0, 170, 260]);
+    for (const room of [11, 15]) expect(at(room)!.gears).toBe(Math.round((at(room)!.price * 0.03) / 10) * 10);
+    const short = wallet({ ...openRefuge(), room: 11 }, 5600, 169);
+    expect(roomBlocker(short)).toBe('gears');
+    expect(growRoom(short)).toBe(short);
+    expect(growRoom({ ...short, gears: 175 })).toMatchObject({ seeds: 100, gears: 5, refuge: { room: 15 } });
   });
 
   it('sin Refugio no hay sitio que ampliar', () => {

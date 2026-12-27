@@ -1059,6 +1059,7 @@ export const en: Dictionary = {
     cheer: 'Researched!',
     ready: 'Something to research',
     locked: (boss) => `Opens when you defeat ${boss}`,
+    lockedUntil: (outbreak) => `Opens when you beat outbreak ${outbreak}`,
     leveled: (level) => `Level ${level}!`,
     shooters: {
       name: (cap) => `Shooters up to level ${cap}`,
@@ -1165,7 +1166,7 @@ export const en: Dictionary = {
     room: 'Room',
     roomAction: (room) => `Room for ${room}`,
     roomMaxed: 'Room maxed out',
-    roomBy: 'Patty makes room with seeds.',
+    roomBy: (gears) => (gears ? 'Patty makes room with seeds and gears.' : 'Patty makes room with seeds.'),
     roomGrown: (room) => `Room for ${room}!`,
     trades: {
       seedbed: 'Seedbed',

@@ -61,7 +61,8 @@ const THROTTLE_STEP = { after: 'melissa' } as const;
  * `level10`: el tope de nivel de las disparadoras sube a `levelCap` en todos los brotes, tambien al rejugar los de antes,
  * y el vivero puede pasar del nivel base 5. Cuesta 5000 desde 0.31.8 (Carmine; antes, 3000). Sustituye a B7-05. `level15`
  * (T-106, Carmine, 25 dic 2026), lo mismo hasta el 15, desde el tercer acto: vencer a Nimda, el ultimo del viaje. Cuesta 20.000 desde
- * 0.42.0 (Carmine, 27 dic 2026; antes, 15.000), y `level20`, de la misma version, lo sube al 20 por 40.000 y 3000 engranajes. PROVISIONAL.
+ * 0.42.0 (Carmine, 27 dic 2026; antes, 15.000), y `level20`, de la misma version, lo sube al 20 por 40.000 y 3000 engranajes. Se abre al
+ * vencer el brote 15 (0.42.1, Carmine), que aun no existe: va por su numero (`afterNumber`) y se abrira solo cuando este en `OUTBREAKS`. PROVISIONAL.
  *
  * Las pasivas (T-105, Carmine, 24 dic 2026): fusionar (`fuseHeal`) e infundir (`infuseHeal`) curan a la planta que queda una
  * parte de su vida entera (`heal`). El nivel 2, desde el tercer acto (T-106).
@@ -83,7 +84,7 @@ const THROTTLE_STEP = { after: 'melissa' } as const;
 export const RESEARCH = {
   level10: { price: 5000, after: 'melissa', levelCap: 10 },
   level15: { price: 20_000, after: 'nimda', levelCap: 15, needs: 'level10' },
-  level20: { price: 40_000, gears: 3000, after: 'nimda', levelCap: 20, needs: 'level15' },
+  level20: { price: 40_000, gears: 3000, afterNumber: 15, levelCap: 20, needs: 'level15' },
   fuseHeal1: { price: 10_000, after: 'melissa', heal: 0.5 },
   fuseHeal2: { price: 15_000, after: 'nimda', heal: 1, needs: 'fuseHeal1' },
   infuseHeal1: { price: 10_000, after: 'melissa', heal: 0.5 },
