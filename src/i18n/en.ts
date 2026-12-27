@@ -1039,9 +1039,11 @@ export const en: Dictionary = {
   plantShop: {
     title: 'Nursery',
     shooter: 'Shooter',
+    withSlingshot: 'Shooter and Slingshot',
+    slingshotToo: 'Raises the level of the shooter and the slingshot. For the slingshot, only its damage grows.',
     about: 'Every shooter you sow in a new game starts at its base level. Leveling it up in the game costs what its level costs.',
     level: (level, max) => `Base level ${level} of ${max}`,
-    now: (level) => (level === 1 ? 'Starts at level 1, as always' : `Starts at level ${level}`),
+    now: (level, both) => `${both ? 'Start' : 'Starts'} at level ${level}${level === 1 ? ', as always' : ''}`,
     milestone: 'Bonus and a little garden!',
     maxed: 'Max',
     maxedForNow: 'Max for now',
@@ -1092,8 +1094,9 @@ export const en: Dictionary = {
       text: "Patty and Ada are working on it. They'll tell you when it's ready.",
     },
     slingshot: {
-      about: "The fork is Ada's; the vine, Patty's. It lobs pods over everything, shields included, and they burst on a whole group. The higher the base level of your nursery, the harder it hits.",
+      about: "The fork is Ada's; the vine, Patty's. It lobs pods over everything, shields included, and they burst on a whole group.",
       limit: "It can't reach what's right next to it.",
+      grows: 'Its damage grows along with the base level of your shooters.',
       stats: (damage, seconds) => `${damage} damage per pod · one every ${seconds}`,
       names: { fork: 'Fork', vine: 'Vine' },
       now: {

@@ -67,13 +67,14 @@ describe('Refugio: los oficios y sus numeros (RF-04, RF-08, RF-11)', () => {
     expect(REFUGE.posts.prices).toEqual([10, 20, 40]);
   });
 
-  it('el sitio pasa de 3 a 5, 8, 11 y 15 por 800, 1600, 3000 y 5000 semillas', () => {
+  it('el sitio pasa de 3 a 5, 8, 11, 15 y 20 por 880, 1760, 3300, 5500 y 8800 semillas (0.42.0, Carmine)', () => {
     expect(REFUGE.room.start).toBe(3);
     expect(REFUGE.room.steps.map((step) => [step.to, step.price])).toEqual([
-      [5, 800],
-      [8, 1600],
-      [11, 3000],
-      [15, 5000],
+      [5, 880],
+      [8, 1760],
+      [11, 3300],
+      [15, 5500],
+      [20, 8800],
     ]);
   });
 });
@@ -100,7 +101,7 @@ describe('Refugio: llegan los supervivientes de Ada (RF-03, SV-03)', () => {
     const full = arrive(openRefuge(), 2);
     expect(full.survivors).toBe(3);
     expect(full.waiting).toBe(2);
-    const grown = growRoom(wallet(full, 800)).refuge as Refuge;
+    const grown = growRoom(wallet(full, 880)).refuge as Refuge;
     expect(grown.survivors).toBe(5);
     expect(grown.waiting).toBe(0);
     // Con 5 se abren los exploradores, y los dos que entran van alli: el semillero ya esta lleno.
@@ -110,7 +111,7 @@ describe('Refugio: llegan los supervivientes de Ada (RF-03, SV-03)', () => {
   });
 
   it('sin puesto libre en ningun oficio abierto, quien llega descansa', () => {
-    const refuge = growRoom(wallet(openRefuge(), 800)).refuge as Refuge;
+    const refuge = growRoom(wallet(openRefuge(), 880)).refuge as Refuge;
     const more = arrive(refuge, 1);
     expect(more.survivors).toBe(4);
     expect(more.jobs).toEqual({ seedbed: 2 });
@@ -151,7 +152,7 @@ describe('Refugio: el reparto (RF-05)', () => {
   });
 
   it('de un oficio a otro, si el otro tiene puesto libre', () => {
-    const refuge = growRoom(wallet(arrive(openRefuge(), 2), 800)).refuge as Refuge;
+    const refuge = growRoom(wallet(arrive(openRefuge(), 2), 880)).refuge as Refuge;
     const freed = moveSurvivor(refuge, 'scouts', 'rest');
     const moved = moveSurvivor(freed, 'seedbed', 'scouts');
     expect(moved.jobs).toEqual({ seedbed: 1, scouts: 2 });
@@ -165,13 +166,13 @@ describe('Refugio: el reparto (RF-05)', () => {
 });
 
 describe('Refugio: ampliar el sitio con semillas (RF-08)', () => {
-  it('de 3 a 5 cuesta 800; sin semillas bastantes no se puede', () => {
+  it('de 3 a 5 cuesta 880; sin semillas bastantes no se puede', () => {
     const refuge = openRefuge();
-    expect(nextRoom(refuge)).toEqual({ room: 5, price: 800 });
-    expect(roomBlocker(wallet(refuge, 799))).toBe('seeds');
-    expect(growRoom(wallet(refuge, 799)).refuge).toBe(refuge);
+    expect(nextRoom(refuge)).toEqual({ room: 5, price: 880 });
+    expect(roomBlocker(wallet(refuge, 879))).toBe('seeds');
+    expect(growRoom(wallet(refuge, 879)).refuge).toBe(refuge);
     const grown = growRoom(wallet(refuge, 1000));
-    expect(grown.seeds).toBe(200);
+    expect(grown.seeds).toBe(120);
     expect(grown.refuge?.room).toBe(5);
   });
 
@@ -180,11 +181,12 @@ describe('Refugio: ampliar el sitio con semillas (RF-08)', () => {
     expect(growRoom(once)).toBe(once);
   });
 
-  it('llega a 15 y no pasa de ahi', () => {
+  it('llega a 20, los puestos de los cuatro oficios, y no pasa de ahi', () => {
     let current = wallet(openRefuge(), 99_999);
-    for (let i = 0; i < 4; i++) current = growRoom(current);
-    expect(current.refuge?.room).toBe(15);
-    expect(current.seeds).toBe(99_999 - 800 - 1600 - 3000 - 5000);
+    for (let i = 0; i < 5; i++) current = growRoom(current);
+    expect(current.refuge?.room).toBe(20);
+    expect(maxPosts() * TRADE_IDS.length).toBe(20);
+    expect(current.seeds).toBe(99_999 - 880 - 1760 - 3300 - 5500 - 8800);
     expect(nextRoom(current.refuge as Refuge)).toBeNull();
     expect(roomBlocker(current)).toBe('max-step');
     expect(growRoom(current)).toBe(current);
@@ -475,7 +477,7 @@ describe('Refugio: el atajo de desarrollo ?refugio=N (T-077)', () => {
     expect(refugeCountFromParam('11')).toBe(11);
     expect(refugeCountFromParam(' 8 ')).toBe(8);
     expect(refugeCountFromParam('0')).toBeNull();
-    expect(refugeCountFromParam('16')).toBeNull();
+    expect(refugeCountFromParam('21')).toBeNull();
     expect(refugeCountFromParam('muchos')).toBeNull();
   });
 

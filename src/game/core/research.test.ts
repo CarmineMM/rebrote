@@ -146,16 +146,28 @@ describe('las lineas de la mesa (T-106, Carmine, 25 dic 2026)', () => {
     const city = ACTS.find((act) => act.id === 'city')!;
     const first = OUTBREAKS.findIndex((outbreak) => outbreak.id === city.from);
     expect(RESEARCH.level15.after).toBe(OUTBREAKS[first - 1].id);
+    expect(RESEARCH.level20.after).toBe(RESEARCH.level15.after);
   });
 
-  it('`level15` cuesta 15.000 semillas, pide `level10` y el tercer acto, y sube el tope al 15', () => {
-    const rich = { ...wallet(15_000), research: ['level10'] as const };
+  it('`level15` cuesta 20.000 semillas (0.42.0; antes, 15.000), pide `level10` y el tercer acto, y sube el tope al 15', () => {
+    const rich = { ...wallet(20_000), research: ['level10'] as const };
     expect(researchBlocker(rich, 'level15')).toBe('locked');
-    expect(researchBlocker(wallet(15_000, CITY), 'level15')).toBe('locked');
+    expect(researchBlocker(wallet(20_000, CITY), 'level15')).toBe('locked');
     const done = doResearch({ ...rich, defeated: CITY }, 'level15');
     expect(done).toMatchObject({ seeds: 0, research: ['level10', 'level15'] });
     expect(researchLevelCap(done.research)).toBe(15);
-    expect([nextResearch([], 'shooters'), nextResearch(['level10'], 'shooters'), nextResearch(done.research, 'shooters')]).toEqual(['level10', 'level15', null]);
+    expect([nextResearch([], 'shooters'), nextResearch(['level10'], 'shooters'), nextResearch(done.research, 'shooters')]).toEqual(['level10', 'level15', 'level20']);
+  });
+
+  it('`level20` cuesta 40.000 semillas y 3000 engranajes, pide `level15` y sube el tope al 20 (0.42.0, Carmine)', () => {
+    expect(researchBlocker({ ...wallet(40_000, CITY, 3000), research: ['level10'] }, 'level20')).toBe('locked');
+    const ready = { ...wallet(40_000, CITY, 3000), research: ['level10', 'level15'] as const };
+    expect(researchBlocker({ ...ready, seeds: 39_999 }, 'level20')).toBe('seeds');
+    expect(researchBlocker({ ...ready, gears: 2999 }, 'level20')).toBe('gears');
+    const done = doResearch(ready, 'level20');
+    expect(done).toMatchObject({ seeds: 0, gears: 0, research: ['level10', 'level15', 'level20'] });
+    expect(researchLevelCap(done.research)).toBe(20);
+    expect(nextResearch(done.research, 'shooters')).toBeNull();
   });
 
   it('las monedas de inicio: diez niveles de 10.000 semillas, de 100 en 100 hasta 1000, en cualquier brote', () => {
@@ -189,16 +201,16 @@ describe('las lineas de la mesa (T-106, Carmine, 25 dic 2026)', () => {
     expect(doResearch(one, 'backpack2')).toMatchObject({ seeds: 0, gears: 0, research: ['backpack1', 'backpack2'] });
   });
 
-  it('A toda marcha: el nivel n cuesta 10.000 n semillas y 300 n engranajes, y se pagan los dos', () => {
+  it('A toda marcha: el nivel n cuesta 15.000 n semillas y 450 n engranajes (0.42.0, un 50 % mas), y se pagan los dos', () => {
     const steps = RESEARCH_STEPS.throttle;
-    expect(steps.map((id) => RESEARCH[id].price)).toEqual([10_000, 20_000, 30_000, 40_000, 50_000]);
-    expect(steps.map(researchGears)).toEqual([300, 600, 900, 1200, 1500]);
+    expect(steps.map((id) => RESEARCH[id].price)).toEqual([15_000, 30_000, 45_000, 60_000, 75_000]);
+    expect(steps.map(researchGears)).toEqual([450, 900, 1350, 1800, 2250]);
     expect(researchGears('level10')).toBe(0);
-    expect(researchBlocker(wallet(9999, ['melissa'], 300), 'fullThrottle1')).toBe('seeds');
-    const short = wallet(10_000, ['melissa'], 299);
+    expect(researchBlocker(wallet(14_999, ['melissa'], 450), 'fullThrottle1')).toBe('seeds');
+    const short = wallet(15_000, ['melissa'], 449);
     expect(researchBlocker(short, 'fullThrottle1')).toBe('gears');
     expect(doResearch(short, 'fullThrottle1')).toBe(short);
-    expect(doResearch(wallet(10_500, ['melissa'], 320), 'fullThrottle1')).toMatchObject({ seeds: 500, gears: 20, research: ['fullThrottle1'] });
+    expect(doResearch(wallet(15_500, ['melissa'], 470), 'fullThrottle1')).toMatchObject({ seeds: 500, gears: 20, research: ['fullThrottle1'] });
   });
 });
 

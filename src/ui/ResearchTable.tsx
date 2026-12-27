@@ -11,13 +11,14 @@ import { useState, type CSSProperties } from 'react';
 import { shopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
 import { researchBlocker, researchLevel, type ResearchId } from '../game/core/research';
-import { SLINGSHOT_UPGRADE_IDS, isSlingshotRevealed } from '../game/core/slingshotUpgrades';
-import { upgradeStep, type SlingshotUpgradeId } from '../game/core/workshop';
+import { isSlingshotRevealed } from '../game/core/slingshotUpgrades';
+import type { SlingshotUpgradeId } from '../game/core/workshop';
 import type { NurseryArt } from '../game/EventBus';
 import type { Progress } from '../game/progress';
 import type { Cheer } from './PattyLab';
-import { ResearchSheet, useResearchArt, type SheetTrack } from './ResearchSheet';
+import { ResearchSheet, type SheetTrack } from './ResearchSheet';
 import { SlingshotSheet } from './SlingshotSheet';
+import { useResearchArt } from './useResearchArt';
 import { useText } from './useText';
 
 interface ResearchTableProps {
@@ -38,7 +39,7 @@ const SHEETS: readonly SheetTrack[] = ['shooters', 'throttle', 'backpack', 'coin
 export function ResearchTable({ progress, art, onResearch, onUpgradeSlingshot, unveil }: ResearchTableProps) {
   const t = useText();
   const [cheer, setCheer] = useState<Cheer<SheetTrack> | null>(null);
-  const photos = useResearchArt(SLINGSHOT_UPGRADE_IDS.map((id) => upgradeStep(progress.upgrades, id)).join(','));
+  const photos = useResearchArt(progress.upgrades);
   const act = (id: ResearchId, track: SheetTrack) => {
     if (researchBlocker(progress, id) !== null || !onResearch(id)) return;
     sfx.play(shopCue({ type: 'research' }).id);

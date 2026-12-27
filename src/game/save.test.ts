@@ -169,7 +169,7 @@ describe('partida guardada: el nivel base (T-023)', () => {
   it('una guardada sin nivel base, o con uno que no existe, no se carga', () => {
     const { baseLevel: _, ...without } = createMatch();
     expect(decodeSave(JSON.stringify({ version: SAVE_VERSION, savedAt: 0, match: without, pendingUnlock: null }))).toBeNull();
-    const broken = { ...createMatch(), baseLevel: 16 };
+    const broken = { ...createMatch(), baseLevel: 21 };
     expect(decodeSave(JSON.stringify({ version: SAVE_VERSION, savedAt: 0, match: broken, pendingUnlock: null }))).toBeNull();
   });
 });

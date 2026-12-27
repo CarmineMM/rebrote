@@ -11,15 +11,17 @@ export const REFUGE = {
   fromAda: 3,
   /**
    * Sitio: cuantos caben. Empieza en `start`, justo los que trae Ada; cada ampliacion pasa al siguiente `to` y cuesta su
-   * `price` en semillas (RF-08). La hace Patty.
+   * `price` en semillas (RF-08). La hace Patty. Desde 0.42.0 (Carmine, 27 dic 2026) llega a 20, los puestos de los cuatro
+   * oficios, y cada paso cuesta un 10 % mas (antes, 800, 1600, 3000 y 5000 hasta 15): 20.240 semillas en total. PROVISIONAL.
    */
   room: {
     start: 3,
     steps: [
-      { to: 5, price: 800 },
-      { to: 8, price: 1600 },
-      { to: 11, price: 3000 },
-      { to: 15, price: 5000 },
+      { to: 5, price: 880 },
+      { to: 8, price: 1760 },
+      { to: 11, price: 3300 },
+      { to: 15, price: 5500 },
+      { to: 20, price: 8800 },
     ],
   },
   /** Puestos de cada oficio: empieza con `start`; Ada monta el 3.º, el 4.º y el 5.º con engranajes, a `prices` (RF-08). */

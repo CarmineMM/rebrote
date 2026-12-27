@@ -1343,10 +1343,13 @@ export const es = {
   plantShop: {
     title: 'Vivero',
     shooter: 'Disparadora',
+    /** Con el Tirachinas hecho (0.42.0), sale al lado de la disparadora: el nivel base es de los dos. */
+    withSlingshot: 'Disparadora y Tirachinas',
+    slingshotToo: 'Aumenta el nivel de la disparadora y del Tirachinas. En el Tirachinas crece solo el daño.',
     about: 'Toda disparadora que siembres en una partida nueva nace en su nivel base. Subirla en la partida cuesta lo de su nivel.',
     level: (level: number, max: number) => `Nivel base ${level} de ${max}`,
     /** Lo que da el nivel base de ahora. */
-    now: (level: number) => (level === 1 ? 'Nace en nivel 1, como siempre' : `Nace en nivel ${level}`),
+    now: (level: number, both: boolean) => `${both ? 'Nacen' : 'Nace'} en nivel ${level}${level === 1 ? ', como siempre' : ''}`,
     /** Con premio: el nivel 5 suma mas y trae su jardincito (T-027). */
     milestone: '¡Premio y jardincito!',
     maxed: 'Máximo',
@@ -1371,7 +1374,7 @@ export const es = {
     /** Lo que aun no se puede investigar: falta vencer a un jefe. */
     locked: (boss: string) => `Se abre al vencer a ${boss}`,
     leveled: (level: number) => `¡Nivel ${level}!`,
-    /** `cap`: el tope al que llega, 10 o 15 (T-106). */
+    /** `cap`: el tope al que llega: 10, 15 (T-106) o 20 (0.42.0). */
     shooters: {
       name: (cap: number) => `Disparadoras hasta el nivel ${cap}`,
       about: 'Tus disparadoras crecen más: el tope sube en todas tus partidas, y su nivel base del vivero, también.',
@@ -1412,8 +1415,9 @@ export const es = {
     },
     /** El Tirachinas (T-113): se destapa al vencer a Sasser, se hace aqui y en su hoja se mejora. Su nombre, en `hud.cardNames`. */
     slingshot: {
-      about: 'La horquilla es de Ada; la liana, de Patty. Lanza vainas por encima de todo, escudos incluidos, y revientan en zona. Pega más cuanto más alto sea el nivel base de tu vivero.',
+      about: 'La horquilla es de Ada; la liana, de Patty. Lanza vainas por encima de todo, escudos incluidos, y revientan en zona.',
       limit: 'No alcanza a lo que tiene pegado.',
+      grows: 'Su daño crece junto con el nivel base de tus disparadoras.',
       stats: (damage: string, seconds: string) => `${damage} de daño por vaina · una cada ${seconds}`,
       names: { fork: 'Horquilla', vine: 'Liana' },
       now: {

@@ -122,6 +122,7 @@ export function SlingshotSheet({ index, progress, photo, unveil, onResearch, onU
         <p className="rtable-about">{words.about}</p>
         {!owned && <p className="rtable-effect">{words.stats(valueOf('fork', progress.baseLevel, {}), valueOf('vine', progress.baseLevel, {}))}</p>}
         <p className="rtable-limit">{words.limit}</p>
+        <p className="rtable-grows">{words.grows}</p>
         {!owned && (
           <BuyButton name={name} action={t.research.action} price={price} gears={{ price: gears, short: progress.gears < gears }} blocker={blocker} maxedText={t.research.done} onClick={make} />
         )}

@@ -3,12 +3,12 @@
  * Lleva su dibujo, sus niveles en hojitas, lo que da ahora, lo que dara el siguiente e "Investigar" con su precio en semillas
  * y, algunas, tambien en engranajes. Si el siguiente nivel pide vencer a un jefe, lo dice en vez del boton.
  *
- * Las reglas son de `core/research.ts`; las fotos de las plantas las compone la escena al pedirselas (`useResearchArt`).
+ * Las reglas son de `core/research.ts`; las fotos de las plantas las compone la escena al pedirselas (`useResearchArt.ts`).
  */
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { BASE_LEVEL, RESEARCH } from '../game/config/balance';
 import { RESEARCH_STEPS, carryLimit, healingOf, researchBlocker, researchGears, researchLevel, researchLevelCap, startingCoins, type ResearchId, type ResearchTrack } from '../game/core/research';
-import { EventBus, GameEvents, type NurseryArt, type ResearchArt } from '../game/EventBus';
+import type { NurseryArt, ResearchArt } from '../game/EventBus';
 import type { Progress } from '../game/progress';
 import { formatPercent, type Dictionary } from '../i18n';
 import { bossName } from './outbreakName';
@@ -18,22 +18,6 @@ import { useText } from './useText';
 
 /** Las lineas que van en una hoja de estas: la del Tirachinas tiene la suya (`SlingshotSheet`, T-113). */
 export type SheetTrack = Exclude<ResearchTrack, 'slingshot'>;
-
-/** Las fotos de las hojas: se piden al abrir la mesa, al arrancar la escena y al cambiar `look`, lo mejorado del Tirachinas (T-113). */
-export function useResearchArt(look: string): ResearchArt | null {
-  const [art, setArt] = useState<ResearchArt | null>(null);
-  useEffect(() => {
-    const ask = () => EventBus.emit(GameEvents.researchArtRequested);
-    EventBus.on(GameEvents.researchArt, setArt);
-    EventBus.on(GameEvents.sceneReady, ask);
-    ask();
-    return () => {
-      EventBus.off(GameEvents.researchArt, setArt);
-      EventBus.off(GameEvents.sceneReady, ask);
-    };
-  }, [look]);
-  return art;
-}
 
 /** El tope de nivel con `level` investigaciones de las disparadoras; sin ninguna, el del vivero de siempre. */
 const capAt = (level: number): number => (level === 0 ? BASE_LEVEL.open : RESEARCH[RESEARCH_STEPS.shooters[level - 1]].levelCap);

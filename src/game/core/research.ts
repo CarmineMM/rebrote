@@ -1,7 +1,7 @@
 /**
  * Investigaciones (T-083): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero, pagado una vez con
  * semillas (y engranajes, si los pide) y para siempre. Van por lineas (`RESEARCH_STEPS`), cada nivel una investigacion:
- * - `shooters`: las disparadoras y el vivero suben hasta el nivel 10 y, desde el tercer acto, el 15 (T-106).
+ * - `shooters`: las disparadoras y el vivero suben hasta el nivel 10 y, desde el tercer acto, el 15 (T-106) y el 20 (0.42.0).
  * - `fuse` e `infuse` (T-105) y `coins` (T-106), las pasivas: fusionar e infundir curan, y se empieza con mas monedas.
  * - `backpack` (T-107), otra pasiva: se llevan mas inventos e ingenios a cada brote.
  * - `throttle` (T-106): A toda marcha, el poder, que se lleva al brote como un invento (`throttle.ts`).
@@ -39,7 +39,7 @@ export function isResearched(research: readonly ResearchId[], id: ResearchId): b
   return research.includes(id);
 }
 
-/** Engranajes que pide `id`, ademas de las semillas: A toda marcha (T-106), la mochila de 4 y las monedas de inicio desde el nivel 5 (T-107). */
+/** Engranajes que pide `id`, ademas de las semillas: A toda marcha (T-106), las disparadoras hasta el 20 (0.42.0), la mochila de 4 y las monedas de inicio desde el nivel 5 (T-107). */
 export function researchGears(id: ResearchId): number {
   const step = RESEARCH[id];
   return 'gears' in step ? step.gears : 0;
@@ -68,7 +68,7 @@ export function doResearch<W extends ResearchWallet>(wallet: W, id: ResearchId):
 
 /** Las lineas de la mesa: las investigaciones de cada una, un nivel cada una, en orden. */
 export const RESEARCH_STEPS = {
-  shooters: ['level10', 'level15'],
+  shooters: ['level10', 'level15', 'level20'],
   fuse: ['fuseHeal1', 'fuseHeal2'],
   infuse: ['infuseHeal1', 'infuseHeal2'],
   coins: [
@@ -107,7 +107,7 @@ export function nextResearch(research: readonly ResearchId[], track: ResearchTra
 }
 
 /**
- * El tope de nivel que da lo investigado (`level10`, 10; `level15`, 15), o 0 sin nada. El de cada ronda nunca baja de el
+ * El tope de nivel que da lo investigado (`level10`, 10; `level15`, 15; `level20`, 20), o 0 sin nada. El de cada ronda nunca baja de el
  * (`levelCap`, en `rounds.ts`), en cualquier brote.
  */
 export function researchLevelCap(research: readonly ResearchId[]): number {

@@ -201,7 +201,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/game/core/
 
 - `acts.ts`: Actos de la historia (T-054, ES5-02; `04-historia.md`): tramos seguidos de brotes que comparten escenario y musica.
-- `baseLevel.ts`: Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026): una mejora permanente que se compra con semillas en el Invernadero, del 1 al `BASE_LEVEL.max`.
+- `baseLevel.ts`: Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026): una mejora permanente que se compra con semillas en el Invernadero (y engranajes desde el paso al 11, 0.42.0), del 1 al `BASE_LEVEL.max`.
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
 - `boost.ts`: El impulso de recolocar (T-105, Carmine, 24 dic 2026): lo que se recoloca con el invento en el nivel 5 o mas dispara mas seguido un rato y, en el 10, tambien pega mas (`RELOCATE.boost`).
 - `boxerHelp.ts`: La ayuda de Boxer contra Brain (pedida por Carmine el 17 dic 2026): una vez por partida, Boxer regala monedas.
@@ -612,7 +612,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `Lives.tsx`: Vidas de la partida (`Lives`, D-07): un corazon por vida; el que se pierde se rompe y se apaga.
 - `NameField.tsx`: Campo para escribir el nombre del jugador (T-033): en la vineta en la que Boxer lo pregunta y en Opciones.
 - `OverloadBar.tsx`: Barra de sobrecarga (T-042), el rasgo del brote 4: un medidor de memoria de maquina vieja que se llena con los enemigos vivos en el cesped.
-- `PattyLab.tsx`: Laboratorio de Patty (T-036, `PattyLab`): los inventos y el vivero, siempre abiertos en el Invernadero; fabricar y mejorar un invento (T-022) y subir el nivel base de la disparadora (T-023).
+- `PattyLab.tsx`: Laboratorio de Patty (T-036, `PattyLab`): los inventos y el vivero, siempre abiertos en el Invernadero; fabricar y mejorar un invento (T-022) y subir el nivel base de la disparadora (T-023), que es tambien el del Tirachinas (0.42.0).
 - `PauseMenu.tsx`: Menu de pausa (ADR-0007): el juego queda congelado detras y desde aqui se llega a los ajustes o se sale al menu de inicio (T-011), con la partida guardada.
 - `Players.tsx`: Jugadores del aparato (T-034, ADR-0018): quien juega y la pantalla de jugadores con su avatar y la confirmacion de borrar (`PlayerChip`, `PlayersPanel`, `PlayerAvatar`, `RemovePlayer`, `PlayerNameSetting`).
 - `PowerPanel.tsx`: Panel izquierdo de los poderes (T-021): un boton por poder, con su dibujo y sus cargas.
@@ -648,6 +648,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `useLandscapeOnly.ts`: Pantalla tactil en vertical (ADR-0011): un movil o una tableta de pie.
 - `useMusic.ts`: Musica de fondo (T-015): le cuenta al motor donde esta el jugador.
 - `usePwa.ts`: El juego instalable en React (T-029, ADR-0021): `useInstallOffer` dice que boton de instalar toca y `useUpdateWhenIdle` aplica una version nueva cuando el jugador esta en la portada y sin escribir.
+- `useResearchArt.ts`: Pide a la portada las fotos de la mesa de investigacion (`useResearchArt`): las de las pasivas y la del Tirachinas con las mejoras del jugador (T-113).
 - `useSettings.ts`: Los ajustes del aparato (`Settings`, `useSettings`): calidad grafica, fps, pantalla completa, idioma, volumenes y ayuda.
 - `useSnugText.ts`: Ajusta un texto de varias lineas a su linea mas larga, para que su tarjeta no deje un hueco a la derecha.
 - `useStorySound.ts`: La musica de fondo y las voces de las cinematicas (T-015, T-049, T-104), segun donde esta el jugador: le pasa a cada motor lo que debe sonar y lo que conviene preparar.

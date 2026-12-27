@@ -402,7 +402,7 @@ describe('progreso permanente: el nivel base de la disparadora (T-023)', () => {
   });
 
   it('un nivel base roto cuenta como el 1, sin perder lo demas', () => {
-    const raw = JSON.stringify({ version: PROGRESS_VERSION, defeated: ['creeper'], replayed: [], story: [], seeds: 50, powers: {}, carried: [], baseLevel: 16 });
+    const raw = JSON.stringify({ version: PROGRESS_VERSION, defeated: ['creeper'], replayed: [], story: [], seeds: 50, powers: {}, carried: [], baseLevel: 21 });
     expect(decodeProgress(raw)).toMatchObject({ defeated: ['creeper'], seeds: 50, baseLevel: 1 });
   });
 
@@ -569,7 +569,7 @@ describe('progreso permanente: el Refugio (T-075)', () => {
     expect(keeper.moveSurvivor('rest', 'seedbed').changed).toBe(true);
     expect(keeper.collectBasket().changed).toBe(true);
     expect(keeper.collectBasket().changed).toBe(false);
-    expect(keeperOn(store).read()).toMatchObject({ seeds: 263, gears: 5, refuge: { room: 5, posts: { seedbed: 3 }, jobs: { seedbed: 3 }, basket: 0 } });
+    expect(keeperOn(store).read()).toMatchObject({ seeds: 183, gears: 5, refuge: { room: 5, posts: { seedbed: 3 }, jobs: { seedbed: 3 }, basket: 0 } });
   });
 
   it('sin Refugio nada de eso cambia nada', () => {

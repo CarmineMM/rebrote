@@ -1,6 +1,6 @@
 /**
  * Laboratorio de Patty (T-036, `PattyLab`): los inventos y el vivero, siempre abiertos en el Invernadero; fabricar y
- * mejorar un invento (T-022) y subir el nivel base de la disparadora (T-023). `powerStats` resume lo que hace un invento
+ * mejorar un invento (T-022) y subir el nivel base de la disparadora (T-023), que es tambien el del Tirachinas (0.42.0). `powerStats` resume lo que hace un invento
  * en cada nivel; `LevelLeaves` adorna el vivero. `BuyButton` y `CheerText` los comparte con el Taller de Ada (T-073).
  */
 import { useState, type CSSProperties, type ReactNode } from 'react';
@@ -12,12 +12,15 @@ import { carryLimit, isResearchTableOpen } from '../game/core/research';
 import { isMilestoneLevel, levelBonus, levelStepBonus } from '../game/core/plants';
 import { INVENTION_IDS, chargesAt, grenadeAt, iceWallAt, isPowerMilestone, relocateAt, type InventionId, type PowerId } from '../game/core/powers';
 import { buyBlocker, nextPowerPrice, nextUpgrade, ownedLevel, upgradeBlocker } from '../game/core/shop';
+import { ownsSlingshot } from '../game/core/slingshotUpgrades';
+import type { Upgrades } from '../game/core/workshop';
 import type { NurseryArt } from '../game/EventBus';
 import type { Progress } from '../game/progress';
 import { formatAmount, formatHpBonus, formatNumber, formatPercent, formatSeconds, type Dictionary } from '../i18n';
 import { GearIcon } from './GearIcon';
 import { PowerIcon, boostText } from './PowerPanel';
 import { SeedIcon } from './SeedIcon';
+import { useResearchArt } from './useResearchArt';
 import { useLanguage, useText } from './useText';
 
 /** Lo que hace el invento `id` en el nivel `level`, en una linea, con los numeros de sus reglas (T-022). */
@@ -255,9 +258,9 @@ function PowerOffer({ id, index, progress, cheer, onAct }: PowerOfferProps) {
 }
 
 /**
- * El vivero: la disparadora en su lata y su nivel base (T-023). Llega al 5 y, con lo investigado en la mesa, al 10 (T-083) y al
- * 15 (T-106): las hojitas son las de hasta donde llega. En ese tope sin investigar mas, "Maximo" o, con la mesa ya en el Invernadero, "Maximo por
- * ahora" y donde se sigue.
+ * El vivero: la disparadora en su lata y su nivel base (T-023). Llega al 5 y, con lo investigado en la mesa, al 10 (T-083), al
+ * 15 (T-106) y al 20 (0.42.0): las hojitas son las de hasta donde llega. En ese tope sin investigar mas, "Maximo" o, con la mesa ya en el Invernadero, "Maximo por
+ * ahora" y donde se sigue. Desde el paso al 11 cuesta tambien engranajes. Con el Tirachinas hecho, sale a su lado: el nivel base es de los dos.
  */
 function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: NurseryArt | null; cheer: Cheer | null; onAct: () => void }) {
   const t = useText();
@@ -270,9 +273,10 @@ function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: 
   const step = next ? levelStepBonus(next.level) : null;
   const now = levelBonus(level);
   const photo = art?.[level];
-  const name = t.plantShop.shooter;
+  const both = ownsSlingshot(progress.research);
+  const name = both ? t.plantShop.withSlingshot : t.plantShop.shooter;
   return (
-    <div className={`plab-offer plab-plant${level > 1 ? ' is-owned' : ''}`}>
+    <div className={`plab-offer plab-plant${level > 1 ? ' is-owned' : ''}${both ? ' has-slingshot' : ''}`}>
       <div className="plab-art" aria-hidden="true">
         <span className="plab-pot">
           <span className="plab-pot-glow" />
@@ -280,6 +284,7 @@ function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: 
           {photo && <img key={level} className="plab-pot-plant" src={photo} alt="" width={200} height={200} draggable={false} />}
           <span className="plab-pot-tin" />
         </span>
+        {both && <NurserySlingshot upgrades={progress.upgrades} />}
       </div>
       <div className="plab-label">
         <div className="plab-plant-head">
@@ -287,9 +292,10 @@ function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: 
           <LevelLeaves level={level} label={t.plantShop.level(level, reach)} max={reach} bonus={isMilestoneLevel} />
         </div>
         <p className="plab-plant-level">{t.plantShop.level(level, reach)}</p>
+        {both && <p className="plab-both">{t.plantShop.slingshotToo}</p>}
         <p className="plab-about">{t.plantShop.about}</p>
         <p className="plab-stats">
-          {t.plantShop.now(level)}
+          {t.plantShop.now(level, both)}
           {level > 1 && <span className="plab-bonus"> · {t.level.bonus(formatPercent(now.damage), formatPercent(now.fireRate), formatHpBonus(now.hp))}</span>}
         </p>
         {next && step && (
@@ -303,6 +309,7 @@ function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: 
           name={name}
           action={t.shop.upgrade}
           price={next?.cost ?? null}
+          gears={next && next.gears > 0 ? { price: next.gears, short: progress.gears < next.gears } : undefined}
           blocker={blocker}
           maxedText={tableOpen ? t.plantShop.maxedForNow : t.plantShop.maxed}
           onClick={onAct}
@@ -311,4 +318,10 @@ function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: 
       <CheerText cheer={cheer} />
     </div>
   );
+}
+
+/** El Tirachinas del jugador, con sus mejoras, al lado de la lata (0.42.0). Su foto la compone la escena. */
+function NurserySlingshot({ upgrades }: { upgrades: Upgrades }) {
+  const photo = useResearchArt(upgrades)?.slingshot;
+  return <span className="plab-sling">{photo && <img key={photo} src={photo} alt="" width={200} height={200} draggable={false} />}</span>;
 }

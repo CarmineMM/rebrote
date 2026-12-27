@@ -24,7 +24,7 @@
 | Nivel de un invento | Lo que se mejora en el Laboratorio de Patty, del 1 al 10 (T-022) |
 | Laboratorio de Patty | Donde se fabrican y mejoran los inventos y se sube el nivel base (el vivero), en el Invernadero (T-036; antes, la tienda y las plantas) |
 | Fabricar | Comprar un invento con semillas (T-036; antes, "comprar") |
-| Nivel base | Nivel con el que nace toda disparadora sembrada, del 1 al 5 y, con las investigaciones `level10` y `level15`, al 10 y al 15; se mejora en el vivero del Laboratorio de Patty (T-023, T-083, T-106) |
+| Nivel base | Nivel con el que nace toda disparadora sembrada, del 1 al 5 y, con las investigaciones `level10`, `level15` y `level20`, al 10, al 15 y al 20; se mejora en el vivero del Laboratorio de Patty (T-023, T-083, T-106, 0.42.0) |
 | Mesa de investigación | Donde Patty y Ada investigan, en el Invernadero; se abre al vencer a Melissa. Investigar se paga una vez, con semillas (algunas, también con engranajes, T-106 y T-107), y vale para todas las partidas (T-083). En inglés, *Research*; en el código, `research` |
 | Pasiva | Investigación que no se equipa: investigada, vale en todas las partidas (T-105). Hoy, "Curar al fusionar", "Curar al infundir", de dos niveles, "Monedas de inicio", de diez (T-106), y "Mochila más grande", de dos (T-107). En inglés, *Passive* |
 | Impulso; impulsada | Lo que da recolocar desde su nivel 5 a lo que dispara: más cadencia y, en el 10, más daño, durante 60 s de ataque (T-105). En inglés, *Boost*, *boosted*; en el código, `boost` |

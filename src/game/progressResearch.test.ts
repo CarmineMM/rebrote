@@ -48,11 +48,11 @@ describe('progreso permanente: la mesa de investigacion (T-083)', () => {
   it('A toda marcha cobra semillas y engranajes, va directo a lo que se lleva si cabe, y se guarda (T-106)', () => {
     const start = (carried: readonly PowerId[]) =>
       memoryStore({
-        [PROGRESS_KEY]: encodeProgress({ ...emptyProgress(), defeated: ['creeper', 'melissa'], seeds: 30_000, gears: 900, powers: { relocate: 1, grenade: 1 }, carried }),
+        [PROGRESS_KEY]: encodeProgress({ ...emptyProgress(), defeated: ['creeper', 'melissa'], seeds: 45_000, gears: 1350, powers: { relocate: 1, grenade: 1 }, carried }),
       });
     const saved = start(['grenade']);
     expect(keeperOn(saved).doResearch('fullThrottle1').changed).toBe(true);
-    expect(keeperOn(saved).read()).toMatchObject({ seeds: 20_000, gears: 600, research: ['fullThrottle1'], carried: ['grenade', 'fullThrottle'] });
+    expect(keeperOn(saved).read()).toMatchObject({ seeds: 30_000, gears: 900, research: ['fullThrottle1'], carried: ['grenade', 'fullThrottle'] });
     // El nivel 2 no lo vuelve a meter si el jugador lo quito.
     const keeper = keeperOn(saved);
     keeper.toggleCarried('fullThrottle');
