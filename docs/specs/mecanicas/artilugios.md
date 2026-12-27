@@ -72,14 +72,14 @@ La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por
 | Daño de la vaina con nivel base 1 | 150 | Semilla 20, virote 50 |
 | Recarga | 3,2 s | Disparadora 1,4 s, ballesta 4 s |
 
-**Hacerlo y mejorarlo (T-113, TI-06 a TI-09, Carmine, 26 dic 2026).** En su hoja de la mesa (`interfaz-y-progreso.md`): hacerlo cuesta 6000 semillas y 150 engranajes. Hecho, su carta sale para elegir antes de cualquier brote, también al rejugar los de antes. Sus dos mejoras tienen seis niveles, se compran en cualquier orden y se copian a la partida al empezarla. Reglas en `src/game/core/slingshotUpgrades.ts`; precios, PROVISIONAL, en `RESEARCH.slingshot` y `SLINGSHOT_UPGRADES`.
+**Hacerlo y mejorarlo (T-113, TI-06 a TI-09, Carmine, 26 dic 2026).** En su hoja de la mesa (`interfaz-y-progreso.md`): hacerlo cuesta 12.000 semillas y 300 engranajes (el doble que hasta la 0.41.3, como las mejoras; Carmine, 27 dic 2026). Hecho, su carta sale para elegir antes de cualquier brote, también al rejugar los de antes. Sus dos mejoras tienen seis niveles, se compran en cualquier orden y se copian a la partida al empezarla. Reglas en `src/game/core/slingshotUpgrades.ts`; precios, PROVISIONAL, en `RESEARCH.slingshot` y `SLINGSHOT_UPGRADES`.
 
 | Nivel | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 | Horquilla: daño con nivel base 1 | 150 | 172 | 195 | 225 | 255 | 300 |
-| Precio, en engranajes (850) | | 60 | 100 | 150 | 220 | 320 |
+| Precio, en engranajes (1700) | | 120 | 200 | 300 | 440 | 640 |
 | Liana: recarga | 3,2 s | 2,9 s | 2,7 s | 2,5 s | 2,3 s | 2,0 s |
-| Precio, en semillas (45.000) | | 3000 | 5000 | 8000 | 12.000 | 17.000 |
+| Precio, en semillas (90.000) | | 6000 | 10.000 | 16.000 | 24.000 | 34.000 |
 
 - **Se notan en la pieza:** la horquilla gana refuerzos de latón y la liana, vueltas, hojas y, al máximo, flores.
 - **Tour** (`slingshot`): en la primera preparación en que se lleva, montarlo detrás de algo y ver desde dónde alcanza. Sin el aviso "¡YA LO TIENES!".

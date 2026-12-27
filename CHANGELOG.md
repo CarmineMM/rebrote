@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.41.4 | 27 dic 2026 | — | Hacer el Tirachinas y sus mejoras cuestan el doble: 12.000 semillas y 300 engranajes hacerlo, 1700 engranajes la horquilla entera y 90.000 semillas la liana. |
 | 0.41.3 | 27 dic 2026 | — | En la ronda final de Blaster, uno de los Bricks es de nivel 9, y en la de Nimda salen dos de nivel 8. |
 | 0.41.2 | 27 dic 2026 | — | La ronda final de Blaster es más dura: su disparo duerme 30 s, empieza con tres Bricks y a los 40 s salen otros cuatro. |
 | 0.41.1 | 27 dic 2026 | — | El disparo de Blaster duerme 20 s (antes, 10). Es el valor final. |

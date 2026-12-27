@@ -33,14 +33,14 @@ describe('hacer el Tirachinas (TI-06)', () => {
     expect(researchBlocker(wallet({ seeds: 9e5, gears: 9e4, defeated: ['melissa', 'nimda'] }), 'slingshot')).toBe('locked');
   });
 
-  it('cuesta 6000 semillas y 150 engranajes; si falta cualquiera de los dos, no cobra nada', () => {
-    expect(RESEARCH.slingshot).toEqual({ price: 6000, gears: 150, after: 'sasser' });
-    const fewSeeds = wallet({ seeds: 5999, gears: 150 });
-    const fewGears = wallet({ seeds: 8000, gears: 100 });
+  it('cuesta 12.000 semillas y 300 engranajes; si falta cualquiera de los dos, no cobra nada', () => {
+    expect(RESEARCH.slingshot).toEqual({ price: 12_000, gears: 300, after: 'sasser' });
+    const fewSeeds = wallet({ seeds: 11_999, gears: 300 });
+    const fewGears = wallet({ seeds: 16_000, gears: 299 });
     expect([researchBlocker(fewSeeds, 'slingshot'), researchBlocker(fewGears, 'slingshot')]).toEqual(['seeds', 'gears']);
     expect(doResearch(fewSeeds, 'slingshot')).toBe(fewSeeds);
     expect(doResearch(fewGears, 'slingshot')).toBe(fewGears);
-    const done = doResearch(wallet({ seeds: 6100, gears: 160 }), 'slingshot');
+    const done = doResearch(wallet({ seeds: 12_100, gears: 310 }), 'slingshot');
     expect(done).toMatchObject({ seeds: 100, gears: 10, research: ['slingshot'] });
     expect(ownsSlingshot(done.research)).toBe(true);
     // El segundo clic no vuelve a cobrar.
@@ -67,16 +67,16 @@ describe('mejorarlo (TI-07 y TI-08)', () => {
     for (const id of SLINGSHOT_UPGRADE_IDS) expect(SLINGSHOT_UPGRADES[id].prices).toHaveLength(WORKSHOP[id].length);
   });
 
-  it('850 engranajes la horquilla y 45.000 semillas la liana; el Taller sigue contando solo lo suyo', () => {
-    expect(SLINGSHOT_UPGRADE_IDS.map(slingshotUpgradeTotal)).toEqual([850, 45_000]);
+  it('1700 engranajes la horquilla y 90.000 semillas la liana; el Taller sigue contando solo lo suyo', () => {
+    expect(SLINGSHOT_UPGRADE_IDS.map(slingshotUpgradeTotal)).toEqual([1700, 90_000]);
     expect(workshopTotal()).toBe(1040);
     expect(WORKSHOP_UPGRADE_IDS).toEqual(['cord', 'bolt']);
   });
 
   it('cada una cobra solo de su moneda, en cualquier orden', () => {
-    const start = wallet({ seeds: 3000, gears: 160, research: mine });
+    const start = wallet({ seeds: 6000, gears: 320, research: mine });
     const vine = buySlingshotUpgrade(start, 'vine');
-    expect(vine).toMatchObject({ seeds: 0, gears: 160, upgrades: { vine: 1 } });
+    expect(vine).toMatchObject({ seeds: 0, gears: 320, upgrades: { vine: 1 } });
     const both = buySlingshotUpgrade(buySlingshotUpgrade(vine, 'fork'), 'fork');
     expect(both).toMatchObject({ seeds: 0, gears: 0, upgrades: { vine: 1, fork: 2 } });
   });
@@ -85,8 +85,8 @@ describe('mejorarlo (TI-07 y TI-08)', () => {
     const rich = { seeds: 9e5, gears: 9e4 };
     const cases = [
       [wallet(rich), 'fork', 'not-owned'],
-      [wallet({ ...rich, gears: 59, research: mine }), 'fork', 'gears'],
-      [wallet({ ...rich, seeds: 2999, research: mine }), 'vine', 'seeds'],
+      [wallet({ ...rich, gears: 119, research: mine }), 'fork', 'gears'],
+      [wallet({ ...rich, seeds: 5999, research: mine }), 'vine', 'seeds'],
       [wallet({ ...rich, research: mine, upgrades: { fork: 5 } }), 'fork', 'max-step'],
     ] as const;
     for (const [w, id, blocker] of cases) {
@@ -97,15 +97,15 @@ describe('mejorarlo (TI-07 y TI-08)', () => {
   });
 
   it('la mesa avisa si se puede pagar cualquiera de las dos', () => {
-    expect(canImproveSlingshot(wallet({ gears: 60 }))).toBe(false);
-    expect(canImproveSlingshot(wallet({ gears: 59, seeds: 2999, research: mine }))).toBe(false);
-    expect(canImproveSlingshot(wallet({ gears: 60, research: mine }))).toBe(true);
-    expect(canImproveSlingshot(wallet({ seeds: 3000, research: mine }))).toBe(true);
+    expect(canImproveSlingshot(wallet({ gears: 120 }))).toBe(false);
+    expect(canImproveSlingshot(wallet({ gears: 119, seeds: 5999, research: mine }))).toBe(false);
+    expect(canImproveSlingshot(wallet({ gears: 120, research: mine }))).toBe(true);
+    expect(canImproveSlingshot(wallet({ seeds: 6000, research: mine }))).toBe(true);
     expect(canImproveSlingshot(wallet({ seeds: 9e5, gears: 9e4, research: mine, upgrades: { fork: 5, vine: 5 } }))).toBe(false);
   });
 
-  it('comprarlo todo cuesta justo 6000 + 45.000 semillas y 150 + 850 engranajes, y lanza el doble de fuerte cada 2 s', () => {
-    let now = doResearch(wallet({ seeds: 51_000, gears: 1000 }), 'slingshot');
+  it('comprarlo todo cuesta justo 12.000 + 90.000 semillas y 300 + 1700 engranajes, y lanza el doble de fuerte cada 2 s', () => {
+    let now = doResearch(wallet({ seeds: 102_000, gears: 2000 }), 'slingshot');
     for (const id of SLINGSHOT_UPGRADE_IDS) for (let i = 0; i < 5; i++) now = buySlingshotUpgrade(now, id);
     expect(now).toMatchObject({ seeds: 0, gears: 0, upgrades: { fork: 5, vine: 5 } });
     expect(slingshotStats(1, now.upgrades)).toEqual({ damage: 2 * SLINGSHOT.damage, fireIntervalMs: 2000 });

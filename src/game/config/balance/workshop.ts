@@ -55,11 +55,11 @@ export const WORKSHOP = {
 } as const;
 
 /**
- * Lo que cuesta cada paso de las dos mejoras del Tirachinas (T-113, TI-07, decidida por Carmine el 26 dic 2026) y en que se paga: la
- * horquilla, que es de Ada, con engranajes (850 toda), y la liana, que es de Patty, con semillas (45.000 toda). Lo que da cada paso esta en
+ * Lo que cuesta cada paso de las dos mejoras del Tirachinas (T-113, TI-07, decidida por Carmine el 26 dic 2026; el doble desde el 27 dic 2026) y en que se paga: la
+ * horquilla, que es de Ada, con engranajes (1700 toda), y la liana, que es de Patty, con semillas (90.000 toda). Lo que da cada paso esta en
  * `WORKSHOP.fork` y `WORKSHOP.vine`. PROVISIONAL.
  */
 export const SLINGSHOT_UPGRADES = {
-  fork: { currency: 'gears', prices: [60, 100, 150, 220, 320] },
-  vine: { currency: 'seeds', prices: [3000, 5000, 8000, 12_000, 17_000] },
+  fork: { currency: 'gears', prices: [120, 200, 300, 440, 640] },
+  vine: { currency: 'seeds', prices: [6000, 10_000, 16_000, 24_000, 34_000] },
 } as const;

@@ -53,13 +53,13 @@ Precios cerrados por Carmine el 26 dic 2026 (TI-06 y TI-07), PROVISIONAL. Cinco 
 | | Sin mejorar | Paso 1 | Paso 2 | Paso 3 | Paso 4 | Paso 5 |
 |---|---|---|---|---|---|---|
 | Horquilla: daño con nivel base 1 | 150 | 172 | 195 | 225 | 255 | 300 |
-| Precio, en engranajes | | 60 | 100 | 150 | 220 | 320 |
+| Precio, en engranajes | | 120 | 200 | 300 | 440 | 640 |
 | Liana: recarga | 3,2 s | 2,9 s | 2,7 s | 2,5 s | 2,3 s | 2,0 s |
-| Precio, en semillas | | 3000 | 5000 | 8000 | 12.000 | 17.000 |
+| Precio, en semillas | | 6000 | 10.000 | 16.000 | 24.000 | 34.000 |
 
-- **Hacerlo:** 6000 semillas y 150 engranajes.
-- **Todo:** 850 engranajes y 45.000 semillas. Para comparar, llevar el vivero del 5 al 10 cuesta unas 65.600.
-- **Cuánto se tarda (estimado):** repetir el brote 10, con 4 supervivientes en el semillero y 4 en el banco, da unas 3300 semillas y 100 engranajes. Hacerlo son 2 victorias; tenerlo entero, unas 14.
+- **Hacerlo:** 12.000 semillas y 300 engranajes. Como las mejoras, el doble que hasta la 0.41.3 (Carmine, 27 dic 2026).
+- **Las dos mejoras enteras:** 1700 engranajes y 90.000 semillas. Para comparar, llevar el vivero del 5 al 10 cuesta unas 65.600.
+- **Cuánto se tarda (estimado):** repetir el brote 10, con 4 supervivientes en el semillero y 4 en el banco, da unas 3300 semillas y 100 engranajes. Hacerlo son unas 4 victorias; hacerlo y tenerlo entero, unas 31.
 
 ## Simulación (26 dic 2026)
 
