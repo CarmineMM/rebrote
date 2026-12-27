@@ -1393,7 +1393,7 @@ export const es = {
       about: 'Al infundir una disparadora con fuego, hielo o escudo, recupera vida. No hace falta equiparla: vale en todas tus partidas.',
     },
     heals: (percent: string) => `Cura el ${percent} de su vida`,
-    /** Monedas de inicio (T-106): diez niveles. */
+    /** Monedas de inicio (T-106): veinte niveles desde 0.43.0. */
     coins: {
       name: 'Monedas de inicio',
       about: 'Patty te guarda unas monedas para cada brote. Así siembras más desde el primer momento.',

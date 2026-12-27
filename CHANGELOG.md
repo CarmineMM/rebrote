@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.43.0 | 27 dic 2026 | — | Monedas de inicio llega al nivel 20: del 11 al 19, cada nivel da 200 monedas más al empezar, y el 20, 300, hasta 3100. Cada nivel cuesta lo mismo que los últimos de antes. |
 | 0.42.1 | 27 dic 2026 | — | Ampliar el Refugio a 15 y a 20 pide también engranajes (170 y 260). La investigación de disparadoras hasta el nivel 20 se abre al vencer el brote 15, que aún no existe. |
 | 0.42.0 | 27 dic 2026 | — | Las disparadoras llegan al nivel 20: tercera investigación, 40.000 semillas y 3000 engranajes (la del 15 pasa a 20.000 semillas), y desde el paso al 11 el nivel base pide también engranajes. Con el Tirachinas hecho, sale en el vivero al lado de la disparadora, y su hoja dice que su daño crece con el nivel base. A toda marcha cuesta un 50 % más. En el Refugio caben 20, y cada ampliación cuesta un 10 % más. |
 | 0.41.4 | 27 dic 2026 | — | Hacer el Tirachinas y sus mejoras cuestan el doble: 12.000 semillas y 300 engranajes hacerlo, 1700 engranajes la horquilla entera y 90.000 semillas la liana. |

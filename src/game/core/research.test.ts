@@ -178,20 +178,22 @@ describe('las lineas de la mesa (T-106, Carmine, 25 dic 2026)', () => {
     expect(researchBlocker({ ...rich, defeated: OUTBREAKS.slice(0, 14).map(({ id }) => id) }, 'level20')).toBe('locked');
   });
 
-  it('las monedas de inicio: diez niveles de 10.000 semillas, de 100 en 100 hasta 1000, en cualquier brote', () => {
+  it('las monedas de inicio: veinte niveles de 10.000 semillas: de 100 en 100 hasta 1000, de 200 en 200 hasta el 19 y 300 el 20 (0.43.0, Carmine), en cualquier brote', () => {
     const steps = RESEARCH_STEPS.coins;
     expect(steps.map((id) => RESEARCH[id].price)).toEqual(steps.map(() => 10_000));
-    expect(steps.map((_, i) => startingCoins(steps.slice(0, i + 1)))).toEqual([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]);
+    expect(steps.map((_, i) => startingCoins(steps.slice(0, i + 1)))).toEqual([
+      100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400, 2600, 2800, 3100,
+    ]);
     expect(startingCoins([])).toBe(0);
     for (const outbreak of ['creeper', 'melissa', 'sasser'] as const) {
       const start = outbreakScript(outbreak).startingBalance;
       const balance = (research: readonly ResearchId[]) => createMatch(undefined, 0, outbreak, false, undefined, 1, [], undefined, undefined, research).balance;
-      expect([balance([]), balance(steps.slice(0, 1)), balance(steps)]).toEqual([start, start + 100, start + 1000]);
+      expect([balance([]), balance(steps.slice(0, 1)), balance(steps)]).toEqual([start, start + 100, start + 3100]);
     }
   });
 
   it('las monedas de inicio piden ademas engranajes del nivel 5 en adelante, los que valen sus semillas (T-107)', () => {
-    expect(RESEARCH_STEPS.coins.map(researchGears)).toEqual([0, 0, 0, 0, 300, 300, 300, 300, 300, 300]);
+    expect(RESEARCH_STEPS.coins.map(researchGears)).toEqual([0, 0, 0, 0, ...Array.from({ length: 16 }, () => 300)]);
     // La misma equivalencia que A toda marcha: 10.000 semillas, 300 engranajes.
     expect(researchGears('startCoins5') / RESEARCH.startCoins5.price).toBe(researchGears('fullThrottle1') / RESEARCH.fullThrottle1.price);
     const four = { ...wallet(10_000, ['melissa'], 299), research: RESEARCH_STEPS.coins.slice(0, 4) };

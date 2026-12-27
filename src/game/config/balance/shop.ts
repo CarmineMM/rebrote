@@ -68,7 +68,8 @@ const THROTTLE_STEP = { after: 'melissa' } as const;
  * parte de su vida entera (`heal`). El nivel 2, desde el tercer acto (T-106).
  *
  * Monedas de inicio (T-106, Carmine, 25 dic 2026), otra pasiva: `coins`, lo que suma en total cada nivel al saldo con el que
- * empieza cualquier brote, de 100 a 1000.
+ * empieza cualquier brote: de 100 en 100 hasta 1000 en el nivel 10 y, desde 0.43.0 (Carmine, 27 dic 2026), diez niveles mas que cuestan lo mismo:
+ * 200 mas cada uno del 11 al 19 (2800) y 300 el 20 (3100). Los veinte, 200.000 semillas y 4800 engranajes.
  *
  * A toda marcha (T-106, Carmine, 25 dic 2026): el poder, que se lleva al brote como un invento (`FULL_THROTTLE`, lo que da). Cada
  * nivel cuesta 15.000 semillas y 450 engranajes mas que el anterior: 225.000 y 6750 los cinco (un 50 % mas desde 0.42.0, Carmine,
@@ -99,6 +100,16 @@ export const RESEARCH = {
   startCoins8: { ...LATE_COINS_STEP, coins: 800, needs: 'startCoins7' },
   startCoins9: { ...LATE_COINS_STEP, coins: 900, needs: 'startCoins8' },
   startCoins10: { ...LATE_COINS_STEP, coins: 1000, needs: 'startCoins9' },
+  startCoins11: { ...LATE_COINS_STEP, coins: 1_200, needs: 'startCoins10' },
+  startCoins12: { ...LATE_COINS_STEP, coins: 1_400, needs: 'startCoins11' },
+  startCoins13: { ...LATE_COINS_STEP, coins: 1_600, needs: 'startCoins12' },
+  startCoins14: { ...LATE_COINS_STEP, coins: 1_800, needs: 'startCoins13' },
+  startCoins15: { ...LATE_COINS_STEP, coins: 2_000, needs: 'startCoins14' },
+  startCoins16: { ...LATE_COINS_STEP, coins: 2_200, needs: 'startCoins15' },
+  startCoins17: { ...LATE_COINS_STEP, coins: 2_400, needs: 'startCoins16' },
+  startCoins18: { ...LATE_COINS_STEP, coins: 2_600, needs: 'startCoins17' },
+  startCoins19: { ...LATE_COINS_STEP, coins: 2_800, needs: 'startCoins18' },
+  startCoins20: { ...LATE_COINS_STEP, coins: 3_100, needs: 'startCoins19' },
   backpack1: { price: 8000, after: 'melissa', carry: 3 },
   backpack2: { price: 20_000, gears: 900, after: 'melissa', carry: 4, needs: 'backpack1' },
   fullThrottle1: { ...THROTTLE_STEP, price: 15_000, gears: 450 },
