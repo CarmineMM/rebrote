@@ -29,7 +29,7 @@ La propuesta de `04-historia.md` (comunicaciones, datos, proceso y fábrica) sig
 
 ### Decidido
 
-- Tropas nuevas para esta etapa. Del viaje solo vuelve el Brick.
+- Tropas nuevas para esta etapa. Del viaje solo vuelve el Brick, menos en el 12 (Carmine, 28 dic 2026): ahí vuelven también las que Slammer ha copiado (`18-brote-12-slammer.md`).
 - Las mecánicas se reutilizan con otro aspecto: la común, la acorazada, la que dispara y la que dispara de lejos. De momento, ni ocultas ni saltadoras.
 - La acorazada es la propuesta B del Brick, el escarabajo con tapa de alcantarilla, más pequeña.
 - **El nivel 1 de las nuevas vale lo que el 5 de las viejas.** El Brick sale de nivel 5 y sube cuando suben las demás.
@@ -82,11 +82,12 @@ Simulación del 22 dic 2026 en una copia aparte del repo, en 0.31.9: el guion de
 |---|---|---|
 | 10 | 1 a 3, escolta al 4 (SS-03, simulado) | 6 |
 | 11 | 1 a 4, escolta al 5 (BL-02, Carmine, 26 dic 2026, simulado) | 6 a 7 |
-| 12 a 14 | 3 y 4 | 7 |
-| 15 a 17 | 4 | 7 a 8 |
-| 18 y 19 | 4 y 5 | 8 |
+| 12 | Las del viaje, 10 a 13, y la escolta al 14 (SM-07, Carmine, 28 dic 2026, simulado). Valen entre un 5 y un 9 de las de la ciudad | 10 a 11 |
+| 13 y 14 | Por rehacer (antes, 3 y 4) | |
+| 15 a 17 | Por rehacer (antes, 4) | |
+| 18 y 19 | Por rehacer (antes, 4 y 5) | |
 
-Del 12 en adelante, por simular. En el 11, con nivel base 6 se ganan 42 de 100 y con el 7, todas (`16-brote-11-blaster.md`). **El techo está cerca:** el 5 ya vale lo que un nivel 9 a 10 de los de antes. Diez brotes no se pueden sostener subiendo niveles: la dificultad la tienen que poner las mecánicas (el reinicio, las voladoras, la noche). Para la tercera torre hará falta más: otra investigación, más semillas o las dos.
+Del 13 en adelante, por simular y con otros niveles: el 12 ya pide un nivel base 10 a 11, y con los de esta tabla el 13 sería un paseo. En el 11, tras endurecerlo Carmine el 27 dic 2026, con nivel base 7 se ganan 26 de 60 y con el 8, todas (`16-brote-11-blaster.md`). **El techo está cerca:** el 5 ya vale lo que un nivel 9 a 10 de los de antes. Diez brotes no se pueden sostener subiendo niveles: la dificultad la tienen que poner las mecánicas (el reinicio, las voladoras, la noche). Para la tercera torre hará falta más: otra investigación, más semillas o las dos.
 
 ### Una familia por acto, no por virus (LC-05)
 
@@ -102,8 +103,8 @@ Carmine movió piezas: el brote 9 solo trae la cinemática. Tal como queda:
 |---|---|---|
 | 9 | Nada que sembrar. La cinemática | Decidido |
 | 11 | El Tirachinas, que se investiga tras vencer a Sasser (10). Con él son 6 cartas: aquí se empieza a elegir 5 | Decidido el 23 dic 2026. Diseñado el 26 (`17-tirachinas.md`) |
-| 12 | Tras la derrota: la planta antiaérea y el paraguas | Decidido |
-| 12 o 13 | Un poder nuevo que da a tierra y aire | Decidido el 23 dic 2026; cuál y cuándo, por aprobar (SL-10) |
+| 12 | Tras la derrota: la planta antiaérea y el paraguas, puestas y con candado hasta vencer a Slammer | Decidido (28 dic 2026). Diseñado en `19-piezas-del-aire.md` |
+| 12, al vencerlo | La traca de Ada, un ingenio que da a tierra y aire. En la revancha va prestada | Decidido el 28 dic 2026 |
 | 16 | Lo que da luz | Decidido el 23 dic 2026; cuál y cuándo, por aprobar (LC-09 a LC-11) |
 
 ### El Tirachinas (lo hablado hasta el 23 dic 2026)
@@ -123,6 +124,8 @@ Lo que hay que resolver al diseñarla, con el brote 10:
 
 ## Las voladoras (decidido en lo grueso)
 
+El diseño, en `19-piezas-del-aire.md` (28 dic 2026). La tropa se llama Dropper (propuesta).
+
 - Llegan en el brote 12, con Slammer.
 - No cruzan el jardín: su objetivo es destruir plantas.
 - Hay una disparadora solo para derribarlas y el paraguas defiende de lo que cae de arriba. También para la gota de metal que escupe Chernobyl enfurecido (CH-11, T-085), que es lo que Carmine recordaba: vuela en arco, brilla 3 s en una casilla y la funde.
@@ -137,22 +140,26 @@ Lo que hay que resolver al diseñarla, con el brote 10:
 | SL-04 | **Qué planta es** | El pepinillo del diablo: una planta de verdad, mediterránea, que dispara sus semillas a presión. Ni cactus, ni diente de león, ni planta carnívora: suenan a Plantas contra Zombies |
 | SL-05 | **Dos piezas y una tropa nuevas a la vez** | En la revancha, la antiaérea en la ronda 1 y el paraguas en la 3 |
 
-### El poder que da a todos (SL-10, propuesta)
+### El poder que da a todos (SL-10)
+
+**Cambiado por Carmine el 28 dic 2026:** la traca es el premio de vencer a Slammer, no algo que se fabrica desde el brote 11. Cómo queda, en `19-piezas-del-aire.md`.
 
 **La traca de Ada.** Una ristra de petardos que se enciende en una casilla, sube, revienta y cae en chispas. Da a todo lo que haya en 3 × 3, arriba y abajo.
 
 - **Pólvora y mecha, ni un chip:** es de Ada, se fabrica con engranajes y sube de nivel como sus otros ingenios.
 - **No jubila a la granada:** a tierra hace más o menos la mitad que ella. Su gracia es el aire.
 - **Los poderes no gastan carta:** quien no lleve la antiaérea tiene una salida, y quien la lleve, un apoyo.
-- **Ojo con el número de cosas nuevas:** en el 12 ya llegan voladoras, antiaérea y paraguas. Propuesta: que se pueda fabricar desde que se vence al 11, sin presentarla, y que Ada la mencione tras la derrota.
+- **Ojo con el número de cosas nuevas:** en el 12 ya llegan voladoras, antiaérea y paraguas. Se propuso que se pudiera fabricar desde el 11; desde el 28 dic 2026, llega al vencer al 12.
 
-En el código, lo que está en el aire queda hoy fuera de todo (`isOutOfReach`, `src/game/core/combat.ts:500`): es la base para las voladoras, y la traca y la antiaérea serían las primeras en saltársela. De rebote darían también al Skipper en pleno salto.
+En el código, lo que está en el aire queda hoy fuera de todo (`isOutOfReach`, `src/game/core/combat.ts:508`): es la base para las voladoras, y la traca y la antiaérea serían las primeras en saltársela. Al Skipper en pleno salto le da la traca; la antiaérea, no (AE-04, propuesta), para no tocar los brotes de antes.
 
-**Y el Tirachinas, ¿les da? (SL-11)** Recomendación: no. Si la pieza que va a reemplazar a la disparadora también alcanza el aire, la antiaérea no la llevaría nadie.
+**Y el Tirachinas, ¿les da? (SL-11)** **Cambiada por Carmine el 28 dic 2026: sí,** pero en el brote 12 no se puede elegir hasta vencer a Slammer (T-122 y T-126). El 23 dic se había cerrado que no: si la pieza que va a reemplazar a la disparadora también alcanza el aire, la antiaérea no la llevaría nadie. Medido, con la mitad de daño arriba no la jubila (`19-piezas-del-aire.md`).
 
 El paraguas sigue siendo una montura (15 dic 2026): va encima de una planta o de la ballesta, sin gastar casilla ni elemento. Para lo que cae, no los mordiscos.
 
 ## Brote 12: la derrota obligada (decidido)
+
+El brote entero, con sus rondas, el jefe y la simulación, en `18-brote-12-slammer.md` (28 dic 2026).
 
 - Es el primer jefe con el que se pierde la primera vez, sí o sí.
 - Boxer manda retirarse. Ada y Patty piensan cómo vencerlo e inventan el paraguas y el arma antiaérea. Luego se le puede volver a enfrentar.
@@ -167,7 +174,7 @@ Una derrota obligada enfada si parece trampa o si hace perder el tiempo. Cuatro 
 
 1. **No es invencible: vuela.** Nada de lo que lleva el jugador llega hasta él. No hace falta trucar la vida. Es la razón por la que se inventa la antiaérea (SL-06).
 2. **Llega pronto.** En la ronda 3 de su primera vez, no en la última: unos 4 minutos, no 12 (SL-07).
-3. **Se corta antes de que duela.** A los 25 s, o al perder 6 plantas, Boxer grita "¡No le llegamos! ¡Recoged, nos vamos!" y funde a negro (SL-08).
+3. **Se corta antes de que duela.** A los 25 s, o al perder 6 plantas, Boxer grita "¡No le llegamos! ¡Recojan, nos vamos!" y funde a negro (SL-08).
 4. **No se gana nada, pero tampoco se pierde.** Vuelven los usos de inventos e ingenios gastados. No cuenta como derrota en ningún sitio (SL-09).
 
 Casos que hay que cuidar:
@@ -175,7 +182,7 @@ Casos que hay que cuidar:
 - **El regalo de consuelo** (T-068) saldría solo: es una primera derrota ante un jefe sin vencer. Aquí no.
 - **Quien pierda antes de que llegue Slammer** pierde de verdad, con su menú, y la derrota obligada sigue pendiente.
 - **Solo pasa una vez por perfil.** Es dato permanente: va en `Progress` (regla 11).
-- **La traca** (SL-10) es lo único que podría alcanzarlo esa primera vez. Propuesta: en ese intento vuela más alto que las chispas, y se ve; en la revancha baja a por la antiaérea.
+- **La traca** (SL-10) ya no puede alcanzarlo esa primera vez: se consigue al vencerlo.
 - **Quien cierre el juego a mitad** sigue donde estaba.
 
 ## La noche (decidido en lo grueso el 23 dic 2026)
@@ -280,7 +287,7 @@ Diez brotes necesitan un hilo. El que mejor paga lo ya sembrado es Boxer, que se
 
 ## Lo que falta
 
-- **El brote 12, Slammer:** las voladoras, la antiaérea, el paraguas, la traca y la derrota obligada. Es lo siguiente. El brote 11 y el Tirachinas ya están diseñados (`16-brote-11-blaster.md` y `17-tirachinas.md`, T-108 a T-115).
+- **El brote 13, Loveletter,** y rehacer antes la escala de niveles de la ciudad (LC-04). El 12 está diseñado (`18-brote-12-slammer.md` y `19-piezas-del-aire.md`, T-116 a T-126).
 - **El escenario del final** (Carmine: se piensa más adelante).
 - **La economía** de los brotes 20 a 26.
 
@@ -291,7 +298,7 @@ Diez brotes necesitan un hilo. El que mejor paga lo ya sembrado es Boxer, que se
 | LC-01 | ¿Dónde está la tercera torre? | **Cerrada (23 dic 2026):** el cementerio de máquinas, ya dibujado (T-054, B) | **Carmine (23 dic 2026)** |
 | LC-02 | ¿La ciudad cambia de luz? | **Cerrada en lo grueso (23 dic 2026):** sí, y la noche trae mecánica propia | Carmine |
 | LC-03 | ¿El Brick sube un nivel por cada uno de las demás? | **Cerrada (23 dic 2026):** sí, aunque quede un 16 a 21 % por debajo | **Carmine (23 dic 2026)** |
-| LC-04 | ¿Hasta qué nivel suben las nuevas en la ciudad? | **Reabierta (23 dic 2026)** al subir el brote 9: del 1 al 5, como en la tabla. Se pregunta en cada brote (regla 14). El 11, cerrado el 26 dic 2026: del 1 al 5, y el 5 solo en la escolta final | Carmine |
+| LC-04 | ¿Hasta qué nivel suben las nuevas en la ciudad? | **Reabierta (23 dic 2026)** al subir el brote 9: del 1 al 5, como en la tabla. Se pregunta en cada brote (regla 14). El 11, cerrado el 26 dic 2026: del 1 al 5, y el 5 solo en la escolta final. El 12, el 28 dic 2026: tropas del viaje del 10 al 13 y la escolta al 14. Del 13 en adelante, por rehacer | Carmine |
 | LC-05 | ¿La familia de tropas es del sitio? | **Cerrada (23 dic 2026):** sí, desde el brote 10 | **Carmine (23 dic 2026)** |
 | LC-06 | ¿El arma del brote 11 es el Tirachinas? | **Cerrada (23 dic 2026):** sí, sin presentación: se descubre en la mesa de investigación. Ahí se empiezan a elegir 5 cartas | **Carmine (23 dic 2026)** |
 | LC-07 | ¿Los jefes humanos se ven fabricados? | **Cerrada (23 dic 2026):** sí | **Carmine (23 dic 2026)** |
@@ -301,5 +308,5 @@ Diez brotes necesitan un hilo. El que mejor paga lo ya sembrado es Boxer, que se
 | LC-15 | ¿Una sexta carta desde el brote 16? | **Cerrada (23 dic 2026):** sí, con una investigación | **Carmine (23 dic 2026)** |
 | SL-01 y SL-03 a SL-05 | Las voladoras, la antiaérea y el paraguas | **Cerradas (23 dic 2026):** como arriba | **Carmine (23 dic 2026)** |
 | SL-02 | ¿Quién alcanza a las voladoras? | **Cerrada (23 dic 2026):** la antiaérea y un poder nuevo; la granada y la rueda, no | Carmine |
-| SL-10 y SL-11 | Qué poder es, cuándo llega y si el Tirachinas les da | **Cerradas (23 dic 2026):** la traca de Ada, desde que se vence al 11; el Tirachinas, no | **Carmine (23 dic 2026)** |
+| SL-10 y SL-11 | Qué poder es, cuándo llega y si el Tirachinas les da | **Cerradas (23 dic 2026):** la traca de Ada. **Cambiadas el 28 dic 2026:** llega al vencer a Slammer, y el Tirachinas también les da | **Carmine (28 dic 2026)** |
 | SL-06 a SL-09 | La derrota obligada | **Cerradas (23 dic 2026):** como arriba | **Carmine (23 dic 2026)** |

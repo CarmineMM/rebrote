@@ -1,0 +1,94 @@
+# [Taller] La traca de Ada: el ingenio que da arriba y abajo
+
+- **Estado:** Pendiente
+- **Prioridad:** Media
+- **Tamaño estimado:** M (orientativo)
+- **Depende de:** T-117
+- **Bloquea a:** T-122 y T-125
+- **Origen:** SL-10 (Carmine, 23 dic 2026), y premio de Slammer (Carmine, 28 dic 2026); diseño en `docs/specs/19-piezas-del-aire.md`
+
+## 1. Contexto
+
+Una ristra de petardos que se enciende en una casilla, sube, revienta y cae en chispas. Es la salida de quien no lleva la antiaérea. Se gana al vencer a Slammer.
+
+Hoy (comprobado el 28 dic 2026, en 0.44.0):
+
+- Los ingenios son `DeviceId` (`src/game/core/powers.ts:37`) y están en `DEVICE_IDS` (`powers.ts:49`): la rueda dentada y los abrojos.
+- Tienen 5 niveles, con un 80 % más de daño en cada uno y un 180 % en el 5, y subir cuesta 30, 50, 80 y 120 engranajes (`DEVICES`, `src/game/config/balance/devices.ts:51`).
+- Los fabricados van en `Progress.devices`, por su nombre. Uno nuevo no cambia la forma de `Progress`: `sanitizeDevices` (`src/game/core/workshop.ts:203`) ya se queda con los que conoce.
+- La granada hace 600 en el nivel 1 y ninguno de los dos ingenios alcanza a lo que está en el aire (`src/game/core/devices.ts:95`).
+
+## 2. Objetivos
+
+- **Que sirva desde el nivel 1,** con tropas del nivel que sea.
+- **Que no jubile a la granada** en el suelo ni a la antiaérea en el aire.
+- **Que sea una fiesta** cuando revienta.
+
+## 3. Alcance
+
+**Incluye:** el ingenio, con sus niveles y su mejora en el Taller; apuntar y lanzar; su aspecto en tres propuestas; el tour, los sonidos y la ficha; un parámetro de desarrollo para tenerla.
+
+**No incluye:** prestarla (T-122) ni regalarla (T-125).
+
+## 4. Decisiones pendientes
+
+| # | Pregunta | Opciones | Recomendación | Decide |
+|---|---|---|---|---|
+| TK-01 | Qué es y cuándo llega | **Cerrada (23 y 28 dic 2026):** la traca de Ada, 3 × 3, arriba y abajo. Se gana al vencer a Slammer | Cerrada | **Carmine (28 dic 2026)** |
+| TK-02 | ¿Cómo sirve contra tropas de nivel 10? Hace 300 y una Dropper tiene 5476 | **Cerrada (28 dic 2026):** espanta. Toda voladora que alcanza se va sin soltar más; a Slammer lo tumba 5 s y a una copia la rompe | Cerrada | **Carmine (28 dic 2026)** |
+| TK-03 | Su daño | 300 en el nivel 1, la mitad que la granada: 540, 972, 1750 y 4899 | Así, PROVISIONAL | Carmine |
+| TK-04 | Al ganarla, ¿hay que fabricarla? | a) No: Ada la regala hecha, en el nivel 1. b) Se destapa en el Taller y se paga | a): es el premio | Carmine |
+| TK-05 | ¿Da a los que saltan? | a) Sí, con su daño; no los espanta. b) No | a): "da a todo lo que haya" (SL-10) | Carmine |
+
+## 5. Criterios de aceptación
+
+### Lanzar
+
+- [ ] Se lanza desde el panel izquierdo, solo en el ataque, a cualquier casilla, también encima de una planta. No toca lo sembrado.
+- [ ] Al arrastrar se marcan las 9 casillas.
+- [ ] A los 0,8 s revienta arriba y a los 1,2 s caen las chispas abajo.
+- [ ] Una carga por partida, como los otros ingenios.
+
+### Lo que hace
+
+- [ ] En el suelo, su daño a todo lo que haya en las 9 casillas. También a ocultos y a jefes.
+- [ ] A lo que salta, su daño (TK-05).
+- [ ] A lo que vuela, su daño y la espantada (TK-02): deja de soltar y se va por arriba. Lo que ya soltó, cae.
+- [ ] La que se espanta no da monedas ni quita vidas. La que muere por el daño, da la suya.
+- [ ] En el nivel 5 el daño salta, como en los otros (regla 14).
+
+### Se ve, se oye y se cuenta
+
+- [ ] Se ve subir la mecha, el reventón y las chispas. Sin destellos a pantalla completa, y con "reducir movimiento", una sola onda.
+- [ ] Se lee sin color qué alcanza arriba y qué abajo.
+- [ ] Su hoja en el Taller de Ada, al lado de la rueda y los abrojos. Antes de ganarla no sale.
+- [ ] Tour en `TOUR_OF_POWER` (regla 9) y sonidos con dos alternativas (regla 10).
+
+### Calidad
+
+- [ ] `PROGRESS_VERSION` no cambia. Un perfil de antes carga igual.
+- [ ] La regla, pura y con test. Números en `balance`, PROVISIONAL. Textos en español e inglés.
+- [ ] `mecanicas/interfaz-y-progreso.md` y `10-taller-y-refugio.md` al día.
+- [ ] `npm test` y `npm run build` pasan. Cabeceras y `npm run mapa` (regla 18).
+- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+
+## 6. Casos límite y riesgos
+
+- **En la esquina** alcanza 4 casillas, no 9.
+- **Slammer en pleno picado:** si revienta a tiempo, cae al suelo y no aplasta nada. Es difícil a propósito.
+- **Skipper en pleno salto** se lleva el daño y sigue su salto.
+- **Rejugando los brotes 1 a 11** es media granada. No los cambia.
+- **"Traca" en inglés:** *Firecracker string*. Que no parezca dinamita ni un arma.
+
+## 7. Objetivo final con ejemplos
+
+- **Tres Dropper de nivel 13 juntas y una traca de nivel 1:** las tres se van con lo que les quedaba.
+- **Un gusano de nivel 10 (3651) debajo:** pierde 300.
+- **Error a evitar:** una traca de nivel 1 que revienta en medio de las voladoras y no se nota.
+
+## 8. Cómo probarlo (QA)
+
+1. Lanzarla con dos Dropper encima y dos gusanos debajo.
+2. Lanzarla en una esquina y sobre una planta.
+3. Subirla al 5 en el Taller y repetir.
+4. Cargar un perfil de la 0.44.0 y ver que no pierde nada.

@@ -13,7 +13,7 @@ Diseño del 26 dic 2026, a partir de lo que decidió Carmine el 15 y el 23 dic 2
 - **Sin presentación** (23 dic 2026): se descubre en la mesa de investigación al vencer a Sasser, con un "¡Nuevo!" (LC-12).
 - **El nivel base del vivero vale también para él** (LC-13).
 - **Supera a la disparadora a media y larga distancia, y no da a lo pegado** (LC-14). Que la jubile el jugador, no la regla.
-- **Las voladoras no son cosa suya** (SL-11).
+- **Alcanza a lo que vuela** (Carmine, 28 dic 2026; antes, no, SL-11). Cuánto, en TI-10 (T-126). En el brote 12 no se puede elegir hasta vencer a Slammer (PZ-06, T-122).
 - **Con él son 6 cartas y caben 5** (LC-06). El jugador lleva las que quiera, de 1 a 5 (26 dic 2026).
 
 No se confunde con el paraguas, que llega en el brote 12 y es una montura.
@@ -133,4 +133,4 @@ Hecho en la 0.40.0; cómo quedó, en `mecanicas/interfaz-y-progreso.md` y en la 
 
 ## Decisiones
 
-TI-01 a TI-05 en T-111, EC-01 a EC-06 en T-112, TI-06 a TI-09 en T-113.
+TI-01 a TI-05 en T-111, EC-01 a EC-06 en T-112, TI-06 a TI-09 en T-113, TI-10 y TI-11 en T-126.

@@ -449,9 +449,14 @@ Guion aprobado por Carmine el 26 dic 2026 (EG-01 a EG-03). Cinemática al vencer
 - **Nadie grita.** Sin música ni voces (EG-02 y EG-03): un zumbido grave que se calla cuando ella enciende el ojo.
 - **Quien venció a Blaster antes de la 0.40.1** la ve una vez al entrar al Invernadero.
 
-### La derrota (decidido en lo grueso el 22 dic 2026)
+### La derrota y la revancha (T-125, propuesta del 28 dic 2026)
 
-En el brote 12 se pierde la primera vez, sí o sí. Boxer manda retirarse y Ada y Patty inventan el paraguas y el arma antiaérea. En `13-la-ciudad-y-el-final.md`, "Brote 12".
+Decidido por Carmine el 22 dic 2026: en el brote 12 se pierde la primera vez, sí o sí. Boxer manda retirarse y Ada y Patty inventan el paraguas y la antiaérea. El guion entero, con su versión en inglés, en `../tasks/T-125-la-retirada-y-la-revancha.md`, por aprobar (SM-14).
+
+- **Primer intento:** al empezar, Boxer da 200 monedas "por si acaso" y nota que alguien ha vuelto a copiar a las tropas del viaje, y Ada, que vuelan. En la ronda 3 llega Slammer y Boxer manda recoger.
+- **"Una noche para pensar",** en el Invernadero: dudan por primera vez. A Patty se le ocurre la planta que escupe hacia el cielo; a Boxer, el paraguas; Ada lo hace de chapa y presta una traca que guardaba para una fiesta.
+- **"La fiesta",** al vencerlo: Ada le regala la traca al jugador. La fiesta era esa.
+- **La cuarta persona** es el jugador: "Estamos los cuatro". Sigue sin hablar ni tener cara (H-12).
 
 ## Final (anotado, muy a futuro)
 
