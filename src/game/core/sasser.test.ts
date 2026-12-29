@@ -4,13 +4,13 @@ import type { EnemyKind } from './combat';
 import { createMatch } from './match';
 import { belowStartingFloor, isOutbreakOpen, isOutbreakReady, outbreakFromParam, outbreakNumber, outbreakScript, roundCount } from './outbreaks';
 import { lastOutbreak, reachedEnd, routeStops } from './route';
-import { bossFirstSeenRound, bossRoundIndex, roundHaste, roundThreat, stepRound } from './rounds';
+import { bossFirstSeenRound, bossRoundIndex, roundHaste, roundThreat, stepRound, type LevelTable } from './rounds';
 import { carriedFeatures, newFeaturesAt, unlockedAt } from './unlocks';
 import { troopVariant } from './variants';
 
 /**
  * El brote 10, el de Sasser, el Reinicio (T-099, con SS-01 a SS-05 cerradas por Carmine el 23 dic 2026; T-101, con su jefe): el primero de
- * la ciudad, abierto en la ruta tras Nimda. Las tropas de la ciudad, del nivel 1 al 3. Los reinicios, en `reboot.test.ts`; su pelea, en
+ * la ciudad, abierto en la ruta tras Nimda. Las tropas de la ciudad, del nivel 1 al 4. Los reinicios, en `reboot.test.ts`; su pelea, en
  * `rebootFight.test.ts`.
  */
 const SASSER = 'sasser' as const;
@@ -24,10 +24,10 @@ const TABLE = [
   { troops: 23, levels: [1, 2], bricks: 0 },
   { troops: 27, levels: [1, 2], bricks: 0 },
   { troops: 34, levels: [2], bricks: 1 },
-  { troops: 37, levels: [2, 3], bricks: 0 },
-  { troops: 40, levels: [2, 3], bricks: 2 },
-  { troops: 49, levels: [3], bricks: 3 },
-  { troops: 26, levels: [3], bricks: 0 },
+  { troops: 37, levels: [2, 3, 4], bricks: 0 },
+  { troops: 40, levels: [2, 3, 4], bricks: 2 },
+  { troops: 49, levels: [3, 4], bricks: 3 },
+  { troops: 26, levels: [3, 4], bricks: 0 },
 ] as const;
 
 const count = (round: number, kind?: EnemyKind) => rounds[round].groups.reduce((sum, group) => sum + ((kind === undefined ? group.kind !== SASSER : group.kind === kind) ? group.lanes.length : 0), 0);
@@ -128,18 +128,27 @@ describe('sus rondas (SS-02)', () => {
 });
 
 describe('sus niveles (SS-03)', () => {
-  it('del 1 al 3, los de la tabla de la spec', () => {
+  it('del 1 al 4, los de la tabla de la spec', () => {
     TABLE.forEach(({ levels }, round) => expect(levelsOf(round), `ronda ${round + 1}`).toEqual(levels));
   });
 
-  it('el Brick, cuatro por encima de la tropa de mas nivel de su ronda: 6 en la 4 y 7 en la 6 y la 7', () => {
-    const bricks = rounds.flatMap((round, i) => round.groups.filter((group) => group.kind === 'brick').map((group) => [i + 1, group.level, Math.max(...levelsOf(i)) + 4]));
-    expect(bricks).toEqual([[4, 6, 6], [6, 7, 7], [7, 7, 7], [7, 7, 7]]);
+  it('desde la ronda 5, la mitad de las tropas va un nivel por encima de lo que iba (0.44.5)', () => {
+    const share = (levels: LevelTable, level: number) => (levels[level] ?? 0) / Object.values(levels).reduce((sum, weight) => sum + weight, 0);
+    const before: readonly LevelTable[] = [{ 2: 2, 3: 1 }, { 2: 1, 3: 1 }, { 3: 1 }, { 3: 1 }];
+    before.forEach((old, i) => {
+      const now = rounds[4 + i].levels ?? {};
+      for (const level of [2, 3, 4]) expect(share(now, level), `ronda ${5 + i}, nivel ${level}`).toBeCloseTo((share(old, level) + share(old, level - 1)) / 2);
+    });
   });
 
-  it('solo los Lid de la ultima ronda, la escolta, llevan el 4; las demas, el de su ronda', () => {
+  it('el Brick, 6 en la 4 y 7 en la 6 y la 7: no subio con las demas (0.44.5)', () => {
+    const bricks = rounds.flatMap((round, i) => round.groups.filter((group) => group.kind === 'brick').map((group) => [i + 1, group.level]));
+    expect(bricks).toEqual([[4, 6], [6, 7], [7, 7], [7, 7]]);
+  });
+
+  it('solo los Lid de la ultima ronda, la escolta, llevan el 5; las demas, el de su ronda', () => {
     rounds.forEach((round, i) => {
-      for (const group of round.groups) if (group.kind !== 'brick') expect(group.level, `ronda ${i + 1}, ${group.kind}`).toBe(i === LAST && group.kind === 'lid' ? 4 : undefined);
+      for (const group of round.groups) if (group.kind !== 'brick') expect(group.level, `ronda ${i + 1}, ${group.kind}`).toBe(i === LAST && group.kind === 'lid' ? 5 : undefined);
     });
     expect(count(LAST, 'lid')).toBeGreaterThan(0);
   });

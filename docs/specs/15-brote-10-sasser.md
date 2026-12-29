@@ -69,6 +69,8 @@ El nivel 1 de estas vale lo que el 5 de las de antes. El Brick va cuatro niveles
 
 **Niveles (SS-03, cerrada por Carmine el 23 dic 2026).** Con el brote 9 en los niveles 5 a 9, si Sasser empezara y acabara en el 1 sería un paseo. Empieza en el 1, para conocerlas, y acaba en el 3, con la escolta en el 4.
 
+**Medio nivel más desde la ronda 5 (0.44.5, Carmine, 29 dic 2026).** Se sentía un poco fácil. En las rondas 5 a 8, la mitad de las tropas sube un nivel: llegan al 4, y la escolta, al 5. Los Brick no cambian: 6 en la ronda 4 y 7 en la 6 y la 7. Lo que cambia al jugar, en "Simulación con más nivel", abajo.
+
 | Nivel de la ciudad | Multiplica la vida vieja por | Se parece al nivel viejo |
 |---|---|---|
 | 1 | 5,3 | 5 |
@@ -87,10 +89,10 @@ El nivel 1 de estas vale lo que el 5 de las de antes. El Brick va cuatro niveles
 | 2 | La acorazada | 23 | 1 y 2 | |
 | 3 | La que dispara | 27 | 1 y 2 | |
 | 4 | Un Brick, y todas juntas | 34 | 2 | |
-| 5 | **Sasser asoma.** El primer reinicio | 37 | 2 y 3 | 1, a los 35 s |
-| 6 | Dos Bricks y dos reinicios | 40 | 2 y 3 | 2, a los 20 y a los 45 s |
-| 7 | La oleada grande, con tres Bricks | 49 | 3 | 2, a los 20 y a los 45 s |
-| 8 | Escolta, refuerzos y Sasser | 26 | 3; acorazadas, 4 | Los suyos |
+| 5 | **Sasser asoma.** El primer reinicio | 37 | 2 (un tercio), 3 (la mitad) y 4 | 1, a los 35 s |
+| 6 | Dos Bricks y dos reinicios | 40 | 2 (un cuarto), 3 (la mitad) y 4 (un cuarto) | 2, a los 20 y a los 45 s |
+| 7 | La oleada grande, con tres Bricks | 49 | Mitad 3 y mitad 4 | 2, a los 20 y a los 45 s |
+| 8 | Escolta, refuerzos y Sasser | 26 | Mitad 3 y mitad 4; acorazadas, 5 | Los suyos |
 
 **Cuántas de cada (T-099, `sasserRounds.ts`):**
 
@@ -198,6 +200,21 @@ El brote entero (`src/game/sim/sasser.sim.ts`), con el mismo bot y 24 partidas p
 | 8 | 24 y 24 de 24 | 36 y 50 s | 1 y 2 |
 
 La pelea dura más y el jugador ve una cuenta más, pero no cambia quién gana: con nivel base 5 se pierde antes de la pelea o ante su escolta, no por la vida del jefe.
+
+## Simulación con más nivel (0.44.5)
+
+El mismo bot, sin inventos, ballestas ni artilugios, y las mismas 24 partidas por caso, antes y después de subir un nivel a la mitad de las tropas desde la ronda 5:
+
+| Nivel base | Ganadas, antes y ahora | Vidas al acabar, ahora | Pelea ganada, antes y ahora |
+|---|---|---|---|
+| 5 | 16 y 0 de 24 | 0 | 160 s y ninguna |
+| 6 | 24 y 21 de 24 | 2,6 | 107 y 128 s |
+| 7 | 24 y 24 de 24 | 3 | 67 y 95 s |
+| 8 | 24 y 24 de 24 | 3 | 50 y 57 s |
+
+- **Con nivel base 5 ya no se gana sin ayuda.** Cae en la ronda 6 (14), en la 7 (4) o en la 8 (6); con una granada guardada hasta que se levantan, 2 de 24. Es lo mismo que en los brotes de al lado: con el 5, el bot tampoco gana a Nimda ni a Blaster.
+- **Con nivel base 6 sigue cumpliendo** lo que pedía T-101, de 8 a 10 de cada 10.
+- **Con el 7 y el 8 no cambia quién gana,** pero la pelea dura más.
 
 ## Historia
 

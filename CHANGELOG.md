@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.44.5 | 29 dic 2026 | — | Sasser cuesta algo más: en las rondas 5 a 8, la mitad de las tropas sube un nivel y la escolta del jefe pasa al 5. Los Brick no cambian. |
 | 0.44.4 | 29 dic 2026 | T-127 | Patty y Boxer acompañan en el brote 2 y le dicen al jugador que se le da muy bien. La primera vez que se usa un invento, quien lo hizo lo celebra, y A toda marcha la celebran siempre Patty y Ada a la vez. Con el Refugio abierto, Boxer sugiere volver a los brotes de afuera a buscar supervivientes. |
 | 0.44.3 | 29 dic 2026 | T-117 | Dropper pasa a ser una libélula que lleva un saco y suelta tuercas, en vez del abejorro con conos. |
 | 0.44.2 | 29 dic 2026 | T-117 | Dropper, la primera tropa que vuela: un abejorro que cruza por arriba, suelta tres conos de obra sobre lo que dispara y se va. Todavía no sale en ningún brote: llegará con el 12. |
