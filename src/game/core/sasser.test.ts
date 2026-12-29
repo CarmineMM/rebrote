@@ -4,13 +4,14 @@ import type { EnemyKind } from './combat';
 import { createMatch } from './match';
 import { belowStartingFloor, isOutbreakOpen, isOutbreakReady, outbreakFromParam, outbreakNumber, outbreakScript, roundCount } from './outbreaks';
 import { lastOutbreak, reachedEnd, routeStops } from './route';
-import { bossFirstSeenRound, bossRoundIndex, roundHaste, roundThreat, stepRound, type LevelTable } from './rounds';
+import { dueReinforcements } from './reinforcements';
+import { bossFirstSeenRound, bossRoundIndex, roundHaste, roundThreat, stepRound } from './rounds';
 import { carriedFeatures, newFeaturesAt, unlockedAt } from './unlocks';
 import { troopVariant } from './variants';
 
 /**
  * El brote 10, el de Sasser, el Reinicio (T-099, con SS-01 a SS-05 cerradas por Carmine el 23 dic 2026; T-101, con su jefe): el primero de
- * la ciudad, abierto en la ruta tras Nimda. Las tropas de la ciudad, del nivel 1 al 4. Los reinicios, en `reboot.test.ts`; su pelea, en
+ * la ciudad, abierto en la ruta tras Nimda. Las tropas de la ciudad, del nivel 1 al 3. Los reinicios, en `reboot.test.ts`; su pelea, en
  * `rebootFight.test.ts`.
  */
 const SASSER = 'sasser' as const;
@@ -18,16 +19,16 @@ const HOLE_X = BOARD.columns + 0.75;
 const BEFORE = OUTBREAKS.map((outbreak) => outbreak.id).slice(0, OUTBREAKS.findIndex((outbreak) => outbreak.id === SASSER));
 const rounds = outbreakScript(SASSER).rounds;
 const LAST = rounds.length - 1;
-/** La tabla de `docs/specs/15-brote-10-sasser.md`: tropas (sin contar a Sasser), niveles y Bricks de cada ronda. */
+/** La tabla de `docs/specs/15-brote-10-sasser.md`: tropas (sin contar a Sasser), niveles y Bricks de cada ronda. De la ultima, la escolta: los refuerzos van aparte. */
 const TABLE = [
   { troops: 17, levels: [1], bricks: 0 },
   { troops: 23, levels: [1, 2], bricks: 0 },
   { troops: 27, levels: [1, 2], bricks: 0 },
   { troops: 34, levels: [2], bricks: 1 },
-  { troops: 37, levels: [2, 3, 4], bricks: 0 },
-  { troops: 40, levels: [2, 3, 4], bricks: 2 },
-  { troops: 49, levels: [3, 4], bricks: 3 },
-  { troops: 26, levels: [3, 4], bricks: 0 },
+  { troops: 37, levels: [2, 3], bricks: 0 },
+  { troops: 40, levels: [2, 3], bricks: 2 },
+  { troops: 49, levels: [3], bricks: 3 },
+  { troops: 8, levels: [3], bricks: 0 },
 ] as const;
 
 const count = (round: number, kind?: EnemyKind) => rounds[round].groups.reduce((sum, group) => sum + ((kind === undefined ? group.kind !== SASSER : group.kind === kind) ? group.lanes.length : 0), 0);
@@ -90,6 +91,16 @@ describe('sus rondas (SS-02)', () => {
     TABLE.forEach(({ troops }, round) => expect(Math.abs(count(round) - troops), `ronda ${round + 1}: ${count(round)}`).toBeLessThanOrEqual(troops * 0.1));
   });
 
+  it('en la final, los refuerzos no paran y a los 62 s ya salio el doble que antes: 52 en vez de 26 (0.44.6)', () => {
+    const loop = rounds[LAST].reinforcements!;
+    const boss = rounds[LAST].groups.find((group) => group.kind === SASSER)!;
+    expect(loop.fromMs).toBeGreaterThan(boss.atMs);
+    expect(loop.groups.every((group) => group.atMs < loop.everyMs)).toBe(true);
+    const troops = dueReinforcements(loop, 0, 62_000 - 1).reduce((sum, group) => sum + group.lanes.length, 0);
+    expect(count(LAST) + troops).toBe(52);
+    expect(rounds.slice(0, LAST).every((round) => round.reinforcements === undefined)).toBe(true);
+  });
+
   it('una tropa nueva por ronda hasta la cuarta: Capper, Lid, Sprayer y el Brick', () => {
     expect((['capper', 'lid', 'sprayer', 'brick'] as const).map(firstRoundOf)).toEqual([0, 1, 2, 3]);
     expect(TABLE.map((_, round) => count(round, 'brick'))).toEqual(TABLE.map(({ bricks }) => bricks));
@@ -128,27 +139,18 @@ describe('sus rondas (SS-02)', () => {
 });
 
 describe('sus niveles (SS-03)', () => {
-  it('del 1 al 4, los de la tabla de la spec', () => {
+  it('del 1 al 3, los de la tabla de la spec', () => {
     TABLE.forEach(({ levels }, round) => expect(levelsOf(round), `ronda ${round + 1}`).toEqual(levels));
   });
 
-  it('desde la ronda 5, la mitad de las tropas va un nivel por encima de lo que iba (0.44.5)', () => {
-    const share = (levels: LevelTable, level: number) => (levels[level] ?? 0) / Object.values(levels).reduce((sum, weight) => sum + weight, 0);
-    const before: readonly LevelTable[] = [{ 2: 2, 3: 1 }, { 2: 1, 3: 1 }, { 3: 1 }, { 3: 1 }];
-    before.forEach((old, i) => {
-      const now = rounds[4 + i].levels ?? {};
-      for (const level of [2, 3, 4]) expect(share(now, level), `ronda ${5 + i}, nivel ${level}`).toBeCloseTo((share(old, level) + share(old, level - 1)) / 2);
-    });
+  it('el Brick, cuatro por encima de la tropa de mas nivel de su ronda: 6 en la 4 y 7 en la 6 y la 7', () => {
+    const bricks = rounds.flatMap((round, i) => round.groups.filter((group) => group.kind === 'brick').map((group) => [i + 1, group.level, Math.max(...levelsOf(i)) + 4]));
+    expect(bricks).toEqual([[4, 6, 6], [6, 7, 7], [7, 7, 7], [7, 7, 7]]);
   });
 
-  it('el Brick, 6 en la 4 y 7 en la 6 y la 7: no subio con las demas (0.44.5)', () => {
-    const bricks = rounds.flatMap((round, i) => round.groups.filter((group) => group.kind === 'brick').map((group) => [i + 1, group.level]));
-    expect(bricks).toEqual([[4, 6], [6, 7], [7, 7], [7, 7]]);
-  });
-
-  it('solo los Lid de la ultima ronda, la escolta, llevan el 5; las demas, el de su ronda', () => {
+  it('solo los Lid de la ultima ronda, los de la escolta y los refuerzos, llevan el 4; las demas, el de su ronda', () => {
     rounds.forEach((round, i) => {
-      for (const group of round.groups) if (group.kind !== 'brick') expect(group.level, `ronda ${i + 1}, ${group.kind}`).toBe(i === LAST && group.kind === 'lid' ? 5 : undefined);
+      for (const group of [...round.groups, ...(round.reinforcements?.groups ?? [])]) if (group.kind !== 'brick') expect(group.level, `ronda ${i + 1}, ${group.kind}`).toBe(i === LAST && group.kind === 'lid' ? 4 : undefined);
     });
     expect(count(LAST, 'lid')).toBeGreaterThan(0);
   });

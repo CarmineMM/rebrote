@@ -71,7 +71,7 @@ export function outbreakRoster(id: OutbreakId): RosterOutbreak {
   const raw = new Map<TroopKind, Array<{ round: number; levels: number[]; fixed: boolean; escort: boolean }>>();
   let bossRound: number | null = null;
   script.rounds.forEach((round, r) => {
-    for (const group of round.groups) {
+    for (const group of [...round.groups, ...(round.reinforcements?.groups ?? [])]) {
       if (isBoss(group.kind)) {
         if (group.kind === script.boss && bossRound === null) bossRound = r + 1;
         continue;

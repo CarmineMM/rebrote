@@ -109,6 +109,12 @@ function BossEntry({ boss, scene }: { boss: BossKind; scene: Phaser.Scene | null
                 {!isBoss(group.kind) && group.atMs > bossAt ? ' · refuerzo mientras vive' : ''}
               </li>
             ))}
+            {round.reinforcements?.groups.map((group, i) => (
+              <li key={`refuerzo-${i}`}>
+                <b>{clock(round.reinforcements!.fromMs + group.atMs)}</b> · {names[group.kind]} ×{group.lanes.length}
+                {group.level !== undefined ? ` · nivel ${group.level}` : ''} · refuerzo, y otra vez cada {round.reinforcements!.everyMs / 1000} s mientras vive
+              </li>
+            ))}
           </ul>
         )}
         <h3>

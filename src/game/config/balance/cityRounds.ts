@@ -3,7 +3,7 @@
  * Brick va por encima de las demas. Lo usan `sasserRounds.ts` y `blasterRounds.ts`.
  *
  * OJO: el nivel del Brick no sale de la tabla de la ronda: va siempre `BRICK_ABOVE` por encima de la tropa de mas nivel, porque el
- * nivel 1 de la ciudad vale lo que el 5 de antes (T-098) y el es de antes. Solo lo cambia una oleada con su `level`, como en Sasser.
+ * nivel 1 de la ciudad vale lo que el 5 de antes (T-098) y el es de antes.
  */
 import type { EnemyKind } from '../../core/combat';
 import type { LevelTable, RoundGroup, RoundScript } from '../../core/rounds';

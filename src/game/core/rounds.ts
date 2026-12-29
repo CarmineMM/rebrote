@@ -15,6 +15,7 @@ import { enterByDoors, fightsAtDoors, stepDoorFight, type DoorFightEvent } from 
 import { wakeAll } from './nap';
 import { awaitsReboot, stepReboot, type Reboot } from './reboot';
 import { fightsByRebooting, newRebootFight, stepRebootFight, type RebootFight, type RebootFightEvent } from './rebootFight';
+import { dueReinforcements, type Reinforcements } from './reinforcements';
 import { enterRoof, fightsFromRoofs, stepRoof, type Perch, type RoofEvent } from './roofFight';
 import { rollRunners } from './runners';
 import { creditRound } from './seeds';
@@ -150,6 +151,8 @@ export interface RoundScript {
   readonly reboots?: readonly number[];
   /** Cuando se asoma Blaster a disparar antes de su combate (T-110), en milisegundos desde que empieza el ataque. */
   readonly roofShots?: readonly number[];
+  /** Oleadas que se repiten mientras el jefe siga en pie (0.44.6, `reinforcements.ts`), ademas de `groups`. */
+  readonly reinforcements?: Reinforcements;
   readonly groups: readonly RoundGroup[];
 }
 
@@ -588,6 +591,12 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
   const rebooting = round.rebootFight ? stepRebootFight({ ...current, round }, Math.min(dt, fightMs), spawnX) : stepReboot({ ...current, round }, script.reboots ?? [], before, elapsedMs, spawnX);
   [current, round] = [rebooting.state, rebooting.state.round];
   events.push(...rebooting.events);
+  // Los refuerzos de Sasser (0.44.6): no paran mientras siga en pie. El que no cabe no sale.
+  if (script.reinforcements && !bossFallen(outbreak, script, released, current.enemies)) {
+    for (const group of dueReinforcements(script.reinforcements, before, elapsedMs)) {
+      for (const lane of group.lanes) if (current.enemies.length < CROWD.max) release({ kind: group.kind, lane, level: group.level ?? rollLevel(), haste, door: false });
+    }
+  }
   // Blaster (T-110): su turno en las azoteas. La escuadra que no cabe espera fuera; el refuerzo que no cabe no sale.
   const roofs = stepRoof({ ...current, round }, Math.min(dt, fightMs), script.roofShots ?? [], elapsedMs, random);
   [current, round] = [roofs.state, roofs.state.round];

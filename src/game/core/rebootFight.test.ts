@@ -155,8 +155,8 @@ describe('cancelarlo (SS-09)', () => {
     expect(step.events).toEqual([{ type: 'rebootCancelled', enemyId: sasser(state).id, lost: fallen }]);
     expect(step.state.round.reboot).toBeNull();
     expect(step.state.round.rebootFight).toEqual({ stage: 'stun', ms: SASSER.cancel.stunMs - 16, hpAtCount: 0, cancels: 1 });
-    // Nadie se levanta despues.
-    expect(round(step.state, REBOOT.countMs).state.enemies).toHaveLength(1);
+    // Nadie se levanta despues: lo que haya mas alla de Sasser son refuerzos, en su agujero (0.44.6).
+    expect(round(step.state, REBOOT.countMs).state.enemies.filter((enemy) => enemy.x < HOLE_X)).toHaveLength(1);
   });
 
   it('aturdido ni anda ni muerde, y la siguiente cuenta espera su turno entero', () => {

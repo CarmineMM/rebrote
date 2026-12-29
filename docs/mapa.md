@@ -238,6 +238,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `reboot.ts`: El reinicio, el rasgo del brote 10 (T-100): lo que cae mientras Sasser cuenta se levanta al llegar a cero.
 - `rebootFight.ts`: La pelea de Sasser, el Reinicio, jefe del brote 10 (T-101): anda, se para a contar y reinicia, y se le puede cancelar la cuenta.
 - `refuge.ts`: El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que trabajan.
+- `reinforcements.ts`: Refuerzos que no paran mientras el jefe siga en pie (0.44.6, Carmine, 29 dic 2026): en el combate final de Sasser, un ciclo de oleadas que vuelve a empezar (`RoundScript.reinforcements`).
 - `replayReward.ts`: Lo que da volver a ganar un brote ya vencido (0.30.24).
 - `research.ts`: Investigaciones (T-083): lo que Patty y Ada descubren en la mesa de investigacion del Invernadero, pagado una vez con semillas (y engranajes, si los pide) y para siempre.
 - `roofFight.ts`: La pelea de Blaster, el Francotirador, jefe del brote 11 (T-110): el duelo de azoteas.
