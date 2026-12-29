@@ -145,6 +145,18 @@ El aviso de quien apunta de lejos: Spotter y Blaster. La de Spotter la lleva `Sn
 - **Dormida:** `NapStage` (`scenes/board/napStage.ts`) mira el estado y pone y quita lo de cada pieza. El párpado y la cabeza caída son de `PlantView`; la cuerda floja, de `CrossbowView` (`setAsleep`); la burbuja con su anillo, `NapView` (`view/napView.ts`, arte en `napArt.ts`). La burbuja va junto al cañón: más arriba tapa la cara de la planta del carril de encima y parece suya.
 - **Sin destellos ni parpadeos.** Con "reducir movimiento" la burbuja está quieta y solo baja el anillo.
 
+## 7g. Las que vuelan (T-117)
+
+Dropper, y lo que venga por arriba. Su carpeta es `view/flyers/`: el arte de cada propuesta, `flyerView.ts` (ella), `payloadView.ts` (la carga que cae) y `catalog.ts` (cuál usa el juego). La etapa es `FlyerStage` (`scenes/board/flyerStage.ts`), dentro de `BossStages`.
+
+- **Que se lea su carril:** el cuerpo va alto (`FLYER_LOOK.altitude`), así que en pantalla cae sobre los carriles de atrás. Lo que dice cuál es el suyo es la sombra en el suelo, que no se mueve arriba y abajo con el vuelo, y el aro de la carga.
+- **Se distingue de la que salta:** entra por arriba, no por el agujero, y no baja nunca. Al irse, sube.
+- **Lo que le queda se ve:** la carga es una pila y falta uno por cada una soltada (`Enemy.load`). Cae la de abajo.
+- **La carga sale del estado** (`MatchState.payloads`): su altura, la sombra que crece y el aro que se cierra. Una partida cargada con un cono en el aire se ve igual. De los eventos salen soltarla, el golpe y el fallo.
+- **El aro es de cinta de obra** (naranja y blanco, con contorno oscuro): se lee sobre el césped, la calle y en gris, y va en el suelo, debajo de la planta.
+- **Con "reducir movimiento"** no bate las alas, no se mece ni sube y baja; el cono cae sin girar y el aro no se cierra: solo se marca.
+- **Sin escarcha ni llamas:** el hielo y el fuego no le llegan. Si algún día le llegan, hay que dibujarlas.
+
 ## Listas de comprobación
 
 ### Enemigo nuevo
@@ -157,7 +169,7 @@ Ejemplos: el acorazado y el escupidor de T-007, en `wormView.ts` (`KIND_LOOK`).
 - [ ] Tiene su `reward` en `ENEMIES`, y al morir la escena llama a `rewardKill(punto, tipo)`.
 - [ ] Con nivel (T-009): de nivel 2 en adelante lleva la medallita en la nuca y no le tapa la cara; desde el 5, el aura de su tramo (T-030), que sale sola si usa `WormView`.
 - [ ] Su vida y su daño salen de `enemyMaxHp` y `enemyDamage`, que ya llevan la fuerza de todos (T-010) y la curva de nivel (T-035): nada de usar `ENEMIES[tipo].hp` como vida real.
-- [ ] Tiene ficha (T-010): nombre, subtítulo y cómo funciona en `entityInfo.ts`, su tono en `InfoTone` y en `.info-card.tone-*` de `src/styles/info.css`, y su caja de doble clic (`contains`) le cubre cabeza y cuerpo. La foto sale sola de su `KIND_LOOK` (desde T-025); la de las tropas de la ciudad, de `cityPieces`.
+- [ ] Tiene ficha (T-010): nombre, subtítulo y cómo funciona en `entityInfo.ts`, su tono en `InfoTone` y en `.info-card.tone-*` de `src/styles/info.css`, y su caja de doble clic (`contains`) le cubre cabeza y cuerpo. La foto sale sola de su `KIND_LOOK` (desde T-025); la de las tropas de la ciudad, de `cityPieces`, y la de las que vuelan, de `flyerPieces`.
 - [ ] Si ataca de una forma nueva (`attack` en `ENEMIES`, como el verso del Minstrel de T-025): su rama en `stepCombat`, su texto en la ficha y su reposo en `engagedX` (portada).
 - [ ] Partículas según el nivel gráfico; probado en Bajo y en Ultra.
 - [ ] Se mueve con el reloj y los tweens de la escena: con el menú de pausa abierto se queda quieto.

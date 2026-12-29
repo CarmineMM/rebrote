@@ -98,6 +98,24 @@ Decisiones SP-01 a SP-03 cerradas por Carmine el 26 dic 2026; su aspecto (una ma
 - **Se ve y se oye:** una línea fina de luz va de su farola a la casilla, con una mirilla en el suelo y un aro que se cierra; no parpadea. Si un escudo la tapa, la línea acaba en él antes del disparo. Al apuntar suena un tono que sube.
 - **Dónde está:** la regla, en `src/game/core/snipe.ts`; el blanco va en la partida (`Enemy.aim`, `SAVE_VERSION` 42), así que cargar a mitad de apuntar sigue donde estaba.
 
+### Dropper, la primera que vuela (T-117)
+Decisiones DR-01 a DR-04 cerradas por Carmine (DR-01, el 23 dic 2026; las demás, el 29 dic 2026). Es un abejorro que carga con una pila de tres conos de obra. No quiere cruzar el jardín: quiere romper lo que dispara. Aún no sale en ningún brote; llega con el 12 (T-121). Sus números están como PROVISIONAL en `ENEMIES.dropper`.
+
+| Vida base | Daño base por carga | Con la fuerza de todos | Velocidad | Cargas | Tarda en caer | Monedas |
+|---|---|---|---|---|---|---|
+| 150 | 9 | 165 y 9,9 | 0,7 casillas/s | 3 | 1,2 s | 25 |
+
+- **Volar no es saltar.** Quien salta (Creeper, Brain, Skipper, Melissa) está arriba un momento y cae (`isAirborne`). Quien vuela vive arriba (`flies`). Son dos reglas; lo que tienen en común es que están fuera de alcance (`isOutOfReach`).
+- **Nada la alcanza, por ahora:** ni semillas, ni virotes, ni la quemadura, ni el hielo, ni las minas, ni la granada, ni la rueda, ni los abrojos, ni el Tirachinas (este, hasta T-126). Las disparadoras no le apuntan y lo que va a otro le pasa por debajo.
+- **Nada la para:** ni muros, ni puertas, ni el muro de hielo, que tampoco la empuja. No se pone a cubierto detrás de un Brick ni da cobertura.
+- **Suelta una carga** al pasar por el centro de una casilla con algo que dispara (disparadora, ballesta o Tirachinas): una por casilla y tres como mucho. Sobre minas, muros y casillas vacías no suelta nada.
+- **La carga cae en la casilla, no en la planta.** Si al llegar no hay nada (se recolocó, se arrancó o se fusionó), falla. Si hay otra cosa sembrada, le da a esa; una mina destruida así no explota. Dos cargas en la misma casilla caen las dos. La que ya va por el aire cae aunque la ronda acabe.
+- **Se va sola,** por arriba, al soltar la tercera o al llegar al final. No quita vidas, no da monedas y deja de contar para la ronda: así la ronda nunca espera a alguien a quien nada derriba.
+- **Cuentas:** ocupa sitio en el tope de 60 enemigos, y la sobrecarga la acelera, pero no llena su barra, porque no pisa el césped.
+- **Nivel:** la misma curva que todas. En el 10, 5476 de vida y 329 por carga; una disparadora de un cañón del 10 (469) aguanta una. En el 13, 975 por carga; una de tres cañones con la vida llena (1406) aguanta una.
+- **Se ve y se oye:** vuela por encima de las plantas con su sombra en el suelo de su carril, y se ve cuántos conos le quedan. Mientras uno cae, su casilla lleva una sombra que crece y un aro de cinta de obra que se cierra, y suena un silbido que baja.
+- **Dónde está:** la regla, en `src/game/core/flyers.ts`, y lo que está fuera de alcance, en `reach.ts`. Las cargas que le quedan van en `Enemy.load` y las que caen, en `MatchState.payloads` (`SAVE_VERSION` 46).
+
 ### Nivel de los enemigos (T-009; curva de T-035; escala de 0.31.5)
 Decidido el 20 nov 2026 (P-04 y P-05); la curva, por Carmine el 22 nov 2026 (T-035); la escala, por Carmine el 21 dic 2026.
 - Cada enemigo sale con un nivel, que multiplica su vida y su daño (mordisco, escupitajo o verso). La velocidad y la cadencia no cambian. Encima va la fuerza de T-010 (abajo).

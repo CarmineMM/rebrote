@@ -557,6 +557,36 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [sfxr('pixelPop', { gainDb: -5 }), impact('impactGlass_heavy_001', { delayMs: 190, lengthMs: 500, fadeOutMs: 300, gainDb: -3 })],
     ],
   },
+  dropperWings: {
+    about: 'Dropper bate las alas mientras cruza (T-117): un zumbido grave y redondo, de abejorro cargado, que se repite (dos variantes)',
+    pick: [
+      [sfxr('buzz', { rate: 0.66, lengthMs: 760, fadeOutMs: 420, lowpassHz: 1500 })],
+      [sfxr('buzz', { rate: 0.6, lengthMs: 760, fadeOutMs: 420, lowpassHz: 1300 })],
+    ],
+    alternatives: [
+      [sfxr('buzz', { rate: 0.85, lengthMs: 520, fadeOutMs: 300, lowpassHz: 1800 }), sfxr('buzz', { rate: 0.57, lengthMs: 620, fadeOutMs: 320, lowpassHz: 1200, gainDb: -5 })],
+      [rpg('cloth1', { rate: 0.8, lowpassHz: 2200 }), rpg('cloth1', { rate: 0.75, delayMs: 230, lowpassHz: 2000, gainDb: -4 }), sfxr('buzz', { rate: 0.6, lengthMs: 600, fadeOutMs: 300, lowpassHz: 1100, gainDb: -10 })],
+    ],
+  },
+  dropperDrop: {
+    about: 'Dropper suelta un cono (T-117): el plop de despegarse de la pila y un silbido que baja lo que tarda en caer. Es el aviso',
+    pick: [ui('drop_002', { rate: 0.85, gainDb: -2 }), sfxr('fallWhistle', { delayMs: 60, gainDb: -7 })],
+    alternatives: [
+      [rpg('beltHandle1', { gainDb: -3 }), sfxr('fallWhistle', { delayMs: 70, rate: 0.8, gainDb: -8 })],
+      [ui('drop_004', { rate: 0.7 }), digital('phaserDown1', { delayMs: 60, rate: 0.6, gainDb: -12 })],
+    ],
+  },
+  dropperHit: {
+    about: 'El cono da en una planta o en el suelo (T-117): un golpe de plástico hueco con un rebote (dos variantes)',
+    pick: [
+      [impact('impactPlank_medium_001', { rate: 0.8, lowpassHz: 2600 }), impact('impactSoft_medium_001', { gainDb: -3 }), impact('impactPlank_medium_003', { delayMs: 170, rate: 1.15, lowpassHz: 2600, gainDb: -12 })],
+      [impact('impactPlank_medium_002', { rate: 0.76, lowpassHz: 2600 }), impact('impactSoft_medium_003', { gainDb: -3 }), impact('impactPlank_medium_000', { delayMs: 190, rate: 1.1, lowpassHz: 2600, gainDb: -12 })],
+    ],
+    alternatives: [
+      [ui('drop_003', { rate: 0.6 }), impact('impactPunch_medium_002', { gainDb: -5, lowpassHz: 2200 })],
+      [impact('impactGeneric_light_002', { rate: 0.7 }), impact('impactSoft_heavy_002', { gainDb: -4 })],
+    ],
+  },
   brickFall: {
     about: 'El Brick cae (T-079): su escudo se va de bruces contra el suelo con un estruendo de chapa',
     pick: [

@@ -28,10 +28,11 @@ import { WormAura, type AuraHost } from './wormAura';
 import { auraTier } from './wormAuraArt';
 import type { BugKind } from './bugView';
 import type { CityKind } from './cityTroops/kinds';
+import type { FlyerKind } from './flyers/catalog';
 import type { EnemyView } from './enemyView';
 
-/** Los que se pintan como gusanos: todos menos los bichos del brote 3 (T-038), el Brick (T-079, `BrickView`), las tropas de la ciudad (T-098) y los jefes con vista propia. */
-export type WormKind = Exclude<EnemyKind, BugKind | CityKind | 'brick' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser' | 'blaster'>;
+/** Los que se pintan como gusanos: todos menos los bichos del brote 3 (T-038), el Brick (T-079, `BrickView`), las tropas de la ciudad (T-098), las que vuelan (T-117) y los jefes con vista propia. */
+export type WormKind = Exclude<EnemyKind, BugKind | CityKind | FlyerKind | 'brick' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser' | 'blaster'>;
 
 /**
  * Aspecto del gusano. Las medidas locales son pixeles de diseno con 160 por casilla, como la disparadora.

@@ -37,6 +37,7 @@ interface CatalogSound {
 const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
   { title: 'El Tirachinas en la mesa (T-113)', ids: ['clothFall', 'forkUpgrade', 'vineUpgrade'] },
   { title: 'Blaster, el Francotirador (T-110)', ids: ['blasterGlint', 'blasterAim', 'blasterShot', 'blasterNap', 'blasterRage', 'blasterTalk', 'blasterDefeated'] },
+  { title: 'Dropper, la que vuela (T-117)', ids: ['dropperWings', 'dropperDrop', 'dropperHit'] },
   { title: 'Spotter, la que dispara de lejos (T-108)', ids: ['spotterAim', 'spotterShot', 'spotterHit', 'spotterFall'] },
   { title: 'Sasser, el Reinicio (T-101)', ids: ['sasserCount', 'sasserCancel', 'sasserRage', 'sasserTalk', 'sasserDefeated'] },
   { title: 'El reinicio de Sasser (T-100)', ids: ['rebootTick', 'rebootDark', 'rebootRise'] },

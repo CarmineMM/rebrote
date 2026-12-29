@@ -88,15 +88,29 @@ export function enemyMaxHp(kind: EnemyKind, level = 1, clone = false): number {
   return ENEMIES[kind].hp * enemyPower(powerLevel(kind, level)) * (clone ? CLONE.hp : 1);
 }
 
+/** El dano de base de un ataque: el del nivel 1, sin la fuerza. */
+function baseDamage(stats: (typeof ENEMIES)[EnemyKind]): number {
+  switch (stats.attack) {
+    case 'spit':
+      return stats.spitDamage;
+    case 'verse':
+      return stats.verseDamage;
+    case 'snipe':
+      return stats.shotDamage;
+    case 'drop':
+      return stats.dropDamage;
+    default:
+      return stats.biteDamage;
+  }
+}
+
 /**
- * Dano de cada mordisco (los que muerden, tambien los jefes), escupitajo (el escupidor), verso (el juglar, T-025) o disparo
- * (Spotter, T-108), con su fuerza. Una copia (T-025) quita `CLONE.damage` de lo de su tipo y nivel. De Elk Cloner (T-026), su mordisco: sus
+ * Dano de cada mordisco (los que muerden, tambien los jefes), escupitajo (el escupidor), verso (el juglar, T-025) disparo
+ * (Spotter, T-108) o carga (Dropper, T-117), con su fuerza. Una copia (T-025) quita `CLONE.damage` de lo de su tipo y nivel. De Elk Cloner (T-026), su mordisco: sus
  * versos, en `verseDamage`, y su poema, en `poemDamage`.
  */
 export function enemyDamage(enemy: Pick<Enemy, 'kind' | 'level'> & { readonly clone?: boolean }): number {
-  const stats = ENEMIES[enemy.kind];
-  const base = stats.attack === 'spit' ? stats.spitDamage : stats.attack === 'verse' ? stats.verseDamage : stats.attack === 'snipe' ? stats.shotDamage : stats.biteDamage;
-  return base * enemyPower(powerLevel(enemy.kind, enemy.level)) * (enemy.clone ? CLONE.damage : 1);
+  return baseDamage(ENEMIES[enemy.kind]) * enemyPower(powerLevel(enemy.kind, enemy.level)) * (enemy.clone ? CLONE.damage : 1);
 }
 
 /** Golpe del Creeper al aterrizar de un salto (J-05), con la fuerza de todos (T-010). */

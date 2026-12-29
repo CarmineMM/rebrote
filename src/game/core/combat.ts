@@ -25,6 +25,8 @@ import { flyPods, launchPods } from './pods';
 import { bittenColumn, firstSownInPath, hopLanding, isShield, rangedColumn, waveReach } from './lanePath';
 import { seedDamage, takeCover } from './cover';
 import { stepSnipe } from './snipe';
+import { fallPayloads, fullLoad, stepFlyer, type Payload } from './flyers';
+import { isAirborne, isOutOfReach } from './reach';
 import { rollWheels, wearCaltrops } from './devices';
 import { wearThrottle } from './throttle';
 import { meltIce } from './powers';
@@ -34,7 +36,7 @@ import { isHalted, isRebootEnraged } from './rebootFight';
 import { hasOverload, outbreakScript, type OutbreakId } from './outbreaks';
 import { nextOverload, overloadFill, overloadHaste } from './overload';
 import { stepFlight } from './melissaFight';
-import { awakeStatue, isAsleep, isFlying, sleepsOnBoard, SLEEPERS, type SleeperKind, type Statue } from './sleepers';
+import { awakeStatue, isAsleep, sleepsOnBoard, SLEEPERS, type SleeperKind, type Statue } from './sleepers';
 import { cutRound, emptyStatue } from './statueTopple';
 import { startRetreat, stepRetreat, type Retreat } from './morrisRetreat';
 import { isSmelterEnraged, marchGuard, newSmelter, smelts, stepSmelter, type Guard, type Smelter } from './smelter';
@@ -50,6 +52,7 @@ export { bulletEffect, mineBlast, refreshBurn, refreshSlow, type Burn, type Bull
 
 export * from './enemyStats';
 export { hopLanding, isShield, waveReach } from './lanePath';
+export { isAirborne, isBuried, isOutOfReach } from './reach';
 export { nextOverload, overloadCount, overloadFill, overloadHaste } from './overload';
 export { isAsleep, type Statue } from './sleepers';
 
@@ -112,6 +115,8 @@ export interface Enemy {
   readonly attackMs: number | null;
   /** La casilla a la que apunta Spotter (T-108), fija hasta que dispara (`snipe.ts`). Null si no apunta, y en los demas. */
   readonly aim: Cell | null;
+  /** Las cargas que le quedan a Dropper (T-117, `flyers.ts`): con la ultima se va. Null en los demas. */
+  readonly load: number | null;
   /** Quemadura activa, o null si no arde. */
   readonly burn: Burn | null;
   /** Ralentizacion activa, o null si va a su velocidad. Convive con la quemadura. */
@@ -307,7 +312,7 @@ export function newEnemy(
   // Un jefe que espera en el tablero y sale sin pasar por dormido (en pruebas, o si su ronda llega sin el) sale ya despierto.
   const statue = sleepsOnBoard(kind) ? awakeStatue(kind, enemyMaxHp(kind), 0, { lane, col: Math.max(0, Math.min(BOARD.columns - 1, Math.floor(x))) }) : null;
   const smelter = smelts(kind) ? newSmelter(lane, x) : null;
-  return { id, kind, lane, x, hp, attackMs: null, aim: null, burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null, doorFight: null, roof: null, risen: false };
+  return { id, kind, lane, x, hp, attackMs: null, aim: null, load: fullLoad(kind), burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null, doorFight: null, roof: null, risen: false };
 }
 
 /** ¿Avanza a saltos (T-038, `HOP.kinds`)? El Skipper y Brain (T-039). */
@@ -377,27 +382,6 @@ export function spawnEnemy(
   const ownLevel = isBoss(kind) ? 1 : level;
   const enemy = newEnemy(state.nextId, kind, lane, x, hp ?? enemyMaxHp(kind, ownLevel), haste, ownLevel, variant);
   return { ...state, enemies: [...state.enemies, enemy], nextId: state.nextId + 1 };
-}
-
-/**
- * En el aire, a mitad de un salto (Creeper, T-008, o el Skipper, T-038): no le dan las balas ni las minas, y las plantas no
- * le apuntan.
- */
-export function isAirborne(enemy: Pick<Enemy, 'jump' | 'hop'> & { readonly statue?: Statue | null }): boolean {
-  return enemy.jump?.stage === 'air' || enemy.hop?.stage === 'air' || isFlying(enemy);
-}
-
-/** Bajo tierra, a mitad de su retirada (Morris, T-051): pasa de un carril a otro. */
-export function isBuried(enemy: Pick<Enemy, 'retreat'>): boolean {
-  return enemy.retreat?.stage === 'burrow';
-}
-
-/**
- * Fuera de alcance: en el aire (`isAirborne`), bajo tierra (`isBuried`), entre puerta y puerta (T-094) o tras una azotea (T-110). No le dan
- * las balas, no lo detectan ni le alcanzan las minas ni la granada, las plantas no le apuntan y el muro de hielo no lo mueve.
- */
-export function isOutOfReach(enemy: Pick<Enemy, 'jump' | 'hop' | 'retreat'> & { readonly statue?: Statue | null; readonly doorFight?: DoorFight | null; readonly roof?: RoofFight | null }): boolean {
-  return isAirborne(enemy) || isBuried(enemy) || isBehindDoor(enemy) || isBehindRoof(enemy);
 }
 
 /**
@@ -532,6 +516,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   const enemies: Array<Mutable<Enemy>> = [];
   const launched: Spit[] = [];
   const sung: Verse[] = [];
+  const dropped: Payload[] = [];
   for (const enemy of state.enemies) {
     const stats = ENEMIES[enemy.kind];
     const e: Mutable<Enemy> = { ...enemy };
@@ -578,6 +563,11 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       } else {
         enemies.push(e);
       }
+      continue;
+    }
+    // Dropper (T-117) vuela por encima de todo, suelta sus cargas y se va: ni quita vidas ni da monedas.
+    if (stats.attack === 'drop') {
+      if (stepFlyer(e, (stats.speed * pace * walkMs) / 1000, { plants, upgrades: state.upgrades, dropped, events, newId })) enemies.push(e);
       continue;
     }
     // Creeper (T-008): al cruzar un umbral de vida se agacha para saltar y luego vuela a otro carril. Mientras tanto
@@ -719,6 +709,9 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
       spits.push({ ...spit, x: to });
     }
   }
+
+  // Las cargas de Dropper (T-117): caen en su casilla. Las que acaban de soltarse esperan al siguiente paso.
+  const payloads = [...fallPayloads(state.payloads, dtMs, plants, events), ...dropped];
 
   // Versos (T-025): cruzan el carril por encima de las plantas y quitan vida a todo lo sembrado que pasan, minas incluidas
   // (F-06), hasta el primer escudo, que lo recibe y los para (F-05). Una planta que muere al paso no los para. Los que
@@ -892,7 +885,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
 
   pods.push(...launchPods(state, plants, alive, dtMs, newId, events));
   const round = toppled ? cutRound(state) : laySilhouettes(state.round, down);
-  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, pods, spits: [...spits, ...launched], verses: flying, grenades, wheels, caltrops, throttle: wearThrottle(state, dtMs), overload, nextId, round };
+  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, pods, spits: [...spits, ...launched], payloads, verses: flying, grenades, wheels, caltrops, throttle: wearThrottle(state, dtMs), overload, nextId, round };
 }
 
 /**

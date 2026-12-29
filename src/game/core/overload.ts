@@ -4,15 +4,16 @@
  */
 import { OVERLOAD } from '../config/balance';
 import { isBoss, onLawn, type Enemy, type EnemyKind } from './combat';
+import { flies } from './flyers';
 import type { MatchState } from './match';
 import { overloadFullAt } from './outbreaks';
 
 /**
  * Lo que llena la barra de sobrecarga (T-042, MR-05): los enemigos vivos que pisan el cesped, tambien las copias y los ocultos.
- * El jefe no cuenta. Los que esperan fuera por el tope (`CROWD`) tampoco: aun no estan.
+ * El jefe no cuenta, ni las que vuelan (T-117), que no lo pisan. Los que esperan fuera por el tope (`CROWD`) tampoco: aun no estan.
  */
 export function overloadCount(enemies: readonly Enemy[]): number {
-  return enemies.filter((e) => e.hp > 0 && !isBoss(e.kind) && onLawn(e)).length;
+  return enemies.filter((e) => e.hp > 0 && !isBoss(e.kind) && !flies(e.kind) && onLawn(e)).length;
 }
 
 /** Lo llena que esta la barra de sobrecarga (T-042), de 0 a 1: llena con el umbral de su brote (`overloadFullAt`). Siempre 0 en un brote sin ella. */

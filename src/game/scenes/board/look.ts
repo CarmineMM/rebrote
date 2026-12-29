@@ -105,7 +105,9 @@ export const DEBUG = {
   /** Lo que sueltan las teclas L (un Lurker de cada tipo, por turnos) y S (un Skipper) para probar las de T-038. */
   lurkers: ['lurker', 'lurkerSpitter', 'lurkerArmored'],
   skipper: 'skipper',
-} as const satisfies { coins: number; minstrel: EnemyKind; copycats: readonly EnemyKind[]; lurkers: readonly EnemyKind[]; skipper: EnemyKind };
+  /** Lo que suelta la tecla D: una Dropper (T-117), que aun no sale en ningun brote. */
+  dropper: 'dropper',
+} as const satisfies { coins: number; minstrel: EnemyKind; copycats: readonly EnemyKind[]; lurkers: readonly EnemyKind[]; skipper: EnemyKind; dropper: EnemyKind };
 
 /** Prueba de rendimiento en desarrollo (tecla H): el presupuesto de T-002, 20 plantas y 60 enemigos. */
 export const STRESS = {

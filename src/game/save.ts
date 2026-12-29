@@ -27,6 +27,7 @@ import { isNap } from './core/nap';
 import { fightsFromRoofs, isPerch, isRoofFight } from './core/roofFight';
 import { isThrottle } from './core/throttle';
 import { boltCapacity } from './core/gadgets';
+import { fullLoad, isPayloadList } from './core/flyers';
 import { slingshotMaxHp } from './core/slingshot';
 import { chargesAt, isLevelOf, isPowerId } from './core/powers';
 import { isCaltropsList, isWheelList } from './core/devices';
@@ -90,9 +91,10 @@ export const SAVE_KEY = 'partida';
  * su turno en las azoteas (`Enemy.roof`; antes de su combate, `RoundState.roof`) y lo que duerme (`Plant.napMs`, `Crossbow.napMs`); el
  * brote 11 deja de estar en preparacion: con ella se descartan tambien las del brote 11 sin jefe. La 44 (T-111), el Tirachinas montado
  * (`Slingshot` en `MatchState.plants`), sus vainas en vuelo (`MatchState.pods`) y sus mejoras (`Upgrades.fork`, `Upgrades.vine`).
- * La 45 (T-112), las cartas que lleva la partida (`MatchState.cards`).
+ * La 45 (T-112), las cartas que lleva la partida (`MatchState.cards`). La 46 (T-117), las cargas que le quedan a Dropper
+ * (`Enemy.load`) y las que caen (`MatchState.payloads`).
  */
-export const SAVE_VERSION = 45;
+export const SAVE_VERSION = 46;
 
 export interface SavedGame {
   readonly version: number;
@@ -297,6 +299,12 @@ function isSown(value: unknown): value is Sown {
   return isNullOr(shooter.element, isElement) && isInt(shooter.cannons, 1, LIMITS.maxCannons) && isInt(shooter.level, 1, LIMITS.maxLevel);
 }
 
+/** Las cargas que le quedan a Dropper (T-117): de 1 a las suyas, que con ninguna se va. Null en los demas. */
+const isLoad = (load: unknown, kind: Enemy['kind']): boolean => {
+  const full = fullLoad(kind);
+  return full === null ? load === null : isInt(load, 1, full);
+};
+
 function isEnemy(value: unknown): value is Enemy {
   return (
     isRecord(value) &&
@@ -308,6 +316,7 @@ function isEnemy(value: unknown): value is Enemy {
     isNumber(value.hp) &&
     isNullOr(value.attackMs, isNumber) &&
     isNullOr(value.aim, isCell) &&
+    isLoad(value.load, value.kind as Enemy['kind']) &&
     isNullOr(value.burn, isBurn) &&
     isNullOr(value.slow, isSlow) &&
     Array.isArray(value.resisted) &&
@@ -458,6 +467,7 @@ export function isMatchState(value: unknown): value is MatchState {
     pods.every(isPod) &&
     Array.isArray(spits) &&
     spits.every((spit) => isProjectile(spit) && isEnemyKind(spit.by)) &&
+    isPayloadList(value.payloads) &&
     Array.isArray(verses) &&
     verses.every((verse) => isProjectile(verse) && isEnemyKind(verse.by) && typeof verse.poem === 'boolean') &&
     Array.isArray(grenades) &&

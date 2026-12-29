@@ -2,7 +2,7 @@
  * Los jefes que ponen algo suyo en el tablero (T-089): `BossStages` los junta para que la escena les pase el estado y los eventos.
  * Son la escoria de Chernobyl (`SmelterStage`), la marea de Code Red (`TideStage`) y las puertas de Nimda, con su pelea (`DoorStage`,
  * T-093 y T-094), la cuenta de Sasser, con su pelea (`RebootStage`, T-100 y T-101), y las azoteas de Blaster, con lo que duerme
- * (`RoofStage`, T-110). Lleva tambien la linea de luz de los Spotter (`SnipeStage`, T-108). Los que duermen en el tablero (Michelangelo y Melissa) van aparte, en `sleepers.ts`.
+ * (`RoofStage`, T-110). Lleva tambien la linea de luz de los Spotter (`SnipeStage`, T-108) y lo que sueltan las Dropper (`FlyerStage`, T-117). Los que duermen en el tablero (Michelangelo y Melissa) van aparte, en `sleepers.ts`.
  */
 import type * as Phaser from 'phaser';
 import type { Cell } from '../../core/board';
@@ -13,6 +13,7 @@ import type { BossOmen } from '../../view/bossView';
 import type { Effects } from '../../view/effects';
 import type { EnemyView } from '../../view/enemyView';
 import { DoorStage } from './doorStage';
+import { FlyerStage } from './flyerStage';
 import type { Touched } from './info';
 import type { Sleepy } from './napStage';
 import { RebootStage } from './rebootStage';
@@ -29,18 +30,19 @@ export class BossStages {
     private readonly reboot: RebootStage,
     private readonly snipe: SnipeStage,
     private readonly roofs: RoofStage,
+    private readonly flyers: FlyerStage,
   ) {}
 
   /** Siempre: lo suyo solo sale con cada jefe, pero no cuesta nada si no esta. Al cargar en mitad de la pelea, sale ya puesto. */
   static create(
     scene: Phaser.Scene,
     fx: Effects,
-    views: () => ReadonlyMap<number, EnemyView>,
+    views: () => Map<number, EnemyView>,
     match: MatchState,
     spawn: (enemy: Enemy, emerge?: boolean) => void,
     /** El jefe que se asoma a la derecha: Sasser enciende ahi sus luces antes de su pelea. */
     omen: () => BossOmen | null,
-    /** Lo sembrado en una casilla se encoge por el golpe: el disparo de un Spotter. */
+    /** Lo sembrado en una casilla se encoge por el golpe: el disparo de un Spotter o la carga de una Dropper. */
     hurt: (cell: Cell) => void,
     /** La vista de lo que dispara en una casilla: Blaster lo duerme. */
     sown: (cell: Cell) => Sleepy | undefined,
@@ -54,6 +56,7 @@ export class BossStages {
       new RebootStage(scene, fx, views, match, spawn, omen),
       new SnipeStage(scene, fx, views, match, hurt),
       new RoofStage(scene, fx, views, match, sown, broken),
+      new FlyerStage(scene, fx, views, match, hurt),
     );
   }
 
@@ -64,11 +67,12 @@ export class BossStages {
     this.reboot.sync(match);
     this.snipe.sync(match);
     this.roofs.sync(match);
+    this.flyers.sync(match);
   }
 
   /** Anima un evento del combate si es de uno de ellos. */
   combatEvent(event: CombatEvent): boolean {
-    return this.smelter.combatEvent(event) || this.snipe.combatEvent(event);
+    return this.smelter.combatEvent(event) || this.snipe.combatEvent(event) || this.flyers.combatEvent(event);
   }
 
   /** Anima un evento de la ronda si es de uno de ellos. */

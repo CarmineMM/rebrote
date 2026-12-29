@@ -2021,6 +2021,17 @@ export const es = {
       aimNote: 'a una casilla: si mueves lo que hay en ella, falla',
       beamCounterValue: 'Un muro delante lo para',
       beamCounterNote: 'también un bloque de hielo o una disparadora con escudo',
+      /** Dropper (T-117): lo que suelta, lo que tarda en caer y quien la alcanza (hoy, nada). */
+      payload: 'Carga',
+      payloadNote: (count: number) => `suelta ${count}, una por casilla, sobre lo que dispara`,
+      payloadFall: 'Tarda en caer',
+      payloadFallNote: 'cae en su casilla: si mueves la planta, falla',
+      outOfReach: 'La alcanza',
+      outOfReachValue: 'Nada de lo que tienes',
+      outOfReachNote: 'solo le daría algo que tire hacia arriba',
+      leaves: 'Al irse',
+      leavesValue: 'No quita vidas',
+      leavesNote: 'ni da monedas',
       spitNote: (time: string, cells: string) => `cada ${time}, a ${cells} casillas`,
       /** Minstrel (T-025): lo que quita su verso a cada cosa que cruza. */
       verse: 'Verso',
@@ -2226,6 +2237,9 @@ export const es = {
       revealed: 'Descubierto',
       /** Skipper (T-038) en mitad de un salto, o agachado para el siguiente. */
       airborne: 'En el aire: no le dan las balas',
+      /** Dropper (T-117): vive arriba, y las cargas que le quedan. */
+      flying: 'Volando: nada la alcanza',
+      loadLeft: (count: number) => (count === 1 ? 'Le queda 1 carga' : `Le quedan ${count} cargas`),
       crouching: '¡Va a saltar!',
       /** Michelangelo (T-056): dormido no se le puede vencer; despierto, si. */
       asleep: 'Dormido: no se le puede vencer',
@@ -2389,6 +2403,7 @@ export const es = {
         lid: 'Lid',
         sprayer: 'Sprayer',
         spotter: 'Spotter',
+        dropper: 'Dropper',
         /** Jefe del brote 3 (T-039). */
         brain: 'Brain',
         /** Jefe del brote 4 (T-042). */
@@ -2423,6 +2438,7 @@ export const es = {
         lid: 'Con una tapa de alcantarilla',
         sprayer: 'Dispara gasolina desde lejos',
         spotter: 'Elige blanco y dispara desde muy lejos',
+        dropper: 'Vuela y deja caer conos',
         clone: 'Pequeña y débil',
         boss: (outbreak: number) => `Jefe del brote ${outbreak}`,
         bossEnraged: (outbreak: number) => `Jefe del brote ${outbreak} · fase 2`,
@@ -2474,6 +2490,8 @@ export const es = {
         sprayer: (cells: string) => `Se para a ${cells} casillas de lo primero sembrado y le dispara gasolina con su surtidor. Puede reventar una mina antes de que explote.`,
         spotter: (cells: string, time: string) =>
           `Se para a ${cells} casillas de lo primero sembrado y alumbra la casilla de lo que más daño hace en su carril. Pasados ${time}, dispara ahí por encima de las demás plantas. Si ves su línea de luz, pon un escudo en medio.`,
+        dropper: (count: number, time: string) =>
+          `Cruza su carril volando, por encima de plantas, muros y puertas, y suelta un cono sobre lo que dispara: ${count} como mucho. Cada uno tarda ${time} en caer y su sombra marca la casilla: si mueves lo que hay ahí, falla. Después se va por arriba, sin quitarte vidas.`,
         brain: (cells: string) =>
           `Avanza oculto, a saltos de ${cells} casillas por encima de plantas y minas, y las plantas no le apuntan. Solo lo para un escudo: cae delante, se descubre y lo muerde. Una mina o la granada que estalla a su lado también lo descubre un rato. Si cruza el jardín, se pierde la partida.`,
         morris:

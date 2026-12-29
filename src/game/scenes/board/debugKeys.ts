@@ -56,6 +56,8 @@ export function bindDebugKeys(scene: Phaser.Scene, hooks: DebugHooks): void {
   // L: suelta un Lurker (base, escupidor y acorazado, por turnos); S: un Skipper, en el carril del puntero (T-038).
   on('L', spawner(DEBUG.lurkers));
   on('S', spawner([DEBUG.skipper]));
+  // D: suelta una Dropper (T-117), que cruza el carril del puntero por arriba.
+  on('D', spawner([DEBUG.dropper]));
 }
 
 /** Pasa a la preparacion de la ronda siguiente sin esperar; los enemigos que hubiera siguen ahi. */

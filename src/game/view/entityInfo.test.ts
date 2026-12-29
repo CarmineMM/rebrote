@@ -399,3 +399,22 @@ describe('ficha de Spotter (T-108)', () => {
     expect(enemyInfo(still).tags).toEqual([{ text: 'Buscando blanco', tone: 'alert' }]);
   });
 });
+
+describe('ficha de Dropper (T-117)', () => {
+  it('dice que suelta, cuanto tarda en caer, que nada la alcanza y que se va sin quitar vidas', () => {
+    const info = enemyInfo(enemy('dropper'));
+    expect(info).toMatchObject({ title: 'Dropper', tone: 'dropper', hp: { current: 165, max: 165 } });
+    expect(stat(info, 'Carga')).toMatchObject({ value: '9,9' });
+    expect(info.stats.map((s) => `${s.value} ${s.note ?? ''}`).join(' ')).toContain('1,2 s');
+    expect(stat(info, 'Recompensa')?.value).toBe('25 monedas');
+    expect(info.stats.some((s) => /nada/i.test(`${s.label} ${s.value}`))).toBe(true);
+  });
+
+  it('las pastillas: volando y las cargas que le quedan', () => {
+    const tags = (load: number) => enemyInfo({ ...enemy('dropper'), load }).tags.map((tag) => tag.text);
+    expect(tags(3)).toHaveLength(2);
+    expect(tags(3)[0]).toMatch(/vol/i);
+    expect(tags(3)[1]).toContain('3');
+    expect(tags(1)[1]).toContain('1');
+  });
+});

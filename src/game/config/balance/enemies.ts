@@ -529,6 +529,30 @@ export const ENEMIES = {
   lid: CITY.lid,
   sprayer: CITY.sprayer,
   spotter: CITY.spotter,
+  /**
+   * Dropper (T-117; SL-01 y DR-01 a DR-04, Carmine, 23 y 29 dic 2026), la primera que vuela (`FLYERS`): cruza su carril por arriba,
+   * suelta una carga en cada una de las primeras `payloads` casillas con algo que dispara y se va. Con 6 de dano en vez de 9, el
+   * brote 12 se gana casi siempre sin antiaerea: si se toca, se repite esa prueba (`docs/specs/18-brote-12-slammer.md`). PROVISIONAL.
+   */
+  dropper: {
+    /** Solo al derribarla: si se va, nada. */
+    reward: 25,
+    hp: 150,
+    /** Casillas por segundo: unos 13 segundos en cruzar. */
+    speed: 0.7,
+    attack: 'drop',
+    /** Por carga. */
+    dropDamage: 9,
+    payloads: 3,
+    /** Lo que tarda en caer una carga, con su sombra en la casilla. */
+    fallMs: 1200,
+    halfLength: 0.4,
+  },
+} as const;
+
+/** Las que vuelan (T-117): viven arriba, nada las para y hoy nada les da. No es saltar (`HOP`). */
+export const FLYERS = {
+  kinds: ['dropper'],
 } as const;
 
 /**

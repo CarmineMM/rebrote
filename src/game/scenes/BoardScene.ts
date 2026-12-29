@@ -11,7 +11,7 @@
  * desarrollo (`debugKeys.ts`).
  */
 import * as Phaser from 'phaser';
-import { actionBonusCue, actionCue, brickSteps, chernobylSteps, combatCues, grenadeTicks, meltCrackles, mineTicks, roundCues, throttleCues } from '../audio/cues';
+import { actionBonusCue, actionCue, brickSteps, chernobylSteps, combatCues, grenadeTicks, meltCrackles, mineTicks, roundCues, throttleCues, wingBeats } from '../audio/cues';
 import { slingCreaks } from '../audio/cuesSlingshot';
 import { sfx } from '../audio/sfx';
 import { BOARD, MINE, SHIELD } from '../config/balance';
@@ -779,7 +779,7 @@ export class BoardScene extends Phaser.Scene {
     this.match = state;
     events.forEach((event) => this.showEvent(event));
     // Lo que suena (T-014) lo deciden las reglas de `cues.ts`: un disparo por planta, sin repetir lo que ya suena.
-    sfx.playCues([...combatCues(events, before), ...mineTicks(before, this.match), ...grenadeTicks(before, this.match), ...brickSteps(before, this.match), ...chernobylSteps(before, this.match), ...meltCrackles(before, this.match), ...throttleCues(before, this.match), ...slingCreaks(before, this.match)]);
+    sfx.playCues([...combatCues(events, before), ...mineTicks(before, this.match), ...grenadeTicks(before, this.match), ...brickSteps(before, this.match), ...chernobylSteps(before, this.match), ...meltCrackles(before, this.match), ...throttleCues(before, this.match), ...slingCreaks(before, this.match), ...wingBeats(before, this.match)]);
 
     // Los que van a cubierto detras de un Brick (T-079) se pintan agachados.
     const covered = coveredIds(this.match.enemies);

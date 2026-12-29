@@ -85,6 +85,10 @@ export type SfxId =
   | 'spotterShot'
   | 'spotterHit'
   | 'spotterFall'
+  // Dropper (T-117): el aleteo mientras cruza, la carga que suelta (silba al caer: es el aviso) y su golpe
+  | 'dropperWings'
+  | 'dropperDrop'
+  | 'dropperHit'
   // La inmunidad (T-088): el hielo que se parte contra una tropa a la que no frena
   | 'resist'
   // Elk Cloner (T-026): su voz en el bocadillo, el aviso del poema entero, el poema y su derrota
@@ -380,6 +384,10 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   spotterShot: world(0.5, 2, 100, 0.8),
   spotterHit: world(0.42, 2, 100, 1),
   spotterFall: world(0.45, 2, 120, 1),
+  // El aleteo no para mientras cruza: bajo y con dos voces. Soltar es un aviso: varia poco de tono, y con cinco a la vez suenan dos.
+  dropperWings: world(0.2, 2, 160, 1.2, 2, 1),
+  dropperDrop: world(0.42, 2, 180, 0.4, 1, 1),
+  dropperHit: world(0.5, 3, 80, 1, 2),
   // Una vez por enemigo, pero en una oleada llegan muchos juntos: una sola voz, sin rafaga y con medio segundo entre dos.
   resist: world(0.4, 1, 450, 1, 1, 0),
   elkClonerTalk: world(0.45, 1, 300, 0.5, 1, 0),
@@ -585,6 +593,9 @@ export function sfxFiles(id: SfxId): string[] {
  * (`brickView.ts`) para que el cuerpo caiga con cada una: a 0,08 casillas por segundo, una por segundo.
  */
 export const BRICK_STEPS = { perCell: 12 } as const;
+
+/** Zumbidos de Dropper (T-117) por casilla volada, los cuenta `wingBeats` (`cuesFlyers.ts`): a 0,7 casillas por segundo, uno cada 1,2 s. */
+export const DROPPER_WINGS = { perCell: 1.2 } as const;
 
 /**
  * Pisadas de Chernobyl (T-080) por casilla andada, como las del Brick: las cuenta `chernobylSteps` (`cues.ts`) y su vista, con

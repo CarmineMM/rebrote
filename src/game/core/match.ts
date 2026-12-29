@@ -9,6 +9,7 @@ import { BOARD, COSTS, LIVES, MINE, SHIELD, SLINGSHOT } from '../config/balance'
 import { isOnBoard, type Cell } from './board';
 import { CARDS } from './cards';
 import type { Bullet, Enemy, Grenade, Spit, Verse } from './combat';
+import type { Payload } from './flyers';
 import {
   createShooter,
   infuse,
@@ -132,6 +133,8 @@ export interface MatchState {
   readonly pods: readonly Pod[];
   /** Escupitajos de los escupidores en vuelo (T-007). */
   readonly spits: readonly Spit[];
+  /** Cargas de Dropper que caen (T-117), cada una hacia su casilla. */
+  readonly payloads: readonly Payload[];
   /** Versos de los juglares en vuelo (T-025): ondas que cruzan el carril hasta el primer escudo. */
   readonly verses: readonly Verse[];
   /** Granadas lanzadas con el poder (T-021): en vuelo o contando para explotar. */
@@ -249,6 +252,7 @@ export function createMatch(
     bolts: [],
     pods: [],
     spits: [],
+    payloads: [],
     verses: [],
     grenades: [],
     wheels: [],

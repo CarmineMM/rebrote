@@ -24,21 +24,24 @@ import './catalog.css';
 const QUALITY_NAMES: Record<QualityLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra' };
 
 interface AttackStats {
-  readonly attack: 'bite' | 'spit' | 'verse' | 'recite' | 'snipe';
+  readonly attack: 'bite' | 'spit' | 'verse' | 'recite' | 'snipe' | 'drop';
   readonly speed: number;
   readonly reward: number;
   readonly biteIntervalMs?: number;
   readonly spitIntervalMs?: number;
   readonly verseIntervalMs?: number;
   readonly shotIntervalMs?: number;
+  /** Dropper (T-117): las cargas que suelta antes de irse. */
+  readonly payloads?: number;
 }
 
-/** Como ataca cada tropa, para la cabecera de la tabla, y cada cuanto. */
-function attackOf(kind: EnemyKind): { label: string; intervalMs: number } {
+/** Como ataca cada tropa, para la cabecera de la tabla, y cada cuanto. Dropper (T-117) no tiene ritmo: suelta `payloads` y se va. */
+function attackOf(kind: EnemyKind): { label: string; intervalMs: number; payloads?: number } {
   const stats = ENEMIES[kind] as unknown as AttackStats;
   if (stats.attack === 'spit') return { label: 'Escupitajo', intervalMs: stats.spitIntervalMs ?? 1000 };
   if (stats.attack === 'verse') return { label: 'Verso', intervalMs: stats.verseIntervalMs ?? 1000 };
   if (stats.attack === 'snipe') return { label: 'Disparo', intervalMs: stats.shotIntervalMs ?? 1000 };
+  if (stats.attack === 'drop') return { label: 'Carga', intervalMs: 1000, payloads: stats.payloads };
   return { label: 'Mordisco', intervalMs: stats.biteIntervalMs ?? 1000 };
 }
 
@@ -54,7 +57,7 @@ function TroopEntry({ troop, outbreak, scene }: { troop: RosterTroop; outbreak: 
   // T-041: una tropa que vuelve en otro brote sale con su variante de color, en el escenario y en su ficha.
   const variant = outbreak && troopVariant(troop.kind, outbreak);
   const card = useMemo(() => enemyCard(scene, sampleEnemy(troop.kind, level, { clone, variant })), [scene, troop.kind, level, clone, variant]);
-  const { label, intervalMs } = attackOf(troop.kind);
+  const { label, intervalMs, payloads } = attackOf(troop.kind);
   const copies = leavesClone({ kind: troop.kind, clone: false });
   const stats = ENEMIES[troop.kind] as unknown as AttackStats;
   return (
@@ -90,7 +93,7 @@ function TroopEntry({ troop, outbreak, scene }: { troop: RosterTroop; outbreak: 
               <th>Vida</th>
               <th>Sube</th>
               <th>{label}</th>
-              <th>Daño/s</th>
+              <th>{payloads ? `Las ${payloads}` : 'Daño/s'}</th>
               {copies && <th>Copia (vida · {label.toLowerCase()})</th>}
             </tr>
           </thead>
@@ -105,7 +108,7 @@ function TroopEntry({ troop, outbreak, scene }: { troop: RosterTroop; outbreak: 
                   <td>{num(enemyMaxHp(troop.kind, l))}</td>
                   <td className="cat-dim">{growth(troop.kind, l)}</td>
                   <td>{num(damage, 1)}</td>
-                  <td>{num((damage * 1000) / intervalMs, 1)}</td>
+                  <td>{num(payloads ? damage * payloads : (damage * 1000) / intervalMs, 1)}</td>
                   {copies && (
                     <td>
                       {num(enemyMaxHp(troop.kind, l, true))} · {num(enemyDamage({ kind: troop.kind, level: l, clone: true }), 1)}

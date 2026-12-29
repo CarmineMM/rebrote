@@ -5,7 +5,7 @@
  * Escenario del catalogo de tropas (`/catalog/tropas.html`, T-040): las tropas de un brote, una por carril, con la vista del
  * juego (`createEnemyView`, la misma que usa el tablero) en tres de sus niveles, para ver la medallita y el aura de cada
  * tramo, y con su variante de color si vuelven en otro brote (T-041). Andan sin moverse de su sitio (el Skipper salta en el
- * suyo; Spotter apunta y dispara al suelo que tiene delante) y hacen lo que se les pida. Sin reglas de combate: lo que dura
+ * suyo; Spotter apunta y dispara al suelo que tiene delante; Dropper suelta sus cargas debajo de ella y las recarga) y hacen lo que se les pida. Sin reglas de combate: lo que dura
  * (el hielo, el fuego, el ataque) se lleva aqui a mano.
  * Lo usa tambien la galeria de las variantes (`/proposals/variantes.html`, T-041), con una columna por tinte. No la ve el
  * jugador: sus textos van en espanol.
@@ -15,6 +15,7 @@ import { BOARD, ENEMIES, HOP } from '../../game/config/balance';
 import { spawnEnemy, type Enemy, type EnemyKind } from '../../game/core/combat';
 import { shieldsSeeds } from '../../game/core/cover';
 import { aimProgress } from '../../game/core/snipe';
+import { fullLoad, type Payload } from '../../game/core/flyers';
 import { immunitiesOf } from '../../game/core/immunity';
 import { createMatch } from '../../game/core/match';
 import type { OutbreakId } from '../../game/core/outbreaks';
@@ -23,6 +24,8 @@ import { createAmbience, type Ambience } from '../../game/view/ambience';
 import { AimLineView } from '../../game/view/aimLineView';
 import { createEnemyView } from '../../game/view/bossView';
 import { Effects } from '../../game/view/effects';
+import { FLYER_KIND_DESIGN, isFlyerKind } from '../../game/view/flyers/catalog';
+import { PayloadView } from '../../game/view/flyers/payloadView';
 import { DEPTH, perspective } from '../../game/view/layout';
 import { QUALITY_PROFILES, type QualityLevel, type QualityProfile } from '../../game/view/quality';
 import { showResisted } from '../../game/view/resistView';
@@ -97,6 +100,8 @@ export class TroopStageScene extends Phaser.Scene {
   private ambience?: Ambience;
   private fx?: Effects;
   private walkers: Walker[] = [];
+  /** Las cargas de Dropper (T-117) que van cayendo. */
+  private falls: Array<{ payload: Payload; readonly view: PayloadView }> = [];
   private walking = true;
   private veiled = true;
 
@@ -109,6 +114,7 @@ export class TroopStageScene extends Phaser.Scene {
     this.rows = data.rows ?? [];
     this.titles = data.titles ?? null;
     this.walkers = [];
+    this.falls = [];
     this.walking = true;
     this.veiled = true;
   }
@@ -176,6 +182,12 @@ export class TroopStageScene extends Phaser.Scene {
       walker.view.sync(walker.enemy, walker.stride);
       this.syncAim(walker);
     }
+    this.falls = this.falls.filter((fall) => {
+      fall.payload = { ...fall.payload, ms: fall.payload.ms - delta };
+      if (fall.payload.ms > 0) fall.view.sync(fall.payload);
+      else fall.view.land(false);
+      return fall.payload.ms > 0;
+    });
   }
 
   /** La linea de luz de Spotter: de su farola a la casilla que apunta. */
@@ -183,6 +195,17 @@ export class TroopStageScene extends Phaser.Scene {
     const stats = ENEMIES[enemy.kind];
     const from = view.muzzle?.();
     if (aimLine && enemy.aim && from && stats.attack === 'snipe') aimLine.sync(aimProgress(enemy, stats.aimMs), from, enemy.aim, false);
+  }
+
+  /** Dropper (T-117) suelta una carga en la casilla de debajo; sin ninguna, vuelve a llenarse. */
+  private drop({ enemy, view }: Walker): Enemy {
+    const stats = ENEMIES[enemy.kind];
+    if (stats.attack !== 'drop' || !isFlyerKind(enemy.kind)) return enemy;
+    if (!enemy.load) return { ...enemy, load: fullLoad(enemy.kind) };
+    const payload: Payload = { id: 0, cell: { lane: enemy.lane, col: Math.floor(enemy.x) }, ms: stats.fallMs, damage: 1 };
+    this.falls.push({ payload, view: new PayloadView(this, this.fx as Effects, payload, stats.fallMs, FLYER_KIND_DESIGN[enemy.kind], view.muzzle?.()) });
+    view.spat();
+    return { ...enemy, load: enemy.load - 1 };
   }
 
   private tick(walker: Walker, delta: number): Enemy {
@@ -250,6 +273,10 @@ export class TroopStageScene extends Phaser.Scene {
       const stats = ENEMIES[enemy.kind];
       switch (action) {
         case 'attack':
+          if (stats.attack === 'drop') {
+            walker.enemy = this.drop(walker);
+            break;
+          }
           if (stats.attack === 'snipe') {
             // Dos casillas por delante: caben en el escenario las de las tres columnas.
             walker.enemy = { ...enemy, aim: { lane: enemy.lane, col: Math.max(0, Math.floor(walker.anchor) - 2) } };

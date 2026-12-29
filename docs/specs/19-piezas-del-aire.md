@@ -28,6 +28,8 @@ Hoy lo que está en el aire es alguien a mitad de un salto (Creeper, Brain, Skip
 
 ## Dropper, la que suelta (T-117)
 
+Hecha el 29 dic 2026: las reglas, como han quedado, en `mecanicas/enemigos.md`.
+
 - Cruza su carril por arriba, de derecha a izquierda, a 0,7 casillas por segundo: unos 13 segundos.
 - Suelta una carga sobre cada una de las tres primeras cosas que disparan que encuentra en su carril. Luego se va.
 - La carga tarda 1,2 s en caer, con su sombra en la casilla. Cae en la casilla, no en la planta: si ya no hay nada, falla.
@@ -110,4 +112,4 @@ Con estas son 8 cartas para 5 huecos (disparadora, fuego, hielo, escudo, ballest
 
 ## Decisiones
 
-DR-01 a DR-04 en T-117, AE-01 a AE-05 en T-118, PG-01 a PG-07 en T-119, TK-01 a TK-05 en T-120 y TI-10 y TI-11 en T-126.
+DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es el abejorro con una pila de tres conos de obra y sus números son estos), AE-01 a AE-05 en T-118, PG-01 a PG-07 en T-119, TK-01 a TK-05 en T-120 y TI-10 y TI-11 en T-126.

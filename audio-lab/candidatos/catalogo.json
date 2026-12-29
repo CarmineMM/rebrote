@@ -2388,6 +2388,137 @@
       ]
     },
     {
+      "id": "dropperWings",
+      "about": "Dropper bate las alas mientras cruza (T-117): un zumbido grave y redondo, de abejorro cargado, que se repite (dos variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.2,
+        "maxVoices": 2,
+        "minGapMs": 160,
+        "burst": 1,
+        "pitchJitter": 1.2,
+        "variants": 2
+      },
+      "pick": [
+        {
+          "url": "audio/dropperWings-1",
+          "source": "jsfxr: receta `buzz` (recortado 0-760 ms, velocidad 0.66, sin agudos por encima de 1500 Hz)",
+          "seconds": 0.467
+        },
+        {
+          "url": "audio/dropperWings-2",
+          "source": "jsfxr: receta `buzz` (recortado 0-760 ms, velocidad 0.6, sin agudos por encima de 1300 Hz)",
+          "seconds": 0.514
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/dropperWings/1",
+          "source": "jsfxr: receta `buzz` (recortado 0-520 ms, velocidad 0.85, sin agudos por encima de 1800 Hz) + jsfxr: receta `buzz` (recortado 0-620 ms, velocidad 0.57, sin agudos por encima de 1200 Hz, -5 dB)",
+          "seconds": 0.541,
+          "recipes": [
+            {
+              "name": "buzz",
+              "code": "39WX2AkLNPqxE14722oYrf8vvG8RiX1z1Pkn4HBjhUJa2KXkjqC21AE4r2DV2kMr9ixqMa2x5K77tbXyFFm8WRTm8LA2xL6yFewRSHoGAPqDpYkLGuths6o4s"
+            },
+            {
+              "name": "buzz",
+              "code": "39WX2AkLNPqxE14722oYrf8vvG8RiX1z1Pkn4HBjhUJa2KXkjqC21AE4r2DV2kMr9ixqMa2x5K77tbXyFFm8WRTm8LA2xL6yFewRSHoGAPqDpYkLGuths6o4s"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/dropperWings/2",
+          "source": "Kenney RPG Audio: `cloth1.ogg` (velocidad 0.8, sin agudos por encima de 2200 Hz) + Kenney RPG Audio: `cloth1.ogg` (velocidad 0.75, sin agudos por encima de 2000 Hz, -4 dB, +230 ms) + jsfxr: receta `buzz` (recortado 0-600 ms, velocidad 0.6, sin agudos por encima de 1100 Hz, -10 dB)",
+          "seconds": 1.063,
+          "recipes": [
+            {
+              "name": "buzz",
+              "code": "39WX2AkLNPqxE14722oYrf8vvG8RiX1z1Pkn4HBjhUJa2KXkjqC21AE4r2DV2kMr9ixqMa2x5K77tbXyFFm8WRTm8LA2xL6yFewRSHoGAPqDpYkLGuths6o4s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dropperDrop",
+      "about": "Dropper suelta un cono (T-117): el plop de despegarse de la pila y un silbido que baja lo que tarda en caer. Es el aviso",
+      "spec": {
+        "bus": "world",
+        "volume": 0.42,
+        "maxVoices": 2,
+        "minGapMs": 180,
+        "burst": 1,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/dropperDrop",
+          "source": "Kenney Interface Sounds: `drop_002.ogg` (velocidad 0.85, -2 dB) + jsfxr: receta `fallWhistle` (-7 dB, +60 ms)",
+          "seconds": 1.183
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/dropperDrop/1",
+          "source": "Kenney RPG Audio: `beltHandle1.ogg` (-3 dB) + jsfxr: receta `fallWhistle` (velocidad 0.8, -8 dB, +70 ms)",
+          "seconds": 1.456,
+          "recipes": [
+            {
+              "name": "fallWhistle",
+              "code": "6GynYVDwWH8v4o4Rm7pJRoLLHqYKxuCEvudh6hMhqWFJKuQGypcj2PKdWNNxhC8xuUArk7caSyNhWKzs5ac7DP4khhg8nCMjtfdRYX5nSyipA1SKE6o9R3LC7"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/dropperDrop/2",
+          "source": "Kenney Interface Sounds: `drop_004.ogg` (velocidad 0.7) + Kenney Digital Audio: `phaserDown1.ogg` (velocidad 0.6, -12 dB, +60 ms)",
+          "seconds": 0.838,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "dropperHit",
+      "about": "El cono da en una planta o en el suelo (T-117): un golpe de plástico hueco con un rebote (dos variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.5,
+        "maxVoices": 3,
+        "minGapMs": 80,
+        "burst": 2,
+        "pitchJitter": 1,
+        "variants": 2
+      },
+      "pick": [
+        {
+          "url": "audio/dropperHit-1",
+          "source": "Kenney Impact Sounds: `impactPlank_medium_001.ogg` (velocidad 0.8, sin agudos por encima de 2600 Hz) + Kenney Impact Sounds: `impactSoft_medium_001.ogg` (-3 dB) + Kenney Impact Sounds: `impactPlank_medium_003.ogg` (velocidad 1.15, sin agudos por encima de 2600 Hz, -12 dB, +170 ms)",
+          "seconds": 0.598
+        },
+        {
+          "url": "audio/dropperHit-2",
+          "source": "Kenney Impact Sounds: `impactPlank_medium_002.ogg` (velocidad 0.76, sin agudos por encima de 2600 Hz) + Kenney Impact Sounds: `impactSoft_medium_003.ogg` (-3 dB) + Kenney Impact Sounds: `impactPlank_medium_000.ogg` (velocidad 1.1, sin agudos por encima de 2600 Hz, -12 dB, +190 ms)",
+          "seconds": 0.623
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/dropperHit/1",
+          "source": "Kenney Interface Sounds: `drop_003.ogg` (velocidad 0.6) + Kenney Impact Sounds: `impactPunch_medium_002.ogg` (sin agudos por encima de 2200 Hz, -5 dB)",
+          "seconds": 0.353,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/dropperHit/2",
+          "source": "Kenney Impact Sounds: `impactGeneric_light_002.ogg` (velocidad 0.7) + Kenney Impact Sounds: `impactSoft_heavy_002.ogg` (-4 dB)",
+          "seconds": 0.569,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "resist",
       "about": "El hielo no frena a una tropa inmune (T-088): un toc de cristal que rebota y se parte",
       "spec": {

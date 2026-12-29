@@ -1,6 +1,7 @@
 /**
- * Lo que la escena le pide a la vista de cualquier enemigo (`EnemyView`): la cumplen el gusano (`WormView`, que envuelve
- * `CreeperView`), los bichos (`BugView`), el Brick (`BrickView`), las tropas de la ciudad (`CityTroopView`) y cada jefe. Separado de `wormView.ts` en T-079.
+ * Lo que la escena le pide a la vista de cualquier enemigo (`EnemyView`). La cumplen el gusano (`WormView`, que envuelve
+ * `CreeperView`), los bichos (`BugView`), el Brick (`BrickView`), las tropas de la ciudad (`CityTroopView`), las que vuelan
+ * (`FlyerView`) y cada jefe. Separado de `wormView.ts` en T-079.
  */
 import type { Enemy } from '../core/combat';
 
@@ -23,7 +24,7 @@ export interface EnemyView {
   getUp?(): void;
   chomp(): void;
   spat(): void;
-  /** De donde sale su disparo, en pantalla: el Sprayer (T-098), de su pistola, y Spotter (T-108), de su farola. Quien no lo dice, de la boca de siempre. */
+  /** De donde sale su disparo, en pantalla: el Sprayer (T-098), de su pistola, Spotter (T-108), de su farola, y Dropper (T-117), de la carga que suelta. Quien no lo dice, de la boca de siempre. */
   muzzle?(): { x: number; y: number };
   /** Donde se le ve encajar los disparos, en pantalla, si no es donde dicen las reglas: Blaster (T-110), en su azotea. Las semillas llegan hasta ahi. */
   reach?(): { x: number; y: number };
@@ -38,6 +39,7 @@ export interface EnemyView {
   /** Sale de una casilla del muro de hielo del poder (T-021): se desliza de `fromX` a donde esta ya (casillas). */
   shoved(fromX: number, toX: number): void;
   die(): void;
+  /** Sale del tablero: cruza la linea o, si vuela (T-117), se va por arriba. */
   escape(): void;
   cheer(): void;
   /** Pies en pantalla (en el suelo, aunque este en el aire) y ancho de casilla ahi. */

@@ -19,6 +19,8 @@ import { WormView, type EnemyView } from './wormView';
 import { BrickView } from './brickView';
 import { CityTroopView } from './cityTroops/cityTroopView';
 import { CITY_KIND_DESIGN, isCityKind } from './cityTroops/kinds';
+import { FLYER_KIND_DESIGN, isFlyerKind } from './flyers/catalog';
+import { FlyerView } from './flyers/flyerView';
 import { ChernobylOmen } from './chernobylOmen';
 import { ChernobylView } from './chernobylView';
 import { CodeRedOmen } from './codeRedOmen';
@@ -84,6 +86,8 @@ export function createEnemyView(scene: Phaser.Scene, fx: Effects, enemy: Enemy, 
   if (enemy.kind === 'brick') return new BrickView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
   // Las de la ciudad: Capper, Lid y Sprayer (T-098) y Spotter (T-108). Aun sin tinte de brote.
   if (isCityKind(enemy.kind)) return new CityTroopView(scene, fx, enemy, emerge, emergeDelayMs, CITY_KIND_DESIGN[enemy.kind]);
+  // Dropper (T-117): vuela por encima de todo. Lo que suelta lo pinta `FlyerStage`.
+  if (isFlyerKind(enemy.kind)) return new FlyerView(scene, fx, enemy, emerge, emergeDelayMs, FLYER_KIND_DESIGN[enemy.kind]);
   // Chernobyl (T-080): el Fundidor, detras de su guardia.
   if (enemy.kind === 'chernobyl') return new ChernobylView(scene, fx, enemy, emerge, emergeDelayMs);
   // Code Red (T-089): la Marea Roja; la marea se la dice `TideStage`.

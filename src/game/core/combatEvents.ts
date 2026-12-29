@@ -4,6 +4,7 @@
  */
 import type { BoardPoint, Cell } from './board';
 import type { Bullet, Enemy, EnemyKind, Spit, Verse } from './combat';
+import type { Payload } from './flyers';
 import type { Bolt } from './gadgets';
 import type { StatusEffect } from './immunity';
 import type { MineElement } from './plants';
@@ -48,6 +49,12 @@ export type CombatEvent =
    * que dar: le quito vida, y si lo destruyo sigue `plantDestroyed`.
    */
   | { readonly type: 'sniped'; readonly enemyId: number; readonly target: Cell; readonly cell: Cell; readonly hit: boolean; readonly blocked: boolean }
+  /** Dropper (T-117) suelta una carga sobre la casilla de `payload`; ya en `MatchState.payloads`. */
+  | { readonly type: 'payloadDropped'; readonly enemyId: number; readonly payload: Payload }
+  /** La carga cae en `cell`. `hit`, si habia algo a lo que dar: le quito vida, y si lo destruyo sigue `plantDestroyed`. */
+  | { readonly type: 'payloadLanded'; readonly payloadId: number; readonly cell: Cell; readonly hit: boolean }
+  /** Una que vuela (T-117) se va por arriba: solto la ultima carga o llego al final. Ni quita vidas ni da monedas. */
+  | { readonly type: 'flewOff'; readonly enemyId: number; readonly kind: EnemyKind; readonly at: BoardPoint }
   /** Una disparadora o una mina se quedo sin vida (a mordiscos o a escupitajos). Una mina destruida asi no explota. */
   | { readonly type: 'plantDestroyed'; readonly cell: Cell }
   /**

@@ -1,0 +1,35 @@
+/**
+ * A quien no le llega nada: en el aire a mitad de un salto, volando, bajo tierra, entre puertas o tras una azotea.
+ *
+ * T-117, antes en `combat.ts`, que lo vuelve a exportar. Saltar y volar son dos reglas: quien salta esta arriba un momento y cae
+ * (`isAirborne`); quien vuela vive arriba (`flies`, en `flyers.ts`). Hoy a ninguno le da nada.
+ */
+import type { Enemy } from './combat';
+import { isBehindDoor, type DoorFight } from './doorFight';
+import { flies } from './flyers';
+import { isBehindRoof, type RoofFight } from './roofFight';
+import { isFlying, type Statue } from './sleepers';
+
+/**
+ * En el aire, a mitad de un salto (Creeper, T-008, o el Skipper, T-038): no le dan las balas ni las minas, y las plantas no
+ * le apuntan. Una tropa que vuela (Dropper, T-117) no salta: para ella, `flies`.
+ */
+export function isAirborne(enemy: Pick<Enemy, 'jump' | 'hop'> & { readonly statue?: Statue | null }): boolean {
+  return enemy.jump?.stage === 'air' || enemy.hop?.stage === 'air' || isFlying(enemy);
+}
+
+/** Bajo tierra, a mitad de su retirada (Morris, T-051): pasa de un carril a otro. */
+export function isBuried(enemy: Pick<Enemy, 'retreat'>): boolean {
+  return enemy.retreat?.stage === 'burrow';
+}
+
+/**
+ * Fuera de alcance: en el aire (`isAirborne`), volando (`flies`, T-117), bajo tierra (`isBuried`), entre puerta y puerta (T-094) o
+ * tras una azotea (T-110). No le dan las balas, los virotes, la rueda ni los abrojos, no lo detectan ni le alcanzan las minas ni la
+ * granada, las plantas no le apuntan y el muro de hielo no lo mueve.
+ */
+export function isOutOfReach(
+  enemy: Pick<Enemy, 'kind' | 'jump' | 'hop' | 'retreat'> & { readonly statue?: Statue | null; readonly doorFight?: DoorFight | null; readonly roof?: RoofFight | null },
+): boolean {
+  return isAirborne(enemy) || flies(enemy.kind) || isBuried(enemy) || isBehindDoor(enemy) || isBehindRoof(enemy);
+}

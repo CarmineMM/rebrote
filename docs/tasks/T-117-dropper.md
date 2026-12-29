@@ -1,6 +1,6 @@
 # [Enemigos] Dropper: la primera tropa que vuela
 
-- **Estado:** Pendiente
+- **Estado:** Completada (29 dic 2026, 0.44.2)
 - **Prioridad:** Alta
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-116
@@ -36,44 +36,51 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | DR-01 | Cómo ataca | **Cerrada (23 dic 2026, SL-01):** suelta 3 cargas y se va. Irse no quita vidas ni da monedas | Cerrada | **Carmine (23 dic 2026)** |
-| DR-02 | ¿Cómo se llama? | a) *Dropper*, "la que suelta", en los dos idiomas. b) *Flapper* | a): dice lo que hace, como Capper o Spotter | Carmine |
-| DR-03 | Aspecto. Es un bicho de la ciudad con algo de la calle | a) Una polilla que carga macetas de balcón. b) Una libélula con un saco de tuercas. c) Un abejorro con un cono de obra | a): a las polillas las atrae la luz, y ya hay una farola (Spotter). Y tira macetas sobre plantas | Carmine |
-| DR-04 | Sus números | 150 de vida y 9 por carga en el nivel 1, 0,7 casillas por segundo, 1,2 s de caída, 25 monedas al derribarla | Así, PROVISIONAL | Carmine |
+| DR-02 | ¿Cómo se llama? | **Cerrada:** a) *Dropper*, "la que suelta", en los dos idiomas | Cerrada | **Carmine (29 dic 2026)** |
+| DR-03 | Aspecto. Es un bicho de la ciudad con algo de la calle | a) Una polilla que carga macetas de balcón. b) Una libélula con un saco de tuercas. **Cerrada: c)** un abejorro con conos de obra, tres apilados que cuelgan de sus patas: suelta uno por carga y se ve cuántos le quedan. Las tres se dibujan en la galería | Cerrada | **Carmine (29 dic 2026)** |
+| DR-04 | Sus números | 150 de vida y 9 por carga en el nivel 1, 0,7 casillas por segundo, 1,2 s de caída, 25 monedas al derribarla | **Cerrada:** así, PROVISIONAL | **Carmine (29 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
 ### Volar
 
-- [ ] No le dan las semillas, los virotes, la quemadura, el hielo, las minas, la granada, la rueda ni los abrojos. Las disparadoras no le apuntan. El Tirachinas, hasta T-126, tampoco.
-- [ ] No la para nada: ni muros, ni puertas, ni el muro de hielo.
-- [ ] No se pone a cubierto detrás de un Brick ni da cobertura.
-- [ ] Un salto (Creeper, Brain, Skipper, Melissa) sigue siendo lo que era: son dos reglas distintas, con dos nombres.
+- [x] No le dan las semillas, los virotes, la quemadura, el hielo, las minas, la granada, la rueda ni los abrojos. Las disparadoras no le apuntan. El Tirachinas, hasta T-126, tampoco.
+- [x] No la para nada: ni muros, ni puertas, ni el muro de hielo.
+- [x] No se pone a cubierto detrás de un Brick ni da cobertura.
+- [x] Un salto (Creeper, Brain, Skipper, Melissa) sigue siendo lo que era: son dos reglas distintas, con dos nombres.
 
 ### Soltar e irse
 
-- [ ] Recorre su carril de derecha a izquierda. Al pasar sobre algo que dispara, suelta una carga en esa casilla. Como mucho 3 en total, y una por casilla.
-- [ ] La carga tarda 1,2 s en caer. Durante ese tiempo se ve su sombra en la casilla.
-- [ ] Cae en la casilla. Si ahí ya no hay nada, falla. Si hay otra cosa sembrada, le da a esa.
-- [ ] El daño crece con su nivel, como el de las demás. Una disparadora de 3 cañones con la vida llena aguanta una carga de nivel 13 (975 de 1406).
-- [ ] Soltada la tercera, o al llegar al final, se va por arriba. No quita vidas, no da monedas y deja de contar para la ronda.
-- [ ] En un carril sin nada que dispare, pasa de largo.
+- [x] Recorre su carril de derecha a izquierda. Al pasar sobre algo que dispara, suelta una carga en esa casilla. Como mucho 3 en total, y una por casilla.
+- [x] La carga tarda 1,2 s en caer. Durante ese tiempo se ve su sombra en la casilla.
+- [x] Cae en la casilla. Si ahí ya no hay nada, falla. Si hay otra cosa sembrada, le da a esa.
+- [x] El daño crece con su nivel, como el de las demás. Una disparadora de 3 cañones con la vida llena aguanta una carga de nivel 13 (975 de 1406).
+- [x] Soltada la tercera, o al llegar al final, se va por arriba. No quita vidas, no da monedas y deja de contar para la ronda.
+- [x] En un carril sin nada que dispare, pasa de largo.
 
 ### Se ve, se oye y se cuenta
 
-- [ ] Vuela por encima de las plantas, con su sombra en el suelo del carril. Se distingue de una que salta.
-- [ ] Sonidos con dos alternativas (regla 10): el aleteo, soltar y el golpe.
-- [ ] Su ficha dice que solo la alcanza lo que tira hacia arriba. Mientras no exista, dice que nada la alcanza.
-- [ ] Sale en el catálogo, en "Sin brote", con las tres propuestas de aspecto en `/proposals/`.
-- [ ] Con "reducir movimiento", no aletea ni se balancea.
+- [x] Vuela por encima de las plantas, con su sombra en el suelo del carril. Se distingue de una que salta.
+- [x] Sonidos con dos alternativas (regla 10): el aleteo, soltar y el golpe.
+- [x] Su ficha dice que solo la alcanza lo que tira hacia arriba. Mientras no exista, dice que nada la alcanza.
+- [x] Sale en el catálogo, en "Sin brote", con las tres propuestas de aspecto en `/proposals/`.
+- [x] Con "reducir movimiento", no aletea ni se balancea.
 
 ### Calidad
 
-- [ ] La regla, en su propio archivo de `core`, pura y con test.
-- [ ] Números en `balance`, PROVISIONAL (regla 2). Textos en español e inglés (regla 6).
-- [ ] Las cargas en vuelo se guardan con la partida: sube `SAVE_VERSION` (regla 8).
-- [ ] `mecanicas/enemigos.md` al día.
-- [ ] `npm test` y `npm run build` pasan. Cabeceras y `npm run mapa` (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] La regla, en su propio archivo de `core`, pura y con test.
+- [x] Números en `balance`, PROVISIONAL (regla 2). Textos en español e inglés (regla 6).
+- [x] Las cargas en vuelo se guardan con la partida: sube `SAVE_VERSION` (regla 8).
+- [x] `mecanicas/enemigos.md` al día.
+- [x] `npm test` y `npm run build` pasan. Cabeceras y `npm run mapa` (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+
+### Cómo quedó
+
+- **Sonidos:** los elegidos son una propuesta. Las dos alternativas de cada uno están en `/tests/sonidos.html` ("Dropper"), a falta del oído de Carmine.
+- **La caída** se ve al derribarla (botón "Derribada" de la galería), pero en el juego aún no la derriba nada. Suena como la de siempre: la suya llega con T-118.
+- **El bot** no la toma por una amenaza de su carril y no le siembra minas. `npm run sim` no se ha pasado: sin ningún guion que la saque, no cambia nada. Toca en T-121.
+- **Para probarla en el juego:** la tecla D la suelta en el carril del puntero.
 
 ## 6. Casos límite y riesgos
 

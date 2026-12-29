@@ -72,7 +72,8 @@ export interface EnemySpot {
  */
 export function engagedX(kind: EnemyKind, col: number): number {
   const stats = ENEMIES[kind];
-  const reach = stats.attack === 'bite' || stats.attack === 'recite' ? stats.reach : stats.range;
+  // Dropper (T-117) no se para ante nada: suelta su carga encima.
+  const reach = stats.attack === 'drop' ? 0 : stats.attack === 'bite' || stats.attack === 'recite' ? stats.reach : stats.range;
   return col + 0.5 + reach - 0.05;
 }
 

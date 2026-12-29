@@ -7,6 +7,7 @@
  */
 import { BRICK, COVER } from '../config/balance';
 import { enemyHalfLength, hops, isBoss, isOutOfReach, type Enemy, type EnemyKind } from './combat';
+import { flies } from './flyers';
 
 /** ¿Lleva el escudo delante (`BRICK.kinds`)? El Brick. */
 export function shieldsSeeds(kind: EnemyKind): boolean {
@@ -24,10 +25,10 @@ export function seedDamage(enemy: Pick<Enemy, 'kind'>, damage: number): number {
 
 /**
  * ¿Se pone a cubierto (BK-03)? Toda tropa que camina, tambien las copias de los Copycat y otro Brick, que se queda detras del
- * primero. No lo que salta por encima (el Skipper) ni los jefes.
+ * primero. No lo que salta por encima (el Skipper), lo que vuela (Dropper, T-117) ni los jefes.
  */
 export function takesCover(kind: EnemyKind): boolean {
-  return !isBoss(kind) && !hops(kind);
+  return !isBoss(kind) && !hops(kind) && !flies(kind);
 }
 
 /** De centro a centro, lo que se separan dos tropas seguidas de la fila: la de delante y la que se arrima detras. */

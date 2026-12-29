@@ -384,6 +384,7 @@ function enemyAbout(enemy: Enemy, iceWorks: boolean): string {
   const { kind } = enemy;
   if (kind === 'spitter' || kind === 'copycatSpitter' || kind === 'minstrel' || kind === 'sprayer') return about[kind](formatNumber(ENEMIES[kind].range));
   if (kind === 'spotter') return about.spotter(formatNumber(ENEMIES.spotter.range), formatSeconds(ENEMIES.spotter.aimMs));
+  if (kind === 'dropper') return about.dropper(ENEMIES.dropper.payloads, formatSeconds(ENEMIES.dropper.fallMs));
   if (kind === 'elkCloner') return about.elkCloner(ELK_CLONER.poemEvery);
   // Tropas del brote 3 (T-038): a que distancia las ven las plantas y, el Skipper, cuanto salta.
   const seen = formatNumber(STEALTH.revealRadius);
@@ -451,6 +452,12 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
     rows.push({ label: t.stats.beam, value: damage, note: t.stats.spitNote(formatSeconds(stats.shotIntervalMs), formatNumber(stats.range)) });
     rows.push({ label: t.stats.aim, value: t.stats.aimValue(formatSeconds(stats.aimMs)), note: t.stats.aimNote });
     rows.push({ label: t.stats.counter, value: t.stats.beamCounterValue, note: t.stats.beamCounterNote });
+  } else if (stats.attack === 'drop') {
+    // Dropper (T-117): lo que quita cada carga, lo que tarda en caer y que hoy nada la alcanza.
+    rows.push({ label: t.stats.payload, value: damage, note: t.stats.payloadNote(stats.payloads) });
+    rows.push({ label: t.stats.payloadFall, value: formatSeconds(stats.fallMs), note: t.stats.payloadFallNote });
+    rows.push({ label: t.stats.outOfReach, value: t.stats.outOfReachValue, note: t.stats.outOfReachNote });
+    rows.push({ label: t.stats.leaves, value: t.stats.leavesValue, note: t.stats.leavesNote });
   } else {
     rows.push({ label: t.stats.bite, value: damage, note: t.stats.biteNote(formatSeconds(stats.biteIntervalMs)) });
   }
@@ -574,6 +581,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   // Tropas del brote 3 (T-038): si esta oculta, y el Skipper, si esta en el aire o a punto de saltar.
   if (enemy.revealMs !== null) tags.push(isHidden(enemy) ? { text: t.tags.hidden, tone: 'calm' } : { text: t.tags.revealed, tone: 'alert' });
   if (covered) tags.push({ text: t.tags.inCover, tone: 'calm' });
+  if (enemy.load !== null) tags.push({ text: t.tags.flying, tone: 'calm' }, { text: t.tags.loadLeft(enemy.load), tone: 'alert' });
   if (enemy.risen) tags.push({ text: t.tags.risen, tone: 'calm' });
   // Chernobyl (T-080) fundiendo, y los Bricks de su guardia.
   if (enemy.guard) tags.push({ text: t.tags.guard, tone: 'calm' });

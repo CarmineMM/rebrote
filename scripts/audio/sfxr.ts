@@ -125,6 +125,10 @@ export const RECIPES = {
     about: 'Tono limpio que sube despacio durante segundo y medio: una farola que se carga (Spotter apunta)',
     params: { wave_type: 2, p_env_attack: 0.4, p_env_sustain: 0.58, p_env_decay: 0.34, p_base_freq: 0.27, p_freq_ramp: 0.125, p_lpf_freq: 0.7 },
   },
+  fallWhistle: {
+    about: 'Silbido limpio que baja durante poco mas de un segundo: algo que cae del cielo, el cono de Dropper (T-117)',
+    params: { wave_type: 2, p_env_attack: 0.12, p_env_sustain: 0.52, p_env_decay: 0.46, p_base_freq: 0.52, p_freq_ramp: -0.13, p_vib_strength: 0.06, p_vib_speed: 0.4, p_lpf_freq: 0.75 },
+  },
   swell: {
     about: 'Nota que se hincha despacio con vibrato y sube: Elk Cloner anuncia el poema entero (T-026)',
     params: { wave_type: 2, p_env_attack: 0.55, p_env_sustain: 0.42, p_env_decay: 0.3, p_base_freq: 0.28, p_freq_ramp: 0.06, p_vib_strength: 0.3, p_vib_speed: 0.45, p_lpf_freq: 0.6 },

@@ -21,12 +21,15 @@ import { sleeperOf } from '../core/statue';
 import type { Throttle } from '../core/throttle';
 import { hasTide } from '../core/tide';
 import { isRoofCue, roofCues } from './cuesBlaster';
+import { payloadCue } from './cuesFlyers';
 import { podCues } from './cuesSlingshot';
 import { isPowerMilestone, type PowerId } from '../core/powers';
 import type { PlayerAction } from '../EventBus';
 import type { CharacterId } from '../view/characters/design';
 import type { CinematicBeat, Transition } from '../view/cinematic/shots';
 import { panAt } from './voices';
+
+export { wingBeats } from './cuesFlyers';
 
 /** Lo que se rompe a madera que se parte: el muro y los artilugios (T-064, T-111). */
 const WOODEN: ReadonlySet<string | undefined> = new Set(['wall', 'crossbow', 'slingshot']);
@@ -165,6 +168,10 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
       case 'sniped':
         cues.push(at('spotterShot', enemies.get(event.enemyId)?.x ?? BOARD.columns));
         if (event.hit) cues.push(at(hitOn(event.cell, 'spotterHit'), event.cell.col + 0.5));
+        break;
+      case 'payloadDropped':
+      case 'payloadLanded':
+        cues.push(payloadCue(event, (cell) => hitOn(cell, 'dropperHit')));
         break;
       case 'plantDestroyed': {
         const kind = sownKind(event.cell);
@@ -307,6 +314,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         break;
       }
       // La mina armada suena con su cuenta atras (`mineTicks`); lo que se apaga o sale del tablero, no suena.
+      case 'flewOff':
       case 'mineArmed':
       case 'bulletGone':
       case 'boltGone':

@@ -19,19 +19,17 @@
  * habia se quitan al empezar la ronda) y no pone ninguno ahi: le siembra una mina de hielo donde va a caer (o, si aun le
  * queda descanso, debajo) para descubrirlo (BR-05).
  *
- * Brote 5 (T-056): ninguno siembra en la casilla de la estatua dormida (no se puede). Con `statue: 'dodge'`, ademas, mira la
- * casilla a la que va a saltar (MI-06): no siembra en ella y, si tiene algo que se puede arrancar, lo arranca (T-046) y recupera la
- * mitad. Sin el, siembra como si no estuviera y la estatua le aplasta lo que pille. Brote 6 (T-065): Melissa tras su escudo es
- * la misma estatua; en su pelea, el que esquiva mira tambien la casilla de su sombra (`hopTarget`).
+ * Brote 5 (T-056): ninguno siembra en la casilla de la estatua dormida (no se puede). Con `statue: 'dodge'`, ademas, mira la casilla a la
+ * que va a saltar (MI-06): no siembra en ella y, si tiene algo que se puede arrancar, lo arranca (T-046) y recupera la mitad. Sin el, la
+ * estatua le aplasta lo que pille. Brote 6 (T-065): Melissa tras su escudo es la misma estatua; el que esquiva mira tambien su sombra (`hopTarget`).
  *
- * La ballesta (T-064): con `crossbows`, la partida la trae desde la ronda 1 (como con el brote 6 vencido, regla 15) y el bot
- * monta una en cada carril detras de los muros, que pasan una columna mas adelante, en cuanto la primera columna del carril
- * tiene sus canones; en el carril de la estatua dormida, que tapa las balas pero no el virote, antes que nada, delante de sus
- * disparadoras y detras de ella.
+ * La ballesta (T-064): con `crossbows`, la partida la trae desde la ronda 1 (como con el brote 6 vencido, regla 15) y el bot monta una en
+ * cada carril detras de los muros, que pasan una columna mas adelante, en cuanto la primera columna del carril tiene sus canones; en el
+ * de la estatua dormida, que tapa las balas pero no el virote, antes que nada, delante de sus disparadoras y detras de ella.
  *
  * Brote 7 (T-079): contra una columna (un Brick que pisa el cesped, con lo que lleve detras), cualquier bot responde antes de
  * seguir montando: con `crossbows`, una ballesta en ese carril; si no, o si ya la tiene, fuego en la disparadora mas adelantada
- * del carril, que la quemadura no mira el escudo (`columnAnswer`).
+ * del carril, que la quemadura no mira el escudo (`columnAnswer`). Dropper (T-117) no hace urgente un carril: no lo cruza.
  *
  * Los ingenios de Ada (T-081, `deviceBot.ts`): con `devices`, la partida trae la rueda dentada y los abrojos, y antes que nada
  * los usa en el ataque si merece la pena. Con `swap` (T-111, `slingshotBot.ts`), un artilugio por carril en vez de su ultima columna de disparadoras.
@@ -54,6 +52,7 @@ import { isBossRound, isWon, roundScript, stepRound, type Feature, type RoundEve
 import { isUnlocked } from '../core/unlocks';
 import { hopTarget } from '../core/melissaFight';
 import { shieldsSeeds } from '../core/cover';
+import { flies } from '../core/flyers';
 import { statueBlocks, statueCell } from '../core/statue';
 import { NO_UPGRADES, type Upgrades } from '../core/workshop';
 import { NO_JOBS } from '../core/refuge';
@@ -340,9 +339,9 @@ function canPlay(state: MatchState, card: CardId, at: Cell): boolean {
   return cardPlay(state, card, at).blocker === null;
 }
 
-/** Carriles ordenados por peligro: primero los que tienen enemigos mas adelantados. */
+/** Carriles ordenados por peligro: primero los que tienen enemigos mas adelantados. Las que vuelan (T-117) no cuentan. */
 function lanesByThreat(state: MatchState): number[] {
-  const nearest = (lane: number) => Math.min(Infinity, ...state.enemies.filter((e) => e.lane === lane).map((e) => e.x));
+  const nearest = (lane: number) => Math.min(Infinity, ...state.enemies.filter((e) => e.lane === lane && !flies(e.kind)).map((e) => e.x));
   return Array.from({ length: BOARD.lanes }, (_, lane) => lane).sort((a, b) => nearest(a) - nearest(b));
 }
 

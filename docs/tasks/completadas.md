@@ -120,6 +120,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-113 | [Invernadero] El Tirachinas en la mesa de investigación: hacerlo y mejorarlo | Completada (26 dic 2026, 0.41.0) | M | T-111 y T-112 | Ninguna (TI-06 a TI-09 cerradas) |
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | Descartada (26 dic 2026) | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas) |
 | T-116 | [Código] Hacer sitio para el brote 12: partir los archivos que están en su tope | Completada (29 dic 2026, 0.44.1) | M | Ninguna | Ninguna |
+| T-117 | [Enemigos] Dropper: la primera tropa que vuela | Completada (29 dic 2026, 0.44.2) | L | T-116 | Ninguna (DR-01 a DR-04 cerradas) |
 
 ## Orden en que se hicieron
 

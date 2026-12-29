@@ -66,6 +66,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `doorLabScenes.ts`: Escena de las puertas en el cesped (T-093, PU-06) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
 - `floorLab.tsx`: Galeria de los suelos del tablero (T-050, fase 1): `npm run dev` y abrir `/proposals/suelo.html`.
 - `floorLabScene.ts`: Escena de la galeria de los suelos del tablero (T-050, fase 1): solo con `npm run dev`, en `/proposals/suelo.html`.
+- `flyerLabScenes.ts`: Escenas de Dropper (T-117, DR-03) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
 - `gadgetLab.css`: Galeria de artilugios (T-064): solo en desarrollo.
 - `gadgetLab.tsx`: Galeria de artilugios (T-064): `npm run dev` y abrir `/proposals/artilugios.html`.
 - `gadgetLabStage.ts`: Lo que pinta la galeria de artilugios (T-064): las texturas de las propuestas ya pintadas, el reloj de la recarga y los dibujos de la vitrina, del tablero, de la silueta y del virote.
@@ -153,6 +154,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `cinematicHum.ts`: El zumbido grave de fondo de una cinematica sin musica (T-115): cada cuanto toca otra vuelta y cuanto tarda en irse.
 - `cues.ts`: Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso y reproduce lo que devuelve.
 - `cuesBlaster.ts`: Lo que suena con la pelea de Blaster (T-110), sin Phaser ni Web Audio.
+- `cuesFlyers.ts`: Lo que suena con las tropas que vuelan (T-117), sin Phaser ni Web Audio: `payloadCue`, al soltar una carga y al dar, lo pide `combatCues` (`cues.ts`), y `wingBeats`, el aleteo mientras cruzan, la escena, porque sale del estado.
 - `cuesSlingshot.ts`: Lo que suena con el Tirachinas (T-111), sin Phaser ni Web Audio: `podCues`, al lanzar una vaina y al reventar, lo pide `combatCues` (`cues.ts`), y `slingCreaks`, la liana que se tensa, la escena, porque sale del estado.
 - `music.ts`: El unico que reproduce la musica de fondo (T-015).
 - `musicCues.ts`: Que musica suena en cada momento (T-015), sin Web Audio: asi se prueba con Vitest.
@@ -215,6 +217,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
 - `enemyStats.ts`: Los tipos de enemigo y sus numeros: medidas, fuerza por nivel, dano, vida y moneda.
 - `finds.ts`: Lo que se encuentra fuera al ganar un brote (T-076): supervivientes y, con los exploradores del Refugio, mas semillas.
+- `flyers.ts`: Las tropas que vuelan (T-117): cruzan su carril por arriba, sueltan sus cargas sobre lo que dispara y se van.
 - `friendsHelp.ts`: La ayuda de Patty y Boxer (0.30.3): quien pierde `FRIENDS_HELP.losses` veces seguidas el mismo brote, sin haberlo vencido nunca, recibe de ellos semillas y, con el Taller de Ada abierto, engranajes.
 - `gadgets.ts`: Los artilugios (T-064, ADR-0030): lo que Ada fabrica sin un solo chip y se monta en una casilla, como se siembra una planta.
 - `gears.ts`: Engranajes (T-073, ADR-0031): la moneda permanente de los artilugios de Ada, aparte de las semillas.
@@ -231,6 +234,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `plants.ts`: Reglas puras de la disparadora (`Shooter`, `createShooter`): fusionar (`fuse`), infundir un elemento (`infuse`, `ElementType`), subir de nivel (`levelUp`) y los multiplicadores de dano, cadencia y vida que salen de su nivel y sus canones.
 - `pods.ts`: Las vainas del Tirachinas (T-111): a quien apunta (`podTarget`), lanzarlas (`launchPods`), su vuelo en arco y la zona que alcanzan al reventar (`flyPods`).
 - `powers.ts`: Poderes (T-021, ADR-0020): habilidades de un uso que se lanzan desde el panel izquierdo.
+- `reach.ts`: A quien no le llega nada: en el aire a mitad de un salto, volando, bajo tierra, entre puertas o tras una azotea.
 - `reboot.ts`: El reinicio, el rasgo del brote 10 (T-100): lo que cae mientras Sasser cuenta se levanta al llegar a cero.
 - `rebootFight.ts`: La pelea de Sasser, el Reinicio, jefe del brote 10 (T-101): anda, se para a contar y reinicia, y se le puede cancelar la cuenta.
 - `refuge.ts`: El Refugio (T-075): los supervivientes que manda Ada al acabar "Ada confia", el sitio donde caben y los oficios en que trabajan.
@@ -274,6 +278,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `deviceStage.ts`: Los ingenios de Ada en la escena del tablero (T-081): apuntarlos, usarlos y llevar sus vistas.
 - `doorStage.ts`: Las puertas en el cesped en la escena del tablero (T-093): `DoorStage` las lleva del estado a la pantalla, una vista por carril.
 - `dropTexts.ts`: Lo que dice el rotulo al llevar algo en la mano sobre una disparadora: que pasara al soltarlo o por que no se puede (T-116, antes en `BoardScene.ts`).
+- `flyerStage.ts`: Lo que cae de arriba, en la escena del tablero (T-117): `FlyerStage` lleva las cargas de Dropper en el aire (`PayloadView`), con la sombra de su casilla, desde el estado (`MatchState.payloads`), tambien al cargar la partida.
 - `gadgetStage.ts`: Los artilugios en la escena del tablero (T-111; la ballesta, antes en `BoardScene.ts`): `GadgetStage` lleva las vistas de los montados y lo que lanzan, virotes y vainas.
 - `hud.ts`: Lo que la escena del tablero cuenta al HUD (T-059, antes en `BoardScene.ts`): la ronda (`roundInfo`), la barra del jefe (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`).
 - `info.ts`: Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
@@ -366,7 +371,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `effects.ts`: Efectos de respuesta compartidos por la escena y las vistas de plantas, gusanos y balas: rafagas de particulas, anillos, destellos y textos flotantes.
 - `elkClonerArt.ts`: Arte de Elk Cloner, el Poeta (T-026), sin Phaser: cabeza de disquete con sus caras (`paintElkHead`, `ElkMood`), cuentas, gorguera, pies, cornamenta con pluma, tinta del poema (`POEM_INK`), pergamino y pluma.
 - `elkClonerView.ts`: Elk Cloner, el Poeta (T-026), jefe del brote 2.
-- `enemyView.ts`: Lo que la escena le pide a la vista de cualquier enemigo (`EnemyView`): la cumplen el gusano (`WormView`, que envuelve `CreeperView`), los bichos (`BugView`), el Brick (`BrickView`), las tropas de la ciudad (`CityTroopView`) y cada jefe.
+- `enemyView.ts`: Lo que la escena le pide a la vista de cualquier enemigo (`EnemyView`).
 - `entityInfo.ts`: Ficha de informacion (T-010): nombre, nivel, vida, datos y como funciona una disparadora, una mina o un enemigo, con los numeros de las reglas de core.
 - `fusionDragView.ts`: Aspecto del arrastre para fusionar (T-006) o para infundir con una mina (T-009) o un muro (T-024) sembrados.
 - `gadgetPortrait.ts`: Las fotos de los artilugios (T-111; la ballesta, antes en `portrait.ts`): `gadgetPieces` da sus piezas a `portrait.ts`, cargados y listos, para la ficha, los tours y el Taller de Ada.
@@ -527,6 +532,19 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `patio.ts`: Propuesta B de T-050: el patio del refugio.
 - `reclaimed.ts`: Propuesta E de T-050 (libertad creativa, pedida por Carmine el 26 nov 2026): la placa reconquistada.
 - `roots.ts`: Propuesta C de T-050: la red de raices.
+
+## src/game/view/flyers/
+
+- `artKit.ts`: Lo que comparten los pintores de las tropas que vuelan (T-117), sin Phaser: el pelo a mechones, las franjas que siguen el bulto del cuerpo y el ala transparente con sus nervios.
+- `bumblebeeArt.ts`: El abejorro con conos de obra (T-117, DR-03: la C, la que eligio Carmine para Dropper), sin Phaser.
+- `catalog.ts`: Las tres propuestas de Dropper (T-117, DR-03) en el orden de sus letras y cual usa el juego (`DROPPER_DESIGN`).
+- `design.ts`: La ficha de una propuesta de tropa que vuela (T-117), sin Phaser: sus piezas, sus alas, lo que cuelga y como se mueve (`FlyerDesign`).
+- `dragonflyArt.ts`: La libelula con un saco de tuercas (T-117, DR-03: la B), sin Phaser.
+- `flyerPortrait.ts`: La foto de las tropas que vuelan (T-117) para la ficha y el catalogo: `flyerPieces` da a `portrait.ts` las piezas de una en reposo, con todas sus cargas y en el orden en que las monta `FlyerView`, con su medallita.
+- `flyerView.ts`: Vista de las tropas que vuelan (T-117): Dropper y las otras dos propuestas.
+- `mothArt.ts`: La polilla con macetas de balcon (T-117, DR-03: la A), sin Phaser.
+- `payloadView.ts`: Una carga que cae (T-117), en pantalla: `PayloadView` pinta el cono de Dropper desde donde lo suelta hasta su casilla, con su sombra y un aro de cinta de obra en el suelo que se cierra mientras falta para el golpe.
+- `textures.ts`: Texturas de las tropas que vuelan (T-117): las piezas de cada propuesta y la marca de la casilla donde cae una carga (`FLYER_TEX`).
 
 ## src/game/view/grafts/
 
