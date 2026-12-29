@@ -13,7 +13,7 @@ import { isGadget, type Gadget, type GadgetKind } from '../../core/gadgets';
 import { sownAt, type MatchState } from '../../core/match';
 import { isCrowded } from '../../core/pods';
 import type { ElementType } from '../../core/plants';
-import { isUnlocked } from '../../core/rounds';
+import { isUnlocked } from '../../core/unlocks';
 import { slingshotStats, type Slingshot } from '../../core/slingshot';
 import type { Upgrades } from '../../core/workshop';
 import { BoltView } from '../../view/boltView';

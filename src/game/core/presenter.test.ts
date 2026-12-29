@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { OutbreakId } from './outbreaks';
-import { bossFirstSeenRound, unlockPresenter } from './rounds';
+import { bossFirstSeenRound } from './rounds';
+import { unlockPresenter } from './unlocks';
 
 /**
  * Quien presenta lo nuevo y cuando se ve al jefe (T-032), sobre brotes de prueba: "uno" va primero; "dos" no dice nada

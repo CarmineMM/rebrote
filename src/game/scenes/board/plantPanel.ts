@@ -6,9 +6,10 @@
  */
 import type { Cell } from '../../core/board';
 import { isGadget, type GadgetKind } from '../../core/gadgets';
-import { levelUpOffer, plantAt, sownAt, uprootRefund, wallAt, type MatchState } from '../../core/match';
+import { plantAt, sownAt, wallAt, type MatchState } from '../../core/match';
+import { levelUpOffer, uprootRefund } from '../../core/sownActions';
 import { napLeft } from '../../core/nap';
-import { isUnlocked } from '../../core/rounds';
+import { isUnlocked } from '../../core/unlocks';
 import { upgradeLevel, upgradeStep, type UpgradeId } from '../../core/workshop';
 import type { PagePoint, PlantPanel } from '../../EventBus';
 import { medalTier, showsMedal } from '../../view/levelMedal';

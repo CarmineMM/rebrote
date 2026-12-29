@@ -13,11 +13,11 @@ La única planta que tira hacia arriba. Solo da a lo que vuela, y cubre tres car
 
 Hoy (comprobado el 28 dic 2026, en 0.44.0):
 
-- Las cartas son `CardId` (`src/game/core/match.ts:51`) y van en orden en `CARDS` (`src/game/core/cards.ts:17`). Una carta nueva se añade también a `CARD_OF_FEATURE` y a `round.cardWords` (ADR-0034).
-- Lo que se siembra es `Sown` (`match.ts:112`). Lo que dispara: la disparadora y los dos artilugios (`FiringPiece`, `src/game/core/gadgets.ts:48`).
+- Las cartas son `CardId` (`src/game/core/match.ts:48`) y van en orden en `CARDS` (`src/game/core/cards.ts:17`). Una carta nueva se añade también a `CARD_OF_FEATURE` y a `round.cardWords` (ADR-0034).
+- Lo que se siembra es `Sown` (`match.ts:109`). Lo que dispara: la disparadora y los dos artilugios (`FiringPiece`, `src/game/core/gadgets.ts:48`).
 - `firePower` (`src/game/core/snipe.ts:27`) decide a quién apuntan Spotter y Blaster.
 - El nivel base es de la disparadora y vale también para el Tirachinas (`src/game/core/baseLevel.ts`).
-- Lo que se desbloquea es `Feature` (`src/game/core/rounds.ts:36`), con su tour en `TOUR_OF_FEATURE` (`src/ui/tour/tours.ts:46`).
+- Lo que se desbloquea es `Feature` (`src/game/core/rounds.ts:32`), con su tour en `TOUR_OF_FEATURE` (`src/ui/tour/tours.ts:46`).
 
 ## 2. Objetivos
 

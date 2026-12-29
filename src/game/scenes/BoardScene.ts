@@ -7,15 +7,16 @@
  *
  * Lo que no depende del bucle esta en `board/` (T-059): aspecto y ritmo (`look.ts`), piezas del estado (`state.ts`), lo
  * que se cuenta al HUD (`hud.ts`), la ficha (`info.ts`), lo que senalan los tours (`tourBoard.ts`) y las monedas
- * (`coins.ts`).
+ * (`coins.ts`). Desde T-116, tambien el final de la partida (`matchEnd.ts`), lo que dice el arrastre (`dropTexts.ts`) y los atajos de
+ * desarrollo (`debugKeys.ts`).
  */
 import * as Phaser from 'phaser';
 import { actionBonusCue, actionCue, brickSteps, chernobylSteps, combatCues, grenadeTicks, meltCrackles, mineTicks, roundCues, throttleCues } from '../audio/cues';
 import { slingCreaks } from '../audio/cuesSlingshot';
 import { sfx } from '../audio/sfx';
-import { BOARD, LIMITS, MINE, SHIELD } from '../config/balance';
+import { BOARD, MINE, SHIELD } from '../config/balance';
 import { cellAt, cellCenter, type BoardPoint, type Cell } from '../core/board';
-import { enemyMaxHp, enemyReward, isBoss, isDefeated, spawnEnemy, stepCombat, type BossKind, type CombatEvent, type Enemy, type EnemyKind } from '../core/combat';
+import { enemyMaxHp, enemyReward, isBoss, isDefeated, stepCombat, type CombatEvent, type Enemy } from '../core/combat';
 import { coveredIds } from '../core/cover';
 import { rollKillReward, stepIncome } from '../core/economy';
 import {
@@ -24,23 +25,11 @@ import {
   cardTap,
   createMatch,
   earn,
-  fusePlants,
-  fusedPlant,
-  fusionBlocker,
-  fusionTargets,
   iceAt,
-  infuseWithElement,
-  levelUpOffer,
-  levelUpPlant,
   mineAt,
-  elementDragBlocker,
-  elementInfusion,
-  elementInfusionTargets,
   plantAt,
   playCard,
   sownAt,
-  uprootRefund,
-  uprootSown,
   sownElement,
   sownMaxHp,
   wallAt,
@@ -53,6 +42,20 @@ import {
   type Plant,
   type Wall,
 } from '../core/match';
+import {
+  fusePlants,
+  fusedPlant,
+  fusionBlocker,
+  fusionTargets,
+  infuseWithElement,
+  levelUpOffer,
+  levelUpPlant,
+  elementDragBlocker,
+  elementInfusion,
+  elementInfusionTargets,
+  uprootRefund,
+  uprootSown,
+} from '../core/sownActions';
 import { isFiringPiece, isGadget, isGadgetKind } from '../core/gadgets';
 import type { Upgrades } from '../core/workshop';
 import {
@@ -72,38 +75,34 @@ import {
 } from '../core/powers';
 import { FIRST_OUTBREAK, outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
 import { plantMaxHp } from '../core/plants';
-import type { SeedPayout } from '../core/seeds';
 import { NORMAL_SPEED, gameDelta, validSpeed, type GameSpeed } from '../core/speed';
+import {
+  isBossPreparing,
+  isWon,
+  startAttack,
+  stepRound,
+  type RoundEvent,
+} from '../core/rounds';
 import {
   availableCards,
   carriedFeatures,
-  createRound,
   infuseFeature,
-  isBossPreparing,
-  isBossRound,
   isUnlocked,
-  isWon,
   matchUnlocks,
-  startAttack,
-  stepRound,
   unlockRound,
-  type RoundEvent,
-} from '../core/rounds';
-import { claimRunnerGift, rollRunners } from '../core/runners';
+} from '../core/unlocks';
+import { claimRunnerGift } from '../core/runners';
 import { claimBoxerHelp, stepBoxerHelp } from '../core/boxerHelp';
 import {
   EventBus,
   GameEvents,
   type BossInfo,
   type CardPreview,
-  type LossInfo,
   type MenuPlace,
   type PagePoint,
   type PlayerAction,
-  type SeedSummary,
   type UnlockInfo,
   type UnlockItem,
-  type WinInfo,
 } from '../EventBus';
 import type { TitleSceneData } from './TitleScene';
 import { createAmbience, type Ambience } from '../view/ambience';
@@ -144,7 +143,7 @@ import { wallWear } from '../view/wallArt';
 import { WORM_LOOK, WormView, type EnemyView } from '../view/wormView';
 import { formatAmount, text } from '../../i18n';
 import { isOutbreakDefeated, playerProgress } from '../progress';
-import { clearSave, writeSave } from '../save';
+import { writeSave } from '../save';
 import { SCENES } from './keys';
 import { FpsMeter, applyPostFx, emitIfChanged, fitCamera } from './sceneKit';
 import { pretintOutbreak } from '../view/troopPretint';
@@ -153,9 +152,11 @@ import { CoinDrops } from './board/coins';
 import { tourArtOf, tourBoardOf } from './board/tourBoard';
 import { frontmost, groundTarget, infoOf, type Touched } from './board/info';
 import { plantPanelOf } from './board/plantPanel';
-import { bossInfo, lostToBossOf, overloadInfo, powersInfo, roundInfo } from './board/hud';
-import { DEBUG, LOOK } from './board/look';
-import { stressMatch } from './board/stress';
+import { bossInfo, bossKindOf, overloadInfo, powersInfo, roundInfo } from './board/hud';
+import { LOOK } from './board/look';
+import { bindDebugKeys } from './board/debugKeys';
+import { fuseNote, infuseNote } from './board/dropTexts';
+import { MatchEnd } from './board/matchEnd';
 import { BossStages } from './board/bossStages';
 import { relocateTexts, showBlocked } from './board/cellTexts';
 import { BoostStage, showHealed, showInfused } from './board/boostStage';
@@ -219,8 +220,8 @@ export class BoardScene extends Phaser.Scene {
   /** Los ingenios de Ada (T-081): la rueda dentada y los abrojos. */
   private devices: DeviceStage | null = null;
   private boosts: BoostStage | null = null;
-  /** La partida se perdio porque el Creeper cruzo el jardin (T-008). */
-  private lostToBoss = false;
+  /** La derrota y la victoria (`board/matchEnd.ts`): si ya acabo, la escena ni avanza ni atiende al jugador. */
+  private end!: MatchEnd;
   /** Ultima barra del jefe enviada al HUD, para avisar solo cuando cambia. */
   private bossKey = '';
   /** Ultima barra de sobrecarga mandada al HUD (T-042). */
@@ -249,10 +250,6 @@ export class BoardScene extends Phaser.Scene {
   private powersKey = '';
   /** Lo que trae la partida nueva del Invernadero: poderes (T-021), nivel base (T-023), mejoras del Taller (T-073) y reparto (T-075). */
   private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'slingshot' | 'jobs' | 'research' | 'cards'> = {};
-  /** Siguiente copion que suelta la tecla K en desarrollo (T-025). */
-  private debugCopycat = 0;
-  /** Que Lurker suelta la tecla L la proxima vez (T-038). */
-  private debugLurker = 0;
   /** Rotulo sobre la disparadora a la que apunta una carta de elemento: lo que costaria infundirla o por que no se puede. */
   private cardLabel!: BoardLabel;
   /** Ultimo precio de infusion enviado al HUD, para avisar solo cuando cambia. */
@@ -267,10 +264,6 @@ export class BoardScene extends Phaser.Scene {
   /** Ultimo panel enviado al HUD, para avisar solo cuando cambia. */
   private panelKey = '';
   private cursor = 'default';
-  /** Sin vidas: el combate se detiene y React muestra la derrota. */
-  private defeated = false;
-  /** Superada la ultima ronda (T-007): el combate se detiene y React muestra la victoria. */
-  private won = false;
   /** Ultima ronda enviada al HUD, para avisar solo cuando cambia. */
   private roundKey = '';
   /** Medicion de fps en tiempo real (el reloj del juego se frena cuando va lento, no sirve para esto). */
@@ -326,8 +319,6 @@ export class BoardScene extends Phaser.Scene {
     }
     this.selected = null;
     this.hoverCell = null;
-    this.defeated = false;
-    this.won = false;
     this.roundKey = '';
     this.press = null;
     this.drag = null;
@@ -350,13 +341,21 @@ export class BoardScene extends Phaser.Scene {
     this.powersKey = '';
     this.previewKey = '';
     this.omen = null;
-    this.lostToBoss = false;
     this.bossKey = '';
     this.lastBoss = null;
     this.pendingUnlock = null;
     this.tourHold = false;
     this.speed = NORMAL_SPEED;
     this.tourBoardKey = '';
+    this.end = new MatchEnd(this, {
+      fx: () => this.fx,
+      match: () => this.match,
+      settled: (match) => (this.match = match),
+      letGo: () => this.letGo(),
+      enemies: () => this.wormViews,
+      cleared: () => this.showCleared(),
+      celebrate: (label) => this.celebrate(label),
+    });
     this.coins = new CoinDrops(this, this.quality, { fx: () => this.fx, collect: (amount) => this.credit(amount), toPage: (x, y) => this.worldToPage(x, y) });
 
     registerTextures(this, this.quality.renderScale, crossbowLook(this.match.upgrades));
@@ -401,8 +400,8 @@ export class BoardScene extends Phaser.Scene {
     else this.pendingUnlock = this.restoredUnlock;
     this.emitState();
     // Una partida perdida (o ganada) que se recrea (por ejemplo, al cambiar la calidad) sigue igual.
-    if (isDefeated(this.match)) this.enterDefeat(0);
-    else if (isWon(this.match)) this.enterVictory(0);
+    if (isDefeated(this.match)) this.end.defeat(0);
+    else if (isWon(this.match)) this.end.victory(0);
     // Se guarda al empezar (T-011): una partida nueva sustituye a la guardada.
     else this.saveGame();
   }
@@ -446,7 +445,7 @@ export class BoardScene extends Phaser.Scene {
    * acabada no se guarda: al perder o ganar se borra (I-04).
    */
   private saveGame(): void {
-    if (this.defeated || this.won) return;
+    if (this.end.over) return;
     writeSave(this.match, this.pendingUnlock);
   }
 
@@ -454,7 +453,7 @@ export class BoardScene extends Phaser.Scene {
     this.ambience.update(delta);
     this.drag?.view.update(delta);
     this.relocation?.view.update(delta);
-    if (!this.defeated && !this.won) this.advance(delta);
+    if (!this.end.over) this.advance(delta);
     // El panel sigue a la planta aunque cambie la ventana (pantalla completa, giro del movil...).
     if (this.picked) this.emitPlantPanel();
     // Lo que senala un tour sigue a lo sembrado y a la ventana (T-013).
@@ -629,7 +628,7 @@ export class BoardScene extends Phaser.Scene {
 
   private bindHud(): void {
     // En pausa o con la partida acabada la escena no atiende ordenes del HUD (los menus las tapan, pero por si acaso).
-    const running = () => this.sys.isActive() && !this.defeated && !this.won;
+    const running = () => this.sys.isActive() && !this.end.over;
     const onPicked = (card: CardId) => {
       // Una carta bloqueada no se ve en la bandeja (T-007), pero por si acaso.
       if (!running() || !availableCards(this.match).includes(card)) return;
@@ -692,7 +691,7 @@ export class BoardScene extends Phaser.Scene {
     // T-077: el regalo de los recaderos (o la ayuda de Boxer contra Brain) ya se vio; sus monedas llegan al saldo y se guarda.
     const onGift = (claim: (match: MatchState) => MatchState) => () => {
       const claimed = claim(this.match);
-      if (claimed === this.match || this.defeated || this.won) return;
+      if (claimed === this.match || this.end.over) return;
       this.match = claimed;
       this.emitBalance();
       this.emitRound();
@@ -727,57 +726,23 @@ export class BoardScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.DESTROY, unbind);
   }
 
-  /** Atajos solo en desarrollo. */
+  /** Atajos solo en desarrollo (`board/debugKeys.ts`). */
   private bindDebugKeys(): void {
-    // H: prueba de rendimiento de T-002 (medir con "Mostrar FPS" en Ajustes).
-    this.input.keyboard?.on('keydown-H', () => this.stressTest());
-    // N: salta a la preparacion de la ronda siguiente; M: da moneda (T-007, para probar las rondas).
-    this.input.keyboard?.on('keydown-N', () => this.skipRound());
-    this.input.keyboard?.on('keydown-M', () => !this.defeated && !this.won && this.credit(DEBUG.coins));
-    // J: suelta un juglar; K: un copion (gusano, acorazado y escupidor, por turnos), en el carril del puntero (T-025).
-    this.input.keyboard?.on('keydown-J', () => this.debugSpawn(DEBUG.minstrel));
-    this.input.keyboard?.on('keydown-K', () => {
-      this.debugSpawn(DEBUG.copycats[this.debugCopycat]);
-      this.debugCopycat = (this.debugCopycat + 1) % DEBUG.copycats.length;
+    bindDebugKeys(this, {
+      match: () => this.match,
+      setMatch: (match) => (this.match = match),
+      over: () => this.end.over,
+      credit: (amount) => this.credit(amount),
+      cellAt: (x, y) => this.cellAtScreen(x, y),
+      addEnemy: (enemy) => this.addWormView(enemy, true),
+      addPlant: (cell, plant) => this.addPlantView(cell, plant, true),
+      cancelDrag: () => this.cancelDrag(),
+      refreshHighlight: () => this.refreshHighlight(),
+      roundSkipped: (index) => {
+        this.announceUnlocks(index);
+        this.emitRound();
+      },
     });
-    // L: suelta un Lurker (base, escupidor y acorazado, por turnos); S: un Skipper, en el carril del puntero (T-038).
-    this.input.keyboard?.on('keydown-L', () => {
-      this.debugSpawn(DEBUG.lurkers[this.debugLurker]);
-      this.debugLurker = (this.debugLurker + 1) % DEBUG.lurkers.length;
-    });
-    this.input.keyboard?.on('keydown-S', () => this.debugSpawn(DEBUG.skipper));
-  }
-
-  /** Saca un enemigo de `kind` por el agujero del carril del puntero (el del centro si no esta sobre el tablero). */
-  private debugSpawn(kind: EnemyKind): void {
-    if (this.defeated || this.won) return;
-    const pointer = this.input.activePointer;
-    const lane = this.cellAtScreen(pointer.worldX, pointer.worldY)?.lane ?? Math.floor(BOARD.lanes / 2);
-    this.match = spawnEnemy(this.match, kind, lane, SCENERY.holeX);
-    this.addWormView(this.match.enemies[this.match.enemies.length - 1], true);
-  }
-
-  /** Pasa a la preparacion de la ronda siguiente sin esperar; los enemigos que hubiera siguen ahi. */
-  private skipRound(): void {
-    const next = this.match.round.index + 1;
-    if (this.defeated || this.won || next >= roundCount(this.match.outbreak)) return;
-    this.match = rollRunners({ ...this.match, round: createRound(this.match.outbreak, next) }, next);
-    this.cancelDrag();
-    this.announceUnlocks(next);
-    this.emitRound();
-    this.refreshHighlight();
-  }
-
-  /** Siembra gratis las 4 primeras columnas (20 plantas) y suelta 60 gusanos con mucha vida (`stressMatch`). */
-  private stressTest(): void {
-    if (this.defeated || this.won) return;
-    // Siembra en casillas que un arrastre a medias daria por vacias.
-    this.cancelDrag();
-    const stress = stressMatch(this.match);
-    this.match = stress.match;
-    stress.sown.forEach((cell) => this.addPlantView(cell, plantAt(this.match, cell) as Plant, true));
-    stress.spawned.forEach((enemy) => this.addWormView(enemy, true));
-    this.refreshHighlight();
   }
 
   // -------------------------------------------------------------------------
@@ -855,7 +820,7 @@ export class BoardScene extends Phaser.Scene {
     this.emitRound();
     this.emitBoss();
     this.emitOverload();
-    if (isDefeated(this.match)) this.enterDefeat(LOOK.defeatDelayMs);
+    if (isDefeated(this.match)) this.end.defeat(LOOK.defeatDelayMs);
   }
 
   /**
@@ -911,7 +876,7 @@ export class BoardScene extends Phaser.Scene {
         break;
       }
       case 'won':
-        this.enterVictory(LOOK.victoryDelayMs);
+        this.end.victory(LOOK.victoryDelayMs);
         break;
       case 'roundStarted':
         // Lo recien desbloqueado puede cambiar lo que pasa al soltar la carta elegida (infundir).
@@ -923,7 +888,7 @@ export class BoardScene extends Phaser.Scene {
       case 'shout': {
         // El jefe manda a su escolta (T-009): lo grita desde donde se prepara (Creeper, ademas, la acelera). El que espera en el
         // tablero lo dice en su bocadillo; Melissa toca la corneta del envio masivo (T-065, ML-08).
-        const line = bossShouts(this.bossKind())[event.shout];
+        const line = bossShouts(bossKindOf(this.match.outbreak))[event.shout];
         if (this.omen && line) this.omen.command(line);
         else this.sleepers?.shout(event.shout, line, this.speed);
         break;
@@ -1235,11 +1200,6 @@ export class BoardScene extends Phaser.Scene {
     return view instanceof ElkClonerView ? view : null;
   }
 
-  /** Jefe del brote de la partida (el de Creeper si el brote aun no tuviera). */
-  private bossKind(): BossKind {
-    return outbreakScript(this.match.outbreak).boss ?? 'creeper';
-  }
-
   /** Aviso del poema entero de Elk Cloner (T-026): un rotulo dorado en el centro del cesped, como el de la ronda. */
   private announcePoem(): void {
     const at = perspective.toScreen({ x: BOARD.columns / 2, y: BOARD.lanes / 2 - 0.4 });
@@ -1280,7 +1240,7 @@ export class BoardScene extends Phaser.Scene {
 
   /** El Creeper cruzo el jardin (T-008): la partida se pierde en el acto, con un temblor fuerte. */
   private showBossEscaped(lane: number): void {
-    this.lostToBoss = true;
+    this.end.lostToBoss = true;
     const at = perspective.toScreen({ x: LOOK.lifeLostX, y: lane + 0.5 });
     this.fx.floatText(text().board.bossEscaped, at.x + 40, at.y - perspective.cellWidthAt({ x: LOOK.lifeLostX, y: lane + 0.5 }) * 0.8, LOOK.bossEscapedText);
     this.cameras.main.shake(420, 0.008);
@@ -1332,77 +1292,23 @@ export class BoardScene extends Phaser.Scene {
     this.cameras.main.shake(220, 0.004);
   }
 
-  /**
-   * Sin vidas: el combate y el goteo se detienen al momento, las balas se apagan y los gusanos celebran.
-   * Al cabo de `delayMs` React muestra la pantalla de derrota.
-   */
-  private enterDefeat(delayMs: number): void {
-    if (this.defeated) return;
-    this.defeated = true;
+  /** La partida acabo: se suelta lo que hubiera en la mano o elegido y se apaga lo que va por el aire. */
+  private letGo(): void {
     this.cancelDrag();
     this.cancelPower();
-    this.press = null;
     this.setCursor('default');
     this.select(null);
     this.pickPlant(null);
     this.clearProjectiles();
-    this.wormViews.forEach((worm) => worm.cheer());
-    // Se cobra lo poco que dan las rondas al perder (T-020) y despues se borra la guardada: perder obliga a empezar desde la
-    // ronda 1 (I-04).
-    const seeds = this.settle();
-    // Una partida perdida que se recrea (al cambiar la calidad) no vuelve a sonar.
-    if (delayMs > 0) sfx.play('defeat');
-    const loss: LossInfo = { byBoss: lostToBossOf(this.match, this.lostToBoss), seeds };
-    this.time.delayedCall(delayMs, () => EventBus.emit(GameEvents.matchLost, loss));
   }
 
-  /**
-   * Superada la ultima ronda (T-007): el combate y el goteo se detienen, las plantas celebran en oleada con hojas y
-   * destellos por el cesped, y al cabo de `delayMs` React muestra la victoria (provisional hasta el jefe, T-008).
-   */
-  private enterVictory(delayMs: number): void {
-    if (this.won) return;
-    this.won = true;
-    // El jefe del brote queda vencido para siempre (T-017) y se cobran las semillas (T-020); despues se borra la guardada.
-    const seeds = this.settle();
+  /** Se gano: la calle de la ciudad se enciende, el jefe que se preparaba se va y el HUD se pone al dia. */
+  private showCleared(): void {
     if (streetAwake([this.match.outbreak])) this.ambience.wakeStreet();
-    this.cancelDrag();
-    this.cancelPower();
-    this.press = null;
-    this.setCursor('default');
-    this.select(null);
-    this.pickPlant(null);
-    this.clearProjectiles();
     this.omen?.vanish();
     this.omen = null;
     this.emitRound();
     this.emitBoss();
-    if (delayMs > 0) {
-      sfx.play('victory');
-      this.celebrate(isBossRound(this.match.outbreak, this.match.round.index) ? text().board.bossDown[this.bossKind()] : text().board.gardenSafe);
-      for (let i = 0; i < 6; i++) {
-        this.time.delayedCall(180 + i * 190, () => {
-          const at = perspective.toScreen({ x: Phaser.Math.FloatBetween(1, BOARD.columns - 1), y: Phaser.Math.FloatBetween(0.5, BOARD.lanes - 0.5) });
-          this.fx.sparkles(at.x, at.y, 10);
-          this.fx.leaves(at.x, at.y, 6);
-        });
-      }
-    }
-    const win: WinInfo = { seeds };
-    this.time.delayedCall(delayMs, () => EventBus.emit(GameEvents.matchWon, win));
-  }
-
-  /**
-   * La partida acabo (T-020): apunta en ella lo que se cobra y, si aun no estaba cobrada, lo pasa al progreso permanente en
-   * una sola escritura, con el jefe vencido si gano. Todo antes de borrar la partida guardada (I-04): si la pestana se cierra
-   * justo ahora, no se pierde lo ganado, y no queda partida que cargar para cobrar dos veces. Una partida acabada que se
-   * recrea (al cambiar la calidad o el idioma) ya trae su cobro: no paga otra vez, ni gasta otro regalo de consuelo (T-066).
-   */
-  private settle(): SeedSummary {
-    const settled = playerProgress.settleMatch(this.match);
-    this.match = settled.match;
-    clearSave();
-    return { payout: this.match.seeds.payout as SeedPayout, balance: settled.progress.seeds, gears: settled.progress.gears };
   }
 
   /** Balas, escupitajos, versos y granadas (T-021) en vuelo se apagan (la partida acabo y ya no se mueven). */
@@ -1565,7 +1471,7 @@ export class BoardScene extends Phaser.Scene {
    */
   private tryPlay(cell: Cell | null): void {
     const card = this.selected;
-    if (this.defeated || this.won || !card) return;
+    if (this.end.over || !card) return;
     if (!cell || cardTap(this.match, card, cell) === 'release') {
       this.select(null);
       return;
@@ -1598,7 +1504,7 @@ export class BoardScene extends Phaser.Scene {
 
   /** Las plantas se tocan (para arrastrarlas o seleccionarlas) sin carta ni poder elegido y con la partida en juego. */
   private canTouchPlants(): boolean {
-    return !this.selected && !this.power && !this.defeated && !this.won && this.sys.isActive();
+    return !this.selected && !this.power && !this.end.over && this.sys.isActive();
   }
 
   /** Arrastrar para fusionar, desde la ronda que lo desbloquea (T-007). */
@@ -1747,69 +1653,10 @@ export class BoardScene extends Phaser.Scene {
     if (!drag) return;
     const to = drag.over;
     const toView = to ? (drag.kind === 'element' ? this.infusableView(to) : this.plantViews.get(cellKey(to))) : undefined;
-    if (!to || !toView) {
-      // Casilla vacia o fuera del tablero: soltar ahi no hace nada.
-      drag.view.hover(null, null);
-      return;
-    }
-    if (drag.kind === 'element') {
-      this.refreshElementDragHover(drag, to, toView.foot());
-      return;
-    }
-    const blocker = fusionBlocker(this.match, drag.from, to);
-    if (blocker === null) {
-      const source = plantAt(this.match, drag.from) as Plant;
-      const target = plantAt(this.match, to) as Plant;
-      const result = fusedPlant(source, target).shooter;
-      const lines: LabelLine[] = [{ text: text().board.fuse(result.cannons), tone: 'ok' }];
-      // Aviso de perdida de nivel: el resultado se queda con el nivel mas bajo de las dos.
-      if (source.shooter.level !== target.shooter.level) lines.push({ text: text().board.willBeLevel(result.level), tone: 'warn' });
-      drag.view.hover(to, 'ok', lines, toView.foot());
-    } else if (blocker === 'variant') {
-      drag.view.hover(to, 'blocked', [{ text: text().board.otherVariant, tone: 'blocked' }], toView.foot());
-    } else if (blocker === 'max-cannons') {
-      drag.view.hover(to, 'blocked', [{ text: text().board.maxCannons(LIMITS.maxCannons), tone: 'blocked' }], toView.foot());
-    } else {
-      // Su propia casilla: soltar ahi no hace nada.
-      drag.view.hover(null, null);
-    }
-  }
-
-  /**
-   * Con una mina (T-009) o un muro (T-024) en la mano, sobre una disparadora: "Infundir con la mina" (o "con el muro"),
-   * con lo que se paga aparte si es una fusionada ("+ ×2 = 150"), o por que no se puede.
-   */
-  private refreshElementDragHover(drag: PlantDrag, to: Cell, labelAt: { x: number; y: number }): void {
-    const play = elementInfusion(this.match, drag.from, to);
-    const piece = infusableAt(this.match, to);
-    const extra = play.multiplier > 1 ? `×${play.multiplier} = ${play.cost}` : `${play.cost}`;
-    const labels = text().board;
-    const wall = wallAt(this.match, drag.from) !== null;
-    const pay =
-      play.cost > 0 ? (wall ? labels.infuseWallPlus(extra) : labels.infuseMinePlus(extra)) : wall ? labels.infuseWithWall : labels.infuseWithMine;
-    if (play.blocker === null) {
-      drag.view.hover(to, 'ok', [{ text: pay, tone: 'ok' }], labelAt);
-    } else if (play.blocker === 'locked') {
-      // T-037 (ES-02): un muro antes de poder infundir el escudo. Desde que ronda, o "aun no" si no es en este brote.
-      const element = sownAt(this.match, drag.from);
-      const unlocksAt = element ? unlockRound(this.match.outbreak, infuseFeature(sownElement(element) ?? 'shield')) : null;
-      const reason = unlocksAt === null ? labels.infuseLater : labels.infuseFrom(unlocksAt + 1);
-      drag.view.hover(to, 'blocked', [{ text: reason, tone: 'blocked' }], labelAt);
-    } else if (play.blocker === 'has-element') {
-      drag.view.hover(to, 'blocked', [{ text: labels.hasElement[(piece && infusedElement(piece)) ?? 'fire'], tone: 'blocked' }], labelAt);
-    } else if (play.blocker === 'insufficient-funds') {
-      drag.view.hover(
-        to,
-        'blocked',
-        [
-          { text: pay, tone: 'blocked' },
-          { text: labels.noFunds, tone: 'blocked' },
-        ],
-        labelAt,
-      );
-    } else {
-      drag.view.hover(null, null);
-    }
+    const note = to && toView && (drag.kind === 'element' ? infuseNote : fuseNote)(this.match, drag.from, to);
+    // Casilla vacia, la suya o fuera del tablero: soltar ahi no hace nada.
+    if (note) drag.view.hover(to, note.state, note.lines, toView.foot());
+    else drag.view.hover(null, null);
   }
 
   /** Suelta la planta: si cae sobre un destino valido se fusionan; si no, vuelve a su casilla sin cambios. */
@@ -1935,7 +1782,7 @@ export class BoardScene extends Phaser.Scene {
 
   /** Elige el poder `id` para apuntarlo: suelta la carta, el arrastre y el panel de nivel. Uno que no se puede usar, no. */
   private selectPower(id: PowerId): void {
-    if (this.defeated || this.won || powerBlocker(this.match, id)) return;
+    if (this.end.over || powerBlocker(this.match, id)) return;
     this.cancelDrag();
     this.press = null;
     if (this.selected) this.select(null);
@@ -2061,7 +1908,7 @@ export class BoardScene extends Phaser.Scene {
 
   /** Usa el ingenio `id` apuntando a `cell` si se puede (`DeviceStage.use`): la rueda echa a rodar o caen los abrojos. O A toda marcha, que no apunta. La rueda suena desde donde sale, a la izquierda; lo demas, donde se toca. */
   private tryDevice(id: DeviceId | 'fullThrottle', cell: Cell): void {
-    const used = this.defeated || this.won ? null : id === 'fullThrottle' ? this.boosts?.use(this.match) : this.devices?.use(this.match, id, cell);
+    const used = this.end.over ? null : id === 'fullThrottle' ? this.boosts?.use(this.match) : this.devices?.use(this.match, id, cell);
     if (!used) return;
     this.match = used;
     this.cancelPower();
@@ -2071,7 +1918,7 @@ export class BoardScene extends Phaser.Scene {
 
   /** Lanza la granada a `cell` si se puede: sale volando desde detras de las plantas y el poder queda gastado. */
   private tryGrenade(cell: Cell): void {
-    if (this.defeated || this.won || grenadeBlocker(this.match, cell)) return;
+    if (this.end.over || grenadeBlocker(this.match, cell)) return;
     this.match = throwGrenade(this.match, cell);
     const grenade = this.match.grenades[this.match.grenades.length - 1];
     this.grenadeViews.set(grenade.id, new GrenadeView(this, this.fx, grenade, true));
@@ -2083,7 +1930,7 @@ export class BoardScene extends Phaser.Scene {
 
   /** Pone el muro de hielo apuntando a `cell` si se puede: brotan los tres bloques y salen de sus casillas los que estaban. */
   private tryIceWall(cell: Cell): void {
-    if (this.defeated || this.won || iceWallBlocker(this.match, cell)) return;
+    if (this.end.over || iceWallBlocker(this.match, cell)) return;
     const placed = placeIceWall(this.match, cell);
     this.match = placed.state;
     placed.cells.forEach((c, i) => {
@@ -2230,7 +2077,7 @@ export class BoardScene extends Phaser.Scene {
    * la partida en juego. El primer toque hace lo de siempre (seleccionar una planta, por ejemplo).
    */
   private checkDoubleTap(pointer: Phaser.Input.Pointer): boolean {
-    if (this.selected || this.power || this.defeated || this.won) {
+    if (this.selected || this.power || this.end.over) {
       this.lastTap = null;
       return false;
     }
@@ -2300,7 +2147,7 @@ export class BoardScene extends Phaser.Scene {
   /** Sube un nivel la planta seleccionada si se puede: cobra en el acto y la planta lo celebra. */
   private tryLevelUp(): void {
     const cell = this.picked;
-    if (this.defeated || this.won || !cell) return;
+    if (this.end.over || !cell) return;
     const offer = levelUpOffer(this.match, cell);
     if (!offer || offer.blocker) return;
     this.match = levelUpPlant(this.match, cell);
@@ -2316,7 +2163,7 @@ export class BoardScene extends Phaser.Scene {
    */
   private tryUproot(): void {
     const cell = this.picked;
-    if (this.defeated || this.won || !cell) return;
+    if (this.end.over || !cell) return;
     const refund = uprootRefund(this.match, cell);
     if (refund === null) return;
     // Un artilugio (T-064) no se arranca: se desmonta, con su sonido; la regla es la misma (BA-04).
@@ -2442,7 +2289,7 @@ export class BoardScene extends Phaser.Scene {
 
   /** Avisa al HUD de la vida del jefe (`bossInfo`), solo si cambia. */
   private emitBoss(): void {
-    this.lastBoss = bossInfo(this.match, this.lastBoss, this.lostToBoss);
+    this.lastBoss = bossInfo(this.match, this.lastBoss, this.end.lostToBoss);
     this.bossKey = emitIfChanged(GameEvents.bossChanged, this.lastBoss, this.bossKey);
   }
 

@@ -1,40 +1,21 @@
 /**
  * Raiz de React (`App`): decide la pantalla (portada, Invernadero, tablero) y monta el HUD, los menus, las vinetas, los
- * tours y el lienzo de Phaser, hablando con el juego solo por `EventBus` (regla 3). Lleva tambien los atajos de
- * desarrollo de `?brote=`, `?poderes=`, `?nivelbase=`, `?taller=` y `?refugio=`.
+ * tours y el lienzo de Phaser, hablando con el juego solo por `EventBus` (regla 3). Lo que la partida cuenta al HUD, en
+ * `ui/useMatchHud.ts`; lo que lleva una partida nueva y los atajos de desarrollo de la direccion, en `ui/matchKit.ts`.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import type { CardId } from './game/core/match';
-import { FIRST_OUTBREAK, outbreakFromParam, type OutbreakId } from './game/core/outbreaks';
-import { baseLevelFromParam } from './game/core/baseLevel';
-import { powersFromParam, type PowerId } from './game/core/powers';
-import { carriedLoadout } from './game/core/shop';
-import { upgradesFromParam } from './game/core/workshop';
-import { matchJobs, refugeCountFromParam } from './game/core/refuge';
-import { isGreenhouseOpen, ownedSoFar } from './game/core/route';
-import { ownsSlingshot } from './game/core/slingshotUpgrades';
-import { NORMAL_SPEED, nextSpeed, type GameSpeed } from './game/core/speed';
+import { FIRST_OUTBREAK, type OutbreakId } from './game/core/outbreaks';
+import { isGreenhouseOpen } from './game/core/route';
 // Cartas de la bandeja, en orden (la ballesta de Ada, T-064, la quinta): solo se ven las que la ronda ya desbloqueo (T-007).
-import { CARDS, ownedCards } from './game/core/cards';
-import { newMatchCards } from './game/cardChoice';
+import { CARDS } from './game/core/cards';
 import type { GameScreen } from './game/createGame';
 import {
   EventBus,
   GameEvents,
-  type BossInfo,
-  type OverloadInfo,
-  type CardPreview,
-  type EntityInfo,
-  type LossInfo,
   type MatchRequest,
   type MenuPlace,
-  type PlantPanel,
-  type PowerInfo,
   type NurseryArt,
   type RouteArt,
-  type RoundInfo,
-  type UnlockInfo,
-  type WinInfo,
 } from './game/EventBus';
 import { activeProfile, profiles, type ProfileList } from './game/profiles';
 import { playerProgress, type Progress } from './game/progress';
@@ -60,6 +41,8 @@ import { SpeedButton } from './ui/SpeedButton';
 import { useHudFit } from './ui/useHudFit';
 import { useKeyboardArea } from './ui/useKeyboardArea';
 import { useLabActions } from './ui/useLabActions';
+import { DEV_OUTBREAK, DEV_REFUGE, cardsOf, newMatchKit } from './ui/matchKit';
+import { useMatchHud } from './ui/useMatchHud';
 import { useNeedsLandscape } from './ui/useLandscapeOnly';
 import { useUpdateWhenIdle } from './ui/usePwa';
 import { sfx } from './game/audio/sfx';
@@ -81,41 +64,6 @@ import { useStory } from './ui/story/useStory';
 import { BetaNotice } from './ui/beta/BetaNotice';
 import { RefugeNotice, useRefugeNotice } from './ui/refuge/RefugeNotice';
 import { betaNoticeShows, useBetaNotice } from './ui/beta/useBetaNotice';
-
-/**
- * Solo en desarrollo (T-024): con `?brote=2` en la direccion, "Nueva partida" empieza ese brote, tambien uno en
- * preparacion que la ruta aun no deja elegir (el brote 2 hasta T-026). Con la tecla N se salta a la ronda siguiente.
- */
-const DEV_OUTBREAK = import.meta.env.DEV ? outbreakFromParam(new URLSearchParams(window.location.search).get('brote')) : null;
-
-/**
- * Solo en desarrollo (T-021): con `?poderes=granada,muro:10` en la direccion, las partidas nuevas traen esos poderes, con
- * ese nivel (T-022; sin el, el 1), o ninguno con `?poderes=` vacio, en vez de los comprados que eligio el jugador.
- */
-const DEV_POWERS = import.meta.env.DEV ? powersFromParam(new URLSearchParams(window.location.search).get('poderes')) : null;
-
-/**
- * Solo en desarrollo (T-023): con `?nivelbase=5` en la direccion, las disparadoras de las partidas nuevas nacen en ese
- * nivel base, en vez del comprado por el jugador.
- */
-const DEV_BASE_LEVEL = import.meta.env.DEV ? baseLevelFromParam(new URLSearchParams(window.location.search).get('nivelbase')) : null;
-
-/** Solo en desarrollo (T-073): con `?taller=3,5`, las ballestas de las partidas nuevas llevan esos pasos de la cuerda y del virote. */
-const DEV_UPGRADES = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('taller')) : null;
-
-/**
- * Solo en desarrollo (T-111): con `?tirachinas=2,3`, las partidas nuevas llevan el Tirachinas aunque el jugador no lo tenga, con esos pasos
- * de la horquilla y de la liana; `?tirachinas=0,0`, sin mejorar.
- */
-const DEV_SLINGSHOT = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('tirachinas'), 'slingshot') : null;
-
-/** ¿Tiene el Tirachinas? Hecho en la mesa de investigacion (T-113) o, en desarrollo, con `?tirachinas=`. */
-const hasSlingshot = (progress: Progress) => DEV_SLINGSHOT !== null || ownsSlingshot(progress.research);
-/** Las cartas que tiene el jugador (T-112). */
-const cardsOf = (progress: Progress) => ownedCards(ownedSoFar(progress.defeated).features, hasSlingshot(progress));
-
-/** Solo en desarrollo (T-077): con `?refugio=11`, el Refugio del jugador tiene como poco 11 supervivientes (`devRefuge`). */
-const DEV_REFUGE = import.meta.env.DEV ? refugeCountFromParam(new URLSearchParams(window.location.search).get('refugio')) : null;
 
 /** Escena que tiene que estar lista para cada pantalla. */
 const SCENE_OF: Record<GameScreen, string> = { title: SCENES.title, board: SCENES.board };
@@ -170,35 +118,12 @@ export function App() {
   const [nurseryArt, setNurseryArt] = useState<NurseryArt | null>(null);
   /** Lo que la escena recorta para las cinematicas: Creeper, el gusano y la disparadora (T-049) y la estatua (T-057). */
   const [cinematicArt, setCinematicArt] = useState<CinematicCutouts | null>(null);
-  const [balance, setBalance] = useState<number | null>(null);
-  const [lives, setLives] = useState<number | null>(null);
-  const [selected, setSelected] = useState<CardId | null>(null);
-  const [preview, setPreview] = useState<CardPreview | null>(null);
-  const [plantPanel, setPlantPanel] = useState<PlantPanel | null>(null);
-  /** Poderes de la partida (T-021) para el panel izquierdo, y el elegido. */
-  const [powers, setPowers] = useState<PowerInfo[]>([]);
-  const [selectedPower, setSelectedPower] = useState<PowerId | null>(null);
-  const [round, setRound] = useState<RoundInfo | null>(null);
-  const [boss, setBoss] = useState<BossInfo | null>(null);
-  /** La barra de sobrecarga del brote 4 (T-042); null en los demas. */
-  const [overload, setOverload] = useState<OverloadInfo | null>(null);
-  const [loss, setLoss] = useState<LossInfo | null>(null);
-  /** Lo que dejo la victoria: las semillas cobradas (T-020). */
-  const [win, setWin] = useState<WinInfo | null>(null);
-  /** Aviso de lo desbloqueado que el jugador aun no acepto (T-009). */
-  const [unlock, setUnlock] = useState<UnlockInfo | null>(null);
-  /** Ficha abierta con doble clic (T-010), o null. */
-  const [info, setInfo] = useState<EntityInfo | null>(null);
-  /** Ronda del ultimo aviso aceptado: la escena lo repite al pedirle el estado y no debe volver a salir. */
-  const acceptedRound = useRef<number | null>(null);
+  /** Lo que la partida cuenta al HUD, con la pausa y la velocidad. */
+  const hud = useMatchHud();
+  const { balance, lives, selected, preview, plantPanel, powers, selectedPower, round, boss, overload } = hud;
+  const { loss, win, lost, won, unlock, info, paused, setPaused, speed, nextGameSpeed, acceptUnlock, closeInfo } = hud;
+  const resetHud = hud.reset;
   const hudRef = useRef<HTMLElement>(null);
-  const [paused, setPaused] = useState(false);
-  /** Velocidad del juego (T-048). No se guarda: toda partida, nueva o continuada, empieza a ×1 (VJ-05). */
-  const [speed, setSpeed] = useState<GameSpeed>(NORMAL_SPEED);
-  const speedRef = useRef(speed);
-  speedRef.current = speed;
-  const [lost, setLost] = useState(false);
-  const [won, setWon] = useState(false);
   const onBoard = screen === 'board';
   // En el movil, si la ronda no cabe al lado de los corazones, baja debajo de ellos.
   const hudTight = useHudFit(hudRef, onBoard && round !== null);
@@ -309,58 +234,19 @@ export function App() {
       if (key === SCENES.title) setScreen('title');
       else if (key === SCENES.board) setScreen('board');
     };
-    const onLost = (info?: LossInfo) => {
-      setLoss(info ?? null);
-      setLost(true);
-      setPaused(false);
-    };
-    const onWon = (info?: WinInfo) => {
-      setWin(info ?? null);
-      setWon(true);
-      setPaused(false);
-      // La escena ya apunto al jefe como vencido (y las semillas, T-020): el Invernadero esta abierto cuando se va a el
-      // desde la victoria.
-      setProgress(playerProgress.read());
-    };
-    const onUnlocked = (info: UnlockInfo) => {
-      if (info.round !== acceptedRound.current) setUnlock(info);
-    };
+    // La escena ya apunto al jefe como vencido (y las semillas, T-020): el Invernadero esta abierto cuando se va a el
+    // desde la victoria.
+    const onWon = () => setProgress(playerProgress.read());
     EventBus.on(GameEvents.sceneReady, onReady);
-    EventBus.on(GameEvents.balanceChanged, setBalance);
-    EventBus.on(GameEvents.livesChanged, setLives);
-    EventBus.on(GameEvents.selectionChanged, setSelected);
-    EventBus.on(GameEvents.cardPreview, setPreview);
-    EventBus.on(GameEvents.plantPanel, setPlantPanel);
-    EventBus.on(GameEvents.powersChanged, setPowers);
-    EventBus.on(GameEvents.powerSelected, setSelectedPower);
-    EventBus.on(GameEvents.matchLost, onLost);
     EventBus.on(GameEvents.matchWon, onWon);
-    EventBus.on(GameEvents.roundChanged, setRound);
-    EventBus.on(GameEvents.bossChanged, setBoss);
-    EventBus.on(GameEvents.overloadChanged, setOverload);
-    EventBus.on(GameEvents.unlocked, onUnlocked);
-    EventBus.on(GameEvents.entityInfo, setInfo);
     EventBus.on(GameEvents.routeArt, setRouteArt);
     EventBus.on(GameEvents.nurseryArt, setNurseryArt);
     EventBus.on(GameEvents.cinematicArt, setCinematicArt);
-    // Si la escena arranco antes que el HUD, que reenvie el estado.
+    // Si la escena arranco antes que el HUD, que reenvie el estado (`useMatchHud` ya escucha: su efecto va antes).
     EventBus.emit(GameEvents.stateRequested);
     return () => {
       EventBus.off(GameEvents.sceneReady, onReady);
-      EventBus.off(GameEvents.balanceChanged, setBalance);
-      EventBus.off(GameEvents.livesChanged, setLives);
-      EventBus.off(GameEvents.selectionChanged, setSelected);
-      EventBus.off(GameEvents.cardPreview, setPreview);
-      EventBus.off(GameEvents.plantPanel, setPlantPanel);
-      EventBus.off(GameEvents.powersChanged, setPowers);
-      EventBus.off(GameEvents.powerSelected, setSelectedPower);
-      EventBus.off(GameEvents.matchLost, onLost);
       EventBus.off(GameEvents.matchWon, onWon);
-      EventBus.off(GameEvents.roundChanged, setRound);
-      EventBus.off(GameEvents.bossChanged, setBoss);
-      EventBus.off(GameEvents.overloadChanged, setOverload);
-      EventBus.off(GameEvents.unlocked, onUnlocked);
-      EventBus.off(GameEvents.entityInfo, setInfo);
       EventBus.off(GameEvents.routeArt, setRouteArt);
       EventBus.off(GameEvents.nurseryArt, setNurseryArt);
       EventBus.off(GameEvents.cinematicArt, setCinematicArt);
@@ -402,41 +288,13 @@ export function App() {
   const createPlayer = useCallback(() => changePlayer(() => profiles.create()), [changePlayer]);
   const removePlayer = useCallback((id: string) => changePlayer(() => profiles.remove(id)), [changePlayer]);
 
-  /** Todo el HUD vuelve a estar como al empezar: nada de la partida anterior debe asomar en la siguiente. */
-  const resetHud = useCallback(() => {
-    acceptedRound.current = null;
-    setBalance(null);
-    setLives(null);
-    setSelected(null);
-    setPreview(null);
-    setPlantPanel(null);
-    setPowers([]);
-    setSelectedPower(null);
-    setRound(null);
-    setBoss(null);
-    setOverload(null);
-    setLoss(null);
-    setWin(null);
-    setUnlock(null);
-    setInfo(null);
-    setLost(false);
-    setWon(false);
-    setPaused(false);
-    setSpeed(NORMAL_SPEED);
-  }, []);
-
   /** Desde el menu de inicio: partida nueva o la guardada. El clic es un gesto valido para la pantalla completa. */
   const startMatch = useCallback(
     (request: MatchRequest) => {
       resetHud();
       setScreen('board');
-      // Una partida nueva trae los poderes comprados que el jugador eligio (T-022); en desarrollo, `?poderes=` elige otros.
-      // Y sus disparadoras nacen en el nivel base comprado (T-023); en desarrollo, `?nivelbase=` elige otro. Sus ballestas
-      // llevan las mejoras del Taller (T-073); en desarrollo, `?taller=C,V` (pasos de la cuerda y del virote). Y el reparto del Refugio (T-075).
-      const progress = playerProgress.read();
-      const fresh = request.resume
-        ? request
-        : { ...request, loadout: DEV_POWERS ?? carriedLoadout(progress), baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel, upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT }, slingshot: hasSlingshot(progress), cards: newMatchCards(cardsOf(progress)), jobs: matchJobs(progress.refuge), research: progress.research };
+      // Una partida nueva lleva lo que el jugador tiene ahora (`newMatchKit`); la guardada, lo suyo.
+      const fresh = request.resume ? request : { ...request, ...newMatchKit(playerProgress.read()) };
       EventBus.emit(GameEvents.matchRequested, fresh);
       if (settings.fullscreen) fullscreen.enter();
     },
@@ -497,35 +355,6 @@ export function App() {
     // El clic en "Continuar" es un gesto valido para volver a pantalla completa.
     if (settings.fullscreen) fullscreen.enter();
   }, [settings.fullscreen, fullscreen]);
-
-  /** El boton de velocidad o la V (T-048): pasa a la siguiente; despues de ×2, otra vez ×1. */
-  const nextGameSpeed = useCallback(() => setSpeed((current) => nextSpeed(current)), []);
-
-  // La escena guarda la velocidad que le manda React (T-048). Al arrancar (partida nueva, cambio de calidad o de idioma)
-  // empieza en ×1 y pide la de ahora con `sceneReady`, como `tourHold`.
-  useEffect(() => {
-    EventBus.emit(GameEvents.speedChanged, speed);
-  }, [speed]);
-  useEffect(() => {
-    const onReady = (key: string) => {
-      if (key === SCENES.board) EventBus.emit(GameEvents.speedChanged, speedRef.current);
-    };
-    EventBus.on(GameEvents.sceneReady, onReady);
-    return () => {
-      EventBus.off(GameEvents.sceneReady, onReady);
-    };
-  }, []);
-
-  /** El jugador acepta el aviso de lo desbloqueado: el juego sigue. */
-  const acceptUnlock = useCallback(() => {
-    if (!unlock) return;
-    acceptedRound.current = unlock.round;
-    EventBus.emit(GameEvents.unlockAccepted, unlock.round);
-    setUnlock(null);
-  }, [unlock]);
-
-  /** Cierra la ficha: el juego sigue. */
-  const closeInfo = useCallback(() => setInfo(null), []);
 
   /** Partida nueva desde cero (sin continuar la anterior). */
   const restart = useCallback(() => {

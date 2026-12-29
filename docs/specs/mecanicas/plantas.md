@@ -100,7 +100,7 @@ Decisiones O-01 a O-11 cerradas el 22 nov 2026 (O-04 a O-06 cambiadas por Carmin
 - No se puede deshacer una fusión ni mover una planta a una casilla vacía (eso lo hace el invento de recolocar). Arrancar una fusionada (T-046) la quita entera.
 
 ### Arrancar (T-046)
-Decisiones AR-01 a AR-10 cerradas por Carmine el 23 nov 2026, todas con la recomendación. Reglas en `src/game/core/match.ts` (`uprootRefund`, `uprootSown`), con test.
+Decisiones AR-01 a AR-10 cerradas por Carmine el 23 nov 2026, todas con la recomendación. Reglas en `src/game/core/sownActions.ts` (`uprootRefund`, `uprootSown`), con test.
 - **Qué es:** quitar del tablero una disparadora (con o sin elemento) o un muro y recuperar la mitad de lo gastado en ella. Sirve para corregir una planta mal colocada, cambiar de elemento o abrir hueco para un escudo. Las minas no se arrancan: se gastan solas o se arrastran para infundir. El muro de hielo del invento tampoco (AR-04).
 - **Lo gastado (AR-02):** cada disparadora lleva la cuenta de lo gastado en ella (`Plant.spent`): sembrarla, cada nivel que se le subió y cada infusión (con la carta o arrastrando una mina o un muro: lo arrastrado costó un elemento al sembrarlo y se pagan los que faltan, así que cuenta lo mismo). Al fusionar, la fusionada lleva lo de las dos, aunque se quede con el nivel más bajo. Recolocarla no lo cambia. El nivel base (T-023) es gratis y no cuenta. Un muro siempre costó lo mismo (150).
 - **Cuánto devuelve (AR-03, AR-06):** la mitad (`UPROOT.refund` en `balance.ts`), redondeada hacia abajo: siempre entero y nunca más de la mitad. Esté como esté de vida. Ejemplos: disparadora recién sembrada, 50; de fuego, 87; muro, 75; una de nivel base 5 recién sembrada, 50.

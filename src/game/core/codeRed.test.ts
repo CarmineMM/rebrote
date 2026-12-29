@@ -5,7 +5,8 @@ import { coveredIds } from './cover';
 import { createMatch, type MatchState } from './match';
 import { belowStartingFloor, hasOverload, isOutbreakOpen, isOutbreakReady, outbreakFromParam, outbreakNumber, outbreakScript, overloadFullAt, roundCount, type OutbreakId } from './outbreaks';
 import { lastOutbreak, routeStops } from './route';
-import { bossFirstSeenRound, bossRoundIndex, isBossPreparing, newFeaturesAt, roundHaste, stepRound, unlockedAt } from './rounds';
+import { bossFirstSeenRound, bossRoundIndex, isBossPreparing, roundHaste, stepRound } from './rounds';
+import { newFeaturesAt, unlockedAt } from './unlocks';
 import { troopVariant } from './variants';
 
 /**

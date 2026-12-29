@@ -13,11 +13,11 @@ Un paraguas de chapa que Ada pone encima de una planta o de un artilugio. No gas
 
 Hoy (comprobado el 28 dic 2026, en 0.44.0):
 
-- Todo lo que se pone en el tablero ocupa una casilla (`Sown`, `src/game/core/match.ts:112`). No existe nada que vaya encima.
-- Infundir arrastra una carta sobre una planta, y ahí ya se decide qué casillas valen (`cardPlay`, `match.ts:450`).
+- Todo lo que se pone en el tablero ocupa una casilla (`Sown`, `src/game/core/match.ts:109`). No existe nada que vaya encima.
+- Infundir arrastra una carta sobre una planta, y ahí ya se decide qué casillas valen (`cardPlay`, `match.ts:447`).
 - `GadgetKind` es la ballesta y el Tirachinas (`src/game/core/gadgets.ts:17`): los dos disparan y ocupan casilla. El paraguas no es uno de ellos.
 - La gota de Chernobyl funde la casilla con lo que haya (`meltCell`, `src/game/core/smelter.ts:245`).
-- Fusionar crea una planta nueva a partir de dos (`fusedPlant`, `match.ts:650`); recolocar la mueve (`relocatePlant`, `src/game/core/powers.ts:308`); arrancar devuelve la mitad (`uprootSown`, `match.ts:780`).
+- Fusionar crea una planta nueva a partir de dos (`fusedPlant`, `src/game/core/sownActions.ts:169`); recolocar la mueve (`relocatePlant`, `src/game/core/powers.ts:308`); arrancar devuelve la mitad (`uprootSown`, `sownActions.ts:299`).
 
 ## 2. Objetivos
 

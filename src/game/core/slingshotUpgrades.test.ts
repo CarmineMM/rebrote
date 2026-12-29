@@ -3,7 +3,7 @@ import { LIMITS, OUTBREAKS, RESEARCH, SLINGSHOT, SLINGSHOT_UPGRADES, WORKSHOP } 
 import { createMatch } from './match';
 import { choosesCards, ownedCards } from './cards';
 import { doResearch, researchBlocker, type ResearchId } from './research';
-import { availableCards, carriedFeatures } from './rounds';
+import { availableCards, carriedFeatures } from './unlocks';
 import { ownedSoFar } from './route';
 import { slingshotStats } from './slingshot';
 import {

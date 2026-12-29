@@ -17,7 +17,7 @@ import {
 } from './devices';
 import { cardPlay, createMatch, createPlant, plantAt, type MatchState, type Sown } from './match';
 import { iceWallBlocker, powerBlocker, powerCharges, powersFromParam, relocateBlocker, type CarriedPower } from './powers';
-import { carriedFeatures } from './rounds';
+import { carriedFeatures } from './unlocks';
 import { findStatue, landStatue } from './statue';
 
 /**

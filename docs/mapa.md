@@ -213,6 +213,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `doorFight.ts`: La pelea de Nimda, el de las Mil Puertas, jefe del brote 9 (T-094): cinco puertas, una por carril, que se cierran una a una, y al final sale a pie.
 - `doors.ts`: Las puertas en el cesped, el rasgo del brote 9 (T-093): donde se marcan, donde se abren, quien sale por ellas y como se cierran.
 - `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
+- `enemyStats.ts`: Los tipos de enemigo y sus numeros: medidas, fuerza por nivel, dano, vida y moneda.
 - `finds.ts`: Lo que se encuentra fuera al ganar un brote (T-076): supervivientes y, con los exploradores del Refugio, mas semillas.
 - `friendsHelp.ts`: La ayuda de Patty y Boxer (0.30.3): quien pierde `FRIENDS_HELP.losses` veces seguidas el mismo brote, sin haberlo vencido nunca, recibe de ellos semillas y, con el Taller de Ada abierto, engranajes.
 - `gadgets.ts`: Los artilugios (T-064, ADR-0030): lo que Ada fabrica sin un solo chip y se monta en una casilla, como se siembra una planta.
@@ -221,7 +222,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `infusion.ts`: Lo que dejan el fuego y el hielo al dar a un enemigo (T-004, T-005): la quemadura y la ralentizacion de cada semilla infundida y de cada mina, y como se suman al llegar (T-084: por partes, hasta la entera).
 - `lanePath.ts`: Lo sembrado en el camino de un carril (T-024): escudos, ondas, saltos, escupitajos y mordiscos.
 - `levels.ts`: Regla de los niveles (T-035): todo lo que tiene nivel (disparadoras, enemigos, poderes y el nivel base) da premio cada `LEVEL_MILESTONES.every` niveles.
-- `match.ts`: Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`), `playCard`, infundir, fusionar, subir de nivel, arrancar (`uprootSown`) y cobrar (`earn`).
+- `match.ts`: Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`), `playCard` (sembrar e infundir desde la bandeja) y cobrar (`earn`).
 - `melissaFight.ts`: La pelea a saltos de Melissa, la Mensajera (T-065, ML-10, Carmine, 13 dic 2026).
 - `morrisRetreat.ts`: La retirada de Morris (T-051, RT-01 a RT-07): al quedarle poca vida se da la vuelta, retrocede, cambia de carril bajo tierra y sale curado y con prisa.
 - `nap.ts`: Dormir lo que dispara (T-110): el disparo de Blaster (`roofFight.ts`) duerme lo que dispara (disparadora, ballesta o Tirachinas) lo que diga `napLength`.
@@ -246,11 +247,13 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `slingshotUpgrades.ts`: Conseguir y mejorar el Tirachinas en la mesa de investigacion (T-113).
 - `smelter.ts`: Las reglas de Chernobyl, el Fundidor, jefe del brote 7 (T-080): su camino, su fila con la guardia, lo que funde y la escoria.
 - `snipe.ts`: El disparo que elige blanco (T-108): a que casilla apunta, quien lo para y el paso de Spotter, que apunta y dispara.
+- `sownActions.ts`: Lo que el jugador hace con lo ya sembrado: infundir arrastrando, fusionar, subir de nivel y arrancar.
 - `speed.ts`: Velocidad del juego (T-048, ADR-0008).
 - `statue.ts`: Las reglas de ronda de los jefes que esperan en el tablero desde la ronda 1, puras (T-056: la estatua de Michelangelo; T-065: Melissa tras su escudo).
 - `statueTopple.ts`: Lo que pasa cuando un jefe dormido en el tablero se vacia (T-056, MI-03: la estatua de Michelangelo; T-065, ML-05: el escudo de Melissa): vuelve lleno, con un poco mas por cada pieza que dispara, y paga.
 - `throttle.ts`: A toda marcha (T-106, Carmine, 25 dic 2026): el poder que se investiga en la mesa de Patty y Ada (`RESEARCH`, cinco niveles, semillas y engranajes) y se lleva al brote como un invento.
 - `tide.ts`: La marea de Code Red, la Marea Roja, jefe del brote 8 (T-089): cuando sube, cuando baja, las oleadas que trae y lo que apaga al bajar.
+- `unlocks.ts`: Lo desbloqueado en cada ronda, con lo que se trae de otros brotes, el tope de nivel y quien presenta lo nuevo.
 - `variants.ts`: Tropas que vuelven en otro brote (T-041).
 - `workshop.ts`: El Taller de Ada (T-073, ADR-0031): las mejoras de los artilugios, que se pagan con engranajes (`gears.ts`) y valen para siempre.
 
@@ -267,12 +270,15 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `bossStages.ts`: Los jefes que ponen algo suyo en el tablero (T-089): `BossStages` los junta para que la escena les pase el estado y los eventos.
 - `cellTexts.ts`: Lo que dice una casilla especial, fundida o con una puerta abierta, al apuntarla (T-080, T-093).
 - `coins.ts`: Monedas del tablero (`CoinDrops`, T-010, T-013): la del suelo que se recoge, la que vuela sola al saldo y su pista.
+- `debugKeys.ts`: Atajos de teclado del tablero, solo en desarrollo (T-116, antes en `BoardScene.ts`): prueba de rendimiento, saltar de ronda, moneda y soltar tropas (`bindDebugKeys`).
 - `deviceStage.ts`: Los ingenios de Ada en la escena del tablero (T-081): apuntarlos, usarlos y llevar sus vistas.
 - `doorStage.ts`: Las puertas en el cesped en la escena del tablero (T-093): `DoorStage` las lleva del estado a la pantalla, una vista por carril.
+- `dropTexts.ts`: Lo que dice el rotulo al llevar algo en la mano sobre una disparadora: que pasara al soltarlo o por que no se puede (T-116, antes en `BoardScene.ts`).
 - `gadgetStage.ts`: Los artilugios en la escena del tablero (T-111; la ballesta, antes en `BoardScene.ts`): `GadgetStage` lleva las vistas de los montados y lo que lanzan, virotes y vainas.
 - `hud.ts`: Lo que la escena del tablero cuenta al HUD (T-059, antes en `BoardScene.ts`): la ronda (`roundInfo`), la barra del jefe (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`).
 - `info.ts`: Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
 - `look.ts`: Aspecto y ritmo del tablero (`LOOK`), atajos de desarrollo (`DEBUG`) y prueba de rendimiento (`STRESS`).
+- `matchEnd.ts`: El final de la partida en la escena del tablero (`MatchEnd`; T-116, antes en `BoardScene.ts`): derrota y victoria.
 - `napStage.ts`: Lo que duerme, en la escena del tablero (T-110): `NapStage` lo lleva del estado (`napLeft`, `core/nap.ts`) a la pantalla, tambien al cargar la partida: su burbuja (`NapView`) y la postura de la planta o de la ballesta.
 - `noticeCards.ts`: El aviso de la ronda sin lo que pide una carta que la partida no lleva (T-112): el jugador eligio dejarla y el juego no se la recuerda.
 - `plantPanel.ts`: Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`): la disparadora con su nivel y lo que cuesta subirla, el muro que se puede arrancar (T-046) o un artilugio (T-064, T-111), que no sube y se desmonta.
@@ -636,6 +642,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `hudFit.ts`: Si la ronda cabe en la primera fila del HUD, entre la bandeja y los marcadores (vidas, saldo, velocidad y pausa).
 - `keyboardArea.ts`: El teclado en pantalla (T-033).
 - `levelPanelPlace.ts`: Donde va el panel de nivel (`placeLevelPanel`): elige el lado de la planta (`PanelSide`) donde cabe sin salirse de la pagina ni tapar lo importante, en coordenadas de pagina (`PageRect`), con su flechita (`PANEL_ARROW`).
+- `matchKit.ts`: Lo que lleva una partida nueva: lo que tiene el jugador en su progreso o, en desarrollo, lo que digan los atajos de la direccion.
 - `outbreakName.ts`: Nombre del jefe del brote, en el idioma de `t`: el del enemigo que es su jefe o, si el brote esta en preparacion y su jefe aun no es un enemigo del juego (T-024), el de `outbreak.comingBoss`.
 - `playerCards.ts`: Lo que la pantalla de jugadores cuenta de cada uno (T-034, `PlayerCard`, `describePlayer`): su perfil, su progreso, su partida a medias y si vio algun tour, y las lineas de lo que perderia al borrarlo (`lostLines`).
 - `routeLayout.ts`: Donde va cada lugar de la ruta de brotes (T-019) dentro del mapa, en pixeles CSS.
@@ -646,6 +653,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `useKeyboardArea.ts`: El trozo de la ventana que se ve con el teclado en pantalla abierto, o null sin teclado (T-033, `keyboardArea`).
 - `useLabActions.ts`: Lo que el jugador hace en el Laboratorio de Patty, en el Taller de Ada y en el Refugio (`useLabActions`).
 - `useLandscapeOnly.ts`: Pantalla tactil en vertical (ADR-0011): un movil o una tableta de pie.
+- `useMatchHud.ts`: Lo que la partida cuenta al HUD, escuchado del `EventBus` (`useMatchHud`), con la pausa y la velocidad del juego.
 - `useMusic.ts`: Musica de fondo (T-015): le cuenta al motor donde esta el jugador.
 - `usePwa.ts`: El juego instalable en React (T-029, ADR-0021): `useInstallOffer` dice que boton de instalar toca y `useUpdateWhenIdle` aplica una version nueva cuando el jugador esta en la portada y sin escribir.
 - `useResearchArt.ts`: Pide a la portada las fotos de la mesa de investigacion (`useResearchArt`): las de las pasivas y la del Tirachinas con las mejoras del jugador (T-113).

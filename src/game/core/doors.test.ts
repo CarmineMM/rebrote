@@ -5,7 +5,8 @@ import type { Cell } from './board';
 import { stepCombat } from './combat';
 import { caltropsBlocker, caltropsCells } from './devices';
 import { doorCell, doorCells, doorExit, drawDoors, groupLanes, isDoorList, isDoorOpen, type Door } from './doors';
-import { cardPlay, createMatch, playCard, uprootSown, type MatchState } from './match';
+import { cardPlay, createMatch, playCard, type MatchState } from './match';
+import { uprootSown } from './sownActions';
 import { grenadeBlocker, iceWallBlocker, relocateBlocker, relocatePlant, relocateTargets, throwGrenade } from './powers';
 import { roundScript, stepRound, type RoundEvent, type RoundStep } from './rounds';
 

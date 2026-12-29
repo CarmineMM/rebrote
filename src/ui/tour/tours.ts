@@ -6,7 +6,8 @@
  * `TOUR_OF_FEATURE` y cada poder (T-021, `PowerId`), en `TOUR_OF_POWER` (si se anade uno sin tour, no compila).
  */
 import type { OutbreakId } from '../../game/core/outbreaks';
-import { newFeaturesAt, type Feature } from '../../game/core/rounds';
+import type { Feature } from '../../game/core/rounds';
+import { newFeaturesAt } from '../../game/core/unlocks';
 import type { CardId } from '../../game/core/match';
 import type { PowerId } from '../../game/core/powers';
 import type { PagePoint, PlayerAction, TourAreaId, TourBoard, TourSpotId } from '../../game/EventBus';

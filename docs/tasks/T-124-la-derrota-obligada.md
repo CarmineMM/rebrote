@@ -13,7 +13,7 @@ La primera vez que se juega el brote 12 se pierde, sí o sí. No es trampa: Slam
 
 Hoy (comprobado el 28 dic 2026, en 0.44.0):
 
-- Una derrota pasa siempre por `enterDefeat` (`src/game/scenes/BoardScene.ts:1339`) y `settle` (`:1401`), que cobra, apunta el regalo de consuelo y la ayuda de Patty y Boxer, y borra la partida guardada.
+- Una derrota pasa siempre por `MatchEnd.defeat` (`src/game/scenes/board/matchEnd.ts:60`) y `settle` (`:109`), que cobra, apunta el regalo de consuelo y la ayuda de Patty y Boxer, y borra la partida guardada.
 - El guion de cada ronda sale de `roundScript(brote, ronda)`, que solo sabe del brote y de la ronda, no de si es el primer intento. Lo usan muchas reglas.
 - **Lo que abre algo al verse una viñeta ya existe:** al ver "Ada confía", `recordStory` abre el Refugio (`src/game/progress.ts:190`). La lista de lo visto, `Progress.story`, guarda nombres: uno nuevo no cambia su forma.
 - Una secuencia se apunta al acabarla o saltarla, no al empezar (`src/ui/story/useStory.ts`).

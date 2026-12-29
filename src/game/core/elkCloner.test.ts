@@ -21,7 +21,8 @@ import {
   type Enemy,
 } from './combat';
 import { createMatch, createMine, createPlant, createWall, sownAt, type MatchState, type Sown } from './match';
-import { bossFirstSeenRound, bossRoundIndex, isBossPreparing, isBossRound, levelCapAt, roundScript, roundThreat, stepRound } from './rounds';
+import { bossFirstSeenRound, bossRoundIndex, isBossPreparing, isBossRound, roundScript, roundThreat, stepRound } from './rounds';
+import { levelCapAt } from './unlocks';
 import { OUTBREAKS } from '../config/balance';
 import { isOutbreakOpen, isOutbreakReady, outbreakOfBoss, outbreakScript, roundCount } from './outbreaks';
 import { createShooter, infuse, plantMaxHp } from './plants';

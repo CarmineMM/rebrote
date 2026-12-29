@@ -16,7 +16,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 - El panel de antes del brote es `Loadout` (`src/ui/greenhouse/Loadout.tsx`). Se elige con más de 5 cartas (`choosesCards`, `src/game/core/cards.ts:53`) y caben 5 (`LIMITS.maxCards`, `src/game/config/balance/match.ts:26`).
 - **Una carta que el jugador aún no tiene va siempre en la partida, encima de las elegidas** (`matchCards`, `cards.ts:94`). Con el brote 12 tal cual, la bandeja saldría con 7 cartas. El candado también arregla esto.
 - Lo elegido se recuerda en el hueco `cartas` del perfil (`src/game/cardChoice.ts`).
-- Los poderes que se llevan salen del progreso (`carriedLoadout`, `src/game/core/shop.ts:166`) y se pasan a la partida en `src/App.tsx:439`.
+- Los poderes que se llevan salen del progreso (`carriedLoadout`, `src/game/core/shop.ts:166`) y se pasan a la partida en `src/ui/matchKit.ts:61`.
 - La norma de T-112 es que ninguna carta es obligatoria (EC-01).
 - El Tirachinas se hace y se mejora en su hoja de la mesa (`src/ui/SlingshotSheet.tsx`). Hacerlo cuesta 12.000 semillas y 300 engranajes.
 

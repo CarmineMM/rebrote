@@ -21,17 +21,13 @@ import { lastOutbreak, ownedSoFar, readyOutbreaks, routeStops } from './route';
 import {
   bossFirstSeenRound,
   bossRoundIndex,
-  carriedFeatures,
   createRound,
   isBossPreparing,
-  levelCapAt,
-  newFeaturesAt,
   roundScript,
-  roundUnlocks,
   stepRound,
-  unlockedAt,
   type RoundEvent,
 } from './rounds';
+import { carriedFeatures, levelCapAt, newFeaturesAt, roundUnlocks, unlockedAt } from './unlocks';
 import { landingLanes, SLEEPERS } from './sleepers';
 import { chooseLanding, findStatue, landStatue, statueBlocks, statueCell, statueColumnAt, wakeStatue } from './statue';
 import { refilledMaxHp } from './statueTopple';

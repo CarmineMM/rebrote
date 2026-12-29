@@ -5,7 +5,8 @@ import type { Cell } from './board';
 import { enemyMaxHp, isBoss, isEnraged, spawnEnemy, stepCombat, type CombatEvent, type Enemy } from './combat';
 import { coverGap } from './cover';
 import { createCrossbow } from './gadgets';
-import { cardPlay, createMatch, createMine, createPlant, uprootRefund, uprootSown, type MatchState, type Sown } from './match';
+import { cardPlay, createMatch, createMine, createPlant, type MatchState, type Sown } from './match';
+import { uprootRefund, uprootSown } from './sownActions';
 import { grenadeBlocker, iceWallBlocker, powerCharges, relocateBlocker, relocatePlant, relocateTargets } from './powers';
 import { decidePath, glowEtaMs, glowingCell, guardOf, guardX, isMolten, laneOf, meltDps, spawnSmelter, spitTarget, type Smelter } from './smelter';
 

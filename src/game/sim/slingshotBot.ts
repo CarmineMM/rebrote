@@ -9,7 +9,7 @@ import { BOARD } from '../config/balance';
 import type { Cell } from '../core/board';
 import { cardPlay, playCard, slingshotAt, sownAt, type MatchState } from '../core/match';
 import type { GadgetKind } from '../core/gadgets';
-import { isUnlocked } from '../core/rounds';
+import { isUnlocked } from '../core/unlocks';
 import type { ElementType } from '../core/plants';
 
 /** Ronda desde la que lo monta, desde 0. */

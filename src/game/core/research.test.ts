@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { OUTBREAKS, RESEARCH, SHOOTER } from '../config/balance';
 import { ACTS } from './acts';
 import type { Cell } from './board';
-import { cardPlay, createMatch, createMine, createPlant, createWall, fusePlants, infuseWithElement, levelUpOffer, levelUpPlant, playCard, plantAt, type Plant, type Sown } from './match';
+import { cardPlay, createMatch, createMine, createPlant, createWall, playCard, plantAt, type Plant, type Sown } from './match';
+import { fusePlants, infuseWithElement, levelUpOffer, levelUpPlant } from './sownActions';
 import { outbreakScript, roundCount } from './outbreaks';
 import { plantMaxHp } from './plants';
 import {
@@ -25,7 +26,7 @@ import {
   type ResearchId,
   type ResearchWallet,
 } from './research';
-import { levelCap, matchUnlocks, roundUnlocks } from './rounds';
+import { levelCap, matchUnlocks, roundUnlocks } from './unlocks';
 
 /**
  * Investigaciones (T-083, Carmine, 16 dic 2026): la mesa de Patty y Ada se abre al vencer a Melissa, y `level10` sube el

@@ -4,7 +4,8 @@ import type { EnemyKind } from './combat';
 import { createMatch } from './match';
 import { belowStartingFloor, isOutbreakOpen, isOutbreakReady, outbreakFromParam, outbreakNumber, outbreakScript, roundCount } from './outbreaks';
 import { lastOutbreak, reachedEnd, routeStops } from './route';
-import { bossFirstSeenRound, bossRoundIndex, carriedFeatures, newFeaturesAt, roundHaste, roundThreat, stepRound, unlockedAt } from './rounds';
+import { bossFirstSeenRound, bossRoundIndex, roundHaste, roundThreat, stepRound } from './rounds';
+import { carriedFeatures, newFeaturesAt, unlockedAt } from './unlocks';
 import { troopVariant } from './variants';
 
 /**

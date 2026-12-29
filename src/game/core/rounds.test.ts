@@ -2,32 +2,35 @@ import { describe, expect, it } from 'vitest';
 import { BOARD, COSTS, CREEPER, ENEMIES, ENEMY_LEVELS, LIVES, MELISSA, OUTBREAKS, ROUND_PREP, SEEDS } from '../config/balance';
 import type { Cell } from './board';
 import { enemyMaxHp, spawnEnemy, stepCombat } from './combat';
-import { cardPlay, createMatch, createPlant, fusionBlocker, fusionTargets, levelUpOffer, playCard, type MatchState } from './match';
+import { cardPlay, createMatch, createPlant, playCard, type MatchState } from './match';
+import { fusionBlocker, fusionTargets, levelUpOffer } from './sownActions';
 import { outbreakScript, roundCount, type OutbreakId } from './outbreaks';
 import {
-  availableCards,
   bossFirstSeenRound,
   bossRoundIndex,
-  carriedFeatures,
   createRound,
-  infusableElements,
   isBossPreparing,
   isBossRound,
-  isUnlocked,
   isWon,
-  levelCapAt,
-  levelCapRaisedAfter,
   roundHaste,
   roundScript,
-  roundUnlocks,
   startAttack,
-  unlockPresenter,
   stepRound,
-  unlockRound,
-  unlockedAt,
   type Feature,
   type RoundEvent,
 } from './rounds';
+import {
+  availableCards,
+  carriedFeatures,
+  infusableElements,
+  isUnlocked,
+  levelCapAt,
+  levelCapRaisedAfter,
+  roundUnlocks,
+  unlockPresenter,
+  unlockRound,
+  unlockedAt,
+} from './unlocks';
 
 /** El brote 1, el de Creeper (T-018): estas reglas son las suyas. Los demas brotes se prueban en `outbreaks.test.ts`. */
 const OUTBREAK_1: OutbreakId = 'creeper';

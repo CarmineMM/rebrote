@@ -7,7 +7,8 @@
 import { BOARD, COSTS, SHIELD } from '../config/balance';
 import type { Cell } from '../core/board';
 import type { Enemy } from '../core/combat';
-import { sownAt, uprootRefund, uprootSown, type MatchState } from '../core/match';
+import { sownAt, type MatchState } from '../core/match';
+import { uprootRefund, uprootSown } from '../core/sownActions';
 import { glowEtaMs, glowingCell, isMolten } from '../core/smelter';
 
 /**

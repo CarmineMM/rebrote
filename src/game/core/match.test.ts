@@ -7,17 +7,7 @@ import {
   createPlant,
   createMine,
   earn,
-  fusePlants,
-  fusedPlant,
-  fusionBlocker,
-  fusionTargets,
-  infuseWithElement,
-  levelUpOffer,
-  levelUpPlant,
   mineAt,
-  elementDragBlocker,
-  elementInfusion,
-  elementInfusionTargets,
   plantAt,
   playCard,
   cardPlay,
@@ -27,6 +17,18 @@ import {
   type MatchState,
   type Plant,
 } from './match';
+import {
+  fusePlants,
+  fusedPlant,
+  fusionBlocker,
+  fusionTargets,
+  infuseWithElement,
+  levelUpOffer,
+  levelUpPlant,
+  elementDragBlocker,
+  elementInfusion,
+  elementInfusionTargets,
+} from './sownActions';
 import { FIRST_OUTBREAK, outbreakScript, roundCount } from './outbreaks';
 import { createShooter, infusionCost, plantMaxHp, type Shooter } from './plants';
 import { NO_BASE_LEVEL } from './baseLevel';

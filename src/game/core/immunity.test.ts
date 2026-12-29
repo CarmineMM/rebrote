@@ -7,7 +7,7 @@ import { createMine, createMatch, type MatchState, type Sown } from './match';
 import type { OutbreakId } from './outbreaks';
 import { createShooter, type MineElement, type Shooter } from './plants';
 import { createIceBlock } from './powers';
-import { carriedFeatures } from './rounds';
+import { carriedFeatures } from './unlocks';
 
 /**
  * Inmunidad a efectos (T-088; IE-01 a IE-05 cerradas por Carmine el 23 dic 2026): en el brote 8 el hielo hace su dano y no frena a

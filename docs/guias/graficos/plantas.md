@@ -6,7 +6,7 @@ Las referencias a "sección N" son a la numeración de antes de partir la guía 
 
 ## 6. Arrastrar y fusionar (T-006), o infundir con una mina (T-009)
 
-- **Las reglas son de core.** Qué plantas sirven de destino (`fusionTargets`), por qué no se puede (`fusionBlocker`), cómo queda la planta (`fusedPlant`) y la fusión (`fusePlants`) están en `src/game/core/match.ts`. La escena solo lleva el puntero, pinta y anima.
+- **Las reglas son de core.** Qué plantas sirven de destino (`fusionTargets`), por qué no se puede (`fusionBlocker`), cómo queda la planta (`fusedPlant`) y la fusión (`fusePlants`) están en `src/game/core/sownActions.ts`. La escena solo lleva el puntero, pinta y anima.
 - **Mientras se arrastra, el combate sigue.** La planta arrastrada sigue en su casilla: dispara y la muerden. Se ve medio transparente (`PLANT_LOOK.liftedAlpha`).
 - **La planta en la mano:**
   - Flota `DRAG_LOOK.lift` sobre el suelo, lo bastante para no tapar a la planta de destino.
@@ -85,7 +85,7 @@ Las referencias a "sección N" son a la numeración de antes de partir la guía 
 
 ## 8. Subir de nivel (T-003) y ficha de información (T-010)
 
-- **Las reglas son de core.** Lo que cuesta y si se puede (`levelUpOffer`) y la subida (`levelUpPlant`) están en `src/game/core/match.ts`; el costo y lo que suma cada nivel, en `plants.ts` (`levelUpCost`, `levelBonus`). La escena selecciona, cobra en el acto y anima.
+- **Las reglas son de core.** Lo que cuesta y si se puede (`levelUpOffer`) y la subida (`levelUpPlant`) están en `src/game/core/sownActions.ts`; el costo y lo que suma cada nivel, en `plants.ts` (`levelUpCost`, `levelBonus`). La escena selecciona, cobra en el acto y anima.
 - **Seleccionar:**
   - Un clic sobre una planta sin arrastrarla (el arrastre empieza al moverse, sección 6). Otro clic sobre ella la deselecciona y un clic sobre otra la cambia.
   - Se cierra al hacer clic fuera de las plantas, con Esc o clic derecho, al tomar una carta, al empezar a arrastrar, si la planta muere y al perder.

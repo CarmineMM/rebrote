@@ -9,12 +9,6 @@ import {
   createMine,
   createPlant,
   createWall,
-  elementDragBlocker,
-  elementInfusion,
-  elementInfusionTargets,
-  fusePlants,
-  fusionBlocker,
-  infuseWithElement,
   plantAt,
   playCard,
   sownAt,
@@ -24,20 +18,28 @@ import {
   type MatchState,
   type Sown,
 } from './match';
+import {
+  elementDragBlocker,
+  elementInfusion,
+  elementInfusionTargets,
+  fusePlants,
+  fusionBlocker,
+  infuseWithElement,
+} from './sownActions';
 import { isOutbreakOpen, isOutbreakReady, outbreakFromParam, outbreakScript, roundCount } from './outbreaks';
 import { createShooter, plantMaxHp, type Shooter } from './plants';
+import { roundScript } from './rounds';
 import {
   availableCards,
   carriedFeatures,
   infusableElements,
   isUnlocked,
   newFeaturesAt,
-  roundScript,
   roundUnlocks,
   unlockPresenter,
   unlockRound,
   unlockedAt,
-} from './rounds';
+} from './unlocks';
 import { currentOutbreak, routeStops } from './route';
 
 /**

@@ -13,7 +13,8 @@
 import { OUTBREAKS } from '../config/balance';
 import { ACTS, AI_TOWERS, actOf, reachedAct, type Act, type ActId } from './acts';
 import { FIRST_OUTBREAK, isOutbreakOpen, isOutbreakReady, roundCount, type OutbreakId } from './outbreaks';
-import { levelCapAt, unlockedAt, type Feature } from './rounds';
+import type { Feature } from './rounds';
+import { levelCapAt, unlockedAt } from './unlocks';
 
 /** Como esta un brote para el jugador: vencido, abierto (se puede jugar y aun no se vencio) o cerrado. */
 export type OutbreakStanding = 'defeated' | 'open' | 'locked';

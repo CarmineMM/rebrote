@@ -13,8 +13,8 @@ Hasta hoy todo lo que ataca camina. Dropper cruza el jardín por arriba, suelta 
 
 Hoy (comprobado el 28 dic 2026, en 0.44.0):
 
-- "En el aire" significa a mitad de un salto: `isAirborne` (`src/game/core/combat.ts:495`). Lo que está fuera de alcance pasa por `isOutOfReach` (`combat.ts:508`), y lo miran las semillas, los virotes, las vainas, las minas, la granada, la rueda y los abrojos.
-- Las tropas están en `ENEMIES` (`src/game/config/balance/enemies.ts`), y el tipo, `EnemyKind`, sale de ahí (`combat.ts:42`).
+- "En el aire" significa a mitad de un salto: `isAirborne` (`src/game/core/combat.ts:386`). Lo que está fuera de alcance pasa por `isOutOfReach` (`combat.ts:399`), y lo miran las semillas, los virotes, las vainas, las minas, la granada, la rueda y los abrojos.
+- Las tropas están en `ENEMIES` (`src/game/config/balance/enemies.ts`), y el tipo, `EnemyKind`, sale de ahí (`enemyStats.ts:12`).
 - Todo enemigo vivo cuenta para acabar la ronda, y el que sale por la izquierda quita una vida.
 - Una tropa que no sale en ningún guion va en "Sin brote" en el catálogo (`waitingTroops`, `src/dev/catalog/roster.ts:126`).
 - Un ataque que cae en una casilla con aviso ya existe: la gota de Chernobyl (`spitTarget` y `meltCell`, `src/game/core/smelter.ts:232` y `245`).

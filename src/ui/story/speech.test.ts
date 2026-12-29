@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FIRST_OUTBREAK, roundCount } from '../../game/core/outbreaks';
-import { roundUnlocks } from '../../game/core/rounds';
+import { roundUnlocks } from '../../game/core/unlocks';
 import { LANGUAGES, text } from '../../i18n';
 import { unlockSpeech } from './speech';
 

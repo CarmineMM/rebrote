@@ -14,11 +14,12 @@ import {
   sanitizeBaseLevel,
   type BaseLevelWallet,
 } from './baseLevel';
-import { createMatch, fusePlants, levelUpOffer, levelUpPlant, playCard, plantAt, cardPlay, type MatchState } from './match';
+import { createMatch, playCard, plantAt, cardPlay, type MatchState } from './match';
+import { fusePlants, levelUpOffer, levelUpPlant } from './sownActions';
 import { roundCount, type OutbreakId } from './outbreaks';
 import { infusionCost, levelBonus, levelUpCost } from './plants';
 import { researchLevelCap, type ResearchId } from './research';
-import { levelCapAt } from './rounds';
+import { levelCapAt } from './unlocks';
 import { upgradeCost } from './shop';
 
 /**

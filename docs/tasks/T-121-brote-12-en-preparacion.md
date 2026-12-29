@@ -15,7 +15,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 
 - Los brotes están en `OUTBREAKS` (`src/game/config/balance/outbreaks.ts`) y sus nombres en `OutbreakId` (`src/game/core/outbreaks.ts`). Con `boss: null` está en preparación y se juega con `?brote=12`.
 - Los guiones de la ciudad usan `street` (`src/game/config/balance/cityRounds.ts`), que pone el Brick siempre cuatro niveles por encima. **Aquí no vale:** saldrían Bricks de nivel 15 a 17, y el tope es 13.
-- Una oleada puede correr más (`haste` en `RoundGroup`, `src/game/core/rounds.ts:110`).
+- Una oleada puede correr más (`haste` en `RoundGroup`, `src/game/core/rounds.ts:106`).
 - Las tropas que vuelven llevan el color del brote (`recruits` y `VARIANT_TINTS`, `src/game/view/troopTint.ts:267`; ADR-0024).
 - Las copias de un Copycat salen con su mismo nivel si la ronda no dice otra cosa (`copyLevels`).
 - El aura de nivel ya tiene oro del 10 al 14 (T-030). Hasta hoy ninguna tropa pasaba del 9.

@@ -2,11 +2,24 @@
  * Combate como simulacion pura por pasos (ADR-0008). `stepCombat` avanza la partida un trozo de tiempo
  * y cuenta lo que paso; la escena solo pinta el estado y anima los eventos. Todo en casillas y milisegundos.
  */
-import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, ENEMY_LEVELS, ENEMY_POWER, HOP, ICE, MICHELANGELO, MINE, MORRIS, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
+import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, HOP, ICE, MICHELANGELO, MINE, MORRIS, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
 import type { Cell } from './board';
 import type { MatchState, Mine, Sown } from './match';
 import { fireRateMultiplier, impactMultiplier, plantMaxHp, type MineElement, type Shooter } from './plants';
-import { compoundGrowth } from './levels';
+import {
+  enemyDamage,
+  enemyFront,
+  enemyMaxHp,
+  enemyPower,
+  enemyReach,
+  isBoss,
+  leavesClone,
+  poemDamage,
+  rollEnemyLevel,
+  slamDamage,
+  verseDamage,
+  type EnemyKind,
+} from './enemyStats';
 import { boltPierces, boltReach, createBolt, crossbowStats, gadgetMaxHp, isGadget, movedBolt, type Bolt } from './gadgets';
 import { flyPods, launchPods } from './pods';
 import { bittenColumn, firstSownInPath, hopLanding, isShield, rangedColumn, waveReach } from './lanePath';
@@ -35,24 +48,10 @@ import { bulletEffect, mineBlast, type Burn, type BulletEffect, type Slow } from
 
 export { bulletEffect, mineBlast, refreshBurn, refreshSlow, type Burn, type BulletEffect, type Slow } from './infusion';
 
+export * from './enemyStats';
 export { hopLanding, isShield, waveReach } from './lanePath';
 export { nextOverload, overloadCount, overloadFill, overloadHaste } from './overload';
 export { isAsleep, type Statue } from './sleepers';
-
-export type EnemyKind = keyof typeof ENEMIES;
-
-/**
- * Jefes (T-008, T-026, T-039, T-042, T-056, T-065, T-080, T-089, T-094, T-101 y T-110): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
- * jardin se pierde la partida y, al caer, caen con ellos todos los demas, sin copias, y sus versos en vuelo se deshacen.
- */
-export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser' | 'blaster';
-
-export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed', 'nimda', 'sasser', 'blaster'];
-
-/** ¿Es el jefe de un brote? */
-export function isBoss(kind: EnemyKind): kind is BossKind {
-  return (BOSS_KINDS as readonly EnemyKind[]).includes(kind);
-}
 
 /**
  * Salto de carril del Creeper (T-008). Primero se agacha en su carril (`crouch`: el aviso, con el destino marcado) y
@@ -257,40 +256,6 @@ export function fireIntervalMs(shooter: Shooter): number {
   return SHOOTER.fireIntervalMs / fireRateMultiplier(shooter);
 }
 
-/** Lo que mide una copia respecto a su tipo (T-025): su cuerpo y su alcance encogen con ella. */
-const sizeOf = (enemy: Pick<Enemy, 'clone'>): number => (enemy.clone ? CLONE.size : 1);
-
-/** Del centro del enemigo a su hocico: el de su tipo, o menos si es una copia (T-025). */
-export function enemyHalfLength(enemy: Pick<Enemy, 'kind' | 'clone'>): number {
-  return ENEMIES[enemy.kind].halfLength * sizeOf(enemy);
-}
-
-/** Hocico del enemigo: lo primero que encuentra una bala. */
-export function enemyFront(enemy: Enemy): number {
-  return enemy.x - enemyHalfLength(enemy);
-}
-
-/**
- * Distancia de su centro al de la planta a la que empieza a morder. La copia (T-025), mas corta, se acerca lo que le falta
- * de hocico: muerde con la boca donde la pondria su tipo.
- */
-export function enemyReach(enemy: Pick<Enemy, 'kind' | 'clone'>): number {
-  const stats = ENEMIES[enemy.kind];
-  if (stats.attack !== 'bite' && stats.attack !== 'recite') return 0;
-  return stats.reach - (stats.halfLength - enemyHalfLength(enemy));
-}
-
-/** ¿Deja una copia al caer (T-025, F-01)? Las tropas del brote 2, una sola vez: la copia ya no deja otra. */
-export function leavesClone(enemy: Pick<Enemy, 'kind' | 'clone'>): boolean {
-  return !enemy.clone && (CLONE.kinds as readonly EnemyKind[]).includes(enemy.kind);
-}
-
-/** Moneda que da al caer (T-009, P-03): la de su tipo, o la de una copia (T-025). Quien ya se levanto en un reinicio (T-100, RE-03), nada. */
-export function enemyReward(enemy: Pick<Enemy, 'kind' | 'clone'> & { readonly risen?: boolean }): number {
-  if (enemy.risen) return 0;
-  return enemy.clone ? CLONE.reward : ENEMIES[enemy.kind].reward;
-}
-
 /** Se pierde al quedarse sin vidas (D-07, provisional). Sin vidas, el combate no avanza. */
 export function isDefeated(state: MatchState): boolean {
   return state.lives <= 0;
@@ -299,64 +264,6 @@ export function isDefeated(state: MatchState): boolean {
 /** Evento de un enemigo que se quedo sin vida. */
 function killed(e: Enemy): CombatEvent {
   return { type: 'enemyKilled', enemyId: e.id, kind: e.kind, clone: e.clone, risen: e.risen, at: { x: e.x, y: e.lane + 0.5 } };
-}
-
-/**
- * Lo que multiplica el nivel a la vida y al dano de nivel 1 (T-035): compuesto, un 18,5 % en cada paso de la curva y un 27 %
- * en los que tienen premio (`ENEMY_LEVELS`). Cada nivel vale dos pasos (0.31.5): 1, x1; 2, x1,66; 3, x2,50; 4, x3,52; 5, x5,29.
- * Sin la fuerza de todos (ver `enemyPower`).
- */
-export function enemyLevelFactor(level: number): number {
-  return compoundGrowth(level > 1 ? level * ENEMY_LEVELS.stepsPerLevel : 1, ENEMY_LEVELS.perStep, ENEMY_LEVELS.perMilestone);
-}
-
-/**
- * Lo que multiplica la vida y el dano de la base de su tipo un enemigo de nivel `level`: lo que da el nivel y la fuerza de
- * todos (T-010). Nivel 1, por 1,1; nivel 3, por 2,75; nivel 5, por 5,82.
- */
-export function enemyPower(level: number): number {
-  return enemyLevelFactor(level) * ENEMY_POWER.base;
-}
-
-/** Nivel que cuenta para su fuerza: el suyo, o 1 un jefe (Creeper, Elk Cloner), que no tiene. */
-function powerLevel(kind: EnemyKind, level: number): number {
-  return isBoss(kind) ? 1 : level;
-}
-
-/**
- * Vida llena de un enemigo de `kind` y nivel `level`, con su fuerza. Un jefe no tiene nivel: la suya por la fuerza de
- * todos. Una copia (`clone`, T-025), `CLONE.hp` de la de su tipo y nivel.
- */
-export function enemyMaxHp(kind: EnemyKind, level = 1, clone = false): number {
-  return ENEMIES[kind].hp * enemyPower(powerLevel(kind, level)) * (clone ? CLONE.hp : 1);
-}
-
-/**
- * Dano de cada mordisco (los que muerden, tambien los jefes), escupitajo (el escupidor), verso (el juglar, T-025) o disparo
- * (Spotter, T-108), con su fuerza. Una copia (T-025) quita `CLONE.damage` de lo de su tipo y nivel. De Elk Cloner (T-026), su mordisco: sus
- * versos, en `verseDamage`, y su poema, en `poemDamage`.
- */
-export function enemyDamage(enemy: Pick<Enemy, 'kind' | 'level'> & { readonly clone?: boolean }): number {
-  const stats = ENEMIES[enemy.kind];
-  const base = stats.attack === 'spit' ? stats.spitDamage : stats.attack === 'verse' ? stats.verseDamage : stats.attack === 'snipe' ? stats.shotDamage : stats.biteDamage;
-  return base * enemyPower(powerLevel(enemy.kind, enemy.level)) * (enemy.clone ? CLONE.damage : 1);
-}
-
-/** Golpe del Creeper al aterrizar de un salto (J-05), con la fuerza de todos (T-010). */
-export function slamDamage(): number {
-  return CREEPER.slamDamage * enemyPower(1);
-}
-
-/** Lo que quita cada verso de quien recita, con su fuerza: el del Minstrel (T-025) o el de Elk Cloner (T-026). 0 si no recita. */
-export function verseDamage(enemy: Pick<Enemy, 'kind' | 'level'> & { readonly clone?: boolean }): number {
-  const stats = ENEMIES[enemy.kind];
-  if (stats.attack !== 'verse' && stats.attack !== 'recite') return 0;
-  return stats.verseDamage * enemyPower(powerLevel(enemy.kind, enemy.level)) * (enemy.clone ? CLONE.damage : 1);
-}
-
-/** Lo que quita el poema entero de Elk Cloner (T-026, L-04) a cada cosa que cruza, con la fuerza de todos (T-010). */
-export function poemDamage(): number {
-  return ELK_CLONER.poemDamage * enemyPower(1);
 }
 
 /** Vida entera de lo sembrado: la de la disparadora con sus canones y su variante, la de la mina, el muro o el hielo (T-021). */
@@ -376,22 +283,6 @@ export function poemHit(sown: Sown, damage: number): number {
   const full = sownFullHp(sown);
   if (sown.hp < full - 1e-6) return damage;
   return Math.max(0, Math.min(damage, sown.hp - full * ELK_CLONER.spareFraction));
-}
-
-/**
- * Nivel al azar segun una tabla de pesos (`ENEMY_LEVELS.tables`, T-009): `random` en [0, 1), como Math.random.
- * Sin tabla, nivel 1.
- */
-export function rollEnemyLevel(table: Readonly<Record<number, number>> | undefined, random: () => number = Math.random): number {
-  if (!table) return 1;
-  const entries = Object.entries(table).map(([level, weight]) => [Number(level), weight] as const);
-  const total = entries.reduce((sum, [, weight]) => sum + weight, 0);
-  let roll = random() * total;
-  for (const [level, weight] of entries) {
-    roll -= weight;
-    if (roll < 0) return level;
-  }
-  return entries[entries.length - 1][0];
 }
 
 /**

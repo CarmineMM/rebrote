@@ -5,7 +5,8 @@ import { actOf } from './acts';
 import { createMatch } from './match';
 import { belowStartingFloor, isOutbreakOpen, isOutbreakReady, outbreakFromParam, outbreakNumber, outbreakScript, roundCount } from './outbreaks';
 import { lastOutbreak, ownedSoFar, readyOutbreaks, routeStops } from './route';
-import { carriedFeatures, isBossPreparing, levelCapAt, newFeaturesAt, roundUnlocks, stepRound, unlockedAt } from './rounds';
+import { isBossPreparing, stepRound } from './rounds';
+import { carriedFeatures, levelCapAt, newFeaturesAt, roundUnlocks, unlockedAt } from './unlocks';
 import { troopHome, troopVariant } from './variants';
 
 /**

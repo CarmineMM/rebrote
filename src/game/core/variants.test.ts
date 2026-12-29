@@ -5,7 +5,8 @@ import { BOSS_KINDS, enemyDamage, enemyFront, enemyMaxHp, enemyReward, isBoss, i
 import { createMatch, type MatchState } from './match';
 import { isOutbreakOpen, isOutbreakReady, outbreakFromParam, outbreakNumber, outbreakScript, outbreaksBefore, type OutbreakId } from './outbreaks';
 import { routeStops } from './route';
-import { carriedFeatures, newFeaturesAt, roundUnlocks, startAttack, stepRound, unlockedAt, type Feature } from './rounds';
+import { startAttack, stepRound, type Feature } from './rounds';
+import { carriedFeatures, newFeaturesAt, roundUnlocks, unlockedAt } from './unlocks';
 import { recruitingOutbreaks, troopHome, troopVariant } from './variants';
 
 /**

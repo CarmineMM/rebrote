@@ -13,7 +13,7 @@ Decidido por Carmine (28 dic 2026), la propuesta A: vuela y cada 8,5 s se lanza 
 
 Hoy (comprobado el 28 dic 2026, en 0.44.0):
 
-- Los jefes están en `BossKind` y `BOSS_KINDS` (`src/game/core/combat.ts:48` y `50`). El catálogo pide su entrada en `BOSS_NUMBERS` y `ENRAGES` (`src/dev/catalog/bosses.tsx`, regla 16).
+- Los jefes están en `BossKind` y `BOSS_KINDS` (`src/game/core/enemyStats.ts:18` y `20`). El catálogo pide su entrada en `BOSS_NUMBERS` y `ENRAGES` (`src/dev/catalog/bosses.tsx`, regla 16).
 - La pelea de cada jefe va en su archivo y se guarda con la partida. El patrón más cercano es `src/game/core/roofFight.ts` (Blaster): tampoco baja al jardín, tiene turnos y refuerzos, y se pierde por las vidas. Su vista, `scenes/board/roofStage.ts`, dentro de `BossStages`.
 - Volar y soltar es de T-117; el paraguas y sus golpes, de T-119.
 - **En cuanto un brote tiene jefe se abre en la ruta** (`isOutbreakReady`, `src/game/core/outbreaks.ts:157`). Al cerrar esta task se podría jugar sin su derrota obligada: no conviene llevar `develop` a `main` hasta T-125.

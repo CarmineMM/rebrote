@@ -5,7 +5,8 @@
  */
 import type { CSSProperties, ReactNode } from 'react';
 import { COSTS, ENEMIES } from '../../game/config/balance';
-import { refundOf, type CardId } from '../../game/core/match';
+import type { CardId } from '../../game/core/match';
+import { refundOf } from '../../game/core/sownActions';
 import type { TourArt, TourArtKey } from '../../game/EventBus';
 import { CardIcon } from '../Card';
 import { HEART_PATH } from '../Lives';

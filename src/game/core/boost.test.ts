@@ -5,7 +5,8 @@ import type { Cell } from './board';
 import { boostAt, longestBoost, wearBoost } from './boost';
 import { bulletDamage, fireIntervalMs, spawnEnemy, stepCombat, type CombatEvent } from './combat';
 import { createCrossbow } from './gadgets';
-import { createMatch, createPlant, fusedPlant, sownAt, type MatchState, type Sown } from './match';
+import { createMatch, createPlant, sownAt, type MatchState, type Sown } from './match';
+import { fusedPlant } from './sownActions';
 import { relocateAt, relocatePlant } from './powers';
 
 /**

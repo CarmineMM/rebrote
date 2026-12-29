@@ -4,18 +4,19 @@
  * escena las llama en cada fotograma y solo avisa por el `EventBus` si cambia lo que dan.
  */
 import { BLASTER, BOARD, BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, MORRIS, OVERLOAD, SASSER } from '../../config/balance';
-import { enemyFullHp, isBoss, isBuried, isEnraged, isHidden, overloadFill, poemWarning, type Enemy } from '../../core/combat';
+import { enemyFullHp, isBoss, isBuried, isEnraged, isHidden, overloadFill, poemWarning, type BossKind, type Enemy } from '../../core/combat';
 import { leftBehind } from '../../core/cards';
 import { doorCloseHp } from '../../core/doorFight';
 import { immunitiesOf } from '../../core/immunity';
 import { isRetreating } from '../../core/morrisRetreat';
 import type { MatchState } from '../../core/match';
 import { isFlying } from '../../core/sleepers';
-import { hasOverload, roundCount } from '../../core/outbreaks';
+import { hasOverload, outbreakScript, roundCount, type OutbreakId } from '../../core/outbreaks';
 import { powerBlocker, type PowerId } from '../../core/powers';
 import { cancelProgress } from '../../core/rebootFight';
 import { fightsFromRoofs } from '../../core/roofFight';
-import { availableCards, bossRoundIndex, broodEveryMs, infusableElements } from '../../core/rounds';
+import { bossRoundIndex, broodEveryMs } from '../../core/rounds';
+import { availableCards, infusableElements } from '../../core/unlocks';
 import type { Tide } from '../../core/tide';
 import type { BossInfo, OverloadInfo, PowerInfo, RoundInfo } from '../../EventBus';
 import { text } from '../../../i18n';
@@ -26,6 +27,11 @@ export const TIDE_STEPS = 20;
 
 /** En cuantos saltos cuenta la barra lo que falta para cancelarle la cuenta a Sasser (T-101). */
 export const CANCEL_STEPS = 24;
+
+/** Jefe de un brote (el de Creeper si el brote aun no tuviera). */
+export function bossKindOf(outbreak: OutbreakId): BossKind {
+  return outbreakScript(outbreak).boss ?? 'creeper';
+}
 
 /** ¿Se perdio por el jefe? Porque cruzo (`crossed`) o, si es Blaster (T-110), que no cruza nunca, porque los suyos cruzaron en su pelea. */
 export function lostToBossOf(match: MatchState, crossed: boolean): boolean {

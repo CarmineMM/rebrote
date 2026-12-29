@@ -15,7 +15,8 @@ import { crossbowAt, iceAt, mineAt, plantAt, slingshotAt, sownAt, wallAt, type M
 import { outbreakScript } from '../../core/outbreaks';
 import { doorOmen } from '../../core/doorFight';
 import { isOnRoofs } from '../../core/roofFight';
-import { infuseFeature, isBossPreparing, isUnlocked, levelCap, roundScript } from '../../core/rounds';
+import { isBossPreparing, roundScript } from '../../core/rounds';
+import { infuseFeature, isUnlocked, levelCap } from '../../core/unlocks';
 import { isEbbing, isLowTide, tideHaste } from '../../core/tide';
 import { troopVariant } from '../../core/variants';
 import { caltropsAt } from '../../core/devices';

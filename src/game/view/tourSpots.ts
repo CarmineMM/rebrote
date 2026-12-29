@@ -7,7 +7,8 @@
  */
 import { BOARD } from '../config/balance';
 import type { Cell } from '../core/board';
-import { cardPlay, crossbowAt, elementDragBlocker, elementInfusionTargets, fusionTargets, mineAt, plantAt, slingshotAt, sownAt, wallAt, type MatchState } from '../core/match';
+import { cardPlay, crossbowAt, mineAt, plantAt, slingshotAt, sownAt, wallAt, type MatchState } from '../core/match';
+import { elementDragBlocker, elementInfusionTargets, fusionTargets } from '../core/sownActions';
 import type { ElementType, MineElement } from '../core/plants';
 import { iceWallCellsIn, relocateTargets } from '../core/powers';
 import { caltropsCells, caltropsTaken } from '../core/devices';

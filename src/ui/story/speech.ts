@@ -4,7 +4,7 @@
  * `src/ui/greenhouse/hosts.ts` (T-074).
  */
 import type { OutbreakId } from '../../game/core/outbreaks';
-import { newFeaturesAt, roundUnlocks, unlockPresenter } from '../../game/core/rounds';
+import { newFeaturesAt, roundUnlocks, unlockPresenter } from '../../game/core/unlocks';
 import type { CharacterId, Expression } from '../../game/view/characters/design';
 import type { Dictionary } from '../../i18n';
 

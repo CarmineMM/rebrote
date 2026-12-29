@@ -16,7 +16,7 @@ import {
 } from './cards';
 import { cardPlay, createMatch, createPlant, type CardId, type MatchState } from './match';
 import type { OutbreakId } from './outbreaks';
-import { availableCards, carriedFeatures, infusableElements, isUnlocked, matchUnlocks } from './rounds';
+import { availableCards, carriedFeatures, infusableElements, isUnlocked, matchUnlocks } from './unlocks';
 import { ownedSoFar } from './route';
 
 /** Las cartas antes de un brote (T-112, EC-01 a EC-06). */

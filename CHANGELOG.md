@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.44.1 | 29 dic 2026 | T-116 | Por dentro, sitio para el brote 12: lo desbloqueado, lo que se hace con lo sembrado, los números de los enemigos, el final de la partida y el estado del HUD van en archivos propios. El juego se comporta igual. |
 | 0.44.0 | 27 dic 2026 | — | El semillero y el banco del taller llegan a seis puestos, y montar puestos cuesta más cuantos más haya: 20, 40, 80 y 140 engranajes. |
 | 0.43.0 | 27 dic 2026 | — | Monedas de inicio llega al nivel 20: del 11 al 19, cada nivel da 200 monedas más al empezar, y el 20, 300, hasta 3100. Cada nivel cuesta lo mismo que los últimos de antes. |
 | 0.42.1 | 27 dic 2026 | — | Ampliar el Refugio a 15 y a 20 pide también engranajes (170 y 260). La investigación de disparadoras hasta el nivel 20 se abre al vencer el brote 15, que aún no existe. |

@@ -1,0 +1,69 @@
+/**
+ * Lo que lleva una partida nueva: lo que tiene el jugador en su progreso o, en desarrollo, lo que digan los atajos de la direccion.
+ *
+ * T-116, antes en `App.tsx`. Los atajos: `?brote=`, `?poderes=`, `?nivelbase=`, `?taller=`, `?tirachinas=` y `?refugio=`.
+ */
+import { newMatchCards } from '../game/cardChoice';
+import { baseLevelFromParam } from '../game/core/baseLevel';
+import { ownedCards } from '../game/core/cards';
+import { outbreakFromParam } from '../game/core/outbreaks';
+import { powersFromParam } from '../game/core/powers';
+import { matchJobs, refugeCountFromParam } from '../game/core/refuge';
+import { ownedSoFar } from '../game/core/route';
+import { carriedLoadout } from '../game/core/shop';
+import { ownsSlingshot } from '../game/core/slingshotUpgrades';
+import { upgradesFromParam } from '../game/core/workshop';
+import type { MatchRequest } from '../game/EventBus';
+import type { Progress } from '../game/progress';
+
+/**
+ * Solo en desarrollo (T-024): con `?brote=2` en la direccion, "Nueva partida" empieza ese brote, tambien uno en
+ * preparacion que la ruta aun no deja elegir (el brote 2 hasta T-026). Con la tecla N se salta a la ronda siguiente.
+ */
+export const DEV_OUTBREAK = import.meta.env.DEV ? outbreakFromParam(new URLSearchParams(window.location.search).get('brote')) : null;
+
+/**
+ * Solo en desarrollo (T-021): con `?poderes=granada,muro:10` en la direccion, las partidas nuevas traen esos poderes, con
+ * ese nivel (T-022; sin el, el 1), o ninguno con `?poderes=` vacio, en vez de los comprados que eligio el jugador.
+ */
+const DEV_POWERS = import.meta.env.DEV ? powersFromParam(new URLSearchParams(window.location.search).get('poderes')) : null;
+
+/**
+ * Solo en desarrollo (T-023): con `?nivelbase=5` en la direccion, las disparadoras de las partidas nuevas nacen en ese
+ * nivel base, en vez del comprado por el jugador.
+ */
+const DEV_BASE_LEVEL = import.meta.env.DEV ? baseLevelFromParam(new URLSearchParams(window.location.search).get('nivelbase')) : null;
+
+/** Solo en desarrollo (T-073): con `?taller=3,5`, las ballestas de las partidas nuevas llevan esos pasos de la cuerda y del virote. */
+const DEV_UPGRADES = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('taller')) : null;
+
+/**
+ * Solo en desarrollo (T-111): con `?tirachinas=2,3`, las partidas nuevas llevan el Tirachinas aunque el jugador no lo tenga, con esos pasos
+ * de la horquilla y de la liana; `?tirachinas=0,0`, sin mejorar.
+ */
+const DEV_SLINGSHOT = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('tirachinas'), 'slingshot') : null;
+
+/** ¿Tiene el Tirachinas? Hecho en la mesa de investigacion (T-113) o, en desarrollo, con `?tirachinas=`. */
+const hasSlingshot = (progress: Progress) => DEV_SLINGSHOT !== null || ownsSlingshot(progress.research);
+/** Las cartas que tiene el jugador (T-112). */
+export const cardsOf = (progress: Progress) => ownedCards(ownedSoFar(progress.defeated).features, hasSlingshot(progress));
+
+/** Solo en desarrollo (T-077): con `?refugio=11`, el Refugio del jugador tiene como poco 11 supervivientes (`devRefuge`). */
+export const DEV_REFUGE = import.meta.env.DEV ? refugeCountFromParam(new URLSearchParams(window.location.search).get('refugio')) : null;
+
+/**
+ * Lo que trae del Invernadero una partida nueva: los poderes comprados que el jugador eligio (T-022), el nivel base (T-023), las mejoras del
+ * Taller (T-073), el Tirachinas (T-113), sus cartas (T-112), el reparto del Refugio (T-075) y lo investigado (T-083). En desarrollo, los
+ * atajos mandan sobre lo suyo.
+ */
+export function newMatchKit(progress: Progress): Omit<MatchRequest, 'outbreak' | 'resume' | 'pendingUnlock'> {
+  return {
+    loadout: DEV_POWERS ?? carriedLoadout(progress),
+    baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel,
+    upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT },
+    slingshot: hasSlingshot(progress),
+    cards: newMatchCards(cardsOf(progress)),
+    jobs: matchJobs(progress.refuge),
+    research: progress.research,
+  };
+}

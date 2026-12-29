@@ -134,7 +134,7 @@ export function nextResearch(research: readonly ResearchId[], track: ResearchTra
 
 /**
  * El tope de nivel que da lo investigado (`level10`, 10; `level15`, 15; `level20`, 20), o 0 sin nada. El de cada ronda nunca baja de el
- * (`levelCap`, en `rounds.ts`), en cualquier brote.
+ * (`levelCap`, en `unlocks.ts`), en cualquier brote.
  */
 export function researchLevelCap(research: readonly ResearchId[]): number {
   const level = researchLevel(research, 'shooters');
