@@ -18,7 +18,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 - Lo elegido se recuerda en el hueco `cartas` del perfil (`src/game/cardChoice.ts`).
 - Los poderes que se llevan salen del progreso (`carriedLoadout`, `src/game/core/shop.ts:166`) y se pasan a la partida en `src/ui/matchKit.ts:61`.
 - La norma de T-112 es que ninguna carta es obligatoria (EC-01).
-- El Tirachinas se hace y se mejora en su hoja de la mesa (`src/ui/SlingshotSheet.tsx`). Hacerlo cuesta 12.000 semillas y 300 engranajes.
+- El Tirachinas se hace y se mejora en su hoja de la mesa (`src/ui/SlingshotSheet.tsx`). Hacerlo cuesta 17.000 semillas y 425 engranajes (0.45.0).
 
 ## 2. Objetivos
 

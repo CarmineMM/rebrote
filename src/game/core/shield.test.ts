@@ -13,11 +13,11 @@ import {
   playCard,
   sownAt,
   sownElement,
-  sownMaxHp,
   wallAt,
   type MatchState,
   type Sown,
 } from './match';
+import { sownMaxHp } from './sownHp';
 import {
   elementDragBlocker,
   elementInfusion,

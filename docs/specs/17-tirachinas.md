@@ -57,9 +57,9 @@ Precios cerrados por Carmine el 26 dic 2026 (TI-06 y TI-07), PROVISIONAL. Cinco 
 | Liana: recarga | 3,2 s | 2,9 s | 2,7 s | 2,5 s | 2,3 s | 2,0 s |
 | Precio, en semillas | | 6000 | 10.000 | 16.000 | 24.000 | 34.000 |
 
-- **Hacerlo:** 12.000 semillas y 300 engranajes. Como las mejoras, el doble que hasta la 0.41.3 (Carmine, 27 dic 2026).
+- **Hacerlo:** 17.000 semillas y 425 engranajes (0.45.0, Carmine, 29 dic 2026; antes, 12.000 y 300), porque recibe las dos investigaciones de vida: la de plantas y la de artilugios (T-128).
 - **Las dos mejoras enteras:** 1700 engranajes y 90.000 semillas. Para comparar, llevar el vivero del 5 al 10 cuesta unas 65.600.
-- **Cuánto se tarda (estimado):** repetir el brote 10, con 4 supervivientes en el semillero y 4 en el banco, da unas 3300 semillas y 100 engranajes. Hacerlo son unas 4 victorias; hacerlo y tenerlo entero, unas 31.
+- **Cuánto se tarda (estimado):** repetir el brote 10, con 4 supervivientes en el semillero y 4 en el banco, da unas 3300 semillas y 100 engranajes. Hacerlo son unas 5 victorias; hacerlo y tenerlo entero, unas 32.
 
 ## Simulación (26 dic 2026)
 

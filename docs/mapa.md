@@ -253,6 +253,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `smelter.ts`: Las reglas de Chernobyl, el Fundidor, jefe del brote 7 (T-080): su camino, su fila con la guardia, lo que funde y la escoria.
 - `snipe.ts`: El disparo que elige blanco (T-108): a que casilla apunta, quien lo para y el paso de Spotter, que apunta y dispara.
 - `sownActions.ts`: Lo que el jugador hace con lo ya sembrado: infundir arrastrando, fusionar, subir de nivel y arrancar.
+- `sownHp.ts`: La vida entera de lo sembrado y lo montado (`sownMaxHp`), con lo que suben las investigaciones de vida (T-128).
 - `speed.ts`: Velocidad del juego (T-048, ADR-0008).
 - `statue.ts`: Las reglas de ronda de los jefes que esperan en el tablero desde la ronda 1, puras (T-056: la estatua de Michelangelo; T-065: Melissa tras su escudo).
 - `statueTopple.ts`: Lo que pasa cuando un jefe dormido en el tablero se vacia (T-056, MI-03: la estatua de Michelangelo; T-065, ML-05: el escudo de Melissa): vuelve lleno, con un poco mas por cada pieza que dispara, y paga.

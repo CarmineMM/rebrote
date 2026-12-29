@@ -13,10 +13,10 @@ import {
   createWall,
   playCard,
   slingshotAt,
-  sownMaxHp,
   type MatchState,
   type Sown,
 } from './match';
+import { sownMaxHp } from './sownHp';
 import {
   elementInfusion,
   fusionBlocker,

@@ -13,10 +13,10 @@ import {
   cardPlay,
   cardTap,
   sownAt,
-  sownMaxHp,
   type MatchState,
   type Plant,
 } from './match';
+import { sownMaxHp } from './sownHp';
 import {
   fusePlants,
   fusedPlant,

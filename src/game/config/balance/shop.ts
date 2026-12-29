@@ -51,6 +51,13 @@ export const BASE_LEVEL = {
 const COINS_STEP = { price: 10_000, after: 'melissa' } as const;
 const LATE_COINS_STEP = { ...COINS_STEP, gears: 300 } as const;
 
+/**
+ * Lo que comparten los niveles de las dos de vida (T-128, Carmine, 29 dic 2026): cada uno cuesta lo mismo y estan desde que se abre la mesa.
+ * Las plantas, con semillas; los artilugios, solo con engranajes, los que valen esas 8000 (10.000 semillas son 300 engranajes).
+ */
+const PLANT_HP_STEP = { price: 8_000, after: 'melissa' } as const;
+const GADGET_HP_STEP = { price: 0, gears: 240, after: 'melissa' } as const;
+
 /** Lo que comparten los niveles de A toda marcha (T-106): estan desde que se abre la mesa. */
 const THROTTLE_STEP = { after: 'melissa' } as const;
 
@@ -79,7 +86,11 @@ const THROTTLE_STEP = { after: 'melissa' } as const;
  * La mochila (T-107, Carmine, 25 dic 2026), otra pasiva: `carry`, cuantos inventos, ingenios y A toda marcha se llevan al brote,
  * en vez de los `POWERS.maxCarried`.
  *
- * El Tirachinas (T-113, TI-06, Carmine, 26 dic 2026; el doble desde el 27 dic 2026): hacerlo. Estaba tapado en la mesa desde T-083 y se destapa al vencer a Sasser. Sus
+ * La vida (T-128, Carmine, 29 dic 2026), dos pasivas mas: `hp`, lo que suma en total cada nivel a la vida entera de lo que se siembra
+ * (`plantHp`: disparadoras, minas y muros) o se monta (`gadgetHp`: ballestas); el Tirachinas recibe las dos (`sownHp.ts`). 200 mas por nivel, y
+ * los cinco de cada una, 40.000 semillas o 1200 engranajes.
+ *
+ * El Tirachinas (T-113, TI-06, Carmine, 26 dic 2026; el doble desde el 27 dic 2026; de 12.000 y 300 a 17.000 y 425 desde T-128, porque recibe las dos investigaciones de vida): hacerlo. Estaba tapado en la mesa desde T-083 y se destapa al vencer a Sasser. Sus
  * mejoras, en `SLINGSHOT_UPGRADES` (`workshop.ts`).
  */
 export const RESEARCH = {
@@ -112,10 +123,20 @@ export const RESEARCH = {
   startCoins20: { ...LATE_COINS_STEP, coins: 3_100, needs: 'startCoins19' },
   backpack1: { price: 8000, after: 'melissa', carry: 3 },
   backpack2: { price: 20_000, gears: 900, after: 'melissa', carry: 4, needs: 'backpack1' },
+  plantHp1: { ...PLANT_HP_STEP, hp: 200 },
+  plantHp2: { ...PLANT_HP_STEP, hp: 400, needs: 'plantHp1' },
+  plantHp3: { ...PLANT_HP_STEP, hp: 600, needs: 'plantHp2' },
+  plantHp4: { ...PLANT_HP_STEP, hp: 800, needs: 'plantHp3' },
+  plantHp5: { ...PLANT_HP_STEP, hp: 1_000, needs: 'plantHp4' },
+  gadgetHp1: { ...GADGET_HP_STEP, hp: 200 },
+  gadgetHp2: { ...GADGET_HP_STEP, hp: 400, needs: 'gadgetHp1' },
+  gadgetHp3: { ...GADGET_HP_STEP, hp: 600, needs: 'gadgetHp2' },
+  gadgetHp4: { ...GADGET_HP_STEP, hp: 800, needs: 'gadgetHp3' },
+  gadgetHp5: { ...GADGET_HP_STEP, hp: 1_000, needs: 'gadgetHp4' },
   fullThrottle1: { ...THROTTLE_STEP, price: 15_000, gears: 450 },
   fullThrottle2: { ...THROTTLE_STEP, price: 30_000, gears: 900, needs: 'fullThrottle1' },
   fullThrottle3: { ...THROTTLE_STEP, price: 45_000, gears: 1350, needs: 'fullThrottle2' },
   fullThrottle4: { ...THROTTLE_STEP, price: 60_000, gears: 1800, needs: 'fullThrottle3' },
   fullThrottle5: { ...THROTTLE_STEP, price: 75_000, gears: 2250, needs: 'fullThrottle4' },
-  slingshot: { price: 12_000, gears: 300, after: 'sasser' },
+  slingshot: { price: 17_000, gears: 425, after: 'sasser' },
 } as const;

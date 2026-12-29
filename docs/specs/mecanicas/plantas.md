@@ -22,7 +22,7 @@ Decisiones E-01 a E-06 cerradas el 21 nov 2026 (E-01 a E-04 y E-06 con la recome
   - **Hacia atrás (ES-03):** rejugar el brote 2 con el 3 vencido trae la infusión desde la ronda 1 (ver "Brotes (T-018)"). En el brote 1 la carta solo sale si el brote 2 está vencido.
   - **Partidas guardadas de antes:** las de la versión 9 se descartan (`SAVE_VERSION` 10), también las del brote 2 con una disparadora con escudo. Sin migración (ADR-0014).
 - **Precio:** 150 por escudo, al sembrar el muro o por cada cañón al infundir (E-04, como fuego y hielo).
-- **Muro (escudo sembrado solo):** 1200 de vida, cuatro veces la de una disparadora (E-05). No dispara ni explota; los enemigos lo muerden hasta romperlo. Se ve su desgaste: pierde placas de corteza con dos tercios de su vida y con un tercio, y tira a gastado.
+- **Muro (escudo sembrado solo):** 1200 de vida, cuatro veces la de una disparadora (E-05), más lo investigado (T-128). No dispara ni explota; los enemigos lo muerden hasta romperlo. Se ve su desgaste: pierde placas de corteza con dos tercios de su vida y con un tercio, y tira a gastado.
 - **Disparadora con escudo (infundida):** dispara como una normal (mismo daño y semilla) y tiene el doble de su vida normal, con sus cañones: 600, 1200 o 1800 (E-05). Para compensar esa vida, tarda un 10 % más entre disparos que una normal con sus mismos cañones y nivel (T-069, Carmine, 16 dic 2026; `SHIELD.fireIntervalMultiplier`): 1,54 s en vez de 1,4 s en nivel 1. Dos con escudo se fusionan como cualquier variante igual y suman su vida (E-03).
 - **Bloqueo:** el muro y la disparadora con escudo (E-02) paran lo que va por su carril hacia lo de detrás: ningún disparo enemigo ni salto pasa por encima. El disparo que paran les quita vida (E-01).
   - Hoy el escupitajo ya da a lo primero que encuentra: con el escudo no cambia, solo tarda más en romperlo.
@@ -62,7 +62,7 @@ Decisiones O-01 a O-11 cerradas el 22 nov 2026 (O-04 a O-06 cambiadas por Carmin
 - Las rondas se equilibran sin contar con los poderes.
 
 ### Fuego (T-004)
-- **Mina (fuego sembrado solo):** ocupa su casilla y tiene vida propia; los gusanos se paran a morderla como a una planta.
+- **Mina (fuego sembrado solo):** ocupa su casilla y tiene vida propia (100, y hasta 1100 con "Plantas más resistentes"); los gusanos se paran a morderla como a una planta.
   - Cuando un enemigo entra en su radio de detección, cuenta 2 s y explota. El conteo sigue aunque el enemigo salga del radio o muera.
   - Al explotar daña a todos los enemigos dentro del radio de explosión, también en los carriles de al lado, y deja la casilla libre.
   - Si la destruyen antes de terminar el conteo, no explota.
@@ -94,7 +94,8 @@ Decisiones O-01 a O-11 cerradas el 22 nov 2026 (O-04 a O-06 cambiadas por Carmin
 - Máximo 3 cañones. Combinaciones válidas: 1+1 y 2+1.
 - La planta resultante queda con el nivel más bajo de las dos. Si los niveles son distintos, se avisa antes de soltar ("Quedará en nivel 7").
 - Qué gana el jugador: ahorra casillas y obtiene más ataque que la suma de las partes.
-- **Cuánto (D-02, cerrada el 19 nov 2026):** cada disparo de una fusionada hace 2,2 veces el daño de una de un cañón si tiene 2 cañones y 3,5 veces si tiene 3. Dispara una bala por cañón, a la vez, y ese daño se reparte entre ellas. Su vida máxima es la suma de las partes (2 y 3 veces la de una disparadora). Los valores se ajustan jugando.
+- **Cuánto (D-02, cerrada el 19 nov 2026):** cada disparo de una fusionada hace 2,2 veces el daño de una de un cañón si tiene 2 cañones y 3,5 veces si tiene 3. Dispara una bala por cañón, a la vez, y ese daño se reparte entre ellas. Su vida máxima es la suma de las partes (2 y 3 veces la de una disparadora), también con lo investigado (T-128): 200, 400 o 600 más por nivel, según sus cañones. Los valores se ajustan jugando.
+- **Más vida investigada (T-128, Carmine, 29 dic 2026):** la pasiva "Plantas más resistentes" da 200 de vida más por nivel, hasta 1000, a todo lo que se siembra: disparadoras, muros y las dos minas. Es vida de más, tal cual: ni el elemento, ni el escudo ni el nivel la multiplican, y se conserva al infundir y al subir de nivel. Una fusionada lleva la de cada una de sus partes, así que fusionar no quita vida. El muro de hielo es un invento y no la recibe. Regla en `src/game/core/sownHp.ts`.
 - **Plantas dañadas:** la vida al fusionar es la suma de la vida actual de las dos. Con la pasiva "Curar al fusionar" (T-105), además, el 50 % (nivel 1) o el 100 % (nivel 2) de la vida entera de la fusionada, sin pasarse.
 - La fusionada conserva el ritmo de disparo de la planta de destino, que no se mueve de su casilla.
 - No se puede deshacer una fusión ni mover una planta a una casilla vacía (eso lo hace el invento de recolocar). Arrancar una fusionada (T-046) la quita entera.

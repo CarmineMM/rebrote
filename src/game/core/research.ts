@@ -4,6 +4,7 @@
  * - `shooters`: las disparadoras y el vivero suben hasta el nivel 10 y, desde el tercer acto, el 15 (T-106); el 20 (0.42.0), desde el brote 15.
  * - `fuse` e `infuse` (T-105) y `coins` (T-106), las pasivas: fusionar e infundir curan, y se empieza con mas monedas.
  * - `backpack` (T-107), otra pasiva: se llevan mas inventos e ingenios a cada brote.
+ * - `plantHp` y `gadgetHp` (T-128), las dos ultimas pasivas: lo que se siembra y lo que se monta tiene mas vida (`sownHp.ts`).
  * - `throttle` (T-106): A toda marcha, el poder, que se lleva al brote como un invento (`throttle.ts`).
  * - `slingshot` (T-113): hacer el Tirachinas, tapado hasta vencer a Sasser. Sus mejoras van aparte (`slingshotUpgrades.ts`).
  *
@@ -55,7 +56,7 @@ export function isResearched(research: readonly ResearchId[], id: ResearchId): b
   return research.includes(id);
 }
 
-/** Engranajes que pide `id`, ademas de las semillas: A toda marcha (T-106), las disparadoras hasta el 20 (0.42.0), la mochila de 4 y las monedas de inicio desde el nivel 5 (T-107). */
+/** Engranajes que pide `id`, ademas de las semillas (o solos, la vida de los artilugios, T-128): A toda marcha (T-106), las disparadoras hasta el 20 (0.42.0), la mochila de 4 y las monedas de inicio desde el nivel 5 (T-107). */
 export function researchGears(id: ResearchId): number {
   const step = RESEARCH[id];
   return 'gears' in step ? step.gears : 0;
@@ -110,6 +111,8 @@ export const RESEARCH_STEPS = {
     'startCoins20',
   ],
   backpack: ['backpack1', 'backpack2'],
+  plantHp: ['plantHp1', 'plantHp2', 'plantHp3', 'plantHp4', 'plantHp5'],
+  gadgetHp: ['gadgetHp1', 'gadgetHp2', 'gadgetHp3', 'gadgetHp4', 'gadgetHp5'],
   throttle: ['fullThrottle1', 'fullThrottle2', 'fullThrottle3', 'fullThrottle4', 'fullThrottle5'],
   slingshot: ['slingshot'],
 } as const satisfies Record<string, readonly ResearchId[]>;
@@ -151,6 +154,15 @@ export function healingOf(research: readonly ResearchId[], act: HealingAct): num
 export function startingCoins(research: readonly ResearchId[]): number {
   const level = researchLevel(research, 'coins');
   return level === 0 ? 0 : RESEARCH[RESEARCH_STEPS.coins[level - 1]].coins;
+}
+
+/** Las lineas que dan vida (T-128): a lo que se siembra y a lo que se monta. */
+export type HpTrack = 'plantHp' | 'gadgetHp';
+
+/** La vida de mas que da la linea `track`. 0 sin investigar. */
+export function researchHp(research: readonly ResearchId[], track: HpTrack): number {
+  const level = researchLevel(research, track);
+  return level === 0 ? 0 : RESEARCH[RESEARCH_STEPS[track][level - 1]].hp;
 }
 
 /** Cuantos se llevan a un brote, entre inventos, ingenios y A toda marcha (O-02): 2 y, con la mochila (T-107), 3 o 4. */

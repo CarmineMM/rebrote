@@ -1,13 +1,14 @@
 /**
  * Una hoja de la mesa de Patty y Ada (`ResearchSheet`, T-083, T-105 a T-107): una linea de investigacion (`RESEARCH_STEPS`).
  * Lleva su dibujo, sus niveles en hojitas, lo que da ahora, lo que dara el siguiente e "Investigar" con su precio en semillas
- * y, algunas, tambien en engranajes. Si el siguiente nivel pide vencer a un jefe, lo dice en vez del boton.
+ * y, algunas, tambien en engranajes (la vida de los artilugios, T-128, solo en ellos). Si el siguiente nivel pide vencer a un jefe, lo dice en vez del boton.
  *
  * Las reglas son de `core/research.ts`; las fotos de las plantas las compone la escena al pedirselas (`useResearchArt.ts`).
  */
 import type { CSSProperties, ReactNode } from 'react';
 import { BASE_LEVEL, RESEARCH } from '../game/config/balance';
-import { RESEARCH_STEPS, carryLimit, healingOf, researchBlocker, researchGears, researchLevel, researchLevelCap, researchOpener, startingCoins, type ResearchId, type ResearchTrack } from '../game/core/research';
+import { RESEARCH_STEPS, carryLimit, healingOf, researchBlocker, researchGears, researchHp, researchLevel, researchLevelCap, researchOpener, startingCoins, type ResearchId, type ResearchTrack } from '../game/core/research';
+import { isSlingshotRevealed } from '../game/core/slingshotUpgrades';
 import type { NurseryArt, ResearchArt } from '../game/EventBus';
 import type { Progress } from '../game/progress';
 import { formatPercent, type Dictionary } from '../i18n';
@@ -35,6 +36,7 @@ function effectAt(t: Dictionary, track: SheetTrack, level: number): string {
   if (track === 'shooters') return t.research.shooters.effect(capAt(level - 1), researchLevelCap(steps));
   if (track === 'coins') return t.research.coins.effect(startingCoins(steps));
   if (track === 'backpack') return t.research.backpack.effect(carryLimit(steps));
+  if (track === 'plantHp' || track === 'gadgetHp') return t.research.moreHp(researchHp(steps, track));
   return track === 'throttle' ? throttleText(t, level) : t.research.heals(formatPercent(healingOf(steps, track)));
 }
 
@@ -77,6 +79,17 @@ function Backpack() {
   );
 }
 
+/** El corazon de las de vida (T-128), con su cruz: verde el de las plantas y azul acero el de los artilugios. */
+function ToughHeart() {
+  return (
+    <svg viewBox="0 0 48 44" focusable="false">
+      <path d="M24 41 C8 30 3 22 3 14 A10.5 10.5 0 0 1 24 10 A10.5 10.5 0 0 1 45 14 C45 22 40 30 24 41 Z" stroke="#2b2418" strokeWidth={3} strokeLinejoin="round" />
+      <path d="M10 14 Q11 8 17 8" fill="none" stroke="rgba(255, 255, 255, 0.75)" strokeWidth={3} strokeLinecap="round" />
+      <path d="M24 15 L24 29 M17 22 L31 22" fill="none" stroke="#ffffff" strokeWidth={4.6} strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /** Que hay que vencer para investigar `id`: su jefe o, si su brote aun no esta en el juego, el numero del brote. */
 function lockedText(t: Dictionary, id: ResearchId): string {
   const opener = researchOpener(id);
@@ -106,6 +119,9 @@ export function ResearchSheet({ track, index, progress, nursery, photos, cheer, 
   const passive = track !== 'shooters' && track !== 'throttle';
   const blocker = next ? researchBlocker(progress, next) : null;
   const gears = next ? researchGears(next) : 0;
+  /** Se paga solo con engranajes: la vida de los artilugios (T-128). */
+  const onlyGears = next !== null && RESEARCH[next].price === 0;
+  const tough = track === 'plantHp' || track === 'gadgetHp';
 
   let art: ReactNode;
   let badge: ReactNode = null;
@@ -115,10 +131,13 @@ export function ResearchSheet({ track, index, progress, nursery, photos, cheer, 
     art = <Backpack />;
     badge = <span className="rtable-badge">{carryLimit(steps.slice(0, level + 1))}</span>;
   } else {
-    const cap = capAt(Math.min(level + 1, steps.length));
+    // El tope solo es de las disparadoras: las demas lineas tienen otros niveles.
+    const cap = track === 'shooters' ? capAt(Math.min(level + 1, steps.length)) : 0;
     const src = track === 'shooters' ? nursery?.[cap] : photos?.[track];
     art = src && <img className="rtable-photo" src={src} alt="" width={200} height={200} draggable={false} />;
-    badge = track === 'shooters' ? <span className="rtable-badge">{cap}</span> : <span className="rtable-badge is-heal">+</span>;
+    if (track === 'shooters') badge = <span className="rtable-badge">{cap}</span>;
+    else if (tough) badge = <span className="rtable-heart"><ToughHeart /></span>;
+    else badge = <span className="rtable-badge is-heal">+</span>;
   }
 
   return (
@@ -133,7 +152,10 @@ export function ResearchSheet({ track, index, progress, nursery, photos, cheer, 
           {name} {passive && <span className="rtable-passive">{t.research.passive}</span>}
         </h3>
         <LevelLeaves level={level} label={t.shop.level(level, steps.length)} max={steps.length} bonus={() => false} />
-        <p className="rtable-about">{t.research[track].about}</p>
+        <p className="rtable-about">
+          {t.research[track].about}
+          {tough && isSlingshotRevealed(progress.defeated) && ` ${t.research.bothHp}`}
+        </p>
         {level > 0 && <p className="rtable-effect">{effectAt(t, track, level)}</p>}
         {next && (
           <p className="rtable-effect is-next">
@@ -148,8 +170,9 @@ export function ResearchSheet({ track, index, progress, nursery, photos, cheer, 
           <BuyButton
             name={next && steps.length > 1 ? `${name}, ${t.hud.powers.level(level + 1)}` : name}
             action={t.research.action}
-            price={next ? RESEARCH[next].price : null}
-            gears={gears > 0 ? { price: gears, short: progress.gears < gears } : undefined}
+            price={next ? (onlyGears ? gears : RESEARCH[next].price) : null}
+            currency={onlyGears ? 'gears' : 'seeds'}
+            gears={gears > 0 && !onlyGears ? { price: gears, short: progress.gears < gears } : undefined}
             blocker={next ? blocker : 'max-level'}
             maxedText={t.research.done}
             onClick={() => next && onAct(next)}

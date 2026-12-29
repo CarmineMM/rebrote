@@ -1444,6 +1444,17 @@ export const es = {
       about: 'Patty te guarda unas monedas para cada brote. Así siembras más desde el primer momento.',
       effect: (coins: number) => `Empiezas con ${coins} monedas más`,
     },
+    /** Las de vida (T-128): `moreHp`, lo que suma en total el nivel. `bothHp`, en las dos hojas desde que se conoce el Tirachinas. */
+    plantHp: {
+      name: 'Plantas más resistentes',
+      about: 'Todo lo que siembras aguanta más: disparadoras, muros y minas. Al fusionar se suma la vida de cada una.',
+    },
+    gadgetHp: {
+      name: 'Artilugios más resistentes',
+      about: 'Ada refuerza lo que monta: las ballestas aguantan más golpes.',
+    },
+    moreHp: (hp: number) => `+${hp} de vida`,
+    bothHp: 'El Tirachinas suma las dos: plantas y artilugios.',
     /** La mochila (T-107): cuantos inventos, ingenios y A toda marcha se llevan. */
     backpack: {
       name: 'Mochila más grande',

@@ -27,7 +27,7 @@ export function isGadgetKind(value: unknown): value is GadgetKind {
 
 /**
  * La ballesta montada (T-064): dispara por su carril cuando tiene a quien, como una disparadora (`hasTarget`), cada
- * `CROSSBOW.fireIntervalMs` o lo que diga la cuerda del Taller (T-073). Su vida entera es `CROSSBOW.hp`. No lleva la cuenta de lo gastado,
+ * `CROSSBOW.fireIntervalMs` o lo que diga la cuerda del Taller (T-073). Su vida entera es `CROSSBOW.hp` y lo investigado. No lleva la cuenta de lo gastado,
  * como el muro: en una partida todas cuestan lo mismo (`crossbowCost`).
  */
 export interface Crossbow {
@@ -39,6 +39,8 @@ export interface Crossbow {
   readonly boost?: Boost;
   /** Dormida por Blaster (T-110, `nap.ts`): lo que le queda. */
   readonly napMs?: number;
+  /** La vida de mas que le da lo investigado (T-128, `sownHp.ts`). Sin nada investigado, no esta. */
+  readonly extraHp?: number;
 }
 
 /** Un artilugio montado: la ballesta o el Tirachinas. */
@@ -61,8 +63,8 @@ export function isFiringPiece(sown: { readonly kind: string } | null | undefined
 }
 
 /** Ballesta recien montada: vida llena y lista para disparar en cuanto tenga a quien. */
-export function createCrossbow(): Crossbow {
-  return { kind: 'crossbow', hp: CROSSBOW.hp, reloadMs: 0 };
+export function createCrossbow(extraHp = 0): Crossbow {
+  return { kind: 'crossbow', hp: CROSSBOW.hp + extraHp, reloadMs: 0, ...(extraHp > 0 && { extraHp }) };
 }
 
 /** Como dispara una ballesta con unas mejoras del Taller (T-073): su recarga y el dano del virote al primero (EN-04). */
@@ -81,9 +83,9 @@ export function crossbowCost(upgrades: Upgrades): number {
   return WORKSHOP_UPGRADE_IDS.reduce<number>((cost, id) => cost + setUpExtra(id, upgradeStep(upgrades, id)), CROSSBOW.cost);
 }
 
-/** Vida entera del artilugio. */
+/** Vida entera del artilugio, con lo investigado (T-128). */
 export function gadgetMaxHp(gadget: Gadget): number {
-  return gadget.kind === 'slingshot' ? slingshotMaxHp(gadget) : CROSSBOW.hp;
+  return gadget.kind === 'slingshot' ? slingshotMaxHp(gadget) : CROSSBOW.hp + (gadget.extraHp ?? 0);
 }
 
 /**

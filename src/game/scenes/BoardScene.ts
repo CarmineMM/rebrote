@@ -14,7 +14,7 @@ import * as Phaser from 'phaser';
 import { actionBonusCue, actionCue, brickSteps, chernobylSteps, combatCues, grenadeTicks, meltCrackles, mineTicks, roundCues, throttleCues, wingBeats } from '../audio/cues';
 import { slingCreaks } from '../audio/cuesSlingshot';
 import { sfx } from '../audio/sfx';
-import { BOARD, MINE, SHIELD } from '../config/balance';
+import { BOARD, MINE } from '../config/balance';
 import { cellAt, cellCenter, type BoardPoint, type Cell } from '../core/board';
 import { enemyMaxHp, enemyReward, isBoss, isDefeated, stepCombat, type CombatEvent, type Enemy } from '../core/combat';
 import { coveredIds } from '../core/cover';
@@ -31,7 +31,6 @@ import {
   playCard,
   sownAt,
   sownElement,
-  sownMaxHp,
   wallAt,
   infusableAt,
   infusedElement,
@@ -74,7 +73,7 @@ import {
   type PowerId,
 } from '../core/powers';
 import { FIRST_OUTBREAK, outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
-import { plantMaxHp } from '../core/plants';
+import { plantFullHp, sownMaxHp, wallFullHp } from '../core/sownHp';
 import { NORMAL_SPEED, gameDelta, validSpeed, type GameSpeed } from '../core/speed';
 import {
   isBossPreparing,
@@ -1262,7 +1261,7 @@ export class BoardScene extends Phaser.Scene {
 
   private addPlantView(cell: Cell, plant: Plant, sprout: boolean): void {
     // Con nivel base comprado (T-023), la medallita lleva el brote del Invernadero.
-    const view = new PlantView(this, this.fx, cell, plant.shooter, plant.hp / plantMaxHp(plant.shooter), sprout).setBaseLevel(this.match.baseLevel, sprout);
+    const view = new PlantView(this, this.fx, cell, plant.shooter, plant.hp / plantFullHp(plant), sprout).setBaseLevel(this.match.baseLevel, sprout);
     this.plantViews.set(cellKey(cell), view);
   }
 
@@ -1611,7 +1610,7 @@ export class BoardScene extends Phaser.Scene {
       ? carriedShooter(plant.shooter)
       : carried?.kind === 'mine'
         ? carriedMine(carried.element)
-        : carriedWall(wallWear((carried?.hp ?? SHIELD.wallHp) / SHIELD.wallHp));
+        : carriedWall(wallWear(carried?.kind === 'wall' ? carried.hp / wallFullHp(carried) : 1));
     const dragView = new FusionDragView(this, this.fx, look, foot, cellWidth);
     this.drag = { kind, from: press.cell, pointerId: pointer.id, grab, view: dragView, targets, over: null, cellWidth };
     view.setLifted(true);
@@ -1687,7 +1686,7 @@ export class BoardScene extends Phaser.Scene {
     const foot = toView.foot();
     const { cellWidth } = plantPlacement(to);
     drag.view.dropInto(foot, cellWidth);
-    toView.fuse(fused.shooter.cannons, fused.hp / plantMaxHp(fused.shooter), fused.shooter.level);
+    toView.fuse(fused.shooter.cannons, fused.hp / plantFullHp(fused), fused.shooter.level);
     this.fx.floatText(text().board.fused, foot.x, foot.y - cellWidth * 1.05, LOOK.fusedText);
     this.refreshHighlight();
     showHealed(this, this.fx, to, fused.hp - plain.hp);

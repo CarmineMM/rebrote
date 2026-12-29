@@ -25,10 +25,10 @@ import { holdsDoors } from './doorFight';
 import { awake } from './nap';
 import { isDoorOpen, pushDoor, shutDoor } from './doors';
 import { isMolten, isUnderSmelter, repairCell } from './smelter';
+import { sownMaxHp } from './sownHp';
 import { statueBlocks } from './statue';
-import { gadgetMaxHp, isFiringPiece, type FiringPiece } from './gadgets';
+import { isFiringPiece, type FiringPiece } from './gadgets';
 import type { IceBlock, MatchState, Sown } from './match';
-import { plantMaxHp } from './plants';
 
 /** Los inventos de Patty (T-021): se fabrican con semillas en su Laboratorio y tienen niveles (T-022). */
 export type InventionId = 'relocate' | 'grenade' | 'iceWall';
@@ -294,7 +294,7 @@ export function relocateTargets(state: MatchState, from: Cell): Cell[] {
  * (T-022): la que tenia mas lo que cura, en fraccion de su vida entera, sin pasarse de ella. Desde 0.30.15, la entera.
  */
 export function relocatedHp(plant: FiringPiece, level: number): number {
-  const full = plant.kind === 'shooter' ? plantMaxHp(plant.shooter) : gadgetMaxHp(plant);
+  const full = sownMaxHp(plant);
   return Math.min(full, plant.hp + full * relocateAt(level).heal);
 }
 

@@ -73,7 +73,7 @@ describe('progreso permanente: el Tirachinas (T-113)', () => {
   const start = (extra: Record<string, unknown>) => memoryStore({ [PROGRESS_KEY]: JSON.stringify({ ...emptyProgress(), version: PROGRESS_VERSION, defeated: ['melissa', 'nimda', 'sasser'], ...extra }) });
 
   it('hacerlo y mejorarlo se cobra una vez por clic y se guarda, sin subir la version del progreso', () => {
-    const saved = start({ seeds: 18_000, gears: 420 });
+    const saved = start({ seeds: 23_000, gears: 545 });
     const keeper = keeperOn(saved);
     expect(keeper.buySlingshotUpgrade('fork').changed).toBe(false);
     expect([keeper.doResearch('slingshot').changed, keeper.doResearch('slingshot').changed]).toEqual([true, false]);

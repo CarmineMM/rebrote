@@ -28,9 +28,10 @@ import {
   type Wall,
 } from './match';
 import { awake } from './nap';
-import { fuse, fuseBlocker, levelUp, levelUpCost, plantMaxHp, type ElementType, type FuseBlocker } from './plants';
+import { fuse, fuseBlocker, levelUp, levelUpCost, type ElementType, type FuseBlocker } from './plants';
 import { healingOf } from './research';
 import { slingshotSpent } from './slingshot';
+import { plantFullHp } from './sownHp';
 import { infuseFeature, isUnlocked, levelCap, levelCapRaisedAfter } from './unlocks';
 import type { Upgrades } from './workshop';
 
@@ -168,8 +169,9 @@ export function fusionTargets(state: MatchState, from: Cell): Cell[] {
  */
 export function fusedPlant(source: Plant, target: Plant, heal = 0): Plant {
   const shooter = fuse(source.shooter, target.shooter);
-  const maxHp = plantMaxHp(shooter);
-  const hpRatio = (source.hp + target.hp) / (plantMaxHp(source.shooter) + plantMaxHp(target.shooter));
+  const extra = target.extraHp ? { extraHp: target.extraHp } : {};
+  const maxHp = plantFullHp({ shooter, ...extra });
+  const hpRatio = (source.hp + target.hp) / (plantFullHp(source) + plantFullHp(target));
   const boost = longestBoost(source, target);
   return {
     kind: 'shooter',
@@ -177,6 +179,7 @@ export function fusedPlant(source: Plant, target: Plant, heal = 0): Plant {
     hp: healedHp(Math.min(maxHp, Math.round(maxHp * hpRatio)), maxHp, heal),
     reloadMs: target.reloadMs,
     spent: source.spent + target.spent,
+    ...extra,
     ...(boost ? { boost } : {}),
   };
 }
@@ -253,7 +256,7 @@ export function levelUpPlant(state: MatchState, cell: Cell): MatchState {
   const leveled: Plant = {
     ...awake(plant),
     shooter,
-    hp: (plant.hp * plantMaxHp(shooter)) / plantMaxHp(plant.shooter),
+    hp: (plant.hp * plantFullHp({ ...plant, shooter })) / plantFullHp(plant),
     spent: plant.spent + offer.cost,
   };
   const plants = state.plants.map((lane, laneIndex) =>

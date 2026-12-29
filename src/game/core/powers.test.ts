@@ -3,7 +3,8 @@ import { BOARD, ELK_CLONER, ENEMIES, FIRE, GRENADE, ICE_WALL, MINE, POWER_LEVELS
 import { decodeSave, encodeSave, SAVE_VERSION } from '../save';
 import type { Cell } from './board';
 import { enemyHalfLength, isShield, poemHit, spawnEnemy, stepCombat, waveReach, type CombatEvent, type Enemy } from './combat';
-import { createMatch, createMine, createPlant, createWall, iceAt, plantAt, sownAt, sownElement, sownMaxHp, cardPlay, type MatchState, type Sown } from './match';
+import { createMatch, createMine, createPlant, createWall, iceAt, plantAt, sownAt, sownElement, cardPlay, type MatchState, type Sown } from './match';
+import { sownMaxHp } from './sownHp';
 import { elementDragBlocker } from './sownActions';
 import { createShooter, plantMaxHp } from './plants';
 import {

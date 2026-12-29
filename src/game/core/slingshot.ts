@@ -27,16 +27,18 @@ export interface Slingshot {
   readonly boost?: Boost;
   /** Dormido por Blaster (T-110, `nap.ts`): lo que le queda. */
   readonly napMs?: number;
+  /** La vida de mas que le da lo investigado (T-128, `sownHp.ts`), las dos: la de las plantas y la de los artilugios. Sin nada investigado, no esta. */
+  readonly extraHp?: number;
 }
 
 /** Tirachinas recien montado, en el nivel base `level`: vida llena y listo para lanzar en cuanto tenga a quien. */
-export function createSlingshot(level = 1): Slingshot {
-  return { kind: 'slingshot', level, element: null, hp: SLINGSHOT.hp, reloadMs: 0 };
+export function createSlingshot(level = 1, extraHp = 0): Slingshot {
+  return { kind: 'slingshot', level, element: null, hp: SLINGSHOT.hp + extraHp, reloadMs: 0, ...(extraHp > 0 && { extraHp }) };
 }
 
-/** Vida entera: la misma en todos los niveles; con el escudo, el doble, como una disparadora (TI-02). */
-export function slingshotMaxHp({ element }: Pick<Slingshot, 'element'>): number {
-  return SLINGSHOT.hp * (element === 'shield' ? SHIELD.hpMultiplier : 1);
+/** Vida entera: la misma en todos los niveles; con el escudo, el doble, como una disparadora (TI-02). Mas lo investigado (T-128). */
+export function slingshotMaxHp({ element, extraHp = 0 }: Pick<Slingshot, 'element' | 'extraHp'>): number {
+  return SLINGSHOT.hp * (element === 'shield' ? SHIELD.hpMultiplier : 1) + extraHp;
 }
 
 /** Como lanza un Tirachinas: su recarga y el dano de la vaina a su blanco. Los demas de la zona, `SLINGSHOT.splashShare` de el. */

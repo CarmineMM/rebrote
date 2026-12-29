@@ -92,9 +92,9 @@ export const SAVE_KEY = 'partida';
  * brote 11 deja de estar en preparacion: con ella se descartan tambien las del brote 11 sin jefe. La 44 (T-111), el Tirachinas montado
  * (`Slingshot` en `MatchState.plants`), sus vainas en vuelo (`MatchState.pods`) y sus mejoras (`Upgrades.fork`, `Upgrades.vine`).
  * La 45 (T-112), las cartas que lleva la partida (`MatchState.cards`). La 46 (T-117), las cargas que le quedan a Dropper
- * (`Enemy.load`) y las que caen (`MatchState.payloads`).
+ * (`Enemy.load`) y las que caen (`MatchState.payloads`). La 47 (T-128), la vida de mas que da lo investigado a cada pieza (`extraHp`).
  */
-export const SAVE_VERSION = 46;
+export const SAVE_VERSION = 47;
 
 export interface SavedGame {
   readonly version: number;
@@ -286,13 +286,14 @@ const isRecital = (value: unknown): value is Recital =>
 
 function isSown(value: unknown): value is Sown {
   if (!isRecord(value) || !isNumber(value.hp) || value.hp <= 0) return false;
+  if (value.extraHp !== undefined && !isInt(value.extraHp, 1)) return false;
   if (value.kind === 'mine') return isMineElement(value.element) && isNullOr(value.fuseMs, isNumber);
   if (value.kind === 'wall') return true;
   if (value.boost !== undefined && !isBoost(value.boost)) return false;
   if (value.napMs !== undefined && !isNap(value.napMs)) return false;
   // La ballesta (T-064) y el Tirachinas (T-111): su vida, que no pasa de la entera, y su recarga. El segundo, ademas, su nivel y su elemento.
-  if (value.kind === 'crossbow') return value.hp <= CROSSBOW.hp && isNumber(value.reloadMs);
-  if (value.kind === 'slingshot') return isBaseLevel(value.level) && isNullOr(value.element, isElement) && value.hp <= slingshotMaxHp({ element: value.element as ElementType | null }) && isNumber(value.reloadMs);
+  if (value.kind === 'crossbow') return value.hp <= CROSSBOW.hp + ((value.extraHp as number | undefined) ?? 0) && isNumber(value.reloadMs);
+  if (value.kind === 'slingshot') return isBaseLevel(value.level) && isNullOr(value.element, isElement) && value.hp <= slingshotMaxHp({ element: value.element as ElementType | null, extraHp: value.extraHp as number | undefined }) && isNumber(value.reloadMs);
   if (value.kind === 'ice') return isNumber(value.ms) && value.ms > 0 && isNumber(value.maxHp) && value.maxHp >= value.hp;
   if (value.kind !== 'shooter' || !isNumber(value.reloadMs) || !isInt(value.spent, 0) || !isRecord(value.shooter)) return false;
   const { shooter } = value;

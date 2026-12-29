@@ -5,7 +5,7 @@
  * `Slingshot`, en `slingshot.ts`). Desde T-075, el reparto del Refugio con que empezo (`jobs`), y desde T-077, lo que van dando sus
  * recaderos (`runners`).
  */
-import { BOARD, COSTS, LIVES, MINE, SHIELD, SLINGSHOT } from '../config/balance';
+import { BOARD, COSTS, LIVES, SLINGSHOT } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
 import { CARDS } from './cards';
 import type { Bullet, Enemy, Grenade, Spit, Verse } from './combat';
@@ -15,7 +15,6 @@ import {
   infuse,
   infusionCost,
   isMineElement,
-  plantMaxHp,
   type ElementType,
   type MineElement,
   type Shooter,
@@ -30,7 +29,7 @@ import { awake } from './nap';
 import type { BoxerHelp } from './boxerHelp';
 import { NO_RUNNERS, type Runners } from './runners';
 import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
-import { createCrossbow, crossbowCost, gadgetMaxHp, isGadgetKind, type Bolt, type Crossbow, type GadgetKind } from './gadgets';
+import { createCrossbow, crossbowCost, isGadgetKind, type Bolt, type Crossbow, type GadgetKind } from './gadgets';
 import { loadoutSlots, type CarriedPower, type PowerSlot } from './powers';
 import { createRound, type Feature, type RoundState } from './rounds';
 import { infuseFeature, isUnlocked, sowFeature } from './unlocks';
@@ -41,6 +40,7 @@ import { isMolten } from './smelter';
 import { isDoorOpen } from './doors';
 import { caltropsAt, type Caltrops, type GearWheel } from './devices';
 import { statueBlocks } from './statue';
+import { extraHpOf, mineFullHp, plantFullHp, wallFullHp } from './sownHp';
 
 /**
  * Cartas que se pueden jugar desde el HUD: la disparadora, los elementos (fuego, hielo y, desde T-024, escudo) y los
@@ -65,6 +65,8 @@ export interface Plant {
   readonly boost?: Boost;
   /** Dormida por Blaster (T-110, `nap.ts`): lo que le queda. */
   readonly napMs?: number;
+  /** La vida de mas que le da lo investigado (T-128, `sownHp.ts`), por cada canon. Sin nada investigado, no esta. */
+  readonly extraHp?: number;
 }
 
 /**
@@ -77,6 +79,8 @@ export interface Mine {
   readonly hp: number;
   /** Milisegundos que le quedan al conteo; null mientras espera a un enemigo. */
   readonly fuseMs: number | null;
+  /** La vida de mas que le da lo investigado (T-128, `sownHp.ts`). Sin nada investigado, no esta. */
+  readonly extraHp?: number;
 }
 
 /**
@@ -86,6 +90,8 @@ export interface Mine {
 export interface Wall {
   readonly kind: 'wall';
   readonly hp: number;
+  /** La vida de mas que le da lo investigado (T-128, `sownHp.ts`). Sin nada investigado, no esta. */
+  readonly extraHp?: number;
 }
 
 /**
@@ -354,26 +360,6 @@ export function infusedPiece(piece: Infusable, element: ElementType, heal = 0): 
 }
 
 /**
- * Vida maxima de lo sembrado: la de la disparadora segun sus canones y su elemento, la de la mina, la del muro, la de un
- * bloque de hielo (T-021) o la de un artilugio (T-064).
- */
-export function sownMaxHp(sown: Sown): number {
-  switch (sown.kind) {
-    case 'shooter':
-      return plantMaxHp(sown.shooter);
-    case 'mine':
-      return MINE.hp;
-    case 'wall':
-      return SHIELD.wallHp;
-    case 'ice':
-      return sown.maxHp;
-    case 'crossbow':
-    case 'slingshot':
-      return gadgetMaxHp(sown);
-  }
-}
-
-/**
  * Elemento sembrado solo en la casilla: el de la mina, o el escudo del muro (T-024). Null si es una disparadora. Es lo que
  * vale al arrastrarlo sobre una disparadora para infundirla (`elementInfusion`).
  */
@@ -384,25 +370,28 @@ export function sownElement(sown: Sown): ElementType | null {
 
 /**
  * Planta recien sembrada: vida llena y lista para disparar en cuanto tenga a quien. `spent`, lo gastado en ella (T-046): sin
- * el, lo que cuesta sembrar una disparadora.
+ * el, lo que cuesta sembrar una disparadora. `extraHp`, la vida de mas de lo investigado (T-128): sin ella, ninguna.
  */
-export function createPlant(shooter: Shooter = createShooter(), spent: number = COSTS.shooter): Plant {
-  return { kind: 'shooter', shooter, hp: plantMaxHp(shooter), reloadMs: 0, spent };
+export function createPlant(shooter: Shooter = createShooter(), spent: number = COSTS.shooter, extraHp = 0): Plant {
+  const extra = extraHp > 0 ? { extraHp } : {};
+  return { kind: 'shooter', shooter, hp: plantFullHp({ shooter, ...extra }), reloadMs: 0, spent, ...extra };
 }
 
 /** Mina recien sembrada: vida llena y esperando a un enemigo. */
-export function createMine(element: MineElement): Mine {
-  return { kind: 'mine', element, hp: MINE.hp, fuseMs: null };
+export function createMine(element: MineElement, extraHp = 0): Mine {
+  const extra = extraHp > 0 ? { extraHp } : {};
+  return { kind: 'mine', element, hp: mineFullHp(extra), fuseMs: null, ...extra };
 }
 
 /** Muro recien sembrado (T-024): vida llena. */
-export function createWall(): Wall {
-  return { kind: 'wall', hp: SHIELD.wallHp };
+export function createWall(extraHp = 0): Wall {
+  const extra = extraHp > 0 ? { extraHp } : {};
+  return { kind: 'wall', hp: wallFullHp(extra), ...extra };
 }
 
 /** Lo que brota al sembrar el elemento solo en una casilla vacia: una mina (fuego o hielo) o un muro (escudo). */
-export function createSownElement(element: ElementType): Mine | Wall {
-  return isMineElement(element) ? createMine(element) : createWall();
+export function createSownElement(element: ElementType, extraHp = 0): Mine | Wall {
+  return isMineElement(element) ? createMine(element, extraHp) : createWall(extraHp);
 }
 
 /** La vida `hp` mas lo que se cura, `heal` en fraccion de la entera (`maxHp`), sin pasarse de ella. */
@@ -419,8 +408,9 @@ export function healedHp(hp: number, maxHp: number, heal: number): number {
  */
 export function infusedPlant(plant: Plant, element: ElementType, heal = 0): Plant {
   const shooter = infuse(plant.shooter, element);
-  const hp = (plant.hp * plantMaxHp(shooter)) / plantMaxHp(plant.shooter);
-  return { ...awake(plant), shooter, hp: healedHp(hp, plantMaxHp(shooter), heal), spent: plant.spent + infusionCost(plant.shooter, element) };
+  const maxHp = plantFullHp({ ...plant, shooter });
+  const hp = (plant.hp * maxHp) / plantFullHp(plant);
+  return { ...awake(plant), shooter, hp: healedHp(hp, maxHp, heal), spent: plant.spent + infusionCost(plant.shooter, element) };
 }
 
 /**
@@ -504,11 +494,14 @@ export function playCard(state: MatchState, card: CardId, cell: Cell): MatchStat
   if (play.action === 'infuse' && element) {
     placed = infusedPiece(infusableAt(state, cell) as Infusable, element, healingOf(state.research, 'infuse'));
   } else if (element) {
-    placed = createSownElement(element);
+    placed = createSownElement(element, extraHpOf(state.research, isMineElement(element) ? 'mine' : 'wall'));
   } else if (card === 'crossbow') {
-    placed = createCrossbow();
+    placed = createCrossbow(extraHpOf(state.research, 'crossbow'));
   } else {
-    placed = card === 'slingshot' ? createSlingshot(state.baseLevel) : createPlant(createShooter(state.baseLevel));
+    placed =
+      card === 'slingshot'
+        ? createSlingshot(state.baseLevel, extraHpOf(state.research, 'slingshot'))
+        : createPlant(createShooter(state.baseLevel), COSTS.shooter, extraHpOf(state.research, 'shooter'));
   }
   const plants = state.plants.map((lane, laneIndex) =>
     laneIndex === cell.lane ? lane.map((sown, col) => (col === cell.col ? placed : sown)) : lane,

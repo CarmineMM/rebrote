@@ -33,14 +33,14 @@ describe('hacer el Tirachinas (TI-06)', () => {
     expect(researchBlocker(wallet({ seeds: 9e5, gears: 9e4, defeated: ['melissa', 'nimda'] }), 'slingshot')).toBe('locked');
   });
 
-  it('cuesta 12.000 semillas y 300 engranajes; si falta cualquiera de los dos, no cobra nada', () => {
-    expect(RESEARCH.slingshot).toEqual({ price: 12_000, gears: 300, after: 'sasser' });
-    const fewSeeds = wallet({ seeds: 11_999, gears: 300 });
-    const fewGears = wallet({ seeds: 16_000, gears: 299 });
+  it('cuesta 17.000 semillas y 425 engranajes (T-128); si falta cualquiera de los dos, no cobra nada', () => {
+    expect(RESEARCH.slingshot).toEqual({ price: 17_000, gears: 425, after: 'sasser' });
+    const fewSeeds = wallet({ seeds: 16_999, gears: 425 });
+    const fewGears = wallet({ seeds: 21_000, gears: 424 });
     expect([researchBlocker(fewSeeds, 'slingshot'), researchBlocker(fewGears, 'slingshot')]).toEqual(['seeds', 'gears']);
     expect(doResearch(fewSeeds, 'slingshot')).toBe(fewSeeds);
     expect(doResearch(fewGears, 'slingshot')).toBe(fewGears);
-    const done = doResearch(wallet({ seeds: 12_100, gears: 310 }), 'slingshot');
+    const done = doResearch(wallet({ seeds: 17_100, gears: 435 }), 'slingshot');
     expect(done).toMatchObject({ seeds: 100, gears: 10, research: ['slingshot'] });
     expect(ownsSlingshot(done.research)).toBe(true);
     // El segundo clic no vuelve a cobrar.
@@ -104,8 +104,8 @@ describe('mejorarlo (TI-07 y TI-08)', () => {
     expect(canImproveSlingshot(wallet({ seeds: 9e5, gears: 9e4, research: mine, upgrades: { fork: 5, vine: 5 } }))).toBe(false);
   });
 
-  it('comprarlo todo cuesta justo 12.000 + 90.000 semillas y 300 + 1700 engranajes, y lanza el doble de fuerte cada 2 s', () => {
-    let now = doResearch(wallet({ seeds: 102_000, gears: 2000 }), 'slingshot');
+  it('comprarlo todo cuesta justo 17.000 + 90.000 semillas y 425 + 1700 engranajes, y lanza el doble de fuerte cada 2 s', () => {
+    let now = doResearch(wallet({ seeds: 107_000, gears: 2125 }), 'slingshot');
     for (const id of SLINGSHOT_UPGRADE_IDS) for (let i = 0; i < 5; i++) now = buySlingshotUpgrade(now, id);
     expect(now).toMatchObject({ seeds: 0, gears: 0, upgrades: { fork: 5, vine: 5 } });
     expect(slingshotStats(1, now.upgrades)).toEqual({ damage: 2 * SLINGSHOT.damage, fireIntervalMs: 2000 });

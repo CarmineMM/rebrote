@@ -6,7 +6,7 @@
  * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `slingshotInfo` (T-111), `iceInfo`, `caltropsInfo` (T-081), `doorInfo` (T-093), `fallenInfo` (T-100) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BLASTER, BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SHIELD, SLINGSHOT, STEALTH } from '../config/balance';
+import { BLASTER, BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SLINGSHOT, STEALTH } from '../config/balance';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -47,7 +47,7 @@ import { hasTide, tideCrossMs } from '../core/tide';
 import type { IceBlock, Mine, Plant, Wall } from '../core/match';
 import type { Caltrops } from '../core/devices';
 import { FIRST_OUTBREAK, outbreakNumber, outbreakOfBoss, outbreakScript, type OutbreakId } from '../core/outbreaks';
-import { plantMaxHp } from '../core/plants';
+import { mineFullHp, plantFullHp, wallFullHp } from '../core/sownHp';
 import type { EntityInfo, InfoStat, InfoTag } from '../EventBus';
 import { formatNumber, formatPercent, formatSeconds, text } from '../../i18n';
 import { medalTier, showsMedal } from './levelMedal';
@@ -137,7 +137,7 @@ export function shooterInfo(
     title: t.shooter.title[element ?? 'plain'],
     subtitle: cannons === 1 ? t.shooter.oneCannon : t.shooter.fused(cannons),
     level: { value: level, medalTier: showsMedal(level) ? medalTier(level) : null, note: levelCap === null ? null : t.shooter.cap(levelCap) },
-    hp: hpOf(plant.hp, plantMaxHp(shooter)),
+    hp: hpOf(plant.hp, plantFullHp(plant)),
     stats,
     tags: [...napTags(plant), ...boostTags(plant), ...throttleTags(throttle), ...(baseLevel > 1 ? [{ text: t.shooter.baseLevel(baseLevel), tone: 'nursery' } as const] : [])],
     about: noSlow ? t.shooter.about.iceNoSlow(formatPercent(1 - ICE.damageMultiplier)) : t.shooter.about[element ?? 'plain'],
@@ -169,7 +169,7 @@ export function mineInfo(mine: Mine, cell: Cell, immuneTo: readonly StatusEffect
     title: t.mine.title[mine.element],
     subtitle: t.mine.subtitle[mine.element],
     level: null,
-    hp: hpOf(mine.hp, MINE.hp),
+    hp: hpOf(mine.hp, mineFullHp(mine)),
     stats,
     tags,
     about: t.mine.about[noSlow ? 'iceNoSlow' : mine.element](formatSeconds(MINE.countdownMs)),
@@ -188,7 +188,7 @@ export function wallInfo(wall: Wall, cell: Cell, canInfuse: boolean): EntityInfo
     { label: t.stats.blocks, value: t.stats.blocksValue },
     ...(canInfuse ? [{ label: t.stats.drag, value: t.stats.dragValue }] : []),
   ];
-  const wear = wallWear(wall.hp / SHIELD.wallHp);
+  const wear = wallWear(wall.hp / wallFullHp(wall));
   const tags: InfoTag[] = wear === 2 ? [{ text: t.tags.crumbling, tone: 'alert' }] : wear === 1 ? [{ text: t.tags.cracked, tone: 'calm' }] : [];
   return {
     id: `muro:${cell.lane}:${cell.col}`,
@@ -196,7 +196,7 @@ export function wallInfo(wall: Wall, cell: Cell, canInfuse: boolean): EntityInfo
     title: t.wall.title,
     subtitle: t.wall.subtitle,
     level: null,
-    hp: hpOf(wall.hp, SHIELD.wallHp),
+    hp: hpOf(wall.hp, wallFullHp(wall)),
     stats,
     tags,
     about: canInfuse ? `${t.wall.about} ${t.wall.aboutInfuse}` : t.wall.about,

@@ -13,10 +13,10 @@ import {
   createPlant,
   crossbowAt,
   playCard,
-  sownMaxHp,
   type MatchState,
   type Sown,
 } from './match';
+import { sownMaxHp } from './sownHp';
 import { elementInfusion, fusionBlocker, levelUpOffer, uprootRefund, uprootSown } from './sownActions';
 import { relocatePlant, relocateSourceBlocker, relocatedHp } from './powers';
 import { availableCards, carriedFeatures, isUnlocked } from './unlocks';

@@ -7,6 +7,7 @@ Decidido por Carmine el 13 dic 2026: lo que fabrica Ada no son plantas sino arti
 - **Se montan** en una casilla vacía, con el mismo gesto que se siembra una disparadora (arrastrar la carta, o tocar carta y casilla). No se montan donde no se siembra: casilla ocupada, la de la estatua de Michelangelo o fuera del césped.
 - **Su carta** va en la bandeja detrás de las plantas (BA-06), con un marco de madera y latón que la distingue.
 - **Como lo sembrado:** tienen vida; los enemigos los muerden, les escupen, les recitan y los aplastan como a todo lo demás.
+- **Más vida investigada (T-128, Carmine, 29 dic 2026):** la pasiva "Artilugios más resistentes" da 200 de vida más por nivel, hasta 1000 (una ballesta, de 300 a 1300). El Tirachinas suma esta y la de las plantas: hasta 2000 más, de 300 a 2300. El escudo del Tirachinas dobla su vida de siempre, no lo investigado. Regla en `src/game/core/sownHp.ts`.
 - **No se fusionan ni suben de nivel en la partida.** Tampoco se infunden ni les toca el nivel base del vivero, salvo al Tirachinas (abajo). Soltar fuego, hielo o escudo encima de una ballesta no hace nada y no cobra; otra carta de artilugio encima, tampoco. Su panel y su ficha dicen el nivel de cada mejora del Taller de Ada (T-073, 0.31.6).
 - **Se mejoran en el Taller de Ada** (T-073) con engranajes: cada artilugio trae sus mejoras, de 5 pasos, que el jugador ve como niveles del 1 al 6 (0.31.6). Las reglas del Taller, en `interfaz-y-progreso.md`.
 - **Se desmontan** (BA-04) con las reglas de arrancar (T-046): desde que arrancar está desbloqueado, el botón "Desmontar" de su panel, con dos toques, devuelve la mitad de lo que costó, redondeado hacia abajo, esté como esté de vida.
@@ -72,7 +73,7 @@ La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por
 | Daño de la vaina con nivel base 1 | 150 | Semilla 20, virote 50 |
 | Recarga | 3,2 s | Disparadora 1,4 s, ballesta 4 s |
 
-**Hacerlo y mejorarlo (T-113, TI-06 a TI-09, Carmine, 26 dic 2026).** En su hoja de la mesa (`interfaz-y-progreso.md`): hacerlo cuesta 12.000 semillas y 300 engranajes (el doble que hasta la 0.41.3, como las mejoras; Carmine, 27 dic 2026). Hecho, su carta sale para elegir antes de cualquier brote, también al rejugar los de antes. Sus dos mejoras tienen seis niveles, se compran en cualquier orden y se copian a la partida al empezarla. Reglas en `src/game/core/slingshotUpgrades.ts`; precios, PROVISIONAL, en `RESEARCH.slingshot` y `SLINGSHOT_UPGRADES`.
+**Hacerlo y mejorarlo (T-113, TI-06 a TI-09, Carmine, 26 dic 2026).** En su hoja de la mesa (`interfaz-y-progreso.md`): hacerlo cuesta 17.000 semillas y 425 engranajes (0.45.0, Carmine, 29 dic 2026; antes, 12.000 y 300). Hecho, su carta sale para elegir antes de cualquier brote, también al rejugar los de antes. Sus dos mejoras tienen seis niveles, se compran en cualquier orden y se copian a la partida al empezarla. Reglas en `src/game/core/slingshotUpgrades.ts`; precios, PROVISIONAL, en `RESEARCH.slingshot` y `SLINGSHOT_UPGRADES`.
 
 | Nivel | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|

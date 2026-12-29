@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.45.0 | 29 dic 2026 | T-128 | Dos investigaciones pasivas de cinco niveles: "Plantas más resistentes" (8000 semillas por nivel) y "Artilugios más resistentes" (240 engranajes), 200 de vida más cada nivel. El Tirachinas suma las dos y hacerlo cuesta 17.000 semillas y 425 engranajes. |
 | 0.44.6 | 29 dic 2026 | — | En el combate final de Sasser salen el doble de tropas y no paran de llegar mientras siga en pie. Los niveles de las rondas 5 a 8 vuelven a ser los de antes de la 0.44.5. |
 | 0.44.5 | 29 dic 2026 | — | Sasser cuesta algo más: en las rondas 5 a 8, la mitad de las tropas sube un nivel y la escolta del jefe pasa al 5. Los Brick no cambian. |
 | 0.44.4 | 29 dic 2026 | T-127 | Patty y Boxer acompañan en el brote 2 y le dicen al jugador que se le da muy bien. La primera vez que se usa un invento, quien lo hizo lo celebra, y A toda marcha la celebran siempre Patty y Ada a la vez. Con el Refugio abierto, Boxer sugiere volver a los brotes de afuera a buscar supervivientes. |

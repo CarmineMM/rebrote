@@ -20,6 +20,8 @@ Elegir las cartas (T-112): las reglas en `src/game/core/cards.ts` (`CARDS`, `CAR
 
 El Tirachinas en la mesa (T-113): hacerlo es una investigación más (`RESEARCH.slingshot`) y sus mejoras van en `slingshotUpgrades.ts` (`buySlingshotUpgrade`, `slingshotUpgradeBlocker`, `canImproveSlingshot`, `isSlingshotRevealed`), con sus precios y su moneda en `SLINGSHOT_UPGRADES`. Los pasos se guardan en `Progress.upgrades`, con los de la ballesta: `PROGRESS_VERSION` no cambia. Unas mejoras guardadas sin tener la pieza no cuentan (`withoutOrphans`). La tela, en `unveilDue` (`greenhouseSeen.ts`).
 
+Más vida (T-128): las dos pasivas son las líneas `plantHp` y `gadgetHp` de `RESEARCH_STEPS` (`researchHp`) y la vida entera de cada pieza sale de `src/game/core/sownHp.ts` (`sownMaxHp`, `extraHpOf`), con tests en `sownHp.test.ts`. Lo que da se apunta en la pieza al nacer (`extraHp`), y va en la partida guardada (`SAVE_VERSION` 47).
+
 Nivel base (T-023): comprarlo y sus precios en `baseLevel.ts` (`nextBaseStep`, `baseLevelBlocker`, `buyBaseLevel`), con los valores en `BASE_LEVEL` de `balance.ts`; la partida lo lleva en `MatchState.baseLevel` y `playCard` siembra la disparadora en ese nivel.
 
 Saldo, siembra, infusión y ocupación de casillas están en `src/game/core/match.ts`: qué pasa al soltar una carta en una casilla lo dice `cardPlay` y lo aplica `playCard`. Una casilla puede tener una disparadora o una mina (`Sown`); la recompensa por enemigo y la moneda soltada, en `src/game/core/economy.ts`. Los valores están en `ECONOMY` de `balance.ts`.

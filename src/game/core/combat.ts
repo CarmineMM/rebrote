@@ -2,10 +2,10 @@
  * Combate como simulacion pura por pasos (ADR-0008). `stepCombat` avanza la partida un trozo de tiempo
  * y cuenta lo que paso; la escena solo pinta el estado y anima los eventos. Todo en casillas y milisegundos.
  */
-import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, HOP, ICE, MICHELANGELO, MINE, MORRIS, SHIELD, SHOOTER, STEALTH, VERSE } from '../config/balance';
+import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, HOP, ICE, MICHELANGELO, MINE, MORRIS, SHOOTER, STEALTH, VERSE } from '../config/balance';
 import type { Cell } from './board';
 import type { MatchState, Mine, Sown } from './match';
-import { fireRateMultiplier, impactMultiplier, plantMaxHp, type MineElement, type Shooter } from './plants';
+import { fireRateMultiplier, impactMultiplier, type MineElement, type Shooter } from './plants';
 import {
   enemyDamage,
   enemyFront,
@@ -20,8 +20,9 @@ import {
   verseDamage,
   type EnemyKind,
 } from './enemyStats';
-import { boltPierces, boltReach, createBolt, crossbowStats, gadgetMaxHp, isGadget, movedBolt, type Bolt } from './gadgets';
+import { boltPierces, boltReach, createBolt, crossbowStats, movedBolt, type Bolt } from './gadgets';
 import { flyPods, launchPods } from './pods';
+import { sownMaxHp } from './sownHp';
 import { bittenColumn, firstSownInPath, hopLanding, isShield, rangedColumn, waveReach } from './lanePath';
 import { seedDamage, takeCover } from './cover';
 import { stepSnipe } from './snipe';
@@ -271,21 +272,13 @@ function killed(e: Enemy): CombatEvent {
   return { type: 'enemyKilled', enemyId: e.id, kind: e.kind, clone: e.clone, risen: e.risen, at: { x: e.x, y: e.lane + 0.5 } };
 }
 
-/** Vida entera de lo sembrado: la de la disparadora con sus canones y su variante, la de la mina, el muro o el hielo (T-021). */
-function sownFullHp(sown: Sown): number {
-  if (sown.kind === 'shooter') return plantMaxHp(sown.shooter);
-  if (sown.kind === 'ice') return sown.maxHp;
-  if (isGadget(sown)) return gadgetMaxHp(sown);
-  return sown.kind === 'mine' ? MINE.hp : SHIELD.wallHp;
-}
-
 /**
  * Lo que quita un trozo del poema entero (T-026, L-04) a lo sembrado que cruza: su dano, salvo a lo que tenia la vida
  * entera, que se queda como poco con `ELK_CLONER.spareFraction` de ella. Castiga lo ya danado, pero no borra el tablero de
  * golpe.
  */
 export function poemHit(sown: Sown, damage: number): number {
-  const full = sownFullHp(sown);
+  const full = sownMaxHp(sown);
   if (sown.hp < full - 1e-6) return damage;
   return Math.max(0, Math.min(damage, sown.hp - full * ELK_CLONER.spareFraction));
 }

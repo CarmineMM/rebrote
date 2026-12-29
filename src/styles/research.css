@@ -86,6 +86,11 @@
 .rtable-art .power-icon { width: 92px; height: 92px; filter: drop-shadow(0 0 12px rgba(255, 190, 60, 0.75)); }
 /* Las pasivas (T-105): una cruz verde maciza en vez del numero, "Pasiva" en una pastilla. Diez hojitas, las monedas de inicio. */
 .rtable-badge.is-heal { color: #f4ffe9; font-size: 1.7rem; line-height: 1; background: radial-gradient(circle at 35% 30%, #7fd35f, #2f8a2a 75%); }
+/* Las de vida (T-128): un corazon con su cruz, verde el de las plantas y azul acero el de los artilugios. Late despacio. */
+.rtable-heart { position: absolute; right: -4px; top: 2px; width: 44px; rotate: 10deg; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35)); animation: rtable-heart 1.9s ease-in-out infinite; }
+.rtable-heart svg { display: block; width: 100%; fill: #57b63f; }
+.rtable-sheet.is-gadgetHp .rtable-heart svg { fill: #4f86b8; }
+@keyframes rtable-heart { 0%, 34%, 100% { scale: 1; } 10% { scale: 1.12; } 20% { scale: 1.02; } 26% { scale: 1.08; } }
 .rtable-passive {
   display: inline-block; padding: 1px 8px; border-radius: 99px; vertical-align: 2px; white-space: nowrap;
   color: #24548a; font-size: 0.66rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; background: rgba(60, 116, 179, 0.18);
@@ -169,6 +174,7 @@
   .rtable-cloth { width: 64px; height: 64px; }
   .rtable-badge { width: 28px; height: 28px; font-size: 0.9rem; border-width: 2px; }
   .rtable-badge.is-heal { font-size: 1.2rem; }
+  .rtable-heart { width: 32px; }
   .rtable-art .power-icon { width: 60px; height: 60px; }
   .rtable-coins { zoom: 0.72; }
   .rtable-locked { padding: 5px 8px; font-size: 0.72rem; }
@@ -203,7 +209,7 @@
   .rsling-part .rtable-effect.is-next { font-size: 0.68rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rtable-stamp, .rtable-backpack, .is-slingshot .rtable-photo, .rsling-part { animation: none; }
+  .rtable-stamp, .rtable-backpack, .rtable-heart, .is-slingshot .rtable-photo, .rsling-part { animation: none; }
   /* Sin caida: la tela solo se desvanece. */
   .rtable-drape.is-falling { animation: rtable-drape-fade 0.6s ease-out forwards; }
 }

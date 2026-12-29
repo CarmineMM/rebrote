@@ -1115,6 +1115,16 @@ export const en: Dictionary = {
       about: 'Patty saves some coins for you before every outbreak, so you can plant more right from the start.',
       effect: (coins) => `You start with ${coins} more coins`,
     },
+    plantHp: {
+      name: 'Tougher plants',
+      about: 'Everything you plant can take more: shooters, walls and mines. Fusing adds up the health of each one.',
+    },
+    gadgetHp: {
+      name: 'Tougher contraptions',
+      about: 'Ada reinforces what she builds: crossbows can take more hits.',
+    },
+    moreHp: (hp) => `+${hp} health`,
+    bothHp: 'The Slingshot gets both: plants and contraptions.',
     backpack: {
       name: 'Bigger backpack',
       about: 'You take more gadgets and devices to every outbreak. No need to equip it: it works in every match you play.',

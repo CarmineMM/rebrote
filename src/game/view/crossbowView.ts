@@ -11,7 +11,7 @@ import * as Phaser from 'phaser';
 import { CROSSBOW } from '../config/balance';
 import type { Cell } from '../core/board';
 import { boostedRate } from '../core/boost';
-import { crossbowStats, type Crossbow } from '../core/gadgets';
+import { crossbowStats, gadgetMaxHp, type Crossbow } from '../core/gadgets';
 import { NO_UPGRADES, type Upgrades } from '../core/workshop';
 import { CROSSBOW_DRAW_FRAMES, crossbowLook, type CrossbowLook } from './crossbowArt';
 import type { Effects } from './effects';
@@ -83,7 +83,7 @@ export class CrossbowView extends GadgetView {
       this.pose = pose;
       this.body.setTexture(crossbowTexture(frame, loaded, this.look));
     }
-    this.setWear(crossbow.hp / CROSSBOW.hp);
+    this.setWear(crossbow.hp / gadgetMaxHp(crossbow));
     this.applySquash();
   }
 

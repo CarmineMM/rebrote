@@ -5,7 +5,7 @@
  * `frontmost` (T-064) elige lo de mas delante bajo el punto; `groundTarget`, lo que hay en la casilla, y `preparingBoss`, el jefe que se prepara a la derecha tal como
  * saldra. Puro, sin Phaser: la escena compone la foto con sus texturas y lo manda a React.
  */
-import { BOARD, SHIELD } from '../../config/balance';
+import { BOARD } from '../../config/balance';
 import { enemyMaxHp, isEnraged, newEnemy, type Enemy } from '../../core/combat';
 import { coveredIds } from '../../core/cover';
 import { immunitiesOf } from '../../core/immunity';
@@ -22,6 +22,7 @@ import { troopVariant } from '../../core/variants';
 import { caltropsAt } from '../../core/devices';
 import { caltropsInfo, crossbowInfo, doorInfo, enemyInfo, fallenInfo, iceInfo, mineInfo, shooterInfo, slingshotInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
 import { hasUpgrades } from '../../core/workshop';
+import { wallFullHp } from '../../core/sownHp';
 import { crossbowLook } from '../../view/crossbowArt';
 import { slingshotLook } from '../../view/slingshotArt';
 import type { PortraitSubject } from '../../view/portrait';
@@ -92,7 +93,7 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
     const wall = wallAt(match, target.cell);
     if (!wall) return null;
     data = wallInfo(wall, target.cell, isUnlocked(match, infuseFeature('shield')));
-    subject = { kind: 'wall', wear: wallWear(wall.hp / SHIELD.wallHp) };
+    subject = { kind: 'wall', wear: wallWear(wall.hp / wallFullHp(wall)) };
   } else if (target.kind === 'crossbow') {
     const crossbow = crossbowAt(match, target.cell);
     if (!crossbow) return null;

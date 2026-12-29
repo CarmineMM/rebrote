@@ -3,7 +3,7 @@
  * pierde placas al gastarse, se lleva a una disparadora para infundirla y se parte al romperse.
  */
 import * as Phaser from 'phaser';
-import { SHIELD } from '../config/balance';
+import { wallFullHp } from '../core/sownHp';
 import type { Cell } from '../core/board';
 import type { Wall } from '../core/match';
 import type { Effects } from './effects';
@@ -70,7 +70,7 @@ export class WallView {
     this.base = perspective.toScreen(foot);
     this.cellWidth = perspective.cellWidthAt(foot);
     this.scale = wallScale(this.cellWidth);
-    this.wear = wallWear(wall.hp / SHIELD.wallHp);
+    this.wear = wallWear(wall.hp / wallFullHp(wall));
     const depth = entityDepth(this.base.y);
 
     this.shadow = scene.add
@@ -120,7 +120,7 @@ export class WallView {
   /** Sigue al muro del estado: su desgaste (que cambia de textura soltando placas) y lo que tira a gastado. */
   sync(wall: Wall): void {
     if (!this.holder.active) return;
-    const wear = wallWear(wall.hp / SHIELD.wallHp);
+    const wear = wallWear(wall.hp / wallFullHp(wall));
     if (wear !== this.wear) {
       const worse = wear > this.wear;
       this.wear = wear;
@@ -246,7 +246,7 @@ export class WallView {
 
   /** Tira a gastado con la vida, multiplicado: el dibujo se sigue leyendo. Un destello en curso manda. */
   private setTintFor(wall: Wall): void {
-    const lost = 1 - Phaser.Math.Clamp(wall.hp / SHIELD.wallHp, 0, 1);
+    const lost = 1 - Phaser.Math.Clamp(wall.hp / wallFullHp(wall), 0, 1);
     const k = lost * WALL_LOOK.wearMax;
     const mix = (shift: number) => {
       const from = (0xffffff >> shift) & 0xff;

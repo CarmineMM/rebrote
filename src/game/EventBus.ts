@@ -19,7 +19,7 @@ import type { SeedPayout } from './core/seeds';
 import type { TideStage } from './core/tide';
 import type { Upgrades } from './core/workshop';
 import type { Jobs } from './core/refuge';
-import type { HealingAct, ResearchId } from './core/research';
+import type { HealingAct, HpTrack, ResearchId } from './core/research';
 import type { GreenhouseSite } from './view/greenhouseArt';
 
 /** Canal unico entre React (interfaz) y Phaser (juego). */
@@ -650,8 +650,8 @@ export type RouteArt = Readonly<Partial<Record<OutbreakId, string>>>;
 /** Foto de la disparadora recien sembrada (data URL) por nivel base, del 1 al maximo (T-023; ver `nurseryArt`). */
 export type NurseryArt = Readonly<Record<number, string>>;
 
-/** Foto (data URL) de la planta que queda con cada pasiva de la mesa (T-105), una fusionada y una infundida, y del Tirachinas con sus mejoras (T-113). */
-export type ResearchArt = Readonly<Record<HealingAct | 'slingshot', string>>;
+/** Foto (data URL) de la planta que queda con cada pasiva de la mesa (T-105), una fusionada y una infundida, las de vida (T-128) y del Tirachinas con sus mejoras (T-113). */
+export type ResearchArt = Readonly<Record<HealingAct | HpTrack | 'slingshot', string>>;
 
 /** Ir a un sitio del Invernadero o volver al plano (T-074; ver `greenhouseVisit`). */
 export interface GreenhouseVisit {
