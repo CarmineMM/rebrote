@@ -1,5 +1,5 @@
 /**
- * El abejorro con conos de obra (T-117, DR-03: la C, la que eligio Carmine para Dropper), sin Phaser. Gordo, peludo y con alas
+ * El abejorro con conos de obra (T-117, DR-03: la C), sin Phaser. Una propuesta de la galeria, no la del juego: gordo, peludo y con alas
  * demasiado pequenas para lo que pesa; de las patas le cuelga una pila de tres conos y suelta el de abajo.
  *
  * No es la abeja de Melissa (T-065): redondo, con collar amarillo, franjas anchas y la cola blanca de los abejorros.

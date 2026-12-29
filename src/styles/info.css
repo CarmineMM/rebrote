@@ -43,8 +43,8 @@
 .info-card.tone-lid { --tone: #86c4cc; --tone-light: #e2f6f6; --tone-bg: #234652; --tone-bg-dark: #11262e; --tone-glow: rgba(134, 196, 204, 0.3); }
 .info-card.tone-sprayer { --tone: #e58aa4; --tone-light: #ffe2ea; --tone-bg: #57203a; --tone-bg-dark: #30101f; --tone-glow: rgba(229, 138, 164, 0.32); }
 .info-card.tone-spotter { --tone: #eddc8a; --tone-light: #fffbe0; --tone-bg: #4a4220; --tone-bg-dark: #28230f; --tone-glow: rgba(237, 220, 138, 0.32); }
-/* Dropper (T-117): el naranja de sus conos sobre el pardo de su pelo. */
-.info-card.tone-dropper { --tone: #ff9d4d; --tone-light: #ffe9d0; --tone-bg: #4a2a1c; --tone-bg-dark: #27140d; --tone-glow: rgba(255, 157, 77, 0.32); }
+/* Dropper (T-117): el verde de la libelula. */
+.info-card.tone-dropper { --tone: #4fc9a4; --tone-light: #dcfaef; --tone-bg: #164538; --tone-bg-dark: #0a251d; --tone-glow: rgba(79, 201, 164, 0.32); }
 /* Brain (T-039): el rosa de su cerebro sobre el morado de la corrupcion. */
 .info-card.tone-brain { --tone: #ff97c4; --tone-light: #ffe0ec; --tone-bg: #3a1838; --tone-bg-dark: #1e0b1e; --tone-glow: rgba(255, 151, 196, 0.34); }
 .info-card.tone-michelangelo { --tone: #d8ff7a; --tone-light: #fbfaf6; --tone-bg: #3e3c44; --tone-bg-dark: #242228; --tone-glow: rgba(216, 255, 122, 0.3); }

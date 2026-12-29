@@ -17,7 +17,7 @@ type PayloadEvent = Extract<CombatEvent, { type: 'payloadDropped' | 'payloadLand
 
 const at = (id: SfxId, x: number): SfxCue => ({ id, pan: panAt(x, BOARD.columns) });
 
-/** `hitOn` dice a que suena lo que hay en la casilla: madera en un escudo, cristal en el hielo. Si falla, el cono contra el suelo. */
+/** `hitOn` dice a que suena lo que hay en la casilla: madera en un escudo, cristal en el hielo. Si falla, la carga contra el suelo. */
 export function payloadCue(event: PayloadEvent, hitOn: (cell: Cell) => SfxId): SfxCue {
   if (event.type === 'payloadDropped') return at('dropperDrop', event.payload.cell.col + 0.5);
   return at(event.hit ? hitOn(event.cell) : 'dropperHit', event.cell.col + 0.5);

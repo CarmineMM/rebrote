@@ -14,9 +14,9 @@ function hue(color: string): { h: number; s: number } {
 }
 
 describe('las propuestas de Dropper (T-117)', () => {
-  it('son tres, con sus letras en orden, y el juego usa la C: el abejorro', () => {
+  it('son tres, con sus letras en orden, y el juego usa la B: la libelula', () => {
     expect(FLYER_DESIGNS.map((d) => d.letter).join('')).toBe('ABC');
-    expect(flyerDesign(DROPPER_DESIGN)).toMatchObject({ letter: 'C', id: 'bumblebee' });
+    expect(flyerDesign(DROPPER_DESIGN)).toMatchObject({ letter: 'B', id: 'dragonfly' });
     expect(FLYER_KIND_DESIGN.dropper.id).toBe(DROPPER_DESIGN);
     expect([isFlyerKind('dropper'), isFlyerKind('worm'), isFlyerKind('melissa')]).toEqual([true, false, false]);
   });

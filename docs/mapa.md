@@ -536,14 +536,14 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/game/view/flyers/
 
 - `artKit.ts`: Lo que comparten los pintores de las tropas que vuelan (T-117), sin Phaser: el pelo a mechones, las franjas que siguen el bulto del cuerpo y el ala transparente con sus nervios.
-- `bumblebeeArt.ts`: El abejorro con conos de obra (T-117, DR-03: la C, la que eligio Carmine para Dropper), sin Phaser.
+- `bumblebeeArt.ts`: El abejorro con conos de obra (T-117, DR-03: la C), sin Phaser.
 - `catalog.ts`: Las tres propuestas de Dropper (T-117, DR-03) en el orden de sus letras y cual usa el juego (`DROPPER_DESIGN`).
 - `design.ts`: La ficha de una propuesta de tropa que vuela (T-117), sin Phaser: sus piezas, sus alas, lo que cuelga y como se mueve (`FlyerDesign`).
-- `dragonflyArt.ts`: La libelula con un saco de tuercas (T-117, DR-03: la B), sin Phaser.
+- `dragonflyArt.ts`: La libelula con un saco de tuercas (T-117, DR-03: la B, la que eligio Carmine para Dropper), sin Phaser.
 - `flyerPortrait.ts`: La foto de las tropas que vuelan (T-117) para la ficha y el catalogo: `flyerPieces` da a `portrait.ts` las piezas de una en reposo, con todas sus cargas y en el orden en que las monta `FlyerView`, con su medallita.
 - `flyerView.ts`: Vista de las tropas que vuelan (T-117): Dropper y las otras dos propuestas.
 - `mothArt.ts`: La polilla con macetas de balcon (T-117, DR-03: la A), sin Phaser.
-- `payloadView.ts`: Una carga que cae (T-117), en pantalla: `PayloadView` pinta el cono de Dropper desde donde lo suelta hasta su casilla, con su sombra y un aro de cinta de obra en el suelo que se cierra mientras falta para el golpe.
+- `payloadView.ts`: Una carga que cae (T-117), en pantalla: `PayloadView` pinta la tuerca de Dropper desde donde lo suelta hasta su casilla, con su sombra y un aro de cinta de obra en el suelo que se cierra mientras falta para el golpe.
 - `textures.ts`: Texturas de las tropas que vuelan (T-117): las piezas de cada propuesta y la marca de la casilla donde cae una carga (`FLYER_TEX`).
 
 ## src/game/view/grafts/

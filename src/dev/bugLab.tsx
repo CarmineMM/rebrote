@@ -280,7 +280,7 @@ function BugLab() {
               {option.about}
             </p>
           ))}
-          <p className="lab-ask">DR-03: Carmine eligió la C el 29 dic 2026; las otras se quedan como referencia. La cambia `DROPPER_DESIGN` en `src/game/view/flyers/catalog.ts`.</p>
+          <p className="lab-ask">DR-03: Carmine eligió la B el 29 dic 2026; las otras se quedan como referencia. La cambia `DROPPER_DESIGN` en `src/game/view/flyers/catalog.ts`.</p>
         </footer>
       ) : view === 'brick' || view === 'brickBoard' ? (
         <footer className="lab-notes">

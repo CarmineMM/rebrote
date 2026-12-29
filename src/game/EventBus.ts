@@ -483,7 +483,7 @@ export type InfoTone =
   | 'lid'
   | 'sprayer'
   | 'spotter'
-  // Dropper (T-117): el naranja de sus conos.
+  // Dropper (T-117): el verde de la libelula.
   | 'dropper'
   // Brain, jefe del brote 3 (T-039).
   | 'brain'

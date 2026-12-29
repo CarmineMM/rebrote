@@ -151,10 +151,10 @@ Dropper, y lo que venga por arriba. Su carpeta es `view/flyers/`: el arte de cad
 
 - **Que se lea su carril:** el cuerpo va alto (`FLYER_LOOK.altitude`), así que en pantalla cae sobre los carriles de atrás. Lo que dice cuál es el suyo es la sombra en el suelo, que no se mueve arriba y abajo con el vuelo, y el aro de la carga.
 - **Se distingue de la que salta:** entra por arriba, no por el agujero, y no baja nunca. Al irse, sube.
-- **Lo que le queda se ve:** la carga es una pila y falta uno por cada una soltada (`Enemy.load`). Cae la de abajo.
-- **La carga sale del estado** (`MatchState.payloads`): su altura, la sombra que crece y el aro que se cierra. Una partida cargada con un cono en el aire se ve igual. De los eventos salen soltarla, el golpe y el fallo.
+- **Lo que le queda se ve:** las tuercas asoman del saco y falta una por cada una soltada (`Enemy.load`). Cae la última de `spots`.
+- **La carga sale del estado** (`MatchState.payloads`): su altura, la sombra que crece y el aro que se cierra. Una partida cargada con una tuerca en el aire se ve igual. De los eventos salen soltarla, el golpe y el fallo.
 - **El aro es de cinta de obra** (naranja y blanco, con contorno oscuro): se lee sobre el césped, la calle y en gris, y va en el suelo, debajo de la planta.
-- **Con "reducir movimiento"** no bate las alas, no se mece ni sube y baja; el cono cae sin girar y el aro no se cierra: solo se marca.
+- **Con "reducir movimiento"** no bate las alas, no se mece ni sube y baja; la tuerca cae sin girar y el aro no se cierra: solo se marca.
 - **Sin escarcha ni llamas:** el hielo y el fuego no le llegan. Si algún día le llegan, hay que dibujarlas.
 
 ## Listas de comprobación

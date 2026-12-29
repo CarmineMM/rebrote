@@ -2389,7 +2389,7 @@
     },
     {
       "id": "dropperWings",
-      "about": "Dropper bate las alas mientras cruza (T-117): un zumbido grave y redondo, de abejorro cargado, que se repite (dos variantes)",
+      "about": "Dropper bate las alas mientras cruza (T-117): un zumbido grave y redondo, de bicho cargado, que se repite (dos variantes)",
       "spec": {
         "bus": "world",
         "volume": 0.2,
@@ -2442,7 +2442,7 @@
     },
     {
       "id": "dropperDrop",
-      "about": "Dropper suelta un cono (T-117): el plop de despegarse de la pila y un silbido que baja lo que tarda en caer. Es el aviso",
+      "about": "Dropper suelta una carga (T-117): el plop de soltarse y un silbido que baja lo que tarda en caer. Es el aviso",
       "spec": {
         "bus": "world",
         "volume": 0.42,
@@ -2481,7 +2481,7 @@
     },
     {
       "id": "dropperHit",
-      "about": "El cono da en una planta o en el suelo (T-117): un golpe de plástico hueco con un rebote (dos variantes)",
+      "about": "La carga de Dropper da en una planta o en el suelo (T-117): un golpe de plástico hueco con un rebote (dos variantes)",
       "spec": {
         "bus": "world",
         "volume": 0.5,

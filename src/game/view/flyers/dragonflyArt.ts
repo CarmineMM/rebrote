@@ -1,5 +1,5 @@
 /**
- * La libelula con un saco de tuercas (T-117, DR-03: la B), sin Phaser. Una propuesta de la galeria, no la del juego: larga y fina,
+ * La libelula con un saco de tuercas (T-117, DR-03: la B, la que eligio Carmine para Dropper), sin Phaser. Larga y fina,
  * con cuatro alas estrechas y un saco de lona del que asoman tres tuercas.
  */
 import { freckles, jointedLeg, radial, stroke } from '../bugArt';
@@ -179,6 +179,6 @@ export const DRAGONFLY: FlyerDesign = {
     swing: 6,
   },
   bob: 5,
-  medal: { x: 22, y: -18 },
+  medal: { x: 30, y: -21 },
   hitBox: { left: -84, right: 140, top: -96, bottom: 122 },
 };

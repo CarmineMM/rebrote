@@ -11,8 +11,8 @@ import { MOTH_DESIGN } from './mothArt';
 
 export const FLYER_DESIGNS: readonly FlyerDesign[] = [MOTH_DESIGN, DRAGONFLY, BUMBLEBEE];
 
-/** La que eligio Carmine el 29 dic 2026: la C, el abejorro con su pila de tres conos. */
-export const DROPPER_DESIGN: FlyerDesignId = 'bumblebee';
+/** La que eligio Carmine el 29 dic 2026: la B, la libelula con su saco de tuercas (antes, ese dia, la C). */
+export const DROPPER_DESIGN: FlyerDesignId = 'dragonfly';
 
 export function flyerDesign(id: FlyerDesignId): FlyerDesign {
   const design = FLYER_DESIGNS.find((d) => d.id === id);

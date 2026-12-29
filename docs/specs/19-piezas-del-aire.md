@@ -112,4 +112,4 @@ Con estas son 8 cartas para 5 huecos (disparadora, fuego, hielo, escudo, ballest
 
 ## Decisiones
 
-DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es el abejorro con una pila de tres conos de obra y sus números son estos), AE-01 a AE-05 en T-118, PG-01 a PG-07 en T-119, TK-01 a TK-05 en T-120 y TI-10 y TI-11 en T-126.
+DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es la libélula con un saco de tuercas y sus números son estos), AE-01 a AE-05 en T-118, PG-01 a PG-07 en T-119, TK-01 a TK-05 en T-120 y TI-10 y TI-11 en T-126.

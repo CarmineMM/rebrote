@@ -1859,7 +1859,7 @@ export const en: Dictionary = {
         lid: 'Carries a manhole cover',
         sprayer: 'Shoots gasoline from afar',
         spotter: 'Picks a target and shoots from far away',
-        dropper: 'Flies over and drops cones',
+        dropper: 'Flies over and drops steel nuts',
         clone: 'Small and weak',
         boss: (outbreak) => `Outbreak ${outbreak} boss`,
         bossEnraged: (outbreak) => `Outbreak ${outbreak} boss · phase 2`,
@@ -1904,7 +1904,7 @@ export const en: Dictionary = {
         spotter: (cells, time) =>
           `Stops ${cells} tiles away from the first thing planted and lights up the tile of whatever hits hardest in its lane. After ${time}, it shoots there, over the other plants. If you see its line of light, put a shield in the way.`,
         dropper: (count, time) =>
-          `Flies down its lane, over plants, walls and doors, and drops a cone on whatever shoots: ${count} at most. Each one falls for ${time} and its shadow marks the tile: if you move what is on it, it misses. Then it flies up and away, without taking any lives.`,
+          `Flies down its lane, over plants, walls and doors, and drops a steel nut on whatever shoots: ${count} at most. Each one falls for ${time} and its shadow marks the tile: if you move what is on it, it misses. Then it flies up and away, without taking any lives.`,
         brain: (cells) =>
           `Moves hidden, hopping ${cells} tiles at a time over plants and mines, and plants don't aim at it. Only a shield stops it: it lands in front, shows itself and bites it. A mine or the grenade going off next to it also gives it away for a while. If it crosses the garden, you lose the game.`,
         morris:

@@ -558,7 +558,7 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   dropperWings: {
-    about: 'Dropper bate las alas mientras cruza (T-117): un zumbido grave y redondo, de abejorro cargado, que se repite (dos variantes)',
+    about: 'Dropper bate las alas mientras cruza (T-117): un zumbido grave y redondo, de bicho cargado, que se repite (dos variantes)',
     pick: [
       [sfxr('buzz', { rate: 0.66, lengthMs: 760, fadeOutMs: 420, lowpassHz: 1500 })],
       [sfxr('buzz', { rate: 0.6, lengthMs: 760, fadeOutMs: 420, lowpassHz: 1300 })],
@@ -569,7 +569,7 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   dropperDrop: {
-    about: 'Dropper suelta un cono (T-117): el plop de despegarse de la pila y un silbido que baja lo que tarda en caer. Es el aviso',
+    about: 'Dropper suelta una carga (T-117): el plop de soltarse y un silbido que baja lo que tarda en caer. Es el aviso',
     pick: [ui('drop_002', { rate: 0.85, gainDb: -2 }), sfxr('fallWhistle', { delayMs: 60, gainDb: -7 })],
     alternatives: [
       [rpg('beltHandle1', { gainDb: -3 }), sfxr('fallWhistle', { delayMs: 70, rate: 0.8, gainDb: -8 })],
@@ -577,7 +577,7 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   dropperHit: {
-    about: 'El cono da en una planta o en el suelo (T-117): un golpe de plástico hueco con un rebote (dos variantes)',
+    about: 'La carga de Dropper da en una planta o en el suelo (T-117): un golpe de plástico hueco con un rebote (dos variantes)',
     pick: [
       [impact('impactPlank_medium_001', { rate: 0.8, lowpassHz: 2600 }), impact('impactSoft_medium_001', { gainDb: -3 }), impact('impactPlank_medium_003', { delayMs: 170, rate: 1.15, lowpassHz: 2600, gainDb: -12 })],
       [impact('impactPlank_medium_002', { rate: 0.76, lowpassHz: 2600 }), impact('impactSoft_medium_003', { gainDb: -3 }), impact('impactPlank_medium_000', { delayMs: 190, rate: 1.1, lowpassHz: 2600, gainDb: -12 })],

@@ -1,6 +1,6 @@
 # [Enemigos] Dropper: la primera tropa que vuela
 
-- **Estado:** Completada (29 dic 2026, 0.44.2)
+- **Estado:** Completada (29 dic 2026, 0.44.2; el aspecto, 0.44.3)
 - **Prioridad:** Alta
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-116
@@ -37,7 +37,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 |---|---|---|---|---|
 | DR-01 | Cómo ataca | **Cerrada (23 dic 2026, SL-01):** suelta 3 cargas y se va. Irse no quita vidas ni da monedas | Cerrada | **Carmine (23 dic 2026)** |
 | DR-02 | ¿Cómo se llama? | **Cerrada:** a) *Dropper*, "la que suelta", en los dos idiomas | Cerrada | **Carmine (29 dic 2026)** |
-| DR-03 | Aspecto. Es un bicho de la ciudad con algo de la calle | a) Una polilla que carga macetas de balcón. b) Una libélula con un saco de tuercas. **Cerrada: c)** un abejorro con conos de obra, tres apilados que cuelgan de sus patas: suelta uno por carga y se ve cuántos le quedan. Las tres se dibujan en la galería | Cerrada | **Carmine (29 dic 2026)** |
+| DR-03 | Aspecto. Es un bicho de la ciudad con algo de la calle | a) Una polilla que carga macetas de balcón. **Cerrada: b)** una libélula con un saco del que asoman tres tuercas: suelta una por carga y se ve cuántas le quedan. c) Un abejorro con conos de obra (la primera elección, cambiada al verlas en pantalla). Las tres se dibujan en la galería | Cerrada | **Carmine (29 dic 2026)** |
 | DR-04 | Sus números | 150 de vida y 9 por carga en el nivel 1, 0,7 casillas por segundo, 1,2 s de caída, 25 monedas al derribarla | **Cerrada:** así, PROVISIONAL | **Carmine (29 dic 2026)** |
 
 ## 5. Criterios de aceptación
@@ -77,7 +77,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 
 ### Cómo quedó
 
-- **Sonidos:** los elegidos son una propuesta. Las dos alternativas de cada uno están en `/tests/sonidos.html` ("Dropper"), a falta del oído de Carmine.
+- **Sonidos:** se quedan los propuestos (Carmine, 29 dic 2026, sin oírlos todavía). Las dos alternativas de cada uno siguen en `/tests/sonidos.html` ("Dropper").
 - **La caída** se ve al derribarla (botón "Derribada" de la galería), pero en el juego aún no la derriba nada. Suena como la de siempre: la suya llega con T-118.
 - **El bot** no la toma por una amenaza de su carril y no le siembra minas. `npm run sim` no se ha pasado: sin ningún guion que la saque, no cambia nada. Toca en T-121.
 - **Para probarla en el juego:** la tecla D la suelta en el carril del puntero.

@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.44.3 | 29 dic 2026 | T-117 | Dropper pasa a ser una libélula que lleva un saco y suelta tuercas, en vez del abejorro con conos. |
 | 0.44.2 | 29 dic 2026 | T-117 | Dropper, la primera tropa que vuela: un abejorro que cruza por arriba, suelta tres conos de obra sobre lo que dispara y se va. Todavía no sale en ningún brote: llegará con el 12. |
 | 0.44.1 | 29 dic 2026 | T-116 | Por dentro, sitio para el brote 12: lo desbloqueado, lo que se hace con lo sembrado, los números de los enemigos, el final de la partida y el estado del HUD van en archivos propios. El juego se comporta igual. |
 | 0.44.0 | 27 dic 2026 | — | El semillero y el banco del taller llegan a seis puestos, y montar puestos cuesta más cuantos más haya: 20, 40, 80 y 140 engranajes. |

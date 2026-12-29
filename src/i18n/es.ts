@@ -2438,7 +2438,7 @@ export const es = {
         lid: 'Con una tapa de alcantarilla',
         sprayer: 'Dispara gasolina desde lejos',
         spotter: 'Elige blanco y dispara desde muy lejos',
-        dropper: 'Vuela y deja caer conos',
+        dropper: 'Vuela y deja caer tuercas',
         clone: 'Pequeña y débil',
         boss: (outbreak: number) => `Jefe del brote ${outbreak}`,
         bossEnraged: (outbreak: number) => `Jefe del brote ${outbreak} · fase 2`,
@@ -2491,7 +2491,7 @@ export const es = {
         spotter: (cells: string, time: string) =>
           `Se para a ${cells} casillas de lo primero sembrado y alumbra la casilla de lo que más daño hace en su carril. Pasados ${time}, dispara ahí por encima de las demás plantas. Si ves su línea de luz, pon un escudo en medio.`,
         dropper: (count: number, time: string) =>
-          `Cruza su carril volando, por encima de plantas, muros y puertas, y suelta un cono sobre lo que dispara: ${count} como mucho. Cada uno tarda ${time} en caer y su sombra marca la casilla: si mueves lo que hay ahí, falla. Después se va por arriba, sin quitarte vidas.`,
+          `Cruza su carril volando, por encima de plantas, muros y puertas, y suelta una tuerca sobre lo que dispara: ${count} como mucho. Cada una tarda ${time} en caer y su sombra marca la casilla: si mueves lo que hay ahí, falla. Después se va por arriba, sin quitarte vidas.`,
         brain: (cells: string) =>
           `Avanza oculto, a saltos de ${cells} casillas por encima de plantas y minas, y las plantas no le apuntan. Solo lo para un escudo: cae delante, se descubre y lo muerde. Una mina o la granada que estalla a su lado también lo descubre un rato. Si cruza el jardín, se pierde la partida.`,
         morris:

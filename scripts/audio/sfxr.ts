@@ -126,7 +126,7 @@ export const RECIPES = {
     params: { wave_type: 2, p_env_attack: 0.4, p_env_sustain: 0.58, p_env_decay: 0.34, p_base_freq: 0.27, p_freq_ramp: 0.125, p_lpf_freq: 0.7 },
   },
   fallWhistle: {
-    about: 'Silbido limpio que baja durante poco mas de un segundo: algo que cae del cielo, el cono de Dropper (T-117)',
+    about: 'Silbido limpio que baja durante poco mas de un segundo: algo que cae del cielo, la carga de Dropper (T-117)',
     params: { wave_type: 2, p_env_attack: 0.12, p_env_sustain: 0.52, p_env_decay: 0.46, p_base_freq: 0.52, p_freq_ramp: -0.13, p_vib_strength: 0.06, p_vib_speed: 0.4, p_lpf_freq: 0.75 },
   },
   swell: {
