@@ -121,6 +121,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-050 | [Arte] Suelo del tablero: adiós al césped a cuadros | Descartada (26 dic 2026) | M | Ninguna | Ninguna (SU-01 a SU-07 cerradas) |
 | T-116 | [Código] Hacer sitio para el brote 12: partir los archivos que están en su tope | Completada (29 dic 2026, 0.44.1) | M | Ninguna | Ninguna |
 | T-117 | [Enemigos] Dropper: la primera tropa que vuela | Completada (29 dic 2026, 0.44.2) | L | T-116 | Ninguna (DR-01 a DR-04 cerradas) |
+| T-127 | [Historia] Ánimos de Patty, Boxer y Ada, y la pista de volver por más supervivientes | Completada (29 dic 2026, 0.44.4) | M | Ninguna | Ninguna |
 
 ## Orden en que se hicieron
 

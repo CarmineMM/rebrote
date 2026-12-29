@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { RunnerGift } from '../../game/core/runners';
 import type { RoundInfo } from '../../game/EventBus';
-import { boxerHelpFate, remarkFate, type RemarkFate } from './remarks';
+import { attackFate, remarkFate, type RemarkFate } from './remarks';
 
 interface UseGiftOptions {
   onBoard: boolean;
@@ -60,6 +60,8 @@ function useBoardGift<T>(onBoard: boolean, waiting: T | null, key: string | null
     gift: current?.gift ?? null,
     hidden: fate !== 'show' && !current?.leaving,
     leaving: current?.leaving ?? false,
+    /** Ya salio: se esta viendo. */
+    speaking: current?.shown ?? false,
     shown,
     dismiss,
     gone,
@@ -78,8 +80,8 @@ export function useRunnerGift({ onBoard, round, over, covered }: UseGiftOptions)
   return useBoardGift(onBoard, waiting, runnerKey(waiting), remarkFate({ phase: round?.phase ?? null, over, covered }));
 }
 
-/** La ayuda de Boxer contra Brain: sale en cuanto Brain se para a morder, en pleno ataque (`boxerHelpFate`). */
+/** La ayuda de Boxer contra Brain: sale en cuanto Brain se para a morder, en pleno ataque (`attackFate`). */
 export function useBoxerHelp({ onBoard, round, over, covered }: UseGiftOptions) {
   const waiting = onBoard && round?.boxerHelp ? 'boxer' : null;
-  return useBoardGift(onBoard, waiting, waiting, boxerHelpFate({ over, covered }));
+  return useBoardGift(onBoard, waiting, waiting, attackFate({ over, covered }));
 }

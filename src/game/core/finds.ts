@@ -15,7 +15,7 @@
  */
 import { REFUGE } from '../config/balance';
 import { ACTS, actOf } from './acts';
-import type { OutbreakId } from './outbreaks';
+import { isOutbreakId, type OutbreakId } from './outbreaks';
 import { arrive, type Refuge, type TradeId } from './refuge';
 
 // ---------------------------------------------------------------------------
@@ -34,6 +34,12 @@ export function firstWinSurvivors(number: number): number {
 /** Los que quedan por encontrar por azar en un brote donde ya se encontro a `found` (RF-12). */
 export function findsLeft(found: number): number {
   return Math.max(0, REFUGE.finds.perOutbreak - Math.max(0, found));
+}
+
+/** ¿Queda alguien por encontrar por azar en alguno de los brotes ya vencidos (T-127)? Con el Refugio cerrado, no: aun no llega nadie. */
+export function someoneLeft(defeated: readonly string[], refuge: Refuge | null): boolean {
+  if (!refuge) return false;
+  return defeated.some((id) => isOutbreakId(id) && isOutside(id) && findsLeft(refuge.found[id] ?? 0) > 0);
 }
 
 /** ¿Sale el azar de `chance` %? `random` en [0, 1). */

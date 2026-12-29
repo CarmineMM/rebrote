@@ -181,6 +181,9 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
 - [ ] Si nombra al jugador, es una función que recibe su nombre o null, como las viñetas.
 - [ ] Cuenta la historia: nunca explica controles (eso es de los tours).
 
+### Ánimo nuevo (T-127)
+- [ ] Su frase está en `story.praise.first.<invento>` en los dos idiomas: corta, alegre y con la voz de quien lo hizo (Patty y Ada, español de España). No dice "poder" ni explica cómo se usa.
+
 ### Idioma nuevo
 - [ ] `src/i18n/xx.ts` declarado como `Dictionary`, con su `locale` y `decimalComma`.
 - [ ] Añadido a `LANGUAGES`, `LANGUAGE_NAMES` y al tipo `Language`.

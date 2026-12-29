@@ -25,6 +25,7 @@ export type ScriptedStoryId =
   | 'leaving'
   | 'michelangeloDown'
   | 'adaTrusts'
+  | 'moreSurvivors'
   | 'towerArrival'
   | 'emptyTower'
   | 'cityArrival'
@@ -192,6 +193,14 @@ export const STORIES = {
     { id: 'hands', speaker: 'boxer', expression: 'normal' },
     { id: 'sendThem', speaker: 'ada', expression: 'happy' },
   ],
+  /**
+   * En el Invernadero, con el Refugio abierto (T-127): Boxer da la pista de que en los brotes de afuera ya vencidos quiza quede gente.
+   * Solo si es verdad (`someoneLeft`, `src/game/core/finds.ts`).
+   */
+  moreSurvivors: [
+    { id: 'notAlone', speaker: 'boxer', expression: 'normal' },
+    { id: 'goBack', speaker: 'boxer', expression: 'happy' },
+  ],
   /** Al empezar el brote 9 (T-096): llegan a la torre. Ada duda y Patty, sin saberlo, presenta a Nimda, el de las Mil Puertas. */
   towerArrival: [
     { id: 'arrived', speaker: 'boxer', expression: 'normal' },
@@ -289,6 +298,15 @@ export const STORY_AFTER_BOSS: Readonly<Partial<Record<OutbreakId, readonly Stor
 };
 
 /**
+ * Las que salen en el Invernadero sin venir de una partida, y tras que brote se cuentan en la historia: Patty se presenta tras el
+ * primero y Boxer da la pista de los supervivientes tras el que abre el Refugio (T-127).
+ */
+export const STORY_IN_GREENHOUSE: Readonly<Partial<Record<OutbreakId, StoryId>>> = {
+  [FIRST_OUTBREAK]: 'pattyGreenhouse',
+  melissa: 'moreSurvivors',
+};
+
+/**
  * Las secuencias que son una cinematica (T-049, ADR-0027) y no viñetas: la pinta `CinematicOverlay` con los planos de
  * `CINEMATICS` (`src/game/view/cinematic/cinematics.ts`), cada paso un plano. La rebelion, al caer Creeper; la salida del
  * refugio, al empezar el brote 5 (T-057); la torre vacia, al caer Nimda (T-096), y el encargo, al caer Blaster (T-115).
@@ -334,14 +352,14 @@ function roundStories(outbreak: OutbreakId): { round: number; id: StoryId }[] {
 
 /**
  * En el orden de la historia: asi se cuentan en el Invernadero para volver a verlas (Y-05). Por cada brote, las de sus
- * rondas y lo que cuenta Boxer de su jefe antes del combate (T-032), en el orden de sus rondas, y lo que sale al vencerlo;
- * tras el primero, Patty.
+ * rondas y lo que cuenta Boxer de su jefe antes del combate (T-032), en el orden de sus rondas, lo que sale al vencerlo y lo
+ * del Invernadero (`STORY_IN_GREENHOUSE`).
  */
 export const STORY_ORDER: readonly StoryId[] = OUTBREAKS.flatMap(({ id }): StoryId[] => {
   const lore = bossFirstSeenRound(id);
   const during = [...roundStories(id), ...(lore === null ? [] : [{ round: lore + 0.5, id: loreStory(id) }])].sort((a, b) => a.round - b.round);
-  const after = STORY_AFTER_BOSS[id] ?? [];
-  return [...during.map((story) => story.id), ...after, ...(id === FIRST_OUTBREAK ? (['pattyGreenhouse'] as const) : [])];
+  const later = STORY_IN_GREENHOUSE[id];
+  return [...during.map((story) => story.id), ...(STORY_AFTER_BOSS[id] ?? []), ...(later ? [later] : [])];
 });
 
 /** Cuando puede salir sola una secuencia. */
@@ -351,10 +369,10 @@ export type StoryMoment =
   /** Se vencio al jefe del brote. */
   | { readonly kind: 'victory'; readonly outbreak: OutbreakId }
   /**
-   * Se esta en el Invernadero, con estos brotes vencidos y, si tiene una partida guardada, el brote que juega en ella (T-057,
-   * SA-04).
+   * Se esta en el Invernadero, con estos brotes vencidos, si tiene una partida guardada, el brote que juega en ella (T-057,
+   * SA-04), y si en alguno de los vencidos queda gente por encontrar (T-127).
    */
-  | { readonly kind: 'greenhouse'; readonly defeated: readonly string[]; readonly playing?: OutbreakId | null };
+  | { readonly kind: 'greenhouse'; readonly defeated: readonly string[]; readonly playing?: OutbreakId | null; readonly someoneLeft?: boolean };
 
 /**
  * Las secuencias que salen solas en este momento, en orden, sin las ya vistas (una vista no vuelve a salir sola):
@@ -368,7 +386,7 @@ export type StoryMoment =
  * - en el Invernadero, lo de despues de un jefe que quedo sin ver (quien vencio a Creeper sin verlo, Y-06; quien vio las
  *   viñetas de Creeper antes de T-049 ve una vez la cinematica, MC-11; quien vencio a Michelangelo antes de T-062, la
  *   llegada de Ada; quien vencio a Melissa antes de T-075, "Ada confia") y lo que abre un brote ya empezado sin verlo (`STORY_CATCH_UP`: la salida del refugio, T-057, SA-04),
- *   todo en el orden de la historia, y despues Patty.
+ *   todo en el orden de la historia, despues Patty y, si queda gente por encontrar, la pista de Boxer (T-127).
  */
 export function storiesAt(moment: StoryMoment, seen: readonly string[]): StoryId[] {
   const due: StoryId[] = [];
@@ -392,6 +410,7 @@ export function storiesAt(moment: StoryMoment, seen: readonly string[]): StoryId
     }
     // La salida del refugio va antes que la llegada de Ada, aunque una salga al empezar un brote y la otra al acabarlo.
     due.push(...pending.sort((a, b) => STORY_ORDER.indexOf(a) - STORY_ORDER.indexOf(b)), 'pattyGreenhouse');
+    if (moment.someoneLeft) due.push('moreSurvivors');
   }
   return due.filter((id) => !seen.includes(id));
 }

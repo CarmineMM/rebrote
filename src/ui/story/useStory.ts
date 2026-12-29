@@ -25,6 +25,8 @@ interface UseStoryOptions {
    * Invernadero (T-057, SA-04).
    */
   playing: OutbreakId | null;
+  /** En alguno de los brotes vencidos queda gente por encontrar (T-127): Boxer da la pista en el Invernadero. */
+  someoneLeft: boolean;
   /**
    * Una secuencia vista quedo apuntada (acabada o saltada, no al volver a verla): quien guarda el progreso lo vuelve a
    * leer, y si es la que pregunta el nombre, comprueba que el jugador ya tiene uno (T-033).
@@ -40,7 +42,7 @@ interface Queued {
   readonly key: number;
 }
 
-export function useStory({ player, onBoard, round, wonOutbreak, greenhouse, playing, onSeen }: UseStoryOptions) {
+export function useStory({ player, onBoard, round, wonOutbreak, greenhouse, playing, someoneLeft, onSeen }: UseStoryOptions) {
   const [queue, setQueue] = useState<readonly Queued[]>([]);
   const [stepIndex, setStepIndex] = useState(0);
   const nextKey = useRef(1);
@@ -89,7 +91,9 @@ export function useStory({ player, onBoard, round, wonOutbreak, greenhouse, play
     const moment = `greenhouse:${player}:${defeatedKey}:${playing ?? ''}`;
     if (moment === lastMoment.current) return;
     lastMoment.current = moment;
-    enqueue(storiesAt({ kind: 'greenhouse', defeated: defeatedKey ? defeatedKey.split(',') : [], playing }, seen()));
+    enqueue(storiesAt({ kind: 'greenhouse', defeated: defeatedKey ? defeatedKey.split(',') : [], playing, someoneLeft }, seen()));
+    // `someoneLeft` se lee al entrar: si "Ada confia" abre el Refugio estando ya dentro, la pista espera a la proxima visita y no
+    // pisa el aviso del Refugio abierto.
   }, [inGreenhouse, defeatedKey, playing, player, enqueue]);
 
   // Al salir de la partida o del Invernadero, lo que no salio se queda sin ver: volvera a tocar la proxima vez.

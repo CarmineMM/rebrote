@@ -180,7 +180,7 @@ export const en: Dictionary = {
         'The seedbed fills the basket each outbreak. Come collect it!',
         'If we need more room, Patty makes it. Ada builds the spots.',
         'They get bored fast. Better to keep them busy.',
-        'Win out there and sometimes you find someone. Bring them home!',
+        'Short of hands? Go back to the outside outbreaks: someone may be left.',
         'Too many of us? Send someone to another shelter. They leave a gift.',
       ],
       research: [
@@ -702,6 +702,7 @@ export const en: Dictionary = {
       leaving: 'Leaving the refuge',
       michelangeloDown: 'Ada',
       adaTrusts: 'Ada trusts you',
+      moreSurvivors: 'Someone may be left',
       towerArrival: "We're here",
       emptyTower: 'The empty tower',
       cityArrival: 'Light in the windows',
@@ -815,6 +816,10 @@ export const en: Dictionary = {
         hands: 'More hands. We could use them.',
         sendThem: "Then I'll send them over. Find them something to do: they get bored fast.",
       },
+      moreSurvivors: {
+        notAlone: (name) => `I've been thinking${name ? `, ${name}` : ''}. Ada can't be the only one who was hiding people.`,
+        goBack: "There may still be someone in the outbreaks we've beaten since we left the shelter. It'd be worth going back to look!",
+      },
       towerArrival: {
         arrived: "We're here. This is the tower. The main AI should be in here.",
         tooEasy: "I don't think it's that easy. Look: the door's open.",
@@ -853,6 +858,14 @@ export const en: Dictionary = {
       },
     },
     remarks: {
+      elkCloner: {
+        notLuck: 'Creeper wasn’t luck. You’re really good at this.',
+        goodAim: 'My plants have never aimed this well! That’s all you.',
+        talent: 'See, Patty? I told you this one had talent.',
+        greenThumb: 'Talent and a green thumb. Almost as green as mine!',
+        years: 'It took me years to learn this. It took you no time.',
+        goodHands: 'Let him bring his poems. The garden’s in good hands!',
+      },
       morris: {
         untouched: "Nice. They didn't even get close.",
         tooGood: "Hey, you're good at this. Too good to keep hiding.",
@@ -911,6 +924,27 @@ export const en: Dictionary = {
     },
     runnerCoins: (amount) => `${amount} coins`,
     boxerHelp: 'I’ll help you, friend!',
+    praise: {
+      first: {
+        relocate: 'Perfect move! You used that so well!',
+        grenade: 'What a throw! I knew you’d love that grenade!',
+        iceWall: 'What a lovely wall! Let them try to cross it now!',
+        gearWheel: 'Look at it roll! And not a single chip!',
+        caltrops: 'Ha! Watch your step! Great spot for my caltrops.',
+        fullThrottle: 'Yesss, go go go!',
+      },
+      again: {
+        fullThrottle: [
+          'Go, go, go!',
+          'Faster! Don’t let up!',
+          'That’s the way! What a lovely racket!',
+          'Come on, come on, come on!',
+          'Oh yeah! Look at them shoot!',
+          'Again! We love it!',
+        ],
+      },
+    },
+    together: (one, other) => `${one} and ${other}`,
   },
 
   defeat: {

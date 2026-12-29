@@ -28,7 +28,8 @@ export interface Remark {
 }
 
 /**
- * El guion de los comentarios de cada brote (`docs/specs/04-historia.md`). El brote 4, el giro: Boxer ve como juega el
+ * El guion de los comentarios de cada brote (`docs/specs/04-historia.md`). El brote 2 (T-127): Boxer y Patty, entre ellos, sobre
+ * lo bien que se le da al jugador; en la 5 habla Boxer de Elk Cloner. El brote 4, el giro: Boxer ve como juega el
  * jugador y propone salir; Patty duda un poco y se va convenciendo (T-043). El brote 5, el primero del viaje: Patty avisa
  * de que afuera no hay que confiarse (T-057), en la ronda 2 porque la 1 la abre la cinematica de la salida. El brote 6, Ada
  * y Patty sobre Melissa (T-065). El brote 7, el Brick (T-079): Patty lo ve llegar en la ronda 1 y Ada da la pista en la 3.
@@ -41,6 +42,14 @@ export interface Remark {
  * la regla del brote (la linea de luz y el muro) y Patty cae en que la mejor planta es el cebo; en la 5, Boxer cuenta quien fue.
  */
 export const REMARKS: Readonly<Partial<Record<OutbreakId, readonly Remark[]>>> = {
+  elkCloner: [
+    { id: 'notLuck', round: 0, speaker: 'boxer', expression: 'happy' },
+    { id: 'goodAim', round: 1, speaker: 'patty', expression: 'happy' },
+    { id: 'talent', round: 2, speaker: 'boxer', expression: 'happy' },
+    { id: 'greenThumb', round: 3, speaker: 'patty', expression: 'happy' },
+    { id: 'years', round: 5, speaker: 'boxer', expression: 'normal' },
+    { id: 'goodHands', round: 6, speaker: 'patty', expression: 'happy' },
+  ],
   morris: [
     { id: 'untouched', round: 1, speaker: 'boxer', expression: 'happy' },
     { id: 'tooGood', round: 2, speaker: 'boxer', expression: 'happy' },
@@ -124,25 +133,34 @@ export function runnerLine(t: Dictionary, gift: RunnerGift, name: string | null)
   return typeof line === 'function' ? line(name) : line;
 }
 
+/** El ritmo de un bocadillo del tablero: el de los comentarios (`REMARK`) o el de los animos (`PRAISE_PACE`, T-127). */
+export interface RemarkPace {
+  /** Lo que espera a salir, ya sin nada encima. */
+  readonly delayMs: number;
+  /** Lo que esta en pantalla, de que empieza a hablar a que se va, si la frase es corta. */
+  readonly onScreenMs: number;
+  /** Lo que sigue en pantalla, como poco, cuando ya salio la frase entera. */
+  readonly minHoldMs: number;
+}
+
 /**
  * Ritmo del comentario (HG-03). Espera un poco a que entre la ronda y su aviso, dice la frase letra a letra y se queda
  * en pantalla lo justo para leerla: en total, unos 5 s. Un toque lo cierra antes. Todo se cuenta solo mientras se ve: la
  * pausa, una ficha o el aviso de girar lo congelan.
  */
-export const REMARK = {
-  /** Lo que espera a salir, ya sin nada encima, al empezar la preparacion. */
+export const REMARK: RemarkPace = {
   delayMs: 1200,
-  /** Lo que esta en pantalla, de que empieza a hablar a que se va, si la frase es corta. */
   onScreenMs: 5000,
-  /** Lo que sigue en pantalla, como poco, cuando ya salio la frase entera: una larga se queda un poco mas de 5 s. */
+  // Una frase larga se queda un poco mas de 5 s.
   minHoldMs: 2500,
-  /** Lo que tarda en irse. */
-  leaveMs: 260,
-} as const;
+};
 
-/** Lo que se queda el comentario en pantalla con la frase ya entera: hasta unos 5 s en total, y nunca menos de `minHoldMs`. */
-export function remarkHoldMs(line: string): number {
-  return Math.max(REMARK.minHoldMs, REMARK.onScreenMs - typingDuration(line));
+/** Lo que tarda en irse un bocadillo del tablero. */
+export const REMARK_LEAVE_MS = 260;
+
+/** Lo que se queda el bocadillo en pantalla con la frase ya entera: hasta unos 5 s en total, y nunca menos de `minHoldMs`. */
+export function remarkHoldMs(line: string, pace: RemarkPace = REMARK): number {
+  return Math.max(pace.minHoldMs, pace.onScreenMs - typingDuration(line));
 }
 
 /** Lo que pasa con un comentario en pantalla segun el momento: sigue, espera tapado o se corta. */
@@ -160,10 +178,10 @@ export function remarkFate(state: { readonly phase: RoundPhase | null; readonly 
 }
 
 /**
- * Que hace la ayuda de Boxer contra Brain (`core/boxerHelp.ts`): sale en pleno ataque, asi que solo la corta que se acabe la
- * partida. Como los comentarios, espera tapada mientras hay algo encima.
+ * Que hace lo que se dice en pleno ataque, la ayuda de Boxer contra Brain (`core/boxerHelp.ts`) y los animos (`praise.ts`): solo lo
+ * corta que se acabe la partida. Como los comentarios, espera tapado mientras hay algo encima.
  */
-export function boxerHelpFate(state: { readonly over: boolean; readonly covered: boolean }): RemarkFate {
+export function attackFate(state: { readonly over: boolean; readonly covered: boolean }): RemarkFate {
   if (state.over) return 'cut';
   return state.covered ? 'wait' : 'show';
 }

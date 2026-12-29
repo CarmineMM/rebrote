@@ -714,18 +714,20 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/ui/story/
 
-- `BoardRemarks.tsx`: Lo que se dice en el tablero sin parar el juego (`BoardRemarks`): los comentarios de la historia (T-043, `useRemark`), el regalo de los recaderos del Refugio (T-077, `useRunnerGift`) y la ayuda de Boxer contra Brain (`useBoxerHelp`).
+- `BoardRemarks.tsx`: Lo que se dice en el tablero sin parar el juego (`BoardRemarks`): los comentarios de la historia, los regalos de monedas y los animos al usar un invento.
 - `CinematicOverlay.tsx`: La cinematica en pantalla (T-049, `CinematicOverlay`): el lienzo, el titulo de la escena y la franja con la narracion de quien habla, con el texto letra a letra (`captionParts`) o al paso de su voz grabada (`useNarration`, T-104).
 - `GiftBubble.tsx`: Un regalo de monedas en pantalla (`GiftBubble`): el de los recaderos del Refugio (T-077), que traen Patty o Ada en la preparacion, y la ayuda de Boxer contra Brain (`core/boxerHelp.ts`), en pleno ataque.
 - `Portrait.tsx`: Los personajes en la interfaz (T-031, T-032): los fotogramas del retrato, la cara que habla y parpadea, y el retrato pequeno y redondo (`Cameo`) que sale en los tours, en los avisos de desbloqueo y en la ficha del jefe.
 - `RemarkBubble.tsx`: Comentario de la historia en pantalla (T-043, HG-01, `RemarkBubble`): el retrato redondo de quien habla en una esquina de abajo y un bocadillo pequeno con su frase, letra a letra y con su voz.
 - `StoryOverlay.tsx`: Una vineta de la historia (T-031, ADR-0019) sobre la escena oscurecida: el busto de quien habla, su nombre y el bocadillo.
+- `praise.ts`: Los animos al usar un invento o un ingenio (T-127): quien lo hizo lo celebra en un bocadillo pequeno, sin parar el juego.
 - `remarks.ts`: Los comentarios de la historia (T-043, ADR-0019): una frase de un personaje en la preparacion de una ronda, en un bocadillo pequeno en una esquina, que no para el juego y se va sola.
 - `speech.ts`: Lo que dicen Boxer y Patty fuera de las vinetas (T-032): quien presenta cada desbloqueo con que frase.
 - `stories.ts`: Las vinetas de la historia (T-031, ADR-0019): que secuencias hay, quien dice cada vineta y con que cara, y cuando sale cada secuencia.
 - `typewriter.ts`: Ritmo del texto de las viñetas (T-031, Y-07): sale letra a letra, con una pausa tras cada signo que corta la frase, y un toque lo completa de golpe.
 - `useBoardGift.ts`: Pone en el tablero los regalos de monedas que esperan en la partida (`useBoardGift`): el de los recaderos del Refugio en la preparacion (T-077, `useRunnerGift`) y la ayuda de Boxer contra Brain en pleno ataque (`useBoxerHelp`).
 - `useNarration.ts`: La voz grabada de un plano de una cinematica (T-104, ADR-0032): se la pide al motor cuando toca hablar, la para con la pausa, la corta al pasar de plano y baja la musica mientras habla.
+- `usePraise.ts`: Pone en pantalla los animos al usar un invento o un ingenio (T-127, `usePraise`): escucha lo que hace el jugador, pregunta a `praiseFor` si toca y los saca de uno en uno.
 - `useRemark.ts`: Pone los comentarios de la historia en la preparacion de las rondas (T-043, `useRemark`): elige el que toca con `remarkAt`, lo apunta como visto al verse y lo retira al cerrarlo, acabarlo o empezar el ataque.
 - `useStory.ts`: Pone en marcha las vinetas de la historia (T-031, ADR-0019).
 

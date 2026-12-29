@@ -101,6 +101,8 @@ export function useRemark({ player, onBoard, round, over, covered }: UseRemarkOp
     /** Tapado: no se ve y su reloj no corre. */
     hidden: fate !== 'show' && !current?.leaving,
     leaving: current?.leaving ?? false,
+    /** Ya salio: se esta viendo (o se fue tapando). */
+    speaking: current?.shown ?? false,
     shown,
     dismiss,
     gone,

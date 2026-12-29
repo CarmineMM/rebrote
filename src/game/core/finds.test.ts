@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { OUTBREAKS, REFUGE } from '../config/balance';
-import { findsLeft, firstWinSurvivors, isOutside, rollScouts, rollSurvivors, scoutBonus, scoutChance, welcomeFinds, type FindsChance } from './finds';
+import { findsLeft, firstWinSurvivors, isOutside, rollScouts, rollSurvivors, scoutBonus, scoutChance, someoneLeft, welcomeFinds, type FindsChance } from './finds';
 import { outbreakNumber } from './outbreaks';
 import { arrive, growRoom, openRefuge, seeRefuge, type Refuge } from './refuge';
 
@@ -72,6 +72,28 @@ describe('encontrar supervivientes: de donde llega la gente (T-076, RF-03)', () 
     rollSurvivors(win(5, { found: 2 }), openRefuge(), counting);
     rollSurvivors(win(3), openRefuge(), counting);
     expect(calls).toBe(1);
+  });
+});
+
+describe('¿queda alguien por encontrar en lo ya vencido? (T-127)', () => {
+  const inside = ['creeper', 'elkCloner', 'brain', 'morris'];
+  const refuge = openRefuge();
+
+  it('con un brote de afuera vencido y sin encontrar a todos, si; dentro del refugio, nunca', () => {
+    expect(someoneLeft([...inside, 'michelangelo'], refuge)).toBe(true);
+    expect(someoneLeft(inside, refuge)).toBe(false);
+    expect(someoneLeft([], refuge)).toBe(false);
+  });
+
+  it('encontrados todos los de los vencidos, no; con otro brote mas, otra vez si', () => {
+    const all = { ...refuge, found: { michelangelo: REFUGE.finds.perOutbreak } };
+    expect(someoneLeft([...inside, 'michelangelo'], all)).toBe(false);
+    expect(someoneLeft([...inside, 'michelangelo', 'melissa'], all)).toBe(true);
+  });
+
+  it('con el Refugio cerrado, no: aun no llega nadie. Y un brote que ya no existe no cuenta', () => {
+    expect(someoneLeft([...inside, 'michelangelo'], null)).toBe(false);
+    expect(someoneLeft(['otro'], refuge)).toBe(false);
   });
 });
 

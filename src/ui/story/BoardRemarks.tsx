@@ -1,15 +1,23 @@
 /**
- * Lo que se dice en el tablero sin parar el juego (`BoardRemarks`): los comentarios de la historia (T-043, `useRemark`), el
- * regalo de los recaderos del Refugio (T-077, `useRunnerGift`) y la ayuda de Boxer contra Brain (`useBoxerHelp`). Cada regalo
- * espera a que se vaya lo de antes (RC-04): nunca salen dos a la vez.
+ * Lo que se dice en el tablero sin parar el juego (`BoardRemarks`): los comentarios de la historia, los regalos de monedas y los
+ * animos al usar un invento.
+ *
+ * Los comentarios son de T-043 (`useRemark`); los regalos, el de los recaderos del Refugio (T-077, `useRunnerGift`) y la ayuda de Boxer
+ * contra Brain (`useBoxerHelp`); los animos, de T-127 (`usePraise`). Cada uno espera a que se vaya lo de antes (RC-04): nunca salen dos
+ * a la vez.
+ *
+ * OJO: un animo que ya se ve tapa a lo demas, y lo demas, si ya se ve, no deja salir al animo. Es a proposito que no sea al reves en
+ * los dos: si cada uno esperase siempre al otro, dos que salen a la vez se taparian para siempre.
  */
 import { BRAIN } from '../../game/config/balance';
 import { GameEvents, type RoundInfo } from '../../game/EventBus';
 import { useText } from '../useText';
 import { RemarkBubble } from './RemarkBubble';
 import { GiftBubble } from './GiftBubble';
+import { PRAISE_BY, PRAISE_PACE, praiseText } from './praise';
 import { remarkText, runnerLine } from './remarks';
 import { useBoxerHelp, useRunnerGift } from './useBoardGift';
+import { usePraise } from './usePraise';
 import { useRemark } from './useRemark';
 
 interface BoardRemarksProps {
@@ -26,12 +34,32 @@ interface BoardRemarksProps {
 
 export function BoardRemarks({ player, name, onBoard, round, over, covered }: BoardRemarksProps) {
   const t = useText();
-  const remark = useRemark({ player, onBoard, round, over, covered });
-  const runner = useRunnerGift({ onBoard, round, over, covered: covered || remark.remark !== null });
-  const boxer = useBoxerHelp({ onBoard, round, over, covered: covered || remark.remark !== null || runner.gift !== null });
+  const praise = usePraise({ onBoard, over });
+  const busy = covered || praise.speaking;
+  const remark = useRemark({ player, onBoard, round, over, covered: busy });
+  const runner = useRunnerGift({ onBoard, round, over, covered: busy || remark.remark !== null });
+  const boxer = useBoxerHelp({ onBoard, round, over, covered: busy || remark.remark !== null || runner.gift !== null });
+  const praiseWaits = !praise.speaking && (remark.speaking || runner.speaking || boxer.speaking);
   if (!onBoard) return null;
   return (
     <>
+      {praise.praise && (
+        <RemarkBubble
+          key={`praise:${praise.key}`}
+          speaker={PRAISE_BY[praise.praise.power][0]}
+          partner={PRAISE_BY[praise.praise.power][1]}
+          expression="happy"
+          line={praiseText(t, praise.praise)}
+          side="left"
+          pace={PRAISE_PACE}
+          hopping
+          hidden={(covered || praiseWaits) && !praise.leaving}
+          leaving={praise.leaving}
+          onShown={praise.shown}
+          onDismiss={praise.dismiss}
+          onGone={praise.gone}
+        />
+      )}
       {remark.remark && remark.outbreak && (
         <RemarkBubble
           key={`${remark.outbreak}:${remark.remark.id}`}

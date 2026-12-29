@@ -256,7 +256,7 @@ export const es = {
         'El semillero llena el cesto en cada brote. ¡Ven a recogerlo!',
         'Si hace falta más sitio, Patty lo hace. Los puestos los monta Ada.',
         'Se aburren enseguida. Mejor con algo que hacer.',
-        'Ganando ahí fuera, a veces encuentras a alguien. ¡Tráelo!',
+        '¿Faltan manos? Vuelve a los brotes de afuera: quizá quede alguien.',
         'Si sobra gente, envíala a otro refugio. Deja un regalo al irse.',
       ],
       /** La mesa de investigacion (T-083): Patty y Ada, por turno, empezando por Patty (`hosts.ts`). */
@@ -911,6 +911,8 @@ export const es = {
       michelangeloDown: 'Ada',
       // T-075: al caer Melissa, Ada confia en ellos y manda al Invernadero a la gente que escondia.
       adaTrusts: 'Ada confía',
+      // T-127: Boxer, en el Invernadero, con el Refugio ya abierto.
+      moreSurvivors: 'Quizá quede alguien',
       // T-096: la llegada a la torre, al empezar el brote 9, y la cinematica que cierra el viaje, al caer Nimda.
       towerArrival: 'Llegamos',
       emptyTower: 'La torre vacía',
@@ -1062,6 +1064,14 @@ export const es = {
         hands: 'Más manos. Nos hacen falta.',
         sendThem: 'Entonces os los mando. Buscadles algo que hacer, que se aburren enseguida.',
       },
+      /**
+       * En el Invernadero, con el Refugio abierto (T-127): la pista de que volver a un brote vencido sirve para encontrar a mas
+       * gente. Solo en los de afuera, del 5 en adelante: en los del refugio nunca hay nadie (`core/finds.ts`).
+       */
+      moreSurvivors: {
+        notAlone: (name: string | null) => `Estuve pensando${name ? `, ${name}` : ''}. Ada no puede ser la única que escondía gente.`,
+        goBack: 'En los brotes que superamos desde que salimos del refugio quizá quede alguien. ¡Valdría la pena volver a buscar!',
+      },
       /** Al empezar el brote 9 (T-096): llegan a la torre y Ada duda. "¿Cuál de ellas?" presenta a Nimda sin nombrarlo. */
       towerArrival: {
         arrived: 'Llegamos. Esta es la torre. Aquí debería estar la IA principal.',
@@ -1117,6 +1127,15 @@ export const es = {
      * 568 × 320.
      */
     remarks: {
+      // T-127: el brote 2. Boxer y Patty, entre ellos, sobre lo bien que se le da al jugador. En la 5 esta la viñeta de Elk Cloner.
+      elkCloner: {
+        notLuck: 'Lo de Creeper no fue suerte. Esto se te da muy bien.',
+        goodAim: '¡Mis plantas nunca habían apuntado tan bien! Eso es cosa tuya.',
+        talent: '¿Ves, Patty? Te dije que tenía talento.',
+        greenThumb: 'Talento y buena mano con las plantas. ¡Casi como yo!',
+        years: 'Yo tardé años en aprender esto. Tú, un rato.',
+        goodHands: 'Que venga con sus poemas. ¡El jardín está en buenas manos!',
+      },
       morris: {
         untouched: 'Bien. Ni se acercaron.',
         tooGood: 'Oye, esto se te da bien. Demasiado bien para seguir escondidos.',
@@ -1192,6 +1211,32 @@ export const es = {
     runnerCoins: (amount: string) => `${amount} monedas`,
     /** Boxer asoma con monedas la primera vez que Brain se para a morder (`core/boxerHelp.ts`). */
     boxerHelp: '¡Te ayudaré, amigo!',
+    /**
+     * Los animos al usar un invento o un ingenio por primera vez (T-127, `src/ui/story/praise.ts`): los dice quien lo hizo,
+     * Patty o Ada. A toda marcha, las dos a coro, y siempre: la primera vez con la suya y despues con una de `again`.
+     */
+    praise: {
+      first: {
+        relocate: '¡Mudanza perfecta! ¡Qué bien lo has usado!',
+        grenade: '¡Qué buen lanzamiento! ¡Sabía que esa granada te iba a gustar!',
+        iceWall: '¡Qué muro tan bonito! ¡Que intenten cruzarlo ahora!',
+        gearWheel: '¡Mira cómo rueda! ¡Y sin un solo chip!',
+        caltrops: '¡Ja! ¡Que miren dónde pisan! Buen sitio para mis abrojos.',
+        fullThrottle: '¡Siii, daleee!',
+      },
+      again: {
+        fullThrottle: [
+          '¡Dale, dale, dale!',
+          '¡Más rápido! ¡Que no paren!',
+          '¡Así se hace! ¡Qué ruido más bonito!',
+          '¡Vamos, vamos, vamos!',
+          '¡Toma ya! ¡Mira cómo disparan!',
+          '¡Otra vez! ¡Nos encanta!',
+        ] as readonly string[],
+      },
+    },
+    /** La placa de dos que hablan a la vez (T-127). */
+    together: (one: string, other: string) => `${one} y ${other}`,
   },
 
   defeat: {

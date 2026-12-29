@@ -3,7 +3,7 @@ import { OUTBREAKS } from '../../game/config/balance';
 import { bossFirstSeenRound } from '../../game/core/rounds';
 import type { OutbreakId } from '../../game/core/outbreaks';
 import { LANGUAGES, text } from '../../i18n';
-import { REMARK, REMARKS, boxerHelpFate, remarkAt, remarkFate, remarkHoldMs, remarkKey, remarkText, type Remark } from './remarks';
+import { REMARK, REMARKS, attackFate, remarkAt, remarkFate, remarkHoldMs, remarkKey, remarkText, type Remark } from './remarks';
 import { STORY_AT_ROUND, STORY_ORDER, replayableStories } from './stories';
 import { typingDuration } from './typewriter';
 
@@ -58,6 +58,37 @@ describe('comentarios de la historia (T-043)', () => {
     const patty = (REMARKS.morris ?? []).filter((remark) => remark.speaker === 'patty').map((remark) => remark.expression);
     expect(patty[0]).toBe('doubtful');
     expect(patty.at(-1)).toBe('happy');
+  });
+});
+
+describe('Boxer y Patty, en el brote 2 (T-127)', () => {
+  const ROUNDS = [1, 2, 3, 4, 6, 7];
+
+  it('hablan por turno en todas las rondas menos la 5, que es la de la viñeta de Elk Cloner', () => {
+    expect((REMARKS.elkCloner ?? []).map((remark) => remark.round + 1)).toEqual(ROUNDS);
+    expect((REMARKS.elkCloner ?? []).map((remark) => remark.speaker)).toEqual(['boxer', 'patty', 'boxer', 'patty', 'boxer', 'patty']);
+    expect(bossFirstSeenRound('elkCloner')).toBe(4);
+    expect(remarkAt(at(4, 'prep', 'elkCloner'), [])).toBeNull();
+  });
+
+  it('dicen lo del guion en los dos idiomas', () => {
+    const say = (language: 'es' | 'en') => (REMARKS.elkCloner ?? []).map((remark) => remarkText(text(language), 'elkCloner', remark, null));
+    expect(say('es')).toEqual([
+      'Lo de Creeper no fue suerte. Esto se te da muy bien.',
+      '¡Mis plantas nunca habían apuntado tan bien! Eso es cosa tuya.',
+      '¿Ves, Patty? Te dije que tenía talento.',
+      'Talento y buena mano con las plantas. ¡Casi como yo!',
+      'Yo tardé años en aprender esto. Tú, un rato.',
+      'Que venga con sus poemas. ¡El jardín está en buenas manos!',
+    ]);
+    expect(say('en')).toEqual([
+      'Creeper wasn’t luck. You’re really good at this.',
+      'My plants have never aimed this well! That’s all you.',
+      'See, Patty? I told you this one had talent.',
+      'Talent and a green thumb. Almost as green as mine!',
+      'It took me years to learn this. It took you no time.',
+      'Let him bring his poems. The garden’s in good hands!',
+    ]);
   });
 });
 
@@ -291,10 +322,10 @@ describe('que hace un comentario segun el momento (T-043)', () => {
   });
 });
 
-describe('la ayuda de Boxer contra Brain en pantalla', () => {
+describe('lo que se dice en pleno ataque: la ayuda de Boxer contra Brain y los animos', () => {
   it('sale en pleno ataque, espera tapada y solo la corta el final de la partida', () => {
-    expect(boxerHelpFate({ over: false, covered: false })).toBe('show');
-    expect(boxerHelpFate({ over: false, covered: true })).toBe('wait');
-    expect(boxerHelpFate({ over: true, covered: false })).toBe('cut');
+    expect(attackFate({ over: false, covered: false })).toBe('show');
+    expect(attackFate({ over: false, covered: true })).toBe('wait');
+    expect(attackFate({ over: true, covered: false })).toBe('cut');
   });
 });

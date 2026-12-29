@@ -167,6 +167,23 @@ Notas:
 - Quien vio las viñetas de Creeper antes de T-049 ve la cinemática una vez al entrar al Invernadero (MC-11). Se vuelve a ver desde "Historia" con el título "La rebelión"; las viñetas 4 y 5, con "Esto no ha terminado".
 - En inglés, los títulos de las escenas son "Her" y "The refuge", y el de la cinemática, "The uprising".
 
+## El brote 2, con compañía (T-127, hecho el 29 dic 2026)
+
+Pedido por Carmine el 29 dic 2026: el brote 2 se sentía muy solitario. Patty y Boxer le dicen al jugador que se le da muy bien. Seis comentarios (`REMARKS.elkCloner`), uno por ronda; en la 5 está la viñeta de Boxer sobre Elk Cloner.
+
+| Ronda | Quién (cara) | Español | Inglés |
+|---|---|---|---|
+| 1 (`story.remarks.elkCloner.notLuck`) | Boxer (contento) | "Lo de Creeper no fue suerte. Esto se te da muy bien." | "Creeper wasn't luck. You're really good at this." |
+| 2 | Patty (contenta) | "¡Mis plantas nunca habían apuntado tan bien! Eso es cosa tuya." | "My plants have never aimed this well! That's all you." |
+| 3 | Boxer (contento) | "¿Ves, Patty? Te dije que tenía talento." | "See, Patty? I told you this one had talent." |
+| 4 | Patty (contenta) | "Talento y buena mano con las plantas. ¡Casi como yo!" | "Talent and a green thumb. Almost as green as mine!" |
+| 6 | Boxer (normal) | "Yo tardé años en aprender esto. Tú, un rato." | "It took me years to learn this. It took you no time." |
+| 7 | Patty (contenta) | "Que venga con sus poemas. ¡El jardín está en buenas manos!" | "Let him bring his poems. The garden's in good hands!" |
+
+## Los ánimos al usar un invento (T-127, hecho el 29 dic 2026)
+
+Pedidos por Carmine el 29 dic 2026. Quien hizo el invento lo celebra al usarlo: Patty los suyos y Ada sus ingenios, solo la primera vez. A toda marcha la celebran las dos a la vez y siempre: la primera vez, "¡Siii, daleee!" (*Yesss, go go go!*); después, una de seis frases, nunca la misma dos veces seguidas. No paran el juego. Las frases están en `story.praise` de `src/i18n/`; quién celebra cada uno, en `PRAISE_BY` (`src/ui/story/praise.ts`).
+
 ## El giro: la historia del brote 4 (T-043)
 
 Decidido por Carmine el 23 nov 2026:
@@ -303,6 +320,19 @@ Notas:
 - En el Refugio los recibe Boxer (SV-02): sus frases de ayuda explican el reparto ("Aquí repartimos el trabajo. Toca a alguien para cambiarlo de sitio.").
 - **Tono:** no se cuenta qué les pasó a los supervivientes. Tienen humor y oficio: "se aburren enseguida".
 - En inglés: 1 "Well. You lot are serious."; 2 "I think I can trust you. There's something I didn't tell you."; 3 "I wasn't alone in the workshop. I hide people. Not many, and tired of hiding."; 4 "There's room in the Greenhouse. And the road there is already clear."; 5 "More hands. We could use them."; 6 "Then I'll send them over. Find them something to do: they get bored fast."
+
+### Quizá quede alguien (T-127, hecho el 29 dic 2026)
+
+Pedido por Carmine el 29 dic 2026: que el jugador sepa que puede volver a los brotes vencidos a buscar supervivientes. Dos viñetas de Boxer (`moreSurvivors`) al entrar al Invernadero con el Refugio abierto y alguien por encontrar en un brote ya vencido (`someoneLeft`, `src/game/core/finds.ts`). Salen una vez y se vuelven a ver desde "Historia" ("Quizá quede alguien", *Someone may be left*).
+
+| # | Quién (cara) | Español | Inglés |
+|---|---|---|---|
+| 1 | Boxer (normal) | "Estuve pensando, [nombre]. Ada no puede ser la única que escondía gente." | "I've been thinking, [name]. Ada can't be the only one who was hiding people." |
+| 2 | Boxer (contento) | "En los brotes que superamos desde que salimos del refugio quizá quede alguien. ¡Valdría la pena volver a buscar!" | "There may still be someone in the outbreaks we've beaten since we left the shelter. It'd be worth going back to look!" |
+
+- Habla solo de los brotes de afuera: en los cuatro primeros nunca hay nadie.
+- Si "Ada confía" abre el Refugio estando ya en el Invernadero, espera a la siguiente visita.
+- En el Refugio, la quinta frase de ayuda de Boxer lo recuerda: "¿Faltan manos? Vuelve a los brotes de afuera: quizá quede alguien."
 
 ## El final del viaje (22 dic 2026)
 

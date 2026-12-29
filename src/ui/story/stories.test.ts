@@ -182,7 +182,7 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
     // ronda 7 (T-092) y, al vencerlo, la torre vacia (T-096).
     expect(order.slice(order.indexOf('morrisOpening'))).toEqual([
       ...['morrisOpening', 'morrisDebate', 'lore:morris', 'morrisDown'],
-      ...['leaving', 'lore:michelangelo', 'michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed'],
+      ...['leaving', 'lore:michelangelo', 'michelangeloDown', 'lore:melissa', 'adaTrusts', 'moreSurvivors', 'lore:chernobyl', 'lore:codeRed'],
       ...['towerArrival', 'lore:nimda', 'emptyTower'],
       // En el 10, la llegada a la ciudad (T-102), lo que cuenta de Sasser en la ronda 5 (T-099) y la calle que se enciende.
       ...['cityArrival', 'lore:sasser', 'cityLights'],
@@ -453,7 +453,7 @@ describe('llega Ada al caer Michelangelo (T-062)', () => {
     // Tras ellas, solo lo del brote 6, lo que cuenta Boxer de Melissa (T-065) y "Ada confia" (T-075), y lo que cuenta de
     // Chernobyl (T-080), de Code Red (T-087) lo del brote 9 (T-092, T-096) y lo del 10 (T-099, T-102), y lo de Blaster (T-109).
     const after = STORY_ORDER.slice(STORY_ORDER.indexOf('michelangeloDown'));
-    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower', 'cityArrival', 'lore:sasser', 'cityLights', 'lore:blaster', 'rooftopPhotos', 'errand']);
+    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'moreSurvivors', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower', 'cityArrival', 'lore:sasser', 'cityLights', 'lore:blaster', 'rooftopPhotos', 'errand']);
     expect(STORY_ORDER.indexOf('michelangeloDown')).toBeGreaterThan(STORY_ORDER.indexOf('lore:michelangelo'));
     expect(replayableStories([...before, 'michelangeloDown'])).toContain('michelangeloDown');
     expect(storyTitle(text('es'), 'michelangeloDown')).toBe('Ada');
@@ -547,6 +547,38 @@ describe('Ada confia al caer Melissa (T-075)', () => {
 
   it('se vuelven a ver desde el Invernadero, al final, con su titulo', () => {
     expect(replayableStories([...before, 'adaTrusts']).at(-1)).toBe('adaTrusts');
+  });
+});
+
+describe('Boxer da la pista de los supervivientes que quedan (T-127)', () => {
+  const won = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa'];
+  const before = ['opening', 'rebellion', 'creeperDown', 'pattyGreenhouse', 'morrisDown', 'leaving', 'michelangeloDown', 'adaTrusts'];
+
+  it('sale una vez en el Invernadero si queda gente por encontrar; si no, no', () => {
+    expect(storiesAt({ kind: 'greenhouse', defeated: won, someoneLeft: true }, before)).toEqual(['moreSurvivors']);
+    expect(storiesAt({ kind: 'greenhouse', defeated: won, someoneLeft: true }, [...before, 'moreSurvivors'])).toEqual([]);
+    expect(storiesAt({ kind: 'greenhouse', defeated: won, someoneLeft: false }, before)).toEqual([]);
+    expect(storiesAt({ kind: 'greenhouse', defeated: won }, before)).toEqual([]);
+  });
+
+  it('va detras de lo que quedo por ver y no sale en una partida ni al vencer', () => {
+    expect(storiesAt({ kind: 'greenhouse', defeated: [...won, 'nimda'], someoneLeft: true }, before)).toEqual(['emptyTower', 'moreSurvivors']);
+    for (const { id } of OUTBREAKS) expect(storiesAt({ kind: 'victory', outbreak: id }, []), id).not.toContain('moreSurvivors');
+  });
+
+  it('la dice Boxer, con el nombre si lo hay, y manda a los brotes de afuera: en los del refugio no hay nadie', () => {
+    expect(STORIES.moreSurvivors.map((step) => step.speaker)).toEqual(['boxer', 'boxer']);
+    const [notAlone, goBack] = STORIES.moreSurvivors;
+    expect(stepText(text('es'), 'moreSurvivors', notAlone, 'Ana')).toBe('Estuve pensando, Ana. Ada no puede ser la única que escondía gente.');
+    expect(stepText(text('es'), 'moreSurvivors', notAlone, null)).toBe('Estuve pensando. Ada no puede ser la única que escondía gente.');
+    expect(stepText(text('es'), 'moreSurvivors', goBack, null)).toMatch(/desde que salimos del refugio/);
+    expect(stepText(text('en'), 'moreSurvivors', goBack, null)).toMatch(/since we left the shelter/);
+    for (const language of LANGUAGES) for (const step of STORIES.moreSurvivors) expect(stepText(text(language), 'moreSurvivors', step, 'Rookie').length).toBeLessThanOrEqual(150);
+  });
+
+  it('se vuelve a ver desde "Historia", tras "Ada confia"', () => {
+    expect(STORY_ORDER.indexOf('moreSurvivors')).toBe(STORY_ORDER.indexOf('adaTrusts') + 1);
+    for (const language of LANGUAGES) expect(storyTitle(text(language), 'moreSurvivors').length).toBeGreaterThan(5);
   });
 });
 

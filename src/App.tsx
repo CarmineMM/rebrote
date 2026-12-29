@@ -5,6 +5,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { FIRST_OUTBREAK, type OutbreakId } from './game/core/outbreaks';
+import { someoneLeft } from './game/core/finds';
 import { isGreenhouseOpen } from './game/core/route';
 // Cartas de la bandeja, en orden (la ballesta de Ada, T-064, la quinta): solo se ven las que la ronda ya desbloqueo (T-007).
 import { CARDS } from './game/core/cards';
@@ -149,6 +150,7 @@ export function App() {
     wonOutbreak,
     greenhouse: screen === 'title' && inGreenhouse ? progress.defeated : null,
     playing: saved?.match.outbreak ?? null,
+    someoneLeft: someoneLeft(progress.defeated, progress.refuge),
     onSeen: storySeen,
   });
   const nextStoryStep = story.next;

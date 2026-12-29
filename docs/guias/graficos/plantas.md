@@ -218,6 +218,7 @@ Las referencias a "sección N" son a la numeración de antes de partir la guía 
 - [ ] Un invento, su tarro en el Laboratorio de Patty (T-036): qué hace en `shop.about`, lo que hace en un nivel en `shop.stats` (y en `powerStats` de `PattyLab.tsx`), "Tuyo" o "Tuya" en `shop.owned` y, si quiere un brillo propio en su tarro, su `--glow` en `.power-<id> .plab-jar-glass`.
 - [ ] Su tour en `TOUR_OF_POWER` y `TOURS`, con su dibujo en `TourPicture` (lista "Mecánica nueva").
 - [ ] Suena (lista "Sonido nuevo"): al usarlo, en `actionCue` (`POWER_OF`).
+- [ ] Quien lo hizo lo celebra la primera vez que se usa (T-127, lista "Ánimo nuevo" de `historia.md`).
 - [ ] Probado a 1600 × 900, 812 × 375 y 568 × 320, en Bajo y en Ultra.
 
 ### Disparadora redibujada (T-028)
