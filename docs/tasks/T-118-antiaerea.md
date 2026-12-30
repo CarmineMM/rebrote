@@ -102,7 +102,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 ## 9. Cómo quedó
 
 - **Las reglas,** en `docs/specs/mecanicas/plantas.md`; su ficha y sus precios, en `interfaz-y-progreso.md`; el arte y el sonido, en `docs/guias/graficos/`.
-- **El aspecto** es la propuesta a), un pepinillo de pie entre sus hojas, PROVISIONAL: las tres están en `/proposals/antiaerea.html` y la elige Carmine (`CUCUMBER_DESIGN`).
+- **El aspecto** es la propuesta a), un pepinillo de pie entre sus hojas, PROVISIONAL: las tres están en `/proposals/antiaerea.html` (`CUCUMBER_DESIGN`). **A Carmine no le gusta el diseño (30 dic 2026):** se queda por ahora y se cambiará más adelante. Falta que diga qué no le convence antes de dibujar otro.
 - **Los sonidos** (el chorro, el golpe y la caída de Dropper, que faltaba de T-117) llevan dos alternativas en `/tests/sonidos.html`.
 - **Slammer aún no existe:** "Slammer, el último" y "sus copias" salen de que vuelen (`flies`) y de que sea un jefe (`antiairTarget`). Se comprueba con él en T-123.
 - **Dropper no le suelta cargas** (`firePower` 0): contra Dropper no necesita paraguas.
