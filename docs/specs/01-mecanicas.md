@@ -39,6 +39,7 @@
 | Vaina | Lo que lanza el Tirachinas (T-111): se abre en semillas al caer. Nunca "fruta" ni "piedra". En inglés, *pod*; en el código, `pods` |
 | Pepinillo del diablo; antiaérea | La planta de Patty que solo tira a lo que vuela, en su carril y en los dos de al lado (T-118). Se siembra y se arranca como una planta, ni se infunde ni se fusiona, y tiene su propio nivel, del 1 al 10, en el Laboratorio de Patty. El jugador lee "Pepinillo del diablo" ("Pepinillo" en la carta), en masculino; "antiaérea" es la palabra de las tasks y de su ficha. En inglés, *Squirting cucumber* y *Cucumber*; en el código, `antiair` |
 | Chorro | Lo que lanza el pepinillo (T-118): semillas a presión que nada para. En inglés, *jet*; en el código, `jets` |
+| Montura; paraguas; cubrir | Una **montura** es lo que Ada pone encima de una pieza que dispara, sin gastar casilla ni elemento (T-119, ADR-0035). La primera es el **paraguas**, que para lo que cae de arriba y se gasta. **Cubrir** es ponérsela, con el gesto de infundir. Va con su pieza y se pierde con ella. En inglés, *mount*, *umbrella* y *cover*; en el código, `mount`, `umbrella` y `cover`. "Montar" sigue siendo poner un artilugio en una casilla |
 | Montar | Poner un artilugio en una casilla vacía, como se siembra una planta (T-064, BA-03). En inglés, *Set up*. "Sembrar" sigue siendo para plantas y elementos |
 | Desmontar | Quitar un artilugio del tablero y recuperar la mitad de lo que costó: es arrancar con su nombre (T-064, BA-04). En inglés, *Dismantle* |
 | Virote | El proyectil de la ballesta: atraviesa la fila de enemigos de su carril (T-064). En inglés, *bolt*. También es una de sus dos mejoras del Taller (T-073) |
@@ -110,7 +111,7 @@ Desde T-059 las reglas están partidas por tema en `mecanicas/`. Toda task lee e
 | Enemigos, tropas de los brotes 2 y 3, tropas reutilizadas, nivel y fuerza de los enemigos, sobrecarga, inmunidad | `mecanicas/enemigos.md` |
 | Jefes: Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa, Chernobyl (la casilla fundida), Code Red (la marea), Nimda (sus cinco puertas), Sasser (cuenta, reinicia y se le cancela) y Blaster (dispara desde las azoteas y duerme); las reglas de los que avanzan por el tablero (T-061) y de los que esperan en él (T-065) | `mecanicas/jefes.md` |
 | Infundir, escudo, inventos, fuego, hielo, fusionar, arrancar, nivel, el pepinillo del diablo (T-118) y ficha de información | `mecanicas/plantas.md` |
-| Artilugios de Ada: la ballesta (T-064) y sus mejoras (T-073), y el Tirachinas (T-111); los ingenios de Ada, la rueda dentada y los abrojos (T-081) | `mecanicas/artilugios.md` |
+| Artilugios de Ada: la ballesta (T-064) y sus mejoras (T-073), y el Tirachinas (T-111); los ingenios de Ada, la rueda dentada y los abrojos (T-081), el paraguas (T-119) | `mecanicas/artilugios.md` |
 | Menú de inicio y partida guardada, Invernadero y ruta, progreso permanente, semillas, engranajes, Laboratorio de Patty, Taller de Ada, Refugio (T-075), mesa de investigación (T-083), nivel base, jugadores, tours, viñetas y nombre del jugador | `mecanicas/interfaz-y-progreso.md` |
 | Reglas ya implementadas (cómo quedó cada una, task a task) | `mecanicas/historial.md` |
 

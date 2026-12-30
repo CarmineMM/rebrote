@@ -651,7 +651,7 @@ export class BossMovesScene extends Phaser.Scene {
       view.flew();
       return { ...enemy, lane: flight.to.lane, x: flight.to.col + 0.5, statue: { ...enemy.statue, flight: { ...flight, stage: 'air', ms: MELISSA.fight.airMs } } };
     }
-    view.flightLanded();
+    view.flightLanded({ lane: enemy.lane, col: Math.floor(enemy.x) });
     this.cameras.main.shake(200, 0.004);
     this.mark?.sync(null);
     return { ...enemy, statue: { ...enemy.statue, flight: null } };

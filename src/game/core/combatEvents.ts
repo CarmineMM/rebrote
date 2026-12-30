@@ -8,6 +8,7 @@ import type { Bullet, Enemy, EnemyKind, Spit, Verse } from './combat';
 import type { Payload } from './flyers';
 import type { Bolt } from './gadgets';
 import type { StatusEffect } from './immunity';
+import type { MountHit } from './mounts';
 import type { MineElement } from './plants';
 import type { Pod, PodHit } from './pods';
 
@@ -52,8 +53,13 @@ export type CombatEvent =
   | { readonly type: 'sniped'; readonly enemyId: number; readonly target: Cell; readonly cell: Cell; readonly hit: boolean; readonly blocked: boolean }
   /** Dropper (T-117) suelta una carga sobre la casilla de `payload`; ya en `MatchState.payloads`. */
   | { readonly type: 'payloadDropped'; readonly enemyId: number; readonly payload: Payload }
-  /** La carga cae en `cell`. `hit`, si habia algo a lo que dar: le quito vida, y si lo destruyo sigue `plantDestroyed`. */
-  | { readonly type: 'payloadLanded'; readonly payloadId: number; readonly cell: Cell; readonly hit: boolean }
+  /**
+   * La carga cae en `cell`. `hit`, si habia algo a lo que dar: le quito vida, y si lo destruyo sigue `plantDestroyed`. `sheltered`, si la paro un
+   * paraguas (T-119): va antes su `mountHit`.
+   */
+  | { readonly type: 'payloadLanded'; readonly payloadId: number; readonly cell: Cell; readonly hit: boolean; readonly sheltered?: boolean }
+  /** El paraguas de `cell` (T-119) paro algo que caia: `hp`, la vida que le queda; 0, si se rompio. Lo de debajo no recibe nada. */
+  | ({ readonly type: 'mountHit' } & MountHit)
   /** Una que vuela (T-117) se va por arriba: solto la ultima carga o llego al final. Ni quita vidas ni da monedas. */
   | { readonly type: 'flewOff'; readonly enemyId: number; readonly kind: EnemyKind; readonly at: BoardPoint }
   /** Una disparadora o una mina se quedo sin vida (a mordiscos o a escupitajos). Una mina destruida asi no explota. */
@@ -87,8 +93,8 @@ export type CombatEvent =
   | { readonly type: 'jumpWarned'; readonly enemyId: number; readonly from: number; readonly to: number; readonly warnMs: number }
   /** El Creeper despega hacia `to` y deja sus copias (ya en el estado) en el carril que abandona. */
   | { readonly type: 'jumped'; readonly enemyId: number; readonly from: number; readonly to: number; readonly copies: readonly Enemy[] }
-  /** El Creeper aterriza en `lane`. Si golpeo algo sembrado, `cell` dice donde (y si lo destruyo, sigue `plantDestroyed`). */
-  | { readonly type: 'landed'; readonly enemyId: number; readonly lane: number; readonly cell: Cell | null }
+  /** El Creeper aterriza en `lane`. Si golpeo algo sembrado, `cell` dice donde (y si lo destruyo, sigue `plantDestroyed`). `sheltered`, si lo paro su paraguas (T-119). */
+  | { readonly type: 'landed'; readonly enemyId: number; readonly lane: number; readonly cell: Cell | null; readonly sheltered?: boolean }
   /** Un enemigo entro en el radio de la mina: empieza su conteo. */
   | { readonly type: 'mineArmed'; readonly cell: Cell }
   /** La mina exploto y dejo su casilla. `enemyIds` son los enemigos alcanzados; los que mueren llevan su `enemyKilled`. */
@@ -145,8 +151,11 @@ export type CombatEvent =
   | { readonly type: 'flightWarned'; readonly enemyId: number; readonly from: Cell; readonly to: Cell | null; readonly warnMs: number }
   /** Melissa despega de `from` hacia `to` (ya en el estado; null, fuera del jardin). En el aire no le dan las balas ni las minas. */
   | { readonly type: 'flew'; readonly enemyId: number; readonly from: Cell; readonly to: Cell | null }
-  /** Melissa se posa en `cell`. Si aplasto lo que habia (ML-04: la columna estaba llena), le sigue `plantDestroyed`. */
-  | { readonly type: 'flightLanded'; readonly enemyId: number; readonly cell: Cell; readonly crushed: boolean }
+  /**
+   * Melissa se posa en `cell`. Si aplasto lo que habia (ML-04: la columna estaba llena), le sigue `plantDestroyed`. `bounced`, la casilla del
+   * paraguas en el que reboto antes de acabar ahi (T-119); va antes su `mountHit`.
+   */
+  | { readonly type: 'flightLanded'; readonly enemyId: number; readonly cell: Cell; readonly crushed: boolean; readonly bounced?: Cell }
   /**
    * Un jefe dormido en el tablero (T-056, MI-03: la estatua de Michelangelo; T-065, ML-05: el escudo de Melissa) se vacio: ya
    * tiene la vida entera otra vez, `maxHp`, y paga `reward` monedas en `at`. Si `toppled` (T-061), la tumbo antes de la ronda
@@ -171,9 +180,9 @@ export type CombatEvent =
   | { readonly type: 'spitThrown'; readonly enemyId: number; readonly cell: Cell }
   /**
    * El metal que escupio Chernobyl fundio `cell` (CH-11): ya en `MatchState.slag`. `lost`, si habia algo sembrado y se perdio
-   * sin devolver nada (le sigue `plantDestroyed`).
+   * sin devolver nada (le sigue `plantDestroyed`). `sheltered`, si lo paro un paraguas (T-119): la casilla no se funde.
    */
-  | { readonly type: 'spitLanded'; readonly enemyId: number; readonly cell: Cell; readonly lost: boolean };
+  | { readonly type: 'spitLanded'; readonly enemyId: number; readonly cell: Cell; readonly lost: boolean; readonly sheltered?: boolean };
 
 /** Lo que descubre a Brain (T-039): chocar con un escudo o la explosion de una mina o de la granada (`blast`). */
 export type RevealCause = 'shield' | 'blast';

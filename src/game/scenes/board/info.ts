@@ -13,6 +13,7 @@ import type { Cell } from '../../core/board';
 import { doorCell } from '../../core/doors';
 import { antiairAt, crossbowAt, iceAt, mineAt, plantAt, slingshotAt, sownAt, wallAt, type MatchState } from '../../core/match';
 import { outbreakScript } from '../../core/outbreaks';
+import { mountStatus } from '../../core/mounts';
 import { doorOmen } from '../../core/doorFight';
 import { isOnRoofs } from '../../core/roofFight';
 import { isBossPreparing, roundScript } from '../../core/rounds';
@@ -20,7 +21,7 @@ import { infuseFeature, isUnlocked, levelCap } from '../../core/unlocks';
 import { isEbbing, isLowTide, tideHaste } from '../../core/tide';
 import { troopVariant } from '../../core/variants';
 import { caltropsAt } from '../../core/devices';
-import { antiairInfo, caltropsInfo, crossbowInfo, doorInfo, enemyInfo, fallenInfo, iceInfo, mineInfo, shooterInfo, slingshotInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
+import { antiairInfo, caltropsInfo, crossbowInfo, doorInfo, enemyInfo, fallenInfo, iceInfo, mineInfo, mountStat, shooterInfo, slingshotInfo, wallInfo, type EntityInfoData } from '../../view/entityInfo';
 import { hasUpgrades } from '../../core/workshop';
 import { wallFullHp } from '../../core/sownHp';
 import { crossbowLook } from '../../view/crossbowArt';
@@ -131,5 +132,8 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
     data = mineInfo(mine, target.cell, immunitiesOf(match));
     subject = { kind: 'mine', element: mine.element, armed: mine.fuseMs !== null };
   }
+  // El paraguas que lo cubre (T-119), sea lo que sea lo de debajo.
+  const mount = 'cell' in target ? mountStatus(match, sownAt(match, target.cell)) : null;
+  if (mount) data = { ...data, stats: [...data.stats, mountStat(mount.level, mount.hp, mount.maxHp)] };
   return { data, subject };
 }

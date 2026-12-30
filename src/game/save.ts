@@ -24,6 +24,7 @@ import { isJobs } from './core/refuge';
 import { isBoxerHelp } from './core/boxerHelp';
 import { isRunners } from './core/runners';
 import { isBoost } from './core/boost';
+import { isMount } from './core/mounts';
 import { isNap } from './core/nap';
 import { fightsFromRoofs, isPerch, isRoofFight } from './core/roofFight';
 import { isThrottle } from './core/throttle';
@@ -95,8 +96,9 @@ export const SAVE_KEY = 'partida';
  * La 45 (T-112), las cartas que lleva la partida (`MatchState.cards`). La 46 (T-117), las cargas que le quedan a Dropper
  * (`Enemy.load`) y las que caen (`MatchState.payloads`). La 47 (T-128), la vida de mas que da lo investigado a cada pieza (`extraHp`).
  * La 48 (T-118), la antiaerea sembrada (`Antiair`), sus chorros en vuelo (`MatchState.jets`) y su nivel (`Upgrades.antiair`).
+ * La 49 (T-119), el paraguas que cubre a cada pieza (`mount`) y su nivel (`Upgrades.umbrella`).
  */
-export const SAVE_VERSION = 48;
+export const SAVE_VERSION = 49;
 
 export interface SavedGame {
   readonly version: number;
@@ -293,6 +295,7 @@ function isSown(value: unknown): value is Sown {
   if (value.kind === 'wall') return true;
   if (value.boost !== undefined && !isBoost(value.boost)) return false;
   if (value.napMs !== undefined && !isNap(value.napMs)) return false;
+  if (value.mount !== undefined && !isMount(value.mount)) return false;
   // La ballesta (T-064) y el Tirachinas (T-111): su vida, que no pasa de la entera, y su recarga. El segundo, ademas, su nivel y su elemento.
   if (value.kind === 'crossbow') return value.hp <= CROSSBOW.hp + ((value.extraHp as number | undefined) ?? 0) && isNumber(value.reloadMs);
   if (value.kind === 'slingshot') return isBaseLevel(value.level) && isNullOr(value.element, isElement) && value.hp <= slingshotMaxHp({ element: value.element as ElementType | null, extraHp: value.extraHp as number | undefined }) && isNumber(value.reloadMs);

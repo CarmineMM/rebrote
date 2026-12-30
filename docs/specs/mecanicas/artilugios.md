@@ -88,6 +88,30 @@ La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por
 - **Sonido:** montarlo (`slingSetUp`), la liana que se tensa, una vez por recarga y bajo (`slingStretch`), soltarla (`slingRelease`) y la vaina que revienta (`podBurst`, más la semilla de su elemento). Desmontarlo y romperse, como la ballesta.
 - **En la simulación:** `../17-tirachinas.md`.
 
+### El paraguas (T-119)
+
+De chapa, de Ada. Es una **montura** (ADR-0035): va encima de lo que dispara, sin gastar casilla ni elemento. Cuesta 75 monedas. El jugador aún no lo consigue: lo enseñará el brote 12 (T-121).
+
+- **Cubrir:** se arrastra la carta sobre una disparadora, un pepinillo, una ballesta o un Tirachinas, en la preparación o en el ataque. Las que valen se marcan. Encima de otra cosa, o de un paraguas entero, la carta vuelve sin gastar.
+- **Sobre uno gastado,** cuesta lo mismo y queda nuevo.
+- **Para lo que cae de arriba,** y la pieza no recibe nada: las cargas de Dropper, la gota de Chernobyl (la casilla no se funde) y a los jefes que caen encima. No para mordiscos, escupitajos, versos ni disparos: para eso está el escudo.
+- **Michelangelo y Melissa rebotan** y vuelven a la casilla de la que salieron. Si no venían de ninguna (ronda 1), caen en la más cercana sin paraguas de esa columna; con la columna entera cubierta, en la de al lado.
+- **Tiene vida.** El golpe que lo rompe también lo para entero; el siguiente ya da a la pieza.
+
+| Qué le cae | Vida que le quita |
+|---|---|
+| Carga de Dropper | La que le quitaría a la planta: 329 la de nivel 10, 975 la de nivel 13 |
+| Michelangelo, Melissa | 2950: lo rompen al segundo golpe en los niveles 1 a 3 |
+| Creeper | 3500 |
+| Gota de Chernobyl | 20.000: rompe el de cualquier nivel |
+
+- **Cinco niveles, permanentes,** en el Taller de Ada: 3000, 4200, 5880, 8232 y 16.464 de vida. Subir cuesta 120, 200, 300 y 440 engranajes (1060 en total). Su chapa solo sale si el jugador tiene la carta. La partida lleva el nivel con que empezó.
+- **"Artilugios más resistentes" (T-128)** le suma su vida: 200 por nivel, hasta 1000.
+- **Va con su pieza.** Se recoloca con ella y sigue ahí si se infunde o sube de nivel. Al fusionar dos, queda el que tenga más vida. Si se arranca, se desmonta o la destruyen, se pierde sin devolver nada; el panel lo avisa.
+- **Se ve lo que le queda sin números:** cinco varillas, y se rompe una por cada quinto de vida perdido. El panel y la ficha dicen el nivel y la vida.
+- **Sonido:** abrirse (`umbrellaOpen`), parar (`umbrellaHit`) y romperse (`umbrellaBreak`).
+- **Números PROVISIONALES,** en `balance/umbrella.ts`. La simulación está en `../19-piezas-del-aire.md`.
+
 ### Los ingenios de Ada (T-081)
 Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 2026 con la recomendación. Reglas en `src/game/core/devices.ts`; los valores, como PROVISIONAL en `GEAR_WHEEL`, `CALTROPS` y `DEVICES` (`src/game/config/balance/devices.ts`). Diseño en `../10-taller-y-refugio.md` ("Parte 4").
 - **Qué son (IG-03):** especiales de un uso de Ada, de madera, cuerda y metal, como los inventos de Patty pero suyos. No son artilugios: no se montan en una casilla. En el juego se dicen "ingenios" (*devices*).

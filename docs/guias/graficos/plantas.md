@@ -232,3 +232,12 @@ Las referencias a "sección N" son a la numeración de antes de partir la guía 
 ### Disparadora redibujada (T-028)
 - [ ] `npm run icons`: el icono sale del pintor de la disparadora y el test de `iconArt.test.ts` falla hasta que se rehace.
 - [ ] En `/proposals/iconos.html`, la propuesta "Disparadora" se sigue leyendo a 16 px en pestaña clara y oscura, y entera en el círculo de Android.
+
+### El paraguas de Ada (T-119)
+
+- **Chapa, varillas y remaches, nunca una hoja:** la paleta es la de la ballesta. Sus tres propuestas, en `src/game/view/umbrella/designs.ts`; la del juego es `UMBRELLA_DESIGN`, el de chapa (PG-10, Carmine, 30 dic 2026).
+- **Dónde va (`spots.ts`).** Justo encima de la cabeza de cada pieza, que no mide lo mismo con tres cañones o siendo un Tirachinas. No puede tapar su cara, su medallita ni su elemento, ni la cara de la del carril de detrás: entre dos carriles hay 0,70 a 0,81 casillas, así que la copa es baja, más estrecha que la casilla y echada hacia atrás. La copa va delante de la pieza y el palo, detrás.
+- **Lo que le queda se cuenta en la silueta:** cinco gajos con su varilla. Se caen de fuera adentro (`BREAK_ORDER`) y queda la varilla torcida. Se entiende en gris.
+- **Quién lo pinta.** `MountStage` mira el estado en cada fotograma: abre los nuevos, deja medio transparente el de la pieza que se arrastra y quita los que ya no están. Del golpe sí se le avisa. Si un jefe cae sobre uno entre rondas, espera a que caiga en pantalla para enseñarlo.
+- **Con la carta en la mano** se marcan en azul claro las piezas que se pueden cubrir y sale el paraguas fantasma sobre la que se apunta.
+- **Carta.** Azul de chapa con el borde de acero (`.card-umbrella`) y un dibujo en SVG (`UmbrellaIcon`).

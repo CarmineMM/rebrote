@@ -8,6 +8,7 @@
 import { BOARD } from '../config/balance';
 import type { Cell } from '../core/board';
 import { antiairAt, cardPlay, crossbowAt, mineAt, plantAt, slingshotAt, sownAt, wallAt, type MatchState } from '../core/match';
+import { mountOf } from '../core/mounts';
 import { elementDragBlocker, elementInfusionTargets, fusionTargets } from '../core/sownActions';
 import type { ElementType, MineElement } from '../core/plants';
 import { iceWallCellsIn, relocateTargets } from '../core/powers';
@@ -53,6 +54,10 @@ export interface TourCells {
   slingshot: Cell | null;
   /** Una antiaerea sembrada (T-118), para senalarla con los carriles que cubre. */
   antiair: Cell | null;
+  /** Una pieza sin paraguas que se puede cubrir (T-119): antes una disparadora que un artilugio. */
+  coverable: Cell | null;
+  /** Una pieza con su paraguas puesto. */
+  covered: Cell | null;
   /** Donde echar a rodar la rueda dentada (T-081): la primera casilla del carril del centro; la rueda recorre el carril entero. */
   wheelCell: Cell;
   /** Donde tirar los abrojos (T-081): como el muro de hielo, una casilla con sus tres casillas libres, algo adelantada. */
@@ -89,6 +94,11 @@ export function tourCells(state: MatchState): TourCells {
   const infusableWith = (element: ElementType) => (cell: Cell) => {
     const play = cardPlay(state, element, cell);
     return play.action === 'infuse' && play.blocker === null;
+  };
+
+  const coverable = (cell: Cell) => {
+    const play = cardPlay(state, 'umbrella', cell);
+    return play.action === 'cover' && play.blocker === null && mountOf(sownAt(state, cell)) === null;
   };
 
   /** Lo sembrado solo (`isElement`) que ya se puede llevar a una disparadora, con la mas cercana a la que infundir. */
@@ -152,6 +162,8 @@ export function tourCells(state: MatchState): TourCells {
     slingshotCell: firstCell(LEFT_TO_RIGHT, sheltered) ?? firstCell(LEFT_TO_RIGHT, free),
     slingshot: firstCell(LEFT_TO_RIGHT, (cell) => slingshotAt(state, cell) !== null),
     antiair: firstCell(LEFT_TO_RIGHT, (cell) => antiairAt(state, cell) !== null),
+    coverable: firstCell(LEFT_TO_RIGHT, (cell) => shooter(cell) && coverable(cell)) ?? firstCell(LEFT_TO_RIGHT, coverable),
+    covered: firstCell(LEFT_TO_RIGHT, (cell) => mountOf(sownAt(state, cell)) !== null),
     wheelCell: { lane: lanesFromCenter()[0], col: 0 },
     caltropsCell: firstCell(POWER_COLUMNS, (cell) => caltropsCells(cell).every((c) => !caltropsTaken(state, c))),
   };

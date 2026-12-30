@@ -50,4 +50,6 @@ export interface SimResult {
   readonly fullest: readonly number[];
   /** Los chorros que lanzaron sus antiaereas (T-118): sin nada que vuele, ninguno. */
   readonly jets: number;
+  /** Los golpes que pararon sus paraguas (T-119), contando los que los rompieron. */
+  readonly sheltered: number;
 }

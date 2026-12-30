@@ -21,6 +21,8 @@ export const PAYLOAD_LOOK = {
   height: 0.82,
   /** Donde da: en la planta, a media altura, o en el suelo si no hay nada. En casillas. */
   hitHeight: 0.42,
+  /** Donde rebota en un paraguas (T-119). */
+  shelterHeight: 0.98,
   /** La sombra: lo que mide respecto a la casilla al soltarla y al caer, y su fuerza. */
   shadow: { from: 0.5, to: 0.98, alphaFrom: 0.45, alphaTo: 1, flat: 0.62 },
   /** El aro: de grande a justo, respecto a la casilla. */
@@ -89,8 +91,8 @@ export class PayloadView {
     return spin > 180 ? spin * t : spin * Phaser.Math.Easing.Sine.InOut(turned);
   }
 
-  /** Llego: da en lo que haya en la casilla (`hit`) y rebota, o se clava en el suelo y se cae. */
-  land(hit: boolean): void {
+  /** Llego: da en lo que haya en la casilla (`hit`), o en su paraguas (`sheltered`, T-119), y rebota, o se clava en el suelo y se cae. */
+  land(hit: boolean, sheltered = false): void {
     if (this.done) return;
     this.done = true;
     const { scene, fx, item, box } = this;
@@ -99,12 +101,12 @@ export class PayloadView {
     scene.tweens.add({ targets: this.ring, scaleX: this.ring.scaleX * 1.25, scaleY: this.ring.scaleY * 1.25, alpha: 0, duration: 260, ease: 'Quad.Out', onComplete: () => this.ring.destroy() });
     scene.tweens.add({ targets: this.shadow, alpha: 0, duration: 300, onComplete: () => this.shadow.destroy() });
     if (hit) {
-      const at = { x: box.x, y: box.y - box.width * hitHeight };
+      const at = { x: box.x, y: box.y - box.width * (sheltered ? PAYLOAD_LOOK.shelterHeight : hitHeight) };
       item.setPosition(at.x, at.y);
       fx.ring(at.x, at.y, box.width * 0.85, colors.hit, depth, 260, 0.95);
       fx.glow(at.x, at.y, box.width, colors.hit, depth, 220);
-      fx.leaves(at.x, at.y, 7);
-      fx.groundRing(box.x, box.y, box.width, box.height, colors.hit, DEPTH.highlight + 1, 320, 0.7);
+      if (!sheltered) fx.leaves(at.x, at.y, 7);
+      if (!sheltered) fx.groundRing(box.x, box.y, box.width, box.height, colors.hit, DEPTH.highlight + 1, 320, 0.7);
       const side = Math.random() < 0.5 ? -1 : 1;
       // Un bote hacia un lado y se va: no se queda en el tablero.
       scene.tweens.add({ targets: item, x: at.x + side * box.width * bounce.side, angle: item.angle + side * 230, duration: bounce.ms, ease: 'Sine.Out' });

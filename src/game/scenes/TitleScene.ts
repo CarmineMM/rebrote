@@ -133,6 +133,7 @@ export class TitleScene extends Phaser.Scene {
         upgrades: request.upgrades,
         slingshot: request.slingshot,
         antiair: request.antiair,
+        umbrella: request.umbrella,
         cards: request.cards,
         jobs: request.jobs,
         research: request.research,

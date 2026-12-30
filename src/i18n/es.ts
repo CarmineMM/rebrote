@@ -371,7 +371,7 @@ export const es = {
 
   hud: {
     cards: 'Cartas',
-    cardNames: { shooter: 'Disparadora', fire: 'Fuego', ice: 'Hielo', shield: 'Escudo', crossbow: 'Ballesta', slingshot: 'Tirachinas', antiair: 'Pepinillo' },
+    cardNames: { shooter: 'Disparadora', fire: 'Fuego', ice: 'Hielo', shield: 'Escudo', crossbow: 'Ballesta', slingshot: 'Tirachinas', antiair: 'Pepinillo', umbrella: 'Paraguas' },
     cardHelp: {
       shooter: 'Sembrar disparadora',
       fire: 'Fuego: en una casilla vacía, mina que explota',
@@ -387,6 +387,8 @@ export const es = {
       slingshot: 'Tirachinas: móntalo detrás de algo, en una casilla vacía; sus vainas pasan por encima de todo',
       /** La antiaerea (T-118): en la carta va su nombre corto; aqui, el entero. */
       antiair: 'Pepinillo del diablo: siémbralo en una casilla vacía; solo alcanza a lo que vuela, en su carril y en los dos de al lado',
+      /** El paraguas (T-119): la primera montura. Se cubre con el (PG-05), no se siembra ni se monta. */
+      umbrella: 'Paraguas: cubre con él una planta o un artilugio; para lo que cae desde arriba',
     },
     /** El hielo en un brote inmune a la ralentizacion (T-088, IE-05): bajo la carta mientras esta cogida, y al final de su ayuda. */
     iceNoSlow: 'Aquí el hielo no frena',
@@ -459,6 +461,7 @@ export const es = {
       crossbow: 'ballesta|ballestas|virote|virotes',
       slingshot: 'Tirachinas',
       antiair: 'pepinillo|pepinillos',
+      umbrella: 'paraguas',
       mine: 'mina|minas',
       not: 'su escudo|suelta el escudo y salta|puerta en cada carril: lo que',
     },
@@ -675,6 +678,10 @@ export const es = {
     antiair: 'Pepinillo del diablo',
     antiairStats: (level: number, damage: string) => `Nivel ${level} · Daño ${damage}`,
     antiairOnly: 'Solo alcanza a lo que vuela',
+    /** El paraguas que la cubre (T-119): su nivel, lo que aguanta y, si se puede arrancar, que se pierde con ella. */
+    mount: (level: number, hp: string, max: string) => `Paraguas nivel ${level}: ${hp} de ${max}`,
+    mountLost: 'Si la arrancas, se pierde',
+    mountLostGadget: 'Si lo desmontas, se pierde',
     dismantle: 'Desmontar',
     dismantleConfirm: '¿Desmontar?',
     dismantleTitle: (refund: number) => `Desmontar: recuperas ${refund}, la mitad de lo gastado`,
@@ -763,6 +770,7 @@ export const es = {
       crossbow: 'Ballesta',
       slingshot: 'Tirachinas',
       antiair: 'Pepinillo',
+      umbrella: 'Paraguas',
       relocate: 'Recolocar',
       grenade: 'Granada',
       iceWall: 'Muro de hielo',
@@ -838,6 +846,11 @@ export const es = {
       antiair: {
         sow: 'Siembra el pepinillo: ¡solo tira a lo que vuela!',
         lanes: 'Cubre su carril y los dos de al lado',
+      },
+      // T-119: el paraguas, en la primera preparacion en que se lleva. El segundo paso dice en que se distingue del escudo.
+      umbrella: {
+        cover: 'Cubre una planta con el paraguas',
+        stop: 'Para lo que cae; lo de frente, el escudo',
       },
       // T-021: los poderes del panel izquierdo.
       relocate: {
@@ -1550,6 +1563,12 @@ export const es = {
     noGears: 'Te faltan engranajes',
     price: (amount: string, count: number) => (count === 1 ? '1 engranaje' : `${amount} engranajes`),
     upgraded: (level: number) => `¡Nivel ${level}!`,
+    /** El paraguas (T-119): va aparte de las mejoras de la ballesta, con su propio nivel, del 1 al 5. */
+    umbrella: {
+      about: 'Cubre una planta o un artilugio de lo que cae desde arriba.',
+      stats: (hp: string) => `Aguanta ${hp} de daño`,
+      next: (from: string, to: string) => `De ${from} a ${to} de vida`,
+    },
     /** Los ingenios de Ada (T-081): especiales de un uso, con niveles (0.31.0), que se llevan al brote como los inventos. */
     devices: {
       title: 'Ingenios',
@@ -1819,6 +1838,9 @@ export const es = {
     hasElement: { fire: 'Ya tiene fuego', ice: 'Ya tiene hielo', shield: 'Ya tiene escudo' },
     /** Un elemento sobre la antiaerea (T-118, AE-02). */
     antiairNoInfuse: 'El pepinillo no se infunde',
+    /** El paraguas (T-119) donde no cabe: nada que cubrir, o el que lleva esta entero. */
+    'no-piece': 'Cubre lo que dispara',
+    covered: 'Su paraguas está entero',
     infuse: (price: string) => `Infundir: ${price}`,
     noFunds: 'No alcanza la moneda',
     fuse: (cannons: number) => `Fusionar: ${cannons} cañones`,
@@ -2395,6 +2417,12 @@ export const es = {
         shield: 'Aguanta el doble y los disparos enemigos se quedan en él: no llegan a lo de detrás. Lanza lo mismo que sin escudo.',
       },
       levels: (fork: number, vine: number) => `Horquilla nivel ${fork} · Liana nivel ${vine}`,
+    },
+    /** El paraguas que cubre algo (T-119): su fila en la ficha de lo de debajo. */
+    mount: {
+      label: (level: number) => `Paraguas nivel ${level}`,
+      value: (hp: string, max: string) => `${hp} de ${max}`,
+      note: 'Para lo que cae desde arriba',
     },
     /** La antiaerea (T-118): el pepinillo del diablo. */
     antiair: {

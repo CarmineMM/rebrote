@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.47.0 | 30 dic 2026 | T-119 | El paraguas de Ada, la primera montura: va encima de lo que dispara, sin gastar casilla, y para lo que cae de arriba. Cuesta 75 monedas, tiene vida y se mejora del nivel 1 al 5 en el Taller, con engranajes. Michelangelo y Melissa rebotan en él. El jugador aún no lo consigue: lo enseñará el brote 12. En desarrollo se lleva con `?paraguas=N`. |
 | 0.46.0 | 30 dic 2026 | T-118 | El pepinillo del diablo: una planta de Patty que solo tira a lo que vuela, en su carril y en los dos de al lado. Cuesta 150 monedas, no se infunde ni se fusiona y se mejora del nivel 1 al 10 en el Laboratorio, con semillas. El jugador aún no la consigue: la enseñará el brote 12. En desarrollo se lleva con `?antiaerea=N`. |
 | 0.45.2 | 30 dic 2026 | — | La ballesta recarga en 4,5 s sin mejorar (antes, 4) y el Tirachinas, en 4 s (antes, 3,2). Cada mejora de la cuerda y de la liana quita el mismo porcentaje que antes: con todo, 2,03 s y 2,5 s. |
 | 0.45.1 | 30 dic 2026 | — | La ballesta con la cuerda y el virote en su último nivel cambia de aspecto: se monta en la caja de herramientas de Ada, con su cargador de virotes de oro. La cuerda sigue roja y el virote, dorado. Su foto en la mesa de investigación sale bien aunque no se haya abierto antes el Taller. |

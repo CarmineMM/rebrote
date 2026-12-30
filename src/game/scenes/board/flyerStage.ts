@@ -53,7 +53,7 @@ export class FlyerStage {
       return true;
     }
     if (event.type === 'payloadLanded') {
-      this.falling.get(event.payloadId)?.land(event.hit);
+      this.falling.get(event.payloadId)?.land(event.hit || event.sheltered === true, event.sheltered);
       this.falling.delete(event.payloadId);
       if (event.hit) this.hurt(event.cell);
       return true;

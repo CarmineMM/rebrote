@@ -46,6 +46,7 @@ import { NO_RESEARCH, sanitizeResearch, type ResearchId, type ResearchWallet } f
 import { addSeeds, settleSeeds, type SeedPayout } from './core/seeds';
 import { buyPower, investigate, sanitizeCarried, sanitizeOwned, toggleCarried, upgradePower, type Devices, type Wallet } from './core/shop';
 import { upgradeAntiair } from './core/antiairLevels';
+import { upgradeUmbrella } from './core/umbrellaLevels';
 import { buySlingshotUpgrade, withoutOrphans } from './core/slingshotUpgrades';
 import { NO_UPGRADES, UPGRADE_IDS, buildDevice, buyUpgrade, sanitizeDevices, sanitizeUpgrades, upgradeDevice, upgradeStep, type SlingshotUpgradeId, type WorkshopUpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
 import { profiles } from './profiles';
@@ -451,6 +452,11 @@ export class ProgressKeeper {
   /** Laboratorio de Patty (T-118): sube un nivel la antiaerea con semillas, con las mismas garantias que la tienda. */
   upgradeAntiair(): ShopResult {
     return this.attempt((progress) => upgradeAntiair(progress));
+  }
+
+  /** Taller de Ada (T-119): sube un nivel el paraguas con engranajes, con las mismas garantias que la tienda. */
+  upgradeUmbrella(): ShopResult {
+    return this.attempt((progress) => upgradeUmbrella(progress));
   }
 
   /** Mesa de investigacion (T-083): investiga `id` con semillas (y engranajes, T-106), con las mismas garantias que la tienda. */

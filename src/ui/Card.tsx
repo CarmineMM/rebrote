@@ -14,6 +14,7 @@ import { EventBus, GameEvents, type CardPreview, type PagePoint } from '../game/
 import type { Dictionary } from '../i18n';
 import { CucumberIcon } from './CucumberIcon';
 import { PattyLeaf, SlingshotIcon } from './SlingshotIcon';
+import { UmbrellaIcon } from './UmbrellaIcon';
 import { useText } from './useText';
 
 interface CardProps {
@@ -134,7 +135,7 @@ function NoSlowMark() {
 function cardTitle(t: Dictionary, card: CardId, canInfuse: boolean): string {
   const help = t.hud.cardHelp;
   if (card === 'shooter') return help.shooter;
-  if (card === 'crossbow' || card === 'slingshot' || card === 'antiair') return help[card];
+  if (card === 'crossbow' || card === 'slingshot' || card === 'antiair' || card === 'umbrella') return help[card];
   if (card === 'shield') return canInfuse ? help.shieldInfuse : help.shield;
   if (card === 'fire') return canInfuse ? help.fireInfuse : help.fire;
   return canInfuse ? help.iceInfuse : help.ice;
@@ -142,14 +143,14 @@ function cardTitle(t: Dictionary, card: CardId, canInfuse: boolean): string {
 
 /**
  * Dibujo de la carta: la disparadora (un "Brote" en miniatura, en SVG, T-016), una llama o un copo sobre un montoncito
- * de tierra (en CSS), un escudo de corteza con musgo (SVG, T-024), un artilugio (SVG, T-064 y T-111) o el pepinillo del diablo (SVG, T-118). Tambien en el aviso de desbloqueo (T-009) y en los
+ * de tierra (en CSS), un escudo de corteza con musgo (SVG, T-024), un artilugio (SVG, T-064 y T-111) , el pepinillo del diablo (SVG, T-118) o el paraguas (SVG, T-119). Tambien en el aviso de desbloqueo (T-009) y en los
  * dibujos de los tours (T-013).
  */
 export function CardIcon({ card }: { card: CardId }) {
-  if (card === 'crossbow' || card === 'slingshot' || card === 'antiair') {
+  if (card === 'crossbow' || card === 'slingshot' || card === 'antiair' || card === 'umbrella') {
     return (
       <span className="card-icon" aria-hidden="true">
-        {card === 'crossbow' ? <CrossbowIcon /> : card === 'slingshot' ? <SlingshotIcon /> : <CucumberIcon />}
+        {card === 'crossbow' ? <CrossbowIcon /> : card === 'slingshot' ? <SlingshotIcon /> : card === 'umbrella' ? <UmbrellaIcon /> : <CucumberIcon />}
       </span>
     );
   }

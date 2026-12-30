@@ -10,6 +10,7 @@ import { isOnBoard, type Cell } from './board';
 import { damageSown, enemyDamage, type Enemy, type EnemyKind } from './combat';
 import type { CombatEvent } from './combatEvents';
 import type { Sown } from './match';
+import { shelterIn } from './mounts';
 import { firePower } from './snipe';
 import type { Upgrades } from './workshop';
 
@@ -70,7 +71,8 @@ export function stepFlyer(e: { -readonly [K in keyof Enemy]: Enemy[K] }, distanc
 
 /**
  * Las cargas que caen: cada una da a lo que haya en su casilla al llegar, sea lo que sea, o falla si no hay nada. Dos en la misma
- * casilla caen las dos. Una mina destruida asi no explota. Devuelve las que siguen en el aire.
+ * casilla caen las dos. Una mina destruida asi no explota. Si lo de debajo lleva paraguas (T-119), la para el, con lo mismo que le habria
+ * quitado a la planta. Devuelve las que siguen en el aire.
  */
 export function fallPayloads(payloads: readonly Payload[], dtMs: number, plants: Array<Array<Sown | null>>, events: CombatEvent[]): Payload[] {
   const falling: Payload[] = [];
@@ -81,6 +83,10 @@ export function fallPayloads(payloads: readonly Payload[], dtMs: number, plants:
       continue;
     }
     const { cell, damage } = payload;
+    if (shelterIn(plants, cell, damage, events)) {
+      events.push({ type: 'payloadLanded', payloadId: payload.id, cell, hit: false, sheltered: true });
+      continue;
+    }
     const hit = plants[cell.lane][cell.col] !== null;
     events.push({ type: 'payloadLanded', payloadId: payload.id, cell, hit });
     if (hit) damageSown(plants, cell, damage, events);

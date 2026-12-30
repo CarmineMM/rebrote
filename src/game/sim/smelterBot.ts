@@ -9,6 +9,7 @@ import type { Cell } from '../core/board';
 import type { Enemy } from '../core/combat';
 import { sownAt, type MatchState } from '../core/match';
 import { uprootRefund, uprootSown } from '../core/sownActions';
+import { isCovered } from './umbrellaBot';
 import { glowEtaMs, glowingCell, isMolten } from '../core/smelter';
 
 /**
@@ -85,7 +86,7 @@ export function glowUproot(state: MatchState): MatchState | null {
   // Bajo el metal que escupio (T-085) se pierde todo sin parar a nadie: se arranca siempre, un segundo antes, si devuelve algo.
   for (const boss of smelters(state)) {
     const spit = boss.smelter?.spit;
-    if (!spit || spit.ms > DECIDE_ETA_MS || !sownAt(state, spit.cell)) continue;
+    if (!spit || spit.ms > DECIDE_ETA_MS || !sownAt(state, spit.cell) || isCovered(state, spit.cell)) continue;
     if ((uprootRefund(state, spit.cell) ?? 0) > 0) return uprootSown(state, spit.cell);
   }
   for (const { cell, etaMs, melting } of glowing(state)) {

@@ -23,6 +23,7 @@ import { hasTide } from '../core/tide';
 import { isRoofCue, roofCues } from './cuesBlaster';
 import { jetCue } from './cuesAntiair';
 import { payloadCue } from './cuesFlyers';
+import { mountCue } from './cuesMounts';
 import { podCues } from './cuesSlingshot';
 import { isPowerMilestone, type PowerId } from '../core/powers';
 import type { PlayerAction } from '../EventBus';
@@ -177,7 +178,8 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         break;
       case 'payloadDropped':
       case 'payloadLanded':
-        cues.push(payloadCue(event, (cell) => hitOn(cell, 'dropperHit')));
+        // La que para un paraguas (T-119) ya suena con su `mountHit`.
+        if (event.type === 'payloadDropped' || !event.sheltered) cues.push(payloadCue(event, (cell) => hitOn(cell, 'dropperHit')));
         break;
       case 'plantDestroyed': {
         const kind = sownKind(event.cell);
@@ -310,8 +312,11 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
       case 'spitThrown':
         cues.push(at('chernobylSpit', enemies.get(event.enemyId)?.x ?? event.cell.col + 0.5));
         break;
+      case 'mountHit':
+        cues.push(mountCue(event));
+        break;
       case 'spitLanded':
-        cues.push(at('chernobylSlag', event.cell.col + 0.5));
+        if (!event.sheltered) cues.push(at('chernobylSlag', event.cell.col + 0.5));
         break;
       // Al rojo vivo, su horno otra vez; no si ya ruge porque se enfurece en el mismo paso, ni si cae (suena su derrota).
       case 'smelterRushing': {
@@ -384,6 +389,7 @@ export function roundCues(events: readonly RoundEvent[], rounds: number, before?
     } else if (event.type === 'statueLanded') {
       const x = event.to.col + 0.5;
       cues.push(at(melissa ? 'melissaLand' : 'statueLand', x));
+      if (event.bounced) cues.push(mountCue(event.bounced));
       if (event.crushed) {
         const kind = before?.plants[event.crushed.lane]?.[event.crushed.col]?.kind;
         cues.push(at(WOODEN.has(kind) ? 'wallBreak' : kind === 'ice' ? 'iceBreak' : 'plantDestroyed', event.crushed.col + 0.5));
@@ -549,6 +555,8 @@ export function actionCue(action: PlayerAction, x: number): SfxCue | null {
   switch (action.type) {
     case 'sow':
       return at(action.card === 'shield' ? 'sowWall' : action.card === 'crossbow' ? 'setUp' : action.card === 'slingshot' ? 'slingSetUp' : 'sow', x);
+    case 'cover':
+      return at('umbrellaOpen', x);
     case 'infuse':
       return at(INFUSE_OF[action.element], x);
     case 'fuse':

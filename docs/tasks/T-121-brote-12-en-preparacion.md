@@ -23,6 +23,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 - **Boxer ya regala monedas** en el brote 3, cuando Brain se para a morder: `MatchState.boxerHelp` (sin dar, esperando o cobrada), `claimBoxerHelp` (`src/game/core/boxerHelp.ts:32`) y el bocadillo (`useBoxerHelp`, `src/ui/story/useBoardGift.ts:82`). La cantidad sale de `BRAIN.boxerHelp.coins`, y la frase es una sola (`story.boxerHelp`).
 - **La antiaérea tiene su propio nivel (T-118, 30 dic 2026):** recién conseguida, en el nivel 1, hace 1905 de daño con cualquier nivel base. Las simulaciones de la spec 18 la llevaban en el nivel base (2438 en el 11): hay que repetirlas con la de verdad, `BotStyle.antiair` (`src/game/sim/antiairBot.ts`).
 - **La antiaérea llega sin presentación:** el aviso "¡YA LO TIENES!" la salta (`announceUnlocks`, `src/game/scenes/BoardScene.ts`), igual que al Tirachinas, porque aún no la trae ninguna ronda. Aquí se le pone el suyo. Su tour ya está (`TOURS.antiair`).
+- **El paraguas, igual (T-119, 30 dic 2026):** `announceUnlocks` también lo salta y su tour ya está (`TOURS.umbrella`). Tiene vida y nivel, no 5 golpes: las simulaciones de la spec 18 hay que repetirlas con el de verdad, `BotStyle.umbrella` (`src/game/sim/umbrellaBot.ts`).
 
 ## 2. Objetivos
 

@@ -3,7 +3,7 @@
  * los numeros de las reglas de core. Sin Phaser: la escena le anade la foto (`portrait.ts`) y la manda a React. Los
  * textos salen del idioma en curso (`src/i18n/`, T-011).
  *
- * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `slingshotInfo` (T-111), `antiairInfo` (T-118), `iceInfo`, `caltropsInfo` (T-081), `doorInfo` (T-093), `fallenInfo` (T-100) y `enemyInfo`; los numeros salen en el formato del idioma
+ * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `slingshotInfo` (T-111), `antiairInfo` (T-118), `iceInfo`, `mountStat` (T-119), `caltropsInfo` (T-081), `doorInfo` (T-093), `fallenInfo` (T-100) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
 import { ANTIAIR, BLASTER, BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SLINGSHOT, STEALTH } from '../config/balance';
@@ -302,6 +302,12 @@ export function antiairInfo(antiair: Antiair, cell: Cell, upgrades: Upgrades = N
     about: t.antiair.about,
     lore: null,
   };
+}
+
+/** El paraguas que cubre lo de la ficha (T-119): lo que le queda de vida y para que sirve. */
+export function mountStat(level: number, hp: number, maxHp: number): InfoStat {
+  const t = text().info.mount;
+  return { label: t.label(level), value: t.value(formatNumber(Math.ceil(hp)), formatNumber(maxHp)), note: t.note };
 }
 
 /** Con esto o menos por delante, la ficha del bloque dice que se derrite. */

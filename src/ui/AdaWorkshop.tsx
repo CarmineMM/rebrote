@@ -34,6 +34,7 @@ import { formatNumber, formatSeconds, type Dictionary } from '../i18n';
 import { GearIcon } from './GearIcon';
 import { BuyButton, CheerText, type Cheer } from './PattyLab';
 import { PowerIcon } from './PowerPanel';
+import { UmbrellaOffer } from './UmbrellaOffer';
 import { useText } from './useText';
 
 /** Lo que da la mejora `id` en el paso `step`, en una linea, con los numeros de sus reglas: la recarga o el dano. */
@@ -71,6 +72,10 @@ function useWorkshopArt(upgrades: Upgrades): string | null {
 
 interface AdaWorkshopProps {
   progress: Progress;
+  /** ¿Tiene ya el paraguas (T-119)? Sin el, su chapa no sale. */
+  umbrella?: boolean;
+  /** Sube un nivel el paraguas; true si se pudo. */
+  onUpgradeUmbrella?: () => boolean;
   /** Un paso mas de la mejora `id`; true si se pudo (con los engranajes que hay y sin estar al maximo). */
   onUpgrade: (id: WorkshopUpgradeId) => boolean;
   /** Acaba de llevar la mejora `id` al ultimo nivel (0.37.8): Ada cuenta que montar la ballesta cuesta ahora mas. */
@@ -95,7 +100,7 @@ export function deviceStats(t: Dictionary, id: DeviceId, level: number): string 
  * Debajo, los ingenios (T-081): cada uno con su dibujo, su chapa y "Fabricar"
  * con su precio en engranajes; fabricado, sus niveles (0.31.0) en ruedecitas y "Mejorar". Las reglas son de `core/workshop.ts`; lo guarda el progreso.
  */
-export function AdaWorkshop({ progress, onUpgrade, onMaxed, onBuild, onUpgradeDevice }: AdaWorkshopProps) {
+export function AdaWorkshop({ progress, umbrella = false, onUpgradeUmbrella, onUpgrade, onMaxed, onBuild, onUpgradeDevice }: AdaWorkshopProps) {
   const t = useText();
   const [cheer, setCheer] = useState<Cheer<WorkshopUpgradeId | DeviceId> | null>(null);
   const art = useWorkshopArt(progress.upgrades);
@@ -139,6 +144,7 @@ export function AdaWorkshop({ progress, onUpgrade, onMaxed, onBuild, onUpgradeDe
           ))}
         </ul>
       </div>
+      {umbrella && onUpgradeUmbrella && <UmbrellaOffer progress={progress} onUpgrade={onUpgradeUmbrella} />}
       <h3 className="plab-group wshop-group">{t.workshop.devices.title}</h3>
       <p className="plab-hint wshop-devices-hint">{t.workshop.devices.hint(carryLimit(progress.research))}</p>
       <ul className="wshop-devices">

@@ -158,6 +158,7 @@ import { BoostStage, showHealed, showInfused } from './board/boostStage';
 import { DeviceStage } from './board/deviceStage';
 import { GadgetStage, carriedGadget } from './board/gadgetStage';
 import { markCover } from './board/antiairMarks';
+import { MountStage } from './board/mountStage';
 import { showGhost } from './board/ghost';
 import { immunitiesOf } from '../core/immunity';
 import { showResisted } from '../view/resistView';
@@ -186,6 +187,8 @@ export interface BoardSceneData extends Partial<Pick<MatchState, 'jobs' | 'resea
   slingshot?: boolean;
   /** Lleva la antiaerea (T-118) aunque ningun brote la ensene aun: solo en desarrollo. */
   antiair?: boolean;
+  /** Lleva el paraguas (T-119), igual: solo en desarrollo. */
+  umbrella?: boolean;
 }
 
 /**
@@ -232,6 +235,8 @@ export class BoardScene extends Phaser.Scene {
   private wallViews = new Map<string, WallView>();
   /** Los artilugios (T-064, T-111) y lo que lanzan. */
   private gadgets!: GadgetStage;
+  /** Los paraguas que cubren a lo que dispara (T-119). */
+  private mounts!: MountStage;
   private spitViews = new Map<number, SpitSprite>();
   /** Versos de los juglares en vuelo (T-025). */
   private verseViews = new Map<number, VerseView>();
@@ -248,7 +253,7 @@ export class BoardScene extends Phaser.Scene {
   /** Ultimo panel de poderes enviado al HUD, para avisar solo cuando cambia. */
   private powersKey = '';
   /** Lo que trae la partida nueva del Invernadero: poderes (T-021), nivel base (T-023), mejoras del Taller (T-073) y reparto (T-075). */
-  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'slingshot' | 'antiair' | 'jobs' | 'research' | 'cards'> = {};
+  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'slingshot' | 'antiair' | 'umbrella' | 'jobs' | 'research' | 'cards'> = {};
   /** Rotulo sobre la disparadora a la que apunta una carta de elemento: lo que costaria infundirla o por que no se puede. */
   private cardLabel!: BoardLabel;
   /** Ultimo precio de infusion enviado al HUD, para avisar solo cuando cambia. */
@@ -300,7 +305,7 @@ export class BoardScene extends Phaser.Scene {
     this.outbreak = data.outbreak ?? FIRST_OUTBREAK;
     this.restoredUnlock = data.pendingUnlock ?? null;
     this.wantPaused = data.paused ?? false;
-    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, slingshot: data.slingshot, antiair: data.antiair, jobs: data.jobs, research: data.research, cards: data.cards };
+    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, slingshot: data.slingshot, antiair: data.antiair, umbrella: data.umbrella, jobs: data.jobs, research: data.research, cards: data.cards };
     this.created = false;
   }
 
@@ -313,7 +318,7 @@ export class BoardScene extends Phaser.Scene {
     } else {
       const progress = playerProgress.read();
       const replay = isOutbreakDefeated(progress, this.outbreak);
-      const carried = [...carriedFeatures(this.outbreak, progress.defeated), ...(['slingshot', 'antiair'] as const).filter((card) => this.kit[card])];
+      const carried = [...carriedFeatures(this.outbreak, progress.defeated), ...(['slingshot', 'antiair', 'umbrella'] as const).filter((card) => this.kit[card])];
       this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades, this.kit.jobs, this.kit.research, progress.replayed.includes(this.outbreak), this.kit.cards);
     }
     this.selected = null;
@@ -500,6 +505,7 @@ export class BoardScene extends Phaser.Scene {
     this.match.enemies.forEach((enemy) => this.addWormView(enemy, false));
     this.match.bullets.forEach((bullet) => this.bulletViews.set(bullet.id, new BulletView(this, this.fx, bullet, false)));
     this.gadgets = new GadgetStage(this, this.fx, this.match, (id) => this.wormViews.get(id));
+    this.mounts = new MountStage(this, this.fx, this.match);
     this.match.spits.forEach((spit) => this.spitViews.set(spit.id, createSpitView(this, this.fx, spit, false)));
     this.match.verses.forEach((verse) => this.verseViews.set(verse.id, new VerseView(this, this.fx, verse, false)));
   }
@@ -678,7 +684,7 @@ export class BoardScene extends Phaser.Scene {
     const onSpeed = (speed: unknown) => (this.speed = validSpeed(speed));
     // Partida nueva desde cero, del mismo brote: no continua la anterior (sin `resume`) y arranca sin pausa. Repite su reparto (T-075) y sus cartas (T-112).
     const onRestart = () =>
-      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, slingshot: this.match.carried.includes('slingshot'), antiair: this.match.carried.includes('antiair'), jobs: this.match.jobs, research: this.match.research, cards: this.match.cards } satisfies BoardSceneData);
+      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, slingshot: this.match.carried.includes('slingshot'), antiair: this.match.carried.includes('antiair'), umbrella: this.match.carried.includes('umbrella'), jobs: this.match.jobs, research: this.match.research, cards: this.match.cards } satisfies BoardSceneData);
     // T-011: se guarda al ocultar o cerrar la pestana, y al salir al menu de inicio, que pasa a la portada.
     const onSave = () => this.saveGame();
     // T-019: la escena de portada arranca ya en el sitio al que se vuelve (la portada o, desde la victoria, el Invernadero).
@@ -791,6 +797,7 @@ export class BoardScene extends Phaser.Scene {
     }
     for (const bullet of this.match.bullets) this.bulletViews.get(bullet.id)?.sync(bullet);
     this.gadgets.sync(this.match);
+    this.mounts.sync(this.match, { card: this.selected, over: this.hoverCell, lifted: this.drag?.from ?? this.relocation?.from ?? null });
     for (const spit of this.match.spits) this.spitViews.get(spit.id)?.sync(spit);
     for (const verse of this.match.verses) this.verseViews.get(verse.id)?.sync(verse);
     this.mineViews.forEach((view, key) => {
@@ -901,6 +908,7 @@ export class BoardScene extends Phaser.Scene {
         break;
       case 'statueLanded':
       case 'statueWoke':
+        this.mounts.roundEvent(event);
         this.sleepers?.roundEvent(event, (shown) => this.showEvent(shown));
         break;
     }
@@ -918,8 +926,8 @@ export class BoardScene extends Phaser.Scene {
         continue;
       }
       const { feature } = unlock;
-      // El Tirachinas (T-111) no se presenta: se investiga. La antiaerea (T-118), aun tampoco. Los ensena su tour.
-      if (feature === 'slingshot' || feature === 'antiair') continue;
+      // El Tirachinas (T-111) no se presenta: se investiga. La antiaerea (T-118) y el paraguas (T-119), aun tampoco. Los ensena su tour.
+      if (feature === 'slingshot' || feature === 'antiair' || feature === 'umbrella') continue;
       const id = feature === 'fireInfuse' || feature === 'iceInfuse' ? 'infuse' : feature;
       if (!items.some((item) => item.id === id)) items.push({ id });
     }
@@ -971,8 +979,8 @@ export class BoardScene extends Phaser.Scene {
 
   /** La regla ya esta aplicada en el estado; aqui solo se anima. */
   private showEvent(event: CombatEvent): void {
-    // Lo de Chernobyl (T-080), con el Brick que forja, y el disparo de Spotter (T-108) los anima `BossStages`; los ingenios (T-081), `DeviceStage`, y lo que lanzan los artilugios, `GadgetStage`.
-    if (this.gadgets.combatEvent(event, this.match) || this.bossStages?.combatEvent(event) || this.devices?.combatEvent(event) || showResisted(this, this.fx, event)) return;
+    // Lo de Chernobyl (T-080), con el Brick que forja, y el disparo de Spotter (T-108) los anima `BossStages`; los ingenios (T-081), `DeviceStage`, y lo que lanzan los artilugios, `GadgetStage`. Los paraguas (T-119), `MountStage`.
+    if (this.gadgets.combatEvent(event, this.match) || this.mounts.combatEvent(event) || this.bossStages?.combatEvent(event) || this.devices?.combatEvent(event) || showResisted(this, this.fx, event)) return;
     switch (event.type) {
       case 'shot': {
         const plant = this.plantViews.get(cellKey(event.cell));
@@ -1095,7 +1103,7 @@ export class BoardScene extends Phaser.Scene {
         break;
       case 'landed':
         this.creeperView(event.enemyId)?.land();
-        if (event.cell) this.sownHurt(event.cell);
+        if (event.cell && !event.sheltered) this.sownHurt(event.cell);
         this.cameras.main.shake(200, 0.005);
         break;
       case 'poemWarned':
@@ -1337,7 +1345,7 @@ export class BoardScene extends Phaser.Scene {
    */
   private cardCellAt(x: number, y: number): Cell | null {
     const element = this.selected ? cardElement(this.selected) : null;
-    return (element && this.plantCellAtScreen(x, y)) || this.cellAtScreen(x, y);
+    return ((element || this.selected === 'umbrella') && this.plantCellAtScreen(x, y)) || this.cellAtScreen(x, y);
   }
 
   /**
@@ -1467,6 +1475,8 @@ export class BoardScene extends Phaser.Scene {
     let healed = false;
     if (action === 'infuse' && element && before) {
       healed = showInfused(this, this.fx, this.infusableView(cell), this.match, cell, before, element);
+    } else if (action === 'cover') {
+      // La pieza ya esta en su casilla (T-119): solo gana su montura.
     } else if (sown?.kind === 'mine') {
       this.addMineView(cell, sown, true);
     } else if (sown?.kind === 'wall') {
@@ -1478,7 +1488,7 @@ export class BoardScene extends Phaser.Scene {
     }
     this.select(null);
     this.emitBalance();
-    this.emitAction(action === 'infuse' && element ? { type: 'infuse', element, dragged: false, healed } : { type: 'sow', card }, cell);
+    this.emitAction(action === 'cover' ? { type: 'cover' } : action === 'infuse' && element ? { type: 'infuse', element, dragged: false, healed } : { type: 'sow', card }, cell);
   }
 
   // -------------------------------------------------------------------------

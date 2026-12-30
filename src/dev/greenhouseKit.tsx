@@ -12,6 +12,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { BASE_LEVEL, OUTBREAKS } from '../game/config/balance';
 import { upgradeAntiair } from '../game/core/antiairLevels';
+import { upgradeUmbrella } from '../game/core/umbrellaLevels';
 import { buyBaseLevel } from '../game/core/baseLevel';
 import { createMatch } from '../game/core/match';
 import type { OutbreakId } from '../game/core/outbreaks';
@@ -140,6 +141,7 @@ export function useMockLab(setup: MockSetup): { progress: Progress; lab: LabActi
       buyUpgrade: (id: WorkshopUpgradeId) => apply((p) => buyUpgrade(p, id)),
       buildDevice: (id: DeviceId) => apply((p) => buildDevice(p, id)),
       upgradeDevice: (id: DeviceId) => apply((p) => upgradeDevice(p, id)),
+      upgradeUmbrella: () => apply((p) => upgradeUmbrella(p)),
       doResearch: (id: ResearchId) => apply((p) => investigate(p, id)),
       upgradeSlingshot: (id: SlingshotUpgradeId) => apply((p) => buySlingshotUpgrade(p, id)),
       // El Refugio de verdad (T-075); las maquetas ensenan el de mentira (`refugeMock.tsx`).

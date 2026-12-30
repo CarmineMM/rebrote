@@ -111,6 +111,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `soundLab.tsx`: Pagina de prueba de los efectos de sonido (T-014, S-02): `npm run dev` y abrir `/tests/sonidos.html`.
 - `throttleLab.tsx`: Galeria del aura de A toda marcha (T-106): `npm run dev` y abrir `/proposals/marcha.html`.
 - `throttleLabScenes.ts`: Escenas de la galeria del aura de A toda marcha (T-106): solo con `npm run dev`, en `/proposals/marcha.html`.
+- `umbrellaLab.tsx`: Galeria del paraguas de Ada (T-119, PG-10): `npm run dev` y abrir `/proposals/paraguas.html`.
+- `umbrellaLabStage.ts`: Lo que pinta la galeria del paraguas (T-119, `umbrellaLab.tsx`): cada propuesta parando las tuercas de una Dropper, sus cinco varillas rotas una a una, encima de cada pieza que puede cubrir y un trozo de tablero.
 - `variantLab.tsx`: Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02; T-063, B6-02; T-078, B7-02; T-087, CR-04; T-092, NI-04): `npm run dev` y abrir `/proposals/variantes.html`.
 - `wormFlair.ts`: Propuestas de adorno para los tramos de nivel de los gusanos (5, 10, 15 y 20), como el jardincito de las disparadoras (T-027): algo que se vea de un vistazo sin tocar el dibujo del gusano, del acorazado ni del escupidor.
 - `wormLab.tsx`: Galeria de adornos de nivel de los gusanos: `npm run dev` y abrir `/proposals/gusanos.html`.
@@ -158,6 +160,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `cuesAntiair.ts`: Lo que suena con la antiaerea (T-118), sin Phaser ni Web Audio: `jetCue`, al lanzar el chorro y al dar, lo pide `combatCues` (`cues.ts`).
 - `cuesBlaster.ts`: Lo que suena con la pelea de Blaster (T-110), sin Phaser ni Web Audio.
 - `cuesFlyers.ts`: Lo que suena con las tropas que vuelan (T-117), sin Phaser ni Web Audio: `payloadCue`, al soltar una carga y al dar, lo pide `combatCues` (`cues.ts`), y `wingBeats`, el aleteo mientras cruzan, la escena, porque sale del estado.
+- `cuesMounts.ts`: Lo que suena con las monturas (T-119), sin Phaser ni Web Audio: `mountCue`, al parar algo o al romperse, lo piden `combatCues` y `roundCues` (`cues.ts`).
 - `cuesSlingshot.ts`: Lo que suena con el Tirachinas (T-111), sin Phaser ni Web Audio: `podCues`, al lanzar una vaina y al reventar, lo pide `combatCues` (`cues.ts`), y `slingCreaks`, la liana que se tensa, la escena, porque sale del estado.
 - `music.ts`: El unico que reproduce la musica de fondo (T-015).
 - `musicCues.ts`: Que musica suena en cada momento (T-015), sin Web Audio: asi se prueba con Vitest.
@@ -202,6 +205,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `refuge.ts`: Numeros del Refugio (T-075, regla 2): cuantos supervivientes trae Ada, el sitio y lo que cuesta ampliarlo, los puestos de cada oficio, cuantos supervivientes abren cada oficio y lo que da el semillero.
 - `sasserRounds.ts`: Guion del brote 10, Sasser (T-099): sus 8 rondas, las primeras calles de la ciudad, con Capper, Lid, Sprayer y el Brick.
 - `shop.ts`: Numeros del Laboratorio de Patty (T-022, T-023, T-059, regla 2; en el codigo, tienda): lo que cuesta fabricar y mejorar inventos, el nivel base de la disparadora y las investigaciones de la mesa de Patty y Ada (T-083).
+- `umbrella.ts`: Numeros del paraguas de Ada (T-119, regla 2): lo que cuesta, lo que aguanta en cada nivel, lo que le quita cada cosa que le cae encima y lo que cuesta subirlo en su Taller.
 - `workshop.ts`: Numeros de los engranajes y del Taller de Ada (T-073, regla 2): la moneda permanente de los artilugios, cuanto da cada brote y lo que cuesta y da cada paso de las mejoras de la ballesta.
 
 ## src/game/core/
@@ -234,6 +238,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `match.ts`: Estado de la partida (`MatchState`, `createMatch`) y sus acciones puras: lo sembrado (`Plant`, `Mine`, `Wall`, `IceBlock`), `playCard` (sembrar e infundir desde la bandeja) y cobrar (`earn`).
 - `melissaFight.ts`: La pelea a saltos de Melissa, la Mensajera (T-065, ML-10, Carmine, 13 dic 2026).
 - `morrisRetreat.ts`: La retirada de Morris (T-051, RT-01 a RT-07): al quedarle poca vida se da la vuelta, retrocede, cambia de carril bajo tierra y sale curado y con prisa.
+- `mounts.ts`: Las monturas (T-119, ADR-0035): lo que Ada pone encima de una pieza sin gastar casilla ni elemento.
 - `nap.ts`: Dormir lo que dispara (T-110): el disparo de Blaster (`roofFight.ts`) duerme lo que dispara (disparadora, ballesta o Tirachinas) lo que diga `napLength`.
 - `outbreaks.ts`: Brotes (T-018, ADR-0015): cada campana que acaba en un jefe ("Brote 1: Creeper").
 - `overload.ts`: La sobrecarga (T-042): lo que llena su barra, cuando se enciende y se apaga y lo que acelera.
@@ -265,6 +270,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `statueTopple.ts`: Lo que pasa cuando un jefe dormido en el tablero se vacia (T-056, MI-03: la estatua de Michelangelo; T-065, ML-05: el escudo de Melissa): vuelve lleno, con un poco mas por cada pieza que dispara, y paga.
 - `throttle.ts`: A toda marcha (T-106, Carmine, 25 dic 2026): el poder que se investiga en la mesa de Patty y Ada (`RESEARCH`, cinco niveles, semillas y engranajes) y se lleva al brote como un invento.
 - `tide.ts`: La marea de Code Red, la Marea Roja, jefe del brote 8 (T-089): cuando sube, cuando baja, las oleadas que trae y lo que apaga al bajar.
+- `umbrellaLevels.ts`: El nivel del paraguas en el Taller de Ada (T-119, PG-09): lo que cuesta subirlo del 1 al 5, con engranajes y para siempre.
 - `unlocks.ts`: Lo desbloqueado en cada ronda, con lo que se trae de otros brotes, el tope de nivel y quien presenta lo nuevo.
 - `variants.ts`: Tropas que vuelven en otro brote (T-041).
 - `workshop.ts`: El Taller de Ada (T-073, ADR-0031): las mejoras de los artilugios, que se pagan con engranajes (`gears.ts`) y valen para siempre.
@@ -294,6 +300,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `info.ts`: Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
 - `look.ts`: Aspecto y ritmo del tablero (`LOOK`), atajos de desarrollo (`DEBUG`) y prueba de rendimiento (`STRESS`).
 - `matchEnd.ts`: El final de la partida en la escena del tablero (`MatchEnd`; T-116, antes en `BoardScene.ts`): derrota y victoria.
+- `mountStage.ts`: Las monturas en la escena del tablero (T-119): `MountStage` lleva la vista del paraguas de cada pieza cubierta y, con su carta en la mano, marca lo que se puede cubrir y ensena el paraguas fantasma donde quedara.
 - `napStage.ts`: Lo que duerme, en la escena del tablero (T-110): `NapStage` lo lleva del estado (`napLeft`, `core/nap.ts`) a la pantalla, tambien al cargar la partida: su burbuja (`NapView`) y la postura de la planta o de la ballesta.
 - `noticeCards.ts`: El aviso de la ronda sin lo que pide una carta que la partida no lleva (T-112): el jugador eligio dejarla y el juego no se la recuerda.
 - `plantPanel.ts`: Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`).
@@ -330,6 +337,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `slingshotBot.ts`: El bot con un artilugio en vez de su ultima columna de disparadoras (T-111): uno por carril, el Tirachinas o la ballesta, desde la ronda 4.
 - `smelterBot.ts`: Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda.
 - `tideBot.ts`: Lo que sabe el bot de la simulacion contra Code Red, la Marea Roja (T-089): guardar una mina de hielo para la bajamar, que es cuando el hielo frena, y sembrarla donde alcance a mas tropas.
+- `umbrella.sim.ts`: Simulacion del paraguas en los brotes 1 a 7 (T-119), con bots: `npm run sim`.
+- `umbrellaBot.ts`: El bot con el paraguas (T-119): lo usa `botAct` con `BotStyle.umbrella`.
 
 ## src/game/view/
 
@@ -603,6 +612,14 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `pod.ts`: Propuesta "Vaina" del rediseno (T-016, X-01 c): una vaina gordita de pie sobre un tallito corto, con la punta enroscada.
 - `wateringCan.ts`: Injerto "Regadera" (T-071, IJ-01 a): una regadera vieja de zinc sentada en la tierra, con la planta dentro.
 
+## src/game/view/umbrella/
+
+- `designs.ts`: Las tres propuestas del paraguas de Ada (T-119, PG-10): la copa con sus varillas sanas y rotas, y si lleva palo.
+- `kit.ts`: Piezas del paraguas de Ada (T-119): medidas, colores de la chapa y pintores que comparten las tres propuestas (gajo, varilla, remache, palo).
+- `spots.ts`: Donde va el paraguas sobre cada pieza (T-119): `umbrellaSpot`, el centro del borde de su copa desde los pies de lo que cubre.
+- `textures.ts`: Las texturas del paraguas de Ada (T-119): la copa con cada numero de varillas sanas, su palo, el gajo que se cae y el paraguas entero, para su foto en el Taller.
+- `umbrellaView.ts`: El paraguas de Ada puesto sobre una pieza (T-119, `UmbrellaView`): se abre al cubrir, se hunde con cada golpe, pierde un gajo por cada varilla rota y, al romperse, salta en pedazos.
+
 ## src/i18n/
 
 - `en.ts`: Textos del juego en ingles (T-011, ADR-0009).
@@ -679,6 +696,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `SlingshotSheet.tsx`: La hoja del Tirachinas en la mesa de Patty y Ada (T-113, `SlingshotSheet`): ocupa el sitio de la ficha tapada desde que se vence a Sasser.
 - `SpeedButton.tsx`: Velocidad del juego (T-048, VJ-03): un boton redondo junto a la pausa que pasa a la velocidad siguiente y ensena siempre la de ahora ("×1", "×1,5", "×2").
 - `TitleScreen.tsx`: Menu de inicio (T-011): el titulo (`TitleScreen`, con `TitleLogo`) y el menu (`TitleMenu`) con Continuar, Invernadero, Opciones, Creditos, jugadores y la ayuda para instalar, segun lo guardado y el progreso del jugador activo.
+- `UmbrellaIcon.tsx`: El paraguas de Ada en miniatura (T-119, `UmbrellaIcon`) para su carta, el panel de lo cubierto y los dibujos del tour: la copa de chapa con sus gajos y remaches, y su palo con el mango de madera.
+- `UmbrellaOffer.tsx`: El paraguas en el Taller de Ada (T-119, PG-09, `UmbrellaOffer`): su foto y su chapa de laton, con su nivel del 1 al 5 en ruedecitas, la vida que tiene, la que tendra y "Mejorar" con su precio en engranajes.
 - `UnlockModal.tsx`: Aviso de lo desbloqueado al empezar una ronda (T-009, `UnlockModal`): "¡YA LO TIENES!" con una tarjeta por cosa nueva.
 - `VictoryScreen.tsx`: Victoria de un brote (T-008; por brote desde T-018): se superaron sus rondas y se atrapo a su jefe en la ultima.
 - `hudFit.ts`: Si la ronda cabe en la primera fila del HUD, entre la bandeja y los marcadores (vidas, saldo, velocidad y pausa).

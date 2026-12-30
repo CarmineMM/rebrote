@@ -38,6 +38,10 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `cucumberSquirt-2` | Kenney Interface Sounds: `drop_002.ogg` (velocidad 1.12, -2 dB) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 300-530 ms, -9 dB) + Kenney Impact Sounds: `footstep_grass_001.ogg` (recortado 0-160 ms, -10 dB, +20 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `jetHit-1` | Kenney Impact Sounds: `impactSoft_medium_001.ogg` (velocidad 1.2) + Kenney Interface Sounds: `drop_004.ogg` (velocidad 1.1, -7 dB, +10 ms) + Kenney Impact Sounds: `impactWood_light_001.ogg` (velocidad 1.5, -12 dB, +45 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `jetHit-2` | Kenney Impact Sounds: `impactSoft_medium_003.ogg` (velocidad 1.2) + Kenney Interface Sounds: `drop_004.ogg` (-7 dB, +10 ms) + Kenney Impact Sounds: `impactWood_light_003.ogg` (velocidad 1.5, -12 dB, +55 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `umbrellaOpen` | Kenney Impact Sounds: `footstep_grass_002.ogg` (recortado 0-200 ms, -7 dB) + Kenney RPG Audio: `cloth1.ogg` (recortado 0-220 ms, velocidad 1.4, -3 dB, +50 ms) + Kenney RPG Audio: `metalClick.ogg` (-3 dB, +170 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
+| `umbrellaHit-1` | Kenney Impact Sounds: `impactTin_medium_000.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
+| `umbrellaHit-2` | Kenney Impact Sounds: `impactTin_medium_001.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
+| `umbrellaBreak` | Kenney Impact Sounds: `impactMetal_medium_002.ogg` + Kenney Impact Sounds: `impactTin_medium_003.ogg` (velocidad 0.9, -4 dB, +140 ms) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (velocidad 1.1, -7 dB, +270 ms) + Kenney Impact Sounds: `impactMetal_light_003.ogg` (velocidad 1.2, -10 dB, +390 ms) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `plantDestroyed` | Kenney Impact Sounds: `impactPunch_medium_000.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `coin` | Kenney RPG Audio: `handleCoins2.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `hit-1` | Kenney Impact Sounds: `impactGeneric_light_000.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |

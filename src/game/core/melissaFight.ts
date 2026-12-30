@@ -5,11 +5,12 @@
  * ML-04). En el aire no le dan las balas ni las minas. Si salta desde la columna de la salida, se va del jardin y se pierde la
  * partida. Lo llama `stepCombat` en cada paso; sus numeros son `MELISSA.fight`.
  */
-import { MELISSA } from '../config/balance';
+import { MELISSA, UMBRELLA } from '../config/balance';
 import type { Cell } from './board';
 import type { Enemy } from './combat';
 import type { CombatEvent } from './combatEvents';
 import type { Sown } from './match';
+import { bounceCell, shelterIn } from './mounts';
 import { SLEEPERS, landingLanes, pickLanding, restingFlight, type Flight, type Statue } from './sleepers';
 
 type MutableEnemy = { -readonly [K in keyof Enemy]: Enemy[K] };
@@ -39,7 +40,8 @@ export function hopTarget(state: { readonly enemies: readonly Pick<Enemy, 'statu
 /**
  * Avanza `dtMs` la pelea de Melissa `e` (despierta, con `statue.flight`): en tierra descansa al paso de su reloj de andar
  * (`walkMs`: frenada por el hielo descansa mas); el aviso y el vuelo van a tiempo fijo, como el aviso de Creeper. Al posarse
- * aplasta lo de la casilla si la columna estaba llena (en `plants`, sin devolver nada). Devuelve true si se fue del jardin:
+ * aplasta lo de la casilla si la columna estaba llena (en `plants`, sin devolver nada) o, si lleva paraguas (T-119), rebota: vuelve a donde estaba y
+ * no avanza. Devuelve true si se fue del jardin:
  * la partida esta perdida y ya no sigue en el tablero.
  */
 export function stepFlight(
@@ -64,12 +66,14 @@ export function stepFlight(
     if (current.to) [e.lane, e.x] = [current.to.lane, current.to.col + 0.5];
     events.push({ type: 'flew', enemyId: e.id, from: current.from, to: current.to });
   } else if (ms <= 0 && current.stage === 'air') {
-    const to = current.to;
-    if (!to) return true;
+    if (!current.to) return true;
+    const bounced = shelterIn(plants, current.to, UMBRELLA.weight.melissa, events) ? current.to : null;
+    const to = bounced ? bounceCell(plants, current.from, bounced) : current.to;
+    [e.lane, e.x] = [to.lane, to.col + 0.5];
     const crushed = plants[to.lane][to.col] !== null;
     plants[to.lane][to.col] = null;
     flight = restingFlight(to);
-    events.push({ type: 'flightLanded', enemyId: e.id, cell: to, crushed });
+    events.push({ type: 'flightLanded', enemyId: e.id, cell: to, crushed, ...(bounced && { bounced }) });
     if (crushed) events.push({ type: 'plantDestroyed', cell: to });
   }
   e.statue = { ...statue, flight };

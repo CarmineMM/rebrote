@@ -17,6 +17,7 @@ import { choosesCards } from '../game/core/cards';
 import type { CardId } from '../game/core/match';
 import { carriable } from '../game/core/shop';
 import { isWorkshopOpen } from '../game/core/gears';
+import { umbrellaBlocker } from '../game/core/umbrellaLevels';
 import { canImproveDevice, upgradeBlocker, WORKSHOP_UPGRADE_IDS, type WorkshopUpgradeId } from '../game/core/workshop';
 import { crossbowCost } from '../game/core/gadgets';
 import type { Progress } from '../game/progress';
@@ -153,7 +154,7 @@ export function Greenhouse({
   const canResearch = RESEARCH_IDS.some((id) => researchBlocker(progress, id) === null);
   const newcomers = refuge !== null && hasNews(refuge);
   const news: readonly GreenhouseSite[] = [
-    ...(workshop && (WORKSHOP_UPGRADE_IDS.some((id) => upgradeBlocker(progress, id) === null) || DEVICE_IDS.some((id) => canImproveDevice(progress, id)))
+    ...(workshop && (WORKSHOP_UPGRADE_IDS.some((id) => upgradeBlocker(progress, id) === null) || DEVICE_IDS.some((id) => canImproveDevice(progress, id)) || (cards.includes('umbrella') && umbrellaBlocker(progress) === null))
       ? (['workshop'] as const)
       : []),
     ...(refuge && (refuge.basket > 0 || refuge.box > 0 || newcomers) ? (['refuge'] as const) : []),
@@ -261,7 +262,7 @@ export function Greenhouse({
     site === 'lab' ? (
       <PattyLab progress={progress} art={nurseryArt} antiair={cards.includes('antiair')} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} onUpgradeAntiair={lab.upgradeAntiair} />
     ) : site === 'workshop' ? (
-      <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} onMaxed={(id) => setMaxed((now) => ({ key: (now?.key ?? 0) + 1, id }))} onBuild={lab.buildDevice} onUpgradeDevice={lab.upgradeDevice} />
+      <AdaWorkshop progress={progress} umbrella={cards.includes('umbrella')} onUpgradeUmbrella={lab.upgradeUmbrella} onUpgrade={lab.buyUpgrade} onMaxed={(id) => setMaxed((now) => ({ key: (now?.key ?? 0) + 1, id }))} onBuild={lab.buildDevice} onUpgradeDevice={lab.upgradeDevice} />
     ) : site === 'research' ? (
       <ResearchTable progress={progress} art={nurseryArt} onResearch={lab.doResearch} onUpgradeSlingshot={lab.upgradeSlingshot} unveil={visit?.unveil ?? false} />
     ) : refuge ? (

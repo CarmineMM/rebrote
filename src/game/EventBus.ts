@@ -240,6 +240,8 @@ export interface MatchRequest {
   slingshot?: boolean;
   /** Lleva la antiaerea aunque ningun brote vencido la ensene aun (T-118): solo en desarrollo, con `?antiaerea=`. */
   antiair?: boolean;
+  /** Lleva el paraguas (T-119): igual, solo con `?paraguas=`. */
+  umbrella?: boolean;
   /** Las cartas que lleva la partida nueva (T-112, `matchCards`); sin ellas, todas. Una que se continua lleva las suyas. */
   cards?: readonly CardId[];
   /** Reparto del Refugio de la partida nueva (T-075): el de ahora; sin el, nadie trabaja. */
@@ -298,6 +300,8 @@ export interface PlantPanel {
    * lo demas.
    */
   upgradeLevels: readonly [number, number] | null;
+  /** El paraguas que la cubre (T-119): su nivel, del Taller de Ada, y la vida que le queda. Null sin el. */
+  mount: { readonly level: number; readonly hp: number; readonly maxHp: number } | null;
   /** Dormida por Blaster (T-110): los segundos de ataque que le quedan, hacia arriba. Null si esta despierta. */
   napSeconds: number | null;
   /**
@@ -594,7 +598,10 @@ export type TourSpotId =
   | 'slingshotCell'
   | 'slingshot'
   // La antiaerea sembrada (T-118).
-  | 'antiair';
+  | 'antiair'
+  // El paraguas (T-119): la pieza que cubrir y la que ya lo lleva.
+  | 'coverable'
+  | 'covered';
 
 /**
  * Zonas del tablero que un tour ilumina con su contorno (T-013): el carril de una disparadora, el de la ballesta (T-064), el
@@ -655,7 +662,7 @@ export type RouteArt = Readonly<Partial<Record<OutbreakId, string>>>;
 export type NurseryArt = Readonly<Record<number, string>>;
 
 /** Foto (data URL) de la planta que queda con cada pasiva de la mesa (T-105), una fusionada y una infundida, las de vida (T-128), del Tirachinas con sus mejoras (T-113) y de la antiaerea (T-118), para su ficha del Laboratorio. */
-export type ResearchArt = Readonly<Record<HealingAct | HpTrack | 'slingshot' | 'antiair', string>>;
+export type ResearchArt = Readonly<Record<HealingAct | HpTrack | 'slingshot' | 'antiair' | 'umbrella', string>>;
 
 /** Ir a un sitio del Invernadero o volver al plano (T-074; ver `greenhouseVisit`). */
 export interface GreenhouseVisit {
@@ -673,6 +680,8 @@ export interface GreenhouseLook {
 /** Algo que acaba de hacer el jugador y que un tour puede estar ensenando (T-013). */
 export type PlayerAction =
   | { type: 'sow'; card: CardId }
+  // Cubrir una pieza con una montura (T-119).
+  | { type: 'cover' }
   /** `dragged`: infundio arrastrando una mina o un muro (T-024) sembrados, no con la carta. */
   | { type: 'infuse'; element: ElementType; dragged: boolean; /** Ademas la curo: la pasiva de la mesa (T-105). */ healed?: boolean }
   | { type: 'pick' }

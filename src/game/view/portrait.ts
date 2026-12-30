@@ -376,7 +376,7 @@ function paintBackdrop(ctx: CanvasRenderingContext2D, subject: PortraitSubject, 
 /** Halo detras de lo fotografiado: el de su elemento, el de la planta o el de los enemigos. El muro, el del escudo. */
 function haloOf(subject: PortraitSubject): string {
   if (subject.kind === 'enemy' || subject.kind === 'door' || subject.kind === 'fallen') return BACKDROP.halo.enemy;
-  if (subject.kind === 'wall' || subject.kind === 'crossbow' || (subject.kind === 'slingshot' && !subject.element) || subject.kind === 'gearWheel' || subject.kind === 'caltrops') return BACKDROP.halo.shield;
+  if (subject.kind === 'wall' || subject.kind === 'crossbow' || (subject.kind === 'slingshot' && !subject.element) || subject.kind === 'umbrella' || subject.kind === 'gearWheel' || subject.kind === 'caltrops') return BACKDROP.halo.shield;
   if (subject.kind === 'ice') return BACKDROP.halo.ice;
   if (subject.kind === 'grenade') return BACKDROP.halo.fire;
   const element: ElementType | null = subject.kind === 'antiair' ? null : subject.element;

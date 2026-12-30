@@ -84,9 +84,13 @@ export class SleeperStage {
   roundEvent(event: RoundEvent, showEvent: (event: CombatEvent) => void): void {
     if (event.type === 'statueLanded') {
       const view = this.view(event.enemyId);
-      if (event.from) view?.leap(event.from);
+      const { bounced } = event;
+      if (bounced) view?.bounce(event.from, bounced.cell);
+      else if (event.from) view?.leap(event.from);
       else view?.appear();
       const landMs = this.landMs(event.from);
+      // El paraguas (T-119) recibe el golpe cuando cae en pantalla, como lo aplastado.
+      if (bounced) this.scene.time.delayedCall(landMs, () => showEvent({ type: 'mountHit', ...bounced }));
       const crushed = event.crushed;
       if (crushed) this.scene.time.delayedCall(landMs, () => showEvent({ type: 'plantDestroyed', cell: crushed }));
       this.scene.time.delayedCall(landMs, () => this.scene.cameras.main.shake(260, this.kind === 'melissa' ? 0.004 : 0.006));
@@ -122,7 +126,7 @@ export class SleeperStage {
         this.melissa(event.enemyId)?.flew();
         break;
       case 'flightLanded':
-        this.melissa(event.enemyId)?.flightLanded();
+        this.melissa(event.enemyId)?.flightLanded(event.cell, event.bounced);
         this.scene.cameras.main.shake(200, 0.004);
         break;
     }

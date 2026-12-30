@@ -2,7 +2,7 @@
  * Combate como simulacion pura por pasos (ADR-0008). `stepCombat` avanza la partida un trozo de tiempo
  * y cuenta lo que paso; la escena solo pinta el estado y anima los eventos. Todo en casillas y milisegundos.
  */
-import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, HOP, ICE, MICHELANGELO, MINE, MORRIS, SHOOTER, STEALTH, VERSE } from '../config/balance';
+import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, HOP, ICE, MICHELANGELO, MINE, MORRIS, SHOOTER, STEALTH, UMBRELLA, VERSE } from '../config/balance';
 import type { Cell } from './board';
 import type { MatchState, Mine, Sown } from './match';
 import { fireRateMultiplier, impactMultiplier, type MineElement, type Shooter } from './plants';
@@ -45,6 +45,7 @@ import { isSmelterEnraged, marchGuard, newSmelter, smelts, stepSmelter, type Gua
 import { isEbbing, isTideEnraged, tideHaste } from './tide';
 import { isAfoot, isAtDoor, isBehindDoor, type DoorFight } from './doorFight';
 import { isBehindRoof, isRoofEnraged, type RoofFight } from './roofFight';
+import { shelterIn } from './mounts';
 import { isNapping, wearNap } from './nap';
 import { troopVariant } from './variants';
 import { applyEffect, immunitiesOf, type StatusEffect } from './immunity';
@@ -1087,8 +1088,10 @@ function stepJump(
   e.jumpsUsed = jumpsCrossed(e);
   const col = slamColumn(plants[e.lane], e.x, ENEMIES.creeper.halfLength);
   const cell = col === null ? null : { lane: e.lane, col };
-  events.push({ type: 'landed', enemyId: e.id, lane: e.lane, cell });
-  if (cell) damageSown(plants, cell, slamDamage(), events);
+  // Un paraguas (T-119) para el golpe entero.
+  const sheltered = cell !== null && shelterIn(plants, cell, UMBRELLA.weight.creeper, events);
+  events.push({ type: 'landed', enemyId: e.id, lane: e.lane, cell, ...(sheltered && { sheltered }) });
+  if (cell && !sheltered) damageSown(plants, cell, slamDamage(), events);
 }
 
 /**

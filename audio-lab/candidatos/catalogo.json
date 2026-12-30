@@ -893,6 +893,113 @@
       ]
     },
     {
+      "id": "umbrellaOpen",
+      "about": "Ada cubre algo con el paraguas (T-119): el palo que se clava, la chapa que se abre de golpe y el clic del pestillo",
+      "spec": {
+        "bus": "world",
+        "volume": 0.62,
+        "maxVoices": 2,
+        "minGapMs": 60,
+        "burst": 2,
+        "pitchJitter": 0.6,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/umbrellaOpen",
+          "source": "Kenney Impact Sounds: `footstep_grass_002.ogg` (recortado 0-200 ms, -7 dB) + Kenney RPG Audio: `cloth1.ogg` (recortado 0-220 ms, velocidad 1.4, -3 dB, +50 ms) + Kenney RPG Audio: `metalClick.ogg` (-3 dB, +170 ms)",
+          "seconds": 0.515
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/umbrellaOpen/1",
+          "source": "Kenney RPG Audio: `metalLatch.ogg` (-4 dB) + Kenney Impact Sounds: `impactTin_medium_000.ogg` (velocidad 1.25, -7 dB, +110 ms)",
+          "seconds": 0.234,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/umbrellaOpen/2",
+          "source": "Kenney Interface Sounds: `open_002.ogg` (-3 dB) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (velocidad 1.2, -8 dB, +120 ms)",
+          "seconds": 0.322,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "umbrellaHit",
+      "about": "El paraguas para algo que cae (T-119): un golpe hueco de chapa (dos variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.52,
+        "maxVoices": 3,
+        "minGapMs": 80,
+        "burst": 2,
+        "pitchJitter": 1.2,
+        "variants": 2
+      },
+      "pick": [
+        {
+          "url": "audio/umbrellaHit-1",
+          "source": "Kenney Impact Sounds: `impactTin_medium_000.ogg`",
+          "seconds": 0.156
+        },
+        {
+          "url": "audio/umbrellaHit-2",
+          "source": "Kenney Impact Sounds: `impactTin_medium_001.ogg`",
+          "seconds": 0.171
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/umbrellaHit/1",
+          "source": "Kenney Impact Sounds: `impactMetal_light_002.ogg` + Kenney Impact Sounds: `impactSoft_medium_001.ogg` (-6 dB)",
+          "seconds": 0.233,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/umbrellaHit/2",
+          "source": "Kenney Impact Sounds: `impactPlate_light_001.ogg` (velocidad 0.9) + Kenney Impact Sounds: `impactMetal_light_004.ogg` (-10 dB, +40 ms)",
+          "seconds": 0.727,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "umbrellaBreak",
+      "about": "El paraguas se rompe (T-119): la chapa que cede y los gajos que caen al suelo uno tras otro",
+      "spec": {
+        "bus": "world",
+        "volume": 0.68,
+        "maxVoices": 2,
+        "minGapMs": 100,
+        "burst": 2,
+        "pitchJitter": 0.8,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/umbrellaBreak",
+          "source": "Kenney Impact Sounds: `impactMetal_medium_002.ogg` + Kenney Impact Sounds: `impactTin_medium_003.ogg` (velocidad 0.9, -4 dB, +140 ms) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (velocidad 1.1, -7 dB, +270 ms) + Kenney Impact Sounds: `impactMetal_light_003.ogg` (velocidad 1.2, -10 dB, +390 ms)",
+          "seconds": 0.619
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/umbrellaBreak/1",
+          "source": "Kenney Impact Sounds: `impactMetal_heavy_001.ogg` (-3 dB) + Kenney Impact Sounds: `impactTin_medium_004.ogg` (-5 dB, +160 ms) + Kenney Impact Sounds: `impactTin_medium_000.ogg` (velocidad 1.2, -9 dB, +300 ms)",
+          "seconds": 0.43,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/umbrellaBreak/2",
+          "source": "Kenney Impact Sounds: `impactPlate_medium_001.ogg` + Kenney RPG Audio: `metalPot2.ogg` (recortado 0-500 ms, -6 dB, +120 ms)",
+          "seconds": 0.614,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "plantDestroyed",
       "about": "Una planta o una mina se rompen a mordiscos: golpe sordo y hojas",
       "spec": {

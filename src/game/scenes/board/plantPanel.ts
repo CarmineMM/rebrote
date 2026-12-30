@@ -2,12 +2,14 @@
  * Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`). La disparadora sale con su nivel y lo que cuesta
  * subirla; el muro se puede arrancar (T-046); un artilugio (T-064, T-111) no sube y se desmonta, y dice el nivel de sus dos mejoras (T-073); la
  * antiaerea (T-118) tampoco sube, dice el suyo y se arranca. Dormida por Blaster (T-110), lo que le queda. Lo pinta React (`LevelPanel`); aqui
+ * Cubierta con el paraguas (T-119), cuanto aguanta aun. Aqui
  * se arma con las reglas de core y los puntos de la pagina donde se apoya.
  */
 import { antiairLevel } from '../../core/antiair';
 import type { Cell } from '../../core/board';
 import { isGadget, type GadgetKind } from '../../core/gadgets';
 import { antiairAt, plantAt, sownAt, wallAt, type MatchState } from '../../core/match';
+import { mountStatus } from '../../core/mounts';
 import { levelUpOffer, uprootRefund } from '../../core/sownActions';
 import { napLeft } from '../../core/nap';
 import { isUnlocked } from '../../core/unlocks';
@@ -54,6 +56,7 @@ export function plantPanelOf(match: MatchState, cell: Cell, foot: ScreenPoint, t
     },
     uproot,
     upgradeLevels: gadget && [levelOf(GADGET_UPGRADES[gadget][0]), levelOf(GADGET_UPGRADES[gadget][1])],
+    mount: mountStatus(match, sown),
     napSeconds: napMs > 0 ? Math.ceil(napMs / 1000) : null,
     above: toPage(foot.x, foot.y - cellWidth * LOOK.panelAbove),
     below: toPage(foot.x, foot.y + cellWidth * LOOK.panelBelow),

@@ -11,6 +11,7 @@ import type { Cell } from './board';
 import type { Boost } from './boost';
 import type { Antiair } from './antiair';
 import type { Plant } from './match';
+import type { Mount } from './mounts';
 import { slingshotMaxHp, type Slingshot } from './slingshot';
 import { WORKSHOP_UPGRADE_IDS, setUpExtra, upgradeStep, upgradeValue, type Upgrades } from './workshop';
 
@@ -42,6 +43,8 @@ export interface Crossbow {
   readonly napMs?: number;
   /** La vida de mas que le da lo investigado (T-128, `sownHp.ts`). Sin nada investigado, no esta. */
   readonly extraHp?: number;
+  /** El paraguas que la cubre (T-119, `mounts.ts`). */
+  readonly mount?: Mount;
 }
 
 /** Un artilugio montado: la ballesta o el Tirachinas. */

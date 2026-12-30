@@ -6,7 +6,7 @@
  * Flota junto a la planta (`levelPanelPlace.ts`).
  *
  * Si el siguiente nivel da premio (5, 10, 15 y 20), lo anuncia en dorado con lo que suma. Dormida por Blaster (T-110), dice lo que le
- * queda y que subirla de nivel la despierta.
+ * queda y que subirla de nivel la despierta. Con el paraguas encima (T-119), lo que aguanta y que se pierde al arrancarla.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { antiairDamage } from '../game/core/antiair';
@@ -137,6 +137,15 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
         </p>
       )}
       {gadget && panel.upgradeLevels && <p className="level-panel-stats">{t.info[gadget].levels(...panel.upgradeLevels)}</p>}
+      {panel.mount && (
+        <p className="level-panel-mount">
+          <CardIcon card="umbrella" />
+          <span>
+            {t.level.mount(panel.mount.level, formatNumber(panel.mount.hp), formatNumber(panel.mount.maxHp))}
+            {uproot !== null && <small>{gadget ? t.level.mountLostGadget : t.level.mountLost}</small>}
+          </span>
+        </p>
+      )}
       {uproot !== null && (
         <button
           type="button"

@@ -13,7 +13,7 @@
  * y para siempre y se llevan al brote como los inventos (`Wallet.carried`, IG-04). Desde 0.31.0 tienen niveles, del 1 al
  * `DEVICES.maxLevel`, que se pagan aqui tambien con engranajes (`upgradeDevice`).
  */
-import { ANTIAIR, CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, SLINGSHOT, WORKSHOP } from '../config/balance';
+import { ANTIAIR, CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, SLINGSHOT, UMBRELLA, WORKSHOP } from '../config/balance';
 import type { GadgetKind } from './gadgets';
 import { DEVICE_IDS, isLevelOf, type DeviceId, type PowerId } from './powers';
 import { carryLimit, type ResearchId } from './research';
@@ -28,11 +28,14 @@ export type SlingshotUpgradeId = 'fork' | 'vine';
 /** Las mejoras de los artilugios. */
 export type GadgetUpgradeId = WorkshopUpgradeId | SlingshotUpgradeId;
 
-/** Las mejoras que hay: las de los artilugios y el nivel de la antiaerea (T-118), que se sube en el Laboratorio de Patty (`antiairLevels.ts`). */
-export type UpgradeId = GadgetUpgradeId | 'antiair';
+/**
+ * Las mejoras que hay: las de los artilugios, el nivel de la antiaerea (T-118), que se sube en el Laboratorio de Patty (`antiairLevels.ts`), y el
+ * del paraguas (T-119), en el Taller (`umbrellaLevels.ts`).
+ */
+export type UpgradeId = GadgetUpgradeId | 'antiair' | 'umbrella';
 
-/** De que es cada mejora, en el orden del Taller: de un artilugio o de la antiaerea. Sin una, no compila. */
-const UPGRADE_GADGET: Record<UpgradeId, GadgetKind | 'antiair'> = { cord: 'crossbow', bolt: 'crossbow', fork: 'slingshot', vine: 'slingshot', antiair: 'antiair' };
+/** De que es cada mejora, en el orden del Taller: de un artilugio, de la antiaerea o del paraguas. Sin una, no compila. */
+const UPGRADE_GADGET: Record<UpgradeId, GadgetKind | 'antiair' | 'umbrella'> = { cord: 'crossbow', bolt: 'crossbow', fork: 'slingshot', vine: 'slingshot', antiair: 'antiair', umbrella: 'umbrella' };
 
 export const UPGRADE_IDS = Object.keys(UPGRADE_GADGET) as readonly UpgradeId[];
 
@@ -63,8 +66,9 @@ export interface WorkshopWallet {
   readonly upgrades: Upgrades;
 }
 
-/** Cuantos pasos tiene la mejora `id`: 5, y la antiaerea, 9 (del nivel 1 al 10). */
+/** Cuantos pasos tiene la mejora `id`: 5; la antiaerea, 9 (del nivel 1 al 10), y el paraguas, 4 (del 1 al 5). */
 export function upgradeSteps(id: UpgradeId): number {
+  if (id === 'umbrella') return UMBRELLA.maxLevel - 1;
   return id === 'antiair' ? ANTIAIR.maxLevel - 1 : WORKSHOP[id].length;
 }
 

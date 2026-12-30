@@ -5,10 +5,11 @@
  * que les pasa en el combate (no andan, recuperan la vida, las minas no los detectan) esta en `stepCombat`; su enganche con
  * las rondas, en `stepRound`.
  */
-import { BOARD } from '../config/balance';
+import { BOARD, UMBRELLA } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
 import { enemyMaxHp, spawnEnemy, statueSleepHp, type Enemy } from './combat';
 import type { MatchState, Sown } from './match';
+import { bounceCell, shelter, type MountHit } from './mounts';
 import { outbreakScript, type OutbreakId } from './outbreaks';
 import { SLEEPERS, awakeStatue, isAsleep, landingLanes, occupiesCell, pickLanding, sleepsOnBoard, type SleeperKind } from './sleepers';
 
@@ -88,6 +89,10 @@ export interface StatueLanding {
   readonly state: MatchState;
   /** El jefe, ya en su casilla nueva. */
   readonly statue: Enemy;
+  /** La casilla en la que se queda: la suya o, si reboto, a donde fue a parar. */
+  readonly to: Cell;
+  /** El paraguas en el que reboto (T-119), o null. */
+  readonly bounced: MountHit | null;
   /** De donde vino, o null si acaba de aparecer (ronda 1). */
   readonly from: Cell | null;
   /** Lo que aplasto (MI-08, ML-04), o null si la casilla estaba vacia. No devuelve nada. */
@@ -95,29 +100,32 @@ export interface StatueLanding {
 }
 
 /**
- * El jefe del brote cae en `cell` al empezar el ataque: vuela ahi si ya estaba (MI-07, ML-03) o aparece dormido si no (MI-01,
+ * El jefe del brote cae en `target` al empezar el ataque: vuela ahi si ya estaba (MI-07, ML-03) o aparece dormido si no (MI-01,
  * ML-02), y aplasta lo que haya sembrado en la casilla, sea disparadora, ballesta, mina, muro o bloque de hielo, sin devolver
  * nada (MI-08, ML-04). Ni un muro ni un escudo lo paran. Lo que este en el aire o andando por la casilla sigue a lo suyo.
- * Conserva su vida y lo que crecio.
+ * Conserva su vida y lo que crecio. Lo unico que lo para es un paraguas (T-119, PG-04): rebota y no avanza (`bounceCell`).
  */
-export function landStatue(state: MatchState, cell: Cell): StatueLanding {
-  if (!isOnBoard(cell)) throw new Error(`Casilla fuera del tablero: ${cell.lane}, ${cell.col}`);
+export function landStatue(state: MatchState, target: Cell): StatueLanding {
+  if (!isOnBoard(target)) throw new Error(`Casilla fuera del tablero: ${target.lane}, ${target.col}`);
   const kind = sleeperOf(state.outbreak);
   if (!kind) throw new Error(`El brote ${state.outbreak} no tiene un jefe que espere en el tablero`);
-  const crushed = state.plants[cell.lane][cell.col];
-  const plants = crushed ? state.plants.map((lane, l) => (l === cell.lane ? lane.map((sown, c) => (c === cell.col ? null : sown)) : lane)) : state.plants;
-  const x = cell.col + 0.5;
   const current = findStatue(state);
+  const from = current ? { lane: current.lane, col: Math.floor(current.x) } : null;
+  const plants = state.plants.map((lane) => [...lane]);
+  const bounced = shelter(plants, target, UMBRELLA.weight[kind]);
+  const to = bounced ? bounceCell(plants, from, target) : target;
+  const crushed = plants[to.lane][to.col];
+  plants[to.lane][to.col] = null;
+  const x = to.col + 0.5;
   if (current) {
-    const statue: Enemy = { ...current, lane: cell.lane, x, attackMs: null };
-    const from = { lane: current.lane, col: Math.floor(current.x) };
-    return { state: { ...state, plants, enemies: state.enemies.map((e) => (e.id === current.id ? statue : e)) }, statue, from, crushed };
+    const statue: Enemy = { ...current, lane: to.lane, x, attackMs: null };
+    return { state: { ...state, plants, enemies: state.enemies.map((e) => (e.id === current.id ? statue : e)) }, statue, to, bounced, from, crushed };
   }
-  const spawned = spawnEnemy({ ...state, plants }, kind, cell.lane, x);
+  const spawned = spawnEnemy({ ...state, plants }, kind, to.lane, x);
   const last = spawned.enemies[spawned.enemies.length - 1];
   const hp = statueSleepHp(kind);
   const statue: Enemy = { ...last, hp, statue: { awake: false, maxHp: hp, refills: 0, flight: null } };
-  return { state: { ...spawned, enemies: [...spawned.enemies.slice(0, -1), statue] }, statue, from: null, crushed };
+  return { state: { ...spawned, enemies: [...spawned.enemies.slice(0, -1), statue] }, statue, to, bounced, from: null, crushed };
 }
 
 /**

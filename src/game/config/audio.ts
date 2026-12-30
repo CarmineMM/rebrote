@@ -39,6 +39,10 @@ export type SfxId =
   // La antiaerea (T-118): el chorro que sale del pepinillo y el que da en lo que vuela
   | 'cucumberSquirt'
   | 'jetHit'
+  // El paraguas de Ada (T-119): se abre, para algo y se rompe
+  | 'umbrellaOpen'
+  | 'umbrellaHit'
+  | 'umbrellaBreak'
   | 'plantDestroyed'
   | 'coin'
   // Combate
@@ -344,6 +348,10 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   // El chorro, uno por antiaerea cada 1,2 s: bajo y corto. El golpe, un poco mas, y la caida de Dropper por encima de los dos.
   cucumberSquirt: world(0.36, 3, 70, 1.4, 2),
   jetHit: world(0.42, 3, 70, 1.2, 2),
+  // Abrirse, como montar un artilugio; parar, a la altura de la carga que da en una planta; romperse, por encima: hay que enterarse.
+  umbrellaOpen: world(0.62, 2, 60, 0.6),
+  umbrellaHit: world(0.52, 3, 80, 1.2, 2),
+  umbrellaBreak: world(0.68, 2, 100, 0.8),
   plantDestroyed: world(0.6, 2, 120, 1),
   coin: world(0.7, 3, 50, 0.6),
   hit: world(0.3, 3, 50, 1.5, 3),

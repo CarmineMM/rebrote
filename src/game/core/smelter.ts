@@ -10,13 +10,14 @@
  * - **La casilla fundida (CH-07).** En la que entra el queda fundida hasta que acaba la partida (`MatchState.slag`, `isMolten`):
  *   ahi no se siembra ni se monta, y no cabe el muro de hielo. Solo la repara el invento de recolocar (0.31.4, `repairCell`).
  * - **Mas duro (T-085, Carmine).** Enfurecido escupe metal fundido unas casillas por delante (CH-11, `spitTarget`), que brilla y
- *   luego funde; al rojo vivo (CH-10) anda mas deprisa.
+ *   luego funde; al rojo vivo (CH-10) anda mas deprisa. Un paraguas (T-119) para esa gota.
  */
-import { BOARD, CHERNOBYL, ENEMIES } from '../config/balance';
+import { BOARD, CHERNOBYL, ENEMIES, UMBRELLA } from '../config/balance';
 import type { Cell } from './board';
 import { damageSown, enemyHalfLength, enemyMaxHp, enemyPower, hpFraction, newEnemy, type CombatEvent, type Enemy } from './combat';
 import { coverGap } from './cover';
 import type { MatchState, Sown } from './match';
+import { shelterIn } from './mounts';
 import type { OutbreakId } from './outbreaks';
 import { troopVariant } from './variants';
 
@@ -322,7 +323,9 @@ export function stepSmelter(e: Mutable<Enemy>, step: SmelterStep): boolean {
   if (spit) {
     spit = { ...spit, ms: spit.ms - step.meltMs };
     if (spit.ms <= 0) {
-      meltCell(spit.cell, e.id, 'spitLanded', step);
+      // El paraguas (T-119, PG-01) para la gota y salva la casilla. La que pisa el, no: eso no cae de arriba.
+      if (shelterIn(plants, spit.cell, UMBRELLA.weight.chernobylSpit, events)) events.push({ type: 'spitLanded', enemyId: e.id, cell: spit.cell, lost: false, sheltered: true });
+      else meltCell(spit.cell, e.id, 'spitLanded', step);
       spit = null;
     }
   }

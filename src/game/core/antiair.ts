@@ -14,6 +14,7 @@ import type { CombatEvent } from './combatEvents';
 import { flies } from './flyers';
 import { compoundGrowth } from './levels';
 import type { MatchState, Sown } from './match';
+import type { Mount } from './mounts';
 import { isNapping, wearNap } from './nap';
 import { upgradeStep, type Upgrades } from './workshop';
 
@@ -29,6 +30,8 @@ export interface Antiair {
   readonly napMs?: number;
   /** La vida de mas que le da lo investigado (T-128, `sownHp.ts`), la de las plantas. Sin nada investigado, no esta. */
   readonly extraHp?: number;
+  /** El paraguas que la cubre (T-119, `mounts.ts`). */
+  readonly mount?: Mount;
 }
 
 /** Un chorro en vuelo. Va por encima de todo: nada lo para. */

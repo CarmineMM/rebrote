@@ -30,10 +30,11 @@ import { awake } from './nap';
 import type { BoxerHelp } from './boxerHelp';
 import { NO_RUNNERS, type Runners } from './runners';
 import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
-import { createCrossbow, crossbowCost, isSideKind, type Bolt, type Crossbow, type SideKind } from './gadgets';
+import { createCrossbow, crossbowCost, isFiringPiece, isSideKind, type Bolt, type Crossbow, type FiringPiece, type SideKind } from './gadgets';
 import { loadoutSlots, type CarriedPower, type PowerSlot } from './powers';
 import { createRound, type Feature, type RoundState } from './rounds';
 import { infuseFeature, isUnlocked, sowFeature } from './unlocks';
+import { isMountKind, mountMaxHp, mountOf, withUmbrella, type Mount, type MountKind } from './mounts';
 import type { Pod } from './pods';
 import { newMatchSeeds, type MatchSeeds } from './seeds';
 import { createSlingshot, infusedSlingshot, type Slingshot } from './slingshot';
@@ -45,9 +46,10 @@ import { extraHpOf, mineFullHp, plantFullHp, wallFullHp } from './sownHp';
 
 /**
  * Cartas que se pueden jugar desde el HUD: la disparadora, los elementos (fuego, hielo y, desde T-024, escudo), los
- * artilugios (T-064, la ballesta; T-111, el Tirachinas), que se montan en una casilla vacia, y la antiaerea (T-118).
+ * artilugios (T-064, la ballesta; T-111, el Tirachinas), que se montan en una casilla vacia, la antiaerea (T-118) y las monturas (T-119, el
+ * paraguas), que van encima de lo que dispara.
  */
-export type CardId = 'shooter' | ElementType | SideKind;
+export type CardId = 'shooter' | ElementType | SideKind | MountKind;
 
 /** Disparadora sembrada: lo que es (`shooter`) y como esta en el combate. */
 export interface Plant {
@@ -68,6 +70,8 @@ export interface Plant {
   readonly napMs?: number;
   /** La vida de mas que le da lo investigado (T-128, `sownHp.ts`), por cada canon. Sin nada investigado, no esta. */
   readonly extraHp?: number;
+  /** El paraguas que la cubre (T-119, `mounts.ts`). */
+  readonly mount?: Mount;
 }
 
 /**
@@ -285,9 +289,9 @@ export function createMatch(
   };
 }
 
-/** Elemento de la carta, o null si es la disparadora, un artilugio (T-064) o la antiaerea (T-118). */
+/** Elemento de la carta, o null si es la disparadora, un artilugio (T-064), la antiaerea (T-118) o una montura (T-119). */
 export function cardElement(card: CardId): ElementType | null {
-  return card === 'shooter' || isSideKind(card) ? null : card;
+  return card === 'shooter' || isSideKind(card) || isMountKind(card) ? null : card;
 }
 
 /** Precio de la carta en el HUD: sembrarla en una casilla vacia, o infundir una disparadora de un canon. La ballesta, segun sus mejoras. */
@@ -426,15 +430,15 @@ export function infusedPlant(plant: Plant, element: ElementType, heal = 0): Plan
 /**
  * Por que no se puede jugar una carta en una casilla: fuera del tablero, lo que haria aun no esta desbloqueado
  * en esta ronda (T-007), casilla ocupada (para sembrar, o una mina para infundir), fundida o con una puerta abierta, disparadora que ya tiene
- * elemento, o saldo que no alcanza.
+ * elemento, o saldo que no alcanza. Al cubrir (T-119): nada que dispare en la casilla (`no-piece`) o un paraguas entero (`covered`).
  */
-export type PlayBlocker = 'off-board' | 'locked' | 'occupied' | 'molten' | 'door' | 'has-element' | 'insufficient-funds';
+export type PlayBlocker = 'off-board' | 'locked' | 'occupied' | 'molten' | 'door' | 'has-element' | 'no-piece' | 'covered' | 'insufficient-funds';
 
 /** Lo que pasaria al soltar una carta en una casilla. */
 export interface CardPlay {
-  /** Sembrar en la casilla vacia, o infundir la disparadora o el Tirachinas (solo cartas de elemento). */
-  readonly action: 'sow' | 'infuse';
-  /** Lo que se cobra: el precio de la carta al sembrar, `infusionCost` al infundir. */
+  /** Sembrar en la casilla vacia, infundir la disparadora o el Tirachinas (solo cartas de elemento) o cubrir lo que dispara (T-119, el paraguas). */
+  readonly action: 'sow' | 'infuse' | 'cover';
+  /** Lo que se cobra: el precio de la carta al sembrar o al cubrir, `infusionCost` al infundir. */
   readonly cost: number;
   /** Por cuanto se multiplica el precio de la carta: 1 al sembrar; al infundir, los canones (D-04: "x3 = 225") o lo que pida el Tirachinas (T-111). */
   readonly multiplier: number;
@@ -446,9 +450,11 @@ export interface CardPlay {
  * Que pasa al soltar `card` en `cell`. La disparadora se siembra en una casilla vacia, y un artilugio (T-064) se monta en
  * una. Un elemento se siembra en una casilla vacia (mina, o muro el escudo) o se infunde en una disparadora sin elemento, y
  * cuesta un elemento por canon. Sembrar e infundir cada elemento se desbloquean por separado (T-007: el fuego solo llega
- * antes que infundirlo). Sobre la ballesta no se juega nada (BA-05); el Tirachinas (T-111) se infunde como una disparadora.
+ * antes que infundirlo). Sobre la ballesta no se juega un elemento (BA-05); el Tirachinas (T-111) se infunde como una disparadora. El paraguas
+ * (T-119) va encima de lo que dispara (`coverPlay`).
  */
 export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay {
+  if (isMountKind(card)) return { action: 'cover', cost: COSTS[card], multiplier: 1, blocker: coverBlocker(state, card, cell) };
   const sow = (blocker: PlayBlocker | null): CardPlay => ({ action: 'sow', cost: cardCost(card, state.upgrades), multiplier: 1, blocker });
   if (!isOnBoard(cell)) return sow('off-board');
   // El jefe que espera en el tablero (la estatua de Michelangelo, T-056; Melissa, T-065) ocupa su casilla: ahi no se siembra.
@@ -478,6 +484,19 @@ export function cardPlay(state: MatchState, card: CardId, cell: Cell): CardPlay 
   return { action: 'infuse', cost, multiplier: cost / COSTS[element], blocker };
 }
 
+/**
+ * Por que no se puede cubrir lo de `cell` (T-119), o null si se puede: solo lo que dispara lleva una montura. Uno gastado se cambia por uno
+ * nuevo (PG-06); entero, no, que seria tirar la moneda.
+ */
+function coverBlocker(state: MatchState, card: MountKind, cell: Cell): PlayBlocker | null {
+  if (!isOnBoard(cell)) return 'off-board';
+  const piece = sownAt(state, cell);
+  if (!isFiringPiece(piece)) return 'no-piece';
+  if (!isUnlocked(state, card)) return 'locked';
+  if ((mountOf(piece)?.hp ?? 0) >= mountMaxHp(state)) return 'covered';
+  return canAfford(state.balance, COSTS[card]) ? null : 'insufficient-funds';
+}
+
 /** Lo que hace un toque (o soltar la carta arrastrada) con una carta elegida: jugarla o soltarla sin jugar. */
 export type CardTap = 'play' | 'release';
 
@@ -491,7 +510,7 @@ export function cardTap(state: MatchState, card: CardId, cell: Cell | null): Car
 }
 
 /**
- * Juega la carta en la casilla (siembra, monta o infunde) y cobra su costo. La disparadora nace en el nivel base de la
+ * Juega la carta en la casilla (siembra, monta, infunde o cubre) y cobra su costo. La disparadora nace en el nivel base de la
  * partida (T-023) y cuesta lo mismo, igual que el Tirachinas (T-111); a la ballesta (T-064) y a la antiaerea (T-118) no les toca. No modifica el estado recibido.
  */
 export function playCard(state: MatchState, card: CardId, cell: Cell): MatchState {
@@ -501,7 +520,9 @@ export function playCard(state: MatchState, card: CardId, cell: Cell): MatchStat
   }
   const element = cardElement(card);
   let placed: Sown;
-  if (play.action === 'infuse' && element) {
+  if (play.action === 'cover') {
+    placed = withUmbrella(sownAt(state, cell) as FiringPiece, state);
+  } else if (play.action === 'infuse' && element) {
     placed = infusedPiece(infusableAt(state, cell) as Infusable, element, healingOf(state.research, 'infuse'));
   } else if (element) {
     placed = createSownElement(element, extraHpOf(state.research, isMineElement(element) ? 'mine' : 'wall'));

@@ -12,6 +12,7 @@ import type { MatchState } from './match';
 import { outbreakScript, roundCount, type OutbreakId } from './outbreaks';
 import { doorCells, doorExit, doorsOpenAt, drawDoors, groupLanes, openDoors, type Door, type DoorEvent, type DoorPlan } from './doors';
 import { enterByDoors, fightsAtDoors, stepDoorFight, type DoorFightEvent } from './doorFight';
+import type { MountHit } from './mounts';
 import { wakeAll } from './nap';
 import { awaitsReboot, stepReboot, type Reboot } from './reboot';
 import { fightsByRebooting, newRebootFight, stepRebootFight, type RebootFight, type RebootFightEvent } from './rebootFight';
@@ -47,7 +48,9 @@ export type Feature =
   // Montar el Tirachinas (T-111). No lo desbloquea ninguna ronda: se investiga (T-113) y viene en `MatchState.carried`.
   | 'slingshot'
   // Sembrar la antiaerea (T-118). La ensena el brote 12 (T-121); hasta entonces, solo con `?antiaerea=`.
-  | 'antiair';
+  | 'antiair'
+  // Cubrir con el paraguas (T-119). Lo ensena el brote 12 (T-121); hasta entonces, solo con `?paraguas=`.
+  | 'umbrella';
 
 /** Todas las `Feature`, para comprobar las que trae una partida guardada (`MatchState.carried`). Sin una, no compila. */
 const FEATURE_SET: Record<Feature, true> = {
@@ -64,6 +67,7 @@ const FEATURE_SET: Record<Feature, true> = {
   crossbow: true,
   slingshot: true,
   antiair: true,
+  umbrella: true,
 };
 
 export function isFeature(value: unknown): value is Feature {
@@ -239,9 +243,10 @@ export type RoundEvent =
   | { readonly type: 'brooded'; readonly lane: number }
   /**
    * La estatua de Michelangelo (T-056) cae en `to` al empezar el ataque: salta desde `from` (MI-07) o, si `from` es null,
-   * aparece (MI-01; ya esta en `spawned`). Si aplasto algo (MI-08), `crushed` es su casilla, que ya esta libre.
+   * aparece (MI-01; ya esta en `spawned`). Si aplasto algo (MI-08), `crushed` es su casilla, que ya esta libre. Si reboto en un paraguas
+   * (T-119), `bounced` dice en cual y lo que le queda, y `to` es a donde fue a parar.
    */
-  | { readonly type: 'statueLanded'; readonly enemyId: number; readonly from: Cell | null; readonly to: Cell; readonly crushed: Cell | null }
+  | { readonly type: 'statueLanded'; readonly enemyId: number; readonly from: Cell | null; readonly to: Cell; readonly crushed: Cell | null; readonly bounced?: MountHit }
   /** La estatua despierta (T-056, MI-05): ya tiene su vida de despierto y camina hacia la salida. */
   | { readonly type: 'statueWoke'; readonly enemyId: number }
   /** Empieza la preparacion y se agrieta la casilla `cell`, a la que saltara la estatua al empezar el ataque (T-056, MI-06). */
@@ -452,7 +457,7 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
       const landed = landStatue(current, round.landing);
       current = landed.state;
       if (!landed.from) spawned.push(landed.statue);
-      events.push({ type: 'statueLanded', enemyId: landed.statue.id, from: landed.from, to: round.landing, crushed: landed.crushed ? round.landing : null });
+      events.push({ type: 'statueLanded', enemyId: landed.statue.id, from: landed.from, to: landed.to, crushed: landed.crushed ? landed.to : null, ...(landed.bounced && { bounced: landed.bounced }) });
     }
     // Las de Nimda (T-094) siguen marcadas hasta que sale el.
     round = { ...round, phase: 'attack', prepMs: 0, elapsedMs: 0, landing: null, doors: plan?.byBoss ? round.doors : openDoors(current, round.doors) };

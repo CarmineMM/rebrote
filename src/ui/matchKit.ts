@@ -1,7 +1,7 @@
 /**
  * Lo que lleva una partida nueva: lo que tiene el jugador en su progreso o, en desarrollo, lo que digan los atajos de la direccion.
  *
- * T-116, antes en `App.tsx`. Los atajos: `?brote=`, `?poderes=`, `?nivelbase=`, `?taller=`, `?tirachinas=`, `?antiaerea=` y `?refugio=`.
+ * T-116, antes en `App.tsx`. Los atajos: `?brote=`, `?poderes=`, `?nivelbase=`, `?taller=`, `?tirachinas=`, `?antiaerea=`, `?paraguas=` y `?refugio=`.
  */
 import { newMatchCards } from '../game/cardChoice';
 import { antiairFromParam } from '../game/core/antiairLevels';
@@ -13,6 +13,7 @@ import { matchJobs, refugeCountFromParam } from '../game/core/refuge';
 import { ownedSoFar } from '../game/core/route';
 import { carriedLoadout } from '../game/core/shop';
 import { ownsSlingshot } from '../game/core/slingshotUpgrades';
+import { umbrellaFromParam } from '../game/core/umbrellaLevels';
 import { upgradesFromParam } from '../game/core/workshop';
 import type { MatchRequest } from '../game/EventBus';
 import type { Progress } from '../game/progress';
@@ -47,12 +48,16 @@ const DEV_SLINGSHOT = import.meta.env.DEV ? upgradesFromParam(new URLSearchParam
 /** Solo en desarrollo (T-118): con `?antiaerea=5`, las partidas nuevas llevan la antiaerea en ese nivel, del 1 al 10, aunque ningun brote la ensene aun. */
 const DEV_ANTIAIR = import.meta.env.DEV ? antiairFromParam(new URLSearchParams(window.location.search).get('antiaerea')) : null;
 
+/** Solo en desarrollo (T-119): con `?paraguas=3`, las partidas nuevas llevan el paraguas en ese nivel, del 1 al 5, aunque ningun brote lo ensene aun. */
+const DEV_UMBRELLA = import.meta.env.DEV ? umbrellaFromParam(new URLSearchParams(window.location.search).get('paraguas')) : null;
+
 /** ¿Tiene el Tirachinas? Hecho en la mesa de investigacion (T-113) o, en desarrollo, con `?tirachinas=`. */
 const hasSlingshot = (progress: Progress) => DEV_SLINGSHOT !== null || ownsSlingshot(progress.research);
 /** Las cartas que tiene el jugador (T-112). */
 export const cardsOf = (progress: Progress) => {
   const { features } = ownedSoFar(progress.defeated);
-  return ownedCards(DEV_ANTIAIR === null ? features : new Set([...features, 'antiair' as const]), hasSlingshot(progress));
+  const dev = [...(DEV_ANTIAIR === null ? [] : (['antiair'] as const)), ...(DEV_UMBRELLA === null ? [] : (['umbrella'] as const))];
+  return ownedCards(new Set([...features, ...dev]), hasSlingshot(progress));
 };
 
 /** Solo en desarrollo (T-077): con `?refugio=11`, el Refugio del jugador tiene como poco 11 supervivientes (`devRefuge`). */
@@ -67,9 +72,10 @@ export function newMatchKit(progress: Progress): Omit<MatchRequest, 'outbreak' |
   return {
     loadout: DEV_POWERS ?? carriedLoadout(progress),
     baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel,
-    upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT, ...(DEV_ANTIAIR !== null && { antiair: DEV_ANTIAIR - 1 }) },
+    upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT, ...(DEV_ANTIAIR !== null && { antiair: DEV_ANTIAIR - 1 }), ...(DEV_UMBRELLA !== null && { umbrella: DEV_UMBRELLA - 1 }) },
     slingshot: hasSlingshot(progress),
     antiair: DEV_ANTIAIR !== null,
+    umbrella: DEV_UMBRELLA !== null,
     cards: newMatchCards(cardsOf(progress)),
     jobs: matchJobs(progress.refuge),
     research: progress.research,

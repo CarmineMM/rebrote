@@ -251,6 +251,35 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [impact('impactPunch_medium_002', { rate: 1.25, lowpassHz: 3200 }), impact('footstep_snow_002', { delayMs: 15, lengthMs: 200, fadeOutMs: 120, gainDb: -8 })],
     ],
   },
+  umbrellaOpen: {
+    about: 'Ada cubre algo con el paraguas (T-119): el palo que se clava, la chapa que se abre de golpe y el clic del pestillo',
+    pick: [impact('footstep_grass_002', { lengthMs: 200, fadeOutMs: 120, gainDb: -7 }), rpg('cloth1', { delayMs: 50, rate: 1.4, lengthMs: 220, fadeOutMs: 100, gainDb: -3 }), rpg('metalClick', { delayMs: 170, gainDb: -3 })],
+    alternatives: [
+      [rpg('metalLatch', { gainDb: -4 }), impact('impactTin_medium_000', { delayMs: 110, rate: 1.25, gainDb: -7 })],
+      [ui('open_002', { gainDb: -3 }), impact('impactMetal_light_001', { delayMs: 120, rate: 1.2, gainDb: -8 })],
+    ],
+  },
+  umbrellaHit: {
+    about: 'El paraguas para algo que cae (T-119): un golpe hueco de chapa (dos variantes)',
+    pick: variants(impact, 'impactTin_medium', 2),
+    alternatives: [
+      [impact('impactMetal_light_002'), impact('impactSoft_medium_001', { gainDb: -6 })],
+      [impact('impactPlate_light_001', { rate: 0.9 }), impact('impactMetal_light_004', { delayMs: 40, gainDb: -10 })],
+    ],
+  },
+  umbrellaBreak: {
+    about: 'El paraguas se rompe (T-119): la chapa que cede y los gajos que caen al suelo uno tras otro',
+    pick: [
+      impact('impactMetal_medium_002'),
+      impact('impactTin_medium_003', { delayMs: 140, rate: 0.9, gainDb: -4 }),
+      impact('impactTin_medium_002', { delayMs: 270, rate: 1.1, gainDb: -7 }),
+      impact('impactMetal_light_003', { delayMs: 390, rate: 1.2, gainDb: -10 }),
+    ],
+    alternatives: [
+      [impact('impactMetal_heavy_001', { gainDb: -3 }), impact('impactTin_medium_004', { delayMs: 160, gainDb: -5 }), impact('impactTin_medium_000', { delayMs: 300, rate: 1.2, gainDb: -9 })],
+      [impact('impactPlate_medium_001'), rpg('metalPot2', { delayMs: 120, lengthMs: 500, fadeOutMs: 280, gainDb: -6 })],
+    ],
+  },
   plantDestroyed: {
     about: 'Una planta o una mina se rompen a mordiscos: golpe sordo y hojas',
     // Elegido de oido por Carmine (21 nov 2026).

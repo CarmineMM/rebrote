@@ -129,6 +129,10 @@
 /* Al subir de nivel el texto salta como la medallita. */
 .level-panel-level { display: inline-block; animation: cost-pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); transform-origin: left center; }
 /* Dormida por Blaster (T-110): el azul de su parpado. */
+/* El paraguas que la cubre (T-119): su dibujo, lo que aguanta y, debajo, que se pierde al arrancarla. */
+.level-panel-mount { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 0.78rem; font-weight: 800; color: #dcebf7; white-space: nowrap; }
+.level-panel-mount .card-icon { flex: none; zoom: 0.62; }
+.level-panel-mount small { display: block; font-size: 0.68rem; font-weight: 700; color: #ffd9a0; }
 .level-panel-nap { margin: 0; font-size: 0.78rem; font-weight: 800; color: #bfd0ff; white-space: nowrap; }
 .level-panel-stats { margin: 0; font-size: 0.78rem; font-weight: 700; color: #cfe8c2; white-space: nowrap; }
 /* En el tope de la ronda (T-009): hasta cuando. */

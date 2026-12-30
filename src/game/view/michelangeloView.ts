@@ -36,6 +36,8 @@ export const STATUE_LOOK = {
   breath: { amount: 0.014, periodMs: 2600, zEveryMs: 2300 },
   /** El salto de una casilla a otra (MI-07): lo que dura y lo alto que sube (casillas). En tiempo real. */
   leap: { ms: 640, height: 1.3 },
+  /** El bote en un paraguas (T-119): a que altura da, en casillas, y como vuelve. */
+  bounce: { ms: 460, height: 0.9, top: 0.7 },
   /** Al aparecer en la ronda 1 (MI-01): cae del cielo. */
   drop: { ms: 720, height: 5 },
   /** Despierta: cuanto se mece al andar (grados) y cuantas veces por casilla. */
@@ -256,7 +258,17 @@ export class MichelangeloView implements EnemyView {
     this.fly({ x: from.col + 0.5, y: from.lane + STATUE_LOOK.footY }, { x: this.boardX, y: this.footY }, STATUE_LOOK.leap.height, STATUE_LOOK.leap.ms, 'Sine.InOut');
   }
 
-  private fly(from: Point, to: Point, height: number, ms: number, ease: string): void {
+  /** Cae sobre el paraguas de `over` (T-119), desde `from` o del cielo, y rebota hasta donde ya esta. */
+  bounce(from: Cell | null, over: Cell): void {
+    if (this.gone) return;
+    const top = { x: over.col + 0.5, y: over.lane + STATUE_LOOK.footY - STATUE_LOOK.bounce.top };
+    const home = { x: this.boardX, y: this.footY };
+    const back = () => this.fly(top, home, STATUE_LOOK.bounce.height, STATUE_LOOK.bounce.ms, 'Sine.InOut');
+    if (from) this.fly({ x: from.col + 0.5, y: from.lane + STATUE_LOOK.footY }, top, STATUE_LOOK.leap.height, STATUE_LOOK.leap.ms, 'Sine.InOut', back);
+    else this.fly(top, top, STATUE_LOOK.drop.height, STATUE_LOOK.drop.ms, 'Quad.In', back);
+  }
+
+  private fly(from: Point, to: Point, height: number, ms: number, ease: string, then: () => void = () => this.landed()): void {
     if (this.flight) this.scene.tweens.killTweensOf(this.flight.t);
     const t: Pulse = { v: 0 };
     this.flight = { from, to, height, t };
@@ -268,7 +280,7 @@ export class MichelangeloView implements EnemyView {
       ease,
       onComplete: () => {
         this.flight = null;
-        this.landed();
+        then();
       },
     });
   }

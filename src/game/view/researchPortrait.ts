@@ -12,6 +12,7 @@ import { portraitUrl } from './portrait';
 import { slingshotLook } from './slingshotArt';
 import { registerCucumberPhoto } from './cucumber/textures';
 import { registerSlingshotPhoto } from './slingshotTextures';
+import { registerUmbrellaPhoto } from './umbrella/textures';
 import { registerCrossbowTextures } from './textures';
 
 export function researchPortraits(scene: Phaser.Scene, upgrades: Upgrades): ResearchArt {
@@ -21,12 +22,14 @@ export function researchPortraits(scene: Phaser.Scene, upgrades: Upgrades): Rese
   const crossbow = crossbowLook(upgrades);
   registerCrossbowTextures(scene, crossbow);
   registerCucumberPhoto(scene);
+  registerUmbrellaPhoto(scene);
   return {
     fuse: shooter(2, null),
     infuse: shooter(1, 'fire'),
     plantHp: shooter(1, null),
     gadgetHp: portraitUrl(scene, hasUpgrades(upgrades) ? { kind: 'crossbow', look: crossbow } : { kind: 'crossbow' }, { backdrop: false }),
     antiair: portraitUrl(scene, { kind: 'antiair' }, { backdrop: false }),
+    umbrella: portraitUrl(scene, { kind: 'umbrella' }, { backdrop: false }),
     slingshot: portraitUrl(scene, { kind: 'slingshot', element: null, look }, { backdrop: false }),
   };
 }

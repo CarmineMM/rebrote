@@ -134,6 +134,10 @@
 /* Los ingenios (T-081): debajo de las mejoras, dos chapas lado a lado con su dibujo (el del panel de la partida). */
 .wshop-group { margin-top: 14px; color: #b8d2f2; }
 .wshop .wshop-devices-hint { margin: 0 0 8px; text-align: left; }
+/* El paraguas (T-119): a lo ancho, entre la ballesta y los ingenios. */
+.wshop-umbrella { grid-template-columns: 96px minmax(0, 1fr); margin-top: 12px; }
+.wshop-umbrella-art { display: grid; place-items: center; width: 96px; min-height: 84px; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.35)); }
+.wshop-umbrella-art img { width: 96px; height: 96px; animation: plab-breathe 3.6s ease-in-out infinite; }
 .wshop-devices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .wshop-device-art { display: grid; place-items: center; width: 48px; height: 48px; margin-top: 8px; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35)); }
 .wshop-device-art .power-icon { width: 48px; height: 48px; }
@@ -150,7 +154,7 @@
   .wshop-offer { grid-template-columns: minmax(0, 1fr); }
   .wshop-icon { display: none; }
   .wshop .plab-about { display: none; }
-  .wshop-device-art { display: none; }
+  .wshop-device-art, .wshop-umbrella-art { display: none; }
   .wshop-group { margin-top: 8px; }
   .wshop .wshop-devices-hint { display: none; }
   .wshop-devices { gap: 8px; }

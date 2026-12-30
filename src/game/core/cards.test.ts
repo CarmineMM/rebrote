@@ -70,8 +70,8 @@ describe('elegir (T-112, EC-01, EC-05)', () => {
 
   it('se recuerda lo elegido; lo que ya no existe se ignora y, sin ninguna, van las de siempre', () => {
     expect(chosenCards(['slingshot'], SIX)).toEqual(['slingshot']);
-    expect(chosenCards(['slingshot', 'umbrella', 'shooter'], SIX)).toEqual(['shooter', 'slingshot']);
-    expect(chosenCards(['umbrella'], SIX)).toEqual(FIVE);
+    expect(chosenCards(['slingshot', 'parasol', 'shooter'], SIX)).toEqual(['shooter', 'slingshot']);
+    expect(chosenCards(['parasol'], SIX)).toEqual(FIVE);
     expect(chosenCards([], SIX)).toEqual(FIVE);
   });
 
@@ -82,8 +82,8 @@ describe('elegir (T-112, EC-01, EC-05)', () => {
 
   it('una carta que aun no tiene no se queda fuera: si el brote la ensena, llega en su ronda', () => {
     expect(matchCards(['shooter'], CARDS)).toEqual(['shooter']);
-    // La antiaerea (T-118) la ensena el brote 12: hasta entonces nadie la tiene.
-    expect(matchCards(['shooter'], SIX)).toEqual(['shooter', 'antiair']);
+    // La antiaerea (T-118) y el paraguas (T-119) los ensena el brote 12: hasta entonces nadie los tiene.
+    expect(matchCards(['shooter'], SIX)).toEqual(['shooter', 'antiair', 'umbrella']);
     expect(matchCards(['shooter', 'fire', 'ice'], ['shooter', 'fire', 'ice'])).toEqual(CARDS);
     expect(leftBehind(matchCards(FIVE, SIX))).toEqual(['slingshot']);
   });
@@ -130,6 +130,6 @@ describe('las cartas de una partida guardada', () => {
   it('al menos una, sin repetir y en orden', () => {
     expect(isMatchCards(CARDS)).toBe(true);
     expect(isMatchCards(['fire', 'slingshot'])).toBe(true);
-    for (const bad of [[], ['fire', 'fire'], ['fire', 'shooter'], ['umbrella'], 'fire', null]) expect(isMatchCards(bad), JSON.stringify(bad)).toBe(false);
+    for (const bad of [[], ['fire', 'fire'], ['fire', 'shooter'], ['parasol'], 'fire', null]) expect(isMatchCards(bad), JSON.stringify(bad)).toBe(false);
   });
 });

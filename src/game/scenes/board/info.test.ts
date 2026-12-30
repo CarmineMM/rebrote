@@ -227,3 +227,20 @@ describe('la ficha de informacion (T-010, T-059)', () => {
     }
   });
 });
+
+describe('lo que cubre el paraguas (T-119)', () => {
+  const cell = { lane: 1, col: 2 };
+  /** Una disparadora cubierta con el paraguas de nivel 2, al que ya le dio algo de 2950. */
+  function covered(hp: number | null = 1250) {
+    const base = { ...createMatch(1000, 4, 'chernobyl'), upgrades: { umbrella: 1 } };
+    const match = playCard(base, 'shooter', cell);
+    const mount = hp === null ? {} : { mount: { kind: 'umbrella' as const, hp } };
+    return { ...match, plants: match.plants.map((row) => row.map((sown) => (sown ? { ...sown, ...mount } : sown))) };
+  }
+
+  it('la ficha de la planta dice su nivel y lo que aguanta', () => {
+    const row = infoOf(covered(), { kind: 'plant', cell })?.data.stats.at(-1);
+    expect(row).toEqual({ label: 'Paraguas nivel 2', value: '1250 de 4200', note: 'Para lo que cae desde arriba' });
+    expect(infoOf(covered(null), { kind: 'plant', cell })?.data.stats.some(({ label }) => label.startsWith('Paraguas'))).toBe(false);
+  });
+});

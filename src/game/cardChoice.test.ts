@@ -12,8 +12,8 @@ describe('las cartas elegidas, en su hueco del perfil (T-112, EC-03)', () => {
   });
 
   it('una carta que ya no existe se ignora; lo que no se entiende cuenta como no elegido', () => {
-    expect(parseCardChoice('{"cards":["fire","umbrella",3,"fire"],"seen":"x"}')).toEqual({ cards: ['fire'], seen: [] });
-    expect(parseCardChoice('{"cards":["umbrella"]}')).toEqual(NO_CHOICE);
+    expect(parseCardChoice('{"cards":["fire","parasol",3,"fire"],"seen":"x"}')).toEqual({ cards: ['fire'], seen: [] });
+    expect(parseCardChoice('{"cards":["parasol"]}')).toEqual(NO_CHOICE);
     for (const raw of ['no es json', 'null', '[]', '3']) expect(parseCardChoice(raw), raw).toEqual(NO_CHOICE);
     expect(readCardChoice({ getItem: () => { throw new Error('bloqueado'); }, setItem: () => {} })).toEqual(NO_CHOICE);
   });

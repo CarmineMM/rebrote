@@ -3,6 +3,7 @@
  */
 import { ANTIAIR } from './antiair';
 import { CROSSBOW, SLINGSHOT } from './gadgets';
+import { UMBRELLA } from './umbrella';
 
 /** Tamano del tablero en casillas. Donde y como se pinta en pantalla vive en src/game/view/layout.ts. */
 export const BOARD = {
@@ -39,6 +40,8 @@ export const COSTS = {
   slingshot: SLINGSHOT.cost,
   /** La antiaerea (T-118, AE-05): sembrarla. */
   antiair: ANTIAIR.cost,
+  /** El paraguas (T-119, PG-03): cubrir una pieza, o cambiarle uno gastado. */
+  umbrella: UMBRELLA.cost,
 } as const;
 
 /**

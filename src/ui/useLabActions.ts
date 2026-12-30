@@ -30,6 +30,8 @@ export interface LabActions extends RefugeActions {
   readonly buildDevice: (id: DeviceId) => boolean;
   /** Taller de Ada (0.31.0): sube un nivel el ingenio `id` con engranajes; true si se pudo. */
   readonly upgradeDevice: (id: DeviceId) => boolean;
+  /** Taller de Ada (T-119): sube un nivel el paraguas con engranajes; true si se pudo. */
+  readonly upgradeUmbrella: () => boolean;
   /** Mesa de investigacion (T-083): investiga `id` con semillas; true si se pudo. */
   readonly doResearch: (id: ResearchId) => boolean;
   /** Mesa de investigacion (T-113): un paso mas de la horquilla o de la liana del Tirachinas; true si se pudo. */
@@ -52,6 +54,7 @@ export function useLabActions(setProgress: (progress: Progress) => void): LabAct
       buyUpgrade: (id) => apply(playerProgress.buyUpgrade(id)),
       buildDevice: (id) => apply(playerProgress.buildDevice(id)),
       upgradeDevice: (id) => apply(playerProgress.upgradeDevice(id)),
+      upgradeUmbrella: () => apply(playerProgress.upgradeUmbrella()),
       doResearch: (id) => apply(playerProgress.doResearch(id)),
       upgradeSlingshot: (id) => apply(playerProgress.buySlingshotUpgrade(id)),
       growRoom: () => apply(playerProgress.growRoom()),

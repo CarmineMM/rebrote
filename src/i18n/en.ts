@@ -283,7 +283,7 @@ export const en: Dictionary = {
 
   hud: {
     cards: 'Cards',
-    cardNames: { shooter: 'Shooter', fire: 'Fire', ice: 'Ice', shield: 'Shield', crossbow: 'Crossbow', slingshot: 'Slingshot', antiair: 'Cucumber' },
+    cardNames: { shooter: 'Shooter', fire: 'Fire', ice: 'Ice', shield: 'Shield', crossbow: 'Crossbow', slingshot: 'Slingshot', antiair: 'Cucumber', umbrella: 'Umbrella' },
     cardHelp: {
       shooter: 'Plant a shooter',
       fire: 'Fire: on an empty tile, a mine that explodes',
@@ -295,6 +295,7 @@ export const en: Dictionary = {
       crossbow: 'Crossbow: set it up on an empty tile; its bolt pierces the row',
       slingshot: 'Slingshot: set it up behind something, on an empty tile; its pods fly over everything',
       antiair: 'Squirting cucumber: plant it on an empty tile; it only hits what flies, in its lane and the two beside it',
+      umbrella: 'Umbrella: cover a plant or a contraption with it; it stops whatever falls from above',
     },
     iceNoSlow: "Ice doesn't slow anyone here",
     noFunds: 'Not enough coins',
@@ -347,6 +348,7 @@ export const en: Dictionary = {
       crossbow: 'crossbow|crossbows|bolt|bolts',
       slingshot: 'Slingshot',
       antiair: 'cucumber|cucumbers',
+      umbrella: 'umbrella|umbrellas',
       mine: 'mine|mines',
       not: 'her shield',
     },
@@ -522,6 +524,9 @@ export const en: Dictionary = {
     antiair: 'Squirting cucumber',
     antiairStats: (level, damage) => `Level ${level} · Damage ${damage}`,
     antiairOnly: 'It only hits what flies',
+    mount: (level, hp, max) => `Umbrella level ${level}: ${hp} of ${max}`,
+    mountLost: 'Uproot it and the umbrella is gone',
+    mountLostGadget: 'Dismantle it and the umbrella is gone',
     dismantle: 'Dismantle',
     dismantleConfirm: 'Dismantle?',
     dismantleTitle: (refund) => `Dismantle: get ${refund} back, half of what you spent`,
@@ -587,6 +592,7 @@ export const en: Dictionary = {
       crossbow: 'Crossbow',
       slingshot: 'Slingshot',
       antiair: 'Cucumber',
+      umbrella: 'Umbrella',
       relocate: 'Replant',
       grenade: 'Grenade',
       iceWall: 'Ice wall',
@@ -652,6 +658,10 @@ export const en: Dictionary = {
       antiair: {
         sow: 'Plant the cucumber: it only hits what flies!',
         lanes: 'It covers its lane and the two beside it',
+      },
+      umbrella: {
+        cover: 'Cover a plant with the umbrella',
+        stop: 'It stops what falls; shields stop the rest',
       },
       relocate: {
         pick: 'Tap “Replant”, on the left',
@@ -1202,6 +1212,11 @@ export const en: Dictionary = {
     noGears: 'Not enough gears',
     price: (amount, count) => (count === 1 ? '1 gear' : `${amount} gears`),
     upgraded: (level) => `Level ${level}!`,
+    umbrella: {
+      about: 'Covers a plant or a contraption from whatever falls from above.',
+      stats: (hp) => `Takes ${hp} damage`,
+      next: (from, to) => `From ${from} to ${to} health`,
+    },
     devices: {
       title: 'Devices',
       hint: (max) => `Single use, like gadgets: before each outbreak you pick up to ${max} among both.`,
@@ -1389,6 +1404,8 @@ export const en: Dictionary = {
     infuseFrom: (round) => `Infuse: from round ${round}`,
     hasElement: { fire: 'Already has fire', ice: 'Already has ice', shield: 'Already has a shield' },
     antiairNoInfuse: "The cucumber can't be infused",
+    'no-piece': 'Cover something that shoots',
+    covered: 'Its umbrella is intact',
     infuse: (price) => `Infuse: ${price}`,
     noFunds: 'Not enough coins',
     fuse: (cannons) => `Fuse: ${cannons} barrels`,
@@ -1817,6 +1834,11 @@ export const en: Dictionary = {
         shield: 'Lasts twice as long, and enemy shots stop at it: they never reach what is behind. It lobs just as hard as without the shield.',
       },
       levels: (fork, vine) => `Fork level ${fork} · Vine level ${vine}`,
+    },
+    mount: {
+      label: (level) => `Umbrella level ${level}`,
+      value: (hp, max) => `${hp} of ${max}`,
+      note: 'Stops whatever falls from above',
     },
     antiair: {
       title: 'Squirting cucumber',

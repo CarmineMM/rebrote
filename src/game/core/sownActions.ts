@@ -27,6 +27,7 @@ import {
   type Sown,
   type Wall,
 } from './match';
+import { bestMount } from './mounts';
 import { awake } from './nap';
 import { fuse, fuseBlocker, levelUp, levelUpCost, type ElementType, type FuseBlocker } from './plants';
 import { healingOf } from './research';
@@ -164,7 +165,8 @@ export function fusionTargets(state: MatchState, from: Cell): Cell[] {
  * La vida es la suma de la vida actual de las dos (D-02); si el balance cambia la vida maxima de las fusionadas,
  * se conserva la proporcion. Conserva la recarga del destino, que no se mueve de su casilla. Lo gastado es lo de las dos
  * (T-046, AR-02), aunque se quede con el nivel mas bajo. `heal`, lo que cura ademas la pasiva investigada (T-105,
- * `healingOf`), en fraccion de su vida entera. Si alguna iba impulsada por recolocar, sigue el impulso que mas dure.
+ * `healingOf`), en fraccion de su vida entera. Si alguna iba impulsada por recolocar, sigue el impulso que mas dure. De sus paraguas (T-119)
+ * queda el que mas vida tiene.
  * Queda despierta (T-110).
  */
 export function fusedPlant(source: Plant, target: Plant, heal = 0): Plant {
@@ -173,6 +175,7 @@ export function fusedPlant(source: Plant, target: Plant, heal = 0): Plant {
   const maxHp = plantFullHp({ shooter, ...extra });
   const hpRatio = (source.hp + target.hp) / (plantFullHp(source) + plantFullHp(target));
   const boost = longestBoost(source, target);
+  const mount = bestMount(source, target);
   return {
     kind: 'shooter',
     shooter,
@@ -181,6 +184,7 @@ export function fusedPlant(source: Plant, target: Plant, heal = 0): Plant {
     spent: source.spent + target.spent,
     ...extra,
     ...(boost ? { boost } : {}),
+    ...(mount ? { mount } : {}),
   };
 }
 

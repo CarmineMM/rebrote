@@ -125,6 +125,9 @@ export function tourBoardOf(match: MatchState, page: TourPage): TourBoard {
     spots.antiair = plantSpot(page, cells.antiair);
     areas.antiairLanes = boardArea(page, 0, BOARD.columns, lanes[0], lanes[lanes.length - 1] + 1);
   }
+  // T-119: la pieza que cubrir y la que ya lleva el paraguas.
+  if (cells.coverable) spots.coverable = plantSpot(page, cells.coverable);
+  if (cells.covered) spots.covered = plantSpot(page, cells.covered);
   areas.exit = boardArea(page, LOOK.tourSpot.exitFromX, 0, 0, BOARD.lanes);
   return { spots, areas };
 }

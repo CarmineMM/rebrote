@@ -9,6 +9,7 @@
 import { SHIELD, SLINGSHOT } from '../config/balance';
 import type { Boost } from './boost';
 import { bulletEffect, type BulletEffect } from './infusion';
+import type { Mount } from './mounts';
 import { awake } from './nap';
 import { damageMultiplier, type ElementType } from './plants';
 import { upgradeStep, upgradeValue, type Upgrades } from './workshop';
@@ -29,6 +30,8 @@ export interface Slingshot {
   readonly napMs?: number;
   /** La vida de mas que le da lo investigado (T-128, `sownHp.ts`), las dos: la de las plantas y la de los artilugios. Sin nada investigado, no esta. */
   readonly extraHp?: number;
+  /** El paraguas que lo cubre (T-119, `mounts.ts`). */
+  readonly mount?: Mount;
 }
 
 /** Tirachinas recien montado, en el nivel base `level`: vida llena y listo para lanzar en cuanto tenga a quien. */

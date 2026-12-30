@@ -37,6 +37,8 @@ export const MELISSA_LOOK = {
   wings: { flapMs: 90, fastMs: 45, fold: 0.6, angles: [-14, 6] },
   /** Entre rondas vuela a su casilla nueva (ML-03): lo que dura y lo alto que sube. Acaba antes de la corneta (`MELISSA.send.hornAtMs`). */
   leap: { ms: 700, height: 1.4 },
+  /** El bote en un paraguas (T-119): a que altura da, en casillas, y como vuelve. */
+  bounce: { ms: 480, height: 1, top: 0.7 },
   /** En la ronda 1 entra volando desde arriba a la derecha (casillas). */
   drop: { ms: 760, height: 3.6, fromX: 2.4 },
   /** Lo alto que sube en cada salto de la pelea (ML-10). */
@@ -247,7 +249,32 @@ export class MelissaView implements EnemyView {
     this.fly({ x: from.col + 0.5, y: from.lane + MELISSA_LOOK.footY }, { x: this.boardX, y: this.footY }, MELISSA_LOOK.leap.height, MELISSA_LOOK.leap.ms, true);
   }
 
-  private fly(from: Point, to: Point, height: number, ms: number, arc: boolean): void {
+  /** Cae sobre el paraguas de `over` (T-119), desde `from` o del cielo, y rebota hasta donde ya esta. */
+  bounce(from: Cell | null, over: Cell): void {
+    if (this.gone) return;
+    const top = { x: over.col + 0.5, y: over.lane + MELISSA_LOOK.footY - MELISSA_LOOK.bounce.top };
+    const { drop, leap } = MELISSA_LOOK;
+    const back = () => this.bounceHome(over, { x: this.boardX, y: this.footY });
+    if (from) this.fly({ x: from.col + 0.5, y: from.lane + MELISSA_LOOK.footY }, top, leap.height, leap.ms, true, back);
+    else this.fly({ x: top.x + drop.fromX, y: top.y }, top, drop.height, drop.ms, false, back);
+  }
+
+  private bounceHome(over: Cell, home: Point): void {
+    const { height, ms, top } = MELISSA_LOOK.bounce;
+    this.fly({ x: over.col + 0.5, y: over.lane + MELISSA_LOOK.footY - top }, home, height, ms, true);
+  }
+
+  private fly(
+    from: Point,
+    to: Point,
+    height: number,
+    ms: number,
+    arc: boolean,
+    then: () => void = () => {
+      this.landed();
+      this.say(text().melissa.land, 3400);
+    },
+  ): void {
     if (this.trip) this.scene.tweens.killTweensOf(this.trip.t);
     const t: Pulse = { v: 0 };
     this.trip = { from, to, height, arc, t };
@@ -258,8 +285,7 @@ export class MelissaView implements EnemyView {
       ease: arc ? 'Linear' : 'Quad.Out',
       onComplete: () => {
         this.trip = null;
-        this.landed();
-        this.say(text().melissa.land, 3400);
+        then();
       },
     });
   }
@@ -370,9 +396,10 @@ export class MelissaView implements EnemyView {
     this.letters(2, MELISSA_RIG.satchel);
   }
 
-  /** Se posa en la pelea: el golpe, como entre rondas. */
-  flightLanded(): void {
-    this.landed();
+  /** Se posa en la pelea en `cell`: el golpe, como entre rondas; si reboto en el paraguas de `bounced` (T-119), vuelve de un bote. */
+  flightLanded(cell: Cell, bounced?: Cell): void {
+    if (bounced && !this.gone) this.bounceHome(bounced, { x: cell.col + 0.5, y: cell.lane + MELISSA_LOOK.footY });
+    else this.landed();
   }
 
   chomp(): void {}

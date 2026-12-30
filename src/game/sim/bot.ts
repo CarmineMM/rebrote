@@ -67,6 +67,7 @@ import { roofWall } from './roofBot';
 import { seeded } from './seeded';
 import type { SimResult } from './simResult';
 import { sowCover } from './antiairBot';
+import { coverPieces, isCovered } from './umbrellaBot';
 import { setUpColumn, type Swap } from './slingshotBot';
 
 export { seeded };
@@ -111,6 +112,8 @@ export interface BotStyle {
   readonly swap?: Swap;
   /** Dos antiaereas (T-118), que la partida trae desde la ronda 1 (`antiairBot.ts`). */
   readonly antiair?: boolean;
+  /** El paraguas (T-119), que la partida trae desde la ronda 1: cubre donde va a caer algo (`umbrellaBot.ts`). */
+  readonly umbrella?: boolean;
   /** Los ingenios de Ada (T-081): la partida trae la rueda y los abrojos y los usa en el ataque (`deviceBot.ts`). */
   readonly devices?: boolean;
   /**
@@ -200,7 +203,7 @@ function statueDoor(style: BotStyle): Move {
 function dodgeStatue(style: BotStyle): Move {
   return (state) => {
     const landing = marked(state);
-    if (style.statue !== 'dodge' || !landing || uprootRefund(state, landing) === null) return null;
+    if (style.statue !== 'dodge' || !landing || isCovered(state, landing) || uprootRefund(state, landing) === null) return null;
     return uprootSown(state, landing);
   };
 }
@@ -571,6 +574,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
   const mining = style.mines && isBossRound(state.outbreak, state.round.index) ? 4 * 75 : 0;
   const reserve = (style.shields === 'always' && shieldsReady ? 150 : saving + mining) + (style.ebbIce ? iceSavings(state) : 0);
   const moves: Move[] = [
+    (match) => (style.umbrella ? coverPieces(match, marked(match)) : null),
     ...(style.devices ? [wheelMove, caltropsMove] : []),
     (match) => (style.grenade ? grenadeMove(match, style.grenade) : null),
     ...(style.ebbIce ? [(match: MatchState) => ebbIce(match, ownWallColumn(style) + 1)] : []),
@@ -637,7 +641,7 @@ export function simulate(
   research: readonly ResearchId[] = NO_RESEARCH,
 ): SimResult {
   const random = seeded(seed);
-  const carried: Feature[] = [...(style.crossbows ? (['crossbow'] as const) : []), ...(style.swap ? [style.swap.gadget] : []), ...(style.antiair ? (['antiair'] as const) : [])];
+  const carried: Feature[] = [...(style.crossbows ? (['crossbow'] as const) : []), ...(style.swap ? [style.swap.gadget] : []), ...(style.antiair ? (['antiair'] as const) : []), ...(style.umbrella ? (['umbrella'] as const) : [])];
   const loadout = style.devices ? DEVICE_LOADOUT : style.grenade && GRENADE_LOADOUT;
   return playOn(createMatch(undefined, 0, outbreak, false, loadout, baseLevel, carried, upgrades, NO_JOBS, research), style, random, random);
 }
@@ -684,6 +688,7 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
   const overloadMs: number[] = [];
   const fullest: number[] = [];
   let jets = 0;
+  let sheltered = 0;
   const bossRound = roundCount(outbreak) - 1;
   while (!isDefeated(state) && !isWon(state) && time < LIMIT_MS) {
     if (time - thought >= THINK_MS) {
@@ -703,6 +708,7 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
       if (event.type === 'attackStarted' && event.index === bossRound) [bossStart, bossState] = [time, state];
       if (event.type === 'won' && bossStart !== null) bossFightMs = time - bossStart;
       if (event.type === 'statueLanded' && event.crushed) crushed++;
+      if (event.type === 'statueLanded' && event.bounced) sheltered++;
     }
     state = stepIncome(state, STEP_MS).state;
     const fighting = state;
@@ -719,6 +725,7 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
       if (event.type === 'flightLanded' && event.crushed) crushed++;
       if (event.type === 'meltStarted') melted++;
       if (event.type === 'jetShot') jets++;
+      if (event.type === 'mountHit') sheltered++;
       if ((event.type === 'cellMolten' || event.type === 'spitLanded') && event.lost) lostInSlag++;
     }
     const { index } = state.round;
@@ -756,5 +763,6 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
     overloadMs,
     fullest,
     jets,
+    sheltered,
   };
 }

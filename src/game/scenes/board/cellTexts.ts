@@ -14,9 +14,10 @@ import { perspective } from '../../view/layout';
 import { antiairNote } from './dropTexts';
 import { cellKey } from './state';
 
-/** Con la carta `card` sobre `cell`: el rotulo de por que no cabe si la casilla esta fundida, tiene una puerta o una antiaerea, que no se infunde (T-118); si no, ninguno. */
+/** Con la carta `card` sobre `cell`: el rotulo de por que no cabe si la casilla esta fundida, tiene una puerta o una antiaerea, que no se infunde (T-118), o con el paraguas, si no hay que cubrir o ya lo lleva entero (T-119); si no, ninguno. */
 export function showBlocked(label: BoardLabel, match: MatchState, blocker: PlayBlocker | null, cell: Cell, card: CardId): void {
-  const line: LabelLine | null = blocker === 'molten' || blocker === 'door' ? { text: text().board[blocker], tone: 'blocked' } : antiairNote(match, cell, card);
+  const says = blocker === 'molten' || blocker === 'door' || blocker === 'covered' || blocker === 'no-piece';
+  const line: LabelLine | null = says ? { text: text().board[blocker], tone: 'blocked' } : antiairNote(match, cell, card);
   if (!line) {
     label.hide();
     return;
@@ -24,7 +25,7 @@ export function showBlocked(label: BoardLabel, match: MatchState, blocker: PlayB
   const foot = { x: cell.col + 0.5, y: cell.lane + 0.6 };
   const at = perspective.toScreen(foot);
   const cellWidth = perspective.cellWidthAt(foot);
-  label.show(`${line.text}:${cellKey(cell)}`, [line], at.x, at.y - cellWidth * (line.text === text().board.antiairNoInfuse ? 1.05 : 0.7), cellWidth);
+  label.show(`${line.text}:${cellKey(cell)}`, [line], at.x, at.y - cellWidth * (line.text === text().board.antiairNoInfuse || blocker === 'covered' ? 1.05 : 0.7), cellWidth);
 }
 
 /** Lo que se dice al recolocar en `to`: con la disparadora encima y al soltarla. `he`, si es el Tirachinas (T-111) o el pepinillo (T-118). Repara la casilla fundida (0.31.4) y cierra la puerta (PU-05); las de Nimda, en su pelea, las empuja (T-094). */

@@ -82,19 +82,33 @@ Una planta de verdad, mediterránea, que dispara sus semillas a presión. Es de 
 
 ## El paraguas (T-119)
 
-De chapa, de Ada. La primera montura.
+Hecho el 30 dic 2026: las reglas, como han quedado, en `mecanicas/artilugios.md`. De chapa, de Ada. La primera montura (ADR-0035).
 
-| Qué | Valor de partida |
-|---|---|
-| Precio | 75 monedas |
-| Aguanta | 5 golpes |
+Lo que cambió Carmine ese día frente a este diseño:
 
-- **Para:** las cargas de Dropper, los picados de Slammer y de sus copias, y la gota de metal de Chernobyl (CH-11).
-- **No para nada más** (Carmine, 28 dic 2026): ni mordiscos, ni lo que llega de frente por el aire (escupitajos, versos y los disparos de Spotter y Blaster). Para eso está el escudo.
-- **Tampoco para a un jefe entero que cae encima** (Creeper, Brain, Michelangelo, Melissa). Slammer rebota porque es minúsculo (PG-04, propuesta).
-- **Se pone arrastrando la carta** sobre una planta o un artilugio, como quien infunde. Encima de una mina o un muro, no.
-- **Va con la planta:** si se recoloca, se recoloca con ella; si se fusiona, queda el que más aguante; si se arranca o cae, se pierde.
-- **Se ve cuánto le queda** sin números: una varilla rota por golpe.
+- **Tiene vida y no cuenta golpes** (iban a ser 5): 3000 en el nivel 1, y cada cosa le quita la suya (PG-08).
+- **Tiene cinco niveles** en el Taller de Ada (PG-09).
+- **También para a un jefe entero que cae encima** (PG-04): Creeper le quita 3500; Michelangelo y Melissa, 2950, y rebotan. Brain no golpea nada al caer.
+- **Slammer le quita 500** (T-123): seis picados en el nivel 1.
+
+### Simulación del paraguas
+
+`src/game/sim/umbrella.sim.ts` (30 dic 2026): el bot de referencia de cada brote, sin él, con el de nivel 1 y con el de nivel 5. 20 partidas por caso. Cubre lo que está a punto de recibir algo de arriba. Contra Michelangelo y Melissa el bot no esquiva la casilla marcada: si la dejara libre, no habría nada que cubrir.
+
+| Brote | Sin él | Nivel 1 | Nivel 5 | Golpes que para por partida (1 y 5) |
+|---|---|---|---|---|
+| 1, Creeper | 18, 2,7 vidas | 19, 2,9 vidas | 19, 2,9 vidas | 2,4 y 3,1 |
+| 2, Elk Cloner | 13 | 13 | 13 | 0 |
+| 3, Brain | 20 | 20 | 20 | 0 |
+| 4, Morris | 20 | 20 | 20 | 0 |
+| 5, Michelangelo | 0 | 0 | 0 | 0 |
+| 6, Melissa | 20 | 20 | 20 | 0,8 y 0,8 |
+| 7, Chernobyl | 20 | 20 | 20 | 0 |
+
+- **Nunca sale peor,** y en los brotes 2, 3 y 4 las partidas son idénticas: allí no cae nada de arriba. Lo comprueba la simulación.
+- **Creeper sale algo más fácil:** una victoria más de 20, que está dentro del ruido. Melissa aplasta menos: de 1,2 piezas por partida a 0,4.
+- **Donde para 0, el dato no dice nada de él.** A Michelangelo este bot lo pierde siempre, y ni en su partida ni en la de Chernobyl llega a cubrir algo a tiempo.
+- **Contra Dropper y Slammer aún no hay partida que simular:** lo miden T-121 y T-123.
 
 ## La traca (T-120)
 
@@ -138,4 +152,4 @@ Con estas son 8 cartas para 5 huecos (disparadora, fuego, hielo, escudo, ballest
 
 ## Decisiones
 
-DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es la libélula con un saco de tuercas y sus números son estos), AE-01 a AE-06 en T-118 (cerradas), PG-01 a PG-07 en T-119, TK-01 a TK-05 en T-120 y TI-10 y TI-11 en T-126.
+DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es la libélula con un saco de tuercas y sus números son estos), AE-01 a AE-06 en T-118 (cerradas), PG-01 a PG-11 en T-119 (cerradas), TK-01 a TK-05 en T-120 y TI-10 y TI-11 en T-126.

@@ -8,7 +8,8 @@
 import { LIMITS, OUTBREAKS } from '../config/balance';
 import { CARDS, withCards } from './cards';
 import { isSideKind } from './gadgets';
-import type { CardId, MatchState } from './match';
+import { cardElement, type CardId, type MatchState } from './match';
+import { isMountKind } from './mounts';
 import { outbreakIndex, outbreakScript, outbreaksBefore, roundCount, type OutbreakId } from './outbreaks';
 import type { ElementType } from './plants';
 import { researchLevelCap } from './research';
@@ -154,10 +155,10 @@ export function unlockRound(outbreak: OutbreakId, feature: Feature): number | nu
 
 /**
  * Lo que hay que tener desbloqueado para sembrar la carta en una casilla vacia. El escudo, para el muro (T-024, T-037); un
- * artilugio, para montarlo (T-064).
+ * artilugio, para montarlo (T-064). Una montura (T-119) no se siembra: lo suyo es cubrir.
  */
 export function sowFeature(card: CardId): Feature {
-  if (card === 'shooter' || card === 'shield' || isSideKind(card)) return card;
+  if (card === 'shooter' || card === 'shield' || isSideKind(card) || isMountKind(card)) return card;
   return card === 'fire' ? 'fireMine' : 'iceMine';
 }
 
@@ -170,12 +171,13 @@ export function infuseFeature(element: ElementType): Feature {
   return element === 'fire' ? 'fireInfuse' : 'iceInfuse';
 }
 
-/** Cartas de la bandeja: de las que lleva la partida, las que ya se pueden jugar de alguna forma (sembrar, montar o infundir). Las bloqueadas no se ven. */
+/** Cartas de la bandeja: de las que lleva la partida, las que ya se pueden jugar de alguna forma (sembrar, montar, infundir o cubrir). Las bloqueadas no se ven. */
 export function availableCards(state: MatchState): CardId[] {
   const unlocked = unlockedNow(state);
-  return CARDS.filter(
-    (card) => unlocked.has(sowFeature(card)) || (card !== 'shooter' && !isSideKind(card) && unlocked.has(infuseFeature(card))),
-  );
+  return CARDS.filter((card) => {
+    const element = cardElement(card);
+    return unlocked.has(sowFeature(card)) || (element !== null && unlocked.has(infuseFeature(element)));
+  });
 }
 
 /** Elementos que ya se pueden infundir. */

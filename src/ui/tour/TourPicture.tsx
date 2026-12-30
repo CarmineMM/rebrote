@@ -311,6 +311,32 @@ export function TourPicture({ id, art }: TourPictureProps) {
         </>
       );
       break;
+    // El paraguas (T-119): la carta va a la disparadora y se abre sobre ella, sin gastar casilla.
+    case 'umbrellaCover':
+      scene = (
+        <>
+          {card('umbrella', 'pic-fly')}
+          {plant('pic-at-mound')}
+          <span className="pic-art pic-umbrella is-opening">
+            <CardIcon card="umbrella" />
+          </span>
+        </>
+      );
+      break;
+    // Una tuerca cae sobre cada una: en la cubierta rebota; a la otra le da y se estremece.
+    case 'umbrellaStop':
+      scene = (
+        <>
+          {plant('pic-left')}
+          <span className="pic-art pic-umbrella is-worn">
+            <CardIcon card="umbrella" />
+          </span>
+          <span className="pic-nut is-stopped" />
+          {plant('pic-hurt-right')}
+          <span className="pic-nut is-hit" />
+        </>
+      );
+      break;
     // Elegir las cartas (T-112): la disparadora sale de la bandeja, el Tirachinas cae en su hueco y, al final, las tres saludan.
     case 'cardOut':
     case 'cardIn':
