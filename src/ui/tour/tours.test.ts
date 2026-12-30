@@ -42,6 +42,13 @@ describe('tours de ayuda (T-013)', () => {
     expect(cueOf({ type: 'sow', card: 'slingshot' })).toBe('setUpSlingshot');
   });
 
+  it('T-118: la antiaerea trae el suyo cuando se lleva: sembrarla de verdad y ver sus carriles, que no se exige', () => {
+    expect(toursOfKit(['shooter', 'slingshot', 'antiair'], ['grenade'])).toEqual(['slingshot', 'antiair', 'grenade']);
+    expect(toursOfKit(['shooter', 'fire'], [])).toEqual([]);
+    expect(TOURS.antiair.map((step) => step.doneWhen)).toEqual(['sowAntiair', null]);
+    expect(cueOf({ type: 'sow', card: 'antiair' })).toBe('sowAntiair');
+  });
+
   it('cada paso tiene su frase en los dos idiomas', () => {
     for (const language of LANGUAGES) {
       const steps = text(language).tour.steps as Record<string, Record<string, unknown>>;
@@ -250,6 +257,8 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     crossbow: { setUp: 39, pierce: 33 },
     // T-111: el Tirachinas, con lo que mide.
     slingshot: { setUp: 34, lob: 47 },
+    // T-118: la antiaerea, con lo que mide.
+    antiair: { sow: 48, lanes: 36 },
     // T-021: los poderes, con lo que miden.
     relocate: { pick: 32, move: 38 },
     grenade: { throw: 41 },
@@ -274,6 +283,7 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     uproot: { pick: 33, pull: 36 },
     crossbow: { setUp: 34, pierce: 34 },
     slingshot: { setUp: 37, lob: 51 },
+    antiair: { sow: 44, lanes: 40 },
     relocate: { pick: 26, move: 33 },
     grenade: { throw: 37 },
     iceWall: { place: 42 },

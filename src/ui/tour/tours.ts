@@ -25,6 +25,7 @@ export type TourId =
   | 'uproot'
   | 'crossbow'
   | 'slingshot'
+  | 'antiair'
   | 'relocate'
   | 'grenade'
   | 'iceWall'
@@ -61,6 +62,8 @@ export const TOUR_OF_FEATURE: Record<Feature, TourId> = {
   crossbow: 'crossbow',
   // T-111: el Tirachinas no lo trae ninguna ronda: sale en la primera preparacion en que se lleva (`toursOfKit`).
   slingshot: 'slingshot',
+  // T-118: la antiaerea, igual mientras ninguna ronda la traiga.
+  antiair: 'antiair',
 };
 
 /**
@@ -86,6 +89,7 @@ export type HudTarget =
   | 'card-shield'
   | 'card-crossbow'
   | 'card-slingshot'
+  | 'card-antiair'
   | 'balance'
   | 'lives'
   | 'round-go'
@@ -130,6 +134,8 @@ export type TourCue =
   | 'setUpCrossbow'
   // T-111: montar el Tirachinas.
   | 'setUpSlingshot'
+  // T-118: sembrar la antiaerea.
+  | 'sowAntiair'
   | 'info'
   | 'attack'
   // T-021: tomar recolocar del panel y recolocar una disparadora.
@@ -165,6 +171,8 @@ export type PictureId =
   | 'crossbowPierce'
   | 'slingshotSetUp'
   | 'slingshotLob'
+  | 'antiairSow'
+  | 'antiairLanes'
   | 'relocate'
   | 'grenade'
   | 'iceWall'
@@ -321,6 +329,17 @@ export const TOURS: Record<TourId, readonly TourStep[]> = {
     },
     { id: 'lob', spots: [area('slingshotLane'), spot('slingshot')], gesture: null, doneWhen: null, picture: 'slingshotLob' },
   ],
+  // T-118: sembrar la antiaerea y ver los tres carriles que cubre. Como nada vuela en la preparacion, el segundo paso se pasa con "¡Entendido!".
+  antiair: [
+    {
+      id: 'sow',
+      spots: [hud('card-antiair'), spot('sowCell')],
+      gesture: { kind: 'drag', from: hud('card-antiair'), to: spot('sowCell'), carry: 'antiair' },
+      doneWhen: 'sowAntiair',
+      picture: 'antiairSow',
+    },
+    { id: 'lanes', spots: [area('antiairLanes'), spot('antiair')], gesture: null, doneWhen: null, picture: 'antiairLanes' },
+  ],
   // T-021: los poderes. Recolocar se puede en la preparacion y se prueba de verdad; la granada y el muro solo van en el
   // ataque (O-07), asi que su paso se pasa con "Siguiente".
   relocate: [
@@ -405,6 +424,7 @@ export const TOUR_CARDS: Record<TourId, readonly CardId[]> = {
   uproot: ['shooter'],
   crossbow: ['crossbow'],
   slingshot: ['slingshot'],
+  antiair: ['antiair'],
   relocate: ['shooter'],
   grenade: [],
   iceWall: [],
@@ -424,9 +444,9 @@ export function toursOfPowers(powers: readonly PowerId[]): TourId[] {
   return [...new Set(powers.map((power) => TOUR_OF_POWER[power]))];
 }
 
-/** Tours de lo que la partida lleva y no trae ninguna ronda: el Tirachinas (T-111), si su carta esta en la bandeja, y los poderes (T-021). */
+/** Tours de lo que la partida lleva y no trae ninguna ronda: el Tirachinas (T-111) y la antiaerea (T-118), si su carta esta en la bandeja, y los poderes (T-021). */
 export function toursOfKit(cards: readonly CardId[], powers: readonly PowerId[]): TourId[] {
-  return [...(cards.includes('slingshot') ? [TOUR_OF_FEATURE.slingshot] : []), ...toursOfPowers(powers)];
+  return [...(['slingshot', 'antiair'] as const).filter((card) => cards.includes(card)).map((card) => TOUR_OF_FEATURE[card]), ...toursOfPowers(powers)];
 }
 
 /**
@@ -449,6 +469,7 @@ export function cueOf(action: PlayerAction): TourCue | null {
       if (action.card === 'shield') return 'sowWall';
       if (action.card === 'crossbow') return 'setUpCrossbow';
       if (action.card === 'slingshot') return 'setUpSlingshot';
+      if (action.card === 'antiair') return 'sowAntiair';
       return action.card === 'shooter' ? 'sowShooter' : action.card === 'fire' ? 'sowFire' : 'sowIce';
     case 'infuse':
       // El escudo se da por infundido igual con la carta que arrastrando el muro (T-024).

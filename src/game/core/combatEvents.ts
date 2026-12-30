@@ -2,6 +2,7 @@
  * Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo
  * anime y suene (`cues.ts`). Separado de `combat.ts` en T-065 para que este no pase de su tope (regla 18).
  */
+import type { Jet } from './antiair';
 import type { BoardPoint, Cell } from './board';
 import type { Bullet, Enemy, EnemyKind, Spit, Verse } from './combat';
 import type { Payload } from './flyers';
@@ -98,6 +99,12 @@ export type CombatEvent =
   | { readonly type: 'grenadeExploded'; readonly grenadeId: number; readonly cell: Cell; readonly enemyIds: readonly number[] }
   /** Un bloque del muro de hielo (T-021) acabo su tiempo y se derritio: deja la casilla libre. */
   | { readonly type: 'iceMelted'; readonly cell: Cell }
+  /** Una antiaerea (T-118) lanza su chorro, ya en el estado. */
+  | { readonly type: 'jetShot'; readonly cell: Cell; readonly jet: Jet }
+  /** El chorro llego a su blanco y le quito `damage` (si cae, sigue su `enemyKilled`). */
+  | { readonly type: 'jetHit'; readonly jetId: number; readonly enemyId: number; readonly damage: number; readonly at: BoardPoint }
+  /** El chorro se quedo sin blanco: otro lo tumbo o se fue del jardin. */
+  | { readonly type: 'jetLost'; readonly jetId: number }
   /** La rueda dentada de Ada (T-081) paso por encima de un enemigo y le quito `damage` (si cae, sigue su `enemyKilled`). */
   | { readonly type: 'wheelHit'; readonly wheelId: number; readonly enemyId: number; readonly damage: number; readonly at: BoardPoint }
   /** La rueda dentada salio del jardin por la derecha: se acabo. */

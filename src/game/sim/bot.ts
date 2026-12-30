@@ -65,9 +65,12 @@ import { pushDoors, savesForDoors } from './doorBot';
 import { GRENADE_LOADOUT, grenadeMove } from './rebootBot';
 import { roofWall } from './roofBot';
 import { seeded } from './seeded';
+import type { SimResult } from './simResult';
+import { sowCover } from './antiairBot';
 import { setUpColumn, type Swap } from './slingshotBot';
 
 export { seeded };
+export type { SimResult };
 
 export interface BotStyle {
   readonly name: string;
@@ -106,6 +109,8 @@ export interface BotStyle {
   readonly crossbows?: boolean;
   /** Un artilugio por carril en el sitio de su ultima columna de disparadoras (T-111), que la partida trae desde la ronda 1. */
   readonly swap?: Swap;
+  /** Dos antiaereas (T-118), que la partida trae desde la ronda 1 (`antiairBot.ts`). */
+  readonly antiair?: boolean;
   /** Los ingenios de Ada (T-081): la partida trae la rueda y los abrojos y los usa en el ataque (`deviceBot.ts`). */
   readonly devices?: boolean;
   /**
@@ -585,6 +590,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
     ...(style.pushDoors ? [(match: MatchState) => savesForDoors(match, style.cannons)] : []),
     build(style),
     (match) => (style.swap ? setUpColumn(match, style.swap, style.columns - 1, lanesByThreat(match), (at) => keepsFree(match, style, at)) : null),
+    (match) => (style.antiair ? sowCover(match, style.columns, (at) => keepsFree(match, style, at)) : null),
     infuseFront(style),
     ...(shieldsReady ? [allWalls(style)] : []),
     ...(style.areaEarly ? [] : [areaMines(style)]),
@@ -609,54 +615,6 @@ export function clearShields(state: MatchState, lane: number | null): MatchState
   return { ...state, plants: state.plants.map((row, l) => (l === lane ? row.map((sown) => (sown && sown.kind !== 'shooter' && isShield(sown) ? null : sown)) : row)) };
 }
 
-/** Lo que paso en una partida simulada. */
-export interface SimResult {
-  readonly outcome: 'won' | 'lost' | 'timeout';
-  /** Ronda en la que acabo, desde 1. */
-  readonly round: number;
-  readonly lives: number;
-  /** Tiempo de juego, con las preparaciones enteras. */
-  readonly timeMs: number;
-  /** Lo que duro el ataque de la ronda del jefe, si se llego a ella. */
-  readonly bossFightMs: number | null;
-  /** Lo que duro el ataque de cada ronda jugada, en orden. */
-  readonly attackMs: readonly number[];
-  /** Brote 5 (T-056): lo que aplasto la estatua al saltar (MI-08); brote 6 (T-065), Melissa al posarse, tambien en su pelea. */
-  readonly crushed: number;
-  /** Brote 5 (T-061): las rondas que acabo tumbando la estatua, y lo que pago en total. */
-  readonly toppled: number;
-  readonly toppleCoins: number;
-  /** Si se perdio porque el jefe cruzo el jardin (y no por quedarse sin vidas). */
-  readonly bossEscaped: boolean;
-  /** Brote 7 (T-080): si algun Brick de la guardia de Chernobyl salio del jardin, con su fila. */
-  readonly guardEscaped: boolean;
-  /** La vida que le quedaba al jefe (despierto) la ultima vez que estuvo en el tablero, de 0 a 1; null si no llego a pelear. */
-  readonly bossHpLeft: number | null;
-  /**
-   * La partida al empezar el ataque de la ronda del jefe, si se llego a ella: desde ahi la vuelve a jugar `replayBossFight` con
-   * otros dados.
-   */
-  readonly bossState: MatchState | null;
-  /**
-   * Lo que estuvo el jefe en el tablero despierto (T-080): desde que salio (o desperto) hasta que cayo o acabo la partida; null si
-   * no llego a salir.
-   */
-  readonly bossOnBoardMs: number | null;
-  /** Brote 7 (T-080): las casillas fundidas por Chernobyl al acabar la partida. */
-  readonly slag: readonly Cell[];
-  /**
-   * Brote 7 (T-080): lo que el bot quito de la casilla que brilla antes de que llegara la fila, y las veces que la fila se paro
-   * ante algo sembrado (lo que dejo que fundiera, y las minas, que estallan).
-   */
-  readonly glowCleared: number;
-  readonly melted: number;
-  /** Brote 7 (T-080): lo sembrado que se perdio al fundirse su casilla sin que la fila se parase a fundirlo antes. */
-  readonly lostInSlag: number;
-  /** Brote 8 (T-087): de cada ronda jugada, los ms de ataque con la sobrecarga encendida y lo mas llena que estuvo la barra. */
-  readonly overloadMs: readonly number[];
-  readonly fullest: readonly number[];
-}
-
 /** Agujero por el que salen los enemigos (`SCENERY.holeX` de la vista, sin importarla). */
 const HOLE_X = BOARD.columns + 0.75;
 const STEP_MS = 50;
@@ -679,7 +637,7 @@ export function simulate(
   research: readonly ResearchId[] = NO_RESEARCH,
 ): SimResult {
   const random = seeded(seed);
-  const carried: Feature[] = [...(style.crossbows ? (['crossbow'] as const) : []), ...(style.swap ? [style.swap.gadget] : [])];
+  const carried: Feature[] = [...(style.crossbows ? (['crossbow'] as const) : []), ...(style.swap ? [style.swap.gadget] : []), ...(style.antiair ? (['antiair'] as const) : [])];
   const loadout = style.devices ? DEVICE_LOADOUT : style.grenade && GRENADE_LOADOUT;
   return playOn(createMatch(undefined, 0, outbreak, false, loadout, baseLevel, carried, upgrades, NO_JOBS, research), style, random, random);
 }
@@ -725,6 +683,7 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
   let lostInSlag = 0;
   const overloadMs: number[] = [];
   const fullest: number[] = [];
+  let jets = 0;
   const bossRound = roundCount(outbreak) - 1;
   while (!isDefeated(state) && !isWon(state) && time < LIMIT_MS) {
     if (time - thought >= THINK_MS) {
@@ -759,6 +718,7 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
       if (event.type === 'enemyEscaped' && event.kind === boss) bossEscaped = true;
       if (event.type === 'flightLanded' && event.crushed) crushed++;
       if (event.type === 'meltStarted') melted++;
+      if (event.type === 'jetShot') jets++;
       if ((event.type === 'cellMolten' || event.type === 'spitLanded') && event.lost) lostInSlag++;
     }
     const { index } = state.round;
@@ -795,5 +755,6 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
     lostInSlag,
     overloadMs,
     fullest,
+    jets,
   };
 }

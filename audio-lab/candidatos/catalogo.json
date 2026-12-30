@@ -810,6 +810,89 @@
       ]
     },
     {
+      "id": "cucumberSquirt",
+      "about": "El pepinillo del diablo suelta su chorro (T-118): el tapon que salta y el agua que sale a presion (dos variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.36,
+        "maxVoices": 3,
+        "minGapMs": 70,
+        "burst": 2,
+        "pitchJitter": 1.4,
+        "variants": 2
+      },
+      "pick": [
+        {
+          "url": "audio/cucumberSquirt-1",
+          "source": "Kenney Interface Sounds: `drop_002.ogg` (velocidad 1.25, -2 dB) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 120-330 ms, -9 dB) + Kenney Impact Sounds: `footstep_grass_003.ogg` (recortado 0-160 ms, -10 dB, +20 ms)",
+          "seconds": 0.205
+        },
+        {
+          "url": "audio/cucumberSquirt-2",
+          "source": "Kenney Interface Sounds: `drop_002.ogg` (velocidad 1.12, -2 dB) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 300-530 ms, -9 dB) + Kenney Impact Sounds: `footstep_grass_001.ogg` (recortado 0-160 ms, -10 dB, +20 ms)",
+          "seconds": 0.226
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/cucumberSquirt/1",
+          "source": "Kenney Sci-Fi Sounds: `slime_000.ogg` (recortado 0-260 ms, velocidad 1.5, sin agudos por encima de 3600 Hz) + jsfxr: receta `fireShot` (-12 dB)",
+          "seconds": 0.142,
+          "recipes": [
+            {
+              "name": "fireShot",
+              "code": "7BMHBGL5s2me7ev5uCX5C2AVTsaXGyeGxB9VK95HRaWQSHuaqywT99v9n9SJQfyF1qGLEkfq4rvggcsV4RzPxqoJxn3eecVRNDME2n8Z56cZKotTo3cHiGPZ1"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/cucumberSquirt/2",
+          "source": "Kenney Interface Sounds: `pluck_002.ogg` (velocidad 0.9, sin agudos por encima de 3000 Hz) + Kenney RPG Audio: `cloth1.ogg` (velocidad 1.6, -8 dB, +20 ms)",
+          "seconds": 0.395,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "jetHit",
+      "about": "El chorro da en lo que vuela (T-118): un chapoteo con las semillas que rebotan (dos variantes)",
+      "spec": {
+        "bus": "world",
+        "volume": 0.42,
+        "maxVoices": 3,
+        "minGapMs": 70,
+        "burst": 2,
+        "pitchJitter": 1.2,
+        "variants": 2
+      },
+      "pick": [
+        {
+          "url": "audio/jetHit-1",
+          "source": "Kenney Impact Sounds: `impactSoft_medium_001.ogg` (velocidad 1.2) + Kenney Interface Sounds: `drop_004.ogg` (velocidad 1.1, -7 dB, +10 ms) + Kenney Impact Sounds: `impactWood_light_001.ogg` (velocidad 1.5, -12 dB, +45 ms)",
+          "seconds": 0.268
+        },
+        {
+          "url": "audio/jetHit-2",
+          "source": "Kenney Impact Sounds: `impactSoft_medium_003.ogg` (velocidad 1.2) + Kenney Interface Sounds: `drop_004.ogg` (-7 dB, +10 ms) + Kenney Impact Sounds: `impactWood_light_003.ogg` (velocidad 1.5, -12 dB, +55 ms)",
+          "seconds": 0.294
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/jetHit/1",
+          "source": "Kenney Sci-Fi Sounds: `slime_000.ogg` (recortado 0-300 ms, velocidad 1.25, -3 dB) + Kenney Impact Sounds: `impactGeneric_light_001.ogg` (-5 dB)",
+          "seconds": 0.226,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/jetHit/2",
+          "source": "Kenney Impact Sounds: `impactPunch_medium_002.ogg` (velocidad 1.25, sin agudos por encima de 3200 Hz) + Kenney Impact Sounds: `footstep_snow_002.ogg` (recortado 0-200 ms, -8 dB, +15 ms)",
+          "seconds": 0.284,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "plantDestroyed",
       "about": "Una planta o una mina se rompen a mordiscos: golpe sordo y hojas",
       "spec": {
@@ -2515,6 +2598,54 @@
           "source": "Kenney Impact Sounds: `impactGeneric_light_002.ogg` (velocidad 0.7) + Kenney Impact Sounds: `impactSoft_heavy_002.ogg` (-4 dB)",
           "seconds": 0.569,
           "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "dropperFall",
+      "about": "Cae Dropper (T-118): el pop, las alas que se paran y las tuercas de su saco por el suelo",
+      "spec": {
+        "bus": "world",
+        "volume": 0.5,
+        "maxVoices": 2,
+        "minGapMs": 120,
+        "burst": 2,
+        "pitchJitter": 1,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/dropperFall",
+          "source": "jsfxr: receta `pixelPop` (-5 dB) + jsfxr: receta `buzz` (recortado 0-420 ms, velocidad 0.5, sin agudos por encima de 1200 Hz, -8 dB) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (velocidad 0.9, -3 dB, +220 ms) + Kenney Impact Sounds: `impactMetal_light_003.ogg` (velocidad 1.1, -6 dB, +310 ms) + Kenney Impact Sounds: `impactMetal_light_002.ogg` (velocidad 1.25, -9 dB, +420 ms)",
+          "seconds": 0.615
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/dropperFall/1",
+          "source": "jsfxr: receta `pixelPop` (-5 dB) + jsfxr: receta `fallWhistle` (velocidad 1.2, -12 dB, +30 ms) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (-3 dB, +260 ms) + Kenney Impact Sounds: `impactTin_medium_004.ogg` (velocidad 1.2, -8 dB, +380 ms)",
+          "seconds": 0.965,
+          "recipes": [
+            {
+              "name": "pixelPop",
+              "code": "11111BFZ5ubeaLKrbyeLhTNmAys76iHMQEJ5xMU8QWT3SMRZzG9N1mZN1hN3ef1KJy2YStPNmioMSGaKogbYGQ93H6wctYjbySCfbEGxJYKmBvddVAWVVN3R"
+            },
+            {
+              "name": "fallWhistle",
+              "code": "6GynYVDwWH8v4o4Rm7pJRoLLHqYKxuCEvudh6hMhqWFJKuQGypcj2PKdWNNxhC8xuUArk7caSyNhWKzs5ac7DP4khhg8nCMjtfdRYX5nSyipA1SKE6o9R3LC7"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/dropperFall/2",
+          "source": "jsfxr: receta `pixelPop` (-5 dB) + Kenney RPG Audio: `handleCoins.ogg` (recortado 0-520 ms, velocidad 0.7, sin agudos por encima de 3400 Hz, +200 ms)",
+          "seconds": 0.918,
+          "recipes": [
+            {
+              "name": "pixelPop",
+              "code": "11111BFZ5ubeaLKrbyeLhTNmAys76iHMQEJ5xMU8QWT3SMRZzG9N1mZN1hN3ef1KJy2YStPNmioMSGaKogbYGQ93H6wctYjbySCfbEGxJYKmBvddVAWVVN3R"
+            }
+          ]
         }
       ]
     },

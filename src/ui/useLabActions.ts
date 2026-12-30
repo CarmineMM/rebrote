@@ -1,6 +1,6 @@
 /**
  * Lo que el jugador hace en el Laboratorio de Patty, en el Taller de Ada y en el Refugio (`useLabActions`). Fabricar y
- * mejorar inventos, llevarlos o dejarlos y subir el nivel base (T-022, T-023); mejorar los artilugios (T-073) y fabricar y
+ * mejorar inventos, llevarlos o dejarlos y subir el nivel base (T-022, T-023) o el de la antiaerea (T-118); mejorar los artilugios (T-073) y fabricar y
  * mejorar los ingenios (T-081); ampliar el
  * sitio, montar puestos, mover a la gente y recoger el cesto (T-075); ver lo nuevo y enviar a alguien a otro refugio
  * (T-076); investigar en la mesa de Patty y Ada (T-083) y mejorar alli el Tirachinas (T-113). Cada accion lee y escribe el progreso del jugador en
@@ -20,6 +20,8 @@ export interface LabActions extends RefugeActions {
   readonly upgradePower: (id: InventionId) => boolean;
   /** Vivero (T-023): un paso mas de nivel base de la disparadora; true si se pudo. */
   readonly buyBaseLevel: () => boolean;
+  /** Laboratorio de Patty (T-118): sube un nivel la antiaerea; true si se pudo. */
+  readonly upgradeAntiair: () => boolean;
   /** Llevar o dejar un invento o un ingenio en el siguiente brote (T-022, T-04, T-081). */
   readonly toggleCarried: (id: PowerId) => void;
   /** Taller de Ada (T-073): un paso mas de una mejora, pagado con engranajes; true si se pudo. */
@@ -45,6 +47,7 @@ export function useLabActions(setProgress: (progress: Progress) => void): LabAct
       buyPower: (id) => apply(playerProgress.buyPower(id)),
       upgradePower: (id) => apply(playerProgress.upgradePower(id)),
       buyBaseLevel: () => apply(playerProgress.buyBaseLevel()),
+      upgradeAntiair: () => apply(playerProgress.upgradeAntiair()),
       toggleCarried: (id) => void apply(playerProgress.toggleCarried(id)),
       buyUpgrade: (id) => apply(playerProgress.buyUpgrade(id)),
       buildDevice: (id) => apply(playerProgress.buildDevice(id)),

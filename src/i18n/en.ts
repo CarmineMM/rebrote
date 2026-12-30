@@ -283,7 +283,7 @@ export const en: Dictionary = {
 
   hud: {
     cards: 'Cards',
-    cardNames: { shooter: 'Shooter', fire: 'Fire', ice: 'Ice', shield: 'Shield', crossbow: 'Crossbow', slingshot: 'Slingshot' },
+    cardNames: { shooter: 'Shooter', fire: 'Fire', ice: 'Ice', shield: 'Shield', crossbow: 'Crossbow', slingshot: 'Slingshot', antiair: 'Cucumber' },
     cardHelp: {
       shooter: 'Plant a shooter',
       fire: 'Fire: on an empty tile, a mine that explodes',
@@ -294,6 +294,7 @@ export const en: Dictionary = {
       shieldInfuse: 'Shield: on an empty tile, a sturdy wall that blocks shots; on a shooter, it infuses it (one shield per barrel)',
       crossbow: 'Crossbow: set it up on an empty tile; its bolt pierces the row',
       slingshot: 'Slingshot: set it up behind something, on an empty tile; its pods fly over everything',
+      antiair: 'Squirting cucumber: plant it on an empty tile; it only hits what flies, in its lane and the two beside it',
     },
     iceNoSlow: "Ice doesn't slow anyone here",
     noFunds: 'Not enough coins',
@@ -345,6 +346,7 @@ export const en: Dictionary = {
       shield: 'shield|shields|wall|walls|gate',
       crossbow: 'crossbow|crossbows|bolt|bolts',
       slingshot: 'Slingshot',
+      antiair: 'cucumber|cucumbers',
       mine: 'mine|mines',
       not: 'her shield',
     },
@@ -517,6 +519,9 @@ export const en: Dictionary = {
     wallAria: 'Wall',
     crossbow: 'Crossbow',
     slingshot: 'Slingshot',
+    antiair: 'Squirting cucumber',
+    antiairStats: (level, damage) => `Level ${level} · Damage ${damage}`,
+    antiairOnly: 'It only hits what flies',
     dismantle: 'Dismantle',
     dismantleConfirm: 'Dismantle?',
     dismantleTitle: (refund) => `Dismantle: get ${refund} back, half of what you spent`,
@@ -581,6 +586,7 @@ export const en: Dictionary = {
       uproot: 'Uproot',
       crossbow: 'Crossbow',
       slingshot: 'Slingshot',
+      antiair: 'Cucumber',
       relocate: 'Replant',
       grenade: 'Grenade',
       iceWall: 'Ice wall',
@@ -642,6 +648,10 @@ export const en: Dictionary = {
       slingshot: {
         setUp: 'Set up the slingshot behind something',
         lob: "It lobs over the top, but can't hit what's up close",
+      },
+      antiair: {
+        sow: 'Plant the cucumber: it only hits what flies!',
+        lanes: 'It covers its lane and the two beside it',
       },
       relocate: {
         pick: 'Tap “Replant”, on the left',
@@ -1083,6 +1093,14 @@ export const en: Dictionary = {
     maxedForNow: 'Max for now',
     needsResearch: (level) => `To go past level ${level}, research it at Patty and Ada's table.`,
     upgraded: (level) => `Base level ${level}!`,
+    antiair: {
+      name: 'Squirting cucumber',
+      about: 'It has a level of its own: every one you plant in a new game starts at it. It only hits what flies.',
+      level: (level, max) => `Level ${level} of ${max}`,
+      stats: (damage, time) => `Damage ${damage} · one shot every ${time}`,
+      next: (damage) => `Damage ${damage}`,
+      upgraded: (level) => `Level ${level}!`,
+    },
   },
 
   research: {
@@ -1370,6 +1388,7 @@ export const en: Dictionary = {
     infuseLater: 'Infuse: not yet',
     infuseFrom: (round) => `Infuse: from round ${round}`,
     hasElement: { fire: 'Already has fire', ice: 'Already has ice', shield: 'Already has a shield' },
+    antiairNoInfuse: "The cucumber can't be infused",
     infuse: (price) => `Infuse: ${price}`,
     noFunds: 'Not enough coins',
     fuse: (cannons) => `Fuse: ${cannons} barrels`,
@@ -1568,8 +1587,8 @@ export const en: Dictionary = {
       payloadFall: 'Falls for',
       payloadFallNote: 'it lands on its tile: move the plant and it misses',
       outOfReach: 'Can be hit by',
-      outOfReachValue: 'Nothing you have',
-      outOfReachNote: 'only something that shoots upward would reach it',
+      outOfReachValue: 'Only what shoots upward',
+      outOfReachNote: 'seeds and bolts pass right under it',
       leaves: 'When it leaves',
       leavesValue: 'Takes no lives',
       leavesNote: 'and gives no coins',
@@ -1740,7 +1759,7 @@ export const en: Dictionary = {
       hidden: 'Hidden: plants can’t see it',
       revealed: 'Spotted',
       airborne: 'In the air: shots miss it',
-      flying: 'Flying: nothing reaches it',
+      flying: 'Flying above the bullets',
       loadLeft: (count) => (count === 1 ? '1 payload left' : `${count} payloads left`),
       crouching: 'About to hop!',
       asleep: "Asleep: it can't be beaten",
@@ -1798,6 +1817,16 @@ export const en: Dictionary = {
         shield: 'Lasts twice as long, and enemy shots stop at it: they never reach what is behind. It lobs just as hard as without the shield.',
       },
       levels: (fork, vine) => `Fork level ${fork} · Vine level ${vine}`,
+    },
+    antiair: {
+      title: 'Squirting cucumber',
+      subtitle: 'Anti-air plant',
+      about: 'It only hits what flies: it squirts a jet of seeds that nothing can stop. It does nothing to what walks or jumps.',
+      rangeValue: 'Its lane and the ones beside it',
+      rangeNote: 'all the way across, even what already went past it',
+      targets: 'Hits',
+      targetsValue: 'Only what flies',
+      fromLab: "Its level, from Patty's Lab",
     },
     iceWall: {
       title: 'Ice wall',

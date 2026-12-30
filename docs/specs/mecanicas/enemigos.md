@@ -106,9 +106,9 @@ Decisiones DR-01 a DR-04 cerradas por Carmine (DR-01, el 23 dic 2026; las demás
 | 150 | 9 | 165 y 9,9 | 0,7 casillas/s | 3 | 1,2 s | 25 |
 
 - **Volar no es saltar.** Quien salta (Creeper, Brain, Skipper, Melissa) está arriba un momento y cae (`isAirborne`). Quien vuela vive arriba (`flies`). Son dos reglas; lo que tienen en común es que están fuera de alcance (`isOutOfReach`).
-- **Nada la alcanza, por ahora:** ni semillas, ni virotes, ni la quemadura, ni el hielo, ni las minas, ni la granada, ni la rueda, ni los abrojos, ni el Tirachinas (este, hasta T-126). Las disparadoras no le apuntan y lo que va a otro le pasa por debajo.
+- **Solo la alcanza el pepinillo del diablo (T-118, `plantas.md`).** Al caer gira, suelta sus tuercas por el suelo y deja su moneda. Nada más le da: ni semillas, ni virotes, ni la quemadura, ni el hielo, ni las minas, ni la granada, ni la rueda, ni los abrojos, ni el Tirachinas (este, hasta T-126). Las disparadoras no le apuntan y lo que va a otro le pasa por debajo.
 - **Nada la para:** ni muros, ni puertas, ni el muro de hielo, que tampoco la empuja. No se pone a cubierto detrás de un Brick ni da cobertura.
-- **Suelta una carga** al pasar por el centro de una casilla con algo que dispara (disparadora, ballesta o Tirachinas): una por casilla y tres como mucho. Sobre minas, muros y casillas vacías no suelta nada.
+- **Suelta una carga** al pasar por el centro de una casilla con algo que dispara (disparadora, ballesta o Tirachinas): una por casilla y tres como mucho. Sobre minas, muros, pepinillos y casillas vacías no suelta nada.
 - **La carga cae en la casilla, no en la planta.** Si al llegar no hay nada (se recolocó, se arrancó o se fusionó), falla. Si hay otra cosa sembrada, le da a esa; una mina destruida así no explota. Dos cargas en la misma casilla caen las dos. La que ya va por el aire cae aunque la ronda acabe.
 - **Se va sola,** por arriba, al soltar la tercera o al llegar al final. No quita vidas, no da monedas y deja de contar para la ronda: así la ronda nunca espera a alguien a quien nada derriba.
 - **Cuentas:** ocupa sitio en el tope de 60 enemigos, y la sobrecarga la acelera, pero no llena su barra, porque no pisa el césped.

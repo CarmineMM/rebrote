@@ -1,16 +1,18 @@
 /**
  * Panel de nivel de la planta seleccionada (T-003, `LevelPanel`): su medallita y nivel, lo que suma ese nivel, el boton
  * para subir con su precio ("x3 = 225" con varios canones) y, desde T-046, el de arrancar, que pide un segundo toque. Los
- * artilugios (T-064, T-111) dicen el nivel de sus dos mejoras y se desmontan con el mismo boton.
+ * artilugios (T-064, T-111) dicen el nivel de sus dos mejoras y se desmontan con el mismo boton. La antiaerea (T-118) dice su nivel, que no
+ * sube en la partida, y que solo alcanza a lo que vuela.
  * Flota junto a la planta (`levelPanelPlace.ts`).
  *
  * Si el siguiente nivel da premio (5, 10, 15 y 20), lo anuncia en dorado con lo que suma. Dormida por Blaster (T-110), dice lo que le
  * queda y que subirla de nivel la despierta.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { antiairDamage } from '../game/core/antiair';
 import { isMilestoneLevel, levelBonus, levelStepBonus } from '../game/core/plants';
 import { EventBus, GameEvents, type LevelUpPanel, type PlantPanel } from '../game/EventBus';
-import { formatHpBonus, formatPercent } from '../i18n';
+import { formatHpBonus, formatNumber, formatPercent } from '../i18n';
 import { CardIcon } from './Card';
 import { placeLevelPanel, type PanelPlace } from './levelPanelPlace';
 import { useText } from './useText';
@@ -91,6 +93,9 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
   const wall = panel.subject === 'wall';
   // Un artilugio (T-064, T-111): no sube de nivel y se desmonta en vez de arrancarse (BA-04).
   const gadget = panel.subject === 'crossbow' || panel.subject === 'slingshot' ? panel.subject : null;
+  // La antiaerea (T-118) es una planta: se arranca, pero no sube.
+  const antiair = panel.subject === 'antiair';
+  const named = gadget ?? (antiair ? 'antiair' : null);
   const remove = gadget
     ? { label: t.level.dismantle, ask: t.level.dismantleConfirm, again: t.level.dismantleAgain, title: t.level.dismantleTitle }
     : { label: t.level.uproot, ask: t.level.uprootConfirm, again: t.level.uprootAgain, title: t.level.uprootTitle };
@@ -101,13 +106,13 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
       className={`level-panel is-${place?.side ?? 'above'}${levelUp ? '' : ' is-uproot-only'}`}
       style={style}
       role="group"
-      aria-label={wall ? t.level.wallAria : gadget ? t.level[gadget] : t.level.aria(level)}
+      aria-label={wall ? t.level.wallAria : named ? t.level[named] : t.level.aria(level)}
     >
       <div className="level-panel-title">
-        {wall || gadget ? (
+        {wall || named ? (
           <>
-            <CardIcon card={gadget ?? 'shield'} />
-            <span>{gadget ? t.level[gadget] : t.level.wall}</span>
+            <CardIcon card={named ?? 'shield'} />
+            <span>{named ? t.level[named] : t.level.wall}</span>
           </>
         ) : (
           <>
@@ -122,8 +127,15 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
           </>
         )}
       </div>
-      {panel.napSeconds !== null && <p className="level-panel-nap">{t.level.napping(panel.napSeconds, levelUp?.affordable === true && levelUp.cost !== null, gadget === 'slingshot')}</p>}
+      {panel.napSeconds !== null && <p className="level-panel-nap">{t.level.napping(panel.napSeconds, levelUp?.affordable === true && levelUp.cost !== null, gadget === 'slingshot' || antiair)}</p>}
       {levelUp && <LevelUpPart level={level} levelUp={levelUp} />}
+      {antiair && (
+        <p className="level-panel-stats">
+          {t.level.antiairStats(level, formatNumber(Math.round(antiairDamage(level))))}
+          <br />
+          {t.level.antiairOnly}
+        </p>
+      )}
       {gadget && panel.upgradeLevels && <p className="level-panel-stats">{t.info[gadget].levels(...panel.upgradeLevels)}</p>}
       {uproot !== null && (
         <button

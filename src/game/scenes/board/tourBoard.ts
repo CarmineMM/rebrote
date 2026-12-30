@@ -7,9 +7,11 @@
  */
 import type * as Phaser from 'phaser';
 import { BOARD, SLINGSHOT, ICE_WALL, MINE } from '../../config/balance';
+import { antiairLanes } from '../../core/antiair';
 import { cellCenter, type Cell } from '../../core/board';
 import type { MatchState } from '../../core/match';
 import type { ElementType } from '../../core/plants';
+import { isUnlocked } from '../../core/unlocks';
 import { grenadeAt, iceWallCellsIn, powerLevel } from '../../core/powers';
 import { caltropsCells } from '../../core/devices';
 import type { PagePoint, TourArt, TourBoard, TourSpot } from '../../EventBus';
@@ -51,6 +53,7 @@ export function tourArtOf(scene: Phaser.Scene, match: MatchState): TourArt {
     spitter: cutout({ kind: 'enemy', enemy: 'spitter', level: 1, enraged: false, hasted: false }),
     worm: cutout({ kind: 'enemy', enemy: 'worm', level: 1, enraged: false, hasted: false }),
   };
+  if (isUnlocked(match, 'antiair')) art.dropper = cutout({ kind: 'enemy', enemy: 'dropper', level: 1, enraged: false, hasted: false });
   // El suelo de los dibujos: el CSS pinta el del jardin; otro escenario manda el suyo (T-054).
   const scenery = sceneryOf(match.outbreak);
   if (scenery.floor.id !== GARDEN_SCENERY.floor.id) art.ground = tourGroundUrl(scenery.floor);
@@ -115,6 +118,12 @@ export function tourBoardOf(match: MatchState, page: TourPage): TourBoard {
     const { lane, col } = cells.slingshot;
     spots.slingshot = plantSpot(page, cells.slingshot);
     areas.slingshotLane = boardArea(page, Math.min(BOARD.columns - 1, col + 0.5 + SLINGSHOT.minRange), BOARD.columns, lane, lane + 1);
+  }
+  // T-118: la antiaerea y los carriles que cubre, enteros.
+  if (cells.antiair) {
+    const lanes = antiairLanes(cells.antiair.lane);
+    spots.antiair = plantSpot(page, cells.antiair);
+    areas.antiairLanes = boardArea(page, 0, BOARD.columns, lanes[0], lanes[lanes.length - 1] + 1);
   }
   areas.exit = boardArea(page, LOOK.tourSpot.exitFromX, 0, 0, BOARD.lanes);
   return { spots, areas };

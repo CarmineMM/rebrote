@@ -2,7 +2,7 @@
  * Marcas sobre el tablero que comparten las cartas (sembrar, infundir) y el arrastre para fusionar:
  * casillas, areas y el rotulo que cuenta que pasara al soltar. Las reglas las decide core; aqui solo se pinta.
  *
- * Contiene la casilla (`drawCell`), el area circular en perspectiva (`drawArea`, `areaSize`) y el rotulo de lo que
+ * Contiene la casilla (`drawCell`), los carriles enteros (`drawLanes`), el area circular en perspectiva (`drawArea`, `areaSize`) y el rotulo de lo que
  * pasara al soltar (`BoardLabel`, `LABEL_TONES`).
  */
 import * as Phaser from 'phaser';
@@ -24,6 +24,11 @@ export function drawCell(graphics: Phaser.GameObjects.Graphics, cell: Cell, colo
     fillAlpha,
     lineWidth,
   );
+}
+
+/** Pinta en perspectiva los carriles de `from` a `to` (sin este), enteros: lo que cubre la antiaerea (T-118). */
+export function drawLanes(graphics: Phaser.GameObjects.Graphics, from: number, to: number, columns: number, color: number, fillAlpha: number, lineWidth: number): void {
+  drawBoardPolygon(graphics, [{ x: 0, y: from }, { x: columns, y: from }, { x: columns, y: to }, { x: 0, y: to }], color, fillAlpha, lineWidth);
 }
 
 /** Pinta en perspectiva un circulo del tablero (`radius` en casillas): el alcance de una mina, por ejemplo. */

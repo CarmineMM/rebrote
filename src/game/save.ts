@@ -8,6 +8,7 @@
  * Sin almacen, se usa el del jugador activo (`profiles.store()`).
  */
 import { BOARD, CROSSBOW, ENEMIES, LIMITS, LIVES, SLINGSHOT } from './config/balance';
+import { antiairMaxHp, isJetList } from './core/antiair';
 import { isMatchCards } from './core/cards';
 import type { Burn, Enemy, Hop, Jump, Recital, Slow, Statue } from './core/combat';
 import { isStatusEffect } from './core/immunity';
@@ -93,8 +94,9 @@ export const SAVE_KEY = 'partida';
  * (`Slingshot` en `MatchState.plants`), sus vainas en vuelo (`MatchState.pods`) y sus mejoras (`Upgrades.fork`, `Upgrades.vine`).
  * La 45 (T-112), las cartas que lleva la partida (`MatchState.cards`). La 46 (T-117), las cargas que le quedan a Dropper
  * (`Enemy.load`) y las que caen (`MatchState.payloads`). La 47 (T-128), la vida de mas que da lo investigado a cada pieza (`extraHp`).
+ * La 48 (T-118), la antiaerea sembrada (`Antiair`), sus chorros en vuelo (`MatchState.jets`) y su nivel (`Upgrades.antiair`).
  */
-export const SAVE_VERSION = 47;
+export const SAVE_VERSION = 48;
 
 export interface SavedGame {
   readonly version: number;
@@ -294,6 +296,7 @@ function isSown(value: unknown): value is Sown {
   // La ballesta (T-064) y el Tirachinas (T-111): su vida, que no pasa de la entera, y su recarga. El segundo, ademas, su nivel y su elemento.
   if (value.kind === 'crossbow') return value.hp <= CROSSBOW.hp + ((value.extraHp as number | undefined) ?? 0) && isNumber(value.reloadMs);
   if (value.kind === 'slingshot') return isBaseLevel(value.level) && isNullOr(value.element, isElement) && value.hp <= slingshotMaxHp({ element: value.element as ElementType | null, extraHp: value.extraHp as number | undefined }) && isNumber(value.reloadMs);
+  if (value.kind === 'antiair') return value.hp <= antiairMaxHp({ extraHp: value.extraHp as number | undefined }) && isNumber(value.reloadMs);
   if (value.kind === 'ice') return isNumber(value.ms) && value.ms > 0 && isNumber(value.maxHp) && value.maxHp >= value.hp;
   if (value.kind !== 'shooter' || !isNumber(value.reloadMs) || !isInt(value.spent, 0) || !isRecord(value.shooter)) return false;
   const { shooter } = value;
@@ -466,6 +469,7 @@ export function isMatchState(value: unknown): value is MatchState {
     bolts.every(isBolt) &&
     Array.isArray(pods) &&
     pods.every(isPod) &&
+    isJetList(value.jets) &&
     Array.isArray(spits) &&
     spits.every((spit) => isProjectile(spit) && isEnemyKind(spit.by)) &&
     isPayloadList(value.payloads) &&

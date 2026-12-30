@@ -24,7 +24,7 @@ Hoy lo que está en el aire es alguien a mitad de un salto (Creeper, Brain, Skip
 | Traca | Sí | Sí |
 | Lo para un muro | Al caer | Nunca |
 
-**Por qué la antiaérea no tira a los que saltan (AE-04, propuesta):** así no cambia nada de los brotes 1 a 11. El 2, el 3 y el 4 los decide solo Carmine (regla 21).
+**Por qué la antiaérea no tira a los que saltan (AE-04, cerrada el 30 dic 2026):** así no cambia nada de los brotes 1 a 11. El 2, el 3 y el 4 los decide solo Carmine (regla 21).
 
 ## Dropper, la que suelta (T-117)
 
@@ -38,21 +38,47 @@ Hecha el 29 dic 2026: las reglas, como han quedado, en `mecanicas/enemigos.md`.
 
 ## La antiaérea: el pepinillo del diablo (T-118)
 
+Hecha el 30 dic 2026: las reglas, como han quedado, en `mecanicas/plantas.md`.
+
 Una planta de verdad, mediterránea, que dispara sus semillas a presión. Es de Patty.
 
 | Qué | Valor de partida |
 |---|---|
 | Precio | 150 monedas |
-| Daño | 80 en el nivel 1. Crece como el de la disparadora: 1905 en el 10 y 2438 en el 11 |
+| Daño | 1905 en el nivel 1 y 20.478 en el 10 (AE-05) |
 | Cadencia | Un tiro cada 1,2 s |
 | Alcance | Su carril y los dos de al lado, a todo lo ancho, también a la que ya pasó |
 | Vida | 300 |
 
-- **Nace con el nivel base** y se sube en la partida, como la disparadora.
+- **Tiene su propio nivel (AE-03, Carmine, 30 dic 2026):** del 1 al 10, permanente, en el Laboratorio de Patty y con semillas (69.000 en total, AE-06). Ni el nivel base la sube ni se sube en la partida. Primero iba a nacer con el nivel base.
+- **Ojo con las simulaciones de la spec 18:** se hicieron con la antiaérea en el nivel base, con 1905 de daño en el 10 y 2438 en el 11. La de ahora hace 1905 recién conseguida, igual que aquella en el nivel base 10; en el 11 y más pega algo menos hasta que se sube al 3. T-121 y T-123 repiten la prueba con la de verdad.
 - **Primero las tropas y las copias; Slammer, el último.** Si no, el jefe haría de escudo.
 - **Contra lo que va por el suelo no hace nada.** Es su precio, y su ficha lo dice.
-- **Ni se infunde ni se fusiona (AE-02, propuesta).** Una cosa nueva cada vez.
+- **Ni se infunde ni se fusiona (AE-02, cerrada).** Una cosa nueva cada vez.
 - **Con dos basta:** en los carriles 2 y 4 cubren los cinco.
+
+### Simulación
+
+`src/game/sim/antiair.sim.ts` (30 dic 2026): el bot de referencia de cada brote (`sim/reference.ts`), sin ella y con dos en los carriles 2 y 4 desde la ronda 4. 20 partidas por caso; entre paréntesis, lo que dura la pelea ganada con el jefe.
+
+| Brote | Sin ella | Con dos | Sembradas al llegar el jefe |
+|---|---|---|---|
+| 1, Creeper | 18 (55 s) | 18 (55 s) | 2 |
+| 2, Elk Cloner | 13 (92 s) | 11 (93 s) | 2 |
+| 3, Brain | 20 (30 s) | 19 (31 s) | 2 |
+| 4, Morris | 20 (72 s) | 20 (77 s) | 2 |
+| 5, Michelangelo | 0 | 0 | 0 |
+| 6, Melissa | 20 (86 s) | 20 (87 s) | 2 |
+| 7, Chernobyl | 20 (92 s) | 20 (92 s) | 0 |
+| 8, Code Red | 11 (136 s) | 8 (136 s) | 2 |
+| 9, Nimda | 16 (97 s) | 15 (93 s) | 1,9 |
+| 10, Sasser | 0 | 0 | 0,2 |
+| 11, Blaster | 0 | 0 | 0 |
+
+- **En los brotes 1 a 11 no dispara ni una vez:** no vuela nadie. Lo comprueba la simulación.
+- **Llevarla allí no ayuda y cuesta poco:** 300 monedas y dos casillas. En 20 partidas, de una a tres victorias menos en los brotes 2, 3, 8 y 9, y ninguna diferencia en los demás.
+- **Donde pone 0 sembradas, el dato no dice nada de ella:** en Chernobyl el bot evita las casillas que se van a fundir, y en Michelangelo, Sasser y Blaster casi nunca llega a sembrarla (los tres los pierde siempre, con ella y sin ella).
+- **Contra Dropper aún no hay partida que simular:** no sale en ningún brote. Lo miden T-121 y T-123.
 
 ## El paraguas (T-119)
 
@@ -112,4 +138,4 @@ Con estas son 8 cartas para 5 huecos (disparadora, fuego, hielo, escudo, ballest
 
 ## Decisiones
 
-DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es la libélula con un saco de tuercas y sus números son estos), AE-01 a AE-05 en T-118, PG-01 a PG-07 en T-119, TK-01 a TK-05 en T-120 y TI-10 y TI-11 en T-126.
+DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es la libélula con un saco de tuercas y sus números son estos), AE-01 a AE-06 en T-118 (cerradas), PG-01 a PG-07 en T-119, TK-01 a TK-05 en T-120 y TI-10 y TI-11 en T-126.

@@ -1,12 +1,13 @@
 /**
- * Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`): la disparadora con su nivel y lo
- * que cuesta subirla, el muro que se puede arrancar (T-046) o un artilugio (T-064, T-111), que no sube y se desmonta. Dice el
- * nivel de sus dos mejoras (T-073); dormida por Blaster (T-110), lo que le queda. Lo pinta React (`LevelPanel`); aqui se arma con las reglas de core y los
- * puntos de la pagina donde se apoya.
+ * Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`). La disparadora sale con su nivel y lo que cuesta
+ * subirla; el muro se puede arrancar (T-046); un artilugio (T-064, T-111) no sube y se desmonta, y dice el nivel de sus dos mejoras (T-073); la
+ * antiaerea (T-118) tampoco sube, dice el suyo y se arranca. Dormida por Blaster (T-110), lo que le queda. Lo pinta React (`LevelPanel`); aqui
+ * se arma con las reglas de core y los puntos de la pagina donde se apoya.
  */
+import { antiairLevel } from '../../core/antiair';
 import type { Cell } from '../../core/board';
 import { isGadget, type GadgetKind } from '../../core/gadgets';
-import { plantAt, sownAt, wallAt, type MatchState } from '../../core/match';
+import { antiairAt, plantAt, sownAt, wallAt, type MatchState } from '../../core/match';
 import { levelUpOffer, uprootRefund } from '../../core/sownActions';
 import { napLeft } from '../../core/nap';
 import { isUnlocked } from '../../core/unlocks';
@@ -23,24 +24,25 @@ const GADGET_UPGRADES: Readonly<Record<GadgetKind, readonly [UpgradeId, UpgradeI
 
 /**
  * Panel de lo sembrado en `cell`, con sus pies en pantalla en `foot`, o null si no lleva: una disparadora con algo que
- * hacer (subir o arrancar), un muro que se puede arrancar o un artilugio, que siempre lo abre (dice el nivel
- * de sus mejoras y, si ya se puede arrancar, trae "Desmontar", BA-04).
+ * hacer (subir o arrancar), un muro que se puede arrancar, o un artilugio o la antiaerea, que siempre lo abren (dicen su nivel
+ * o el de sus mejoras y, si ya se puede arrancar, trae "Desmontar", BA-04).
  */
 export function plantPanelOf(match: MatchState, cell: Cell, foot: ScreenPoint, toPage: (x: number, y: number) => PagePoint): PlantPanel | null {
   const plant = plantAt(match, cell);
   const sown = sownAt(match, cell);
   const gadget = isGadget(sown) ? sown.kind : null;
   const levelOf = (id: UpgradeId) => upgradeLevel(upgradeStep(match.upgrades, id));
+  const antiair = antiairAt(match, cell) !== null;
   const uproot = uprootRefund(match, cell);
   const offer = plant && isUnlocked(match, 'levelUp') ? levelUpOffer(match, cell) : null;
-  const open = plant ? offer !== null || uproot !== null : gadget !== null || (wallAt(match, cell) !== null && uproot !== null);
+  const open = plant ? offer !== null || uproot !== null : gadget !== null || antiair || (wallAt(match, cell) !== null && uproot !== null);
   if (!open) return null;
   const { cellWidth } = plantPlacement(cell);
-  const level = plant?.shooter.level ?? 1;
+  const level = antiair ? antiairLevel(match.upgrades) : (plant?.shooter.level ?? 1);
   const napMs = napLeft(sown);
   return {
     id: cellKey(cell),
-    subject: plant ? 'shooter' : (gadget ?? 'wall'),
+    subject: plant ? 'shooter' : antiair ? 'antiair' : (gadget ?? 'wall'),
     level,
     medalTier: plant && showsMedal(level) ? medalTier(level) : null,
     levelUp: offer && {

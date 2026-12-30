@@ -274,6 +274,7 @@ export function sownSpent(sown: Sown, upgrades: Upgrades): number | null {
   if (sown.kind === 'shooter') return sown.spent;
   if (sown.kind === 'crossbow') return crossbowCost(upgrades);
   if (sown.kind === 'slingshot') return slingshotSpent(sown);
+  if (sown.kind === 'antiair') return COSTS.antiair;
   return sown.kind === 'wall' ? COSTS.shield : null;
 }
 

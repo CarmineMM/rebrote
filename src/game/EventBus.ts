@@ -9,7 +9,7 @@ import type { DoorFight } from './core/doorFight';
 import type { StatusEffect } from './core/immunity';
 import type { OutbreakId } from './core/outbreaks';
 import type { ElementType } from './core/plants';
-import type { GadgetKind } from './core/gadgets';
+import type { SideKind } from './core/gadgets';
 import type { CarriedPower, PowerBlocker, PowerId } from './core/powers';
 import type { RebootFightStage } from './core/rebootFight';
 import type { PerchStage } from './core/roofFight';
@@ -238,6 +238,8 @@ export interface MatchRequest {
   upgrades?: Upgrades;
   /** Lleva el Tirachinas (T-111): lo tiene quien lo hizo en la mesa de investigacion (T-113). En desarrollo, `?tirachinas=`. */
   slingshot?: boolean;
+  /** Lleva la antiaerea aunque ningun brote vencido la ensene aun (T-118): solo en desarrollo, con `?antiaerea=`. */
+  antiair?: boolean;
   /** Las cartas que lleva la partida nueva (T-112, `matchCards`); sin ellas, todas. Una que se continua lleva las suyas. */
   cards?: readonly CardId[];
   /** Reparto del Refugio de la partida nueva (T-075): el de ahora; sin el, nadie trabaja. */
@@ -278,9 +280,9 @@ export interface LevelUpPanel {
 export interface PlantPanel {
   /** Casilla de la planta ("carril:columna"): cambia al seleccionar otra. */
   id: string;
-  /** Disparadora, muro (T-024) o un artilugio (T-064, T-111): estos no suben de nivel y se desmontan en vez de arrancarse. */
-  subject: 'shooter' | 'wall' | GadgetKind;
-  /** Nivel de la disparadora; 1 en un muro o un artilugio, que no suben. */
+  /** Disparadora, muro (T-024), un artilugio (T-064, T-111), que no sube de nivel y se desmonta en vez de arrancarse, o la antiaerea (T-118), que se arranca. */
+  subject: 'shooter' | 'wall' | SideKind;
+  /** Nivel de la disparadora o de la antiaerea, que en la partida no sube; 1 en un muro o un artilugio. */
   level: number;
   /** Tramo de color de la medallita (cambia cada 5 niveles), para pintar la misma en el panel; null en nivel 1, que no lleva. */
   medalTier: number | null;
@@ -590,13 +592,15 @@ export type TourSpotId =
   | 'crossbow'
   // El Tirachinas (T-111): donde montarlo, detras de algo, y el montado.
   | 'slingshotCell'
-  | 'slingshot';
+  | 'slingshot'
+  // La antiaerea sembrada (T-118).
+  | 'antiair';
 
 /**
  * Zonas del tablero que un tour ilumina con su contorno (T-013): el carril de una disparadora, el de la ballesta (T-064), el
- * de la rueda dentada (T-081) y el borde por donde se cuelan.
+ * de la rueda dentada (T-081), los tres de la antiaerea (T-118) y el borde por donde se cuelan.
  */
-export type TourAreaId = 'shooterLane' | 'crossbowLane' | 'slingshotLane' | 'wheelLane' | 'exit';
+export type TourAreaId = 'shooterLane' | 'crossbowLane' | 'slingshotLane' | 'wheelLane' | 'antiairLanes' | 'exit';
 
 /** Elipse en coordenadas de la pagina: centro y radios. */
 export interface TourSpot {
@@ -640,9 +644,9 @@ export type TourArtKey =
   | 'caltrops';
 /**
  * Los dibujos y, con un escenario de otro suelo (T-054), la franja del suelo de esos dibujos (`tourGroundUrl`): sin ella,
- * la del jardin, que pinta el CSS.
+ * la del jardin, que pinta el CSS. `dropper`, solo si la partida puede llevar la antiaerea (T-118).
  */
-export type TourArt = Record<TourArtKey, string> & { ground?: string };
+export type TourArt = Record<TourArtKey, string> & { ground?: string; dropper?: string };
 
 /** Jefe de cada brote recortado (data URL), por el nombre del brote (ver `routeArt`). Uno sin jefe aun (T-024) no viene. */
 export type RouteArt = Readonly<Partial<Record<OutbreakId, string>>>;
@@ -650,8 +654,8 @@ export type RouteArt = Readonly<Partial<Record<OutbreakId, string>>>;
 /** Foto de la disparadora recien sembrada (data URL) por nivel base, del 1 al maximo (T-023; ver `nurseryArt`). */
 export type NurseryArt = Readonly<Record<number, string>>;
 
-/** Foto (data URL) de la planta que queda con cada pasiva de la mesa (T-105), una fusionada y una infundida, las de vida (T-128) y del Tirachinas con sus mejoras (T-113). */
-export type ResearchArt = Readonly<Record<HealingAct | HpTrack | 'slingshot', string>>;
+/** Foto (data URL) de la planta que queda con cada pasiva de la mesa (T-105), una fusionada y una infundida, las de vida (T-128), del Tirachinas con sus mejoras (T-113) y de la antiaerea (T-118), para su ficha del Laboratorio. */
+export type ResearchArt = Readonly<Record<HealingAct | HpTrack | 'slingshot' | 'antiair', string>>;
 
 /** Ir a un sitio del Invernadero o volver al plano (T-074; ver `greenhouseVisit`). */
 export interface GreenhouseVisit {

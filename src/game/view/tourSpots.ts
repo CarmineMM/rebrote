@@ -7,7 +7,7 @@
  */
 import { BOARD } from '../config/balance';
 import type { Cell } from '../core/board';
-import { cardPlay, crossbowAt, mineAt, plantAt, slingshotAt, sownAt, wallAt, type MatchState } from '../core/match';
+import { antiairAt, cardPlay, crossbowAt, mineAt, plantAt, slingshotAt, sownAt, wallAt, type MatchState } from '../core/match';
 import { elementDragBlocker, elementInfusionTargets, fusionTargets } from '../core/sownActions';
 import type { ElementType, MineElement } from '../core/plants';
 import { iceWallCellsIn, relocateTargets } from '../core/powers';
@@ -51,6 +51,8 @@ export interface TourCells {
   slingshotCell: Cell | null;
   /** Un Tirachinas montado, para senalarlo con su carril. */
   slingshot: Cell | null;
+  /** Una antiaerea sembrada (T-118), para senalarla con los carriles que cubre. */
+  antiair: Cell | null;
   /** Donde echar a rodar la rueda dentada (T-081): la primera casilla del carril del centro; la rueda recorre el carril entero. */
   wheelCell: Cell;
   /** Donde tirar los abrojos (T-081): como el muro de hielo, una casilla con sus tres casillas libres, algo adelantada. */
@@ -149,6 +151,7 @@ export function tourCells(state: MatchState): TourCells {
     crossbow: firstCell(LEFT_TO_RIGHT, (cell) => crossbowAt(state, cell) !== null),
     slingshotCell: firstCell(LEFT_TO_RIGHT, sheltered) ?? firstCell(LEFT_TO_RIGHT, free),
     slingshot: firstCell(LEFT_TO_RIGHT, (cell) => slingshotAt(state, cell) !== null),
+    antiair: firstCell(LEFT_TO_RIGHT, (cell) => antiairAt(state, cell) !== null),
     wheelCell: { lane: lanesFromCenter()[0], col: 0 },
     caltropsCell: firstCell(POWER_COLUMNS, (cell) => caltropsCells(cell).every((c) => !caltropsTaken(state, c))),
   };

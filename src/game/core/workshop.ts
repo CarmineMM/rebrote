@@ -13,7 +13,7 @@
  * y para siempre y se llevan al brote como los inventos (`Wallet.carried`, IG-04). Desde 0.31.0 tienen niveles, del 1 al
  * `DEVICES.maxLevel`, que se pagan aqui tambien con engranajes (`upgradeDevice`).
  */
-import { CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, SLINGSHOT, WORKSHOP } from '../config/balance';
+import { ANTIAIR, CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, SLINGSHOT, WORKSHOP } from '../config/balance';
 import type { GadgetKind } from './gadgets';
 import { DEVICE_IDS, isLevelOf, type DeviceId, type PowerId } from './powers';
 import { carryLimit, type ResearchId } from './research';
@@ -25,11 +25,14 @@ export type WorkshopUpgradeId = 'cord' | 'bolt';
 /** Las del Tirachinas (T-111), la horquilla y la liana: se compran en la mesa de investigacion (T-113, `slingshotUpgrades.ts`). */
 export type SlingshotUpgradeId = 'fork' | 'vine';
 
-/** Las mejoras que hay. */
-export type UpgradeId = WorkshopUpgradeId | SlingshotUpgradeId;
+/** Las mejoras de los artilugios. */
+export type GadgetUpgradeId = WorkshopUpgradeId | SlingshotUpgradeId;
 
-/** De que artilugio es cada mejora, en el orden del Taller. Sin una, no compila. */
-const UPGRADE_GADGET: Record<UpgradeId, GadgetKind> = { cord: 'crossbow', bolt: 'crossbow', fork: 'slingshot', vine: 'slingshot' };
+/** Las mejoras que hay: las de los artilugios y el nivel de la antiaerea (T-118), que se sube en el Laboratorio de Patty (`antiairLevels.ts`). */
+export type UpgradeId = GadgetUpgradeId | 'antiair';
+
+/** De que es cada mejora, en el orden del Taller: de un artilugio o de la antiaerea. Sin una, no compila. */
+const UPGRADE_GADGET: Record<UpgradeId, GadgetKind | 'antiair'> = { cord: 'crossbow', bolt: 'crossbow', fork: 'slingshot', vine: 'slingshot', antiair: 'antiair' };
 
 export const UPGRADE_IDS = Object.keys(UPGRADE_GADGET) as readonly UpgradeId[];
 
@@ -37,15 +40,15 @@ export const UPGRADE_IDS = Object.keys(UPGRADE_GADGET) as readonly UpgradeId[];
 export const WORKSHOP_UPGRADE_IDS = Object.keys(WORKSHOP.prices) as readonly WorkshopUpgradeId[];
 
 /** Lo que da cada mejora sin comprar nada. */
-const PLAIN_VALUE: Record<UpgradeId, number> = { cord: CROSSBOW.fireIntervalMs, bolt: CROSSBOW.damage, fork: SLINGSHOT.damage, vine: SLINGSHOT.fireIntervalMs };
+const PLAIN_VALUE: Record<GadgetUpgradeId, number> = { cord: CROSSBOW.fireIntervalMs, bolt: CROSSBOW.damage, fork: SLINGSHOT.damage, vine: SLINGSHOT.fireIntervalMs };
 
 export function isUpgradeId(value: unknown): value is UpgradeId {
   return typeof value === 'string' && Object.hasOwn(UPGRADE_GADGET, value);
 }
 
 /** Las mejoras del artilugio `gadget`, en el orden del Taller. */
-export function upgradesOf(gadget: GadgetKind): UpgradeId[] {
-  return UPGRADE_IDS.filter((id) => UPGRADE_GADGET[id] === gadget);
+export function upgradesOf(gadget: GadgetKind): GadgetUpgradeId[] {
+  return UPGRADE_IDS.filter((id): id is GadgetUpgradeId => UPGRADE_GADGET[id] === gadget);
 }
 
 /** Pasos comprados de cada mejora; la que no sale, 0. Es parte del progreso permanente y se copia a la partida. */
@@ -60,9 +63,9 @@ export interface WorkshopWallet {
   readonly upgrades: Upgrades;
 }
 
-/** Cuantos pasos tiene la mejora `id` (5). */
+/** Cuantos pasos tiene la mejora `id`: 5, y la antiaerea, 9 (del nivel 1 al 10). */
 export function upgradeSteps(id: UpgradeId): number {
-  return WORKSHOP[id].length;
+  return id === 'antiair' ? ANTIAIR.maxLevel - 1 : WORKSHOP[id].length;
 }
 
 /** Pasos comprados de la mejora `id`: de 0 a los que tiene. */
@@ -96,7 +99,7 @@ export function upgradeStepCost(id: WorkshopUpgradeId, step: number): number {
 }
 
 /** Lo que da la mejora `id` en el paso `step`: la recarga en ms (la cuerda, la liana) o el dano (el virote, al primero; la horquilla, al blanco con el nivel base 1). En 0, la de siempre. */
-export function upgradeValue(id: UpgradeId, step: number): number {
+export function upgradeValue(id: GadgetUpgradeId, step: number): number {
   if (step <= 0) return PLAIN_VALUE[id];
   return WORKSHOP[id][Math.min(step, upgradeSteps(id)) - 1];
 }

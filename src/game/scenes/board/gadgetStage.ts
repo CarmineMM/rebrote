@@ -1,15 +1,17 @@
 /**
- * Los artilugios en la escena del tablero (T-111; la ballesta, antes en `BoardScene.ts`): `GadgetStage` lleva las vistas de los montados y lo que
- * lanzan, virotes y vainas.
+ * Los artilugios y la antiaerea en la escena del tablero (T-111, T-118; la ballesta, antes en `BoardScene.ts`): `GadgetStage` lleva las vistas de
+ * los que hay y lo que lanzan, virotes, vainas y chorros.
  *
- * Los pinta desde el estado (`CrossbowView`, `SlingshotView`, `PodView`), tambien al cargar la partida, y anima sus eventos; `carriedGadget` dice
- * como se ven en la mano. No decide nada: las reglas son de `core/gadgets.ts`, `core/slingshot.ts` y `core/pods.ts`.
+ * Los pinta desde el estado (`CrossbowView`, `SlingshotView`, `AntiairView`, `PodView`, `JetView`), tambien al cargar la partida, y anima sus
+ * eventos; `carriedGadget` dice como se ven en la mano. No decide nada: las reglas son de `core/gadgets.ts`, `core/slingshot.ts`, `core/pods.ts` y `core/antiair.ts`.
  */
 import type * as Phaser from 'phaser';
+import { ANTIAIR } from '../../config/balance';
+import { antiairTarget, type Antiair, type Jet } from '../../core/antiair';
 import type { Cell } from '../../core/board';
 import { boostedRate } from '../../core/boost';
 import type { CombatEvent } from '../../core/combatEvents';
-import { isGadget, type Gadget, type GadgetKind } from '../../core/gadgets';
+import { isSidePiece, type SideKind, type SidePiece } from '../../core/gadgets';
 import { sownAt, type MatchState } from '../../core/match';
 import { isCrowded } from '../../core/pods';
 import type { ElementType } from '../../core/plants';
@@ -18,8 +20,15 @@ import { slingshotStats, type Slingshot } from '../../core/slingshot';
 import type { Upgrades } from '../../core/workshop';
 import { BoltView } from '../../view/boltView';
 import { CrossbowView, carriedCrossbow } from '../../view/crossbowView';
+import { AntiairView, carriedCucumber, type AntiairNow } from '../../view/cucumber/antiairView';
+import { JetView } from '../../view/cucumber/jetView';
+import { CUCUMBER_SIZE } from '../../view/cucumber/kit';
+import { registerCucumberTextures } from '../../view/cucumber/textures';
 import type { Effects } from '../../view/effects';
+import type { EnemyView } from '../../view/enemyView';
 import type { CarriedLook } from '../../view/fusionDragView';
+import type { ScreenPoint } from '../../view/perspective';
+import { plantPlacement } from '../../view/plantView';
 import { PodView } from '../../view/podView';
 import { registerSlingshotTextures } from '../../view/slingshotTextures';
 import { SlingshotView, carriedSlingshot, type SlingshotNow } from '../../view/slingshotView';
@@ -27,15 +36,17 @@ import { CROSSBOW_SIZE } from '../../view/textures';
 import { SLINGSHOT_SIZE, slingshotLook } from '../../view/slingshotArt';
 import { cellKey, keyCell } from './state';
 
-type AnyGadgetView = CrossbowView | SlingshotView;
+type AnyGadgetView = CrossbowView | SlingshotView | AntiairView;
 
-/** Un artilugio en la mano (para montarlo o recolocarlo), con las mejoras de la partida y lo que lleve infundido. */
-export function carriedGadget(kind: GadgetKind, upgrades: Upgrades, element: ElementType | null = null): CarriedLook {
+/** Un artilugio o la antiaerea en la mano (para ponerlo o recolocarlo), con las mejoras de la partida y lo que lleve infundido. */
+export function carriedGadget(kind: SideKind, upgrades: Upgrades, element: ElementType | null = null): CarriedLook {
+  if (kind === 'antiair') return carriedCucumber();
   return kind === 'slingshot' ? carriedSlingshot(element, upgrades) : carriedCrossbow(upgrades);
 }
 
 /** Por donde pisa a lo ancho la textura de un artilugio en la mano, en fraccion de ella. */
-export function gadgetFootX(kind: GadgetKind): number {
+export function gadgetFootX(kind: SideKind): number {
+  if (kind === 'antiair') return CUCUMBER_SIZE.footX / CUCUMBER_SIZE.width;
   return kind === 'slingshot' ? SLINGSHOT_SIZE.footX / SLINGSHOT_SIZE.width : CROSSBOW_SIZE.footX / CROSSBOW_SIZE.width;
 }
 
@@ -44,23 +55,27 @@ export class GadgetStage {
   readonly views = new Map<string, AnyGadgetView>();
   private readonly bolts = new Map<number, BoltView>();
   private readonly pods = new Map<number, PodView>();
+  private readonly jets = new Map<number, JetView>();
 
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly fx: Effects,
     match: MatchState,
-    /** Al que alcanzan: se encoge. */
-    private readonly struck: (enemyId: number) => void,
+    /** La vista de un enemigo: el alcanzado se encoge, y a la que vuela la sigue el chorro. */
+    private readonly enemy: (enemyId: number) => EnemyView | undefined,
   ) {
     // Se pintan ya, no en mitad del ataque (T-060), y solo si la partida puede llevarlo.
     if (isUnlocked(match, 'slingshot')) registerSlingshotTextures(scene, slingshotLook(match.upgrades));
+    if (isUnlocked(match, 'antiair')) registerCucumberTextures(scene);
     match.plants.forEach((row, lane) =>
       row.forEach((sown, col) => {
-        if (isGadget(sown)) this.add(match, { lane, col }, sown, false);
+        if (isSidePiece(sown)) this.add(match, { lane, col }, sown, false);
       }),
     );
     match.bolts.forEach((bolt) => this.bolts.set(bolt.id, new BoltView(scene, fx, bolt, false, match.upgrades)));
     match.pods.forEach((pod) => this.pods.set(pod.id, new PodView(scene, fx, pod)));
+    // Al cargar la partida (o al recrear la escena) las vistas de los enemigos ya estan: el chorro sigue por donde iba.
+    match.jets.forEach((jet) => this.launch(jet));
   }
 
   at(cell: Cell): AnyGadgetView | undefined {
@@ -68,9 +83,11 @@ export class GadgetStage {
   }
 
   /** Monta la vista de `gadget`; con `sprout`, cae de golpe en su casilla. */
-  add(match: MatchState, cell: Cell, gadget: Gadget, sprout: boolean): void {
+  add(match: MatchState, cell: Cell, gadget: SidePiece, sprout: boolean): void {
     const view =
-      gadget.kind === 'slingshot'
+      gadget.kind === 'antiair'
+        ? new AntiairView(this.scene, this.fx, cell, gadget, sprout, this.antiairNow(match, cell, gadget))
+        : gadget.kind === 'slingshot'
         ? new SlingshotView(this.scene, this.fx, cell, gadget, sprout, this.now(match, cell, gadget), match.upgrades)
         : new CrossbowView(this.scene, this.fx, cell, gadget, sprout, match.upgrades);
     this.views.set(cellKey(cell), view);
@@ -87,11 +104,14 @@ export class GadgetStage {
   sync(match: MatchState): void {
     for (const bolt of match.bolts) this.bolts.get(bolt.id)?.sync(bolt);
     for (const pod of match.pods) this.pods.get(pod.id)?.sync(pod);
+    for (const jet of match.jets) this.jets.get(jet.id)?.sync(jet, this.bodyOf(jet.target));
     this.views.forEach((view, key) => {
       const cell = keyCell(key);
       const sown = sownAt(match, cell);
       if (view.kind === 'slingshot') {
         if (sown?.kind === 'slingshot') view.sync(sown, this.now(match, cell, sown));
+      } else if (view.kind === 'antiair') {
+        if (sown?.kind === 'antiair') view.sync(sown, this.antiairNow(match, cell, sown));
       } else if (sown?.kind === 'crossbow') {
         view.sync(sown);
       }
@@ -110,7 +130,7 @@ export class GadgetStage {
       }
       case 'boltHit':
         this.bolts.get(event.boltId)?.pierce(event.at, event.order);
-        this.struck(event.enemyId);
+        this.enemy(event.enemyId)?.hit();
         return true;
       case 'boltGone':
         this.bolts.get(event.boltId)?.vanish();
@@ -126,7 +146,20 @@ export class GadgetStage {
       case 'podBurst':
         this.pods.get(event.podId)?.burst(event.at);
         this.pods.delete(event.podId);
-        event.hits.forEach(({ enemyId }) => this.struck(enemyId));
+        event.hits.forEach(({ enemyId }) => this.enemy(enemyId)?.hit());
+        return true;
+      // La antiaerea (T-118): el fruto se exprime y el chorro sigue a la que vuela hasta que le da o se queda sin ella.
+      case 'jetShot':
+        this.launch(event.jet, match);
+        return true;
+      case 'jetHit':
+        this.jets.get(event.jetId)?.hit();
+        this.jets.delete(event.jetId);
+        this.enemy(event.enemyId)?.hit();
+        return true;
+      case 'jetLost':
+        this.jets.get(event.jetId)?.lost();
+        this.jets.delete(event.jetId);
         return true;
       default:
         return false;
@@ -134,8 +167,28 @@ export class GadgetStage {
   }
 
   /** Lo que tiene ficha bajo un punto de la pantalla. */
-  touched(x: number, y: number): Array<{ readonly target: { readonly kind: GadgetKind; readonly cell: Cell }; readonly footY: number }> {
+  touched(x: number, y: number): Array<{ readonly target: { readonly kind: SideKind; readonly cell: Cell }; readonly footY: number }> {
     return [...this.views].filter(([, view]) => view.contains(x, y)).map(([key, view]) => ({ target: { kind: view.kind, cell: keyCell(key) }, footY: view.foot().y }));
+  }
+
+  /** Sale un chorro de la boca de la suya hacia su blanco. Si ya no se ve a quien iba, no se pinta. */
+  private launch(jet: Jet, match?: MatchState): void {
+    const view = this.at(jet.from);
+    const to = this.bodyOf(jet.target);
+    if (view?.kind !== 'antiair' || !to) return;
+    const target = match?.enemies.find((e) => e.id === jet.target);
+    const mouth = view.shoot(to, (target?.lane ?? jet.from.lane) - jet.from.lane);
+    this.jets.set(jet.id, new JetView(this.scene, this.fx, jet, mouth, to, plantPlacement(jet.from).cellWidth));
+  }
+
+  /** El cuerpo de un enemigo que vuela, en pantalla. */
+  private bodyOf(enemyId: number): ScreenPoint | null {
+    return this.enemy(enemyId)?.reach?.() ?? null;
+  }
+
+  private antiairNow(match: MatchState, cell: Cell, antiair: Antiair): AntiairNow {
+    const target = antiairTarget(match.enemies, cell.lane);
+    return { intervalMs: ANTIAIR.fireIntervalMs / boostedRate(antiair, match.throttle), aim: target && this.bodyOf(target.id) };
   }
 
   private now(match: MatchState, cell: Cell, sling: Slingshot): SlingshotNow {

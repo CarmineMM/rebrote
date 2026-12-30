@@ -4,7 +4,7 @@
  */
 import { LIMITS } from '../../config/balance';
 import type { Cell } from '../../core/board';
-import { infusableAt, infusedElement, plantAt, sownAt, sownElement, wallAt, type MatchState, type Plant } from '../../core/match';
+import { antiairAt, cardElement, infusableAt, infusedElement, plantAt, sownAt, sownElement, wallAt, type CardId, type MatchState, type Plant, type Sown } from '../../core/match';
 import { elementInfusion, fusedPlant, fusionBlocker } from '../../core/sownActions';
 import { infuseFeature, unlockRound } from '../../core/unlocks';
 import { text } from '../../../i18n';
@@ -40,6 +40,8 @@ export function fuseNote(match: MatchState, from: Cell, to: Cell): DropNote | nu
  */
 export function infuseNote(match: MatchState, from: Cell, to: Cell): DropNote | null {
   const play = elementInfusion(match, from, to);
+  const never = antiairNote(match, to, sownAt(match, from));
+  if (never) return { state: 'blocked', lines: [never] };
   const labels = text().board;
   const extra = play.multiplier > 1 ? `×${play.multiplier} = ${play.cost}` : `${play.cost}`;
   const wall = wallAt(match, from) !== null;
@@ -57,4 +59,10 @@ export function infuseNote(match: MatchState, from: Cell, to: Cell): DropNote | 
     return blocked(labels.hasElement[(piece && infusedElement(piece)) ?? 'fire']);
   }
   return play.blocker === 'insufficient-funds' ? blocked(pay, labels.noFunds) : null;
+}
+
+/** Con un elemento (su carta, una mina o un muro) sobre una antiaerea: lo que dice el rotulo. Null si no hay ninguna o no es un elemento. */
+export function antiairNote(match: MatchState, cell: Cell, thing: CardId | Sown | null): LabelLine | null {
+  const element = typeof thing === 'string' ? cardElement(thing) : thing && sownElement(thing);
+  return element && antiairAt(match, cell) ? { text: text().board.antiairNoInfuse, tone: 'blocked' } : null;
 }

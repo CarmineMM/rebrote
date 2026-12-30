@@ -281,6 +281,36 @@ export function TourPicture({ id, art }: TourPictureProps) {
         </>
       );
       break;
+    // T-118: la carta del pepinillo vuela y brota de su monton de tierra.
+    case 'antiairSow':
+      scene = (
+        <>
+          {card('antiair', 'pic-fly')}
+          <span className="pic-mound" />
+          <span className="pic-art pic-at-mound pic-pop is-antiair">
+            <CardIcon card="antiair" />
+          </span>
+        </>
+      );
+      break;
+    // Los tres carriles que cubre; el chorro sube a la Dropper del de arriba y al gusano que pasa por el suyo ni lo mira.
+    case 'antiairLanes':
+      scene = (
+        <>
+          <span className="pic-cover is-a" />
+          <span className="pic-cover is-b" />
+          <span className="pic-cover is-c" />
+          <span className="pic-art pic-antiair is-antiair">
+            <CardIcon card="antiair" />
+          </span>
+          {worm('is-passing')}
+          <span className="pic-jet" />
+          <span className="pic-jet is-b" />
+          <span className="pic-jet is-c" />
+          {art?.dropper && <img className="pic-art pic-dropper" src={art.dropper} alt="" draggable={false} />}
+        </>
+      );
+      break;
     // Elegir las cartas (T-112): la disparadora sale de la bandeja, el Tirachinas cae en su hueco y, al final, las tres saludan.
     case 'cardOut':
     case 'cardIn':

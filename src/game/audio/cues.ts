@@ -21,6 +21,7 @@ import { sleeperOf } from '../core/statue';
 import type { Throttle } from '../core/throttle';
 import { hasTide } from '../core/tide';
 import { isRoofCue, roofCues } from './cuesBlaster';
+import { jetCue } from './cuesAntiair';
 import { payloadCue } from './cuesFlyers';
 import { podCues } from './cuesSlingshot';
 import { isPowerMilestone, type PowerId } from '../core/powers';
@@ -50,6 +51,7 @@ const CITY_SFX: Partial<Record<EnemyKind, CitySfx>> = {
   lid: { bite: 'lidBite', hit: 'lidHit', fall: 'lidFall' },
   sprayer: { shot: 'sprayerShot', splash: 'sprayerHit', fall: 'sprayerFall' },
   spotter: { fall: 'spotterFall' },
+  dropper: { fall: 'dropperFall' },
 };
 
 const citySfx = (kind: EnemyKind | undefined): CitySfx | undefined => (kind ? CITY_SFX[kind] : undefined);
@@ -140,6 +142,10 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
       case 'podLaunched':
       case 'podBurst':
         cues.push(...podCues(event));
+        break;
+      case 'jetShot':
+      case 'jetHit':
+        cues.push(jetCue(event));
         break;
       case 'hit': {
         const element = bulletElement.get(event.bulletId) ?? null;
@@ -577,19 +583,21 @@ export type ShopAction =
   | { readonly type: 'upgrade'; readonly id: PowerId; readonly level: number }
   /** Subir el nivel base de la disparadora (T-023) al nivel `level`. */
   | { readonly type: 'baseLevel'; readonly level: number }
+  /** Subir la antiaerea (T-118) al nivel `level`. */
+  | { readonly type: 'antiair'; readonly level: number }
   /** Investigar algo en la mesa de Patty y Ada (T-083): siempre suena a desbloqueo. */
   | { readonly type: 'research' };
 
 /**
  * Lo que suena en la tienda (T-022): comprar, un tintineo con ta-da; mejorar, un arpegio que sube; llegar a un nivel con
  * premio (5 y 10), el "¡ya lo tienes!" de los desbloqueos, como en las plantas. Subir el nivel base de la disparadora
- * (T-023) suena como mejorar un poder, y llegar al 5, el nivel con premio de las plantas, como un desbloqueo. Lo que no se
+ * (T-023) o el de la antiaerea (T-118) suena como mejorar un poder, y llegar a un nivel con premio de las plantas, como un desbloqueo. Lo que no se
  * pudo hacer no suena.
  */
 export function shopCue(action: ShopAction): SfxCue {
   if (action.type === 'buy') return centered('purchase');
   if (action.type === 'research') return centered('unlock');
-  if (action.type === 'baseLevel') return centered(isMilestoneLevel(action.level) ? 'unlock' : 'powerUpgrade');
+  if (action.type === 'baseLevel' || action.type === 'antiair') return centered(isMilestoneLevel(action.level) ? 'unlock' : 'powerUpgrade');
   return centered(isPowerMilestone(action.level) ? 'unlock' : 'powerUpgrade');
 }
 

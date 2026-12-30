@@ -10,6 +10,7 @@ import type { ResearchArt } from '../EventBus';
 import { crossbowLook } from './crossbowArt';
 import { portraitUrl } from './portrait';
 import { slingshotLook } from './slingshotArt';
+import { registerCucumberPhoto } from './cucumber/textures';
 import { registerSlingshotPhoto } from './slingshotTextures';
 import { registerCrossbowTextures } from './textures';
 
@@ -19,11 +20,13 @@ export function researchPortraits(scene: Phaser.Scene, upgrades: Upgrades): Rese
   registerSlingshotPhoto(scene, look);
   const crossbow = crossbowLook(upgrades);
   registerCrossbowTextures(scene, crossbow);
+  registerCucumberPhoto(scene);
   return {
     fuse: shooter(2, null),
     infuse: shooter(1, 'fire'),
     plantHp: shooter(1, null),
     gadgetHp: portraitUrl(scene, hasUpgrades(upgrades) ? { kind: 'crossbow', look: crossbow } : { kind: 'crossbow' }, { backdrop: false }),
+    antiair: portraitUrl(scene, { kind: 'antiair' }, { backdrop: false }),
     slingshot: portraitUrl(scene, { kind: 'slingshot', element: null, look }, { backdrop: false }),
   };
 }

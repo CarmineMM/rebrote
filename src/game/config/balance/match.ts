@@ -1,6 +1,7 @@
 /**
  * Numeros de la partida (T-059, regla 2): tablero, nivel y premios, costes, arrancar, moneda, velocidad, vidas y semillas.
  */
+import { ANTIAIR } from './antiair';
 import { CROSSBOW, SLINGSHOT } from './gadgets';
 
 /** Tamano del tablero en casillas. Donde y como se pinta en pantalla vive en src/game/view/layout.ts. */
@@ -36,6 +37,8 @@ export const COSTS = {
   crossbow: CROSSBOW.cost,
   /** El Tirachinas (T-111, TI-01): montarlo. Infundirlo cuesta lo suyo (`SLINGSHOT.infuseCost`), no el precio del elemento. */
   slingshot: SLINGSHOT.cost,
+  /** La antiaerea (T-118, AE-05): sembrarla. */
+  antiair: ANTIAIR.cost,
 } as const;
 
 /**

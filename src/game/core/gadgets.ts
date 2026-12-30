@@ -9,6 +9,7 @@
 import { BOARD, CROSSBOW } from '../config/balance';
 import type { Cell } from './board';
 import type { Boost } from './boost';
+import type { Antiair } from './antiair';
 import type { Plant } from './match';
 import { slingshotMaxHp, type Slingshot } from './slingshot';
 import { WORKSHOP_UPGRADE_IDS, setUpExtra, upgradeStep, upgradeValue, type Upgrades } from './workshop';
@@ -46,20 +47,34 @@ export interface Crossbow {
 /** Un artilugio montado: la ballesta o el Tirachinas. */
 export type Gadget = Crossbow | Slingshot;
 
-/** Lo que dispara: una disparadora o un artilugio. Todo lo que hay hoy en esta lista se puede dormir, impulsar y recolocar. */
-export type FiringPiece = Plant | Gadget;
+/** Lo que dispara: una disparadora, un artilugio o la antiaerea (T-118). Todo lo que hay hoy en esta lista se puede dormir, impulsar y recolocar. */
+export type FiringPiece = Plant | SidePiece;
+
+/** Lo que dispara sin ser una disparadora: ni se fusiona ni sube de nivel en la partida. */
+export type SidePiece = Gadget | Antiair;
+
+export type SideKind = SidePiece['kind'];
 
 /** ¿Es un artilugio lo que ocupa la casilla? */
 export function isGadget(sown: { readonly kind: string } | null | undefined): sown is Gadget {
   return isGadgetKind(sown?.kind);
 }
 
+/** ¿Es de lo que dispara sin ser una disparadora? Vale para lo sembrado y para su carta (`SideKind`). */
+export function isSideKind(kind: unknown): kind is SideKind {
+  return kind === 'antiair' || isGadgetKind(kind);
+}
+
+export function isSidePiece(sown: { readonly kind: string } | null | undefined): sown is SidePiece {
+  return isSideKind(sown?.kind);
+}
+
 /**
- * ¿Es una pieza que dispara? La disparadora y los artilugios (BA-07): cuentan para lo que crece la estatua dormida al vaciarse,
- * y el invento de recolocar las mueve.
+ * ¿Es una pieza que dispara? La disparadora, los artilugios (BA-07) y la antiaerea (T-118): el invento de recolocar las mueve, A toda marcha les
+ * vale y Blaster las duerme.
  */
 export function isFiringPiece(sown: { readonly kind: string } | null | undefined): sown is FiringPiece {
-  return sown?.kind === 'shooter' || isGadget(sown);
+  return sown?.kind === 'shooter' || isSidePiece(sown);
 }
 
 /** Ballesta recien montada: vida llena y lista para disparar en cuanto tenga a quien. */

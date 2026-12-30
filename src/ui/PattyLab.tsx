@@ -1,12 +1,15 @@
 /**
- * Laboratorio de Patty (T-036, `PattyLab`): los inventos y el vivero, siempre abiertos en el Invernadero; fabricar y
- * mejorar un invento (T-022) y subir el nivel base de la disparadora (T-023), que es tambien el del Tirachinas (0.42.0). `powerStats` resume lo que hace un invento
+ * Laboratorio de Patty (T-036, `PattyLab`): los inventos y el vivero, siempre abiertos en el Invernadero. Aqui se fabrica y se mejora un
+ * invento (T-022) y se sube el nivel base de la disparadora (T-023), que es tambien el del Tirachinas (0.42.0), y el de la antiaerea (T-118),
+ * que es solo suyo. `powerStats` resume lo que hace un invento
  * en cada nivel; `LevelLeaves` adorna el vivero. `BuyButton` y `CheerText` los comparte con el Taller de Ada (T-073).
  */
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { shopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
-import { POWER_LEVELS } from '../game/config/balance';
+import { ANTIAIR, POWER_LEVELS } from '../game/config/balance';
+import { antiairDamage, antiairLevel } from '../game/core/antiair';
+import { antiairBlocker, nextAntiairLevel } from '../game/core/antiairLevels';
 import { baseLevelBlocker, baseLevelReach, nextBaseStep } from '../game/core/baseLevel';
 import { carryLimit, isResearchTableOpen } from '../game/core/research';
 import { isMilestoneLevel, levelBonus, levelStepBonus } from '../game/core/plants';
@@ -63,7 +66,7 @@ export function LevelLeaves({
 }
 
 /** Lo ultimo que salio bien, para celebrarlo sobre su tarro o su lata: la clave cambia en cada compra y la animacion vuelve a empezar. */
-export interface Cheer<Id extends string = PowerId | 'plant'> {
+export interface Cheer<Id extends string = PowerId | 'plant' | 'antiair'> {
   readonly id: Id;
   readonly text: string;
   readonly key: number;
@@ -73,12 +76,16 @@ interface PattyLabProps {
   progress: Progress;
   /** La disparadora de cada nivel base, recortada por la escena (React no la pinta). Null hasta que llega. */
   art: NurseryArt | null;
+  /** Tiene ya la antiaerea (T-118): sin ella no sale su ficha. */
+  antiair: boolean;
   /** Fabrica el invento; true si se pudo (con las semillas que hay y sin tenerlo). */
   onBuy: (id: InventionId) => boolean;
   /** Mejora el invento un nivel; true si se pudo. */
   onUpgrade: (id: InventionId) => boolean;
   /** Sube un paso el nivel base de la disparadora; true si se pudo. */
   onBuyBaseLevel: () => boolean;
+  /** Sube un nivel la antiaerea (T-118); true si se pudo. */
+  onUpgradeAntiair: () => boolean;
 }
 
 /**
@@ -87,11 +94,11 @@ interface PattyLabProps {
  * plantilla. Arriba, los tres inventos, cada uno en un tarro con tapa de corcho donde brilla como una luciernaga, sobre
  * una balda, con su etiqueta de papel de estraza atada con cordel (nombre, niveles en hojitas, que hace, lo que hace en su
  * nivel y en el siguiente, y "Fabricar" o "Mejorar" con su precio). Abajo, el vivero: la disparadora en su lata bajo una
- * luz calida, con su nivel base. Sin semillas el boton se ve gris piedra y el precio en rojo. Al fabricar o mejorar
+ * luz calida, con su nivel base, y, si el jugador ya la tiene, el pepinillo del diablo en la suya. Sin semillas el boton se ve gris piedra y el precio en rojo. Al fabricar o mejorar
  * suena lo suyo (`shopCue`) y salta "¡Listo!" o "¡Nivel 3!" sobre el tarro. Las reglas son de `core/shop.ts` y
  * `core/baseLevel.ts`; lo guarda el progreso.
  */
-export function PattyLab({ progress, art, onBuy, onUpgrade, onBuyBaseLevel }: PattyLabProps) {
+export function PattyLab({ progress, art, antiair, onBuy, onUpgrade, onBuyBaseLevel, onUpgradeAntiair }: PattyLabProps) {
   const t = useText();
   const [cheer, setCheer] = useState<Cheer | null>(null);
 
@@ -116,6 +123,13 @@ export function PattyLab({ progress, art, onBuy, onUpgrade, onBuyBaseLevel }: Pa
     setCheer({ id: 'plant', text: t.plantShop.upgraded(next.level), key: Date.now() });
   };
 
+  const actAntiair = () => {
+    const next = nextAntiairLevel(progress.upgrades);
+    if (!next || antiairBlocker(progress) !== null || !onUpgradeAntiair()) return;
+    sfx.play(shopCue({ type: 'antiair', level: next.level }).id);
+    setCheer({ id: 'antiair', text: t.plantShop.antiair.upgraded(next.level), key: Date.now() });
+  };
+
   return (
     <section className="plab" aria-label={t.shop.title}>
       <h2 className="plab-title">{t.shop.title}</h2>
@@ -127,7 +141,10 @@ export function PattyLab({ progress, art, onBuy, onUpgrade, onBuyBaseLevel }: Pa
         ))}
       </ul>
       <h3 className="plab-group">{t.plantShop.title}</h3>
-      <PlantOffer progress={progress} art={art} cheer={cheer?.id === 'plant' ? cheer : null} onAct={actPlant} />
+      <div className={`plab-nursery${antiair ? ' has-antiair' : ''}`}>
+        <PlantOffer progress={progress} art={art} cheer={cheer?.id === 'plant' ? cheer : null} onAct={actPlant} />
+        {antiair && <AntiairOffer progress={progress} cheer={cheer?.id === 'antiair' ? cheer : null} onAct={actAntiair} />}
+      </div>
     </section>
   );
 }
@@ -314,6 +331,44 @@ function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: 
           maxedText={tableOpen ? t.plantShop.maxedForNow : t.plantShop.maxed}
           onClick={onAct}
         />
+      </div>
+      <CheerText cheer={cheer} />
+    </div>
+  );
+}
+
+/** El pepinillo del diablo (T-118, AE-03): en su lata, con su propio nivel, del 1 al 10, y lo que cuesta subirlo. El nivel base no es el suyo. */
+function AntiairOffer({ progress, cheer, onAct }: { progress: Progress; cheer: Cheer | null; onAct: () => void }) {
+  const t = useText();
+  const photo = useResearchArt(progress.upgrades)?.antiair;
+  const level = antiairLevel(progress.upgrades);
+  const next = nextAntiairLevel(progress.upgrades);
+  const words = t.plantShop.antiair;
+  const damage = (at: number) => formatNumber(Math.round(antiairDamage(at)));
+  return (
+    <div className={`plab-offer plab-plant plab-antiair${level > 1 ? ' is-owned' : ''}`}>
+      <div className="plab-art" aria-hidden="true">
+        <span className="plab-pot">
+          <span className="plab-pot-glow" />
+          {photo && <img key={level} className="plab-pot-plant" src={photo} alt="" width={200} height={200} draggable={false} />}
+          <span className="plab-pot-tin" />
+        </span>
+      </div>
+      <div className="plab-label">
+        <div className="plab-plant-head">
+          <h4 className="plab-name">{words.name}</h4>
+          <LevelLeaves level={level} label={words.level(level, ANTIAIR.maxLevel)} max={ANTIAIR.maxLevel} bonus={isMilestoneLevel} />
+        </div>
+        <p className="plab-plant-level">{words.level(level, ANTIAIR.maxLevel)}</p>
+        <p className="plab-about">{words.about}</p>
+        <p className="plab-stats">{words.stats(damage(level), formatSeconds(ANTIAIR.fireIntervalMs))}</p>
+        {next && (
+          <p className="plab-next">
+            <strong>{t.shop.next(next.level)}</strong> {words.next(damage(next.level))}
+            {isMilestoneLevel(next.level) && <span className="shop-bonus"> {t.shop.milestone}</span>}
+          </p>
+        )}
+        <BuyButton name={words.name} action={t.shop.upgrade} price={next?.cost ?? null} blocker={antiairBlocker(progress)} maxedText={t.plantShop.maxed} onClick={onAct} />
       </div>
       <CheerText cheer={cheer} />
     </div>

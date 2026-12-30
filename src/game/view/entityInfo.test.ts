@@ -6,7 +6,9 @@ import { createShooter, type Shooter } from '../core/plants';
 import { setLanguage } from '../../i18n';
 import { createCrossbow } from '../core/gadgets';
 import { fullThrottleAt } from '../core/throttle';
-import { caltropsInfo, crossbowInfo, enemyInfo, formatNumber, mineInfo, shooterInfo, wallInfo } from './entityInfo';
+import { createAntiair } from '../core/antiair';
+import { napped } from '../core/nap';
+import { antiairInfo, caltropsInfo, crossbowInfo, enemyInfo, formatNumber, mineInfo, shooterInfo, wallInfo } from './entityInfo';
 
 const cell = { lane: 2, col: 3 };
 const shooter = (over: Partial<Shooter> = {}): Shooter => ({ ...createShooter(), ...over });
@@ -401,20 +403,38 @@ describe('ficha de Spotter (T-108)', () => {
 });
 
 describe('ficha de Dropper (T-117)', () => {
-  it('dice que suelta, cuanto tarda en caer, que nada la alcanza y que se va sin quitar vidas', () => {
+  it('dice que suelta, cuanto tarda en caer, que solo la alcanza lo que tira hacia arriba (T-118) y que se va sin quitar vidas', () => {
     const info = enemyInfo(enemy('dropper'));
     expect(info).toMatchObject({ title: 'Dropper', tone: 'dropper', hp: { current: 165, max: 165 } });
     expect(stat(info, 'Carga')).toMatchObject({ value: '9,9' });
     expect(info.stats.map((s) => `${s.value} ${s.note ?? ''}`).join(' ')).toContain('1,2 s');
     expect(stat(info, 'Recompensa')?.value).toBe('25 monedas');
-    expect(info.stats.some((s) => /nada/i.test(`${s.label} ${s.value}`))).toBe(true);
+    expect(stat(info, 'La alcanza')?.value).toBe('Solo lo que tira hacia arriba');
   });
 
   it('las pastillas: volando y las cargas que le quedan', () => {
     const tags = (load: number) => enemyInfo({ ...enemy('dropper'), load }).tags.map((tag) => tag.text);
     expect(tags(3)).toHaveLength(2);
-    expect(tags(3)[0]).toMatch(/vol/i);
+    expect(tags(3)[0]).toMatch(/vuela/i);
     expect(tags(3)[1]).toContain('3');
     expect(tags(1)[1]).toContain('1');
+  });
+});
+
+describe('ficha del pepinillo del diablo (T-118)', () => {
+  const cell = { lane: 1, col: 1 };
+
+  it('dice a que alcanza, su dano con el nivel del Laboratorio y sus tres carriles', () => {
+    const info = antiairInfo(createAntiair(), cell, { antiair: 4 });
+    expect(info).toMatchObject({ title: 'Pepinillo del diablo', tone: 'plant', level: { value: 5 }, hp: { current: 300, max: 300 } });
+    expect(stat(info, 'Alcanza a')?.value).toBe('Solo lo que vuela');
+    expect(stat(info, 'Daño')?.value).toContain('4938');
+    expect(stat(info, 'Alcance')?.value).toMatch(/carril/);
+    expect(info.tags).toHaveLength(1);
+  });
+
+  it('recien conseguido no lleva pastillas; dormido, en masculino', () => {
+    expect(antiairInfo(createAntiair(), cell).tags).toEqual([]);
+    expect(antiairInfo(napped(createAntiair()), cell).tags[0].text).toMatch(/dormido/i);
   });
 });

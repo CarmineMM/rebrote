@@ -36,6 +36,9 @@ export type SfxId =
   | 'slingStretch'
   | 'slingRelease'
   | 'podBurst'
+  // La antiaerea (T-118): el chorro que sale del pepinillo y el que da en lo que vuela
+  | 'cucumberSquirt'
+  | 'jetHit'
   | 'plantDestroyed'
   | 'coin'
   // Combate
@@ -85,10 +88,11 @@ export type SfxId =
   | 'spotterShot'
   | 'spotterHit'
   | 'spotterFall'
-  // Dropper (T-117): el aleteo mientras cruza, la carga que suelta (silba al caer: es el aviso) y su golpe
+  // Dropper (T-117): el aleteo mientras cruza, la carga que suelta (silba al caer: es el aviso), su golpe y ella al caer (T-118)
   | 'dropperWings'
   | 'dropperDrop'
   | 'dropperHit'
+  | 'dropperFall'
   // La inmunidad (T-088): el hielo que se parte contra una tropa a la que no frena
   | 'resist'
   // Elk Cloner (T-026): su voz en el bocadillo, el aviso del poema entero, el poema y su derrota
@@ -337,6 +341,9 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   slingStretch: world(0.16, 2, 160, 1.4),
   slingRelease: world(0.38, 3, 70, 1.2),
   podBurst: world(0.46, 3, 70, 1.2, 3),
+  // El chorro, uno por antiaerea cada 1,2 s: bajo y corto. El golpe, un poco mas, y la caida de Dropper por encima de los dos.
+  cucumberSquirt: world(0.36, 3, 70, 1.4, 2),
+  jetHit: world(0.42, 3, 70, 1.2, 2),
   plantDestroyed: world(0.6, 2, 120, 1),
   coin: world(0.7, 3, 50, 0.6),
   hit: world(0.3, 3, 50, 1.5, 3),
@@ -388,6 +395,7 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   dropperWings: world(0.2, 2, 160, 1.2, 2, 1),
   dropperDrop: world(0.42, 2, 180, 0.4, 1, 1),
   dropperHit: world(0.5, 3, 80, 1, 2),
+  dropperFall: world(0.5, 2, 120, 1),
   // Una vez por enemigo, pero en una oleada llegan muchos juntos: una sola voz, sin rafaga y con medio segundo entre dos.
   resist: world(0.4, 1, 450, 1, 1, 0),
   elkClonerTalk: world(0.45, 1, 300, 0.5, 1, 0),

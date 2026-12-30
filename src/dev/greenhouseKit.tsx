@@ -11,6 +11,7 @@
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { BASE_LEVEL, OUTBREAKS } from '../game/config/balance';
+import { upgradeAntiair } from '../game/core/antiairLevels';
 import { buyBaseLevel } from '../game/core/baseLevel';
 import { createMatch } from '../game/core/match';
 import type { OutbreakId } from '../game/core/outbreaks';
@@ -134,6 +135,7 @@ export function useMockLab(setup: MockSetup): { progress: Progress; lab: LabActi
       buyPower: (id: InventionId) => apply((p) => buyPower(p, id)),
       upgradePower: (id: InventionId) => apply((p) => upgradePower(p, id)),
       buyBaseLevel: () => apply((p) => buyBaseLevel(p)),
+      upgradeAntiair: () => apply((p) => upgradeAntiair(p)),
       toggleCarried: (id: PowerId) => void apply((p) => toggleCarried(p, id)),
       buyUpgrade: (id: WorkshopUpgradeId) => apply((p) => buyUpgrade(p, id)),
       buildDevice: (id: DeviceId) => apply((p) => buildDevice(p, id)),

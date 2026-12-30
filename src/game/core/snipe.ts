@@ -22,7 +22,8 @@ type SnipeStats = Extract<(typeof ENEMIES)[keyof typeof ENEMIES], { attack: 'sni
 
 /**
  * Dano por segundo de lo sembrado, el mismo que dice su ficha: la disparadora, con su nivel, sus canones y su elemento; la
- * ballesta, con las mejoras del Taller; el Tirachinas (T-111), con las suyas y su nivel, a su blanco. Sin impulsos pasajeros (recolocar, A toda marcha). 0 en lo que no dispara.
+ * ballesta, con las mejoras del Taller; el Tirachinas (T-111), con las suyas y su nivel, a su blanco. Sin impulsos pasajeros (recolocar, A toda marcha). 0 en lo que no dispara y en la
+ * antiaerea (T-118), que por el suelo no hace nada: no la eligen ni Spotter ni Blaster habiendo otra cosa que dispare, ni le suelta nada Dropper.
  */
 export function firePower(sown: Sown | null | undefined, upgrades: Upgrades): number {
   if (sown?.kind === 'shooter') return (SHOOTER.damage * impactMultiplier(sown.shooter) * 1000) / fireIntervalMs(sown.shooter);

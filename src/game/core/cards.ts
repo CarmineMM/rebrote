@@ -12,9 +12,10 @@ import type { Feature } from './rounds';
 
 /**
  * Cartas de la bandeja, en orden. La del escudo (T-024) va detras de las plantas: llega en el brote 2. La de la ballesta
- * (T-064, BA-06), la quinta, y la del Tirachinas (T-111), la sexta.
+ * (T-064, BA-06), la quinta, y la del Tirachinas (T-111), la sexta. La de la antiaerea
+ * (T-118), la ultima: asi no cambian las de siempre (`usualCards`) de quien ya tenia seis.
  */
-export const CARDS: readonly CardId[] = ['shooter', 'fire', 'ice', 'shield', 'crossbow', 'slingshot'];
+export const CARDS: readonly CardId[] = ['shooter', 'fire', 'ice', 'shield', 'crossbow', 'slingshot', 'antiair'];
 
 /** De que carta es cada cosa que se desbloquea, o null si es del tablero (fusionar, subir de nivel, arrancar) y no de una carta. */
 export const CARD_OF_FEATURE: Record<Feature, CardId | null> = {
@@ -27,6 +28,7 @@ export const CARD_OF_FEATURE: Record<Feature, CardId | null> = {
   shieldInfuse: 'shield',
   crossbow: 'crossbow',
   slingshot: 'slingshot',
+  antiair: 'antiair',
   fuse: null,
   levelUp: null,
   uproot: null,

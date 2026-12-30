@@ -259,7 +259,7 @@ export function Greenhouse({
   /** El panel de cada sitio. */
   const panel = (site: GreenhouseSite): ReactNode =>
     site === 'lab' ? (
-      <PattyLab progress={progress} art={nurseryArt} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} />
+      <PattyLab progress={progress} art={nurseryArt} antiair={cards.includes('antiair')} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} onUpgradeAntiair={lab.upgradeAntiair} />
     ) : site === 'workshop' ? (
       <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} onMaxed={(id) => setMaxed((now) => ({ key: (now?.key ?? 0) + 1, id }))} onBuild={lab.buildDevice} onUpgradeDevice={lab.upgradeDevice} />
     ) : site === 'research' ? (

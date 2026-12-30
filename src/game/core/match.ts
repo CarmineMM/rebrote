@@ -8,6 +8,7 @@
 import { BOARD, COSTS, LIVES, SLINGSHOT } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
 import { CARDS } from './cards';
+import { createAntiair, type Antiair, type Jet } from './antiair';
 import type { Bullet, Enemy, Grenade, Spit, Verse } from './combat';
 import type { Payload } from './flyers';
 import {
@@ -29,7 +30,7 @@ import { awake } from './nap';
 import type { BoxerHelp } from './boxerHelp';
 import { NO_RUNNERS, type Runners } from './runners';
 import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
-import { createCrossbow, crossbowCost, isGadgetKind, type Bolt, type Crossbow, type GadgetKind } from './gadgets';
+import { createCrossbow, crossbowCost, isSideKind, type Bolt, type Crossbow, type SideKind } from './gadgets';
 import { loadoutSlots, type CarriedPower, type PowerSlot } from './powers';
 import { createRound, type Feature, type RoundState } from './rounds';
 import { infuseFeature, isUnlocked, sowFeature } from './unlocks';
@@ -43,10 +44,10 @@ import { statueBlocks } from './statue';
 import { extraHpOf, mineFullHp, plantFullHp, wallFullHp } from './sownHp';
 
 /**
- * Cartas que se pueden jugar desde el HUD: la disparadora, los elementos (fuego, hielo y, desde T-024, escudo) y los
- * artilugios (T-064, la ballesta; T-111, el Tirachinas), que se montan en una casilla vacia.
+ * Cartas que se pueden jugar desde el HUD: la disparadora, los elementos (fuego, hielo y, desde T-024, escudo), los
+ * artilugios (T-064, la ballesta; T-111, el Tirachinas), que se montan en una casilla vacia, y la antiaerea (T-118).
  */
-export type CardId = 'shooter' | ElementType | GadgetKind;
+export type CardId = 'shooter' | ElementType | SideKind;
 
 /** Disparadora sembrada: lo que es (`shooter`) y como esta en el combate. */
 export interface Plant {
@@ -110,10 +111,10 @@ export interface IceBlock {
 }
 
 /**
- * Lo que ocupa una casilla: una disparadora, una mina, un muro (T-024), un bloque de hielo (T-021) o un artilugio montado
- * (T-064, ADR-0030: la ballesta o el Tirachinas). Los enemigos muerden todo.
+ * Lo que ocupa una casilla: una disparadora, una mina, un muro (T-024), un bloque de hielo (T-021), un artilugio montado
+ * (T-064, ADR-0030: la ballesta o el Tirachinas) o una antiaerea (T-118). Los enemigos muerden todo.
  */
-export type Sown = Plant | Mine | Wall | IceBlock | Crossbow | Slingshot;
+export type Sown = Plant | Mine | Wall | IceBlock | Crossbow | Slingshot | Antiair;
 
 /**
  * Todo lo que forma una partida, incluido el combate. Al cambiar el nivel grafico el juego se recrea
@@ -137,6 +138,8 @@ export interface MatchState {
   readonly bolts: readonly Bolt[];
   /** Vainas de los Tirachinas en vuelo (T-111): van por encima de todo hasta reventar. */
   readonly pods: readonly Pod[];
+  /** Chorros de las antiaereas en vuelo (T-118), cada uno hacia su blanco. */
+  readonly jets: readonly Jet[];
   /** Escupitajos de los escupidores en vuelo (T-007). */
   readonly spits: readonly Spit[];
   /** Cargas de Dropper que caen (T-117), cada una hacia su casilla. */
@@ -257,6 +260,7 @@ export function createMatch(
     bullets: [],
     bolts: [],
     pods: [],
+    jets: [],
     spits: [],
     payloads: [],
     verses: [],
@@ -281,9 +285,9 @@ export function createMatch(
   };
 }
 
-/** Elemento de la carta, o null si es la disparadora o un artilugio (T-064). */
+/** Elemento de la carta, o null si es la disparadora, un artilugio (T-064) o la antiaerea (T-118). */
 export function cardElement(card: CardId): ElementType | null {
-  return card === 'shooter' || isGadgetKind(card) ? null : card;
+  return card === 'shooter' || isSideKind(card) ? null : card;
 }
 
 /** Precio de la carta en el HUD: sembrarla en una casilla vacia, o infundir una disparadora de un canon. La ballesta, segun sus mejoras. */
@@ -334,6 +338,12 @@ export function crossbowAt(state: MatchState, cell: Cell): Crossbow | null {
 export function slingshotAt(state: MatchState, cell: Cell): Slingshot | null {
   const sown = sownAt(state, cell);
   return sown?.kind === 'slingshot' ? sown : null;
+}
+
+/** Antiaerea de la casilla (T-118), o null si no hay. */
+export function antiairAt(state: MatchState, cell: Cell): Antiair | null {
+  const sown = sownAt(state, cell);
+  return sown?.kind === 'antiair' ? sown : null;
 }
 
 /** Lo que se infunde: una disparadora o el Tirachinas (T-111), el unico artilugio que si. */
@@ -482,7 +492,7 @@ export function cardTap(state: MatchState, card: CardId, cell: Cell | null): Car
 
 /**
  * Juega la carta en la casilla (siembra, monta o infunde) y cobra su costo. La disparadora nace en el nivel base de la
- * partida (T-023) y cuesta lo mismo, igual que el Tirachinas (T-111); a la ballesta (T-064) no le toca. No modifica el estado recibido.
+ * partida (T-023) y cuesta lo mismo, igual que el Tirachinas (T-111); a la ballesta (T-064) y a la antiaerea (T-118) no les toca. No modifica el estado recibido.
  */
 export function playCard(state: MatchState, card: CardId, cell: Cell): MatchState {
   const play = cardPlay(state, card, cell);
@@ -497,6 +507,8 @@ export function playCard(state: MatchState, card: CardId, cell: Cell): MatchStat
     placed = createSownElement(element, extraHpOf(state.research, isMineElement(element) ? 'mine' : 'wall'));
   } else if (card === 'crossbow') {
     placed = createCrossbow(extraHpOf(state.research, 'crossbow'));
+  } else if (card === 'antiair') {
+    placed = createAntiair(extraHpOf(state.research, 'antiair'));
   } else {
     placed =
       card === 'slingshot'

@@ -55,7 +55,7 @@ import {
   uprootRefund,
   uprootSown,
 } from '../core/sownActions';
-import { isFiringPiece, isGadget, isGadgetKind } from '../core/gadgets';
+import { isFiringPiece, isGadget, isSidePiece } from '../core/gadgets';
 import type { Upgrades } from '../core/workshop';
 import {
   ICE_WALL_MAX_SPAN,
@@ -119,8 +119,8 @@ import { DRAG_LOOK, FusionDragView, carriedMine, carriedShooter, carriedWall, dr
 import { GrenadeView } from '../view/grenadeView';
 import { ICE_LOOK, IceBlockView } from '../view/iceWallView';
 import { DEPTH, SCENERY, entityDepth, perspective } from '../view/layout';
-import { MineView, mineAreaColor, mineScale } from '../view/mineView';
-import { WallView, wallScale } from '../view/wallView';
+import { MineView, mineAreaColor } from '../view/mineView';
+import { WallView } from '../view/wallView';
 import { PlantView, plantPlacement } from '../view/plantView';
 import { cinematicCutouts, portraitUrl } from '../view/portrait';
 import { sceneryOf, streetAwake } from '../view/scenery';
@@ -129,14 +129,10 @@ import { createSpitView, type SpitSprite } from '../view/spitView';
 import { VerseView } from '../view/verseView';
 import {
   ICE_BLOCK_SIZE,
-  MINE_SIZE,
   SHOOTER_SIZE,
-  WALL_SIZE,
   iceBlockTexture,
   registerTextures,
   shooterTexture,
-  mineTexture,
-  wallTexture,
 } from '../view/textures';
 import { wallWear } from '../view/wallArt';
 import { WORM_LOOK, WormView, type EnemyView } from '../view/wormView';
@@ -160,7 +156,9 @@ import { BossStages } from './board/bossStages';
 import { relocateTexts, showBlocked } from './board/cellTexts';
 import { BoostStage, showHealed, showInfused } from './board/boostStage';
 import { DeviceStage } from './board/deviceStage';
-import { GadgetStage, carriedGadget, gadgetFootX } from './board/gadgetStage';
+import { GadgetStage, carriedGadget } from './board/gadgetStage';
+import { markCover } from './board/antiairMarks';
+import { showGhost } from './board/ghost';
 import { immunitiesOf } from '../core/immunity';
 import { showResisted } from '../view/resistView';
 import { aimGrenade, aimIceWall } from './board/powerAim';
@@ -186,6 +184,8 @@ export interface BoardSceneData extends Partial<Pick<MatchState, 'jobs' | 'resea
   upgrades?: Upgrades;
   /** La partida nueva lleva el Tirachinas (T-111): el jugador lo hizo en la mesa (T-113). Una que se continua dice si lo lleva. */
   slingshot?: boolean;
+  /** Lleva la antiaerea (T-118) aunque ningun brote la ensene aun: solo en desarrollo. */
+  antiair?: boolean;
 }
 
 /**
@@ -248,7 +248,7 @@ export class BoardScene extends Phaser.Scene {
   /** Ultimo panel de poderes enviado al HUD, para avisar solo cuando cambia. */
   private powersKey = '';
   /** Lo que trae la partida nueva del Invernadero: poderes (T-021), nivel base (T-023), mejoras del Taller (T-073) y reparto (T-075). */
-  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'slingshot' | 'jobs' | 'research' | 'cards'> = {};
+  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'slingshot' | 'antiair' | 'jobs' | 'research' | 'cards'> = {};
   /** Rotulo sobre la disparadora a la que apunta una carta de elemento: lo que costaria infundirla o por que no se puede. */
   private cardLabel!: BoardLabel;
   /** Ultimo precio de infusion enviado al HUD, para avisar solo cuando cambia. */
@@ -300,7 +300,7 @@ export class BoardScene extends Phaser.Scene {
     this.outbreak = data.outbreak ?? FIRST_OUTBREAK;
     this.restoredUnlock = data.pendingUnlock ?? null;
     this.wantPaused = data.paused ?? false;
-    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, slingshot: data.slingshot, jobs: data.jobs, research: data.research, cards: data.cards };
+    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, slingshot: data.slingshot, antiair: data.antiair, jobs: data.jobs, research: data.research, cards: data.cards };
     this.created = false;
   }
 
@@ -313,7 +313,7 @@ export class BoardScene extends Phaser.Scene {
     } else {
       const progress = playerProgress.read();
       const replay = isOutbreakDefeated(progress, this.outbreak);
-      const carried = [...carriedFeatures(this.outbreak, progress.defeated), ...(this.kit.slingshot ? (['slingshot'] as const) : [])];
+      const carried = [...carriedFeatures(this.outbreak, progress.defeated), ...(['slingshot', 'antiair'] as const).filter((card) => this.kit[card])];
       this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades, this.kit.jobs, this.kit.research, progress.replayed.includes(this.outbreak), this.kit.cards);
     }
     this.selected = null;
@@ -499,7 +499,7 @@ export class BoardScene extends Phaser.Scene {
     this.match.grenades.forEach((grenade) => this.grenadeViews.set(grenade.id, new GrenadeView(this, this.fx, grenade, false)));
     this.match.enemies.forEach((enemy) => this.addWormView(enemy, false));
     this.match.bullets.forEach((bullet) => this.bulletViews.set(bullet.id, new BulletView(this, this.fx, bullet, false)));
-    this.gadgets = new GadgetStage(this, this.fx, this.match, (id) => this.wormViews.get(id)?.hit());
+    this.gadgets = new GadgetStage(this, this.fx, this.match, (id) => this.wormViews.get(id));
     this.match.spits.forEach((spit) => this.spitViews.set(spit.id, createSpitView(this, this.fx, spit, false)));
     this.match.verses.forEach((verse) => this.verseViews.set(verse.id, new VerseView(this, this.fx, verse, false)));
   }
@@ -612,7 +612,7 @@ export class BoardScene extends Phaser.Scene {
         // puede arrancar (T-046, AR-08): su panel solo trae "Arrancar".
         const pickable =
           press.kind === 'plant'
-            ? (this.canPickPlants() && plantAt(this.match, press.cell) !== null) || isGadget(sownAt(this.match, press.cell))
+            ? (this.canPickPlants() && plantAt(this.match, press.cell) !== null) || isSidePiece(sownAt(this.match, press.cell))
             : this.canPickWalls() && wallAt(this.match, press.cell) !== null;
         if (inside && pickable) this.pickPlant(sameCell(this.picked, press.cell) ? null : press.cell);
       }
@@ -678,7 +678,7 @@ export class BoardScene extends Phaser.Scene {
     const onSpeed = (speed: unknown) => (this.speed = validSpeed(speed));
     // Partida nueva desde cero, del mismo brote: no continua la anterior (sin `resume`) y arranca sin pausa. Repite su reparto (T-075) y sus cartas (T-112).
     const onRestart = () =>
-      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, slingshot: this.match.carried.includes('slingshot'), jobs: this.match.jobs, research: this.match.research, cards: this.match.cards } satisfies BoardSceneData);
+      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, slingshot: this.match.carried.includes('slingshot'), antiair: this.match.carried.includes('antiair'), jobs: this.match.jobs, research: this.match.research, cards: this.match.cards } satisfies BoardSceneData);
     // T-011: se guarda al ocultar o cerrar la pestana, y al salir al menu de inicio, que pasa a la portada.
     const onSave = () => this.saveGame();
     // T-019: la escena de portada arranca ya en el sitio al que se vuelve (la portada o, desde la victoria, el Invernadero).
@@ -918,8 +918,8 @@ export class BoardScene extends Phaser.Scene {
         continue;
       }
       const { feature } = unlock;
-      // El Tirachinas (T-111) no se presenta: se investiga. Lo ensena su tour.
-      if (feature === 'slingshot') continue;
+      // El Tirachinas (T-111) no se presenta: se investiga. La antiaerea (T-118), aun tampoco. Los ensena su tour.
+      if (feature === 'slingshot' || feature === 'antiair') continue;
       const id = feature === 'fireInfuse' || feature === 'iceInfuse' ? 'infuse' : feature;
       if (!items.some((item) => item.id === id)) items.push({ id });
     }
@@ -1402,7 +1402,8 @@ export class BoardScene extends Phaser.Scene {
 
     if (play.action === 'sow' && !blocked) {
       if (element && element !== 'shield') drawArea(this.highlight, cellCenter(cell), MINE.blastRadius, mineAreaColor(element), 0.1, 2);
-      this.showGhost(cell, card);
+      markCover(this.highlight, cell, card);
+      showGhost(this.ghost, cell, card, this.match.upgrades);
     } else {
       this.ghost.setVisible(false);
     }
@@ -1411,7 +1412,7 @@ export class BoardScene extends Phaser.Scene {
     const view = piece ? this.infusableView(cell) : undefined;
     if (!piece || !view) {
       // En una casilla fundida (T-080) o con una puerta abierta (T-093) no se siembra, y lo dice.
-      showBlocked(this.cardLabel, play.blocker, cell);
+      showBlocked(this.cardLabel, this.match, play.blocker, cell, card);
       this.emitPreview(null);
       return;
     }
@@ -1437,23 +1438,6 @@ export class BoardScene extends Phaser.Scene {
         ? null
         : { card, multiplier: play.multiplier, cost: play.cost, affordable: play.blocker !== 'insufficient-funds' },
     );
-  }
-
-  /** Planta, mina o muro fantasma: donde quedara lo que se siembra con `card`. */
-  private showGhost(cell: Cell, card: CardId): void {
-    const { screen, scale, cellWidth } = plantPlacement(cell);
-    const element = cardElement(card);
-    if (isGadgetKind(card)) {
-      const look = carriedGadget(card, this.match.upgrades);
-      this.ghost.setTexture(look.texture).setOrigin(gadgetFootX(card), look.footY).setScale(look.scaleFor(cellWidth));
-    } else if (element === 'shield') {
-      this.ghost.setTexture(wallTexture(0)).setOrigin(WALL_SIZE.footX / WALL_SIZE.width, WALL_SIZE.footY / WALL_SIZE.height).setScale(wallScale(cellWidth));
-    } else if (element) {
-      this.ghost.setTexture(mineTexture(element, false)).setOrigin(0.5, MINE_SIZE.footY / MINE_SIZE.height).setScale(mineScale(cellWidth));
-    } else {
-      this.ghost.setTexture(shooterTexture(1)).setOrigin(0.5, SHOOTER_SIZE.footY / SHOOTER_SIZE.height).setScale(scale);
-    }
-    this.ghost.setPosition(screen.x, screen.y).setDepth(entityDepth(screen.y)).setVisible(true);
   }
 
   /** Avisa al HUD del precio de infundir bajo la carta (D-04), solo si cambia. */
@@ -1487,7 +1471,7 @@ export class BoardScene extends Phaser.Scene {
       this.addMineView(cell, sown, true);
     } else if (sown?.kind === 'wall') {
       this.addWallView(cell, sown, true);
-    } else if (isGadget(sown)) {
+    } else if (isSidePiece(sown)) {
       this.gadgets.add(this.match, cell, sown, true);
     } else if (sown?.kind === 'shooter') {
       this.addPlantView(cell, sown, true);
@@ -2033,11 +2017,11 @@ export class BoardScene extends Phaser.Scene {
     const moved = sownAt(this.match, to);
     const { screen, cellWidth } = plantPlacement(to);
     r.view.dropInto(screen, cellWidth);
-    if (isGadget(moved)) this.gadgets.add(this.match, to, moved, true);
+    if (isSidePiece(moved)) this.gadgets.add(this.match, to, moved, true);
     else if (moved?.kind === 'shooter') this.addPlantView(to, moved, true);
     this.fx.groundRing(screen.x, screen.y, cellWidth, cellWidth * 0.32, LOOK.powerColors.relocate, entityDepth(screen.y) - 0.4, 380, 0.85);
     this.fx.leaves(screen.x, screen.y - cellWidth * 0.4, 6);
-    this.fx.floatText(relocateTexts(before, to, moved?.kind === 'slingshot').done, screen.x, screen.y - cellWidth * 1.05, LOOK.fusedText);
+    this.fx.floatText(relocateTexts(before, to, moved?.kind === 'slingshot' || moved?.kind === 'antiair').done, screen.x, screen.y - cellWidth * 1.05, LOOK.fusedText);
     // Llega curada (T-022): lo que gano sube un poco despues, en verde.
     showHealed(this, this.fx, to, (moved?.hp ?? 0) - (sownAt(before, r.from)?.hp ?? 0));
     this.cancelPower();
@@ -2134,6 +2118,7 @@ export class BoardScene extends Phaser.Scene {
     this.picked = cell;
     this.pickedMark.clear().setVisible(cell !== null);
     if (cell) {
+      markCover(this.pickedMark, cell, sownAt(this.match, cell)?.kind);
       drawCell(this.pickedMark, cell, LOOK.pickedColor, 0.22, 4);
       this.plantViews.get(cellKey(cell))?.beckon();
       this.wallViews.get(cellKey(cell))?.beckon();

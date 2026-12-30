@@ -1,9 +1,10 @@
 /**
  * Lo que lleva una partida nueva: lo que tiene el jugador en su progreso o, en desarrollo, lo que digan los atajos de la direccion.
  *
- * T-116, antes en `App.tsx`. Los atajos: `?brote=`, `?poderes=`, `?nivelbase=`, `?taller=`, `?tirachinas=` y `?refugio=`.
+ * T-116, antes en `App.tsx`. Los atajos: `?brote=`, `?poderes=`, `?nivelbase=`, `?taller=`, `?tirachinas=`, `?antiaerea=` y `?refugio=`.
  */
 import { newMatchCards } from '../game/cardChoice';
+import { antiairFromParam } from '../game/core/antiairLevels';
 import { baseLevelFromParam } from '../game/core/baseLevel';
 import { ownedCards } from '../game/core/cards';
 import { outbreakFromParam } from '../game/core/outbreaks';
@@ -43,10 +44,16 @@ const DEV_UPGRADES = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams
  */
 const DEV_SLINGSHOT = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('tirachinas'), 'slingshot') : null;
 
+/** Solo en desarrollo (T-118): con `?antiaerea=5`, las partidas nuevas llevan la antiaerea en ese nivel, del 1 al 10, aunque ningun brote la ensene aun. */
+const DEV_ANTIAIR = import.meta.env.DEV ? antiairFromParam(new URLSearchParams(window.location.search).get('antiaerea')) : null;
+
 /** ¿Tiene el Tirachinas? Hecho en la mesa de investigacion (T-113) o, en desarrollo, con `?tirachinas=`. */
 const hasSlingshot = (progress: Progress) => DEV_SLINGSHOT !== null || ownsSlingshot(progress.research);
 /** Las cartas que tiene el jugador (T-112). */
-export const cardsOf = (progress: Progress) => ownedCards(ownedSoFar(progress.defeated).features, hasSlingshot(progress));
+export const cardsOf = (progress: Progress) => {
+  const { features } = ownedSoFar(progress.defeated);
+  return ownedCards(DEV_ANTIAIR === null ? features : new Set([...features, 'antiair' as const]), hasSlingshot(progress));
+};
 
 /** Solo en desarrollo (T-077): con `?refugio=11`, el Refugio del jugador tiene como poco 11 supervivientes (`devRefuge`). */
 export const DEV_REFUGE = import.meta.env.DEV ? refugeCountFromParam(new URLSearchParams(window.location.search).get('refugio')) : null;
@@ -60,8 +67,9 @@ export function newMatchKit(progress: Progress): Omit<MatchRequest, 'outbreak' |
   return {
     loadout: DEV_POWERS ?? carriedLoadout(progress),
     baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel,
-    upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT },
+    upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT, ...(DEV_ANTIAIR !== null && { antiair: DEV_ANTIAIR - 1 }) },
     slingshot: hasSlingshot(progress),
+    antiair: DEV_ANTIAIR !== null,
     cards: newMatchCards(cardsOf(progress)),
     jobs: matchJobs(progress.refuge),
     research: progress.research,

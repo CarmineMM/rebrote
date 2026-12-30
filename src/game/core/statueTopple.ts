@@ -64,7 +64,7 @@ export interface EmptiedStatue {
 
 /**
  * El jefe dormido `enemy` (`startHp`, su vida al aparecer) se vacia con `plants` sembradas: vuelve lleno y crece por cada pieza
- * que dispara (cada disparadora y, desde T-064, BA-07, cada ballesta; `isFiringPiece`) como diga su regla (`refilledMaxHp`),
+ * que dispara (cada disparadora y, desde T-064, BA-07, cada ballesta; `isFiringPiece`, menos la antiaerea, que a el no le hace nada, T-118) como diga su regla (`refilledMaxHp`),
  * y paga lo suyo: lo que faltaba por salir con el extra si lo tumba (`toppleEndsRound`) o, si no, su `sleep.reward`.
  */
 export function emptyStatue(
@@ -75,7 +75,7 @@ export function emptyStatue(
 ): EmptiedStatue {
   const current = enemy.statue as Statue;
   const rules = SLEEPERS[enemy.kind];
-  const shooters = plants.reduce((sum, lane) => sum + lane.filter(isFiringPiece).length, 0);
+  const shooters = plants.reduce((sum, lane) => sum + lane.filter((sown) => isFiringPiece(sown) && sown.kind !== 'antiair').length, 0);
   const maxHp = refilledMaxHp(rules, current.maxHp, startHp, shooters);
   const toppled = toppleEndsRound(state);
   const reward = toppled ? toppleReward(state, enemy.kind) : rules.sleep.reward;

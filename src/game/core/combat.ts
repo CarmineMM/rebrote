@@ -21,6 +21,7 @@ import {
   type EnemyKind,
 } from './enemyStats';
 import { boltPierces, boltReach, createBolt, crossbowStats, movedBolt, type Bolt } from './gadgets';
+import { fireJets, flyJets } from './antiair';
 import { flyPods, launchPods } from './pods';
 import { sownMaxHp } from './sownHp';
 import { bittenColumn, firstSownInPath, hopLanding, isShield, rangedColumn, waveReach } from './lanePath';
@@ -808,6 +809,8 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   }
   // Vainas del Tirachinas (T-111): siguen a su blanco y revientan al caer, en una zona de su carril.
   const pods = flyPods(state.pods, dtMs, enemies, fall, immuneTo, events);
+  // Chorros de la antiaerea (T-118): solo a lo que vuela.
+  const jets = flyJets(state.jets, dtMs, enemies, fall, events);
   // Sin su jefe (T-008, T-026), sus copias y los demas se desconectan: la partida esta ganada. Nadie deja copia, y los
   // versos en vuelo se deshacen. Igual al tumbar la estatua dormida (T-061): la ronda se acaba y ella sigue ahi.
   let flying: Verse[] = [...verses, ...sung];
@@ -877,8 +880,9 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   );
 
   pods.push(...launchPods(state, plants, alive, dtMs, newId, events));
+  jets.push(...fireJets(state, plants, alive, dtMs, newId, events));
   const round = toppled ? cutRound(state) : laySilhouettes(state.round, down);
-  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, pods, spits: [...spits, ...launched], payloads, verses: flying, grenades, wheels, caltrops, throttle: wearThrottle(state, dtMs), overload, nextId, round };
+  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, pods, jets, spits: [...spits, ...launched], payloads, verses: flying, grenades, wheels, caltrops, throttle: wearThrottle(state, dtMs), overload, nextId, round };
 }
 
 /**

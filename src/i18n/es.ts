@@ -371,7 +371,7 @@ export const es = {
 
   hud: {
     cards: 'Cartas',
-    cardNames: { shooter: 'Disparadora', fire: 'Fuego', ice: 'Hielo', shield: 'Escudo', crossbow: 'Ballesta', slingshot: 'Tirachinas' },
+    cardNames: { shooter: 'Disparadora', fire: 'Fuego', ice: 'Hielo', shield: 'Escudo', crossbow: 'Ballesta', slingshot: 'Tirachinas', antiair: 'Pepinillo' },
     cardHelp: {
       shooter: 'Sembrar disparadora',
       fire: 'Fuego: en una casilla vacía, mina que explota',
@@ -385,6 +385,8 @@ export const es = {
       crossbow: 'Ballesta: móntala en una casilla vacía; su virote atraviesa la fila',
       /** El Tirachinas (T-111): de Ada y de Patty. */
       slingshot: 'Tirachinas: móntalo detrás de algo, en una casilla vacía; sus vainas pasan por encima de todo',
+      /** La antiaerea (T-118): en la carta va su nombre corto; aqui, el entero. */
+      antiair: 'Pepinillo del diablo: siémbralo en una casilla vacía; solo alcanza a lo que vuela, en su carril y en los dos de al lado',
     },
     /** El hielo en un brote inmune a la ralentizacion (T-088, IE-05): bajo la carta mientras esta cogida, y al final de su ayuda. */
     iceNoSlow: 'Aquí el hielo no frena',
@@ -456,6 +458,7 @@ export const es = {
       shield: 'escudo|escudos|muro|muros|puerta en cada carril',
       crossbow: 'ballesta|ballestas|virote|virotes',
       slingshot: 'Tirachinas',
+      antiair: 'pepinillo|pepinillos',
       mine: 'mina|minas',
       not: 'su escudo|suelta el escudo y salta|puerta en cada carril: lo que',
     },
@@ -634,7 +637,7 @@ export const es = {
     level: (level: number) => `Nivel ${level}`,
     max: '(máximo)',
     /** Dormida por Blaster (T-110). `levelUp`: se puede subir ya, y eso la despierta (BL-07). */
-    /** `he`, el Tirachinas (T-111); la disparadora y la ballesta, en femenino. */
+    /** `he`, el Tirachinas (T-111) y el pepinillo del diablo (T-118); la disparadora y la ballesta, en femenino. */
     napping: (seconds: number, levelUp: boolean, he: boolean): string =>
       levelUp ? `Dormida (${seconds} s): si la subes, despierta` : `${he ? 'Dormido' : 'Dormida'}: ${seconds} s de ataque`,
     base: 'Daño y cadencia de base',
@@ -668,6 +671,10 @@ export const es = {
     crossbow: 'Ballesta',
     /** El Tirachinas (T-111), igual: su horquilla y su liana. */
     slingshot: 'Tirachinas',
+    /** La antiaerea (T-118): una planta, asi que se arranca. Su nivel no se sube en la partida, y su panel lo dice con lo que hace. */
+    antiair: 'Pepinillo del diablo',
+    antiairStats: (level: number, damage: string) => `Nivel ${level} · Daño ${damage}`,
+    antiairOnly: 'Solo alcanza a lo que vuela',
     dismantle: 'Desmontar',
     dismantleConfirm: '¿Desmontar?',
     dismantleTitle: (refund: number) => `Desmontar: recuperas ${refund}, la mitad de lo gastado`,
@@ -755,6 +762,7 @@ export const es = {
       uproot: 'Arrancar',
       crossbow: 'Ballesta',
       slingshot: 'Tirachinas',
+      antiair: 'Pepinillo',
       relocate: 'Recolocar',
       grenade: 'Granada',
       iceWall: 'Muro de hielo',
@@ -825,6 +833,11 @@ export const es = {
       slingshot: {
         setUp: 'Monta el Tirachinas detrás de algo',
         lob: 'Lanza por encima, pero no a lo que tiene pegado',
+      },
+      // T-118: la antiaerea, en la primera preparacion en que se lleva.
+      antiair: {
+        sow: 'Siembra el pepinillo: ¡solo tira a lo que vuela!',
+        lanes: 'Cubre su carril y los dos de al lado',
       },
       // T-021: los poderes del panel izquierdo.
       relocate: {
@@ -1402,6 +1415,15 @@ export const es = {
     maxedForNow: 'Máximo por ahora',
     needsResearch: (level: number) => `Para pasar del nivel ${level}, investígalo en la mesa de Patty y Ada.`,
     upgraded: (level: number) => `¡Nivel base ${level}!`,
+    /** El pepinillo del diablo (T-118, AE-03): su nivel, aparte del nivel base, solo se sube aqui. */
+    antiair: {
+      name: 'Pepinillo del diablo',
+      about: 'Tiene su propio nivel: todo el que siembres en una partida nueva nace en él. Solo alcanza a lo que vuela.',
+      level: (level: number, max: number) => `Nivel ${level} de ${max}`,
+      stats: (damage: string, time: string) => `Daño ${damage} · un tiro cada ${time}`,
+      next: (damage: string) => `Daño ${damage}`,
+      upgraded: (level: number) => `¡Nivel ${level}!`,
+    },
   },
 
   /**
@@ -1795,6 +1817,8 @@ export const es = {
     infuseLater: 'Infundir: aún no',
     infuseFrom: (round: number) => `Infundir: desde la ronda ${round}`,
     hasElement: { fire: 'Ya tiene fuego', ice: 'Ya tiene hielo', shield: 'Ya tiene escudo' },
+    /** Un elemento sobre la antiaerea (T-118, AE-02). */
+    antiairNoInfuse: 'El pepinillo no se infunde',
     infuse: (price: string) => `Infundir: ${price}`,
     noFunds: 'No alcanza la moneda',
     fuse: (cannons: number) => `Fusionar: ${cannons} cañones`,
@@ -2077,14 +2101,14 @@ export const es = {
       aimNote: 'a una casilla: si mueves lo que hay en ella, falla',
       beamCounterValue: 'Un muro delante lo para',
       beamCounterNote: 'también un bloque de hielo o una disparadora con escudo',
-      /** Dropper (T-117): lo que suelta, lo que tarda en caer y quien la alcanza (hoy, nada). */
+      /** Dropper (T-117): lo que suelta, lo que tarda en caer y quien la alcanza (el pepinillo, T-118). */
       payload: 'Carga',
       payloadNote: (count: number) => `suelta ${count}, una por casilla, sobre lo que dispara`,
       payloadFall: 'Tarda en caer',
       payloadFallNote: 'cae en su casilla: si mueves la planta, falla',
       outOfReach: 'La alcanza',
-      outOfReachValue: 'Nada de lo que tienes',
-      outOfReachNote: 'solo le daría algo que tire hacia arriba',
+      outOfReachValue: 'Solo lo que tira hacia arriba',
+      outOfReachNote: 'semillas y virotes le pasan por debajo',
       leaves: 'Al irse',
       leavesValue: 'No quita vidas',
       leavesNote: 'ni da monedas',
@@ -2294,7 +2318,7 @@ export const es = {
       /** Skipper (T-038) en mitad de un salto, o agachado para el siguiente. */
       airborne: 'En el aire: no le dan las balas',
       /** Dropper (T-117): vive arriba, y las cargas que le quedan. */
-      flying: 'Volando: nada la alcanza',
+      flying: 'Vuela por encima de las balas',
       loadLeft: (count: number) => (count === 1 ? 'Le queda 1 carga' : `Le quedan ${count} cargas`),
       crouching: '¡Va a saltar!',
       /** Michelangelo (T-056): dormido no se le puede vencer; despierto, si. */
@@ -2371,6 +2395,17 @@ export const es = {
         shield: 'Aguanta el doble y los disparos enemigos se quedan en él: no llegan a lo de detrás. Lanza lo mismo que sin escudo.',
       },
       levels: (fork: number, vine: number) => `Horquilla nivel ${fork} · Liana nivel ${vine}`,
+    },
+    /** La antiaerea (T-118): el pepinillo del diablo. */
+    antiair: {
+      title: 'Pepinillo del diablo',
+      subtitle: 'Planta antiaérea',
+      about: 'Solo alcanza a lo que vuela: suelta un chorro de semillas que nada para. A lo que camina o salta no le hace nada.',
+      rangeValue: 'Su carril y los de al lado',
+      rangeNote: 'a todo lo ancho, también a lo que ya la pasó',
+      targets: 'Alcanza a',
+      targetsValue: 'Solo lo que vuela',
+      fromLab: 'Su nivel, del Laboratorio de Patty',
     },
     /** Bloque del muro de hielo del poder (T-021). */
     iceWall: {

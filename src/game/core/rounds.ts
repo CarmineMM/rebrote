@@ -45,7 +45,9 @@ export type Feature =
   // Montar la ballesta (T-064), el primer artilugio de Ada, en la ronda 1 del brote 6 (BA-10).
   | 'crossbow'
   // Montar el Tirachinas (T-111). No lo desbloquea ninguna ronda: se investiga (T-113) y viene en `MatchState.carried`.
-  | 'slingshot';
+  | 'slingshot'
+  // Sembrar la antiaerea (T-118). La ensena el brote 12 (T-121); hasta entonces, solo con `?antiaerea=`.
+  | 'antiair';
 
 /** Todas las `Feature`, para comprobar las que trae una partida guardada (`MatchState.carried`). Sin una, no compila. */
 const FEATURE_SET: Record<Feature, true> = {
@@ -61,6 +63,7 @@ const FEATURE_SET: Record<Feature, true> = {
   uproot: true,
   crossbow: true,
   slingshot: true,
+  antiair: true,
 };
 
 export function isFeature(value: unknown): value is Feature {

@@ -33,7 +33,7 @@ export function useMockup(setup: MockSetup) {
   /** El panel de cada sitio, el mismo en las tres propuestas. */
   const panel = (site: Site): ReactNode =>
     site === 'lab' ? (
-      <PattyLab progress={progress} art={nursery} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} />
+      <PattyLab progress={progress} art={nursery} antiair={false} onBuy={lab.buyPower} onUpgrade={lab.upgradePower} onBuyBaseLevel={lab.buyBaseLevel} onUpgradeAntiair={lab.upgradeAntiair} />
     ) : site === 'workshop' ? (
       <AdaWorkshop progress={progress} onUpgrade={lab.buyUpgrade} onMaxed={() => {}} onBuild={lab.buildDevice} onUpgradeDevice={lab.upgradeDevice} />
     ) : (

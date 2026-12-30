@@ -3,10 +3,11 @@
  * los numeros de las reglas de core. Sin Phaser: la escena le anade la foto (`portrait.ts`) y la manda a React. Los
  * textos salen del idioma en curso (`src/i18n/`, T-011).
  *
- * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `slingshotInfo` (T-111), `iceInfo`, `caltropsInfo` (T-081), `doorInfo` (T-093), `fallenInfo` (T-100) y `enemyInfo`; los numeros salen en el formato del idioma
+ * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `slingshotInfo` (T-111), `antiairInfo` (T-118), `iceInfo`, `caltropsInfo` (T-081), `doorInfo` (T-093), `fallenInfo` (T-100) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { BLASTER, BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SLINGSHOT, STEALTH } from '../config/balance';
+import { ANTIAIR, BLASTER, BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SLINGSHOT, STEALTH } from '../config/balance';
+import { antiairDamage, antiairLevel, antiairMaxHp, type Antiair } from '../core/antiair';
 import type { Cell } from '../core/board';
 import {
   bulletDamage,
@@ -39,7 +40,7 @@ import { fightsFromRoofs, isRoofEnraged } from '../core/roofFight';
 import { meltDps } from '../core/smelter';
 import { boostedDamage, boostedRate, type Boosted } from '../core/boost';
 import type { Throttle } from '../core/throttle';
-import { boltDamage, crossbowStats, gadgetMaxHp, isGadget, type Crossbow } from '../core/gadgets';
+import { boltDamage, crossbowStats, gadgetMaxHp, isSidePiece, type Crossbow } from '../core/gadgets';
 import { podEffect, slingshotMaxHp, slingshotStats, type Slingshot } from '../core/slingshot';
 import { NO_UPGRADES, hasUpgrades, upgradeLevel, upgradeStep, type Upgrades } from '../core/workshop';
 import { isFlying } from '../core/sleepers';
@@ -66,9 +67,9 @@ function hpOf(current: number, max: number): EntityInfo['hp'] {
 }
 
 /** Lo dormido por Blaster (T-110): lo que le queda, en segundos enteros. */
-function napTags(piece: Plant | Crossbow | Slingshot): InfoTag[] {
+function napTags(piece: Plant | Crossbow | Slingshot | Antiair): InfoTag[] {
   const ms = napLeft(piece);
-  return ms > 0 ? [{ text: text().info.tags.napping(formatSeconds(Math.ceil(ms / 1000) * 1000), isGadget(piece) && piece.kind === 'slingshot'), tone: 'alert' }] : [];
+  return ms > 0 ? [{ text: text().info.tags.napping(formatSeconds(Math.ceil(ms / 1000) * 1000), isSidePiece(piece) && piece.kind !== 'crossbow'), tone: 'alert' }] : [];
 }
 
 /** La pastilla del impulso de recolocar (T-105): lo que da y lo que le queda, contando solo el ataque. Ninguna sin el. */
@@ -279,6 +280,30 @@ export function slingshotInfo(sling: Slingshot, cell: Cell, upgrades: Upgrades =
   };
 }
 
+/** Ficha de la antiaerea (T-118): lo que quita cada chorro en su nivel, que es el del Laboratorio de Patty, su cadencia y a quien alcanza. */
+export function antiairInfo(antiair: Antiair, cell: Cell, upgrades: Upgrades = NO_UPGRADES, throttle: Throttle | null = null): EntityInfoData {
+  const t = text().info;
+  const level = antiairLevel(upgrades);
+  const intervalMs = ANTIAIR.fireIntervalMs / boostedRate(antiair, throttle);
+  return {
+    id: `antiaerea:${cell.lane}:${cell.col}`,
+    tone: 'plant',
+    title: t.antiair.title,
+    subtitle: t.antiair.subtitle,
+    level: { value: level, medalTier: showsMedal(level) ? medalTier(level) : null, note: null },
+    hp: hpOf(antiair.hp, antiairMaxHp(antiair)),
+    stats: [
+      { label: t.antiair.targets, value: t.antiair.targetsValue },
+      { label: t.stats.damage, value: t.stats.perShot(formatNumber(Math.round(antiairDamage(level) * boostedDamage(antiair, throttle)))) },
+      { label: t.stats.rate, value: t.stats.every(formatSeconds(intervalMs)) },
+      { label: t.stats.range, value: t.antiair.rangeValue, note: t.antiair.rangeNote },
+    ],
+    tags: [...napTags(antiair), ...boostTags(antiair), ...throttleTags(throttle), ...(level > 1 ? [{ text: t.antiair.fromLab, tone: 'nursery' } as const] : [])],
+    about: t.antiair.about,
+    lore: null,
+  };
+}
+
 /** Con esto o menos por delante, la ficha del bloque dice que se derrite. */
 const ICE_MELTING_MS = 10_000;
 
@@ -453,7 +478,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
     rows.push({ label: t.stats.aim, value: t.stats.aimValue(formatSeconds(stats.aimMs)), note: t.stats.aimNote });
     rows.push({ label: t.stats.counter, value: t.stats.beamCounterValue, note: t.stats.beamCounterNote });
   } else if (stats.attack === 'drop') {
-    // Dropper (T-117): lo que quita cada carga, lo que tarda en caer y que hoy nada la alcanza.
+    // Dropper (T-117): lo que quita cada carga, lo que tarda en caer y que solo la alcanza lo que tira hacia arriba (T-118).
     rows.push({ label: t.stats.payload, value: damage, note: t.stats.payloadNote(stats.payloads) });
     rows.push({ label: t.stats.payloadFall, value: formatSeconds(stats.fallMs), note: t.stats.payloadFallNote });
     rows.push({ label: t.stats.outOfReach, value: t.stats.outOfReachValue, note: t.stats.outOfReachNote });

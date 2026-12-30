@@ -81,7 +81,9 @@ describe('elegir (T-112, EC-01, EC-05)', () => {
   });
 
   it('una carta que aun no tiene no se queda fuera: si el brote la ensena, llega en su ronda', () => {
-    expect(matchCards(['shooter'], SIX)).toEqual(['shooter']);
+    expect(matchCards(['shooter'], CARDS)).toEqual(['shooter']);
+    // La antiaerea (T-118) la ensena el brote 12: hasta entonces nadie la tiene.
+    expect(matchCards(['shooter'], SIX)).toEqual(['shooter', 'antiair']);
     expect(matchCards(['shooter', 'fire', 'ice'], ['shooter', 'fire', 'ice'])).toEqual(CARDS);
     expect(leftBehind(matchCards(FIVE, SIX))).toEqual(['slingshot']);
   });

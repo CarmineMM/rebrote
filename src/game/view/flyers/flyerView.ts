@@ -213,6 +213,11 @@ export class FlyerView implements EnemyView {
     this.head.setTexture(FLYER_TEX.head(this.design.id, mood));
   }
 
+  /** Donde encaja el chorro de la antiaerea (T-118): en el cuerpo, no en su sombra. */
+  reach(): { x: number; y: number } {
+    return { x: this.holder.x, y: this.holder.y };
+  }
+
   /** Donde esta, en pantalla, la carga que va a caer ahora. */
   muzzle(): { x: number; y: number } {
     const spot = this.design.cargo.spots[Math.max(0, this.load - 1)];

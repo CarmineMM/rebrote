@@ -62,6 +62,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `cityLabKit.ts`: Lo que comparten las escenas de las tropas de la ciudad (T-091) en la galeria `/proposals/bichos.html`.
 - `cityLabPanel.tsx`: Los mandos y las notas de las tropas de la ciudad (T-091) en la galeria `/proposals/bichos.html`.
 - `cityLabScenes.ts`: Vitrina y silueta de las tropas de la ciudad (T-091) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
+- `cucumberLab.tsx`: Galeria de la antiaerea (T-118): `npm run dev` y abrir `/proposals/antiaerea.html`.
+- `cucumberLabStage.ts`: Lo que pinta la galeria de la antiaerea (T-118, `cucumberLab.tsx`): cada propuesta del pepinillo disparando a una Dropper, sus caras quietas y un trozo de tablero con las tres detras de una disparadora.
 - `deviceLabStage.ts`: Lo que pinta la galeria de artilugios para los ingenios de Ada (T-081, IG-09): las dos propuestas de la rueda dentada y las dos de los abrojos, con los pintores del juego (`deviceArt.ts`), cada una en su vitrina y en un carril del tablero.
 - `doorLabScenes.ts`: Escena de las puertas en el cesped (T-093, PU-06) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
 - `floorLab.tsx`: Galeria de los suelos del tablero (T-050, fase 1): `npm run dev` y abrir `/proposals/suelo.html`.
@@ -153,6 +155,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 - `cinematicHum.ts`: El zumbido grave de fondo de una cinematica sin musica (T-115): cada cuanto toca otra vuelta y cuanto tarda en irse.
 - `cues.ts`: Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso y reproduce lo que devuelve.
+- `cuesAntiair.ts`: Lo que suena con la antiaerea (T-118), sin Phaser ni Web Audio: `jetCue`, al lanzar el chorro y al dar, lo pide `combatCues` (`cues.ts`).
 - `cuesBlaster.ts`: Lo que suena con la pelea de Blaster (T-110), sin Phaser ni Web Audio.
 - `cuesFlyers.ts`: Lo que suena con las tropas que vuelan (T-117), sin Phaser ni Web Audio: `payloadCue`, al soltar una carga y al dar, lo pide `combatCues` (`cues.ts`), y `wingBeats`, el aleteo mientras cruzan, la escena, porque sale del estado.
 - `cuesSlingshot.ts`: Lo que suena con el Tirachinas (T-111), sin Phaser ni Web Audio: `podCues`, al lanzar una vaina y al reventar, lo pide `combatCues` (`cues.ts`), y `slingCreaks`, la liana que se tensa, la escena, porque sale del estado.
@@ -176,6 +179,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/config/balance/
 
+- `antiair.ts`: Numeros de la antiaerea (T-118, regla 2): el pepinillo del diablo de Patty, la planta que solo alcanza a lo que vuela, y lo que cuesta subirla de nivel en su Laboratorio.
 - `blasterRounds.ts`: Guion del brote 11, Blaster (T-109): sus 8 rondas, las calles de arriba, con las tropas de la ciudad y Spotter.
 - `bosses.ts`: Numeros de los jefes (T-059, regla 2): Blaster, Sasser, Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
@@ -203,6 +207,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/game/core/
 
 - `acts.ts`: Actos de la historia (T-054, ES5-02; `04-historia.md`): tramos seguidos de brotes que comparten escenario y musica.
+- `antiair.ts`: La antiaerea (T-118): el pepinillo del diablo, la planta que solo alcanza a lo que vuela.
+- `antiairLevels.ts`: El nivel de la antiaerea en el Laboratorio de Patty (T-118, AE-03): lo que cuesta subirla del 1 al 10, con semillas y para siempre.
 - `baseLevel.ts`: Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026): una mejora permanente que se compra con semillas en el Invernadero (y engranajes desde el paso al 11, 0.42.0), del 1 al `BASE_LEVEL.max`.
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
 - `boost.ts`: El impulso de recolocar (T-105, Carmine, 24 dic 2026): lo que se recoloca con el invento en el nivel 5 o mas dispara mas seguido un rato y, en el 10, tambien pega mas (`RELOCATE.boost`).
@@ -272,6 +278,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/scenes/board/
 
+- `antiairMarks.ts`: Los carriles que cubre la antiaerea en el tablero (T-118, `markCover`), al llevar su carta o tenerla elegida.
 - `boostStage.ts`: El impulso de recolocar y lo que se cura, en la escena del tablero (T-105).
 - `bossStages.ts`: Los jefes que ponen algo suyo en el tablero (T-089): `BossStages` los junta para que la escena les pase el estado y los eventos.
 - `cellTexts.ts`: Lo que dice una casilla especial, fundida o con una puerta abierta, al apuntarla (T-080, T-093).
@@ -281,14 +288,15 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `doorStage.ts`: Las puertas en el cesped en la escena del tablero (T-093): `DoorStage` las lleva del estado a la pantalla, una vista por carril.
 - `dropTexts.ts`: Lo que dice el rotulo al llevar algo en la mano sobre una disparadora: que pasara al soltarlo o por que no se puede (T-116, antes en `BoardScene.ts`).
 - `flyerStage.ts`: Lo que cae de arriba, en la escena del tablero (T-117): `FlyerStage` lleva las cargas de Dropper en el aire (`PayloadView`), con la sombra de su casilla, desde el estado (`MatchState.payloads`), tambien al cargar la partida.
-- `gadgetStage.ts`: Los artilugios en la escena del tablero (T-111; la ballesta, antes en `BoardScene.ts`): `GadgetStage` lleva las vistas de los montados y lo que lanzan, virotes y vainas.
+- `gadgetStage.ts`: Los artilugios y la antiaerea en la escena del tablero (T-111, T-118; la ballesta, antes en `BoardScene.ts`): `GadgetStage` lleva las vistas de los que hay y lo que lanzan, virotes, vainas y chorros.
+- `ghost.ts`: Lo fantasma que se ve bajo la carta elegida (`showGhost`; T-118, antes en `BoardScene.ts`): la disparadora, la mina, el muro, el artilugio o la antiaerea, medio transparente, donde quedara al sembrarlo.
 - `hud.ts`: Lo que la escena del tablero cuenta al HUD (T-059, antes en `BoardScene.ts`): la ronda (`roundInfo`), la barra del jefe (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`).
 - `info.ts`: Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
 - `look.ts`: Aspecto y ritmo del tablero (`LOOK`), atajos de desarrollo (`DEBUG`) y prueba de rendimiento (`STRESS`).
 - `matchEnd.ts`: El final de la partida en la escena del tablero (`MatchEnd`; T-116, antes en `BoardScene.ts`): derrota y victoria.
 - `napStage.ts`: Lo que duerme, en la escena del tablero (T-110): `NapStage` lo lleva del estado (`napLeft`, `core/nap.ts`) a la pantalla, tambien al cargar la partida: su burbuja (`NapView`) y la postura de la planta o de la ballesta.
 - `noticeCards.ts`: El aviso de la ronda sin lo que pide una carta que la partida no lleva (T-112): el jugador eligio dejarla y el juego no se la recuerda.
-- `plantPanel.ts`: Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`): la disparadora con su nivel y lo que cuesta subirla, el muro que se puede arrancar (T-046) o un artilugio (T-064, T-111), que no sube y se desmonta.
+- `plantPanel.ts`: Panel de lo seleccionado en el tablero (`plantPanelOf`; T-064, antes en `BoardScene.ts`).
 - `powerAim.ts`: Lo que se ve al apuntar un poder que se lanza a una casilla (T-021; separado de `BoardScene.ts` en T-081): la granada, con su alcance y la granada fantasma, y el muro de hielo, con sus casillas y sus bloques fantasma.
 - `rebootStage.ts`: El reinicio en la escena del tablero (T-100): `RebootStage` lleva la cuenta de Sasser del estado a la pantalla.
 - `roofStage.ts`: Las azoteas de Blaster en la escena del tablero (T-110).
@@ -303,6 +311,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/sim/
 
+- `antiair.sim.ts`: Simulacion de la antiaerea en los brotes 1 a 11 (T-118), con bots: `npm run sim`.
+- `antiairBot.ts`: El bot con dos antiaereas (T-118): una en el segundo carril y otra en el cuarto, que entre las dos cubren los cinco, desde la ronda 4 y con sus columnas ya montadas.
 - `blaster.sim.ts`: Simulacion del brote 11, Blaster, el Francotirador (T-109 y T-110), con bots: `npm run sim`.
 - `bot.ts`: Bots para simular un brote entero (T-026) sin pantalla: juegan con las reglas de `core` como lo haria un jugador que sabe lo que hace, para ajustar el guion y comprobar que el escudo importa.
 - `codeRed.sim.ts`: Simulacion del brote 8, Code Red, la Marea Roja (T-087, T-088 y T-089), con bots: `npm run sim`.
@@ -311,9 +321,11 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `nimda.sim.ts`: Simulacion del brote 9, Nimda, con sus puertas en el cesped (T-093) y su jefe (T-094), con bots: `npm run sim`.
 - `outbreaks.sim.ts`: Simulacion de los brotes con bots (T-026): no va con `npm test`, sino con `npm run sim`, porque tarda.
 - `rebootBot.ts`: Lo que hace el bot con la granada (T-100), con `grenade` en su estilo (`bot.ts`): la partida trae una (`GRENADE_LOADOUT`), y la lanza cuando Sasser cuenta, a la casilla donde pilla a mas.
+- `reference.ts`: El bot de referencia de cada brote (`REFERENCE`) y los brotes 8 a 11 con el guion movido (`shuffled`), para comparar partidas con una pieza y sin ella: los usan las simulaciones del Tirachinas (T-111) y de la antiaerea (T-118).
 - `roofBot.ts`: Lo que hace el bot contra Blaster (T-110), con `answersRoof` en su estilo (`bot.ts`): al ver la linea de luz, un muro delante de su blanco, si no hay ya un escudo que la pare.
 - `sasser.sim.ts`: Simulacion del brote 10, Sasser, el Reinicio (T-099 a T-101), con bots: `npm run sim`.
 - `seeded.ts`: El azar con semilla de las simulaciones: con el, cada partida de los bots se puede repetir.
+- `simResult.ts`: Lo que se anota de cada partida simulada (`SimResult`; T-118, antes en `bot.ts`): como acabo, cuanto duro y lo que hizo cada jefe.
 - `slingshot.sim.ts`: Simulacion del Tirachinas en los brotes 1 a 11 (T-111), con bots: `npm run sim`.
 - `slingshotBot.ts`: El bot con un artilugio en vez de su ultima columna de disparadoras (T-111): uno por carril, el Tirachinas o la ballesta, desde la ronda 4.
 - `smelterBot.ts`: Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda.
@@ -376,7 +388,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `enemyView.ts`: Lo que la escena le pide a la vista de cualquier enemigo (`EnemyView`).
 - `entityInfo.ts`: Ficha de informacion (T-010): nombre, nivel, vida, datos y como funciona una disparadora, una mina o un enemigo, con los numeros de las reglas de core.
 - `fusionDragView.ts`: Aspecto del arrastre para fusionar (T-006) o para infundir con una mina (T-009) o un muro (T-024) sembrados.
-- `gadgetPortrait.ts`: Las fotos de los artilugios (T-111; la ballesta, antes en `portrait.ts`): `gadgetPieces` da sus piezas a `portrait.ts`, cargados y listos, para la ficha, los tours y el Taller de Ada.
+- `gadgetPortrait.ts`: Las fotos de los artilugios y de la antiaerea (T-111, T-118; la ballesta, antes en `portrait.ts`): `gadgetPieces` da sus piezas a `portrait.ts`, cargados y listos, para la ficha, los tours y el Taller de Ada.
 - `gadgetView.ts`: Lo comun a los artilugios de Ada en pantalla (T-111, `GadgetView`; antes en `crossbowView.ts`, T-064): se montan de un golpe de tablas, los muerden, se duermen, se desmontan, se recolocan y se rompen en astillas.
 - `gardenArt.ts`: Jardincito de los niveles con premio (T-027), sin Phaser y con test: tramo segun el nivel (`gardenTier`), donde va cada trozo (`gardenSpots`) y su pintor (`paintGardenPiece`).
 - `greenhouseArt.ts`: El plano del Invernadero (T-074, IV-03): donde esta cada sitio (el Laboratorio de Patty, el Taller de Ada, el Refugio y la mesa de investigacion, T-083) y los pintores de Canvas 2D, sin Phaser, de sus muebles.
@@ -524,6 +536,15 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `sprayerArt.ts`: Las tres propuestas de la que dispara (T-091, TC-04), sin Phaser: el escarabajo bombardero con un bote de espray de abdomen, la chinche con un extintor y la arana con un surtidor de gasolina.
 - `textures.ts`: Texturas de las tropas de la ciudad (T-091): las piezas de cada propuesta, sus disparos y el haz de la farola (`CITY_TEX`).
 
+## src/game/view/cucumber/
+
+- `antiairView.ts`: La antiaerea en pantalla (T-118, `AntiairView`): mira al cielo, se inclina hacia lo que vuela por sus carriles y, al tirar, el fruto se estira, suelta el chorro y se queda encogido hasta que se vuelve a llenar.
+- `designs.ts`: Las tres propuestas del pepinillo del diablo (T-118): donde nace cada fruto y lo que se pinta detras (`back`) y delante (`front`).
+- `jetView.ts`: El chorro de semillas de la antiaerea (T-118, `JetView`): una ristra que sale de su boca en arco, sigue a su blanco y revienta en jugo al dar.
+- `kit.ts`: Piezas del pepinillo del diablo (T-118): medidas, colores y pintores del fruto, sus hojas, su tallo, su flor y la semilla que lanza.
+- `motion.ts`: Como se mueve el pepinillo del diablo (T-118): se estira al soltar el chorro, se queda encogido y se vuelve a llenar mientras recarga (`fruitShape`), se inclina hacia lo que vuela (`leanTo`) y elige con que fruto dispara (`fruitFor`).
+- `textures.ts`: Las texturas del pepinillo del diablo (T-118): lo de detras y lo de delante de la planta, su fruto con cada cara, la planta entera (la carta en la mano, el fantasma y la ficha) y la semilla del chorro.
+
 ## src/game/view/floors/
 
 - `asphalt.ts`: Suelo de la ciudad (T-097, TA-02): el asfalto roto con raices de los brotes 10 en adelante.
@@ -625,6 +646,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `Card.tsx`: Carta del HUD.
 - `ClaudeLogo.tsx`: Logo de Claude para los creditos (T-011): la chispa de rayos redondeados en su color terracota, dibujada con codigo como el resto del arte del juego (ADR-0004).
 - `Credits.tsx`: Creditos (T-011, I-09): autor, desarrollo con Claude (con su logo), estetica inspirada en Plants vs.
+- `CucumberIcon.tsx`: El pepinillo del diablo en miniatura (T-118, `CucumberIcon`) para su carta, su panel y los dibujos del tour: el fruto con sus verruguitas y su cuello amarillo, que mira al cielo y suelta tres semillas.
 - `DefeatScreen.tsx`: Pantalla de derrota (ADR-0007, `DefeatScreen`): una superposicion como el menu de pausa con "Jugar otra vez" y "Volver al Invernadero", la historia de Creeper si gano el (T-008) y las semillas que se lleva (T-020) con su saldo nuevo.
 - `FriendsHelp.tsx`: La ayuda de Patty y Boxer en la pantalla de derrota (0.30.3, `FriendsHelp`): Boxer dice que estan preocupados y Patty, que le van a ayudar, con lo que regalan.
 - `GameCanvas.tsx`: Monta el juego a pantalla completa.
@@ -638,7 +660,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `Lives.tsx`: Vidas de la partida (`Lives`, D-07): un corazon por vida; el que se pierde se rompe y se apaga.
 - `NameField.tsx`: Campo para escribir el nombre del jugador (T-033): en la vineta en la que Boxer lo pregunta y en Opciones.
 - `OverloadBar.tsx`: Barra de sobrecarga (T-042), el rasgo del brote 4: un medidor de memoria de maquina vieja que se llena con los enemigos vivos en el cesped.
-- `PattyLab.tsx`: Laboratorio de Patty (T-036, `PattyLab`): los inventos y el vivero, siempre abiertos en el Invernadero; fabricar y mejorar un invento (T-022) y subir el nivel base de la disparadora (T-023), que es tambien el del Tirachinas (0.42.0).
+- `PattyLab.tsx`: Laboratorio de Patty (T-036, `PattyLab`): los inventos y el vivero, siempre abiertos en el Invernadero.
 - `PauseMenu.tsx`: Menu de pausa (ADR-0007): el juego queda congelado detras y desde aqui se llega a los ajustes o se sale al menu de inicio (T-011), con la partida guardada.
 - `Players.tsx`: Jugadores del aparato (T-034, ADR-0018): quien juega y la pantalla de jugadores con su avatar y la confirmacion de borrar (`PlayerChip`, `PlayersPanel`, `PlayerAvatar`, `RemovePlayer`, `PlayerNameSetting`).
 - `PowerPanel.tsx`: Panel izquierdo de los poderes (T-021): un boton por poder, con su dibujo y sus cargas.

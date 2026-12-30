@@ -7,7 +7,7 @@
  */
 import { LIMITS, OUTBREAKS } from '../config/balance';
 import { CARDS, withCards } from './cards';
-import { isGadgetKind } from './gadgets';
+import { isSideKind } from './gadgets';
 import type { CardId, MatchState } from './match';
 import { outbreakIndex, outbreakScript, outbreaksBefore, roundCount, type OutbreakId } from './outbreaks';
 import type { ElementType } from './plants';
@@ -157,7 +157,7 @@ export function unlockRound(outbreak: OutbreakId, feature: Feature): number | nu
  * artilugio, para montarlo (T-064).
  */
 export function sowFeature(card: CardId): Feature {
-  if (card === 'shooter' || card === 'shield' || isGadgetKind(card)) return card;
+  if (card === 'shooter' || card === 'shield' || isSideKind(card)) return card;
   return card === 'fire' ? 'fireMine' : 'iceMine';
 }
 
@@ -174,7 +174,7 @@ export function infuseFeature(element: ElementType): Feature {
 export function availableCards(state: MatchState): CardId[] {
   const unlocked = unlockedNow(state);
   return CARDS.filter(
-    (card) => unlocked.has(sowFeature(card)) || (card !== 'shooter' && !isGadgetKind(card) && unlocked.has(infuseFeature(card))),
+    (card) => unlocked.has(sowFeature(card)) || (card !== 'shooter' && !isSideKind(card) && unlocked.has(infuseFeature(card))),
   );
 }
 

@@ -229,6 +229,28 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [impact('impactSoft_heavy_000'), impact('footstep_snow_001', { delayMs: 30, lengthMs: 260, fadeOutMs: 150, gainDb: -5 })],
     ],
   },
+  cucumberSquirt: {
+    about: 'El pepinillo del diablo suelta su chorro (T-118): el tapon que salta y el agua que sale a presion (dos variantes)',
+    pick: [
+      [ui('drop_002', { rate: 1.25, gainDb: -2 }), hiss(120, 210, -9), impact('footstep_grass_003', { delayMs: 20, lengthMs: 160, fadeOutMs: 100, gainDb: -10 })],
+      [ui('drop_002', { rate: 1.12, gainDb: -2 }), hiss(300, 230, -9), impact('footstep_grass_001', { delayMs: 20, lengthMs: 160, fadeOutMs: 100, gainDb: -10 })],
+    ],
+    alternatives: [
+      [scifi('slime_000', { rate: 1.5, lengthMs: 260, fadeOutMs: 140, lowpassHz: 3600 }), sfxr('fireShot', { gainDb: -12 })],
+      [ui('pluck_002', { rate: 0.9, lowpassHz: 3000 }), rpg('cloth1', { delayMs: 20, rate: 1.6, gainDb: -8 })],
+    ],
+  },
+  jetHit: {
+    about: 'El chorro da en lo que vuela (T-118): un chapoteo con las semillas que rebotan (dos variantes)',
+    pick: [
+      [impact('impactSoft_medium_001', { rate: 1.2 }), ui('drop_004', { delayMs: 10, rate: 1.1, gainDb: -7 }), impact('impactWood_light_001', { delayMs: 45, rate: 1.5, gainDb: -12 })],
+      [impact('impactSoft_medium_003', { rate: 1.2 }), ui('drop_004', { delayMs: 10, gainDb: -7 }), impact('impactWood_light_003', { delayMs: 55, rate: 1.5, gainDb: -12 })],
+    ],
+    alternatives: [
+      [scifi('slime_000', { rate: 1.25, lengthMs: 300, fadeOutMs: 180, gainDb: -3 }), impact('impactGeneric_light_001', { gainDb: -5 })],
+      [impact('impactPunch_medium_002', { rate: 1.25, lowpassHz: 3200 }), impact('footstep_snow_002', { delayMs: 15, lengthMs: 200, fadeOutMs: 120, gainDb: -8 })],
+    ],
+  },
   plantDestroyed: {
     about: 'Una planta o una mina se rompen a mordiscos: golpe sordo y hojas',
     // Elegido de oido por Carmine (21 nov 2026).
@@ -585,6 +607,20 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     alternatives: [
       [ui('drop_003', { rate: 0.6 }), impact('impactPunch_medium_002', { gainDb: -5, lowpassHz: 2200 })],
       [impact('impactGeneric_light_002', { rate: 0.7 }), impact('impactSoft_heavy_002', { gainDb: -4 })],
+    ],
+  },
+  dropperFall: {
+    about: 'Cae Dropper (T-118): el pop, las alas que se paran y las tuercas de su saco por el suelo',
+    pick: [
+      sfxr('pixelPop', { gainDb: -5 }),
+      sfxr('buzz', { rate: 0.5, lengthMs: 420, fadeOutMs: 340, lowpassHz: 1200, gainDb: -8 }),
+      impact('impactMetal_light_001', { delayMs: 220, rate: 0.9, gainDb: -3 }),
+      impact('impactMetal_light_003', { delayMs: 310, rate: 1.1, gainDb: -6 }),
+      impact('impactMetal_light_002', { delayMs: 420, rate: 1.25, gainDb: -9 }),
+    ],
+    alternatives: [
+      [sfxr('pixelPop', { gainDb: -5 }), sfxr('fallWhistle', { delayMs: 30, rate: 1.2, gainDb: -12 }), impact('impactTin_medium_002', { delayMs: 260, gainDb: -3 }), impact('impactTin_medium_004', { delayMs: 380, rate: 1.2, gainDb: -8 })],
+      [sfxr('pixelPop', { gainDb: -5 }), rpg('handleCoins', { delayMs: 200, rate: 0.7, lengthMs: 520, fadeOutMs: 300, lowpassHz: 3400 })],
     ],
   },
   brickFall: {

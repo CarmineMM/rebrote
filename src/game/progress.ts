@@ -45,8 +45,9 @@ import {
 import { NO_RESEARCH, sanitizeResearch, type ResearchId, type ResearchWallet } from './core/research';
 import { addSeeds, settleSeeds, type SeedPayout } from './core/seeds';
 import { buyPower, investigate, sanitizeCarried, sanitizeOwned, toggleCarried, upgradePower, type Devices, type Wallet } from './core/shop';
+import { upgradeAntiair } from './core/antiairLevels';
 import { buySlingshotUpgrade, withoutOrphans } from './core/slingshotUpgrades';
-import { NO_UPGRADES, buildDevice, buyUpgrade, hasUpgrades, sanitizeDevices, sanitizeUpgrades, upgradeDevice, type SlingshotUpgradeId, type WorkshopUpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
+import { NO_UPGRADES, UPGRADE_IDS, buildDevice, buyUpgrade, sanitizeDevices, sanitizeUpgrades, upgradeDevice, upgradeStep, type SlingshotUpgradeId, type WorkshopUpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
 import { profiles } from './profiles';
 import type { SaveStore } from './storage';
 
@@ -130,7 +131,7 @@ export interface Progress extends Wallet, WorkshopWallet, RefugeWallet, Research
   readonly helped: readonly string[];
   /** Engranajes (T-073): lo cobrado al vencer brotes con el Taller abierto, menos lo gastado en el. Entero, de 0 a `GEARS.maxBalance`. */
   readonly gears: number;
-  /** Pasos comprados de cada mejora del Taller de Ada (T-073) y del Tirachinas (T-113); la que no sale, sin comprar. Se copian a cada partida nueva. */
+  /** Pasos comprados de cada mejora del Taller de Ada (T-073) y del Tirachinas (T-113), y niveles de mas de la antiaerea (T-118); la que no sale, sin comprar. Se copian a cada partida nueva. */
   readonly upgrades: Upgrades;
   /**
    * El Refugio (T-075): null hasta acabar (o saltar) las viñetas de "Ada confia" (`REFUGE_STORY`), que lo abren con los
@@ -270,7 +271,7 @@ export function hasProgress(progress: Progress): boolean {
     Object.keys(progress.losses).length > 0 ||
     progress.helped.length > 0 ||
     progress.gears > 0 ||
-    hasUpgrades(progress.upgrades) ||
+    UPGRADE_IDS.some((id) => upgradeStep(progress.upgrades, id) > 0) ||
     progress.refuge !== null
   );
 }
@@ -445,6 +446,11 @@ export class ProgressKeeper {
   /** Sube un paso el nivel base de la disparadora (T-023), con las mismas garantias que la tienda. */
   buyBaseLevel(): ShopResult {
     return this.attempt((progress) => buyBaseLevel(progress));
+  }
+
+  /** Laboratorio de Patty (T-118): sube un nivel la antiaerea con semillas, con las mismas garantias que la tienda. */
+  upgradeAntiair(): ShopResult {
+    return this.attempt((progress) => upgradeAntiair(progress));
   }
 
   /** Mesa de investigacion (T-083): investiga `id` con semillas (y engranajes, T-106), con las mismas garantias que la tienda. */

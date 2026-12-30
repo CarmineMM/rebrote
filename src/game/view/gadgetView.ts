@@ -2,12 +2,12 @@
  * Lo comun a los artilugios de Ada en pantalla (T-111, `GadgetView`; antes en `crossbowView.ts`, T-064): se montan de un golpe de tablas, los
  * muerden, se duermen, se desmontan, se recolocan y se rompen en astillas.
  *
- * Cada artilugio (`CrossbowView`, `SlingshotView`) pone su textura y lo suyo: como carga, como dispara y como sigue al estado (`sync`). No
+ * Cada artilugio (`CrossbowView`, `SlingshotView`) y la antiaerea (`AntiairView`, T-118: una planta que se maneja igual) pone su textura y lo suyo: como carga, como dispara y como sigue al estado (`sync`). No
  * decide nada: las reglas son de `core/`.
  */
 import * as Phaser from 'phaser';
 import type { Cell } from '../core/board';
-import type { GadgetKind } from '../core/gadgets';
+import type { SideKind } from '../core/gadgets';
 import type { Effects } from './effects';
 import { entityDepth, perspective } from './layout';
 import type { ScreenPoint } from './perspective';
@@ -33,7 +33,7 @@ interface Pulse {
 }
 
 export abstract class GadgetView {
-  abstract readonly kind: GadgetKind;
+  abstract readonly kind: SideKind;
   protected readonly holder: Phaser.GameObjects.Container;
   protected readonly figure: Phaser.GameObjects.Container;
   protected readonly body: Phaser.GameObjects.Image;
@@ -41,6 +41,8 @@ export abstract class GadgetView {
   protected readonly cellWidth: number;
   protected readonly squash: Pulse = { v: 0 };
   protected asleep = false;
+  /** Lo que destella y se gasta con el: su cuerpo y lo que cada uno le anada. */
+  protected readonly tinted: Phaser.GameObjects.Image[];
   private readonly shadow: Phaser.GameObjects.Image;
   private lifted = false;
   private flashTimer?: Phaser.Time.TimerEvent;
@@ -65,6 +67,7 @@ export abstract class GadgetView {
       .setAlpha(sprout ? 0 : 1)
       .setDepth(depth - 0.5);
     this.body = scene.add.image(0, 0, texture).setOrigin(origin.x, origin.y).setScale(scale);
+    this.tinted = [this.body];
     this.figure = scene.add.container(0, 0, [this.body]);
     this.holder = scene.add.container(this.base.x, this.base.y, [this.figure]).setDepth(depth);
     if (!sprout) return;
@@ -83,7 +86,7 @@ export abstract class GadgetView {
     });
     scene.time.delayedCall(180, () => {
       fx.dirt(this.base.x, this.base.y, 12);
-      fx.bark(this.base.x, this.base.y - this.cellWidth * 0.25, 4);
+      this.chips(this.base.x, this.base.y - this.cellWidth * 0.25, 4);
       fx.groundRing(this.base.x, this.base.y, this.cellWidth * 1.05, this.cellWidth * 0.32, 0xf0c27a, depth - 0.4, 380, 0.8);
     });
   }
@@ -102,7 +105,7 @@ export abstract class GadgetView {
   bitten(): void {
     this.pulse(this.squash, 300);
     this.flash();
-    this.fx.bark(this.base.x + this.cellWidth * 0.3, this.base.y - this.cellWidth * 0.35, 3);
+    this.chips(this.base.x + this.cellWidth * 0.3, this.base.y - this.cellWidth * 0.35, 3);
   }
 
   /** Mientras se lleva en la mano para recolocarlo: sigue en su casilla, medio transparente. */
@@ -144,7 +147,7 @@ export abstract class GadgetView {
           duration: 160,
           ease: 'Quad.Out',
           onStart: () => {
-            this.fx.bark(x, y - w * 0.3, 6);
+            this.chips(x, y - w * 0.3, 6);
             this.fx.dirt(x, y, 8);
           },
         },
@@ -167,7 +170,7 @@ export abstract class GadgetView {
   die(): void {
     this.stop();
     const w = this.cellWidth;
-    this.fx.bark(this.base.x, this.base.y - w * 0.4, 16);
+    this.chips(this.base.x, this.base.y - w * 0.4, 16);
     this.fx.dirt(this.base.x, this.base.y, 12);
     this.scene.cameras.main.shake(110, 0.002);
     this.scene.tweens.add({
@@ -183,6 +186,11 @@ export abstract class GadgetView {
     this.fadeShadow(320);
   }
 
+  /** Lo que salta de el al golpearlo: astillas. */
+  protected chips(x: number, y: number, count: number): void {
+    this.fx.bark(x, y, count);
+  }
+
   /** Tira a gastado con la vida que le queda (`ratio`, de 0 a 1), multiplicado: el dibujo se sigue leyendo. Un destello en curso manda. */
   protected setWear(ratio: number): void {
     const lost = 1 - Phaser.Math.Clamp(ratio, 0, 1);
@@ -193,7 +201,7 @@ export abstract class GadgetView {
       return Math.round(from + (to - from) * k) << shift;
     };
     this.restTint = mix(16) | mix(8) | mix(0);
-    if (!this.flashTimer) this.body.setTintMode(Phaser.TintModes.MULTIPLY).setTint(this.restTint);
+    if (!this.flashTimer) this.tint(this.restTint, Phaser.TintModes.MULTIPLY);
   }
 
   /** El aplastamiento de `squash`, sobre la figura. Se llama en cada `sync`. */
@@ -204,11 +212,15 @@ export abstract class GadgetView {
 
   protected flash(ms = 70): void {
     this.flashTimer?.remove();
-    this.body.setTintMode(Phaser.TintModes.FILL).setTint(0xffffff);
+    this.tint(0xffffff, Phaser.TintModes.FILL);
     this.flashTimer = this.scene.time.delayedCall(ms, () => {
       this.flashTimer = undefined;
-      this.body.setTintMode(Phaser.TintModes.MULTIPLY).setTint(this.restTint);
+      this.tint(this.restTint, Phaser.TintModes.MULTIPLY);
     });
+  }
+
+  private tint(color: number, mode: Phaser.TintModes): void {
+    for (const image of this.tinted) image.setTintMode(mode).setTint(color);
   }
 
   protected pulse(value: Pulse, durationMs: number): void {
