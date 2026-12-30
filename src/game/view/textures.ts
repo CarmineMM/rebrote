@@ -34,8 +34,8 @@ import type { Ctx } from './canvasKit';
 import { SHOOTER, type ShooterCannons, type ShooterDesign, type ShooterVariant } from './shooterShape';
 import { SHOOTER_CANNONS, SHOOTER_VARIANTS } from './shooters/design';
 import { WALL_SIZE, WALL_WEARS, paintWall, type WallWear } from './wallArt';
-import { BOLT_SIZE, CROSSBOW_DESIGN, CROSSBOW_DRAW_FRAMES, CROSSBOW_SIZE, PIERCE_FLASH_SIZE, PLAIN_LOOK, paintBolt, paintCrossbow, paintPierceFlash } from './crossbowArt';
-import type { CrossbowDesign, CrossbowLook } from './crossbowArt';
+import { BOLT_SIZE, CROSSBOW_DRAW_FRAMES, CROSSBOW_SIZE, PIERCE_FLASH_SIZE, PLAIN_LOOK, crossbowDesign, paintBolt, paintCrossbow, paintPierceFlash } from './crossbowArt';
+import type { CrossbowLook } from './crossbowArt';
 import { registerDeviceTextures } from './deviceArt';
 import { registerThrottleTextures } from './throttleArt';
 import { ARIL_SIZE, GRENADE_SIZE, ICE_BLOCK_SIZE, ICE_WEARS, paintAril, paintGrenade, paintIceBlock, type IceWear } from './powerArt';
@@ -465,8 +465,8 @@ const lookKey = (look: CrossbowLook): string => (look.cord === 0 && look.bolt ==
  * Textura de la ballesta (T-064) con la cuerda en el fotograma `frame` de `CROSSBOW_DRAW_FRAMES`, con el virote o sin el, y
  * con las mejoras del Taller `look` (T-073; las pinta `registerCrossbowTextures`).
  */
-export const crossbowTexture = (frame: number, loaded: boolean, look: CrossbowLook = PLAIN_LOOK, design: CrossbowDesign = CROSSBOW_DESIGN): string =>
-  `${TEX.crossbow}-${design}-${frame}${loaded ? '-loaded' : ''}${lookKey(look)}`;
+export const crossbowTexture = (frame: number, loaded: boolean, look: CrossbowLook = PLAIN_LOOK): string =>
+  `${TEX.crossbow}-${crossbowDesign(look)}-${frame}${loaded ? '-loaded' : ''}${lookKey(look)}`;
 
 /** Textura del virote en vuelo con la punta del paso `step` de su mejora (T-073). */
 export const boltTexture = (step = 0): string => (step === 0 ? TEX.bolt : `${TEX.bolt}-${step}`);
@@ -474,19 +474,17 @@ export const boltTexture = (step = 0): string => (step === 0 ? TEX.bolt : `${TEX
 export { BOLT_SIZE, CROSSBOW_SIZE, PIERCE_FLASH_SIZE } from './crossbowArt';
 
 /**
- * Pinta la ballesta (T-064) de las propuestas `designs`, con el virote y su destello. El juego, la suya; la galeria, todas.
- * Con `look`, tambien la ballesta y el virote con esas mejoras del Taller (T-073): las de la partida, que no cambian en ella.
+ * Pinta la ballesta (T-064), con el virote y su destello. Con `look`, tambien la ballesta y el virote con esas mejoras del Taller (T-073): las de la partida, que no cambian en ella.
  * Lo ya pintado no se vuelve a pintar.
  */
-export function registerCrossbowTextures(scene: Phaser.Scene, designs: readonly CrossbowDesign[] = [CROSSBOW_DESIGN], look: CrossbowLook = PLAIN_LOOK): void {
+export function registerCrossbowTextures(scene: Phaser.Scene, look: CrossbowLook = PLAIN_LOOK): void {
   const paint = (key: string, width: number, height: number, painter: Painter) => paintTexture(scene, artScale, key, width, height, painter);
   const looks = lookKey(look) === '' ? [PLAIN_LOOK] : [PLAIN_LOOK, look];
-  for (const design of designs) {
-    for (const shown of looks) {
-      CROSSBOW_DRAW_FRAMES.forEach((draw, frame) => {
-        for (const loaded of [false, true]) paint(crossbowTexture(frame, loaded, shown, design), CROSSBOW_SIZE.width, CROSSBOW_SIZE.height, (ctx) => paintCrossbow(ctx, design, { draw, loaded }, shown));
-      });
-    }
+  for (const shown of looks) {
+    CROSSBOW_DRAW_FRAMES.forEach((draw, frame) => {
+      for (const loaded of [false, true])
+        paint(crossbowTexture(frame, loaded, shown), CROSSBOW_SIZE.width, CROSSBOW_SIZE.height, (ctx) => paintCrossbow(ctx, crossbowDesign(shown), { draw, loaded }, shown));
+    });
   }
   for (const shown of looks) paint(boltTexture(shown.bolt), BOLT_SIZE.width, BOLT_SIZE.height, (ctx, w, h) => paintBolt(ctx, w, h, shown.bolt));
   paint(TEX.pierceFlash, PIERCE_FLASH_SIZE.width, PIERCE_FLASH_SIZE.height, paintPierceFlash);
@@ -695,7 +693,7 @@ export function registerTextures(scene: Phaser.Scene, scale = 1, look: CrossbowL
   registerShooterTextures(scene, SHOOTER);
   for (const wear of WALL_WEARS) paint(wallTexture(wear), WALL_SIZE.width, WALL_SIZE.height, (ctx) => paintWall(ctx, wear));
   paint(TEX.barkChip, 20, 16, paintBarkChip);
-  registerCrossbowTextures(scene, [CROSSBOW_DESIGN], look);
+  registerCrossbowTextures(scene, look);
   // Poderes (T-021): la granada y los bloques del muro de hielo; los ingenios de Ada (T-081), en `deviceArt.ts`, y el aura de
   // A toda marcha (T-106), en `throttleArt.ts`.
   for (const lit of [false, true]) paint(lit ? TEX.grenade.lit : TEX.grenade.idle, GRENADE_SIZE.width, GRENADE_SIZE.height, (ctx) => paintGrenade(ctx, lit));

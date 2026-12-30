@@ -11,16 +11,19 @@ import { crossbowLook } from './crossbowArt';
 import { portraitUrl } from './portrait';
 import { slingshotLook } from './slingshotArt';
 import { registerSlingshotPhoto } from './slingshotTextures';
+import { registerCrossbowTextures } from './textures';
 
 export function researchPortraits(scene: Phaser.Scene, upgrades: Upgrades): ResearchArt {
   const shooter = (cannons: CannonCount, element: ElementType | null) => portraitUrl(scene, { kind: 'shooter', cannons, element, level: 1 }, { backdrop: false });
   const look = slingshotLook(upgrades);
   registerSlingshotPhoto(scene, look);
+  const crossbow = crossbowLook(upgrades);
+  registerCrossbowTextures(scene, crossbow);
   return {
     fuse: shooter(2, null),
     infuse: shooter(1, 'fire'),
     plantHp: shooter(1, null),
-    gadgetHp: portraitUrl(scene, hasUpgrades(upgrades) ? { kind: 'crossbow', look: crossbowLook(upgrades) } : { kind: 'crossbow' }, { backdrop: false }),
+    gadgetHp: portraitUrl(scene, hasUpgrades(upgrades) ? { kind: 'crossbow', look: crossbow } : { kind: 'crossbow' }, { backdrop: false }),
     slingshot: portraitUrl(scene, { kind: 'slingshot', element: null, look }, { backdrop: false }),
   };
 }

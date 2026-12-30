@@ -12,7 +12,8 @@
  * `CROSSBOW_SIZE.muzzleX`, `muzzleY`, justo donde estaba la del cargado (`BOLT_SIZE.tipX` es su punta en su textura).
  *
  * Las mejoras del Taller de Ada (T-073, EN-07) se ven en ella (`CrossbowLook`): la cuerda, mas gruesa y de otro color, y
- * el virote, con otra punta, cada vez mas en cada paso (`CORD_STYLES` y `BOLT_TIPS`, en `crossbowKit.ts`).
+ * el virote, con otra punta, cada vez mas en cada paso (`CORD_STYLES` y `BOLT_TIPS`, en `crossbowKit.ts`). Con las dos en
+ * el ultimo, cambia tambien de montura (`crossbowDesign`).
  */
 import {
   BOLT,
@@ -32,12 +33,15 @@ import {
   stepStyle,
 } from './crossbowKit';
 import { CROSSBOW_DESIGNS, CROSSBOW_MOUNTS, type CrossbowDesign } from './crossbowDesigns';
-import { upgradeStep, type Upgrades } from '../core/workshop';
+import { WORKSHOP_UPGRADE_IDS, upgradeStep, upgradeSteps, type Upgrades } from '../core/workshop';
 
 export { CROSSBOW_DESIGNS, CROSSBOW_SIZE, type CrossbowDesign };
 
 /** La propuesta que usa el juego (BA-09): la a), el tripode, elegida por Carmine el 14 dic 2026. La galeria pinta las tres. */
 export const CROSSBOW_DESIGN: CrossbowDesign = 'tripod';
+
+/** La de la ballesta con todo el Taller comprado: la c), la caja de herramientas (0.45.1, Carmine, 30 dic 2026). */
+export const CROSSBOW_MAX_DESIGN: CrossbowDesign = 'toolbox';
 
 /** Como esta la ballesta: cuanto se ha tensado la cuerda (0 suelta, 1 tensa del todo) y si tiene el virote en la canal. */
 export interface CrossbowPose {
@@ -59,6 +63,11 @@ export function crossbowLook(upgrades: Upgrades): CrossbowLook {
   return { cord: upgradeStep(upgrades, 'cord'), bolt: upgradeStep(upgrades, 'bolt') };
 }
 
+/** La montura con las mejoras `look`: la de siempre hasta tener la cuerda y el virote en su ultimo paso; con uno solo no cambia. */
+export function crossbowDesign(look: CrossbowLook): CrossbowDesign {
+  return WORKSHOP_UPGRADE_IDS.every((id) => look[id] >= upgradeSteps(id)) ? CROSSBOW_MAX_DESIGN : CROSSBOW_DESIGN;
+}
+
 /** Fotogramas de la cuerda que el juego pinta como texturas, de suelta a tensa. */
 export const CROSSBOW_DRAW_FRAMES = [0, 0.33, 0.66, 1] as const;
 
@@ -75,7 +84,7 @@ export function paintCrossbow(ctx: Ctx, design: CrossbowDesign, pose: CrossbowPo
   mount.back(ctx, rig);
   paintProd(ctx, rig);
   paintTiller(ctx, mount.backX);
-  mount.mid(ctx, rig);
+  mount.mid(ctx, rig, look.bolt);
   if (pose.loaded) {
     // Sombra del virote en la canal, para que se lea encima de la cureña.
     ctx.beginPath();

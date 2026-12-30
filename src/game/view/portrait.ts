@@ -68,7 +68,7 @@ import { MORRIS_DESIGN, MORRIS_RIGS, MORRIS_SIZE } from './morrisArt';
 import { STATUE_DESIGN, STATUE_SIZE } from './michelangeloArt';
 import { MELISSA_DESIGN, MELISSA_RIG, MELISSA_SIZE } from './melissaArt';
 import { MELISSA_TEX, STATUE_TEX } from './sleeperTextures';
-import { CROSSBOW_DESIGN, crossbowLook } from './crossbowArt';
+import { crossbowLook } from './crossbowArt';
 import { gadgetPieces, isGadgetSubject, type GadgetSubject } from './gadgetPortrait';
 import { hasUpgrades, type Upgrades } from '../core/workshop';
 import { CALTROP_SIZE, GEAR_WHEEL_SIZE, caltropTexture, wheelTexture } from './deviceArt';
@@ -256,7 +256,7 @@ export function tourGroundUrl(floor: FloorDesign): string {
  */
 export function workshopPortrait(scene: Phaser.Scene, upgrades: Upgrades): string {
   const look = crossbowLook(upgrades);
-  registerCrossbowTextures(scene, [CROSSBOW_DESIGN], look);
+  registerCrossbowTextures(scene, look);
   return portraitUrl(scene, hasUpgrades(upgrades) ? { kind: 'crossbow', look } : { kind: 'crossbow' }, { backdrop: false });
 }
 

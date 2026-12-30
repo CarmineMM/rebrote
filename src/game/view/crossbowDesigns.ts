@@ -7,12 +7,15 @@
  * de arriba (arco, cureña, cuerda y virote) es comun y esta en `crossbowKit.ts`; el orden lo pone `paintCrossbow`.
  */
 import {
+  BOLT_TIPS,
   BRASS,
   BRASS_LINE,
   CROSSBOW_COLORS,
   CROSSBOW_SIZE,
   type CrossbowRig,
   type Ctx,
+  GOLD,
+  IVORY,
   PROD,
   type Point,
   RAIL,
@@ -28,6 +31,7 @@ import {
   paintTuckedPencil,
   roundRectPath,
   sideFill,
+  stepStyle,
 } from './crossbowKit';
 import { LEATHER, LEATHER_LINE, gearPath } from './characters/adaKit';
 
@@ -38,7 +42,8 @@ export interface CrossbowMount {
   /** Donde empieza la cureña por detras. */
   readonly backX: number;
   back(ctx: Ctx, rig: CrossbowRig): void;
-  mid(ctx: Ctx, rig: CrossbowRig): void;
+  /** `bolt`: el paso del virote, para los de repuesto. */
+  mid(ctx: Ctx, rig: CrossbowRig, bolt: number): void;
   front(ctx: Ctx, rig: CrossbowRig): void;
 }
 
@@ -349,10 +354,14 @@ const toolbox: CrossbowMount = {
     }
     paintHammer(ctx);
   },
-  mid(ctx) {
-    // Cargador sobre la cureña: caja de madera con dos flejes de latón y tres virotes de repuesto asomando.
+  mid(ctx, _rig, bolt) {
+    // Cargador sobre la cureña: caja de madera con dos flejes de latón y tres virotes de repuesto asomando, como el que
+    // dispara: con el virote en su ultimo paso, de oro y con plumas de marfil.
     const { left, right, top, bottom } = MAGAZINE;
-    const fletch = CROSSBOW_COLORS.fletch;
+    const { gilded } = stepStyle(BOLT_TIPS, bolt);
+    const fletch = gilded ? IVORY : CROSSBOW_COLORS.fletch;
+    const shaft = gilded ? GOLD : CROSSBOW_COLORS.paleWood;
+    const tip = gilded ? GOLD : CROSSBOW_COLORS.brass;
     for (const y of [top + 7, top + 14, top + 21]) {
       // Plumas por detras y punta de latón por delante.
       ctx.beginPath();
@@ -368,7 +377,7 @@ const toolbox: CrossbowMount = {
       ctx.lineTo(right + 7, y);
       ctx.lineTo(right - 2, y + 2.6);
       ctx.closePath();
-      fillStroke(ctx, BRASS[1], BRASS_LINE, 1.3);
+      fillStroke(ctx, tip.fill[1], tip.line, 1.3);
     }
     const wood = CROSSBOW_COLORS.wood;
     roundRectPath(ctx, left, top, right - left, bottom - top, 3);
@@ -378,7 +387,7 @@ const toolbox: CrossbowMount = {
     fillStroke(ctx, '#5a3416', wood.line, 1.4);
     for (const y of [top + 7, top + 14, top + 21]) {
       roundRectPath(ctx, left + 6, y - 1.6, right - left - 12, 3.2, 1.6);
-      ctx.fillStyle = CROSSBOW_COLORS.paleWood.fill[1];
+      ctx.fillStyle = shaft.fill[1];
       ctx.fill();
     }
     for (const x of [left + 3, right - 6]) {

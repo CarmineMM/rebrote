@@ -6,9 +6,11 @@ import {
   CROSSBOW_DESIGN,
   CROSSBOW_DESIGNS,
   CROSSBOW_DRAW_FRAMES,
+  CROSSBOW_MAX_DESIGN,
   CROSSBOW_SIZE,
   type CrossbowDesign,
   type CrossbowLook,
+  crossbowDesign,
   crossbowLook,
   PIERCE_FLASH_SIZE,
   PLAIN_LOOK,
@@ -16,7 +18,7 @@ import {
   paintCrossbow,
   paintPierceFlash,
 } from './crossbowArt';
-import { BOLT_TIPS, CORD_STYLES, CROSSBOW_COLORS, IVORY } from './crossbowKit';
+import { BOLT_TIPS, CORD_STYLES, CROSSBOW_COLORS, GOLD, IVORY } from './crossbowKit';
 
 /** Pinta con el lienzo que escribe SVG (T-028): devuelve el dibujo y lo que ocupa, sin DOM. */
 function paint(painter: (ctx: Ctx) => void) {
@@ -118,7 +120,7 @@ const STEPS = [0, 1, 2, 3, 4, 5] as const;
 const LOOKS: CrossbowLook[] = STEPS.flatMap((cord) => STEPS.map((bolt) => ({ cord, bolt })));
 
 describe('ballesta con las mejoras del Taller de Ada (T-073, EN-07)', () => {
-  const look = (l: CrossbowLook, draw = 1, loaded = true) => paint((ctx) => paintCrossbow(ctx, CROSSBOW_DESIGN, { draw, loaded }, l));
+  const look = (l: CrossbowLook, draw = 1, loaded = true) => paint((ctx) => paintCrossbow(ctx, crossbowDesign(l), { draw, loaded }, l));
 
   it('hay un estilo de cuerda y una punta por paso, del 0 al 5', () => {
     expect(CORD_STYLES).toHaveLength(STEPS.length);
@@ -163,7 +165,21 @@ describe('ballesta con las mejoras del Taller de Ada (T-073, EN-07)', () => {
   });
 
   it('cargada, con cualquier punta, llega justo a la boca', () => {
-    for (const bolt of STEPS) expect(Math.abs(look({ cord: 0, bolt }).box.x1 - CROSSBOW_SIZE.muzzleX)).toBeLessThanOrEqual(1);
+    for (const cord of [0, 5]) for (const bolt of STEPS) expect(Math.abs(look({ cord, bolt }).box.x1 - CROSSBOW_SIZE.muzzleX)).toBeLessThanOrEqual(1);
+  });
+
+  it('solo con la cuerda y el virote al maximo pasa a la caja de herramientas (0.45.1, Carmine)', () => {
+    expect(CROSSBOW_MAX_DESIGN).toBe('toolbox');
+    for (const l of LOOKS) expect(crossbowDesign(l), `cuerda ${l.cord}, virote ${l.bolt}`).toBe(l.cord === 5 && l.bolt === 5 ? 'toolbox' : 'tripod');
+  });
+
+  it('en la caja, la cuerda sigue roja y los virotes, el cargado y los de repuesto, de oro', () => {
+    const { svg } = look({ cord: 5, bolt: 5 }, 0, false);
+    expect(svg).toContain(CORD_STYLES[5].color);
+    // Sin el cargado: lo que se ve de oro y de marfil son los del cargador.
+    expect(svg).toContain(GOLD.fill[1]);
+    expect(svg).toContain(IVORY.fill[1]);
+    expect(crossbow('toolbox', 0, false).svg).not.toContain(IVORY.fill[1]);
   });
 
   it.each(STEPS.map((step) => [step]))('el virote en vuelo del paso %d cabe en su textura con la punta en su sitio', (step) => {

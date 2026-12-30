@@ -24,7 +24,7 @@ import { addPost, collectBasket, collectBox, growRoom, moveSurvivor, seeRefuge, 
 import { EventBus, GameEvents, type NurseryArt } from '../game/EventBus';
 import { emptyProgress, type Progress } from '../game/progress';
 import { SAVE_VERSION, summarizeSave, type SavedGame } from '../game/save';
-import { CROSSBOW_DESIGN, CROSSBOW_SIZE, crossbowLook, paintCrossbow } from '../game/view/crossbowArt';
+import { CROSSBOW_SIZE, crossbowDesign, crossbowLook, paintCrossbow } from '../game/view/crossbowArt';
 import { WORLD, viewFor, type ViewRect } from '../game/view/layout';
 import {
   REFUGE,
@@ -197,7 +197,7 @@ export function crossbowPhoto(upgrades: Upgrades): string {
     const k = Math.min(380 / width, 380 / height);
     ctx.translate((400 - width * k) / 2, 400 - height * k);
     ctx.scale(k, k);
-    paintCrossbow(ctx, CROSSBOW_DESIGN, { draw: 1, loaded: true }, look);
+    paintCrossbow(ctx, crossbowDesign(look), { draw: 1, loaded: true }, look);
   });
   crossbowPhotos.set(key, url);
   return url;
