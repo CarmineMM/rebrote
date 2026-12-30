@@ -124,7 +124,7 @@ describe('escudo (T-024)', () => {
     expect(info.level).toBeNull();
     expect(stat(info, 'Daño')?.value).toBe('1470 al primero');
     expect(stat(info, 'Atraviesa')?.note).toBe(`${formatNumber(1470 / 3)} a cada enemigo`);
-    expect(stat(info, 'Cadencia')?.value).toMatch(/3,2/);
+    expect(stat(info, 'Cadencia')?.value).toMatch(/3,6/);
     expect(info.tags).toEqual([{ text: 'Cuerda nivel 3 · Virote nivel 6', tone: 'nursery' }]);
   });
 

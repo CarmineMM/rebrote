@@ -183,7 +183,7 @@ describe('su dano y sus mejoras', () => {
     for (const level of [1, 2, 5, 6, 10]) {
       expect(slingshotStats(level, NO_UPGRADES).damage).toBeCloseTo(150 * damageMultiplier({ element: null, cannons: 1, level }), 9);
     }
-    expect(slingshotStats(1, NO_UPGRADES)).toEqual({ damage: 150, fireIntervalMs: 3200 });
+    expect(slingshotStats(1, NO_UPGRADES)).toEqual({ damage: 150, fireIntervalMs: 4000 });
     expect(Math.round(slingshotStats(6, NO_UPGRADES).damage)).toBe(725);
   });
 
@@ -217,7 +217,7 @@ describe('con lo que ya existe', () => {
   });
 
   it('Spotter lo cuenta como blanco por su dano por segundo, con su nivel y sus mejoras', () => {
-    expect(firePower(createSlingshot(), NO_UPGRADES)).toBeCloseTo((150 * 1000) / 3200, 9);
+    expect(firePower(createSlingshot(), NO_UPGRADES)).toBeCloseTo((150 * 1000) / 4000, 9);
     const lane: Array<Sown | null> = [createPlant(), createSlingshot(6), createPlant(), null, null, null, null, null, null];
     expect(snipeTarget(lane, 8, NO_UPGRADES)).toBe(1);
   });

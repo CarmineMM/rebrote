@@ -11,6 +11,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { SLINGSHOT } from '../game/config/balance';
 import { CROSSBOW_DESIGNS, type CrossbowDesign } from '../game/view/crossbowArt';
 import {
   PROPOSALS,
@@ -224,7 +225,7 @@ function GadgetLab() {
         <section id="tirachinas">
           <h2>El Tirachinas de Ada y Patty (T-111, TI-05): elegida la a)</h2>
           <p className="gl-hint">
-            Lanza una vaina en arco cada 3,2 s. Al soltar, la liana queda floja; mientras recarga le crece otra vaina y se estira. En cada recarga de la
+            Lanza una vaina en arco cada {String(SLINGSHOT.fireIntervalMs / 1000).replace('.', ',')} s. Al soltar, la liana queda floja; mientras recarga le crece otra vaina y se estira. En cada recarga de la
             vitrina cambia de elemento: normal, fuego, hielo y escudo. Abajo, quietos, sus fotogramas (el sexto, cuando no puede lanzar porque lo tienen
             pegado) y los tres elementos.
           </p>

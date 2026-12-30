@@ -104,16 +104,16 @@ describe('mejorarlo (TI-07 y TI-08)', () => {
     expect(canImproveSlingshot(wallet({ seeds: 9e5, gears: 9e4, research: mine, upgrades: { fork: 5, vine: 5 } }))).toBe(false);
   });
 
-  it('comprarlo todo cuesta justo 17.000 + 90.000 semillas y 425 + 1700 engranajes, y lanza el doble de fuerte cada 2 s', () => {
+  it('comprarlo todo cuesta justo 17.000 + 90.000 semillas y 425 + 1700 engranajes, y lanza el doble de fuerte cada 2,5 s', () => {
     let now = doResearch(wallet({ seeds: 107_000, gears: 2125 }), 'slingshot');
     for (const id of SLINGSHOT_UPGRADE_IDS) for (let i = 0; i < 5; i++) now = buySlingshotUpgrade(now, id);
     expect(now).toMatchObject({ seeds: 0, gears: 0, upgrades: { fork: 5, vine: 5 } });
-    expect(slingshotStats(1, now.upgrades)).toEqual({ damage: 2 * SLINGSHOT.damage, fireIntervalMs: 2000 });
+    expect(slingshotStats(1, now.upgrades)).toEqual({ damage: 2 * SLINGSHOT.damage, fireIntervalMs: 2500 });
   });
 
-  it('horquilla en el nivel 3, liana sin mejorar y nivel base 6: 942 por vaina cada 3,2 s', () => {
+  it('horquilla en el nivel 3, liana sin mejorar y nivel base 6: 942 por vaina cada 4 s', () => {
     const { damage, fireIntervalMs } = slingshotStats(6, { fork: 2 });
-    expect([Math.round(damage), fireIntervalMs]).toEqual([942, 3200]);
+    expect([Math.round(damage), fireIntervalMs]).toEqual([942, 4000]);
   });
 
   it('lo guardado con mejoras y sin la pieza: las suyas no cuentan, las de la ballesta si', () => {

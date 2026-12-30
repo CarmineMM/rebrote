@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.45.2 | 30 dic 2026 | — | La ballesta recarga en 4,5 s sin mejorar (antes, 4) y el Tirachinas, en 4 s (antes, 3,2). Cada mejora de la cuerda y de la liana quita el mismo porcentaje que antes: con todo, 2,03 s y 2,5 s. |
 | 0.45.1 | 30 dic 2026 | — | La ballesta con la cuerda y el virote en su último nivel cambia de aspecto: se monta en la caja de herramientas de Ada, con su cargador de virotes de oro. La cuerda sigue roja y el virote, dorado. Su foto en la mesa de investigación sale bien aunque no se haya abierto antes el Taller. |
 | 0.45.0 | 29 dic 2026 | T-128 | Dos investigaciones pasivas de cinco niveles: "Plantas más resistentes" (8000 semillas por nivel) y "Artilugios más resistentes" (240 engranajes), 200 de vida más cada nivel. El Tirachinas suma las dos y hacerlo cuesta 17.000 semillas y 425 engranajes. |
 | 0.44.6 | 29 dic 2026 | — | En el combate final de Sasser salen el doble de tropas y no paran de llegar mientras siga en pie. Los niveles de las rondas 5 a 8 vuelven a ser los de antes de la 0.44.5. |

@@ -29,11 +29,11 @@ Decisiones BA-01 a BA-10 cerradas por Carmine el 13 dic 2026, con la recomendaci
 | Precio | 150; con el virote o la cuerda al máximo, más (abajo) | Disparadora 100, escudo 150 |
 | Vida | 300 | Disparadora de nivel 1: 300 |
 | Daño del virote | 50 al primero; 16,7 (un tercio) a cada uno de los 3 siguientes | Bala de nivel 1: 20; de nivel 5: 75,5 |
-| Recarga | 4 s (2,4 s hasta T-070) | Disparadora: 1,4 s (1,23 s en el nivel 5) |
+| Recarga | 4,5 s (0.45.2, Carmine, 30 dic 2026; antes, 4 s, y 2,4 s hasta T-070) | Disparadora: 1,4 s (1,23 s en el nivel 5) |
 | Velocidad del virote | 9 casillas/s | Bala: 6 |
 | Desmontarla | Devuelve 75 | |
 
-Daño por segundo (desde T-070, 14 dic 2026): 12,5 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 5, 61,2 desde 0.30.21) y 25 con la fila llena. Por moneda, contra uno solo vale menos que una disparadora de nivel 1; su ventaja es la fila (con dos en fila ya le gana a la de nivel 1, 16,7), con el tope de BA-01, y ni con la fila llena llega a una de nivel 5. Antes de T-070, con 2,4 s, hacía 20,8 y 41,7.
+Daño por segundo (desde 0.45.2): 11,1 contra uno solo (una disparadora de nivel 1 hace 14,3; de nivel 5, 61,2 desde 0.30.21) y 22,2 con la fila llena. Por moneda, contra uno solo vale menos que una disparadora de nivel 1; su ventaja es la fila (con dos en fila ya le gana a la de nivel 1, 14,8), con el tope de BA-01, y ni con la fila llena llega a una de nivel 5. Con 4 s hacía 12,5 y 25; antes de T-070, con 2,4 s, 20,8 y 41,7.
 
 **En la simulación (T-064, 13 dic 2026, `npm run sim`):** los brotes 1 a 5 con el bot de referencia de cada uno, con y sin ballestas (una por carril). Las rondas casi no se acortan y los combates finales, algo: Brain de 47 a 41 s y Morris de 118 a 107 s. No es "tocha". Detalle en `../09-brote-6-melissa.md` ("La ballesta").
 
@@ -43,7 +43,7 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 
 | Mejora | Sin mejorar | Paso 1 | Paso 2 | Paso 3 | Paso 4 | Paso 5 |
 |---|---|---|---|---|---|---|
-| Cuerda (recarga) | 4,0 s | 3,6 s | 3,2 s | 2,8 s | 2,3 s | 1,8 s |
+| Cuerda (recarga) | 4,5 s | 4,05 s | 3,6 s | 3,15 s | 2,59 s | 2,03 s |
 | Virote (daño al primero) | 50 | 90 | 162 | 292 | 525 | 1470 |
 
 - **Lo que sube el virote** (T-106, decidido por Carmine el 25 dic 2026): cada paso, un 80 % sobre el anterior, y el 5, un 180 %, en compuesto como las disparadoras (antes, un 45 % y un 90 %, hasta 420, desde 0.30.22; y 15 más por paso, hasta 125, al principio). La cadencia no cambia.
@@ -51,9 +51,10 @@ Decisiones EN-03 a EN-09 cerradas por Carmine el 15 dic 2026. Los valores están
 - **Los de detrás** siguen llevándose un tercio del daño del virote (con el virote entero, 490), y sigue atravesando a 3. Tiene la misma vida.
 - **Al máximo, montarla cuesta más** (0.37.8, Carmine, 26 dic 2026): con el virote en su último nivel, 100 monedas más (250), y con la cuerda en el suyo, 50 más (200); con las dos, 300. Los niveles de antes no la encarecen. Los números van en `WORKSHOP.setUpExtra` y el precio lo da `crossbowCost`; desmontarla devuelve la mitad de lo que costó. El Taller lo avisa en la chapa antes de comprar ese nivel ("pasará de 150 a 250 monedas") y Ada lo cuenta nada más comprarlo: esos virotes y esa cuerda son más caros.
 - **Se copian a la partida al empezarla** (EN-09), también al rejugar brotes anteriores (regla 15). Con el Taller cerrado, la ballesta es la de siempre.
-- **Se nota en la ballesta** (EN-07), en el tablero y en la foto de su ficha: la cuerda es más gruesa y pasa de crema a coral, trenzada desde el paso 2, y en el 5 es roja del todo, con remates de latón (0.37.8); la punta del virote crece, con aletas desde el paso 2, de latón a cobre (pasos 3 y 4) y a oro (5), con un lazo coral desde el 4 y un brillo en el 5. En el 5 el virote entero es dorado, con plumas de marfil, y al volar deja la estela de oro (0.37.8). Con las dos en el 5 cambia también de montura (0.45.1, Carmine, 30 dic 2026): pasa del trípode a la caja de herramientas, la c) de BA-09, con la misma cuerda roja y el mismo virote de oro, también los de repuesto de su cargador; con una sola al máximo, no. La carta de la ballesta y los dibujos del Taller toman los mismos colores. La cuerda se tensa durante toda la recarga, sea de 4 s o de 1,8 s.
+- **Se nota en la ballesta** (EN-07), en el tablero y en la foto de su ficha: la cuerda es más gruesa y pasa de crema a coral, trenzada desde el paso 2, y en el 5 es roja del todo, con remates de latón (0.37.8); la punta del virote crece, con aletas desde el paso 2, de latón a cobre (pasos 3 y 4) y a oro (5), con un lazo coral desde el 4 y un brillo en el 5. En el 5 el virote entero es dorado, con plumas de marfil, y al volar deja la estela de oro (0.37.8). Con las dos en el 5 cambia también de montura (0.45.1, Carmine, 30 dic 2026): pasa del trípode a la caja de herramientas, la c) de BA-09, con la misma cuerda roja y el mismo virote de oro, también los de repuesto de su cargador; con una sola al máximo, no. La carta de la ballesta y los dibujos del Taller toman los mismos colores. La cuerda se tensa durante toda la recarga, sea de 4,5 s o de 2,03 s.
 - **Su panel y su ficha** dicen "Cuerda nivel 3 · Virote nivel 2" y los números de verdad (daño, lo que atraviesa y cadencia). Sin mejorar, las dos van en el nivel 1. Hasta 0.31.6 decían "Cuerda 2 de 5", que parecía que tuviera varias cuerdas o varios disparos (Carmine, 21 dic 2026).
-- **Con todo comprado** hace 816,7 de daño por segundo contra un enemigo y 1633 con la fila llena (T-106; antes, 233,3 y 466,7): entre una disparadora de nivel 10 (447,3) y una de nivel 15 (3176). La simulación, en `../10-taller-y-refugio.md`.
+- **La recarga** sube medio segundo desde 0.45.2 (Carmine, 30 dic 2026) y cada paso de la cuerda quita lo mismo que antes en proporción: 10, 20, 30, 42,5 y 55 % de la base.
+- **Con todo comprado** hace 725,9 de daño por segundo contra un enemigo y 1452 con la fila llena (antes de 0.45.2, 816,7 y 1633): entre una disparadora de nivel 10 (447,3) y una de nivel 15 (3176). La simulación, en `../10-taller-y-refugio.md`.
 
 ### El Tirachinas (T-111)
 La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por Carmine el 26 dic 2026; su aspecto es el de la rama clavada en la caja de herramientas (TI-05). Reglas en `src/game/core/slingshot.ts` y `pods.ts`; los valores, como PROVISIONAL en `SLINGSHOT` (`src/game/config/balance/gadgets.ts`). Diseño en `../17-tirachinas.md`. Se hace en la mesa de investigación desde que se vence a Sasser (T-113).
@@ -71,7 +72,7 @@ La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por
 | Precio | 250 (0.39.1, Carmine, 26 dic 2026; antes, 200) | Disparadora 100, ballesta 150 |
 | Vida | 300; con escudo, 600 | Ballesta 300 |
 | Daño de la vaina con nivel base 1 | 150 | Semilla 20, virote 50 |
-| Recarga | 3,2 s | Disparadora 1,4 s, ballesta 4 s |
+| Recarga | 4 s (0.45.2, Carmine, 30 dic 2026; antes, 3,2 s) | Disparadora 1,4 s, ballesta 4,5 s |
 
 **Hacerlo y mejorarlo (T-113, TI-06 a TI-09, Carmine, 26 dic 2026).** En su hoja de la mesa (`interfaz-y-progreso.md`): hacerlo cuesta 17.000 semillas y 425 engranajes (0.45.0, Carmine, 29 dic 2026; antes, 12.000 y 300). Hecho, su carta sale para elegir antes de cualquier brote, también al rejugar los de antes. Sus dos mejoras tienen seis niveles, se compran en cualquier orden y se copian a la partida al empezarla. Reglas en `src/game/core/slingshotUpgrades.ts`; precios, PROVISIONAL, en `RESEARCH.slingshot` y `SLINGSHOT_UPGRADES`.
 
@@ -79,7 +80,7 @@ La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por
 |---|---|---|---|---|---|---|
 | Horquilla: daño con nivel base 1 | 150 | 172 | 195 | 225 | 255 | 300 |
 | Precio, en engranajes (1700) | | 120 | 200 | 300 | 440 | 640 |
-| Liana: recarga | 3,2 s | 2,9 s | 2,7 s | 2,5 s | 2,3 s | 2,0 s |
+| Liana: recarga | 4 s | 3,63 s | 3,38 s | 3,13 s | 2,88 s | 2,5 s |
 | Precio, en semillas (90.000) | | 6000 | 10.000 | 16.000 | 24.000 | 34.000 |
 
 - **Se notan en la pieza:** la horquilla gana refuerzos de latón y la liana, vueltas, hojas y, al máximo, flores.

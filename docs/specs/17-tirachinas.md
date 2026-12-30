@@ -25,7 +25,7 @@ No se confunde con el paraguas, que llega en el brote 12 y es una montura.
 | Precio en la partida | 250 (200 hasta 0.39.1) | Disparadora 100, ballesta 150 |
 | Vida | 300 | Ballesta 300 |
 | Daño de la vaina con nivel base 1 | 150; crece con el nivel base como el de la disparadora | Semilla: 20 |
-| Recarga | 3,2 s | Disparadora 1,4 s, ballesta 4 s |
+| Recarga | 4 s (0.45.2; antes, 3,2 s) | Disparadora 1,4 s, ballesta 4,5 s |
 | No alcanza a | Lo que está a menos de 2 casillas | |
 | Vuelo | 0,9 s | |
 | Zona | 0,9 casillas en su carril: el primero, todo; los demás, la mitad | Mina de fuego: también los carriles de al lado |
@@ -34,15 +34,15 @@ No se confunde con el paraguas, que llega en el brote 12 y es una montura.
 - **Por encima del Brick:** le hace el daño entero, y alcanza a quien va a cubierto detrás si está en la zona.
 - **Va detrás.** No tiene alcance corto y aguanta poco: necesita algo delante.
 
-Daño por segundo contra uno, frente a una disparadora de 3 cañones del mismo nivel:
+Daño por segundo contra uno, frente a una disparadora de 3 cañones del mismo nivel (desde 0.45.2; antes, un 25 % más):
 
 | Nivel base | Disparadora de 3 cañones (300 monedas) | Tirachinas recién hecho (250) | Tirachinas con todo |
 |---|---|---|---|
-| 1 | 50 | 47 | 150 |
-| 5 | 214 | 177 | 566 |
-| 6 | 281 | 226 | 725 |
-| 8 | 485 | 371 | 1187 |
-| 10 | 1566 | 1116 | 3572 |
+| 1 | 50 | 38 | 120 |
+| 5 | 214 | 142 | 453 |
+| 6 | 281 | 181 | 580 |
+| 8 | 485 | 297 | 950 |
+| 10 | 1566 | 893 | 2858 |
 
 La disparadora, además, sube de nivel en la partida. El Tirachinas no: nace en el nivel base y ahí se queda. Es lo que hace que el vivero le importe más.
 
@@ -54,9 +54,10 @@ Precios cerrados por Carmine el 26 dic 2026 (TI-06 y TI-07), PROVISIONAL. Cinco 
 |---|---|---|---|---|---|---|
 | Horquilla: daño con nivel base 1 | 150 | 172 | 195 | 225 | 255 | 300 |
 | Precio, en engranajes | | 120 | 200 | 300 | 440 | 640 |
-| Liana: recarga | 3,2 s | 2,9 s | 2,7 s | 2,5 s | 2,3 s | 2,0 s |
+| Liana: recarga | 4 s | 3,63 s | 3,38 s | 3,13 s | 2,88 s | 2,5 s |
 | Precio, en semillas | | 6000 | 10.000 | 16.000 | 24.000 | 34.000 |
 
+- **La recarga (0.45.2, Carmine, 30 dic 2026):** de 3,2 a 4 s sin mejorar. Cada paso de la liana quita el mismo porcentaje de la base que antes, hasta un 37,5 %.
 - **Hacerlo:** 17.000 semillas y 425 engranajes (0.45.0, Carmine, 29 dic 2026; antes, 12.000 y 300), porque recibe las dos investigaciones de vida: la de plantas y la de artilugios (T-128).
 - **Las dos mejoras enteras:** 1700 engranajes y 90.000 semillas. Para comparar, llevar el vivero del 5 al 10 cuesta unas 65.600.
 - **Cuánto se tarda (estimado):** repetir el brote 10, con 4 supervivientes en el semillero y 4 en el banco, da unas 3300 semillas y 100 engranajes. Hacerlo son unas 5 victorias; hacerlo y tenerlo entero, unas 32.
@@ -111,6 +112,28 @@ En la copia de la spec 16, contra el brote 11 con nivel base 6 y 60 partidas por
 - **Infundirlo apenas se nota.** Con todo e infundido con fuego, hielo o escudo gana casi lo mismo que sin infundir (en Nimda, con 60 partidas, 41 con cualquiera frente a 43): infundir los cinco son 750 monedas que el bot no gasta en otra cosa. Dos motivos probables, sin medir por separado: la quemadura es pequeña al lado del daño de la vaina, y el bot ya lleva fuego y hielo en las disparadoras de ese carril.
 
 **Lo que no se ha medido:** los niveles 11 a 15, y un jugador que infunda el Tirachinas en vez de sus disparadoras.
+
+### Con la recarga de 0.45.2 (30 dic 2026)
+
+Las mismas partidas (20 por caso) con la recarga de antes y con la de ahora. Los números de antes ya no son los de la tabla de arriba en los brotes 9 a 11, que han cambiado de niveles desde entonces. Donde no hay flecha, sale igual.
+
+| Brote (nivel base) | Ballesta sin mejorar | Ballesta entera | Tirachinas recién hecho | Un paso en cada mejora | Tirachinas entero |
+|---|---|---|---|---|---|
+| 1, Creeper (1) | 18 (60 s) | 19 (61 s) | 19 (61 s) | 19 (61 s) | 19 (61 s) |
+| 2, Elk Cloner (1) | 0 | 20 (19 s) → 20 (21 s) | 19 (81 s) → 13 (94 s) | 20 (73 s) → 17 (82 s) | 20 (51 s) → 20 (55 s) |
+| 3, Brain (3) | 18 (41 s) → 16 (42 s) | 20 (18 s) | 20 (34 s) → 20 (35 s) | 20 (33 s) → 20 (34 s) | 20 (28 s) |
+| 4, Morris (3) | 20 (68 s) | 20 (28 s) → 20 (29 s) | 20 (59 s) → 20 (60 s) | 20 (56 s) → 20 (59 s) | 20 (45 s) → 20 (48 s) |
+| 5, Michelangelo (3) | 0 | 9 (66 s) → 9 (67 s) | 0 | 10 (131 s) → 3 (129 s) | 12 (127 s) → 12 (128 s) |
+| 6, Melissa (3) | 18 (100 s) → 17 (101 s) | 20 (58 s) → 20 (59 s) | 20 (94 s) → 20 (96 s) | 20 (91 s) → 20 (94 s) | 20 (78 s) → 20 (80 s) |
+| 7, Chernobyl (5) | 20 (106 s) → 20 (109 s) | 20 (69 s) → 20 (70 s) | 20 (90 s) → 20 (93 s) | 20 (91 s) → 20 (93 s) | 20 (78 s) → 20 (83 s) |
+| 8, Code Red (5) | 0 | 20 (56 s) → 20 (59 s) | 20 (118 s) → 13 (140 s) | 20 (102 s) → 20 (120 s) | 20 (66 s) → 20 (72 s) |
+| 9, Nimda (6) | 0 → 1 (119 s) | 19 (77 s) → 19 (78 s) | 8 (124 s) → 5 (123 s) | 10 (110 s) → 9 (113 s) | 15 (94 s) → 15 (100 s) |
+| 10, Sasser (5) | 0 | 5 (71 s) → 4 (79 s) | 0 | 0 | 10 (103 s) → 10 (128 s) |
+| 11, Blaster (6) | 0 | 0 | 0 | 0 | 4 (79 s) → 1 (99 s) |
+
+- **Con todo mejorado casi no se nota:** gana lo mismo en nueve brotes. Baja de 5 a 4 la ballesta en Sasser y de 4 a 1 el Tirachinas en Blaster.
+- **Recién hecho, el Tirachinas sí pierde:** en Elk Cloner y en Code Red baja de 19 y 20 a 13, y con un paso en Michelangelo, de 10 a 3.
+- No se ha retocado ningún brote por esto: lo decide Carmine.
 
 ## Elegir las cartas (T-112)
 

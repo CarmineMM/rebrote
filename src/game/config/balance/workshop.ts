@@ -27,8 +27,8 @@ export const GEARS = {
  * independientes, de 5 pasos cada una. El jugador las ve como niveles, del 1 al 6 (0.31.6), pero no llevan medallita ni el premio de cada 5 niveles.
  * `prices[id][i]` es lo que cuesta el paso `i + 1` de cada una: la cuerda, 295, y el virote, 745 (1040 todo). Los dos ultimos del virote,
  * los que mas dan, cuestan mas que los de la cuerda (0.37.6, Carmine, 26 dic 2026: 200 y 450; antes, 80 y 120). En cada mejora, `steps[i]` es lo que da el paso
- * `i + 1`; sin mejorar vale lo de `CROSSBOW`. Con todo, 816,7 de dano por segundo contra uno y
- * 1633,3 con la fila llena (T-106; antes, 233,3 y 466,7). PROVISIONAL.
+ * `i + 1`; sin mejorar vale lo de `CROSSBOW`. Con todo, 725,9 de dano por segundo contra uno y
+ * 1451,9 con la fila llena (0.45.2; antes, 816,7 y 1633,3). PROVISIONAL.
  */
 export const WORKSHOP = {
   prices: { cord: [15, 30, 50, 80, 120], bolt: [15, 30, 50, 200, 450] },
@@ -37,8 +37,11 @@ export const WORKSHOP = {
    * los virotes dorados y la cuerda roja son mas caros). Se suman: con las dos, 150 mas (`crossbowCost`).
    */
   setUpExtra: { cord: 50, bolt: 100 },
-  /** La cuerda: tiempo entre disparos de la ballesta, en ms (sin mejorar, 4000). */
-  cord: [3600, 3200, 2800, 2300, 1800],
+  /**
+   * La cuerda: tiempo entre disparos de la ballesta, en ms (sin mejorar, 4500). Cada paso deja el 90, 80, 70, 57,5 y 45 % de la base, lo
+   * mismo que antes de subirla (0.45.2, Carmine, 30 dic 2026: era 4000, y de 3600 a 1800).
+   */
+  cord: [4050, 3600, 3150, 2588, 2025],
   /**
    * El virote: dano al primer enemigo que toca (sin mejorar, 50). Los de detras siguen llevandose un tercio. Cada paso suma un
    * 80 % sobre el anterior y el 5, un 180 % (compuesto, como las disparadoras, y redondeado; T-106, Carmine, 25 dic 2026: antes,
@@ -47,11 +50,14 @@ export const WORKSHOP = {
   bolt: [90, 162, 292, 525, 1470],
   /**
    * El Tirachinas (T-111; se compran en su hoja de la mesa, T-113: `SLINGSHOT_UPGRADES`). La horquilla: dano de la vaina a su blanco con el nivel base 1
-   * (sin mejorar, 150). Con todo, 150 de dano por segundo en el nivel base 1 y 725 en el 6, sin contar la zona.
+   * (sin mejorar, 150). Con todo, 120 de dano por segundo en el nivel base 1 y 580 en el 6, sin contar la zona.
    */
   fork: [172, 195, 225, 255, 300],
-  /** La liana: tiempo entre vainas, en ms (sin mejorar, 3200). */
-  vine: [2900, 2700, 2500, 2300, 2000],
+  /**
+   * La liana: tiempo entre vainas, en ms (sin mejorar, 4000). Cada paso quita a la base el mismo porcentaje que antes de subirla, hasta un
+   * 37,5 % (0.45.2, Carmine, 30 dic 2026: era 3200, y de 2900 a 2000).
+   */
+  vine: [3625, 3375, 3125, 2875, 2500],
 } as const;
 
 /**

@@ -41,10 +41,16 @@ describe('Taller de Ada: las mejoras de la ballesta (EN-03, EN-04)', () => {
     expect(WORKSHOP_UPGRADE_IDS).toEqual(['cord', 'bolt']);
   });
 
-  it('la cuerda baja la recarga de 4 s a 1,8 s en 5 pasos', () => {
+  it('la cuerda baja la recarga de 4,5 s a 2,03 s en 5 pasos', () => {
     expect(upgradeSteps('cord')).toBe(5);
-    expect([0, 1, 2, 3, 4, 5].map((step) => upgradeValue('cord', step))).toEqual([CROSSBOW.fireIntervalMs, 3600, 3200, 2800, 2300, 1800]);
-    expect(CROSSBOW.fireIntervalMs).toBe(4000);
+    expect([0, 1, 2, 3, 4, 5].map((step) => upgradeValue('cord', step))).toEqual([CROSSBOW.fireIntervalMs, 4050, 3600, 3150, 2588, 2025]);
+    expect(CROSSBOW.fireIntervalMs).toBe(4500);
+  });
+
+  it('subir la base (0.45.2, Carmine) no cambia lo que quita cada paso de la cuerda ni de la liana, en proporcion', () => {
+    const left = (id: 'cord' | 'vine') => [1, 2, 3, 4, 5].map((step) => upgradeValue(id, step) / upgradeValue(id, 0));
+    [3600, 3200, 2800, 2300, 1800].forEach((ms, i) => expect(left('cord')[i]).toBeCloseTo(ms / 4000, 3));
+    [2900, 2700, 2500, 2300, 2000].forEach((ms, i) => expect(left('vine')[i]).toBeCloseTo(ms / 3200, 3));
   });
 
   it('el virote sube el dano de 50 a 1470 en 5 pasos: un 80 % sobre el anterior y un 180 % en el 5 (T-106, Carmine)', () => {
@@ -128,9 +134,9 @@ describe('Taller de Ada: lo que da en la partida (EN-04, EN-09)', () => {
   });
 
   it('cada mejora cambia lo suyo, sola', () => {
-    expect(crossbowStats({ cord: 3 })).toEqual({ fireIntervalMs: 2800, damage: CROSSBOW.damage });
+    expect(crossbowStats({ cord: 3 })).toEqual({ fireIntervalMs: 3150, damage: CROSSBOW.damage });
     expect(crossbowStats({ bolt: 3 })).toEqual({ fireIntervalMs: CROSSBOW.fireIntervalMs, damage: 292 });
-    expect(crossbowStats({ cord: 5, bolt: 5 })).toEqual({ fireIntervalMs: 1800, damage: 1470 });
+    expect(crossbowStats({ cord: 5, bolt: 5 })).toEqual({ fireIntervalMs: 2025, damage: 1470 });
   });
 
   it('el virote sigue atravesando con un tercio de su dano a los de detras (EN-04)', () => {

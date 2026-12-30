@@ -335,11 +335,11 @@ describe('con las mejoras del Taller de Ada (T-073)', () => {
   /** La partida del brote 6 con las mejoras `upgrades` copiadas al empezar (EN-09). */
   const upgraded = (upgrades: Parameters<typeof createMatch>[7]) => createMatch(5000, 0, 'melissa', false, [], 1, [], upgrades);
 
-  it('la cuerda acorta la recarga: con los 5 pasos, un virote cada 1,8 s', () => {
+  it('la cuerda acorta la recarga: con los 5 pasos, un virote cada 2,03 s', () => {
     const state = worms(attacking(playCard(upgraded({ cord: 5 }), 'crossbow', cell)), [7]);
     const first = stepCombat(state, 50);
-    expect(crossbowAt(first.state, cell)?.reloadMs).toBe(1800);
-    const { events } = run(first.state, 1800);
+    expect(crossbowAt(first.state, cell)?.reloadMs).toBe(2025);
+    const { events } = run(first.state, 2050);
     expect(events.filter((e) => e.type === 'boltShot')).toHaveLength(1);
   });
 

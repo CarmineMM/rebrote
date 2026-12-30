@@ -19,7 +19,7 @@ Lo construyen T-073 a T-077 y, los ingenios de Ada, T-081.
 Decidido por Carmine:
 - Una moneda nueva para mejorar los artilugios de Ada.
 - La ballesta tiene dos mejoras, separadas: **la cuerda**, que la hace disparar más deprisa, y **el virote**, que le da más daño. No sube de nivel: son mejoras sueltas.
-- Cada mejora tiene **5 pasos**. El daño sube de 50 a 65 en el primero y sigue creciendo parecido; la recarga llega a 1,8 s en el quinto.
+- Cada mejora tiene **5 pasos**. El daño sube de 50 a 65 en el primero y sigue creciendo parecido; la recarga llega a 1,8 s en el quinto (2,03 s desde 0.45.2).
 - Con todo comprado, la ballesta tiene que ser muy fuerte: las plantas llegarán al nivel 10 más adelante y no debe quedarse atrás.
 - Las mejoras llegan a partir del brote 6, junto con el Invernadero nuevo.
 
@@ -31,7 +31,7 @@ Cómo queda:
 
 | Mejora | Sin mejorar | Paso 1 | Paso 2 | Paso 3 | Paso 4 | Paso 5 | Precio de cada paso |
 |---|---|---|---|---|---|---|---|
-| Cuerda (recarga) | 4,0 s | 3,6 s | 3,2 s | 2,8 s | 2,3 s | 1,8 s | 15, 30, 50, 80 y 120 engranajes |
+| Cuerda (recarga; 0.45.2, antes de 4 a 1,8 s) | 4,5 s | 4,05 s | 3,6 s | 3,15 s | 2,59 s | 2,03 s | 15, 30, 50, 80 y 120 engranajes |
 | Virote (daño al primero; 0.30.22) | 50 | 73 | 105 | 152 | 221 | 420 | 15, 30, 50, 200 y 450 engranajes (0.37.6; antes, 80 y 120 los dos últimos) |
 
 - Los de detrás siguen llevándose un tercio del daño del virote, y sigue atravesando a 3.
@@ -42,18 +42,18 @@ Cuánto pega (daño por segundo):
 
 | Ballesta | Contra uno | Con la fila llena (4) |
 |---|---|---|
-| Sin mejorar | 12,5 | 25 |
-| Solo la cuerda entera | 27,8 | 55,6 |
-| Solo el virote entero | 367,5 | 735 |
-| Las dos en el paso 3 | 104,3 | 208,6 |
-| Las dos enteras | 816,7 | 1633 |
+| Sin mejorar | 11,1 | 22,2 |
+| Solo la cuerda entera | 24,7 | 49,4 |
+| Solo el virote entero | 326,7 | 653,3 |
+| Las dos en el paso 3 | 92,7 | 185,4 |
+| Las dos enteras | 725,9 | 1452 |
 | Para comparar: disparadora de nivel 5 | 61,2 | 61,2 |
 | Para comparar: disparadora de nivel 10 | 447,3 | 447,3 |
 | Para comparar: disparadora de nivel 15 (T-106) | 3176 | 3176 |
 
-Con todo comprado pega casi el doble que una disparadora de nivel 10 contra un enemigo solo, y la cuarta parte que una de nivel 15 (T-106, Carmine, 25 dic 2026: el virote sube un 80 % por paso y un 180 % en el último; antes, un 45 % y un 90 %, 233,3 con todo).
+Con todo comprado pega 1,6 veces lo que una disparadora de nivel 10 contra un enemigo solo, y algo menos de la cuarta parte que una de nivel 15 (T-106, Carmine, 25 dic 2026: el virote sube un 80 % por paso y un 180 % en el último; antes, un 45 % y un 90 %, 233,3 con todo).
 
-**Ojo:** con las plantas topadas en el nivel 5, una ballesta con todo comprado pega 13 veces lo que una disparadora al máximo, y 27 veces con la fila llena, por 300 monedas (0.37.8; antes, 150) y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 1040 engranajes, y con las dos al máximo montar cada una cuesta el doble. Si se nota demasiado, se suben los precios de los pasos 4 y 5, no se tocan los números; es lo que se hizo con el virote en la 0.37.6 (Carmine, 26 dic 2026: 200 y 450 engranajes; antes, 80 y 120, y 590 todo).
+**Ojo:** con las plantas topadas en el nivel 5, una ballesta con todo comprado pega 12 veces lo que una disparadora al máximo, y 24 veces con la fila llena, por 300 monedas (0.37.8; antes, 150) y sin gastar en subirla. Lo que la frena es el precio: todo cuesta 1040 engranajes, y con las dos al máximo montar cada una cuesta el doble. Si se nota demasiado, se suben los precios de los pasos 4 y 5, no se tocan los números; es lo que se hizo con el virote en la 0.37.6 (Carmine, 26 dic 2026: 200 y 450 engranajes; antes, 80 y 120, y 590 todo).
 
 ### Simulación (T-073)
 
