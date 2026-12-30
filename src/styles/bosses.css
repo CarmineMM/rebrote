@@ -15,7 +15,10 @@
   animation: boss-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
   /* Solo se mira: si alguna vez cae sobre el cesped, el toque pasa a la planta de debajo. */
   pointer-events: none;
+  transition: filter 0.18s ease;
 }
+/* El jefe habla justo detras: se aclara para que se lea. Con `filter`, porque su animacion de entrada deja fijada la opacidad. */
+.hud .boss-bar.boss-bar.is-behind { filter: opacity(0.14); }
 .boss-bar.is-enraged { --boss-edge: #ff5a7a; --boss-light: #ffe0e7; --boss-mid: #ff5a7a; --boss-dark: #b3173e; animation: boss-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both, boss-rage 0.9s ease-in-out infinite; }
 .boss-bar.is-down { --boss-edge: #ffe066; animation: boss-down 0.6s ease both; }
 @keyframes boss-in { from { opacity: 0; transform: translateY(-14px) scale(0.85); } to { opacity: 1; transform: none; } }

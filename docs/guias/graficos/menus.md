@@ -77,3 +77,7 @@ Detalle y porqué en el ADR-0012. Los pinta React encima del juego vivo; la esce
 ### Enemigo o planta nuevos en la portada (T-011)
 - [ ] Si se quiere en la portada, se añade a `CAST` de `titleCover.ts`: el que ataca, a su distancia (`engagedX`); las minas, lejos de los enemigos.
 - [ ] Probado en la portada a 1600 × 900 y a 568 × 320: se ve a la izquierda del menú y no lo tapa nada importante.
+
+### El bocadillo de los jefes y su barra (0.47.1)
+
+El bocadillo lo pinta Phaser y la barra de vida es HTML: va siempre por encima del lienzo, y ningún `z-index` lo cambia. En una pantalla pequeña lo tapaba. `BossBubble` dice dónde está (`GameEvents.bossBubble`) y la barra se aclara mientras se pisan (`src/ui/useBehindBubble.ts`, con la regla en `bossBubbleOverlap.ts`). Los botones se quedan como están. Si otra pieza del HUD que solo se mira tapa lo que dice un jefe, se usa el mismo `useBehindBubble`.

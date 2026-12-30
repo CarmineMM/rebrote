@@ -26,6 +26,8 @@ import type { GreenhouseSite } from './view/greenhouseArt';
 export const EventBus = new Phaser.Events.EventEmitter();
 
 export const GameEvents = {
+  /** Phaser -> React. Payload: donde esta en la pagina el bocadillo de un jefe, o null al irse (`PageRect | null`): su barra se aclara si lo tapa. */
+  bossBubble: 'boss-bubble',
   /** Phaser -> React. Payload: clave de la escena lista (`SCENES`: la portada del menu de inicio o el tablero, T-011). */
   sceneReady: 'scene-ready',
   /** Phaser -> React. Payload: saldo actual (number). */
@@ -312,6 +314,14 @@ export interface PlantPanel {
   below: PagePoint;
   right: PagePoint;
   left: PagePoint;
+}
+
+/** Un rectangulo en pixeles de la pagina. */
+export interface PageRect {
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
 }
 
 /** Como se perdio la partida. */

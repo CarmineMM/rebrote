@@ -700,6 +700,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `UmbrellaOffer.tsx`: El paraguas en el Taller de Ada (T-119, PG-09, `UmbrellaOffer`): su foto y su chapa de laton, con su nivel del 1 al 5 en ruedecitas, la vida que tiene, la que tendra y "Mejorar" con su precio en engranajes.
 - `UnlockModal.tsx`: Aviso de lo desbloqueado al empezar una ronda (T-009, `UnlockModal`): "¡YA LO TIENES!" con una tarjeta por cosa nueva.
 - `VictoryScreen.tsx`: Victoria de un brote (T-008; por brote desde T-018): se superaron sus rondas y se atrapo a su jefe en la ultima.
+- `bossBubbleOverlap.ts`: ¿Pasa el bocadillo de un jefe por detras de su barra de vida? `bubbleBehind`, la regla, sin React ni DOM y con test; mide `useBehindBubble`.
 - `hudFit.ts`: Si la ronda cabe en la primera fila del HUD, entre la bandeja y los marcadores (vidas, saldo, velocidad y pausa).
 - `keyboardArea.ts`: El teclado en pantalla (T-033).
 - `levelPanelPlace.ts`: Donde va el panel de nivel (`placeLevelPanel`): elige el lado de la planta (`PanelSide`) donde cabe sin salirse de la pagina ni tapar lo importante, en coordenadas de pagina (`PageRect`), con su flechita (`PANEL_ARROW`).
@@ -707,6 +708,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `outbreakName.ts`: Nombre del jefe del brote, en el idioma de `t`: el del enemigo que es su jefe o, si el brote esta en preparacion y su jefe aun no es un enemigo del juego (T-024), el de `outbreak.comingBoss`.
 - `playerCards.ts`: Lo que la pantalla de jugadores cuenta de cada uno (T-034, `PlayerCard`, `describePlayer`): su perfil, su progreso, su partida a medias y si vio algun tour, y las lineas de lo que perderia al borrarlo (`lostLines`).
 - `routeLayout.ts`: Donde va cada lugar de la ruta de brotes (T-019) dentro del mapa, en pixeles CSS.
+- `useBehindBubble.ts`: Dice si una pieza del HUD esta tapando el bocadillo de un jefe (`useBehindBubble`): su barra de vida se aclara mientras dura.
 - `useButtonSounds.ts`: Botones de los menus con su sonido (T-014).
 - `useDragScroll.ts`: Desplaza en horizontal una caja con el raton: arrastrando con el boton izquierdo o con la rueda.
 - `useFullscreen.ts`: Pantalla completa del navegador (ADR-0007).

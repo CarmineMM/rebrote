@@ -21,10 +21,11 @@
  * en claro y luego se va; derrotado, lo dice cada uno a su manera. React solo pinta: la vida vive en core y llega por
  * EventBus.
  */
-import type { CSSProperties } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import { BLASTER } from '../game/config/balance';
 import type { BossInfo } from '../game/EventBus';
 import { formatPercent, formatSeconds } from '../i18n';
+import { useBehindBubble } from './useBehindBubble';
 import { useText } from './useText';
 
 interface BossBarProps {
@@ -101,6 +102,9 @@ function AimWire({ targets }: { readonly targets: number }) {
 
 export function BossBar({ boss }: BossBarProps) {
   const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue, smelter, tide, doors, reboot, roof } = boss;
+  const ref = useRef<HTMLDivElement>(null);
+  // En el movil, lo que dice el jefe puede caer detras de su barra: mientras dura, se aclara.
+  const behind = useBehindBubble(ref);
   const fraction = Math.max(0, Math.min(1, hp / maxHp));
   const down = hp <= 0;
   const reciting = poem?.warning ?? false;
@@ -204,7 +208,7 @@ export function BossBar({ boss }: BossBarProps) {
   const width = { '--boss-hp': `${fraction * 100}%` } as CSSProperties;
 
   return (
-    <div className={`boss-bar is-${kind}${state}`}>
+    <div ref={ref} className={`boss-bar is-${kind}${state}${behind ? ' is-behind' : ''}`}>
       <span className="boss-face" aria-hidden="true" />
       <div className="boss-body">
         <div className="boss-label">
