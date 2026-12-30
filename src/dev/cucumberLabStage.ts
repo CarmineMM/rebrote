@@ -1,6 +1,6 @@
 /**
- * Lo que pinta la galeria de la antiaerea (T-118, `cucumberLab.tsx`): cada propuesta del pepinillo disparando a una Dropper, sus caras quietas y
- * un trozo de tablero con las tres detras de una disparadora.
+ * Lo que pinta la galeria de la antiaerea para el pepinillo (T-118, `cucumberLab.tsx`): cada una de sus propuestas disparando a una Dropper y sus
+ * caras quietas. Tambien la Dropper y el cesped, que usan las propuestas nuevas (`antiairLabStage.ts`).
  *
  * Solo desarrollo. Canvas 2D sin Phaser, con los pintores y el movimiento del juego (`view/cucumber/`).
  */
@@ -17,12 +17,14 @@ import { groundShadow } from './gadgetLabStage';
 type Ctx = CanvasRenderingContext2D;
 type Sprite = HTMLCanvasElement;
 
-const UNITS = 160;
+export const UNITS = 160;
 const RES = 3;
 const FLYER: FlyerDesign = flyerDesign('dragonfly');
+/** Lo que mide la Dropper respecto a la planta. */
+export const FLYER_SCALE = FLYER.size * 0.8;
 const RELOAD = ANTIAIR.fireIntervalMs;
 
-function sprite(width: number, height: number, paint: (ctx: Ctx) => void): Sprite {
+export function sprite(width: number, height: number, paint: (ctx: Ctx) => void): Sprite {
   const canvas = document.createElement('canvas');
   canvas.width = Math.ceil(width * RES);
   canvas.height = Math.ceil(height * RES);
@@ -104,7 +106,7 @@ function drawPiece(ctx: Ctx, image: Sprite, size: PieceSize, x: number, y: numbe
 }
 
 /** Una Dropper con su centro en (`x`, `y`), aleteando. */
-function drawFlyer(ctx: Ctx, art: CucumberArt, x: number, y: number, scale: number, t: number, hurt: number): void {
+export function drawFlyer(ctx: Ctx, art: CucumberArt, x: number, y: number, scale: number, t: number, hurt: number): void {
   const { body, head, wing, wings, cargo } = FLYER;
   ctx.save();
   ctx.translate(x, y + Math.sin(t * 3) * 6 * scale);
@@ -152,11 +154,11 @@ function drawDuel(ctx: Ctx, art: CucumberArt, design: CucumberDesign, foot: { x:
   drawCucumber(ctx, art, design, foot.x, foot.y, scale, { reloadMs: ms === 0 ? 0 : RELOAD - ms, lean: angle - spot.tilt, active });
   const k = ms / ANTIAIR.flightMs;
   const hurt = Math.max(0, 1 - Math.abs(ms - ANTIAIR.flightMs - 90) / 90);
-  drawFlyer(ctx, art, flyer.x, flyer.y, scale * FLYER.size * 0.8, t, hurt);
+  drawFlyer(ctx, art, flyer.x, flyer.y, scale * FLYER_SCALE, t, hurt);
   if (k < 1) drawJet(ctx, art, { x: root.x + Math.sin(angle) * reach, y: root.y - Math.cos(angle) * reach }, flyer, k, scale);
 }
 
-function lawn(ctx: Ctx, width: number, height: number, cell: number, top: number): void {
+export function lawn(ctx: Ctx, width: number, height: number, cell: number, top: number): void {
   ctx.fillStyle = '#4f8f3a';
   ctx.fillRect(0, 0, width, height);
   for (let col = 0; col * cell < width; col++) {
@@ -165,8 +167,8 @@ function lawn(ctx: Ctx, width: number, height: number, cell: number, top: number
   }
 }
 
-/** Vitrina: grande, tirando a una Dropper que cruza por arriba. */
-export function drawCucumberShowcase(ctx: Ctx, art: CucumberArt, design: CucumberDesign, width: number, height: number, t: number): void {
+/** El fondo de la vitrina: cielo y, abajo, cesped. */
+export function skyAndGrass(ctx: Ctx, width: number, height: number): void {
   const sky = ctx.createLinearGradient(0, 0, 0, height * 0.7);
   sky.addColorStop(0, '#bfe6ff');
   sky.addColorStop(1, '#e9f8d8');
@@ -174,6 +176,11 @@ export function drawCucumberShowcase(ctx: Ctx, art: CucumberArt, design: Cucumbe
   ctx.fillRect(0, 0, width, height);
   ctx.fillStyle = '#7fce5d';
   ctx.fillRect(0, height * 0.74, width, height * 0.26);
+}
+
+/** Vitrina: grande, tirando a una Dropper que cruza por arriba. */
+export function drawCucumberShowcase(ctx: Ctx, art: CucumberArt, design: CucumberDesign, width: number, height: number, t: number): void {
+  skyAndGrass(ctx, width, height);
   const x = width * (0.9 - ((t * 0.12) % 1) * 0.8);
   drawDuel(ctx, art, design, { x: width * 0.5, y: height * 0.92 }, { x, y: height * 0.2 }, 1.02, t, x < width * 0.38 ? -1 : x > width * 0.62 ? 1 : 0);
 }
@@ -188,15 +195,4 @@ export function drawCucumberFaces(ctx: Ctx, art: CucumberArt, design: CucumberDe
     { reloadMs: 0, lean: 0, active: 0, asleep: true },
   ];
   poses.forEach((pose, i) => drawCucumber(ctx, art, design, (width / 4) * (i + 0.5), height - 12, 0.56, pose));
-}
-
-/** Las tres en el tablero, una por carril, detras de una disparadora, con una Dropper encima. */
-export function drawCucumberBoard(ctx: Ctx, art: CucumberArt, cell: number, width: number, height: number, t: number): void {
-  lawn(ctx, width, height, cell, 0);
-  const scale = cell / UNITS;
-  CUCUMBER_DESIGNS.forEach((design, i) => {
-    const y = cell * (1.25 + i * 0.98);
-    ctx.drawImage(art.shooter, cell * 2.5 - SHOOTER.size.footX * scale, y - SHOOTER.size.footY * scale, SHOOTER.size.width * scale, SHOOTER.size.height * scale);
-    drawDuel(ctx, art, design, { x: cell * 1.5, y }, { x: cell * (4.6 - i * 0.5), y: y - cell * 0.75 }, scale, t + i * 0.3, i - 1);
-  });
 }

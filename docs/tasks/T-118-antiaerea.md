@@ -84,7 +84,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 - **En un carril de fuera** (el 1 o el 5) cubre dos, no tres. La marca lo enseña.
 - **Dos antiaéreas sobre la misma Dropper:** si una la tumba, el tiro de la otra se pierde. No se reparten los blancos.
 - **Nadie la confunda con una disparadora.** Otra silueta, sin cañón y mirando arriba.
-- **Nada de cactus, dientes de león ni plantas carnívoras** (SL-04).
+- **Nada de cactus, dientes de león ni plantas carnívoras** (SL-04). Carmine reabrió lo de la carnívora el 30 dic 2026, para probarla (sección 9).
 
 ## 7. Objetivo final con ejemplos
 
@@ -102,7 +102,10 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 ## 9. Cómo quedó
 
 - **Las reglas,** en `docs/specs/mecanicas/plantas.md`; su ficha y sus precios, en `interfaz-y-progreso.md`; el arte y el sonido, en `docs/guias/graficos/`.
-- **El aspecto** es la propuesta a), un pepinillo de pie entre sus hojas, PROVISIONAL: las tres están en `/proposals/antiaerea.html` (`CUCUMBER_DESIGN`). **A Carmine no le gusta el diseño (30 dic 2026):** se queda por ahora y se cambiará más adelante. Falta que diga qué no le convence antes de dibujar otro.
+- **El aspecto** es la propuesta a), un pepinillo de pie entre sus hojas, PROVISIONAL: las tres están en `/proposals/antiaerea.html` (`CUCUMBER_DESIGN`). **A Carmine no le gusta el diseño (30 dic 2026):** se queda por ahora y se cambiará. Ninguna de las tres le convence: por su forma, un pepinillo se presta a dobles sentidos.
+- **Tres propuestas nuevas (30 dic 2026),** en la misma galería, a falta de que Carmine elija: d) el cepo, una atrapamoscas que dispara las espinas de su borde (idea de Carmine); e) la flor radar, una pasionaria como antena parabólica, con un estigma por carril (idea libre), y f) la jarra, una planta jarro que escupe jugo pegajoso (la idea de Carmine, con otro criterio). Ninguna es más alta que ancha ni se estira al tirar. Están en `src/game/view/antiair/`; el juego no las usa todavía.
+- **Al elegir una:** ponerla en `AntiairView` y `JetView`, y cambiar con ella el nombre, la carta, el tour, los textos y los sonidos, que hoy son de pepinillo. d) y f) son carnívoras: cambian SL-04.
+- **Para más adelante (idea de Carmine):** investigarle una red o un veneno como mejora. Sin diseñar.
 - **Los sonidos** (el chorro, el golpe y la caída de Dropper, que faltaba de T-117) llevan dos alternativas en `/tests/sonidos.html`.
 - **Slammer aún no existe:** "Slammer, el último" y "sus copias" salen de que vuelen (`flies`) y de que sea un jefe (`antiairTarget`). Se comprueba con él en T-123.
 - **Dropper no le suelta cargas** (`firePower` 0): contra Dropper no necesita paraguas.

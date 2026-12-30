@@ -44,6 +44,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/dev/
 
 - `LivePortrait.tsx`: Retrato animado de un personaje (T-031): parpadea y, si habla, abre y cierra la boca.
+- `antiairLabStage.ts`: Lo que pinta la galeria de la antiaerea para sus propuestas nuevas (T-118, `cucumberLab.tsx`): cada una tirando a una Dropper, sus momentos quietos, las tres en el tablero y sus siluetas al lado de la disparadora.
 - `blasterLooks.ts`: Las propuestas de Blaster, el Francotirador (T-110, BL-09), en la galeria `/proposals/jefes.html`: `BlasterLooks`.
 - `blasterMoves.ts`: La pelea de Blaster en la escena "Movimientos" del catalogo de jefes (T-110).
 - `bossLab.tsx`: Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`.
@@ -63,7 +64,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `cityLabPanel.tsx`: Los mandos y las notas de las tropas de la ciudad (T-091) en la galeria `/proposals/bichos.html`.
 - `cityLabScenes.ts`: Vitrina y silueta de las tropas de la ciudad (T-091) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
 - `cucumberLab.tsx`: Galeria de la antiaerea (T-118): `npm run dev` y abrir `/proposals/antiaerea.html`.
-- `cucumberLabStage.ts`: Lo que pinta la galeria de la antiaerea (T-118, `cucumberLab.tsx`): cada propuesta del pepinillo disparando a una Dropper, sus caras quietas y un trozo de tablero con las tres detras de una disparadora.
+- `cucumberLabStage.ts`: Lo que pinta la galeria de la antiaerea para el pepinillo (T-118, `cucumberLab.tsx`): cada una de sus propuestas disparando a una Dropper y sus caras quietas.
 - `deviceLabStage.ts`: Lo que pinta la galeria de artilugios para los ingenios de Ada (T-081, IG-09): las dos propuestas de la rueda dentada y las dos de los abrojos, con los pintores del juego (`deviceArt.ts`), cada una en su vitrina y en un carril del tablero.
 - `doorLabScenes.ts`: Escena de las puertas en el cesped (T-093, PU-06) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
 - `floorLab.tsx`: Galeria de los suelos del tablero (T-050, fase 1): `npm run dev` y abrir `/proposals/suelo.html`.
@@ -485,6 +486,15 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `wormAura.ts`: Aura de nivel de las tropas en pantalla (`WormAura`, T-030): la luz suave del color de la medallita tras el gusano, con halo, motas y velo delantero segun el tramo.
 - `wormAuraArt.ts`: Arte del aura de los gusanos de nivel alto (T-030): tramos, medidas y pintor del velo, sin Phaser; el aura la anima `wormAura.ts`.
 - `wormView.ts`: Vista de las tropas de cuerpo de gusano (`WormView`, `KIND_LOOK`, que cumple `EnemyView`): gusano, acorazado, escupidor, Copycat, Minstrel y el cuerpo de Creeper y de Elk Cloner.
+
+## src/game/view/antiair/
+
+- `catalog.ts`: Las propuestas nuevas de la antiaerea (T-118, 30 dic 2026), en su orden: d) el cepo, e) la flor radar y f) la jarra.
+- `design.ts`: Como se describe un diseno de la antiaerea (T-118): sus piezas pintadas y donde va cada una en cada momento (`AntiairDesign`), sin Phaser.
+- `flytrap.ts`: Propuesta d) de la antiaerea (T-118), "El cepo": una atrapamoscas abierta hacia el cielo como una almeja, que dispara las espinas de su borde.
+- `kit.ts`: Lo que comparten las propuestas nuevas de la antiaerea (T-118): la cara que mira al cielo, las hojas de la base y los tallos.
+- `pitcher.ts`: Propuesta f) de la antiaerea (T-118), "La jarra": una planta jarro, tambien carnivora, panzuda y con tapa, que escupe su jugo pegajoso al cielo.
+- `radarFlower.ts`: Propuesta e) de la antiaerea (T-118), "La flor radar": una pasionaria abierta como una antena parabolica, que busca lo que vuela y le lanza polen.
 
 ## src/game/view/characters/
 
