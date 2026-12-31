@@ -569,7 +569,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/view/firecracker/
 
-- `designs.ts`: Las tres propuestas de la traca de Ada (T-120): la ristra, la girandula y el farolillo.
+- `designs.ts`: Las tres propuestas de la traca de Ada (T-120): la ristra, la girandula y el farolillo, que es el del juego.
 - `firecrackerView.ts`: La traca de Ada en el tablero (T-120): `FirecrackerView` la sube desde su casilla con la mecha encendida, la revienta a la altura de lo que vuela y suelta las chispas que caen sobre cada casilla.
 - `kit.ts`: Piezas comunes de la traca de Ada (T-120): el petardo de papel, la cuerda, el lazo, la mecha, el reventon y la chispa que cae.
 - `textures.ts`: Las texturas de la traca de Ada (T-120): las piezas de cada propuesta, lo que comparten (chispa de la mecha, reventon, chispa que cae y confeti) y la traca entera, para apuntar.

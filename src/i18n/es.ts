@@ -1583,7 +1583,7 @@ export const es = {
       about: {
         gearWheel: 'Ada la echa a rodar por el carril que elijas: pasa por encima de los enemigos y no toca tus plantas.',
         caltrops: 'Estrellas de metal que se tiran en tres casillas: pinchan a quien camina por encima.',
-        firecracker: 'Petardos de papel atados a una cuerda: suben, revientan y caen en chispas. Lo que vuela se espanta y se va.',
+        firecracker: 'Un farolillo de papel con petardos: sube, revienta y cae en chispas. Lo que vuela se espanta y se va.',
       },
       stats: {
         gearWheel: (damage: number) => `${damage} de daño a cada enemigo que cruza`,

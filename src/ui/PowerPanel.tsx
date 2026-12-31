@@ -252,35 +252,36 @@ function CaltropsIcon() {
   );
 }
 
-/** Los petardos de la traca, por parejas: papel y franja de cada uno. */
+/** Los petardos que cuelgan del farolillo de la traca: donde, y su papel, su franja y su contorno. */
 const CRACKERS = [
-  ['#f0785e', '#fff1d6', '#5e1c10'],
-  ['#f6bd3a', '#e8604a', '#5a3806'],
-  ['#3dbcae', '#fff1d6', '#0c423e'],
-  ['#fff0cc', '#3dbcae', '#5a3c14'],
+  [9.4, 29.2, '#f0785e', '#fff1d6', '#5e1c10'],
+  [16.4, 31.6, '#f6bd3a', '#e8604a', '#5a3806'],
+  [23.6, 31.6, '#3dbcae', '#fff1d6', '#0c423e'],
+  [30.6, 29.2, '#fff0cc', '#3dbcae', '#5a3c14'],
 ] as const;
 
+/** La traca (T-120): el farolillo de papel con sus petardos colgando (TK-06). */
 function FirecrackerIcon() {
+  const outline = '#7a2616';
   return (
     <svg className="power-icon" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
-      <path d="M20 7 V33 Q20.5 36.4 25 36" fill="none" stroke="#6a4a1a" strokeWidth="3.6" strokeLinecap="round" />
-      <path d="M20 7 V33 Q20.5 36.4 25 36" fill="none" stroke="#e2c48a" strokeWidth="1.8" strokeLinecap="round" />
-      {[0, 1, 2].flatMap((row) =>
-        [-1, 1].map((side) => {
-          const [paper, stripe, line] = CRACKERS[(row * 2 + (side > 0 ? 1 : 0)) % CRACKERS.length];
-          return (
-            <g key={`${row}:${side}`} transform={`translate(${20 + side * 8.6} ${14.6 + row * 7.8}) rotate(${side * -24})`} stroke={line} strokeLinejoin="round">
-              <path d="M-5 -1.4 L-8.4 -3 L-7.4 0 L-8.4 3 L-5 1.4 Z M5 -1.4 L8.4 -3 L7.4 0 L8.4 3 L5 1.4 Z" fill={paper} strokeWidth="1" />
-              <rect x="-5.4" y="-3" width="10.8" height="6" rx="1.8" fill={paper} strokeWidth="1.2" />
-              <path d="M-2.6 -2.3 L-0.8 -2.3 L-2 2.3 L-3.8 2.3 Z M2.4 -2.3 L4.2 -2.3 L3 2.3 L1.2 2.3 Z" fill={stripe} stroke="none" />
-            </g>
-          );
-        }),
-      )}
-      {/* El lazo coral de Ada, arriba, y la chispa de la mecha. */}
-      <path d="M20 6 Q13.4 -0.6 12.6 5.6 Q14.6 10 20 6 Z M20 6 Q26.6 -0.6 27.4 5.6 Q25.4 10 20 6 Z" fill="#f2735a" stroke="#8a3524" strokeWidth="1.2" strokeLinejoin="round" />
-      <path d="M27 30.6 L28.2 34 L31.8 33 L29.8 36 L31.8 39 L28.2 38 L27 39.8 L25.8 38 L22.2 39 L24.2 36 L22.2 33 L25.8 34 Z" fill="#ffb52e" stroke="#9a4a08" strokeWidth="0.9" strokeLinejoin="round" />
-      <circle cx="27" cy="36" r="1.7" fill="#fffbe2" />
+      {CRACKERS.map(([x, y, paper, stripe, line]) => (
+        <g key={x} stroke={line} strokeLinejoin="round">
+          <path d={`M${20 + (x - 20) * 0.6} 23 L${x} ${y - 4}`} fill="none" stroke="#8a6326" strokeWidth="1.4" />
+          <path d={`M${x - 1.2} ${y - 3.4} L${x - 2.6} ${y - 6} H${x + 2.6} L${x + 1.2} ${y - 3.4} Z M${x - 1.2} ${y + 3.4} L${x - 2.6} ${y + 6} H${x + 2.6} L${x + 1.2} ${y + 3.4} Z`} fill={paper} strokeWidth="0.9" />
+          <rect x={x - 2.6} y={y - 4} width="5.2" height="8" rx="1.6" fill={paper} strokeWidth="1.1" />
+          <path d={`M${x - 2} ${y - 0.6} L${x + 2} ${y - 2.2} V${y + 0.4} L${x - 2} ${y + 2} Z`} fill={stripe} stroke="none" />
+        </g>
+      ))}
+      {/* Los gajos de papel, coral y crema, entre dos tablillas. */}
+      <ellipse cx="20" cy="15" rx="15" ry="10" fill="#f0785e" />
+      <path d="M12.6 6.3 Q4.6 15 12.6 23.7 L16.6 24.7 Q12.4 15 16.6 5.3 Z M23.4 5.3 Q27.6 15 23.4 24.7 L27.4 23.7 Q35.4 15 27.4 6.3 Z" fill="#fff1d6" />
+      <ellipse cx="12.4" cy="10.8" rx="3.6" ry="1.7" fill="#ffffff" opacity="0.6" transform="rotate(-28 12.4 10.8)" />
+      <ellipse cx="20" cy="15" rx="15" ry="10" fill="none" stroke={outline} strokeWidth="1.5" />
+      <rect x="14" y="3.8" width="12" height="3" rx="1.2" fill="#c98d4c" stroke="#4e2f14" strokeWidth="1.1" />
+      <rect x="14" y="23" width="12" height="3" rx="1.2" fill="#c98d4c" stroke="#4e2f14" strokeWidth="1.1" />
+      {/* El lazo coral de Ada. */}
+      <path d="M20 3.6 Q14.6 -1 14 3 Q15.4 6.6 20 3.6 Z M20 3.6 Q25.4 -1 26 3 Q24.6 6.6 20 3.6 Z" fill="#f2735a" stroke="#8a3524" strokeWidth="1" strokeLinejoin="round" />
     </svg>
   );
 }

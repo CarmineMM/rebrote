@@ -1,5 +1,5 @@
 /**
- * La traca de Ada (T-120): el ingenio que da arriba y abajo. Una ristra de petardos que se enciende en una casilla, sube, revienta y cae en chispas.
+ * La traca de Ada (T-120): el ingenio que da arriba y abajo. Un farolillo con petardos que se enciende en una casilla, sube, revienta y cae en chispas.
  *
  * Alcanza un cuadro de `FIRECRACKER.span` casillas de lado, solo dentro del jardin (en una esquina, 4). A cada enemigo le da una vez: al reventar
  * (`burstMs`), a lo que vuela y a lo que esta a mitad de un salto (TK-05); al caer las chispas (`sparksMs`), a todo lo demas, ocultos y jefes

@@ -112,7 +112,7 @@ Lo que cambió Carmine ese día frente a este diseño:
 
 ## La traca (T-120)
 
-Un ingenio de Ada: una ristra de petardos que se enciende en una casilla, sube, revienta y cae en chispas. Da a todo lo que haya en 3 × 3, arriba y abajo.
+Un ingenio de Ada: un farolillo de papel con petardos (TK-06, Carmine, 31 dic 2026) que se enciende en una casilla, sube, revienta y cae en chispas. Da a todo lo que haya en 3 × 3, arriba y abajo.
 
 **El problema.** Con los niveles de este brote, una traca de nivel 1 que hace la mitad que la granada (300) no le hace nada a una Dropper de nivel 10 (5476). El premio llegaría siendo un petardo mojado.
 
@@ -156,4 +156,4 @@ Con estas son 8 cartas para 5 huecos (disparadora, fuego, hielo, escudo, ballest
 
 ## Decisiones
 
-DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es la libélula con un saco de tuercas y sus números son estos), AE-01 a AE-06 en T-118 (cerradas), PG-01 a PG-11 en T-119 (cerradas), TK-01 a TK-05 en T-120 (cerradas; falta TK-06, su aspecto) y TI-10 y TI-11 en T-126.
+DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es la libélula con un saco de tuercas y sus números son estos), AE-01 a AE-06 en T-118 (cerradas), PG-01 a PG-11 en T-119 (cerradas), TK-01 a TK-06 en T-120 (cerradas) y TI-10 y TI-11 en T-126.

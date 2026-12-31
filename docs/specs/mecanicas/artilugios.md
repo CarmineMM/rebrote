@@ -151,7 +151,7 @@ Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 20
 
 ### La traca de Ada (T-120)
 
-El tercer ingenio, y el primero que alcanza a lo que vuela. Una ristra de petardos de papel que se enciende en una casilla, sube, revienta y cae en chispas. En inglés, *Firecracker string*. Hoy el jugador no la consigue: será el premio de vencer a Slammer (T-125). En desarrollo, `?traca=N` y `?poderes=traca:N`.
+El tercer ingenio, y el primero que alcanza a lo que vuela. Un farolillo de papel con petardos colgando (TK-06, Carmine, 31 dic 2026) que se enciende en una casilla, sube, revienta y cae en chispas. En inglés, *Firecracker string*. Hoy el jugador no la consigue: será el premio de vencer a Slammer (T-125). En desarrollo, `?traca=N` y `?poderes=traca:N`.
 
 | Nivel | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|

@@ -1229,7 +1229,7 @@ export const en: Dictionary = {
       about: {
         gearWheel: 'Ada rolls it down the lane you pick: it runs over the enemies and leaves your plants alone.',
         caltrops: 'Bent tin stars scattered on three tiles: they prick whoever walks over them.',
-        firecracker: 'Paper firecrackers tied to a rope: they climb, burst and rain down as sparks. Whatever flies gets scared off.',
+        firecracker: 'A paper lantern hung with firecrackers: it climbs, bursts and rains down as sparks. Whatever flies gets scared off.',
       },
       stats: {
         gearWheel: (damage) => `${damage} damage to every enemy it crosses`,

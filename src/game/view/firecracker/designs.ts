@@ -1,5 +1,5 @@
 /**
- * Las tres propuestas de la traca de Ada (T-120): la ristra, la girandula y el farolillo. Se eligen en `/proposals/traca.html`.
+ * Las tres propuestas de la traca de Ada (T-120): la ristra, la girandula y el farolillo, que es el del juego. Se comparan en `/proposals/traca.html`.
  *
  * - a) `string`, la ristra: petardos de papel atados por parejas a una cuerda. Sube como una culebra, con la mecha encendida en la cola, y
  *   revienta uno tras otro, en zigzag.
@@ -17,8 +17,8 @@ export type FirecrackerDesign = 'string' | 'pinwheel' | 'lantern';
 
 export const FIRECRACKER_DESIGNS: readonly FirecrackerDesign[] = ['string', 'pinwheel', 'lantern'];
 
-/** La del juego: la a), hasta que Carmine elija. */
-export const FIRECRACKER_DESIGN: FirecrackerDesign = 'string';
+/** La del juego: el farolillo (TK-06, Carmine, 31 dic 2026). */
+export const FIRECRACKER_DESIGN: FirecrackerDesign = 'lantern';
 
 /** Una pieza suelta: su textura y el punto por el que se coloca y gira. */
 export interface PieceArt {

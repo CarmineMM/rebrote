@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.48.0 | 31 dic 2026 | T-120 | La traca de Ada: un farolillo con petardos que sube desde una casilla, revienta y cae en chispas. Da a todo lo que haya en 3 × 3, arriba y abajo, y espanta a lo que vuela. No se fabrica: se gana hecha y se mejora del nivel 1 al 5 en el Taller, con engranajes. El jugador aún no la consigue: será el premio de Slammer. En desarrollo se lleva con `?poderes=traca` y se tiene con `?traca=N`. |
 | 0.47.3 | 31 dic 2026 | T-118 | La antiaérea se llama Dionea (en inglés, *Dionaea*): cambian su carta, su ficha, su tour y sus avisos, ya en femenino. |
 | 0.47.2 | 31 dic 2026 | T-118 | La antiaérea cambia de planta: el pepinillo del diablo deja su sitio al atrapamoscas, un cepo que se cierra de golpe y suelta las espinas de su borde, con carta, tour, textos y sonidos propios. Hace lo mismo y cuesta lo mismo. |
 | 0.47.1 | 30 dic 2026 | — | En pantallas pequeñas, la barra de vida del jefe ya no tapa lo que dice: se aclara mientras su bocadillo pasa por detrás. |

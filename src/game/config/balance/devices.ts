@@ -44,7 +44,7 @@ export const CALTROPS = {
 } as const;
 
 /**
- * La traca (T-120, TK-01 a TK-05, Carmine, 28 y 31 dic 2026): una ristra de petardos que se enciende en una casilla, sube, revienta y cae en
+ * La traca (T-120, TK-01 a TK-05, Carmine, 28 y 31 dic 2026): un farolillo con petardos que se enciende en una casilla, sube, revienta y cae en
  * chispas. Da una vez a todo lo que haya en su cuadro de `span` x `span`: arriba al reventar y abajo al caer las chispas. A lo que vuela,
  * ademas, lo espanta: se va sin soltar mas. No tiene precio: no se fabrica, se gana al vencer a Slammer (TK-04).
  */

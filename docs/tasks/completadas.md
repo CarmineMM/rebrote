@@ -123,6 +123,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-117 | [Enemigos] Dropper: la primera tropa que vuela | Completada (29 dic 2026, 0.44.2) | L | T-116 | Ninguna (DR-01 a DR-04 cerradas) |
 | T-118 | [Plantas] La antiaérea: la dionea | Completada (30 dic 2026, 0.46.0) | L | T-117 | Ninguna (AE-01 a AE-06 cerradas) |
 | T-119 | [Artilugios] El paraguas: la primera montura | Completada (30 dic 2026, 0.47.0) | L | T-117 | Ninguna (PG-01 a PG-11 cerradas) |
+| T-120 | [Taller] La traca de Ada: el ingenio que da arriba y abajo | Completada (31 dic 2026, 0.48.0) | M | T-117 | Ninguna (TK-01 a TK-06 cerradas) |
 | T-127 | [Historia] Ánimos de Patty, Boxer y Ada, y la pista de volver por más supervivientes | Completada (29 dic 2026, 0.44.4) | M | Ninguna | Ninguna |
 | T-128 | [Invernadero] Dos investigaciones de vida: plantas y artilugios más resistentes | Completada (29 dic 2026, 0.45.0) | M | T-105 y T-113 | Ninguna (VI-01 a VI-04 cerradas) |
 

@@ -1,6 +1,6 @@
 # [Taller] La traca de Ada: el ingenio que da arriba y abajo
 
-- **Estado:** En curso
+- **Estado:** Completada (31 dic 2026, 0.48.0)
 - **Prioridad:** Media
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** T-117
@@ -39,7 +39,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 | TK-03 | Su daño | **Cerrada (31 dic 2026):** 300 en el nivel 1, la mitad que la granada: 540, 972, 1750 y 4899. PROVISIONAL | Cerrada | **Carmine (31 dic 2026)** |
 | TK-04 | Al ganarla, ¿hay que fabricarla? | **Cerrada (31 dic 2026):** no. Ada la regala hecha, en el nivel 1; su hoja sale en el Taller desde entonces y ahí se sube con engranajes | Cerrada | **Carmine (31 dic 2026)** |
 | TK-05 | ¿Da a los que saltan? | **Cerrada (31 dic 2026):** sí, con su daño, al reventar o al caer las chispas. No los espanta: siguen su salto | Cerrada | **Carmine (31 dic 2026)** |
-| TK-06 | Su aspecto, en `/proposals/traca.html` | a) La ristra, con su lazo. b) La girándula. c) El farolillo. Mientras se elige, el juego lleva la a) | a): es la que más se lee como una traca | Carmine |
+| TK-06 | Su aspecto, en `/proposals/traca.html` | **Cerrada (31 dic 2026):** el farolillo, la c). Las otras eran a) la ristra, con su lazo, y b) la girándula | Cerrada | **Carmine (31 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
@@ -71,7 +71,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 - [x] La regla, pura y con test. Números en `balance`, PROVISIONAL. Textos en español e inglés.
 - [x] `mecanicas/interfaz-y-progreso.md` y `10-taller-y-refugio.md` al día.
 - [x] `npm test` y `npm run build` pasan. Cabeceras y `npm run mapa` (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -99,6 +99,6 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 - **La regla,** en `src/game/core/firecracker.ts` (`lightFirecracker`, `burnFirecrackers`), con sus números en `FIRECRACKER` (`balance/devices.ts`). A cada enemigo le da una vez: arriba al reventar o abajo con las chispas.
 - **Se tiene o no se tiene.** `devicePrice` es null para lo que no se fabrica y `workshopDevices` dice qué hojas enseña el Taller. Regalarla es `giveDevice` (`workshop.ts`): lo usará T-125.
 - **La partida guardada** lleva las tracas encendidas (`MatchState.firecrackers`, `SAVE_VERSION` 50).
-- **Su arte,** en `src/game/view/firecracker/`: petardos de papel de colores, como caramelos, para que no parezca dinamita. El aspecto lo dice `FIRECRACKER_DESIGN` (`designs.ts`).
+- **Su arte,** en `src/game/view/firecracker/`: un farolillo de papel con petardos de colores colgando, como caramelos, para que no parezca dinamita. El aspecto lo dice `FIRECRACKER_DESIGN` (`designs.ts`).
 - **Para probarla:** `?poderes=traca:5` en las partidas nuevas y `?traca=1` para tenerla en el Taller. La tecla `D` suelta una Dropper.
 - **La simulación no la usa:** ningún bot la lanza todavía.
