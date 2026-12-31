@@ -92,7 +92,7 @@ La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por
 
 De chapa, de Ada. Es una **montura** (ADR-0035): va encima de lo que dispara, sin gastar casilla ni elemento. Cuesta 75 monedas. El jugador aún no lo consigue: lo enseñará el brote 12 (T-121).
 
-- **Cubrir:** se arrastra la carta sobre una disparadora, un pepinillo, una ballesta o un Tirachinas, en la preparación o en el ataque. Las que valen se marcan. Encima de otra cosa, o de un paraguas entero, la carta vuelve sin gastar.
+- **Cubrir:** se arrastra la carta sobre una disparadora, una dionea, una ballesta o un Tirachinas, en la preparación o en el ataque. Las que valen se marcan. Encima de otra cosa, o de un paraguas entero, la carta vuelve sin gastar.
 - **Sobre uno gastado,** cuesta lo mismo y queda nuevo.
 - **Para lo que cae de arriba,** y la pieza no recibe nada: las cargas de Dropper, la gota de Chernobyl (la casilla no se funde) y a los jefes que caen encima. No para mordiscos, escupitajos, versos ni disparos: para eso está el escudo.
 - **Michelangelo y Melissa rebotan** y vuelven a la casilla de la que salieron. Si no venían de ninguna (ronda 1), caen en la más cercana sin paraguas de esa columna; con la columna entera cubierta, en la de al lado.

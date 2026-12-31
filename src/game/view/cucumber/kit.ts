@@ -1,7 +1,7 @@
 /**
  * Piezas del pepinillo del diablo (T-118): medidas, colores y pintores del fruto, sus hojas, su tallo, su flor y la semilla que lanza.
  *
- * Sin Phaser. El fruto va en su propia textura (`paintFruit`), con los pies abajo y la boca arriba: el juego lo hincha, lo encoge y lo inclina
+ * Sin Phaser. El fruto va en su propia textura (`paintFruit`), con los pies abajo y la boca arriba: la galeria lo hincha, lo encoge y lo inclina
  * (`motion.ts`), y cada propuesta (`designs.ts`) dice donde nace y que tiene detras y delante. Para que nadie lo confunda con una disparadora
  * no tiene canon ni mira de lado: mira arriba con dos ojos y lleva un cuello de petalos amarillos. Es de pepinillo, con vetas y verruguitas: sin
  * costillas ni pinchos (no es un cactus) y sin dientes. Medidas en pixeles de diseno, 160 por casilla.

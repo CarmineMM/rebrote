@@ -12,9 +12,9 @@ import { canAfford, cardCost, type CardId } from '../game/core/match';
 import { NO_UPGRADES, WORKSHOP_UPGRADE_IDS, setUpExtra, upgradeStep, type Upgrades } from '../game/core/workshop';
 import { EventBus, GameEvents, type CardPreview, type PagePoint } from '../game/EventBus';
 import type { Dictionary } from '../i18n';
-import { CucumberIcon } from './CucumberIcon';
 import { PattyLeaf, SlingshotIcon } from './SlingshotIcon';
 import { UmbrellaIcon } from './UmbrellaIcon';
+import { FlytrapIcon } from './FlytrapIcon';
 import { useText } from './useText';
 
 interface CardProps {
@@ -143,14 +143,14 @@ function cardTitle(t: Dictionary, card: CardId, canInfuse: boolean): string {
 
 /**
  * Dibujo de la carta: la disparadora (un "Brote" en miniatura, en SVG, T-016), una llama o un copo sobre un montoncito
- * de tierra (en CSS), un escudo de corteza con musgo (SVG, T-024), un artilugio (SVG, T-064 y T-111) , el pepinillo del diablo (SVG, T-118) o el paraguas (SVG, T-119). Tambien en el aviso de desbloqueo (T-009) y en los
+ * de tierra (en CSS), un escudo de corteza con musgo (SVG, T-024), un artilugio (SVG, T-064 y T-111) , la dionea (SVG, T-118) o el paraguas (SVG, T-119). Tambien en el aviso de desbloqueo (T-009) y en los
  * dibujos de los tours (T-013).
  */
 export function CardIcon({ card }: { card: CardId }) {
   if (card === 'crossbow' || card === 'slingshot' || card === 'antiair' || card === 'umbrella') {
     return (
       <span className="card-icon" aria-hidden="true">
-        {card === 'crossbow' ? <CrossbowIcon /> : card === 'slingshot' ? <SlingshotIcon /> : card === 'umbrella' ? <UmbrellaIcon /> : <CucumberIcon />}
+        {card === 'crossbow' ? <CrossbowIcon /> : card === 'slingshot' ? <SlingshotIcon /> : card === 'umbrella' ? <UmbrellaIcon /> : <FlytrapIcon />}
       </span>
     );
   }

@@ -1,6 +1,6 @@
 /**
  * Los artilugios y la antiaerea en la escena del tablero (T-111, T-118; la ballesta, antes en `BoardScene.ts`): `GadgetStage` lleva las vistas de
- * los que hay y lo que lanzan, virotes, vainas y chorros.
+ * los que hay y lo que lanzan, virotes, vainas y espinas.
  *
  * Los pinta desde el estado (`CrossbowView`, `SlingshotView`, `AntiairView`, `PodView`, `JetView`), tambien al cargar la partida, y anima sus
  * eventos; `carriedGadget` dice como se ven en la mano. No decide nada: las reglas son de `core/gadgets.ts`, `core/slingshot.ts`, `core/pods.ts` y `core/antiair.ts`.
@@ -20,10 +20,9 @@ import { slingshotStats, type Slingshot } from '../../core/slingshot';
 import type { Upgrades } from '../../core/workshop';
 import { BoltView } from '../../view/boltView';
 import { CrossbowView, carriedCrossbow } from '../../view/crossbowView';
-import { AntiairView, carriedCucumber, type AntiairNow } from '../../view/cucumber/antiairView';
-import { JetView } from '../../view/cucumber/jetView';
-import { CUCUMBER_SIZE } from '../../view/cucumber/kit';
-import { registerCucumberTextures } from '../../view/cucumber/textures';
+import { AntiairView, carriedAntiair, type AntiairNow } from '../../view/antiair/antiairView';
+import { JetView } from '../../view/antiair/jetView';
+import { ANTIAIR_SIZE, registerAntiairTextures } from '../../view/antiair/textures';
 import type { Effects } from '../../view/effects';
 import type { EnemyView } from '../../view/enemyView';
 import type { CarriedLook } from '../../view/fusionDragView';
@@ -40,13 +39,13 @@ type AnyGadgetView = CrossbowView | SlingshotView | AntiairView;
 
 /** Un artilugio o la antiaerea en la mano (para ponerlo o recolocarlo), con las mejoras de la partida y lo que lleve infundido. */
 export function carriedGadget(kind: SideKind, upgrades: Upgrades, element: ElementType | null = null): CarriedLook {
-  if (kind === 'antiair') return carriedCucumber();
+  if (kind === 'antiair') return carriedAntiair();
   return kind === 'slingshot' ? carriedSlingshot(element, upgrades) : carriedCrossbow(upgrades);
 }
 
 /** Por donde pisa a lo ancho la textura de un artilugio en la mano, en fraccion de ella. */
 export function gadgetFootX(kind: SideKind): number {
-  if (kind === 'antiair') return CUCUMBER_SIZE.footX / CUCUMBER_SIZE.width;
+  if (kind === 'antiair') return ANTIAIR_SIZE.footX / ANTIAIR_SIZE.width;
   return kind === 'slingshot' ? SLINGSHOT_SIZE.footX / SLINGSHOT_SIZE.width : CROSSBOW_SIZE.footX / CROSSBOW_SIZE.width;
 }
 
@@ -61,12 +60,12 @@ export class GadgetStage {
     private readonly scene: Phaser.Scene,
     private readonly fx: Effects,
     match: MatchState,
-    /** La vista de un enemigo: el alcanzado se encoge, y a la que vuela la sigue el chorro. */
+    /** La vista de un enemigo: el alcanzado se encoge, y a la que vuela la siguen las espinas. */
     private readonly enemy: (enemyId: number) => EnemyView | undefined,
   ) {
     // Se pintan ya, no en mitad del ataque (T-060), y solo si la partida puede llevarlo.
     if (isUnlocked(match, 'slingshot')) registerSlingshotTextures(scene, slingshotLook(match.upgrades));
-    if (isUnlocked(match, 'antiair')) registerCucumberTextures(scene);
+    if (isUnlocked(match, 'antiair')) registerAntiairTextures(scene);
     match.plants.forEach((row, lane) =>
       row.forEach((sown, col) => {
         if (isSidePiece(sown)) this.add(match, { lane, col }, sown, false);
@@ -74,7 +73,7 @@ export class GadgetStage {
     );
     match.bolts.forEach((bolt) => this.bolts.set(bolt.id, new BoltView(scene, fx, bolt, false, match.upgrades)));
     match.pods.forEach((pod) => this.pods.set(pod.id, new PodView(scene, fx, pod)));
-    // Al cargar la partida (o al recrear la escena) las vistas de los enemigos ya estan: el chorro sigue por donde iba.
+    // Al cargar la partida (o al recrear la escena) las vistas de los enemigos ya estan: las espinas siguen por donde iban.
     match.jets.forEach((jet) => this.launch(jet));
   }
 
@@ -148,7 +147,7 @@ export class GadgetStage {
         this.pods.delete(event.podId);
         event.hits.forEach(({ enemyId }) => this.enemy(enemyId)?.hit());
         return true;
-      // La antiaerea (T-118): el fruto se exprime y el chorro sigue a la que vuela hasta que le da o se queda sin ella.
+      // La antiaerea (T-118): el cepo se cierra y las espinas siguen a la que vuela hasta que le dan o se quedan sin ella.
       case 'jetShot':
         this.launch(event.jet, match);
         return true;
@@ -171,7 +170,7 @@ export class GadgetStage {
     return [...this.views].filter(([, view]) => view.contains(x, y)).map(([key, view]) => ({ target: { kind: view.kind, cell: keyCell(key) }, footY: view.foot().y }));
   }
 
-  /** Sale un chorro de la boca de la suya hacia su blanco. Si ya no se ve a quien iba, no se pinta. */
+  /** Salen las espinas de la suya hacia su blanco. Si ya no se ve a quien iba, no se pinta. */
   private launch(jet: Jet, match?: MatchState): void {
     const view = this.at(jet.from);
     const to = this.bodyOf(jet.target);

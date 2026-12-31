@@ -193,7 +193,7 @@ export class BoostStage {
         lit.add(key);
         const aura = this.auras.get(key);
         if (aura) aura.sync(boost);
-        else this.auras.set(key, new BoostAura(this.scene, this.fx, keyCell(key), boost, arriving, sown?.kind === 'slingshot' || sown?.kind === 'antiair'));
+        else this.auras.set(key, new BoostAura(this.scene, this.fx, keyCell(key), boost, arriving, sown?.kind === 'slingshot'));
       }),
     );
     for (const [key, aura] of this.auras) {

@@ -1,4 +1,4 @@
-/** Test de la antiaerea (T-118): a quien da y a quien no, sus tres carriles, sembrarla y arrancarla, y sus chorros en vuelo. */
+/** Test de la antiaerea (T-118): a quien da y a quien no, sus tres carriles, sembrarla y arrancarla, y sus tiros en vuelo. */
 import { describe, expect, it } from 'vitest';
 import { ANTIAIR, BLASTER, BOARD, OUTBREAKS, UPROOT } from '../config/balance';
 import { decodeSave, encodeSave } from '../save';
@@ -114,7 +114,7 @@ describe('a quien da', () => {
   });
 });
 
-describe('el chorro', () => {
+describe('el tiro', () => {
   it('no lo para nada: ni un muro ni un Brick', () => {
     const state = put(put(fight([[2, 0, createAntiair()], [2, 1, createWall()]]), 'brick', 2, 5), 'dropper', 2, 7, 1);
     const { events } = run(state, 500);
@@ -122,14 +122,14 @@ describe('el chorro', () => {
     expect(of(events, 'enemyKilled').map((e) => e.kind)).toEqual(['dropper']);
   });
 
-  it('en el nivel 1 tumba una Dropper de nivel 10 en 3 chorros, en unos 3 segundos', () => {
+  it('en el nivel 1 tumba una Dropper de nivel 10 en 3 tiros, en unos 3 segundos', () => {
     expect(Math.round(enemyMaxHp('dropper', 10))).toBe(5476);
     const { events } = run(put(fight([[1, 0, createAntiair()]]), 'dropper', 2, 8, 10), 3000);
     expect(of(events, 'jetHit')).toHaveLength(3);
     expect(of(events, 'enemyKilled')).toHaveLength(1);
   });
 
-  it('dos sobre la misma no se la reparten: el chorro que sobra se pierde', () => {
+  it('dos sobre la misma no se la reparten: el tiro que sobra se pierde', () => {
     const { events, state } = run(put(fight([[1, 0, createAntiair()], [2, 0, createAntiair()]]), 'dropper', 1, 6, 1), 600);
     expect(of(events, 'jetShot')).toHaveLength(2);
     expect(of(events, 'jetHit')).toHaveLength(1);
@@ -167,7 +167,7 @@ describe('para Blaster, Spotter y Dropper', () => {
 });
 
 describe('la partida guardada', () => {
-  it('guarda la antiaerea y sus chorros, y no acepta los rotos', () => {
+  it('guarda la antiaerea y sus tiros, y no acepta los rotos', () => {
     const state = run(put(fight([[1, 0, createAntiair(200)]]), 'dropper', 1, 6, 10), 100).state;
     expect(state.jets).toHaveLength(1);
     const raw = encodeSave(state, null, 0);

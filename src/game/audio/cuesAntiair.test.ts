@@ -1,4 +1,4 @@
-/** Test de lo que suena con la antiaerea (T-118): el chorro, el golpe en lo que vuela y Dropper al caer. */
+/** Test de lo que suena con la antiaerea (T-118): el tiro, el golpe en lo que vuela y Dropper al caer. */
 import { describe, expect, it } from 'vitest';
 import { SFX } from '../config/audio';
 import { ANTIAIR, BOARD } from '../config/balance';
@@ -22,7 +22,7 @@ describe('la antiaerea', () => {
     expect(actionCue({ type: 'sow', card: 'antiair' }, 1)?.id).toBe('sow');
   });
 
-  it('el chorro suena desde su casilla y el golpe, desde lo que vuela', () => {
+  it('el tiro suena desde su casilla y el golpe, desde lo que vuela', () => {
     let state = ready();
     const heard: SfxCue[] = [];
     for (let ms = 0; ms < ANTIAIR.flightMs + 200; ms += 16) {
@@ -30,12 +30,12 @@ describe('la antiaerea', () => {
       heard.push(...combatCues(next.events, state));
       state = next.state;
     }
-    const jet = heard.filter((cue) => cue.id === 'cucumberSquirt' || cue.id === 'jetHit');
-    expect(ids(jet)).toEqual(['cucumberSquirt', 'jetHit']);
+    const jet = heard.filter((cue) => cue.id === 'thornShot' || cue.id === 'thornHit');
+    expect(ids(jet)).toEqual(['thornShot', 'thornHit']);
     expect(jet[0].pan).toBeLessThan(jet[1].pan);
   });
 
-  it('el chorro que se queda sin blanco no suena', () => {
+  it('el tiro que se queda sin blanco no suena', () => {
     expect(combatCues([{ type: 'jetLost', jetId: 3 }], createMatch())).toEqual([]);
   });
 
@@ -44,8 +44,8 @@ describe('la antiaerea', () => {
     expect(ids(combatCues([killed], createMatch()))).toEqual(['dropperFall']);
   });
 
-  it('se repite cada poco: el chorro va mas bajo que el golpe, y el golpe, que la caida', () => {
-    expect(SFX.cucumberSquirt.volume).toBeLessThan(SFX.jetHit.volume);
-    expect(SFX.jetHit.volume).toBeLessThan(SFX.dropperFall.volume);
+  it('se repite cada poco: el tiro va mas bajo que el golpe, y el golpe, que la caida', () => {
+    expect(SFX.thornShot.volume).toBeLessThan(SFX.thornHit.volume);
+    expect(SFX.thornHit.volume).toBeLessThan(SFX.dropperFall.volume);
   });
 });

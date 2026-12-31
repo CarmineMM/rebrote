@@ -814,7 +814,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   }
   // Vainas del Tirachinas (T-111): siguen a su blanco y revientan al caer, en una zona de su carril.
   const pods = flyPods(state.pods, dtMs, enemies, fall, immuneTo, events);
-  // Chorros de la antiaerea (T-118): solo a lo que vuela.
+  // Tiros de la antiaerea (T-118): solo a lo que vuela.
   const jets = flyJets(state.jets, dtMs, enemies, fall, events);
   // Sin su jefe (T-008, T-026), sus copias y los demas se desconectan: la partida esta ganada. Nadie deja copia, y los
   // versos en vuelo se deshacen. Igual al tumbar la estatua dormida (T-061): la ronda se acaba y ella sigue ahi.

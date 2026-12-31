@@ -371,7 +371,7 @@ export const es = {
 
   hud: {
     cards: 'Cartas',
-    cardNames: { shooter: 'Disparadora', fire: 'Fuego', ice: 'Hielo', shield: 'Escudo', crossbow: 'Ballesta', slingshot: 'Tirachinas', antiair: 'Pepinillo', umbrella: 'Paraguas' },
+    cardNames: { shooter: 'Disparadora', fire: 'Fuego', ice: 'Hielo', shield: 'Escudo', crossbow: 'Ballesta', slingshot: 'Tirachinas', antiair: 'Dionea', umbrella: 'Paraguas' },
     cardHelp: {
       shooter: 'Sembrar disparadora',
       fire: 'Fuego: en una casilla vacía, mina que explota',
@@ -386,7 +386,7 @@ export const es = {
       /** El Tirachinas (T-111): de Ada y de Patty. */
       slingshot: 'Tirachinas: móntalo detrás de algo, en una casilla vacía; sus vainas pasan por encima de todo',
       /** La antiaerea (T-118): en la carta va su nombre corto; aqui, el entero. */
-      antiair: 'Pepinillo del diablo: siémbralo en una casilla vacía; solo alcanza a lo que vuela, en su carril y en los dos de al lado',
+      antiair: 'Dionea: siémbrala en una casilla vacía; solo alcanza a lo que vuela, en su carril y en los dos de al lado',
       /** El paraguas (T-119): la primera montura. Se cubre con el (PG-05), no se siembra ni se monta. */
       umbrella: 'Paraguas: cubre con él una planta o un artilugio; para lo que cae desde arriba',
     },
@@ -462,7 +462,7 @@ export const es = {
       shield: 'escudo|escudos|muro|muros|puerta en cada carril',
       crossbow: 'ballesta|ballestas|virote|virotes',
       slingshot: 'Tirachinas',
-      antiair: 'pepinillo|pepinillos',
+      antiair: 'dionea|dioneas',
       umbrella: 'paraguas',
       mine: 'mina|minas',
       not: 'su escudo|suelta el escudo y salta|puerta en cada carril: lo que',
@@ -642,7 +642,7 @@ export const es = {
     level: (level: number) => `Nivel ${level}`,
     max: '(máximo)',
     /** Dormida por Blaster (T-110). `levelUp`: se puede subir ya, y eso la despierta (BL-07). */
-    /** `he`, el Tirachinas (T-111) y el pepinillo del diablo (T-118); la disparadora y la ballesta, en femenino. */
+    /** `he`, el Tirachinas (T-111); la disparadora, la ballesta y la dionea (T-118), en femenino. */
     napping: (seconds: number, levelUp: boolean, he: boolean): string =>
       levelUp ? `Dormida (${seconds} s): si la subes, despierta` : `${he ? 'Dormido' : 'Dormida'}: ${seconds} s de ataque`,
     base: 'Daño y cadencia de base',
@@ -677,7 +677,7 @@ export const es = {
     /** El Tirachinas (T-111), igual: su horquilla y su liana. */
     slingshot: 'Tirachinas',
     /** La antiaerea (T-118): una planta, asi que se arranca. Su nivel no se sube en la partida, y su panel lo dice con lo que hace. */
-    antiair: 'Pepinillo del diablo',
+    antiair: 'Dionea',
     antiairStats: (level: number, damage: string) => `Nivel ${level} · Daño ${damage}`,
     antiairOnly: 'Solo alcanza a lo que vuela',
     /** El paraguas que la cubre (T-119): su nivel, lo que aguanta y, si se puede arrancar, que se pierde con ella. */
@@ -771,7 +771,7 @@ export const es = {
       uproot: 'Arrancar',
       crossbow: 'Ballesta',
       slingshot: 'Tirachinas',
-      antiair: 'Pepinillo',
+      antiair: 'Dionea',
       umbrella: 'Paraguas',
       relocate: 'Recolocar',
       grenade: 'Granada',
@@ -847,7 +847,7 @@ export const es = {
       },
       // T-118: la antiaerea, en la primera preparacion en que se lleva.
       antiair: {
-        sow: 'Siembra el pepinillo: ¡solo tira a lo que vuela!',
+        sow: '¡Siembra la dionea! Solo da a lo que vuela',
         lanes: 'Cubre su carril y los dos de al lado',
       },
       // T-119: el paraguas, en la primera preparacion en que se lleva. El segundo paso dice en que se distingue del escudo.
@@ -1435,10 +1435,10 @@ export const es = {
     maxedForNow: 'Máximo por ahora',
     needsResearch: (level: number) => `Para pasar del nivel ${level}, investígalo en la mesa de Patty y Ada.`,
     upgraded: (level: number) => `¡Nivel base ${level}!`,
-    /** El pepinillo del diablo (T-118, AE-03): su nivel, aparte del nivel base, solo se sube aqui. */
+    /** La dionea (T-118, AE-03): su nivel, aparte del nivel base, solo se sube aqui. */
     antiair: {
-      name: 'Pepinillo del diablo',
-      about: 'Tiene su propio nivel: todo el que siembres en una partida nueva nace en él. Solo alcanza a lo que vuela.',
+      name: 'Dionea',
+      about: 'Tiene su propio nivel: toda la que siembres en una partida nueva nace en él. Solo alcanza a lo que vuela.',
       level: (level: number, max: number) => `Nivel ${level} de ${max}`,
       stats: (damage: string, time: string) => `Daño ${damage} · un tiro cada ${time}`,
       next: (damage: string) => `Daño ${damage}`,
@@ -1846,7 +1846,7 @@ export const es = {
     infuseFrom: (round: number) => `Infundir: desde la ronda ${round}`,
     hasElement: { fire: 'Ya tiene fuego', ice: 'Ya tiene hielo', shield: 'Ya tiene escudo' },
     /** Un elemento sobre la antiaerea (T-118, AE-02). */
-    antiairNoInfuse: 'El pepinillo no se infunde',
+    antiairNoInfuse: 'La dionea no se infunde',
     /** El paraguas (T-119) donde no cabe: nada que cubrir, o el que lleva esta entero. */
     'no-piece': 'Cubre lo que dispara',
     covered: 'Su paraguas está entero',
@@ -2132,7 +2132,7 @@ export const es = {
       aimNote: 'a una casilla: si mueves lo que hay en ella, falla',
       beamCounterValue: 'Un muro delante lo para',
       beamCounterNote: 'también un bloque de hielo o una disparadora con escudo',
-      /** Dropper (T-117): lo que suelta, lo que tarda en caer y quien la alcanza (el pepinillo, T-118). */
+      /** Dropper (T-117): lo que suelta, lo que tarda en caer y quien la alcanza (la dionea, T-118). */
       payload: 'Carga',
       payloadNote: (count: number) => `suelta ${count}, una por casilla, sobre lo que dispara`,
       payloadFall: 'Tarda en caer',
@@ -2433,11 +2433,11 @@ export const es = {
       value: (hp: string, max: string) => `${hp} de ${max}`,
       note: 'Para lo que cae desde arriba',
     },
-    /** La antiaerea (T-118): el pepinillo del diablo. */
+    /** La antiaerea (T-118): la dionea. */
     antiair: {
-      title: 'Pepinillo del diablo',
+      title: 'Dionea',
       subtitle: 'Planta antiaérea',
-      about: 'Solo alcanza a lo que vuela: suelta un chorro de semillas que nada para. A lo que camina o salta no le hace nada.',
+      about: 'Se cierra de golpe y suelta una ráfaga de espinas que nada para. Solo alcanza a lo que vuela: a lo que camina o salta no le hace nada.',
       rangeValue: 'Su carril y los de al lado',
       rangeNote: 'a todo lo ancho, también a lo que ya la pasó',
       targets: 'Alcanza a',

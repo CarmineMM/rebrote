@@ -1,4 +1,4 @@
-# [Plantas] La antiaérea: el pepinillo del diablo
+# [Plantas] La antiaérea: la dionea
 
 - **Estado:** Completada (30 dic 2026, 0.46.0)
 - **Prioridad:** Alta
@@ -36,11 +36,11 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
-| AE-01 | Qué planta es y cuánto cubre | **Cerrada (23 dic 2026, SL-03 y SL-04):** el pepinillo del diablo. Su carril y los dos de al lado | Cerrada | **Carmine (23 dic 2026)** |
+| AE-01 | Qué planta es y cuánto cubre | **Cerrada (23 dic 2026, SL-03 y SL-04):** el pepinillo del diablo. Su carril y los dos de al lado. **Cambiada (31 dic 2026):** el cepo, propuesta d); cubre lo mismo | Cerrada | **Carmine (23 y 31 dic 2026)** |
 | AE-02 | ¿Se infunde o se fusiona? | **Cerrada: a)** ninguna de las dos. Una cosa nueva cada vez; se puede abrir más adelante | Cerrada | **Carmine (30 dic 2026)** |
 | AE-03 | ¿Tiene nivel? | **Cerrada:** el suyo, aparte del nivel base: del 1 al 10, para siempre, en su propia ficha del Laboratorio de Patty y con semillas. Toda antiaérea sembrada nace con él y en la partida no se sube. (Primero fue "con el nivel base"; Carmine lo cambió el mismo día) | Cerrada | **Carmine (30 dic 2026)** |
 | AE-04 | ¿Tira a los que saltan (Skipper, Creeper, Brain, Melissa)? | **Cerrada: a)** no, solo a los que vuelan. Los brotes 1 a 11 no cambian | Cerrada | **Carmine (30 dic 2026)** |
-| AE-05 | Sus números y su nombre | **Cerrada:** 150 monedas; 1905 de daño en el nivel 1, +20 % por nivel, +50 % en el 5 y +100 % en el 10 (20.478); un tiro cada 1,2 s; 300 de vida. "Pepinillo del diablo" y *Squirting cucumber*. PROVISIONAL | Cerrada | **Carmine (30 dic 2026)** |
+| AE-05 | Sus números y su nombre | **Cerrada:** 150 monedas; 1905 de daño en el nivel 1, +20 % por nivel, +50 % en el 5 y +100 % en el 10 (20.478); un tiro cada 1,2 s; 300 de vida. Nombre: "Dionea" y *Dionaea* (Carmine, 31 dic 2026; antes, "Pepinillo del diablo" y *Squirting cucumber*) | Cerrada | **Carmine (30 dic 2026)** |
 | AE-06 | ¿Cuánto cuesta subirla? | **Cerrada:** 69.000 semillas del 1 al 10: 1000 por el número del nivel, y el doble en el 5 y el 10 (2000 el 2, 10.000 el 5, 20.000 el 10). PROVISIONAL | Cerrada | **Carmine (30 dic 2026)** |
 
 ## 5. Criterios de aceptación
@@ -64,7 +64,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 
 ### Se ve, se oye y se cuenta
 
-- [x] En reposo mira hacia arriba. Al tirar, el fruto se encoge y sale el chorro de semillas.
+- [x] En reposo mira hacia arriba. Al tirar, se cierra de golpe y salen sus espinas.
 - [x] Al seleccionarla o arrastrar su carta se marcan los tres carriles que cubre.
 - [x] Derribar una Dropper se nota: cae girando y deja su moneda.
 - [x] Tour (regla 9): sembrarla y ver los tres carriles. Sonidos con dos alternativas (regla 10).
@@ -102,11 +102,11 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 ## 9. Cómo quedó
 
 - **Las reglas,** en `docs/specs/mecanicas/plantas.md`; su ficha y sus precios, en `interfaz-y-progreso.md`; el arte y el sonido, en `docs/guias/graficos/`.
-- **El aspecto** es la propuesta a), un pepinillo de pie entre sus hojas, PROVISIONAL: las tres están en `/proposals/antiaerea.html` (`CUCUMBER_DESIGN`). **A Carmine no le gusta el diseño (30 dic 2026):** se queda por ahora y se cambiará. Ninguna de las tres le convence: por su forma, un pepinillo se presta a dobles sentidos.
-- **Tres propuestas nuevas (30 dic 2026),** en la misma galería, a falta de que Carmine elija: d) el cepo, una atrapamoscas que dispara las espinas de su borde (idea de Carmine); e) la flor radar, una pasionaria como antena parabólica, con un estigma por carril (idea libre), y f) la jarra, una planta jarro que escupe jugo pegajoso (la idea de Carmine, con otro criterio). Ninguna es más alta que ancha ni se estira al tirar. Están en `src/game/view/antiair/`; el juego no las usa todavía.
-- **Al elegir una:** ponerla en `AntiairView` y `JetView`, y cambiar con ella el nombre, la carta, el tour, los textos y los sonidos, que hoy son de pepinillo. d) y f) son carnívoras: cambian SL-04.
+- **El aspecto (0.47.2)** es la propuesta d), "El cepo": una dionea que dispara las espinas de su borde. La idea y la elección son de Carmine (31 dic 2026). El pepinillo con el que salió (0.46.0) no le gustó: por su forma se prestaba a dobles sentidos. Está en `src/game/view/antiair/` (`ANTIAIR_LOOK`). No cambió ninguna regla ni número.
+- **El nombre (0.47.3)** lo eligió Carmine (31 dic 2026): "Dionea" y *Dionaea*, en femenino. La 0.47.2 salió con el propuesto, "atrapamoscas" (*Flytrap*). En el código, el diseño se sigue llamando `flytrap`.
+- **Las otras dos nuevas,** en `/proposals/antiaerea.html`: e) la flor radar, una pasionaria como antena parabólica, con un estigma por carril, y f) la jarra, una planta jarro que escupe jugo pegajoso. Debajo, las tres del pepinillo, descartadas.
 - **Para más adelante (idea de Carmine):** investigarle una red o un veneno como mejora. Sin diseñar.
-- **Los sonidos** (el chorro, el golpe y la caída de Dropper, que faltaba de T-117) llevan dos alternativas en `/tests/sonidos.html`.
+- **Los sonidos** (el chasquido del cepo, los pinchazos y la caída de Dropper, que faltaba de T-117) llevan dos alternativas en `/tests/sonidos.html`, a falta de que Carmine los oiga.
 - **Slammer aún no existe:** "Slammer, el último" y "sus copias" salen de que vuelen (`flies`) y de que sea un jefe (`antiairTarget`). Se comprueba con él en T-123.
 - **Dropper no le suelta cargas** (`firePower` 0): contra Dropper no necesita paraguas.
 - **Para tenerla sin el brote 12,** `?antiaerea=N`. El brote que la enseñe se la presenta al jugador en T-121.

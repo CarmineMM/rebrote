@@ -20,11 +20,11 @@ El paraguas de Ada (T-119) va encima de una planta o de un artilugio, sin gastar
 
 Un campo de la pieza, `mount?: Mount` (`{ kind, hp }`), en `src/game/core/mounts.ts`.
 
-- **Lo lleva lo que dispara** (`isFiringPiece`): la disparadora, el pepinillo del diablo, la ballesta y el Tirachinas. Uno por pieza.
+- **Lo lleva lo que dispara** (`isFiringPiece`): la disparadora, la dionea (la antiaérea), la ballesta y el Tirachinas. Uno por pieza.
 - **Tiene vida, no golpes.** Cada cosa que cae le quita la suya (`UMBRELLA.weight`). El golpe que lo rompe también lo para entero.
 - **Una sola puerta:** quien suelta algo desde arriba pregunta a `shelter` (o `shelterIn`, en un paso del combate) antes de dañar la casilla. Lo que llega de frente no pregunta.
 - **Los jefes que ocupan casilla rebotan** (`bounceCell`): vuelven a la que dejaron. Si no venían de ninguna, van a la más cercana sin montura, nunca encima de lo que se acaba de salvar.
-- **Su nivel es del jugador, no de la pieza:** va en `Upgrades.umbrella`, se sube en el Taller de Ada y se copia a la partida al empezarla, como el del pepinillo.
+- **Su nivel es del jugador, no de la pieza:** va en `Upgrades.umbrella`, se sube en el Taller de Ada y se copia a la partida al empezarla, como el de la antiaérea.
 - **La acción es "cubrir"** (`CardPlay.action: 'cover'`): el gesto de infundir, con sus propios motivos para no poder (`no-piece`, `covered`).
 - **La vista la pinta `MountStage` desde el estado,** no con avisos: lo que recoloca, fusiona o destruye una pieza no sabe que hay monturas. Solo el golpe llega como evento (`mountHit`).
 

@@ -96,7 +96,7 @@ export const SAVE_KEY = 'partida';
  * (`Slingshot` en `MatchState.plants`), sus vainas en vuelo (`MatchState.pods`) y sus mejoras (`Upgrades.fork`, `Upgrades.vine`).
  * La 45 (T-112), las cartas que lleva la partida (`MatchState.cards`). La 46 (T-117), las cargas que le quedan a Dropper
  * (`Enemy.load`) y las que caen (`MatchState.payloads`). La 47 (T-128), la vida de mas que da lo investigado a cada pieza (`extraHp`).
- * La 48 (T-118), la antiaerea sembrada (`Antiair`), sus chorros en vuelo (`MatchState.jets`) y su nivel (`Upgrades.antiair`).
+ * La 48 (T-118), la antiaerea sembrada (`Antiair`), sus tiros en vuelo (`MatchState.jets`) y su nivel (`Upgrades.antiair`).
  * La 49 (T-119), el paraguas que cubre a cada pieza (`mount`) y su nivel (`Upgrades.umbrella`).
  * La 50 (T-120), las tracas de Ada encendidas (`MatchState.firecrackers`) y su hueco en el panel.
  */

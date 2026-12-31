@@ -1,6 +1,6 @@
 # Mecánicas: plantas e inventos
 
-Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Infundir, escudo, inventos, fuego, hielo, fusionar, arrancar, nivel, el pepinillo del diablo y ficha de información.
+Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Infundir, escudo, inventos, fuego, hielo, fusionar, arrancar, nivel, la dionea y ficha de información.
 
 ### Infundir
 - Desde la ronda 5 (T-009). El escudo, desde la ronda 2 del brote 2 (T-024).
@@ -138,18 +138,18 @@ Decisiones AR-01 a AR-10 cerradas por Carmine el 23 nov 2026, todas con la recom
 - Al fusionar, la planta se queda con el nivel más bajo de las dos (ver "Fusionar").
 - Los valores están como PROVISIONAL en `LEVELING` de `balance.ts`; qué niveles dan premio, en `LEVEL_MILESTONES`.
 
-### El pepinillo del diablo, la antiaérea (T-118)
+### La dionea, la antiaérea (T-118)
 Decisiones AE-01 a AE-06 cerradas por Carmine (23 y 30 dic 2026). Reglas en `src/game/core/antiair.ts` y `antiairLevels.ts`; los números, PROVISIONAL en `ANTIAIR` (`balance/antiair.ts`). Diseño en `../19-piezas-del-aire.md`.
 - **Qué es:** una planta de Patty que solo tira a lo que vuela (hoy, Dropper). A lo que camina o salta, nada: tampoco a Creeper, Brain, Skipper o Melissa en el aire (AE-04).
 - **Cubre su carril y los dos de al lado,** a todo lo ancho, también a la que ya la pasó. En los carriles de fuera, dos. Con una en el 2 y otra en el 4 se cubren los cinco.
-- **A quién:** primero a las tropas y, entre ellas, a la más cercana a la salida; a un jefe que vuele, solo si no hay otra. Nada para el chorro: ni un muro ni un Brick. Sin nadie en el aire no dispara ni gasta la recarga. Dos sobre la misma no se la reparten: el chorro que sobra se pierde.
-- **Números:** 150 monedas, 300 de vida (más lo investigado en "Plantas más resistentes", T-128), un chorro cada 1,2 s y 1905 de daño en el nivel 1.
+- **A quién:** primero a las tropas y, entre ellas, a la más cercana a la salida; a un jefe que vuele, solo si no hay otra. Nada para sus espinas: ni un muro ni un Brick. Sin nadie en el aire no dispara ni gasta la recarga. Dos sobre la misma no se la reparten: el tiro que sobra se pierde.
+- **Números:** 150 monedas, 300 de vida (más lo investigado en "Plantas más resistentes", T-128), un tiro de tres espinas cada 1,2 s (el daño es del tiro entero) y 1905 de daño en el nivel 1.
 - **Su nivel es suyo (AE-03):** del 1 al 10, para siempre, en su ficha del Laboratorio de Patty y con semillas (`interfaz-y-progreso.md`). Cada nivel da un 20 % más que el anterior; los de premio, más: un 50 % el 5 y el doble el 10. El nivel base no la cambia y en la partida no se sube.
 
   | Nivel | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
   |---|---|---|---|---|---|---|---|---|---|---|
   | Daño | 1905 | 2286 | 2743 | 3292 | 4938 | 5925 | 7110 | 8532 | 10.239 | 20.478 |
-- **Se siembra y se arranca como una disparadora** (devuelve 75) y se recoloca, con el impulso si lo hay. **Ni se infunde ni se fusiona** (AE-02): con un elemento encima dice "El pepinillo no se infunde" y no gasta nada.
+- **Se siembra y se arranca como una disparadora** (devuelve 75) y se recoloca, con el impulso si lo hay. **Ni se infunde ni se fusiona** (AE-02): con un elemento encima dice "La dionea no se infunde" y no gasta nada.
 - **Se duerme con Blaster.** Ni Spotter ni Blaster la eligen si hay otra cosa que dispare, y Dropper no le suelta cargas: pasa de largo por encima (`firePower` le da 0).
 - **Se ve:** al llevar su carta o elegirla se marcan en amarillo los carriles que cubre. Su panel dice nivel, daño y "Solo alcanza a lo que vuela".
 - **Cómo se consigue:** aún no se puede (T-121 y T-122). En desarrollo, `?antiaerea=N`.

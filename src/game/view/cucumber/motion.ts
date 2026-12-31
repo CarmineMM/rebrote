@@ -1,6 +1,6 @@
 /**
  * Como se mueve el pepinillo del diablo (T-118): se estira al soltar el chorro, se queda encogido y se vuelve a llenar mientras recarga
- * (`fruitShape`), se inclina hacia lo que vuela (`leanTo`) y elige con que fruto dispara (`fruitFor`). Puro, sin Phaser: lo usan la vista y la galeria.
+ * (`fruitShape`), se inclina hacia lo que vuela (`leanTo`) y elige con que fruto dispara (`fruitFor`). Puro, sin Phaser: lo usa la galeria.
  */
 import type { FruitFace } from './kit';
 import type { FruitSpot } from './designs';

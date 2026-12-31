@@ -92,7 +92,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Curar al fusionar, curar al infundir (T-106) | Heal on fusing, heal on infusing |
   | Cuerda y virote (las mejoras de la ballesta, T-073) | String and bolt |
   | Tirachinas; vaina; horquilla y liana (T-111) | Slingshot; pod; fork and vine |
-  | Pepinillo del diablo; pepinillo (T-118; nunca "cañón" ni "cactus") | Squirting cucumber; cucumber |
+  | Dionea, en femenino; espinas (T-118; nunca "atrapamoscas" ni "cepo" al jugador, ni "cañón") | Dionaea; thorns |
   | Paraguas; cubrir (T-119; nunca "sombrilla" ni "montar" para ponerlo) | Umbrella; cover |
   | Refugio; supervivientes; sitio; oficio, puesto; descansar, "de camino" (T-075) | Refuge; survivors; room; job, spot; resting, "on the way" |
   | Semillero, cesto, recoger; exploradores, banco del taller, recaderos (los oficios, T-075) | Seedbed, basket, collect; scouts, workbench, runners |

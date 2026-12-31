@@ -127,7 +127,7 @@ export function LevelPanel({ panel, avoid }: LevelPanelProps) {
           </>
         )}
       </div>
-      {panel.napSeconds !== null && <p className="level-panel-nap">{t.level.napping(panel.napSeconds, levelUp?.affordable === true && levelUp.cost !== null, gadget === 'slingshot' || antiair)}</p>}
+      {panel.napSeconds !== null && <p className="level-panel-nap">{t.level.napping(panel.napSeconds, levelUp?.affordable === true && levelUp.cost !== null, gadget === 'slingshot')}</p>}
       {levelUp && <LevelUpPart level={level} levelUp={levelUp} />}
       {antiair && (
         <p className="level-panel-stats">

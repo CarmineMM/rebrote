@@ -143,7 +143,7 @@ export interface MatchState {
   readonly bolts: readonly Bolt[];
   /** Vainas de los Tirachinas en vuelo (T-111): van por encima de todo hasta reventar. */
   readonly pods: readonly Pod[];
-  /** Chorros de las antiaereas en vuelo (T-118), cada uno hacia su blanco. */
+  /** Tiros de las antiaereas en vuelo (T-118), cada uno hacia su blanco. */
   readonly jets: readonly Jet[];
   /** Escupitajos de los escupidores en vuelo (T-007). */
   readonly spits: readonly Spit[];

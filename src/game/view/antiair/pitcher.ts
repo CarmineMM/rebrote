@@ -220,6 +220,7 @@ function squeeze(now: Moment): { readonly sx: number; readonly sy: number } {
 
 export const PITCHER: AntiairDesign = {
   parts: PARTS,
+  sideBy: 'lane',
   pose(now) {
     const { kick, load } = shotBeat(now, SHOT_MS);
     const { sx, sy } = squeeze(now);

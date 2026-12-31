@@ -421,20 +421,20 @@ describe('ficha de Dropper (T-117)', () => {
   });
 });
 
-describe('ficha del pepinillo del diablo (T-118)', () => {
+describe('ficha de la dionea (T-118)', () => {
   const cell = { lane: 1, col: 1 };
 
   it('dice a que alcanza, su dano con el nivel del Laboratorio y sus tres carriles', () => {
     const info = antiairInfo(createAntiair(), cell, { antiair: 4 });
-    expect(info).toMatchObject({ title: 'Pepinillo del diablo', tone: 'plant', level: { value: 5 }, hp: { current: 300, max: 300 } });
+    expect(info).toMatchObject({ title: 'Dionea', tone: 'plant', level: { value: 5 }, hp: { current: 300, max: 300 } });
     expect(stat(info, 'Alcanza a')?.value).toBe('Solo lo que vuela');
     expect(stat(info, 'Daño')?.value).toContain('4938');
     expect(stat(info, 'Alcance')?.value).toMatch(/carril/);
     expect(info.tags).toHaveLength(1);
   });
 
-  it('recien conseguido no lleva pastillas; dormido, en masculino', () => {
+  it('recien conseguida no lleva pastillas; dormida, en femenino', () => {
     expect(antiairInfo(createAntiair(), cell).tags).toEqual([]);
-    expect(antiairInfo(napped(createAntiair()), cell).tags[0].text).toMatch(/dormido/i);
+    expect(antiairInfo(napped(createAntiair()), cell).tags[0].text).toMatch(/dormida/i);
   });
 });

@@ -5,7 +5,7 @@ Diseño del 28 dic 2026. Lo que se inventa para vencer a Slammer (`18-brote-12-s
 ## Lo que ya estaba decidido
 
 - **15 dic 2026:** el paraguas es una montura: va encima de una planta o de un artilugio, sin gastar casilla ni elemento.
-- **23 dic 2026:** las voladoras no cruzan, sueltan 3 cargas y se van (SL-01). Les dan la antiaérea y la traca, y nada más: ni semillas, ni virotes, ni granada, ni rueda, ni minas (SL-02). El Tirachinas, desde el 28 dic (abajo). La antiaérea es el pepinillo del diablo y cubre su carril y los dos de al lado (SL-03, SL-04). En la revancha, la antiaérea en la ronda 1 y el paraguas en la 3 (SL-05).
+- **23 dic 2026:** las voladoras no cruzan, sueltan 3 cargas y se van (SL-01). Les dan la antiaérea y la traca, y nada más: ni semillas, ni virotes, ni granada, ni rueda, ni minas (SL-02). El Tirachinas, desde el 28 dic (abajo). La antiaérea (primero, el pepinillo del diablo; desde el 31 dic, la dionea) cubre su carril y los dos de al lado (SL-03, SL-04). En la revancha, la antiaérea en la ronda 1 y el paraguas en la 3 (SL-05).
 - **28 dic 2026:**
   - La traca pasa a ser el premio de vencer a Slammer (iba a poderse hacer desde el brote 11), y espanta a las voladoras (TK-02).
   - El paraguas para solo lo que cae de arriba (PG-07).
@@ -36,11 +36,11 @@ Hecha el 29 dic 2026: las reglas, como han quedado, en `mecanicas/enemigos.md`.
 - Si llega al final sin haberlas soltado, se va igual. **Irse no quita vidas ni da monedas.** Derribarla da 25.
 - Los números: 150 de vida y 9 de daño por carga en el nivel 1. En el 10, 5476 y 329; una disparadora de un cañón de nivel 10 tiene 469. Con 6 de daño, la antiaérea dejaba de hacer falta (spec 18, "Simulación").
 
-## La antiaérea: el pepinillo del diablo (T-118)
+## La antiaérea: la dionea (T-118)
 
 Hecha el 30 dic 2026: las reglas, como han quedado, en `mecanicas/plantas.md`.
 
-Una planta de verdad, mediterránea, que dispara sus semillas a presión. Es de Patty.
+Una planta carnívora de verdad que se cierra de golpe y dispara las espinas de su borde. Es de Patty. Hasta la 0.47.1 era el pepinillo del diablo; al cambiarla no cambió ninguna regla ni número.
 
 | Qué | Valor de partida |
 |---|---|

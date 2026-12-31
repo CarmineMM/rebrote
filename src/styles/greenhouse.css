@@ -183,6 +183,8 @@
   position: absolute; left: 50%; bottom: calc(20px * var(--k)); width: calc(150px * var(--k)); height: auto; translate: -50% 0;
   transform-origin: 50% 90%; animation: plant-shop-photo 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both, plab-breathe 3.2s 0.5s ease-in-out infinite;
 }
+/* La dionea (T-118) tiene la cara abajo: algo mas alto y mas pequeno, para que la lata no se la tape. */
+.plab-antiair .plab-pot-plant { bottom: calc(38px * var(--k)); width: calc(132px * var(--k)); }
 .plab-pot-tin {
   position: absolute; left: 50%; bottom: 0; width: calc(80px * var(--k)); height: calc(56px * var(--k)); translate: -50% 0; border-radius: 4px 4px 8px 8px;
   background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0 8px, rgba(0, 0, 0, 0.18) 8px 10px), linear-gradient(90deg, #6f7d80, #c9d4d6 35%, #8a979a 70%, #5a6568);

@@ -69,7 +69,7 @@ function hpOf(current: number, max: number): EntityInfo['hp'] {
 /** Lo dormido por Blaster (T-110): lo que le queda, en segundos enteros. */
 function napTags(piece: Plant | Crossbow | Slingshot | Antiair): InfoTag[] {
   const ms = napLeft(piece);
-  return ms > 0 ? [{ text: text().info.tags.napping(formatSeconds(Math.ceil(ms / 1000) * 1000), isSidePiece(piece) && piece.kind !== 'crossbow'), tone: 'alert' }] : [];
+  return ms > 0 ? [{ text: text().info.tags.napping(formatSeconds(Math.ceil(ms / 1000) * 1000), isSidePiece(piece) && piece.kind === 'slingshot'), tone: 'alert' }] : [];
 }
 
 /** La pastilla del impulso de recolocar (T-105): lo que da y lo que le queda, contando solo el ataque. Ninguna sin el. */
@@ -280,7 +280,7 @@ export function slingshotInfo(sling: Slingshot, cell: Cell, upgrades: Upgrades =
   };
 }
 
-/** Ficha de la antiaerea (T-118): lo que quita cada chorro en su nivel, que es el del Laboratorio de Patty, su cadencia y a quien alcanza. */
+/** Ficha de la antiaerea (T-118): lo que quita cada tiro en su nivel, que es el del Laboratorio de Patty, su cadencia y a quien alcanza. */
 export function antiairInfo(antiair: Antiair, cell: Cell, upgrades: Upgrades = NO_UPGRADES, throttle: Throttle | null = null): EntityInfoData {
   const t = text().info;
   const level = antiairLevel(upgrades);

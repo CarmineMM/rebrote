@@ -35,7 +35,7 @@ interface CatalogSound {
 
 /** Los grupos de la pagina, con lo ultimo arriba. Un efecto que no este en ninguno sale en "Otros" (`groups`). */
 const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
-  { title: 'El pepinillo del diablo, la antiaérea (T-118)', ids: ['cucumberSquirt', 'jetHit', 'dropperFall'] },
+  { title: 'La dionea, la antiaérea (T-118)', ids: ['thornShot', 'thornHit', 'dropperFall'] },
   { title: 'El paraguas de Ada (T-119)', ids: ['umbrellaOpen', 'umbrellaHit', 'umbrellaBreak'] },
   { title: 'El Tirachinas en la mesa (T-113)', ids: ['clothFall', 'forkUpgrade', 'vineUpgrade'] },
   { title: 'Blaster, el Francotirador (T-110)', ids: ['blasterGlint', 'blasterAim', 'blasterShot', 'blasterNap', 'blasterRage', 'blasterTalk', 'blasterDefeated'] },

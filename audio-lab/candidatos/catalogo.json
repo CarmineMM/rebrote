@@ -810,8 +810,8 @@
       ]
     },
     {
-      "id": "cucumberSquirt",
-      "about": "El pepinillo del diablo suelta su chorro (T-118): el tapon que salta y el agua que sale a presion (dos variantes)",
+      "id": "thornShot",
+      "about": "La dionea se cierra y suelta sus espinas (T-118): el chasquido del cepo y tres silbidos cortos (dos variantes)",
       "spec": {
         "bus": "world",
         "volume": 0.36,
@@ -823,39 +823,34 @@
       },
       "pick": [
         {
-          "url": "audio/cucumberSquirt-1",
-          "source": "Kenney Interface Sounds: `drop_002.ogg` (velocidad 1.25, -2 dB) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 120-330 ms, -9 dB) + Kenney Impact Sounds: `footstep_grass_003.ogg` (recortado 0-160 ms, -10 dB, +20 ms)",
-          "seconds": 0.205
+          "url": "audio/thornShot-1",
+          "source": "Kenney Impact Sounds: `impactWood_light_002.ogg` (velocidad 1.25) + Kenney RPG Audio: `knifeSlice.ogg` (recortado 0-190 ms, velocidad 1.7, -5 dB, +25 ms) + Kenney Impact Sounds: `footstep_grass_003.ogg` (recortado 0-150 ms, -9 dB, +10 ms)",
+          "seconds": 0.21
         },
         {
-          "url": "audio/cucumberSquirt-2",
-          "source": "Kenney Interface Sounds: `drop_002.ogg` (velocidad 1.12, -2 dB) + Kenney Sci-Fi Sounds: `thrusterFire_000.ogg` (recortado 300-530 ms, -9 dB) + Kenney Impact Sounds: `footstep_grass_001.ogg` (recortado 0-160 ms, -10 dB, +20 ms)",
-          "seconds": 0.226
+          "url": "audio/thornShot-2",
+          "source": "Kenney Impact Sounds: `impactWood_light_004.ogg` (velocidad 1.15) + Kenney RPG Audio: `knifeSlice2.ogg` (recortado 0-190 ms, velocidad 1.6, -5 dB, +25 ms) + Kenney Impact Sounds: `footstep_grass_001.ogg` (recortado 0-150 ms, -9 dB, +10 ms)",
+          "seconds": 0.228
         }
       ],
       "alternatives": [
         {
-          "url": "audio-lab/candidatos/cucumberSquirt/1",
-          "source": "Kenney Sci-Fi Sounds: `slime_000.ogg` (recortado 0-260 ms, velocidad 1.5, sin agudos por encima de 3600 Hz) + jsfxr: receta `fireShot` (-12 dB)",
-          "seconds": 0.142,
-          "recipes": [
-            {
-              "name": "fireShot",
-              "code": "7BMHBGL5s2me7ev5uCX5C2AVTsaXGyeGxB9VK95HRaWQSHuaqywT99v9n9SJQfyF1qGLEkfq4rvggcsV4RzPxqoJxn3eecVRNDME2n8Z56cZKotTo3cHiGPZ1"
-            }
-          ]
+          "url": "audio-lab/candidatos/thornShot/1",
+          "source": "Kenney RPG Audio: `bookClose.ogg` (recortado 0-240 ms, velocidad 1.5) + Kenney RPG Audio: `cloth1.ogg` (velocidad 1.9, -6 dB, +25 ms)",
+          "seconds": 0.343,
+          "recipes": []
         },
         {
-          "url": "audio-lab/candidatos/cucumberSquirt/2",
-          "source": "Kenney Interface Sounds: `pluck_002.ogg` (velocidad 0.9, sin agudos por encima de 3000 Hz) + Kenney RPG Audio: `cloth1.ogg` (velocidad 1.6, -8 dB, +20 ms)",
-          "seconds": 0.395,
+          "url": "audio-lab/candidatos/thornShot/2",
+          "source": "Kenney Interface Sounds: `pluck_002.ogg` (velocidad 0.8, sin agudos por encima de 3000 Hz) + Kenney Interface Sounds: `pluck_002.ogg` (velocidad 0.95, sin agudos por encima de 3000 Hz, -4 dB, +35 ms) + Kenney Interface Sounds: `pluck_002.ogg` (velocidad 1.1, sin agudos por encima de 3000 Hz, -7 dB, +70 ms)",
+          "seconds": 0.184,
           "recipes": []
         }
       ]
     },
     {
-      "id": "jetHit",
-      "about": "El chorro da en lo que vuela (T-118): un chapoteo con las semillas que rebotan (dos variantes)",
+      "id": "thornHit",
+      "about": "Las espinas dan en lo que vuela (T-118): tres pinchazos secos y seguidos (dos variantes)",
       "spec": {
         "bus": "world",
         "volume": 0.42,
@@ -867,26 +862,26 @@
       },
       "pick": [
         {
-          "url": "audio/jetHit-1",
-          "source": "Kenney Impact Sounds: `impactSoft_medium_001.ogg` (velocidad 1.2) + Kenney Interface Sounds: `drop_004.ogg` (velocidad 1.1, -7 dB, +10 ms) + Kenney Impact Sounds: `impactWood_light_001.ogg` (velocidad 1.5, -12 dB, +45 ms)",
-          "seconds": 0.268
+          "url": "audio/thornHit-1",
+          "source": "Kenney Impact Sounds: `impactSoft_medium_001.ogg` (velocidad 1.3) + Kenney Impact Sounds: `impactWood_light_001.ogg` (velocidad 1.5, -5 dB) + Kenney Impact Sounds: `impactWood_light_003.ogg` (velocidad 1.65, -8 dB, +40 ms) + Kenney Impact Sounds: `impactWood_light_000.ogg` (velocidad 1.8, -11 dB, +85 ms)",
+          "seconds": 0.194
         },
         {
-          "url": "audio/jetHit-2",
-          "source": "Kenney Impact Sounds: `impactSoft_medium_003.ogg` (velocidad 1.2) + Kenney Interface Sounds: `drop_004.ogg` (-7 dB, +10 ms) + Kenney Impact Sounds: `impactWood_light_003.ogg` (velocidad 1.5, -12 dB, +55 ms)",
-          "seconds": 0.294
+          "url": "audio/thornHit-2",
+          "source": "Kenney Impact Sounds: `impactSoft_medium_003.ogg` (velocidad 1.3) + Kenney Impact Sounds: `impactWood_light_003.ogg` (velocidad 1.45, -5 dB) + Kenney Impact Sounds: `impactWood_light_001.ogg` (velocidad 1.6, -8 dB, +45 ms) + Kenney Impact Sounds: `impactWood_light_004.ogg` (velocidad 1.75, -11 dB, +90 ms)",
+          "seconds": 0.24
         }
       ],
       "alternatives": [
         {
-          "url": "audio-lab/candidatos/jetHit/1",
-          "source": "Kenney Sci-Fi Sounds: `slime_000.ogg` (recortado 0-300 ms, velocidad 1.25, -3 dB) + Kenney Impact Sounds: `impactGeneric_light_001.ogg` (-5 dB)",
-          "seconds": 0.226,
+          "url": "audio-lab/candidatos/thornHit/1",
+          "source": "Kenney RPG Audio: `chop.ogg` (recortado 0-240 ms, velocidad 1.4) + Kenney Impact Sounds: `impactSoft_medium_002.ogg` (-5 dB)",
+          "seconds": 0.151,
           "recipes": []
         },
         {
-          "url": "audio-lab/candidatos/jetHit/2",
-          "source": "Kenney Impact Sounds: `impactPunch_medium_002.ogg` (velocidad 1.25, sin agudos por encima de 3200 Hz) + Kenney Impact Sounds: `footstep_snow_002.ogg` (recortado 0-200 ms, -8 dB, +15 ms)",
+          "url": "audio-lab/candidatos/thornHit/2",
+          "source": "Kenney Impact Sounds: `impactPunch_medium_002.ogg` (velocidad 1.25, sin agudos por encima de 3200 Hz) + Kenney Impact Sounds: `impactGeneric_light_001.ogg` (velocidad 1.3, -6 dB, +25 ms)",
           "seconds": 0.284,
           "recipes": []
         }

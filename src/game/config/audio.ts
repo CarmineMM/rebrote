@@ -36,9 +36,9 @@ export type SfxId =
   | 'slingStretch'
   | 'slingRelease'
   | 'podBurst'
-  // La antiaerea (T-118): el chorro que sale del pepinillo y el que da en lo que vuela
-  | 'cucumberSquirt'
-  | 'jetHit'
+  // La antiaerea (T-118): el cepo que se cierra y suelta sus espinas, y las que dan en lo que vuela
+  | 'thornShot'
+  | 'thornHit'
   // El paraguas de Ada (T-119): se abre, para algo y se rompe
   | 'umbrellaOpen'
   | 'umbrellaHit'
@@ -349,9 +349,9 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   slingStretch: world(0.16, 2, 160, 1.4),
   slingRelease: world(0.38, 3, 70, 1.2),
   podBurst: world(0.46, 3, 70, 1.2, 3),
-  // El chorro, uno por antiaerea cada 1,2 s: bajo y corto. El golpe, un poco mas, y la caida de Dropper por encima de los dos.
-  cucumberSquirt: world(0.36, 3, 70, 1.4, 2),
-  jetHit: world(0.42, 3, 70, 1.2, 2),
+  // El tiro, uno por antiaerea cada 1,2 s: bajo y corto. El golpe, un poco mas, y la caida de Dropper por encima de los dos.
+  thornShot: world(0.36, 3, 70, 1.4, 2),
+  thornHit: world(0.42, 3, 70, 1.2, 2),
   // Abrirse, como montar un artilugio; parar, a la altura de la carga que da en una planta; romperse, por encima: hay que enterarse.
   umbrellaOpen: world(0.62, 2, 60, 0.6),
   umbrellaHit: world(0.52, 3, 80, 1.2, 2),

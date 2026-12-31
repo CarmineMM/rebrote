@@ -137,7 +137,7 @@ El diseño, en `19-piezas-del-aire.md` (28 dic 2026). La tropa se llama Dropper 
 | SL-01 | **Si no cruzan y no se las derriba, la ronda no acaba nunca** | Cada una suelta 3 cargas y se va. Si no queda nada sembrado, se va antes. Irse no quita vidas ni da monedas |
 | SL-02 | **Si solo las para una carta, olvidarla es perder.** Va contra la norma de que ningún brote exige una pieza | **Decidido (23 dic 2026):** un poder nuevo que da a tierra y a aire. La granada y la rueda dentada no las alcanzan. Las semillas, la ballesta, las minas y los muros, tampoco |
 | SL-03 | **La antiaérea no hace nada donde no hay voladoras** (brotes 1 a 11, y muchas rondas después) | Es el precio de elegirla. Que cubra su carril y los dos de al lado, para que basten dos |
-| SL-04 | **Qué planta es** | El pepinillo del diablo: una planta de verdad, mediterránea, que dispara sus semillas a presión. Ni cactus, ni diente de león, ni planta carnívora: suenan a Plantas contra Zombies. **Reabierta por Carmine (30 dic 2026):** el pepinillo no le convence y hay tres propuestas nuevas, dos de ellas carnívoras (T-118, sección 9) |
+| SL-04 | **Qué planta es** | El pepinillo del diablo: una planta de verdad, mediterránea, que dispara sus semillas a presión. Ni cactus, ni diente de león, ni planta carnívora: suenan a Plantas contra Zombies. **Cambiada por Carmine (31 dic 2026):** es el cepo, una dionea que dispara las espinas de su borde (T-118, sección 9). El pepinillo se prestaba a dobles sentidos por su forma |
 | SL-05 | **Dos piezas y una tropa nuevas a la vez** | En la revancha, la antiaérea en la ronda 1 y el paraguas en la 3 |
 
 ### El poder que da a todos (SL-10)

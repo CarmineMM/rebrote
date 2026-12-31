@@ -436,7 +436,7 @@
 .pic-pod-burst { left: 74px; bottom: 10px; width: 50px; height: 20px; border-radius: 50%; border: 3px solid #f2ec7a; opacity: 0; animation: pic-pod-burst 1.9s ease-out infinite; }
 @keyframes pic-pod-burst { 0%, 51% { opacity: 0; transform: scale(0.3); } 56% { opacity: 1; } 76%, 100% { opacity: 0; transform: scale(1.25); } }
 
-/* La antiaerea (T-118): brota de su monton; despues, sus tres carriles, el chorro que sube a la Dropper y el gusano que pasa de largo por abajo. */
+/* La antiaerea (T-118): brota de su monton; despues, sus tres carriles, las espinas que suben a la Dropper y el gusano que pasa de largo por abajo. */
 /* El paraguas (T-119): se abre sobre la disparadora; con la tuerca, la cubierta la hace rebotar y a la otra le da. */
 .pic-art.pic-umbrella { width: 40px; height: 36px; bottom: 36px; left: 66px; z-index: 2; }
 .pic-umbrella .card-icon { zoom: 1.3; }
@@ -458,13 +458,13 @@
 .pic-cover.is-b { bottom: 31px; animation-delay: 0.12s; }
 .pic-cover.is-c { bottom: 8px; animation-delay: 0.24s; }
 @keyframes pic-cover { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-.pic-art.pic-antiair { left: 10px; bottom: 32px; transform-origin: 50% 90%; animation: pic-squirt 2.4s ease-out infinite; }
-@keyframes pic-squirt { 0%, 20% { transform: none; } 26% { transform: scale(0.94, 1.12); } 31% { transform: scale(1.12, 0.84); } 48%, 100% { transform: none; } }
+.pic-art.pic-antiair { left: 10px; bottom: 32px; transform-origin: 50% 90%; animation: pic-snap 2.4s ease-out infinite; }
+@keyframes pic-snap { 0%, 20% { transform: none; } 27% { transform: scale(1.12, 0.8); } 36% { transform: scale(0.98, 1.04); } 48%, 100% { transform: none; } }
 .pic-art.is-passing { width: 32px; height: 32px; bottom: 8px; left: auto; right: 0; animation: pic-passing 2.4s linear infinite; }
 @keyframes pic-passing { 0% { transform: translateX(6px); } 50% { transform: translateX(-10px) scale(1.04, 0.97); } 100% { transform: translateX(-26px); } }
 .pic-art.pic-dropper { width: 46px; height: 46px; right: 12px; bottom: 52px; animation: pic-dropper 2.4s ease-in-out infinite; }
 @keyframes pic-dropper { 0% { transform: translate(8px, 2px); filter: none; } 22% { transform: translate(2px, -2px); } 44% { transform: translate(-4px, 1px); filter: none; } 48% { transform: translate(0, -3px) rotate(10deg); filter: brightness(1.7); } 58% { filter: none; } 80%, 92% { opacity: 1; transform: translate(-2px, 0); } 100% { transform: translate(8px, 2px); } }
-.pic-jet { left: 40px; bottom: 74px; width: 8px; height: 5px; border-radius: 50%; border: 1px solid #7a5a14; background: #fff3c0; opacity: 0; animation: pic-jet 2.4s ease-out infinite; }
+.pic-jet { left: 40px; bottom: 74px; width: 12px; height: 6px; clip-path: polygon(0 0, 100% 50%, 0 100%); background: linear-gradient(90deg, #e8703a, #ffd98a); opacity: 0; animation: pic-jet 2.4s ease-out infinite; }
 .pic-jet.is-b { animation-delay: 0.06s; }
 .pic-jet.is-c { animation-delay: 0.12s; }
 @keyframes pic-jet { 0%, 29% { opacity: 0; transform: none; } 31% { opacity: 1; } 45% { opacity: 1; transform: translate(46px, -8px) rotate(-10deg); } 47%, 100% { opacity: 0; transform: translate(48px, -7px); } }

@@ -2,10 +2,10 @@
 import { describe, expect, it } from 'vitest';
 import { ANTIAIR } from '../../config/balance';
 import { ANTIAIR_DESIGNS, ANTIAIR_LOOKS } from './catalog';
-import type { LaneSide, Moment } from './design';
+import { shotSide, volleyPoint, type Moment, type ShotSide } from './design';
 
 const EVERY = ANTIAIR.fireIntervalMs;
-const SIDES: readonly LaneSide[] = [-1, 0, 1];
+const SIDES: readonly ShotSide[] = [-1, 0, 1];
 const at = (change: Partial<Moment> = {}): Moment => ({ sinceMs: EVERY, everyMs: EVERY, aim: 0, side: 0, t: 0, asleep: false, ...change });
 
 describe('las propuestas nuevas', () => {
@@ -39,6 +39,28 @@ describe('las propuestas nuevas', () => {
     expect(mouth(at()).y).toBeLessThan(-80);
     expect(mouth(at({ aim: -0.6, side: -1 })).x).toBeLessThan(mouth(at()).x);
     expect(mouth(at({ aim: 0.6, side: 1 })).x).toBeGreaterThan(mouth(at()).x);
+  });
+});
+
+describe('el tiro', () => {
+  it('el cepo tira por donde ve a su blanco; la flor y la jarra, por su carril', () => {
+    expect([-1.2, 0.1, 1.2].map((aim) => shotSide(ANTIAIR_DESIGNS.flytrap, aim, 0))).toEqual([-1, 0, 1]);
+    expect([-1, 0, 1].map((lanes) => shotSide(ANTIAIR_DESIGNS.radar, 1.2, lanes))).toEqual([-1, 0, 1]);
+  });
+
+  it.each(ANTIAIR_LOOKS)('%s: lo que lanza sale de su boca y llega a su blanco, en fila', (look) => {
+    const { volley } = ANTIAIR_DESIGNS[look];
+    const [from, to] = [{ x: 0, y: 0 }, { x: 300, y: -40 }];
+    expect(volleyPoint(volley, 0, 0, from, to, 1)).toBeNull();
+    const first = volleyPoint(volley, 0, 0.5, from, to, 1);
+    const last = volleyPoint(volley, volley.count - 1, 0.5, from, to, 1);
+    expect(first!.x).toBeGreaterThan(last!.x);
+    expect(volleyPoint(volley, volley.count - 1, 0.99, from, to, 1)!.x).toBeGreaterThan(280);
+  });
+
+  it('con la recarga acortada, el cepo llega abierto al tiro siguiente', () => {
+    const back = ANTIAIR_DESIGNS.flytrap.pose(at({ sinceMs: 480, everyMs: 480 })).find(({ part }) => part === 'back');
+    expect(back?.sy).toBeCloseTo(1, 2);
   });
 });
 

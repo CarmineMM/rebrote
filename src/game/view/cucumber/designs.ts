@@ -1,15 +1,12 @@
 /**
  * Las tres propuestas del pepinillo del diablo (T-118): donde nace cada fruto y lo que se pinta detras (`back`) y delante (`front`).
  *
- * Sin Phaser. Las usan la galeria (`/proposals/antiaerea.html`), los tests y las texturas del juego. La del juego, en `CUCUMBER_DESIGN`.
+ * Descartadas por Carmine (30 dic 2026): solo las usan la galeria (`/proposals/antiaerea.html`) y los tests. La del juego, en `antiair/`. Sin Phaser.
  */
 import { paintFlower, paintStem, paintTendril, paintVineLeaf, type Ctx } from './kit';
 
 export type CucumberDesign = 'upright' | 'trio' | 'stalk';
 export const CUCUMBER_DESIGNS: readonly CucumberDesign[] = ['upright', 'trio', 'stalk'];
-
-/** La que usa el juego. PROVISIONAL: la elige Carmine en la galeria. */
-export const CUCUMBER_DESIGN: CucumberDesign = 'upright';
 
 /** Donde se agarra un fruto, en pixeles de la planta, su tamano y lo inclinado que descansa (radianes, a la derecha positivo). */
 export interface FruitSpot {
