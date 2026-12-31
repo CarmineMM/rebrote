@@ -437,16 +437,17 @@ export interface RoundInfo {
   powers: PowerId[];
   /** El regalo de los recaderos del Refugio que espera a salir (T-077), o null: lo pone `useRunnerGift` (`useBoardGift.ts`). */
   runnerGift: RunnerGift | null;
-  /** La ayuda de Boxer contra Brain espera a salir (`core/boxerHelp.ts`): la pone `useBoxerHelp`, tambien en el ataque. */
+  /** La ayuda de Boxer, contra Brain o al empezar el brote 12, espera a salir (`core/boxerHelp.ts`): la pone `useBoxerHelp`, tambien en el ataque. */
   boxerHelp: boolean;
 }
 
 /**
  * Algo nuevo que se puede usar desde esta ronda (T-009). Infundir fuego y hielo llegan juntos y se cuentan como uno.
- * `levelCap` es el tope de nivel nuevo de las disparadoras; `crossbow`, la ballesta de Ada (T-064).
+ * `levelCap` es el tope de nivel nuevo de las disparadoras; `crossbow`, la ballesta de Ada (T-064); `antiair`, la dionea de Patty, y `umbrella`,
+ * el paraguas de Ada (T-121).
  */
 export type UnlockItem =
-  | { id: 'shooter' | 'levelUp' | 'fireMine' | 'iceMine' | 'infuse' | 'fuse' | 'shield' | 'shieldInfuse' | 'uproot' | 'crossbow' }
+  | { id: 'shooter' | 'levelUp' | 'fireMine' | 'iceMine' | 'infuse' | 'fuse' | 'shield' | 'shieldInfuse' | 'uproot' | 'crossbow' | 'antiair' | 'umbrella' }
   | { id: 'levelCap'; level: number };
 
 /** Aviso de lo desbloqueado al empezar una ronda (T-009). Sale de `roundUnlocks` en core. */

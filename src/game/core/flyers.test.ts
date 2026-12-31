@@ -65,8 +65,8 @@ const falling = (things: Readonly<Record<number, Sown | null>> = { 5: plant() })
 };
 
 describe('sus numeros (DR-04)', () => {
-  it('son los que eligio Carmine', () => {
-    expect(STATS).toMatchObject({ hp: 150, dropDamage: 9, payloads: 3, speed: 0.7, fallMs: 1200, reward: 25 });
+  it('son los que eligio Carmine (la carga, de 9 a 15 en T-121)', () => {
+    expect(STATS).toMatchObject({ hp: 150, dropDamage: 15, payloads: 3, speed: 0.7, fallMs: 1200, reward: 25 });
     expect(enemyReward({ kind: 'dropper', clone: false })).toBe(25);
     expect(fullLoad('dropper')).toBe(3);
     expect(fullLoad('worm')).toBeNull();
@@ -77,13 +77,13 @@ describe('sus numeros (DR-04)', () => {
       expect(enemyMaxHp('dropper', level) / enemyMaxHp('dropper', 1)).toBeCloseTo(enemyLevelFactor(level));
       expect(enemyDamage({ kind: 'dropper', level }) / DAMAGE).toBeCloseTo(enemyLevelFactor(level));
     }
-    expect(Math.round(enemyDamage({ kind: 'dropper', level: 10 }))).toBe(329);
+    expect(Math.round(enemyDamage({ kind: 'dropper', level: 10 }))).toBe(548);
   });
 
-  it('una disparadora de 3 canones con la vida llena aguanta una carga de nivel 13', () => {
-    const damage = enemyDamage({ kind: 'dropper', level: 13 });
+  it('una disparadora de 3 canones con la vida llena aguanta una carga hasta el nivel 12; la del 13 la tumba (T-121)', () => {
+    const damage = (level: number) => Math.round(enemyDamage({ kind: 'dropper', level }));
     const hp = plantMaxHp({ element: null, cannons: 3, level: 10 });
-    expect([Math.round(damage), Math.round(hp)]).toEqual([975, 1406]);
+    expect([damage(12), damage(13), Math.round(hp)]).toEqual([1080, 1625, 1406]);
   });
 });
 
@@ -231,9 +231,9 @@ describe('la carga', () => {
     expect(of(events, 'payloadLanded')).toHaveLength(1);
   });
 
-  it('nivel 10 sobre tres disparadoras de un canon del nivel 10: 329 a cada una y siguen en pie', () => {
+  it('nivel 10 sobre tres disparadoras de un canon del nivel 10 (469): 548 a cada una y no queda ninguna (T-121)', () => {
     const { state } = run(over({ 2: plant(10), 4: plant(10), 6: plant(10) }, undefined, 10), CROSSING_MS);
-    for (const col of [2, 4, 6]) expect(Math.round(hpAt(state, col))).toBe(469 - 329);
+    for (const col of [2, 4, 6]) expect(state.plants[LANE][col], `columna ${col}`).toBeNull();
   });
 });
 

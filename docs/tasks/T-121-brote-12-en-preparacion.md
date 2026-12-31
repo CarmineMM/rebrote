@@ -1,6 +1,6 @@
 # [Brote] Brote 12, Slammer, en preparación: sus cinco rondas y las monedas de Boxer
 
-- **Estado:** Pendiente
+- **Estado:** Completada (31 dic 2026, 0.48.1)
 - **Prioridad:** Alta
 - **Tamaño estimado:** M (orientativo)
 - **Depende de:** T-118 y T-119
@@ -43,54 +43,54 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | SM-07 | Los niveles (regla 14) | **Cerrada (28 dic 2026):** tropas y Brick del 10 al 13; la escolta, el 14; el Brick, más rápido | Cerrada | **Carmine (28 dic 2026)** |
-| SM-01 | Qué no se cuenta | Quién lo hizo, su país, qué programa aprovechaba ni qué servicios cayeron | Aceptarla | Carmine |
+| SM-01 | Qué no se cuenta | **Cerrada (31 dic 2026):** quién lo hizo, su país, qué programa aprovechaba ni qué servicios cayeron | Cerrada | **Carmine (31 dic 2026)** |
 | SM-02 | Qué tropas vuelven | **Cerrada (28 dic 2026):** gusano, acorazado, Copycat, Skipper y Brick | Cerrada | **Carmine (28 dic 2026)** |
-| SM-04 | Cuánto corre el Brick | a) Un 50 % más. b) El doble | a): con b), el nivel base 10 pasa de ganar 47 de 60 a 2, y el 11, de 59 a 29 | Carmine |
-| SM-05 | Cuántas rondas y con cuántas monedas | **Cerrado (28 dic 2026):** 5 rondas y 200 monedas de Boxer al empezar. **Por decidir:** la tabla de la spec 18 y 2000 monedas de salida (los demás, 700) | Así, PROVISIONAL. Con 700 más las 200, el nivel base 10 no gana ninguna de 60 y el 11, 3 | Carmine |
-| SM-15 | ¿Cuándo regala Boxer? | a) En todas las partidas de este brote. b) Solo hasta vencerlo | a): es más simple, y no cambia quién gana | Carmine |
+| SM-04 | Cuánto corre el Brick | **Cerrada (31 dic 2026):** a) Un 50 % más. b) El doble | a): con b), el nivel base 10 pasa de ganar 47 de 60 a 2, y el 11, de 59 a 29 | **Carmine (31 dic 2026)** |
+| SM-05 | Cuántas rondas y con cuántas monedas | **Cerrado (28 dic 2026):** 5 rondas y 200 monedas de Boxer al empezar. **Cerrado (31 dic 2026):** la tabla de la spec 18 y 2000 monedas de salida (los demás, 700) | Así, PROVISIONAL. Con 700 más las 200, el nivel base 10 no gana ninguna de 60 y el 11, 3 | **Carmine (31 dic 2026)** |
+| SM-15 | ¿Cuándo regala Boxer? | **Cerrada (31 dic 2026):** a) En todas las partidas de este brote. b) Solo hasta vencerlo | a): es más simple, y no cambia quién gana | **Carmine (31 dic 2026)** |
 | SM-06 | El salto desde Blaster: se le gana con nivel base 8 y aquí hace falta el 10 | **Cerrada (28 dic 2026):** se queda así y se mira jugando | Cerrada | **Carmine (28 dic 2026)** |
-| SM-10 | El color de Slammer | Tres propuestas en `/proposals/variantes.html`. Ideas: papel carbón (azul de copia, con el borde corrido), relámpago (amarillo pálido) y tiza (blanco azulado) | Papel carbón: cuenta que son copias. Que no se confunda con el hielo | Carmine |
+| SM-10 | El color de Slammer | **Cerrada (31 dic 2026):** A, Papel carbón. Tres propuestas en `/proposals/variantes.html`. Ideas: papel carbón (azul de copia, con el borde corrido), relámpago (amarillo pálido) y tiza (blanco azulado) | Papel carbón: cuenta que son copias. Que no se confunda con el hielo | **Carmine (31 dic 2026)** |
 
 ## 5. Criterios de aceptación
 
 ### Rondas
 
-- [ ] `?brote=12` abre el brote con las monedas y las rondas de SM-05. En la ruta sale en preparación, detrás de Blaster.
-- [ ] Salen las tropas de la tabla de la spec 18, con un margen de un 10 %.
-- [ ] Ninguna tropa baja del nivel 10 ni pasa del 13 en las rondas 1 a 4. Ningún Brick pasa del 13.
-- [ ] En la ronda 5, la escolta (5 gusanos, 1 acorazado y 2 Copycat) lleva el nivel 14. Es el único sitio donde sale.
-- [ ] La primera Dropper sale sola, por el centro, en la ronda 1.
-- [ ] La antiaérea llega en la ronda 1 y el paraguas en la 3, cada una con su "¡YA LO TIENES!" y su tour. La presenta Patty; el paraguas, Ada.
-- [ ] Vencido el brote, las dos valen en todos desde su ronda 1 (regla 15 y EC-06).
+- [x] `?brote=12` abre el brote con las monedas y las rondas de SM-05. En la ruta sale en preparación, detrás de Blaster.
+- [x] Salen las tropas de la tabla de la spec 18, con un margen de un 10 %.
+- [x] Ninguna tropa baja del nivel 10 ni pasa del 13 en las rondas 1 a 4. Ningún Brick pasa del 13.
+- [x] En la ronda 5, la escolta (5 gusanos, 1 acorazado y 2 Copycat) lleva el nivel 14. Es el único sitio donde sale.
+- [x] La primera Dropper sale sola, por el centro, en la ronda 1.
+- [x] La antiaérea llega en la ronda 1 y el paraguas en la 3, cada una con su "¡YA LO TIENES!" y su tour. La presenta Patty; el paraguas, Ada.
+- [x] Vencido el brote, las dos valen en todos desde su ronda 1 (regla 15 y EC-06).
 
 ### Las monedas de Boxer
 
-- [ ] En la preparación de la ronda 1, Boxer asoma y da 200 monedas, con su bocadillo y su sonido de siempre.
-- [ ] La cantidad y el momento son datos del brote, no una comprobación suelta. La ayuda contra Brain sigue igual: 300, al morder.
-- [ ] Se dan una vez por partida. Recargar o reanudar no las repite, y si el ataque empieza antes de verlas, salen igual.
-- [ ] No se juntan dos bocadillos: lo que dice Boxer al darlas es el comentario de la ronda 1 (la frase, en T-125; hasta entonces, la de Brain).
+- [x] En la preparación de la ronda 1, Boxer asoma y da 200 monedas, con su bocadillo y su sonido de siempre.
+- [x] La cantidad y el momento son datos del brote, no una comprobación suelta. La ayuda contra Brain sigue igual: 300, al morder.
+- [x] Se dan una vez por partida. Recargar o reanudar no las repite, y si el ataque empieza antes de verlas, salen igual.
+- [x] No se juntan dos bocadillos: lo que dice Boxer al darlas es el comentario de la ronda 1 (la frase, en T-125; hasta entonces, la de Brain).
 
 ### Se cuenta
 
-- [ ] Los cinco avisos en `round.notices.slammer`. Propuestas: ronda 1, "Vienen por arriba. Un muro no las para"; ronda 3, "Ese Brick tiene prisa"; ronda 4, "Lo que cae, cae en la casilla".
-- [ ] `story.lore.slammer`, en la ronda 4. Propuesta: "¡Ahí viene otra vez Slammer! En 2003 se duplicaba cada ocho segundos y medio, y en diez minutos ya estaba en todas partes. Y era minúsculo."
-- [ ] Nada dice qué nivel hace falta ("Nada recomendado", `guias/idiomas.md`).
-- [ ] Boxer, en español neutro y sin jergas.
+- [x] Los cinco avisos en `round.notices.slammer`. Propuestas: ronda 1, "Vienen por arriba. Un muro no las para"; ronda 3, "Ese Brick tiene prisa"; ronda 4, "Lo que cae, cae en la casilla".
+- [x] `story.lore.slammer`, en la ronda 4. Propuesta: "¡Ahí viene otra vez Slammer! En 2003 se duplicaba cada ocho segundos y medio, y en diez minutos ya estaba en todas partes. Y era minúsculo."
+- [x] Nada dice qué nivel hace falta ("Nada recomendado", `guias/idiomas.md`).
+- [x] Boxer, en español neutro y sin jergas.
 
 ### Se ve
 
-- [ ] Los niveles 10 a 14 se leen en la medallita, también en 568 × 320.
-- [ ] El tinte no se confunde con el hielo, el quemado ni el oculto.
+- [x] Los niveles 10 a 14 se leen en la medallita, también en 568 × 320.
+- [x] El tinte no se confunde con el hielo, el quemado ni el oculto.
 
 ### Calidad
 
-- [ ] Números en `balance`, PROVISIONAL (regla 2). Textos en español e inglés (regla 6).
-- [ ] Simulación con nivel base 9, 10, 11 y 12, 24 partidas o más, con un bot que siembra dos antiaéreas y cubre lo que más vale. Referencia, sin jefe: con el 10 y el 11, casi todas pasan la ronda 4; con el 9, ninguna pasa de ahí.
-- [ ] **Sin antiaérea se pierde:** con el nivel base 10, menos de 1 de cada 10 pasa la ronda 4. Con las cargas de Dropper a 6 en vez de 9 se ganaban 53 de 60, y la pieza sobraba.
-- [ ] El aviso de beta sigue saliendo tras Blaster mientras este brote no tenga jefe.
-- [ ] `mecanicas/enemigos.md`, `mecanicas/brotes-y-rondas.md` y `03-ruta-de-brotes.md` al día.
-- [ ] `npm test` y `npm run build` pasan. Cabeceras y `npm run mapa` (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] Números en `balance`, PROVISIONAL (regla 2). Textos en español e inglés (regla 6).
+- [x] Simulación con nivel base 9, 10, 11 y 12, 24 partidas o más, con un bot que siembra dos antiaéreas y cubre lo que más vale. Referencia, sin jefe: con el 10 y el 11, casi todas pasan la ronda 4; con el 9, ninguna pasa de ahí.
+- [x] **Sin antiaérea se pierde:** con el nivel base 10, menos de 1 de cada 10 pasa la ronda 4. Con las cargas de Dropper a 6 en vez de 9 se ganaban 53 de 60, y la pieza sobraba.
+- [x] El aviso de beta sigue saliendo tras Blaster mientras este brote no tenga jefe.
+- [x] `mecanicas/enemigos.md`, `mecanicas/brotes-y-rondas.md` y `03-ruta-de-brotes.md` al día.
+- [x] `npm test` y `npm run build` pasan. Cabeceras y `npm run mapa` (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -113,3 +113,12 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 3. Salir al menú en cuanto asome Boxer, reanudar y ver que no da otras 200.
 4. Cronometrar un Brick en cruzar tres casillas aquí y en el brote 11.
 5. En `/catalog/tropas.html`, ver la página "Brote 12" y que Dropper ya no está en "Sin brote".
+
+## 9. Cómo quedó (31 dic 2026, 0.48.1)
+
+- **La carga de Dropper, de 9 a 15 (Carmine, 31 dic 2026).** Con 9, un jugador ordenado pasaba la ronda 4 sin dionea en 36 de 40 partidas con el nivel base 10. Con 15, en 3 de 60. Una carga del mismo nivel tumba ahora una disparadora de un cañón, y una del 13, también la de tres. Los números, en la spec 18 ("Simulación con las piezas de verdad").
+- **Siete cartas en la bandeja:** es el primer brote en que pasa (las cinco de siempre y las dos piezas). A 568 × 320 la pausa se salía por la derecha: ahora las cartas llevan el precio debajo del dibujo. Medido de 568 a 1600 px de ancho.
+- **El paraguas no decide las rondas:** sin él pasan las mismas. Está para Slammer (T-123).
+- **El tinte y el hielo:** no se confunden, pero al frenar a una tropa azul su cuerpo cambia poco. El hielo se lee por los cristales y el copo.
+- **Comprobado** con Chrome sin ventana, en Ultra y en Bajo: los dos avisos, el bocadillo de Boxer (2000, 2200 y ni una más al recargar), la ronda 4 y las medallitas a 568 × 320. **Sin probar:** una partida entera jugada a mano (QA 1, 2 y 4).
+- **Para T-124:** repetir con qué nivel base se llega a la ronda 3 sin piezas, que se midió con las cargas a 9.

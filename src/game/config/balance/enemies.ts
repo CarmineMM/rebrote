@@ -531,8 +531,9 @@ export const ENEMIES = {
   spotter: CITY.spotter,
   /**
    * Dropper (T-117; SL-01 y DR-01 a DR-04, Carmine, 23 y 29 dic 2026), la primera que vuela (`FLYERS`): cruza su carril por arriba,
-   * suelta una carga en cada una de las primeras `payloads` casillas con algo que dispara y se va. Con 6 de dano en vez de 9, el
-   * brote 12 se gana casi siempre sin antiaerea: si se toca, se repite esa prueba (`docs/specs/18-brote-12-slammer.md`). PROVISIONAL.
+   * suelta una carga en cada una de las primeras `payloads` casillas con algo que dispara y se va. El dano era 9; con el, el brote 12 se
+   * pasaba casi siempre sin antiaerea, y Carmine lo subio a 15 (T-121, 31 dic 2026). Si se toca, se repite esa prueba (`npm run sim`,
+   * `slammer.sim.ts`; `docs/specs/18-brote-12-slammer.md`). PROVISIONAL.
    */
   dropper: {
     /** Solo al derribarla: si se va, nada. */
@@ -542,7 +543,7 @@ export const ENEMIES = {
     speed: 0.7,
     attack: 'drop',
     /** Por carga. */
-    dropDamage: 9,
+    dropDamage: 15,
     payloads: 3,
     /** Lo que tarda en caer una carga, con su sombra en la casilla. */
     fallMs: 1200,

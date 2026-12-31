@@ -49,7 +49,7 @@ import { cardPlay, createMatch, earn, playCard, plantAt, sownAt, type CardId, ty
 import { fusionBlocker, fusePlants, levelUpOffer, levelUpPlant, uprootRefund, uprootSown } from '../core/sownActions';
 import { outbreakScript, roundCount, type OutbreakId } from '../core/outbreaks';
 import { isBossRound, isWon, roundScript, stepRound, type Feature, type RoundEvent } from '../core/rounds';
-import { isUnlocked } from '../core/unlocks';
+import { isUnlocked, unlockRound } from '../core/unlocks';
 import { hopTarget } from '../core/melissaFight';
 import { shieldsSeeds } from '../core/cover';
 import { flies } from '../core/flyers';
@@ -67,7 +67,7 @@ import { roofWall } from './roofBot';
 import { seeded } from './seeded';
 import type { SimResult } from './simResult';
 import { sowCover } from './antiairBot';
-import { coverPieces, isCovered } from './umbrellaBot';
+import { coverPieces, isCovered, shelterBest } from './umbrellaBot';
 import { setUpColumn, type Swap } from './slingshotBot';
 
 export { seeded };
@@ -114,6 +114,8 @@ export interface BotStyle {
   readonly antiair?: boolean;
   /** El paraguas (T-119), que la partida trae desde la ronda 1: cubre donde va a caer algo (`umbrellaBot.ts`). */
   readonly umbrella?: boolean;
+  /** Brote 12 (T-121): cuantas de sus mejores plantas tiene siempre bajo un paraguas, contra lo que suelta Dropper (`shelterBest`). */
+  readonly shelter?: number;
   /** Los ingenios de Ada (T-081): la partida trae la rueda y los abrojos y los usa en el ataque (`deviceBot.ts`). */
   readonly devices?: boolean;
   /**
@@ -592,6 +594,9 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
     ...(shieldsReady ? [hiddenDoor(style)] : []),
     ...(style.elements ? [infuseFront(style)] : []),
     ...(style.pushDoors ? [(match: MatchState) => savesForDoors(match, style.cannons)] : []),
+    // Donde vuela algo (T-121), las dioneas van antes que las columnas y en el sitio de la ultima (en la de fusionar, su carril no montaria nada), y los paraguas, en cuanto le sobra para una planta mas.
+    (match) => (style.antiair && unlockRound(match.outbreak, 'antiair') !== null ? sowCover(match, style.columns - 1, (at) => keepsFree(match, style, at)) : null),
+    (match) => (style.shelter ? shelterBest(match, style.shelter, COSTS.shooter) : null),
     build(style),
     (match) => (style.swap ? setUpColumn(match, style.swap, style.columns - 1, lanesByThreat(match), (at) => keepsFree(match, style, at)) : null),
     (match) => (style.antiair ? sowCover(match, style.columns, (at) => keepsFree(match, style, at)) : null),
@@ -641,7 +646,9 @@ export function simulate(
   research: readonly ResearchId[] = NO_RESEARCH,
 ): SimResult {
   const random = seeded(seed);
-  const carried: Feature[] = [...(style.crossbows ? (['crossbow'] as const) : []), ...(style.swap ? [style.swap.gadget] : []), ...(style.antiair ? (['antiair'] as const) : []), ...(style.umbrella ? (['umbrella'] as const) : [])];
+  const brought: Feature[] = [...(style.crossbows ? (['crossbow'] as const) : []), ...(style.swap ? [style.swap.gadget] : []), ...(style.antiair ? (['antiair'] as const) : []), ...(style.umbrella ? (['umbrella'] as const) : [])];
+  // Lo que ensena el propio brote llega en su ronda (T-121), como en el juego.
+  const carried = brought.filter((feature) => unlockRound(outbreak, feature) === null);
   const loadout = style.devices ? DEVICE_LOADOUT : style.grenade && GRENADE_LOADOUT;
   return playOn(createMatch(undefined, 0, outbreak, false, loadout, baseLevel, carried, upgrades, NO_JOBS, research), style, random, random);
 }

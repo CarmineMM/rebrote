@@ -44,9 +44,10 @@ export const es = {
      * (estuvo aqui desde T-053), y Melissa, la del brote 6, con T-065 (estuvo aqui desde T-063). Chernobyl, el del brote 7,
      * llego con T-080 (estuvo aqui desde T-078). Code Red, el del brote 8, llego con T-089 (estuvo
      * aqui desde T-087). Nimda, el del brote 9, estuvo aqui de T-092 a T-094. Sasser, el del brote 10, estuvo
-     * aqui de T-099 a T-101. Blaster, el del brote 11, estuvo aqui con T-109, hasta T-110.
+     * aqui de T-099 a T-101. Blaster, el del brote 11, estuvo aqui con T-109, hasta T-110. Slammer, el del brote 12,
+     * esta aqui desde T-121 hasta que llegue con T-123.
      */
-    comingBoss: {} as Partial<Record<string, string>>,
+    comingBoss: { slammer: 'Slammer' } as Partial<Record<string, string>>,
   },
 
   /** Menu de inicio (T-011). */
@@ -583,6 +584,14 @@ export const es = {
         '¡La oleada más grande! Y Blaster dispara dos veces. A una planta dormida la despiertas si la subes de nivel o la recolocas',
         '¡La última! Pégale a Blaster mientras se asoma, desde su carril. Si duerme una planta, por ahí entran más tropas',
       ],
+      // T-121: el brote 12 en preparacion, sin Slammer (T-123).
+      slammer: [
+        'Vienen por arriba. Un muro no las para',
+        'Dos Dropper a la vez, cada una por un carril. Una dionea cubre el suyo y los dos de al lado',
+        'Ese Brick tiene prisa',
+        'Lo que cae, cae en la casilla',
+        '¡La última! La escolta de Slammer: son pocos, pero son los más fuertes',
+      ],
     },
   },
 
@@ -751,6 +760,16 @@ export const es = {
       title: 'Ballesta',
       text: (count: number) => `Móntala en una casilla vacía: su virote atraviesa la fila, entero al primero y un tercio a los ${count} siguientes.`,
     },
+    /** T-121: la dionea, en la ronda 1 del brote 12; la presenta Patty. */
+    antiair: {
+      title: 'Dionea',
+      text: 'Siémbrala en una casilla vacía: solo alcanza a lo que vuela, en su carril y en los dos de al lado.',
+    },
+    /** T-121: el paraguas, en la ronda 3 del brote 12; lo presenta Ada. */
+    umbrella: {
+      title: 'Paraguas',
+      text: 'Cubre con él una planta o un artilugio: para lo que cae desde arriba.',
+    },
   },
 
   /**
@@ -845,12 +864,12 @@ export const es = {
         setUp: 'Monta el Tirachinas detrás de algo',
         lob: 'Lanza por encima, pero no a lo que tiene pegado',
       },
-      // T-118: la antiaerea, en la primera preparacion en que se lleva.
+      // T-118: la antiaerea, en la ronda 1 del brote 12 (T-121).
       antiair: {
         sow: '¡Siembra la dionea! Solo da a lo que vuela',
         lanes: 'Cubre su carril y los dos de al lado',
       },
-      // T-119: el paraguas, en la primera preparacion en que se lleva. El segundo paso dice en que se distingue del escudo.
+      // T-119: el paraguas, en la ronda 3 del brote 12 (T-121). El segundo paso dice en que se distingue del escudo.
       umbrella: {
         cover: 'Cubre una planta con el paraguas',
         stop: 'Para lo que cae; lo de frente, el escudo',
@@ -1017,6 +1036,11 @@ export const es = {
       blaster: {
         line: '¡Cuidado, que viene Blaster! En 2003 entraba solo y te avisaba: el equipo se apaga en un minuto. Y todos tenían la misma orden: disparar contra el sitio que repartía el arreglo. Siempre a lo que más vale.',
         card: 'Blaster (2003) fue un gusano que entraba solo por la red, sin que nadie abriera nada: bastaba con tener el equipo encendido y sin actualizar. Muchas veces hacía fallar una pieza del sistema, y el equipo avisaba de que se iba a apagar en un minuto. Además, llevaba una orden con fecha: desde ese día, todos los equipos infectados tenían que disparar peticiones a la vez contra el sitio que repartía el arreglo. Como todos apuntaban a la misma dirección, bastó con quitarla de ahí para que el ataque fallara.',
+      },
+      // T-121: el brote 12. Sale en la ronda 4. Sin contar quien lo hizo, su pais, que programa aprovechaba ni que servicios cayeron (SM-01).
+      slammer: {
+        line: '¡Ahí viene otra vez Slammer! En 2003 se duplicaba cada ocho segundos y medio, y en diez minutos ya estaba en todas partes. Y era minúsculo.',
+        card: 'Slammer (2003) fue el gusano más rápido que se había visto. Entraba solo por la red y, nada más llegar, se ponía a lanzar copias a direcciones al azar, sin parar. Al principio se duplicaba cada ocho segundos y medio, y en diez minutos había llegado a más de nueve de cada diez equipos a los que podía entrar. Y era minúsculo: 376 bytes, menos que este párrafo. Vivía solo en la memoria, así que apagar el equipo lo borraba; pero, sin el arreglo puesto, volvía a entrar enseguida.',
       },
     },
     lines: {
@@ -1241,7 +1265,7 @@ export const es = {
     },
     /** Lo que traen, para los lectores de pantalla. */
     runnerCoins: (amount: string) => `${amount} monedas`,
-    /** Boxer asoma con monedas la primera vez que Brain se para a morder (`core/boxerHelp.ts`). */
+    /** Boxer asoma con monedas: la primera vez que Brain se para a morder y al empezar el brote 12 (`core/boxerHelp.ts`). */
     boxerHelp: '¡Te ayudaré, amigo!',
     /**
      * Los animos al usar un invento o un ingenio por primera vez (T-127, `src/ui/story/praise.ts`): los dice quien lo hizo,
@@ -1288,9 +1312,9 @@ export const es = {
       sasser: '¡Sasser cruzó el jardín!',
       blaster: '¡Blaster se quedó con las azoteas!',
     },
-    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), el 6 (T-065) y el 7 (T-080), Copycat y otras; en el 8 (T-089), gusanos y Bricks, y desde el 10 (T-099), las de la ciudad: tropas. */
+    /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), el 6 (T-065) y el 7 (T-080), Copycat y otras; en el 8 (T-089), gusanos y Bricks, y desde el 10 (T-099), las de la ciudad: tropas. En el 12 (T-121), gusanos, Copycat y Bricks: tambien tropas. */
     text: (crossed: number, round: number | null, total: number, outbreak: string) => {
-      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda' || outbreak === 'sasser' || outbreak === 'blaster';
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda' || outbreak === 'sasser' || outbreak === 'blaster' || outbreak === 'slammer';
       const [one, many] = outbreak === 'brain' ? ['bicho', 'bichos'] : troops ? ['tropa', 'tropas'] : ['gusano', 'gusanos'];
       return `${crossed === 1 ? `1 ${one} cruzó` : `${crossed} ${many} cruzaron`} el jardín${round === null ? '' : ` en la ronda ${round} de ${total}`}.`;
     },

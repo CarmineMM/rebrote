@@ -156,8 +156,8 @@ describe('guion de las rondas (datos)', () => {
   });
 
   it('0.31.5: en los brotes 1 a 8 ninguna tropa pasa del nivel 5; con nivel fijo, el 5 solo lo llevan los aliados de los jefes, salvo en el 8 (T-087), donde lo llevan todas', () => {
-    // El 9 va del 5 al 9 (T-092, NI-03) y los Bricks del 10 y el 11, hasta el 8 (T-099, SS-03; T-109, BL-02): sus niveles, en sus tests.
-    for (const outbreak of OUTBREAKS.filter(({ id }) => !['nimda', 'sasser', 'blaster'].includes(id))) {
+    // El 9 va del 5 al 9 (T-092, NI-03), los Bricks del 10 y el 11, hasta el 8 (T-099, SS-03; T-109, BL-02), y el 12, del 10 al 14 (T-121, SM-07): sus niveles, en sus tests.
+    for (const outbreak of OUTBREAKS.filter(({ id }) => !['nimda', 'sasser', 'blaster', 'slammer'].includes(id))) {
       outbreak.rounds.forEach((round, index) => {
         if (round.levels) expect(Math.max(...Object.keys(round.levels).map(Number)), outbreak.id).toBeLessThanOrEqual(5);
         for (const group of round.groups) {

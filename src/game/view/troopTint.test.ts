@@ -9,7 +9,9 @@ import {
   beeStripe,
   foamCrest,
   ironPlate,
+  lightningBolt,
   marbleVein,
+  offsetEdge,
   prepareTint,
   rgbToHsl,
   tintPixels,
@@ -58,6 +60,7 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
     expect(tintsFor('chernobyl').map((t) => t.id)).toEqual(['iron', 'rust', 'ash']);
     expect(tintsFor('codeRed').map((t) => t.id)).toEqual(['garnet']);
     expect(tintsFor('nimda').map((t) => t.id)).toEqual(['copper', 'sepia', 'blackInk']);
+    expect(tintsFor('slammer').map((t) => t.id)).toEqual(['carbon', 'lightning', 'chalk']);
   });
 
   it('el tinte de cada brote es una de sus propuestas', () => {
@@ -151,6 +154,47 @@ describe('tinte de las tropas reclutadas (T-041, MT-01)', () => {
       expect(h, kind).toBeGreaterThan(235);
       expect(h, kind).toBeLessThan(290);
     }
+  });
+
+  it('las tropas de Slammer (SM-10) no se confunden con las de Michelangelo, Melissa, Chernobyl, Code Red ni Nimda, ni su gusano con el de Morris', () => {
+    const slammer = prepareTint(variantTint('slammer') as TroopTint);
+    for (const other of ['morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed', 'nimda'] as const) {
+      const tint = prepareTint(variantTint(other) as TroopTint);
+      for (const kind of ['worm', 'copycat', 'skipper']) {
+        if (other === 'morris' && kind !== 'worm') continue;
+        const body = hexToRgb(BODIES[kind]);
+        expect(distance(tintRgb(body, slammer), tintRgb(body, tint)), `${other} ${kind}`).toBeGreaterThan(70);
+      }
+    }
+  });
+
+  it('el color de Slammer no es el celeste del frenado: ninguna de sus tropas se parece a la original frenada (SM-10)', () => {
+    const slammer = prepareTint(variantTint('slammer') as TroopTint);
+    // El frenado multiplica por este celeste (`setTint`).
+    const chill = hexToRgb('#9fd0ff');
+    for (const kind of ['worm', 'copycat', 'skipper']) {
+      const body = hexToRgb(BODIES[kind]);
+      const frozen: Rgb = [(body[0] * chill[0]) / 255, (body[1] * chill[1]) / 255, (body[2] * chill[2]) / 255];
+      expect(distance(tintRgb(body, slammer), frozen), kind).toBeGreaterThan(70);
+    }
+  });
+
+  it('el borde corrido (T-121) sale solo arriba y a la izquierda de cada pieza', () => {
+    // Un cuadro de 10 x 10 en un lienzo de 20 x 20.
+    const data = new Uint8ClampedArray(20 * 20 * 4);
+    for (let y = 5; y < 15; y++) for (let x = 5; x < 15; x++) data[(y * 20 + x) * 4 + 3] = 255;
+    const edge = (x: number, y: number) => offsetEdge(data, 20, y * 20 + x, 1);
+    expect([edge(5, 10), edge(10, 5), edge(5, 5)]).toEqual([1, 1, 1]);
+    expect([edge(10, 10), edge(14, 10), edge(10, 14), edge(14, 14)]).toEqual([0, 0, 0, 0]);
+    expect(offsetEdge(data, 20, 0, 1)).toBe(1);
+  });
+
+  it('el relampago (T-121) es fino y siempre el mismo', () => {
+    const points = Array.from({ length: 60 * 60 }, (_, i) => lightningBolt(i % 60, Math.floor(i / 60)));
+    const share = points.filter((amount) => amount > 0.5).length / points.length;
+    expect(share).toBeGreaterThan(0.04);
+    expect(share).toBeLessThan(0.2);
+    expect(lightningBolt(12.5, 30)).toBe(lightningBolt(12.5, 30));
   });
 
   it('la textura teñida lleva la variante en su clave', () => {

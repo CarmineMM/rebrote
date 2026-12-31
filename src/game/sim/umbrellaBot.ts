@@ -3,11 +3,13 @@
  *
  * Eso es la casilla marcada de Michelangelo o la sombra de Melissa y la de la gota de Chernobyl. Creeper no avisa de la columna, solo del carril:
  * cuando se agacha, cubre lo mas adelantado del carril al que va a saltar.
+ *
+ * Contra Dropper (T-121) no espera: con `BotStyle.shelter`, tiene siempre cubiertas unas cuantas de sus mejores plantas (`shelterBest`).
  */
-import { BOARD } from '../config/balance';
+import { BOARD, COSTS } from '../config/balance';
 import type { Cell } from '../core/board';
 import { isFiringPiece } from '../core/gadgets';
-import { cardPlay, playCard, sownAt, type MatchState } from '../core/match';
+import { cardPlay, plantAt, playCard, sownAt, type MatchState } from '../core/match';
 import { mountOf } from '../core/mounts';
 
 export const isCovered = (state: MatchState, cell: Cell): boolean => mountOf(sownAt(state, cell)) !== null;
@@ -16,6 +18,20 @@ export const isCovered = (state: MatchState, cell: Cell): boolean => mountOf(sow
 function foremost(state: MatchState, lane: number): Cell | null {
   for (let col = BOARD.columns - 1; col >= 0; col--) if (isFiringPiece(state.plants[lane][col])) return { lane, col };
   return null;
+}
+
+/**
+ * Cubre lo que mas vale: de lo que dispara, lo que mas canones tiene y, a igualdad, lo mas adelantado, que es lo primero que encuentra Dropper. Hasta
+ * `most` a la vez, y solo si le quedan `reserve` monedas despues.
+ */
+export function shelterBest(state: MatchState, most: number, reserve: number): MatchState | null {
+  const cells = state.plants.flatMap((row, lane) => row.flatMap((sown, col) => (isFiringPiece(sown) ? [{ lane, col }] : [])));
+  if (cells.filter((cell) => isCovered(state, cell)).length >= most || state.balance < COSTS.umbrella + reserve) return null;
+  const cannons = ({ lane, col }: Cell) => plantAt(state, { lane, col })?.shooter.cannons ?? 0;
+  const best = cells
+    .filter((cell) => !isCovered(state, cell) && cannons(cell) > 1 && cardPlay(state, 'umbrella', cell).blocker === null)
+    .sort((a, b) => cannons(b) - cannons(a) || b.col - a.col)[0];
+  return best ? playCard(state, 'umbrella', best) : null;
 }
 
 /** Cubre lo que esta a punto de recibir algo de arriba y aun no lleva paraguas. `marked`, donde va a caer el jefe que ocupa casilla. */

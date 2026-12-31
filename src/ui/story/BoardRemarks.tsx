@@ -3,13 +3,13 @@
  * animos al usar un invento.
  *
  * Los comentarios son de T-043 (`useRemark`); los regalos, el de los recaderos del Refugio (T-077, `useRunnerGift`) y la ayuda de Boxer
- * contra Brain (`useBoxerHelp`); los animos, de T-127 (`usePraise`). Cada uno espera a que se vaya lo de antes (RC-04): nunca salen dos
+ * contra Brain o al empezar el brote 12 (`useBoxerHelp`); los animos, de T-127 (`usePraise`). Cada uno espera a que se vaya lo de antes (RC-04): nunca salen dos
  * a la vez.
  *
  * OJO: un animo que ya se ve tapa a lo demas, y lo demas, si ya se ve, no deja salir al animo. Es a proposito que no sea al reves en
  * los dos: si cada uno esperase siempre al otro, dos que salen a la vez se taparian para siempre.
  */
-import { BRAIN } from '../../game/config/balance';
+import { boxerHelpCoins } from '../../game/core/boxerHelp';
 import { GameEvents, type RoundInfo } from '../../game/EventBus';
 import { useText } from '../useText';
 import { RemarkBubble } from './RemarkBubble';
@@ -92,7 +92,7 @@ export function BoardRemarks({ player, name, onBoard, round, over, covered }: Bo
           key="boxer"
           speaker="boxer"
           line={t.story.boxerHelp}
-          amount={BRAIN.boxerHelp.coins}
+          amount={round ? boxerHelpCoins(round.outbreak) : 0}
           claimEvent={GameEvents.boxerHelpClaimed}
           hidden={boxer.hidden}
           leaving={boxer.leaving}

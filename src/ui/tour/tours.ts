@@ -64,9 +64,9 @@ export const TOUR_OF_FEATURE: Record<Feature, TourId> = {
   crossbow: 'crossbow',
   // T-111: el Tirachinas no lo trae ninguna ronda: sale en la primera preparacion en que se lleva (`toursOfKit`).
   slingshot: 'slingshot',
-  // T-118: la antiaerea, igual mientras ninguna ronda la traiga.
+  // T-118: la dionea de Patty, en la ronda 1 del brote 12 (T-121).
   antiair: 'antiair',
-  // T-119: el paraguas, igual.
+  // T-119: el paraguas de Ada, en la ronda 3 del brote 12 (T-121).
   umbrella: 'umbrella',
 };
 
@@ -480,7 +480,7 @@ export function toursOfPowers(powers: readonly PowerId[]): TourId[] {
   return [...new Set(powers.map((power) => TOUR_OF_POWER[power]))];
 }
 
-/** Tours de lo que la partida lleva y no trae ninguna ronda: el Tirachinas (T-111), la antiaerea (T-118) y el paraguas (T-119), si su carta esta en la bandeja, y los poderes (T-021). */
+/** Tours de lo que la partida lleva aunque su ronda no lo traiga: el Tirachinas (T-111), la antiaerea (T-118) y el paraguas (T-119), que en desarrollo se piden por la direccion, si su carta esta en la bandeja, y los poderes (T-021). */
 export function toursOfKit(cards: readonly CardId[], powers: readonly PowerId[]): TourId[] {
   return [...(['slingshot', 'antiair', 'umbrella'] as const).filter((card) => cards.includes(card)).map((card) => TOUR_OF_FEATURE[card]), ...toursOfPowers(powers)];
 }

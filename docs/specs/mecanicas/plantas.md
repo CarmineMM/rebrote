@@ -152,7 +152,7 @@ Decisiones AE-01 a AE-06 cerradas por Carmine (23 y 30 dic 2026). Reglas en `src
 - **Se siembra y se arranca como una disparadora** (devuelve 75) y se recoloca, con el impulso si lo hay. **Ni se infunde ni se fusiona** (AE-02): con un elemento encima dice "La dionea no se infunde" y no gasta nada.
 - **Se duerme con Blaster.** Ni Spotter ni Blaster la eligen si hay otra cosa que dispare, y Dropper no le suelta cargas: pasa de largo por encima (`firePower` le da 0).
 - **Se ve:** al llevar su carta o elegirla se marcan en amarillo los carriles que cubre. Su panel dice nivel, daño y "Solo alcanza a lo que vuela".
-- **Cómo se consigue:** aún no se puede (T-121 y T-122). En desarrollo, `?antiaerea=N`.
+- **Cómo se consigue:** la enseña el brote 12 en su ronda 1 (T-121), que aún está en preparación. Con Slammer vencido vale en todos los brotes. En desarrollo, `?antiaerea=N`.
 
 ### Dormida (T-110, BL-07)
 Lo que hace el disparo de Blaster, el jefe del brote 11. Las reglas, en `src/game/core/nap.ts`; en el código es `nap`, porque `isAsleep` es de los jefes que esperan en el tablero.

@@ -60,8 +60,8 @@ describe('su vida (PG-08, PG-09)', () => {
   it('cuantas veces para cada cosa en cada nivel, contando la que lo rompe', () => {
     const times = (damage: number) => LEVELS.map((level) => Math.ceil(umbrellaHp(level) / damage));
     const load = (level: number) => enemyDamage({ kind: 'dropper', level });
-    expect(times(load(10))).toEqual([10, 13, 18, 26, 51]);
-    expect(times(load(13))).toEqual([4, 5, 7, 9, 17]);
+    expect(times(load(10))).toEqual([6, 8, 11, 16, 31]);
+    expect(times(load(13))).toEqual([2, 3, 4, 6, 11]);
     expect(times(UMBRELLA.weight.michelangelo)).toEqual([2, 2, 2, 3, 6]);
     expect(times(UMBRELLA.weight.melissa)).toEqual([2, 2, 2, 3, 6]);
     expect(times(UMBRELLA.weight.creeper)).toEqual([1, 2, 2, 3, 5]);

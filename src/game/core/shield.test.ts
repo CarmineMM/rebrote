@@ -134,7 +134,7 @@ describe('brote 2 abierto (T-026: ya tiene a su jefe)', () => {
     expect(outbreakFromParam('1')).toBe('creeper');
     expect(outbreakFromParam('3')).toBe(BROTE3);
     // T-041: el brote 4 (Morris) tambien se pide asi; T-053: el 5 (Michelangelo); T-063: el 6 (Melissa); T-078: el 7
-    // (Chernobyl); T-087: el 8 (Code Red), tambien; T-092, T-099 y T-109: el 9, el 10 y el 11. El 12 aun no existe.
+    // (Chernobyl); T-087: el 8 (Code Red), tambien; T-092, T-099, T-109 y T-121: del 9 al 12. El 13 aun no existe.
     expect(outbreakFromParam('4')).toBe('morris');
     expect(outbreakFromParam('5')).toBe('michelangelo');
     expect(outbreakFromParam('6')).toBe('melissa');
@@ -143,7 +143,8 @@ describe('brote 2 abierto (T-026: ya tiene a su jefe)', () => {
     expect(outbreakFromParam('9')).toBe('nimda');
     expect(outbreakFromParam('10')).toBe('sasser');
     expect(outbreakFromParam('11')).toBe('blaster');
-    expect(outbreakFromParam('12')).toBeNull();
+    expect(outbreakFromParam('12')).toBe('slammer');
+    expect(outbreakFromParam('13')).toBeNull();
     expect(outbreakFromParam('0')).toBeNull();
     expect(outbreakFromParam('')).toBeNull();
     expect(outbreakFromParam(null)).toBeNull();

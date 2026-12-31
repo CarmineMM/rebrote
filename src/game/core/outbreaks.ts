@@ -21,9 +21,9 @@ import type { Presenter, RoundScript } from './rounds';
  * Michelangelo, lo estuvo desde T-053 hasta T-056. El 6, de Melissa, lo estuvo desde T-063 hasta T-065. El 7, de Chernobyl,
  * lo estuvo desde T-078 hasta T-080. El 8, de Code Red, lo estuvo desde T-087 hasta T-089. El 9, de
  * Nimda, lo estuvo desde T-092 hasta T-094. El 10, de Sasser, lo estuvo desde T-099 hasta T-101. El 11, de
- * Blaster, lo esta desde T-109, hasta que T-110 traiga a su jefe.
+ * Blaster, lo estuvo desde T-109 hasta T-110. El 12, de Slammer, lo esta desde T-121, hasta que T-123 traiga a su jefe.
  */
-export type OutbreakId = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser' | 'blaster';
+export type OutbreakId = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser' | 'blaster' | 'slammer';
 
 export interface OutbreakScript {
   /**
@@ -88,6 +88,11 @@ export interface OutbreakScript {
    * Michelangelo y Melissa (T-072) tienen los suyos y Creeper una lista vacia (sin Invernadero aun, no regala nada).
    */
   readonly defeatGifts?: readonly number[];
+  /**
+   * La ayuda de Boxer (`boxerHelp.ts`): monedas que regala una vez por partida. `when`, su momento: al empezar (`start`, en la preparacion
+   * de la ronda 1; el 12) o la primera vez que Brain se para a morder (`brainBite`; el 3). Sin decirlo, no ayuda.
+   */
+  readonly boxerHelp?: { readonly when: 'start' | 'brainBite'; readonly coins: number };
 }
 
 /** Brote con el que empieza el juego: el primero de la lista. */

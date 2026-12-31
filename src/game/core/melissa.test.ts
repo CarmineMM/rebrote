@@ -140,7 +140,9 @@ describe('el tope de nivel (B6-05)', () => {
   });
 
   it('con el 6 vencido, los brotes 1 a 5 solo ganan la ballesta (regla 15), y el Invernadero sigue hasta el 5', () => {
-    for (const id of BEFORE) expect(carriedFeatures(id, EVERY_OUTBREAK)).toEqual([...carriedFeatures(id, BEFORE), 'crossbow']);
+    // Lo del aire es del 12 (T-121): se mira en su test.
+    const known = EVERY_OUTBREAK.filter((id) => id !== 'slammer');
+    for (const id of BEFORE) expect(carriedFeatures(id, known)).toEqual([...carriedFeatures(id, BEFORE), 'crossbow']);
     expect(ownedSoFar(EVERY_OUTBREAK).levelCap).toBe(5);
   });
 });

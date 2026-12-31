@@ -1,6 +1,6 @@
 /**
- * Pone en el tablero los regalos de monedas que esperan en la partida (`useBoardGift`): el de los recaderos del Refugio en
- * la preparacion (T-077, `useRunnerGift`) y la ayuda de Boxer contra Brain en pleno ataque (`useBoxerHelp`). Cada uno sale
+ * Pone en el tablero los regalos de monedas que esperan en la partida (`useBoardGift`): el de los recaderos del Refugio y la ayuda de Boxer. El
+ * primero, en la preparacion (T-077, `useRunnerGift`); la segunda, contra Brain en pleno ataque o al empezar el brote 12 (`useBoxerHelp`). Cada uno sale
  * cuando no hay nada encima, tampoco un comentario de la historia (RC-04), y al verse pide a la escena que cobre sus monedas.
  */
 import { useCallback, useEffect, useState } from 'react';
@@ -80,7 +80,10 @@ export function useRunnerGift({ onBoard, round, over, covered }: UseGiftOptions)
   return useBoardGift(onBoard, waiting, runnerKey(waiting), remarkFate({ phase: round?.phase ?? null, over, covered }));
 }
 
-/** La ayuda de Boxer contra Brain: sale en cuanto Brain se para a morder, en pleno ataque (`attackFate`). */
+/**
+ * La ayuda de Boxer: sale en cuanto espera, tambien en pleno ataque (`attackFate`). Contra Brain, al pararse a morder; en el brote 12, en la
+ * preparacion de la ronda 1 o, si el ataque empieza antes de verla, nada mas se pueda.
+ */
 export function useBoxerHelp({ onBoard, round, over, covered }: UseGiftOptions) {
   const waiting = onBoard && round?.boxerHelp ? 'boxer' : null;
   return useBoardGift(onBoard, waiting, waiting, attackFate({ over, covered }));

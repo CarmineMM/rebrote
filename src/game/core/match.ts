@@ -27,7 +27,7 @@ import { NO_RESEARCH, healingOf, isResearchList, startingCoins, type ResearchId 
 import type { Throttle } from './throttle';
 import type { Boost } from './boost';
 import { awake } from './nap';
-import type { BoxerHelp } from './boxerHelp';
+import { initialBoxerHelp, type BoxerHelp } from './boxerHelp';
 import { NO_RUNNERS, type Runners } from './runners';
 import { FIRST_OUTBREAK, outbreakScript, type OutbreakId } from './outbreaks';
 import { createCrossbow, crossbowCost, isFiringPiece, isSideKind, type Bolt, type Crossbow, type FiringPiece, type SideKind } from './gadgets';
@@ -192,7 +192,7 @@ export interface MatchState {
    */
   readonly runners: Runners;
   /**
-   * La ayuda de Boxer contra Brain (`boxerHelp.ts`): sin dar, esperando a que salga su bocadillo o ya cobrada. Una vez por
+   * La ayuda de Boxer, en los brotes 3 y 12 (`boxerHelp.ts`): sin dar, esperando a que salga su bocadillo o ya cobrada. Una vez por
    * partida.
    */
   readonly boxerHelp: BoxerHelp;
@@ -282,7 +282,7 @@ export function createMatch(
     jobs: { ...jobs },
     research: [...research],
     runners: NO_RUNNERS,
-    boxerHelp: 'none',
+    boxerHelp: initialBoxerHelp(outbreak, roundIndex),
     carried: [...carried],
     cards: [...cards],
     round: createRound(outbreak, roundIndex),

@@ -139,6 +139,13 @@ function describe(t: Dictionary['unlock'], items: readonly UnlockItem[]): Shown[
       case 'crossbow':
         shown.push({ key: item.id, icon: <CardIcon card="crossbow" />, title: t.crossbow.title, text: t.crossbow.text(CROSSBOW.pierce) });
         break;
+      // T-121: la dionea de Patty, en la ronda 1 del brote 12, y el paraguas de Ada, en la 3.
+      case 'antiair':
+        shown.push({ key: item.id, icon: <CardIcon card="antiair" />, title: t.antiair.title, text: t.antiair.text });
+        break;
+      case 'umbrella':
+        shown.push({ key: item.id, icon: <CardIcon card="umbrella" />, title: t.umbrella.title, text: t.umbrella.text });
+        break;
     }
   }
   return shown;

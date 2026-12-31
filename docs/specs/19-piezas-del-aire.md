@@ -34,7 +34,7 @@ Hecha el 29 dic 2026: las reglas, como han quedado, en `mecanicas/enemigos.md`.
 - Suelta una carga sobre cada una de las tres primeras cosas que disparan que encuentra en su carril. Luego se va.
 - La carga tarda 1,2 s en caer, con su sombra en la casilla. Cae en la casilla, no en la planta: si ya no hay nada, falla.
 - Si llega al final sin haberlas soltado, se va igual. **Irse no quita vidas ni da monedas.** Derribarla da 25.
-- Los números: 150 de vida y 9 de daño por carga en el nivel 1. En el 10, 5476 y 329; una disparadora de un cañón de nivel 10 tiene 469. Con 6 de daño, la antiaérea dejaba de hacer falta (spec 18, "Simulación").
+- Los números: 150 de vida y 15 de daño por carga en el nivel 1 (9 hasta T-121; Carmine, 31 dic 2026). En el 10, 5476 y 548; una disparadora de un cañón de nivel 10 tiene 469. Con 9, la antiaérea no hacía falta (spec 18, "Simulación con las piezas de verdad").
 
 ## La antiaérea: la dionea (T-118)
 
@@ -51,7 +51,7 @@ Una planta carnívora de verdad que se cierra de golpe y dispara las espinas de 
 | Vida | 300 |
 
 - **Tiene su propio nivel (AE-03, Carmine, 30 dic 2026):** del 1 al 10, permanente, en el Laboratorio de Patty y con semillas (69.000 en total, AE-06). Ni el nivel base la sube ni se sube en la partida. Primero iba a nacer con el nivel base.
-- **Ojo con las simulaciones de la spec 18:** se hicieron con la antiaérea en el nivel base, con 1905 de daño en el 10 y 2438 en el 11. La de ahora hace 1905 recién conseguida, igual que aquella en el nivel base 10; en el 11 y más pega algo menos hasta que se sube al 3. T-121 y T-123 repiten la prueba con la de verdad.
+- **Ojo con las simulaciones de la spec 18:** se hicieron con la antiaérea en el nivel base, con 1905 de daño en el 10 y 2438 en el 11. La de ahora hace 1905 recién conseguida, igual que aquella en el nivel base 10; en el 11 y más pega algo menos hasta que se sube al 3. T-121 la repitió con la de verdad (spec 18); falta la pelea con Slammer (T-123).
 - **Primero las tropas y las copias; Slammer, el último.** Si no, el jefe haría de escudo.
 - **Contra lo que va por el suelo no hace nada.** Es su precio, y su ficha lo dice.
 - **Ni se infunde ni se fusiona (AE-02, cerrada).** Una cosa nueva cada vez.
@@ -78,7 +78,7 @@ Una planta carnívora de verdad que se cierra de golpe y dispara las espinas de 
 - **En los brotes 1 a 11 no dispara ni una vez:** no vuela nadie. Lo comprueba la simulación.
 - **Llevarla allí no ayuda y cuesta poco:** 300 monedas y dos casillas. En 20 partidas, de una a tres victorias menos en los brotes 2, 3, 8 y 9, y ninguna diferencia en los demás.
 - **Donde pone 0 sembradas, el dato no dice nada de ella:** en Chernobyl el bot evita las casillas que se van a fundir, y en Michelangelo, Sasser y Blaster casi nunca llega a sembrarla (los tres los pierde siempre, con ella y sin ella).
-- **Contra Dropper aún no hay partida que simular:** no sale en ningún brote. Lo miden T-121 y T-123.
+- **Contra Dropper,** en el brote 12 (T-121, `slammer.sim.ts`): decide quién pasa la ronda 4 con el nivel base 10. Los números, en la spec 18.
 
 ## El paraguas (T-119)
 
@@ -108,7 +108,7 @@ Lo que cambió Carmine ese día frente a este diseño:
 - **Nunca sale peor,** y en los brotes 2, 3 y 4 las partidas son idénticas: allí no cae nada de arriba. Lo comprueba la simulación.
 - **Creeper sale algo más fácil:** una victoria más de 20, que está dentro del ruido. Melissa aplasta menos: de 1,2 piezas por partida a 0,4.
 - **Donde para 0, el dato no dice nada de él.** A Michelangelo este bot lo pierde siempre, y ni en su partida ni en la de Chernobyl llega a cubrir algo a tiempo.
-- **Contra Dropper y Slammer aún no hay partida que simular:** lo miden T-121 y T-123.
+- **Contra Dropper (T-121), con dioneas no se nota:** con él y sin él pasan todas las partidas (spec 18). Contra Slammer, que es para lo que está, lo mide T-123.
 
 ## La traca (T-120)
 

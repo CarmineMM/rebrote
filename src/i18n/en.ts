@@ -30,7 +30,7 @@ export const en: Dictionary = {
   outbreak: {
     title: (number, boss) => `Outbreak ${number}: ${boss}`,
     number: (number) => `Outbreak ${number}`,
-    comingBoss: {},
+    comingBoss: { slammer: 'Slammer' },
   },
 
   title: {
@@ -458,6 +458,13 @@ export const en: Dictionary = {
         'The biggest wave! And Blaster shoots twice. If a plant falls asleep, level it up or replant it and it wakes up',
         "The last one! Hit Blaster while it leans out, from its lane. If it puts a plant to sleep, more troops come in down that lane",
       ],
+      slammer: [
+        "They come from above. A wall won't stop them",
+        'Two Droppers at once, each down its own lane. A dionaea covers its lane and the two beside it',
+        'That Brick is in a hurry',
+        'Whatever falls, falls on the tile',
+        "The last one! Slammer's escort: there are only a few, but they're the strongest",
+      ],
     },
   },
 
@@ -575,6 +582,14 @@ export const en: Dictionary = {
     crossbow: {
       title: 'Crossbow',
       text: (count) => `Set it up on an empty tile: its bolt pierces the row, full damage to the first and a third to the next ${count}.`,
+    },
+    antiair: {
+      title: 'Dionaea',
+      text: 'Plant it on an empty tile: it only hits what flies, in its lane and the two beside it.',
+    },
+    umbrella: {
+      title: 'Umbrella',
+      text: 'Cover a plant or a contraption with it: it stops whatever falls from above.',
     },
   },
 
@@ -780,6 +795,10 @@ export const en: Dictionary = {
       blaster: {
         line: "Look out, Blaster's coming! In 2003 it got in all by itself and warned you: this computer shuts down in one minute. And they all had the same order: fire at the site that handed out the fix. Always at whatever matters most.",
         card: 'Blaster (2003) was a worm that got in through the network all by itself, without anyone opening anything: all it took was a computer that was on and not up to date. It often made a piece of the system fail, and the computer warned that it would shut down in one minute. It also carried an order with a date on it: from that day on, every infected computer had to fire requests at the same time at the site that handed out the fix. Since they were all aiming at the same address, taking the address away was enough to make the attack miss.',
+      },
+      slammer: {
+        line: "Here comes Slammer again! In 2003 it doubled every eight and a half seconds, and in ten minutes it was everywhere. And it was tiny.",
+        card: 'Slammer (2003) was the fastest worm anyone had ever seen. It got in through the network all by itself and, the moment it arrived, it started firing copies at random addresses without stopping. At first it doubled every eight and a half seconds, and in ten minutes it had reached more than nine out of ten of the computers it could get into. And it was tiny: 376 bytes, less than this paragraph. It lived only in memory, so turning the computer off wiped it out; but without the fix, it got right back in.',
       },
     },
     lines: {
@@ -989,7 +1008,7 @@ export const en: Dictionary = {
       blaster: 'Blaster kept the rooftops!',
     },
     text: (crossed, round, total, outbreak) => {
-      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda' || outbreak === 'sasser' || outbreak === 'blaster';
+      const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda' || outbreak === 'sasser' || outbreak === 'blaster' || outbreak === 'slammer';
       const [one, many] = outbreak === 'brain' ? ['bug', 'bugs'] : troops ? ['troop', 'troops'] : ['worm', 'worms'];
       return `${crossed === 1 ? `1 ${one}` : `${crossed} ${many}`} crossed the garden${round === null ? '' : ` in round ${round} of ${total}`}.`;
     },

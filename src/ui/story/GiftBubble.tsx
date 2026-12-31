@@ -1,6 +1,6 @@
 /**
  * Un regalo de monedas en pantalla (`GiftBubble`): el de los recaderos del Refugio (T-077), que traen Patty o Ada en la
- * preparacion, y la ayuda de Boxer contra Brain (`core/boxerHelp.ts`), en pleno ataque. Quien lo trae asoma abajo a la
+ * preparacion, y la ayuda de Boxer (`core/boxerHelp.ts`), contra Brain en pleno ataque o al empezar el brote 12. Quien lo trae asoma abajo a la
  * izquierda con su frase y las monedas, y las monedas vuelan desde su retrato al marcador. Al llegar se cobran (la escena las
  * suma al saldo con `claimEvent`, y da su salto dorado); si el bocadillo se va antes, se cobran igual. Es el bocadillo de los
  * comentarios (`RemarkBubble`), con su ritmo: no para el juego y se va solo.

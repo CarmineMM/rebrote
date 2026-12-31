@@ -90,7 +90,7 @@ La horquilla de Ada con la liana de Patty. Decisiones TI-01 a TI-05 cerradas por
 
 ### El paraguas (T-119)
 
-De chapa, de Ada. Es una **montura** (ADR-0035): va encima de lo que dispara, sin gastar casilla ni elemento. Cuesta 75 monedas. El jugador aún no lo consigue: lo enseñará el brote 12 (T-121).
+De chapa, de Ada. Es una **montura** (ADR-0035): va encima de lo que dispara, sin gastar casilla ni elemento. Cuesta 75 monedas. Lo enseña el brote 12 en su ronda 3 (T-121), que aún está en preparación.
 
 - **Cubrir:** se arrastra la carta sobre una disparadora, una dionea, una ballesta o un Tirachinas, en la preparación o en el ataque. Las que valen se marcan. Encima de otra cosa, o de un paraguas entero, la carta vuelve sin gastar.
 - **Sobre uno gastado,** cuesta lo mismo y queda nuevo.
@@ -100,7 +100,7 @@ De chapa, de Ada. Es una **montura** (ADR-0035): va encima de lo que dispara, si
 
 | Qué le cae | Vida que le quita |
 |---|---|
-| Carga de Dropper | La que le quitaría a la planta: 329 la de nivel 10, 975 la de nivel 13 |
+| Carga de Dropper | La que le quitaría a la planta: 548 la de nivel 10, 1625 la de nivel 13 |
 | Michelangelo, Melissa | 2950: lo rompen al segundo golpe en los niveles 1 a 3 |
 | Creeper | 3500 |
 | Gota de Chernobyl | 20.000: rompe el de cualquier nivel |

@@ -23,6 +23,8 @@ import { ownedSoFar } from './route';
 const FIVE: CardId[] = ['shooter', 'fire', 'ice', 'shield', 'crossbow'];
 const SIX: CardId[] = [...FIVE, 'slingshot'];
 const all = OUTBREAKS.map((outbreak) => outbreak.id);
+/** Los brotes 1 a 11, sin las piezas del aire. */
+const beforeAir = all.filter((id) => id !== 'slammer');
 const cell: Cell = { lane: 2, col: 1 };
 
 /** Partida del brote con todo vencido y solo estas cartas. */
@@ -38,8 +40,10 @@ describe('que cartas tiene y cuando elige (T-112, EC-02)', () => {
   it('las de lo que desbloquearon sus brotes vencidos, y el Tirachinas solo si lo tiene', () => {
     expect(ownedCards(ownedSoFar([]).features)).toEqual([]);
     expect(ownedCards(ownedSoFar(['creeper']).features)).toEqual(['shooter', 'fire', 'ice']);
-    expect(ownedCards(ownedSoFar(all).features)).toEqual(FIVE);
-    expect(ownedCards(ownedSoFar(all).features, true)).toEqual(SIX);
+    expect(ownedCards(ownedSoFar(beforeAir).features)).toEqual(FIVE);
+    expect(ownedCards(ownedSoFar(beforeAir).features, true)).toEqual(SIX);
+    // Con Slammer vencido (T-121), tambien las dos piezas del aire.
+    expect(ownedCards(ownedSoFar(all).features)).toEqual(expect.arrayContaining([...FIVE, 'antiair', 'umbrella']));
   });
 
   it('elige desde que tiene mas de las que caben; con 5, no', () => {

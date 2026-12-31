@@ -46,10 +46,10 @@ const DEV_UPGRADES = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams
  */
 const DEV_SLINGSHOT = import.meta.env.DEV ? upgradesFromParam(new URLSearchParams(window.location.search).get('tirachinas'), 'slingshot') : null;
 
-/** Solo en desarrollo (T-118): con `?antiaerea=5`, las partidas nuevas llevan la antiaerea en ese nivel, del 1 al 10, aunque ningun brote la ensene aun. */
+/** Solo en desarrollo (T-118): con `?antiaerea=5`, las partidas nuevas llevan la antiaerea en ese nivel, del 1 al 10, aunque no haya llegado al brote 12, que la ensena. */
 const DEV_ANTIAIR = import.meta.env.DEV ? antiairFromParam(new URLSearchParams(window.location.search).get('antiaerea')) : null;
 
-/** Solo en desarrollo (T-119): con `?paraguas=3`, las partidas nuevas llevan el paraguas en ese nivel, del 1 al 5, aunque ningun brote lo ensene aun. */
+/** Solo en desarrollo (T-119): con `?paraguas=3`, las partidas nuevas llevan el paraguas en ese nivel, del 1 al 5, aunque no haya llegado al brote 12, que lo ensena. */
 const DEV_UMBRELLA = import.meta.env.DEV ? umbrellaFromParam(new URLSearchParams(window.location.search).get('paraguas')) : null;
 
 /** ¿Tiene el Tirachinas? Hecho en la mesa de investigacion (T-113) o, en desarrollo, con `?tirachinas=`. */

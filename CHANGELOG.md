@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.48.1 | 31 dic 2026 | T-121 | El brote 12, Slammer, en preparación: cinco rondas con tropas del nivel 10 al 14, Dropper por fin en el jardín, la dionea en la ronda 1 y el paraguas en la 3. Se empieza con 2000 monedas y Boxer regala 200 más. Las tropas que vuelven van de azul de papel carbón y el Brick corre un 50 % más. La carga de Dropper sube de 9 a 15. En el móvil ya caben siete cartas. Aún sin jefe: se juega con `?brote=12`. |
 | 0.48.0 | 31 dic 2026 | T-120 | La traca de Ada: un farolillo con petardos que sube desde una casilla, revienta y cae en chispas. Da a todo lo que haya en 3 × 3, arriba y abajo, y espanta a lo que vuela. No se fabrica: se gana hecha y se mejora del nivel 1 al 5 en el Taller, con engranajes. El jugador aún no la consigue: será el premio de Slammer. En desarrollo se lleva con `?poderes=traca` y se tiene con `?traca=N`. |
 | 0.47.3 | 31 dic 2026 | T-118 | La antiaérea se llama Dionea (en inglés, *Dionaea*): cambian su carta, su ficha, su tour y sus avisos, ya en femenino. |
 | 0.47.2 | 31 dic 2026 | T-118 | La antiaérea cambia de planta: el pepinillo del diablo deja su sitio al atrapamoscas, un cepo que se cierra de golpe y suelta las espinas de su borde, con carta, tour, textos y sonidos propios. Hace lo mismo y cuesta lo mismo. |

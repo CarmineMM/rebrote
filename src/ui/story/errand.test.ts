@@ -27,8 +27,8 @@ describe('el encargo (T-115): cuando sale', () => {
     expect(storiesAt({ kind: 'greenhouse', defeated: won }, before)).toEqual([]);
   });
 
-  it('se vuelve a ver desde "Historia", la ultima, con su titulo', () => {
-    expect(replayableStories([...before, 'rooftopPhotos', 'errand']).slice(-2)).toEqual(['rooftopPhotos', 'errand']);
+  it('se vuelve a ver desde "Historia", detras de las fotos y antes de lo del brote 12, con su titulo', () => {
+    expect(replayableStories([...before, 'rooftopPhotos', 'errand']).slice(-3)).toEqual(['rooftopPhotos', 'errand', 'lore:slammer']);
     expect(storyTitle(text('es'), 'errand')).toBe('El encargo');
     expect(storyTitle(text('en'), 'errand')).toBe('The errand');
   });

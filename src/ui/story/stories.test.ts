@@ -188,6 +188,8 @@ describe('el giro: la historia del brote 4 (T-043)', () => {
       ...['cityArrival', 'lore:sasser', 'cityLights'],
       // Y lo que cuenta de Blaster, en la ronda 5 del 11 (T-109), y lo que sale al vencerlo (T-114, T-115).
       'lore:blaster', 'rooftopPhotos', 'errand',
+      // Lo que cuenta de Slammer, en la ronda 4 del 12 (T-121).
+      'lore:slammer',
     ]);
     expect(order.indexOf('morrisOpening')).toBeGreaterThan(order.indexOf('lore:brain'));
     expect(order.slice(0, 5)).toEqual(['opening', 'lore:creeper', 'rebellion', 'creeperDown', 'pattyGreenhouse']);
@@ -453,7 +455,7 @@ describe('llega Ada al caer Michelangelo (T-062)', () => {
     // Tras ellas, solo lo del brote 6, lo que cuenta Boxer de Melissa (T-065) y "Ada confia" (T-075), y lo que cuenta de
     // Chernobyl (T-080), de Code Red (T-087) lo del brote 9 (T-092, T-096) y lo del 10 (T-099, T-102), y lo de Blaster (T-109).
     const after = STORY_ORDER.slice(STORY_ORDER.indexOf('michelangeloDown'));
-    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'moreSurvivors', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower', 'cityArrival', 'lore:sasser', 'cityLights', 'lore:blaster', 'rooftopPhotos', 'errand']);
+    expect(after).toEqual(['michelangeloDown', 'lore:melissa', 'adaTrusts', 'moreSurvivors', 'lore:chernobyl', 'lore:codeRed', 'towerArrival', 'lore:nimda', 'emptyTower', 'cityArrival', 'lore:sasser', 'cityLights', 'lore:blaster', 'rooftopPhotos', 'errand', 'lore:slammer']);
     expect(STORY_ORDER.indexOf('michelangeloDown')).toBeGreaterThan(STORY_ORDER.indexOf('lore:michelangelo'));
     expect(replayableStories([...before, 'michelangeloDown'])).toContain('michelangeloDown');
     expect(storyTitle(text('es'), 'michelangeloDown')).toBe('Ada');
@@ -717,7 +719,7 @@ describe('las fotos de la azotea (T-114)', () => {
   });
 
   it('se vuelven a ver desde "Historia", detras de lo que cuenta Boxer de Blaster', () => {
-    expect(replayableStories([...before, 'rooftopPhotos']).slice(-3)).toEqual(['lore:blaster', 'rooftopPhotos', 'errand']);
+    expect(replayableStories([...before, 'rooftopPhotos']).slice(-4)).toEqual(['lore:blaster', 'rooftopPhotos', 'errand', 'lore:slammer']);
     expect(storyTitle(text('es'), 'rooftopPhotos')).toBe('Fotos en la azotea');
     expect(storyTitle(text('en'), 'rooftopPhotos')).toBe('Photos on the roof');
   });

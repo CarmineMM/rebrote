@@ -15,12 +15,14 @@
  * (`beeStripe`). O planchas (`veins.pattern: 'plates'`, T-078: el hierro de Chernobyl): juntas de chapa al tresbolillo, con
  * un remache a cada lado de cada junta (`ironPlate`). O espuma (`veins.pattern: 'foam'`, T-087: la marea de Code Red): crestas
  * claras y onduladas, como las de una ola (`foamCrest`). O verdin (`veins.pattern: 'patina'`, T-092: el cobre viejo de Nimda):
- * manchas que se juntan y chorrean hacia abajo (`verdigris`).
+ * manchas que se juntan y chorrean hacia abajo (`verdigris`). O el borde corrido (`veins.pattern: 'offset'`, T-121: el papel carbon de Slammer): una
+ * orilla clara arriba a la izquierda de cada pieza, como una copia mal calcada (`offsetEdge`). O relampagos (`veins.pattern: 'bolts'`, T-121): rayos finos
+ * en zigzag, de arriba abajo (`lightningBolt`).
  *
  * Contiene el tinte de cada brote que recluta (`VARIANT_TINTS`), las propuestas de cada brote (`TROOP_TINTS`,
  * `tintsFor`: Sombra, Pizarra y Fotocopia para Morris; Marmol blanco, Piedra gris y Marmol rosado para Michelangelo,
  * T-053; Miel, Papel de sobre y Tinta para Melissa, T-063; Hierro, Oxido y Ceniza para Chernobyl, T-078; Granate, ya decidido,
- * para Code Red, T-087; Cobre viejo, Papel sepia y Tinta negra para Nimda, T-092), como se tine un pixel (`tintRgb`), las vetas
+ * para Code Red, T-087; Cobre viejo, Papel sepia y Tinta negra para Nimda, T-092; Papel carbon, Relampago y Tiza para Slammer, T-121), como se tine un pixel (`tintRgb`), las vetas
  * de marmol, las rayas, las planchas, la espuma y el verdin (`veins`, `marbleVein`, `beeStripe`, `ironPlate`, `foamCrest`,
  * `verdigris`, `tintRgbAt`, en unidades de arte para que no cambien con el nivel grafico) y la clave de la textura tenida (`variantKey`). La textura la pinta
  * `variantTexture` de `textures.ts` la primera vez que se pide, a partir de la de siempre.
@@ -52,9 +54,10 @@ export interface TroopTint {
 
 /**
  * Dibujo que se pinta encima del tinte: vetas de mármol (`marbleVein`, el de siempre), rayas de abeja (`beeStripe`), planchas
- * de hierro con remaches (`ironPlate`), crestas de espuma (`foamCrest`) o manchas de verdín (`verdigris`).
+ * de hierro con remaches (`ironPlate`), crestas de espuma (`foamCrest`), manchas de verdín (`verdigris`), el borde corrido de una copia
+ * (`offsetEdge`) o relámpagos (`lightningBolt`).
  */
-export type TintPattern = 'marble' | 'stripes' | 'plates' | 'foam' | 'patina';
+export type TintPattern = 'marble' | 'stripes' | 'plates' | 'foam' | 'patina' | 'offset' | 'bolts';
 
 export interface TintVeins {
   readonly color: string;
@@ -89,6 +92,9 @@ export interface TintVeins {
  * Las de Nimda (T-092, NI-04): el de las Mil Puertas. Vuelven las doce tropas, así que ninguna puede dejar igual a nadie. El
  * cobre, más rosado que el de verdad: naranja se confundía con la Miel de Melissa y con el quemado. Su verdín es un azul verdoso
  * apagado, lejos del verde neón de los virus (`keepNeon`) y del de las plantas.
+ *
+ * Las de Slammer (T-121, SM-10): el que se copiaba más rápido que ninguno. Vuelven el gusano, el acorazado, el Copycat, el Skipper y el Brick. El
+ * azul del papel carbón es hondo y fuerte, para que no sea el celeste del frenado ni el gris del Hierro de Chernobyl.
  */
 export const TROOP_TINTS = [
   {
@@ -259,6 +265,38 @@ export const TROOP_TINTS = [
     strength: 0.96,
     light: -0.2,
   },
+  {
+    id: 'carbon',
+    recruiter: 'slammer',
+    letter: 'A',
+    name: 'Papel carbón',
+    idea: 'El azul del papel de calco, con el borde corrido: cada pieza lleva una orilla de papel claro, como una copia mal calcada. Cuenta lo que son, copias hechas con prisa. Ojo con el frenado, que también es azul: el suyo es celeste y claro, y este, hondo y fuerte.',
+    ramp: ['#08103a', '#2440c0', '#a8bcff'],
+    strength: 0.96,
+    light: -0.12,
+    veins: { color: '#eef0ff', strength: 0.85, pattern: 'offset' },
+  },
+  {
+    id: 'lightning',
+    recruiter: 'slammer',
+    letter: 'B',
+    name: 'Relámpago',
+    idea: 'Amarillo pálido con rayos morados en zigzag: el más rápido de todos. Es la más alegre y la que más se ve de lejos, pero no cuenta que son copias, y el amarillo ya es el de las semillas y la Miel de Melissa.',
+    ramp: ['#524609', '#ecdb58', '#fffbc6'],
+    strength: 0.95,
+    light: 0.06,
+    veins: { color: '#5a3fa0', strength: 0.85, pattern: 'bolts' },
+  },
+  {
+    id: 'chalk',
+    recruiter: 'slammer',
+    letter: 'C',
+    name: 'Tiza',
+    idea: 'Blanco azulado y mate, como un dibujo de tiza hecho deprisa. Cambia a todas, pero es la más sosa: de lejos se confunde con el Mármol blanco de Michelangelo, y con una tropa frenada por el hielo.',
+    ramp: ['#1e3058', '#8fb0e0', '#e6f0ff'],
+    strength: 0.9,
+    light: 0,
+  },
 ] as const satisfies readonly TroopTint[];
 
 export type TroopTintId = (typeof TROOP_TINTS)[number]['id'];
@@ -277,6 +315,8 @@ export const VARIANT_TINTS: Partial<Record<OutbreakId, TroopTintId>> = {
   codeRed: 'garnet',
   // NI-04: elegido por Carmine el 23 dic 2026 (C, Tinta negra) en `/proposals/variantes.html`.
   nimda: 'blackInk',
+  // SM-10: elegido por Carmine el 31 dic 2026 (A, Papel carbón) en `/proposals/variantes.html`.
+  slammer: 'carbon',
 };
 
 /** Las propuestas de tinte para el brote `recruiter`, en orden (A, B, C). */
@@ -462,8 +502,40 @@ export function verdigris(x: number, y: number): number {
   return clamp01((blot - PATINA.from) / PATINA.edge);
 }
 
-/** Cuánto dibujo hay en (x, y) según el patrón del tinte. */
-function patternAt(pattern: TintPattern, x: number, y: number): number {
+/** Lo que se corre la copia (T-121), en unidades de arte: a la derecha y hacia abajo. La orilla clara queda al otro lado. */
+const OFFSET = { x: 1.7, y: 2.1 } as const;
+
+/**
+ * ¿Está el píxel `p` en la orilla de su pieza (T-121)? Lo está si, lo que se corre la copia más arriba y a la izquierda, ya no hay pieza. Es el
+ * único dibujo que mira la forma: los demás solo miran dónde cae el punto. `data`, los píxeles RGBA de un lienzo de `width` de ancho.
+ */
+export function offsetEdge(data: Uint8ClampedArray, width: number, p: number, scale: number): number {
+  const x = (p % width) - Math.round(OFFSET.x * scale);
+  const y = Math.floor(p / width) - Math.round(OFFSET.y * scale);
+  if (x < 0 || y < 0) return 1;
+  return 1 - data[(y * width + x) * 4 + 3] / 255;
+}
+
+/** Medidas de los relámpagos, en unidades de arte: cada cuánto baja uno, lo que mide cada tramo, lo que se va a los lados, su grosor y lo suave de su borde. */
+const BOLT = { gap: 26, leg: 9, sway: 4.5, width: 1.1, edge: 0.7 } as const;
+
+/**
+ * Cuánto relámpago hay en el punto (x, y) de una textura, en unidades de arte, de 0 a 1 (T-121): rayos en zigzag de arriba abajo, uno junto a
+ * otro. Siempre lo mismo en el mismo punto: no bailan al andar.
+ */
+export function lightningBolt(x: number, y: number): number {
+  // Diente de sierra: a la derecha despacio y de vuelta de golpe, como un rayo de tebeo.
+  const t = (((y / BOLT.leg) % 1) + 1) % 1;
+  const centre = BOLT.sway * (t < 0.7 ? t / 0.7 : (1 - t) / 0.3);
+  const shifted = x - centre;
+  const toBolt = Math.abs(shifted - Math.round(shifted / BOLT.gap) * BOLT.gap);
+  return clamp01(1 - (toBolt - BOLT.width) / BOLT.edge);
+}
+
+/** Cuánto dibujo hay en (x, y) según el patrón del tinte. `edge`, lo que tiene de orilla, para el que mira la forma. */
+function patternAt(pattern: TintPattern, x: number, y: number, edge: number): number {
+  if (pattern === 'offset') return edge;
+  if (pattern === 'bolts') return lightningBolt(x, y);
   if (pattern === 'stripes') return beeStripe(x, y);
   if (pattern === 'plates') return ironPlate(x, y);
   if (pattern === 'foam') return foamCrest(x, y);
@@ -472,13 +544,13 @@ function patternAt(pattern: TintPattern, x: number, y: number): number {
 }
 
 /**
- * Un píxel teñido con su dibujo (T-053, T-063, T-078, T-087, T-092): el tinte (`tintRgb`) y, encima, la veta, la raya, la junta, la espuma o el verdín del punto,
- * solo sobre lo que tenía color.
+ * Un píxel teñido con su dibujo (T-053, T-063, T-078, T-087, T-092, T-121): el tinte (`tintRgb`) y, encima, la veta, la raya, la junta, la espuma, el verdín, el rayo
+ * o la orilla (`edge`, de 0 a 1) del punto, solo sobre lo que tenía color.
  */
-export function tintRgbAt(rgb: Rgb, tint: PreparedTint, x: number, y: number): Rgb {
+export function tintRgbAt(rgb: Rgb, tint: PreparedTint, x: number, y: number, edge = 0): Rgb {
   const tinted = tintRgb(rgb, tint);
   if (!tint.veins) return tinted;
-  const amount = patternAt(tint.veins.pattern, x, y);
+  const amount = patternAt(tint.veins.pattern, x, y, edge);
   const k = tint.veins.strength * colourAmount(rgb) * amount;
   if (k <= 0) return tinted;
   const [vr, vg, vb] = tint.veins.color;
@@ -530,7 +602,8 @@ export function tintPixels(data: Uint8ClampedArray, tint: TroopTint, width = 1, 
   for (let i = 0; i < data.length; i += 4) {
     if (data[i + 3] === 0) continue;
     const p = i / 4;
-    const [r, g, b] = tintRgbAt([data[i], data[i + 1], data[i + 2]], prepared, (p % w) / scale, Math.floor(p / w) / scale);
+    const edge = prepared.veins?.pattern === 'offset' ? offsetEdge(data, w, p, scale) : 0;
+    const [r, g, b] = tintRgbAt([data[i], data[i + 1], data[i + 2]], prepared, (p % w) / scale, Math.floor(p / w) / scale, edge);
     data[i] = r;
     data[i + 1] = g;
     data[i + 2] = b;

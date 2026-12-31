@@ -202,7 +202,7 @@ export const BRAIN = {
   revealMinMs: 3000,
   /**
    * La ayuda de Boxer (Carmine, 17 dic 2026, `core/boxerHelp.ts`): la primera vez que Brain se para a morder en una partida,
-   * Boxer asoma y regala estas monedas.
+   * Boxer asoma y regala estas monedas. El momento lo dice su brote (`OUTBREAKS`).
    */
   boxerHelp: { coins: 300 },
 } as const;

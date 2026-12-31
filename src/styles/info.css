@@ -195,22 +195,29 @@
   .seed-tray:has(> .card-slot:nth-child(4)) { --cards: 4; }
   .seed-tray:has(> .card-slot:nth-child(5)) { --cards: 5; }
   .seed-tray:has(> .card-slot:nth-child(6)) { --cards: 6; }
-  .card-slot { container-type: inline-size; width: var(--card-w); }
+  .seed-tray:has(> .card-slot:nth-child(7)) { --cards: 7; }
+  .card-slot { container: card / inline-size; width: var(--card-w); }
   /* La linea del hielo, debajo de la segunda fila (la ronda), como arriba. */
   .seed-tray { z-index: 1; }
   .card-note { top: calc(100% + 84px); }
   .hud:has(.round-notice) .card-note { visibility: hidden; }
-  @container (max-width: 132px) {
-    .card-label { display: none; }
-    .card-cost { grid-row: 1 / span 2; grid-column: 2; white-space: normal; text-align: center; }
-    .card-patty-leaf { right: auto; bottom: auto; left: 4px; top: 4px; width: 12px; height: 12px; }
-  }
-  @container (max-width: 100px) {
-    .card { --card-icon-zoom: 0.7; column-gap: 4px; padding: 3px 5px 3px 4px; }
-    .card-cost { font-size: 0.8rem; }
-    .card-cost.is-multiplied { font-size: 0.7rem; }
-    .card-no-slow { top: 1px; right: 1px; width: 14px; height: 14px; }
-  }
+}
+@container card (max-width: 132px) {
+  .card-label { display: none; }
+  .card-cost { grid-row: 1 / span 2; grid-column: 2; white-space: normal; text-align: center; }
+  .card-patty-leaf { right: auto; bottom: auto; left: 4px; top: 4px; width: 12px; height: 12px; }
+}
+@container card (max-width: 100px) {
+  .card { --card-icon-zoom: 0.7; column-gap: 4px; padding: 3px 5px 3px 4px; }
+  .card-cost { font-size: 0.8rem; }
+  .card-cost.is-multiplied { font-size: 0.7rem; }
+  .card-no-slow { top: 1px; right: 1px; width: 14px; height: 14px; }
+}
+/* Siete cartas en la tableta mas estrecha (T-121): el precio, debajo del dibujo. */
+@container card (max-width: 64px) {
+  .card { --card-icon-zoom: 0.5; grid-template-columns: 1fr; grid-template-rows: 1fr auto; justify-items: center; row-gap: 0; padding: 2px; }
+  .card-icon { grid-area: 1 / 1; }
+  .card-cost { grid-area: 2 / 1; font-size: 0.74rem; line-height: 1; }
 }
 
 /*
@@ -249,8 +256,27 @@
 @media (min-width: 1251px) and (max-width: 1360px) and (min-height: 561px) {
   .seed-tray:has(> .card-slot:nth-child(6)) { --card-w: calc((100vw - 450px) / 6 - 8px); }
 }
+/* Siete cartas (T-121: las cinco elegidas y las dos piezas del aire): lo mismo en el portatil, hasta que caben enteras. */
+@media (min-width: 1251px) and (max-width: 1500px) and (min-height: 561px) {
+  .seed-tray:has(> .card-slot:nth-child(7)) { --card-w: calc((100vw - 450px) / 7 - 8px); }
+  .seed-tray:has(> .card-slot:nth-child(7)) > .card-slot { container: card / inline-size; width: var(--card-w); }
+}
 @media (max-width: 860px) {
   .seed-tray:has(> .card-slot:nth-child(6)) { --card-w: 69px; --card-icon-zoom: 0.63; }
+  .seed-tray:has(> .card-slot:nth-child(7)) { --card-w: 58px; --card-icon-zoom: 0.55; }
+  .seed-tray:has(> .card-slot:nth-child(7)) .card { column-gap: 3px; padding: 3px 4px 3px 3px; }
+  .seed-tray:has(> .card-slot:nth-child(7)) .card-cost { font-size: 0.74rem; }
+}
+/* Movil pequeno con seis cartas o siete (T-121): a 667 px la pausa se salia. 400 px son los margenes, los huecos y los marcadores. */
+@media (max-width: 760px) {
+  .seed-tray:has(> .card-slot:nth-child(6)) { --card-w: calc((100vw - 400px) / 6); --card-icon-zoom: 0.42; }
+  .seed-tray:has(> .card-slot:nth-child(6)) .card { column-gap: 1px; padding: 2px 2px 2px 1px; }
+  .seed-tray:has(> .card-slot:nth-child(6)) .card-cost { font-size: 0.62rem; }
+  /* Con siete no cabe el precio al lado: va debajo del dibujo. */
+  .seed-tray:has(> .card-slot:nth-child(7)) { --card-w: calc((100vw - 405px) / 7); --card-icon-zoom: 0.4; }
+  .seed-tray:has(> .card-slot:nth-child(7)) .card { grid-template-columns: 1fr; grid-template-rows: 1fr auto; justify-items: center; row-gap: 0; padding: 2px 1px; }
+  .seed-tray:has(> .card-slot:nth-child(7)) .card-icon { grid-area: 1 / 1; }
+  .seed-tray:has(> .card-slot:nth-child(7)) .card-cost { grid-area: 2 / 1; font-size: 0.66rem; line-height: 1; }
 }
 @media (max-width: 600px) {
   /* zoom y no transform: la carta elegida anima el transform del icono. */
@@ -280,6 +306,10 @@
   .seed-tray:has(> .card-slot:nth-child(6)) { --card-w: 43px; --card-icon-zoom: 0.42; gap: 2px; padding: 3px; }
   .seed-tray:has(> .card-slot:nth-child(6)) .card { column-gap: 1px; padding: 2px 2px 2px 1px; }
   .seed-tray:has(> .card-slot:nth-child(6)) .card-cost { font-size: 0.62rem; }
+  /* Siete cartas (T-121: las cinco elegidas y las dos piezas del aire), con el precio debajo del dibujo. */
+  .seed-tray:has(> .card-slot:nth-child(7)) { --card-w: 36px; --card-icon-zoom: 0.4; gap: 2px; padding: 3px; }
+  .seed-tray:has(> .card-slot:nth-child(7)) .card { column-gap: 0; padding: 2px 1px; }
+  .seed-tray:has(> .card-slot:nth-child(7)) .card-cost { font-size: 0.66rem; }
 }
 /* Pantalla pequena (movil en horizontal): la ronda dice solo en cual se esta ("Ronda 3 de 10"), sin la fila de semillitas. */
 @media (max-width: 860px), (max-height: 560px) {

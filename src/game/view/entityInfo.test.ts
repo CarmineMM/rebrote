@@ -406,7 +406,7 @@ describe('ficha de Dropper (T-117)', () => {
   it('dice que suelta, cuanto tarda en caer, que solo la alcanza lo que tira hacia arriba (T-118) y que se va sin quitar vidas', () => {
     const info = enemyInfo(enemy('dropper'));
     expect(info).toMatchObject({ title: 'Dropper', tone: 'dropper', hp: { current: 165, max: 165 } });
-    expect(stat(info, 'Carga')).toMatchObject({ value: '9,9' });
+    expect(stat(info, 'Carga')).toMatchObject({ value: '16,5' });
     expect(info.stats.map((s) => `${s.value} ${s.note ?? ''}`).join(' ')).toContain('1,2 s');
     expect(stat(info, 'Recompensa')?.value).toBe('25 monedas');
     expect(stat(info, 'La alcanza')?.value).toBe('Solo lo que tira hacia arriba');

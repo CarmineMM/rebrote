@@ -2,7 +2,7 @@
 
 Diseño del 28 dic 2026, acortado esa misma noche por Carmine. El jefe más pequeño y más rápido del juego: la primera vez te gana. Lo construyen T-116 a T-126. Las piezas que se inventan para vencerlo, en `19-piezas-del-aire.md`. Lo marcado "propuesta" está por aprobar; todos los números son PROVISIONAL.
 
-**Estado:** diseñado y simulado con un prototipo aparte. Nada en el juego todavía.
+**Estado:** en preparación desde T-121 (0.48.1): sus cinco rondas se juegan con `?brote=12`, sin jefe. Falta Slammer (T-123) y la derrota obligada (T-124).
 
 ## Idea
 
@@ -22,11 +22,11 @@ Fue el gusano más rápido que se había visto: se duplicaba cada 8,5 segundos y
 
 De ahí salen el tamaño del jefe, los 8,5 s entre picado y picado, y las copias.
 
-**Qué no se cuenta (SM-01, propuesta):** quién lo hizo, su país, qué programa aprovechaba ni qué servicios cayeron.
+**Qué no se cuenta (SM-01, Carmine, 31 dic 2026):** quién lo hizo, su país, qué programa aprovechaba ni qué servicios cayeron.
 
 ## Boxer echa una mano
 
-**Decidido por Carmine (28 dic 2026):** nada más empezar la partida, Boxer asoma y regala 200 monedas. Es lo que ya hace contra Brain (`core/boxerHelp.ts`), en otro momento. Propuesta (SM-15): en todas las partidas de este brote, y sus palabras hacen de comentario de la ronda 1, para no sacar dos bocadillos seguidos.
+**Decidido por Carmine (28 dic 2026):** nada más empezar la partida, Boxer asoma y regala 200 monedas. Es lo que ya hace contra Brain (`core/boxerHelp.ts`), en otro momento. En todas las partidas de este brote, también con él vencido (SM-15, Carmine, 31 dic 2026), y sus palabras hacen de comentario de la ronda 1, para no sacar dos bocadillos seguidos.
 
 ## La primera vez: la derrota obligada (T-124)
 
@@ -41,7 +41,7 @@ Decidida por Carmine el 22 y el 23 dic 2026 (SL-06 a SL-09, `13-la-ciudad-y-el-f
 
 - **No se gana ni se pierde nada:** ni semillas, ni regalo de consuelo, ni cuenta para la ayuda de Patty y Boxer.
 - **Una vez por jugador.** Quien pierda antes de que llegue Slammer pierde de verdad y la tiene pendiente.
-- **Llegan todos a verlo.** Con las rondas 1 y 2 enteras, el bot alcanza la ronda 3 en las 60 partidas, tanto con nivel base 7 como con el 8.
+- **Llegan todos a verlo.** Con las rondas 1 y 2 enteras, el bot alcanza la ronda 3 en las 60 partidas, tanto con nivel base 7 como con el 8. Eso se midió con las cargas de Dropper a 9: con 15 (T-121), T-124 lo repite.
 
 ## Lo que se lleva (T-122)
 
@@ -63,19 +63,19 @@ Decidida por Carmine el 22 y el 23 dic 2026 (SL-06 a SL-09, `13-la-ciudad-y-el-f
 
 **Decidido por Carmine (28 dic 2026):** vuelven el gusano, el acorazado, el Copycat, el Skipper y el Brick, con el color de Slammer, más una nueva, Dropper. **Del nivel 10 al 13, y la escolta final, el 14.** El Brick, también del 10 al 13 y más rápido de lo normal.
 
-- **El color,** el de Slammer (`recruits`, ADR-0024). Tres propuestas en T-121.
+- **El color,** el de Slammer (`recruits`, ADR-0024): A, Papel carbón (SM-10, Carmine, 31 dic 2026), azul fuerte con una orilla clara arriba a la izquierda de cada pieza, como una copia mal calcada. Frenadas, el cuerpo cambia poco: el hielo se lee por los cristales y el copo.
 - **Por qué vuelven, si Nimda fue su despedida (SM-03, propuesta):** Slammer copia lo que encuentra. Boxer: "A esas ya las vencimos, y alguien las volvió a copiar con prisa."
-- **El Brick va un 50 % más rápido (SM-04, propuesta).** Con el doble, el nivel base 10 baja de 47 a 2 de 60, y el 11, de 59 a 29. A su velocidad de siempre sale lo mismo que al 50 % (50 y 58).
+- **El Brick va un 50 % más rápido (SM-04, Carmine, 31 dic 2026).** Con el doble, el nivel base 10 baja de 47 a 2 de 60, y el 11, de 59 a 29. A su velocidad de siempre sale lo mismo que al 50 % (50 y 58).
 
 | Nivel | Gusano | Acorazado | Brick | Dropper | Cada carga de Dropper |
 |---|---|---|---|---|---|
-| 10 | 3651 | 14.603 | 36.508 | 5476 | 329 |
-| 11 | 5126 | 20.506 | 51.265 | 7690 | 461 |
-| 12 | 7199 | 28.795 | 71.987 | 10.798 | 648 |
-| 13 | 10.834 | 43.335 | 108.337 | 16.251 | 975 |
+| 10 | 3651 | 14.603 | 36.508 | 5476 | 548 |
+| 11 | 5126 | 20.506 | 51.265 | 7690 | 769 |
+| 12 | 7199 | 28.795 | 71.987 | 10.798 | 1080 |
+| 13 | 10.834 | 43.335 | 108.337 | 16.251 | 1625 |
 | 14 | 15.213 | 60.852 | | | |
 
-Vida y daño con la fuerza de todos. Los Copycat dejan copias de su mismo nivel. Para comparar: una disparadora de nivel 10 tiene 469 de vida con un cañón y 1406 con tres.
+Vida y daño con la fuerza de todos. Los Copycat dejan copias de su mismo nivel. Para comparar: una disparadora de nivel 10 tiene 469 de vida con un cañón y 1406 con tres. Las cargas eran un 40 % más flojas (9 de base) hasta T-121; ahora, 15.
 
 ## Rondas de la revancha (SM-05)
 
@@ -164,6 +164,28 @@ Dejarlo fuera hasta vencerlo es lo correcto: entero hace el trabajo de la antia�
 
 **Lo que no mide:** recolocar, la granada guardada para cuando está en el suelo, la ballesta, los inventos y A toda marcha. Todo eso juega a favor del jugador.
 
+## Simulación con las piezas de verdad (T-121, 31 dic 2026)
+
+`src/game/sim/slammer.sim.ts`, con el guion, la dionea y el paraguas del juego, recién conseguidos (nivel 1), y sin jefe. El mismo bot, con dos dioneas en los carriles 2 y 4, sembradas antes que las columnas, y hasta 4 paraguas sobre lo que más vale. 60 partidas por caso, moviendo un poco el guion en cada una.
+
+| Prueba | Nivel base | Pasan la ronda 4 | Ganadas | Duración |
+|---|---|---|---|---|
+| Con las dos piezas | 9 | 0 de 60 (caen en la 3 y la 4) | 0 | |
+| Con las dos piezas | 10 | 60 | 60 | 7,2 min |
+| **Con las dos piezas** | **11 (la referencia)** | **60** | **60** | 6,9 min |
+| Con las dos piezas | 12 | 60 | 60 | 6,7 min |
+| Sin dionea | 10 | 4 | 1 | 8,1 min |
+| Sin dionea, con dos columnas de disparadoras en vez de tres | 10 | 3 | 2 | 8 min |
+| Sin dionea | 11 | 30 | 18 | 8 min |
+| Sin dionea, con dos columnas | 11 | 32 | 26 | 7,7 min |
+| Sin paraguas | 10 y 11 | 60 | 60 | 7,3 y 6,9 min |
+
+- **La carga de Dropper pasa de 9 a 15 (Carmine, 31 dic 2026).** Con 9, quien montaba dos columnas pasaba la ronda 4 sin dionea en 36 de 40 partidas con el nivel base 10, y la pieza sobraba. Con 12, en 21; con 15, en 2; con 18, en ninguna, ni con el nivel base 11. Con dionea, 40 de 40 con cualquiera de esos daños.
+- **El prototipo lo escondía:** se midió con un solo bot, el de tres columnas. Quien aguanta mejor sin ella monta menos y antes. Por eso la prueba lleva los dos.
+- **El paraguas aún no decide nada en las rondas:** las dioneas derriban casi todo antes de que suelte. Está para Slammer (T-123).
+- **Con Slammer será más difícil y más largo:** esta tabla no se compara con la de arriba, que lo lleva. Hay que repetirla en T-123.
+- **Nunca se llega al tope de 60 enemigos:** la ronda 4, con todas sus copias, son 40.
+
 ## Riesgos de diseño
 
 - **El salto desde Blaster es el más grande del juego.** A Blaster se le vence con nivel base 7 u 8, y aquí se empieza a ganar con el 10. Subir del 8 al 10 cuesta 35.100 semillas: unas 11 victorias repitiendo el brote 11 (estimado). Carmine lo acepta así (SM-06). Al jugador no se le dice qué nivel hace falta. Si jugando pesa, lo que lo mueve es el precio de los pasos al 9 y al 10 en el vivero (15.600 y 19.500); bajar tropas, no.
@@ -185,15 +207,16 @@ Guion en T-125. Vuelven del Invernadero con un paraguas de chapa. Al vencerlo, A
 |---|---|---|---|
 | SL-06 a SL-09 | La derrota obligada | **Cerradas (23 dic 2026)** | **Carmine (23 dic 2026)** |
 | SM-02 | Qué tropas vuelven | **Cerrada (28 dic 2026):** gusano, acorazado, Copycat, Skipper y Brick, con el color de Slammer | **Carmine (28 dic 2026)** |
-| SM-05 | Cuántas rondas y con cuántas monedas | **Cerradas las 5 rondas y las 200 de Boxer (28 dic 2026).** La tabla y las 2000 de salida, propuesta | **Carmine (28 dic 2026)** |
+| SM-05 | Cuántas rondas y con cuántas monedas | **Cerrada:** las 5 rondas y las 200 de Boxer (28 dic 2026); la tabla y las 2000 de salida (31 dic 2026) | **Carmine (28 y 31 dic 2026)** |
 | SM-06 | El salto del nivel base 8 al 10 | **Cerrada (28 dic 2026):** se queda así, y se mira jugando | **Carmine (28 dic 2026)** |
 | SM-07 | Los niveles | **Cerrada (28 dic 2026):** tropas y Brick del 10 al 13, escolta 14, y el Brick más rápido (antes, ese mismo día, hasta el 14 y el 15) | **Carmine (28 dic 2026)** |
 | SM-08 | Cómo pelea Slammer | **Cerrada (28 dic 2026):** la A, "El picado" | **Carmine (28 dic 2026)** |
 | SM-09 y PZ-01 | Las piezas con candado hasta vencerlo | **Cerradas (28 dic 2026):** la antiaérea y el paraguas, 2 de las 5 cartas, y la traca prestada aparte | **Carmine (28 dic 2026)** |
 | PZ-06 | El Tirachinas, sin poder elegirse hasta vencerlo | **Cerrada (28 dic 2026):** sí | **Carmine (28 dic 2026)** |
-| SM-01 | Qué no se cuenta | Autor, país, programa y servicios caídos | Carmine |
+| SM-01 | Qué no se cuenta | **Cerrada (31 dic 2026):** autor, país, programa y servicios caídos | **Carmine (31 dic 2026)** |
 | SM-03 | Por qué vuelven | Slammer las ha copiado | Carmine |
-| SM-04 | Cuánto corre el Brick | Un 50 % más | Carmine |
-| SM-15 | Cuándo regala Boxer sus 200 | En todas las partidas de este brote | Carmine |
+| SM-04 | Cuánto corre el Brick | **Cerrada (31 dic 2026):** un 50 % más | **Carmine (31 dic 2026)** |
+| SM-15 | Cuándo regala Boxer sus 200 | **Cerrada (31 dic 2026):** en todas las partidas de este brote | **Carmine (31 dic 2026)** |
+| SM-10 | El color de Slammer | **Cerrada (31 dic 2026):** A, Papel carbón | **Carmine (31 dic 2026)** |
 
-El color (SM-10), en T-121; las del panel (PZ-02 a PZ-06), en T-122; las del jefe (SM-11 a SM-13), en T-123; las de la derrota (DO-01 a DO-06), en T-124; el guion (SM-14), en T-125. Las de cada pieza, en su task.
+Las del panel (PZ-02 a PZ-06), en T-122; las del jefe (SM-11 a SM-13), en T-123; las de la derrota (DO-01 a DO-06), en T-124; el guion (SM-14), en T-125. Las de cada pieza, en su task.

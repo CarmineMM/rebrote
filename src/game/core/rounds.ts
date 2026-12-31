@@ -47,9 +47,9 @@ export type Feature =
   | 'crossbow'
   // Montar el Tirachinas (T-111). No lo desbloquea ninguna ronda: se investiga (T-113) y viene en `MatchState.carried`.
   | 'slingshot'
-  // Sembrar la antiaerea (T-118). La ensena el brote 12 (T-121); hasta entonces, solo con `?antiaerea=`.
+  // Sembrar la antiaerea (T-118), en la ronda 1 del brote 12 (T-121).
   | 'antiair'
-  // Cubrir con el paraguas (T-119). Lo ensena el brote 12 (T-121); hasta entonces, solo con `?paraguas=`.
+  // Cubrir con el paraguas (T-119), en la ronda 3 del brote 12 (T-121).
   | 'umbrella';
 
 /** Todas las `Feature`, para comprobar las que trae una partida guardada (`MatchState.carried`). Sin una, no compila. */

@@ -693,7 +693,7 @@ export class BoardScene extends Phaser.Scene {
       this.scene.start(SCENES.title, { quality: this.level, place } satisfies TitleSceneData);
     };
 
-    // T-077: el regalo de los recaderos (o la ayuda de Boxer contra Brain) ya se vio; sus monedas llegan al saldo y se guarda.
+    // T-077: el regalo de los recaderos (o la ayuda de Boxer) ya se vio; sus monedas llegan al saldo y se guarda.
     const onGift = (claim: (match: MatchState) => MatchState) => () => {
       const claimed = claim(this.match);
       if (claimed === this.match || this.end.over) return;
@@ -926,8 +926,8 @@ export class BoardScene extends Phaser.Scene {
         continue;
       }
       const { feature } = unlock;
-      // El Tirachinas (T-111) no se presenta: se investiga. La antiaerea (T-118) y el paraguas (T-119), aun tampoco. Los ensena su tour.
-      if (feature === 'slingshot' || feature === 'antiair' || feature === 'umbrella') continue;
+      // El Tirachinas (T-111) no se presenta: se investiga. Lo ensena su tour.
+      if (feature === 'slingshot') continue;
       const id = feature === 'fireInfuse' || feature === 'iceInfuse' ? 'infuse' : feature;
       if (!items.some((item) => item.id === id)) items.push({ id });
     }

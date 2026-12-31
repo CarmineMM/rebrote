@@ -4,7 +4,7 @@
  * Los brotes y sus rondas (T-018, regla 2): la preparacion de cada ronda (`ROUND_PREP`) y el guion de cada brote (`OUTBREAKS`),
  * que junta las rondas de cada uno (`creeperRounds.ts`, `elkClonerRounds.ts`, `brainRounds.ts`, `morrisRounds.ts`,
  * `michelangeloRounds.ts`, `melissaRounds.ts`, `chernobylRounds.ts`, `codeRedRounds.ts`,
- * `nimdaRounds.ts`, `sasserRounds.ts`, `blasterRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
+ * `nimdaRounds.ts`, `sasserRounds.ts`, `blasterRounds.ts`, `slammerRounds.ts`), y el saldo minimo desde el brote 6 (`STARTING_BALANCE_FLOOR`).
  */
 import type { OutbreakScript } from '../../core/outbreaks';
 import { BLASTER_ROUNDS } from './blasterRounds';
@@ -13,12 +13,14 @@ import { CHERNOBYL_ROUNDS } from './chernobylRounds';
 import { CODE_RED_ROUNDS } from './codeRedRounds';
 import { CREEPER_ROUNDS } from './creeperRounds';
 import { ELK_CLONER_ROUNDS } from './elkClonerRounds';
+import { BRAIN } from './bosses';
 import { OVERLOAD } from './enemies';
 import { MELISSA_ROUNDS } from './melissaRounds';
 import { MICHELANGELO_ROUNDS } from './michelangeloRounds';
 import { MORRIS_ROUNDS } from './morrisRounds';
 import { NIMDA_ROUNDS } from './nimdaRounds';
 import { SASSER_ROUNDS } from './sasserRounds';
+import { SLAMMER_ROUNDS } from './slammerRounds';
 
 /**
  * Preparacion antes de cada ronda (T-007), tambien antes de la 1: se puede sembrar, infundir, fusionar y subir
@@ -98,6 +100,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     // ES-04: como el brote 2 (T-086: 450, eran 300). PROVISIONAL.
     startingBalance: 450,
     rounds: BRAIN_ROUNDS,
+    // Boxer echa una mano la primera vez que Brain se para a morder (Carmine, 17 dic 2026).
+    boxerHelp: { when: 'brainBite', coins: BRAIN.boxerHelp.coins },
     // Patty no crea nada nuevo: avisa de que el escudo ya se puede infundir (ES-01, `unlock.featureLines` de src/i18n/).
     presenter: 'patty',
   },
@@ -211,5 +215,19 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     // BL-04 (Carmine, 26 dic 2026): como en el 10, Ada. No trae nada que sembrar.
     presenter: 'ada',
     // Sin `recruits`: las tropas de la ciudad van con su color, sin tinte.
+  },
+  {
+    id: 'slammer',
+    // En preparacion desde T-121: Slammer llega con T-123.
+    boss: null,
+    // SM-05 (Carmine, 31 dic 2026): con los 700 de los demas no da tiempo a sembrar y a comprar las piezas (spec 18). PROVISIONAL.
+    startingBalance: 2_000,
+    rounds: SLAMMER_ROUNDS,
+    // El paraguas lo hace Ada; la antiaerea de la ronda 1 es una planta y la presenta Patty (lo dice su ronda).
+    presenter: 'ada',
+    // Sus tropas son el gusano, el acorazado, el Copycat, el Skipper y el Brick, con el color de Slammer (SM-02).
+    recruits: true,
+    // Boxer regala 200 nada mas empezar (Carmine, 28 dic 2026), en todas las partidas, tambien al rejugarlo (SM-15).
+    boxerHelp: { when: 'start', coins: 200 },
   },
 ];

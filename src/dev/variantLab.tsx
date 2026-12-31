@@ -1,6 +1,6 @@
 /**
- * Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02; T-063, B6-02; T-078, B7-02; T-087, CR-04; T-092, NI-04): `npm run dev` y
- * abrir `/proposals/variantes.html`. Arriba se elige el brote que recluta: el 9 (Nimda, el ultimo, al abrirla), el 8 (Code Red), el 7 (Chernobyl), el 6 (Melissa),
+ * Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02; T-063, B6-02; T-078, B7-02; T-087, CR-04; T-092, NI-04; T-121, SM-10): `npm run dev` y
+ * abrir `/proposals/variantes.html`. Arriba se elige el brote que recluta: el 12 (Slammer, el ultimo, al abrirla), el 9 (Nimda), el 8 (Code Red), el 7 (Chernobyl), el 6 (Melissa),
  * el 5 (Michelangelo) o el 4 (Morris). Sus tropas que vuelven, cada una al lado de su original y de cada propuesta de tinte del brote
  * (`tintsFor`), con la vista del juego y sus botones: andar, atacar, golpe, hielo, fuego, ocultar y caer. Despues se elige de que brote vienen y su nivel (el 5 y el 10
  * llevan aura de plata y de oro, MT-05). Debajo, las fotos de la ficha de todas, por propuesta, y una fila con el tinte de
@@ -69,6 +69,8 @@ const ASKS: Partial<Record<OutbreakId, string>> = {
     'CR-04: un tinte por brote, igual para las tres tropas que vuelven (el gusano, el acorazado y el Brick). Carmine lo decidió sin propuestas: granate vino con cresta clara, como espuma. Con «Fuego», mira que el quemado (naranja) se sigue leyendo encima.',
   nimda:
     'NI-04: un tinte por brote, igual para las doce tropas que vuelven. Carmine eligió C (Tinta negra): es la que más cambia a todas y la que más se aleja de los otros brotes (las últimas filas de fotos). Con «Fuego» y «Hielo», mira que el quemado y el frenado se siguen leyendo encima de un cuerpo casi negro. A era la recomendada, por lo de las puertas, y B es la más sosa.',
+  slammer:
+    'SM-10: un tinte por brote, igual para las cinco tropas que vuelven (el gusano, el acorazado, el Copycat, el Skipper y el Brick). Carmine eligió A (Papel carbón): cuenta que son copias, y es la que más se aleja de los otros brotes (las últimas filas de fotos). Con «Hielo», el cuerpo cambia poco: el frenado se lee por los cristales y el copo.',
 };
 
 function VariantLab() {

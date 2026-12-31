@@ -97,10 +97,10 @@ describe('a quien da', () => {
     expect(antiairAt(after.state, { lane: 2, col: 0 })?.reloadMs).toBe(0);
   });
 
-  it('en los brotes que hay no vuela nadie, asi que en ellos no hace nada (T-118)', () => {
+  it('en los brotes 1 a 11 no vuela nadie, asi que en ellos no hace nada (T-118); en el 12, Dropper (T-121)', () => {
     for (const { id, boss, rounds } of OUTBREAKS) {
       const kinds = [boss, ...rounds.flatMap((round) => [...round.groups, ...(round.reinforcements?.groups ?? [])].map((group) => group.kind))];
-      expect(kinds.filter((kind) => kind && flies(kind)), id).toEqual([]);
+      expect([...new Set(kinds.filter((kind) => kind && flies(kind)))], id).toEqual(id === 'slammer' ? ['dropper'] : []);
     }
   });
 

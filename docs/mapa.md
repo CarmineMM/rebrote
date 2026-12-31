@@ -116,7 +116,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `throttleLabScenes.ts`: Escenas de la galeria del aura de A toda marcha (T-106): solo con `npm run dev`, en `/proposals/marcha.html`.
 - `umbrellaLab.tsx`: Galeria del paraguas de Ada (T-119, PG-10): `npm run dev` y abrir `/proposals/paraguas.html`.
 - `umbrellaLabStage.ts`: Lo que pinta la galeria del paraguas (T-119, `umbrellaLab.tsx`): cada propuesta parando las tuercas de una Dropper, sus cinco varillas rotas una a una, encima de cada pieza que puede cubrir y un trozo de tablero.
-- `variantLab.tsx`: Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02; T-063, B6-02; T-078, B7-02; T-087, CR-04; T-092, NI-04): `npm run dev` y abrir `/proposals/variantes.html`.
+- `variantLab.tsx`: Galeria de las variantes de color (T-041, MT-01 y MT-05; T-053, B5-02; T-063, B6-02; T-078, B7-02; T-087, CR-04; T-092, NI-04; T-121, SM-10): `npm run dev` y abrir `/proposals/variantes.html`.
 - `wormFlair.ts`: Propuestas de adorno para los tramos de nivel de los gusanos (5, 10, 15 y 20), como el jardincito de las disparadoras (T-027): algo que se vea de un vistazo sin tocar el dibujo del gusano, del acorazado ni del escupidor.
 - `wormLab.tsx`: Galeria de adornos de nivel de los gusanos: `npm run dev` y abrir `/proposals/gusanos.html`.
 - `wormLabScenes.ts`: Escenas de la galeria de adornos de nivel de los gusanos (`/proposals/gusanos.html`): solo con `npm run dev`.
@@ -208,6 +208,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `refuge.ts`: Numeros del Refugio (T-075, regla 2): cuantos supervivientes trae Ada, el sitio y lo que cuesta ampliarlo, los puestos de cada oficio, cuantos supervivientes abren cada oficio y lo que da el semillero.
 - `sasserRounds.ts`: Guion del brote 10, Sasser (T-099): sus 8 rondas, las primeras calles de la ciudad, con Capper, Lid, Sprayer y el Brick.
 - `shop.ts`: Numeros del Laboratorio de Patty (T-022, T-023, T-059, regla 2; en el codigo, tienda): lo que cuesta fabricar y mejorar inventos, el nivel base de la disparadora y las investigaciones de la mesa de Patty y Ada (T-083).
+- `slammerRounds.ts`: Guion del brote 12, Slammer (T-121): sus 5 rondas, con la primera tropa que vuela.
 - `umbrella.ts`: Numeros del paraguas de Ada (T-119, regla 2): lo que cuesta, lo que aguanta en cada nivel, lo que le quita cada cosa que le cae encima y lo que cuesta subirlo en su Taller.
 - `workshop.ts`: Numeros de los engranajes y del Taller de Ada (T-073, regla 2): la moneda permanente de los artilugios, cuanto da cada brote y lo que cuesta y da cada paso de las mejoras de la ballesta.
 
@@ -219,7 +220,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `baseLevel.ts`: Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026): una mejora permanente que se compra con semillas en el Invernadero (y engranajes desde el paso al 11, 0.42.0), del 1 al `BASE_LEVEL.max`.
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
 - `boost.ts`: El impulso de recolocar (T-105, Carmine, 24 dic 2026): lo que se recoloca con el invento en el nivel 5 o mas dispara mas seguido un rato y, en el 10, tambien pega mas (`RELOCATE.boost`).
-- `boxerHelp.ts`: La ayuda de Boxer contra Brain (pedida por Carmine el 17 dic 2026): una vez por partida, Boxer regala monedas.
+- `boxerHelp.ts`: La ayuda de Boxer (pedida por Carmine el 17 dic 2026): una vez por partida, Boxer regala monedas en los brotes que lo dicen.
 - `cards.ts`: Las cartas que se llevan a un brote (T-112, ADR-0034): cuales hay, cuales tiene el jugador, cuales elige y que deja hacer la partida sin una de ellas.
 - `combat.ts`: Combate como simulacion pura por pasos (ADR-0008).
 - `combatEvents.ts`: Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo anime y suene (`cues.ts`).
@@ -337,6 +338,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `sasser.sim.ts`: Simulacion del brote 10, Sasser, el Reinicio (T-099 a T-101), con bots: `npm run sim`.
 - `seeded.ts`: El azar con semilla de las simulaciones: con el, cada partida de los bots se puede repetir.
 - `simResult.ts`: Lo que se anota de cada partida simulada (`SimResult`; T-118, antes en `bot.ts`): como acabo, cuanto duro y lo que hizo cada jefe.
+- `slammer.sim.ts`: Simulacion del brote 12, Slammer, en preparacion (T-121), con bots: `npm run sim`.
 - `slingshot.sim.ts`: Simulacion del Tirachinas en los brotes 1 a 11 (T-111), con bots: `npm run sim`.
 - `slingshotBot.ts`: El bot con un artilugio en vez de su ultima columna de disparadoras (T-111): uno por carril, el Tirachinas o la ballesta, desde la ronda 4.
 - `smelterBot.ts`: Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda.
@@ -781,7 +783,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 - `BoardRemarks.tsx`: Lo que se dice en el tablero sin parar el juego (`BoardRemarks`): los comentarios de la historia, los regalos de monedas y los animos al usar un invento.
 - `CinematicOverlay.tsx`: La cinematica en pantalla (T-049, `CinematicOverlay`): el lienzo, el titulo de la escena y la franja con la narracion de quien habla, con el texto letra a letra (`captionParts`) o al paso de su voz grabada (`useNarration`, T-104).
-- `GiftBubble.tsx`: Un regalo de monedas en pantalla (`GiftBubble`): el de los recaderos del Refugio (T-077), que traen Patty o Ada en la preparacion, y la ayuda de Boxer contra Brain (`core/boxerHelp.ts`), en pleno ataque.
+- `GiftBubble.tsx`: Un regalo de monedas en pantalla (`GiftBubble`): el de los recaderos del Refugio (T-077), que traen Patty o Ada en la preparacion, y la ayuda de Boxer (`core/boxerHelp.ts`), contra Brain en pleno ataque o al empezar el brote 12.
 - `Portrait.tsx`: Los personajes en la interfaz (T-031, T-032): los fotogramas del retrato, la cara que habla y parpadea, y el retrato pequeno y redondo (`Cameo`) que sale en los tours, en los avisos de desbloqueo y en la ficha del jefe.
 - `RemarkBubble.tsx`: Comentario de la historia en pantalla (T-043, HG-01, `RemarkBubble`): el retrato redondo de quien habla en una esquina de abajo y un bocadillo pequeno con su frase, letra a letra y con su voz.
 - `StoryOverlay.tsx`: Una vineta de la historia (T-031, ADR-0019) sobre la escena oscurecida: el busto de quien habla, su nombre y el bocadillo.
@@ -790,7 +792,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `speech.ts`: Lo que dicen Boxer y Patty fuera de las vinetas (T-032): quien presenta cada desbloqueo con que frase.
 - `stories.ts`: Las vinetas de la historia (T-031, ADR-0019): que secuencias hay, quien dice cada vineta y con que cara, y cuando sale cada secuencia.
 - `typewriter.ts`: Ritmo del texto de las viñetas (T-031, Y-07): sale letra a letra, con una pausa tras cada signo que corta la frase, y un toque lo completa de golpe.
-- `useBoardGift.ts`: Pone en el tablero los regalos de monedas que esperan en la partida (`useBoardGift`): el de los recaderos del Refugio en la preparacion (T-077, `useRunnerGift`) y la ayuda de Boxer contra Brain en pleno ataque (`useBoxerHelp`).
+- `useBoardGift.ts`: Pone en el tablero los regalos de monedas que esperan en la partida (`useBoardGift`): el de los recaderos del Refugio y la ayuda de Boxer.
 - `useNarration.ts`: La voz grabada de un plano de una cinematica (T-104, ADR-0032): se la pide al motor cuando toca hablar, la para con la pausa, la corta al pasar de plano y baja la musica mientras habla.
 - `usePraise.ts`: Pone en pantalla los animos al usar un invento o un ingenio (T-127, `usePraise`): escucha lo que hace el jugador, pregunta a `praiseFor` si toca y los saca de uno en uno.
 - `useRemark.ts`: Pone los comentarios de la historia en la preparacion de las rondas (T-043, `useRemark`): elige el que toca con `remarkAt`, lo apunta como visto al verse y lo retira al cerrarlo, acabarlo o empezar el ataque.

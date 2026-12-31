@@ -68,6 +68,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Nimda, el de las Mil Puertas; asomado, cambia de puerta, a pie (T-094). Habla de usted, como un portero muy educado, y nunca se dice que su nombre es "admin" al revés (NI-01). En inglés es *it*, como los demás jefes | Nimda of the Thousand Doors; leaning out, switching doors, on foot |
   | Sasser, el Reinicio; se prepara para contar, ¡cuenta!, ¡cancelado!, aturdido (T-101). Habla de "ustedes", con la calma de un aviso del sistema. No se cuenta quién lo hizo, su país ni a quién afectó (SS-01) | Sasser, the Reboot; getting ready to count, counting!, canceled!, stunned |
   | Blaster, el Francotirador; azotea (nunca "tejado"); escondido, ¡a la vista!, apuntando; dormida, despertar (T-110). Habla de "ustedes", tranquilo y seco. No se cuenta quién lo hizo, su país, a qué empresa apuntaba ni a quién afectó (BL-01) | Blaster, the Sniper; rooftop; hiding, in sight!, taking aim; asleep, wake up |
+  | Slammer; en preparación (T-121). No se cuenta quién lo hizo, su país, qué programa aprovechaba ni qué servicios cayeron (SM-01) | Slammer |
   | Dropper; carga, volando; se va (T-117). No quiere cruzar: "se va por arriba". Lo que suelta son "tuercas", nunca "bombas" | Dropper; payload, flying; flies away. Steel nuts, never "bombs" |
   | Inmune; inmune a la ralentización, a la quemadura (T-088) | Immune; immune to slowing, to burning |
   | Moneda | Coin |
