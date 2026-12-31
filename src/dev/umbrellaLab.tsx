@@ -155,7 +155,7 @@ function UmbrellaLab() {
         </section>
         <section>
           <h2>Encima de cada pieza</h2>
-          <p className="gl-hint">De izquierda a derecha: disparadora, fusionada de 3 cañones, de fuego, con escudo, pepinillo, ballesta y Tirachinas.</p>
+          <p className="gl-hint">De izquierda a derecha: disparadora, fusionada de 3 cañones, de fuego, con escudo, atrapamoscas, ballesta y Tirachinas.</p>
           <LabCanvas width={CELL * PIECES.length} height={CELL * 4.5} paint={pieces} register={register} />
         </section>
       </main>

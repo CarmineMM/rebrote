@@ -83,14 +83,16 @@ Las referencias a "sección N" son a la numeración de antes de partir la guía 
 - **Sus mejoras (T-113, `slingshotUpgradeArt.ts`).** Cada paso de la horquilla añade latón (`FORK_STEPS`) y cada paso de la liana, vueltas, hojas y al final flores (`VINE_STEPS`). Van en la textura (`SlingshotLook`), así que valen con cualquier elemento, y un test comprueba que toda combinación cabe.
 - **Comparte con la ballesta** `GadgetView` (morder, recolocar, desmontar, dormir) y `GadgetStage`, que los monta en la escena.
 
-### El pepinillo del diablo (T-118)
-- **Una planta, y que no se confunda con la disparadora:** sin cañón ni tallo, de pie entre sus hojas y mirando al cielo, con el cuello amarillo de su flor. Nunca un cactus, un diente de león ni una carnívora (SL-04, reabierta: ver abajo). Sus tres propuestas, en `src/game/view/cucumber/designs.ts`; la del juego es `CUCUMBER_DESIGN`, y lo que comparten (el fruto con sus tres caras, las hojas, la flor y la semilla), en `kit.ts`. Sus texturas solo se pintan si la partida lo lleva.
-- **Se va a cambiar (30 dic 2026).** Hay tres propuestas nuevas en `src/game/view/antiair/`, sin poner en el juego: `flytrap.ts`, `radarFlower.ts` y `pitcher.ts`. Cada una dice sus piezas y dónde va cada una en cada momento (`AntiairDesign`, `design.ts`). La que se elija no puede ser más alta que ancha ni estirarse al tirar: su silueta no se presta a dobles sentidos.
-- **Cómo se mueve (`motion.ts`, puro y con test).** Se estira al soltar el chorro, se queda encogido con los ojos cerrados y se vuelve a llenar mientras recarga (`fruitShape`). Se inclina hacia lo que vuela, sin tumbarse (`leanTo`).
-- **El chorro (`JetView`).** Una ristra de semillas que sale de la boca y persigue a su blanco hasta donde esté; al dar, salpica.
+### El atrapamoscas, la antiaérea (T-118)
+- **Un cepo, y que no se confunda con la disparadora:** bajo, ancho y sin cañón, abierto hacia el cielo, con la cara en la valva de delante y nueve espinas en el borde. Elegido por Carmine el 31 dic 2026 (SL-04). **Ningún diseño suyo puede ser más alto que ancho ni estirarse al tirar:** su silueta no se presta a dobles sentidos (hay test).
+- **Cada diseño dice sus piezas y dónde va cada una en cada momento** (`AntiairDesign`, `src/game/view/antiair/design.ts`, puro y con test). El del juego es `ANTIAIR_LOOK` (`catalog.ts`): `flytrap.ts`. La flor radar y la jarra siguen en la galería, y cambiar de una a otra es cambiar esa línea (sus textos y sonidos, aparte).
+- **La vista (`AntiairView`)** pone una imagen por pieza y las coloca en cada fotograma: pintar, solo una vez. Se vence hacia lo que vuela, se cierra de golpe al tirar y se abre mientras recarga; con impulso o A toda marcha se abre más deprisa, para llegar abierto al tiro siguiente.
+- **Las espinas (`JetView`).** Salen tres, las del lado por el que ve a su blanco (`shotSide`), se abren un poco y lo siguen hasta donde esté; al dar rebotan girando. Las que tiró no están en el cepo hasta que le vuelven a salir. El vuelo (`volleyPoint`) es el mismo en el juego y en la galería.
+- **Entero (`ANTIAIR_TEX.whole`):** para la carta en la mano, el fantasma y las fotos. Las demás texturas solo se pintan si la partida lo lleva.
 - **Lo que cubre (`markCover`).** Los carriles, enteros y en amarillo flor, al apuntar con su carta y al elegirlo: ni el verde de "aquí cabe" ni el rojo.
 - **Comparte con los artilugios** `GadgetView` y `GadgetStage`, pero es una planta: se arranca, no se desmonta.
-- **Carta.** Verde de pepinillo con el borde amarillo (`.card-antiair`) y un dibujo en SVG (`CucumberIcon`) que se encoge y suelta semillas.
+- **Carta.** Verde de hoja con el borde amarillo (`.card-antiair`) y un dibujo en SVG (`FlytrapIcon`) que se cierra y suelta las espinas.
+- **Los tres del pepinillo,** descartados, solo en la galería (`src/game/view/cucumber/`).
 
 ## 8. Subir de nivel (T-003) y ficha de información (T-010)
 

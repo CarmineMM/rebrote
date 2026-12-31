@@ -3,8 +3,7 @@
  * para la ficha, los tours y el Taller de Ada.
  */
 import type { ElementType } from '../core/plants';
-import { CUCUMBER_SIZE } from './cucumber/kit';
-import { CUCUMBER_TEX } from './cucumber/textures';
+import { ANTIAIR_SIZE, ANTIAIR_TEX } from './antiair/textures';
 import { CROSSBOW_DRAW_FRAMES, type CrossbowLook } from './crossbowArt';
 import type { Piece } from './portrait';
 import { DRAWN_FRAME, SLINGSHOT_SIZE, type SlingshotLook } from './slingshotArt';
@@ -19,7 +18,7 @@ export function isGadgetSubject(subject: { readonly kind: string }): subject is 
   return subject.kind === 'crossbow' || subject.kind === 'slingshot' || subject.kind === 'antiair' || subject.kind === 'umbrella';
 }
 
-/** Hace falta haber pintado sus texturas (las del Tirachinas, `registerSlingshotTextures`; la de la antiaerea, `registerCucumberPhoto`, y la del paraguas, `registerUmbrellaPhoto`). */
+/** Hace falta haber pintado sus texturas (las del Tirachinas, `registerSlingshotTextures`; la de la antiaerea, `registerAntiairPhoto`, y la del paraguas, `registerUmbrellaPhoto`). */
 export function gadgetPieces(subject: GadgetSubject): Piece[] {
   const [size, key] = photoOf(subject);
   const { width, height, footX, footY } = size;
@@ -28,7 +27,7 @@ export function gadgetPieces(subject: GadgetSubject): Piece[] {
 
 function photoOf(subject: GadgetSubject) {
   if (subject.kind === 'umbrella') return [{ ...WHOLE_SIZE, footX: WHOLE_SIZE.cx }, UMBRELLA_TEX.whole] as const;
-  if (subject.kind === 'antiair') return [CUCUMBER_SIZE, CUCUMBER_TEX.whole] as const;
+  if (subject.kind === 'antiair') return [ANTIAIR_SIZE, ANTIAIR_TEX.whole] as const;
   if (subject.kind === 'slingshot') return [SLINGSHOT_SIZE, slingshotTexture(DRAWN_FRAME, subject.element, subject.look)] as const;
   return [CROSSBOW_SIZE, crossbowTexture(CROSSBOW_DRAW_FRAMES.length - 1, true, subject.look)] as const;
 }

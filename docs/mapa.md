@@ -44,7 +44,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/dev/
 
 - `LivePortrait.tsx`: Retrato animado de un personaje (T-031): parpadea y, si habla, abre y cierra la boca.
-- `antiairLabStage.ts`: Lo que pinta la galeria de la antiaerea para sus propuestas nuevas (T-118, `cucumberLab.tsx`): cada una tirando a una Dropper, sus momentos quietos, las tres en el tablero y sus siluetas al lado de la disparadora.
+- `antiairLabStage.ts`: Lo que pinta la galeria de la antiaerea para sus disenos nuevos (T-118, `cucumberLab.tsx`): cada una tirando a una Dropper, sus momentos quietos, las tres en el tablero y sus siluetas al lado de la disparadora.
 - `blasterLooks.ts`: Las propuestas de Blaster, el Francotirador (T-110, BL-09), en la galeria `/proposals/jefes.html`: `BlasterLooks`.
 - `blasterMoves.ts`: La pelea de Blaster en la escena "Movimientos" del catalogo de jefes (T-110).
 - `bossLab.tsx`: Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`.
@@ -158,7 +158,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 - `cinematicHum.ts`: El zumbido grave de fondo de una cinematica sin musica (T-115): cada cuanto toca otra vuelta y cuanto tarda en irse.
 - `cues.ts`: Que suena con cada cosa que pasa (T-014, ADR-0013), sin Phaser ni Web Audio: la escena le pasa los eventos de un paso y reproduce lo que devuelve.
-- `cuesAntiair.ts`: Lo que suena con la antiaerea (T-118), sin Phaser ni Web Audio: `jetCue`, al lanzar el chorro y al dar, lo pide `combatCues` (`cues.ts`).
+- `cuesAntiair.ts`: Lo que suena con la antiaerea (T-118), sin Phaser ni Web Audio: `jetCue`, al lanzar el tiro y al dar, lo pide `combatCues` (`cues.ts`).
 - `cuesBlaster.ts`: Lo que suena con la pelea de Blaster (T-110), sin Phaser ni Web Audio.
 - `cuesFlyers.ts`: Lo que suena con las tropas que vuelan (T-117), sin Phaser ni Web Audio: `payloadCue`, al soltar una carga y al dar, lo pide `combatCues` (`cues.ts`), y `wingBeats`, el aleteo mientras cruzan, la escena, porque sale del estado.
 - `cuesMounts.ts`: Lo que suena con las monturas (T-119), sin Phaser ni Web Audio: `mountCue`, al parar algo o al romperse, lo piden `combatCues` y `roundCues` (`cues.ts`).
@@ -183,7 +183,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/config/balance/
 
-- `antiair.ts`: Numeros de la antiaerea (T-118, regla 2): el pepinillo del diablo de Patty, la planta que solo alcanza a lo que vuela, y lo que cuesta subirla de nivel en su Laboratorio.
+- `antiair.ts`: Numeros de la antiaerea (T-118, regla 2): el atrapamoscas de Patty, la planta que solo alcanza a lo que vuela, y lo que cuesta subirla de nivel en su Laboratorio.
 - `blasterRounds.ts`: Guion del brote 11, Blaster (T-109): sus 8 rondas, las calles de arriba, con las tropas de la ciudad y Spotter.
 - `bosses.ts`: Numeros de los jefes (T-059, regla 2): Blaster, Sasser, Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
@@ -212,7 +212,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/game/core/
 
 - `acts.ts`: Actos de la historia (T-054, ES5-02; `04-historia.md`): tramos seguidos de brotes que comparten escenario y musica.
-- `antiair.ts`: La antiaerea (T-118): el pepinillo del diablo, la planta que solo alcanza a lo que vuela.
+- `antiair.ts`: La antiaerea (T-118): el atrapamoscas, la planta que solo alcanza a lo que vuela.
 - `antiairLevels.ts`: El nivel de la antiaerea en el Laboratorio de Patty (T-118, AE-03): lo que cuesta subirla del 1 al 10, con semillas y para siempre.
 - `baseLevel.ts`: Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026): una mejora permanente que se compra con semillas en el Invernadero (y engranajes desde el paso al 11, 0.42.0), del 1 al `BASE_LEVEL.max`.
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
@@ -295,7 +295,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `doorStage.ts`: Las puertas en el cesped en la escena del tablero (T-093): `DoorStage` las lleva del estado a la pantalla, una vista por carril.
 - `dropTexts.ts`: Lo que dice el rotulo al llevar algo en la mano sobre una disparadora: que pasara al soltarlo o por que no se puede (T-116, antes en `BoardScene.ts`).
 - `flyerStage.ts`: Lo que cae de arriba, en la escena del tablero (T-117): `FlyerStage` lleva las cargas de Dropper en el aire (`PayloadView`), con la sombra de su casilla, desde el estado (`MatchState.payloads`), tambien al cargar la partida.
-- `gadgetStage.ts`: Los artilugios y la antiaerea en la escena del tablero (T-111, T-118; la ballesta, antes en `BoardScene.ts`): `GadgetStage` lleva las vistas de los que hay y lo que lanzan, virotes, vainas y chorros.
+- `gadgetStage.ts`: Los artilugios y la antiaerea en la escena del tablero (T-111, T-118; la ballesta, antes en `BoardScene.ts`): `GadgetStage` lleva las vistas de los que hay y lo que lanzan, virotes, vainas y espinas.
 - `ghost.ts`: Lo fantasma que se ve bajo la carta elegida (`showGhost`; T-118, antes en `BoardScene.ts`): la disparadora, la mina, el muro, el artilugio o la antiaerea, medio transparente, donde quedara al sembrarlo.
 - `hud.ts`: Lo que la escena del tablero cuenta al HUD (T-059, antes en `BoardScene.ts`): la ronda (`roundInfo`), la barra del jefe (`bossInfo`), la sobrecarga (`overloadInfo`) y los inventos (`powersInfo`).
 - `info.ts`: Ficha de informacion de lo senalado con doble clic (T-010; T-059, antes en `BoardScene.ts`): sus datos y su foto.
@@ -489,12 +489,15 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/view/antiair/
 
-- `catalog.ts`: Las propuestas nuevas de la antiaerea (T-118, 30 dic 2026), en su orden: d) el cepo, e) la flor radar y f) la jarra.
+- `antiairView.ts`: La antiaerea en pantalla (T-118, `AntiairView`): coloca las piezas de su diseno en cada fotograma, se vence hacia lo que vuela por sus carriles y suelta sus espinas.
+- `catalog.ts`: Los disenos de la antiaerea (T-118), en su orden, y el que usa el juego (`ANTIAIR_LOOK`): d) el cepo, e) la flor radar y f) la jarra.
 - `design.ts`: Como se describe un diseno de la antiaerea (T-118): sus piezas pintadas y donde va cada una en cada momento (`AntiairDesign`), sin Phaser.
-- `flytrap.ts`: Propuesta d) de la antiaerea (T-118), "El cepo": una atrapamoscas abierta hacia el cielo como una almeja, que dispara las espinas de su borde.
+- `flytrap.ts`: La antiaerea del juego (T-118, propuesta d, "El cepo"), el atrapamoscas: una atrapamoscas abierta hacia el cielo como una almeja, que dispara las espinas de su borde.
+- `jetView.ts`: Lo que lanza la antiaerea (T-118, `JetView`): una rafaga de espinas que sale del cepo, se abre un poco, sigue a su blanco y rebota al dar.
 - `kit.ts`: Lo que comparten las propuestas nuevas de la antiaerea (T-118): la cara que mira al cielo, las hojas de la base y los tallos.
 - `pitcher.ts`: Propuesta f) de la antiaerea (T-118), "La jarra": una planta jarro, tambien carnivora, panzuda y con tapa, que escupe su jugo pegajoso al cielo.
 - `radarFlower.ts`: Propuesta e) de la antiaerea (T-118), "La flor radar": una pasionaria abierta como una antena parabolica, que busca lo que vuela y le lanza polen.
+- `textures.ts`: Las texturas de la antiaerea del juego (T-118, `ANTIAIR_LOOK`): una por pieza, la planta entera y quieta (la carta en la mano, el fantasma y las fotos) y lo que lanza.
 
 ## src/game/view/characters/
 
@@ -557,12 +560,9 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/view/cucumber/
 
-- `antiairView.ts`: La antiaerea en pantalla (T-118, `AntiairView`): mira al cielo, se inclina hacia lo que vuela por sus carriles y, al tirar, el fruto se estira, suelta el chorro y se queda encogido hasta que se vuelve a llenar.
 - `designs.ts`: Las tres propuestas del pepinillo del diablo (T-118): donde nace cada fruto y lo que se pinta detras (`back`) y delante (`front`).
-- `jetView.ts`: El chorro de semillas de la antiaerea (T-118, `JetView`): una ristra que sale de su boca en arco, sigue a su blanco y revienta en jugo al dar.
 - `kit.ts`: Piezas del pepinillo del diablo (T-118): medidas, colores y pintores del fruto, sus hojas, su tallo, su flor y la semilla que lanza.
 - `motion.ts`: Como se mueve el pepinillo del diablo (T-118): se estira al soltar el chorro, se queda encogido y se vuelve a llenar mientras recarga (`fruitShape`), se inclina hacia lo que vuela (`leanTo`) y elige con que fruto dispara (`fruitFor`).
-- `textures.ts`: Las texturas del pepinillo del diablo (T-118): lo de detras y lo de delante de la planta, su fruto con cada cara, la planta entera (la carta en la mano, el fantasma y la ficha) y la semilla del chorro.
 
 ## src/game/view/floors/
 
@@ -673,8 +673,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `Card.tsx`: Carta del HUD.
 - `ClaudeLogo.tsx`: Logo de Claude para los creditos (T-011): la chispa de rayos redondeados en su color terracota, dibujada con codigo como el resto del arte del juego (ADR-0004).
 - `Credits.tsx`: Creditos (T-011, I-09): autor, desarrollo con Claude (con su logo), estetica inspirada en Plants vs.
-- `CucumberIcon.tsx`: El pepinillo del diablo en miniatura (T-118, `CucumberIcon`) para su carta, su panel y los dibujos del tour: el fruto con sus verruguitas y su cuello amarillo, que mira al cielo y suelta tres semillas.
 - `DefeatScreen.tsx`: Pantalla de derrota (ADR-0007, `DefeatScreen`): una superposicion como el menu de pausa con "Jugar otra vez" y "Volver al Invernadero", la historia de Creeper si gano el (T-008) y las semillas que se lleva (T-020) con su saldo nuevo.
+- `FlytrapIcon.tsx`: El atrapamoscas en miniatura (T-118, `FlytrapIcon`) para su carta, su panel y los dibujos del tour: el cepo abierto hacia el cielo, con sus espinas, que se cierra de golpe y las suelta.
 - `FriendsHelp.tsx`: La ayuda de Patty y Boxer en la pantalla de derrota (0.30.3, `FriendsHelp`): Boxer dice que estan preocupados y Patty, que le van a ayudar, con lo que regalan.
 - `GameCanvas.tsx`: Monta el juego a pantalla completa.
 - `GearIcon.tsx`: Icono de los engranajes (T-073): una rueda dentada de acero azulado, el azul vaquero del peto de Ada, con su agujero.

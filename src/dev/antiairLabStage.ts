@@ -1,12 +1,12 @@
 /**
- * Lo que pinta la galeria de la antiaerea para sus propuestas nuevas (T-118, `cucumberLab.tsx`): cada una tirando a una Dropper, sus momentos
+ * Lo que pinta la galeria de la antiaerea para sus disenos nuevos (T-118, `cucumberLab.tsx`): cada una tirando a una Dropper, sus momentos
  * quietos, las tres en el tablero y sus siluetas al lado de la disparadora.
  *
  * Solo desarrollo. Canvas 2D sin Phaser, con los pintores y el movimiento de `view/antiair/`.
  */
 import { ANTIAIR } from '../game/config/balance';
 import { ANTIAIR_DESIGNS, ANTIAIR_LOOKS, type AntiairLook } from '../game/view/antiair/catalog';
-import type { LaneSide, Moment, Part, Point } from '../game/view/antiair/design';
+import { aimTo, shotSide, volleyPoint, volleyTurn, type Moment, type Part, type Point } from '../game/view/antiair/design';
 import { SHOOTER } from '../game/view/shooterShape';
 import { FLYER_SCALE, UNITS, drawCucumber, drawFlyer, lawn, skyAndGrass, sprite, type CucumberArt } from './cucumberLabStage';
 import { groundShadow } from './gadgetLabStage';
@@ -57,32 +57,25 @@ function drawPlant(ctx: Ctx, art: AntiairArt, look: AntiairLook, x: number, y: n
 
 /** Lo que lanza, de `from` a `to`, con `k` (0 a 1) de vuelo. */
 function drawVolley(ctx: Ctx, art: AntiairArt, look: AntiairLook, from: Point, to: Point, k: number, scale: number, t: number): void {
-  const { part, count, gap, spread, arc, spin, shrink } = ANTIAIR_DESIGNS[look].volley;
-  const length = Math.hypot(to.x - from.x, to.y - from.y) || 1;
-  const across = { x: -(to.y - from.y) / length, y: (to.x - from.x) / length };
-  for (let i = count - 1; i >= 0; i--) {
-    const u = k * (1 + gap * count) - i * gap;
-    if (u <= 0 || u >= 1) continue;
-    const off = (i - (count - 1) / 2) * spread * scale;
-    const at = (v: number) => {
-      const open = Math.sin(v * Math.PI);
-      return { x: from.x + (to.x - from.x) * v + across.x * off * open, y: from.y + (to.y - from.y) * v + across.y * off * open - open * arc * scale };
-    };
-    const [p, q] = [at(u), at(Math.min(1, u + 0.02))];
-    const s = scale * (1 - i * shrink);
+  const { volley } = ANTIAIR_DESIGNS[look];
+  const { cx, cy, width, height } = volley.part;
+  for (let i = volley.count - 1; i >= 0; i--) {
+    const at = volleyPoint(volley, i, k, from, to, scale);
+    if (!at) continue;
+    const s = scale * (1 - i * volley.shrink);
     ctx.save();
-    ctx.translate(p.x, p.y);
-    // La espina esta pintada hacia arriba; el goteron, hacia la derecha.
-    ctx.rotate(spin ? t * spin * Math.PI * 2 + i : Math.atan2(q.y - p.y, q.x - p.x) + (part.height > part.width ? Math.PI / 2 : 0));
-    ctx.drawImage(art.shots[look], -part.cx * s, -part.cy * s, part.width * s, part.height * s);
+    ctx.translate(at.x, at.y);
+    ctx.rotate(volleyTurn(volley, i, at.heading, t));
+    ctx.drawImage(art.shots[look], -cx * s, -cy * s, width * s, height * s);
     ctx.restore();
   }
 }
 
-/** Una planta y su Dropper, que esta `side` carriles mas alla del suyo. */
-function drawDuel(ctx: Ctx, art: AntiairArt, look: AntiairLook, foot: Point, flyer: Point, scale: number, t: number, side: LaneSide): void {
+/** Una planta y su Dropper, que esta `lanes` carriles mas alla del suyo. */
+function drawDuel(ctx: Ctx, art: AntiairArt, look: AntiairLook, foot: Point, flyer: Point, scale: number, t: number, lanes: number): void {
   const ms = (t * 1000) % RELOAD;
-  const now: Moment = { sinceMs: ms, everyMs: RELOAD, aim: Math.atan2(flyer.x - foot.x, foot.y + HEAD_Y * scale - flyer.y), side, t, asleep: false };
+  const aim = aimTo(flyer.x - foot.x, foot.y + HEAD_Y * scale - flyer.y);
+  const now: Moment = { sinceMs: ms, everyMs: RELOAD, aim, side: shotSide(ANTIAIR_DESIGNS[look], aim, lanes), t, asleep: false };
   drawPlant(ctx, art, look, foot.x, foot.y, scale, now);
   const k = ms / ANTIAIR.flightMs;
   drawFlyer(ctx, art.cucumber, flyer.x, flyer.y, scale * FLYER_SCALE, t, Math.max(0, 1 - Math.abs(ms - ANTIAIR.flightMs - 90) / 90));
@@ -121,11 +114,11 @@ export function drawAntiairBoard(ctx: Ctx, art: AntiairArt, cell: number, width:
   ANTIAIR_LOOKS.forEach((look, i) => {
     const y = cell * (1.25 + i * 0.98);
     drawShooter(ctx, art, cell * 2.5, y, scale);
-    drawDuel(ctx, art, look, { x: cell * 1.5, y }, { x: cell * (4.6 - i * 0.5), y: y - cell * 0.75 }, scale, t + i * 0.3, (i - 1) as LaneSide);
+    drawDuel(ctx, art, look, { x: cell * 1.5, y }, { x: cell * (4.6 - i * 0.5), y: y - cell * 0.75 }, scale, t + i * 0.3, i - 1);
   });
 }
 
-/** En negro sobre claro, a tamano de tablero: la disparadora, las tres nuevas y, al final, el pepinillo de hoy. */
+/** En negro sobre claro, a tamano de tablero: la disparadora, las tres nuevas y, al final, el pepinillo descartado. */
 export function drawAntiairSilhouettes(ctx: Ctx, art: AntiairArt, cell: number, width: number, height: number): void {
   const layer = document.createElement('canvas');
   const { a: ratio } = ctx.getTransform();

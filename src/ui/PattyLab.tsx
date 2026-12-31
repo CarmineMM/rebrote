@@ -94,7 +94,7 @@ interface PattyLabProps {
  * plantilla. Arriba, los tres inventos, cada uno en un tarro con tapa de corcho donde brilla como una luciernaga, sobre
  * una balda, con su etiqueta de papel de estraza atada con cordel (nombre, niveles en hojitas, que hace, lo que hace en su
  * nivel y en el siguiente, y "Fabricar" o "Mejorar" con su precio). Abajo, el vivero: la disparadora en su lata bajo una
- * luz calida, con su nivel base, y, si el jugador ya la tiene, el pepinillo del diablo en la suya. Sin semillas el boton se ve gris piedra y el precio en rojo. Al fabricar o mejorar
+ * luz calida, con su nivel base, y, si el jugador ya la tiene, el atrapamoscas en la suya. Sin semillas el boton se ve gris piedra y el precio en rojo. Al fabricar o mejorar
  * suena lo suyo (`shopCue`) y salta "¡Listo!" o "¡Nivel 3!" sobre el tarro. Las reglas son de `core/shop.ts` y
  * `core/baseLevel.ts`; lo guarda el progreso.
  */
@@ -337,7 +337,7 @@ function PlantOffer({ progress, art, cheer, onAct }: { progress: Progress; art: 
   );
 }
 
-/** El pepinillo del diablo (T-118, AE-03): en su lata, con su propio nivel, del 1 al 10, y lo que cuesta subirlo. El nivel base no es el suyo. */
+/** El atrapamoscas (T-118, AE-03): en su lata, con su propio nivel, del 1 al 10, y lo que cuesta subirlo. El nivel base no es el suyo. */
 function AntiairOffer({ progress, cheer, onAct }: { progress: Progress; cheer: Cheer | null; onAct: () => void }) {
   const t = useText();
   const photo = useResearchArt(progress.upgrades)?.antiair;

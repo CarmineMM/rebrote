@@ -281,7 +281,7 @@ export function TourPicture({ id, art }: TourPictureProps) {
         </>
       );
       break;
-    // T-118: la carta del pepinillo vuela y brota de su monton de tierra.
+    // T-118: la carta del atrapamoscas vuela y brota de su monton de tierra.
     case 'antiairSow':
       scene = (
         <>
@@ -293,7 +293,7 @@ export function TourPicture({ id, art }: TourPictureProps) {
         </>
       );
       break;
-    // Los tres carriles que cubre; el chorro sube a la Dropper del de arriba y al gusano que pasa por el suyo ni lo mira.
+    // Los tres carriles que cubre; las espinas suben a la Dropper del de arriba y al gusano que pasa por el suyo ni lo miran.
     case 'antiairLanes':
       scene = (
         <>

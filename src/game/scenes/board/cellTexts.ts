@@ -28,7 +28,7 @@ export function showBlocked(label: BoardLabel, match: MatchState, blocker: PlayB
   label.show(`${line.text}:${cellKey(cell)}`, [line], at.x, at.y - cellWidth * (line.text === text().board.antiairNoInfuse || blocker === 'covered' ? 1.05 : 0.7), cellWidth);
 }
 
-/** Lo que se dice al recolocar en `to`: con la disparadora encima y al soltarla. `he`, si es el Tirachinas (T-111) o el pepinillo (T-118). Repara la casilla fundida (0.31.4) y cierra la puerta (PU-05); las de Nimda, en su pelea, las empuja (T-094). */
+/** Lo que se dice al recolocar en `to`: con la disparadora encima y al soltarla. `he`, si es el Tirachinas (T-111) o el atrapamoscas (T-118). Repara la casilla fundida (0.31.4) y cierra la puerta (PU-05); las de Nimda, en su pelea, las empuja (T-094). */
 export function relocateTexts(match: MatchState, to: Cell, he = false): { here: string; done: string } {
   const { board } = text();
   if (isMolten(match, to)) return { here: board.repairHere, done: board.repaired };

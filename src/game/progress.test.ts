@@ -167,7 +167,7 @@ describe('progreso permanente: los regalos de consuelo (T-066)', () => {
 
   it('cuenta como algo que se pierde al borrar el jugador', () => {
     expect(hasProgress({ ...emptyProgress(), gifts: { michelangelo: 1 } })).toBe(true);
-    // Cualquier mejora cuenta: la de la ballesta, la del Tirachinas y el nivel del pepinillo del diablo (T-118).
+    // Cualquier mejora cuenta: la de la ballesta, la del Tirachinas y el nivel del atrapamoscas (T-118).
     for (const upgrades of [{ cord: 1 }, { vine: 1 }, { antiair: 1 }]) expect(hasProgress({ ...emptyProgress(), upgrades })).toBe(true);
   });
 

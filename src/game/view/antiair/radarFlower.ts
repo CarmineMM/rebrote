@@ -195,6 +195,7 @@ const stigmaAngle = (side: number): number => side * 0.92;
 
 export const RADAR_FLOWER: AntiairDesign = {
   parts: PARTS,
+  sideBy: 'lane',
   pose(now) {
     const { kick, load } = shotBeat(now, SHOT_MS);
     const tilt = dishTilt(now);

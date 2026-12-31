@@ -229,26 +229,26 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [impact('impactSoft_heavy_000'), impact('footstep_snow_001', { delayMs: 30, lengthMs: 260, fadeOutMs: 150, gainDb: -5 })],
     ],
   },
-  cucumberSquirt: {
-    about: 'El pepinillo del diablo suelta su chorro (T-118): el tapon que salta y el agua que sale a presion (dos variantes)',
+  thornShot: {
+    about: 'El atrapamoscas se cierra y suelta sus espinas (T-118): el chasquido del cepo y tres silbidos cortos (dos variantes)',
     pick: [
-      [ui('drop_002', { rate: 1.25, gainDb: -2 }), hiss(120, 210, -9), impact('footstep_grass_003', { delayMs: 20, lengthMs: 160, fadeOutMs: 100, gainDb: -10 })],
-      [ui('drop_002', { rate: 1.12, gainDb: -2 }), hiss(300, 230, -9), impact('footstep_grass_001', { delayMs: 20, lengthMs: 160, fadeOutMs: 100, gainDb: -10 })],
+      [impact('impactWood_light_002', { rate: 1.25 }), rpg('knifeSlice', { delayMs: 25, rate: 1.7, lengthMs: 190, fadeOutMs: 110, gainDb: -5 }), impact('footstep_grass_003', { delayMs: 10, lengthMs: 150, fadeOutMs: 90, gainDb: -9 })],
+      [impact('impactWood_light_004', { rate: 1.15 }), rpg('knifeSlice2', { delayMs: 25, rate: 1.6, lengthMs: 190, fadeOutMs: 110, gainDb: -5 }), impact('footstep_grass_001', { delayMs: 10, lengthMs: 150, fadeOutMs: 90, gainDb: -9 })],
     ],
     alternatives: [
-      [scifi('slime_000', { rate: 1.5, lengthMs: 260, fadeOutMs: 140, lowpassHz: 3600 }), sfxr('fireShot', { gainDb: -12 })],
-      [ui('pluck_002', { rate: 0.9, lowpassHz: 3000 }), rpg('cloth1', { delayMs: 20, rate: 1.6, gainDb: -8 })],
+      [rpg('bookClose', { rate: 1.5, lengthMs: 240, fadeOutMs: 120 }), rpg('cloth1', { delayMs: 25, rate: 1.9, gainDb: -6 })],
+      [ui('pluck_002', { rate: 0.8, lowpassHz: 3000 }), ui('pluck_002', { delayMs: 35, rate: 0.95, lowpassHz: 3000, gainDb: -4 }), ui('pluck_002', { delayMs: 70, rate: 1.1, lowpassHz: 3000, gainDb: -7 })],
     ],
   },
-  jetHit: {
-    about: 'El chorro da en lo que vuela (T-118): un chapoteo con las semillas que rebotan (dos variantes)',
+  thornHit: {
+    about: 'Las espinas dan en lo que vuela (T-118): tres pinchazos secos y seguidos (dos variantes)',
     pick: [
-      [impact('impactSoft_medium_001', { rate: 1.2 }), ui('drop_004', { delayMs: 10, rate: 1.1, gainDb: -7 }), impact('impactWood_light_001', { delayMs: 45, rate: 1.5, gainDb: -12 })],
-      [impact('impactSoft_medium_003', { rate: 1.2 }), ui('drop_004', { delayMs: 10, gainDb: -7 }), impact('impactWood_light_003', { delayMs: 55, rate: 1.5, gainDb: -12 })],
+      [impact('impactSoft_medium_001', { rate: 1.3 }), impact('impactWood_light_001', { rate: 1.5, gainDb: -5 }), impact('impactWood_light_003', { delayMs: 40, rate: 1.65, gainDb: -8 }), impact('impactWood_light_000', { delayMs: 85, rate: 1.8, gainDb: -11 })],
+      [impact('impactSoft_medium_003', { rate: 1.3 }), impact('impactWood_light_003', { rate: 1.45, gainDb: -5 }), impact('impactWood_light_001', { delayMs: 45, rate: 1.6, gainDb: -8 }), impact('impactWood_light_004', { delayMs: 90, rate: 1.75, gainDb: -11 })],
     ],
     alternatives: [
-      [scifi('slime_000', { rate: 1.25, lengthMs: 300, fadeOutMs: 180, gainDb: -3 }), impact('impactGeneric_light_001', { gainDb: -5 })],
-      [impact('impactPunch_medium_002', { rate: 1.25, lowpassHz: 3200 }), impact('footstep_snow_002', { delayMs: 15, lengthMs: 200, fadeOutMs: 120, gainDb: -8 })],
+      [rpg('chop', { rate: 1.4, lengthMs: 240, fadeOutMs: 120 }), impact('impactSoft_medium_002', { gainDb: -5 })],
+      [impact('impactPunch_medium_002', { rate: 1.25, lowpassHz: 3200 }), impact('impactGeneric_light_001', { delayMs: 25, rate: 1.3, gainDb: -6 })],
     ],
   },
   umbrellaOpen: {

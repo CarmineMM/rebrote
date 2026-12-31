@@ -1,6 +1,6 @@
 /**
  * Simulacion de la antiaerea en los brotes 1 a 11 (T-118), con bots: `npm run sim`. El bot de referencia de cada brote sin ella y con dos, desde la
- * ronda 4: en estos brotes no vuela nada, asi que no lanza ni un chorro y solo cuesta su casilla y sus monedas.
+ * ronda 4: en estos brotes no vuela nada, asi que no lanza ni un tiro y solo cuesta su casilla y sus monedas.
  *
  * Lo que da esta en `docs/specs/19-piezas-del-aire.md` ("Simulación"). Un brote solo, `npm run sim -- src/game/sim/antiair.sim.ts -t "nimda"`.
  */
@@ -22,7 +22,7 @@ function line(name: string, results: readonly SimResult[]): string {
 
 describe('la antiaerea en los brotes 1 a 11 (T-118)', () => {
   for (const [outbreak, bot, baseLevel] of REFERENCE) {
-    it(`${outbreak}, nivel base ${baseLevel}: sin ella y con dos (se anota), y ningun chorro`, () => {
+    it(`${outbreak}, nivel base ${baseLevel}: sin ella y con dos (se anota), y ningun tiro`, () => {
       const play = (style: BotStyle) =>
         Array.from({ length: RUNS }, (_, i) =>
           shuffled(outbreak, 5000 + i, () => simulate(outbreak, style, 1000 + i, baseLevel, { ...NO_UPGRADES, antiair: ANTIAIR.maxLevel - 1 }, baseLevel > 5 ? ['level10'] : [])),

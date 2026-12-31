@@ -1,5 +1,5 @@
 /**
- * Galeria de la antiaerea (T-118): `npm run dev` y abrir `/proposals/antiaerea.html`. Las tres propuestas nuevas (el cepo, la flor radar y la
+ * Galeria de la antiaerea (T-118): `npm run dev` y abrir `/proposals/antiaerea.html`. Las tres propuestas nuevas (el cepo, que es el del juego, la flor radar y la
  * jarra) tirando a una Dropper, sus momentos quietos, en el tablero junto a la disparadora, a tamano de movil y en silueta; abajo, las tres del
  * pepinillo del diablo, que Carmine descarto.
  *
@@ -8,8 +8,8 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ANTIAIR_LOOKS, type AntiairLook } from '../game/view/antiair/catalog';
-import { CUCUMBER_DESIGN, CUCUMBER_DESIGNS, type CucumberDesign } from '../game/view/cucumber/designs';
+import { ANTIAIR_LOOK, ANTIAIR_LOOKS, type AntiairLook } from '../game/view/antiair/catalog';
+import { CUCUMBER_DESIGNS, type CucumberDesign } from '../game/view/cucumber/designs';
 import { ANTIAIR_MOMENTS, createAntiairArt, drawAntiairBoard, drawAntiairMoments, drawAntiairShowcase, drawAntiairSilhouettes, type AntiairArt } from './antiairLabStage';
 import { createCucumberArt, drawCucumberFaces, drawCucumberShowcase } from './cucumberLabStage';
 import './shooterLab.css';
@@ -27,7 +27,7 @@ const LOOKS: Record<AntiairLook, About & { readonly later: string }> = {
   flytrap: {
     letter: 'd',
     name: 'El cepo',
-    about: 'Tu idea tal cual: una planta carnívora que dispara espinas. Una atrapamoscas abierta hacia el cielo. Tiene nueve espinas, tres por carril: salen las del lado de su blanco, el cepo se cierra de golpe y se abre mientras le vuelven a crecer.',
+    about: 'Tu idea tal cual: una planta carnívora que dispara espinas. Una atrapamoscas abierta hacia el cielo. Tiene nueve espinas: salen tres, las del lado de su blanco; el cepo se cierra de golpe y se abre mientras le vuelven a crecer.',
     later: 'Red: las espinas llevan un hilo y la voladora queda enredada.',
   },
   radar: {
@@ -48,7 +48,7 @@ const PROPOSALS: Record<CucumberDesign, About> = {
   upright: {
     letter: 'a',
     name: 'De pie',
-    about: 'Un solo pepinillo gordo, plantado boca arriba entre sus hojas. Se inclina hacia lo que vuela, se estira al tirar y se queda encogido hasta que se vuelve a llenar. Es el que más se lee en pequeño. Es el que está puesto en el juego.',
+    about: 'Un solo pepinillo gordo, plantado boca arriba entre sus hojas. Se inclina hacia lo que vuela, se estira al tirar y se queda encogido hasta que se vuelve a llenar. Es el que más se lee en pequeño.',
   },
   trio: {
     letter: 'b',
@@ -95,7 +95,6 @@ function ProposalCard({ design, register }: { design: CucumberDesign; register: 
     <article className="gl-card">
       <h3>
         <span className="gl-letter">{p.letter}</span> {p.name}
-        {design === CUCUMBER_DESIGN && ' · en el juego'}
       </h3>
       <LabCanvas width={380} height={330} paint={showcase} register={register} />
       <p>{p.about}</p>
@@ -112,6 +111,7 @@ function LookCard({ look, register }: { look: AntiairLook; register: Register })
     <article className="gl-card">
       <h3>
         <span className="gl-letter">{p.letter}</span> {p.name}
+        {look === ANTIAIR_LOOK && ' · en el juego'}
       </h3>
       <LabCanvas width={380} height={330} paint={showcase} register={register} />
       <p>{p.about}</p>
@@ -190,12 +190,12 @@ function CucumberLab() {
         </section>
         <section>
           <h2>En silueta</h2>
-          <p className="gl-hint">La disparadora, d, e, f y, al final, el pepinillo que hay hoy en el juego.</p>
+          <p className="gl-hint">La disparadora, d, e, f y, al final, el pepinillo descartado.</p>
           <LabCanvas width={CELL * 6} height={CELL * 1.25} paint={shapes} register={register} />
         </section>
         <section>
           <h2>Las de antes, descartadas</h2>
-          <p className="gl-hint">El pepinillo del diablo. El juego sigue con la a) hasta que se elija otra.</p>
+          <p className="gl-hint">El pepinillo del diablo: en el juego estuvo la a), un día.</p>
           <div className="gl-cards">
             {CUCUMBER_DESIGNS.map((design) => (
               <ProposalCard key={design} design={design} register={register} />

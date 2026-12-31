@@ -280,7 +280,7 @@ export function slingshotInfo(sling: Slingshot, cell: Cell, upgrades: Upgrades =
   };
 }
 
-/** Ficha de la antiaerea (T-118): lo que quita cada chorro en su nivel, que es el del Laboratorio de Patty, su cadencia y a quien alcanza. */
+/** Ficha de la antiaerea (T-118): lo que quita cada tiro en su nivel, que es el del Laboratorio de Patty, su cadencia y a quien alcanza. */
 export function antiairInfo(antiair: Antiair, cell: Cell, upgrades: Upgrades = NO_UPGRADES, throttle: Throttle | null = null): EntityInfoData {
   const t = text().info;
   const level = antiairLevel(upgrades);

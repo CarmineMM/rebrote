@@ -7,8 +7,7 @@
 import { SHOOTER } from '../game/view/shooterShape';
 import type { ShooterCannons, ShooterVariant } from '../game/view/shooters/design';
 import { CROSSBOW_DESIGN, CROSSBOW_SIZE, paintCrossbow } from '../game/view/crossbowArt';
-import { CUCUMBER_SIZE } from '../game/view/cucumber/kit';
-import { paintWholeCucumber } from '../game/view/cucumber/textures';
+import { ANTIAIR_SIZE, paintWholeAntiair } from '../game/view/antiair/textures';
 import { flyerDesign } from '../game/view/flyers/catalog';
 import { MEDAL } from '../game/view/levelMedal';
 import { paintMedal } from '../game/view/plantArt';
@@ -87,7 +86,7 @@ export function createUmbrellaArt(): UmbrellaArt {
       fire: shooter('fire', 1, 'fire', 5),
       ice: shooter('ice', 1, 'ice', 5),
       shield: shooter('shield', 1, 'shield', 11),
-      antiair: { size: CUCUMBER_SIZE, head: HEADS.antiair, sprite: sprite(CUCUMBER_SIZE.width, CUCUMBER_SIZE.height, paintWholeCucumber) },
+      antiair: { size: ANTIAIR_SIZE, head: HEADS.antiair, sprite: sprite(ANTIAIR_SIZE.width, ANTIAIR_SIZE.height, paintWholeAntiair) },
       crossbow: { size: CROSSBOW_SIZE, head: HEADS.crossbow, sprite: sprite(CROSSBOW_SIZE.width, CROSSBOW_SIZE.height, (ctx) => paintCrossbow(ctx, CROSSBOW_DESIGN, { draw: 1, loaded: true })) },
       slingshot: { size: SLINGSHOT_SIZE, head: HEADS.slingshot, sprite: sprite(SLINGSHOT_SIZE.width, SLINGSHOT_SIZE.height, (ctx) => paintSlingshot(ctx, SLINGSHOT_DESIGN, SLINGSHOT_FRAMES[0])) },
     },

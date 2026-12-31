@@ -1,7 +1,7 @@
 /**
- * Propuesta d) de la antiaerea (T-118), "El cepo": una atrapamoscas abierta hacia el cielo como una almeja, que dispara las espinas de su borde.
+ * La antiaerea del juego (T-118, propuesta d, "El cepo"), el atrapamoscas: una atrapamoscas abierta hacia el cielo como una almeja, que dispara las espinas de su borde.
  *
- * Nueve espinas, tres por carril que cubre: al tirar salen las del lado de su blanco, el cepo se cierra de golpe y, mientras recarga, se abre y le
+ * Nueve espinas en tres grupos: al tirar salen las del lado de su blanco, el cepo se cierra de golpe y, mientras recarga, se abre y le
  * vuelven a crecer. Verde por fuera y vino, coral y amarillo por dentro, ancha y a ras de suelo: ni tallo largo ni cabeza que muerde. Sin Phaser.
  */
 import { circle, ellipse, type Ctx } from '../canvasKit';
@@ -195,7 +195,8 @@ function openness(now: Moment): number {
   const { sinceMs } = now;
   // Se cierra de un mordisco (70 ms), aguanta y se abre.
   if (sinceMs < 70) return mix(1, 0.12, ease(sinceMs / 70));
-  return mix(0.12, 1, ease((sinceMs - SNAP_MS) / 420));
+  // Con impulso o A toda marcha recarga antes: que le de tiempo a abrirse.
+  return mix(0.12, 1, ease((sinceMs - SNAP_MS) / Math.min(420, Math.max(1, (now.everyMs - SNAP_MS) * 0.6))));
 }
 
 const lean = (now: Moment): number => (now.asleep ? 0.16 : clamp(now.aim, -0.55, 0.55) * 0.5) + Math.sin(now.t * 2.3) * 0.02;
@@ -211,6 +212,7 @@ const groupOf = (i: number): number => Math.floor(i / 3) - 1;
 
 export const FLYTRAP: AntiairDesign = {
   parts: PARTS,
+  sideBy: 'sight',
   pose(now) {
     const { kick, load } = shotBeat(now, SNAP_MS);
     const open = openness(now);

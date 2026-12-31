@@ -26,7 +26,7 @@ export interface EnemyView {
   spat(): void;
   /** De donde sale su disparo, en pantalla: el Sprayer (T-098), de su pistola, Spotter (T-108), de su farola, y Dropper (T-117), de la carga que suelta. Quien no lo dice, de la boca de siempre. */
   muzzle?(): { x: number; y: number };
-  /** Donde se le ve encajar los disparos, en pantalla, si no es donde dicen las reglas: Blaster (T-110), en su azotea, y lo que vuela (T-117), en el aire. Las semillas y los chorros llegan hasta ahi. */
+  /** Donde se le ve encajar los disparos, en pantalla, si no es donde dicen las reglas: Blaster (T-110), en su azotea, y lo que vuela (T-117), en el aire. Las semillas y las espinas llegan hasta ahi. */
   reach?(): { x: number; y: number };
   /** El juglar toma aire (T-025, F-04): el aviso de su verso. */
   inhale(): void;

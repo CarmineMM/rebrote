@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.47.2 | 31 dic 2026 | T-118 | La antiaérea cambia de planta: el pepinillo del diablo deja su sitio al atrapamoscas, un cepo que se cierra de golpe y suelta las espinas de su borde, con carta, tour, textos y sonidos propios. Hace lo mismo y cuesta lo mismo. |
 | 0.47.1 | 30 dic 2026 | — | En pantallas pequeñas, la barra de vida del jefe ya no tapa lo que dice: se aclara mientras su bocadillo pasa por detrás. |
 | 0.47.0 | 30 dic 2026 | T-119 | El paraguas de Ada, la primera montura: va encima de lo que dispara, sin gastar casilla, y para lo que cae de arriba. Cuesta 75 monedas, tiene vida y se mejora del nivel 1 al 5 en el Taller, con engranajes. Michelangelo y Melissa rebotan en él. El jugador aún no lo consigue: lo enseñará el brote 12. En desarrollo se lleva con `?paraguas=N`. |
 | 0.46.0 | 30 dic 2026 | T-118 | El pepinillo del diablo: una planta de Patty que solo tira a lo que vuela, en su carril y en los dos de al lado. Cuesta 150 monedas, no se infunde ni se fusiona y se mejora del nivel 1 al 10 en el Laboratorio, con semillas. El jugador aún no la consigue: la enseñará el brote 12. En desarrollo se lleva con `?antiaerea=N`. |

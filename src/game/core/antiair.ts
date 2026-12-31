@@ -1,6 +1,6 @@
 /**
- * La antiaerea (T-118): el pepinillo del diablo, la planta que solo alcanza a lo que vuela. Que es (`Antiair`), su nivel y su dano, los
- * carriles que cubre, a quien apunta (`antiairTarget`) y sus chorros en vuelo (`fireJets`, `flyJets`).
+ * La antiaerea (T-118): el atrapamoscas, la planta que solo alcanza a lo que vuela. Que es (`Antiair`), su nivel y su dano, los
+ * carriles que cubre, a quien apunta (`antiairTarget`) y sus tiros en vuelo (`fireJets`, `flyJets`).
  *
  * Cubre su carril y los de al lado, a todo lo ancho, tambien a lo que ya la paso. Volar no es saltar (`flies`): a Creeper, Brain, Skipper y
  * Melissa en el aire no les hace nada (AE-04), y a lo que va por el suelo, tampoco. Ni se infunde ni se fusiona (AE-02). Su nivel no es el
@@ -34,10 +34,10 @@ export interface Antiair {
   readonly mount?: Mount;
 }
 
-/** Un chorro en vuelo. Va por encima de todo: nada lo para. */
+/** Un tiro en vuelo. Va por encima de todo: nada lo para. */
 export interface Jet {
   readonly id: number;
-  /** De que casilla salio: la vista pinta el chorro desde ahi. */
+  /** De que casilla salio: la vista pinta el tiro desde ahi. */
   readonly from: Cell;
   /** A quien sigue. */
   readonly target: number;
@@ -60,7 +60,7 @@ export function antiairLevel(upgrades: Upgrades): number {
   return upgradeStep(upgrades, 'antiair') + 1;
 }
 
-/** Lo que quita cada chorro en el nivel `level`. */
+/** Lo que quita cada tiro en el nivel `level`. */
 export function antiairDamage(level: number): number {
   return ANTIAIR.damage * compoundGrowth(level, ANTIAIR.damagePerLevel, ANTIAIR.damagePerMilestone);
 }
@@ -91,7 +91,7 @@ export function antiairTarget(enemies: readonly Enemy[], lane: number): Enemy | 
 const isLast = (e: Enemy): boolean => isBoss(e.kind) && !e.clone;
 
 /**
- * Las antiaereas recargan y disparan si vuela alguien. Cambia las suyas en `plants` (el tablero del paso) y devuelve los chorros nuevos. Dos
+ * Las antiaereas recargan y disparan si vuela alguien. Cambia las suyas en `plants` (el tablero del paso) y devuelve los tiros nuevos. Dos
  * sobre el mismo blanco no se lo reparten. Como lo demas que dispara: lo que sobra de la recarga cuenta para la siguiente, dormida ni dispara ni
  * recarga, y el impulso (T-105) y A toda marcha (T-106) le dan mas dano y cadencia.
  */
@@ -120,7 +120,7 @@ export function fireJets(state: MatchState, plants: Array<Array<Sown | null>>, e
 }
 
 /**
- * Vuelan los chorros: cada uno llega a su blanco, este donde este, o se pierde si ya no vuela. Quita vida a los de `enemies` (los del paso) y
+ * Vuelan los tiros: cada uno llega a su blanco, este donde este, o se pierde si ya no vuela. Quita vida a los de `enemies` (los del paso) y
  * `fall` cuenta los que caen. Devuelve los que siguen en el aire.
  */
 export function flyJets(
@@ -147,7 +147,7 @@ export function flyJets(
   return flying;
 }
 
-/** ¿Son chorros en vuelo bien formados? Para la partida guardada. */
+/** ¿Son tiros en vuelo bien formados? Para la partida guardada. */
 export function isJetList(value: unknown): value is readonly Jet[] {
   return Array.isArray(value) && value.every(isJet);
 }

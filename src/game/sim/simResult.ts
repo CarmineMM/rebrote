@@ -48,7 +48,7 @@ export interface SimResult {
   /** Brote 8 (T-087): de cada ronda jugada, los ms de ataque con la sobrecarga encendida y lo mas llena que estuvo la barra. */
   readonly overloadMs: readonly number[];
   readonly fullest: readonly number[];
-  /** Los chorros que lanzaron sus antiaereas (T-118): sin nada que vuele, ninguno. */
+  /** Los tiros que lanzaron sus antiaereas (T-118): sin nada que vuele, ninguno. */
   readonly jets: number;
   /** Los golpes que pararon sus paraguas (T-119), contando los que los rompieron. */
   readonly sheltered: number;
