@@ -183,7 +183,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 
 ## src/game/config/balance/
 
-- `antiair.ts`: Numeros de la antiaerea (T-118, regla 2): el atrapamoscas de Patty, la planta que solo alcanza a lo que vuela, y lo que cuesta subirla de nivel en su Laboratorio.
+- `antiair.ts`: Numeros de la antiaerea (T-118, regla 2): la dionea de Patty, la planta que solo alcanza a lo que vuela, y lo que cuesta subirla de nivel en su Laboratorio.
 - `blasterRounds.ts`: Guion del brote 11, Blaster (T-109): sus 8 rondas, las calles de arriba, con las tropas de la ciudad y Spotter.
 - `bosses.ts`: Numeros de los jefes (T-059, regla 2): Blaster, Sasser, Nimda, Code Red, Chernobyl, Brain, Michelangelo, Melissa, Morris, Elk Cloner y Creeper.
 - `brainRounds.ts`: Guion del brote 3, Brain (T-038, T-039): sus rondas, grupo a grupo.
@@ -212,7 +212,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 ## src/game/core/
 
 - `acts.ts`: Actos de la historia (T-054, ES5-02; `04-historia.md`): tramos seguidos de brotes que comparten escenario y musica.
-- `antiair.ts`: La antiaerea (T-118): el atrapamoscas, la planta que solo alcanza a lo que vuela.
+- `antiair.ts`: La antiaerea (T-118): la dionea, la planta que solo alcanza a lo que vuela.
 - `antiairLevels.ts`: El nivel de la antiaerea en el Laboratorio de Patty (T-118, AE-03): lo que cuesta subirla del 1 al 10, con semillas y para siempre.
 - `baseLevel.ts`: Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026): una mejora permanente que se compra con semillas en el Invernadero (y engranajes desde el paso al 11, 0.42.0), del 1 al `BASE_LEVEL.max`.
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
@@ -492,7 +492,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `antiairView.ts`: La antiaerea en pantalla (T-118, `AntiairView`): coloca las piezas de su diseno en cada fotograma, se vence hacia lo que vuela por sus carriles y suelta sus espinas.
 - `catalog.ts`: Los disenos de la antiaerea (T-118), en su orden, y el que usa el juego (`ANTIAIR_LOOK`): d) el cepo, e) la flor radar y f) la jarra.
 - `design.ts`: Como se describe un diseno de la antiaerea (T-118): sus piezas pintadas y donde va cada una en cada momento (`AntiairDesign`), sin Phaser.
-- `flytrap.ts`: La antiaerea del juego (T-118, propuesta d, "El cepo"), el atrapamoscas: una atrapamoscas abierta hacia el cielo como una almeja, que dispara las espinas de su borde.
+- `flytrap.ts`: La antiaerea del juego (T-118, propuesta d, "El cepo"), la dionea: una dionea abierta hacia el cielo como una almeja, que dispara las espinas de su borde.
 - `jetView.ts`: Lo que lanza la antiaerea (T-118, `JetView`): una rafaga de espinas que sale del cepo, se abre un poco, sigue a su blanco y rebota al dar.
 - `kit.ts`: Lo que comparten las propuestas nuevas de la antiaerea (T-118): la cara que mira al cielo, las hojas de la base y los tallos.
 - `pitcher.ts`: Propuesta f) de la antiaerea (T-118), "La jarra": una planta jarro, tambien carnivora, panzuda y con tapa, que escupe su jugo pegajoso al cielo.
@@ -674,7 +674,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `ClaudeLogo.tsx`: Logo de Claude para los creditos (T-011): la chispa de rayos redondeados en su color terracota, dibujada con codigo como el resto del arte del juego (ADR-0004).
 - `Credits.tsx`: Creditos (T-011, I-09): autor, desarrollo con Claude (con su logo), estetica inspirada en Plants vs.
 - `DefeatScreen.tsx`: Pantalla de derrota (ADR-0007, `DefeatScreen`): una superposicion como el menu de pausa con "Jugar otra vez" y "Volver al Invernadero", la historia de Creeper si gano el (T-008) y las semillas que se lleva (T-020) con su saldo nuevo.
-- `FlytrapIcon.tsx`: El atrapamoscas en miniatura (T-118, `FlytrapIcon`) para su carta, su panel y los dibujos del tour: el cepo abierto hacia el cielo, con sus espinas, que se cierra de golpe y las suelta.
+- `FlytrapIcon.tsx`: La dionea en miniatura (T-118, `FlytrapIcon`) para su carta, su panel y los dibujos del tour: el cepo abierto hacia el cielo, con sus espinas, que se cierra de golpe y las suelta.
 - `FriendsHelp.tsx`: La ayuda de Patty y Boxer en la pantalla de derrota (0.30.3, `FriendsHelp`): Boxer dice que estan preocupados y Patty, que le van a ayudar, con lo que regalan.
 - `GameCanvas.tsx`: Monta el juego a pantalla completa.
 - `GearIcon.tsx`: Icono de los engranajes (T-073): una rueda dentada de acero azulado, el azul vaquero del peto de Ada, con su agujero.

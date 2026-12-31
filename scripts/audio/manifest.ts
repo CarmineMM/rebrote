@@ -230,7 +230,7 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   thornShot: {
-    about: 'El atrapamoscas se cierra y suelta sus espinas (T-118): el chasquido del cepo y tres silbidos cortos (dos variantes)',
+    about: 'La dionea se cierra y suelta sus espinas (T-118): el chasquido del cepo y tres silbidos cortos (dos variantes)',
     pick: [
       [impact('impactWood_light_002', { rate: 1.25 }), rpg('knifeSlice', { delayMs: 25, rate: 1.7, lengthMs: 190, fadeOutMs: 110, gainDb: -5 }), impact('footstep_grass_003', { delayMs: 10, lengthMs: 150, fadeOutMs: 90, gainDb: -9 })],
       [impact('impactWood_light_004', { rate: 1.15 }), rpg('knifeSlice2', { delayMs: 25, rate: 1.6, lengthMs: 190, fadeOutMs: 110, gainDb: -5 }), impact('footstep_grass_001', { delayMs: 10, lengthMs: 150, fadeOutMs: 90, gainDb: -9 })],

@@ -323,8 +323,6 @@
 /* La antiaerea (T-118): verde de hoja con el borde amarillo, como los carriles que cubre. El cepo se cierra de vez en cuando y suelta las espinas. */
 .card-antiair { border-color: #ffe14a; background: linear-gradient(180deg, #3f7a34 0%, #24502a 100%); box-shadow: 0 4px 0 #14301a, 0 6px 12px rgba(0, 0, 0, 0.3); }
 .card-antiair[aria-pressed='true'] { box-shadow: 0 4px 0 #14301a, 0 0 0 3px rgba(255, 225, 74, 0.45), 0 0 18px rgba(255, 225, 74, 0.55); }
-/* "Atrapamoscas" es el nombre mas largo de la bandeja: algo mas pequeno, para que quepa entero. */
-.card-antiair .card-label { font-size: 0.66rem; letter-spacing: -0.02em; }
 .card-icon-flytrap { position: absolute; inset: 0; display: block; overflow: visible; }
 .card-icon-flytrap-lobe { transform-box: view-box; transform-origin: 50% 58%; animation: flytrap-snap 3s ease-in-out infinite; }
 .card-icon-flytrap-spines { transform-box: view-box; transform-origin: 50% 50%; animation: flytrap-spines 3s ease-out infinite; }

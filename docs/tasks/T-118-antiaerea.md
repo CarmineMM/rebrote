@@ -1,4 +1,4 @@
-# [Plantas] La antiaérea: el atrapamoscas
+# [Plantas] La antiaérea: la dionea
 
 - **Estado:** Completada (30 dic 2026, 0.46.0)
 - **Prioridad:** Alta
@@ -40,7 +40,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 | AE-02 | ¿Se infunde o se fusiona? | **Cerrada: a)** ninguna de las dos. Una cosa nueva cada vez; se puede abrir más adelante | Cerrada | **Carmine (30 dic 2026)** |
 | AE-03 | ¿Tiene nivel? | **Cerrada:** el suyo, aparte del nivel base: del 1 al 10, para siempre, en su propia ficha del Laboratorio de Patty y con semillas. Toda antiaérea sembrada nace con él y en la partida no se sube. (Primero fue "con el nivel base"; Carmine lo cambió el mismo día) | Cerrada | **Carmine (30 dic 2026)** |
 | AE-04 | ¿Tira a los que saltan (Skipper, Creeper, Brain, Melissa)? | **Cerrada: a)** no, solo a los que vuelan. Los brotes 1 a 11 no cambian | Cerrada | **Carmine (30 dic 2026)** |
-| AE-05 | Sus números y su nombre | **Cerrada:** 150 monedas; 1905 de daño en el nivel 1, +20 % por nivel, +50 % en el 5 y +100 % en el 10 (20.478); un tiro cada 1,2 s; 300 de vida. Nombre desde la 0.47.2, propuesto y PROVISIONAL: "Atrapamoscas" y *Flytrap* (antes, "Pepinillo del diablo" y *Squirting cucumber*) | Cerrada | **Carmine (30 dic 2026)** |
+| AE-05 | Sus números y su nombre | **Cerrada:** 150 monedas; 1905 de daño en el nivel 1, +20 % por nivel, +50 % en el 5 y +100 % en el 10 (20.478); un tiro cada 1,2 s; 300 de vida. Nombre: "Dionea" y *Dionaea* (Carmine, 31 dic 2026; antes, "Pepinillo del diablo" y *Squirting cucumber*) | Cerrada | **Carmine (30 dic 2026)** |
 | AE-06 | ¿Cuánto cuesta subirla? | **Cerrada:** 69.000 semillas del 1 al 10: 1000 por el número del nivel, y el doble en el 5 y el 10 (2000 el 2, 10.000 el 5, 20.000 el 10). PROVISIONAL | Cerrada | **Carmine (30 dic 2026)** |
 
 ## 5. Criterios de aceptación
@@ -102,8 +102,8 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 ## 9. Cómo quedó
 
 - **Las reglas,** en `docs/specs/mecanicas/plantas.md`; su ficha y sus precios, en `interfaz-y-progreso.md`; el arte y el sonido, en `docs/guias/graficos/`.
-- **El aspecto (0.47.2)** es la propuesta d), "El cepo": una atrapamoscas que dispara las espinas de su borde. La idea y la elección son de Carmine (31 dic 2026). El pepinillo con el que salió (0.46.0) no le gustó: por su forma se prestaba a dobles sentidos. Está en `src/game/view/antiair/` (`ANTIAIR_LOOK`). No cambió ninguna regla ni número.
-- **Nombre y textos, propuestos y PROVISIONAL:** "Atrapamoscas" y *Flytrap*, porque atrapa lo que vuela y sigue en masculino. Otros: "Cepo" (*Snaptrap*) y "Dionea" (*Dionaea*).
+- **El aspecto (0.47.2)** es la propuesta d), "El cepo": una dionea que dispara las espinas de su borde. La idea y la elección son de Carmine (31 dic 2026). El pepinillo con el que salió (0.46.0) no le gustó: por su forma se prestaba a dobles sentidos. Está en `src/game/view/antiair/` (`ANTIAIR_LOOK`). No cambió ninguna regla ni número.
+- **El nombre (0.47.3)** lo eligió Carmine (31 dic 2026): "Dionea" y *Dionaea*, en femenino. La 0.47.2 salió con el propuesto, "atrapamoscas" (*Flytrap*). En el código, el diseño se sigue llamando `flytrap`.
 - **Las otras dos nuevas,** en `/proposals/antiaerea.html`: e) la flor radar, una pasionaria como antena parabólica, con un estigma por carril, y f) la jarra, una planta jarro que escupe jugo pegajoso. Debajo, las tres del pepinillo, descartadas.
 - **Para más adelante (idea de Carmine):** investigarle una red o un veneno como mejora. Sin diseñar.
 - **Los sonidos** (el chasquido del cepo, los pinchazos y la caída de Dropper, que faltaba de T-117) llevan dos alternativas en `/tests/sonidos.html`, a falta de que Carmine los oiga.

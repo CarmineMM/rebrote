@@ -69,7 +69,7 @@ function hpOf(current: number, max: number): EntityInfo['hp'] {
 /** Lo dormido por Blaster (T-110): lo que le queda, en segundos enteros. */
 function napTags(piece: Plant | Crossbow | Slingshot | Antiair): InfoTag[] {
   const ms = napLeft(piece);
-  return ms > 0 ? [{ text: text().info.tags.napping(formatSeconds(Math.ceil(ms / 1000) * 1000), isSidePiece(piece) && piece.kind !== 'crossbow'), tone: 'alert' }] : [];
+  return ms > 0 ? [{ text: text().info.tags.napping(formatSeconds(Math.ceil(ms / 1000) * 1000), isSidePiece(piece) && piece.kind === 'slingshot'), tone: 'alert' }] : [];
 }
 
 /** La pastilla del impulso de recolocar (T-105): lo que da y lo que le queda, contando solo el ataque. Ninguna sin el. */

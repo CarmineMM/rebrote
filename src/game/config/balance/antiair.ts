@@ -1,5 +1,5 @@
 /**
- * Numeros de la antiaerea (T-118, regla 2): el atrapamoscas de Patty, la planta que solo alcanza a lo que vuela, y lo que cuesta
+ * Numeros de la antiaerea (T-118, regla 2): la dionea de Patty, la planta que solo alcanza a lo que vuela, y lo que cuesta
  * subirla de nivel en su Laboratorio. Todo PROVISIONAL.
  */
 

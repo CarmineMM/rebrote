@@ -1,5 +1,5 @@
 /**
- * La antiaerea (T-118): el atrapamoscas, la planta que solo alcanza a lo que vuela. Que es (`Antiair`), su nivel y su dano, los
+ * La antiaerea (T-118): la dionea, la planta que solo alcanza a lo que vuela. Que es (`Antiair`), su nivel y su dano, los
  * carriles que cubre, a quien apunta (`antiairTarget`) y sus tiros en vuelo (`fireJets`, `flyJets`).
  *
  * Cubre su carril y los de al lado, a todo lo ancho, tambien a lo que ya la paso. Volar no es saltar (`flies`): a Creeper, Brain, Skipper y

@@ -2031,7 +2031,7 @@ export class BoardScene extends Phaser.Scene {
     else if (moved?.kind === 'shooter') this.addPlantView(to, moved, true);
     this.fx.groundRing(screen.x, screen.y, cellWidth, cellWidth * 0.32, LOOK.powerColors.relocate, entityDepth(screen.y) - 0.4, 380, 0.85);
     this.fx.leaves(screen.x, screen.y - cellWidth * 0.4, 6);
-    this.fx.floatText(relocateTexts(before, to, moved?.kind === 'slingshot' || moved?.kind === 'antiair').done, screen.x, screen.y - cellWidth * 1.05, LOOK.fusedText);
+    this.fx.floatText(relocateTexts(before, to, moved?.kind === 'slingshot').done, screen.x, screen.y - cellWidth * 1.05, LOOK.fusedText);
     // Llega curada (T-022): lo que gano sube un poco despues, en verde.
     showHealed(this, this.fx, to, (moved?.hp ?? 0) - (sownAt(before, r.from)?.hp ?? 0));
     this.cancelPower();

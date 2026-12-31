@@ -143,7 +143,7 @@ function cardTitle(t: Dictionary, card: CardId, canInfuse: boolean): string {
 
 /**
  * Dibujo de la carta: la disparadora (un "Brote" en miniatura, en SVG, T-016), una llama o un copo sobre un montoncito
- * de tierra (en CSS), un escudo de corteza con musgo (SVG, T-024), un artilugio (SVG, T-064 y T-111) , el atrapamoscas (SVG, T-118) o el paraguas (SVG, T-119). Tambien en el aviso de desbloqueo (T-009) y en los
+ * de tierra (en CSS), un escudo de corteza con musgo (SVG, T-024), un artilugio (SVG, T-064 y T-111) , la dionea (SVG, T-118) o el paraguas (SVG, T-119). Tambien en el aviso de desbloqueo (T-009) y en los
  * dibujos de los tours (T-013).
  */
 export function CardIcon({ card }: { card: CardId }) {

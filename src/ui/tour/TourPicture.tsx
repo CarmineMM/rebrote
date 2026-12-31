@@ -281,7 +281,7 @@ export function TourPicture({ id, art }: TourPictureProps) {
         </>
       );
       break;
-    // T-118: la carta del atrapamoscas vuela y brota de su monton de tierra.
+    // T-118: la carta de la dionea vuela y brota de su monton de tierra.
     case 'antiairSow':
       scene = (
         <>

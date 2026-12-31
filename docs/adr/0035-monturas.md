@@ -20,7 +20,7 @@ El paraguas de Ada (T-119) va encima de una planta o de un artilugio, sin gastar
 
 Un campo de la pieza, `mount?: Mount` (`{ kind, hp }`), en `src/game/core/mounts.ts`.
 
-- **Lo lleva lo que dispara** (`isFiringPiece`): la disparadora, el atrapamoscas (la antiaérea), la ballesta y el Tirachinas. Uno por pieza.
+- **Lo lleva lo que dispara** (`isFiringPiece`): la disparadora, la dionea (la antiaérea), la ballesta y el Tirachinas. Uno por pieza.
 - **Tiene vida, no golpes.** Cada cosa que cae le quita la suya (`UMBRELLA.weight`). El golpe que lo rompe también lo para entero.
 - **Una sola puerta:** quien suelta algo desde arriba pregunta a `shelter` (o `shelterIn`, en un paso del combate) antes de dañar la casilla. Lo que llega de frente no pregunta.
 - **Los jefes que ocupan casilla rebotan** (`bounceCell`): vuelven a la que dejaron. Si no venían de ninguna, van a la más cercana sin montura, nunca encima de lo que se acaba de salvar.

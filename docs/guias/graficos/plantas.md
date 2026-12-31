@@ -83,13 +83,13 @@ Las referencias a "sección N" son a la numeración de antes de partir la guía 
 - **Sus mejoras (T-113, `slingshotUpgradeArt.ts`).** Cada paso de la horquilla añade latón (`FORK_STEPS`) y cada paso de la liana, vueltas, hojas y al final flores (`VINE_STEPS`). Van en la textura (`SlingshotLook`), así que valen con cualquier elemento, y un test comprueba que toda combinación cabe.
 - **Comparte con la ballesta** `GadgetView` (morder, recolocar, desmontar, dormir) y `GadgetStage`, que los monta en la escena.
 
-### El atrapamoscas, la antiaérea (T-118)
+### La dionea, la antiaérea (T-118)
 - **Un cepo, y que no se confunda con la disparadora:** bajo, ancho y sin cañón, abierto hacia el cielo, con la cara en la valva de delante y nueve espinas en el borde. Elegido por Carmine el 31 dic 2026 (SL-04). **Ningún diseño suyo puede ser más alto que ancho ni estirarse al tirar:** su silueta no se presta a dobles sentidos (hay test).
 - **Cada diseño dice sus piezas y dónde va cada una en cada momento** (`AntiairDesign`, `src/game/view/antiair/design.ts`, puro y con test). El del juego es `ANTIAIR_LOOK` (`catalog.ts`): `flytrap.ts`. La flor radar y la jarra siguen en la galería, y cambiar de una a otra es cambiar esa línea (sus textos y sonidos, aparte).
 - **La vista (`AntiairView`)** pone una imagen por pieza y las coloca en cada fotograma: pintar, solo una vez. Se vence hacia lo que vuela, se cierra de golpe al tirar y se abre mientras recarga; con impulso o A toda marcha se abre más deprisa, para llegar abierto al tiro siguiente.
 - **Las espinas (`JetView`).** Salen tres, las del lado por el que ve a su blanco (`shotSide`), se abren un poco y lo siguen hasta donde esté; al dar rebotan girando. Las que tiró no están en el cepo hasta que le vuelven a salir. El vuelo (`volleyPoint`) es el mismo en el juego y en la galería.
-- **Entero (`ANTIAIR_TEX.whole`):** para la carta en la mano, el fantasma y las fotos. Las demás texturas solo se pintan si la partida lo lleva.
-- **Lo que cubre (`markCover`).** Los carriles, enteros y en amarillo flor, al apuntar con su carta y al elegirlo: ni el verde de "aquí cabe" ni el rojo.
+- **Entera (`ANTIAIR_TEX.whole`):** para la carta en la mano, el fantasma y las fotos. Las demás texturas solo se pintan si la partida la lleva.
+- **Lo que cubre (`markCover`).** Los carriles, enteros y en amarillo flor, al apuntar con su carta y al elegirla: ni el verde de "aquí cabe" ni el rojo.
 - **Comparte con los artilugios** `GadgetView` y `GadgetStage`, pero es una planta: se arranca, no se desmonta.
 - **Carta.** Verde de hoja con el borde amarillo (`.card-antiair`) y un dibujo en SVG (`FlytrapIcon`) que se cierra y suelta las espinas.
 - **Los tres del pepinillo,** descartados, solo en la galería (`src/game/view/cucumber/`).

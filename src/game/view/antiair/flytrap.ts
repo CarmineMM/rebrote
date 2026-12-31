@@ -1,5 +1,5 @@
 /**
- * La antiaerea del juego (T-118, propuesta d, "El cepo"), el atrapamoscas: una atrapamoscas abierta hacia el cielo como una almeja, que dispara las espinas de su borde.
+ * La antiaerea del juego (T-118, propuesta d, "El cepo"), la dionea: una dionea abierta hacia el cielo como una almeja, que dispara las espinas de su borde.
  *
  * Nueve espinas en tres grupos: al tirar salen las del lado de su blanco, el cepo se cierra de golpe y, mientras recarga, se abre y le
  * vuelven a crecer. Verde por fuera y vino, coral y amarillo por dentro, ancha y a ras de suelo: ni tallo largo ni cabeza que muerde. Sin Phaser.

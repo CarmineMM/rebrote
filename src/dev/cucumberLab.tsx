@@ -27,7 +27,7 @@ const LOOKS: Record<AntiairLook, About & { readonly later: string }> = {
   flytrap: {
     letter: 'd',
     name: 'El cepo',
-    about: 'Tu idea tal cual: una planta carnívora que dispara espinas. Una atrapamoscas abierta hacia el cielo. Tiene nueve espinas: salen tres, las del lado de su blanco; el cepo se cierra de golpe y se abre mientras le vuelven a crecer.',
+    about: 'Tu idea tal cual: una planta carnívora que dispara espinas. Una dionea abierta hacia el cielo. Tiene nueve espinas: salen tres, las del lado de su blanco; el cepo se cierra de golpe y se abre mientras le vuelven a crecer.',
     later: 'Red: las espinas llevan un hilo y la voladora queda enredada.',
   },
   radar: {

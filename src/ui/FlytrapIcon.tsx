@@ -1,5 +1,5 @@
 /**
- * El atrapamoscas en miniatura (T-118, `FlytrapIcon`) para su carta, su panel y los dibujos del tour: el cepo abierto hacia el cielo, con sus
+ * La dionea en miniatura (T-118, `FlytrapIcon`) para su carta, su panel y los dibujos del tour: el cepo abierto hacia el cielo, con sus
  * espinas, que se cierra de golpe y las suelta. Con los colores de sus texturas (`view/antiair/flytrap.ts`).
  */
 import { useId } from 'react';

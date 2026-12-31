@@ -283,7 +283,7 @@ export const en: Dictionary = {
 
   hud: {
     cards: 'Cards',
-    cardNames: { shooter: 'Shooter', fire: 'Fire', ice: 'Ice', shield: 'Shield', crossbow: 'Crossbow', slingshot: 'Slingshot', antiair: 'Flytrap', umbrella: 'Umbrella' },
+    cardNames: { shooter: 'Shooter', fire: 'Fire', ice: 'Ice', shield: 'Shield', crossbow: 'Crossbow', slingshot: 'Slingshot', antiair: 'Dionaea', umbrella: 'Umbrella' },
     cardHelp: {
       shooter: 'Plant a shooter',
       fire: 'Fire: on an empty tile, a mine that explodes',
@@ -294,7 +294,7 @@ export const en: Dictionary = {
       shieldInfuse: 'Shield: on an empty tile, a sturdy wall that blocks shots; on a shooter, it infuses it (one shield per barrel)',
       crossbow: 'Crossbow: set it up on an empty tile; its bolt pierces the row',
       slingshot: 'Slingshot: set it up behind something, on an empty tile; its pods fly over everything',
-      antiair: 'Flytrap: plant it on an empty tile; it only hits what flies, in its lane and the two beside it',
+      antiair: 'Dionaea: plant it on an empty tile; it only hits what flies, in its lane and the two beside it',
       umbrella: 'Umbrella: cover a plant or a contraption with it; it stops whatever falls from above',
     },
     iceNoSlow: "Ice doesn't slow anyone here",
@@ -347,7 +347,7 @@ export const en: Dictionary = {
       shield: 'shield|shields|wall|walls|gate',
       crossbow: 'crossbow|crossbows|bolt|bolts',
       slingshot: 'Slingshot',
-      antiair: 'flytrap|flytraps',
+      antiair: 'dionaea|dionaeas',
       umbrella: 'umbrella|umbrellas',
       mine: 'mine|mines',
       not: 'her shield',
@@ -521,7 +521,7 @@ export const en: Dictionary = {
     wallAria: 'Wall',
     crossbow: 'Crossbow',
     slingshot: 'Slingshot',
-    antiair: 'Flytrap',
+    antiair: 'Dionaea',
     antiairStats: (level, damage) => `Level ${level} · Damage ${damage}`,
     antiairOnly: 'It only hits what flies',
     mount: (level, hp, max) => `Umbrella level ${level}: ${hp} of ${max}`,
@@ -591,7 +591,7 @@ export const en: Dictionary = {
       uproot: 'Uproot',
       crossbow: 'Crossbow',
       slingshot: 'Slingshot',
-      antiair: 'Flytrap',
+      antiair: 'Dionaea',
       umbrella: 'Umbrella',
       relocate: 'Replant',
       grenade: 'Grenade',
@@ -656,7 +656,7 @@ export const en: Dictionary = {
         lob: "It lobs over the top, but can't hit what's up close",
       },
       antiair: {
-        sow: 'Plant the flytrap: it only hits what flies!',
+        sow: 'Plant the dionaea: it only hits what flies!',
         lanes: 'It covers its lane and the two beside it',
       },
       umbrella: {
@@ -1104,7 +1104,7 @@ export const en: Dictionary = {
     needsResearch: (level) => `To go past level ${level}, research it at Patty and Ada's table.`,
     upgraded: (level) => `Base level ${level}!`,
     antiair: {
-      name: 'Flytrap',
+      name: 'Dionaea',
       about: 'It has a level of its own: every one you plant in a new game starts at it. It only hits what flies.',
       level: (level, max) => `Level ${level} of ${max}`,
       stats: (damage, time) => `Damage ${damage} · one shot every ${time}`,
@@ -1403,7 +1403,7 @@ export const en: Dictionary = {
     infuseLater: 'Infuse: not yet',
     infuseFrom: (round) => `Infuse: from round ${round}`,
     hasElement: { fire: 'Already has fire', ice: 'Already has ice', shield: 'Already has a shield' },
-    antiairNoInfuse: "The flytrap can't be infused",
+    antiairNoInfuse: "The dionaea can't be infused",
     'no-piece': 'Cover something that shoots',
     covered: 'Its umbrella is intact',
     infuse: (price) => `Infuse: ${price}`,
@@ -1841,7 +1841,7 @@ export const en: Dictionary = {
       note: 'Stops whatever falls from above',
     },
     antiair: {
-      title: 'Flytrap',
+      title: 'Dionaea',
       subtitle: 'Anti-air plant',
       about: 'It snaps shut and fires a volley of thorns that nothing can stop. It only hits what flies: it does nothing to what walks or jumps.',
       rangeValue: 'Its lane and the ones beside it',
