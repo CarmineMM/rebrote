@@ -33,6 +33,7 @@ import { fullLoad, isPayloadList } from './core/flyers';
 import { slingshotMaxHp } from './core/slingshot';
 import { chargesAt, isLevelOf, isPowerId } from './core/powers';
 import { isCaltropsList, isWheelList } from './core/devices';
+import { isFirecrackerList } from './core/firecracker';
 import { fightsAtDoors, isDoorFight } from './core/doorFight';
 import { isDoorList } from './core/doors';
 import { isFeature } from './core/rounds';
@@ -97,8 +98,9 @@ export const SAVE_KEY = 'partida';
  * (`Enemy.load`) y las que caen (`MatchState.payloads`). La 47 (T-128), la vida de mas que da lo investigado a cada pieza (`extraHp`).
  * La 48 (T-118), la antiaerea sembrada (`Antiair`), sus chorros en vuelo (`MatchState.jets`) y su nivel (`Upgrades.antiair`).
  * La 49 (T-119), el paraguas que cubre a cada pieza (`mount`) y su nivel (`Upgrades.umbrella`).
+ * La 50 (T-120), las tracas de Ada encendidas (`MatchState.firecrackers`) y su hueco en el panel.
  */
-export const SAVE_VERSION = 49;
+export const SAVE_VERSION = 50;
 
 export interface SavedGame {
   readonly version: number;
@@ -482,6 +484,7 @@ export function isMatchState(value: unknown): value is MatchState {
     grenades.every(isGrenade) &&
     isWheelList(value.wheels) &&
     isCaltropsList(value.caltrops) &&
+    isFirecrackerList(value.firecrackers) &&
     isNullOr(value.throttle, isThrottle) &&
     isPowers(value.powers) &&
     isBaseLevel(value.baseLevel) &&

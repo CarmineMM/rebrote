@@ -432,6 +432,38 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: variants(impact, 'impactPlate_light', 3),
     alternatives: [impact('impactTin_medium_004', { lengthMs: 200, fadeOutMs: 100 }), rpg('metalClick')],
   },
+  firecrackerLight: {
+    about: 'Ada enciende la traca (T-120): la mecha que chispea y un silbido suave que sube',
+    pick: [hiss(120, 620, -5), sfxr('jumpUp', { gainDb: -11, delayMs: 120, rate: 0.7, lowpassHz: 3200 })],
+    alternatives: [
+      [sfxr('sizzle', { gainDb: -3 }), digital('phaserUp1', { gainDb: -12, delayMs: 90, rate: 0.8, lowpassHz: 2600 })],
+      [rpg('cloth3', { gainDb: -3 }), hiss(260, 700, -3)],
+    ],
+  },
+  firecrackerBurst: {
+    about: 'Revienta la traca (T-120): petardos pequeños, uno detrás de otro',
+    // Diez golpes en medio segundo, cada vez a otra altura: la rafaga de una traca, sin el grave de una bomba.
+    pick: [
+      scifi('explosionCrunch_000', { rate: 1.9, lengthMs: 150, fadeOutMs: 110 }),
+      ...[48, 92, 150, 196, 246, 304, 352, 410, 470].map((delayMs, i) => scifi(`explosionCrunch_00${i % 5}`, { rate: 2.1 + (i % 3) * 0.25, lengthMs: 130, fadeOutMs: 100, delayMs, gainDb: i % 2 ? -4 : -2 })),
+    ],
+    alternatives: [
+      [0, 52, 104, 160, 208, 268, 322, 384, 450].map((delayMs, i) => impact(`impactPlank_medium_00${i % 5}`, { rate: 1.6 + (i % 3) * 0.2, lengthMs: 140, fadeOutMs: 90, delayMs, gainDb: i % 2 ? -3 : 0 })),
+      [sfxr('crackle'), sfxr('crackle', { rate: 1.3, delayMs: 110 }), sfxr('crackle', { rate: 0.9, delayMs: 220, gainDb: -2 }), sfxr('crackle', { rate: 1.15, delayMs: 360, gainDb: -3 }), scifi('explosionCrunch_002', { rate: 1.7, lengthMs: 220, fadeOutMs: 160, gainDb: -3 })],
+    ],
+  },
+  firecrackerSparks: {
+    about: 'Las chispas de la traca llegan al suelo (T-120): una lluvia que chisporrotea y se apaga',
+    // Chasquidos cada vez mas flojos y mas agudos sobre un siseo que se apaga: medio segundo de lluvia.
+    pick: [
+      ...[0, 85, 160, 250, 330, 430].map((delayMs, i) => sfxr('crackle', { rate: 1.3 + (i % 3) * 0.2, delayMs, gainDb: -2 * i })),
+      sfxr('sizzle', { rate: 1.3, delayMs: 20, gainDb: -10 }),
+    ],
+    alternatives: [
+      [sfxr('sizzle'), sfxr('crackle', { rate: 1.5, delayMs: 60, gainDb: -5 })],
+      [hiss(300, 420, -6), ui('glass_001', { rate: 1.3, delayMs: 40, gainDb: -10 }), ui('glass_002', { rate: 1.5, delayMs: 130, gainDb: -12 })],
+    ],
+  },
   mineTick: {
     about: 'Tic de la cuenta atrás de una mina (uno al armarse y otro por segundo)',
     pick: ui('tick_004'),

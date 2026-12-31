@@ -62,6 +62,8 @@ export interface TourCells {
   wheelCell: Cell;
   /** Donde tirar los abrojos (T-081): como el muro de hielo, una casilla con sus tres casillas libres, algo adelantada. */
   caltropsCell: Cell | null;
+  /** Donde lanzar la traca (T-120): como la granada, por delante de las plantas y en el carril del centro. Alcanza las casillas de alrededor. */
+  firecrackerCell: Cell;
 }
 
 /** Columnas preferidas para lanzar la granada o poner el muro de hielo: por delante de las plantas. */
@@ -166,6 +168,7 @@ export function tourCells(state: MatchState): TourCells {
     covered: firstCell(LEFT_TO_RIGHT, (cell) => mountOf(sownAt(state, cell)) !== null),
     wheelCell: { lane: lanesFromCenter()[0], col: 0 },
     caltropsCell: firstCell(POWER_COLUMNS, (cell) => caltropsCells(cell).every((c) => !caltropsTaken(state, c))),
+    firecrackerCell: { lane: lanesFromCenter()[0], col: POWER_COLUMNS[0] },
   };
 }
 

@@ -11,7 +11,8 @@
  *
  * Desde T-081 el Taller fabrica tambien los ingenios de Ada (la rueda dentada y los abrojos): se pagan con engranajes una vez
  * y para siempre y se llevan al brote como los inventos (`Wallet.carried`, IG-04). Desde 0.31.0 tienen niveles, del 1 al
- * `DEVICES.maxLevel`, que se pagan aqui tambien con engranajes (`upgradeDevice`).
+ * `DEVICES.maxLevel`, que se pagan aqui tambien con engranajes (`upgradeDevice`). La traca (T-120) no se fabrica: se gana hecha, en el
+ * nivel 1 (`giveDevice`), y sale en el Taller desde entonces (`workshopDevices`).
  */
 import { ANTIAIR, CALTROPS, CROSSBOW, DEVICES, GEAR_WHEEL, SLINGSHOT, UMBRELLA, WORKSHOP } from '../config/balance';
 import type { GadgetKind } from './gadgets';
@@ -147,17 +148,33 @@ export interface DeviceWallet {
   readonly research: readonly ResearchId[];
 }
 
-/** Lo que cuesta fabricar el ingenio `id`, en engranajes (IG-06, IG-07). */
-export function devicePrice(id: DeviceId): number {
-  return id === 'gearWheel' ? GEAR_WHEEL.price : CALTROPS.price;
+/** Lo que cuesta fabricar cada ingenio, en engranajes (IG-06, IG-07). La traca, null: no se fabrica, se gana (TK-04). */
+const DEVICE_PRICE: Record<DeviceId, number | null> = { gearWheel: GEAR_WHEEL.price, caltrops: CALTROPS.price, firecracker: null };
+
+export function devicePrice(id: DeviceId): number | null {
+  return DEVICE_PRICE[id];
 }
 
-/** Por que no se puede fabricar un ingenio: ya lo tiene o faltan engranajes. */
-export type BuildBlocker = 'owned' | 'gears';
+/** Los ingenios que ensena el Taller, en su orden: los que se fabrican y, de los que se ganan (la traca, T-120), los que ya tiene. */
+export function workshopDevices(devices: Devices): DeviceId[] {
+  return DEVICE_IDS.filter((id) => devicePrice(id) !== null || devices[id] !== undefined);
+}
+
+/** Por que no se puede fabricar un ingenio: ya lo tiene, no se fabrica (se gana) o faltan engranajes. */
+export type BuildBlocker = 'owned' | 'gift' | 'gears';
 
 export function buildBlocker(wallet: DeviceWallet, id: DeviceId): BuildBlocker | null {
   if (wallet.devices[id] !== undefined) return 'owned';
-  return wallet.gears < devicePrice(id) ? 'gears' : null;
+  const price = devicePrice(id);
+  if (price === null) return 'gift';
+  return wallet.gears < price ? 'gears' : null;
+}
+
+/** El ingenio `id` es del jugador para siempre, en el nivel 1, sin pagar (la traca, T-120). Si cabe, va directo a lo que se lleva. Si ya lo tiene, lo mismo. */
+export function giveDevice<W extends DeviceWallet>(wallet: W, id: DeviceId): W {
+  if (wallet.devices[id] !== undefined) return wallet;
+  const carried = wallet.carried.length < carryLimit(wallet.research) ? inPanelOrder([...wallet.carried, id]) : wallet.carried;
+  return { ...wallet, devices: { ...wallet.devices, [id]: 1 }, carried };
 }
 
 /**
@@ -166,8 +183,7 @@ export function buildBlocker(wallet: DeviceWallet, id: DeviceId): BuildBlocker |
  */
 export function buildDevice<W extends DeviceWallet>(wallet: W, id: DeviceId): W {
   if (buildBlocker(wallet, id) !== null) return wallet;
-  const carried = wallet.carried.length < carryLimit(wallet.research) ? inPanelOrder([...wallet.carried, id]) : wallet.carried;
-  return { ...wallet, gears: wallet.gears - devicePrice(id), devices: { ...wallet.devices, [id]: 1 }, carried };
+  return { ...giveDevice(wallet, id), gears: wallet.gears - (devicePrice(id) ?? 0) };
 }
 
 /** Lo que cuesta subir un ingenio al nivel `level` (del 2 al maximo), en engranajes: igual en todos. */

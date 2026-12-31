@@ -4,7 +4,7 @@ Una task por archivo. El tamaño es orientativo. Aquí solo las abiertas; las ce
 
 | # | Task | Estado | Tamaño | Depende de | Bloqueada por decisión |
 |---|---|---|---|---|---|
-| T-120 | [Taller] La traca de Ada: el ingenio que da arriba y abajo | Pendiente | M | T-117 | TK-03 a TK-05 |
+| T-120 | [Taller] La traca de Ada: el ingenio que da arriba y abajo | En curso | M | T-117 | TK-06 (su aspecto) |
 | T-121 | [Brote] Brote 12, Slammer, en preparación: sus cinco rondas y las monedas de Boxer | Pendiente | M | T-118 y T-119 | SM-01, SM-04, SM-05, SM-10, SM-15 |
 | T-122 | [Invernadero] Las piezas de Slammer, puestas y con candado, y el Tirachinas fuera | Pendiente | M | T-120 y T-121 | PZ-04, PZ-05 |
 | T-123 | [Brote] El jefe del brote 12: Slammer, el picado | Pendiente | L | T-119 y T-121 | SM-11 a SM-13 |

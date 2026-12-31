@@ -35,9 +35,11 @@ export const LOOK = {
    * Poderes (T-021): casilla a la que apunta la granada y su alcance (rojo granada), las del muro de hielo (azul helado) y la
    * disparadora que se puede recolocar (dorada, como la seleccionada). El muro fantasma, mas transparente que la planta.
    */
-  /** Los ingenios de Ada (T-081): el laton de la rueda y la chapa de los abrojos. */
-  powerColors: { grenade: 0xff6a5a, iceWall: 0x9fe0ff, relocate: 0xffe36b, gearWheel: 0xffc23a, caltrops: 0xdfe6ee, fullThrottle: 0xffc93d },
+  /** Los ingenios de Ada (T-081): el laton de la rueda, la chapa de los abrojos y el fuego de la traca (T-120). */
+  powerColors: { grenade: 0xff6a5a, iceWall: 0x9fe0ff, relocate: 0xffe36b, gearWheel: 0xffc23a, caltrops: 0xdfe6ee, firecracker: 0xffc247, fullThrottle: 0xffc93d },
   iceGhostAlpha: 0.45,
+  /** La traca fantasma del apuntado (T-120): es menuda y va entre plantas, asi que se transparenta menos. */
+  firecrackerGhostAlpha: 0.75,
   /** La explosion de la granada sacude la camara algo mas que la mina. */
   grenadeShake: { ms: 240, intensity: 0.0055 },
   /** Casilla de la disparadora seleccionada para subirla de nivel (T-003): dorada, late despacio. */

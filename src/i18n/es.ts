@@ -415,7 +415,7 @@ export const es = {
     powers: {
       label: 'Inventos',
       /** Los inventos de Patty y, desde T-081, los ingenios de Ada. */
-      names: { relocate: 'Recolocar', grenade: 'Granada', iceWall: 'Muro de hielo', gearWheel: 'Rueda dentada', caltrops: 'Abrojos', fullThrottle: 'A toda marcha' },
+      names: { relocate: 'Recolocar', grenade: 'Granada', iceWall: 'Muro de hielo', gearWheel: 'Rueda dentada', caltrops: 'Abrojos', firecracker: 'Traca', fullThrottle: 'A toda marcha' },
       help: {
         /** `boost` (T-105): lo que da el impulso y lo que dura; null antes del nivel 5. */
         relocate: (boost: string | null) => `Recolocar: lleva una disparadora o un artilugio a otra casilla, con la vida llena${boost ? `, e impulsa lo que dispara: ${boost}` : ''}`,
@@ -423,6 +423,8 @@ export const es = {
         iceWall: (blocks: number, time: string) => `Muro de hielo: ${blocks} bloques que cortan el paso durante ${time}`,
         gearWheel: (damage: number) => `Rueda dentada: Ada la echa a rodar por un carril y quita ${damage} a cada enemigo que cruza`,
         caltrops: (dps: number, time: string) => `Abrojos: tres casillas de pinchos que quitan ${dps} por segundo a quien los pisa durante ${time}`,
+        /** La traca (T-120). */
+        firecracker: (damage: number) => `Traca: sube desde una casilla, revienta y cae en chispas. Quita ${damage} arriba y abajo a todo lo que tiene alrededor, y lo que vuela se espanta`,
         /** `effect` (T-106): lo de `research.throttle.effect`, con lo de su nivel. */
         fullThrottle: (effect: string) => `A toda marcha, para todo lo que dispara, también las ballestas. ${effect}`,
       },
@@ -776,6 +778,7 @@ export const es = {
       iceWall: 'Muro de hielo',
       gearWheel: 'Rueda dentada',
       caltrops: 'Abrojos',
+      firecracker: 'Traca',
       fullThrottle: 'A toda marcha',
       cards: 'Tus cartas',
     },
@@ -869,6 +872,9 @@ export const es = {
       },
       caltrops: {
         scatter: 'En el ataque: pinchan a quien los pisa',
+      },
+      firecracker: {
+        light: 'En el ataque: ¡da arriba y abajo a la vez!',
       },
       // T-106: A toda marcha, el poder que se investiga.
       fullThrottle: {
@@ -1248,6 +1254,7 @@ export const es = {
         iceWall: '¡Qué muro tan bonito! ¡Que intenten cruzarlo ahora!',
         gearWheel: '¡Mira cómo rueda! ¡Y sin un solo chip!',
         caltrops: '¡Ja! ¡Que miren dónde pisan! Buen sitio para mis abrojos.',
+        firecracker: '¡Pum, pum, pum! ¡Ni ahí arriba se libran!',
         fullThrottle: '¡Siii, daleee!',
       },
       again: {
@@ -1576,10 +1583,12 @@ export const es = {
       about: {
         gearWheel: 'Ada la echa a rodar por el carril que elijas: pasa por encima de los enemigos y no toca tus plantas.',
         caltrops: 'Estrellas de metal que se tiran en tres casillas: pinchan a quien camina por encima.',
+        firecracker: 'Petardos de papel atados a una cuerda: suben, revientan y caen en chispas. Lo que vuela se espanta y se va.',
       },
       stats: {
         gearWheel: (damage: number) => `${damage} de daño a cada enemigo que cruza`,
         caltrops: (dps: number, time: string) => `${dps} de daño por segundo · duran ${time}`,
+        firecracker: (damage: number, cells: number) => `${damage} de daño a todo en ${cells} casillas, arriba y abajo`,
       },
       build: 'Fabricar',
       built: '¡Listo!',

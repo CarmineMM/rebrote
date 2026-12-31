@@ -17,6 +17,7 @@ export const PRAISE_BY: Readonly<Record<PowerId, readonly [CharacterId, Characte
   iceWall: ['patty'],
   gearWheel: ['ada'],
   caltrops: ['ada'],
+  firecracker: ['ada'],
   fullThrottle: ['patty', 'ada'],
 };
 

@@ -14,6 +14,7 @@ import type { ElementType } from '../../core/plants';
 import { isUnlocked } from '../../core/unlocks';
 import { grenadeAt, iceWallCellsIn, powerLevel } from '../../core/powers';
 import { caltropsCells } from '../../core/devices';
+import { firecrackerCells } from '../../core/firecracker';
 import type { PagePoint, TourArt, TourBoard, TourSpot } from '../../EventBus';
 import { perspective } from '../../view/layout';
 import { plantPlacement } from '../../view/plantView';
@@ -53,7 +54,7 @@ export function tourArtOf(scene: Phaser.Scene, match: MatchState): TourArt {
     spitter: cutout({ kind: 'enemy', enemy: 'spitter', level: 1, enraged: false, hasted: false }),
     worm: cutout({ kind: 'enemy', enemy: 'worm', level: 1, enraged: false, hasted: false }),
   };
-  if (isUnlocked(match, 'antiair')) art.dropper = cutout({ kind: 'enemy', enemy: 'dropper', level: 1, enraged: false, hasted: false });
+  if (isUnlocked(match, 'antiair') || match.powers.some((power) => power.id === 'firecracker')) art.dropper = cutout({ kind: 'enemy', enemy: 'dropper', level: 1, enraged: false, hasted: false });
   // El suelo de los dibujos: el CSS pinta el del jardin; otro escenario manda el suyo (T-054).
   const scenery = sceneryOf(match.outbreak);
   if (scenery.floor.id !== GARDEN_SCENERY.floor.id) art.ground = tourGroundUrl(scenery.floor);
@@ -107,6 +108,11 @@ export function tourBoardOf(match: MatchState, page: TourPage): TourBoard {
   spots.wheelCell = cellSpot(page, cells.wheelCell);
   areas.wheelLane = boardArea(page, 0, BOARD.columns, cells.wheelCell.lane, cells.wheelCell.lane + 1);
   if (cells.caltropsCell) spots.caltropsCells = columnSpot(page, caltropsCells(cells.caltropsCell));
+  // T-120: la traca, el cuadro entero que alcanza.
+  spots.firecrackerCell = cellSpot(page, cells.firecrackerCell);
+  const blast = firecrackerCells(cells.firecrackerCell);
+  const end = blast[blast.length - 1];
+  areas.firecrackerArea = boardArea(page, blast[0].col, end.col + 1, blast[0].lane, end.lane + 1);
   // T-064: la ballesta montada y su carril, por donde vuela el virote.
   if (cells.crossbow) {
     spots.crossbow = plantSpot(page, cells.crossbow);

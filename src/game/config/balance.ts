@@ -15,7 +15,7 @@
  * - `workshop.ts`: los engranajes y el Taller de Ada (T-073).
  * - `refuge.ts`: el Refugio (T-075): supervivientes, sitio, puestos, oficios y semillero; desde T-076, encontrar gente,
  *   los exploradores y el regalo de quien se va a otro refugio.
- * - `devices.ts`: los ingenios de Ada (T-081): la rueda dentada y los abrojos.
+ * - `devices.ts`: los ingenios de Ada (T-081): la rueda dentada, los abrojos y la traca (T-120).
  */
 export * from './balance/match';
 export * from './balance/plants';

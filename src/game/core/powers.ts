@@ -11,9 +11,9 @@
  * cargas, la granada hace mas dano y alcanza mas, y el muro aguanta mas y es mas largo (`relocateAt`, `grenadeAt`,
  * `iceWallAt`). La partida lleva el nivel de cada poder en su hueco (`PowerSlot.level`).
  *
- * Desde T-081 el panel lleva tambien los ingenios de Ada (`DeviceId`: la rueda dentada y los abrojos), que se fabrican con
+ * Desde T-081 el panel lleva tambien los ingenios de Ada (`DeviceId`: la rueda dentada, los abrojos y la traca, T-120), que se fabrican con
  * engranajes, tienen niveles (0.31.0) y comparten con los inventos los huecos de lo que se lleva (IG-04). Sus reglas estan
- * en `devices.ts`; aqui, lo comun: que se llevan, sus cargas y cuando se pueden usar. Y desde T-106, A toda marcha
+ * en `devices.ts` y `firecracker.ts`; aqui, lo comun: que se llevan, sus cargas y cuando se pueden usar. Y desde T-106, A toda marcha
  * (`ResearchedId`), que se investiga en la mesa; sus reglas, en `throttle.ts`.
  */
 import { BOARD, DEVICES, FULL_THROTTLE, GRENADE, ICE_WALL, POWER_LEVELS, POWERS, RELOCATE } from '../config/balance';
@@ -33,8 +33,8 @@ import type { IceBlock, MatchState, Sown } from './match';
 /** Los inventos de Patty (T-021): se fabrican con semillas en su Laboratorio y tienen niveles (T-022). */
 export type InventionId = 'relocate' | 'grenade' | 'iceWall';
 
-/** Los ingenios de Ada (T-081): se fabrican con engranajes en su Taller y, desde 0.31.0, tienen niveles (`DEVICES.maxLevel`). */
-export type DeviceId = 'gearWheel' | 'caltrops';
+/** Los ingenios de Ada (T-081): se fabrican con engranajes en su Taller (la traca se gana, T-120) y, desde 0.31.0, tienen niveles (`DEVICES.maxLevel`). */
+export type DeviceId = 'gearWheel' | 'caltrops' | 'firecracker';
 
 /** El que se investiga en la mesa de Patty y Ada (T-106), con semillas y engranajes: A toda marcha (`throttle.ts`). */
 export type ResearchedId = 'fullThrottle';
@@ -46,7 +46,7 @@ export type PowerId = InventionId | DeviceId | ResearchedId;
 export const INVENTION_IDS: readonly InventionId[] = ['relocate', 'grenade', 'iceWall'];
 
 /** Los ingenios, en el orden del panel y del Taller. */
-export const DEVICE_IDS: readonly DeviceId[] = ['gearWheel', 'caltrops'];
+export const DEVICE_IDS: readonly DeviceId[] = ['gearWheel', 'caltrops', 'firecracker'];
 
 /** Todos, en el orden del panel: primero los inventos, luego los ingenios y, al final, A toda marcha. */
 export const POWER_IDS: readonly PowerId[] = [...INVENTION_IDS, ...DEVICE_IDS, 'fullThrottle'];
@@ -171,7 +171,7 @@ export function loadoutSlots(loadout: readonly CarriedPower[] = []): PowerSlot[]
 }
 
 /**
- * Poderes de la direccion, en desarrollo (`?poderes=granada,muro:10`; los ingenios, `rueda` y `abrojos`; A toda marcha, `marcha`): asi se prueba una partida con otros poderes, con
+ * Poderes de la direccion, en desarrollo (`?poderes=granada,muro:10`; los ingenios, `rueda`, `abrojos` y `traca`; A toda marcha, `marcha`): asi se prueba una partida con otros poderes, con
  * otro nivel (tras dos puntos; sin el, el 1) o sin ninguno (`?poderes=` vacio). Null si no viene: la partida trae los
  * elegidos antes del brote. Lo que no se entiende se ignora; un nivel que no existe cuenta como el 1.
  */
@@ -188,6 +188,8 @@ const PARAM_NAMES: Readonly<Record<string, PowerId>> = {
   gearwheel: 'gearWheel',
   abrojos: 'caltrops',
   caltrops: 'caltrops',
+  traca: 'firecracker',
+  firecracker: 'firecracker',
   marcha: 'fullThrottle',
   throttle: 'fullThrottle',
 };

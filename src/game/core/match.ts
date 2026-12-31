@@ -41,6 +41,7 @@ import { createSlingshot, infusedSlingshot, type Slingshot } from './slingshot';
 import { isMolten } from './smelter';
 import { isDoorOpen } from './doors';
 import { caltropsAt, type Caltrops, type GearWheel } from './devices';
+import type { Firecracker } from './firecracker';
 import { statueBlocks } from './statue';
 import { extraHpOf, mineFullHp, plantFullHp, wallFullHp } from './sownHp';
 
@@ -159,6 +160,8 @@ export interface MatchState {
    * monta ni se recoloca mientras estan.
    */
   readonly caltrops: readonly Caltrops[];
+  /** Tracas de Ada encendidas (T-120): suben, revientan y caen en chispas. No ocupan su casilla. */
+  readonly firecrackers: readonly Firecracker[];
   /** A toda marcha (T-106): lo que da a todo lo que dispara y lo que le queda. Null si no esta en marcha. */
   readonly throttle: Throttle | null;
   /** Poderes que lleva la partida, en el orden del panel, con sus cargas (T-021). Vacio: sin panel. */
@@ -271,6 +274,7 @@ export function createMatch(
     grenades: [],
     wheels: [],
     caltrops: [],
+    firecrackers: [],
     throttle: null,
     powers: loadoutSlots(loadout),
     baseLevel,

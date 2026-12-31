@@ -382,7 +382,7 @@ export class BoardScene extends Phaser.Scene {
     // T-056 y T-065: el jefe que espera en el tablero y su casilla marcada (si se carga en la preparacion, ya esta).
     this.sleepers = SleeperStage.create(this, this.fx, () => this.wormViews, this.match);
     this.bossStages = BossStages.create(this, this.fx, () => this.wormViews, this.match, (enemy, emerge = true) => this.addWormView(enemy, emerge), () => this.omen, (cell) => this.sownHurt(cell), (cell) => this.firingView(cell), (cell) => this.showEvent({ type: 'plantDestroyed', cell }));
-    this.devices = DeviceStage.create(this, this.fx, this.match);
+    this.devices = DeviceStage.create(this, this.fx, this.match, () => this.wormViews);
     this.boosts = new BoostStage(this, this.fx, this.match);
 
     this.bindPointer();
@@ -1865,7 +1865,7 @@ export class BoardScene extends Phaser.Scene {
    * Con un poder elegido, lo que pasara al tocar la casilla bajo el puntero:
    * - Granada: la casilla y su alcance en el suelo (mayor que el de la mina) y la granada fantasma. Puede caer junto a una planta.
    * - Muro de hielo: sus tres casillas en azul helado con los bloques fantasma; las ocupadas, en rojo, y "Hay algo en medio".
-   * - Los ingenios de Ada (T-081, `DeviceStage.aim`): el carril de la rueda o las tres casillas de los abrojos. A toda marcha (T-106, `BoostStage.aim`): todo lo que dispara.
+   * - Los ingenios de Ada (T-081, `DeviceStage.aim`): el carril de la rueda, las tres casillas de los abrojos o el cuadro de la traca (T-120). A toda marcha (T-106, `BoostStage.aim`): todo lo que dispara.
    * - Recolocar: la disparadora bajo el puntero en dorado (con una en la mano, lo marca su vista).
    */
   private refreshPowerHighlight(): void {
@@ -1899,7 +1899,7 @@ export class BoardScene extends Phaser.Scene {
     else if (this.power && this.power !== 'relocate') this.tryDevice(this.power, cell);
   }
 
-  /** Usa el ingenio `id` apuntando a `cell` si se puede (`DeviceStage.use`): la rueda echa a rodar o caen los abrojos. O A toda marcha, que no apunta. La rueda suena desde donde sale, a la izquierda; lo demas, donde se toca. */
+  /** Usa el ingenio `id` apuntando a `cell` si se puede (`DeviceStage.use`): la rueda echa a rodar, caen los abrojos o sube la traca (T-120). O A toda marcha, que no apunta. La rueda suena desde donde sale, a la izquierda; lo demas, donde se toca. */
   private tryDevice(id: DeviceId | 'fullThrottle', cell: Cell): void {
     const used = this.end.over ? null : id === 'fullThrottle' ? this.boosts?.use(this.match) : this.devices?.use(this.match, id, cell);
     if (!used) return;

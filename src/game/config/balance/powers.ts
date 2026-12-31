@@ -21,9 +21,9 @@ export const POWERS = {
   maxCarried: 2,
   /**
    * Si se puede usar en la preparacion (O-07): solo recolocar; la granada y el muro, en el ataque. Los ingenios de Ada
-   * (T-081), la rueda dentada y los abrojos, y A toda marcha (T-106), tambien solo en el ataque.
+   * (T-081), la rueda dentada, los abrojos y la traca (T-120), y A toda marcha (T-106), tambien solo en el ataque.
    */
-  usableInPrep: { relocate: true, grenade: false, iceWall: false, gearWheel: false, caltrops: false, fullThrottle: false },
+  usableInPrep: { relocate: true, grenade: false, iceWall: false, gearWheel: false, caltrops: false, firecracker: false, fullThrottle: false },
 } as const;
 
 /**

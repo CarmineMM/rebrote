@@ -94,6 +94,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 - **Las cinco varillas** son los cinco golpes que aguanta (PG-02, T-119). Si cambia el número, cambian las dos frases.
 - **"Los cuatro"** son el jugador, Boxer, Patty y Ada.
 - **Jugadores que ya vencieron a Slammer en `develop`** antes de esta task: reciben la traca y ven "La fiesta" al entrar al Invernadero.
+- **Regalarla ya existe:** `giveDevice` (`core/workshop.ts`, T-120) la da en el nivel 1 y, si cabe, la pone en lo que se lleva; si ya la tiene, no hace nada.
 - **La traca prestada y la regalada** son la misma: no puede salir dos veces en el panel.
 
 ## 7. Objetivo final con ejemplos

@@ -148,3 +148,22 @@ Decisiones IG-01 (15 dic 2026) e IG-02 a IG-09 cerradas por Carmine el 17 dic 20
 - **Sonido:** echar a rodar la rueda (`wheelRoll`), cada golpe (`wheelHit`), tirar los abrojos (`caltropsDrop`) y cada enemigo que empieza a pisarlos (`caltropsStep`); fabricarlos en el Taller suena como mejorar (`buildCue`).
 - **Tours:** uno por ingenio (`gearWheel` y `caltrops`), en la primera preparación en que se llevan, como los inventos: el carril o las tres casillas, el gesto y "Siguiente", porque en la preparación no se pueden usar.
 - **En la simulación** (17 dic 2026, `npm run sim`, "los ingenios de Ada en los brotes 1 a 7"): el bot de referencia de cada brote, sin y con los dos (rueda al carril con 4 o más enemigos o al del jefe; abrojos delante de un Brick o de un grupo de 5), en el nivel 1. El 25 dic 2026 (0.36.0) ayudan un poco: Creeper, de 8 a 10 de 10; Elk Cloner, de 7 a 9; los demás, igual. Lo que hacen en el nivel 5 no lo mide la simulación. Si los abrojos resultan la respuesta a todo lo lento, se baja su daño por segundo.
+
+### La traca de Ada (T-120)
+
+El tercer ingenio, y el primero que alcanza a lo que vuela. Una ristra de petardos de papel que se enciende en una casilla, sube, revienta y cae en chispas. En inglés, *Firecracker string*. Hoy el jugador no la consigue: será el premio de vencer a Slammer (T-125). En desarrollo, `?traca=N` y `?poderes=traca:N`.
+
+| Nivel | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Daño a cada enemigo (PROVISIONAL, TK-03) | 300 | 540 | 972 | 1750 | 4899 |
+| Subir a ese nivel, en engranajes | Regalada | 30 | 50 | 80 | 120 |
+
+- **Se lanza** desde el panel izquierdo, solo en el ataque, a cualquier casilla, también encima de algo sembrado: no lo toca ni ocupa su sitio. 1 carga por partida.
+- **Alcanza 3 × 3** alrededor de la casilla, solo dentro del jardín: 4 casillas en una esquina.
+- **A los 0,8 s revienta arriba** y da a lo que vuela y a quien está en pleno salto (TK-05). **A los 1,2 s caen las chispas** y dan a todo lo demás, también a ocultos y a jefes. A cada enemigo le da una vez.
+- **Espanta a lo que vuela** (TK-02): lo que sigue vivo tras el golpe se va por arriba sin soltar lo que le quedaba, sin dar monedas ni quitar vidas. Lo que ya soltó, cae. La que muere por el daño sí da su moneda. Por eso sirve en el nivel 1 contra tropas de cualquier nivel.
+- **No da** a quien está bajo tierra, entre puerta y puerta o tras una azotea (`isSheltered`) y no descubre a Brain, como los otros ingenios.
+- **No se fabrica** (TK-04): Ada la regala hecha, en el nivel 1 (`giveDevice`). Su hoja sale en el Taller desde que es del jugador y ahí se mejora.
+- **En el código:** `core/firecracker.ts` y `FIRECRACKER` (`balance/devices.ts`). Eventos `firecrackerBurst`, `firecrackerSparks` y `flewOff` con `scared`.
+- **Sonido:** encenderla (`firecrackerLight`), el reventón (`firecrackerBurst`) y las chispas (`firecrackerSparks`).
+- **En la simulación** no la usa ningún bot.

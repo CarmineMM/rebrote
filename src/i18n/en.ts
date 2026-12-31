@@ -314,13 +314,14 @@ export const en: Dictionary = {
     },
     powers: {
       label: 'Gadgets',
-      names: { relocate: 'Replant', grenade: 'Grenade', iceWall: 'Ice wall', gearWheel: 'Cogwheel', caltrops: 'Caltrops', fullThrottle: 'Full Throttle' },
+      names: { relocate: 'Replant', grenade: 'Grenade', iceWall: 'Ice wall', gearWheel: 'Cogwheel', caltrops: 'Caltrops', firecracker: 'Firecracker string', fullThrottle: 'Full Throttle' },
       help: {
         relocate: (boost) => `Replant: move a shooter or a contraption to another tile, at full health${boost ? `, and boost whatever shoots: ${boost}` : ''}`,
         grenade: (countdown) => `Grenade: throw it at a tile; it explodes after ${countdown} and hurts everything around`,
         iceWall: (blocks, time) => `Ice wall: ${blocks} blocks that cut off the way for ${time}`,
         gearWheel: (damage) => `Cogwheel: Ada rolls it down a lane and it deals ${damage} to every enemy it crosses`,
         caltrops: (dps, time) => `Caltrops: three tiles of spikes that deal ${dps} per second to whoever steps on them for ${time}`,
+        firecracker: (damage) => `Firecracker string: it climbs from a tile, bursts and rains down as sparks. It deals ${damage} above and below to everything around it, and whatever flies gets scared off`,
         fullThrottle: (effect) => `Full Throttle, for everything that shoots, crossbows too. ${effect}`,
       },
       level: (level) => `Level ${level}`,
@@ -598,6 +599,7 @@ export const en: Dictionary = {
       iceWall: 'Ice wall',
       gearWheel: 'Cogwheel',
       caltrops: 'Caltrops',
+      firecracker: 'Firecracker string',
       fullThrottle: 'Full Throttle',
       cards: 'Your cards',
     },
@@ -678,6 +680,9 @@ export const en: Dictionary = {
       },
       caltrops: {
         scatter: 'In the attack: they prick whoever steps on them',
+      },
+      firecracker: {
+        light: 'In the attack: it hits above and below at once!',
       },
       fullThrottle: {
         go: 'In the attack: they all hit harder and faster!',
@@ -951,6 +956,7 @@ export const en: Dictionary = {
         iceWall: 'What a lovely wall! Let them try to cross it now!',
         gearWheel: 'Look at it roll! And not a single chip!',
         caltrops: 'Ha! Watch your step! Great spot for my caltrops.',
+        firecracker: 'Pop, pop, pop! Not even up there are they safe!',
         fullThrottle: 'Yesss, go go go!',
       },
       again: {
@@ -1223,10 +1229,12 @@ export const en: Dictionary = {
       about: {
         gearWheel: 'Ada rolls it down the lane you pick: it runs over the enemies and leaves your plants alone.',
         caltrops: 'Bent tin stars scattered on three tiles: they prick whoever walks over them.',
+        firecracker: 'Paper firecrackers tied to a rope: they climb, burst and rain down as sparks. Whatever flies gets scared off.',
       },
       stats: {
         gearWheel: (damage) => `${damage} damage to every enemy it crosses`,
         caltrops: (dps, time) => `${dps} damage per second · last ${time}`,
+        firecracker: (damage, cells) => `${damage} damage to everything on ${cells} tiles, above and below`,
       },
       build: 'Build',
       built: 'Done!',

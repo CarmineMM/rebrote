@@ -30,6 +30,7 @@ import { stepSnipe } from './snipe';
 import { fallPayloads, fullLoad, stepFlyer, type Payload } from './flyers';
 import { isAirborne, isOutOfReach } from './reach';
 import { rollWheels, wearCaltrops } from './devices';
+import { burnFirecrackers } from './firecracker';
 import { wearThrottle } from './throttle';
 import { meltIce } from './powers';
 import { boostedDamage, boostedRate, wearBoost } from './boost';
@@ -773,6 +774,9 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
     blastGrenade(grenade, enemies, events, fall, blasted);
   }
 
+  // La traca de Ada (T-120): arriba al reventar, abajo al caer las chispas. La que vuela y se espanta sale de `enemies`.
+  const firecrackers = burnFirecrackers(state.firecrackers, enemies, dtMs, events, fall);
+
   // Balas: dan al primer enemigo que encuentran en su carril o desaparecen al salir del tablero.
   const bullets: Bullet[] = [];
   for (const bullet of state.bullets) {
@@ -883,7 +887,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   pods.push(...launchPods(state, plants, alive, dtMs, newId, events));
   jets.push(...fireJets(state, plants, alive, dtMs, newId, events));
   const round = toppled ? cutRound(state) : laySilhouettes(state.round, down);
-  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, pods, jets, spits: [...spits, ...launched], payloads, verses: flying, grenades, wheels, caltrops, throttle: wearThrottle(state, dtMs), overload, nextId, round };
+  return { ...state, lives, plants, slag, enemies: alive, bullets, bolts, pods, jets, spits: [...spits, ...launched], payloads, verses: flying, grenades, wheels, caltrops, firecrackers, throttle: wearThrottle(state, dtMs), overload, nextId, round };
 }
 
 /**

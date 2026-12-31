@@ -42,7 +42,7 @@ import { SpeedButton } from './ui/SpeedButton';
 import { useHudFit } from './ui/useHudFit';
 import { useKeyboardArea } from './ui/useKeyboardArea';
 import { useLabActions } from './ui/useLabActions';
-import { DEV_OUTBREAK, DEV_REFUGE, cardsOf, newMatchKit } from './ui/matchKit';
+import { DEV_FIRECRACKER, DEV_OUTBREAK, DEV_REFUGE, cardsOf, newMatchKit } from './ui/matchKit';
 import { useMatchHud } from './ui/useMatchHud';
 import { useNeedsLandscape } from './ui/useLandscapeOnly';
 import { useUpdateWhenIdle } from './ui/usePwa';
@@ -262,7 +262,9 @@ export function App() {
   const refreshPlayer = useCallback(() => {
     setPlayerList(profiles.read());
     setSaved(readSave());
-    setProgress(DEV_REFUGE ? playerProgress.devRefuge(DEV_REFUGE) : playerProgress.read());
+    if (DEV_REFUGE) playerProgress.devRefuge(DEV_REFUGE);
+    if (DEV_FIRECRACKER) playerProgress.devFirecracker(DEV_FIRECRACKER);
+    setProgress(playerProgress.read());
   }, []);
 
   // Al volver al menu (o al abrirlo), "Continuar" mira lo que hay guardado, y el Invernadero, el progreso (un jefe recien

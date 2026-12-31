@@ -213,6 +213,10 @@ export type SfxId =
   | 'wheelHit'
   | 'caltropsDrop'
   | 'caltropsStep'
+  // La traca (T-120): se enciende y sube, revienta arriba y sus chispas llegan al suelo
+  | 'firecrackerLight'
+  | 'firecrackerBurst'
+  | 'firecrackerSparks'
   // Tienda (T-022): comprar un poder y mejorarlo
   | 'purchase'
   | 'powerUpgrade'
@@ -519,6 +523,10 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   caltropsDrop: world(0.65, 1, 0, 0.4),
   // Cada enemigo que empieza a pisarlos: flojo, que con una columna de tropas se repite mucho.
   caltropsStep: world(0.28, 2, 150, 1.2, 3),
+  // Una traca por partida: se oye entera. El reventon, por debajo de la granada, que son petardos de papel.
+  firecrackerLight: world(0.55, 1, 0, 0.3),
+  firecrackerBurst: world(0.85, 1, 0, 0.4),
+  firecrackerSparks: world(0.5, 1, 0, 0.4),
   attackStarted: world(0.55, 1, 0, 0),
   roundCleared: world(0.6, 1, 0, 0),
   unlock: ui(0.6),

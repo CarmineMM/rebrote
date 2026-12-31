@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BOARD } from '../config/balance';
 import type { Cell } from '../core/board';
+import { firecrackerCells } from '../core/firecracker';
 import { createMatch, earn, playCard, type CardId, type MatchState } from '../core/match';
 import { lanesFromCenter, tourCells } from './tourSpots';
 
@@ -133,6 +134,8 @@ describe('lo que senala un tour de ayuda (T-013)', () => {
 
     it('la granada y el muro de hielo, algo adelantados en el carril del centro, con las tres casillas libres', () => {
       expect(tourCells(matchAt(0)).grenadeCell).toEqual({ lane: 2, col: 6 });
+      // La traca (T-120), con sus nueve casillas dentro del jardin.
+      expect(firecrackerCells(tourCells(matchAt(0)).firecrackerCell)).toHaveLength(9);
       expect(tourCells(matchAt(0)).iceWallCell).toEqual({ lane: 2, col: 6 });
       const state = sow(matchAt(0), 'shooter', { lane: 3, col: 6 });
       expect(tourCells(state).iceWallCell).toEqual({ lane: 2, col: 5 });

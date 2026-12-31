@@ -32,6 +32,7 @@ export type TourId =
   | 'iceWall'
   | 'gearWheel'
   | 'caltrops'
+  | 'firecracker'
   | 'fullThrottle'
   // T-112: elegir las cartas, en el panel de antes del brote y no en el tablero.
   | 'cards';
@@ -80,6 +81,8 @@ export const TOUR_OF_POWER: Record<PowerId, TourId> = {
   // T-081: los ingenios de Ada, como los inventos.
   gearWheel: 'gearWheel',
   caltrops: 'caltrops',
+  // T-120: la traca, que da Ada hecha.
+  firecracker: 'firecracker',
   // T-106: el poder que se investiga.
   fullThrottle: 'fullThrottle',
 };
@@ -106,6 +109,7 @@ export type HudTarget =
   | 'power-iceWall'
   | 'power-gearWheel'
   | 'power-caltrops'
+  | 'power-firecracker'
   | 'power-fullThrottle'
   // El panel de antes del brote (T-112): la carta de ejemplo que se deja, la que entra y el boton de jugar.
   | 'loadout-out'
@@ -186,6 +190,7 @@ export type PictureId =
   | 'iceWall'
   | 'gearWheel'
   | 'caltrops'
+  | 'firecracker'
   | 'fullThrottle'
   | 'cardOut'
   | 'cardIn'
@@ -408,6 +413,16 @@ export const TOURS: Record<TourId, readonly TourStep[]> = {
       picture: 'caltrops',
     },
   ],
+  // T-120: la traca, con las nueve casillas que alcanza.
+  firecracker: [
+    {
+      id: 'light',
+      spots: [hud('power-firecracker'), area('firecrackerArea')],
+      gesture: { kind: 'drag', from: hud('power-firecracker'), to: spot('firecrackerCell') },
+      doneWhen: null,
+      picture: 'firecracker',
+    },
+  ],
   // T-106: A toda marcha, tambien solo en el ataque. No apunta: vale soltarla en cualquier sitio del jardin.
   fullThrottle: [
     {
@@ -450,6 +465,7 @@ export const TOUR_CARDS: Record<TourId, readonly CardId[]> = {
   iceWall: [],
   gearWheel: [],
   caltrops: [],
+  firecracker: [],
   fullThrottle: [],
   cards: [],
 };

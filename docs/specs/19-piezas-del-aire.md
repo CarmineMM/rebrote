@@ -130,6 +130,10 @@ Un ingenio de Ada: una ristra de petardos que se enciende en una casilla, sube, 
 - **Una carga por partida,** como los otros ingenios.
 - **Prestada en la revancha:** nivel 1 y sin ocupar mochila. Al vencer a Slammer es del jugador.
 - **Vale para quien no lleve la antiaérea** en los brotes que vengan (SL-02).
+- **Regalada y hecha** (TK-04, Carmine, 31 dic 2026): no se fabrica. Su hoja sale en el Taller cuando ya es del jugador.
+- **Da a los que saltan** (TK-05, Carmine, 31 dic 2026), con su daño y sin espantarlos.
+
+Cómo quedó en el juego, en `mecanicas/artilugios.md` ("La traca de Ada").
 
 ## El Tirachinas alcanza a lo que vuela (T-126)
 
@@ -152,4 +156,4 @@ Con estas son 8 cartas para 5 huecos (disparadora, fuego, hielo, escudo, ballest
 
 ## Decisiones
 
-DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es la libélula con un saco de tuercas y sus números son estos), AE-01 a AE-06 en T-118 (cerradas), PG-01 a PG-11 en T-119 (cerradas), TK-01 a TK-05 en T-120 y TI-10 y TI-11 en T-126.
+DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es la libélula con un saco de tuercas y sus números son estos), AE-01 a AE-06 en T-118 (cerradas), PG-01 a PG-11 en T-119 (cerradas), TK-01 a TK-05 en T-120 (cerradas; falta TK-06, su aspecto) y TI-10 y TI-11 en T-126.

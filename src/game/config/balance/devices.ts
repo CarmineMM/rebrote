@@ -1,7 +1,9 @@
 /**
- * Numeros de los ingenios de Ada (T-081, regla 2): la rueda dentada y los abrojos, especiales de un uso que se fabrican con
- * engranajes en el Taller y se lanzan desde el panel izquierdo, como los inventos de Patty. Desde 0.31.0 tienen
- * niveles (`DEVICES`). Todo PROVISIONAL (IG-06 e IG-07): se ajusta con `npm run sim`.
+ * Numeros de los ingenios de Ada (T-081, regla 2): la rueda dentada, los abrojos y la traca (T-120), especiales de un uso que se lanzan desde el
+ * panel izquierdo.
+ *
+ * Los dos primeros se fabrican con engranajes en el Taller; la traca se gana. Desde 0.31.0 tienen niveles (`DEVICES`). Todo PROVISIONAL (IG-06, IG-07
+ * y TK-03): se ajusta con `npm run sim`.
  */
 
 /**
@@ -42,10 +44,26 @@ export const CALTROPS = {
 } as const;
 
 /**
+ * La traca (T-120, TK-01 a TK-05, Carmine, 28 y 31 dic 2026): una ristra de petardos que se enciende en una casilla, sube, revienta y cae en
+ * chispas. Da una vez a todo lo que haya en su cuadro de `span` x `span`: arriba al reventar y abajo al caer las chispas. A lo que vuela,
+ * ademas, lo espanta: se va sin soltar mas. No tiene precio: no se fabrica, se gana al vencer a Slammer (TK-04).
+ */
+export const FIRECRACKER = {
+  /** Dano a cada uno que alcanza, en el nivel 1 (TK-03): la mitad que la granada. PROVISIONAL. */
+  damage: 300,
+  /** Lado del cuadro de casillas que alcanza, con la elegida en el centro. En el borde del jardin, las que queden dentro. */
+  span: 3,
+  /** Desde que se enciende hasta que revienta arriba: da a lo que vuela y a lo que salta. */
+  burstMs: 800,
+  /** Desde que se enciende hasta que las chispas llegan abajo: da a lo que quede, y se acaba. */
+  sparksMs: 1200,
+} as const;
+
+/**
  * Los ingenios (T-081): cuantas cargas trae cada uno a una partida y, desde 0.31.0 (Carmine, 19 dic 2026), sus niveles, los
- * mismos en los dos. Se fabrican en el 1 y se mejoran con engranajes en el Taller hasta `maxLevel`. Desde T-106 (Carmine, 25 dic
+ * mismos en todos. Se fabrican en el 1 y se mejoran con engranajes en el Taller hasta `maxLevel`. Desde T-106 (Carmine, 25 dic
  * 2026) el dano crece sobre el del nivel anterior, como el de las plantas y el virote: la rueda, 675, 1215, 2187, 3937 y 11.022;
- * los abrojos, 40, 72, 130, 233 y 653 por segundo (antes, un 45 % y un 95 % de lo de nivel 1: 2228 y 132 en el 5). Lo que duran
+ * los abrojos, 40, 72, 130, 233 y 653 por segundo, y la traca (T-120), 300, 540, 972, 1750 y 4899 (antes, un 45 % y un 95 % de lo de nivel 1: 2228 y 132 en el 5). Lo que duran
  * los abrojos (T-105) si suma siempre una parte de lo de nivel 1: 65, 94, 124, 153 y 215 s. Las cargas y el alcance no cambian.
  */
 export const DEVICES = {

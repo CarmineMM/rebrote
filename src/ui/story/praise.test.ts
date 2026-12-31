@@ -9,7 +9,7 @@ const t = text('es');
 
 describe('los animos al usar un invento (T-127)', () => {
   it('los celebra quien los hizo: Patty los inventos, Ada los ingenios y las dos A toda marcha', () => {
-    expect(PRAISE_BY).toEqual({ relocate: ['patty'], grenade: ['patty'], iceWall: ['patty'], gearWheel: ['ada'], caltrops: ['ada'], fullThrottle: ['patty', 'ada'] });
+    expect(PRAISE_BY).toEqual({ relocate: ['patty'], grenade: ['patty'], iceWall: ['patty'], gearWheel: ['ada'], caltrops: ['ada'], firecracker: ['ada'], fullThrottle: ['patty', 'ada'] });
     expect(Object.keys(PRAISE_BY).sort()).toEqual([...POWER_IDS].sort());
   });
 

@@ -48,8 +48,8 @@ type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 // ---------------------------------------------------------------------------
 // Niveles (0.31.0)
 
-/** Lo que multiplica el nivel `level` el dano de un ingenio (T-106): los dos crecen igual, sobre el nivel anterior, como las plantas. */
-const damageGrowth = (level: number): number => compoundGrowth(Math.min(level, DEVICES.maxLevel), DEVICES.damagePerLevel, DEVICES.damagePerMilestone);
+/** Lo que multiplica el nivel `level` el dano de un ingenio (T-106): todos crecen igual, sobre el nivel anterior, como las plantas. */
+export const damageGrowth = (level: number): number => compoundGrowth(Math.min(level, DEVICES.maxLevel), DEVICES.damagePerLevel, DEVICES.damagePerMilestone);
 
 /** Lo que quita la rueda dentada de nivel `level` a cada enemigo que cruza (entero). */
 export function wheelDamage(level: number): number {

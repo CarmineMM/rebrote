@@ -48,7 +48,7 @@ import { buyPower, investigate, sanitizeCarried, sanitizeOwned, toggleCarried, u
 import { upgradeAntiair } from './core/antiairLevels';
 import { upgradeUmbrella } from './core/umbrellaLevels';
 import { buySlingshotUpgrade, withoutOrphans } from './core/slingshotUpgrades';
-import { NO_UPGRADES, UPGRADE_IDS, buildDevice, buyUpgrade, sanitizeDevices, sanitizeUpgrades, upgradeDevice, upgradeStep, type SlingshotUpgradeId, type WorkshopUpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
+import { NO_UPGRADES, UPGRADE_IDS, buildDevice, buyUpgrade, giveDevice, sanitizeDevices, sanitizeUpgrades, upgradeDevice, upgradeStep, type SlingshotUpgradeId, type WorkshopUpgradeId, type Upgrades, type WorkshopWallet } from './core/workshop';
 import { profiles } from './profiles';
 import type { SaveStore } from './storage';
 
@@ -517,6 +517,14 @@ export class ProgressKeeper {
     return this.change((progress) => {
       const refuge = refugeWithAtLeast(progress.refuge, count);
       return refuge === progress.refuge ? progress : { ...progress, refuge };
+    });
+  }
+
+  /** Solo en desarrollo (T-120, `?traca=N`): la traca de Ada es del jugador, en el nivel N como poco. Si ya la tiene en ese nivel, no escribe nada. */
+  devFirecracker(level: number): Progress {
+    return this.change((progress) => {
+      const given = giveDevice(progress, 'firecracker');
+      return (given.devices.firecracker ?? 0) >= level ? given : { ...given, devices: { ...given.devices, firecracker: level } };
     });
   }
 

@@ -67,6 +67,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `cucumberLabStage.ts`: Lo que pinta la galeria de la antiaerea para el pepinillo (T-118, `cucumberLab.tsx`): cada una de sus propuestas disparando a una Dropper y sus caras quietas.
 - `deviceLabStage.ts`: Lo que pinta la galeria de artilugios para los ingenios de Ada (T-081, IG-09): las dos propuestas de la rueda dentada y las dos de los abrojos, con los pintores del juego (`deviceArt.ts`), cada una en su vitrina y en un carril del tablero.
 - `doorLabScenes.ts`: Escena de las puertas en el cesped (T-093, PU-06) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
+- `firecrackerLab.tsx`: Galeria de la traca de Ada (T-120): `npm run dev` y abrir `/proposals/traca.html`.
+- `firecrackerLabScenes.ts`: Escena de la traca de Ada (T-120) en la galeria `/proposals/traca.html`: solo con `npm run dev`.
 - `floorLab.tsx`: Galeria de los suelos del tablero (T-050, fase 1): `npm run dev` y abrir `/proposals/suelo.html`.
 - `floorLabScene.ts`: Escena de la galeria de los suelos del tablero (T-050, fase 1): solo con `npm run dev`, en `/proposals/suelo.html`.
 - `flyerLabScenes.ts`: Escenas de Dropper (T-117, DR-03) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
@@ -191,7 +193,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `cityRounds.ts`: Lo comun de los guiones de la ciudad (T-099, T-109): como se escribe una ronda (`street`), los carriles de cada oleada y lo que el Brick va por encima de las demas.
 - `codeRedRounds.ts`: Guion del brote 8, Code Red (T-087; la ronda 8, con el jefe, T-089): sus 8 rondas, la marea, con las oleadas que la forman (`tide`).
 - `creeperRounds.ts`: Guion del brote 1, Creeper (T-007 a T-009, T-047): sus rondas, grupo a grupo.
-- `devices.ts`: Numeros de los ingenios de Ada (T-081, regla 2): la rueda dentada y los abrojos, especiales de un uso que se fabrican con engranajes en el Taller y se lanzan desde el panel izquierdo, como los inventos de Patty.
+- `devices.ts`: Numeros de los ingenios de Ada (T-081, regla 2): la rueda dentada, los abrojos y la traca (T-120), especiales de un uso que se lanzan desde el panel izquierdo.
 - `elkClonerRounds.ts`: Guion del brote 2, Elk Cloner (T-025, T-026): sus rondas, grupo a grupo.
 - `enemies.ts`: Numeros de los enemigos (T-059, regla 2): cada tropa y jefe en `ENEMIES`, el salto y el oculto, la sobrecarga, el tope de enemigos a la vez, los versos, las copias, el nivel de los enemigos y su fuerza.
 - `gadgets.ts`: Numeros de los artilugios (T-064, regla 2): lo que Ada fabrica sin un solo chip y se monta en una casilla.
@@ -228,6 +230,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
 - `enemyStats.ts`: Los tipos de enemigo y sus numeros: medidas, fuerza por nivel, dano, vida y moneda.
 - `finds.ts`: Lo que se encuentra fuera al ganar un brote (T-076): supervivientes y, con los exploradores del Refugio, mas semillas.
+- `firecracker.ts`: La traca de Ada (T-120): el ingenio que da arriba y abajo.
 - `flyers.ts`: Las tropas que vuelan (T-117): cruzan su carril por arriba, sueltan sus cargas sobre lo que dispara y se van.
 - `friendsHelp.ts`: La ayuda de Patty y Boxer (0.30.3): quien pierde `FRIENDS_HELP.losses` veces seguidas el mismo brote, sin haberlo vencido nunca, recibe de ellos semillas y, con el Taller de Ada abierto, engranajes.
 - `gadgets.ts`: Los artilugios (T-064, ADR-0030): lo que Ada fabrica sin un solo chip y se monta en una casilla, como se siembra una planta.
@@ -563,6 +566,13 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `kit.ts`: Piezas del pepinillo del diablo (T-118): medidas, colores y pintores del fruto, sus hojas, su tallo, su flor y la semilla que lanza.
 - `motion.ts`: Como se mueve el pepinillo del diablo (T-118): se estira al soltar el chorro, se queda encogido y se vuelve a llenar mientras recarga (`fruitShape`), se inclina hacia lo que vuela (`leanTo`) y elige con que fruto dispara (`fruitFor`).
 - `textures.ts`: Las texturas del pepinillo del diablo (T-118): lo de detras y lo de delante de la planta, su fruto con cada cara, la planta entera (la carta en la mano, el fantasma y la ficha) y la semilla del chorro.
+
+## src/game/view/firecracker/
+
+- `designs.ts`: Las tres propuestas de la traca de Ada (T-120): la ristra, la girandula y el farolillo.
+- `firecrackerView.ts`: La traca de Ada en el tablero (T-120): `FirecrackerView` la sube desde su casilla con la mecha encendida, la revienta a la altura de lo que vuela y suelta las chispas que caen sobre cada casilla.
+- `kit.ts`: Piezas comunes de la traca de Ada (T-120): el petardo de papel, la cuerda, el lazo, la mecha, el reventon y la chispa que cae.
+- `textures.ts`: Las texturas de la traca de Ada (T-120): las piezas de cada propuesta, lo que comparten (chispa de la mecha, reventon, chispa que cae y confeti) y la traca entera, para apuntar.
 
 ## src/game/view/floors/
 

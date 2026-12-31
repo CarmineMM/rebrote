@@ -408,6 +408,22 @@ export function TourPicture({ id, art }: TourPictureProps) {
         </>
       );
       break;
+    // La traca (T-120): sube, revienta donde vuela Dropper, que se va por arriba, y las chispas caen sobre el gusano.
+    case 'firecracker':
+      scene = (
+        <>
+          <span className="pic-art pic-firecracker">
+            <PowerIcon power="firecracker" />
+          </span>
+          <span className="pic-pop-flower" />
+          {[0, 1, 2].map((i) => (
+            <span key={i} className={`pic-spark is-${'abc'[i]}`} />
+          ))}
+          {art?.dropper && <img className="pic-art pic-dropper is-scared" src={art.dropper} alt="" draggable={false} />}
+          {worm('pic-sparked')}
+        </>
+      );
+      break;
     // A toda marcha (T-106): el girasol de luz se enciende detras de la disparadora, que dispara el doble.
     case 'fullThrottle':
       scene = (

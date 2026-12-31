@@ -577,6 +577,24 @@
   100% { transform: translateX(-150px); }
 }
 
+/* La traca (T-120): sube y revienta en flor; Dropper se va por arriba, y las chispas caen rectas sobre el gusano. */
+.pic-art.pic-firecracker { left: 62px; bottom: 4px; width: 38px; height: 38px; z-index: 2; animation: pic-firecracker 3s ease-out infinite; }
+.pic-firecracker .power-icon { width: 100%; height: 100%; }
+@keyframes pic-firecracker { 0% { opacity: 0; transform: translateY(0) scale(0.7); } 8% { opacity: 1; transform: translateY(0) rotate(-6deg); } 18% { transform: translateY(-14px) rotate(7deg); } 27% { transform: translateY(-32px) rotate(-6deg); } 34% { opacity: 1; transform: translateY(-46px) rotate(0); } 36%, 100% { opacity: 0; transform: translateY(-46px) scale(1.3); } }
+.pic-pop-flower {
+  left: 53px; top: -2px; width: 58px; height: 58px; opacity: 0; z-index: 3; border-radius: 50%; animation: pic-pop-flower 3s ease-out infinite;
+  background: radial-gradient(circle, #fff6cf 0 20%, transparent 21%), repeating-conic-gradient(#f0785e 0 15deg, transparent 15deg 30deg, #f6bd3a 30deg 45deg, transparent 45deg 60deg, #3dbcae 60deg 75deg, transparent 75deg 90deg);
+}
+@keyframes pic-pop-flower { 0%, 34% { opacity: 0; transform: scale(0.2); } 38% { opacity: 1; transform: scale(1) rotate(8deg); } 50% { opacity: 0; transform: scale(1.15) rotate(16deg); } 100% { opacity: 0; } }
+.pic-spark { left: 62px; top: 32px; width: 5px; height: 18px; opacity: 0; z-index: 3; border-radius: 0 0 4px 4px; background: linear-gradient(180deg, rgba(255, 190, 60, 0), #ffb52e 70%, #fff3b0); animation: pic-spark 3s ease-in infinite; }
+.pic-spark.is-b { left: 80px; }
+.pic-spark.is-c { left: 98px; }
+@keyframes pic-spark { 0%, 38% { opacity: 0; transform: none; } 42% { opacity: 1; } 54% { opacity: 1; transform: translateY(44px); } 57%, 100% { opacity: 0; transform: translateY(44px); } }
+.pic-art.pic-dropper.is-scared { right: 34px; bottom: 50px; animation: pic-scared 3s ease-in infinite; }
+@keyframes pic-scared { 0%, 38% { opacity: 1; transform: none; filter: none; } 42% { filter: brightness(1.7); transform: translateY(-3px) rotate(8deg); } 46% { filter: none; } 64%, 90% { opacity: 0; transform: translate(-16px, -58px) rotate(16deg); } 91% { opacity: 0; transform: none; } 100% { opacity: 1; transform: none; filter: none; } }
+.pic-art.pic-sparked { right: 42px; animation: pic-sparked 3s ease-out infinite; }
+@keyframes pic-sparked { 0%, 53% { transform: none; filter: none; } 57% { transform: translateY(2px) scale(1.12, 0.8); filter: brightness(1.7); } 66% { transform: translateY(-2px) scale(0.96, 1.06); filter: none; } 74%, 100% { transform: none; } }
+
 /* Pista de la moneda (G-08): aro dorado, la mano que la toca y un bocadillo pequeno encima (sobre el "+18" de la escena). Sin velo. */
 .coin-hint { position: absolute; z-index: 3; width: 0; height: 0; pointer-events: none; }
 .coin-hint-ring {

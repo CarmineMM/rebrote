@@ -8,6 +8,7 @@ import {
   canImproveDevice,
   devicePrice,
   deviceUpgradeBlocker,
+  giveDevice,
   nextDeviceLevel,
   upgradeDevice,
   sanitizeDevices,
@@ -27,6 +28,7 @@ import {
   upgradeValue,
   workshopTotal,
   type WorkshopWallet,
+  workshopDevices,
 } from './workshop';
 
 /**
@@ -218,6 +220,21 @@ describe('Taller de Ada: los ingenios (T-081)', () => {
     expect(canImproveDevice(devices(30, { gearWheel: 1 }), 'gearWheel')).toBe(true);
     expect(canImproveDevice(devices(GEAR_WHEEL.price), 'gearWheel')).toBe(true);
     expect(canImproveDevice(devices(999, { gearWheel: 5 }), 'gearWheel')).toBe(false);
+  });
+
+  it('la traca no se fabrica: se gana hecha, sin pagar, y sale en el Taller desde entonces (TK-04)', () => {
+    const rich = devices(999, {}, ['grenade']);
+    expect(devicePrice('firecracker')).toBeNull();
+    expect(buildBlocker(rich, 'firecracker')).toBe('gift');
+    expect(buildDevice(rich, 'firecracker')).toBe(rich);
+    expect(canImproveDevice(rich, 'firecracker')).toBe(false);
+    expect(workshopDevices(rich.devices)).toEqual(['gearWheel', 'caltrops']);
+    const given = giveDevice(rich, 'firecracker');
+    expect(given).toEqual({ gears: 999, devices: { firecracker: 1 }, carried: ['grenade', 'firecracker'], research: [] });
+    expect(workshopDevices(given.devices)).toEqual(['gearWheel', 'caltrops', 'firecracker']);
+    expect(giveDevice(given, 'firecracker')).toBe(given);
+    expect(nextDeviceLevel(given, 'firecracker')).toEqual({ level: 2, cost: 30 });
+    expect(giveDevice(devices(0, {}, ['grenade', 'iceWall']), 'firecracker').carried).toEqual(['grenade', 'iceWall']);
   });
 
   it('lo guardado: solo los que existen, con un nivel que existe', () => {

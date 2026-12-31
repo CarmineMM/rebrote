@@ -48,7 +48,7 @@ const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
   { title: 'Las puertas de Nimda (T-093)', ids: ['doorMark', 'doorOpen', 'doorUse', 'doorClose'] },
   { title: 'Code Red, la Marea Roja (T-089)', ids: ['tideWarn', 'tideRise', 'tideFall', 'tideWave', 'codeRedRage', 'codeRedTalk', 'codeRedDefeated'] },
   { title: 'Inmunidad (T-088)', ids: ['resist'] },
-  { title: 'Ingenios de Ada (T-081)', ids: ['wheelRoll', 'wheelHit', 'caltropsDrop', 'caltropsStep'] },
+  { title: 'Ingenios de Ada (T-081, T-120)', ids: ['wheelRoll', 'wheelHit', 'caltropsDrop', 'caltropsStep', 'firecrackerLight', 'firecrackerBurst', 'firecrackerSparks'] },
   { title: 'Chernobyl más duro (T-085)', ids: ['chernobylSpit'] },
   {
     title: 'Chernobyl, el Fundidor (T-080)',

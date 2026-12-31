@@ -254,6 +254,8 @@ Carmine aceptó la rueda dentada el 15 dic 2026 y el 17 dic 2026, con la recomen
 
 Desde 0.31.0 (Carmine, 19 dic 2026) los dos tienen 5 niveles: números en `mecanicas/artilugios.md`. IG-06 a IG-09 (los números de la rueda y los abrojos, sin niveles entonces, y su aspecto: las a), elegidas por Carmine el 17 dic 2026 en `/proposals/artilugios.html`) están en T-081. Simulación en `mecanicas/artilugios.md`.
 
+**La traca (T-120)** es el tercer ingenio y no se fabrica: se gana al vencer a Slammer. Ada la regala hecha, en el nivel 1, y desde entonces su hoja sale junto a las otras dos y se sube con engranajes (30, 50, 80 y 120). Números y reglas en `mecanicas/artilugios.md`.
+
 ## Para más adelante (solo anotado)
 
 - **Modo supervivencia** u otra forma de jugar aparte de la historia. Sería un buen sitio para ganar engranajes y encontrar supervivientes. Sin diseño ni task.

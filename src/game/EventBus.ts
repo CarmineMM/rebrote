@@ -599,9 +599,10 @@ export type TourSpotId =
   | 'grenadeCell'
   | 'grenadeBlast'
   | 'iceWallCells'
-  // Los ingenios de Ada (T-081): una casilla del carril de la rueda y las tres casillas de los abrojos
+  // Los ingenios de Ada (T-081): una casilla del carril de la rueda, las tres casillas de los abrojos y la del centro de la traca (T-120)
   | 'wheelCell'
   | 'caltropsCells'
+  | 'firecrackerCell'
   // La ballesta montada (T-064)
   | 'crossbow'
   // El Tirachinas (T-111): donde montarlo, detras de algo, y el montado.
@@ -615,9 +616,9 @@ export type TourSpotId =
 
 /**
  * Zonas del tablero que un tour ilumina con su contorno (T-013): el carril de una disparadora, el de la ballesta (T-064), el
- * de la rueda dentada (T-081), los tres de la antiaerea (T-118) y el borde por donde se cuelan.
+ * de la rueda dentada (T-081), el cuadro de la traca (T-120), los tres de la antiaerea (T-118) y el borde por donde se cuelan.
  */
-export type TourAreaId = 'shooterLane' | 'crossbowLane' | 'slingshotLane' | 'wheelLane' | 'antiairLanes' | 'exit';
+export type TourAreaId = 'shooterLane' | 'crossbowLane' | 'slingshotLane' | 'wheelLane' | 'firecrackerArea' | 'antiairLanes' | 'exit';
 
 /** Elipse en coordenadas de la pagina: centro y radios. */
 export interface TourSpot {
@@ -661,7 +662,7 @@ export type TourArtKey =
   | 'caltrops';
 /**
  * Los dibujos y, con un escenario de otro suelo (T-054), la franja del suelo de esos dibujos (`tourGroundUrl`): sin ella,
- * la del jardin, que pinta el CSS. `dropper`, solo si la partida puede llevar la antiaerea (T-118).
+ * la del jardin, que pinta el CSS. `dropper`, solo si la partida puede llevar la antiaerea (T-118) o lleva la traca (T-120).
  */
 export type TourArt = Record<TourArtKey, string> & { ground?: string; dropper?: string };
 

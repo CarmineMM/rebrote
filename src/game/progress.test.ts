@@ -726,6 +726,18 @@ describe('progreso permanente: los ingenios de Ada (T-081)', () => {
   const storeWith = (progress: Partial<ReturnType<typeof emptyProgress>>) =>
     memoryStore({ [PROGRESS_KEY]: encodeProgress({ ...emptyProgress(), ...progress }) });
 
+  it('la traca (T-120) no cambia la forma de lo guardado: un perfil de antes carga igual y `?traca=N` se la da', () => {
+    expect(PROGRESS_VERSION).toBe(15);
+    const store = storeWith({ defeated: ['creeper', 'melissa'], gears: 7, devices: { gearWheel: 2 }, carried: ['gearWheel'] });
+    const keeper = keeperOn(store);
+    expect(keeper.read()).toMatchObject({ gears: 7, devices: { gearWheel: 2 }, carried: ['gearWheel'] });
+    keeper.devFirecracker(3);
+    expect(keeperOn(store).read()).toMatchObject({ gears: 7, devices: { gearWheel: 2, firecracker: 3 }, carried: ['gearWheel', 'firecracker'] });
+    const writes = store.writes;
+    keeper.devFirecracker(2);
+    expect(store.writes).toBe(writes);
+  });
+
   it('fabricar descuenta engranajes, queda guardado, va a lo que se lleva si cabe y dos clics cobran una vez', () => {
     const store = storeWith({ defeated: ['creeper', 'melissa'], gears: GEAR_WHEEL.price + 5 });
     const keeper = keeperOn(store);

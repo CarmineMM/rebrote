@@ -1,12 +1,13 @@
 /**
  * Lo que lleva una partida nueva: lo que tiene el jugador en su progreso o, en desarrollo, lo que digan los atajos de la direccion.
  *
- * T-116, antes en `App.tsx`. Los atajos: `?brote=`, `?poderes=`, `?nivelbase=`, `?taller=`, `?tirachinas=`, `?antiaerea=`, `?paraguas=` y `?refugio=`.
+ * T-116, antes en `App.tsx`. Los atajos: `?brote=`, `?poderes=`, `?nivelbase=`, `?taller=`, `?tirachinas=`, `?antiaerea=`, `?paraguas=`, `?refugio=` y `?traca=`.
  */
 import { newMatchCards } from '../game/cardChoice';
 import { antiairFromParam } from '../game/core/antiairLevels';
 import { baseLevelFromParam } from '../game/core/baseLevel';
 import { ownedCards } from '../game/core/cards';
+import { firecrackerFromParam } from '../game/core/firecracker';
 import { outbreakFromParam } from '../game/core/outbreaks';
 import { powersFromParam } from '../game/core/powers';
 import { matchJobs, refugeCountFromParam } from '../game/core/refuge';
@@ -62,6 +63,9 @@ export const cardsOf = (progress: Progress) => {
 
 /** Solo en desarrollo (T-077): con `?refugio=11`, el Refugio del jugador tiene como poco 11 supervivientes (`devRefuge`). */
 export const DEV_REFUGE = import.meta.env.DEV ? refugeCountFromParam(new URLSearchParams(window.location.search).get('refugio')) : null;
+
+/** Solo en desarrollo (T-120): con `?traca=3`, el jugador tiene la traca de Ada en ese nivel como poco, del 1 al 5, sin vencer a Slammer (`devFirecracker`). */
+export const DEV_FIRECRACKER = import.meta.env.DEV ? firecrackerFromParam(new URLSearchParams(window.location.search).get('traca')) : null;
 
 /**
  * Lo que trae del Invernadero una partida nueva: los poderes comprados que el jugador eligio (T-022), el nivel base (T-023), las mejoras del

@@ -9,6 +9,7 @@
 import { useId, type PointerEvent as ReactPointerEvent } from 'react';
 import { GRENADE } from '../game/config/balance';
 import { caltropsDps, caltropsDurationMs, wheelDamage } from '../game/core/devices';
+import { firecrackerDamage } from '../game/core/firecracker';
 import { iceWallAt, relocateAt, type PowerId } from '../game/core/powers';
 import { EventBus, GameEvents, type PagePoint, type PowerInfo } from '../game/EventBus';
 import { fullThrottleAt } from '../game/core/throttle';
@@ -64,9 +65,11 @@ function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean 
           ? help.gearWheel(wheelDamage(level))
           : id === 'caltrops'
             ? help.caltrops(caltropsDps(level), formatSeconds(caltropsDurationMs(level)))
-            : id === 'fullThrottle'
-              ? help.fullThrottle(throttleText(t, level))
-              : help.relocate(boostText(t, level));
+            : id === 'firecracker'
+              ? help.firecracker(firecrackerDamage(level))
+              : id === 'fullThrottle'
+                ? help.fullThrottle(throttleText(t, level))
+                : help.relocate(boostText(t, level));
   // En marcha (A toda marcha, T-106): el boton brilla y cuenta los segundos que quedan, en lugar de las cargas.
   const running = secondsLeft !== null;
   const state = running ? t.hud.powers.running(secondsLeft) : waiting ? t.hud.powers.attackOnly : !usable ? t.hud.powers.noCharges : t.hud.powers.charges(charges);
@@ -138,13 +141,14 @@ function PowerButton({ power, selected }: { power: PowerInfo; selected: boolean 
  * Dibujo de cada poder (T-021), en SVG con los colores de su arte del tablero (`powerArt.ts`): un brote que salta de un
  * monton de tierra a otro (recolocar), la granada con su corona, su anilla y la mecha encendida, y tres bloques de hielo
  * apilados (el muro). Los ingenios de Ada (T-081, `deviceArt.ts`): el engranaje de laton con su lazo coral y tres estrellas
- * de chapa en el suelo. A toda marcha (T-106): un girasol de luz con dos flechas que suben. Tambien en los dibujos de los tours y en el Taller de Ada.
+ * de chapa en el suelo; la traca (T-120), petardos de papel atados a una cuerda con el lazo y la mecha encendida. A toda marcha (T-106): un girasol de luz con dos flechas que suben. Tambien en los dibujos de los tours y en el Taller de Ada.
  */
 export function PowerIcon({ power }: { power: PowerId }) {
   if (power === 'grenade') return <GrenadeIcon />;
   if (power === 'iceWall') return <IceWallIcon />;
   if (power === 'gearWheel') return <GearWheelIcon />;
   if (power === 'caltrops') return <CaltropsIcon />;
+  if (power === 'firecracker') return <FirecrackerIcon />;
   if (power === 'fullThrottle') return <FullThrottleIcon />;
   return <RelocateIcon />;
 }
@@ -244,6 +248,39 @@ function CaltropsIcon() {
         {caltropStar(28, 29.5, 1)}
         {caltropStar(20, 22, 2)}
       </g>
+    </svg>
+  );
+}
+
+/** Los petardos de la traca, por parejas: papel y franja de cada uno. */
+const CRACKERS = [
+  ['#f0785e', '#fff1d6', '#5e1c10'],
+  ['#f6bd3a', '#e8604a', '#5a3806'],
+  ['#3dbcae', '#fff1d6', '#0c423e'],
+  ['#fff0cc', '#3dbcae', '#5a3c14'],
+] as const;
+
+function FirecrackerIcon() {
+  return (
+    <svg className="power-icon" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+      <path d="M20 7 V33 Q20.5 36.4 25 36" fill="none" stroke="#6a4a1a" strokeWidth="3.6" strokeLinecap="round" />
+      <path d="M20 7 V33 Q20.5 36.4 25 36" fill="none" stroke="#e2c48a" strokeWidth="1.8" strokeLinecap="round" />
+      {[0, 1, 2].flatMap((row) =>
+        [-1, 1].map((side) => {
+          const [paper, stripe, line] = CRACKERS[(row * 2 + (side > 0 ? 1 : 0)) % CRACKERS.length];
+          return (
+            <g key={`${row}:${side}`} transform={`translate(${20 + side * 8.6} ${14.6 + row * 7.8}) rotate(${side * -24})`} stroke={line} strokeLinejoin="round">
+              <path d="M-5 -1.4 L-8.4 -3 L-7.4 0 L-8.4 3 L-5 1.4 Z M5 -1.4 L8.4 -3 L7.4 0 L8.4 3 L5 1.4 Z" fill={paper} strokeWidth="1" />
+              <rect x="-5.4" y="-3" width="10.8" height="6" rx="1.8" fill={paper} strokeWidth="1.2" />
+              <path d="M-2.6 -2.3 L-0.8 -2.3 L-2 2.3 L-3.8 2.3 Z M2.4 -2.3 L4.2 -2.3 L3 2.3 L1.2 2.3 Z" fill={stripe} stroke="none" />
+            </g>
+          );
+        }),
+      )}
+      {/* El lazo coral de Ada, arriba, y la chispa de la mecha. */}
+      <path d="M20 6 Q13.4 -0.6 12.6 5.6 Q14.6 10 20 6 Z M20 6 Q26.6 -0.6 27.4 5.6 Q25.4 10 20 6 Z" fill="#f2735a" stroke="#8a3524" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d="M27 30.6 L28.2 34 L31.8 33 L29.8 36 L31.8 39 L28.2 38 L27 39.8 L25.8 38 L22.2 39 L24.2 36 L22.2 33 L25.8 34 Z" fill="#ffb52e" stroke="#9a4a08" strokeWidth="0.9" strokeLinejoin="round" />
+      <circle cx="27" cy="36" r="1.7" fill="#fffbe2" />
     </svg>
   );
 }

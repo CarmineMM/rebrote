@@ -93,7 +93,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 - **Se recoloca la planta con su sombra encima:** falla. Es la forma cara de esquivar.
 - **Una mina en la casilla donde cae rebotado** se arma. Es una buena jugada.
 - **El muro de hielo** no lo empuja.
-- **La traca en pleno picado** lo tumba 5 s (TK-02).
+- **La traca en pleno picado** lo tumba 5 s (TK-02). Hoy `burnFirecrackers` (`core/firecracker.ts`, T-120) espanta a todo lo que `flies`: aquí hay que separar a Slammer, que cae, y a sus copias, que se rompen.
 - **Todo cubierto:** rebota siempre y dura lo que tarde en caer. Cuesta 75 por paraguas y 5 golpes cada uno: no sale gratis.
 - **Copias y furia apenas cambian quién gana.** Si en pantalla son ruido, son lo primero que se quita.
 

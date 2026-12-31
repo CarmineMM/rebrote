@@ -274,6 +274,8 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     // T-081: los ingenios de Ada, con lo que miden.
     gearWheel: { roll: 41 },
     caltrops: { scatter: 38 },
+    // T-120: la traca, con lo que mide.
+    firecracker: { light: 42 },
     // T-106: A toda marcha, con lo que mide.
     fullThrottle: { go: 42 },
     // T-112: elegir las cartas, con lo que mide.
@@ -298,6 +300,7 @@ const LENGTH_BEFORE_T032: Record<Language, Record<TourId, Record<string, number>
     iceWall: { place: 42 },
     gearWheel: { roll: 39 },
     caltrops: { scatter: 47 },
+    firecracker: { light: 47 },
     fullThrottle: { go: 46 },
     cards: { out: 39, in: 35, free: 40 },
   },

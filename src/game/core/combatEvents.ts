@@ -60,8 +60,8 @@ export type CombatEvent =
   | { readonly type: 'payloadLanded'; readonly payloadId: number; readonly cell: Cell; readonly hit: boolean; readonly sheltered?: boolean }
   /** El paraguas de `cell` (T-119) paro algo que caia: `hp`, la vida que le queda; 0, si se rompio. Lo de debajo no recibe nada. */
   | ({ readonly type: 'mountHit' } & MountHit)
-  /** Una que vuela (T-117) se va por arriba: solto la ultima carga o llego al final. Ni quita vidas ni da monedas. */
-  | { readonly type: 'flewOff'; readonly enemyId: number; readonly kind: EnemyKind; readonly at: BoardPoint }
+  /** Una que vuela (T-117) se va por arriba: solto la ultima carga, llego al final o, `scared`, la espanto la traca (T-120). Ni quita vidas ni da monedas. */
+  | { readonly type: 'flewOff'; readonly enemyId: number; readonly kind: EnemyKind; readonly at: BoardPoint; readonly scared?: boolean }
   /** Una disparadora o una mina se quedo sin vida (a mordiscos o a escupitajos). Una mina destruida asi no explota. */
   | { readonly type: 'plantDestroyed'; readonly cell: Cell }
   /**
@@ -119,6 +119,13 @@ export type CombatEvent =
   | { readonly type: 'caltropsStepped'; readonly enemyId: number; readonly cell: Cell }
   /** Los abrojos de `cell` se gastaron o, `molten`, se fundieron con su casilla (Chernobyl, T-080): la casilla queda libre. */
   | { readonly type: 'caltropsGone'; readonly cell: Cell; readonly molten: boolean }
+  /**
+   * La traca de Ada (T-120) revento sobre `cell`: `enemyIds`, a quien dio arriba (lo que vuela y lo que salta). El que cae lleva su `enemyKilled`; la
+   * que se espanta, su `flewOff`.
+   */
+  | { readonly type: 'firecrackerBurst'; readonly firecrackerId: number; readonly cell: Cell; readonly enemyIds: readonly number[] }
+  /** Las chispas de la traca llegaron abajo y se acabo: `enemyIds`, a quien dieron. */
+  | { readonly type: 'firecrackerSparks'; readonly firecrackerId: number; readonly cell: Cell; readonly enemyIds: readonly number[] }
   /** El Skipper (T-038) despega de `from` y caera en `to` (ya en `Enemy.hop`). */
   | { readonly type: 'hopped'; readonly enemyId: number; readonly from: number; readonly to: number }
   /** El Skipper cae en `x`. Si cayo delante de un escudo, empieza a morderlo. */

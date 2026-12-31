@@ -71,8 +71,8 @@ type SeedSound = 'none' | BulletEffect['element'];
 const SHOT_OF: Record<SeedSound, SfxId> = { none: 'shot', fire: 'shotFire', ice: 'shotIce' };
 const HIT_OF: Record<SeedSound, SfxId> = { none: 'hit', fire: 'hitFire', ice: 'hitIce' };
 const INFUSE_OF: Record<ElementType, SfxId> = { fire: 'infuseFire', ice: 'infuseIce', shield: 'infuseShield' };
-/** Usar cada poder (T-021): recolocar, lanzar la granada y poner el muro de hielo; los ingenios (T-081), echar a rodar la rueda y tirar los abrojos. */
-const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grenadeThrow', iceWall: 'iceWallRise', gearWheel: 'wheelRoll', caltrops: 'caltropsDrop', fullThrottle: 'throttleStart' };
+/** Usar cada poder (T-021): recolocar, lanzar la granada y poner el muro de hielo; los ingenios (T-081), echar a rodar la rueda, tirar los abrojos y encender la traca (T-120). */
+const POWER_OF: Record<PowerId, SfxId> = { relocate: 'relocate', grenade: 'grenadeThrow', iceWall: 'iceWallRise', gearWheel: 'wheelRoll', caltrops: 'caltropsDrop', firecracker: 'firecrackerLight', fullThrottle: 'throttleStart' };
 
 /**
  * Lo que suena con los eventos de un paso del combate. `before` es el estado de antes del paso: ahi siguen las balas que
@@ -125,7 +125,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
   for (const bullet of before.bullets) bulletElement.set(bullet.id, bullet.effect?.element ?? null);
   for (const event of events) if (event.type === 'shot') bulletElement.set(event.bullet.id, event.bullet.effect?.element ?? null);
   const enemies = new Map(before.enemies.map((enemy) => [enemy.id, enemy]));
-  const blasted = new Set(events.flatMap((event) => (event.type === 'mineExploded' || event.type === 'grenadeExploded' ? event.enemyIds : event.type === 'podBurst' ? event.hits.map((hit) => hit.enemyId) : [])));
+  const blasted = new Set(events.flatMap((event) => (event.type === 'mineExploded' || event.type === 'grenadeExploded' || event.type === 'firecrackerBurst' || event.type === 'firecrackerSparks' ? event.enemyIds : event.type === 'podBurst' ? event.hits.map((hit) => hit.enemyId) : [])));
   /** Cae un jefe o se tumba la estatua (T-061): los que caen con el no suenan aparte. */
   const bossDown = events.some((event) => (event.type === 'enemyKilled' && isBoss(event.kind)) || (event.type === 'statueRefilled' && event.toppled));
 
@@ -201,6 +201,11 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         break;
       case 'caltropsStepped':
         cues.push(at('caltropsStep', event.cell.col + 0.5));
+        break;
+      // La traca (T-120): revienta arriba y cae en chispas, den o no a alguien. Lo que se espanta no suena aparte.
+      case 'firecrackerBurst':
+      case 'firecrackerSparks':
+        cues.push(at(event.type, event.cell.col + 0.5));
         break;
       case 'enemyKilled':
         if (event.kind === 'creeper') cues.push(at('creeperDefeated', event.at.x));

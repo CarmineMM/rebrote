@@ -2,15 +2,17 @@
  * Taller de Ada (T-073, `AdaWorkshop`): las mejoras de los artilugios, pagadas con engranajes, en el Invernadero junto al
  * Laboratorio de Patty. Hoy, la ballesta con su cuerda y su virote. `upgradeStats` y `upgradeChange` dicen en una linea lo
  * que da una mejora en un paso y lo que cambia el siguiente. Desde T-081, debajo, los ingenios de Ada (la rueda dentada y los
- * abrojos), que se fabrican aqui una vez, se mejoran por niveles (0.31.0) y se llevan al brote como los inventos.
+ * abrojos), que se fabrican aqui una vez, se mejoran por niveles (0.31.0) y se llevan al brote como los inventos. La traca (T-120) no se
+ * fabrica: la da Ada hecha, y su hoja sale desde entonces.
  */
 import { useEffect, useState, type CSSProperties } from 'react';
 import { buildCue, workshopCue } from '../game/audio/cues';
 import { sfx } from '../game/audio/sfx';
 import { boltDamage, crossbowCost } from '../game/core/gadgets';
-import { DEVICES } from '../game/config/balance';
+import { DEVICES, FIRECRACKER } from '../game/config/balance';
 import { caltropsDps, caltropsDurationMs, wheelDamage } from '../game/core/devices';
-import { DEVICE_IDS, type DeviceId } from '../game/core/powers';
+import { firecrackerDamage } from '../game/core/firecracker';
+import type { DeviceId } from '../game/core/powers';
 import { carryLimit } from '../game/core/research';
 import {
   buildBlocker,
@@ -24,6 +26,7 @@ import {
   upgradeLevel,
   upgradeSteps,
   upgradeValue,
+  workshopDevices,
   WORKSHOP_UPGRADE_IDS,
   type WorkshopUpgradeId,
   type Upgrades,
@@ -89,7 +92,9 @@ interface AdaWorkshopProps {
 /** Lo que hace el ingenio `id` en el nivel `level`, en una linea, con los numeros de sus reglas (T-081). */
 export function deviceStats(t: Dictionary, id: DeviceId, level: number): string {
   const stats = t.workshop.devices.stats;
-  return id === 'gearWheel' ? stats.gearWheel(wheelDamage(level)) : stats.caltrops(caltropsDps(level), formatSeconds(caltropsDurationMs(level)));
+  if (id === 'gearWheel') return stats.gearWheel(wheelDamage(level));
+  if (id === 'firecracker') return stats.firecracker(firecrackerDamage(level), FIRECRACKER.span ** 2);
+  return stats.caltrops(caltropsDps(level), formatSeconds(caltropsDurationMs(level)));
 }
 
 /**
@@ -148,7 +153,7 @@ export function AdaWorkshop({ progress, umbrella = false, onUpgradeUmbrella, onU
       <h3 className="plab-group wshop-group">{t.workshop.devices.title}</h3>
       <p className="plab-hint wshop-devices-hint">{t.workshop.devices.hint(carryLimit(progress.research))}</p>
       <ul className="wshop-devices">
-        {DEVICE_IDS.map((id, i) => (
+        {workshopDevices(progress.devices).map((id, i) => (
           <DeviceOffer key={id} id={id} index={i + 2} progress={progress} cheer={cheer?.id === id ? cheer : null} onAct={() => actDevice(id)} />
         ))}
       </ul>
