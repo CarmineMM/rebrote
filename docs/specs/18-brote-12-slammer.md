@@ -2,7 +2,7 @@
 
 Diseño del 28 dic 2026, acortado esa misma noche por Carmine. El jefe más pequeño y más rápido del juego: la primera vez te gana. Lo construyen T-116 a T-126. Las piezas que se inventan para vencerlo, en `19-piezas-del-aire.md`. Lo marcado "propuesta" está por aprobar; todos los números son PROVISIONAL.
 
-**Estado:** en preparación desde T-121 (0.48.1): sus cinco rondas se juegan con `?brote=12`, sin jefe. Falta Slammer (T-123) y la derrota obligada (T-124).
+**Estado:** en preparación desde T-121 (0.48.1): sus cinco rondas se juegan con `?brote=12`, sin jefe. Lo que se lleva ya está (T-122, 0.48.2): `?brote=12&intento=revancha`, y sin `intento`, el primer intento. Falta Slammer (T-123) y la derrota obligada (T-124).
 
 ## Idea
 
@@ -57,7 +57,9 @@ Decidida por Carmine el 22 y el 23 dic 2026 (SL-06 a SL-09, `13-la-ciudad-y-el-f
 
 **Por qué el Tirachinas fuera.** Desde ahora alcanza a lo que vuela (T-126), y entero resuelve el brote él solo. Y tiene que estar fuera **también en el primer intento**: si no, le llegaría a Slammer el día en que nada le llega.
 
-**La excusa (PZ-05, propuesta):** está en el taller de Ada, que le está enseñando a apuntar hacia arriba. Así quien ya lo pagó no pierde algo: lo recupera mejorado.
+**La excusa (PZ-05, Carmine, 1 ene 2027):** está en el taller de Ada, que le está enseñando a apuntar hacia arriba. Así quien ya lo pagó no pierde algo: lo recupera mejorado. Lo dicen el panel y su hoja de la mesa.
+
+**Antes de vencerlo, las piezas no salen de este brote** (PZ-04, Carmine, 1 ene 2027).
 
 ## Tropas y niveles
 

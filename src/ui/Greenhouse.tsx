@@ -13,7 +13,7 @@ import { EventBus, GameEvents, type NurseryArt, type RouteArt } from '../game/Ev
 import type { OutbreakId } from '../game/core/outbreaks';
 import { DEVICE_IDS } from '../game/core/powers';
 import { currentOutbreak, routeStops } from '../game/core/route';
-import { choosesCards } from '../game/core/cards';
+import { picksCards } from '../game/core/outbreakKit';
 import type { CardId } from '../game/core/match';
 import { carriable } from '../game/core/shop';
 import { isWorkshopOpen } from '../game/core/gears';
@@ -29,6 +29,7 @@ import { GearBalance } from './GearsEarned';
 import { GrowthNotice } from './greenhouse/GrowthNotice';
 import { freshSites, growthNoticeDue, readGreenhouseSeen, unveilDue, withVisit, writeGreenhouseSeen } from './greenhouse/greenhouseSeen';
 import { Loadout } from './greenhouse/Loadout';
+import { DEV_OUTBREAK, outbreakCards, slingshotAway } from './matchKit';
 import { PlanSpots } from './greenhouse/PlanSpots';
 import { RefugeSoon, SiteVisit } from './greenhouse/SiteVisit';
 import { RefugePanel } from './refuge/RefugePanel';
@@ -59,9 +60,9 @@ interface GreenhouseProps {
   onResume: () => void;
   /**
    * Empieza el brote desde la ronda 1, pisando la partida a medias (ya confirmado), con los poderes elegidos (T-022, que
-   * ya estan en el progreso).
+   * ya estan en el progreso) y, si los eligio en su panel, sus cartas (T-122).
    */
-  onPlay: (outbreak: OutbreakId) => void;
+  onPlay: (outbreak: OutbreakId, cards?: readonly CardId[]) => void;
   /**
    * Lo que se hace en el Laboratorio de Patty (T-022, T-023, T-036) y en el Taller de Ada (T-073): fabricar, mejorar,
    * llevar o dejar un invento, el vivero y las mejoras de los artilugios.
@@ -141,7 +142,8 @@ export function Greenhouse({
   const owned = carriable(progress);
   const lastView = useRef<View['name']>(view.name);
   const summary = saved ? summarizeSave(saved) : null;
-  const current = currentOutbreak(progress.defeated);
+  // En desarrollo, `?brote=` tambien manda aqui: asi se ve el panel de un brote en preparacion (T-122).
+  const current = DEV_OUTBREAK ?? currentOutbreak(progress.defeated);
   const defeated = useMemo(() => routeStops(progress.defeated).filter((stop) => stop.kind === 'outbreak' && stop.standing === 'defeated').length, [progress.defeated]);
   const stories = replayableStories(progress.story);
   const storyButton = useRef<HTMLButtonElement>(null);
@@ -248,8 +250,13 @@ export function Greenhouse({
     return () => window.removeEventListener('keydown', onKey);
   }, [view, onBack, quiet, notice, closeNotice, visit, goBack]);
 
-  /** Ya confirmado (o sin partida a medias): con inventos fabricados (T-04) o mas cartas de las que caben (T-112), antes se elige. */
-  const play = (outbreak: OutbreakId) => (owned.length > 0 || choosesCards(cards) ? setView({ name: 'loadout', outbreak }) : onPlay(outbreak));
+  /** ¿Se eligen cartas antes de ese brote? Con mas de las que caben (T-112) o con alguna puesta con candado (T-122). */
+  const picks = (outbreak: OutbreakId) => {
+    const own = outbreakCards(progress, outbreak);
+    return picksCards(own.cards, own.rules);
+  };
+  /** Ya confirmado (o sin partida a medias): con inventos fabricados (T-04) o cartas que elegir, antes se elige. */
+  const play = (outbreak: OutbreakId) => (owned.length > 0 || picks(outbreak) ? setView({ name: 'loadout', outbreak }) : onPlay(outbreak));
   /** Empezar un brote: con una partida a medias, antes se confirma. */
   const start = (outbreak: OutbreakId) => (summary ? setView({ name: 'confirm', outbreak }) : play(outbreak));
 
@@ -264,7 +271,7 @@ export function Greenhouse({
     ) : site === 'workshop' ? (
       <AdaWorkshop progress={progress} umbrella={cards.includes('umbrella')} onUpgradeUmbrella={lab.upgradeUmbrella} onUpgrade={lab.buyUpgrade} onMaxed={(id) => setMaxed((now) => ({ key: (now?.key ?? 0) + 1, id }))} onBuild={lab.buildDevice} onUpgradeDevice={lab.upgradeDevice} />
     ) : site === 'research' ? (
-      <ResearchTable progress={progress} art={nurseryArt} onResearch={lab.doResearch} onUpgradeSlingshot={lab.upgradeSlingshot} unveil={visit?.unveil ?? false} />
+      <ResearchTable progress={progress} art={nurseryArt} onResearch={lab.doResearch} onUpgradeSlingshot={lab.upgradeSlingshot} unveil={visit?.unveil ?? false} away={slingshotAway(progress)} />
     ) : refuge ? (
       <RefugePanel progress={progress} refuge={refuge} actions={lab} />
     ) : (
@@ -284,7 +291,7 @@ export function Greenhouse({
         onOpen={openSite}
       />
       <nav
-        className={`title-panel pause-card greenhouse-panel${visit ? ' is-away' : ''}${view.name === 'loadout' && choosesCards(cards) ? ' is-packing' : ''}`}
+        className={`title-panel pause-card greenhouse-panel${visit ? ' is-away' : ''}${view.name === 'loadout' && picks(view.outbreak) ? ' is-packing' : ''}`}
         aria-labelledby={titleId}
         inert={visit !== null}
         data-tour-avoid="panel"
@@ -408,12 +415,12 @@ export function Greenhouse({
           <Loadout
             outbreak={view.outbreak}
             progress={progress}
-            cards={cards}
+            kit={outbreakCards(progress, view.outbreak)}
             tour={cardTour}
             titleId={titleId}
             firstButton={firstButton}
             onToggle={lab.toggleCarried}
-            onPlay={() => onPlay(view.outbreak)}
+            onPlay={(picked) => onPlay(view.outbreak, picked)}
             onBack={() => setView(MAIN)}
           />
         )}

@@ -14,6 +14,7 @@ import type { Burn, Enemy, Hop, Jump, Recital, Slow, Statue } from './core/comba
 import { isStatusEffect } from './core/immunity';
 import type { Retreat } from './core/morrisRetreat';
 import type { MatchState, Sown } from './core/match';
+import { isFairKit } from './core/outbreakKit';
 import { isOutbreakId, roundCount, type OutbreakId } from './core/outbreaks';
 import { isBaseLevel } from './core/baseLevel';
 import { isUpgrades } from './core/workshop';
@@ -499,6 +500,7 @@ export function isMatchState(value: unknown): value is MatchState {
     isRound(value.round, value.outbreak) &&
     isNumber(value.incomeMs) &&
     isMatchSeeds(value.seeds, value.outbreak) &&
+    isFairKit(value.outbreak, value.seeds.replay, value.cards) &&
     typeof value.overload === 'boolean' &&
     isInt(value.nextId, 0)
   );
@@ -508,7 +510,7 @@ export function isMatchState(value: unknown): value is MatchState {
  * Semillas de una partida a medias (T-020): lo que llevan sus rondas, sin cobrar. Nunca mas rondas de las que tiene su
  * brote. Una guardada nunca esta cobrada: al acabar la partida se borra.
  */
-function isMatchSeeds(value: unknown, outbreak: OutbreakId): boolean {
+function isMatchSeeds(value: unknown, outbreak: OutbreakId): value is MatchState['seeds'] {
   return (
     isRecord(value) &&
     typeof value.replay === 'boolean' &&

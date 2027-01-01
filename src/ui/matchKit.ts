@@ -1,21 +1,23 @@
 /**
  * Lo que lleva una partida nueva: lo que tiene el jugador en su progreso o, en desarrollo, lo que digan los atajos de la direccion.
  *
- * T-116, antes en `App.tsx`. Los atajos: `?brote=`, `?poderes=`, `?nivelbase=`, `?taller=`, `?tirachinas=`, `?antiaerea=`, `?paraguas=`, `?refugio=` y `?traca=`.
+ * T-116, antes en `App.tsx`. Los atajos: `?brote=`, `?poderes=`, `?nivelbase=`, `?taller=`, `?tirachinas=`, `?antiaerea=`, `?paraguas=`, `?refugio=`, `?traca=` e `?intento=`.
  */
 import { newMatchCards } from '../game/cardChoice';
 import { antiairFromParam } from '../game/core/antiairLevels';
 import { baseLevelFromParam } from '../game/core/baseLevel';
 import { ownedCards } from '../game/core/cards';
 import { firecrackerFromParam } from '../game/core/firecracker';
-import { outbreakFromParam } from '../game/core/outbreaks';
+import { barredIn, kitRules, trialStageFromParam, withLent, type KitRules } from '../game/core/outbreakKit';
+import { FIRST_OUTBREAK, outbreakFromParam, outbreakScript, outbreaksBefore, type OutbreakId } from '../game/core/outbreaks';
 import { powersFromParam } from '../game/core/powers';
 import { matchJobs, refugeCountFromParam } from '../game/core/refuge';
 import { ownedSoFar } from '../game/core/route';
-import { carriedLoadout } from '../game/core/shop';
+import { carriedLoadout, ownedLevel } from '../game/core/shop';
 import { ownsSlingshot } from '../game/core/slingshotUpgrades';
 import { umbrellaFromParam } from '../game/core/umbrellaLevels';
 import { upgradesFromParam } from '../game/core/workshop';
+import type { CardId } from '../game/core/match';
 import type { MatchRequest } from '../game/EventBus';
 import type { Progress } from '../game/progress';
 
@@ -54,11 +56,41 @@ const DEV_UMBRELLA = import.meta.env.DEV ? umbrellaFromParam(new URLSearchParams
 
 /** ¿Tiene el Tirachinas? Hecho en la mesa de investigacion (T-113) o, en desarrollo, con `?tirachinas=`. */
 const hasSlingshot = (progress: Progress) => DEV_SLINGSHOT !== null || ownsSlingshot(progress.research);
-/** Las cartas que tiene el jugador (T-112). */
-export const cardsOf = (progress: Progress) => {
-  const { features } = ownedSoFar(progress.defeated);
+/** Solo en desarrollo (T-122): con `?intento=revancha` o `?intento=primero`, el brote con prueba (el 12) va como en ese momento, pase lo que pase en el progreso. */
+const DEV_STAGE = import.meta.env.DEV ? trialStageFromParam(new URLSearchParams(window.location.search).get('intento')) : null;
+
+/**
+ * Las cartas que tiene el jugador (T-112). Con `outbreak`, las que tiene al llegar a el: tambien las de los brotes de antes, que en desarrollo
+ * (`?brote=`) pueden estar sin vencer.
+ */
+export const cardsOf = (progress: Progress, outbreak: OutbreakId = FIRST_OUTBREAK) => {
+  const { features } = ownedSoFar([...progress.defeated, ...outbreaksBefore(outbreak).map((earlier) => earlier.id)]);
   const dev = [...(DEV_ANTIAIR === null ? [] : (['antiair'] as const)), ...(DEV_UMBRELLA === null ? [] : (['umbrella'] as const))];
   return ownedCards(new Set([...features, ...dev]), hasSlingshot(progress));
+};
+
+/** Lo que manda un brote sobre lo que se lleva (T-122). */
+const rulesOf = (progress: Progress, outbreak: OutbreakId): KitRules => {
+  const { trial } = outbreakScript(outbreak);
+  if (!DEV_STAGE || !trial) return kitRules(outbreak, progress.defeated, progress.story);
+  return kitRules(outbreak, progress.defeated.filter((id) => id !== outbreak), DEV_STAGE === 'rematch' ? [trial.after] : []);
+};
+
+/** Lo que el panel de antes de un brote necesita saber de las cartas: cuales tiene el jugador y que manda el brote. */
+export interface OutbreakCards {
+  readonly cards: readonly CardId[];
+  readonly rules: KitRules;
+}
+export const outbreakCards = (progress: Progress, outbreak: OutbreakId): OutbreakCards => {
+  const rules = rulesOf(progress, outbreak);
+  // Lo que ya es suyo no se le presta (en desarrollo, la traca con `?traca=`).
+  return { cards: cardsOf(progress, outbreak), rules: { ...rules, lent: rules.lent.filter((id) => ownedLevel(progress, id) === null) } };
+};
+
+/** Donde no se puede llevar el Tirachinas ahora mismo, o null: lo avisa su hoja de la mesa (T-122, PZ-05). En desarrollo cuenta el brote de `?brote=`. */
+export const slingshotAway = (progress: Progress) => {
+  const { stage, barred } = DEV_OUTBREAK ? rulesOf(progress, DEV_OUTBREAK) : { stage: null, barred: [] };
+  return DEV_OUTBREAK && stage && barred.includes('slingshot') ? { outbreak: DEV_OUTBREAK, stage } : barredIn('slingshot', progress.defeated, progress.story);
 };
 
 /** Solo en desarrollo (T-077): con `?refugio=11`, el Refugio del jugador tiene como poco 11 supervivientes (`devRefuge`). */
@@ -70,17 +102,18 @@ export const DEV_FIRECRACKER = import.meta.env.DEV ? firecrackerFromParam(new UR
 /**
  * Lo que trae del Invernadero una partida nueva: los poderes comprados que el jugador eligio (T-022), el nivel base (T-023), las mejoras del
  * Taller (T-073), el Tirachinas (T-113), sus cartas (T-112), el reparto del Refugio (T-075) y lo investigado (T-083). En desarrollo, los
- * atajos mandan sobre lo suyo.
+ * atajos mandan sobre lo suyo, pero no sobre lo que el brote no deja llevar (T-122). `picked`, las cartas del panel de ese brote.
  */
-export function newMatchKit(progress: Progress): Omit<MatchRequest, 'outbreak' | 'resume' | 'pendingUnlock'> {
+export function newMatchKit(progress: Progress, outbreak: OutbreakId = FIRST_OUTBREAK, picked?: readonly CardId[]): Omit<MatchRequest, 'outbreak' | 'resume' | 'pendingUnlock'> {
+  const { cards, rules } = outbreakCards(progress, outbreak);
   return {
-    loadout: DEV_POWERS ?? carriedLoadout(progress),
+    loadout: withLent(DEV_POWERS ?? carriedLoadout(progress), rules.lent),
     baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel,
     upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT, ...(DEV_ANTIAIR !== null && { antiair: DEV_ANTIAIR - 1 }), ...(DEV_UMBRELLA !== null && { umbrella: DEV_UMBRELLA - 1 }) },
     slingshot: hasSlingshot(progress),
     antiair: DEV_ANTIAIR !== null,
     umbrella: DEV_UMBRELLA !== null,
-    cards: newMatchCards(cardsOf(progress)),
+    cards: newMatchCards(cards, rules, picked),
     jobs: matchJobs(progress.refuge),
     research: progress.research,
   };

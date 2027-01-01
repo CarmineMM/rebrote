@@ -14,6 +14,14 @@ describe('el aviso de la ronda sin lo que pide una carta que no se lleva (T-112)
     expect(without('chernobyl', 1, 'crossbow')).toBe('¡Llega el Brick! Vuelven también los Copycat');
   });
 
+  it('el primer intento de Slammer (T-122) no nombra las piezas que aun no existen, y cada ronda sigue avisando de algo', () => {
+    for (let round = 1; round <= 5; round++) {
+      const notice = without('slammer', round, 'slingshot', 'antiair', 'umbrella');
+      expect(notice).not.toMatch(/dionea|paraguas|Tirachinas/);
+      expect(notice).not.toBe('');
+    }
+  });
+
   it('nombrada tras dos puntos, solo se va el consejo', () => {
     expect(without('morris', 4, 'shield')).toBe('Vuelve el Minstrel');
     expect(without('morris', 6, 'shield')).toBe('Vuelve el Skipper');

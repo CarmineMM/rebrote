@@ -229,5 +229,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
     recruits: true,
     // Boxer regala 200 nada mas empezar (Carmine, 28 dic 2026), en todas las partidas, tambien al rejugarlo (SM-15).
     boxerHelp: { when: 'start', coins: 200 },
+    // Hasta vencerlo (T-122; SM-09, PZ-01 a PZ-06, Carmine, 28 dic 2026): la dionea y el paraguas puestos, la traca prestada y el Tirachinas en el
+    // taller de Ada. La secuencia es la retirada de la derrota obligada: la apunta T-124.
+    trial: { after: 'slammerRetreat', locked: ['antiair', 'umbrella'], lent: ['firecracker'], barred: ['slingshot'] },
   },
 ];

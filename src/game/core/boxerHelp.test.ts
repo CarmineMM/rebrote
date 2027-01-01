@@ -3,6 +3,7 @@ import { BRAIN, OUTBREAKS } from '../config/balance';
 import { decodeSave, encodeSave } from '../save';
 import { boxerHelpCoins, brainBit, claimBoxerHelp, isBoxerHelp, stepBoxerHelp } from './boxerHelp';
 import { spawnEnemy, stepCombat, type CombatEvent, type Enemy } from './combat';
+import { CARDS } from './cards';
 import { createMatch, createPlant, createWall, type MatchState } from './match';
 
 /**
@@ -81,7 +82,8 @@ describe('la ayuda de Boxer contra Brain', () => {
 });
 
 describe('la ayuda de Boxer al empezar el brote 12 (T-121, SM-15)', () => {
-  const start = () => createMatch(undefined, 0, 'slammer');
+  // Sin el Tirachinas, que a su brote no se puede llevar hasta vencerlo (T-122): con el, la guardada no vale.
+  const start = (): MatchState => ({ ...createMatch(undefined, 0, 'slammer'), cards: CARDS.filter((card) => card !== 'slingshot') });
 
   it('es un dato del brote: solo ayuda en el 3, al morder Brain, y en el 12, al empezar', () => {
     expect(OUTBREAKS.filter((outbreak) => outbreak.boxerHelp).map(({ id, boxerHelp }) => [id, boxerHelp])).toEqual([

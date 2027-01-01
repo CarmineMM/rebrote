@@ -17,6 +17,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 - La pelea de cada jefe va en su archivo y se guarda con la partida. El patrón más cercano es `src/game/core/roofFight.ts` (Blaster): tampoco baja al jardín, tiene turnos y refuerzos, y se pierde por las vidas. Su vista, `scenes/board/roofStage.ts`, dentro de `BossStages`.
 - Volar y soltar es de T-117; el paraguas y sus golpes, de T-119.
 - **El paraguas ya no cuenta golpes (T-119, 30 dic 2026):** tiene vida, y Slammer le quita 500 (PG-08). Con 3000 en el nivel 1 aguanta seis picados. Donde aquí se lee "un golpe", son esos 500. Al caer, llama a `shelter` (ADR-0035). Lo que le quitan sus copias está por decidir.
+- **Lo que se lleva ya lo manda el brote (T-122, ADR-0036).** Hasta T-124 nadie apunta la retirada, así que desde la ruta siempre sale el primer intento, sin piezas: para probar la pelea, `?brote=12&intento=revancha`.
 - **En cuanto un brote tiene jefe se abre en la ruta** (`isOutbreakReady`, `src/game/core/outbreaks.ts:157`). Al cerrar esta task se podría jugar sin su derrota obligada: no conviene llevar `develop` a `main` hasta T-125.
 
 ## 2. Objetivos

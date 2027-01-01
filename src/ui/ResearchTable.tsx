@@ -17,7 +17,7 @@ import type { NurseryArt } from '../game/EventBus';
 import type { Progress } from '../game/progress';
 import type { Cheer } from './PattyLab';
 import { ResearchSheet, type SheetTrack } from './ResearchSheet';
-import { SlingshotSheet } from './SlingshotSheet';
+import { SlingshotSheet, type SlingshotAway } from './SlingshotSheet';
 import { useResearchArt } from './useResearchArt';
 import { useText } from './useText';
 
@@ -31,12 +31,14 @@ interface ResearchTableProps {
   onUpgradeSlingshot: (id: SlingshotUpgradeId) => boolean;
   /** Primera entrada con Sasser vencido (T-113): la tela de la ultima ficha cae. */
   unveil: boolean;
+  /** El brote al que ahora no se puede llevar el Tirachinas (T-122), o null. */
+  away: SlingshotAway | null;
 }
 
 /** Las hojas, en el orden de la mesa. */
 const SHEETS: readonly SheetTrack[] = ['shooters', 'throttle', 'backpack', 'coins', 'plantHp', 'gadgetHp', 'fuse', 'infuse'];
 
-export function ResearchTable({ progress, art, onResearch, onUpgradeSlingshot, unveil }: ResearchTableProps) {
+export function ResearchTable({ progress, art, onResearch, onUpgradeSlingshot, unveil, away }: ResearchTableProps) {
   const t = useText();
   const [cheer, setCheer] = useState<Cheer<SheetTrack> | null>(null);
   const photos = useResearchArt(progress.upgrades);
@@ -64,7 +66,7 @@ export function ResearchTable({ progress, art, onResearch, onUpgradeSlingshot, u
           />
         ))}
         {isSlingshotRevealed(progress.defeated) ? (
-          <SlingshotSheet index={SHEETS.length} progress={progress} photo={photos?.slingshot ?? null} unveil={unveil} onResearch={onResearch} onUpgrade={onUpgradeSlingshot} />
+          <SlingshotSheet index={SHEETS.length} progress={progress} photo={photos?.slingshot ?? null} unveil={unveil} away={away} onResearch={onResearch} onUpgrade={onUpgradeSlingshot} />
         ) : (
           <li className="rtable-sheet is-mystery" style={{ '--i': SHEETS.length } as CSSProperties}>
             <div className="rtable-art" aria-hidden="true">

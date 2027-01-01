@@ -11,6 +11,8 @@ import { shopCue } from '../game/audio/cues';
 import { slingshotUpgradeCue, unveilCue } from '../game/audio/cuesSlingshot';
 import { sfx } from '../game/audio/sfx';
 import { RESEARCH } from '../game/config/balance';
+import type { barredIn } from '../game/core/outbreakKit';
+import { outbreakNumber } from '../game/core/outbreaks';
 import { researchBlocker, type ResearchId } from '../game/core/research';
 import { slingshotStats } from '../game/core/slingshot';
 import { SLINGSHOT_UPGRADE_IDS, nextSlingshotStep, ownsSlingshot, slingshotCurrency, slingshotUpgradeBlocker } from '../game/core/slingshotUpgrades';
@@ -19,6 +21,7 @@ import type { Progress } from '../game/progress';
 import { reducedMotion } from '../game/reducedMotion';
 import { formatNumber, formatSeconds, type Dictionary } from '../i18n';
 import { StepCogs } from './AdaWorkshop';
+import { bossName } from './outbreakName';
 import { BuyButton, CheerText, LevelLeaves, type Cheer } from './PattyLab';
 import { useText } from './useText';
 
@@ -45,6 +48,9 @@ function Drape({ falling }: { falling: boolean }) {
   );
 }
 
+/** El brote que no lo deja llevar y por donde va el jugador en el. */
+export type SlingshotAway = NonNullable<ReturnType<typeof barredIn>>;
+
 interface SlingshotSheetProps {
   index: number;
   progress: Progress;
@@ -52,13 +58,15 @@ interface SlingshotSheetProps {
   photo: string | null;
   /** Es la primera vez que se ve: la tela cae al llegar. */
   unveil: boolean;
+  /** El brote al que ahora no se puede llevar (T-122, PZ-05), o null: se dice antes de pagarlo. */
+  away: SlingshotAway | null;
   /** Lo hace: true si se pudo. */
   onResearch: (id: ResearchId) => boolean;
   /** Un paso mas de la horquilla o de la liana: true si se pudo. */
   onUpgrade: (id: SlingshotUpgradeId) => boolean;
 }
 
-export function SlingshotSheet({ index, progress, photo, unveil, onResearch, onUpgrade }: SlingshotSheetProps) {
+export function SlingshotSheet({ index, progress, photo, unveil, away, onResearch, onUpgrade }: SlingshotSheetProps) {
   const t = useText();
   const words = t.research.slingshot;
   const sheet = useRef<HTMLLIElement>(null);
@@ -123,6 +131,7 @@ export function SlingshotSheet({ index, progress, photo, unveil, onResearch, onU
         {!owned && <p className="rtable-effect">{words.stats(valueOf('fork', progress.baseLevel, {}), valueOf('vine', progress.baseLevel, {}))}</p>}
         <p className="rtable-limit">{words.limit}</p>
         <p className="rtable-grows">{words.grows}</p>
+        {away && <p className="rtable-away">{words.away[away.stage](t.outbreak.number(outbreakNumber(away.outbreak)), bossName(t, away.outbreak))}</p>}
         {!owned && (
           <BuyButton name={name} action={t.research.action} price={price} gears={{ price: gears, short: progress.gears < gears }} blocker={blocker} maxedText={t.research.done} onClick={make} />
         )}

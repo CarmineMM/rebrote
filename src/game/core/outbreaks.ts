@@ -12,6 +12,8 @@
 import { OUTBREAKS, STARTING_BALANCE_FLOOR } from '../config/balance';
 import type { BossKind, EnemyKind } from './combat';
 import type { StatusEffect } from './immunity';
+import type { CardId } from './match';
+import type { PowerId } from './powers';
 import type { Presenter, RoundScript } from './rounds';
 
 /**
@@ -93,6 +95,12 @@ export interface OutbreakScript {
    * de la ronda 1; el 12) o la primera vez que Brain se para a morder (`brainBite`; el 3). Sin decirlo, no ayuda.
    */
   readonly boxerHelp?: { readonly when: 'start' | 'brainBite'; readonly coins: number };
+  /**
+   * La prueba del jefe (T-122, ADR-0036; reglas en `outbreakKit.ts`): lo que manda el brote sobre lo que se lleva mientras no se le vence. `after`, la
+   * secuencia de la historia que acaba el primer intento (DO-02); desde ella, `locked` son cartas puestas y con candado y `lent`, ingenios prestados.
+   * `barred`, las cartas que no se pueden llevar, tambien en el primer intento. Solo el 12. Sin decirlo, todo es libre.
+   */
+  readonly trial?: { readonly after: string; readonly locked: readonly CardId[]; readonly lent: readonly PowerId[]; readonly barred: readonly CardId[] };
 }
 
 /** Brote con el que empieza el juego: el primero de la lista. */

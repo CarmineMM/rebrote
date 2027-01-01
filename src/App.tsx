@@ -9,6 +9,7 @@ import { someoneLeft } from './game/core/finds';
 import { isGreenhouseOpen } from './game/core/route';
 // Cartas de la bandeja, en orden (la ballesta de Ada, T-064, la quinta): solo se ven las que la ronda ya desbloqueo (T-007).
 import { CARDS } from './game/core/cards';
+import type { CardId } from './game/core/match';
 import type { GameScreen } from './game/createGame';
 import {
   EventBus,
@@ -298,7 +299,7 @@ export function App() {
       resetHud();
       setScreen('board');
       // Una partida nueva lleva lo que el jugador tiene ahora (`newMatchKit`); la guardada, lo suyo.
-      const fresh = request.resume ? request : { ...request, ...newMatchKit(playerProgress.read()) };
+      const fresh = request.resume ? request : { ...request, ...newMatchKit(playerProgress.read(), request.outbreak, request.cards) };
       EventBus.emit(GameEvents.matchRequested, fresh);
       if (settings.fullscreen) fullscreen.enter();
     },
@@ -309,9 +310,9 @@ export function App() {
 
   /**
    * Desde el Invernadero o su ruta (T-019): un brote desde la ronda 1. Si habia partida a medias, ya se confirmo pisarla, y
-   * los poderes que se llevan ya se eligieron (T-022).
+   * los poderes que se llevan ya se eligieron (T-022). `cards`, las elegidas en el panel de ese brote (T-122).
    */
-  const playOutbreak = useCallback((outbreak: OutbreakId) => startMatch({ outbreak }), [startMatch]);
+  const playOutbreak = useCallback((outbreak: OutbreakId, cards?: readonly CardId[]) => startMatch({ outbreak, cards }), [startMatch]);
 
   /** Laboratorio de Patty y Taller de Ada (T-022, T-023, T-073): cada accion lee y escribe el progreso en el acto. */
   const lab = useLabActions(setProgress);

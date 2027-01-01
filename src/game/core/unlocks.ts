@@ -6,7 +6,7 @@
  * quien lo presenta (`unlockPresenter`). El guion y las `Feature`, en `rounds.ts`.
  */
 import { LIMITS, OUTBREAKS } from '../config/balance';
-import { CARDS, withCards } from './cards';
+import { CARDS, CARD_OF_FEATURE, withCards } from './cards';
 import { isSideKind } from './gadgets';
 import { cardElement, type CardId, type MatchState } from './match';
 import { isMountKind } from './mounts';
@@ -127,11 +127,15 @@ export function roundUnlocks(outbreak: OutbreakId, index: number, floor = 0): Un
 
 /**
  * Lo nuevo de la ronda `index` de la partida, con el tope que da lo que trae investigado (`roundUnlocks`, T-083). Al
- * rejugar un brote ya vencido no hay nada que avisar: el jugador ya lo conoce (0.31.3).
+ * rejugar un brote ya vencido no hay nada que avisar: el jugador ya lo conoce (0.31.3). Lo de una carta que la partida no
+ * lleva tampoco se avisa: en el primer intento de Slammer las piezas del aire aun no existen (T-122).
  */
 export function matchUnlocks(state: MatchState, index: number): Unlock[] {
   if (state.seeds.replay) return [];
-  return roundUnlocks(state.outbreak, index, researchLevelCap(state.research));
+  return roundUnlocks(state.outbreak, index, researchLevelCap(state.research)).filter((unlock) => {
+    const card = unlock.kind === 'feature' ? CARD_OF_FEATURE[unlock.feature] : null;
+    return card === null || state.cards.includes(card);
+  });
 }
 
 /**

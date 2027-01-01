@@ -1555,6 +1555,11 @@ export const es = {
       },
       /** El rotulo de la mesa en el plano cuando no hay nada que investigar, pero si algo que mejorar. */
       ready: 'Hay algo que mejorar',
+      /** Mientras no se vence a Slammer (T-122, PZ-05): a su brote no se puede llevar, y se dice antes de pagarlo. */
+      away: {
+        first: (outbreak: string, _boss: string) => `Para el ${outbreak} se queda en el taller de Ada. A los demás va como siempre.`,
+        rematch: (outbreak: string, boss: string) => `Ada le está enseñando a apuntar hacia arriba: al ${outbreak} no va hasta que caiga ${boss}. A los demás, como siempre.`,
+      },
     },
   },
 
@@ -1772,6 +1777,23 @@ export const es = {
     hint: (max: number) => `Elige hasta ${max}. Traen sus cargas a la partida.`,
     count: (chosen: number, max: number) => `Llevas ${chosen} de ${max}`,
     full: (max: number) => `Ya llevas ${max}: deja otro antes`,
+    /**
+     * Lo que manda un brote hasta vencer a su jefe (T-122): lo puesto con candado, lo prestado y lo que no se puede llevar. Lo que se dice al
+     * tocarlo cuenta un hecho, no un consejo. En el primer intento no se habla de lo que vuela: aun no lo saben.
+     */
+    locked: 'Ada y Patty las hicieron para él. Cuando caiga, las llevas donde quieras.',
+    lockedFrom: (round: number) => `Llega en la ronda ${round}`,
+    lent: 'Prestada por Ada',
+    lentHold: 'Ada te la presta para esta pelea. Va aparte: no ocupa sitio.',
+    barred: {
+      first: () => 'Ada lo tiene en el taller. Vuelve pronto.',
+      rematch: (boss: string) => `Ada le está enseñando a apuntar hacia arriba. Vuelve cuando caiga ${boss}.`,
+    },
+    /** Lo que se oye del candado y de una carta apagada con un lector de pantalla. */
+    lockedLabel: 'Con candado',
+    barredLabel: 'Aquí no se puede llevar',
+    /** El Tirachinas, la primera vez que sale con Slammer vencido (T-126). */
+    returned: '¡Ahora llega arriba!',
     play: '¡A jugar!',
     none: 'Sin inventos',
   },

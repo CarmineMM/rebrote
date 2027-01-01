@@ -333,6 +333,25 @@
 .is-packing .loadout-power .loadout-name, .loadout-card .loadout-name { max-width: 100%; text-align: center; }
 .is-packing .loadout-power .loadout-level { font-size: 0.68rem; }
 
+/*
+ * Lo que manda un brote hasta vencer a su jefe (T-122): un candado dorado en el sitio de la marca, que se sacude al tocarlo. El porque sale en el
+ * sitio de la cuenta, en dos lineas: su hueco esta reservado para que nada se mueva.
+ */
+.loadout-part.is-trial .loadout-part-title { align-items: flex-end; min-height: 2.5em; }
+.loadout-part-count.is-held { color: #ffe9bd; line-height: 1.25; animation: loadout-held 0.24s ease-out; }
+@keyframes loadout-held { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.loadout-card.is-locked, .is-packing .loadout-power.is-locked { border-color: #d8a92c; background: linear-gradient(180deg, #5b5126 0%, #3c3718 100%); cursor: default; }
+.loadout-card.is-locked:hover, .loadout-power.is-locked:hover { transform: none; }
+.loadout-lock { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #3a2400; background: #ffd23f; border: 2px solid #8a5a10; }
+.loadout-lock .lock-icon { width: 10px; height: 7px; margin-top: 4px; }
+.loadout-lock .lock-icon::before { left: 1px; top: -5px; width: 4px; height: 4px; }
+.is-shaken .loadout-lock { animation: loadout-lock 0.5s ease-in-out; }
+@keyframes loadout-lock { 0%, 100% { rotate: 0deg; } 20% { rotate: -20deg; } 45% { rotate: 16deg; } 70% { rotate: -9deg; } }
+.loadout-from { font-size: 0.68rem; line-height: 1.1; color: #ffe9bd; }
+/* Con siete fichas o mas en una de las dos partes, cuatro por fila y el panel mas ancho: si no, "¡A jugar!" queda fuera de la pantalla. */
+.is-greenhouse .title-panel.greenhouse-panel.is-packing:has(.loadout-part li:nth-child(7)) { width: min(540px, 50vw); }
+.is-packing:has(.loadout-part li:nth-child(7)) :is(.loadout-cards, .loadout-list) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
 /* El aviso de la victoria la primera vez que cae Creeper (T-022). */
 .victory-shop {
   display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 8px 12px; border-radius: 14px; text-align: left;
@@ -403,15 +422,40 @@
   .is-packing .loadout-part { margin-top: 4px; }
   .is-packing .loadout-part ~ .pause-actions { margin-top: 6px; }
 }
+/*
+ * En el movil, el candado arriba, "Llega en la ronda 3" en el sitio del precio (los dos no caben) y el porque encima de la cabecera del panel, que
+ * es donde hay sitio: asi no hay que reservarselo.
+ */
+@media (max-width: 860px), (max-height: 560px) {
+  .is-greenhouse .title-panel.greenhouse-panel.is-packing:has(.loadout-part li:nth-child(7)) { width: min(520px, 76vw); }
+  .loadout-part.is-trial .loadout-part-title { align-items: baseline; min-height: 0; }
+  .loadout-part-count.is-held {
+    position: absolute; z-index: 1; top: 8px; left: 46px; right: 12px; min-height: 34px; display: flex; align-items: center; padding: 2px 8px;
+    border-radius: 9px; font-size: 0.72rem; line-height: 1.15; text-align: left; background: #5a3a22; border: 1.5px solid #d8a92c;
+  }
+  .loadout-lock { top: 2px; right: 2px; width: 15px; height: 15px; border-width: 1.5px; }
+  .loadout-lock .lock-icon { width: 8px; height: 5px; margin-top: 3px; }
+  .loadout-lock .lock-icon::before { left: 0; top: -4px; width: 4px; height: 3px; border-width: 1.5px; }
+  /* "¡Ahora llega arriba!" es largo: recto y por encima del borde, para no tapar el nombre. */
+  .loadout-fresh.is-returned { top: -10px; rotate: none; line-height: 1.1; white-space: nowrap; }
+  .loadout-from { grid-column: 2; font-size: 0.58rem; line-height: 1; text-align: left; }
+  .loadout-price:has(+ .loadout-from) { display: none; }
+  .is-packing .loadout-power.is-locked { row-gap: 0; }
+  .is-packing .loadout-power.is-locked .power-icon { grid-row: span 2; }
+  .is-packing .loadout-power.is-locked .loadout-level { display: block; font-size: 0.58rem; white-space: normal; line-height: 1; text-align: left; }
+}
 @media (max-width: 640px) {
   .is-greenhouse .title-panel.greenhouse-panel.is-packing { width: 62vw; }
   .loadout-card, .is-packing .loadout-power { gap: 0 3px; padding: 3px; font-size: 0.64rem; }
   .loadout-card .card-icon { --card-icon-zoom: 0.6; }
   .is-packing .loadout-power .power-icon { width: 22px; height: 22px; }
+  .is-packing:has(.loadout-part li:nth-child(7)) :is(.loadout-card, .loadout-power) { font-size: 0.6rem; }
+  .is-packing .loadout-power.is-locked .power-icon { width: 18px; height: 18px; }
+  .is-packing .loadout-power.is-locked .loadout-name { font-size: 0.56rem; padding-right: 10px; }
 }
 /* Con movimiento reducido, nada late ni se sacude. */
 @media (prefers-reduced-motion: reduce) {
-  .loadout-fresh, .loadout-part-count.is-refused, .loadout-card.is-on .loadout-check { animation: none; }
+  .loadout-fresh, .loadout-part-count.is-refused, .loadout-part-count.is-held, .loadout-card.is-on .loadout-check, .is-shaken .loadout-lock { animation: none; }
 }
 @media (max-height: 360px) {
   .victory-shop { padding: 3px 10px; }

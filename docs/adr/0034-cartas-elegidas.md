@@ -1,6 +1,6 @@
 # ADR-0034: Las cartas que se llevan a un brote
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada. El ADR-0036 le pone una excepción: un brote puede obligar o vetar cartas hasta vencer a su jefe
 - **Fecha:** 2026-12-26
 - **Modifica:** ADR-0010 (la partida guardada lleva sus cartas) y ADR-0012 (el primer tour fuera del tablero, y tours que dependen de las cartas)
 

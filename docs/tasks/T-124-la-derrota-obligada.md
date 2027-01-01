@@ -36,7 +36,7 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | DO-01 | Las cuatro reglas | **Cerradas (23 dic 2026, SL-06 a SL-09):** vuela, llega en la ronda 3, se corta a los 25 s o a las 6 plantas, y no se gana ni se pierde nada | Cerrada | **Carmine (23 dic 2026)** |
-| DO-02 | ¿Dónde se apunta? | a) En `Progress.story`, como "Ada confía". b) En un campo nuevo de `Progress` | a): con b) sube `PROGRESS_VERSION` y todos los jugadores pierden su progreso (ADR-0014) | Carmine |
+| DO-02 | ¿Dónde se apunta? | **Cerrada (1 ene 2027, con T-122):** en `Progress.story`, como "Ada confía", con el nombre `slammerRetreat`. T-122 ya lo lee (`trial.after`); aquí se escribe | Cerrada | **Carmine (1 ene 2027)** |
 | DO-03 | ¿Cuándo se apunta? | a) En el corte, antes de las viñetas. b) Al acabar las viñetas | a): si cierra el juego a mitad de la historia, no repite la derrota | Carmine |
 | DO-04 | Las tropas del primer intento | a) Las mismas de la revancha. b) Unas 6 de cada 10 | a): con las 2000 monedas de salida, el bot llega a la ronda 3 en las 60 partidas con nivel base 7 y con el 8. Y no hay que escribir otro guion | Carmine |
 | DO-05 | ¿Salen voladoras antes que él? | a) Sí, una o dos en las rondas 1 y 2. b) No | a): el jugador descubre solo que no les llega, y entiende el corte | Carmine |
@@ -73,9 +73,9 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 - [ ] `PROGRESS_VERSION` no cambia (DO-02). Un perfil de la 0.44.0 carga igual.
 - [ ] La partida guarda que es el primer intento; sube `SAVE_VERSION` (regla 8).
 - [ ] La regla del corte y la llegada de Slammer en la ronda 3, puras y con test.
-- [ ] ADR: el mismo de T-122 cuenta también el primer intento.
+- [ ] ADR: el mismo de T-122 (ADR-0036) cuenta también el primer intento.
 - [ ] Simulación: con nivel base 7 y 8, 9 de cada 10 partidas o más llegan a la ronda 3.
-- [ ] Un parámetro de desarrollo para saltar a la revancha y otro para repetir la derrota.
+- [ ] Un parámetro de desarrollo para saltar a la revancha y otro para repetir la derrota. Ya existe `?intento=revancha` y `?intento=primero` (T-122), que hoy solo cambian lo que se lleva.
 - [ ] Textos en español e inglés (regla 6). Sonidos con alternativas (regla 10).
 - [ ] `mecanicas/brotes-y-rondas.md` y `mecanicas/jefes.md` al día.
 - [ ] `npm test` y `npm run build` pasan. Cabeceras y `npm run mapa` (regla 18).

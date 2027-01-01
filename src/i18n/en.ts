@@ -1206,6 +1206,10 @@ export const en: Dictionary = {
         vine: (from, to) => `From ${from} to ${to}`,
       },
       ready: 'Something to upgrade',
+      away: {
+        first: (outbreak) => `For ${outbreak}, it stays in Ada's workshop. Everywhere else, take it as usual.`,
+        rematch: (outbreak, boss) => `Ada's teaching it to aim upwards: it sits out ${outbreak} until ${boss}'s down. Everywhere else, take it as usual.`,
+      },
     },
   },
 
@@ -1374,6 +1378,17 @@ export const en: Dictionary = {
     hint: (max) => `Pick up to ${max}. They bring their charges to the match.`,
     count: (chosen, max) => `${chosen} of ${max} picked`,
     full: (max) => `You already have ${max}: drop one first`,
+    locked: "Ada and Patty made these for him. Once he's down, take them wherever you like.",
+    lockedFrom: (round) => `Arrives in round ${round}`,
+    lent: 'Lent by Ada',
+    lentHold: "Ada's lending it to you for this fight. It travels separately: it takes up no room.",
+    barred: {
+      first: () => "It's in Ada's workshop. Back soon.",
+      rematch: (boss) => `Ada's teaching it to aim upwards. Back once ${boss}'s down.`,
+    },
+    lockedLabel: 'Locked in',
+    barredLabel: "Can't be taken here",
+    returned: 'It reaches up now!',
     play: "Let's play!",
     none: 'No gadgets',
   },

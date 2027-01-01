@@ -193,6 +193,12 @@
   /* Con cuatro (la mochila, T-107), mas juntos y un poco mas abajo: no rozan la cuenta atras de la ronda. */
   .power-panel:has(> :nth-child(4)) { gap: 4px; margin-top: 9px; }
 }
+/* Cinco, con la traca prestada de la revancha de Slammer (T-122), en la pantalla mas baja: botones mas pequenos, entre la cuenta atras y el borde. */
+@media (max-height: 340px) {
+  .power-panel:has(> :nth-child(5)) { margin-top: 19px; }
+  .power-panel:has(> :nth-child(5)) .power { --power-size: 34px; border-radius: 10px; }
+  .power-panel:has(> :nth-child(5)) .power-icon { width: 26px; height: 26px; }
+}
 
 /* ---------- Carta ---------- */
 /* Tamano fijo (T-010): el nombre se corta con puntos suspensivos si no cabe; el precio siempre cabe. */

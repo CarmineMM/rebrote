@@ -95,6 +95,7 @@ Cómo se escriben los textos de Rebrote para que salgan en español y en inglés
   | Tirachinas; vaina; horquilla y liana (T-111) | Slingshot; pod; fork and vine |
   | Dionea, en femenino; espinas (T-118; nunca "atrapamoscas" ni "cepo" al jugador, ni "cañón") | Dionaea; thorns |
   | Paraguas; cubrir (T-119; nunca "sombrilla" ni "montar" para ponerlo) | Umbrella; cover |
+  | Candado, "Prestada por Ada" (T-122: lo que no se quita en el brote de Slammer) | Locked in, "Lent by Ada" |
   | Refugio; supervivientes; sitio; oficio, puesto; descansar, "de camino" (T-075) | Refuge; survivors; room; job, spot; resting, "on the way" |
   | Semillero, cesto, recoger; exploradores, banco del taller, recaderos (los oficios, T-075) | Seedbed, basket, collect; scouts, workbench, runners |
   | Enviar a otro refugio, regalo de despedida (T-076; nunca "vender" ni "despedir") | Send to another shelter, farewell gift (never "sell" or "fire") |

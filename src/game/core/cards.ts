@@ -1,7 +1,7 @@
 /**
  * Las cartas que se llevan a un brote (T-112, ADR-0034): cuales hay, cuales tiene el jugador, cuales elige y que deja hacer la
  * partida sin una de ellas. Caben `LIMITS.maxCards`; quien tiene mas elige las que quiera, de una a ese tope, y ninguna es
- * obligatoria (EC-01). Quien no, las lleva todas y no elige nada (EC-02).
+ * obligatoria (EC-01), salvo lo que mande un brote hasta vencer a su jefe (`outbreakKit.ts`, T-122). Quien no, las lleva todas y no elige nada (EC-02).
  *
  * La partida guarda las suyas (`MatchState.cards`): lo que se cambie despues en el Invernadero no la toca. Lo elegido se
  * recuerda en el perfil (`src/game/cardChoice.ts`).
