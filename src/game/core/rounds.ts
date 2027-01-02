@@ -6,6 +6,7 @@
  * en el brote 1), un grupo mas del guion.
  */
 import { BOARD, CLONE, CODE_RED, CROWD, ENEMIES, MELISSA, MORRIS, ROUND_PREP, STEALTH } from '../config/balance';
+import { springAmbush } from './ambush';
 import type { Cell } from './board';
 import { enemyPower, isAsleep, isBoss, isDefeated, rollEnemyLevel, sneaks, spawnEnemy, type Enemy, type EnemyKind } from './combat';
 import type { MatchState } from './match';
@@ -570,6 +571,12 @@ export function stepRound(state: MatchState, dtMs: number, spawnX: number, rando
     if (fightsByRebooting(group.kind)) round = { ...round, rebootFight: newRebootFight() };
     if (fightsAtDoors(group.kind) || fightsByRebooting(group.kind) || fightsFromRoofs(group.kind)) fightMs = elapsedMs - group.atMs;
     released++;
+  }
+  // La derrota obligada (T-124): en el primer intento, el jefe entra antes de su ronda, ademas de lo del guion.
+  const ambushed = springAmbush(current, index, elapsedMs, spawnX);
+  if (ambushed) {
+    current = ambushed;
+    spawned.push(current.enemies[current.enemies.length - 1]);
   }
   // Los gusanos de Morris (MR-07): mientras vive, uno cada poco por turnos en los cinco carriles, con los niveles de la ronda.
   if (brood) {

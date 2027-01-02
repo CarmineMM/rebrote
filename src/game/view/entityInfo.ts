@@ -36,7 +36,7 @@ import { isRetreating } from '../core/morrisRetreat';
 import type { Silhouette } from '../core/reboot';
 import { cancelCost, fightsByRebooting, rebootCrossMs, rebootPauseMs, type RebootFight } from '../core/rebootFight';
 import { napLeft } from '../core/nap';
-import { dives } from '../core/diveFight';
+import { dives, taunts } from '../core/diveFight';
 import { fightsFromRoofs, isRoofEnraged } from '../core/roofFight';
 import { meltDps } from '../core/smelter';
 import { boostedDamage, boostedRate, type Boosted } from '../core/boost';
@@ -428,6 +428,7 @@ function enemyAbout(enemy: Enemy, iceWorks: boolean): string {
   if (kind === 'brain') return about.brain(formatNumber(BRAIN.hopLength));
   if (kind === 'michelangelo') return about.michelangelo(isAsleep(enemy));
   if (kind === 'melissa') return about.melissa(isAsleep(enemy));
+  if (taunts(enemy)) return about.slammerAmbush;
   if (kind === 'slammerCopy') return about.slammerCopy(formatPercent(SLAMMER.copies.damage));
   return about[kind];
 }
@@ -604,8 +605,8 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
     rows.push({ label: t.stats.nextPoem, value: poemWarning(enemy) !== null ? t.stats.poemNow : t.stats.poemIn(left) });
   }
   if (boss) {
-    // La estatua dormida (T-056) no cae: vuelve llena (ya lo dice arriba).
-    if (!isAsleep(enemy)) rows.push({ label: t.stats.onDefeat, value: t.stats.youWin });
+    // La estatua dormida (T-056) no cae: vuelve llena (ya lo dice arriba). Y el dia de la derrota obligada (T-124) no se promete ganar.
+    if (!isAsleep(enemy) && !taunts(enemy)) rows.push({ label: t.stats.onDefeat, value: t.stats.youWin });
   } else {
     if (leavesClone(enemy)) rows.push({ label: t.stats.onDefeat, value: t.stats.leavesClone });
     rows.push(enemy.risen ? t.fallen.stats.reward : { label: t.stats.reward, value: t.stats.rewardValue(enemyReward(enemy)) });

@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.50.0 | 2 ene 2027 | T-124 | La derrota obligada ante Slammer: la primera vez llega en la ronda 3, aplasta una planta cada 3 segundos y nada lo alcanza. A los 25 segundos, o a las 6 plantas, Boxer manda recoger y se funde a negro hasta el Invernadero, sin pantalla de derrota y sin ganar ni perder nada. Pasa una vez por jugador; desde ahí, la revancha con la dionea, el paraguas y la traca. |
 | 0.49.1 | 2 ene 2027 | T-123 | Dos sonidos elegidos por Carmine: Slammer cruza el cielo con un silbido que baja y un roce de tela, y Dropper cae con un silbido y un golpe de lata. |
 | 0.49.0 | 2 ene 2027 | T-123 | Slammer, el Relámpago, el jefe del brote 12 y el más pequeño del juego: un gusano aviador que da vueltas por encima del jardín y se lanza en picado, primero sobre las dioneas. Con un paraguas rebota y se queda 5 segundos en el suelo; sin él, aplasta la planta y deja una copia suya que también se lanza. En el aire, la dionea le hace un tercio del daño. En la ronda 4 se le ve cruzar el cielo. El brote 12 ya se abre al vencer a Blaster. |
 | 0.48.2 | 1 ene 2027 | T-122 | Lo que se lleva al brote de Slammer: hasta vencerlo, la dionea y el paraguas van puestos y con candado, Ada presta su traca y el Tirachinas se queda en su taller. Vencido, todo es libre. El panel de antes del brote lleva cuatro fichas por fila cuando hay muchas, y cabe entero en el móvil. Aún en preparación: se ve con `?brote=12&intento=revancha`. |

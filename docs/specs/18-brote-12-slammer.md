@@ -2,7 +2,7 @@
 
 Diseño del 28 dic 2026, acortado esa misma noche por Carmine. El jefe más pequeño y más rápido del juego: la primera vez te gana. Lo construyen T-116 a T-126. Las piezas que se inventan para vencerlo, en `19-piezas-del-aire.md`. Lo marcado "propuesta" está por aprobar; todos los números son PROVISIONAL.
 
-**Estado:** sus cinco rondas están desde T-121 (0.48.1) y Slammer, desde T-123 (0.49.0). Lo que se lleva ya está (T-122, 0.48.2): `?brote=12&intento=revancha`, y sin `intento`, el primer intento. Falta la derrota obligada (T-124) y su historia (T-125).
+**Estado:** sus cinco rondas están desde T-121 (0.48.1) y Slammer, desde T-123 (0.49.0). Lo que se lleva (T-122, 0.48.2) y la derrota obligada (T-124, 0.50.0) también: jugando se pasa del primer intento a la revancha. Falta la historia (T-125).
 
 ## Idea
 
@@ -35,13 +35,23 @@ Decidida por Carmine el 22 y el 23 dic 2026 (SL-06 a SL-09, `13-la-ciudad-y-el-f
 | Cuándo | Qué pasa |
 |---|---|
 | Rondas 1 y 2 | Las mismas de la revancha. Pasan las primeras voladoras: sueltan lo que llevan y se van. Nada las alcanza |
-| Ronda 3, a los 15 s | Llega Slammer. Aplasta una planta cada 3 s y sube al momento (DO-06, propuesta) |
+| Ronda 3, a los 15 s | Llega Slammer. Aplasta una planta cada 3 s y sube al momento (DO-06, Carmine, 2 ene 2027) |
 | A los 25 s, o al perder 6 plantas | Boxer: "¡No le llegamos! ¡Recojan, nos vamos!" Fundido a negro |
 | Después | Al Invernadero. Sin menú de derrota. Ada y Patty tienen una idea |
 
 - **No se gana ni se pierde nada:** ni semillas, ni regalo de consuelo, ni cuenta para la ayuda de Patty y Boxer.
 - **Una vez por jugador.** Quien pierda antes de que llegue Slammer pierde de verdad y la tiene pendiente.
-- **Llegan todos a verlo.** Con las rondas 1 y 2 enteras, el bot alcanza la ronda 3 en las 60 partidas, tanto con nivel base 7 como con el 8. Eso se midió con las cargas de Dropper a 9: con 15 (T-121), T-124 lo repite.
+- **Llegan todos a verlo desde el nivel base 7.** Medido con el juego ya hecho (T-124, 2 ene 2027, `slammer.sim.ts`), con las cargas de Dropper a 15 y sin piezas del aire, 60 partidas por caso:
+
+| Nivel base | Llegan a la ronda 3 | Con él en el jardín | Aplasta | Hasta el corte | Vidas en el corte |
+|---|---|---|---|---|---|
+| 6 | 0 | | | | |
+| **7** | **60** | 18 s | 6 | 4,4 min | 2,2 |
+| **8** | **60** | 18 s | 6 | 4,2 min | 2,2 |
+| 13 | 60 | 18 s | 6 | 3,6 min | 3 |
+
+- **Con el 6 no llega ninguna:** pierden de verdad en las rondas 1 y 2. A Blaster se le vence con el 7 u 8, así que casi nadie debería entrar con menos.
+- **Siempre corta la sexta planta,** a los 18 s. Los 25 s quedan para quien tenga menos de 6 en el jardín.
 
 ## Lo que se lleva (T-122)
 

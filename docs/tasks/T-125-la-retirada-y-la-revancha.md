@@ -15,6 +15,8 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 
 - Los comentarios van en `REMARKS` (`src/ui/story/remarks.ts:43`), uno por ronda.
 - Las viñetas salen al vencer a un jefe (`STORY_AFTER_BOSS`, `src/ui/story/stories.ts:281`), al empezar una ronda (`STORY_AT_ROUND`, `:305`) o al entrar al Invernadero lo que quedó sin ver (`storiesAt`, `:373`). **No hay un momento para "se retiraron":** es nuevo.
+- **Las viñetas de la retirada necesitan su propio nombre (T-124, 0.50.0).** `slammerRetreat` se apunta en el corte, antes de que salgan: con ese mismo nombre contarían como ya vistas. Salen al entrar al Invernadero con `slammerRetreat` visto y las suyas sin ver. Hoy el corte lleva directo al Invernadero (`RetreatCall`, `src/ui/story/RetreatCall.tsx`), con el negro puesto hasta que está listo.
+- **En el corte ya hablan dos:** Boxer grita y Slammer presume ("¡Diez minutos! Me sobraron nueve.").
 - Boxer habla en español neutro y de "ustedes"; Patty y Ada, en español de España y de "vosotros". Lo vigila un test.
 - El premio de vencer a un jefe pasa al progreso en una sola escritura (`recordPayout`, `src/game/progress.ts`).
 

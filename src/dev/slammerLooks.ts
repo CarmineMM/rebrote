@@ -108,7 +108,7 @@ class Flyer {
   }
 }
 
-const circling = (from: DiveSpot, spentMs: number, flownMs = 0): Dive => ({ stage: 'circling', ms: HOLD - spentMs, stageMs: HOLD, from, flownMs, target: null, ground: null, dazed: false });
+const circling = (from: DiveSpot, spentMs: number, flownMs = 0): Dive => ({ stage: 'circling', ms: HOLD - spentMs, stageMs: HOLD, from, flownMs, target: null, ground: null, dazed: false, ambush: false });
 
 interface Actor {
   readonly design: SlammerDesign;

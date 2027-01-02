@@ -11,6 +11,9 @@
  * `SLAMMER.copies.max` a la vez. **Las copias** son otro tipo (`slammerCopy`), que vive arriba: se lanzan igual, quitan parte de la vida llena de lo
  * que golpean, suben al momento y se rompen contra un paraguas. Con un tercio de la vida o menos (`isDiveEnraged`) se lanza antes y a cualquiera.
  *
+ * **El dia de la derrota obligada** (T-124, `Dive.ambush`; lo lleva `ambush.ts`): se lanza cada poco sobre cualquier cosa que dispare, la aplasta, no deja
+ * copia y sube al momento. Nunca pisa el suelo, asi que nada le llega; las plantas le disparan igual, para que se vea (`taunts`).
+ *
  * Lo avanza `stepDive` desde `stepCombat`, a tiempo fijo: el hielo no cambia sus tiempos. Donde esta sale siempre de su turno (`divePoint`), asi que la
  * vista lo pinta desde el estado. Sus refuerzos son los de su ronda (`RoundScript.reinforcements`).
  */
@@ -51,6 +54,8 @@ export interface Dive {
   readonly ground: DiveSpot | null;
   /** En el suelo: ¿lo tumbaron (un paraguas o la traca)? Esta mareado. */
   readonly dazed: boolean;
+  /** El dia de la derrota obligada (T-124): cae cada `SLAMMER.everyMs.ambush` y sube al momento. */
+  readonly ambush: boolean;
 }
 
 /** En que acaba un picado: rebota, se rompe (una copia contra un paraguas), aplasta, golpea (una copia) o no habia nada. */
@@ -72,6 +77,11 @@ export function dives(kind: EnemyKind | null): boolean {
 /** ¿Esta en el suelo? Ahi le da todo lo que da a los demas. */
 export function isDown(enemy: Diver): boolean {
   return enemy.dive?.stage === 'down';
+}
+
+/** ¿Le disparan aunque no le lleguen? Slammer, el dia de la derrota obligada (T-124): las semillas pasan por debajo y se ve. */
+export function taunts(enemy: Diver): boolean {
+  return enemy.dive?.ambush === true;
 }
 
 /** ¿Se lanza antes y a cualquiera? Slammer, con `SLAMMER.enragedBelow` de su vida o menos. Sus copias, nunca. */
@@ -124,10 +134,13 @@ export function diveOf(kind: EnemyKind, id: number, lane: number, x: number): Di
 }
 
 /** El turno con que sale, desde `from`: dando vueltas, a un turno entero de su primer picado. `id` reparte a las copias por el ocho. */
-function newDive(from: DiveSpot, id: number): Dive {
-  const ms = SLAMMER.everyMs.calm - SLAMMER.warnMs;
-  return { stage: 'circling', ms, stageMs: ms, from, flownMs: (id * SLAMMER.orbit.spreadMs) % SLAMMER.orbit.periodMs, target: null, ground: null, dazed: false };
+function newDive(from: DiveSpot, id: number, ambush = false): Dive {
+  const ms = (ambush ? SLAMMER.everyMs.ambush : SLAMMER.everyMs.calm) - SLAMMER.warnMs;
+  return { stage: 'circling', ms, stageMs: ms, from, flownMs: (id * SLAMMER.orbit.spreadMs) % SLAMMER.orbit.periodMs, target: null, ground: null, dazed: false, ambush };
 }
+
+/** El turno con que llega el dia de la derrota obligada (T-124). */
+export const ambushDive = ({ x, lane }: DiveSpot): Dive => newDive({ x, lane }, 0, true);
 
 /**
  * A que casilla se lanza: una antiaerea mientras haya alguna; si no, o enfurecido (`any`), cualquier cosa que dispare, al azar. No repite la ultima
@@ -197,7 +210,7 @@ export function stepDive(e: Mutable<Enemy>, step: DiveStep): boolean {
     return true;
   }
   if (dive.stage === 'circling') {
-    const target = pickDive(step, dive.target, isDiveEnraged(e), step.random);
+    const target = pickDive(step, dive.target, dive.ambush || isDiveEnraged(e), step.random);
     if (target) {
       const { x, lane } = divePoint(dive);
       dive = { ...dive, stage: 'diving', ms: SLAMMER.warnMs, stageMs: SLAMMER.warnMs, from: { x, lane }, target };
@@ -235,6 +248,12 @@ function strike(e: Mutable<Enemy>, dive: Dive, { plants, copies, born, events, n
     dived(sown ? 'hurt' : 'missed');
     if (sown) damageSown(plants, cell, sownMaxHp(sown) * SLAMMER.copies.damage, events);
     place(e, circling(dive, at, SLAMMER.everyMs.calm));
+    return true;
+  }
+  if (dive.ambush) {
+    dived(sown ? 'crushed' : 'missed');
+    if (sown) damageSown(plants, cell, Infinity, events);
+    place(e, circling(dive, at, SLAMMER.everyMs.ambush));
     return true;
   }
   let left: Enemy | null = null;
@@ -289,8 +308,8 @@ const isSpot = (value: unknown): value is DiveSpot => typeof value === 'object' 
 /** ¿Es un turno de Slammer o de una copia de una partida guardada (`Enemy.dive`)? */
 export function isDive(value: unknown): value is Dive {
   if (typeof value !== 'object' || value === null) return false;
-  const { stage, ms, stageMs, from, flownMs, target, ground, dazed } = value as Dive;
-  if (!isMs(ms) || !isMs(stageMs) || ms > stageMs || !isSpot(from) || !isMs(flownMs) || typeof dazed !== 'boolean') return false;
+  const { stage, ms, stageMs, from, flownMs, target, ground, dazed, ambush } = value as Dive;
+  if (!isMs(ms) || !isMs(stageMs) || ms > stageMs || !isSpot(from) || !isMs(flownMs) || typeof dazed !== 'boolean' || typeof ambush !== 'boolean') return false;
   if (target !== null && !(typeof target === 'object' && Number.isInteger(target.lane) && Number.isInteger(target.col) && isOnBoard(target))) return false;
   if (stage === 'down') return isSpot(ground);
   return ground === null && (stage === 'circling' || (stage === 'diving' && target !== null));

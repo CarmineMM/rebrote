@@ -61,6 +61,7 @@ import { isSpoken, nameAfterStory, type StoryId } from './ui/story/stories';
 import { CinematicOverlay } from './ui/story/CinematicOverlay';
 import { cinematicOf } from './game/view/cinematic/cinematics';
 import type { CinematicCutouts } from './game/view/portrait';
+import { RetreatCall } from './ui/story/RetreatCall';
 import { StoryOverlay } from './ui/story/StoryOverlay';
 import { useStory } from './ui/story/useStory';
 import { BetaNotice } from './ui/beta/BetaNotice';
@@ -123,14 +124,14 @@ export function App() {
   /** Lo que la partida cuenta al HUD, con la pausa y la velocidad. */
   const hud = useMatchHud();
   const { balance, lives, selected, preview, plantPanel, powers, selectedPower, round, boss, overload } = hud;
-  const { loss, win, lost, won, unlock, info, paused, setPaused, speed, nextGameSpeed, acceptUnlock, closeInfo } = hud;
+  const { loss, win, lost, won, retreated, unlock, info, paused, setPaused, speed, nextGameSpeed, acceptUnlock, closeInfo } = hud;
   const resetHud = hud.reset;
   const hudRef = useRef<HTMLElement>(null);
   const onBoard = screen === 'board';
   // En el movil, si la ronda no cabe al lado de los corazones, baja debajo de ellos.
   const hudTight = useHudFit(hudRef, onBoard && round !== null);
-  /** Partida acabada (perdida o ganada): solo queda jugar otra vez o volver al menu. */
-  const over = lost || won;
+  /** Partida acabada (perdida o ganada): solo queda jugar otra vez o volver al menu. Con la derrota obligada (T-124), ni eso: se va sola. */
+  const over = lost || won || retreated;
   /** Se vencio al jefe del brote: lo que Boxer cuenta de el sale antes de la victoria (T-031). */
   const wonOutbreak = onBoard && won && !lost ? (round?.outbreak ?? FIRST_OUTBREAK) : null;
   /** "¡Refugio abierto!" (T-075): tras las viñetas de "Ada confia", antes del aviso de beta y de la victoria. */
@@ -587,6 +588,9 @@ export function App() {
           onMenu={exitToCover}
         />
       )}
+
+      {/* La derrota obligada ante Slammer (T-124): el grito de Boxer y el fundido, hasta que se ve el Invernadero. */}
+      <RetreatCall on={onBoard && retreated} ready={ready && screen === 'title'} covered={needsLandscape || (onBoard && !ready)} onDark={exitToGreenhouse} />
 
       {refugeOn && <RefugeNotice onClose={closeRefuge} />}
       {betaOn && <BetaNotice onShown={beta.shown} onClose={dismissBeta} />}

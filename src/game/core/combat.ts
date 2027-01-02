@@ -28,7 +28,7 @@ import { blastGrenade, distanceToCell, explode } from './blasts';
 import { bittenColumn, firstSownInPath, hopLanding, isShield, rangedColumn, waveReach } from './lanePath';
 import { seedDamage, takeCover } from './cover';
 import { stepSnipe } from './snipe';
-import { diveOf, isDiveEnraged, stepDive, type Dive } from './diveFight';
+import { diveOf, isDiveEnraged, stepDive, taunts, type Dive } from './diveFight';
 import { fallPayloads, fullLoad, isAloft, stepFlyer, type Payload } from './flyers';
 import { isAirborne, isOutOfReach } from './reach';
 import { rollWheels, wearCaltrops } from './devices';
@@ -423,13 +423,13 @@ export function jumpsCrossed(enemy: Enemy): number {
 /**
  * ¿Tiene la planta de la casilla a quien disparar? Un enemigo vivo de su carril, por delante de ella
  * y que ya pisa el tablero. A los que ya la pasaron no les dispara, ni a los que estan en el aire o bajo tierra (T-051) ni a
- * los ocultos (T-038). La estatua dormida de Michelangelo (T-056), solo durante el ataque (`attacking`): en la preparacion no
+ * los ocultos (T-038); a Slammer, el dia en que no le llegan, si (`taunts`, T-124). La estatua dormida de Michelangelo (T-056), solo durante el ataque (`attacking`): en la preparacion no
  * hay a quien disparar.
  */
 export function hasTarget(enemies: readonly Enemy[], cell: Cell, attacking = true): boolean {
   const plantX = cell.col + 0.5;
   return enemies.some(
-    (e) => e.lane === cell.lane && e.hp > 0 && e.x > plantX && onLawn(e) && !isOutOfReach(e) && !isHidden(e) && (attacking || !isAsleep(e)),
+    (e) => e.lane === cell.lane && e.hp > 0 && e.x > plantX && onLawn(e) && (!isOutOfReach(e) || taunts(e)) && !isHidden(e) && (attacking || !isAsleep(e)),
   );
 }
 

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { OUTBREAKS } from './config/balance';
 import { createMatch } from './core/match';
-import type { OutbreakId } from './core/outbreaks';
+import { kitRules } from './core/outbreakKit';
+import { outbreakScript, type OutbreakId } from './core/outbreaks';
 import {
   PROGRESS_KEY,
   PROGRESS_VERSION,
@@ -147,6 +148,18 @@ describe('progreso permanente: la historia vista (T-031)', () => {
     keeperOn(store).recordDefeat(CREEPER);
     keeperOn(store).recordStory('creeperDown');
     expect(keeperOn(store).read()).toEqual({ ...emptyProgress(), defeated: ['creeper'], story: ['creeperDown'] });
+  });
+
+  it('la retirada ante Slammer (T-124) solo apunta que ya paso: ni semillas, ni engranajes, ni derrotas, ni jefe vencido', () => {
+    const before = { ...emptyProgress(), defeated: ['blaster'], seeds: 300, gears: 40, losses: { slammer: 2 } };
+    const store = memoryStore({ [PROGRESS_KEY]: encodeProgress(before) });
+    const { after } = outbreakScript('slammer').trial!;
+    keeperOn(store).recordStory(after);
+    expect(keeperOn(store).read()).toEqual({ ...before, story: [after] });
+    expect(store.writes).toBe(1);
+    // Otro jugador del mismo navegador sigue con la suya pendiente: cada uno tiene su almacen.
+    const stage = (read: ReturnType<typeof keeperOn>) => kitRules('slammer', read.read().defeated, read.read().story).stage;
+    expect([stage(keeperOn(store)), stage(keeperOn(memoryStore()))]).toEqual(['rematch', 'first']);
   });
 });
 

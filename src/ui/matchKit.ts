@@ -102,12 +102,12 @@ export const DEV_FIRECRACKER = import.meta.env.DEV ? firecrackerFromParam(new UR
 /**
  * Lo que trae del Invernadero una partida nueva: los poderes comprados que el jugador eligio (T-022), el nivel base (T-023), las mejoras del
  * Taller (T-073), el Tirachinas (T-113), sus cartas (T-112), el reparto del Refugio (T-075) y lo investigado (T-083). En desarrollo, los
- * atajos mandan sobre lo suyo, pero no sobre lo que el brote no deja llevar (T-122). `picked`, las cartas del panel de ese brote.
+ * atajos mandan sobre lo suyo, pero no sobre lo que el brote no deja llevar (T-122). Dice tambien si es el primer intento, el de la derrota obligada (T-124). `picked`, las cartas del panel de ese brote.
  */
 export function newMatchKit(progress: Progress, outbreak: OutbreakId = FIRST_OUTBREAK, picked?: readonly CardId[]): Omit<MatchRequest, 'outbreak' | 'resume' | 'pendingUnlock'> {
   const { cards, rules } = outbreakCards(progress, outbreak);
   return {
-    loadout: withLent(DEV_POWERS ?? carriedLoadout(progress), rules.lent),
+    loadout: withLent(DEV_POWERS ?? carriedLoadout(progress), rules.lent, rules.absent),
     baseLevel: DEV_BASE_LEVEL ?? progress.baseLevel,
     upgrades: { ...(DEV_UPGRADES ?? progress.upgrades), ...DEV_SLINGSHOT, ...(DEV_ANTIAIR !== null && { antiair: DEV_ANTIAIR - 1 }), ...(DEV_UMBRELLA !== null && { umbrella: DEV_UMBRELLA - 1 }) },
     slingshot: hasSlingshot(progress),
@@ -116,5 +116,6 @@ export function newMatchKit(progress: Progress, outbreak: OutbreakId = FIRST_OUT
     cards: newMatchCards(cards, rules, picked),
     jobs: matchJobs(progress.refuge),
     research: progress.research,
+    firstTry: rules.stage === 'first',
   };
 }

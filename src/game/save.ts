@@ -8,6 +8,7 @@
  * Sin almacen, se usa el del jugador activo (`profiles.store()`).
  */
 import { BOARD, CROSSBOW, ENEMIES, LIMITS, LIVES, SLINGSHOT } from './config/balance';
+import { isAmbush, isCutShort } from './core/ambush';
 import { antiairMaxHp, isJetList } from './core/antiair';
 import { isMatchCards } from './core/cards';
 import type { Burn, Enemy, Hop, Jump, Recital, Slow, Statue } from './core/combat';
@@ -102,8 +103,9 @@ export const SAVE_KEY = 'partida';
  * La 49 (T-119), el paraguas que cubre a cada pieza (`mount`) y su nivel (`Upgrades.umbrella`).
  * La 50 (T-120), las tracas de Ada encendidas (`MatchState.firecrackers`) y su hueco en el panel. La 51 (T-123), Slammer y sus copias: su turno de
  * picados (`Enemy.dive`); el brote 12 deja de estar en preparacion: con ella se descartan tambien las del brote 12 sin jefe.
+ * La 52 (T-124), la derrota obligada: si la partida es el primer intento y como va (`MatchState.ambush`), y los picados de ese dia (`Dive.ambush`).
  */
-export const SAVE_VERSION = 51;
+export const SAVE_VERSION = 52;
 
 export interface SavedGame {
   readonly version: number;
@@ -128,9 +130,9 @@ export interface SaveSummary {
 
 export type { SaveStore };
 
-/** Una partida acabada (sin vidas o ganada) no se guarda: perder obliga a empezar desde la ronda 1. */
+/** Una partida acabada (sin vidas, ganada o cortada por la retirada, T-124) no se guarda: perder obliga a empezar desde la ronda 1. */
 export function isSavable(match: MatchState): boolean {
-  return match.lives > 0 && match.round.phase !== 'won';
+  return match.lives > 0 && match.round.phase !== 'won' && !isCutShort(match);
 }
 
 export function encodeSave(match: MatchState, pendingUnlock: UnlockInfo | null, savedAt: number): string {
@@ -506,6 +508,7 @@ export function isMatchState(value: unknown): value is MatchState {
     isMatchSeeds(value.seeds, value.outbreak) &&
     isFairKit(value.outbreak, value.seeds.replay, value.cards) &&
     typeof value.overload === 'boolean' &&
+    (value.ambush === null || isAmbush(value.ambush, value.outbreak)) &&
     isInt(value.nextId, 0)
   );
 }

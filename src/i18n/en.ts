@@ -971,6 +971,7 @@ export const en: Dictionary = {
     },
     runnerCoins: (amount) => `${amount} coins`,
     boxerHelp: 'I’ll help you, friend!',
+    retreat: "We can't reach him! Pack up, we're leaving!",
     praise: {
       first: {
         relocate: 'Perfect move! You used that so well!',
@@ -1821,6 +1822,9 @@ export const en: Dictionary = {
       aloft: 'Up high',
       aloftValue: 'Dionaeas and firecrackers hit it',
       aloftNote: (share) => `${share ? `dionaeas deal only ${share} of their damage; ` : ''}everything else passes underneath`,
+      ambushDamageNote: 'no matter how much health it has, and goes straight back up',
+      ambushAloftValue: 'Nothing reaches it',
+      ambushAloftNote: 'everything you fire passes underneath',
       knock: 'Knock it down',
       knockValue: (time) => `An umbrella: ${time} on the ground`,
       knockNote: 'it bounces off and stays in that lane, where everything can hit it',
@@ -1864,6 +1868,7 @@ export const en: Dictionary = {
       behindRoof: 'Hiding: nothing reaches it',
       inSight: 'In sight!',
       circling: 'Up high: only dionaeas and firecrackers hit it',
+      ambushCircling: 'Up high: nothing reaches it',
       diving: 'Diving!',
       grounded: 'On the ground! Everything hits it',
       napping: (time) => `Asleep: wakes up in ${time} of attack`,
@@ -2105,6 +2110,8 @@ export const en: Dictionary = {
           "It never comes down to the garden: it goes from rooftop to rooftop and shoots at whatever hits hardest. Half a second before it leans out, its spyglass glints. While it aims, a line of light reaches its target, and that is when you can hit it, from the lane it's in. If it hits, your plant falls asleep and more troops come in down that lane. A wall in front stops the shot, but it breaks. When its health is low, it aims at two at once. It doesn't cross the garden: its troops do.",
         slammer:
           "The smallest boss, and the fastest. It never comes down to walk: it circles above the garden, where only dionaeas and firecrackers reach it, and every so often it dives, on your dionaeas first. Its shadow marks the tile just before. If it lands on a plant, it flattens it, no matter how much health it has, and leaves a copy of itself behind. If there's an umbrella, it bounces off and lies on the ground, dizzy: that's when everything can hit it. When its health is low, it dives more often and on anything. It doesn't cross the garden: its troops do.",
+        slammerAmbush:
+          'The smallest boss, and the fastest. It never comes down to walk: it circles above the garden, higher than anything you have can reach, and every so often it dives. Its shadow marks the tile just before. Whatever it flattens is gone, no matter how much health it has.',
         slammerCopy: (share) =>
           `It came out of Slammer when it flattened a plant. It circles up high and dives just like it does: each hit takes ${share} of the plant's health. It breaks against an umbrella, and a dionaea shoots it down in the air. It falls when Slammer does.`,
         melissa: (shielded) =>

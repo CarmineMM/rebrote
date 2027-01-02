@@ -99,9 +99,28 @@ export interface OutbreakScript {
   /**
    * La prueba del jefe (T-122, ADR-0036; reglas en `outbreakKit.ts`): lo que manda el brote sobre lo que se lleva mientras no se le vence. `after`, la
    * secuencia de la historia que acaba el primer intento (DO-02); desde ella, `locked` son cartas puestas y con candado y `lent`, ingenios prestados.
-   * `barred`, las cartas que no se pueden llevar, tambien en el primer intento. Solo el 12. Sin decirlo, todo es libre.
+   * `barred`, las cartas que no se pueden llevar, tambien en el primer intento. `ambush`, la derrota obligada de ese dia (T-124). Solo el 12. Sin
+   * decirlo, todo es libre.
    */
-  readonly trial?: { readonly after: string; readonly locked: readonly CardId[]; readonly lent: readonly PowerId[]; readonly barred: readonly CardId[] };
+  readonly trial?: {
+    readonly after: string;
+    readonly locked: readonly CardId[];
+    readonly lent: readonly PowerId[];
+    readonly barred: readonly CardId[];
+    readonly ambush: AmbushScript;
+  };
+}
+
+/** La derrota obligada del primer intento (T-124, `ambush.ts`): cuando llega el jefe antes de tiempo y cuando se corta. */
+export interface AmbushScript {
+  /** La ronda en que llega, desde 0. */
+  readonly round: number;
+  /** Milisegundos desde que empieza el ataque de esa ronda, y por que carril entra. */
+  readonly atMs: number;
+  readonly lane: number;
+  /** Se corta a los `lastsMs` de llegar o en cuanto aplasta `maxCrushed` cosas: lo que pase antes. */
+  readonly lastsMs: number;
+  readonly maxCrushed: number;
 }
 
 /** Brote con el que empieza el juego: el primero de la lista. */

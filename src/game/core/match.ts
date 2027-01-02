@@ -7,6 +7,7 @@
  */
 import { BOARD, COSTS, LIVES, SLINGSHOT } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
+import { newAmbush, type Ambush } from './ambush';
 import { CARDS } from './cards';
 import { createAntiair, type Antiair, type Jet } from './antiair';
 import type { Bullet, Enemy, Grenade, Spit, Verse } from './combat';
@@ -221,6 +222,8 @@ export interface MatchState {
    * false en un brote sin sobrecarga, y al empezar cada ronda.
    */
   readonly overload: boolean;
+  /** La derrota obligada (T-124, `ambush.ts`) si es el primer intento de un brote que la tiene; null en las demas partidas. No cambia de una a otra. */
+  readonly ambush: Ambush | null;
   /** Siguiente id libre para enemigos y balas: la vista sigue a cada uno por su id. */
   readonly nextId: number;
 }
@@ -235,6 +238,7 @@ export interface MatchState {
  * `carriedFeatures`); sin el, nada. `upgrades`, las mejoras del Taller de Ada para sus ballestas (T-073); sin ellas, ninguna.
  * `jobs`, el reparto del Refugio (T-075); sin el, nadie trabaja. `research`, lo investigado en la mesa (T-083); sin ello, nada.
  * `replayed`, si el brote ya se habia vuelto a ganar (0.30.24): desde el 5, da menos que la primera vez que se repite. `cards`, las que lleva (T-112); sin ellas, todas.
+ * `firstTry`, si es el primer intento de un brote con derrota obligada (T-124).
  */
 export function createMatch(
   balance?: number,
@@ -249,6 +253,7 @@ export function createMatch(
   research: readonly ResearchId[] = NO_RESEARCH,
   replayed = false,
   cards: readonly CardId[] = CARDS,
+  firstTry = false,
 ): MatchState {
   if (!isBaseLevel(baseLevel)) throw new Error(`Nivel base invalido: ${baseLevel}`);
   if (!isUpgrades(upgrades)) throw new Error(`Mejoras invalidas: ${JSON.stringify(upgrades)}`);
@@ -289,6 +294,7 @@ export function createMatch(
     incomeMs: 0,
     seeds: newMatchSeeds(replay, replayed),
     overload: false,
+    ambush: firstTry ? newAmbush(outbreak) : null,
     nextId: 1,
   };
 }

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { COSTS, LIVES } from './config/balance';
+import { springAmbush } from './core/ambush';
+import { CARDS } from './core/cards';
 import { spawnEnemy, stepCombat } from './core/combat';
 import { createMatch, createPlant, earn, playCard, type MatchState } from './core/match';
 import { FIRST_OUTBREAK, roundCount } from './core/outbreaks';
@@ -157,6 +159,26 @@ describe('partida guardada (T-011)', () => {
     expect(() => clearSave(broken)).not.toThrow();
     expect(readSave(null)).toBeNull();
     expect(writeSave(createMatch(), null, null)).toBe(false);
+  });
+});
+
+describe('partida guardada: la derrota obligada (T-124)', () => {
+  // Sin el Tirachinas, que en este brote no se lleva (T-122).
+  const attempt = createMatch(0, 2, 'slammer', false, [], 1, undefined, undefined, undefined, undefined, false, CARDS.filter((card) => card !== 'slingshot'), true);
+  const arrived: MatchState = { ...springAmbush(attempt, 2, 15_000, 9)!, ambush: { sinceMs: 7_000, crushed: 2, over: false } };
+  const saved = (match: MatchState) => decodeSave(encodeSave(match, null, 0))?.match;
+
+  it('sigue siendo el primer intento al continuar, antes de que llegue y con el en el jardin', () => {
+    expect(saved(attempt)).toEqual(attempt);
+    expect(saved(arrived)).toEqual(arrived);
+    expect(arrived.enemies[0]).toMatchObject({ kind: 'slammer', dive: { ambush: true } });
+  });
+
+  it('sin el campo, rota o ya cortada, no vale', () => {
+    const { ambush: _, ...without } = attempt;
+    for (const match of [without, { ...attempt, ambush: {} }, { ...attempt, ambush: { ...arrived.ambush, over: true } }]) {
+      expect(saved(match as MatchState), JSON.stringify((match as MatchState).ambush)).toBeUndefined();
+    }
   });
 });
 

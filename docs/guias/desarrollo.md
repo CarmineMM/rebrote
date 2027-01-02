@@ -25,7 +25,7 @@ Comandos, atajos para probar y páginas que solo existen con `npm run dev`. Dón
 ## Atajos para probar (solo con `npm run dev`)
 
 - `?brote=N` en la dirección: "Nueva partida" empieza ese brote, también uno en preparación que la ruta aún no deja elegir (ADR-0015). Para el 12, Slammer: `?brote=12&nivelbase=11&intento=revancha` es su nivel de referencia. También cambia "Siguiente brote" del Invernadero, que pasa por el panel de lo que se lleva (T-122).
-- `?intento=revancha` o `?intento=primero`: el brote 12 va como en la revancha (piezas con candado, traca prestada) o como en el primer intento (sin piezas ni Tirachinas), diga lo que diga el progreso (T-122). Sin él, hasta T-124, el primero.
+- `?intento=revancha` o `?intento=primero`: el brote 12 va como en la revancha (piezas con candado, traca prestada) o como en el primer intento (sin piezas ni Tirachinas), diga lo que diga el progreso (T-122). `primero` repite la derrota obligada (T-124) las veces que haga falta. Sin él, lo que diga el progreso.
 - `?poderes=granada,muro:10`: las partidas nuevas traen esos inventos (`recolocar`, `granada`, `muro`) o ingenios de Ada (`rueda`, `abrojos`, T-081; `traca`, T-120) o A toda marcha (`marcha`, T-106), con el nivel tras los dos puntos (sin él, el 1). Con `?poderes=`, ninguno. Sin el parámetro, los fabricados que el jugador eligió antes del brote (T-021, T-022).
 - `?nivelbase=5`: las disparadoras de las partidas nuevas nacen en ese nivel base, en vez del fabricado (T-023).
 - `?taller=3,5`: las ballestas de las partidas nuevas llevan esos pasos de la cuerda y del virote (de 0 a 5; el jugador ve un nivel más, del 1 al 6), en vez de los mejorados en el Taller de Ada (T-073). Con `?taller=5,5` sale en su caja de herramientas (0.45.1).

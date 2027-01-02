@@ -49,6 +49,11 @@ export const GameEvents = {
   /** Phaser -> React. Payload: WinInfo. Superada la ultima ronda, la del jefe (T-008); React muestra la victoria. */
   matchWon: 'match-won',
   /**
+   * Phaser -> React. Sin payload. La derrota obligada (T-124): Boxer manda retirarse. No es una derrota ni se cobra; React saca el grito, funde a
+   * negro y va al Invernadero.
+   */
+  matchRetreated: 'match-retreated',
+  /**
    * Phaser -> React. Payload: BossInfo | null. Vida y fase del Creeper (T-008) para su barra. Solo se manda si cambia.
    * Al derrotarlo llega con la vida a 0; null cuando no hay jefe.
    */
@@ -245,6 +250,8 @@ export interface MatchRequest {
   antiair?: boolean;
   /** Lleva el paraguas (T-119): igual, solo con `?paraguas=`. */
   umbrella?: boolean;
+  /** Es el primer intento de un brote con derrota obligada (T-124). Una que se continua ya lo dice. */
+  firstTry?: boolean;
   /** Las cartas que lleva la partida nueva (T-112, `matchCards`); sin ellas, todas. Una que se continua lleva las suyas. */
   cards?: readonly CardId[];
   /** Reparto del Refugio de la partida nueva (T-075): el de ahora; sin el, nadie trabaja. */

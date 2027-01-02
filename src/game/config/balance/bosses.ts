@@ -10,11 +10,12 @@
  * - Cada `everyMs` cae sobre una casilla, contando desde que se levanta; su sombra sale `warnMs` antes. Con `enragedBelow` de la vida o menos, antes.
  * - Si rebota en un paraguas, `downMs.bounced` en el suelo; si aplasta o falla, `downMs.crushed`. Lo que le quita al paraguas, en `UMBRELLA.weight`.
  * - Cada cosa que aplasta deja una copia (`ENEMIES.slammerCopy`), hasta `copies.max`; quitan `copies.damage` de la vida llena de lo que golpean.
+ * - El dia de la derrota obligada (T-124, DO-06, Carmine, 2 ene 2027) cae cada `everyMs.ambush`, sube al momento y no deja copias.
  * - En el aire la dionea solo le hace `aloftDamage` de su dano (SM-16, Carmine, 2 ene 2027): si no, dos lo vencian solas y daba igual tumbarlo.
  * PROVISIONAL: se ajusta con `npm run sim`.
  */
 export const SLAMMER = {
-  everyMs: { calm: 8_500, enraged: 6_500 },
+  everyMs: { calm: 8_500, enraged: 6_500, ambush: 3_000 },
   warnMs: 700,
   downMs: { bounced: 5_000, crushed: 1_000 },
   enragedBelow: 1 / 3,

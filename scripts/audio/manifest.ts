@@ -1419,6 +1419,21 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     pick: jingle('jingles_PIZZI07'),
     alternatives: [jingle('jingles_STEEL07'), jingle('jingles_NES00')],
   },
+  retreat: {
+    about: 'La derrota obligada (T-124): la llamada a retirada de Boxer, dos toques de bocina que bajan, y los pasos de todos al recoger',
+    pick: [
+      sfxr('hornBrass', { rate: 1.12, gainDb: -3 }),
+      sfxr('hornBrass', { rate: 0.84, delayMs: 300, gainDb: -2 }),
+      impact('footstep_grass_000', { delayMs: 640, lengthMs: 200, fadeOutMs: 120, gainDb: -3 }),
+      impact('footstep_grass_002', { delayMs: 790, lengthMs: 200, fadeOutMs: 120, gainDb: -4 }),
+      impact('footstep_grass_001', { delayMs: 930, lengthMs: 200, fadeOutMs: 120, gainDb: -6 }),
+      impact('footstep_grass_003', { delayMs: 1_060, lengthMs: 200, fadeOutMs: 120, gainDb: -9 }),
+    ],
+    alternatives: [
+      jingle('jingles_SAX07'),
+      [sfxr('chirp', { rate: 0.9, gainDb: -3 }), sfxr('chirp', { rate: 0.9, delayMs: 170, gainDb: -3 }), sfxr('fallWhistle', { rate: 1.3, delayMs: 380, gainDb: -3 })],
+    ],
+  },
   victory: {
     about: 'Victoria: notas que suben con steel drum',
     pick: jingle('jingles_STEEL10'),

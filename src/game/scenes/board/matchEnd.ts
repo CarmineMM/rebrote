@@ -1,13 +1,15 @@
 /**
- * El final de la partida en la escena del tablero (`MatchEnd`; T-116, antes en `BoardScene.ts`): derrota y victoria.
+ * El final de la partida en la escena del tablero (`MatchEnd`; T-116, antes en `BoardScene.ts`): derrota, victoria y retirada.
  *
  * Al acabar (`defeat`, `victory`), la partida se detiene (`over`), se cobra una sola vez (`settle`), se suelta lo que hubiera en la
- * mano y, tras la celebracion, se avisa a React para que saque su pantalla. La escena pone lo que es suyo por `MatchEndHooks`.
+ * mano y, tras la celebracion, se avisa a React para que saque su pantalla. La retirada de la derrota obligada (`retreat`, T-124) no se cobra: solo se
+ * apunta que ya paso. La escena pone lo que es suyo por `MatchEndHooks`.
  */
 import * as Phaser from 'phaser';
 import { sfx } from '../../audio/sfx';
 import { BOARD } from '../../config/balance';
 import type { MatchState } from '../../core/match';
+import { outbreakScript } from '../../core/outbreaks';
 import { isBossRound } from '../../core/rounds';
 import type { SeedPayout } from '../../core/seeds';
 import { EventBus, GameEvents, type LossInfo, type SeedSummary, type WinInfo } from '../../EventBus';
@@ -40,6 +42,8 @@ export class MatchEnd {
   private defeated = false;
   /** Superada la ultima ronda (T-007): el combate se detiene y React muestra la victoria. */
   private won = false;
+  /** La derrota obligada (T-124): Boxer mando retirarse. */
+  private retreated = false;
   /** La partida se perdio porque el jefe cruzo el jardin (T-008). */
   lostToBoss = false;
 
@@ -50,7 +54,7 @@ export class MatchEnd {
 
   /** ¿Acabo la partida? Ya no avanza ni atiende al jugador. */
   get over(): boolean {
-    return this.defeated || this.won;
+    return this.defeated || this.won || this.retreated;
   }
 
   /**
@@ -85,6 +89,23 @@ export class MatchEnd {
     if (delayMs > 0) this.party();
     const win: WinInfo = { seeds };
     this.scene.time.delayedCall(delayMs, () => EventBus.emit(GameEvents.matchWon, win));
+  }
+
+  /**
+   * La derrota obligada (T-124): Boxer manda retirarse. Ni se cobra ni cuenta como derrota, asi que no pasa por `settle`: se apunta que ya la vivio
+   * (DO-03), antes de borrar la guardada, y desde ahi el brote es la revancha. Si la pestana se cierra justo ahora, no se repite. `fresh` es false si
+   * la partida ya cortada se recrea (al cambiar la calidad): no vuelve a sonar.
+   */
+  retreat(fresh: boolean): void {
+    if (this.over) return;
+    this.retreated = true;
+    this.hooks.letGo();
+    this.hooks.enemies().forEach((enemy) => enemy.cheer());
+    const { trial } = outbreakScript(this.hooks.match().outbreak);
+    if (trial) playerProgress.recordStory(trial.after);
+    clearSave();
+    if (fresh) sfx.play('retreat');
+    EventBus.emit(GameEvents.matchRetreated);
   }
 
   private party(): void {

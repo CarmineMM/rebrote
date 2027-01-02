@@ -4,7 +4,7 @@ import type { MatchState } from '../core/match';
 
 /** Lo que paso en una partida simulada. */
 export interface SimResult {
-  readonly outcome: 'won' | 'lost' | 'timeout';
+  readonly outcome: 'won' | 'lost' | 'retreated' | 'timeout';
   /** Ronda en la que acabo, desde 1. */
   readonly round: number;
   readonly lives: number;

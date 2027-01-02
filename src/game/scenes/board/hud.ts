@@ -5,6 +5,7 @@
  */
 import { BLASTER, BOARD, BRAIN, CHERNOBYL, CODE_RED, CREEPER, ELK_CLONER, MORRIS, OVERLOAD, SASSER, SLAMMER } from '../../config/balance';
 import { enemyFullHp, isBoss, isBuried, isEnraged, isHidden, overloadFill, poemWarning, type BossKind, type Enemy } from '../../core/combat';
+import { isAmbushed } from '../../core/ambush';
 import { leftBehind } from '../../core/cards';
 import { dives, type Dive } from '../../core/diveFight';
 import { doorCloseHp } from '../../core/doorFight';
@@ -61,7 +62,8 @@ export function roundInfo(match: MatchState): RoundInfo {
     outbreak,
     number: round.index + 1,
     total: roundCount(outbreak),
-    bossRound: bossRound === null ? null : bossRound + 1,
+    // El dia de la derrota obligada (T-124), la del jefe es la ronda en que llega, pero solo desde que llega: nada lo anuncia antes.
+    bossRound: isAmbushed(match) ? round.index + 1 : bossRound === null ? null : bossRound + 1,
     phase: round.phase,
     prepSeconds: round.phase === 'prep' ? Math.ceil(round.prepMs / 1000) : null,
     cards: availableCards(match),
@@ -69,7 +71,8 @@ export function roundInfo(match: MatchState): RoundInfo {
     infusable: infusableElements(match),
     immune: immunitiesOf(match),
     notice: noticeWithout(text().round.notices[outbreak]?.[round.index] ?? '', leftBehind(match.cards), text().round.cardWords),
-    seeds: match.seeds.earned,
+    // En el primer intento no se promete lo que la retirada no paga (T-124). Si se pierde de verdad, se cobran igual.
+    seeds: match.ambush ? 0 : match.seeds.earned,
     powers: match.powers.map((slot) => slot.id),
     runnerGift: match.runners.pending,
     boxerHelp: match.boxerHelp === 'pending',

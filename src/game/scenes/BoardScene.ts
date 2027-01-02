@@ -92,6 +92,7 @@ import {
 } from '../core/unlocks';
 import { claimRunnerGift } from '../core/runners';
 import { claimBoxerHelp, stepBoxerHelp } from '../core/boxerHelp';
+import { isCutShort, stepAmbush } from '../core/ambush';
 import {
   EventBus,
   GameEvents,
@@ -189,6 +190,8 @@ export interface BoardSceneData extends Partial<Pick<MatchState, 'jobs' | 'resea
   antiair?: boolean;
   /** Lleva el paraguas (T-119), igual: solo en desarrollo. */
   umbrella?: boolean;
+  /** Es el primer intento de un brote con derrota obligada (T-124). Una que se continua ya lo dice (`MatchState.ambush`). */
+  firstTry?: boolean;
 }
 
 /**
@@ -253,7 +256,7 @@ export class BoardScene extends Phaser.Scene {
   /** Ultimo panel de poderes enviado al HUD, para avisar solo cuando cambia. */
   private powersKey = '';
   /** Lo que trae la partida nueva del Invernadero: poderes (T-021), nivel base (T-023), mejoras del Taller (T-073) y reparto (T-075). */
-  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'slingshot' | 'antiair' | 'umbrella' | 'jobs' | 'research' | 'cards'> = {};
+  private kit: Pick<BoardSceneData, 'loadout' | 'baseLevel' | 'upgrades' | 'slingshot' | 'antiair' | 'umbrella' | 'jobs' | 'research' | 'cards' | 'firstTry'> = {};
   /** Rotulo sobre la disparadora a la que apunta una carta de elemento: lo que costaria infundirla o por que no se puede. */
   private cardLabel!: BoardLabel;
   /** Ultimo precio de infusion enviado al HUD, para avisar solo cuando cambia. */
@@ -305,7 +308,7 @@ export class BoardScene extends Phaser.Scene {
     this.outbreak = data.outbreak ?? FIRST_OUTBREAK;
     this.restoredUnlock = data.pendingUnlock ?? null;
     this.wantPaused = data.paused ?? false;
-    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, slingshot: data.slingshot, antiair: data.antiair, umbrella: data.umbrella, jobs: data.jobs, research: data.research, cards: data.cards };
+    this.kit = { loadout: data.loadout, baseLevel: data.baseLevel, upgrades: data.upgrades, slingshot: data.slingshot, antiair: data.antiair, umbrella: data.umbrella, jobs: data.jobs, research: data.research, cards: data.cards, firstTry: data.firstTry };
     this.created = false;
   }
 
@@ -319,7 +322,7 @@ export class BoardScene extends Phaser.Scene {
       const progress = playerProgress.read();
       const replay = isOutbreakDefeated(progress, this.outbreak);
       const carried = [...carriedFeatures(this.outbreak, progress.defeated), ...(['slingshot', 'antiair', 'umbrella'] as const).filter((card) => this.kit[card])];
-      this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades, this.kit.jobs, this.kit.research, progress.replayed.includes(this.outbreak), this.kit.cards);
+      this.match = createMatch(undefined, 0, this.outbreak, replay, this.kit.loadout, this.kit.baseLevel, carried, this.kit.upgrades, this.kit.jobs, this.kit.research, progress.replayed.includes(this.outbreak), this.kit.cards, this.kit.firstTry);
     }
     this.selected = null;
     this.hoverCell = null;
@@ -406,6 +409,7 @@ export class BoardScene extends Phaser.Scene {
     // Una partida perdida (o ganada) que se recrea (por ejemplo, al cambiar la calidad) sigue igual.
     if (isDefeated(this.match)) this.end.defeat(0);
     else if (isWon(this.match)) this.end.victory(0);
+    else if (isCutShort(this.match)) this.end.retreat(false);
     // Se guarda al empezar (T-011): una partida nueva sustituye a la guardada.
     else this.saveGame();
   }
@@ -684,7 +688,7 @@ export class BoardScene extends Phaser.Scene {
     const onSpeed = (speed: unknown) => (this.speed = validSpeed(speed));
     // Partida nueva desde cero, del mismo brote: no continua la anterior (sin `resume`) y arranca sin pausa. Repite su reparto (T-075) y sus cartas (T-112).
     const onRestart = () =>
-      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, slingshot: this.match.carried.includes('slingshot'), antiair: this.match.carried.includes('antiair'), umbrella: this.match.carried.includes('umbrella'), jobs: this.match.jobs, research: this.match.research, cards: this.match.cards } satisfies BoardSceneData);
+      this.scene.restart({ quality: this.level, outbreak: this.match.outbreak, loadout: this.kit.loadout, baseLevel: this.match.baseLevel, upgrades: this.match.upgrades, slingshot: this.match.carried.includes('slingshot'), antiair: this.match.carried.includes('antiair'), umbrella: this.match.carried.includes('umbrella'), jobs: this.match.jobs, research: this.match.research, cards: this.match.cards, firstTry: this.match.ambush !== null } satisfies BoardSceneData);
     // T-011: se guarda al ocultar o cerrar la pestana, y al salir al menu de inicio, que pasa a la portada.
     const onSave = () => this.saveGame();
     // T-019: la escena de portada arranca ya en el sitio al que se vuelve (la portada o, desde la victoria, el Invernadero).
@@ -780,7 +784,7 @@ export class BoardScene extends Phaser.Scene {
 
     const livesBefore = this.match.lives;
     const before = this.match;
-    const { state, events } = stepBoxerHelp(stepCombat(this.match, delta));
+    const { state, events } = stepAmbush(stepBoxerHelp(stepCombat(this.match, delta)), delta);
     this.match = state;
     events.forEach((event) => this.showEvent(event));
     // Lo que suena (T-014) lo deciden las reglas de `cues.ts`: un disparo por planta, sin repetir lo que ya suena.
@@ -827,6 +831,7 @@ export class BoardScene extends Phaser.Scene {
     this.emitBoss();
     this.emitOverload();
     if (isDefeated(this.match)) this.end.defeat(LOOK.defeatDelayMs);
+    if (isCutShort(this.match)) this.end.retreat(true);
   }
 
   /**
@@ -878,7 +883,7 @@ export class BoardScene extends Phaser.Scene {
         const bonus = event.bonus > 0 ? { text: text().board.openingBonus(formatAmount(event.bonus)), style: LOOK.seedsText } : null;
         const extra = bonus ?? (this.speedBonus > 0 ? { text: text().board.speedBonus(this.speedBonus), style: LOOK.speedBonusText } : null);
         this.speedBonus = 0;
-        if (event.index + 1 < roundCount(this.match.outbreak)) this.celebrate(text().board.roundCleared(event.index + 1), event.seeds, extra);
+        if (event.index + 1 < roundCount(this.match.outbreak)) this.celebrate(text().board.roundCleared(event.index + 1), this.match.ambush ? 0 : event.seeds, extra);
         break;
       }
       case 'won':

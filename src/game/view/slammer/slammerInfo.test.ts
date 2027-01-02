@@ -34,6 +34,18 @@ describe('la ficha de Slammer', () => {
     expect(text).not.toMatch(/casillas\/s|Mordisco/);
   });
 
+  it('el dia de la derrota obligada (T-124) cuenta lo que se ve y no nombra lo que aun no existe', () => {
+    for (const language of ['es', 'en'] as const) {
+      setLanguage(language);
+      const info = card({ ambush: true });
+      const tags = (['circling', 'diving'] as const).flatMap((stage) => card({ ambush: true, stage }).tags.map((tag) => tag.text));
+      const text = `${said(info)} ${info.about} ${tags.join(' ')}`;
+      expect(text, language).toMatch(/\b3 s/);
+      expect(text, language).not.toMatch(/dionea|paraguas|traca|umbrella|dionaea|firecracker|copia|cop(y|ies)|33 ?%|ganas|win/i);
+      expect(info.about, language).not.toBe(card().about);
+    }
+  });
+
   it('enfurecido, se lanza antes', () => {
     expect(said(card({}, SLAMMER.enragedBelow))).toContain('6,5 s');
   });

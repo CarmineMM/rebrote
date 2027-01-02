@@ -392,3 +392,38 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/*
+ * La derrota obligada (T-124): el grito de Boxer, grande, sobre los edificios (ahi no tapa ni el jardin ni lo que dice Slammer), y el negro que lo
+ * cubre todo. Por encima de la carga (se queda
+ * puesto hasta que el Invernadero esta listo) y por debajo del aviso de girar. Las duraciones, las de `RETREAT` (`src/ui/story/retreat.ts`).
+ */
+.retreat { position: absolute; inset: 0; z-index: 5; overflow: hidden; }
+.retreat.is-light { pointer-events: none; }
+.retreat::before {
+  content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(20, 12, 8, 0.2) 0%, rgba(20, 12, 8, 0.68) 100%);
+  animation: fade-in 0.25s ease-out both;
+}
+.retreat.is-light::before { display: none; }
+.retreat-call {
+  position: absolute; left: 50%; top: 28%; translate: -50% -50%; display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); width: max-content; max-width: min(880px, 90vw);
+  animation: retreat-shout 0.42s cubic-bezier(0.2, 1.6, 0.4, 1) both, retreat-shake 0.5s 0.42s ease-out;
+}
+.retreat-cameo { --cameo: clamp(84px, 11vw, 150px); flex: none; }
+.retreat-bubble {
+  position: relative; margin: 0; padding: clamp(18px, 2vw, 28px) clamp(18px, 2.4vw, 32px) clamp(14px, 1.6vw, 22px); border-radius: 22px;
+  border: 3px solid var(--tone-dark); background: linear-gradient(180deg, #fffdf4 0%, #f4ecd4 100%); color: #2b2418;
+  font-size: clamp(1.15rem, 2.7vw, 2.1rem); font-weight: 900; line-height: 1.2; text-wrap: balance;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 6px color-mix(in srgb, var(--tone-mid) 34%, transparent);
+}
+.retreat-bubble::after {
+  content: ''; position: absolute; left: -10px; top: 50%; width: 15px; height: 15px; margin-top: -8px;
+  background: #faf5e5; border-left: 3px solid var(--tone-dark); border-bottom: 3px solid var(--tone-dark); transform: rotate(45deg);
+}
+.retreat-veil { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 0.9s ease-in; }
+.retreat.is-dark .retreat-veil, .retreat.is-gone .retreat-veil { opacity: 1; }
+.retreat.is-light .retreat-veil { transition: opacity 0.7s ease-out; }
+@keyframes retreat-shout { from { opacity: 0; transform: scale(0.4) rotate(-4deg); } }
+@keyframes retreat-shake { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .retreat-call { animation: none; }
+}

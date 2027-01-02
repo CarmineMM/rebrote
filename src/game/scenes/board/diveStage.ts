@@ -10,6 +10,7 @@
 import type * as Phaser from 'phaser';
 import { sfx } from '../../audio/sfx';
 import { slammerFlies, slammerRage } from '../../audio/cuesSlammer';
+import { isCutShort } from '../../core/ambush';
 import type { Cell } from '../../core/board';
 import { isDefeated, type CombatEvent, type Enemy } from '../../core/combat';
 import { diveProgress, slammerPass, type SlammerPass } from '../../core/diveFight';
@@ -50,7 +51,7 @@ export class DiveStage {
     const boss = match.enemies.find((enemy) => enemy.kind === 'slammer') ?? null;
     sfx.playCues(slammerRage(this.before, boss));
     this.before = boss;
-    const over = isDefeated(match) || match.round.phase === 'won';
+    const over = isDefeated(match) || isCutShort(match) || match.round.phase === 'won';
     const falling = new Set<number>();
     for (const { id, kind, dive } of over ? [] : match.enemies) {
       if (dive?.stage !== 'diving' || !dive.target) continue;

@@ -26,9 +26,11 @@ export interface KitRules {
   readonly withheld: readonly CardId[];
   /** Inventos e ingenios prestados, sin ocupar mochila. */
   readonly lent: readonly PowerId[];
+  /** Inventos e ingenios que aun no existen: la partida no los lleva (T-124). Jugando no se tienen; en desarrollo, con un atajo, si. */
+  readonly absent: readonly PowerId[];
 }
 
-export const FREE_KIT: KitRules = { stage: null, locked: [], barred: [], withheld: [], lent: [] };
+export const FREE_KIT: KitRules = { stage: null, locked: [], barred: [], withheld: [], lent: [], absent: [] };
 
 /** Lo prestado va siempre en el nivel 1, con las cargas de ese nivel. */
 const LENT_LEVEL = 1;
@@ -38,8 +40,8 @@ export function kitRules(outbreak: OutbreakId, defeated: readonly string[], stor
   const { trial } = outbreakScript(outbreak);
   if (!trial || defeated.includes(outbreak)) return FREE_KIT;
   return story.includes(trial.after)
-    ? { stage: 'rematch', locked: trial.locked, barred: trial.barred, withheld: [], lent: trial.lent }
-    : { stage: 'first', locked: [], barred: trial.barred, withheld: trial.locked, lent: [] };
+    ? { stage: 'rematch', locked: trial.locked, barred: trial.barred, withheld: [], lent: trial.lent, absent: [] }
+    : { stage: 'first', locked: [], barred: trial.barred, withheld: trial.locked, lent: [], absent: trial.lent };
 }
 
 /** Las cartas que salen marcadas al abrir el panel: las del candado y, en los huecos que quedan, las primeras de las de siempre que valen aqui. */
@@ -77,9 +79,10 @@ export function trialMatchCards(picked: readonly CardId[], owned: readonly CardI
   return matchCards(lockIn(picked, rules), owned).filter((card) => !rules.barred.includes(card) && !rules.withheld.includes(card));
 }
 
-/** Los inventos e ingenios de la partida: los elegidos y los prestados, en el orden del panel y sin repetir. */
-export function withLent(carried: readonly CarriedPower[], lent: readonly PowerId[]): CarriedPower[] {
-  const all = [...carried, ...lent.filter((id) => !carried.some((power) => power.id === id)).map((id) => ({ id, level: LENT_LEVEL }))];
+/** Los inventos e ingenios de la partida: los elegidos, sin los que aun no existen, y los prestados, en el orden del panel y sin repetir. */
+export function withLent(carried: readonly CarriedPower[], lent: readonly PowerId[], absent: readonly PowerId[] = []): CarriedPower[] {
+  const own = carried.filter((power) => !absent.includes(power.id));
+  const all = [...own, ...lent.filter((id) => !own.some((power) => power.id === id)).map((id) => ({ id, level: LENT_LEVEL }))];
   return POWER_IDS.flatMap((id) => all.filter((power) => power.id === id));
 }
 

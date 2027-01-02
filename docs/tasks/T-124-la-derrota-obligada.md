@@ -1,6 +1,6 @@
 # [Brote] La derrota obligada ante Slammer
 
-- **Estado:** Pendiente
+- **Estado:** Completada (2 ene 2027, 0.50.0)
 - **Prioridad:** Alta
 - **Tamaño estimado:** L (orientativo)
 - **Depende de:** T-122 y T-123
@@ -31,55 +31,57 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 
 **No incluye:** las viñetas del Invernadero (T-125): hasta entonces, el corte lleva al Invernadero con las piezas ya abiertas.
 
-## 4. Decisiones pendientes
+## 4. Decisiones
+
+Todas cerradas.
 
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | DO-01 | Las cuatro reglas | **Cerradas (23 dic 2026, SL-06 a SL-09):** vuela, llega en la ronda 3, se corta a los 25 s o a las 6 plantas, y no se gana ni se pierde nada | Cerrada | **Carmine (23 dic 2026)** |
 | DO-02 | ¿Dónde se apunta? | **Cerrada (1 ene 2027, con T-122):** en `Progress.story`, como "Ada confía", con el nombre `slammerRetreat`. T-122 ya lo lee (`trial.after`); aquí se escribe | Cerrada | **Carmine (1 ene 2027)** |
-| DO-03 | ¿Cuándo se apunta? | a) En el corte, antes de las viñetas. b) Al acabar las viñetas | a): si cierra el juego a mitad de la historia, no repite la derrota | Carmine |
-| DO-04 | Las tropas del primer intento | a) Las mismas de la revancha. b) Unas 6 de cada 10 | a): con las 2000 monedas de salida, el bot llega a la ronda 3 en las 60 partidas con nivel base 7 y con el 8. Y no hay que escribir otro guion | Carmine |
-| DO-05 | ¿Salen voladoras antes que él? | a) Sí, una o dos en las rondas 1 y 2. b) No | a): el jugador descubre solo que no les llega, y entiende el corte | Carmine |
-| DO-06 | ¿Cómo ataca ese día? | a) Se lanza cada 3 s y sube al momento. b) Como en la revancha, cada 8,5 s y 1 s en el suelo | a): con b) no da tiempo a perder 6 plantas en 25 s, y ese segundo en el suelo se le podría dar | Carmine |
+| DO-03 | ¿Cuándo se apunta? | **Cerrada (2 ene 2027):** en el corte, antes de las viñetas. Si cierra el juego a mitad de la historia, no repite la derrota | Cerrada | **Carmine (2 ene 2027)** |
+| DO-04 | Las tropas del primer intento | **Cerrada (2 ene 2027):** las mismas de la revancha. No hay otro guion | Cerrada | **Carmine (2 ene 2027)** |
+| DO-05 | ¿Salen voladoras antes que él? | **Cerrada (2 ene 2027):** sí, las que ya trae el guion en las rondas 1 y 2 | Cerrada | **Carmine (2 ene 2027)** |
+| DO-06 | ¿Cómo ataca ese día? | **Cerrada (2 ene 2027):** se lanza cada 3 s y sube al momento, sin pisar el suelo | Cerrada | **Carmine (2 ene 2027)** |
 
 ## 5. Criterios de aceptación
 
 ### El primer intento
 
-- [ ] La primera vez que un jugador empieza el brote 12, el panel es el de siempre y no hay piezas nuevas.
-- [ ] Las rondas 1 y 2 llevan las tropas de DO-04. Las Dropper sueltan y se van.
-- [ ] El Tirachinas no está, aunque el jugador lo tenga (PZ-06, T-122): es lo único que le llegaría.
-- [ ] En la ronda 3, a los 15 s, llega Slammer. Ataca como diga DO-06, sin dejar copias.
-- [ ] Las semillas pasan por debajo de él y se ve. Nada de lo que lleva el jugador le hace daño en ningún momento.
-- [ ] A los 25 s, o al perder 6 plantas, Boxer grita y funde a negro. Propuesta: "¡No le llegamos! ¡Recojan, nos vamos!" / *We can't reach him! Pack up, we're leaving!*
-- [ ] Desde el grito no se puede perder: nada quita vidas.
+- [x] La primera vez que un jugador empieza el brote 12, el panel es el de siempre y no hay piezas nuevas.
+- [x] Las rondas 1 y 2 llevan las tropas de DO-04. Las Dropper sueltan y se van.
+- [x] El Tirachinas no está, aunque el jugador lo tenga (PZ-06, T-122): es lo único que le llegaría.
+- [x] En la ronda 3, a los 15 s, llega Slammer. Ataca como diga DO-06, sin dejar copias.
+- [x] Las semillas pasan por debajo de él y se ve. Nada de lo que lleva el jugador le hace daño en ningún momento.
+- [x] A los 25 s, o al perder 6 plantas, Boxer grita y funde a negro. Propuesta: "¡No le llegamos! ¡Recojan, nos vamos!" / *We can't reach him! Pack up, we're leaving!*
+- [x] Desde el grito no se puede perder: nada quita vidas.
 
 ### Lo que no pasa
 
-- [ ] No sale la pantalla de derrota ni "Jugar otra vez".
-- [ ] No da semillas, engranajes, regalo de consuelo ni supervivientes. El semillero y el banco del taller no suman.
-- [ ] No cuenta para la ayuda de Patty y Boxer (`Progress.losses`).
-- [ ] El brote 12 no queda vencido, y Slammer sale sin vencer en la ruta.
+- [x] No sale la pantalla de derrota ni "Jugar otra vez".
+- [x] No da semillas, engranajes, regalo de consuelo ni supervivientes. El semillero y el banco del taller no suman.
+- [x] No cuenta para la ayuda de Patty y Boxer (`Progress.losses`).
+- [x] El brote 12 no queda vencido, y Slammer sale sin vencer en la ruta.
 
 ### Una vez por jugador
 
-- [ ] Desde el corte está apuntada: cerrar la página en el fundido no la repite.
-- [ ] El siguiente intento es la revancha, con las 5 rondas y las piezas con candado (T-122).
-- [ ] Quien pierde o sale al menú antes de que llegue Slammer la sigue teniendo pendiente. Al salir, la partida se guarda como siempre.
-- [ ] Otro jugador del mismo navegador tiene la suya (regla 13).
+- [x] Desde el corte está apuntada: cerrar la página en el fundido no la repite.
+- [x] El siguiente intento es la revancha, con las 5 rondas y las piezas con candado (T-122).
+- [x] Quien pierde o sale al menú antes de que llegue Slammer la sigue teniendo pendiente. Al salir, la partida se guarda como siempre.
+- [x] Otro jugador del mismo navegador tiene la suya (regla 13).
 
 ### Calidad
 
-- [ ] `PROGRESS_VERSION` no cambia (DO-02). Un perfil de la 0.44.0 carga igual.
-- [ ] La partida guarda que es el primer intento; sube `SAVE_VERSION` (regla 8).
-- [ ] La regla del corte y la llegada de Slammer en la ronda 3, puras y con test.
-- [ ] ADR: el mismo de T-122 (ADR-0036) cuenta también el primer intento.
-- [ ] Simulación: con nivel base 7 y 8, 9 de cada 10 partidas o más llegan a la ronda 3.
-- [ ] Un parámetro de desarrollo para saltar a la revancha y otro para repetir la derrota. Ya existe `?intento=revancha` y `?intento=primero` (T-122), que hoy solo cambian lo que se lleva.
-- [ ] Textos en español e inglés (regla 6). Sonidos con alternativas (regla 10).
-- [ ] `mecanicas/brotes-y-rondas.md` y `mecanicas/jefes.md` al día.
-- [ ] `npm test` y `npm run build` pasan. Cabeceras y `npm run mapa` (regla 18).
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] `PROGRESS_VERSION` no cambia (DO-02). Un perfil de la 0.44.0 carga igual.
+- [x] La partida guarda que es el primer intento; sube `SAVE_VERSION` (regla 8).
+- [x] La regla del corte y la llegada de Slammer en la ronda 3, puras y con test.
+- [x] ADR: el mismo de T-122 (ADR-0036) cuenta también el primer intento.
+- [x] Simulación: con nivel base 7 y 8, 9 de cada 10 partidas o más llegan a la ronda 3.
+- [x] Un parámetro de desarrollo para saltar a la revancha y otro para repetir la derrota. Ya existe `?intento=revancha` y `?intento=primero` (T-122), que hoy solo cambian lo que se lleva.
+- [x] Textos en español e inglés (regla 6). Sonidos con alternativas (regla 10).
+- [x] `mecanicas/brotes-y-rondas.md` y `mecanicas/jefes.md` al día.
+- [x] `npm test` y `npm run build` pasan. Cabeceras y `npm run mapa` (regla 18).
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -103,3 +105,26 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 2. Cerrar la pestaña justo en el fundido y volver.
 3. Con otro perfil, perder en la ronda 2 y volver a entrar.
 4. Comparar las semillas y los engranajes de antes y de después.
+
+## 9. Cómo quedó (2 ene 2027)
+
+**Lo que no estaba escrito y cómo se ha leído:**
+
+- **El corte para la partida,** como una derrota normal: por eso desde el grito nada quita vidas. Las tropas celebran y Slammer presume.
+- **Las plantas le disparan** aunque no le lleguen, solo ese día (`taunts`, `diveFight.ts`). Normalmente nada apunta a lo que vuela, y sin esto no se vería que las semillas pasan por debajo.
+- **Las 6 plantas son las que aplasta él.** Lo que se coman las tropas no cuenta.
+- **Nada promete lo que no se paga:** en el primer intento no salen las semillas que se van ganando, ni en la pausa. Si se pierde de verdad, se cobran como siempre.
+- **Nadie lo anuncia antes.** Su semilla en la fila de rondas y su música llegan con él.
+- **Su ficha** dice que nada le llega. No nombra la dionea, el paraguas ni la traca, ni promete ganar la partida.
+- **La traca tampoco se cuela** con el atajo de desarrollo `?traca=` (`KitRules.absent`).
+
+**Comprobado en el juego** (Chrome con la RTX 4060), desde el Invernadero y con un perfil que venció a Blaster. Para ahorrar tiempo se saltó a la ronda 3 con el jardín ya sembrado: las rondas 1 y 2 enteras solo las ha jugado el bot.
+
+- El corte, el fundido y la vuelta al Invernadero, a 1600 × 900, 812 × 375 (en inglés) y 568 × 320.
+- 300 semillas y 40 engranajes antes y después. Ni derrota ni regalo apuntados.
+- Cerrar la página en el fundido: al volver, la revancha, con las piezas con candado.
+- Perder en la ronda 2: derrota normal, y "Jugar otra vez" vuelve a ser el primer intento.
+- Salir con él en el jardín y reanudar: sigue donde estaba.
+- Bajar la calidad en el grito y en el negro, y poner el móvil en vertical en el grito: acaba igual, y la llamada suena una sola vez.
+
+**Por elegir de oído (Carmine):** el sonido de la retirada, `retreat`, con dos alternativas en `/tests/sonidos.html`. Nadie lo ha oído todavía: se eligió por sus medidas.

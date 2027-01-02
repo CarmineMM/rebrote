@@ -53,6 +53,8 @@ export function useMatchHud() {
   speedRef.current = speed;
   const [lost, setLost] = useState(false);
   const [won, setWon] = useState(false);
+  /** La derrota obligada (T-124): Boxer mando retirarse. No hay pantalla de derrota. */
+  const [retreated, setRetreated] = useState(false);
 
   useEffect(() => {
     const onLost = (info?: LossInfo) => {
@@ -63,6 +65,10 @@ export function useMatchHud() {
     const onWon = (info?: WinInfo) => {
       setWin(info ?? null);
       setWon(true);
+      setPaused(false);
+    };
+    const onRetreated = () => {
+      setRetreated(true);
       setPaused(false);
     };
     const onUnlocked = (info: UnlockInfo) => {
@@ -78,6 +84,7 @@ export function useMatchHud() {
       [GameEvents.powerSelected, setSelectedPower],
       [GameEvents.matchLost, onLost],
       [GameEvents.matchWon, onWon],
+      [GameEvents.matchRetreated, onRetreated],
       [GameEvents.roundChanged, setRound],
       [GameEvents.bossChanged, setBoss],
       [GameEvents.overloadChanged, setOverload],
@@ -138,6 +145,7 @@ export function useMatchHud() {
     setInfo(null);
     setLost(false);
     setWon(false);
+    setRetreated(false);
     setPaused(false);
     setSpeed(NORMAL_SPEED);
   }, []);
@@ -157,6 +165,7 @@ export function useMatchHud() {
     win,
     lost,
     won,
+    retreated,
     unlock,
     info,
     paused,

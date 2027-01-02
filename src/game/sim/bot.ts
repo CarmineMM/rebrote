@@ -40,7 +40,10 @@
  * las que va a fundir (las de su camino desde la que brilla hasta el), y con lo que tiene en la casilla que brilla decide a
  * ultima hora si lo arranca o deja que lo funda, segun le convenga (`glowUproot`).
  */
+import { isCutShort, stepAmbush } from '../core/ambush';
 import { claimBoxerHelp, stepBoxerHelp } from '../core/boxerHelp';
+import { CARDS } from '../core/cards';
+import { kitRules } from '../core/outbreakKit';
 import { BOARD, COSTS, LIMITS, MINE } from '../config/balance';
 import type { Cell } from '../core/board';
 import { enemyMaxHp, enemyReach, enemyReward, hops, isAirborne, isAsleep, isDefeated, isHidden, isOutOfReach, isShield, onLawn, overloadFill, poemWarning, stepCombat, type Enemy } from '../core/combat';
@@ -115,6 +118,8 @@ export interface BotStyle {
   readonly antiair?: boolean;
   /** El paraguas (T-119), que la partida trae desde la ronda 1: cubre donde va a caer algo (`umbrellaBot.ts`). */
   readonly umbrella?: boolean;
+  /** El primer intento de un brote con derrota obligada (T-124): sin lo que aun no existe, y se acaba en el corte. */
+  readonly firstTry?: boolean;
   /** Brote 12 (T-121): cuantas de sus mejores plantas tiene siempre bajo un paraguas, contra lo que suelta Dropper; en la ronda de Slammer, el doble (`shelterFromDives`). */
   readonly shelter?: number;
   /** Los ingenios de Ada (T-081): la partida trae la rueda y los abrojos y los usa en el ataque (`deviceBot.ts`). */
@@ -653,7 +658,9 @@ export function simulate(
   // Lo que ensena el propio brote llega en su ronda (T-121), como en el juego.
   const carried = brought.filter((feature) => unlockRound(outbreak, feature) === null);
   const loadout = style.devices ? DEVICE_LOADOUT : style.grenade && GRENADE_LOADOUT;
-  return playOn(createMatch(undefined, 0, outbreak, false, loadout, baseLevel, carried, upgrades, NO_JOBS, research), style, random, random);
+  const rules = kitRules(outbreak, [], []);
+  const cards = style.firstTry ? CARDS.filter((card) => !rules.barred.includes(card) && !rules.withheld.includes(card)) : CARDS;
+  return playOn(createMatch(undefined, 0, outbreak, false, loadout, baseLevel, carried, upgrades, NO_JOBS, research, false, cards, style.firstTry), style, random, random);
 }
 
 /**
@@ -700,7 +707,7 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
   let jets = 0;
   let sheltered = 0;
   const bossRound = roundCount(outbreak) - 1;
-  while (!isDefeated(state) && !isWon(state) && time < LIMIT_MS) {
+  while (!isDefeated(state) && !isWon(state) && !isCutShort(state) && time < LIMIT_MS) {
     if (time - thought >= THINK_MS) {
       const before = state;
       state = botAct(state, style);
@@ -723,7 +730,7 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
     state = stepIncome(state, STEP_MS).state;
     const fighting = state;
     // La ayuda de Boxer contra Brain se cobra en cuanto Brain se para a morder: en el juego, lo que tarda su bocadillo.
-    const combat = stepBoxerHelp(stepCombat(state, STEP_MS, combatRandom));
+    const combat = stepAmbush(stepBoxerHelp(stepCombat(state, STEP_MS, combatRandom)), STEP_MS);
     state = claimBoxerHelp(combat.state);
     for (const event of combat.events) {
       style.watchCombat?.(event);
@@ -751,7 +758,7 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
     if (!bossNow && bossSeen !== null && bossGone === null) bossGone = time;
   }
   if (bossStart !== null && bossFightMs === null && isDefeated(state)) bossFightMs = time - bossStart;
-  const outcome = isWon(state) ? 'won' : isDefeated(state) ? 'lost' : 'timeout';
+  const outcome = isWon(state) ? 'won' : isDefeated(state) ? 'lost' : isCutShort(state) ? 'retreated' : 'timeout';
   return {
     outcome,
     round: state.round.index + 1,

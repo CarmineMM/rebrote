@@ -254,6 +254,7 @@ export type SfxId =
   | 'roundCleared'
   | 'unlock'
   | 'defeat'
+  | 'retreat'
   | 'victory'
   // Viñetas de la historia (T-031)
   | 'voiceBoxer'
@@ -552,6 +553,8 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   roundCleared: world(0.6, 1, 0, 0),
   unlock: ui(0.6),
   defeat: ui(0.7),
+  // La derrota obligada (T-124): encima de la fiesta de Slammer y por debajo del grito de Boxer.
+  retreat: ui(0.6),
   victory: ui(0.7),
   voiceBoxer: voice(0.4),
   voicePatty: voice(0.36),

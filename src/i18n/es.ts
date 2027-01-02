@@ -1271,6 +1271,8 @@ export const es = {
     runnerCoins: (amount: string) => `${amount} monedas`,
     /** Boxer asoma con monedas: la primera vez que Brain se para a morder y al empezar el brote 12 (`core/boxerHelp.ts`). */
     boxerHelp: '¡Te ayudaré, amigo!',
+    /** La derrota obligada (T-124): Boxer manda retirarse y se funde a negro. Un grito, a los cuatro. */
+    retreat: '¡No le llegamos! ¡Recojan, nos vamos!',
     /**
      * Los animos al usar un invento o un ingenio por primera vez (T-127, `src/ui/story/praise.ts`): los dice quien lo hizo,
      * Patty o Ada. A toda marcha, las dos a coro, y siempre: la primera vez con la suya y despues con una de `again`.
@@ -2393,6 +2395,10 @@ export const es = {
       aloft: 'Arriba',
       aloftValue: 'Le dan la dionea y la traca',
       aloftNote: (share: string | null): string => `${share ? `la dionea, solo con el ${share} de su daño; ` : ''}lo demás pasa por debajo`,
+      /** El día de la derrota obligada (T-124): no nombra las piezas del aire, que aún no existen. */
+      ambushDamageNote: 'tenga la vida que tenga, y vuelve arriba en el acto',
+      ambushAloftValue: 'Nada le llega',
+      ambushAloftNote: 'todo lo que le tiras pasa por debajo',
       knock: 'Tumbarlo',
       knockValue: (time: string) => `Un paraguas: ${time} en el suelo`,
       knockNote: 'rebota y se queda en ese carril; ahí le da todo',
@@ -2454,6 +2460,8 @@ export const es = {
       inSight: '¡A la vista!',
       /** Slammer (T-123) y sus copias: dando vueltas, en picado y en el suelo. */
       circling: 'Arriba: solo le dan la dionea y la traca',
+      /** El día de la derrota obligada (T-124). */
+      ambushCircling: 'Arriba: nada le llega',
       diving: '¡En picado!',
       grounded: '¡En el suelo! Le da todo',
       /** Una disparadora o una ballesta dormida por el disparo de Blaster (T-110): su tiempo solo corre en el ataque. */
@@ -2747,6 +2755,9 @@ export const es = {
         /** Slammer, el Relámpago (T-123): a quién va, cómo se le tumba y por qué se pierde. */
         slammer:
           'El jefe más pequeño y el más rápido. No baja a andar: da vueltas por encima del jardín, donde solo le llegan la dionea y la traca, y cada poco se lanza en picado, primero sobre tus dioneas. Su sombra marca la casilla justo antes. Si cae sobre una planta, la aplasta, tenga la vida que tenga, y deja una copia suya. Si hay un paraguas, rebota y se queda en el suelo, mareado: ahí le da todo. Con poca vida se lanza más seguido y a cualquiera. No cruza el jardín: lo hacen los suyos.',
+        /** El día de la derrota obligada (T-124): lo que se ve, sin decir con qué se le alcanza, que aún no lo sabe nadie. */
+        slammerAmbush:
+          'El jefe más pequeño y el más rápido. No baja a andar: da vueltas por encima del jardín, más alto de lo que llega nada de lo que llevas, y cada poco se lanza en picado. Su sombra marca la casilla justo antes. Lo que aplasta se pierde, tenga la vida que tenga.',
         slammerCopy: (share: string) =>
           `Salió de Slammer al aplastar una planta. Da vueltas arriba, como él, y se lanza en picado: cada golpe quita un ${share} de la vida de la planta. Contra un paraguas se rompe, y la dionea la derriba en el aire. Cae con él.`,
         /** Melissa (T-065), tras su escudo o en la pelea. */

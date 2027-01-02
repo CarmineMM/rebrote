@@ -6,6 +6,8 @@
  * Ninguna pieza del brote puede sobrar: se juega tambien sin dionea (con dos bots, que uno solo engana: el que mejor aguanta sin ella monta dos
  * columnas y no tres) y sin paraguas. Y con un paraguas que protege y no tumba al jefe (`unharmed`): se gana, pero tarda mucho mas (SM-16).
  *
+ * Y el primer intento (T-124), con lo de siempre: 9 de 10 o mas llegan a ver a Slammer en la ronda 3, y nadie le quita nada.
+ *
  * Cada partida mueve un poco el guion (`shuffled`). Lo que da esta en `docs/specs/18-brote-12-slammer.md`.
  */
 import { describe, expect, it } from 'vitest';
@@ -64,6 +66,40 @@ function match(style: BotStyle, baseLevel: number): { won: number; fight: number
   return { won: won.length / RUNS, fight: mean(fights) };
 }
 const play = (style: BotStyle, baseLevel: number): number => match(style, baseLevel).won;
+
+/** Juega el primer intento (T-124) con ese nivel base y lo anota. Devuelve cuantas partidas llegan a la ronda 3, de 0 a 1, y como acaban. */
+function firstTries(style: BotStyle, baseLevel: number): { reached: number; results: SimResult[] } {
+  const crushed: number[] = [];
+  const results = Array.from({ length: RUNS }, (_, i) => {
+    let fell = 0;
+    const watchCombat = (event: CombatEvent) => void (event.type === 'dived' && event.hit === 'crushed' && fell++);
+    const result = shuffled('slammer', 5000 + i, () => simulate('slammer', { ...style, watchCombat }, 1000 + i, baseLevel, NO_UPGRADES, ['level10']));
+    crushed.push(fell);
+    return result;
+  });
+  const cut = results.filter((r) => r.outcome === 'retreated');
+  const reached = results.filter((r) => r.round >= 3).length;
+  const withHim = cut.map((r) => (r.bossOnBoardMs ?? 0) / 1000);
+  console.log(
+    `SLAMMER | primer intento, ${style.name} | nivel base ${baseLevel} | llegan a la ronda 3: ${reached} de ${RUNS} | se corta en ${cut.length}, pierden antes ${results.length - cut.length} | ` +
+      `con el ${tenth(mean(withHim))} s (la que mas, ${tenth(Math.max(0, ...withHim))}), aplasta ${tenth(mean(crushed))} | ${tenth(mean(cut.map((r) => r.timeMs)) / 60_000)} min | ${tenth(mean(cut.map((r) => r.lives)))} vidas`,
+  );
+  return { reached: reached / RUNS, results };
+}
+
+describe('brote 12: el primer intento, la derrota obligada (T-124)', () => {
+  const ATTEMPT: BotStyle = { ...SLAMMER_BOT, name: 'lo de siempre', antiair: false, umbrella: false, shelter: undefined, firstTry: true };
+  for (const baseLevel of [6, 7, 8, 13]) {
+    it(`nivel base ${baseLevel}: ${baseLevel >= 7 ? '9 de cada 10 o mas llegan a la ronda 3' : 'solo para saberlo'}; y nunca se gana ni pierde Slammer nada de vida`, () => {
+      const { reached, results } = firstTries(ATTEMPT, baseLevel);
+      if (baseLevel >= 7) expect(reached).toBeGreaterThanOrEqual(0.9);
+      for (const { outcome, bossHpLeft } of results) {
+        expect(['retreated', 'lost']).toContain(outcome);
+        if (outcome === 'retreated') expect(bossHpLeft).toBe(1);
+      }
+    });
+  }
+});
 
 describe('brote 12: Slammer (T-123)', () => {
   it('nivel base 9: ninguna', () => {

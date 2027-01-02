@@ -203,7 +203,8 @@ Cómo pelea lo cerró Carmine el 28 dic 2026 (SM-08, "El picado") y sus números
 - **Refuerzos:** una tropa cada 10 s, por turnos entre los cinco carriles, de nivel 11 y 12 (gusano, Copycat, acorazado y Skipper), hasta el tope de 60. Una Dropper a los 18 s de la ronda (6 después de salir él) y otra cada 20. Un Brick de nivel 13 a los 16 s.
 - **Antes de su pelea:** en la ronda 4 cruza el cielo tres veces, a los 9, 27 y 47 s. Ni ataca ni se le puede dar (SM-13).
 - **Al caer, caen todos,** también las copias y las que vuelan. Derribar una copia no es vencerlo.
-- **Regalo de consuelo** y derrota como los demás: perder con él en pie cuenta como perder contra él. La derrota obligada de la primera vez es de T-124.
+- **Regalo de consuelo** y derrota como los demás: perder con él en pie cuenta como perder contra él. El día de la derrota obligada, no.
+- **El día de la derrota obligada (T-124):** llega en la ronda 3, a los 15 s, y se lanza cada 3 s sobre cualquier cosa que dispare. La aplasta y sube al momento: no pisa el suelo, no deja copia y nada le quita vida. Las plantas le disparan igual, y se ve que las semillas pasan por debajo. Cuándo se corta, en `brotes-y-rondas.md`.
 - **Su barra** dice si está arriba, cayendo o en el suelo. Mareado, debajo se vacía una línea con lo que tarda en levantarse; la misma cuenta está en el anillo que lleva alrededor.
 - **La pelea se guarda con la partida** (`Enemy.dive`), a mitad de un picado y con sus copias.
 - **No bloquea casillas,** así que la regla de recolocar no le toca.

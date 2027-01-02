@@ -220,6 +220,7 @@ Cada efecto va en OGG Vorbis y en MP3, en mono, con el volumen igualado y sin si
 | `roundCleared` | Kenney Music Jingles: `jingles_PIZZI04.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `unlock` | Kenney Music Jingles: `jingles_PIZZI02.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `defeat` | Kenney Music Jingles: `jingles_PIZZI07.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
+| `retreat` | jsfxr: receta `hornBrass` (velocidad 1.12, -3 dB) + jsfxr: receta `hornBrass` (velocidad 0.84, -2 dB, +300 ms) + Kenney Impact Sounds: `footstep_grass_000.ogg` (recortado 0-200 ms, -3 dB, +640 ms) + Kenney Impact Sounds: `footstep_grass_002.ogg` (recortado 0-200 ms, -4 dB, +790 ms) + Kenney Impact Sounds: `footstep_grass_001.ogg` (recortado 0-200 ms, -6 dB, +930 ms) + Kenney Impact Sounds: `footstep_grass_003.ogg` (recortado 0-200 ms, -9 dB, +1060 ms) | CC0 1.0 (Kenney, www.kenney.nl) + propio, generado con jsfxr (dominio público) |
 | `victory` | Kenney Music Jingles: `jingles_STEEL10.ogg` | CC0 1.0 (Kenney, www.kenney.nl) |
 | `voiceBoxer` | Kenney Interface Sounds: `pluck_001.ogg` (velocidad 0.78) | CC0 1.0 (Kenney, www.kenney.nl) |
 | `voicePatty` | Kenney Interface Sounds: `pluck_001.ogg` (velocidad 1.22) | CC0 1.0 (Kenney, www.kenney.nl) |

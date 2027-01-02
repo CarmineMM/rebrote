@@ -40,11 +40,11 @@ const lastRound = (cards: readonly CardId[], replay = false) =>
 
 describe('los tres tiempos del brote 12', () => {
   it('primer intento: sin piezas nuevas ni Tirachinas', () => {
-    expect(first).toEqual({ stage: 'first', locked: [], barred: ['slingshot'], withheld: ['antiair', 'umbrella'], lent: [] });
+    expect(first).toEqual({ stage: 'first', locked: [], barred: ['slingshot'], withheld: ['antiair', 'umbrella'], lent: [], absent: ['firecracker'] });
   });
 
   it('revancha: la dionea y el paraguas con candado, la traca prestada y el Tirachinas fuera', () => {
-    expect(rematch).toEqual({ stage: 'rematch', locked: ['antiair', 'umbrella'], barred: ['slingshot'], withheld: [], lent: ['firecracker'] });
+    expect(rematch).toEqual({ stage: 'rematch', locked: ['antiair', 'umbrella'], barred: ['slingshot'], withheld: [], lent: ['firecracker'], absent: [] });
   });
 
   it('vencido, y en los demas brotes siempre, todo es libre', () => {
@@ -133,6 +133,10 @@ describe('la partida', () => {
     expect(chargesAt('firecracker', 1)).toBe(1);
     expect(withLent([{ id: 'firecracker', level: 3 }], rematch.lent)).toEqual([{ id: 'firecracker', level: 3 }]);
     expect(withLent([], beaten.lent)).toEqual([]);
+  });
+
+  it('en el primer intento la traca aun no existe: no se lleva ni con el atajo de desarrollo (T-124)', () => {
+    expect(withLent([{ id: 'grenade', level: 4 }, { id: 'firecracker', level: 3 }], first.lent, first.absent)).toEqual([{ id: 'grenade', level: 4 }]);
   });
 
   it('una partida guardada con el Tirachinas solo vale con el jefe ya vencido', () => {

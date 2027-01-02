@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BOARD, CODE_RED, ENEMIES, NIMDA, SASSER } from '../../config/balance';
+import { springAmbush } from '../../core/ambush';
 import { spawnEnemy } from '../../core/combat';
 import { createMatch } from '../../core/match';
 import { roundCount } from '../../core/outbreaks';
@@ -16,6 +17,14 @@ describe('lo que la escena cuenta al HUD (T-059)', () => {
     expect(info.bossRound).toBe((bossRoundIndex(match.outbreak) ?? -1) + 1);
     expect(info.phase).toBe('prep');
     expect(info.prepSeconds).toBeGreaterThan(0);
+  });
+
+  it('el dia de la derrota obligada (T-124) nada promete semillas ni anuncia al jefe hasta que llega', () => {
+    const attempt = createMatch(0, 2, 'slammer', false, [], 1, undefined, undefined, undefined, undefined, false, undefined, true);
+    const earned = { ...attempt, seeds: { ...attempt.seeds, earned: 120 } };
+    expect(roundInfo(earned)).toMatchObject({ number: 3, bossRound: 5, seeds: 0 });
+    expect(roundInfo({ ...earned, ambush: null }).seeds).toBe(120);
+    expect(roundInfo(springAmbush(earned, 2, 15_000, 9)!)).toMatchObject({ bossRound: 3, seeds: 0 });
   });
 
   it('sin jefe en el tablero ni antes, no hay barra', () => {
