@@ -2,12 +2,13 @@
  * A quien no le llega nada: en el aire a mitad de un salto, volando, bajo tierra, entre puertas o tras una azotea.
  *
  * T-117, antes en `combat.ts`, que lo vuelve a exportar. Saltar y volar son dos reglas: quien salta esta arriba un momento y cae
- * (`isAirborne`); quien vuela vive arriba (`flies`, en `flyers.ts`). A quien vuela le dan la antiaerea (T-118) y la traca de Ada (T-120), que tambien
+ * (`isAirborne`); quien vuela esta arriba hasta que algo lo tumba (`isAloft`, en `flyers.ts`). A quien vuela le dan la antiaerea (T-118) y la traca de Ada (T-120), que tambien
  * da a quien salta.
  */
 import type { Enemy } from './combat';
 import { isBehindDoor, type DoorFight } from './doorFight';
-import { flies } from './flyers';
+import type { Dive } from './diveFight';
+import { isAloft } from './flyers';
 import { isBehindRoof, type RoofFight } from './roofFight';
 import { isFlying, type Statue } from './sleepers';
 
@@ -24,7 +25,7 @@ export function isBuried(enemy: Pick<Enemy, 'retreat'>): boolean {
   return enemy.retreat?.stage === 'burrow';
 }
 
-type Reachable = Pick<Enemy, 'kind' | 'jump' | 'hop' | 'retreat'> & { readonly statue?: Statue | null; readonly doorFight?: DoorFight | null; readonly roof?: RoofFight | null };
+type Reachable = Pick<Enemy, 'kind' | 'jump' | 'hop' | 'retreat'> & { readonly statue?: Statue | null; readonly doorFight?: DoorFight | null; readonly roof?: RoofFight | null; readonly dive?: Dive | null };
 
 /** Donde no le llega ni la traca (T-120): bajo tierra, entre puerta y puerta o tras una azotea. */
 export function isSheltered(enemy: Reachable): boolean {
@@ -32,10 +33,10 @@ export function isSheltered(enemy: Reachable): boolean {
 }
 
 /**
- * Fuera de alcance: en el aire (`isAirborne`), volando (`flies`, T-117), bajo tierra (`isBuried`), entre puerta y puerta (T-094) o
+ * Fuera de alcance: en el aire (`isAirborne`), volando (`isAloft`, T-117; Slammer, mientras no este en el suelo, T-123), bajo tierra (`isBuried`), entre puerta y puerta (T-094) o
  * tras una azotea (T-110). No le dan las balas, los virotes, la rueda ni los abrojos, no lo detectan ni le alcanzan las minas ni la
  * granada, las plantas no le apuntan y el muro de hielo no lo mueve.
  */
 export function isOutOfReach(enemy: Reachable): boolean {
-  return isAirborne(enemy) || flies(enemy.kind) || isSheltered(enemy);
+  return isAirborne(enemy) || isAloft(enemy) || isSheltered(enemy);
 }

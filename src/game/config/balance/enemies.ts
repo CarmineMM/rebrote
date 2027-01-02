@@ -170,6 +170,9 @@ export const STEALTH = {
   threat: 2.5,
 } as const;
 
+/** La vida de Slammer (T-123, SM-12), de la que sale la de sus copias. */
+const SLAMMER_HP = 105_000;
+
 /**
  * Enemigos. Posiciones y velocidades en casillas (ADR-0005): la logica no sabe de pixeles.
  * `attack` dice como ataca: `bite` muerde lo que toca; `spit` se para a distancia y escupe (T-007); `verse` se para a
@@ -500,6 +503,37 @@ export const ENEMIES = {
     halfLength: 0.6,
   },
   /**
+   * Slammer, el Relampago (T-123; SM-08 y SM-12, Carmine, 28 dic 2026 y 1 ene 2027), jefe del brote 12 y el mas pequeno del juego. Vuela y se lanza en
+   * picado (`SLAMMER` en `bosses.ts`, `diveFight.ts`): ni anda, ni muerde, ni cruza. PROVISIONAL (docs/specs/18-brote-12-slammer.md).
+   */
+  slammer: {
+    reward: 0,
+    /** SM-12: 130 000; 143 000 con la fuerza de todos. Es mucha porque en el suelo le dispara el jardin entero. */
+    hp: SLAMMER_HP,
+    /** No anda ni muerde: estos no se usan. */
+    speed: 0,
+    attack: 'bite',
+    biteDamage: 0,
+    biteIntervalMs: 1000,
+    firstBiteMs: 600,
+    reach: 0.85,
+    /** Cabe en media casilla: al lado de un Brick parece de juguete. */
+    halfLength: 0.28,
+  },
+  /** La copia que deja Slammer al aplastar algo (T-123): vive arriba y se lanza como el. Al caer paga como la copia de un Copycat. PROVISIONAL. */
+  slammerCopy: {
+    reward: 5,
+    /** El 8 % de la de Slammer. */
+    hp: SLAMMER_HP * 0.08,
+    speed: 0,
+    attack: 'bite',
+    biteDamage: 0,
+    biteIntervalMs: 1000,
+    firstBiteMs: 600,
+    reach: 0.85,
+    halfLength: 0.2,
+  },
+  /**
    * El Brick (T-079, BK-01 a BK-06), la tropa del brote 7: lentisimo, durisimo y con un escudo delante que para la mitad de
    * las semillas (`BRICK`). Muerde lo sembrado como las demas, despacio. Las tropas que lo alcanzan se ponen a cubierto detras
    * (`COVER`). No se oculta, no salta y no deja copia (BK-06). PROVISIONAL (docs/specs/11-brote-7-chernobyl.md).
@@ -551,9 +585,9 @@ export const ENEMIES = {
   },
 } as const;
 
-/** Las que vuelan (T-117): viven arriba, nada las para y hoy nada les da. No es saltar (`HOP`). */
+/** Las que vuelan (T-117): viven arriba y nada las para. No es saltar (`HOP`). Slammer no esta: a ratos esta en el suelo (`isAloft`). */
 export const FLYERS = {
-  kinds: ['dropper'],
+  kinds: ['dropper', 'slammerCopy'],
 } as const;
 
 /**

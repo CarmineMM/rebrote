@@ -27,6 +27,7 @@ import { CITY_LOOK } from './cityTroops/cityTroopView';
 import { isCityKind } from './cityTroops/kinds';
 import { isFlyerKind } from './flyers/catalog';
 import { flyerPieces } from './flyers/flyerPortrait';
+import { isDiverKind, slammerPieces } from './slammer/slammerPortrait';
 import { doorPieces } from './doorPortrait';
 import { fallenPieces } from './rebootPortrait';
 import { MEDAL, MEDAL_SPROUT, showsMedal, showsSprout } from './levelMedal';
@@ -452,6 +453,7 @@ export function piecesFor(subject: PortraitSubject): Piece[] {
   if (subject.enemy === 'nimda') return nimdaPieces(subject.enraged);
   if (subject.enemy === 'sasser') return sasserPieces(subject.enraged);
   if (subject.enemy === 'blaster') return blasterPieces(subject.enraged);
+  if (isDiverKind(subject.enemy)) return slammerPieces(subject.enemy, subject.enraged === true);
   if (isCityKind(subject.enemy)) return [...enemyBackdrop(subject, CITY_LOOK.streak), ...cityPieces(subject.enemy, subject.level)];
   if (isFlyerKind(subject.enemy)) return [...enemyBackdrop(subject, CITY_LOOK.streak), ...flyerPieces(subject.enemy, subject.level)];
   return isBugKind(subject.enemy) ? bugPieces(subject, subject.enemy) : wormPieces(subject, subject.enemy);

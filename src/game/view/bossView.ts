@@ -21,6 +21,8 @@ import { CityTroopView } from './cityTroops/cityTroopView';
 import { CITY_KIND_DESIGN, isCityKind } from './cityTroops/kinds';
 import { FLYER_KIND_DESIGN, isFlyerKind } from './flyers/catalog';
 import { FlyerView } from './flyers/flyerView';
+import { isDiverKind } from './slammer/catalog';
+import { SlammerView } from './slammer/slammerView';
 import { ChernobylOmen } from './chernobylOmen';
 import { ChernobylView } from './chernobylView';
 import { CodeRedOmen } from './codeRedOmen';
@@ -98,6 +100,8 @@ export function createEnemyView(scene: Phaser.Scene, fx: Effects, enemy: Enemy, 
   if (enemy.kind === 'sasser') return new SasserView(scene, fx, enemy, emerge, emergeDelayMs);
   // Blaster (T-110): asomado a la azotea de su carril. Las azoteas las pinta `RoofStage`.
   if (enemy.kind === 'blaster') return new BlasterView(scene, fx, postOf(enemy));
+  // Slammer y sus copias (T-123): en el aire o en el suelo, segun su turno. Las sombras de sus picados las pinta `DiveStage`.
+  if (isDiverKind(enemy.kind)) return new SlammerView(scene, fx, enemy, emerge);
   // `tint`: otro tinte que el de la variante de la tropa (T-041), solo para la galeria `/proposals/variantes.html`.
   if (isBugKind(enemy.kind)) return new BugView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
   return new WormView(scene, fx, enemy, emerge, emergeDelayMs, undefined, tint);
@@ -116,5 +120,6 @@ export function bossShouts(boss: BossKind): Partial<Record<BossShout, string>> {
   if (boss === 'nimda') return text().nimda.shouts;
   if (boss === 'sasser') return text().sasser.shouts;
   if (boss === 'blaster') return text().blaster.shouts;
+  if (boss === 'slammer') return text().slammer.shouts;
   return boss === 'brain' ? text().brain.shouts : boss === 'elkCloner' ? text().elkCloner.shouts : text().creeper.shouts;
 }

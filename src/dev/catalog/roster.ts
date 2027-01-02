@@ -48,6 +48,9 @@ export interface RosterOutbreak {
   readonly troops: readonly RosterTroop[];
 }
 
+/** La tropa que no sale en ningun guion porque la deja el jefe del brote en su pelea (T-123): va con las de su brote, sin nivel. */
+const LEFT_BY_BOSS: Partial<Record<BossKind, TroopKind>> = { slammer: 'slammerCopy' };
+
 /** Niveles de un grupo: el fijo, o los de la tabla de su ronda (sin tabla, el 1). */
 function groupLevels(round: RoundScript, group: RoundGroup): number[] {
   if (group.level !== undefined) return [group.level];
@@ -88,6 +91,11 @@ export function outbreakRoster(id: OutbreakId): RosterOutbreak {
       if (!list.some((e) => e.round === entry.round && e.fixed === entry.fixed && sameLevels(e.levels, entry.levels))) list.push(entry);
     }
   });
+  const left = script.boss && LEFT_BY_BOSS[script.boss];
+  if (left && bossRound !== null) {
+    order.push(left);
+    raw.set(left, [{ round: bossRound, levels: [1], fixed: true, escort: false }]);
+  }
   const troops = order.map((kind): RosterTroop => {
     const entries = raw.get(kind)!;
     const appearances: Array<{ rounds: number[]; levels: number[]; fixed: boolean; escort: boolean }> = [];

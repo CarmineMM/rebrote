@@ -28,6 +28,7 @@ import { BLASTER_DESIGN, BLASTER_DESIGNS } from '../game/view/blasterArt';
 import { NIMDA_DESIGN, NIMDA_DESIGNS } from '../game/view/nimdaArt';
 import { SASSER_DESIGN, SASSER_DESIGNS } from '../game/view/sasserArt';
 import { viewFor } from '../game/view/layout';
+import { SLAMMER_DESIGN, SLAMMER_DESIGNS } from '../game/view/slammer/catalog';
 import { QUALITY_LEVELS, QUALITY_PROFILES, type QualityLevel } from '../game/view/quality';
 import { BOSS_LAB_SCENES, type BossLookShow } from './bossLabKit';
 import { BossLooksScene } from './bossLooksScene';
@@ -40,7 +41,7 @@ function BossLab() {
   const game = useRef<Phaser.Game | null>(null);
   const [quality, setQuality] = useState<QualityLevel>('high');
   const [zoom, setZoom] = useState(false);
-  const [show, setShow] = useState<BossLookShow>('blaster');
+  const [show, setShow] = useState<BossLookShow>('slammer');
   const restart = (next: Partial<{ zoom: boolean; show: BossLookShow }>) =>
     game.current?.scene.getScene(BOSS_LAB_SCENES.looks)?.scene.restart({ quality, zoom, show, ...next });
 
@@ -87,6 +88,7 @@ function BossLab() {
             }}
             title="Qué jefes"
           >
+            <option value="slammer">Slammer (brote 12)</option>
             <option value="blaster">Blaster (brote 11)</option>
             <option value="sasser">Sasser (brote 10)</option>
             <option value="nimda">Nimda (brote 9)</option>
@@ -120,6 +122,24 @@ function BossLab() {
       <div className="lab-stage" ref={host} />
       <footer className="lab-notes">
         {/* Solo las notas de lo que se ve: con todas, la escena se quedaba sin sitio. */}
+        {show === 'slammer' && (
+          <>
+            {SLAMMER_DESIGNS.map((option) => (
+              <p key={option.id}>
+                <b>
+                  Slammer {option.letter} · {option.name}
+                  {option === SLAMMER_DESIGN ? ' (en el juego)' : ''}.
+                </b>{' '}
+                {option.about}
+              </p>
+            ))}
+            <p className="lab-ask">
+              SM-11 (T-123, cerrada): el aspecto de Slammer, el Relámpago. Es el jefe más pequeño del juego: el Brick del carril de al lado es la medida. Los tres hacen a la vez lo
+              mismo: dan vueltas, aplastan una planta y dejan una copia pálida, rebotan en un paraguas y se quedan mareados, encajan golpes y se enfurecen; la copia se rompe contra
+              el paraguas. El juego usa el que diga `SLAMMER_DESIGN` en `src/game/view/slammer/catalog.ts` (la A, elegida por Carmine).
+            </p>
+          </>
+        )}
         {show === 'blaster' && (
           <>
             {BLASTER_DESIGNS.map((option) => (

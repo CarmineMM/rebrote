@@ -404,8 +404,9 @@ export interface IcePush {
  * no esta dentro.
  */
 export function icePushOf(state: MatchState, enemy: Enemy, cell: Cell): number | null {
-  // La estatua dormida (T-056) es marmol: no se mueve (y su casilla no admite el muro, `iceWallBlocker`). Blaster (T-110) esta en su azotea.
-  if (enemy.lane !== cell.lane || enemy.hp <= 0 || isOutOfReach(enemy) || isAsleep(enemy) || enemy.roof) return null;
+  // La estatua dormida (T-056) es marmol: no se mueve (y su casilla no admite el muro, `iceWallBlocker`). Blaster (T-110) esta en su azotea y a Slammer tumbado (T-123)
+  // nada lo mueve.
+  if (enemy.lane !== cell.lane || enemy.hp <= 0 || isOutOfReach(enemy) || isAsleep(enemy) || enemy.roof || enemy.dive) return null;
   if (enemy.x < cell.col || enemy.x >= cell.col + 1) return null;
   const half = enemyHalfLength(enemy);
   const back = cell.col + 1 + half;

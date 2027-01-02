@@ -218,8 +218,8 @@ export const OUTBREAKS: readonly OutbreakScript[] = [
   },
   {
     id: 'slammer',
-    // En preparacion desde T-121: Slammer llega con T-123.
-    boss: null,
+    // T-123: Slammer, el Relampago (estuvo en preparacion, `boss: null`, desde T-121).
+    boss: 'slammer',
     // SM-05 (Carmine, 31 dic 2026): con los 700 de los demas no da tiempo a sembrar y a comprar las piezas (spec 18). PROVISIONAL.
     startingBalance: 2_000,
     rounds: SLAMMER_ROUNDS,

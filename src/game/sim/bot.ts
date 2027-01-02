@@ -44,6 +44,7 @@ import { claimBoxerHelp, stepBoxerHelp } from '../core/boxerHelp';
 import { BOARD, COSTS, LIMITS, MINE } from '../config/balance';
 import type { Cell } from '../core/board';
 import { enemyMaxHp, enemyReach, enemyReward, hops, isAirborne, isAsleep, isDefeated, isHidden, isOutOfReach, isShield, onLawn, overloadFill, poemWarning, stepCombat, type Enemy } from '../core/combat';
+import type { CombatEvent } from '../core/combatEvents';
 import { stepIncome } from '../core/economy';
 import { cardPlay, createMatch, earn, playCard, plantAt, sownAt, type CardId, type MatchState } from '../core/match';
 import { fusionBlocker, fusePlants, levelUpOffer, levelUpPlant, uprootRefund, uprootSown } from '../core/sownActions';
@@ -67,7 +68,7 @@ import { roofWall } from './roofBot';
 import { seeded } from './seeded';
 import type { SimResult } from './simResult';
 import { sowCover } from './antiairBot';
-import { coverPieces, isCovered, shelterBest } from './umbrellaBot';
+import { coverPieces, isCovered, shelterFromDives } from './umbrellaBot';
 import { setUpColumn, type Swap } from './slingshotBot';
 
 export { seeded };
@@ -114,7 +115,7 @@ export interface BotStyle {
   readonly antiair?: boolean;
   /** El paraguas (T-119), que la partida trae desde la ronda 1: cubre donde va a caer algo (`umbrellaBot.ts`). */
   readonly umbrella?: boolean;
-  /** Brote 12 (T-121): cuantas de sus mejores plantas tiene siempre bajo un paraguas, contra lo que suelta Dropper (`shelterBest`). */
+  /** Brote 12 (T-121): cuantas de sus mejores plantas tiene siempre bajo un paraguas, contra lo que suelta Dropper; en la ronda de Slammer, el doble (`shelterFromDives`). */
   readonly shelter?: number;
   /** Los ingenios de Ada (T-081): la partida trae la rueda y los abrojos y los usa en el ataque (`deviceBot.ts`). */
   readonly devices?: boolean;
@@ -133,6 +134,8 @@ export interface BotStyle {
   readonly answersRoof?: boolean;
   /** Mira lo que pasa en las rondas: la simulacion de Sasser cuenta asi sus reinicios (T-101). */
   readonly watch?: (event: RoundEvent) => void;
+  /** Lo mismo con lo que pasa en el combate: la de Slammer cuenta asi en que acaban sus picados (T-123). */
+  readonly watchCombat?: (event: CombatEvent) => void;
 }
 
 /**
@@ -596,7 +599,7 @@ export function botAct(state: MatchState, style: BotStyle): MatchState {
     ...(style.pushDoors ? [(match: MatchState) => savesForDoors(match, style.cannons)] : []),
     // Donde vuela algo (T-121), las dioneas van antes que las columnas y en el sitio de la ultima (en la de fusionar, su carril no montaria nada), y los paraguas, en cuanto le sobra para una planta mas.
     (match) => (style.antiair && unlockRound(match.outbreak, 'antiair') !== null ? sowCover(match, style.columns - 1, (at) => keepsFree(match, style, at)) : null),
-    (match) => (style.shelter ? shelterBest(match, style.shelter, COSTS.shooter) : null),
+    (match) => (style.shelter ? shelterFromDives(match, style.shelter, COSTS.shooter) : null),
     build(style),
     (match) => (style.swap ? setUpColumn(match, style.swap, style.columns - 1, lanesByThreat(match), (at) => keepsFree(match, style, at)) : null),
     (match) => (style.antiair ? sowCover(match, style.columns, (at) => keepsFree(match, style, at)) : null),
@@ -723,6 +726,7 @@ function playOn(start: MatchState, style: BotStyle, roundRandom: () => number, c
     const combat = stepBoxerHelp(stepCombat(state, STEP_MS, combatRandom));
     state = claimBoxerHelp(combat.state);
     for (const event of combat.events) {
+      style.watchCombat?.(event);
       if (event.type === 'enemyEscaped' && fighting.enemies.some((e) => e.id === event.enemyId && e.guard)) guardEscaped = true;
       if (event.type === 'enemyKilled') state = earn(state, enemyReward(event));
       // La estatua dormida que se vacia suelta su moneda (T-056, MI-03); tumbada, lo que faltaba por salir (T-061).

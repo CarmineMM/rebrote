@@ -50,7 +50,7 @@ describe('brote 9 con su jefe (T-092 y T-094)', () => {
     expect(outbreakFromParam('10')).toBe('sasser');
   });
 
-  it('se abre en la ruta al vencer a Code Red, y no antes; el aviso de beta ya no sale al vencerlo: desde T-110 el ultimo brote es el de Blaster', () => {
+  it('se abre en la ruta al vencer a Code Red, y no antes; el aviso de beta ya no sale al vencerlo: desde T-123 el ultimo brote es el de Slammer', () => {
     expect(isOutbreakOpen(NIMDA, BEFORE.filter((id) => id !== 'codeRed'))).toBe(false);
     expect(isOutbreakOpen(NIMDA, BEFORE)).toBe(true);
     // Tras el, solo la torre: el brote 10 no se ensena hasta vencerlo, para no contar que no era la ultima (T-097).
@@ -59,7 +59,7 @@ describe('brote 9 con su jefe (T-092 y T-094)', () => {
       { kind: 'outbreak', id: NIMDA, standing: 'open', current: true },
       { kind: 'final', act: 'journey', towers: 1 },
     ]);
-    expect(lastOutbreak()).toBe('blaster');
+    expect(lastOutbreak()).toBe('slammer');
   });
 
   it('empieza con 700 monedas, en el viaje, y trae todo lo de los anteriores, sin nada nuevo', () => {

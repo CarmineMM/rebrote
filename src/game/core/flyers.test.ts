@@ -88,8 +88,8 @@ describe('sus numeros (DR-04)', () => {
 });
 
 describe('volar no es saltar', () => {
-  it('vuela solo ella, y no esta en mitad de un salto', () => {
-    expect((Object.keys(ENEMIES) as EnemyKind[]).filter(flies)).toEqual(['dropper']);
+  it('vuelan siempre ella y las copias de Slammer (T-123), y no esta en mitad de un salto', () => {
+    expect((Object.keys(ENEMIES) as EnemyKind[]).filter(flies).sort()).toEqual(['dropper', 'slammerCopy']);
     const enemy = dropper(over({}));
     expect([isAirborne(enemy), isOutOfReach(enemy)]).toEqual([false, true]);
     expect([enemy.jump, enemy.hop]).toEqual([null, null]);

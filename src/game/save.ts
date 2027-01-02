@@ -27,6 +27,7 @@ import { isRunners } from './core/runners';
 import { isBoost } from './core/boost';
 import { isMount } from './core/mounts';
 import { isNap } from './core/nap';
+import { dives, isDive } from './core/diveFight';
 import { fightsFromRoofs, isPerch, isRoofFight } from './core/roofFight';
 import { isThrottle } from './core/throttle';
 import { boltCapacity } from './core/gadgets';
@@ -99,9 +100,10 @@ export const SAVE_KEY = 'partida';
  * (`Enemy.load`) y las que caen (`MatchState.payloads`). La 47 (T-128), la vida de mas que da lo investigado a cada pieza (`extraHp`).
  * La 48 (T-118), la antiaerea sembrada (`Antiair`), sus tiros en vuelo (`MatchState.jets`) y su nivel (`Upgrades.antiair`).
  * La 49 (T-119), el paraguas que cubre a cada pieza (`mount`) y su nivel (`Upgrades.umbrella`).
- * La 50 (T-120), las tracas de Ada encendidas (`MatchState.firecrackers`) y su hueco en el panel.
+ * La 50 (T-120), las tracas de Ada encendidas (`MatchState.firecrackers`) y su hueco en el panel. La 51 (T-123), Slammer y sus copias: su turno de
+ * picados (`Enemy.dive`); el brote 12 deja de estar en preparacion: con ella se descartan tambien las del brote 12 sin jefe.
  */
-export const SAVE_VERSION = 50;
+export const SAVE_VERSION = 51;
 
 export interface SavedGame {
   readonly version: number;
@@ -348,6 +350,8 @@ function isEnemy(value: unknown): value is Enemy {
     (value.doorFight === null) === !fightsAtDoors(value.kind as Enemy['kind']) &&
     isNullOr(value.roof, isRoofFight) &&
     (value.roof === null) === !fightsFromRoofs(value.kind as Enemy['kind']) &&
+    isNullOr(value.dive, isDive) &&
+    (value.dive === null) === !dives(value.kind as Enemy['kind']) &&
     isNullOr(value.smelter, isSmelter) &&
     (value.smelter === null) === !smelts(value.kind as Enemy['kind']) &&
     isNullOr(value.guard, isGuard) &&

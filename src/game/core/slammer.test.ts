@@ -9,8 +9,8 @@ import { carriedFeatures, isUnlocked, newFeaturesAt, unlockedAt } from './unlock
 import { troopVariant } from './variants';
 
 /**
- * El brote 12, el de Slammer, en preparacion (T-121; SM-02, SM-04, SM-05 y SM-07, Carmine, 28 y 31 dic 2026): sin jefe hasta T-123. Cinco
- * rondas del nivel 10 al 13, la escolta en el 14, y Dropper, la primera que vuela.
+ * El brote 12, el de Slammer (T-121; SM-02, SM-04, SM-05 y SM-07, Carmine, 28 y 31 dic 2026), con su jefe desde T-123 (su pelea, en
+ * `diveFight.test.ts`). Cinco rondas del nivel 10 al 13, la escolta en el 14, y Dropper, la primera que vuela.
  */
 const SLAMMER = 'slammer' as const;
 const HOLE_X = BOARD.columns + 0.75;
@@ -29,21 +29,22 @@ const TABLE = [
 
 const count = (round: number, kind: EnemyKind) => rounds[round].groups.reduce((sum, group) => sum + (group.kind === kind ? group.lanes.length : 0), 0);
 
-describe('brote 12 en preparacion (T-121)', () => {
-  it('es el duodecimo de la lista, sin jefe, y se pide en desarrollo con ?brote=12', () => {
+describe('brote 12 con su jefe (T-121 y T-123)', () => {
+  it('es el duodecimo de la lista, con Slammer, y se pide en desarrollo con ?brote=12', () => {
     expect(outbreakNumber(SLAMMER)).toBe(12);
-    expect(outbreakScript(SLAMMER).boss).toBeNull();
-    expect(isOutbreakReady(SLAMMER)).toBe(false);
+    expect(outbreakScript(SLAMMER).boss).toBe(SLAMMER);
+    expect(isOutbreakReady(SLAMMER)).toBe(true);
     expect([outbreakFromParam('12'), outbreakFromParam(SLAMMER)]).toEqual([SLAMMER, SLAMMER]);
   });
 
-  it('en la ruta esta por llegar, detras de Blaster, y el final del juego sigue siendo el 11 (el aviso de beta no se mueve)', () => {
-    expect(isOutbreakOpen(SLAMMER, BEFORE)).toBe(false);
+  it('se abre en la ruta al vencer a Blaster, y no antes; el final del juego pasa a ser el 12, y con el el aviso de beta', () => {
+    expect(isOutbreakOpen(SLAMMER, BEFORE.filter((id) => id !== 'blaster'))).toBe(false);
+    expect(isOutbreakOpen(SLAMMER, BEFORE)).toBe(true);
     const stops = routeStops(BEFORE);
     const blaster = stops.findIndex((stop) => stop.kind === 'outbreak' && stop.id === 'blaster');
     expect(stops[blaster]).toMatchObject({ standing: 'defeated' });
-    expect(stops[blaster + 1]).toEqual({ kind: 'soon', number: 12 });
-    expect(lastOutbreak()).toBe('blaster');
+    expect(stops[blaster + 1]).toEqual({ kind: 'outbreak', id: SLAMMER, standing: 'open', current: true });
+    expect(lastOutbreak()).toBe(SLAMMER);
   });
 
   it('empieza con 2000 monedas (SM-05), lo presenta Ada y trae todo lo de los anteriores', () => {
@@ -53,12 +54,14 @@ describe('brote 12 en preparacion (T-121)', () => {
     for (const feature of unlockedAt('blaster', roundCount('blaster') - 1)) expect(unlockedAt(SLAMMER, 0)).toContain(feature);
   });
 
-  it('sin jefe, la ultima ronda se gana al acabar con la escolta', () => {
+  it('la ultima ronda no se gana con la escolta: hay que vencerlo a el, aunque falte el Brick por salir', () => {
     const prep = createMatch(5000, LAST, SLAMMER);
     const attacking = stepRound(prep, prep.round.prepMs, HOLE_X, () => 0).state;
+    const bossGroup = rounds[LAST].groups.findIndex((group) => group.kind === SLAMMER);
     const empty = (released: number): MatchState => ({ ...attacking, enemies: [], round: { ...attacking.round, elapsedMs: 5_000, released, waiting: [] } });
-    expect(stepRound(empty(1), 16, HOLE_X, () => 0).events).not.toContainEqual({ type: 'won' });
-    expect(stepRound(empty(rounds[LAST].groups.length), 16, HOLE_X, () => 0).events).toContainEqual({ type: 'won' });
+    expect(bossGroup).toBe(rounds[LAST].groups.length - 2);
+    expect(stepRound(empty(bossGroup), 16, HOLE_X, () => 0).events).not.toContainEqual({ type: 'won' });
+    expect(stepRound(empty(bossGroup + 1), 16, HOLE_X, () => 0).events).toContainEqual({ type: 'won' });
   });
 });
 
@@ -95,7 +98,8 @@ describe('sus rondas (SM-02, SM-05)', () => {
     TABLE.forEach(({ troops }, round) =>
       KINDS.forEach((kind, i) => expect(Math.abs(count(round, kind) - troops[i]), `ronda ${round + 1}, ${kind}: ${count(round, kind)}`).toBeLessThanOrEqual(troops[i] * 0.1)),
     );
-    expect([...new Set(rounds.flatMap((round) => round.groups.map((group) => group.kind)))].sort()).toEqual([...KINDS].sort());
+    expect([...new Set(rounds.flatMap((round) => round.groups.map((group) => group.kind)))].sort()).toEqual([...KINDS, SLAMMER].sort());
+    expect(count(LAST, SLAMMER)).toBe(1);
   });
 
   it('las que vuelven llevan su color (ADR-0024); Dropper, que es de aqui, el suyo', () => {

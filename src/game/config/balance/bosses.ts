@@ -5,6 +5,35 @@
  */
 
 /**
+ * Lo propio de Slammer, el Relampago (T-123; SM-08, SM-12 y SM-13, Carmine, 28 dic 2026 y 1 ene 2027), jefe del brote 12: el picado
+ * (`src/game/core/diveFight.ts`). Las pausas salen del original, que se duplicaba cada 8,5 segundos.
+ * - Cada `everyMs` cae sobre una casilla, contando desde que se levanta; su sombra sale `warnMs` antes. Con `enragedBelow` de la vida o menos, antes.
+ * - Si rebota en un paraguas, `downMs.bounced` en el suelo; si aplasta o falla, `downMs.crushed`. Lo que le quita al paraguas, en `UMBRELLA.weight`.
+ * - Cada cosa que aplasta deja una copia (`ENEMIES.slammerCopy`), hasta `copies.max`; quitan `copies.damage` de la vida llena de lo que golpean.
+ * - En el aire la dionea solo le hace `aloftDamage` de su dano (SM-16, Carmine, 2 ene 2027): si no, dos lo vencian solas y daba igual tumbarlo.
+ * PROVISIONAL: se ajusta con `npm run sim`.
+ */
+export const SLAMMER = {
+  everyMs: { calm: 8_500, enraged: 6_500 },
+  warnMs: 700,
+  downMs: { bounced: 5_000, crushed: 1_000 },
+  enragedBelow: 1 / 3,
+  copies: { max: 4, damage: 0.5 },
+  /** Solo a el: a sus copias les da entera. */
+  aloftDamage: 1 / 3,
+  /** Sus vueltas: un ocho tumbado con centro en `x`, que llega `xReach` casillas a cada lado y `laneReach` carriles arriba y abajo. `spreadMs` separa a las copias. */
+  orbit: { periodMs: 6_000, x: 4.75, xReach: 3.5, laneReach: 2, spreadMs: 1_370 },
+  /** Lo que tarda en volver a sus vueltas, y lo que dura y sube el bote al rebotar. Solo es como se ve: las reglas ya lo dan por arriba o por abajo. */
+  riseMs: 900,
+  bounceMs: 450,
+  bounceHeight: 0.35,
+  /** Donde se queda si rebota con el carril lleno: pisando el cesped y por delante de la ultima casilla. Lo vigila un test. */
+  edgeX: 8.9,
+  /** En la ronda en que se prepara solo se le ve cruzar el cielo (SM-13): cuando, lo que tarda y por que carriles. */
+  passes: { atMs: [9_000, 27_000, 47_000], crossMs: 1_300, lanes: [1, 3, 2] },
+} as const;
+
+/**
  * Lo propio de Blaster, el Francotirador (T-110; BL-05 a BL-11 cerradas por Carmine el 26 dic 2026), jefe del brote 11: su turno en las
  * azoteas (`src/game/core/roofFight.ts`). El original disparaba peticiones, todos los equipos a la vez, contra el sitio del arreglo.
  * - Escondido `hiddenMs`, apunta `aimMs` y, tras disparar, sigue a la vista `spentMs`. Solo se le puede dar asomado: 5 de cada 8 s.

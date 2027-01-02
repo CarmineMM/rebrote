@@ -6,7 +6,7 @@
  * Funciones `shooterInfo`, `mineInfo`, `wallInfo`, `crossbowInfo` (T-064), `slingshotInfo` (T-111), `antiairInfo` (T-118), `iceInfo`, `mountStat` (T-119), `caltropsInfo` (T-081), `doorInfo` (T-093), `fallenInfo` (T-100) y `enemyInfo`; los numeros salen en el formato del idioma
  * con `formatNumber`. Con test.
  */
-import { ANTIAIR, BLASTER, BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SLINGSHOT, STEALTH } from '../config/balance';
+import { ANTIAIR, BLASTER, BOARD, BRAIN, BRICK, CHERNOBYL, CLONE, CODE_RED, CREEPER, CROSSBOW, ELK_CLONER, ENEMIES, FIRE, HOP, ICE, MELISSA, MICHELANGELO, MINE, MORRIS, OVERLOAD, REBOOT, SASSER, SLAMMER, SLINGSHOT, STEALTH } from '../config/balance';
 import { antiairDamage, antiairLevel, antiairMaxHp, type Antiair } from '../core/antiair';
 import type { Cell } from '../core/board';
 import {
@@ -36,6 +36,7 @@ import { isRetreating } from '../core/morrisRetreat';
 import type { Silhouette } from '../core/reboot';
 import { cancelCost, fightsByRebooting, rebootCrossMs, rebootPauseMs, type RebootFight } from '../core/rebootFight';
 import { napLeft } from '../core/nap';
+import { dives } from '../core/diveFight';
 import { fightsFromRoofs, isRoofEnraged } from '../core/roofFight';
 import { meltDps } from '../core/smelter';
 import { boostedDamage, boostedRate, type Boosted } from '../core/boost';
@@ -53,6 +54,7 @@ import type { EntityInfo, InfoStat, InfoTag } from '../EventBus';
 import { formatNumber, formatPercent, formatSeconds, text } from '../../i18n';
 import { medalTier, showsMedal } from './levelMedal';
 import { iceWear } from './powerArt';
+import { diveRows, diveTag } from './slammer/slammerInfo';
 import { wallWear } from './wallArt';
 
 export type EntityInfoData = Omit<EntityInfo, 'portrait'>;
@@ -426,6 +428,7 @@ function enemyAbout(enemy: Enemy, iceWorks: boolean): string {
   if (kind === 'brain') return about.brain(formatNumber(BRAIN.hopLength));
   if (kind === 'michelangelo') return about.michelangelo(isAsleep(enemy));
   if (kind === 'melissa') return about.melissa(isAsleep(enemy));
+  if (kind === 'slammerCopy') return about.slammerCopy(formatPercent(SLAMMER.copies.damage));
   return about[kind];
 }
 
@@ -457,6 +460,7 @@ function bossSubtitle(enemy: Enemy): string {
   if (enemy.kind === 'nimda') return subtitle.thousandDoors(number);
   if (enemy.kind === 'sasser') return subtitle.reboot(number);
   if (enemy.kind === 'blaster') return subtitle.sniper(number);
+  if (enemy.kind === 'slammer') return subtitle.lightning(number);
   return isEnraged(enemy) ? subtitle.bossEnraged(number) : subtitle.boss(number);
 }
 
@@ -575,6 +579,8 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
     rows.push({ label: t.stats.squad, value: t.stats.squadValue, note: t.stats.squadNote });
     rows.push({ label: t.stats.wakes, value: t.stats.wakesValue, note: t.stats.wakesNote });
   }
+  // Slammer y sus copias (T-123): ni andan ni muerden, se lanzan.
+  if (dives(enemy.kind)) rows.splice(0, rows.length, ...diveRows(enemy));
   if (enemy.kind === 'brick') {
     rows.push({ label: t.stats.brickShield, value: t.stats.brickShieldValue(formatPercent(BRICK.seedShare)), note: t.stats.brickShieldNote(!immuneTo.includes('slow')) });
     rows.push({ label: t.stats.cover, value: t.stats.coverValue, note: t.stats.coverNote });
@@ -584,8 +590,8 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   const gait = hopGait(enemy);
   if (enemy.hop) rows.push({ label: t.stats.hop, value: t.stats.hopValue(formatNumber(gait.length)), note: t.stats.hopNote(formatSeconds(gait.restMs)) });
   const speed = stats.speed * enemy.haste;
-  // La estatua dormida (T-056) no anda: salta una casilla en cada ronda (ya lo dice arriba). Melissa vuela y Blaster (T-110) no se mueve de arriba.
-  if (!isAsleep(enemy) && enemy.kind !== 'melissa' && !fightsFromRoofs(enemy.kind)) rows.push({ label: t.stats.speed, value: t.stats.speedValue(formatNumber(speed, 2)), note: t.stats.crosses(Math.round(crossSeconds(enemy, speed))) });
+  // La estatua dormida (T-056) no anda: salta una casilla en cada ronda (ya lo dice arriba). Melissa vuela y Blaster (T-110) y Slammer (T-123) no bajan a andar.
+  if (!isAsleep(enemy) && enemy.kind !== 'melissa' && !fightsFromRoofs(enemy.kind) && !dives(enemy.kind)) rows.push({ label: t.stats.speed, value: t.stats.speedValue(formatNumber(speed, 2)), note: t.stats.crosses(Math.round(crossSeconds(enemy, speed))) });
   // Lurker (T-038): a que distancia lo ven las plantas. A Brain (T-039), solo lo descubren el escudo, las minas y la granada.
   if (enemy.kind === 'brain') rows.push({ label: t.stats.revealedBy, value: t.stats.revealedByValue, note: t.stats.revealedByNote });
   else if (enemy.revealMs !== null) rows.push({ label: t.stats.seen, value: t.stats.seenValue(formatNumber(STEALTH.revealRadius)), note: t.stats.seenNote });
@@ -624,6 +630,7 @@ export function enemyInfo(enemy: Enemy, overload = false, covered = false, immun
   if (fightsByRebooting(enemy.kind) && fight?.stage === 'count') tags.push({ text: t.tags.counting, tone: 'alert' });
   if (fightsByRebooting(enemy.kind) && fight?.stage === 'stun') tags.push({ text: t.tags.stunned, tone: 'calm' });
   if (enemy.roof) tags.push(enemy.roof.stage === 'hidden' ? { text: t.tags.behindRoof, tone: 'calm' } : { text: enemy.roof.stage === 'aiming' ? t.tags.aiming : t.tags.inSight, tone: 'alert' });
+  tags.push(...diveTag(enemy));
   // Michelangelo (T-056): dormido no se le puede vencer; despierto, si.
   // Melissa (T-065): tras su escudo, o sin el; en el aire no le dan las balas.
   if (enemy.kind === 'melissa' && enemy.statue) {

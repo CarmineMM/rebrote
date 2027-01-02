@@ -85,8 +85,8 @@ describe('brote 5 con su jefe (T-056)', () => {
     expect(routeStops(BEFORE)).toContainEqual({ kind: 'outbreak', id: 'melissa', standing: 'locked', current: false });
   });
 
-  it('el aviso de beta ya no sale al vencerlo: desde T-110 el ultimo brote es el de Blaster', () => {
-    expect(lastOutbreak()).toBe('blaster');
+  it('el aviso de beta ya no sale al vencerlo: desde T-123 el ultimo brote es el de Slammer', () => {
+    expect(lastOutbreak()).toBe('slammer');
   });
 
   it('empieza con 600 monedas (B5-03), como el brote 4, y el tablero vacio', () => {

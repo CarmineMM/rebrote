@@ -17,7 +17,8 @@
  * cerrarla, que se van tachando de derecha a izquierda, y al final unas huellas: lo que le queda a pie (`DoorRow`). La de Sasser (T-101), la noche con un
  * farolillo, lleva debajo lo que falta para cancelarle el reinicio (`CancelMeter`): solo se enciende y se llena mientras cuenta, y marca donde
  * empieza a contar mas seguido. La de Blaster (T-110), un tejado con su catalejo, dice si esta escondido (y entonces se apaga: no le llega nada) o a
- * la vista; mientras apunta lleva debajo su linea de luz, y marca desde donde apunta a dos. Lo que pierde se ve primero
+ * la vista; mientras apunta lleva debajo su linea de luz, y marca desde donde apunta a dos. La de Slammer (T-123), un cielo de tarde con sus
+ * gafas, dice si esta arriba, cae o esta en el suelo, lleva debajo lo que le queda ahi (`DizzyMeter`) y marca donde se enfurece. Lo que pierde se ve primero
  * en claro y luego se va; derrotado, lo dice cada uno a su manera. React solo pinta: la vida vive en core y llega por
  * EventBus.
  */
@@ -100,8 +101,21 @@ function AimWire({ targets }: { readonly targets: number }) {
   );
 }
 
+/**
+ * Lo que le queda a Slammer en el suelo (T-123), sin numeros: se llena de golpe al tumbarlo y se vacia hasta que se levanta. Mientras vuela esta
+ * apagado. Es lo mismo que el anillo que lleva debajo en el jardin.
+ */
+function DizzyMeter({ dive }: { readonly dive: NonNullable<BossInfo['dive']> }) {
+  const style = { '--dizzy': `${dive.left * 100}%`, '--dizzy-step': `${dive.stepMs}ms` } as CSSProperties;
+  return (
+    <div className="boss-dizzy" style={style} aria-hidden="true">
+      <span className="boss-dizzy-left" />
+    </div>
+  );
+}
+
 export function BossBar({ boss }: BossBarProps) {
-  const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue, smelter, tide, doors, reboot, roof } = boss;
+  const { kind, name, hp, maxHp, enraged, jumpAt, poem, hidden, brood, statue, smelter, tide, doors, reboot, roof, dive } = boss;
   const ref = useRef<HTMLDivElement>(null);
   // En el movil, lo que dice el jefe puede caer detras de su barra: mientras dura, se aclara.
   const behind = useBehindBubble(ref);
@@ -132,7 +146,9 @@ export function BossBar({ boss }: BossBarProps) {
     // Sasser (T-101): contando, sus luces laten; aturdido, se apagan.
     (!down && reboot ? ` is-reboot-${reboot.stage}` : '') +
     // Blaster (T-110): escondido, la barra se apaga; apuntando, late en rojo.
-    (!down && roof ? ` is-roof-${roof.stage}` : '');
+    (!down && roof ? ` is-roof-${roof.stage}` : '') +
+    // Slammer (T-123): arriba se apaga un poco; tumbado en el suelo, se enciende: es el momento de pegarle.
+    (!down && dive ? ` is-dive-${dive.stage}${dive.dazed ? ' is-dazed' : ''}` : '');
   const t = useText();
   // Michelangelo (T-056): dormido se recupera; despierto, si muerde sin pararse, lo dice como Morris.
   // Melissa (T-065): tras su escudo se recupera; en la pelea, a saltos o en el aire.
@@ -190,6 +206,12 @@ export function BossBar({ boss }: BossBarProps) {
                 : roof.stage === 'aiming'
                   ? t.boss.aiming(roof.targets > 1)
                   : t.boss.inSight
+            : dive
+              ? dive.stage === 'down'
+                ? t.boss.grounded(dive.dazed)
+                : dive.stage === 'diving'
+                  ? t.boss.diving
+                  : t.boss.circling(enraged)
             : tide
               ? tide.stage === 'low'
                 ? t.boss.lowTide
@@ -242,6 +264,7 @@ export function BossBar({ boss }: BossBarProps) {
         {doors && <DoorRow doors={doors} />}
         {reboot && !down && <CancelMeter reboot={reboot} label={t.boss.cancelMeter} />}
         {roof && !down && <AimWire targets={roof.stage === 'aiming' ? roof.targets : 0} />}
+        {dive && !down && <DizzyMeter dive={dive} />}
         {poem && !down && (
           <div className="boss-verses" aria-hidden="true">
             {Array.from({ length: poem.every }, (_, i) => (

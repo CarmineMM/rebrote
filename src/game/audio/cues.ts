@@ -24,6 +24,7 @@ import { isRoofCue, roofCues } from './cuesBlaster';
 import { jetCue } from './cuesAntiair';
 import { payloadCue } from './cuesFlyers';
 import { mountCue } from './cuesMounts';
+import { diveCue } from './cuesSlammer';
 import { podCues } from './cuesSlingshot';
 import { isPowerMilestone, type PowerId } from '../core/powers';
 import type { PlayerAction } from '../EventBus';
@@ -181,6 +182,12 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         // La que para un paraguas (T-119) ya suena con su `mountHit`.
         if (event.type === 'payloadDropped' || !event.sheltered) cues.push(payloadCue(event, (cell) => hitOn(cell, 'dropperHit')));
         break;
+      case 'diveWarned':
+      case 'dived':
+      case 'diveDowned':
+      case 'diveRose':
+        cues.push(...diveCue(event));
+        break;
       case 'plantDestroyed': {
         const kind = sownKind(event.cell);
         cues.push(at(WOODEN.has(kind) ? 'wallBreak' : kind === 'ice' ? 'iceBreak' : 'plantDestroyed', event.cell.col + 0.5));
@@ -219,6 +226,7 @@ export function combatCues(events: readonly CombatEvent[], before: MatchState): 
         else if (event.kind === 'nimda') cues.push(at('nimdaDefeated', event.at.x));
         else if (event.kind === 'sasser') cues.push(at('sasserDefeated', event.at.x));
         else if (event.kind === 'blaster') cues.push(at('blasterDefeated', event.at.x));
+        else if (event.kind === 'slammer') cues.push(at('slammerDefeated', event.at.x));
         else if (!bossDown && !blasted.has(event.enemyId)) cues.push(at(shieldsSeeds(event.kind) ? 'brickFall' : (citySfx(event.kind)?.fall ?? 'enemyKilled'), event.at.x));
         break;
       case 'enemyEscaped':

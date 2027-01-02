@@ -11,6 +11,7 @@ import type { OutbreakId } from './core/outbreaks';
 import type { ElementType } from './core/plants';
 import type { SideKind } from './core/gadgets';
 import type { CarriedPower, PowerBlocker, PowerId } from './core/powers';
+import type { DiveStage } from './core/diveFight';
 import type { RebootFightStage } from './core/rebootFight';
 import type { PerchStage } from './core/roofFight';
 import type { RoundPhase } from './core/rounds';
@@ -395,6 +396,11 @@ export interface BossInfo {
   reboot: { stage: RebootFightStage; cancel: number } | null;
   /** Blaster (T-110): escondido, apuntando o recien disparado, y a cuantas piezas apunta. Null si el jefe no pelea desde las azoteas. */
   roof: { stage: PerchStage; targets: number } | null;
+  /**
+   * Slammer (T-123): si da vueltas, cae o esta en el suelo; ahi, si lo tumbaron, lo que le queda para levantarse (de 1 a 0, a saltos: `DIZZY_STEPS`
+   * de `hud.ts`) y lo que dura cada salto. Null si el jefe no se lanza en picado.
+   */
+  dive: { stage: DiveStage; dazed: boolean; left: number; stepMs: number } | null;
 }
 
 /**
@@ -519,6 +525,9 @@ export type InfoTone =
   | 'sasser'
   // Blaster (T-110): el rojo de su linea de luz sobre la teja.
   | 'blaster'
+  // Slammer y sus copias (T-123): el amarillo de su piel y el morado de la de ellas.
+  | 'slammer'
+  | 'slammerCopy'
   // Muro de hielo del poder (T-021).
   | 'iceWall'
   // Los abrojos de Ada (T-081): la chapa de sus estrellas.

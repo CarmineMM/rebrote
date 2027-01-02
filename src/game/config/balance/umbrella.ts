@@ -20,8 +20,9 @@ export const UMBRELLA = {
   /**
    * Lo que le quita cada jefe al caerle encima, tal cual: la fuerza de todos no le suma. Michelangelo y Melissa lo rompen a la segunda en los niveles 1 a 3, y a
    * la tercera en el 4 (sin lo investigado; mas de 3000 lo romperia a la primera en el 1); la gota de Chernobyl, siempre a la primera: es lo que mas dano hace.
+   * Slammer y cada copia suya, lo mismo (T-123; PG-08 y PG-08b): seis picados en el nivel 1.
    */
-  weight: { creeper: 3500, michelangelo: 2950, melissa: 2950, chernobylSpit: 20_000 },
+  weight: { creeper: 3500, michelangelo: 2950, melissa: 2950, chernobylSpit: 20_000, slammer: 500 },
   /** Varillas que tiene. Se rompe una por cada parte igual de vida perdida: asi se cuenta lo que le queda sin numeros. */
   ribs: 5,
   /** Subirlo al nivel 2, 3, 4 y 5, en engranajes: 1060 todo. */

@@ -11,6 +11,7 @@ import { enemyPower, isAsleep, isBoss, isDefeated, rollEnemyLevel, sneaks, spawn
 import type { MatchState } from './match';
 import { outbreakScript, roundCount, type OutbreakId } from './outbreaks';
 import { doorCells, doorExit, doorsOpenAt, drawDoors, groupLanes, openDoors, type Door, type DoorEvent, type DoorPlan } from './doors';
+import { dives } from './diveFight';
 import { enterByDoors, fightsAtDoors, stepDoorFight, type DoorFightEvent } from './doorFight';
 import type { MountHit } from './mounts';
 import { wakeAll } from './nap';
@@ -326,9 +327,10 @@ export function bossFirstSeenRound(outbreak: OutbreakId): number | null {
 export function isBossPreparing(state: MatchState): boolean {
   const { round, outbreak } = state;
   // La estatua de Michelangelo (T-056) ya esta en el tablero: no hay nadie preparandose a la derecha.
-  // Nimda (T-094) no espera ahi: en la ronda de antes se asoma por las puertas del cesped (`doorOmen`). Blaster (T-110), por las azoteas (`roofStroll`).
+  // Nimda (T-094) no espera ahi: en la ronda de antes se asoma por las puertas del cesped (`doorOmen`). Blaster (T-110), por las azoteas
+  // (`roofStroll`). Slammer (T-123) cruza el cielo (`slammerPass`).
   const { boss } = outbreakScript(outbreak);
-  if (round.phase === 'won' || hasStatue(outbreak) || (boss && (fightsAtDoors(boss) || fightsFromRoofs(boss)))) return false;
+  if (round.phase === 'won' || hasStatue(outbreak) || (boss && (fightsAtDoors(boss) || fightsFromRoofs(boss) || dives(boss)))) return false;
   const script = roundScript(outbreak, round.index);
   if (script.bossPreparing) return true;
   const bossGroup = bossGroupIndex(outbreak, script);

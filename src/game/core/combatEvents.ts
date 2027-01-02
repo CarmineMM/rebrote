@@ -5,6 +5,7 @@
 import type { Jet } from './antiair';
 import type { BoardPoint, Cell } from './board';
 import type { Bullet, Enemy, EnemyKind, Spit, Verse } from './combat';
+import type { DiveHit } from './diveFight';
 import type { Payload } from './flyers';
 import type { Bolt } from './gadgets';
 import type { StatusEffect } from './immunity';
@@ -62,6 +63,17 @@ export type CombatEvent =
   | ({ readonly type: 'mountHit' } & MountHit)
   /** Una que vuela (T-117) se va por arriba: solto la ultima carga, llego al final o, `scared`, la espanto la traca (T-120). Ni quita vidas ni da monedas. */
   | { readonly type: 'flewOff'; readonly enemyId: number; readonly kind: EnemyKind; readonly at: BoardPoint; readonly scared?: boolean }
+  /** Slammer o una copia (T-123) empieza a caer sobre `target`: sale su sombra y llega dentro de `warnMs`. */
+  | { readonly type: 'diveWarned'; readonly enemyId: number; readonly kind: EnemyKind; readonly target: Cell; readonly warnMs: number }
+  /**
+   * Slammer o una copia llego a `cell` (T-123): `hit` dice en que acabo. Si lo paro un paraguas va antes su `mountHit`; si destruyo algo, sigue su
+   * `plantDestroyed`; y una copia rota, su `enemyKilled`. `copy`, la que dejo Slammer al aplastar, que entra ahora en el estado.
+   */
+  | { readonly type: 'dived'; readonly enemyId: number; readonly kind: EnemyKind; readonly cell: Cell; readonly hit: DiveHit; readonly copy: Enemy | null }
+  /** La traca (T-120) tumba a Slammer: se queda en `at`, mareado. */
+  | { readonly type: 'diveDowned'; readonly enemyId: number; readonly at: BoardPoint }
+  /** Slammer se levanta del suelo y vuelve arriba. */
+  | { readonly type: 'diveRose'; readonly enemyId: number; readonly at: BoardPoint }
   /** Una disparadora o una mina se quedo sin vida (a mordiscos o a escupitajos). Una mina destruida asi no explota. */
   | { readonly type: 'plantDestroyed'; readonly cell: Cell }
   /**

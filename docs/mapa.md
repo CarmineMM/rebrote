@@ -50,6 +50,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `bossLab.tsx`: Propuestas de los jefes (T-026): `npm run dev` y abrir `/proposals/jefes.html`.
 - `bossLabKit.ts`: Lo comun de las dos escenas de los jefes, la de las propuestas (`bossLooksScene.ts`) y la del catalogo (`bossLabScenes.ts`).
 - `bossLabScenes.ts`: La escena "Movimientos" del catalogo de jefes (`/catalog/jefes.html`, T-040): un jefe sobre el tablero de verdad, con algo sembrado delante y un boton por cada cosa que hace.
+- `bossLabTalk.ts`: Lo que dice cada jefe al pulsar "Hablar" en la escena "Movimientos" del catalogo de jefes (T-040): `bossLine`.
 - `bossLooksScene.ts`: La escena "Aspecto" de las propuestas de los jefes (`/proposals/jefes.html`), separada de `bossLabScenes.ts` en T-065.
 - `brickLabScenes.ts`: Escenas del Brick (T-079, BK-02) en la galeria `/proposals/bichos.html`: solo con `npm run dev`.
 - `bugLab.tsx`: Galeria de las tropas que son bichos: `npm run dev` y abrir `/proposals/bichos.html`.
@@ -108,6 +109,8 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `shooterLab.css`: Galeria de propuestas de la disparadora (T-016): solo en desarrollo.
 - `shooterLab.tsx`: Galeria de propuestas de la disparadora (T-016, fase 1): `npm run dev` y abrir `/proposals/disparadoras.html`.
 - `shooterLabScenes.ts`: Escenas de la galeria de propuestas de la disparadora (T-016, fase 1): solo con `npm run dev`, en `/proposals/disparadoras.html`.
+- `slammerLooks.ts`: Las propuestas de Slammer, el Relampago (T-123, SM-11), en la galeria `/proposals/jefes.html`: `SlammerLooks`.
+- `slammerMoves.ts`: La pelea de Slammer en la escena "Movimientos" del catalogo de jefes (T-123): `SlammerMoves`.
 - `slingshotLabStage.ts`: Lo que pinta la galeria de artilugios para el Tirachinas (T-111, TI-05): las tres propuestas, cada una en su vitrina lanzando, con sus fotogramas y sus elementos quietos, y en un carril detras de un muro.
 - `soundChoices.ts`: Las elecciones de la pagina de sonidos (`soundLab.tsx`): con que alternativa de cada efecto se queda Carmine.
 - `soundLab.css`: Pagina de prueba de los sonidos (T-014): solo en desarrollo.
@@ -164,6 +167,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `cuesBlaster.ts`: Lo que suena con la pelea de Blaster (T-110), sin Phaser ni Web Audio.
 - `cuesFlyers.ts`: Lo que suena con las tropas que vuelan (T-117), sin Phaser ni Web Audio: `payloadCue`, al soltar una carga y al dar, lo pide `combatCues` (`cues.ts`), y `wingBeats`, el aleteo mientras cruzan, la escena, porque sale del estado.
 - `cuesMounts.ts`: Lo que suena con las monturas (T-119), sin Phaser ni Web Audio: `mountCue`, al parar algo o al romperse, lo piden `combatCues` y `roundCues` (`cues.ts`).
+- `cuesSlammer.ts`: Lo que suena con los picados de Slammer y de sus copias (T-123), sin Phaser ni Web Audio.
 - `cuesSlingshot.ts`: Lo que suena con el Tirachinas (T-111), sin Phaser ni Web Audio: `podCues`, al lanzar una vaina y al reventar, lo pide `combatCues` (`cues.ts`), y `slingCreaks`, la liana que se tensa, la escena, porque sale del estado.
 - `music.ts`: El unico que reproduce la musica de fondo (T-015).
 - `musicCues.ts`: Que musica suena en cada momento (T-015), sin Web Audio: asi se prueba con Vitest.
@@ -218,6 +222,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `antiair.ts`: La antiaerea (T-118): la dionea, la planta que solo alcanza a lo que vuela.
 - `antiairLevels.ts`: El nivel de la antiaerea en el Laboratorio de Patty (T-118, AE-03): lo que cuesta subirla del 1 al 10, con semillas y para siempre.
 - `baseLevel.ts`: Nivel base de la disparadora (T-023; N-01 a N-06 decididas el 22 nov 2026): una mejora permanente que se compra con semillas en el Invernadero (y engranajes desde el paso al 11, 0.42.0), del 1 al `BASE_LEVEL.max`.
+- `blasts.ts`: Las explosiones del suelo: la de una mina (`explode`) y la de la granada (`blastGrenade`), a quien alcanzan y lo que descubren a Brain.
 - `board.ts`: Geometria del tablero en unidades de casilla, pura: `Cell` (carril y columna), `BoardPoint`, `isOnBoard`, `cellAt` y `cellCenter`.
 - `boost.ts`: El impulso de recolocar (T-105, Carmine, 24 dic 2026): lo que se recoloca con el invento en el nivel 5 o mas dispara mas seguido un rato y, en el 10, tambien pega mas (`RELOCATE.boost`).
 - `boxerHelp.ts`: La ayuda de Boxer (pedida por Carmine el 17 dic 2026): una vez por partida, Boxer regala monedas en los brotes que lo dicen.
@@ -226,6 +231,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `combatEvents.ts`: Lo que cuenta un paso del combate (ADR-0008): cada `CombatEvent` dice algo que ya paso en el estado, para que la vista lo anime y suene (`cues.ts`).
 - `cover.ts`: El escudo del Brick y la columna (T-079; BK-03 a BK-06 cerradas por Carmine el 16 dic 2026 con la recomendacion).
 - `devices.ts`: Los ingenios de Ada (T-081): la rueda dentada y los abrojos, especiales de un uso que se lanzan desde el panel izquierdo como los inventos de Patty (`powers.ts`), pero de madera, cuerda y metal.
+- `diveFight.ts`: La pelea de Slammer, el Relampago, jefe del brote 12, y de las copias que deja (T-123): el picado.
 - `doorFight.ts`: La pelea de Nimda, el de las Mil Puertas, jefe del brote 9 (T-094): cinco puertas, una por carril, que se cierran una a una, y al final sale a pie.
 - `doors.ts`: Las puertas en el cesped, el rasgo del brote 9 (T-093): donde se marcan, donde se abren, quien sale por ellas y como se cierran.
 - `economy.ts`: Economia de la partida, pura: recompensa por eliminar un enemigo (`KillReward`, `rollKillReward`, automatica o en moneda que se recoge), valor de la moneda recogida (`droppedCoinValue`) e ingreso por tiempo (`stepIncome`).
@@ -297,6 +303,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `coins.ts`: Monedas del tablero (`CoinDrops`, T-010, T-013): la del suelo que se recoge, la que vuela sola al saldo y su pista.
 - `debugKeys.ts`: Atajos de teclado del tablero, solo en desarrollo (T-116, antes en `BoardScene.ts`): prueba de rendimiento, saltar de ronda, moneda y soltar tropas (`bindDebugKeys`).
 - `deviceStage.ts`: Los ingenios de Ada en la escena del tablero (T-081): apuntarlos, usarlos y llevar sus vistas.
+- `diveStage.ts`: Los picados de Slammer y de sus copias en la escena del tablero (T-123): `DiveStage`, que va en `BossStages`.
 - `doorStage.ts`: Las puertas en el cesped en la escena del tablero (T-093): `DoorStage` las lleva del estado a la pantalla, una vista por carril.
 - `dropTexts.ts`: Lo que dice el rotulo al llevar algo en la mano sobre una disparadora: que pasara al soltarlo o por que no se puede (T-116, antes en `BoardScene.ts`).
 - `flyerStage.ts`: Lo que cae de arriba, en la escena del tablero (T-117): `FlyerStage` lleva las cargas de Dropper en el aire (`PayloadView`), con la sombra de su casilla, desde el estado (`MatchState.payloads`), tambien al cargar la partida.
@@ -339,7 +346,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `sasser.sim.ts`: Simulacion del brote 10, Sasser, el Reinicio (T-099 a T-101), con bots: `npm run sim`.
 - `seeded.ts`: El azar con semilla de las simulaciones: con el, cada partida de los bots se puede repetir.
 - `simResult.ts`: Lo que se anota de cada partida simulada (`SimResult`; T-118, antes en `bot.ts`): como acabo, cuanto duro y lo que hizo cada jefe.
-- `slammer.sim.ts`: Simulacion del brote 12, Slammer, en preparacion (T-121), con bots: `npm run sim`.
+- `slammer.sim.ts`: Simulacion del brote 12, Slammer (T-121 y T-123), con bots: `npm run sim`.
 - `slingshot.sim.ts`: Simulacion del Tirachinas en los brotes 1 a 11 (T-111), con bots: `npm run sim`.
 - `slingshotBot.ts`: El bot con un artilugio en vez de su ultima columna de disparadoras (T-111): uno por carril, el Tirachinas o la ballesta, desde la ronda 4.
 - `smelterBot.ts`: Lo que sabe el bot de la simulacion contra Chernobyl, el Fundidor (T-080): que casillas no le sirven para sembrar (las fundidas y las que va a fundir) y que hace con lo que tiene en la casilla que brilla, arrancarlo o dejar que lo funda.
@@ -362,7 +369,7 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `boardMarks.ts`: Marcas sobre el tablero que comparten las cartas (sembrar, infundir) y el arrastre para fusionar: casillas, areas y el rotulo que cuenta que pasara al soltar.
 - `boltView.ts`: Virote de la ballesta en vuelo (T-064, `BoltView`): cruza su carril y deja un destello en cada enemigo que atraviesa.
 - `bossBubble.ts`: Bocadillo de un jefe con lo que dice: sale con un salto, sigue a su cabeza y se va solo.
-- `bossTextures.ts`: Registra las texturas de los ultimos jefes (T-089): Melissa, Chernobyl, Code Red, Nimda, Sasser y Blaster, cada uno con la propuesta del juego.
+- `bossTextures.ts`: Registra las texturas de los ultimos jefes (T-089): Melissa, Chernobyl, Code Red, Nimda, Sasser, Blaster y Slammer, cada uno con la propuesta del juego.
 - `bossView.ts`: Lo comun de los jefes (T-026): la vista de cada enemigo y la de su jefe si lo es (`createEnemyView`), el jefe que se prepara de cada brote (`createBossOmen`, `BossOmen`) y lo que grita cada uno al mandar a su escolta (`bossShouts`).
 - `brainArt.ts`: Arte de Brain, el Cerebro (T-039), jefe del brote 3, sin Phaser: lo registra `textures.ts` y lo colocan `brainView.ts` (en el tablero y cuando se prepara) y la foto de la ficha (`portrait.ts`).
 - `brainView.ts`: Brain, el Cerebro (T-039), jefe del brote 3.
@@ -634,6 +641,23 @@ Para buscar, mejor con grep: `grep -n "medalla" docs/mapa.md`. Lo que no es cód
 - `pipes.ts`: Injerto "Tuberia" (T-071, IJ-01 b): codos de tubo de hierro oxidado que salen de un tubo tumbado en la tierra, abrazados por una enredadera que asoma por las juntas.
 - `pod.ts`: Propuesta "Vaina" del rediseno (T-016, X-01 c): una vaina gordita de pie sobre un tallito corto, con la punta enroscada.
 - `wateringCan.ts`: Injerto "Regadera" (T-071, IJ-01 a): una regadera vieja de zinc sentada en la tierra, con la planta dentro.
+
+## src/game/view/slammer/
+
+- `aviatorArt.ts`: El gusano aviador, la propuesta A de Slammer (T-123, SM-11), sin Phaser: un gusano diminuto y amarillo con gorro y gafas de aviador, y dos alas de hojalata remachada que pliega para lanzarse de cabeza.
+- `catalog.ts`: Las tres propuestas de Slammer, el Relampago (T-123, SM-11): `SLAMMER_DESIGNS`, para la galeria `/proposals/jefes.html`, y la que usa el juego (`SLAMMER_DESIGN`).
+- `design.ts`: La ficha de una propuesta de Slammer, el Relampago (T-123, SM-11), sin Phaser: sus piezas, lo que bate y lo que ondea, y por donde se lanza (`SlammerDesign`).
+- `diveFx.ts`: Lo que se ve alrededor de un picado de Slammer (T-123): sombra, raya, anillo del mareo, rebote y aplaston.
+- `fleaArt.ts`: La pulga del muelle, la propuesta C de Slammer (T-123, SM-11), sin Phaser: una pulga redonda con antifaz y capa de heroe, que va subida a un muelle.
+- `fxArt.ts`: Pinta lo que rodea a los picados de Slammer (T-123), sin Phaser.
+- `kit.ts`: Lo que comparten las tres propuestas de Slammer (T-123), sin Phaser: las gafas de aviador con los ojos dentro (`goggle`), el ojo que da vueltas al marearse, la boca de cada cara y el rayo de su marca.
+- `slammerFigure.ts`: El cuerpo de Slammer en pantalla (T-123): `SlammerFigure` monta las piezas de una propuesta (`SlammerDesign`) y las pone en postura.
+- `slammerFlyby.ts`: Slammer cruzando el cielo en la ronda en que se prepara (T-123, SM-13): `SlammerFlyby`.
+- `slammerInfo.ts`: Lo propio de Slammer y de sus copias en la ficha (T-123), sin Phaser: las filas de su picado (`diveRows`) y su estado de ahora (`diveTag`).
+- `slammerPortrait.ts`: La foto de Slammer y de sus copias (T-123) para la ficha, la ruta y el catalogo: `slammerPieces` da sus piezas a `portrait.ts`, con la propuesta del juego (`SLAMMER_DESIGN`).
+- `slammerView.ts`: La vista de Slammer, el Relampago, y de sus copias en el tablero (T-123): `SlammerView`, que cumple `EnemyView`.
+- `textures.ts`: Texturas de Slammer, el Relampago (T-123): las piezas de cada propuesta con sus dos pieles, la suya y la de sus copias, y las de sus picados (`SLAMMER_TEX`).
+- `waspArt.ts`: La avispa del pararrayos, la propuesta B de Slammer (T-123, SM-11), sin Phaser: una avispa flaca, a rayas, con un pararrayos de cobre por aguijon.
 
 ## src/game/view/umbrella/
 

@@ -12,12 +12,12 @@ import { compoundGrowth } from './levels';
 export type EnemyKind = keyof typeof ENEMIES;
 
 /**
- * Jefes (T-008, T-026, T-039, T-042, T-056, T-065, T-080, T-089, T-094, T-101 y T-110): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
+ * Jefes (T-008, T-026, T-039, T-042, T-056, T-065, T-080, T-089, T-094, T-101, T-110 y T-123): el de cada brote (`boss` en `OUTBREAKS`). No tienen nivel, si cruzan el
  * jardin se pierde la partida y, al caer, caen con ellos todos los demas, sin copias, y sus versos en vuelo se deshacen.
  */
-export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser' | 'blaster';
+export type BossKind = 'creeper' | 'elkCloner' | 'brain' | 'morris' | 'michelangelo' | 'melissa' | 'chernobyl' | 'codeRed' | 'nimda' | 'sasser' | 'blaster' | 'slammer';
 
-export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed', 'nimda', 'sasser', 'blaster'];
+export const BOSS_KINDS: readonly BossKind[] = ['creeper', 'elkCloner', 'brain', 'morris', 'michelangelo', 'melissa', 'chernobyl', 'codeRed', 'nimda', 'sasser', 'blaster', 'slammer'];
 
 /** ¿Es el jefe de un brote? */
 export function isBoss(kind: EnemyKind): kind is BossKind {

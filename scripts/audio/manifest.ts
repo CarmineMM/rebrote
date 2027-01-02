@@ -1227,6 +1227,96 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
       [sfxr('boing', { rate: 0.7, gainDb: -6 }), digital('phaserDown3', { rate: 0.6, delayMs: 180, gainDb: -8, lowpassHz: 2000 }), impact('impactPlate_heavy_001', { rate: 0.8, delayMs: 1600, gainDb: -4 })],
     ],
   },
+  slammerDive: {
+    about: 'Slammer o una copia cae en picado (T-123): un silbido que baja lo que dura la sombra, con el viento detrás. Es el aviso',
+    pick: [sfxr('fallWhistle', { rate: 1.25 }), rpg('cloth1', { rate: 1.3, delayMs: 20, lengthMs: 420, fadeOutMs: 200, gainDb: -7 })],
+    alternatives: [
+      [digital('phaserDown1', { rate: 1.1, lengthMs: 620, fadeOutMs: 200, gainDb: -6, lowpassHz: 3200 }), sfxr('fallWhistle', { rate: 1.6, gainDb: -6 })],
+      [sfxr('buzz', { rate: 1.5, lengthMs: 620, fadeOutMs: 160, lowpassHz: 2600, gainDb: -3 }), sfxr('fallWhistle', { rate: 1.1, gainDb: -7 })],
+    ],
+  },
+  slammerCrush: {
+    about: 'Slammer aplasta una planta (T-123): un golpe seco contra el suelo y las hojas que saltan',
+    pick: [impact('impactPunch_heavy_002', { rate: 0.8 }), impact('impactSoft_heavy_001', { rate: 0.85, gainDb: -2 }), rpg('cloth2', { delayMs: 70, rate: 1.15, lengthMs: 280, fadeOutMs: 160, gainDb: -7 })],
+    alternatives: [
+      [impact('impactPlank_medium_001', { rate: 0.6, gainDb: -1 }), impact('impactSoft_heavy_001', { rate: 0.7 })],
+      [sfxr('hitThud', { rate: 0.7 }), impact('impactMining_002', { rate: 0.75, gainDb: -4 })],
+    ],
+  },
+  slammerHit: {
+    about: 'Una copia golpea, o él da contra el suelo vacío (T-123): un golpe pequeño y sordo',
+    pick: [impact('impactSoft_medium_002', { rate: 1.05 }), impact('impactPunch_medium_001', { rate: 1.1, gainDb: -6 })],
+    alternatives: [
+      [sfxr('hitThud', { rate: 1.15, gainDb: -2 })],
+      [impact('impactPlank_medium_003', { rate: 1.1, lowpassHz: 2600, gainDb: -2 }), impact('impactSoft_medium_000', { gainDb: -4 })],
+    ],
+  },
+  slammerBounce: {
+    about: 'Slammer rebota en un paraguas y cae al suelo (T-123): un muelle que salta, el porrazo y dos campanitas de mareo. Es el premio',
+    // A la vez que se ve: el bote dura `SLAMMER.bounceMs`.
+    pick: [
+      sfxr('boing', { rate: 1.05 }),
+      impact('impactSoft_heavy_001', { rate: 1, delayMs: 430, gainDb: -3 }),
+      impact('impactBell_heavy_002', { rate: 2, delayMs: 560, lengthMs: 360, fadeOutMs: 260, gainDb: -11 }),
+      impact('impactBell_heavy_002', { rate: 2.35, delayMs: 720, lengthMs: 360, fadeOutMs: 260, gainDb: -12 }),
+    ],
+    alternatives: [
+      [sfxr('boing', { rate: 0.8 }), sfxr('womp', { rate: 1.3, delayMs: 420, gainDb: -6 })],
+      [impact('impactBell_heavy_002', { rate: 1.5, lengthMs: 420, fadeOutMs: 300, gainDb: -5 }), sfxr('boing', { rate: 1.3, delayMs: 60, gainDb: -3 }), impact('impactPunch_medium_001', { rate: 0.9, delayMs: 430, gainDb: -3 })],
+    ],
+  },
+  slammerRise: {
+    about: 'Slammer se levanta y vuelve arriba (T-123): un zumbido corto de alas que sube',
+    pick: [sfxr('buzz', { rate: 1.35, lengthMs: 340, fadeOutMs: 220, lowpassHz: 2400, gainDb: -3 }), sfxr('jumpUp', { rate: 1.1, delayMs: 30, gainDb: -9 })],
+    alternatives: [
+      [rpg('cloth1', { rate: 1.4, lengthMs: 240, fadeOutMs: 120 }), rpg('cloth1', { rate: 1.6, delayMs: 130, lengthMs: 220, fadeOutMs: 120, gainDb: -3 })],
+      [digital('phaserUp6', { rate: 0.9, lengthMs: 300, fadeOutMs: 180, gainDb: -10, lowpassHz: 2600 })],
+    ],
+  },
+  slammerPass: {
+    about: 'Slammer cruza el cielo en la ronda en que se prepara (T-123): un zumbido que llega, pasa y se va',
+    // Dura lo que la pasada (`SLAMMER.passes.crossMs`).
+    pick: [
+      sfxr('buzz', { rate: 1.5, lengthMs: 640, fadeInMs: 360, fadeOutMs: 180, lowpassHz: 2800, gainDb: -2 }),
+      sfxr('buzz', { rate: 1.05, delayMs: 560, lengthMs: 640, fadeInMs: 60, fadeOutMs: 460, lowpassHz: 2000, gainDb: -3 }),
+    ],
+    alternatives: [
+      [sfxr('fallWhistle', { rate: 0.8, gainDb: -3 }), rpg('cloth3', { rate: 1.2, delayMs: 360, lengthMs: 320, fadeOutMs: 180, gainDb: -4 })],
+      [digital('phaserDown2', { rate: 0.7, lengthMs: 1_000, fadeInMs: 200, fadeOutMs: 500, gainDb: -7, lowpassHz: 2600 })],
+    ],
+  },
+  slammerRage: {
+    about: 'Slammer se enfurece (T-123): un gruñido agudo y las alas que aceleran; desde ahora se lanza antes y a cualquiera',
+    pick: [sfxr('rage', { rate: 1.5, gainDb: -4 }), sfxr('buzz', { rate: 1.3, delayMs: 200, lengthMs: 260, fadeOutMs: 80, lowpassHz: 2600, gainDb: -5 }), sfxr('buzz', { rate: 1.75, delayMs: 430, lengthMs: 420, fadeOutMs: 260, lowpassHz: 3000, gainDb: -4 })],
+    alternatives: [
+      [sfxr('voiceTeen', { rate: 1.3 }), sfxr('voiceTeen', { rate: 1.5, delayMs: 110 }), sfxr('voiceTeen', { rate: 1.75, delayMs: 220 })],
+      [sfxr('alarm', { rate: 1.3, gainDb: -8, lowpassHz: 2600 }), rpg('cloth1', { rate: 1.5, delayMs: 120, lengthMs: 240, fadeOutMs: 120, gainDb: -3 })],
+    ],
+  },
+  slammerTalk: {
+    about: 'Slammer habla en su bocadillo (T-123): tres sílabas agudas y atropelladas, de quien no tiene tiempo',
+    pick: [sfxr('voiceBee', { rate: 1.35, lowpassHz: 3400 }), sfxr('voiceBee', { rate: 1.5, delayMs: 75, gainDb: -1, lowpassHz: 3400 }), sfxr('voiceBee', { rate: 1.3, delayMs: 150, gainDb: -2, lowpassHz: 3000 })],
+    alternatives: [
+      [sfxr('voiceHigh', { rate: 1.25 }), sfxr('voiceHigh', { rate: 1.4, delayMs: 80, gainDb: -1 }), sfxr('voiceHigh', { rate: 1.2, delayMs: 160, gainDb: -2 })],
+      [sfxr('chirp', { rate: 0.9, gainDb: -3 }), sfxr('chirp', { rate: 1.05, delayMs: 90, gainDb: -4 })],
+    ],
+  },
+  slammerDefeated: {
+    about: 'Cae Slammer (T-123): el silbido de caer, el porrazo y las alas de hojalata que se quedan temblando en el suelo',
+    // A la vez que se ve (`SlammerView.die`): si estaba arriba, tarda medio segundo en caer.
+    pick: [
+      sfxr('fallWhistle', { rate: 1.4, gainDb: -6 }),
+      impact('impactPunch_heavy_002', { rate: 0.85, delayMs: 480 }),
+      rpg('metalPot3', { rate: 1.2, delayMs: 500, gainDb: -4 }),
+      impact('impactMetal_light_002', { rate: 1.2, delayMs: 820, gainDb: -7 }),
+      impact('impactMetal_light_002', { rate: 1.35, delayMs: 980, gainDb: -9 }),
+      sfxr('womp', { rate: 1.2, delayMs: 1_250, gainDb: -7 }),
+    ],
+    alternatives: [
+      [sfxr('boing', { rate: 0.9, gainDb: -3 }), impact('impactSoft_heavy_001', { rate: 0.8, delayMs: 480 }), sfxr('powerDown', { rate: 1.4, delayMs: 700, gainDb: -7, lowpassHz: 2600 })],
+      [digital('phaserDown3', { rate: 0.9, gainDb: -7, lowpassHz: 2600 }), impact('impactPlate_heavy_001', { rate: 1.1, delayMs: 480, gainDb: -2 }), impact('impactBell_heavy_002', { rate: 1.6, delayMs: 760, lengthMs: 520, fadeOutMs: 400, gainDb: -9 })],
+    ],
+  },
   nimdaKnock: {
     about: 'Nimda va a asomarse (T-094): tres toques secos desde dentro, «toc, toc, toc», medio segundo antes',
     pick: [impact('impactWood_medium_002', { rate: 0.85 }), impact('impactWood_medium_002', { rate: 0.85, delayMs: 140, gainDb: -1 }), impact('impactWood_medium_001', { rate: 0.8, delayMs: 280 })],

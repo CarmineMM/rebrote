@@ -182,6 +182,16 @@ export type SfxId =
   | 'blasterRage'
   | 'blasterTalk'
   | 'blasterDefeated'
+  // Slammer, el Relampago (T-123): cae en picado (el aviso), aplasta, golpea o falla, rebota, se levanta, cruza el cielo, se enfurece, habla y cae
+  | 'slammerDive'
+  | 'slammerCrush'
+  | 'slammerHit'
+  | 'slammerBounce'
+  | 'slammerRise'
+  | 'slammerPass'
+  | 'slammerRage'
+  | 'slammerTalk'
+  | 'slammerDefeated'
   | 'sasserDefeated'
   | 'nimdaKnock'
   | 'nimdaPeek'
@@ -495,6 +505,17 @@ export const SFX: Readonly<Record<SfxId, SfxSpec>> = {
   blasterRage: world(0.75, 1, 0, 0),
   blasterTalk: world(0.45, 1, 300, 0.5, 1, 0),
   blasterDefeated: world(0.9, 1, 0, 0),
+  // Slammer (T-123): se lanza cada ocho segundos y medio, y sus copias, entre medias. El silbido es el aviso: se tiene que oir por encima de todo. El
+  // rebote es el premio, lo mas fuerte de la pelea.
+  slammerDive: world(0.75, 2, 120, 0.8, 1, 1),
+  slammerCrush: world(0.85, 1, 120, 0.4),
+  slammerHit: world(0.5, 2, 120, 0.8),
+  slammerBounce: world(0.95, 1, 200, 0.4),
+  slammerRise: world(0.4, 2, 160, 0.8, 1, 0),
+  slammerPass: world(0.7, 1, 600, 0.3, 1, 0),
+  slammerRage: world(0.75, 1, 0, 0),
+  slammerTalk: world(0.45, 1, 300, 0.5, 1, 0),
+  slammerDefeated: world(0.9, 1, 0, 0),
   // Nimda cambia de puerta cada diez segundos: el aviso se tiene que oir entre los disparos y el portazo es el premio, lo mas fuerte.
   nimdaKnock: world(0.65, 1, 300, 0.6),
   nimdaPeek: world(0.55, 1, 300, 0.6),

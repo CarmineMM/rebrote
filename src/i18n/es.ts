@@ -597,7 +597,7 @@ export const es = {
 
   boss: {
     /** Derrotado, en su barra: cada jefe a su manera. */
-    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!', chernobyl: '¡Enfriado!', codeRed: '¡Reiniciado!', nimda: '¡Portazo!', sasser: '¡Apagado!', blaster: '¡Abajo!' },
+    caught: { creeper: '¡Atrapado!', elkCloner: '¡Silenciado!', brain: '¡Formateado!', morris: '¡Parcheado!', michelangelo: '¡Desmoronado!', melissa: '¡Devuelta!', chernobyl: '¡Enfriado!', codeRed: '¡Reiniciado!', nimda: '¡Portazo!', sasser: '¡Apagado!', blaster: '¡Abajo!', slammer: '¡Cazado!' },
     phase1: 'Fase 1',
     phase2: 'Fase 2: ¡furioso!',
     health: (name: string) => `Vida de ${name}`,
@@ -644,6 +644,10 @@ export const es = {
     behindRoof: (enraged: boolean): string => (enraged ? 'Escondido · fase 2' : 'Escondido'),
     aiming: (enraged: boolean): string => (enraged ? '¡A la vista! Apunta a dos' : '¡A la vista! Está apuntando'),
     inSight: '¡A la vista!',
+    /** Slammer (T-123): arriba, donde solo le llega la dionea; en picado; y en el suelo, mareado por un paraguas o recién caído. */
+    circling: (enraged: boolean): string => (enraged ? 'Arriba · fase 2' : 'Arriba · da vueltas'),
+    diving: '¡En picado!',
+    grounded: (dazed: boolean): string => (dazed ? '¡En el suelo! Pégale' : 'En el suelo'),
   },
 
   level: {
@@ -1311,6 +1315,7 @@ export const es = {
       nimda: '¡Nimda cruzó el jardín!',
       sasser: '¡Sasser cruzó el jardín!',
       blaster: '¡Blaster se quedó con las azoteas!',
+      slammer: '¡Slammer se quedó con el jardín!',
     },
     /** `outbreak`: en el brote 3 (T-038) no son gusanos, sino bichos; en el 5 (T-056), el 6 (T-065) y el 7 (T-080), Copycat y otras; en el 8 (T-089), gusanos y Bricks, y desde el 10 (T-099), las de la ciudad: tropas. En el 12 (T-121), gusanos, Copycat y Bricks: tambien tropas. */
     text: (crossed: number, round: number | null, total: number, outbreak: string) => {
@@ -1331,6 +1336,7 @@ export const es = {
       sasser: 'Reinició la pelea las veces que quiso y cruzó el jardín.',
       // No cruza nunca (T-110): se pierde porque los suyos entran por donde duerme tus plantas.
       blaster: 'Durmió a tus mejores plantas desde las azoteas y los suyos cruzaron el jardín.',
+      slammer: 'Aplastó tus plantas una a una y los suyos cruzaron el jardín.',
     },
     hint: 'Cada disparadora solo defiende su carril: cubre los cinco.',
     bossHint: {
@@ -1345,6 +1351,7 @@ export const es = {
       nimda: 'Pégale fuerte mientras se asoma: cada puerta cerrada son menos tropas. Y guarda muros y minas para cuando salga a pie.',
       sasser: 'Mientras cuenta está parado: guarda la granada para ese momento y pégale con todo. Con bastante daño, se cancela el reinicio.',
       blaster: 'Su línea de luz avisa: pon un muro delante de la planta a la que apunta. Si se duerme, súbela de nivel, infúndela o recolócala y despertará.',
+      slammer: 'Se lanza primero sobre tus dioneas. Cúbrelas con un paraguas: rebota, se queda en el suelo y ahí le da todo.',
     },
     again: 'Jugar otra vez',
     greenhouse: 'Volver al Invernadero',
@@ -1378,6 +1385,7 @@ export const es = {
       nimda: '¡Le cerraste todas las puertas a Nimda!',
       sasser: '¡Apagaste a Sasser!',
       blaster: '¡Bajaste a Blaster de las azoteas!',
+      slammer: '¡Cazaste a Slammer!',
     },
     text: (rounds: number) => `Superaste las ${rounds} rondas y el jardín está a salvo.`,
     hint: {
@@ -1392,6 +1400,7 @@ export const es = {
       nimda: 'Nimda (2001) tenía cinco caminos para entrar en un equipo. Cerrar uno no bastaba: había que cerrarlos todos.',
       sasser: 'Sasser (2004) entraba solo por la red y reiniciaba el equipo una y otra vez, siempre con su cuenta atrás.',
       blaster: 'Blaster (2003) mandó a todos sus equipos disparar contra la misma dirección. Bastó con quitarla de ahí para que fallaran.',
+      slammer: 'Slammer (2003) ocupaba 376 bytes, menos que un párrafo, y en diez minutos ya estaba en todas partes.',
     },
     again: 'Jugar otra vez',
     /** Tras vencer a un jefe se va al Invernadero (T-019). */
@@ -1866,6 +1875,7 @@ export const es = {
       nimda: '¡Nimda, cerrado con llave!',
       sasser: '¡Sasser, apagado!',
       blaster: '¡Blaster, abajo!',
+      slammer: '¡Slammer, cazado!',
     },
     /** Un jefe que espera en el tablero despierta y empieza su pelea (T-056, MI-05; T-065, ML-10): sale en el centro del cesped. */
     statueWoke: { michelangelo: '¡Michelangelo despierta!', melissa: '¡Melissa suelta el escudo!' },
@@ -2134,6 +2144,23 @@ export const es = {
     shouts: { escort: 'Bajen ustedes. Yo vigilo.' },
   },
 
+  /** Lo que dice Slammer, el Relámpago (T-123). Va tan deprisa que no termina una frase larga, y trata de "ustedes". */
+  slammer: {
+    entrance: 'Lentos. Lentos. Lentos.',
+    /** Aplasta una planta. */
+    crush: 'Tarde.',
+    /** Rebota en un paraguas. */
+    bounce: '¿Y eso qué es?',
+    /** Con un tercio de la vida: se lanza más seguido y a cualquiera. */
+    rage: 'Más rápido. ¡Más rápido!',
+    die: 'Qué... rápido...',
+    escape: 'Ya terminé. ¿Y ustedes?',
+    cheer: '¡Diez minutos! Me sobraron nueve.',
+    /** Pasando por encima en la ronda 4, antes de su pelea. */
+    preparing: 'Ya vuelvo.',
+    shouts: { escort: '¡Vamos, vamos, vamos!' },
+  },
+
   /** Ficha de informacion (T-010). */
   info: {
     close: 'Cerrar la ficha',
@@ -2354,6 +2381,23 @@ export const es = {
       exposed: 'Se le puede dar',
       exposedValue: (time: string) => `${time} por turno`,
       exposedNote: 'mientras está asomado, y solo desde ese carril; escondido no le llega nada',
+      /** Slammer (T-123): su picado, quién le da arriba, cómo se le tumba y las copias que deja. */
+      dive: 'Picado',
+      diveValue: (every: string) => `Uno cada ${every}`,
+      diveNote: (any: boolean, warn: string): string => `${any ? 'sobre cualquier cosa que dispare' : 'primero sobre tus dioneas'}; su sombra avisa ${warn} antes`,
+      diveDamage: 'Si acierta',
+      diveDamageValue: 'Aplasta la planta',
+      diveDamageNote: (copies: number) => `tenga la vida que tenga, y deja una copia suya: ${copies} como mucho`,
+      copyDamageValue: (share: string) => `Quita un ${share} de la vida`,
+      copyDamageNote: 'de la que tiene la planta cuando está entera',
+      aloft: 'Arriba',
+      aloftValue: 'Le dan la dionea y la traca',
+      aloftNote: (share: string | null): string => `${share ? `la dionea, solo con el ${share} de su daño; ` : ''}lo demás pasa por debajo`,
+      knock: 'Tumbarlo',
+      knockValue: (time: string) => `Un paraguas: ${time} en el suelo`,
+      knockNote: 'rebota y se queda en ese carril; ahí le da todo',
+      copyKnockValue: 'Un paraguas la rompe',
+      copyKnockNote: 'y una dionea la derriba',
     },
     tags: {
       waiting: 'Esperando a un enemigo',
@@ -2408,6 +2452,10 @@ export const es = {
       /** Blaster (T-110) detras de la cornisa y asomado. */
       behindRoof: 'Escondido: no le llega nada',
       inSight: '¡A la vista!',
+      /** Slammer (T-123) y sus copias: dando vueltas, en picado y en el suelo. */
+      circling: 'Arriba: solo le dan la dionea y la traca',
+      diving: '¡En picado!',
+      grounded: '¡En el suelo! Le da todo',
       /** Una disparadora o una ballesta dormida por el disparo de Blaster (T-110): su tiempo solo corre en el ataque. */
       napping: (time: string, he: boolean): string => `${he ? 'Dormido' : 'Dormida'}: despierta en ${time} de ataque`,
       awake: '¡Despierto!',
@@ -2578,6 +2626,8 @@ export const es = {
         sprayer: 'Sprayer',
         spotter: 'Spotter',
         dropper: 'Dropper',
+        /** La copia que deja Slammer (T-123). */
+        slammerCopy: 'Copia de Slammer',
         /** Jefe del brote 3 (T-039). */
         brain: 'Brain',
         /** Jefe del brote 4 (T-042). */
@@ -2592,6 +2642,7 @@ export const es = {
         nimda: 'Nimda',
         sasser: 'Sasser',
         blaster: 'Blaster',
+        slammer: 'Slammer',
       },
       /** La copia que deja cada Copycat al caer (T-025, F-01). */
       cloneNames: { copycat: 'Copia de Copycat', copycatArmored: 'Copia acorazada', copycatSpitter: 'Copia escupidora' },
@@ -2613,6 +2664,7 @@ export const es = {
         sprayer: 'Dispara gasolina desde lejos',
         spotter: 'Elige blanco y dispara desde muy lejos',
         dropper: 'Vuela y deja caer tuercas',
+        slammerCopy: 'Se lanza igual que él',
         clone: 'Pequeña y débil',
         boss: (outbreak: number) => `Jefe del brote ${outbreak}`,
         bossEnraged: (outbreak: number) => `Jefe del brote ${outbreak} · fase 2`,
@@ -2635,6 +2687,8 @@ export const es = {
         reboot: (outbreak: number) => `El Reinicio · jefe del brote ${outbreak}`,
         /** Blaster, el Francotirador (T-110). */
         sniper: (outbreak: number) => `El Francotirador · jefe del brote ${outbreak}`,
+        /** Slammer, el Relámpago (T-123). */
+        lightning: (outbreak: number) => `El Relámpago · jefe del brote ${outbreak}`,
       },
       about: {
         worm: 'Avanza por su carril y muerde lo primero que encuentra hasta destruirlo.',
@@ -2690,6 +2744,11 @@ export const es = {
         /** Blaster, el Francotirador (T-110): a que apunta, que lo para, el hueco que abre y cuando se le puede dar. */
         blaster:
           'No baja al jardín: va de azotea en azotea y dispara a lo que más daño hace. Medio segundo antes de asomarse, le brilla el catalejo. Mientras apunta, una línea de luz llega hasta su blanco, y ahí es cuando le puedes dar, desde el carril en el que está. Si acierta, tu planta se duerme y por ese carril entran más tropas. Un muro delante para el disparo, pero se rompe. Con poca vida apunta a dos a la vez. No cruza el jardín: lo hacen los suyos.',
+        /** Slammer, el Relámpago (T-123): a quién va, cómo se le tumba y por qué se pierde. */
+        slammer:
+          'El jefe más pequeño y el más rápido. No baja a andar: da vueltas por encima del jardín, donde solo le llegan la dionea y la traca, y cada poco se lanza en picado, primero sobre tus dioneas. Su sombra marca la casilla justo antes. Si cae sobre una planta, la aplasta, tenga la vida que tenga, y deja una copia suya. Si hay un paraguas, rebota y se queda en el suelo, mareado: ahí le da todo. Con poca vida se lanza más seguido y a cualquiera. No cruza el jardín: lo hacen los suyos.',
+        slammerCopy: (share: string) =>
+          `Salió de Slammer al aplastar una planta. Da vueltas arriba, como él, y se lanza en picado: cada golpe quita un ${share} de la vida de la planta. Contra un paraguas se rompe, y la dionea la derriba en el aire. Cae con él.`,
         /** Melissa (T-065), tras su escudo o en la pelea. */
         melissa: (shielded: boolean): string =>
           shielded

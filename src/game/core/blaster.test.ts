@@ -16,7 +16,7 @@ import { troopVariant } from './variants';
  */
 const BLASTER = 'blaster' as const;
 const HOLE_X = BOARD.columns + 0.75;
-const BEFORE = OUTBREAKS.map((outbreak) => outbreak.id).filter((id) => id !== BLASTER);
+const BEFORE = OUTBREAKS.map((outbreak) => outbreak.id).slice(0, OUTBREAKS.findIndex((outbreak) => outbreak.id === BLASTER));
 const rounds = outbreakScript(BLASTER).rounds;
 const LAST = rounds.length - 1;
 const KINDS = ['capper', 'lid', 'sprayer', 'spotter', 'brick'] as const;
@@ -43,17 +43,17 @@ describe('brote 11 con su jefe (T-109 y T-110)', () => {
     expect([outbreakFromParam('11'), outbreakFromParam(BLASTER)]).toEqual([BLASTER, BLASTER]);
   });
 
-  it('se abre en la ruta al vencer a Sasser, y no antes; el aviso de beta pasa a salir tras vencerlo a el', () => {
+  it('se abre en la ruta al vencer a Sasser, y no antes; desde T-123 el aviso de beta ya no sale tras vencerlo a el', () => {
     expect(isOutbreakOpen(BLASTER, BEFORE.filter((id) => id !== 'sasser'))).toBe(false);
     expect(isOutbreakOpen(BLASTER, BEFORE)).toBe(true);
     expect(routeStops(BEFORE).slice(-4)).toEqual([
       { kind: 'outbreak', id: 'sasser', standing: 'defeated', current: false },
       { kind: 'outbreak', id: BLASTER, standing: 'open', current: true },
-      { kind: 'soon', number: 12 },
+      { kind: 'outbreak', id: 'slammer', standing: 'locked', current: false },
       { kind: 'final', act: 'city', towers: 2 },
     ]);
-    expect(lastOutbreak()).toBe(BLASTER);
-    expect([reachedEnd(BEFORE), reachedEnd([...BEFORE, BLASTER])]).toEqual([false, true]);
+    expect(lastOutbreak()).toBe('slammer');
+    expect([reachedEnd(BEFORE), reachedEnd([...BEFORE, BLASTER])]).toEqual([false, false]);
   });
 
   it('empieza con 700 monedas, lo presenta Ada y trae todo lo de los anteriores, sin nada nuevo', () => {

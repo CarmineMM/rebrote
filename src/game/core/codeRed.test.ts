@@ -64,8 +64,8 @@ describe('brote 8 con su jefe (T-087 y T-089)', () => {
     ]);
   });
 
-  it('el aviso de beta ya no sale al vencerlo: desde T-110 el ultimo brote es el de Blaster', () => {
-    expect(lastOutbreak()).toBe('blaster');
+  it('el aviso de beta ya no sale al vencerlo: desde T-123 el ultimo brote es el de Slammer', () => {
+    expect(lastOutbreak()).toBe('slammer');
   });
 
   it('empieza con 700 monedas y trae todo lo de los anteriores, sin nada nuevo', () => {

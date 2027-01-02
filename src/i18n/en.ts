@@ -469,7 +469,7 @@ export const en: Dictionary = {
   },
 
   boss: {
-    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!', melissa: 'Returned!', chernobyl: 'Cooled!', codeRed: 'Rebooted!', nimda: 'Slammed!', sasser: 'Shut down!', blaster: 'Down!' },
+    caught: { creeper: 'Caught!', elkCloner: 'Silenced!', brain: 'Formatted!', morris: 'Patched!', michelangelo: 'Crumbled!', melissa: 'Returned!', chernobyl: 'Cooled!', codeRed: 'Rebooted!', nimda: 'Slammed!', sasser: 'Shut down!', blaster: 'Down!', slammer: 'Gotcha!' },
     phase1: 'Phase 1',
     phase2: 'Phase 2: angry!',
     health: (name) => `${name}'s health`,
@@ -504,6 +504,9 @@ export const en: Dictionary = {
     behindRoof: (enraged) => (enraged ? 'Hiding · phase 2' : 'Hiding'),
     aiming: (enraged) => (enraged ? 'In sight! Aiming at two' : 'In sight! Taking aim'),
     inSight: 'In sight!',
+    circling: (enraged) => (enraged ? 'Up high · phase 2' : 'Up high · circling'),
+    diving: 'Diving!',
+    grounded: (dazed) => (dazed ? 'On the ground! Hit it' : 'On the ground'),
   },
 
   level: {
@@ -1006,6 +1009,7 @@ export const en: Dictionary = {
       nimda: 'Nimda crossed the garden!',
       sasser: 'Sasser crossed the garden!',
       blaster: 'Blaster kept the rooftops!',
+      slammer: 'Slammer took the garden!',
     },
     text: (crossed, round, total, outbreak) => {
       const troops = outbreak === 'michelangelo' || outbreak === 'melissa' || outbreak === 'chernobyl' || outbreak === 'codeRed' || outbreak === 'nimda' || outbreak === 'sasser' || outbreak === 'blaster' || outbreak === 'slammer';
@@ -1024,6 +1028,7 @@ export const en: Dictionary = {
       nimda: 'It ran out of doors, came out on foot and crossed the garden.',
       sasser: 'It rebooted the fight as often as it liked and crossed the garden.',
       blaster: 'It put your best plants to sleep from the rooftops and its troops crossed the garden.',
+      slammer: 'It flattened your plants one by one and its troops crossed the garden.',
     },
     hint: 'Each shooter only guards its own lane: cover all five.',
     bossHint: {
@@ -1038,6 +1043,7 @@ export const en: Dictionary = {
       nimda: 'Hit it hard while it peeks out: every closed door means fewer troops. And save walls and mines for when it comes out on foot.',
       sasser: 'It stands still while it counts: save your grenade for that moment and hit it with everything. Enough damage cancels the reboot.',
       blaster: "Its line of light is a warning: put a wall in front of the plant it's aiming at. If a plant falls asleep, level it up, infuse it or replant it and it wakes up.",
+      slammer: 'It dives on your dionaeas first. Cover them with an umbrella: it bounces off, lands on the ground and everything can hit it.',
     },
     again: 'Play again',
     greenhouse: 'Back to the greenhouse',
@@ -1065,6 +1071,7 @@ export const en: Dictionary = {
       nimda: 'You closed every door on Nimda!',
       sasser: 'You shut Sasser down!',
       blaster: 'You brought Blaster down from the rooftops!',
+      slammer: 'You caught Slammer!',
     },
     text: (rounds) => `You beat all ${rounds} rounds and the garden is safe.`,
     hint: {
@@ -1079,6 +1086,7 @@ export const en: Dictionary = {
       nimda: "Nimda (2001) had five ways into a computer. Closing one wasn't enough: you had to close them all.",
       sasser: 'Sasser (2004) got in through the network all by itself and restarted your computer over and over, always with a countdown.',
       blaster: 'Blaster (2003) told all its computers to fire at the same address. Taking the address away was enough to make them miss.',
+      slammer: 'Slammer (2003) was 376 bytes long, shorter than a paragraph, and in ten minutes it was everywhere.',
     },
     again: 'Play again',
     greenhouse: 'Back to the greenhouse',
@@ -1428,7 +1436,7 @@ export const en: Dictionary = {
     roundCleared: (round) => `Round ${round} cleared!`,
     seedsEarned: (amount, count) => `+${count === 1 ? '1 seed' : `${amount} seeds`}`,
     openingBonus: (amount) => `Opening bonus! +${amount}`,
-    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!', melissa: 'Melissa, returned to sender!', chernobyl: 'Chernobyl cooled down!', codeRed: 'Code Red rebooted!', nimda: 'Nimda, locked out!', sasser: 'Sasser shut down!', blaster: 'Blaster is down!' },
+    bossDown: { creeper: 'Creeper caught!', elkCloner: 'Elk Cloner silenced!', brain: 'Brain formatted!', morris: 'Morris patched!', michelangelo: 'Michelangelo crumbled!', melissa: 'Melissa, returned to sender!', chernobyl: 'Chernobyl cooled down!', codeRed: 'Code Red rebooted!', nimda: 'Nimda, locked out!', sasser: 'Sasser shut down!', blaster: 'Blaster is down!', slammer: 'Slammer caught!' },
     statueWoke: { michelangelo: 'Michelangelo wakes up!', melissa: 'Melissa drops her shield!' },
     rebootCounting: 'Sasser is counting!',
     rebooted: 'Reboot!',
@@ -1600,6 +1608,18 @@ export const en: Dictionary = {
     cheer: 'Now that is a view!',
     preparing: "Nobody move. Well, you can't.",
     shouts: { escort: "You go down. I'll keep watch." },
+  },
+
+  slammer: {
+    entrance: 'Slow. Slow. Slow.',
+    crush: 'Too late.',
+    bounce: 'What is that?',
+    rage: 'Faster. Faster!',
+    die: 'That was... fast...',
+    escape: "I'm done. Are you?",
+    cheer: 'Ten minutes! Nine to spare.',
+    preparing: 'Be right back.',
+    shouts: { escort: 'Go, go, go!' },
   },
 
   info: {
@@ -1790,6 +1810,22 @@ export const en: Dictionary = {
       exposed: 'You can hit it',
       exposedValue: (time) => `${time} each turn`,
       exposedNote: 'while it leans out, and only from that lane; nothing reaches it when it hides',
+      dive: 'Dive',
+      diveValue: (every) => `One every ${every}`,
+      diveNote: (any, warn) => `${any ? 'on anything that shoots' : 'on your dionaeas first'}; its shadow warns you ${warn} ahead`,
+      diveDamage: 'If it hits',
+      diveDamageValue: 'Flattens the plant',
+      diveDamageNote: (copies) => `no matter how much health it has, and leaves a copy behind: ${copies} at most`,
+      copyDamageValue: (share) => `Takes ${share} of its health`,
+      copyDamageNote: 'out of what the plant has when it is whole',
+      aloft: 'Up high',
+      aloftValue: 'Dionaeas and firecrackers hit it',
+      aloftNote: (share) => `${share ? `dionaeas deal only ${share} of their damage; ` : ''}everything else passes underneath`,
+      knock: 'Knock it down',
+      knockValue: (time) => `An umbrella: ${time} on the ground`,
+      knockNote: 'it bounces off and stays in that lane, where everything can hit it',
+      copyKnockValue: 'An umbrella breaks it',
+      copyKnockNote: 'and a dionaea shoots it down',
     },
     tags: {
       waiting: 'Waiting for an enemy',
@@ -1827,6 +1863,9 @@ export const en: Dictionary = {
       stunned: 'Stunned',
       behindRoof: 'Hiding: nothing reaches it',
       inSight: 'In sight!',
+      circling: 'Up high: only dionaeas and firecrackers hit it',
+      diving: 'Diving!',
+      grounded: 'On the ground! Everything hits it',
       napping: (time) => `Asleep: wakes up in ${time} of attack`,
       awake: 'Awake!',
       shielded: "Behind her shield: she can't be beaten",
@@ -1968,6 +2007,7 @@ export const en: Dictionary = {
         sprayer: 'Sprayer',
         spotter: 'Spotter',
         dropper: 'Dropper',
+        slammerCopy: 'Slammer copy',
         brain: 'Brain',
         morris: 'Morris',
         michelangelo: 'Michelangelo',
@@ -1977,6 +2017,7 @@ export const en: Dictionary = {
         nimda: 'Nimda',
         sasser: 'Sasser',
         blaster: 'Blaster',
+        slammer: 'Slammer',
       },
       cloneNames: { copycat: 'Copycat copy', copycatArmored: 'Armored copy', copycatSpitter: 'Spitter copy' },
       subtitle: {
@@ -1997,6 +2038,7 @@ export const en: Dictionary = {
         sprayer: 'Shoots gasoline from afar',
         spotter: 'Picks a target and shoots from far away',
         dropper: 'Flies over and drops steel nuts',
+        slammerCopy: 'Dives just like it does',
         clone: 'Small and weak',
         boss: (outbreak) => `Outbreak ${outbreak} boss`,
         bossEnraged: (outbreak) => `Outbreak ${outbreak} boss · phase 2`,
@@ -2011,6 +2053,7 @@ export const en: Dictionary = {
         thousandDoors: (outbreak) => `Of the Thousand Doors · outbreak ${outbreak} boss`,
         reboot: (outbreak) => `The Reboot · outbreak ${outbreak} boss`,
         sniper: (outbreak) => `The Sniper · outbreak ${outbreak} boss`,
+        lightning: (outbreak) => `The Lightning Bolt · outbreak ${outbreak} boss`,
       },
       about: {
         worm: 'Crawls along its lane and bites the first thing it finds until it is destroyed.',
@@ -2060,6 +2103,10 @@ export const en: Dictionary = {
           "It walks, bites whatever stops it and, every so often, stops and turns on its lights, which go out one by one. If it gets to the end, it reboots: the troops that fell while it was counting get back up, only once each. You can cancel it: deal enough damage while it counts and the lights burst, the silhouettes fall apart and it ends up stunned, though it takes a bit more every time. When its health is low, it counts more often. Ice slows its walk, but doesn't stretch the count. If it crosses the garden, you lose the game.",
         blaster:
           "It never comes down to the garden: it goes from rooftop to rooftop and shoots at whatever hits hardest. Half a second before it leans out, its spyglass glints. While it aims, a line of light reaches its target, and that is when you can hit it, from the lane it's in. If it hits, your plant falls asleep and more troops come in down that lane. A wall in front stops the shot, but it breaks. When its health is low, it aims at two at once. It doesn't cross the garden: its troops do.",
+        slammer:
+          "The smallest boss, and the fastest. It never comes down to walk: it circles above the garden, where only dionaeas and firecrackers reach it, and every so often it dives, on your dionaeas first. Its shadow marks the tile just before. If it lands on a plant, it flattens it, no matter how much health it has, and leaves a copy of itself behind. If there's an umbrella, it bounces off and lies on the ground, dizzy: that's when everything can hit it. When its health is low, it dives more often and on anything. It doesn't cross the garden: its troops do.",
+        slammerCopy: (share) =>
+          `It came out of Slammer when it flattened a plant. It circles up high and dives just like it does: each hit takes ${share} of the plant's health. It breaks against an umbrella, and a dionaea shoots it down in the air. It falls when Slammer does.`,
         melissa: (shielded) =>
           shielded
             ? "A mail-carrier bee behind her shield: she doesn't walk or attack, but she blocks her lane to your shots (not to bolts) and mines can't see her. Every attack starts with her horn and one troop per lane, slowly. Every new round she flies to another lane, to a free tile if there is one: her shadow warns you."

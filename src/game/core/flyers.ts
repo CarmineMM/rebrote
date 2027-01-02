@@ -9,6 +9,7 @@ import { ENEMIES, FLYERS } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
 import { damageSown, enemyDamage, type Enemy, type EnemyKind } from './combat';
 import type { CombatEvent } from './combatEvents';
+import { isDown, type Dive } from './diveFight';
 import type { Sown } from './match';
 import { shelterIn } from './mounts';
 import { firePower } from './snipe';
@@ -23,9 +24,17 @@ export interface Payload {
   readonly damage: number;
 }
 
-/** ¿Vuela (`FLYERS.kinds`)? Dropper. Nada la para, no se pone a cubierto, no da cobertura y no pisa el cesped. */
+/** ¿Vuela siempre (`FLYERS.kinds`)? Dropper y las copias de Slammer. Nada la para, no se pone a cubierto, no da cobertura y no pisa el cesped. */
 export function flies(kind: EnemyKind): boolean {
   return (FLYERS.kinds as readonly EnemyKind[]).includes(kind);
+}
+
+/**
+ * ¿Esta volando ahora mismo? Lo que vuela siempre (`flies`) y Slammer (T-123) mientras no este en el suelo. Es la pregunta de quien quiere darle: la
+ * antiaerea y la traca, si; lo demas, no (`isOutOfReach`).
+ */
+export function isAloft(enemy: Pick<Enemy, 'kind'> & { readonly dive?: Dive | null }): boolean {
+  return enemy.dive ? !isDown(enemy) : flies(enemy.kind);
 }
 
 /** Las cargas con que sale una tropa de `kind`, o null si no suelta nada. */

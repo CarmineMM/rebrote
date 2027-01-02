@@ -57,10 +57,10 @@ describe('brote 10 con su jefe (T-099 y T-101)', () => {
     expect(routeStops([...BEFORE, SASSER]).slice(-4)).toEqual([
       { kind: 'outbreak', id: SASSER, standing: 'defeated', current: false },
       { kind: 'outbreak', id: 'blaster', standing: 'open', current: true },
-      { kind: 'soon', number: 12 },
+      { kind: 'outbreak', id: 'slammer', standing: 'locked', current: false },
       { kind: 'final', act: 'city', towers: 2 },
     ]);
-    expect(lastOutbreak()).toBe('blaster');
+    expect(lastOutbreak()).toBe('slammer');
     expect(reachedEnd([...BEFORE, SASSER])).toBe(false);
   });
 

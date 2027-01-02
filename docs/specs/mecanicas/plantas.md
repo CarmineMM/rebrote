@@ -140,7 +140,7 @@ Decisiones AR-01 a AR-10 cerradas por Carmine el 23 nov 2026, todas con la recom
 
 ### La dionea, la antiaérea (T-118)
 Decisiones AE-01 a AE-06 cerradas por Carmine (23 y 30 dic 2026). Reglas en `src/game/core/antiair.ts` y `antiairLevels.ts`; los números, PROVISIONAL en `ANTIAIR` (`balance/antiair.ts`). Diseño en `../19-piezas-del-aire.md`.
-- **Qué es:** una planta de Patty que solo tira a lo que vuela (hoy, Dropper). A lo que camina o salta, nada: tampoco a Creeper, Brain, Skipper o Melissa en el aire (AE-04).
+- **Qué es:** una planta de Patty que solo tira a lo que vuela (hoy, Dropper, Slammer y sus copias). A lo que camina o salta, nada: tampoco a Creeper, Brain, Skipper o Melissa en el aire (AE-04).
 - **Cubre su carril y los dos de al lado,** a todo lo ancho, también a la que ya la pasó. En los carriles de fuera, dos. Con una en el 2 y otra en el 4 se cubren los cinco.
 - **A quién:** primero a las tropas y, entre ellas, a la más cercana a la salida; a un jefe que vuele, solo si no hay otra. Nada para sus espinas: ni un muro ni un Brick. Sin nadie en el aire no dispara ni gasta la recarga. Dos sobre la misma no se la reparten: el tiro que sobra se pierde.
 - **Números:** 150 monedas, 300 de vida (más lo investigado en "Plantas más resistentes", T-128), un tiro de tres espinas cada 1,2 s (el daño es del tiro entero) y 1905 de daño en el nivel 1.
@@ -149,10 +149,11 @@ Decisiones AE-01 a AE-06 cerradas por Carmine (23 y 30 dic 2026). Reglas en `src
   | Nivel | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
   |---|---|---|---|---|---|---|---|---|---|---|
   | Daño | 1905 | 2286 | 2743 | 3292 | 4938 | 5925 | 7110 | 8532 | 10.239 | 20.478 |
+- **A Slammer le hace un tercio del daño mientras vuela** (SM-16, Carmine, 2 ene 2027); a sus copias, todo. Su ficha lo dice.
 - **Se siembra y se arranca como una disparadora** (devuelve 75) y se recoloca, con el impulso si lo hay. **Ni se infunde ni se fusiona** (AE-02): con un elemento encima dice "La dionea no se infunde" y no gasta nada.
 - **Se duerme con Blaster.** Ni Spotter ni Blaster la eligen si hay otra cosa que dispare, y Dropper no le suelta cargas: pasa de largo por encima (`firePower` le da 0).
 - **Se ve:** al llevar su carta o elegirla se marcan en amarillo los carriles que cubre. Su panel dice nivel, daño y "Solo alcanza a lo que vuela".
-- **Cómo se consigue:** la enseña el brote 12 en su ronda 1 (T-121), que aún está en preparación. Con Slammer vencido vale en todos los brotes. En desarrollo, `?antiaerea=N`.
+- **Cómo se consigue:** la enseña el brote 12 en su ronda 1 (T-121). Con Slammer vencido vale en todos los brotes. En desarrollo, `?antiaerea=N`.
 
 ### Dormida (T-110, BL-07)
 Lo que hace el disparo de Blaster, el jefe del brote 11. Las reglas, en `src/game/core/nap.ts`; en el código es `nap`, porque `isAsleep` es de los jefes que esperan en el tablero.

@@ -157,6 +157,19 @@ Dropper, y lo que venga por arriba. Su carpeta es `view/flyers/`: el arte de cad
 - **Con "reducir movimiento"** no bate las alas, no se mece ni sube y baja; la tuerca cae sin girar y el aro no se cierra: solo se marca.
 - **Sin escarcha ni llamas:** el hielo y el fuego no le llegan. Si algún día le llegan, hay que dibujarlas.
 
+## 7h. Los picados de Slammer (T-123)
+
+Su carpeta es `view/slammer/`: el arte de cada propuesta (`aviatorArt.ts`, `waspArt.ts` y `fleaArt.ts`), `slammerFigure.ts` (su cuerpo), `slammerView.ts` (él y sus copias), `diveFx.ts` (lo de alrededor), `slammerFlyby.ts` (la pasada de la ronda 4) y `catalog.ts` (cuál usa el juego). La etapa es `DiveStage` (`scenes/board/diveStage.ts`), dentro de `BossStages`.
+
+- **Todo sale del estado** (`Enemy.dive`): por dónde va, la sombra, la raya y el anillo. Una partida cargada a mitad de un picado se ve igual. De los eventos salen el rebote, el aplastón y la copia.
+- **La sombra va dos veces:** entera en el suelo y su borde, amarillo con halo oscuro, por delante de lo sembrado. Con el jardín lleno, la planta de delante tapa la del suelo, y son solo 0,7 s.
+- **La raya es lo que se ve caer,** no él: es diminuto. Se apaga al acabar la caída, y no solo al tocar el suelo: una copia vuelve arriba en cuanto golpea.
+- **Rebotar y aplastar no se parecen, tampoco en gris:** el rebote es una estrella blanca en alto, sobre el paraguas; el aplastón, tierra y una grieta oscura en el suelo.
+- **A qué altura lo para el paraguas** lo dice `umbrellaSpot` de la pieza cubierta: no todas miden lo mismo.
+- **Mareado,** estrellas y un anillo que se vacía con lo que le queda. Es la misma cuenta que la línea de su barra.
+- **La copia es la misma figura** con otra piel (`coat`): violeta pálido y más pequeña. No se tiñe.
+- **Con "reducir movimiento"** no bate las alas ni se mece, y la sombra sale ya con su tamaño.
+
 ## Listas de comprobación
 
 ### Enemigo nuevo

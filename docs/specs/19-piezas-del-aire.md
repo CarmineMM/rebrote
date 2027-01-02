@@ -89,7 +89,7 @@ Lo que cambió Carmine ese día frente a este diseño:
 - **Tiene vida y no cuenta golpes** (iban a ser 5): 3000 en el nivel 1, y cada cosa le quita la suya (PG-08).
 - **Tiene cinco niveles** en el Taller de Ada (PG-09).
 - **También para a un jefe entero que cae encima** (PG-04): Creeper le quita 3500; Michelangelo y Melissa, 2950, y rebotan. Brain no golpea nada al caer.
-- **Slammer le quita 500** (T-123): seis picados en el nivel 1.
+- **Slammer le quita 500** (T-123): seis picados en el nivel 1. Sus copias, otros 500 (PG-08b, 1 ene 2027).
 
 ### Simulación del paraguas
 
@@ -108,7 +108,7 @@ Lo que cambió Carmine ese día frente a este diseño:
 - **Nunca sale peor,** y en los brotes 2, 3 y 4 las partidas son idénticas: allí no cae nada de arriba. Lo comprueba la simulación.
 - **Creeper sale algo más fácil:** una victoria más de 20, que está dentro del ruido. Melissa aplasta menos: de 1,2 piezas por partida a 0,4.
 - **Donde para 0, el dato no dice nada de él.** A Michelangelo este bot lo pierde siempre, y ni en su partida ni en la de Chernobyl llega a cubrir algo a tiempo.
-- **Contra Dropper (T-121), con dioneas no se nota:** con él y sin él pasan todas las partidas (spec 18). Contra Slammer, que es para lo que está, lo mide T-123.
+- **Contra Dropper (T-121), con dioneas no se nota:** con él y sin él pasan todas las partidas (spec 18). Contra Slammer, que es para lo que está (T-123), sí: sin él no se gana ninguna de 60 con el nivel base 10 ni con el 11; con él, todas.
 
 ## La traca (T-120)
 

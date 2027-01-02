@@ -33,10 +33,7 @@ import { MELISSA_LOOK, MelissaView, melissaMarkLook } from '../game/view/melissa
 import { MichelangeloView, STATUE_LOOK } from '../game/view/michelangeloView';
 import { MORRIS_DESIGN, type MorrisDesign } from '../game/view/morrisArt';
 import { MorrisOmen, MorrisView } from '../game/view/morrisView';
-import { NimdaView } from '../game/view/nimdaView';
 import { PlantView } from '../game/view/plantView';
-import { BlasterView } from '../game/view/blasterView';
-import { SasserView } from '../game/view/sasserView';
 import { QUALITY_PROFILES, type QualityProfile } from '../game/view/quality';
 import { SleeperMark } from '../game/view/sleeperMark';
 import { VerseView } from '../game/view/verseView';
@@ -46,6 +43,8 @@ import { text } from '../i18n';
 import { NimdaMoves } from './nimdaMoves';
 import { BlasterMoves } from './blasterMoves';
 import { SasserMoves } from './sasserMoves';
+import { bossLine } from './bossLabTalk';
+import { SlammerMoves } from './slammerMoves';
 import { BOSS_LAB_SCENES, DEMO, bossView, hopInPlace, makeBoss, prepare, type BossAction, type BossLabData, type LabBossView } from './bossLabKit';
 
 export { BOSS_ACTIONS, BOSS_LAB_SCENES, type BossAction } from './bossLabKit';
@@ -120,6 +119,8 @@ export class BossMovesScene extends Phaser.Scene {
   private sasser: SasserMoves | null = null;
   /** Blaster (T-110): sus azoteas, con las reglas del juego. */
   private blaster: BlasterMoves | null = null;
+  /** Slammer (T-123): sus vueltas y sus picados, con las reglas del juego. */
+  private slammer: SlammerMoves | null = null;
 
   constructor() {
     super(BOSS_LAB_SCENES.moves);
@@ -154,6 +155,7 @@ export class BossMovesScene extends Phaser.Scene {
     this.nimda = null;
     this.sasser = null;
     this.blaster = null;
+    this.slammer = null;
   }
 
   create(): void {
@@ -179,6 +181,10 @@ export class BossMovesScene extends Phaser.Scene {
     if (this.kind === 'blaster') {
       const growWall = (lane: number) => new WallView(this, fx, { lane, col: STAGE.wallCol }, createWall(), true);
       this.blaster = new BlasterMoves(this, fx, () => this.view, { shooters: this.shooters, shooterKey: ({ lane, col }) => lane * 10 + col, walls: this.walls, wallCol: STAGE.wallCol, growWall });
+    }
+    if (this.kind === 'slammer') {
+      const growShooter = (cell: Cell) => new PlantView(this, fx, cell, createShooter(), 1, true);
+      this.slammer = new SlammerMoves(this, fx, () => this.view, { shooters: this.shooters, shooterKey: ({ lane, col }) => lane * 10 + col, walls: this.walls, wallCol: STAGE.wallCol, growShooter });
     }
     this.spawnBoss(true);
   }
@@ -230,6 +236,11 @@ export class BossMovesScene extends Phaser.Scene {
       case 'roof':
         if (this.blaster) this.enemy = this.blaster.act(action, enemy);
         break;
+      case 'crush':
+      case 'bounce':
+      case 'knock':
+        if (this.slammer) this.enemy = this.slammer.act(action, enemy);
+        break;
       case 'bite':
         if (!(view instanceof CodeRedView && this.ebbed) && !isAtDoor(enemy) && !this.sasser?.halted(enemy)) this.biteMs = ENEMIES[this.kind].firstBiteMs;
         break;
@@ -265,8 +276,8 @@ export class BossMovesScene extends Phaser.Scene {
         }
         break;
       case 'rage': {
-        if (this.sasser ?? this.blaster) {
-          this.enemy = (this.sasser ?? this.blaster)!.act(action, enemy);
+        if (this.sasser ?? this.blaster ?? this.slammer) {
+          this.enemy = (this.sasser ?? this.blaster ?? this.slammer)!.act(action, enemy);
           break;
         }
         // Chernobyl (CH-06) se enfurece una vez y no vuelve atras en la partida; aqui, para repetirlo, si.
@@ -428,51 +439,11 @@ export class BossMovesScene extends Phaser.Scene {
           view.overloaded(this.overload);
         }
         break;
-      case 'talk':
-        if (view instanceof MorrisView) {
-          const lines = [text().morris.entrance, ...text().morris.brood, ...text().morris.chew, text().morris.overload, text().morris.escape];
-          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
-        }
-        if (view instanceof CreeperView) view.taunt(text().cover.creeperLines[Math.floor(Math.random() * text().cover.creeperLines.length)]);
-        if (view instanceof BrainView) {
-          const lines = [text().brain.entrance, ...text().brain.concealed, ...text().brain.bite, text().brain.escape];
-          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
-        }
-        if (view instanceof MichelangeloView) {
-          const lines = [text().michelangelo.crush, text().michelangelo.wake, text().michelangelo.escape, text().michelangelo.cheer];
-          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
-        }
-        if (view instanceof ChernobylView) {
-          const { entrance, melt, forge, escape, cheer, preparing, spit, rush } = text().chernobyl;
-          const lines = [entrance, melt, forge, escape, cheer, preparing, spit, rush];
-          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
-        }
-        if (view instanceof CodeRedView) {
-          const { entrance, highTide, sleep, rage, escape, cheer, preparing } = text().codeRed;
-          const lines = [entrance, highTide, sleep, rage, escape, cheer, preparing];
-          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
-        }
-        if (view instanceof NimdaView) {
-          const { entrance, slip, slam, afoot, escape, cheer, preparing } = text().nimda;
-          const lines = [entrance, slip, slam, afoot, escape, cheer, preparing];
-          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
-        }
-        if (view instanceof BlasterView) {
-          const { entrance, nap, miss, rage, escape, cheer, preparing } = text().blaster;
-          const lines = [entrance, nap, miss, rage, escape, cheer, preparing];
-          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
-        }
-        if (view instanceof SasserView) {
-          const { entrance, count, reboot, cancelled, escape, cheer, preparing } = text().sasser;
-          const lines = [entrance, count, reboot, cancelled, escape, cheer, preparing];
-          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
-        }
-        if (view instanceof MelissaView) {
-          const { land, toppled, wake, escape, cheer, shouts } = text().melissa;
-          const lines = [land, toppled, wake, escape, cheer, shouts.mail];
-          view.taunt(lines[Math.floor(Math.random() * lines.length)]);
-        }
+      case 'talk': {
+        const line = bossLine(this.kind);
+        if (line && 'taunt' in view) view.taunt(line);
         break;
+      }
       case 'die':
         view.die();
         this.dropBoss();
@@ -507,9 +478,10 @@ export class BossMovesScene extends Phaser.Scene {
       this.nimda?.idle(delta);
       this.sasser?.idle();
       this.blaster?.idle(delta);
+      this.slammer?.idle(delta);
       return;
     }
-    let next: Enemy = this.nimda?.step(enemy, delta) ?? this.sasser?.step(enemy, delta) ?? this.blaster?.step(enemy, delta) ?? enemy;
+    let next: Enemy = this.nimda?.step(enemy, delta) ?? this.sasser?.step(enemy, delta) ?? this.blaster?.step(enemy, delta) ?? this.slammer?.step(enemy, delta) ?? enemy;
     // La estatua dormida (T-056) no anda, ni Code Red con la marea baja (T-089), ni Nimda en sus puertas (T-094), ni Sasser contando (T-101).
     const still = (enemy.statue !== null && !enemy.statue.awake) || (enemy.kind === 'codeRed' && this.ebbed) || isAtDoor(enemy) || !!this.sasser?.halted(enemy);
     // Al rojo vivo (T-085), Chernobyl anda mas deprisa.
@@ -709,6 +681,7 @@ export class BossMovesScene extends Phaser.Scene {
   private labBoss(x: number): Enemy {
     if (this.nimda) return this.nimda.enter();
     if (this.blaster) return this.blaster.enter();
+    if (this.slammer) return this.slammer.enter(STAGE.lane, x);
     const boss = makeBoss(this.kind, STAGE.lane, x);
     if (boss.kind !== 'brain' || !boss.hop) return boss;
     return { ...boss, revealMs: Infinity, hop: { ...boss.hop, ms: this.bouncing ? boss.hop.ms : Infinity } };
@@ -721,6 +694,7 @@ export class BossMovesScene extends Phaser.Scene {
     this.nimda?.leave();
     this.sasser?.reset(false);
     this.blaster?.leave();
+    this.slammer?.leave();
   }
 
   /**
@@ -733,7 +707,7 @@ export class BossMovesScene extends Phaser.Scene {
       this.view.die();
       this.dropBoss();
     }
-    const peeks = this.nimda ?? this.blaster;
+    const peeks = this.nimda ?? this.blaster ?? this.slammer;
     if (peeks) {
       peeks.omen(() => this.spawnBoss(true));
       return;

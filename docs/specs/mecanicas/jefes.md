@@ -1,6 +1,6 @@
 # Mecánicas: jefes
 
-Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa, Chernobyl, Code Red, Nimda, Sasser y Blaster.
+Parte de las mecánicas (T-059). El vocabulario, las piezas, la moneda, el combate y el índice están en `../01-mecanicas.md`. Creeper, Elk Cloner, Brain, Morris, Michelangelo, Melissa, Chernobyl, Code Red, Nimda, Sasser, Blaster y Slammer.
 
 ### Regla: los jefes que avanzan por el tablero dejan sitio (T-061)
 Decidida por Carmine el 13 dic 2026 (MT-05). Un jefe que está en el tablero antes de su pelea y se acerca a la salida ronda a ronda, como la estatua de Michelangelo, deja siempre al jugador **al menos las tres primeras columnas** (las de la salida) libres para sembrar delante de él cuando empieza la pelea. Con dos no bastaba para defenderse. El número está en `BOSS_FREE_COLUMNS` (`balance.ts`) y un test lo comprueba para todo jefe que duerme en el tablero (`statueTopple.test.ts`), hoy Michelangelo y Melissa. Un jefe nuevo de esta clase se diseña desde ahí: dónde aparece y cuántas rondas avanza.
@@ -187,3 +187,26 @@ Decisiones BL-05 a BL-11 cerradas por Carmine el 26 dic 2026. Resumen, rondas y 
 - **No bloquea casillas,** así que la regla de recolocar no le toca.
 - **Su aspecto (BL-09):** el gusano enroscado en una chimenea, con su catalejo y su antena. Las otras dos, el del depósito de agua y el deshollinador, en `/proposals/jefes.html`. Se cambia en `BLASTER_DESIGN` (`blasterArt.ts`), y con él, sus azoteas.
 - Los valores están como PROVISIONAL en `ENEMIES.blaster` y `BLASTER` de `balance`.
+
+### Jefe: Slammer, el Relámpago (T-123)
+Cómo pelea lo cerró Carmine el 28 dic 2026 (SM-08, "El picado") y sus números, el 1 y el 2 ene 2027 (SM-12, SM-13, SM-16 y PG-08b). Resumen, rondas y simulación en `../18-brote-12-slammer.md`. Sus reglas, en `src/game/core/diveFight.ts`; lo de la escena, en `src/game/scenes/board/diveStage.ts`.
+- **No baja a andar:** da vueltas por encima del jardín, en forma de ocho. Ni anda, ni muerde, ni cruza. Se pierde por las vidas, con lo que cruzan los suyos.
+- **Entra en la ronda 5,** a los 12 s y tras su escolta.
+- **Arriba solo le dan** la dionea y la traca. Todo lo demás pasa por debajo, y su quemadura se para. La dionea le hace allí **un tercio** de su daño (SM-16, `SLAMMER.aloftDamage`): lo que de verdad le quita vida es tumbarlo. A sus copias les da entera.
+- **Cada 8,5 s se lanza en picado.** Se cuentan desde que se levanta hasta que cae, con la sombra dentro; lo que pasa en el suelo va aparte. Va a una dionea mientras haya alguna; si no, a cualquier cosa que dispare, al azar. No repite casilla si hay otra. Sin nada que dispare, da vueltas y espera.
+- **Avisa 0,7 s antes** con su sombra en la casilla. No da tiempo a responder con calma: el paraguas ya tenía que estar. Aun así, si en ese rato se recoloca la planta, falla: 1 s en el suelo y arriba, sin dejar copia.
+- **Con paraguas, rebota:** el paraguas pierde 500 y él se queda 5 s en el suelo, mareado, en ese carril. Cae en la primera casilla sin sembrar por delante (una mina no estorba: cae encima y la arma) y, con el carril lleno, en el borde del césped. Ahí le da todo: semillas, virotes, vainas, minas, granada, rueda, abrojos y elementos.
+- **Sin paraguas, aplasta** lo que haya, tenga la vida que tenga y aunque lleve escudo. Queda 1 s en el suelo, deja una copia y vuelve arriba.
+- **La traca lo tumba** igual que un paraguas, esté dando vueltas o cayendo (TK-02).
+- **Sus copias:** hasta 4 a la vez, pálidas y más pequeñas, con 8.400 de vida (9.240 con la fuerza de todos). Se lanzan cada 8,5 s, quitan la mitad de la vida llena de la planta y vuelven arriba en el acto. Contra un paraguas se rompen, y le quitan otros 500. La dionea las derriba y la traca las rompe. Dan 5 monedas.
+- **Vida:** 105.000 (115.500 con la fuerza de todos). Con un tercio o menos se lanza cada 6,5 s a cualquier cosa que dispare. Cuenta desde la siguiente vez que se levanta.
+- **Refuerzos:** una tropa cada 10 s, por turnos entre los cinco carriles, de nivel 11 y 12 (gusano, Copycat, acorazado y Skipper), hasta el tope de 60. Una Dropper a los 18 s de la ronda (6 después de salir él) y otra cada 20. Un Brick de nivel 13 a los 16 s.
+- **Antes de su pelea:** en la ronda 4 cruza el cielo tres veces, a los 9, 27 y 47 s. Ni ataca ni se le puede dar (SM-13).
+- **Al caer, caen todos,** también las copias y las que vuelan. Derribar una copia no es vencerlo.
+- **Regalo de consuelo** y derrota como los demás: perder con él en pie cuenta como perder contra él. La derrota obligada de la primera vez es de T-124.
+- **Su barra** dice si está arriba, cayendo o en el suelo. Mareado, debajo se vacía una línea con lo que tarda en levantarse; la misma cuenta está en el anillo que lleva alrededor.
+- **La pelea se guarda con la partida** (`Enemy.dive`), a mitad de un picado y con sus copias.
+- **No bloquea casillas,** así que la regla de recolocar no le toca.
+- **Su aspecto (SM-11, Carmine, 2 ene 2027):** un gusano diminuto con gorro y gafas de aviador y dos alas de hojalata, elegido entre tres. Las otras dos, una avispa con un pararrayos y una pulga con muelle y capa, siguen en `/proposals/jefes.html`. Se cambia en `SLAMMER_DESIGN` (`view/slammer/catalog.ts`).
+- **Tumbarlo acorta la pelea a la mitad o menos** con el nivel base 11 (61 s, y 144 sin tumbarlo). Quien lo cubre todo y no lo tumba gana igual, pero tarde. Los números, en la spec 18.
+- Los valores están como PROVISIONAL en `ENEMIES.slammer`, `ENEMIES.slammerCopy` y `SLAMMER` de `balance`.

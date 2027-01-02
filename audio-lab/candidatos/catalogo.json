@@ -5390,6 +5390,404 @@
       ]
     },
     {
+      "id": "slammerDive",
+      "about": "Slammer o una copia cae en picado (T-123): un silbido que baja lo que dura la sombra, con el viento detrás. Es el aviso",
+      "spec": {
+        "bus": "world",
+        "volume": 0.75,
+        "maxVoices": 2,
+        "minGapMs": 120,
+        "burst": 1,
+        "pitchJitter": 0.8,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/slammerDive",
+          "source": "jsfxr: receta `fallWhistle` (velocidad 1.25) + Kenney RPG Audio: `cloth1.ogg` (recortado 0-420 ms, velocidad 1.3, -7 dB, +20 ms)",
+          "seconds": 0.9
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/slammerDive/1",
+          "source": "Kenney Digital Audio: `phaserDown1.ogg` (recortado 0-620 ms, velocidad 1.1, sin agudos por encima de 3200 Hz, -6 dB) + jsfxr: receta `fallWhistle` (velocidad 1.6, -6 dB)",
+          "seconds": 0.702,
+          "recipes": [
+            {
+              "name": "fallWhistle",
+              "code": "6GynYVDwWH8v4o4Rm7pJRoLLHqYKxuCEvudh6hMhqWFJKuQGypcj2PKdWNNxhC8xuUArk7caSyNhWKzs5ac7DP4khhg8nCMjtfdRYX5nSyipA1SKE6o9R3LC7"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/slammerDive/2",
+          "source": "jsfxr: receta `buzz` (recortado 0-620 ms, velocidad 1.5, sin agudos por encima de 2600 Hz, -3 dB) + jsfxr: receta `fallWhistle` (velocidad 1.1, -7 dB)",
+          "seconds": 1.021,
+          "recipes": [
+            {
+              "name": "buzz",
+              "code": "39WX2AkLNPqxE14722oYrf8vvG8RiX1z1Pkn4HBjhUJa2KXkjqC21AE4r2DV2kMr9ixqMa2x5K77tbXyFFm8WRTm8LA2xL6yFewRSHoGAPqDpYkLGuths6o4s"
+            },
+            {
+              "name": "fallWhistle",
+              "code": "6GynYVDwWH8v4o4Rm7pJRoLLHqYKxuCEvudh6hMhqWFJKuQGypcj2PKdWNNxhC8xuUArk7caSyNhWKzs5ac7DP4khhg8nCMjtfdRYX5nSyipA1SKE6o9R3LC7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slammerCrush",
+      "about": "Slammer aplasta una planta (T-123): un golpe seco contra el suelo y las hojas que saltan",
+      "spec": {
+        "bus": "world",
+        "volume": 0.85,
+        "maxVoices": 1,
+        "minGapMs": 120,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/slammerCrush",
+          "source": "Kenney Impact Sounds: `impactPunch_heavy_002.ogg` (velocidad 0.8) + Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (velocidad 0.85, -2 dB) + Kenney RPG Audio: `cloth2.ogg` (recortado 0-280 ms, velocidad 1.15, -7 dB, +70 ms)",
+          "seconds": 0.67
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/slammerCrush/1",
+          "source": "Kenney Impact Sounds: `impactPlank_medium_001.ogg` (velocidad 0.6, -1 dB) + Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (velocidad 0.7)",
+          "seconds": 0.813,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/slammerCrush/2",
+          "source": "jsfxr: receta `hitThud` (velocidad 0.7) + Kenney Impact Sounds: `impactMining_002.ogg` (velocidad 0.75, -4 dB)",
+          "seconds": 0.814,
+          "recipes": [
+            {
+              "name": "hitThud",
+              "code": "7BMHBGL5s2mfnjRaPBXcGPaESR2tEfw1UYbSHTPvtiwTzDYQppf6fBXcvDxjnRZ2SMRhyMDa35UECYUw9JzZsVF74gD1PEMvUcpHSLj26a88e4LeXkLSpCEMV"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slammerHit",
+      "about": "Una copia golpea, o él da contra el suelo vacío (T-123): un golpe pequeño y sordo",
+      "spec": {
+        "bus": "world",
+        "volume": 0.5,
+        "maxVoices": 2,
+        "minGapMs": 120,
+        "burst": 2,
+        "pitchJitter": 0.8,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/slammerHit",
+          "source": "Kenney Impact Sounds: `impactSoft_medium_002.ogg` (velocidad 1.05) + Kenney Impact Sounds: `impactPunch_medium_001.ogg` (velocidad 1.1, -6 dB)",
+          "seconds": 0.242
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/slammerHit/1",
+          "source": "jsfxr: receta `hitThud` (velocidad 1.15, -2 dB)",
+          "seconds": 0.035,
+          "recipes": [
+            {
+              "name": "hitThud",
+              "code": "7BMHBGL5s2mfnjRaPBXcGPaESR2tEfw1UYbSHTPvtiwTzDYQppf6fBXcvDxjnRZ2SMRhyMDa35UECYUw9JzZsVF74gD1PEMvUcpHSLj26a88e4LeXkLSpCEMV"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/slammerHit/2",
+          "source": "Kenney Impact Sounds: `impactPlank_medium_003.ogg` (velocidad 1.1, sin agudos por encima de 2600 Hz, -2 dB) + Kenney Impact Sounds: `impactSoft_medium_000.ogg` (-4 dB)",
+          "seconds": 0.391,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "slammerBounce",
+      "about": "Slammer rebota en un paraguas y cae al suelo (T-123): un muelle que salta, el porrazo y dos campanitas de mareo. Es el premio",
+      "spec": {
+        "bus": "world",
+        "volume": 0.95,
+        "maxVoices": 1,
+        "minGapMs": 200,
+        "burst": 2,
+        "pitchJitter": 0.4,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/slammerBounce",
+          "source": "jsfxr: receta `boing` (velocidad 1.05) + Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (velocidad 1, -3 dB, +430 ms) + Kenney Impact Sounds: `impactBell_heavy_002.ogg` (recortado 0-360 ms, velocidad 2, -11 dB, +560 ms) + Kenney Impact Sounds: `impactBell_heavy_002.ogg` (recortado 0-360 ms, velocidad 2.35, -12 dB, +720 ms)",
+          "seconds": 0.999
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/slammerBounce/1",
+          "source": "jsfxr: receta `boing` (velocidad 0.8) + jsfxr: receta `womp` (velocidad 1.3, -6 dB, +420 ms)",
+          "seconds": 0.733,
+          "recipes": [
+            {
+              "name": "boing",
+              "code": "57uBnWgpsMuHdwQQgKWeB2kU48CzjvzZudqJpztTqimnhTjGiQK1fpLdp687MqDzGSJHZLYh34aTaxuqeso8mSNEd9poaY5qcFmnNUjzYLcjrHXKGwp2j34B1"
+            },
+            {
+              "name": "womp",
+              "code": "34T6PkuZgh5KamNXFEVS5cckD5Ekg5QmMKVxSdNQVXi7VZ4uCe94gUt3rgm83zLtwGTNr2eQ4LejsorTv8qdQhLJD9RVaHVaCy9Z71KFJe7DPyVazjrrCyPMH"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/slammerBounce/2",
+          "source": "Kenney Impact Sounds: `impactBell_heavy_002.ogg` (recortado 0-420 ms, velocidad 1.5, -5 dB) + jsfxr: receta `boing` (velocidad 1.3, -3 dB, +60 ms) + Kenney Impact Sounds: `impactPunch_medium_001.ogg` (velocidad 0.9, -3 dB, +430 ms)",
+          "seconds": 0.727,
+          "recipes": [
+            {
+              "name": "boing",
+              "code": "57uBnWgpsMuHdwQQgKWeB2kU48CzjvzZudqJpztTqimnhTjGiQK1fpLdp687MqDzGSJHZLYh34aTaxuqeso8mSNEd9poaY5qcFmnNUjzYLcjrHXKGwp2j34B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slammerRise",
+      "about": "Slammer se levanta y vuelve arriba (T-123): un zumbido corto de alas que sube",
+      "spec": {
+        "bus": "world",
+        "volume": 0.4,
+        "maxVoices": 2,
+        "minGapMs": 160,
+        "burst": 0,
+        "pitchJitter": 0.8,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/slammerRise",
+          "source": "jsfxr: receta `buzz` (recortado 0-340 ms, velocidad 1.35, sin agudos por encima de 2400 Hz, -3 dB) + jsfxr: receta `jumpUp` (velocidad 1.1, -9 dB, +30 ms)",
+          "seconds": 0.257
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/slammerRise/1",
+          "source": "Kenney RPG Audio: `cloth1.ogg` (recortado 0-240 ms, velocidad 1.4) + Kenney RPG Audio: `cloth1.ogg` (recortado 0-220 ms, velocidad 1.6, -3 dB, +130 ms)",
+          "seconds": 0.238,
+          "recipes": []
+        },
+        {
+          "url": "audio-lab/candidatos/slammerRise/2",
+          "source": "Kenney Digital Audio: `phaserUp6.ogg` (recortado 0-300 ms, velocidad 0.9, sin agudos por encima de 2600 Hz, -10 dB)",
+          "seconds": 0.237,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "slammerPass",
+      "about": "Slammer cruza el cielo en la ronda en que se prepara (T-123): un zumbido que llega, pasa y se va",
+      "spec": {
+        "bus": "world",
+        "volume": 0.7,
+        "maxVoices": 1,
+        "minGapMs": 600,
+        "burst": 0,
+        "pitchJitter": 0.3,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/slammerPass",
+          "source": "jsfxr: receta `buzz` (recortado 0-640 ms, velocidad 1.5, sin agudos por encima de 2800 Hz, -2 dB) + jsfxr: receta `buzz` (recortado 0-640 ms, velocidad 1.05, sin agudos por encima de 2000 Hz, -3 dB, +560 ms)",
+          "seconds": 0.85
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/slammerPass/1",
+          "source": "jsfxr: receta `fallWhistle` (velocidad 0.8, -3 dB) + Kenney RPG Audio: `cloth3.ogg` (recortado 0-320 ms, velocidad 1.2, -4 dB, +360 ms)",
+          "seconds": 1.406,
+          "recipes": [
+            {
+              "name": "fallWhistle",
+              "code": "6GynYVDwWH8v4o4Rm7pJRoLLHqYKxuCEvudh6hMhqWFJKuQGypcj2PKdWNNxhC8xuUArk7caSyNhWKzs5ac7DP4khhg8nCMjtfdRYX5nSyipA1SKE6o9R3LC7"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/slammerPass/2",
+          "source": "Kenney Digital Audio: `phaserDown2.ogg` (recortado 0-1000 ms, velocidad 0.7, sin agudos por encima de 2600 Hz, -7 dB)",
+          "seconds": 0.356,
+          "recipes": []
+        }
+      ]
+    },
+    {
+      "id": "slammerRage",
+      "about": "Slammer se enfurece (T-123): un gruñido agudo y las alas que aceleran; desde ahora se lanza antes y a cualquiera",
+      "spec": {
+        "bus": "world",
+        "volume": 0.75,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/slammerRage",
+          "source": "jsfxr: receta `rage` (velocidad 1.5, -4 dB) + jsfxr: receta `buzz` (recortado 0-260 ms, velocidad 1.3, sin agudos por encima de 2600 Hz, -5 dB, +200 ms) + jsfxr: receta `buzz` (recortado 0-420 ms, velocidad 1.75, sin agudos por encima de 3000 Hz, -4 dB, +430 ms)",
+          "seconds": 0.606
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/slammerRage/1",
+          "source": "jsfxr: receta `voiceTeen` (velocidad 1.3) + jsfxr: receta `voiceTeen` (velocidad 1.5, +110 ms) + jsfxr: receta `voiceTeen` (velocidad 1.75, +220 ms)",
+          "seconds": 0.228,
+          "recipes": [
+            {
+              "name": "voiceTeen",
+              "code": "11111mqKRconsbF2jTTfDUGbWhzJ6JCKRDTw8jPr9T1kSQybePA6Wxcq8qWta5JkY6tkeqGFfMyttTEH9rEVbCUXc6WSRUkFYTka768bePPj5JJhD1jE4T9"
+            },
+            {
+              "name": "voiceTeen",
+              "code": "11111mqKRconsbF2jTTfDUGbWhzJ6JCKRDTw8jPr9T1kSQybePA6Wxcq8qWta5JkY6tkeqGFfMyttTEH9rEVbCUXc6WSRUkFYTka768bePPj5JJhD1jE4T9"
+            },
+            {
+              "name": "voiceTeen",
+              "code": "11111mqKRconsbF2jTTfDUGbWhzJ6JCKRDTw8jPr9T1kSQybePA6Wxcq8qWta5JkY6tkeqGFfMyttTEH9rEVbCUXc6WSRUkFYTka768bePPj5JJhD1jE4T9"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/slammerRage/2",
+          "source": "jsfxr: receta `alarm` (velocidad 1.3, sin agudos por encima de 2600 Hz, -8 dB) + Kenney RPG Audio: `cloth1.ogg` (recortado 0-240 ms, velocidad 1.5, -3 dB, +120 ms)",
+          "seconds": 0.462,
+          "recipes": [
+            {
+              "name": "alarm",
+              "code": "111118JWVRMC5GhGFAGieDD4kipadk1BA95NSRJHZJuYjqXLNvskaaE4ZJKeU4WyvavNDxzTivC8wToZNPVYmDjTRYcDrJxREHW6WXjfm3rcgA1wMEcR2hMH"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slammerTalk",
+      "about": "Slammer habla en su bocadillo (T-123): tres sílabas agudas y atropelladas, de quien no tiene tiempo",
+      "spec": {
+        "bus": "world",
+        "volume": 0.45,
+        "maxVoices": 1,
+        "minGapMs": 300,
+        "burst": 0,
+        "pitchJitter": 0.5,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/slammerTalk",
+          "source": "jsfxr: receta `voiceBee` (velocidad 1.35, sin agudos por encima de 3400 Hz) + jsfxr: receta `voiceBee` (velocidad 1.5, sin agudos por encima de 3400 Hz, -1 dB, +75 ms) + jsfxr: receta `voiceBee` (velocidad 1.3, sin agudos por encima de 3000 Hz, -2 dB, +150 ms)",
+          "seconds": 0.166
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/slammerTalk/1",
+          "source": "jsfxr: receta `voiceHigh` (velocidad 1.25) + jsfxr: receta `voiceHigh` (velocidad 1.4, -1 dB, +80 ms) + jsfxr: receta `voiceHigh` (velocidad 1.2, -2 dB, +160 ms)",
+          "seconds": 0.175,
+          "recipes": [
+            {
+              "name": "voiceHigh",
+              "code": "11111mqKRf3EAoyvf7qWVqUPhGaTE2wFFvMPBhr2Xqn7H1f3LTy3jqriTpjR5FB7gHrt9YF1UhSSUkJ3bKNGwVyTtSDX3B6S1dPNrp5twRFuDNhj3eBcjBV"
+            },
+            {
+              "name": "voiceHigh",
+              "code": "11111mqKRf3EAoyvf7qWVqUPhGaTE2wFFvMPBhr2Xqn7H1f3LTy3jqriTpjR5FB7gHrt9YF1UhSSUkJ3bKNGwVyTtSDX3B6S1dPNrp5twRFuDNhj3eBcjBV"
+            },
+            {
+              "name": "voiceHigh",
+              "code": "11111mqKRf3EAoyvf7qWVqUPhGaTE2wFFvMPBhr2Xqn7H1f3LTy3jqriTpjR5FB7gHrt9YF1UhSSUkJ3bKNGwVyTtSDX3B6S1dPNrp5twRFuDNhj3eBcjBV"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/slammerTalk/2",
+          "source": "jsfxr: receta `chirp` (velocidad 0.9, -3 dB) + jsfxr: receta `chirp` (velocidad 1.05, -4 dB, +90 ms)",
+          "seconds": 0.345,
+          "recipes": [
+            {
+              "name": "chirp",
+              "code": "11111FbzaGcjtvgpKmeGg2qsFLLzGyc6nBcKrgsdHW89ANquxnwjcUkDroGS4pi6p2XHkrzrmCWi53PYYN4Dy1VFthGTHJ1EeJ56FNiVV5H5vt2GcjjaDVbm"
+            },
+            {
+              "name": "chirp",
+              "code": "11111FbzaGcjtvgpKmeGg2qsFLLzGyc6nBcKrgsdHW89ANquxnwjcUkDroGS4pi6p2XHkrzrmCWi53PYYN4Dy1VFthGTHJ1EeJ56FNiVV5H5vt2GcjjaDVbm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slammerDefeated",
+      "about": "Cae Slammer (T-123): el silbido de caer, el porrazo y las alas de hojalata que se quedan temblando en el suelo",
+      "spec": {
+        "bus": "world",
+        "volume": 0.9,
+        "maxVoices": 1,
+        "minGapMs": 0,
+        "burst": 2,
+        "pitchJitter": 0,
+        "variants": 1
+      },
+      "pick": [
+        {
+          "url": "audio/slammerDefeated",
+          "source": "jsfxr: receta `fallWhistle` (velocidad 1.4, -6 dB) + Kenney Impact Sounds: `impactPunch_heavy_002.ogg` (velocidad 0.85, +480 ms) + Kenney RPG Audio: `metalPot3.ogg` (velocidad 1.2, -4 dB, +500 ms) + Kenney Impact Sounds: `impactMetal_light_002.ogg` (velocidad 1.2, -7 dB, +820 ms) + Kenney Impact Sounds: `impactMetal_light_002.ogg` (velocidad 1.35, -9 dB, +980 ms) + jsfxr: receta `womp` (velocidad 1.2, -7 dB, +1250 ms)",
+          "seconds": 1.589
+        }
+      ],
+      "alternatives": [
+        {
+          "url": "audio-lab/candidatos/slammerDefeated/1",
+          "source": "jsfxr: receta `boing` (velocidad 0.9, -3 dB) + Kenney Impact Sounds: `impactSoft_heavy_001.ogg` (velocidad 0.8, +480 ms) + jsfxr: receta `powerDown` (velocidad 1.4, sin agudos por encima de 2600 Hz, -7 dB, +700 ms)",
+          "seconds": 1.36,
+          "recipes": [
+            {
+              "name": "boing",
+              "code": "57uBnWgpsMuHdwQQgKWeB2kU48CzjvzZudqJpztTqimnhTjGiQK1fpLdp687MqDzGSJHZLYh34aTaxuqeso8mSNEd9poaY5qcFmnNUjzYLcjrHXKGwp2j34B1"
+            },
+            {
+              "name": "powerDown",
+              "code": "11111Fc13SdX6aXTZbZ5RD9BTDuZmocvi5NhcTFyZM5MxbBzYnRhp6aGcP5RsBLnbktMNBTmEnyB3Wat5ruouqjqh31ZfVJ67VUxRkiE5qfYrgo78nWiK56F"
+            }
+          ]
+        },
+        {
+          "url": "audio-lab/candidatos/slammerDefeated/2",
+          "source": "Kenney Digital Audio: `phaserDown3.ogg` (velocidad 0.9, sin agudos por encima de 2600 Hz, -7 dB) + Kenney Impact Sounds: `impactPlate_heavy_001.ogg` (velocidad 1.1, -2 dB, +480 ms) + Kenney Impact Sounds: `impactBell_heavy_002.ogg` (recortado 0-520 ms, velocidad 1.6, -9 dB, +760 ms)",
+          "seconds": 0.9,
+          "recipes": []
+        }
+      ]
+    },
+    {
       "id": "nimdaKnock",
       "about": "Nimda va a asomarse (T-094): tres toques secos desde dentro, «toc, toc, toc», medio segundo antes",
       "spec": {

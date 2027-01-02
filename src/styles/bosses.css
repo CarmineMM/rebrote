@@ -521,6 +521,39 @@
 .boss-bar.is-blaster.is-roof-hidden .boss-face::after { height: 2px; animation: none; }
 @media (max-height: 560px) { .boss-aim { margin-top: 2px; } .boss-aim-wire { height: 4px; } }
 
+/* ---------- Slammer (T-123): el cielo de la tarde y el amarillo de su piel. Debajo, lo que le queda en el suelo ---------- */
+.round-info.is-boss-slammer .round-seed.is-boss { border-radius: 50%; background: radial-gradient(circle at 50% 45%, #b79bd0 0 26%, #4a2a5e 30% 58%, #b79bd0 62%); border-color: #210f2c; }
+.round-info.is-boss-slammer .round-seed.is-boss.is-current { background: radial-gradient(circle at 50% 45%, #fffdf0 0 20%, #ffd22e 26% 46%, #3f2150 50% 62%, #ff9d8a 66%); border-color: #210f2c; box-shadow: 0 0 7px rgba(255, 210, 46, 0.85); }
+.round-info.is-boss-slammer .round-seed.is-boss.is-done { background: radial-gradient(circle at 35% 30%, #fff6c0, #ffd23f 55%, #d1920f); border-color: #6b4505; box-shadow: none; }
+.boss-bar.is-slammer {
+  --boss-edge: #b98ad6; --boss-light: #fffbd0; --boss-mid: #ffd22e; --boss-dark: #c57f0c;
+  background: linear-gradient(180deg, rgba(78, 42, 98, 0.95), rgba(36, 17, 48, 0.95));
+  transition: border-color 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+.boss-bar.is-slammer .boss-label strong { color: #fff3b0; text-shadow: 0 2px 0 #210f2c; }
+.boss-bar.is-slammer .boss-phase { color: #e6d3f5; font-weight: 800; }
+.boss-bar.is-slammer.is-enraged { --boss-edge: #ff8a5c; --boss-mid: #ff9c2e; --boss-dark: #b0400c; animation: boss-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+/* Arriba: solo le llega la dionea. */
+.boss-bar.is-slammer.is-dive-circling { filter: saturate(0.75) brightness(0.9); }
+/* Tumbado: es el momento de pegarle. */
+.boss-bar.is-slammer.is-dazed { --boss-edge: #ffe45c; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 228, 92, 0.55); }
+.boss-bar.is-slammer.is-dazed .boss-phase { color: #ffe45c; }
+.boss-dizzy { height: 6px; margin: 3px 0 0; border-radius: 999px; background: rgba(230, 211, 245, 0.16); overflow: hidden; }
+.boss-dizzy-left { display: block; height: 100%; width: var(--dizzy); border-radius: inherit; background: linear-gradient(90deg, #ffe45c, #fffdf0); transition: width var(--dizzy-step) linear; }
+.app.is-paused .boss-dizzy-left { transition: none; }
+/* Cara en miniatura: amarilla, con el gorro marron y las dos gafas. */
+.boss-bar.is-slammer .boss-face { width: 32px; height: 30px; border-radius: 50%; border-color: #3a1a44; background: radial-gradient(circle at 40% 60%, #fffbd0, #ffd22e 55%, #d08a10); }
+.boss-bar.is-slammer .boss-face::before {
+  inset: -4px auto auto -2px; width: 32px; height: 26px; border-radius: 16px 16px 5px 5px;
+  background:
+    radial-gradient(circle at 10px 17px, #d6f6ff 4px, #3a1a44 4.5px 5.4px, #c9d4e4 5.8px 7px, #3a1a44 7.4px 8px, transparent 8.4px),
+    radial-gradient(circle at 23px 17px, #d6f6ff 3.6px, #3a1a44 4.1px 5px, #c9d4e4 5.4px 6.4px, #3a1a44 6.8px 7.4px, transparent 7.8px),
+    linear-gradient(180deg, #a8654a, #74392f 11px, #43201f 13px, transparent 13.5px);
+}
+.boss-bar.is-slammer .boss-face::after { top: 12px; left: 7px; width: 3px; height: 4px; border-radius: 50%; background: #2a1032; box-shadow: 12px 0 0 #2a1032; animation: boss-blink 2.6s steps(1) infinite; }
+.boss-bar.is-slammer.is-dazed .boss-face::after { animation: none; height: 2px; }
+@media (max-height: 560px) { .boss-dizzy { height: 4px; margin-top: 2px; } }
+
 /* ---------- Sobrecarga (T-042): medidor de memoria de una maquina de 1988, bajo la ronda, en el brote 4 ---------- */
 .overload-bar {
   --overload-color: #39ff88;

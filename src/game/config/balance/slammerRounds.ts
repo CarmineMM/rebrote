@@ -2,8 +2,9 @@
  * Guion del brote 12, Slammer (T-121): sus 5 rondas, con la primera tropa que vuela. Lo junta `OUTBREAKS` (`outbreaks.ts`).
  *
  * OJO: no usa `street` (`cityRounds.ts`), que pone el Brick cuatro niveles por encima de su ronda: aqui saldrian del 15 al 17 y el tope es 13
- * (SM-07). Cada Brick lleva su nivel escrito. Slammer (T-123) saldra en la 5, a los 12 s; sus refuerzos los llevara su pelea.
+ * (SM-07). Cada Brick lleva su nivel escrito. Slammer (T-123) sale en la 5 y, mientras siga en pie, llegan sus refuerzos (`REINFORCEMENTS`).
  */
+import type { Reinforcements } from '../../core/reinforcements';
 import type { RoundGroup, RoundScript } from '../../core/rounds';
 import { CENTER, INNER, ODD, SIDES } from './cityRounds';
 import { ALL_LANES as ALL } from './match';
@@ -16,6 +17,29 @@ const BRICK_HASTE = 1.5;
 
 /** Un Brick con prisa por el centro. */
 const brick = (atMs: number, level: number): RoundGroup => ({ atMs, kind: 'brick', lanes: [2], level, haste: BRICK_HASTE });
+
+/** Cuando sale Slammer en la ronda 5, tras su escolta (T-123). */
+const BOSS_AT_MS = 12_000;
+
+/** Que tropa toca en cada refuerzo y por que carril: cuantas son no es multiplo de los carriles, asi que por cada uno van pasando todas. */
+const TROOPS = ['worm', 'copycat', 'armored', 'skipper'] as const;
+const TROOP_LANES = [2, 0, 3, 1, 4];
+const DROPPER_LANES = [1, 3, 2, 0, 4];
+
+/**
+ * Los refuerzos de Slammer (T-123, SM-12): una Dropper a los 6 s de salir el y otra cada 20, y una tropa cada 10 s, por turnos entre los cinco
+ * carriles. Del nivel 11 y 12, los de la ronda. La vuelta dura lo que tardan en repetirse tropa y carril. PROVISIONAL.
+ */
+const TROOP_EVERY_MS = 10_000;
+const TROOP_TURNS = TROOPS.length * TROOP_LANES.length;
+const REINFORCEMENTS: Reinforcements = {
+  fromMs: BOSS_AT_MS + 6_000,
+  everyMs: TROOP_TURNS * TROOP_EVERY_MS,
+  groups: Array.from({ length: TROOP_TURNS }, (_, i): RoundGroup[] => [
+    ...(i % 2 === 0 ? [{ atMs: i * TROOP_EVERY_MS, kind: 'dropper', lanes: [DROPPER_LANES[(i / 2) % DROPPER_LANES.length]] } as const] : []),
+    { atMs: i * TROOP_EVERY_MS + 4_000, kind: TROOPS[i % TROOPS.length], lanes: [TROOP_LANES[i % TROOP_LANES.length]] },
+  ]).flat(),
+};
 
 /**
  * Las rondas del brote 12, el de Slammer (T-121; SM-02, SM-05 y SM-07, Carmine, 28 y 31 dic 2026): 5, porque se juega dos veces (T-124), del
@@ -99,7 +123,7 @@ export const SLAMMER_ROUNDS: readonly RoundScript[] = [
       { atMs: 61_000, kind: 'worm', lanes: ALL },
     ],
   },
-  // La escolta, toda de nivel 14: 5 gusanos, 1 acorazado y 2 Copycat. Y un Brick, del 13. La tabla de la ronda es la de los refuerzos de Slammer (T-123).
+  // La escolta, toda de nivel 14: 5 gusanos, 1 acorazado y 2 Copycat; Slammer (T-123); y un Brick, del 13. La tabla de la ronda es la de sus refuerzos.
   {
     unlocks: [],
     levels: { 11: 1, 12: 1 },
@@ -107,7 +131,9 @@ export const SLAMMER_ROUNDS: readonly RoundScript[] = [
       { atMs: 4_000, kind: 'worm', lanes: ALL, level: ESCORT_LEVEL },
       { atMs: 6_000, kind: 'armored', lanes: [2], level: ESCORT_LEVEL },
       { atMs: 9_000, kind: 'copycat', lanes: INNER, level: ESCORT_LEVEL },
+      { atMs: BOSS_AT_MS, kind: 'slammer', lanes: [2] },
       brick(16_000, 13),
     ],
+    reinforcements: REINFORCEMENTS,
   },
 ];

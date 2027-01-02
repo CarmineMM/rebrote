@@ -2,7 +2,7 @@
 
 Diseño del 28 dic 2026, acortado esa misma noche por Carmine. El jefe más pequeño y más rápido del juego: la primera vez te gana. Lo construyen T-116 a T-126. Las piezas que se inventan para vencerlo, en `19-piezas-del-aire.md`. Lo marcado "propuesta" está por aprobar; todos los números son PROVISIONAL.
 
-**Estado:** en preparación desde T-121 (0.48.1): sus cinco rondas se juegan con `?brote=12`, sin jefe. Lo que se lleva ya está (T-122, 0.48.2): `?brote=12&intento=revancha`, y sin `intento`, el primer intento. Falta Slammer (T-123) y la derrota obligada (T-124).
+**Estado:** sus cinco rondas están desde T-121 (0.48.1) y Slammer, desde T-123 (0.49.0). Lo que se lleva ya está (T-122, 0.48.2): `?brote=12&intento=revancha`, y sin `intento`, el primer intento. Falta la derrota obligada (T-124) y su historia (T-125).
 
 ## Idea
 
@@ -109,11 +109,14 @@ El turno:
 4. **Sin paraguas:** la aplasta, tenga la vida que tenga. Queda 1 s en el suelo, deja una copia y vuelve arriba.
 
 - **A quién se lanza:** a una antiaérea mientras haya alguna, sin repetir casilla si hay otra. Si no queda ninguna, a cualquier cosa que dispare.
-- **Las copias:** hasta 4 a la vez, con un 8 % de su vida. Se lanzan igual, quitan la mitad de la vida llena de la planta y se rompen contra un paraguas. La antiaérea las derriba.
+- **Las copias:** hasta 4 a la vez, con un 8 % de su vida. Se lanzan igual, quitan la mitad de la vida llena de la planta y se rompen contra un paraguas, que pierde lo mismo que con él (PG-08b). La antiaérea las derriba.
+- **En el aire, la antiaérea le hace un tercio del daño** (SM-16). A las copias, todo.
 - **Enfurecido** (un tercio de la vida o menos): cada 6,5 s, a cualquiera que dispare.
 - **Refuerzos:** una tropa cada 10 s, por turnos entre los carriles, y una Dropper cada 20 s.
 - **No cruza.** Se pierde por las vidas, y perder con él en pie es perder contra él.
-- **Vida:** 130.000 (143.000 con la fuerza de todos). Es mucha porque en los 5 s del suelo le dispara el jardín entero.
+- **Vida:** 105.000 (115.500 con la fuerza de todos). Es mucha porque en los 5 s del suelo le dispara el jardín entero.
+
+Las reglas enteras, como han quedado, en `mecanicas/jefes.md`.
 
 ### En qué se distingue
 
@@ -185,8 +188,30 @@ Dejarlo fuera hasta vencerlo es lo correcto: entero hace el trabajo de la antia�
 - **La carga de Dropper pasa de 9 a 15 (Carmine, 31 dic 2026).** Con 9, quien montaba dos columnas pasaba la ronda 4 sin dionea en 36 de 40 partidas con el nivel base 10, y la pieza sobraba. Con 12, en 21; con 15, en 2; con 18, en ninguna, ni con el nivel base 11. Con dionea, 40 de 40 con cualquiera de esos daños.
 - **El prototipo lo escondía:** se midió con un solo bot, el de tres columnas. Quien aguanta mejor sin ella monta menos y antes. Por eso la prueba lleva los dos.
 - **El paraguas aún no decide nada en las rondas:** las dioneas derriban casi todo antes de que suelte. Está para Slammer (T-123).
-- **Con Slammer será más difícil y más largo:** esta tabla no se compara con la de arriba, que lo lleva. Hay que repetirla en T-123.
+- **Con Slammer será más difícil y más largo:** esta tabla no se compara con la de arriba, que lo lleva. Repetida en T-123, abajo.
 - **Nunca se llega al tope de 60 enemigos:** la ronda 4, con todas sus copias, son 40.
+
+## Simulación con Slammer (T-123, 2 ene 2027)
+
+`src/game/sim/slammer.sim.ts`, con el jefe del juego: 105.000 de vida y la dionea a un tercio mientras vuela (SM-16). El mismo bot, que ahora cubre antes de la ronda 5, primero las dioneas y luego lo que más vale. 60 partidas por caso.
+
+| Prueba | Nivel base | Ganadas | Pelea con él | Rebota y aplasta, por partida | Duración |
+|---|---|---|---|---|---|
+| Con las dos piezas | 9 | 0 (caen en la 3 y la 4) | | | |
+| Con las dos piezas | 10 | 60 | 69 s (49 a 101) | 3,7 y 2,6 | 7,4 min, y la que más, 8,1 |
+| **Con las dos piezas** | **11 (la referencia)** | **60** | **61 s (41 a 92)** | 3,8 y 1,6 | 7,2 min, y la que más, 7,8 |
+| Con las dos piezas | 12 | 60 | 55 s | 2,8 y 2,4 | 7,1 min |
+| Con las dos piezas | 13 | 60 | 36 s | 2,2 y 0,9 | 6,7 min |
+| Sin dionea | 10 y 11 | 0 y 0 | | | |
+| Sin dionea, con dos columnas | 10 y 11 | 0 y 1 | | | |
+| Sin paraguas | 10 y 11 | 0 y 0 | | | |
+| Con un paraguas que protege y no lo tumba | 10 | 55 | 115 s | 9,2 y 4,6 | 8,2 min |
+| Con un paraguas que protege y no lo tumba | 11 | 60 | 144 s | 12,7 y 4,9 | 8,6 min |
+
+- **Cumple con el 9, el 11 y la duración.** Con el 10 se gana más de lo pedido: las 60, y se pedían de 42 a 54.
+- **Las dos piezas hacen falta.** Sin dionea o sin paraguas no se gana.
+- **Por qué un tercio (SM-16).** Con 130.000 de vida y la dionea entera, las dos dioneas lo vencían solas en un minuto: daba casi igual tumbarlo (54 s, y 69 sin tumbarlo) y sin paraguas se ganaban 11 de 60. Más vida o más refuerzos solo alargaban la pelea.
+- **Aguantar sin tumbarlo no hace perder,** como sí pasaba en el prototipo. Cuesta más del doble de tiempo con el 11, y con el 10, 1,7 veces más y alguna derrota. Carmine lo acepta así.
 
 ## Riesgos de diseño
 
@@ -219,6 +244,10 @@ Guion en T-125. Vuelven del Invernadero con un paraguas de chapa. Al vencerlo, A
 | SM-03 | Por qué vuelven | Slammer las ha copiado | Carmine |
 | SM-04 | Cuánto corre el Brick | **Cerrada (31 dic 2026):** un 50 % más | **Carmine (31 dic 2026)** |
 | SM-15 | Cuándo regala Boxer sus 200 | **Cerrada (31 dic 2026):** en todas las partidas de este brote | **Carmine (31 dic 2026)** |
+| SM-11 | Su aspecto | **Cerrada (2 ene 2027):** A, el gusano aviador | **Carmine (2 ene 2027)** |
+| SM-16 | Tumbarlo no decidía la partida | **Cerrada (2 ene 2027):** la antiaérea le hace un tercio del daño mientras vuela, y su vida baja de 130.000 a 105.000 | **Carmine (2 ene 2027)** |
+| SM-12 | Los números de Slammer | **Cerrada (1 ene 2027):** los de arriba, PROVISIONAL | **Carmine (1 ene 2027)** |
+| SM-13 | Si se lanza antes de su ronda | **Cerrada (1 ene 2027):** no; en la ronda 4 solo cruza el cielo | **Carmine (1 ene 2027)** |
 | SM-10 | El color de Slammer | **Cerrada (31 dic 2026):** A, Papel carbón | **Carmine (31 dic 2026)** |
 
-Las del panel (PZ-02 a PZ-06), en T-122; las del jefe (SM-11 a SM-13), en T-123; las de la derrota (DO-01 a DO-06), en T-124; el guion (SM-14), en T-125. Las de cada pieza, en su task.
+Las del panel (PZ-02 a PZ-06), en T-122; las de la derrota (DO-01 a DO-06), en T-124; el guion (SM-14), en T-125. Las de cada pieza, en su task.

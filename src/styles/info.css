@@ -56,6 +56,9 @@
 .info-card.tone-sasser { --tone: #ffc24d; --tone-light: #fff0c8; --tone-bg: #3a2f6b; --tone-bg-dark: #191336; --tone-glow: rgba(255, 194, 77, 0.34); }
 /* Blaster (T-110): el rojo de su linea de luz sobre el azul de la noche. */
 .info-card.tone-blaster { --tone: #ff8a5c; --tone-light: #ffe3d2; --tone-bg: #24346f; --tone-bg-dark: #111a3f; --tone-glow: rgba(255, 138, 92, 0.32); }
+/* Slammer (T-123): el amarillo de su piel sobre el morado de la tarde; sus copias, palidas. */
+.info-card.tone-slammer { --tone: #ffd22e; --tone-light: #fff6d8; --tone-bg: #3f2150; --tone-bg-dark: #210f2c; --tone-glow: rgba(255, 210, 46, 0.34); }
+.info-card.tone-slammerCopy { --tone: #b6a2e4; --tone-light: #f1eaff; --tone-bg: #33264f; --tone-bg-dark: #1a1230; --tone-glow: rgba(182, 162, 228, 0.3); }
 .info-card.tone-melissa { --tone: #ffd23f; --tone-light: #fff6c0; --tone-bg: #4a3214; --tone-bg-dark: #2a1a08; --tone-glow: rgba(255, 210, 63, 0.32); }
 
 /* La foto: una polaroid algo torcida con un trozo de cinta, que cae en su sitio. */

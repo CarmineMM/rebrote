@@ -2,10 +2,10 @@
  * Combate como simulacion pura por pasos (ADR-0008). `stepCombat` avanza la partida un trozo de tiempo
  * y cuenta lo que paso; la escena solo pinta el estado y anima los eventos. Todo en casillas y milisegundos.
  */
-import { BOARD, BRAIN, CLONE, CREEPER, ELK_CLONER, ENEMIES, HOP, ICE, MICHELANGELO, MINE, MORRIS, SHOOTER, STEALTH, UMBRELLA, VERSE } from '../config/balance';
+import { BOARD, BRAIN, CREEPER, ELK_CLONER, ENEMIES, HOP, ICE, MICHELANGELO, MINE, MORRIS, SHOOTER, STEALTH, UMBRELLA, VERSE } from '../config/balance';
 import type { Cell } from './board';
-import type { MatchState, Mine, Sown } from './match';
-import { fireRateMultiplier, impactMultiplier, type MineElement, type Shooter } from './plants';
+import type { MatchState, Sown } from './match';
+import { fireRateMultiplier, impactMultiplier, type Shooter } from './plants';
 import {
   enemyDamage,
   enemyFront,
@@ -24,10 +24,12 @@ import { boltPierces, boltReach, createBolt, crossbowStats, movedBolt, type Bolt
 import { fireJets, flyJets } from './antiair';
 import { flyPods, launchPods } from './pods';
 import { sownMaxHp } from './sownHp';
+import { blastGrenade, distanceToCell, explode } from './blasts';
 import { bittenColumn, firstSownInPath, hopLanding, isShield, rangedColumn, waveReach } from './lanePath';
 import { seedDamage, takeCover } from './cover';
 import { stepSnipe } from './snipe';
-import { fallPayloads, fullLoad, stepFlyer, type Payload } from './flyers';
+import { diveOf, isDiveEnraged, stepDive, type Dive } from './diveFight';
+import { fallPayloads, fullLoad, isAloft, stepFlyer, type Payload } from './flyers';
 import { isAirborne, isOutOfReach } from './reach';
 import { rollWheels, wearCaltrops } from './devices';
 import { burnFirecrackers } from './firecracker';
@@ -50,11 +52,12 @@ import { shelterIn } from './mounts';
 import { isNapping, wearNap } from './nap';
 import { troopVariant } from './variants';
 import { applyEffect, immunitiesOf, type StatusEffect } from './immunity';
-import { bulletEffect, mineBlast, type Burn, type BulletEffect, type Slow } from './infusion';
+import { bulletEffect, type Burn, type BulletEffect, type Slow } from './infusion';
 
 export { bulletEffect, mineBlast, refreshBurn, refreshSlow, type Burn, type BulletEffect, type Slow } from './infusion';
 
 export * from './enemyStats';
+export { blastRevealMs, distanceToCell, grenadeReaches } from './blasts';
 export { hopLanding, isShield, waveReach } from './lanePath';
 export { isAirborne, isBuried, isOutOfReach } from './reach';
 export { nextOverload, overloadCount, overloadFill, overloadHaste } from './overload';
@@ -173,6 +176,8 @@ export interface Enemy {
   readonly doorFight: DoorFight | null;
   /** Blaster (T-110): su turno en las azoteas, desde que sale. Null en los demas. */
   readonly roof: RoofFight | null;
+  /** Slammer y sus copias (T-123): su turno de picados, desde que salen. Null en los demas. */
+  readonly dive: Dive | null;
   /** Ya se levanto en un reinicio de Sasser (T-100): la siguiente vez que caiga es para siempre y no paga. */
   readonly risen: boolean;
 }
@@ -308,7 +313,7 @@ export function newEnemy(
   // Un jefe que espera en el tablero y sale sin pasar por dormido (en pruebas, o si su ronda llega sin el) sale ya despierto.
   const statue = sleepsOnBoard(kind) ? awakeStatue(kind, enemyMaxHp(kind), 0, { lane, col: Math.max(0, Math.min(BOARD.columns - 1, Math.floor(x))) }) : null;
   const smelter = smelts(kind) ? newSmelter(lane, x) : null;
-  return { id, kind, lane, x, hp, attackMs: null, aim: null, load: fullLoad(kind), burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null, doorFight: null, roof: null, risen: false };
+  return { id, kind, lane, x, hp, attackMs: null, aim: null, load: fullLoad(kind), burn: null, slow: null, resisted: [], haste, level, jump: null, jumpsUsed: 0, clone, recital, hop, revealMs, variant, retreat: null, statue, smelter, guard: null, doorFight: null, roof: null, dive: diveOf(kind, id, lane, x), risen: false };
 }
 
 /** ¿Avanza a saltos (T-038, `HOP.kinds`)? El Skipper y Brain (T-039). */
@@ -381,14 +386,6 @@ export function spawnEnemy(
 }
 
 /**
- * ¿Le alcanza la explosion de la granada (T-021)? Si esta vivo, en el suelo (a Creeper en el aire no, como a las minas, ni a
- * Morris bajo tierra) y a su alcance (`radius`, el de su nivel) o menos del centro de su casilla, en cualquier carril.
- */
-export function grenadeReaches(grenade: Pick<Grenade, 'cell' | 'radius'>, enemy: Enemy): boolean {
-  return enemy.hp > 0 && !isOutOfReach(enemy) && distanceToCell(enemy, grenade.cell) <= grenade.radius;
-}
-
-/**
  * Su vida llena: la de su tipo y nivel, y si es una copia; la estatua de Michelangelo (T-056), la suya de ahora, que crece cada
  * vez que se vacia dormida.
  */
@@ -409,12 +406,12 @@ export function statueSleepHp(kind: SleeperKind = 'michelangelo'): number {
 /**
  * Fase 2 de un jefe. Creeper (T-008): con la mitad de la vida o menos salta mas a menudo, avisa menos y deja mas copias.
  * Brain (T-039, BR-06): con la mitad o menos descansa menos entre saltos. Nimda (T-094), a pie, sin puertas. Sasser (T-101), con un tercio
- * o menos, cuenta mas a menudo. Blaster (T-110), igual, apunta a dos.
+ * o menos, cuenta mas a menudo. Blaster (T-110), igual, apunta a dos, y Slammer (T-123) se lanza antes.
  */
 export function isEnraged(enemy: Pick<Enemy, 'kind' | 'hp' | 'level' | 'clone'> & { readonly doorFight?: DoorFight | null }): boolean {
   if (enemy.kind === 'creeper') return hpFraction(enemy) <= CREEPER.enragedBelow;
   if (enemy.kind === 'brain') return hpFraction(enemy) <= BRAIN.enragedBelow;
-  return isSmelterEnraged(enemy) || isTideEnraged(enemy) || isAfoot(enemy) || isRebootEnraged(enemy) || isRoofEnraged(enemy);
+  return isSmelterEnraged(enemy) || isTideEnraged(enemy) || isAfoot(enemy) || isRebootEnraged(enemy) || isRoofEnraged(enemy) || isDiveEnraged(enemy);
 }
 
 /** Umbrales de salto (`CREEPER.jumpAt`) que ya cruzo con la vida que le queda. */
@@ -513,11 +510,12 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   const launched: Spit[] = [];
   const sung: Verse[] = [];
   const dropped: Payload[] = [];
+  const diveCopies = state.enemies.filter((e) => e.kind === 'slammerCopy').length;
   for (const enemy of state.enemies) {
     const stats = ENEMIES[enemy.kind];
     const e: Mutable<Enemy> = { ...enemy };
-    // Entre puerta y puerta (Nimda, T-094) y tras la cornisa (Blaster, T-110) la quemadura se para, y sigue al volver a asomarse.
-    if (e.burn && !isBehindDoor(e) && !isBehindRoof(e)) {
+    // Entre puerta y puerta (Nimda, T-094), tras la cornisa (Blaster, T-110) y arriba (Slammer, T-123) la quemadura se para, y sigue al volver.
+    if (e.burn && !isBehindDoor(e) && !isBehindRoof(e) && !isAloft(e)) {
       // Solo arde el tiempo que le queda a la quemadura, aunque el paso sea mas largo.
       e.hp -= (e.burn.dps * Math.min(dtMs, e.burn.ms)) / 1000;
       e.burn = e.burn.ms > dtMs ? { ...e.burn, ms: e.burn.ms - dtMs } : null;
@@ -542,6 +540,12 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
         continue;
       }
       enemies.push(e);
+      continue;
+    }
+    // Slammer y sus copias (T-123): vueltas, picado y suelo, a tiempo fijo. La copia que da en un paraguas se rompe.
+    if (e.dive) {
+      if (stepDive(e, { plants, upgrades: state.upgrades, copies: diveCopies, born: copies, dtMs, events, newId, random })) enemies.push(e);
+      else fall(e);
       continue;
     }
     // Lo que avanza respecto a su tipo: su acelerado (con la marea baja, no: T-089) y, encendida, la sobrecarga (T-042). Muerde igual.
@@ -775,7 +779,7 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
   }
 
   // La traca de Ada (T-120): arriba al reventar, abajo al caer las chispas. La que vuela y se espanta sale de `enemies`.
-  const firecrackers = burnFirecrackers(state.firecrackers, enemies, dtMs, events, fall);
+  const firecrackers = burnFirecrackers(state.firecrackers, plants, enemies, dtMs, events, fall);
 
   // Balas: dan al primer enemigo que encuentran en su carril o desaparecen al salir del tablero.
   const bullets: Bullet[] = [];
@@ -897,78 +901,6 @@ function substep(state: MatchState, dtMs: number, events: CombatEvent[], random:
 export function chewPace(kind: EnemyKind): number | null {
   if (kind === 'morris') return MORRIS.chewPace;
   return kind === 'michelangelo' ? MICHELANGELO.chewPace : null;
-}
-
-/**
- * Lo que una explosion descubre a Brain (T-039, BR-04): una mina de fuego o la granada (`null`), `BRAIN.revealMinMs`; la de
- * hielo, lo que lo frena (`ICE.blastSlowMs`), y nunca menos.
- */
-export function blastRevealMs(element: MineElement | null): number {
-  return element === 'ice' ? Math.max(BRAIN.revealMinMs, ICE.blastSlowMs) : BRAIN.revealMinMs;
-}
-
-/** Apunta que la explosion alcanzo a `e` y lo que lo descubre (`blastRevealMs`), quedandose con lo mas largo del paso. */
-function markBlasted(blasted: Map<number, number>, e: Enemy, ms: number): void {
-  blasted.set(e.id, Math.max(blasted.get(e.id) ?? 0, ms));
-}
-
-/**
- * La granada (T-021) explota: alcanza a todos los enemigos vivos de su radio (`grenadeReaches`), en cualquier carril y
- * tambien a los jefes (O-06), con el dano de su nivel (en el 1, el de la mina de fuego). Las plantas no reciben nada. De los copiones que tumba,
- * solo los primeros `CLONE.maxPerBlast` dejan copia, como con una mina. A Brain oculto lo descubre (T-039).
- */
-function blastGrenade(
-  grenade: Grenade,
-  enemies: Array<Mutable<Enemy>>,
-  events: CombatEvent[],
-  fall: (e: Enemy, mayClone: boolean) => void,
-  blasted: Map<number, number>,
-): void {
-  const hit = enemies.filter((e) => grenadeReaches(grenade, e));
-  events.push({ type: 'grenadeExploded', grenadeId: grenade.id, cell: grenade.cell, enemyIds: hit.map((e) => e.id) });
-  let clones = 0;
-  for (const e of hit) {
-    markBlasted(blasted, e, blastRevealMs(null));
-    e.hp -= grenade.damage;
-    if (e.hp > 0) continue;
-    const mayClone = leavesClone(e) && clones < CLONE.maxPerBlast;
-    if (mayClone) clones++;
-    fall(e, mayClone);
-  }
-}
-
-/** Distancia del centro del enemigo al centro de la casilla, en casillas. Cuenta tambien en otros carriles. */
-export function distanceToCell(enemy: Enemy, cell: Cell): number {
-  return Math.hypot(enemy.x - (cell.col + 0.5), enemy.lane - cell.lane);
-}
-
-/**
- * La mina explota: alcanza a todos los enemigos vivos de su radio, en cualquier carril, con lo que hace la de su
- * elemento (`mineBlast`): la de fuego dana y la de hielo frena. De los copiones que tumba, solo los primeros
- * `CLONE.maxPerBlast` dejan copia (T-025): una mina no llena el carril de copias. A Brain oculto lo descubre (T-039).
- */
-function explode(
-  mine: Mine,
-  cell: Cell,
-  enemies: Array<Mutable<Enemy>>,
-  events: CombatEvent[],
-  fall: (e: Enemy, mayClone: boolean) => void,
-  blasted: Map<number, number>,
-  immuneTo: readonly StatusEffect[],
-): void {
-  const hit = enemies.filter((e) => e.hp > 0 && !isOutOfReach(e) && distanceToCell(e, cell) <= MINE.blastRadius);
-  const { damage, slow } = mineBlast(mine.element);
-  events.push({ type: 'mineExploded', cell, element: mine.element, enemyIds: hit.map((e) => e.id) });
-  let clones = 0;
-  for (const e of hit) {
-    markBlasted(blasted, e, blastRevealMs(mine.element));
-    e.hp -= damage;
-    if (slow) applyEffect(e, { element: 'ice', slow }, 1, immuneTo, events);
-    if (e.hp > 0) continue;
-    const mayClone = leavesClone(e) && clones < CLONE.maxPerBlast;
-    if (mayClone) clones++;
-    fall(e, mayClone);
-  }
 }
 
 /**

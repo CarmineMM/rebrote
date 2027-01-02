@@ -609,10 +609,10 @@ describe('la llegada a la torre y la torre vacia (T-096)', () => {
     expect(storiesAt({ kind: 'greenhouse', defeated: won }, before)).toEqual([]);
   });
 
-  it('el aviso de beta ya no sale con ella: el ultimo brote terminado es el 11 (T-110), y tras vencer a Blaster sale, cuando no haya nada delante', () => {
-    expect(lastOutbreak()).toBe('blaster');
+  it('el aviso de beta ya no sale con ella: el ultimo brote terminado es el 12 (T-123), y tras vencer a Slammer sale, cuando no haya nada delante', () => {
+    expect(lastOutbreak()).toBe('slammer');
     expect(betaNoticeDue({ kind: 'victory', outbreak: 'nimda' }, [...won, 'nimda'], null)).toBe(false);
-    expect(betaNoticeDue({ kind: 'victory', outbreak: 'blaster' }, [...won, 'nimda', 'sasser', 'blaster'], null)).toBe(true);
+    expect(betaNoticeDue({ kind: 'victory', outbreak: 'slammer' }, [...won, 'nimda', 'sasser', 'blaster', 'slammer'], null)).toBe(true);
     expect(betaNoticeShows(true, true, true)).toBe(false);
     expect(betaNoticeShows(true, false, true)).toBe(true);
   });

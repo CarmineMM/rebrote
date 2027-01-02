@@ -4,6 +4,7 @@
  * propuestas pintadas, un jefe sin partida alrededor (`makeBoss`) y su vista (`bossView`). Separado en T-065. Solo con
  * `npm run dev`; sus textos van en espanol sin `src/i18n/`.
  */
+import { SlammerView } from '../game/view/slammer/slammerView';
 import * as Phaser from 'phaser';
 import { createMatch } from '../game/core/match';
 import { hopGait, spawnEnemy, statueSleepHp, type BossKind, type Enemy } from '../game/core/combat';
@@ -81,6 +82,9 @@ export type BossAction =
   | 'peek'
   | 'snipe'
   | 'roof'
+  | 'crush'
+  | 'bounce'
+  | 'knock'
   | 'omen'
   | 'die'
   | 'escape'
@@ -222,6 +226,19 @@ export const BOSS_ACTIONS: Record<BossKind, ReadonlyArray<readonly [BossAction, 
     ['talk', 'Hablar'],
     ...ENDINGS,
   ],
+  // Slammer (T-123): da vueltas arriba y se lanza en picado. Aplasta lo que no lleva paraguas, y deja una copia, o rebota y queda mareado.
+  slammer: [
+    ['crush', 'Aplastar una planta'],
+    ['bounce', 'Rebotar en un paraguas'],
+    ['knock', 'Tumbarlo con la traca'],
+    ['hit', 'Golpe'],
+    ['blast', 'Explosión'],
+    ['freeze', 'Hielo'],
+    ['burn', 'Fuego'],
+    ['rage', 'Fase 2'],
+    ['talk', 'Hablar'],
+    ...ENDINGS,
+  ],
 };
 
 /** Lo que hace "Ver todo seguido": cada accion y cuanto se espera despues. */
@@ -236,6 +253,7 @@ export const DEMO: Record<BossKind, ReadonlyArray<readonly [BossAction, number]>
   nimda: [['hit', 700], ['slip', 3200], ['burn', 2200], ['slam', 3400], ['slip', 3200], ['freeze', 2400], ['talk', 2600], ['afoot', 2800], ['walk', 2400], ['bite', 1200], ['bite', 1400], ['hit', 700], ['walk', 600], ['die', 2800], ['omen', 13000], ['cheer', 3000]],
   sasser: [['walk', 2400], ['bite', 1400], ['hit', 700], ['count', 4600], ['cancel', 4800], ['freeze', 2400], ['burn', 2400], ['count', 10_400], ['rage', 2600], ['talk', 2600], ['die', 3000], ['omen', 13_000], ['cheer', 3000]],
   blaster: [['snipe', 6200], ['roof', 2200], ['hit', 700], ['hit', 900], ['peek', 1400], ['peek', 1600], ['freeze', 2400], ['burn', 2400], ['rage', 2600], ['snipe', 6200], ['talk', 2600], ['die', 3400], ['omen', 19_000], ['cheer', 3000]],
+  slammer: [['crush', 3600], ['hit', 900], ['bounce', 2200], ['hit', 500], ['burn', 1900], ['freeze', 3200], ['knock', 6600], ['rage', 2600], ['crush', 3200], ['talk', 2600], ['die', 3600], ['omen', 9_000], ['cheer', 3000]],
   melissa: [['horn', 2800], ['hit', 500], ['hit', 500], ['refill', 1800], ['leap', 3600], ['topple', 3000], ['wake', 3000], ['hopFight', 4200], ['hopFight', 4200], ['burn', 2000], ['talk', 2600], ['die', 2600], ['cheer', 3000]],
 };
 
@@ -248,10 +266,10 @@ export interface BossLabData {
 }
 
 /**
- * Lo que ensena "Aspecto": las propuestas de Blaster (T-110, BL-09), las de Sasser (T-101, SS-10), las de Nimda (T-094, NI-10), las de Code Red (T-089, CE-07), las de Chernobyl (T-080, CH-02), las de Melissa (T-065, ML-01), las de Michelangelo (T-056,
+ * Lo que ensena "Aspecto": las propuestas de Slammer (T-123, SM-11), las de Blaster (T-110, BL-09), las de Sasser (T-101, SS-10), las de Nimda (T-094, NI-10), las de Code Red (T-089, CE-07), las de Chernobyl (T-080, CH-02), las de Melissa (T-065, ML-01), las de Michelangelo (T-056,
  * MI-14), las de Morris (T-042, MR-08) o las de los jefes de antes.
  */
-export type BossLookShow = 'blaster' | 'sasser' | 'nimda' | 'codeRed' | 'chernobyl' | 'melissa' | 'michelangelo' | 'morris' | 'earlier';
+export type BossLookShow = 'slammer' | 'blaster' | 'sasser' | 'nimda' | 'codeRed' | 'chernobyl' | 'melissa' | 'michelangelo' | 'morris' | 'earlier';
 
 /** Camara acercada: cuanto y a donde mira (en pantalla). */
 interface Zoom {
@@ -308,7 +326,7 @@ export function elkLook(hub: ElkHub): KindLook {
   };
 }
 
-export type LabBossView = CreeperView | ElkClonerView | BrainView | MorrisView | MichelangeloView | MelissaView | ChernobylView | CodeRedView | NimdaView | SasserView | BlasterView;
+export type LabBossView = SlammerView | CreeperView | ElkClonerView | BrainView | MorrisView | MichelangeloView | MelissaView | ChernobylView | CodeRedView | NimdaView | SasserView | BlasterView;
 
 export function bossView(
   scene: Phaser.Scene,
@@ -324,6 +342,7 @@ export function bossView(
   chernobyl: ChernobylDesign = CHERNOBYL_DESIGN,
   codeRed: CodeRedDesign = CODE_RED_DESIGN,
 ): LabBossView {
+  if (enemy.kind === 'slammer') return new SlammerView(scene, fx, enemy, emerge);
   if (enemy.kind === 'blaster') return new BlasterView(scene, fx, postOf(enemy));
   if (enemy.kind === 'sasser') return new SasserView(scene, fx, enemy, emerge, delayMs);
   if (enemy.kind === 'nimda') return new NimdaView(scene, fx, enemy, emerge, delayMs);

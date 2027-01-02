@@ -35,6 +35,7 @@ interface CatalogSound {
 
 /** Los grupos de la pagina, con lo ultimo arriba. Un efecto que no este en ninguno sale en "Otros" (`groups`). */
 const GROUPS: Array<{ title: string; ids: SfxId[] }> = [
+  { title: 'Slammer, el Relámpago (T-123)', ids: ['slammerDive', 'slammerCrush', 'slammerHit', 'slammerBounce', 'slammerRise', 'slammerPass', 'slammerRage', 'slammerTalk', 'slammerDefeated'] },
   { title: 'La dionea, la antiaérea (T-118)', ids: ['thornShot', 'thornHit', 'dropperFall'] },
   { title: 'El paraguas de Ada (T-119)', ids: ['umbrellaOpen', 'umbrellaHit', 'umbrellaBreak'] },
   { title: 'El Tirachinas en la mesa (T-113)', ids: ['clothFall', 'forkUpgrade', 'vineUpgrade'] },
