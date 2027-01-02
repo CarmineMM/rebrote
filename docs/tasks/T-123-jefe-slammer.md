@@ -90,6 +90,8 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 - [x] `npm test` y `npm run build` pasan. Cabeceras y `npm run mapa` (regla 18).
 - [x] Versión subida (regla 12: un jefe nuevo es versión menor) y línea nueva en `CHANGELOG.md`.
 
+**Sonidos elegidos por Carmine (2 ene 2027, 0.49.1):** la primera alternativa de `slammerPass` y, de paso, la de `dropperFall`. Los demás se quedan como están.
+
 ### Cómo se ha leído lo que no estaba escrito
 
 - **Los 8,5 s** van de levantarse a caer, con la sombra dentro. El tiempo en el suelo no cuenta. La furia cambia el ritmo desde la siguiente vez que se levanta.

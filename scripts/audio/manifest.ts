@@ -671,16 +671,11 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   dropperFall: {
-    about: 'Cae Dropper (T-118): el pop, las alas que se paran y las tuercas de su saco por el suelo',
-    pick: [
-      sfxr('pixelPop', { gainDb: -5 }),
-      sfxr('buzz', { rate: 0.5, lengthMs: 420, fadeOutMs: 340, lowpassHz: 1200, gainDb: -8 }),
-      impact('impactMetal_light_001', { delayMs: 220, rate: 0.9, gainDb: -3 }),
-      impact('impactMetal_light_003', { delayMs: 310, rate: 1.1, gainDb: -6 }),
-      impact('impactMetal_light_002', { delayMs: 420, rate: 1.25, gainDb: -9 }),
-    ],
+    about: 'Cae Dropper (T-118): el pop, un silbido que baja y la lata de su saco contra el suelo',
+    // Elegido por Carmine (2 ene 2027).
+    pick: [sfxr('pixelPop', { gainDb: -5 }), sfxr('fallWhistle', { delayMs: 30, rate: 1.2, gainDb: -12 }), impact('impactTin_medium_002', { delayMs: 260, gainDb: -3 }), impact('impactTin_medium_004', { delayMs: 380, rate: 1.2, gainDb: -8 })],
     alternatives: [
-      [sfxr('pixelPop', { gainDb: -5 }), sfxr('fallWhistle', { delayMs: 30, rate: 1.2, gainDb: -12 }), impact('impactTin_medium_002', { delayMs: 260, gainDb: -3 }), impact('impactTin_medium_004', { delayMs: 380, rate: 1.2, gainDb: -8 })],
+      [sfxr('pixelPop', { gainDb: -5 }), sfxr('buzz', { rate: 0.5, lengthMs: 420, fadeOutMs: 340, lowpassHz: 1200, gainDb: -8 }), impact('impactMetal_light_001', { delayMs: 220, rate: 0.9, gainDb: -3 }), impact('impactMetal_light_003', { delayMs: 310, rate: 1.1, gainDb: -6 }), impact('impactMetal_light_002', { delayMs: 420, rate: 1.25, gainDb: -9 })],
       [sfxr('pixelPop', { gainDb: -5 }), rpg('handleCoins', { delayMs: 200, rate: 0.7, lengthMs: 520, fadeOutMs: 300, lowpassHz: 3400 })],
     ],
   },
@@ -1274,14 +1269,12 @@ export const MANIFEST: Readonly<Record<SfxId, SoundEntry>> = {
     ],
   },
   slammerPass: {
-    about: 'Slammer cruza el cielo en la ronda en que se prepara (T-123): un zumbido que llega, pasa y se va',
+    about: 'Slammer cruza el cielo en la ronda en que se prepara (T-123): un silbido que baja y el aire que mueve al pasar',
     // Dura lo que la pasada (`SLAMMER.passes.crossMs`).
-    pick: [
-      sfxr('buzz', { rate: 1.5, lengthMs: 640, fadeInMs: 360, fadeOutMs: 180, lowpassHz: 2800, gainDb: -2 }),
-      sfxr('buzz', { rate: 1.05, delayMs: 560, lengthMs: 640, fadeInMs: 60, fadeOutMs: 460, lowpassHz: 2000, gainDb: -3 }),
-    ],
+    // Elegido por Carmine (2 ene 2027).
+    pick: [sfxr('fallWhistle', { rate: 0.8, gainDb: -3 }), rpg('cloth3', { rate: 1.2, delayMs: 360, lengthMs: 320, fadeOutMs: 180, gainDb: -4 })],
     alternatives: [
-      [sfxr('fallWhistle', { rate: 0.8, gainDb: -3 }), rpg('cloth3', { rate: 1.2, delayMs: 360, lengthMs: 320, fadeOutMs: 180, gainDb: -4 })],
+      [sfxr('buzz', { rate: 1.5, lengthMs: 640, fadeInMs: 360, fadeOutMs: 180, lowpassHz: 2800, gainDb: -2 }), sfxr('buzz', { rate: 1.05, delayMs: 560, lengthMs: 640, fadeInMs: 60, fadeOutMs: 460, lowpassHz: 2000, gainDb: -3 })],
       [digital('phaserDown2', { rate: 0.7, lengthMs: 1_000, fadeInMs: 200, fadeOutMs: 500, gainDb: -7, lowpassHz: 2600 })],
     ],
   },

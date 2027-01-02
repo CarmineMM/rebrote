@@ -2705,7 +2705,7 @@
     },
     {
       "id": "dropperFall",
-      "about": "Cae Dropper (T-118): el pop, las alas que se paran y las tuercas de su saco por el suelo",
+      "about": "Cae Dropper (T-118): el pop, un silbido que baja y la lata de su saco contra el suelo",
       "spec": {
         "bus": "world",
         "volume": 0.5,
@@ -2718,23 +2718,23 @@
       "pick": [
         {
           "url": "audio/dropperFall",
-          "source": "jsfxr: receta `pixelPop` (-5 dB) + jsfxr: receta `buzz` (recortado 0-420 ms, velocidad 0.5, sin agudos por encima de 1200 Hz, -8 dB) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (velocidad 0.9, -3 dB, +220 ms) + Kenney Impact Sounds: `impactMetal_light_003.ogg` (velocidad 1.1, -6 dB, +310 ms) + Kenney Impact Sounds: `impactMetal_light_002.ogg` (velocidad 1.25, -9 dB, +420 ms)",
-          "seconds": 0.615
+          "source": "jsfxr: receta `pixelPop` (-5 dB) + jsfxr: receta `fallWhistle` (velocidad 1.2, -12 dB, +30 ms) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (-3 dB, +260 ms) + Kenney Impact Sounds: `impactTin_medium_004.ogg` (velocidad 1.2, -8 dB, +380 ms)",
+          "seconds": 0.965
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/dropperFall/1",
-          "source": "jsfxr: receta `pixelPop` (-5 dB) + jsfxr: receta `fallWhistle` (velocidad 1.2, -12 dB, +30 ms) + Kenney Impact Sounds: `impactTin_medium_002.ogg` (-3 dB, +260 ms) + Kenney Impact Sounds: `impactTin_medium_004.ogg` (velocidad 1.2, -8 dB, +380 ms)",
-          "seconds": 0.965,
+          "source": "jsfxr: receta `pixelPop` (-5 dB) + jsfxr: receta `buzz` (recortado 0-420 ms, velocidad 0.5, sin agudos por encima de 1200 Hz, -8 dB) + Kenney Impact Sounds: `impactMetal_light_001.ogg` (velocidad 0.9, -3 dB, +220 ms) + Kenney Impact Sounds: `impactMetal_light_003.ogg` (velocidad 1.1, -6 dB, +310 ms) + Kenney Impact Sounds: `impactMetal_light_002.ogg` (velocidad 1.25, -9 dB, +420 ms)",
+          "seconds": 0.615,
           "recipes": [
             {
               "name": "pixelPop",
               "code": "11111BFZ5ubeaLKrbyeLhTNmAys76iHMQEJ5xMU8QWT3SMRZzG9N1mZN1hN3ef1KJy2YStPNmioMSGaKogbYGQ93H6wctYjbySCfbEGxJYKmBvddVAWVVN3R"
             },
             {
-              "name": "fallWhistle",
-              "code": "6GynYVDwWH8v4o4Rm7pJRoLLHqYKxuCEvudh6hMhqWFJKuQGypcj2PKdWNNxhC8xuUArk7caSyNhWKzs5ac7DP4khhg8nCMjtfdRYX5nSyipA1SKE6o9R3LC7"
+              "name": "buzz",
+              "code": "39WX2AkLNPqxE14722oYrf8vvG8RiX1z1Pkn4HBjhUJa2KXkjqC21AE4r2DV2kMr9ixqMa2x5K77tbXyFFm8WRTm8LA2xL6yFewRSHoGAPqDpYkLGuths6o4s"
             }
           ]
         },
@@ -5599,7 +5599,7 @@
     },
     {
       "id": "slammerPass",
-      "about": "Slammer cruza el cielo en la ronda en que se prepara (T-123): un zumbido que llega, pasa y se va",
+      "about": "Slammer cruza el cielo en la ronda en que se prepara (T-123): un silbido que baja y el aire que mueve al pasar",
       "spec": {
         "bus": "world",
         "volume": 0.7,
@@ -5612,19 +5612,23 @@
       "pick": [
         {
           "url": "audio/slammerPass",
-          "source": "jsfxr: receta `buzz` (recortado 0-640 ms, velocidad 1.5, sin agudos por encima de 2800 Hz, -2 dB) + jsfxr: receta `buzz` (recortado 0-640 ms, velocidad 1.05, sin agudos por encima de 2000 Hz, -3 dB, +560 ms)",
-          "seconds": 0.85
+          "source": "jsfxr: receta `fallWhistle` (velocidad 0.8, -3 dB) + Kenney RPG Audio: `cloth3.ogg` (recortado 0-320 ms, velocidad 1.2, -4 dB, +360 ms)",
+          "seconds": 1.406
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/slammerPass/1",
-          "source": "jsfxr: receta `fallWhistle` (velocidad 0.8, -3 dB) + Kenney RPG Audio: `cloth3.ogg` (recortado 0-320 ms, velocidad 1.2, -4 dB, +360 ms)",
-          "seconds": 1.406,
+          "source": "jsfxr: receta `buzz` (recortado 0-640 ms, velocidad 1.5, sin agudos por encima de 2800 Hz, -2 dB) + jsfxr: receta `buzz` (recortado 0-640 ms, velocidad 1.05, sin agudos por encima de 2000 Hz, -3 dB, +560 ms)",
+          "seconds": 0.85,
           "recipes": [
             {
-              "name": "fallWhistle",
-              "code": "6GynYVDwWH8v4o4Rm7pJRoLLHqYKxuCEvudh6hMhqWFJKuQGypcj2PKdWNNxhC8xuUArk7caSyNhWKzs5ac7DP4khhg8nCMjtfdRYX5nSyipA1SKE6o9R3LC7"
+              "name": "buzz",
+              "code": "39WX2AkLNPqxE14722oYrf8vvG8RiX1z1Pkn4HBjhUJa2KXkjqC21AE4r2DV2kMr9ixqMa2x5K77tbXyFFm8WRTm8LA2xL6yFewRSHoGAPqDpYkLGuths6o4s"
+            },
+            {
+              "name": "buzz",
+              "code": "39WX2AkLNPqxE14722oYrf8vvG8RiX1z1Pkn4HBjhUJa2KXkjqC21AE4r2DV2kMr9ixqMa2x5K77tbXyFFm8WRTm8LA2xL6yFewRSHoGAPqDpYkLGuths6o4s"
             }
           ]
         },

@@ -2,7 +2,7 @@
  * Lo que suena con la antiaerea (T-118), sin Phaser ni Web Audio: `jetCue`, al lanzar el tiro y al dar, lo pide `combatCues` (`cues.ts`).
  *
  * Sembrarla suena como cualquier planta. El tiro que se queda sin blanco no suena: no ha dado a nada. Lo que tumba suena a lo suyo: Dropper,
- * a sus tuercas por el suelo (`dropperFall`).
+ * a la lata de su saco contra el suelo (`dropperFall`).
  */
 import type { SfxId } from '../config/audio';
 import { BOARD } from '../config/balance';
