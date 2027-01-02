@@ -10,8 +10,8 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { shopCue } from '../game/audio/cues';
 import { slingshotUpgradeCue, unveilCue } from '../game/audio/cuesSlingshot';
 import { sfx } from '../game/audio/sfx';
-import { RESEARCH } from '../game/config/balance';
-import type { barredIn } from '../game/core/outbreakKit';
+import { RESEARCH, SLINGSHOT } from '../game/config/balance';
+import { returnedCards, type barredIn } from '../game/core/outbreakKit';
 import { outbreakNumber } from '../game/core/outbreaks';
 import { researchBlocker, type ResearchId } from '../game/core/research';
 import { slingshotStats } from '../game/core/slingshot';
@@ -19,7 +19,7 @@ import { SLINGSHOT_UPGRADE_IDS, nextSlingshotStep, ownsSlingshot, slingshotCurre
 import { upgradeLevel, upgradeStep, upgradeSteps, type SlingshotUpgradeId, type Upgrades } from '../game/core/workshop';
 import type { Progress } from '../game/progress';
 import { reducedMotion } from '../game/reducedMotion';
-import { formatNumber, formatSeconds, type Dictionary } from '../i18n';
+import { formatNumber, formatPercent, formatSeconds, type Dictionary } from '../i18n';
 import { StepCogs } from './AdaWorkshop';
 import { bossName } from './outbreakName';
 import { BuyButton, CheerText, LevelLeaves, type Cheer } from './PattyLab';
@@ -105,6 +105,8 @@ export function SlingshotSheet({ index, progress, photo, unveil, away, onResearc
   const blocker = researchBlocker(progress, 'slingshot');
   const maxed = SLINGSHOT_UPGRADE_IDS.every((id) => nextSlingshotStep(progress.upgrades, id) === null);
   const name = t.hud.cardNames.slingshot;
+  // Lo que vuela no se nombra hasta vencer a quien lo trae (T-126): hasta entonces, lo de `away`.
+  const airborne = returnedCards(progress.defeated, ['slingshot']).length > 0;
 
   const make = () => {
     if (blocker !== null || !onResearch('slingshot')) return;
@@ -129,6 +131,7 @@ export function SlingshotSheet({ index, progress, photo, unveil, away, onResearc
         <h3 className="rtable-name">{name}</h3>
         <p className="rtable-about">{words.about}</p>
         {!owned && <p className="rtable-effect">{words.stats(valueOf('fork', progress.baseLevel, {}), valueOf('vine', progress.baseLevel, {}))}</p>}
+        {airborne && <p className="rtable-grows">{words.air(formatPercent(SLINGSHOT.airShare))}</p>}
         <p className="rtable-limit">{words.limit}</p>
         <p className="rtable-grows">{words.grows}</p>
         {away && <p className="rtable-away">{words.away[away.stage](t.outbreak.number(outbreakNumber(away.outbreak)), bossName(t, away.outbreak))}</p>}

@@ -7,8 +7,9 @@ import { setLanguage } from '../../i18n';
 import { createCrossbow } from '../core/gadgets';
 import { fullThrottleAt } from '../core/throttle';
 import { createAntiair } from '../core/antiair';
+import { createSlingshot } from '../core/slingshot';
 import { napped } from '../core/nap';
-import { antiairInfo, caltropsInfo, crossbowInfo, enemyInfo, formatNumber, mineInfo, shooterInfo, wallInfo } from './entityInfo';
+import { antiairInfo, caltropsInfo, crossbowInfo, enemyInfo, formatNumber, mineInfo, shooterInfo, slingshotInfo, wallInfo } from './entityInfo';
 
 const cell = { lane: 2, col: 3 };
 const shooter = (over: Partial<Shooter> = {}): Shooter => ({ ...createShooter(), ...over });
@@ -436,5 +437,16 @@ describe('ficha de la dionea (T-118)', () => {
   it('recien conseguida no lleva pastillas; dormida, en femenino', () => {
     expect(antiairInfo(createAntiair(), cell).tags).toEqual([]);
     expect(antiairInfo(napped(createAntiair()), cell).tags[0].text).toMatch(/dormida/i);
+  });
+});
+
+describe('ficha del Tirachinas contra lo que vuela (T-126)', () => {
+  const air = (element: 'fire' | 'ice' | null, flyers = true) => stat(slingshotInfo({ ...createSlingshot(10), element }, cell, { fork: 5, vine: 5 }, [], null, flyers), 'A lo que vuela');
+
+  it('dice lo que le quita, y que el fuego y el hielo no le llegan; donde no vuela nada, ni lo nombra', () => {
+    expect(air(null)).toMatchObject({ value: expect.stringMatching(/ de daño$/), note: 'el 40 % de lo del primero' });
+    expect(air('fire')?.note).toContain('no lo quema');
+    expect(air('ice')?.note).toContain('no lo frena');
+    expect(air(null, false)).toBeUndefined();
   });
 });

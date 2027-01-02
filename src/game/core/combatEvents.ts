@@ -36,7 +36,7 @@ export type CombatEvent =
   | { readonly type: 'boltGone'; readonly boltId: number }
   /** El Tirachinas (T-111) lanza una vaina; ya en `MatchState.pods`. */
   | { readonly type: 'podLaunched'; readonly cell: Cell; readonly pod: Pod }
-  /** La vaina revienta en `at`. `hits`, a quien alcanzo y lo que le quito, su blanco el primero; vacio si ahi ya no habia nadie. */
+  /** La vaina revienta en `at`. `hits`, a quien alcanzo y lo que le quito, su blanco el primero; si el primero volaba (`aloft`), revienta arriba; vacio si ahi ya no habia nadie. */
   | { readonly type: 'podBurst'; readonly podId: number; readonly at: BoardPoint; readonly element: MineElement | null; readonly hits: readonly PodHit[] }
   | { readonly type: 'bite'; readonly enemyId: number; readonly cell: Cell }
   /** Un escupidor escupe (T-007): el escupitajo nace en su centro. */

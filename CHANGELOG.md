@@ -4,6 +4,7 @@ Una línea por task cerrada, lo más nuevo arriba. Cómo se numera: `docs/adr/00
 
 | Versión | Fecha | Task | Qué cambia |
 |---|---|---|---|
+| 0.50.2 | 2 ene 2027 | T-126 | El Tirachinas alcanza a lo que vuela por su carril, con el 40 % de su daño y sin quemarlo ni frenarlo: la vaina sube hasta Dropper, Slammer o sus copias y revienta a su altura. A quien está a mitad de un salto, no. Lo dicen su hoja de la mesa, desde que se vence a Slammer, y su ficha en los brotes donde vuela algo. |
 | 0.50.1 | 2 ene 2027 | T-124 | El sonido de la retirada ante Slammer, elegido por Carmine: cuatro notas de saxo. |
 | 0.50.0 | 2 ene 2027 | T-124 | La derrota obligada ante Slammer: la primera vez llega en la ronda 3, aplasta una planta cada 3 segundos y nada lo alcanza. A los 25 segundos, o a las 6 plantas, Boxer manda recoger y se funde a negro hasta el Invernadero, sin pantalla de derrota y sin ganar ni perder nada. Pasa una vez por jugador; desde ahí, la revancha con la dionea, el paraguas y la traca. |
 | 0.49.1 | 2 ene 2027 | T-123 | Dos sonidos elegidos por Carmine: Slammer cruza el cielo con un silbido que baja y un roce de tela, y Dropper cae con un silbido y un golpe de lata. |

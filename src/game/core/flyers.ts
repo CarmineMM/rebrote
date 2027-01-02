@@ -1,7 +1,7 @@
 /**
  * Las tropas que vuelan (T-117): cruzan su carril por arriba, sueltan sus cargas sobre lo que dispara y se van.
  *
- * Volar no es saltar: quien vuela vive arriba (`flies`), y hoy nada le da (`isOutOfReach`, en `reach.ts`). No quiere cruzar el
+ * Volar no es saltar: quien vuela vive arriba (`flies`), y casi nada le da (`isOutOfReach`, en `reach.ts`). No quiere cruzar el
  * jardin: al soltar la ultima carga o llegar al final se va por arriba, sin quitar vidas ni dar monedas. Asi la ronda nunca se queda
  * esperando a alguien a quien nada alcanza. La carga cae en su casilla, no en la planta: si ahi ya no hay nada, falla.
  */
@@ -9,9 +9,10 @@ import { ENEMIES, FLYERS } from '../config/balance';
 import { isOnBoard, type Cell } from './board';
 import { damageSown, enemyDamage, type Enemy, type EnemyKind } from './combat';
 import type { CombatEvent } from './combatEvents';
-import { isDown, type Dive } from './diveFight';
+import { dives, isDown, type Dive } from './diveFight';
 import type { Sown } from './match';
 import { shelterIn } from './mounts';
+import { outbreakScript, type OutbreakId } from './outbreaks';
 import { firePower } from './snipe';
 import type { Upgrades } from './workshop';
 
@@ -31,10 +32,15 @@ export function flies(kind: EnemyKind): boolean {
 
 /**
  * ¿Esta volando ahora mismo? Lo que vuela siempre (`flies`) y Slammer (T-123) mientras no este en el suelo. Es la pregunta de quien quiere darle: la
- * antiaerea y la traca, si; lo demas, no (`isOutOfReach`).
+ * antiaerea, el Tirachinas (T-126) y la traca, si; lo demas, no (`isOutOfReach`).
  */
 export function isAloft(enemy: Pick<Enemy, 'kind'> & { readonly dive?: Dive | null }): boolean {
   return enemy.dive ? !isDown(enemy) : flies(enemy.kind);
+}
+
+/** ¿Sale en este brote algo que vuela? Entonces la ficha del Tirachinas dice lo que le hace (T-126); en los demas no se nombra. */
+export function hasFlyers(outbreak: OutbreakId): boolean {
+  return outbreakScript(outbreak).rounds.some(({ groups }) => groups.some(({ kind }) => flies(kind) || dives(kind)));
 }
 
 /** Las cargas con que sale una tropa de `kind`, o null si no suelta nada. */

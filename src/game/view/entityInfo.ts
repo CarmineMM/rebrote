@@ -240,9 +240,10 @@ export function crossbowInfo(crossbow: Crossbow, cell: Cell, upgrades: Upgrades 
 
 /**
  * Ficha del Tirachinas (T-111): lo que quita la vaina a su blanco y a los demas de la zona, cada cuanto la lanza y que no alcanza a lo pegado, con
- * las mejoras `upgrades`, su nivel base y lo que lleve infundido: cada vaina deja el efecto entero, sin ir por partes.
+ * las mejoras `upgrades`, su nivel base y lo que lleve infundido: cada vaina deja el efecto entero, sin ir por partes. Con `flyers`, donde sale
+ * algo que vuela (`hasFlyers`), tambien lo que le hace (T-126).
  */
-export function slingshotInfo(sling: Slingshot, cell: Cell, upgrades: Upgrades = NO_UPGRADES, immuneTo: readonly StatusEffect[] = [], throttle: Throttle | null = null): EntityInfoData {
+export function slingshotInfo(sling: Slingshot, cell: Cell, upgrades: Upgrades = NO_UPGRADES, immuneTo: readonly StatusEffect[] = [], throttle: Throttle | null = null, flyers = false): EntityInfoData {
   const t = text().info;
   const { element, level } = sling;
   const base = slingshotStats(level, upgrades);
@@ -251,6 +252,7 @@ export function slingshotInfo(sling: Slingshot, cell: Cell, upgrades: Upgrades =
   const stats: InfoStat[] = [
     { label: t.stats.damage, value: t.stats.toFirst(formatNumber(damage)) },
     { label: t.stats.zone, value: t.stats.zoneValue(formatNumber(SLINGSHOT.blastRadius)), note: t.stats.zoneNote(formatNumber(damage * SLINGSHOT.splashShare)) },
+    ...(flyers ? [{ label: t.slingshot.air, value: t.slingshot.airValue(formatNumber(damage * SLINGSHOT.airShare)), note: t.slingshot.airNote(formatPercent(SLINGSHOT.airShare), element) }] : []),
     { label: t.stats.rate, value: t.stats.every(formatSeconds(base.fireIntervalMs / boostedRate(sling, throttle))) },
     { label: t.stats.range, value: t.stats.rangeFrom(formatNumber(SLINGSHOT.minRange)), note: t.stats.tooClose },
   ];

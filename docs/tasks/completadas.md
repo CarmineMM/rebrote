@@ -128,6 +128,7 @@ Las tasks cerradas, en el orden de su número (T-059, OC-09). Las abiertas está
 | T-122 | [Invernadero] Las piezas de Slammer, puestas y con candado, y el Tirachinas fuera | Completada (1 ene 2027, 0.48.2) | M | T-120 y T-121 | Ninguna (SM-09 y PZ-01 a PZ-06 cerradas) |
 | T-123 | [Brote] El jefe del brote 12: Slammer, el picado | Completada (2 ene 2027, 0.49.0) | L | T-119 y T-121 | Ninguna (SM-08, SM-11 a SM-13, SM-16 y PG-08b cerradas) |
 | T-124 | [Brote] La derrota obligada ante Slammer | Completada (2 ene 2027, 0.50.0) | L | T-122 y T-123 | Ninguna (DO-01 a DO-06 cerradas) |
+| T-126 | [Artilugios] El Tirachinas alcanza a lo que vuela | Completada (2 ene 2027, 0.50.2) | S | T-117 y T-122 | Ninguna (TI-10 y TI-11 cerradas) |
 | T-127 | [Historia] Ánimos de Patty, Boxer y Ada, y la pista de volver por más supervivientes | Completada (29 dic 2026, 0.44.4) | M | Ninguna | Ninguna |
 | T-128 | [Invernadero] Dos investigaciones de vida: plantas y artilugios más resistentes | Completada (29 dic 2026, 0.45.0) | M | T-105 y T-113 | Ninguna (VI-01 a VI-04 cerradas) |
 

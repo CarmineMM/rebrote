@@ -19,7 +19,7 @@ Hoy lo que está en el aire es alguien a mitad de un salto (Creeper, Brain, Skip
 |---|---|---|
 | Quién | Creeper, Brain, Skipper, Melissa | Dropper, Slammer y sus copias |
 | Semillas, virotes, granada, rueda, minas, abrojos | No, mientras salta | Nunca |
-| Tirachinas | No, mientras salta | Sí, en su carril; la mitad de daño (TI-10, propuesta) |
+| Tirachinas | No, mientras salta | Sí, en su carril; el 40 % de su daño (TI-10) |
 | Antiaérea | No (AE-04) | Sí |
 | Traca | Sí | Sí |
 | Lo para un muro | Al caer | Nunca |
@@ -147,7 +147,7 @@ Carmine, 28 dic 2026. Hasta entonces era que no (SL-11), para que la antiaérea 
 | Para comparar: con antiaérea y sin Tirachinas | 47 | 59 |
 
 - **Con todo su daño jubila a la antiaérea** en cuanto está mejorado: cuesta más, pero además pega en el suelo.
-- **Con la mitad (TI-10, propuesta)** ayuda y no la sustituye. Quien no lleve la antiaérea tiene una salida en los brotes que vengan.
+- **Con la mitad** ayudaba y no la sustituía. Medido otra vez con el juego de verdad se quedó en el **40 %** (TI-10, Carmine, 2 ene 2027): los números, en `17-tirachinas.md` ("Contra lo que vuela"). Quien no lleve la antiaérea tiene una salida en los brotes que vengan.
 - **Solo en su carril.** La antiaérea cubre tres: esa es la diferencia que se ve en el tablero.
 
 ## Cuántas cosas lleva el jugador
@@ -156,4 +156,4 @@ Con estas son 8 cartas para 5 huecos (disparadora, fuego, hielo, escudo, ballest
 
 ## Decisiones
 
-DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es la libélula con un saco de tuercas y sus números son estos), AE-01 a AE-06 en T-118 (cerradas), PG-01 a PG-11 en T-119 (cerradas), TK-01 a TK-06 en T-120 (cerradas) y TI-10 y TI-11 en T-126.
+DR-01 a DR-04 en T-117 (cerradas: se llama Dropper, es la libélula con un saco de tuercas y sus números son estos), AE-01 a AE-06 en T-118 (cerradas), PG-01 a PG-11 en T-119 (cerradas), TK-01 a TK-06 en T-120 (cerradas) y TI-10 y TI-11 en T-126 (cerradas).

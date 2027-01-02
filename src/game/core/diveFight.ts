@@ -3,7 +3,7 @@
  * Carmine el 28 dic 2026 y el 1 ene 2027; sus numeros, en `SLAMMER`, `ENEMIES.slammer` y `ENEMIES.slammerCopy`.
  *
  * Ni anda, ni muerde, ni cruza. Su turno (`Dive`, en `Enemy.dive`) va por etapas:
- * - **Da vueltas** (`circling`): arriba, por encima de los cinco carriles (`orbit`). Solo le dan la antiaerea y la traca (`isAloft`).
+ * - **Da vueltas** (`circling`): arriba, por encima de los cinco carriles (`orbit`). Solo le dan la antiaerea, el Tirachinas y la traca (`isAloft`).
  * - **Cae en picado** (`diving`): elige casilla (`pickDive`), sale su sombra y cae sobre ella. Va a la casilla, no a la planta.
  * - **En el suelo** (`down`): ahi le da todo. Mucho si reboto en un paraguas, delante de lo que iba a aplastar (`groundX`); poco si aplasto o fallo.
  *

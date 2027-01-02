@@ -2,8 +2,8 @@
  * A quien no le llega nada: en el aire a mitad de un salto, volando, bajo tierra, entre puertas o tras una azotea.
  *
  * T-117, antes en `combat.ts`, que lo vuelve a exportar. Saltar y volar son dos reglas: quien salta esta arriba un momento y cae
- * (`isAirborne`); quien vuela esta arriba hasta que algo lo tumba (`isAloft`, en `flyers.ts`). A quien vuela le dan la antiaerea (T-118) y la traca de Ada (T-120), que tambien
- * da a quien salta.
+ * (`isAirborne`); quien vuela esta arriba hasta que algo lo tumba (`isAloft`, en `flyers.ts`). A quien vuela le dan la antiaerea (T-118), el Tirachinas (T-126) y la traca de Ada (T-120), que
+ * es la unica que tambien da a quien salta.
  */
 import type { Enemy } from './combat';
 import { isBehindDoor, type DoorFight } from './doorFight';
@@ -35,7 +35,7 @@ export function isSheltered(enemy: Reachable): boolean {
 /**
  * Fuera de alcance: en el aire (`isAirborne`), volando (`isAloft`, T-117; Slammer, mientras no este en el suelo, T-123), bajo tierra (`isBuried`), entre puerta y puerta (T-094) o
  * tras una azotea (T-110). No le dan las balas, los virotes, la rueda ni los abrojos, no lo detectan ni le alcanzan las minas ni la
- * granada, las plantas no le apuntan y el muro de hielo no lo mueve.
+ * granada, las plantas no le apuntan (a quien vuela, si la antiaerea y el Tirachinas) y el muro de hielo no lo mueve.
  */
 export function isOutOfReach(enemy: Reachable): boolean {
   return isAirborne(enemy) || isAloft(enemy) || isSheltered(enemy);

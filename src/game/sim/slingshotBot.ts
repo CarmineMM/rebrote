@@ -19,14 +19,16 @@ const FROM_ROUND = 3;
 export interface Swap {
   readonly gadget: GadgetKind;
   readonly element?: ElementType;
+  /** Ronda desde la que lo monta, desde 0 (T-126: el brote 12 solo tiene 5). Sin ella, `FROM_ROUND`. */
+  readonly from?: number;
 }
 
 /**
  * Uno por carril en la columna `col`, por el orden de `lanes`, y despues los infunde. Ahorra (`'wait'`) si no le llega. `blocked`, las
  * casillas donde no se puede o no conviene.
  */
-export function setUpColumn(state: MatchState, { gadget, element }: Swap, col: number, lanes: readonly number[], blocked: (cell: Cell) => boolean): MatchState | 'wait' | null {
-  if (state.round.index < FROM_ROUND || !isUnlocked(state, gadget)) return null;
+export function setUpColumn(state: MatchState, { gadget, element, from = FROM_ROUND }: Swap, col: number, lanes: readonly number[], blocked: (cell: Cell) => boolean): MatchState | 'wait' | null {
+  if (state.round.index < from || !isUnlocked(state, gadget)) return null;
   for (const lane of lanes) {
     const cell = { lane, col };
     if (sownAt(state, cell) || blocked(cell)) continue;

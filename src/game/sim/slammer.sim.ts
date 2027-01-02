@@ -6,6 +6,9 @@
  * Ninguna pieza del brote puede sobrar: se juega tambien sin dionea (con dos bots, que uno solo engana: el que mejor aguanta sin ella monta dos
  * columnas y no tres) y sin paraguas. Y con un paraguas que protege y no tumba al jefe (`unharmed`): se gana, pero tarda mucho mas (SM-16).
  *
+ * Ya vencido, con el Tirachinas entero en vez de la dionea (T-126): menos de la mitad de lo que se gana con ella. El bot lleva dos columnas: con tres
+ * ahorra para las disparadoras y no llega a montarlo.
+ *
  * Y el primer intento (T-124), con lo de siempre: 9 de 10 o mas llegan a ver a Slammer en la ronda 3, y nadie le quita nada.
  *
  * Cada partida mueve un poco el guion (`shuffled`). Lo que da esta en `docs/specs/18-brote-12-slammer.md`.
@@ -15,7 +18,7 @@ import { SLAMMER } from '../config/balance';
 import type { CombatEvent } from '../core/combatEvents';
 import type { DiveHit } from '../core/diveFight';
 import { roundCount } from '../core/outbreaks';
-import { NO_UPGRADES } from '../core/workshop';
+import { NO_UPGRADES, upgradeSteps, type Upgrades } from '../core/workshop';
 import { simulate, type BotStyle, type SimResult } from './bot';
 import { shuffled } from './reference';
 
@@ -26,6 +29,8 @@ const LAST = roundCount('slammer');
 const SLAMMER_BOT: BotStyle = { name: 'con las dos piezas', shields: 'always', columns: 3, cannons: 3, area: 5, areaEarly: true, antiair: true, umbrella: true, shelter: 4 };
 const NO_ANTIAIR: BotStyle = { ...SLAMMER_BOT, name: 'sin dionea', antiair: false };
 const NO_ANTIAIR_SHORT: BotStyle = { ...NO_ANTIAIR, name: 'sin dionea, dos columnas', columns: 2 };
+const SLINGSHOT_INSTEAD: BotStyle = { ...NO_ANTIAIR_SHORT, name: 'tirachinas entero, sin dionea', swap: { gadget: 'slingshot', from: 1 } };
+const WHOLE_SLINGSHOT: Upgrades = { fork: upgradeSteps('fork'), vine: upgradeSteps('vine') };
 const NO_UMBRELLA: BotStyle = { ...SLAMMER_BOT, name: 'sin paraguas', umbrella: false, shelter: undefined };
 
 const mean = (list: readonly number[]) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : 0);
@@ -44,11 +49,11 @@ function unharmed<T>(run: () => T): T {
 }
 
 /** Juega y lo anota. Devuelve cuantas gana, de 0 a 1, y lo que dura de media su pelea en las ganadas, en segundos. */
-function match(style: BotStyle, baseLevel: number): { won: number; fight: number } {
+function match(style: BotStyle, baseLevel: number, upgrades: Upgrades = NO_UPGRADES): { won: number; fight: number } {
   const hits: Record<DiveHit, number> = { bounced: 0, broken: 0, crushed: 0, hurt: 0, missed: 0 };
   const watchCombat = (event: CombatEvent) => void (event.type === 'dived' && hits[event.hit]++);
   const results: SimResult[] = Array.from({ length: RUNS }, (_, i) =>
-    shuffled('slammer', 5000 + i, () => simulate('slammer', { ...style, watchCombat }, 1000 + i, baseLevel, NO_UPGRADES, ['level10'])),
+    shuffled('slammer', 5000 + i, () => simulate('slammer', { ...style, watchCombat }, 1000 + i, baseLevel, upgrades, ['level10'])),
   );
   const won = results.filter((r) => r.outcome === 'won');
   const fought = results.filter((r) => r.bossOnBoardMs !== null);
@@ -122,6 +127,12 @@ describe('brote 12: Slammer (T-123)', () => {
         expect(play(style, baseLevel)).toBeLessThan(most);
       });
     }
+  }
+
+  for (const baseLevel of [10, 11]) {
+    it(`con el Tirachinas entero y sin dionea, nivel base ${baseLevel}: menos de la mitad que con ella (T-126)`, () => {
+      expect(match(SLINGSHOT_INSTEAD, baseLevel, WHOLE_SLINGSHOT).won).toBeLessThan(play(SLAMMER_BOT, baseLevel) / 2);
+    });
   }
 
   // Con el 11 tarda mas del doble (61 y 144 s); con el 10, algo menos (69 y 115 s).

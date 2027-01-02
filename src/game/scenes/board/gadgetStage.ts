@@ -11,6 +11,7 @@ import { antiairTarget, type Antiair, type Jet } from '../../core/antiair';
 import type { Cell } from '../../core/board';
 import { boostedRate } from '../../core/boost';
 import type { CombatEvent } from '../../core/combatEvents';
+import { isAloft } from '../../core/flyers';
 import { isSidePiece, type SideKind, type SidePiece } from '../../core/gadgets';
 import { sownAt, type MatchState } from '../../core/match';
 import { isCrowded } from '../../core/pods';
@@ -72,7 +73,7 @@ export class GadgetStage {
       }),
     );
     match.bolts.forEach((bolt) => this.bolts.set(bolt.id, new BoltView(scene, fx, bolt, false, match.upgrades)));
-    match.pods.forEach((pod) => this.pods.set(pod.id, new PodView(scene, fx, pod)));
+    match.pods.forEach((pod) => this.pods.set(pod.id, new PodView(scene, fx, pod, this.airborne(match, pod.target))));
     // Al cargar la partida (o al recrear la escena) las vistas de los enemigos ya estan: las espinas siguen por donde iban.
     match.jets.forEach((jet) => this.launch(jet));
   }
@@ -102,7 +103,7 @@ export class GadgetStage {
   /** En cada fotograma: cada una sigue a la suya. */
   sync(match: MatchState): void {
     for (const bolt of match.bolts) this.bolts.get(bolt.id)?.sync(bolt);
-    for (const pod of match.pods) this.pods.get(pod.id)?.sync(pod);
+    for (const pod of match.pods) this.pods.get(pod.id)?.sync(pod, this.airborne(match, pod.target));
     for (const jet of match.jets) this.jets.get(jet.id)?.sync(jet, this.bodyOf(jet.target));
     this.views.forEach((view, key) => {
       const cell = keyCell(key);
@@ -139,14 +140,17 @@ export class GadgetStage {
       case 'podLaunched': {
         const view = this.at(event.cell);
         if (view?.kind === 'slingshot') view.launch();
-        this.pods.set(event.pod.id, new PodView(this.scene, this.fx, event.pod));
+        this.pods.set(event.pod.id, new PodView(this.scene, this.fx, event.pod, this.airborne(match, event.pod.target)));
         return true;
       }
-      case 'podBurst':
-        this.pods.get(event.podId)?.burst(event.at);
+      // A lo que vuela (T-126), arriba; y a las demas que volaban en la zona les llega una semilla.
+      case 'podBurst': {
+        const [first, ...rest] = event.hits.map(({ enemyId, aloft }) => (aloft ? this.bodyOf(enemyId) : null));
+        this.pods.get(event.podId)?.burst(event.at, first, rest.filter((body) => body !== null));
         this.pods.delete(event.podId);
         event.hits.forEach(({ enemyId }) => this.enemy(enemyId)?.hit());
         return true;
+      }
       // La antiaerea (T-118): el cepo se cierra y las espinas siguen a la que vuela hasta que le dan o se quedan sin ella.
       case 'jetShot':
         this.launch(event.jet, match);
@@ -183,6 +187,12 @@ export class GadgetStage {
   /** El cuerpo de un enemigo que vuela, en pantalla. */
   private bodyOf(enemyId: number): ScreenPoint | null {
     return this.enemy(enemyId)?.reach?.() ?? null;
+  }
+
+  /** El cuerpo de `enemyId` si esta volando ahora mismo (T-126): hasta ahi sube la vaina que lo sigue. */
+  private airborne(match: MatchState, enemyId: number | null): ScreenPoint | null {
+    const enemy = match.enemies.find((e) => e.id === enemyId);
+    return enemy && isAloft(enemy) ? this.bodyOf(enemy.id) : null;
   }
 
   private antiairNow(match: MatchState, cell: Cell, antiair: Antiair): AntiairNow {

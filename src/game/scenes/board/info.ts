@@ -8,6 +8,7 @@
 import { BOARD } from '../../config/balance';
 import { enemyMaxHp, isEnraged, newEnemy, type Enemy } from '../../core/combat';
 import { coveredIds } from '../../core/cover';
+import { hasFlyers } from '../../core/flyers';
 import { immunitiesOf } from '../../core/immunity';
 import type { Cell } from '../../core/board';
 import { doorCell } from '../../core/doors';
@@ -103,7 +104,7 @@ export function infoOf(match: MatchState, target: InfoTarget): { data: EntityInf
   } else if (target.kind === 'slingshot') {
     const sling = slingshotAt(match, target.cell);
     if (!sling) return null;
-    data = slingshotInfo(sling, target.cell, match.upgrades, immunitiesOf(match), match.throttle);
+    data = slingshotInfo(sling, target.cell, match.upgrades, immunitiesOf(match), match.throttle, hasFlyers(match.outbreak));
     subject = { kind: 'slingshot', element: sling.element, look: slingshotLook(match.upgrades) };
   } else if (target.kind === 'antiair') {
     const antiair = antiairAt(match, target.cell);

@@ -4,12 +4,16 @@
  *
  * Pasan por encima de todo: no hay escudo que las pare ni quien se ponga delante. A cambio, no se lanzan a lo que esta pegado
  * (`SLINGSHOT.minRange`); esa distancia solo cuenta al apuntar. La zona es del carril: a los de al lado no les llega nada.
+ *
+ * Tambien alcanzan a lo que vuela (T-126), con `SLINGSHOT.airShare` del dano y sin quemarlo ni frenarlo; a quien esta a mitad de un salto, no (TI-11).
+ * Apuntan solo en su carril, pero la vaina sigue a una voladora que cambia de carril: Slammer cruza los cinco en sus vueltas y, si no, casi nunca le daria.
  */
 import { CLONE, ICE, SLINGSHOT } from '../config/balance';
 import type { Cell } from './board';
 import { boostedDamage, boostedRate, wearBoost } from './boost';
 import { isAsleep, isHidden, isOutOfReach, leavesClone, onLawn, type Enemy } from './combat';
 import type { CombatEvent } from './combatEvents';
+import { isAloft } from './flyers';
 import { applyEffect, type StatusEffect } from './immunity';
 import type { BulletEffect } from './infusion';
 import type { MatchState, Sown } from './match';
@@ -19,12 +23,13 @@ import { podEffect, slingshotStats, type Slingshot } from './slingshot';
 /** Una vaina en vuelo. Va por encima de todo: solo cuenta donde cae. */
 export interface Pod {
   readonly id: number;
+  /** El carril donde caeria: el de su Tirachinas, salvo que siga a una voladora que cambio de carril. */
   readonly lane: number;
   /** El centro de la casilla de donde salio: la vista pinta el arco desde ahi. */
   readonly from: number;
   /** Donde caeria ahora, en casillas: el centro de su blanco mientras lo sigue y, si lo pierde, donde estaba. */
   readonly x: number;
-  /** A quien sigue. Null desde que cae, salta, se entierra o se esconde: ya no vuelve a seguirlo. */
+  /** A quien sigue, por el suelo o volando. Null desde que cae, salta, se entierra o se esconde: ya no vuelve a seguirlo. */
   readonly target: number | null;
   /** Lo que le queda de vuelo. */
   readonly ms: number;
@@ -34,17 +39,22 @@ export interface Pod {
   readonly effect: BulletEffect | null;
 }
 
-/** Uno al que alcanza una vaina al reventar: `main`, su blanco, que se lo lleva entero. */
+/** Uno al que alcanza una vaina al reventar: `main`, su blanco, que se lo lleva entero si no vuela. */
 export interface PodHit {
   readonly enemyId: number;
   readonly damage: number;
   readonly main: boolean;
+  /** Volaba: ahi arriba es donde la vista ensena el golpe. */
+  readonly aloft: boolean;
 }
+
+/** ¿Le llega una vaina? A lo que va por el suelo y a lo que vuela (T-126); a quien esta a mitad de un salto, no (TI-11). */
+const inPodReach = (e: Enemy): boolean => isAloft(e) || !isOutOfReach(e);
 
 type Target = { -readonly [K in keyof Enemy]: Enemy[K] };
 
 /**
- * A quien apunta el Tirachinas de `cell`: el primero de su carril que esta a `SLINGSHOT.minRange` o mas, a la vista y en el cesped. Lo que
+ * A quien apunta el Tirachinas de `cell`: el primero de su carril que esta a `SLINGSHOT.minRange` o mas, a la vista y en el cesped, por el suelo o volando. Lo que
  * tiene mas cerca no cuenta: salta al siguiente. Al jefe que duerme en el tablero (la estatua de Michelangelo, el escudo de Melissa) solo si no
  * hay nadie mas y durante el ataque (TI-03): lo suyo es pasar por encima. Null si no tiene a quien.
  */
@@ -52,7 +62,7 @@ export function podTarget(enemies: readonly Enemy[], cell: Cell, attacking = tru
   const near = cell.col + 0.5 + SLINGSHOT.minRange;
   let best: Enemy | null = null;
   for (const e of enemies) {
-    if (e.lane !== cell.lane || e.hp <= 0 || e.x < near || !onLawn(e) || isOutOfReach(e) || isHidden(e)) continue;
+    if (e.lane !== cell.lane || e.hp <= 0 || e.x < near || !onLawn(e) || !inPodReach(e) || isHidden(e)) continue;
     if (isAsleep(e) && !attacking) continue;
     const before = best === null || (isAsleep(best) === isAsleep(e) ? e.x < best.x : isAsleep(best));
     if (before) best = e;
@@ -63,7 +73,7 @@ export function podTarget(enemies: readonly Enemy[], cell: Cell, attacking = tru
 /** ¿Tiene a alguien delante y a nadie a quien lanzar? Entonces espera con la liana floja: todo lo que ve esta demasiado cerca. */
 export function isCrowded(enemies: readonly Enemy[], cell: Cell): boolean {
   const from = cell.col + 0.5;
-  const close = enemies.some((e) => e.lane === cell.lane && e.hp > 0 && e.x > from && e.x < from + SLINGSHOT.minRange && !isOutOfReach(e) && !isHidden(e));
+  const close = enemies.some((e) => e.lane === cell.lane && e.hp > 0 && e.x > from && e.x < from + SLINGSHOT.minRange && inPodReach(e) && !isHidden(e));
   return close && podTarget(enemies, cell) === null;
 }
 
@@ -97,11 +107,11 @@ export function launchPods(state: MatchState, plants: Array<Array<Sown | null>>,
   return launched;
 }
 
-/** A quien alcanza la vaina donde cae: los de su carril a `SLINGSHOT.blastRadius` o menos, tambien los ocultos. El primero de la lista se lo lleva entero: su blanco o, si lo perdio, el mas adelantado. */
+/** A quien alcanza la vaina donde cae: los de su carril a `SLINGSHOT.blastRadius` o menos, tambien los ocultos. El primero de la lista se lo lleva entero: su blanco o, si lo perdio, el mas adelantado, antes uno del suelo que uno que vuele. */
 function inZone(pod: Pod, enemies: readonly Target[]): Target[] {
   return enemies
-    .filter((e) => e.lane === pod.lane && e.hp > 0 && !isOutOfReach(e) && Math.abs(e.x - pod.x) <= SLINGSHOT.blastRadius)
-    .sort((a, b) => Number(b.id === pod.target) - Number(a.id === pod.target) || a.x - b.x);
+    .filter((e) => e.lane === pod.lane && e.hp > 0 && inPodReach(e) && Math.abs(e.x - pod.x) <= SLINGSHOT.blastRadius)
+    .sort((a, b) => Number(b.id === pod.target) - Number(a.id === pod.target) || Number(isAloft(a)) - Number(isAloft(b)) || a.x - b.x);
 }
 
 /**
@@ -119,19 +129,23 @@ export function flyPods(
 ): Pod[] {
   const flying: Pod[] = [];
   for (const before of pods) {
-    const followed = enemies.find((e) => e.id === before.target && e.lane === before.lane && e.hp > 0 && !isOutOfReach(e));
-    const pod: Pod = { ...before, x: followed?.x ?? before.x, target: followed?.id ?? null, ms: before.ms - dtMs };
+    const followed = enemies.find((e) => e.id === before.target && (e.lane === before.lane || isAloft(e)) && e.hp > 0 && inPodReach(e));
+    const pod: Pod = { ...before, lane: followed?.lane ?? before.lane, x: followed?.x ?? before.x, target: followed?.id ?? null, ms: before.ms - dtMs };
     if (pod.ms > 0) {
       flying.push(pod);
       continue;
     }
     const zone = inZone(pod, enemies);
-    const hits = zone.map((e, i): PodHit => ({ enemyId: e.id, damage: pod.damage * (i === 0 ? 1 : SLINGSHOT.splashShare), main: i === 0 }));
+    const hits = zone.map((e, i): PodHit => {
+      const aloft = isAloft(e);
+      const share = aloft ? SLINGSHOT.airShare : i === 0 ? 1 : SLINGSHOT.splashShare;
+      return { enemyId: e.id, damage: pod.damage * share, main: i === 0, aloft };
+    });
     events.push({ type: 'podBurst', podId: pod.id, at: { x: pod.x, y: pod.lane + 0.5 }, element: pod.effect?.element ?? null, hits });
     let clones = 0;
     zone.forEach((e, i) => {
       e.hp -= hits[i].damage;
-      for (let seed = 0; seed < SLINGSHOT.seeds; seed++) applyEffect(e, pod.effect, ICE.bulletSlowStacks, immuneTo, events);
+      if (!hits[i].aloft) for (let seed = 0; seed < SLINGSHOT.seeds; seed++) applyEffect(e, pod.effect, ICE.bulletSlowStacks, immuneTo, events);
       if (e.hp > 0) return;
       const mayClone = leavesClone(e) && clones < CLONE.maxPerBlast;
       if (mayClone) clones++;

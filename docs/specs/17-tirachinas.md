@@ -13,7 +13,7 @@ Diseño del 26 dic 2026, a partir de lo que decidió Carmine el 15 y el 23 dic 2
 - **Sin presentación** (23 dic 2026): se descubre en la mesa de investigación al vencer a Sasser, con un "¡Nuevo!" (LC-12).
 - **El nivel base del vivero vale también para él** (LC-13).
 - **Supera a la disparadora a media y larga distancia, y no da a lo pegado** (LC-14). Que la jubile el jugador, no la regla.
-- **Alcanza a lo que vuela** (Carmine, 28 dic 2026; antes, no, SL-11). Cuánto, en TI-10 (T-126). En el brote 12 no se puede elegir hasta vencer a Slammer (PZ-06, T-122).
+- **Alcanza a lo que vuela** (Carmine, 28 dic 2026; antes, no, SL-11), con el 40 % de su daño (TI-10, 2 ene 2027, T-126). A los que saltan, no (TI-11). En el brote 12 no se puede elegir hasta vencer a Slammer (PZ-06, T-122).
 - **Con él son 6 cartas y caben 5** (LC-06). El jugador lleva las que quiera, de 1 a 5 (26 dic 2026).
 
 No se confunde con el paraguas, que llega en el brote 12 y es una montura.
@@ -135,6 +135,33 @@ Las mismas partidas (20 por caso) con la recarga de antes y con la de ahora. Los
 - **Recién hecho, el Tirachinas sí pierde:** en Elk Cloner y en Code Red baja de 19 y 20 a 13, y con un paso en Michelangelo, de 10 a 3.
 - No se ha retocado ningún brote por esto: lo decide Carmine.
 
+### Contra lo que vuela (T-126, 2 ene 2027)
+
+El brote 12 ya vencido, sin dionea, con paraguas y el Tirachinas entero, 60 partidas por caso (`slammer.sim.ts`). Con dionea y sin Tirachinas se ganan las 60. El bot lleva dos columnas: con tres ahorra para las disparadoras y no llega a montarlo.
+
+Para elegir la parte (TI-10), antes de que la vaina siguiera a Slammer de carril en carril. Con 40 partidas donde se dice:
+
+| Parte del daño que le llega a lo que vuela | Base 10 | Base 11 |
+|---|---|---|
+| Nada | 0 | 3 |
+| **40 % (elegida)** | 7 de 40 | 13 de 40 |
+| La mitad | 8 | 33 |
+| 60 % | 37 de 40 | 25 de 40 |
+| Todo | 53 | 40 |
+
+Como está en el juego, con el 40 % y siguiendo a Slammer:
+
+| Qué lleva | Base 10 | Base 11 |
+|---|---|---|
+| Tirachinas entero y paraguas, sin dionea | 21 | 27 |
+| Tirachinas entero y dionea, sin paraguas | 30 | 52 |
+| Tirachinas entero, sin dionea ni paraguas | 0 | 7 |
+| Los tres | 60 | 60 |
+
+- **La dionea sigue mereciendo su hueco:** sin ella se gana menos de la mitad. Con el nivel base 11 va justo; si sube algún número del Tirachinas, hay que repetirlo.
+- **El paraguas pierde peso al rejugarlo.** Con dionea y sin Tirachinas, sin él no se gana ninguna; con el Tirachinas entero, la mitad o más. Si a Slammer, arriba, le hiciera un tercio de eso, como la dionea (SM-16), serían 15 y 41. Sin decidir.
+- **Los brotes 1 a 11 dan lo mismo que antes:** ahí no vuela nada.
+
 ## Elegir las cartas (T-112)
 
 Hecho en la 0.40.0; cómo quedó, en `mecanicas/interfaz-y-progreso.md` y en la ADR-0034. Hasta el Tirachinas hay 5 cartas y se llevan todas. Con él son 6 y caben 5; desde el brote 12, 8. Antes de empezar un brote, el jugador elige.
@@ -156,4 +183,4 @@ Hecho en la 0.40.0; cómo quedó, en `mecanicas/interfaz-y-progreso.md` y en la 
 
 ## Decisiones
 
-TI-01 a TI-05 en T-111, EC-01 a EC-06 en T-112, TI-06 a TI-09 en T-113, TI-10 y TI-11 en T-126.
+TI-01 a TI-05 en T-111, EC-01 a EC-06 en T-112, TI-06 a TI-09 en T-113, TI-10 y TI-11 en T-126 (cerradas).

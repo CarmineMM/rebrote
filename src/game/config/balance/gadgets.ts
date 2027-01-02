@@ -51,6 +51,8 @@ export const SLINGSHOT = {
   blastRadius: 0.9,
   /** Lo que se llevan los demas de la zona, en fraccion del dano entero. */
   splashShare: 0.5,
+  /** Lo que se lleva lo que vuela (T-126, TI-10, Carmine, 2 ene 2027), en fraccion del dano entero: lo mismo si es su blanco que si solo esta en la zona. */
+  airShare: 0.4,
   /**
    * Las semillas en que se abre la vaina infundida: cada una quema o frena a todos los de la zona como la de una disparadora de su nivel.
    * Con tres llega entera de golpe, como de una de 3 canones; con menos, entre vaina y vaina se pasaria el efecto y nunca se sumaria.

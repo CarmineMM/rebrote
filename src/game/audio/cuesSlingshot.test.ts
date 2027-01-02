@@ -19,7 +19,7 @@ const burst = (element: 'fire' | 'ice' | null, hits: number[] = [7]): CombatEven
   podId: 1,
   at: { x: 6, y: 2.5 },
   element,
-  hits: hits.map((enemyId, i) => ({ enemyId, damage: 10, main: i === 0 })),
+  hits: hits.map((enemyId, i) => ({ enemyId, damage: 10, main: i === 0, aloft: false })),
 });
 
 describe('el Tirachinas (T-111)', () => {

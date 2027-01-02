@@ -95,8 +95,8 @@ describe('volar no es saltar', () => {
     expect([enemy.jump, enemy.hop]).toEqual([null, null]);
   });
 
-  it('las disparadoras, la ballesta y el Tirachinas no le apuntan', () => {
-    for (const thing of [plant(20), plant(20, 'fire'), plant(20, 'ice'), createCrossbow(), createSlingshot(20)]) {
+  it('las disparadoras y la ballesta no le apuntan; el Tirachinas, si (T-126, en `pods.test.ts`)', () => {
+    for (const thing of [plant(20), plant(20, 'fire'), plant(20, 'ice'), createCrossbow()]) {
       const { state, events } = run(over({ 1: thing }, 6), 3000);
       expect([of(events, 'shot'), state.bullets, state.bolts, state.pods].map((list) => list.length)).toEqual([0, 0, 0, 0]);
     }

@@ -1203,6 +1203,7 @@ export const en: Dictionary = {
     slingshot: {
       about: "The fork is Ada's; the vine, Patty's. It lobs pods over everything, shields included, and they burst on a whole group.",
       limit: "It can't reach what's right next to it.",
+      air: (share) => `It also hits what flies down its lane, for ${share} of its damage.`,
       grows: 'Its damage grows along with the base level of your shooters.',
       stats: (damage, seconds) => `${damage} damage per pod · one every ${seconds}`,
       names: { fork: 'Fork', vine: 'Vine' },
@@ -1820,7 +1821,7 @@ export const en: Dictionary = {
       copyDamageValue: (share) => `Takes ${share} of its health`,
       copyDamageNote: 'out of what the plant has when it is whole',
       aloft: 'Up high',
-      aloftValue: 'Dionaeas and firecrackers hit it',
+      aloftValue: 'Only what reaches up high hits it',
       aloftNote: (share) => `${share ? `dionaeas deal only ${share} of their damage; ` : ''}everything else passes underneath`,
       ambushDamageNote: 'no matter how much health it has, and goes straight back up',
       ambushAloftValue: 'Nothing reaches it',
@@ -1867,7 +1868,7 @@ export const en: Dictionary = {
       stunned: 'Stunned',
       behindRoof: 'Hiding: nothing reaches it',
       inSight: 'In sight!',
-      circling: 'Up high: only dionaeas and firecrackers hit it',
+      circling: 'Up high: only what reaches there hits it',
       ambushCircling: 'Up high: nothing reaches it',
       diving: 'Diving!',
       grounded: 'On the ground! Everything hits it',
@@ -1920,6 +1921,9 @@ export const en: Dictionary = {
         shield: 'Lasts twice as long, and enemy shots stop at it: they never reach what is behind. It lobs just as hard as without the shield.',
       },
       levels: (fork, vine) => `Fork level ${fork} · Vine level ${vine}`,
+      air: 'What flies',
+      airValue: (damage) => `${damage} damage`,
+      airNote: (share, element) => `${share} of what the first one takes${element === 'fire' ? ", and it doesn't burn" : element === 'ice' ? ", and it doesn't slow down" : ''}`,
     },
     mount: {
       label: (level) => `Umbrella level ${level}`,
@@ -2109,7 +2113,7 @@ export const en: Dictionary = {
         blaster:
           "It never comes down to the garden: it goes from rooftop to rooftop and shoots at whatever hits hardest. Half a second before it leans out, its spyglass glints. While it aims, a line of light reaches its target, and that is when you can hit it, from the lane it's in. If it hits, your plant falls asleep and more troops come in down that lane. A wall in front stops the shot, but it breaks. When its health is low, it aims at two at once. It doesn't cross the garden: its troops do.",
         slammer:
-          "The smallest boss, and the fastest. It never comes down to walk: it circles above the garden, where only dionaeas and firecrackers reach it, and every so often it dives, on your dionaeas first. Its shadow marks the tile just before. If it lands on a plant, it flattens it, no matter how much health it has, and leaves a copy of itself behind. If there's an umbrella, it bounces off and lies on the ground, dizzy: that's when everything can hit it. When its health is low, it dives more often and on anything. It doesn't cross the garden: its troops do.",
+          "The smallest boss, and the fastest. It never comes down to walk: it circles above the garden, where only what can hit flyers reaches it, and every so often it dives, on your dionaeas first. Its shadow marks the tile just before. If it lands on a plant, it flattens it, no matter how much health it has, and leaves a copy of itself behind. If there's an umbrella, it bounces off and lies on the ground, dizzy: that's when everything can hit it. When its health is low, it dives more often and on anything. It doesn't cross the garden: its troops do.",
         slammerAmbush:
           'The smallest boss, and the fastest. It never comes down to walk: it circles above the garden, higher than anything you have can reach, and every so often it dives. Its shadow marks the tile just before. Whatever it flattens is gone, no matter how much health it has.',
         slammerCopy: (share) =>

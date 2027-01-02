@@ -1,6 +1,6 @@
 # [Artilugios] El Tirachinas alcanza a lo que vuela
 
-- **Estado:** Pendiente
+- **Estado:** Completada (2 ene 2027, 0.50.2)
 - **Prioridad:** Media
 - **Tamaño estimado:** S (orientativo)
 - **Depende de:** T-117 y T-122
@@ -34,27 +34,27 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 | # | Pregunta | Opciones | Recomendación | Decide |
 |---|---|---|---|---|
 | SL-11 | ¿Alcanza a lo que vuela? | **Cerrada (28 dic 2026):** sí (el 23 dic se había cerrado que no) | Cerrada | **Carmine (28 dic 2026)** |
-| TI-10 | ¿Con cuánto daño? | a) La mitad. b) Todo | a): con b), entero y sin antiaérea se ganan 53 de 60 en el brote 12, y nadie volvería a llevarla. Con a), 15 | Carmine |
-| TI-11 | ¿A los que saltan también? | a) No, como hoy. b) Sí | a): no cambia los brotes 2 a 4, que decide solo Carmine (regla 21) | Carmine |
+| TI-10 | ¿Con cuánto daño? | **Cerrada (2 ene 2027):** el 40 %. La mitad, que era la propuesta, se pasaba del tope con el nivel base 11 (33 de 60 sin antiaérea) | Cerrada | **Carmine (2 ene 2027)** |
+| TI-11 | ¿A los que saltan también? | **Cerrada (2 ene 2027):** no, como hasta ahora | Cerrada | **Carmine (2 ene 2027)** |
 
 ## 5. Criterios de aceptación
 
-- [ ] Apunta al primero de su carril a 2 casillas o más, vaya por el suelo o volando.
-- [ ] Lo que vuela se lleva la parte de TI-10, sea su blanco o esté en la zona. Lo del suelo, lo de siempre.
-- [ ] La vaina que sigue a una voladora revienta a su altura y se ve que le da.
-- [ ] El fuego y el hielo de una vaina infundida no prenden en lo que vuela.
-- [ ] Le da a Dropper, a las copias de Slammer y a Slammer mientras vuela.
-- [ ] No le da a quien está a mitad de un salto (TI-11).
-- [ ] Su ficha y su hoja de la mesa dicen que alcanza a lo que vuela, y cuánto.
+- [x] Apunta al primero de su carril a 2 casillas o más, vaya por el suelo o volando.
+- [x] Lo que vuela se lleva la parte de TI-10, sea su blanco o esté en la zona. Lo del suelo, lo de siempre.
+- [x] La vaina que sigue a una voladora revienta a su altura y se ve que le da.
+- [x] El fuego y el hielo de una vaina infundida no prenden en lo que vuela.
+- [x] Le da a Dropper, a las copias de Slammer y a Slammer mientras vuela.
+- [x] No le da a quien está a mitad de un salto (TI-11).
+- [x] Su ficha y su hoja de la mesa dicen que alcanza a lo que vuela, y cuánto.
 
 ### Calidad
 
-- [ ] La parte de daño, en `balance`, PROVISIONAL (regla 2). La regla, con test.
-- [ ] Los brotes 1 a 11 dan lo mismo en `npm run sim` que antes: no tienen voladoras.
-- [ ] Simulación del brote 12 ya vencido, con nivel base 10 y 11 y el Tirachinas entero: sin antiaérea gana menos de la mitad de lo que se gana con ella.
-- [ ] `mecanicas/artilugios.md` y `17-tirachinas.md` al día. Textos en español e inglés (regla 6).
-- [ ] `npm test` y `npm run build` pasan.
-- [ ] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
+- [x] La parte de daño, en `balance`, PROVISIONAL (regla 2). La regla, con test.
+- [x] Los brotes 1 a 11 dan lo mismo en `npm run sim` que antes: no tienen voladoras.
+- [x] Simulación del brote 12 ya vencido, con nivel base 10 y 11 y el Tirachinas entero: sin antiaérea gana menos de la mitad de lo que se gana con ella.
+- [x] `mecanicas/artilugios.md` y `17-tirachinas.md` al día. Textos en español e inglés (regla 6).
+- [x] `npm test` y `npm run build` pasan.
+- [x] Versión subida (regla 12) y línea nueva en `CHANGELOG.md`.
 
 ## 6. Casos límite y riesgos
 
@@ -68,7 +68,15 @@ Hoy (comprobado el 28 dic 2026, en 0.44.0):
 - **La misma en el carril de al lado:** no le hace nada. La antiaérea sí llegaría.
 - **Error a evitar:** una vaina que revienta en el césped mientras la voladora pasa por encima y pierde vida.
 
-## 8. Cómo probarlo (QA)
+## 8. Cómo quedó
+
+- **La parte es una sola** (`SLINGSHOT.airShare`): la misma si la voladora es su blanco que si solo está en la zona, y la misma para Dropper, Slammer y las copias.
+- **Apunta en su carril, pero la vaina sigue a su blanco si cambia de carril volando.** Slammer recorre los cinco en 6 s: sin esto, de 52 vainas le daban 3. Dropper no cambia de carril.
+- **Si pierde a su blanco,** el daño entero va al primero del suelo de la zona, aunque una voladora vaya por delante.
+- **La ficha lo dice solo en los brotes donde vuela algo** (hoy, el 12), y la hoja, desde que se vence a Slammer: antes, lo que vuela no se nombra (T-122).
+- **Simulación,** en `docs/specs/17-tirachinas.md` ("Contra lo que vuela").
+
+## 9. Cómo probarlo (QA)
 
 1. Con Slammer vencido, jugar el 12 con Tirachinas y paraguas, sin antiaérea.
 2. Rejugar el brote 3 y ver que no da a un Skipper en pleno salto.

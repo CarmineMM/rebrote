@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { CLONE, FIRE, ICE, SLINGSHOT } from '../config/balance';
+import { CLONE, FIRE, ICE, OUTBREAKS, SLINGSHOT } from '../config/balance';
 import { isMatchState } from '../save';
 import type { Cell } from './board';
 import { coverGap } from './cover';
-import { spawnEnemy, stepCombat, type CombatEvent, type Enemy, type EnemyKind } from './combat';
+import { enemyMaxHp, spawnEnemy, stepCombat, type CombatEvent, type Enemy, type EnemyKind } from './combat';
+import type { Dive } from './diveFight';
+import { hasFlyers } from './flyers';
 import { createMatch, createPlant, createWall, createMine, slingshotAt, type MatchState, type Sown } from './match';
 import { infuseWithElement } from './sownActions';
 import { napped } from './nap';
-import { isCrowded, podTarget, type Pod } from './pods';
-import { createSlingshot, type Slingshot } from './slingshot';
+import { flyPods, isCrowded, podTarget, type Pod } from './pods';
+import { createSlingshot, slingshotStats, type Slingshot } from './slingshot';
 import { landStatue } from './statue';
 import { goFullThrottle } from './throttle';
 
@@ -173,7 +175,7 @@ describe('la zona', () => {
     const state = troop(ready(), [3.55]);
     const [burst] = of(run(state, 1000).events, 'podBurst');
     expect(burst.at.x).toBeLessThan(3.5);
-    expect(burst.hits).toEqual([{ enemyId: ids(state)[0], damage: DAMAGE, main: true }]);
+    expect(burst.hits).toEqual([{ enemyId: ids(state)[0], damage: DAMAGE, main: true, aloft: false }]);
   });
 
   it('si el blanco cae antes, revienta donde estaba y el mas adelantado de la zona se lo lleva entero', () => {
@@ -224,6 +226,121 @@ describe('la zona', () => {
     expect(after.enemies).toHaveLength(CLONE.maxPerBlast);
     for (const copy of after.enemies) expect(copy).toMatchObject({ clone: true, burn: null });
     expect(of(events, 'podBurst')[0].hits).toHaveLength(4);
+  });
+});
+
+describe('lo que vuela (T-126)', () => {
+  const AIR = DAMAGE * SLINGSHOT.airShare;
+  const flyer = (state: MatchState, xs: readonly number[], hp = HP) => troop(state, xs, { kind: 'dropper', hp });
+  /** Slammer o una copia en `stage`, quieto sobre el carril 2 en `x`. */
+  const diver = (kind: 'slammer' | 'slammerCopy', stage: 'circling' | 'diving' | 'down', x = 5): MatchState => {
+    const state = troop(field(), [x], { kind });
+    const at = { x, lane: cell.lane };
+    const dive = { ...(state.enemies[0].dive as Dive), stage, ms: 400, stageMs: 400, from: at, target: { lane: cell.lane, col: Math.floor(x) }, ground: stage === 'down' ? at : null };
+    return change(state, 0, { dive, lane: cell.lane, x });
+  };
+
+  it('le quita el 40 %, PROVISIONAL (TI-10), y nunca mas que a uno del suelo de la zona', () => {
+    expect(SLINGSHOT.airShare).toBe(0.4);
+    expect(SLINGSHOT.airShare).toBeLessThanOrEqual(SLINGSHOT.splashShare);
+  });
+
+  it('apunta al primero de su carril a 2 casillas o mas, vaya por el suelo o volando', () => {
+    const mixed = troop(flyer(ready(), [3.4, 4.5]), [6]);
+    expect(podTarget(mixed.enemies, cell)?.id).toBe(ids(mixed)[1]);
+    const behind = flyer(troop(ready(), [5]), [6]);
+    expect(podTarget(behind.enemies, cell)?.id).toBe(ids(behind)[0]);
+    expect(podTarget(troop(ready(), [5], { kind: 'dropper', lane: 1 }).enemies, cell)).toBeNull();
+    expect(podTarget(flyer(ready(), [9.6]).enemies, cell)).toBeNull();
+  });
+
+  it('con una justo encima y nadie mas espera con la liana floja', () => {
+    expect(podTarget(flyer(ready(), [3.4]).enemies, cell)).toBeNull();
+    expect(isCrowded(flyer(ready(), [3.4]).enemies, cell)).toBe(true);
+  });
+
+  it('la sigue mientras vuela y le da su parte, arriba', () => {
+    const state = flyer(ready(), [6]);
+    const { state: after, events } = run(state, SLINGSHOT.flightMs + 50);
+    const [burst] = of(events, 'podBurst');
+    expect(burst.at.x).toBeLessThan(5.5);
+    expect(burst.hits).toEqual([{ enemyId: ids(state)[0], damage: AIR, main: true, aloft: true }]);
+    expect(after.enemies[0].hp).toBe(HP - AIR);
+  });
+
+  it('entero y con nivel base 10, una Dropper de nivel 10 cae a la segunda vaina', () => {
+    const { damage } = slingshotStats(10, { fork: 5, vine: 5 });
+    const hp = enemyMaxHp('dropper', 10);
+    expect(Math.ceil(hp / (damage * SLINGSHOT.airShare))).toBe(2);
+  });
+
+  it('la parte es la misma si solo esta en la zona; los del suelo se llevan lo de siempre', () => {
+    const state = still(troop(flyer(troop(field(), [5]), [5.2]), [5.4]));
+    const [ground] = of(stepCombat(falling(state, 5, ids(state)[0]), 50).events, 'podBurst');
+    expect(ground.hits.map((hit) => [hit.enemyId, hit.damage, hit.aloft])).toEqual([[ids(state)[0], DAMAGE, false], [ids(state)[2], HALF, false], [ids(state)[1], AIR, true]]);
+    const [air] = of(stepCombat(falling(state, 5, ids(state)[1]), 50).events, 'podBurst');
+    expect(air.hits.map((hit) => [hit.enemyId, hit.damage])).toEqual([[ids(state)[1], AIR], [ids(state)[0], HALF], [ids(state)[2], HALF]]);
+  });
+
+  it('si perdio a su blanco, el entero es para el primero del suelo, aunque vuele alguien por delante', () => {
+    const state = still(troop(flyer(field(), [4.8]), [5.3]));
+    const [burst] = of(stepCombat(falling(state, 5), 50).events, 'podBurst');
+    expect(burst.hits.map((hit) => [hit.enemyId, hit.damage])).toEqual([[ids(state)[1], DAMAGE], [ids(state)[0], AIR]]);
+  });
+
+  it('el fuego y el hielo no prenden en lo que vuela, pero si en los de debajo', () => {
+    for (const element of ['fire', 'ice'] as const) {
+      const sown = infuseWithElement(put(ready(), { lane: 0, col: 0 }, createMine(element)), { lane: 0, col: 0 }, cell);
+      const state = still(troop(flyer(sown, [5]), [5.5]));
+      const { state: after, events } = run(state, SLINGSHOT.flightMs + 50);
+      expect(of(events, 'podBurst')[0].hits[0]).toMatchObject({ enemyId: ids(state)[0], aloft: true });
+      expect(after.enemies[0]).toMatchObject({ burn: null, slow: null });
+      expect(element === 'fire' ? after.enemies[1].burn : after.enemies[1].slow).not.toBeNull();
+    }
+  });
+
+  it('la que cae paga como derribada, no como la que se va', () => {
+    const { state, events } = stepCombat(falling(flyer(field(), [5], 10), 5, 1), 50);
+    expect(of(events, 'enemyKilled')).toHaveLength(1);
+    expect(of(events, 'flewOff')).toHaveLength(0);
+    expect(state.enemies).toEqual([]);
+  });
+
+  it('a Slammer y a sus copias les da arriba y en picado; a el, en el suelo, entero', () => {
+    for (const [kind, stage, damage] of [['slammer', 'circling', AIR], ['slammer', 'diving', AIR], ['slammer', 'down', DAMAGE], ['slammerCopy', 'circling', AIR], ['slammerCopy', 'diving', AIR]] as const) {
+      const state = diver(kind, stage);
+      const id = ids(state)[0];
+      expect(podTarget(state.enemies, cell)?.id, `${kind} ${stage}`).toBe(id);
+      const near = { ...state, enemies: state.enemies.map((e) => ({ ...e })) };
+      const flown = flyPods(falling(near, 5, id).pods, 50, near.enemies, () => {}, [], []);
+      expect(flown).toEqual([]);
+      expect(state.enemies[0].hp - near.enemies[0].hp, `${kind} ${stage}`).toBeCloseTo(damage, 6);
+    }
+  });
+
+  it('apunta solo en su carril, pero sigue a la que vuela si cambia de carril; a quien va por el suelo, no', () => {
+    const state = diver('slammer', 'circling');
+    const id = ids(state)[0];
+    const moved = (lane: number) => state.enemies.map((e) => ({ ...e, lane }));
+    expect(podTarget(moved(3), cell)).toBeNull();
+    const events: CombatEvent[] = [];
+    const [pod] = flyPods(falling(state, 5, id, { ms: 100 }).pods, 50, moved(3), () => {}, [], events);
+    expect(pod).toMatchObject({ lane: 3, target: id });
+    expect(flyPods([pod], 50, moved(4), () => {}, [], events)).toEqual([]);
+    expect(of(events, 'podBurst')[0]).toMatchObject({ at: { y: 4.5 }, hits: [{ enemyId: id, damage: AIR, aloft: true }] });
+    const walker = troop(field(), [5]);
+    const [lost] = flyPods(falling(walker, 5, ids(walker)[0], { ms: 100 }).pods, 50, walker.enemies.map((e) => ({ ...e, lane: 3 })), () => {}, [], []);
+    expect(lost).toMatchObject({ lane: 2, target: null });
+  });
+
+  it('a quien esta a mitad de un salto, no (TI-11)', () => {
+    const state = change(troop(field(), [5], { kind: 'skipper' }), 0, { hop: { stage: 'air', ms: 300, from: 5.2, to: 3.2 } });
+    expect(podTarget(state.enemies, cell)).toBeNull();
+    expect(of(stepCombat(falling(state, 5, ids(state)[0]), 50).events, 'podBurst')[0].hits).toEqual([]);
+  });
+
+  it('solo los brotes donde vuela algo lo cuentan en la ficha: hoy, el 12', () => {
+    expect(OUTBREAKS.filter(({ id }) => hasFlyers(id)).map(({ id }) => id)).toEqual(['slammer']);
   });
 });
 

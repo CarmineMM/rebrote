@@ -1552,6 +1552,8 @@ export const es = {
     slingshot: {
       about: 'La horquilla es de Ada; la liana, de Patty. Lanza vainas por encima de todo, escudos incluidos, y revientan en zona.',
       limit: 'No alcanza a lo que tiene pegado.',
+      /** Desde que se vence a Slammer (T-126). */
+      air: (share: string) => `Alcanza también a lo que vuela por su carril, con el ${share} de su daño.`,
       grows: 'Su daño crece junto con el nivel base de tus disparadoras.',
       stats: (damage: string, seconds: string) => `${damage} de daño por vaina · una cada ${seconds}`,
       names: { fork: 'Horquilla', vine: 'Liana' },
@@ -2393,7 +2395,7 @@ export const es = {
       copyDamageValue: (share: string) => `Quita un ${share} de la vida`,
       copyDamageNote: 'de la que tiene la planta cuando está entera',
       aloft: 'Arriba',
-      aloftValue: 'Le dan la dionea y la traca',
+      aloftValue: 'Solo le da lo que alcanza a lo que vuela',
       aloftNote: (share: string | null): string => `${share ? `la dionea, solo con el ${share} de su daño; ` : ''}lo demás pasa por debajo`,
       /** El día de la derrota obligada (T-124): no nombra las piezas del aire, que aún no existen. */
       ambushDamageNote: 'tenga la vida que tenga, y vuelve arriba en el acto',
@@ -2459,7 +2461,7 @@ export const es = {
       behindRoof: 'Escondido: no le llega nada',
       inSight: '¡A la vista!',
       /** Slammer (T-123) y sus copias: dando vueltas, en picado y en el suelo. */
-      circling: 'Arriba: solo le dan la dionea y la traca',
+      circling: 'Arriba: solo le da lo que alcanza a lo que vuela',
       /** El día de la derrota obligada (T-124). */
       ambushCircling: 'Arriba: nada le llega',
       diving: '¡En picado!',
@@ -2528,6 +2530,11 @@ export const es = {
         shield: 'Aguanta el doble y los disparos enemigos se quedan en él: no llegan a lo de detrás. Lanza lo mismo que sin escudo.',
       },
       levels: (fork: number, vine: number) => `Horquilla nivel ${fork} · Liana nivel ${vine}`,
+      /** Lo que le hace a lo que vuela (T-126), solo en los brotes donde vuela algo. El fuego y el hielo no le llegan. */
+      air: 'A lo que vuela',
+      airValue: (damage: string) => `${damage} de daño`,
+      airNote: (share: string, element: 'fire' | 'ice' | 'shield' | null): string =>
+        `el ${share} de lo del primero${element === 'fire' ? ', y no lo quema' : element === 'ice' ? ', y no lo frena' : ''}`,
     },
     /** El paraguas que cubre algo (T-119): su fila en la ficha de lo de debajo. */
     mount: {
@@ -2754,7 +2761,7 @@ export const es = {
           'No baja al jardín: va de azotea en azotea y dispara a lo que más daño hace. Medio segundo antes de asomarse, le brilla el catalejo. Mientras apunta, una línea de luz llega hasta su blanco, y ahí es cuando le puedes dar, desde el carril en el que está. Si acierta, tu planta se duerme y por ese carril entran más tropas. Un muro delante para el disparo, pero se rompe. Con poca vida apunta a dos a la vez. No cruza el jardín: lo hacen los suyos.',
         /** Slammer, el Relámpago (T-123): a quién va, cómo se le tumba y por qué se pierde. */
         slammer:
-          'El jefe más pequeño y el más rápido. No baja a andar: da vueltas por encima del jardín, donde solo le llegan la dionea y la traca, y cada poco se lanza en picado, primero sobre tus dioneas. Su sombra marca la casilla justo antes. Si cae sobre una planta, la aplasta, tenga la vida que tenga, y deja una copia suya. Si hay un paraguas, rebota y se queda en el suelo, mareado: ahí le da todo. Con poca vida se lanza más seguido y a cualquiera. No cruza el jardín: lo hacen los suyos.',
+          'El jefe más pequeño y el más rápido. No baja a andar: da vueltas por encima del jardín, donde solo le da lo que alcanza a lo que vuela, y cada poco se lanza en picado, primero sobre tus dioneas. Su sombra marca la casilla justo antes. Si cae sobre una planta, la aplasta, tenga la vida que tenga, y deja una copia suya. Si hay un paraguas, rebota y se queda en el suelo, mareado: ahí le da todo. Con poca vida se lanza más seguido y a cualquiera. No cruza el jardín: lo hacen los suyos.',
         /** El día de la derrota obligada (T-124): lo que se ve, sin decir con qué se le alcanza, que aún no lo sabe nadie. */
         slammerAmbush:
           'El jefe más pequeño y el más rápido. No baja a andar: da vueltas por encima del jardín, más alto de lo que llega nada de lo que llevas, y cada poco se lanza en picado. Su sombra marca la casilla justo antes. Lo que aplasta se pierde, tenga la vida que tenga.',
