@@ -6955,7 +6955,7 @@
     },
     {
       "id": "retreat",
-      "about": "La derrota obligada (T-124): la llamada a retirada de Boxer, dos toques de bocina que bajan, y los pasos de todos al recoger",
+      "about": "La derrota obligada (T-124): Boxer manda retirarse, cuatro notas de saxo que bajan",
       "spec": {
         "bus": "ui",
         "volume": 0.6,
@@ -6968,16 +6968,25 @@
       "pick": [
         {
           "url": "audio/retreat",
-          "source": "jsfxr: receta `hornBrass` (velocidad 1.12, -3 dB) + jsfxr: receta `hornBrass` (velocidad 0.84, -2 dB, +300 ms) + Kenney Impact Sounds: `footstep_grass_000.ogg` (recortado 0-200 ms, -3 dB, +640 ms) + Kenney Impact Sounds: `footstep_grass_002.ogg` (recortado 0-200 ms, -4 dB, +790 ms) + Kenney Impact Sounds: `footstep_grass_001.ogg` (recortado 0-200 ms, -6 dB, +930 ms) + Kenney Impact Sounds: `footstep_grass_003.ogg` (recortado 0-200 ms, -9 dB, +1060 ms)",
-          "seconds": 1.163
+          "source": "Kenney Music Jingles: `jingles_SAX07.ogg`",
+          "seconds": 1.738
         }
       ],
       "alternatives": [
         {
           "url": "audio-lab/candidatos/retreat/1",
-          "source": "Kenney Music Jingles: `jingles_SAX07.ogg`",
-          "seconds": 1.738,
-          "recipes": []
+          "source": "jsfxr: receta `hornBrass` (velocidad 1.12, -3 dB) + jsfxr: receta `hornBrass` (velocidad 0.84, -2 dB, +300 ms) + Kenney Impact Sounds: `footstep_grass_000.ogg` (recortado 0-200 ms, -3 dB, +640 ms) + Kenney Impact Sounds: `footstep_grass_002.ogg` (recortado 0-200 ms, -4 dB, +790 ms) + Kenney Impact Sounds: `footstep_grass_001.ogg` (recortado 0-200 ms, -6 dB, +930 ms) + Kenney Impact Sounds: `footstep_grass_003.ogg` (recortado 0-200 ms, -9 dB, +1060 ms)",
+          "seconds": 1.163,
+          "recipes": [
+            {
+              "name": "hornBrass",
+              "code": "39WTxMWNnYNHNtRNDi2Reb8vwk1kHLm15WgjfzHuwSzPVrqbNXf1CqDfPUywVcmhqFZmR6quVQ6zNRbkiXN4R142XC5xsLQiLXmj5K8AerRYcRREVsaSRuAnB"
+            },
+            {
+              "name": "hornBrass",
+              "code": "39WTxMWNnYNHNtRNDi2Reb8vwk1kHLm15WgjfzHuwSzPVrqbNXf1CqDfPUywVcmhqFZmR6quVQ6zNRbkiXN4R142XC5xsLQiLXmj5K8AerRYcRREVsaSRuAnB"
+            }
+          ]
         },
         {
           "url": "audio-lab/candidatos/retreat/2",

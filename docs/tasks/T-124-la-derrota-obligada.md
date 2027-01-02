@@ -127,4 +127,4 @@ Todas cerradas.
 - Salir con él en el jardín y reanudar: sigue donde estaba.
 - Bajar la calidad en el grito y en el negro, y poner el móvil en vertical en el grito: acaba igual, y la llamada suena una sola vez.
 
-**Por elegir de oído (Carmine):** el sonido de la retirada, `retreat`, con dos alternativas en `/tests/sonidos.html`. Nadie lo ha oído todavía: se eligió por sus medidas.
+**El sonido de la retirada,** `retreat`, lo eligió Carmine de oído (2 ene 2027, 0.50.1): cuatro notas de saxo. La bocina con pasos y los silbidos quedan de alternativas.
